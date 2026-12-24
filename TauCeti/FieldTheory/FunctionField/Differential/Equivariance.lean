@@ -10,45 +10,50 @@ public import TauCeti.FieldTheory.FunctionField.Differential.Independence
 public import TauCeti.RingTheory.Algebraic.Basic
 public import TauCeti.RingTheory.Kaehler.MapSemilinear
 import TauCeti.FieldTheory.IntermediateField.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms and the Kähler–Weil comparison
 
-Let `F / k` be an algebraic function field and `σ` a `k`-automorphism of `F`. Then `σ` acts on
-the Kähler differentials `Ω[F⁄k]` by functoriality, `z dx ↦ σ z d(σ x)`
-(`KaehlerDifferential.mapSemilinear`), and on the Weil differentials by
-`(σ • ω) a = ω (σ⁻¹ • a)` (`TauCeti.weilDifferentialRepresentation`). This file shows that the
-Kähler–Weil comparison of Stichtenoth's Theorem 4.3.2 intertwines the two actions.
+Let $`F / k` be an algebraic function field and $`\sigma` a $`k`-automorphism of $`F`. Then
+$`\sigma` acts on the Kähler differentials $`\Omega[F/k]` by functoriality,
+$`z dx \mapsto \sigma z d(\sigma x)` ({name}`KaehlerDifferential.mapSemilinear`), and on the Weil
+differentials by $`(\sigma \cdot \omega) a = \omega (\sigma^{-1} \cdot a)`
+({name}`TauCeti.weilDifferentialRepresentation`). This file shows that the Kähler–Weil comparison of
+Stichtenoth's Theorem 4.3.2 intertwines the two actions.
 
-The key fact is that `σ` moves the Weil differential `dx` of a separating element to `d(σ x)`
-(`TauCeti.weilDifferentialRepresentation_weilDifferentialOfSeparating`). The Weil differential
-`dx` is the cotrace of the normalized differential of `k(X)` along the embedding `X ↦ x`, and
-`σ` carries this embedding to `X ↦ σ x`. The cotrace is characterized by its values on the
-repartitions constant on the fibres over the places of `k(X)` (Stichtenoth, Theorem 3.4.6), and
-`σ` matches the fibres, the fibre-constant repartitions and the traces of the two embeddings.
-No hypothesis on the constant field is needed.
+The key fact is that $`\sigma` moves the Weil differential $`dx` of a separating element to
+$`d(\sigma x)` ({forward}`TauCeti.weilDifferentialRepresentation_weilDifferentialOfSeparating`). The
+Weil differential $`dx` is the cotrace of the normalized differential of $`k(X)` along the embedding
+$`X \mapsto x`, and $`\sigma` carries this embedding to $`X \mapsto \sigma x`. The cotrace is
+characterized by its values on the repartitions constant on the fibres over the places of $`k(X)`
+(Stichtenoth, Theorem 3.4.6), and $`\sigma` matches the fibres, the fibre-constant repartitions and
+the traces of the two embeddings. No hypothesis on the constant field is needed.
 
-Write `ψ_x : Ω[F⁄k] ≃ Ω_F` for the comparison built from a separating element `x`
-(`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating`, which needs `k` to be the exact
-constant field). Consequently `ψ_{σ x} (σ • ω) = σ • ψ_x (ω)`
-(`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear`). Since the
+Write $`\psi_x : \Omega[F/k] \simeq \Omega_F` for the comparison built from a separating element
+$`x` ({name}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating`, which needs $`k` to be
+the exact constant field). Consequently
+$`\psi_{\sigma x} (\sigma \cdot \omega) = \sigma \cdot \psi_x (\omega)`
+({forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear`). Since the
 comparison does not depend on the separating element, it is therefore equivariant for the whole
 automorphism group
-(`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear_self`):
-for automorphisms, the Kähler and Weil formalisms are interchangeable.
+({forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear_self`): for
+automorphisms, the Kähler and Weil formalisms are interchangeable.
 
 ## Main results
 
-* `TauCeti.weilDifferentialRepresentation_weilDifferentialOfSeparating`: `σ • dx = d(σ x)` for
-  Weil differentials.
-* `TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear`:
-  `ψ_{σ x} (σ • ω) = σ • ψ_x (ω)`.
-* `TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear_self`:
+* {forward}`TauCeti.weilDifferentialRepresentation_weilDifferentialOfSeparating`:
+  $`\sigma \cdot dx = d(\sigma x)` for Weil differentials.
+* {forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear`:
+  $`\psi_{\sigma x} (\sigma \cdot \omega) = \sigma \cdot \psi_x (\omega)`.
+* {forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear_self`:
   the comparison is equivariant.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.4.6 (the cotrace) and Theorem 4.3.2 (the comparison).
 -/
 
@@ -66,9 +71,10 @@ universe u v
 
 variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 
-/-- **Automorphisms move the differential of a separating element**: for a `k`-automorphism `σ`
-of `F` and a separating element `x`, the Weil differential `dx` is moved by `σ` to `d(σ x)`.
-The separability of `F` over `k⟮σ x⟯` is `IntermediateField.isSeparable_adjoin_simple_map`. -/
+/-- *Automorphisms move the differential of a separating element*: for a {lean}`k`-automorphism
+{lean}`σ` of {lean}`F` and a separating element {lean}`x`, the Weil differential $`dx` is moved by
+{lean}`σ` to $`d(\sigma x)`. The separability of {lean}`F` over {lean}`k⟮σ x⟯` is
+{name}`IntermediateField.isSeparable_adjoin_simple_map`. -/
 theorem weilDifferentialRepresentation_weilDifferentialOfSeparating (hF : IsFunctionField k F)
     (σ : F ≃ₐ[k] F) {x : F} (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F]
     [Algebra.IsSeparable k⟮σ x⟯ F] :
@@ -100,10 +106,10 @@ theorem weilDifferentialRepresentation_weilDifferentialOfSeparating (hF : IsFunc
 
 /-! ### Equivariance of the Kähler–Weil comparison -/
 
-/-- **The Kähler–Weil comparison intertwines the automorphism actions**: for a `k`-automorphism
-`σ` of `F` and a separating element `x`, the comparison built from `σ x`, applied to the image
-`σ • ω` of a Kähler differential, is the image under `σ` of the Weil differential that the
-comparison built from `x` attaches to `ω`. -/
+/-- *The Kähler–Weil comparison intertwines the automorphism actions*: for a {lean}`k`-automorphism
+{lean}`σ` of {lean}`F` and a separating element {lean}`x`, the comparison built from {lean}`σ x`,
+applied to the image $`\sigma \cdot \omega` of a Kähler differential, is the image under {lean}`σ`
+of the Weil differential that the comparison built from {lean}`x` attaches to {lean}`ω`. -/
 theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (σ : F ≃ₐ[k] F) {x : F}
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] [Algebra.IsSeparable k⟮σ x⟯ F]
@@ -126,10 +132,11 @@ theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear
   rw [hmul, hmul]
   exact (weilDifferentialRepresentation_weilDifferentialSpaceMul σ hF c _).symm
 
-/-- **The Kähler–Weil comparison is equivariant**: over an exact constant field the comparison
-does not depend on the separating element
-(`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_eq`), so it carries the functorial
-action of a `k`-automorphism `σ` on Kähler differentials to its action on Weil differentials. -/
+/-- *The Kähler–Weil comparison is equivariant*: over an exact constant field the comparison does
+not depend on the separating element
+({name}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_eq`), so it carries the
+functorial action of a {lean}`k`-automorphism {lean}`σ` on Kähler differentials to its action on
+Weil differentials. -/
 theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_mapSemilinear_self
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (σ : F ≃ₐ[k] F)
     {x : F} (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] (ω : Ω[F⁄k]) :

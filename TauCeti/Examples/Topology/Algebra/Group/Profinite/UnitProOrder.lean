@@ -8,34 +8,41 @@ module
 import TauCeti.Analysis.Complex.RootsOfUnity.Circle
 import TauCeti.Topology.Algebra.Group.Perm
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.UnitProOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples and counterexamples for groups of invertible pro-order
 
-This file exercises `TauCeti.HasUnitProOrder` and `TauCeti.HasCofinalUnitProOrder` across finite,
-discrete, connected, pro-`p`, and locally profinite groups, and witnesses the sharpness of the
-topological hypotheses in the main theorems:
+This file exercises {name}`TauCeti.HasUnitProOrder` and {name}`TauCeti.HasCofinalUnitProOrder`
+across finite, discrete, connected, pro-$`p`, and locally profinite groups, and witnesses the
+sharpness of the topological hypotheses in the main theorems:
 
-* `Multiplicative ℤ_[p]` has invertible (and cofinal invertible) pro-order in `A` if and only if
-  `IsUnit (p : A)`; in particular it holds over `ℚ` and `ZMod ℓ` (`ℓ ≠ p`) and fails over
-  `ZMod p`, even though its trivial subgroup `⊥` is compact and has invertible pro-order in
-  `ZMod p` (failing openness).
-* Finite discrete groups have invertible pro-order in `A` if and only if `IsUnit (Nat.card U : A)`,
-  yet every discrete group has cofinal invertible pro-order in every semiring via `{1}`.
-* The infinite discrete `2`-torsion group `Multiplicative (ℕ →₀ ZMod 2)` satisfies `IsProP 2` while
-  failing `HasUnitProOrder ℚ`, showing that compactness cannot be omitted from
-  `TauCeti.IsProP.hasUnitProOrder`.
-* The connected compact group `Circle` satisfies `HasUnitProOrder (ZMod p) Circle`, while its
-  closed subgroup of `p`-th roots of unity fails `HasUnitProOrder (ZMod p)`, showing that total
-  disconnectedness cannot be omitted from `TauCeti.HasUnitProOrder.subgroup`.
+* $`\operatorname{Multiplicative}(\mathbb{Z}_p)` has invertible (and cofinal invertible) pro-order
+  in $`A` if and only if $`p` is a unit in $`A`; in particular it holds over $`\mathbb{Q}` and
+  {forward_lean}`ZMod ℓ` ($`\mathcal{l} \ne p`) and fails over {forward_lean}`ZMod p`, even though
+  its trivial subgroup $`\bot` is compact and has invertible pro-order in {forward_lean}`ZMod p`
+  (failing openness).
+* Finite discrete groups $`U` have invertible pro-order in $`A` if and only if
+  $`\operatorname{Nat.card}(U)` is a unit in $`A`, yet every discrete group has cofinal invertible
+  pro-order in every semiring via $`\{1\}`.
+* The infinite discrete $`2`-torsion group {lean}`Multiplicative (ℕ →₀ ZMod 2)` satisfies
+  {forward_lean (ns := TauCeti)}`IsProP 2` while failing
+  {forward_lean (ns := TauCeti)}`HasUnitProOrder ℚ`, showing that compactness cannot be omitted from
+  {name}`TauCeti.IsProP.hasUnitProOrder`.
+* The connected compact group {name}`Circle` satisfies
+  {forward_lean (ns := TauCeti)}`HasUnitProOrder (ZMod p) Circle`, while its closed subgroup of
+  $`p`-th roots of unity fails {forward_lean (ns := TauCeti)}`HasUnitProOrder (ZMod p)`, showing
+  that total disconnectedness cannot be omitted from {name}`TauCeti.HasUnitProOrder.subgroup`.
 * Non-normal open subgroups of infinite non-abelian profinite groups (such as
-  `⟨(0 1)⟩ × ℤ_[2] ≤ S₃ × ℤ_[2]` over `ZMod 5`) inherit invertible pro-order and have invertible
-  index.
+  $`\langle (0\,1) \rangle \times \mathbb{Z}_2 \le S_3 \times \mathbb{Z}_2` over {lean}`ZMod 5`)
+  inherit invertible pro-order and have invertible index.
 -/
 
 namespace TauCeti
 
-/-! ### 1. `p`-adic integers over various coefficient semirings -/
+/-! ## 1. $`p`-adic integers over various coefficient semirings -/
 
 example (p : ℕ) [Fact p.Prime] (A : Type*) [Semiring A] :
     HasUnitProOrder A (Multiplicative ℤ_[p]) ↔ IsUnit (p : A) :=
@@ -69,7 +76,7 @@ example (p : ℕ) [Fact p.Prime] : ¬ HasUnitProOrder (ZMod p) (Multiplicative (
 example (A : Type*) [Semiring A] : HasUnitProOrder A PUnit :=
   hasUnitProOrder_of_subsingleton
 
-/-! ### 4. Compactness is essential in `IsProP.hasUnitProOrder` -/
+/-! ### 4. Compactness is essential in {name}`IsProP.hasUnitProOrder` -/
 
 example :
     letI : TopologicalSpace (Multiplicative (ℕ →₀ ZMod 2)) := ⊥
@@ -97,7 +104,7 @@ example :
     rw [Nat.card_eq_zero_of_infinite, Nat.cast_zero]
     exact not_isUnit_zero
 
-/-! ### 5. Total disconnectedness is essential in `HasUnitProOrder.subgroup` -/
+/-! ### 5. Total disconnectedness is essential in {name}`HasUnitProOrder.subgroup` -/
 
 example (p : ℕ) [Fact p.Prime] :
     let μp : Subgroup Circle := (powMonoidHom p : Circle →* Circle).ker
@@ -122,7 +129,7 @@ example (p : ℕ) [Fact p.Prime] :
   rw [hasUnitProOrder_iff_isUnit_card, ← Nat.card_congr e, Nat.card_zmod, ZMod.natCast_self]
   exact not_isUnit_zero
 
-/-! ### 6, 7 & 8. `HasCofinalUnitProOrder` on discrete groups and `ℤ_[p]` -/
+/-! ### 6, 7 & 8. {name}`HasCofinalUnitProOrder` on discrete groups and $`\mathbb{Z}_p` -/
 
 example (A : Type*) [Semiring A] (G : Type*) [Group G] [TopologicalSpace G] [DiscreteTopology G] :
     HasCofinalUnitProOrder A G :=

@@ -8,23 +8,27 @@ module
 public import TauCeti.SetTheory.Cardinal.Partition.ErdosRado
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Regression examples: homogeneous sets and the partition relation
 
 These examples exercise the partition-calculus vocabulary from a downstream module, through
 public statements only:
 
-* for the colouring `(x + y) mod 2` of the increasing pairs of `ℕ`, the even numbers form a
-  homogeneous set and `{0, 1, 2}` does not;
-* the pair colouring `x mod 2` (the smaller point) makes `ℕ` end-homogeneous but not homogeneous,
-  and the pair colouring `y mod 2` (the larger point) does not make `{0, 1, 2}` end-homogeneous;
-* a set with at most two points, such as `{0, 1}`, is end-homogeneous for every pair colouring;
-* `0 → (0)¹_0` and `3 → (2)¹_2` hold and `2 → (2)¹_2` fails;
-* the pigeonhole instance `ℵ₁ → (ℵ₁)¹_ℵ₀`;
-* the iterated exponential at small arguments: `2, 4, 16` from `2`, `0, 1, 2` from `0`, and
-  `ℶ₂(3) = 256`;
-* the Erdős–Rado theorem for pairs, `(2 ^ κ)⁺ → (κ⁺)²_κ`, and its instances `ℶ₁⁺ → (ℵ₁)²_ℵ₀` and
-  `ℶ₂⁺ → (ℵ₁)³_ℵ₀`.
+* for the colouring $`(x + y) \bmod 2` of the increasing pairs of $`\mathbb{N}`, the even numbers
+  form a homogeneous set and {lean}`({0, 1, 2} : Set ℕ)` does not;
+* the pair colouring $`x \bmod 2` (the smaller point) makes $`\mathbb{N}` end-homogeneous but not
+  homogeneous, and the pair colouring $`y \bmod 2` (the larger point) does not make
+  {lean}`({0, 1, 2} : Set ℕ)` end-homogeneous;
+* a set with at most two points, such as {lean}`({0, 1} : Set ℕ)`, is end-homogeneous for every pair
+  colouring;
+* $`0 \to (0)^1_0` and $`3 \to (2)^1_2` hold and $`2 \to (2)^1_2` fails;
+* the pigeonhole instance $`\aleph_1 \to (\aleph_1)^1_{\aleph_0}`;
+* the iterated exponential at small arguments: $`2, 4, 16` from $`2`, $`0, 1, 2` from $`0`, and
+  $`\beth_2(3) = 256`;
+* the Erdős–Rado theorem for pairs, $`(2^{\kappa})^+ \to (\kappa^+)^2_{\kappa}`, and its instances
+  $`\beth_1^+ \to (\aleph_1)^2_{\aleph_0}` and $`\beth_2^+ \to (\aleph_1)^3_{\aleph_0}`.
 -/
 
 public section
@@ -33,7 +37,7 @@ open Cardinal Set TauCeti
 
 namespace TauCeti.Examples.Partition
 
-/-- The increasing pair `(a, b)` of natural numbers. -/
+/-- The increasing pair $`(a, b)` of natural numbers. -/
 def pair (a b : ℕ) (h : a < b) : Fin 2 ↪o ℕ :=
   .ofStrictMono ![a, b] <| Fin.strictMono_iff_lt_succ.2 fun i ↦ by
     fin_cases i

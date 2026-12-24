@@ -7,42 +7,49 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Equiv
 public import TauCeti.FieldTheory.FunctionField.Repartition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repartitions and repartition cokernels under semilinear field isomorphisms
 
-Let `τ : F ≃+* F'` be a field isomorphism carrying a constant subfield `k` onto `k'` along
-`σ : k ≃+* k'`. Composing valuations with `τ⁻¹` identifies the places (`Place.equivOfRingEquiv`)
-and hence the divisors (`Finsupp.domCongr`).
+Let $`\tau : F \simeq_{+*} F'` be a field isomorphism carrying a constant subfield $`k` onto $`k'`
+along $`\sigma : k \simeq_{+*} k'`. Composing valuations with $`\tau^{-1}` identifies the places
+({name (full := TauCeti.Place.equivOfRingEquiv)}`Place.equivOfRingEquiv`) and hence the divisors
+({name}`Finsupp.domCongr`).
 
-Entrywise application of `τ` along that bijection of places gives a `σ`-semilinear isomorphism of
-repartition spaces `A_F ≃ₛₗ[σ] A_{F'}` (`TauCeti.repartitionSpaceEquivOfRingEquiv`). It moves single
-repartitions with the places, intertwines multiplication by functions, and carries both the divisor
-filtration `A_F(D)` and the diagonal copy of `F` onto their counterparts in `F'`, descending to a
-`σ`-semilinear isomorphism of repartition cokernels `A_F ⧸ (A_F(D) + F) ≃ₛₗ[σ]
-A_{F'} ⧸ (A_{F'}(τ_* D) + F')` (`TauCeti.repartitionQuotientEquivOfRingEquiv`).
+Entrywise application of $`\tau` along that bijection of places gives a $`\sigma`-semilinear
+isomorphism of repartition spaces $`A_F \simeq_{\sigma} A_{F'}`
+({forward}`TauCeti.repartitionSpaceEquivOfRingEquiv`). It moves single repartitions with the places,
+intertwines multiplication by functions, and carries both the divisor filtration $`A_F(D)` and the
+diagonal copy of $`F` onto their counterparts in $`F'`, descending to a $`\sigma`-semilinear
+isomorphism of repartition cokernels
+$`A_F / (A_F(D) + F) \simeq_{\sigma} A_{F'} / (A_{F'}(\tau_* D) + F')`
+({forward}`TauCeti.repartitionQuotientEquivOfRingEquiv`).
 
 No exact-constant or function-field hypothesis is needed to construct the repartition and cokernel
 equivalences.
 
 ## Main definitions
 
-* `TauCeti.repartitionSpaceEquivOfRingEquiv`: the `σ`-semilinear isomorphism `A_F ≃ₛₗ[σ] A_{F'}`.
-* `TauCeti.repartitionQuotientEquivOfRingEquiv`: the induced isomorphism of repartition cokernels
-  `A_F ⧸ (A_F(D) + F) ≃ₛₗ[σ] A_{F'} ⧸ (A_{F'}(τ_* D) + F')`.
+* {forward}`TauCeti.repartitionSpaceEquivOfRingEquiv`: the $`\sigma`-semilinear isomorphism
+  $`A_F \simeq_{\sigma} A_{F'}`.
+* {forward}`TauCeti.repartitionQuotientEquivOfRingEquiv`: the induced isomorphism of repartition
+  cokernels $`A_F / (A_F(D) + F) \simeq_{\sigma} A_{F'} / (A_{F'}(\tau_* D) + F')`.
 
 ## Main results
 
-* `TauCeti.repartitionSpaceEquivOfRingEquiv_singleRepartition`: transport moves `ι_P x` to
-  `ι_{τ_* P} (τ x)`.
-* `TauCeti.repartitionSpaceEquivOfRingEquiv_repartitionMul`: transport is `τ`-semilinear for
-  multiplication by functions.
-* `TauCeti.repartitionQuotientEquivOfRingEquiv_mk`: the cokernel isomorphism sends the class of `a`
-  to the class of its transport.
+* {forward}`TauCeti.repartitionSpaceEquivOfRingEquiv_singleRepartition`: transport moves
+  $`\iota_P x` to $`\iota_{\tau_* P}(\tau(x))`.
+* {forward}`TauCeti.repartitionSpaceEquivOfRingEquiv_repartitionMul`: transport is
+  $`\tau`-semilinear for multiplication by functions.
+* {forward}`TauCeti.repartitionQuotientEquivOfRingEquiv_mk`: the cokernel isomorphism sends the
+  class of $`a` to the class of its transport.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5.
 -/
 
@@ -113,8 +120,9 @@ private theorem placeFamilyEquivOfRingEquiv_mem_diagonalRepartitions_iff (a : Pl
   · rintro ⟨f, rfl⟩
     exact ⟨τ f, funext fun Q ↦ rfl⟩
 
-/-- **Semilinear transport of the repartition space**: an isomorphism `τ : F ≃+* F'` carrying `k`
-onto `k'` along `σ` induces `A_F ≃ₛₗ[σ] A_{F'}` by `(τ_* a)_Q = τ (a_{τ^* Q})`. -/
+/-- *Semilinear transport of the repartition space*: an isomorphism {lean}`τ : F ≃+* F'` carrying
+{lean}`k` onto {lean}`k'` along {lean}`σ` induces the $`\sigma`-semilinear isomorphism
+$`A_F \simeq_{\sigma} A_{F'}` by $`(\tau_* a)_Q = \tau(a_{\tau^* Q})`. -/
 noncomputable def repartitionSpaceEquivOfRingEquiv :
     ↥(repartitionSpace k F) ≃ₛₗ[(σ : k →+* k')] ↥(repartitionSpace k' F') :=
   (placeFamilyEquivOfRingEquiv σ τ h).ofSubmodules (repartitionSpace k F)
@@ -124,7 +132,7 @@ noncomputable def repartitionSpaceEquivOfRingEquiv :
       rw [Submodule.mem_map_equiv, LinearEquiv.symm_apply_apply,
         placeFamilyEquivOfRingEquiv_mem_repartitionSpace_iff]
 
-/-- Entrywise formula for `repartitionSpaceEquivOfRingEquiv`. -/
+/-- Entrywise formula for {name}`repartitionSpaceEquivOfRingEquiv`. -/
 @[simp]
 theorem coe_repartitionSpaceEquivOfRingEquiv_apply (a : ↥(repartitionSpace k F))
     (Q : Place k' F') :
@@ -132,7 +140,7 @@ theorem coe_repartitionSpaceEquivOfRingEquiv_apply (a : ↥(repartitionSpace k F
       τ ((a : Place k F → F) ((Place.equivOfRingEquiv σ τ h).symm Q)) :=
   (rfl)
 
-/-- Entrywise formula for the inverse of `repartitionSpaceEquivOfRingEquiv`. -/
+/-- Entrywise formula for the inverse of {name}`repartitionSpaceEquivOfRingEquiv`. -/
 @[simp]
 theorem coe_repartitionSpaceEquivOfRingEquiv_symm_apply (b : ↥(repartitionSpace k' F'))
     (P : Place k F) :
@@ -140,8 +148,8 @@ theorem coe_repartitionSpaceEquivOfRingEquiv_symm_apply (b : ↥(repartitionSpac
       τ.symm ((b : Place k' F' → F') (Place.equivOfRingEquiv σ τ h P)) :=
   (rfl)
 
-/-- `repartitionSpaceEquivOfRingEquiv` moves a single-place repartition `ι_P x` to
-`ι_{τ_* P} (τ x)`. -/
+/-- {name}`repartitionSpaceEquivOfRingEquiv` moves a single-place repartition $`\iota_P x` to
+$`\iota_{\tau_* P}(\tau(x))`. -/
 @[simp]
 theorem repartitionSpaceEquivOfRingEquiv_singleRepartition (P : Place k F) (x : F) :
     repartitionSpaceEquivOfRingEquiv σ τ h (singleRepartition P x) =
@@ -153,7 +161,8 @@ theorem repartitionSpaceEquivOfRingEquiv_singleRepartition (P : Place k F) (x : 
         fun heq ↦ hQ (by rw [← heq, Equiv.apply_symm_apply])
       simp [singleRepartition_of_ne hQ, singleRepartition_of_ne hQ']
 
-/-- `repartitionSpaceEquivOfRingEquiv` is `τ`-semilinear for multiplication by functions. -/
+/-- {name}`repartitionSpaceEquivOfRingEquiv` is {lean}`τ`-semilinear for multiplication by
+functions. -/
 @[simp]
 theorem repartitionSpaceEquivOfRingEquiv_repartitionMul (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (z : F) (a : ↥(repartitionSpace k F)) :
@@ -163,8 +172,8 @@ theorem repartitionSpaceEquivOfRingEquiv_repartitionMul (hF : IsFunctionField k 
   simp [smul_eq_mul]
 
 -- Transport rules run before `Finsupp.domCongr_apply` expands the divisor reindexing.
-/-- `repartitionSpaceEquivOfRingEquiv` carries `(A_F(D) + F) ∩ A_F` onto
-`(A_{F'}(τ_* D) + F') ∩ A_{F'}`. -/
+/-- {name}`repartitionSpaceEquivOfRingEquiv` carries $`(A_F(D) + F) \cap A_F` onto
+$`(A_{F'}(\tau_* D) + F') \cap A_{F'}`. -/
 @[simp↓]
 theorem repartitionSpaceEquivOfRingEquiv_mem_submoduleOfAdeleFiltrationSupDiagonalRepartitions_iff
     (D : Divisor k F) (a : ↥(repartitionSpace k F)) :
@@ -192,8 +201,8 @@ theorem repartitionSpaceEquivOfRingEquiv_mem_submoduleOfAdeleFiltrationSupDiagon
     simpa [placeFamilyEquivOfRingEquiv] using
       congrArg τ (congrFun hyz ((Place.equivOfRingEquiv σ τ h).symm Q))
 
-/-- **Semilinear transport of repartition cokernels**: `A_F ⧸ (A_F(D) + F)` is `σ`-semilinearly
-isomorphic to `A_{F'} ⧸ (A_{F'}(τ_* D) + F')`. -/
+/-- *Semilinear transport of repartition cokernels*: $`A_F / (A_F(D) + F)` is {lean}`σ`-semilinearly
+isomorphic to $`A_{F'} / (A_{F'}(\tau_* D) + F')`. -/
 noncomputable def repartitionQuotientEquivOfRingEquiv (D : Divisor k F) :
     (↥(repartitionSpace k F) ⧸ submoduleOfAdeleFiltrationSupDiagonalRepartitions D) ≃ₛₗ[
       (σ : k →+* k')]
@@ -209,15 +218,16 @@ noncomputable def repartitionQuotientEquivOfRingEquiv (D : Divisor k F) :
       obtain ⟨a, rfl⟩ := (repartitionSpaceEquivOfRingEquiv σ τ h).surjective b
       simp [Submodule.mem_map_equiv]
 
-/-- `repartitionQuotientEquivOfRingEquiv` sends the class of `a` to the class of its transport. -/
+/-- {name}`repartitionQuotientEquivOfRingEquiv` sends the class of {lean}`a` to the class of its
+transport. -/
 @[simp]
 theorem repartitionQuotientEquivOfRingEquiv_mk (D : Divisor k F) (a : ↥(repartitionSpace k F)) :
     repartitionQuotientEquivOfRingEquiv σ τ h D (Submodule.Quotient.mk a) =
       Submodule.Quotient.mk (repartitionSpaceEquivOfRingEquiv σ τ h a) :=
   (rfl)
 
-/-- The inverse of `repartitionQuotientEquivOfRingEquiv` sends the class of `b` to the class of
-its inverse transport. -/
+/-- The inverse of {name}`repartitionQuotientEquivOfRingEquiv` sends the class of {lean}`b` to the
+class of its inverse transport. -/
 @[simp]
 theorem repartitionQuotientEquivOfRingEquiv_symm_mk (D : Divisor k F)
     (b : ↥(repartitionSpace k' F')) :

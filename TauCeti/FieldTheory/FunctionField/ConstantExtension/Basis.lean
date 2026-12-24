@@ -10,56 +10,62 @@ public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Basic
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 -- Proof-only: a spanning family with as many elements as the dimension is independent.
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bases of constants in a constant field extension
 
-Let `F' = F · k'` be the compositum of a field `F` with a separable extension `k'` of a field `k`
-that is relatively algebraically closed in `F`; the case of interest is a constant field extension
-of an algebraic function field `F / k` with exact constant field `k`.  Linear disjointness of `F`
-and `k'` over `k` makes `F'` behave like `F ⊗[k] k'`: the image in `F'` of a `k`-basis of `k'` is
-an `F`-basis of `F'`, the coordinates of a constant in this basis are the images of its
-coordinates over `k`, the trace from `F'` to `F` of a constant is the image of its trace from `k'`
-to `k`, and the trace dual of a basis of constants is the basis of constants attached to the trace
-dual over `k`.  Comparing coordinates before and after raising to a power of the characteristic
-also shows that `k'` is the exact constant field of `F'`.
+Let $`F' = F \cdot k'` be the compositum of a field $`F` with a separable extension $`k'` of a field
+$`k` that is relatively algebraically closed in $`F`; the case of interest is a constant field
+extension of an algebraic function field $`F / k` with exact constant field $`k`. Linear
+disjointness of $`F` and $`k'` over $`k` makes $`F'` behave like $`F \otimes_{k} k'`: the image in
+$`F'` of a $`k`-basis of $`k'` is an $`F`-basis of $`F'`, the coordinates of a constant in this
+basis are the images of its coordinates over $`k`, the trace from $`F'` to $`F` of a constant is the
+image of its trace from $`k'` to $`k`, and the trace dual of a basis of constants is the basis of
+constants attached to the trace dual over $`k`. Comparing coordinates before and after raising to a
+power of the characteristic also shows that $`k'` is the exact constant field of $`F'`.
 
 These are the linear-algebraic inputs to the local theory of constant field extensions: at every
-place `P` of `F / k` a basis of constants is an integral basis, which is what identifies the
-functions of `F' = F · k'` with bounded poles in terms of those of `F`.
+place $`P` of $`F / k` a basis of constants is an integral basis, which is what identifies the
+functions of $`F' = F \cdot k'` with bounded poles in terms of those of $`F`.
 
 Without separability or exactness, linear disjointness can fail, and its degree form
-`[F · k' : F] = [k' : k]` is then the test: for finite `k' / k` it implies linear disjointness, and
-for algebraic `k' / k` linear disjointness follows once the test passes for every finite
-subextension.  This is how an inseparable constant field extension is compared with `F`.
+$`[F \cdot k' : F] = [k' : k]` is then the test: for finite $`k' / k` it implies linear
+disjointness, and for algebraic $`k' / k` linear disjointness follows once the test passes for every
+finite subextension. This is how an inseparable constant field extension is compared with $`F`.
 
 ## Main definitions and results
 
-* `TauCeti.finrank_le_finrank_of_constantCompositum_eq_top`: `[F · k' : F] ≤ [k' : k]` for any
-  finite `k' / k`, with no exactness or separability hypothesis.
-* `TauCeti.linearDisjoint_fieldRange_of_finrank_constantCompositum_eq`: equality there makes `F`
-  and `k'` linearly disjoint over `k`, again with no exactness or separability hypothesis, and
-  `TauCeti.linearDisjoint_fieldRange_of_forall_finrank_constantCompositum_eq` deduces linear
-  disjointness for an algebraic `k' / k` from equality for its finite subextensions.
-* `TauCeti.isIntegrallyClosedIn_constantCompositum_of_linearDisjoint`: if `F` and `k'` are
-  linearly disjoint and `k'` is exact in `F'`, then every subextension `M` of `k' / k` is exact in
-  `F · M`, with no separability or finiteness hypothesis.
-* `TauCeti.constantBasis`: the `F`-basis of `F' = F · k'` given by a `k`-basis of `k'`.
-* `TauCeti.constantBasis_repr_algebraMap`: the coordinates of a constant in a basis of constants
-  are the images of its coordinates over `k`.
-* `TauCeti.constantBasisOfFinrankEq`: the same basis of constants when `[F · k' : F] = [k' : k]`,
-  with no exactness or separability hypothesis.
-* `IsIntegrallyClosedIn.of_constantCompositum_eq_top`: `k'` is the exact constant field
-  of `F · k'` (Stichtenoth, Proposition 3.6.1(a)), with no perfectness hypothesis.
-* `TauCeti.trace_algebraMap_of_constantCompositum_eq_top`: the trace of a constant is the image
-  of its trace over `k`.  This is Mathlib's `Subalgebra.LinearDisjoint.trace_algebraMap` for the
-  linearly disjoint pair `F`, `k'`, stated for the trace over the field `F` itself rather than
-  over its image in `F'`.
-* `TauCeti.traceDual_constantBasis`: the trace dual of a basis of constants.
+* {forward}`TauCeti.finrank_le_finrank_of_constantCompositum_eq_top`:
+  $`[F \cdot k' : F] \le [k' : k]` for any finite $`k' / k`, with no exactness or separability
+  hypothesis.
+* {forward}`TauCeti.linearDisjoint_fieldRange_of_finrank_constantCompositum_eq`: equality there
+  makes $`F` and $`k'` linearly disjoint over $`k`, again with no exactness or separability
+  hypothesis, and
+  {forward}`TauCeti.linearDisjoint_fieldRange_of_forall_finrank_constantCompositum_eq` deduces
+  linear disjointness for an algebraic $`k' / k` from equality for its finite subextensions.
+* {forward}`TauCeti.isIntegrallyClosedIn_constantCompositum_of_linearDisjoint`: if $`F` and $`k'`
+  are linearly disjoint and $`k'` is exact in $`F'`, then every subextension $`M` of $`k' / k` is
+  exact in $`F \cdot M`, with no separability or finiteness hypothesis.
+* {forward}`TauCeti.constantBasis`: the $`F`-basis of $`F' = F \cdot k'` given by a $`k`-basis of
+  $`k'`.
+* {forward}`TauCeti.constantBasis_repr_algebraMap`: the coordinates of a constant in a basis of
+  constants are the images of its coordinates over $`k`.
+* {forward}`TauCeti.constantBasisOfFinrankEq`: the same basis of constants when
+  $`[F \cdot k' : F] = [k' : k]`, with no exactness or separability hypothesis.
+* {forward}`IsIntegrallyClosedIn.of_constantCompositum_eq_top`: $`k'` is the exact constant field
+  of $`F \cdot k'` (Stichtenoth, Proposition 3.6.1(a)), with no perfectness hypothesis.
+* {forward}`TauCeti.trace_algebraMap_of_constantCompositum_eq_top`: the trace of a constant is the
+  image of its trace over $`k`. This is Mathlib's {name}`Subalgebra.LinearDisjoint.trace_algebraMap`
+  for the linearly disjoint pair $`F`, $`k'`, stated for the trace over the field $`F` itself rather
+  than over its image in $`F'`.
+* {forward}`TauCeti.traceDual_constantBasis`: the trace dual of a basis of constants.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
 Proposition 3.6.1.
 -/
 
@@ -78,8 +84,9 @@ variable [Field k] [Field k'] [Field F] [Field F']
 variable [Algebra k k'] [Algebra k F] [Algebra k F'] [Algebra k' F'] [Algebra F F']
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
-/-- The constants generate the compositum `F · k'` as an `F`-algebra: for an algebraic extension
-of constants, the intermediate field they generate is already the subalgebra they generate. -/
+/-- The constants generate the compositum $`F \cdot k'` as an {lean}`F`-algebra: for an algebraic
+extension of constants, the intermediate field they generate is already the subalgebra they
+generate. -/
 theorem adjoin_range_algebraMap_of_constantCompositum_eq_top [Algebra.IsIntegral k k']
     (h : constantCompositum F k' F' = ⊤) :
     Algebra.adjoin F (Set.range (algebraMap k' F')) = ⊤ := by
@@ -91,8 +98,8 @@ theorem adjoin_range_algebraMap_of_constantCompositum_eq_top [Algebra.IsIntegral
   rwa [constantCompositum_def, IntermediateField.adjoin_toSubalgebra_of_isAlgebraic halg,
     IntermediateField.top_toSubalgebra] at this
 
-/-- The image of a `k`-basis of `k'` spans the compositum `F' = F · k'` over `F`, for an algebraic
-extension of constants. -/
+/-- The image of a {lean}`k`-basis of {lean}`k'` spans the compositum $`F' = F \cdot k'` over
+{lean}`F`, for an algebraic extension of constants. -/
 theorem span_range_algebraMap_comp_of_constantCompositum_eq_top [Algebra.IsIntegral k k']
     (h : constantCompositum F k' F' = ⊤) {ι : Type*} (b : Basis ι k k') :
     Submodule.span F (Set.range (algebraMap k' F' ∘ b)) = ⊤ := by
@@ -107,11 +114,12 @@ theorem span_range_algebraMap_comp_of_constantCompositum_eq_top [Algebra.IsInteg
     at hspan
   exact hspan.symm
 
-/-- **Adjoining finitely many constants costs at most their degree**: if `F' = F · k'` for a finite
-extension `k' / k`, then `[F' : F] ≤ [k' : k]`, because the image of a `k`-basis of `k'` spans `F'`
-over `F`.  Equality is the degree form of linear disjointness of `F` and `k'` over `k`
-(`TauCeti.finrank_constantCompositum_eq_finrank_of_isSeparable`); for an inseparable `k' / k` the
-inequality can be strict. -/
+/-- *Adjoining finitely many constants costs at most their degree*: if $`F' = F \cdot k'` for a
+finite extension $`k' / k`, then $`[F' : F] \le [k' : k]`, because the image of a {lean}`k`-basis of
+{lean}`k'` spans {lean}`F'` over {lean}`F`. Equality is the degree form of linear disjointness of
+{lean}`F` and {lean}`k'` over {lean}`k`
+({name}`TauCeti.finrank_constantCompositum_eq_finrank_of_isSeparable`); for an inseparable $`k' / k`
+the inequality can be strict. -/
 theorem finrank_le_finrank_of_constantCompositum_eq_top [FiniteDimensional k k']
     (h : constantCompositum F k' F' = ⊤) : Module.finrank F F' ≤ Module.finrank k k' := by
   let b := Module.finBasis k k'
@@ -119,13 +127,13 @@ theorem finrank_le_finrank_of_constantCompositum_eq_top [FiniteDimensional k k']
   rwa [Set.finrank, span_range_algebraMap_comp_of_constantCompositum_eq_top h b, finrank_top,
     Fintype.card_fin] at hle
 
-/-- **The degree form of linear disjointness implies linear disjointness**: if `k' / k` is finite
-and adjoining it to `F` costs exactly `[k' : k]`, that is `[F · k' : F] = [k' : k]`, then the
-image of `k'` in `F'` and `F` are linearly disjoint over `k`.  The image of a `k`-basis of `k'`
-spans `F · k'` over `F` and has `[F · k' : F]` elements, so it stays linearly independent over
-`F`.
+/-- *The degree form of linear disjointness implies linear disjointness*: if $`k' / k` is finite and
+adjoining it to {lean}`F` costs exactly $`[k' : k]`, that is $`[F \cdot k' : F] = [k' : k]`, then
+the image of {lean}`k'` in {lean}`F'` and {lean}`F` are linearly disjoint over {lean}`k`. The image
+of a {lean}`k`-basis of {lean}`k'` spans $`F \cdot k'` over {lean}`F` and has $`[F \cdot k' : F]`
+elements, so it stays linearly independent over {lean}`F`.
 
-This is the converse of `TauCeti.finrank_constantCompositum_eq_finrank_of_linearDisjoint`.  No
+This is the converse of {name}`TauCeti.finrank_constantCompositum_eq_finrank_of_linearDisjoint`.  No
 exactness or separability hypothesis is needed. -/
 theorem linearDisjoint_fieldRange_of_finrank_constantCompositum_eq [FiniteDimensional k k']
     (h : finrank F (constantCompositum F k' F') = finrank k k') :
@@ -145,12 +153,12 @@ theorem linearDisjoint_fieldRange_of_finrank_constantCompositum_eq [FiniteDimens
   ext i
   simpa [AlgHom.equivFieldRange_apply_coe] using IsScalarTower.algebraMap_apply k' C F' (b i)
 
-/-- **Linear disjointness from the finite subextensions**: if `k' / k` is algebraic and every
-finite subextension `M` of `k' / k` satisfies `[F · M : F] = [M : k]`, then the image of `k'` in
-`F'` and `F` are linearly disjoint over `k`.  By
-`TauCeti.linearDisjoint_fieldRange_of_forall_finiteDimensional` it suffices to treat each `M`,
-where `TauCeti.linearDisjoint_fieldRange_of_finrank_constantCompositum_eq` applies.  The extension
-`k' / k` may be infinite, for instance an algebraic closure of `k`. -/
+/-- *Linear disjointness from the finite subextensions*: if $`k' / k` is algebraic and every finite
+subextension $`M` of $`k' / k` satisfies $`[F \cdot M : F] = [M : k]`, then the image of {lean}`k'`
+in {lean}`F'` and {lean}`F` are linearly disjoint over {lean}`k`. By
+{name}`TauCeti.linearDisjoint_fieldRange_of_forall_finiteDimensional` it suffices to treat each
+$`M`, where {name}`TauCeti.linearDisjoint_fieldRange_of_finrank_constantCompositum_eq` applies. The
+extension $`k' / k` may be infinite, for instance an algebraic closure of {lean}`k`. -/
 theorem linearDisjoint_fieldRange_of_forall_finrank_constantCompositum_eq
     [Algebra.IsAlgebraic k k']
     (h : ∀ M : IntermediateField k k', FiniteDimensional k M →
@@ -164,11 +172,11 @@ section FinrankEq
 variable [FiniteDimensional k k'] (h : constantCompositum F k' F' = ⊤)
   (hn : finrank F F' = finrank k k')
 
-/-- **A basis of constants from the degree form of linear disjointness**: if
-`[F · k' : F] = [k' : k]`, the image of a `k`-basis of `k'` is an `F`-basis of `F' = F · k'`,
-since it spans `F'` and has `[F' : F]` elements. Unlike `TauCeti.constantBasis`, this needs
-neither exactness of `k` in `F` nor separability of `k' / k`, so it applies to inseparable
-constant field extensions. -/
+/-- *A basis of constants from the degree form of linear disjointness*: if
+$`[F \cdot k' : F] = [k' : k]`, the image of a {lean}`k`-basis of {lean}`k'` is an {lean}`F`-basis
+of $`F' = F \cdot k'`, since it spans {lean}`F'` and has $`[F' : F]` elements. Unlike
+{forward}`TauCeti.constantBasis`, this needs neither exactness of {lean}`k` in {lean}`F` nor
+separability of $`k' / k`, so it applies to inseparable constant field extensions. -/
 noncomputable def constantBasisOfFinrankEq {ι : Type*} [Fintype ι] (b : Basis ι k k') :
     Basis ι F F' :=
   haveI := finiteDimensional_of_constantCompositum_eq_top (k := k) h
@@ -183,7 +191,7 @@ theorem constantBasisOfFinrankEq_apply {ι : Type*} [Fintype ι] (b : Basis ι k
   Basis.mk_apply _ _ i
 
 /-- The coordinates of a constant in a basis of constants are the images of its coordinates
-over `k`. -/
+over {lean}`k`. -/
 @[simp]
 theorem constantBasisOfFinrankEq_repr_algebraMap {ι : Type*} [Fintype ι] (b : Basis ι k k')
     (c : k') (i : ι) :
@@ -202,12 +210,12 @@ end FinrankEq
 
 /-! ### Exact constants over subextensions -/
 
-/-- **Exact constants descend to subextensions.** If `F` and `k'` are linearly disjoint over `k`
-inside `F'` and `k'` is the exact constant field of `F'`, then every subextension `M` of `k' / k`
-is the exact constant field of the compositum `F · M`. Neither separability of `k' / k` nor
-finiteness of `M / k` is needed: by linear disjointness, a constant `c ∈ k'` lies in `F · M`
-only if it lies in `M`
-(`TauCeti.algebraMap_mem_constantCompositum_iff_of_linearDisjoint`). -/
+/-- *Exact constants descend to subextensions.* If {lean}`F` and {lean}`k'` are linearly disjoint
+over {lean}`k` inside {lean}`F'` and {lean}`k'` is the exact constant field of {lean}`F'`, then
+every subextension {lean}`M` of $`k' / k` is the exact constant field of the compositum
+$`F \cdot M`. Neither separability of $`k' / k` nor finiteness of $`M / k` is needed: by linear
+disjointness, a constant $`c \in k'` lies in $`F \cdot M` only if it lies in {lean}`M`
+({name}`TauCeti.algebraMap_mem_constantCompositum_iff_of_linearDisjoint`). -/
 theorem isIntegrallyClosedIn_constantCompositum_of_linearDisjoint
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
     (hex' : IsIntegrallyClosedIn k' F') (M : IntermediateField k k') :
@@ -228,10 +236,10 @@ theorem isIntegrallyClosedIn_constantCompositum_of_linearDisjoint
 variable [Algebra.IsSeparable k k']
 variable (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤)
 
-/-- **A basis of constants**: the `F`-basis of the compositum `F' = F · k'` given by the image of
-a `k`-basis of `k'`.  Linear independence is the linear disjointness of `F` and `k'` over `k`
-(Stichtenoth, Proposition 3.6.1(b)), which needs `k` exact in `F` and `k' / k` separable; spanning
-is the definition of the compositum. -/
+/-- *A basis of constants*: the {lean}`F`-basis of the compositum $`F' = F \cdot k'` given by the
+image of a {lean}`k`-basis of {lean}`k'`. Linear independence is the linear disjointness of
+{lean}`F` and {lean}`k'` over {lean}`k` (Stichtenoth, Proposition 3.6.1(b)), which needs {lean}`k`
+exact in {lean}`F` and $`k' / k` separable; spanning is the definition of the compositum. -/
 noncomputable def constantBasis {ι : Type*} (b : Basis ι k k') : Basis ι F F' :=
   Basis.mk (linearIndependent_algebraMap_comp_of_isIntegrallyClosedIn hex
     (fun i ↦ Algebra.IsSeparable.isSeparable k (b i)) b.linearIndependent)
@@ -247,7 +255,7 @@ theorem coe_constantBasis {ι : Type*} (b : Basis ι k k') :
   Basis.coe_mk _ _
 
 /-- The coordinates of a constant in a basis of constants are the images of its coordinates
-over `k`. -/
+over {lean}`k`. -/
 @[simp]
 theorem constantBasis_repr_algebraMap {ι : Type*} (b : Basis ι k k') (c : k') (i : ι) :
     (constantBasis hex h b).repr (algebraMap k' F' c) i = algebraMap k F (b.repr c i) := by
@@ -262,9 +270,9 @@ theorem constantBasis_repr_algebraMap {ι : Type*} (b : Basis ι k k') (c : k') 
       simp
   rw [hc, Basis.repr_linearCombination, Finsupp.mapRange_apply]
 
-/-- Raising to the power `q ^ n`, for `q` the exponential characteristic, raises the coordinates
-in a basis of constants to the power `q ^ n`, read off in the basis of constants given by the
-`q ^ n`-th powers of the original `k`-basis of `k'`. -/
+/-- Raising to the power $`q^n`, for {lean}`q` the exponential characteristic, raises the
+coordinates in a basis of constants to the power $`q^n`, read off in the basis of constants given by
+the $`q^n`-th powers of the original {lean}`k`-basis of {lean}`k'`. -/
 private theorem constantBasis_mapPowExpCharPowOfIsSeparable_repr_pow (q n : ℕ) [ExpChar k q]
     [ExpChar F' q] {ι : Type*} (b : Basis ι k k') (z : F') (i : ι) :
     (constantBasis hex h (b.mapPowExpCharPowOfIsSeparable q n)).repr (z ^ q ^ n) i =
@@ -283,17 +291,19 @@ private theorem constantBasis_mapPowExpCharPowOfIsSeparable_repr_pow (q n : ℕ)
   rw [hz, Basis.repr_linearCombination, Finsupp.mapRange_apply]
 
 include hex h in
-/-- **The constant field of a separable constant field extension** (Stichtenoth,
-Proposition 3.6.1(a)): if `k` is the exact constant field of `F` and `k' / k` is separable
-algebraic, then the compositum `F' = F · k'` has exact constant field `k'`.  Stichtenoth assumes
-`k` perfect; separability of `k' / k` is all that is needed.  For an inseparable `k' / k` the
-conclusion can fail: `k = 𝔽_p(t, u)` is exact in `F = k(x, y)` with `y ^ p = t * x ^ p + u`, but
-`y - t ^ (1/p) * x` is a `p`-th root of `u` in `F · k(t ^ (1/p))`.
+/-- *The constant field of a separable constant field extension* (Stichtenoth, Proposition
+3.6.1(a)): if {lean}`k` is the exact constant field of {lean}`F` and $`k' / k` is separable
+algebraic, then the compositum $`F' = F \cdot k'` has exact constant field {lean}`k'`. Stichtenoth
+assumes {lean}`k` perfect; separability of $`k' / k` is all that is needed. For an inseparable
+$`k' / k` the conclusion can fail: $`k = \mathbb{F}_p(t, u)` is exact in $`F = k(x, y)` with
+$`y^p = t \cdot x^p + u`, but $`y - t^{1/p} \cdot x` is a $`p`-th root of $`u` in
+$`F \cdot k(t^{1/p})`.
 
-Together with `TauCeti.IsFunctionField.of_constantCompositum_eq_top`, this makes `F · k' / k'` a
-function field with exact constant field for a separable algebraic `k' / k`, so that its genus,
-its places and their degrees are the ones the theory of constant field extensions compares with
-those of `F / k`. -/
+Together with
+{name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.Algebraic")}`TauCeti.IsFunctionField.of_constantCompositum_eq_top`,
+this makes $`F \cdot k' / k'` a function field with exact constant field for a separable algebraic
+$`k' / k`, so that its genus, its places and their degrees are the ones the theory of constant field
+extensions compares with those of $`F / k`. -/
 theorem _root_.IsIntegrallyClosedIn.of_constantCompositum_eq_top : IsIntegrallyClosedIn k' F' := by
   -- An element `z` algebraic over `k'` has a power `z ^ q ^ n` that is a constant. Raising to the
   -- power `q ^ n` carries a `k`-basis of the separable extension `k'` to another one, so the
@@ -329,11 +339,13 @@ theorem _root_.IsIntegrallyClosedIn.of_constantCompositum_eq_top : IsIntegrallyC
     ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
 
 include hex h in
-/-- **The trace of a constant is a constant**: for a finite separable extension of constants, the
-trace from `F' = F · k'` to `F` of a constant is the image of its trace from `k'` to `k`.
+/-- *The trace of a constant is a constant*: for a finite separable extension of constants, the
+trace from $`F' = F \cdot k'` to {lean}`F` of a constant is the image of its trace from {lean}`k'`
+to {lean}`k`.
 
-This is not a `simp` lemma: the base field `k` does not occur in the left-hand side, so `simp`
-cannot infer it (the `simpNF` linter rejects the lemma); use `rw`. -/
+This is not a {tactic}`simp` lemma: the base field {lean}`k` does not occur in the left-hand side,
+so {tactic}`simp` cannot infer it (the {name (full := Batteries.Linter.simpNF)}`simpNF` linter
+rejects the lemma); use {tactic}`rw`. -/
 theorem trace_algebraMap_of_constantCompositum_eq_top [FiniteDimensional k k'] (c : k') :
     Algebra.trace F F' (algebraMap k' F' c) = algebraMap k F (Algebra.trace k k' c) := by
   classical
@@ -345,8 +357,8 @@ theorem trace_algebraMap_of_constantCompositum_eq_top [FiniteDimensional k k'] (
     Algebra.leftMulMatrix_eq_repr_mul, constantBasis_apply, ← map_mul,
     constantBasis_repr_algebraMap]
 
-/-- The trace dual of a basis of constants is the basis of constants attached to the trace dual
-over `k`: the trace form of `F' / F` restricts on constants to the trace form of `k' / k`. -/
+/-- The trace dual of a basis of constants is the basis of constants attached to the trace dual over
+{lean}`k`: the trace form of $`F' / F` restricts on constants to the trace form of $`k' / k`. -/
 @[simp]
 theorem traceDual_constantBasis [FiniteDimensional k k'] [FiniteDimensional F F']
     [Algebra.IsSeparable F F'] {ι : Type*} [Finite ι] [DecidableEq ι] (b : Basis ι k k') :

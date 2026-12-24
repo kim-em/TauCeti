@@ -17,42 +17,46 @@ import TauCeti.FieldTheory.Finite.PowerSums
 import TauCeti.Algebra.CharP.PowerSum
 import TauCeti.Algebra.Polynomial.Div
 import TauCeti.Analysis.Fourier.FiniteAbelian.UniformDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation polynomials of a finite field
 
-Let `K` be a finite field with `q` elements and characteristic `p`. The polynomial `X ^ q - X`
-vanishes on `K`, so a polynomial `f` and its remainder modulo `X ^ q - X` define the same map
-`K → K`. The sum `∑ c, g(c)` is minus the coefficient of `X ^ (q - 1)` in the remainder of `g`.
-With the power sum criterion `TauCeti.FiniteField.injective_iff_sum_pow` for injectivity, this
-gives Hermite's criterion for permutation polynomials. Fourier analysis on the additive group gives
-a second criterion, by the sums `∑ c, ψ (f(c))` over the nontrivial additive characters `ψ`; it
-holds over every finite ring.
+Let $`K` be a finite field with $`q` elements and characteristic $`p`. The polynomial $`X^q - X`
+vanishes on $`K`, so a polynomial $`f` and its remainder modulo $`X^q - X` define the same map
+$`K \to K`. The sum $`\sum_c g(c)` is minus the coefficient of $`X^{q - 1}` in the remainder of
+$`g`. With the power sum criterion {name}`TauCeti.FiniteField.injective_iff_sum_pow` for
+injectivity, this gives Hermite's criterion for permutation polynomials. Fourier analysis on the
+additive group gives a second criterion, by the sums $`\sum_c \psi(f(c))` over the nontrivial
+additive characters $`\psi`; it holds over every finite ring.
 
 ## Main statements
 
-* `Polynomial.isPermutationPolynomial_modByMonic_iff`: `f` is a permutation polynomial of `K`
-  exactly when `f %ₘ (X ^ q - X)` is.
-* `Polynomial.eval_modByMonic_X_pow_fintypeCard_sub_X`: `f %ₘ (X ^ q - X)` and `f` agree on `K`.
-* `Polynomial.isPermutationPolynomial_modByMonic_fintypeCard_iff`: the reduction with
-  `Fintype.card K`.
-* `Polynomial.sum_eval_eq_neg_coeff_modByMonic`: `∑ c, g(c)` is minus the coefficient of
-  `X ^ (q - 1)` in `g %ₘ (X ^ q - X)`.
-* `Polynomial.isPermutationPolynomial_iff_hermite`: Hermite's criterion. `f` is a permutation
-  polynomial exactly when it has exactly one root in `K`, and for `1 ≤ t ≤ q - 2` with `p ∤ t`
-  the remainder of `f ^ t` modulo `X ^ q - X` has degree at most `q - 2`.
-* `Polynomial.isPermutationPolynomial_iff_natDegree_pow_modByMonic`: the second form, with the
-  root condition replaced by the condition that the remainder of `f ^ (q - 1)` has degree
-  `q - 1`.
-* `Polynomial.not_isPermutationPolynomial_of_natDegree_dvd_card_sub_one`: a polynomial whose
-  degree `d > 1` divides `q - 1` is not a permutation polynomial.
-* `Polynomial.isPermutationPolynomial_iff_sum_addChar`: over a finite ring, `f` is a permutation
-  polynomial exactly when `∑ c, ψ (f(c)) = 0` for every nontrivial additive character
-  `ψ : R → ℂ`.
+* {forward}`Polynomial.isPermutationPolynomial_modByMonic_iff`: $`f` is a permutation polynomial of
+  $`K` exactly when $`f \bmod (X^q - X)` is.
+* {forward}`Polynomial.eval_modByMonic_X_pow_fintypeCard_sub_X`: $`f \bmod (X^q - X)` and $`f` agree
+  on $`K`.
+* {forward}`Polynomial.isPermutationPolynomial_modByMonic_fintypeCard_iff`: the reduction with
+  {name}`Fintype.card` of $`K`.
+* {forward}`Polynomial.sum_eval_eq_neg_coeff_modByMonic`: $`\sum_c g(c)` is minus the coefficient of
+  $`X^{q - 1}` in $`g \bmod (X^q - X)`.
+* {forward}`Polynomial.isPermutationPolynomial_iff_hermite`: Hermite's criterion. $`f` is a
+  permutation polynomial exactly when it has exactly one root in $`K`, and for $`1 \le t \le q - 2`
+  with $`p \nmid t` the remainder of $`f^t` modulo $`X^q - X` has degree at most $`q - 2`.
+* {forward}`Polynomial.isPermutationPolynomial_iff_natDegree_pow_modByMonic`: the second form, with
+  the root condition replaced by the condition that the remainder of $`f^{q - 1}` has degree
+  $`q - 1`.
+* {forward}`Polynomial.not_isPermutationPolynomial_of_natDegree_dvd_card_sub_one`: a polynomial
+  whose degree $`d > 1` divides $`q - 1` is not a permutation polynomial.
+* {forward}`Polynomial.isPermutationPolynomial_iff_sum_addChar`: over a finite ring, $`f` is a
+  permutation polynomial exactly when $`\sum_c \psi(f(c)) = 0` for every nontrivial additive
+  character $`\psi : R \to \mathbb{C}`.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Encyclopedia of Mathematics and its
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Encyclopedia of Mathematics and its
   Applications 20, Cambridge University Press, 1997: Lemma 7.2, p. 348; Theorem 7.4 and
   Corollary 7.5, p. 349; Theorems 7.6 and 7.7, p. 350.
 -/
@@ -67,8 +71,8 @@ section Finite
 
 variable [Finite K]
 
-/-- Over a finite field `K` with `q` elements, the remainder of `f` modulo `X ^ q - X` takes the
-same values as `f`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, the remainder of {lean}`f` modulo $`X^q - X`
+takes the same values as {lean}`f`. -/
 @[simp]
 theorem eval_modByMonic_X_pow_card_sub_X (f : K[X]) (c : K) :
     (f %ₘ (X ^ Nat.card K - X)).eval c = f.eval c := by
@@ -78,8 +82,8 @@ theorem eval_modByMonic_X_pow_card_sub_X (f : K[X]) (c : K) :
   simpa only [eval₂_id] using
     eval₂_modByMonic_eq_self_of_root (f := RingHom.id K) (p := f) (by rwa [eval₂_id])
 
-/-- Over a finite field `K` with `q` elements, `f` is a permutation polynomial exactly when its
-remainder modulo `X ^ q - X` is. -/
+/-- Over a finite field {lean}`K` with $`q` elements, {lean}`f` is a permutation polynomial exactly
+when its remainder modulo $`X^q - X` is. -/
 @[simp]
 theorem isPermutationPolynomial_modByMonic_iff {f : K[X]} :
     IsPermutationPolynomial (f %ₘ (X ^ Nat.card K - X)) ↔ IsPermutationPolynomial f := by
@@ -91,22 +95,23 @@ section Fintype
 
 variable [Fintype K]
 
-/-- The form of `Polynomial.eval_modByMonic_X_pow_card_sub_X` with `Fintype.card K`, the simp
-normal form of `Nat.card K` when `K` has a `Fintype` instance. -/
+/-- The form of {name}`Polynomial.eval_modByMonic_X_pow_card_sub_X` with {lean}`Fintype.card K`, the
+simp normal form of {lean}`Nat.card K` when {lean}`K` has a {name}`Fintype` instance. -/
 @[simp]
 theorem eval_modByMonic_X_pow_fintypeCard_sub_X (f : K[X]) (c : K) :
     (f %ₘ (X ^ Fintype.card K - X)).eval c = f.eval c := by
   simpa only [Nat.card_eq_fintype_card] using eval_modByMonic_X_pow_card_sub_X f c
 
-/-- The form of `Polynomial.isPermutationPolynomial_modByMonic_iff` with `Fintype.card K`, the
-simp normal form of `Nat.card K` when `K` has a `Fintype` instance. -/
+/-- The form of {name}`Polynomial.isPermutationPolynomial_modByMonic_iff` with
+{lean}`Fintype.card K`, the simp normal form of {lean}`Nat.card K` when {lean}`K` has a
+{name}`Fintype` instance. -/
 @[simp]
 theorem isPermutationPolynomial_modByMonic_fintypeCard_iff {f : K[X]} :
     IsPermutationPolynomial (f %ₘ (X ^ Fintype.card K - X)) ↔ IsPermutationPolynomial f := by
   simpa only [Nat.card_eq_fintype_card] using isPermutationPolynomial_modByMonic_iff (f := f)
 
-/-- Over a finite field `K` with `q` elements, the sum `∑ c, g(c)` is minus the coefficient of
-`X ^ (q - 1)` in the remainder of `g` modulo `X ^ q - X`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, the sum $`\sum_c g(c)` is minus the
+coefficient of $`X^{q - 1}` in the remainder of {lean}`g` modulo $`X^q - X`. -/
 theorem sum_eval_eq_neg_coeff_modByMonic (g : K[X]) :
     ∑ c, g.eval c = -(g %ₘ (X ^ Fintype.card K - X)).coeff (Fintype.card K - 1) := by
   have hq := Fintype.one_lt_card (α := K)
@@ -114,8 +119,8 @@ theorem sum_eval_eq_neg_coeff_modByMonic (g : K[X]) :
   have := natDegree_modByMonic_X_pow_sub_X_lt g (Fintype.one_lt_card (α := K))
   exact TauCeti.FiniteField.sum_eval_of_natDegree_lt (by omega)
 
-/-- Over a finite field `K` with `q` elements, the remainder of `g` modulo `X ^ q - X` has degree
-at most `q - 2` exactly when `∑ c, g(c) = 0`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, the remainder of {lean}`g` modulo $`X^q - X`
+has degree at most $`q - 2` exactly when $`\sum_c g(c) = 0`. -/
 theorem degree_modByMonic_X_pow_card_sub_X_le_iff (g : K[X]) :
     (g %ₘ (X ^ Fintype.card K - X)).degree ≤ (Fintype.card K - 2 : ℕ) ↔ ∑ c, g.eval c = 0 := by
   have hq := Fintype.one_lt_card (α := K)
@@ -128,8 +133,8 @@ theorem degree_modByMonic_X_pow_card_sub_X_le_iff (g : K[X]) :
   · rwa [hm1]
   · exact coeff_eq_zero_of_natDegree_lt (by omega)
 
-/-- Over a finite field `K` with `q` elements, the remainder of `g` modulo `X ^ q - X` has degree
-`q - 1` exactly when `∑ c, g(c) ≠ 0`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, the remainder of {lean}`g` modulo $`X^q - X`
+has degree $`q - 1` exactly when $`\sum_c g(c) \ne 0`. -/
 theorem natDegree_modByMonic_X_pow_card_sub_X_eq_iff (g : K[X]) :
     (g %ₘ (X ^ Fintype.card K - X)).natDegree = Fintype.card K - 1 ↔ ∑ c, g.eval c ≠ 0 := by
   have hq := Fintype.one_lt_card (α := K)
@@ -148,10 +153,10 @@ section Finite
 
 variable [Finite K]
 
-/-- **Hermite's criterion, second form**: over a finite field `K` with `q` elements and
-characteristic `p`, `f` is a permutation polynomial exactly when the remainder of `f ^ (q - 1)`
-modulo `X ^ q - X` has degree `q - 1`, and for `1 ≤ t ≤ q - 2` with `p ∤ t` the remainder of
-`f ^ t` modulo `X ^ q - X` has degree at most `q - 2`. -/
+/-- *Hermite's criterion, second form*: over a finite field {lean}`K` with $`q` elements and
+characteristic $`p`, {lean}`f` is a permutation polynomial exactly when the remainder of
+$`f^{q - 1}` modulo $`X^q - X` has degree $`q - 1`, and for $`1 \le t \le q - 2` with $`p \nmid t`
+the remainder of $`f^t` modulo $`X^q - X` has degree at most $`q - 2`. -/
 theorem isPermutationPolynomial_iff_natDegree_pow_modByMonic {f : K[X]} :
     IsPermutationPolynomial f ↔
       ((f ^ (Nat.card K - 1)) %ₘ (X ^ Nat.card K - X)).natDegree = Nat.card K - 1 ∧
@@ -167,10 +172,10 @@ theorem isPermutationPolynomial_iff_natDegree_pow_modByMonic {f : K[X]} :
   exact ⟨fun ⟨h0, h1⟩ ↦ ⟨h1, fun t _ ht _ ↦ h0 t (by omega)⟩,
     fun ⟨h1, h0⟩ ↦ ⟨TauCeti.sum_pow_eq_zero_of_not_dvd (ringChar K) h0, h1⟩⟩
 
-/-- **Hermite's criterion**: over a finite field `K` with `q` elements and characteristic `p`,
-`f` is a permutation polynomial exactly when `f` has exactly one root in `K`, and for
-`1 ≤ t ≤ q - 2` with `p ∤ t` the remainder of `f ^ t` modulo `X ^ q - X` has degree at most
-`q - 2`. -/
+/-- *Hermite's criterion*: over a finite field {lean}`K` with $`q` elements and characteristic $`p`,
+{lean}`f` is a permutation polynomial exactly when {lean}`f` has exactly one root in {lean}`K`, and
+for $`1 \le t \le q - 2` with $`p \nmid t` the remainder of $`f^t` modulo $`X^q - X` has degree at
+most $`q - 2`. -/
 theorem isPermutationPolynomial_iff_hermite {f : K[X]} :
     IsPermutationPolynomial f ↔
       (∃! c : K, f.eval c = 0) ∧
@@ -190,8 +195,8 @@ theorem isPermutationPolynomial_iff_hermite {f : K[X]} :
   simp only [Nat.card_eq_fintype_card, natDegree_modByMonic_X_pow_card_sub_X_eq_iff, eval_pow, h]
   simp [Finset.sum_sub_distrib]
 
-/-- Over a finite field `K` with `q` elements, a polynomial `f` whose degree `d > 1` divides
-`q - 1` is not a permutation polynomial (Lidl and Niederreiter, Corollary 7.5). -/
+/-- Over a finite field {lean}`K` with $`q` elements, a polynomial {lean}`f` whose degree $`d > 1`
+divides $`q - 1` is not a permutation polynomial (Lidl and Niederreiter, Corollary 7.5). -/
 theorem not_isPermutationPolynomial_of_natDegree_dvd_card_sub_one {f : K[X]}
     (hd : 1 < f.natDegree) (hdvd : f.natDegree ∣ Nat.card K - 1) :
     ¬ IsPermutationPolynomial f := by
@@ -213,9 +218,9 @@ theorem not_isPermutationPolynomial_of_natDegree_dvd_card_sub_one {f : K[X]}
 
 end Finite
 
-/-- **The criterion by additive characters**: over a finite ring `R`, in particular over a finite
-field, `f` is a permutation polynomial exactly when `∑ c, ψ (f(c)) = 0` for every nontrivial
-additive character `ψ : R → ℂ` (Lidl and Niederreiter, Theorem 7.7). -/
+/-- *The criterion by additive characters*: over a finite ring {lean}`R`, in particular over a
+finite field, {lean}`f` is a permutation polynomial exactly when $`\sum_c \psi(f(c)) = 0` for every
+nontrivial additive character $`\psi : R \to \mathbb{C}` (Lidl and Niederreiter, Theorem 7.7). -/
 theorem isPermutationPolynomial_iff_sum_addChar {R : Type*} [Ring R] [Finite R] {f : R[X]} :
     IsPermutationPolynomial f ↔ ∀ ψ : AddChar R ℂ, ψ ≠ 1 → ∑ᶠ c, ψ (f.eval c) = 0 := by
   have := Fintype.ofFinite R

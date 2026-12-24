@@ -8,47 +8,54 @@ module
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Module
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # The cyclotomic completion of a polynomial module: checks
 
 The completion of the zero module is zero, and so is every completion without positive orders.
 
-The completion of the module `ℤ[q]` at the single order `1` is not discrete, as every neighborhood
-`f ℤ[q]^{1}` of zero contains the nonzero vector `f`. The geometric series `∑ (q - 1) ^ n` of
-vectors converges in it, as all but finitely many of its terms vanish modulo each index.
+The completion of the module $`\mathbb{Z}[q]` at the single order $`1` is not discrete, as every
+neighborhood $`f \mathbb{Z}[q]^1` of zero contains the nonzero vector $`f`. The geometric series
+$`\sum_n (q - 1)^n` of vectors converges in it, as all but finitely many of its terms vanish modulo
+each index.
 
-Over `ℤ`, for the module `ℤ` and the single order `1`, the cyclotomic index consists of the powers
-of `Φ₁ = q - 1`, so the completion `ℤ[q]^{1}` is the limit of the quotients of `ℤ[q]` by the powers
-of `q - 1`. The polynomial map sends a vector of `ℤ[q]` into it:
+Over $`\mathbb{Z}`, for the module $`\mathbb{Z}` and the single order $`1`, the cyclotomic index
+consists of the powers of $`\Phi_1 = q - 1`, so the completion $`\mathbb{Z}[q]^1` is the limit of
+the quotients of $`\mathbb{Z}[q]` by the powers of $`q - 1`. The polynomial map sends a vector of
+$`\mathbb{Z}[q]` into it:
 
-* the vector `q - 1` projects to zero modulo `q - 1`, so it is `q - 1` times an element of the
-  completion, but it is not `(q - 1) ^ 2` times one, as its projection modulo `(q - 1) ^ 2` is
+* the vector $`q - 1` projects to zero modulo $`q - 1`, so it is $`q - 1` times an element of the
+  completion, but it is not $`(q - 1)^2` times one, as its projection modulo $`(q - 1)^2` is
   nonzero;
-* the projection modulo `(q - 1) ^ 2` retains the constant vector `7`, the degree-one vector `3q`
-  and the affine vector `1 - q`.
+* the projection modulo $`(q - 1)^2` retains the constant vector $`7`, the degree-one vector $`3q`
+  and the affine vector $`1 - q`.
 
-For the module `ℤ` itself, the scalar-module comparison identifies the completion of `ℤ[q]` with the
-ring completion. It sends the constant vector `r`, the degree-one vector `q` and the degree-two
-vector `q²` to the images of the polynomials `C r`, `q` and `q²`, and `1` back to the constant
-vector `1`. It works coordinatewise: a vector whose projection modulo `f` is the class of the
-constant vector `1` goes to an element with residue `1` modulo `f`, and the projection modulo `f`
-of the inverse comparison of an element depends only on its residue modulo `f`.
+For the module $`\mathbb{Z}` itself, the scalar-module comparison identifies the completion of
+$`\mathbb{Z}[q]` with the ring completion. It sends the constant vector $`r`, the degree-one vector
+$`q` and the degree-two vector $`q^2` to the images of the polynomials $`C(r)`, $`q` and $`q^2`, and
+$`1` back to the constant vector $`1`. It works coordinatewise: a vector whose projection modulo
+$`f` is the class of the constant vector $`1` goes to an element with residue $`1` modulo $`f`, and
+the projection modulo $`f` of the inverse comparison of an element depends only on its residue
+modulo $`f`.
 
-In every completion of `ℤ[q]`, multiplication by `2` in the completed ring sends the constant vector
-`3` to `6`, the degree-one vector `-2q` to `-4q` and the degree-two vector `5q²` to `10q²`.
+In every completion of $`\mathbb{Z}[q]`, multiplication by $`2` in the completed ring sends the
+constant vector $`3` to $`6`, the degree-one vector $`-2q` to $`-4q` and the degree-two vector
+$`5q^2` to $`10q^2`.
 
 The induced maps and order restriction preserve polynomial vectors and compose correctly:
 
-* the map induced by the inclusion `ℤ → ℚ` sends the integral vector `-3q` to the rational vector
-  `-3q`, and mapping along multiplication by `2` and then by `3` is mapping along multiplication by
-  `6`;
-* restriction from the orders `{1, 2}` to `{1}` retains the constant vector `7`, the degree-one
-  vector `-3q` and the degree-two vector `5q²`, and it sends `q + 1` times the constant vector `7`
-  to `q + 1` times the constant vector `7`, as it is semilinear over the restriction of the
-  completed rings;
-* restricting from `{1, 2, 3}` to `{1, 2}` and then to `{1}` is restricting to `{1}` directly, and
-  restriction from `{1, 2}` to `{1}` after the map induced by `ℤ → ℚ` sends the integral constant
-  vector `7` to the rational constant vector `7`.
+* the map induced by the inclusion $`\mathbb{Z} \to \mathbb{Q}` sends the integral vector $`-3q` to
+  the rational vector $`-3q`, and mapping along multiplication by $`2` and then by $`3` is mapping
+  along multiplication by $`6`;
+* restriction from the orders $`\{1, 2\}` to $`\{1\}` retains the constant vector $`7`, the
+  degree-one vector $`-3q` and the degree-two vector $`5q^2`, and it sends $`q + 1` times the
+  constant vector $`7` to $`q + 1` times the constant vector $`7`, as it is semilinear over the
+  restriction of the completed rings;
+* restricting from $`\{1, 2, 3\}` to $`\{1, 2\}` and then to $`\{1\}` is restricting to $`\{1\}`
+  directly, and restriction from $`\{1, 2\}` to $`\{1\}` after the map induced by
+  $`\mathbb{Z} \to \mathbb{Q}` sends the integral constant vector $`7` to the rational constant
+  vector $`7`.
 -/
 
 open Polynomial PolynomialModule TauCeti PolyFamilyLimitModule

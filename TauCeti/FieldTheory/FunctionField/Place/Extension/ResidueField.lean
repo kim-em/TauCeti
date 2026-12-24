@@ -13,73 +13,81 @@ import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import Mathlib.FieldTheory.PurelyInseparable.Tower
 -- Proof-only: linear disjointness transports linear independence of the constants.
 import TauCeti.FieldTheory.IntermediateField.LinearDisjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue field extensions of places and the relative degree
 
-Let `F' / k'` be a field extension lying over `F / k`, with `F'` algebraic over `F`, and let `P'`
-be a place of `F' / k'` lying over `P = P'.restrict k F` of `F / k`. The valuation ring `𝒪_P` maps
-locally into `𝒪_{P'}`, inducing an algebraic extension of residue fields `F_P ⊆ F'_{P'}`. The
-**relative degree** `f(P' ∣ P)` is defined as `Module.finrank F_P F'_{P'}`, so it equals
-`[F'_{P'} : F_P]` when `F'_{P'} / F_P` is finite and takes the `Module.finrank` junk value `0`
-when `F'_{P'} / F_P` is infinite.
+Let $`F' / k'` be a field extension lying over $`F / k`, with $`F'` algebraic over $`F`, and let
+$`P'` be a place of $`F' / k'` lying over $`P = P'|_{F}` of $`F / k`. The valuation ring
+$`\mathcal{O}_P` maps locally into $`\mathcal{O}_{P'}`, inducing an algebraic extension of residue
+fields $`F_P \subseteq F'_{P'}`. The *relative degree* $`f(P' \mid P)` is defined as
+{name}`Module.finrank` of $`F'_{P'}` over $`F_P`, so it equals $`[F'_{P'} : F_P]` when
+$`F'_{P'} / F_P` is finite and takes the {name}`Module.finrank` junk value $`0` when
+$`F'_{P'} / F_P` is infinite.
 
-When the constant field grows from `k` to `k'`, comparing the two towers `k ⊆ k' ⊆ F'_{P'}` and
-`k ⊆ F_P ⊆ F'_{P'}` gives the cross-multiplied degree identity
-`[k' : k] · deg P' = f(P' ∣ P) · deg P` (so for finite `k' / k`, `deg P'` is `f(P' ∣ P) · deg P`
-divided by `[k' : k]`; when `k' / k` is infinite both sides vanish under `Module.finrank`). This
-file also records the separability and linear disjointness properties of the residue field
-extension under constant field extensions, including the multiplication map `F_P ⊗[k] k' → F'_{P'}`
-and its injectivity when `k' / k` is purely inseparable and `F_P / k` is separable.
+When the constant field grows from $`k` to $`k'`, comparing the two towers
+$`k \subseteq k' \subseteq F'_{P'}` and $`k \subseteq F_P \subseteq F'_{P'}` gives the
+cross-multiplied degree identity $`[k' : k] \cdot \deg P' = f(P' \mid P) \cdot \deg P` (so for
+finite $`k' / k`, $`\deg P'` is $`f(P' \mid P) \cdot \deg P` divided by $`[k' : k]`; when $`k' / k`
+is infinite both sides vanish under {name}`Module.finrank`). This file also records the separability
+and linear disjointness properties of the residue field extension under constant field extensions,
+including the multiplication map $`F_P \otimes_{k} k' \to F'_{P'}` and its injectivity when
+$`k' / k` is purely inseparable and $`F_P / k` is separable.
 
-The linear-independence bound `e(P' ∣ P) · f(P' ∣ P) ≤ [F' : F]` and finiteness of `F'_{P'} / F_P`
-for finite `F' / F` are proved in
-`TauCeti/FieldTheory/FunctionField/Place/Extension/Independence.lean`.
+The linear-independence bound $`e(P' \mid P) \cdot f(P' \mid P) \le [F' : F]` and finiteness of
+$`F'_{P'} / F_P` for finite $`F' / F` are proved in
+{module -checked}`TauCeti.FieldTheory.FunctionField.Place.Extension.Independence`.
 
 ## Main definitions
 
-* `TauCeti.Place.relativeDegree`: the relative degree `f(P' ∣ P) = Module.finrank F_P F'_{P'}`
-  (`0` when `F'_{P'} / F_P` is infinite).
-* `TauCeti.Place.integersAlgebraBase`: the `k`-algebra structure on `𝒪_{P'}` through the constants
-  `k'`, to be installed locally with `TauCeti.Place.isScalarTower_integersAlgebraBase` and
-  `TauCeti.Place.isScalarTower_integers_restrict`.
-* `TauCeti.Place.residueFieldMulMap`: the multiplication map `F_P ⊗[k] k' → F'_{P'}`, surjective
-  exactly when the constants span `F'_{P'}` over `F_P`
-  (`TauCeti.Place.residueFieldMulMap_surjective_iff`) and injective for purely inseparable `k' / k`
-  at a place with residue field separable over `k`
-  (`TauCeti.Place.residueFieldMulMap_injective_of_isPurelyInseparable`).
+* {forward}`TauCeti.Place.relativeDegree`: the relative degree $`f(P' \mid P)`, the
+  {name}`Module.finrank` of $`F'_{P'}` over $`F_P` ($`0` when $`F'_{P'} / F_P` is infinite).
+* {forward}`TauCeti.Place.integersAlgebraBase`: the $`k`-algebra structure on $`\mathcal{O}_{P'}`
+  through the constants $`k'`, to be installed locally with
+  {forward}`TauCeti.Place.isScalarTower_integersAlgebraBase` and
+  {forward}`TauCeti.Place.isScalarTower_integers_restrict`.
+* {forward}`TauCeti.Place.residueFieldMulMap`: the multiplication map
+  $`F_P \otimes_{k} k' \to F'_{P'}`, surjective exactly when the constants span $`F'_{P'}` over
+  $`F_P` ({forward}`TauCeti.Place.residueFieldMulMap_surjective_iff`) and injective for purely
+  inseparable $`k' / k` at a place with residue field separable over $`k`
+  ({forward}`TauCeti.Place.residueFieldMulMap_injective_of_isPurelyInseparable`).
 
 ## Main results
 
-* `TauCeti.Place.isAlgebraic_residueField_restrict`: the residue extension of an integral
+* {forward}`TauCeti.Place.isAlgebraic_residueField_restrict`: the residue extension of an integral
   extension of places is algebraic.
-* `TauCeti.Place.one_le_relativeDegree`: `1 ≤ f(P' ∣ P)` when the residue extension `F'_{P'} / F_P`
-  is finite-dimensional.
-* `TauCeti.Place.relativeDegree_self`: along the identity extension, `f(P ∣ P) = 1`.
-* `TauCeti.Place.finrank_mul_degree_eq_relativeDegree_mul_degree_restrict`:
-  `[k' : k] · deg P' = f(P' ∣ P) · deg P`, the comparison of the degrees of `P'` and of the place
-  it lies over.
-* `TauCeti.Place.isSeparable_residueField_of_isSeparable_restrict`: residue fields separable over
-  the constants stay separable over the enlarged constants when the residue extension is
-  separable.
-* `TauCeti.Place.linearIndependent_algebraMap_residueField_of_isPurelyInseparable`: for purely
-  inseparable `k' / k`, a residue field separable over `k` stays linearly disjoint from `k'`.
-* `TauCeti.Place.linearIndependent_algebraMap_constants_of_isPurelyInseparable`: the same linear
-  disjointness, read the other way: constants independent over `k` stay independent over `F_P`.
-* `TauCeti.Place.degree_restrict_le_degree_of_isPurelyInseparable`: for purely inseparable
-  `k' / k`, a place with residue field separable over `k` has degree at most that of any place
-  above it (when `F'_{P'}` is finite over `k'`).
-* `TauCeti.Place.algebraMap_residueField_algebraMap`: the two routes from `k` into `F'_{P'}`,
-  through `F_P` and through `k'`, agree.
-* `TauCeti.Place.not_isSeparable_residueField_of_degree_eq_one`: over a place of degree one, the
-  residue extension is not separable once the constants `k'` contain a purely inseparable element
-  outside `k`.
-* `TauCeti.Place.isSeparable_residueField_iff_of_degree_eq_one`: at a rational place over a
+* {forward}`TauCeti.Place.one_le_relativeDegree`: $`1 \le f(P' \mid P)` when the residue extension
+  $`F'_{P'} / F_P` is finite-dimensional.
+* {forward}`TauCeti.Place.relativeDegree_self`: along the identity extension, $`f(P \mid P) = 1`.
+* {forward}`TauCeti.Place.finrank_mul_degree_eq_relativeDegree_mul_degree_restrict`:
+  $`[k' : k] \cdot \deg P' = f(P' \mid P) \cdot \deg P`, the comparison of the degrees of $`P'` and
+  of the place it lies over.
+* {forward}`TauCeti.Place.isSeparable_residueField_of_isSeparable_restrict`: residue fields
+  separable over the constants stay separable over the enlarged constants when the residue extension
+  is separable.
+* {forward}`TauCeti.Place.linearIndependent_algebraMap_residueField_of_isPurelyInseparable`: for
+  purely inseparable $`k' / k`, a residue field separable over $`k` stays linearly disjoint from
+  $`k'`.
+* {forward}`TauCeti.Place.linearIndependent_algebraMap_constants_of_isPurelyInseparable`: the same
+  linear disjointness, read the other way: constants independent over $`k` stay independent over
+  $`F_P`.
+* {forward}`TauCeti.Place.degree_restrict_le_degree_of_isPurelyInseparable`: for purely inseparable
+  $`k' / k`, a place with residue field separable over $`k` has degree at most that of any place
+  above it (when $`F'_{P'}` is finite over $`k'`).
+* {forward}`TauCeti.Place.algebraMap_residueField_algebraMap`: the two routes from $`k` into
+  $`F'_{P'}`, through $`F_P` and through $`k'`, agree.
+* {forward}`TauCeti.Place.not_isSeparable_residueField_of_degree_eq_one`: over a place of degree
+  one, the residue extension is not separable once the constants $`k'` contain a purely inseparable
+  element outside $`k`.
+* {forward}`TauCeti.Place.isSeparable_residueField_iff_of_degree_eq_one`: at a rational place over a
   rational place, the residue extension is separable exactly when the constant extension is.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1.
 -/
 
@@ -103,14 +111,14 @@ section ResidueField
 
 variable (k F) (P' : Place k' F') [Algebra.IsIntegral F F']
 
-/-- The valuation of the restricted place extends along `F → F'`; hence Mathlib's generic
+/-- The valuation of the restricted place extends along $`F \to F'`; hence Mathlib's generic
 valuation-extension API supplies the valuation-ring algebra map, its locality, and the induced
 residue-field extension. -/
 instance instHasExtensionValuation :
     Valuation.HasExtension (P'.restrict k F).valuation P'.valuation where
   val_isEquiv_comap := ((restrict_eq_iff_isEquiv_comap k F P' (P'.restrict k F)).mp rfl).symm
 
-/-- The valuation ring of the restriction is carried into the valuation ring of `P'`, so the
+/-- The valuation ring of the restriction is carried into the valuation ring of {lean}`P'`, so the
 latter is an algebra over the former. -/
 noncomputable instance instAlgebraIntegers : Algebra (P'.restrict k F).integers P'.integers :=
   (((algebraMap F F').comp (algebraMap (P'.restrict k F).integers F)).codRestrict
@@ -125,7 +133,8 @@ section
 
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
-/-- The valuation-ring extension `𝒪_P ⊆ 𝒪_{P'}` forms a scalar tower inside `F'`. -/
+/-- The valuation-ring extension $`\mathcal{O}_P \subseteq \mathcal{O}_{P'}` forms a scalar tower
+inside {lean}`F'`. -/
 instance isScalarTower_restrict_integers_field :
     IsScalarTower (P'.restrict k F).integers P'.integers F' :=
   IsScalarTower.of_algebraMap_eq fun x ↦ by
@@ -135,7 +144,7 @@ instance isScalarTower_restrict_integers_field :
 end
 
 /-- The valuation-ring algebra map is local, so it induces the residue-field extension used by
-`relativeDegree`. -/
+{forward}`relativeDegree`. -/
 instance instIsLocalHomIntegers :
     IsLocalHom (algebraMap (P'.restrict k F).integers P'.integers) where
   map_nonunit a ha := by
@@ -144,10 +153,10 @@ instance instIsLocalHomIntegers :
     exact (Valuation.HasExtension.val_map_eq_one_iff _ _ _).mp ha
 
 open Polynomial in
-/-- The residue field of a place is algebraic over the residue field of the place below it, for
-any integral extension `F' / F`. The minimal polynomial over `F` of `y ∈ 𝒪_{P'}`, normalized so
-that its coefficients lie in `𝒪_P` and one of them is a unit, reduces to a nonzero polynomial
-over `F_P` vanishing at the residue of `y`. -/
+/-- The residue field of a place is algebraic over the residue field of the place below it, for any
+integral extension $`F' / F`. The minimal polynomial over {lean}`F` of $`y \in \mathcal{O}_{P'}`,
+normalized so that its coefficients lie in $`\mathcal{O}_P` and one of them is a unit, reduces to a
+nonzero polynomial over $`F_P` vanishing at the residue of $`y`. -/
 instance isAlgebraic_residueField_restrict :
     Algebra.IsAlgebraic (P'.restrict k F).ResidueField P'.ResidueField := by
   refine ⟨fun x ↦ ?_⟩
@@ -186,9 +195,10 @@ instance isAlgebraic_residueField_restrict :
     rw [aeval_map_algebraMap, ← IsLocalRing.ResidueField.algebraMap_eq, aeval_algebraMap_apply,
       hy, map_zero]
 
-/-- The **relative degree** `f(P' ∣ P)` of a place `P'` of `F' / k'` over the place `P` of `F / k`
-it lies over (Stichtenoth, Definition 3.1.5), defined as `Module.finrank F_P F'_{P'}` (hence `0`
-when the residue field extension `F'_{P'} / F_P` is infinite). -/
+/-- The *relative degree* $`f(P' \mid P)` of a place {lean}`P'` of $`F' / k'` over the place $`P` of
+$`F / k` it lies over (Stichtenoth, Definition 3.1.5), defined as {name}`Module.finrank` of
+$`F'_{P'}` over $`F_P` (hence $`0` when the residue field extension $`F'_{P'} / F_P` is infinite).
+-/
 noncomputable def relativeDegree : ℕ :=
   Module.finrank (P'.restrict k F).ResidueField P'.ResidueField
 
@@ -205,24 +215,24 @@ theorem one_le_relativeDegree
   Module.finrank_pos
 
 omit [Algebra k F'] [IsScalarTower k k' F'] in
-/-- Through the constants `k'`, the valuation ring of `P'` is a `k`-algebra. This is not an
-instance: for `k = k'` it would compete with the constant-field algebra of `P'`. Use it as a local
-instance together with `isScalarTower_integersAlgebraBase` and
-`isScalarTower_integers_restrict`. -/
+/-- Through the constants {lean}`k'`, the valuation ring of {lean}`P'` is a {lean}`k`-algebra. This
+is not an instance: for $`k = k'` it would compete with the constant-field algebra of {lean}`P'`.
+Use it as a local instance together with {forward}`isScalarTower_integersAlgebraBase` and
+{forward}`isScalarTower_integers_restrict`. -/
 noncomputable abbrev integersAlgebraBase : Algebra k P'.integers :=
   ((algebraMap k' P'.integers).comp (algebraMap k k')).toAlgebra
 
 omit [Algebra k F'] [IsScalarTower k k' F'] in
-/-- The `k`-algebra `integersAlgebraBase` on the valuation ring of `P'` factors through the
-constants `k'`. -/
+/-- The {lean}`k`-algebra {name}`integersAlgebraBase` on the valuation ring of {lean}`P'` factors
+through the constants {lean}`k'`. -/
 theorem isScalarTower_integersAlgebraBase :
     letI := integersAlgebraBase k P'
     IsScalarTower k k' P'.integers :=
   letI := integersAlgebraBase k P'
   .of_algebraMap_eq fun _ ↦ rfl
 
-/-- The `k`-algebra `integersAlgebraBase` on the valuation ring of `P'` is compatible with the
-valuation ring of the place below. -/
+/-- The {lean}`k`-algebra {name}`integersAlgebraBase` on the valuation ring of {lean}`P'` is
+compatible with the valuation ring of the place below. -/
 theorem isScalarTower_integers_restrict :
     letI := integersAlgebraBase k P'
     IsScalarTower k (P'.restrict k F).integers P'.integers := by
@@ -233,14 +243,15 @@ theorem isScalarTower_integers_restrict :
     IsScalarTower.algebraMap_apply k k' P'.integers, coe_algebraMap_constants,
     ← IsScalarTower.algebraMap_apply k k' F']
 
-/-- **The degree of a place and the degree of the place below it** (Stichtenoth, Section III.1):
-the residue field `F'_{P'}` sits in the two towers `k ⊆ k' ⊆ F'_{P'}` and `k ⊆ F_P ⊆ F'_{P'}`,
-whose successive degrees are `[k' : k]`, `deg P'` and `deg P`, `f(P' ∣ P)`.  Comparing them gives
-`[k' : k] · deg P' = f(P' ∣ P) · deg P`.
+/-- *The degree of a place and the degree of the place below it* (Stichtenoth, Section III.1): the
+residue field $`F'_{P'}` sits in the two towers $`k \subseteq k' \subseteq F'_{P'}` and
+$`k \subseteq F_P \subseteq F'_{P'}`, whose successive degrees are $`[k' : k]`, $`\deg P'` and
+$`\deg P`, $`f(P' \mid P)`. Comparing them gives
+$`[k' : k] \cdot \deg P' = f(P' \mid P) \cdot \deg P`.
 
-The factor `[k' : k]` is mandatory and the identity is stated cross-multiplied: for a finite
-constant extension `k' / k`, `deg P'` falls short of `f(P' ∣ P) · deg P` by exactly that factor
-(whereas if `k' / k` is infinite, `Module.finrank k k' = 0` and both sides vanish). -/
+The factor $`[k' : k]` is mandatory and the identity is stated cross-multiplied: for a finite
+constant extension $`k' / k`, $`\deg P'` falls short of $`f(P' \mid P) \cdot \deg P` by exactly that
+factor (whereas if $`k' / k` is infinite, {lean}`Module.finrank k k' = 0` and both sides vanish). -/
 theorem finrank_mul_degree_eq_relativeDegree_mul_degree_restrict :
     Module.finrank k k' * P'.degree = relativeDegree k F P' * (P'.restrict k F).degree := by
   -- The residue field of `P'` is a `k`-algebra through the constants `k'` of `F'`.
@@ -252,9 +263,9 @@ theorem finrank_mul_degree_eq_relativeDegree_mul_degree_restrict :
     mul_comm (Module.finrank (P'.restrict k F).ResidueField P'.ResidueField),
     Module.finrank_mul_finrank k (P'.restrict k F).ResidueField P'.ResidueField]
 
-/-- **Separable residue fields stay separable over the enlarged constants**: if the residue field
-of the place below `P'` is separable over `k` and `F'_{P'}` is separable over it, then `F'_{P'}` is
-separable over `k'`. -/
+/-- *Separable residue fields stay separable over the enlarged constants*: if the residue field of
+the place below {lean}`P'` is separable over {lean}`k` and $`F'_{P'}` is separable over it, then
+$`F'_{P'}` is separable over {lean}`k'`. -/
 theorem isSeparable_residueField_of_isSeparable_restrict
     [Algebra.IsSeparable k (P'.restrict k F).ResidueField]
     [Algebra.IsSeparable (P'.restrict k F).ResidueField P'.ResidueField] :
@@ -265,10 +276,10 @@ theorem isSeparable_residueField_of_isSeparable_restrict
   have := Algebra.IsSeparable.trans k (P'.restrict k F).ResidueField P'.ResidueField
   exact Algebra.isSeparable_tower_top_of_isSeparable k k' P'.ResidueField
 
-/-- **A separable residue field stays linearly disjoint from purely inseparable constants**: if
-`k' / k` is purely inseparable and the residue field `F_P` of the place `P` below `P'` is separable
-over `k`, then a family of `F_P` linearly independent over `k` stays linearly independent over
-`k'` in `F'_{P'}`. -/
+/-- *A separable residue field stays linearly disjoint from purely inseparable constants*: if
+$`k' / k` is purely inseparable and the residue field $`F_P` of the place $`P` below {lean}`P'` is
+separable over {lean}`k`, then a family of $`F_P` linearly independent over {lean}`k` stays linearly
+independent over {lean}`k'` in $`F'_{P'}`. -/
 theorem linearIndependent_algebraMap_residueField_of_isPurelyInseparable
     [IsPurelyInseparable k k'] [Algebra.IsSeparable k (P'.restrict k F).ResidueField] {ι : Type*}
     {b : ι → (P'.restrict k F).ResidueField} (hb : LinearIndependent k b) :
@@ -283,12 +294,12 @@ theorem linearIndependent_algebraMap_residueField_of_isPurelyInseparable
     (fun i ↦ (Algebra.IsSeparable.isSeparable k (b i)).map φ φ.injective)
     (hb.map' φ.toLinearMap (LinearMap.ker_eq_bot.mpr φ.injective))
 
-/-- **Purely inseparable constants stay linearly disjoint from a separable residue field**: if
-`k' / k` is purely inseparable and the residue field `F_P` of the place `P` below `P'` is separable
-over `k`, then constants linearly independent over `k` have residues linearly independent over
-`F_P`. This is the other side of
-`TauCeti.Place.linearIndependent_algebraMap_residueField_of_isPurelyInseparable`: the image of
-`F_P` in `F'_{P'}` and the constants are linearly disjoint over `k`. -/
+/-- *Purely inseparable constants stay linearly disjoint from a separable residue field*: if
+$`k' / k` is purely inseparable and the residue field $`F_P` of the place $`P` below {lean}`P'` is
+separable over {lean}`k`, then constants linearly independent over {lean}`k` have residues linearly
+independent over $`F_P`. This is the other side of
+{name}`TauCeti.Place.linearIndependent_algebraMap_residueField_of_isPurelyInseparable`: the image of
+$`F_P` in $`F'_{P'}` and the constants are linearly disjoint over {lean}`k`. -/
 theorem linearIndependent_algebraMap_constants_of_isPurelyInseparable
     [IsPurelyInseparable k k'] [Algebra.IsSeparable k (P'.restrict k F).ResidueField] {ι : Type*}
     {b : ι → k'} (hb : LinearIndependent k b) :
@@ -303,11 +314,12 @@ theorem linearIndependent_algebraMap_constants_of_isPurelyInseparable
   exact IntermediateField.LinearDisjoint.linearIndependent_algebraMap_comp
     (φ.fieldRange.linearDisjoint_of_isPurelyInseparable_of_isSeparable k') hb
 
-/-- The **multiplication map of the residue fields**: the `F_P`-algebra map
-`F_P ⊗[k] k' → F'_{P'}`, `a ⊗ c ↦ a · c`, from the fibre of `k' / k` over the residue field `F_P`
-of the place below `P'`. It is surjective exactly when the residues of the constants span
-`F'_{P'}` over `F_P` (`TauCeti.Place.residueFieldMulMap_surjective_iff`), and then `F'_{P'}` is
-the quotient of the fibre by its kernel. -/
+/-- The *multiplication map of the residue fields*: the $`F_P`-algebra map
+$`F_P \otimes_{k} k' \to F'_{P'}`, $`a \otimes c \mapsto a \cdot c`, from the fibre of $`k' / k`
+over the residue field $`F_P` of the place below {lean}`P'`. It is surjective exactly when the
+residues of the constants span $`F'_{P'}` over $`F_P`
+({forward}`TauCeti.Place.residueFieldMulMap_surjective_iff`), and then $`F'_{P'}` is the quotient of
+the fibre by its kernel. -/
 noncomputable def residueFieldMulMap :
     (P'.restrict k F).ResidueField ⊗[k] k' →ₐ[(P'.restrict k F).ResidueField] P'.ResidueField :=
   letI := integersAlgebraBase k P'
@@ -316,7 +328,8 @@ noncomputable def residueFieldMulMap :
   AlgHom.liftEquiv k (P'.restrict k F).ResidueField k' P'.ResidueField
     (IsScalarTower.toAlgHom k k' P'.ResidueField)
 
-/-- The multiplication map sends `a ⊗ c` to the product of `a` and the residue of `c`. -/
+/-- The multiplication map sends $`a \otimes c` to the product of {lean}`a` and the residue of
+{lean}`c`. -/
 @[simp]
 theorem residueFieldMulMap_tmul (a : (P'.restrict k F).ResidueField) (c : k') :
     residueFieldMulMap k F P' (a ⊗ₜ c) =
@@ -327,8 +340,8 @@ theorem residueFieldMulMap_tmul (a : (P'.restrict k F).ResidueField) (c : k') :
   have := isScalarTower_integers_restrict k F P'
   rw [residueFieldMulMap, AlgHom.liftEquiv_tmul, IsScalarTower.coe_toAlgHom', Algebra.smul_def]
 
-/-- The multiplication map `F_P ⊗[k] k' → F'_{P'}` is surjective exactly when the residues of the
-constants span `F'_{P'}` over `F_P`. -/
+/-- The multiplication map $`F_P \otimes_{k} k' \to F'_{P'}` is surjective exactly when the residues
+of the constants span $`F'_{P'}` over $`F_P`. -/
 theorem residueFieldMulMap_surjective_iff :
     Function.Surjective (residueFieldMulMap k F P') ↔
       Submodule.span (P'.restrict k F).ResidueField (Set.range (algebraMap k' P'.ResidueField)) =
@@ -345,11 +358,11 @@ theorem residueFieldMulMap_surjective_iff :
     rintro _ ⟨c, rfl⟩
     exact ⟨1 ⊗ₜ c, by simp⟩
 
-/-- **The fibre of purely inseparable constants embeds in the residue field**: if `k' / k` is
-purely inseparable and the residue field `F_P` of the place below `P'` is separable over `k`, the
-multiplication map `F_P ⊗[k] k' → F'_{P'}` is injective. A `k`-basis of `k'` gives an `F_P`-basis
-of the fibre whose image stays linearly independent
-(`TauCeti.Place.linearIndependent_algebraMap_constants_of_isPurelyInseparable`). -/
+/-- *The fibre of purely inseparable constants embeds in the residue field*: if $`k' / k` is purely
+inseparable and the residue field $`F_P` of the place below {lean}`P'` is separable over {lean}`k`,
+the multiplication map $`F_P \otimes_{k} k' \to F'_{P'}` is injective. A {lean}`k`-basis of
+{lean}`k'` gives an $`F_P`-basis of the fibre whose image stays linearly independent
+({name}`TauCeti.Place.linearIndependent_algebraMap_constants_of_isPurelyInseparable`). -/
 theorem residueFieldMulMap_injective_of_isPurelyInseparable [IsPurelyInseparable k k']
     [Algebra.IsSeparable k (P'.restrict k F).ResidueField] :
     Function.Injective (residueFieldMulMap k F P') := by
@@ -361,10 +374,10 @@ theorem residueFieldMulMap_injective_of_isPurelyInseparable [IsPurelyInseparable
         linearIndependent_algebraMap_constants_of_isPurelyInseparable k F P' b.linearIndependent
   rwa [B.constr_self] at this
 
-/-- **Purely inseparable constants keep separable residue degrees**: if `k' / k` is purely
-inseparable, `F'_{P'}` is finite-dimensional over `k'`, and the residue field `F_P` of the place
-`P` below `P'` is separable over `k`, then `deg P ≤ deg P'`. A `k`-basis of `F_P` stays linearly
-independent over `k'` in `F'_{P'}`. -/
+/-- *Purely inseparable constants keep separable residue degrees*: if $`k' / k` is purely
+inseparable, $`F'_{P'}` is finite-dimensional over {lean}`k'`, and the residue field $`F_P` of the
+place $`P` below {lean}`P'` is separable over {lean}`k`, then $`\deg P \le \deg P'`. A
+{lean}`k`-basis of $`F_P` stays linearly independent over {lean}`k'` in $`F'_{P'}`. -/
 theorem degree_restrict_le_degree_of_isPurelyInseparable [IsPurelyInseparable k k']
     [FiniteDimensional k' P'.ResidueField] [Algebra.IsSeparable k (P'.restrict k F).ResidueField] :
     (P'.restrict k F).degree ≤ P'.degree := by
@@ -382,8 +395,8 @@ section ResidueConstants
 
 variable [Algebra.IsIntegral F F']
 
-/-- A constant of `k`, reduced at the place below `P'` and carried up to `F'_{P'}`, is the
-residue at `P'` of the same constant seen in `k'`. -/
+/-- A constant of {lean}`k`, reduced at the place below {lean}`P'` and carried up to $`F'_{P'}`, is
+the residue at {lean}`P'` of the same constant seen in {lean}`k'`. -/
 theorem algebraMap_residueField_algebraMap (P' : Place k' F') (c : k) :
     algebraMap (P'.restrict k F).ResidueField P'.ResidueField
         (algebraMap k (P'.restrict k F).ResidueField c) =
@@ -395,10 +408,10 @@ theorem algebraMap_residueField_algebraMap (P' : Place k' F') (c : k) :
   rw [coe_algebraMap_integers, coe_algebraMap_constants, coe_algebraMap_constants,
     ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
 
-/-- **A purely inseparable constant makes the residue extension at a rational place
-inseparable**: if `P'` lies over a place of degree one and `k'` contains `α ∉ k` with
-`α ^ (q ^ n) ∈ k`, where `q` is the exponential characteristic of `k`, then `F'_{P'}` is not
-separable over the residue field of the place below. -/
+/-- *A purely inseparable constant makes the residue extension at a rational place inseparable*: if
+{lean}`P'` lies over a place of degree one and {lean}`k'` contains $`\alpha \notin k` with
+$`\alpha^{q^n} \in k`, where {lean}`q` is the exponential characteristic of {lean}`k`, then
+$`F'_{P'}` is not separable over the residue field of the place below. -/
 theorem not_isSeparable_residueField_of_degree_eq_one (P' : Place k' F')
     (hP : (P'.restrict k F).degree = 1) (q : ℕ) [ExpChar k q] {α : k'}
     (hα : α ∉ (algebraMap k k').range) {n : ℕ} (hn : α ^ q ^ n ∈ (algebraMap k k').range) :
@@ -417,10 +430,10 @@ theorem not_isSeparable_residueField_of_degree_eq_one (P' : Place k' F')
   rw [algebraMap_residueField_algebraMap] at hs
   exact hα ⟨d, (algebraMap k' P'.ResidueField).injective hs⟩
 
-/-- **At a rational place over a rational place, the residue extension is the constant
-extension**: if `P'` and the place below it have degree one, then `F'_{P'}` is separable over the
-residue field of the place below exactly when `k'` is separable over `k`, since these residue
-fields are `k'` and `k`. -/
+/-- *At a rational place over a rational place, the residue extension is the constant extension*: if
+{lean}`P'` and the place below it have degree one, then $`F'_{P'}` is separable over the residue
+field of the place below exactly when {lean}`k'` is separable over {lean}`k`, since these residue
+fields are {lean}`k'` and {lean}`k`. -/
 theorem isSeparable_residueField_iff_of_degree_eq_one (P' : Place k' F') (h' : P'.degree = 1)
     (h : (P'.restrict k F).degree = 1) :
     Algebra.IsSeparable (P'.restrict k F).ResidueField P'.ResidueField ↔
@@ -439,8 +452,8 @@ section Self
 variable {k k' F : Type*} [Field k] [Field k'] [Field F]
 variable [Algebra k k'] [Algebra k F] [Algebra k' F] [IsScalarTower k k' F]
 
-/-- **The identity extension has relative degree one**, even when the constant field changes:
-`f(P ∣ P|_F) = 1` for `P : Place k' F`. -/
+/-- *The identity extension has relative degree one*, even when the constant field changes:
+$`f(P \mid P|_F) = 1` for {lean}`P : Place k' F`. -/
 @[simp]
 theorem relativeDegree_self (P : Place k' F) : relativeDegree k F P = 1 := by
   rw [relativeDegree_def, Algebra.finrank_eq_one_iff_bijective_algebraMap]

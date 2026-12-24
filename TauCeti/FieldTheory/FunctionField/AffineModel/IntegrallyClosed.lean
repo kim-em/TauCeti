@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.AffineModel.IntegralClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrally closed models finite over `k[x]`
+# Integrally closed models finite over $`k[x]`
 
-Let `F / k` be an algebraic function field and `A` an integrally closed domain with fraction field
-`F`, given abstractly as a `k`-algebra with an algebra map to `F`, such as the coordinate ring of a
-normal affine curve with function field `F`. If `A` is integral over `k[x]` for some `x ∈ A`, then
-`A` is the integral closure of `k[x]` in `F`, so its image in `F` is the holomorphy ring
-`R_x` of the places at which `x` is regular
-(`TauCeti.restrictScalars_integralClosure_adjoin_eq_holomorphyRing`).
+Let $`F / k` be an algebraic function field and $`A` an integrally closed domain with fraction field
+$`F`, given abstractly as a $`k`-algebra with an algebra map to $`F`, such as the coordinate ring of
+a normal affine curve with function field $`F`. If $`A` is integral over $`k[x]` for some
+$`x \in A`, then $`A` is the integral closure of $`k[x]` in $`F`, so its image in $`F` is the
+holomorphy ring $`R_x` of the places at which $`x` is regular
+({name}`TauCeti.restrictScalars_integralClosure_adjoin_eq_holomorphyRing`).
 
-This identifies `A` with the finite chart of the projective model of `F` built from `x`, and so
-places the affine curve `Spec A` inside the projective model of its function field.
+This identifies $`A` with the finite chart of the projective model of $`F` built from $`x`, and so
+places the affine curve $`\operatorname{Spec} A` inside the projective model of its function field.
 
 ## Main results
 
-* `TauCeti.range_toAlgHom_eq_holomorphyRing`: the image of `A` in `F` is the holomorphy ring of the
-  places at which `x` is regular.
-* `TauCeti.algEquivHolomorphyRing`: the resulting `k`-algebra isomorphism of `A` with that
-  holomorphy ring.
+* {forward}`TauCeti.range_toAlgHom_eq_holomorphyRing`: the image of $`A` in $`F` is the holomorphy
+  ring of the places at which $`x` is regular.
+* {forward}`TauCeti.algEquivHolomorphyRing`: the resulting $`k`-algebra isomorphism of $`A` with
+  that holomorphy ring.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.2.
 -/
 
@@ -40,10 +43,10 @@ namespace TauCeti
 variable {k F A : Type*} [Field k] [Field F] [Algebra k F] [CommRing A] [Algebra k A]
   [Algebra A F] [IsScalarTower k A F] [IsFractionRing A F] [IsIntegrallyClosed A]
 
-/-- **An integrally closed model integral over `k[x]` is `R_x`**: if `A` is an integrally closed
-domain with fraction field `F` and `A` is integral over `k[x]` for some `x ∈ A`, then the image of
-`A` in `F` is the holomorphy ring of the places at which `x` is regular. Both rings are the
-integral closure of `k[x]` in `F`. -/
+/-- *An integrally closed model integral over $`k[x]` is $`R_x`*: if {lean}`A` is an integrally
+closed domain with fraction field {lean}`F` and {lean}`A` is integral over $`k[x]` for some
+$`x \in A`, then the image of {lean}`A` in {lean}`F` is the holomorphy ring of the places at which
+{lean}`x` is regular. Both rings are the integral closure of $`k[x]` in {lean}`F`. -/
 theorem range_toAlgHom_eq_holomorphyRing (hF : IsFunctionField k F) (x : A)
     [Algebra.IsIntegral (Algebra.adjoin k {x}) A] :
     (IsScalarTower.toAlgHom k A F).range =
@@ -63,24 +66,26 @@ theorem range_toAlgHom_eq_holomorphyRing (hF : IsFunctionField k F) (x : A)
       (by ext; rfl) z,
     IsIntegralClosure.isIntegral_iff (A := A), IsScalarTower.coe_toAlgHom']
 
-/-- **An integrally closed model integral over `k[x]` is isomorphic to `R_x`**: the isomorphism of
-`A` with the holomorphy ring of the places at which `x` is regular, given by the inclusion of `A`
-in its fraction field `F` (`TauCeti.range_toAlgHom_eq_holomorphyRing`). -/
+/-- *An integrally closed model integral over $`k[x]` is isomorphic to $`R_x`*: the isomorphism of
+{lean}`A` with the holomorphy ring of the places at which {lean}`x` is regular, given by the
+inclusion of {lean}`A` in its fraction field {lean}`F`
+({name}`TauCeti.range_toAlgHom_eq_holomorphyRing`). -/
 noncomputable def algEquivHolomorphyRing (hF : IsFunctionField k F) (x : A)
     [Algebra.IsIntegral (Algebra.adjoin k {x}) A] :
     A ≃ₐ[k] holomorphyRing {P : Place k F | algebraMap A F x ∈ P.integers} :=
   (AlgEquiv.ofInjective (IsScalarTower.toAlgHom k A F) (IsFractionRing.injective A F)).trans
     (Subalgebra.equivOfEq _ _ (range_toAlgHom_eq_holomorphyRing hF x))
 
-/-- The isomorphism `TauCeti.algEquivHolomorphyRing` sends `a` to its image in `F`. -/
+/-- The isomorphism {name}`TauCeti.algEquivHolomorphyRing` sends {lean}`a` to its image in
+{lean}`F`. -/
 @[simp]
 theorem coe_algEquivHolomorphyRing_apply (hF : IsFunctionField k F) (x : A)
     [Algebra.IsIntegral (Algebra.adjoin k {x}) A] (a : A) :
     (algEquivHolomorphyRing hF x a : F) = algebraMap A F a :=
   (rfl)
 
-/-- The inverse of `TauCeti.algEquivHolomorphyRing` sends a function regular wherever `x` is to the
-element of `A` with that image in `F`. -/
+/-- The inverse of {name}`TauCeti.algEquivHolomorphyRing` sends a function regular wherever
+{lean}`x` is to the element of {lean}`A` with that image in {lean}`F`. -/
 @[simp]
 theorem algebraMap_algEquivHolomorphyRing_symm_apply (hF : IsFunctionField k F) (x : A)
     [Algebra.IsIntegral (Algebra.adjoin k {x}) A]

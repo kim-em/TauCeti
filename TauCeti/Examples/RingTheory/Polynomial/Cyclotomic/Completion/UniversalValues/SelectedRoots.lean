@@ -9,20 +9,23 @@ import TauCeti.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.UniversalValues.SelectedRoots
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
 
+set_option doc.verso true
+
 /-!
 # Evaluation uniqueness at selected roots: examples
 
-Over `ℤ` every cyclotomic polynomial is irreducible over `ℚ`, and the order one is adjacent to every
-prime. So an element of the Habiro ring `ℤ[q]^{n > 0}` is determined by its values at the primitive
-roots `exp (2 π i / p)` in `ℂ`, `p` prime. Over a subring `R` of an algebraic closure of `ℚ`,
-Habiro's Theorem 6.2 applies with the fraction field of `R`, which embeds in the algebraic closure.
+Over $`\mathbb{Z}` every cyclotomic polynomial is irreducible over $`\mathbb{Q}`, and the order one
+is adjacent to every prime. So an element of the Habiro ring $`\mathbb{Z}[q]^{n > 0}` is determined
+by its values at the primitive roots $`\exp(2 \pi i / p)` in $`\mathbb{C}`, $`p` prime. Over a
+subring $`R` of an algebraic closure of $`\mathbb{Q}`, Habiro's Theorem 6.2 applies with the
+fraction field of $`R`, which embeds in the algebraic closure.
 
-The empty family of roots detects no element of the Habiro ring. Selected-root evaluation sends `q`,
-`q ^ 2` and `1 - q` to `ζ`, `ζ ^ 2` and `1 - ζ`.
+The empty family of roots detects no element of the Habiro ring. Selected-root evaluation sends
+$`q`, $`q^2` and $`1 - q` to $`\zeta`, $`\zeta^2` and $`1 - \zeta`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Theorem 6.2.
 -/
 

@@ -9,13 +9,15 @@ import TauCeti.RingTheory.PolynomialLaw.Determinant.Mul
 import Mathlib.Algebra.Algebra.Prod
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Examples: direct sums of determinants
 
-* Two copies of the identity character of `ℤ` at `3` give value `9`, characteristic polynomial
-  `X² − 6X + 9` and trace `6`.
-* The two projections `ℤ × ℤ → ℤ` at `(0, 3)` give value `0`, characteristic polynomial
-  `X² − 3X` and trace `3`.
+* Two copies of the identity character of $`\mathbb{Z}` at $`3` give value $`9`, characteristic
+  polynomial $`X^2 - 6X + 9` and trace $`6`.
+* The two projections $`\mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}` at $`(0, 3)` give value $`0`,
+  characteristic polynomial $`X^2 - 3X` and trace $`3`.
 * Traces add, and multiplying by the determinant of dimension zero changes nothing.
 -/
 

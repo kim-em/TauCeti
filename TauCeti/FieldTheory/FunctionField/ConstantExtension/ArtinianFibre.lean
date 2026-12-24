@@ -13,25 +13,28 @@ import TauCeti.Algebra.Polynomial.XPow.SubC
 import TauCeti.Algebra.Module.Equiv.Length
 import TauCeti.RingTheory.Polynomial.Truncated.Basic
 
+set_option doc.verso true
+
 /-!
 # The nonreduced fibre of an inseparable constant extension
 
-Let `k` have characteristic `p`, let `a` not be a `p`-th power in `k`, and suppose
-`α ^ p = a` in an extension field `K`. At the place `P` of `k(t)` defined by `t ^ p - a`,
-the constant-extension fibre `K ⊗[k] κ(P)` is `K[T]/((T - α)^p)`.
-It is a local Artinian ring of length `p`, with a nonzero nilpotent. Thus its local
-multiplicity is `p`, not the multiplicity `1` of its reduced point. This agrees with
+Let $`k` have characteristic $`p`, let $`a` not be a $`p`-th power in $`k`, and suppose
+$`\alpha^p = a` in an extension field $`K`. At the place $`P` of $`k(t)` defined by $`t^p - a`,
+the constant-extension fibre $`K \otimes_{k} \kappa(P)` is $`K[T]/((T - \alpha)^p)`.
+It is a local Artinian ring of length $`p`, with a nonzero nilpotent. Thus its local
+multiplicity is $`p`, not the multiplicity $`1` of its reduced point. This agrees with
 the ramification index and conorm computed in
-`TauCeti.FieldTheory.FunctionField.ConstantExtension.PurelyInseparable`.
+{module -checked}`TauCeti.FieldTheory.FunctionField.ConstantExtension.PurelyInseparable`.
 
-The residue field is the existing `Place.ResidueField`, not a replacement quotient.
-Its polynomial presentation is transported using `adicOfIrreducibleResidueFieldEquiv`
-and the base-change equivalence `AdjoinRoot.algebraTensorAlgEquiv`.
+The residue field is the existing {name (full := TauCeti.Place.ResidueField)}`Place.ResidueField`,
+not a replacement quotient. Its polynomial presentation is transported using
+{name (full := TauCeti.Place.adicOfIrreducibleResidueFieldEquiv)}`adicOfIrreducibleResidueFieldEquiv`
+and the base-change equivalence {name}`AdjoinRoot.algebraTensorAlgEquiv`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, Section III.6.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 7.1 (fibre multiplicities).
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, Section III.6.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 7.1 (fibre multiplicities).
 -/
 
 public section
@@ -44,8 +47,8 @@ namespace TauCeti.Place
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
     {p : ℕ} [Fact p.Prime] [CharP k p] {a : k} {α : K}
 
-/-- The fibre at `t ^ p - a` after adjoining a `p`-th root `α` of `a` is the
-thickened point `K[T]/((T - α)^p)`, as a `K`-algebra. -/
+/-- The fibre at $`t^p - a` after adjoining a {lean}`p`-th root {lean}`α` of {lean}`a` is the
+thickened point $`K[T]/((T - \alpha)^p)`, as a {lean}`K`-algebra. -/
 noncomputable def inseparableFibreEquiv (ha : ∀ c : k, c ^ p ≠ a)
     (hα : α ^ p = algebraMap k K a) :
     K ⊗[k] (adicOfIrreducible (irreducible_X_pow_sub_C_of_prime Fact.out ha)).ResidueField ≃ₐ[K]
@@ -70,7 +73,7 @@ noncomputable def inseparableFibreEquiv (ha : ∀ c : k, c ^ p ≠ a)
         have := expChar_of_injective_algebraMap (algebraMap k K).injective p
         exact map_X_pow_sub_C_eq_X_sub_C_pow p hα)))
 
-/-- On the residue of the polynomial coordinate, the fibre presentation sends `t` to `T`. -/
+/-- On the residue of the polynomial coordinate, the fibre presentation sends $`t` to $`T`. -/
 @[simp]
 theorem inseparableFibreEquiv_tmul_root (ha : ∀ c : k, c ^ p ≠ a)
     (hα : α ^ p = algebraMap k K a) :
@@ -94,7 +97,7 @@ theorem isLocalRing_inseparableFibre (ha : ∀ c : k, c ^ p ≠ a)
   have := isLocalRing_adjoinRoot_X_sub_C_pow α p
   exact (inseparableFibreEquiv ha hα).toRingEquiv.symm.isLocalRing
 
-/-- The local length of the actual residue-field tensor product is `p`.
+/-- The local length of the actual residue-field tensor product is {lean}`p`.
 In particular one must not replace this fibre by its reduced field factor. -/
 theorem length_inseparableFibre (ha : ∀ c : k, c ^ p ≠ a)
     (hα : α ^ p = algebraMap k K a) :
@@ -117,7 +120,7 @@ theorem isArtinianRing_inseparableFibre (ha : ∀ c : k, c ^ p ≠ a)
     Module.length_ne_top_iff.mp (by rw [h]; exact ENat.natCast_ne_top p)
   exact (isFiniteLength_iff_isNoetherian_isArtinian.mp this).2
 
-/-- The thickened fibre has a nonzero element whose `p`-th power vanishes. -/
+/-- The thickened fibre has a nonzero element whose {lean}`p`-th power vanishes. -/
 theorem exists_ne_zero_pow_eq_zero_inseparableFibre (ha : ∀ c : k, c ^ p ≠ a)
     (hα : α ^ p = algebraMap k K a) :
     ∃ z : K ⊗[k]

@@ -12,87 +12,97 @@ public import TauCeti.FieldTheory.FunctionField.ConstantExtension.GaloisDescent
 public import TauCeti.FieldTheory.RatFunc.Transcendental
 import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.FieldTheory.FunctionField.Belyi.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil descent of algebraic Belyi pairs
 
-Let `L / K` be a Galois extension of fields of characteristic zero, finite or infinite, and let
-`X = (F, t)` be an algebraic Belyi pair over `L`. A **descent datum** for `X` relative to `K` is a
-family of isomorphisms of pairs `f_σ : X^σ ≃ X`, one for each `σ ∈ Gal(L/K)`, from the conjugate
-of `X` along `σ` to `X`, satisfying the cocycle condition `f_{στ} = f_σ ∘ σ(f_τ)`. The datum is
-**continuous** (or **discrete**, `TauCeti.AlgebraicBelyiPair.DescentDatum.IsContinuous`) when every
-element of `F` has an open stabilizer in `Gal(L/K)` for the Krull topology, equivalently when each
-orbit map `σ ↦ f_σ(x)` is locally constant on `Gal(L/K)`. Over a finite extension `L / K` the Krull
-topology is discrete, so every descent datum is continuous automatically. Over an infinite Galois
-extension such as `L = AlgebraicClosure ℚ` over `ℚ`, continuity cannot be omitted: any
-discontinuous quadratic character `χ : Gal(L/ℚ) → {±1}` defines a cocycle `z ↦ χ(σ) z` on
-`(L(z), z²)` whose fixed field is `ℚ(z²)` rather than a degree-two extension of `ℚ(z²)`.
+Let $`L / K` be a Galois extension of fields of characteristic zero, finite or infinite, and let
+$`X = (F, t)` be an algebraic Belyi pair over $`L`. A *descent datum* for $`X` relative to $`K` is a
+family of isomorphisms of pairs $`f_{\sigma} : X^{\sigma} \simeq X`, one for each
+$`\sigma \in \operatorname{Gal}(L/K)`, from the conjugate of $`X` along $`\sigma` to $`X`,
+satisfying the cocycle condition $`f_{\sigma\tau} = f_{\sigma} \circ \sigma(f_{\tau})`. The datum is
+*continuous* (or *discrete*, {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.IsContinuous`) when
+every element of $`F` has an open stabilizer in $`\operatorname{Gal}(L/K)` for the Krull topology,
+equivalently when each orbit map $`\sigma \mapsto f_{\sigma}(x)` is locally constant on
+$`\operatorname{Gal}(L/K)`. Over a finite extension $`L / K` the Krull topology is discrete, so
+every descent datum is continuous automatically. Over an infinite Galois extension such as
+{forward_lean}`L = AlgebraicClosure ℚ` over $`\mathbb{Q}`, continuity cannot be omitted: any
+discontinuous quadratic character $`\chi : \operatorname{Gal}(L/\mathbb{Q}) \to \{\pm 1\}` defines a
+cocycle $`z \mapsto \chi(\sigma) z` on $`(L(z), z^2)` whose fixed field is $`\mathbb{Q}(z^2)` rather
+than a degree-two extension of $`\mathbb{Q}(z^2)`.
 
-All conjugates of `X` have the same underlying field `F`, so each `f_σ` is a ring automorphism of
-`F`. It acts on the constants `L` by `σ` and fixes `t`, and the cocycle condition says that
-`σ ↦ f_σ` is a group homomorphism (`TauCeti.AlgebraicBelyiPair.DescentDatum.semilinearAction`).
-Continuous Galois descent along this semilinear action (`TauCeti.GaloisDescent`) shows that its
-fixed field `F₀` has exact constant field `K`, that `L ⊗[K] F₀ ≃ F`, and that `F` is the
-compositum `F₀ · L`. Since `t` is fixed, it lies in `F₀`, and the base-change comparison of Belyi
-pairs (`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`) shows that `F₀` over `K(t)`
-is an algebraic Belyi pair of the same degree
-(`TauCeti.GaloisDescent.isAlgebraicBelyiPair_fixedField_iff`). Embedded in `F` as the
-fixed field, the descended pair is a model of `X` over `K` in the sense of
-`TauCeti.AlgebraicBelyiPair.Model` (`TauCeti.AlgebraicBelyiPair.DescentDatum.model`). Conversely,
-every model `M` of `X` over `K` induces a continuous descent datum
-(`TauCeti.AlgebraicBelyiPair.Model.descentDatum`), yielding **Weil's criterion**: `X` has a model
-over `K` if and only if it admits a continuous descent datum relative to `K`
-(`TauCeti.AlgebraicBelyiPair.nonempty_model_iff_exists_isContinuous`).
+All conjugates of $`X` have the same underlying field $`F`, so each $`f_{\sigma}` is a ring
+automorphism of $`F`. It acts on the constants $`L` by $`\sigma` and fixes $`t`, and the cocycle
+condition says that $`\sigma \mapsto f_{\sigma}` is a group homomorphism
+({forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.semilinearAction`). Continuous Galois descent
+along this semilinear action (the TauCeti.GaloisDescent namespace) shows that its fixed field $`F_0`
+has exact constant field $`K`, that $`L \otimes_{K} F_0 \simeq F`, and that $`F` is the compositum
+$`F_0 \cdot L`. Since $`t` is fixed, it lies in $`F_0`, and the base-change comparison of Belyi
+pairs ({name}`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`) shows that $`F_0` over
+$`K(t)` is an algebraic Belyi pair of the same degree
+({forward}`TauCeti.GaloisDescent.isAlgebraicBelyiPair_fixedField_iff`). Embedded in $`F` as the
+fixed field, the descended pair is a model of $`X` over $`K` in the sense of
+{name}`TauCeti.AlgebraicBelyiPair.Model` ({forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.model`).
+Conversely, every model $`M` of $`X` over $`K` induces a continuous descent datum
+({forward}`TauCeti.AlgebraicBelyiPair.Model.descentDatum`), yielding *Weil's criterion*: $`X` has a
+model over $`K` if and only if it admits a continuous descent datum relative to $`K`
+({forward}`TauCeti.AlgebraicBelyiPair.nonempty_model_iff_exists_isContinuous`).
 
-When `X` already has a model `M₀` over a finite intermediate extension `E₀ / K` inside `L`,
-continuity of a descent datum is equivalent to the existence of an open subgroup of `Gal(L/E₀)` —
-or, when `L / K` is normal, the fixing subgroup of a finite normal intermediate extension `E / K`
-containing `E₀` — that fixes the embedded model `M₀` pointwise
-(`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_openSubgroup_fixes_embedding`,
-`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_normal_fixes_embedding`).
+When $`X` already has a model $`M_0` over a finite intermediate extension $`E_0 / K` inside $`L`,
+continuity of a descent datum is equivalent to the existence of an open subgroup of
+$`\operatorname{Gal}(L/E_0)` — or, when $`L / K` is normal, the fixing subgroup of a finite normal
+intermediate extension $`E / K` containing $`E_0` — that fixes the embedded model $`M_0` pointwise
+({forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_openSubgroup_fixes_embedding`,
+{forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_normal_fixes_embedding`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicBelyiPair.DescentDatum`: a descent datum for an algebraic Belyi pair over `L`
-  relative to `K`.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.IsContinuous`: continuity (openness of point
-  stabilizers in the Krull topology) of a descent datum, automatic when `L / K` is finite.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.semilinearAction`: the semilinear action of `Gal(L/K)`
-  on the function field given by a descent datum.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.descend`: the descended algebraic Belyi pair over `K` of
-  a continuous descent datum.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.baseChangeEquiv`: the base-change isomorphism
-  `L ⊗[K] F₀ ≃ F`.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.model`: the descended pair as a model of `X` over `K`.
-* `TauCeti.AlgebraicBelyiPair.Model.descentDatum`: the canonical descent datum induced by a
-  model of `X` over `K` (continuous when `L / K` is algebraic).
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum`: a descent datum for an algebraic Belyi pair
+  over $`L` relative to $`K`.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.IsContinuous`: continuity (openness of point
+  stabilizers in the Krull topology) of a descent datum, automatic when $`L / K` is finite.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.semilinearAction`: the semilinear action of
+  $`\operatorname{Gal}(L/K)` on the function field given by a descent datum.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.descend`: the descended algebraic Belyi pair
+  over $`K` of a continuous descent datum.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.baseChangeEquiv`: the base-change isomorphism
+  $`L \otimes_{K} F_0 \simeq F`.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.model`: the descended pair as a model of $`X`
+  over $`K`.
+* {forward}`TauCeti.AlgebraicBelyiPair.Model.descentDatum`: the canonical descent datum induced by a
+  model of $`X` over $`K` (continuous when $`L / K` is algebraic).
 
 ## Main results
 
-* `TauCeti.GaloisDescent.isAlgebraicBelyiPair_fixedField_iff`: the fixed field of a continuous
-  semilinear action fixing `t` is an algebraic Belyi pair over `K` if and only if `F` is one over
-  `L`.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_isLocallyConstant`: continuity is
-  equivalent to local constancy of each orbit map `σ ↦ f_σ(x)` on `Gal(L/K)`.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_openSubgroup_fixes_embedding`
-  and `TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_normal_fixes_embedding`:
-  finite-level criteria for continuity relative to a model over a finite extension of `K`.
-* `TauCeti.AlgebraicBelyiPair.DescentDatum.isDefinedOver_mk`: **effectiveness**, a pair with a
-  continuous descent datum relative to `K` is defined over `K`.
-* `TauCeti.AlgebraicBelyiPair.nonempty_model_iff_exists_isContinuous` and
-  `TauCeti.AlgebraicBelyiPair.IsoClass.isDefinedOver_mk_iff_exists_isContinuous`: **Weil's
-  criterion**, a pair is defined over `K` if and only if it admits a continuous descent datum
-  relative to `K`.
+* {forward}`TauCeti.GaloisDescent.isAlgebraicBelyiPair_fixedField_iff`: the fixed field of a
+  continuous semilinear action fixing $`t` is an algebraic Belyi pair over $`K` if and only if $`F`
+  is one over $`L`.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_isLocallyConstant`: continuity
+  is equivalent to local constancy of each orbit map $`\sigma \mapsto f_{\sigma}(x)` on
+  $`\operatorname{Gal}(L/K)`.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_openSubgroup_fixes_embedding`
+  and
+  {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_exists_normal_fixes_embedding`:
+  finite-level criteria for continuity relative to a model over a finite extension of $`K`.
+* {forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.isDefinedOver_mk`: *effectiveness*, a pair with
+  a continuous descent datum relative to $`K` is defined over $`K`.
+* {forward}`TauCeti.AlgebraicBelyiPair.nonempty_model_iff_exists_isContinuous` and
+  {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.isDefinedOver_mk_iff_exists_isContinuous`: *Weil's
+  criterion*, a pair is defined over $`K` if and only if it admits a continuous descent datum
+  relative to $`K`.
 
 ## References
 
-* A. Weil, *The field of definition of a variety*, American Journal of Mathematics 78 (1956),
+* A. Weil, _The field of definition of a variety_, American Journal of Mathematics 78 (1956),
   509–524.
-* J.-M. Couveignes, *Calcul et rationalité de fonctions de Belyi en genre 0*, Annales de
+* J.-M. Couveignes, _Calcul et rationalité de fonctions de Belyi en genre 0_, Annales de
   l'Institut Fourier 44 (1994), Théorème 3 (critère de Weil).
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   (1.9) Theorem and (1.10) Lemma.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter X, §2, Proposition 3, for discrete
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter X, §2, Proposition 3, for discrete
   semilinear Galois descent.
 -/
 
@@ -115,11 +125,11 @@ variable {K L F : Type*} [Field K] [Field L] [Field F] [Algebra K L] [Algebra K 
   [IsGalois K L] {ρ : (L ≃ₐ[K] L) →* (F ≃ₐ[K] F)}
   [Algebra (RatFunc K) (fixedField ρ.range)] [IsScalarTower K (RatFunc K) (fixedField ρ.range)]
 
-/-- **Belyi pairs descend along continuous semilinear actions.** Let `ρ` be a continuous
-semilinear action of `Gal(L/K)` on a field `F` finite over `L(t)`, for a Galois extension `L / K`
-of fields of characteristic zero, and let the variable of `K(t)` act on the fixed field `F₀` of
-`ρ` as the variable of `L(t)` acts on `F`. Then `F₀` over `K(t)` is an algebraic Belyi pair
-exactly when `F` over `L(t)` is one. -/
+/-- *Belyi pairs descend along continuous semilinear actions.* Let {lean}`ρ` be a continuous
+semilinear action of $`\operatorname{Gal}(L/K)` on a field {lean}`F` finite over $`L(t)`, for a
+Galois extension $`L / K` of fields of characteristic zero, and let the variable of $`K(t)` act on
+the fixed field $`F_0` of {lean}`ρ` as the variable of $`L(t)` acts on {lean}`F`. Then $`F_0` over
+$`K(t)` is an algebraic Belyi pair exactly when {lean}`F` over $`L(t)` is one. -/
 theorem isAlgebraicBelyiPair_fixedField_iff [CharZero K] [CharZero L]
     [FiniteDimensional (RatFunc L) F] [FiniteDimensional (RatFunc K) (fixedField ρ.range)]
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -142,18 +152,21 @@ namespace AlgebraicBelyiPair
 variable {K L : Type u} [Field K] [Field L] [CharZero L] [Algebra K L]
 
 variable (K) in
-/-- A **descent datum** for an algebraic Belyi pair `X` over `L` relative to a subfield `K`: for
-each `σ ∈ Gal(L/K)` an isomorphism of pairs `f_σ : X^σ ≃ X` from the conjugate of `X` along `σ`,
-satisfying the cocycle condition `f_{στ} = f_σ ∘ σ(f_τ)`.
+/-- A *descent datum* for an algebraic Belyi pair {lean}`X` over {lean}`L` relative to a subfield
+{lean}`K`: for each $`\sigma \in \operatorname{Gal}(L/K)` an isomorphism of pairs
+$`f_{\sigma} : X^{\sigma} \simeq X` from the conjugate of {lean}`X` along $`\sigma`, satisfying the
+cocycle condition $`f_{\sigma\tau} = f_{\sigma} \circ \sigma(f_{\tau})`.
 
-All conjugates of `X` have the underlying field of `X`, and the conjugate `σ(f_τ)` of `f_τ` is
-`f_τ` on that field (`TauCeti.AlgebraicBelyiPair.conjAlgEquiv_conjRingEquiv`), so the cocycle
-condition is stated there, as `f_{στ}(x) = f_σ(f_τ(x))`. -/
+All conjugates of {lean}`X` have the underlying field of {lean}`X`, and the conjugate
+$`\sigma(f_{\tau})` of $`f_{\tau}` is $`f_{\tau}` on that field
+({name}`TauCeti.AlgebraicBelyiPair.conjAlgEquiv_conjRingEquiv`), so the cocycle condition is stated
+there, as $`f_{\sigma\tau}(x) = f_{\sigma}(f_{\tau}(x))`. -/
 @[ext]
 structure DescentDatum (X : AlgebraicBelyiPair L) where
-  /-- The isomorphism `f_σ` from the conjugate of the pair along `σ` to the pair. -/
+  /-- The isomorphism $`f_{\sigma}` from the conjugate of the pair along {lean}`σ` to the pair. -/
   iso (σ : L ≃ₐ[K] L) : X.conj (σ : L ≃+* L) ≃ₐ[RatFunc L] X
-  /-- The cocycle condition `f_{στ} = f_σ ∘ σ(f_τ)`, on the common underlying field. -/
+  /-- The cocycle condition $`f_{\sigma\tau} = f_{\sigma} \circ \sigma(f_{\tau})`, on the common
+  underlying field. -/
   iso_mul (σ τ : L ≃ₐ[K] L) (x : X) :
     iso (σ * τ) (conjRingEquiv _ X x) = iso σ (conjRingEquiv _ X (iso τ (conjRingEquiv _ X x)))
 
@@ -163,7 +176,7 @@ section Action
 
 variable {X : AlgebraicBelyiPair L} (D : DescentDatum K X)
 
-/-- The ring automorphism of the function field of `X` induced by `f_σ`. -/
+/-- The ring automorphism of the function field of {lean}`X` induced by $`f_{\sigma}`. -/
 private noncomputable def ringEquiv (σ : L ≃ₐ[K] L) : X ≃+* X :=
   (conjRingEquiv (σ : L ≃+* L) X).trans (D.iso σ).toRingEquiv
 
@@ -174,7 +187,7 @@ private theorem ringEquiv_apply (σ : L ≃ₐ[K] L) (x : X) :
 private noncomputable def permHom : (L ≃ₐ[K] L) →* Equiv.Perm X :=
   MonoidHom.mk' (fun σ ↦ (D.ringEquiv σ).toEquiv) fun σ τ ↦ Equiv.ext (D.iso_mul σ τ)
 
-/-- The cocycle condition forces `f_1` to act as the identity on `X`. -/
+/-- The cocycle condition forces $`f_1` to act as the identity on {lean}`X`. -/
 @[simp]
 theorem iso_one_conjRingEquiv (x : X) :
     D.iso 1 (conjRingEquiv ((1 : L ≃ₐ[K] L) : L ≃+* L) X x) = x :=
@@ -191,7 +204,8 @@ private theorem ringEquiv_algebraMap (σ : L ≃ₐ[K] L) (a : L) :
     RatFunc.mapRingEquiv_algebraMap_const, AlgEquiv.coe_toRingEquiv,
     ← IsScalarTower.algebraMap_apply]
 
-/-- The subgroup of `Gal(L/K)` fixing an element `x : X` under the descent datum. -/
+/-- The subgroup of $`\operatorname{Gal}(L/K)` fixing an element $`x : X` under the descent datum.
+-/
 private noncomputable def stabSubgroup (x : X) : Subgroup (L ≃ₐ[K] L) :=
   (MulAction.stabilizer (Equiv.Perm X) x).comap D.permHom
 
@@ -210,10 +224,11 @@ private theorem coe_stabSubgroup (x : X) :
 
 variable [Algebra K X] [IsScalarTower K L X]
 
-/-- The **semilinear action** of `Gal(L/K)` on the function field of `X` given by a descent datum:
-`σ` acts by the isomorphism `f_σ`, read as an automorphism of the underlying field. It acts on the
-constants `L` by `σ` (`TauCeti.AlgebraicBelyiPair.DescentDatum.semilinearAction_algebraMap`), and
-the cocycle condition makes it a group homomorphism. -/
+/-- The *semilinear action* of $`\operatorname{Gal}(L/K)` on the function field of {lean}`X` given
+by a descent datum: $`\sigma` acts by the isomorphism $`f_{\sigma}`, read as an automorphism of the
+underlying field. It acts on the constants {lean}`L` by $`\sigma`
+({forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.semilinearAction_algebraMap`), and the cocycle
+condition makes it a group homomorphism. -/
 noncomputable def semilinearAction : (L ≃ₐ[K] L) →* (X ≃ₐ[K] X) :=
   MonoidHom.mk' (fun σ ↦ AlgEquiv.ofCommutes
     (e := (conjRingEquiv (σ : L ≃+* L) X).trans (D.iso σ).toRingEquiv) fun c ↦ by
@@ -224,14 +239,14 @@ theorem semilinearAction_apply (σ : L ≃ₐ[K] L) (x : X) :
     D.semilinearAction σ x = D.iso σ (conjRingEquiv _ X x) :=
   (rfl)
 
-/-- The semilinear action of a descent datum acts on `L(t)` by the coefficient map of `σ`. -/
+/-- The semilinear action of a descent datum acts on $`L(t)` by the coefficient map of {lean}`σ`. -/
 @[simp]
 theorem semilinearAction_algebraMap_ratFunc (σ : L ≃ₐ[K] L) (r : RatFunc L) :
     D.semilinearAction σ (algebraMap (RatFunc L) X r) =
       algebraMap (RatFunc L) X (RatFunc.mapRingEquiv (σ : L ≃+* L) r) := by
   rw [semilinearAction_apply, ← ringEquiv_apply, D.ringEquiv_algebraMap_ratFunc]
 
-/-- The semilinear action of a descent datum acts on the constants `L` by `σ`. -/
+/-- The semilinear action of a descent datum acts on the constants {lean}`L` by {lean}`σ`. -/
 @[simp]
 theorem semilinearAction_algebraMap (σ : L ≃ₐ[K] L) (a : L) :
     D.semilinearAction σ (algebraMap L X a) = algebraMap L X (σ a) := by
@@ -262,15 +277,17 @@ private theorem isLocallyConstant_iff_isOpen_stabSubgroup (x : X) :
     rw [hpre]
     exact h.preimage (continuous_const.mul continuous_id)
 
-/-- A descent datum `D` for `X` relative to `K` is **continuous** (or **discrete**) if for every
-element `x` of the function field of `X`, the subgroup of `Gal(L/K)` fixing `x` under `D` is open
-in the Krull topology; equivalently `σ ↦ f_σ(x)` is locally constant on `Gal(L/K)`
-(`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_isLocallyConstant`).
+/-- A descent datum {lean}`D` for {lean}`X` relative to {lean}`K` is *continuous* (or *discrete*) if
+for every element $`x` of the function field of {lean}`X`, the subgroup of
+$`\operatorname{Gal}(L/K)` fixing $`x` under {lean}`D` is open in the Krull topology; equivalently
+$`\sigma \mapsto f_{\sigma}(x)` is locally constant on $`\operatorname{Gal}(L/K)`
+({forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.isContinuous_iff_isLocallyConstant`).
 
-Over a finite extension `L / K` the Krull topology is discrete, so every descent datum is
+Over a finite extension $`L / K` the Krull topology is discrete, so every descent datum is
 continuous automatically. -/
 class IsContinuous (D : DescentDatum K X) : Prop where
-  /-- Every element of `X` has open stabilizer in `Gal(L/K)` under the descent datum. -/
+  /-- Every element of {lean}`X` has open stabilizer in $`\operatorname{Gal}(L/K)` under the descent
+  datum. -/
   isOpen_iso_eq (x : X) :
     IsOpen {σ : L ≃ₐ[K] L | D.iso σ (conjRingEquiv (σ : L ≃+* L) X x) = x}
 
@@ -283,8 +300,8 @@ theorem isContinuous_iff :
 instance [FiniteDimensional K L] : D.IsContinuous :=
   ⟨fun _ ↦ isOpen_discrete _⟩
 
-/-- A descent datum is continuous if and only if for every element `x` of `X`, the orbit map
-`σ ↦ f_σ(x)` on `Gal(L/K)` is locally constant. -/
+/-- A descent datum is continuous if and only if for every element $`x` of {lean}`X`, the orbit map
+$`\sigma \mapsto f_{\sigma}(x)` on $`\operatorname{Gal}(L/K)` is locally constant. -/
 theorem isContinuous_iff_isLocallyConstant :
     D.IsContinuous ↔
       ∀ x : X, IsLocallyConstant fun σ : L ≃ₐ[K] L ↦ D.iso σ (conjRingEquiv (σ : L ≃+* L) X x) := by
@@ -292,8 +309,8 @@ theorem isContinuous_iff_isLocallyConstant :
   refine forall_congr' fun x ↦ ?_
   rw [← D.coe_stabSubgroup, D.isLocallyConstant_iff_isOpen_stabSubgroup]
 
-/-- Over an algebraic extension `L / K`, a descent datum is continuous as soon as the stabilizers
-of a set of `L`-field generators of `X` are open. -/
+/-- Over an algebraic extension $`L / K`, a descent datum is continuous as soon as the stabilizers
+of a set of {lean}`L`-field generators of {lean}`X` are open. -/
 theorem IsContinuous.of_adjoin_eq_top [Algebra.IsAlgebraic K L] {S : Set X}
     (hS : IntermediateField.adjoin L S = ⊤)
     (hopen : ∀ x ∈ S, IsOpen {σ : L ≃ₐ[K] L | D.iso σ (conjRingEquiv (σ : L ≃+* L) X x) = x}) :
@@ -304,9 +321,10 @@ theorem IsContinuous.of_adjoin_eq_top [Algebra.IsAlgebraic K L] {S : Set X}
   simp_rw [← D.semilinearAction_apply] at hopen ⊢
   exact GaloisDescent.isOpen_of_adjoin_eq_top D.semilinearAction_algebraMap hopen hS x
 
-/-- Relative to any model `M₀` of `X` over a subfield `E₀` of `L` with `L / K` algebraic, a
-descent datum is continuous if and only if each orbit map `σ ↦ f_σ(y)` on elements `y` of `M₀` is
-locally constant on `Gal(L/K)`. -/
+/-- Relative to any model {lean}`M₀` of {lean}`X` over a subfield {lean}`E₀` of {lean}`L` with
+$`L / K` algebraic, a descent datum is continuous if and only if each orbit map
+$`\sigma \mapsto f_{\sigma}(y)` on elements $`y` of {lean}`M₀` is locally constant on
+$`\operatorname{Gal}(L/K)`. -/
 theorem isContinuous_iff_isLocallyConstant_embedding
     {E₀ : Type*} [Field E₀] [CharZero E₀] [Algebra E₀ L] [Algebra.IsAlgebraic K L]
     (M₀ : Model E₀ X) :
@@ -320,8 +338,9 @@ theorem isContinuous_iff_isLocallyConstant_embedding
   rw [← D.coe_stabSubgroup]
   exact (D.isLocallyConstant_iff_isOpen_stabSubgroup (M₀.embedding y)).mp (h y)
 
-/-- If an open subgroup `U` of `Gal(L/K)` fixes the image of a model `M₀` of `X` pointwise under
-`D`, with `L / K` algebraic, then `D` is continuous. -/
+/-- If an open subgroup {lean}`U` of $`\operatorname{Gal}(L/K)` fixes the image of a model
+{lean}`M₀` of {lean}`X` pointwise under {lean}`D`, with $`L / K` algebraic, then {lean}`D` is
+continuous. -/
 theorem IsContinuous.of_openSubgroup_fixes_embedding
     {E₀ : Type*} [Field E₀] [CharZero E₀] [Algebra E₀ L] [Algebra.IsAlgebraic K L]
     (M₀ : Model E₀ X) {U : Subgroup (L ≃ₐ[K] L)} (hU : IsOpen (U : Set (L ≃ₐ[K] L)))
@@ -334,10 +353,10 @@ theorem IsContinuous.of_openSubgroup_fixes_embedding
   exact Subgroup.isOpen_mono (H₁ := U) (H₂ := D.stabSubgroup (M₀.embedding y))
     (fun σ hσ ↦ D.mem_stabSubgroup.mpr (hfix σ hσ y)) hU
 
-/-- **Open-subgroup criterion for continuity.** Relative to a model `M₀` of `X` over a finite
-intermediate extension `E₀ / K` inside an algebraic extension `L / K`, a descent datum `D` is
-continuous if and only if some open subgroup `U ≤ Gal(L/E₀)` of `Gal(L/K)` fixes the embedded
-model `M₀` pointwise under `D`. -/
+/-- *Open-subgroup criterion for continuity.* Relative to a model {lean}`M₀` of {lean}`X` over a
+finite intermediate extension $`E_0 / K` inside an algebraic extension $`L / K`, a descent datum
+{lean}`D` is continuous if and only if some open subgroup $`U \le \operatorname{Gal}(L/E_0)` of
+$`\operatorname{Gal}(L/K)` fixes the embedded model {lean}`M₀` pointwise under {lean}`D`. -/
 theorem isContinuous_iff_exists_openSubgroup_fixes_embedding
     [Algebra.IsAlgebraic K L] (E₀ : IntermediateField K L) [FiniteDimensional K E₀]
     (M₀ : Model E₀ X) :
@@ -370,10 +389,11 @@ theorem isContinuous_iff_exists_openSubgroup_fixes_embedding
   simpa only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe,
     D.ringEquiv_apply] using DFunLike.congr_fun heq y
 
-/-- **Finite-level criterion for continuity.** Relative to a model `M₀` of `X` over a finite
-intermediate extension `E₀ / K` inside a normal extension `L / K`, a descent datum `D` is
-continuous if and only if there is a finite normal intermediate extension `E / K` containing `E₀`
-whose fixing subgroup fixes the embedded model `M₀` pointwise under `D`. -/
+/-- *Finite-level criterion for continuity.* Relative to a model {lean}`M₀` of {lean}`X` over a
+finite intermediate extension $`E_0 / K` inside a normal extension $`L / K`, a descent datum
+{lean}`D` is continuous if and only if there is a finite normal intermediate extension $`E / K`
+containing {lean}`E₀` whose fixing subgroup fixes the embedded model {lean}`M₀` pointwise under
+{lean}`D`. -/
 theorem isContinuous_iff_exists_normal_fixes_embedding [Normal K L]
     (E₀ : IntermediateField K L) [FiniteDimensional K E₀] (M₀ : Model E₀ X) :
     D.IsContinuous ↔
@@ -397,21 +417,21 @@ section Semilinear
 
 variable {X : AlgebraicBelyiPair L} [Algebra K X] [IsScalarTower K L X] (D : DescentDatum K X)
 
-/-- For a continuous descent datum, every element of `X` has open stabilizer under
-`semilinearAction`. -/
+/-- For a continuous descent datum, every element of {lean}`X` has open stabilizer under
+{name}`semilinearAction`. -/
 theorem IsContinuous.isOpen_semilinearAction [D.IsContinuous] (x : X) :
     IsOpen {σ : L ≃ₐ[K] L | D.semilinearAction σ x = x} := by
   simp_rw [D.semilinearAction_apply]
   exact IsContinuous.isOpen_iso_eq x
 
-/-- A descent datum is continuous if and only if each orbit map `σ ↦ D.semilinearAction σ x` on
-`Gal(L/K)` is locally constant. -/
+/-- A descent datum is continuous if and only if each orbit map $`\sigma \mapsto \sigma \cdot x`
+under {lean}`D.semilinearAction` on $`\operatorname{Gal}(L/K)` is locally constant. -/
 theorem isContinuous_iff_isLocallyConstant_semilinearAction :
     D.IsContinuous ↔ ∀ x : X, IsLocallyConstant (D.semilinearAction · x) := by
   simp_rw [D.semilinearAction_apply]
   exact D.isContinuous_iff_isLocallyConstant
 
-/-- The Belyi function `t`, as an element of the fixed field of the semilinear action. -/
+/-- The Belyi function $`t`, as an element of the fixed field of the semilinear action. -/
 private noncomputable def gen : fixedField D.semilinearAction.range :=
   ⟨algebraMap (RatFunc L) X RatFunc.X, (mem_fixedField_iff _ _).mpr <| by
     rintro _ ⟨σ, rfl⟩
@@ -424,7 +444,8 @@ private theorem transcendental_gen : Transcendental K D.gen := by
   exact (transcendental_algebraMap_iff
     (algebraMap (fixedField D.semilinearAction.range) X).injective).mp (ht.of_tower_top K)
 
-/-- With `t` acting as itself, the Belyi function of `X` is the image of the variable of `K(t)`. -/
+/-- With $`t` acting as itself, the Belyi function of {lean}`X` is the image of the variable of
+$`K(t)`. -/
 private theorem algebraMap_gen :
     letI := ratFuncAlgebraOfTranscendental D.transcendental_gen
     algebraMap (fixedField D.semilinearAction.range) X (algebraMap (RatFunc K) _ RatFunc.X) =
@@ -435,11 +456,12 @@ private theorem algebraMap_gen :
 
 variable [CharZero K] [IsGalois K L] [D.IsContinuous]
 
-/-- The **descended Belyi pair** of a continuous descent datum: the fixed field `F₀` of its
-semilinear action on the function field `F` of `X`, over `K(t)` through the Belyi function `t` of
-`X`, which lies in `F₀`. It is an algebraic Belyi pair over `K` whose base change to `L` is `X`
-(`TauCeti.AlgebraicBelyiPair.DescentDatum.constantCompositum_descend_eq_top`,
-`TauCeti.AlgebraicBelyiPair.DescentDatum.baseChangeEquiv`). -/
+/-- The *descended Belyi pair* of a continuous descent datum: the fixed field $`F_0` of its
+semilinear action on the function field $`F` of {lean}`X`, over $`K(t)` through the Belyi function
+$`t` of {lean}`X`, which lies in $`F_0`. It is an algebraic Belyi pair over {lean}`K` whose base
+change to {lean}`L` is {lean}`X`
+({forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.constantCompositum_descend_eq_top`,
+{forward}`TauCeti.AlgebraicBelyiPair.DescentDatum.baseChangeEquiv`). -/
 noncomputable def descend : AlgebraicBelyiPair K :=
   letI := ratFuncAlgebraOfTranscendental D.transcendental_gen
   haveI := isScalarTower_ratFuncAlgebraOfTranscendental D.transcendental_gen
@@ -450,7 +472,7 @@ noncomputable def descend : AlgebraicBelyiPair K :=
       D.semilinearAction_algebraMap (IsContinuous.isOpen_semilinearAction D)
       D.algebraMap_gen).mpr X.isAlgebraicBelyiPair }
 
-/-- The function field of the descended pair embeds in that of `X`, as the fixed field of the
+/-- The function field of the descended pair embeds in that of {lean}`X`, as the fixed field of the
 semilinear action. -/
 noncomputable instance : Algebra D.descend X :=
   inferInstanceAs (Algebra (fixedField D.semilinearAction.range) X)
@@ -459,7 +481,7 @@ instance : IsScalarTower K D.descend X :=
   inferInstanceAs (IsScalarTower K (fixedField D.semilinearAction.range) X)
 
 /-- The function field of the descended pair is the field of elements of the function field of
-`X` fixed by the semilinear action. -/
+{lean}`X` fixed by the semilinear action. -/
 theorem mem_range_algebraMap_descend_iff {x : X} :
     x ∈ Set.range (algebraMap D.descend X) ↔ ∀ σ, D.semilinearAction σ x = x := by
   refine ⟨?_, fun h ↦ ⟨⟨x, (mem_fixedField_iff _ _).mpr ?_⟩, rfl⟩⟩
@@ -475,20 +497,20 @@ theorem semilinearAction_algebraMap_descend (σ : L ≃ₐ[K] L) (y : D.descend)
     D.semilinearAction σ (algebraMap D.descend X y) = algebraMap D.descend X y :=
   D.mem_range_algebraMap_descend_iff.mp ⟨y, rfl⟩ σ
 
-/-- **The Belyi function descends**: the Belyi function of the descended pair is that of `X`. -/
+/-- *The Belyi function descends*: the Belyi function of the descended pair is that of {lean}`X`. -/
 @[simp]
 theorem algebraMap_descend_X :
     algebraMap D.descend X (algebraMap (RatFunc K) D.descend RatFunc.X) =
       algebraMap (RatFunc L) X RatFunc.X :=
   D.algebraMap_gen
 
-/-- **The descended pair base-changes back**: the function field of `X` is the compositum of that
-of the descended pair with `L`. -/
+/-- *The descended pair base-changes back*: the function field of {lean}`X` is the compositum of
+that of the descended pair with {lean}`L`. -/
 theorem constantCompositum_descend_eq_top : constantCompositum D.descend L X = ⊤ :=
   GaloisDescent.constantCompositum_fixedField_eq_top_of_isOpen D.semilinearAction_algebraMap
     (IsContinuous.isOpen_semilinearAction D)
 
-/-- The descended pair has the degree of `X`. -/
+/-- The descended pair has the degree of {lean}`X`. -/
 @[simp]
 theorem finrank_descend :
     Module.finrank (RatFunc K) D.descend = Module.finrank (RatFunc L) X := by
@@ -499,9 +521,9 @@ theorem finrank_descend :
     (IsContinuous.isOpen_semilinearAction D) D.algebraMap_gen
   exact h
 
-/-- The **base-change isomorphism** of a continuous descent datum: extending the scalars of the
-function field of the descended pair from `K` to `L` recovers the function field of `X`, by
-`a ⊗ y ↦ a • y`. -/
+/-- The *base-change isomorphism* of a continuous descent datum: extending the scalars of the
+function field of the descended pair from {lean}`K` to {lean}`L` recovers the function field of
+{lean}`X`, by $`a \otimes y \mapsto a \cdot y`. -/
 noncomputable def baseChangeEquiv : L ⊗[K] D.descend ≃ₐ[L] X :=
   GaloisDescent.fixedFieldBaseChangeEquiv D.semilinearAction_algebraMap
     (IsContinuous.isOpen_semilinearAction D)
@@ -518,8 +540,8 @@ theorem baseChangeEquiv_symm_algebraMap (y : D.descend) :
   GaloisDescent.fixedFieldBaseChangeEquiv_symm_apply_coe D.semilinearAction_algebraMap
     (IsContinuous.isOpen_semilinearAction D) y
 
-/-- **A continuous descent datum gives a model**: the descended pair, embedded in the function
-field of `X` as the fixed field of the semilinear action, is a model of `X` over `K`. -/
+/-- *A continuous descent datum gives a model*: the descended pair, embedded in the function field
+of {lean}`X` as the fixed field of the semilinear action, is a model of {lean}`X` over {lean}`K`. -/
 @[expose, simps pair embedding]
 noncomputable def model : Model K X where
   pair := D.descend
@@ -532,8 +554,8 @@ noncomputable def model : Model K X where
       D.constantCompositum_descend_eq_top
 
 include D in
-/-- **Continuous descent data are effective**: an algebraic Belyi pair with a continuous descent
-datum relative to `K` is defined over `K`. -/
+/-- *Continuous descent data are effective*: an algebraic Belyi pair with a continuous descent
+datum relative to {lean}`K` is defined over {lean}`K`. -/
 theorem isDefinedOver_mk : (IsoClass.mk X).IsDefinedOver K :=
   IsoClass.isDefinedOver_mk_iff.mpr ⟨D.model⟩
 
@@ -545,10 +567,13 @@ end DescentDatum
 
 namespace Model
 
-/-- The **canonical descent datum** of a model `M` of `X` over `K`: for an arbitrary extension
-`L / K`, each `σ ∈ Aut(L/K)` acts by `M.conjAlgEquiv σ : X^σ ≃ X`, corresponding to extending
-`id ⊗ σ` on `M.pair ⊗[K] L` to its fraction field. When `L / K` is algebraic, this descent datum
-is continuous (`IsContinuous`). -/
+/-- The *canonical descent datum* of a model {lean}`M` of {lean}`X` over {lean}`K`: for an arbitrary
+extension $`L / K`, each $`\sigma \in \operatorname{Aut}(L/K)` acts by
+{lean}`M.conjAlgEquiv` applied to $`\sigma`, the {lean}`RatFunc L`-algebra isomorphism
+$`X^\sigma \simeq X`, corresponding to extending $`id \otimes \sigma` on {lean}`M.pair ⊗[K] L` to
+its fraction field. When
+$`L / K` is algebraic, this descent datum is continuous
+({name (full := TauCeti.AlgebraicBelyiPair.DescentDatum.IsContinuous)}`IsContinuous`). -/
 noncomputable def descentDatum [CharZero K] {X : AlgebraicBelyiPair L}
     (M : Model K X) : DescentDatum K X where
   iso σ := M.conjAlgEquiv σ
@@ -562,8 +587,8 @@ theorem descentDatum_iso [CharZero K] {X : AlgebraicBelyiPair L}
     M.descentDatum.iso σ = M.conjAlgEquiv σ :=
   (rfl)
 
-/-- When `L / K` is algebraic, the descent datum induced by a model over `K` is continuous:
-`Gal(L/K)` fixes the embedded model pointwise. -/
+/-- When $`L / K` is algebraic, the descent datum induced by a model over {lean}`K` is continuous:
+$`\operatorname{Gal}(L/K)` fixes the embedded model pointwise. -/
 instance [CharZero K] [Algebra.IsAlgebraic K L] {X : AlgebraicBelyiPair L} (M : Model K X) :
     M.descentDatum.IsContinuous :=
   DescentDatum.IsContinuous.of_openSubgroup_fixes_embedding M.descentDatum M (U := ⊤) isOpen_univ
@@ -591,9 +616,9 @@ theorem DescentDatum.descentDatum_model [CharZero K] [IsGalois K L] {X : Algebra
   | add t u ht hu =>
     simp only [map_add, ht, hu]
 
-/-- **Weil's criterion for algebraic Belyi pairs**: over a Galois extension `L / K` of fields of
-characteristic zero, an algebraic Belyi pair `X` over `L` admits a model over `K` if and only if
-it admits a continuous descent datum relative to `K`. -/
+/-- *Weil's criterion for algebraic Belyi pairs*: over a Galois extension $`L / K` of fields of
+characteristic zero, an algebraic Belyi pair {lean}`X` over {lean}`L` admits a model over {lean}`K`
+if and only if it admits a continuous descent datum relative to {lean}`K`. -/
 theorem nonempty_model_iff_exists_isContinuous [CharZero K] [IsGalois K L]
     {X : AlgebraicBelyiPair L} :
     Nonempty (Model K X) ↔ ∃ D : DescentDatum K X, D.IsContinuous := by
@@ -602,9 +627,9 @@ theorem nonempty_model_iff_exists_isContinuous [CharZero K] [IsGalois K L]
   have : IsScalarTower K L X := .of_algebraMap_eq fun _ ↦ rfl
   exact ⟨D.model⟩
 
-/-- **Weil's criterion over a finite Galois extension**: over a finite Galois extension `L / K` of
-fields of characteristic zero, an algebraic Belyi pair `X` over `L` admits a model over `K` if and
-only if it admits a descent datum relative to `K`. -/
+/-- *Weil's criterion over a finite Galois extension*: over a finite Galois extension $`L / K` of
+fields of characteristic zero, an algebraic Belyi pair {lean}`X` over {lean}`L` admits a model over
+{lean}`K` if and only if it admits a descent datum relative to {lean}`K`. -/
 theorem nonempty_model_iff_nonempty_descentDatum [CharZero K] [FiniteDimensional K L]
     [IsGalois K L] {X : AlgebraicBelyiPair L} :
     Nonempty (Model K X) ↔ Nonempty (DescentDatum K X) := by
@@ -613,15 +638,17 @@ theorem nonempty_model_iff_nonempty_descentDatum [CharZero K] [FiniteDimensional
 
 namespace IsoClass
 
-/-- Over a Galois extension `L / K` of fields of characteristic zero, the isomorphism class of `X`
-is defined over `K` if and only if `X` admits a continuous descent datum relative to `K`. -/
+/-- Over a Galois extension $`L / K` of fields of characteristic zero, the isomorphism class of
+{lean}`X` is defined over {lean}`K` if and only if {lean}`X` admits a continuous descent datum
+relative to {lean}`K`. -/
 theorem isDefinedOver_mk_iff_exists_isContinuous [CharZero K] [IsGalois K L]
     {X : AlgebraicBelyiPair L} :
     (mk X).IsDefinedOver K ↔ ∃ D : DescentDatum K X, D.IsContinuous :=
   isDefinedOver_mk_iff.trans nonempty_model_iff_exists_isContinuous
 
-/-- Over a finite Galois extension `L / K` of fields of characteristic zero, the isomorphism class
-of `X` is defined over `K` if and only if `X` admits a descent datum relative to `K`. -/
+/-- Over a finite Galois extension $`L / K` of fields of characteristic zero, the isomorphism class
+of {lean}`X` is defined over {lean}`K` if and only if {lean}`X` admits a descent datum relative to
+{lean}`K`. -/
 theorem isDefinedOver_mk_iff_nonempty_descentDatum [CharZero K] [FiniteDimensional K L]
     [IsGalois K L] {X : AlgebraicBelyiPair L} :
     (mk X).IsDefinedOver K ↔ Nonempty (DescentDatum K X) :=

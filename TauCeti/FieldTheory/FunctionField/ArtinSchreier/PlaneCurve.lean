@@ -15,18 +15,20 @@ import TauCeti.Data.Nat.GCD
 import TauCeti.FieldTheory.FunctionField.Place.Extension.ArtinSchreier.Basic
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 
+set_option doc.verso true
+
 /-!
 # Absolute irreducibility of polynomial and Laurent Artin–Schreier curves
 
-The equations `Y ^ q - Y = f(X)` and `Y ^ q - Y = a X ^ d + b / X ^ d` give geometrically
-irreducible plane curves when the pole order is coprime to `q > 1`. The polynomial case uses
-the place at infinity. The Laurent case uses the place at zero and requires only `b ≠ 0`.
-After clearing denominators the nonzero constant `b` also makes the equation primitive.
+The equations $`Y^q - Y = f(X)` and $`Y^q - Y = a X^d + b / X^d` give geometrically
+irreducible plane curves when the pole order is coprime to $`q > 1`. The polynomial case uses
+the place at infinity. The Laurent case uses the place at zero and requires only $`b \ne 0`.
+After clearing denominators the nonzero constant $`b` also makes the equation primitive.
 
 The base-change theorems apply in particular over the algebraic closure. The evaluation lemma
 identifies the affine zeros of the cleared equation with its Laurent solutions with nonzero
 first coordinate. These are the irreducibility and denominator-clearing steps
-in the application of Schmidt, *Zur Methode von Stepanov*, Acta Arith. 24 (1973), pp. 347–367.
+in the application of Schmidt, _Zur Methode von Stepanov_, Acta Arith. 24 (1973), pp. 347–367.
 -/
 
 public section
@@ -38,7 +40,7 @@ namespace TauCeti.ArtinSchreier
 
 variable {K : Type*} [Field K]
 
-/-- A polynomial of degree coprime to `q > 1` gives an irreducible equation over `K(X)`. -/
+/-- A polynomial of degree coprime to $`q > 1` gives an irreducible equation over $`K(X)`. -/
 theorem _root_.Polynomial.irreducible_X_pow_sub_X_sub_C_algebraMap (f : K[X]) {q : ℕ}
     (hq : 1 < q) (hcop : q.Coprime f.natDegree) :
     Irreducible (X ^ q - X - C (algebraMap K[X] (RatFunc K) f)) := by
@@ -48,7 +50,7 @@ theorem _root_.Polynomial.irreducible_X_pow_sub_X_sub_C_algebraMap (f : K[X]) {q
     exact neg_neg_of_pos (by exact_mod_cast hcop.pos_right_of_ne_one hq.ne')
   · simpa [Place.ord_infty, Int.gcd_neg] using hcop
 
-/-- The polynomial equation `Y ^ q - Y - f(X)` is irreducible in the affine plane. -/
+/-- The polynomial equation $`Y^q - Y - f(X)` is irreducible in the affine plane. -/
 theorem _root_.Polynomial.irreducible_X_pow_sub_X_sub_C_polynomial (f : K[X]) {q : ℕ}
     (hq : 1 < q) (hcop : q.Coprime f.natDegree) :
     Irreducible (X ^ q - X - C f : K[X][Y]) := by
@@ -57,7 +59,7 @@ theorem _root_.Polynomial.irreducible_X_pow_sub_X_sub_C_polynomial (f : K[X]) {q
   simpa only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C] using
     irreducible_X_pow_sub_X_sub_C_algebraMap f hq hcop
 
-/-- The pole at zero gives irreducibility of `Y ^ q - Y - (a X ^ d + b / X ^ d)` over `K(X)`. -/
+/-- The pole at zero gives irreducibility of $`Y^q - Y - (a X^d + b / X^d)` over $`K(X)`. -/
 theorem irreducible_X_pow_sub_X_sub_C_laurent (a : K) {b : K} (hb : b ≠ 0) {q d : ℕ}
     (hq : 1 < q) (hcop : q.Coprime d) :
     Irreducible (X ^ q - X - C (RatFunc.C a * RatFunc.X ^ d +
@@ -70,7 +72,7 @@ theorem irreducible_X_pow_sub_X_sub_C_laurent (a : K) {b : K} (hb : b ≠ 0) {q 
   · simpa [Place.ord_adicOfIrreducible_X_laurent a hb d, Int.gcd_neg] using hcop
 
 /-- The plane equation obtained by clearing the denominator in
-`Y ^ q - Y = a X ^ d + b / X ^ d`. -/
+$`Y^q - Y = a X^d + b / X^d`. -/
 noncomputable def laurentCurvePolynomial (a b : K) (q d : ℕ) : K[X][Y] :=
   C (X ^ d) * (X ^ q - X) - C (C a * X ^ (2 * d) + C b)
 
@@ -91,7 +93,7 @@ theorem natDegree_laurentCurvePolynomial (a b : K) {q : ℕ} (hq : 1 < q) (d : �
   rw [laurentCurvePolynomial_def, natDegree_sub_C, natDegree_C_mul (pow_ne_zero d X_ne_zero),
     natDegree_X_pow_sub_X hq]
 
-/-- A nonzero positive-power coefficient gives degree `2 * d` in the first variable. -/
+/-- A nonzero positive-power coefficient gives degree $`2 \cdot d` in the first variable. -/
 theorem natDegree_swap_laurentCurvePolynomial {a : K} (ha : a ≠ 0) (b : K) (q d : ℕ) :
     (Bivariate.swap (laurentCurvePolynomial a b q d)).natDegree = 2 * d := by
   have hswap : Bivariate.swap (laurentCurvePolynomial a b q d) =
@@ -131,7 +133,7 @@ private theorem isPrimitive_laurentCurvePolynomial (a : K) {b : K} (hb : b ≠ 0
   simp only [laurentCurvePolynomial_def, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
   simpa [show q ≠ 0 by omega, show 0 ≠ q by omega, show q ≠ 1 by omega] using hcop
 
-/-- The cleared Laurent equation is irreducible in `K[X][Y]`. -/
+/-- The cleared Laurent equation is irreducible in $`K[X][Y]`. -/
 theorem irreducible_laurentCurvePolynomial (a : K) {b : K} (hb : b ≠ 0)
     {q d : ℕ} (hq : 1 < q) (hcop : q.Coprime d) :
     Irreducible (laurentCurvePolynomial a b q d) := by

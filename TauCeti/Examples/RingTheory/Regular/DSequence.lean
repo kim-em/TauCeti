@@ -7,17 +7,21 @@ module
 
 public import TauCeti.RingTheory.Regular.DSequence
 
+set_option doc.verso true
+
 /-!
 # d-sequences that are not regular, and the role of the order
 
-Over `ℤ`, the list `[2, 0]` is a d-sequence: `2` is injective on `(2, 0) ℤ = 2 ℤ`, and the second
-condition only concerns elements of `(2, 0) ℤ`, which already lie in `2 ℤ`. It is not weakly
-regular, because `0` is not regular on `ℤ ⧸ 2 ℤ`. The reversed list `[0, 2]` is not a d-sequence:
-multiplication by `0` is not injective on `(0, 2) ℤ = 2 ℤ`. So the order of a d-sequence matters.
+Over $`\mathbb{Z}`, the list $`[2, 0]` is a d-sequence: $`2` is injective on
+$`(2, 0) \mathbb{Z} = 2 \mathbb{Z}`, and the second condition only concerns elements of
+$`(2, 0) \mathbb{Z}`, which already lie in $`2 \mathbb{Z}`. It is not weakly regular, because $`0`
+is not regular on $`\mathbb{Z} / 2 \mathbb{Z}`. The reversed list $`[0, 2]` is not a d-sequence:
+multiplication by $`0` is not injective on $`(0, 2) \mathbb{Z} = 2 \mathbb{Z}`. So the order of a
+d-sequence matters.
 
 ## References
 
-* K. Česnavičius, *Macaulayfication of Noetherian schemes*, arXiv:1810.04493v2, Definition 3.8.
+* K. Česnavičius, _Macaulayfication of Noetherian schemes_, arXiv:1810.04493v2, Definition 3.8.
 -/
 
 public section

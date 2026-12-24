@@ -7,55 +7,60 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Belyi.GaloisAction
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus and the ramification partitions of an algebraic Belyi pair
 
-Besides its degree, an algebraic Belyi pair `F / k(t)` carries two kinds of numerical invariants:
-the genus of the function field `F / k`, and, over each of the three marked places `t = 0`,
-`t = 1` and `t = ∞`, the multiset of pairs `(e, f)` of ramification indices and relative residue
-degrees at the places above it (`TauCeti.Place.localData`). Repeating each `e` by its `f` gives
-the weighted ramification partition of the degree (`TauCeti.Place.weightedRamificationPartition`).
-Over an algebraically closed field every `f` is `1`, and these are the three ramification
-partitions of the Belyi map: the multisets of ramification indices over `0`, `1` and `∞`.
+Besides its degree, an algebraic Belyi pair $`F / k(t)` carries two kinds of numerical invariants:
+the genus of the function field $`F / k`, and, over each of the three marked places $`t = 0`,
+$`t = 1` and $`t = \infty`, the multiset of pairs $`(e, f)` of ramification indices and relative
+residue degrees at the places above it ({name}`TauCeti.Place.localData`). Repeating each $`e` by its
+$`f` gives the weighted ramification partition of the degree
+({name}`TauCeti.Place.weightedRamificationPartition`). Over an algebraically closed field every $`f`
+is $`1`, and these are the three ramification partitions of the Belyi map: the multisets of
+ramification indices over $`0`, $`1` and $`\infty`.
 
-This file descends the genus, the local data and the weighted ramification partitions to
-isomorphism classes of pairs, and proves that Galois conjugation preserves all of them, both for
-pairs and for classes. Conjugation is base change along an isomorphism `σ : k ≃+* k'` of the
-constants. It carries the places of `F` bijectively onto those of the conjugate, fixes each marked
-place of the projective line, and keeps ramification indices and relative degrees
-(`TauCeti.Place.localData_markedPlace_of_mapRingEquiv`); it identifies the Riemann–Roch spaces
-semilinearly, hence keeps the genus (`TauCeti.genus_eq_of_ringEquiv`). Conjugation nevertheless
-moves isomorphism classes in general, so these invariants constrain the Galois orbit of a class
-without determining it.
+This file descends the genus, the local data and the weighted ramification partitions to isomorphism
+classes of pairs, and proves that Galois conjugation preserves all of them, both for pairs and for
+classes. Conjugation is base change along an isomorphism
+{lean}`∀ {k k' : Type} [Field k] [Field k'] (σ : k ≃+* k'), σ = σ` of the constants. It carries the
+places of $`F` bijectively onto those of the conjugate, fixes each marked place of the projective
+line, and keeps ramification indices and relative degrees
+({name}`TauCeti.Place.localData_markedPlace_of_mapRingEquiv`); it identifies the Riemann–Roch spaces
+semilinearly, hence keeps the genus ({name}`TauCeti.genus_eq_of_ringEquiv`). Conjugation
+nevertheless moves isomorphism classes in general, so these invariants constrain the Galois orbit of
+a class without determining it.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicBelyiPair.IsoClass.genus`: the genus of an isomorphism class.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.localData`: the local data `(e, f)` of a class over the
-  marked place numbered `i`.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.weightedRamificationPartition`: the weighted ramification
-  partition of the degree of a class over the marked place numbered `i`.
+* {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.genus`: the genus of an isomorphism class.
+* {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.localData`: the local data $`(e, f)` of a class over
+  the marked place numbered $`i`.
+* {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.weightedRamificationPartition`: the weighted
+  ramification partition of the degree of a class over the marked place numbered $`i`.
 
 ## Main results
 
-* `TauCeti.AlgebraicBelyiPair.genus_conj`,
-  `TauCeti.AlgebraicBelyiPair.localData_markedPlace_conj` and
-  `TauCeti.AlgebraicBelyiPair.parts_weightedRamificationPartition_markedPlace_conj`: conjugating a
-  pair keeps its genus, and its local data and weighted ramification partition over each marked
-  place.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.parts_weightedRamificationPartition_of_isAlgClosed`: over
-  an algebraically closed field, the weighted ramification partition of a class consists of the
+* {forward}`TauCeti.AlgebraicBelyiPair.genus_conj`,
+  {forward}`TauCeti.AlgebraicBelyiPair.localData_markedPlace_conj` and
+  {forward}`TauCeti.AlgebraicBelyiPair.parts_weightedRamificationPartition_markedPlace_conj`:
+  conjugating a pair keeps its genus, and its local data and weighted ramification partition over
+  each marked place.
+* {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.parts_weightedRamificationPartition_of_isAlgClosed`:
+  over an algebraically closed field, the weighted ramification partition of a class consists of the
   ramification indices, one for each place above the marked place.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.genus_smul`,
-  `TauCeti.AlgebraicBelyiPair.IsoClass.localData_smul` and
-  `TauCeti.AlgebraicBelyiPair.IsoClass.parts_weightedRamificationPartition_smul`: the Galois
-  action on isomorphism classes preserves the genus and the three ramification partitions.
+* {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.genus_smul`,
+  {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.localData_smul` and
+  {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.parts_weightedRamificationPartition_smul`: the
+  Galois action on isomorphism classes preserves the genus and the three ramification partitions.
 
 ## References
 
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Sections I.4 and III.1.
 -/
 
@@ -70,13 +75,13 @@ namespace AlgebraicBelyiPair
 variable {k k' : Type u} [Field k] [CharZero k] [Field k'] [CharZero k']
   (σ : k ≃+* k') (X : AlgebraicBelyiPair k)
 
-/-- **Conjugation preserves the genus** of an algebraic Belyi pair. -/
+/-- *Conjugation preserves the genus* of an algebraic Belyi pair. -/
 @[simp]
 theorem genus_conj : genus k' (X.conj σ) = genus k X :=
   genus_eq_of_ringEquiv σ (conjRingEquiv σ X) (conjRingEquiv_algebraMap σ X)
 
-/-- **Conjugation preserves the local data** of an algebraic Belyi pair: the pairs `(e, f)` of
-ramification indices and relative degrees at the places over the marked place numbered `i` are
+/-- *Conjugation preserves the local data* of an algebraic Belyi pair: the pairs $`(e, f)` of
+ramification indices and relative degrees at the places over the marked place numbered {lean}`i` are
 the same for the pair and for its conjugate. -/
 @[simp↓]
 theorem localData_markedPlace_conj (i : Fin 3) :
@@ -85,8 +90,8 @@ theorem localData_markedPlace_conj (i : Fin 3) :
   Place.localData_markedPlace_of_mapRingEquiv σ (conjRingEquiv σ X)
     (conjRingEquiv_algebraMap_ratFunc σ X) i
 
-/-- **Conjugation preserves the weighted ramification partitions** of an algebraic Belyi pair. The
-two partitions are of the same number, by `TauCeti.AlgebraicBelyiPair.finrank_conj`, and have the
+/-- *Conjugation preserves the weighted ramification partitions* of an algebraic Belyi pair. The two
+partitions are of the same number, by {name}`TauCeti.AlgebraicBelyiPair.finrank_conj`, and have the
 same parts. -/
 @[simp↓]
 theorem parts_weightedRamificationPartition_markedPlace_conj (i : Fin 3) :
@@ -99,8 +104,8 @@ theorem parts_weightedRamificationPartition_markedPlace_conj (i : Fin 3) :
 
 namespace IsoClass
 
-/-- The **genus** of an isomorphism class of algebraic Belyi pairs: the genus of the function
-field of any representative over `k`. -/
+/-- The *genus* of an isomorphism class of algebraic Belyi pairs: the genus of the function
+field of any representative over {lean}`k`. -/
 noncomputable def genus : IsoClass k → ℕ :=
   lift (fun X : AlgebraicBelyiPair k ↦ TauCeti.genus k X) fun _ _ e ↦
     (genus_eq_of_ringEquiv (RingEquiv.refl k) e.toRingEquiv fun c ↦
@@ -110,9 +115,9 @@ noncomputable def genus : IsoClass k → ℕ :=
 theorem genus_mk : (mk X).genus = TauCeti.genus k X :=
   lift_mk _ _ X
 
-/-- The **local data** of an isomorphism class `c` of algebraic Belyi pairs over the marked place
-numbered `i`: the multiset of pairs `(e, f)` of ramification indices and relative residue degrees
-at the places above it, in any representative of `c`. -/
+/-- The *local data* of an isomorphism class {lean}`c` of algebraic Belyi pairs over the marked
+place numbered {lean}`i`: the multiset of pairs $`(e, f)` of ramification indices and relative
+residue degrees at the places above it, in any representative of {lean}`c`. -/
 noncomputable def localData (c : IsoClass k) (i : Fin 3) : Multiset (ℕ × ℕ) :=
   lift (fun X : AlgebraicBelyiPair k ↦
       Place.localData (k' := k) (F' := X) k (RatFunc k) (Place.markedPlace k i))
@@ -125,11 +130,12 @@ theorem localData_mk (i : Fin 3) :
       Place.localData (k' := k) (F' := X) k (RatFunc k) (Place.markedPlace k i) :=
   lift_mk _ _ X
 
-/-- The **weighted ramification partition** of an isomorphism class `c` of algebraic Belyi pairs
-over the marked place numbered `i`: the partition of the degree of `c` in which the ramification
-index at each place above the marked place is repeated by its relative residue degree. Over an
-algebraically closed field the residue degrees are `1`
-(`TauCeti.AlgebraicBelyiPair.IsoClass.parts_weightedRamificationPartition_of_isAlgClosed`). -/
+/-- The *weighted ramification partition* of an isomorphism class {lean}`c` of algebraic Belyi pairs
+over the marked place numbered {lean}`i`: the partition of the degree of {lean}`c` in which the
+ramification index at each place above the marked place is repeated by its relative residue degree.
+Over an algebraically closed field the residue degrees are $`1`
+({forward}`TauCeti.AlgebraicBelyiPair.IsoClass.parts_weightedRamificationPartition_of_isAlgClosed`).
+-/
 noncomputable def weightedRamificationPartition (c : IsoClass k) (i : Fin 3) :
     c.degree.Partition where
   parts := (c.localData i).bind fun ef ↦ Multiset.replicate ef.2 ef.1
@@ -174,20 +180,20 @@ theorem parts_weightedRamificationPartition_of_isAlgClosed [IsAlgClosed k] (c : 
 
 /-! ### Galois invariance -/
 
-/-- **Conjugation preserves the genus** of an isomorphism class. -/
+/-- *Conjugation preserves the genus* of an isomorphism class. -/
 @[simp]
 theorem genus_conj (c : IsoClass k) : (c.conj σ).genus = c.genus := by
   induction c using ind with
   | h X => simp
 
-/-- **Conjugation preserves the local data** of an isomorphism class over each marked place. -/
+/-- *Conjugation preserves the local data* of an isomorphism class over each marked place. -/
 @[simp]
 theorem localData_conj (c : IsoClass k) (i : Fin 3) : (c.conj σ).localData i = c.localData i := by
   induction c using ind with
   | h X => simp
 
-/-- **Conjugation preserves the weighted ramification partitions** of an isomorphism class. The
-two partitions are of the same number, by `TauCeti.AlgebraicBelyiPair.IsoClass.degree_conj`, and
+/-- *Conjugation preserves the weighted ramification partitions* of an isomorphism class. The two
+partitions are of the same number, by {name}`TauCeti.AlgebraicBelyiPair.IsoClass.degree_conj`, and
 have the same parts. -/
 @[simp]
 theorem parts_weightedRamificationPartition_conj (c : IsoClass k) (i : Fin 3) :
@@ -197,19 +203,19 @@ theorem parts_weightedRamificationPartition_conj (c : IsoClass k) (i : Fin 3) :
 
 variable {G : Type*} [Group G] [MulSemiringAction G k]
 
-/-- **The Galois action preserves the genus** of an isomorphism class. -/
+/-- *The Galois action preserves the genus* of an isomorphism class. -/
 @[simp]
 theorem genus_smul (g : G) (c : IsoClass k) : (g • c).genus = c.genus := by
   rw [smul_def, genus_conj]
 
-/-- **The Galois action preserves the local data** of an isomorphism class over each marked
+/-- *The Galois action preserves the local data* of an isomorphism class over each marked
 place. -/
 @[simp]
 theorem localData_smul (g : G) (c : IsoClass k) (i : Fin 3) :
     (g • c).localData i = c.localData i := by
   rw [smul_def, localData_conj]
 
-/-- **The Galois action preserves the weighted ramification partitions** of an isomorphism
+/-- *The Galois action preserves the weighted ramification partitions* of an isomorphism
 class. -/
 @[simp]
 theorem parts_weightedRamificationPartition_smul (g : G) (c : IsoClass k) (i : Fin 3) :

@@ -17,40 +17,46 @@ import TauCeti.FieldTheory.FunctionField.Consequences.GenusZero
 import TauCeti.FieldTheory.FunctionField.ConstantField
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Fibre
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The branch places of a hyperelliptic function field
 
-Let `F / k` be a function field with exact constants, `2 ≠ 0` in `k`, and `x ∈ F` transcendental
-with `[F : k(x)] = 2` and `F / k(x)` separable. Completing the square, `F = k(x)(y)` with
-`y² = u ∈ k(x)`, so the ramification of `F / k(x)` is that of a radical extension of prime
-exponent `2`: every place of `F` has different exponent `0` or `1` over `k(x)`, and exponent `1`
-exactly at the ramified places. The Hurwitz genus formula over `k(x)`, of genus zero, then says
-that the different has degree `2g + 2`; over an algebraically closed `k` every place is rational,
-so `F / k(x)` has exactly `2g + 2` ramified places, each the only place over its restriction, and
-their restrictions, the **branch places** of `k(x)`, are `2g + 2` rational places.
+Let $`F / k` be a function field with exact constants, $`2 \ne 0` in $`k`, and $`x \in F`
+transcendental with $`[F : k(x)] = 2` and $`F / k(x)` separable. Completing the square,
+$`F = k(x)(y)` with $`y^2 = u \in k(x)`, so the ramification of $`F / k(x)` is that of a radical
+extension of prime exponent $`2`: every place of $`F` has different exponent $`0` or $`1` over
+$`k(x)`, and exponent $`1` exactly at the ramified places. The Hurwitz genus formula over $`k(x)`,
+of genus zero, then says that the different has degree $`2g + 2`; over an algebraically closed $`k`
+every place is rational, so $`F / k(x)` has exactly $`2g + 2` ramified places, each the only place
+over its restriction, and their restrictions, the *branch places* of $`k(x)`, are $`2g + 2` rational
+places.
 
-When moreover `g ≥ 2`, every automorphism of `F / k` preserves `k(x)` and permutes the branch
-places through its restriction to `k(x)`: this is the invariant finite set of rational places of
-`k(x)` on which `Aut(F / k)` acts, the input to the finiteness of `Aut(F / k)`.
+When moreover $`g \ge 2`, every automorphism of $`F / k` preserves $`k(x)` and permutes the branch
+places through its restriction to $`k(x)`: this is the invariant finite set of rational places of
+$`k(x)` on which $`\operatorname{Aut}(F / k)` acts, the input to the finiteness of
+$`\operatorname{Aut}(F / k)`.
 
 ## Main results
 
-* `TauCeti.differentExponent_adjoin_le_one` and
-  `TauCeti.differentExponent_adjoin_eq_one_iff_one_lt_ramificationIdx`: the different exponents
-  of `F / k(x)` are `0` or `1`, and `1` exactly at the ramified places.
-* `TauCeti.degree_different_adjoin`: `deg Diff(F / k(x)) = 2g + 2`.
-* `TauCeti.card_support_different_adjoin`: over an algebraically closed `k`, exactly `2g + 2`
-  places of `F` ramify over `k(x)`.
-* `TauCeti.eq_of_restrict_eq_of_mem_support_different`: restriction to `k(x)` is injective on the
-  ramified places.
-* `TauCeti.card_branchPlaces`: the branch places of `k(x)` number `2g + 2`.
-* `TauCeti.smul_mem_branchPlaces`: for `g ≥ 2` the restriction of an automorphism of `F / k`
-  permutes the branch places.
+* {forward}`TauCeti.differentExponent_adjoin_le_one` and
+  {forward}`TauCeti.differentExponent_adjoin_eq_one_iff_one_lt_ramificationIdx`: the different
+  exponents of $`F / k(x)` are $`0` or $`1`, and $`1` exactly at the ramified places.
+* {forward}`TauCeti.degree_different_adjoin`:
+  $`\operatorname{deg} \operatorname{Diff}(F / k(x)) = 2g + 2`.
+* {forward}`TauCeti.card_support_different_adjoin`: over an algebraically closed $`k`, exactly
+  $`2g + 2` places of $`F` ramify over $`k(x)`.
+* {forward}`TauCeti.eq_of_restrict_eq_of_mem_support_different`: restriction to $`k(x)` is injective
+  on the ramified places.
+* {forward}`TauCeti.card_branchPlaces`: the branch places of $`k(x)` number $`2g + 2`.
+* {forward}`TauCeti.smul_mem_branchPlaces`: for $`g \ge 2` the restriction of an automorphism of
+  $`F / k` permutes the branch places.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.3, Corollary 3.4.14 and Section VI.2.
 -/
 
@@ -69,8 +75,8 @@ variable [NeZero (2 : k)] {x : F} (hdeg : Module.finrank k⟮x⟯ F = 2)
 include hdeg
 
 omit [Algebra.IsSeparable k⟮x⟯ F] in
-/-- **A quadratic extension of `k(x)` is radical** away from characteristic two: some `y` with
-`y² = u` for a nonzero `u ∈ k(x)` generates `F` over `k(x)`. -/
+/-- *A quadratic extension of $`k(x)` is radical* away from characteristic two: some $`y` with
+$`y^2 = u` for a nonzero $`u \in k(x)` generates {lean}`F` over $`k(x)`. -/
 theorem exists_sq_eq_algebraMap_adjoin_simple_eq_top :
     ∃ (y : F) (u : k⟮x⟯), u ≠ 0 ∧ y ^ 2 = algebraMap k⟮x⟯ F u ∧ k⟮x⟯⟮y⟯ = ⊤ := by
   have : NeZero (2 : k⟮x⟯) :=
@@ -85,7 +91,7 @@ theorem exists_sq_eq_algebraMap_adjoin_simple_eq_top :
 
 variable [FiniteDimensional k⟮x⟯ F]
 
-/-- **The different exponents of `F / k(x)` are at most one.** -/
+/-- *The different exponents of $`F / k(x)` are at most one.* -/
 theorem differentExponent_adjoin_le_one (Q : Place k F) :
     Place.differentExponent k k⟮x⟯ Q ≤ 1 := by
   obtain ⟨y, u, _, hy, hgen⟩ := exists_sq_eq_algebraMap_adjoin_simple_eq_top hdeg
@@ -93,7 +99,7 @@ theorem differentExponent_adjoin_le_one (Q : Place k F) :
     (by exact_mod_cast (NeZero.ne (2 : k)))]
   split_ifs <;> omega
 
-/-- **The different exponent is one exactly at the ramified places** of `F / k(x)`. -/
+/-- *The different exponent is one exactly at the ramified places* of $`F / k(x)`. -/
 theorem differentExponent_adjoin_eq_one_iff_one_lt_ramificationIdx (Q : Place k F) :
     Place.differentExponent k k⟮x⟯ Q = 1 ↔ 1 < Place.ramificationIdx k⟮x⟯ Q := by
   obtain ⟨y, u, _, hy, hgen⟩ := exists_sq_eq_algebraMap_adjoin_simple_eq_top hdeg
@@ -103,7 +109,8 @@ theorem differentExponent_adjoin_eq_one_iff_one_lt_ramificationIdx (Q : Place k 
     (by exact_mod_cast (NeZero.ne (2 : k)))]
   split_ifs <;> simp
 
-/-- A place of `F` ramifies over `k(x)` exactly when it lies in the support of the different. -/
+/-- A place of {lean}`F` ramifies over $`k(x)` exactly when it lies in the support of the different.
+-/
 theorem mem_support_different_adjoin_iff (hx : Transcendental k x) (Q : Place k F) :
     Q ∈ (Divisor.different k F hx.isFunctionField_adjoin).support ↔
       1 < Place.ramificationIdx k⟮x⟯ Q := by
@@ -122,8 +129,8 @@ variable (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) [NeZero (2 
 include hF hex hx hdeg
 
 omit hF [NeZero (2 : k)] in
-/-- **The different of `F / k(x)` has degree `2g + 2`**: the Hurwitz genus formula over `k(x)`,
-of genus zero, reads `2g - 2 = 2 · (-2) + deg Diff`. -/
+/-- *The different of $`F / k(x)` has degree $`2g + 2`*: the Hurwitz genus formula over $`k(x)`,
+of genus zero, reads $`2g - 2 = 2 \cdot (-2) + \operatorname{deg} \operatorname{Diff}`. -/
 theorem degree_different_adjoin :
     Divisor.degree (Divisor.different k F hx.isFunctionField_adjoin) = 2 * genus k F + 2 := by
   have hF : IsFunctionField k F := hx.isFunctionField_adjoin.finite_extension
@@ -134,9 +141,9 @@ theorem degree_different_adjoin :
   linarith
 
 omit hF hex in
-/-- **Exactly `2g + 2` places of `F` ramify over `k(x)`** when `k` is algebraically closed: every
-ramified place has different exponent `1` and degree `1`, so the degree `2g + 2` of the different
-counts them. -/
+/-- *Exactly $`2g + 2` places of {lean}`F` ramify over $`k(x)`* when {lean}`k` is algebraically
+closed: every ramified place has different exponent $`1` and degree $`1`, so the degree $`2g + 2` of
+the different counts them. -/
 theorem card_support_different_adjoin [IsAlgClosed k] :
     (Divisor.different k F hx.isFunctionField_adjoin).support.card = 2 * genus k F + 2 := by
   have hF : IsFunctionField k F := hx.isFunctionField_adjoin.finite_extension
@@ -167,8 +174,8 @@ variable (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) [NeZero (2 
   [Algebra.IsSeparable k⟮x⟯ F]
 
 open scoped Classical in
-/-- **The branch places** of `k(x)`: the restrictions to `k(x)` of the places of `F` that ramify
-over `k(x)`. -/
+/-- *The branch places* of $`k(x)`: the restrictions to $`k(x)` of the places of {lean}`F` that
+ramify over $`k(x)`. -/
 noncomputable def branchPlaces : Finset (Place k k⟮x⟯) :=
   (Divisor.different k F hx.isFunctionField_adjoin).support.image fun Q ↦ Q.restrict k k⟮x⟯
 
@@ -180,9 +187,9 @@ theorem mem_branchPlaces_iff {P : Place k k⟮x⟯} :
   simp [branchPlaces]
 
 include hdeg in
-/-- **Restriction is injective on the ramified places**: a place `Q` of `F` that ramifies over
-`k(x)` is the only place of `F` over its restriction, because `e(Q ∣ k(x)) = 2 = [F : k(x)]`
-exhausts the fibre. -/
+/-- *Restriction is injective on the ramified places*: a place {lean}`Q` of {lean}`F` that ramifies
+over $`k(x)` is the only place of {lean}`F` over its restriction, because
+$`e(Q \mid k(x)) = 2 = [F : k(x)]` exhausts the fibre. -/
 theorem eq_of_restrict_eq_of_mem_support_different {Q Q' : Place k F}
     (hQ : Q ∈ (Divisor.different k F hx.isFunctionField_adjoin).support)
     (h : Q.restrict k k⟮x⟯ = Q'.restrict k k⟮x⟯) : Q = Q' := by
@@ -203,7 +210,7 @@ theorem eq_of_restrict_eq_of_mem_support_different {Q Q' : Place k F}
   nlinarith
 
 include hdeg in
-/-- **There are `2g + 2` branch places** when `k` is algebraically closed. -/
+/-- *There are $`2g + 2` branch places* when {lean}`k` is algebraically closed. -/
 theorem card_branchPlaces [IsAlgClosed k] : (branchPlaces hx).card = 2 * genus k F + 2 := by
   classical
   rw [branchPlaces, Finset.card_image_of_injOn
@@ -211,8 +218,8 @@ theorem card_branchPlaces [IsAlgClosed k] : (branchPlaces hx).card = 2 * genus k
     card_support_different_adjoin hx hdeg]
 
 include hF hex hdeg in
-/-- **The automorphisms of `F / k` permute the branch places** through their restriction to
-`k(x)`, for `g ≥ 2`: restriction of places is equivariant, and ramification is preserved. -/
+/-- *The automorphisms of $`F / k` permute the branch places* through their restriction to
+$`k(x)`, for $`g \ge 2`: restriction of places is equivariant, and ramification is preserved. -/
 theorem smul_mem_branchPlaces (hg : 2 ≤ genus k F) (σ : F ≃ₐ[k] F) {P : Place k k⟮x⟯}
     (hP : P ∈ branchPlaces hx) : restrictAdjoinHom hF hex hg hx hdeg σ • P ∈ branchPlaces hx := by
   obtain ⟨Q, hQ, rfl⟩ := (mem_branchPlaces_iff hx).mp hP

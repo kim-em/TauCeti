@@ -12,56 +12,60 @@ import TauCeti.FieldTheory.FunctionField.ConstantExtension.Ramification
 import TauCeti.FieldTheory.FunctionField.ConstantExtension.Regular
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of algebraic Belyi pairs
 
-Let `F / k(t)` be a function field over the rational function field over a field `k` of
-characteristic zero, and let `k' / k` be an arbitrary field extension, algebraic or transcendental.
-The **base change** of `F` to `k'` is the compositum `F' = F · k'`,
-regarded as a field over `k'(t)` through the same function `t`. When `k` is the exact constant
-field of `F`, it is the function field of the base change of the curve of `F` to `k'`, with the
+Let $`F / k(t)` be a function field over the rational function field over a field $`k` of
+characteristic zero, and let $`k' / k` be an arbitrary field extension, algebraic or transcendental.
+The *base change* of $`F` to $`k'` is the compositum $`F' = F \cdot k'`,
+regarded as a field over $`k'(t)` through the same function $`t`. When $`k` is the exact constant
+field of $`F`, it is the function field of the base change of the curve of $`F` to $`k'`, with the
 base change of the map to the projective line.
 
-This file shows that `F'` is an algebraic Belyi pair over `k'` exactly when `F` is one over `k`,
-provided `k` is the exact constant field of `F`
-(`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`), and descends Belyi pairs across
-arbitrary constant extensions under degree equality (`TauCeti.IsAlgebraicBelyiPair.of_finrank_eq`).
+This file shows that $`F'` is an algebraic Belyi pair over $`k'` exactly when $`F` is one over $`k`,
+provided $`k` is the exact constant field of $`F`
+({forward}`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`), and descends Belyi pairs
+across arbitrary constant extensions under degree equality
+({forward}`TauCeti.IsAlgebraicBelyiPair.of_finrank_eq`).
 
 Three ingredients enter the comparison:
-* Exactness of the constant field passes from `F` to `F'` along the regular extension `F / k`
-  (`IsIntegrallyClosedIn.of_constantCompositum_eq_top_of_linearDisjoint`); in the descending
+* Exactness of the constant field passes from $`F` to $`F'` along the regular extension $`F / k`
+  ({name}`IsIntegrallyClosedIn.of_constantCompositum_eq_top_of_linearDisjoint`); in the descending
   direction it is either a hypothesis or recovered from degree equality via linear disjointness.
-* Places of `F' / k'` that are trivial on `F` are unramified over `k'(t)` and never lie over `0`,
-  `1`, or `∞` (`TauCeti.Place.restrict_notMem_zeroOneInfty_of_isTrivialOn`).
-* Places of `F' / k'` that are nontrivial on `F` contract to places of `F / k` with the same
-  ramification index over `t` and match the three marked places with the same index
-  (`TauCeti.Place.restrict_eq_markedPlace_iff_of_integers_comap_eq`,
-  `TauCeti.Place.restrict_mem_zeroOneInfty_iff_of_integers_comap_eq`); when `F' / F` is integral,
-  every place contracts via `TauCeti.Place.restrict`
-  (`TauCeti.Place.restrict_restrict_eq_markedPlace_iff`,
-  `TauCeti.Place.restrict_restrict_mem_zeroOneInfty_iff`).
+* Places of $`F' / k'` that are trivial on $`F` are unramified over $`k'(t)` and never lie over
+  $`0`, $`1`, or $`\infty` ({forward}`TauCeti.Place.restrict_notMem_zeroOneInfty_of_isTrivialOn`).
+* Places of $`F' / k'` that are nontrivial on $`F` contract to places of $`F / k` with the same
+  ramification index over $`t` and match the three marked places with the same index
+  ({forward}`TauCeti.Place.restrict_eq_markedPlace_iff_of_integers_comap_eq`,
+  {forward}`TauCeti.Place.restrict_mem_zeroOneInfty_iff_of_integers_comap_eq`); when $`F' / F` is
+  integral, every place contracts via {name}`TauCeti.Place.restrict`
+  ({forward}`TauCeti.Place.restrict_restrict_eq_markedPlace_iff`,
+  {forward}`TauCeti.Place.restrict_restrict_mem_zeroOneInfty_iff`).
 
 ## Main results
 
-* `TauCeti.Place.restrict_notMem_zeroOneInfty_of_isTrivialOn`: a place of `F'` trivial on `F` never
-  lies over `0`, `1`, or `∞`.
-* `TauCeti.Place.restrict_eq_markedPlace_iff_of_integers_comap_eq` and
-  `TauCeti.Place.restrict_mem_zeroOneInfty_iff_of_integers_comap_eq`: places linked by contraction
-  of valuation rings match each marked place across arbitrary constant extensions.
-* `TauCeti.Place.restrict_restrict_eq_markedPlace_iff` and
-  `TauCeti.Place.restrict_restrict_mem_zeroOneInfty_iff`: specializations via `Place.restrict` when
-  `F' / F` is integral.
-* `TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`: the base change of `F` to an
-  arbitrary extension `k' / k` is an algebraic Belyi pair exactly when `F` is.
-* `TauCeti.IsAlgebraicBelyiPair.of_finrank_eq`: degree-preserving descent of an algebraic Belyi
-  pair across an arbitrary constant extension.
+* {forward}`TauCeti.Place.restrict_notMem_zeroOneInfty_of_isTrivialOn`: a place of $`F'` trivial on
+  $`F` never lies over $`0`, $`1`, or $`\infty`.
+* {forward}`TauCeti.Place.restrict_eq_markedPlace_iff_of_integers_comap_eq` and
+  {forward}`TauCeti.Place.restrict_mem_zeroOneInfty_iff_of_integers_comap_eq`: places linked by
+  contraction of valuation rings match each marked place across arbitrary constant extensions.
+* {forward}`TauCeti.Place.restrict_restrict_eq_markedPlace_iff` and
+  {forward}`TauCeti.Place.restrict_restrict_mem_zeroOneInfty_iff`: specializations via
+  {name (full := TauCeti.Place.restrict)}`Place.restrict` when $`F' / F` is integral.
+* {forward}`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`: the base change of $`F`
+  to an arbitrary extension $`k' / k` is an algebraic Belyi pair exactly when $`F` is.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.of_finrank_eq`: degree-preserving descent of an algebraic
+  Belyi pair across an arbitrary constant extension.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.6.
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265.
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265.
 -/
 
 public section
@@ -81,7 +85,7 @@ namespace Place
 variable [Algebra.IsIntegral (RatFunc k) F] [Algebra.IsIntegral (RatFunc k') F']
 
 omit [Algebra.IsIntegral (RatFunc k) F] in
-/-- **A place of `F'` trivial on `F` never lies over `0`, `1` or `∞`.** -/
+/-- *A place of {lean}`F'` trivial on {lean}`F` never lies over $`0`, $`1` or $`\infty`.* -/
 theorem restrict_notMem_zeroOneInfty_of_isTrivialOn
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X) {Q' : Place k' F'}
@@ -102,7 +106,7 @@ private theorem ord_restrict_pos_iff_of_integers_comap_eq {Q : Place k F} {Q' : 
     hord, mul_pos_iff_of_pos_left (by exact_mod_cast he_pos)]
 
 omit [Algebra k k'] [Algebra k F'] [IsScalarTower k k' F'] [IsScalarTower k F F'] in
-/-- **Contracting places preserve each marked fibre across arbitrary constant extensions.** -/
+/-- *Contracting places preserve each marked fibre across arbitrary constant extensions.* -/
 theorem restrict_eq_markedPlace_iff_of_integers_comap_eq
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X) {Q : Place k F} {Q' : Place k' F'}
@@ -119,7 +123,7 @@ theorem restrict_eq_markedPlace_iff_of_integers_comap_eq
       mem_integers_restrict_iff k' (RatFunc k')]
 
 omit [Algebra k k'] [Algebra k F'] [IsScalarTower k k' F'] [IsScalarTower k F F'] in
-/-- **Contracting places match `{0, 1, ∞}` across arbitrary constant extensions.** -/
+/-- *Contracting places match $`\{0, 1, \infty\}` across arbitrary constant extensions.* -/
 theorem restrict_mem_zeroOneInfty_iff_of_integers_comap_eq
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X) {Q : Place k F} {Q' : Place k' F'}
@@ -129,9 +133,10 @@ theorem restrict_mem_zeroOneInfty_iff_of_integers_comap_eq
   simp only [← range_markedPlace, Set.mem_range, eq_comm (b := Place.restrict _ _ _),
     restrict_eq_markedPlace_iff_of_integers_comap_eq hX hQ']
 
-/-- **Integral base change keeps each marked fibre**: when `F' / F` is integral and `t` acts on `F'`
-as it does on `F`, a place `Q'` of `F'` lies over the marked place of `k'(t)` numbered `i` exactly
-when the place of `F` below it lies over the marked place of `k(t)` numbered `i`. -/
+/-- *Integral base change keeps each marked fibre*: when $`F' / F` is integral and $`t` acts on
+{lean}`F'` as it does on {lean}`F`, a place {lean}`Q'` of {lean}`F'` lies over the marked place of
+$`k'(t)` numbered {lean}`i` exactly when the place of {lean}`F` below it lies over the marked place
+of $`k(t)` numbered {lean}`i`. -/
 theorem restrict_restrict_eq_markedPlace_iff [Algebra.IsIntegral F F']
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X) (Q' : Place k' F') (i : Fin 3) :
@@ -139,9 +144,10 @@ theorem restrict_restrict_eq_markedPlace_iff [Algebra.IsIntegral F F']
       Q'.restrict k' (RatFunc k') = markedPlace k' i :=
   restrict_eq_markedPlace_iff_of_integers_comap_eq hX (integers_comap_restrict k F Q') i
 
-/-- **Integral base change matches the marked places**: when `F' / F` is integral and `t` acts on
-`F'` as it does on `F`, a place `Q'` of `F'` lies over one of the marked places `t = 0`, `t = 1`,
-`t = ∞` of `k'(t)` exactly when the place of `F` below it lies over one of those of `k(t)`. -/
+/-- *Integral base change matches the marked places*: when $`F' / F` is integral and $`t` acts on
+{lean}`F'` as it does on {lean}`F`, a place {lean}`Q'` of {lean}`F'` lies over one of the marked
+places $`t = 0`, $`t = 1`, $`t = \infty` of $`k'(t)` exactly when the place of {lean}`F` below it
+lies over one of those of $`k(t)`. -/
 theorem restrict_restrict_mem_zeroOneInfty_iff [Algebra.IsIntegral F F']
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X) (Q' : Place k' F') :
@@ -154,10 +160,10 @@ end Place
 variable [CharZero k] [FiniteDimensional (RatFunc k) F] [FiniteDimensional (RatFunc k') F']
 
 open Place in
-/-- **Base change of algebraic Belyi pairs**: let `F / k(t)` have exact constant field `k`, of
-characteristic zero, and let `F' = F · k'` be its compositum with any field extension `k' / k`,
-with `t` acting on `F'` as it does on `F`. Then `F' / k'(t)` is an algebraic Belyi pair exactly
-when `F / k(t)` is. -/
+/-- *Base change of algebraic Belyi pairs*: let $`F / k(t)` have exact constant field {lean}`k`, of
+characteristic zero, and let $`F' = F \cdot k'` be its compositum with any field extension
+$`k' / k`, with $`t` acting on {lean}`F'` as it does on {lean}`F`. Then $`F' / k'(t)` is an
+algebraic Belyi pair exactly when $`F / k(t)` is. -/
 theorem isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top [CharZero k']
     (hex : IsIntegrallyClosedIn k F) (hcomp : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -177,7 +183,7 @@ theorem isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top [CharZero k']
       exact h.ramificationIdx_eq_one
         ((restrict_mem_zeroOneInfty_iff_of_integers_comap_eq hX hQ).not.mpr hQ')
 
-/-- **Degree-preserving descent of an algebraic Belyi pair** across an arbitrary constant
+/-- *Degree-preserving descent of an algebraic Belyi pair* across an arbitrary constant
 extension. -/
 theorem IsAlgebraicBelyiPair.of_finrank_eq [CharZero k'] (h' : IsAlgebraicBelyiPair k' F')
     (hcomp : constantCompositum F k' F' = ⊤)

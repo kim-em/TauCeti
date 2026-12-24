@@ -8,45 +8,49 @@ module
 public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic
 import TauCeti.RingTheory.Algebraic.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch spaces and principal divisors
 
-The Riemann–Roch space `L(D)` of a divisor of an algebraic function field `F / k` is defined by
-a pole bound; the divisor of a function turns that bound into the single inequality
-`div f + D ≥ 0`.  This file reads `L(D)` through the principal-divisor homomorphism
-`TauCeti.Divisor.principal`: it gives the divisor form of membership, and proves that
-multiplication by a nonzero function `z` is a `k`-linear isomorphism `L(A) ≅ L(A - div z)`,
-so that `ℓ` depends only on the linear equivalence class of a divisor.  It is Stichtenoth,
-*Algebraic Function Fields and Codes*, 2nd ed., Definition 1.4.4 and Lemma 1.4.6.
+The Riemann–Roch space $`L(D)` of a divisor of an algebraic function field $`F / k` is defined by a
+pole bound; the divisor of a function turns that bound into the single inequality
+$`\operatorname{div}(f) + D \ge 0`. This file reads $`L(D)` through the principal-divisor
+homomorphism {name}`TauCeti.Divisor.principal`: it gives the divisor form of membership, and proves
+that multiplication by a nonzero function $`z` is a $`k`-linear isomorphism
+$`L(A) \cong L(A - \operatorname{div}(z))`, so that $`\mathcal{l}` depends only on the linear
+equivalence class of a divisor. It is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed.,
+Definition 1.4.4 and Lemma 1.4.6.
 
 ## Main results
 
-* `TauCeti.mem_riemannRochSpace_units_iff`: `z ∈ L(D)` is `div z + D ≥ 0`, the divisor form of
-  the pole bound defining `L(D)`.
-* `TauCeti.riemannRochSpaceEquivSubPrincipal`: **Stichtenoth, Lemma 1.4.6** —
-  multiplication by `z` is a `k`-linear isomorphism `L(A) ≅ L(A - div z)`; hence
-  `TauCeti.Divisor.dim_eq_of_linearlyEquivalent`, `ℓ` is an invariant of the linear equivalence
-  class of a divisor.
-* `TauCeti.Divisor.dim_principal`: the dimension of a principal divisor is the degree of the
-  full constant field over `k`.
-* `TauCeti.Divisor.eq_of_linearlyEquivalent_of_dim_eq_dim_zero`: a divisor class with
-  `ℓ(D) = ℓ(0)` contains at most one effective divisor (Remark 1.4.5).
-* `TauCeti.riemannRochSpace_ne_bot_iff`: `L(D) ≠ 0` exactly when `D` is linearly equivalent to
-  an effective divisor (Remark 1.4.5(b)).
-* `TauCeti.poles_le_iff_mem_riemannRochSpace`: for effective `D`, `z ∈ L(D)` exactly when the pole
-  divisor of `z` is at most `D`.
-* `TauCeti.poles_eq_sup_poles_of_mem_riemannRochSpace`: if `u = x - c y` and `y ∈ L((u)_∞)`, then
-  `(u)_∞ = (x)_∞ ⊔ (y)_∞`.
-* `TauCeti.span_pow_mul_pow_le_riemannRochSpace_zsmul_sup_poles`: the monomials `x ^ i y ^ j` with
-  `i + j ≤ n` lie in `L(n ((x)_∞ ⊔ (y)_∞))`.
+* {forward}`TauCeti.mem_riemannRochSpace_units_iff`: $`z \in L(D)` is
+  $`\operatorname{div}(z) + D \ge 0`, the divisor form of the pole bound defining $`L(D)`.
+* {forward}`TauCeti.riemannRochSpaceEquivSubPrincipal`: *Stichtenoth, Lemma 1.4.6* — multiplication
+  by $`z` is a $`k`-linear isomorphism $`L(A) \cong L(A - \operatorname{div}(z))`; hence
+  {forward}`TauCeti.Divisor.dim_eq_of_linearlyEquivalent`, $`\mathcal{l}` is an invariant of the
+  linear equivalence class of a divisor.
+* {forward}`TauCeti.Divisor.dim_principal`: the dimension of a principal divisor is the degree of
+  the full constant field over $`k`.
+* {forward}`TauCeti.Divisor.eq_of_linearlyEquivalent_of_dim_eq_dim_zero`: a divisor class with
+  $`\mathcal{l}(D) = \mathcal{l}(0)` contains at most one effective divisor (Remark 1.4.5).
+* {forward}`TauCeti.riemannRochSpace_ne_bot_iff`: $`L(D) \ne 0` exactly when $`D` is linearly
+  equivalent to an effective divisor (Remark 1.4.5(b)).
+* {forward}`TauCeti.poles_le_iff_mem_riemannRochSpace`: for effective $`D`, $`z \in L(D)` exactly
+  when the pole divisor of $`z` is at most $`D`.
+* {forward}`TauCeti.poles_eq_sup_poles_of_mem_riemannRochSpace`: if $`u = x - c y` and
+  $`y \in L((u)_{\infty})`, then $`(u)_{\infty} = (x)_{\infty} \sqcup (y)_{\infty}`.
+* {forward}`TauCeti.span_pow_mul_pow_le_riemannRochSpace_zsmul_sup_poles`: the monomials $`x^i y^j`
+  with $`i + j \le n` lie in $`L(n ((x)_{\infty} \sqcup (y)_{\infty}))`.
 
-None of this needs the product formula `deg (div z) = 0` (Stichtenoth, Theorem 1.4.11), which is
-separate work; every statement here is independent of it.
+None of this needs the product formula $`\deg(\operatorname{div}(z)) = 0` (Stichtenoth, Theorem
+1.4.11), which is separate work; every statement here is independent of it.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4.
 -/
 
@@ -58,8 +62,8 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **The divisor form of membership in `L(D)`**: a nonzero function lies in `L(D)` exactly when
-`div f + D` is effective, which is how Stichtenoth states Definition 1.4.4. -/
+/-- *The divisor form of membership in $`L(D)`*: a nonzero function lies in $`L(D)` exactly when
+$`\operatorname{div}(f) + D` is effective, which is how Stichtenoth states Definition 1.4.4. -/
 theorem mem_riemannRochSpace_units_iff (hF : IsFunctionField k F) {D : Divisor k F} {z : Fˣ} :
     (z : F) ∈ riemannRochSpace D ↔ 0 ≤ Divisor.principal hF z + D := by
   rw [mem_riemannRochSpace_iff_neg_le_ord (Units.ne_zero z), WeilDivisor.le_iff]
@@ -67,8 +71,8 @@ theorem mem_riemannRochSpace_units_iff (hF : IsFunctionField k F) {D : Divisor k
   rw [WeilDivisor.coeff_zero, WeilDivisor.coeff_add, Divisor.coeff_principal]
   omega
 
-/-- Multiplying by `z` moves `L(A)` into `L(A - div z)`: the poles of `z * f` are bounded by
-those of `f` together with the poles `z` contributes. -/
+/-- Multiplying by {lean}`z` moves $`L(A)` into $`L(A - \operatorname{div}(z))`: the poles of
+$`z \cdot f` are bounded by those of {lean}`f` together with the poles {lean}`z` contributes. -/
 theorem mul_mem_riemannRochSpace_sub_principal (hF : IsFunctionField k F) (z : Fˣ)
     {A : Divisor k F} {f : F} (hf : f ∈ riemannRochSpace A) :
     (z : F) * f ∈ riemannRochSpace (A - Divisor.principal hF z) := by
@@ -81,12 +85,13 @@ theorem mul_mem_riemannRochSpace_sub_principal (hF : IsFunctionField k F) (z : F
   rw [hcancel]
   exact (mem_riemannRochSpace_units_iff hF).mp hf
 
-/-- **Stichtenoth, Lemma 1.4.6**: multiplication by a nonzero function `z` is a `k`-linear
-isomorphism `L(A) ≅ L(A - div z)`.
+/-- *Stichtenoth, Lemma 1.4.6*: multiplication by a nonzero function {lean}`z` is a {lean}`k`-linear
+isomorphism $`L(A) \cong L(A - \operatorname{div}(z))`.
 
-This is the whole content of the invariance of `ℓ` under linear equivalence: any two linearly
-equivalent divisors differ by a principal divisor, and this isomorphism handles that difference.
-It needs no product formula, so it is available before `deg (div z) = 0`. -/
+This is the whole content of the invariance of $`\mathcal{l}` under linear equivalence: any two
+linearly equivalent divisors differ by a principal divisor, and this isomorphism handles that
+difference. It needs no product formula, so it is available before
+$`\deg(\operatorname{div}(z)) = 0`. -/
 noncomputable def riemannRochSpaceEquivSubPrincipal (hF : IsFunctionField k F) (z : Fˣ)
     (A : Divisor k F) :
     riemannRochSpace A ≃ₗ[k] riemannRochSpace (A - Divisor.principal hF z) := by
@@ -103,7 +108,7 @@ noncomputable def riemannRochSpaceEquivSubPrincipal (hF : IsFunctionField k F) (
     · exact hback f hf
     · exact (z.mulLeftLinearEquiv k F).apply_symm_apply f
 
-/-- The Riemann–Roch-space equivalence acts by multiplication by `z`. -/
+/-- The Riemann–Roch-space equivalence acts by multiplication by {lean}`z`. -/
 @[simp]
 theorem riemannRochSpaceEquivSubPrincipal_apply (hF : IsFunctionField k F) (z : Fˣ)
     (A : Divisor k F) (f : riemannRochSpace A) :
@@ -111,7 +116,7 @@ theorem riemannRochSpaceEquivSubPrincipal_apply (hF : IsFunctionField k F) (z : 
   rw [riemannRochSpaceEquivSubPrincipal, LinearEquiv.ofSubmodules_apply,
     Units.mulLeftLinearEquiv_apply]
 
-/-- The inverse Riemann–Roch-space equivalence acts by multiplication by `z⁻¹`. -/
+/-- The inverse Riemann–Roch-space equivalence acts by multiplication by $`z^{-1}`. -/
 @[simp]
 theorem riemannRochSpaceEquivSubPrincipal_symm_apply (hF : IsFunctionField k F) (z : Fˣ)
     (A : Divisor k F) (f : riemannRochSpace (A - Divisor.principal hF z)) :
@@ -119,15 +124,15 @@ theorem riemannRochSpaceEquivSubPrincipal_symm_apply (hF : IsFunctionField k F) 
   rw [riemannRochSpaceEquivSubPrincipal, LinearEquiv.ofSubmodules_symm_apply,
     Units.symm_mulLeftLinearEquiv_apply]
 
-/-- `ℓ(A - div z) = ℓ(A)`: the dimension of a Riemann–Roch space is unchanged by subtracting a
-principal divisor. -/
+/-- $`\mathcal{l}(A - \operatorname{div}(z)) = \mathcal{l}(A)`: the dimension of a Riemann–Roch
+space is unchanged by subtracting a principal divisor. -/
 theorem Divisor.dim_sub_principal (hF : IsFunctionField k F) (z : Fˣ) (A : Divisor k F) :
     Divisor.dim (A - Divisor.principal hF z) = Divisor.dim A := by
   rw [Divisor.dim_def, Divisor.dim_def]
   exact ((riemannRochSpaceEquivSubPrincipal hF z A).finrank_eq).symm
 
-/-- **`ℓ` is an invariant of the divisor class** (Stichtenoth, Lemma 1.4.6): linearly equivalent
-divisors have Riemann–Roch spaces of the same dimension. -/
+/-- *$`\mathcal{l}` is an invariant of the divisor class* (Stichtenoth, Lemma 1.4.6): linearly
+equivalent divisors have Riemann–Roch spaces of the same dimension. -/
 theorem Divisor.dim_eq_of_linearlyEquivalent (hF : IsFunctionField k F) {A B : Divisor k F}
     (h : (Place.orderSystem hF).LinearlyEquivalent A B) :
     Divisor.dim A = Divisor.dim B := by
@@ -150,10 +155,10 @@ theorem Divisor.dim_principal_of_isIntegrallyClosedIn (hF : IsFunctionField k F)
     Divisor.dim (Divisor.principal hF z) = 1 := by
   rw [Divisor.dim_principal hF, isIntegrallyClosedIn_iff_finrank_algebraicClosure_eq_one.mp hex]
 
-/-- **A divisor class with `ℓ(D) = ℓ(0)` contains at most one effective divisor** (Stichtenoth,
-Remark 1.4.5): the only effective divisor linearly equivalent to an effective `D` whose
-Riemann–Roch space has the dimension of the constant space is `D` itself, so the complete linear
-system of `D` is the singleton `{D}`. -/
+/-- *A divisor class with $`\mathcal{l}(D) = \mathcal{l}(0)` contains at most one effective divisor*
+(Stichtenoth, Remark 1.4.5): the only effective divisor linearly equivalent to an effective
+{lean}`D` whose Riemann–Roch space has the dimension of the constant space is {lean}`D` itself, so
+the complete linear system of {lean}`D` is the singleton {lean}`({D} : Set (Divisor k F))`. -/
 theorem Divisor.eq_of_linearlyEquivalent_of_dim_eq_dim_zero (hF : IsFunctionField k F)
     {D E : Divisor k F} (hD : 0 ≤ D) (hE : 0 ≤ E)
     (hdim : Divisor.dim D = Divisor.dim (0 : Divisor k F))
@@ -175,7 +180,7 @@ theorem Divisor.eq_of_linearlyEquivalent_of_dim_eq_dim_zero (hF : IsFunctionFiel
   rw [hz0] at hz
   exact sub_eq_zero.mp hz.symm
 
-/-- A divisor class with `ℓ(D) = 1` contains at most one effective divisor. -/
+/-- A divisor class with $`\mathcal{l}(D) = 1` contains at most one effective divisor. -/
 theorem Divisor.eq_of_linearlyEquivalent_of_dim_eq_one (hF : IsFunctionField k F)
     {D E : Divisor k F} (hD : 0 ≤ D) (hE : 0 ≤ E)
     (hdim : Divisor.dim D = 1)
@@ -188,10 +193,10 @@ theorem Divisor.eq_of_linearlyEquivalent_of_dim_eq_one (hF : IsFunctionField k F
   have hle := Divisor.dim_mono hF hD
   omega
 
-/-- **A Riemann–Roch space is nonzero exactly when its divisor is linearly equivalent to an
-effective divisor** (Stichtenoth, Remark 1.4.5(b)).  A nonzero `f ∈ L(D)` makes `div f + D`
-effective and equivalent to `D`; conversely, if `D - D'` is the divisor of `z` with `D'`
-effective, then `z⁻¹` is a nonzero element of `L(D)`. -/
+/-- *A Riemann–Roch space is nonzero exactly when its divisor is linearly equivalent to an effective
+divisor* (Stichtenoth, Remark 1.4.5(b)). A nonzero $`f \in L(D)` makes $`\operatorname{div}(f) + D`
+effective and equivalent to {lean}`D`; conversely, if $`D - D'` is the divisor of $`z` with $`D'`
+effective, then $`z^{-1}` is a nonzero element of $`L(D)`. -/
 theorem riemannRochSpace_ne_bot_iff (hF : IsFunctionField k F) {D : Divisor k F} :
     riemannRochSpace D ≠ ⊥ ↔
       ∃ D' : Divisor k F, 0 ≤ D' ∧ (Place.orderSystem hF).LinearlyEquivalent D D' := by
@@ -218,7 +223,8 @@ theorem mem_riemannRochSpace_poles (hF : IsFunctionField k F) (z : Fˣ) :
   rw [mem_riemannRochSpace_units_iff hF, ← Divisor.zeros_sub_poles, sub_add_cancel]
   exact Divisor.zeros_nonneg hF z
 
-/-- **The poles of `z` are bounded by an effective divisor `D` exactly when `z ∈ L(D)`**. -/
+/-- *The poles of {lean}`z` are bounded by an effective divisor {lean}`D` exactly when
+$`z \in L(D)`*. -/
 theorem poles_le_iff_mem_riemannRochSpace (hF : IsFunctionField k F) {D : Divisor k F}
     (hD : 0 ≤ D) (z : Fˣ) :
     Divisor.poles hF z ≤ D ↔ (z : F) ∈ riemannRochSpace D := by
@@ -231,8 +237,9 @@ theorem poles_le_iff_mem_riemannRochSpace (hF : IsFunctionField k F) {D : Diviso
   have := WeilDivisor.coeff_nonneg hD P
   omega
 
-/-- **The poles of a linear combination `x - c y` with `y ∈ L((x - c y)_∞)`**: if `u = x - c y`
-and `y` has no worse poles than `u`, then `(u)_∞ = (x)_∞ ⊔ (y)_∞`. -/
+/-- *The poles of a linear combination {lean}`(x : F) - c • (y : F)` with
+$`y \in L((x - c y)_{\infty})`*: if $`u = x - c y` and {lean}`y` has no worse poles than {lean}`u`,
+then $`(u)_{\infty} = (x)_{\infty} \sqcup (y)_{\infty}`. -/
 theorem poles_eq_sup_poles_of_mem_riemannRochSpace (hF : IsFunctionField k F) {x y u : Fˣ}
     {c : k} (hu : (u : F) = x - c • (y : F))
     (hy : (y : F) ∈ riemannRochSpace (Divisor.poles hF u)) :
@@ -250,20 +257,21 @@ theorem poles_eq_sup_poles_of_mem_riemannRochSpace (hF : IsFunctionField k F) {x
     exact add_mem (mem_riemannRochSpace_poles hF u) (Submodule.smul_mem _ c hy)
   · exact (poles_le_iff_mem_riemannRochSpace hF (Divisor.poles_nonneg hF u) y).mpr hy
 
-/-- The `n`-th power of a nonzero function has poles bounded by `n` times its pole divisor. -/
+/-- The {lean}`n`-th power of a nonzero function has poles bounded by {lean}`n` times its pole
+divisor. -/
 theorem pow_mem_riemannRochSpace_zsmul_poles (hF : IsFunctionField k F) (z : Fˣ) (n : ℕ) :
     (z : F) ^ n ∈ riemannRochSpace ((n : ℤ) • Divisor.poles hF z) :=
   pow_mem_riemannRochSpace_zsmul (mem_riemannRochSpace_poles hF z) n
 
-/-- `z ^ i ∈ L(m · (z)_∞)` whenever `i ≤ m`: in particular the powers `1, z, …, z^{n-1}` of a
-nonzero function lie in `L((n - 1) · (z)_∞)`. -/
+/-- $`z^i \in L(m \cdot (z)_{\infty})` whenever $`i \le m`: in particular the powers
+$`1, z, \ldots, z^{n-1}` of a nonzero function lie in $`L((n - 1) \cdot (z)_{\infty})`. -/
 theorem pow_mem_riemannRochSpace_zsmul_poles_of_le (hF : IsFunctionField k F) (z : Fˣ) {i : ℕ}
     {m : ℤ} (h : (i : ℤ) ≤ m) : (z : F) ^ i ∈ riemannRochSpace (m • Divisor.poles hF z) :=
   riemannRochSpace_mono (zsmul_le_zsmul_left (Divisor.poles_nonneg hF z) h)
     (pow_mem_riemannRochSpace_zsmul_poles hF z i)
 
-/-- The first `n` powers of a nonzero function span a subspace of `L(m · (z)_∞)` whenever
-`n ≤ m + 1`. -/
+/-- The first {lean}`n` powers of a nonzero function span a subspace of $`L(m \cdot (z)_{\infty})`
+whenever $`n \le m + 1`. -/
 theorem span_range_pow_le_riemannRochSpace_zsmul_poles (hF : IsFunctionField k F) (z : Fˣ)
     {n : ℕ} {m : ℤ} (h : (n : ℤ) ≤ m + 1) :
     Submodule.span k (Set.range fun i : Fin n ↦ (z : F) ^ (i : ℕ)) ≤
@@ -273,8 +281,8 @@ theorem span_range_pow_le_riemannRochSpace_zsmul_poles (hF : IsFunctionField k F
   have := i.isLt
   exact pow_mem_riemannRochSpace_zsmul_poles_of_le hF z (by omega)
 
-/-- For a transcendental function, the first `n` powers are linearly independent, so
-`L(m · (z)_∞)` has dimension at least `n` whenever `n ≤ m + 1`. -/
+/-- For a transcendental function, the first {lean}`n` powers are linearly independent, so
+$`L(m \cdot (z)_{\infty})` has dimension at least {lean}`n` whenever $`n \le m + 1`. -/
 theorem le_dim_zsmul_poles (hF : IsFunctionField k F) (z : Fˣ)
     (hz : Transcendental k (z : F)) {n : ℕ} {m : ℤ} (h : (n : ℤ) ≤ m + 1) :
     n ≤ Divisor.dim (m • Divisor.poles hF z) := by
@@ -282,9 +290,10 @@ theorem le_dim_zsmul_poles (hF : IsFunctionField k F) (z : Fˣ)
   rw [Divisor.dim_def, ← hz.finrank_span_range_pow n]
   exact Submodule.finrank_mono (span_range_pow_le_riemannRochSpace_zsmul_poles hF z h)
 
-/-- **The monomials of degree at most `n` in `x` and `y` lie in `L(n ((x)_∞ ⊔ (y)_∞))`**: for
-nonzero `x` and `y`, the span of the products `x ^ i y ^ j` with `i + j ≤ n` is contained in
-`L(n ((x)_∞ ⊔ (y)_∞))`. -/
+/-- *The monomials of degree at most {lean}`n` in {lean}`x` and {lean}`y` lie in
+$`L(n ((x)_{\infty} \sqcup (y)_{\infty}))`*: for nonzero {lean}`x` and {lean}`y`, the span of the
+products $`x^i y^j` with $`i + j \le n` is contained in $`L(n ((x)_{\infty} \sqcup (y)_{\infty}))`.
+-/
 theorem span_pow_mul_pow_le_riemannRochSpace_zsmul_sup_poles (hF : IsFunctionField k F)
     (x y : Fˣ) (n : ℤ) :
     Submodule.span k

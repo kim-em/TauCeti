@@ -8,52 +8,59 @@ module
 public import TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
 public import TauCeti.FieldTheory.FunctionField.Differential.LocalComponent
 public import TauCeti.FieldTheory.FunctionField.Repartition.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group acting on Weil differentials
 
-Let `F' / F` be an extension of fields and `k` a subfield of `F`. An `F`-automorphism `σ` of
-`F'` acts on the repartition space `A_F` of `F' / k` (`TauCeti.repartitionRepresentation`), and
-hence, contragrediently, on the `k`-linear forms on `A_F`:
+Let $`F' / F` be an extension of fields and $`k` a subfield of $`F`. An $`F`-automorphism $`\sigma`
+of $`F'` acts on the repartition space $`A_F` of $`F' / k`
+({name}`TauCeti.repartitionRepresentation`), and hence, contragrediently, on the $`k`-linear forms
+on $`A_F`:
 
-`(σ • ω) a = ω (σ⁻¹ • a)`.
+$`(\sigma \cdot \omega) a = \omega (\sigma^{-1} \cdot a)`.
 
-This is Mathlib's dual representation `Representation.dual`. Since the action on repartitions
-carries `A_F(D)` onto `A_F(σ • D)` and preserves the diagonal copy of `F'`, it carries the Weil
-differentials bounded by `D` onto those bounded by `σ • D`. So it preserves the space `Ω_F` of
-Weil differentials, which becomes a `k`-linear representation of `F' ≃ₐ[F] F'`.
+This is Mathlib's dual representation {name}`Representation.dual`. Since the action on repartitions
+carries $`A_F(D)` onto $`A_F(\sigma \cdot D)` and preserves the diagonal copy of $`F'`, it carries
+the Weil differentials bounded by $`D` onto those bounded by $`\sigma \cdot D`. So it preserves the
+space $`\Omega_F` of Weil differentials, which becomes a $`k`-linear representation of the group
+of $`F`-algebra automorphisms of $`F'`.
 
-The action is compatible with all the structure of `Ω_F`. It is `σ`-semilinear for the
-`F'`-vector space structure: `σ • (f · ω) = σ f · (σ • ω)`. It moves local components with the
-places: `(σ • ω)_{σ • P} (σ x) = ω_P (x)`. The divisor of a Weil differential is equivariant,
-`(σ • ω) = σ • (ω)`. In particular the canonical class is fixed by every automorphism.
+The action is compatible with all the structure of $`\Omega_F`. It is $`\sigma`-semilinear for the
+$`F'`-vector space structure:
+$`\sigma \cdot (f \cdot \omega) = \sigma f \cdot (\sigma \cdot \omega)`. It moves local components
+with the places: $`(\sigma \cdot \omega)_{\sigma \cdot P} (\sigma x) = \omega_P (x)`. The divisor of
+a Weil differential is equivariant, $`(\sigma \cdot \omega) = \sigma \cdot (\omega)`. In particular
+the canonical class is fixed by every automorphism.
 
 ## Main definitions
 
-* `TauCeti.weilDifferentialRepresentation`: the representation of `F' ≃ₐ[F] F'` on the space
-  `Ω_F` of Weil differentials.
+* {forward}`TauCeti.weilDifferentialRepresentation`: the representation of the group of
+  $`F`-algebra automorphisms of $`F'` on the space $`\Omega_F` of Weil differentials.
 
 ## Main results
 
-* `TauCeti.repartitionRepresentation_dual_mem_weilDifferentialFiltration_smul_iff`: the action
-  carries `Ω_F(D)` onto `Ω_F(σ • D)`.
-* `TauCeti.repartitionDualComponent_repartitionRepresentation_dual` and
-  `TauCeti.repartitionDualComponent_weilDifferentialRepresentation`: the action moves local
-  components with the places, `(σ • ω)_{σ • P} (σ x) = ω_P (x)`.
-* `TauCeti.repartitionRepresentation_dual_repartitionDualMul` and
-  `TauCeti.weilDifferentialRepresentation_weilDifferentialSpaceMul`: the action is `σ`-semilinear
-  over `F'`.
-* `TauCeti.weilDifferentialDivisor_repartitionRepresentation_dual`: **the divisor of a Weil
-  differential is equivariant**, `(σ • ω) = σ • (ω)`, with its coefficient form
-  `TauCeti.weilDifferentialOrder_repartitionRepresentation_dual`.
-* `TauCeti.smul_canonicalClass`: **automorphisms fix the canonical class**.
+* {forward}`TauCeti.repartitionRepresentation_dual_mem_weilDifferentialFiltration_smul_iff`: the
+  action carries $`\Omega_F(D)` onto $`\Omega_F(\sigma \cdot D)`.
+* {forward}`TauCeti.repartitionDualComponent_repartitionRepresentation_dual` and
+  {forward}`TauCeti.repartitionDualComponent_weilDifferentialRepresentation`: the action moves local
+  components with the places, $`(\sigma \cdot \omega)_{\sigma \cdot P} (\sigma x) = \omega_P (x)`.
+* {forward}`TauCeti.repartitionRepresentation_dual_repartitionDualMul` and
+  {forward}`TauCeti.weilDifferentialRepresentation_weilDifferentialSpaceMul`: the action is
+  $`\sigma`-semilinear over $`F'`.
+* {forward}`TauCeti.weilDifferentialDivisor_repartitionRepresentation_dual`: *the divisor of a Weil
+  differential is equivariant*, $`(\sigma \cdot \omega) = \sigma \cdot (\omega)`, with its
+  coefficient form {forward}`TauCeti.weilDifferentialOrder_repartitionRepresentation_dual`.
+* {forward}`TauCeti.smul_canonicalClass`: *automorphisms fix the canonical class*.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Sections I.5 and I.7 for Weil differentials and Section III.5 for the automorphism action on
   places.
-* G. D. Villa Salvador, *Topics in the Theory of Algebraic Function Fields*, Birkhäuser, 2006,
+* G. D. Villa Salvador, _Topics in the Theory of Algebraic Function Fields_, Birkhäuser, 2006,
   Chapter 9, for automorphism groups of function fields.
 -/
 
@@ -77,9 +84,9 @@ theorem repartitionRepresentation_dual_eq_zero_iff {ω : Module.Dual k ↥(repar
     (repartitionRepresentation k F F').dual σ ω = 0 ↔ ω = 0 :=
   map_eq_zero_iff _ (((repartitionRepresentation k F F').dual).apply_bijective σ).injective
 
-/-- The action of an automorphism on linear forms sends a form bounded by `D` to one bounded by
-`σ • D`: it pulls back along `σ⁻¹`, which carries `A_F(σ • D)` into `A_F(D)` and constants to
-constants. -/
+/-- The action of an automorphism on linear forms sends a form bounded by {lean}`D` to one bounded
+by $`\sigma \cdot D`: it pulls back along $`\sigma^{-1}`, which carries $`A_F(\sigma \cdot D)` into
+$`A_F(D)` and constants to constants. -/
 private theorem repartitionRepresentation_dual_mem_weilDifferentialFiltration_smul
     {D : Divisor k F'} {ω : Module.Dual k ↥(repartitionSpace k F')}
     (hω : ω ∈ weilDifferentialFiltration D) :
@@ -95,8 +102,9 @@ private theorem repartitionRepresentation_dual_mem_weilDifferentialFiltration_sm
       placeFamilyRepresentation_mem_diagonalRepartitions_iff]
     exact ha
 
-/-- **The action carries `Ω_F(D)` onto `Ω_F(σ • D)`**: a linear form on `A_F` vanishes on
-`A_F(D) + F'` exactly when its image under `σ` vanishes on `A_F(σ • D) + F'`. -/
+/-- *The action carries $`\Omega_F(D)` onto $`\Omega_F(\sigma \cdot D)`*: a linear form on $`A_F`
+vanishes on $`A_F(D) + F'` exactly when its image under {lean}`σ` vanishes on
+$`A_F(\sigma \cdot D) + F'`. -/
 theorem repartitionRepresentation_dual_mem_weilDifferentialFiltration_smul_iff
     {D : Divisor k F'} {ω : Module.Dual k ↥(repartitionSpace k F')} :
     (repartitionRepresentation k F F').dual σ ω ∈ weilDifferentialFiltration (σ • D) ↔
@@ -105,7 +113,7 @@ theorem repartitionRepresentation_dual_mem_weilDifferentialFiltration_smul_iff
   have h' := repartitionRepresentation_dual_mem_weilDifferentialFiltration_smul σ⁻¹ h
   rwa [Representation.inv_self_apply, inv_smul_smul] at h'
 
-/-- **The action preserves the space `Ω_F` of Weil differentials.** -/
+/-- *The action preserves the space $`\Omega_F` of Weil differentials.* -/
 theorem repartitionRepresentation_dual_mem_weilDifferentialSpace_iff
     {ω : Module.Dual k ↥(repartitionSpace k F')} :
     (repartitionRepresentation k F F').dual σ ω ∈ weilDifferentialSpace k F' ↔
@@ -119,7 +127,8 @@ theorem repartitionRepresentation_dual_mem_weilDifferentialSpace_iff
   · rintro ⟨D, hD⟩
     exact ⟨σ • D, (repartitionRepresentation_dual_mem_weilDifferentialFiltration_smul_iff σ).mpr hD⟩
 
-/-- **The action on linear forms is `σ`-semilinear over `F'`**: `σ • (f · ω) = σ f · (σ • ω)`. -/
+/-- *The action on linear forms is {lean}`σ`-semilinear over {lean}`F'`*:
+$`\sigma \cdot (f \cdot \omega) = \sigma f \cdot (\sigma \cdot \omega)`. -/
 theorem repartitionRepresentation_dual_repartitionDualMul (hF : IsFunctionField k F') (f : F')
     (ω : Module.Dual k ↥(repartitionSpace k F')) :
     (repartitionRepresentation k F F').dual σ (repartitionDualMul hF f ω) =
@@ -127,11 +136,12 @@ theorem repartitionRepresentation_dual_repartitionDualMul (hF : IsFunctionField 
   ext a
   simp [Module.Dual.transpose_apply, repartitionRepresentation_repartitionMul, AlgEquiv.aut_inv]
 
-/-- **The action moves local components with the places**: `(σ • ω)_{σ • P} (σ x) = ω_P (x)`,
-because `σ⁻¹` moves the repartition `ι_{σ • P} (σ x)` to `ι_P x`.
+/-- *The action moves local components with the places*:
+$`(\sigma \cdot \omega)_{\sigma \cdot P} (\sigma x) = \omega_P (x)`, because $`\sigma^{-1}` moves
+the repartition $`\iota_{\sigma \cdot P} (\sigma x)` to $`\iota_P x`.
 
-This is not `@[simp]`: `TauCeti.repartitionDualComponent_apply` and
-`Representation.dual_apply` rewrite its left-hand side first. -/
+This is not {attr}`@[simp]`: {name}`TauCeti.repartitionDualComponent_apply` and
+{name}`Representation.dual_apply` rewrite its left-hand side first. -/
 theorem repartitionDualComponent_repartitionRepresentation_dual
     (ω : Module.Dual k ↥(repartitionSpace k F')) (P : Place k F') (x : F') :
     repartitionDualComponent ((repartitionRepresentation k F F').dual σ ω) (σ • P) (σ x) =
@@ -141,9 +151,9 @@ theorem repartitionDualComponent_repartitionRepresentation_dual
 /-! ### The action on Weil differentials -/
 
 variable (k F F') in
-/-- **The automorphism group acting on the Weil differentials** of `F' / k`: the restriction of
-the dual of `TauCeti.repartitionRepresentation` to the stable subspace `Ω_F`, so that
-`(σ • ω) a = ω (σ⁻¹ • a)`. -/
+/-- *The automorphism group acting on the Weil differentials* of $`F' / k`: the restriction of
+the dual of {name}`TauCeti.repartitionRepresentation` to the stable subspace $`\Omega_F`, so that
+$`(\sigma \cdot \omega) a = \omega (\sigma^{-1} \cdot a)`. -/
 noncomputable def weilDifferentialRepresentation :
     Representation k (F' ≃ₐ[F] F') ↥(weilDifferentialSpace k F') :=
   (repartitionRepresentation k F F').dual.subrepresentation (weilDifferentialSpace k F')
@@ -156,16 +166,17 @@ theorem coe_weilDifferentialRepresentation_apply (ω : ↥(weilDifferentialSpace
       Module.Dual k ↥(repartitionSpace k F')) = (repartitionRepresentation k F F').dual σ ω :=
   (rfl)
 
-/-- **The action on Weil differentials moves local components with the places**:
-`(σ • ω)_{σ • P} (σ x) = ω_P (x)`. -/
+/-- *The action on Weil differentials moves local components with the places*:
+$`(\sigma \cdot \omega)_{\sigma \cdot P} (\sigma x) = \omega_P (x)`. -/
 theorem repartitionDualComponent_weilDifferentialRepresentation
     (ω : ↥(weilDifferentialSpace k F')) (P : Place k F') (x : F') :
     repartitionDualComponent (weilDifferentialRepresentation k F F' σ ω :
       Module.Dual k ↥(repartitionSpace k F')) (σ • P) (σ x) = repartitionDualComponent ω.val P x :=
   repartitionDualComponent_repartitionRepresentation_dual σ ω.val P x
 
-/-- **The action on Weil differentials is `σ`-semilinear over `F'`**, for the multiplication
-`TauCeti.weilDifferentialSpaceMul` that makes `Ω_F` an `F'`-vector space. -/
+/-- *The action on Weil differentials is {lean}`σ`-semilinear over {lean}`F'`*, for the
+multiplication {name}`TauCeti.weilDifferentialSpaceMul` that makes $`\Omega_F` an {lean}`F'`-vector
+space. -/
 theorem weilDifferentialRepresentation_weilDifferentialSpaceMul (hF : IsFunctionField k F')
     (f : F') (ω : ↥(weilDifferentialSpace k F')) :
     weilDifferentialRepresentation k F F' σ (weilDifferentialSpaceMul hF f ω) =
@@ -176,9 +187,10 @@ theorem weilDifferentialRepresentation_weilDifferentialSpaceMul (hF : IsFunction
 
 /-! ### The divisor of a moved Weil differential -/
 
-/-- **The divisor of a Weil differential is equivariant**: `(σ • ω) = σ • (ω)`. The action
-carries the divisors bounding `ω` bijectively onto those bounding `σ • ω`, preserving the order,
-so it carries the greatest one to the greatest one. -/
+/-- *The divisor of a Weil differential is equivariant*:
+$`(\sigma \cdot \omega) = \sigma \cdot (\omega)`. The action carries the divisors bounding {lean}`ω`
+bijectively onto those bounding $`\sigma \cdot \omega`, preserving the order, so it carries the
+greatest one to the greatest one. -/
 @[simp]
 theorem weilDifferentialDivisor_repartitionRepresentation_dual (hF : IsFunctionField k F')
     (hex : IsIntegrallyClosedIn k F') {ω : Module.Dual k ↥(repartitionSpace k F')}
@@ -196,8 +208,9 @@ theorem weilDifferentialDivisor_repartitionRepresentation_dual (hF : IsFunctionF
     rw [← smul_inv_smul σ D]
     exact (WeilDivisor.smul_le_smul_iff σ).mpr hD
 
-/-- The order of `σ • ω` at a place `Q` is the order of `ω` at `σ⁻¹ • Q`. This is the
-coefficient form of `TauCeti.weilDifferentialDivisor_repartitionRepresentation_dual`. -/
+/-- The order of $`\sigma \cdot \omega` at a place {lean}`Q` is the order of {lean}`ω` at
+$`\sigma^{-1} \cdot Q`. This is the coefficient form of
+{name}`TauCeti.weilDifferentialDivisor_repartitionRepresentation_dual`. -/
 @[simp]
 theorem weilDifferentialOrder_repartitionRepresentation_dual (hF : IsFunctionField k F')
     (hex : IsIntegrallyClosedIn k F') {ω : Module.Dual k ↥(repartitionSpace k F')}
@@ -209,7 +222,7 @@ theorem weilDifferentialOrder_repartitionRepresentation_dual (hF : IsFunctionFie
   rw [← coeff_weilDifferentialDivisor, ← coeff_weilDifferentialDivisor,
     weilDifferentialDivisor_repartitionRepresentation_dual, WeilDivisor.coeff_smul]
 
-/-- **Automorphisms fix the canonical class**: moving a nonzero Weil differential by `σ` gives a
+/-- *Automorphisms fix the canonical class*: moving a nonzero Weil differential by {lean}`σ` gives a
 nonzero Weil differential, whose divisor is the moved divisor. -/
 @[simp]
 theorem smul_canonicalClass (hF : IsFunctionField k F') (hex : IsIntegrallyClosedIn k F') :

@@ -8,6 +8,8 @@ module
 public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 import TauCeti.RingTheory.Valuation.Basic
 
+set_option doc.verso true
+
 /-!
 # Normalizing a principal divisor at a rational place
 

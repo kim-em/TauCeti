@@ -8,53 +8,60 @@ module
 public import TauCeti.FieldTheory.FunctionField.Different.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 public import TauCeti.RingTheory.DedekindDomain.Different.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complementary module of a place, by valuations
 
-Let `F' / k'` be an extension of the algebraic function field `F / k` with `F' / F` finite and
-separable, let `P` be a place of `F / k`, and let `𝒪'_P` be the integral closure of its valuation
-ring `𝒪_P` in `F'`.  The **complementary module**
+Let $`F' / k'` be an extension of the algebraic function field $`F / k` with $`F' / F` finite and
+separable, let $`P` be a place of $`F / k`, and let $`\mathcal{O}'_P` be the integral closure of its
+valuation ring $`\mathcal{O}_P` in $`F'`. The *complementary module*
 
-`C_P = {z ∈ F' | Tr_{F'/F} (z · 𝒪'_P) ⊆ 𝒪_P}`
+$`C_P = \{z \in F' \mid \operatorname{Tr}_{F'/F}(z \cdot \mathcal{O}'_P) \subseteq \mathcal{O}_P\}`
 
-is Mathlib's trace dual `Submodule.traceDual 𝒪_P F 1` of the local model.  Stichtenoth describes
-it as `t · 𝒪'_P` for an element `t` with `v_{P'}(t) = -d(P' ∣ P)` at every place `P'` above `P`
-(Proposition 3.4.2 and Definition 3.4.3); this file proves the description in the form in which
-it is used, as a valuation criterion:
+is Mathlib's trace dual {name}`Submodule.traceDual` of the unit submodule $`1` over
+$`\mathcal{O}_P` and $`F` in the local model. Stichtenoth describes it as
+$`t \cdot \mathcal{O}'_P` for an element $`t` with $`v_{P'}(t) = -d(P' \mid P)` at every place
+$`P'` above $`P` (Proposition 3.4.2 and Definition 3.4.3); this file proves the description in the
+form in which it is used, as a valuation criterion:
 
-`z ∈ C_P ↔ ∀ P' ∣ P, v_{P'}(z) ≤ exp d(P' ∣ P)`.
+$`z \in C_P \iff \forall P' \mid P,\ v_{P'}(z) \le \exp d(P' \mid P)`.
 
-Its consequence `TauCeti.Place.valuation_trace_le_exp` is the local estimate behind the trace of
-repartitions, and so behind the divisor of the cotrace of a Weil differential: if
-`ord_{P'}(z) ≥ -(e(P' ∣ P) · n + d(P' ∣ P))` at every `P'` above `P`, then
-`ord_P (Tr_{F'/F} z) ≥ -n`.  The estimate is sharp: relaxing the bound by one at a single place
-`P'` over `P` makes every `x ∈ F` with `ord_P x ≥ -(n + 1)` a trace, which is what pins the divisor
-of the cotrace down exactly.
+Its consequence {forward}`TauCeti.Place.valuation_trace_le_exp` is the local estimate behind the
+trace of repartitions, and so behind the divisor of the cotrace of a Weil differential: if
+$`\operatorname{ord}_{P'}(z) \ge -(e(P' \mid P) \cdot n + d(P' \mid P))` at every $`P'` above $`P`,
+then $`\operatorname{ord}_P (\operatorname{Tr}_{F'/F} z) \ge -n`. The estimate is sharp: relaxing
+the bound by one at a single place $`P'` over $`P` makes every $`x \in F` with
+$`\operatorname{ord}_P x \ge -(n + 1)` a trace, which is what pins the divisor of the cotrace down
+exactly.
 
-The criterion is read off the different ideal `𝔡` of the local model, which is the inverse of
-`C_P` as a fractional ideal: `z ∈ C_P` exactly when `z · 𝔡 ⊆ 𝒪'_P`
-(`TauCeti.mem_traceDual_one_iff_forall_mem_differentIdeal`).  The order at `P'` of an
-element of `𝔡` is at least `d(P' ∣ P)`, with equality for an element of `𝔡` outside the
-`(d + 1)`-st power of the centre of `P'`; and `𝒪'_P` is the intersection of the valuation rings
-of the places above `P` (`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`), which
-is where the constant field `k'` has to be integral over `k`.
+The criterion is read off the different ideal $`\mathfrak{d}` of the local model, which is the
+inverse of $`C_P` as a fractional ideal: $`z \in C_P` exactly when
+$`z \cdot \mathfrak{d} \subseteq \mathcal{O}'_P`
+({name}`TauCeti.mem_traceDual_one_iff_forall_mem_differentIdeal`). The order at $`P'` of an element
+of $`\mathfrak{d}` is at least $`d(P' \mid P)`, with equality for an element of $`\mathfrak{d}`
+outside the $`(d + 1)`-st power of the centre of $`P'`; and $`\mathcal{O}'_P` is the intersection of
+the valuation rings of the places above $`P`
+({name}`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`), which is where the constant
+field $`k'` has to be integral over $`k`.
 
 ## Main results
 
-* `TauCeti.Place.differentExponent_le_ord_of_mem_differentIdeal` and
-  `TauCeti.Place.exists_mem_differentIdeal_ord_eq`: the smallest order at `P'` of a nonzero element
-  of the different ideal of the local model is `d(P' ∣ P)`.
-* `TauCeti.Place.valuation_le_exp_differentExponent_of_mem_traceDual`: an element of the
-  complementary module has order at least `-d(P' ∣ P)` at `P'`.
-* `TauCeti.Place.mem_traceDual_iff_forall_valuation_le`: **the valuation criterion for the
-  complementary module** (Stichtenoth, Proposition 3.4.2 and Definition 3.4.3).
-* `TauCeti.Place.valuation_trace_le_exp`: the trace estimate at a place.
-* `TauCeti.Place.exists_forall_valuation_le_and_trace_eq`: the trace estimate is sharp.
+* {forward}`TauCeti.Place.differentExponent_le_ord_of_mem_differentIdeal` and
+  {forward}`TauCeti.Place.exists_mem_differentIdeal_ord_eq`: the smallest order at $`P'` of a
+  nonzero element of the different ideal of the local model is $`d(P' \mid P)`.
+* {forward}`TauCeti.Place.valuation_le_exp_differentExponent_of_mem_traceDual`: an element of the
+  complementary module has order at least $`-d(P' \mid P)` at $`P'`.
+* {forward}`TauCeti.Place.mem_traceDual_iff_forall_valuation_le`: *the valuation criterion for the
+  complementary module* (Stichtenoth, Proposition 3.4.2 and Definition 3.4.3).
+* {forward}`TauCeti.Place.valuation_trace_le_exp`: the trace estimate at a place.
+* {forward}`TauCeti.Place.exists_forall_valuation_le_and_trace_eq`: the trace estimate is sharp.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.4.1, Proposition 3.4.2, Definition 3.4.3 and the proof of Theorem 3.4.6.
 -/
 
@@ -86,9 +93,9 @@ private theorem finiteMultiplicity_span {y : integralClosure (P'.restrict k F).i
   .of_prime_left (Ideal.prime_of_isPrime (centerIntegralClosure k F P').ne_bot
     (centerIntegralClosure k F P').isPrime) (by simpa using hy0)
 
-/-- **Elements of the different ideal vanish to order at least `d(P' ∣ P)` at `P'`**: the
-different ideal of the local model is divisible by the `d(P' ∣ P)`-th power of the centre of
-`P'`. -/
+/-- *Elements of the different ideal vanish to order at least $`d(P' \mid P)` at {lean}`P'`*: the
+different ideal of the local model is divisible by the $`d(P' \mid P)`-th power of the centre of
+{lean}`P'`. -/
 theorem differentExponent_le_ord_of_mem_differentIdeal
     {y : integralClosure (P'.restrict k F).integers F'}
     (hy : y ∈ differentIdeal (P'.restrict k F).integers
@@ -102,9 +109,9 @@ theorem differentExponent_le_ord_of_mem_differentIdeal
   exact dvd_trans ((pow_dvd_differentIdeal_iff_le_differentExponent k F P').mpr le_rfl)
     (Ideal.dvd_iff_le.mpr ((Ideal.span_singleton_le_iff_mem _).mpr hy))
 
-/-- **Some element of the different ideal vanishes to order exactly `d(P' ∣ P)` at `P'`**: the
-`(d + 1)`-st power of the centre of `P'` does not divide the different ideal, so the different
-ideal has an element outside it. -/
+/-- *Some element of the different ideal vanishes to order exactly $`d(P' \mid P)` at {lean}`P'`*:
+the $`(d + 1)`-st power of the centre of {lean}`P'` does not divide the different ideal, so the
+different ideal has an element outside it. -/
 theorem exists_mem_differentIdeal_ord_eq :
     ∃ y ∈ differentIdeal (P'.restrict k F).integers
         (integralClosure (P'.restrict k F).integers F'),
@@ -124,9 +131,9 @@ theorem exists_mem_differentIdeal_ord_eq :
   exact hyP ((Ideal.span_singleton_le_iff_mem _).mp (Ideal.dvd_iff_le.mp
     ((finiteMultiplicity_span k F P' hy0).pow_dvd_iff_le_multiplicity.mpr (by omega))))
 
-/-- **An element of the complementary module has order at least `-d(P' ∣ P)` at `P'`**: it
-multiplies an element of the different ideal of order exactly `d(P' ∣ P)` into `𝒪'_P`, whose
-functions are regular at `P'`. -/
+/-- *An element of the complementary module has order at least $`-d(P' \mid P)` at {lean}`P'`*: it
+multiplies an element of the different ideal of order exactly $`d(P' \mid P)` into
+$`\mathcal{O}'_P`, whose functions are regular at {lean}`P'`. -/
 theorem valuation_le_exp_differentExponent_of_mem_traceDual {z : F'}
     (hz : z ∈ Submodule.traceDual (P'.restrict k F).integers F
       (1 : Submodule (integralClosure (P'.restrict k F).integers F') F')) :
@@ -150,10 +157,11 @@ end OnePlace
 
 variable [Algebra.IsIntegral k k']
 
-/-- **The valuation criterion for the complementary module** (Stichtenoth, Proposition 3.4.2 and
-Definition 3.4.3): an element `z` of `F'` satisfies `Tr_{F'/F} (z · 𝒪'_P) ⊆ 𝒪_P` exactly when
-`v_{P'}(z) ≤ exp d(P' ∣ P)`, that is `ord_{P'} z ≥ -d(P' ∣ P)` for `z ≠ 0`, at every place `P'` of
-`F' / k'` lying over `P`. -/
+/-- *The valuation criterion for the complementary module* (Stichtenoth, Proposition 3.4.2 and
+Definition 3.4.3): an element {lean}`z` of {lean}`F'` satisfies
+$`\operatorname{Tr}_{F'/F} (z \cdot \mathcal{O}'_P) \subseteq \mathcal{O}_P` exactly when
+$`v_{P'}(z) \le \exp d(P' \mid P)`, that is $`\operatorname{ord}_{P'} z \ge -d(P' \mid P)` for
+$`z \ne 0`, at every place $`P'` of $`F' / k'` lying over {lean}`P`. -/
 theorem mem_traceDual_iff_forall_valuation_le (hF' : IsFunctionField k' F') (P : Place k F)
     {z : F'} :
     z ∈ Submodule.traceDual P.integers F (1 : Submodule (integralClosure P.integers F') F') ↔
@@ -181,10 +189,11 @@ theorem mem_traceDual_iff_forall_valuation_le (hF' : IsFunctionField k' F') (P :
         · exact WithZero.exp_le_exp.mpr (neg_le_neg hord)
     _ = 1 := by rw [← WithZero.exp_add, add_neg_cancel, WithZero.exp_zero]
 
-/-- **The trace estimate at a place**: if `z ∈ F'` has order at least
-`-(e(P' ∣ P) · n + d(P' ∣ P))` at every place `P'` of `F' / k'` over `P`, then its trace to `F` has
-order at least `-n` at `P`.  Multiplying `z` by a function of order `n` at `P` moves it into the
-complementary module `C_P`, whose traces are regular at `P`. -/
+/-- *The trace estimate at a place*: if $`z \in F'` has order at least
+$`-(e(P' \mid P) \cdot n + d(P' \mid P))` at every place $`P'` of $`F' / k'` over {lean}`P`, then
+its trace to {lean}`F` has order at least $`-n` at {lean}`P`. Multiplying {lean}`z` by a function of
+order {lean}`n` at {lean}`P` moves it into the complementary module $`C_P`, whose traces are regular
+at {lean}`P`. -/
 theorem valuation_trace_le_exp (hF' : IsFunctionField k' F') (P : Place k F) (n : ℤ) {z : F'}
     (hz : ∀ P' : Place k' F', P'.restrict k F = P → P'.valuation z ≤
       WithZero.exp (ramificationIdx F P' * n + differentExponent k F P')) :
@@ -223,9 +232,10 @@ theorem valuation_trace_le_exp (hF' : IsFunctionField k' F') (P : Place k F) (n 
     _ = WithZero.exp n := mul_one _
 
 open Classical in
-/-- By the valuation criterion for the complementary module, there is a function `z₀` of `F'` with
-order exactly `-(d(Q' ∣ P) + [Q' = P'])` at every place `Q'` over `P = P'.restrict k F`, and a
-`b ∈ 𝒪'_P` such that `z₀ * b` has a trace of negative order at `P`. -/
+/-- By the valuation criterion for the complementary module, there is a function $`z_0` of
+{lean}`F'` with order exactly $`-(d(Q' \mid P) + [Q' = P'])` at every place $`Q'` over $`P =`
+{lean}`P'.restrict k F`, and a $`b \in \mathcal{O}'_P` such that $`z_0 \cdot b` has a trace of
+negative order at $`P`. -/
 private lemma exists_valuation_eq_and_one_lt_valuation_trace (hF' : IsFunctionField k' F')
     (P' : Place k' F') :
     ∃ (z₀ : F') (b : integralClosure (P'.restrict k F).integers F'), z₀ ≠ 0 ∧
@@ -256,11 +266,12 @@ private lemma exists_valuation_eq_and_one_lt_valuation_trace (hF' : IsFunctionFi
   obtain ⟨b, rfl⟩ := Submodule.mem_one.mp ha
   exact ⟨z₀, b, hz₀0, hval, lt_of_not_ge fun h ↦ hy ⟨⟨_, P.mem_integers_iff.mpr h⟩, rfl⟩⟩
 
-/-- **The trace estimate is sharp** (Stichtenoth, proof of Theorem 3.4.6): relaxing the bound of
-`TauCeti.Place.valuation_trace_le_exp` by one at a single place `P'` over `P` relaxes the bound on
-the traces by one.  Every `x ∈ F` with `ord_P x ≥ -(n + 1)` is the trace of some `z ∈ F'` with
-`ord_{Q'} z ≥ -(e(Q' ∣ P) · n + d(Q' ∣ P))` at the places `Q' ≠ P'` over `P` and
-`ord_{P'} z ≥ -(e(P' ∣ P) · n + d(P' ∣ P) + 1)`. -/
+/-- *The trace estimate is sharp* (Stichtenoth, proof of Theorem 3.4.6): relaxing the bound of
+{name}`TauCeti.Place.valuation_trace_le_exp` by one at a single place {lean}`P'` over $`P` relaxes
+the bound on the traces by one. Every $`x \in F` with $`\operatorname{ord}_P x \ge -(n + 1)` is the
+trace of some $`z \in F'` with
+$`\operatorname{ord}_{Q'} z \ge -(e(Q' \mid P) \cdot n + d(Q' \mid P))` at the places $`Q' \ne P'`
+over $`P` and $`\operatorname{ord}_{P'} z \ge -(e(P' \mid P) \cdot n + d(P' \mid P) + 1)`. -/
 theorem exists_forall_valuation_le_and_trace_eq (hF' : IsFunctionField k' F')
     (P' : Place k' F') (n : ℤ) {x : F}
     (hx : (P'.restrict k F).valuation x ≤ WithZero.exp (n + 1)) :

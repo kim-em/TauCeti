@@ -7,34 +7,37 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a function field
 
-The *index* of an algebraic function field `F / k` is the least positive degree of a divisor.
-The degrees of divisors form a subgroup of `ℤ`, and for a function field this subgroup is
+The _index_ of an algebraic function field $`F / k` is the least positive degree of a divisor.
+The degrees of divisors form a subgroup of $`\mathbb{Z}`, and for a function field this subgroup is
 nonzero (every place has positive degree), so the index is its positive generator: a degree
 occurs exactly when the index divides it. A rational place, or an algebraically closed constant
 field, gives index one; in genus at least two, index one need not produce a rational place.
 
 ## Main definitions
 
-* `TauCeti.index`: the least positive degree of a divisor of `F / k`.
+* {forward}`TauCeti.index`: the least positive degree of a divisor of $`F / k`.
 
 ## Main results
 
-* `TauCeti.Divisor.range_degree`: the degrees of divisors are the multiples of the index.
-* `TauCeti.index_dvd_iff_exists_degree_eq`, `TauCeti.index_dvd_degree`: an integer is the degree
-  of a divisor exactly when the index divides it.
-* `TauCeti.index_eq_one_iff`: index one means a divisor of degree one;
-  `TauCeti.Place.index_eq_one_of_degree_eq_one` and `TauCeti.index_eq_one_of_isAlgClosed` are the
-  two standard sources.
+* {forward}`TauCeti.Divisor.range_degree`: the degrees of divisors are the multiples of the index.
+* {forward}`TauCeti.index_dvd_iff_exists_degree_eq`, {forward}`TauCeti.index_dvd_degree`: an integer
+  is the degree of a divisor exactly when the index divides it.
+* {forward}`TauCeti.index_eq_one_iff`: index one means a divisor of degree one;
+  {forward}`TauCeti.Place.index_eq_one_of_degree_eq_one` and
+  {forward}`TauCeti.index_eq_one_of_isAlgClosed` are the two standard sources.
 
 ## References
 
-* B. Poonen, *Gonality of modular curves in characteristic `p`*, Math. Res. Lett. 14 (2007),
+* B. Poonen, _Gonality of modular curves in characteristic $`p`_, Math. Res. Lett. 14 (2007),
   Appendix A.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Remark 1.6.4.
 -/
 
@@ -46,16 +49,16 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- The **index** of `F / k`: the least positive degree of a divisor.
+/-- The *index* of $`F / k`: the least positive degree of a divisor.
 
 For an algebraic function field the degrees of divisors are exactly the multiples of the index
-(`TauCeti.Divisor.range_degree`), so the index is the positive generator of the image of the
-degree map. It is one when a rational place exists. Outside the function-field setting the set
+({forward}`TauCeti.Divisor.range_degree`), so the index is the positive generator of the image of
+the degree map. It is one when a rational place exists. Outside the function-field setting the set
 of positive degrees can be empty, and the index is then the junk value zero. -/
 noncomputable def index (k F : Type*) [Field k] [Field F] [Algebra k F] : ℕ :=
   sInf {n : ℕ | 0 < n ∧ ∃ D : Divisor k F, Divisor.degree D = n}
 
-/-- **The index is at most every positive divisor degree.** -/
+/-- *The index is at most every positive divisor degree.* -/
 theorem index_le_of_degree_eq {D : Divisor k F} {n : ℕ} (hn : 0 < n)
     (hD : Divisor.degree D = n) : index k F ≤ n :=
   Nat.sInf_le ⟨hn, D, hD⟩
@@ -75,16 +78,16 @@ private theorem exists_degree_pos (hF : IsFunctionField k F) :
   rw [Divisor.degree_ofPoint]
   omega
 
-/-- **The index of a function field is positive.** -/
+/-- *The index of a function field is positive.* -/
 theorem index_pos (hF : IsFunctionField k F) : 0 < index k F :=
   (index_mem_of_degree_pos (exists_degree_pos hF).choose_spec).1
 
-/-- **The index of a function field is attained** by the degree of some divisor. -/
+/-- *The index of a function field is attained* by the degree of some divisor. -/
 theorem exists_degree_eq_index (hF : IsFunctionField k F) :
     ∃ D : Divisor k F, Divisor.degree D = index k F :=
   (index_mem_of_degree_pos (exists_degree_pos hF).choose_spec).2
 
-/-- **The index generates the degrees**: the image of the degree map on divisors of a function
+/-- *The index generates the degrees*: the image of the degree map on divisors of a function
 field is the subgroup of multiples of the index. -/
 theorem Divisor.range_degree (hF : IsFunctionField k F) :
     (Divisor.degree (k := k) (F := F)).range = AddSubgroup.zmultiples (index k F : ℤ) := by
@@ -96,13 +99,13 @@ theorem Divisor.range_degree (hF : IsFunctionField k F) :
   have := index_le_of_degree_eq (n := g.toNat) (by omega) (by rw [hD]; omega)
   omega
 
-/-- **The degrees of divisors are the multiples of the index**: an integer is the degree of a
+/-- *The degrees of divisors are the multiples of the index*: an integer is the degree of a
 divisor of a function field exactly when the index divides it. -/
 theorem index_dvd_iff_exists_degree_eq (hF : IsFunctionField k F) {d : ℤ} :
     (index k F : ℤ) ∣ d ↔ ∃ D : Divisor k F, Divisor.degree D = d := by
   rw [← Int.mem_zmultiples_iff, ← Divisor.range_degree hF, AddMonoidHom.mem_range]
 
-/-- **The index divides the degree of every divisor** of a function field. -/
+/-- *The index divides the degree of every divisor* of a function field. -/
 theorem index_dvd_degree (hF : IsFunctionField k F) (D : Divisor k F) :
     (index k F : ℤ) ∣ Divisor.degree D :=
   (index_dvd_iff_exists_degree_eq hF).mpr ⟨D, rfl⟩
@@ -114,7 +117,7 @@ theorem Place.index_dvd_degree (hF : IsFunctionField k F) (P : Place k F) :
   rw [Divisor.degree_ofPoint] at this
   exact_mod_cast this
 
-/-- **Index one means a divisor of degree one.** No function-field hypothesis is needed. -/
+/-- *Index one means a divisor of degree one.* No function-field hypothesis is needed. -/
 theorem index_eq_one_iff : index k F = 1 ↔ ∃ D : Divisor k F, Divisor.degree D = 1 := by
   refine ⟨fun h ↦ ?_, fun ⟨D, hD⟩ ↦ ?_⟩
   · have hne : {n : ℕ | 0 < n ∧ ∃ D : Divisor k F, Divisor.degree D = n}.Nonempty :=
@@ -125,12 +128,12 @@ theorem index_eq_one_iff : index k F = 1 ↔ ∃ D : Divisor k F, Divisor.degree
     have := index_le_of_degree_eq Nat.one_pos (by rw [hD, Nat.cast_one])
     omega
 
-/-- **A rational place gives index one.** The converse can fail in genus at least two. -/
+/-- *A rational place gives index one.* The converse can fail in genus at least two. -/
 theorem Place.index_eq_one_of_degree_eq_one {P : Place k F} (hP : P.degree = 1) :
     index k F = 1 :=
   index_eq_one_iff.mpr ⟨WeilDivisor.ofPoint P, by rw [Divisor.degree_ofPoint, hP, Nat.cast_one]⟩
 
-/-- **Over an algebraically closed constant field the index is one**, since every place is
+/-- *Over an algebraically closed constant field the index is one*, since every place is
 rational. -/
 theorem index_eq_one_of_isAlgClosed [IsAlgClosed k] (hF : IsFunctionField k F) :
     index k F = 1 := by

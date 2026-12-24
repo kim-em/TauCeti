@@ -8,25 +8,28 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 import TauCeti.FieldTheory.FunctionField.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A rational function has nonzero order at finitely many finite places
 
-The finite places of the rational function field `k(x)` are indexed by the monic irreducible
-polynomials `q ∈ k[X]` (`TauCeti.Place.ratFuncEquivMonicIrreducible`). This file records that a
-rational function has nonzero order at only finitely many of them, the form of Stichtenoth's
-Corollary 1.3.4 (`TauCeti.Place.finite_setOf_ord_ne_zero`) indexed by polynomials. It is the
-finiteness that makes the family of residues at the finite places of `k(x)` land in a direct sum
+The finite places of the rational function field $`k(x)` are indexed by the monic irreducible
+polynomials $`q \in k[X]` ({name}`TauCeti.Place.ratFuncEquivMonicIrreducible`). This file records
+that a rational function has nonzero order at only finitely many of them, the form of Stichtenoth's
+Corollary 1.3.4 ({name}`TauCeti.Place.finite_setOf_ord_ne_zero`) indexed by polynomials. It is the
+finiteness that makes the family of residues at the finite places of $`k(x)` land in a direct sum
 indexed by the monic irreducible polynomials.
 
 ## Main results
 
-* `TauCeti.Place.finite_setOf_ord_adicOfIrreducible_ne_zero`: for `f ∈ k(x)`, the monic
-  irreducible polynomials `q` with `ord_{P_q} f ≠ 0` form a finite set.
+* {forward}`TauCeti.Place.finite_setOf_ord_adicOfIrreducible_ne_zero`: for $`f \in k(x)`, the monic
+  irreducible polynomials $`q` with $`\operatorname{ord}_{P_q} f \ne 0` form a finite set.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.2.2 and Corollary 1.3.4.
 -/
 
@@ -38,9 +41,9 @@ namespace TauCeti.Place
 
 variable {k : Type*} [Field k]
 
-/-- **A rational function has nonzero order at only finitely many finite places**, indexed by
-monic irreducible polynomials: for `f ∈ k(x)`, the monic irreducible `q ∈ k[X]` with
-`ord_{P_q} f ≠ 0` are finitely many. -/
+/-- *A rational function has nonzero order at only finitely many finite places*, indexed by
+monic irreducible polynomials: for $`f \in k(x)`, the monic irreducible $`q \in k[X]` with
+$`\operatorname{ord}_{P_q} f \ne 0` are finitely many. -/
 theorem finite_setOf_ord_adicOfIrreducible_ne_zero (f : RatFunc k) :
     {q : {q : k[X] // q.Monic ∧ Irreducible q} |
       (adicOfIrreducible q.property.2).ord f ≠ 0}.Finite :=

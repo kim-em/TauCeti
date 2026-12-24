@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.FiniteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-subset limit of integral cyclotomic completions
 
 With no orders the finite-subset limit is the zero ring, and the comparison with the cyclotomic
-completion keeps the polynomials `q`, `q ^ 2` and `1 - q` on every finite subset. An element of
-`ℤ[q]^{1, 2}` restricting to the constants `a` at order one and `b` at order two gives, for every
-`k`, a polynomial congruent to `a` modulo `(q - 1) ^ k` and to `b` modulo `(q + 1) ^ k`
-(`TauCeti.Examples.exists_poly_of_restrict_one_two`). Hence the constants `0` at order one and `1`
-at order two are not the coordinates of an element of the finite-subset limit, and neither are `0`
-and `2`, although these agree modulo `(Φ₁, Φ₂) = (2, q - 1)`.
+completion keeps the polynomials $`q`, $`q^2` and $`1 - q` on every finite subset. An element of
+$`\mathbb{Z}[q]^{1, 2}` restricting to the constants $`a` at order one and $`b` at order two gives,
+for every $`k`, a polynomial congruent to $`a` modulo $`(q - 1)^k` and to $`b` modulo $`(q + 1)^k`
+({forward}`TauCeti.Examples.exists_poly_of_restrict_one_two`). Hence the constants $`0` at order one
+and $`1` at order two are not the coordinates of an element of the finite-subset limit, and neither
+are $`0` and $`2`, although these agree modulo $`(\Phi_1, \Phi_2) = (2, q - 1)`.
 -/
 
 public section
@@ -40,8 +43,9 @@ example (S : Set ℕ) (U : {U : Set ℕ // U ⊆ S ∧ U.Finite}) :
         fromPoly ℤ U.val (1 - X) := by
   simp
 
-/-- If an element of `ℤ[q]^{1,2}` restricts to the constant `a` on `{1}` and to `b` on `{2}`, then
-some polynomial is congruent to `a` modulo `(q - 1) ^ k` and to `b` modulo `(q + 1) ^ k`. -/
+/-- If an element of $`\mathbb{Z}[q]^{1,2}` restricts to the constant {lean}`a` on
+{lean}`({1} : Set ℕ)` and to {lean}`b` on {lean}`({2} : Set ℕ)`, then some polynomial is congruent
+to {lean}`a` modulo $`(q - 1)^k` and to {lean}`b` modulo $`(q + 1)^k`. -/
 theorem exists_poly_of_restrict_one_two (z : CycloCompletion ℤ {1, 2}) (a b : ℤ) (k : ℕ)
     (ha : restrict ℤ (by simp : ({1} : Set ℕ) ⊆ {1, 2}) z = algebraMap ℤ _ a)
     (hb : restrict ℤ (by simp : ({2} : Set ℕ) ⊆ {1, 2}) z = algebraMap ℤ _ b) :

@@ -10,25 +10,31 @@ public import TauCeti.RingTheory.Perfectoid.AlmostSetup
 public import TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Pair
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Existence
 
+set_option doc.verso true
+
 /-!
 # Checks for the perfectoid pair structure and tilting isomorphism of primitive untilts
 
-These checks exercise `TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Perfectoid` and
-`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Pair` on:
+These checks exercise {module}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Perfectoid` and
+{module}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Pair` on:
 
-* a zero characteristic-`p` base, where the tilt of any primitive untilt is zero and `tiltEquiv`
-  vanishes identically;
-* the perfectoid pair `(ℂ_p♭, ℂ_p♭°)` and the mixed-characteristic primitive element `ξ = p - [ϖ]`,
-  checking:
-  - the untilt `(A, A⁺)` is a genuine mixed-characteristic perfectoid Huber pair (`p` is a unit in
-    `A`, so `p ≠ 0`, in contrast to the characteristic-`p` untilt along `(p)`);
-  - `tiltEquiv : A♭ ≃+* ℂ_p♭` is a homeomorphism whose inverse sends compatible pseudouniformiser
-    roots `(ϖ_n)` and `(ϖ_{n+1})` so that their sum maps to `ϖ_0 + ϖ_1`, while `(ϖ_n)` does NOT
-    map to `ϖ_0 ^ p` (distinguishing `tiltEquiv` from `φ ∘ tiltEquiv`);
-  - `map_ker_theta_eq_span` and `map_ker_fontaineTheta_eq_span` recover `Ideal.span {ξ}` as the
-    image of the kernel of Fontaine's `θ` on `A⁺`;
-  - `almostSetupPlus_isAlmostZero_powerBounded_quotient` verifies that `A° ⧸ A⁺` is almost zero for
-    `(A⁺, A°°)`.
+* a zero characteristic-$`p` base, where the tilt of any primitive untilt is zero and
+  {name}`TauCeti.Perfectoid.untilt.tiltEquiv` vanishes identically;
+* the perfectoid pair $`(\mathbb{C}_p^\flat, \mathbb{C}_p^{\flat\circ})` and the
+  mixed-characteristic primitive element $`\xi = p - [\varpi]`, checking:
+  - the untilt $`(A, A^+)` is a genuine mixed-characteristic perfectoid Huber pair ($`p` is a unit
+    in $`A`, so $`p \ne 0`, in contrast to the characteristic-$`p` untilt along $`(p)`);
+  - $`\operatorname{tiltEquiv} : A^\flat \simeq_{+*} \mathbb{C}_p^\flat` is a homeomorphism whose
+    inverse sends compatible pseudouniformiser roots $`(\varpi_n)` and $`(\varpi_{n+1})` so that
+    their sum maps to $`\varpi_0 + \varpi_1`, while $`(\varpi_n)` does NOT map to $`\varpi_0^p`
+    (distinguishing
+    {name}`TauCeti.Perfectoid.untilt.tiltEquiv` from $`\varphi \circ \operatorname{tiltEquiv}`);
+  - {name (full := TauCeti.Perfectoid.untilt.map_ker_theta_eq_span)}`map_ker_theta_eq_span` and
+    {name (full := TauCeti.Perfectoid.untilt.map_ker_fontaineTheta_eq_span)}`map_ker_fontaineTheta_eq_span`
+    recover $`\operatorname{Ideal.span}\{\xi\}` as the image of the kernel of Fontaine's
+    $`\theta` on $`A^+`;
+  - {name (full := TauCeti.Perfectoid.almostSetupPlus_isAlmostZero_powerBounded_quotient)}`almostSetupPlus_isAlmostZero_powerBounded_quotient`
+    verifies that $`A^\circ / A^+` is almost zero for $`(A^+, A^{\circ\circ})`.
 -/
 
 public section
@@ -41,7 +47,7 @@ variable (p : ℕ) [hp : Fact p.Prime]
 
 local instance : Fact (xi p).IsPrimitive := ⟨isPrimitive_xi p⟩
 
-/-! ### Zero characteristic-`p` base -/
+/-! ## Zero characteristic-$`p` base -/
 
 -- Over a zero characteristic-`p` base, the tilt of any primitive untilt is zero and `tiltEquiv`
 -- sends every element to `0`.
@@ -50,7 +56,7 @@ example {R : Type*} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopol
     (P : Pair R) {ξ : WittVector p P.plus} [Fact ξ.IsPrimitive] :
     ∀ x, untilt.tiltEquiv (p := p) (P := P) (ξ := ξ) x = 0 := fun _ ↦ Subsingleton.elim _ _
 
-/-! ### Mixed-characteristic perfectoid pair `(A, A⁺)` along `ξ = p - [ϖ]` -/
+/-! ### Mixed-characteristic perfectoid pair $`(A, A^+)` along $`\xi = p - [\varpi]` -/
 
 -- The untilt along `ξ = p - [ϖ]` is a mixed-characteristic perfectoid Huber pair: `p` is a unit
 -- (hence `p ≠ 0`), unlike the characteristic-`p` untilt along `(p)`.
@@ -67,7 +73,8 @@ example :
     untilt.isRingOfIntegralElements_untiltPlus (isPrimitive_xi p),
     untilt.pair_plus (isPrimitive_xi p), hp_ne⟩
 
-/-! ### Discriminating evaluation of `tiltEquiv` on compatible roots -/
+/-! ### Discriminating evaluation of {name (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`tiltEquiv`
+on compatible roots -/
 
 -- For compatible roots `ϖ_n = (φ^n)⁻¹ ϖ` in `ℂ_p♭`, the two tilt elements with coordinates
 -- `sharp (ϖ_n)` and `sharp (ϖ_{n+1})` have sum sent by `tiltEquiv` to `ϖ_0 + ϖ_1`, while the
@@ -120,7 +127,7 @@ example :
     exact ne_of_gt hpow_lt hnorm
   exact ⟨hx₀, hx₁, hsum, hne, untilt.isHomeomorph_tiltEquiv⟩
 
-/-! ### Fontaine's `θ` (`ker θ = (ξ)`) and almost vanishing of `A° ⧸ A⁺` -/
+/-! ### Fontaine's $`\theta` ($`\ker \theta = (\xi)`) and almost vanishing of $`A^\circ / A^+` -/
 
 section
 
@@ -132,7 +139,7 @@ local instance : IsPerfectoidTateRing p (untilt p (pair p) (span {xi p})) :=
 local instance : Nonempty (PseudoUniformizerRoots p (untilt p (pair p) (span {xi p}))) :=
   PseudoUniformizerRoots.nonempty
 
-/-- Local `A⁺`-algebra structure on `A°` for the `almostSetupPlus` example. -/
+/-- Local $`A^+`-algebra structure on $`A^\circ` for the {name}`almostSetupPlus` example. -/
 noncomputable local instance : Algebra (untiltPlus p (pair p) (span {xi p}))
     (powerBoundedSubring (untilt p (pair p) (span {xi p}))) :=
   (Subring.inclusion (untilt.isRingOfIntegralElements_untiltPlus

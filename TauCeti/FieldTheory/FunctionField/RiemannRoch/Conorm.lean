@@ -10,34 +10,39 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.RingTheory.Algebraic.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch spaces under extension of function fields
 
 For an algebraic extension of function fields with finite restriction fibres, the functions in
-`L(D)` are exactly those functions from the smaller field whose images belong to `L(Con D)`.
-This gives the
-intersection of `L(Con D)` with the smaller field as a submodule equality.
+$`L(D)` are exactly those functions from the smaller field whose images belong to
+$`L(\operatorname{Con} D)`. This gives the intersection of $`L(\operatorname{Con} D)` with the
+smaller field as a submodule equality.
 
-More generally, along any integral extension, finite or not, `f` lies in `L(D)` exactly when its
-image lies in `L(D')` for any divisor `D'` of `F'` with the coefficients `e(P' ∣ P) · D(P)` of a
-conorm (`TauCeti.mem_riemannRochSpace_algebraMap_iff_of_coeff_eq`). Multiples of a pole divisor
-are an example: a function `f` of `F` lies in `L(n (z)_∞)` exactly when its image lies in
-`L(n (z)_∞)` computed in `F'` (`TauCeti.mem_riemannRochSpace_nsmul_poles_map_iff`), with no
-conorm needed, because both pole divisors are read off from the orders of `z`. For `F' = F`
-this says that `L(n (z)_∞)` does not change when the constants `k` are enlarged to an algebraic
-extension inside `F` (`TauCeti.restrictScalars_riemannRochSpace_nsmul_poles`). For a
-transcendental `x`, descending to the rational subfield `k(x)` shows that a function of `k(x)`
-lying in `L((x)_∞)` is a polynomial of degree at most one in `x`
-(`TauCeti.mem_span_pair_of_mem_adjoin`).
+More generally, along any integral extension, finite or not, $`f` lies in $`L(D)` exactly when its
+image lies in $`L(D')` for any divisor $`D'` of $`F'` with the coefficients
+$`e(P' \mid P) \cdot D(P)` of a conorm
+({forward}`TauCeti.mem_riemannRochSpace_algebraMap_iff_of_coeff_eq`). Multiples of a pole divisor
+are an example: a function $`f` of $`F` lies in $`L(n (z)_{\infty})` exactly when its image lies in
+$`L(n (z)_{\infty})` computed in $`F'`
+({forward}`TauCeti.mem_riemannRochSpace_nsmul_poles_map_iff`), with no conorm needed, because both
+pole divisors are read off from the orders of $`z`. For $`F' = F` this says that
+$`L(n (z)_{\infty})` does not change when the constants $`k` are enlarged to an algebraic extension
+inside $`F` ({forward}`TauCeti.restrictScalars_riemannRochSpace_nsmul_poles`). For a transcendental
+$`x`, descending to the rational subfield $`k(x)` shows that a function of $`k(x)` lying in
+$`L((x)_{\infty})` is a polynomial of degree at most one in $`x`
+({forward}`TauCeti.mem_span_pair_of_mem_adjoin`).
 
-Multiplying a basis of `L(A)` by an `F`-linearly independent family of `r` functions in `L(C)`
-gives `r ℓ(A) ≤ [k' : k] ℓ(Con A + C)`
-(`TauCeti.Divisor.card_mul_dim_le_finrank_mul_dim_conorm_add`).
+Multiplying a basis of $`L(A)` by an $`F`-linearly independent family of $`r` functions in $`L(C)`
+gives $`r \ell(A) \le [k' : k] \ell(\operatorname{Con} A + C)`
+({forward}`TauCeti.Divisor.card_mul_dim_le_finrank_mul_dim_conorm_add`).
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
 Theorem 3.6.3(d).
 -/
 
@@ -57,10 +62,11 @@ variable [Algebra k k'] [Algebra k F] [Algebra k' F'] [Algebra F F'] [Algebra k 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable [Algebra.IsIntegral k k']
 
-/-- **Riemann–Roch membership descends along integral extensions**: let `D'` be a divisor of
-`F'` whose coefficient at each place `P'` is `e(P' ∣ P) · D(P)` for a divisor `D` of `F`, where
-`P` is the place below `P'`. Then a function `f` of `F` lies in `L(D)` precisely when its image in
-`F'` lies in `L(D')`. The extensions `F' / F` and `k' / k` need only be integral, not finite. -/
+/-- *Riemann–Roch membership descends along integral extensions*: let {lean}`D'` be a divisor of
+{lean}`F'` whose coefficient at each place $`P'` is $`e(P' \mid P) \cdot D(P)` for a divisor
+{lean}`D` of {lean}`F`, where $`P` is the place below $`P'`. Then a function {lean}`f` of {lean}`F`
+lies in $`L(D)` precisely when its image in {lean}`F'` lies in $`L(D')`. The extensions $`F' / F`
+and $`k' / k` need only be integral, not finite. -/
 theorem mem_riemannRochSpace_algebraMap_iff_of_coeff_eq [Algebra.IsIntegral F F']
     (hF' : IsFunctionField k' F') {D : Divisor k F} {D' : Divisor k' F'}
     (hD : ∀ P' : Place k' F',
@@ -87,10 +93,10 @@ theorem mem_riemannRochSpace_algebraMap_iff_of_coeff_eq [Algebra.IsIntegral F F'
     nlinarith [h (P'.restrict k F)]
 
 omit [Algebra.IsIntegral k k'] in
-/-- **Pole bounds descend along integral extensions**: a function `f` of `F` lies in
-`L(n (z)_∞)` precisely when its image in `F'` lies in the Riemann–Roch space of `n` times the pole
-divisor of the image of `z`. The extension `F' / F` need only be integral, not finite; the
-algebraicity of `k' / k` is then automatic. -/
+/-- *Pole bounds descend along integral extensions*: a function {lean}`f` of {lean}`F` lies in
+$`L(n (z)_{\infty})` precisely when its image in {lean}`F'` lies in the Riemann–Roch space of
+{lean}`n` times the pole divisor of the image of {lean}`z`. The extension $`F' / F` need only be
+integral, not finite; the algebraicity of $`k' / k` is then automatic. -/
 theorem mem_riemannRochSpace_nsmul_poles_map_iff [Algebra.IsIntegral F F']
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (n : ℕ) (z : Fˣ) (f : F) :
     algebraMap F F' f ∈
@@ -111,9 +117,10 @@ theorem mem_riemannRochSpace_nsmul_poles_map_iff [Algebra.IsIntegral F F']
   ring
 
 omit [Algebra.IsIntegral k k'] in
-/-- **Enlarging the constants does not change `L(n (z)_∞)`**: for an algebraic extension `k'` of
-`k` inside `F`, for instance the full constant field `algebraicClosure k F`, the Riemann–Roch space
-of `n` times the pole divisor of `z`, computed over `k'`, is the one computed over `k`. -/
+/-- *Enlarging the constants does not change $`L(n (z)_{\infty})`*: for an algebraic extension
+{lean}`k'` of {lean}`k` inside {lean}`F`, for instance the full constant field
+{lean}`algebraicClosure k F`, the Riemann–Roch space of {lean}`n` times the pole divisor of
+{lean}`z`, computed over {lean}`k'`, is the one computed over {lean}`k`. -/
 theorem restrictScalars_riemannRochSpace_nsmul_poles [Algebra k' F] [IsScalarTower k k' F]
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F) (n : ℕ) (z : Fˣ) :
     (riemannRochSpace (n • Divisor.poles hF' z)).restrictScalars k =
@@ -121,9 +128,10 @@ theorem restrictScalars_riemannRochSpace_nsmul_poles [Algebra k' F] [IsScalarTow
   ext f
   simpa using mem_riemannRochSpace_nsmul_poles_map_iff (F' := F) hF hF' n z f
 
-/-- **A function of `k(x)` whose poles are bounded by those of `x` lies in `k + k x`**: inside the
-rational function field `k(x)`, the Riemann–Roch space of `(x)_∞` contains `1` and `x` and has
-dimension at most `deg (x)_∞ + 1 = 2`, and membership descends from `F` to `k(x)`. -/
+/-- *A function of $`k(x)` whose poles are bounded by those of {lean}`x` lies in $`k + k x`*: inside
+the rational function field $`k(x)`, the Riemann–Roch space of $`(x)_{\infty}` contains $`1` and
+{lean}`x` and has dimension at most $`\deg (x)_{\infty} + 1 = 2`, and membership descends from
+{lean}`F` to $`k(x)`. -/
 theorem mem_span_pair_of_mem_adjoin (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) {z : F} (hzx : z ∈ k⟮x⟯)
     (hz : z ∈ riemannRochSpace (Divisor.poles hF (Units.mk0 x fun h ↦ hx (h ▸ isAlgebraic_zero)))) :
@@ -174,8 +182,8 @@ section FiniteFibres
 variable [Algebra.IsIntegral F F']
 variable [∀ P : Place k F, Finite {P' : Place k' F' // P'.restrict k F = P}]
 
-/-- A function from `F` belongs to `L(D)` precisely when its image in `F'` belongs to the
-Riemann–Roch space of the conorm of `D`. -/
+/-- A function from {lean}`F` belongs to $`L(D)` precisely when its image in {lean}`F'` belongs to
+the Riemann–Roch space of the conorm of {lean}`D`. -/
 -- This equivalence is for targeted rewriting: `simpNF` rejects it as a simp lemma because
 -- simplification unfolds Riemann–Roch membership on the left-hand side.
 theorem mem_riemannRochSpace_conorm_iff (hF' : IsFunctionField k' F')
@@ -184,8 +192,9 @@ theorem mem_riemannRochSpace_conorm_iff (hF' : IsFunctionField k' F')
       f ∈ riemannRochSpace D :=
   mem_riemannRochSpace_algebraMap_iff_of_coeff_eq hF' (Divisor.coeff_conorm k' F' D) f
 
-/-- The intersection of `L(Con D)` with the image of `F` is `L(D)`, expressed as a
-`k`-submodule equality. This form can be used without unfolding either Riemann–Roch space. -/
+/-- The intersection of $`L(\operatorname{Con} D)` with the image of {lean}`F` is $`L(D)`, expressed
+as a {lean}`k`-submodule equality. This form can be used without unfolding either Riemann–Roch
+space. -/
 @[simp]
 theorem riemannRochSpace_conorm_comap (hF' : IsFunctionField k' F')
     (D : Divisor k F) :
@@ -200,12 +209,14 @@ end FiniteFibres
 variable [FiniteDimensional F F']
 
 omit [Algebra.IsIntegral k k'] in
-/-- An `F`-linearly independent family of `r` functions in `L(C)` multiplies the dimension of
-the Riemann–Roch space of any divisor `A` of `F`: `r ℓ(A) ≤ [k' : k] ℓ(Con A + C)`, where `ℓ(A)`
-is a dimension over `k` and `ℓ(Con A + C)` one over `k'`.  The products of a `k`-basis of `L(A)`
-with the family are `k`-linearly independent and lie in `L(Con A + C)`, whose dimension over `k`
-is `[k' : k] ℓ(Con A + C)`.  When the constants do not grow, `k' = k`, this reads
-`r ℓ(A) ≤ ℓ(Con A + C)`. -/
+/-- An {lean}`F`-linearly independent family of $`r` functions in $`L(C)` multiplies the dimension
+of the Riemann–Roch space of any divisor {lean}`A` of {lean}`F`:
+$`r \ell(A) \le [k' : k] \ell(\operatorname{Con} A + C)`, where $`\mathcal{l}(A)` is a dimension
+over {lean}`k` and $`\ell(\operatorname{Con} A + C)` one over {lean}`k'`. The products of a
+{lean}`k`-basis of $`L(A)` with the family are {lean}`k`-linearly independent and lie in
+$`L(\operatorname{Con} A + C)`, whose dimension over {lean}`k` is
+$`[k' : k] \ell(\operatorname{Con} A + C)`. When the constants do not grow, $`k' = k`, this reads
+$`r \ell(A) \le \ell(\operatorname{Con} A + C)`. -/
 theorem Divisor.card_mul_dim_le_finrank_mul_dim_conorm_add [FiniteDimensional k k']
     (hF' : IsFunctionField k' F') {ι : Type*} [Fintype ι] {z : ι → F'}
     (hz : LinearIndependent F z) {C : Divisor k' F'} (hzC : ∀ i, z i ∈ riemannRochSpace C)

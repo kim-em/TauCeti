@@ -13,61 +13,66 @@ import TauCeti.FieldTheory.FunctionField.Place.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.SinglePole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A generator of a Belyi pair with a single pole
 
-Let `F / k(t)` be an algebraic Belyi pair over a field `k` of characteristic zero, and let `P` be
-a place of `F` lying over a place of `k(t)` other than `t = 0`, `t = 1` and `t = ∞`, with relative
-degree one over it, as is the case for a place of degree one. Then `P` is unramified over `k(t)`,
-so every `z ∈ F` whose only pole is `P` generates `F` over `k(t)`: `F = k(t, z)`
-(`TauCeti.Place.adjoin_simple_eq_top_of_forall_ne_ord_nonneg`). Such functions exist, by
-Riemann–Roch: for `n ≥ 2g`, where `g` is the genus of `F`, some function has a pole of order
-exactly `n` at `P` and no other pole.
+Let $`F / k(t)` be an algebraic Belyi pair over a field $`k` of characteristic zero, and let $`P` be
+a place of $`F` lying over a place of $`k(t)` other than $`t = 0`, $`t = 1` and $`t = \infty`, with
+relative degree one over it, as is the case for a place of degree one. Then $`P` is unramified over
+$`k(t)`, so every $`z \in F` whose only pole is $`P` generates $`F` over $`k(t)`: $`F = k(t, z)`
+({name}`TauCeti.Place.adjoin_simple_eq_top_of_forall_ne_ord_nonneg`). Such functions exist, by
+Riemann–Roch: for $`n \ge 2g`, where $`g` is the genus of $`F`, some function has a pole of order
+exactly $`n` at $`P` and no other pole.
 
-Over an algebraically closed field `k`, such as `ℂ`, every place has degree one, and for every
-`a ∈ k` other than `0` and `1` some place of `F` lies over `t = a`. Taking `a` rational, this is the
-starting point of Köck's proof that every Belyi pair over `ℂ` is defined over a number field: the
-pair is presented as `k(t)[Z] / (μ)` for the minimal polynomial `μ` of such a `z`, and `z` is then
-normalized so that automorphisms of `ℂ` fixing the isomorphism class of the pair fix `μ`.
+Over an algebraically closed field $`k`, such as $`\mathbb{C}`, every place has degree one, and for
+every $`a \in k` other than $`0` and $`1` some place of $`F` lies over $`t = a`. Taking $`a`
+rational, this is the starting point of Köck's proof that every Belyi pair over $`\mathbb{C}` is
+defined over a number field: the pair is presented as $`k(t)[Z] / (\mu)` for the minimal polynomial
+$`\mu` of such a $`z`, and $`z` is then normalized so that automorphisms of $`\mathbb{C}` fixing the
+isomorphism class of the pair fix $`\mu`.
 
-The normalization takes the pole order `m` of `z` at `P` to be the least positive pole number at
-`P`. At a place `P` over `t = a` with `a ≠ 0, 1`, the function `t - a` is a uniformizer, because
-`P` is unramified over `k(t)`. When `P` is rational, exactly one `z` with poles bounded by `m P`
-has Laurent expansion `(t - a) ^ (-m) + ⋯` in `t - a` with constant coefficient `0`, and this `z`
-generates `F` over `k(t)`.
+The normalization takes the pole order $`m` of $`z` at $`P` to be the least positive pole number at
+$`P`. At a place $`P` over $`t = a` with $`a \ne 0, 1`, the function $`t - a` is a uniformizer,
+because $`P` is unramified over $`k(t)`. When $`P` is rational, exactly one $`z` with poles bounded
+by $`m P` has Laurent expansion $`(t - a)^{-m} + \cdots` in $`t - a` with constant coefficient $`0`,
+and this $`z` generates $`F` over $`k(t)`.
 
-The normalization makes `z` invariant. Let `σ` be an automorphism of `k` fixing `a`, for instance
-any automorphism when `a` is rational, and let `τ` be a field automorphism of `F` acting on `k(t)`
-by the coefficient map of `σ`: an isomorphism of the conjugate pair along `σ` with the pair itself.
-If `τ` maps `P` to itself, then it fixes `t - a` and acts on Laurent coefficients at `P` by `σ`,
-so it preserves the three conditions pinning `z`, and fixes `z`. Consequently the minimal
-polynomial of `z` over `k(t)` is fixed by the coefficient map of `σ`. Over `ℂ`, the automorphisms
-`σ` admitting such a `τ` form Köck's group `U(F, t, P)`, and this invariance is the step that
-descends the pair to a finite extension of its field of moduli.
+The normalization makes $`z` invariant. Let $`\sigma` be an automorphism of $`k` fixing $`a`, for
+instance any automorphism when $`a` is rational, and let $`\tau` be a field automorphism of $`F`
+acting on $`k(t)` by the coefficient map of $`\sigma`: an isomorphism of the conjugate pair along
+$`\sigma` with the pair itself. If $`\tau` maps $`P` to itself, then it fixes $`t - a` and acts on
+Laurent coefficients at $`P` by $`\sigma`, so it preserves the three conditions pinning $`z`, and
+fixes $`z`. Consequently the minimal polynomial of $`z` over $`k(t)` is fixed by the coefficient map
+of $`\sigma`. Over $`\mathbb{C}`, the automorphisms $`\sigma` admitting such a $`\tau` form Köck's
+group $`U(F, t, P)`, and this invariance is the step that descends the pair to a finite extension of
+its field of moduli.
 
 ## Main results
 
-* `TauCeti.IsAlgebraicBelyiPair.exists_ord_neg_and_adjoin_simple_eq_top`: at every unmarked
-  place of relative degree one there is a function with a single pole there generating `F` over
-  `k(t)`.
-* `TauCeti.IsAlgebraicBelyiPair.exists_restrict_eq_and_adjoin_simple_eq_top`: over an
-  algebraically closed field, for every `a ≠ 0, 1` there are a place `P` over `t = a` and a
-  function with only pole `P` generating `F` over `k(t)`.
-* `TauCeti.IsAlgebraicBelyiPair.ord_algebraMap_X_sub_C`: over an unmarked point `t = a`, the
-  function `t - a` is a uniformizer.
-* `TauCeti.IsAlgebraicBelyiPair.existsUnique_laurentCoeff_eq_one_and_adjoin_simple_eq_top`: the
-  normalized generator with a pole of the first pole order at a rational place over `t = a`.
-* `TauCeti.IsAlgebraicBelyiPair.apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`:
-  an isomorphism of a conjugate pair with the pair that fixes `P` fixes the normalized generator.
-* `TauCeti.IsAlgebraicBelyiPair.map_minpoly_eq_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`:
-  its minimal polynomial over `k(t)` is then fixed by the coefficient map.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.exists_ord_neg_and_adjoin_simple_eq_top`: at every unmarked
+  place of relative degree one there is a function with a single pole there generating $`F` over
+  $`k(t)`.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.exists_restrict_eq_and_adjoin_simple_eq_top`: over an
+  algebraically closed field, for every $`a \ne 0, 1` there are a place $`P` over $`t = a` and a
+  function with only pole $`P` generating $`F` over $`k(t)`.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.ord_algebraMap_X_sub_C`: over an unmarked point $`t = a`,
+  the function $`t - a` is a uniformizer.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.existsUnique_laurentCoeff_eq_one_and_adjoin_simple_eq_top`:
+  the normalized generator with a pole of the first pole order at a rational place over $`t = a`.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`:
+  an isomorphism of a conjugate pair with the pair that fixes $`P` fixes the normalized generator.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.map_minpoly_eq_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`:
+  its minimal polynomial over $`k(t)` is then fixed by the coefficient map.
 
 ## References
 
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   proof of (2.2) Theorem.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.6.6.
 -/
 
@@ -84,10 +89,10 @@ namespace IsAlgebraicBelyiPair
 variable {k F : Type*} [Field k] [CharZero k] [Field F] [Algebra k F] [Algebra (RatFunc k) F]
   [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F]
 
-/-- **A Belyi pair has a generator with a single pole at an unmarked place.** Let `F / k(t)` be
-an algebraic Belyi pair and `P` a place of `F` with relative degree one over a place of `k(t)` other
-than `t = 0`, `t = 1` and `t = ∞`, for instance a place of degree one. Then some `z ∈ F` has a pole
-at `P`, no other pole, and generates `F` over `k(t)`. -/
+/-- *A Belyi pair has a generator with a single pole at an unmarked place.* Let $`F / k(t)` be an
+algebraic Belyi pair and {lean}`P` a place of {lean}`F` with relative degree one over a place of
+$`k(t)` other than $`t = 0`, $`t = 1` and $`t = \infty`, for instance a place of degree one. Then
+some $`z \in F` has a pole at {lean}`P`, no other pole, and generates {lean}`F` over $`k(t)`. -/
 theorem exists_ord_neg_and_adjoin_simple_eq_top (h : IsAlgebraicBelyiPair k F)
     {P : Place k F} (hP : P.restrict k (RatFunc k) ∉ Place.zeroOneInfty k)
     (hf : Place.relativeDegree k (RatFunc k) P = 1) :
@@ -102,10 +107,10 @@ theorem exists_ord_neg_and_adjoin_simple_eq_top (h : IsAlgebraicBelyiPair k F)
   exact ⟨z, hz, hreg, Place.adjoin_simple_eq_top_of_forall_ne_ord_nonneg
     (IsFunctionField.ratFunc k) (h.ramificationIdx_eq_one hP) hf hz hreg⟩
 
-/-- **A Belyi pair over an algebraically closed field has a generator with a single pole over any
-unmarked point.** If `k` is algebraically closed and `a ∈ k` is neither `0` nor `1`, then there
-are a place `P` of `F` over `t = a` and a function `z ∈ F` with a pole at `P` and no other pole
-which generates `F` over `k(t)`. -/
+/-- *A Belyi pair over an algebraically closed field has a generator with a single pole over any
+unmarked point.* If {lean}`k` is algebraically closed and $`a \in k` is neither $`0` nor $`1`, then
+there are a place $`P` of {lean}`F` over $`t = a` and a function $`z \in F` with a pole at $`P` and
+no other pole which generates {lean}`F` over $`k(t)`. -/
 theorem exists_restrict_eq_and_adjoin_simple_eq_top [IsAlgClosed k]
     (h : IsAlgebraicBelyiPair k F) {a : k} (ha₀ : a ≠ 0) (ha₁ : a ≠ 1) :
     ∃ (P : Place k F) (z : F),
@@ -125,9 +130,9 @@ theorem exists_restrict_eq_and_adjoin_simple_eq_top [IsAlgClosed k]
   obtain ⟨z, hz⟩ := h.exists_ord_neg_and_adjoin_simple_eq_top hP hf
   exact ⟨P, z, hPa, hz⟩
 
-/-- **`t - a` is a uniformizer over an unmarked point.** At a place `P` of an algebraic Belyi pair
-lying over the place `t = a` of `k(t)`, where `a ≠ 0, 1`, the function `t - a` has order one,
-since `P` is unramified over `k(t)`. -/
+/-- *$`t - a` is a uniformizer over an unmarked point.* At a place {lean}`P` of an algebraic Belyi
+pair lying over the place $`t = a` of $`k(t)`, where $`a \ne 0, 1`, the function $`t - a` has order
+one, since {lean}`P` is unramified over $`k(t)`. -/
 theorem ord_algebraMap_X_sub_C (h : IsAlgebraicBelyiPair k F) {a : k} (ha₀ : a ≠ 0)
     (ha₁ : a ≠ 1) {P : Place k F}
     (hPa : P.restrict k (RatFunc k) = Place.adicOfIrreducible (Polynomial.irreducible_X_sub_C a)) :
@@ -136,11 +141,11 @@ theorem ord_algebraMap_X_sub_C (h : IsAlgebraicBelyiPair k F) {a : k} (ha₀ : a
   rw [Place.ord_algebraMap_restrict k (RatFunc k) P, h.ramificationIdx_eq_one hP, hPa,
     Place.ord_adicOfIrreducible_X_sub_C_self, Nat.cast_one, mul_one]
 
-/-- **The normalized generator of a Belyi pair.** Let `P` be a rational place of an algebraic
-Belyi pair `F / k(t)` over the place `t = a`, where `a ≠ 0, 1`, and let `m` be the least positive
-pole number at `P`. Then exactly one function `z` with poles bounded by `m P` has Laurent expansion
-in the uniformizer `t - a` with coefficient `1` at `(t - a) ^ (-m)` and constant coefficient `0`,
-and it generates `F` over `k(t)`. -/
+/-- *The normalized generator of a Belyi pair.* Let {lean}`P` be a rational place of an algebraic
+Belyi pair $`F / k(t)` over the place $`t = a`, where $`a \ne 0, 1`, and let {lean}`m` be the least
+positive pole number at {lean}`P`. Then exactly one function $`z` with poles bounded by $`m P` has
+Laurent expansion in the uniformizer $`t - a` with coefficient $`1` at $`(t - a)^{-m}` and constant
+coefficient $`0`, and it generates {lean}`F` over $`k(t)`. -/
 theorem existsUnique_laurentCoeff_eq_one_and_adjoin_simple_eq_top (h : IsAlgebraicBelyiPair k F)
     {a : k} (ha₀ : a ≠ 0) (ha₁ : a ≠ 1) {P : Place k F}
     (hPa : P.restrict k (RatFunc k) = Place.adicOfIrreducible (Polynomial.irreducible_X_sub_C a))
@@ -185,13 +190,14 @@ variable (h : IsAlgebraicBelyiPair k F) {a : k} (ha₀ : a ≠ 0) (ha₁ : a ≠
   (h₀ : P.laurentCoeff hP (h.ord_algebraMap_X_sub_C ha₀ ha₁ hPa) 0 z = 0)
 include hm hpole hgap hσa hτP hz h₁ h₀
 
-/-- **Isomorphisms of conjugate pairs fixing `P` fix the normalized generator.** Let `z` be the
-normalized generator of an algebraic Belyi pair `F / k(t)` at a rational place `P` over `t = a`,
-where `a ≠ 0, 1`
-(`TauCeti.IsAlgebraicBelyiPair.existsUnique_laurentCoeff_eq_one_and_adjoin_simple_eq_top`). Let
-`σ` be an automorphism of `k` fixing `a`, and `τ` an automorphism of the field `F` acting on
-`k(t)` by the coefficient map of `σ`, that is, an isomorphism from the conjugate of the pair along
-`σ` to the pair. If `τ` maps `P` to itself, then `τ z = z`. -/
+/-- *Isomorphisms of conjugate pairs fixing {lean}`P` fix the normalized generator.* Let {lean}`z`
+be the normalized generator of an algebraic Belyi pair $`F / k(t)` at a rational place {lean}`P`
+over $`t = a`, where $`a \ne 0, 1`
+({name}`TauCeti.IsAlgebraicBelyiPair.existsUnique_laurentCoeff_eq_one_and_adjoin_simple_eq_top`).
+Let {lean}`σ` be an automorphism of {lean}`k` fixing {lean}`a`, and {lean}`τ` an automorphism of the
+field {lean}`F` acting on $`k(t)` by the coefficient map of {lean}`σ`, that is, an isomorphism from
+the conjugate of the pair along {lean}`σ` to the pair. If {lean}`τ` maps {lean}`P` to itself, then
+{lean}`τ z = z`. -/
 theorem apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero : τ z = z := by
   have hτt : τ (algebraMap (RatFunc k) F (RatFunc.X - RatFunc.C a)) =
       algebraMap (RatFunc k) F (RatFunc.X - RatFunc.C a) := by
@@ -200,10 +206,10 @@ theorem apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero : τ z
     ((IsFunctionField.ratFunc k).finite_extension (E := F)) h.isIntegrallyClosedIn hP _ hm hpole
     hgap σ τ _ hτP hτt hz h₁ h₀
 
-/-- **The minimal polynomial of the normalized generator is invariant.** Under the hypotheses of
-`TauCeti.IsAlgebraicBelyiPair.apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`,
-the coefficient map of `σ` fixes the minimal polynomial of the normalized generator `z` over
-`k(t)`. -/
+/-- *The minimal polynomial of the normalized generator is invariant.* Under the hypotheses of
+{name}`TauCeti.IsAlgebraicBelyiPair.apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`,
+the coefficient map of {lean}`σ` fixes the minimal polynomial of the normalized generator {lean}`z`
+over $`k(t)`. -/
 theorem map_minpoly_eq_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero :
     (minpoly (RatFunc k) z).map (RatFunc.mapRingEquiv σ : RatFunc k →+* RatFunc k) =
       minpoly (RatFunc k) z := by

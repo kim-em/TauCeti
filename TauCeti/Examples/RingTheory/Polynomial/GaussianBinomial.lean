@@ -11,17 +11,20 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Examples of Gaussian binomial coefficients
 
-Small values computed from the successor recursion: `[2 1] = 1 + t`, `[4 2]_2 = 35`, and
-`[3 1]_2 = 7`, which differs from the binomial coefficient `3`, while `[5 2]_1 = 10` recovers
-`Nat.choose 5 2`. Over `ℕ`, `[2 1]_2 = 3` counts the lines of `𝔽₂²`, as the subspace count
-`TauCeti.card_submodule_finrank_eq_gaussianBinomial` confirms by evaluating at the integer `2`.
+Small values computed from the successor recursion: $`[2 1] = 1 + t`, $`[4 2]_2 = 35`, and
+$`[3 1]_2 = 7`, which differs from the binomial coefficient $`3`, while $`[5 2]_1 = 10` recovers
+{lean}`Nat.choose 5 2`. Over $`\mathbb{N}`, $`[2 1]_2 = 3` counts the lines of $`\mathbb{F}_2^2`, as
+the subspace count {name}`TauCeti.card_submodule_finrank_eq_gaussianBinomial` confirms by evaluating
+at the integer $`2`.
 
-The symmetry `[n n-k]_t = [n k]_t` needs `k ≤ n`: for `k > n` the coefficient `[n k]_t` vanishes,
-while the truncated index `n - k = 0` gives `[n 0]_t = 1`. Cauchy's `q`-binomial theorem for
-`n = 2` is `(1 + z)(1 + t z) = 1 + (1 + t) z + t z²`.
+The symmetry $`[n n-k]_t = [n k]_t` needs $`k \le n`: for $`k > n` the coefficient $`[n k]_t`
+vanishes, while the truncated index $`n - k = 0` gives $`[n 0]_t = 1`. Cauchy's $`q`-binomial
+theorem for $`n = 2` is $`(1 + z)(1 + t z) = 1 + (1 + t) z + t z^2`.
 -/
 
 public section

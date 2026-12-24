@@ -9,12 +9,15 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.OfHom
 public import TauCeti.RingTheory.Perfectoid.Padic
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for perfectoid tilts of uniform algebras
 
-The homomorphism criterion applies to the identity of `ℂ_p`, to a noninjective projection
-`ℂ_p × ℂ_p → ℂ_p`, and to a map to the zero ring. The final checks use an arbitrary complete
-uniform target without assuming that it is perfectoid, and exercise its tilted Frobenius.
+The homomorphism criterion applies to the identity of $`\mathbb{C}_p`, to a noninjective projection
+$`\mathbb{C}_p \times \mathbb{C}_p \to \mathbb{C}_p`, and to a map to the zero ring. The final
+checks use an arbitrary complete uniform target without assuming that it is perfectoid, and exercise
+its tilted Frobenius.
 -/
 
 public section

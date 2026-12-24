@@ -16,89 +16,95 @@ import TauCeti.FieldTheory.FunctionField.Different.Tame
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue fields in a constant field extension
 
-Let `F' = F · k'` be a separable algebraic constant field extension of an algebraic function
-field `F / k` with exact constant field `k`, finite or not (an algebraic closure of a perfect `k`,
-for instance), and let `P'` be a place of `F' / k'` lying over the place `P` of `F / k`.  The
-residue field of `P'` is the compositum of the residue field of `P` and the new constants:
+Let $`F' = F \cdot k'` be a separable algebraic constant field extension of an algebraic function
+field $`F / k` with exact constant field $`k`, finite or not (an algebraic closure of a perfect
+$`k`, for instance), and let $`P'` be a place of $`F' / k'` lying over the place $`P` of $`F / k`.
+The residue field of $`P'` is the compositum of the residue field of $`P` and the new constants:
 
-`F'_{P'} = F_P · k'`.
+$`F'_{P'} = F_P \cdot k'`.
 
-In fact more is true: `F'_{P'}` is spanned as an `F_P`-vector space by the image of `k'`.  When
-`k' / k` is finite, every residue class at `P'` is represented by a function regular at all the
-places over `P`, hence integral over `𝒪_P`, and such a function is an `𝒪_P`-combination of a
-`k`-basis of `k'` (`TauCeti.Place.isIntegralBasis_constantBasis`).  Reducing that combination at
-`P'` writes the residue class as an `F_P`-combination of residues of constants.  In general, a
-function representing a residue class at `P'` already lies in `F · L` for a finite subextension
-`L` of `k' / k` (`TauCeti.exists_finiteDimensional_constantSubfield_of_mem_constantCompositum`).
-The finite case writes its residue at the place below `P'` in `F · L` over the constants of `L`,
-and the residue-field map into `F'_{P'}` carries that expression to one over `k'`.
+In fact more is true: $`F'_{P'}` is spanned as an $`F_P`-vector space by the image of $`k'`. When
+$`k' / k` is finite, every residue class at $`P'` is represented by a function regular at all the
+places over $`P`, hence integral over $`\mathcal{O}_P`, and such a function is an
+$`\mathcal{O}_P`-combination of a $`k`-basis of $`k'`
+({name}`TauCeti.Place.isIntegralBasis_constantBasis`). Reducing that combination at $`P'` writes the
+residue class as an $`F_P`-combination of residues of constants. In general, a function representing
+a residue class at $`P'` already lies in $`F \cdot L` for a finite subextension $`L` of $`k' / k`
+({name}`TauCeti.exists_finiteDimensional_constantSubfield_of_mem_constantCompositum`). The finite
+case writes its residue at the place below $`P'` in $`F \cdot L` over the constants of $`L`, and the
+residue-field map into $`F'_{P'}` carries that expression to one over $`k'`.
 
-The same holds for an inseparable algebraic `k' / k` at a place `P` whose residue field `F_P` is
-separable over `k`, where also `e(P' ∣ P) = 1`
-(`TauCeti.Place.ramificationIdx_eq_one_of_isSeparable_residueField`). Spanning says that the
-multiplication map `F_P ⊗[k] k' → F'_{P'}` (`TauCeti.Place.residueFieldMulMap`) is surjective, so
-`F'_{P'}` is the quotient of the fibre `F_P ⊗[k] k'` by its kernel. When `k' / k` is finite and
-purely inseparable, `f(P' ∣ P) = [k' : k]`
-(`TauCeti.Place.relativeDegree_eq_finrank_of_isPurelyInseparable`) gives `deg P' = deg P`. A
-`k`-basis of `F_P` stays linearly independent over `k'` in `F'_{P'}`
-(`TauCeti.Place.linearIndependent_algebraMap_residueField_of_isPurelyInseparable`), so it is a
-`k'`-basis there, and `F'_{P'}` is spanned over `F_P` by the constants. Conversely, constants
-independent over `k` stay independent over `F_P`
-(`TauCeti.Place.linearIndependent_algebraMap_constants_of_isPurelyInseparable`), so for purely
-inseparable `k' / k` the multiplication map is bijective and the fibre is a field. A general
-finite `k' / k` splits at its separable closure `k_s` into the separable step `F · k_s / F` and a
-purely inseparable step. The separable step is unramified, so the residue field at the place `Q`
-of `F · k_s` below `P'` is separable over `k_s`, and the purely inseparable step applies at `Q`.
-Exactness of `k` in `F` is used only in the separable step. Without separability of `F_P` the
-fibre need not even be reduced: if `k` has characteristic `p`, then at the place of `t ^ p - a` of
-`k(t)`, with `a` not a `p`-th power in `k` and `k'` containing its `p`-th root, it has a nonzero
-nilpotent (`TauCeti.Place.exists_ne_zero_pow_eq_zero_inseparableFibre`).
+The same holds for an inseparable algebraic $`k' / k` at a place $`P` whose residue field $`F_P` is
+separable over $`k`, where also $`e(P' \mid P) = 1`
+({name}`TauCeti.Place.ramificationIdx_eq_one_of_isSeparable_residueField`). Spanning says that the
+multiplication map $`F_P \otimes_{k} k' \to F'_{P'}` ({name}`TauCeti.Place.residueFieldMulMap`) is
+surjective, so $`F'_{P'}` is the quotient of the fibre $`F_P \otimes_{k} k'` by its kernel. When
+$`k' / k` is finite and purely inseparable, $`f(P' \mid P) = [k' : k]`
+({name}`TauCeti.Place.relativeDegree_eq_finrank_of_isPurelyInseparable`) gives $`\deg P' = \deg P`.
+A $`k`-basis of $`F_P` stays linearly independent over $`k'` in $`F'_{P'}`
+({name}`TauCeti.Place.linearIndependent_algebraMap_residueField_of_isPurelyInseparable`), so it is a
+$`k'`-basis there, and $`F'_{P'}` is spanned over $`F_P` by the constants. Conversely, constants
+independent over $`k` stay independent over $`F_P`
+({name}`TauCeti.Place.linearIndependent_algebraMap_constants_of_isPurelyInseparable`), so for purely
+inseparable $`k' / k` the multiplication map is bijective and the fibre is a field. A general finite
+$`k' / k` splits at its separable closure $`k_s` into the separable step $`F \cdot k_s / F` and a
+purely inseparable step. The separable step is unramified, so the residue field at the place $`Q` of
+$`F \cdot k_s` below $`P'` is separable over $`k_s`, and the purely inseparable step applies at
+$`Q`. Exactness of $`k` in $`F` is used only in the separable step. Without separability of $`F_P`
+the fibre need not even be reduced: if $`k` has characteristic $`p`, then at the place of $`t^p - a`
+of $`k(t)`, with $`a` not a $`p`-th power in $`k` and $`k'` containing its $`p`-th root, it has a
+nonzero nilpotent
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.ArtinianFibre")}`TauCeti.Place.exists_ne_zero_pow_eq_zero_inseparableFibre`).
 
-Consequently a place becomes rational as soon as the constants are enlarged enough: if `k' / k`
-is normal and the residue field `F_P` admits a `k`-embedding into `k'`, every place of `F'` over
-`P` has degree one.  Each element of `F_P` is a root of its minimal polynomial over `k`, which
-splits in `k'`, so its residue in `F'_{P'}` is already a constant.  For `k'` a separable closure
-of `k`, this applies to every place whose residue field is separable over `k`, hence to every
-place when `k` is perfect.
+Consequently a place becomes rational as soon as the constants are enlarged enough: if $`k' / k`
+is normal and the residue field $`F_P` admits a $`k`-embedding into $`k'`, every place of $`F'` over
+$`P` has degree one.  Each element of $`F_P` is a root of its minimal polynomial over $`k`, which
+splits in $`k'`, so its residue in $`F'_{P'}` is already a constant.  For $`k'` a separable closure
+of $`k`, this applies to every place whose residue field is separable over $`k`, hence to every
+place when $`k` is perfect.
 
 ## Main results
 
-* `TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_constantCompositum_eq_top`:
-  `F'_{P'}` is spanned over `F_P` by the image of `k'`.
-* `TauCeti.Place.adjoin_range_algebraMap_residueField_eq_top_of_constantCompositum_eq_top`:
-  **`F'_{P'} = F_P · k'`** (Stichtenoth, Theorem 3.6.3(g)).
-* `TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField` and
-  `TauCeti.Place.adjoin_range_algebraMap_residueField_eq_top_of_isSeparable_residueField`: the
-  same for an algebraic `k' / k`, separable or not, at a place with residue field separable over
-  `k`.
-* `TauCeti.Place.residueFieldMulMap_surjective_of_isSeparable_residueField`: in that setting the
-  multiplication map `F_P ⊗[k] k' → F'_{P'}` is surjective.
-* `TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable` and
-  `TauCeti.Place.residueFieldMulMap_bijective_of_isPurelyInseparable`: for purely inseparable
-  `k' / k`, finite or not, and `F_P` separable over `k`, with no exactness hypothesis, the
-  constants span `F'_{P'}` over `F_P` and `F_P ⊗[k] k' → F'_{P'}` is bijective.
-* `TauCeti.Place.degree_eq_one_of_constantCompositum_eq_top`: a place over `P` is rational when
-  `k' / k` is normal and `F_P` embeds into `k'` over `k`.
-* `TauCeti.Place.card_le_encard_setOf_degree_eq_one_of_constantCompositum_eq_top`: `F' / k'`
-  has at least as many rational places as there are places of `F` whose residue fields embed
-  into `k'`.
-* `TauCeti.Place.map_map_algebraMap_integers_eq_minpoly_of_constantCompositum_eq_top`: a
+* {forward}`TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_constantCompositum_eq_top`:
+  $`F'_{P'}` is spanned over $`F_P` by the image of $`k'`.
+* {forward}`TauCeti.Place.adjoin_range_algebraMap_residueField_eq_top_of_constantCompositum_eq_top`:
+  *$`F'_{P'} = F_P \cdot k'`* (Stichtenoth, Theorem 3.6.3(g)).
+* {forward}`TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField` and
+  {forward}`TauCeti.Place.adjoin_range_algebraMap_residueField_eq_top_of_isSeparable_residueField`:
+  the same for an algebraic $`k' / k`, separable or not, at a place with residue field separable
+  over $`k`.
+* {forward}`TauCeti.Place.residueFieldMulMap_surjective_of_isSeparable_residueField`: in that
+  setting the multiplication map $`F_P \otimes_{k} k' \to F'_{P'}` is surjective.
+* {forward}`TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable` and
+  {forward}`TauCeti.Place.residueFieldMulMap_bijective_of_isPurelyInseparable`: for purely
+  inseparable $`k' / k`, finite or not, and $`F_P` separable over $`k`, with no exactness
+  hypothesis, the constants span $`F'_{P'}` over $`F_P` and $`F_P \otimes_{k} k' \to F'_{P'}` is
+  bijective.
+* {forward}`TauCeti.Place.degree_eq_one_of_constantCompositum_eq_top`: a place over $`P` is rational
+  when $`k' / k` is normal and $`F_P` embeds into $`k'` over $`k`.
+* {forward}`TauCeti.Place.card_le_encard_setOf_degree_eq_one_of_constantCompositum_eq_top`:
+  $`F' / k'` has at least as many rational places as there are places of $`F` whose residue fields
+  embed into $`k'`.
+* {forward}`TauCeti.Place.map_map_algebraMap_integers_eq_minpoly_of_constantCompositum_eq_top`: a
   polynomial over the valuation ring of the restriction that models the minimal polynomial of a
-  primitive element of `F / E` still models it over `E · k'`.
-* `TauCeti.Place.exists_constantCompositum_eq_top_and_forall_degree_eq_one`: a place with
+  primitive element of $`F / E` still models it over $`E \cdot k'`.
+* {forward}`TauCeti.Place.exists_constantCompositum_eq_top_and_forall_degree_eq_one`: a place with
   separable residue field becomes rational after a finite separable extension of constants.
-* `TauCeti.Place.exists_constantCompositum_eq_top_nonempty_algHom`: finitely many residue fields
-  separable over `k` embed into one finite Galois extension of constants.
+* {forward}`TauCeti.Place.exists_constantCompositum_eq_top_nonempty_algHom`: finitely many residue
+  fields separable over $`k` embed into one finite Galois extension of constants.
 
 ## Reference
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.6.3(g).
-* N. Bourbaki, *Algebra II*, Chapter V, §15, for linear disjointness of separable and purely
+* N. Bourbaki, _Algebra II_, Chapter V, §15, for linear disjointness of separable and purely
   inseparable extensions.
 -/
 
@@ -121,7 +127,7 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
-/-- Multiplying by the residue of a constant preserves the `F_P`-span of the residues of
+/-- Multiplying by the residue of a constant preserves the $`F_P`-span of the residues of
 constants. -/
 private theorem mul_algebraMap_mem_span_range_algebraMap_residueField [Algebra.IsIntegral F F']
     (P' : Place k' F') {x : P'.ResidueField}
@@ -137,10 +143,11 @@ private theorem mul_algebraMap_mem_span_range_algebraMap_residueField [Algebra.I
   rintro _ ⟨_, ⟨d, rfl⟩, _, ⟨e, rfl⟩, rfl⟩
   exact ⟨d * e, map_mul _ _ _⟩
 
-/-- Let `E` be an intermediate field of `F' / F` with constants an intermediate field `L` of
-`k' / k`, and let `Q` be the place of `E` below `P'`. The residue-field map `E_Q → F'_{P'}`
-carries the span of the residues of the constants of `L` over the residue field of the place of
-`F` below `Q` into the span of the residues of the constants of `k'` over `F_P`. -/
+/-- Let {lean}`E` be an intermediate field of $`F' / F` with constants an intermediate field
+{lean}`L` of $`k' / k`, and let $`Q` be the place of {lean}`E` below {lean}`P'`. The residue-field
+map $`E_Q \to F'_{P'}` carries the span of the residues of the constants of {lean}`L` over the
+residue field of the place of {lean}`F` below $`Q` into the span of the residues of the constants of
+{lean}`k'` over $`F_P`. -/
 private theorem algebraMap_mem_span_range_algebraMap_residueField (L : IntermediateField k k')
     (E : IntermediateField F F') [Algebra L E] [IsScalarTower L E F'] [IsScalarTower k L E]
     [Algebra.IsIntegral F E] [Algebra.IsIntegral E F'] [Algebra.IsIntegral F F'] (P' : Place k' F')
@@ -210,9 +217,9 @@ private theorem span_range_algebraMap_residueField_eq_top_of_finiteDimensional
   exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self _))
 
 /-- The finite case of
-`TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable`: by
-`f(P' ∣ P) = [k' : k]`, `deg P' = deg P`, so a `k`-basis of `F_P`, which stays linearly
-independent over `k'`, is a `k'`-basis of `F'_{P'}`. -/
+{forward}`TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable`: by
+$`f(P' \mid P) = [k' : k]`, $`\deg P' = \deg P`, so a {lean}`k`-basis of $`F_P`, which stays
+linearly independent over {lean}`k'`, is a {lean}`k'`-basis of $`F'_{P'}`. -/
 private theorem
     span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable_of_finiteDimensional
     [FiniteDimensional k k'] [IsPurelyInseparable k k'] [Algebra.IsIntegral F F']
@@ -241,8 +248,8 @@ private theorem
   exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self _))
 
 /-- The finite case of
-`TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField`: split
-`k ⊆ k_s ⊆ k'` at the separable closure `k_s` of `k` in `k'`. -/
+{forward}`TauCeti.Place.span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField`:
+split $`k \subseteq k_s \subseteq k'` at the separable closure $`k_s` of {lean}`k` in {lean}`k'`. -/
 private theorem
     span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField_of_finiteDimensional
     [FiniteDimensional k k'] [Algebra.IsIntegral F F'] (hF : IsFunctionField k F)
@@ -284,10 +291,10 @@ private theorem
   exact mul_algebraMap_mem_span_range_algebraMap_residueField P'
     (algebraMap_mem_span_range_algebraMap_residueField S E P' (hQ ▸ Submodule.mem_top)) d
 
-/-- **Finite-subextension descent** for the spanning theorems below: if, for every finite
-subextension `L` of `k' / k` and every intermediate field `E = F · L` of `F' / F`, the residues of
-`L` span the residue field of the place of `E` below `P'` over that of the place of `F` below it,
-then the residues of `k'` span `F'_{P'}` over `F_P`. -/
+/-- *Finite-subextension descent* for the spanning theorems below: if, for every finite subextension
+$`L` of $`k' / k` and every intermediate field $`E = F \cdot L` of $`F' / F`, the residues of $`L`
+span the residue field of the place of $`E` below {lean}`P'` over that of the place of {lean}`F`
+below it, then the residues of {lean}`k'` span $`F'_{P'}` over $`F_P`. -/
 private theorem span_range_algebraMap_residueField_eq_top_of_forall_finiteDimensional
     [Algebra.IsAlgebraic k k'] [Algebra.IsIntegral F F'] (h : constantCompositum F k' F' = ⊤)
     (P' : Place k' F')
@@ -324,10 +331,10 @@ private theorem span_range_algebraMap_residueField_eq_top_of_forall_finiteDimens
   rw [← hg]
   exact algebraMap_mem_span_range_algebraMap_residueField L E P' (hfin L E hE ▸ Submodule.mem_top)
 
-/-- **The residue field of a constant field extension is spanned by the constants**: for a
-separable algebraic constant field extension `F' = F · k'` of `F / k` with exact constant field
-`k`, finite or not, the residue field of a place `P'` of `F' / k'` is spanned over the residue
-field of the place below by the image of `k'`. -/
+/-- *The residue field of a constant field extension is spanned by the constants*: for a separable
+algebraic constant field extension $`F' = F \cdot k'` of $`F / k` with exact constant field
+{lean}`k`, finite or not, the residue field of a place {lean}`P'` of $`F' / k'` is spanned over the
+residue field of the place below by the image of {lean}`k'`. -/
 theorem span_range_algebraMap_residueField_eq_top_of_constantCompositum_eq_top
     [Algebra.IsSeparable k k'] (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (P' : Place k' F') :
@@ -340,11 +347,11 @@ theorem span_range_algebraMap_residueField_eq_top_of_constantCompositum_eq_top
   have := Algebra.isSeparable_tower_bot_of_isSeparable k L k'
   exact span_range_algebraMap_residueField_eq_top_of_finiteDimensional hF hex hE _
 
-/-- **The residue field of a constant field extension is a compositum** (Stichtenoth,
-Theorem 3.6.3(g)): for a separable algebraic constant field extension `F' = F · k'` of `F / k`
-with exact constant field `k`, finite or not, the residue field of a place `P'` of `F' / k'` is
-generated over the residue field `F_P` of the place below by the constants:
-`F'_{P'} = F_P · k'`. -/
+/-- *The residue field of a constant field extension is a compositum* (Stichtenoth, Theorem
+3.6.3(g)): for a separable algebraic constant field extension $`F' = F \cdot k'` of $`F / k` with
+exact constant field {lean}`k`, finite or not, the residue field of a place {lean}`P'` of $`F' / k'`
+is generated over the residue field $`F_P` of the place below by the constants:
+$`F'_{P'} = F_P \cdot k'`. -/
 theorem adjoin_range_algebraMap_residueField_eq_top_of_constantCompositum_eq_top
     [Algebra.IsSeparable k k'] (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (P' : Place k' F') :
@@ -358,10 +365,10 @@ section IsSeparableResidueField
 
 variable [Algebra.IsIntegral F F']
 
-/-- **Purely inseparable constants span the residue field** at a place with separable residue
-field: if `k' / k` is purely inseparable, finite or not, `F' = F · k'`, and the residue field
-`F_P` of the place below `P'` is separable over `k`, then `F'_{P'}` is spanned over `F_P` by the
-image of `k'`. The constant field `k` need not be exact in `F`. -/
+/-- *Purely inseparable constants span the residue field* at a place with separable residue field:
+if $`k' / k` is purely inseparable, finite or not, $`F' = F \cdot k'`, and the residue field $`F_P`
+of the place below {lean}`P'` is separable over {lean}`k`, then $`F'_{P'}` is spanned over $`F_P` by
+the image of {lean}`k'`. The constant field {lean}`k` need not be exact in {lean}`F`. -/
 theorem span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable
     [IsPurelyInseparable k k'] (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤)
     (P' : Place k' F') [Algebra.IsSeparable k (P'.restrict k F).ResidueField] :
@@ -375,11 +382,12 @@ theorem span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable
       exact span_range_algebraMap_residueField_eq_top_of_isPurelyInseparable_of_finiteDimensional
         hF hE _
 
-/-- **Purely inseparable constants give the residue field as the fibre**: if `k' / k` is purely
-inseparable, finite or not, `F' = F · k'`, and the residue field `F_P` of the place below `P'` is
-separable over `k`, then the multiplication map `F_P ⊗[k] k' → F'_{P'}` is bijective. So the fibre
-`F_P ⊗[k] k'` is a field, and a `k`-basis of `k'` reduces to an `F_P`-basis of `F'_{P'}`. The
-constant field `k` need not be exact in `F`. -/
+/-- *Purely inseparable constants give the residue field as the fibre*: if $`k' / k` is purely
+inseparable, finite or not, $`F' = F \cdot k'`, and the residue field $`F_P` of the place below
+{lean}`P'` is separable over {lean}`k`, then the multiplication map
+$`F_P \otimes_{k} k' \to F'_{P'}` is bijective. So the fibre $`F_P \otimes_{k} k'` is a field, and a
+{lean}`k`-basis of {lean}`k'` reduces to an $`F_P`-basis of $`F'_{P'}`. The constant field {lean}`k`
+need not be exact in {lean}`F`. -/
 theorem residueFieldMulMap_bijective_of_isPurelyInseparable [IsPurelyInseparable k k']
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) (P' : Place k' F')
     [Algebra.IsSeparable k (P'.restrict k F).ResidueField] :
@@ -390,10 +398,11 @@ theorem residueFieldMulMap_bijective_of_isPurelyInseparable [IsPurelyInseparable
 
 variable [Algebra.IsAlgebraic k k']
 
-/-- **The residue field is spanned by the constants at a place with separable residue field**:
-for an algebraic constant field extension `F' = F · k'` of `F / k` with exact constant field `k`,
-finite or not and separable or not, if the residue field `F_P` of the place below `P'` is separable
-over `k`, then `F'_{P'}` is spanned over `F_P` by the image of `k'`. -/
+/-- *The residue field is spanned by the constants at a place with separable residue field*: for an
+algebraic constant field extension $`F' = F \cdot k'` of $`F / k` with exact constant field
+{lean}`k`, finite or not and separable or not, if the residue field $`F_P` of the place below
+{lean}`P'` is separable over {lean}`k`, then $`F'_{P'}` is spanned over $`F_P` by the image of
+{lean}`k'`. -/
 theorem span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (P' : Place k' F')
@@ -409,10 +418,10 @@ theorem span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField
         span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField_of_finiteDimensional
           hF hex hE _
 
-/-- **The residue field is a compositum at a place with separable residue field**: for an
-algebraic constant field extension `F' = F · k'` of `F / k` with exact constant field `k`, finite
-or not and separable or not, if the residue field `F_P` of the place below `P'` is separable over
-`k`, then `F'_{P'} = F_P · k'`. -/
+/-- *The residue field is a compositum at a place with separable residue field*: for an algebraic
+constant field extension $`F' = F \cdot k'` of $`F / k` with exact constant field {lean}`k`, finite
+or not and separable or not, if the residue field $`F_P` of the place below {lean}`P'` is separable
+over {lean}`k`, then $`F'_{P'} = F_P \cdot k'`. -/
 theorem adjoin_range_algebraMap_residueField_eq_top_of_isSeparable_residueField
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (P' : Place k' F')
@@ -422,10 +431,11 @@ theorem adjoin_range_algebraMap_residueField_eq_top_of_isSeparable_residueField
   IntermediateField.adjoin_eq_top_of_span_eq_top
     (span_range_algebraMap_residueField_eq_top_of_isSeparable_residueField hF hex h P')
 
-/-- **The residue field is a quotient of the fibre at a place with separable residue field**: for
-an algebraic constant field extension `F' = F · k'` of `F / k` with exact constant field `k`,
-finite or not and separable or not, if the residue field `F_P` of the place below `P'` is separable
-over `k`, then the multiplication map `F_P ⊗[k] k' → F'_{P'}` is surjective. -/
+/-- *The residue field is a quotient of the fibre at a place with separable residue field*: for an
+algebraic constant field extension $`F' = F \cdot k'` of $`F / k` with exact constant field
+{lean}`k`, finite or not and separable or not, if the residue field $`F_P` of the place below
+{lean}`P'` is separable over {lean}`k`, then the multiplication map
+$`F_P \otimes_{k} k' \to F'_{P'}` is surjective. -/
 theorem residueFieldMulMap_surjective_of_isSeparable_residueField
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (P' : Place k' F')
@@ -438,10 +448,10 @@ end IsSeparableResidueField
 
 variable [Algebra.IsSeparable k k']
 
-/-- **A place becomes rational in a large enough normal constant field extension**: for a
-separable normal algebraic constant field extension `F' = F · k'` of `F / k` with exact constant
-field `k`, finite or not, a place `P'` of `F' / k'` has degree one as soon as the residue field of
-the place below admits a `k`-embedding into `k'`. -/
+/-- *A place becomes rational in a large enough normal constant field extension*: for a separable
+normal algebraic constant field extension $`F' = F \cdot k'` of $`F / k` with exact constant field
+{lean}`k`, finite or not, a place {lean}`P'` of $`F' / k'` has degree one as soon as the residue
+field of the place below admits a {lean}`k`-embedding into {lean}`k'`. -/
 theorem degree_eq_one_of_constantCompositum_eq_top [Normal k k'] (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤) (P' : Place k' F')
     (φ : letI := isAlgebraic_of_constantCompositum_eq_top (k := k) (k' := k') h
@@ -474,10 +484,11 @@ theorem degree_eq_one_of_constantCompositum_eq_top [Normal k k'] (hF : IsFunctio
   | add x y _ _ hx hy => exact ι.range.add_mem hx hy
   | smul r x _ hx => exact Algebra.smul_def r x ▸ ι.range.mul_mem (hmem r) hx
 
-/-- **Counting rational places in a large enough normal constant field extension**: for a
-separable normal algebraic constant field extension `F' = F · k'` of `F / k` with exact constant
-field `k`, finite or not, if the residue fields of the places in a finite set `T` of places of
-`F / k` admit `k`-embeddings into `k'`, then `F' / k'` has at least `|T|` rational places. -/
+/-- *Counting rational places in a large enough normal constant field extension*: for a separable
+normal algebraic constant field extension $`F' = F \cdot k'` of $`F / k` with exact constant field
+{lean}`k`, finite or not, if the residue fields of the places in a finite set {lean}`T` of places of
+$`F / k` admit {lean}`k`-embeddings into {lean}`k'`, then $`F' / k'` has at least $`|T|` rational
+places. -/
 theorem card_le_encard_setOf_degree_eq_one_of_constantCompositum_eq_top [Normal k k']
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) {T : Finset (Place k F)}
@@ -494,11 +505,12 @@ theorem card_le_encard_setOf_degree_eq_one_of_constantCompositum_eq_top [Normal 
   obtain ⟨φ⟩ := hT P hP
   exact degree_eq_one_of_constantCompositum_eq_top hF hex h (R P) (by rw [hR P]; exact φ)
 
-/-- **An integral model of a minimal polynomial survives a constant field extension**: let `y`
-generate `F` over a subfield `E` containing `k`, over which `F` is finite, and let `φ` be a
-polynomial over `𝒪_P` whose image over `E` is the minimal polynomial of `y`, where `P` is the
-restriction to `E` of a place `P'` of `E · k'`. Carried to `𝒪_{P'}`, `φ` maps to the minimal
-polynomial of `y` over `E · k'`. -/
+/-- *An integral model of a minimal polynomial survives a constant field extension*: let {lean}`y`
+generate {lean}`F` over a subfield {lean}`E` containing {lean}`k`, over which {lean}`F` is finite,
+and let {lean}`φ` be a polynomial over $`\mathcal{O}_P` whose image over {lean}`E` is the minimal
+polynomial of {lean}`y`, where $`P` is the restriction to {lean}`E` of a place {lean}`P'` of
+$`E \cdot k'`. Carried to $`\mathcal{O}_{P'}`, {lean}`φ` maps to the minimal polynomial of {lean}`y`
+over $`E \cdot k'`. -/
 theorem map_map_algebraMap_integers_eq_minpoly_of_constantCompositum_eq_top {E : Type*}
     [Field E] [Algebra k E] [Algebra E F] [IsScalarTower k E F] [FiniteDimensional E F]
     [Algebra E F'] [IsScalarTower E F F'] [IsScalarTower k E F']
@@ -520,10 +532,10 @@ theorem map_map_algebraMap_integers_eq_minpoly_of_constantCompositum_eq_top {E :
 
 omit [Field k'] [Field F'] [Algebra k k'] [Algebra k F'] [Algebra k' F'] [Algebra F F']
   [IsScalarTower k k' F'] [IsScalarTower k F F'] [Algebra.IsSeparable k k'] in
-/-- **A place becomes rational after a finite separable extension of constants**: if the residue
-field of a place `P` of `F / k`, with `k` exact, is separable over `k`, then some finite separable
-constant field extension `F' = F · k'`, formed inside an algebraic closure of `F`, has only places
-of degree one over `P`. -/
+/-- *A place becomes rational after a finite separable extension of constants*: if the residue field
+of a place {lean}`P` of $`F / k`, with {lean}`k` exact, is separable over {lean}`k`, then some
+finite separable constant field extension $`F' = F \cdot k'`, formed inside an algebraic closure of
+{lean}`F`, has only places of degree one over {lean}`P`. -/
 theorem exists_constantCompositum_eq_top_and_forall_degree_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (P : Place k F) [Algebra.IsSeparable k P.ResidueField] :
     ∃ (F' : IntermediateField F (AlgebraicClosure F)) (k' : IntermediateField k F'),
@@ -553,10 +565,10 @@ theorem exists_constantCompositum_eq_top_and_forall_degree_eq_one (hF : IsFuncti
 
 omit [Field k'] [Field F'] [Algebra k k'] [Algebra k F'] [Algebra k' F'] [Algebra F F']
   [IsScalarTower k k' F'] [IsScalarTower k F F'] [Algebra.IsSeparable k k'] in
-/-- **Separable residue fields embed into one finite Galois extension of constants**: the residue
-fields of finitely many places of function fields `F / k` and `E / k`, all separable over `k`,
-embed over `k` into one finite Galois extension `k'` of `k`, realised as a constant field
-extension `F · k'` inside an algebraic closure of `F`. -/
+/-- *Separable residue fields embed into one finite Galois extension of constants*: the residue
+fields of finitely many places of function fields $`F / k` and $`E / k`, all separable over
+{lean}`k`, embed over {lean}`k` into one finite Galois extension $`k'` of {lean}`k`, realised as a
+constant field extension $`F \cdot k'` inside an algebraic closure of {lean}`F`. -/
 theorem exists_constantCompositum_eq_top_nonempty_algHom {E : Type*} [Field E] [Algebra k E]
     (hF : IsFunctionField k F) (hE : IsFunctionField k E) (s : Finset (Place k F))
     (t : Finset (Place k E))

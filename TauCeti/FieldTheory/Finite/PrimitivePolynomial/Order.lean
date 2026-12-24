@@ -10,16 +10,18 @@ public import TauCeti.RingTheory.Polynomial.Order
 import TauCeti.RingTheory.AdjoinRoot.Card
 import TauCeti.RingTheory.Finite.Order
 
+set_option doc.verso true
+
 /-!
 # Primitive polynomials and maximal order
 
-Over a finite field with `q` elements, primitivity is equivalent to monicity, a nonzero
-constant term and order `q ^ f.natDegree - 1`. At this order the powers of the quotient root
+Over a finite field with $`q` elements, primitivity is equivalent to monicity, a nonzero constant
+term and order $`q^{\operatorname{natDegree}(f)} - 1`. At this order the powers of the quotient root
 cover every nonzero residue class, so the quotient is a field.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., 1997, Theorem 3.16, p. 89.
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., 1997, Theorem 3.16, p. 89.
 -/
 
 public section
@@ -28,8 +30,8 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] {f : K[X]}
 
-/-- A polynomial over a finite field of size `q` is primitive precisely when it is monic,
-its constant coefficient is nonzero, and its order is `q ^ f.natDegree - 1`.
+/-- A polynomial over a finite field of size $`q` is primitive precisely when it is monic,
+its constant coefficient is nonzero, and its order is $`q^{\operatorname{natDegree}(f)} - 1`.
 These conditions already imply irreducibility. -/
 theorem isPrimitivePolynomial_iff_order_eq [Finite K] :
     f.IsPrimitivePolynomial ↔

@@ -11,64 +11,70 @@ public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 public import TauCeti.FieldTheory.RatFunc.LeadingCoeff
 import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.CoefficientField
 import TauCeti.FieldTheory.RatFunc.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Residues of the canonical differential on `k(x)`
+# Residues of the canonical differential on $`k(x)`
 
-Let `η` be the canonical Weil differential of the rational function field `k(x)`, the
-differential classically written `dx` (`TauCeti.ratFuncWeilDifferential`).  At every rational
+Let $`\eta` be the canonical Weil differential of the rational function field $`k(x)`, the
+differential classically written $`dx` ({name}`TauCeti.ratFuncWeilDifferential`).  At every rational
 place its local component is a residue of a Laurent expansion:
 
-* at the place `P_a` of `x - a`, with the uniformizer `x - a`, `η_{P_a} (z) = res_{P_a, x - a} (z)`;
-* at the place at infinity, with the uniformizer `x⁻¹`, `η_{P_∞} (z) = -res_{P_∞, x⁻¹} (x² z)`.
+* at the place $`P_a` of $`x - a`, with the uniformizer $`x - a`,
+  $`\eta_{P_a}(z) = \operatorname{res}_{P_a, x - a}(z)`;
+* at the place at infinity, with the uniformizer $`x^{-1}`,
+  $`\eta_{P_\infty}(z) = -\operatorname{res}_{P_\infty, x^{-1}}(x^2 z)`.
 
-These are the two faces of `η_P (z) = res_P (z dx)`: `dx = d(x - a)`, while `dx = -x² d(x⁻¹)`.
-This is the rational-function-field case of Stichtenoth's identification of local components
-with residues, and the base case from which it is transported to a separable extension of
-`k(x)` along the cotrace.
+These are the two faces of $`\eta_P(z) = \operatorname{res}_P(z\,dx)`: $`dx = d(x - a)`, while
+$`dx = -x^2 d(x^{-1})`. This is the rational-function-field case of Stichtenoth's identification of
+local components with residues, and the base case from which it is transported to a separable
+extension of $`k(x)` along the cotrace.
 
-If `z` is regular at every finite place except the place `P_q` of an irreducible
-polynomial `q`, then `η_{P_q} (z) = -η_{P_∞} (z)`. In particular, this applies to
-`z = r / q^n`. The component at infinity vanishes when the degree of `z` is at most
-`-2` and is minus its leading coefficient when the degree is `-1`. Consequently,
-the component of `r / q^n` at `P_q` is zero if the numerator degree is at least
+If $`z` is regular at every finite place except the place $`P_q` of an irreducible
+polynomial $`q`, then $`\eta_{P_q} (z) = -\eta_{P_{\infty}} (z)`. In particular, this applies to
+$`z = r / q^n`. The component at infinity vanishes when the degree of $`z` is at most
+$`-2` and is minus its leading coefficient when the degree is $`-1`. Consequently,
+the component of $`r / q^n` at $`P_q` is zero if the numerator degree is at least
 two below the denominator degree and is the quotient of the leading coefficients
 if the numerator degree is one below.
 
-Feeding the identification back into the abstract residue theorem gives the **residue theorem
-for `k(x)`**: if every pole of `z` is a rational place, then
-`∑_{a ∈ k} res_{P_a, x - a} (z) = res_{P_∞, x⁻¹} (x² z)`, the classical statement that the
-residues of `z dx` over `ℙ¹(k)` sum to zero.  Over an algebraically closed field every place is
-rational, and the hypothesis disappears.
+Feeding the identification back into the abstract residue theorem gives the *residue theorem for
+$`k(x)`*: if every pole of $`z` is a rational place, then
+$`\sum_{a \in k} \operatorname{res}_{P_a, x - a}(z) = \operatorname{res}_{P_\infty, x^{-1}}(x^2 z)`,
+the classical statement that the residues of $`z\,dx` over $`\mathbb{P}^1(k)` sum to zero. Over an
+algebraically closed field every place is rational, and the hypothesis disappears.
 
 ## Main results
 
-The declarations below are in the `TauCeti` namespace.
+The declarations below are in the TauCeti namespace.
 
-* `repartitionDualComponent_ratFuncWeilDifferential_infty`:
-  `η_{P_∞} (z) = -res_{P_∞, x⁻¹} (x² z)`.
-* `repartitionDualComponent_ratFuncWeilDifferential_infty_eq_zero_of_intDegree_le`
-  gives vanishing at infinity for degree at most `-2`.
-* `repartitionDualComponent_ratFuncWeilDifferential_infty_eq_neg_leadingCoeffHom_of_intDegree_eq`
-  gives minus the leading coefficient at infinity for degree `-1`.
-* `repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_eq_neg_infty`
-  pairs the components at `P_q` and infinity when `z` is regular at all other places.
-* `repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_neg_infty`
-  specializes this identity to `r / q^n`.
-* `repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_zero`
-  gives vanishing at `P_q` when `r.natDegree + 2 ≤ n * q.natDegree`.
-* `repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_leadingCoeff_div`
-  gives `r.leadingCoeff / q.leadingCoeff ^ n` when `r.natDegree + 1 = n * q.natDegree`.
-* `repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_X_sub_C`:
-  `η_{P_a} (z) = res_{P_a, x - a} (z)`.
-* `finsum_residue_adicOfIrreducible_X_sub_C`: the residue theorem for a rational
-  function whose poles are rational places.
-* `finsum_residue_adicOfIrreducible_X_sub_C_of_isAlgClosed`: the residue theorem for
-  `k(x)` over an algebraically closed field.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_infty)}`repartitionDualComponent_ratFuncWeilDifferential_infty`:
+  $`\eta_{P_\infty}(z) = -\operatorname{res}_{P_\infty, x^{-1}}(x^2 z)`.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_infty_eq_zero_of_intDegree_le)}`repartitionDualComponent_ratFuncWeilDifferential_infty_eq_zero_of_intDegree_le`
+  gives vanishing at infinity for degree at most $`-2`.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_infty_eq_neg_leadingCoeffHom_of_intDegree_eq)}`repartitionDualComponent_ratFuncWeilDifferential_infty_eq_neg_leadingCoeffHom_of_intDegree_eq`
+  gives minus the leading coefficient at infinity for degree $`-1`.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_eq_neg_infty)}`repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_eq_neg_infty`
+  pairs the components at $`P_q` and infinity when $`z` is regular at all other places.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_neg_infty)}`repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_neg_infty`
+  specializes this identity to $`r / q^n`.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_zero)}`repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_zero`
+  gives vanishing at $`P_q` when $`\deg(r) + 2 \le n \cdot \deg(q)`.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_leadingCoeff_div)}`repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_leadingCoeff_div`
+  gives $`\operatorname{lc}(r) / \operatorname{lc}(q)^n` (the leading coefficient of $`r` divided by
+  the $`n`-th power of the leading coefficient of $`q`) when $`\deg(r) + 1 = n \cdot \deg(q)`.
+* {forward (full := TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_X_sub_C)}`repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_X_sub_C`:
+  $`\eta_{P_a}(z) = \operatorname{res}_{P_a, x - a}(z)`.
+* {forward (full := TauCeti.finsum_residue_adicOfIrreducible_X_sub_C)}`finsum_residue_adicOfIrreducible_X_sub_C`:
+  the residue theorem for a rational function whose poles are rational places.
+* {forward (full := TauCeti.finsum_residue_adicOfIrreducible_X_sub_C_of_isAlgClosed)}`finsum_residue_adicOfIrreducible_X_sub_C_of_isAlgClosed`:
+  the residue theorem for $`k(x)` over an algebraically closed field.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.7.4, Theorem 4.3.2(d) and Corollary 4.3.3.
 -/
 
@@ -84,9 +90,9 @@ variable {k : Type*} [Field k]
 
 /-! ### The local component at infinity -/
 
-/-- **The local component of `dx` at infinity is a residue** (Stichtenoth, Theorem 4.3.2(d), for
-`k(x)`): `η_{P_∞} (z) = -res_{P_∞, x⁻¹} (x² z)`, which is `res_{P_∞} (z dx)` since
-`dx = -x² d(x⁻¹)`. -/
+/-- *The local component of $`dx` at infinity is a residue* (Stichtenoth, Theorem 4.3.2(d), for
+$`k(x)`): $`\eta_{P_\infty}(z) = -\operatorname{res}_{P_\infty, x^{-1}}(x^2 z)`, which is
+$`\operatorname{res}_{P_\infty}(z\,dx)` since $`dx = -x^2 d(x^{-1})`. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_infty (z : RatFunc k) :
     repartitionDualComponent (ratFuncWeilDifferential k) (infty k) z =
       -(infty k).residue (degree_infty k) ord_infty_inv_X (RatFunc.X ^ 2 * z) := by
@@ -120,8 +126,8 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_infty (z : RatFunc k) :
       hpow, residue_zpow_uniformizer]
     split_ifs <;> first | omega | simp
 
-/-- A rational function of degree at most `-2` has no residue at infinity as a
-coefficient of `dx`. -/
+/-- A rational function of degree at most $`-2` has no residue at infinity as a
+coefficient of $`dx`. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_infty_eq_zero_of_intDegree_le
     {z : RatFunc k} (hz : z.intDegree ≤ -2) :
     repartitionDualComponent (ratFuncWeilDifferential k) (infty k) z = 0 := by
@@ -135,8 +141,8 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_infty_eq_zero_of_intDeg
   rw [repartitionDualComponent_ratFuncWeilDifferential_infty,
     residue_eq_zero_of_mem_integers _ _ _ hmem, neg_zero]
 
-/-- At degree `-1`, the residue of `z dx` at infinity is minus the leading
-coefficient of the rational function `z`. -/
+/-- At degree $`-1`, the residue of $`z\,dx` at infinity is minus the leading
+coefficient of the rational function {lean}`z`. -/
 theorem
     repartitionDualComponent_ratFuncWeilDifferential_infty_eq_neg_leadingCoeffHom_of_intDegree_eq
     {z : RatFunc k} (hz : z.intDegree = -1) :
@@ -166,7 +172,7 @@ theorem
 
 /-! ### Finite places and polynomial fractions -/
 
-/-- If a rational function is regular at all finite places except the place of `q`,
+/-- If a rational function is regular at all finite places except the place of {lean}`q`,
 the local components of its differential at that place and infinity sum to zero. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_eq_neg_infty
     {q : k[X]} (hq : Irreducible q) (z : RatFunc k)
@@ -186,8 +192,8 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_eq_ne
     Finset.sum_pair (adicOfIrreducible_ne_infty hq)] at hsum
   exact eq_neg_of_add_eq_zero_left hsum
 
-/-- A fraction with denominator a power of `q` has opposite local components
-at the place of `q` and at infinity. -/
+/-- A fraction with denominator a power of {lean}`q` has opposite local components
+at the place of {lean}`q` and at infinity. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_neg_infty
     {q : k[X]} (hq : Irreducible q) (r : k[X]) (n : ℕ) :
     repartitionDualComponent (ratFuncWeilDifferential k) (adicOfIrreducible hq)
@@ -197,7 +203,7 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_p
   repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_eq_neg_infty hq _
     (algebraMap_div_pow_mem_integers_of_ne hq r n)
 
-/-- The residue of `r/q^n dx` at the place of an irreducible `q` is zero when
+/-- The residue of $`r/q^n dx` at the place of an irreducible {lean}`q` is zero when
 the numerator has degree at least two less than the denominator. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_zero
     {q : k[X]} (hq : Irreducible q) {r : k[X]} {n : ℕ}
@@ -212,7 +218,7 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_p
   omega
 
 /-- When the numerator has degree one less than the denominator, the residue at
-the place of an irreducible `q` is the quotient of their leading coefficients. -/
+the place of an irreducible {lean}`q` is the quotient of their leading coefficients. -/
 theorem
     repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_leadingCoeff_div
     {q : k[X]} (hq : Irreducible q) {r : k[X]} {n : ℕ}
@@ -228,8 +234,8 @@ theorem
   rw [RatFunc.intDegree_algebraMap_div_pow hr hq.ne_zero]
   omega
 
-/-- The local component of `dx` at `P_a` on the powers of `x - a`: `1` on `(x - a)⁻¹` and `0`
-on every other power. -/
+/-- The local component of $`dx` at $`P_a` on the powers of $`x - a`: $`1` on $`(x - a)^{-1}` and
+$`0` on every other power. -/
 private theorem repartitionDualComponent_ratFuncWeilDifferential_X_sub_C_zpow (a : k) (n : ℤ) :
     repartitionDualComponent (ratFuncWeilDifferential k)
         (adicOfIrreducible (irreducible_X_sub_C a)) ((RatFunc.X - RatFunc.C a) ^ n) =
@@ -263,9 +269,9 @@ private theorem repartitionDualComponent_ratFuncWeilDifferential_X_sub_C_zpow (a
         rw [natDegree_one, natDegree_X_sub_C, mul_one]
         omega)
 
-/-- **The local component of `dx` at the place of `x - a` is a residue** (Stichtenoth,
-Theorem 4.3.2(d), for `k(x)`): `η_{P_a} (z) = res_{P_a, x - a} (z)`, which is
-`res_{P_a} (z dx)` since `dx = d(x - a)`. -/
+/-- *The local component of $`dx` at the place of $`x - a` is a residue* (Stichtenoth,
+Theorem 4.3.2(d), for $`k(x)`): $`\eta_{P_a}(z) = \operatorname{res}_{P_a, x - a}(z)`, which is
+$`\operatorname{res}_{P_a}(z\,dx)` since $`dx = d(x - a)`. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_X_sub_C (a : k)
     (z : RatFunc k) :
     repartitionDualComponent (ratFuncWeilDifferential k)
@@ -286,13 +292,14 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_X_sub
 
 /-! ### The residue theorem -/
 
-/-- **The residue theorem for `k(x)`** (Stichtenoth, Corollary 4.3.3, for `k(x)`): if every pole
-of `z` is a rational place, then the residues of `z dx` over `ℙ¹(k)` sum to zero, in the form
-`∑_{a ∈ k} res_{P_a, x - a} (z) = res_{P_∞, x⁻¹} (x² z)`.
+/-- *The residue theorem for $`k(x)`* (Stichtenoth, Corollary 4.3.3, for $`k(x)`): if every pole of
+{lean}`z` is a rational place, then the residues of $`z\,dx` over $`\mathbb{P}^1(k)` sum to zero, in
+the form
+$`\sum_{a \in k} \operatorname{res}_{P_a, x - a}(z) = \operatorname{res}_{P_\infty, x^{-1}}(x^2 z)`.
 
-The hypothesis is needed: over `ℚ`, `z = 2x / (x² - 2)` is integral at every place `P_a`, so the
-left side vanishes, while `res_{P_∞, x⁻¹} (x² z) = 2`; the missing residue sits at the place of
-`x² - 2`, which has degree two. -/
+The hypothesis is needed: over $`\mathbb{Q}`, $`z = 2x / (x^2 - 2)` is integral at every place
+$`P_a`, so the left side vanishes, while $`\operatorname{res}_{P_\infty, x^{-1}}(x^2 z) = 2`; the
+missing residue sits at the place of $`x^2 - 2`, which has degree two. -/
 theorem finsum_residue_adicOfIrreducible_X_sub_C {z : RatFunc k}
     (hz : ∀ P : Place k (RatFunc k), P.degree ≠ 1 → z ∈ P.integers) :
     ∑ᶠ a : k, (adicOfIrreducible (irreducible_X_sub_C a)).residue
@@ -326,9 +333,10 @@ theorem finsum_residue_adicOfIrreducible_X_sub_C {z : RatFunc k}
     repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_X_sub_C] at hsum
   linear_combination hsum
 
-/-- **The residue theorem for `k(x)` over an algebraically closed field** (Stichtenoth,
-Corollary 4.3.3, for `k(x)`): `∑_{a ∈ k} res_{P_a, x - a} (z) = res_{P_∞, x⁻¹} (x² z)` for every
-rational function `z`. -/
+/-- *The residue theorem for $`k(x)` over an algebraically closed field* (Stichtenoth, Corollary
+4.3.3, for $`k(x)`):
+$`\sum_{a \in k} \operatorname{res}_{P_a, x - a}(z) = \operatorname{res}_{P_\infty, x^{-1}}(x^2 z)`
+for every rational function {lean}`z`. -/
 theorem finsum_residue_adicOfIrreducible_X_sub_C_of_isAlgClosed [IsAlgClosed k]
     (z : RatFunc k) :
     ∑ᶠ a : k, (adicOfIrreducible (irreducible_X_sub_C a)).residue

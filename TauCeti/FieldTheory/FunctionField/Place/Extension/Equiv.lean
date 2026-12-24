@@ -7,6 +7,9 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.ResidueField
 public import TauCeti.FieldTheory.FunctionField.Place.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification under field isomorphisms
@@ -16,18 +19,19 @@ transporting a place of the upstairs field along an isomorphism over the downsta
 change its ramification index. This allows an extension to be placed in a finite Galois overfield
 without changing its ramification behaviour.
 
-More generally, a commutative square of semilinear isomorphisms, `σK : K ≃+* K'` below and
-`τ : L ≃+* L'` above, carrying the constants `k` onto `k'` along `σ`, carries the place of `L` over
-`P` to a place of `L'` over the transport of `P`, with the same ramification index and the same
-relative degree (`TauCeti.Place.restrict_equivOfRingEquiv`,
-`TauCeti.Place.ramificationIdx_equivOfRingEquiv_of_comm` and
-`TauCeti.Place.relativeDegree_equivOfRingEquiv_of_comm`). The constants need not be fixed, so this
-is how a Galois automorphism of the constants acts on the places of a base-changed extension.
+More generally, a commutative square of semilinear isomorphisms, $`\sigma_K : K \simeq_{+*} K'`
+below and $`\tau : L \simeq_{+*} L'` above, carrying the constants $`k` onto $`k'` along $`\sigma`,
+carries the place of $`L` over $`P` to a place of $`L'` over the transport of $`P`, with the same
+ramification index and the same relative degree ({forward}`TauCeti.Place.restrict_equivOfRingEquiv`,
+{forward}`TauCeti.Place.ramificationIdx_equivOfRingEquiv_of_comm` and
+{forward}`TauCeti.Place.relativeDegree_equivOfRingEquiv_of_comm`). The constants need not be fixed,
+so this is how a Galois automorphism of the constants acts on the places of a base-changed
+extension.
 
-Over the identity of the constants these are `TauCeti.Place.restrict_map`,
-`TauCeti.Place.ramificationIdx_map` and `TauCeti.Place.relativeDegree_map`, for `k`-algebra
-isomorphisms. With `K = K'` and `L = L'` as fields, this is how a change of the embedding of the
-base field by an automorphism moves places and their ramification.
+Over the identity of the constants these are {forward}`TauCeti.Place.restrict_map`,
+{forward}`TauCeti.Place.ramificationIdx_map` and {forward}`TauCeti.Place.relativeDegree_map`, for
+$`k`-algebra isomorphisms. With $`K = K'` and $`L = L'` as fields, this is how a change of the
+embedding of the base field by an automorphism moves places and their ramification.
 -/
 
 public section
@@ -42,10 +46,10 @@ variable {k k' K K' L L' : Type*} [Field k] [Field k'] [Field K] [Field K'] [Fie
   (σK : K ≃+* K') (hK : ∀ x, τ (algebraMap K L x) = algebraMap K' L' (σK x))
 
 include hK in
-/-- **The ramification index is invariant under a commutative square of semilinear
-isomorphisms**: if `τ : L ≃+* L'` carries the image of `K` onto the image of `K'` along
-`σK : K ≃+* K'`, then transporting a place of `L` along `τ` does not change its ramification
-index. -/
+/-- *The ramification index is invariant under a commutative square of semilinear isomorphisms*: if
+{lean}`τ : L ≃+* L'` carries the image of {lean}`K` onto the image of {lean}`K'` along
+{lean}`σK : K ≃+* K'`, then transporting a place of {lean}`L` along {lean}`τ` does not change its
+ramification index. -/
 theorem ramificationIdx_equivOfRingEquiv_of_comm (Q : Place k L) :
     ramificationIdx K' (equivOfRingEquiv σ τ h Q) = ramificationIdx K Q := by
   have hc : (equivOfRingEquiv σ τ h Q).valuation.comap (algebraMap K' L') =
@@ -57,10 +61,10 @@ theorem ramificationIdx_equivOfRingEquiv_of_comm (Q : Place k L) :
     Valuation.ordIndex_comap_of_surjective _ σK.symm.surjective]
 
 include hK in
-/-- **Restriction commutes with a commutative square of semilinear isomorphisms**: if
-`τ : L ≃+* L'` carries the image of `K` onto the image of `K'` along `σK : K ≃+* K'`, which
-carries the constants along `σ`, then the transport of a place `Q` of `L` lies over the transport
-of the place below `Q`. -/
+/-- *Restriction commutes with a commutative square of semilinear isomorphisms*: if
+{lean}`τ : L ≃+* L'` carries the image of {lean}`K` onto the image of {lean}`K'` along
+{lean}`σK : K ≃+* K'`, which carries the constants along {lean}`σ`, then the transport of a place
+{lean}`Q` of {lean}`L` lies over the transport of the place below {lean}`Q`. -/
 theorem restrict_equivOfRingEquiv [Algebra k K] [Algebra k' K'] [IsScalarTower k K L]
     [IsScalarTower k' K' L'] [Algebra.IsIntegral K L] [Algebra.IsIntegral K' L']
     (hσK : ∀ c, σK (algebraMap k K c) = algebraMap k' K' (σ c)) (Q : Place k L) :
@@ -74,10 +78,11 @@ theorem restrict_equivOfRingEquiv [Algebra k K] [Algebra k' K'] [IsScalarTower k
       algebraMap K' L' f = τ (algebraMap K L (σK.symm f)))]
 
 include hK in
-/-- **The relative degree is invariant under a commutative square of semilinear isomorphisms**:
-if `τ : L ≃+* L'` carries the constants along `σ` and the image of `K` onto the image of `K'`
-along `σK : K ≃+* K'`, then transporting a place of `L` along `τ` does not change its relative
-degree over the place below. The residue fields above and below are matched by `τ` and by `σK`. -/
+/-- *The relative degree is invariant under a commutative square of semilinear isomorphisms*: if
+{lean}`τ : L ≃+* L'` carries the constants along {lean}`σ` and the image of {lean}`K` onto the image
+of {lean}`K'` along {lean}`σK : K ≃+* K'`, then transporting a place of {lean}`L` along {lean}`τ`
+does not change its relative degree over the place below. The residue fields above and below are
+matched by {lean}`τ` and by {lean}`σK`. -/
 theorem relativeDegree_equivOfRingEquiv_of_comm [Algebra k K] [Algebra k' K']
     [IsScalarTower k K L] [IsScalarTower k' K' L'] [Algebra.IsIntegral K L]
     [Algebra.IsIntegral K' L'] (Q : Place k L) :
@@ -109,9 +114,9 @@ variable {k F L L' : Type*} [Field k] [Field F] [Field L] [Field L']
 variable [Algebra k F] [Algebra k L] [Algebra k L'] [Algebra F L] [Algebra F L']
 variable [IsScalarTower k F L] [IsScalarTower k F L']
 
-/-- **The ramification index is invariant under an isomorphism of the upstairs field** over the
-base field: transporting a place of `L` along `e : L ≃ₐ[F] L'` does not change its ramification
-index over `F`. -/
+/-- *The ramification index is invariant under an isomorphism of the upstairs field* over the base
+field: transporting a place of {lean}`L` along {lean}`e : L ≃ₐ[F] L'` does not change its
+ramification index over {lean}`F`. -/
 @[simp]
 theorem ramificationIdx_equivOfRingEquiv (e : L ≃ₐ[F] L') (Q : Place k L) :
     ramificationIdx F (equivOfRingEquiv (RingEquiv.refl k) e.toRingEquiv
@@ -123,18 +128,20 @@ section Commute
 
 variable {K K' : Type*} [Field K] [Field K'] [Algebra K L] [Algebra K' L'] (e : L ≃ₐ[k] L')
 
-/-- **The ramification index is invariant under a commutative square of isomorphisms**: if
-`e : L ≃ₐ[k] L'` carries the image of `K` onto the image of `K'` along `σ : K ≃+* K'`, then
-transporting a place of `L` along `e` does not change its ramification index. -/
+/-- *The ramification index is invariant under a commutative square of isomorphisms*: if
+{lean}`e : L ≃ₐ[k] L'` carries the image of {lean}`K` onto the image of {lean}`K'` along
+{lean}`σ : K ≃+* K'`, then transporting a place of {lean}`L` along {lean}`e` does not change its
+ramification index. -/
 theorem ramificationIdx_map (σ : K ≃+* K')
     (he : ∀ x, e (algebraMap K L x) = algebraMap K' L' (σ x)) (Q : Place k L) :
     ramificationIdx K' (Q.map e) = ramificationIdx K Q := by
   rw [map_eq_equivOfRingEquiv]
   exact ramificationIdx_equivOfRingEquiv_of_comm _ _ _ σ he Q
 
-/-- **Restriction commutes with a commutative square of isomorphisms**: if `e : L ≃ₐ[k] L'`
-carries the image of `K` onto the image of `K'` along a `k`-algebra isomorphism `σ`, then the
-transport of a place `Q` of `L` lies over the transport of the place below `Q`. -/
+/-- *Restriction commutes with a commutative square of isomorphisms*: if {lean}`e : L ≃ₐ[k] L'`
+carries the image of {lean}`K` onto the image of {lean}`K'` along a {lean}`k`-algebra isomorphism
+{lean}`σ`, then the transport of a place {lean}`Q` of {lean}`L` lies over the transport of the place
+below {lean}`Q`. -/
 theorem restrict_map [Algebra k K] [Algebra k K'] [IsScalarTower k K L] [IsScalarTower k K' L']
     [Algebra.IsIntegral K L] [Algebra.IsIntegral K' L'] (σ : K ≃ₐ[k] K')
     (he : ∀ x, e (algebraMap K L x) = algebraMap K' L' (σ x)) (Q : Place k L) :
@@ -142,9 +149,10 @@ theorem restrict_map [Algebra k K] [Algebra k K'] [IsScalarTower k K L] [IsScala
   rw [map_eq_equivOfRingEquiv, map_eq_equivOfRingEquiv]
   exact restrict_equivOfRingEquiv _ _ _ σ.toRingEquiv he _ Q
 
-/-- **The relative degree is invariant under a commutative square of isomorphisms**: if
-`e : L ≃ₐ[k] L'` carries the image of `K` onto the image of `K'` along `σ : K ≃+* K'`, then
-transporting a place of `L` along `e` does not change its relative degree. -/
+/-- *The relative degree is invariant under a commutative square of isomorphisms*: if
+{lean}`e : L ≃ₐ[k] L'` carries the image of {lean}`K` onto the image of {lean}`K'` along
+{lean}`σ : K ≃+* K'`, then transporting a place of {lean}`L` along {lean}`e` does not change its
+relative degree. -/
 theorem relativeDegree_map [Algebra k K] [Algebra k K'] [IsScalarTower k K L]
     [IsScalarTower k K' L'] [Algebra.IsIntegral K L] [Algebra.IsIntegral K' L'] (σ : K ≃+* K')
     (he : ∀ x, e (algebraMap K L x) = algebraMap K' L' (σ x)) (Q : Place k L) :

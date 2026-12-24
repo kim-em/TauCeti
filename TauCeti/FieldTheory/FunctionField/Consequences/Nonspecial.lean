@@ -6,33 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nonspecial divisors of degree `g` on prescribed rational places
+# Nonspecial divisors of degree $`g` on prescribed rational places
 
-A divisor `B` of a function field `F / k` of genus `g` is *nonspecial* when its index of
-specialty `i(B) = ℓ(B) - deg B - 1 + g` vanishes.  Every divisor of degree at least `2g - 1` is
-nonspecial, and an effective nonspecial divisor has degree at least `g`.  This file shows that
-this smallest degree is attained on any prescribed set of at least `g` rational places:
+A divisor $`B` of a function field $`F / k` of genus $`g` is _nonspecial_ when its index of
+specialty $`i(B) = \mathcal{l}(B) - \deg B - 1 + g` vanishes. Every divisor of degree at least
+$`2g - 1` is nonspecial, and an effective nonspecial divisor has degree at least $`g`. This file
+shows that this smallest degree is attained on any prescribed set of at least $`g` rational places:
 
-if `T` is a set of places of degree one with at least `g` elements, then some effective divisor
-`B` with support in `T` has `deg B = g` and `ℓ(B) = 1`, equivalently `i(B) = 0`.
+if $`T` is a set of places of degree one with at least $`g` elements, then some effective divisor
+$`B` with support in $`T` has $`\deg B = g` and $`\mathcal{l}(B) = 1`, equivalently $`i(B) = 0`.
 
-This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Proposition 1.6.12, over an
+This is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Proposition 1.6.12, over an
 arbitrary exact constant field.
 
 ## Main results
 
-* `TauCeti.Divisor.exists_degree_eq_genus_dim_eq_one`: **nonspecial divisors of degree `g`**
-  supported on any prescribed set of at least `g` rational places (Stichtenoth,
+* {forward}`TauCeti.Divisor.exists_degree_eq_genus_dim_eq_one`: *nonspecial divisors of degree $`g`*
+  supported on any prescribed set of at least $`g` rational places (Stichtenoth,
   Proposition 1.6.12).
-* `TauCeti.Divisor.exists_mem_riemannRochSpace_add_ofPoint_ord_neg`: for an effective `B` with
-  `deg B = g` and `ℓ(B) = 1`, and a rational place `Q`, some function of `L(B + Q)` has a pole
-  at `Q`.
+* {forward}`TauCeti.Divisor.exists_mem_riemannRochSpace_add_ofPoint_ord_neg`: for an effective $`B`
+  with $`\deg B = g` and $`\mathcal{l}(B) = 1`, and a rational place $`Q`, some function of
+  $`L(B + Q)` has a pole at $`Q`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 1.6.10 and Proposition 1.6.12.
 -/
 
@@ -46,9 +49,9 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Divisor
 
-/-- The inductive construction behind `exists_degree_eq_genus_dim_eq_one`: for a Riemann–Roch
-divisor `W` and every `j ≤ g`, some effective `B` supported on `T` has degree `j` and
-`ℓ(W - B) = g - j`. -/
+/-- The inductive construction behind {forward}`exists_degree_eq_genus_dim_eq_one`: for a
+Riemann–Roch divisor {lean}`W` and every $`j \le g`, some effective $`B` supported on {lean}`T` has
+degree {lean}`j` and $`\mathcal{l}(W - B) = g - j`. -/
 private theorem exists_degree_eq_dim_sub_add_eq (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {W : Divisor k F}
     (hW : W.IsRiemannRochDivisor (genus k F)) {T : Finset (Place k F)}
@@ -83,11 +86,11 @@ private theorem exists_degree_eq_dim_sub_add_eq (hF : IsFunctionField k F)
       push_cast at hle ⊢
       omega
 
-/-- **Nonspecial divisors of degree `g` on prescribed rational places** (Stichtenoth,
-Proposition 1.6.12).  Let `F / k` be a function field of genus `g` with exact constant field, and
-let `T` be a set of places of degree one with at least `g` elements.  Then there is an effective
-divisor `B` supported in `T` with `deg B = g` and `ℓ(B) = 1`; equivalently, `B` is nonspecial,
-`i(B) = 0`. -/
+/-- *Nonspecial divisors of degree $`g` on prescribed rational places* (Stichtenoth, Proposition
+1.6.12). Let $`F / k` be a function field of genus $`g` with exact constant field, and let {lean}`T`
+be a set of places of degree one with at least $`g` elements. Then there is an effective divisor
+$`B` supported in {lean}`T` with $`\deg B = g` and $`\mathcal{l}(B) = 1`; equivalently, $`B` is
+nonspecial, $`i(B) = 0`. -/
 theorem exists_degree_eq_genus_dim_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {T : Set (Place k F)} (hT : ∀ P ∈ T, P.degree = 1)
     (hcard : (genus k F : ℕ∞) ≤ T.encard) :
@@ -107,8 +110,9 @@ theorem exists_degree_eq_genus_dim_eq_one (hF : IsFunctionField k F)
   rw [indexOfSpecialty_def, hdim, hBdeg]
   omega
 
-/-- For an effective divisor `B` of `F` with `deg B = g(F)` and `ℓ(B) = 1`, and a rational place
-`Q`, some function of `L(B + Q)` has a pole at `Q`: Riemann's theorem gives `ℓ(B + Q) ≥ 2`. -/
+/-- For an effective divisor {lean}`B` of {lean}`F` with $`\deg B = g(F)` and $`\mathcal{l}(B) = 1`,
+and a rational place {lean}`Q`, some function of $`L(B + Q)` has a pole at {lean}`Q`: Riemann's
+theorem gives $`\mathcal{l}(B + Q) \ge 2`. -/
 theorem exists_mem_riemannRochSpace_add_ofPoint_ord_neg (hF : IsFunctionField k F)
     {B : Divisor k F} (hB : 0 ≤ B) (hBdeg : degree B = genus k F)
     (hBdim : dim B = 1) {Q : Place k F} (hQ : Q.degree = 1) :

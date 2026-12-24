@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Basic
 
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
 
+set_option doc.verso true
+
 /-!
 # Evaluation at a root and the universal residue: reference values
 
-Evaluation at one root can lose information that the universal residue keeps. Over `ℂ`, where
-`Φ_4 = (q - i)(q + i)`, the class of `q - i` in `ℂ[q]/(Φ_4)` is not zero, but its value at the root
-`i` is.
+Evaluation at one root can lose information that the universal residue keeps. Over $`\mathbb{C}`,
+where $`\Phi_4 = (q - i)(q + i)`, the class of $`q - i` in $`\mathbb{C}[q]/(\Phi_4)` is not zero,
+but its value at the root $`i` is.
 -/
 
 public section

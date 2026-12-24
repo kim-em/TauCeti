@@ -15,45 +15,52 @@ import TauCeti.FieldTheory.FunctionField.ConstantField
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Principal
 -- Proof-only: the span of the powers of a transcendental element has full dimension.
 import TauCeti.RingTheory.Algebraic.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational subfield of index two of a hyperelliptic function field
 
-Let `F / k` be a function field with exact constant field `k` and genus `g`, and let `x ∈ F` be
-transcendental with `[F : k(x)] = 2`. The divisor `(g - 1) · (x)_∞` has degree `2g - 2` and its
-Riemann–Roch space contains `1, x, …, x^{g-1}`, so it is a canonical divisor, and its
-Riemann–Roch space is exactly the polynomials in `x` of degree less than `g`. From this follows
-Stichtenoth's Proposition 6.2.4(a): every `z ∈ F` with `[F : k(z)] ≤ g` lies in `k(x)`. Indeed,
-with `B = (z)_∞` the Riemann–Roch theorem gives `ℓ((g - 1)(x)_∞ - B) ≥ 1`, so some nonzero `u`
-has `u · L(B) ⊆ L((g - 1)(x)_∞) ⊆ k(x)`, and `z = (z u) / u`.
+Let $`F / k` be a function field with exact constant field $`k` and genus $`g`, and let $`x \in F`
+be transcendental with $`[F : k(x)] = 2`. The divisor $`(g - 1) \cdot (x)_{\infty}` has degree
+$`2g - 2` and its Riemann–Roch space contains $`1, x, \ldots, x^{g-1}`, so it is a canonical
+divisor, and its Riemann–Roch space is exactly the polynomials in $`x` of degree less than $`g`.
+From this follows Stichtenoth's Proposition 6.2.4(a): every $`z \in F` with $`[F : k(z)] \le g` lies
+in $`k(x)`. Indeed, with $`B = (z)_{\infty}` the Riemann–Roch theorem gives
+$`\mathcal{l}((g - 1)(x)_{\infty} - B) \ge 1`, so some nonzero $`u` has
+$`u \cdot L(B) \subseteq L((g - 1)(x)_{\infty}) \subseteq k(x)`, and $`z = (z u) / u`.
 
-In particular, for a hyperelliptic function field, `g ≥ 2`, the rational subfield of index two is
-unique: any `z` with `[F : k(z)] = 2` has `k(z) = k(x)`. So the separability of `F / k(x)`,
-which the definition `TauCeti.IsHyperellipticFunctionField` requires of one index-two subfield,
-holds for all of them, and once the genus is at least two it can be tested on any one of them.
-This gives the intrinsic characterization of hyperelliptic function fields in every
-characteristic: genus at least two, a divisor of degree two with `ℓ ≥ 2`, and separability of
-`F` over its rational subfields of index two. Away from characteristic two the last condition
-always holds, and the characterization is
-`TauCeti.isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_two_le_dim`.
+In particular, for a hyperelliptic function field, $`g \ge 2`, the rational subfield of index two is
+unique: any $`z` with $`[F : k(z)] = 2` has $`k(z) = k(x)`. So the separability of $`F / k(x)`,
+which the definition {name}`TauCeti.IsHyperellipticFunctionField` requires of one index-two
+subfield, holds for all of them, and once the genus is at least two it can be tested on any one of
+them. This gives the intrinsic characterization of hyperelliptic function fields in every
+characteristic: genus at least two, a divisor of degree two with $`\mathcal{l} \ge 2`, and
+separability of $`F` over its rational subfields of index two. Away from characteristic two the last
+condition always holds, and the characterization is
+{name}`TauCeti.isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_two_le_dim`.
 
 ## Main results
 
-* `TauCeti.divisorClass_sub_one_zsmul_poles_eq_canonicalClass`: `(g - 1) · (x)_∞` is canonical.
-* `TauCeti.mem_adjoin_of_mem_riemannRochSpace_sub_one_zsmul_poles`: `L((g - 1) · (x)_∞) ⊆ k(x)`.
-* `TauCeti.mem_adjoin_of_finrank_adjoin_le_genus`: **`[F : k(z)] ≤ g` forces `z ∈ k(x)`**.
-* `TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_two`: **the rational subfield of index two of a
-  hyperelliptic function field is unique**.
-* `TauCeti.IsHyperellipticFunctionField.isSeparable_of_finrank_adjoin_eq_two`: a hyperelliptic
-  function field is separable over each of its rational subfields of index two.
-* `TauCeti.isHyperellipticFunctionField_iff_isSeparable_of_finrank_adjoin_eq_two`: in genus at
-  least two, `F` is hyperelliptic exactly when it is separable over a given index-two `k(x)`.
-* `isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_forall_isSeparable`:
+* {forward}`TauCeti.divisorClass_sub_one_zsmul_poles_eq_canonicalClass`:
+  $`(g - 1) \cdot (x)_{\infty}` is canonical.
+* {forward}`TauCeti.mem_adjoin_of_mem_riemannRochSpace_sub_one_zsmul_poles`:
+  $`L((g - 1) \cdot (x)_{\infty}) \subseteq k(x)`.
+* {forward}`TauCeti.mem_adjoin_of_finrank_adjoin_le_genus`: *$`[F : k(z)] \le g` forces
+  $`z \in k(x)`*.
+* {forward}`TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_two`: *the rational subfield of index two
+  of a hyperelliptic function field is unique*.
+* {forward}`TauCeti.IsHyperellipticFunctionField.isSeparable_of_finrank_adjoin_eq_two`: a
+  hyperelliptic function field is separable over each of its rational subfields of index two.
+* {forward}`TauCeti.isHyperellipticFunctionField_iff_isSeparable_of_finrank_adjoin_eq_two`: in genus
+  at least two, $`F` is hyperelliptic exactly when it is separable over a given index-two $`k(x)`.
+* {forward (full := TauCeti.isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_forall_isSeparable)}`isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_forall_isSeparable`:
   the intrinsic characterization, in every characteristic.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 6.2.4.
 -/
 
@@ -65,8 +72,9 @@ namespace TauCeti
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **`(g - 1) · (x)_∞` is a canonical divisor** when `[F : k(x)] = 2`: it has degree `2g - 2`,
-and its Riemann–Roch space contains the `g` independent functions `1, x, …, x^{g-1}`. -/
+/-- *$`(g - 1) \cdot (x)_{\infty}` is a canonical divisor* when $`[F : k(x)] = 2`: it has degree
+$`2g - 2`, and its Riemann–Roch space contains the $`g` independent functions
+$`1, x, \ldots, x^{g-1}`. -/
 theorem divisorClass_sub_one_zsmul_poles_eq_canonicalClass (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {x : F} (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) :
@@ -79,8 +87,9 @@ theorem divisorClass_sub_one_zsmul_poles_eq_canonicalClass (hF : IsFunctionField
     ring
   · exact le_dim_zsmul_poles hF (Units.mk0 x hx.ne_zero) hx (by omega)
 
-/-- **`L((g - 1) · (x)_∞)` is spanned by `1, x, …, x^{g-1}`** when `[F : k(x)] = 2`: the `g`
-powers are independent, and `ℓ((g - 1) · (x)_∞) = g` since the divisor is canonical. -/
+/-- *$`L((g - 1) \cdot (x)_{\infty})` is spanned by $`1, x, \ldots, x^{g-1}`* when
+$`[F : k(x)] = 2`: the $`g` powers are independent, and
+$`\mathcal{l}((g - 1) \cdot (x)_{\infty}) = g` since the divisor is canonical. -/
 theorem riemannRochSpace_sub_one_zsmul_poles_eq_span (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {x : F} (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) :
@@ -95,7 +104,7 @@ theorem riemannRochSpace_sub_one_zsmul_poles_eq_span (hF : IsFunctionField k F)
     (isRiemannRochDivisor_of_divisorClass_eq_canonicalClass hF hex
       (divisorClass_sub_one_zsmul_poles_eq_canonicalClass hF hex hx hdeg)).dim_eq hF hex]
 
-/-- **`L((g - 1) · (x)_∞) ⊆ k(x)`** when `[F : k(x)] = 2`. -/
+/-- *$`L((g - 1) \cdot (x)_{\infty}) \subseteq k(x)`* when $`[F : k(x)] = 2`. -/
 theorem mem_adjoin_of_mem_riemannRochSpace_sub_one_zsmul_poles (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {x : F} (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) {f : F}
@@ -106,10 +115,11 @@ theorem mem_adjoin_of_mem_riemannRochSpace_sub_one_zsmul_poles (hF : IsFunctionF
   rintro _ ⟨i, rfl⟩
   exact pow_mem (IntermediateField.mem_adjoin_simple_self k x) _
 
-/-- **Stichtenoth, Proposition 6.2.4(a)**: if `[F : k(x)] = 2` and `z ∈ F` has `[F : k(z)] ≤ g`,
-then `z ∈ k(x)`. For a constant `z` this is exactness of `k`; otherwise, with `B = (z)_∞`, the
-Riemann–Roch theorem at `B` with the canonical divisor `(g - 1) · (x)_∞` gives a nonzero `u` with
-`u · L(B) ⊆ L((g - 1) · (x)_∞) ⊆ k(x)`, and `z = (z u) / u`. -/
+/-- *Stichtenoth, Proposition 6.2.4(a)*: if $`[F : k(x)] = 2` and $`z \in F` has
+$`[F : k(z)] \le g`, then $`z \in k(x)`. For a constant {lean}`z` this is exactness of {lean}`k`;
+otherwise, with $`B = (z)_{\infty}`, the Riemann–Roch theorem at $`B` with the canonical divisor
+$`(g - 1) \cdot (x)_{\infty}` gives a nonzero $`u` with
+$`u \cdot L(B) \subseteq L((g - 1) \cdot (x)_{\infty}) \subseteq k(x)`, and $`z = (z u) / u`. -/
 theorem mem_adjoin_of_finrank_adjoin_le_genus (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {x : F} (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) {z : F} (hz : Module.finrank k⟮z⟯ F ≤ genus k F) :
@@ -146,9 +156,9 @@ theorem mem_adjoin_of_finrank_adjoin_le_genus (hF : IsFunctionField k F)
   rw [this]
   exact div_mem hzu hu'
 
-/-- **The rational subfield of index two of a hyperelliptic function field is unique**
-(Stichtenoth, Proposition 6.2.4): if `g ≥ 2` and `x, z ∈ F` are transcendental with
-`[F : k(x)] = [F : k(z)] = 2`, then `k(z) = k(x)`. -/
+/-- *The rational subfield of index two of a hyperelliptic function field is unique*
+(Stichtenoth, Proposition 6.2.4): if $`g \ge 2` and $`x, z \in F` are transcendental with
+$`[F : k(x)] = [F : k(z)] = 2`, then $`k(z) = k(x)`. -/
 theorem adjoin_eq_adjoin_of_finrank_adjoin_eq_two (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hg : 2 ≤ genus k F) {x z : F} (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) (hdegz : Module.finrank k⟮z⟯ F = 2) : k⟮z⟯ = k⟮x⟯ := by
@@ -159,9 +169,9 @@ theorem adjoin_eq_adjoin_of_finrank_adjoin_eq_two (hF : IsFunctionField k F)
 
 /-! ### Separability of the index-two subextension -/
 
-/-- **A hyperelliptic function field is separable over each of its rational subfields of index
-two**: if `[F : k(z)] = 2` then `F / k(z)` is separable. The definition provides one such
-subfield, and it is the only one (`TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_two`). No
+/-- *A hyperelliptic function field is separable over each of its rational subfields of index
+two*: if $`[F : k(z)] = 2` then $`F / k(z)` is separable. The definition provides one such
+subfield, and it is the only one ({name}`TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_two`). No
 hypothesis on the characteristic is made. -/
 theorem IsHyperellipticFunctionField.isSeparable_of_finrank_adjoin_eq_two
     (hhyp : IsHyperellipticFunctionField k F) (hex : IsIntegrallyClosedIn k F) {z : F}
@@ -171,13 +181,14 @@ theorem IsHyperellipticFunctionField.isSeparable_of_finrank_adjoin_eq_two
   rwa [adjoin_eq_adjoin_of_finrank_adjoin_eq_two hx.isFunctionField_adjoin.finite_extension hex
     hhyp.two_le_genus hx hdeg hdegz]
 
-/-- **Hyperellipticity can be tested on any rational subfield of index two**: if `k` is the exact
-constant field of `F`, the genus is at least two and `[F : k(x)] = 2`, then `F` is hyperelliptic
-exactly when `F / k(x)` is separable.
+/-- *Hyperellipticity can be tested on any rational subfield of index two*: if {lean}`k` is the
+exact constant field of {lean}`F`, the genus is at least two and $`[F : k(x)] = 2`, then {lean}`F`
+is hyperelliptic exactly when $`F / k(x)` is separable.
 
 Away from characteristic two, and over a perfect field, the separability always holds
-(`TauCeti.Algebra.isSeparable_of_finrank_eq_two`, `TauCeti.isSeparable_adjoin_of_finrank_prime`);
-in general it is a condition on `F` alone, which this reduces to one arbitrary choice of `x`. -/
+({name}`TauCeti.Algebra.isSeparable_of_finrank_eq_two`,
+{name}`TauCeti.isSeparable_adjoin_of_finrank_prime`); in general it is a condition on {lean}`F`
+alone, which this reduces to one arbitrary choice of {lean}`x`. -/
 theorem isHyperellipticFunctionField_iff_isSeparable_of_finrank_adjoin_eq_two
     (hex : IsIntegrallyClosedIn k F) (hg : 2 ≤ genus k F) {x : F} (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) :
@@ -185,17 +196,17 @@ theorem isHyperellipticFunctionField_iff_isSeparable_of_finrank_adjoin_eq_two
   ⟨fun hhyp ↦ hhyp.isSeparable_of_finrank_adjoin_eq_two hex hdeg,
     fun hsep ↦ ⟨hg, x, hx, hdeg, hsep⟩⟩
 
-/-- **The intrinsic characterization of hyperelliptic function fields in every characteristic**
+/-- *The intrinsic characterization of hyperelliptic function fields in every characteristic*
 (Stichtenoth, Section VI.2, with the separability of the index-two subextension carried as a
-condition): `F` is hyperelliptic exactly when its genus is at least two, some divisor of degree
-two has a Riemann--Roch space of dimension at least two, and `F` is separable over each of its
-rational subfields of index two.
+condition): {lean}`F` is hyperelliptic exactly when its genus is at least two, some divisor of
+degree two has a Riemann--Roch space of dimension at least two, and {lean}`F` is separable over each
+of its rational subfields of index two.
 
 Away from characteristic two the last condition always holds, and this is
-`TauCeti.isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_two_le_dim`.
+{name}`TauCeti.isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_two_le_dim`.
 In every characteristic the first two conditions provide a rational subfield of index two
-(`TauCeti.exists_transcendental_finrank_adjoin_eq_two_of_degree_eq_two`); the third is what
-makes `F` separable over it. -/
+({name}`TauCeti.exists_transcendental_finrank_adjoin_eq_two_of_degree_eq_two`); the third is what
+makes {lean}`F` separable over it. -/
 theorem
     isHyperellipticFunctionField_iff_two_le_genus_and_exists_degree_eq_two_and_forall_isSeparable
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) :

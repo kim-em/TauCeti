@@ -8,12 +8,15 @@ module
 public import TauCeti.Examples.RingTheory.Semisimple.PositiveInvolution
 public import TauCeti.RingTheory.Semisimple.PositiveInvolution.Center
 
+set_option doc.verso true
+
 /-!
 # The centre of a simple algebra with a positive involution: examples
 
-* The transpose of `M_2(ℚ)` induces the identity on the centre `ℚ`, which is totally real.
-* Its trace positivity `Tr_{ℚ/ℚ}(x σ(x)) > 0` on the centre.
-* On `ℚ` itself, the fixed field of the induced involution is totally real.
+* The transpose of $`M_2(\mathbb{Q})` induces the identity on the centre $`\mathbb{Q}`, which is
+  totally real.
+* Its trace positivity $`\operatorname{Tr}_{\mathbb{Q}/\mathbb{Q}}(x \sigma(x)) > 0` on the centre.
+* On $`\mathbb{Q}` itself, the fixed field of the induced involution is totally real.
 -/
 
 public section

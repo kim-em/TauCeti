@@ -7,33 +7,39 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.ResidueField
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a place over the place below it
 
-Let `F' / F` be an algebraic extension of fields, both with the same field of constants `k`, and
-let `P'` be a place of `F' / k` lying over the place `P = P'|_F` of `F / k`. The residue fields
-then form a tower `k ⊆ F_P ⊆ F'_{P'}`, so the multiplicativity of `Module.finrank` reads
+Let $`F' / F` be an algebraic extension of fields, both with the same field of constants $`k`, and
+let $`P'` be a place of $`F' / k` lying over the place $`P = P'|_F` of $`F / k`. The residue fields
+then form a tower $`k \subseteq F_P \subseteq F'_{P'}`, so the multiplicativity of
+{name}`Module.finrank` reads
 
-`deg P' = deg P · f(P' ∣ P)`.
+$`\deg P' = \deg P \cdot f(P' \mid P)`.
 
-This is the same-constant-field case of Stichtenoth, *Algebraic Function Fields and Codes*, 2nd
-ed., Corollary 3.1.14, where the general form is cross-multiplied as
-`[k' : k] · deg P' = deg P · f(P' ∣ P)`. The extra factor cannot be written here: the residue
-field of a place of `F' / k'` is a `k'`-algebra, and the `k`-algebra structure needed to speak of
-`Module.finrank k F'_{P'}` at all comes with the constant-field extension theory.
+This is the same-constant-field case of Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed.,
+Corollary 3.1.14, where the general form is cross-multiplied as
+$`[k' : k] \cdot \deg P' = \deg P \cdot f(P' \mid P)`. The extra factor cannot be written here: the
+residue field of a place of $`F' / k'` is a $`k'`-algebra, and the $`k`-algebra structure needed to
+speak of {name}`Module.finrank` $`k` $`F'_{P'}` at all comes with the constant-field extension
+theory.
 
 ## Main results
 
-* `TauCeti.Place.degree_eq_degree_restrict_mul_relativeDegree`: `deg P' = deg P · f(P' ∣ P)`.
-* `TauCeti.Place.degree_restrict_le`: hence `deg P ≤ deg P'`, the form consumed when a
-  finiteness statement about places of `F` is transported to `F'`.
-* `TauCeti.Place.relativeDegree_eq_one_of_isSepClosed`: a separable extension of a separably closed
-  residue field has relative degree `1`.
+* {forward}`TauCeti.Place.degree_eq_degree_restrict_mul_relativeDegree`:
+  $`\deg P' = \deg P \cdot f(P' \mid P)`.
+* {forward}`TauCeti.Place.degree_restrict_le`: hence $`\deg P \le \deg P'`, the form consumed when a
+  finiteness statement about places of $`F` is transported to $`F'`.
+* {forward}`TauCeti.Place.relativeDegree_eq_one_of_isSepClosed`: a separable extension of a
+  separably closed residue field has relative degree $`1`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1.
 -/
 
@@ -50,22 +56,22 @@ variable [Field k] [Field F] [Field F']
 variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable [Algebra.IsIntegral F F'] (k F) (P' : Place k F')
 
-/-- The constants act on the valuation ring of `P'` through the valuation ring of the place
-below it, so the residue fields inherit a tower over `k`. -/
+/-- The constants act on the valuation ring of {lean}`P'` through the valuation ring of the place
+below it, so the residue fields inherit a tower over {lean}`k`. -/
 instance instIsScalarTowerIntegers : IsScalarTower k (P'.restrict k F).integers P'.integers :=
   .of_algebraMap_eq fun c ↦ Subtype.ext <| by
     rw [coe_algebraMap_integers, coe_algebraMap_constants, coe_algebraMap_constants,
       ← IsScalarTower.algebraMap_apply k F F']
 
-/-- **The degree of a place over the place below it** (Stichtenoth, Corollary 3.1.14 in the
-same-constant-field case): `deg P' = deg P · f(P' ∣ P)`, by multiplicativity of `finrank` along
-the tower of residue fields `k ⊆ F_P ⊆ F'_{P'}`. -/
+/-- *The degree of a place over the place below it* (Stichtenoth, Corollary 3.1.14 in the
+same-constant-field case): $`\deg P' = \deg P \cdot f(P' \mid P)`, by multiplicativity of
+{name}`Module.finrank` along the tower of residue fields $`k \subseteq F_P \subseteq F'_{P'}`. -/
 theorem degree_eq_degree_restrict_mul_relativeDegree :
     P'.degree = (P'.restrict k F).degree * relativeDegree k F P' := by
   rw [degree_eq_finrank, degree_eq_finrank, relativeDegree_def,
     Module.finrank_mul_finrank k (P'.restrict k F).ResidueField P'.ResidueField]
 
-/-- A separable extension of a separably closed residue field has relative degree `1`. -/
+/-- A separable extension of a separably closed residue field has relative degree $`1`. -/
 @[simp]
 theorem relativeDegree_eq_one_of_isSepClosed [IsSepClosed (P'.restrict k F).ResidueField]
     [Algebra.IsSeparable (P'.restrict k F).ResidueField P'.ResidueField] :
@@ -73,7 +79,7 @@ theorem relativeDegree_eq_one_of_isSepClosed [IsSepClosed (P'.restrict k F).Resi
   rw [relativeDegree_def, Algebra.finrank_eq_one_iff_bijective_algebraMap]
   exact IsSepClosed.algebraMap_bijective _ _
 
-/-- A place is at least as large as the place below it: `deg P ≤ deg P'`.  Finiteness of the
+/-- A place is at least as large as the place below it: $`\deg P \le \deg P'`.  Finiteness of the
 extension guards the junk value of the relative degree. -/
 theorem degree_restrict_le [FiniteDimensional F F'] :
     (P'.restrict k F).degree ≤ P'.degree := by

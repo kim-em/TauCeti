@@ -8,16 +8,19 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Transition
 public import TauCeti.RingTheory.RootsOfUnity.Complex.CompatibleRoots
 
+set_option doc.verso true
+
 /-!
 # Compatible roots and cyclotomic transitions: reference values
 
-The compatible complex roots of order `2` and `6` are `ζ_2 = -1` and
-`ζ_6 = ζ_2 ζ_3 = exp(5πi / 3)`, which is not `exp(2πi / 6)`; so `ζ_6 ^ 2 = ζ_3 ^ 2` differs from
-`ζ_3`: the root of order `3` is not the square of the root of order `6`. The transition exponent
-of the prime edge `5 → 10` is the residue `6`, congruent to `2` modulo `2` and to `1` modulo `5`,
-and `ζ_5 = ζ_10 ^ 6`; the root difference of that edge is `ζ_10 - ζ_5 = -2 ζ_5`, of valuation one
-at `2`. For the edges `4 → 12` and `3 → 9` at the prime `3` the root differences have second and
-sixth powers associated to `3`.
+The compatible complex roots of order $`2` and $`6` are $`\zeta_2 = -1` and
+$`\zeta_6 = \zeta_2 \zeta_3 = \exp(5\pi i / 3)`, which is not $`\exp(2\pi i / 6)`; so
+$`\zeta_6^2 = \zeta_3^2` differs from $`\zeta_3`: the root of order $`3` is not the square of the
+root of order $`6`. The transition exponent of the prime edge $`5 \to 10` is the residue $`6`,
+congruent to $`2` modulo $`2` and to $`1` modulo $`5`, and $`\zeta_5 = \zeta_{10}^6`; the root
+difference of that edge is $`\zeta_{10} - \zeta_5 = -2 \zeta_5`, of valuation one at $`2`. For the
+edges $`4 \to 12` and $`3 \to 9` at the prime $`3` the root differences have second and sixth powers
+associated to $`3`.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace TauCeti.Examples
 example : complexCompatibleRoot 2 = -1 :=
   (isPrimitiveRoot_complexCompatibleRoot two_ne_zero).eq_neg_one_of_two_right
 
-/-- `ζ_6 = ζ_2 ζ_3 = exp(5πi / 3)`. -/
+/-- $`\zeta_6 = \zeta_2 \zeta_3 = \exp(5\pi i / 3)`. -/
 theorem complexCompatibleRoot_six :
     complexCompatibleRoot 6 = Complex.exp (5 * π * Complex.I / 3) := by
   have h2 : complexCompatibleRoot 2 = Complex.exp (2 * π * Complex.I / 2) := by
@@ -64,8 +67,8 @@ example : complexCompatibleRoot 6 ^ (6 / 3) ≠ complexCompatibleRoot 3 := by
   rw [pow_one]
   exact (mul_eq_left₀ (h3.ne_zero (by norm_num))).mp h
 
-/-- The transition exponent of the prime edge `5 → 10` is `6`: the residue congruent to `2`
-modulo `2` and to `1` modulo `5`. -/
+/-- The transition exponent of the prime edge $`5 \to 10` is $`6`: the residue congruent to $`2`
+modulo $`2` and to $`1` modulo $`5`. -/
 theorem cyclotomicTransitionExponent_five_two_mul_five :
     cyclotomicTransitionExponent 5 (2 * 5) = 6 := by
   refine ((eq_cyclotomicTransitionExponent_prime_mul_iff Nat.prime_two (by norm_num)).mpr ?_).symm

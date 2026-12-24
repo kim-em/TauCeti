@@ -8,15 +8,18 @@ module
 import TauCeti.RingTheory.PolynomialLaw.Determinant.BlockSum
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the determinant of a block sum
 
-* The determinant law of `diag(ρ₁, ρ₂)` is the product law of `det ∘ ρ₁` and `det ∘ ρ₂`, after
-  every scalar extension, not only on values.
-* Characteristic polynomials multiply and traces add, as for `TauCeti.Determinant.mul`.
-* For the identity representation of `M₂(ℤ)` twice, `diag(M, M)` at `M = !![1, 2; 3, 4]` has
-  determinant `(-2)² = 4`.
+* The determinant law of $`\operatorname{diag}(\rho_1, \rho_2)` is the product law of
+  $`\det \circ \rho_1` and $`\det \circ \rho_2`, after every scalar extension, not only on values.
+* Characteristic polynomials multiply and traces add, as for {name}`TauCeti.Determinant.mul`.
+* For the identity representation of $`M_2(\mathbb{Z})` twice, $`\operatorname{diag}(M, M)` at
+  {forward_lean}`M = !![1, 2; 3, 4]` has determinant $`(-2)^2 = 4`.
 -/
 
 open TauCeti Determinant

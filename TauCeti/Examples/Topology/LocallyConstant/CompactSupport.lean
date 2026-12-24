@@ -10,25 +10,28 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.Order.Partition.Finpartition
 import TauCeti.Topology.LocallyConstant.CompactSupport
 
+set_option doc.verso true
+
 /-!
 # Examples of locally constant functions with compact support
 
-This file tests `LocallyConstant.compactlySupported`, the module `C_c^∞(X, M)`:
+This file tests {name}`LocallyConstant.compactlySupported`, the module $`C_c^{\infty}(X, M)`:
 
-* on the finite discrete space `Fin 3`, `C_c^∞(Fin 3, ℤ)` is the module of all functions
-  `Fin 3 → ℤ`;
-* on the empty space, `C_c^∞(X, M) = 0`;
-* on `ℝ` with its usual topology, every locally constant compactly supported `f : ℝ → ℤ` is `0`;
-* the indicator `1_K • a` of a compact open set takes the value `a` on `K` and `0` off `K`, and it
-  vanishes for the coefficient `0` and for `K = ∅`;
-* elements of `C_c^∞(X, ℤ)` are equal when they agree at every point;
+* on the finite discrete space {lean}`Fin 3`, $`C_c^{\infty}(\operatorname{Fin}(3), \mathbb{Z})` is
+  the module of all functions {lean}`Fin 3 → ℤ`;
+* on the empty space, $`C_c^{\infty}(X, M) = 0`;
+* on $`\mathbb{R}` with its usual topology, every locally constant compactly supported
+  $`f : \mathbb{R} \to \mathbb{Z}` is $`0`;
+* the indicator $`1_K \cdot a` of a compact open set takes the value $`a` on $`K` and $`0` off $`K`,
+  and it vanishes for the coefficient $`0` and for $`K = \emptyset`;
+* elements of $`C_c^{\infty}(X, \mathbb{Z})` are equal when they agree at every point;
 * two compact-open expansions of a test function, given by finite families of compact open sets,
   have a common refinement by a finite partition into compact open sets.
 -/
 
 open TopologicalSpace LocallyConstant
 
-/-! ### 1. A finite discrete space -/
+/-! ## 1. A finite discrete space -/
 
 /-- On the finite discrete space `Fin 3`, the compactly supported locally constant functions are all
 functions `Fin 3 → ℤ`. -/

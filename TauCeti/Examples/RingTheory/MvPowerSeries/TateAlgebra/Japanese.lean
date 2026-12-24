@@ -28,7 +28,8 @@ $`T := K\{X / c\}` admits genuine nontrivial finite extensions of both types:
   $`p`-th root of $`X_i`.
 
 This file exercises both {name}`TauCeti.MvPowerSeries.isWeaklyStable_gaussFractionField`
-(spectral-norm comparison against a power basis over `[Countable σ] [NormedField K]`) and
+(spectral-norm comparison against a power basis over {name}`Countable` $`\sigma` and
+{name}`NormedField` $`K`) and
 {name}`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring` (finiteness of
 $`\operatorname{integralClosure}(T, L)` over the hypotheses {name}`Finite` $`\sigma` and
 {name}`NormedField` $`K`) on both extensions.

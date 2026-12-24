@@ -8,19 +8,22 @@ module
 public import TauCeti.FieldTheory.FunctionField.Divisor.Basic
 -- Proof-only: the degree of a place is divisible by the degree of the constant field.
 import TauCeti.FieldTheory.FunctionField.Place.ConstantField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisors of degree one and the constant field
 
-The degree of every divisor of a function field `F / k` is a multiple of the degree of the field of
-constants `algebraicClosure k F`, because that field sits inside the residue field of every place.
-Hence a divisor of degree one forces the constant field to be exact. No function-field hypothesis
-is needed.
+The degree of every divisor of a function field $`F / k` is a multiple of the degree of the field of
+constants $`\operatorname{algebraicClosure}(k, F)`, because that field sits inside the residue field
+of every place. Hence a divisor of degree one forces the constant field to be exact. No
+function-field hypothesis is needed.
 
 ## Main results
 
-* `TauCeti.isIntegrallyClosedIn_of_exists_divisor_degree_eq_one`: a divisor of degree one forces
-  the field of constants to be exact.
+* {forward}`TauCeti.isIntegrallyClosedIn_of_exists_divisor_degree_eq_one`: a divisor of degree one
+  forces the field of constants to be exact.
 -/
 
 public section
@@ -31,8 +34,8 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **A divisor of degree one forces exact constants**: the degree of every divisor is a multiple
-of the degree of the field of constants `algebraicClosure k F`, because that field sits inside
+/-- *A divisor of degree one forces exact constants*: the degree of every divisor is a multiple
+of the degree of the field of constants {lean}`algebraicClosure k F`, because that field sits inside
 the residue field of every place.  No function-field hypothesis is needed. -/
 theorem isIntegrallyClosedIn_of_exists_divisor_degree_eq_one
     (hdegree : ∃ D : Divisor k F, Divisor.degree D = 1) : IsIntegrallyClosedIn k F := by

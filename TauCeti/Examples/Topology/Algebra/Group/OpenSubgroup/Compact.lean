@@ -12,13 +12,16 @@ import Mathlib.NumberTheory.Padics.ProperSpace
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 
+set_option doc.verso true
+
 /-!
 # Examples of compact open subgroups
 
-The `2`-adic numbers are locally profinite, and the translation stabilizer of `ℤ₂` is `ℤ₂`. In
-the discrete symmetric group on three letters, the compact clopen set `{1, (0 1), (0 2)}` is not a
-subgroup and has trivial left translation stabilizer. The real line is locally compact but not
-locally profinite: the interval `(-1, 1)` contains no open subgroup.
+The $`2`-adic numbers are locally profinite, and the translation stabilizer of $`\mathbb{Z}_2` is
+$`\mathbb{Z}_2`. In the discrete symmetric group on three letters, the compact clopen set
+$`\{1, (0\;1), (0\;2)\}` is not a subgroup and has trivial left translation stabilizer. The real
+line is locally compact but not locally profinite: the interval $`(-1, 1)` contains no open
+subgroup.
 -/
 
 open Set Filter

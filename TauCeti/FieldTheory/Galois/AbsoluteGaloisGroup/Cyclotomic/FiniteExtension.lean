@@ -11,58 +11,65 @@ public import TauCeti.NumberTheory.Cyclotomic.CyclotomicCharacter
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Range
 import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Surjectivity
 import TauCeti.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic character along a finite extension
 
-Let `L/K` be a finite extension embedded in a separable closure `Kˢ` by `σ`. The absolute Galois
-group `G_L` is identified with the open subgroup of `G_K` fixing `σ(L)`, and
-`absoluteGaloisGroupExtend K L σ : G_L →* G_K` is the resulting embedding. Since `G_L` acts on the
-roots of unity of `Lˢ = Kˢ` through this embedding, the `p`-adic cyclotomic character of `G_L` is
-the restriction of that of `G_K`:
+Let $`L/K` be a finite extension embedded in a separable closure $`K^s` by $`\sigma`. The absolute
+Galois group $`G_L` is identified with the open subgroup of $`G_K` fixing $`\sigma(L)`, and
+`absoluteGaloisGroupExtend K L σ : G_L →* G_K` is the resulting embedding. Since $`G_L` acts on the
+roots of unity of $`L^s = K^s` through this embedding, the $`p`-adic cyclotomic character of $`G_L`
+is the restriction of that of $`G_K`:
 
-```text
+```
 χ_K (absoluteGaloisGroupExtend K L σ τ) = χ_L τ.
 ```
 
-This is the comparison through which a statement about the cyclotomic character of `G_K`, such as
-its value on the image of a local Artin symbol, passes to finite extensions of `K` by norm
+This is the comparison through which a statement about the cyclotomic character of $`G_K`, such as
+its value on the image of a local Artin symbol, passes to finite extensions of $`K` by norm
 functoriality.
 
-When `L/K` is finite separable, `G_L` is a subgroup of index `[L : K]` in `G_K`, and the relative
-index of the two images divides `[L : K]`. Over `ℚ_p` the cyclotomic character is
-surjective, so the cyclotomic image of a finite extension `K` of `ℚ_p` has index dividing
-`[K : ℚ_p]` in `ℤ_pˣ`. For instance, when `[K : ℚ₂]` is odd the image is an open subgroup of the
-pro-`2` group `ℤ₂ˣ` of odd index, hence all of `ℤ₂ˣ`; while `ℚ₂(i)` has image `1 + 4ℤ₂`, of
-index `2 = [ℚ₂(i) : ℚ₂]`.
+When $`L/K` is finite separable, $`G_L` is a subgroup of index $`[L : K]` in $`G_K`, and the
+relative index of the two images divides $`[L : K]`. Over $`\mathbb{Q}_p` the cyclotomic character
+is surjective, so the cyclotomic image of a finite extension $`K` of $`\mathbb{Q}_p` has index
+dividing $`[K : \mathbb{Q}_p]` in $`\mathbb{Z}_p^x`. For instance, when $`[K : \mathbb{Q}_2]` is odd
+the image is an open subgroup of the pro-$`2` group $`\mathbb{Z}_2^x` of odd index, hence all of
+$`\mathbb{Z}_2^x`; while $`\mathbb{Q}_2(i)` has image $`1 + 4\mathbb{Z}_2`, of index
+$`2 = [\mathbb{Q}_2(i) : \mathbb{Q}_2]`.
 
-The characters `localCyclotomicCharacter p K` are defined on Mathlib's absolute Galois group, at the
-algebraic closure, while `absoluteGaloisGroupExtend` is built from separable closures. The
+The characters $`\operatorname{localCyclotomicCharacter}(p, K)` are defined on Mathlib's absolute
+Galois group, at the algebraic closure, while
+{forward_lean (ns := TauCeti)}`absoluteGaloisGroupExtend` is built from separable closures. The
 comparison therefore first computes the character at the separable closure
-(`cyclotomicCharacter_absoluteGaloisGroupRestrictEquiv`). Both steps are instances of the
-naturality of the cyclotomic character, `TauCeti.cyclotomicCharacter_eq_of_injective`. No
-hypothesis on the characteristic is needed: when `p` is the characteristic, all characters
-involved are trivial.
+({forward (full := TauCeti.cyclotomicCharacter_absoluteGaloisGroupRestrictEquiv)}`cyclotomicCharacter_absoluteGaloisGroupRestrictEquiv`).
+Both steps are instances of the naturality of the cyclotomic character,
+{name}`TauCeti.cyclotomicCharacter_eq_of_injective`. No hypothesis on the characteristic is needed:
+when $`p` is the characteristic, all characters involved are trivial.
 
 ## Main results
 
-* `TauCeti.cyclotomicCharacter_absoluteGaloisGroupRestrictEquiv`: the cyclotomic character of
-  `G_K` may be computed on the separable closure.
-* `TauCeti.localCyclotomicCharacter_absoluteGaloisGroupExtend`,
-  `TauCeti.localCyclotomicCharacter_comp_absoluteGaloisGroupExtend`: the cyclotomic character of
-  `G_L` is that of `G_K` read through `absoluteGaloisGroupExtend K L σ`.
-* `TauCeti.relIndex_range_localCyclotomicCharacter_dvd_finrank`: for a separable extension
-  `L/K`, the relative index of these images divides `[L : K]`.
-* `TauCeti.isOpen_range_localCyclotomicCharacter_of_finiteIndex`: if the image over `K` has
-  finite index, the image over any finite extension `L/K` is open.
-* `TauCeti.range_localCyclotomicCharacter_le_ratPadic`: the comparison with `ℚ_p`; the
-  cyclotomic image of a finite extension `K` of `ℚ_p` has relative index dividing `[K : ℚ_p]`
-  in the image of `G_{ℚ_p}`.
-* `TauCeti.isOpen_range_localCyclotomicCharacter`: that image is an open subgroup of `ℤ_pˣ`.
+* {forward}`TauCeti.cyclotomicCharacter_absoluteGaloisGroupRestrictEquiv`: the cyclotomic character
+  of $`G_K` may be computed on the separable closure.
+* {forward}`TauCeti.localCyclotomicCharacter_absoluteGaloisGroupExtend`,
+  {forward}`TauCeti.localCyclotomicCharacter_comp_absoluteGaloisGroupExtend`: the cyclotomic
+  character of $`G_L` is that of $`G_K` read through
+  $`\operatorname{absoluteGaloisGroupExtend}(K, L, \sigma)`.
+* {forward}`TauCeti.relIndex_range_localCyclotomicCharacter_dvd_finrank`: for a separable extension
+  $`L/K`, the relative index of these images divides $`[L : K]`.
+* {forward}`TauCeti.isOpen_range_localCyclotomicCharacter_of_finiteIndex`: if the image over $`K`
+  has finite index, the image over any finite extension $`L/K` is open.
+* {forward}`TauCeti.range_localCyclotomicCharacter_le_ratPadic`: the comparison with
+  $`\mathbb{Q}_p`; the cyclotomic image of a finite extension $`K` of $`\mathbb{Q}_p` has relative
+  index dividing $`[K : \mathbb{Q}_p]` in the image of $`G_{\mathbb{Q}_p}`.
+* {forward}`TauCeti.isOpen_range_localCyclotomicCharacter`: that image is an open subgroup of
+  $`\mathbb{Z}_p^x`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter IV, §4.
+* J.-P. Serre, _Local Fields_, Chapter IV, §4.
 -/
 
 public section
@@ -71,8 +78,9 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K]
 
-/-- **The cyclotomic character at the separable closure.** The cyclotomic character of
-`g ∈ Gal(AlgebraicClosure K/K)` is that of its restriction to the separable closure. -/
+/-- *The cyclotomic character at the separable closure.* The cyclotomic character of
+$`g \in \operatorname{Gal}(\operatorname{AlgebraicClosure}(K)/K)` is that of its restriction to the
+separable closure. -/
 @[simp]
 theorem cyclotomicCharacter_absoluteGaloisGroupRestrictEquiv (g : Field.absoluteGaloisGroup K) :
     cyclotomicCharacter (SeparableClosure K) p
@@ -89,8 +97,8 @@ theorem cyclotomicCharacter_absoluteGaloisGroupRestrictEquiv (g : Field.absolute
 variable (L : Type*) [Field L] [Algebra K L] (σ : L →ₐ[K] SeparableClosure K)
   [FiniteDimensional K L]
 
-/-- **The cyclotomic character along a finite extension.** For `L/K` finite embedded in `Kˢ` by
-`σ`, the cyclotomic character of `τ ∈ G_L` is that of its image in `G_K`. -/
+/-- *The cyclotomic character along a finite extension.* For $`L/K` finite embedded in $`K^s` by
+{lean}`σ`, the cyclotomic character of $`\tau \in G_L` is that of its image in $`G_K`. -/
 theorem localCyclotomicCharacter_absoluteGaloisGroupExtend (τ : Field.absoluteGaloisGroup L) :
     localCyclotomicCharacter p K (absoluteGaloisGroupExtend K L σ τ) =
       localCyclotomicCharacter p L τ := by
@@ -102,8 +110,8 @@ theorem localCyclotomicCharacter_absoluteGaloisGroupExtend (τ : Field.absoluteG
     fun H i ↦ let ⟨ζ, hζ⟩ := H i
       ⟨_, hζ.map_of_injective (separableClosureRingEquiv K L σ).symm.injective⟩
 
-/-- **The cyclotomic character of `G_L` is that of `G_K` read through
-`absoluteGaloisGroupExtend K L σ`.** -/
+/-- *The cyclotomic character of $`G_L` is that of $`G_K` read through
+{lean}`absoluteGaloisGroupExtend K L σ`.* -/
 @[simp]
 theorem localCyclotomicCharacter_comp_absoluteGaloisGroupExtend :
     (localCyclotomicCharacter p K).comp (absoluteGaloisGroupExtend K L σ) =
@@ -113,9 +121,9 @@ theorem localCyclotomicCharacter_comp_absoluteGaloisGroupExtend :
 /-! ### The cyclotomic image along a finite extension -/
 
 omit [FiniteDimensional K L] in
-/-- **The cyclotomic image of `G_L` has index dividing `[L : K]` in that of `G_K`**, for a
-separable extension `L/K`: when it is finite, it is the image of the subgroup `G_L` of `G_K`, which
-has index `[L : K]`; otherwise `[L : K] = 0` by convention. -/
+/-- *The cyclotomic image of $`G_L` has index dividing $`[L : K]` in that of $`G_K`*, for a
+separable extension $`L/K`: when it is finite, it is the image of the subgroup $`G_L` of $`G_K`,
+which has index $`[L : K]`; otherwise $`[L : K] = 0` by convention. -/
 theorem relIndex_range_localCyclotomicCharacter_dvd_finrank [Algebra.IsSeparable K L] :
     (localCyclotomicCharacter p L).range.relIndex (localCyclotomicCharacter p K).range ∣
       Module.finrank K L := by
@@ -132,8 +140,8 @@ theorem relIndex_range_localCyclotomicCharacter_dvd_finrank [Algebra.IsSeparable
       (le_sup_left (a := (absoluteGaloisGroupExtend K L IsSepClosed.lift).range)
         (b := (localCyclotomicCharacter p K).ker))
 
-/-- If the cyclotomic image over `K` has finite index in `ℤ_pˣ`, the image over any finite
-extension `L/K` is open. Only the separable part of the extension changes the image. -/
+/-- If the cyclotomic image over {lean}`K` has finite index in $`\mathbb{Z}_p^x`, the image over any
+finite extension $`L/K` is open. Only the separable part of the extension changes the image. -/
 theorem isOpen_range_localCyclotomicCharacter_of_finiteIndex
     [hK : (localCyclotomicCharacter p K).range.FiniteIndex] :
     IsOpen ((localCyclotomicCharacter p L).range : Set ℤ_[p]ˣ) := by
@@ -147,12 +155,12 @@ theorem isOpen_range_localCyclotomicCharacter_of_finiteIndex
   exact Subgroup.isOpen_of_isClosed_of_finiteIndex _
     (isClosed_range_localCyclotomicCharacter p (separableClosure K L))
 
-/-! ### The cyclotomic image of a finite extension of `ℚ_p` -/
+/-! ### The cyclotomic image of a finite extension of $`\mathbb{Q}_p` -/
 
 variable [Algebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
 
-/-- **The cyclotomic image of a finite extension `K` of `ℚ_p` inside that of `G_{ℚ_p}`**: it is a
-subgroup of relative index dividing `[K : ℚ_p]`. -/
+/-- *The cyclotomic image of a finite extension {lean}`K` of $`\mathbb{Q}_p` inside that of
+$`G_{\mathbb{Q}_p}`*: it is a subgroup of relative index dividing $`[K : \mathbb{Q}_p]`. -/
 theorem range_localCyclotomicCharacter_le_ratPadic :
     (localCyclotomicCharacter p K).range ≤ (localCyclotomicCharacter p ℚ_[p]).range ∧
       (localCyclotomicCharacter p K).range.relIndex (localCyclotomicCharacter p ℚ_[p]).range ∣
@@ -160,8 +168,9 @@ theorem range_localCyclotomicCharacter_le_ratPadic :
   ⟨range_localCyclotomicCharacter_le_range p ℚ_[p] K,
     relIndex_range_localCyclotomicCharacter_dvd_finrank p ℚ_[p] K⟩
 
-/-- **The cyclotomic image of a finite extension `K` of `ℚ_p` is open in `ℤ_pˣ`**: it is closed,
-and its index divides `[K : ℚ_p]` since the cyclotomic character of `G_{ℚ_p}` is surjective. -/
+/-- *The cyclotomic image of a finite extension {lean}`K` of $`\mathbb{Q}_p` is open in
+$`\mathbb{Z}_p^x`*: it is closed, and its index divides $`[K : \mathbb{Q}_p]` since the cyclotomic
+character of $`G_{\mathbb{Q}_p}` is surjective. -/
 theorem isOpen_range_localCyclotomicCharacter :
     IsOpen ((localCyclotomicCharacter p K).range : Set ℤ_[p]ˣ) := by
   have : (localCyclotomicCharacter p ℚ_[p]).range.FiniteIndex := by

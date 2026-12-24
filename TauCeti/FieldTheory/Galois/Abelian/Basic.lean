@@ -8,31 +8,36 @@ module
 public import Mathlib.FieldTheory.Galois.Abelian
 public import Mathlib.GroupTheory.Abelianization.Defs
 import TauCeti.GroupTheory.Abelianization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutativity of Galois groups
 
 Commutativity of the Galois group of a Galois extension passes to every subextension. The theorem
-`TauCeti.commute_of_tower` expresses this with an explicit commutativity hypothesis, using
-Mathlib's `IsAbelianGalois.tower_bot`, and `TauCeti.algEquiv_commute_of_isAbelianGalois` reads an
-`IsAbelianGalois` instance as such an explicit hypothesis.
+{forward}`TauCeti.commute_of_tower` expresses this with an explicit commutativity hypothesis, using
+Mathlib's {name}`IsAbelianGalois.tower_bot`, and
+{forward}`TauCeti.algEquiv_commute_of_isAbelianGalois` reads an {name}`IsAbelianGalois` instance as
+such an explicit hypothesis.
 
-The file also extends Mathlib's `IsAbelianGalois.sup` from two subextensions to an arbitrary
+The file also extends Mathlib's {name}`IsAbelianGalois.sup` from two subextensions to an arbitrary
 family: a compositum of abelian Galois subextensions is abelian Galois.
 
 A separable quadratic extension is abelian, its Galois group being cyclic of order two:
-`Algebra.IsQuadraticExtension.isAbelianGalois`.
+{forward}`Algebra.IsQuadraticExtension.isAbelianGalois`.
 
-For a subgroup `H` of `Gal(L/K)` whose fixed field is abelian over `K`, the restriction of
-`σ ∈ Gal(L/K)` to that fixed field has trivial image in the abelianization exactly when `σ ∈ H`.
+For a subgroup $`H` of $`\operatorname{Gal}(L/K)` whose fixed field is abelian over $`K`, the
+restriction of $`\sigma \in \operatorname{Gal}(L/K)` to that fixed field has trivial image in the
+abelianization exactly when $`\sigma \in H`.
 
 ## Main results
 
-* `TauCeti.commute_of_tower`
-* `TauCeti.algEquiv_commute_of_isAbelianGalois`
-* `TauCeti.abelianization_of_restrictNormalHom_fixedField_eq_one_iff`
-* `IntermediateField.isAbelianGalois_iSup`
-* `Algebra.IsQuadraticExtension.isAbelianGalois`
+* {forward}`TauCeti.commute_of_tower`
+* {forward}`TauCeti.algEquiv_commute_of_isAbelianGalois`
+* {forward}`TauCeti.abelianization_of_restrictNormalHom_fixedField_eq_one_iff`
+* {forward}`IntermediateField.isAbelianGalois_iSup`
+* {forward}`Algebra.IsQuadraticExtension.isAbelianGalois`
 -/
 
 public section
@@ -42,9 +47,9 @@ namespace TauCeti
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [IsGalois K L]
 
 open scoped IsMulCommutative in
-/-- **Commutativity of the Galois group passes down a field tower.** Every subextension of an
-abelian extension is abelian, so a proof that `Gal(L/K)` is commutative is already a proof that
-`Gal(M/K)` is for every field `M` in a tower under `L`. -/
+/-- *Commutativity of the Galois group passes down a field tower.* Every subextension of an abelian
+extension is abelian, so a proof that $`\operatorname{Gal}(L/K)` is commutative is already a proof
+that $`\operatorname{Gal}(M/K)` is for every field {lean}`M` in a tower under {lean}`L`. -/
 theorem commute_of_tower {M : Type*} [Field M] [Algebra K M] [Algebra M L]
     [IsScalarTower K M L] (hab : ∀ σ τ : L ≃ₐ[K] L, Commute σ τ)
     (σ τ : M ≃ₐ[K] M) :
@@ -56,17 +61,18 @@ theorem commute_of_tower {M : Type*} [Field M] [Algebra K M] [Algebra M L]
 
 omit [IsGalois K L] in
 open scoped IsMulCommutative in
-/-- **The automorphisms of an abelian Galois extension commute.** This is the explicit
+/-- *The automorphisms of an abelian Galois extension commute.* This is the explicit
 commutativity hypothesis taken by constructions on a general Galois group, such as the
-ideal-theoretic Artin map, obtained from an `IsAbelianGalois` instance. -/
+ideal-theoretic Artin map, obtained from an {name}`IsAbelianGalois` instance. -/
 theorem algEquiv_commute_of_isAbelianGalois [IsAbelianGalois K L] :
     ∀ σ τ : L ≃ₐ[K] L, Commute σ τ :=
   Commute.all
 
 omit [IsGalois K L] in
-/-- **Trivial abelianized restriction to a fixed field.** Let `L/K` be finite and `H` a subgroup
-of `Gal(L/K)` whose fixed field is abelian over `K`. The restriction of `σ ∈ Gal(L/K)` to the
-fixed field of `H` has trivial image in the abelianization exactly when `σ ∈ H`. -/
+/-- *Trivial abelianized restriction to a fixed field.* Let $`L/K` be finite and {lean}`H` a
+subgroup of $`\operatorname{Gal}(L/K)` whose fixed field is abelian over {lean}`K`. The restriction
+of $`\sigma \in \operatorname{Gal}(L/K)` to the fixed field of {lean}`H` has trivial image in the
+abelianization exactly when $`\sigma \in H`. -/
 theorem abelianization_of_restrictNormalHom_fixedField_eq_one_iff [FiniteDimensional K L]
     (H : Subgroup Gal(L/K)) [IsAbelianGalois K (IntermediateField.fixedField H)]
     (σ : Gal(L/K)) :
@@ -99,8 +105,8 @@ private theorem mul_apply_eq_mul_apply_of_isAbelianGalois {ι : Type*}
   have h := congrArg (fun ρ : Gal(E'/K) ↦ ((ρ ⟨_, hx'⟩ : ↥(⨆ i, E i)) : Ω)) hcomm
   simpa only [AlgEquiv.restrictNormalHom_apply, AlgEquiv.restrictNormal_commutes] using h
 
-/-- **The compositum of abelian Galois subextensions is abelian Galois.** This extends
-`IsAbelianGalois.sup` from two subextensions to an arbitrary family. -/
+/-- *The compositum of abelian Galois subextensions is abelian Galois.* This extends
+{name}`IsAbelianGalois.sup` from two subextensions to an arbitrary family. -/
 instance _root_.IntermediateField.isAbelianGalois_iSup {ι : Type*} (E : ι → IntermediateField K Ω)
     [∀ i, IsAbelianGalois K (E i)] : IsAbelianGalois K ↥(⨆ i, E i) := by
   -- It is Galois as a compositum of Galois extensions, and two automorphisms of it commute
@@ -121,7 +127,7 @@ end iSup
 
 end TauCeti
 
-/-- **A separable quadratic extension is abelian.** -/
+/-- *A separable quadratic extension is abelian.* -/
 instance Algebra.IsQuadraticExtension.isAbelianGalois (F K : Type*) [Field F] [Field K]
     [Algebra F K] [Algebra.IsQuadraticExtension F K] [Algebra.IsSeparable F K] :
     IsAbelianGalois F K :=

@@ -7,65 +7,69 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.LocalOrder
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.RatFunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical Weil differential of the rational function field
 
-The space of Weil differentials of the rational function field `k(x)` is one-dimensional over
-`k(x)`, so it has no canonical element until a normalization is chosen.  Stichtenoth pins one down
+The space of Weil differentials of the rational function field $`k(x)` is one-dimensional over
+$`k(x)`, so it has no canonical element until a normalization is chosen.  Stichtenoth pins one down
 by prescribing its divisor and one value of one local component: there is exactly one Weil
-differential `η` of `k(x) / k` with
+differential $`\eta` of $`k(x) / k` with
 
-`(η) = -2 · P_∞` and `η_{P_∞} (x⁻¹) = -1`,
+$`(\eta) = -2 \cdot P_{\infty}` and $`\eta_{P_{\infty}} (x^{-1}) = -1`,
 
-and it is the differential written `dx` in the classical language, whose local components are the
-residues `η_P (z) = res_P (z dx)`.  This is Stichtenoth,
-*Algebraic Function Fields and Codes*, 2nd ed., Proposition 1.7.4.  The identification with
+and it is the differential written $`dx` in the classical language, whose local components are the
+residues $`\eta_P(z) = \operatorname{res}_P(z\, dx)`.  This is Stichtenoth,
+_Algebraic Function Fields and Codes_, 2nd ed., Proposition 1.7.4.  The identification with
 residues at the rational places is in
-`TauCeti.FieldTheory.FunctionField.Differential.RatFunc.Residue`.
+{module -checked}`TauCeti.FieldTheory.FunctionField.Differential.RatFunc.Residue`.
 
 ## The construction
 
-The genus of `k(x)` is zero, so `-2 · P_∞` has degree `2g - 2` and lies in the canonical class
-(`TauCeti.divisorClass_neg_two_zsmul_ofPoint_infty`); every divisor of that class is the divisor
-of a nonzero Weil differential, which produces a differential `ω` with `(ω) = -2 · P_∞`.  Since
-`P_∞` is rational with uniformizer `x⁻¹`, the local-order characterization of
-`TauCeti.repartitionDualComponent_uniformizer_zpow_ne_zero` says that `ω_{P_∞}` does not kill
-`(x⁻¹) ^ (2 - 1) = x⁻¹`, so scaling `ω` by the constant `-(ω_{P_∞} (x⁻¹))⁻¹` — which does not
-move the divisor — normalizes that value to `-1`.  Uniqueness is one-dimensionality: a second such
-differential is `c · η`, the divisor condition forces `div c = 0`, hence `c ∈ k` by exactness of
-the constant field, and the normalization forces `c = 1`.
+The genus of $`k(x)` is zero, so $`-2 \cdot P_{\infty}` has degree $`2g - 2` and lies in the
+canonical class ({forward}`TauCeti.divisorClass_neg_two_zsmul_ofPoint_infty`); every divisor of that
+class is the divisor of a nonzero Weil differential, which produces a differential $`\omega` with
+$`(\omega) = -2 \cdot P_{\infty}`. Since $`P_{\infty}` is rational with uniformizer $`x^{-1}`, the
+local-order characterization of {name}`TauCeti.repartitionDualComponent_uniformizer_zpow_ne_zero`
+says that $`\omega_{P_{\infty}}` does not kill $`(x^{-1})^{2 - 1} = x^{-1}`, so scaling $`\omega` by
+the constant $`-(\omega_{P_{\infty}} (x^{-1}))^{-1}` — which does not move the divisor — normalizes
+that value to $`-1`. Uniqueness is one-dimensionality: a second such differential is
+$`c \cdot \eta`, the divisor condition forces $`\operatorname{div}(c) = 0`, hence $`c \in k` by
+exactness of the constant field, and the normalization forces $`c = 1`.
 
 ## The local components
 
-The values of `η` on the powers of `x` are the residues of `xⁿ dx`, that is `-1` for `n = -1` and
-`0` otherwise.  Three separate mechanisms produce them: for `n ≤ -2` the bound `(η) = -2 · P_∞`
-kills `xⁿ` at `P_∞`; for `n = -1` it is the normalization; and for `n ≥ 0` it is the abstract
-residue theorem `∑_P η_P (z) = 0`, whose other summands vanish because `xⁿ` is then a polynomial,
-hence regular at every finite place.
+The values of $`\eta` on the powers of $`x` are the residues of $`x^n dx`, that is $`-1` for
+$`n = -1` and $`0` otherwise. Three separate mechanisms produce them: for $`n \le -2` the bound
+$`(\eta) = -2 \cdot P_{\infty}` kills $`x^n` at $`P_{\infty}`; for $`n = -1` it is the
+normalization; and for $`n \ge 0` it is the abstract residue theorem $`\sum_P \eta_P (z) = 0`, whose
+other summands vanish because $`x^n` is then a polynomial, hence regular at every finite place.
 
 ## Main definitions
 
-* `TauCeti.ratFuncWeilDifferential`: the Weil differential `η` of Stichtenoth,
+* {forward}`TauCeti.ratFuncWeilDifferential`: the Weil differential $`\eta` of Stichtenoth,
   Proposition 1.7.4.
 
 ## Main results
 
-* `TauCeti.divisorClass_neg_two_zsmul_ofPoint_infty`: `-2 · P_∞` represents the canonical class
-  of `k(x)`.
-* `TauCeti.weilDifferentialDivisor_ratFuncWeilDifferential` and
-  `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_inv_X`: the two normalizing
-  properties `(η) = -2 · P_∞` and `η_{P_∞} (x⁻¹) = -1`.
-* `TauCeti.eq_ratFuncWeilDifferential`: **uniqueness** — they determine `η`.
-* `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_of_ne_infty`,
-  `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_algebraMap` and
-  `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_zpow`: the local components of `η`
-  vanish on the functions regular at a finite place and on the polynomials at infinity, and
-  `η_{P_∞} (xⁿ) = -1` for `n = -1` and `0` otherwise.
+* {forward}`TauCeti.divisorClass_neg_two_zsmul_ofPoint_infty`: $`-2 \cdot P_{\infty}` represents the
+  canonical class of $`k(x)`.
+* {forward}`TauCeti.weilDifferentialDivisor_ratFuncWeilDifferential` and
+  {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_inv_X`: the two normalizing
+  properties $`(\eta) = -2 \cdot P_{\infty}` and $`\eta_{P_{\infty}} (x^{-1}) = -1`.
+* {forward}`TauCeti.eq_ratFuncWeilDifferential`: *uniqueness* — they determine $`\eta`.
+* {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_of_ne_infty`,
+  {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_algebraMap` and
+  {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_zpow`: the local components of
+  $`\eta` vanish on the functions regular at a finite place and on the polynomials at infinity, and
+  $`\eta_{P_{\infty}} (x^n) = -1` for $`n = -1` and $`0` otherwise.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.7.4.
 -/
 
@@ -81,8 +85,9 @@ variable {k : Type*} [Field k]
 
 /-! ### The canonical class of the rational function field -/
 
-/-- **`-2 · P_∞` represents the canonical class of `k(x)`**: it has degree `-2 = 2g - 2` for the
-genus `g = 0` of the rational function field, and `ℓ(-2 · P_∞) ≥ 0 = g` is vacuous. -/
+/-- *$`-2 \cdot P_{\infty}` represents the canonical class of $`k(x)`*: it has degree $`-2 = 2g - 2`
+for the genus $`g = 0` of the rational function field, and
+$`\mathcal{l}(-2 \cdot P_{\infty}) \ge 0 = g` is vacuous. -/
 theorem divisorClass_neg_two_zsmul_ofPoint_infty (k : Type*) [Field k] :
     (Place.orderSystem (IsFunctionField.ratFunc k)).divisorClass
         ((-2 : ℤ) • WeilDivisor.ofPoint (Place.infty k)) =
@@ -92,11 +97,11 @@ theorem divisorClass_neg_two_zsmul_ofPoint_infty (k : Type*) [Field k] :
   rw [Divisor.degree_zsmul, Divisor.degree_ofPoint, Place.degree_infty]
   norm_num
 
-/-! ### The differential `η` -/
+/-! ### The differential $`\eta` -/
 
-/-- The normalized Weil differential of `k(x)` exists: this is the existence half of Stichtenoth,
-Proposition 1.7.4, in the proof-argument-free `IsGreatest` form that
-`TauCeti.ratFuncWeilDifferential` is defined from. -/
+/-- The normalized Weil differential of $`k(x)` exists: this is the existence half of Stichtenoth,
+Proposition 1.7.4, in the proof-argument-free {name}`IsGreatest` form that
+{forward}`TauCeti.ratFuncWeilDifferential` is defined from. -/
 private theorem exists_isGreatest_ratFuncWeilDifferential (k : Type*) [Field k] :
     ∃ ω : Module.Dual k ↥(repartitionSpace k (RatFunc k)),
       ω ∈ weilDifferentialSpace k (RatFunc k) ∧
@@ -137,40 +142,41 @@ private theorem exists_isGreatest_ratFuncWeilDifferential (k : Type*) [Field k] 
   · rw [repartitionDualComponent_repartitionDualMul_algebraMap, ← hv, smul_eq_mul, neg_mul,
       inv_mul_cancel₀ hne]
 
-/-- **The canonical Weil differential of the rational function field** (Stichtenoth,
-Proposition 1.7.4): the unique Weil differential `η` of `k(x) / k` with divisor `-2 · P_∞` whose
-local component at `P_∞` sends the uniformizer `x⁻¹` to `-1`.
+/-- *The canonical Weil differential of the rational function field* (Stichtenoth, Proposition
+1.7.4): the unique Weil differential $`\eta` of $`k(x) / k` with divisor $`-2 \cdot P_{\infty}`
+whose local component at $`P_{\infty}` sends the uniformizer $`x^{-1}` to $`-1`.
 
-Classically it is the differential `dx`, and its local components are the residues
-`η_P (z) = res_P (z dx)`; `TauCeti.eq_ratFuncWeilDifferential` is the uniqueness that makes the
-normalization meaningful. -/
+Classically it is the differential $`dx`, and its local components are the residues
+$`\eta_P(z) = \operatorname{res}_P(z\, dx)`; {forward}`TauCeti.eq_ratFuncWeilDifferential` is the
+uniqueness that makes the normalization meaningful. -/
 noncomputable def ratFuncWeilDifferential (k : Type*) [Field k] :
     Module.Dual k ↥(repartitionSpace k (RatFunc k)) :=
   (exists_isGreatest_ratFuncWeilDifferential k).choose
 
-/-- `η` is a Weil differential of `k(x) / k`. -/
+/-- $`\eta` is a Weil differential of $`k(x) / k`. -/
 theorem ratFuncWeilDifferential_mem (k : Type*) [Field k] :
     ratFuncWeilDifferential k ∈ weilDifferentialSpace k (RatFunc k) :=
   (exists_isGreatest_ratFuncWeilDifferential k).choose_spec.1
 
-/-- **`(η) = -2 · P_∞`**, in the form saying that `-2 · P_∞` is the greatest divisor bounding `η`
-(Stichtenoth, Proposition 1.7.4). -/
+/-- *$`(\eta) = -2 \cdot P_{\infty}`*, in the form saying that $`-2 \cdot P_{\infty}` is the
+greatest divisor bounding $`\eta` (Stichtenoth, Proposition 1.7.4). -/
 theorem isGreatest_ratFuncWeilDifferential (k : Type*) [Field k] :
     IsGreatest {D : Divisor k (RatFunc k) |
         ratFuncWeilDifferential k ∈ weilDifferentialFiltration D}
       ((-2 : ℤ) • WeilDivisor.ofPoint (Place.infty k)) :=
   (exists_isGreatest_ratFuncWeilDifferential k).choose_spec.2.1
 
-/-- **The normalization `η_{P_∞} (x⁻¹) = -1`** (Stichtenoth, Proposition 1.7.4).
+/-- *The normalization $`\eta_{P_{\infty}} (x^{-1}) = -1`* (Stichtenoth, Proposition 1.7.4).
 
-This is deliberately not `@[simp]`: `TauCeti.repartitionDualComponent_apply` already unfolds the
-left-hand side to `η (ι_{P_∞} x⁻¹)`, so tagging it would violate simp-normal form. -/
+This is deliberately not {attr}`@[simp]`: {name}`TauCeti.repartitionDualComponent_apply` already
+unfolds the left-hand side to $`\eta (\iota_{P_{\infty}} x^{-1})`, so tagging it would violate
+simp-normal form. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_inv_X (k : Type*) [Field k] :
     repartitionDualComponent (ratFuncWeilDifferential k) (Place.infty k)
       (RatFunc.X : RatFunc k)⁻¹ = -1 :=
   (exists_isGreatest_ratFuncWeilDifferential k).choose_spec.2.2
 
-/-- `η` is nonzero: its local component at `P_∞` takes the value `-1`. -/
+/-- $`\eta` is nonzero: its local component at $`P_{\infty}` takes the value $`-1`. -/
 theorem ratFuncWeilDifferential_ne_zero (k : Type*) [Field k] :
     ratFuncWeilDifferential k ≠ 0 := by
   intro h
@@ -178,8 +184,8 @@ theorem ratFuncWeilDifferential_ne_zero (k : Type*) [Field k] :
   rw [h, repartitionDualComponent_apply, LinearMap.zero_apply, eq_comm, neg_eq_zero] at this
   exact one_ne_zero this
 
-/-- **The divisor of the canonical Weil differential of `k(x)` is `-2 · P_∞`** (Stichtenoth,
-Proposition 1.7.4). -/
+/-- *The divisor of the canonical Weil differential of $`k(x)` is $`-2 \cdot P_{\infty}`*
+(Stichtenoth, Proposition 1.7.4). -/
 theorem weilDifferentialDivisor_ratFuncWeilDifferential (k : Type*) [Field k] :
     weilDifferentialDivisor (IsFunctionField.ratFunc k) isIntegrallyClosedIn_ratFunc
         (ratFuncWeilDifferential_mem k) (ratFuncWeilDifferential_ne_zero k) =
@@ -187,11 +193,11 @@ theorem weilDifferentialDivisor_ratFuncWeilDifferential (k : Type*) [Field k] :
   (isGreatest_weilDifferentialDivisor _ _ (ratFuncWeilDifferential_mem k)
     (ratFuncWeilDifferential_ne_zero k)).unique (isGreatest_ratFuncWeilDifferential k)
 
-/-- **Uniqueness in Stichtenoth, Proposition 1.7.4**: a Weil differential of `k(x)` with divisor
-`-2 · P_∞` whose local component at `P_∞` sends `x⁻¹` to `-1` is `η`.
+/-- *Uniqueness in Stichtenoth, Proposition 1.7.4*: a Weil differential of $`k(x)` with divisor
+$`-2 \cdot P_{\infty}` whose local component at $`P_{\infty}` sends $`x^{-1}` to $`-1` is $`\eta`.
 
 This is what makes the normalization meaningful: the two conditions of
-`TauCeti.ratFuncWeilDifferential` pin down a single differential. -/
+{name}`TauCeti.ratFuncWeilDifferential` pin down a single differential. -/
 theorem eq_ratFuncWeilDifferential {ω : Module.Dual k ↥(repartitionSpace k (RatFunc k))}
     (hgreat : IsGreatest {D : Divisor k (RatFunc k) | ω ∈ weilDifferentialFiltration D}
       ((-2 : ℤ) • WeilDivisor.ofPoint (Place.infty k)))
@@ -237,12 +243,12 @@ theorem eq_ratFuncWeilDifferential {ω : Module.Dual k ↥(repartitionSpace k (R
   rw [← hc, ← ha, hnorm]
   simp
 
-/-! ### The local components of `η` -/
+/-! ### The local components of $`\eta` -/
 
-/-- **The local components of `η` away from infinity kill every regular function**: the divisor of
-`η` is supported at `P_∞` alone, so `η_P` vanishes on the valuation ring of every other place
-(Stichtenoth, Proposition 1.7.4).  Classically this says that `z dx` has no residue at a finite
-place at which `z` is regular. -/
+/-- *The local components of $`\eta` away from infinity kill every regular function*: the divisor of
+$`\eta` is supported at $`P_{\infty}` alone, so $`\eta_P` vanishes on the valuation ring of every
+other place (Stichtenoth, Proposition 1.7.4). Classically this says that $`z\, dx` has no residue at
+a finite place at which {lean}`z` is regular. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_of_ne_infty {P : Place k (RatFunc k)}
     (hP : P ≠ Place.infty k) {z : RatFunc k} (hz : z ∈ P.integers) :
     repartitionDualComponent (ratFuncWeilDifferential k) P z = 0 := by
@@ -250,9 +256,9 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_of_ne_infty {P : Place 
   rw [WeilDivisor.coeff_zsmul, WeilDivisor.coeff_ofPoint_of_ne hP, mul_zero, WithZero.exp_zero]
   exact P.mem_integers_iff.mp hz
 
-/-- **A polynomial has no residue at infinity**: `η_{P_∞} (p) = 0` for every `p ∈ k[X]`.
+/-- *A polynomial has no residue at infinity*: $`\eta_{P_{\infty}} (p) = 0` for every $`p \in k[X]`.
 
-Classically this says that `p dx` is a regular differential on the affine line, so its only
+Classically this says that $`p\, dx` is a regular differential on the affine line, so its only
 residue — the one at infinity — must vanish. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_algebraMap (p : k[X]) :
     repartitionDualComponent (ratFuncWeilDifferential k) (Place.infty k)
@@ -269,8 +275,9 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_algebraMap (p : k[X]) :
     (ratFuncWeilDifferential_mem k) (algebraMap k[X] (RatFunc k) p)
   rwa [finsum_eq_single _ (Place.infty k) hzero] at hsum
 
-/-- **The local components of `η` on the powers of `x`** (Stichtenoth, Proposition 1.7.4): at the
-place at infinity, `η_{P_∞} (xⁿ) = -1` for `n = -1` and `0` otherwise — the residues of `xⁿ dx`. -/
+/-- *The local components of $`\eta` on the powers of $`x`* (Stichtenoth, Proposition 1.7.4): at the
+place at infinity, $`\eta_{P_{\infty}} (x^n) = -1` for $`n = -1` and $`0` otherwise — the residues
+of $`x^n dx`. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_zpow (k : Type*) [Field k] (n : ℤ) :
     repartitionDualComponent (ratFuncWeilDifferential k) (Place.infty k)
       ((RatFunc.X : RatFunc k) ^ n) = if n = -1 then -1 else 0 := by

@@ -13,37 +13,48 @@ public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.Algebra.GroupWithZero.Units.Finite
 import TauCeti.FieldTheory.Finite.Frobenius
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Frobenius bases and star-compatible lifts over finite fields
 
-For a finite field `K` of order `q = Nat.card K` and a commutative domain `L` over `K`, any
-`e ∈ L` with `e ^ q ^ 2 = e` and `e ^ q ≠ e` forms a `K`-basis `{1, e}` for `q ^ 2`-fixed points
-(`TauCeti.FiniteField.existsUnique_add_mul_of_pow_pow_eq_self`), with `q`-power action
-`m + n * e ↦ m + n * e ^ q` (`TauCeti.FiniteField.add_mul_pow_natCard`, in
-`TauCeti.FieldTheory.Finite.Frobenius`). Specializing to `ZMod p` gives `m, n < p`
-(`TauCeti.FiniteField.exists_natCast_add_natCast_mul_eq_of_pow_pow_eq_self`) and
-star-compatible lifts along `φ : R →+* L` from any `StarRing` `R`
-(`RingHom.exists_map_eq_and_map_star_eq_pow_of_pow_pow_eq_self`), the quadratic companion of the
-lifting of `p`-power fixed points `RingHom.exists_map_eq_and_map_star_eq_pow_of_pow_eq_self` in
-`TauCeti.FieldTheory.Finite.FrobeniusFixed`.
+For a finite field $`K` of order {forward_lean}`q = Nat.card K` and a commutative domain $`L` over
+$`K`, any $`e \in L` with $`e^{q^2} = e` and $`e^q \ne e` forms a $`K`-basis $`\{1, e\}` for
+$`q^2`-fixed points ({forward}`TauCeti.FiniteField.existsUnique_add_mul_of_pow_pow_eq_self`), with
+$`q`-power action $`m + n \cdot e \mapsto m + n \cdot e^q`
+({name}`TauCeti.FiniteField.add_mul_pow_natCard`, in
+{module}`TauCeti.FieldTheory.Finite.Frobenius`). Specializing to {forward_lean}`ZMod p` gives
+$`m, n < p` ({forward}`TauCeti.FiniteField.exists_natCast_add_natCast_mul_eq_of_pow_pow_eq_self`)
+and star-compatible lifts along a ring homomorphism $`\varphi \colon R \to L` from any
+{name}`StarRing` $`R` ({forward}`RingHom.exists_map_eq_and_map_star_eq_pow_of_pow_pow_eq_self`),
+the quadratic companion
+of the lifting of $`p`-power fixed points
+{name}`RingHom.exists_map_eq_and_map_star_eq_pow_of_pow_eq_self` in
+{module}`TauCeti.FieldTheory.Finite.FrobeniusFixed`.
 
 ## Main results
 
-* `TauCeti.FiniteField.existsUnique_add_mul_of_pow_pow_eq_self`:
-  unique `{1, e}` representation for `z ^ q ^ 2 = z` when `e ^ q ^ 2 = e` and `e ^ q ≠ e`.
-* `TauCeti.FiniteField.exists_natCast_add_natCast_mul_eq_of_pow_pow_eq_self`:
-  characteristic-`p` form with `m, n < p` and `m + n * e ^ p = z ^ p`.
-* `RingHom.exists_map_eq_and_map_star_eq_pow_of_pow_pow_eq_self`:
-  star-compatible lifting of `p ^ 2`-Frobenius fixed points along `φ : R →+* L`.
+* {forward}`TauCeti.FiniteField.existsUnique_add_mul_of_pow_pow_eq_self`:
+  unique $`\{1, e\}` representation for $`z^{q^2} = z` when $`e^{q^2} = e` and $`e^q \ne e`.
+* {forward}`TauCeti.FiniteField.exists_natCast_add_natCast_mul_eq_of_pow_pow_eq_self`:
+  characteristic-$`p` form with $`m, n < p` and $`m + n \cdot e^p = z^p`.
+* {forward}`RingHom.exists_map_eq_and_map_star_eq_pow_of_pow_pow_eq_self`: star-compatible lifting
+  of $`p^2`-Frobenius fixed points along a ring homomorphism $`\varphi` from $`R` to $`L`.
 
 ## Provenance
 
-Adapted from `New.QuadField.exists_map_eq_and_map_star_eq_pow` in
-`grh/src/Lib/General/NumberTheory/PadicLimitsValuation.lean` of https://github.com/lsernau/grh-lean
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `𝓞 (QuadField d)` and `Field k` (`p ≠ 2`) to arbitrary `[Semiring R] [StarRing R]`
-and commutative domains `L` over any finite field `K` (including characteristic `2`).
+Adapted from the source's quadratic-field lifting lemma in
+[grh/src/Lib/General/NumberTheory/PadicLimitsValuation.lean][PadicLimitsValuation] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from $`\mathcal{O}(\operatorname{QuadField}(d))` and {forward_lean}`Field k`
+($`p \ne 2`) to arbitrary {name}`Semiring` $`R` with {name}`StarRing` $`R` and commutative domains
+$`L` over any finite field $`K` (including characteristic $`2`).
+
+[PadicLimitsValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/PadicLimitsValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -54,9 +65,10 @@ section General
 
 variable {K L : Type*} [Field K] [Finite K] [CommRing L] [Algebra K L]
 
-/-- In a commutative domain `L` over a finite field `K` of cardinality `q`, any `e ∈ L` with
-`e ^ q ^ 2 = e` and `e ^ q ≠ e` forms a `K`-basis `{1, e}` for the `q ^ 2`-power fixed points:
-every `z ∈ L` with `z ^ q ^ 2 = z` is uniquely `algebraMap K L m + algebraMap K L n * e`. -/
+/-- In a commutative domain {lean}`L` over a finite field {lean}`K` of cardinality $`q`, any
+$`e \in L` with $`e^{q^2} = e` and $`e^q \ne e` forms a {lean}`K`-basis $`\{1, e\}` for the
+$`q^2`-power fixed points: every $`z \in L` with $`z^{q^2} = z` is uniquely
+$`\operatorname{algebraMap}_{K,L}(m) + \operatorname{algebraMap}_{K,L}(n) \cdot e`. -/
 theorem existsUnique_add_mul_of_pow_pow_eq_self [IsDomain L] {e z : L}
     (he₂ : e ^ Nat.card K ^ 2 = e) (he : e ^ Nat.card K ≠ e) (hz : z ^ Nat.card K ^ 2 = z) :
     ∃! mn : K × K, algebraMap K L mn.1 + algebraMap K L mn.2 * e = z := by
@@ -100,8 +112,8 @@ section CharP
 
 variable {L : Type*} [CommRing L] [IsDomain L] {p : ℕ} [CharP L p]
 
-/-- In a commutative domain `L` of characteristic `p`, if `e ^ p ^ 2 = e`, `e ^ p ≠ e`, and
-`z ^ p ^ 2 = z`, then `z = m + n * e` and `z ^ p = m + n * e ^ p` for some `m, n < p`. -/
+/-- In a commutative domain {lean}`L` of characteristic {lean}`p`, if $`e^{p^2} = e`, $`e^p \ne e`,
+and $`z^{p^2} = z`, then $`z = m + n \cdot e` and $`z^p = m + n \cdot e^p` for some $`m, n < p`. -/
 theorem exists_natCast_add_natCast_mul_eq_of_pow_pow_eq_self {e z : L}
     (he₂ : e ^ p ^ 2 = e) (he : e ^ p ≠ e) (hz : z ^ p ^ 2 = z) :
     ∃ m n : ℕ, m < p ∧ n < p ∧ (m : L) + (n : L) * e = z ∧ (m : L) + (n : L) * e ^ p = z ^ p := by
@@ -125,9 +137,10 @@ namespace RingHom
 
 variable {R L : Type*} [Semiring R] [StarRing R] [CommRing L] [IsDomain L] {p : ℕ} [CharP L p]
 
-/-- Lifting a `p ^ 2`-Frobenius fixed point `z` along a ring homomorphism `φ : R →+* L` from a
-`StarRing` `R`: if `β ∈ R` maps to an element of `L` with `φ β ^ p ^ 2 = φ β`, `φ β ^ p ≠ φ β`,
-and `φ (star β) = φ β ^ p`, then `z` lifts to `a ∈ R` with `φ (star a) = z ^ p`. -/
+/-- Lifting a $`p^2`-Frobenius fixed point {lean}`z` along a ring homomorphism {lean}`φ : R →+* L`
+from a {name}`StarRing` {lean}`R`: if $`\beta \in R` maps to an element of {lean}`L` with
+{lean}`φ β ^ p ^ 2 = φ β`, {lean}`φ β ^ p ≠ φ β`, and {lean}`φ (star β) = φ β ^ p`, then {lean}`z`
+lifts to $`a \in R` with $`\varphi(\operatorname{star}(a)) = z^p`. -/
 theorem exists_map_eq_and_map_star_eq_pow_of_pow_pow_eq_self (φ : R →+* L) {β : R}
     (hβ₂ : φ β ^ p ^ 2 = φ β) (hβ : φ β ^ p ≠ φ β) (hβ_star : φ (star β) = φ β ^ p)
     {z : L} (hz : z ^ p ^ 2 = z) :

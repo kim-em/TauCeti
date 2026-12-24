@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of the linear factors over a finite field
 
-Over a finite field `K` with `q` elements, the polynomial `X ^ q - X` is monic of degree `q` and
-has every element of `K` as a simple root (`FiniteField.roots_X_pow_card_sub_X`), so it is the
-product of the linear factors `X - a` over all `a : K`.
+Over a finite field $`K` with $`q` elements, the polynomial $`X^q - X` is monic of degree $`q` and
+has every element of $`K` as a simple root ({name}`FiniteField.roots_X_pow_card_sub_X`), so it is
+the product of the linear factors $`X - a` over all $`a : K`.
 
 ## Main results
 
-* `TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`: `∏ a : K, (X - a) = X ^ q - X`.
+* {forward}`TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`:
+  $`\prod_{a \in K} (X - a) = X^q - X`.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace TauCeti.FiniteField
 
 variable (K : Type*) [Field K] [Fintype K]
 
-/-- Over a finite field `K` with `q` elements, `X ^ q - X` is the product of the linear factors
-`X - a` over all `a : K`. -/
+/-- Over a finite field {lean}`K` with $`q` elements, $`X^q - X` is the product of the linear
+factors $`X - a` over all $`a : K`. -/
 theorem prod_X_sub_C_eq_X_pow_card_sub_X :
     ∏ a : K, (X - C a) = (X ^ Fintype.card K - X : K[X]) := by
   have hcard : 1 < Fintype.card K := Fintype.one_lt_card

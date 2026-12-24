@@ -11,34 +11,38 @@ public import TauCeti.RingTheory.Polynomial.FamilyLimit.Module
 import TauCeti.Algebra.Polynomial.Module.Regular
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # Inverse limits of module quotients along a family of polynomials: checks
 
-Over `ℤ`, for the polynomial module `ℤ[q]` of `M = ℤ` and the powers `(q - 1) ^ n`:
+Over $`\mathbb{Z}`, for the polynomial module $`\mathbb{Z}[q]` of $`M = \mathbb{Z}` and the powers
+$`(q - 1)^n`:
 
-* the vector `q - 1` lies in `(q - 1) ℤ[q]` but not in `(q - 1) ^ 2 ℤ[q]`, so the quotient modulo
-  `q - 1` kills it and identifies the vectors `q` and `1`, while modulo `(q - 1) ^ 2` it stays
-  nonzero;
-* the compatible families admit the truncated geometric jets `∑_{k < n} (q - 1) ^ k`, and reject
-  the constants `n` modulo `(q - 1) ^ n`, which disagree at nested powers, and the isolated first
-  jet `q - 1` at `(q - 1) ^ 2`, although all its root values agree;
-* in the action of the limit of the rings `ℤ[q]/(q - 1) ^ n` on the limit of the modules, the
-  image of the polynomial constant `2` under `PolyFamilyLimit.fromPoly` sends the image of the
-  constant vector `3` to the image of `6`;
-* an element of the limit whose coordinate modulo `(q - 1) ^ n` vanishes is `(q - 1) ^ n` times an
-  element of the limit, as the product of two powers is a power and the monic `(q - 1) ^ n` acts
-  injectively on `ℤ[q]`.
-* the map of limits induced by multiplication by `q` on `ℤ[q]` sends the image of the constant
-  vector `3` to the image of the degree-one vector `3q`.
+* the vector $`q - 1` lies in $`(q - 1) \mathbb{Z}[q]` but not in $`(q - 1)^2 \mathbb{Z}[q]`, so the
+  quotient modulo $`q - 1` kills it and identifies the vectors $`q` and $`1`, while modulo
+  $`(q - 1)^2` it stays nonzero;
+* the compatible families admit the truncated geometric jets $`\sum_{k < n} (q - 1)^k`, and reject
+  the constants $`n` modulo $`(q - 1)^n`, which disagree at nested powers, and the isolated first
+  jet $`q - 1` at $`(q - 1)^2`, although all its root values agree;
+* in the action of the limit of the rings $`\mathbb{Z}[q]/(q - 1)^n` on the limit of the modules,
+  the image of the polynomial constant $`2` under
+  {name (full := TauCeti.PolyFamilyLimit.fromPoly)}`PolyFamilyLimit.fromPoly` sends the image of the
+  constant vector $`3` to the image of $`6`;
+* an element of the limit whose coordinate modulo $`(q - 1)^n` vanishes is $`(q - 1)^n` times an
+  element of the limit, as the product of two powers is a power and the monic $`(q - 1)^n` acts
+  injectively on $`\mathbb{Z}[q]`.
+* the map of limits induced by multiplication by $`q` on $`\mathbb{Z}[q]` sends the image of the
+  constant vector $`3` to the image of the degree-one vector $`3q`.
 
-For any family, `simp`, given the divisibility `g i ∣ g j`, computes the reduction of the
-coordinate at `j` of a scalar multiple `a • x` as the product of the coordinates of `a` and `x` at
-`i`, and the elements with a vanishing coordinate form a submodule over the limit ring.
+For any family, {tactic}`simp`, given the divisibility $`g i \mid g j`, computes the reduction of
+the coordinate at $`j` of a scalar multiple $`a \cdot x` as the product of the coordinates of $`a`
+and $`x` at $`i`, and the elements with a vanishing coordinate form a submodule over the limit ring.
 
-For the identity of `ℤ[q]`, the identification of `ℤ[q]/(q - 1)` with the quotient of the module
-`ℤ[q]` by `q - 1` sends the residue of `q` to the class of `q`, and for any family, the
-identification of the limit ring with the limit of the module `ℤ[q]` sends the image of a polynomial
-to the image of the same polynomial.
+For the identity of $`\mathbb{Z}[q]`, the identification of $`\mathbb{Z}[q]/(q - 1)` with the
+quotient of the module $`\mathbb{Z}[q]` by $`q - 1` sends the residue of $`q` to the class of $`q`,
+and for any family, the identification of the limit ring with the limit of the module
+$`\mathbb{Z}[q]` sends the image of a polynomial to the image of the same polynomial.
 -/
 
 public section
@@ -47,16 +51,16 @@ open Polynomial PolynomialModule
 
 namespace TauCeti.Examples
 
-/-- The vector `q - 1` of `ℤ[q]` lies in `(q - 1) ℤ[q]`: it is `q - 1` times the constant
-vector `1`. -/
+/-- The vector $`q - 1` of $`\mathbb{Z}[q]` lies in $`(q - 1) \mathbb{Z}[q]`: it is $`q - 1` times
+the constant vector $`1`. -/
 theorem single_one_sub_single_zero_mem_span_smul_top :
     (single ℤ 1 1 - single ℤ 0 1 : PolynomialModule ℤ ℤ) ∈
       Ideal.span {(X - 1 : ℤ[X])} • (⊤ : Submodule ℤ[X] (PolynomialModule ℤ ℤ)) :=
   Submodule.mem_span_singleton_smul_top_iff.2
     ⟨single ℤ 0 1, equivPolynomialSelf.injective <| by simp [monomial_one_one_eq_X]⟩
 
-/-- The vector `q - 1` of `ℤ[q]` does not lie in `(q - 1) ^ 2 ℤ[q]`, as `(q - 1) ^ 2` does not
-divide `q - 1`. -/
+/-- The vector $`q - 1` of $`\mathbb{Z}[q]` does not lie in $`(q - 1)^2 \mathbb{Z}[q]`, as
+$`(q - 1)^2` does not divide $`q - 1`. -/
 theorem single_one_sub_single_zero_notMem_span_sq_smul_top :
     (single ℤ 1 1 - single ℤ 0 1 : PolynomialModule ℤ ℤ) ∉
       Ideal.span {((X - 1) ^ 2 : ℤ[X])} • (⊤ : Submodule ℤ[X] (PolynomialModule ℤ ℤ)) := by

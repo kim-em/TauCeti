@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.SetTheory.Forcing.LtPartialFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regression examples: partial functions of size less than `κ`
+# Regression examples: partial functions of size less than $`\kappa`
 
-* The collapse of the reals to `ℵ₁`, by countable partial functions from `ω₁` to `ℕ → Bool`, is
-  countably closed, and its range requirements are dense.
-* For the finite cardinal `κ = 2`, whose conditions decide at most one coordinate, the conditions
-  `{0 ↦ true}` and `{1 ↦ true}` agree but have no common strengthening. So the hypothesis
-  `ℵ₀ ≤ κ` of `TauCeti.Forcing.LtPartialFunction.exists_le_le_iff_agree` cannot be dropped.
+* The collapse of the reals to {forward_lean}`ℵ₁`, by countable partial functions from $`\omega_1`
+  to {lean}`ℕ → Bool`, is countably closed, and its range requirements are dense.
+* For the finite cardinal $`\kappa = 2`, whose conditions decide at most one coordinate, the
+  conditions $`\{0 \mapsto \mathrm{true}\}` and $`\{1 \mapsto \mathrm{true}\}` agree but have no
+  common strengthening. So the hypothesis $`\aleph_0 \le \kappa` of
+  {name}`TauCeti.Forcing.LtPartialFunction.exists_le_le_iff_agree` cannot be dropped.
 -/
 
 open Cardinal TauCeti.Forcing LtPartialFunction

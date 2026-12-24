@@ -10,52 +10,58 @@ public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 public import Mathlib.RingTheory.LaurentSeries
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.RingTheory.Valuation.Discrete.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No coefficient field over the constants at an inseparable residue field
 
-At a place `P` of `F / k` whose residue field `F_P` is separable over `k`, the completed valuation
-ring `𝒪̂_P` contains a unique copy of `F_P` over `k` lifting the residue field
-(`TauCeti.Place.completionResidueFieldSection`), and a uniformizer identifies `𝒪̂_P` with
-`F_P[[T]]` and the completion `F̂_P` with `F_P((T))` over `k`
-(`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`,
-`TauCeti.Place.completionEquivLaurentSeriesResidueField`). This file shows that the separability
-hypothesis of these constructions cannot be dropped.
+At a place $`P` of $`F / k` whose residue field $`F_P` is separable over $`k`, the completed
+valuation ring $`\hat{\mathcal{O}}_P` contains a unique copy of $`F_P` over $`k` lifting the residue
+field ({name}`TauCeti.Place.completionResidueFieldSection`), and a uniformizer identifies
+$`\hat{\mathcal{O}}_P` with $`F_P[[T]]` and the completion $`\hat{F}_P` with $`F_P((T))` over $`k`
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.CoefficientField")}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`,
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.CoefficientField")}`TauCeti.Place.completionEquivLaurentSeriesResidueField`).
+This file shows that the separability hypothesis of these constructions cannot be dropped.
 
-Let `k` have characteristic `p`, let `c ∈ k`, and let `z ∈ F` be such that `z ^ p - c` has
-positive order at `P`, not divisible by `p`. Then the value `z(P)` is a `p`-th root of `c` in
-`F_P`, but `c` has no `p`-th root in `F̂_P`: if `b ^ p = c`, then `z ^ p - c = (z - b) ^ p` would
-have order divisible by `p`. So there is no `k`-algebra map `F_P → F̂_P` at all, and in particular
-no coefficient field over `k` and no `k`-linear identification of `𝒪̂_P` with `F_P[[T]]` or of
-`F̂_P` with `F_P((T))`; the residue field `F_P` is inseparable over `k`.
+Let $`k` have characteristic $`p`, let $`c \in k`, and let $`z \in F` be such that $`z^p - c` has
+positive order at $`P`, not divisible by $`p`. Then the value $`z(P)` is a $`p`-th root of $`c` in
+$`F_P`, but $`c` has no $`p`-th root in $`\hat{F}_P`: if $`b^p = c`, then $`z^p - c = (z - b)^p`
+would have order divisible by $`p`. So there is no $`k`-algebra map $`F_P \to \hat{F}_P` at all, and
+in particular no coefficient field over $`k` and no $`k`-linear identification of
+$`\hat{\mathcal{O}}_P` with $`F_P[[T]]` or of $`\hat{F}_P` with $`F_P((T))`; the residue field
+$`F_P` is inseparable over $`k`.
 
-The hypotheses hold over every imperfect field. If `a ∈ k` is not a `p`-th power, the polynomial
-`X ^ p - a` is irreducible, and at its place on `k(x)` the function `x ^ p - a` is a prime element.
-For example, `a` may be the variable of `k = 𝔽_p(a)` (`TauCeti.ratFunc_pow_ne_X`). Expansions and
-residues at places with inseparable residue field therefore cannot be set up over `k` in the way
-they are at places with separable residue field. A coefficient field that is only linear over the
-prime field still exists (`TauCeti.Place.exists_completionResidueFieldSection`), and through it
-`𝒪̂_P` and `F̂_P` are still isomorphic to `F_P[[T]]` and `F_P((T))` as rings
-(`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`,
-`TauCeti.Place.completionEquivLaurentSeriesOfSection`).
+The hypotheses hold over every imperfect field. If $`a \in k` is not a $`p`-th power, the polynomial
+$`X^p - a` is irreducible, and at its place on $`k(x)` the function $`x^p - a` is a prime element.
+For example, $`a` may be the variable of $`k = \mathbb{F}_p(a)`
+({name (scope := "TauCeti.FieldTheory.RatFunc.Valuation")}`TauCeti.ratFunc_pow_ne_X`). Expansions
+and residues at places with inseparable residue field therefore cannot be set up over $`k` in the
+way they are at places with separable residue field. A coefficient field that is only linear over
+the prime field still exists ({name}`TauCeti.Place.exists_completionResidueFieldSection`), and
+through it $`\hat{\mathcal{O}}_P` and $`\hat{F}_P` are still isomorphic to $`F_P[[T]]` and
+$`F_P((T))` as rings
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.CoefficientField")}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`,
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.CoefficientField")}`TauCeti.Place.completionEquivLaurentSeriesOfSection`).
 
 ## Main results
 
-* `TauCeti.Place.pow_ne_algebraMap_completion`: `c` has no `p`-th root in `F̂_P`.
-* `TauCeti.Place.isEmpty_algHom_residueField_completion`: there is no `k`-algebra map
-  `F_P → F̂_P`.
-* `TauCeti.Place.not_isSeparable_residueField`: `F_P` is not separable over `k`.
-* `TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries` and
-  `TauCeti.Place.isEmpty_completion_algEquiv_laurentSeries`: `𝒪̂_P` is not `k`-isomorphic to
-  `F_P[[T]]`, and `F̂_P` is not `k`-isomorphic to `F_P((T))`.
-* `TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries_adicOfIrreducible_X_pow_sub_C`:
-  the example of the place of an irreducible `X ^ p - a` on `k(x)`.
+* {forward}`TauCeti.Place.pow_ne_algebraMap_completion`: $`c` has no $`p`-th root in $`\hat{F}_P`.
+* {forward}`TauCeti.Place.isEmpty_algHom_residueField_completion`: there is no $`k`-algebra map
+  $`F_P \to \hat{F}_P`.
+* {forward}`TauCeti.Place.not_isSeparable_residueField`: $`F_P` is not separable over $`k`.
+* {forward}`TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries` and
+  {forward}`TauCeti.Place.isEmpty_completion_algEquiv_laurentSeries`: $`\hat{\mathcal{O}}_P` is not
+  $`k`-isomorphic to $`F_P[[T]]`, and $`\hat{F}_P` is not $`k`-isomorphic to $`F_P((T))`.
+* {forward}`TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries_adicOfIrreducible_X_pow_sub_C`:
+  the example of the place of an irreducible $`X^p - a` on $`k(x)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2, where the constant field is perfect throughout.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter II, §4.
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter II, §4.
 -/
 
 public section
@@ -66,9 +72,9 @@ namespace TauCeti.Place
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] (P : Place k F) {p : ℕ} [ExpChar k p]
 
-/-- **No `p`-th root of `c` in the completion.** If `z ^ p - c` has order at `P` not divisible
-by `p`, then the constant `c` is not a `p`-th power in `F̂_P`: otherwise `z ^ p - c = (z - b) ^ p`
-there. -/
+/-- *No {lean}`p`-th root of {lean}`c` in the completion.* If $`z^p - c` has order at {lean}`P` not
+divisible by {lean}`p`, then the constant {lean}`c` is not a {lean}`p`-th power in $`\hat{F}_P`:
+otherwise $`z^p - c = (z - b)^p` there. -/
 theorem pow_ne_algebraMap_completion {z : F} {c : k}
     (hz : ¬(p : ℤ) ∣ P.ord (z ^ p - algebraMap k F c)) (b : P.Completion) :
     b ^ p ≠ algebraMap k P.Completion c := by
@@ -80,8 +86,8 @@ theorem pow_ne_algebraMap_completion {z : F} {c : k}
   exact Valuation.natCast_dvd_ord_pow_sub_pow _ p _ _
 
 omit [ExpChar k p] in
-/-- If `z ^ n - c` vanishes at `P`, then `z` is regular at `P` and its value there is an `n`-th
-root of `c` in the residue field. -/
+/-- If $`z^n - c` vanishes at {lean}`P`, then {lean}`z` is regular at {lean}`P` and its value there
+is an {lean}`n`-th root of {lean}`c` in the residue field. -/
 private theorem exists_pow_eq_algebraMap_residueField {n : ℕ} (hn : n ≠ 0) {z : F} {c : k}
     (hpos : 0 < P.ord (z ^ n - algebraMap k F c)) :
     ∃ r : P.ResidueField, r ^ n = algebraMap k P.ResidueField c := by
@@ -100,9 +106,9 @@ private theorem exists_pow_eq_algebraMap_residueField {n : ℕ} (hn : n ≠ 0) {
     residue_eq_zero_iff_valuation_lt_one]
   simpa using hlt
 
-/-- **No `k`-algebra map from the residue field to the completion.** If `z ^ p - c` has positive
-order at `P`, not divisible by `p`, then `z(P)` is a `p`-th root of `c` in `F_P`, which `F̂_P`
-does not have. -/
+/-- *No {lean}`k`-algebra map from the residue field to the completion.* If $`z^p - c` has positive
+order at {lean}`P`, not divisible by {lean}`p`, then $`z(P)` is a {lean}`p`-th root of {lean}`c` in
+$`F_P`, which $`\hat{F}_P` does not have. -/
 theorem isEmpty_algHom_residueField_completion {z : F} {c : k}
     (hpos : 0 < P.ord (z ^ p - algebraMap k F c))
     (hz : ¬(p : ℤ) ∣ P.ord (z ^ p - algebraMap k F c)) :
@@ -111,9 +117,9 @@ theorem isEmpty_algHom_residueField_completion {z : F} {c : k}
   obtain ⟨r, hr⟩ := P.exists_pow_eq_algebraMap_residueField (expChar_ne_zero k p) hpos
   exact P.pow_ne_algebraMap_completion hz (φ r) (by rw [← map_pow, hr, AlgHom.commutes])
 
-/-- **The residue field is inseparable** over `k` when some `z ^ p - c` has positive order at `P`,
-not divisible by `p`: otherwise `TauCeti.Place.completionResidueFieldSection` would be a
-`k`-algebra map from `F_P` to the completion. -/
+/-- *The residue field is inseparable* over {lean}`k` when some $`z^p - c` has positive order at
+{lean}`P`, not divisible by {lean}`p`: otherwise {name}`TauCeti.Place.completionResidueFieldSection`
+would be a {lean}`k`-algebra map from $`F_P` to the completion. -/
 theorem not_isSeparable_residueField {z : F} {c : k}
     (hpos : 0 < P.ord (z ^ p - algebraMap k F c))
     (hz : ¬(p : ℤ) ∣ P.ord (z ^ p - algebraMap k F c)) :
@@ -122,9 +128,10 @@ theorem not_isSeparable_residueField {z : F} {c : k}
     ((IsScalarTower.toAlgHom k P.completionPlace.integers P.Completion).comp
       P.completionResidueFieldSection)
 
-/-- **The completed valuation ring is not `F_P[[T]]` over `k`** when some `z ^ p - c` has
-positive order at `P`, not divisible by `p`: the separability hypothesis of
-`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField` cannot be dropped. -/
+/-- *The completed valuation ring is not $`F_P[[T]]` over {lean}`k`* when some $`z^p - c` has
+positive order at {lean}`P`, not divisible by {lean}`p`: the separability hypothesis of
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.CoefficientField")}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`
+cannot be dropped. -/
 theorem isEmpty_completionIntegers_algEquiv_powerSeries {z : F} {c : k}
     (hpos : 0 < P.ord (z ^ p - algebraMap k F c))
     (hz : ¬(p : ℤ) ∣ P.ord (z ^ p - algebraMap k F c)) :
@@ -133,9 +140,10 @@ theorem isEmpty_completionIntegers_algEquiv_powerSeries {z : F} {c : k}
     ((IsScalarTower.toAlgHom k P.completionPlace.integers P.Completion).comp
       (e.symm.toAlgHom.comp (IsScalarTower.toAlgHom k P.ResidueField _)))⟩
 
-/-- **The completion is not `F_P((T))` over `k`** when some `z ^ p - c` has positive order at
-`P`, not divisible by `p`: the separability hypothesis of
-`TauCeti.Place.completionEquivLaurentSeriesResidueField` cannot be dropped. -/
+/-- *The completion is not $`F_P((T))` over {lean}`k`* when some $`z^p - c` has positive order at
+{lean}`P`, not divisible by {lean}`p`: the separability hypothesis of
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.CoefficientField")}`TauCeti.Place.completionEquivLaurentSeriesResidueField`
+cannot be dropped. -/
 theorem isEmpty_completion_algEquiv_laurentSeries {z : F} {c : k}
     (hpos : 0 < P.ord (z ^ p - algebraMap k F c))
     (hz : ¬(p : ℤ) ∣ P.ord (z ^ p - algebraMap k F c)) :
@@ -158,7 +166,7 @@ theorem isEmpty_completion_algEquiv_laurentSeries {z : F} {c : k}
             IsScalarTower.algebraMap_apply k P.ResidueField (PowerSeries P.ResidueField)]
           exact (HahnSeries.algebraMap_apply' ℤ _).symm })⟩
 
-/-! ### The place of `X ^ p - a` over an imperfect field -/
+/-! ### The place of $`X^p - a` over an imperfect field -/
 
 section RatFunc
 
@@ -166,7 +174,7 @@ variable {a : k} (hq : Irreducible (X ^ p - C a : k[X]))
 
 omit [ExpChar k p] in
 include hq in
-/-- At the place of `X ^ p - a`, the function `x ^ p - a` is a prime element. -/
+/-- At the place of $`X^p - a`, the function $`x^p - a` is a prime element. -/
 private theorem ord_adicOfIrreducible_X_pow_sub_algebraMap :
     (adicOfIrreducible hq).ord (RatFunc.X ^ p - algebraMap k (RatFunc k) a) = 1 := by
   have h : (RatFunc.X ^ p - algebraMap k (RatFunc k) a : RatFunc k) =
@@ -175,12 +183,13 @@ private theorem ord_adicOfIrreducible_X_pow_sub_algebraMap :
   rw [h, ord_adicOfIrreducible_algebraMap_irreducible hq hq]
   simp
 
-/-- **The completion of `k(x)` at the place of an irreducible `X ^ p - a` is not `F_P[[T]]` over
-`k`**: the residue field `k[X] / (X ^ p - a)` has no copy over `k` in the completed valuation
-ring. For `p` prime, `X ^ p - a` is irreducible as soon as `a` is not a `p`-th power
-(`irreducible_X_pow_sub_C_of_prime`), so this happens over every imperfect field, for example
-over `𝔽_p(a)` (`TauCeti.ratFunc_pow_ne_X`). The hypothesis `p ≠ 1` excludes characteristic
-zero, where the place of `X - a` is rational. -/
+/-- *The completion of $`k(x)` at the place of an irreducible $`X^p - a` is not $`F_P[[T]]` over
+{lean}`k`*: the residue field $`k[X] / (X^p - a)` has no copy over {lean}`k` in the completed
+valuation ring. For {lean}`p` prime, $`X^p - a` is irreducible as soon as {lean}`a` is not a
+{lean}`p`-th power ({name}`irreducible_X_pow_sub_C_of_prime`), so this happens over every imperfect
+field, for example over $`\mathbb{F}_p(a)`
+({name (scope := "TauCeti.FieldTheory.RatFunc.Valuation")}`TauCeti.ratFunc_pow_ne_X`). The
+hypothesis $`p \ne 1` excludes characteristic zero, where the place of $`X - a` is rational. -/
 theorem isEmpty_completionIntegers_algEquiv_powerSeries_adicOfIrreducible_X_pow_sub_C
     (hp : p ≠ 1) :
     IsEmpty ((adicOfIrreducible hq).completionPlace.integers ≃ₐ[k]

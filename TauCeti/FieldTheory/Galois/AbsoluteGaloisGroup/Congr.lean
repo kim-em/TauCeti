@@ -7,6 +7,9 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
 public import TauCeti.FieldTheory.KrullTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute Galois groups of isomorphic fields
@@ -17,21 +20,22 @@ It is useful when a field is presented through a canonical completion or another
 model, while Galois-cohomological constructions are available on the standard model.
 
 These equivalences underlie the transport of cohomological Brauer groups along field
-isomorphisms in `TauCeti.NumberTheory.ClassFieldTheory.Brauer.Congr`.
+isomorphisms in {module -checked}`TauCeti.NumberTheory.ClassFieldTheory.Brauer.Congr`.
 
 Subextensions of the chosen separable closures are transported by
-`IntermediateField.separableClosureCongr`. This preserves degree, finiteness and normality.
+{forward}`IntermediateField.separableClosureCongr`. This preserves degree, finiteness and normality.
 The induced automorphism equivalence commutes with restriction from the absolute Galois
 groups and identifies the corresponding fixing subgroups.
 
 ## Main definitions
 
-* `RingEquiv.separableClosureCongr`: the chosen equivalence of separable closures induced by a
-  field isomorphism.
-* `RingEquiv.absoluteGaloisGroupCongr`: the continuous group equivalence induced by a field
+* {forward}`RingEquiv.separableClosureCongr`: the chosen equivalence of separable closures induced
+  by a field isomorphism.
+* {forward}`RingEquiv.absoluteGaloisGroupCongr`: the continuous group equivalence induced by a field
   isomorphism.
-* `IsSepClosure.galEquivAbsoluteGaloisGroup`: the Galois group of any separable closure `Ω` of `K`
-  is isomorphic to `AbsoluteGaloisGroup K` as a topological group.
+* {forward}`IsSepClosure.galEquivAbsoluteGaloisGroup`: the Galois group of any separable closure
+  $`\Omega` of $`K` is isomorphic to $`\operatorname{AbsoluteGaloisGroup}(K)` as a topological
+  group.
 -/
 
 public noncomputable section
@@ -51,7 +55,7 @@ def separableClosureCongr (e : K ≃+* L) :
     (Algebra.ofId K (SeparableClosure K)).comp eA.symm.toAlgHom
   exact separableClosureRingEquiv K L σ
 
-/-- The chosen equivalence of separable closures extends `e.symm`. -/
+/-- The chosen equivalence of separable closures extends {lean}`e.symm`. -/
 @[simp]
 theorem separableClosureCongr_algebraMap (e : K ≃+* L) (y : L) :
     e.separableClosureCongr (algebraMap L (SeparableClosure L) y) =
@@ -59,15 +63,15 @@ theorem separableClosureCongr_algebraMap (e : K ≃+* L) (y : L) :
   let _ : Algebra K L := e.toRingHom.toAlgebra
   exact separableClosureRingEquiv_algebraMap K L _ y
 
-/-- The inverse of the chosen equivalence of separable closures extends `e`. -/
+/-- The inverse of the chosen equivalence of separable closures extends {lean}`e`. -/
 @[simp]
 theorem separableClosureCongr_symm_algebraMap (e : K ≃+* L) (x : K) :
     e.separableClosureCongr.symm (algebraMap K (SeparableClosure K) x) =
       algebraMap L (SeparableClosure L) (e x) := by
   rw [symm_apply_eq, separableClosureCongr_algebraMap, e.symm_apply_apply]
 
-/-- A field isomorphism `K ≃+* L` induces a contravariant continuous equivalence
-`G_L ≃ₜ* G_K` of absolute Galois groups. -/
+/-- A field isomorphism {lean}`K ≃+* L` induces a contravariant continuous equivalence
+$`G_L \simeq_{\mathrm{t}*} G_K` of absolute Galois groups. -/
 def absoluteGaloisGroupCongr (e : K ≃+* L) :
     AbsoluteGaloisGroup L ≃ₜ* AbsoluteGaloisGroup K := by
   let _ : Algebra K L := e.toRingHom.toAlgebra
@@ -316,24 +320,25 @@ namespace IsSepClosure
 
 variable (K Ω : Type*) [Field K] [Field Ω] [Algebra K Ω] [IsSepClosure K Ω]
 
-/-- **The Galois group of any separable closure is the absolute Galois group.** For a separable
-closure `Ω` of `K`, conjugation by the `K`-isomorphism `IsSepClosure.equiv` between
-`SeparableClosure K` and `Ω` identifies `Gal(Ω/K)` with `AbsoluteGaloisGroup K` as topological
-groups. This lets results stated for `AbsoluteGaloisGroup K` be used for a concrete separable
-closure, such as `ℂ` over `ℝ`. -/
+/-- *The Galois group of any separable closure is the absolute Galois group.* For a separable
+closure {lean}`Ω` of {lean}`K`, conjugation by the {lean}`K`-isomorphism {name}`IsSepClosure.equiv`
+between {lean}`SeparableClosure K` and {lean}`Ω` identifies $`\operatorname{Gal}(\Omega/K)` with
+{lean}`AbsoluteGaloisGroup K` as topological groups. This lets results stated for
+{lean}`AbsoluteGaloisGroup K` be used for a concrete separable closure, such as $`\mathbb{C}` over
+$`\mathbb{R}`. -/
 def galEquivAbsoluteGaloisGroup : Gal(Ω/K) ≃ₜ* AbsoluteGaloisGroup K :=
   (equiv K (SeparableClosure K) Ω).symm.autCongrContinuousMulEquiv
 
-/-- `galEquivAbsoluteGaloisGroup K Ω σ` acts on `SeparableClosure K` as `σ` conjugated by
-`IsSepClosure.equiv`. -/
+/-- {lean}`galEquivAbsoluteGaloisGroup K Ω σ` acts on {lean}`SeparableClosure K` as {lean}`σ`
+conjugated by {name}`IsSepClosure.equiv`. -/
 @[simp]
 theorem galEquivAbsoluteGaloisGroup_apply (σ : Gal(Ω/K)) (x : SeparableClosure K) :
     galEquivAbsoluteGaloisGroup K Ω σ x =
       (equiv K (SeparableClosure K) Ω).symm (σ (equiv K (SeparableClosure K) Ω x)) := by
   simp [galEquivAbsoluteGaloisGroup]
 
-/-- The inverse of `galEquivAbsoluteGaloisGroup K Ω` acts on `Ω` as `τ` conjugated by the inverse
-of `IsSepClosure.equiv`. -/
+/-- The inverse of {lean}`galEquivAbsoluteGaloisGroup K Ω` acts on {lean}`Ω` as {lean}`τ` conjugated
+by the inverse of {name}`IsSepClosure.equiv`. -/
 @[simp]
 theorem galEquivAbsoluteGaloisGroup_symm_apply (τ : AbsoluteGaloisGroup K) (x : Ω) :
     (galEquivAbsoluteGaloisGroup K Ω).symm τ x =

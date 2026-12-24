@@ -7,22 +7,25 @@ module
 
 public import TauCeti.FieldTheory.Finite.Stepanov.Trace.Interpolation
 import TauCeti.Algebra.Polynomial.HasseDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Stepanov bound for trace fibers
 
-For a finite field extension `E/F` of degree `n + 1`, this module bounds the size of each
-fiber `Tr(f(x)) = b` when the degree of `f` is coprime to `q = |F|`. The degree budget
-`D < q^n` and an excess of interpolation unknowns over conditions give the bound in
-`Polynomial.mul_card_filter_trace_eval_eq_le`. The parameters remain free for the subsequent
-square-root estimate.
+For a finite field extension $`E/F` of degree $`n + 1`, this module bounds the size of each fiber
+$`\operatorname{Tr}(f(x)) = b` when the degree of $`f` is coprime to $`q = |F|`. The degree budget
+$`D < q^n` and an excess of interpolation unknowns over conditions give the bound in
+{forward}`Polynomial.mul_card_filter_trace_eval_eq_le`. The parameters remain free for the
+subsequent square-root estimate.
 
 ## References
 
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* W. M. Schmidt, *Zur Methode von Stepanov*, Acta Arith. 24 (1973), 347–367.
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* W. M. Schmidt, _Zur Methode von Stepanov_, Acta Arith. 24 (1973), 347–367.
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter I, pp. 3–37.
 -/
 
@@ -33,8 +36,8 @@ open scoped Polynomial
 
 namespace Polynomial
 
-/-- A polynomial of leading degree `m k` with the derivative budget of a trace polynomial
-satisfies the Stepanov zero-count bound when the field order is `q k`. -/
+/-- A polynomial of leading degree {lean}`m * k` with the derivative budget of a trace polynomial
+satisfies the Stepanov zero-count bound when the field order is {lean}`q * k`. -/
 theorem mul_card_filter_eval_eq_zero_le_of_natDegree_hasseDeriv_le
     {E : Type*} [Field E] [Fintype E] [DecidableEq E]
     {S : E[X]} {q k m D J M : ℕ} (hQ : Nat.card E = q * k)
@@ -67,9 +70,10 @@ theorem mul_card_filter_eval_eq_zero_le_of_natDegree_hasseDeriv_le
   · rw [natDegree_X_pow]
     exact Nat.mul_le_mul_right _ (by have := u.2.isLt; omega)
 
-/-- Let `E/F` have degree `n + 1` and let `f` over `E` have degree `m` coprime to `q = |F|`.
-If `D < q^n` and the interpolation has fewer conditions than unknowns, then `M` times the number
-of solutions in `E` of `Tr(f(x)) = b` is at most `D + (q - 1) * m * q^n + (J - 1) * |E|`. -/
+/-- Let $`E/F` have degree $`n + 1` and let {lean}`f` over {lean}`E` have degree {lean}`m` coprime
+to $`q = |F|`. If $`D < q^n` and the interpolation has fewer conditions than unknowns, then
+{lean}`M` times the number of solutions in {lean}`E` of $`\operatorname{Tr}(f(x)) = b` is at most
+$`D + (q - 1) \cdot m \cdot q^n + (J - 1) \cdot |E|`. -/
 theorem mul_card_filter_trace_eval_eq_le (F : Type*) [Field F] [Finite F]
     {E : Type*} [Field E] [Fintype E] [Algebra F E] [DecidableEq F] (f : E[X]) (b : F)
     {n m D J M : ℕ} (hn : Module.finrank F E = n + 1) (hm : f.natDegree = m)

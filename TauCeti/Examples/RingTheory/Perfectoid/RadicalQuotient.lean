@@ -7,15 +7,17 @@ module
 
 import TauCeti.RingTheory.Perfectoid.Integral.RadicalQuotient
 
+set_option doc.verso true
+
 /-!
-# Checks for quotients of perfect rings of characteristic `p`
+# Checks for quotients of perfect rings of characteristic $`p`
 
 * The unit ideal is radical, and its quotient is the zero ring, which is integral perfectoid.
 * The zero ideal of a perfect ring is radical, and its quotient recovers the ring.
-* A ring homomorphism from `R ⧸ I` to an integral perfectoid ring kills `√I`, and the target need
-  not be assumed to have characteristic `p`.
-* A ring homomorphism from `R ⧸ (f)` to an integral perfectoid ring kills every `p ^ n`-th root
-  of `f`; the quotient by the Frobenius-root ideal of `1` is the zero ring.
+* A ring homomorphism from $`R / I` to an integral perfectoid ring kills $`\sqrt{I}`, and the target
+  need not be assumed to have characteristic $`p`.
+* A ring homomorphism from $`R / (f)` to an integral perfectoid ring kills every $`p^n`-th root
+  of $`f`; the quotient by the Frobenius-root ideal of $`1` is the zero ring.
 -/
 
 open TauCeti TauCeti.Perfectoid
@@ -24,7 +26,7 @@ namespace TauCeti.Examples
 
 variable (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R] [CharP R p] [PerfectRing R p]
 
-/-! ### The unit and zero ideals -/
+/-! ## The unit and zero ideals -/
 
 -- The quotient by the unit ideal is the zero ring, which is integral perfectoid although it does
 -- not have characteristic `p`.

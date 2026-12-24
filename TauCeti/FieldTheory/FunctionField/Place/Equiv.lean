@@ -6,23 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of places under semilinear field isomorphisms
 
-An isomorphism of fields carrying one constant field onto another transports normalized places
-by composing their valuations with its inverse. The residue fields are correspondingly
-isomorphic, semilinearly over the constant-field isomorphism, so residue degrees are preserved.
-This permits coefficient automorphisms to act on places even when they do not fix the constants
-pointwise, as in Galois actions on base-changed curves. Over the identity of the constants it is
-the transport `TauCeti.Place.map` along an algebra isomorphism
-(`TauCeti.Place.map_eq_equivOfRingEquiv`, `TauCeti.Place.mapEquiv_eq_equivOfRingEquiv`). A
-place fixed by a semilinear automorphism has an invariant valuation
-(`TauCeti.Place.valuation_apply_of_equivOfRingEquiv_eq_self`).
+An isomorphism of fields carrying one constant field onto another transports normalized places by
+composing their valuations with its inverse. The residue fields are correspondingly isomorphic,
+semilinearly over the constant-field isomorphism, so residue degrees are preserved. This permits
+coefficient automorphisms to act on places even when they do not fix the constants pointwise, as in
+Galois actions on base-changed curves. Over the identity of the constants it is the transport
+{name}`TauCeti.Place.map` along an algebra isomorphism
+({forward}`TauCeti.Place.map_eq_equivOfRingEquiv`,
+{forward}`TauCeti.Place.mapEquiv_eq_equivOfRingEquiv`). A place fixed by a semilinear automorphism
+has an invariant valuation ({forward}`TauCeti.Place.valuation_apply_of_equivOfRingEquiv_eq_self`).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section I.1.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section I.1.
 -/
 
 public section
@@ -32,8 +35,9 @@ namespace TauCeti.Place
 variable {k k' L L' : Type*} [Field k] [Field k'] [Field L] [Field L']
   [Algebra k L] [Algebra k' L']
 
-/-- **Transport of places under a semilinear field isomorphism.** The compatibility equation
-says that `τ` carries the constants along `σ`; the transported valuation is `v ∘ τ⁻¹`. -/
+/-- *Transport of places under a semilinear field isomorphism.* The compatibility equation says that
+{lean}`τ` carries the constants along {lean}`σ`; the transported valuation is $`v \circ \tau^{-1}`.
+-/
 noncomputable def equivOfRingEquiv (σ : k ≃+* k') (τ : L ≃+* L')
     (h : ∀ c, τ (algebraMap k L c) = algebraMap k' L' (σ c)) :
     Place k L ≃ Place k' L' where
@@ -69,28 +73,28 @@ theorem ord_equivOfRingEquiv (P : Place k L) (z : L') :
     (equivOfRingEquiv σ τ h P).ord z = P.ord (τ.symm z) := by
   rw [ord_def, ord_def, valuation_equivOfRingEquiv]
 
-/-- The inverse transport has valuation `v ∘ τ`. -/
+/-- The inverse transport has valuation $`v \circ \tau`. -/
 @[simp]
 theorem valuation_equivOfRingEquiv_symm (Q : Place k' L') (z : L) :
     ((equivOfRingEquiv σ τ h).symm Q).valuation z = Q.valuation (τ z) := (rfl)
 
-/-- **A place fixed by a semilinear automorphism has an invariant valuation.** If the transport
-along `τ : L ≃+* L` fixes `Q`, then `τ` preserves the valuation of `Q`. -/
+/-- *A place fixed by a semilinear automorphism has an invariant valuation.* If the transport
+along {lean}`τ : L ≃+* L` fixes {lean}`Q`, then {lean}`τ` preserves the valuation of {lean}`Q`. -/
 theorem valuation_apply_of_equivOfRingEquiv_eq_self {σ : k ≃+* k} {τ : L ≃+* L}
     {h : ∀ c, τ (algebraMap k L c) = algebraMap k L (σ c)} {Q : Place k L}
     (hQ : equivOfRingEquiv σ τ h Q = Q) (x : L) : Q.valuation (τ x) = Q.valuation x := by
   conv_lhs => rw [← hQ]
   rw [valuation_equivOfRingEquiv, RingEquiv.symm_apply_apply]
 
-/-- **Transport along an algebra isomorphism is semilinear transport over the identity** of the
+/-- *Transport along an algebra isomorphism is semilinear transport over the identity* of the
 constants. -/
 theorem map_eq_equivOfRingEquiv {F F' : Type*} [Field F] [Field F'] [Algebra k F] [Algebra k F']
     (e : F ≃ₐ[k] F') (P : Place k F) :
     P.map e = equivOfRingEquiv (RingEquiv.refl k) e.toRingEquiv (fun c ↦ by simp) P :=
   Place.ext (Valuation.ext fun x ↦ by simp [valuation_map])
 
-/-- **The place bijection along an algebra isomorphism is `equivOfRingEquiv` over the identity** of
-the constants. -/
+/-- *The place bijection along an algebra isomorphism is {name}`equivOfRingEquiv` over the identity*
+of the constants. -/
 theorem mapEquiv_eq_equivOfRingEquiv {F F' : Type*} [Field F] [Field F'] [Algebra k F]
     [Algebra k F'] (e : F ≃ₐ[k] F') :
     mapEquiv e = equivOfRingEquiv (RingEquiv.refl k) e.toRingEquiv (fun c ↦ by simp) :=
@@ -116,8 +120,8 @@ theorem coe_integersEquivOfRingEquiv (P : Place k L) (x : P.integers) :
     ((integersEquivOfRingEquiv σ τ h P x : (equivOfRingEquiv σ τ h P).integers) : L') =
       τ (x : L) := (rfl)
 
-/-- **Residue degrees are preserved by semilinear transport.** The residue-field isomorphism
-carries constants by `σ`, which suffices to preserve their vector-space dimension. -/
+/-- *Residue degrees are preserved by semilinear transport.* The residue-field isomorphism
+carries constants by {lean}`σ`, which suffices to preserve their vector-space dimension. -/
 @[simp]
 theorem degree_equivOfRingEquiv (P : Place k L) :
     (equivOfRingEquiv σ τ h P).degree = P.degree := by

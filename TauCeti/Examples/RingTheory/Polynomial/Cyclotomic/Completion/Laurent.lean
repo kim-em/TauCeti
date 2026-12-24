@@ -7,21 +7,23 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Laurent
 
+set_option doc.verso true
+
 /-!
 # Checks for the Laurent presentation of cyclotomic completions
 
 These examples check that the polynomial and Laurent presentations of the cyclotomic completion
-`ℤ[q]^S` agree. In the completion, the Laurent monomial `q` and the polynomial `q` have the same
-image. Modulo `Φ_3`, the finite Laurent comparison sends the classes of the Laurent polynomials
-`q` and `1 - q` to the classes of the polynomials `q` and `1 - q`.
+$`\mathbb{Z}[q]^S` agree. In the completion, the Laurent monomial $`q` and the polynomial $`q` have
+the same image. Modulo $`\Phi_3`, the finite Laurent comparison sends the classes of the Laurent
+polynomials $`q` and $`1 - q` to the classes of the polynomials $`q` and $`1 - q`.
 
-When `S` contains one, the Laurent map followed by the Taylor expansion at the root one of `Φ_1`
-sends `q⁻¹` to `∑ (-1) ^ n X ^ n`, `q + q⁻¹` to a series beginning `2 + X ^ 2`, and `q⁻²` to a
-series beginning `1 - 2 X + 3 X ^ 2`.
+When $`S` contains one, the Laurent map followed by the Taylor expansion at the root one of
+$`\Phi_1` sends $`q^{-1}` to $`\sum_n (-1)^n X^n`, $`q + q^{-1}` to a series beginning $`2 + X^2`,
+and $`q^{-2}` to a series beginning $`1 - 2 X + 3 X^2`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §7.1, pp. 1141–1142.
 -/
 

@@ -18,76 +18,82 @@ import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.FieldTheory.FunctionField.Divisor.RatFunc
 import TauCeti.FieldTheory.Kummer.Cyclic
 import TauCeti.FieldTheory.Kummer.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The genus formula for radical extensions `y ^ n = u`
+# The genus formula for radical extensions $`y^n = u`
 
-Let `F' = F(y)` with `y ^ n = u` for `u ∈ F`, where `n` is invertible in the constant
-field `k` of `F`. At a place `P` of `F` write `r_P = gcd(n, ord_P u)`. Every place `P'` of `F'`
-above `P` has `e(P' ∣ P) = n / r_P` and `d(P' ∣ P) = n / r_P - 1`
-(`TauCeti.Place.ramificationIdx_eq_of_pow_eq` and
-`TauCeti.Place.differentExponent_add_one_eq_of_pow_eq`), so the different is a rational multiple
-of a conorm:
+Let $`F' = F(y)` with $`y^n = u` for $`u \in F`, where $`n` is invertible in the constant field $`k`
+of $`F`. At a place $`P` of $`F` write $`r_P = \gcd(n, \operatorname{ord}_P u)`. Every place $`P'`
+of $`F'` above $`P` has $`e(P' \mid P) = n / r_P` and $`d(P' \mid P) = n / r_P - 1`
+({name}`TauCeti.Place.ramificationIdx_eq_of_pow_eq` and
+{name}`TauCeti.Place.differentExponent_add_one_eq_of_pow_eq`), so the different is a rational
+multiple of a conorm:
 
-`n • Diff(F'/F) = Con (∑_P (n - r_P) P)`.
+$`n \cdot \operatorname{Diff}(F'/F) = \operatorname{Con}\left(\sum_P (n - r_P) P\right)`.
 
-The sum runs over any finite set `S` of places of `F` outside which `n` divides `ord_P u`, for
-instance the zeros and poles of `u`; the places outside `S` contribute nothing because
-`r_P = n` there. Taking degrees gives `[k' : k] deg Diff(F'/F) = ∑_{P ∈ S} (n - r_P) deg P` once
-`[F' : F] = n`, and the Hurwitz genus formula turns this into Stichtenoth's closed genus formula
+The sum runs over any finite set $`S` of places of $`F` outside which $`n` divides
+$`\operatorname{ord}_P u`, for instance the zeros and poles of $`u`; the places outside $`S`
+contribute nothing because $`r_P = n` there. Taking degrees gives
+$`[k' : k] \deg \operatorname{Diff}(F'/F) = \sum_{P \in S} (n - r_P) \deg P` once $`[F' : F] = n`,
+and the Hurwitz genus formula turns this into Stichtenoth's closed genus formula
 
-`[k' : k] (2g' - 2) = n (2g - 2) + ∑_{P ∈ S} (n - r_P) deg P`.
+$`[k' : k] (2g' - 2) = n (2g - 2) + \sum_{P \in S} (n - r_P) \deg P`.
 
-Neither a root of unity in the constants nor the irreducibility of `X ^ n - u` is assumed: the
-local data does not need them, and the genus formula only uses the degree `[F' : F] = n`, which
-is what the irreducibility of `X ^ n - u` would supply. The genus formula inherits the hypotheses
-of the Hurwitz genus formula: the constant fields `k` of `F` and `k'` of `F'` are exact, and
-`k' / k` is separable.
+Neither a root of unity in the constants nor the irreducibility of $`X^n - u` is assumed: the
+local data does not need them, and the genus formula only uses the degree $`[F' : F] = n`, which
+is what the irreducibility of $`X^n - u` would supply. The genus formula inherits the hypotheses
+of the Hurwitz genus formula: the constant fields $`k` of $`F` and $`k'` of $`F'` are exact, and
+$`k' / k` is separable.
 
-When some place `P` of `F` has `gcd(n, ord_P u) = 1`, the hypotheses on `F'` are consequences
-(Stichtenoth, Corollary 3.7.4): `X ^ n - u` is irreducible, so `[F' : F] = n`, the extension is
-separable, and the places above `P` are totally ramified, so `k` stays the exact constant field of
-`F'`. The genus formula then holds with no hypothesis on `F'`:
+When some place $`P` of $`F` has $`\gcd(n, \operatorname{ord}_P u) = 1`, the hypotheses on $`F'` are
+consequences (Stichtenoth, Corollary 3.7.4): $`X^n - u` is irreducible, so $`[F' : F] = n`, the
+extension is separable, and the places above $`P` are totally ramified, so $`k` stays the exact
+constant field of $`F'`. The genus formula then holds with no hypothesis on $`F'`:
 
-`2g' - 2 = n (2g - 2) + ∑_{P ∈ S} (n - r_P) deg P`.
+$`2g' - 2 = n (2g - 2) + \sum_{P \in S} (n - r_P) \deg P`.
 
-Over `F = k(x)` with `u = f(x)` for a squarefree polynomial `f` of degree `m ≥ 1`, every zero of
-`f` is such a place, `r_P = 1` at the zeros of `f`, and `r_∞ = gcd(n, m)` at infinity; since the
-zeros of `f` have total degree `m`, this gives `2g' = (n - 1) (m - 2) + n - gcd(n, m)`.
+Over $`F = k(x)` with $`u = f(x)` for a squarefree polynomial $`f` of degree $`m \ge 1`, every zero
+of $`f` is such a place, $`r_P = 1` at the zeros of $`f`, and $`r_{\infty} = \gcd(n, m)` at
+infinity; since the zeros of $`f` have total degree $`m`, this gives
+$`2g' = (n - 1)(m - 2) + n - \gcd(n, m)`.
 
-When instead `F` contains a primitive `n`-th root of unity and `u` is not a `p`-th power in `F`
-for any prime `p ∣ n` (Stichtenoth's hypotheses for a Kummer extension, Proposition 3.7.3), the
-degree `[F' : F] = n` and separability are consequences
-(`TauCeti.finrank_eq_of_pow_eq_of_adjoin_eq_top`), and `F' / F` is cyclic Galois
-(`TauCeti.isGalois_of_pow_eq_of_adjoin_eq_top`, `TauCeti.isCyclic_of_pow_eq_of_adjoin_eq_top`).
-No place need be totally ramified, so the constant field of `F'` can grow, and the genus formula
-keeps the factor `[k' : k]`.
+When instead $`F` contains a primitive $`n`-th root of unity and $`u` is not a $`p`-th power in $`F`
+for any prime $`p \mid n` (Stichtenoth's hypotheses for a Kummer extension, Proposition 3.7.3), the
+degree $`[F' : F] = n` and separability are consequences
+({name}`TauCeti.finrank_eq_of_pow_eq_of_adjoin_eq_top`), and $`F' / F` is cyclic Galois
+({name}`TauCeti.isGalois_of_pow_eq_of_adjoin_eq_top`,
+{name}`TauCeti.isCyclic_of_pow_eq_of_adjoin_eq_top`). No place need be totally ramified, so the
+constant field of $`F'` can grow, and the genus formula keeps the factor $`[k' : k]`.
 
 ## Main results
 
-* `TauCeti.Divisor.nsmul_different_eq_conorm_of_pow_eq`: `n • Diff(F'/F) = Con (∑ (n - r_P) P)`.
-* `TauCeti.Divisor.natCast_mul_finrank_mul_degree_different_of_pow_eq`: its degree,
-  `n [k' : k] deg Diff(F'/F) = [F' : F] ∑ (n - r_P) deg P`.
-* `TauCeti.genus_formula_of_pow_eq`: the genus formula
-  `[k' : k] (2g' - 2) = n (2g - 2) + ∑ (n - r_P) deg P`.
-* `TauCeti.isIntegrallyClosedIn_of_pow_eq_of_gcd_ord_eq_one`: a place with `gcd(n, ord_P u) = 1`
-  keeps the constant field exact.
-* `TauCeti.genus_formula_of_pow_eq_of_isPrimitiveRoot`: the genus formula of a Kummer extension,
-  with `[F' : F] = n` derived from a primitive `n`-th root of unity in `F` and the nondegeneracy
-  of `u`.
-* `TauCeti.two_mul_genus_sub_two_eq_of_pow_eq_of_gcd_ord_eq_one`: the genus formula
-  `2g' - 2 = n (2g - 2) + ∑ (n - r_P) deg P` in that case, and
-  `TauCeti.two_mul_genus_eq_of_pow_eq_of_gcd_ord_eq_one_ratFunc` its form over `k(x)`.
-* `TauCeti.two_mul_genus_eq_of_pow_eq_of_squarefree`: the genus of a superelliptic equation
-  `y ^ n = f(x)` with `f` squarefree of degree `m`, `2g = (n - 1) (m - 2) + n - gcd(n, m)`.
+* {forward}`TauCeti.Divisor.nsmul_different_eq_conorm_of_pow_eq`:
+  $`n \cdot \operatorname{Diff}(F'/F) = \operatorname{Con}\left(\sum (n - r_P) P\right)`.
+* {forward}`TauCeti.Divisor.natCast_mul_finrank_mul_degree_different_of_pow_eq`: its degree,
+  $`n [k' : k] \deg \operatorname{Diff}(F'/F) = [F' : F] \sum (n - r_P) \deg P`.
+* {forward}`TauCeti.genus_formula_of_pow_eq`: the genus formula
+  $`[k' : k] (2g' - 2) = n (2g - 2) + \sum (n - r_P) \deg P`.
+* {forward}`TauCeti.isIntegrallyClosedIn_of_pow_eq_of_gcd_ord_eq_one`: a place with
+  $`\gcd(n, \operatorname{ord}_P u) = 1` keeps the constant field exact.
+* {forward}`TauCeti.genus_formula_of_pow_eq_of_isPrimitiveRoot`: the genus formula of a Kummer
+  extension, with $`[F' : F] = n` derived from a primitive $`n`-th root of unity in $`F` and the
+  nondegeneracy of $`u`.
+* {forward}`TauCeti.two_mul_genus_sub_two_eq_of_pow_eq_of_gcd_ord_eq_one`: the genus formula
+  $`2g' - 2 = n (2g - 2) + \sum (n - r_P) \deg P` in that case, and
+  {forward}`TauCeti.two_mul_genus_eq_of_pow_eq_of_gcd_ord_eq_one_ratFunc` its form over $`k(x)`.
+* {forward}`TauCeti.two_mul_genus_eq_of_pow_eq_of_squarefree`: the genus of a superelliptic equation
+  $`y^n = f(x)` with $`f` squarefree of degree $`m`, $`2g = (n - 1)(m - 2) + n - \gcd(n, m)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.3, Corollary 3.7.4 and Theorem 3.4.13.
 
 The divisor, degree and Hurwitz assembly follows the Artin–Schreier genus formula in
-`TauCeti.FieldTheory.FunctionField.ArtinSchreier.Genus`.
+{module -checked}`TauCeti.FieldTheory.FunctionField.ArtinSchreier.Genus`.
 -/
 
 public section
@@ -114,10 +120,10 @@ variable (S : Finset (Place k F)) (hS : ∀ P ∉ S, (n : ℤ) ∣ P.ord u)
 
 include hF hgen hy hn hS
 
-/-- **The different of a radical extension** (Stichtenoth, Proposition 3.7.3(b)): for
-`F' = F(y)` with `y ^ n = u`, the different multiplied by `n` is the conorm of the divisor
-`∑_{P ∈ S} (n - r_P) P`, where `r_P = gcd(n, ord_P u)` and `S` is any finite set of places outside
-which `n` divides `ord_P u`. -/
+/-- *The different of a radical extension* (Stichtenoth, Proposition 3.7.3(b)): for $`F' = F(y)`
+with $`y^n = u`, the different multiplied by {lean}`n` is the conorm of the divisor
+$`\sum_{P \in S} (n - r_P) P`, where $`r_P = \gcd(n, \operatorname{ord}_P u)` and {lean}`S` is any
+finite set of places outside which {lean}`n` divides $`\operatorname{ord}_P u`. -/
 theorem Divisor.nsmul_different_eq_conorm_of_pow_eq :
     n • Divisor.different k' F' hF = Divisor.conorm k' F'
       (WeilDivisor.ofFinsetWithMultiplicity S fun P ↦ n - Int.gcd n (P.ord u)) := by
@@ -155,10 +161,12 @@ theorem Divisor.nsmul_different_eq_conorm_of_pow_eq :
     have : Place.differentExponent k F P' = 0 := by omega
     simp [this]
 
-/-- **The degree of the different of a radical extension**, cross-multiplied: for `F' = F(y)` with
-`y ^ n = u`, `n · [k' : k] · deg Diff(F'/F) = [F' : F] · ∑_{P ∈ S} (n - r_P) deg P`, where
-`r_P = gcd(n, ord_P u)` and `S` is any finite set of places outside which `n` divides `ord_P u`.
-When `[F' : F] = n` the factor `n` cancels; see `TauCeti.genus_formula_of_pow_eq`. -/
+/-- *The degree of the different of a radical extension*, cross-multiplied: for $`F' = F(y)` with
+$`y^n = u`,
+$`n \cdot [k' : k] \cdot \deg \operatorname{Diff}(F'/F) = [F' : F] \cdot \sum_{P \in S} (n - r_P) \deg P`,
+where $`r_P = \gcd(n, \operatorname{ord}_P u)` and {lean}`S` is any finite set of places outside
+which {lean}`n` divides $`\operatorname{ord}_P u`. When $`[F' : F] = n` the factor {lean}`n`
+cancels; see {forward}`TauCeti.genus_formula_of_pow_eq`. -/
 theorem Divisor.natCast_mul_finrank_mul_degree_different_of_pow_eq (hF' : IsFunctionField k' F') :
     (n : ℤ) * ((Module.finrank k k' : ℤ) * Divisor.degree (Divisor.different k' F' hF)) =
       Module.finrank F F' * ∑ P ∈ S, ((n : ℤ) - Int.gcd n (P.ord u)) * P.degree := by
@@ -178,11 +186,12 @@ theorem Divisor.natCast_mul_finrank_mul_degree_different_of_pow_eq (hF' : IsFunc
   rw [mul_left_comm, h, hcon]
 
 omit hn in
-/-- **The genus formula for radical extensions** (Stichtenoth, Proposition 3.7.3(b) with
-Theorem 3.4.13): for `F' = F(y)` of degree `n` over `F` with `y ^ n = u`,
-exact constant fields `k` of `F` and `k'` of `F'`, and `k' / k` separable,
-`[k' : k] (2g' - 2) = n (2g - 2) + ∑_{P ∈ S} (n - r_P) deg P`, where `r_P = gcd(n, ord_P u)` and
-`S` is any finite set of places outside which `n` divides `ord_P u`. -/
+/-- *The genus formula for radical extensions* (Stichtenoth, Proposition 3.7.3(b) with Theorem
+3.4.13): for $`F' = F(y)` of degree {lean}`n` over {lean}`F` with $`y^n = u`, exact constant fields
+{lean}`k` of {lean}`F` and {lean}`k'` of {lean}`F'`, and $`k' / k` separable,
+$`[k' : k] (2g' - 2) = n (2g - 2) + \sum_{P \in S} (n - r_P) \deg P`, where
+$`r_P = \gcd(n, \operatorname{ord}_P u)` and {lean}`S` is any finite set of places outside which
+{lean}`n` divides $`\operatorname{ord}_P u`. -/
 theorem genus_formula_of_pow_eq [Algebra.IsSeparable k k'] (hF' : IsFunctionField k' F')
     (hex : IsIntegrallyClosedIn k F) (hex' : IsIntegrallyClosedIn k' F')
     (hfin : Module.finrank F F' = n) :
@@ -210,16 +219,16 @@ variable [Field k] [Field k'] [Field F] [Field F']
 variable [Algebra k k'] [Algebra k F] [Algebra k' F'] [Algebra F F'] [Algebra k F']
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
-/-- **The genus formula for Kummer extensions** (Stichtenoth, Proposition 3.7.3): let
-`F' = F(y)` with `y ^ n = u` for `u ∈ F`, where `F` contains a primitive `n`-th root of
-unity and `u` is not a `p`-th power in `F` for any prime `p ∣ n`. If the constant fields `k` of
-`F` and `k'` of `F'` are exact and `k' / k` is separable, then
+/-- *The genus formula for Kummer extensions* (Stichtenoth, Proposition 3.7.3): let $`F' = F(y)`
+with $`y^n = u` for $`u \in F`, where {lean}`F` contains a primitive {lean}`n`-th root of unity and
+{lean}`u` is not a $`p`-th power in {lean}`F` for any prime $`p \mid n`. If the constant fields
+{lean}`k` of {lean}`F` and {lean}`k'` of {lean}`F'` are exact and $`k' / k` is separable, then
 
-`[k' : k] (2g' - 2) = n (2g - 2) + ∑_{P ∈ S} (n - r_P) deg P`,
+$`[k' : k] (2g' - 2) = n (2g - 2) + \sum_{P \in S} (n - r_P) \deg P`,
 
-where `r_P = gcd(n, ord_P u)` and `S` is any finite set of places outside which `n` divides
-`ord_P u`. The degree `[F' : F] = n` and the separability of `F' / F` are consequences of the
-hypotheses. -/
+where $`r_P = \gcd(n, \operatorname{ord}_P u)` and {lean}`S` is any finite set of places outside
+which {lean}`n` divides $`\operatorname{ord}_P u`. The degree $`[F' : F] = n` and the separability
+of $`F' / F` are consequences of the hypotheses. -/
 theorem genus_formula_of_pow_eq_of_isPrimitiveRoot [Algebra.IsSeparable k k']
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k' F') {y : F'} {n : ℕ} {u : F} (hgen : F⟮y⟯ = ⊤)
@@ -246,8 +255,9 @@ variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable {y : F'} {n : ℕ} {u : F}
 
 omit [Algebra k F'] [IsScalarTower k F F'] in
-/-- A radical extension `F(y) / F`, `y ^ n = u`, with a place at which `n` is coprime to the order
-of `u`, has degree `n` and is finite and separable when `n` is invertible in `k`. -/
+/-- A radical extension $`F(y) / F`, $`y^n = u`, with a place at which {lean}`n` is coprime to the
+order of {lean}`u`, has degree {lean}`n` and is finite and separable when {lean}`n` is invertible in
+{lean}`k`. -/
 private theorem finrank_eq_and_isSeparable_of_pow_eq_of_gcd_ord_eq_one (hgen : F⟮y⟯ = ⊤)
     (hy : y ^ n = algebraMap F F' u) (hn : (n : k) ≠ 0) (P : Place k F)
     (hP : Int.gcd n (P.ord u) = 1) :
@@ -263,10 +273,10 @@ private theorem finrank_eq_and_isSeparable_of_pow_eq_of_gcd_ord_eq_one (hgen : F
   exact ⟨hfin, Module.finite_of_finrank_pos (hfin ▸ Nat.pos_of_ne_zero hn0),
     isSeparable_of_pow_eq_of_adjoin_eq_top hnF hy hgen⟩
 
-/-- **A Kummer extension with a place of coprime order acquires no new constants** (Stichtenoth,
-Corollary 3.7.4): if `F' = F(y)` with `y ^ n = u` for `u ∈ F`, `n` is invertible in
-the exact constant field `k` of `F`, and `gcd(n, ord_P u) = 1` at some place `P` of `F`, then `k`
-is also the exact constant field of `F'`. -/
+/-- *A Kummer extension with a place of coprime order acquires no new constants* (Stichtenoth,
+Corollary 3.7.4): if $`F' = F(y)` with $`y^n = u` for $`u \in F`, {lean}`n` is invertible in the
+exact constant field {lean}`k` of {lean}`F`, and $`\gcd(n, \operatorname{ord}_P u) = 1` at some
+place {lean}`P` of {lean}`F`, then {lean}`k` is also the exact constant field of {lean}`F'`. -/
 theorem isIntegrallyClosedIn_of_pow_eq_of_gcd_ord_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hgen : F⟮y⟯ = ⊤) (hy : y ^ n = algebraMap F F' u)
     (hn : (n : k) ≠ 0) (P : Place k F) (hP : Int.gcd n (P.ord u) = 1) :
@@ -280,15 +290,17 @@ theorem isIntegrallyClosedIn_of_pow_eq_of_gcd_ord_eq_one (hF : IsFunctionField k
     (fun h ↦ hn (by rw [h, Nat.cast_zero])) ?_
   simpa only [hP'] using hP
 
-/-- **The genus formula for Kummer extensions** (Stichtenoth, Corollary 3.7.4): let `F' = F(y)`
-with `y ^ n = u` for `u ∈ F`, where `n` is invertible in the exact constant field `k`
-of `F`, and suppose `gcd(n, ord_P u) = 1` at some place `P` of `F`. Then
+/-- *The genus formula for Kummer extensions* (Stichtenoth, Corollary 3.7.4): let $`F' = F(y)` with
+$`y^n = u` for $`u \in F`, where {lean}`n` is invertible in the exact constant field {lean}`k` of
+{lean}`F`, and suppose $`\gcd(n, \operatorname{ord}_P u) = 1` at some place {lean}`P` of {lean}`F`.
+Then
 
-`2g' - 2 = n (2g - 2) + ∑_{Q ∈ S} (n - r_Q) deg Q`,
+$`2g' - 2 = n (2g - 2) + \sum_{Q \in S} (n - r_Q) \deg Q`,
 
-where `r_Q = gcd(n, ord_Q u)` and `S` is any finite set of places outside which `n` divides
-`ord_Q u`. The degree `[F' : F] = n`, separability, and exactness of the constants of `F'` all
-follow from the place `P`. No root of unity in `k` is needed. -/
+where $`r_Q = \gcd(n, \operatorname{ord}_Q u)` and {lean}`S` is any finite set of places outside
+which {lean}`n` divides $`\operatorname{ord}_Q u`. The degree $`[F' : F] = n`, separability, and
+exactness of the constants of {lean}`F'` all follow from the place {lean}`P`. No root of unity in
+{lean}`k` is needed. -/
 theorem two_mul_genus_sub_two_eq_of_pow_eq_of_gcd_ord_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hgen : F⟮y⟯ = ⊤) (hy : y ^ n = algebraMap F F' u)
     (hn : (n : k) ≠ 0) (S : Finset (Place k F))
@@ -308,14 +320,14 @@ section RatFunc
 variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
 
-/-- **The genus formula for Kummer extensions of `k(x)`**: if `F = k(x)(y)` with `y ^ n = u` for
-`u ∈ k(x)`, `n` is invertible in `k`, and `gcd(n, ord_P u) = 1` at some place `P` of
-`k(x)`, then
+/-- *The genus formula for Kummer extensions of $`k(x)`*: if $`F = k(x)(y)` with $`y^n = u` for
+$`u \in k(x)`, {lean}`n` is invertible in {lean}`k`, and $`\gcd(n, \operatorname{ord}_P u) = 1` at
+some place {lean}`P` of $`k(x)`, then
 
-`2g = ∑_{Q ∈ S} (n - r_Q) deg Q - 2 (n - 1)`,
+$`2g = \sum_{Q \in S} (n - r_Q) \deg Q - 2 (n - 1)`,
 
-where `r_Q = gcd(n, ord_Q u)` and `S` is any finite set of places of `k(x)` outside which `n`
-divides `ord_Q u`. -/
+where $`r_Q = \gcd(n, \operatorname{ord}_Q u)` and {lean}`S` is any finite set of places of $`k(x)`
+outside which {lean}`n` divides $`\operatorname{ord}_Q u`. -/
 theorem two_mul_genus_eq_of_pow_eq_of_gcd_ord_eq_one_ratFunc {y : F} {n : ℕ}
     {u : RatFunc k} (hgen : (RatFunc k)⟮y⟯ = ⊤) (hy : y ^ n = algebraMap (RatFunc k) F u)
     (hn : (n : k) ≠ 0) (S : Finset (Place k (RatFunc k)))
@@ -327,16 +339,16 @@ theorem two_mul_genus_eq_of_pow_eq_of_gcd_ord_eq_one_ratFunc {y : F} {n : ℕ}
   rw [genus_ratFunc, Nat.cast_zero] at hg
   linear_combination hg
 
-/-- **The genus of a superelliptic equation** `y ^ n = f(x)` (Stichtenoth, Corollary 3.7.4 and
-Example 3.7.6): if `F = k(x)(y)` with `y ^ n = f(x)` for a squarefree polynomial `f ∈ k[X]` of
-degree `m ≥ 1`, and `n` is invertible in `k`, then
+/-- *The genus of a superelliptic equation* $`y^n = f(x)` (Stichtenoth, Corollary 3.7.4 and
+Example 3.7.6): if $`F = k(x)(y)` with $`y^n = f(x)` for a squarefree polynomial $`f \in k[X]` of
+degree $`m \ge 1`, and {lean}`n` is invertible in {lean}`k`, then
 
-`2g = (n - 1) (m - 2) + n - gcd(n, m)`.
+$`2g = (n - 1)(m - 2) + n - \gcd(n, m)`.
 
-The only places of `k(x)` over which `F` can ramify are the zeros of `f`, each with
-ramification index `n`, and the place at infinity, with ramification index `n / gcd(n, m)`; such
-a place is ramified precisely when its index exceeds `1`. Neither a root of unity in `k` nor any
-other hypothesis on `k` is needed. -/
+The only places of $`k(x)` over which {lean}`F` can ramify are the zeros of {lean}`f`, each with
+ramification index {lean}`n`, and the place at infinity, with ramification index $`n / \gcd(n, m)`;
+such a place is ramified precisely when its index exceeds $`1`. Neither a root of unity in {lean}`k`
+nor any other hypothesis on {lean}`k` is needed. -/
 theorem two_mul_genus_eq_of_pow_eq_of_squarefree {y : F} {n : ℕ} {f : k[X]}
     (hgen : (RatFunc k)⟮y⟯ = ⊤)
     (hy : y ^ n = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f)) (hn : (n : k) ≠ 0)

@@ -9,21 +9,23 @@ import TauCeti.Topology.Spectral.SpecializationChain
 import Mathlib.Topology.Order.UpperLowerSetTopology
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+
 /-!
 # Worked examples: simplicial spaces of specialization chains
 
 These examples compute the simplicial space of specialization chains
-`TauCeti.specializationChainSpace X` for small spaces `X`.
+{name}`TauCeti.specializationChainSpace` $`X` for small spaces $`X`.
 
 * For the empty space every level is empty, and for a one-point space every level has exactly
   one simplex, so no simplex of positive degree is nondegenerate.
 * For the two-point discrete space every chain is constant: discrete points have no proper
   specializations, so no edge is nondegenerate.
-* For the Sierpiński space `Prop`, whose open point `True` specializes to the closed point
-  `False`, there is exactly one nondegenerate edge `(True, False)` and no nondegenerate
-  `2`-simplex. Deleting the vertex `True` of this edge changes the first vertex, so the
-  first-vertex maps `TauCeti.specializationChainSpace.firstVertex` are not compatible with the face
-  maps and do not form a simplicial augmentation.
+* For the Sierpiński space {lean}`Prop`, whose open point {name}`True` specializes to the closed
+  point {name}`False`, there is exactly one nondegenerate edge {lean}`(True, False)` and no
+  nondegenerate $`2`-simplex. Deleting the vertex {name}`True` of this edge changes the first
+  vertex, so the first-vertex maps {name}`TauCeti.specializationChainSpace.firstVertex` are not
+  compatible with the face maps and do not form a simplicial augmentation.
 -/
 
 open CategoryTheory Opposite Simplicial Topology

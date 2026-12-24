@@ -9,15 +9,17 @@ import Mathlib.FieldTheory.RatFunc.Basic
 import TauCeti.CategoryTheory.ObjectProperty.Reflective
 import TauCeti.RingTheory.Polynomial.Cyclotomic.HabiroComplete
 
+set_option doc.verso true
+
 /-!
 # Checks for Habiro-complete modules and the Habiro completion
 
-The module `ℤ[q]/(q - 1)`, on which every `q ^ m - 1` acts by zero, is Habiro-complete when placed
-in degree zero of `D(ℤ[q])`, so the unit of its Habiro completion is an isomorphism. The field of
-rational functions `ℚ(q)` is not a Habiro-complete module: it is nonzero, and every cyclotomic
-polynomial acts invertibly on it, so it would vanish by Nakayama's lemma for Habiro-complete
-modules. For the same reason it has no nonzero map to a Habiro-complete object, and its Habiro
-completion vanishes.
+The module $`\mathbb{Z}[q]/(q - 1)`, on which every $`q^m - 1` acts by zero, is Habiro-complete when
+placed in degree zero of $`D(\mathbb{Z}[q])`, so the unit of its Habiro completion is an
+isomorphism. The field of rational functions $`\mathbb{Q}(q)` is not a Habiro-complete module: it is
+nonzero, and every cyclotomic polynomial acts invertibly on it, so it would vanish by Nakayama's
+lemma for Habiro-complete modules. For the same reason it has no nonzero map to a Habiro-complete
+object, and its Habiro completion vanishes.
 -/
 
 universe w

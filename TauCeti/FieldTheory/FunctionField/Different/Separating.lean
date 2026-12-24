@@ -13,38 +13,42 @@ public import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.FieldTheory.FunctionField.Different.Tame
 import TauCeti.FieldTheory.FunctionField.Different.Tower
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translates of a separating element are almost always prime elements
 
-Let `F / k` be an algebraic function field and `x` a separating element, so that `F / k(x)` is a
-finite separable extension. Only finitely many places of `F` ramify over `k(x)`
-(`TauCeti.Place.finite_setOf_differentExponent_ne_zero`). A rational place `P` of `F` that is not
-a pole of `x` lies over a rational finite place of `k(x)`, the zero of `X - a` for some `a ∈ k`;
-if `P` is unramified there, `x - a` is a prime element at `P`. A place of arbitrary degree that
-is not a pole of `x` lies over the zero of some irreducible `q ∈ k[X]`, and if it is unramified
-there, `q(x)` is a prime element.
+Let $`F / k` be an algebraic function field and $`x` a separating element, so that $`F / k(x)` is a
+finite separable extension. Only finitely many places of $`F` ramify over $`k(x)`
+({name}`TauCeti.Place.finite_setOf_differentExponent_ne_zero`). A rational place $`P` of $`F` that
+is not a pole of $`x` lies over a rational finite place of $`k(x)`, the zero of $`X - a` for some
+$`a \in k`; if $`P` is unramified there, $`x - a` is a prime element at $`P`. A place of arbitrary
+degree that is not a pole of $`x` lies over the zero of some irreducible $`q \in k[X]`, and if it is
+unramified there, $`q(x)` is a prime element.
 
 An unramified place has a separable residue extension over the place below it. Over an infinite
-field `k` there are infinitely many rational places `X - a` of `k(x)`, and the places of `F` above
-all but finitely many of them are unramified, so their residue fields are separable over `k`. Over
-a finite field every residue field is separable. Either way a separably generated function field
-has infinitely many places with residue field separable over `k`, even when `k` is imperfect and
-`F` has only finitely many rational places.
+field $`k` there are infinitely many rational places $`X - a` of $`k(x)`, and the places of $`F`
+above all but finitely many of them are unramified, so their residue fields are separable over $`k`.
+Over a finite field every residue field is separable. Either way a separably generated function
+field has infinitely many places with residue field separable over $`k`, even when $`k` is imperfect
+and $`F` has only finitely many rational places.
 
 ## Main results
 
-* `TauCeti.Place.differentExponent_ratFunc_eq_differentExponent_adjoin` and
-  `TauCeti.Divisor.different_ratFunc_eq_different_adjoin`: the different exponent and different
-  divisor over `RatFunc k` induced by `x` agree with those over `k⟮x⟯`.
-* `TauCeti.Place.finite_setOf_forall_ord_sub_algebraMap_ne_one`: at all but finitely many rational
-  places that are not poles of a separating `x`, some `x - a` is a prime element.
-* `TauCeti.Place.finite_setOf_forall_irreducible_ord_aeval_ne_one`: at all but finitely many places
-  that are not poles of a separating `x`, some `q(x)` with `q` irreducible is a prime element.
-* `TauCeti.Place.infinite_setOf_isSeparable_residueField`: if `F / k` has a separating element,
-  infinitely many places of `F` have residue field separable over `k`.
-* `TauCeti.Place.infinite_setOf_isSeparable_residueField_of_finiteDimensional`: the same holds
-  for every subfield over which `F` is finite.
+* {forward}`TauCeti.Place.differentExponent_ratFunc_eq_differentExponent_adjoin` and
+  {forward}`TauCeti.Divisor.different_ratFunc_eq_different_adjoin`: the different exponent and
+  different divisor over {name}`RatFunc` $`k` induced by $`x` agree with those over $`k(x)`.
+* {forward}`TauCeti.Place.finite_setOf_forall_ord_sub_algebraMap_ne_one`: at all but finitely many
+  rational places that are not poles of a separating $`x`, some $`x - a` is a prime element.
+* {forward}`TauCeti.Place.finite_setOf_forall_irreducible_ord_aeval_ne_one`: at all but finitely
+  many places that are not poles of a separating $`x`, some $`q(x)` with $`q` irreducible is a prime
+  element.
+* {forward}`TauCeti.Place.infinite_setOf_isSeparable_residueField`: if $`F / k` has a separating
+  element, infinitely many places of $`F` have residue field separable over $`k`.
+* {forward}`TauCeti.Place.infinite_setOf_isSeparable_residueField_of_finiteDimensional`: the same
+  holds for every subfield over which $`F` is finite.
 -/
 
 public section
@@ -57,9 +61,10 @@ namespace Place
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **The different exponent over `RatFunc k` induced by `x` agrees with the different exponent
-over `k⟮x⟯`**: for a separating element `x` and any place `P` of `F`, the different exponent
-of `P` is the same over `RatFunc k` through `x` and over `k⟮x⟯`. -/
+/-- *The different exponent over {lean}`RatFunc k` induced by {lean}`x` agrees with the different
+exponent over {lean}`k⟮x⟯`*: for a separating element {lean}`x` and any place {lean}`P` of
+{lean}`F`, the different exponent of {lean}`P` is the same over {lean}`RatFunc k` through {lean}`x`
+and over {lean}`k⟮x⟯`. -/
 theorem differentExponent_ratFunc_eq_differentExponent_adjoin (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] (P : Place k F) :
     letI := ratFuncAlgebraOfTranscendental hx
@@ -85,9 +90,9 @@ theorem differentExponent_ratFunc_eq_differentExponent_adjoin (hF : IsFunctionFi
     Algebra.isSeparable_tower_bot_of_isSeparable (RatFunc k) k⟮x⟯ F
   exact differentExponent_eq_of_finrank_left_eq_one (k₁ := k) (F₁ := k⟮x⟯) P hfin1
 
-/-- **Almost every rational place has a translate of `x` as a prime element**: for a separating
-element `x`, only finitely many rational places `P` with `ord_P x ≥ 0` admit no constant `a` with
-`ord_P (x - a) = 1`. -/
+/-- *Almost every rational place has a translate of {lean}`x` as a prime element*: for a separating
+element {lean}`x`, only finitely many rational places $`P` with $`\operatorname{ord}_P x \ge 0`
+admit no constant $`a` with $`\operatorname{ord}_P (x - a) = 1`. -/
 theorem finite_setOf_forall_ord_sub_algebraMap_ne_one (hF : IsFunctionField k F) {x : F}
     [Algebra.IsSeparable k⟮x⟯ F] :
     {P : Place k F | P.degree = 1 ∧ 0 ≤ P.ord x ∧
@@ -115,8 +120,9 @@ theorem finite_setOf_forall_ord_sub_algebraMap_ne_one (hF : IsFunctionField k F)
       ord_algebraMap_restrict k (RatFunc k) P, h, ord_adicOfIrreducible_X_sub_C_self, ← he,
       Nat.cast_one, mul_one]
 
-/-- **Almost every place has a prime element `q(x)`**: for a separating element `x`, only finitely
-many places `P` with `ord_P x ≥ 0` admit no irreducible `q ∈ k[X]` with `ord_P q(x) = 1`. -/
+/-- *Almost every place has a prime element $`q(x)`*: for a separating element {lean}`x`, only
+finitely many places $`P` with $`\operatorname{ord}_P x \ge 0` admit no irreducible $`q \in k[X]`
+with $`\operatorname{ord}_P q(x) = 1`. -/
 theorem finite_setOf_forall_irreducible_ord_aeval_ne_one (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] :
     {P : Place k F | 0 ≤ P.ord x ∧
@@ -143,10 +149,10 @@ theorem finite_setOf_forall_irreducible_ord_aeval_ne_one (hF : IsFunctionField k
       ord_adicOfIrreducible_algebraMap_irreducible hq hq, ite_eq_left (Associated.refl _), ← he,
       Nat.cast_one, mul_one]
 
-/-- **Infinitely many places have a separable residue field**: if `F / k` has a separating element
-`x`, then infinitely many places of `F` have residue field separable over `k`. Over an infinite
-field these include the places above all but finitely many rational places `X - a` of `k(x)`, where
-`F / k(x)` is unramified; over a finite field every place qualifies. -/
+/-- *Infinitely many places have a separable residue field*: if $`F / k` has a separating element
+{lean}`x`, then infinitely many places of {lean}`F` have residue field separable over {lean}`k`.
+Over an infinite field these include the places above all but finitely many rational places $`X - a`
+of $`k(x)`, where $`F / k(x)` is unramified; over a finite field every place qualifies. -/
 theorem infinite_setOf_isSeparable_residueField (hF : IsFunctionField k F) {x : F}
     [Algebra.IsSeparable k⟮x⟯ F] :
     {P : Place k F | Algebra.IsSeparable k P.ResidueField}.Infinite := by
@@ -184,10 +190,11 @@ theorem infinite_setOf_isSeparable_residueField (hF : IsFunctionField k F) {x : 
     (by rw [hP a]; exact degree_adicOfIrreducible_X_sub_C a)
   exact Algebra.IsSeparable.trans k ((P a).restrict k (RatFunc k)).ResidueField (P a).ResidueField
 
-/-- **Infinitely many places of a subfield have a separable residue field**: if `F / k` has a
-separating element and `E ⊆ F` is a subfield containing `k` over which `F` is finite, then
-infinitely many places of `E` have residue field separable over `k`. They include the restrictions
-of the places of `F` with separable residue field, and the restriction map has finite fibres. -/
+/-- *Infinitely many places of a subfield have a separable residue field*: if $`F / k` has a
+separating element and $`E \subseteq F` is a subfield containing {lean}`k` over which {lean}`F` is
+finite, then infinitely many places of {lean}`E` have residue field separable over {lean}`k`. They
+include the restrictions of the places of {lean}`F` with separable residue field, and the
+restriction map has finite fibres. -/
 theorem infinite_setOf_isSeparable_residueField_of_finiteDimensional {E : Type*} [Field E]
     [Algebra k E] [Algebra E F] [IsScalarTower k E F] [FiniteDimensional E F]
     (hF : IsFunctionField k F) {x : F} [Algebra.IsSeparable k⟮x⟯ F] :
@@ -206,8 +213,8 @@ namespace Divisor
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **The different divisor over `RatFunc k` induced by `x` agrees with the different divisor over
-`k⟮x⟯`.** -/
+/-- *The different divisor over {lean}`RatFunc k` induced by {lean}`x` agrees with the different
+divisor over {lean}`k⟮x⟯`.* -/
 theorem different_ratFunc_eq_different_adjoin (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] :
     letI := ratFuncAlgebraOfTranscendental hx

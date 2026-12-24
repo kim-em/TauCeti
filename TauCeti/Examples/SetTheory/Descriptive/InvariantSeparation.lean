@@ -7,13 +7,15 @@ module
 
 import TauCeti.SetTheory.Descriptive.InvariantSeparation
 
+set_option doc.verso true
+
 /-!
 # Regression examples: invariant independent supersets
 
-For `E = F` the relation `F ∖ E` is empty, so every set is independent for it, and `univ` is an
-`E`-invariant Borel superset of any set. With `E` equality and `F` the full relation on `ℝ`, the
-sets independent for `F ∖ E` are the subsingletons, and the theorem puts `{0}` inside a Borel
-subsingleton.
+For $`E = F` the relation $`F \setminus E` is empty, so every set is independent for it, and
+{name}`Set.univ` is an $`E`-invariant Borel superset of any set. With $`E` equality and $`F` the
+full relation on $`\mathbb{R}`, the sets independent for $`F \setminus E` are the subsingletons, and
+the theorem puts {lean}`({0} : Set ℝ)` inside a Borel subsingleton.
 -/
 
 open MeasureTheory

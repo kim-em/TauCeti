@@ -9,56 +9,60 @@ public import TauCeti.FieldTheory.FunctionField.PlaneCurve.Projective
 
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.RingTheory.MvPolynomial.CommonZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Klein quartic
 
-The **Klein quartic** is the projective plane curve
+The *Klein quartic* is the projective plane curve
 
-`X₀³ X₁ + X₁³ X₂ + X₂³ X₀ = 0`
+$`X_0^3 X_1 + X_1^3 X_2 + X_2^3 X_0 = 0`
 
-(`TauCeti.kleinQuartic`), of degree `4`, with affine equation `x³ y + y³ + x = 0` in the chart
-`X₂ = 1`. This file proves that it is nonsingular exactly away from characteristic `7`
-(`TauCeti.forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff`), and deduces from the genus of a
-smooth projective plane curve, `TauCeti.genus_eq_of_isHomogeneous`, that a function field
-`F = k(x, y)` with `x` transcendental and `x³ y + y³ + x = 0` has exact constant field `k` and
-genus `3 = (4 - 1)(4 - 2) / 2` whenever `7 ≠ 0` in `k`.
+({forward}`TauCeti.kleinQuartic`), of degree $`4`, with affine equation $`x^3 y + y^3 + x = 0` in
+the chart $`X_2 = 1`. This file proves that it is nonsingular exactly away from characteristic $`7`
+({forward}`TauCeti.forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff`), and deduces from the genus
+of a smooth projective plane curve, {name}`TauCeti.genus_eq_of_isHomogeneous`, that a function field
+$`F = k(x, y)` with $`x` transcendental and $`x^3 y + y^3 + x = 0` has exact constant field $`k` and
+genus $`3 = (4 - 1)(4 - 2) / 2` whenever $`7 \ne 0` in $`k`.
 
-Nonsingularity is elementary. Write `a = X₀³ X₁`, `b = X₁³ X₂` and `c = X₂³ X₀`, so that the
-equation is `a + b + c = 0`. Multiplying the partial derivatives
-`∂/∂X₁ = X₀³ + 3 X₁² X₂` and `∂/∂X₀ = 3 X₀² X₁ + X₂³` by `X₁` and `X₀` gives `a + 3 b` and
-`3 a + c`, and `(a + 3 b) + 3 (3 a + c) - 3 (a + b + c) = 7 a`. So at a singular point `7 a = 0`.
-If `7 ≠ 0` then `X₀ = 0` or `X₁ = 0`, and the vanishing of the partial derivatives then forces
-every coordinate to vanish. In characteristic `7` the point `(1 : 2 : 4)` is singular.
+Nonsingularity is elementary. Write $`a = X_0^3 X_1`, $`b = X_1^3 X_2` and $`c = X_2^3 X_0`, so that
+the equation is $`a + b + c = 0`. Multiplying the partial derivatives
+$`\partial/\partial X_1 = X_0^3 + 3 X_1^2 X_2` and $`\partial/\partial X_0 = 3 X_0^2 X_1 + X_2^3` by
+$`X_1` and $`X_0` gives $`a + 3 b` and $`3 a + c`, and
+$`(a + 3 b) + 3 (3 a + c) - 3 (a + b + c) = 7 a`. So at a singular point $`7 a = 0`. If $`7 \ne 0`
+then $`X_0 = 0` or $`X_1 = 0`, and the vanishing of the partial derivatives then forces every
+coordinate to vanish. In characteristic $`7` the point $`(1 : 2 : 4)` is singular.
 
 No exactness hypothesis on the constants is needed: nonsingularity makes the affine equation
-absolutely irreducible, which forces `k` to be the exact constant field of `F`
-(`TauCeti.isIntegrallyClosedIn_of_isHomogeneous`).
+absolutely irreducible, which forces $`k` to be the exact constant field of $`F`
+({name}`TauCeti.isIntegrallyClosedIn_of_isHomogeneous`).
 
 ## Main definitions
 
-* `TauCeti.kleinQuartic`: the homogeneous quartic `X₀³ X₁ + X₁³ X₂ + X₂³ X₀`.
+* {forward}`TauCeti.kleinQuartic`: the homogeneous quartic $`X_0^3 X_1 + X_1^3 X_2 + X_2^3 X_0`.
 
 ## Main results
 
-* `TauCeti.exists_aeval_pderiv_kleinQuartic_ne_zero`: away from characteristic `7`, every point of
-  the Klein quartic is nonsingular.
-* `TauCeti.forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff`: the Klein quartic is nonsingular
-  exactly when `7 ≠ 0`.
-* `TauCeti.irreducible_kleinQuartic`: away from characteristic `7`, the Klein quartic is
+* {forward}`TauCeti.exists_aeval_pderiv_kleinQuartic_ne_zero`: away from characteristic $`7`, every
+  point of the Klein quartic is nonsingular.
+* {forward}`TauCeti.forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff`: the Klein quartic is
+  nonsingular exactly when $`7 \ne 0`.
+* {forward}`TauCeti.irreducible_kleinQuartic`: away from characteristic $`7`, the Klein quartic is
   irreducible.
-* `TauCeti.isIntegrallyClosedIn_of_pow_three_mul_add_pow_three_add_eq_zero`: `k` is the exact
-  constant field of `k(x, y)`.
-* `TauCeti.genus_eq_three_of_pow_three_mul_add_pow_three_add_eq_zero`: **the Klein quartic has
-  genus `3`**.
+* {forward}`TauCeti.isIntegrallyClosedIn_of_pow_three_mul_add_pow_three_add_eq_zero`: $`k` is the
+  exact constant field of $`k(x, y)`.
+* {forward}`TauCeti.genus_eq_three_of_pow_three_mul_add_pow_three_add_eq_zero`: *the Klein quartic
+  has genus $`3`*.
 
 ## References
 
-* F. Klein, *Ueber die Transformation siebenter Ordnung der elliptischen Functionen*, Math. Ann.
+* F. Klein, _Ueber die Transformation siebenter Ordnung der elliptischen Functionen_, Math. Ann.
   14 (1878), 428–471.
-* W. Fulton, *Algebraic Curves*, Section 8.3, for the genus `(n - 1)(n - 2) / 2` of a smooth plane
-  curve of degree `n`.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* W. Fulton, _Algebraic Curves_, Section 8.3, for the genus $`(n - 1)(n - 2) / 2` of a smooth plane
+  curve of degree $`n`.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Corollary 3.4.14.
 -/
 
@@ -73,8 +77,8 @@ section Polynomial
 
 variable (R : Type*) [CommRing R]
 
-/-- The **Klein quartic** `X₀³ X₁ + X₁³ X₂ + X₂³ X₀`, a homogeneous polynomial of degree `4` in
-three variables. -/
+/-- The *Klein quartic* $`X_0^3 X_1 + X_1^3 X_2 + X_2^3 X_0`, a homogeneous polynomial of degree
+$`4` in three variables. -/
 noncomputable def kleinQuartic : MvPolynomial (Fin 3) R :=
   X 0 ^ 3 * X 1 + X 1 ^ 3 * X 2 + X 2 ^ 3 * X 0
 
@@ -82,7 +86,7 @@ noncomputable def kleinQuartic : MvPolynomial (Fin 3) R :=
 theorem kleinQuartic_def : kleinQuartic R = X 0 ^ 3 * X 1 + X 1 ^ 3 * X 2 + X 2 ^ 3 * X 0 :=
   (rfl)
 
-/-- The Klein quartic is homogeneous of degree `4`. -/
+/-- The Klein quartic is homogeneous of degree $`4`. -/
 theorem isHomogeneous_kleinQuartic : (kleinQuartic R).IsHomogeneous 4 :=
   ((((isHomogeneous_X R 0).pow 3).mul (isHomogeneous_X R 1)).add
     (((isHomogeneous_X R 1).pow 3).mul (isHomogeneous_X R 2))).add
@@ -90,27 +94,30 @@ theorem isHomogeneous_kleinQuartic : (kleinQuartic R).IsHomogeneous 4 :=
 
 variable {R} {A : Type*} [CommRing A] [Algebra R A]
 
-/-- The value of the Klein quartic at a point `b`. -/
+/-- The value of the Klein quartic at a point {lean}`b`. -/
 @[simp]
 theorem aeval_kleinQuartic (b : Fin 3 → A) :
     aeval b (kleinQuartic R) = b 0 ^ 3 * b 1 + b 1 ^ 3 * b 2 + b 2 ^ 3 * b 0 := by
   simp [kleinQuartic]
 
-/-- The partial derivative `∂/∂X₀ = 3 X₀² X₁ + X₂³` of the Klein quartic at a point `b`. -/
+/-- The partial derivative $`\partial/\partial X_0 = 3 X_0^2 X_1 + X_2^3` of the Klein quartic at a
+point {lean}`b`. -/
 @[simp]
 theorem aeval_pderiv_zero_kleinQuartic (b : Fin 3 → A) :
     aeval b (pderiv 0 (kleinQuartic R)) = 3 * b 0 ^ 2 * b 1 + b 2 ^ 3 := by
   simp [kleinQuartic, pderiv_X]
   ring
 
-/-- The partial derivative `∂/∂X₁ = X₀³ + 3 X₁² X₂` of the Klein quartic at a point `b`. -/
+/-- The partial derivative $`\partial/\partial X_1 = X_0^3 + 3 X_1^2 X_2` of the Klein quartic at a
+point {lean}`b`. -/
 @[simp]
 theorem aeval_pderiv_one_kleinQuartic (b : Fin 3 → A) :
     aeval b (pderiv 1 (kleinQuartic R)) = b 0 ^ 3 + 3 * b 1 ^ 2 * b 2 := by
   simp [kleinQuartic, pderiv_X]
   ring
 
-/-- The partial derivative `∂/∂X₂ = X₁³ + 3 X₂² X₀` of the Klein quartic at a point `b`. -/
+/-- The partial derivative $`\partial/\partial X_2 = X_1^3 + 3 X_2^2 X_0` of the Klein quartic at a
+point {lean}`b`. -/
 @[simp]
 theorem aeval_pderiv_two_kleinQuartic (b : Fin 3 → A) :
     aeval b (pderiv 2 (kleinQuartic R)) = b 1 ^ 3 + 3 * b 2 ^ 2 * b 0 := by
@@ -119,9 +126,9 @@ theorem aeval_pderiv_two_kleinQuartic (b : Fin 3 → A) :
 
 variable [IsDomain A]
 
-/-- **The Klein quartic is nonsingular away from characteristic `7`**: if `7 ≠ 0` in the domain
-`A`, then at every nonzero point `b` of `X₀³ X₁ + X₁³ X₂ + X₂³ X₀ = 0` over `A` some partial
-derivative of the Klein quartic is nonzero. -/
+/-- *The Klein quartic is nonsingular away from characteristic $`7`*: if $`7 \ne 0` in the domain
+{lean}`A`, then at every nonzero point {lean}`b` of $`X_0^3 X_1 + X_1^3 X_2 + X_2^3 X_0 = 0` over
+{lean}`A` some partial derivative of the Klein quartic is nonzero. -/
 theorem exists_aeval_pderiv_kleinQuartic_ne_zero (h7 : (7 : A) ≠ 0) {b : Fin 3 → A}
     (hb : b ≠ 0) (h : aeval b (kleinQuartic R) = 0) :
     ∃ l, aeval b (pderiv l (kleinQuartic R)) ≠ 0 := by
@@ -146,10 +153,10 @@ theorem exists_aeval_pderiv_kleinQuartic_ne_zero (h7 : (7 : A) ≠ 0) {b : Fin 3
     have h2 : b 2 = 0 := by simpa [h0] using h₀
     fin_cases i <;> assumption
 
-/-- **The Klein quartic is nonsingular exactly away from characteristic `7`**: every nonzero point
-of `X₀³ X₁ + X₁³ X₂ + X₂³ X₀ = 0` over the domain `A` has a nonzero partial derivative of the
-Klein quartic if and only if `7 ≠ 0` in `A`. In characteristic `7` the point `(1 : 2 : 4)` is
-singular. -/
+/-- *The Klein quartic is nonsingular exactly away from characteristic $`7`*: every nonzero point of
+$`X_0^3 X_1 + X_1^3 X_2 + X_2^3 X_0 = 0` over the domain {lean}`A` has a nonzero partial derivative
+of the Klein quartic if and only if $`7 \ne 0` in {lean}`A`. In characteristic $`7` the point
+$`(1 : 2 : 4)` is singular. -/
 theorem forall_exists_aeval_pderiv_kleinQuartic_ne_zero_iff :
     (∀ b : Fin 3 → A, b ≠ 0 → aeval b (kleinQuartic R) = 0 →
         ∃ l, aeval b (pderiv l (kleinQuartic R)) ≠ 0) ↔ (7 : A) ≠ 0 := by
@@ -179,9 +186,9 @@ section Field
 
 variable {k : Type*} [Field k]
 
-/-- Over a field `k` with `7 ≠ 0`, every point of the Klein quartic over a field extension `K` of
-`k` is nonsingular. This is the nonsingularity hypothesis in the form the theory of smooth plane
-curves consumes, with `K` an algebraic closure of `k`. -/
+/-- Over a field {lean}`k` with $`7 \ne 0`, every point of the Klein quartic over a field extension
+{lean}`K` of {lean}`k` is nonsingular. This is the nonsingularity hypothesis in the form the theory
+of smooth plane curves consumes, with {lean}`K` an algebraic closure of {lean}`k`. -/
 theorem forall_exists_aeval_pderiv_kleinQuartic_ne_zero (K : Type*) [Field K] [Algebra k K]
     (h7 : (7 : k) ≠ 0) :
     ∀ b : Fin 3 → K, b ≠ 0 → aeval b (kleinQuartic k) = 0 →
@@ -190,7 +197,7 @@ theorem forall_exists_aeval_pderiv_kleinQuartic_ne_zero (K : Type*) [Field K] [A
     rw [← map_ofNat (algebraMap k K) 7]
     exact (map_ne_zero _).mpr h7
 
-/-- **The Klein quartic is irreducible away from characteristic `7`**, as is every nonsingular
+/-- *The Klein quartic is irreducible away from characteristic $`7`*, as is every nonsingular
 plane curve. -/
 theorem irreducible_kleinQuartic (h7 : (7 : k) ≠ 0) : Irreducible (kleinQuartic k) :=
   irreducible_of_isHomogeneous le_rfl (isHomogeneous_kleinQuartic k) four_ne_zero
@@ -202,15 +209,15 @@ section FunctionField
 
 variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] {x y : F}
 
-/-- On the Klein quartic, the point `(x, y)` of the affine chart `X₂ = 1` is the point
-`(x : y : 1)`. -/
+/-- On the Klein quartic, the point $`(x, y)` of the affine chart $`X_2 = 1` is the point
+$`(x : y : 1)`. -/
 private theorem aeval_kleinQuartic_of_pow_three_mul_add_pow_three_add_eq_zero
     (h : x ^ 3 * y + y ^ 3 + x = 0) : aeval ![x, y, 1] (kleinQuartic k) = 0 := by
   simpa using h
 
-/-- **The constant field of the Klein quartic**: let `F / k` be generated by a transcendental `x`
-and an element `y` with `x³ y + y³ + x = 0`. If `7 ≠ 0` in `k`, then `k` is the exact constant
-field of `F`. -/
+/-- *The constant field of the Klein quartic*: let $`F / k` be generated by a transcendental
+{lean}`x` and an element {lean}`y` with $`x^3 y + y^3 + x = 0`. If $`7 \ne 0` in {lean}`k`, then
+{lean}`k` is the exact constant field of {lean}`F`. -/
 theorem isIntegrallyClosedIn_of_pow_three_mul_add_pow_three_add_eq_zero (h7 : (7 : k) ≠ 0)
     (hx : Transcendental k x) (hgen : k⟮x, y⟯ = ⊤) (h : x ^ 3 * y + y ^ 3 + x = 0) :
     IsIntegrallyClosedIn k F :=
@@ -218,9 +225,9 @@ theorem isIntegrallyClosedIn_of_pow_three_mul_add_pow_three_add_eq_zero (h7 : (7
     (forall_exists_aeval_pderiv_kleinQuartic_ne_zero (AlgebraicClosure k) h7) hx hgen
     (aeval_kleinQuartic_of_pow_three_mul_add_pow_three_add_eq_zero h)
 
-/-- **The Klein quartic has genus three**: let `F / k` be generated by a transcendental `x` and an
-element `y` with `x³ y + y³ + x = 0`. If `7 ≠ 0` in `k`, then `F` has genus `3`. This is the genus
-`(n - 1)(n - 2) / 2` of a smooth plane curve of degree `n = 4`. -/
+/-- *The Klein quartic has genus three*: let $`F / k` be generated by a transcendental {lean}`x` and
+an element {lean}`y` with $`x^3 y + y^3 + x = 0`. If $`7 \ne 0` in {lean}`k`, then {lean}`F` has
+genus $`3`. This is the genus $`(n - 1)(n - 2) / 2` of a smooth plane curve of degree $`n = 4`. -/
 theorem genus_eq_three_of_pow_three_mul_add_pow_three_add_eq_zero (h7 : (7 : k) ≠ 0)
     (hx : Transcendental k x) (hgen : k⟮x, y⟯ = ⊤) (h : x ^ 3 * y + y ^ 3 + x = 0) :
     genus k F = 3 :=

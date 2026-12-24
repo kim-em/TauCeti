@@ -12,51 +12,58 @@ public import TauCeti.FieldTheory.FunctionField.Hyperelliptic.RationalSubfield
 import TauCeti.FieldTheory.FunctionField.Different.Radical
 -- Proof-only: the order of `X` at the finite places of `k(x)`.
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular differentials of a function field with a rational subfield of index two
 
-Let `F / k` be a function field with exact constant field `k` and genus `g`, and let `x ∈ F` be
-transcendental with `[F : k(x)] = 2`. The divisor `(g - 1) · (x)_∞` is canonical
-(`TauCeti.divisorClass_sub_one_zsmul_poles_eq_canonicalClass`), so it is the divisor of a Weil
-differential `ω₀`. By the duality theorem the regular differentials `Ω_F(0)` are the multiples
-`z · ω₀` with `z ∈ L((g - 1) · (x)_∞)`, and that space is spanned by `1, x, …, x^{g-1}`. Hence
-`ω₀, x ω₀, …, x^{g-1} ω₀` is a `k`-basis of `Ω_F(0)`, and the quotient of two regular
-differentials always lies in `k(x)`. For `g ≥ 2` the quotient of `x ω₀` by `ω₀` is `x` itself, so
-these quotients generate `k(x)`: the regular differentials single out the rational subfield of
-index two.
+Let $`F / k` be a function field with exact constant field $`k` and genus $`g`, and let $`x \in F`
+be transcendental with $`[F : k(x)] = 2`. The divisor $`(g - 1) \cdot (x)_{\infty}` is canonical
+({name}`TauCeti.divisorClass_sub_one_zsmul_poles_eq_canonicalClass`), so it is the divisor of a Weil
+differential $`\omega_0`. By the duality theorem the regular differentials $`\Omega_F(0)` are the
+multiples $`z \cdot \omega_0` with $`z \in L((g - 1) \cdot (x)_{\infty})`, and that space is spanned
+by $`1, x, \ldots, x^{g-1}`. Hence $`\omega_0, x \omega_0, \ldots, x^{g-1} \omega_0` is a $`k`-basis
+of $`\Omega_F(0)`, and the quotient of two regular differentials always lies in $`k(x)`. For
+$`g \ge 2` the quotient of $`x \omega_0` by $`\omega_0` is $`x` itself, so these quotients generate
+$`k(x)`: the regular differentials single out the rational subfield of index two.
 
-For the model `y ^ 2 = f(x)` with `f` squarefree of degree `m ≥ 1`, away from characteristic two,
-the differential `ω₀` is explicit: `dx / y` has divisor `(g - 1) · (x)_∞`. Indeed
-`(dx) = -2 (x)_∞ + Diff(F / k(x))`, and at a place `Q` above a place `P` of `k(x)` with
-ramification index `e` the three terms contribute as follows.
+For the model $`y^2 = f(x)` with $`f` squarefree of degree $`m \ge 1`, away from characteristic two,
+the differential $`\omega_0` is explicit: $`dx / y` has divisor $`(g - 1) \cdot (x)_{\infty}`.
+Indeed $`(dx) = -2 (x)_{\infty} + \operatorname{Diff}(F / k(x))`, and at a place $`Q` above a place
+$`P` of $`k(x)` with ramification index $`e` the three terms contribute as follows.
 
-* Above a zero of `f`: `e = 2`, the different exponent is `1` and `ord_Q y = 1`.
-* Above any other finite place: `e = 1` and both the different exponent and `ord_Q y` vanish.
-* Above infinity, for `m` odd: `e = 2`, the different exponent is `1`, `ord_Q y = -m` and
-  `ord_Q x = -2`, so the coefficient is `m - 3 = 2 (g - 1)`.
-* Above infinity, for `m` even: `e = 1`, the different exponent is `0`, `ord_Q y = -m / 2` and
-  `ord_Q x = -1`, so the coefficient is `m / 2 - 2 = g - 1`.
+* Above a zero of $`f`: $`e = 2`, the different exponent is $`1` and $`\operatorname{ord}_Q y = 1`.
+* Above any other finite place: $`e = 1` and both the different exponent and
+  $`\operatorname{ord}_Q y` vanish.
+* Above infinity, for $`m` odd: $`e = 2`, the different exponent is $`1`,
+  $`\operatorname{ord}_Q y = -m` and $`\operatorname{ord}_Q x = -2`, so the coefficient is
+  $`m - 3 = 2 (g - 1)`.
+* Above infinity, for $`m` even: $`e = 1`, the different exponent is $`0`,
+  $`\operatorname{ord}_Q y = -m / 2` and $`\operatorname{ord}_Q x = -1`, so the coefficient is
+  $`m / 2 - 2 = g - 1`.
 
-So the regular differentials of `y ^ 2 = f(x)` are exactly `p(x) dx / y` with `deg p < g`.
+So the regular differentials of $`y^2 = f(x)` are exactly $`p(x) dx / y` with $`\deg p < g`.
 
 ## Main results
 
-* `TauCeti.weilDifferentialFiltration_zero_eq_span_pow`: if `(ω₀) = (g - 1) · (x)_∞`, then
-  `Ω_F(0)` is spanned by `x ^ i · ω₀` for `i < g`; these are linearly independent by
-  `TauCeti.linearIndependent_repartitionDualMul_pow`.
-* `TauCeti.mem_adjoin_of_repartitionDualMul_eq`: the quotient of two regular differentials lies
-  in `k(x)`.
-* `TauCeti.adjoin_setOf_repartitionDualMul_eq_adjoin`: for `g ≥ 2`, these quotients generate
-  `k(x)`.
-* `TauCeti.weilDifferentialDivisor_repartitionDualMul_inv_weilDifferentialCotrace_of_sq_eq`:
-  for `y ^ 2 = f(x)`, the differential `dx / y` has divisor `(g - 1) · (x)_∞`.
-* `TauCeti.weilDifferentialFiltration_zero_eq_span_of_sq_eq`: the regular differentials of
-  `y ^ 2 = f(x)` are spanned by `x ^ i dx / y` for `i < g`.
+* {forward}`TauCeti.weilDifferentialFiltration_zero_eq_span_pow`: if
+  $`(\omega_0) = (g - 1) \cdot (x)_{\infty}`, then $`\Omega_F(0)` is spanned by
+  $`x^i \cdot \omega_0` for $`i < g`; these are linearly independent by
+  {name}`TauCeti.linearIndependent_repartitionDualMul_pow`.
+* {forward}`TauCeti.mem_adjoin_of_repartitionDualMul_eq`: the quotient of two regular differentials
+  lies in $`k(x)`.
+* {forward}`TauCeti.adjoin_setOf_repartitionDualMul_eq_adjoin`: for $`g \ge 2`, these quotients
+  generate $`k(x)`.
+* {forward}`TauCeti.weilDifferentialDivisor_repartitionDualMul_inv_weilDifferentialCotrace_of_sq_eq`:
+  for $`y^2 = f(x)`, the differential $`dx / y` has divisor $`(g - 1) \cdot (x)_{\infty}`.
+* {forward}`TauCeti.weilDifferentialFiltration_zero_eq_span_of_sq_eq`: the regular differentials of
+  $`y^2 = f(x)` are spanned by $`x^i dx / y` for $`i < g`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section VI.2.
 -/
 
@@ -77,10 +84,11 @@ section IndexTwo
 
 variable {x : F}
 
-/-- **The regular differentials over a rational subfield of index two**: if `[F : k(x)] = 2` and
-the Weil differential `ω` has divisor `(g - 1) · (x)_∞`, then the regular differentials are
-spanned by `ω, x ω, …, x^{g-1} ω`. These are linearly independent
-(`TauCeti.linearIndependent_repartitionDualMul_pow`), so they form a basis of `Ω_F(0)`. -/
+/-- *The regular differentials over a rational subfield of index two*: if $`[F : k(x)] = 2` and the
+Weil differential {lean}`ω` has divisor $`(g - 1) \cdot (x)_{\infty}`, then the regular
+differentials are spanned by $`\omega, x \omega, \ldots, x^{g-1} \omega`. These are linearly
+independent ({name}`TauCeti.linearIndependent_repartitionDualMul_pow`), so they form a basis of
+$`\Omega_F(0)`. -/
 theorem weilDifferentialFiltration_zero_eq_span_pow (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) {ω : Module.Dual k ↥(repartitionSpace k F)}
@@ -94,8 +102,9 @@ theorem weilDifferentialFiltration_zero_eq_span_pow (hF : IsFunctionField k F)
     ← Set.range_comp]
   simp only [Function.comp_def, repartitionDualMulRight_apply]
 
-/-- **Quotients of regular differentials lie in the rational subfield of index two**: if
-`[F : k(x)] = 2` and `z · η = ω` for regular Weil differentials `ω` and `η ≠ 0`, then `z ∈ k(x)`.
+/-- *Quotients of regular differentials lie in the rational subfield of index two*: if
+$`[F : k(x)] = 2` and $`z \cdot \eta = \omega` for regular Weil differentials {lean}`ω` and
+$`\eta \ne 0`, then $`z \in k(x)`.
 -/
 theorem mem_adjoin_of_repartitionDualMul_eq (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x)
@@ -120,10 +129,11 @@ theorem mem_adjoin_of_repartitionDualMul_eq (hF : IsFunctionField k F)
   exact div_mem (mem_adjoin_of_mem_riemannRochSpace_sub_one_zsmul_poles hF hex hx hdeg ha)
     (mem_adjoin_of_mem_riemannRochSpace_sub_one_zsmul_poles hF hex hx hdeg hb)
 
-/-- **Quotients of regular differentials generate the rational subfield of index two**: if
-`[F : k(x)] = 2` and `g ≥ 2`, then the quotients `z` of regular Weil differentials, `z · η = ω` with
-`η ≠ 0`, generate `k(x)`. Each such quotient lies in `k(x)`
-(`TauCeti.mem_adjoin_of_repartitionDualMul_eq`), and `x` is the quotient of `x ω₀` by `ω₀`. -/
+/-- *Quotients of regular differentials generate the rational subfield of index two*: if
+$`[F : k(x)] = 2` and $`g \ge 2`, then the quotients $`z` of regular Weil differentials,
+$`z \cdot \eta = \omega` with $`\eta \ne 0`, generate $`k(x)`. Each such quotient lies in $`k(x)`
+({name}`TauCeti.mem_adjoin_of_repartitionDualMul_eq`), and {lean}`x` is the quotient of
+$`x \omega_0` by $`\omega_0`. -/
 theorem adjoin_setOf_repartitionDualMul_eq_adjoin (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) (hg : 2 ≤ genus k F) :
@@ -146,16 +156,16 @@ theorem adjoin_setOf_repartitionDualMul_eq_adjoin (hF : IsFunctionField k F)
 
 end IndexTwo
 
-/-! ### The model `y ^ 2 = f(x)` -/
+/-! ### The model $`y^2 = f(x)` -/
 
 section SqEq
 
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
 
-/-- **The divisor of `dx / y`**: away from characteristic two, if `F = k(x, y)` with
-`y ^ 2 = f(x)` for a squarefree polynomial `f` of degree `m ≥ 1`, then the Weil differential
-`dx / y` has divisor `(g - 1) · (x)_∞`, where `g = ⌊(m - 1) / 2⌋` is the genus of `F` and `dx` is
-the cotrace of the normalized differential of `k(x)`. -/
+/-- *The divisor of $`dx / y`*: away from characteristic two, if $`F = k(x, y)` with $`y^2 = f(x)`
+for a squarefree polynomial {lean}`f` of degree $`m \ge 1`, then the Weil differential $`dx / y` has
+divisor $`(g - 1) \cdot (x)_{\infty}`, where $`g = \lfloor(m - 1) / 2\rfloor` is the genus of
+{lean}`F` and $`dx` is the cotrace of the normalized differential of $`k(x)`. -/
 theorem weilDifferentialDivisor_repartitionDualMul_inv_weilDifferentialCotrace_of_sq_eq
     (h2 : (2 : k) ≠ 0) {f : k[X]} (hf : Squarefree f) (hdeg : 0 < f.natDegree) {y : Fˣ}
     (hgen : (RatFunc k)⟮(y : F)⟯ = ⊤)
@@ -205,12 +215,13 @@ theorem weilDifferentialDivisor_repartitionDualMul_inv_weilDifferentialCotrace_o
     split_ifs at he hd hx hord <;> rw [he] at hord hx <;> rw [hd, hx] <;>
       norm_num at hord ⊢ <;> omega
 
-/-- **The regular differentials of `y ^ 2 = f(x)`**: away from characteristic two, if
-`F = k(x, y)` with `y ^ 2 = f(x)` for a squarefree polynomial `f` of degree `m ≥ 1`, then the
-regular Weil differentials of `F` are spanned by `x ^ i dx / y` for `i < g`, where
-`g = ⌊(m - 1) / 2⌋` is the genus of `F` and `dx` is the cotrace of the normalized differential of
-`k(x)`. They are linearly independent (`TauCeti.linearIndependent_repartitionDualMul_pow`
-applied to `dx / y`), so they form a basis of `Ω_F(0)`. -/
+/-- *The regular differentials of $`y^2 = f(x)`*: away from characteristic two, if $`F = k(x, y)`
+with $`y^2 = f(x)` for a squarefree polynomial {lean}`f` of degree $`m \ge 1`, then the regular Weil
+differentials of {lean}`F` are spanned by $`x^i dx / y` for $`i < g`, where
+$`g = \lfloor(m - 1) / 2\rfloor` is the genus of {lean}`F` and $`dx` is the cotrace of the
+normalized differential of $`k(x)`. They are linearly independent
+({name}`TauCeti.linearIndependent_repartitionDualMul_pow` applied to $`dx / y`), so they form a
+basis of $`\Omega_F(0)`. -/
 theorem weilDifferentialFiltration_zero_eq_span_of_sq_eq (h2 : (2 : k) ≠ 0) {f : k[X]}
     (hf : Squarefree f) (hdeg : 0 < f.natDegree) {y : Fˣ} (hgen : (RatFunc k)⟮(y : F)⟯ = ⊤)
     (hy : (y : F) ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f)) :

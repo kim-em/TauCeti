@@ -8,19 +8,22 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.SignedControl.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso true
+
 /-!
 # Examples of the signed control polynomials
 
-At level `0` the plus polynomial is the empty product `1` and the minus polynomial is `X - 1`;
-exchanging them would make `ω_0⁺` vanish at the trivial character, which has the even conductor
-exponent `0`. At level `1` the plus polynomial is still `1`, since the characters of order `p`
-have the even conductor exponent `2`.
+At level $`0` the plus polynomial is the empty product $`1` and the minus polynomial is $`X - 1`;
+exchanging them would make $`\omega_0^+` vanish at the trivial character, which has the even
+conductor exponent $`0`. At level $`1` the plus polynomial is still $`1`, since the characters of
+order $`p` have the even conductor exponent $`2`.
 
-At `p = 5` and `n = 2`, `ω_2⁺ = Φ_25` and `ω_2⁻ = (X - 1) Φ_5`, of degrees `20` and `5` adding up
-to `25`. A primitive fifth root of unity, a character of order `5` with conductor exponent `2`, is
-a root of `ω_2⁻` only; a primitive `25`-th root of unity, a character of order `25` with conductor
-exponent `3`, is a root of `ω_2⁺` only. The trivial character is a root of `ω_2⁻` but not of
-`ω_2⁺`, since `Φ_25(1) = 5 ≠ 0` in characteristic zero.
+At $`p = 5` and $`n = 2`, $`\omega_2^+ = \Phi_{25}` and $`\omega_2^- = (X - 1) \Phi_5`, of degrees
+$`20` and $`5` adding up to $`25`. A primitive fifth root of unity, a character of order $`5` with
+conductor exponent $`2`, is a root of $`\omega_2^-` only; a primitive $`25`-th root of unity, a
+character of order $`25` with conductor exponent $`3`, is a root of $`\omega_2^+` only. The trivial
+character is a root of $`\omega_2^-` but not of $`\omega_2^+`, since $`\Phi_{25}(1) = 5 \ne 0` in
+characteristic zero.
 -/
 
 public section

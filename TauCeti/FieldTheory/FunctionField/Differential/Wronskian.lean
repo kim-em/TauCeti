@@ -10,12 +10,15 @@ public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Derivati
 public import TauCeti.RingTheory.Derivation.Wronskian.Rescale
 import TauCeti.FieldTheory.FunctionField.Place.Degree
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wronskians in function fields
 
 Using the constant-field criterion for differentiation with respect to a separating element
-from `TauCeti.FieldTheory.FunctionField.Differential.Kaehler`, this file proves that the
+from {module}`TauCeti.FieldTheory.FunctionField.Differential.Kaehler`, this file proves that the
 Wronskian of a finite family of functions is nonzero precisely when the family is linearly
 independent over the exact constant field in characteristic zero. It also proves the
 Wronskian transformation law for arbitrary derivations relative to a separating parameter,
@@ -23,36 +26,38 @@ in every characteristic and without an exact-constant-field hypothesis.
 
 In particular, the elements of any basis of a Riemann--Roch space have nonzero Wronskian.
 For the canonical series, this is the nonvanishing prerequisite for describing Weierstrass
-weights by a ramification divisor. Changing a separating parameter from `x` to `y`
-multiplies an `n`-function Wronskian by `(dx/dy) ^ (n * (n - 1) / 2)`. This is the
+weights by a ramification divisor. Changing a separating parameter from $`x` to $`y`
+multiplies an $`n`-function Wronskian by $`(dx/dy)^{n \cdot (n - 1) / 2}`. This is the
 transformation law used to make the associated differential tensor independent of
 that parameter.
 
-At a rational place `P` with a separating prime element `t`, the file computes the order of the
-Wronskian with respect to `t`. If the functions `f₀, …, fₙ₋₁` vanish to orders `a₀, …, aₙ₋₁`, then
-the entry `dⁱfⱼ/dtⁱ` has leading term `aⱼ (aⱼ - 1) ⋯ (aⱼ - i + 1) fⱼ / tⁱ`, so after scaling rows
-and columns the Wronskian matrix reduces modulo `P` to a Vandermonde matrix in the `aⱼ`. Hence
+At a rational place $`P` with a separating prime element $`t`, the file computes the order of the
+Wronskian with respect to $`t`. If the functions $`f_0, \ldots, f_{n-1}` vanish to orders
+$`a_0, \ldots, a_{n-1}`, then the entry $`d^if_j/dt^i` has leading term
+$`a_j (a_j - 1) \cdots (a_j - i + 1) f_j / t^i`, so after scaling rows and columns the Wronskian
+matrix reduces modulo $`P` to a Vandermonde matrix in the $`a_j`. Hence
 
-`ord_P W(f₀, …, fₙ₋₁) ≥ a₀ + ⋯ + aₙ₋₁ - n (n - 1) / 2`
+$`\operatorname{ord}_P W(f_0, \ldots, f_{n-1}) \ge a_0 + \cdots + a_{n-1} - n (n - 1) / 2`
 
-in every characteristic, with equality, and a nonzero Wronskian, as soon as the orders `aⱼ` are
-pairwise distinct in `k`; in characteristic zero, as soon as they are pairwise distinct. The lower
-bound holds more generally at every place whose residue field is separable over `k`. This is
+in every characteristic, with equality, and a nonzero Wronskian, as soon as the orders $`a_j` are
+pairwise distinct in $`k`; in characteristic zero, as soon as they are pairwise distinct. The lower
+bound holds more generally at every place whose residue field is separable over $`k`. This is
 the local computation behind the description of Weierstrass weights by orders of Wronskians.
 
 ## Main results
 
-* `TauCeti.wronskian_derivativeOfSeparating_ne_zero_iff`: in characteristic zero over the exact
-  constant field, the Wronskian detects linear independence.
-* `TauCeti.wronskian_eq_pow_mul_wronskian_derivativeOfSeparating`: the change-of-parameter law.
-* `TauCeti.Place.wronskian_derivativeOfSeparating_mem_filtration`: the lower bound on the order of
-  the Wronskian at a place with separable residue field, in every characteristic.
-* `TauCeti.Place.ord_wronskian_derivativeOfSeparating`: the order of the Wronskian of functions
-  whose orders at a rational place are pairwise distinct in `k`.
+* {forward}`TauCeti.wronskian_derivativeOfSeparating_ne_zero_iff`: in characteristic zero over the
+  exact constant field, the Wronskian detects linear independence.
+* {forward}`TauCeti.wronskian_eq_pow_mul_wronskian_derivativeOfSeparating`: the change-of-parameter
+  law.
+* {forward}`TauCeti.Place.wronskian_derivativeOfSeparating_mem_filtration`: the lower bound on the
+  order of the Wronskian at a place with separable residue field, in every characteristic.
+* {forward}`TauCeti.Place.ord_wronskian_derivativeOfSeparating`: the order of the Wronskian of
+  functions whose orders at a rational place are pairwise distinct in $`k`.
 
 ## References
 
-* D. M. Goldschmidt, *Algebraic Functions and Projective Curves*, GTM 215, Springer, 2003,
+* D. M. Goldschmidt, _Algebraic Functions and Projective Curves_, GTM 215, Springer, 2003,
   the Wronskian treatment of Weierstrass points.
 -/
 
@@ -78,9 +83,9 @@ theorem wronskian_derivativeOfSeparating_ne_zero_iff (hF : IsFunctionField k F)
 
 end CharZero
 
-/-- Relative to differentiation with respect to a separating parameter `x`, the Wronskian
-of any derivation `D` is multiplied by `D x ^ (n * (n - 1) / 2)`. Taking `D = d/dy`
-gives the change-of-parameter factor `(dx/dy) ^ (n * (n - 1) / 2)`. No characteristic or
+/-- Relative to differentiation with respect to a separating parameter {lean}`x`, the Wronskian
+of any derivation {lean}`D` is multiplied by {lean}`D x ^ (n * (n - 1) / 2)`. Taking $`D = d/dy`
+gives the change-of-parameter factor $`(dx/dy)^{n \cdot (n - 1) / 2}`. No characteristic or
 exact-constant-field hypothesis is needed. -/
 theorem wronskian_eq_pow_mul_wronskian_derivativeOfSeparating {k F : Type*}
     [Field k] [Field F] [Algebra k F] {x : F}
@@ -104,10 +109,10 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F] (P : Place k F) {t : F}
   (hP : P.degree = 1) (ht : P.ord t = 1) (htr : Transcendental k t) [Algebra.IsSeparable k⟮t⟯ F]
 
 include ht in
-/-- **A lower bound for the order of a Wronskian.** At a place `P` with residue field separable
-over `k` and a separating prime element `t`, if each `f j` vanishes to order at least `m j`, then
-the Wronskian with respect to `t` vanishes to order at least `∑ j, m j - n (n - 1) / 2`. This
-holds in every characteristic. -/
+/-- *A lower bound for the order of a Wronskian.* At a place {lean}`P` with residue field separable
+over {lean}`k` and a separating prime element {lean}`t`, if each $`f(j)` vanishes to order at least
+$`m(j)`, then the Wronskian with respect to {lean}`t` vanishes to order at least
+$`\sum_j m(j) - n(n - 1)/2`. This holds in every characteristic. -/
 theorem wronskian_derivativeOfSeparating_mem_filtration [Algebra.IsSeparable k P.ResidueField]
     {n : ℕ} {f : Fin n → F} {m : Fin n → ℤ} (hf : ∀ j, f j ∈ P.filtration (m j)) :
     (derivativeOfSeparating htr).wronskian f ∈
@@ -124,9 +129,9 @@ theorem wronskian_derivativeOfSeparating_mem_filtration [Algebra.IsSeparable k P
   rwa [Finset.sum_sub_distrib, Equiv.sum_comp σ (fun i ↦ ((i : ℕ) : ℤ))] at h
 
 include hP ht in
-/-- Scaling row `i` of the Wronskian matrix by `t ^ i` and column `j` by `(f j)⁻¹` gives a matrix
-integral at `P` whose reduction is a Vandermonde matrix in the orders of the `f j`; when these are
-distinct in `k`, its determinant is a unit at `P`. -/
+/-- Scaling row $`i` of the Wronskian matrix by $`t^i` and column $`j` by $`(f j)^{-1}` gives a
+matrix integral at {lean}`P` whose reduction is a Vandermonde matrix in the orders of the $`f(j)`;
+when these are distinct in {lean}`k`, its determinant is a unit at {lean}`P`. -/
 private lemma det_normalized {n : ℕ} {f : Fin n → F} (hf : ∀ j, f j ≠ 0)
     (hinj : Function.Injective fun j ↦ (P.ord (f j) : k)) :
     (of fun i j : Fin n ↦ t ^ (i : ℕ) *
@@ -185,7 +190,7 @@ private lemma det_normalized {n : ℕ} {f : Fin n → F} (hf : ∀ j, f j ≠ 0)
   have h1 := (P.mem_filtration_iff_le_ord hne).not.mp hN1
   omega
 
-/-- The determinant of the normalized Wronskian matrix of `TauCeti.Place.det_normalized`. -/
+/-- The determinant of the normalized Wronskian matrix of {name}`TauCeti.Place.det_normalized`. -/
 private lemma det_normalized_eq {n : ℕ} (f : Fin n → F) :
     (of fun i j : Fin n ↦ t ^ (i : ℕ) *
       ((f j)⁻¹ * (⇑(derivativeOfSeparating htr))^[i] (f j))).det =
@@ -198,8 +203,8 @@ private lemma det_normalized_eq {n : ℕ} (f : Fin n → F) :
   simp only [of_apply]
 
 include hP ht in
-/-- At a rational place with a separating prime element `t`, nonzero functions whose orders are
-pairwise distinct in `k` have a nonzero Wronskian with respect to `t`. -/
+/-- At a rational place with a separating prime element {lean}`t`, nonzero functions whose orders
+are pairwise distinct in {lean}`k` have a nonzero Wronskian with respect to {lean}`t`. -/
 theorem wronskian_derivativeOfSeparating_ne_zero {n : ℕ} {f : Fin n → F} (hf : ∀ j, f j ≠ 0)
     (hinj : Function.Injective fun j ↦ (P.ord (f j) : k)) :
     (derivativeOfSeparating htr).wronskian f ≠ 0 := by
@@ -208,9 +213,10 @@ theorem wronskian_derivativeOfSeparating_ne_zero {n : ℕ} {f : Fin n → F} (hf
   exact right_ne_zero_of_mul (right_ne_zero_of_mul h)
 
 include hP ht in
-/-- **The order of a Wronskian at a rational place.** If `t` is a separating prime element at a
-rational place `P` and the nonzero functions `f j` have orders at `P` that are pairwise distinct in
-`k`, then the Wronskian with respect to `t` has order `∑ j, ord_P (f j) - n (n - 1) / 2`. -/
+/-- *The order of a Wronskian at a rational place.* If {lean}`t` is a separating prime element at a
+rational place {lean}`P` and the nonzero functions $`f(j)` have orders at {lean}`P` that are
+pairwise distinct in {lean}`k`, then the Wronskian with respect to {lean}`t` has order
+$`\sum_j \operatorname{ord}_P(f(j)) - n(n - 1)/2`. -/
 theorem ord_wronskian_derivativeOfSeparating {n : ℕ} {f : Fin n → F} (hf : ∀ j, f j ≠ 0)
     (hinj : Function.Injective fun j ↦ (P.ord (f j) : k)) :
     P.ord ((derivativeOfSeparating htr).wronskian f) =
@@ -229,16 +235,18 @@ theorem ord_wronskian_derivativeOfSeparating {n : ℕ} {f : Fin n → F} (hf : �
   omega
 
 include hP ht in
-/-- At a rational place with a separating prime element `t`, in characteristic zero, nonzero
-functions with pairwise distinct orders at `P` have a nonzero Wronskian with respect to `t`. -/
+/-- At a rational place with a separating prime element {lean}`t`, in characteristic zero, nonzero
+functions with pairwise distinct orders at {lean}`P` have a nonzero Wronskian with respect to
+{lean}`t`. -/
 theorem wronskian_derivativeOfSeparating_ne_zero_of_injective [CharZero k] {n : ℕ}
     {f : Fin n → F} (hf : ∀ j, f j ≠ 0) (hinj : Function.Injective fun j ↦ P.ord (f j)) :
     (derivativeOfSeparating htr).wronskian f ≠ 0 :=
   P.wronskian_derivativeOfSeparating_ne_zero hP ht htr hf (Int.cast_injective.comp hinj)
 
 include hP ht in
-/-- **The order of a Wronskian at a rational place, in characteristic zero**: nonzero functions
-with pairwise distinct orders at `P` have a Wronskian of order `∑ j, ord_P (f j) - n (n - 1) / 2`.
+/-- *The order of a Wronskian at a rational place, in characteristic zero*: nonzero functions with
+pairwise distinct orders at {lean}`P` have a Wronskian of order
+$`\sum_j \operatorname{ord}_P(f(j)) - n(n - 1)/2`.
 -/
 theorem ord_wronskian_derivativeOfSeparating_of_injective [CharZero k] {n : ℕ} {f : Fin n → F}
     (hf : ∀ j, f j ≠ 0) (hinj : Function.Injective fun j ↦ P.ord (f j)) :

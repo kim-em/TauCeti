@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Normed.Ring.DualNumber
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.DivMod
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Preparation
 
+set_option doc.verso true
+
 /-!
 # Examples of Weierstrass theory over Banach rings
 
@@ -18,34 +20,37 @@ These examples test units, Weierstrass division and Weierstrass preparation of r
 series in one variable over ultrametric Banach rings whose norm need not be multiplicative, and
 at radii that are not norms of scalars.
 
-The coefficient ring with nilpotents is the ring of dual numbers `K[ε]`, `ε ^ 2 = 0`, with the
-maximum norm `‖a + b ε‖ = max ‖a‖ ‖b‖` (`TauCeti.MaxDualNumber`). Over a complete ultrametric
-normed ring `K` with `‖1‖ = 1` it is a complete ultrametric normed ring with `‖1‖ = 1` and
-`‖ε‖ = 1`, and its norm is not multiplicative since `ε * ε = 0`.
+The coefficient ring with nilpotents is the ring of dual numbers $`K[\varepsilon]`,
+$`\varepsilon^2 = 0`, with the maximum norm $`\|a + b \varepsilon\| = \max \|a\| \|b\|`
+({name}`TauCeti.MaxDualNumber`). Over a complete ultrametric normed ring $`K` with $`\|1\| = 1` it
+is a complete ultrametric normed ring with $`\|1\| = 1` and $`\|\varepsilon\| = 1`, and its norm is
+not multiplicative since $`\varepsilon \cdot \varepsilon = 0`.
 
-* `1 + ε X` is a unit of the restricted series at every radius, with inverse `1 - ε X`. At radius
-  one its coefficient `ε` has the same norm as its constant coefficient, so it is a unit that is
-  not distinguished of degree zero: `TauCeti.PowerSeries.isDistinguished_zero_of_isUnit`, and with
-  it the unit criterion for multiplicative coefficient norms, fails without that hypothesis.
-* `X ^ 2 - a` is multiplicatively distinguished of degree two at every radius `c` with
-  `‖a‖ ≤ c ^ 2`, also when the constant coefficient ties with the leading one. Division of `X ^ 4`
-  by it has quotient `X ^ 2 + a` and remainder `a ^ 2`, and `X ^ 2 - a` is its own Weierstrass
-  polynomial. Over the dual numbers, at radius one, the remainder of `X ^ 4` on division by
-  `X ^ 2 - ε` is zero, with quotient `X ^ 2 + ε`.
-* If instead `a` is a multiplicative unit with `c ^ 2 < ‖a‖`, then `X ^ 2 - a` is distinguished
-  of degree zero at `c`, every Weierstrass remainder vanishes, and `X ^ 2 - a` is a unit.
-* `X - 1` is distinguished of degree one at radius one and is its own Weierstrass polynomial,
+* $`1 + \varepsilon X` is a unit of the restricted series at every radius, with inverse
+  $`1 - \varepsilon X`. At radius one its coefficient $`\varepsilon` has the same norm as its
+  constant coefficient, so it is a unit that is not distinguished of degree zero:
+  {name}`TauCeti.PowerSeries.isDistinguished_zero_of_isUnit`, and with it the unit criterion for
+  multiplicative coefficient norms, fails without that hypothesis.
+* $`X^2 - a` is multiplicatively distinguished of degree two at every radius $`c` with
+  $`\|a\| \le c^2`, also when the constant coefficient ties with the leading one. Division of $`X^4`
+  by it has quotient $`X^2 + a` and remainder $`a^2`, and $`X^2 - a` is its own Weierstrass
+  polynomial. Over the dual numbers, at radius one, the remainder of $`X^4` on division by
+  $`X^2 - \varepsilon` is zero, with quotient $`X^2 + \varepsilon`.
+* If instead $`a` is a multiplicative unit with $`c^2 < \|a\|`, then $`X^2 - a` is distinguished
+  of degree zero at $`c`, every Weierstrass remainder vanishes, and $`X^2 - a` is a unit.
+* $`X - 1` is distinguished of degree one at radius one and is its own Weierstrass polynomial,
   although its lower coefficient is not smaller than its leading one.
-* Over `ℚ_p`, the polynomial `X ^ 2 - p⁻¹` is a unit at radius one. At radius `√p`, which is not
-  the norm of an element of `ℚ_p`, it is distinguished of degree two and not a unit, and division
-  of `X ^ 4` by it has quotient `X ^ 2 + p⁻¹` and remainder `p⁻²`.
+* Over $`\mathbb{Q}_p`, the polynomial $`X^2 - p^{-1}` is a unit at radius one. At radius
+  $`\sqrt{p}`, which is not the norm of an element of $`\mathbb{Q}_p`, it is distinguished of degree
+  two and not a unit, and division of $`X^4` by it has quotient $`X^2 + p^{-1}` and remainder
+  $`p^{-2}`.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Lemma 1.21 and Remark 1.22 for units, and Definition 1.24,
   Proposition 1.27 and Corollary 1.28 for distinguished series, division and preparation.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§5.2.1–5.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§5.2.1–5.2.2.
 -/
 
 public section
@@ -58,8 +63,9 @@ section Units
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : ℝ}
 
-/-- If `ε * ε = 0`, then `1 + ε X` and `1 - ε X` are inverse to each other among the series
-restricted at any radius, with no condition on the norm of `ε`. -/
+/-- If $`\varepsilon \cdot \varepsilon = 0`, then $`1 + \varepsilon X` and $`1 - \varepsilon X` are
+inverse to each other among the series restricted at any radius, with no condition on the norm of
+{lean}`ε`. -/
 theorem one_add_mul_one_sub_eq_one {ε : R} (hε : ε * ε = 0) :
     polynomialToRestricted c (1 + C ε * X) * polynomialToRestricted c (1 - C ε * X) = 1 := by
   have h : C ε * C ε = (0 : R[X]) := by rw [← C_mul, hε, C_0]
@@ -84,8 +90,8 @@ section Weierstrass
 
 variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [NormOneClass R] {c : ℝ}
 
-/-- `X ^ 2 - a` is multiplicatively distinguished of degree two at every radius `c > 0` with
-`‖a‖ ≤ c ^ 2`, including when the constant coefficient attains the Gauss norm. -/
+/-- $`X^2 - a` is multiplicatively distinguished of degree two at every radius $`c > 0` with
+$`\|a\| \le c^2`, including when the constant coefficient attains the Gauss norm. -/
 theorem isMulDistinguished_X_sq_sub_C (hc : 0 < c) {a : R} (ha : ‖a‖ ≤ c ^ 2) :
     IsMulDistinguished c 2 (polynomialToRestricted c (X ^ 2 - C a) : PowerSeries R) := by
   have := NormOneClass.nontrivial (G := R)
@@ -99,8 +105,8 @@ theorem isMulDistinguished_X_sq_sub_C (hc : 0 < c) {a : R} (ha : ‖a‖ ≤ c ^
   · rw [(isMonicOfDegree_X_pow_sub_C two_ne_zero a).coeff_coe_self]
     exact isNormMulUnit_one
 
-/-- If `a` is a multiplicative unit and `c ^ 2 < ‖a‖`, then `X ^ 2 - a` is multiplicatively
-distinguished of degree zero at `c`: its constant coefficient strictly dominates. -/
+/-- If {lean}`a` is a multiplicative unit and $`c^2 < \|a\|`, then $`X^2 - a` is multiplicatively
+distinguished of degree zero at {lean}`c`: its constant coefficient strictly dominates. -/
 theorem isMulDistinguished_zero_X_sq_sub_C {a : R} (ha : IsNormMulUnit a)
     (hca : c ^ 2 < ‖a‖) :
     IsMulDistinguished c 0 (polynomialToRestricted c (X ^ 2 - C a) : PowerSeries R) := by
@@ -122,8 +128,8 @@ theorem isMulDistinguished_zero_X_sq_sub_C {a : R} (ha : IsNormMulUnit a)
     exact (isNormMulUnit_iff _).mpr
       ⟨ha.isUnit.neg, fun x ↦ by rw [neg_mul, norm_neg, norm_neg, ha.norm_mul]⟩
 
-/-- Weierstrass division of `X ^ 4` by `X ^ 2 - a`, at a radius `c > 0` with `‖a‖ ≤ c ^ 2`, has
-quotient `X ^ 2 + a` and remainder `a ^ 2`. -/
+/-- Weierstrass division of $`X^4` by $`X^2 - a`, at a radius $`c > 0` with $`\|a\| \le c^2`, has
+quotient $`X^2 + a` and remainder $`a^2`. -/
 theorem weierstrassDiv_X_pow_four [CompleteSpace R] (hc : 0 < c) {a : R}
     (ha : ‖a‖ ≤ c ^ 2) :
     (isMulDistinguished_X_sq_sub_C hc ha).weierstrassDiv hc (polynomialToRestricted c (X ^ 4)) =
@@ -145,8 +151,8 @@ example (hc : 0 < c) {a : R} (ha : ‖a‖ ≤ c ^ 2) {e : PowerSeries.IsRestric
   (isMulDistinguished_X_sq_sub_C hc ha).eq_and_eq_of_mul_eq_of_mul_eq hc he isUnit_one hω
     (isMonicOfDegree_X_pow_sub_C two_ne_zero a) (by simpa using h) (by simp)
 
-/-- Where the constant term of `X ^ 2 - a` strictly dominates, division by it is in degree zero:
-every remainder vanishes, so `X ^ 2 - a` is a unit of the restricted series. -/
+/-- Where the constant term of $`X^2 - a` strictly dominates, division by it is in degree zero:
+every remainder vanishes, so $`X^2 - a` is a unit of the restricted series. -/
 theorem isUnit_X_sq_sub_C [CompleteSpace R] (hc : 0 < c) {a : R} (ha : IsNormMulUnit a)
     (hca : c ^ 2 < ‖a‖) : IsUnit (polynomialToRestricted c (X ^ 2 - C a)) := by
   have hg := isMulDistinguished_zero_X_sq_sub_C ha hca

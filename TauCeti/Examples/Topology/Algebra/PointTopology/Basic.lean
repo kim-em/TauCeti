@@ -11,21 +11,25 @@ import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Topology.Instances.ZMod
 import TauCeti.Topology.Algebra.PointTopology.Localization
 
+set_option doc.verso true
+
 /-!
 # Examples of the point topology on points of an affine algebra
 
-Checks for the point topology on `A →ₐ[k] R`:
+Checks for the point topology on the $`k`-algebra homomorphisms from $`A` to $`R`:
 
-* without finite type, points over a discrete ring need not be discrete: the `𝔽₂`-points of a
-  polynomial ring in countably many variables form the product space `𝔽₂^ℕ`;
-* the hyperbola topology on `G_m(ℚ_p)`, the points of `ℤ[t, t⁻¹]`, is the subspace topology from
-  `ℚ_p`, because inversion is continuous on `ℚ_pˣ`;
-* over `ℝ` the points of `G_m` form `ℝˣ`, which is not totally disconnected, so the local-field
-  hypothesis of total disconnectedness cannot be dropped;
-* the quotient `k[t] → k`, `t ↦ 0`, induces the closed inclusion of the origin in a T1 ring;
-* the points of `k[x] ⊗ k[y]` are the pairs of coordinate values;
-* the coefficient inclusion `ℝ → ℂ` maps real points of the affine line continuously to complex
-  points.
+* without finite type, points over a discrete ring need not be discrete: the $`\mathbb{F}_2`-points
+  of a polynomial ring in countably many variables form the product space
+  $`\mathbb{F}_2^{\mathbb{N}}`;
+* the hyperbola topology on $`G_m(\mathbb{Q}_p)`, the points of $`\mathbb{Z}[t, t^{-1}]`, is the
+  subspace topology from $`\mathbb{Q}_p`, because inversion is continuous on $`\mathbb{Q}_p^x`;
+* over $`\mathbb{R}` the points of $`G_m` form $`\mathbb{R}^x`, which is not totally disconnected,
+  so the local-field hypothesis of total disconnectedness cannot be dropped;
+* the quotient $`k[t] \to k`, $`t \mapsto 0`, induces the closed inclusion of the origin in a T1
+  ring;
+* the points of $`k[x] \otimes k[y]` are the pairs of coordinate values;
+* the coefficient inclusion $`\mathbb{R} \to \mathbb{C}` maps real points of the affine line
+  continuously to complex points.
 -/
 
 open Polynomial Topology TensorProduct

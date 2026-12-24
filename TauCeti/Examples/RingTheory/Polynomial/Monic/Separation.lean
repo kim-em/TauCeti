@@ -10,16 +10,19 @@ public import TauCeti.RingTheory.Polynomial.Monic.Separation
 
 import TauCeti.Algebra.Group.Pow
 
+set_option doc.verso true
+
 /-!
 # Monic separation and the one-step theorem: checks
 
-Over `ℤ`, the relation `q - 1 = (q + 1) - 2` puts `q - 1` in `(q + 1) + 2ℤ[q]`, so
-`(q - 1) ^ 3 ∈ (q + 1) + 4ℤ[q]`. Over the `2`-adic integers `ℤ₂`:
+Over $`\mathbb{Z}`, the relation $`q - 1 = (q + 1) - 2` puts $`q - 1` in
+$`(q + 1) + 2\mathbb{Z}[q]`, so $`(q - 1)^3 \in (q + 1) + 4\mathbb{Z}[q]`. Over the $`2`-adic
+integers $`\mathbb{Z}_2`:
 
-* the partial sums of `∑ 2 ^ n` converge modulo `q` for the `2`-adic topology;
-* the map from the `(q ^ 2 - 1)`-adic completion of `ℤ₂[q]` to its `(q - 1)`-adic completion is
-  bijective, as `ℤ₂` is complete at its maximal ideal `(2)`, which contains the difference `2` of
-  `q + 1` and `q - 1`.
+* the partial sums of $`\sum 2^n` converge modulo $`q` for the $`2`-adic topology;
+* the map from the $`(q^2 - 1)`-adic completion of $`\mathbb{Z}_2[q]` to its $`(q - 1)`-adic
+  completion is bijective, as $`\mathbb{Z}_2` is complete at its maximal ideal $`(2)`, which
+  contains the difference $`2` of $`q + 1` and $`q - 1`.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace TauCeti.Examples
 
 open PolyFamilyLimit
 
-/-- If `2 ∈ I`, then `q - 1 = (q + 1) - 2` lies in `(q + 1) + I[q]`. -/
+/-- If $`2 \in I`, then $`q - 1 = (q + 1) - 2` lies in $`(q + 1) + I[q]`. -/
 theorem X_sub_one_mem_span_X_add_one_sup {R : Type*} [CommRing R] {I : Ideal R}
     (h2 : 2 ∈ I) : (X - 1 : R[X]) ∈ Ideal.span {X + 1} ⊔ I.map C := by
   have h : (X - 1 : R[X]) = X + 1 - C 2 := by

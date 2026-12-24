@@ -7,15 +7,19 @@ module
 
 import TauCeti.RingTheory.Prismatic.Nygaard
 
+set_option doc.verso true
+
 /-!
 # Checks for the Nygaard filtration and the divided Frobenius
 
-The zeroth step of the Nygaard filtration is the whole ring. For the identity endomorphism, as
-on `ℤ` with `φ = id` and `d = p` (a model of the crystalline prism `(ℤ_p, (p))`), the filtration
-is `J`-adic and the divided Frobenius is division by `p ^ i`; for instance `φ_2 12 = 3` for
-`p = 2`, while `6` lies in `Fil^1_N ℤ` but not in `Fil^2_N ℤ`. The divided Frobenius `φ_1` is not
-multiplicative: on `Fil^1_N` one has `φ_1 (x * y) = d * φ_1 x * φ_1 y`, and on `ℤ` with `d = 2`
-this is `φ_1 (2 * 2) = 2 ≠ 1 = φ_1 2 * φ_1 2`.
+The zeroth step of the Nygaard filtration is the whole ring. For the identity endomorphism, as on
+$`\mathbb{Z}` with $`\varphi = id` and $`d = p` (a model of the crystalline prism
+$`(\mathbb{Z}_p, (p))`), the filtration is $`J`-adic and the divided Frobenius is division by
+$`p^i`; for instance $`\varphi_2 12 = 3` for $`p = 2`, while $`6` lies in
+$`\operatorname{Fil}^1_N \mathbb{Z}` but not in $`\operatorname{Fil}^2_N \mathbb{Z}`. The divided
+Frobenius $`\varphi_1` is not multiplicative: on $`\operatorname{Fil}^1_N` one has
+$`\varphi_1(x \cdot y) = d \cdot \varphi_1(x) \cdot \varphi_1(y)`, and on $`\mathbb{Z}` with
+$`d = 2` this is $`\varphi_1(2 \cdot 2) = 2 \ne 1 = \varphi_1(2) \cdot \varphi_1(2)`.
 -/
 
 namespace TauCeti.Prismatic.Nygaard

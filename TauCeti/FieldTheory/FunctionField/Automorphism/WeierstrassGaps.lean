@@ -8,11 +8,13 @@ module
 public import TauCeti.FieldTheory.FunctionField.Consequences.WeierstrassGaps
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Galois
 
+set_option doc.verso true
+
 /-!
 # Automorphisms preserve Weierstrass gaps
 
-An automorphism of a function field transports a function with order `-n` at `P` and
-nonnegative order elsewhere to one with the same property at the image of `P`. Thus pole
+An automorphism of a function field transports a function with order $`-n` at $`P` and
+nonnegative order elsewhere to one with the same property at the image of $`P`. Thus pole
 numbers, gaps, the finite set of gaps, and the Weierstrass weight are invariant under the action
 on places. This is the invariance needed to make the exceptional Weierstrass places an invariant
 set.
@@ -22,7 +24,7 @@ exact-constant hypothesis.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Sections I.6 and III.5.
 -/
 

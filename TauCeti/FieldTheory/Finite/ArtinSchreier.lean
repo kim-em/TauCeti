@@ -10,17 +10,20 @@ public import Mathlib.RingTheory.Trace.Basic
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 import TauCeti.FieldTheory.Galois.Hilbert90
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibers of the relative Artin–Schreier map
 
-For finite fields `E/F`, the map `y ↦ y ^ #F - y` has kernel `F` and image the
-trace-zero subspace (`TauCeti.FiniteField.exists_pow_card_sub_eq_iff_trace_eq_zero`).
-A nontrivial additive character of `F` detects the size of each fiber.
+For finite fields $`E/F`, the map $`y \mapsto y^{\#F} - y` has kernel $`F` and image the
+trace-zero subspace ({forward}`TauCeti.FiniteField.exists_pow_card_sub_eq_iff_trace_eq_zero`).
+A nontrivial additive character of $`F` detects the size of each fiber.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Theorem 2.25 (additive Hilbert 90).
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Theorem 2.25 (additive Hilbert 90).
 -/
 
 public section
@@ -29,7 +32,7 @@ namespace TauCeti
 
 variable {F E : Type*} [Field F] [Fintype F] [Field E] [Finite E] [Algebra F E]
 
-/-- The fiber of the relative Artin–Schreier map has `#F` elements exactly at trace zero. -/
+/-- The fiber of the relative Artin–Schreier map has $`\#F` elements exactly at trace zero. -/
 theorem FiniteField.natCard_pow_card_sub_eq (c : E) [Decidable (Algebra.trace F E c = 0)] :
     Nat.card {y : E // y ^ Fintype.card F - y = c} =
       if Algebra.trace F E c = 0 then Fintype.card F else 0 := by

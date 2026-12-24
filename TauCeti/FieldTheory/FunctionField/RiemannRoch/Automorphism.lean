@@ -7,35 +7,39 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.Automorphism
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group acting on Riemann–Roch spaces
 
-An `F`-automorphism `σ` of `F'` permutes the places of `F' / k`, and hence the divisors of
-`F' / k`. Because `σ` moves the valuation at a place to the valuation at the moved place, it
-carries the Riemann–Roch space `L(D)` onto `L(σ • D)`. The two spaces are therefore isomorphic
-over the constants, so the dimension `ℓ(D)` is constant on the orbit of `D`.
+An $`F`-automorphism $`\sigma` of $`F'` permutes the places of $`F' / k`, and hence the divisors of
+$`F' / k`. Because $`\sigma` moves the valuation at a place to the valuation at the moved place, it
+carries the Riemann–Roch space $`L(D)` onto $`L(\sigma \cdot D)`. The two spaces are therefore
+isomorphic over the constants, so the dimension $`\mathcal{l}(D)` is constant on the orbit of $`D`.
 
-Together with the invariance of the degree, this says that `deg` and `ℓ` are constant on
-automorphism orbits of divisors.
+Together with the invariance of the degree, this says that $`\deg` and $`\mathcal{l}` are constant
+on automorphism orbits of divisors.
 
 ## Main definitions
 
-* `TauCeti.riemannRochSpaceEquivSmul`: the isomorphism `L(D) ≃ₗ[k] L(σ • D)` induced by `σ`.
+* {forward}`TauCeti.riemannRochSpaceEquivSmul`: the isomorphism $`L(D) \simeq_k L(\sigma \cdot D)`
+  of $`k`-vector spaces induced by $`\sigma`.
 
 ## Main results
 
-* `TauCeti.mem_riemannRochSpace_smul_iff` and `TauCeti.riemannRochSpace_map_smul`: `σ` carries
-  `L(D)` onto `L(σ • D)`, pointwise and as a submodule;
-* `TauCeti.apply_eq_self_of_mem_riemannRochSpace_of_degree_lt_card`: an automorphism fixing more
-  rational places than the degree of a fixed divisor acts trivially on its Riemann–Roch space;
-* `TauCeti.Divisor.dim_smul`: `ℓ(σ • D) = ℓ(D)`.
+* {forward}`TauCeti.mem_riemannRochSpace_smul_iff` and {forward}`TauCeti.riemannRochSpace_map_smul`:
+  $`\sigma` carries $`L(D)` onto $`L(\sigma \cdot D)`, pointwise and as a submodule;
+* {forward}`TauCeti.apply_eq_self_of_mem_riemannRochSpace_of_degree_lt_card`: an automorphism fixing
+  more rational places than the degree of a fixed divisor acts trivially on its Riemann–Roch space;
+* {forward}`TauCeti.Divisor.dim_smul`: $`\mathcal{l}(\sigma \cdot D) = \mathcal{l}(D)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4 for Riemann–Roch spaces and Section III.5 for the automorphism action on places.
-* G. D. Villa Salvador, *Topics in the Theory of Algebraic Function Fields*, Birkhäuser, 2006,
+* G. D. Villa Salvador, _Topics in the Theory of Algebraic Function Fields_, Birkhäuser, 2006,
   Chapter 9, for automorphism groups of function fields.
 -/
 
@@ -52,9 +56,9 @@ variable [Field k] [Field F] [Field F']
 variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable (σ : F' ≃ₐ[F] F') (D : Divisor k F')
 
-/-- **`σ f` lies in `L(σ • D)` exactly when `f` lies in `L(D)`**: `σ` moves the valuation at a
-place to the valuation at the moved place, where the bound imposed by `σ • D` is the one `D`
-imposed before. -/
+/-- *{lean}`σ f` lies in $`L(\sigma \cdot D)` exactly when {lean}`f` lies in $`L(D)`*: {lean}`σ`
+moves the valuation at a place to the valuation at the moved place, where the bound imposed by
+$`\sigma \cdot D` is the one {lean}`D` imposed before. -/
 @[simp high]
 theorem mem_riemannRochSpace_smul_iff {f : F'} :
     σ f ∈ riemannRochSpace (σ • D) ↔ f ∈ riemannRochSpace D := by
@@ -66,7 +70,8 @@ theorem mem_riemannRochSpace_smul_iff {f : F'} :
     have hQ := h (σ⁻¹ • Q)
     rwa [Place.valuation_smul, AlgEquiv.aut_inv, AlgEquiv.symm_symm] at hQ
 
-/-- **An automorphism carries `L(D)` onto `L(σ • D)`**, as a `k`-submodule of `F'`. -/
+/-- *An automorphism carries $`L(D)` onto $`L(\sigma \cdot D)`*, as a {lean}`k`-submodule of
+{lean}`F'`. -/
 @[simp]
 theorem riemannRochSpace_map_smul :
     (riemannRochSpace D).map (AlgEquiv.restrictScalars k σ).toLinearMap =
@@ -80,8 +85,8 @@ theorem riemannRochSpace_map_smul :
     exact ⟨σ.symm g, (mem_riemannRochSpace_smul_iff σ D).mp (by rwa [AlgEquiv.apply_symm_apply]),
       by simp⟩
 
-/-- **The isomorphism of Riemann–Roch spaces induced by an automorphism**: `σ` restricts to a
-`k`-linear isomorphism `L(D) ≃ L(σ • D)`. -/
+/-- *The isomorphism of Riemann–Roch spaces induced by an automorphism*: {lean}`σ` restricts to a
+{lean}`k`-linear isomorphism $`L(D) \simeq L(\sigma \cdot D)`. -/
 noncomputable def riemannRochSpaceEquivSmul :
     riemannRochSpace D ≃ₗ[k] riemannRochSpace (σ • D) :=
   LinearEquiv.ofSubmodules (AlgEquiv.restrictScalars k σ).toLinearEquiv _ _
@@ -99,9 +104,10 @@ theorem riemannRochSpaceEquivSmul_symm_apply (f : riemannRochSpace (σ • D)) :
   rw [riemannRochSpaceEquivSmul, LinearEquiv.ofSubmodules_symm_apply]
   rfl
 
-/-- **An automorphism fixing enough rational places fixes a Riemann–Roch space pointwise.** Let
-`σ` fix the divisor `D`, and let `T` be a finite set of rational places outside the support of
-`D`, each fixed by `σ`. If `deg D < #T`, then `σ z = z` for every `z ∈ L(D)`. -/
+/-- *An automorphism fixing enough rational places fixes a Riemann–Roch space pointwise.* Let
+{lean}`σ` fix the divisor {lean}`D`, and let {lean}`T` be a finite set of rational places outside
+the support of {lean}`D`, each fixed by {lean}`σ`. If $`\deg D < \#T`, then {lean}`σ z = z` for
+every $`z \in L(D)`. -/
 theorem apply_eq_self_of_mem_riemannRochSpace_of_degree_lt_card (hF : IsFunctionField k F')
     {σ : F' ≃ₐ[F] F'} {D : Divisor k F'} (hD : σ • D = D) {T : Finset (Place k F')}
     (hT : ∀ Q ∈ T, Q.degree = 1 ∧ σ • Q = Q ∧ D.coeff Q = 0)
@@ -135,8 +141,8 @@ theorem apply_eq_self_of_mem_riemannRochSpace_of_degree_lt_card (hF : IsFunction
 
 namespace Divisor
 
-/-- **The dimension `ℓ(D)` is invariant under the automorphism group**: an automorphism
-identifies `L(D)` with `L(σ • D)` over the constants. -/
+/-- *The dimension $`\mathcal{l}(D)` is invariant under the automorphism group*: an automorphism
+identifies $`L(D)` with $`L(\sigma \cdot D)` over the constants. -/
 @[simp]
 theorem dim_smul : (σ • D).dim = D.dim := by
   rw [dim_def, dim_def]

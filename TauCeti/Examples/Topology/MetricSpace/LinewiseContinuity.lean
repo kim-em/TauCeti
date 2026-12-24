@@ -9,15 +9,21 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Topology.MetricSpace.Graph
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linewise continuity and a metric with Euclidean line restrictions
 
-The function `lineCounterexample` is continuous along affine lines
-(`continuous_lineCounterexample_affineLine`) but takes the value `1 / 2` on the punctured parabola
-(`lineCounterexample_parabola_eq_half`). Pulling back the sum metric along its graph gives
-a `TauCeti.MetricSpace.graphMetric`, with the usual line topologies and a strictly finer ambient
-topology.
+The function
+{forward (full := TauCeti.Examples.LinewiseContinuity.lineCounterexample)}`lineCounterexample` is
+continuous along affine lines
+({forward (full := TauCeti.Examples.LinewiseContinuity.continuous_lineCounterexample_affineLine)}`continuous_lineCounterexample_affineLine`)
+but takes the value $`1 / 2` on the punctured parabola
+({forward (full := TauCeti.Examples.LinewiseContinuity.lineCounterexample_parabola_eq_half)}`lineCounterexample_parabola_eq_half`).
+Pulling back the sum metric along its graph gives a {name}`TauCeti.MetricSpace.graphMetric`, with
+the usual line topologies and a strictly finer ambient topology.
 -/
 
 public section
@@ -29,18 +35,19 @@ namespace TauCeti.Examples.LinewiseContinuity
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-/-- The function `x²y / (x⁴ + y²)` on the Euclidean plane, zero at the origin by `div_zero`. -/
+/-- The function $`x^2y / (x^4 + y^2)` on the Euclidean plane, zero at the origin by
+{name}`div_zero`. -/
 noncomputable def lineCounterexample (p : ℝ²) : ℝ :=
   p 0 ^ 2 * p 1 / (p 0 ^ 4 + p 1 ^ 2)
 
-/-- The coordinate formula for `lineCounterexample`. -/
+/-- The coordinate formula for {name}`lineCounterexample`. -/
 @[simp] theorem lineCounterexample_apply (p : ℝ²) :
     lineCounterexample p = p 0 ^ 2 * p 1 / (p 0 ^ 4 + p 1 ^ 2) := by rfl
 
-/-- The value of `lineCounterexample` at the origin. -/
+/-- The value of {name}`lineCounterexample` at the origin. -/
 theorem lineCounterexample_zero : lineCounterexample 0 = 0 := by simp
 
-/-- The denominator of `lineCounterexample` is nonzero away from the origin. -/
+/-- The denominator of {name}`lineCounterexample` is nonzero away from the origin. -/
 theorem lineCounterexample_denominator_ne_zero {p : ℝ²} (hp : p ≠ 0) : p 0 ^ 4 + p 1 ^ 2 ≠ 0 := by
   intro h
   have hz : p 0 ^ 4 = 0 ∧ p 1 ^ 2 = 0 :=
@@ -51,7 +58,7 @@ theorem lineCounterexample_denominator_ne_zero {p : ℝ²} (hp : p ≠ 0) : p 0 
   · simpa using hz.1
   · simpa using hz.2
 
-/-- The restriction of `lineCounterexample` to any parametrized affine line is continuous. -/
+/-- The restriction of {name}`lineCounterexample` to any parametrized affine line is continuous. -/
 theorem continuous_lineCounterexample_affineLine (a v : ℝ²) :
     Continuous (fun t : ℝ ↦ lineCounterexample (a + t • v)) := by
   have hcoord (i : Fin 2) : Continuous (fun t : ℝ ↦ (a + t • v) i) :=
@@ -84,7 +91,7 @@ theorem continuous_lineCounterexample_affineLine (a v : ℝ²) :
     exact ((hcoord 0 |>.pow 2 |>.mul (hcoord 1)).continuousAt).div
       (((hcoord 0).pow 4).add ((hcoord 1).pow 2)).continuousAt hd
 
-/-- On the parabola `(t, t²)` away from its vertex, `lineCounterexample` equals `1 / 2`. -/
+/-- On the parabola $`(t, t^2)` away from its vertex, {name}`lineCounterexample` equals $`1 / 2`. -/
 theorem lineCounterexample_parabola_eq_half {t : ℝ} (ht : t ≠ 0) :
     lineCounterexample (toLp 2 ![t, t ^ 2]) = 1 / 2 := by
   simp only [lineCounterexample_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
@@ -93,7 +100,7 @@ theorem lineCounterexample_parabola_eq_half {t : ℝ} (ht : t ≠ 0) :
   field_simp
 
 /-- The punctured parabola witnesses the failure of Euclidean continuity of
-`lineCounterexample` at the origin. -/
+{name}`lineCounterexample` at the origin. -/
 theorem not_continuousAt_lineCounterexample : ¬ ContinuousAt lineCounterexample 0 := by
   have hcurve : Continuous (fun t : ℝ ↦ (toLp 2 ![t, t ^ 2] : ℝ²)) := by
     refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
@@ -116,7 +123,7 @@ theorem not_continuousAt_lineCounterexample : ¬ ContinuousAt lineCounterexample
     tendsto_const_nhds_iff.mp ((Filter.tendsto_congr' heq).mp htend)
   norm_num at hhalf
 
-/-- The graph metric of `lineCounterexample` has strictly finer topology than the Euclidean
+/-- The graph metric of {name}`lineCounterexample` has strictly finer topology than the Euclidean
 metric. -/
 theorem graphMetric_lineCounterexample_topology_lt :
     (TauCeti.MetricSpace.graphMetric lineCounterexample).toUniformSpace.toTopologicalSpace <
@@ -125,12 +132,14 @@ theorem graphMetric_lineCounterexample_topology_lt :
     have hf := (TauCeti.MetricSpace.graphMetric_topology_eq_iff_continuous lineCounterexample).mp h
     exact not_continuousAt_lineCounterexample hf.continuousAt
 
-/-- On each affine line, `lineCounterexample` is continuous for the Euclidean subspace topology. -/
+/-- On each affine line, {name}`lineCounterexample` is continuous for the Euclidean subspace
+topology. -/
 theorem continuousOn_lineCounterexample_affineLine (a v : ℝ²) :
     ContinuousOn lineCounterexample (Set.range (fun t : ℝ ↦ a + t • v)) :=
   (continuous_lineCounterexample_affineLine a v).continuousOn_range_affineLine
 
-/-- The graph metric of `lineCounterexample` induces the Euclidean topology on each affine line. -/
+/-- The graph metric of {name}`lineCounterexample` induces the Euclidean topology on each affine
+line. -/
 theorem induced_graphMetric_lineCounterexample_affineLine_eq (a v : ℝ²) :
     TopologicalSpace.induced (fun p : Set.range (fun t : ℝ ↦ a + t • v) ↦ (p : ℝ²))
       (TauCeti.MetricSpace.graphMetric lineCounterexample).toUniformSpace.toTopologicalSpace =

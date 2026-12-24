@@ -7,14 +7,18 @@ module
 
 public import TauCeti.RingTheory.StableRange.Relative
 
+set_option doc.verso true
+
 /-!
 # Examples of relative unimodular vectors
 
-At level `2ℤ` in `ℤ³`, the two conditions defining `Ideal.relUnimodular` are independent:
+At level $`2\mathbb{Z}` in $`\mathbb{Z}^3`, the two conditions defining {name}`Ideal.relUnimodular`
+are independent:
 
-* `(3, 2, 0)` is unimodular and congruent to `e₀ = (1, 0, 0)` modulo `2`;
-* `(2, 1, 0)` is unimodular but not congruent to `e₀`, since `2 - 1 ∉ 2ℤ`;
-* `(3, 6, 0)` is congruent to `e₀` but not unimodular, since all its entries are divisible by `3`.
+* $`(3, 2, 0)` is unimodular and congruent to $`e_0 = (1, 0, 0)` modulo $`2`;
+* $`(2, 1, 0)` is unimodular but not congruent to $`e_0`, since $`2 - 1 \notin 2\mathbb{Z}`;
+* $`(3, 6, 0)` is congruent to $`e_0` but not unimodular, since all its entries are divisible by
+  $`3`.
 -/
 
 namespace TauCeti.RelUnimodular.Examples

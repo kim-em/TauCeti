@@ -9,60 +9,68 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 public import TauCeti.FieldTheory.FunctionField.Elliptic.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass equation of an elliptic function field
 
-Let `F / k` be an algebraic function field of genus one with exact constant field, and let `P` be
-a place of degree one.  Riemann–Roch gives `ℓ(nP) = n` for `n ≥ 1`, and this dimension ladder
-produces the classical Weierstrass coordinates at `P`: a function `x` with pole divisor `2P`, a
-function `y` with pole divisor `3P`, and a relation
+Let $`F / k` be an algebraic function field of genus one with exact constant field, and let $`P` be
+a place of degree one.  Riemann–Roch gives $`\ell(nP) = n` for $`n \ge 1`, and this dimension ladder
+produces the classical Weierstrass coordinates at $`P`: a function $`x` with pole divisor $`2P`, a
+function $`y` with pole divisor $`3P`, and a relation
 
-`y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆`, `aᵢ ∈ k`,
+$`y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6`, $`a_i \in k`,
 
-because the seven functions `1, x, y, x², xy, x³, y²` lie in the six-dimensional space `L(6P)`,
-and the coefficients of `y²` and `x³` in the resulting relation are nonzero since these two are
-the only functions of the seven with a pole of order six.  Since `[F : k(x)] = 2` and
-`[F : k(y)] = 3` are the degrees of the pole divisors, `x` and `y` generate `F` over `k`.  This is
-the first half of Stichtenoth's Proposition 6.1.2; the normal forms in each characteristic are
+because the seven functions $`1, x, y, x^2, xy, x^3, y^2` lie in the six-dimensional space $`L(6P)`,
+and the coefficients of $`y^2` and $`x^3` in the resulting relation are nonzero since these two are
+the only functions of the seven with a pole of order six. Since $`[F : k(x)] = 2` and
+$`[F : k(y)] = 3` are the degrees of the pole divisors, $`x` and $`y` generate $`F` over $`k`. This
+is the first half of Stichtenoth's Proposition 6.1.2; the normal forms in each characteristic are
 coordinate changes of this equation.
 
-The relation is recorded as the affine equation of a Weierstrass curve `W` over `k`, evaluated in
-`F` along the base change `W.baseChange F`, so that Mathlib's Weierstrass-curve API (variable
-changes, the discriminant) applies to it.
+The relation is recorded as the affine equation of a Weierstrass curve $`W` over $`k`, evaluated in
+$`F` along the base change {name}`WeierstrassCurve.baseChange` of $`W` to $`F`, so that Mathlib's
+Weierstrass-curve API (variable changes, the discriminant) applies to it.
 
-The Weierstrass place `P` is the unique pole of `x`. Away from characteristic two,
-`2y + a₁x + a₃` has pole divisor `3P`; in the normal form with `a₁ = a₃ = 0`, its orders,
-principal divisor and zero divisor agree with those of `y`.
+The Weierstrass place $`P` is the unique pole of $`x`. Away from characteristic two,
+$`2y + a_1x + a_3` has pole divisor $`3P`; in the normal form with $`a_1 = a_3 = 0`, its orders,
+principal divisor and zero divisor agree with those of $`y`.
 
 ## Main definitions
 
-* `TauCeti.Place.IsWeierstrassCoordinates`: `x` and `y` have pole divisors `2P` and `3P` and
-  satisfy the Weierstrass equation of `W`.
+* {forward}`TauCeti.Place.IsWeierstrassCoordinates`: $`x` and $`y` have pole divisors $`2P` and
+  $`3P` and satisfy the Weierstrass equation of $`W`.
 
 ## Main results
 
-* `TauCeti.Place.IsWeierstrassCoordinates.finrank_adjoin_x_eq_two`,
-  `TauCeti.Place.IsWeierstrassCoordinates.finrank_adjoin_y_eq_three` and
-  `TauCeti.Place.IsWeierstrassCoordinates.adjoin_eq_top`: `[F : k(x)] = 2`, `[F : k(y)] = 3` and
-  `F = k(x, y)`.
-* `TauCeti.Place.IsWeierstrassCoordinates.map`: Weierstrass coordinates are transported along
-  isomorphisms of function fields.
-* `TauCeti.Place.exists_isWeierstrassCoordinates_of_genus_eq_one`: **a genus-one function field
-  with exact constants has Weierstrass coordinates at every place of degree one**
-  (Stichtenoth, Proposition 6.1.2).
-* `TauCeti.IsEllipticFunctionField.exists_isWeierstrassCoordinates`: the same for an elliptic
-  function field, at some place of degree one.
+* {forward}`TauCeti.Place.IsWeierstrassCoordinates.finrank_adjoin_x_eq_two`,
+  {forward}`TauCeti.Place.IsWeierstrassCoordinates.finrank_adjoin_y_eq_three` and
+  {forward}`TauCeti.Place.IsWeierstrassCoordinates.adjoin_eq_top`: $`[F : k(x)] = 2`,
+  $`[F : k(y)] = 3` and $`F = k(x, y)`.
+* {forward}`TauCeti.Place.IsWeierstrassCoordinates.map`: Weierstrass coordinates are transported
+  along isomorphisms of function fields.
+* {forward}`TauCeti.Place.exists_isWeierstrassCoordinates_of_genus_eq_one`: *a genus-one function
+  field with exact constants has Weierstrass coordinates at every place of degree one* (Stichtenoth,
+  Proposition 6.1.2).
+* {forward}`TauCeti.IsEllipticFunctionField.exists_isWeierstrassCoordinates`: the same for an
+  elliptic function field, at some place of degree one.
 
-* `TauCeti.Place.IsWeierstrassCoordinates.eq_of_isWeierstrassCoordinates`: the Weierstrass
-  place is unique. The lemmas `ord_two_mul_add` and `poles_two_mul_add` give order `-3` at `P`
-  and pole divisor `3P` away from characteristic two; `ord_two_mul_add_eq_ord_y`,
-  `principal_two_mul_add_eq_principal_y` and `zeros_two_mul_add_eq_zeros_y` identify the
-  corresponding data with those of `y` in normal form.
+* {forward}`TauCeti.Place.IsWeierstrassCoordinates.eq_of_isWeierstrassCoordinates`: the Weierstrass
+  place is unique. The lemmas
+  {forward (full := TauCeti.Place.IsWeierstrassCoordinates.ord_two_mul_add)}`ord_two_mul_add` and
+  {forward (full := TauCeti.Place.IsWeierstrassCoordinates.poles_two_mul_add)}`poles_two_mul_add`
+  give order $`-3` at $`P` and pole divisor $`3P` away from characteristic two;
+  {forward (full := TauCeti.Place.IsWeierstrassCoordinates.ord_two_mul_add_eq_ord_y)}`ord_two_mul_add_eq_ord_y`,
+  {forward (full := TauCeti.Place.IsWeierstrassCoordinates.principal_two_mul_add_eq_principal_y)}`principal_two_mul_add_eq_principal_y`
+  and
+  {forward (full := TauCeti.Place.IsWeierstrassCoordinates.zeros_two_mul_add_eq_zeros_y)}`zeros_two_mul_add_eq_zeros_y`
+  identify the corresponding data with those of $`y` in normal form.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 6.1.2.
 -/
 
@@ -78,19 +86,19 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Place
 
-/-- **Weierstrass coordinates at a place** `P` for a Weierstrass curve `W` over `k`: functions
-`x` and `y` with pole divisors `2P` and `3P` satisfying the affine Weierstrass equation of `W`
-in `F`. -/
+/-- *Weierstrass coordinates at a place* {lean}`P` for a Weierstrass curve {lean}`W` over {lean}`k`:
+functions {lean}`x` and {lean}`y` with pole divisors $`2P` and $`3P` satisfying the affine
+Weierstrass equation of {lean}`W` in {lean}`F`. -/
 structure IsWeierstrassCoordinates (P : Place k F) (W : WeierstrassCurve k) (x y : F) : Prop where
-  /-- `x` has a pole of order two at `P`. -/
+  /-- {lean}`x` has a pole of order two at {lean}`P`. -/
   ord_x : P.ord x = -2
-  /-- `x` is regular away from `P`. -/
+  /-- {lean}`x` is regular away from {lean}`P`. -/
   ord_x_nonneg : ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord x
-  /-- `y` has a pole of order three at `P`. -/
+  /-- {lean}`y` has a pole of order three at {lean}`P`. -/
   ord_y : P.ord y = -3
-  /-- `y` is regular away from `P`. -/
+  /-- {lean}`y` is regular away from {lean}`P`. -/
   ord_y_nonneg : ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord y
-  /-- `(x, y)` satisfies the Weierstrass equation of `W`, read in `F`. -/
+  /-- $`(x, y)` satisfies the Weierstrass equation of {lean}`W`, read in {lean}`F`. -/
   equation : (W.baseChange F).toAffine.Equation x y
 
 namespace IsWeierstrassCoordinates
@@ -99,43 +107,43 @@ variable {P : Place k F} {W : WeierstrassCurve k} {x y : F}
   (h : P.IsWeierstrassCoordinates W x y)
 include h
 
-/-- Weierstrass coordinates are nonzero: `x` has a pole. -/
+/-- Weierstrass coordinates are nonzero: {lean}`x` has a pole. -/
 theorem x_ne_zero : x ≠ 0 := fun hx ↦ by simpa [hx] using h.ord_x
 
-/-- Weierstrass coordinates are nonzero: `y` has a pole. -/
+/-- Weierstrass coordinates are nonzero: {lean}`y` has a pole. -/
 theorem y_ne_zero : y ≠ 0 := fun hy ↦ by simpa [hy] using h.ord_y
 
-/-- `x` is transcendental over `k`, having a pole. -/
+/-- {lean}`x` is transcendental over {lean}`k`, having a pole. -/
 theorem transcendental_x : Transcendental k x :=
   P.transcendental_of_ord_ne_zero (by rw [h.ord_x]; decide)
 
-/-- `y` is transcendental over `k`, having a pole. -/
+/-- {lean}`y` is transcendental over {lean}`k`, having a pole. -/
 theorem transcendental_y : Transcendental k y :=
   P.transcendental_of_ord_ne_zero (by rw [h.ord_y]; decide)
 
-/-- The pole divisor of `x` is `2P`. -/
+/-- The pole divisor of {lean}`x` is $`2P`. -/
 theorem poles_x (hF : IsFunctionField k F) :
     Divisor.poles hF (Units.mk0 x h.x_ne_zero) = (2 : ℤ) • WeilDivisor.ofPoint P :=
   Divisor.poles_eq_natCast_zsmul_ofPoint_of_ord_eq_neg hF (n := 2) h.ord_x h.ord_x_nonneg
 
-/-- The pole divisor of `y` is `3P`. -/
+/-- The pole divisor of {lean}`y` is $`3P`. -/
 theorem poles_y (hF : IsFunctionField k F) :
     Divisor.poles hF (Units.mk0 y h.y_ne_zero) = (3 : ℤ) • WeilDivisor.ofPoint P :=
   Divisor.poles_eq_natCast_zsmul_ofPoint_of_ord_eq_neg hF (n := 3) h.ord_y h.ord_y_nonneg
 
-/-- `[F : k(x)] = 2` at a place of degree one: the degree of the pole divisor of `x`. -/
+/-- $`[F : k(x)] = 2` at a place of degree one: the degree of the pole divisor of {lean}`x`. -/
 theorem finrank_adjoin_x_eq_two (hF : IsFunctionField k F) (hP : P.degree = 1) :
     Module.finrank k⟮x⟯ F = 2 := by
   rw [finrank_adjoin_eq_mul_degree_of_ord_eq_neg hF (n := 2) h.ord_x h.ord_x_nonneg,
     hP, mul_one]
 
-/-- `[F : k(y)] = 3` at a place of degree one: the degree of the pole divisor of `y`. -/
+/-- $`[F : k(y)] = 3` at a place of degree one: the degree of the pole divisor of {lean}`y`. -/
 theorem finrank_adjoin_y_eq_three (hF : IsFunctionField k F) (hP : P.degree = 1) :
     Module.finrank k⟮y⟯ F = 3 := by
   rw [finrank_adjoin_eq_mul_degree_of_ord_eq_neg hF (n := 3) h.ord_y h.ord_y_nonneg, hP, mul_one]
 
-/-- **Weierstrass coordinates generate the function field**: `F = k(x, y)`, because
-`[F : k(x, y)]` divides both `[F : k(x)] = 2` and `[F : k(y)] = 3`. -/
+/-- *Weierstrass coordinates generate the function field*: $`F = k(x, y)`, because
+$`[F : k(x, y)]` divides both $`[F : k(x)] = 2` and $`[F : k(y)] = 3`. -/
 theorem adjoin_eq_top (hF : IsFunctionField k F) (hP : P.degree = 1) : k⟮x, y⟯ = ⊤ := by
   have _ : FiniteDimensional k⟮x⟯ F := hF.finiteDimensional_adjoin h.transcendental_x
   have _ : FiniteDimensional k⟮y⟯ F := hF.finiteDimensional_adjoin h.transcendental_y
@@ -151,9 +159,9 @@ theorem adjoin_eq_top (hF : IsFunctionField k F) (hP : P.degree = 1) : k⟮x, y�
   exact IntermediateField.finrank_eq_one_iff_eq_top.mp
     (Nat.eq_one_of_dvd_coprimes (by decide) h2 h3)
 
-/-- **Weierstrass coordinates are transported along isomorphisms**: if `x` and `y` are
-Weierstrass coordinates at `P`, then their images under `e : F ≃ₐ[k] F'` are Weierstrass
-coordinates for the same curve at the transported place `P.map e`. -/
+/-- *Weierstrass coordinates are transported along isomorphisms*: if {lean}`x` and {lean}`y` are
+Weierstrass coordinates at {lean}`P`, then their images under {lean}`e : F ≃ₐ[k] F'` are Weierstrass
+coordinates for the same curve at the transported place {lean}`P.map e`. -/
 theorem map {F' : Type*} [Field F'] [Algebra k F'] (e : F ≃ₐ[k] F') :
     (P.map e).IsWeierstrassCoordinates W (e x) (e y) where
   ord_x := by rw [ord_map_apply, h.ord_x]
@@ -168,8 +176,8 @@ theorem map {F' : Type*} [Field F'] [Algebra k F'] (e : F ≃ₐ[k] F') :
     exact h.ord_y_nonneg R fun hR ↦ hQ (by rw [mapEquiv_apply, hR])
   equation := h.equation.baseChange e.toAlgHom
 
-/-- **The place of Weierstrass coordinates is unique**: `P` is the only pole of `x`, so any two
-places at which `x` is the first Weierstrass coordinate are equal. -/
+/-- *The place of Weierstrass coordinates is unique*: {lean}`P` is the only pole of {lean}`x`, so
+any two places at which {lean}`x` is the first Weierstrass coordinate are equal. -/
 theorem eq_of_isWeierstrassCoordinates {P' : Place k F} {W' : WeierstrassCurve k} {y' : F}
     (h' : P'.IsWeierstrassCoordinates W' x y') : P = P' := by
   by_contra hne
@@ -177,7 +185,7 @@ theorem eq_of_isWeierstrassCoordinates {P' : Place k F} {W' : WeierstrassCurve k
   rw [h'.ord_x] at this
   omega
 
-/-- `2y + a₁x + a₃` is regular away from `P`. -/
+/-- $`2y + a_1x + a_3` is regular away from {lean}`P`. -/
 theorem ord_two_mul_add_nonneg {Q : Place k F} (hQ : Q ≠ P) :
     0 ≤ Q.ord (2 * y + algebraMap k F W.a₁ * x + algebraMap k F W.a₃) := by
   rw [← Q.mem_integers_iff_ord_nonneg]
@@ -187,8 +195,8 @@ theorem ord_two_mul_add_nonneg {Q : Place k F} (hQ : Q ≠ P) :
   refine add_mem (add_mem (mul_mem ?_ hy) (mul_mem (hc _) hx)) (hc _)
   simp
 
-/-- **`2y + a₁x + a₃` has a pole of order three at `P`** away from characteristic two: `2y` has a
-pole of order three and `a₁x + a₃` has order at least `-2`. -/
+/-- *$`2y + a_1x + a_3` has a pole of order three at {lean}`P`* away from characteristic two: $`2y`
+has a pole of order three and $`a_1x + a_3` has order at least $`-2`. -/
 theorem ord_two_mul_add (h2 : (2 : k) ≠ 0) :
     P.ord (2 * y + algebraMap k F W.a₁ * x + algebraMap k F W.a₃) = -3 := by
   have h2F : (2 : F) = algebraMap k F 2 := (map_ofNat (algebraMap k F) 2).symm
@@ -214,12 +222,13 @@ section TwoNeZero
 variable (hF : IsFunctionField k F) (h2 : (2 : k) ≠ 0)
 include h2
 
-/-- Away from characteristic two, `2y + a₁x + a₃` is nonzero because it has a triple pole at `P`. -/
+/-- Away from characteristic two, $`2y + a_1x + a_3` is nonzero because it has a triple pole at
+{lean}`P`. -/
 theorem two_mul_add_ne_zero_of_two_ne_zero :
     2 * y + algebraMap k F W.a₁ * x + algebraMap k F W.a₃ ≠ 0 := fun h0 ↦ by
   simpa [h0] using h.ord_two_mul_add h2
 
-/-- **The pole divisor of `2y + a₁x + a₃` is `3P`** away from characteristic two. -/
+/-- *The pole divisor of $`2y + a_1x + a_3` is $`3P`* away from characteristic two. -/
 theorem poles_two_mul_add :
     Divisor.poles hF
         (Units.mk0 (2 * y + algebraMap k F W.a₁ * x + algebraMap k F W.a₃)
@@ -232,8 +241,8 @@ section CharNeTwoNF
 
 variable [W.IsCharNeTwoNF]
 
-/-- In the characteristic-not-two normal form `y² = x³ + a₂x² + a₄x + a₆`, the partial derivative
-`2y + a₁x + a₃` has the same order as `y` at every place. -/
+/-- In the characteristic-not-two normal form $`y^2 = x^3 + a_2x^2 + a_4x + a_6`, the partial
+derivative $`2y + a_1x + a_3` has the same order as {lean}`y` at every place. -/
 theorem ord_two_mul_add_eq_ord_y (Q : Place k F) :
     Q.ord (2 * y + algebraMap k F W.a₁ * x + algebraMap k F W.a₃) = Q.ord y := by
   have h2F : (2 : F) = algebraMap k F 2 := (map_ofNat (algebraMap k F) 2).symm
@@ -241,8 +250,8 @@ theorem ord_two_mul_add_eq_ord_y (Q : Place k F) :
   rw [W.a₁_of_isCharNeTwoNF, W.a₃_of_isCharNeTwoNF, map_zero, zero_mul, add_zero, add_zero,
     Q.ord_mul h2' h.y_ne_zero, h2F, Q.ord_algebraMap, zero_add]
 
-/-- In the characteristic-not-two normal form, `2y + a₁x + a₃` and `y` have the same principal
-divisor. -/
+/-- In the characteristic-not-two normal form, $`2y + a_1x + a_3` and {lean}`y` have the same
+principal divisor. -/
 theorem principal_two_mul_add_eq_principal_y :
     Divisor.principal hF
         (Units.mk0 (2 * y + algebraMap k F W.a₁ * x + algebraMap k F W.a₃)
@@ -252,7 +261,7 @@ theorem principal_two_mul_add_eq_principal_y :
   rw [Divisor.coeff_principal, Divisor.coeff_principal, Units.val_mk0, Units.val_mk0,
     h.ord_two_mul_add_eq_ord_y h2 Q]
 
-/-- In the characteristic-not-two normal form, `2y + a₁x + a₃` and `y` have the same zero
+/-- In the characteristic-not-two normal form, $`2y + a_1x + a_3` and {lean}`y` have the same zero
 divisor. -/
 theorem zeros_two_mul_add_eq_zeros_y :
     Divisor.zeros hF
@@ -269,9 +278,9 @@ end TwoNeZero
 
 end IsWeierstrassCoordinates
 
-/-- Six nonzero functions of pairwise distinct orders at a place `P` of degree one on a genus-one
-function field, all lying in `L(6P)`, span `L(6P)`: every element of `L(6P)` is a `k`-linear
-combination of them. -/
+/-- Six nonzero functions of pairwise distinct orders at a place {lean}`P` of degree one on a
+genus-one function field, all lying in $`L(6P)`, span $`L(6P)`: every element of $`L(6P)` is a
+{lean}`k`-linear combination of them. -/
 private theorem exists_sum_smul_eq_of_mem_riemannRochSpace_six (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hg : genus k F = 1) {P : Place k F} (hP : P.degree = 1)
     {v : Fin 6 → F} (hv0 : ∀ i, v i ≠ 0) (hinj : Function.Injective fun i ↦ P.ord (v i))
@@ -296,9 +305,10 @@ private theorem exists_sum_smul_eq_of_mem_riemannRochSpace_six (hF : IsFunctionF
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun k).mp hz'
   exact ⟨c, by simpa [hv'] using congrArg Subtype.val hc⟩
 
-/-- **The relation in `L(6P)`**: for `x` and `y` with pole divisors `2P` and `3P` at a place `P` of
-degree one on a genus-one function field, `y²` is a `k`-linear combination of the six monomials
-`1, x, y, x², xy, x³`, and the coefficient of `x³` is nonzero. -/
+/-- *The relation in $`L(6P)`*: for {lean}`x` and {lean}`y` with pole divisors $`2P` and $`3P` at a
+place {lean}`P` of degree one on a genus-one function field, $`y^2` is a {lean}`k`-linear
+combination of the six monomials $`1, x, y, x^2, xy, x^3`, and the coefficient of $`x^3` is nonzero.
+-/
 private theorem exists_sq_eq_sum_smul_of_genus_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hg : genus k F = 1) {P : Place k F} (hP : P.degree = 1)
     {x y : F} (hx0 : x ≠ 0) (hxP : P.ord x = -2) (hxQ : ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord x)
@@ -343,10 +353,11 @@ private theorem exists_sq_eq_sum_smul_of_genus_eq_one (hF : IsFunctionField k F)
   rw [P.ord_pow, hyP] at this
   norm_num at this
 
-/-- **The Weierstrass equation of a genus-one function field** (Stichtenoth, Proposition 6.1.2):
-over an exact constant field, at every place `P` of degree one there are functions `x` and `y`
-with pole divisors `2P` and `3P` satisfying the affine equation of a Weierstrass curve over `k`.
-By `TauCeti.Place.IsWeierstrassCoordinates.adjoin_eq_top`, they generate `F` over `k`. -/
+/-- *The Weierstrass equation of a genus-one function field* (Stichtenoth, Proposition 6.1.2): over
+an exact constant field, at every place {lean}`P` of degree one there are functions $`x` and $`y`
+with pole divisors $`2P` and $`3P` satisfying the affine equation of a Weierstrass curve over
+{lean}`k`. By {name}`TauCeti.Place.IsWeierstrassCoordinates.adjoin_eq_top`, they generate {lean}`F`
+over {lean}`k`. -/
 theorem exists_isWeierstrassCoordinates_of_genus_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hg : genus k F = 1) {P : Place k F} (hP : P.degree = 1) :
     ∃ (W : WeierstrassCurve k) (x y : F), P.IsWeierstrassCoordinates W x y := by
@@ -378,9 +389,9 @@ theorem exists_isWeierstrassCoordinates_of_genus_eq_one (hF : IsFunctionField k 
 
 end Place
 
-/-- **The Weierstrass equation of an elliptic function field** (Stichtenoth,
-Proposition 6.1.2): over an exact constant field, an elliptic function field has a place `P` of
-degree one and Weierstrass coordinates at `P`. -/
+/-- *The Weierstrass equation of an elliptic function field* (Stichtenoth,
+Proposition 6.1.2): over an exact constant field, an elliptic function field has a place $`P` of
+degree one and Weierstrass coordinates at $`P`. -/
 theorem IsEllipticFunctionField.exists_isWeierstrassCoordinates (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (he : IsEllipticFunctionField k F) :
     ∃ (P : Place k F) (W : WeierstrassCurve k) (x y : F),

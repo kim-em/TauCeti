@@ -9,13 +9,16 @@ public import TauCeti.NumberTheory.Padics.Complex.Basic
 public import TauCeti.RingTheory.Perfectoid.Padic
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Field
 
+set_option doc.verso true
+
 /-!
 # Checks for the tilt of a perfectoid field
 
-The tilt of `ℂ_p` is a perfectoid field, and the compatible system `p♭ = (p ^ (1 / p ^ n))ₙ` has
-norm `‖p♭‖ = ‖p‖ = p⁻¹` in it. The same construction applied to `ℚ_p`, which is not perfectoid,
-only produces the trivial norm: `‖x♯‖ = ‖x⁽ⁿ⁾‖ ^ p ^ n` forces the valuation of a nonzero `x♯` to
-be divisible by every `p ^ n`. So the tilt of `ℚ_p` is not a nontrivially normed field.
+The tilt of $`\mathbb{C}_p` is a perfectoid field, and the compatible system
+$`p^\flat = (p^{1/p^n})_n` has norm $`\|p^\flat\| = \|p\| = p^{-1}` in it. The same construction
+applied to $`\mathbb{Q}_p`, which is not perfectoid, only produces the trivial norm:
+$`\|x^\sharp\| = \|x^{(n)}\|^{p^n}` forces the valuation of a nonzero $`x^\sharp` to be divisible by
+every $`p^n`. So the tilt of $`\mathbb{Q}_p` is not a nontrivially normed field.
 -/
 
 public section

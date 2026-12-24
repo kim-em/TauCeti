@@ -7,16 +7,18 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Factorial.Taylor
 
-/-!
-# Factorial polynomials at `q = z_m (1 - u)`: reference values
+set_option doc.verso true
 
-In every order `m`, the polynomial Taylor expansion sends `q`, `q ^ 2` and `1 - q` to
-`z_m (1 - u)`, `z_m ^ 2 (1 - 2u + u ^ 2)` and `1 - z_m + z_m u`. The leading Taylor factor has
-`D_{1,4} = 3! = 6`, `D_{m,1} = m` and `D_{2,2} = 8`; the last fixes the sign of `q = z (1 - u)`,
-the exponent `2 l - 1` and both complete blocks of nonmultiples. So `P_3(z_2 (1 - u))` has
-coefficient `8` at `u`, `P_5(z_2 (1 - u)) ≡ 64 u ^ 2 (mod u ^ 3)`, and `P_3(1 - u)` is divisible
-by `u ^ 3`. The product `∏_{k = 1}^{m - 1} (1 - z_m ^ k) = m` is empty at `m = 1`, it is
-`1 - z_2 = 2` at `m = 2`, and `(1 - z_3) (1 - z_3 ^ 2) = 3` at `m = 3`.
+/-!
+# Factorial polynomials at $`q = z_m (1 - u)`: reference values
+
+In every order $`m`, the polynomial Taylor expansion sends $`q`, $`q^2` and $`1 - q` to
+$`z_m (1 - u)`, $`z_m^2 (1 - 2u + u^2)` and $`1 - z_m + z_m u`. The leading Taylor factor has
+$`D_{1,4} = 3! = 6`, $`D_{m,1} = m` and $`D_{2,2} = 8`; the last fixes the sign of $`q = z(1 - u)`,
+the exponent $`2l - 1` and both complete blocks of nonmultiples. So $`P_3(z_2 (1 - u))` has
+coefficient $`8` at $`u`, $`P_5(z_2(1 - u)) \equiv 64 u^2 (\operatorname{mod}(u)^3)`, and
+$`P_3(1 - u)` is divisible by $`u^3`. The product $`\prod_{k = 1}^{m - 1} (1 - z_m^k) = m` is empty
+at $`m = 1`, it is $`1 - z_2 = 2` at $`m = 2`, and $`(1 - z_3) (1 - z_3^2) = 3` at $`m = 3`.
 -/
 
 public section

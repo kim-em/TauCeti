@@ -7,14 +7,16 @@ module
 
 import TauCeti.RingTheory.PolynomialLaw.Determinant.Quotient.Refine
 
+set_option doc.verso true
+
 /-!
 # Examples: refining the group quotient of a determinant
 
 * Refining to the same subgroup leaves the determinant unchanged.
-* Refining a degree-two determinant from `G ⧸ G` gives the characteristic polynomial `(X − 1)²`
+* Refining a degree-two determinant from $`G / G` gives the characteristic polynomial $`(X - 1)^2`
   at every element.
-* The refinement from `G ⧸ G` of a degree-two determinant takes the two-term input
-  `2[g] + 3[h]`, which maps to `5[1]`, to `25`.
+* The refinement from $`G / G` of a degree-two determinant takes the two-term input
+  $`2[g] + 3[h]`, which maps to $`5[1]`, to $`25`.
 -/
 
 open TauCeti Determinant Polynomial

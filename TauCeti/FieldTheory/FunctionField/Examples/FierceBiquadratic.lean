@@ -9,20 +9,24 @@ public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.FieldTheory.RatFunc.PIndependent
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 public import TauCeti.RingTheory.DiscreteValuationRing.FierceBiquadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A fierce biquadratic extension over explicit constants
 
-Take `k = 𝔽₂(s)(u)` and `A = k[t]_(t)`, realized as the valuation ring of the `t`-adic
-place of `k(t)`. The two variables `s, u` are `2`-independent. Thus the ring
-`B = A[y, z]`, with `y² + t y = s` and `z² + t z = u`, is a discrete valuation ring
-whose residue extension is purely inseparable of degree four, even though `t` remains
-a uniformizer. This instantiates the fierce biquadratic construction without any
-nonsquare or independence assumptions on unspecified constants.
+Take $`k = \mathbb{F}_2(s)(u)` and $`A = k[t]_t`, realized as the valuation ring of the
+{forward (full := TauCeti.FierceBiquadraticExample.t)}`t`-adic place of $`k(t)`. The two variables
+$`s, u` are $`2`-independent. Thus the ring $`B = A[y, z]`, with $`y^2 + t y = s` and
+$`z^2 + t z = u`, is a discrete valuation ring whose residue extension is purely inseparable of
+degree four, even though {forward (full := TauCeti.FierceBiquadraticExample.t)}`t` remains a
+uniformizer. This instantiates the fierce biquadratic construction without any nonsquare or
+independence assumptions on unspecified constants.
 
 ## References
 
-* I. B. Fesenko, S. V. Vostokov, *Local Fields and Their Extensions*, 2nd ed., for
+* I. B. Fesenko, S. V. Vostokov, _Local Fields and Their Extensions_, 2nd ed., for
   fierce extensions with inseparable residue fields.
 -/
 
@@ -34,14 +38,14 @@ namespace TauCeti.FierceBiquadraticExample
 
 open _root_.IsLocalRing
 
-/-- The explicit constant field `𝔽₂(s)(u)`. -/
+/-- The explicit constant field $`\mathbb{F}_2(s)(u)`. -/
 abbrev Constants := RatFunc (RatFunc (ZMod 2))
 
-/-- The `t`-adic place of `𝔽₂(s)(u)(t)`. -/
+/-- The {forward}`t`-adic place of $`\mathbb{F}_2(s)(u)(t)`. -/
 abbrev basePlace : Place Constants (RatFunc Constants) :=
   Place.adicOfIrreducible (Polynomial.irreducible_X (R := Constants))
 
-/-- The DVR `𝔽₂(s)(u)[t]_(t)`, realized inside its fraction field. -/
+/-- The DVR $`\mathbb{F}_2(s)(u)[t]_t`, realized inside its fraction field. -/
 abbrev BaseRing := basePlace.integers
 
 instance : CharP BaseRing 2 :=
@@ -52,14 +56,14 @@ private theorem uniformizer_X :
   simpa only [RatFunc.algebraMap_X] using
     Place.isUniformizer_adicOfIrreducible (Polynomial.irreducible_X (R := Constants))
 
-/-- The parameter `t` in the local base ring. -/
+/-- The parameter {name}`t` in the local base ring. -/
 def t : BaseRing :=
   ⟨RatFunc.X, basePlace.mem_integers_iff.mpr uniformizer_X.val_lt_one.le⟩
 
-/-- The first independent constant, `s`. -/
+/-- The first independent constant, {name}`s`. -/
 def s : BaseRing := algebraMap Constants BaseRing (RatFunc.C (RatFunc.X : RatFunc (ZMod 2)))
 
-/-- The second independent constant, `u`. -/
+/-- The second independent constant, {name}`u`. -/
 def u : BaseRing := algebraMap Constants BaseRing RatFunc.X
 
 @[simp]
@@ -74,7 +78,7 @@ theorem coe_s : (s : RatFunc Constants) =
 theorem coe_u : (u : RatFunc Constants) = RatFunc.C (RatFunc.X : Constants) := by
   simp [u, RatFunc.algebraMap_eq_C]
 
-/-- The parameter `t` is a uniformizer of the base ring. -/
+/-- The parameter {name}`t` is a uniformizer of the base ring. -/
 theorem irreducible_t : Irreducible t :=
   basePlace.irreducible_of_isUniformizer (by simpa only [coe_t] using uniformizer_X)
 
@@ -85,7 +89,7 @@ private def residueEquiv : basePlace.ResidueField ≃ₐ[Constants] Constants :=
   (basePlace.residueFieldEquivOfDegreeEqOne (by
     simp [Place.degree_adicOfIrreducible])).symm
 
-/-- Reduction identifies the first constant with a nonsquare in `𝔽₂(s)(u)`. -/
+/-- Reduction identifies the first constant with a nonsquare in $`\mathbb{F}_2(s)(u)`. -/
 theorem sq_ne_residue_s (a : ResidueField BaseRing) :
     a ^ 2 ≠ residue BaseRing s := by
   intro h
@@ -93,7 +97,7 @@ theorem sq_ne_residue_s (a : ResidueField BaseRing) :
   simpa only [s, map_pow, ← basePlace.algebraMap_residueField, AlgEquiv.commutes,
     Algebra.algebraMap_self, RingHom.id_apply] using congrArg residueEquiv h
 
-/-- In the residue field, the reduction of `u` is not of the form `a² + s b²`. -/
+/-- In the residue field, the reduction of {name}`u` is not of the form $`a^2 + s b^2`. -/
 theorem sq_add_residue_s_mul_sq_ne_residue_u (a b : ResidueField BaseRing) :
     a ^ 2 + residue BaseRing s * b ^ 2 ≠ residue BaseRing u := by
   intro h
@@ -102,7 +106,7 @@ theorem sq_add_residue_s_mul_sq_ne_residue_u (a b : ResidueField BaseRing) :
   simpa only [s, u, map_add, map_mul, map_pow, ← basePlace.algebraMap_residueField,
     AlgEquiv.commutes, Algebra.algebraMap_self, RingHom.id_apply] using congrArg residueEquiv h
 
-/-- The biquadratic ring with equations `y² + t y = s` and `z² + t z = u`. -/
+/-- The biquadratic ring with equations $`y^2 + t y = s` and $`z^2 + t z = u`. -/
 abbrev ExtensionRing := FierceBiquadratic.RingYZ t s u
 
 instance : IsDomain ExtensionRing :=

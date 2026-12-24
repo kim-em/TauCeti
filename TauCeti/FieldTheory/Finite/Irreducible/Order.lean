@@ -13,17 +13,19 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.Data.ZMod.OrderOf
 import TauCeti.RingTheory.Polynomial.Factors
 
+set_option doc.verso true
+
 /-!
 # Irreducible polynomials of prescribed order
 
-An irreducible polynomial has the order of any of its roots. When the characteristic does
-not divide `e`, the irreducibles of order `e` are precisely the factors of the `e`-th cyclotomic
-polynomial. Over a finite field of size `q`, they all have degree the order of `q` modulo `e`.
-Their number in a given positive degree, weighted by that degree, is thus either `φ e` or zero.
+An irreducible polynomial has the order of any of its roots. When the characteristic does not divide
+$`e`, the irreducibles of order $`e` are precisely the factors of the $`e`-th cyclotomic polynomial.
+Over a finite field of size $`q`, they all have degree the order of $`q` modulo $`e`. Their number
+in a given positive degree, weighted by that degree, is thus either $`\varphi e` or zero.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., 1997, Theorems 3.3 and 3.5 and
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., 1997, Theorems 3.3 and 3.5 and
   Corollary 3.4, pp. 84–85.
 -/
 
@@ -35,8 +37,8 @@ namespace Irreducible
 
 variable {K : Type*} [CommRing K] [IsDomain K] {f : K[X]}
 
-/-- For an irreducible polynomial with nonzero constant term over a field of size `q`,
-its degree divides `n` precisely when its order divides `q ^ n - 1`. -/
+/-- For an irreducible polynomial with nonzero constant term over a field of size $`q`,
+its degree divides {lean}`n` precisely when its order divides $`q^n - 1`. -/
 theorem natDegree_dvd_iff_order_dvd_card_pow_sub_one [Finite K] (hf : Irreducible f)
     (hc : f.coeff 0 ≠ 0) {n : ℕ} :
     f.natDegree ∣ n ↔ f.order ∣ Nat.card K ^ n - 1 := by
@@ -51,8 +53,8 @@ theorem natDegree_dvd_iff_order_dvd_card_pow_sub_one [Finite K] (hf : Irreducibl
   rw [hf.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X, hpow, ← dvd_X_pow_sub_one_iff_order_dvd]
   exact hX.dvd_mul_right_iff
 
-/-- The order of an irreducible polynomial of degree `m` with nonzero constant term divides
-`q ^ m - 1`. For infinite fields the right side is zero. -/
+/-- The order of an irreducible polynomial of degree $`m` with nonzero constant term divides
+$`q^m - 1`. For infinite fields the right side is zero. -/
 theorem order_dvd_card_pow_sub_one (hf : Irreducible f) (hc : f.coeff 0 ≠ 0) :
     f.order ∣ Nat.card K ^ f.natDegree - 1 := by
   cases finite_or_infinite K
@@ -60,8 +62,8 @@ theorem order_dvd_card_pow_sub_one (hf : Irreducible f) (hc : f.coeff 0 ≠ 0) :
   · rw [Nat.card_eq_zero_of_infinite]
     by_cases hd : f.natDegree = 0 <;> simp [hd]
 
-/-- Over a field with `q` elements, the degree of an irreducible polynomial with nonzero
-constant coefficient is the multiplicative order of `q` modulo the polynomial's order. -/
+/-- Over a field with $`q` elements, the degree of an irreducible polynomial with nonzero
+constant coefficient is the multiplicative order of $`q` modulo the polynomial's order. -/
 theorem natDegree_eq_orderOf_card [Finite K] (hf : Irreducible f) (hc : f.coeff 0 ≠ 0) :
     f.natDegree = orderOf (Nat.card K : ZMod f.order) := by
   apply Nat.dvd_right_iff_eq.mp
@@ -75,9 +77,9 @@ namespace Polynomial
 
 open UniqueFactorizationMonoid
 
-/-- **The number of monic irreducibles of a given order.** Over a field of size `q`, the
-number of degree-`m` monic irreducibles of order `e` with nonzero constant term, multiplied
-by `m > 0`, is `φ e` if `m` is the order of `q` modulo `e`, and zero otherwise. -/
+/-- *The number of monic irreducibles of a given order.* Over a field of size $`q`, the number of
+degree-{lean}`m` monic irreducibles of order {lean}`e` with nonzero constant term, multiplied by
+$`m > 0`, is $`\varphi e` if {lean}`m` is the order of $`q` modulo {lean}`e`, and zero otherwise. -/
 theorem mul_ncard_monicIrreduciblesOfDegree_order_eq (K : Type*) [CommRing K] [IsDomain K]
     [Finite K] {m : ℕ} (hm : 0 < m) (e : ℕ) :
     m * {f ∈ monicIrreduciblesOfDegree K m | f.coeff 0 ≠ 0 ∧ f.order = e}.ncard =

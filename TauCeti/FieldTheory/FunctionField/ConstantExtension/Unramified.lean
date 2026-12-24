@@ -12,33 +12,36 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Eisenstein
 import TauCeti.FieldTheory.FunctionField.ConstantExtension.FiniteDescent
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified constant field extensions
 
-Let `k' / k` be finite and separable and suppose that `F'` is the compositum `F k'`. Then
-`F' / F` is separable and is unramified at every place. The ramification-index statement extends
+Let $`k' / k` be finite and separable and suppose that $`F'` is the compositum $`F k'`. Then
+$`F' / F` is separable and is unramified at every place. The ramification-index statement extends
 to arbitrary separable algebraic extensions of constants, including algebraic closures over a
 perfect base field: every place still has index one.
 
-These are the local inputs to the comparison of the divisor theories of `F / k` and `F' / k'`.
-Vanishing different exponents say that the different divisor of `F' / F` is zero, and
-`e(P' | P) = 1` says that no place of `F` ramifies in `F'`, so the conorm of the point divisor of
-a place of `F` is the sum of the point divisors of the places of `F'` above it with no
-multiplicities, leaving the residue degrees as the only local data to track.  The genus,
-divisor-degree and Riemann–Roch comparisons of Stichtenoth, Section III.6 consume these local
-facts, but do not follow from them alone: they also need the constant field of `F'`, the
-comparison of degrees normalised over `k` with those normalised over `k'`, and base change for
-the Riemann–Roch spaces `L(D)`, none of which is proved here.
+These are the local inputs to the comparison of the divisor theories of $`F / k` and $`F' / k'`.
+Vanishing different exponents say that the different divisor of $`F' / F` is zero, and
+$`e(P' \mid P) = 1` says that no place of $`F` ramifies in $`F'`, so the conorm of the point divisor
+of a place of $`F` is the sum of the point divisors of the places of $`F'` above it with no
+multiplicities, leaving the residue degrees as the only local data to track. The genus,
+divisor-degree and Riemann–Roch comparisons of Stichtenoth, Section III.6 consume these local facts,
+but do not follow from them alone: they also need the constant field of $`F'`, the comparison of
+degrees normalised over $`k` with those normalised over $`k'`, and base change for the Riemann–Roch
+spaces $`L(D)`, none of which is proved here.
 
 Separability is inherited by scalar extension, which is
-`TauCeti.isSeparable_of_constantCompositum_eq_top`. For unramifiedness, choose a primitive element
-`c` of `k' / k`. Its image generates `F' / F`, while the derivative of the minimal polynomial of
-`c` evaluated at `c` is a nonzero element of `k'`, so its image in `F'` is a constant and hence a
-unit at every place of `F'`. The derivative criterion for the different therefore makes every
-different exponent vanish.
+{name}`TauCeti.isSeparable_of_constantCompositum_eq_top`. For unramifiedness, choose a primitive
+element $`c` of $`k' / k`. Its image generates $`F' / F`, while the derivative of the minimal
+polynomial of $`c` evaluated at $`c` is a nonzero element of $`k'`, so its image in $`F'` is a
+constant and hence a unit at every place of $`F'`. The derivative criterion for the different
+therefore makes every different exponent vanish.
 
-Read backwards, unramifiedness detects new constants.  If `k` is exact in `F`, a finite separable
+Read backwards, unramifiedness detects new constants.  If $`k` is exact in $`F`, a finite separable
 extension with a totally ramified place has no new constants: any finite separable extension of
 constants is unramified, and multiplicativity of ramification indices prevents it from occurring
 inside a totally ramified extension.  This is how the exactness of the constants of Kummer covers
@@ -46,20 +49,20 @@ is established.
 
 ## Main results
 
-* `TauCeti.Place.differentExponent_eq_zero_of_constantCompositum_eq_top`: every different
+* {forward}`TauCeti.Place.differentExponent_eq_zero_of_constantCompositum_eq_top`: every different
   exponent of the constant extension vanishes.
-* `TauCeti.Place.isUnramifiedAt_of_constantCompositum_eq_top`: each corresponding local model is
-  unramified.
-* `TauCeti.Place.exists_finiteDimensional_ramificationIdx_constantCompositum_eq_one`: in an
+* {forward}`TauCeti.Place.isUnramifiedAt_of_constantCompositum_eq_top`: each corresponding local
+  model is unramified.
+* {forward}`TauCeti.Place.exists_finiteDimensional_ramificationIdx_constantCompositum_eq_one`: in an
   algebraic constant extension, every place has index one over a finite part of it.
-* `TauCeti.Place.ramificationIdx_eq_one_of_constantCompositum_eq_top`: every place has
+* {forward}`TauCeti.Place.ramificationIdx_eq_one_of_constantCompositum_eq_top`: every place has
   ramification index one, even in an infinite separable algebraic constant extension.
-* `TauCeti.isIntegrallyClosedIn_of_isTotallyRamified`: a finite separable extension with a
+* {forward}`TauCeti.isIntegrallyClosedIn_of_isTotallyRamified`: a finite separable extension with a
   totally ramified place acquires no new constants.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Proposition 3.6.3(a), and
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Proposition 3.6.3(a), and
 the argument of Proposition 3.7.3(c).
 -/
 
@@ -80,10 +83,10 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 namespace Place
 
-/-- **Every different exponent of a finite separable constant extension vanishes** (Stichtenoth,
-Proposition 3.6.3(a)): for a place `P'` of `F' / k'` lying over the place `P = P'.restrict k F` of
-`F / k`, the different exponent `d(P' ∣ P)` is zero, so the different divisor of `F' / F` is the
-zero divisor. -/
+/-- *Every different exponent of a finite separable constant extension vanishes* (Stichtenoth,
+Proposition 3.6.3(a)): for a place {lean}`P'` of $`F' / k'` lying over the place $`P` =
+{name}`TauCeti.Place.restrict` applied to {lean}`P'`, $`k` and $`F` of $`F / k`, the different
+exponent $`d(P' \mid P)` is zero, so the different divisor of $`F' / F` is the zero divisor. -/
 theorem differentExponent_eq_zero_of_constantCompositum_eq_top
     [FiniteDimensional k k'] [Algebra.IsSeparable k k']
     (hcomp : constantCompositum F k' F' = ⊤) (P' : Place k' F') :
@@ -121,11 +124,12 @@ theorem differentExponent_eq_zero_of_constantCompositum_eq_top
   exact differentExponent_eq_zero_of_valuation_aeval_derivative_eq_one
     k F hgen hpmonic hpcoeff hroot hderiv
 
-/-- **A finite separable constant extension is unramified at every place** (Stichtenoth,
-Proposition 3.6.3(a)), in Mathlib's local formulation: for a place `P'` of `F' / k'` over
-`P = P'.restrict k F`, the local model of `F'` at `P` — the integral closure of the valuation ring
-`𝒪_P` in `F'` — is unramified at the centre of `P'`, so `P'` is unramified over `P` with separable
-residue extension. -/
+/-- *A finite separable constant extension is unramified at every place* (Stichtenoth, Proposition
+3.6.3(a)), in Mathlib's local formulation: for a place {lean}`P'` of $`F' / k'` over $`P` =
+{name}`TauCeti.Place.restrict` applied to {lean}`P'`, $`k` and $`F`, the local model of {lean}`F'`
+at $`P` — the integral closure of the valuation ring $`\mathcal{O}_P` in {lean}`F'` — is unramified
+at the centre of {lean}`P'`, so {lean}`P'` is unramified over $`P` with separable residue extension.
+-/
 theorem isUnramifiedAt_of_constantCompositum_eq_top
     [FiniteDimensional k k'] [Algebra.IsSeparable k k']
     (hcomp : constantCompositum F k' F' = ⊤) (P' : Place k' F') :
@@ -139,11 +143,11 @@ theorem isUnramifiedAt_of_constantCompositum_eq_top
     (differentExponent_eq_zero_of_constantCompositum_eq_top hcomp P')
 
 omit [Algebra k F] [Algebra k F'] [IsScalarTower k F F'] [IsScalarTower k k' F'] in
-/-- **A place has ramification index one over a finite part of an algebraic constant
-extension**: if `F' = F · k'` with `k' / k` algebraic, then every place `P'` of `F'` has
-ramification index one over `F · L` for some finite subextension `L / k` of `k' / k`, since a
-uniformizer of `P'` already lies in such an `F · L`. This reduces ramification-index statements
-for infinite constant extensions to finite ones. -/
+/-- *A place has ramification index one over a finite part of an algebraic constant extension*: if
+$`F' = F \cdot k'` with $`k' / k` algebraic, then every place {lean}`P'` of {lean}`F'` has
+ramification index one over $`F \cdot L` for some finite subextension $`L / k` of $`k' / k`, since a
+uniformizer of {lean}`P'` already lies in such an $`F \cdot L`. This reduces ramification-index
+statements for infinite constant extensions to finite ones. -/
 theorem exists_finiteDimensional_ramificationIdx_constantCompositum_eq_one
     [Algebra.IsAlgebraic k k'] (hcomp : constantCompositum F k' F' = ⊤) (P' : Place k' F') :
     ∃ L : IntermediateField k k', FiniteDimensional k L ∧
@@ -203,9 +207,9 @@ end Place
 
 section Ramified
 
-/-- **A finite separable extension with a totally ramified place acquires no new constants**:
-if `k` is the exact constant field of `F` and some place of `F'` is totally ramified over `F`,
-then `k` is also the exact constant field of `F'`.
+/-- *A finite separable extension with a totally ramified place acquires no new constants*: if
+{lean}`k` is the exact constant field of {lean}`F` and some place of {lean}`F'` is totally ramified
+over {lean}`F`, then {lean}`k` is also the exact constant field of {lean}`F'`.
 
 This is the exact-constant-field criterion used for Kummer extensions
 (Stichtenoth, Proposition 3.7.3(c)). -/

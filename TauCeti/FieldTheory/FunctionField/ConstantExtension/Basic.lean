@@ -10,55 +10,60 @@ public import TauCeti.FieldTheory.FunctionField.ConstantField
 public import Mathlib.FieldTheory.Normal.Basic
 public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import TauCeti.FieldTheory.RatFunc.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite extensions of the constant field
 
-A finite extension of constants yields a finite compositum over the original field, and a
-separable or purely inseparable extension of constants produces a compositum of the same kind.
-Exactness of the original constant field is needed for none of these statements. The function-field
-theorem for arbitrary algebraic extensions of constants is in `ConstantExtension.Algebraic`.
+A finite extension of constants yields a finite compositum over the original field, and a separable
+or purely inseparable extension of constants produces a compositum of the same kind. Exactness of
+the original constant field is needed for none of these statements. The function-field theorem for
+arbitrary algebraic extensions of constants is in the module on algebraic constant extensions.
 
-Under the hypotheses that make constant field extensions well behaved — the original constant
-field `k` is exact in `F` and `k' / k` is separable — the compositum acquires no new separable
-constants: no element of `F · k'` outside `k'` is separable over `k'`.  Comparing coordinates in
-a basis of constants upgrades this to exactness of `k'` in `F · k'`
-(`IsIntegrallyClosedIn.of_constantCompositum_eq_top` in `ConstantExtension.Basis`).
-Separability of `k' / k` cannot simply be dropped: over an imperfect `k` an inseparable constant
-field extension can enlarge the field of constants beyond `k'`.  For instance,
-`k = 𝔽_p(t, u)` is exact in `F = k(x, y)` with `y ^ p = t * x ^ p + u`, but for `k' = k(t ^ (1/p))`
-the element `y - t ^ (1/p) * x` of `F · k'` is a `p`-th root of `u`, and `u ^ (1/p) ∉ k'`.
+Under the hypotheses that make constant field extensions well behaved — the original constant field
+$`k` is exact in $`F` and $`k' / k` is separable — the compositum acquires no new separable
+constants: no element of $`F \cdot k'` outside $`k'` is separable over $`k'`. Comparing coordinates
+in a basis of constants upgrades this to exactness of $`k'` in $`F \cdot k'`
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.Basis")}`IsIntegrallyClosedIn.of_constantCompositum_eq_top`
+in the module on bases of constants). Separability of $`k' / k` cannot simply be dropped: over an
+imperfect $`k` an inseparable constant field extension can enlarge the field of constants beyond
+$`k'`. For instance, $`k = \mathbb{F}_p(t, u)` is exact in $`F = k(x, y)` with
+$`y^p = t \cdot x^p + u`, but for $`k' = k(t^{1/p})` the element $`y - t^{1/p} \cdot x` of
+$`F \cdot k'` is a $`p`-th root of $`u`, and $`u^{1/p} \notin k'`.
 
 Finite extensions of constants with as many elements as desired always exist, realized as
-composita inside an algebraic closure of `F`.  Over a finite constant field this is how arguments
+composita inside an algebraic closure of $`F`.  Over a finite constant field this is how arguments
 that need many constants, such as choosing a vector outside finitely many proper subspaces, are
 carried out after a finite constant field extension.
 
 ## Main results
 
-* `TauCeti.finiteDimensional_of_constantCompositum_eq_top`: a compositum with finite constants
-  is finite over the original field.
-* `TauCeti.finiteDimensional_base_of_constantCompositum_eq_top`: conversely, for an exact `k` and
-  separable `k' / k`, a compositum finite over the original field has finite constants.
-* `TauCeti.isSeparable_of_constantCompositum_eq_top`: the compositum of a separable constant
-  field extension is separable over the original field.
-* `TauCeti.isPurelyInseparable_of_constantCompositum_eq_top`: the compositum of a purely
+* {forward}`TauCeti.finiteDimensional_of_constantCompositum_eq_top`: a compositum with finite
+  constants is finite over the original field.
+* {forward}`TauCeti.finiteDimensional_base_of_constantCompositum_eq_top`: conversely, for an exact
+  $`k` and separable $`k' / k`, a compositum finite over the original field has finite constants.
+* {forward}`TauCeti.isSeparable_of_constantCompositum_eq_top`: the compositum of a separable
+  constant field extension is separable over the original field.
+* {forward}`TauCeti.isPurelyInseparable_of_constantCompositum_eq_top`: the compositum of a purely
   inseparable constant field extension is purely inseparable over the original field.
-* `TauCeti.separableClosure_eq_bot_of_constantCompositum_eq_top`: for a separable constant field
-  extension of an exact constant field, `k'` is separably closed in `F · k'`.
-* `TauCeti.adjoin_image_eq_top_of_constantCompositum_eq_top`: generators of `F` over `k` generate
-  `F · k'` over `k'`.
-* `TauCeti.isSeparable_adjoin_image_of_constantCompositum_eq_top` and
-  `TauCeti.isSeparable_ratFunc_of_constantCompositum_eq_top`: if `F` is separable over `k(S)` or
-  `RatFunc k`, then `F · k'` is separable over `k'(S)` or `RatFunc k'`.
-* `TauCeti.exists_finiteDimensional_lt_card_constantCompositum_eq_top` and
-  `TauCeti.exists_finiteDimensional_normal_splits_constantCompositum_eq_top`: finite constant field
-  extensions `F · k'` with more than a given number of constants, or with `k'` normal and
-  splitting a given polynomial.
+* {forward}`TauCeti.separableClosure_eq_bot_of_constantCompositum_eq_top`: for a separable constant
+  field extension of an exact constant field, $`k'` is separably closed in $`F \cdot k'`.
+* {forward}`TauCeti.adjoin_image_eq_top_of_constantCompositum_eq_top`: generators of $`F` over $`k`
+  generate $`F \cdot k'` over $`k'`.
+* {forward}`TauCeti.isSeparable_adjoin_image_of_constantCompositum_eq_top` and
+  {forward}`TauCeti.isSeparable_ratFunc_of_constantCompositum_eq_top`: if $`F` is separable over
+  $`k(S)` or {name}`RatFunc` of $`k`, then $`F \cdot k'` is separable over $`k'(S)` or
+  {name}`RatFunc` of $`k'`.
+* {forward}`TauCeti.exists_finiteDimensional_lt_card_constantCompositum_eq_top` and
+  {forward}`TauCeti.exists_finiteDimensional_normal_splits_constantCompositum_eq_top`: finite
+  constant field extensions $`F \cdot k'` with more than a given number of constants, or with $`k'`
+  normal and splitting a given polynomial.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
 Proposition 3.6.1.
 -/
 
@@ -96,7 +101,7 @@ variable [Field k] [Algebra k k'] [Algebra k F] [Algebra k F']
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 /-- A compositum with finite constants is finite over the original field. The ambient field
-`F'` is assumed to be precisely the compositum of `F` and `k'`. -/
+{lean}`F'` is assumed to be precisely the compositum of {lean}`F` and {lean}`k'`. -/
 theorem finiteDimensional_of_constantCompositum_eq_top [FiniteDimensional k k']
     (h : constantCompositum F k' F' = ⊤) : FiniteDimensional F F' := by
   let : Algebra.EssFiniteType k k' := inferInstance
@@ -121,10 +126,11 @@ theorem finiteDimensional_of_constantCompositum_eq_top [FiniteDimensional k k']
   avoids the search. -/
   exact Module.Finite.equiv (IntermediateField.topEquiv (F := F) (E := F')).toLinearEquiv
 
-/-- **Finiteness of the compositum detects finiteness of the constants**: if `k` is exact in `F`,
-`k' / k` is separable and the compositum `F · k'` is finite over `F`, then `k' / k` is finite.  This
-is the converse of `TauCeti.finiteDimensional_of_constantCompositum_eq_top`, by the degree identity
-`[F · k' : F] = [k' : k]` of linear disjointness. -/
+/-- *Finiteness of the compositum detects finiteness of the constants*: if {lean}`k` is exact in
+{lean}`F`, $`k' / k` is separable and the compositum $`F \cdot k'` is finite over {lean}`F`, then
+$`k' / k` is finite. This is the converse of
+{name}`TauCeti.finiteDimensional_of_constantCompositum_eq_top`, by the degree identity
+$`[F \cdot k' : F] = [k' : k]` of linear disjointness. -/
 theorem finiteDimensional_base_of_constantCompositum_eq_top [FiniteDimensional F F']
     [Algebra.IsSeparable k k'] (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) : FiniteDimensional k k' := by
@@ -149,12 +155,13 @@ theorem isPurelyInseparable_of_constantCompositum_eq_top [IsPurelyInseparable k 
 
 /-! ### The constant field of the compositum -/
 
-/-- **The enlarged constant field is separably closed in the compositum**: if `k` is the exact
-constant field of `F` and `k' / k` is separable algebraic, then every element of `F · k'` that is
-separable over `k'` is already a constant of `k'`.
+/-- *The enlarged constant field is separably closed in the compositum*: if {lean}`k` is the exact
+constant field of {lean}`F` and $`k' / k` is separable algebraic, then every element of
+$`F \cdot k'` that is separable over {lean}`k'` is already a constant of {lean}`k'`.
 
 This is the separable half of Stichtenoth, Proposition 3.6.1(a);
-`IsIntegrallyClosedIn.of_constantCompositum_eq_top` upgrades it to exactness of `k'`. -/
+{name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.Basis")}`IsIntegrallyClosedIn.of_constantCompositum_eq_top`
+upgrades it to exactness of {lean}`k'`. -/
 theorem separableClosure_eq_bot_of_constantCompositum_eq_top [Algebra.IsSeparable k k']
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤) :
     separableClosure k' F' = ⊥ := by
@@ -164,9 +171,9 @@ theorem separableClosure_eq_bot_of_constantCompositum_eq_top [Algebra.IsSeparabl
   rw [← constantCompositum_def, h]
   exact IntermediateField.mem_top
 
-/-- **Generators of `F` generate the compositum over `k'`**: if a set `S` generates `F` over `k`,
-then its image generates the compositum `F' = F · k'` over `k'`.  For instance, if
-`F = k(x, y)` then `F · k' = k'(x, y)`. -/
+/-- *Generators of {lean}`F` generate the compositum over {lean}`k'`*: if a set {lean}`S` generates
+{lean}`F` over {lean}`k`, then its image generates the compositum $`F' = F \cdot k'` over
+{lean}`k'`. For instance, if $`F = k(x, y)` then $`F \cdot k' = k'(x, y)`. -/
 theorem adjoin_image_eq_top_of_constantCompositum_eq_top {S : Set F}
     (hS : IntermediateField.adjoin k S = ⊤) (h : constantCompositum F k' F' = ⊤) :
     IntermediateField.adjoin k' (algebraMap F F' '' S) = ⊤ := by
@@ -183,9 +190,9 @@ theorem adjoin_image_eq_top_of_constantCompositum_eq_top {S : Set F}
   rw [h] at hle
   exact top_le_iff.mp fun z _ ↦ hle IntermediateField.mem_top
 
-/-- **Separability over an adjoined set persists in the compositum**: if `F` is separable
-algebraic over `k(S)`, then `F' = F · k'` is separable algebraic over `k'(S)`. In particular, a
-separating element stays separating. No hypothesis on `k' / k` is needed. -/
+/-- *Separability over an adjoined set persists in the compositum*: if {lean}`F` is separable
+algebraic over $`k(S)`, then $`F' = F \cdot k'` is separable algebraic over $`k'(S)`. In particular,
+a separating element stays separating. No hypothesis on $`k' / k` is needed. -/
 theorem isSeparable_adjoin_image_of_constantCompositum_eq_top
     (h : constantCompositum F k' F' = ⊤) {S : Set F}
     [Algebra.IsSeparable (IntermediateField.adjoin k S) F] :
@@ -214,10 +221,10 @@ theorem isSeparable_adjoin_image_of_constantCompositum_eq_top
   rw [← IntermediateField.isSeparable_top, ← htop]
   exact (IntermediateField.isSeparable_adjoin_iff_isSeparable L F').mpr fun _ ⟨z, hz⟩ ↦ hz ▸ hsep z
 
-/-- **Separability over the rational parameter field persists in a constant compositum**: if
-`F' = F · k'`, the rational variable `X` acts compatibly on `F` and `F'`, and `F` is separable
-algebraic over `RatFunc k`, then `F'` is separable algebraic over `RatFunc k'`. No hypothesis on
-`k' / k` is needed. -/
+/-- *Separability over the rational parameter field persists in a constant compositum*: if
+$`F' = F \cdot k'`, the rational variable $`X` acts compatibly on {lean}`F` and {lean}`F'`, and
+{lean}`F` is separable algebraic over {lean}`RatFunc k`, then {lean}`F'` is separable algebraic over
+{lean}`RatFunc k'`. No hypothesis on $`k' / k` is needed. -/
 theorem isSeparable_ratFunc_of_constantCompositum_eq_top
     [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
     [Algebra (RatFunc k') F'] [IsScalarTower k' (RatFunc k') F']
@@ -236,10 +243,11 @@ theorem isSeparable_ratFunc_of_constantCompositum_eq_top
 /-! ### Large finite extensions of constants -/
 
 variable (k F) in
-/-- **Large finite constant field extensions exist**: for every `n`, there is a finite extension
-`k' / k` with more than `n` elements together with a field `F'`, intermediate between `F` and its
-algebraic closure, which is the compositum `F · k'`.  The elements of `k'` are chosen among the
-infinitely many elements of the algebraic closure of `k` in that of `F`. -/
+/-- *Large finite constant field extensions exist*: for every {lean}`n`, there is a finite extension
+$`k' / k` with more than {lean}`n` elements together with a field $`F'`, intermediate between
+{lean}`F` and its algebraic closure, which is the compositum $`F \cdot k'`. The elements of $`k'`
+are chosen among the infinitely many elements of the algebraic closure of {lean}`k` in that of
+{lean}`F`. -/
 theorem exists_finiteDimensional_lt_card_constantCompositum_eq_top (n : ℕ) :
     ∃ (F' : IntermediateField F (AlgebraicClosure F)) (k' : IntermediateField k F'),
       FiniteDimensional k k' ∧ (n : ℕ∞) < ENat.card k' ∧ constantCompositum F k' F' = ⊤ := by
@@ -281,9 +289,10 @@ theorem exists_finiteDimensional_lt_card_constantCompositum_eq_top (n : ℕ) :
     exact ⟨⟨x, IntermediateField.subset_adjoin k T' hx⟩, rfl⟩
 
 variable (F) in
-/-- **A finite normal constant field extension splitting a polynomial exists**: for every
-`f ∈ k[X]`, the splitting field `k'` of `f` over `k`, formed inside the algebraic closure of `F`, is
-a finite normal extension of `k`, and `F' = F(roots of f)` is the compositum `F · k'`. -/
+/-- *A finite normal constant field extension splitting a polynomial exists*: for every
+$`f \in k[X]`, the splitting field $`k'` of {lean}`f` over {lean}`k`, formed inside the algebraic
+closure of {lean}`F`, is a finite normal extension of {lean}`k`, and $`F' = F(\text{roots of } f)`
+is the compositum $`F \cdot k'`. -/
 theorem exists_finiteDimensional_normal_splits_constantCompositum_eq_top (f : Polynomial k) :
     ∃ (F' : IntermediateField F (AlgebraicClosure F)) (k' : IntermediateField k F'),
       FiniteDimensional k k' ∧ Normal k k' ∧ (f.map (algebraMap k k')).Splits ∧

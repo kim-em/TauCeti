@@ -10,16 +10,19 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.RingTheory.Ideal.ScalarTorsion
 public import TauCeti.RingTheory.RationalSubring
 
+set_option doc.verso true
+
 /-!
 # Checks for rational elements and the torsion-free quotient
 
-* In `ℤ/p²` the element `p` is rational and nonzero, but the torsion-free quotient
-  `ℤ/p² ⧸ scalarTorsionIdeal ℤ (ℤ/p²)` is the zero ring, so the image of `p` there vanishes.
-  Whether an element is a nonzero rational element therefore depends on whether it is read in a
-  ring `R` or in its torsion-free quotient.
-* In the torsion-free ring `ℤ_[p]`, `p ^ k` is a nonzero rational element, hence a
+* In $`\mathbb{Z}/p^2` the element $`p` is rational and nonzero, but the torsion-free quotient
+  $`\mathbb{Z}/p^2 / \operatorname{scalarTorsionIdeal}(\mathbb{Z}, \mathbb{Z}/p^2)` is the zero
+  ring, so the image of $`p` there vanishes. Whether an element is a nonzero rational element
+  therefore depends on whether it is read in a ring $`R` or in its torsion-free quotient.
+* In the torsion-free ring $`\mathbb{Z}_p`, $`p^k` is a nonzero rational element, hence a
   nonzerodivisor.
-* The variable `X` of `ℤ[X]` is not rational, while `1 / 2` is rational in `ℚ`.
+* The variable $`X` of $`\mathbb{Z}[X]` is not rational, while $`1 / 2` is rational in
+  $`\mathbb{Q}`.
 -/
 
 public section
@@ -30,26 +33,26 @@ open Polynomial
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- In `ℤ/p²`, the element `p` is rational and nonzero. -/
+/-- In $`\mathbb{Z}/p^2`, the element {lean}`p` is rational and nonzero. -/
 theorem natCast_mem_rationalSubring_zmod_sq :
     (p : ZMod (p ^ 2)) ∈ rationalSubring (ZMod (p ^ 2)) ∧ (p : ZMod (p ^ 2)) ≠ 0 := by
   refine ⟨natCast_mem _ p, ?_⟩
   rw [Ne, ZMod.natCast_eq_zero_iff]
   exact fun h ↦ (Nat.le_of_dvd hp.out.pos h).not_gt (by nlinarith [hp.out.two_le])
 
-/-- The torsion-free quotient of `ℤ/p²` is the zero ring. -/
+/-- The torsion-free quotient of $`\mathbb{Z}/p^2` is the zero ring. -/
 theorem subsingleton_quotient_scalarTorsionIdeal_zmod_sq :
     Subsingleton (ZMod (p ^ 2) ⧸ scalarTorsionIdeal ℤ (ZMod (p ^ 2))) :=
   Ideal.Quotient.subsingleton_iff.mpr <| (scalarTorsionIdeal_int_eq_top_iff _).mpr <| by
     simp [ZMod.ringChar_zmod_n, hp.out.ne_zero]
 
-/-- In `ℤ_[p]`, the nonzero rational element `p ^ k` is a nonzerodivisor. -/
+/-- In $`\mathbb{Z}_p`, the nonzero rational element $`p^k` is a nonzerodivisor. -/
 theorem pow_mem_nonZeroDivisors_padicInt (k : ℕ) : (p : ℤ_[p]) ^ k ∈ nonZeroDivisors ℤ_[p] :=
   mem_nonZeroDivisors_of_mem_rationalSubring (pow_mem (natCast_mem _ p) k)
     (pow_ne_zero k (Nat.cast_ne_zero.mpr hp.out.ne_zero))
 
-/-- The variable `X` of `ℤ[X]` is not rational: `n * X` is not a constant for `n ≠ 0`, and `0` is
-not invertible in `ℤ[X]`. -/
+/-- The variable {name}`X` of $`\mathbb{Z}[X]` is not rational: $`n \cdot X` is not a constant for
+$`n \ne 0`, and $`0` is not invertible in $`\mathbb{Z}[X]`. -/
 theorem X_notMem_rationalSubring : (X : ℤ[X]) ∉ rationalSubring ℤ[X] := by
   rw [mem_rationalSubring_iff]
   rintro ⟨n, hn, m, hx⟩
@@ -60,7 +63,7 @@ theorem X_notMem_rationalSubring : (X : ℤ[X]) ∉ rationalSubring ℤ[X] := by
   simp at h1
   simp [h1] at hn
 
-/-- `1 / 2` is rational in `ℚ`. -/
+/-- $`1 / 2` is rational in $`\mathbb{Q}`. -/
 theorem half_mem_rationalSubring_rat : (1 / 2 : ℚ) ∈ rationalSubring ℚ := by
   rw [rationalSubring_eq_range_ratCastHom]
   exact ⟨1 / 2, by simp⟩

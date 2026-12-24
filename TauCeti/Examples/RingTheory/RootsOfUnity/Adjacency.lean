@@ -13,16 +13,18 @@ import Mathlib.Algebra.Algebra.Rat
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Adjacent roots of unity
 
-Every root is adjacent to itself. Over `ℤ`, which is separated at `2`, the roots `1` and `-1` are
-adjacent, and so are the conjugate primitive fourth roots `i` and `-i` in the Gaussian integers.
-Over `ℂ`, which is separated at no prime, `i` and `-i` are not adjacent, so the primitive fourth
-roots of unity in `ℂ` are not connected: the `2`-adic hypothesis for `4 ∣ n` cannot be dropped.
-For `n = 2` no hypothesis is needed: the primitive square roots of unity in a domain of
-characteristic zero form the singleton `{-1}`, connected over `ℚ`, although `ℚ` is separated at
-no prime.
+Every root is adjacent to itself. Over $`\mathbb{Z}`, which is separated at $`2`, the roots $`1` and
+$`-1` are adjacent, and so are the conjugate primitive fourth roots $`i` and $`-i` in the Gaussian
+integers. Over $`\mathbb{C}`, which is separated at no prime, $`i` and $`-i` are not adjacent, so
+the primitive fourth roots of unity in $`\mathbb{C}` are not connected: the $`2`-adic hypothesis for
+$`4 \mid n` cannot be dropped. For $`n = 2` no hypothesis is needed: the primitive square roots of
+unity in a domain of characteristic zero form the singleton $`\{-1\}`, connected over $`\mathbb{Q}`,
+although $`\mathbb{Q}` is separated at no prime.
 -/
 
 public section

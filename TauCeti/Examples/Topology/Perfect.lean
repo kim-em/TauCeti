@@ -7,15 +7,17 @@ module
 
 import TauCeti.Topology.Perfect
 
+set_option doc.verso true
+
 /-!
 # Regression examples: perfect products
 
 These examples check from a downstream module that instance search finds the perfect-space
 structure of infinite products:
 
-* Cantor space `ℕ → Bool` and Baire space `ℕ → ℕ` are perfect;
-* with finitely many coordinates the conclusion fails: the discrete space `Fin 2 → Bool` is not
-  perfect, so the infinitude of the index type is needed.
+* Cantor space {lean}`ℕ → Bool` and Baire space $`\mathbb{N} \to \mathbb{N}` are perfect;
+* with finitely many coordinates the conclusion fails: the discrete space {lean}`Fin 2 → Bool` is
+  not perfect, so the infinitude of the index type is needed.
 -/
 
 -- Cantor space is perfect.

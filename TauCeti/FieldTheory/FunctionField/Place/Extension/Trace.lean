@@ -14,59 +14,67 @@ import TauCeti.FieldTheory.FunctionField.Place.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.Basic
 import TauCeti.RingTheory.PowerSeries.Trunc
 import TauCeti.RingTheory.Trace.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace near an unramified place
 
-Let `F' / k'` be a finite separable extension of the algebraic function field `F / k`, and let
-`P'` be a place of `F'` over the place `P` of `F`. Classically, `Tr_{F'/F}` decomposes as the sum
-`∑_{Q' ∣ P} Tr_{F'_{Q'}/F_P}` of the traces of the completions over `P` (Stichtenoth,
-Section IV.2). This file proves two completion-free consequences, for functions `z` that are regular
-at `P'` and vanish to order at least `e(Q' ∣ P) · m` at every other place `Q'` over `P`, so that
-the local traces at those places are negligible to order `m`.
+Let $`F' / k'` be a finite separable extension of the algebraic function field $`F / k`, and let
+$`P'` be a place of $`F'` over the place $`P` of $`F`. Classically, $`\operatorname{Tr}_{F'/F}`
+decomposes as the sum $`\sum_{Q' \mid P} \operatorname{Tr}_{F'_{Q'}/F_P}` of the traces of the
+completions over $`P` (Stichtenoth, Section IV.2). This file proves two completion-free
+consequences, for functions $`z` that are regular at $`P'` and vanish to order at least
+$`e(Q' \mid P) \cdot m` at every other place $`Q'` over $`P`, so that the local traces at those
+places are negligible to order $`m`.
 
-* **Local degree one.** If `e(P' ∣ P) = f(P' ∣ P) = 1`, the completions at `P'` and at `P`
-  coincide and the trace is, near `P'`, the identity: `ord_{P'} (Tr_{F'/F} z - z) ≥ m`.
-* **Unramified over a rational place.** If `P` is rational with uniformizer `t` and
-  `e(P' ∣ P) = 1`, so that the completion at `P'` is `F'_{P'}((t))` with `F'_{P'}` separable over
-  `k`, the trace acts on expansions coefficientwise:
-  `Tr_{F'/F} z ≡ ∑_{i < m} Tr_{F'_{P'}/k} (aᵢ) tⁱ` to order `m`, where `∑ aᵢ tⁱ` is the expansion
-  of `z` at `P'`. In residue form, `res_{P,t} (Tr_{F'/F} v) = Tr_{F'_{P'}/k} (res_{P',t} v)` for
-  every `v` regular at the other places over `P`.
+* *Local degree one.* If $`e(P' \mid P) = f(P' \mid P) = 1`, the completions at $`P'` and at $`P`
+  coincide and the trace is, near $`P'`, the identity:
+  $`\operatorname{ord}_{P'} (\operatorname{Tr}_{F'/F} z - z) \ge m`.
+* *Unramified over a rational place.* If $`P` is rational with uniformizer $`t` and
+  $`e(P' \mid P) = 1`, so that the completion at $`P'` is $`F'_{P'}((t))` with $`F'_{P'}` separable
+  over $`k`, the trace acts on expansions coefficientwise:
+  $`\operatorname{Tr}_{F'/F} z \equiv \sum_{i < m} \operatorname{Tr}_{F'_{P'}/k}(a_i) t^i` to order
+  $`m`, where $`\sum a_i t^i` is the expansion of $`z` at $`P'`. In residue form,
+  $`\operatorname{res}_{P,t}(\operatorname{Tr}_{F'/F} v) = \operatorname{Tr}_{F'_{P'}/k}(\operatorname{res}_{P',t} v)`
+  for every $`v` regular at the other places over $`P`.
 
 These identify the local components of a cotrace of Weil differentials with those of the
 differential it comes from, at places of arbitrary degree.
 
-Both proofs work in the local model `𝒪'_P ⊇ 𝒪_P`, the integral closure of the valuation ring of
-`P` in `F'`, which is finite and free over `𝒪_P`. Let `x` be a uniformizer of `P` and reduce
-modulo `x ^ m`: the trace of `𝒪'_P ⧸ x ^ m` over `𝒪_P ⧸ x ^ m` is the reduction of the trace
-(`TauCeti.Algebra.trace_quotient_map_mk`). By weak approximation some `w` is congruent to `1` at
-`P'` and to `0` at the other places over `P`, to order `m`; multiplication by its class is a
-projection onto the summand of `𝒪'_P ⧸ x ^ m` belonging to `P'`, through which `z` acts. When
-`e = f = 1` that summand is free of rank one with basis the class of `w`, and the class of `z` is
-`a • w` for an `a ∈ 𝒪_P` congruent to `z` at `P'`, so the trace of `z` is `a` modulo `x ^ m`
-(`TauCeti.Algebra.trace_sub_one_mem_of_mul_self_sub_mem`). Over a rational place with `e = 1`,
-the summand is free with basis functions whose expansions at `P'` are constant to order `m` and
-run over a `k`-basis `βⱼ` of `F'_{P'}`; on it `z` acts by the matrix `∑ᵢ [aᵢ] xⁱ`, where `[aᵢ]`
-is the matrix of multiplication by `aᵢ` in the basis `βⱼ`, whose trace is `∑ᵢ Tr (aᵢ) xⁱ`
-(`TauCeti.Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem`).
+Both proofs work in the local model $`\mathcal{O}'_P \supseteq \mathcal{O}_P`, the integral closure
+of the valuation ring of $`P` in $`F'`, which is finite and free over $`\mathcal{O}_P`. Let $`x` be
+a uniformizer of $`P` and reduce modulo $`x^m`: the trace of $`\mathcal{O}'_P / x^m` over
+$`\mathcal{O}_P / x^m` is the reduction of the trace
+({name}`TauCeti.Algebra.trace_quotient_map_mk`). By weak approximation some $`w` is congruent to
+$`1` at $`P'` and to $`0` at the other places over $`P`, to order $`m`; multiplication by its class
+is a projection onto the summand of $`\mathcal{O}'_P / x^m` belonging to $`P'`, through which $`z`
+acts. When $`e = f = 1` that summand is free of rank one with basis the class of $`w`, and the class
+of $`z` is $`a \cdot w` for an $`a \in \mathcal{O}_P` congruent to $`z` at $`P'`, so the trace of
+$`z` is $`a` modulo $`x^m` ({name}`TauCeti.Algebra.trace_sub_one_mem_of_mul_self_sub_mem`). Over a
+rational place with $`e = 1`, the summand is free with basis functions whose expansions at $`P'` are
+constant to order $`m` and run over a $`k`-basis $`\beta_j` of $`F'_{P'}`; on it $`z` acts by the
+matrix $`\sum_i [a_i] x^i`, where $`[a_i]` is the matrix of multiplication by $`a_i` in the basis
+$`\beta_j`, whose trace is $`\sum_i \operatorname{Tr}(a_i) x^i`
+({name}`TauCeti.Algebra.trace_sub_sum_mem_of_forall_mul_sub_sum_mem`).
 
 ## Main results
 
-* `TauCeti.Place.exists_sub_algebraMap_mem_filtration`: at a place with `e = f = 1`, every
-  regular function of `F'` is congruent to a regular function of `F` to any prescribed order.
-* `TauCeti.Place.algebraMap_trace_sub_mem_filtration`: at a place with `e = f = 1`, the trace is
-  the identity to order `m` near `P'`.
-* `TauCeti.Place.trace_sub_sum_mem_filtration`: at an unramified place over a rational place, the
-  trace acts on expansions as the coefficientwise trace of `F'_{P'} / k`, to order `m`.
-* `TauCeti.Place.residue_trace`: in that situation,
-  `res_{P,t} (Tr_{F'/F} v) = Tr_{F'_{P'}/k} (res_{P',t} v)`.
+* {forward}`TauCeti.Place.exists_sub_algebraMap_mem_filtration`: at a place with $`e = f = 1`, every
+  regular function of $`F'` is congruent to a regular function of $`F` to any prescribed order.
+* {forward}`TauCeti.Place.algebraMap_trace_sub_mem_filtration`: at a place with $`e = f = 1`, the
+  trace is the identity to order $`m` near $`P'`.
+* {forward}`TauCeti.Place.trace_sub_sum_mem_filtration`: at an unramified place over a rational
+  place, the trace acts on expansions as the coefficientwise trace of $`F'_{P'} / k`, to order $`m`.
+* {forward}`TauCeti.Place.residue_trace`: in that situation,
+  $`\operatorname{res}_{P,t}(\operatorname{Tr}_{F'/F} v) = \operatorname{Tr}_{F'_{P'}/k}(\operatorname{res}_{P',t} v)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2 and Remark 4.3.7.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter II, §2 and §4.
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter II, §2 and §4.
 -/
 
 public section
@@ -85,13 +93,15 @@ attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExte
 
 variable (k F) (P' : Place k' F')
 
-/-- The image in `F'` of a uniformizer of the place below has order `e(P' ∣ P)` at `P'`. -/
+/-- The image in {lean}`F'` of a uniformizer of the place below has order $`e(P' \mid P)` at
+{lean}`P'`. -/
 private theorem ord_algebraMap_uniformizer {x : F} (hx : (P'.restrict k F).ord x = 1) :
     P'.ord (algebraMap F F' x) = ramificationIdx F P' := by
   rw [ord_algebraMap_restrict k F P', hx, mul_one]
 
-/-- **Expansion at a place of local degree one**: if `e(P' ∣ P) = f(P' ∣ P) = 1`, every function
-regular at `P'` is congruent to a function of `F` regular at `P`, to any prescribed order `n`. -/
+/-- *Expansion at a place of local degree one*: if $`e(P' \mid P) = f(P' \mid P) = 1`, every
+function regular at {lean}`P'` is congruent to a function of {lean}`F` regular at $`P`, to any
+prescribed order {lean}`n`. -/
 theorem exists_sub_algebraMap_mem_filtration (he : ramificationIdx F P' = 1)
     (hf : relativeDegree k F P' = 1) (n : ℕ) {z : F'} (hz : z ∈ P'.integers) :
     ∃ a ∈ (P'.restrict k F).integers, z - algebraMap F F' a ∈ P'.filtration n := by
@@ -129,8 +139,8 @@ theorem exists_sub_algebraMap_mem_filtration (he : ramificationIdx F P' = 1)
     simp only [map_add, map_mul, map_pow]
     ring
 
-/-- By weak approximation, some `w` is congruent to `y` at `P'` and to `0` at the other places over
-`P`, to order `e(Q' ∣ P) · m` at each place `Q'` over `P`. -/
+/-- By weak approximation, some $`w` is congruent to {lean}`y` at {lean}`P'` and to $`0` at the
+other places over $`P`, to order $`e(Q' \mid P) \cdot m` at each place $`Q'` over $`P`. -/
 private theorem exists_sub_mem_filtration_and_forall_mem_filtration (y : F') (m : ℕ) :
     ∃ w : F', w - y ∈ P'.filtration (ramificationIdx F P' * m) ∧
       ∀ Q' : Place k' F', Q'.restrict k F = P'.restrict k F → Q' ≠ P' →
@@ -148,8 +158,8 @@ private theorem exists_sub_mem_filtration_and_forall_mem_filtration (y : F') (m 
   exact ⟨w, by simpa using hwfil P' rfl, fun Q' hQ' hne ↦ by simpa [hne] using hwfil Q' hQ'⟩
 
 variable {k F} in
-/-- An integral function vanishing to order `m` at a place lies in the `m`-th power of the ideal
-generated by a uniformizer. -/
+/-- An integral function vanishing to order {lean}`m` at a place lies in the {lean}`m`-th power of
+the ideal generated by a uniformizer. -/
 private theorem mem_span_pow_of_mem_filtration {P : Place k F} {x : P.integers}
     (hx : P.ord (x : F) = 1) {m : ℕ} {c : P.integers} (hc : (c : F) ∈ P.filtration m) :
     c ∈ Ideal.span {x ^ m} := by
@@ -165,7 +175,8 @@ private theorem mem_span_pow_of_mem_filtration {P : Place k F} {x : P.integers}
   refine ⟨⟨_, hcx⟩, Subtype.ext ?_⟩
   simp [zpow_neg, mul_assoc, inv_mul_cancel₀ (pow_ne_zero m hx0)]
 
-/-- A uniformizer of the place below has order `e(Q' ∣ P)` at every place `Q'` above it. -/
+/-- A uniformizer of the place below has order $`e(Q' \mid P)` at every place {lean}`Q'` above it.
+-/
 private theorem zpow_mem_filtration {P : Place k F} {x : F} (hx : P.ord x = 1)
     {Q' : Place k' F'} (hQ' : Q'.restrict k F = P) (j : ℤ) :
     algebraMap F F' x ^ j ∈ Q'.filtration (ramificationIdx F Q' * j) := by
@@ -174,8 +185,9 @@ private theorem zpow_mem_filtration {P : Place k F} {x : F} (hx : P.ord x = 1)
 
 variable [Algebra.IsIntegral k k']
 
-/-- An element of the local model `𝒪'_P` vanishing to order `e(Q' ∣ P) · m` at every place `Q'` over
-`P` lies in `x ^ m 𝒪'_P`, for a uniformizer `x` of `P`. -/
+/-- An element of the local model $`\mathcal{O}'_P` vanishing to order $`e(Q' \mid P) \cdot m` at
+every place $`Q'` over {lean}`P` lies in $`x^m \mathcal{O}'_P`, for a uniformizer {lean}`x` of
+{lean}`P`. -/
 private theorem mem_map_span_pow_of_forall_mem_filtration (hF' : IsFunctionField k' F')
     {P : Place k F} {x : P.integers} (hx : P.ord (x : F) = 1) (m : ℕ)
     (s : integralClosure P.integers F')
@@ -198,8 +210,8 @@ private theorem mem_map_span_pow_of_forall_mem_filtration (hF' : IsFunctionField
   rw [hs_eq]
   exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self _))
 
-/-- Conversely, an element of `x ^ m 𝒪'_P` vanishes to order `e(Q' ∣ P) · m` at every place `Q'`
-over `P`. -/
+/-- Conversely, an element of $`x^m \mathcal{O}'_P` vanishes to order $`e(Q' \mid P) \cdot m` at
+every place {lean}`Q'` over {lean}`P`. -/
 private theorem mem_filtration_of_mem_map_span_pow (hF' : IsFunctionField k' F')
     {P : Place k F} {x : P.integers} (hx : P.ord (x : F) = 1) {m : ℕ}
     {s : integralClosure P.integers F'}
@@ -213,8 +225,8 @@ private theorem mem_filtration_of_mem_map_span_pow (hF' : IsFunctionField k' F')
     (zpow_mem_filtration k F hx hQ' m)
   simpa [IsScalarTower.algebraMap_apply P.integers F F'] using this
 
-/-- A function regular at `P'` and vanishing to order `e(Q' ∣ P) · m` at every other place `Q'` over
-`P` lies in the local model `𝒪'_P`. -/
+/-- A function regular at {lean}`P'` and vanishing to order $`e(Q' \mid P) \cdot m` at every other
+place $`Q'` over $`P` lies in the local model $`\mathcal{O}'_P`. -/
 private theorem mem_integralClosure_of_forall_mem_filtration (hF' : IsFunctionField k' F')
     {m : ℕ} {y : F'} (hy : y ∈ P'.integers)
     (hs : ∀ Q' : Place k' F', Q'.restrict k F = P'.restrict k F → Q' ≠ P' →
@@ -225,9 +237,9 @@ private theorem mem_integralClosure_of_forall_mem_filtration (hF' : IsFunctionFi
     · exact h ▸ hy
     · exact Q'.mem_filtration_zero_iff.mp (Q'.filtration_antitone (by positivity) (hs Q' hQ' h))
 
-/-- An element of the local model `𝒪'_P` that vanishes to order `m` at `P'` and to order
-`e(Q' ∣ P) · m` at every other place `Q'` over `P` lies in `x ^ m 𝒪'_P`, for a uniformizer `x`
-of `P` and `e(P' ∣ P) = 1`. -/
+/-- An element of the local model $`\mathcal{O}'_P` that vanishes to order {lean}`m` at {lean}`P'`
+and to order $`e(Q' \mid P) \cdot m` at every other place $`Q'` over $`P` lies in
+$`x^m \mathcal{O}'_P`, for a uniformizer {lean}`x` of $`P` and $`e(P' \mid P) = 1`. -/
 private theorem mem_map_span_pow_of_mem_filtration (hF' : IsFunctionField k' F')
     (he : ramificationIdx F P' = 1) {x : (P'.restrict k F).integers}
     (hx : (P'.restrict k F).ord (x : F) = 1) (m : ℕ)
@@ -242,8 +254,8 @@ private theorem mem_map_span_pow_of_mem_filtration (hF' : IsFunctionField k' F')
     simpa [he] using h1
   · exact h2 Q' hQ' h
 
-/-- A product of an element of the local model `𝒪'_P` small at `P'` and one small at the other
-places over `P` lies in `x ^ m 𝒪'_P`. -/
+/-- A product of an element of the local model $`\mathcal{O}'_P` small at {lean}`P'` and one small
+at the other places over $`P` lies in $`x^m \mathcal{O}'_P`. -/
 private theorem mul_mem_map_span_pow (hF' : IsFunctionField k' F')
     (he : ramificationIdx F P' = 1) {x : (P'.restrict k F).integers}
     (hx : (P'.restrict k F).ord (x : F) = 1) (m : ℕ)
@@ -257,8 +269,9 @@ private theorem mul_mem_map_span_pow (hF' : IsFunctionField k' F')
       (P'.mem_filtration_zero_iff.mpr (algebraMap_mem_integers_of_mem_integralClosure k F P' v))
   · simpa [mul_comm] using mul_mem_filtration_of_mem_integralClosure hQ' (hv Q' hQ' h) u
 
-/-- An element of the local model `𝒪'_P` congruent at `P'` to `c ∈ 𝒪_P` to order `m` acts, modulo
-`x ^ m 𝒪'_P`, on an element `w` small at the other places over `P` as `c`. -/
+/-- An element of the local model $`\mathcal{O}'_P` congruent at {lean}`P'` to
+$`c \in \mathcal{O}_P` to order {lean}`m` acts, modulo $`x^m \mathcal{O}'_P`, on an element
+{lean}`w` small at the other places over $`P` as {lean}`c`. -/
 private theorem mul_sub_mem_map_span_pow (hF' : IsFunctionField k' F')
     (he : ramificationIdx F P' = 1) {x : (P'.restrict k F).integers}
     (hx : (P'.restrict k F).ord (x : F) = 1) (m : ℕ)
@@ -272,8 +285,9 @@ private theorem mul_sub_mem_map_span_pow (hF' : IsFunctionField k' F')
   exact mul_mem_map_span_pow k F P' hF' he hx m
     (by simpa [IsScalarTower.algebraMap_apply (P'.restrict k F).integers F F'] using hbc) hw
 
-/-- If `w` is congruent to `1` at `P'`, then `w u - u` lies in `x ^ m 𝒪'_P` for every `u` in the
-local model `𝒪'_P` small at the other places over `P`. -/
+/-- If {lean}`w` is congruent to $`1` at {lean}`P'`, then {lean}`w * u - u` lies in
+$`x^m \mathcal{O}'_P` for every {lean}`u` in the local model $`\mathcal{O}'_P` small at the other
+places over $`P`. -/
 private theorem mul_sub_self_mem_map_span_pow (hF' : IsFunctionField k' F')
     (he : ramificationIdx F P' = 1) {x : (P'.restrict k F).integers}
     (hx : (P'.restrict k F).ord (x : F) = 1) (m : ℕ)
@@ -287,9 +301,10 @@ private theorem mul_sub_self_mem_map_span_pow (hF' : IsFunctionField k' F')
 
 variable [Algebra.IsSeparable F F']
 
-/-- The trace of an element of the local model `𝒪'_P` that is congruent to `1` at `P'` and small at
-the other places over `P` is congruent to `1` modulo `x ^ m`, for a uniformizer `x` of `P`, when
-`e(P' ∣ P) = f(P' ∣ P) = 1`: its class is an idempotent of rank one. -/
+/-- The trace of an element of the local model $`\mathcal{O}'_P` that is congruent to $`1` at
+{lean}`P'` and small at the other places over $`P` is congruent to $`1` modulo $`x^m`, for a
+uniformizer {lean}`x` of $`P`, when $`e(P' \mid P) = f(P' \mid P) = 1`: its class is an idempotent
+of rank one. -/
 private theorem trace_sub_one_mem_span_pow (hF' : IsFunctionField k' F')
     (he : ramificationIdx F P' = 1) (hf : relativeDegree k F P' = 1)
     {x : (P'.restrict k F).integers} (hx : (P'.restrict k F).ord (x : F) = 1) (m : ℕ)
@@ -330,8 +345,8 @@ private theorem trace_sub_one_mem_span_pow (hF' : IsFunctionField k' F')
 
 omit [Algebra k F'] [IsScalarTower k F F'] in
 variable {k F} in
-/-- The trace from `F'` to `F` of an element of the local model `𝒪'_P` is the trace of the local
-model over `𝒪_P`. -/
+/-- The trace from {lean}`F'` to {lean}`F` of an element of the local model $`\mathcal{O}'_P` is the
+trace of the local model over $`\mathcal{O}_P`. -/
 private theorem trace_eq_algebraMap_trace_integralClosure
     {P : Place k F} (s : integralClosure P.integers F') :
     Algebra.trace F F' (s : F') =
@@ -341,10 +356,11 @@ private theorem trace_eq_algebraMap_trace_integralClosure
   have := isLocalization_integralClosure F' P
   exact Algebra.trace_localization P.integers P.integers⁰ (Sₘ := F') s
 
-/-- **The trace is the identity near a place of local degree one.** Let `P'` be a place of `F'`
-over `P` with `e(P' ∣ P) = f(P' ∣ P) = 1`. If `z` is regular at `P'` and vanishes to order at
-least `e(Q' ∣ P) · m` at every other place `Q'` of `F'` over `P`, then `Tr_{F'/F} z` is congruent
-to `z` at `P'` to order `m`. -/
+/-- *The trace is the identity near a place of local degree one.* Let {lean}`P'` be a place of
+{lean}`F'` over $`P` with $`e(P' \mid P) = f(P' \mid P) = 1`. If {lean}`z` is regular at {lean}`P'`
+and vanishes to order at least $`e(Q' \mid P) \cdot m` at every other place $`Q'` of {lean}`F'` over
+$`P`, then $`\operatorname{Tr}_{F'/F} z` is congruent to {lean}`z` at {lean}`P'` to order {lean}`m`.
+-/
 theorem algebraMap_trace_sub_mem_filtration (hF' : IsFunctionField k' F')
     (he : ramificationIdx F P' = 1) (hf : relativeDegree k F P' = 1) (m : ℕ) {z : F'}
     (hz : z ∈ P'.integers)
@@ -415,10 +431,10 @@ attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExte
 
 omit [FiniteDimensional F F'] in
 include hPP' ht' in
-/-- **The expansion at `P'` on the local model.** On the local model `𝒪'_P`, the expansion at `P'`
-is a ring homomorphism `Φ`, which extends the expansion of regular functions, detects the vanishing
-order at `P'` through its `m`-truncation, expands the constants of `k` as constants, and expands a
-uniformizer of `P` as the variable. -/
+/-- *The expansion at {lean}`P'` on the local model.* On the local model $`\mathcal{O}'_P`, the
+expansion at {lean}`P'` is a ring homomorphism $`\Phi`, which extends the expansion of regular
+functions, detects the vanishing order at {lean}`P'` through its {lean}`m`-truncation, expands the
+constants of {lean}`k` as constants, and expands a uniformizer of {lean}`P` as the variable. -/
 private theorem exists_ringHom_powerSeries (m : ℕ)
     {x : P.integers} (hx : (x : F) = t) :
     ∃ Φ : integralClosure P.integers F' →+* PowerSeries P'.ResidueField,
@@ -450,9 +466,9 @@ private theorem exists_ringHom_powerSeries (m : ℕ)
     exact (IsScalarTower.algebraMap_apply (P'.restrict k F).integers F F' x).symm
 
 include hPP' ht' in
-/-- Every power series is, to order `m`, the expansion at `P'` of an element of the local model
-`𝒪'_P` vanishing to order `e(Q' ∣ P) · m` at the other places `Q'` over `P`, when
-`e(P' ∣ P) = 1`. -/
+/-- Every power series is, to order {lean}`m`, the expansion at {lean}`P'` of an element of the
+local model $`\mathcal{O}'_P` vanishing to order $`e(Q' \mid P) \cdot m` at the other places $`Q'`
+over {lean}`P`, when $`e(P' \mid P) = 1`. -/
 private theorem exists_small_trunc_eq (hF' : IsFunctionField k F') (he : ramificationIdx F P' = 1)
     (m : ℕ) {Φ : integralClosure P.integers F' →+* PowerSeries P'.ResidueField}
     (hΦ : ∀ (s : integralClosure P.integers F') (hs : (s : F') ∈ P'.integers),
@@ -473,10 +489,11 @@ private theorem exists_small_trunc_eq (hF' : IsFunctionField k F') (he : ramific
 
 omit [Algebra.IsSeparable k P'.ResidueField] in
 include hPP' in
-/-- **Multiplication by `w` projects onto the span of the `b j`.** Let `w` be congruent to `1` at
-`P'` and small at the other places over `P`, and let the `b j` be small at the other places with
-expansions at `P'` the constants of a `k`-basis `β j` of the residue field. Modulo `x ^ m 𝒪'_P`,
-`w s` is an `𝒪_P`-combination of the `b j`, for every element `s` of the local model `𝒪'_P`. -/
+/-- *Multiplication by $`w` projects onto the span of the $`b(j)`.* Let $`w` be congruent to $`1` at
+{lean}`P'` and small at the other places over {lean}`P`, and let the $`b(j)` be small at the other
+places with expansions at {lean}`P'` the constants of a {lean}`k`-basis $`\beta j` of the residue
+field. Modulo $`x^m \mathcal{O}'_P`, $`w s` is an $`\mathcal{O}_P`-combination of the $`b(j)`, for
+every element {lean}`s` of the local model $`\mathcal{O}'_P`. -/
 private theorem exists_sub_sum_mem_map_span_pow (hF' : IsFunctionField k F')
     (he : ramificationIdx F P' = 1) (m : ℕ) {x : P.integers} (hx : P.ord (x : F) = 1)
     {Φ : integralClosure P.integers F' →+* PowerSeries P'.ResidueField}
@@ -518,9 +535,10 @@ private theorem exists_sub_sum_mem_map_span_pow (hF' : IsFunctionField k F')
 
 omit [Algebra.IsSeparable k P'.ResidueField] in
 include hPP' ht in
-/-- **The `b j` are independent modulo `x ^ m 𝒪'_P`.** With the notation of
-`TauCeti.Place.exists_sub_sum_mem_map_span_pow`, a combination `∑ j, cⱼ b j` with `cⱼ ∈ 𝒪_P` lying
-in `x ^ m 𝒪'_P` has every coefficient `cⱼ` in `x ^ m 𝒪_P`, when `P` is a rational place. -/
+/-- *The {lean}`b j` are independent modulo $`x^m \mathcal{O}'_P`.* With the notation of
+{name}`TauCeti.Place.exists_sub_sum_mem_map_span_pow`, a combination $`\sum_j c_j b(j)` with
+$`c_j \in \mathcal{O}_P` lying in $`x^m \mathcal{O}'_P` has every coefficient $`c_j` in
+$`x^m \mathcal{O}_P`, when {lean}`P` is a rational place. -/
 private theorem mem_span_pow_of_sum_mem_map_span_pow (hF' : IsFunctionField k F')
     (hP : P.degree = 1) (he : ramificationIdx F P' = 1) (m : ℕ) {x : P.integers}
     (hx : (x : F) = t) {Φ : integralClosure P.integers F' →+* PowerSeries P'.ResidueField}
@@ -569,10 +587,11 @@ private theorem mem_span_pow_of_sum_mem_map_span_pow (hF' : IsFunctionField k F'
 
 omit [Algebra.IsSeparable k P'.ResidueField] in
 include hPP' in
-/-- **The matrix of multiplication by `z`.** With the notation of
-`TauCeti.Place.exists_sub_sum_mem_map_span_pow`, if `z` is small at the other places over `P`, then
-modulo `x ^ m 𝒪'_P` multiplication by `z` preserves the span of the `b j`, through a matrix whose
-trace is `∑ i, Tr_{F'_{P'}/k} (cᵢ) xⁱ`, where `cᵢ` are the expansion coefficients of `z`. -/
+/-- *The matrix of multiplication by {lean}`z`.* With the notation of
+{name}`TauCeti.Place.exists_sub_sum_mem_map_span_pow`, if {lean}`z` is small at the other places
+over {lean}`P`, then modulo $`x^m \mathcal{O}'_P` multiplication by {lean}`z` preserves the span of
+the $`b(j)`, through a matrix whose trace is $`\sum_i \operatorname{Tr}_{F'_{P'}/k}(c_i) x^i`, where
+$`c_i` are the expansion coefficients of {lean}`z`. -/
 private theorem exists_mul_sub_sum_mem_map_span_pow (hF' : IsFunctionField k F')
     (he : ramificationIdx F P' = 1) (m : ℕ) {x : P.integers} (hx : P.ord (x : F) = 1)
     {Φ : integralClosure P.integers F' →+* PowerSeries P'.ResidueField}
@@ -621,9 +640,10 @@ private theorem exists_mul_sub_sum_mem_map_span_pow (hF' : IsFunctionField k F')
     simp [Algebra.leftMulMatrix_eq_repr_mul]
 
 omit [Algebra k F'] [IsScalarTower k F F'] [Algebra.IsSeparable k P'.ResidueField] in
-/-- The trace from `F'` to `F` of an element `z` of the local model `𝒪'_P` is congruent to a
-combination `∑ i, cᵢ tⁱ` with `cᵢ : k` to order `m` at a place `P` with uniformizer `t`, as soon as
-the trace over `𝒪_P` of `z` is so modulo `t ^ m`. -/
+/-- The trace from {lean}`F'` to {lean}`F` of an element {lean}`z` of the local model
+$`\mathcal{O}'_P` is congruent to a combination $`\sum_i c_i t^i` with $`c_i : k` to order {lean}`m`
+at a place {lean}`P` with uniformizer {lean}`t`, as soon as the trace over $`\mathcal{O}_P` of
+{lean}`z` is so modulo $`t^m`. -/
 private theorem trace_sub_sum_mem_filtration_of_mem_span {P : Place k F} {t : F}
     (ht : P.ord t = 1) (m : ℕ) {x : P.integers} (hx : (x : F) = t)
     (z : integralClosure P.integers F') (c : Fin m → k)
@@ -646,19 +666,20 @@ private theorem trace_sub_sum_mem_filtration_of_mem_span {P : Place k F} {t : F}
   simpa using P.mul_mem_filtration (P.mem_filtration_zero_iff.mpr q.property) htm
 
 include hPP' ht ht' in
-/-- **The trace commutes with expansions at an unramified place over a rational place.** Let `P`
-be a rational place of `F` with uniformizer `t`, and let `P'` be a place of `F'` over `P` at which
-`t` is still a uniformizer, that is `e(P' ∣ P) = 1`, with residue field `F'_{P'}` separable over
-`k`. If `z` is regular at `P'` and vanishes to order at least `e(Q' ∣ P) · m` at every other place
-`Q'` over `P`, then, to order `m` at `P`,
+/-- *The trace commutes with expansions at an unramified place over a rational place.* Let {lean}`P`
+be a rational place of {lean}`F` with uniformizer {lean}`t`, and let {lean}`P'` be a place of
+{lean}`F'` over {lean}`P` at which {lean}`t` is still a uniformizer, that is $`e(P' \mid P) = 1`,
+with residue field $`F'_{P'}` separable over {lean}`k`. If {lean}`z` is regular at {lean}`P'` and
+vanishes to order at least $`e(Q' \mid P) \cdot m` at every other place $`Q'` over {lean}`P`, then,
+to order {lean}`m` at {lean}`P`,
 
-`Tr_{F'/F} z ≡ ∑_{i < m} Tr_{F'_{P'}/k} (aᵢ) tⁱ`,
+$`\operatorname{Tr}_{F'/F} z \equiv \sum_{i < m} \operatorname{Tr}_{F'_{P'}/k}(a_i) t^i`,
 
-where `∑ aᵢ tⁱ` is the expansion of `z` at `P'` with coefficients in `F'_{P'}`.
+where $`\sum a_i t^i` is the expansion of {lean}`z` at {lean}`P'` with coefficients in $`F'_{P'}`.
 
-Classically, the completion of `F'` at `P'` is `F'_{P'}((t))`, whose trace over `k((t))` is the
-coefficientwise trace, and the hypothesis on `z` makes the local traces at the other places over
-`P` negligible to order `m`. -/
+Classically, the completion of {lean}`F'` at {lean}`P'` is $`F'_{P'}((t))`, whose trace over
+$`k((t))` is the coefficientwise trace, and the hypothesis on {lean}`z` makes the local traces at
+the other places over {lean}`P` negligible to order {lean}`m`. -/
 theorem trace_sub_sum_mem_filtration (hF' : IsFunctionField k F') (hP : P.degree = 1) (m : ℕ)
     (z : P'.integers) (hzQ : ∀ Q' : Place k F', Q'.restrict k F = P → Q' ≠ P' →
       (z : F') ∈ Q'.filtration (ramificationIdx F Q' * m)) :
@@ -715,14 +736,15 @@ theorem trace_sub_sum_mem_filtration (hF' : IsFunctionField k F') (hP : P.degree
   exact trace_sub_sum_mem_filtration_of_mem_span ht m (x := xR) rfl zS _ key
 
 include hPP' ht ht' in
-/-- **Residues commute with the trace at an unramified place over a rational place.** Let `P` be
-a rational place of `F` with uniformizer `t`, and let `P'` be a place of `F'` over `P` at which `t`
-is still a uniformizer, with residue field `F'_{P'}` separable over `k`. For a function `v` regular
-at every other place of `F'` over `P`,
+/-- *Residues commute with the trace at an unramified place over a rational place.* Let {lean}`P` be
+a rational place of {lean}`F` with uniformizer {lean}`t`, and let {lean}`P'` be a place of
+{lean}`F'` over {lean}`P` at which {lean}`t` is still a uniformizer, with residue field $`F'_{P'}`
+separable over {lean}`k`. For a function {lean}`v` regular at every other place of {lean}`F'` over
+{lean}`P`,
 
-`res_{P,t} (Tr_{F'/F} v) = Tr_{F'_{P'}/k} (res_{P',t} v)`.
+$`\operatorname{res}_{P,t}(\operatorname{Tr}_{F'/F} v) = \operatorname{Tr}_{F'_{P'}/k}(\operatorname{res}_{P',t} v)`.
 
-This is the residue form of `TauCeti.Place.trace_sub_sum_mem_filtration`. -/
+This is the residue form of {name}`TauCeti.Place.trace_sub_sum_mem_filtration`. -/
 theorem residue_trace (hF' : IsFunctionField k F') (hP : P.degree = 1) {v : F'}
     (hv : ∀ Q' : Place k F', Q'.restrict k F = P → Q' ≠ P' → v ∈ Q'.integers) :
     P.residue hP ht (Algebra.trace F F' v) = P'.traceResidue ht' v := by

@@ -10,6 +10,9 @@ import TauCeti.SetTheory.Descriptive.BorelColoring
 import TauCeti.SetTheory.Descriptive.EZero
 import TauCeti.SetTheory.Descriptive.GSGraph
 import TauCeti.SetTheory.Descriptive.SmallFamily.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: countable Borel colorings
@@ -19,19 +22,20 @@ only:
 
 * inequality of first coordinates, on Cantor space and on Baire space, is colored by the first
   coordinate;
-* the inequality relation on `ℝ` has no countable Borel coloring, since equality on `ℝ` has
-  uncountably many classes;
-* the inequivalence relation of `E₀` has no countable Borel coloring, since `E₀` has continuum
+* the inequality relation on $`\mathbb{R}` has no countable Borel coloring, since equality on
+  $`\mathbb{R}` has uncountably many classes;
+* the inequivalence relation of $`E_0` has no countable Borel coloring, since $`E_0` has continuum
   many classes;
 * for a Borel equivalence relation, the inequivalence relation has a countable Borel coloring
   exactly when there are countably many classes, and otherwise the family of all assignments
-  `Fin 1 → X` is not small for it, the seed of the `G₀` construction;
+  {forward_lean}`Fin 1 → X` is not small for it, the seed of the $`G_0` construction;
 * a relation with a loop has no coloring, and the empty set is independent for it;
-* `G₀` has no measurable coloring by `ℕ`, while `gSGraph {[]}` is colored by the first
-  coordinate;
-* density is needed for exclusivity in the `G₀` dichotomy: the word set `{[]}` is sparse but not
-  dense, the identity sends `orientedGS {[]}` to itself, and `orientedGS {[]}` has a countable
-  Borel coloring.
+* $`G_0` has no measurable coloring by $`\mathbb{N}`, while $`\operatorname{gSGraph}(\{[]\})` is
+  colored by the first coordinate;
+* density is needed for exclusivity in the $`G_0` dichotomy: the word set
+  {lean}`({[]} : Set (List Bool))` is sparse but not dense, the identity sends
+  $`\operatorname{orientedGS}(\{[]\})` to itself, and $`\operatorname{orientedGS}(\{[]\})` has a
+  countable Borel coloring.
 -/
 
 open MeasureTheory TauCeti

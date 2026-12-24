@@ -15,6 +15,8 @@ public import Mathlib.Topology.Sheaves.Points
 public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Universe
 
+set_option doc.verso true
+
 /-!
 # Native Čech transport of nonzero sections
 
@@ -488,8 +490,8 @@ def disconnectedSplit :
   ShortComplex.mk (biprod.inl : disconnectedSheaf ⟶ disconnectedSheaf ⊞ disconnectedSheaf)
     biprod.snd (by simp)
 
-/-- The sequence `0 → F → F ⊞ F → F → 0`, with first inclusion and second projection,
-is short exact. -/
+/-- The sequence $`0 \to F \to F \boxplus F \to F \to 0`, with first inclusion and second
+projection, is short exact. -/
 theorem disconnectedSplit_shortExact : disconnectedSplit.ShortExact :=
   (ShortComplex.Splitting.ofHasBinaryBiproduct disconnectedSheaf disconnectedSheaf).shortExact
 
@@ -733,7 +735,7 @@ def emptyFixedTransportedCochain :=
       emptyFixedCochain.{u,v}
 
 /-- This fixed-cover cochain reads two after transport; global empty-base Čech cohomology
-still vanishes by `emptyPresheaf_cech_isZero`. No nonzero empty-open sheaf is asserted. -/
+still vanishes by {name}`emptyPresheaf_cech_isZero`. No nonzero empty-open sheaf is asserted. -/
 theorem emptyFixedTransportedCochain_read_two :
     (Pi.π (fun _ : Fin 1 → ULift.{v + 1} (Fin 1) ↦ coefficient.{max u v})
       (fun _ ↦ ULift.up 0)) emptyFixedTransportedCochain.{u,v} = ULift.up 2 := by
@@ -844,7 +846,7 @@ def compositionSequentialMap :
       (ModuleCat.{u + 1} ℂ) 0).map compositionCoefficientIso.{u}.hom
 
 /-- The sequential swap-then-lift transport map equals the composite homeomorphism's transport
-at `compositionSheaf`. -/
+at {name}`compositionSheaf`. -/
 theorem compositionSequentialMap_eq :
     compositionSequentialMap.{u} =
       ((compositionSwap.trans compositionLift.{u}).cechCohomologyIso

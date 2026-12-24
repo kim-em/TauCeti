@@ -9,17 +9,21 @@ public import Mathlib.FieldTheory.Galois.Abelian
 public import Mathlib.GroupTheory.Commutator.Basic
 import TauCeti.FieldTheory.Galois.Basic
 import TauCeti.FieldTheory.Galois.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial conjugation on an abelian compositum
 
-For normal extensions `L/F` and `A/F` with `Gal(A/F)` commutative,
-`IntermediateField.commutatorElement_sup_restrictScalars_eq_one` shows that the image of
-`Gal(L ⊔ A / L)` in `Gal(L ⊔ A / F)` is central. In the Galois setting this makes the
-conjugation action of `Gal(L/F)` on `Gal(L ⊔ A / L)` trivial.
-`IntermediateField.commutatorElement_restrictScalars_mem_fixingSubgroup_sup` is the same fact
-inside an ambient extension `E / F`: the commutator of an automorphism of `E / F` with one of
-`E / L` fixes `L ⊔ A` pointwise.
+For normal extensions $`L/F` and $`A/F` with $`\operatorname{Gal}(A/F)` commutative,
+{forward}`IntermediateField.commutatorElement_sup_restrictScalars_eq_one` shows that the image of
+$`\operatorname{Gal}(L \sqcup A / L)` in $`\operatorname{Gal}(L \sqcup A / F)` is central. In the
+Galois setting this makes the conjugation action of $`\operatorname{Gal}(L/F)` on
+$`\operatorname{Gal}(L \sqcup A / L)` trivial.
+{forward}`IntermediateField.commutatorElement_restrictScalars_mem_fixingSubgroup_sup` is the same
+fact inside an ambient extension $`E / F`: the commutator of an automorphism of $`E / F` with one of
+$`E / L` fixes $`L \sqcup A` pointwise.
 -/
 
 public section
@@ -27,11 +31,12 @@ public section
 namespace IntermediateField
 open scoped commutatorElement
 
-/-- If `L/F` and `A/F` are normal and `Gal(A/F)` is commutative, each automorphism of `L ⊔ A`
-over `L` commutes with every automorphism of `L ⊔ A` over `F`. Thus in the Galois setting any
-lift of an element of `Gal(L/F)` acts trivially by conjugation on `Gal(L ⊔ A / L)`.
-See Fakhruddin–Khare–Patrikis, *Lifting and automorphy of reducible mod p Galois representations
-over global fields*, Lemma 2.1 (arXiv:2008.12593v5). -/
+/-- If $`L/F` and $`A/F` are normal and $`\operatorname{Gal}(A/F)` is commutative, each automorphism
+of $`L \sqcup A` over {lean}`L` commutes with every automorphism of $`L \sqcup A` over {lean}`F`.
+Thus in the Galois setting any lift of an element of $`\operatorname{Gal}(L/F)` acts trivially by
+conjugation on $`\operatorname{Gal}(L \sqcup A / L)`. See Fakhruddin–Khare–Patrikis, *Lifting and
+automorphy of reducible mod p Galois representations over global fields*, Lemma 2.1
+(arXiv:2008.12593v5). -/
 theorem commutatorElement_sup_restrictScalars_eq_one {F E : Type*} [Field F] [Field E]
     [Algebra F E] (L A : IntermediateField F E) [Normal F L] [Normal F A]
     [IsMulCommutative Gal(A/F)] (σ : Gal(↑(L ⊔ A)/F))
@@ -57,10 +62,10 @@ theorem commutatorElement_sup_restrictScalars_eq_one {F E : Type*} [Field F] [Fi
   exact Prod.ext (by simp only [Prod.fst_mul, hL, mul_one, one_mul])
     (by simpa only [Prod.snd_mul] using mul_comm' _ _)
 
-/-- If `L/F` and `A/F` are normal and `Gal(A/F)` is commutative, then inside an ambient extension
-`E / F` the commutator of any automorphism of `E / F` with an automorphism of `E / L` fixes the
-compositum `L ⊔ A` pointwise. Thus `Gal(E/F)`-conjugate automorphisms of `E / L` agree on
-`L ⊔ A`. -/
+/-- If $`L/F` and $`A/F` are normal and $`\operatorname{Gal}(A/F)` is commutative, then inside an
+ambient extension $`E / F` the commutator of any automorphism of $`E / F` with an automorphism of
+$`E / L` fixes the compositum $`L \sqcup A` pointwise. Thus $`\operatorname{Gal}(E/F)`-conjugate
+automorphisms of $`E / L` agree on $`L \sqcup A`. -/
 theorem commutatorElement_restrictScalars_mem_fixingSubgroup_sup {F E : Type*} [Field F]
     [Field E] [Algebra F E] (L A : IntermediateField F E) [Normal F L] [Normal F A]
     [IsMulCommutative Gal(A/F)] (σ : Gal(E/F)) (τ : Gal(E/L)) :

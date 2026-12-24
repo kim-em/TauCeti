@@ -7,30 +7,35 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Equiv
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions under semilinear field isomorphisms
 
-Let `τ : F ≃+* F'` carry the constants `k` of `F` onto the constants `k'` of `F'` along
-`σ : k ≃+* k'`, and let `P'` be the transport of a place `P` of `F` along `τ`
-(`TauCeti.Place.equivOfRingEquiv`). If `t` is a uniformizer at a rational place `P`, then `τ t`
-is a uniformizer at `P'`, and `τ` acts on Laurent expansions coefficientwise by `σ`:
+Let $`\tau : F \simeq_{+*} F'` carry the constants $`k` of $`F` onto the constants $`k'` of $`F'`
+along $`\sigma : k \simeq_{+*} k'`, and let $`P'` be the transport of a place $`P` of $`F` along
+$`\tau` ({name}`TauCeti.Place.equivOfRingEquiv`). If $`t` is a uniformizer at a rational place $`P`,
+then $`\tau t` is a uniformizer at $`P'`, and $`\tau` acts on Laurent expansions coefficientwise by
+$`\sigma`:
 
-`laurentCoeff_{P', τ t} n (τ z) = σ (laurentCoeff_{P, t} n z)`.
+$`\operatorname{laurentCoeff}_{P', \tau(t)}(n, \tau(z)) = \sigma(\operatorname{laurentCoeff}_{P, t}(n, z))`.
 
 The proof reads both sides off a truncated expansion
-(`TauCeti.Place.sub_sum_laurentCoeff_mem_filtration`), which `τ` carries to a truncated
-expansion at `P'` since it preserves the order filtrations
-(`TauCeti.Place.apply_mem_filtration_equivOfRingEquiv_iff`). No completion has to be transported.
+({name}`TauCeti.Place.sub_sum_laurentCoeff_mem_filtration`), which $`\tau` carries to a truncated
+expansion at $`P'` since it preserves the order filtrations
+({name}`TauCeti.Place.apply_mem_filtration_equivOfRingEquiv_iff`). No completion has to be
+transported.
 
 ## Main results
 
-* `TauCeti.Place.laurentCoeff_equivOfRingEquiv`: `τ` acts on Laurent coefficients
-  by `σ`.
+* {forward}`TauCeti.Place.laurentCoeff_equivOfRingEquiv`: $`\tau` acts on Laurent coefficients
+  by $`\sigma`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2.
 -/
 
@@ -42,10 +47,11 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F'] [Algebra 
   [Algebra k' F'] (σ : k ≃+* k') (τ : F ≃+* F')
   (h : ∀ c, τ (algebraMap k F c) = algebraMap k' F' (σ c))
 
-/-- **Semilinear isomorphisms act on Laurent coefficients through the constants.** Let `τ`
-carry the constants along `σ`, and the rational place `P` with uniformizer `t` to the place `Q`
-with uniformizer `t' = τ t`. Then the Laurent coefficients of `τ z` at `Q` in `t'` are the images
-under `σ` of those of `z` at `P` in `t`. -/
+/-- *Semilinear isomorphisms act on Laurent coefficients through the constants.* Let {lean}`τ` carry
+the constants along {lean}`σ`, and the rational place {lean}`P` with uniformizer {lean}`t` to the
+place {lean}`Q` with uniformizer {lean}`t' = τ t`. Then the Laurent coefficients of {lean}`τ z` at
+{lean}`Q` in {lean}`t'` are the images under {lean}`σ` of those of {lean}`z` at {lean}`P` in
+{lean}`t`. -/
 theorem laurentCoeff_equivOfRingEquiv {P : Place k F} (hP : P.degree = 1) {t : F}
     (ht : P.ord t = 1) {Q : Place k' F'} (hQ : equivOfRingEquiv σ τ h P = Q)
     (hQ₁ : Q.degree = 1) {t' : F'} (htt' : τ t = t') (ht' : Q.ord t' = 1) (n : ℤ) (z : F) :

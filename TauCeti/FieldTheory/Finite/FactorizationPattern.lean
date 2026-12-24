@@ -12,6 +12,9 @@ public import TauCeti.FieldTheory.Finite.Irreducible
 
 import Mathlib.Algebra.Polynomial.BigOperators
 import TauCeti.RingTheory.Polynomial.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squarefree polynomials with prescribed factorization patterns over finite fields
@@ -19,26 +22,27 @@ import TauCeti.RingTheory.Polynomial.Factors
 This file constructs two squarefree factorization patterns over finite fields that are used to
 exhibit a large symmetric Galois group by reduction modulo primes:
 
-* degrees `(1, n - 1)`, whose Frobenius cycle type is an `(n - 1)`-cycle with one fixed point,
+* degrees $`(1, n - 1)`, whose Frobenius cycle type is an $`(n - 1)`-cycle with one fixed point,
   which makes a transitive group doubly transitive;
-* exactly one factor of degree `2` and all other factor degrees odd, whose Frobenius cycle type
+* exactly one factor of degree $`2` and all other factor degrees odd, whose Frobenius cycle type
   has an odd power that is a transposition.
 
-These patterns are inputs to the three-prime realization of the full symmetric group `Sₙ` as a
-Galois group over `ℚ`.
+These patterns are inputs to the three-prime realization of the full symmetric group $`S_n` as a
+Galois group over $`\mathbb{Q}`.
 
 ## Main results
 
-* `TauCeti.exists_monic_squarefree_map_natDegree_normalizedFactors_eq_pair_one_sub_one`: for
-  `2 ≤ n`, a monic squarefree polynomial of degree `n` whose factor degrees are `{1, n - 1}`.
-* `TauCeti.exists_monic_squarefree_count_two_map_natDegree_normalizedFactors_eq_one_and_odd`:
-  for `2 ≤ n`, a monic squarefree polynomial of degree `n` with exactly one quadratic irreducible
-  factor and all other irreducible factors of odd degree.
+* {forward}`TauCeti.exists_monic_squarefree_map_natDegree_normalizedFactors_eq_pair_one_sub_one`:
+  for $`2 \le n`, a monic squarefree polynomial of degree $`n` whose factor degrees are
+  $`\{1, n - 1\}`.
+* {forward}`TauCeti.exists_monic_squarefree_count_two_map_natDegree_normalizedFactors_eq_one_and_odd`:
+  for $`2 \le n`, a monic squarefree polynomial of degree $`n` with exactly one quadratic
+  irreducible factor and all other irreducible factors of odd degree.
 
 ## References
 
-* B. L. van der Waerden, *Algebra* I, §61, for the three-prime realization of `Sₙ` over `ℚ` that
-  these patterns feed.
+* B. L. van der Waerden, _Algebra_ I, §61, for the three-prime realization of $`S_n` over
+  $`\mathbb{Q}` that these patterns feed.
 -/
 
 public section
@@ -51,8 +55,8 @@ namespace TauCeti
 
 variable (k : Type*) [Field k] [Finite k]
 
-/-- For `2 ≤ n`, a finite field has a monic squarefree polynomial of degree `n` whose irreducible
-factors have degrees `1` and `n - 1`. -/
+/-- For $`2 \le n`, a finite field has a monic squarefree polynomial of degree {lean}`n` whose
+irreducible factors have degrees $`1` and $`n - 1`. -/
 theorem exists_monic_squarefree_map_natDegree_normalizedFactors_eq_pair_one_sub_one
     [DecidableEq k] (n : ℕ) (hn : 2 ≤ n) :
     ∃ g : k[X], g.Monic ∧ g.natDegree = n ∧ Squarefree g ∧
@@ -69,11 +73,12 @@ theorem exists_monic_squarefree_map_natDegree_normalizedFactors_eq_pair_one_sub_
     Multiset.sum_cons, Multiset.sum_singleton, natDegree_X, hdeg]
   omega
 
-/-- For `2 ≤ n`, a finite field has a monic squarefree polynomial of degree `n` with exactly one
-irreducible factor of degree `2`, all of whose other irreducible factors have odd degree.
+/-- For $`2 \le n`, a finite field has a monic squarefree polynomial of degree {lean}`n` with
+exactly one irreducible factor of degree $`2`, all of whose other irreducible factors have odd
+degree.
 
-For `n = 2` the polynomial is irreducible quadratic; for odd `n` the factors have degrees `2` and
-`n - 2`; for even `n ≥ 4` they have degrees `2`, `1` and `n - 3`. -/
+For $`n = 2` the polynomial is irreducible quadratic; for odd {lean}`n` the factors have degrees
+$`2` and $`n - 2`; for even $`n \ge 4` they have degrees $`2`, $`1` and $`n - 3`. -/
 theorem exists_monic_squarefree_count_two_map_natDegree_normalizedFactors_eq_one_and_odd
     [DecidableEq k] (n : ℕ) (hn : 2 ≤ n) :
     ∃ g : k[X], g.Monic ∧ g.natDegree = n ∧ Squarefree g ∧

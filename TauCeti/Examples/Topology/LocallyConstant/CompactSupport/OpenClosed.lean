@@ -8,23 +8,25 @@ module
 import Mathlib.Topology.AlexandrovDiscrete
 import TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed
 
+set_option doc.verso true
+
 /-!
 # Examples of the open-closed sequence of locally constant functions with compact support
 
-This file tests extension by zero and restriction on `C_c^∞(X, M)`:
+This file tests extension by zero and restriction on $`C_c^{\infty}(X, M)`:
 
 * extension by zero from the empty subset is zero;
 * extension by zero from the whole space does not change the function;
 * restriction to the complement annihilates an extension by zero;
-* on the discrete space `ℕ`, which is an l-space, every finitely supported function on the even
-  numbers is the restriction of one on `ℕ`.
+* on the discrete space $`\mathbb{N}`, which is an l-space, every finitely supported function on the
+  even numbers is the restriction of one on $`\mathbb{N}`.
 -/
 
 open Set LocallyConstant LocallyConstant.compactlySupported
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X]
 
-/-! ### 1. Extension from the empty space -/
+/-! ## 1. Extension from the empty space -/
 
 example (f : compactlySupported ℤ (∅ : Set X) ℤ) : extendByZero ℤ ℤ isOpen_empty f = 0 :=
   compactlySupported.ext fun x => extendByZero_apply_of_notMem _ f (notMem_empty x)

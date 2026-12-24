@@ -8,14 +8,17 @@ module
 import TauCeti.RingTheory.PolynomialLaw.Determinant
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-/-!
-# Examples: `D(1 + r r') = D(1 + r' r)`
+set_option doc.verso true
 
-* For the determinant `det ∘ ρ` of a matrix representation, the identity is Mathlib's
-  `Matrix.det_one_add_mul_comm` at `ρ r` and `ρ r'`.
-* For the determinant of the identity representation of `M₂(ℤ)` and the matrix units
-  `r = E₁₂`, `r' = E₂₁`, the products `r r' = E₁₁` and `r' r = E₂₂` differ, while both
-  `1 + r r'` and `1 + r' r` have determinant `2`.
+/-!
+# Examples: $`D(1 + r r') = D(1 + r' r)`
+
+* For the determinant $`\det \circ \rho` of a matrix representation, the identity is Mathlib's
+  {name (scope := "Mathlib.LinearAlgebra.Matrix.SchurComplement")}`Matrix.det_one_add_mul_comm` at
+  $`\rho r` and $`\rho r'`.
+* For the determinant of the identity representation of $`M_2(\mathbb{Z})` and the matrix units
+  $`r = E_{12}`, $`r' = E_{21}`, the products $`r r' = E_{11}` and $`r' r = E_{22}` differ, while
+  both $`1 + r r'` and $`1 + r' r` have determinant $`2`.
 -/
 
 open TauCeti Determinant Matrix

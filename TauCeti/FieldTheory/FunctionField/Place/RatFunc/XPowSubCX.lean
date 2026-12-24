@@ -14,43 +14,48 @@ import TauCeti.FieldTheory.FunctionField.Different.Radical
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Kummer
 import TauCeti.FieldTheory.Kummer.Extension
 import TauCeti.RingTheory.Polynomial.Monic.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extension `k(t)[Y] / (Y ^ n - t)`
+# The extension $`k(t)[Y] / (Y^n - t)`
 
-For `n ≠ 0`, the polynomial `Y ^ n - t` is irreducible over the rational function field `k(t)`,
-since `t` has order one at the place `t = 0`. So `k(t)[Y] / (Y ^ n - t)` is a field extension of
-`k(t)` of degree `n`, and it is separable when `n` is invertible in `k`. It is the function field
-of the source of the power map `u ↦ u ^ n` of the projective line.
+For $`n \ne 0`, the polynomial $`Y^n - t` is irreducible over the rational function field $`k(t)`,
+since $`t` has order one at the place $`t = 0`. So $`k(t)[Y] / (Y^n - t)` is a field extension of
+$`k(t)` of degree $`n`, and it is separable when $`n` is invertible in $`k`. It is the function
+field of the source of the power map $`u \mapsto u^n` of the projective line.
 
-The same valuative argument at the place at infinity, where a polynomial `f` has order
-`-deg f`, shows that `Y ^ n - f` is irreducible over `k[t]` when `n ≠ 0` is coprime to `deg f`:
-it is irreducible over `k(t)`, and Gauss's lemma descends irreducibility to `k[t]`.
+The same valuative argument at the place at infinity, where a polynomial $`f` has order $`-\deg f`,
+shows that $`Y^n - f` is irreducible over $`k[t]` when $`n \ne 0` is coprime to $`\deg f`: it is
+irreducible over $`k(t)`, and Gauss's lemma descends irreducibility to $`k[t]`.
 
 ## Main results
 
-* `TauCeti.irreducible_X_pow_sub_C_X`: `Y ^ n - t` is irreducible over `k(t)`.
-* `TauCeti.irreducible_X_pow_sub_C_of_coprime_natDegree`: `Y ^ n - f` is irreducible over `k[t]`
-  when `n ≠ 0` is coprime to `deg f`.
-* `TauCeti.finrank_adjoinRoot_X_pow_sub_C_X`: `k(t)[Y] / (Y ^ n - t)` has degree `n` over `k(t)`.
-* `TauCeti.isSeparable_adjoinRoot_X_pow_sub_C_X`: it is separable over `k(t)` when `n` is
-  invertible in `k`.
-* `TauCeti.isTotallyRamified_adjoinRoot_X_pow_sub_C_X` and
-  `TauCeti.ramificationIdx_adjoinRoot_X_pow_sub_C_X_eq_one`: when `n` is invertible in `k`, it is
-  totally ramified over `t = 0` and `t = ∞` and unramified elsewhere.
-* `TauCeti.exists_equiv_restrict_eq_adicOfIrreducible_X_sub_one`: when `n` is invertible in `k`,
-  the places over `t = 1` correspond to the monic irreducible factors `q` of `X ^ n - 1` over `k`,
-  with relative degree `deg q`. This is Kummer's theorem
-  (`TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue`): `Y ^ n - t` reduces to
-  `Y ^ n - 1` at `t = 1`, which is separable.
-* `TauCeti.exists_setOf_restrict_eq_adicOfIrreducible_X_sub_one_eq_pair`: when `X ^ 2 + X + 1` is
-  irreducible over `k`, as over `ℚ`, the extension `k(t)[Y] / (Y ^ 3 - t)` has two places over
-  `t = 1`, of relative degrees `1` and `2`. The ramification indices over `t = 1` therefore do not
-  add up to the degree; only the ramification indices weighted by the relative degrees do.
+* {forward}`TauCeti.irreducible_X_pow_sub_C_X`: $`Y^n - t` is irreducible over $`k(t)`.
+* {forward}`TauCeti.irreducible_X_pow_sub_C_of_coprime_natDegree`: $`Y^n - f` is irreducible over
+  $`k[t]` when $`n \ne 0` is coprime to $`\deg f`.
+* {forward}`TauCeti.finrank_adjoinRoot_X_pow_sub_C_X`: $`k(t)[Y] / (Y^n - t)` has degree $`n` over
+  $`k(t)`.
+* {forward}`TauCeti.isSeparable_adjoinRoot_X_pow_sub_C_X`: it is separable over $`k(t)` when $`n` is
+  invertible in $`k`.
+* {forward}`TauCeti.isTotallyRamified_adjoinRoot_X_pow_sub_C_X` and
+  {forward}`TauCeti.ramificationIdx_adjoinRoot_X_pow_sub_C_X_eq_one`: when $`n` is invertible in
+  $`k`, it is totally ramified over $`t = 0` and $`t = \infty` and unramified elsewhere.
+* {forward}`TauCeti.exists_equiv_restrict_eq_adicOfIrreducible_X_sub_one`: when $`n` is invertible
+  in $`k`, the places over $`t = 1` correspond to the monic irreducible factors $`q` of $`X^n - 1`
+  over $`k`, with relative degree $`\deg q`. This is Kummer's theorem
+  ({name}`TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue`): $`Y^n - t` reduces to
+  $`Y^n - 1` at $`t = 1`, which is separable.
+* {forward}`TauCeti.exists_setOf_restrict_eq_adicOfIrreducible_X_sub_one_eq_pair`: when
+  $`X^2 + X + 1` is irreducible over $`k`, as over $`\mathbb{Q}`, the extension
+  $`k(t)[Y] / (Y^3 - t)` has two places over $`t = 1`, of relative degrees $`1` and $`2`. The
+  ramification indices over $`t = 1` therefore do not add up to the degree; only the ramification
+  indices weighted by the relative degrees do.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.3.7.
 -/
 
@@ -60,8 +65,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- **`Y ^ n - f` is irreducible over `k[t]` when `n` is coprime to `deg f`**: if `n ≠ 0` is
-coprime to the degree of `f ∈ k[t]`, then `Y ^ n - f` is irreducible over `k[t]`. -/
+/-- *$`Y^n - f` is irreducible over $`k[t]` when {lean}`n` is coprime to $`\deg f`*: if $`n \ne 0`
+is coprime to the degree of $`f \in k[t]`, then $`Y^n - f` is irreducible over $`k[t]`. -/
 theorem irreducible_X_pow_sub_C_of_coprime_natDegree {k : Type*} [Field k] {n : ℕ} {f : k[X]}
     (hn : n ≠ 0) (hcop : n.Coprime f.natDegree) : Irreducible (X ^ n - C f : k[X][X]) := by
   -- by Gauss's lemma it suffices to work over `k(t)`, where `f` has order `-deg f` at infinity
@@ -74,7 +79,7 @@ theorem irreducible_X_pow_sub_C_of_coprime_natDegree {k : Type*} [Field k] {n : 
 
 variable (k : Type*) [Field k] (n : ℕ) [NeZero n]
 
-/-- `Y ^ n - t` is irreducible over `k(t)`, because `t` has order one at the place `t = 0`. -/
+/-- $`Y^n - t` is irreducible over $`k(t)`, because $`t` has order one at the place $`t = 0`. -/
 theorem irreducible_X_pow_sub_C_X : Irreducible (X ^ n - C (RatFunc.X : RatFunc k)) :=
   (Place.adicOfIrreducible (irreducible_X (R := k))).valuation
     |>.X_pow_sub_C_irreducible_of_gcd_ord_eq_one (NeZero.ne n) (by
@@ -86,13 +91,13 @@ instance : Fact (Irreducible (X ^ n - C (RatFunc.X : RatFunc k))) :=
 instance : FiniteDimensional (RatFunc k) (AdjoinRoot (X ^ n - C (RatFunc.X : RatFunc k))) :=
   (monic_X_pow_sub_C _ (NeZero.ne n)).finite_adjoinRoot
 
-/-- `k(t)[Y] / (Y ^ n - t)` has degree `n` over `k(t)`. -/
+/-- $`k(t)[Y] / (Y^n - t)` has degree {lean}`n` over $`k(t)`. -/
 theorem finrank_adjoinRoot_X_pow_sub_C_X :
     Module.finrank (RatFunc k) (AdjoinRoot (X ^ n - C (RatFunc.X : RatFunc k))) = n := by
   rw [(AdjoinRoot.powerBasis (X_pow_sub_C_ne_zero (NeZero.pos n) _)).finrank,
     AdjoinRoot.powerBasis_dim, natDegree_X_pow_sub_C]
 
-/-- `k(t)[Y] / (Y ^ n - t)` is separable over `k(t)` when `n` is invertible in `k`. -/
+/-- $`k(t)[Y] / (Y^n - t)` is separable over $`k(t)` when {lean}`n` is invertible in {lean}`k`. -/
 theorem isSeparable_adjoinRoot_X_pow_sub_C_X (hn : (n : k) ≠ 0) :
     Algebra.IsSeparable (RatFunc k) (AdjoinRoot (X ^ n - C (RatFunc.X : RatFunc k))) := by
   have hn' : (n : RatFunc k) ≠ 0 := by
@@ -101,17 +106,17 @@ theorem isSeparable_adjoinRoot_X_pow_sub_C_X (hn : (n : k) ≠ 0) :
     (by simpa [AdjoinRoot.algebraMap_eq] using root_X_pow_sub_C_pow n (RatFunc.X : RatFunc k))
     (IntermediateField.adjoin_root_eq_top _)
 
-/-- The root of `Y ^ n - t` is an `n`-th root of `t`, written in the form
-`y ^ n = c t ^ a (t - 1) ^ b` with `c = 1`, `a = 1` and `b = 0`. -/
+/-- The root of $`Y^n - t` is an {lean}`n`-th root of $`t`, written in the form
+$`y^n = c t^a (t - 1)^b` with $`c = 1`, $`a = 1` and $`b = 0`. -/
 private theorem root_pow_eq :
     AdjoinRoot.root (X ^ n - C (RatFunc.X : RatFunc k)) ^ n =
       algebraMap (RatFunc k) (AdjoinRoot (X ^ n - C (RatFunc.X : RatFunc k)))
         (algebraMap k (RatFunc k) 1 * RatFunc.X ^ (1 : ℤ) * (RatFunc.X - 1) ^ (0 : ℤ)) := by
   simpa [AdjoinRoot.algebraMap_eq] using root_X_pow_sub_C_pow n (RatFunc.X : RatFunc k)
 
-/-- **The power map is totally ramified over `0` and `∞`**: if `n` is invertible in `k`, every
-place of `k(t)[Y] / (Y ^ n - t)` over `t = 0` or `t = ∞` has ramification index `n`, so it is the
-only place over that point and has relative degree one. -/
+/-- *The power map is totally ramified over $`0` and $`\infty`*: if {lean}`n` is invertible in
+{lean}`k`, every place of $`k(t)[Y] / (Y^n - t)` over $`t = 0` or $`t = \infty` has ramification
+index {lean}`n`, so it is the only place over that point and has relative degree one. -/
 theorem isTotallyRamified_adjoinRoot_X_pow_sub_C_X (hn : (n : k) ≠ 0)
     {P : Place k (AdjoinRoot (X ^ n - C (RatFunc.X : RatFunc k)))}
     (hP : P.restrict k (RatFunc k) = Place.adicOfIrreducible (irreducible_X (R := k)) ∨
@@ -127,9 +132,9 @@ theorem isTotallyRamified_adjoinRoot_X_pow_sub_C_X (hn : (n : k) ≠ 0)
   · rw [Place.ord_infty_algebraMap_mul_X_zpow_mul_X_sub_one_zpow one_ne_zero, add_zero,
       Int.gcd_neg, Int.gcd_one_right, Nat.div_one]
 
-/-- **The power map is unramified away from `0` and `∞`**: if `n` is invertible in `k`, every
-place of `k(t)[Y] / (Y ^ n - t)` over a place of `k(t)` other than `t = 0` and `t = ∞`, in
-particular over `t = 1`, has ramification index `1`. -/
+/-- *The power map is unramified away from $`0` and $`\infty`*: if {lean}`n` is invertible in
+{lean}`k`, every place of $`k(t)[Y] / (Y^n - t)` over a place of $`k(t)` other than $`t = 0` and
+$`t = \infty`, in particular over $`t = 1`, has ramification index $`1`. -/
 theorem ramificationIdx_adjoinRoot_X_pow_sub_C_X_eq_one (hn : (n : k) ≠ 0)
     {P : Place k (AdjoinRoot (X ^ n - C (RatFunc.X : RatFunc k)))}
     (hP0 : P.restrict k (RatFunc k) ≠ Place.adicOfIrreducible (irreducible_X (R := k)))
@@ -142,22 +147,22 @@ theorem ramificationIdx_adjoinRoot_X_pow_sub_C_X_eq_one (hn : (n : k) ≠ 0)
     Place.ord_X_eq_zero_of_ne hP0 hPinf]
   simp
 
-/-! ### The places over `t = 1` -/
+/-! ### The places over $`t = 1` -/
 
 section XSubOne
 
 open UniqueFactorizationMonoid
 
 open scoped Classical in
-/-- **The places of the power map over `t = 1`**: if `n` is invertible in `k`, the places of
-`k(t)[Y] / (Y ^ n - t)` over `t = 1` correspond to the monic irreducible factors `q` of
-`X ^ n - 1` in `k[X]`, the place attached to `q` having relative degree `deg q`. They are
-unramified (`TauCeti.ramificationIdx_adjoinRoot_X_pow_sub_C_X_eq_one`), so the local data of the
-power map over `t = 1` is `{(1, deg q)}`.
+/-- *The places of the power map over $`t = 1`*: if {lean}`n` is invertible in {lean}`k`, the places
+of $`k(t)[Y] / (Y^n - t)` over $`t = 1` correspond to the monic irreducible factors $`q` of
+$`X^n - 1` in $`k[X]`, the place attached to $`q` having relative degree $`\deg q`. They are
+unramified ({name}`TauCeti.ramificationIdx_adjoinRoot_X_pow_sub_C_X_eq_one`), so the local data of
+the power map over $`t = 1` is $`\{(1, \deg q)\}`.
 
-In particular all the places over `t = 1` have relative degree one exactly when `X ^ n - 1`
-splits over `k`. When it does not, as for `k = ℚ` and `n = 3`, there are fewer places than the
-degree (`TauCeti.exists_setOf_restrict_eq_adicOfIrreducible_X_sub_one_eq_pair`). -/
+In particular all the places over $`t = 1` have relative degree one exactly when $`X^n - 1` splits
+over {lean}`k`. When it does not, as for $`k = \mathbb{Q}` and $`n = 3`, there are fewer places than
+the degree ({forward}`TauCeti.exists_setOf_restrict_eq_adicOfIrreducible_X_sub_one_eq_pair`). -/
 theorem exists_equiv_restrict_eq_adicOfIrreducible_X_sub_one (hn : (n : k) ≠ 0) :
     ∃ e : (normalizedFactors (X ^ n - 1 : k[X])).toFinset ≃
         {P : Place k (AdjoinRoot (X ^ n - C (RatFunc.X : RatFunc k))) //
@@ -203,12 +208,13 @@ theorem exists_equiv_restrict_eq_adicOfIrreducible_X_sub_one (hn : (n : k) ≠ 0
     (fun q r h ↦ Subtype.ext (map_injective _ σ.injective h)) hprod
   exact ⟨e, fun q ↦ (he q).trans (natDegree_map _)⟩
 
-/-- **A cube map with two places over `t = 1`**: if `X ^ 2 + X + 1` is irreducible over `k`, as it
-is over `ℚ`, where it is the cyclotomic polynomial `Φ₃` (`Polynomial.cyclotomic.irreducible_rat`),
-then `k(t)[Y] / (Y ^ 3 - t)` has exactly two places over `t = 1`, of relative degrees `1` and `2`,
-the factors of `X ^ 3 - 1 = (X - 1) (X ^ 2 + X + 1)`. Both are unramified, so the ramification
-indices over `t = 1` add up to `2` rather than to the degree `3`, while the ramification indices
-weighted by the relative degrees add up to `1 · 1 + 1 · 2 = 3`. -/
+/-- *A cube map with two places over $`t = 1`*: if $`X^2 + X + 1` is irreducible over {lean}`k`, as
+it is over $`\mathbb{Q}`, where it is the cyclotomic polynomial $`\Phi_3`
+({name (scope := "Mathlib.RingTheory.Polynomial.Cyclotomic.Roots")}`Polynomial.cyclotomic.irreducible_rat`),
+then $`k(t)[Y] / (Y^3 - t)` has exactly two places over $`t = 1`, of relative degrees $`1` and $`2`,
+the factors of $`X^3 - 1 = (X - 1) (X^2 + X + 1)`. Both are unramified, so the ramification indices
+over $`t = 1` add up to $`2` rather than to the degree $`3`, while the ramification indices weighted
+by the relative degrees add up to $`1 \cdot 1 + 1 \cdot 2 = 3`. -/
 theorem exists_setOf_restrict_eq_adicOfIrreducible_X_sub_one_eq_pair
     (hq : Irreducible (X ^ 2 + X + 1 : k[X])) :
     ∃ P₁ P₂ : Place k (AdjoinRoot (X ^ 3 - C (RatFunc.X : RatFunc k))), P₁ ≠ P₂ ∧

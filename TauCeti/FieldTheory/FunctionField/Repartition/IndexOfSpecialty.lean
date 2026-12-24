@@ -8,55 +8,62 @@ module
 public import TauCeti.FieldTheory.FunctionField.Repartition.Cokernel
 public import TauCeti.FieldTheory.FunctionField.Repartition.Quotient
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of specialty is the dimension of a repartition cokernel
 
-For a divisor `D` of an algebraic function field `F / k` with exact constant field, the index of
-specialty `i(D) = ℓ(D) - deg D - 1 + g` counts exactly how far the repartitions bounded by `D`
-together with the constants fall short of all repartitions:
+For a divisor $`D` of an algebraic function field $`F / k` with exact constant field, the index of
+specialty $`i(D) = \mathcal{l}(D) - \deg D - 1 + g` counts exactly how far the repartitions bounded
+by $`D` together with the constants fall short of all repartitions:
 
-`i(D) = dim_k (A_F ⧸ (A_F(D) + F))`.
+$`i(D) = \dim_k (A_F / (A_F(D) + F))`.
 
 This is Stichtenoth's Theorem 1.5.4, the linear-algebra summit that turns the index of specialty
-into a `k`-dimension.  It is the input to Lemma 1.5.7, `dim_k Ω_F(D) = i(D)`, which is what makes
-the space of Weil differentials nonzero and eventually one-dimensional over `F`.  Its case `D = 0`
-is Corollary 1.5.5, `g = dim_k (A_F ⧸ (A_F(0) + F))`, which reads the genus off the same quotient.
+into a $`k`-dimension. It is the input to Lemma 1.5.7, $`\dim_k \Omega_F(D) = i(D)`, which is what
+makes the space of Weil differentials nonzero and eventually one-dimensional over $`F`. Its case
+$`D = 0` is Corollary 1.5.5, $`g = \dim_k (A_F / (A_F(0) + F))`, which reads the genus off the same
+quotient.
 
-The two ingredients are already on `main`: the exact sequence of one step of the filtration
-(`TauCeti.rank_quotient_adeleFiltration_add_dim`, in `Repartition/Cokernel.lean`) and the degree
-count `dim_k (A_F(E)/A_F(D)) = deg E - deg D` (`TauCeti.rank_quotient_adeleFiltration`, in
-`Repartition/Quotient.lean`).  Together they say that one step of the filtration of cokernels has
-dimension `i(D) - i(E)`; the work here is Stichtenoth's observation that this vanishes as soon as
-`D` and `E` have the same index of specialty, so that the filtration of `A_F` by the subspaces
-`A_F(D) + F` becomes *constant* in large degree — and therefore reaches `A_F` itself, since every
-repartition is bounded by some divisor.
+The two ingredients are already in the library: the exact sequence of one step of the filtration
+({name}`TauCeti.rank_quotient_adeleFiltration_add_dim`, in
+{module}`TauCeti.FieldTheory.FunctionField.Repartition.Cokernel`) and the degree count
+$`\dim_k (A_F(E)/A_F(D)) = \deg E - \deg D` ({name}`TauCeti.rank_quotient_adeleFiltration`, in
+{module}`TauCeti.FieldTheory.FunctionField.Repartition.Quotient`). Together they say that one step
+of the filtration of cokernels has dimension $`i(D) - i(E)`; the work here is Stichtenoth's
+observation that this vanishes as soon as $`D` and $`E` have the same index of specialty, so that
+the filtration of $`A_F` by the subspaces $`A_F(D) + F` becomes _constant_ in large degree — and
+therefore reaches $`A_F` itself, since every repartition is bounded by some divisor.
 
 ## Main results
 
-* `TauCeti.finrank_quotient_adeleFiltration_sup_diagonalRepartitions`: one step of the filtration
-  of cokernels, `dim_k ((A_F(E) + F)/(A_F(D) + F)) = i(D) - i(E)` for `D ≤ E`.
-* `TauCeti.exists_adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace`: every divisor `D`
-  is dominated by a divisor `E` with `A_F(E) + F = A_F` (Stichtenoth, in the proof of
+* {forward}`TauCeti.finrank_quotient_adeleFiltration_sup_diagonalRepartitions`: one step of the
+  filtration of cokernels, $`\dim_k ((A_F(E) + F)/(A_F(D) + F)) = i(D) - i(E)` for $`D \le E`.
+* {forward}`TauCeti.exists_adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace`: every
+  divisor $`D` is dominated by a divisor $`E` with $`A_F(E) + F = A_F` (Stichtenoth, in the proof of
   Theorem 1.5.4).
-* `TauCeti.finrank_quotient_repartitionSpace`: **Stichtenoth, Theorem 1.5.4**,
-  `i(D) = dim_k (A_F ⧸ (A_F(D) + F))`.
-* `TauCeti.finrank_quotient_repartitionSpace_zero`: **Stichtenoth, Corollary 1.5.5**,
-  `g = dim_k (A_F ⧸ (A_F(0) + F))`.
-* `TauCeti.adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace_iff`: the divisors with
-  `A_F(D) + F = A_F` are exactly the nonspecial ones.
+* {forward}`TauCeti.finrank_quotient_repartitionSpace`: *Stichtenoth, Theorem 1.5.4*,
+  $`i(D) = \dim_k (A_F / (A_F(D) + F))`.
+* {forward}`TauCeti.finrank_quotient_repartitionSpace_zero`: *Stichtenoth, Corollary 1.5.5*,
+  $`g = \dim_k (A_F / (A_F(0) + F))`.
+* {forward}`TauCeti.adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace_iff`: the divisors
+  with $`A_F(D) + F = A_F` are exactly the nonspecial ones.
 
 ## Implementation notes
 
-Relative quotients are spelled `↥q ⧸ p.submoduleOf q` with Mathlib's `Submodule.submoduleOf`, and
-the subspace `A_F(D) + F` is written out as `adeleFiltration D ⊔ diagonalRepartitions k F`, both as
-in `Repartition/Cokernel.lean`.  The cokernel `A_F ⧸ (A_F(D) + F)` is therefore the relative
-quotient of `repartitionSpace k F` by `adeleFiltration D ⊔ diagonalRepartitions k F`; it gets no
+Relative quotients are spelled $`q` (as a type) modulo {name}`Submodule.submoduleOf` applied to $`p`
+and $`q` with Mathlib's {name}`Submodule.submoduleOf`, and the subspace $`A_F(D) + F` is written out
+as $`\operatorname{adeleFiltration}(D) \sqcup \operatorname{diagonalRepartitions}(k, F)`, both as in
+{module}`TauCeti.FieldTheory.FunctionField.Repartition.Cokernel`. The cokernel $`A_F / (A_F(D) + F)`
+is therefore the relative quotient of $`\operatorname{repartitionSpace}(k, F)` by
+$`\operatorname{adeleFiltration}(D) \sqcup \operatorname{diagonalRepartitions}(k, F)`; it gets no
 name of its own here.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5 (Theorem 1.5.4 and Corollary 1.5.5).
 -/
 
@@ -73,9 +80,9 @@ include hF
 
 /-! ### One step of the filtration of cokernels -/
 
-/-- For `D ≤ E` the quotient `(A_F(E) + F)/(A_F(D) + F)` is finite-dimensional: the exact sequence
-of `TauCeti.finiteDimensional_quotient_adeleFiltration_sup_diagonalRepartitions_iff` compares it
-with `A_F(E)/A_F(D)`, which has dimension `deg E - deg D`. -/
+/-- For $`D \le E` the quotient $`(A_F(E) + F)/(A_F(D) + F)` is finite-dimensional: the exact
+sequence of {name}`TauCeti.finiteDimensional_quotient_adeleFiltration_sup_diagonalRepartitions_iff`
+compares it with $`A_F(E)/A_F(D)`, which has dimension $`\deg E - \deg D`. -/
 theorem finiteDimensional_quotient_adeleFiltration_sup_diagonalRepartitions (h : D ≤ E) :
     FiniteDimensional k (↥(adeleFiltration E ⊔ diagonalRepartitions k F) ⧸
       (adeleFiltration D ⊔ diagonalRepartitions k F).submoduleOf
@@ -83,14 +90,14 @@ theorem finiteDimensional_quotient_adeleFiltration_sup_diagonalRepartitions (h :
   (finiteDimensional_quotient_adeleFiltration_sup_diagonalRepartitions_iff hF h).mpr
     (finiteDimensional_quotient_adeleFiltration hF h)
 
-/-- **One step of the filtration of cokernels** (Stichtenoth, in the proof of Theorem 1.5.4): for
-`D ≤ E`,
+/-- *One step of the filtration of cokernels* (Stichtenoth, in the proof of Theorem 1.5.4): for
+$`D \le E`,
 
-`dim_k ((A_F(E) + F)/(A_F(D) + F)) = i(D) - i(E)`.
+$`\dim_k ((A_F(E) + F)/(A_F(D) + F)) = i(D) - i(E)`.
 
-This is the exact sequence `TauCeti.rank_quotient_adeleFiltration_add_dim` read together with the
-degree count `TauCeti.rank_quotient_adeleFiltration`; the genus cancels between the two indices of
-specialty, so no hypothesis on the constant field is needed. -/
+This is the exact sequence {name}`TauCeti.rank_quotient_adeleFiltration_add_dim` read together with
+the degree count {name}`TauCeti.rank_quotient_adeleFiltration`; the genus cancels between the two
+indices of specialty, so no hypothesis on the constant field is needed. -/
 theorem finrank_quotient_adeleFiltration_sup_diagonalRepartitions (h : D ≤ E) :
     (Module.finrank k (↥(adeleFiltration E ⊔ diagonalRepartitions k F) ⧸
         (adeleFiltration D ⊔ diagonalRepartitions k F).submoduleOf
@@ -111,8 +118,8 @@ theorem finrank_quotient_adeleFiltration_sup_diagonalRepartitions (h : D ≤ E) 
 
 /-! ### The filtration of cokernels is constant in large degree -/
 
-/-- Two divisors `D ≤ E` with the same index of specialty give the same subspace `A_F(D) + F` of
-the repartition space: the step between them has dimension `i(D) - i(E) = 0`. -/
+/-- Two divisors $`D \le E` with the same index of specialty give the same subspace $`A_F(D) + F` of
+the repartition space: the step between them has dimension $`i(D) - i(E) = 0`. -/
 theorem adeleFiltration_sup_diagonalRepartitions_eq_of_indexOfSpecialty_eq (h : D ≤ E)
     (hi : Divisor.indexOfSpecialty D = Divisor.indexOfSpecialty E) :
     adeleFiltration D ⊔ diagonalRepartitions k F =
@@ -127,14 +134,14 @@ theorem adeleFiltration_sup_diagonalRepartitions_eq_of_indexOfSpecialty_eq (h : 
   exact Submodule.submoduleOf_eq_top.mp
     (Submodule.Quotient.subsingleton_iff.mp (Module.finrank_zero_iff.mp hzero))
 
-/-- **Every divisor is dominated by one whose repartitions and constants exhaust `A_F`**
-(Stichtenoth, in the proof of Theorem 1.5.4): for every `D` there is `E ≥ D` with `i(E) = 0` and
-`A_F(E) + F = A_F`.
+/-- *Every divisor is dominated by one whose repartitions and constants exhaust $`A_F`*
+(Stichtenoth, in the proof of Theorem 1.5.4): for every {lean}`D` there is $`E \ge D` with
+$`i(E) = 0` and $`A_F(E) + F = A_F`.
 
-Riemann's theorem provides an `E ≥ D` of large enough degree to be nonspecial; every further
-enlargement of `E` is nonspecial too, so by
-`TauCeti.adeleFiltration_sup_diagonalRepartitions_eq_of_indexOfSpecialty_eq` it does not enlarge
-`A_F(E) + F`, while every single repartition is bounded by some divisor. -/
+Riemann's theorem provides an $`E \ge D` of large enough degree to be nonspecial; every further
+enlargement of $`E` is nonspecial too, so by
+{name}`TauCeti.adeleFiltration_sup_diagonalRepartitions_eq_of_indexOfSpecialty_eq` it does not
+enlarge $`A_F(E) + F`, while every single repartition is bounded by some divisor. -/
 theorem exists_adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace
     (hex : IsIntegrallyClosedIn k F) (D : Divisor k F) :
     ∃ E : Divisor k F, D ≤ E ∧ Divisor.indexOfSpecialty E = 0 ∧
@@ -158,7 +165,7 @@ theorem exists_adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace
 
 /-! ### Theorem 1.5.4 -/
 
-/-- The cokernel `A_F ⧸ (A_F(D) + F)` is finite-dimensional over `k`, without an exact
+/-- The cokernel $`A_F / (A_F(D) + F)` is finite-dimensional over {lean}`k`, without an exact
 constant-field hypothesis. -/
 theorem finiteDimensional_quotient_repartitionSpace (D : Divisor k F) :
     FiniteDimensional k (↥(repartitionSpace k F) ⧸
@@ -191,11 +198,11 @@ theorem finiteDimensional_quotient_repartitionSpace (D : Divisor k F) :
   have h := finiteDimensional_quotient_adeleFiltration_sup_diagonalRepartitions hF hDE
   rwa [hEeq] at h
 
-/-- **The index of specialty as a dimension** (Stichtenoth, Theorem 1.5.4):
+/-- *The index of specialty as a dimension* (Stichtenoth, Theorem 1.5.4):
 
-`i(D) = dim_k (A_F ⧸ (A_F(D) + F))`
+$`i(D) = \dim_k (A_F / (A_F(D) + F))`
 
-for every divisor `D` of an algebraic function field with exact constant field. -/
+for every divisor {lean}`D` of an algebraic function field with exact constant field. -/
 theorem finrank_quotient_repartitionSpace (hex : IsIntegrallyClosedIn k F) (D : Divisor k F) :
     (Module.finrank k (↥(repartitionSpace k F) ⧸
         (adeleFiltration D ⊔ diagonalRepartitions k F).submoduleOf (repartitionSpace k F)) : ℤ) =
@@ -205,9 +212,9 @@ theorem finrank_quotient_repartitionSpace (hex : IsIntegrallyClosedIn k F) (D : 
   have h := finrank_quotient_adeleFiltration_sup_diagonalRepartitions hF hDE
   rwa [hEeq, hiE, sub_zero] at h
 
-/-- **The genus as a dimension** (Stichtenoth, Corollary 1.5.5):
-`g = dim_k (A_F ⧸ (A_F(0) + F))`, the case `D = 0` of Theorem 1.5.4, where `ℓ(0) = 1` because the
-constant field is exact. -/
+/-- *The genus as a dimension* (Stichtenoth, Corollary 1.5.5): $`g = \dim_k (A_F / (A_F(0) + F))`,
+the case $`D = 0` of Theorem 1.5.4, where $`\mathcal{l}(0) = 1` because the constant field is exact.
+-/
 theorem finrank_quotient_repartitionSpace_zero (hex : IsIntegrallyClosedIn k F) :
     Module.finrank k (↥(repartitionSpace k F) ⧸
         (adeleFiltration (0 : Divisor k F) ⊔ diagonalRepartitions k F).submoduleOf
@@ -217,8 +224,8 @@ theorem finrank_quotient_repartitionSpace_zero (hex : IsIntegrallyClosedIn k F) 
     Divisor.degree_zero] at h
   omega
 
-/-- **The divisors whose repartitions and constants exhaust `A_F` are exactly the nonspecial
-ones**: `A_F(D) + F = A_F` iff `i(D) = 0`. -/
+/-- *The divisors whose repartitions and constants exhaust $`A_F` are exactly the nonspecial
+ones*: $`A_F(D) + F = A_F` iff $`i(D) = 0`. -/
 theorem adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace_iff
     (hex : IsIntegrallyClosedIn k F) (D : Divisor k F) :
     adeleFiltration D ⊔ diagonalRepartitions k F = repartitionSpace k F ↔

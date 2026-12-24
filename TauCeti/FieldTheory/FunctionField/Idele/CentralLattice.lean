@@ -10,66 +10,74 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.ClassNumber
 public import TauCeti.GroupTheory.Index.SupDisjoint
 import TauCeti.GroupTheory.Index.Map
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central lattices in the idele class group of a function field
 
-Let `F / k` be an algebraic function field with idele class group `C_F = J_F / Fˣ` and degree
-`deg : C_F → ℤ`. A *central lattice* is a subgroup `Ξ ≤ C_F` on which the degree is injective and
-whose degrees have finite index in the group `deg(C_F)` of all degrees. For the multiplicative
-group, and hence for the centre `Z = 𝔾_m` of `GL_n`, this is the subgroup by which one divides
-the automorphic functions on `Z(F) \ Z(𝔸) = C_F` to make spaces of cusp forms of fixed level
-finite-dimensional: for `GL_n` one usually takes `Ξ = ⟨a⟩` for an idele `a` of nonzero degree.
+Let $`F / k` be an algebraic function field with idele class group $`C_F = J_F / F^x` and degree
+$`\deg : C_F \to \mathbb{Z}`. A _central lattice_ is a subgroup $`\Xi \le C_F` on which the degree
+is injective and whose degrees have finite index in the group $`\deg(C_F)` of all degrees. For the
+multiplicative group, and hence for the centre $`Z = \mathbb{G}_m` of $`\operatorname{GL}_n`, this
+is the subgroup by which one divides the automorphic functions on
+$`Z(F) \backslash Z(\mathbb{A}) = C_F` to make spaces of cusp forms of fixed level
+finite-dimensional: for $`\operatorname{GL}_n` one usually takes $`\Xi = \langle a\rangle` for an
+idele $`a` of nonzero degree.
 
-Injectivity of the degree means that `Ξ` meets the degree-zero idele classes trivially, in
-particular the classes of the unit ideles `U_F = ∏_P 𝒪_Pˣ`: dividing by `Ξ` introduces no new
-degree-zero stabilizers. It also makes `Ξ` free, as it embeds in `ℤ`, and, once `C_F` carries its
-topology, discrete, because the degree-zero classes form an open subgroup; no topology is put on
-`C_F` here.
+Injectivity of the degree means that $`\Xi` meets the degree-zero idele classes trivially, in
+particular the classes of the unit ideles $`U_F = \prod_P \mathcal{O}_P^x`: dividing by $`\Xi`
+introduces no new degree-zero stabilizers. It also makes $`\Xi` free, as it embeds in $`\mathbb{Z}`,
+and, once $`C_F` carries its topology, discrete, because the degree-zero classes form an open
+subgroup; no topology is put on $`C_F` here.
 
 The main result is the count
 
-`[C_F : V Ξ] = [U_F-classes : V] · h_F · [deg(C_F) : deg(Ξ)]`
+$`[C_F : V \Xi] = [U_F\text{-classes} : V] \cdot h_F \cdot [\deg(C_F) : \deg(\Xi)]`
 
-for every subgroup `V` of the unit idele classes, where `h_F = #Cl⁰(F)` is the class number. Over
-a finite constant field `h_F` is finite, so `C_F / (V Ξ)` is finite whenever `V` has finite index
-in the unit idele classes. Every compact open subgroup `U` of the ideles lies in `U_F` with finite
-index, so this is the finiteness of `Z(F) \ Z(𝔸) / ((Z(𝔸) ∩ U) Ξ)` for every compact open `U`,
-the condition on `Ξ` under which the automorphic function modules of a reductive group with
-centre `𝔾_m` are formed.
+for every subgroup $`V` of the unit idele classes, where $`h_F = \#\operatorname{Cl}^0(F)` is the
+class number. Over a finite constant field $`h_F` is finite, so $`C_F / (V \Xi)` is finite whenever
+$`V` has finite index in the unit idele classes. Every compact open subgroup $`U` of the ideles lies
+in $`U_F` with finite index, so this is the finiteness of
+$`Z(F) \backslash Z(\mathbb{A}) / ((Z(\mathbb{A}) \cap U) \Xi)` for every compact open $`U`, the
+condition on $`\Xi` under which the automorphic function modules of a reductive group with centre
+$`\mathbb{G}_m` are formed.
 
-For a single idele class `a`, the cyclic subgroup `⟨a⟩` is a central lattice exactly when `a` has
-nonzero degree; no rational point or degree-one place is needed. When the degree map is onto `ℤ`,
-for instance when `F` has a place of degree one, the lattice `⟨a⟩` gives exactly `h_F · |deg a|`
-classes modulo the unit ideles.
+For a single idele class $`a`, the cyclic subgroup $`\langle a\rangle` is a central lattice exactly
+when $`a` has nonzero degree; no rational point or degree-one place is needed. When the degree map
+is onto $`\mathbb{Z}`, for instance when $`F` has a place of degree one, the lattice
+$`\langle a\rangle` gives exactly $`h_F \cdot |\deg a|` classes modulo the unit ideles.
 
 ## Main definitions
 
-* `TauCeti.IdeleClassGroup.IsCentralLattice`: subgroups of `C_F` on which the degree is
-  injective, with degree image of finite index in `deg(C_F)`. This is `Subgroup.IsLatticeFor`
-  for the degree map, so `Subgroup.IsLatticeFor.eq_one_of_map_eq_one`,
-  `Subgroup.IsLatticeFor.injOn`, `Subgroup.IsLatticeFor.finiteIndex_sup_ker` and
-  `Subgroup.IsLatticeFor.of_le` apply to it.
+* {forward}`TauCeti.IdeleClassGroup.IsCentralLattice`: subgroups of $`C_F` on which the degree is
+  injective, with degree image of finite index in $`\deg(C_F)`. This is
+  {name}`Subgroup.IsLatticeFor` for the degree map, so
+  {name}`Subgroup.IsLatticeFor.eq_one_of_map_eq_one`, {name}`Subgroup.IsLatticeFor.injOn`,
+  {name}`Subgroup.IsLatticeFor.finiteIndex_sup_ker` and {name}`Subgroup.IsLatticeFor.of_le` apply to
+  it.
 
 ## Main results
 
-* `TauCeti.IdeleClassGroup.relIndex_unitIdeleClasses_ker_degreeClass`: the unit idele classes
-  `TauCeti.IdeleClassGroup.unitIdeleClasses` (the image of the unit ideles in `C_F`) have index
-  `h_F` among the degree-zero idele classes.
-* `TauCeti.IdeleClassGroup.isCentralLattice_zpowers_iff`: `⟨a⟩` is a central lattice exactly when
-  `deg a ≠ 0`.
-* `TauCeti.IdeleClassGroup.IsCentralLattice.index_sup`: the index formula above.
-* `TauCeti.IdeleClassGroup.IsCentralLattice.finiteIndex_map_sup`: when `Cl⁰(F)` is finite,
-  `C_F / (U Ξ)` is finite for every `U` meeting the unit ideles in a subgroup of finite index.
-* `TauCeti.IdeleClassGroup.exists_isCentralLattice`: central lattices exist.
-* `TauCeti.IdeleClassGroup.index_unitIdeleClasses_sup_zpowers`: `h_F · |deg a|` classes modulo
-  `U_F ⟨a⟩` when the degree is onto `ℤ`.
+* {forward}`TauCeti.IdeleClassGroup.relIndex_unitIdeleClasses_ker_degreeClass`: the unit idele
+  classes {name}`TauCeti.IdeleClassGroup.unitIdeleClasses` (the image of the unit ideles in $`C_F`)
+  have index $`h_F` among the degree-zero idele classes.
+* {forward}`TauCeti.IdeleClassGroup.isCentralLattice_zpowers_iff`: $`\langle a\rangle` is a central
+  lattice exactly when $`\deg a \ne 0`.
+* {forward}`TauCeti.IdeleClassGroup.IsCentralLattice.index_sup`: the index formula above.
+* {forward}`TauCeti.IdeleClassGroup.IsCentralLattice.finiteIndex_map_sup`: when
+  $`\operatorname{Cl}^0(F)` is finite, $`C_F / (U \Xi)` is finite for every $`U` meeting the unit
+  ideles in a subgroup of finite index.
+* {forward}`TauCeti.IdeleClassGroup.exists_isCentralLattice`: central lattices exist.
+* {forward}`TauCeti.IdeleClassGroup.index_unitIdeleClasses_sup_zpowers`: $`h_F \cdot |\deg a|`
+  classes modulo $`U_F \langle a\rangle` when the degree is onto $`\mathbb{Z}`.
 
 ## References
 
-* V. Lafforgue, *Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale*,
-  J. Amer. Math. Soc. 31 (2018), §1 and Remarque 8.21, for the lattice `Ξ` in the centre.
-* G. Harder, *Chevalley groups over function fields and automorphic forms*, Ann. of Math. 100
+* V. Lafforgue, _Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale_,
+  J. Amer. Math. Soc. 31 (2018), §1 and Remarque 8.21, for the lattice $`\Xi` in the centre.
+* G. Harder, _Chevalley groups over function fields and automorphic forms_, Ann. of Math. 100
   (1974), §1.1, for automorphic forms invariant under a central lattice.
 -/
 
@@ -102,10 +110,10 @@ private theorem map_ker_degree_divisorClassHom :
     rw [divisorClassHom_apply, toAdd_ofAdd, Divisor.degreeClass_divisorClass] at hy
     rw [SetLike.mem_coe, MonoidHom.mem_ker, degree_apply, hy, ofAdd_zero]
 
-/-- **The unit idele classes have index `h_F` among the degree-zero idele classes**, where
-`h_F = #Cl⁰(F)` is the class number: modulo the unit ideles, the degree-zero idele classes are
-the degree-zero divisor classes. In general `Nat.card` gives `0` when `Cl⁰(F)` is infinite, and the
-relative index is then infinite as well. -/
+/-- *The unit idele classes have index $`h_F` among the degree-zero idele classes*, where
+$`h_F = \#\operatorname{Cl}^0(F)` is the class number: modulo the unit ideles, the degree-zero idele
+classes are the degree-zero divisor classes. In general {name}`Nat.card` gives $`0` when
+$`\operatorname{Cl}^0(F)` is infinite, and the relative index is then infinite as well. -/
 theorem relIndex_unitIdeleClasses_ker_degreeClass :
     (unitIdeleClasses hF).relIndex (degreeClass hF).ker = Divisor.classNumber hF := by
   set π := QuotientGroup.mk' (unitEmbedding hF).range
@@ -122,14 +130,15 @@ theorem relIndex_unitIdeleClasses_ker_degreeClass :
 
 /-! ### Central lattices -/
 
-/-- **A central lattice in the idele class group** `C_F` of a function field: a subgroup `Ξ` on
+/-- *A central lattice in the idele class group* $`C_F` of a function field: a subgroup {lean}`Ξ` on
 which the degree is injective, that is, which meets the degree-zero idele classes trivially, and
-whose image under the degree has finite index in the group of all degrees `deg(C_F)`. This is
-`Subgroup.IsLatticeFor` for the degree map, whose general API (degree zero detects the identity,
-finite-index sublattices, finiteness of the central-degree quotient) applies.
+whose image under the degree has finite index in the group of all degrees $`\deg(C_F)`. This is
+{name}`Subgroup.IsLatticeFor` for the degree map, whose general API (degree zero detects the
+identity, finite-index sublattices, finiteness of the central-degree quotient) applies.
 
-For `𝔾_m`, the centre of `GL_n`, this is the central lattice `Ξ ⊆ Z(F) \ Z(𝔸)`; the typical
-example is `⟨a⟩` for an idele class `a` of nonzero degree (`isCentralLattice_zpowers_iff`). -/
+For $`\mathbb{G}_m`, the centre of $`\operatorname{GL}_n`, this is the central lattice
+$`\Xi \subseteq Z(F) \backslash Z(\mathbb{A})`; the typical example is $`\langle a\rangle` for an
+idele class $`a` of nonzero degree ({forward}`isCentralLattice_zpowers_iff`). -/
 abbrev IsCentralLattice (Ξ : Subgroup (IdeleClassGroup hF)) : Prop :=
   Ξ.IsLatticeFor (degreeClass hF)
 
@@ -137,14 +146,15 @@ namespace IsCentralLattice
 
 variable {hF} {Ξ : Subgroup (IdeleClassGroup hF)}
 
-/-- **A central lattice meets the unit idele classes trivially**, so dividing by it adds no
+/-- *A central lattice meets the unit idele classes trivially*, so dividing by it adds no
 degree-zero stabilizers at any level contained in the unit ideles. -/
 theorem disjoint_unitIdeleClasses (h : IsCentralLattice hF Ξ) :
     Disjoint Ξ (unitIdeleClasses hF) :=
   h.disjoint_ker.mono_right (unitIdeleClasses_le_ker_degreeClass hF)
 
-/-- **The index formula for a central lattice**: for a subgroup `V` of the unit idele classes,
-`[C_F : V Ξ] = [U_F-classes : V] · h_F · [deg(C_F) : deg(Ξ)]`. Indices are `0` when infinite. -/
+/-- *The index formula for a central lattice*: for a subgroup {lean}`V` of the unit idele classes,
+$`[C_F : V \Xi] = [U_F\text{-classes} : V] \cdot h_F \cdot [\deg(C_F) : \deg(\Xi)]`. Indices are
+$`0` when infinite. -/
 theorem index_sup (h : IsCentralLattice hF Ξ) {V : Subgroup (IdeleClassGroup hF)}
     (hV : V ≤ unitIdeleClasses hF) :
     (V ⊔ Ξ).index = V.relIndex (unitIdeleClasses hF) * Divisor.classNumber hF *
@@ -152,16 +162,17 @@ theorem index_sup (h : IsCentralLattice hF Ξ) {V : Subgroup (IdeleClassGroup hF
   rw [IsLatticeFor.index_sup h hV (unitIdeleClasses_le_ker_degreeClass hF),
     relIndex_unitIdeleClasses_ker_degreeClass]
 
-/-- At the maximal level `U_F`, a central lattice has `h_F · [deg(C_F) : deg(Ξ)]` classes:
-`[C_F : U_F Ξ] = h_F · [deg(C_F) : deg(Ξ)]`. -/
+/-- At the maximal level $`U_F`, a central lattice has $`h_F \cdot [\deg(C_F) : \deg(\Xi)]` classes:
+$`[C_F : U_F \Xi] = h_F \cdot [\deg(C_F) : \deg(\Xi)]`. -/
 theorem index_unitIdeleClasses_sup (h : IsCentralLattice hF Ξ) :
     (unitIdeleClasses hF ⊔ Ξ).index =
       Divisor.classNumber hF * (Ξ.map (degreeClass hF)).relIndex (degreeClass hF).range := by
   rw [h.index_sup le_rfl, relIndex_self, one_mul]
 
-/-- **Finiteness modulo a central lattice**: if `Cl⁰(F)` is finite, as it is over a finite
-constant field (`TauCeti.Divisor.finite_ker_degreeClass`), then `V Ξ` has finite index in `C_F` for
-every subgroup `V` meeting the unit idele classes in a subgroup of finite index. -/
+/-- *Finiteness modulo a central lattice*: if $`\operatorname{Cl}^0(F)` is finite, as it is over a
+finite constant field ({name}`TauCeti.Divisor.finite_ker_degreeClass`), then $`V \Xi` has finite
+index in $`C_F` for every subgroup {lean}`V` meeting the unit idele classes in a subgroup of finite
+index. -/
 theorem finiteIndex_sup (h : IsCentralLattice hF Ξ) (hker : Finite (Divisor.degreeClass hF).ker)
     {V : Subgroup (IdeleClassGroup hF)} (hfin : V.relIndex (unitIdeleClasses hF) ≠ 0) :
     (V ⊔ Ξ).FiniteIndex := by
@@ -169,11 +180,12 @@ theorem finiteIndex_sup (h : IsCentralLattice hF Ξ) (hker : Finite (Divisor.deg
   rw [relIndex_unitIdeleClasses_ker_degreeClass, Divisor.classNumber_def]
   exact Nat.card_pos.ne'
 
-/-- **Finiteness of `Z(F) \ Z(𝔸) / ((Z(𝔸) ∩ U) Ξ)` for the multiplicative group**: if `Cl⁰(F)` is
-finite, as it is over a finite constant field, then for every subgroup `U` of the ideles meeting
-the unit ideles `U_F` in a subgroup of finite index, the image of `U` and a central lattice
-generate a subgroup of finite index in the idele class group. For the restricted-product topology
-on `J_F`, every compact open subgroup is such a `U`. -/
+/-- *Finiteness of $`Z(F) \backslash Z(\mathbb{A}) / ((Z(\mathbb{A}) \cap U) \Xi)` for the
+multiplicative group*: if $`\operatorname{Cl}^0(F)` is finite, as it is over a finite constant
+field, then for every subgroup {lean}`U` of the ideles meeting the unit ideles $`U_F` in a subgroup
+of finite index, the image of {lean}`U` and a central lattice generate a subgroup of finite index in
+the idele class group. For the restricted-product topology on $`J_F`, every compact open subgroup is
+such a {lean}`U`. -/
 theorem finiteIndex_map_sup (h : IsCentralLattice hF Ξ) (hker : Finite (Divisor.degreeClass hF).ker)
     {U : Subgroup (IdeleGroup k F)} (hfin : U.relIndex (unitIdeles k F) ≠ 0) :
     (U.map (QuotientGroup.mk' (unitEmbedding hF).range) ⊔ Ξ).FiniteIndex :=
@@ -185,8 +197,8 @@ end IsCentralLattice
 
 /-! ### Cyclic central lattices -/
 
-/-- **A cyclic subgroup `⟨a⟩` of `C_F` is a central lattice exactly when `a` has nonzero
-degree.** In particular any idele of nonzero degree generates one, and no rational point or
+/-- *A cyclic subgroup $`\langle a\rangle` of $`C_F` is a central lattice exactly when {lean}`a` has
+nonzero degree.* In particular any idele of nonzero degree generates one, and no rational point or
 degree-one place is needed; an idele class of degree zero cannot generate one. -/
 theorem isCentralLattice_zpowers_iff {a : IdeleClassGroup hF} :
     IsCentralLattice hF (zpowers a) ↔ degreeClass hF a ≠ 1 := by
@@ -214,16 +226,16 @@ theorem isCentralLattice_zpowers_iff {a : IdeleClassGroup hF} :
         exact ha
       exact ne_zero_of_dvd_ne_zero hidx (relIndex_dvd_index_of_normal _ _)
 
-/-- **Central lattices exist**: the cyclic subgroup generated by any idele class of nonzero
+/-- *Central lattices exist*: the cyclic subgroup generated by any idele class of nonzero
 degree is one. -/
 theorem exists_isCentralLattice : ∃ Ξ : Subgroup (IdeleClassGroup hF), IsCentralLattice hF Ξ :=
   let ⟨a, ha⟩ := exists_degreeClass_ne_one hF
   ⟨zpowers a, (isCentralLattice_zpowers_iff hF).2 ha⟩
 
-/-- **Counting classes modulo a cyclic subgroup**: if the degree map of `C_F` is onto `ℤ`, then
-`C_F / (U_F ⟨a⟩)` has exactly `h_F · |deg a|` elements. For `deg a ≠ 0` this is the count modulo
-the central lattice `⟨a⟩`; for `deg a = 0` both sides are `0`, the junk value of an infinite
-index. -/
+/-- *Counting classes modulo a cyclic subgroup*: if the degree map of $`C_F` is onto $`\mathbb{Z}`,
+then $`C_F / (U_F \langle a\rangle)` has exactly $`h_F \cdot |\deg a|` elements. For $`\deg a \ne 0`
+this is the count modulo the central lattice $`\langle a\rangle`; for $`\deg a = 0` both sides are
+$`0`, the junk value of an infinite index. -/
 theorem index_unitIdeleClasses_sup_zpowers (hdeg : Function.Surjective (degreeClass hF))
     (a : IdeleClassGroup hF) :
     (unitIdeleClasses hF ⊔ zpowers a).index =

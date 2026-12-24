@@ -7,40 +7,46 @@ module
 
 public import Mathlib.FieldTheory.Galois.Basic
 public import TauCeti.Algebra.Polynomial.AdditivePolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin–Schreier extensions of an additive polynomial
 
-Let `V` be a finite additive subgroup of a field `K`, with additive polynomial
-`a_V = ∏_{c ∈ V} (X - c)`, and let `y` be a root of `a_V - u` in an extension `L` of `K` generating
-`L`. By additivity of `a_V`, the other roots are the translates `y + c`, `c ∈ V`, so `a_V - u`
-splits in `L` into distinct linear factors. Hence `L / K` is Galois, every automorphism `σ`
-translates `y` by an element `σ y - y` of `V`, and this translation is an injective homomorphism
-`Gal(L/K) → V`. In particular `[L : K] ≤ |V|`, and when equality holds the Galois group is `V`.
-The translation results require only a domain `K`-algebra. The polynomial factorization and
-splitting results are in `TauCeti/Algebra/Polynomial/AdditivePolynomial.lean`.
+Let $`V` be a finite additive subgroup of a field $`K`, with additive polynomial
+$`a_V = \prod_{c \in V} (X - c)`, and let $`y` be a root of $`a_V - u` in an extension $`L` of $`K`
+generating $`L`. By additivity of $`a_V`, the other roots are the translates $`y + c`, $`c \in V`,
+so $`a_V - u` splits in $`L` into distinct linear factors. Hence $`L / K` is Galois, every
+automorphism $`\sigma` translates $`y` by an element $`\sigma y - y` of $`V`, and this translation
+is an injective homomorphism $`\operatorname{Gal}(L/K) \to V`. In particular $`[L : K] \le |V|`, and
+when equality holds the Galois group is $`V`. The translation results require only a domain
+$`K`-algebra. The polynomial factorization and splitting results are in
+{module}`TauCeti.Algebra.Polynomial.AdditivePolynomial`.
 
-For `V` the prime field of a field of characteristic `p` this is the Artin–Schreier theory of
-`TauCeti/FieldTheory/ArtinSchreier/Basic.lean`. For larger `V` the Galois group is elementary
-abelian; these are the extensions of Stichtenoth's Proposition 3.7.10, where the degree `|V|` is
-forced by a totally ramified place
-(`TauCeti/FieldTheory/FunctionField/ArtinSchreier/Additive/Basic.lean`).
+For $`V` the prime field of a field of characteristic $`p` this is the Artin–Schreier theory of
+{module -checked}`TauCeti.FieldTheory.ArtinSchreier.Basic`. For larger $`V` the Galois group is
+elementary abelian; these are the extensions of Stichtenoth's Proposition 3.7.10, where the degree
+$`|V|` is forced by a totally ramified place
+({module -checked}`TauCeti.FieldTheory.FunctionField.ArtinSchreier.Additive.Basic`).
 
 ## Main definitions
 
-* `AddSubgroup.artinSchreierTranslationHom`: the homomorphism `Gal(L/K) → V`, `σ ↦ σ y - y`.
-* `AddSubgroup.artinSchreierAutEquiv`: the isomorphism `Gal(L/K) ≃ V` when `[L : K] = |V|`.
+* {forward}`AddSubgroup.artinSchreierTranslationHom`: the homomorphism
+  $`\operatorname{Gal}(L/K) \to V`, $`\sigma \mapsto \sigma y - y`.
+* {forward}`AddSubgroup.artinSchreierAutEquiv`: the isomorphism $`\operatorname{Gal}(L/K) \simeq V`
+  when $`[L : K] = |V|`.
 
 ## Main results
 
-* `AddSubgroup.isGalois_of_aeval_additivePolynomial_eq`: `L / K` is Galois.
-* `AddSubgroup.artinSchreierTranslationHom_injective`: an automorphism is determined by its
+* {forward}`AddSubgroup.isGalois_of_aeval_additivePolynomial_eq`: $`L / K` is Galois.
+* {forward}`AddSubgroup.artinSchreierTranslationHom_injective`: an automorphism is determined by its
   translation.
-* `AddSubgroup.finrank_le_card_of_aeval_additivePolynomial_eq`: `[L : K] ≤ |V|`.
+* {forward}`AddSubgroup.finrank_le_card_of_aeval_additivePolynomial_eq`: $`[L : K] \le |V|`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.10.
 -/
 
@@ -60,7 +66,8 @@ variable [CommRing L] [IsDomain L] [Algebra K L]
 variable (hy : aeval y V.additivePolynomial = algebraMap K L u)
 include hy
 
-/-- Every `K`-automorphism of `L` translates the root `y` by an element of `V`. -/
+/-- Every {lean}`K`-automorphism of {lean}`L` translates the root {lean}`y` by an element of
+{lean}`V`. -/
 theorem exists_mem_aut_apply_eq_add_of_aeval_additivePolynomial_eq (σ : Gal(L/K)) :
     ∃ c ∈ V, σ y = y + algebraMap K L c := by
   obtain ⟨c, hc, h⟩ := (V.aeval_additivePolynomial_eq_zero_iff (x := σ y - y)).mp (by
@@ -75,8 +82,9 @@ private theorem translation_spec (σ : Gal(L/K)) :
     σ y = y + algebraMap K L (translation V hy σ : K) :=
   (V.exists_mem_aut_apply_eq_add_of_aeval_additivePolynomial_eq hy σ).choose_spec.2
 
-/-- The translation homomorphism `Gal(L/K) → V`, `σ ↦ σ y - y`, of a root `y` of `a_V - u`. The
-multiplicative type tag matches composition in `Gal(L/K)`. -/
+/-- The translation homomorphism $`\operatorname{Gal}(L/K) \to V`, $`\sigma \mapsto \sigma y - y`,
+of a root {lean}`y` of $`a_V - u`. The multiplicative type tag matches composition in
+$`\operatorname{Gal}(L/K)`. -/
 noncomputable def artinSchreierTranslationHom : Gal(L/K) →* Multiplicative V where
   toFun σ := Multiplicative.ofAdd (translation V hy σ)
   map_one' := by
@@ -90,7 +98,8 @@ noncomputable def artinSchreierTranslationHom : Gal(L/K) →* Multiplicative V w
     exact congrArg Multiplicative.ofAdd (Subtype.ext
       ((algebraMap K L).injective (add_left_cancel hστ).symm))
 
-/-- An automorphism translates the root `y` by its image under the translation homomorphism. -/
+/-- An automorphism translates the root {lean}`y` by its image under the translation homomorphism.
+-/
 theorem aut_apply_eq_add_artinSchreierTranslationHom (σ : Gal(L/K)) :
     σ y = y + algebraMap K L ((V.artinSchreierTranslationHom hy σ).toAdd : K) :=
   translation_spec V hy σ
@@ -103,7 +112,7 @@ variable [Field L] [Algebra K L]
 variable (hy : aeval y V.additivePolynomial = algebraMap K L u) (hgen : K⟮y⟯ = ⊤)
 include hy hgen
 
-/-- A field generated by a root of `a_V - u` is a splitting field of `a_V - u`. -/
+/-- A field generated by a root of $`a_V - u` is a splitting field of $`a_V - u`. -/
 theorem isSplittingField_additivePolynomial_sub_C :
     IsSplittingField K L (V.additivePolynomial - C u) := by
   refine ⟨V.splits_additivePolynomial_sub_C hy, top_unique ?_⟩
@@ -114,17 +123,17 @@ theorem isSplittingField_additivePolynomial_sub_C :
   rw [Set.singleton_subset_iff, mem_rootSet_of_ne (V.monic_additivePolynomial_sub_C u).ne_zero,
     map_sub, hy, aeval_C, sub_self]
 
-/-- A field generated by a root of `a_V - u` is finite over `K`. -/
+/-- A field generated by a root of $`a_V - u` is finite over {lean}`K`. -/
 theorem finiteDimensional_of_aeval_additivePolynomial_eq : FiniteDimensional K L :=
   let := V.isSplittingField_additivePolynomial_sub_C hy hgen
   IsSplittingField.finiteDimensional L (V.additivePolynomial - C u)
 
-/-- A field generated by a root of `a_V - u` is Galois over `K`. -/
+/-- A field generated by a root of $`a_V - u` is Galois over {lean}`K`. -/
 theorem isGalois_of_aeval_additivePolynomial_eq : IsGalois K L := by
   let := V.isSplittingField_additivePolynomial_sub_C hy hgen
   exact IsGalois.of_separable_splitting_field (V.separable_additivePolynomial_sub_C u)
 
-/-- An automorphism of a field generated by a root of `a_V - u` is determined by its translation
+/-- An automorphism of a field generated by a root of $`a_V - u` is determined by its translation
 of the root. -/
 theorem artinSchreierTranslationHom_injective :
     Function.Injective (V.artinSchreierTranslationHom hy) := by
@@ -136,7 +145,7 @@ theorem artinSchreierTranslationHom_injective :
   rw [aut_apply_eq_add_artinSchreierTranslationHom V hy σ,
     aut_apply_eq_add_artinSchreierTranslationHom V hy τ, h]
 
-/-- The degree of a field generated by a root of `a_V - u` is at most `|V|`. -/
+/-- The degree of a field generated by a root of $`a_V - u` is at most $`|V|`. -/
 theorem finrank_le_card_of_aeval_additivePolynomial_eq : Module.finrank K L ≤ Fintype.card V := by
   have := V.finiteDimensional_of_aeval_additivePolynomial_eq hy hgen
   have := V.isGalois_of_aeval_additivePolynomial_eq hy hgen
@@ -144,7 +153,8 @@ theorem finrank_le_card_of_aeval_additivePolynomial_eq : Module.finrank K L ≤ 
     ← Nat.card_congr (Multiplicative.toAdd (α := V))]
   exact Nat.card_le_card_of_injective _ (V.artinSchreierTranslationHom_injective hy hgen)
 
-/-- When `[L : K] = |V|`, the translation homomorphism identifies the Galois group with `V`. -/
+/-- When $`[L : K] = |V|`, the translation homomorphism identifies the Galois group with {lean}`V`.
+-/
 noncomputable def artinSchreierAutEquiv (hfin : Module.finrank K L = Fintype.card V) :
     Gal(L/K) ≃* Multiplicative V := by
   have := V.finiteDimensional_of_aeval_additivePolynomial_eq hy hgen

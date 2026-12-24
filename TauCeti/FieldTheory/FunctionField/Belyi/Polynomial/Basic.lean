@@ -10,48 +10,52 @@ public import TauCeti.FieldTheory.FunctionField.Belyi.Basic
 public import TauCeti.FieldTheory.FunctionField.Different.Derivative
 import TauCeti.FieldTheory.FunctionField.AffineModel.Place
 import TauCeti.FieldTheory.RatFunc.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial Belyi maps
 
-Let `k` be a field and `q ∈ k[X]` a polynomial with `q′ ≠ 0`. Regarded as a map of the
-projective line, `x ↦ q(x)` is branched only over `∞` and over the critical values of `q`, the
-values `q(ξ)` at the roots `ξ` of `q′` (`Polynomial.criticalValues`). This file proves that
-containment in the language of function fields: if `F = k(x)` over `k(t)`, where `t = q(x)`,
-then every place of `k(t)` at which `t` is regular and `r(t)` is a unit, for some
-polynomial `r` vanishing at every critical value of `q`, is unramified in `F`
-(`TauCeti.Place.ramificationIdx_eq_one_of_aeval_eq`).
+Let $`k` be a field and $`q \in k[X]` a polynomial with $`q' \ne 0`. Regarded as a map of the
+projective line, $`x \mapsto q(x)` is branched only over $`\infty` and over the critical values of
+$`q`, the values $`q(\xi)` at the roots $`\xi` of $`q'` ({name}`Polynomial.criticalValues`). This
+file proves that containment in the language of function fields: if $`F = k(x)` over $`k(t)`, where
+$`t = q(x)`, then every place of $`k(t)` at which $`t` is regular and $`r(t)` is a unit, for some
+polynomial $`r` vanishing at every critical value of $`q`, is unramified in $`F`
+({forward}`TauCeti.Place.ramificationIdx_eq_one_of_aeval_eq`).
 
-The proof is the derivative criterion for the different (Stichtenoth, Theorem 3.5.10(a)): `x` is
-a root of the monic polynomial `(q(X) - t) / lc(q)`, whose coefficients are regular at such a
-place `P`, so a place `P'` of `F` over `P` is unramified as soon as `q′(x)` is a unit at `P'`.
-If it is not, then evaluating at `P'` makes the residue `x(P')` a root of `q′` in the residue
-field, so `t(P') = q(x(P'))` is a critical value of `q` there, and `r(t)` vanishes at `P`.
+The proof is the derivative criterion for the different (Stichtenoth, Theorem 3.5.10(a)): $`x` is a
+root of the monic polynomial $`(q(X) - t) / \operatorname{lc}(q)`, whose coefficients are regular at
+such a place $`P`, so a place $`P'` of $`F` over $`P` is unramified as soon as $`q'(x)` is a unit at
+$`P'`. If it is not, then evaluating at $`P'` makes the residue $`x(P')` a root of $`q'` in the
+residue field, so $`t(P') = q(x(P'))` is a critical value of $`q` there, and $`r(t)` vanishes at
+$`P`.
 
-In characteristic zero, taking `r = X (X - 1)` gives the criterion for Belyi maps: if the critical
-values of `q`, in every field extension of `k`, lie in `{0, 1}`, then `F = k(x)` over `k(t)`,
-`t = q(x)`, is an algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`).
-This applies to the Belyi polynomials `B_{m,n}`
-(`TauCeti.IsAlgebraicBelyiPair.of_aeval_belyiPolynomial`) and, over `ℚ`, to the polynomials
-produced by polynomial Belyification (`TauCeti.exists_polynomial_eval_mem_criticalValues_subset`).
-In Belyi's theorem it is the ramification computation for the last step, which composes a map
-`t₀` with such a polynomial `q`: the extension `k(t₀) / k(q(t₀))` is unramified away from `0`, `1`
-and `∞`.
+In characteristic zero, taking $`r = X(X - 1)` gives the criterion for Belyi maps: if the critical
+values of $`q`, in every field extension of $`k`, lie in $`\{0, 1\}`, then $`F = k(x)` over $`k(t)`,
+$`t = q(x)`, is an algebraic Belyi pair
+({forward}`TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`). This applies to the Belyi
+polynomials $`B_{m,n}` ({forward}`TauCeti.IsAlgebraicBelyiPair.of_aeval_belyiPolynomial`) and, over
+$`\mathbb{Q}`, to the polynomials produced by polynomial Belyification
+({name}`TauCeti.exists_polynomial_eval_mem_criticalValues_subset`). In Belyi's theorem it is the
+ramification computation for the last step, which composes a map $`t_0` with such a polynomial $`q`:
+the extension $`k(t_0) / k(q(t_0))` is unramified away from $`0`, $`1` and $`\infty`.
 
 ## Main results
 
-* `TauCeti.Place.ramificationIdx_eq_one_of_aeval_eq`: the places of `k(t)` away from `∞` and
-  from the critical values of `q` are unramified in `k(x)`.
-* `TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`: a polynomial whose critical values lie
-  in `{0, 1}` is an algebraic Belyi pair.
-* `TauCeti.IsAlgebraicBelyiPair.of_aeval_belyiPolynomial`: the Belyi polynomials are algebraic
-  Belyi pairs.
+* {forward}`TauCeti.Place.ramificationIdx_eq_one_of_aeval_eq`: the places of $`k(t)` away from
+  $`\infty` and from the critical values of $`q` are unramified in $`k(x)`.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`: a polynomial whose critical
+  values lie in $`\{0, 1\}` is an algebraic Belyi pair.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.of_aeval_belyiPolynomial`: the Belyi polynomials are
+  algebraic Belyi pairs.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.5.10.
-* Bernhard Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004),
+* Bernhard Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004),
   253–265, §3.
 -/
 
@@ -68,8 +72,8 @@ universe u v
 variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F] [Algebra (RatFunc k) F]
   [IsScalarTower k (RatFunc k) F] {x : F} {q : k[X]}
 
-/-- The monic equation `(q(X) - a) / lc(q)` over a `k`-algebra `R`, satisfied by `x` when
-`a = q(x)`. -/
+/-- The monic equation $`(q(X) - a) / \operatorname{lc}(q)` over a {lean}`k`-algebra {lean}`R`,
+satisfied by $`x` when $`a = q(x)`. -/
 private noncomputable def monicEquation {R : Type*} [CommRing R] [Algebra k R] (q : k[X]) (a : R) :
     R[X] :=
   (C q.leadingCoeff⁻¹ * q).map (algebraMap k R) - C (algebraMap k R q.leadingCoeff⁻¹ * a)
@@ -96,7 +100,7 @@ private theorem aeval_derivative_monicEquation {R S : Type*} [CommRing R] [Algeb
       algebraMap k S q.leadingCoeff⁻¹ * aeval y (derivative q) := by
   simp [monicEquation, derivative_map, aeval_map_algebraMap, ← IsScalarTower.algebraMap_apply]
 
-/-- The coefficients of the monic equation are regular wherever `t` is. -/
+/-- The coefficients of the monic equation are regular wherever $`t` is. -/
 private theorem coeff_monicEquation_mem_integers {P : Place k (RatFunc k)}
     (hX : (RatFunc.X : RatFunc k) ∈ P.integers) (i : ℕ) :
     (monicEquation q RatFunc.X).coeff i ∈ P.integers := by
@@ -108,9 +112,9 @@ private theorem coeff_monicEquation_mem_integers {P : Place k (RatFunc k)}
 namespace Place
 
 omit [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F] in
-/-- **Evaluation at a place sends a critical point to a critical value**: if `x` and `a = q(x)` are
-regular at a place `P` and `q′(x)` vanishes at `P`, then the value `a(P)` is a critical value of
-`q` in the residue field. -/
+/-- *Evaluation at a place sends a critical point to a critical value*: if {lean}`x` and $`a = q(x)`
+are regular at a place {lean}`P` and $`q'(x)` vanishes at {lean}`P`, then the value $`a(P)` is a
+critical value of {lean}`q` in the residue field. -/
 private theorem residue_mem_criticalValues {P : Place k F} {x a : P.integers}
     (hd : derivative q ≠ 0)
     (hxa : aeval x q = a) (hlt : P.valuation (aeval (x : F) (derivative q)) < 1) :
@@ -122,11 +126,11 @@ private theorem residue_mem_criticalValues {P : Place k F} {x a : P.integers}
 
 variable [Algebra.IsIntegral (RatFunc k) F]
 
-/-- **A polynomial map is unramified away from `∞` and its critical values**: let `F = k(x)` over
-`k(t)`, where `t = q(x)` for a polynomial `q` with `q′ ≠ 0`, so that `F` is finite and separable
-over `k(t)`. If `r ∈ k[X]` vanishes
-at every critical value of `q`, in every field extension of `k`, then every place of `F` over a
-place of `k(t)` other than `∞` at which `r(t)` is a unit has ramification index `1`. -/
+/-- *A polynomial map is unramified away from $`\infty` and its critical values*: let $`F = k(x)`
+over $`k(t)`, where $`t = q(x)` for a polynomial {lean}`q` with $`q' \ne 0`, so that {lean}`F` is
+finite and separable over $`k(t)`. If $`r \in k[X]` vanishes at every critical value of {lean}`q`,
+in every field extension of {lean}`k`, then every place of {lean}`F` over a place of $`k(t)` other
+than $`\infty` at which $`r(t)` is a unit has ramification index $`1`. -/
 theorem ramificationIdx_eq_one_of_aeval_eq (hx : k⟮x⟯ = ⊤)
     (hq : algebraMap (RatFunc k) F RatFunc.X = aeval x q) (hd : derivative q ≠ 0) {r : k[X]}
     (hr : ∀ (L : Type v) [Field L] [Algebra k L], ∀ c ∈ q.criticalValues L, aeval c r = 0)
@@ -177,9 +181,9 @@ namespace IsAlgebraicBelyiPair
 
 variable [CharZero k] [FiniteDimensional (RatFunc k) F]
 
-/-- **Polynomials with critical values in `{0, 1}` are Belyi maps**: if `F = k(x)` over `k(t)`,
-where `t = q(x)` for a polynomial `q` whose critical values in every field extension of `k` lie in
-`{0, 1}`, then `F` is an algebraic Belyi pair. -/
+/-- *Polynomials with critical values in $`\{0, 1\}` are Belyi maps*: if $`F = k(x)` over $`k(t)`,
+where $`t = q(x)` for a polynomial {lean}`q` whose critical values in every field extension of
+{lean}`k` lie in $`\{0, 1\}`, then {lean}`F` is an algebraic Belyi pair. -/
 theorem of_criticalValues_subset (hx : k⟮x⟯ = ⊤)
     (hq : algebraMap (RatFunc k) F RatFunc.X = aeval x q)
     (hcrit : ∀ (L : Type v) [Field L] [Algebra k L], q.criticalValues L ⊆ {0, 1}) :
@@ -195,8 +199,8 @@ theorem of_criticalValues_subset (hx : k⟮x⟯ = ⊤)
     · rcases hcrit L hc with rfl | rfl <;> simp
     · simpa using Place.valuation_X_mul_X_sub_one_of_notMem_zeroOneInfty hP
 
-/-- **The Belyi polynomials are Belyi maps**: if `F = k(x)` over `k(t)`, where
-`t = B_{m,n}(x)` for the Belyi polynomial `B_{m,n}`, then `F` is an algebraic Belyi pair. -/
+/-- *The Belyi polynomials are Belyi maps*: if $`F = k(x)` over $`k(t)`, where
+$`t = B_{m,n}(x)` for the Belyi polynomial $`B_{m,n}`, then {lean}`F` is an algebraic Belyi pair. -/
 theorem of_aeval_belyiPolynomial (hx : k⟮x⟯ = ⊤) {m n : ℕ}
     (hq : algebraMap (RatFunc k) F RatFunc.X = aeval x (belyiPolynomial k m n)) :
     IsAlgebraicBelyiPair k F :=

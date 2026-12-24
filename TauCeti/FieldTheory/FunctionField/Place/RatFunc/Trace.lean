@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Trace.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 import TauCeti.RingTheory.AdjoinRoot.Basic
 
+set_option doc.verso true
+
 /-!
 # Residue field traces at inseparable finite places
 
@@ -17,7 +19,7 @@ extension is inseparable and its ordinary field trace vanishes.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. École Norm. Sup. (4) 1
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. École Norm. Sup. (4) 1
   (1968), §3, Theorem 3 and its corollary.
 -/
 
@@ -44,7 +46,7 @@ theorem trace_residueField_adicOfIrreducible_eq_zero
   rw [IsSeparable, AdjoinRoot.minpoly_root hq.ne_zero] at hr
   exact hs (hr.of_dvd (dvd_mul_right _ _))
 
-/-- At the place of an irreducible `X ^ p - C a` in characteristic `p`,
+/-- At the place of an irreducible {lean}`X ^ p - C a` in characteristic {lean}`p`,
 the residue field trace is zero. -/
 theorem trace_residueField_adicOfIrreducible_X_pow_sub_C_eq_zero
     {p : ℕ} [CharP k p] {a : k}

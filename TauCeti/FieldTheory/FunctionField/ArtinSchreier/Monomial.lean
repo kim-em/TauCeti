@@ -12,56 +12,61 @@ import TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Basic
 import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Artin–Schreier curves `y ^ p - y = x ^ m`
+# The Artin–Schreier curves $`y^p - y = x^m`
 
-Let `k` be a field of characteristic `p` and `m` a natural number not divisible by `p`. This file
-constructs the function field `F = k(x, y)` of the curve `y ^ p - y = x ^ m` and computes its
-ramification over `k(x)` completely. It is the standard example of **wild** ramification, which
-the tame theory gets wrong:
+Let $`k` be a field of characteristic $`p` and $`m` a natural number not divisible by $`p`. This
+file constructs the function field $`F = k(x, y)` of the curve $`y^p - y = x^m` and computes its
+ramification over $`k(x)` completely. It is the standard example of *wild* ramification, which the
+tame theory gets wrong:
 
-* `F / k(x)` is an Artin–Schreier extension of degree `p`, and `k` is the exact constant field
-  of `F`;
-* the place at infinity of `k(x)` is totally ramified in `F`, with a unique place `P_∞` above it,
-  of degree one; every other place of `k(x)` is unramified;
-* `P_∞` is wild: its ramification index `e = p` vanishes in the residue field, and its different
-  exponent is `d = (p - 1) (m + 1)`, so `d ≥ e`, whereas a tame place has `d = e - 1`
+* $`F / k(x)` is an Artin–Schreier extension of degree $`p`, and $`k` is the exact constant field
+  of $`F`;
+* the place at infinity of $`k(x)` is totally ramified in $`F`, with a unique place $`P_{\infty}`
+  above it, of degree one; every other place of $`k(x)` is unramified;
+* $`P_{\infty}` is wild: its ramification index $`e = p` vanishes in the residue field, and its
+  different exponent is $`d = (p - 1) (m + 1)`, so $`d \ge e`, whereas a tame place has $`d = e - 1`
   (Dedekind's different theorem);
-* the different of `F / k(x)` is `(p - 1) (m + 1) P_∞`, while the tame count `e - 1` gives only
-  `(p - 1) P_∞`; the Hurwitz genus formula with the true different gives
-  `2 g = (p - 1) (m - 1)`.
+* the different of $`F / k(x)` is $`(p - 1) (m + 1) P_{\infty}`, while the tame count $`e - 1` gives
+  only $`(p - 1) P_{\infty}`; the Hurwitz genus formula with the true different gives
+  $`2 g = (p - 1) (m - 1)`.
 
-For instance `y ^ 2 - y = x ^ 3` in characteristic two has genus one and different `4 P_∞`, and
-`y ^ p - y = x ^ 2` for odd `p` has genus `(p - 1) / 2` and different `3 (p - 1) P_∞`. Fed the
-tame different instead, the Hurwitz formula would give `2 g - 2 = -2 p + (p - 1)`, a negative
+For instance $`y^2 - y = x^3` in characteristic two has genus one and different $`4 P_{\infty}`, and
+$`y^p - y = x^2` for odd $`p` has genus $`(p - 1) / 2` and different $`3 (p - 1) P_{\infty}`. Fed
+the tame different instead, the Hurwitz formula would give $`2 g - 2 = -2 p + (p - 1)`, a negative
 genus.
 
 ## Main declarations
 
-* `TauCeti.ArtinSchreierMonomial.FunctionField k p m`: the function field, with coordinates
-  `genX` and `genY`; it is a field by
-  `TauCeti.ArtinSchreierMonomial.irreducible_equationPolynomial`.
-* `TauCeti.ArtinSchreierMonomial.existsUnique_restrict_eq_infty`: the unique place `P_∞` over
-  infinity, of degree one.
-* `TauCeti.ArtinSchreierMonomial.differentExponent_eq_of_restrict_eq_infty` and
-  `TauCeti.ArtinSchreierMonomial.isWild_of_restrict_eq_infty`: `d(P_∞) = (p - 1) (m + 1)`, and
-  `P_∞` is wild.
-* `TauCeti.ArtinSchreierMonomial.ramificationIdx_eq_one_of_restrict_ne_infty`: no other place
-  ramifies.
-* `TauCeti.ArtinSchreierMonomial.different_eq` and
-  `TauCeti.ArtinSchreierMonomial.tameDifferent_eq`: the different and the tame different.
-* `TauCeti.ArtinSchreierMonomial.two_mul_genus`: `2 g = (p - 1) (m - 1)`.
-* `TauCeti.ArtinSchreierMonomial.genus_functionField_two_three` and
-  `TauCeti.ArtinSchreierMonomial.two_mul_genus_functionField_two`: the two classical
+* {forward}`TauCeti.ArtinSchreierMonomial.FunctionField` applied to $`k`, $`p` and $`m`: the
+  function field, with coordinates {forward (full := TauCeti.ArtinSchreierMonomial.genX)}`genX` and
+  {forward (full := TauCeti.ArtinSchreierMonomial.genY)}`genY`; it is a field by
+  {forward}`TauCeti.ArtinSchreierMonomial.irreducible_equationPolynomial`.
+* {forward}`TauCeti.ArtinSchreierMonomial.existsUnique_restrict_eq_infty`: the unique place
+  $`P_{\infty}` over infinity, of degree one.
+* {forward}`TauCeti.ArtinSchreierMonomial.differentExponent_eq_of_restrict_eq_infty` and
+  {forward}`TauCeti.ArtinSchreierMonomial.isWild_of_restrict_eq_infty`:
+  $`d(P_{\infty}) = (p - 1) (m + 1)`, and $`P_{\infty}` is wild.
+* {forward}`TauCeti.ArtinSchreierMonomial.ramificationIdx_eq_one_of_restrict_ne_infty`: no other
+  place ramifies.
+* {forward}`TauCeti.ArtinSchreierMonomial.different_eq` and
+  {forward}`TauCeti.ArtinSchreierMonomial.tameDifferent_eq`: the different and the tame different.
+* {forward}`TauCeti.ArtinSchreierMonomial.two_mul_genus`: $`2 g = (p - 1) (m - 1)`.
+* {forward}`TauCeti.ArtinSchreierMonomial.genus_functionField_two_three` and
+  {forward}`TauCeti.ArtinSchreierMonomial.two_mul_genus_functionField_two`: the two classical
   instances.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.5.1 and Proposition 3.7.8.
-* `TauCeti/FieldTheory/FunctionField/Hyperelliptic/Genus/Two.lean` (`TauCeti.GenusTwo`):
-  the function-field construction via `AdjoinRoot` is adapted from this worked example.
+* {module -checked}`TauCeti.FieldTheory.FunctionField.Hyperelliptic.Genus.Two` (namespace
+  TauCeti.GenusTwo): the function-field construction via {name}`AdjoinRoot` is adapted from this
+  worked example.
 -/
 
 public section
@@ -76,7 +81,7 @@ open AlgebraicGeometry
 
 variable (k : Type*) [Field k] (p m : ℕ)
 
-/-- The Artin–Schreier equation `Y ^ p - Y - x ^ m` over `k(x)`. -/
+/-- The Artin–Schreier equation $`Y^p - Y - x^m` over $`k(x)`. -/
 def equationPolynomial : (RatFunc k)[X] :=
   X ^ p - X - C (RatFunc.X ^ m)
 
@@ -84,42 +89,42 @@ def equationPolynomial : (RatFunc k)[X] :=
 theorem equationPolynomial_def :
     equationPolynomial k p m = X ^ p - X - C (RatFunc.X ^ m) := (rfl)
 
-/-- The function field of the affine curve `y ^ p - y = x ^ m`, obtained by adjoining a root of
-the Artin–Schreier equation to `k(x)`. It is a field when `p` is a prime not dividing `m` and
-`k` has characteristic `p`. -/
+/-- The function field of the affine curve $`y^p - y = x^m`, obtained by adjoining a root of the
+Artin–Schreier equation to $`k(x)`. It is a field when {lean}`p` is a prime not dividing {lean}`m`
+and {lean}`k` has characteristic {lean}`p`. -/
 abbrev FunctionField := AdjoinRoot (equationPolynomial k p m)
 
-/-- The `y`-coordinate: the root of the Artin–Schreier equation. -/
+/-- The $`y`-coordinate: the root of the Artin–Schreier equation. -/
 def genY : FunctionField k p m := AdjoinRoot.root (equationPolynomial k p m)
 
-/-- The `y`-coordinate is the root in the defining root algebra. -/
+/-- The $`y`-coordinate is the root in the defining root algebra. -/
 theorem genY_def : genY k p m = AdjoinRoot.root (equationPolynomial k p m) := (rfl)
 
-/-- The `x`-coordinate: the image of the variable of `k(x)`. -/
+/-- The $`x`-coordinate: the image of the variable of $`k(x)`. -/
 def genX : FunctionField k p m := algebraMap (RatFunc k) (FunctionField k p m) RatFunc.X
 
-/-- The `x`-coordinate is the image of the variable of `k(x)`. -/
+/-- The $`x`-coordinate is the image of the variable of $`k(x)`. -/
 theorem genX_def : genX k p m = algebraMap (RatFunc k) (FunctionField k p m) RatFunc.X := (rfl)
 
-/-- The coordinate `y` satisfies the Artin–Schreier equation over `k(x)`. -/
+/-- The coordinate $`y` satisfies the Artin–Schreier equation over $`k(x)`. -/
 theorem genY_pow_sub_genY :
     genY k p m ^ p - genY k p m =
       algebraMap (RatFunc k) (FunctionField k p m) (RatFunc.X ^ m) :=
   ArtinSchreier.root_pow_sub_root_of_dvd (dvd_of_eq (equationPolynomial_def k p m))
 
-/-- **The equation of the curve**: `y ^ p - y = x ^ m`. -/
+/-- *The equation of the curve*: $`y^p - y = x^m`. -/
 theorem genY_pow_sub_genY_eq : genY k p m ^ p - genY k p m = genX k p m ^ m := by
   rw [genY_pow_sub_genY, map_pow, genX_def]
 
 variable {p m} in
-/-- An exponent not divisible by `p` is nonzero. -/
+/-- An exponent not divisible by {lean}`p` is nonzero. -/
 private theorem ne_zero_of_not_dvd (hm : ¬ p ∣ m) : m ≠ 0 := by
   rintro rfl
   exact hm (dvd_zero p)
 
 variable [Fact p.Prime]
 
-/-- At infinity, `x ^ m` is its own reduced representative: it has a pole of order `m`. -/
+/-- At infinity, $`x^m` is its own reduced representative: it has a pole of order {lean}`m`. -/
 private theorem ord_infty_sub :
     (Place.infty k).ord ((RatFunc.X : RatFunc k) ^ m - ((0 : RatFunc k) ^ p - 0)) =
       -(m : ℤ) := by
@@ -127,15 +132,15 @@ private theorem ord_infty_sub :
     Place.ord_infty, RatFunc.intDegree_X]
   ring
 
-/-- At every finite place, `x ^ m` is regular. -/
+/-- At every finite place, $`x^m` is regular. -/
 private theorem pow_mem_integers {Q : Place k (RatFunc k)} (hQ : Q ≠ Place.infty k) :
     (RatFunc.X : RatFunc k) ^ m - ((0 : RatFunc k) ^ p - 0) ∈ Q.integers := by
   rw [zero_pow (Fact.out : p.Prime).ne_zero, sub_zero, sub_zero]
   exact pow_mem (not_not.mp (Place.X_notMem_integers_iff_eq_infty.not.mpr hQ)) m
 
 variable {m} in
-/-- At infinity, `x ^ m` is a reduced Artin–Schreier representative: its pole has order `m`,
-prime to `p`. -/
+/-- At infinity, $`x^m` is a reduced Artin–Schreier representative: its pole has order {lean}`m`,
+prime to {lean}`p`. -/
 private theorem reduced_pole (hm : ¬ p ∣ m) :
     (Place.infty k).ord ((RatFunc.X : RatFunc k) ^ m - ((0 : RatFunc k) ^ p - 0)) < 0 ∧
       ¬ (p : ℤ) ∣
@@ -148,8 +153,8 @@ private theorem reduced_pole (hm : ¬ p ∣ m) :
 variable [CharP k p]
 
 variable {m} in
-/-- When `p ∤ m`, `x ^ m` is not of the form `w ^ p - w`: it has a pole of order prime to `p` at
-infinity. -/
+/-- When $`p \nmid m`, $`x^m` is not of the form $`w^p - w`: it has a pole of order prime to
+{lean}`p` at infinity. -/
 private theorem ne_pow_sub_self (hm : ¬ p ∣ m) :
     ∀ w : RatFunc k, w ^ p - w ≠ RatFunc.X ^ m := by
   obtain ⟨hneg, hdvd⟩ := reduced_pole k p hm
@@ -158,7 +163,8 @@ private theorem ne_pow_sub_self (hm : ¬ p ∣ m) :
       by simpa only [Valuation.ord_def, ← Place.ord_def] using hdvd⟩
 
 variable {m} in
-/-- The Artin–Schreier equation of `y ^ p - y = x ^ m` is irreducible over `k(x)` when `p ∤ m`. -/
+/-- The Artin–Schreier equation of $`y^p - y = x^m` is irreducible over $`k(x)` when $`p \nmid m`.
+-/
 theorem irreducible_equationPolynomial (hm : ¬ p ∣ m) :
     Irreducible (equationPolynomial k p m) :=
   ArtinSchreier.irreducible_X_pow_sub_X_sub_C p (ne_pow_sub_self k p hm)
@@ -169,28 +175,28 @@ variable [hm : Fact (¬ p ∣ m)]
 instance : Fact (Irreducible (equationPolynomial k p m)) :=
   ⟨irreducible_equationPolynomial k p hm.out⟩
 
-/-- The function field is generated by `y` over `k(x)`. -/
+/-- The function field is generated by $`y` over $`k(x)`. -/
 theorem adjoin_genY_eq_top : (RatFunc k)⟮genY k p m⟯ = ⊤ :=
   IntermediateField.adjoin_root_eq_top (equationPolynomial k p m)
 
-/-- The function field has degree `p` over `k(x)`. -/
+/-- The function field has degree {lean}`p` over $`k(x)`. -/
 theorem finrank_eq : Module.finrank (RatFunc k) (FunctionField k p m) = p :=
   ArtinSchreier.finrank_eq (genY_pow_sub_genY k p m) (adjoin_genY_eq_top k p m)
     (ne_pow_sub_self k p hm.out)
 
-/-- The function field is finite over `k(x)`. -/
+/-- The function field is finite over $`k(x)`. -/
 instance : FiniteDimensional (RatFunc k) (FunctionField k p m) :=
   Module.finite_of_finrank_pos (by rw [finrank_eq]; exact (Fact.out : p.Prime).pos)
 
-/-- The function field is a Galois extension of `k(x)`, as every Artin–Schreier extension is. -/
+/-- The function field is a Galois extension of $`k(x)`, as every Artin–Schreier extension is. -/
 instance : IsGalois (RatFunc k) (FunctionField k p m) :=
   ArtinSchreier.isGalois (genY_pow_sub_genY k p m) (adjoin_genY_eq_top k p m)
 
-/-- The curve `y ^ p - y = x ^ m` has an algebraic function field over `k`. -/
+/-- The curve $`y^p - y = x^m` has an algebraic function field over {lean}`k`. -/
 theorem isFunctionField : IsFunctionField k (FunctionField k p m) :=
   isFunctionField_iff_functionField.mpr inferInstance
 
-/-- **The constants of `y ^ p - y = x ^ m` are exactly `k`**: the pole at infinity is totally
+/-- *The constants of $`y^p - y = x^m` are exactly {lean}`k`*: the pole at infinity is totally
 ramified. -/
 theorem isIntegrallyClosedIn : IsIntegrallyClosedIn k (FunctionField k p m) :=
   isIntegrallyClosedIn_of_exists_reduced_artinSchreier_pole
@@ -203,14 +209,15 @@ section Infinity
 
 variable {k p m} {P : Place k (FunctionField k p m)}
 
-/-- **The place at infinity is totally ramified**: a place over it has ramification index `p`. -/
+/-- *The place at infinity is totally ramified*: a place over it has ramification index {lean}`p`.
+-/
 theorem ramificationIdx_eq_of_restrict_eq_infty (hP : P.restrict k (RatFunc k) = Place.infty k) :
     Place.ramificationIdx (RatFunc k) P = p :=
   Place.ramificationIdx_eq_of_exists_reduced_artinSchreier_pole k (RatFunc k) p
     (adjoin_genY_eq_top k p m) (genY_pow_sub_genY k p m)
     (by rw [hP]; exact ⟨0, reduced_pole k p hm.out⟩)
 
-/-- **The place at infinity is wild**: its ramification index `p` vanishes in its residue
+/-- *The place at infinity is wild*: its ramification index {lean}`p` vanishes in its residue
 field. -/
 theorem isWild_of_restrict_eq_infty (hP : P.restrict k (RatFunc k) = Place.infty k) :
     Place.IsWild k (RatFunc k) P :=
@@ -218,8 +225,8 @@ theorem isWild_of_restrict_eq_infty (hP : P.restrict k (RatFunc k) = Place.infty
     (genY_pow_sub_genY k p m)
     (by rw [hP]; exact ⟨0, reduced_pole k p hm.out⟩)
 
-/-- **The different exponent at infinity is `(p - 1) (m + 1)`**, the conductor computation for a
-reduced pole of order `m`. -/
+/-- *The different exponent at infinity is $`(p - 1) (m + 1)`*, the conductor computation for a
+reduced pole of order {lean}`m`. -/
 theorem differentExponent_eq_of_restrict_eq_infty
     (hP : P.restrict k (RatFunc k) = Place.infty k) :
     Place.differentExponent k (RatFunc k) P = (p - 1) * (m + 1) :=
@@ -228,8 +235,8 @@ theorem differentExponent_eq_of_restrict_eq_infty
     (genY_pow_sub_genY k p m) (w := 0) (by rw [hP]; exact ord_infty_sub k p m)
     (by rw [hP]; exact (reduced_pole k p hm.out).2)
 
-/-- **The tame different theorem fails at infinity**: the different exponent `d` is at least the
-ramification index `e`, so `e ≠ d + 1`, unlike at every tame place. -/
+/-- *The tame different theorem fails at infinity*: the different exponent $`d` is at least the
+ramification index $`e`, so $`e \ne d + 1`, unlike at every tame place. -/
 theorem ramificationIdx_le_differentExponent_of_restrict_eq_infty
     (hP : P.restrict k (RatFunc k) = Place.infty k) :
     Place.ramificationIdx (RatFunc k) P ≤ Place.differentExponent k (RatFunc k) P :=
@@ -237,7 +244,7 @@ theorem ramificationIdx_le_differentExponent_of_restrict_eq_infty
     (isWild_of_restrict_eq_infty hP)
 
 variable (k p m) in
-/-- **There is exactly one place over infinity, and it has degree one.** -/
+/-- *There is exactly one place over infinity, and it has degree one.* -/
 theorem existsUnique_restrict_eq_infty :
     ∃ P : Place k (FunctionField k p m), P.restrict k (RatFunc k) = Place.infty k ∧
       P.degree = 1 ∧ ∀ Q : Place k (FunctionField k p m),
@@ -261,7 +268,7 @@ section Finite
 
 variable {k p m} {P : Place k (FunctionField k p m)}
 
-/-- **The finite places are unramified**: away from infinity `x ^ m` is regular. -/
+/-- *The finite places are unramified*: away from infinity $`x^m` is regular. -/
 theorem ramificationIdx_eq_one_of_restrict_ne_infty
     (hP : P.restrict k (RatFunc k) ≠ Place.infty k) :
     Place.ramificationIdx (RatFunc k) P = 1 :=
@@ -279,8 +286,8 @@ end Finite
 
 /-! ### The different and the genus -/
 
-/-- **The different of `F / k(x)` is `(p - 1) (m + 1) P_∞`**, concentrated at the unique place
-over infinity. -/
+/-- *The different of $`F / k(x)` is $`(p - 1) (m + 1) P_{\infty}`*, concentrated at the unique
+place over infinity. -/
 theorem different_eq {P : Place k (FunctionField k p m)}
     (hP : P.restrict k (RatFunc k) = Place.infty k) :
     Divisor.different k (FunctionField k p m) (IsFunctionField.ratFunc k) =
@@ -294,8 +301,8 @@ theorem different_eq {P : Place k (FunctionField k p m)}
   · rw [differentExponent_eq_zero_of_restrict_ne_infty hR,
       WeilDivisor.coeff_ofPoint_of_ne (fun h : R = P ↦ hR (h ▸ hP)), mul_zero, Nat.cast_zero]
 
-/-- **The tame different of `F / k(x)` is only `(p - 1) P_∞`**: the tame count `e - 1` misses the
-wild part of the different. -/
+/-- *The tame different of $`F / k(x)` is only $`(p - 1) P_{\infty}`*: the tame count $`e - 1`
+misses the wild part of the different. -/
 theorem tameDifferent_eq {P : Place k (FunctionField k p m)}
     (hP : P.restrict k (RatFunc k) = Place.infty k) :
     Divisor.tameDifferent k (FunctionField k p m) (IsFunctionField.ratFunc k) =
@@ -313,7 +320,7 @@ theorem tameDifferent_eq {P : Place k (FunctionField k p m)}
       WeilDivisor.coeff_ofPoint_of_ne (fun h : R = P ↦ hR (h ▸ hP))]
     simp
 
-/-- The different of `F / k(x)` has degree `(p - 1) (m + 1)`. -/
+/-- The different of $`F / k(x)` has degree $`(p - 1) (m + 1)`. -/
 theorem degree_different :
     Divisor.degree (Divisor.different k (FunctionField k p m) (IsFunctionField.ratFunc k)) =
       (p - 1 : ℤ) * (m + 1) := by
@@ -322,8 +329,8 @@ theorem degree_different :
   push_cast [(Fact.out : p.Prime).one_le]
   ring
 
-/-- **The genus of `y ^ p - y = x ^ m` is `(p - 1) (m - 1) / 2`**: the Hurwitz genus formula over
-`k(x)` with the different `(p - 1) (m + 1) P_∞`. -/
+/-- *The genus of $`y^p - y = x^m` is $`(p - 1) (m - 1) / 2`*: the Hurwitz genus formula over
+$`k(x)` with the different $`(p - 1) (m + 1) P_{\infty}`. -/
 theorem two_mul_genus :
     2 * genus k (FunctionField k p m) = (p - 1) * (m - 1) := by
   have h := two_mul_genus_eq_of_exists_reduced_artinSchreier_pole_ratFunc p
@@ -336,8 +343,8 @@ theorem two_mul_genus :
 
 /-! ### The two classical instances -/
 
-/-- **`y ^ 2 - y = x ^ 3` in characteristic two has genus one.** Its different `4 P_∞` is wild:
-with the tame count `P_∞` instead, the Hurwitz formula would read `2 g - 2 = -3`. -/
+/-- *$`y^2 - y = x^3` in characteristic two has genus one.* Its different $`4 P_{\infty}` is wild:
+with the tame count $`P_{\infty}` instead, the Hurwitz formula would read $`2 g - 2 = -3`. -/
 theorem genus_functionField_two_three [CharP k 2] :
     haveI : Fact (¬ 2 ∣ 3) := ⟨by decide⟩
     genus k (FunctionField k 2 3) = 1 := by
@@ -345,7 +352,7 @@ theorem genus_functionField_two_three [CharP k 2] :
   have h := two_mul_genus k 2 3
   omega
 
-/-- **`y ^ p - y = x ^ 2` has genus `(p - 1) / 2`** for an odd prime `p`. -/
+/-- *$`y^p - y = x^2` has genus $`(p - 1) / 2`* for an odd prime {lean}`p`. -/
 theorem two_mul_genus_functionField_two (hp : p ≠ 2) :
     haveI : Fact (¬ p ∣ 2) :=
       ⟨fun h ↦ hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp h)⟩

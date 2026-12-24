@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Quaternion
 public import Mathlib.Tactic.FunProp
 public import TauCeti.Topology.VectorBundle.Projectivization.Basic
 
+set_option doc.verso true
+
 /-!
 # Fibres and degenerate cases of Hermitian projective bundles
 

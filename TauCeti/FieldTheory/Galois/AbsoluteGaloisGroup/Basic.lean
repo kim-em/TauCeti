@@ -14,60 +14,64 @@ public import TauCeti.FieldTheory.Galois.FixedField
 public import TauCeti.FieldTheory.IntermediateField.Algebraic
 public import TauCeti.FieldTheory.IntermediateField.Lift
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute Galois group of a field, taken at its separable closure
 
-For a normal extension `E/F` an automorphism of `E` is determined by, and determined on, the
-separable closure of `F` in `E`: restriction
+For a normal extension $`E/F` an automorphism of $`E` is determined by, and determined on, the
+separable closure of $`F` in $`E`: restriction
 
-```
-Gal(E/F) → Gal(separableClosure F E / F)
-```
+$$`\operatorname{Gal}(E/F) \to \operatorname{Gal}(\operatorname{separableClosure}(F, E) / F)`
 
-is an isomorphism of topological groups, `TauCeti.separableClosureRestrictEquiv`. Specialised to
-`E = AlgebraicClosure F` this identifies Mathlib's `Field.absoluteGaloisGroup F`, defined through
-the algebraic closure, with `TauCeti.AbsoluteGaloisGroup F = Gal(SeparableClosure F / F)`, which is
-the carrier every Galois-cohomological statement is written against.
+is an isomorphism of topological groups, {forward}`TauCeti.separableClosureRestrictEquiv`.
+Specialised to $`E = \operatorname{AlgebraicClosure}(F)` this identifies Mathlib's
+{name}`Field.absoluteGaloisGroup` of $`F`, defined through the algebraic closure, with
+{forward}`TauCeti.AbsoluteGaloisGroup` of $`F`, that is
+$`\operatorname{Gal}(\operatorname{SeparableClosure}(F) / F)`, which is the carrier every
+Galois-cohomological statement is written against.
 
 Which of the two closures is used is not a matter of taste.
-`TauCeti.mem_perfectClosure_iff_fixed` says
-that the elements of a normal `E/F` fixed by every `F`-automorphism are exactly the elements purely
-inseparable over `F`. So for an imperfect `F` the fixed field of `Field.absoluteGaloisGroup F` is
-the purely inseparable closure of `F` and not `F` itself, while over the separable closure
-`InfiniteGalois.mem_range_algebraMap_iff_fixed` gives the fixed field `F` that a Galois descent
-argument needs. The two groups are nonetheless the same topological group, which is what lets a
-property of the group and its topology alone be read off for one from the other.
+{forward}`TauCeti.mem_perfectClosure_iff_fixed` says that the elements of a normal $`E/F` fixed by
+every $`F`-automorphism are exactly the elements purely inseparable over $`F`. So for an imperfect
+$`F` the fixed field of {name}`Field.absoluteGaloisGroup` of $`F` is the purely inseparable
+closure of $`F` and not $`F` itself, while over the separable closure
+{name}`InfiniteGalois.mem_range_algebraMap_iff_fixed` gives the fixed field $`F` that a Galois
+descent argument needs. The two groups are nonetheless the same topological group, which is what
+lets a property of the group and its topology alone be read off for one from the other.
 
 Only such properties transport along the isomorphism as they stand; a statement mentioning the
-extension, its intermediate fields or the action on `E` has to be translated first. Both happen
-here. Compactness of a Galois group is transported unchanged, so `Gal(E/F)` is profinite for `E/F`
-merely normal. The fundamental theorem is translated: the closed subgroups of `Gal(E/F)` are the
-fixing subgroups, and they correspond to the intermediate fields of `separableClosure F E / F`.
-Intermediate fields of `E` outside the separable closure are not seen by any fixing subgroup, by
-`IntermediateField.fixingSubgroup_inf_separableClosure`, which is why the correspondence is
+extension, its intermediate fields or the action on $`E` has to be translated first. Both happen
+here. Compactness of a Galois group is transported unchanged, so $`\operatorname{Gal}(E/F)` is
+profinite for $`E/F` merely normal. The fundamental theorem is translated: the closed subgroups of
+$`\operatorname{Gal}(E/F)` are the fixing subgroups, and they correspond to the intermediate fields
+of $`\operatorname{separableClosure}(F, E) / F`. Intermediate fields of $`E` outside the separable
+closure are not seen by any fixing subgroup, by
+{name}`IntermediateField.fixingSubgroup_inf_separableClosure`, which is why the correspondence is
 indexed by the separable closure.
 
 ## Main definitions and results
 
-* `TauCeti.AbsoluteGaloisGroup K`: the automorphisms of a separable closure of `K`.
-* `TauCeti.separableClosureRestrictEquiv`: restriction to the separable closure is an isomorphism
-  of topological groups, for any normal extension.
-* `IntermediateField.fixingSubgroupSeparableClosureRestrictEquiv`: restriction identifies the
-  fixing subgroups of a separable intermediate field in the extension and its separable closure.
-* `TauCeti.absoluteGaloisGroupRestrictEquiv`: its specialisation comparing
-  `Field.absoluteGaloisGroup K` with `TauCeti.AbsoluteGaloisGroup K`.
-* `IntermediateField.fixedField_fixingSubgroup_inf_separableClosure`: an intermediate field
+* {forward}`TauCeti.AbsoluteGaloisGroup` of $`K`: the automorphisms of a separable closure of $`K`.
+* {forward}`TauCeti.separableClosureRestrictEquiv`: restriction to the separable closure is an
+  isomorphism of topological groups, for any normal extension.
+* {forward}`IntermediateField.fixingSubgroupSeparableClosureRestrictEquiv`: restriction identifies
+  the fixing subgroups of a separable intermediate field in the extension and its separable closure.
+* {forward}`TauCeti.absoluteGaloisGroupRestrictEquiv`: its specialisation comparing
+  {name}`Field.absoluteGaloisGroup` of $`K` with {forward}`TauCeti.AbsoluteGaloisGroup` of $`K`.
+* {forward}`IntermediateField.fixedField_fixingSubgroup_inf_separableClosure`: an intermediate field
   inside the separable closure is the separable part of the fixed field of its fixing subgroup.
-* `TauCeti.fixingSubgroup_fixedField`: every closed subgroup is a fixing subgroup.
-* `TauCeti.intermediateFieldEquivClosedSubgroup`: the fundamental theorem of Galois theory for a
-  normal extension.
-* `TauCeti.mem_perfectClosure_iff_fixed`: the fixed field of `Gal(E/F)` for a normal
-  extension `E/F` is the relative perfect closure of `F` in `E`.
+* {forward}`TauCeti.fixingSubgroup_fixedField`: every closed subgroup is a fixing subgroup.
+* {forward}`TauCeti.intermediateFieldEquivClosedSubgroup`: the fundamental theorem of Galois theory
+  for a normal extension.
+* {forward}`TauCeti.mem_perfectClosure_iff_fixed`: the fixed field of $`\operatorname{Gal}(E/F)` for
+  a normal extension $`E/F` is the relative perfect closure of $`F` in $`E`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. VI §1, for the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. VI §1, for the
   convention that the absolute Galois group of a field is taken at its separable closure.
 -/
 
@@ -86,9 +90,10 @@ variable [Normal F E]
 /-! ### Restriction to the separable closure -/
 
 omit [Normal F E] in
-/-- An `F`-automorphism of an algebraic extension `E/F` that is the identity on the separable
-closure is the identity: the remaining extension is purely inseparable. Normality of the
-separable closure is needed to form `restrictNormalHom`; `E/F` itself need not be normal. -/
+/-- An {lean}`F`-automorphism of an algebraic extension $`E/F` that is the identity on the separable
+closure is the identity: the remaining extension is purely inseparable. Normality of the separable
+closure is needed to form {name (full := AlgEquiv.restrictNormalHom)}`restrictNormalHom`; $`E/F`
+itself need not be normal. -/
 theorem _root_.AlgEquiv.restrictNormalHom_separableClosure_injective
     [Algebra.IsAlgebraic F E] [Normal F (separableClosure F E)] :
     Function.Injective
@@ -103,14 +108,14 @@ theorem _root_.AlgEquiv.restrictNormalHom_separableClosure_injective
 variable {F E}
 
 omit [Normal F E] in
-/-- A homomorphism into `Gal(E/F)` lifting the automorphisms of the separable closure is
-continuous.
+/-- A homomorphism into $`\operatorname{Gal}(E/F)` lifting the automorphisms of the separable
+closure is continuous.
 
-This is the criterion the inverse of `separableClosureRestrictEquiv` is checked against, and it is
-where the topologies are compared: the fixing subgroup of a finite subextension `M` of `E` is
-pulled back to the fixing subgroup of `M ∩ separableClosure F E`, which by
-`IntermediateField.fixingSubgroup_inf_separableClosure` cuts out the same automorphisms of `E`
-as `M` does. -/
+This is the criterion the inverse of {forward}`separableClosureRestrictEquiv` is checked against,
+and it is where the topologies are compared: the fixing subgroup of a finite subextension $`M` of
+{lean}`E` is pulled back to the fixing subgroup of $`M \cap \operatorname{separableClosure}(F, E)`,
+which by {name}`IntermediateField.fixingSubgroup_inf_separableClosure` cuts out the same
+automorphisms of {lean}`E` as $`M` does. -/
 private theorem continuous_of_algebraMap_comm (s : Gal(separableClosure F E/F) → Gal(E/F))
     (hmul : ∀ a b, s (a * b) = s a * s b)
     (hs : ∀ (τ : Gal(separableClosure F E/F)) (y : separableClosure F E),
@@ -137,18 +142,18 @@ private theorem continuous_of_algebraMap_comm (s : Gal(separableClosure F E/F) �
 
 variable (F E)
 
-/-- Restriction to the separable closure as a group isomorphism, for a normal extension `E/F`.
+/-- Restriction to the separable closure as a group isomorphism, for a normal extension $`E/F`.
 
-This is the underlying multiplicative equivalence of `separableClosureRestrictEquiv`, named so
-that the structure field and the inverse-continuity proof below refer to one and the same term
+This is the underlying multiplicative equivalence of {forward}`separableClosureRestrictEquiv`, named
+so that the structure field and the inverse-continuity proof below refer to one and the same term
 rather than to two separately built copies identified by definitional unfolding. -/
 private def separableClosureRestrictMulEquiv : Gal(E/F) ≃* Gal(separableClosure F E/F) :=
   MulEquiv.ofBijective (AlgEquiv.restrictNormalHom (separableClosure F E))
     ⟨AlgEquiv.restrictNormalHom_separableClosure_injective F E,
       AlgEquiv.restrictNormalHom_surjective E⟩
 
-/-- **Restriction to the separable closure is an isomorphism of topological groups**
-`Gal(E/F) ≃ₜ* Gal(separableClosure F E / F)`, for a normal extension `E/F`. -/
+/-- *Restriction to the separable closure is an isomorphism of topological groups*
+{lean}`Gal(E/F) ≃ₜ* Gal(separableClosure F E / F)`, for a normal extension $`E/F`. -/
 def separableClosureRestrictEquiv : Gal(E/F) ≃ₜ* Gal(separableClosure F E/F) where
   __ := separableClosureRestrictMulEquiv F E
   continuous_toFun := InfiniteGalois.restrictNormalHom_continuous _
@@ -160,15 +165,16 @@ def separableClosureRestrictEquiv : Gal(E/F) ≃ₜ* Gal(separableClosure F E/F)
 
 variable {F E}
 
-/-- The isomorphism `separableClosureRestrictEquiv` is the restriction map
-`AlgEquiv.restrictNormalHom`, which is what identifies it with the map Mathlib's API is about. -/
+/-- The isomorphism {name}`separableClosureRestrictEquiv` is the restriction map
+{name}`AlgEquiv.restrictNormalHom`, which is what identifies it with the map Mathlib's API is about.
+-/
 theorem separableClosureRestrictEquiv_apply (σ : Gal(E/F)) :
     separableClosureRestrictEquiv F E σ = AlgEquiv.restrictNormalHom (separableClosure F E) σ :=
   (rfl)
 
-/-- In a normal extension `E/F`, if `M` is contained in `separableClosure F E`, restriction to
-`separableClosure F E` identifies the subgroup fixing `M` with the subgroup fixing the intermediate
-field `restrict hM` inside that closure. -/
+/-- In a normal extension $`E/F`, if {lean}`M` is contained in {lean}`separableClosure F E`,
+restriction to {lean}`separableClosure F E` identifies the subgroup fixing {lean}`M` with the
+subgroup fixing the intermediate field {lean}`IntermediateField.restrict hM` inside that closure. -/
 def _root_.IntermediateField.fixingSubgroupSeparableClosureRestrictEquiv
     (M : IntermediateField F E) (hM : M ≤ separableClosure F E) :
     ↥M.fixingSubgroup ≃ₜ* ↥(IntermediateField.restrict hM).fixingSubgroup :=
@@ -203,15 +209,16 @@ theorem _root_.IntermediateField.fixingSubgroupSeparableClosureRestrictEquiv_sym
     ((M.fixingSubgroupSeparableClosureRestrictEquiv hM).symm g : Gal(E/F)) =
       (separableClosureRestrictEquiv F E).symm g := by
   exact ContinuousMulEquiv.coe_ofSubgroups_symm_apply _ _ _
-/-- Restricting `σ : Gal(E/F)` to the separable closure does not move elements: the image of
-`x ∈ separableClosure F E` under `separableClosureRestrictEquiv F E σ` is `σ x`, computed in `E`. -/
+/-- Restricting $`\sigma : \operatorname{Gal}(E/F)` to the separable closure does not move elements:
+the image of $`x \in \operatorname{separableClosure}(F, E)` under
+{lean}`separableClosureRestrictEquiv F E σ` is {lean}`σ x`, computed in {lean}`E`. -/
 @[simp]
 theorem coe_separableClosureRestrictEquiv_apply (σ : Gal(E/F)) (x : separableClosure F E) :
     (separableClosureRestrictEquiv F E σ x : E) = σ x :=
   AlgEquiv.restrictNormal_commutes _ _ x
 
-/-- The automorphism of `E` extending `τ : Gal(separableClosure F E/F)` agrees with `τ` on the
-separable closure. -/
+/-- The automorphism of {lean}`E` extending {lean}`τ : Gal(separableClosure F E/F)` agrees with
+{lean}`τ` on the separable closure. -/
 @[simp]
 theorem separableClosureRestrictEquiv_symm_apply_coe (τ : Gal(separableClosure F E/F))
     (x : separableClosure F E) :
@@ -223,9 +230,9 @@ theorem separableClosureRestrictEquiv_symm_apply_coe (τ : Gal(separableClosure 
 
 variable (F E)
 
-/-- **The Galois group of a normal extension is compact**, hence, the Krull topology being
-totally separated, a profinite group: `ProfiniteGrp.of Gal(E/F)`. Mathlib has compactness for a
-Galois extension, and restriction to the separable closure carries it over. -/
+/-- *The Galois group of a normal extension is compact*, hence, the Krull topology being totally
+separated, a profinite group: {lean}`ProfiniteGrp.of Gal(E/F)`. Mathlib has compactness for a Galois
+extension, and restriction to the separable closure carries it over. -/
 instance : CompactSpace Gal(E/F) :=
   (separableClosureRestrictEquiv F E).toHomeomorph.symm.compactSpace
 
@@ -233,12 +240,12 @@ variable {F E}
 
 /-! ### The Galois correspondence -/
 
-/-- **An intermediate field of the separable closure is the part of the fixed field of its fixing
-subgroup that lies in the separable closure.** The fixed field itself can be larger, because a
-fixing subgroup does not see the purely inseparable elements of `E` outside the separable closure;
-in the extreme case `M = ⊥` it is all of `perfectClosure F E`, by
-`TauCeti.mem_perfectClosure_iff_fixed`. It is the intersection that is pinned down here, and that
-is what makes the correspondence below an order isomorphism. -/
+/-- *An intermediate field of the separable closure is the part of the fixed field of its fixing
+subgroup that lies in the separable closure.* The fixed field itself can be larger, because a fixing
+subgroup does not see the purely inseparable elements of {lean}`E` outside the separable closure; in
+the extreme case $`M = \bot` it is all of {lean}`perfectClosure F E`, by
+{forward}`TauCeti.mem_perfectClosure_iff_fixed`. It is the intersection that is pinned down here,
+and that is what makes the correspondence below an order isomorphism. -/
 theorem _root_.IntermediateField.fixedField_fixingSubgroup_lift_inf_separableClosure
     (M : IntermediateField F (separableClosure F E)) :
     IntermediateField.fixedField (IntermediateField.lift M).fixingSubgroup ⊓
@@ -249,11 +256,11 @@ theorem _root_.IntermediateField.fixedField_fixingSubgroup_lift_inf_separableClo
     Subgroup.map_comap_eq_self_of_surjective (AlgEquiv.restrictNormalHom_surjective E),
     InfiniteGalois.fixedField_fixingSubgroup]
 
-/-- **An intermediate field of `E` inside the separable closure is the separable part of the fixed
-field of its fixing subgroup.** This is
-`IntermediateField.fixedField_fixingSubgroup_lift_inf_separableClosure` for a field given as an
-intermediate field of `E` rather than of the separable closure; it applies, for instance, to any
-intermediate field that is separable over `F`, by `le_separableClosure`. -/
+/-- *An intermediate field of {lean}`E` inside the separable closure is the separable part of the
+fixed field of its fixing subgroup.* This is
+{name}`IntermediateField.fixedField_fixingSubgroup_lift_inf_separableClosure` for a field given as
+an intermediate field of {lean}`E` rather than of the separable closure; it applies, for instance,
+to any intermediate field that is separable over {lean}`F`, by {name}`le_separableClosure`. -/
 theorem _root_.IntermediateField.fixedField_fixingSubgroup_inf_separableClosure
     {M : IntermediateField F E} (hM : M ≤ separableClosure F E) :
     IntermediateField.fixedField M.fixingSubgroup ⊓ separableClosure F E = M := by
@@ -261,8 +268,8 @@ theorem _root_.IntermediateField.fixedField_fixingSubgroup_inf_separableClosure
     IntermediateField.fixedField_fixingSubgroup_lift_inf_separableClosure
       (IntermediateField.restrict hM)
 
-/-- For a separable intermediate field `N` of a normal extension, containment in an arbitrary
-intermediate field `M` is equivalent to reverse containment of their fixing subgroups. -/
+/-- For a separable intermediate field {lean}`N` of a normal extension, containment in an arbitrary
+intermediate field {lean}`M` is equivalent to reverse containment of their fixing subgroups. -/
 theorem _root_.IntermediateField.fixingSubgroup_le_iff_of_le_separableClosure
     {M N : IntermediateField F E} (hN : N ≤ separableClosure F E) :
     M.fixingSubgroup ≤ N.fixingSubgroup ↔ N ≤ M := by
@@ -278,8 +285,8 @@ theorem _root_.IntermediateField.fixingSubgroup_le_iff_of_le_separableClosure
     _ = M ⊓ separableClosure F E := hM
     _ ≤ M := inf_le_left
 
-/-- **A closed subgroup of `Gal(E/F)` is the fixing subgroup of its fixed field**, for `E/F`
-normal. -/
+/-- *A closed subgroup of $`\operatorname{Gal}(E/F)` is the fixing subgroup of its fixed field*, for
+$`E/F` normal. -/
 theorem fixingSubgroup_fixedField {H : Subgroup Gal(E/F)}
     (hH : IsClosed (H : Set Gal(E/F))) :
     (IntermediateField.fixedField H).fixingSubgroup = H := by
@@ -296,10 +303,11 @@ theorem fixingSubgroup_fixedField {H : Subgroup Gal(E/F)}
     Subgroup.comap_map_eq_self_of_injective
       (AlgEquiv.restrictNormalHom_separableClosure_injective F E)]
 
-/-- **The fundamental theorem of Galois theory in the ambient model.** For a normal extension
-`E/F` the closed subgroups of `Gal(E/F)` correspond, inclusion-reversingly, to the intermediate
-fields of the separable closure `separableClosure F E / F`; an intermediate field of `E` outside
-the separable closure has the same fixing subgroup as its separable part. -/
+/-- *The fundamental theorem of Galois theory in the ambient model.* For a normal extension $`E/F`
+the closed subgroups of $`\operatorname{Gal}(E/F)` correspond, inclusion-reversingly, to the
+intermediate fields of the separable closure $`\operatorname{separableClosure}(F, E) / F`; an
+intermediate field of {lean}`E` outside the separable closure has the same fixing subgroup as its
+separable part. -/
 def intermediateFieldEquivClosedSubgroup :
     IntermediateField F (separableClosure F E) ≃o (ClosedSubgroup Gal(E/F))ᵒᵈ where
   toFun M := ⟨(IntermediateField.lift M).fixingSubgroup,
@@ -342,9 +350,10 @@ theorem intermediateFieldEquivClosedSubgroup_symm_apply (H : ClosedSubgroup Gal(
 
 /-! ### The fixed field of a normal extension -/
 
-/-- **The fixed field of `Gal(E/F)` for a normal extension `E/F` is the relative perfect closure**
-of `F` in `E`, and not `F`. The two agree exactly when `E/F` has no nontrivial purely inseparable
-part, so for `E` an algebraic closure they agree exactly when `F` is perfect. -/
+/-- *The fixed field of $`\operatorname{Gal}(E/F)` for a normal extension $`E/F` is the relative
+perfect closure* of {lean}`F` in {lean}`E`, and not {lean}`F`. The two agree exactly when $`E/F` has
+no nontrivial purely inseparable part, so for {lean}`E` an algebraic closure they agree exactly when
+{lean}`F` is perfect. -/
 theorem mem_perfectClosure_iff_fixed {x : E} :
     x ∈ perfectClosure F E ↔ ∀ σ : Gal(E/F), σ x = x := by
   have hSq : ExpChar (separableClosure F E) (ringExpChar F) :=
@@ -373,51 +382,55 @@ end Normal
 
 variable (K : Type*) [Field K]
 
-/-- The absolute Galois group of `K`: the group of automorphisms of a separable closure of `K`.
+/-- The absolute Galois group of {lean}`K`: the group of automorphisms of a separable closure of
+{lean}`K`.
 
-This, rather than Mathlib's `Field.absoluteGaloisGroup`, is the group Galois cohomology is stated
-at, because it is `Kˢ` and not an algebraic closure whose invariants are `K` for every `K`. It is
-an abbreviation so that the Krull topology, the profinite structure and the action on `Kˢ` are the
-ones Mathlib already provides for `Gal(E/F)`; `absoluteGaloisGroupRestrictEquiv` compares it with
-`Field.absoluteGaloisGroup`. -/
+This, rather than Mathlib's {name}`Field.absoluteGaloisGroup`, is the group Galois cohomology is
+stated at, because it is $`K^s` and not an algebraic closure whose invariants are {lean}`K` for
+every {lean}`K`. It is an abbreviation so that the Krull topology, the profinite structure and the
+action on $`K^s` are the ones Mathlib already provides for $`\operatorname{Gal}(E/F)`;
+{forward}`absoluteGaloisGroupRestrictEquiv` compares it with {name}`Field.absoluteGaloisGroup`. -/
 abbrev AbsoluteGaloisGroup := Gal(SeparableClosure K/K)
 
-/-- **Mathlib's absolute Galois group and `AbsoluteGaloisGroup` are the same topological group**:
-restricting an automorphism of an algebraic closure of `K` to the separable closure is an
-isomorphism `Field.absoluteGaloisGroup K ≃ₜ* AbsoluteGaloisGroup K`.
+/-- *Mathlib's absolute Galois group and {name}`AbsoluteGaloisGroup` are the same topological
+group*: restricting an automorphism of an algebraic closure of {lean}`K` to the separable closure is
+an isomorphism {lean}`Field.absoluteGaloisGroup K ≃ₜ* AbsoluteGaloisGroup K`.
 
-Its forward map is restriction, `absoluteGaloisGroupRestrictEquiv_apply`, and both directions are
-computed on elements of `SeparableClosure K` by `coe_absoluteGaloisGroupRestrictEquiv_apply` and
-`absoluteGaloisGroupRestrictEquiv_symm_apply_coe`. Those lemmas are stated on applications rather
-than on the isomorphisms themselves, because `Field.absoluteGaloisGroup K` carries its own derived
-group and topology instances, so an equation between the isomorphisms is not usable by `rw`.
-Closed subgroups and their normal quotients transport along this comparison through
-`ContinuousMulEquiv.closedSubgroupOrderIso` and `ContinuousMulEquiv.quotientCongr`. -/
+Its forward map is restriction, {forward}`absoluteGaloisGroupRestrictEquiv_apply`, and both
+directions are computed on elements of {lean}`SeparableClosure K` by
+{forward}`coe_absoluteGaloisGroupRestrictEquiv_apply` and
+{forward}`absoluteGaloisGroupRestrictEquiv_symm_apply_coe`. Those lemmas are stated on applications
+rather than on the isomorphisms themselves, because {lean}`Field.absoluteGaloisGroup K` carries its
+own derived group and topology instances, so an equation between the isomorphisms is not usable by
+{tactic}`rw`. Closed subgroups and their normal quotients transport along this comparison through
+{name}`ContinuousMulEquiv.closedSubgroupOrderIso` and {name}`ContinuousMulEquiv.quotientCongr`. -/
 def absoluteGaloisGroupRestrictEquiv :
     Field.absoluteGaloisGroup K ≃ₜ* AbsoluteGaloisGroup K :=
   separableClosureRestrictEquiv K (AlgebraicClosure K)
 
-/-- The comparison isomorphism is the restriction map `AlgEquiv.restrictNormalHom`, which is what
-identifies it with the map Mathlib's API is about. -/
+/-- The comparison isomorphism is the restriction map {name}`AlgEquiv.restrictNormalHom`, which is
+what identifies it with the map Mathlib's API is about. -/
 theorem absoluteGaloisGroupRestrictEquiv_apply (σ : Gal(AlgebraicClosure K/K)) :
     absoluteGaloisGroupRestrictEquiv K σ =
       AlgEquiv.restrictNormalHom (separableClosure K (AlgebraicClosure K)) σ :=
   (rfl)
 
-/-- An automorphism of an algebraic closure of `K` and its image in `AbsoluteGaloisGroup K` take
-the same value on an element of `SeparableClosure K`, computed in the algebraic closure. -/
+/-- An automorphism of an algebraic closure of {lean}`K` and its image in
+{lean}`AbsoluteGaloisGroup K` take the same value on an element of {lean}`SeparableClosure K`,
+computed in the algebraic closure. -/
 @[simp]
 theorem coe_absoluteGaloisGroupRestrictEquiv_apply (σ : Gal(AlgebraicClosure K/K))
     (x : SeparableClosure K) :
     (absoluteGaloisGroupRestrictEquiv K σ x : AlgebraicClosure K) = σ x :=
   coe_separableClosureRestrictEquiv_apply _ x
 
-/-- The automorphism of `AlgebraicClosure K` extending `τ : AbsoluteGaloisGroup K` agrees with `τ`
-on `SeparableClosure K`; this is what computes the inverse of the comparison isomorphism.
+/-- The automorphism of {lean}`AlgebraicClosure K` extending {lean}`τ : AbsoluteGaloisGroup K`
+agrees with {lean}`τ` on {lean}`SeparableClosure K`; this is what computes the inverse of the
+comparison isomorphism.
 
 The coercion to a function carries its type argument explicitly because
-`Field.absoluteGaloisGroup K` is a plain definition, so elaboration does not see an element of it
-as a function on `AlgebraicClosure K` on its own. -/
+{lean}`Field.absoluteGaloisGroup K` is a plain definition, so elaboration does not see an element of
+it as a function on {lean}`AlgebraicClosure K` on its own. -/
 @[simp]
 theorem absoluteGaloisGroupRestrictEquiv_symm_apply_coe (τ : AbsoluteGaloisGroup K)
     (x : SeparableClosure K) :
@@ -425,13 +438,14 @@ theorem absoluteGaloisGroupRestrictEquiv_symm_apply_coe (τ : AbsoluteGaloisGrou
         (x : AlgebraicClosure K) = (τ x : AlgebraicClosure K) :=
   separableClosureRestrictEquiv_symm_apply_coe _ x
 
-/-- `Field.absoluteGaloisGroup K` is compact. It is a type of its own rather than a notation for
-`Gal(AlgebraicClosure K/K)`, so the instance has to be transported by hand. -/
+/-- {lean}`Field.absoluteGaloisGroup K` is compact. It is a type of its own rather than a notation
+for {lean}`Gal(AlgebraicClosure K/K)`, so the instance has to be transported by hand. -/
 instance : CompactSpace (Field.absoluteGaloisGroup K) :=
   inferInstanceAs (CompactSpace Gal(AlgebraicClosure K/K))
 
-/-- `Field.absoluteGaloisGroup K` is totally separated, hence totally disconnected and Hausdorff.
-With compactness this makes it a profinite group, `ProfiniteGrp.of (Field.absoluteGaloisGroup K)`.
+/-- {lean}`Field.absoluteGaloisGroup K` is totally separated, hence totally disconnected and
+Hausdorff. With compactness this makes it a profinite group,
+{lean}`ProfiniteGrp.of (Field.absoluteGaloisGroup K)`.
 -/
 instance : TotallySeparatedSpace (Field.absoluteGaloisGroup K) :=
   inferInstanceAs (TotallySeparatedSpace Gal(AlgebraicClosure K/K))

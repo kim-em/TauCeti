@@ -7,38 +7,50 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of completed function fields
 
-If `P'` lies over `P` in an algebraic extension `F' / F`, the embedding of fields extends
-uniquely to a continuous ring homomorphism `P.Completion →+* P'.Completion`. The
-extended valuation is the original completed valuation raised to the ramification index
-(`valuation_completionExtension`, `ord_completionExtension`), so completion preserves the
-ramification index `e(P' ∣ P)` (`ramificationIdx_completionPlace`). The induced algebra structure
-makes the completed extension available for local Galois theory.
+If $`P'` lies over $`P` in an algebraic extension $`F' / F`, the embedding of fields extends
+uniquely to a continuous ring homomorphism from the completion at $`P` to the completion at
+$`P'`. The extended valuation is the original completed valuation raised to the ramification index
+({forward (full := TauCeti.Place.valuation_completionExtension)}`valuation_completionExtension`,
+{forward (full := TauCeti.Place.ord_completionExtension)}`ord_completionExtension`), so completion
+preserves the ramification index $`e(P' \mid P)`
+({forward (full := TauCeti.Place.ramificationIdx_completionPlace)}`ramificationIdx_completionPlace`).
+The induced algebra structure makes the completed extension available for local Galois theory.
 
-The algebra structure is explicit, since choosing different places above `P` gives different
-completed extensions. Install `completionExtensionAlgebra` locally. When the constant fields
-agree, `isScalarTower_completionExtensionAlgebra` also identifies the original constant action
-through the completed extension. The completed extension restricts to an injective local
-homomorphism `completionIntegersExtension` of completed valuation rings, whose algebra
-`completionIntegersExtensionAlgebra` is likewise installed locally and makes `𝒪̂_{P'}` a
-torsion-free `𝒪̂_P`-subalgebra of `F̂_{P'}` (`isScalarTower_completionIntegersExtensionAlgebra`,
-`isTorsionFree_completionIntegers`).
+The algebra structure is explicit, since choosing different places above $`P` gives different
+completed extensions. Install
+{forward (full := TauCeti.Place.completionExtensionAlgebra)}`completionExtensionAlgebra` locally.
+When the constant fields agree,
+{forward (full := TauCeti.Place.isScalarTower_completionExtensionAlgebra)}`isScalarTower_completionExtensionAlgebra`
+also identifies the original constant action through the completed extension. The completed
+extension restricts to an injective local homomorphism
+{forward (full := TauCeti.Place.completionIntegersExtension)}`completionIntegersExtension` of
+completed valuation rings, whose algebra
+{forward (full := TauCeti.Place.completionIntegersExtensionAlgebra)}`completionIntegersExtensionAlgebra`
+is likewise installed locally and makes $`\hat{\mathcal{O}}_{P'}` a torsion-free
+$`\hat{\mathcal{O}}_P`-subalgebra of $`\hat{F}_{P'}`
+({forward (full := TauCeti.Place.isScalarTower_completionIntegersExtensionAlgebra)}`isScalarTower_completionIntegersExtensionAlgebra`,
+{forward (full := TauCeti.Place.isTorsionFree_completionIntegers)}`isTorsionFree_completionIntegers`).
 No finiteness, separability, or residue-field assumptions are needed.
 
-The construction uses Mathlib's `UniformSpace.Completion.mapRingHom`. The valuation-extension
-argument follows `IsDedekindDomain.HeightOneSpectrum.valued_adicCompletionExtension` in
-`TauCeti/RingTheory/DedekindDomain/AdicCompletionExtension.lean`, applied directly to the
-intrinsic place completions rather than to an affine Dedekind model. That construction credits
-Michael Stoll's EllipticCurves project and the FLT completion work of Kevin Buzzard, Andrew Yang
-and Matthew Jasper.
+The construction uses Mathlib's {name}`UniformSpace.Completion.mapRingHom`. The valuation-extension
+argument follows
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension")}`IsDedekindDomain.HeightOneSpectrum.valued_adicCompletionExtension`
+in {module -checked}`TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension`, applied directly to
+the intrinsic place completions rather than to an affine Dedekind model. That construction credits
+Michael Stoll's EllipticCurves project and the FLT completion work of Kevin Buzzard, Andrew Yang and
+Matthew Jasper.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Sections I.7 and III.1.
-* J.-P. Serre, *Local Fields*, Chapter II, Section 3.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Sections I.7 and III.1.
+* J.-P. Serre, _Local Fields_, Chapter II, Section 3.
 -/
 
 public section
@@ -77,7 +89,8 @@ private theorem uniformContinuous_withValExtension :
     valuation_algebraMap_restrict k F P', hP, WithVal.apply_ofVal,
     Set.mem_preimage, Set.mem_Iio, Pi.pow_apply] using hx
 
-/-- The unique continuous extension of `F → F'` to the completions at places with `P' ∣ P`. -/
+/-- The unique continuous extension of $`F \to F'` to the completions at places with $`P' \mid P`.
+-/
 noncomputable def completionExtension : P.Completion →+* P'.Completion :=
   UniformSpace.Completion.mapRingHom
     (WithVal.map P.valuation P'.valuation (algebraMap F F'))
@@ -97,7 +110,7 @@ theorem completionExtension_completionEmbedding (x : F) :
 theorem continuous_completionExtension : Continuous (P.completionExtension P' hP) :=
   UniformSpace.Completion.continuous_map
 
-/-- A continuous homomorphism of completed fields is determined by its values on `F`. -/
+/-- A continuous homomorphism of completed fields is determined by its values on {lean}`F`. -/
 theorem eq_completionExtension_of_continuous {f : P.Completion →+* P'.Completion}
     (hf : Continuous f)
     (he : ∀ x : F, f (P.completionEmbedding x) =
@@ -136,7 +149,7 @@ theorem ord_completionExtension (x : P.Completion) :
     WithZero.log_pow, Int.nsmul_eq_mul, mul_neg]
 
 /-- The completed upper field is an algebra over the completed lower field. This explicit
-structure must be installed locally with the chosen proof that `P'` lies over `P`. -/
+structure must be installed locally with the chosen proof that {lean}`P'` lies over {lean}`P`. -/
 @[instance_reducible]
 noncomputable def completionExtensionAlgebra : Algebra P.Completion P'.Completion :=
   (P.completionExtension P' hP).toAlgebra
@@ -159,8 +172,8 @@ theorem ramificationIdx_completionPlace :
         P.ord_completionExtension P' hP x]),
     Valuation.ordIndex_eq_one_of_surjective _ P.completionPlace.valuation_surjective, mul_one]
 
-/-- Through the completed extension, the embedding of `F'` in its completion is semilinear over
-the embedding of `F` in its completion. -/
+/-- Through the completed extension, the embedding of {lean}`F'` in its completion is semilinear
+over the embedding of {lean}`F` in its completion. -/
 theorem completionEmbedding_smul (c : F) (y : F') :
     letI := P.completionExtensionAlgebra P' hP
     P'.completionEmbedding (c • y) = P.completionEmbedding c • P'.completionEmbedding y := by
@@ -178,7 +191,8 @@ theorem completionExtension_algebraMap (c : k) :
 
 section Integers
 
-/-- The completed extension carries the completed valuation ring of `P` into that of `P'`. -/
+/-- The completed extension carries the completed valuation ring of {lean}`P` into that of
+{lean}`P'`. -/
 theorem completionExtension_mem_integers {x : P.Completion}
     (hx : x ∈ P.completionPlace.integers) :
     P.completionExtension P' hP x ∈ P'.completionPlace.integers := by
@@ -218,15 +232,15 @@ instance isLocalHom_completionIntegersExtension :
       completionPlace_valuation, valuation_completionExtension] at hx
     exact (pow_eq_one_iff_left (ramificationIdx_pos F P').ne').mp hx
 
-/-- The completed valuation ring of `P'` is an algebra over the completed valuation ring of `P`.
-Like `TauCeti.Place.completionExtensionAlgebra`, this structure depends on the chosen place over
-`P` and is installed locally. -/
+/-- The completed valuation ring of {lean}`P'` is an algebra over the completed valuation ring of
+{lean}`P`. Like {name}`TauCeti.Place.completionExtensionAlgebra`, this structure depends on the
+chosen place over {lean}`P` and is installed locally. -/
 @[instance_reducible]
 noncomputable def completionIntegersExtensionAlgebra :
     Algebra P.completionPlace.integers P'.completionPlace.integers :=
   (P.completionIntegersExtension P' hP).toAlgebra
 
-/-- The chosen algebra map of completed valuation rings is `completionIntegersExtension`. -/
+/-- The chosen algebra map of completed valuation rings is {name}`completionIntegersExtension`. -/
 theorem algebraMap_completionIntegersExtensionAlgebra :
     letI := P.completionIntegersExtensionAlgebra P' hP
     algebraMap P.completionPlace.integers P'.completionPlace.integers =
@@ -260,7 +274,8 @@ instance isScalarTower_completionIntegersExtensionAlgebra :
     P.algebraMap_completionExtensionAlgebra P' hP, ValuationSubring.algebraMap_apply,
     ValuationSubring.algebraMap_apply, P.coe_algebraMap_completionIntegersExtensionAlgebra P' hP]
 
-/-- The completed valuation ring `𝒪̂_{P'}` is torsion-free over `𝒪̂_P`. -/
+/-- The completed valuation ring $`\hat{\mathcal{O}}_{P'}` is torsion-free over
+$`\hat{\mathcal{O}}_P`. -/
 instance isTorsionFree_completionIntegers :
     letI := P.completionIntegersExtensionAlgebra P' hP
     Module.IsTorsionFree P.completionPlace.integers P'.completionPlace.integers := by

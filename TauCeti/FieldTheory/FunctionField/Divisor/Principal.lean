@@ -12,85 +12,97 @@ public import TauCeti.FieldTheory.FunctionField.Place.Existence
 public import TauCeti.FieldTheory.FunctionField.Place.Zeros
 -- Proof-only: an intermediate field algebraic over an algebraically closed base is trivial.
 import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal divisors of an algebraic function field
 
-The **principal divisor** of a nonzero function `z` of an algebraic function field `F / k` is the
+The *principal divisor* of a nonzero function $`z` of an algebraic function field $`F / k` is the
 finite formal sum
 
-`div z = ∑_P ord_P z · P`
+$`\operatorname{div}(z) = \sum_P \operatorname{ord}_P(z) \cdot P`
 
-of its zeros and poles, weighted by their orders.  It is a finite sum because a function of an
+of its zeros and poles, weighted by their orders. It is a finite sum because a function of an
 algebraic function field has only finitely many zeros and poles
-(`TauCeti.Place.finite_setOf_ord_ne_zero`), and it is additive in `z` because `ord_P` is.  This
-file constructs it, splits it into its zero and pole divisors, and characterizes the functions
-with trivial divisor as the constants.  It is Stichtenoth, *Algebraic Function Fields and
-Codes*, 2nd ed., Definition 1.4.2.  Its consequences for Riemann–Roch spaces are
-`TauCeti.FieldTheory.FunctionField.RiemannRoch.Principal`.
+({name}`TauCeti.Place.finite_setOf_ord_ne_zero`), and it is additive in $`z` because
+$`\operatorname{ord}_P` is. This file constructs it, splits it into its zero and pole divisors, and
+characterizes the functions with trivial divisor as the constants. It is Stichtenoth, *Algebraic
+Function Fields and Codes*, 2nd ed., Definition 1.4.2. Its consequences for Riemann–Roch spaces are
+{module -checked}`TauCeti.FieldTheory.FunctionField.RiemannRoch.Principal`.
 
-The formal side is not rebuilt: the group `Divisor k F` and its degree are
-`TauCeti.FieldTheory.FunctionField.Divisor.Basic`, and the passage from a family of order
+The formal side is not rebuilt: the group $`\operatorname{Divisor}(k, F)` and its degree are
+{module}`TauCeti.FieldTheory.FunctionField.Divisor.Basic`, and the passage from a family of order
 functions to principal divisors, the subgroup they form, and linear equivalence is the
-existing `TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem` API.  What is new here is the
+existing {name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem` API.  What is new here is the
 order system of the places of a function field, and the function-field statements that need
 the places themselves.
 
 ## Main definitions
 
-* `TauCeti.Place.orderSystem`: the places of `F / k` with their order functions, as an
-  `OrderSystem` on `Additive Fˣ`.  Its finiteness condition is Stichtenoth, Corollary 1.3.4.
-* `TauCeti.Divisor.principal` and `TauCeti.Divisor.principalHom`: `div z` for `z : Fˣ`, and its
-  packaging as a group homomorphism `Additive Fˣ →+ Divisor k F` (Definition 1.4.2).
-* `TauCeti.Divisor.zeros` and `TauCeti.Divisor.poles`: the zero divisor `(z)₀ = (div z)⁺` and
-  the pole divisor `(z)_∞ = (div z)⁻` (Definition 1.4.2).
+* {forward}`TauCeti.Place.orderSystem`: the places of $`F / k` with their order functions, as an
+  {name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem` on $`F^\times` viewed as an additive
+  group. Its finiteness condition is Stichtenoth, Corollary 1.3.4.
+* {forward}`TauCeti.Divisor.principal` and {forward}`TauCeti.Divisor.principalHom`:
+  $`\operatorname{div}(z)` for $`z : F^x`, and its packaging as a group homomorphism
+  {forward_lean (ns := TauCeti)}`Additive Fˣ →+ Divisor k F` (Definition 1.4.2).
+* {forward}`TauCeti.Divisor.zeros` and {forward}`TauCeti.Divisor.poles`: the zero divisor
+  $`(z)_0 = (\operatorname{div}(z))^+` and the pole divisor
+  $`(z)_\infty = (\operatorname{div}(z))^-` (Definition 1.4.2).
 
 ## Main results
 
-* `TauCeti.Divisor.degree_principal_eq_finsum`: `deg(div z) = Σ_P ord_P(z) deg(P)`, the sum over
-  all places, of which only finitely many contribute.
-* `TauCeti.Divisor.zeros_sub_poles`: `div z = (z)₀ - (z)_∞`, with both parts effective.
-* `TauCeti.Divisor.poles_pow`: `(zⁿ)_∞ = n (z)_∞`.
-* `TauCeti.Divisor.poles_eq_natCast_zsmul_ofPoint_of_ord_eq_neg`: a function with a single pole,
-  of order `n` at `P`, has pole divisor `nP`.
-* `TauCeti.Divisor.principal_eq_zero_iff_mem_algebraicClosure`: `div z = 0` exactly when `z` is
-  a constant, and `TauCeti.Divisor.principal_eq_zero_iff`: over an exact constant field, exactly
-  when `z ∈ kˣ`.
-* `TauCeti.Divisor.exists_units_algebraMap_mul_of_principal_eq`: over an exact constant field,
-  two functions with the same divisor differ by a constant, and
-  `TauCeti.Divisor.exists_units_algebraMap_mul_of_principal_eq_of_isAlgClosed`: likewise over an
-  algebraically closed one.
-* `TauCeti.Divisor.linearlyEquivalent_iff`: two divisors are linearly equivalent exactly when
-  their difference is the divisor of a function (Definition 1.4.3).
-* `TauCeti.Divisor.mem_principalSubgroup_iff` and
-  `TauCeti.Divisor.divisorClass_eq_zero_iff`: the principal-subgroup and trivial-class predicates
-  in terms of the divisor of a function.
+* {forward}`TauCeti.Divisor.degree_principal_eq_finsum`:
+  $`\deg(\operatorname{div}(z)) = \sum_P \operatorname{ord}_P(z) \deg(P)`, the sum over all places,
+  of which only finitely many contribute.
+* {forward}`TauCeti.Divisor.zeros_sub_poles`: $`\operatorname{div}(z) = (z)_0 - (z)_\infty`, with
+  both parts effective.
+* {forward}`TauCeti.Divisor.poles_pow`: $`(z^n)_{\infty} = n (z)_{\infty}`.
+* {forward}`TauCeti.Divisor.poles_eq_natCast_zsmul_ofPoint_of_ord_eq_neg`: a function with a single
+  pole, of order $`n` at $`P`, has pole divisor $`nP`.
+* {forward}`TauCeti.Divisor.principal_eq_zero_iff_mem_algebraicClosure`:
+  $`\operatorname{div}(z) = 0` exactly when $`z` is a constant, and
+  {forward}`TauCeti.Divisor.principal_eq_zero_iff`: over an exact constant field, exactly when
+  $`z \in k^x`.
+* {forward}`TauCeti.Divisor.exists_units_algebraMap_mul_of_principal_eq`: over an exact constant
+  field, two functions with the same divisor differ by a constant, and
+  {forward}`TauCeti.Divisor.exists_units_algebraMap_mul_of_principal_eq_of_isAlgClosed`: likewise
+  over an algebraically closed one.
+* {forward}`TauCeti.Divisor.linearlyEquivalent_iff`: two divisors are linearly equivalent exactly
+  when their difference is the divisor of a function (Definition 1.4.3).
+* {forward}`TauCeti.Divisor.mem_principalSubgroup_iff` and
+  {forward}`TauCeti.Divisor.divisorClass_eq_zero_iff`: the principal-subgroup and trivial-class
+  predicates in terms of the divisor of a function.
 
 ## Implementation notes
 
-`div` is defined on `Fˣ`, not on `F` with a nonzero hypothesis, so its multiplicativity is packaged
-as the group homomorphism `Additive Fˣ →+ Divisor k F`.  For a nonzero `f : F` the divisor is
-`div (Units.mk0 f hf)`, and `TauCeti.Divisor.coeff_principal` reads its coefficients back as orders
-of the underlying function.
+$`\operatorname{div}` is defined on $`F^x`, not on $`F` with a nonzero hypothesis, so its
+multiplicativity is packaged as the group homomorphism
+{forward_lean (ns := TauCeti)}`Additive Fˣ →+ Divisor k F`. For a nonzero $`f : F` the divisor is
+$`\operatorname{div}` of the unit built from $`f` and the proof $`hf` by {name}`Units.mk0`, and
+{forward}`TauCeti.Divisor.coeff_principal` reads its coefficients back as orders of the underlying
+function.
 
-The function-field hypothesis `IsFunctionField k F` is an explicit argument rather than a
-typeclass, following the rest of this directory; it is what makes the support finite, so it
-cannot be avoided in the definition.  Since it is a `Prop`, two spellings of it give the same
-divisor.
+The function-field hypothesis {forward_lean (ns := TauCeti)}`IsFunctionField k F` is an explicit
+argument rather than a typeclass, following the rest of this directory; it is what makes the
+support finite, so it cannot be avoided in the definition.  Since it is a {lean}`Prop`, two
+spellings of it give the same divisor.
 
-The degree of a principal divisor is **not** computed here: `deg (div z) = 0` is the product
-formula (Stichtenoth, Theorem 1.4.11), which needs `deg (z)₀ = [F : k(z)]` and is separate work.
-Everything in this file is independent of it.
+The degree of a principal divisor is *not* computed here: $`\deg(\operatorname{div}(z)) = 0` is the
+product formula (Stichtenoth, Theorem 1.4.11), which needs $`\deg (z)_0 = [F : k(z)]` and is
+separate work. Everything in this file is independent of it.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4.
 
 ## Provenance
 
-`exists_units_algebraMap_mul_of_principal_eq` corresponds to `const_of_projectiveDivisorOf_eq_zero`
-in AINTLIB's `HasseWeil/HasseBound/WeilPairing/Constancy.lean`, which states it for plane curves.
+{forward (full := TauCeti.Divisor.exists_units_algebraMap_mul_of_principal_eq)}`exists_units_algebraMap_mul_of_principal_eq`
+corresponds to a constancy lemma for projective divisors in AINTLIB's Weil-pairing constancy file
+(HasseWeil/HasseBound/WeilPairing/Constancy.lean), which states it for plane curves.
 -/
 
 public section
@@ -103,8 +115,8 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Place
 
-/-- **The places of an algebraic function field, as an order system.**  The points are the
-places, the group is `Additive Fˣ`, and the order at a place is `ord_P`.  The finiteness
+/-- *The places of an algebraic function field, as an order system.* The points are the places, the
+group is {lean}`Additive Fˣ`, and the order at a place is $`\operatorname{ord}_P`. The finiteness
 condition is Stichtenoth, Corollary 1.3.4: a function has finitely many zeros and poles. -/
 noncomputable def orderSystem (hF : IsFunctionField k F) :
     WeilDivisor.OrderSystem (Place k F) (Additive Fˣ) where
@@ -128,14 +140,15 @@ namespace Divisor
 
 /-! ### The principal divisor -/
 
-/-- **The principal-divisor homomorphism** `div : Fˣ →+ Divisor k F` of an algebraic function
-field, in its additivized form (Stichtenoth, Definition 1.4.2). -/
+/-- *The principal-divisor homomorphism* $`\operatorname{div}`, a homomorphism
+{lean}`Additive Fˣ →+ Divisor k F`, of an algebraic function field, in its additivized form
+(Stichtenoth, Definition 1.4.2). -/
 noncomputable def principalHom (hF : IsFunctionField k F) :
     Additive Fˣ →+ Divisor k F :=
   (Place.orderSystem hF).principalDivisor
 
-/-- **The principal divisor** `div z = ∑_P ord_P z · P` of a nonzero function (Stichtenoth,
-Definition 1.4.2). -/
+/-- *The principal divisor* $`\operatorname{div}(z) = \sum_P \operatorname{ord}_P(z) \cdot P` of a
+nonzero function (Stichtenoth, Definition 1.4.2). -/
 noncomputable def principal (hF : IsFunctionField k F) (z : Fˣ) : Divisor k F :=
   principalHom hF (Additive.ofMul z)
 
@@ -148,7 +161,7 @@ theorem principalHom_apply (hF : IsFunctionField k F) (z : Additive Fˣ) :
     principalHom hF z = principal hF (Additive.toMul z) := by
   rw [← principalHom_ofMul, ofMul_toMul]
 
-/-- The coefficient of a place in `div z` is the order of `z` there. -/
+/-- The coefficient of a place in $`\operatorname{div}(z)` is the order of {lean}`z` there. -/
 @[simp]
 theorem coeff_principal (hF : IsFunctionField k F) (z : Fˣ) (P : Place k F) :
     (principal hF z).coeff P = P.ord (z : F) := by
@@ -159,8 +172,9 @@ theorem mem_support_principal_iff (hF : IsFunctionField k F) {z : Fˣ} {P : Plac
     P ∈ (principal hF z).support ↔ P.ord (z : F) ≠ 0 := by
   rw [WeilDivisor.mem_support_iff, coeff_principal]
 
-/-- The degree of `div z` is `Σ_P ord_P(z) deg(P)`, the sum over all places `P`, of which only the
-finitely many in the support of `div z` contribute. -/
+/-- The degree of $`\operatorname{div}(z)` is $`\Sigma_P \operatorname{ord}_P(z) \deg(P)`, the sum
+over all places $`P`, of which only the finitely many in the support of $`\operatorname{div}(z)`
+contribute. -/
 theorem degree_principal_eq_finsum (hF : IsFunctionField k F) (z : Fˣ) :
     degree (principal hF z) = ∑ᶠ P : Place k F, P.ord (z : F) * P.degree := by
   simp only [degree_eq_finsum, coeff_principal]
@@ -187,7 +201,7 @@ theorem principal_zpow (hF : IsFunctionField k F) (z : Fˣ) (n : ℤ) :
   rw [principal, ofMul_zpow, map_zsmul, principalHom_ofMul]
 
 /-- The principal divisor of a function is the principal divisor of the order system of the
-places of `F / k`. -/
+places of $`F / k`. -/
 theorem principalDivisor_eq (hF : IsFunctionField k F) (z : Additive Fˣ) :
     (Place.orderSystem hF).principalDivisor z = principal hF (Additive.toMul z) := by
   rw [principal, principalHom, ofMul_toMul]
@@ -208,9 +222,9 @@ theorem divisorClass_eq_zero_iff (hF : IsFunctionField k F) {D : Divisor k F} :
     (Place.orderSystem hF).divisorClass D = 0 ↔ ∃ z : Fˣ, principal hF z = D := by
   rw [WeilDivisor.OrderSystem.divisorClass_eq_zero_iff, mem_principalSubgroup_iff hF]
 
-/-- **Linear equivalence, in terms of functions**: two divisors are linearly equivalent exactly
+/-- *Linear equivalence, in terms of functions*: two divisors are linearly equivalent exactly
 when their difference is the divisor of a function.  This is the multiplicative reading of
-`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.LinearlyEquivalent` for the order system of
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.LinearlyEquivalent` for the order system of
 places (Stichtenoth, Definition 1.4.3). -/
 theorem linearlyEquivalent_iff (hF : IsFunctionField k F) {A B : Divisor k F} :
     (Place.orderSystem hF).LinearlyEquivalent A B ↔ ∃ z : Fˣ, principal hF z = A - B := by
@@ -223,9 +237,9 @@ theorem principal_eq_zero_of_isAlgebraic (hF : IsFunctionField k F) {z : Fˣ}
   WeilDivisor.ext fun P => by
     rw [coeff_principal, P.ord_eq_zero_of_isAlgebraic hz, WeilDivisor.coeff_zero]
 
-/-- **A function has trivial divisor exactly when it is a constant.**  One direction is that
+/-- *A function has trivial divisor exactly when it is a constant.*  One direction is that
 constants are units at every place; the other is that a function lying in every valuation ring
-is algebraic over `k` (`TauCeti.Place.mem_algebraicClosure_iff_forall_mem_integers`). -/
+is algebraic over {lean}`k` ({name}`TauCeti.Place.mem_algebraicClosure_iff_forall_mem_integers`). -/
 theorem principal_eq_zero_iff_mem_algebraicClosure (hF : IsFunctionField k F) (z : Fˣ) :
     principal hF z = 0 ↔ (z : F) ∈ algebraicClosure k F := by
   refine ⟨fun h => ?_, fun h => principal_eq_zero_of_isAlgebraic hF (mem_algebraicClosure_iff.mp h)⟩
@@ -235,9 +249,10 @@ theorem principal_eq_zero_iff_mem_algebraicClosure (hF : IsFunctionField k F) (z
   rw [coeff_principal] at hP
   exact P.mem_integers_iff_ord_nonneg.mpr hP.ge
 
-/-- **Stichtenoth, Definition 1.4.2**, over an exact constant field: `div z = 0` exactly when
-`z ∈ kˣ`.  This is where exactness of the constant field enters — over `ℝ ⊆ ℂ(x)` the function
-`i` has trivial divisor without being a constant of `ℝ`. -/
+/-- *Stichtenoth, Definition 1.4.2*, over an exact constant field: $`\operatorname{div}(z) = 0`
+exactly when $`z \in k^x`. This is where exactness of the constant field enters — over
+$`\mathbb{R} \subseteq \mathbb{C}(x)` the function $`i` has trivial divisor without being a constant
+of $`\mathbb{R}`. -/
 theorem principal_eq_zero_iff (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (z : Fˣ) : principal hF z = 0 ↔ ∃ c : k, algebraMap k F c = (z : F) := by
   rw [principal_eq_zero_iff_mem_algebraicClosure hF,
@@ -246,12 +261,12 @@ theorem principal_eq_zero_iff (hF : IsFunctionField k F) (hex : IsIntegrallyClos
 
 /-! ### The zero divisor and the pole divisor -/
 
-/-- **The zero divisor** `(z)₀ = (div z)⁺` of a nonzero function (Stichtenoth,
+/-- *The zero divisor* $`(z)_0 = (\operatorname{div}(z))^+` of a nonzero function (Stichtenoth,
 Definition 1.4.2): its zeros, with multiplicities. -/
 noncomputable def zeros (hF : IsFunctionField k F) (z : Fˣ) : Divisor k F :=
   (principal hF z)⁺
 
-/-- **The pole divisor** `(z)_∞ = (div z)⁻` of a nonzero function (Stichtenoth,
+/-- *The pole divisor* $`(z)_\infty = (\operatorname{div}(z))^-` of a nonzero function (Stichtenoth,
 Definition 1.4.2): its poles, with multiplicities. -/
 noncomputable def poles (hF : IsFunctionField k F) (z : Fˣ) : Divisor k F :=
   (principal hF z)⁻
@@ -266,27 +281,27 @@ theorem coeff_poles (hF : IsFunctionField k F) (z : Fˣ) (P : Place k F) :
     (poles hF z).coeff P = -P.ord (z : F) ⊔ 0 := by
   rw [poles, WeilDivisor.coeff_negPart, coeff_principal]
 
-/-- A place lies in the support of the zero divisor exactly when it is a zero of `z`. -/
+/-- A place lies in the support of the zero divisor exactly when it is a zero of {lean}`z`. -/
 theorem mem_support_zeros_iff (hF : IsFunctionField k F) {z : Fˣ} {P : Place k F} :
     P ∈ (zeros hF z).support ↔ 0 < P.ord (z : F) := by
   rw [WeilDivisor.mem_support_iff, coeff_zeros]
   omega
 
-/-- A place lies in the support of the pole divisor exactly when it is a pole of `z`. -/
+/-- A place lies in the support of the pole divisor exactly when it is a pole of {lean}`z`. -/
 theorem mem_support_poles_iff (hF : IsFunctionField k F) {z : Fˣ} {P : Place k F} :
     P ∈ (poles hF z).support ↔ P.ord (z : F) < 0 := by
   rw [WeilDivisor.mem_support_iff, coeff_poles]
   omega
 
-/-- A place is outside the support of the pole divisor of `z` exactly when `z` is regular
-there. -/
+/-- A place is outside the support of the pole divisor of {lean}`z` exactly when {lean}`z` is
+regular there. -/
 theorem coeff_poles_eq_zero_iff (hF : IsFunctionField k F) (z : Fˣ) (P : Place k F) :
     (poles hF z).coeff P = 0 ↔ (z : F) ∈ P.integers := by
   rw [coeff_poles, P.mem_integers_iff_ord_nonneg]
   omega
 
-/-- The function `z` has valuation `exp ((z)_∞(P))` at `P`, the largest pole order that its pole
-divisor allows, exactly when `z⁻¹` is regular at `P`. -/
+/-- The function {lean}`z` has valuation $`\exp ((z)_{\infty}(P))` at {lean}`P`, the largest pole
+order that its pole divisor allows, exactly when $`z^{-1}` is regular at {lean}`P`. -/
 theorem valuation_eq_exp_coeff_poles_iff (hF : IsFunctionField k F) (z : Fˣ) (P : Place k F) :
     P.valuation (z : F) = WithZero.exp ((poles hF z).coeff P) ↔ (z : F)⁻¹ ∈ P.integers := by
   rw [← neg_neg ((poles hF z).coeff P), ← P.ord_eq_iff_valuation_eq_exp_neg z.ne_zero,
@@ -301,13 +316,14 @@ theorem zeros_nonneg (hF : IsFunctionField k F) (z : Fˣ) : 0 ≤ zeros hF z :=
 theorem poles_nonneg (hF : IsFunctionField k F) (z : Fˣ) : 0 ≤ poles hF z :=
   negPart_nonneg _
 
-/-- **The divisor of a function splits into its zeros and its poles**: `div z = (z)₀ - (z)_∞`. -/
+/-- *The divisor of a function splits into its zeros and its poles*:
+$`\operatorname{div}(z) = (z)_0 - (z)_\infty`. -/
 theorem zeros_sub_poles (hF : IsFunctionField k F) (z : Fˣ) :
     zeros hF z - poles hF z = principal hF z :=
   posPart_sub_negPart (principal hF z)
 
 /-- The pole divisor of a power of a function is the multiple of its pole divisor:
-`(zⁿ)_∞ = n (z)_∞`. -/
+$`(z^n)_{\infty} = n (z)_{\infty}`. -/
 @[simp]
 theorem poles_pow (hF : IsFunctionField k F) (z : Fˣ) (n : ℕ) :
     poles hF (z ^ n) = n • poles hF z :=
@@ -322,8 +338,8 @@ theorem poles_eq_zeros_inv (hF : IsFunctionField k F) (z : Fˣ) :
     poles hF z = zeros hF z⁻¹ :=
   WeilDivisor.ext fun P => by rw [coeff_poles, coeff_zeros, Units.val_inv_eq_inv_val, P.ord_inv]
 
-/-- **The pole divisor of a function with a single pole**: a function of order `-n` at `P`,
-with `n : ℕ`, that is regular at every other place has pole divisor `nP`. -/
+/-- *The pole divisor of a function with a single pole*: a function of order $`-n` at {lean}`P`,
+with $`n : \mathbb{N}`, that is regular at every other place has pole divisor $`nP`. -/
 theorem poles_eq_natCast_zsmul_ofPoint_of_ord_eq_neg (hF : IsFunctionField k F) {z : Fˣ}
     {P : Place k F} {n : ℕ} (hP : P.ord (z : F) = -(n : ℤ))
     (hQ : ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord (z : F)) :
@@ -336,7 +352,7 @@ theorem poles_eq_natCast_zsmul_ofPoint_of_ord_eq_neg (hF : IsFunctionField k F) 
     have := hQ Q hQP
     omega
 
-/-- **Two functions with the same divisor differ by a constant of the base field**, over an exact
+/-- *Two functions with the same divisor differ by a constant of the base field*, over an exact
 constant field. -/
 theorem exists_units_algebraMap_mul_of_principal_eq (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {y z : Fˣ}
@@ -351,9 +367,9 @@ theorem exists_units_algebraMap_mul_of_principal_eq (hF : IsFunctionField k F)
   rw [Units.val_mk0, hc₀, Units.val_div_eq_div_val, div_mul_cancel₀]
   exact Units.ne_zero z
 
-/-- **Two functions with the same divisor differ by a constant**, over an algebraically closed
-constant field — which is exact, every element of `F` algebraic over `k` lying in `k`. This is the
-form the divisor construction of the Weil pairing works under. -/
+/-- *Two functions with the same divisor differ by a constant*, over an algebraically closed
+constant field — which is exact, every element of {lean}`F` algebraic over {lean}`k` lying in
+{lean}`k`. This is the form the divisor construction of the Weil pairing works under. -/
 theorem exists_units_algebraMap_mul_of_principal_eq_of_isAlgClosed [IsAlgClosed k]
     (hF : IsFunctionField k F) {y z : Fˣ} (h : principal hF y = principal hF z) :
     ∃ c : kˣ, (y : F) = algebraMap k F c * z :=

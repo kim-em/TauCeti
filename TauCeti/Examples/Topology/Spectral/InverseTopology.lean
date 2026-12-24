@@ -8,13 +8,16 @@ module
 import TauCeti.Topology.Order.Sierpinski
 import TauCeti.Topology.Spectral.InverseTopology
 
+set_option doc.verso true
+
 /-!
 # Worked examples: the inverse topology of the Sierpiński space
 
-The Sierpiński space `Prop`, whose only nontrivial open subset is `{True}`, is the prime spectrum
-of a discrete valuation ring, with `True` the generic and `False` the closed point. Passing to the
-inverse topology switches the two points: `{False}` becomes open, `{True}` is no longer open, and
-`True ⤳ False` becomes `False ⤳ True`. The result is again a spectral space.
+The Sierpiński space {lean}`Prop`, whose only nontrivial open subset is {lean}`({True} : Set Prop)`,
+is the prime spectrum of a discrete valuation ring, with {name}`True` the generic and {name}`False`
+the closed point. Passing to the inverse topology switches the two points:
+{lean}`({False} : Set Prop)` becomes open, {lean}`({True} : Set Prop)` is no longer open, and
+{lean}`True ⤳ False` becomes {lean}`False ⤳ True`. The result is again a spectral space.
 -/
 
 open Set Topology

@@ -8,17 +8,19 @@ module
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Basic
 public import TauCeti.RingTheory.Algebraic.Basic
 
+set_option doc.verso true
+
 /-!
 # Algebraic extensions of the constant field
 
 Adjoining an arbitrary algebraic extension of constants to a function field produces an
 algebraic extension of it, and a function field over the enlarged constants, even when the
-extension is infinite.  An element of `F` transcendental over `k` stays transcendental over `k'`
-in `F'`.
+extension is infinite.  An element of $`F` transcendental over $`k` stays transcendental over $`k'`
+in $`F'`.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6.
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6.
 -/
 
 public section
@@ -47,8 +49,8 @@ theorem isAlgebraic_constantCompositum
   exact (IsIntegral.algebraMap
     ((Algebra.IsAlgebraic.isAlgebraic (R := k) c).isIntegral)).tower_top
 
-/-- If `F'` is the compositum of `F` with an algebraic algebra of constants, then `F'` is
-algebraic over `F`. -/
+/-- If {lean}`F'` is the compositum of {lean}`F` with an algebraic algebra of constants, then
+{lean}`F'` is algebraic over {lean}`F`. -/
 theorem isAlgebraic_of_constantCompositum_eq_top
     {k' : Type u'} [CommRing k'] [Algebra k k'] [Algebra k' F']
     [IsScalarTower k k' F'] [Algebra.IsAlgebraic k k'] (h : constantCompositum F k' F' = ⊤) :
@@ -58,7 +60,7 @@ theorem isAlgebraic_of_constantCompositum_eq_top
   exact IntermediateField.topEquiv.isAlgebraic_iff.mp halg
 
 /-- The compositum is finitely generated over the new constants. A finite field-generating
-set for `F / k` also generates `F' / k'`, since the two fields generate the compositum. -/
+set for $`F / k` also generates $`F' / k'`, since the two fields generate the compositum. -/
 theorem essFiniteType_of_constantCompositum_eq_top [Algebra.EssFiniteType k F]
     (h : constantCompositum F k' F' = ⊤) : Algebra.EssFiniteType k' F' := by
   obtain ⟨S, hS⟩ := IntermediateField.fg_top k F

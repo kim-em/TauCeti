@@ -11,11 +11,13 @@ import TauCeti.SetTheory.Descriptive.Vitali
 import TauCeti.Topology.Baire.KuratowskiUlam
 import TauCeti.Topology.Baire.Perfect
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the Vitali relation
 
-These examples exercise the API of the Vitali relation `x - y ∈ ℚ` on `ℝ` from a downstream
-module, through public statements only:
+These examples exercise the API of the Vitali relation $`x - y \in \mathbb{Q}` on $`\mathbb{R}` from
+a downstream module, through public statements only:
 
 * it is a Borel equivalence relation with countable classes, and so is meagre in the plane, by
   meagreness of countable sets and the Kuratowski–Ulam theorem;
@@ -23,7 +25,7 @@ module, through public statements only:
   invariant;
 * it is not smooth, and no relation above it is smooth;
 * it lies strictly above equality on Cantor space, and has a perfect antichain;
-* it has as many classes as equality on `ℝ`, but is not Borel reducible to it.
+* it has as many classes as equality on $`\mathbb{R}`, but is not Borel reducible to it.
 -/
 
 open Cardinal Set Setoid TauCeti

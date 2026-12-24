@@ -10,32 +10,35 @@ public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Basis
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.RatFunc
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Unramified
 public import TauCeti.FieldTheory.FunctionField.Differential.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential `dx` under a constant field extension
+# The differential $`dx` under a constant field extension
 
-Let `F' = F · k'` be a finite separable constant field extension of an algebraic function field
-`F / k`, and let `x` be a separating element of `F / k`. Its image in `F'` is separating for
-`F' / k'`. This file proves that the cotrace from `F` to `F'` carries the Weil differential `dx` of
-`F` (`TauCeti.weilDifferentialOfSeparating`) to the Weil differential `dx` of `F'`. The key case
-is the rational function field: the cotrace from `k(X)` to `k'(X)` carries the canonical
-differential `η` of `k(X)` to that of `k'(X)`.
+Let $`F' = F \cdot k'` be a finite separable constant field extension of an algebraic function field
+$`F / k`, and let $`x` be a separating element of $`F / k`. Its image in $`F'` is separating for
+$`F' / k'`. This file proves that the cotrace from $`F` to $`F'` carries the Weil differential $`dx`
+of $`F` ({name}`TauCeti.weilDifferentialOfSeparating`) to the Weil differential $`dx` of $`F'`. The
+key case is the rational function field: the cotrace from $`k(X)` to $`k'(X)` carries the canonical
+differential $`\eta` of $`k(X)` to that of $`k'(X)`.
 
-Since the cotrace is injective and `F`-semilinear, identities between Weil differentials of `F`
+Since the cotrace is injective and $`F`-semilinear, identities between Weil differentials of $`F`
 can be checked after a constant field extension, where more places are rational. This is how the
-chain rule `dy = (dy/dx) · dx` is proved over an arbitrary exact constant field
-(`TauCeti.weilDifferentialOfSeparating_eq_derivativeOfSeparating_smul`).
+chain rule $`dy = (dy/dx) \cdot dx` is proved over an arbitrary exact constant field
+({name (scope := "TauCeti.FieldTheory.FunctionField.Differential.Independence")}`TauCeti.weilDifferentialOfSeparating_eq_derivativeOfSeparating_smul`).
 
 ## Main results
 
-* `TauCeti.weilDifferentialCotrace_ratFuncWeilDifferential`: the cotrace from `k(X)` to `k'(X)`
-  carries `η` to `η'`.
-* `TauCeti.weilDifferentialCotrace_weilDifferentialOfSeparating`: the cotrace from `F` to
-  `F · k'` carries `dx` to `dx`.
+* {forward}`TauCeti.weilDifferentialCotrace_ratFuncWeilDifferential`: the cotrace from $`k(X)` to
+  $`k'(X)` carries $`\eta` to $`\eta'`.
+* {forward}`TauCeti.weilDifferentialCotrace_weilDifferentialOfSeparating`: the cotrace from $`F` to
+  $`F \cdot k'` carries $`dx` to $`dx`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.7.4, Definition 3.4.5, Proposition 3.4.11 and Theorem 4.3.2.
 -/
 
@@ -53,8 +56,8 @@ variable {k k' : Type*} [Field k] [Field k']
 variable [Algebra k k'] [FiniteDimensional k k'] [Algebra.IsSeparable k k']
 variable [Algebra (RatFunc k) (RatFunc k')] [IsScalarTower k (RatFunc k) (RatFunc k')]
 
-/-- The cotrace of `η` has the divisor `-2 P'_∞`: the extension is unramified with trivial
-different, and `P'_∞` is the only place over `P_∞`. -/
+/-- The cotrace of $`\eta` has the divisor $`-2 P'_{\infty}`: the extension is unramified with
+trivial different, and $`P'_{\infty}` is the only place over $`P_{\infty}`. -/
 private theorem isGreatest_cotrace_ratFuncWeilDifferential
     [FiniteDimensional (RatFunc k) (RatFunc k')] [Algebra.IsSeparable (RatFunc k) (RatFunc k')]
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X)
@@ -91,8 +94,8 @@ private theorem isGreatest_cotrace_ratFuncWeilDifferential
         (mt (Place.restrict_ratFunc_eq_infty_iff hX _).mp hQ)]
     simp
 
-/-- The cotrace of `η` is normalised at `P'_∞`: its local component at the place at infinity of
-`k'(X)`, evaluated at `X⁻¹`, equals `-1`. -/
+/-- The cotrace of $`\eta` is normalised at $`P'_{\infty}`: its local component at the place at
+infinity of $`k'(X)`, evaluated at $`X^{-1}`, equals $`-1`. -/
 private theorem repartitionDualComponent_cotrace_ratFuncWeilDifferential
     [FiniteDimensional (RatFunc k) (RatFunc k')] [Algebra.IsSeparable (RatFunc k) (RatFunc k')]
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X)
@@ -132,9 +135,9 @@ private theorem repartitionDualComponent_cotrace_ratFuncWeilDifferential
     rw [Algebra.traceForm_apply, mul_comm, mul_add, mul_one, map_add, htr, neg_add_cancel]
   exact eq_neg_of_add_eq_zero_left ((traceForm_nondegenerate k k').1 _ hpair)
 
-/-- **The cotrace of `η` under a constant field extension is `η`**: for a finite separable
-extension `k' / k`, the cotrace from `k(X)` to `k'(X)` carries the canonical Weil differential `η`
-of `k(X)` to that of `k'(X)`. -/
+/-- *The cotrace of $`\eta` under a constant field extension is $`\eta`*: for a finite separable
+extension $`k' / k`, the cotrace from $`k(X)` to $`k'(X)` carries the canonical Weil differential
+$`\eta` of $`k(X)` to that of $`k'(X)`. -/
 theorem weilDifferentialCotrace_ratFuncWeilDifferential
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) :
     letI := finiteDimensional_of_constantCompositum_eq_top (k := k)
@@ -164,10 +167,10 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F']
 variable [Algebra k k'] [Algebra k F] [Algebra k F'] [Algebra k' F'] [Algebra F F']
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
-/-- **`dx` is stable under constant field extension**: for a finite separable constant field
-extension `F' = F · k'` and a separating element `x` of `F / k`, whose image in `F'` is separating
-over `k'`, the cotrace to `F'` of the Weil differential `dx` of `F` is the Weil differential `dx`
-of `F'`. -/
+/-- *$`dx` is stable under constant field extension*: for a finite separable constant field
+extension $`F' = F \cdot k'` and a separating element {lean}`x` of $`F / k`, whose image in
+{lean}`F'` is separating over {lean}`k'`, the cotrace to {lean}`F'` of the Weil differential $`dx`
+of {lean}`F` is the Weil differential $`dx` of {lean}`F'`. -/
 theorem weilDifferentialCotrace_weilDifferentialOfSeparating [FiniteDimensional k k']
     [Algebra.IsSeparable k k'] (h : constantCompositum F k' F' = ⊤) (hF : IsFunctionField k F)
     {x : F} (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] :

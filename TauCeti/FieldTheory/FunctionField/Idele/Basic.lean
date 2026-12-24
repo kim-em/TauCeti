@@ -11,70 +11,79 @@ public import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Diagonal
 
 import TauCeti.AlgebraicGeometry.WeilDivisor.Principal.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The idele group of an algebraic function field
 
-The **idele group** of an algebraic function field `F / k` is the restricted product
+The *idele group* of an algebraic function field $`F / k` is the restricted product
 
-`J_F = ∏'_P F_Pˣ`
+$`J_F = \prod'_P F_P^\times`
 
-of the unit groups of the completions `F_P` at all places `P` of `F / k`, restricted with respect
-to the unit groups `𝒪_Pˣ` of their valuation rings: an idele is a family of local units, all but
-finitely many of which are integral units. Unlike the repartitions of
-`TauCeti.FieldTheory.FunctionField.Repartition.Basic`, its components live in the completions.
-The idele group is the domain of the local–global pairings of class field theory, which pair a
-function with an idele through local symbols at every place.
+of the unit groups of the completions $`F_P` at all places $`P` of $`F / k`, restricted with respect
+to the unit groups $`\mathcal{O}_P^x` of their valuation rings: an idele is a family of local units,
+all but finitely many of which are integral units. Unlike the repartitions of
+{module -checked}`TauCeti.FieldTheory.FunctionField.Repartition.Basic`, its components live in the
+completions. The idele group is the domain of the local–global pairings of class field theory, which
+pair a function with an idele through local symbols at every place.
 
-This file constructs `J_F`, the diagonal embedding `Fˣ → J_F` of principal ideles, the subgroup
-`U_F = ∏_P 𝒪_Pˣ` of unit ideles, and the divisor map
+This file constructs $`J_F`, the diagonal embedding $`F^x \to J_F` of principal ideles, the subgroup
+$`U_F = \prod_P \mathcal{O}_P^x` of unit ideles, and the divisor map
 
-`div : J_F → Div(F),  x ↦ ∑_P ord_P(x_P) · P`.
+$`\operatorname{div} : J_F \to \operatorname{Div}(F),\ x \mapsto \sum_P \operatorname{ord}_P(x_P) \cdot P`.
 
-The divisor map is surjective with kernel `U_F`, and it carries the principal idele of `z` to the
-principal divisor of `z`. Consequently `J_F / U_F` is the divisor group of `F / k`, and the
-quotient of `J_F` by `U_F Fˣ` is its divisor class group.
+The divisor map is surjective with kernel $`U_F`, and it carries the principal idele of $`z` to the
+principal divisor of $`z`. Consequently $`J_F / U_F` is the divisor group of $`F / k`, and the
+quotient of $`J_F` by $`U_F F^x` is its divisor class group.
 
 ## Main definitions
 
-* `TauCeti.IdeleGroup k F`: the idele group of `F / k`.
-* `TauCeti.IdeleGroup.unitEmbedding`: the diagonal embedding `Fˣ →* J_F`.
-* `TauCeti.IdeleGroup.unitIdeles k F`: the subgroup of ideles that are units everywhere.
-* `TauCeti.IdeleGroup.orderSystem k F`: the places of `F / k` with the orders of idele
-  components, as an order system on `Additive J_F`.
-* `TauCeti.IdeleGroup.divisor` and `TauCeti.IdeleGroup.divisorHom`: the divisor of an idele, and
-  its packaging as a group homomorphism `Additive J_F →+ Divisor k F`, the principal-divisor
+* {forward}`TauCeti.IdeleGroup` of $`k` and $`F`: the idele group of $`F / k`.
+* {forward}`TauCeti.IdeleGroup.unitEmbedding`: the diagonal embedding $`F^\times \to J_F`, a monoid
+  homomorphism,.
+* {forward}`TauCeti.IdeleGroup.unitIdeles` of $`k` and $`F`: the subgroup of ideles that are units
+  everywhere.
+* {forward}`TauCeti.IdeleGroup.orderSystem` of $`k` and $`F`: the places of $`F / k` with the orders
+  of idele components, as an order system on $`\operatorname{Additive}(J_F)`.
+* {forward}`TauCeti.IdeleGroup.divisor` and {forward}`TauCeti.IdeleGroup.divisorHom`: the divisor of
+  an idele, and its packaging as a group homomorphism
+  $`\operatorname{Additive}(J_F) \to \operatorname{Divisor}(k, F)`, the principal-divisor
   homomorphism of that order system.
-* `TauCeti.IdeleGroup.degree`: the idele degree, obtained by composing the divisor homomorphism
-  with `TauCeti.Divisor.degree`; `TauCeti.IdeleGroup.degree_apply` evaluates this composite.
-* `TauCeti.IdeleGroup.divisorClassHom`: the divisor class of an idele, with kernel `U_F Fˣ`
-  (`TauCeti.IdeleGroup.ker_divisorClassHom`).
-* `TauCeti.IdeleGroup.quotientUnitIdelesEquiv`: `J_F / U_F ≃* Div(F)`.
-* `TauCeti.IdeleGroup.quotientClassGroupEquiv`: `J_F / (U_F Fˣ) ≃* Cl(F)`.
-* `TauCeti.IdeleClassGroup`: the idele class group `C_F = J_F / Fˣ`.
+* {forward}`TauCeti.IdeleGroup.degree`: the idele degree, obtained by composing the divisor
+  homomorphism with {name}`TauCeti.Divisor.degree`; {forward}`TauCeti.IdeleGroup.degree_apply`
+  evaluates this composite.
+* {forward}`TauCeti.IdeleGroup.divisorClassHom`: the divisor class of an idele, with kernel
+  $`U_F F^x` ({forward}`TauCeti.IdeleGroup.ker_divisorClassHom`).
+* {forward}`TauCeti.IdeleGroup.quotientUnitIdelesEquiv`:
+  $`J_F / U_F \simeq_{*} \operatorname{Div}(F)`.
+* {forward}`TauCeti.IdeleGroup.quotientClassGroupEquiv`:
+  $`J_F / (U_F F^\times) \simeq_{*} \operatorname{Cl}(F)`.
+* {forward}`TauCeti.IdeleClassGroup`: the idele class group $`C_F = J_F / F^x`.
 
 ## Main results
 
-* `TauCeti.IdeleGroup.unitEmbedding_injective`: the diagonal embedding is injective.
-* `TauCeti.IdeleGroup.divisor_unitEmbedding`: the divisor of a principal idele is the principal
-  divisor of the function.
-* `TauCeti.IdeleGroup.divisor_eq_zero_iff` and `TauCeti.IdeleGroup.divisor_surjective`: the
-  kernel and the image of the divisor map.
-* `TauCeti.IdeleGroup.exists_principal_eq_divisor_iff`: an idele has principal divisor exactly
-  when it is a unit idele times a principal idele.
+* {forward}`TauCeti.IdeleGroup.unitEmbedding_injective`: the diagonal embedding is injective.
+* {forward}`TauCeti.IdeleGroup.divisor_unitEmbedding`: the divisor of a principal idele is the
+  principal divisor of the function.
+* {forward}`TauCeti.IdeleGroup.divisor_eq_zero_iff` and
+  {forward}`TauCeti.IdeleGroup.divisor_surjective`: the kernel and the image of the divisor map.
+* {forward}`TauCeti.IdeleGroup.exists_principal_eq_divisor_iff`: an idele has principal divisor
+  exactly when it is a unit idele times a principal idele.
 
 ## Implementation notes
 
-The places are Tau Ceti's normalized places `TauCeti.Place k F`, so only places trivial on `k`
-occur; for a function field over a finite field these are all places. The completion is
-`TauCeti.Place.Completion`, and its valuation ring is that of the extended place
-`TauCeti.Place.completionPlace`. No topology is put on `J_F` here.
+The places are Tau Ceti's normalized places {name}`TauCeti.Place` of $`k` and $`F`, so only places
+trivial on $`k` occur; for a function field over a finite field these are all places. The completion
+is {name}`TauCeti.Place.Completion`, and its valuation ring is that of the extended place
+{name}`TauCeti.Place.completionPlace`. No topology is put on $`J_F` here.
 
 ## References
 
-* J. Tate, *Global class field theory*, in J. W. S. Cassels and A. Fröhlich, eds.,
-  *Algebraic Number Theory*, Chapter VII, §2 and §4.
-* A. Weil, *Basic Number Theory*, Chapter IV, §3, and Chapter VI, §1.
+* J. Tate, _Global class field theory_, in J. W. S. Cassels and A. Fröhlich, eds.,
+  _Algebraic Number Theory_, Chapter VII, §2 and §4.
+* A. Weil, _Basic Number Theory_, Chapter IV, §3, and Chapter VI, §1.
 -/
 
 public section
@@ -87,18 +96,18 @@ open scoped RestrictedProduct
 
 variable (k F : Type*) [Field k] [Field F] [Algebra k F]
 
-/-- **The idele group** `J_F = ∏'_P F_Pˣ` of `F / k`: families of units of the completions at
-the places of `F / k` that are units of the completed valuation ring at all but finitely many
+/-- *The idele group* $`J_F = \prod'_P F_P^\times` of $`F / k`: families of units of the completions
+at the places of $`F / k` that are units of the completed valuation ring at all but finitely many
 places. -/
 abbrev IdeleGroup : Type _ :=
   Πʳ (P : Place k F), [P.Completionˣ, P.completionPlace.integers.unitGroup]
 
 namespace IdeleGroup
 
-/-- The idele group is commutative. Instance search does not derive this from the
-restricted-product `CommGroup` instance, because the multiplication it carries is not identified
-with the directly synthesized one at instance transparency; without this instance, subgroups of
-`J_F` are not recognized as normal and the quotients below do not elaborate. -/
+/-- The idele group is commutative. Instance search does not derive this from the restricted-product
+{name}`CommGroup` instance, because the multiplication it carries is not identified with the
+directly synthesized one at instance transparency; without this instance, subgroups of $`J_F` are
+not recognized as normal and the quotients below do not elaborate. -/
 instance : IsMulCommutative (IdeleGroup k F) :=
   ⟨⟨fun _ _ ↦ RestrictedProduct.ext _ _ fun _ ↦ mul_comm _ _⟩⟩
 
@@ -126,8 +135,8 @@ private theorem eventually_units_map_mem_unitGroup (hF : IsFunctionField k F) (z
   rw [Place.mem_unitGroup_iff_ord_eq_zero]
   simpa using hP
 
-/-- **The diagonal embedding** `Fˣ →* J_F`, sending a function to its *principal idele*, the
-family of its images in all completions. -/
+/-- *The diagonal embedding* $`F^\times \to J_F`, a monoid homomorphism,, sending a function to its
+_principal idele_, the family of its images in all completions. -/
 def unitEmbedding (hF : IsFunctionField k F) : Fˣ →* IdeleGroup k F :=
   rationalDiagonal (fun P : Place k F ↦ Units.map (P.completionEmbedding : F →* P.Completion))
     (fun P ↦ P.completionPlace.integers.unitGroup) (eventually_units_map_mem_unitGroup hF)
@@ -137,7 +146,8 @@ theorem unitEmbedding_apply (hF : IsFunctionField k F) (z : Fˣ) (P : Place k F)
     unitEmbedding hF z P = Units.map (P.completionEmbedding : F →* P.Completion) z :=
   rationalDiagonal_apply _ _ _ z P
 
-/-- The component of a principal idele at `P` is the image of the function in the completion. -/
+/-- The component of a principal idele at {lean}`P` is the image of the function in the completion.
+-/
 theorem coe_unitEmbedding_apply (hF : IsFunctionField k F) (z : Fˣ) (P : Place k F) :
     (unitEmbedding hF z P : P.Completion) = P.completionEmbedding (z : F) := by
   simp
@@ -152,8 +162,8 @@ theorem unitEmbedding_injective (hF : IsFunctionField k F) :
 /-! ### Unit ideles -/
 
 variable (k F) in
-/-- **The unit ideles** `U_F = ∏_P 𝒪_Pˣ`: the ideles whose every component is a unit of the
-completed valuation ring. -/
+/-- *The unit ideles* $`U_F = \prod_P \mathcal{O}_P^x`: the ideles whose every component is a unit
+of the completed valuation ring. -/
 def unitIdeles : Subgroup (IdeleGroup k F) :=
   integralSubgroup fun P : Place k F ↦ P.completionPlace.integers.unitGroup
 
@@ -170,8 +180,8 @@ theorem mem_unitIdeles_iff_ord_eq_zero {x : IdeleGroup k F} :
 /-! ### The divisor of an idele -/
 
 variable (k F) in
-/-- **The places of `F / k` as an order system on the idele group**: the order of an idele at `P`
-is the order of its component at `P` in the completion. Its principal divisors are the divisors
+/-- *The places of $`F / k` as an order system on the idele group*: the order of an idele at $`P`
+is the order of its component at $`P` in the completion. Its principal divisors are the divisors
 of ideles. -/
 def orderSystem : WeilDivisor.OrderSystem (Place k F) (Additive (IdeleGroup k F)) where
   ord P := P.completionPlace.ordAddMonoidHom.comp
@@ -184,12 +194,14 @@ theorem orderSystem_ord (P : Place k F) (x : IdeleGroup k F) :
     (orderSystem k F).ord P (Additive.ofMul x) = P.completionPlace.ord (x P : P.Completion) := by
   simp [orderSystem]
 
-/-- **The divisor homomorphism** `J_F → Div(F)`, `x ↦ ∑_P ord_P(x_P) · P`, in its additivized
-form: the principal-divisor homomorphism of `TauCeti.IdeleGroup.orderSystem`. -/
+/-- *The divisor homomorphism* $`J_F \to \operatorname{Div}(F)`,
+$`x \mapsto \sum_P \operatorname{ord}_P(x_P) \cdot P`, in its additivized form: the
+principal-divisor homomorphism of {name}`TauCeti.IdeleGroup.orderSystem`. -/
 def divisorHom : Additive (IdeleGroup k F) →+ Divisor k F :=
   (orderSystem k F).principalDivisor
 
-/-- **The divisor** `div x = ∑_P ord_P(x_P) · P` of an idele. -/
+/-- *The divisor* $`\operatorname{div}(x) = \sum_P \operatorname{ord}_P(x_P) \cdot P` of an idele.
+-/
 def divisor (x : IdeleGroup k F) : Divisor k F :=
   divisorHom (Additive.ofMul x)
 
@@ -201,11 +213,11 @@ theorem divisorHom_apply (x : Additive (IdeleGroup k F)) :
     divisorHom x = divisor x.toMul :=
   (rfl)
 
-/-- The idele degree is the degree of its divisor, with target `Multiplicative ℤ`. -/
+/-- The idele degree is the degree of its divisor, with target {lean}`Multiplicative ℤ`. -/
 def degree : IdeleGroup k F →* Multiplicative ℤ :=
   AddMonoidHom.toMultiplicativeRight (Divisor.degree.comp divisorHom)
 
-/-- Evaluating the idele degree gives the `Divisor.degree` of the associated divisor. -/
+/-- Evaluating the idele degree gives the {name}`Divisor.degree` of the associated divisor. -/
 @[simp]
 theorem degree_apply (x : IdeleGroup k F) :
     degree x = Multiplicative.ofAdd (Divisor.degree (divisor x)) := by
@@ -237,7 +249,7 @@ theorem divisor_inv (x : IdeleGroup k F) : divisor x⁻¹ = -divisor x :=
 theorem divisor_div (x y : IdeleGroup k F) : divisor (x / y) = divisor x - divisor y :=
   map_sub divisorHom (Additive.ofMul x) (Additive.ofMul y)
 
-/-- **The divisor of a principal idele is the principal divisor** of the function. -/
+/-- *The divisor of a principal idele is the principal divisor* of the function. -/
 @[simp]
 theorem divisor_unitEmbedding (hF : IsFunctionField k F) (z : Fˣ) :
     divisor (unitEmbedding hF z) = Divisor.principal hF z :=
@@ -245,7 +257,8 @@ theorem divisor_unitEmbedding (hF : IsFunctionField k F) (z : Fˣ) :
     rw [coeff_divisor, coe_unitEmbedding_apply, Place.ord_completionEmbedding,
       Divisor.coeff_principal]
 
-/-- The idele concentrated at a single place `P` has divisor `ord_P(u) · P`. -/
+/-- The idele concentrated at a single place {lean}`P` has divisor
+$`\operatorname{ord}_P(u) \cdot P`. -/
 @[simp]
 theorem divisor_mulSingle [DecidableEq (Place k F)] (P : Place k F) (u : P.Completionˣ) :
     divisor (RestrictedProduct.mulSingle (fun Q : Place k F ↦ Q.completionPlace.integers.unitGroup)
@@ -257,13 +270,13 @@ theorem divisor_mulSingle [DecidableEq (Place k F)] (P : Place k F) (u : P.Compl
     simp [WeilDivisor.coeff_ofPoint_self]
   · simp [WeilDivisor.coeff_ofPoint_of_ne hQ, Pi.mulSingle_eq_of_ne hQ]
 
-/-- **The kernel of the divisor map** is the group of unit ideles. -/
+/-- *The kernel of the divisor map* is the group of unit ideles. -/
 theorem divisor_eq_zero_iff {x : IdeleGroup k F} : divisor x = 0 ↔ x ∈ unitIdeles k F := by
   rw [mem_unitIdeles_iff_ord_eq_zero, ← divisorHom_ofMul, divisorHom, ← AddMonoidHom.mem_ker]
   simpa only [orderSystem_ord] using
     (orderSystem k F).mem_principalKernel_iff_forall_ord_eq_zero (g := Additive.ofMul x)
 
-/-- **The divisor map is surjective**: every divisor is the divisor of an idele, built from local
+/-- *The divisor map is surjective*: every divisor is the divisor of an idele, built from local
 elements of prescribed order at finitely many places. -/
 theorem divisor_surjective : Function.Surjective (divisor : IdeleGroup k F → Divisor k F) := by
   classical
@@ -278,7 +291,7 @@ theorem divisor_surjective : Function.Surjective (divisor : IdeleGroup k F → D
     rw [divisor_mul, divisor_mulSingle, Units.val_mk0, ht, hx,
       WeilDivisor.single_eq_zsmul_ofPoint]
 
-/-- **An idele has principal divisor exactly when it is a unit idele times a principal idele.** -/
+/-- *An idele has principal divisor exactly when it is a unit idele times a principal idele.* -/
 theorem exists_principal_eq_divisor_iff (hF : IsFunctionField k F) {x : IdeleGroup k F} :
     (∃ z : Fˣ, Divisor.principal hF z = divisor x) ↔
       ∃ u ∈ unitIdeles k F, ∃ z : Fˣ, u * unitEmbedding hF z = x := by
@@ -301,8 +314,8 @@ private theorem ker_divisorMonoidHom :
   Subgroup.ext fun _ ↦ MonoidHom.mem_ker.trans divisor_eq_zero_iff
 
 variable (k F) in
-/-- **The idele group modulo the unit ideles is the divisor group**: `J_F / U_F ≃* Div(F)`,
-induced by the divisor map. -/
+/-- *The idele group modulo the unit ideles is the divisor group*:
+$`J_F / U_F \simeq_{*} \operatorname{Div}(F)`, induced by the divisor map. -/
 def quotientUnitIdelesEquiv : IdeleGroup k F ⧸ unitIdeles k F ≃* Multiplicative (Divisor k F) :=
   (QuotientGroup.quotientMulEquivOfEq ker_divisorMonoidHom.symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective divisorMonoidHom divisor_surjective)
@@ -312,7 +325,7 @@ theorem quotientUnitIdelesEquiv_mk (x : IdeleGroup k F) :
     quotientUnitIdelesEquiv k F x = Multiplicative.ofAdd (divisor x) :=
   (rfl)
 
-/-- **The divisor class of an idele**, as a homomorphism to the multiplicative divisor class
+/-- *The divisor class of an idele*, as a homomorphism to the multiplicative divisor class
 group. -/
 def divisorClassHom (hF : IsFunctionField k F) :
     IdeleGroup k F →* Multiplicative (Place.orderSystem hF).ClassGroup :=
@@ -323,7 +336,7 @@ theorem divisorClassHom_apply (hF : IsFunctionField k F) (x : IdeleGroup k F) :
     divisorClassHom hF x = Multiplicative.ofAdd ((Place.orderSystem hF).divisorClass (divisor x)) :=
   (rfl)
 
-/-- **The kernel of the divisor class map** is generated by the unit and principal ideles. -/
+/-- *The kernel of the divisor class map* is generated by the unit and principal ideles. -/
 theorem ker_divisorClassHom (hF : IsFunctionField k F) :
     (divisorClassHom hF).ker = unitIdeles k F ⊔ (unitEmbedding hF).range := by
   refine le_antisymm (fun x hx ↦ ?_) (sup_le (fun u hu ↦ ?_) ?_)
@@ -343,8 +356,9 @@ theorem divisorClassHom_surjective (hF : IsFunctionField k F) :
   obtain ⟨x, rfl⟩ := divisor_surjective D
   exact ⟨x, congrArg Multiplicative.ofAdd hD⟩
 
-/-- **The idele group modulo the unit and principal ideles is the divisor class group**:
-`J_F / (U_F Fˣ) ≃* Cl(F)`, sending the class of an idele to the class of its divisor. -/
+/-- *The idele group modulo the unit and principal ideles is the divisor class group*:
+$`J_F / (U_F F^\times) \simeq_{*} \operatorname{Cl}(F)`, sending the class of an idele to the class
+of its divisor. -/
 def quotientClassGroupEquiv (hF : IsFunctionField k F) :
     IdeleGroup k F ⧸ (unitIdeles k F ⊔ (unitEmbedding hF).range) ≃*
       Multiplicative (Place.orderSystem hF).ClassGroup :=
@@ -361,7 +375,7 @@ end IdeleGroup
 
 variable {k F}
 
-/-- **The idele class group** `C_F = J_F / Fˣ` of a function field: ideles modulo principal
+/-- *The idele class group* $`C_F = J_F / F^x` of a function field: ideles modulo principal
 ideles. -/
 abbrev IdeleClassGroup (hF : IsFunctionField k F) : Type _ :=
   IdeleGroup k F ⧸ (IdeleGroup.unitEmbedding hF).range

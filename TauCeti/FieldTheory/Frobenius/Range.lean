@@ -6,38 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius power subfields over perfect constants
 
-If `k` is perfect of exponential characteristic `p`, the `p^n`-th powers in an extension `F`
-form an intermediate field of `F / k`. Iterated Frobenius identifies `F` with this field,
-semilinearly over the corresponding Frobenius automorphism of `k`. The construction uses
-Mathlib's `RingHom.fieldRange` and `RingHom.rangeRestrictFieldEquiv`.
+If $`k` is perfect of exponential characteristic $`p`, the $`p^n`-th powers in an extension $`F`
+form an intermediate field of $`F / k`. Iterated Frobenius identifies $`F` with this field,
+semilinearly over the corresponding Frobenius automorphism of $`k`. The construction uses
+Mathlib's {name}`RingHom.fieldRange` and {name}`RingHom.rangeRestrictFieldEquiv`.
 
 This distinguishes an isomorphism of abstract fields preserving the constant subfield from a
-`k`-algebra isomorphism: Frobenius need not fix each element of `k`.
+$`k`-algebra isomorphism: Frobenius need not fix each element of $`k`.
 
-For any field `k` of exponential characteristic `p`, the elements of the subfield `k ^ p(a)` have
-`p`-th roots in `k⟮α⟯` whenever `α ^ p = a`. This is how symbols are divided by `p` in Milnor
-K-theory over fields with `[k : k ^ p] = p`.
+For any field $`k` of exponential characteristic $`p`, the elements of the subfield $`k^p(a)` have
+$`p`-th roots in $`k(\alpha)` whenever $`\alpha^p = a`. This is how symbols are divided by $`p` in
+Milnor K-theory over fields with $`[k : k^p] = p`.
 
 ## Main results
 
-* `TauCeti.frobeniusPowers`, `TauCeti.iterateFrobeniusEquivPowers`: the intermediate field `F^{p^n}`
-  over perfect constants and the field isomorphism `F ≃+* F^{p^n}`.
-* `TauCeti.algebraMap_mem_fieldRange_frobenius_of_perfectRing`: the image of a perfect ring in a
-  field of exponential characteristic `p` lies in `k ^ p`.
-* `TauCeti.isAlgebraic_fieldRange_frobenius`: any field `k` of exponential characteristic `p` is
-  algebraic over `k ^ p`.
-* `TauCeti.prime_of_notMem_fieldRange_frobenius`: if some element of `k` is not a `p`-th power,
-  then `p` is prime.
-* `TauCeti.exists_pow_eq_algebraMap_of_mem_adjoin_fieldRange_frobenius`: if `α ^ p = a` in an
-  extension of `k`, then every element of `k ^ p(a)` has a `p`-th root in `k⟮α⟯`.
+* {forward}`TauCeti.frobeniusPowers`, {forward}`TauCeti.iterateFrobeniusEquivPowers`: the
+  intermediate field $`F^{p^n}` over perfect constants and the field isomorphism
+  $`F \simeq_{+*} F^{p^n}`.
+* {forward}`TauCeti.algebraMap_mem_fieldRange_frobenius_of_perfectRing`: the image of a perfect ring
+  in a field of exponential characteristic $`p` lies in $`k^p`.
+* {forward}`TauCeti.isAlgebraic_fieldRange_frobenius`: any field $`k` of exponential characteristic
+  $`p` is algebraic over $`k^p`.
+* {forward}`TauCeti.prime_of_notMem_fieldRange_frobenius`: if some element of $`k` is not a $`p`-th
+  power, then $`p` is prime.
+* {forward}`TauCeti.exists_pow_eq_algebraMap_of_mem_adjoin_fieldRange_frobenius`: if $`\alpha^p = a`
+  in an extension of $`k`, then every element of $`k^p(a)` has a $`p`-th root in $`k(\alpha)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.10.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.10.
 -/
 
 public section
@@ -47,8 +51,8 @@ namespace TauCeti
 variable (k F : Type*) [Field k] [Field F] [Algebra k F]
 variable (p : ℕ) [ExpChar k p] [PerfectRing k p] (n : ℕ)
 
-/-- The intermediate field `F^{p^n}` of iterated Frobenius powers. Perfectness ensures that
-it contains every constant from `k`. -/
+/-- The intermediate field $`F^{p^n}` of iterated Frobenius powers. Perfectness ensures that
+it contains every constant from {lean}`k`. -/
 noncomputable def frobeniusPowers : IntermediateField k F := by
   have : ExpChar F p := expChar_of_injective_algebraMap (algebraMap k F).injective p
   exact (iterateFrobenius F p n).fieldRange.toIntermediateField fun c ↦ by
@@ -63,7 +67,7 @@ theorem frobeniusPowers_toSubfield :
   unfold frobeniusPowers
   exact Subfield.toIntermediateField_toSubfield _ _
 
-/-- Membership in the Frobenius power subfield means being a `p^n`-th power in `F`. -/
+/-- Membership in the Frobenius power subfield means being a $`p^n`-th power in {lean}`F`. -/
 @[simp]
 theorem mem_frobeniusPowers (z : F) :
     z ∈ frobeniusPowers k F p n ↔ ∃ x : F, x ^ p ^ n = z := by
@@ -71,15 +75,15 @@ theorem mem_frobeniusPowers (z : F) :
   rw [← IntermediateField.mem_toSubfield, frobeniusPowers_toSubfield, RingHom.mem_fieldRange]
   simp only [iterateFrobenius_def]
 
-/-- Iterated Frobenius as an isomorphism from `F` onto its power subfield. It is semilinear,
-not generally linear, over `k`. -/
+/-- Iterated Frobenius as an isomorphism from {lean}`F` onto its power subfield. It is semilinear,
+not generally linear, over {lean}`k`. -/
 noncomputable def iterateFrobeniusEquivPowers : F ≃+* frobeniusPowers k F p n := by
   have : ExpChar F p := expChar_of_injective_algebraMap (algebraMap k F).injective p
   -- Adding the proof that the range contains `k` does not change its underlying field.
   unfold frobeniusPowers
   exact (iterateFrobenius F p n).rangeRestrictFieldEquiv
 
-/-- The field isomorphism onto the power subfield sends `x` to `x^{p^n}`. -/
+/-- The field isomorphism onto the power subfield sends {lean}`x` to $`x^{p^n}`. -/
 @[simp]
 theorem coe_iterateFrobeniusEquivPowers (x : F) :
     (iterateFrobeniusEquivPowers k F p n x : F) = x ^ p ^ n := by
@@ -87,7 +91,7 @@ theorem coe_iterateFrobeniusEquivPowers (x : F) :
   exact (RingHom.rangeRestrictFieldEquiv_apply_coe (iterateFrobenius F p n) x).trans
     (iterateFrobenius_def p n x)
 
-/-- On constants, the power-subfield isomorphism acts by the Frobenius automorphism of `k`. -/
+/-- On constants, the power-subfield isomorphism acts by the Frobenius automorphism of {lean}`k`. -/
 @[simp]
 theorem iterateFrobeniusEquivPowers_algebraMap (c : k) :
     iterateFrobeniusEquivPowers k F p n (algebraMap k F c) =
@@ -96,7 +100,7 @@ theorem iterateFrobeniusEquivPowers_algebraMap (c : k) :
   simp [iterateFrobenius_def]
 
 /-- The inverse of the power-subfield isomorphism acts on constants by the inverse Frobenius
-automorphism of `k`. -/
+automorphism of {lean}`k`. -/
 @[simp]
 theorem iterateFrobeniusEquivPowers_symm_algebraMap (c : k) :
     (iterateFrobeniusEquivPowers k F p n).symm (algebraMap k (frobeniusPowers k F p n) c) =
@@ -112,24 +116,24 @@ instance isPurelyInseparable_frobeniusPowers :
   intro x
   exact ⟨n, ⟨x ^ p ^ n, (mem_frobeniusPowers k F p n _).mpr ⟨x, rfl⟩⟩, rfl⟩
 
-/-- If `R` is a perfect ring of characteristic `p`, its image in any field `k` of exponential
-characteristic `p` lies in the Frobenius subfield `k ^ p`. -/
+/-- If {lean}`R` is a perfect ring of characteristic {lean}`p`, its image in any field {lean}`k` of
+exponential characteristic {lean}`p` lies in the Frobenius subfield $`k^p`. -/
 theorem algebraMap_mem_fieldRange_frobenius_of_perfectRing (p : ℕ) {R k : Type*}
     [CommSemiring R] [Field k] [ExpChar k p] [Algebra R k] [PerfectRing R p] (r : R) :
     algebraMap R k r ∈ (frobenius k p).fieldRange := by
   obtain ⟨s, rfl⟩ := (PerfectRing.bijective_frobenius (R := R) (p := p)).2 r
   exact ⟨algebraMap R k s, by rw [frobenius_def, map_pow]⟩
 
-/-- Every field of exponential characteristic `p` is algebraic over its Frobenius subfield
-`k ^ p`. -/
+/-- Every field of exponential characteristic {lean}`p` is algebraic over its Frobenius subfield
+$`k^p`. -/
 theorem isAlgebraic_fieldRange_frobenius (p : ℕ) (k : Type*) [Field k] [ExpChar k p] :
     Algebra.IsAlgebraic (frobenius k p).fieldRange k :=
   ⟨fun x ↦ (IsIntegral.of_pow (expChar_pos k p)
     (isIntegral_algebraMap
       (x := (⟨x ^ p, x, frobenius_def ..⟩ : (frobenius k p).fieldRange)))).isAlgebraic⟩
 
-/-- If some `a ∈ k` is not a `p`-th power, then the exponential characteristic `p` of `k` is
-prime. -/
+/-- If some $`a \in k` is not a {lean}`p`-th power, then the exponential characteristic {lean}`p` of
+{lean}`k` is prime. -/
 theorem prime_of_notMem_fieldRange_frobenius (p : ℕ) {k : Type*} [Field k] [ExpChar k p] {a : k}
     (ha : a ∉ (frobenius k p).fieldRange) : p.Prime :=
   (expChar_is_prime_or_one k p).resolve_right (by
@@ -137,9 +141,10 @@ theorem prime_of_notMem_fieldRange_frobenius (p : ℕ) {k : Type*} [Field k] [Ex
     exact ha ⟨a, by rw [frobenius_def, pow_one]⟩)
 
 open scoped IntermediateField in
-/-- **`p`-th roots of `k ^ p(a)` in `k(a ^ (1 / p))`.** Let `k` have exponential characteristic `p`
-and let `α` be a `p`-th root of `a ∈ k` in an extension `K` of `k`. Every element `b` of the
-subfield `k ^ p(a)` generated by `a` over the `p`-th powers has a `p`-th root `β ∈ k⟮α⟯`. -/
+/-- *{lean}`p`-th roots of $`k^p(a)` in $`k(a^{1 / p})`.* Let {lean}`k` have exponential
+characteristic {lean}`p` and let {lean}`α` be a {lean}`p`-th root of $`a \in k` in an extension
+{lean}`K` of {lean}`k`. Every element {lean}`b` of the subfield $`k^p(a)` generated by {lean}`a`
+over the {lean}`p`-th powers has a {lean}`p`-th root $`\beta` in {lean}`k⟮α⟯`. -/
 theorem exists_pow_eq_algebraMap_of_mem_adjoin_fieldRange_frobenius (p : ℕ) {k K : Type*}
     [Field k] [ExpChar k p] [Field K] [Algebra k K] {α : K} {a : k}
     (hα : α ^ p = algebraMap k K a) {b : k}

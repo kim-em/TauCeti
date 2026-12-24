@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.SeparableClosure
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.ResidueField
 import Mathlib.FieldTheory.PurelyInseparable.Tower
 import TauCeti.FieldTheory.SeparableDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Towers of extensions of places
@@ -16,36 +19,37 @@ import TauCeti.FieldTheory.SeparableDegree
 Restriction of places is functorial through a tower of algebraic field extensions. The
 ramification index, the relative residue degree, and the inseparable degree of the residue
 extension are multiplicative in the same tower. These are
-the tower statements in Stichtenoth, *Algebraic Function Fields and Codes*, Proposition 3.1.6.
+the tower statements in Stichtenoth, _Algebraic Function Fields and Codes_, Proposition 3.1.6.
 
-The constants are allowed to grow with the function fields. Thus the setup contains parallel
-towers `k₀ → k₁ → k₂` and `F₀ → F₁ → F₂`, with each `Fᵢ` an algebra over `kᵢ` and the
+The constants are allowed to grow with the function fields. Thus the setup contains parallel towers
+$`k_0 \to k_1 \to k_2` and $`F_0 \to F_1 \to F_2`, with each $`F_i` an algebra over $`k_i` and the
 expected commuting scalar towers. No function-field, finite-dimensionality, separability, or
-perfectness hypothesis is needed: restriction uses only integrality of the field extensions,
-and the degree identity is the ordinary finrank tower formula for the residue fields. The
-inseparable residue degrees are multiplicative as well, since integrality makes every residue
-extension algebraic. Separability of the residue extension holds for the whole tower
-exactly when it holds for both steps.
+perfectness hypothesis is needed: restriction uses only integrality of the field extensions, and the
+degree identity is the ordinary finrank tower formula for the residue fields. The inseparable
+residue degrees are multiplicative as well, since integrality makes every residue extension
+algebraic. Separability of the residue extension holds for the whole tower exactly when it holds for
+both steps.
 
 ## Main results
 
-* `TauCeti.Place.restrict_restrict`: restricting first to `F₁` and then to `F₀` agrees with
-  restricting directly to `F₀`.
-* `TauCeti.Place.ramificationIdx_restrict_mul`: ramification indices multiply in a tower.
-* `TauCeti.Place.relativeDegree_restrict_mul`: relative residue degrees multiply in a tower.
-* `TauCeti.Place.ramificationIdx_eq_one_iff_ramificationIdx_eq_one_and_restrict` and
-  `TauCeti.Place.relativeDegree_eq_one_iff_relativeDegree_eq_one_and_restrict`: `e = 1`,
-  respectively `f = 1`, over the bottom of a tower holds exactly when it holds on both steps.
-* `TauCeti.Place.finInsepDegree_residueField_restrict_mul`: inseparable degrees of residue
+* {forward}`TauCeti.Place.restrict_restrict`: restricting first to $`F_1` and then to $`F_0` agrees
+  with restricting directly to $`F_0`.
+* {forward}`TauCeti.Place.ramificationIdx_restrict_mul`: ramification indices multiply in a tower.
+* {forward}`TauCeti.Place.relativeDegree_restrict_mul`: relative residue degrees multiply in a
+  tower.
+* {forward}`TauCeti.Place.ramificationIdx_eq_one_iff_ramificationIdx_eq_one_and_restrict` and
+  {forward}`TauCeti.Place.relativeDegree_eq_one_iff_relativeDegree_eq_one_and_restrict`: $`e = 1`,
+  respectively $`f = 1`, over the bottom of a tower holds exactly when it holds on both steps.
+* {forward}`TauCeti.Place.finInsepDegree_residueField_restrict_mul`: inseparable degrees of residue
   extensions multiply in a tower.
-* `TauCeti.Place.isSeparable_residueField_restrict_top` and
-  `TauCeti.Place.isSeparable_residueField_restrict_bot`: a separable residue extension stays
-  separable on each step of the tower.
-* `TauCeti.Place.isSeparable_residueField_restrict_trans`: conversely, residue extensions that are
-  separable on both steps of the tower compose to a separable residue extension.
-* `TauCeti.Place.isSeparable_algebraMap_residueField_restrict`: a separable element of the
+* {forward}`TauCeti.Place.isSeparable_residueField_restrict_top` and
+  {forward}`TauCeti.Place.isSeparable_residueField_restrict_bot`: a separable residue extension
+  stays separable on each step of the tower.
+* {forward}`TauCeti.Place.isSeparable_residueField_restrict_trans`: conversely, residue extensions
+  that are separable on both steps of the tower compose to a separable residue extension.
+* {forward}`TauCeti.Place.isSeparable_algebraMap_residueField_restrict`: a separable element of the
   intermediate residue field stays separable over the bottom residue field after mapping up,
-  using Mathlib's `IsSeparable.map`.
+  using Mathlib's {name}`IsSeparable.map`.
 
 ## Mathematical context
 
@@ -55,7 +59,7 @@ construct dual isogenies.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.1.6.
 -/
 
@@ -79,8 +83,8 @@ variable [IsScalarTower k₀ F₀ F₁] [IsScalarTower k₁ F₁ F₂]
 variable [IsScalarTower k₀ k₂ F₂] [IsScalarTower k₀ F₀ F₂]
 variable [Algebra.IsIntegral F₀ F₁] [Algebra.IsIntegral F₁ F₂]
 
-/-- **Restriction of places is functorial in a tower**: restricting a place of `F₂ / k₂`
-first to `F₁ / k₁` and then to `F₀ / k₀` gives its direct restriction to `F₀ / k₀`.
+/-- *Restriction of places is functorial in a tower*: restricting a place of $`F_2 / k_2`
+first to $`F_1 / k_1` and then to $`F_0 / k_0` gives its direct restriction to $`F_0 / k_0`.
 
 This is the normalized-place form of transitivity of valuation restriction. -/
 @[simp]
@@ -96,9 +100,9 @@ theorem restrict_restrict (P : Place k₂ F₂) :
   exact (mem_integers_restrict_iff k₀ F₀ P x).mp hx
 
 omit [Algebra.IsIntegral F₀ F₁] in
-/-- **Ramification indices are multiplicative in towers** (Stichtenoth, Proposition 3.1.6):
-`e(P₂ / F₀) = e(P₂ / F₁) e(P₂|F₁ / F₀)`. Only `F₂ / F₁` needs to be algebraic;
-the restrictions to `F₀` may be trivial, in which case both corresponding indices vanish. -/
+/-- *Ramification indices are multiplicative in towers* (Stichtenoth, Proposition 3.1.6):
+$`e(P_2 / F_0) = e(P_2 / F_1) e(P_2|F_1 / F_0)`. Only $`F_2 / F_1` needs to be algebraic;
+the restrictions to {lean}`F₀` may be trivial, in which case both corresponding indices vanish. -/
 theorem ramificationIdx_restrict_mul (P : Place k₂ F₂) :
     P.ramificationIdx F₀ =
       P.ramificationIdx F₁ * (P.restrict k₁ F₁).ramificationIdx F₀ := by
@@ -112,17 +116,18 @@ theorem ramificationIdx_restrict_mul (P : Place k₂ F₂) :
     ramificationIdx_def]
 
 omit [Algebra.IsIntegral F₀ F₁] in
-/-- **A place is unramified over the bottom of a tower exactly when it is unramified on both
-steps**: `e(P₂ / F₀) = 1` if and only if `e(P₂ / F₁) = 1` and `e(P₂|F₁ / F₀) = 1`. -/
+/-- *A place is unramified over the bottom of a tower exactly when it is unramified on both
+steps*: $`e(P_2 / F_0) = 1` if and only if $`e(P_2 / F_1) = 1` and $`e(P_2|F_1 / F_0) = 1`. -/
 theorem ramificationIdx_eq_one_iff_ramificationIdx_eq_one_and_restrict (P : Place k₂ F₂) :
     P.ramificationIdx F₀ = 1 ↔
       P.ramificationIdx F₁ = 1 ∧ (P.restrict k₁ F₁).ramificationIdx F₀ = 1 := by
   rw [ramificationIdx_restrict_mul (k₁ := k₁) (F₁ := F₁), mul_eq_one]
 
-/-- Read through the identification `(P ∩ F₁) ∩ F₀ = P ∩ F₀` of `TauCeti.Place.restrict_restrict`,
-the residue-field map of the twice-restricted place `(P ∩ F₁) ∩ F₀` into `F₂_P` is the
-residue-field map of `P ∩ F₀`.  The algebra structure of `𝒪_P` over `𝒪_{(P ∩ F₁) ∩ F₀}` is
-arbitrary here, as long as it factors through `𝒪_{P ∩ F₁}`. -/
+/-- Read through the identification $`(P \cap F_1) \cap F_0 = P \cap F_0` of
+{name}`TauCeti.Place.restrict_restrict`, the residue-field map of the twice-restricted place
+$`(P \cap F_1) \cap F_0` into $`{F_2}_P` is the residue-field map of $`P \cap F_0`. The algebra
+structure of $`\mathcal{O}_P` over $`\mathcal{O}_{(P \cap F_1) \cap F_0}` is arbitrary here, as long
+as it factors through $`\mathcal{O}_{P \cap F_1}`. -/
 private theorem algebraMap_comp_cast_restrict_restrict (P : Place k₂ F₂)
     [Algebra ((P.restrict k₁ F₁).restrict k₀ F₀).integers P.integers]
     [IsLocalHom (algebraMap ((P.restrict k₁ F₁).restrict k₀ F₀).integers P.integers)]
@@ -156,8 +161,8 @@ private theorem algebraMap_comp_cast_restrict_restrict (P : Place k₂ F₂)
   -- `y` and `x` have the same representative in `F₀`.
   rfl
 
-/-- **Relative residue degrees are multiplicative in towers** (Stichtenoth, Proposition 3.1.6):
-`f(P₂ / P₀) = f(P₂ / P₁) f(P₁ / P₀)` for the restrictions `P₁` and `P₀` of `P₂`. -/
+/-- *Relative residue degrees are multiplicative in towers* (Stichtenoth, Proposition 3.1.6):
+$`f(P_2 / P_0) = f(P_2 / P_1) f(P_1 / P_0)` for the restrictions $`P_1` and $`P_0` of $`P_2`. -/
 theorem relativeDegree_restrict_mul (P : Place k₂ F₂) :
     @relativeDegree k₀ k₂ F₀ F₂ _ _ _ _ _ _ _ _ _ _ _ P
         (Algebra.IsIntegral.trans F₁) =
@@ -187,16 +192,16 @@ theorem relativeDegree_restrict_mul (P : Place k₂ F₂) :
       ((P.restrict k₁ F₁).restrict k₀ F₀).ResidueField
       (P.restrict k₁ F₁).ResidueField P.ResidueField).symm
 
-/-- **A place has relative degree one over the bottom of a tower exactly when it does on both
-steps**: `f(P₂ / P₀) = 1` if and only if `f(P₂ / P₁) = 1` and `f(P₁ / P₀) = 1`. -/
+/-- *A place has relative degree one over the bottom of a tower exactly when it does on both
+steps*: $`f(P_2 / P_0) = 1` if and only if $`f(P_2 / P_1) = 1` and $`f(P_1 / P_0) = 1`. -/
 theorem relativeDegree_eq_one_iff_relativeDegree_eq_one_and_restrict (P : Place k₂ F₂) :
     @relativeDegree k₀ k₂ F₀ F₂ _ _ _ _ _ _ _ _ _ _ _ P (Algebra.IsIntegral.trans F₁) = 1 ↔
       P.relativeDegree k₁ F₁ = 1 ∧ (P.restrict k₁ F₁).relativeDegree k₀ F₀ = 1 := by
   rw [relativeDegree_restrict_mul (k₁ := k₁) (F₁ := F₁), mul_eq_one]
 
-/-- **Inseparable residue degrees are multiplicative in towers**:
-`[F₂_P : F₀_{P ∩ F₀}]ᵢ = [F₂_P : F₁_{P ∩ F₁}]ᵢ [F₁_{P ∩ F₁} : F₀_{P ∩ F₀}]ᵢ`, the bottom step read
-at the twice-restricted place `(P ∩ F₁) ∩ F₀`. -/
+/-- *Inseparable residue degrees are multiplicative in towers*:
+$`[{F_2}_P : {F_0}_{P \cap F_0}]_i = [{F_2}_P : {F_1}_{P \cap F_1}]_i [{F_1}_{P \cap F_1} : {F_0}_{P \cap F_0}]_i`,
+the bottom step read at the twice-restricted place $`(P \cap F_1) \cap F_0`. -/
 theorem finInsepDegree_residueField_restrict_mul (P : Place k₂ F₂) :
     Field.finInsepDegree
         (@restrict k₀ k₂ F₀ F₂ _ _ _ _ _ _ _ _ _ _ _ P
@@ -230,9 +235,9 @@ theorem finInsepDegree_residueField_restrict_mul (P : Place k₂ F₂) :
     ((P.restrict k₁ F₁).restrict k₀ F₀).ResidueField (P.restrict k₁ F₁).ResidueField
     P.ResidueField).symm
 
-/-- The residue extension of `P` over `F₀` is separable exactly when both steps of the tower of
-residue fields through `P ∩ F₁` are, the bottom step read at the twice-restricted place
-`(P ∩ F₁) ∩ F₀`. -/
+/-- The residue extension of {lean}`P` over {lean}`F₀` is separable exactly when both steps of the
+tower of residue fields through $`P \cap F_1` are, the bottom step read at the twice-restricted
+place $`(P \cap F_1) \cap F_0`. -/
 private theorem isSeparable_residueField_restrict_iff (P : Place k₂ F₂) :
     Algebra.IsSeparable
         (@restrict k₀ k₂ F₀ F₂ _ _ _ _ _ _ _ _ _ _ _ P (Algebra.IsIntegral.trans F₁)).ResidueField
@@ -290,8 +295,8 @@ theorem isSeparable_algebraMap_residueField_restrict (P : Place k₂ F₂)
   exact (hx.map f f.injective).of_equiv_equiv e (.refl _) he
 
 variable (k₀ F₀) in
-/-- **Separability of residue extensions passes to the top of a tower**: if the residue extension
-of `P` over `F₀` is separable, so is its residue extension over `F₁`. -/
+/-- *Separability of residue extensions passes to the top of a tower*: if the residue extension
+of {lean}`P` over {lean}`F₀` is separable, so is its residue extension over {lean}`F₁`. -/
 theorem isSeparable_residueField_restrict_top (P : Place k₂ F₂)
     [Algebra.IsSeparable
       (@restrict k₀ k₂ F₀ F₂ _ _ _ _ _ _ _ _ _ _ _ P (Algebra.IsIntegral.trans F₁)).ResidueField
@@ -299,8 +304,9 @@ theorem isSeparable_residueField_restrict_top (P : Place k₂ F₂)
     Algebra.IsSeparable (P.restrict k₁ F₁).ResidueField P.ResidueField :=
   ((isSeparable_residueField_restrict_iff (k₀ := k₀) (F₀ := F₀) (k₁ := k₁) (F₁ := F₁) P).1 ‹_›).1
 
-/-- **Separability of residue extensions passes to the bottom of a tower**: if the residue
-extension of `P` over `F₀` is separable, so is the residue extension of `P ∩ F₁` over `F₀`. -/
+/-- *Separability of residue extensions passes to the bottom of a tower*: if the residue extension
+of {lean}`P` over {lean}`F₀` is separable, so is the residue extension of $`P \cap F_1` over
+{lean}`F₀`. -/
 theorem isSeparable_residueField_restrict_bot (P : Place k₂ F₂)
     [Algebra.IsSeparable
       (@restrict k₀ k₂ F₀ F₂ _ _ _ _ _ _ _ _ _ _ _ P (Algebra.IsIntegral.trans F₁)).ResidueField
@@ -309,9 +315,9 @@ theorem isSeparable_residueField_restrict_bot (P : Place k₂ F₂)
       (P.restrict k₁ F₁).ResidueField :=
   ((isSeparable_residueField_restrict_iff P).1 ‹_›).2
 
-/-- **Separability of residue extensions is transitive in a tower**: if the residue extension of
-`P` over `F₁` and the residue extension of `P ∩ F₁` over `F₀` are separable, so is the residue
-extension of `P` over `F₀`. -/
+/-- *Separability of residue extensions is transitive in a tower*: if the residue extension of
+{lean}`P` over {lean}`F₁` and the residue extension of $`P \cap F_1` over {lean}`F₀` are separable,
+so is the residue extension of {lean}`P` over {lean}`F₀`. -/
 theorem isSeparable_residueField_restrict_trans (P : Place k₂ F₂)
     [Algebra.IsSeparable (P.restrict k₁ F₁).ResidueField P.ResidueField]
     [Algebra.IsSeparable ((P.restrict k₁ F₁).restrict k₀ F₀).ResidueField

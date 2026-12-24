@@ -11,6 +11,9 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 import Mathlib.RingTheory.Valuation.LocalSubring
 import TauCeti.FieldTheory.FunctionField.ConstantField
 import TauCeti.FieldTheory.FunctionField.Place.OfValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of extensions of places
@@ -18,10 +21,10 @@ import TauCeti.FieldTheory.FunctionField.Place.OfValuationSubring
 Every place of an algebraic function field extends across an integral field extension. More
 generally, the base field may also grow by an integral extension: a valuation trivial on the
 smaller base field is automatically trivial on the larger one. For an extension of algebraic
-function fields with `F' / F` finite, both integrality hypotheses are automatic, the one on the
+function fields with $`F' / F` finite, both integrality hypotheses are automatic, the one on the
 base fields because the base extension is then finite. The same argument shows that the places
-above a place `P` see the whole integral closure of its valuation ring: an element regular at
-all of them is integral over `𝒪_P`.
+above a place $`P` see the whole integral closure of its valuation ring: an element regular at
+all of them is integral over $`\mathcal{O}_P`.
 
 The proof dominates the local valuation ring of the original place by a valuation subring of the
 larger function field. Locality ensures that the resulting valuation subring is proper. Since
@@ -30,22 +33,23 @@ place whose restriction is the original place.
 
 ## Main results
 
-* `TauCeti.Place.restrict_surjective`: every place downstairs is the restriction of a place
+* {forward}`TauCeti.Place.restrict_surjective`: every place downstairs is the restriction of a place
   upstairs (Stichtenoth, Proposition 3.1.7).
-* `TauCeti.Place.restrict_surjective_of_finiteDimensional`: the same statement for an extension
-  of algebraic function fields, where both integrality hypotheses are theorems rather than
+* {forward}`TauCeti.Place.restrict_surjective_of_finiteDimensional`: the same statement for an
+  extension of algebraic function fields, where both integrality hypotheses are theorems rather than
   hypotheses.
-* `TauCeti.Place.ramificationIdxIn_pos`: the ramification index of a place of the base in an
-  algebraic extension of function fields is positive, since some place lies above it; the
+* {forward}`TauCeti.Place.ramificationIdxIn_pos`: the ramification index of a place of the base in
+  an algebraic extension of function fields is positive, since some place lies above it; the
   constants may grow by an integral extension.
-* `TauCeti.Place.isIntegral_integers_algebraMap`: constants are integral over `𝒪_P`.
-* `TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`: the integral closure of the
-  valuation ring `𝒪_P` in the larger field is the intersection of the valuation rings of the
-  places above `P` (Stichtenoth, Section III.2).
+* {forward}`TauCeti.Place.isIntegral_integers_algebraMap`: constants are integral over
+  $`\mathcal{O}_P`.
+* {forward}`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`: the integral closure of
+  the valuation ring $`\mathcal{O}_P` in the larger field is the intersection of the valuation rings
+  of the places above $`P` (Stichtenoth, Section III.2).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.1.7 and Section III.2.
 -/
 
@@ -65,9 +69,9 @@ section Integral
 
 variable [Algebra.IsIntegral k k'] [Algebra.IsIntegral F F']
 
-/-- **Existence of extensions of places** (Stichtenoth, Proposition 3.1.7): if both the field
-extension and the base-field extension are integral, every place of `F / k` is the restriction
-of a place of `F' / k'`. -/
+/-- *Existence of extensions of places* (Stichtenoth, Proposition 3.1.7): if both the field
+extension and the base-field extension are integral, every place of $`F / k` is the restriction
+of a place of $`F' / k'`. -/
 theorem restrict_surjective (hF' : IsFunctionField k' F') :
     Function.Surjective (fun P' : Place k' F' ↦ restrict k F P') := by
   intro P
@@ -113,9 +117,10 @@ theorem restrict_surjective (hF' : IsFunctionField k' F') :
   simpa only [f, RingHom.coe_comp, Function.comp_apply, ValuationSubring.coe_subtype,
     ValuationSubring.mem_toSubring] using hAx
 
-/-- **The ramification index of a place of the base is positive** for an algebraic extension
-`F' / F` with `F'` a function field over an integral extension `k'` of `k`: some place of
-`F' / k'` lies above it, and it is also a place of `F' / k` (`TauCeti.Place.constantsEquiv`). -/
+/-- *The ramification index of a place of the base is positive* for an algebraic extension $`F' / F`
+with {lean}`F'` a function field over an integral extension {lean}`k'` of {lean}`k`: some place of
+$`F' / k'` lies above it, and it is also a place of $`F' / k`
+({name}`TauCeti.Place.constantsEquiv`). -/
 theorem ramificationIdxIn_pos (hF' : IsFunctionField k' F') {P : Place k F} :
     0 < P.ramificationIdxIn F' := by
   obtain ⟨Q', hQ'⟩ := restrict_surjective hF' P
@@ -128,8 +133,8 @@ theorem ramificationIdxIn_pos (hF' : IsFunctionField k' F') {P : Place k F} :
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
 omit [Algebra.IsIntegral F F'] in
-/-- Constants of `F'` are integral over the valuation ring of every place of `F / k`: they are
-integral over `k`, which lies in `𝒪_P`. -/
+/-- Constants of {lean}`F'` are integral over the valuation ring of every place of $`F / k`: they
+are integral over {lean}`k`, which lies in $`\mathcal{O}_P`. -/
 theorem isIntegral_integers_algebraMap (P : Place k F) (c : k') :
     IsIntegral P.integers (algebraMap k' F' c) := by
   have : IsScalarTower k P.integers F' :=
@@ -137,13 +142,14 @@ theorem isIntegral_integers_algebraMap (P : Place k F) (c : k') :
   exact ((Algebra.IsIntegral.isIntegral (R := k) c).map
     (IsScalarTower.toAlgHom k k' F')).tower_top
 
-/-- **The integral closure of `𝒪_P` is the intersection of the valuation rings above `P`**
-(Stichtenoth, Section III.2): an element of `F'` is integral over the valuation ring of a place
-`P` of `F / k` exactly when it is regular at every place of `F' / k'` lying over `P`.
+/-- *The integral closure of $`\mathcal{O}_P` is the intersection of the valuation rings above
+{lean}`P`* (Stichtenoth, Section III.2): an element of {lean}`F'` is integral over the valuation
+ring of a place {lean}`P` of $`F / k` exactly when it is regular at every place of $`F' / k'` lying
+over {lean}`P`.
 
-An element outside the integral closure is separated from it by a valuation subring of `F'`; that
-subring contains the base field `k'`, whose elements are integral over `k`, and it contains
-`𝒪_P`, so it is the valuation ring of a place lying over `P`. -/
+An element outside the integral closure is separated from it by a valuation subring of {lean}`F'`;
+that subring contains the base field {lean}`k'`, whose elements are integral over {lean}`k`, and it
+contains $`\mathcal{O}_P`, so it is the valuation ring of a place lying over {lean}`P`. -/
 theorem isIntegral_iff_forall_restrict_eq_mem_integers (hF' : IsFunctionField k' F')
     (P : Place k F) {x : F'} :
     IsIntegral P.integers x ↔ ∀ P' : Place k' F', P'.restrict k F = P → x ∈ P'.integers := by
@@ -162,15 +168,15 @@ theorem isIntegral_iff_forall_restrict_eq_mem_integers (hF' : IsFunctionField k'
   exact hxV (integers_ofValuationSubring hF' hk'V hV ▸ h _ hP')
 end Integral
 
-/-- **Existence of extensions of places for an extension of function fields** (Stichtenoth,
-Proposition 3.1.7): every place of `F / k` is the restriction of a place of `F' / k'`.
+/-- *Existence of extensions of places for an extension of function fields* (Stichtenoth,
+Proposition 3.1.7): every place of $`F / k` is the restriction of a place of $`F' / k'`.
 
-This is a convenience corollary of `TauCeti.Place.restrict_surjective`, which replaces both
+This is a convenience corollary of {name}`TauCeti.Place.restrict_surjective`, which replaces both
 explicit integrality hypotheses by the function-field hypotheses together with finiteness of
-`F' / F`: it asks nothing of the base extension, since `k' / k` is then finite by
-`TauCeti.IsFunctionField.finiteDimensional_baseExtension`.  The general statement
-`TauCeti.Place.restrict_surjective` stays available for an infinite algebraic extension
-`F' / F`. -/
+$`F' / F`: it asks nothing of the base extension, since $`k' / k` is then finite by
+{name}`TauCeti.IsFunctionField.finiteDimensional_baseExtension`.  The general statement
+{name}`TauCeti.Place.restrict_surjective` stays available for an infinite algebraic extension
+$`F' / F`. -/
 theorem restrict_surjective_of_finiteDimensional [FiniteDimensional F F']
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') :
     Function.Surjective (fun P' : Place k' F' ↦ restrict k F P') :=

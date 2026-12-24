@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Graded
 
+set_option doc.verso true
+
 /-!
 # The graded pieces of the factorial filtration: reference values
 
-The factorial graded equivalence `R[q]/(1 - q ^ N) ≃ H_{R,N} / H_{R,N+1}` sends the class of `g`
-to the class of `P_{N-1} g`. At `N = 1`, where `P_0 = 1`, the class of `q` goes to the class of
-`q`. At `N = 2`, where `P_1 = 1 - q`, the class of `1 - q` goes to the class of `(1 - q) ^ 2`. At
-`N = 3` the class of `q ^ 2` goes to the class of `P_2 q ^ 2`. Over `ℤ`, for `N ≥ 1`, the class of
-`P_{N-1}`, the image of the class of `1`, is nonzero, and the graded piece has rank `N`.
+The factorial graded equivalence $`R[q]/(1 - q^N) \simeq H_{R,N} / H_{R,N+1}` sends the class of
+$`g` to the class of $`P_{N-1} g`. At $`N = 1`, where $`P_0 = 1`, the class of $`q` goes to the
+class of $`q`. At $`N = 2`, where $`P_1 = 1 - q`, the class of $`1 - q` goes to the class of
+$`(1 - q)^2`. At $`N = 3` the class of $`q^2` goes to the class of $`P_2 q^2`. Over $`\mathbb{Z}`,
+for $`N \ge 1`, the class of $`P_{N-1}`, the image of the class of $`1`, is nonzero, and the graded
+piece has rank $`N`.
 -/
 
 public section

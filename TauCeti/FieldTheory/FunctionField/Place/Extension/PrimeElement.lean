@@ -7,20 +7,24 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Degree
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime elements at a rational place above
 
-Let `F' / F` be an integral extension, with `F` a field over `k` and `F'` a field over `k'`, and
-let `P'` be a rational place of `F' / k'` lying over the place `P` of `F / k` with
-`e(P' ∣ P) = 1`.  A prime element of `P` of the form `q(z)`, with `q` separable over `k` and `z`
-regular at `P`, yields the prime element `z - a` of `P'`, where `a` is the value of `z` at `P'`.
+Let $`F' / F` be an integral extension, with $`F` a field over $`k` and $`F'` a field over $`k'`,
+and let $`P'` be a rational place of $`F' / k'` lying over the place $`P` of $`F / k` with
+$`e(P' \mid P) = 1`. A prime element of $`P` of the form $`q(z)`, with $`q` separable over $`k` and
+$`z` regular at $`P`, yields the prime element $`z - a` of $`P'`, where $`a` is the value of $`z` at
+$`P'`.
 
 ## Main results
 
-* `TauCeti.Place.exists_ord_sub_algebraMap_eq_one_of_ord_aeval_eq_one`: at a rational place `P'`
-  unramified over `P`, a prime element `q(z)` of `P` with `q` separable yields a prime element
-  `z - a` of `P'`.
+* {forward}`TauCeti.Place.exists_ord_sub_algebraMap_eq_one_of_ord_aeval_eq_one`: at a rational place
+  $`P'` unramified over $`P`, a prime element $`q(z)` of $`P` with $`q` separable yields a prime
+  element $`z - a` of $`P'`.
 -/
 
 public section
@@ -38,10 +42,11 @@ variable [Algebra k k'] [Algebra k F] [Algebra k F'] [Algebra k' F'] [Algebra F 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 open _root_.Polynomial in
-/-- **A prime element `q(z)` below gives a prime element `z - a` at a rational place above**: at a
-rational place `P'` of `F'` over a place `P` of `F` with `e(P' ∣ P) = 1`, a prime element `q(z)` of
-`P`, with `q` separable over `k` and `z` regular at `P`, gives a prime element `z - a` of `P'` for
-some constant `a`, namely the value of `z` at `P'`, which is a simple root of `q`. -/
+/-- *A prime element $`q(z)` below gives a prime element $`z - a` at a rational place above*: at a
+rational place {lean}`P'` of {lean}`F'` over a place $`P` of {lean}`F` with $`e(P' \mid P) = 1`, a
+prime element $`q(z)` of $`P`, with {lean}`q` separable over {lean}`k` and {lean}`z` regular at
+$`P`, gives a prime element $`z - a` of {lean}`P'` for some constant $`a`, namely the value of
+{lean}`z` at {lean}`P'`, which is a simple root of {lean}`q`. -/
 theorem exists_ord_sub_algebraMap_eq_one_of_ord_aeval_eq_one [Algebra.IsIntegral F F']
     {P' : Place k' F'} (hdeg : P'.degree = 1) (he : P'.ramificationIdx F = 1) {z : F}
     (hz : 0 ≤ (P'.restrict k F).ord z) {q : Polynomial k} (hq : q.Separable)

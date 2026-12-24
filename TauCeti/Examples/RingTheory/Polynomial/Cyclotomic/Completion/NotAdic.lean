@@ -9,19 +9,21 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.NotAdic
 import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 
+set_option doc.verso true
+
 /-!
 # Cyclotomic completions that are not adic
 
-Habiro's Proposition 6.1 as the roadmap states it: for a nonzero subring `R` of the algebraic
-numbers and an infinite set of orders `S`, no ideal-adic topology on `R[q]` is the topology induced
-from `R[q]^S`, and `R[q]^S` is adic for no ideal. Over every nonzero ring the full Habiro ring is
-neither the `q`-adic nor the `(q - 1)`-adic completion of `R[q]`. The orders must be nonzero in a
-domain over `R`: over `𝔽₂` every `Φ_{2 ^ k}` divides a power of `q - 1`, and the completion along
-the orders `2 ^ k` is adic, for the ideal of `q - 1`.
+Habiro's Proposition 6.1 as the roadmap states it: for a nonzero subring $`R` of the algebraic
+numbers and an infinite set of orders $`S`, no ideal-adic topology on $`R[q]` is the topology
+induced from $`R[q]^S`, and $`R[q]^S` is adic for no ideal. Over every nonzero ring the full Habiro
+ring is neither the $`q`-adic nor the $`(q - 1)`-adic completion of $`R[q]`. The orders must be
+nonzero in a domain over $`R`: over $`\mathbb{F}_2` every $`\Phi_{2^k}` divides a power of $`q - 1`,
+and the completion along the orders $`2^k` is adic, for the ideal of $`q - 1`.
 
-Over `ℤ`, and equally over `𝔽₂`, the full Habiro ring receives no ring map from the `q`-adic or the
-`(q - 1)`-adic completion of `R[q]` extending the polynomial map: `q - 1` is a unit in the first and
-`Φ_6 = q ^ 2 - q + 1` in the second.
+Over $`\mathbb{Z}`, and equally over $`\mathbb{F}_2`, the full Habiro ring receives no ring map from
+the $`q`-adic or the $`(q - 1)`-adic completion of $`R[q]` extending the polynomial map: $`q - 1` is
+a unit in the first and $`\Phi_6 = q^2 - q + 1` in the second.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace TauCeti.Examples
 
 open CycloCompletion
 
-/-- **Habiro, Proposition 6.1**: for a subring `R` of the algebraic numbers and an infinite set of
+/-- *Habiro, Proposition 6.1*: for a subring `R` of the algebraic numbers and an infinite set of
 orders `S`, the powers of no ideal `I` of `R[q]` are mutually cofinal with the cyclotomic ideals,
 so the `I`-adic topology is not the topology induced from `R[q]^S`. -/
 example (R : Subring (AlgebraicClosure ℚ)) {S : Set ℕ} (hS : S.Infinite) (I : Ideal R[X]) :

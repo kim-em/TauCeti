@@ -8,15 +8,17 @@ module
 import Mathlib.FieldTheory.Finite.Polynomial
 import TauCeti.RingTheory.WittVector.Primitive.Torsion
 
+set_option doc.verso true
+
 /-!
-# Checks for `p`-power torsion modulo a distinguished Witt vector
+# Checks for $`p`-power torsion modulo a distinguished Witt vector
 
-Let `S` be a perfect ring of characteristic `p`.
+Let $`S` be a perfect ring of characteristic $`p`.
 
-* For `ξ = p`, whose first Witt coordinate is `1`, the divisibility statement reads
-  `p ^ 2 ∣ p g → p ∣ g`, and every element of `𝕎 S ⧸ (p)` is `p`-power torsion.
-* The hypothesis that `ξ₁` is a unit cannot be dropped: in `𝕎 𝔽₂ ⧸ (4)` the class of `1` is killed
-  by `4` but not by `2`, and the first Witt coordinate of `4` is `0`.
+* For $`\xi = p`, whose first Witt coordinate is $`1`, the divisibility statement reads
+  $`p^2 \mid p g \to p \mid g`, and every element of $`\mathbb{W} S / (p)` is $`p`-power torsion.
+* The hypothesis that $`\xi_1` is a unit cannot be dropped: in $`\mathbb{W} \mathbb{F}_2 / (4)` the
+  class of $`1` is killed by $`4` but not by $`2`, and the first Witt coordinate of $`4` is $`0`.
 -/
 
 open Ideal WittVector

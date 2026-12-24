@@ -14,16 +14,19 @@ import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Topology.Sheaves.Skyscraper
 import Mathlib.RingTheory.Flat.Localization
 
+set_option doc.verso true
+
 /-!
 # Checks for scalar extension of module sheaves
 
-The native sheafified tensor functor preserves short exact sequences for `ℤ → ℚ`.
-On a point, its stalk comparison sends the integral skyscraper to `ℚ` and preserves
-`ℤ/2` under the identity coefficient map. The germ identity tests the direction of the
-comparison, while naturality tests its action on maps without unfolding its construction.
+The native sheafified tensor functor preserves short exact sequences for
+$`\mathbb{Z} \to \mathbb{Q}`. On a point, its stalk comparison sends the integral skyscraper to
+$`\mathbb{Q}` and preserves $`\mathbb{Z}/2` under the identity coefficient map. The germ identity
+tests the direction of the comparison, while naturality tests its action on maps without unfolding
+its construction.
 
 The last check records the obstruction to asserting exactness without flatness:
-extending multiplication by `2` from `ℤ` to `ℤ/2` gives the zero map.
+extending multiplication by $`2` from $`\mathbb{Z}` to $`\mathbb{Z}/2` gives the zero map.
 -/
 
 noncomputable section

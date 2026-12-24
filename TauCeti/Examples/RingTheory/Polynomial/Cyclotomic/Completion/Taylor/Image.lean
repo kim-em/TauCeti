@@ -10,15 +10,18 @@ import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Checks for the proper image of the Taylor maps of the full completion
 
-At a primitive `n`-th root of unity `ζ` in a field of characteristic zero, the Taylor expansion of
-the Habiro ring into `ℤ[ζ]⟦X⟧` is not surjective. At the integer roots `1` and `-1` the expansions
-into `ℤ⟦X⟧` are injective but not surjective. At `1`, the series `∑ X ^ k`, the inverse of the
-expansion `1 - X` of `2 - q`, is not an expansion: `2 - q` is not a unit, as its value at `-1` is
-three. Over the Gaussian integers the positive orders are also connected, and the expansions of the
-full completion at roots in `ℤ[i]` are not surjective either.
+At a primitive $`n`-th root of unity $`\zeta` in a field of characteristic zero, the Taylor
+expansion of the Habiro ring into $`\mathbb{Z}[\zeta]⟦X⟧` is not surjective. At the integer roots
+$`1` and $`-1` the expansions into $`\mathbb{Z}⟦X⟧` are injective but not surjective. At $`1`, the
+series $`\sum_k X^k`, the inverse of the expansion $`1 - X` of $`2 - q`, is not an expansion:
+$`2 - q` is not a unit, as its value at $`-1` is three. Over the Gaussian integers the positive
+orders are also connected, and the expansions of the full completion at roots in $`\mathbb{Z}[i]`
+are not surjective either.
 -/
 public section
 

@@ -11,10 +11,12 @@ public import TauCeti.NumberTheory.Padics.Complex.Basic
 public import TauCeti.RingTheory.Huber.Prod
 public import Mathlib.Algebra.CharP.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for perfectoid closures
 
-The closure theorem applies to the tilt of `ℂ_p`. Its perfectness input also applies to a
+The closure theorem applies to the tilt of $`\mathbb{C}_p`. Its perfectness input also applies to a
 proper diagonal subring of a product: taking the closure does not force the image to be the
 whole ambient ring.
 -/

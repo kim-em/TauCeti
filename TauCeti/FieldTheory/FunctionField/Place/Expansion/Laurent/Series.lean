@@ -8,13 +8,16 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Completion
 public import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.Valuation.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent-series expansions at rational places
 
 The completion of a function field at a rational place is isomorphic to the Laurent-series field
 over the constant field.  The isomorphism is the fraction-field extension of the uniformizer
-expansion of the completed valuation ring, so it sends a chosen uniformizer to `X` and restricts
+expansion of the completed valuation ring, so it sends a chosen uniformizer to $`X` and restricts
 to the previously constructed power-series expansion on integral elements.
 
 This supplies the local Laurent coefficients used to define residues of differentials.  Keeping
@@ -23,21 +26,22 @@ on the valuation ring available without choosing numerator-denominator presentat
 
 ## Main results
 
-* `TauCeti.Place.completionEquivLaurentSeries`: the completed local field is `k((X))`.
-* `TauCeti.Place.completionEquivLaurentSeries_apply_integer`: the equivalence restricts to the
-  power-series expansion on the completed valuation ring.
-* `TauCeti.Place.completionEquivLaurentSeries_uniformizer`: a chosen uniformizer maps to `X`.
-* `TauCeti.Place.valuation_apply_eq_completionPlace_valuation`: an isomorphism of the completion
-  with a Laurent-series field extending a power-series expansion of the completed valuation ring
-  preserves the valuation.
-* `TauCeti.Place.completionLaurentCoeff_ext_iff`: Laurent coefficients determine a completed
-  element.
-* `TauCeti.Place.completionResidue_completionEquivLaurentSeries_symm_derivative`:
+* {forward}`TauCeti.Place.completionEquivLaurentSeries`: the completed local field is $`k((X))`.
+* {forward}`TauCeti.Place.completionEquivLaurentSeries_apply_integer`: the equivalence restricts to
+  the power-series expansion on the completed valuation ring.
+* {forward}`TauCeti.Place.completionEquivLaurentSeries_uniformizer`: a chosen uniformizer maps to
+  $`X`.
+* {forward}`TauCeti.Place.valuation_apply_eq_completionPlace_valuation`: an isomorphism of the
+  completion with a Laurent-series field extending a power-series expansion of the completed
+  valuation ring preserves the valuation.
+* {forward}`TauCeti.Place.completionLaurentCoeff_ext_iff`: Laurent coefficients determine a
+  completed element.
+* {forward}`TauCeti.Place.completionResidue_completionEquivLaurentSeries_symm_derivative`:
   completed residues kill formal derivatives.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section IV.2.
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section IV.2.
 -/
 
 public section
@@ -91,9 +95,9 @@ theorem valuation_apply_eq_completionPlace_valuation (x : P.Completion) :
 
 end FractionField
 
-/-- **Laurent-series expansion at a rational place.**  A chosen uniformizer identifies the
+/-- *Laurent-series expansion at a rational place.*  A chosen uniformizer identifies the
 completion of the local function field with the Laurent-series field over the constants.  This is
-the fraction-field extension of `TauCeti.Place.completionIntegersEquivPowerSeries`. -/
+the fraction-field extension of {name}`TauCeti.Place.completionIntegersEquivPowerSeries`. -/
 noncomputable def completionEquivLaurentSeries : P.Completion ≃ₐ[k] LaurentSeries k :=
   -- The `k`-action on `k⸨X⸩` in the statement is the coefficientwise one, while the fraction-ring
   -- extension is linear for the `k`-algebra structure inherited from `k⟦X⟧`.
@@ -155,7 +159,7 @@ theorem completionEquivLaurentSeries_uniformizer :
   exact congrArg ((↑) : PowerSeries k → LaurentSeries k)
     (P.completionIntegersEquivPowerSeries_uniformizer hP ht)
 
-/-- Laurent-series expansion preserves the normalized valuation.  Thus the power of `X` at the
+/-- Laurent-series expansion preserves the normalized valuation.  Thus the power of $`X` at the
 first nonzero Laurent coefficient is the order at the original place. -/
 @[simp]
 theorem valuation_completionEquivLaurentSeries (x : P.Completion) :
@@ -166,7 +170,7 @@ theorem valuation_completionEquivLaurentSeries (x : P.Completion) :
     (P.completionEquivLaurentSeries_apply_integer hP ht) x
 
 /-- Laurent-series expansion preserves the additive order, including its conventional junk value
-`0` at the zero element. -/
+$`0` at the zero element. -/
 @[simp]
 theorem ord_completionEquivLaurentSeries (x : P.Completion) :
     Valuation.ord (show Valuation (LaurentSeries k) ℤᵐ⁰ from Valued.v)
@@ -176,8 +180,8 @@ theorem ord_completionEquivLaurentSeries (x : P.Completion) :
 
 /-! ### Completed Laurent coefficients and residues -/
 
-/-- The `n`-th Laurent coefficient on the completed local field, with respect to the uniformizer
-`t`. -/
+/-- The {lean}`n`-th Laurent coefficient on the completed local field, with respect to the
+uniformizer {lean}`t`. -/
 noncomputable def completionLaurentCoeff (n : ℤ) : P.Completion →ₗ[k] k :=
   -- `coeff.linearMap` expects the coefficientwise module structure `HahnSeries.instModule`, for
   -- which `completionEquivLaurentSeries` is linear.
@@ -226,11 +230,11 @@ theorem completionLaurentCoeff_coe_integer_eq_zero (z : P.completionPlace.intege
   rw [valuation_completionEquivLaurentSeries]
   simpa using P.completionPlace.mem_integers_iff.mp z.property
 
-/-- The completed residue with respect to `t`, given by the coefficient of exponent `-1`. -/
+/-- The completed residue with respect to {lean}`t`, given by the coefficient of exponent $`-1`. -/
 noncomputable def completionResidue : P.Completion →ₗ[k] k :=
   P.completionLaurentCoeff hP ht (-1)
 
-/-- The completed residue is the coefficient of exponent `-1`. -/
+/-- The completed residue is the coefficient of exponent $`-1`. -/
 @[simp]
 theorem completionResidue_apply (z : P.Completion) :
     P.completionResidue hP ht z =
@@ -243,7 +247,7 @@ theorem completionResidue_coe_integer_eq_zero
     P.completionResidue hP ht (z : P.Completion) = 0 :=
   P.completionLaurentCoeff_coe_integer_eq_zero hP ht z (by omega)
 
-/-- The coefficient of `X⁻¹` in the formal derivative of a Laurent series is zero.  Equivalently,
+/-- The coefficient of $`X^{-1}` in the formal derivative of a Laurent series is zero. Equivalently,
 the local residue kills formal derivatives. -/
 theorem completionResidue_completionEquivLaurentSeries_symm_derivative (f : LaurentSeries k) :
     P.completionResidue hP ht

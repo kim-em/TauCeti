@@ -10,31 +10,34 @@ import TauCeti.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.UniversalValues.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.UniversalValues.Injective
 
+set_option doc.verso true
+
 /-!
 # Evaluation uniqueness: examples
 
-Habiro's evaluation uniqueness theorem (Theorem 6.1) holds over every subring `R` of an algebraic
-closure of `ℚ`, a domain algebraic over `ℤ`: if `S` is connected over `R` and some `n ∈ S` is
-adjacent to infinitely many orders of `T ⊆ S`, the universal values at `T` determine the elements
-of `R[q]^S`.
+Habiro's evaluation uniqueness theorem (Theorem 6.1) holds over every subring $`R` of an algebraic
+closure of $`\mathbb{Q}`, a domain algebraic over $`\mathbb{Z}`: if $`S` is connected over $`R` and
+some $`n \in S` is adjacent to infinitely many orders of $`T \subseteq S`, the universal values at
+$`T` determine the elements of $`R[q]^S`.
 
-Over `ℤ` the positive orders are connected, and the order one is adjacent to every prime power. So
-an element of the Habiro ring `ℤ[q]^{n > 0}` is determined by its residues modulo the `Φ_p` for `p`
-prime, and also by its residues modulo the `Φ_{2 ^ (a + 1)}`.
+Over $`\mathbb{Z}` the positive orders are connected, and the order one is adjacent to every prime
+power. So an element of the Habiro ring $`\mathbb{Z}[q]^{n > 0}` is determined by its residues
+modulo the $`\Phi_p` for $`p` prime, and also by its residues modulo the $`\Phi_{2^{a + 1}}`.
 
-Over `ZMod 2` the powers of two form a connected set of orders, and the residues modulo the
-`Φ_{2 ^ a}` determine the elements of `(ZMod 2)[q]^{2 ^ a}`.
+Over {lean}`ZMod 2` the powers of two form a connected set of orders, and the residues modulo the
+$`\Phi_{2^a}` determine the elements of $`(\operatorname{ZMod} 2)[q]^{2^a}`.
 
-Over `ℤ[1/Δ]` with `Δ > 1` the positive orders are not connected, as the primes dividing `Δ` are
-units. But `ℤ[1/Δ]` is separated at every prime not dividing `Δ`, so the universal values at all
-positive orders still determine the elements of `ℤ[1/Δ][q]^{n > 0}`. The same holds over every
-domain separated at some prime: over `ℤ[X]`, which is not algebraic over `ℤ`, and over `ZMod 2`,
-whose positive orders are not connected either. Over `ℚ`, separated at no prime, the universal
-values do not determine the elements: `Φ_1` is coprime to every other `Φ_m`.
+Over $`\mathbb{Z}[1/\Delta]` with $`\Delta > 1` the positive orders are not connected, as the primes
+dividing $`\Delta` are units. But $`\mathbb{Z}[1/\Delta]` is separated at every prime not dividing
+$`\Delta`, so the universal values at all positive orders still determine the elements of
+$`\mathbb{Z}[1/\Delta][q]^{n > 0}`. The same holds over every domain separated at some prime: over
+$`\mathbb{Z}[X]`, which is not algebraic over $`\mathbb{Z}`, and over {lean}`ZMod 2`, whose positive
+orders are not connected either. Over $`\mathbb{Q}`, separated at no prime, the universal values do
+not determine the elements: $`\Phi_1` is coprime to every other $`\Phi_m`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Theorem 6.1.
 -/
 

@@ -8,17 +8,19 @@ module
 import Mathlib.Analysis.Real.Cardinality
 import TauCeti.SetTheory.Descriptive.EZero
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Borel reducibility and smoothness
 
 These examples exercise the Borel reducibility API from a downstream module, through public
 statements only:
 
-* equality on `ℝ` is smooth, and Borel bireducible with equality on Cantor space;
-* equality of first coordinates on Cantor space is smooth, and has finite normal form `Fin 2`;
-* equality of first coordinates on Baire space has countably infinite normal form `ℕ`;
+* equality on $`\mathbb{R}` is smooth, and Borel bireducible with equality on Cantor space;
+* equality of first coordinates on Cantor space is smooth, and has finite normal form {lean}`Fin 2`;
+* equality of first coordinates on Baire space has countably infinite normal form $`\mathbb{N}`;
 * finite equality relations are classified by their size, including the empty space;
-* `E₀` is Borel and not smooth, equality on Cantor space reduces to it, and no relation above it
+* $`E_0` is Borel and not smooth, equality on Cantor space reduces to it, and no relation above it
   is smooth;
 * the universal relation is smooth, and so is the empty intersection, which is that relation;
 * the countable intersection of the kernels of the coordinates of Cantor space is smooth, and so

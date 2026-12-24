@@ -9,22 +9,24 @@ public import TauCeti.FieldTheory.FunctionField.Consequences.WeierstrassGaps
 
 import TauCeti.FieldTheory.FunctionField.Place.ConstantField
 
+set_option doc.verso true
+
 /-!
 # Separation of rational places in positive genus
 
-In a function field of positive genus with exact constants, a rational place `P` has
-`ℓ(P) = 1`: there is no nonconstant function with just a simple pole at `P`, since `1` is
-its first Weierstrass gap. Consequently the complete linear system of `P` consists of `P`
-alone. Distinct rational places therefore give distinct divisor classes, also after
-translation by any fixed base divisor `P₀`.
+In a function field of positive genus with exact constants, a rational place $`P` has
+$`\mathcal{l}(P) = 1`: there is no nonconstant function with just a simple pole at $`P`, since $`1`
+is its first Weierstrass gap. Consequently the complete linear system of $`P` consists of $`P`
+alone. Distinct rational places therefore give distinct divisor classes, also after translation by
+any fixed base divisor $`P_0`.
 
 This is the divisor-class point-separation input to the Abel–Jacobi embedding of a curve
 of positive genus. It does not assert the existence of a Picard scheme or an immersion.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Section 1 and Theorem 4.17.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Theorem 1.6.8.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Section 1 and Theorem 4.17.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Theorem 1.6.8.
 -/
 
 public section
@@ -61,7 +63,7 @@ namespace Place
 
 variable {P₀ : Place k F}
 
-/-- **Distinct places of degree one of a positive-genus function field have distinct classes**
+/-- *Distinct places of degree one of a positive-genus function field have distinct classes*
 relative to a base place. -/
 theorem eq_of_divisorClass_pointDifference_eq (hF : IsFunctionField k F)
     (hg : 0 < genus k F) {P Q : Place k F} (hP : P.degree = 1)

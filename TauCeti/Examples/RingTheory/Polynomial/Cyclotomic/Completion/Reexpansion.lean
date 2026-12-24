@@ -16,12 +16,14 @@ import TauCeti.RingTheory.PowerSeries.Adic.Complete
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 import TauCeti.RingTheory.RootsOfUnity.Closeness
 
+set_option doc.verso true
+
 /-!
 # Taylor translation over the two-adic integers
 
-Translation by `-2` sends the geometric series to the inverse of `3 - X`.
+Translation by $`-2` sends the geometric series to the inverse of $`3 - X`.
 The same shift takes the Taylor series of the integral Kontsevich element at
-`q = 1` to its Taylor series at `q = -1`. Its constant coefficient is three,
+$`q = 1` to its Taylor series at $`q = -1`. Its constant coefficient is three,
 as computed by the finite factorial projection.
 -/
 
@@ -65,8 +67,8 @@ example : ¬PowerSeries.HasEval (1 : ℤ_[2]) := by
   have hdvd := Huber.PadicInt.isTopologicallyNilpotent_iff_dvd.mp h
   exact (PadicInt.prime_p (p := 2)).not_isUnit (isUnit_of_dvd_one hdvd)
 
-/-- Summing the integral Kontsevich element's order-one Taylor series at `-2` in
-`ℤ_[2]` recovers the order-two value. -/
+/-- Summing the integral Kontsevich element's order-one Taylor series at $`-2` in
+{lean}`ℤ_[2]` recovers the order-two value. -/
 theorem hasSum_kontsevich_order_one_at_neg_two :
     HasSum (fun i : ℕ ↦ PowerSeries.coeff i
       (taylorAt (n := 1) (by simp) (1 : ℤ_[2]) (by simp) (kontsevich ℤ)) * (-(2 : ℤ_[2])) ^ i)

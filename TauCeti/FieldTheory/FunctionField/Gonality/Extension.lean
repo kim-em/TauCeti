@@ -9,35 +9,40 @@ public import TauCeti.FieldTheory.FunctionField.Gonality.Basic
 public import TauCeti.FieldTheory.FunctionField.Divisor.Charpoly
 import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.RingTheory.Algebraic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gonality along finite extensions
 
-Let `F ⊆ F'` be a finite extension of algebraic function fields over the same field `k`, that is,
-a finite map of curves `X' → X`. This file proves
+Let $`F \subseteq F'` be a finite extension of algebraic function fields over the same field $`k`,
+that is, a finite map of curves $`X' \to X`. This file proves
 
-`gonality k F ≤ gonality k F' ≤ [F' : F] · gonality k F`.
+$`\operatorname{gonality}(k, F) \le \operatorname{gonality}(k, F') \le [F' : F] \cdot \operatorname{gonality}(k, F)`.
 
-The upper bound composes a pencil: if `[F : k(x)]` is the gonality of `F`, then
-`[F' : k(x)] = [F' : F] · [F : k(x)]`.
+The upper bound composes a pencil: if $`[F : k(x)]` is the gonality of $`F`, then
+$`[F' : k(x)] = [F' : F] \cdot [F : k(x)]`.
 
 The lower bound is Poonen's Proposition A.1(vii): a curve dominating another has at least its
-gonality. If `z ∈ F'` attains the gonality of `F'`, some coefficient `s` of the characteristic
-polynomial of `z` over `F` is transcendental over `k`, since otherwise `z` would be algebraic over
-`k`. The poles of `s` are bounded by the norm `N((z)_∞)` of the pole divisor of `z`
-(`TauCeti.Divisor.coeff_charpoly_mem_riemannRochSpace_norm`), so
-`[F : k(s)] ≤ deg N((z)_∞) = deg (z)_∞ = [F' : k(z)]`.
+gonality. If $`z \in F'` attains the gonality of $`F'`, some coefficient $`s` of the characteristic
+polynomial of $`z` over $`F` is transcendental over $`k`, since otherwise $`z` would be algebraic
+over $`k`. The poles of $`s` are bounded by the norm $`N((z)_{\infty})` of the pole divisor of $`z`
+({name}`TauCeti.Divisor.coeff_charpoly_mem_riemannRochSpace_norm`), so
+$`[F : k(s)] \le \deg N((z)_{\infty}) = \deg (z)_{\infty} = [F' : k(z)]`.
 
-Neither bound needs separability of `F' / F` or exactness of the constant fields.
+Neither bound needs separability of $`F' / F` or exactness of the constant fields.
 
 ## Main results
 
-* `TauCeti.gonality_le_gonality_of_finiteDimensional`: `gonality k F ≤ gonality k F'`.
-* `TauCeti.gonality_le_finrank_mul_gonality`: `gonality k F' ≤ [F' : F] · gonality k F`.
+* {forward}`TauCeti.gonality_le_gonality_of_finiteDimensional`:
+  $`\operatorname{gonality}(k, F) \le \operatorname{gonality}(k, F')`.
+* {forward}`TauCeti.gonality_le_finrank_mul_gonality`:
+  $`\operatorname{gonality}(k, F') \le [F' : F] \cdot \operatorname{gonality}(k, F)`.
 
 ## References
 
-* B. Poonen, *Gonality of modular curves in characteristic `p`*, Math. Res. Lett. 14 (2007),
+* B. Poonen, _Gonality of modular curves in characteristic $`p`_, Math. Res. Lett. 14 (2007),
   Appendix A, Proposition A.1(vii).
 -/
 
@@ -50,11 +55,12 @@ namespace TauCeti
 variable {k F F' : Type*} [Field k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
   [Algebra F F'] [IsScalarTower k F F']
 
-/-- **An extension multiplies the gonality by at most its degree**: if `F / k` is an
-algebraic function field and `F' / F` is an extension, then
-`gonality k F' ≤ [F' : F] · gonality k F`. A rational subfield `k(x) ⊆ F` attaining the gonality
-of `F` has index `[F' : F] · [F : k(x)]` in `F'`. For an infinite extension both sides are the
-junk value zero. -/
+/-- *An extension multiplies the gonality by at most its degree*: if $`F / k` is an algebraic
+function field and $`F' / F` is an extension, then
+$`\operatorname{gonality}(k, F') \le [F' : F] \cdot \operatorname{gonality}(k, F)`. A rational
+subfield $`k(x) \subseteq F` attaining the gonality of {lean}`F` has index
+$`[F' : F] \cdot [F : k(x)]` in {lean}`F'`. For an infinite extension both sides are the junk value
+zero. -/
 theorem gonality_le_finrank_mul_gonality (hF : IsFunctionField k F) :
     gonality k F' ≤ Module.finrank F F' * gonality k F := by
   obtain ⟨x, hx, hrank⟩ := exists_finrank_adjoin_eq_gonality hF
@@ -66,9 +72,9 @@ theorem gonality_le_finrank_mul_gonality (hF : IsFunctionField k F) :
 
 variable [FiniteDimensional F F']
 
-/-- **Gonality does not drop along a finite extension** (Poonen, Proposition A.1(vii)): if `F' / F`
-is a finite extension, then `gonality k F ≤ gonality k F'`. No separability of `F' / F` or
-exactness of the constants is needed, and when `F / k` is not an algebraic function field its
+/-- *Gonality does not drop along a finite extension* (Poonen, Proposition A.1(vii)): if $`F' / F`
+is a finite extension, then {lean}`gonality k F ≤ gonality k F'`. No separability of $`F' / F` or
+exactness of the constants is needed, and when $`F / k` is not an algebraic function field its
 gonality is the junk value zero. -/
 theorem gonality_le_gonality_of_finiteDimensional : gonality k F ≤ gonality k F' := by
   rcases Nat.eq_zero_or_pos (gonality k F) with h | h

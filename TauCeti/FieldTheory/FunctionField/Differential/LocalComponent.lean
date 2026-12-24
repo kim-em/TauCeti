@@ -6,64 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.Weil
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local components of a Weil differential
 
-A `k`-linear form `ω` on the repartition space `A_F` of an algebraic function field `F / k` can be
-evaluated on the repartitions supported at a single place: writing `ι_P x` for the repartition
-with the entry `x` at `P` and `0` everywhere else, the **local component** of `ω` at `P` is the
-`k`-linear form
+A $`k`-linear form $`\omega` on the repartition space $`A_F` of an algebraic function field $`F / k`
+can be evaluated on the repartitions supported at a single place: writing $`\iota_P x` for the
+repartition with the entry $`x` at $`P` and $`0` everywhere else, the *local component* of $`\omega`
+at $`P` is the $`k`-linear form
 
-`ω_P : F → k`, `ω_P x = ω (ι_P x)`
+$`\omega_P : F \to k`, $`\omega_P(x) = \omega(\iota_P(x))`
 
-on `F` itself.  When `ω` is a Weil differential the local components determine it, and they do so
-by a *sum*: for every repartition `a`, all but finitely many of the values `ω_P (a P)` vanish and
+on $`F` itself. When $`\omega` is a Weil differential the local components determine it, and they do
+so by a _sum_: for every repartition $`a`, all but finitely many of the values $`\omega_P(a(P))`
+vanish and
 
-`ω a = ∑_P ω_P (a P)`.
+$`\omega(a) = \sum_P \omega_P(a(P))`.
 
-Applying this to the constant repartition of a function `x ∈ F` — which a Weil differential kills,
-being a linear form on `A_F / (A_F(D) + F)` — gives `∑_P ω_P (x) = 0`, the **abstract residue
-theorem**: it is Stichtenoth's `(1.45)` for `x = 1`, and it holds over an arbitrary constant field,
-with no analysis and before any residue map has been constructed.
+Applying this to the constant repartition of a function $`x \in F` — which a Weil differential
+kills, being a linear form on $`A_F / (A_F(D) + F)` — gives $`\sum_P \omega_P (x) = 0`, the
+*abstract residue theorem*: it is Stichtenoth's $`(1.45)` for $`x = 1`, and it holds over an
+arbitrary constant field, with no analysis and before any residue map has been constructed.
 
-This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Definitions 1.7.1,
-Proposition 1.7.2 and the divisor-free half of Proposition 1.7.3(a).  For a function field with
-exact constants, the nonvanishing of every local component of a nonzero differential, and hence
-the fact that one local component determines the differential, are proved in
-`TauCeti.FieldTheory.FunctionField.Differential.LocalNonvanishing`.  The remaining statements of
-Section I.7 — that `v_P (ω)` is the largest bound its local component respects and the explicit
-generator of `Ω_{k(x)}` — need the divisor of a Weil differential.
+This is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Definitions 1.7.1, Proposition
+1.7.2 and the divisor-free half of Proposition 1.7.3(a). For a function field with exact constants,
+the nonvanishing of every local component of a nonzero differential, and hence the fact that one
+local component determines the differential, are proved in
+{module -checked}`TauCeti.FieldTheory.FunctionField.Differential.LocalNonvanishing`. The remaining
+statements of Section I.7 — that $`v_P (\omega)` is the largest bound its local component respects
+and the explicit generator of $`\Omega_{k(x)}` — need the divisor of a Weil differential.
 
-The repartitions `ι_P x` themselves are built in
-`TauCeti.FieldTheory.FunctionField.Repartition.Basic`, next to the repartition space and its
+The repartitions $`\iota_P x` themselves are built in
+{module}`TauCeti.FieldTheory.FunctionField.Repartition.Basic`, next to the repartition space and its
 filtration, which are all they depend on.
 
 ## Main definitions
 
-* `TauCeti.repartitionDualComponent`: the local component `ω_P` of a `k`-linear form on `A_F`
-  (Stichtenoth, Definition 1.7.1).
+* {forward}`TauCeti.repartitionDualComponent`: the local component $`\omega_P` of a $`k`-linear form
+  on $`A_F` (Stichtenoth, Definition 1.7.1).
 
 ## Main results
 
-* `TauCeti.repartitionDualComponent_apply_eq_zero_of_le`: the local component at `P` of a Weil
-  differential bounded by `D` vanishes on the functions whose pole at `P` is bounded by `D`.
-* `TauCeti.repartitionDualComponent_repartitionDualMul_algebraMap`: scaling a linear form by a
-  constant scales each of its local components.
-* `TauCeti.finite_support_repartitionDualComponent_apply` and
-  `TauCeti.apply_eq_finsum_repartitionDualComponent`: **`ω a = ∑_P ω_P (a P)`, with cofinite
-  vanishing** (Stichtenoth, Proposition 1.7.2).
-* `TauCeti.mem_weilDifferentialFiltration_iff_repartitionDualComponent_eq_zero`: a Weil
-  differential is bounded by `D` exactly when each of its local components vanishes on the
-  functions `D` allows at that place (Stichtenoth, half of Proposition 1.7.3(a)).
-* `TauCeti.finsum_repartitionDualComponent_eq_zero`: **the abstract residue theorem**
-  `∑_P ω_P (x) = 0` for every function `x` (Stichtenoth, (1.45)).
-* `TauCeti.eq_zero_iff_repartitionDualComponent_eq_zero`: a Weil differential all of whose local
-  components vanish is zero.
+* {forward}`TauCeti.repartitionDualComponent_apply_eq_zero_of_le`: the local component at $`P` of a
+  Weil differential bounded by $`D` vanishes on the functions whose pole at $`P` is bounded by $`D`.
+* {forward}`TauCeti.repartitionDualComponent_repartitionDualMul_algebraMap`: scaling a linear form
+  by a constant scales each of its local components.
+* {forward}`TauCeti.finite_support_repartitionDualComponent_apply` and
+  {forward}`TauCeti.apply_eq_finsum_repartitionDualComponent`:
+  *$`\omega(a) = \sum_P \omega_P(a(P))`, with cofinite vanishing* (Stichtenoth, Proposition 1.7.2).
+* {forward}`TauCeti.mem_weilDifferentialFiltration_iff_repartitionDualComponent_eq_zero`: a Weil
+  differential is bounded by $`D` exactly when each of its local components vanishes on the
+  functions $`D` allows at that place (Stichtenoth, half of Proposition 1.7.3(a)).
+* {forward}`TauCeti.finsum_repartitionDualComponent_eq_zero`: *the abstract residue theorem*
+  $`\sum_P \omega_P (x) = 0` for every function $`x` (Stichtenoth, (1.45)).
+* {forward}`TauCeti.eq_zero_iff_repartitionDualComponent_eq_zero`: a Weil differential all of whose
+  local components vanish is zero.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.7.
 -/
 
@@ -79,41 +83,45 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 /-! ### The local components -/
 
-/-- The **local component** `ω_P` at a place `P` of a `k`-linear form `ω` on the repartition space
-(Stichtenoth, Definition 1.7.1): the `k`-linear form `x ↦ ω (ι_P x)` on `F`. -/
+/-- The *local component* $`\omega_P` at a place {lean}`P` of a {lean}`k`-linear form {lean}`ω` on
+the repartition space (Stichtenoth, Definition 1.7.1): the {lean}`k`-linear form
+$`x \mapsto \omega(\iota_P(x))` on {lean}`F`. -/
 noncomputable def repartitionDualComponent (ω : Module.Dual k ↥(repartitionSpace k F))
     (P : Place k F) : Module.Dual k F :=
   ω ∘ₗ singleRepartition P
 
-/-- The defining formula `ω_P x = ω (ι_P x)` of a local component. -/
+/-- The defining formula $`\omega_P(x) = \omega(\iota_P(x))` of a local component. -/
 @[simp]
 theorem repartitionDualComponent_apply (ω : Module.Dual k ↥(repartitionSpace k F))
     (P : Place k F) (x : F) :
     repartitionDualComponent ω P x = ω (singleRepartition P x) :=
   (rfl)
 
-/-- The local components of a multiple of a linear form: `(f · ω)_P x = ω_P (f x)`.
+/-- The local components of a multiple of a linear form: $`(f \cdot \omega)_P x = \omega_P (f x)`.
 
-This is not `@[simp]`: `simp` already proves it from `repartitionDualComponent_apply`,
-`repartitionDualMul_apply_apply` and `repartitionMul_singleRepartition`, so tagging it is a
-simp-normal-form violation that `scripts/lint-env.sh` rejects. -/
+This is not {attr}`@[simp]`: {tactic}`simp` already proves it from
+{name}`repartitionDualComponent_apply`, {name}`repartitionDualMul_apply_apply` and
+{name}`repartitionMul_singleRepartition`, so tagging it is a simp-normal-form violation that
+the repository's environment lint script rejects. -/
 theorem repartitionDualComponent_repartitionDualMul (hF : IsFunctionField k F) (f : F)
     (ω : Module.Dual k ↥(repartitionSpace k F)) (P : Place k F) (x : F) :
     repartitionDualComponent (repartitionDualMul hF f ω) P x =
       repartitionDualComponent ω P (f * x) := by
   simp
 
-/-- The local components of a constant multiple of a linear form: `(c · ω)_P x = c • ω_P x`.  This
-is the case of `TauCeti.repartitionDualComponent_repartitionDualMul` in which the scalar is a
-constant, where the multiplication can be pulled out of the linear form. -/
+/-- The local components of a constant multiple of a linear form:
+$`(c \cdot \omega)_P x = c \cdot \omega_P x`. This is the case of
+{name}`TauCeti.repartitionDualComponent_repartitionDualMul` in which the scalar is a constant, where
+the multiplication can be pulled out of the linear form. -/
 theorem repartitionDualComponent_repartitionDualMul_algebraMap (hF : IsFunctionField k F) (c : k)
     (ω : Module.Dual k ↥(repartitionSpace k F)) (P : Place k F) (x : F) :
     repartitionDualComponent (repartitionDualMul hF (algebraMap k F c) ω) P x =
       c • repartitionDualComponent ω P x := by
   rw [repartitionDualComponent_repartitionDualMul, ← Algebra.smul_def, map_smul]
 
-/-- **The local component at `P` of a Weil differential bounded by `D` kills the functions whose
-pole at `P` is bounded by `D`**: such an `x` has `ι_P x ∈ A_F(D)`, which `ω` kills. -/
+/-- *The local component at {lean}`P` of a Weil differential bounded by {lean}`D` kills the
+functions whose pole at {lean}`P` is bounded by {lean}`D`*: such an {lean}`x` has
+$`\iota_P x \in A_F(D)`, which {lean}`ω` kills. -/
 theorem repartitionDualComponent_apply_eq_zero_of_le {D : Divisor k F}
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ∈ weilDifferentialFiltration D)
     (P : Place k F) {x : F} (hx : P.valuation x ≤ WithZero.exp (D.coeff P)) :
@@ -121,10 +129,10 @@ theorem repartitionDualComponent_apply_eq_zero_of_le {D : Divisor k F}
   weilDifferentialFiltration_apply_eq_zero_of_mem_adeleFiltration hω _
     (singleRepartition_mem_adeleFiltration_iff.mpr hx)
 
-/-- **A finite set of places carrying `ω`**: outside it the values `ω_P (a P)` vanish, and over it
-they sum to `ω a` (Stichtenoth, Proposition 1.7.2).  This is the common witness behind the two
-public halves, `TauCeti.finite_support_repartitionDualComponent_apply` and
-`TauCeti.apply_eq_finsum_repartitionDualComponent`. -/
+/-- *A finite set of places carrying {lean}`ω`*: outside it the values $`\omega_P(a(P))` vanish, and
+over it they sum to {lean}`ω a` (Stichtenoth, Proposition 1.7.2). This is the common witness behind
+the two public halves, {forward}`TauCeti.finite_support_repartitionDualComponent_apply` and
+{forward}`TauCeti.apply_eq_finsum_repartitionDualComponent`. -/
 -- The witness is the support of `E - D` for a divisor `E` bounding `a`: off it the entry `a P` is
 -- already bounded by `D`, so `ι_P (a P)` lies in `A_F(D)` and `ω_P (a P) = 0`; and subtracting
 -- from `a` the finitely many repartitions `ι_P (a P)` with `P` in that support leaves a
@@ -169,10 +177,10 @@ private theorem exists_finset_repartitionDualComponent {D : Divisor k F}
   rw [map_sub, map_sum, sub_eq_zero] at hzero
   simpa using hzero
 
-/-- **The sum `∑_P ω_P (a P)` has finitely many nonzero terms**: for every repartition `a`, the
-values `ω_P (a P)` of the local components of a Weil differential vanish at all but finitely many
-places `P` (Stichtenoth, Proposition 1.7.2).  It says nothing about a single local component
-`ω_P`, which is a linear form on all of `F` and need not vanish anywhere. -/
+/-- *The sum $`\sum_P \omega_P(a(P))` has finitely many nonzero terms*: for every repartition
+{lean}`a`, the values $`\omega_P(a(P))` of the local components of a Weil differential vanish at all
+but finitely many places $`P` (Stichtenoth, Proposition 1.7.2). It says nothing about a single local
+component $`\omega_P`, which is a linear form on all of {lean}`F` and need not vanish anywhere. -/
 theorem finite_support_repartitionDualComponent_apply
     {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hω : ω ∈ weilDifferentialSpace k F) (a : ↥(repartitionSpace k F)) :
@@ -181,8 +189,8 @@ theorem finite_support_repartitionDualComponent_apply
   obtain ⟨s, hs, -⟩ := exists_finset_repartitionDualComponent hD a
   exact s.finite_toSet.subset hs
 
-/-- **A Weil differential is the sum of its local components**: `ω a = ∑_P ω_P (a P)`, a sum with
-finitely many nonzero terms (Stichtenoth, Proposition 1.7.2). -/
+/-- *A Weil differential is the sum of its local components*: $`\omega(a) = \sum_P \omega_P(a(P))`,
+a sum with finitely many nonzero terms (Stichtenoth, Proposition 1.7.2). -/
 theorem apply_eq_finsum_repartitionDualComponent {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hω : ω ∈ weilDifferentialSpace k F) (a : ↥(repartitionSpace k F)) :
     ω a = ∑ᶠ P : Place k F, repartitionDualComponent ω P ((a : Place k F → F) P) := by
@@ -190,13 +198,13 @@ theorem apply_eq_finsum_repartitionDualComponent {ω : Module.Dual k ↥(reparti
   obtain ⟨s, hs, hsum⟩ := exists_finset_repartitionDualComponent hD a
   rw [hsum, finsum_eq_sum_of_support_subset _ hs]
 
-/-- **A Weil differential is bounded by `D` exactly when its local components are**: the pole
-order of `ω` at each place is a local condition, read off from `ω_P` alone.
+/-- *A Weil differential is bounded by {lean}`D` exactly when its local components are*: the pole
+order of {lean}`ω` at each place is a local condition, read off from $`\omega_P` alone.
 
-This is the half of Stichtenoth, Proposition 1.7.3(a) that does not mention the divisor `(ω)`:
-the bound at `P` restricts `ω_P` to vanish on the functions whose pole at `P` is bounded by `D`,
-and conversely those vanishings force `ω` to kill `A_F(D)`, since `ω` is the sum of its local
-components. -/
+This is the half of Stichtenoth, Proposition 1.7.3(a) that does not mention the divisor $`(\omega)`:
+the bound at $`P` restricts $`\omega_P` to vanish on the functions whose pole at $`P` is bounded by
+{lean}`D`, and conversely those vanishings force {lean}`ω` to kill $`A_F(D)`, since {lean}`ω` is the
+sum of its local components. -/
 theorem mem_weilDifferentialFiltration_iff_repartitionDualComponent_eq_zero
     {D : Divisor k F} {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hω : ω ∈ weilDifferentialSpace k F) :
@@ -210,12 +218,13 @@ theorem mem_weilDifferentialFiltration_iff_repartitionDualComponent_eq_zero
   rw [apply_eq_finsum_repartitionDualComponent hω a,
     finsum_congr fun P ↦ h P _ (mem_adeleFiltration_iff.mp ha P), finsum_zero]
 
-/-- **The abstract residue theorem** (Stichtenoth, (1.45)): the local components of a Weil
-differential sum to zero on every function of `F`.
+/-- *The abstract residue theorem* (Stichtenoth, (1.45)): the local components of a Weil
+differential sum to zero on every function of {lean}`F`.
 
-The constant repartition of `x` lies in the diagonal copy of `F` inside `A_F`, on which every Weil
-differential vanishes, and its entry at every place is `x`.  Stichtenoth states the case `x = 1`;
-no hypothesis on the constant field `k` is needed, and no residue map has been constructed. -/
+The constant repartition of {lean}`x` lies in the diagonal copy of {lean}`F` inside $`A_F`, on which
+every Weil differential vanishes, and its entry at every place is {lean}`x`. Stichtenoth states the
+case $`x = 1`; no hypothesis on the constant field {lean}`k` is needed, and no residue map has been
+constructed. -/
 theorem finsum_repartitionDualComponent_eq_zero (hF : IsFunctionField k F)
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ∈ weilDifferentialSpace k F) (x : F) :
     ∑ᶠ P : Place k F, repartitionDualComponent ω P x = 0 := by
@@ -226,7 +235,7 @@ theorem finsum_repartitionDualComponent_eq_zero (hF : IsFunctionField k F)
     (const_mem_diagonalRepartitions x)] at hsum
   exact hsum.symm
 
-/-- **A Weil differential is determined by its local components**: it vanishes exactly when all of
+/-- *A Weil differential is determined by its local components*: it vanishes exactly when all of
 them do. -/
 theorem eq_zero_iff_repartitionDualComponent_eq_zero
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ∈ weilDifferentialSpace k F) :

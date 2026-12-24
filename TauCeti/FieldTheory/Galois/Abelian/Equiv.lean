@@ -8,23 +8,28 @@ module
 public import Mathlib.FieldTheory.Galois.Abelian
 public import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting abelian Galois extensions along ring equivalences
 
-Mathlib's `IsGalois.of_equiv_equiv` transports the Galois property along a commuting square of
-ring equivalences `(f : K ≃+* K', g : L ≃+* L')`. Conjugation by `(f, g)` also identifies the
-automorphism groups `Gal(L/K)` and `Gal(L'/K')` as groups (`RingEquiv.algAutCongr`), so
-commutativity of the Galois group transports across the same square.
+Mathlib's {name}`IsGalois.of_equiv_equiv` transports the Galois property along a commuting square of
+ring equivalences $`(f : K \simeq_{+*} K', g : L \simeq_{+*} L')`. Conjugation by $`(f, g)` also
+identifies the automorphism groups $`\operatorname{Gal}(L/K)` and $`\operatorname{Gal}(L'/K')` as
+groups ({name}`RingEquiv.algAutCongr`), so commutativity of the Galois group transports across the
+same square.
 
 ## Main results
 
-* `IsAbelianGalois.of_equiv_equiv`: if `L/K` is abelian Galois, then so is `L'/K'` along any
-  compatible pair of ring equivalences.
-* `IsAbelianGalois.iff_of_equiv_equiv`: equivalence of `IsAbelianGalois` across a commuting square
-  of ring equivalences.
-* `RingEquiv.isAbelianGalois_mapIntermediateField`: transporting an intermediate field along
-  compatible ring equivalences (`RingEquiv.mapIntermediateField`) preserves `IsAbelianGalois`.
+* {forward}`IsAbelianGalois.of_equiv_equiv`: if $`L/K` is abelian Galois, then so is $`L'/K'` along
+  any compatible pair of ring equivalences.
+* {forward}`IsAbelianGalois.iff_of_equiv_equiv`: equivalence of {name}`IsAbelianGalois` across a
+  commuting square of ring equivalences.
+* {forward}`RingEquiv.isAbelianGalois_mapIntermediateField`: transporting an intermediate field
+  along compatible ring equivalences ({name}`RingEquiv.mapIntermediateField`) preserves
+  {name}`IsAbelianGalois`.
 -/
 
 public section
@@ -34,9 +39,9 @@ namespace IsAbelianGalois
 variable {K L K' L' : Type*} [Field K] [Field L] [Algebra K L]
   [Field K'] [Field L'] [Algebra K' L']
 
-/-- **Abelian Galois extensions transport along compatible ring equivalences.** Given ring
-isomorphisms `f : K ≃+* K'` and `g : L ≃+* L'` commuting with `algebraMap`, if `L/K` is abelian
-Galois then so is `L'/K'`. -/
+/-- *Abelian Galois extensions transport along compatible ring equivalences.* Given ring
+isomorphisms {lean}`f : K ≃+* K'` and {lean}`g : L ≃+* L'` commuting with {name}`algebraMap`, if
+$`L/K` is abelian Galois then so is $`L'/K'`. -/
 theorem of_equiv_equiv [IsAbelianGalois K L] (f : K ≃+* K') (g : L ≃+* L')
     (hcomp : (algebraMap K' L').comp (f : K →+* K') = (g : L →+* L').comp (algebraMap K L)) :
     IsAbelianGalois K' L' :=
@@ -45,7 +50,7 @@ theorem of_equiv_equiv [IsAbelianGalois K L] (f : K ≃+* K') (g : L ≃+* L')
     |>.surjective.isMulCommutative
   {}
 
-/-- **Abelian Galoisness is invariant under compatible ring equivalences.** -/
+/-- *Abelian Galoisness is invariant under compatible ring equivalences.* -/
 theorem iff_of_equiv_equiv (f : K ≃+* K') (g : L ≃+* L')
     (hcomp : (algebraMap K' L').comp (f : K →+* K') = (g : L →+* L').comp (algebraMap K L)) :
     IsAbelianGalois K L ↔ IsAbelianGalois K' L' :=

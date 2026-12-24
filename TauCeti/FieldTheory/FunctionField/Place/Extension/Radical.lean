@@ -7,44 +7,50 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Eisenstein
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ramification in a radical extension `y ^ n = u`
+# Ramification in a radical extension $`y^n = u`
 
-Let `F' / k'` be an extension of the field extension `F / k`, and let `y ∈ F'` satisfy
-`y ^ n = u` for some `u ∈ F`. At a place `P'` of `F'` over the place `P` of `F`, taking orders
-in `y ^ n = u` gives
+Let $`F' / k'` be an extension of the field extension $`F / k`, and let $`y \in F'` satisfy
+$`y^n = u` for some $`u \in F`. At a place $`P'` of $`F'` over the place $`P` of $`F`, taking orders
+in $`y^n = u` gives
 
-`n · ord_{P'} y = e(P' ∣ P) · ord_P u`.
+$`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`.
 
-Writing `r_P = gcd(n, ord_P u)`, the two quotients `n / r_P` and `ord_P u / r_P` are coprime, so
-`n / r_P` divides the ramification index. This is the lower half of the ramification data of a
-Kummer extension (Stichtenoth, Proposition 3.7.3(b), where `e(P' ∣ P) = n / r_P`), and it holds
-in every characteristic and without any root of unity in the constants. The upper half needs
-`char k ∤ n`: it is the statement that adjoining an `r_P`-th root of a unit of `𝒪_P` is
-unramified.
+Writing $`r_P = \gcd(n, \operatorname{ord}_P u)`, the two quotients $`n / r_P` and
+$`\operatorname{ord}_P u / r_P` are coprime, so $`n / r_P` divides the ramification index. This is
+the lower half of the ramification data of a Kummer extension (Stichtenoth, Proposition 3.7.3(b),
+where $`e(P' \mid P) = n / r_P`), and it holds in every characteristic and without any root of unity
+in the constants. The upper half needs $`\operatorname{char} k \nmid n`: it is the statement that
+adjoining an $`r_P`-th root of a unit of $`\mathcal{O}_P` is unramified.
 
-When `n` is coprime to `ord_P u` the lower bound is already the whole degree if `[F' : F] = n`.
-If `y` generates `F'` over `F`, this degree equality follows from
-`Valuation.finrank_eq_of_pow_eq_of_gcd_ord_eq_one`. Then `n ∣ e(P' ∣ P)` forces
-`e(P' ∣ P) = n`: the place `P` is totally ramified in `F'`, and `ord_{P'} y = ord_P u`.
-This covers, for instance, the places of `k(x)` at the simple zeros of a squarefree `f` in
-`y ^ 2 = f(x)`, and the place at infinity when `f` has odd degree.
+When $`n` is coprime to $`\operatorname{ord}_P u` the lower bound is already the whole degree if
+$`[F' : F] = n`. If $`y` generates $`F'` over $`F`, this degree equality follows from
+{name (scope := "TauCeti.FieldTheory.Kummer.Extension")}`Valuation.finrank_eq_of_pow_eq_of_gcd_ord_eq_one`.
+Then $`n \mid e(P' \mid P)` forces $`e(P' \mid P) = n`: the place $`P` is totally ramified in $`F'`,
+and $`\operatorname{ord}_{P'} y = \operatorname{ord}_P u`. This covers, for instance, the places of
+$`k(x)` at the simple zeros of a squarefree $`f` in $`y^2 = f(x)`, and the place at infinity when
+$`f` has odd degree.
 
 ## Main results
 
-* `TauCeti.Place.natCast_mul_ord_eq_ramificationIdx_mul_ord_of_pow_eq`:
-  `n · ord_{P'} y = e(P' ∣ P) · ord_P u`.
-* `TauCeti.Place.div_gcd_ord_dvd_ramificationIdx_of_pow_eq`: `n / gcd(n, ord_P u)` divides
-  `e(P' ∣ P)`.
-* `TauCeti.Place.isTotallyRamified_of_pow_eq_of_gcd_ord_eq_one` and
-  `TauCeti.Place.ramificationIdx_eq_of_pow_eq_of_gcd_ord_eq_one`: if `[F' : F] = n` and
-  `gcd(n, ord_P u) = 1`, then `P'` is totally ramified over `F` with `e(P' ∣ P) = n`.
-* `TauCeti.Place.ord_eq_of_pow_eq_of_gcd_ord_eq_one`: in that case `ord_{P'} y = ord_P u`.
+* {forward}`TauCeti.Place.natCast_mul_ord_eq_ramificationIdx_mul_ord_of_pow_eq`:
+  $`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`.
+* {forward}`TauCeti.Place.div_gcd_ord_dvd_ramificationIdx_of_pow_eq`:
+  $`n / \gcd(n, \operatorname{ord}_P u)` divides $`e(P' \mid P)`.
+* {forward}`TauCeti.Place.isTotallyRamified_of_pow_eq_of_gcd_ord_eq_one` and
+  {forward}`TauCeti.Place.ramificationIdx_eq_of_pow_eq_of_gcd_ord_eq_one`: if $`[F' : F] = n` and
+  $`\gcd(n, \operatorname{ord}_P u) = 1`, then $`P'` is totally ramified over $`F` with
+  $`e(P' \mid P) = n`.
+* {forward}`TauCeti.Place.ord_eq_of_pow_eq_of_gcd_ord_eq_one`: in that case
+  $`\operatorname{ord}_{P'} y = \operatorname{ord}_P u`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.3.
 -/
 
@@ -67,18 +73,19 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 variable (k F) [Algebra.IsIntegral F F'] {P' : Place k' F'}
 
-/-- **Orders in a radical extension**: if `y ^ n = u` with `u ∈ F`, then at every place `P'` of
-`F'` the orders of `y` and `u` are related by `n · ord_{P'} y = e(P' ∣ P) · ord_P u`, where `P` is
-the place of `F` below `P'`. -/
+/-- *Orders in a radical extension*: if $`y^n = u` with $`u \in F`, then at every place {lean}`P'`
+of {lean}`F'` the orders of {lean}`y` and {lean}`u` are related by
+$`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`, where $`P` is the
+place of {lean}`F` below {lean}`P'`. -/
 theorem natCast_mul_ord_eq_ramificationIdx_mul_ord_of_pow_eq {y : F'} {n : ℕ} {u : F}
     (hy : y ^ n = algebraMap F F' u) :
     (n : ℤ) * P'.ord y = ramificationIdx F P' * (P'.restrict k F).ord u := by
   rw [← ord_pow, hy, ord_algebraMap_restrict k F P']
 
-/-- **The ramification lower bound of a radical extension** (Stichtenoth, Proposition 3.7.3(b)):
-if `y ^ n = u` with `u ∈ F` and `n ≠ 0`, then `n / gcd(n, ord_P u)` divides the ramification index
-`e(P' ∣ P)`. No hypothesis on the characteristic or on roots of unity is needed; for `u = 0` the
-order is the junk value `0` and the statement is trivial. -/
+/-- *The ramification lower bound of a radical extension* (Stichtenoth, Proposition 3.7.3(b)): if
+$`y^n = u` with $`u \in F` and $`n \ne 0`, then $`n / \gcd(n, \operatorname{ord}_P u)` divides the
+ramification index $`e(P' \mid P)`. No hypothesis on the characteristic or on roots of unity is
+needed; for $`u = 0` the order is the junk value $`0` and the statement is trivial. -/
 theorem div_gcd_ord_dvd_ramificationIdx_of_pow_eq {y : F'} {n : ℕ} {u : F} (hn : n ≠ 0)
     (hy : y ^ n = algebraMap F F' u) :
     n / Int.gcd n ((P'.restrict k F).ord u) ∣ ramificationIdx F P' := by
@@ -101,8 +108,8 @@ theorem div_gcd_ord_dvd_ramificationIdx_of_pow_eq {y : F'} {n : ℕ} {u : F} (hn
   exact hdvd
 
 omit [Algebra k F'] [IsScalarTower k F F'] [Algebra.IsIntegral F F'] in
-/-- If `F' = F(y)` with `y ^ n = u` and `n` coprime to `ord_P u`, then some generator `z` of
-`F' / F` has `z ^ n` of order one at `P`. -/
+/-- If $`F' = F(y)` with $`y^n = u` and {lean}`n` coprime to $`\operatorname{ord}_P u`, then some
+generator $`z` of $`F' / F` has $`z^n` of order one at {lean}`P`. -/
 theorem exists_adjoin_eq_top_pow_eq_ord_eq_one (P : Place k F) {y : F'} {n : ℕ} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ n = algebraMap F F' u) (hu : u ≠ 0)
     (h : Int.gcd n (P.ord u) = 1) :
@@ -151,9 +158,9 @@ theorem exists_adjoin_eq_top_pow_eq_ord_eq_one (P : Place k F) {y : F'} {n : ℕ
   · rw [P.ord_mul (zpow_ne_zero _ hu) (zpow_ne_zero _ hw0), ord_zpow, ord_zpow, hw]
     linarith
 
-/-- **Total ramification in a radical extension** (Stichtenoth, Proposition 3.7.3(b)): if
-`[F' : F] = n` with `y ^ n = u`, `n ≠ 0`, and `n` is coprime to the order of `u` at the place `P`
-of `F` below `P'`, then `e(P' ∣ P) = n`. -/
+/-- *Total ramification in a radical extension* (Stichtenoth, Proposition 3.7.3(b)): if
+$`[F' : F] = n` with $`y^n = u`, $`n \ne 0`, and {lean}`n` is coprime to the order of {lean}`u` at
+the place $`P` of {lean}`F` below {lean}`P'`, then $`e(P' \mid P) = n`. -/
 theorem ramificationIdx_eq_of_pow_eq_of_gcd_ord_eq_one {y : F'} {n : ℕ} {u : F}
     (hfr : Module.finrank F F' = n) (hy : y ^ n = algebraMap F F' u) (hn : n ≠ 0)
     (h : Int.gcd n ((P'.restrict k F).ord u) = 1) :
@@ -167,11 +174,11 @@ theorem ramificationIdx_eq_of_pow_eq_of_gcd_ord_eq_one {y : F'} {n : ℕ} {u : F
     hfr ▸ @ramificationIdx_le_finrank k' F F' _ _ _ _ _ P' hfin
   exact hle.antisymm (Nat.le_of_dvd (ramificationIdx_pos F P') hdvd)
 
-/-- **Total ramification in a radical extension** (Stichtenoth, Proposition 3.7.3(b)): if
-`[F' : F] = n` with `y ^ n = u`, `n ≠ 0`, and `n` is coprime to the order of `u` at the place `P`
-of `F` below `P'`, then `P'` is totally ramified over `F`. With
-`TauCeti.Place.setOf_restrict_eq_eq_singleton_of_isTotallyRamified` this says that `P'` is the
-only place of `F'` over `P`, with relative degree `1`. -/
+/-- *Total ramification in a radical extension* (Stichtenoth, Proposition 3.7.3(b)): if
+$`[F' : F] = n` with $`y^n = u`, $`n \ne 0`, and {lean}`n` is coprime to the order of {lean}`u` at
+the place $`P` of {lean}`F` below {lean}`P'`, then {lean}`P'` is totally ramified over {lean}`F`.
+With {name}`TauCeti.Place.setOf_restrict_eq_eq_singleton_of_isTotallyRamified` this says that
+{lean}`P'` is the only place of {lean}`F'` over $`P`, with relative degree $`1`. -/
 theorem isTotallyRamified_of_pow_eq_of_gcd_ord_eq_one {y : F'} {n : ℕ} {u : F}
     (hfr : Module.finrank F F' = n) (hy : y ^ n = algebraMap F F' u) (hn : n ≠ 0)
     (h : Int.gcd n ((P'.restrict k F).ord u) = 1) :
@@ -179,9 +186,10 @@ theorem isTotallyRamified_of_pow_eq_of_gcd_ord_eq_one {y : F'} {n : ℕ} {u : F}
   have he := ramificationIdx_eq_of_pow_eq_of_gcd_ord_eq_one k F hfr hy hn h
   rw [isTotallyRamified_iff, he, hfr]
 
-/-- **The order of the radical at a totally ramified place**: if `[F' : F] = n` with `y ^ n = u`,
-`n ≠ 0`, and `n` is coprime to the order of `u` at the place `P` of `F` below `P'`, then
-`ord_{P'} y = ord_P u`. In particular `y` is a prime element at `P'` when `u` is one at `P`. -/
+/-- *The order of the radical at a totally ramified place*: if $`[F' : F] = n` with $`y^n = u`,
+$`n \ne 0`, and {lean}`n` is coprime to the order of {lean}`u` at the place $`P` of {lean}`F` below
+{lean}`P'`, then $`\operatorname{ord}_{P'} y = \operatorname{ord}_P u`. In particular {lean}`y` is a
+prime element at {lean}`P'` when {lean}`u` is one at $`P`. -/
 theorem ord_eq_of_pow_eq_of_gcd_ord_eq_one {y : F'} {n : ℕ} {u : F}
     (hfr : Module.finrank F F' = n) (hy : y ^ n = algebraMap F F' u) (hn : n ≠ 0)
     (h : Int.gcd n ((P'.restrict k F).ord u) = 1) :

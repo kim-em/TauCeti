@@ -12,18 +12,21 @@ import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.Polynomial.Monic.Separation
 
+set_option doc.verso true
+
 /-!
 # Checks for the Taylor rigidity of cyclotomic completions
 
-The linear factors at `1` and `-1` are related over `ℤ`, which is separated at `1 - (-1) = 2`, but
-those at `i` and `-i` are not related over `ℂ`, where `i - (-i) = 2i` is a unit. Over `ℤ`, every
-Taylor expansion of the full cyclotomic completion at a complex root of a cyclotomic polynomial is
-injective, and connected sets of positive orders, such as all positive orders or the divisors of
-`12`, give domains. The order may vanish in the coefficient ring: over `𝔽₂` the expansion of the
-completion at `Φ₄` at its root `1` is injective. When `Φ_n` is irreducible over a field containing
-the coefficient ring, no separation is needed: `ℤ[1/3]`, in which `3` is a unit, still gives a
-domain `ℤ[1/3][q]^{3}` whose expansion at a root of `Φ₃` is injective, and so does `𝔽₂`, where
-`3 = 1` and `Φ₃` is irreducible.
+The linear factors at $`1` and $`-1` are related over $`\mathbb{Z}`, which is separated at
+$`1 - (-1) = 2`, but those at $`i` and $`-i` are not related over $`\mathbb{C}`, where
+$`i - (-i) = 2i` is a unit. Over $`\mathbb{Z}`, every Taylor expansion of the full cyclotomic
+completion at a complex root of a cyclotomic polynomial is injective, and connected sets of positive
+orders, such as all positive orders or the divisors of $`12`, give domains. The order may vanish in
+the coefficient ring: over $`\mathbb{F}_2` the expansion of the completion at $`\Phi_4` at its root
+$`1` is injective. When $`\Phi_n` is irreducible over a field containing the coefficient ring, no
+separation is needed: $`\mathbb{Z}[1/3]`, in which $`3` is a unit, still gives a domain
+$`\mathbb{Z}[1/3][q]^3` whose expansion at a root of $`\Phi_3` is injective, and so does
+$`\mathbb{F}_2`, where $`3 = 1` and $`\Phi_3` is irreducible.
 -/
 
 public section
@@ -34,32 +37,32 @@ namespace TauCeti.Examples
 
 open CycloCompletion
 
-/-- *test_linear_factors_one_neg_one*: `X - 1 ⇒_ℤ X + 1`, as `ℤ` is separated at `2`. -/
+/-- _test_linear_factors_one_neg_one_: `X - 1 ⇒_ℤ X + 1`, as `ℤ` is separated at `2`. -/
 example : RadicalRel (X - C 1 : ℤ[X]) (X - C (-1)) := by
   refine radicalRel_X_sub_C_iff.2 (isHausdorff_span_singleton_iff_not_isUnit.2 ?_)
   rw [sub_neg_eq_add, one_add_one_eq_two]
   exact Int.prime_two.not_isUnit
 
-/-- *test_linear_factors_I_neg_I*: `X - i ⇒_ℂ X + i` fails, as `i - (-i) = 2i` is a unit. -/
+/-- _test_linear_factors_I_neg_I_: `X - i ⇒_ℂ X + i` fails, as `i - (-i) = 2i` is a unit. -/
 example : ¬RadicalRel (X - C Complex.I) (X - C (-Complex.I)) := fun h ↦
   (radicalRel_X_sub_C_iff.1 h).not_isUnit_of_span_singleton
     (isUnit_iff_ne_zero.2 (by simp [Complex.I_ne_zero]))
 
-/-- *test_taylor_int_injective*: the Taylor expansion of the full integral cyclotomic completion at
+/-- _test_taylor_int_injective_: the Taylor expansion of the full integral cyclotomic completion at
 a complex root of `Φ_n` is injective. -/
 example {n : ℕ} [NeZero n] {ζ : ℂ} (hζ : aeval ζ (cyclotomic n ℤ) = 0) :
     Function.Injective (taylorAt (S := {m | 0 < m}) (NeZero.pos n) ζ hζ) :=
   taylorAt_injective isCycloAdjConnected_int_pos _
     (fun _ hp _ _ ↦ hp.isHausdorff_int_span_singleton) hζ
 
-/-- *test_cyclotomic_four_char_two*: over `𝔽₂` the order `4` is zero and `1` is a root of
+/-- _test_cyclotomic_four_char_two_: over `𝔽₂` the order `4` is zero and `1` is a root of
 `Φ₄ = (q + 1) ^ 2`. -/
 example : aeval (1 : ZMod 2) (cyclotomic 4 (ZMod 2)) = 0 := by
   have h4 : (4 : ℕ) = 2 ^ (1 + 1) := by norm_num
   rw [h4, coe_aeval_eq_eval, eval_one_cyclotomic_prime_pow]
   exact ZMod.natCast_self 2
 
-/-- *test_taylor_char_two*: the Taylor expansion of `𝔽₂[q]^{4}` at the root `1` of `Φ₄` is
+/-- _test_taylor_char_two_: the Taylor expansion of `𝔽₂[q]^{4}` at the root `1` of `Φ₄` is
 injective. -/
 example (h : aeval (1 : ZMod 2) (cyclotomic 4 (ZMod 2)) = 0) :
     Function.Injective (taylorAt (S := {4}) (Set.mem_singleton 4) (1 : ZMod 2) h) :=
@@ -68,12 +71,12 @@ example (h : aeval (1 : ZMod 2) (cyclotomic 4 (ZMod 2)) = 0) :
     rw [ZMod.natCast_self, Ideal.span_singleton_eq_bot.2 rfl]
     infer_instance) h
 
-/-- *test_int_pos_isDomain*: the full integral cyclotomic completion is a domain, found by
+/-- _test_int_pos_isDomain_: the full integral cyclotomic completion is a domain, found by
 instance search. -/
 example : IsDomain (CycloCompletion ℤ {n | 0 < n}) :=
   inferInstance
 
-/-- *test_divisors_twelve_isDomain*: the integral cyclotomic completion at the divisors of `12` is a
+/-- _test_divisors_twelve_isDomain_: the integral cyclotomic completion at the divisors of `12` is a
 domain. -/
 example : IsDomain (CycloCompletion ℤ (Nat.divisors 12)) :=
   isDomain_int_of_isCycloAdjConnected
@@ -81,7 +84,7 @@ example : IsDomain (CycloCompletion ℤ (Nat.divisors 12)) :=
       (Nat.prime_of_mem_primeFactors hp).isHausdorff_int_span_singleton)
     (n := 1) (by simp) Nat.one_pos
 
-/-- *test_int_third_not_separated*: `ℤ[1/3]`, the subring of `ℚ` generated by `1/3`, is not
+/-- _test_int_third_not_separated_: `ℤ[1/3]`, the subring of `ℚ` generated by `1/3`, is not
 separated at `3`, a unit there. So `TauCeti.CycloCompletion.taylorAt_injective` does not apply at
 the order `3`. -/
 example : ¬IsHausdorff (Ideal.span {(3 : Algebra.adjoin ℤ {(3 : ℚ)⁻¹})})
@@ -92,7 +95,7 @@ example : ¬IsHausdorff (Ideal.span {(3 : Algebra.adjoin ℤ {(3 : ℚ)⁻¹})})
         Subalgebra.coe_algebraMap, map_ofNat, Subalgebra.coe_one]
       norm_num)
 
-/-- *test_int_third_taylor_injective*: the Taylor expansion of `ℤ[1/3][q]^{3}` at a root of `Φ₃` in
+/-- _test_int_third_taylor_injective_: the Taylor expansion of `ℤ[1/3][q]^{3}` at a root of `Φ₃` in
 any algebra containing `ℤ[1/3]` is injective, as `Φ₃` is irreducible over `ℚ`. -/
 example {B : Type*} [CommRing B] [Algebra (Algebra.adjoin ℤ {(3 : ℚ)⁻¹}) B]
     [FaithfulSMul (Algebra.adjoin ℤ {(3 : ℚ)⁻¹}) B] {ζ : B}
@@ -101,12 +104,12 @@ example {B : Type*} [CommRing B] [Algebra (Algebra.adjoin ℤ {(3 : ℚ)⁻¹}) 
   taylorAt_injective_of_irreducible (Relation.isChainConnectedOn_singleton 3) _ (F := ℚ)
     (cyclotomic.irreducible_rat (by norm_num)) hζ
 
-/-- *test_int_third_isDomain*: the cyclotomic completion `ℤ[1/3][q]^{3}` is a domain. -/
+/-- _test_int_third_isDomain_: the cyclotomic completion `ℤ[1/3][q]^{3}` is a domain. -/
 example : IsDomain (CycloCompletion (Algebra.adjoin ℤ {(3 : ℚ)⁻¹}) {3}) :=
   isDomain_of_isCycloAdjConnected_of_irreducible (Relation.isChainConnectedOn_singleton 3)
     (Set.mem_singleton 3) (F := ℚ) (cyclotomic.irreducible_rat (by norm_num))
 
-/-- *test_char_two_order_three*: over `𝔽₂`, where `3 = 1` is a unit, `Φ₃ = q ^ 2 + q + 1` is
+/-- _test_char_two_order_three_: over `𝔽₂`, where `3 = 1` is a unit, `Φ₃ = q ^ 2 + q + 1` is
 irreducible, so the Taylor expansion of `𝔽₂[q]^{3}` at a root of `Φ₃` in any nonzero `𝔽₂`-algebra
 is injective. -/
 example {B : Type*} [CommRing B] [Algebra (ZMod 2) B] [FaithfulSMul (ZMod 2) B] {ζ : B}

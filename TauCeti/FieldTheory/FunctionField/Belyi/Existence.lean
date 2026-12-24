@@ -12,40 +12,45 @@ import TauCeti.FieldTheory.FunctionField.Different.Divisor
 import TauCeti.FieldTheory.FunctionField.Place.Degree
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.RatFunc.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Every curve over an algebraic extension of `ℚ` admits a Belyi map
+# Every curve over an algebraic extension of $`\mathbb{Q}` admits a Belyi map
 
-**Belyi's theorem, existence direction**: let `k` be a field algebraic over `ℚ`, such as a number
-field or an algebraic closure of `ℚ`, and let `F / k` be a function field with exact constant
-field `k`. Then `F` admits a Belyi map: there is `β ∈ F` transcendental over `k` such that
-`F / k(β)` is unramified outside `β = 0`, `β = 1` and `β = ∞`, that is, `F` over `k(t)` with
-`t ↦ β` is an algebraic Belyi pair.
-Moreover `β` can be taken to be `q(x)` for any transcendental `x ∈ F` and a suitable nonconstant
-polynomial `q` with rational coefficients.
+*Belyi's theorem, existence direction*: let $`k` be a field algebraic over $`\mathbb{Q}`, such as a
+number field or an algebraic closure of $`\mathbb{Q}`, and let $`F / k` be a function field with
+exact constant field $`k`. Then $`F` admits a Belyi map: there is $`\beta \in F` transcendental over
+$`k` such that $`F / k(\beta)` is unramified outside $`\beta = 0`, $`\beta = 1` and
+$`\beta = \infty`, that is, $`F` over $`k(t)` with $`t \mapsto \beta` is an algebraic Belyi pair.
+Moreover $`\beta` can be taken to be $`q(x)` for any transcendental $`x \in F` and a suitable
+nonconstant polynomial $`q` with rational coefficients.
 
-The proof composes the map `x : F → ℙ¹` with a polynomial. The extension `F / k(x)` is ramified
-over only finitely many places (`TauCeti.Place.finite_setOf_ramificationIdx_ne_one`), and at each
-of them `x` either has a pole or takes a value algebraic over `k`, hence over `ℚ`. Polynomial
-Belyification of algebraic numbers (`TauCeti.exists_polynomial_aeval_mem_criticalValues_subset`)
-gives a nonconstant `q ∈ ℚ[X]` carrying these finitely many values into `{0, 1}` and whose
-critical values all lie in `{0, 1}`. Then `t = q(x)` works: `k(x) / k(t)` is a Belyi pair
-(`TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`), and above a place of `k(t)` outside
-`0`, `1` and `∞` the function `x` is regular with a value not sent into `{0, 1}`, so `F / k(x)`
-is unramified there. Ramification indices multiply in the tower `k(t) ⊆ k(x) ⊆ F`
-(`TauCeti.IsAlgebraicBelyiPair.of_isScalarTower`).
+The proof composes the map $`x : F \to \mathbb{P}^1` with a polynomial. The extension $`F / k(x)` is
+ramified over only finitely many places ({name}`TauCeti.Place.finite_setOf_ramificationIdx_ne_one`),
+and at each of them $`x` either has a pole or takes a value algebraic over $`k`, hence over
+$`\mathbb{Q}`. Polynomial Belyification of algebraic numbers
+({name}`TauCeti.exists_polynomial_aeval_mem_criticalValues_subset`) gives a nonconstant
+$`q \in \mathbb{Q}[X]` carrying these finitely many values into $`\{0, 1\}` and whose critical
+values all lie in $`\{0, 1\}`. Then $`t = q(x)` works: $`k(x) / k(t)` is a Belyi pair
+({name}`TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`), and above a place of $`k(t)`
+outside $`0`, $`1` and $`\infty` the function $`x` is regular with a value not sent into
+$`\{0, 1\}`, so $`F / k(x)` is unramified there. Ramification indices multiply in the tower
+$`k(t) \subseteq k(x) \subseteq F` ({name}`TauCeti.IsAlgebraicBelyiPair.of_isScalarTower`).
 
 ## Main results
 
-* `TauCeti.IsFunctionField.exists_polynomial_isAlgebraicBelyiPair`: for every transcendental
-  `x ∈ F` there is a nonconstant `q ∈ ℚ[X]` such that `t ↦ q(x)` is a Belyi map.
-* `TauCeti.IsFunctionField.exists_isAlgebraicBelyiPair`: `F` admits a Belyi map.
+* {forward}`TauCeti.IsFunctionField.exists_polynomial_isAlgebraicBelyiPair`: for every
+  transcendental $`x \in F` there is a nonconstant $`q \in \mathbb{Q}[X]` such that
+  $`t \mapsto q(x)` is a Belyi map.
+* {forward}`TauCeti.IsFunctionField.exists_isAlgebraicBelyiPair`: $`F` admits a Belyi map.
 
 ## References
 
-* G. V. Belyi, *On Galois extensions of a maximal cyclotomic field*, Izv. Akad. Nauk SSSR
+* G. V. Belyi, _On Galois extensions of a maximal cyclotomic field_, Izv. Akad. Nauk SSSR
   Ser. Mat. 43 (1979), 267–276.
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   §3.
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, §3.1.
@@ -64,8 +69,8 @@ variable {k : Type u} {F : Type v} [Field k] [CharZero k] [Field F] [Algebra k F
 namespace IsFunctionField
 
 open Classical in
-/-- At a place where `x` is regular, the value of `x`, embedded into an algebraic closure of
-`k`. -/
+/-- At a place where {lean}`x` is regular, the value of {lean}`x`, embedded into an algebraic
+closure of {lean}`k`. -/
 private noncomputable def valueAt (x : F) (hF : IsFunctionField k F) (P : Place k F) :
     AlgebraicClosure k :=
   haveI := P.finiteDimensional_residueField hF
@@ -74,8 +79,8 @@ private noncomputable def valueAt (x : F) (hF : IsFunctionField k F) (P : Place 
       (IsLocalRing.residue P.integers ⟨x, h⟩)
   else 0
 
-/-- Above a place of `k(t)` other than `0`, `1` and `∞`, where `t` acts as `q(x)`, the function
-`x` is regular, and `q` does not send its value into `{0, 1}`. -/
+/-- Above a place of $`k(t)` other than $`0`, $`1` and $`\infty`, where $`t` acts as $`q(x)`, the
+function {lean}`x` is regular, and {lean}`q` does not send its value into $`\{0, 1\}`. -/
 private theorem aeval_valueAt_notMem [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
     [FiniteDimensional (RatFunc k) F] (hF : IsFunctionField k F) {x : F} {q : ℚ[X]}
     (hq : 0 < q.natDegree)
@@ -108,12 +113,12 @@ private theorem aeval_valueAt_notMem [Algebra (RatFunc k) F] [IsScalarTower k (R
 
 variable [Algebra.IsAlgebraic ℚ k]
 
-/-- **Belyi's theorem, existence direction, for a given function**: over a field `k` algebraic
-over `ℚ`, let `F / k` be a function field with exact constant field `k` and `x ∈ F` transcendental
-over `k`. Then there is a nonconstant polynomial `q` with rational coefficients such that `F` is an
-algebraic Belyi pair over `k(t)` for every structure in which `t` acts as `q(x)`: the composite of
-`x` with `q` is a Belyi map. Such a structure exists, see
-`TauCeti.IsFunctionField.exists_isAlgebraicBelyiPair`. -/
+/-- *Belyi's theorem, existence direction, for a given function*: over a field {lean}`k` algebraic
+over $`\mathbb{Q}`, let $`F / k` be a function field with exact constant field {lean}`k` and
+$`x \in F` transcendental over {lean}`k`. Then there is a nonconstant polynomial $`q` with rational
+coefficients such that {lean}`F` is an algebraic Belyi pair over $`k(t)` for every structure in
+which $`t` acts as $`q(x)`: the composite of {lean}`x` with $`q` is a Belyi map. Such a structure
+exists, see {forward}`TauCeti.IsFunctionField.exists_isAlgebraicBelyiPair`. -/
 theorem exists_polynomial_isAlgebraicBelyiPair (hF : IsFunctionField k F)
     (hc : IsIntegrallyClosedIn k F) {x : F} (hx : Transcendental k x) :
     ∃ q : ℚ[X], 0 < q.natDegree ∧
@@ -156,10 +161,11 @@ theorem exists_polynomial_isAlgebraicBelyiPair (hF : IsFunctionField k F)
   exact hE.of_isScalarTower hc fun P hP ↦ by_contra fun hne ↦ aeval_valueAt_notMem hF hq0 hβ hP
     (hqS _ (Finset.mem_image_of_mem _ ((Set.Finite.mem_toFinset _).mpr hne)))
 
-/-- **Belyi's theorem, existence direction**: over a field `k` algebraic over `ℚ`, such as an
-algebraic closure of `ℚ` or a number field, every function field `F / k` with exact constant field
-`k` admits a Belyi map: there is `β ∈ F` transcendental over `k` such that `F` over `k(t)`, with
-`t` acting as `β`, is an algebraic Belyi pair. -/
+/-- *Belyi's theorem, existence direction*: over a field {lean}`k` algebraic over $`\mathbb{Q}`,
+such as an algebraic closure of $`\mathbb{Q}` or a number field, every function field $`F / k` with
+exact constant field {lean}`k` admits a Belyi map: there is $`\beta \in F` transcendental over
+{lean}`k` such that {lean}`F` over $`k(t)`, with $`t` acting as $`\beta`, is an algebraic Belyi
+pair. -/
 theorem exists_isAlgebraicBelyiPair (hF : IsFunctionField k F) (hc : IsIntegrallyClosedIn k F) :
     ∃ (β : F) (hβ : Transcendental k β),
       letI := ratFuncAlgebraOfTranscendental hβ

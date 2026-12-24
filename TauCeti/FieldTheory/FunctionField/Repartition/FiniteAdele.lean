@@ -10,29 +10,31 @@ public import TauCeti.FieldTheory.FunctionField.Place.Adic
 public import TauCeti.FieldTheory.FunctionField.Repartition.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Repartitions and the finite adeles of an affine model
 
-For a Dedekind `k`-algebra `R` with fraction field `F`, a repartition of `F / k` gives a
-finite adele of `R`: retain the entries at the adic places of `R` and embed each into its
+For a Dedekind $`k`-algebra $`R` with fraction field $`F`, a repartition of $`F / k` gives a
+finite adele of $`R`: retain the entries at the adic places of $`R` and embed each into its
 adic completion. This map forgets the places outside the affine chart. Its kernel consists
 exactly of repartitions vanishing on that chart, and it preserves the valuation bounds
 defining the divisor filtration.
 
 Every finite adele can be approximated to any divisor bound by the image of a finitely
-supported repartition. This is the comparison between repartitions with entries in `F`
+supported repartition. This is the comparison between repartitions with entries in $`F`
 and completion-valued adeles; it imposes no restriction on the residue fields. In particular
 the comparison map has dense image in the restricted product topology.
 
 The approximation uses the existing strong approximation theorem for finite adeles,
-`IsDedekindDomain.FiniteAdeleRing.exists_forall_valued_sub_le_and_forall_valued_sub_le_one`,
+{name}`IsDedekindDomain.FiniteAdeleRing.exists_forall_valued_sub_le_and_forall_valued_sub_le_one`,
 followed by truncation to the finitely many exceptional coordinates.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Sections I.5 and I.7
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Sections I.5 and I.7
   (repartitions and local components).
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II,
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II,
   Sections 14–15 (completion-valued adeles).
 -/
 
@@ -126,12 +128,12 @@ theorem repartitionToFiniteAdeles_valuation_le {D : Divisor k F} {b : repartitio
   rw [valued_repartitionToFiniteAdeles]
   exact (mem_adeleFiltration_iff.mp hb) (Place.ofPrime k F p)
 
-/-- **Approximation to every divisor bound by finitely supported repartitions.** For a
-finite adele `a` and any divisor `D`, there is a repartition `b` with finite support such
-that the error at each finite place `P` has valuation at most `exp (D P)`.
+/-- *Approximation to every divisor bound by finitely supported repartitions.* For a finite adele
+{lean}`a` and any divisor {lean}`D`, there is a repartition $`b` with finite support such that the
+error at each finite place $`P` has valuation at most $`\exp(D(P))`.
 
 The bound is multiplicative, so it includes zero errors even at negative coefficients
-of `D`. No function-field, exact-constants, or perfectness hypothesis is needed. -/
+of {lean}`D`. No function-field, exact-constants, or perfectness hypothesis is needed. -/
 theorem exists_finite_support_repartition_valuation_sub_le (a : FiniteAdeleRing R F)
     (D : Divisor k F) :
     ∃ b : repartitionSpace k F, (Function.support b.val).Finite ∧

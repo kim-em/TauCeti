@@ -10,44 +10,47 @@ public import Mathlib.FieldTheory.PurelyInseparable.Tower
 public import Mathlib.FieldTheory.RatFunc.Basic
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.FieldTheory.RatFunc.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees over subfields after extending constants
 
-For an exact constant field `k` in `F`, extending constants by a separable algebraic extension
-`k' / k` preserves `[F : k(x)]`, and more generally `[F : E]` for every subfield `E` of `F`
-containing `k`, with `E` replaced by its compositum `E · k'`. The ambient field `F'` is the
-compositum of `F` and `k'`, expressed by `constantCompositum F k' F' = ⊤`. The constant extension
-may be infinite; in particular this applies to an algebraic closure over a perfect constant
-field. No function-field hypothesis is needed. Without separability or exactness the degree
-`[F : k(x)]` can only drop. For a purely inseparable extension of constants, the degree
-`[F : E]` is preserved whenever `F / E` is separable algebraic, without exactness of the constants.
-This uses Mathlib's linear disjointness of separable and purely inseparable extensions.
+For an exact constant field $`k` in $`F`, extending constants by a separable algebraic extension
+$`k' / k` preserves $`[F : k(x)]`, and more generally $`[F : E]` for every subfield $`E` of $`F`
+containing $`k`, with $`E` replaced by its compositum $`E \cdot k'`. The ambient field $`F'` is the
+compositum of $`F` and $`k'`, expressed by $`\operatorname{constantCompositum}(F, k', F') = \top`.
+The constant extension may be infinite; in particular this applies to an algebraic closure over a
+perfect constant field. No function-field hypothesis is needed. Without separability or exactness
+the degree $`[F : k(x)]` can only drop. For a purely inseparable extension of constants, the degree
+$`[F : E]` is preserved whenever $`F / E` is separable algebraic, without exactness of the
+constants. This uses Mathlib's linear disjointness of separable and purely inseparable extensions.
 
 ## Main results
 
-* `TauCeti.finrank_over_adjoin_simple_eq_of_constantCompositum_eq_top`:
-  `[F' : k'(x)] = [F : k(x)]` for every `x ∈ F`.
-* `TauCeti.finrank_over_adjoin_simple_le_of_constantCompositum_eq_top`:
-  `[F' : k'(x)] ≤ [F : k(x)]` for any constant extension, when `F / k(x)` is finite.
-* `TauCeti.finiteDimensional_adjoin_simple_of_constantCompositum_eq_top`: `F' / k'(x)` is finite
-  when `F / k(x)` is, for any constant extension.
-* `TauCeti.finiteDimensional_ratFunc_of_constantCompositum_eq_top` and
-  `TauCeti.finrank_ratFunc_eq_of_constantCompositum_eq_top`: the same statements for `F` and `F'`
-  given as algebras over `k(t)` and `k'(t)`, with `t` acting compatibly: `F'` is finite over
-  `k'(t)` when `F` is finite over `k(t)`, and then `[F' : k'(t)] = [F : k(t)]`.
-* `TauCeti.finrank_over_constantCompositum_eq_finrank_of_constantCompositum_eq_top`:
-  `[F' : E · k'] = [F : E]` for every subfield `E` of `F` containing `k`.
-* `TauCeti.finrank_over_constantCompositum_eq_finrank_of_isPurelyInseparable`:
-  `[F' : E · k'] = [F : E]` for purely inseparable constants and separable algebraic `F / E`.
-* `TauCeti.adjoin_simple_eq_top_of_constantCompositum_eq_top` and
-  `TauCeti.minpoly_algebraMap_eq_map_of_constantCompositum_eq_top`: a primitive element `y` of
-  `F / E` stays primitive over `E · k'`; when `F / E` is finite, its minimal polynomial
-  is unchanged. Neither result requires the constant extension to be finite.
+* {forward}`TauCeti.finrank_over_adjoin_simple_eq_of_constantCompositum_eq_top`:
+  $`[F' : k'(x)] = [F : k(x)]` for every $`x \in F`.
+* {forward}`TauCeti.finrank_over_adjoin_simple_le_of_constantCompositum_eq_top`:
+  $`[F' : k'(x)] \le [F : k(x)]` for any constant extension, when $`F / k(x)` is finite.
+* {forward}`TauCeti.finiteDimensional_adjoin_simple_of_constantCompositum_eq_top`: $`F' / k'(x)` is
+  finite when $`F / k(x)` is, for any constant extension.
+* {forward}`TauCeti.finiteDimensional_ratFunc_of_constantCompositum_eq_top` and
+  {forward}`TauCeti.finrank_ratFunc_eq_of_constantCompositum_eq_top`: the same statements for $`F`
+  and $`F'` given as algebras over $`k(t)` and $`k'(t)`, with $`t` acting compatibly: $`F'` is
+  finite over $`k'(t)` when $`F` is finite over $`k(t)`, and then $`[F' : k'(t)] = [F : k(t)]`.
+* {forward}`TauCeti.finrank_over_constantCompositum_eq_finrank_of_constantCompositum_eq_top`:
+  $`[F' : E \cdot k'] = [F : E]` for every subfield $`E` of $`F` containing $`k`.
+* {forward}`TauCeti.finrank_over_constantCompositum_eq_finrank_of_isPurelyInseparable`:
+  $`[F' : E \cdot k'] = [F : E]` for purely inseparable constants and separable algebraic $`F / E`.
+* {forward}`TauCeti.adjoin_simple_eq_top_of_constantCompositum_eq_top` and
+  {forward}`TauCeti.minpoly_algebraMap_eq_map_of_constantCompositum_eq_top`: a primitive element
+  $`y` of $`F / E` stays primitive over $`E \cdot k'`; when $`F / E` is finite, its minimal
+  polynomial is unchanged. Neither result requires the constant extension to be finite.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Proposition 3.6.1(c).
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Proposition 3.6.1(c).
 -/
 
 public section
@@ -75,8 +78,8 @@ theorem finrank_over_adjoin_simple_eq_of_constantCompositum_eq_top
   rwa [IntermediateField.range_algebraMap_adjoin_simple, IntermediateField.adjoin_adjoin_right,
     ← Module.finrank_eq_nat_card_basis b] at hdegree
 
-/-- **Extending constants can only lower a finite degree over `k(x)`**: if `F' = F · k'`
-and `F / k(x)` is finite, then `[F' : k'(x)] ≤ [F : k(x)]`. The extension `k' / k` may be
+/-- *Extending constants can only lower a finite degree over $`k(x)`*: if $`F' = F \cdot k'`
+and $`F / k(x)` is finite, then $`[F' : k'(x)] \le [F : k(x)]`. The extension $`k' / k` may be
 transcendental; neither separability nor exactness of the constant field is assumed. -/
 theorem finrank_over_adjoin_simple_le_of_constantCompositum_eq_top
     (h : constantCompositum F k' F' = ⊤) (x : F) [FiniteDimensional k⟮x⟯ F] :
@@ -88,8 +91,8 @@ theorem finrank_over_adjoin_simple_le_of_constantCompositum_eq_top
     Fintype.card_fin, IntermediateField.range_algebraMap_adjoin_simple,
     IntermediateField.adjoin_adjoin_right] at hle
 
-/-- **Extending constants keeps a degree over `k(x)` finite**: if `F' = F · k'` and `F / k(x)` is
-finite, then so is `F' / k'(x)`. The extension `k' / k` may be transcendental; neither
+/-- *Extending constants keeps a degree over $`k(x)` finite*: if $`F' = F \cdot k'` and $`F / k(x)`
+is finite, then so is $`F' / k'(x)`. The extension $`k' / k` may be transcendental; neither
 separability nor exactness of the constant field is assumed. -/
 theorem finiteDimensional_adjoin_simple_of_constantCompositum_eq_top
     (h : constantCompositum F k' F' = ⊤) (x : F) [FiniteDimensional k⟮x⟯ F] :
@@ -99,10 +102,10 @@ theorem finiteDimensional_adjoin_simple_of_constantCompositum_eq_top
     IntermediateField.adjoin_adjoin_right] at hspan
   exact ⟨⟨(Set.finite_range _).toFinset, by rwa [Set.Finite.coe_toFinset]⟩⟩
 
-/-- **A separable algebraic extension of an exact constant field preserves the degree over any
-subfield** (Stichtenoth, Proposition 3.6.1(c), for an arbitrary intermediate field): if `E` is a
-subfield of `F` containing `k`, then `[F · k' : E · k'] = [F : E]`. The extension of constants
-may be infinite. -/
+/-- *A separable algebraic extension of an exact constant field preserves the degree over any
+subfield* (Stichtenoth, Proposition 3.6.1(c), for an arbitrary intermediate field): if {lean}`E` is
+a subfield of {lean}`F` containing {lean}`k`, then $`[F \cdot k' : E \cdot k'] = [F : E]`. The
+extension of constants may be infinite. -/
 theorem finrank_over_constantCompositum_eq_finrank_of_constantCompositum_eq_top {E : Type*}
     [Field E] [Algebra k E] [Algebra E F] [IsScalarTower k E F] [Algebra E F']
     [IsScalarTower E F F'] [Algebra.IsSeparable k k']
@@ -138,7 +141,7 @@ theorem finrank_over_constantCompositum_eq_finrank_of_constantCompositum_eq_top 
     (Module.finrank_eq_nat_card_basis b).symm
 
 /-- A purely inseparable constant extension preserves the degree of a separable algebraic
-extension `F / E`. No exactness assumption on the constants is needed. -/
+extension $`F / E`. No exactness assumption on the constants is needed. -/
 theorem finrank_over_constantCompositum_eq_finrank_of_isPurelyInseparable {E : Type*}
     [Field E] [Algebra k E] [Algebra E F] [IsScalarTower k E F] [Algebra E F']
     [IsScalarTower E F F'] [IsPurelyInseparable k k'] [Algebra.IsSeparable E F]
@@ -175,8 +178,9 @@ section Subfield
 
 variable {E : Type*} [Field E] [Algebra E F] [Algebra E F'] [IsScalarTower E F F']
 
-/-- **A primitive element stays primitive after extending constants**: if `y` generates `F` over a
-subfield `E`, its image generates the compositum `F · k'` over `E · k'`. -/
+/-- *A primitive element stays primitive after extending constants*: if {lean}`y` generates
+{lean}`F` over a subfield {lean}`E`, its image generates the compositum $`F \cdot k'` over
+$`E \cdot k'`. -/
 theorem adjoin_simple_eq_top_of_constantCompositum_eq_top (h : constantCompositum F k' F' = ⊤)
     {y : F} (hy : E⟮y⟯ = ⊤) : (constantCompositum E k' F')⟮algebraMap F F' y⟯ = ⊤ := by
   set L := (constantCompositum E k' F')⟮algebraMap F F' y⟯
@@ -194,9 +198,9 @@ theorem adjoin_simple_eq_top_of_constantCompositum_eq_top (h : constantCompositu
   rw [h] at hle
   exact top_le_iff.mp fun x _ ↦ hle IntermediateField.mem_top
 
-/-- **Extending constants keeps the minimal polynomial of a primitive element**: if `y` generates
-`F` over a subfield `E` containing `k`, over which `F` is finite, the minimal polynomial of its
-image over `E · k'` is that of `y` over `E`. -/
+/-- *Extending constants keeps the minimal polynomial of a primitive element*: if {lean}`y`
+generates {lean}`F` over a subfield {lean}`E` containing {lean}`k`, over which {lean}`F` is finite,
+the minimal polynomial of its image over $`E \cdot k'` is that of {lean}`y` over {lean}`E`. -/
 theorem minpoly_algebraMap_eq_map_of_constantCompositum_eq_top [Algebra k E] [IsScalarTower k E F]
     [FiniteDimensional E F] [Algebra.IsSeparable k k']
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤) {y : F} (hy : E⟮y⟯ = ⊤) :
@@ -222,10 +226,10 @@ section RatFunc
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
   [Algebra (RatFunc k') F'] [IsScalarTower k' (RatFunc k') F']
 
-/-- **Extending constants keeps a function field finite over the rational function field**: if
-`F' = F · k'`, the variable of `k'(t)` acts on `F'` as the variable of `k(t)` acts on `F`, and `F`
-is finite over `k(t)`, then `F'` is finite over `k'(t)`. Neither separability nor exactness of the
-constant field is assumed. -/
+/-- *Extending constants keeps a function field finite over the rational function field*: if
+$`F' = F \cdot k'`, the variable of $`k'(t)` acts on {lean}`F'` as the variable of $`k(t)` acts on
+{lean}`F`, and {lean}`F` is finite over $`k(t)`, then {lean}`F'` is finite over $`k'(t)`. Neither
+separability nor exactness of the constant field is assumed. -/
 theorem finiteDimensional_ratFunc_of_constantCompositum_eq_top [FiniteDimensional (RatFunc k) F]
     (h : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -239,10 +243,10 @@ theorem finiteDimensional_ratFunc_of_constantCompositum_eq_top [FiniteDimensiona
   exact Module.finite_of_finrank_pos
     (finrank_adjoin_algebraMap_X (k := k') (F := F') ▸ Module.finrank_pos)
 
-/-- **A separable algebraic extension of an exact constant field preserves the degree over the
-rational function field**: if `F' = F · k'` and the variable of `k'(t)` acts on `F'` as the
-variable of `k(t)` acts on `F`, then `[F' : k'(t)] = [F : k(t)]`. For a Belyi map this says that
-base change preserves its degree. -/
+/-- *A separable algebraic extension of an exact constant field preserves the degree over the
+rational function field*: if $`F' = F \cdot k'` and the variable of $`k'(t)` acts on {lean}`F'` as
+the variable of $`k(t)` acts on {lean}`F`, then $`[F' : k'(t)] = [F : k(t)]`. For a Belyi map this
+says that base change preserves its degree. -/
 theorem finrank_ratFunc_eq_of_constantCompositum_eq_top [Algebra.IsSeparable k k']
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =

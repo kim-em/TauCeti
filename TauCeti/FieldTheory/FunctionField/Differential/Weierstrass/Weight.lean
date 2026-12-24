@@ -7,47 +7,52 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Consequences.WeierstrassGaps
 public import TauCeti.FieldTheory.FunctionField.Differential.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass weight as the order of a Wronskian
 
-Let `W` be a canonical divisor of a function field `F / k` with exact constants and genus `g`,
-in the form of a divisor satisfying the Riemann--Roch identity
-(`TauCeti.Divisor.IsRiemannRochDivisor`), so that `ℓ(W) = g`. Let `P` be a rational place with a
-separating prime element `t`. This file proves that the Wronskian, with respect to `t`, of any
-`k`-basis of `L(W)` has order
+Let $`W` be a canonical divisor of a function field $`F / k` with exact constants and genus $`g`, in
+the form of a divisor satisfying the Riemann--Roch identity
+({name}`TauCeti.Divisor.IsRiemannRochDivisor`), so that $`\mathcal{l}(W) = g`. Let $`P` be a
+rational place with a separating prime element $`t`. This file proves that the Wronskian, with
+respect to $`t`, of any $`k`-basis of $`L(W)` has order
 
-`ord_P W(f₁, …, f_g) = w(P) - g · W(P)`
+$`\operatorname{ord}_P W(f_1, \ldots, f_g) = w(P) - g \cdot W(P)`
 
-at `P`, where `w(P) = ∑ⱼ (lⱼ - j)` is the Weierstrass weight of the gaps `l₁ < ⋯ < l_g` at `P`
-(`TauCeti.Place.weierstrassWeight`). The hypothesis is that the gaps at `P` stay pairwise
-distinct in `k`; this always holds in characteristic zero (use `Nat.cast_injective.injOn`), and in
-characteristic `p` whenever `p ≥ 2g - 1`, because every gap lies in `1, …, 2g - 1`.
+at $`P`, where $`w(P) = \sum_j (l_j - j)` is the Weierstrass weight of the gaps
+$`l_1 < \cdots < l_g` at $`P` ({name}`TauCeti.Place.weierstrassWeight`). The hypothesis is that the
+gaps at $`P` stay pairwise distinct in $`k`; this always holds in characteristic zero (use
+{name}`Function.Injective.injOn` applied to {name}`Nat.cast_injective`), and in characteristic $`p`
+whenever $`p \ge 2g - 1`, because every gap lies in $`1, \ldots, 2g - 1`.
 
-For `W` the divisor of a Weil differential `ω`, the sections `f ∈ L(W)` are the coefficients of
-the regular differentials `f ω`, and the correction `g · W(P)` is the order of `ω^g` at `P`: the
-Wronskian of the regular differentials vanishes at `P` to order exactly the Weierstrass weight.
-This local identity is the input to the Wronskian count of Weierstrass points.
+For $`W` the divisor of a Weil differential $`\omega`, the sections $`f \in L(W)` are the
+coefficients of the regular differentials $`f \omega`, and the correction $`g \cdot W(P)` is the
+order of $`\omega^g` at $`P`: the Wronskian of the regular differentials vanishes at $`P` to order
+exactly the Weierstrass weight. This local identity is the input to the Wronskian count of
+Weierstrass points.
 
-The proof chooses, for each gap `l`, a section of `L(W)` of order `l - 1 - W(P)` at `P`
-(`TauCeti.Place.isGap_iff_exists_mem_riemannRochSpace_ord_eq`). These `g` sections have pairwise
-distinct orders, so the order of their Wronskian is computed by
-`TauCeti.Place.ord_wronskian_derivativeOfSeparating`. Any basis of `L(W)` is related to this
-family by a matrix over `k`, which multiplies the Wronskian by a nonzero constant
-(`Derivation.wronskian_sum_smul`).
+The proof chooses, for each gap $`l`, a section of $`L(W)` of order $`l - 1 - W(P)` at $`P`
+({name}`TauCeti.Place.isGap_iff_exists_mem_riemannRochSpace_ord_eq`). These $`g` sections have
+pairwise distinct orders, so the order of their Wronskian is computed by
+{name}`TauCeti.Place.ord_wronskian_derivativeOfSeparating`. Any basis of $`L(W)` is related to this
+family by a matrix over $`k`, which multiplies the Wronskian by a nonzero constant
+({name}`Derivation.wronskian_sum_smul`).
 
 ## Main results
 
-* `TauCeti.Place.wronskian_derivativeOfSeparating_basis_ne_zero`: the Wronskian of a basis of
-  `L(W)` is nonzero when the gaps at `P` are distinct in `k`.
-* `TauCeti.Place.ord_wronskian_derivativeOfSeparating_basis_eq_weierstrassWeight_sub`: its order
-  at `P` is `w(P) - g · W(P)`.
+* {forward}`TauCeti.Place.wronskian_derivativeOfSeparating_basis_ne_zero`: the Wronskian of a basis
+  of $`L(W)` is nonzero when the gaps at $`P` are distinct in $`k`.
+* {forward}`TauCeti.Place.ord_wronskian_derivativeOfSeparating_basis_eq_weierstrassWeight_sub`: its
+  order at $`P` is $`w(P) - g \cdot W(P)`.
 
 ## References
 
-* D. M. Goldschmidt, *Algebraic Functions and Projective Curves*, GTM 215, Springer, 2003,
+* D. M. Goldschmidt, _Algebraic Functions and Projective Curves_, GTM 215, Springer, 2003,
   the Wronskian treatment of Weierstrass points.
-* H. M. Farkas and I. Kra, *Riemann Surfaces*, 2nd ed., GTM 71, Springer, 1992, Section III.5,
+* H. M. Farkas and I. Kra, _Riemann Surfaces_, 2nd ed., GTM 71, Springer, 1992, Section III.5,
   for the Weierstrass weight as the order of the Wronskian of the regular differentials.
 -/
 
@@ -64,8 +69,8 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F] (P : Place k F) {t : F}
   {W : Divisor k F} {g₀ : ℕ}
 
 include hP ht in
-/-- The Wronskian of a basis of `L(W)` is a nonzero constant multiple of the Wronskian of a family
-of sections of `L(W)` adapted to the gaps at `P`, whose order is `w(P) - g · W(P)`. -/
+/-- The Wronskian of a basis of $`L(W)` is a nonzero constant multiple of the Wronskian of a family
+of sections of $`L(W)` adapted to the gaps at {lean}`P`, whose order is $`w(P) - g \cdot W(P)`. -/
 private theorem exists_wronskian_eq_wronskian_basis_mul (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hW : W.IsRiemannRochDivisor g₀)
     (hgaps : Set.InjOn (Nat.cast : ℕ → k) P.weierstrassGaps) {n : ℕ}
@@ -121,10 +126,10 @@ private theorem exists_wronskian_eq_wronskian_basis_mul (hF : IsFunctionField k 
     simpa only [Matrix.of_apply] using h.symm
 
 include hP ht in
-/-- **The Wronskian of a canonical basis is a nonzero function.** If `W`
-satisfies the Riemann--Roch identity, `P` is a rational place with a separating prime element `t`,
-and the gaps at `P` are pairwise distinct in `k`, then the Wronskian with respect to `t` of any
-`k`-basis of `L(W)` is nonzero. -/
+/-- *The Wronskian of a canonical basis is a nonzero function.* If {lean}`W` satisfies the
+Riemann--Roch identity, {lean}`P` is a rational place with a separating prime element {lean}`t`, and
+the gaps at {lean}`P` are pairwise distinct in {lean}`k`, then the Wronskian with respect to
+{lean}`t` of any {lean}`k`-basis of $`L(W)` is nonzero. -/
 theorem wronskian_derivativeOfSeparating_basis_ne_zero (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hW : W.IsRiemannRochDivisor g₀)
     (hgaps : Set.InjOn (Nat.cast : ℕ → k) P.weierstrassGaps) {n : ℕ}
@@ -134,11 +139,12 @@ theorem wronskian_derivativeOfSeparating_basis_ne_zero (hF : IsFunctionField k F
   exact left_ne_zero_of_mul (hc ▸ hf0)
 
 include hP ht in
-/-- **The Weierstrass weight is the order of the Wronskian of a canonical basis.** If `W`
-satisfies the Riemann--Roch identity for a function field with exact constants and genus `g`, `P`
-is a rational place with a separating prime element `t`, and the gaps at `P` are pairwise distinct
-in `k`, then the Wronskian with respect to `t` of any `k`-basis of `L(W)` has order
-`w(P) - g · W(P)` at `P`, where `w(P)` is the Weierstrass weight. -/
+/-- *The Weierstrass weight is the order of the Wronskian of a canonical basis.* If {lean}`W`
+satisfies the Riemann--Roch identity for a function field with exact constants and genus $`g`,
+{lean}`P` is a rational place with a separating prime element {lean}`t`, and the gaps at {lean}`P`
+are pairwise distinct in {lean}`k`, then the Wronskian with respect to {lean}`t` of any
+{lean}`k`-basis of $`L(W)` has order $`w(P) - g \cdot W(P)` at {lean}`P`, where $`w(P)` is the
+Weierstrass weight. -/
 theorem ord_wronskian_derivativeOfSeparating_basis_eq_weierstrassWeight_sub
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (hW : W.IsRiemannRochDivisor g₀)
     (hgaps : Set.InjOn (Nat.cast : ℕ → k) P.weierstrassGaps) {n : ℕ}

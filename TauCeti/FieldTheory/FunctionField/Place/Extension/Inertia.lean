@@ -10,107 +10,117 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Decomposition
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Eisenstein
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inertia group and inertia field of a place, and the residue action
 
-Let `F' / F` be a finite Galois extension of fields, `k` a subfield of `F`, and `P` a place of
-`F' / k`.  An automorphism in the decomposition group of `P` preserves the valuation ring `𝒪_P`
-and hence its maximal ideal, so it descends to an automorphism of the residue field `F'_P`; since
-it fixes `F` pointwise it fixes the residue field `F_{P ∩ F}` of the place below, so the descent
-is a homomorphism
-`TauCeti.Place.residueAut : G_Z(P) →* (F'_P ≃ₐ[F_{P ∩ F}] F'_P)`.
-Its kernel is Mathlib's `ValuationSubring.inertiaSubgroup`, the **inertia group** of `P`.
+Let $`F' / F` be a finite Galois extension of fields, $`k` a subfield of $`F`, and $`P` a place of
+$`F' / k`. An automorphism in the decomposition group of $`P` preserves the valuation ring
+$`\mathcal{O}_P` and hence its maximal ideal, so it descends to an automorphism of the residue field
+$`F'_P`; since it fixes $`F` pointwise it fixes the residue field $`F_{P \cap F}` of the place
+below, so the descent is a group homomorphism {forward}`TauCeti.Place.residueAut` from $`G_Z(P)` to
+the group $`\operatorname{Aut}_{F_{P \cap F}}(F'_P)` of $`F_{P \cap F}`-algebra automorphisms of
+$`F'_P`. Its kernel is Mathlib's
+{name}`ValuationSubring.inertiaSubgroup`, the *inertia group* of $`P`.
 
 The residue action distinguishes the automorphisms that become invisible after reduction from
 those detected on the residue field.  Its surjectivity shows that every automorphism of the
 residue extension arises this way, so the inertia quotient captures exactly the residue-field
 symmetries and relates ramification to the separable and inseparable residue degrees.
 
-Consequently `G_Z(P) / G_T(P)` is the automorphism group of the residue extension and of its
+Consequently $`G_Z(P) / G_T(P)` is the automorphism group of the residue extension and of its
 separable closure.  Its order is the separable residue degree, while the inertia group has order
 the ramification index times the inseparable residue degree.  When the residue extension is
-separable, these specialize to orders `f(P ∣ P ∩ F)` and `e(P ∣ P ∩ F)`, respectively.
+separable, these specialize to orders $`f(P \mid P \cap F)` and $`e(P \mid P \cap F)`, respectively.
 
-The **inertia field** `T` of `P` is the subfield of `F'` fixed by the inertia group.  Over it the
+The *inertia field* $`T` of $`P` is the subfield of $`F'` fixed by the inertia group. Over it the
 Galois group is the whole inertia group, so it acts trivially on residues, and when the residue
-extension is separable `[F' : T] = e(P ∣ P ∩ F)`.  The ramification and the residue extension then
-separate: `P` is totally ramified over `T`, while `P ∩ T` is unramified over `F` with the full
-residue extension.  Over both the decomposition and the inertia field the valuation ring of `P` is
-the integral closure of the valuation ring below it.
+extension is separable $`[F' : T] = e(P \mid P \cap F)`. The ramification and the residue extension
+then separate: $`P` is totally ramified over $`T`, while $`P \cap T` is unramified over $`F` with
+the full residue extension. Over both the decomposition and the inertia field the valuation ring of
+$`P` is the integral closure of the valuation ring below it.
 
 With no hypothesis on the residue extension, the inertia field is the largest intermediate field
-`E` over which `P ∩ E` has ramification index one and separable residue extension over `F`.  The
-inertia group over `E` is the part of the inertia group over `F` fixing `E`, and its order is
-`e(P ∣ P ∩ E) · f_ins(P ∣ P ∩ E)`.  Both factors are multiplicative in towers, so the index of
-`Gal(F' / E)` in the inertia group is `e(P ∩ E ∣ P ∩ F) · f_ins(P ∩ E ∣ P ∩ F)`.
+$`E` over which $`P \cap E` has ramification index one and separable residue extension over $`F`.
+The inertia group over $`E` is the part of the inertia group over $`F` fixing $`E`, and its order is
+$`e(P \mid P \cap E) \cdot f_{\mathrm{ins}}(P \mid P \cap E)`. Both factors are multiplicative in
+towers, so the index of $`\operatorname{Gal}(F' / E)` in the inertia group is
+$`e(P \cap E \mid P \cap F) \cdot f_{\mathrm{ins}}(P \cap E \mid P \cap F)`.
 
 This is Stichtenoth, Definition 3.8.1 and the second half of Theorem 3.8.2; the first half — the
 order of the decomposition group, and the decomposition field — is in
-`TauCeti/FieldTheory/FunctionField/Place/Extension/Decomposition.lean`.
+{module}`TauCeti.FieldTheory.FunctionField.Place.Extension.Decomposition`.
 
 ## Main definitions
 
-* `TauCeti.Place.residueAut`: the homomorphism from the decomposition group of a place to the
-  automorphism group of the residue extension, with `TauCeti.Place.residueAut_residue` computing
-  it on residues.
-* `TauCeti.Place.decompositionQuotientInertiaEquiv`: the induced isomorphism of the decomposition
-  group modulo the inertia group with the automorphism group of the residue extension, with
-  `TauCeti.Place.decompositionQuotientInertiaEquiv_mk` computing it on classes.
-* `TauCeti.Place.decompositionQuotientInertiaEquivSeparableClosure`: the corresponding
+* {forward}`TauCeti.Place.residueAut`: the homomorphism from the decomposition group of a place to
+  the automorphism group of the residue extension, with {forward}`TauCeti.Place.residueAut_residue`
+  computing it on residues.
+* {forward}`TauCeti.Place.decompositionQuotientInertiaEquiv`: the induced isomorphism of the
+  decomposition group modulo the inertia group with the automorphism group of the residue extension,
+  with {forward}`TauCeti.Place.decompositionQuotientInertiaEquiv_mk` computing it on classes.
+* {forward}`TauCeti.Place.decompositionQuotientInertiaEquivSeparableClosure`: the corresponding
   identification with the automorphism group of the separable part of the residue extension.
-* `TauCeti.Place.inertiaField`: the subfield of `F'` fixed by the inertia group of a place, with
-  `TauCeti.Place.mem_inertiaField_iff` and `TauCeti.Place.fixingSubgroup_inertiaField`.
-* `TauCeti.Place.inertiaFieldAutEquiv`: the identification of the Galois group over the inertia
-  field with the inertia group, with `TauCeti.Place.coe_inertiaFieldAutEquiv_apply` computing it.
+* {forward}`TauCeti.Place.inertiaField`: the subfield of $`F'` fixed by the inertia group of a
+  place, with {forward}`TauCeti.Place.mem_inertiaField_iff` and
+  {forward}`TauCeti.Place.fixingSubgroup_inertiaField`.
+* {forward}`TauCeti.Place.inertiaFieldAutEquiv`: the identification of the Galois group over the
+  inertia field with the inertia group, with {forward}`TauCeti.Place.coe_inertiaFieldAutEquiv_apply`
+  computing it.
 
 ## Main results
 
-* `TauCeti.Place.ker_residueAut`: the kernel of `TauCeti.Place.residueAut` is the inertia group,
-  restated elementwise as `ValuationSubring.mem_inertiaSubgroup_iff`.
-* `TauCeti.Place.residueAut_surjective`: **the decomposition group surjects onto the automorphism
-  group of the residue extension**.
-* `TauCeti.Place.card_inertiaSubgroup_mul_card_residueFieldAut`: the order of the inertia group
-  times the order of the residue automorphism group is `e · f`.
-* `TauCeti.Place.card_decompositionQuotientInertia_eq_finSepDegree` and
-  `TauCeti.Place.card_inertiaSubgroup_eq_ramificationIdx_mul_finInsepDegree`: the unconditional
-  formulas `|G_Z/G_T| = f_sep` and `|G_T| = e · f_ins`.
-* `TauCeti.Place.normal_residueField`: the residue extension at a place of a Galois extension is
-  normal; hence `TauCeti.Place.card_residueFieldAut` and
-  `TauCeti.Place.card_inertiaSubgroup`, which give the residue automorphism group order
-  `f(P ∣ P ∩ F)` and the inertia group order `e(P ∣ P ∩ F)` once the residue extension is
-  separable.
-* `TauCeti.Place.decompositionSubgroup_decompositionField_eq_top`: over its decomposition field a
-  place is fixed by the whole Galois group.
-* `TauCeti.Place.isIntegral_iff_mem_integers_of_decompositionSubgroup_eq_top`: if the whole
-  Galois group fixes `P`, the valuation ring of `P` is the integral closure of the one below.
-* `TauCeti.Place.decompositionSubgroup_inertiaField_eq_top`,
-  `TauCeti.Place.inertiaSubgroup_inertiaField_eq_top` and
-  `TauCeti.Place.eq_of_restrict_inertiaField_eq`: over its inertia field a place is fixed by the
-  whole Galois group, which acts trivially on its residues, and it is the only place above its
-  restriction.
-* `TauCeti.Place.inertiaField_smul`: conjugate places have conjugate inertia fields.
-* `TauCeti.Place.ramificationIdx_mul_finInsepDegree_restrict_eq_relIndex` and
-  `TauCeti.Place.le_inertiaField_iff`: in an intermediate field `E`, the product of the
-  ramification index and the inseparable residue degree of `P ∩ E` over `F` is the index of
-  `Gal(F' / E)` in the inertia group; so `P ∩ E` has `e = 1` and separable residue extension over
-  `F` exactly when `E` lies in the inertia field. No hypothesis on the residue extension is needed.
-* `TauCeti.Place.ramificationIdx_inertiaField` and
-  `TauCeti.Place.ramificationIdx_restrict_inertiaField`: all of the ramification happens above `T`.
-* `TauCeti.Place.finrank_inertiaField`, `TauCeti.Place.isTotallyRamified_inertiaField`,
-  `TauCeti.Place.relativeDegree_inertiaField` and
-  `TauCeti.Place.relativeDegree_restrict_inertiaField`: with separable residue extension,
-  `[F' : T] = e` and all of the residue extension happens below `T`.
-* `TauCeti.Place.map_restrictScalarsHom_fixingSubgroup_inertiaField`: the inertia group of a place
-  over an intermediate field `E` is its inertia group over `F` intersected with the automorphisms
-  fixing `E`.
-* `TauCeti.Place.ramificationIdx_restrict_eq_relIndex`: with separable residue extension, the
-  ramification index of the restriction of a place to `E` is the relative index of the
-  automorphisms fixing `E` in the inertia group.
+* {forward}`TauCeti.Place.ker_residueAut`: the kernel of {forward}`TauCeti.Place.residueAut` is the
+  inertia group, restated elementwise as {name}`ValuationSubring.mem_inertiaSubgroup_iff`.
+* {forward}`TauCeti.Place.residueAut_surjective`: *the decomposition group surjects onto the
+  automorphism group of the residue extension*.
+* {forward}`TauCeti.Place.card_inertiaSubgroup_mul_card_residueFieldAut`: the order of the inertia
+  group times the order of the residue automorphism group is $`e \cdot f`.
+* {forward}`TauCeti.Place.card_decompositionQuotientInertia_eq_finSepDegree` and
+  {forward}`TauCeti.Place.card_inertiaSubgroup_eq_ramificationIdx_mul_finInsepDegree`: the
+  unconditional formulas $`|G_Z/G_T| = f_{\mathrm{sep}}` and $`|G_T| = e \cdot f_{\mathrm{ins}}`.
+* {forward}`TauCeti.Place.normal_residueField`: the residue extension at a place of a Galois
+  extension is normal; hence {forward}`TauCeti.Place.card_residueFieldAut` and
+  {forward}`TauCeti.Place.card_inertiaSubgroup`, which give the residue automorphism group order
+  $`f(P \mid P \cap F)` and the inertia group order $`e(P \mid P \cap F)` once the residue extension
+  is separable.
+* {name}`TauCeti.Place.decompositionSubgroup_decompositionField_eq_top`: over its decomposition
+  field a place is fixed by the whole Galois group.
+* {forward}`TauCeti.Place.isIntegral_iff_mem_integers_of_decompositionSubgroup_eq_top`: if the whole
+  Galois group fixes $`P`, the valuation ring of $`P` is the integral closure of the one below.
+* {forward}`TauCeti.Place.decompositionSubgroup_inertiaField_eq_top`,
+  {forward}`TauCeti.Place.inertiaSubgroup_inertiaField_eq_top` and
+  {forward}`TauCeti.Place.eq_of_restrict_inertiaField_eq`: over its inertia field a place is fixed
+  by the whole Galois group, which acts trivially on its residues, and it is the only place above
+  its restriction.
+* {forward}`TauCeti.Place.inertiaField_smul`: conjugate places have conjugate inertia fields.
+* {forward}`TauCeti.Place.ramificationIdx_mul_finInsepDegree_restrict_eq_relIndex` and
+  {forward}`TauCeti.Place.le_inertiaField_iff`: in an intermediate field $`E`, the product of the
+  ramification index and the inseparable residue degree of $`P \cap E` over $`F` is the index of
+  $`\operatorname{Gal}(F' / E)` in the inertia group; so $`P \cap E` has $`e = 1` and separable
+  residue extension over $`F` exactly when $`E` lies in the inertia field. No hypothesis on the
+  residue extension is needed.
+* {forward}`TauCeti.Place.ramificationIdx_inertiaField` and
+  {forward}`TauCeti.Place.ramificationIdx_restrict_inertiaField`: all of the ramification happens
+  above $`T`.
+* {forward}`TauCeti.Place.finrank_inertiaField`,
+  {forward}`TauCeti.Place.isTotallyRamified_inertiaField`,
+  {forward}`TauCeti.Place.relativeDegree_inertiaField` and
+  {forward}`TauCeti.Place.relativeDegree_restrict_inertiaField`: with separable residue extension,
+  $`[F' : T] = e` and all of the residue extension happens below $`T`.
+* {forward}`TauCeti.Place.map_restrictScalarsHom_fixingSubgroup_inertiaField`: the inertia group of
+  a place over an intermediate field $`E` is its inertia group over $`F` intersected with the
+  automorphisms fixing $`E`.
+* {forward}`TauCeti.Place.ramificationIdx_restrict_eq_relIndex`: with separable residue extension,
+  the ramification index of the restriction of a place to $`E` is the relative index of the
+  automorphisms fixing $`E` in the inertia group.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.8.1 and Theorem 3.8.2.
 -/
 
@@ -137,8 +147,9 @@ instance normal_inertiaSubgroup : (P.integers.inertiaSubgroup F).Normal :=
 
 variable [Algebra k F] [IsScalarTower k F F'] [Algebra.IsIntegral F F']
 
-/-- The decomposition group of `P` fixes the valuation ring of the place below `P` pointwise, so
-its action on `𝒪_P` is by `𝒪_{P ∩ F}`-algebra automorphisms. -/
+/-- The decomposition group of {lean}`P` fixes the valuation ring of the place below {lean}`P`
+pointwise, so its action on $`\mathcal{O}_P` is by $`\mathcal{O}_{P \cap F}`-algebra automorphisms.
+-/
 instance instSMulCommClassIntegers : SMulCommClass (P.integers.decompositionSubgroup F)
     (P.restrict k F).integers P.integers where
   smul_comm g a b := Subtype.ext <| by
@@ -146,8 +157,8 @@ instance instSMulCommClassIntegers : SMulCommClass (P.integers.decompositionSubg
       Submonoid.coe_mul, Submonoid.coe_mul, map_mul, coe_algebraMap_integers, AlgEquiv.commutes,
       ValuationSubring.coe_decompositionSubgroup_smul]
 
-/-- The induced action of the decomposition group on the residue field of `P` is by
-`F_{P ∩ F}`-algebra automorphisms. -/
+/-- The induced action of the decomposition group on the residue field of {lean}`P` is by
+$`F_{P \cap F}`-algebra automorphisms. -/
 instance instSMulCommClassResidueField : SMulCommClass (P.integers.decompositionSubgroup F)
     (P.restrict k F).ResidueField P.ResidueField where
   smul_comm g a b := by
@@ -157,15 +168,16 @@ instance instSMulCommClassResidueField : SMulCommClass (P.integers.decomposition
       ← IsLocalRing.ResidueField.residue_smul]
     exact congrArg (IsLocalRing.residue P.integers) (by rw [smul_mul', smul_algebraMap])
 
-/-- **The residue action of the decomposition group** (Stichtenoth, Theorem 3.8.2): an
-automorphism of `F'` fixing the place `P` descends to an automorphism of the residue field `F'_P`
-over the residue field of the place below `P`. -/
+/-- *The residue action of the decomposition group* (Stichtenoth, Theorem 3.8.2): an automorphism of
+{lean}`F'` fixing the place {lean}`P` descends to an automorphism of the residue field $`F'_P` over
+the residue field of the place below {lean}`P`. -/
 noncomputable def residueAut : P.integers.decompositionSubgroup F →*
     (P.ResidueField ≃ₐ[(P.restrict k F).ResidueField] P.ResidueField) :=
   MulSemiringAction.toAlgAut _ _ _
 
-/-- **The residue action, on residues** (Stichtenoth, Theorem 3.8.2): the automorphism of `F'_P`
-induced by `g` sends the residue of an element `x` of `𝒪_P` to the residue of `g x`. -/
+/-- *The residue action, on residues* (Stichtenoth, Theorem 3.8.2): the automorphism of $`F'_P`
+induced by {lean}`g` sends the residue of an element {lean}`x` of $`\mathcal{O}_P` to the residue of
+{lean}`g • x`. -/
 @[simp]
 theorem residueAut_residue (g : P.integers.decompositionSubgroup F) (x : P.integers) :
     residueAut F P g (IsLocalRing.residue P.integers x) =
@@ -173,10 +185,10 @@ theorem residueAut_residue (g : P.integers.decompositionSubgroup F) (x : P.integ
   rw [residueAut, MulSemiringAction.toAlgAut_apply, MulSemiringAction.toAlgEquiv_apply,
     IsLocalRing.ResidueField.residue_smul]
 
-/-- **The inertia group is the kernel of the residue action** (Stichtenoth, Theorem 3.8.2): this
-identifies Mathlib's `ValuationSubring.inertiaSubgroup`, defined as the kernel of the action on
-the residue field, with the kernel of `TauCeti.Place.residueAut`, which records that the action
-is by automorphisms over the residue field of the place below. -/
+/-- *The inertia group is the kernel of the residue action* (Stichtenoth, Theorem 3.8.2): this
+identifies Mathlib's {name}`ValuationSubring.inertiaSubgroup`, defined as the kernel of the action
+on the residue field, with the kernel of {name}`TauCeti.Place.residueAut`, which records that the
+action is by automorphisms over the residue field of the place below. -/
 @[simp]
 theorem ker_residueAut : (residueAut F P).ker = P.integers.inertiaSubgroup F := by
   ext g
@@ -201,9 +213,10 @@ variable (F) [Algebra k F] [IsScalarTower k F F'] [FiniteDimensional F F'] [IsGa
 
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
-/-- If every automorphism of `F' / F` fixes `P`, the valuation ring of `P` is an invariant
-extension of the valuation ring of the place below: an element fixed by every automorphism of
-`F' / F` lies in `F`, and is integral at the place below because it is integral at `P`. -/
+/-- If every automorphism of $`F' / F` fixes {lean}`P`, the valuation ring of {lean}`P` is an
+invariant extension of the valuation ring of the place below: an element fixed by every automorphism
+of $`F' / F` lies in {lean}`F`, and is integral at the place below because it is integral at
+{lean}`P`. -/
 private theorem isInvariant_integers_of_decompositionSubgroup_eq_top
     (h : P.integers.decompositionSubgroup F = ⊤) :
     Algebra.IsInvariant (P.restrict k F).integers P.integers
@@ -215,10 +228,10 @@ private theorem isInvariant_integers_of_decompositionSubgroup_eq_top
   exact ⟨⟨z, (mem_integers_restrict_iff k F P z).mpr (hz ▸ b.property)⟩,
     Subtype.ext (by rw [coe_algebraMap_integers]; exact hz)⟩
 
-/-- **A place fixed by the whole Galois group is the integral closure of the place below**
-(Stichtenoth, Theorem 3.8.2): if every automorphism of `F' / F` fixes `P`, an element of `F'` is
-integral over the valuation ring of `P ∩ F` exactly when it is regular at `P`.  This applies over
-the decomposition field and over the inertia field of `P`. -/
+/-- *A place fixed by the whole Galois group is the integral closure of the place below*
+(Stichtenoth, Theorem 3.8.2): if every automorphism of $`F' / F` fixes {lean}`P`, an element of
+{lean}`F'` is integral over the valuation ring of $`P \cap F` exactly when it is regular at
+{lean}`P`. This applies over the decomposition field and over the inertia field of {lean}`P`. -/
 theorem isIntegral_iff_mem_integers_of_decompositionSubgroup_eq_top
     (h : P.integers.decompositionSubgroup F = ⊤) {z : F'} :
     IsIntegral (P.restrict k F).integers z ↔ z ∈ P.integers := by
@@ -232,11 +245,11 @@ theorem isIntegral_iff_mem_integers_of_decompositionSubgroup_eq_top
   exact (Algebra.IsIntegral.isIntegral (⟨z, hz⟩ : P.integers)).map
     (IsScalarTower.toAlgHom (P.restrict k F).integers P.integers F')
 
-/-- **The residue field of the decomposition field is the residue field of `F`** (Stichtenoth,
-Theorem 3.8.2), in the form used below: the two residue fields have the same image in `F'_P`.
+/-- *The residue field of the decomposition field is the residue field of {lean}`F`* (Stichtenoth,
+Theorem 3.8.2), in the form used below: the two residue fields have the same image in $`F'_P`.
 
 Downwards this is because the residue extension below the decomposition field is trivial, and
-upwards it is because `F` sits inside the decomposition field. -/
+upwards it is because {lean}`F` sits inside the decomposition field. -/
 private theorem range_algebraMap_residueField_eq :
     (algebraMap (P.restrict k (decompositionField F P)).ResidueField P.ResidueField).range =
       (algebraMap (P.restrict k F).ResidueField P.ResidueField).range := by
@@ -272,7 +285,7 @@ private theorem range_algebraMap_residueField_eq :
     refine congrArg (IsLocalRing.residue P.integers) (Subtype.ext ?_)
     rw [coe_algebraMap_integers, coe_algebraMap_integers, ← IsScalarTower.algebraMap_apply]
 
-/-- **The decomposition group surjects onto the automorphisms of the residue extension**
+/-- *The decomposition group surjects onto the automorphisms of the residue extension*
 (Stichtenoth, Theorem 3.8.2). -/
 theorem residueAut_surjective : Function.Surjective (residueAut F P) := by
   intro τ
@@ -302,22 +315,22 @@ theorem residueAut_surjective : Function.Surjective (residueAut F P) := by
     rw [residueAut_residue]
     exact congrArg (fun e ↦ e (IsLocalRing.residue P.integers x)) hg
 
-/-- **The decomposition group modulo the inertia group is the automorphism group of the residue
-extension** (Stichtenoth, Theorem 3.8.2). -/
+/-- *The decomposition group modulo the inertia group is the automorphism group of the residue
+extension* (Stichtenoth, Theorem 3.8.2). -/
 noncomputable def decompositionQuotientInertiaEquiv :
     P.integers.decompositionSubgroup F ⧸ P.integers.inertiaSubgroup F ≃*
       (P.ResidueField ≃ₐ[(P.restrict k F).ResidueField] P.ResidueField) :=
   QuotientGroup.liftEquiv _ (residueAut_surjective F P) (ker_residueAut F P).symm
 
-/-- The isomorphism of `TauCeti.Place.decompositionQuotientInertiaEquiv` is induced by the residue
-action: it sends the class of `g` to the residue automorphism of `g`. -/
+/-- The isomorphism of {name}`TauCeti.Place.decompositionQuotientInertiaEquiv` is induced by the
+residue action: it sends the class of {lean}`g` to the residue automorphism of {lean}`g`. -/
 @[simp]
 theorem decompositionQuotientInertiaEquiv_mk (g : P.integers.decompositionSubgroup F) :
     decompositionQuotientInertiaEquiv F P (QuotientGroup.mk g) = residueAut F P g := by
   rw [decompositionQuotientInertiaEquiv, QuotientGroup.liftEquiv_mk]
 
-/-- **The order of the inertia group, unconditionally** (Stichtenoth, Theorem 3.8.2): together
-with the residue automorphism group it accounts for the order `e · f` of the decomposition
+/-- *The order of the inertia group, unconditionally* (Stichtenoth, Theorem 3.8.2): together
+with the residue automorphism group it accounts for the order $`e \cdot f` of the decomposition
 group. -/
 theorem card_inertiaSubgroup_mul_card_residueFieldAut :
     Nat.card (P.integers.inertiaSubgroup F) *
@@ -327,12 +340,12 @@ theorem card_inertiaSubgroup_mul_card_residueFieldAut :
     ← Nat.card_congr (decompositionQuotientInertiaEquiv F P).toEquiv, mul_comm]
   exact (Subgroup.card_eq_card_quotient_mul_card_subgroup _).symm
 
-/-- **The residue extension at a place of a Galois extension is normal** (Stichtenoth,
+/-- *The residue extension at a place of a Galois extension is normal* (Stichtenoth,
 Theorem 3.8.2).
 
 Normality holds over the residue field of the decomposition field because the valuation ring of
-`P` is an invariant extension there, and it descends to the residue field of `F` because the two
-residue fields agree. -/
+{lean}`P` is an invariant extension there, and it descends to the residue field of {lean}`F` because
+the two residue fields agree. -/
 theorem normal_residueField : Normal (P.restrict k F).ResidueField P.ResidueField := by
   have hnormal : Normal (P.restrict k (decompositionField F P)).ResidueField P.ResidueField := by
     have := isInvariant_integers_of_decompositionSubgroup_eq_top (decompositionField F P) P
@@ -354,7 +367,7 @@ theorem normal_residueField : Normal (P.restrict k F).ResidueField P.ResidueFiel
     rw [← RingEquiv.ofLeftInverse_apply h, RingEquiv.apply_symm_apply]
   exact hcoe _
 
-/-- **The residue automorphism group is the automorphism group of the separable part**
+/-- *The residue automorphism group is the automorphism group of the separable part*
 (Stichtenoth, Theorem 3.8.2).  Restriction to the separable closure is an isomorphism because the
 remaining residue extension is purely inseparable. -/
 noncomputable def residueFieldAutEquivSeparableClosure :
@@ -364,7 +377,7 @@ noncomputable def residueFieldAutEquivSeparableClosure :
   let := normal_residueField F P
   exact (separableClosureRestrictEquiv (P.restrict k F).ResidueField P.ResidueField).toMulEquiv
 
-/-- `residueFieldAutEquivSeparableClosure` acts by restricting a residue automorphism to the
+/-- {name}`residueFieldAutEquivSeparableClosure` acts by restricting a residue automorphism to the
 separable closure. -/
 @[simp]
 theorem coe_residueFieldAutEquivSeparableClosure_apply
@@ -382,8 +395,8 @@ noncomputable def decompositionQuotientInertiaEquivSeparableClosure :
         (P.restrict k F).ResidueField) :=
   (decompositionQuotientInertiaEquiv F P).trans (residueFieldAutEquivSeparableClosure F P)
 
-/-- On the separable closure, the separable-part quotient equivalence sends the class of `g` to
-the residue automorphism of `g`. -/
+/-- On the separable closure, the separable-part quotient equivalence sends the class of {lean}`g`
+to the residue automorphism of {lean}`g`. -/
 @[simp]
 theorem coe_decompositionQuotientInertiaEquivSeparableClosure_mk_apply
     (g : P.integers.decompositionSubgroup F)
@@ -393,7 +406,7 @@ theorem coe_decompositionQuotientInertiaEquivSeparableClosure_mk_apply
   rw [decompositionQuotientInertiaEquivSeparableClosure, MulEquiv.trans_apply,
     decompositionQuotientInertiaEquiv_mk, coe_residueFieldAutEquivSeparableClosure_apply]
 
-/-- **The residue automorphism group has order equal to the separable residue degree**
+/-- *The residue automorphism group has order equal to the separable residue degree*
 (Stichtenoth, Theorem 3.8.2). -/
 theorem card_residueFieldAut_eq_finSepDegree :
     Nat.card (P.ResidueField ≃ₐ[(P.restrict k F).ResidueField] P.ResidueField) =
@@ -403,7 +416,7 @@ theorem card_residueFieldAut_eq_finSepDegree :
     IsGalois.card_aut_eq_finrank, Field.finSepDegree_eq, Field.sepDegree]
   rfl
 
-/-- **The decomposition group modulo inertia has order equal to the separable residue degree**
+/-- *The decomposition group modulo inertia has order equal to the separable residue degree*
 (Stichtenoth, Theorem 3.8.2). -/
 theorem card_decompositionQuotientInertia_eq_finSepDegree :
     Nat.card (P.integers.decompositionSubgroup F ⧸ P.integers.inertiaSubgroup F) =
@@ -411,7 +424,7 @@ theorem card_decompositionQuotientInertia_eq_finSepDegree :
   rw [Nat.card_congr (decompositionQuotientInertiaEquiv F P).toEquiv,
     card_residueFieldAut_eq_finSepDegree F P]
 
-/-- **The unconditional order of the inertia group** (Stichtenoth, Theorem 3.8.2): it is the
+/-- *The unconditional order of the inertia group* (Stichtenoth, Theorem 3.8.2): it is the
 ramification index times the inseparable residue degree. -/
 theorem card_inertiaSubgroup_eq_ramificationIdx_mul_finInsepDegree :
     Nat.card (P.integers.inertiaSubgroup F) =
@@ -436,7 +449,7 @@ theorem card_inertiaSubgroup_eq_ramificationIdx_mul_finInsepDegree :
 
 variable [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField]
 
-/-- **The residue automorphism group has order `f(P ∣ P ∩ F)`** (Stichtenoth, Theorem 3.8.2),
+/-- *The residue automorphism group has order $`f(P \mid P \cap F)`* (Stichtenoth, Theorem 3.8.2),
 when the residue extension is separable: it is then Galois, since it is always normal. -/
 theorem card_residueFieldAut :
     Nat.card (P.ResidueField ≃ₐ[(P.restrict k F).ResidueField] P.ResidueField) =
@@ -446,8 +459,8 @@ theorem card_residueFieldAut :
   rw [relativeDegree_def]
   exact IsGalois.card_aut_eq_finrank _ _
 
-/-- **The inertia group has order `e(P ∣ P ∩ F)`** (Stichtenoth, Theorem 3.8.2), when the residue
-extension is separable. -/
+/-- *The inertia group has order $`e(P \mid P \cap F)`* (Stichtenoth, Theorem 3.8.2), when the
+residue extension is separable. -/
 theorem card_inertiaSubgroup :
     Nat.card (P.integers.inertiaSubgroup F) = ramificationIdx F P := by
   have h := card_inertiaSubgroup_mul_card_residueFieldAut F P
@@ -462,36 +475,37 @@ variable (F) (P : Place k F')
 
 section FixedField
 
-/-- **The inertia field** of a place `P` of `F' / k` in a finite Galois extension `F' / F`
-(Stichtenoth, Definition 3.8.1): the subfield of `F'` fixed by the inertia group of `P`. -/
+/-- *The inertia field* of a place {lean}`P` of $`F' / k` in a finite Galois extension $`F' / F`
+(Stichtenoth, Definition 3.8.1): the subfield of {lean}`F'` fixed by the inertia group of {lean}`P`.
+-/
 noncomputable def inertiaField : IntermediateField F F' :=
   IntermediateField.fixedField
     ((P.integers.inertiaSubgroup F).map (P.integers.decompositionSubgroup F).subtype)
 
-/-- An element of `F'` lies in the inertia field of `P` exactly when the inertia group of `P`
-fixes it. -/
+/-- An element of {lean}`F'` lies in the inertia field of {lean}`P` exactly when the inertia group
+of {lean}`P` fixes it. -/
 @[simp]
 theorem mem_inertiaField_iff (x : F') :
     x ∈ inertiaField F P ↔ ∀ g ∈ P.integers.inertiaSubgroup F, (g : F' ≃ₐ[F] F') x = x := by
   simp [inertiaField, IntermediateField.mem_fixedField_iff]
 
-/-- The decomposition field of `P` lies inside its inertia field. -/
+/-- The decomposition field of {lean}`P` lies inside its inertia field. -/
 theorem decompositionField_le_inertiaField : decompositionField F P ≤ inertiaField F P :=
   fun x hx ↦ (mem_inertiaField_iff F P x).mpr fun g _ ↦
     (mem_decompositionField_iff F P x).mp hx g g.property
 
 variable [FiniteDimensional F F']
 
-/-- **The Galois correspondence for the inertia field**: the automorphisms of `F'` fixing the
-inertia field of `P` pointwise are exactly the inertia group of `P`. -/
+/-- *The Galois correspondence for the inertia field*: the automorphisms of {lean}`F'` fixing the
+inertia field of {lean}`P` pointwise are exactly the inertia group of {lean}`P`. -/
 @[simp]
 theorem fixingSubgroup_inertiaField :
     (inertiaField F P).fixingSubgroup =
       (P.integers.inertiaSubgroup F).map (P.integers.decompositionSubgroup F).subtype :=
   IntermediateField.fixingSubgroup_fixedField _
 
-/-- An automorphism of `F'` over the inertia field of `P`, read as an automorphism over `F`, is an
-element of the inertia group of `P`. -/
+/-- An automorphism of {lean}`F'` over the inertia field of {lean}`P`, read as an automorphism over
+{lean}`F`, is an element of the inertia group of {lean}`P`. -/
 theorem exists_mem_inertiaSubgroup_coe_eq_restrictScalars (τ : F' ≃ₐ[inertiaField F P] F') :
     ∃ g ∈ P.integers.inertiaSubgroup F, (g : F' ≃ₐ[F] F') = τ.restrictScalars F := by
   have hτ : τ.restrictScalars F ∈ (inertiaField F P).fixingSubgroup :=
@@ -499,8 +513,9 @@ theorem exists_mem_inertiaSubgroup_coe_eq_restrictScalars (τ : F' ≃ₐ[inerti
   rw [fixingSubgroup_inertiaField, Subgroup.mem_map] at hτ
   exact hτ
 
-/-- **The Galois group over the inertia field is the inertia group**: reading an automorphism of
-`F'` over the inertia field of `P` as an automorphism over `F` identifies the two groups. -/
+/-- *The Galois group over the inertia field is the inertia group*: reading an automorphism of
+{lean}`F'` over the inertia field of {lean}`P` as an automorphism over {lean}`F` identifies the two
+groups. -/
 noncomputable def inertiaFieldAutEquiv :
     (F' ≃ₐ[inertiaField F P] F') ≃* P.integers.inertiaSubgroup F := by
   have h₁ (σ : F' ≃ₐ[inertiaField F P] F') :
@@ -526,8 +541,8 @@ noncomputable def inertiaFieldAutEquiv :
       exact Subgroup.mem_map_of_mem _ g.property
     exact ⟨(inertiaField F P).fixingSubgroupEquiv ⟨_, hg⟩, Subtype.ext (Subtype.ext (by ext; rfl))⟩
 
-/-- The element of the inertia group attached by `TauCeti.Place.inertiaFieldAutEquiv` to an
-automorphism over the inertia field is that automorphism read over `F`. -/
+/-- The element of the inertia group attached by {name}`TauCeti.Place.inertiaFieldAutEquiv` to an
+automorphism over the inertia field is that automorphism read over {lean}`F`. -/
 @[simp]
 theorem coe_inertiaFieldAutEquiv_apply (σ : F' ≃ₐ[inertiaField F P] F') :
     ((inertiaFieldAutEquiv F P σ : P.integers.decompositionSubgroup F) : F' ≃ₐ[F] F') =
@@ -536,8 +551,8 @@ theorem coe_inertiaFieldAutEquiv_apply (σ : F' ≃ₐ[inertiaField F P] F') :
   -- proof would be rechecked against the exported environment, where it is opaque.
   (rfl)
 
-/-- **Over its inertia field a place has the whole Galois group as inertia group**: every
-automorphism of `F'` over the inertia field acts trivially on the residue field of `P`. -/
+/-- *Over its inertia field a place has the whole Galois group as inertia group*: every automorphism
+of {lean}`F'` over the inertia field acts trivially on the residue field of {lean}`P`. -/
 @[simp]
 theorem inertiaSubgroup_inertiaField_eq_top :
     P.integers.inertiaSubgroup (inertiaField F P) = ⊤ := by
@@ -550,8 +565,8 @@ theorem inertiaSubgroup_inertiaField_eq_top :
   exact (ValuationSubring.mem_inertiaSubgroup_iff _ h).mp hh x
 
 omit [FiniteDimensional F F'] in
-/-- **The degree of `F'` over the inertia field** is the order of the inertia group. For an infinite
-inertia group both sides are `0`. -/
+/-- *The degree of {lean}`F'` over the inertia field* is the order of the inertia group. For an
+infinite inertia group both sides are $`0`. -/
 theorem finrank_inertiaField_eq_card :
     Module.finrank (inertiaField F P) F' = Nat.card (P.integers.inertiaSubgroup F) := by
   rw [inertiaField, ← Subgroup.card_map_of_injective (Subgroup.subtype_injective _)]
@@ -585,7 +600,7 @@ private theorem map_conj_le_map_inertiaSubgroup_smul (σ : F' ≃ₐ[F] F') :
   rw [valuation_smul, map_sub, AlgEquiv.symm_apply_apply]
   exact hgy
 
-/-- **The inertia field of a conjugate place is the image of the inertia field**. -/
+/-- *The inertia field of a conjugate place is the image of the inertia field*. -/
 @[simp]
 theorem inertiaField_smul (σ : F' ≃ₐ[F] F') :
     inertiaField F (σ • P) = (inertiaField F P).map σ.toAlgHom := by
@@ -600,8 +615,8 @@ theorem inertiaField_smul (σ : F' ≃ₐ[F] F') :
 
 variable [FiniteDimensional F F']
 
-/-- An automorphism of `F'` over the inertia field of `P`, read as an automorphism over `F`, fixes
-`P`. -/
+/-- An automorphism of {lean}`F'` over the inertia field of {lean}`P`, read as an automorphism over
+{lean}`F`, fixes {lean}`P`. -/
 -- The priority keeps this ahead of `TauCeti.Place.restrictScalars_smul`, which would otherwise
 -- rewrite the left-hand side to `τ • P` before this can close it.
 @[simp high]
@@ -624,17 +639,17 @@ theorem decompositionSubgroup_inertiaField_eq_top :
 
 variable [IsGalois F F']
 
-/-- **A place is the only place of `F'` above its restriction to its inertia field**. -/
+/-- *A place is the only place of {lean}`F'` above its restriction to its inertia field*. -/
 theorem eq_of_restrict_inertiaField_eq {Q : Place k F'}
     (h : restrict k (inertiaField F P) Q = restrict k (inertiaField F P) P) : Q = P := by
   obtain ⟨τ, hτ⟩ := exists_smul_eq_of_restrict_eq (F := (inertiaField F P : Type v')) h
   rw [← smul_left_cancel_iff (τ.restrictScalars F), restrictScalars_smul _ τ Q, hτ,
     restrictScalars_smul_eq_self_of_inertiaField F P τ]
 
-/-- **The inertia index in an intermediate field**: for a place `P` of `F'` and an intermediate
-field `E`, the product of `e(P ∩ E ∣ P ∩ F)` and the inseparable degree of the residue extension
-of `P ∩ E` over `F` is the index of `Gal(F' / E)` in the inertia group of `P`. No separability of
-the residue extension is required. -/
+/-- *The inertia index in an intermediate field*: for a place {lean}`P` of {lean}`F'` and an
+intermediate field {lean}`E`, the product of $`e(P \cap E \mid P \cap F)` and the inseparable degree
+of the residue extension of $`P \cap E` over {lean}`F` is the index of $`\operatorname{Gal}(F' / E)`
+in the inertia group of {lean}`P`. No separability of the residue extension is required. -/
 theorem ramificationIdx_mul_finInsepDegree_restrict_eq_relIndex
     (E : IntermediateField F F') :
     ramificationIdx F (P.restrict k E) *
@@ -664,10 +679,10 @@ theorem ramificationIdx_mul_finInsepDegree_restrict_eq_relIndex
   rw [mul_comm _ (E.fixingSubgroup.relIndex _), hidx]
   ring
 
-/-- **The inertia field is the largest subfield in which a place is unramified**: the restriction
-of `P` to an intermediate field `E` has ramification index one and separable residue extension
-over `F` exactly when `E` lies in the inertia field of `P` (Stichtenoth, Theorem 3.8.2, here for
-arbitrary residue fields). -/
+/-- *The inertia field is the largest subfield in which a place is unramified*: the restriction of
+{lean}`P` to an intermediate field {lean}`E` has ramification index one and separable residue
+extension over {lean}`F` exactly when {lean}`E` lies in the inertia field of {lean}`P` (Stichtenoth,
+Theorem 3.8.2, here for arbitrary residue fields). -/
 theorem le_inertiaField_iff (E : IntermediateField F F') :
     E ≤ inertiaField F P ↔ ramificationIdx F (P.restrict k E) = 1 ∧
       Algebra.IsSeparable ((P.restrict k E).restrict k F).ResidueField
@@ -678,22 +693,22 @@ theorem le_inertiaField_iff (E : IntermediateField F F') :
 
 variable [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField]
 
-/-- **The degree of `F'` over the inertia field is `e(P ∣ P ∩ F)`** (Stichtenoth, Theorem 3.8.2),
-when the residue extension is separable. -/
+/-- *The degree of {lean}`F'` over the inertia field is $`e(P \mid P \cap F)`* (Stichtenoth, Theorem
+3.8.2), when the residue extension is separable. -/
 theorem finrank_inertiaField : Module.finrank (inertiaField F P) F' = ramificationIdx F P := by
   rw [finrank_inertiaField_eq_card, card_inertiaSubgroup]
 
 omit [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField] in
-/-- **The restriction of a place to its inertia field has ramification index `1` over `F`**
+/-- *The restriction of a place to its inertia field has ramification index $`1` over {lean}`F`*
 (Stichtenoth, Theorem 3.8.2). Separability of the residue extension is the further statement of
-`le_inertiaField_iff`. -/
+{name}`le_inertiaField_iff`. -/
 @[simp]
 theorem ramificationIdx_restrict_inertiaField :
     ramificationIdx F (restrict k (inertiaField F P) P) = 1 :=
   ((le_inertiaField_iff F P _).mp le_rfl).1
 
 omit [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField] in
-/-- **The ramification index is unchanged over the inertia field** (Stichtenoth, Theorem 3.8.2). -/
+/-- *The ramification index is unchanged over the inertia field* (Stichtenoth, Theorem 3.8.2). -/
 @[simp]
 theorem ramificationIdx_inertiaField :
     ramificationIdx (inertiaField F P) P = ramificationIdx F P := by
@@ -702,18 +717,18 @@ theorem ramificationIdx_inertiaField :
   rw [ramificationIdx_restrict_inertiaField, mul_one] at h
   exact h.symm
 
-/-- **A place is totally ramified over its inertia field** (Stichtenoth, Theorem 3.8.2), when the
+/-- *A place is totally ramified over its inertia field* (Stichtenoth, Theorem 3.8.2), when the
 residue extension is separable. -/
 theorem isTotallyRamified_inertiaField : IsTotallyRamified (inertiaField F P) P := by
   rw [isTotallyRamified_iff, ramificationIdx_inertiaField, finrank_inertiaField]
 
-/-- **The residue extension above the inertia field is trivial** (Stichtenoth, Theorem 3.8.2),
+/-- *The residue extension above the inertia field is trivial* (Stichtenoth, Theorem 3.8.2),
 when the residue extension is separable. -/
 @[simp]
 theorem relativeDegree_inertiaField : relativeDegree k (inertiaField F P) P = 1 :=
   relativeDegree_eq_one_of_isTotallyRamified _ _ (isTotallyRamified_inertiaField F P)
 
-/-- **The whole residue extension happens below the inertia field** (Stichtenoth,
+/-- *The whole residue extension happens below the inertia field* (Stichtenoth,
 Theorem 3.8.2), when the residue extension is separable. -/
 @[simp]
 theorem relativeDegree_restrict_inertiaField :
@@ -728,9 +743,10 @@ section IntermediateField
 variable [Algebra k F] [IsScalarTower k F F'] [FiniteDimensional F F'] (Q : Place k F')
 
 omit [Algebra k F] [IsScalarTower k F F'] in
-/-- **The inertia group over an intermediate field** (Stichtenoth, Theorem 3.8.2): read as
-automorphisms over `F`, the inertia group of `Q` over an intermediate field `E` consists of the
-elements of the inertia group of `Q` over `F` that fix `E` pointwise. -/
+/-- *The inertia group over an intermediate field* (Stichtenoth, Theorem 3.8.2): read as
+automorphisms over {lean}`F`, the inertia group of {lean}`Q` over an intermediate field {lean}`E`
+consists of the elements of the inertia group of {lean}`Q` over {lean}`F` that fix {lean}`E`
+pointwise. -/
 theorem map_restrictScalarsHom_fixingSubgroup_inertiaField (E : IntermediateField F F') :
     (inertiaField E Q).fixingSubgroup.map (AlgEquiv.restrictScalarsHom F) =
       E.fixingSubgroup ⊓ (inertiaField F Q).fixingSubgroup := by
@@ -739,10 +755,11 @@ theorem map_restrictScalarsHom_fixingSubgroup_inertiaField (E : IntermediateFiel
 
 variable [IsGalois F F'] [Algebra.IsSeparable (Q.restrict k F).ResidueField Q.ResidueField]
 
-/-- **The ramification index in an intermediate field is a relative index in the inertia group**
-(Stichtenoth, Theorem 3.8.2): when the residue extension of `Q` over `F` is separable, the
-ramification index over `F` of the restriction of `Q` to an intermediate field `E` is the index,
-in the inertia group of `Q`, of its elements fixing `E` pointwise. -/
+/-- *The ramification index in an intermediate field is a relative index in the inertia group*
+(Stichtenoth, Theorem 3.8.2): when the residue extension of {lean}`Q` over {lean}`F` is separable,
+the ramification index over {lean}`F` of the restriction of {lean}`Q` to an intermediate field
+{lean}`E` is the index, in the inertia group of {lean}`Q`, of its elements fixing {lean}`E`
+pointwise. -/
 theorem ramificationIdx_restrict_eq_relIndex (E : IntermediateField F F') :
     ramificationIdx F (Q.restrict k E) =
       E.fixingSubgroup.relIndex (inertiaField F Q).fixingSubgroup := by

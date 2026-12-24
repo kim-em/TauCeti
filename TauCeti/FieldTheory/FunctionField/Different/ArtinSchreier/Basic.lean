@@ -12,32 +12,35 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.ArtinSchreier.Di
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.TotallyRamified
 
 import TauCeti.FieldTheory.ArtinSchreier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification from a reduced Artin--Schreier representative
 
-Let `F' = F(y)` with `y ^ p - y = u` in characteristic `p`.  Replacing `y` by `y - w`
-replaces `u` by the equivalent representative `u - (w ^ p - w)`.  This file proves the
-ramification dichotomy for a representative reduced at a place `P`:
+Let $`F' = F(y)` with $`y^p - y = u` in characteristic $`p`.  Replacing $`y` by $`y - w`
+replaces $`u` by the equivalent representative $`u - (w^p - w)`.  This file proves the
+ramification dichotomy for a representative reduced at a place $`P`:
 
-* if the representative is regular at `P`, every place above `P` has different exponent zero
+* if the representative is regular at $`P`, every place above $`P` has different exponent zero
   and ramification index one;
-* if it has a pole of order `m` not divisible by `p`, every place above `P` is totally ramified
-  and its different exponent is `(p - 1) * (m + 1)`.
+* if it has a pole of order $`m` not divisible by $`p`, every place above $`P` is totally ramified
+  and its different exponent is $`(p - 1) \cdot (m + 1)`.
 
-So when every place has a reduced representative, the places of `F'` ramified over `F` are
+So when every place has a reduced representative, the places of $`F'` ramified over $`F` are
 exactly those over the reduced poles
-(`TauCeti.Place.one_lt_ramificationIdx_iff_restrict_mem_of_pow_sub_self_eq`).
+({forward}`TauCeti.Place.one_lt_ramificationIdx_iff_restrict_mem_of_pow_sub_self_eq`).
 
-The regular case follows from the derivative `-1` of `X ^ p - X - u`.  In the pole case, a
-Bezout construction supplies a generating uniformizer `z` such that every nonidentity Galois
-automorphism satisfies `ord (σ z - z) = m + 1`.  Its powers form an integral basis at the totally
-ramified place, so the derivative formula for the different turns these displacements into the
-exact exponent.
+The regular case follows from the derivative $`-1` of $`X^p - X - u`. In the pole case, a Bezout
+construction supplies a generating uniformizer $`z` such that every nonidentity Galois automorphism
+satisfies $`\operatorname{ord}(\sigma(z) - z) = m + 1`. Its powers form an integral basis at the
+totally ramified place, so the derivative formula for the different turns these displacements into
+the exact exponent.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.8.
 -/
 
@@ -63,7 +66,7 @@ variable [FiniteDimensional F F'] [Algebra.IsSeparable F F']
 
 /-- An Artin--Schreier generator whose right-hand side is regular has different exponent zero.
 
-This is the `m_P = -1` case of the Artin--Schreier different formula. -/
+This is the $`m_P = -1` case of the Artin--Schreier different formula. -/
 theorem differentExponent_eq_zero_of_pow_sub_self_eq_of_mem_integers
     (p : ℕ) [CharP F p] {y : F'} {a : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ p - y = algebraMap F F' a)
@@ -94,8 +97,8 @@ theorem differentExponent_eq_zero_of_pow_sub_self_eq_of_mem_integers
   rw [hder, P'.valuation.map_neg]
   exact P'.valuation.map_one
 
-/-- If an Artin--Schreier class has a representative regular at the place below `P'`, then the
-different exponent at `P'` is zero. -/
+/-- If an Artin--Schreier class has a representative regular at the place below {lean}`P'`, then the
+different exponent at {lean}`P'` is zero. -/
 theorem differentExponent_eq_zero_of_exists_sub_pow_sub_self_mem_integers
     (p : ℕ) [CharP F p] {y : F'} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ p - y = algebraMap F F' u)
@@ -120,9 +123,9 @@ section Ramification
 
 variable [Algebra.IsIntegral F F']
 
-/-- If an Artin--Schreier class has a representative regular at the place below `P'`, then `P'`
-has ramification index one over that place. Finiteness and separability of `F' / F` follow from
-the Artin--Schreier generator. -/
+/-- If an Artin--Schreier class has a representative regular at the place below {lean}`P'`, then
+{lean}`P'` has ramification index one over that place. Finiteness and separability of $`F' / F`
+follow from the Artin--Schreier generator. -/
 theorem ramificationIdx_eq_one_of_exists_sub_pow_sub_self_mem_integers
     (p : ℕ) [CharP F p] {y : F'} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ p - y = algebraMap F F' u)
@@ -152,9 +155,9 @@ section Pole
 
 variable [FiniteDimensional F F'] [Algebra.IsSeparable F F']
 
-/-- If the different exponent is the sum of `P'.ord (z - σ z)` over the nontrivial automorphisms
-`σ`, each term is `m + 1`, and there are `p` automorphisms, then the different exponent is
-`(p - 1) * (m + 1)`. -/
+/-- If the different exponent is the sum of {lean}`fun σ : F' ≃ₐ[F] F' => P'.ord (z - σ z)` over the
+nontrivial automorphisms $`\sigma`, each term is $`m + 1`, and there are {lean}`p` automorphisms,
+then the different exponent is $`(p - 1) \cdot (m + 1)`. -/
 private theorem differentExponent_eq_of_sum_ord_sub_aut_eq (p m : ℕ) {z : F'}
     [DecidableEq (F' ≃ₐ[F] F')] [Fintype (F' ≃ₐ[F] F')]
     (hd : (differentExponent k F P' : ℤ) =
@@ -171,8 +174,8 @@ private theorem differentExponent_eq_of_sum_ord_sub_aut_eq (p m : ℕ) {z : F'}
     ring
   exact_mod_cast hd'
 
-/-- At an Artin--Schreier pole of order `m` prime to `p`, the different exponent is
-`(p - 1) * (m + 1)`. No perfection hypothesis on the residue field is needed. -/
+/-- At an Artin--Schreier pole of order {lean}`m` prime to {lean}`p`, the different exponent is
+$`(p - 1) \cdot (m + 1)`. No perfection hypothesis on the residue field is needed. -/
 theorem differentExponent_eq_of_pow_sub_self_eq_of_ord_eq_neg
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
     (p m : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
@@ -242,7 +245,7 @@ theorem differentExponent_eq_of_sub_pow_sub_self_ord_eq_neg
   rw [sub_algebraMap_pow_sub_self_eq, hy, ← map_sub]
 
 /-- A reduced Artin--Schreier pole is wildly ramified.  Indeed, its ramification index is
-divisible by `p`, so it vanishes in the residue field of the place below. -/
+divisible by {lean}`p`, so it vanishes in the residue field of the place below. -/
 theorem isWild_of_exists_reduced_artinSchreier_pole
     (p : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
     (hy : y ^ p - y = algebraMap F F' u)
@@ -260,9 +263,10 @@ theorem isWild_of_exists_reduced_artinSchreier_pole
   exact (CharP.cast_eq_zero_iff _ p _).mpr
     (dvd_ramificationIdx_of_exists_reduced_artinSchreier_pole k F p hy hpole)
 
-/-- At a reduced Artin--Schreier pole the different exponent is at least `p`.  For prime `p` this
-is the wild lower bound `p ≤ e(P' | P) ≤ d(P' | P)`, which holds without `F⟮y⟯ = ⊤`, unlike the
-exact exponent `differentExponent_eq_of_pow_sub_self_eq_of_ord_eq_neg`. -/
+/-- At a reduced Artin--Schreier pole the different exponent is at least {lean}`p`. For prime
+{lean}`p` this is the wild lower bound $`p \le e(P' | P) \le d(P' | P)`, which holds without
+{lean}`F⟮y⟯ = ⊤`, unlike the exact exponent
+{name}`differentExponent_eq_of_pow_sub_self_eq_of_ord_eq_neg`. -/
 theorem p_le_differentExponent_of_exists_reduced_artinSchreier_pole
     (p : ℕ) [CharP F p] {y : F'} {u : F}
     (hy : y ^ p - y = algebraMap F F' u)
@@ -306,7 +310,7 @@ theorem differentExponent_eq_zero_and_ramificationIdx_eq_one_or_p_le_differentEx
 
 /-- Over a perfect residue field, an Artin--Schreier place is either unramified with different
 exponent zero, or is totally ramified and satisfies the wild lower bound.  The reduced
-representative is produced inside `F`, without passing to a completion. -/
+representative is produced inside {lean}`F`, without passing to a completion. -/
 theorem
     differentExponent_eq_zero_and_ramificationIdx_eq_one_or_p_le_differentExponent_of_perfectField
     (p : ℕ) [CharP F p] [PerfectField (P'.restrict k F).ResidueField]
@@ -320,11 +324,11 @@ theorem
 end Pole
 
 variable [Algebra.IsIntegral F F'] in
-/-- **The ramified places of an Artin--Schreier extension.** Let `S` be a set of places of `F`
-at each of which some `u - (w ^ p - w)` has a pole of order prime to `p`, while at every other
-place some `u - (w ^ p - w)` is regular. Then a place of `F'` is ramified over `F` exactly when
-it lies over `S`, and its ramification index is then `p`
-(`TauCeti.Place.ramificationIdx_eq_of_exists_reduced_artinSchreier_pole`). -/
+/-- *The ramified places of an Artin--Schreier extension.* Let {lean}`S` be a set of places of
+{lean}`F` at each of which some $`u - (w^p - w)` has a pole of order prime to {lean}`p`, while at
+every other place some $`u - (w^p - w)` is regular. Then a place of {lean}`F'` is ramified over
+{lean}`F` exactly when it lies over {lean}`S`, and its ramification index is then {lean}`p`
+({name}`TauCeti.Place.ramificationIdx_eq_of_exists_reduced_artinSchreier_pole`). -/
 theorem one_lt_ramificationIdx_iff_restrict_mem_of_pow_sub_self_eq
     (p : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ p - y = algebraMap F F' u) {S : Set (Place k F)}

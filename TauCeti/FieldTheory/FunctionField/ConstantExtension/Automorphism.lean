@@ -9,23 +9,26 @@ public import TauCeti.FieldTheory.FunctionField.ConstantExtension.TensorProduct
 public import TauCeti.FieldTheory.Separable.PrimeSpectrum
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+
 /-!
 # Extending automorphisms through algebraic constants
 
-Let `k` be relatively algebraically closed in a field `F`, let `K / k` be algebraic,
-and let `E = F · K`. Every `k`-endomorphism of `F` extends uniquely to a `K`-endomorphism
-of `E`. Consequently automorphisms extend to an injective group homomorphism
-`Aut(F/k) → Aut(E/K)`. No function-field or separable-generation hypothesis is needed.
+Let $`k` be relatively algebraically closed in a field $`F`, let $`K / k` be algebraic, and let
+$`E = F \cdot K`. Every $`k`-endomorphism of $`F` extends uniquely to a $`K`-endomorphism of $`E`.
+Consequently automorphisms extend to an injective group homomorphism
+$`\operatorname{Aut}(F/k) \to \operatorname{Aut}(E/K)`. No function-field or separable-generation
+hypothesis is needed.
 
-Multiplication presents `E` as a quotient of `K ⊗[k] F`. This tensor product need not
-be reduced, but has a unique prime ideal. Its maps to `E`, including the map twisted
-by an endomorphism of `F`, therefore have the same kernel and descend to `E`.
+Multiplication presents $`E` as a quotient of $`K \otimes_{k} F`. This tensor product need not
+be reduced, but has a unique prime ideal. Its maps to $`E`, including the map twisted
+by an endomorphism of $`F`, therefore have the same kernel and descend to $`E`.
 The construction applies in particular to algebraic closures of imperfect constants,
 where replacing this quotient with the tensor product itself would be incorrect.
 
 ## References
 
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955),
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955),
   1–11, §3, extension of automorphisms to the algebraic closure of the constants.
 -/
 

@@ -9,47 +9,53 @@ public import TauCeti.FieldTheory.FunctionField.Consequences.GenusZero
 public import TauCeti.FieldTheory.FunctionField.Divisor.Conorm
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Conorm
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper bounds for the genus, and Riemann's inequality
 
-Let `F / k` be an algebraic function field with exact constant field `k`, and let `F₀ ⊆ F` be a
-subfield containing `k` over which `F` is finite, of degree `n`.  If a basis `z₁, …, zₙ` of
-`F / F₀` lies in the Riemann–Roch space `L(C)` of a divisor `C` of `F`, then
+Let $`F / k` be an algebraic function field with exact constant field $`k`, and let
+$`F_0 \subseteq F` be a subfield containing $`k` over which $`F` is finite, of degree $`n`. If a
+basis $`z_1, \ldots, z_n` of $`F / F_0` lies in the Riemann–Roch space $`L(C)` of a divisor $`C` of
+$`F`, then
 
-`g(F) ≤ 1 + n (g(F₀) - 1) + deg C`.
+$`g(F) \le 1 + n (g(F_0) - 1) + \deg C`.
 
-The proof counts sections.  For a divisor `A` of `F₀`, the products `u zᵢ` of a `k`-basis `u` of
-`L(A)` with the `zᵢ` are `k`-linearly independent, because the `zᵢ` are linearly independent over
-`F₀`; and they lie in `L(Con A + C)`.  Hence `n ℓ(A) ≤ ℓ(Con A + C)`.  The conorm multiplies
-degrees by `n`, Riemann's theorem bounds `ℓ(A)` below by `deg A + 1 - g(F₀)`, and Riemann–Roch
-evaluates `ℓ(Con A + C)` as `n deg A + deg C + 1 - g(F)` once `deg A` is large; comparing the two
-gives the bound.  The section count is the case `k' = k` of
-`TauCeti.Divisor.card_mul_dim_le_finrank_mul_dim_conorm_add` in
-`TauCeti.FieldTheory.FunctionField.RiemannRoch.Conorm`.
+The proof counts sections. For a divisor $`A` of $`F_0`, the products $`u z_i` of a $`k`-basis $`u`
+of $`L(A)` with the $`z_i` are $`k`-linearly independent, because the $`z_i` are linearly
+independent over $`F_0`; and they lie in $`L(\operatorname{Con} A + C)`. Hence
+$`n \ell(A) \le \ell(\operatorname{Con} A + C)`. The conorm multiplies degrees by $`n`, Riemann's
+theorem bounds $`\mathcal{l}(A)` below by $`\deg A + 1 - g(F_0)`, and Riemann–Roch evaluates
+$`\ell(\operatorname{Con} A + C)` as $`n \deg A + \deg C + 1 - g(F)` once $`\deg A` is large;
+comparing the two gives the bound. The section count is the case $`k' = k` of
+{name}`TauCeti.Divisor.card_mul_dim_le_finrank_mul_dim_conorm_add` in
+{module}`TauCeti.FieldTheory.FunctionField.RiemannRoch.Conorm`.
 
-For `F = k(x, z)` finite over `k(x)`, **Riemann's inequality** gives
+For $`F = k(x, z)` finite over $`k(x)`, *Riemann's inequality* gives
 
-`g(F) ≤ ([F : k(x)] - 1) ([F : k(z)] - 1)`.
+$`g(F) \le ([F : k(x)] - 1) ([F : k(z)] - 1)`.
 
-Here the constants need not be exact. For transcendental `x` and nonzero `z`, count products
-of powers of `x` with the basis `1, z, …, z^{m - 1}` over `k(x)`, where `m = [F : k(x)]`.
-Using `TauCeti.Divisor.card_mul_succ_le_dim_nsmul_poles_add` and comparing degree-dimension
-defects avoids the large-degree equality. When `m` is prime, any `z` outside `k(x)` suffices.
+Here the constants need not be exact. For transcendental $`x` and nonzero $`z`, count products
+of powers of $`x` with the basis $`1, z, \ldots, z^{m - 1}` over $`k(x)`, where $`m = [F : k(x)]`.
+Using {name}`TauCeti.Divisor.card_mul_succ_le_dim_nsmul_poles_add` and comparing degree-dimension
+defects avoids the large-degree equality. When $`m` is prime, any $`z` outside $`k(x)` suffices.
 
 ## Main results
 
-* `TauCeti.genus_le_one_add_finrank_mul_genus_sub_one_add_degree`:
-  `g(F) ≤ 1 + [F : F₀] (g(F₀) - 1) + deg C` for a basis of `F / F₀` in `L(C)`.
-* `TauCeti.genus_le_finrank_sub_one_mul_finrank_sub_one`: **Riemann's inequality**
-  `g ≤ ([F : k(x)] - 1) ([F : k(y)] - 1)` for `F = k(x, y)` finite over `k(x)`.
-* `TauCeti.genus_le_of_finrank_prime_of_not_le`: the prime-index case for `k(y) ⊈ k(x)`.
-* `TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_prime`: a rational subfield of prime
-  index `p` is unique when `g > (p - 1)²`.
+* {forward}`TauCeti.genus_le_one_add_finrank_mul_genus_sub_one_add_degree`:
+  $`g(F) \le 1 + [F : F_0] (g(F_0) - 1) + \deg C` for a basis of $`F / F_0` in $`L(C)`.
+* {forward}`TauCeti.genus_le_finrank_sub_one_mul_finrank_sub_one`: *Riemann's inequality*
+  $`g \le ([F : k(x)] - 1) ([F : k(y)] - 1)` for $`F = k(x, y)` finite over $`k(x)`.
+* {forward}`TauCeti.genus_le_of_finrank_prime_of_not_le`: the prime-index case for
+  $`k(y) \not\subseteq k(x)`.
+* {forward}`TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_prime`: a rational subfield of prime
+  index $`p` is unique when $`g > (p - 1)^2`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.11, Theorem 3.11.3 and Corollary 3.11.4.
 -/
 
@@ -65,12 +71,12 @@ variable {k F₀ F : Type*} [Field k] [Field F₀] [Field F]
 variable [Algebra k F₀] [Algebra k F] [Algebra F₀ F] [IsScalarTower k F₀ F]
 variable [FiniteDimensional F₀ F]
 
-/-- **An upper bound for the genus from a subfield**: if `F / k` has exact constants, `F₀` is a
-subfield over which `F` is finite, and a basis of `F / F₀` lies in `L(C)`, then
-`g(F) ≤ 1 + [F : F₀] (g(F₀) - 1) + deg C`.
+/-- *An upper bound for the genus from a subfield*: if $`F / k` has exact constants, {lean}`F₀` is a
+subfield over which {lean}`F` is finite, and a basis of $`F / F_0` lies in $`L(C)`, then
+$`g(F) \le 1 + [F : F_0] (g(F_0) - 1) + \deg C`.
 
-No hypothesis is placed on the constants of `F₀`: only Riemann's lower bound for `ℓ` on `F₀`
-enters. -/
+No hypothesis is placed on the constants of {lean}`F₀`: only Riemann's lower bound for
+$`\mathcal{l}` on {lean}`F₀` enters. -/
 theorem genus_le_one_add_finrank_mul_genus_sub_one_add_degree (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ι : Type*} (b : Module.Basis ι F₀ F)
     {C : Divisor k F} (hb : ∀ i, b i ∈ riemannRochSpace C) :
@@ -152,9 +158,9 @@ private theorem genus_le_of_adjoin_simple_eq_top {x z : F} [FiniteDimensional k�
   push_cast [hp] at hbound hmul ⊢
   linarith only [hg', hbound, hmul]
 
-/-- **Riemann's inequality** (Stichtenoth, Corollary 3.11.4). If `F = k(x, z)` is finite
-over `k(x)`, then `g ≤ ([F : k(x)] - 1) ([F : k(z)] - 1)`, even when the constant field
-is larger than `k`. If `z` is algebraic over `k`, the genus is zero. -/
+/-- *Riemann's inequality* (Stichtenoth, Corollary 3.11.4). If $`F = k(x, z)` is finite
+over $`k(x)`, then $`g \le ([F : k(x)] - 1) ([F : k(z)] - 1)`, even when the constant field
+is larger than {lean}`k`. If {lean}`z` is algebraic over {lean}`k`, the genus is zero. -/
 theorem genus_le_finrank_sub_one_mul_finrank_sub_one {x z : F} [FiniteDimensional k⟮x⟯ F]
     (hxz : k⟮x, z⟯ = ⊤) :
     genus k F ≤ (Module.finrank k⟮x⟯ F - 1) * (Module.finrank k⟮z⟯ F - 1) := by
@@ -170,8 +176,8 @@ theorem genus_le_finrank_sub_one_mul_finrank_sub_one {x z : F} [FiniteDimensiona
   apply IntermediateField.restrictScalars_injective k
   rw [IntermediateField.adjoin_simple_adjoin_simple, hxz, IntermediateField.restrictScalars_top]
 
-/-- If `k(x)` has prime index `p` and `z` lies outside it, the genus is at most
-`(p - 1) * (q - 1)` for `q = [F : k(z)]`. This also covers algebraic `z`, when the genus
+/-- If $`k(x)` has prime index $`p` and {lean}`z` lies outside it, the genus is at most
+$`(p - 1) \cdot (q - 1)` for $`q = [F : k(z)]`. This also covers algebraic {lean}`z`, when the genus
 is zero. -/
 theorem genus_le_of_finrank_prime_of_not_le {x z : F} (hp : (Module.finrank k⟮x⟯ F).Prime)
     (h : ¬ k⟮z⟯ ≤ k⟮x⟯) :
@@ -183,8 +189,8 @@ theorem genus_le_of_finrank_prime_of_not_le {x z : F} (hp : (Module.finrank k⟮
   apply genus_le_finrank_sub_one_mul_finrank_sub_one
   rw [← IntermediateField.adjoin_simple_adjoin_simple, htop, IntermediateField.restrictScalars_top]
 
-/-- Two rational subfields of the same prime index `p` coincide if the genus exceeds
-`(p - 1)²`. -/
+/-- Two rational subfields of the same prime index {lean}`p` coincide if the genus exceeds
+$`(p - 1)^2`. -/
 theorem adjoin_eq_adjoin_of_finrank_adjoin_eq_prime {p : ℕ} (hp : p.Prime)
     (hg : (p - 1) * (p - 1) < genus k F) {x z : F}
     (hx : Module.finrank k⟮x⟯ F = p) (hz : Module.finrank k⟮z⟯ F = p) :

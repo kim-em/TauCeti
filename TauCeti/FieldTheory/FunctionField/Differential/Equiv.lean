@@ -8,39 +8,48 @@ module
 public import TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
 public import TauCeti.FieldTheory.FunctionField.Divisor.Equiv
 public import TauCeti.FieldTheory.FunctionField.Repartition.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil differentials and the canonical class under semilinear field isomorphisms
 
-Let `τ : F ≃+* F'` be a field isomorphism carrying a constant subfield `k` onto `k'` along
-`σ : k ≃+* k'`. Dualizing the repartition transport `TauCeti.repartitionSpaceEquivOfRingEquiv`
-(`A_F ≃ₛₗ[σ] A_{F'}`) sends a `k`-linear form `ω` on `A_F` to `b ↦ σ (ω (τ⁻¹ b))` on `A_{F'}`.
+Let $`\tau : F \simeq_{+*} F'` be a field isomorphism carrying a constant subfield $`k` onto $`k'`
+along $`\sigma : k \simeq_{+*} k'`. Dualizing the repartition transport
+{name}`TauCeti.repartitionSpaceEquivOfRingEquiv` (a $`\sigma`-semilinear isomorphism
+$`A_F \simeq_{\sigma} A_{F'}`) sends a $`k`-linear form $`\omega` on $`A_F` to
+$`b \mapsto \sigma(\omega(\tau^{-1}(b)))` on $`A_{F'}`.
 
-Because `repartitionSpaceEquivOfRingEquiv` carries `(A_F(D) + F) ∩ A_F` onto
-`(A_{F'}(τ_* D) + F') ∩ A_{F'}`, this contragredient isomorphism carries `Ω_F(D)` onto
-`Ω_{F'}(τ_* D)` and `Ω_F` onto `Ω_{F'}` without any assumption on the constant fields. For
-function fields with exact constant fields, it carries the divisor `(ω)` of a nonzero Weil
-differential to `τ_* (ω)`, so the divisor-class isomorphism `Divisor.classGroupEquivOfRingEquiv`
-carries `TauCeti.canonicalClass` to `TauCeti.canonicalClass`.
+Because {name (full := TauCeti.repartitionSpaceEquivOfRingEquiv)}`repartitionSpaceEquivOfRingEquiv`
+carries $`(A_F(D) + F) \cap A_F` onto $`(A_{F'}(\tau_* D) + F') \cap A_{F'}`, this contragredient
+isomorphism carries $`\Omega_F(D)` onto $`\Omega_{F'}(\tau_* D)` and $`\Omega_F` onto $`\Omega_{F'}`
+without any assumption on the constant fields. For function fields with exact constant fields, it
+carries the divisor $`(\omega)` of a nonzero Weil differential to $`\tau_*(\omega)`, so the
+divisor-class isomorphism
+{name (full := TauCeti.Divisor.classGroupEquivOfRingEquiv)}`Divisor.classGroupEquivOfRingEquiv`
+carries {name}`TauCeti.canonicalClass` to {name}`TauCeti.canonicalClass`.
 
 ## Main definitions
 
-* `TauCeti.repartitionDualEquivOfRingEquiv`: the contragredient `σ`-semilinear isomorphism between
-  linear forms on `A_F` and linear forms on `A_{F'}`.
-* `TauCeti.weilDifferentialFiltrationEquivOfRingEquiv` and
-  `TauCeti.weilDifferentialSpaceEquivOfRingEquiv`: its restrictions `Ω_F(D) ≃ₛₗ[σ] Ω_{F'}(τ_* D)`
-  and `Ω_F ≃ₛₗ[σ] Ω_{F'}`.
+* {forward}`TauCeti.repartitionDualEquivOfRingEquiv`: the contragredient $`\sigma`-semilinear
+  isomorphism between linear forms on $`A_F` and linear forms on $`A_{F'}`.
+* {forward}`TauCeti.weilDifferentialFiltrationEquivOfRingEquiv` and
+  {forward}`TauCeti.weilDifferentialSpaceEquivOfRingEquiv`: its restrictions the
+  $`\sigma`-semilinear isomorphism $`\Omega_F(D) \simeq_{\sigma} \Omega_{F'}(\tau_* D)` and the
+  $`\sigma`-semilinear isomorphism $`\Omega_F \simeq_{\sigma} \Omega_{F'}`.
 
 ## Main results
 
-* `TauCeti.weilDifferentialDivisor_repartitionDualEquivOfRingEquiv`: transport carries the divisor
-  of a nonzero Weil differential to the reindexed divisor.
-* `TauCeti.Divisor.classGroupEquivOfRingEquiv_canonicalClass`: `Cl(F) ≃+ Cl(F')` carries the
-  canonical class of `F` to the canonical class of `F'`.
+* {forward}`TauCeti.weilDifferentialDivisor_repartitionDualEquivOfRingEquiv`: transport carries the
+  divisor of a nonzero Weil differential to the reindexed divisor.
+* {forward}`TauCeti.Divisor.classGroupEquivOfRingEquiv_canonicalClass`:
+  $`\operatorname{Cl}(F) \simeq_{+} \operatorname{Cl}(F')` carries the canonical class of $`F` to
+  the canonical class of $`F'`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5.
 -/
 
@@ -57,8 +66,8 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F']
 variable (σ : k ≃+* k') (τ : F ≃+* F')
   (h : ∀ c, τ (algebraMap k F c) = algebraMap k' F' (σ c))
 
-/-- **Contragredient semilinear transport of linear forms on repartitions**: `ω` on `A_F` goes to
-`b ↦ σ (ω (τ⁻¹ b))` on `A_{F'}`. -/
+/-- *Contragredient semilinear transport of linear forms on repartitions*: $`\omega` on $`A_F` goes
+to $`b \mapsto \sigma(\omega(\tau^{-1}(b)))` on $`A_{F'}`. -/
 noncomputable def repartitionDualEquivOfRingEquiv :
     Module.Dual k ↥(repartitionSpace k F) ≃ₛₗ[(σ : k →+* k')]
       Module.Dual k' ↥(repartitionSpace k' F') :=
@@ -80,7 +89,8 @@ theorem repartitionDualEquivOfRingEquiv_symm_apply_apply
       σ.symm (η (repartitionSpaceEquivOfRingEquiv σ τ h a)) :=
   (rfl)
 
-/-- `repartitionDualEquivOfRingEquiv` is `τ`-semilinear for multiplication of forms by functions. -/
+/-- {name}`repartitionDualEquivOfRingEquiv` is {lean}`τ`-semilinear for multiplication of forms by
+functions. -/
 @[simp]
 theorem repartitionDualEquivOfRingEquiv_repartitionDualMul (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (z : F) (ω : Module.Dual k ↥(repartitionSpace k F)) :
@@ -92,7 +102,7 @@ theorem repartitionDualEquivOfRingEquiv_repartitionDualMul (hF : IsFunctionField
     ← repartitionSpaceEquivOfRingEquiv_repartitionMul σ τ h hF hF']
 
 -- Transport rules run before `Finsupp.domCongr_apply` expands the divisor reindexing.
-/-- `repartitionDualEquivOfRingEquiv` carries `Ω_F(D)` onto `Ω_{F'}(τ_* D)`. -/
+/-- {name}`repartitionDualEquivOfRingEquiv` carries $`\Omega_F(D)` onto $`\Omega_{F'}(\tau_* D)`. -/
 @[simp↓]
 theorem repartitionDualEquivOfRingEquiv_mem_weilDifferentialFiltration_iff (D : Divisor k F)
     (ω : Module.Dual k ↥(repartitionSpace k F)) :
@@ -113,7 +123,8 @@ theorem repartitionDualEquivOfRingEquiv_mem_weilDifferentialFiltration_iff (D : 
         σ τ h D a).mp hb
     simp [hω a ha]
 
-/-- **Semilinear transport of the Weil-differential filtration**: `Ω_F(D) ≃ₛₗ[σ] Ω_{F'}(τ_* D)`. -/
+/-- *Semilinear transport of the Weil-differential filtration*: the $`\sigma`-semilinear isomorphism
+$`\Omega_F(D) \simeq_{\sigma} \Omega_{F'}(\tau_* D)`. -/
 noncomputable def weilDifferentialFiltrationEquivOfRingEquiv (D : Divisor k F) :
     ↥(weilDifferentialFiltration D) ≃ₛₗ[(σ : k →+* k')]
       ↥(weilDifferentialFiltration (Finsupp.domCongr (Place.equivOfRingEquiv σ τ h) D)) :=
@@ -124,8 +135,8 @@ noncomputable def weilDifferentialFiltrationEquivOfRingEquiv (D : Divisor k F) :
       rw [Submodule.mem_map_equiv, LinearEquiv.symm_apply_apply,
         repartitionDualEquivOfRingEquiv_mem_weilDifferentialFiltration_iff]
 
-/-- `weilDifferentialFiltrationEquivOfRingEquiv` is the restriction of
-`repartitionDualEquivOfRingEquiv`. -/
+/-- {name}`weilDifferentialFiltrationEquivOfRingEquiv` is the restriction of
+{name}`repartitionDualEquivOfRingEquiv`. -/
 @[simp]
 theorem coe_weilDifferentialFiltrationEquivOfRingEquiv_apply (D : Divisor k F)
     (ω : ↥(weilDifferentialFiltration D)) :
@@ -134,8 +145,8 @@ theorem coe_weilDifferentialFiltrationEquivOfRingEquiv_apply (D : Divisor k F)
       repartitionDualEquivOfRingEquiv σ τ h ω :=
   (rfl)
 
-/-- The inverse of `weilDifferentialFiltrationEquivOfRingEquiv` is the restriction of the inverse
-of `repartitionDualEquivOfRingEquiv`. -/
+/-- The inverse of {name}`weilDifferentialFiltrationEquivOfRingEquiv` is the restriction of the
+inverse of {name}`repartitionDualEquivOfRingEquiv`. -/
 @[simp]
 theorem coe_weilDifferentialFiltrationEquivOfRingEquiv_symm_apply (D : Divisor k F)
     (η : ↥(weilDifferentialFiltration (Finsupp.domCongr (Place.equivOfRingEquiv σ τ h) D))) :
@@ -144,7 +155,7 @@ theorem coe_weilDifferentialFiltrationEquivOfRingEquiv_symm_apply (D : Divisor k
       (repartitionDualEquivOfRingEquiv σ τ h).symm η :=
   (rfl)
 
-/-- `repartitionDualEquivOfRingEquiv` preserves the space of Weil differentials. -/
+/-- {name}`repartitionDualEquivOfRingEquiv` preserves the space of Weil differentials. -/
 @[simp]
 theorem repartitionDualEquivOfRingEquiv_mem_weilDifferentialSpace_iff
     (ω : Module.Dual k ↥(repartitionSpace k F)) :
@@ -159,7 +170,8 @@ theorem repartitionDualEquivOfRingEquiv_mem_weilDifferentialSpace_iff
     exact ⟨Finsupp.domCongr (Place.equivOfRingEquiv σ τ h) D,
       (repartitionDualEquivOfRingEquiv_mem_weilDifferentialFiltration_iff σ τ h D ω).mpr hD⟩
 
-/-- **Semilinear transport of the space of Weil differentials**: `Ω_F ≃ₛₗ[σ] Ω_{F'}`. -/
+/-- *Semilinear transport of the space of Weil differentials*: the $`\sigma`-semilinear isomorphism
+$`\Omega_F \simeq_{\sigma} \Omega_{F'}`. -/
 noncomputable def weilDifferentialSpaceEquivOfRingEquiv :
     ↥(weilDifferentialSpace k F) ≃ₛₗ[(σ : k →+* k')] ↥(weilDifferentialSpace k' F') :=
   (repartitionDualEquivOfRingEquiv σ τ h).ofSubmodules (weilDifferentialSpace k F)
@@ -169,16 +181,16 @@ noncomputable def weilDifferentialSpaceEquivOfRingEquiv :
       rw [Submodule.mem_map_equiv, LinearEquiv.symm_apply_apply,
         repartitionDualEquivOfRingEquiv_mem_weilDifferentialSpace_iff]
 
-/-- `weilDifferentialSpaceEquivOfRingEquiv` is the restriction of
-`repartitionDualEquivOfRingEquiv`. -/
+/-- {name}`weilDifferentialSpaceEquivOfRingEquiv` is the restriction of
+{name}`repartitionDualEquivOfRingEquiv`. -/
 @[simp]
 theorem coe_weilDifferentialSpaceEquivOfRingEquiv_apply (ω : ↥(weilDifferentialSpace k F)) :
     (weilDifferentialSpaceEquivOfRingEquiv σ τ h ω : Module.Dual k' ↥(repartitionSpace k' F')) =
       repartitionDualEquivOfRingEquiv σ τ h ω :=
   (rfl)
 
-/-- The inverse of `weilDifferentialSpaceEquivOfRingEquiv` is the restriction of the inverse of
-`repartitionDualEquivOfRingEquiv`. -/
+/-- The inverse of {name}`weilDifferentialSpaceEquivOfRingEquiv` is the restriction of the inverse
+of {name}`repartitionDualEquivOfRingEquiv`. -/
 @[simp]
 theorem coe_weilDifferentialSpaceEquivOfRingEquiv_symm_apply
     (η : ↥(weilDifferentialSpace k' F')) :
@@ -187,8 +199,8 @@ theorem coe_weilDifferentialSpaceEquivOfRingEquiv_symm_apply
       (repartitionDualEquivOfRingEquiv σ τ h).symm η :=
   (rfl)
 
-/-- `repartitionDualEquivOfRingEquiv` transports greatest bounding divisors of linear forms on
-repartitions along `Place.equivOfRingEquiv`. -/
+/-- {name}`repartitionDualEquivOfRingEquiv` transports greatest bounding divisors of linear forms on
+repartitions along {name}`Place.equivOfRingEquiv`. -/
 theorem isGreatest_weilDifferentialFiltration_repartitionDualEquivOfRingEquiv_iff
     (ω : Module.Dual k ↥(repartitionSpace k F)) (W : Divisor k F) :
     IsGreatest {E' : Divisor k' F' |
@@ -212,8 +224,8 @@ theorem isGreatest_weilDifferentialFiltration_repartitionDualEquivOfRingEquiv_if
     simpa only [Finsupp.domCongr_apply, Finsupp.equivMapDomain_eq_mapDomain] using
       Finsupp.mapDomain_mono (hmax hD)
 
-/-- **Transport of the divisor of a Weil differential**: transporting a nonzero Weil differential
-along `(σ, τ)` reindexes its divisor along `Place.equivOfRingEquiv σ τ h`. -/
+/-- *Transport of the divisor of a Weil differential*: transporting a nonzero Weil differential
+along $`(\sigma, \tau)` reindexes its divisor along {lean}`Place.equivOfRingEquiv σ τ h`. -/
 @[simp]
 theorem weilDifferentialDivisor_repartitionDualEquivOfRingEquiv
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
@@ -233,8 +245,8 @@ theorem weilDifferentialDivisor_repartitionDualEquivOfRingEquiv
     ((isGreatest_weilDifferentialFiltration_repartitionDualEquivOfRingEquiv_iff σ τ h ω _).mpr
       (isGreatest_weilDifferentialDivisor hF hex hmem hω))
 
-/-- **The divisor-class isomorphism `Cl(F) ≃+ Cl(F')` carries the canonical class to the canonical
-class.** -/
+/-- *The divisor-class isomorphism $`\operatorname{Cl}(F) \simeq_{+} \operatorname{Cl}(F')` carries
+the canonical class to the canonical class.* -/
 @[simp]
 theorem Divisor.classGroupEquivOfRingEquiv_canonicalClass
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')

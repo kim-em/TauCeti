@@ -13,6 +13,8 @@ import Mathlib.Data.SetLike.Fintype
 import TauCeti.FieldTheory.IntermediateField.Adjoin.PrimitiveElement
 import TauCeti.FieldTheory.IntermediateField.Lift
 
+set_option doc.verso true
+
 /-!
 # Prime-degree towers in abelian Galois extensions
 
@@ -21,12 +23,12 @@ the whole extension, with every successive extension of prime degree. Every fiel
 is Galois over the base, so the corresponding fixing subgroups form a normal series with
 prime-order quotients. Such towers supply the induction used in the Hasse--Arf theorem.
 
-The tower uses Mathlib's `RelSeries` of covering relations on intermediate fields. The algebra
+The tower uses Mathlib's {name}`RelSeries` of covering relations on intermediate fields. The algebra
 of each adjacent pair is the algebra induced by its inclusion.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter V, §7.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter V, §7.
 -/
 
 public section

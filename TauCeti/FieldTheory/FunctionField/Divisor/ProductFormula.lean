@@ -15,63 +15,73 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Principal
 import TauCeti.Algebra.Group.Hom.Int
 import TauCeti.Data.Nat.MulSucc
 import TauCeti.RingTheory.Algebraic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula for algebraic function fields
 
 This file proves that the principal divisor of every nonzero function has degree zero.  More
-precisely, for a function `z` transcendental over `k`, both its zero divisor and its pole divisor
-have degree `[F : k(z)]`.  This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed.,
+precisely, for a function $`z` transcendental over $`k`, both its zero divisor and its pole divisor
+have degree $`[F : k(z)]`.  This is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed.,
 Theorem 1.4.11.
 
-Here `k` is not assumed to be the exact constant field of `F`, so a function outside `k` may still
-be algebraic over `k`.  Accordingly `degree_zeros` and `degree_poles` assume transcendence over
-`k`, which is strictly stronger than nonconstancy; the degree bounds built on them
-(`finrank_adjoin_le_degree_of_mem_riemannRochSpace`, `finrank_adjoin_eq_mul_degree_of_ord_eq_neg`)
-also cover algebraic functions, where the degree is `0` by convention.
+Here $`k` is not assumed to be the exact constant field of $`F`, so a function outside $`k` may
+still be algebraic over $`k`. Accordingly
+{forward (full := TauCeti.Divisor.degree_zeros)}`degree_zeros` and
+{forward (full := TauCeti.Divisor.degree_poles)}`degree_poles` assume transcendence over $`k`, which
+is strictly stronger than nonconstancy; the degree bounds built on them
+({forward (full := TauCeti.Divisor.finrank_adjoin_le_degree_of_mem_riemannRochSpace)}`finrank_adjoin_le_degree_of_mem_riemannRochSpace`,
+{forward (full := TauCeti.Place.finrank_adjoin_eq_mul_degree_of_ord_eq_neg)}`finrank_adjoin_eq_mul_degree_of_ord_eq_neg`)
+also cover algebraic functions, where the degree is $`0` by convention.
 
 ## Main results
 
-* `TauCeti.Divisor.degree_zeros` and `TauCeti.Divisor.degree_poles` compute the two effective
-  parts of the principal divisor of a function transcendental over `k`.
-  Consequently `TauCeti.Divisor.finrank_adjoin_le_degree_of_mem_riemannRochSpace` bounds
-  `[F : k(x)]` by `deg W` for `x` in `L(W)` with `W` effective; for `x` algebraic over `k` the
-  degree is `0` by convention (`IsAlgebraic.finrank_adjoin_eq_zero`).
-* `TauCeti.Divisor.degree_principal` is the product formula, and
-  `TauCeti.Divisor.degree_zeros_eq_degree_poles` restates it as equality of the degrees of the
-  zero and pole divisors. `TauCeti.Divisor.finsum_ord_mul_degree` states it as a sum over all
-  places, `Σ_P ord_P(z) deg(P) = 0`.
-* `TauCeti.Place.finrank_adjoin_eq_mul_degree_of_ord_eq_neg`: `[F : k(z)] = n * deg P` for a
-  function `z` whose only pole is `P`, of order `n`.
-* `TauCeti.Place.ord_eq_zero_of_forall_ne_ord_eq_zero`: a function with neither zeros nor poles
-  away from a place `P` has neither at `P`.
-* `TauCeti.Divisor.degreeClass` descends degree to the divisor class group, with
-  `TauCeti.Divisor.ker_degreeClass_eq_picZero` identifying its kernel `Cl⁰(F)` with the abstract
-  `Pic⁰`, and `TauCeti.Divisor.degree_eq_of_linearlyEquivalent` records invariance under linear
+* {forward}`TauCeti.Divisor.degree_zeros` and {forward}`TauCeti.Divisor.degree_poles` compute the
+  two effective parts of the principal divisor of a function transcendental over $`k`. Consequently
+  {forward}`TauCeti.Divisor.finrank_adjoin_le_degree_of_mem_riemannRochSpace` bounds $`[F : k(x)]`
+  by $`\deg W` for $`x` in $`L(W)` with $`W` effective; for $`x` algebraic over $`k` the degree is
+  $`0` by convention ({name}`IsAlgebraic.finrank_adjoin_eq_zero`).
+* {forward}`TauCeti.Divisor.degree_principal` is the product formula, and
+  {forward}`TauCeti.Divisor.degree_zeros_eq_degree_poles` restates it as equality of the degrees of
+  the zero and pole divisors. {forward}`TauCeti.Divisor.finsum_ord_mul_degree` states it as a sum
+  over all places, $`\Sigma_P \operatorname{ord}_P(z) \deg(P) = 0`.
+* {forward}`TauCeti.Place.finrank_adjoin_eq_mul_degree_of_ord_eq_neg`:
+  $`[F : k(z)] = n \cdot \deg P` for a function $`z` whose only pole is $`P`, of order $`n`.
+* {forward}`TauCeti.Place.ord_eq_zero_of_forall_ne_ord_eq_zero`: a function with neither zeros nor
+  poles away from a place $`P` has neither at $`P`.
+* {forward}`TauCeti.Divisor.degreeClass` descends degree to the divisor class group, with
+  {forward}`TauCeti.Divisor.ker_degreeClass_eq_picZero` identifying its kernel
+  $`\operatorname{Cl}^0(F)` with the abstract $`\operatorname{Pic}^0`, and
+  {forward}`TauCeti.Divisor.degree_eq_of_linearlyEquivalent` records invariance under linear
   equivalence.
-* `TauCeti.Divisor.exists_degreeClass_mem_Ico_and_sub_mem_zmultiples` bounds the degree of a
-  representative modulo the class of a place, using the integer-character lemma
-  `AddMonoidHom.exists_apply_mem_Ico_and_sub_mem_zmultiples`.
-* `TauCeti.Divisor.exists_degreeClass_mem_Ico_and_eq_of_surjective_of_map_eq_zero` transfers this
-  degree bound to any surjection that kills the place class.
-* `TauCeti.Divisor.finite_quotient_zmultiples_divisorClass_ofPoint` proves that quotienting the
-  divisor class group by the class of a place gives a finite group when `Cl⁰(F)` is finite.
-* `finite_of_finite_ker_degreeClass_of_surjective_of_map_divisorClass_ofPoint_eq_zero`:
-  when `Cl⁰(F)` is finite, so is any quotient of `Cl(F)` that kills a place class.
-* `TauCeti.riemannRochSpace_eq_bot_of_degree_neg` and
-  `TauCeti.Divisor.dim_eq_zero_of_degree_neg` are the negative-degree consequence, and
-  `TauCeti.Divisor.dim_le_degree_add_finrank_of_riemannRochSpace_ne_bot` bounds `ℓ(D)` by
-  `deg D + [algebraicClosure k F : k]` whenever `L(D)` is nonzero, and
-  `TauCeti.Divisor.exists_mem_dim_sub_ofPoint_lt` shows that such an `L(D)` drops when some place
-  of a set of sufficiently large total degree is removed.
-* `TauCeti.exists_nonneg_and_degree_eq_finrank_and_two_le_dim`: the pole divisor of a
-  transcendental `x` is effective, of degree `[F : k(x)]`, with `ℓ ≥ 2`.
-* `TauCeti.exists_transcendental_finrank_adjoin_le_degree_of_two_le_dim`: over an exact constant
-  field, a divisor `D` with `ℓ(D) ≥ 2` gives a rational subfield of index at most `deg D`.
+* {forward}`TauCeti.Divisor.exists_degreeClass_mem_Ico_and_sub_mem_zmultiples` bounds the degree of
+  a representative modulo the class of a place, using the integer-character lemma
+  {name}`AddMonoidHom.exists_apply_mem_Ico_and_sub_mem_zmultiples`.
+* {forward}`TauCeti.Divisor.exists_degreeClass_mem_Ico_and_eq_of_surjective_of_map_eq_zero`
+  transfers this degree bound to any surjection that kills the place class.
+* {forward}`TauCeti.Divisor.finite_quotient_zmultiples_divisorClass_ofPoint` proves that quotienting
+  the divisor class group by the class of a place gives a finite group when
+  $`\operatorname{Cl}^0(F)` is finite.
+* {forward (full := TauCeti.Divisor.finite_of_finite_ker_degreeClass_of_surjective_of_map_divisorClass_ofPoint_eq_zero)}`finite_of_finite_ker_degreeClass_of_surjective_of_map_divisorClass_ofPoint_eq_zero`:
+  when $`\operatorname{Cl}^0(F)` is finite, so is any quotient of $`\operatorname{Cl}(F)` that kills
+  a place class.
+* {forward}`TauCeti.riemannRochSpace_eq_bot_of_degree_neg` and
+  {forward}`TauCeti.Divisor.dim_eq_zero_of_degree_neg` are the negative-degree consequence, and
+  {forward}`TauCeti.Divisor.dim_le_degree_add_finrank_of_riemannRochSpace_ne_bot` bounds
+  $`\mathcal{l}(D)` by $`\deg D + [\operatorname{algebraicClosure}(k, F) : k]` whenever $`L(D)` is
+  nonzero, and {forward}`TauCeti.Divisor.exists_mem_dim_sub_ofPoint_lt` shows that such an $`L(D)`
+  drops when some place of a set of sufficiently large total degree is removed.
+* {forward}`TauCeti.exists_nonneg_and_degree_eq_finrank_and_two_le_dim`: the pole divisor of a
+  transcendental $`x` is effective, of degree $`[F : k(x)]`, with $`\mathcal{l} \ge 2`.
+* {forward}`TauCeti.exists_transcendental_finrank_adjoin_le_degree_of_two_le_dim`: over an exact
+  constant field, a divisor $`D` with $`\mathcal{l}(D) \ge 2` gives a rational subfield of index at
+  most $`\deg D`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.4.9, Theorem 1.4.11, and Corollary 1.4.12.
 -/
 
@@ -108,10 +118,10 @@ private theorem degree_zeros_le_finrank_adjoin (hF : IsFunctionField k F) {z : F
       rw [max_eq_left (hsupport P hP).le]
     _ ≤ (Module.finrank k⟮z⟯ F : ℤ) := hbound
 
-/-- **The growth estimate** behind Stichtenoth's proofs of Theorems 1.4.11 and 1.4.14, in divisor
-form: if the functions `c i` are linearly independent over `k⟮x⟯` and all their poles are
-dominated by one divisor `C`, then the `#ι * (l + 1)` products `c i * x ^ j` with `j ≤ l` are
-linearly independent elements of `L(l (x)_∞ + C)`. -/
+/-- *The growth estimate* behind Stichtenoth's proofs of Theorems 1.4.11 and 1.4.14, in divisor
+form: if the functions $`c(i)` are linearly independent over {lean}`k⟮(x : F)⟯` and all their poles
+are dominated by one divisor {lean}`C`, then the {lean}`Fintype.card ι * (l + 1)` products
+$`c(i) \cdot x^j` with $`j \le l` are linearly independent elements of $`L(l (x)_{\infty} + C)`. -/
 theorem Divisor.card_mul_succ_le_dim_nsmul_poles_add (hF : IsFunctionField k F) (x : Fˣ)
     (hx : Transcendental k (x : F)) {ι : Type*} [Fintype ι]
     (c : ι → Fˣ) (hc : LinearIndependent k⟮(x : F)⟯ fun i ↦ (c i : F)) {C : Divisor k F}
@@ -209,18 +219,18 @@ private theorem degree_poles_eq_finrank_adjoin (hF : IsFunctionField k F) {x : F
 
 namespace Divisor
 
-/-- **Stichtenoth, Theorem 1.4.11**: the pole divisor of a function `z` transcendental over `k`
-has degree `[F : k(z)]`.  No exact-constant-field hypothesis is needed; correspondingly the
-hypothesis is transcendence over `k`, not mere nonconstancy. -/
+/-- *Stichtenoth, Theorem 1.4.11*: the pole divisor of a function {lean}`z` transcendental over
+{lean}`k` has degree $`[F : k(z)]`. No exact-constant-field hypothesis is needed; correspondingly
+the hypothesis is transcendence over {lean}`k`, not mere nonconstancy. -/
 @[simp]
 theorem degree_poles (hF : IsFunctionField k F) (z : Fˣ)
     (hz : ¬ IsAlgebraic k (z : F)) :
     degree (poles hF z) = (Module.finrank k⟮(z : F)⟯ F : ℤ) := by
   simpa only [Units.mk0_val] using degree_poles_eq_finrank_adjoin hF hz
 
-/-- **Stichtenoth, Theorem 1.4.11**: the zero divisor of a function `z` transcendental over `k`
-has degree `[F : k(z)]`.  No exact-constant-field hypothesis is needed; correspondingly the
-hypothesis is transcendence over `k`, not mere nonconstancy. -/
+/-- *Stichtenoth, Theorem 1.4.11*: the zero divisor of a function {lean}`z` transcendental over
+{lean}`k` has degree $`[F : k(z)]`. No exact-constant-field hypothesis is needed; correspondingly
+the hypothesis is transcendence over {lean}`k`, not mere nonconstancy. -/
 @[simp]
 theorem degree_zeros (hF : IsFunctionField k F) (z : Fˣ)
     (hz : ¬ IsAlgebraic k (z : F)) :
@@ -233,9 +243,9 @@ theorem degree_zeros (hF : IsFunctionField k F) (z : Fˣ)
     IntermediateField.adjoin_simple_inv] at h
   exact h
 
-/-- A function `x` in the Riemann–Roch space `L(W)` of an effective divisor `W` has degree
-`[F : k(x)] ≤ deg W`: its pole divisor lies below `W`. For `x` algebraic over `k` the degree is
-`0` by convention. -/
+/-- A function {lean}`x` in the Riemann–Roch space $`L(W)` of an effective divisor {lean}`W` has
+degree $`[F : k(x)] \le \deg W`: its pole divisor lies below {lean}`W`. For {lean}`x` algebraic over
+{lean}`k` the degree is $`0` by convention. -/
 theorem finrank_adjoin_le_degree_of_mem_riemannRochSpace (hF : IsFunctionField k F)
     {W : Divisor k F} (hW : 0 ≤ W) {x : F} (hxW : x ∈ riemannRochSpace W) :
     (Module.finrank k⟮x⟯ F : ℤ) ≤ degree W := by
@@ -247,7 +257,7 @@ theorem finrank_adjoin_le_degree_of_mem_riemannRochSpace (hF : IsFunctionField k
     rw [(not_not.mp hxt).finrank_adjoin_eq_zero, Nat.cast_zero]
     exact degree_nonneg hW
 
-/-- **The product formula for an algebraic function field** (Stichtenoth, Theorem 1.4.11):
+/-- *The product formula for an algebraic function field* (Stichtenoth, Theorem 1.4.11):
 every principal divisor has degree zero. -/
 @[simp]
 theorem degree_principal (hF : IsFunctionField k F) (z : Fˣ) :
@@ -257,8 +267,9 @@ theorem degree_principal (hF : IsFunctionField k F) (z : Fˣ) :
   · rw [← zeros_sub_poles hF z, degree_sub, degree_zeros hF z hz, degree_poles hF z hz,
       sub_self]
 
-/-- **The product formula as a sum over places**: `Σ_P ord_P(z) deg(P) = 0` for a unit `z` of an
-algebraic function field, the sum over all places, of which only finitely many contribute. -/
+/-- *The product formula as a sum over places*: $`\Sigma_P \operatorname{ord}_P(z) \deg(P) = 0` for
+a unit {lean}`z` of an algebraic function field, the sum over all places, of which only finitely
+many contribute. -/
 theorem finsum_ord_mul_degree (hF : IsFunctionField k F) (z : Fˣ) :
     ∑ᶠ P : Place k F, P.ord (z : F) * P.degree = 0 := by
   rw [← degree_principal_eq_finsum hF, degree_principal]
@@ -285,10 +296,10 @@ theorem isWeightedDegreeZero_orderSystem (hF : IsFunctionField k F) :
   rw [Divisor.principalDivisor_eq, Divisor.weightedDegree_placeDegree_eq_degree,
     Divisor.degree_principal]
 
-/-- **The degree of the rational subfield generated by a function with a single pole**: a function
-`z` with a pole of order `n` at `P` that is regular at every other place has
-`[F : k(z)] = n * deg P`, the degree of its pole divisor `nP` (Stichtenoth, Theorem 1.4.11). For
-`n = 0` both sides are `0`: `z` has no poles, so it is algebraic over `k`. -/
+/-- *The degree of the rational subfield generated by a function with a single pole*: a function
+{lean}`z` with a pole of order {lean}`n` at {lean}`P` that is regular at every other place has
+$`[F : k(z)] = n \cdot \deg P`, the degree of its pole divisor $`nP` (Stichtenoth, Theorem 1.4.11).
+For $`n = 0` both sides are $`0`: {lean}`z` has no poles, so it is algebraic over {lean}`k`. -/
 theorem finrank_adjoin_eq_mul_degree_of_ord_eq_neg (hF : IsFunctionField k F) {z : F}
     {P : Place k F} {n : ℕ} (hP : P.ord z = -(n : ℤ))
     (hQ : ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord z) :
@@ -305,9 +316,9 @@ theorem finrank_adjoin_eq_mul_degree_of_ord_eq_neg (hF : IsFunctionField k F) {z
     Divisor.degree_zsmul, Divisor.degree_ofPoint, Units.val_mk0] at hdeg
   exact_mod_cast hdeg.symm
 
-/-- **A function with neither zeros nor poles away from a place `P` has neither at `P`**: its
-divisor is a multiple of `P` of degree zero, by the product formula, and `P` has positive
-degree. -/
+/-- *A function with neither zeros nor poles away from a place {lean}`P` has neither at {lean}`P`*:
+its divisor is a multiple of {lean}`P` of degree zero, by the product formula, and {lean}`P` has
+positive degree. -/
 theorem ord_eq_zero_of_forall_ne_ord_eq_zero (hF : IsFunctionField k F) {P : Place k F}
     {z : Fˣ} (h : ∀ Q : Place k F, Q ≠ P → Q.ord (z : F) = 0) : P.ord (z : F) = 0 := by
   have hdiv : Divisor.principal hF z = P.ord (z : F) • WeilDivisor.ofPoint P := by
@@ -338,8 +349,8 @@ theorem degreeClass_divisorClass (hF : IsFunctionField k F) (D : Divisor k F) :
   rw [degreeClass, (Place.orderSystem hF).weightedDegreeClass_divisorClass,
     weightedDegree_placeDegree_eq_degree]
 
-/-- Every divisor class can be shifted by a multiple of the class of `P` to have degree in
-`[0, deg P)`. -/
+/-- Every divisor class can be shifted by a multiple of the class of {lean}`P` to have degree in
+$`[0, \deg P)`. -/
 theorem exists_degreeClass_mem_Ico_and_sub_mem_zmultiples (hF : IsFunctionField k F)
     (P : Place k F) (c : (Place.orderSystem hF).ClassGroup) :
     ∃ c', degreeClass hF c' ∈ Set.Ico (0 : ℤ) (P.degree : ℤ) ∧
@@ -356,7 +367,7 @@ theorem exists_degreeClass_mem_Ico_and_sub_mem_zmultiples (hF : IsFunctionField 
   exact ⟨c', hc, hdiff⟩
 
 /-- A surjective class-group homomorphism that kills a place class has representatives in the
-degree interval `[0, deg P)` for that place `P`. -/
+degree interval $`[0, \deg P)` for that place {lean}`P`. -/
 theorem exists_degreeClass_mem_Ico_and_eq_of_surjective_of_map_eq_zero
     (hF : IsFunctionField k F) {P : Place k F} {G : Type*} [AddMonoid G]
     {f : (Place.orderSystem hF).ClassGroup →+ G} (hf : Function.Surjective f)
@@ -398,16 +409,18 @@ theorem finite_of_finite_ker_degreeClass_of_surjective_of_map_divisorClass_ofPoi
     AddSubgroup.zmultiples_le.mpr (AddMonoidHom.mem_ker.mpr hP)
   exact Finite.of_surjective _ (QuotientAddGroup.lift_surjective_of_surjective _ f hf hle)
 
-/-- **`Cl⁰(F)` is the abstract `Pic⁰` of the function-field order system**: the kernel of the
-degree map on divisor classes is the weighted-degree-zero part of the class group, for the
-residue-degree weights. -/
+/-- *$`\operatorname{Cl}^0(F)` is the abstract $`\operatorname{Pic}^0` of the function-field order
+system*: the kernel of the degree map on divisor classes is the weighted-degree-zero part of the
+class group, for the residue-degree weights. -/
 theorem ker_degreeClass_eq_picZero (hF : IsFunctionField k F) :
     (degreeClass hF).ker = (Place.orderSystem hF).picZero (fun P ↦ (P.degree : ℤ))
       (Place.isWeightedDegreeZero_orderSystem hF) := (rfl)
 
-/-- **The degree-zero divisors map onto `Cl⁰(F)`**, a divisor going to its class. This is the
-order system's `weightedDegreeZeroClassHom` at the residue-degree weights, precomposed with the
-identification of the two degree-zero subgroups; no divisor-class reasoning is redone here. -/
+/-- *The degree-zero divisors map onto $`\operatorname{Cl}^0(F)`*, a divisor going to its class.
+This is the order system's
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.OrderSystem.weightedDegreeZeroClassHom)}`weightedDegreeZeroClassHom`
+at the residue-degree weights, precomposed with the identification of the two degree-zero subgroups;
+no divisor-class reasoning is redone here. -/
 noncomputable def degreeZeroClassHom (hF : IsFunctionField k F) :
     (degree (k := k) (F := F)).ker →+ (degreeClass hF).ker :=
   ((Place.orderSystem hF).weightedDegreeZeroClassHom (fun P ↦ (P.degree : ℤ))
@@ -421,7 +434,7 @@ theorem coe_degreeZeroClassHom_apply (hF : IsFunctionField k F)
     (degreeZeroClassHom hF D : (Place.orderSystem hF).ClassGroup) =
       (Place.orderSystem hF).divisorClass (D : Divisor k F) := (rfl)
 
-/-- **Every degree-zero class is the class of a degree-zero divisor.** The surjectivity is the
+/-- *Every degree-zero class is the class of a degree-zero divisor.* The surjectivity is the
 order system's, transported along the identification of the two degree-zero subgroups. -/
 theorem degreeZeroClassHom_surjective (hF : IsFunctionField k F) :
     Function.Surjective (degreeZeroClassHom hF) := fun c ↦ by
@@ -431,7 +444,7 @@ theorem degreeZeroClassHom_surjective (hF : IsFunctionField k F) :
   rw [coe_degreeZeroClassHom_apply, ← hD,
     (Place.orderSystem hF).coe_weightedDegreeZeroClassHom_apply]
 
-/-- **A degree-zero divisor has trivial class exactly when it is principal.** -/
+/-- *A degree-zero divisor has trivial class exactly when it is principal.* -/
 @[simp]
 theorem degreeZeroClassHom_eq_zero_iff (hF : IsFunctionField k F)
     {D : (degree (k := k) (F := F)).ker} :
@@ -470,8 +483,8 @@ theorem Divisor.dim_eq_zero_of_degree_neg (hF : IsFunctionField k F) {D : Diviso
     (riemannRochSpace_eq_bot_of_degree_neg hF hD)
 
 /-- A divisor with a nonzero Riemann–Roch space satisfies
-`ℓ(D) ≤ deg D + [algebraicClosure k F : k]` (Stichtenoth, Proposition 1.4.9 with
-Corollary 1.4.12(a)). -/
+$`\mathcal{l}(D) \le \deg D + [\operatorname{algebraicClosure}(k, F) : k]` (Stichtenoth, Proposition
+1.4.9 with Corollary 1.4.12(a)). -/
 theorem Divisor.dim_le_degree_add_finrank_of_riemannRochSpace_ne_bot (hF : IsFunctionField k F)
     {D : Divisor k F} (hD : riemannRochSpace D ≠ ⊥) :
     (Divisor.dim D : ℤ) ≤ Divisor.degree D + Module.finrank k (algebraicClosure k F) := by
@@ -480,10 +493,11 @@ theorem Divisor.dim_le_degree_add_finrank_of_riemannRochSpace_ne_bot (hF : IsFun
     Divisor.degree_eq_of_linearlyEquivalent hF hlin]
   simpa only [posPart_eq_self.mpr hD'] using Divisor.dim_le_degree_posPart_add_finrank hF D'
 
-/-- **A nonzero Riemann–Roch space drops along a set of large degree.**  If `ℓ(D) > 0` and the
-places of a finite set `T` have total degree exceeding `deg D + [algebraicClosure k F : k] - ℓ(D)`,
-then removing some place of `T` strictly shrinks `L(D)`.  Over an exact constant field the
-threshold is `deg D + 1 - ℓ(D)`. -/
+/-- *A nonzero Riemann–Roch space drops along a set of large degree.* If $`\mathcal{l}(D) > 0` and
+the places of a finite set {lean}`T` have total degree exceeding
+$`\deg D + [\operatorname{algebraicClosure}(k, F) : k] - \mathcal{l}(D)`, then removing some place
+of {lean}`T` strictly shrinks $`L(D)`. Over an exact constant field the threshold is
+$`\deg D + 1 - \mathcal{l}(D)`. -/
 theorem Divisor.exists_mem_dim_sub_ofPoint_lt (hF : IsFunctionField k F) {D : Divisor k F}
     {T : Finset (Place k F)} (hD : 0 < Divisor.dim D)
     (hdeg : Divisor.degree D + Module.finrank k (algebraicClosure k F) <
@@ -505,9 +519,9 @@ theorem Divisor.exists_mem_dim_sub_ofPoint_lt (hF : IsFunctionField k F) {D : Di
     WeilDivisor.weightedDegree_ofFinset] at hle
   omega
 
-/-- **A transcendental `x` gives an effective divisor of degree `[F : k(x)]` with `ℓ ≥ 2`**: the
-pole divisor `(x)_∞`, whose Riemann–Roch space contains `1` and `x`. No exactness of the constant
-field is needed. -/
+/-- *A transcendental {lean}`x` gives an effective divisor of degree $`[F : k(x)]` with
+$`\mathcal{l} \ge 2`*: the pole divisor $`(x)_{\infty}`, whose Riemann–Roch space contains $`1` and
+{lean}`x`. No exactness of the constant field is needed. -/
 theorem exists_nonneg_and_degree_eq_finrank_and_two_le_dim (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) : ∃ D : Divisor k F,
       0 ≤ D ∧ Divisor.degree D = Module.finrank k⟮x⟯ F ∧ 2 ≤ Divisor.dim D :=
@@ -515,8 +529,8 @@ theorem exists_nonneg_and_degree_eq_finrank_and_two_le_dim (hF : IsFunctionField
     Divisor.degree_poles hF _ hx, by
       simpa using le_dim_zsmul_poles hF (Units.mk0 x hx.ne_zero) hx (n := 2) (m := 1) (by norm_num)⟩
 
-/-- **A divisor with `ℓ(D) ≥ 2` gives a rational subfield of index at most `deg D`**, over an exact
-constant field: some transcendental `x` has `[F : k(x)] ≤ deg D`. -/
+/-- *A divisor with $`\mathcal{l}(D) \ge 2` gives a rational subfield of index at most $`\deg D`*,
+over an exact constant field: some transcendental $`x` has $`[F : k(x)] \le \deg D`. -/
 theorem exists_transcendental_finrank_adjoin_le_degree_of_two_le_dim (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {D : Divisor k F} (hdim : 2 ≤ Divisor.dim D) :
     ∃ x : F, Transcendental k x ∧ (Module.finrank k⟮x⟯ F : ℤ) ≤ Divisor.degree D := by

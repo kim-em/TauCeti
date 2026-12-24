@@ -13,31 +13,37 @@ import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 import Mathlib.GroupTheory.Index
 import TauCeti.Algebra.Ring.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of an involution of a finite field is onto the fixed field
 
-Let `K` be a finite field and `τ` an involutive ring endomorphism of `K` that moves some element,
-so that `τ` generates the Galois group of `K` over its fixed field `K₀ = {a | τ a = a}`. The norm
-from `K` to `K₀` is `x ↦ τ x * x`. This file proves that it is onto: every `a` with `τ a = a` is
-`τ x * x` for some `x ∈ K`.
+Let $`K` be a finite field and $`\tau` an involutive ring endomorphism of $`K` that moves some
+element, so that $`\tau` generates the Galois group of $`K` over its fixed field
+$`K_0 = \{a \mid \tau(a) = a\}`. The norm from $`K` to $`K_0` is $`x \mapsto \tau(x) \cdot x`. This
+file proves that it is onto: every $`a` with $`\tau a = a` is $`\tau(x) \cdot x` for some
+$`x \in K`.
 
-On units, the norm `N x = τ x * x` and the map `M y = y / τ y` are endomorphisms of the finite
-group `Kˣ`. The kernel of `M` is `K₀ˣ`, Hilbert's Theorem 90 for an involution
-(`TauCeti.exists_ne_zero_mul_apply_eq_of_apply_mul_self_eq_one`) says that the kernel of `N` is
-the range of `M`, and the range of `N` lies in `K₀ˣ`. Counting kernels and ranges then shows that
-the range of `N` has as many elements as `K₀ˣ`, so it is all of `K₀ˣ`.
+On units, the norm $`N(x) = \tau(x) \cdot x` and the map $`M y = y / \tau y` are endomorphisms of
+the finite group $`K^x`. The kernel of $`M` is $`K_0^x`, Hilbert's Theorem 90 for an involution
+({name}`TauCeti.exists_ne_zero_mul_apply_eq_of_apply_mul_self_eq_one`) says that the kernel of $`N`
+is the range of $`M`, and the range of $`N` lies in $`K_0^x`. Counting kernels and ranges then shows
+that the range of $`N` has as many elements as $`K_0^x`, so it is all of $`K_0^x`.
 
 This is the residue-field step of the corresponding statement for the units of a Henselian local
-ring with an involution, `TauCeti.HenselianLocalRing.exists_apply_mul_self_eq`.
+ring with an involution,
+{name (scope := "TauCeti.RingTheory.Henselian.InvolutionNorm")}`TauCeti.HenselianLocalRing.exists_apply_mul_self_eq`.
 
 ## Main results
 
-* `TauCeti.FiniteField.exists_apply_mul_self_eq`: every `a` with `τ a = a` is `τ x * x`.
+* {forward}`TauCeti.FiniteField.exists_apply_mul_self_eq`: every $`a` with $`\tau a = a` is
+  $`\tau(x) \cdot x`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter V, §2 (the norm of an unramified extension).
+* J.-P. Serre, _Local Fields_, Chapter V, §2 (the norm of an unramified extension).
 -/
 
 public section
@@ -46,9 +52,9 @@ namespace TauCeti.FiniteField
 
 variable {K : Type*} [Field K] [Finite K]
 
-/-- **The norm of an involution of a finite field is onto the fixed field.** Let `τ` be an
-involutive ring endomorphism of a finite field `K` that moves some element. Then every `a ∈ K`
-with `τ a = a` is `τ x * x` for some `x ∈ K`. -/
+/-- *The norm of an involution of a finite field is onto the fixed field.* Let {lean}`τ` be an
+involutive ring endomorphism of a finite field {lean}`K` that moves some element. Then every
+$`a \in K` with {lean}`τ a = a` is $`\tau(x) \cdot x` for some $`x \in K`. -/
 theorem exists_apply_mul_self_eq {τ : K →+* K} (hτ : ∀ z, τ (τ z) = z) {d : K} (hd : τ d ≠ d)
     {a : K} (ha : τ a = a) : ∃ x, τ x * x = a := by
   rcases eq_or_ne a 0 with rfl | ha₀

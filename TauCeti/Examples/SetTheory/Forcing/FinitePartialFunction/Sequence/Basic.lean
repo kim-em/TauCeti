@@ -7,13 +7,16 @@ module
 
 import TauCeti.SetTheory.Forcing.FinitePartialFunction.Sequence.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: finite binary sequences as Cohen conditions
 
-The Cohen condition `{2 ↦ true}` is not the condition of any finite binary sequence, since its
-domain `{2}` is not an initial segment of `ℕ`. It is strengthened by the condition of the sequence
-`[false, false, true]` of length three, which fills the gaps at `0` and `1`. The conditions of the
-incomparable sequences `[true]` and `[false]` have no common strengthening.
+The Cohen condition $`\{2 \mapsto \mathrm{true}\}` is not the condition of any finite binary
+sequence, since its domain {lean}`({2} : Set ℕ)` is not an initial segment of $`\mathbb{N}`. It is
+strengthened by the condition of the sequence {lean}`[false, false, true]` of length three, which
+fills the gaps at $`0` and $`1`. The conditions of the incomparable sequences {lean}`[true]` and
+{lean}`[false]` have no common strengthening.
 -/
 
 open TauCeti.Forcing FinitePartialFunction

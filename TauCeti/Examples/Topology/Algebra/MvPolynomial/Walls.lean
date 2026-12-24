@@ -9,6 +9,8 @@ import Mathlib.Topology.Algebra.Module.PerfectSpace
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Topology.Algebra.MvPolynomial.Walls
 
+set_option doc.verso true
+
 /-!
 # Quadratic factorization on a wall
 

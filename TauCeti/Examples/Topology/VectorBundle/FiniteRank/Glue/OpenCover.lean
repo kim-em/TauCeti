@@ -8,11 +8,13 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Glue.OpenCover
 public import Mathlib.Analysis.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # A complex line glued over two proper open sets
 
-Glue trivial complex lines over the real open sets `(-∞, 1)` and `(-1, ∞)`.
-On their overlap the clutching map is multiplication by `x + i`. Read the actual
+Glue trivial complex lines over the real open sets $`(-\infty, 1)` and $`(-1, \infty)`.
+On their overlap the clutching map is multiplication by $`x + i`. Read the actual
 mixed chart transition at two different points and verify the overlap equation
 for the actual restriction isomorphisms.
 -/

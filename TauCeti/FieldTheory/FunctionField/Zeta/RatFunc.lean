@@ -11,35 +11,38 @@ import TauCeti.FieldTheory.Finite.Irreducible.Count
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 import TauCeti.RingTheory.Polynomial.Monic.EulerProduct
 import TauCeti.RingTheory.PowerSeries.InvOneSubPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zeta series of the rational function field
 
-Let `k` be a finite field with `q` elements. The places of the rational function field `k(x)` are
+Let $`k` be a finite field with $`q` elements. The places of the rational function field $`k(x)` are
 the place at infinity, of degree one, and the finite places of the monic irreducible polynomials,
-whose degrees are the degrees of the polynomials. Hence the number of places of degree `d` is the
-number of monic irreducible polynomials of degree `d`, plus one when `d = 1`, and Gauss's formula
-for the monic irreducibles gives the weighted place count `N_r = q ^ r + 1` for `r ≥ 1`.
+whose degrees are the degrees of the polynomials. Hence the number of places of degree $`d` is the
+number of monic irreducible polynomials of degree $`d`, plus one when $`d = 1`, and Gauss's formula
+for the monic irreducibles gives the weighted place count $`N_r = q^r + 1` for $`r \ge 1`.
 
-The Euler product of the zeta series of `k(x)` is the factor `(1 - T)⁻¹` of the place at infinity
-times the Euler product over monic irreducibles, which is `(1 - q T)⁻¹`. So
+The Euler product of the zeta series of $`k(x)` is the factor $`(1 - T)^{-1}` of the place at
+infinity times the Euler product over monic irreducibles, which is $`(1 - q T)^{-1}`. So
 
-`Z_{k(x)}(T) = 1 / ((1 - T) (1 - q T))`,
+$`Z_{k(x)}(T) = 1 / ((1 - T) (1 - q T))`,
 
-and the number of effective divisors of degree `n` is `1 + q + ⋯ + q ^ n`.
+and the number of effective divisors of degree $`n` is $`1 + q + \cdots + q^n`.
 
 ## Main results
 
-* `TauCeti.placeCount_ratFunc`: the places of degree `d` of `k(x)`.
-* `TauCeti.pointCount_ratFunc`: `N_r = q ^ r + 1` for `r ≥ 1`.
-* `TauCeti.zetaSeries_ratFunc`: `Z_{k(x)}(T) = (1 - T)⁻¹ (1 - q T)⁻¹`.
-* `TauCeti.zetaSeries_ratFunc_mul`: `Z_{k(x)}(T) (1 - T) (1 - q T) = 1`.
-* `TauCeti.effectiveDivisorCount_ratFunc`: `A_n = ∑_{i ≤ n} q ^ i`.
+* {forward}`TauCeti.placeCount_ratFunc`: the places of degree $`d` of $`k(x)`.
+* {forward}`TauCeti.pointCount_ratFunc`: $`N_r = q^r + 1` for $`r \ge 1`.
+* {forward}`TauCeti.zetaSeries_ratFunc`: $`Z_{k(x)}(T) = (1 - T)^{-1} (1 - q T)^{-1}`.
+* {forward}`TauCeti.zetaSeries_ratFunc_mul`: $`Z_{k(x)}(T) (1 - T) (1 - q T) = 1`.
+* {forward}`TauCeti.effectiveDivisorCount_ratFunc`: $`A_n = \sum_{i \le n} q^i`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Theorem 1.2.2 (the places of `k(x)`) and Section V.1 (its zeta function).
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
+  Theorem 1.2.2 (the places of $`k(x)`) and Section V.1 (its zeta function).
 -/
 
 public section
@@ -51,8 +54,8 @@ namespace TauCeti
 
 variable (k : Type*) [Field k]
 
-/-- The places of degree `d` of the rational function field `k(x)` are those of the monic
-irreducible polynomials of degree `d`, together with the place at infinity when `d = 1`. -/
+/-- The places of degree {lean}`d` of the rational function field $`k(x)` are those of the monic
+irreducible polynomials of degree {lean}`d`, together with the place at infinity when $`d = 1`. -/
 theorem placeCount_ratFunc [Finite k] (d : ℕ) :
     placeCount k (RatFunc k) d =
       (Polynomial.monicIrreduciblesOfDegree k d).ncard + if d = 1 then 1 else 0 := by
@@ -80,16 +83,16 @@ theorem placeCount_ratFunc [Finite k] (d : ℕ) :
     Set.ncard_image_of_injective _ hf, ncard_setOf_monicIrreducible_natDegree_eq]
   split_ifs with hd <;> simp [hd]
 
-/-- **The weighted place count of the rational function field**: over a field with `q` elements,
-`N_r = q ^ r + 1` for `r ≥ 1`, the `q ^ r` coming from the monic irreducibles by Gauss's formula
-and the `1` from the place at infinity. -/
+/-- *The weighted place count of the rational function field*: over a field with $`q` elements,
+$`N_r = q^r + 1` for $`r \ge 1`, the $`q^r` coming from the monic irreducibles by Gauss's formula
+and the $`1` from the place at infinity. -/
 theorem pointCount_ratFunc [Finite k] {r : ℕ} (hr : r ≠ 0) :
     pointCount k (RatFunc k) r = Nat.card k ^ r + 1 := by
   rw [pointCount_def, ← Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree hr]
   simp [placeCount_ratFunc, mul_add, sum_add_distrib, hr]
 
-/-- **The zeta series of the rational function field** over a field with `q` elements is
-`(1 - T)⁻¹ (1 - q T)⁻¹`: the factor of the place at infinity times the Euler product over the
+/-- *The zeta series of the rational function field* over a field with $`q` elements is
+$`(1 - T)^{-1} (1 - q T)^{-1}`: the factor of the place at infinity times the Euler product over the
 monic irreducible polynomials. -/
 theorem zetaSeries_ratFunc [Finite k] :
     zetaSeries k (RatFunc k) =
@@ -116,8 +119,8 @@ theorem zetaSeries_ratFunc [Finite k] :
   rw [mul_comm]
   exact hZ.unique hprod
 
-/-- **The zeta series of the rational function field is rational**:
-`Z_{k(x)}(T) (1 - T) (1 - q T) = 1` over a field with `q` elements. -/
+/-- *The zeta series of the rational function field is rational*:
+$`Z_{k(x)}(T) (1 - T) (1 - q T) = 1` over a field with $`q` elements. -/
 theorem zetaSeries_ratFunc_mul [Finite k] :
     zetaSeries k (RatFunc k) * ((1 - X) * (1 - C (Nat.card k : ℤ) * X)) = 1 := by
   have h1 : (↑(invOneSubPow ℤ 1) : ℤ⟦X⟧) * (1 - X) = 1 := by
@@ -130,8 +133,8 @@ theorem zetaSeries_ratFunc_mul [Finite k] :
       _ = 1 := by rw [h1, map_one]
   rw [zetaSeries_ratFunc, mul_mul_mul_comm, h1, h2, one_mul]
 
-/-- **The effective divisors of the rational function field**: over a field with `q` elements
-there are `1 + q + ⋯ + q ^ n` effective divisors of degree `n` on `k(x)`. -/
+/-- *The effective divisors of the rational function field*: over a field with $`q` elements
+there are $`1 + q + \cdots + q^n` effective divisors of degree {lean}`n` on $`k(x)`. -/
 theorem effectiveDivisorCount_ratFunc [Finite k] (n : ℕ) :
     effectiveDivisorCount k (RatFunc k) n = ∑ i ∈ range (n + 1), Nat.card k ^ i := by
   have h := congrArg (coeff n) (zetaSeries_ratFunc k)

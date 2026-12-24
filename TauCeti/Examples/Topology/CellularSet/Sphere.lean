@@ -9,37 +9,40 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Cell
 import TauCeti.AlgebraicTopology.Sphere.Zero
 import TauCeti.Analysis.InnerProductSpace.Hemisphere
 
+set_option doc.verso true
+
 /-!
 # Examples: the two discs of a sphere covered by the complements of its poles
 
-A compact Hausdorff space `X` covered by two open sets `U` and `V`, each homeomorphic to `ℝᵐ`
-with `m > 0`, is homeomorphic to `Sᵐ`
-(`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`). Milnor's argument for it chooses,
-in `U`-coordinates, a closed round ball `D` whose interior contains the compact set `X \ V`, and
-lets `C = X \ int D`. Then `D` and `C` are closed discs covering `X` and meeting exactly in their
-boundary spheres, and gluing two discs along their boundaries gives a sphere
-(`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`).
+A compact Hausdorff space $`X` covered by two open sets $`U` and $`V`, each homeomorphic to
+$`\mathbb{R}^m` with $`m > 0`, is homeomorphic to $`S^m`
+({name (scope := "TauCeti.Topology.CellularSet.Sphere")}`TauCeti.nonempty_homeomorph_sphere_of_two_euclidean_opens`).
+Milnor's argument for it chooses, in $`U`-coordinates, a closed round ball $`D` whose interior
+contains the compact set $`X \setminus V`, and lets $`C = X \setminus \operatorname{int} D`. Then
+$`D` and $`C` are closed discs covering $`X` and meeting exactly in their boundary spheres, and
+gluing two discs along their boundaries gives a sphere
+({name}`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`).
 
-The examples below carry this out on `X = Sⁿ`, the unit sphere of a real inner product space of
-dimension `n + 1`, with `U` and `V` the complements of the north pole `p` and the south pole `-p`.
-The `U`-coordinates are stereographic projection `σ` from `p`, which sends `-p` to the origin, so
-`X \ V = {-p}`. Write `h = ⟪·, p⟫` for the height (`TauCeti.sphereHeight p`). For `-1 < a < 1`
-and `R = √(4 (1 + a) / (1 - a))`:
+The examples below carry this out on $`X = S^n`, the unit sphere of a real inner product space of
+dimension $`n + 1`, with $`U` and $`V` the complements of the north pole $`p` and the south pole
+$`-p`. The $`U`-coordinates are stereographic projection $`\sigma` from $`p`, which sends $`-p` to
+the origin, so $`X \setminus V = \{-p\}`. Write $`h = \langle \cdot, p \rangle` for the height
+({name}`TauCeti.sphereHeight` of $`p`). For $`-1 < a < 1` and $`R = \sqrt{4 (1 + a) / (1 - a)}`:
 
-* `D = σ⁻¹(closedBall 0 R)` is the closed polar cap `{h ≤ a}` around `-p`, and its interior,
-  the open polar cap `{h < a}`, contains `X \ V`;
-* `C = X \ int D` is the opposite closed polar cap `{h ≥ a}` around `p`, which is the closed
-  round ball of radius `√(4 (1 - a) / (1 + a))` in the stereographic coordinates from `-p`, so it
-  lies in `V`;
-* `D ∩ C` is the parallel `{h = a}`, the sphere of radius `R` in `U`-coordinates;
-* `D` and `C` are closed discs whose boundary spheres are both `D ∩ C`
-  (`TauCeti.exists_homeomorph_sublevel_sphereHeight_disk`), and gluing them recovers `Sⁿ`;
-* on the circle `S¹`, `U` and `V` are two open arcs, `D` and `C` are complementary closed arcs, and
-  `D ∩ C` consists of their two common endpoints.
+* $`D = \sigma^{-1}(\operatorname{closedBall}(0, R))` is the closed polar cap $`\{h \le a\}` around
+  $`-p`, and its interior, the open polar cap $`\{h < a\}`, contains $`X \setminus V`;
+* $`C = X \setminus \operatorname{int} D` is the opposite closed polar cap $`\{h \ge a\}` around
+  $`p`, which is the closed round ball of radius $`\sqrt{4 (1 - a) / (1 + a)}` in the stereographic
+  coordinates from $`-p`, so it lies in $`V`;
+* $`D \cap C` is the parallel $`\{h = a\}`, the sphere of radius $`R` in $`U`-coordinates;
+* $`D` and $`C` are closed discs whose boundary spheres are both $`D \cap C`
+  ({name}`TauCeti.exists_homeomorph_sublevel_sphereHeight_disk`), and gluing them recovers $`S^n`;
+* on the circle $`S^1`, $`U` and $`V` are two open arcs, $`D` and $`C` are complementary closed
+  arcs, and $`D \cap C` consists of their two common endpoints.
 
 ## References
 
-* J. Milnor, *Sommes de variétés différentiables et structures différentiables des sphères*,
+* J. Milnor, _Sommes de variétés différentiables et structures différentiables des sphères_,
   Bull. Soc. Math. France 87 (1959), 439–444, Theorem 1 and Corollary 1.
 -/
 
@@ -51,7 +54,7 @@ namespace TauCeti.Examples.TwoOpenCells
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {a : ℝ}
 
-/-- `D ∩ C` is the parallel `{h = a}`. -/
+/-- $`D \cap C` is the parallel $`\{h = a\}`. -/
 private theorem inter_compl_interior_setOf_sphereHeight_le (v : sphere (0 : E) 1) (ha : -1 < a)
     (ha' : a < 1) :
     {x | sphereHeight v x ≤ a} ∩ (interior {x | sphereHeight v x ≤ a})ᶜ =
@@ -103,10 +106,11 @@ example (p : sphere (0 : E) 1) (ha : -1 < a) (ha' : a < 1) :
   rw [inter_compl_interior_setOf_sphereHeight_le p ha ha',
     stereographic_symm_image_sphere p ha.le ha']
 
-/-- **`D` and `C` are closed discs glued along their boundary spheres.** `D = {h ≤ a}` and
-`C = X \ int D` are each homeomorphic to the closed unit ball of `ℝⁿ`, and each meets the other
-exactly in its boundary sphere, the parallel `{h = a}`. With the cover `D ∪ C = X`, these are the
-hypotheses of `TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`. -/
+/-- *$`D` and $`C` are closed discs glued along their boundary spheres.* $`D = \{h \le a\}` and
+$`C = X \setminus \operatorname{int} D` are each homeomorphic to the closed unit ball of
+$`\mathbb{R}^n`, and each meets the other exactly in its boundary sphere, the parallel $`\{h = a\}`.
+With the cover $`D \cup C = X`, these are the hypotheses of
+{name}`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`. -/
 theorem exists_homeomorph_closedBall_setOf_sphereHeight_le {n : ℕ}
     [Fact (finrank ℝ E = n + 1)] (p : sphere (0 : E) 1) (ha : -1 < a) (ha' : a < 1) :
     ∃ (eD : {x | sphereHeight p x ≤ a} ≃ₜ closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)
@@ -137,7 +141,7 @@ theorem exists_homeomorph_closedBall_setOf_sphereHeight_le {n : ℕ}
     -- `Homeomorph.setCongr` is the identity on points and `Homeomorph.ulift` is `ULift.down`.
     exact heC (Homeomorph.setCongr hC x)
 
-/-- **Gluing `D` and `C` gives `Sⁿ`.** `D` and `C = X \ int D` cover the sphere, so the two discs
+/-- *Gluing `D` and `C` gives `Sⁿ`.* `D` and `C = X \ int D` cover the sphere, so the two discs
 glue to `Sⁿ`. -/
 example {n : ℕ} [Fact (finrank ℝ E = n + 1)] (p : sphere (0 : E) 1) (ha : -1 < a)
     (ha' : a < 1) :
@@ -149,7 +153,7 @@ example {n : ℕ} [Fact (finrank ℝ E = n + 1)] (p : sphere (0 : E) 1) (ha : -1
     isOpen_interior.isClosed_compl
     (eq_univ_of_forall fun x ↦ (em (x ∈ interior _)).imp (interior_subset ·) id) eD eC heD heC
 
-/-- **The circle.** On `S¹`, `U` and `V` are two open arcs, and `D = {h ≤ a}` and
+/-- *The circle.* On `S¹`, `U` and `V` are two open arcs, and `D = {h ≤ a}` and
 `C = X \ int D` are two closed arcs meeting exactly in their two common endpoints. -/
 example (hE : finrank ℝ E = 2) (p : sphere (0 : E) 1) (ha : -1 < a) (ha' : a < 1) :
     ({x | sphereHeight p x ≤ a} ∩ (interior {x | sphereHeight p x ≤ a})ᶜ).ncard = 2 := by

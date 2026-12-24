@@ -9,16 +9,18 @@ public import Mathlib.AlgebraicTopology.Quasicategory.Nerve
 public import Mathlib.Tactic.Simproc.Factors
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.DescentIndex
 
+set_option doc.verso true
+
 /-!
 # Checks for the prime-chain index of cyclotomic descent
 
-The index at levels `1`, `4`, `6` and `12` is computed: it has one, four, eight and eleven
-vertices. Chains are maximal: `{1, 4}` is not a vertex at level `4`, as the chain through `1` also
-contains `2`, and at level `12` the chains have different lengths `{3, 6, 12}` and `{2, 6}`. The
-order is inclusion rather than divisibility: the vertices `{1}` and `{2}` at level `2` are
-incomparable. A vertex at level `12` containing the consecutive pair `3`, `6` is the chain
-`{3, 6, 12}`. The total definition of `primeChain` is also evaluated at degenerate arguments, and
-the nerve of the index is a quasicategory.
+The index at levels $`1`, $`4`, $`6` and $`12` is computed: it has one, four, eight and eleven
+vertices. Chains are maximal: $`\{1, 4\}` is not a vertex at level $`4`, as the chain through $`1`
+also contains $`2`, and at level $`12` the chains have different lengths $`\{3, 6, 12\}` and
+$`\{2, 6\}`. The order is inclusion rather than divisibility: the vertices $`\{1\}` and $`\{2\}` at
+level $`2` are incomparable. A vertex at level $`12` containing the consecutive pair $`3`, $`6` is
+the chain $`\{3, 6, 12\}`. The total definition of {forward}`TauCeti.CyclotomicIndex.primeChain` is
+also evaluated at degenerate arguments, and the nerve of the index is a quasicategory.
 -/
 
 public section

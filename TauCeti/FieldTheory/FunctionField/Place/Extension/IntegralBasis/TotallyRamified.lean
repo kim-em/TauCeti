@@ -11,21 +11,23 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.Ba
 import Mathlib.LinearAlgebra.Basis.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 
+set_option doc.verso true
+
 /-!
 # Integral generators at totally ramified places
 
-Let `P'` be a totally ramified place of a finite extension `F' / F`.  Every uniformizer at
-`P'` generates the integral closure of the valuation ring below `P'`.  Thus its powers form a
-local integral basis, not merely a basis of `F' / F`.
+Let $`P'` be a totally ramified place of a finite extension $`F' / F`.  Every uniformizer at
+$`P'` generates the integral closure of the valuation ring below $`P'`.  Thus its powers form a
+local integral basis, not merely a basis of $`F' / F`.
 
-The proof uses the distinct orders of the first `[F' : F]` powers of the uniformizer.  If an
+The proof uses the distinct orders of the first $`[F' : F]` powers of the uniformizer.  If an
 integral element is expanded in that basis, its order is the least order of a nonzero term.
 Since the order of the whole element is nonnegative, every coefficient is regular at the place
 below.  This is the local integral-basis input for computing differents from derivatives.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.1.15 and Theorem 3.5.10.
 -/
 

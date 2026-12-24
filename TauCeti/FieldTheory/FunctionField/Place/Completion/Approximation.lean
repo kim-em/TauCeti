@@ -7,24 +7,29 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Approximation
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak approximation in the completions
 
-Given finitely many distinct places `P i` of `F / k`, completed functions `x i ∈ F̂_{P i}` and
-prescribed orders `b i`, a single function `y ∈ F` agrees with every `x i` to order `b i` at
-`P i`. Each `x i` is first approximated by a function of `F` (density of `F` in `F̂_{P i}`,
-`TauCeti.Place.exists_sub_completionEmbedding_mem_filtration`), and these functions are then
-approximated simultaneously by weak approximation in `F` (`TauCeti.Place.exists_forall_ord_sub_eq`).
+Given finitely many distinct places $`P(i)` of $`F / k`, completed functions
+$`x i \in \hat{F}_{P i}` and prescribed orders $`b(i)`, a single function $`y \in F` agrees with
+every $`x(i)` to order $`b(i)` at $`P(i)`. Each $`x(i)` is first approximated by a function of $`F`
+(density of $`F` in $`\hat{F}_{P i}`,
+{name}`TauCeti.Place.exists_sub_completionEmbedding_mem_filtration`), and these functions are then
+approximated simultaneously by weak approximation in $`F`
+({name}`TauCeti.Place.exists_forall_ord_sub_eq`).
 
 ## Main results
 
-* `TauCeti.Place.exists_forall_sub_completionEmbedding_mem_filtration`: weak approximation in
-  the completions at finitely many distinct places.
+* {forward}`TauCeti.Place.exists_forall_sub_completionEmbedding_mem_filtration`: weak approximation
+  in the completions at finitely many distinct places.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.3.1.
 -/
 
@@ -34,9 +39,9 @@ namespace TauCeti.Place
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **Weak approximation in the completions.** Given finitely many distinct places `P i`,
-completed functions `x i` at them and prescribed orders `b i`, a single function `y` of `F`
-agrees with every `x i` to order `b i` at `P i`. -/
+/-- *Weak approximation in the completions.* Given finitely many distinct places $`P(i)`, completed
+functions $`x(i)` at them and prescribed orders $`b(i)`, a single function $`y` of {lean}`F` agrees
+with every $`x(i)` to order $`b(i)` at $`P(i)`. -/
 theorem exists_forall_sub_completionEmbedding_mem_filtration {ι : Type*} [Finite ι]
     {P : ι → Place k F} (hP : Function.Injective P) (x : ∀ i, (P i).Completion) (b : ι → ℤ) :
     ∃ y : F, ∀ i, x i - (P i).completionEmbedding y ∈ (P i).completionPlace.filtration (b i) := by

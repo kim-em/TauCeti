@@ -11,32 +11,37 @@ public import Mathlib.Data.ZMod.Defs
 public import Mathlib.RingTheory.Trace.Defs
 import Mathlib.FieldTheory.Finite.Trace
 import TauCeti.Algebra.BigOperators.Ring.PowerSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power sums over finite fields
 
-Let `F` be a finite field with `q` elements. Mathlib computes `∑ x, x ^ m = 0` for `m < q - 1`
-(`FiniteField.sum_pow_lt_card_sub_one`) and, for every `m ≠ 0`, shows that the sum is `-1` when
-`q - 1` divides `m` and `0` otherwise (`FiniteField.sum_pow_of_ne_zero`). This file deduces that
-for `m < 2 (q - 1)` the sum is `-1` at `m = q - 1` and `0` otherwise. Consequently the sum of the
-values of a polynomial of degree below `2 (q - 1)` is minus its coefficient of `X ^ (q - 1)`; this
-computes point counts of curves modulo the characteristic. The power sums also give two sums used
-for Jacobi and Gauss sums.
+Let $`F` be a finite field with $`q` elements. Mathlib computes $`\sum_x x^m = 0` for $`m < q - 1`
+({name}`FiniteField.sum_pow_lt_card_sub_one`) and, for every $`m \ne 0`, shows that the sum is $`-1`
+when $`q - 1` divides $`m` and $`0` otherwise ({name}`FiniteField.sum_pow_of_ne_zero`). This file
+deduces that for $`m < 2(q - 1)` the sum is $`-1` at $`m = q - 1` and $`0` otherwise. Consequently
+the sum of the values of a polynomial of degree below $`2(q - 1)` is minus its coefficient of
+$`X^{q - 1}`; this computes point counts of curves modulo the characteristic. The power sums also
+give two sums used for Jacobi and Gauss sums.
 
 ## Main results
 
-* `TauCeti.FiniteField.sum_pow_of_lt`: `∑ x, x ^ m = if m = q - 1 then -1 else 0` for
-  `m < 2 (q - 1)`.
-* `TauCeti.FiniteField.sum_eval_of_natDegree_lt`: `∑ x, g(x) = -g.coeff (q - 1)` for a polynomial
-  `g` of degree below `2 (q - 1)`.
-* `TauCeti.FiniteField.injective_iff_sum_pow`: a map `a : F → F` is injective exactly when
-  `∑ c, a c ^ t = 0` for `t < q - 1` and `∑ c, a c ^ (q - 1) ≠ 0` (Lidl and Niederreiter,
-  *Finite Fields*, 2nd ed., Lemma 7.3, p. 349, with the weaker last condition).
-* `TauCeti.FiniteField.sum_pow_mul_one_sub_pow`: `∑ y, y ^ (q - 2) (1 - y) ^ n = n` for
-  `n ≤ q - 1`.
-* `TauCeti.FiniteField.sum_pow_mul_trace`: `∑ x, x ^ (q - 2) Tr(x) = -1`, where `Tr` is the trace
-  to the prime field `𝔽_p`. Since `x ^ (q - 2) = x⁻¹` for `x ≠ 0` and `Tr(0) = 0`, this is
-  `∑ x⁻¹ Tr(x) = -1`.
+* {forward}`TauCeti.FiniteField.sum_pow_of_lt`:
+  $`\sum_x x^m = (\text{if } m = q - 1 \text{ then } -1 \text{ else } 0)` for $`m < 2(q - 1)`.
+* {forward}`TauCeti.FiniteField.sum_eval_of_natDegree_lt`:
+  $`\sum_x g(x) = -\operatorname{coeff}(g, q - 1)` for a polynomial $`g` of degree below
+  $`2(q - 1)`.
+* {forward}`TauCeti.FiniteField.injective_iff_sum_pow`: a map $`a : F \to F` is injective exactly
+  when $`\sum_c a(c)^t = 0` for $`t < q - 1` and $`\sum_c a(c)^{q - 1} \ne 0` (Lidl and
+  Niederreiter, _Finite Fields_, 2nd ed., Lemma 7.3, p. 349, with the weaker last condition).
+* {forward}`TauCeti.FiniteField.sum_pow_mul_one_sub_pow`: $`\sum_y y^{q - 2} (1 - y)^n = n` for
+  $`n \le q - 1`.
+* {forward}`TauCeti.FiniteField.sum_pow_mul_trace`: $`\sum_x x^{q - 2} \operatorname{Tr}(x) = -1`,
+  where $`\operatorname{Tr}` is the trace to the prime field $`\mathbb{F}_p`. Since
+  $`x^{q - 2} = x^{-1}` for $`x \ne 0` and $`\operatorname{Tr}(0) = 0`, this is
+  $`\sum x^{-1} \operatorname{Tr}(x) = -1`.
 -/
 
 public section
@@ -49,7 +54,7 @@ namespace FiniteField
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- The power sums `∑ x, x ^ m` of a finite field of cardinality `q`, for `m < 2 (q - 1)`. -/
+/-- The power sums $`\sum_x x^m` of a finite field of cardinality $`q`, for $`m < 2(q - 1)`. -/
 theorem sum_pow_of_lt {m : ℕ} (hm' : m < 2 * (Fintype.card F - 1)) :
     ∑ x : F, x ^ m = if m = Fintype.card F - 1 then -1 else 0 := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -65,9 +70,9 @@ theorem sum_pow_of_lt {m : ℕ} (hm' : m < 2 * (Fintype.card F - 1)) :
     · nlinarith
   rw [hk, hk1, mul_one]
 
-/-- The sum of the values of a polynomial `g` of degree below `2 (q - 1)` over a finite field with
-`q` elements is `-g.coeff (q - 1)`: of the power sums `∑ x, x ^ m` with `m < 2 (q - 1)`, only the
-one with `m = q - 1` is nonzero, and it is `-1`. -/
+/-- The sum of the values of a polynomial {lean}`g` of degree below $`2(q - 1)` over a finite field
+with $`q` elements is $`-\operatorname{coeff}(g, q - 1)`: of the power sums $`\sum_x x^m` with
+$`m < 2(q - 1)`, only the one with $`m = q - 1` is nonzero, and it is $`-1`. -/
 theorem sum_eval_of_natDegree_lt {g : Polynomial F}
     (hg : g.natDegree < 2 * (Fintype.card F - 1)) :
     ∑ x : F, g.eval x = -g.coeff (Fintype.card F - 1) := by
@@ -79,9 +84,9 @@ theorem sum_eval_of_natDegree_lt {g : Polynomial F}
   · intro m hm hm'
     rw [sum_pow_of_lt (mem_range.1 hm), ite_eq_right hm', mul_zero]
 
-/-- **Power sum criterion** for injectivity: a map `a` of a finite field with `q` elements to
-itself is injective exactly when `∑ c, a c ^ t = 0` for `t < q - 1` and
-`∑ c, a c ^ (q - 1) ≠ 0`. -/
+/-- *Power sum criterion* for injectivity: a map {lean}`a` of a finite field with $`q` elements to
+itself is injective exactly when $`\sum_c a(c)^t = 0` for $`t < q - 1` and
+$`\sum_c a(c)^{q - 1} \ne 0`. -/
 theorem injective_iff_sum_pow {a : F → F} :
     Function.Injective a ↔ (∀ t < Fintype.card F - 1, ∑ c, a c ^ t = 0) ∧
       ∑ c, a c ^ (Fintype.card F - 1) ≠ 0 := by
@@ -104,7 +109,7 @@ theorem injective_iff_sum_pow {a : F → F} :
     rw [← Finset.sum_sub_pow_eq_sum_pow_of_sum_pow_eq_zero univ h0 b]
     simp [h1']
 
-/-- The finite-field sum `∑ y, y ^ (q - 2) (1 - y) ^ n` equals `n` for `n ≤ q - 1`. -/
+/-- The finite-field sum $`\sum_y y^{q - 2} (1 - y)^n` equals {lean}`n` for $`n \le q - 1`. -/
 theorem sum_pow_mul_one_sub_pow {n : ℕ} (hn : n ≤ Fintype.card F - 1) :
     ∑ y : F, y ^ (Fintype.card F - 2) * (1 - y) ^ n = n := by
   have hq := Fintype.one_lt_card (α := F)
@@ -129,9 +134,9 @@ theorem sum_pow_mul_one_sub_pow {n : ℕ} (hn : n ≤ Fintype.card F - 1) :
     rw [Nat.choose_eq_zero_of_lt (by omega)]
     simp
 
-/-- `∑ x, x ^ (q - 2) Tr(x) = -1` for the trace `Tr` to the prime field. Since
-`x ^ (q - 2) = x⁻¹` for `x ≠ 0` and the `x = 0` term vanishes as `Tr(0) = 0`, this is
-`∑ x, x⁻¹ Tr(x) = -1`. -/
+/-- $`\sum_x x^{q - 2} \operatorname{Tr}(x) = -1` for the trace $`\operatorname{Tr}` to the prime
+field. Since $`x^{q - 2} = x^{-1}` for $`x \ne 0` and the $`x = 0` term vanishes as
+$`\operatorname{Tr}(0) = 0`, this is $`\sum_x x^{-1} \operatorname{Tr}(x) = -1`. -/
 theorem sum_pow_mul_trace {p : ℕ} [hp : Fact p.Prime] [Algebra (ZMod p) F] :
     ∑ x : F, x ^ (Fintype.card F - 2) * algebraMap (ZMod p) F (Algebra.trace (ZMod p) F x) =
       -1 := by

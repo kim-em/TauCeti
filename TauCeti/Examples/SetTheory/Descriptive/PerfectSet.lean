@@ -8,18 +8,21 @@ module
 import Mathlib.Analysis.Real.Cardinality
 import TauCeti.SetTheory.Descriptive.PerfectSet
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the perfect set theorem for analytic sets
 
 These examples exercise the perfect set theorem for analytic sets on concrete spaces:
 
-* the projection to `ℝ` of a closed subset of `ℝ × (ℕ → ℕ)`, an analytic set that need not be
-  Borel, contains a Cantor copy and has `𝔠` points as soon as it is uncountable, and its pairs of
-  distinct points form an analytic subset of `ℝ × ℝ`;
-* the closed equivalence relation `|x| = |y|` on `ℝ`, the kernel of the absolute value, has a
-  Cantor antichain and continuum many classes, since the absolute value has uncountable range;
-* the kernel of a constant map on `ℝ` is the universal relation, with a single class and not
-  continuum many, since a constant map has countable range.
+* the projection to $`\mathbb{R}` of a closed subset of
+  $`\mathbb{R} \times (\mathbb{N} \to \mathbb{N})`, an analytic set that need not be Borel, contains
+  a Cantor copy and has $`\mathfrak{c}` points as soon as it is uncountable, and its pairs of
+  distinct points form an analytic subset of $`\mathbb{R} \times \mathbb{R}`;
+* the closed equivalence relation $`|x| = |y|` on $`\mathbb{R}`, the kernel of the absolute value,
+  has a Cantor antichain and continuum many classes, since the absolute value has uncountable range;
+* the kernel of a constant map on $`\mathbb{R}` is the universal relation, with a single class and
+  not continuum many, since a constant map has countable range.
 -/
 
 open Set Cardinal MeasureTheory

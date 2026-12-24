@@ -8,6 +8,8 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Splitting.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Equiv
 
+set_option doc.verso true
+
 /-!
 # Complete splitting under field isomorphisms
 

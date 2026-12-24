@@ -20,31 +20,41 @@ import TauCeti.NumberTheory.Cyclotomic.ModularCharacter
 import TauCeti.NumberTheory.Cyclotomic.Surjectivity
 import TauCeti.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic character of an absolute Galois group
 
-The character `localCyclotomicCharacter p K` records the action of
-`Field.absoluteGaloisGroup K` on roots of unity of `p`-power order in an algebraic closure.
-It is Mathlib's cyclotomic character restricted from ring automorphisms to the Galois group.
-The pointwise equation fixes this choice of character for later arithmetic comparisons.
-Its bundled form `continuousLocalCyclotomicCharacter p K` is the continuous homomorphism that the
-twisted coefficients `TauCeti.ZModTwist` and the prescription property
-`TauCeti.HasPrescriptionProperty` take. It factors through the topological abelianization as
-`abelianizedLocalCyclotomicCharacter p K`, which is how it is evaluated on Artin symbols.
-The character is natural along field extensions (`localCyclotomicCharacter_mapOfAlgebra`,
-`continuousLocalCyclotomicCharacter_comp_mapOfAlgebra`, `localCyclotomicCharacter_map`), so the
-image of `G_L` lies in that of `G_K` for every extension `L/K`
-(`range_localCyclotomicCharacter_le_range`).
+The character {forward}`TauCeti.localCyclotomicCharacter` of $`p` and $`K` records the action of
+`Field.absoluteGaloisGroup K` on roots of unity of $`p`-power order in an algebraic closure. It is
+Mathlib's cyclotomic character restricted from ring automorphisms to the Galois group. The pointwise
+equation fixes this choice of character for later arithmetic comparisons. Its bundled form
+{forward}`TauCeti.continuousLocalCyclotomicCharacter` of $`p` and $`K` is the continuous
+homomorphism that the twisted coefficients
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.ZModTwist")}`TauCeti.ZModTwist` and
+the prescription property
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Basic")}`TauCeti.HasPrescriptionProperty`
+take. It factors through the topological abelianization as
+{forward}`TauCeti.abelianizedLocalCyclotomicCharacter` of $`p` and $`K`, which is how it is
+evaluated on Artin symbols. The character is natural along field extensions
+({forward (full := TauCeti.localCyclotomicCharacter_mapOfAlgebra)}`localCyclotomicCharacter_mapOfAlgebra`,
+{forward (full := TauCeti.continuousLocalCyclotomicCharacter_comp_mapOfAlgebra)}`continuousLocalCyclotomicCharacter_comp_mapOfAlgebra`,
+{forward (full := TauCeti.localCyclotomicCharacter_map)}`localCyclotomicCharacter_map`), so the
+image of $`G_L` lies in that of $`G_K` for every extension $`L/K`
+({forward (full := TauCeti.range_localCyclotomicCharacter_le_range)}`range_localCyclotomicCharacter_le_range`).
 
-For `N` nonzero in `K`, `localModularCyclotomicCharacter K N` is the companion character mod `N`:
-Mathlib's `modularCyclotomicCharacter` on `G_K`, the action on the `N`-th roots of unity, with its
-power equation, its uniqueness, continuity for the Krull topology, its open kernel (the fixing
-subgroup of `K(ζ)` for a primitive `N`-th root of unity `ζ`), compatibility with reduction to a
-divisor of `N`, and surjectivity when the `N`-th cyclotomic polynomial is irreducible over `K`.
-For `N = p ^ k` it is the reduction of `localCyclotomicCharacter p K` modulo `p ^ k`
-(`toZModPow_localCyclotomicCharacter`, and on units
-`unitsToZModPow_comp_localCyclotomicCharacter`).
+For $`N` nonzero in $`K`, {forward}`TauCeti.localModularCyclotomicCharacter` of $`K` and $`N` is the
+companion character mod $`N`: Mathlib's {name}`modularCyclotomicCharacter` on $`G_K`, the action on
+the $`N`-th roots of unity, with its power equation, its uniqueness, continuity for the Krull
+topology, its open kernel (the fixing subgroup of $`K(\zeta)` for a primitive $`N`-th root of unity
+$`\zeta`), compatibility with reduction to a divisor of $`N`, and surjectivity when the $`N`-th
+cyclotomic polynomial is irreducible over $`K`. For $`N = p^k` it is the reduction of
+`localCyclotomicCharacter p K` modulo $`p^k`
+({forward (full := TauCeti.toZModPow_localCyclotomicCharacter)}`toZModPow_localCyclotomicCharacter`,
+and on units
+{forward (full := TauCeti.unitsToZModPow_comp_localCyclotomicCharacter)}`unitsToZModPow_comp_localCyclotomicCharacter`).
 -/
 
 public section
@@ -53,7 +63,7 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K]
 
-/-- The `p`-adic cyclotomic character on the absolute Galois group of `K`. -/
+/-- The {lean}`p`-adic cyclotomic character on the absolute Galois group of {lean}`K`. -/
 noncomputable def localCyclotomicCharacter :
     Field.absoluteGaloisGroup K →* ℤ_[p]ˣ :=
   (cyclotomicCharacter (AlgebraicClosure K) p).comp
@@ -68,13 +78,13 @@ theorem localCyclotomicCharacter_apply (σ : Field.absoluteGaloisGroup K) :
   (rfl)
 
 /-- The cyclotomic character is continuous for the Krull topology on the absolute
-Galois group and the `p`-adic topology on the units. -/
+Galois group and the {lean}`p`-adic topology on the units. -/
 theorem localCyclotomicCharacter_continuous :
     Continuous (localCyclotomicCharacter p K) := by
   exact cyclotomicCharacter.continuous p K (AlgebraicClosure K)
 
-/-- The `p`-adic cyclotomic character on the absolute Galois group of `K`, as a continuous
-homomorphism. -/
+/-- The {lean}`p`-adic cyclotomic character on the absolute Galois group of {lean}`K`, as a
+continuous homomorphism. -/
 noncomputable def continuousLocalCyclotomicCharacter :
     Field.absoluteGaloisGroup K →ₜ* ℤ_[p]ˣ :=
   ⟨localCyclotomicCharacter p K, localCyclotomicCharacter_continuous p K⟩
@@ -85,14 +95,15 @@ theorem continuousLocalCyclotomicCharacter_apply (σ : Field.absoluteGaloisGroup
     continuousLocalCyclotomicCharacter p K σ = localCyclotomicCharacter p K σ :=
   (rfl)
 
-/-- The `p`-adic cyclotomic character on the topological abelianization of the absolute Galois
-group of `K`, through which the cyclotomic character factors since `ℤ_[p]ˣ` is commutative. -/
+/-- The {lean}`p`-adic cyclotomic character on the topological abelianization of the absolute Galois
+group of {lean}`K`, through which the cyclotomic character factors since $`\mathbb{Z}_p^x` is
+commutative. -/
 noncomputable def abelianizedLocalCyclotomicCharacter :
     Field.absoluteGaloisGroupAbelianization K →ₜ* ℤ_[p]ˣ :=
   TopologicalAbelianization.lift (continuousLocalCyclotomicCharacter p K)
 
-/-- On the class of `σ`, the abelianized cyclotomic character is the cyclotomic character
-of `σ`. -/
+/-- On the class of {lean}`σ`, the abelianized cyclotomic character is the cyclotomic character
+of {lean}`σ`. -/
 @[simp]
 theorem abelianizedLocalCyclotomicCharacter_mk (σ : Field.absoluteGaloisGroup K) :
     abelianizedLocalCyclotomicCharacter p K (σ : Field.absoluteGaloisGroupAbelianization K) =
@@ -104,8 +115,8 @@ section Naturality
 variable (L : Type*) [Field L] [Algebra K L] [Algebra (AlgebraicClosure K) (AlgebraicClosure L)]
   [IsScalarTower K (AlgebraicClosure K) (AlgebraicClosure L)]
 
-/-- **The cyclotomic character along a field extension.** The cyclotomic character of
-`g ∈ G_L` is that of its image `Field.absoluteGaloisGroup.mapOfAlgebra K L g` in `G_K`. -/
+/-- *The cyclotomic character along a field extension.* The cyclotomic character of
+$`g \in G_L` is that of its image {lean}`Field.absoluteGaloisGroup.mapOfAlgebra K L g` in $`G_K`. -/
 theorem localCyclotomicCharacter_mapOfAlgebra (g : Field.absoluteGaloisGroup L) :
     localCyclotomicCharacter p K (Field.absoluteGaloisGroup.mapOfAlgebra K L g) =
       localCyclotomicCharacter p L g := by
@@ -115,9 +126,9 @@ theorem localCyclotomicCharacter_mapOfAlgebra (g : Field.absoluteGaloisGroup L) 
     (fun _ x _ ↦ (absoluteGaloisGroup_mapOfAlgebra_commutes K L g x).symm)
     fun H i ↦ let ⟨_, hζ⟩ := H i; hζ.exists_isPrimitiveRoot_of_isSepClosed K).symm
 
-/-- **The continuous cyclotomic character along a field extension**: precomposed with
-`Field.absoluteGaloisGroup.mapOfAlgebra K L : G_L → G_K`, the cyclotomic character of `G_K` is
-that of `G_L`. -/
+/-- *The continuous cyclotomic character along a field extension*: precomposed with
+{lean}`Field.absoluteGaloisGroup.mapOfAlgebra K L`, from $`G_L` to $`G_K`, the cyclotomic character
+of $`G_K` is that of $`G_L`. -/
 @[simp]
 theorem continuousLocalCyclotomicCharacter_comp_mapOfAlgebra :
     (continuousLocalCyclotomicCharacter p K).comp (Field.absoluteGaloisGroup.mapOfAlgebra K L) =
@@ -132,8 +143,8 @@ section Map
 
 variable {K} {L : Type*} [Field L]
 
-/-- **The cyclotomic character along a field embedding** `f : K →+* L`: the cyclotomic character
-of `g ∈ G_L` is that of its image `Field.absoluteGaloisGroup.map f g` in `G_K`. -/
+/-- *The cyclotomic character along a field embedding* {lean}`f : K →+* L`: the cyclotomic character
+of $`g \in G_L` is that of its image {lean}`Field.absoluteGaloisGroup.map f g` in $`G_K`. -/
 theorem localCyclotomicCharacter_map (f : K →+* L) (g : Field.absoluteGaloisGroup L) :
     localCyclotomicCharacter p K (Field.absoluteGaloisGroup.map f g) =
       localCyclotomicCharacter p L g :=
@@ -146,7 +157,7 @@ end Map
 
 variable (L : Type*) [Field L] [Algebra K L]
 
-/-- **The cyclotomic image of `G_L` lies in that of `G_K`** for any field extension `L/K`. -/
+/-- *The cyclotomic image of $`G_L` lies in that of $`G_K`* for any field extension $`L/K`. -/
 theorem range_localCyclotomicCharacter_le_range :
     (localCyclotomicCharacter p L).range ≤ (localCyclotomicCharacter p K).range := by
   rintro _ ⟨g, rfl⟩
@@ -167,23 +178,24 @@ section Modular
 
 variable (N : ℕ) [NeZero (N : K)]
 
-/-- The cyclotomic character mod `N` on the absolute Galois group of `K`, its action on the
-`N`-th roots of unity in `AlgebraicClosure K`. -/
+/-- The cyclotomic character mod {lean}`N` on the absolute Galois group of {lean}`K`, its action on
+the {lean}`N`-th roots of unity in {lean}`AlgebraicClosure K`. -/
 noncomputable def localModularCyclotomicCharacter : Field.absoluteGaloisGroup K →* (ZMod N)ˣ :=
   haveI : NeZero N := .of_neZero_natCast K
   (modularCyclotomicCharacter (AlgebraicClosure K)
     (HasEnoughRootsOfUnity.natCard_rootsOfUnity (AlgebraicClosure K) N)).comp
     (MulSemiringAction.toRingAut Gal(AlgebraicClosure K/K) (AlgebraicClosure K))
 
-/-- The cyclotomic character mod `N` at `σ` is Mathlib's `modularCyclotomicCharacter` at `σ`
-viewed as a ring automorphism of `AlgebraicClosure K`. -/
+/-- The cyclotomic character mod {lean}`N` at {lean}`σ` is Mathlib's
+{name}`modularCyclotomicCharacter` at {lean}`σ` viewed as a ring automorphism of
+{lean}`AlgebraicClosure K`. -/
 theorem localModularCyclotomicCharacter_apply (σ : Field.absoluteGaloisGroup K) :
     haveI : NeZero N := .of_neZero_natCast K
     localModularCyclotomicCharacter K N σ = modularCyclotomicCharacter (AlgebraicClosure K)
       (HasEnoughRootsOfUnity.natCard_rootsOfUnity (AlgebraicClosure K) N) σ.toRingEquiv :=
   (rfl)
 
-/-- `σ ζ = ζ ^ χ_N(σ)` for every `N`-th root of unity `ζ`. -/
+/-- $`\sigma \zeta = \zeta^{\chi}_N(\sigma)` for every {lean}`N`-th root of unity {lean}`ζ`. -/
 theorem localModularCyclotomicCharacter_spec (σ : Field.absoluteGaloisGroup K)
     {ζ : (AlgebraicClosure K)ˣ} (hζ : ζ ∈ rootsOfUnity N (AlgebraicClosure K)) :
     σ.toRingEquiv ζ = ζ ^ (localModularCyclotomicCharacter K N σ : ZMod N).val := by
@@ -191,7 +203,8 @@ theorem localModularCyclotomicCharacter_spec (σ : Field.absoluteGaloisGroup K)
   rw [localModularCyclotomicCharacter_apply]
   exact modularCyclotomicCharacter.spec _ _ σ.toRingEquiv hζ
 
-/-- If `σ ζ = ζ ^ c` for every `N`-th root of unity `ζ`, then `c = χ_N(σ)`. -/
+/-- If $`\sigma \zeta = \zeta^c` for every {lean}`N`-th root of unity $`\zeta`, then
+$`c = \chi_N(\sigma)`. -/
 theorem localModularCyclotomicCharacter_unique (σ : Field.absoluteGaloisGroup K) {c : ZMod N}
     (hc : ∀ ζ ∈ rootsOfUnity N (AlgebraicClosure K), σ.toRingEquiv ζ = ζ ^ c.val) :
     c = localModularCyclotomicCharacter K N σ := by
@@ -199,20 +212,20 @@ theorem localModularCyclotomicCharacter_unique (σ : Field.absoluteGaloisGroup K
   rw [localModularCyclotomicCharacter_apply]
   exact modularCyclotomicCharacter.unique _ _ σ.toRingEquiv hc
 
-/-- The cyclotomic character mod `N` is continuous for the Krull topology. -/
+/-- The cyclotomic character mod {lean}`N` is continuous for the Krull topology. -/
 theorem continuous_localModularCyclotomicCharacter :
     Continuous (localModularCyclotomicCharacter K N) :=
   haveI : NeZero N := .of_neZero_natCast K
   modularCyclotomicCharacter.continuous _
 
-/-- The kernel of the cyclotomic character mod `N` is open in the Krull topology. -/
+/-- The kernel of the cyclotomic character mod {lean}`N` is open in the Krull topology. -/
 theorem isOpen_ker_localModularCyclotomicCharacter :
     IsOpen ((localModularCyclotomicCharacter K N).ker : Set (Field.absoluteGaloisGroup K)) :=
   (continuous_localModularCyclotomicCharacter K N).isOpen_preimage _ (isOpen_discrete {1})
 
 variable {N} in
-/-- Reducing the cyclotomic character mod `M` modulo a divisor `N` of `M` gives the cyclotomic
-character mod `N`. -/
+/-- Reducing the cyclotomic character mod {lean}`M` modulo a divisor {lean}`N` of {lean}`M` gives
+the cyclotomic character mod {lean}`N`. -/
 @[simp]
 theorem unitsMap_localModularCyclotomicCharacter {M : ℕ} [NeZero (M : K)] (h : N ∣ M)
     (σ : Field.absoluteGaloisGroup K) :
@@ -224,8 +237,8 @@ theorem unitsMap_localModularCyclotomicCharacter {M : ℕ} [NeZero (M : K)] (h :
   exact modularCyclotomicCharacter.unitsMap h _ _ _
 
 variable {p} in
-/-- Reducing the `p`-adic cyclotomic character modulo `p ^ k` gives the cyclotomic character
-mod `p ^ k`. -/
+/-- Reducing the {lean}`p`-adic cyclotomic character modulo $`p^k` gives the cyclotomic character
+mod $`p^k`. -/
 theorem toZModPow_localCyclotomicCharacter {k : ℕ} [NeZero ((p ^ k : ℕ) : K)]
     (σ : Field.absoluteGaloisGroup K) :
     PadicInt.toZModPow k (localCyclotomicCharacter p K σ : ℤ_[p]) =
@@ -241,8 +254,8 @@ theorem toZModPow_localCyclotomicCharacter {k : ℕ} [NeZero ((p ^ k : ℕ) : K)
     cyclotomicCharacter.toZModPow]
 
 variable {p} in
-/-- Reducing the `p`-adic cyclotomic character modulo `p ^ k` on units gives the cyclotomic
-character mod `p ^ k`. -/
+/-- Reducing the {lean}`p`-adic cyclotomic character modulo $`p^k` on units gives the cyclotomic
+character mod $`p^k`. -/
 @[simp]
 theorem unitsToZModPow_comp_localCyclotomicCharacter (k : ℕ) [NeZero ((p ^ k : ℕ) : K)] :
     (PadicInt.unitsToZModPow (p := p) k : ℤ_[p]ˣ →* (ZMod (p ^ k))ˣ).comp
@@ -253,8 +266,8 @@ theorem unitsToZModPow_comp_localCyclotomicCharacter (k : ℕ) [NeZero ((p ^ k :
 
 open IntermediateField in
 variable {N} in
-/-- The kernel of the cyclotomic character mod `N` fixes exactly `K(ζ)` for a primitive `N`-th root
-of unity `ζ` of `AlgebraicClosure K`. -/
+/-- The kernel of the cyclotomic character mod {lean}`N` fixes exactly $`K(\zeta)` for a primitive
+{lean}`N`-th root of unity {lean}`ζ` of {lean}`AlgebraicClosure K`. -/
 theorem ker_localModularCyclotomicCharacter_eq_fixingSubgroup {ζ : AlgebraicClosure K}
     (hζ : IsPrimitiveRoot ζ N) :
     (localModularCyclotomicCharacter K N).ker = K⟮ζ⟯.fixingSubgroup := by
@@ -270,8 +283,8 @@ theorem ker_localModularCyclotomicCharacter_eq_fixingSubgroup {ζ : AlgebraicClo
   rw [hζ.autToPow_eq_modularCyclotomicCharacter N K σ, localModularCyclotomicCharacter_apply]
 
 variable {K N} in
-/-- If the `N`-th cyclotomic polynomial is irreducible over `K`, the cyclotomic character mod `N`
-of `G_K` is surjective. -/
+/-- If the {lean}`N`-th cyclotomic polynomial is irreducible over {lean}`K`, the cyclotomic
+character mod {lean}`N` of $`G_K` is surjective. -/
 theorem surjective_localModularCyclotomicCharacter_of_irreducible
     (hirr : Irreducible (Polynomial.cyclotomic N K)) :
     Function.Surjective (localModularCyclotomicCharacter K N) := by

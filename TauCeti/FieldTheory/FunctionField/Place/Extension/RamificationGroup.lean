@@ -10,74 +10,79 @@ public import TauCeti.FieldTheory.FunctionField.Place.Filtration
 public import TauCeti.Algebra.Group.Subgroup.FiniteFiltration
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 import TauCeti.RingTheory.LocalRing.RamificationGroup.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The higher ramification groups of a place
 
-Let `F' / F` be an extension of fields, `k` a subfield of `F`, and `P` a place of `F' / k`.  An
-automorphism of `F'` over `F` fixing `P` acts on the valuation ring `𝒪_P`, and the **`i`-th
-ramification group** of `P` collects those automorphisms whose action on `𝒪_P` is the identity to
-order `i + 1`:
+Let $`F' / F` be an extension of fields, $`k` a subfield of $`F`, and $`P` a place of $`F' / k`. An
+automorphism of $`F'` over $`F` fixing $`P` acts on the valuation ring $`\mathcal{O}_P`, and the
+*$`i`-th ramification group* of $`P` collects those automorphisms whose action on $`\mathcal{O}_P`
+is the identity to order $`i + 1`:
 
-`G_i(P) = {σ ∈ G_Z(P) | ord_P (σ z - z) ≥ i + 1 for every z ∈ 𝒪_P}`.
+$`G_i(P) = \{\sigma \in G_Z(P) \mid \operatorname{ord}_P(\sigma z - z) \ge i + 1 \text{ for every } z \in \mathcal{O}_P\}`.
 
-At `i = 0` this is the condition that `σ` act trivially on the residue field, so `G_0(P)` is the
-inertia group; the groups then decrease, are normal in the decomposition group, and meet in the
-trivial group.  This is the lower numbering, and no completion is taken.  The groups are the
-generic ramification filtration `TauCeti.IsLocalRing.ramificationGroup` of the decomposition group
-acting on the valuation ring `𝒪_P`; the condition above reads it off the order filtration of `F'`
-at `P` built in `TauCeti/FieldTheory/FunctionField/Place/Filtration.lean`.
+At $`i = 0` this is the condition that $`\sigma` act trivially on the residue field, so $`G_0(P)` is
+the inertia group; the groups then decrease, are normal in the decomposition group, and meet in the
+trivial group. This is the lower numbering, and no completion is taken. The groups are the generic
+ramification filtration {name}`TauCeti.IsLocalRing.ramificationGroup` of the decomposition group
+acting on the valuation ring $`\mathcal{O}_P`; the condition above reads it off the order filtration
+of $`F'` at $`P` built in {module}`TauCeti.FieldTheory.FunctionField.Place.Filtration`.
 
-The structure of the successive quotients comes from a single map.  Fix a uniformizer `t` at `P`.
-For `σ ∈ G_{i+1}(P)` the function `z ↦ (σ z - z) / t^{i+2}` takes values in `𝒪_P`, and reducing it
-at `P` gives a function `𝒪_P → F'_P`; the resulting
-`TauCeti.Place.ramificationResidueHom` is a group homomorphism from `G_{i+1}(P)` to the *additive*
-group of such functions, and its kernel is exactly `G_{i+2}(P)`.  Its being a homomorphism is
-where the hypothesis `i + 1 ≥ 1` enters: an automorphism in `G_1(P)` moves `t` by a unit
-congruent to `1` at `P`, and one in `G_0(P)` does not move residues at all, so the two error terms
-produced by expanding `(στ) z - z` disappear on reduction.
+The structure of the successive quotients comes from a single map. Fix a uniformizer $`t` at $`P`.
+For $`\sigma \in G_{i+1}(P)` the function $`z \mapsto (\sigma z - z) / t^{i+2}` takes values in
+$`\mathcal{O}_P`, and reducing it at $`P` gives a function $`\mathcal{O}_P \to F'_P`; the resulting
+{forward}`TauCeti.Place.ramificationResidueHom` is a group homomorphism from $`G_{i+1}(P)` to the
+_additive_ group of such functions, and its kernel is exactly $`G_{i+2}(P)`. Its being a
+homomorphism is where the hypothesis $`i + 1 \ge 1` enters: an automorphism in $`G_1(P)` moves $`t`
+by a unit congruent to $`1` at $`P`, and one in $`G_0(P)` does not move residues at all, so the two
+error terms produced by expanding $`(\sigma\tau) z - z` disappear on reduction.
 
-Consequently every quotient `G_{i+1}(P) / G_{i+2}(P)` embeds in the additive group of functions
-from `𝒪_P` to the residue field: it is abelian (see
-`TauCeti.IsLocalRing.commutator_ramificationGroup_le` via `TauCeti.Place.ramificationGroup_def`),
-and in characteristic `p` it is killed by `p`.
-In characteristic zero, the torsion-freeness of `G_{i+1}(P) / G_{i+2}(P)` and the triviality of a
-finite `G_1(P)` are proved for the valuation ring `𝒪_P` in
-`TauCeti.IsLocalRing.isMulTorsionFree_ramificationGroupGraded` and
-`TauCeti.IsLocalRing.ramificationGroup_one_eq_bot_of_charZero`.
+Consequently every quotient $`G_{i+1}(P) / G_{i+2}(P)` embeds in the additive group of functions
+from $`\mathcal{O}_P` to the residue field: it is abelian (see
+{name}`TauCeti.IsLocalRing.commutator_ramificationGroup_le` via
+{forward}`TauCeti.Place.ramificationGroup_def`), and in characteristic $`p` it is killed by $`p`. In
+characteristic zero, the torsion-freeness of $`G_{i+1}(P) / G_{i+2}(P)` and the triviality of a
+finite $`G_1(P)` are proved for the valuation ring $`\mathcal{O}_P` in
+{name}`TauCeti.IsLocalRing.isMulTorsionFree_ramificationGroupGraded` and
+{name}`TauCeti.IsLocalRing.ramificationGroup_one_eq_bot_of_charZero`.
 
 This is Stichtenoth, Definition 3.8.4 and Proposition 3.8.5.  Nothing here consumes perfectness of
-the residue fields; the complementary statement that `G_0(P) / G_1(P)` is cyclic (of order prime
+the residue fields; the complementary statement that $`G_0(P) / G_1(P)` is cyclic (of order prime
 to the characteristic when it is positive) needs the residue extension to be separable, and is
-proved in `TauCeti/FieldTheory/FunctionField/Place/Extension/TameInertia.lean`.
+proved in {module -checked}`TauCeti.FieldTheory.FunctionField.Place.Extension.TameInertia`.
 
 ## Main definitions
 
-* `TauCeti.Place.ramificationGroup`: the `i`-th ramification group of a place, a subgroup of the
-  decomposition group; `TauCeti.Place.ramificationGroup_def` is its definition as a local-ring
-  ramification group, and `TauCeti.Place.mem_ramificationGroup_iff` its membership in terms of the
-  order filtration.
-* `TauCeti.Place.ramificationResidueHom`: for a uniformizer `t` at `P`, the homomorphism
-  `σ ↦ (z ↦ ((σ z - z) / t^{i+2})(P))` from `G_{i+1}(P)` to the additive group of functions
-  `𝒪_P → F'_P`.
+* {forward}`TauCeti.Place.ramificationGroup`: the $`i`-th ramification group of a place, a subgroup
+  of the decomposition group; {forward}`TauCeti.Place.ramificationGroup_def` is its definition as a
+  local-ring ramification group, and {forward}`TauCeti.Place.mem_ramificationGroup_iff` its
+  membership in terms of the order filtration.
+* {forward}`TauCeti.Place.ramificationResidueHom`: for a uniformizer $`t` at $`P`, the homomorphism
+  $`\sigma \mapsto (z \mapsto ((\sigma z - z) / t^{i+2})(P))` from $`G_{i+1}(P)` to the additive
+  group of functions $`\mathcal{O}_P \to F'_P`.
 
 ## Main results
 
-* `TauCeti.Place.ramificationGroup_zero`: the `0`-th ramification group is the inertia group.
-* `TauCeti.Place.ramificationGroup_antitone`, `TauCeti.Place.normal_ramificationGroup`: the
-  ramification groups decrease and are normal in the decomposition group.
-* `TauCeti.Place.iInf_ramificationGroup_eq_bot` and
-  `TauCeti.Place.exists_forall_ramificationGroup_eq_bot`: the ramification groups meet in the
-  trivial group, and, when `G_0(P)` is finite, are trivial from some index on.
-* `TauCeti.Place.ker_ramificationResidueHom`: **the kernel of the ramification residue is the next
-  ramification group**, so `G_{i+1}(P) / G_{i+2}(P)` embeds in an additive group of functions to
-  the residue field.
-* `TauCeti.Place.pow_mem_ramificationGroup_of_charP`: the quotient `G_{i+1}(P) / G_{i+2}(P)` is
-  elementary abelian of exponent `p` in characteristic `p`.
+* {forward}`TauCeti.Place.ramificationGroup_zero`: the $`0`-th ramification group is the inertia
+  group.
+* {forward}`TauCeti.Place.ramificationGroup_antitone`,
+  {forward}`TauCeti.Place.normal_ramificationGroup`: the ramification groups decrease and are normal
+  in the decomposition group.
+* {forward}`TauCeti.Place.iInf_ramificationGroup_eq_bot` and
+  {forward}`TauCeti.Place.exists_forall_ramificationGroup_eq_bot`: the ramification groups meet in
+  the trivial group, and, when $`G_0(P)` is finite, are trivial from some index on.
+* {forward}`TauCeti.Place.ker_ramificationResidueHom`: *the kernel of the ramification residue is
+  the next ramification group*, so $`G_{i+1}(P) / G_{i+2}(P)` embeds in an additive group of
+  functions to the residue field.
+* {forward}`TauCeti.Place.pow_mem_ramificationGroup_of_charP`: the quotient
+  $`G_{i+1}(P) / G_{i+2}(P)` is elementary abelian of exponent $`p` in characteristic $`p`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.8.4 and Proposition 3.8.5.
 -/
 
@@ -99,7 +104,7 @@ section Transport
 
 variable (F) (P : Place k F') (g : P.integers.decompositionSubgroup F)
 
-/-- An automorphism fixing `P` preserves every step of the order filtration at `P`. -/
+/-- An automorphism fixing {lean}`P` preserves every step of the order filtration at {lean}`P`. -/
 theorem mem_filtration_decompositionSubgroup_apply {a : ℤ} {x : F'} :
     (g : F' ≃ₐ[F] F') x ∈ P.filtration a ↔ x ∈ P.filtration a := by
   simp only [mem_filtration_iff, valuation_decompositionSubgroup_apply]
@@ -110,12 +115,12 @@ section Defs
 
 variable (F) (P : Place k F')
 
-/-- **The `i`-th ramification group of a place** (Stichtenoth, Definition 3.8.4): the
-automorphisms in the decomposition group of `P` that move every function integral at `P` by
-something of order at least `i + 1`.  This is the lower numbering: the generic ramification
-filtration `TauCeti.IsLocalRing.ramificationGroup` of the decomposition group acting on the
-valuation ring `𝒪_P`, whose membership `TauCeti.Place.mem_ramificationGroup_iff` reads the order
-condition on the order filtration of `F'` at `P`. -/
+/-- *The {lean}`i`-th ramification group of a place* (Stichtenoth, Definition 3.8.4): the
+automorphisms in the decomposition group of {lean}`P` that move every function integral at {lean}`P`
+by something of order at least $`i + 1`. This is the lower numbering: the generic ramification
+filtration {name}`TauCeti.IsLocalRing.ramificationGroup` of the decomposition group acting on the
+valuation ring $`\mathcal{O}_P`, whose membership {forward}`TauCeti.Place.mem_ramificationGroup_iff`
+reads the order condition on the order filtration of {lean}`F'` at {lean}`P`. -/
 def ramificationGroup (i : ℕ) : Subgroup (P.integers.decompositionSubgroup F) :=
   IsLocalRing.ramificationGroup (P.integers.decompositionSubgroup F) P.integers i
 
@@ -126,9 +131,9 @@ theorem ramificationGroup_def (i : ℕ) :
       IsLocalRing.ramificationGroup (P.integers.decompositionSubgroup F) P.integers i :=
   (rfl)
 
-/-- **Membership in the `i`-th ramification group** (Stichtenoth, Definition 3.8.4): an
-automorphism lies in `G_i(P)` exactly when it moves every function integral at `P` by something of
-order at least `i + 1`. -/
+/-- *Membership in the {lean}`i`-th ramification group* (Stichtenoth, Definition 3.8.4): an
+automorphism lies in $`G_i(P)` exactly when it moves every function integral at {lean}`P` by
+something of order at least $`i + 1`. -/
 @[simp]
 theorem mem_ramificationGroup_iff {i : ℕ} {g : P.integers.decompositionSubgroup F} :
     g ∈ ramificationGroup F P i ↔
@@ -144,8 +149,8 @@ theorem mem_ramificationGroup_iff {i : ℕ} {g : P.integers.decompositionSubgrou
       ValuationSubring.coe_decompositionSubgroup_smul, Nat.cast_add, Nat.cast_one]
     exact h x x.property
 
-/-- **The `0`-th ramification group is the inertia group** (Stichtenoth, Definition 3.8.4): acting
-trivially on the residue field is acting trivially to order `1` on the valuation ring. -/
+/-- *The $`0`-th ramification group is the inertia group* (Stichtenoth, Definition 3.8.4): acting
+trivially on the residue field is acting trivially to order $`1` on the valuation ring. -/
 @[simp]
 theorem ramificationGroup_zero : ramificationGroup F P 0 = P.integers.inertiaSubgroup F :=
   IsLocalRing.ramificationGroup_zero_eq_inertiaSubgroup F P.integers
@@ -160,14 +165,14 @@ theorem ramificationGroup_le_inertiaSubgroup (i : ℕ) :
   rw [← ramificationGroup_zero]
   exact ramificationGroup_antitone F P (Nat.zero_le i)
 
-/-- **The ramification groups are normal in the decomposition group**
+/-- *The ramification groups are normal in the decomposition group*
 (Stichtenoth, Proposition 3.8.5). -/
 instance normal_ramificationGroup (i : ℕ) : (ramificationGroup F P i).Normal :=
   IsLocalRing.instNormalRamificationGroup _ _ _
 
-/-- **The ramification groups meet in the trivial group** (Stichtenoth, Proposition 3.8.5): an
-automorphism fixing every function integral at `P` to every order is the identity, because the
-valuation ring of `P` has `F'` for its field of fractions. -/
+/-- *The ramification groups meet in the trivial group* (Stichtenoth, Proposition 3.8.5): an
+automorphism fixing every function integral at {lean}`P` to every order is the identity, because the
+valuation ring of {lean}`P` has {lean}`F'` for its field of fractions. -/
 theorem iInf_ramificationGroup_eq_bot : ⨅ i, ramificationGroup F P i = ⊥ := by
   rw [eq_bot_iff]
   intro g hg
@@ -184,8 +189,8 @@ theorem iInf_ramificationGroup_eq_bot : ⨅ i, ramificationGroup F P i = ⊥ := 
   exact ValuationSubring.decompositionSubgroup.ext P.integers fun x ↦
     hfix x x.property
 
-/-- **The ramification groups of a place whose inertia group is finite are trivial from some index
-on** (Stichtenoth, Proposition 3.8.5). -/
+/-- *The ramification groups of a place whose inertia group is finite are trivial from some index
+on* (Stichtenoth, Proposition 3.8.5). -/
 theorem exists_forall_ramificationGroup_eq_bot [Finite (ramificationGroup F P 0)] :
     ∃ N : ℕ, ∀ i, N ≤ i → ramificationGroup F P i = ⊥ := by
   exact TauCeti.Subgroup.exists_forall_eq_bot_of_antitone_iInf_eq_bot
@@ -212,11 +217,12 @@ private theorem sub_mem_filtration_add_two {i : ℕ} (g : ramificationGroup F P 
   -- Normalize the coerced natural-number index to the integer index used by `filtration`.
   rwa [show (((i + 1 : ℕ) : ℤ) + 1) = (i : ℤ) + 2 by push_cast; ring] at h
 
-/-- **The ramification residue** (Stichtenoth, Proposition 3.8.5): for a uniformizer `t` at `P`,
-the map sending an automorphism `σ` of `G_{i+1}(P)` to the function `z ↦ ((σ z - z)/t^{i+2})(P)`
-on `𝒪_P`.  It is a homomorphism into the *additive* group of functions `𝒪_P → F'_P`, which is
-therefore written multiplicatively here.  The map depends on the choice of `t`; its kernel,
-`TauCeti.Place.ker_ramificationResidueHom`, does not. -/
+/-- *The ramification residue* (Stichtenoth, Proposition 3.8.5): for a uniformizer {lean}`t` at
+{lean}`P`, the map sending an automorphism $`\sigma` of $`G_{i+1}(P)` to the function
+$`z \mapsto ((\sigma z - z)/t^{i+2})(P)` on $`\mathcal{O}_P`. It is a homomorphism into the
+_additive_ group of functions $`\mathcal{O}_P \to F'_P`, which is therefore written multiplicatively
+here. The map depends on the choice of {lean}`t`; its kernel,
+{forward}`TauCeti.Place.ker_ramificationResidueHom`, does not. -/
 noncomputable def ramificationResidueHom (ht : P.ord t = 1) (i : ℕ) :
     ramificationGroup F P (i + 1) →* Multiplicative (P.integers → P.ResidueField) :=
   MonoidHom.mk'
@@ -283,8 +289,8 @@ noncomputable def ramificationResidueHom (ht : P.ord t = 1) (i : ℕ) :
       rw [hcdef]
       ring)
 
-/-- The value of the ramification residue at a function `x` integral at `P`, computed on any
-representative `y` of `(σ x - x)/t^{i+2}` in `𝒪_P`. -/
+/-- The value of the ramification residue at a function {lean}`x` integral at {lean}`P`, computed on
+any representative {lean}`y` of $`(\sigma x - x)/t^{i+2}` in $`\mathcal{O}_P`. -/
 theorem toAdd_ramificationResidueHom_apply (ht : P.ord t = 1) (i : ℕ)
     (g : ramificationGroup F P (i + 1)) (x y : P.integers)
     (hy : (y : F') = (t ^ (i + 2))⁻¹ *
@@ -297,9 +303,9 @@ theorem toAdd_ramificationResidueHom_apply (ht : P.ord t = 1) (i : ℕ)
   rw [hrfl, filtrationResidue_apply]
   exact congrArg _ (Subtype.ext hy.symm)
 
-/-- **The kernel of the ramification residue is the next ramification group** (Stichtenoth,
-Proposition 3.8.5): so `G_{i+1}(P) / G_{i+2}(P)` embeds into the additive group of functions from
-`𝒪_P` to the residue field at `P`. -/
+/-- *The kernel of the ramification residue is the next ramification group* (Stichtenoth,
+Proposition 3.8.5): so $`G_{i+1}(P) / G_{i+2}(P)` embeds into the additive group of functions from
+$`\mathcal{O}_P` to the residue field at {lean}`P`. -/
 theorem ker_ramificationResidueHom (ht : P.ord t = 1) (i : ℕ) :
     (ramificationResidueHom F P ht i).ker =
       (ramificationGroup F P (i + 2)).subgroupOf (ramificationGroup F P (i + 1)) := by
@@ -331,10 +337,11 @@ section Structure
 
 variable (F) (P : Place k F')
 
-/-- **In characteristic `p` the successive quotients of the ramification filtration are killed by
-`p`** (Stichtenoth, Proposition 3.8.5): the `p`-th power of an element of `G_{i+1}(P)` lies in
-`G_{i+2}(P)`, so `G_{i+1}(P) / G_{i+2}(P)` is elementary abelian. This is the case of the
-valuation ring `𝒪_P` of `TauCeti.IsLocalRing.pow_mem_ramificationGroup_of_charP`. -/
+/-- *In characteristic {lean}`p` the successive quotients of the ramification filtration are killed
+by {lean}`p`* (Stichtenoth, Proposition 3.8.5): the {lean}`p`-th power of an element of
+$`G_{i+1}(P)` lies in $`G_{i+2}(P)`, so $`G_{i+1}(P) / G_{i+2}(P)` is elementary abelian. This is
+the case of the valuation ring $`\mathcal{O}_P` of
+{name}`TauCeti.IsLocalRing.pow_mem_ramificationGroup_of_charP`. -/
 theorem pow_mem_ramificationGroup_of_charP (p : ℕ) [CharP P.ResidueField p] (i : ℕ)
     {g : P.integers.decompositionSubgroup F} (hg : g ∈ ramificationGroup F P (i + 1)) :
     g ^ p ∈ ramificationGroup F P (i + 2) := by

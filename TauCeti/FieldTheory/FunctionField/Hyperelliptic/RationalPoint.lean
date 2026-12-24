@@ -13,27 +13,31 @@ import TauCeti.FieldTheory.FunctionField.Place.Extension.Galois
 import TauCeti.FieldTheory.FunctionField.Place.Extension.RatFunc
 -- Proof-only: the involution `y ↦ -y` of `F / k(x)`.
 import TauCeti.FieldTheory.Galois.SquareRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rational place of an affine point of `y² = f(x)`
+# The rational place of an affine point of $`y^2 = f(x)`
 
-Let `F = k(x, y)` with `y² = f(x)` for a squarefree polynomial `f ∈ k[x]` of positive degree,
-away from characteristic two. An affine point `(a, b)` of the curve off the branch locus, that is
-with `b ≠ 0`, gives a place of `F`: there is a place `P` lying over the place `x = a` of `k(x)` at
-which `y - b` vanishes, and it is rational and unramified over `k(x)`. The point `(a, -b)` gives
-the other place over `x = a`, the image of `P` under the involution `y ↦ -y`.
+Let $`F = k(x, y)` with $`y^2 = f(x)` for a squarefree polynomial $`f \in k[x]` of positive degree,
+away from characteristic two. An affine point $`(a, b)` of the curve off the branch locus, that is
+with $`b \ne 0`, gives a place of $`F`: there is a place $`P` lying over the place $`x = a` of
+$`k(x)` at which $`y - b` vanishes, and it is rational and unramified over $`k(x)`. The point
+$`(a, -b)` gives the other place over $`x = a`, the image of $`P` under the involution
+$`y \mapsto -y`.
 
 This turns concrete points of a hyperelliptic curve into places of its function field, for
 instance to read off the Weierstrass gaps at its unramified rational places.
 
 ## Main results
 
-* `TauCeti.Place.exists_ord_sub_pos_of_sq_eq`: an affine point `(a, b)` with `b ≠ 0` is the
-  center of a rational place of `F` unramified over `k(x)`.
+* {forward}`TauCeti.Place.exists_ord_sub_pos_of_sq_eq`: an affine point $`(a, b)` with $`b \ne 0` is
+  the center of a rational place of $`F` unramified over $`k(x)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.3 and Section VI.2.
 -/
 
@@ -51,7 +55,7 @@ variable {k F : Type*} [Field k] [Field F] [Algebra (RatFunc k) F] [Algebra k F]
 
 section Helpers
 
-/-- On the curve `y² = f(x)`, `(y - b)(y + b) = f(x) - b²`. -/
+/-- On the curve $`y^2 = f(x)`, $`(y - b)(y + b) = f(x) - b^2`. -/
 private theorem sub_mul_add_eq_algebraMap {f : k[X]} {y : F}
     (hy : y ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f)) (b : k) :
     (y - algebraMap k F b) * (y + algebraMap k F b) =
@@ -65,8 +69,8 @@ private theorem sub_mul_add_eq_algebraMap {f : k[X]} {y : F}
 
 variable [FiniteDimensional (RatFunc k) F]
 
-/-- At a place over `x = a`, on a point `(a, b)` of `y² = f(x)` with `b ≠ 0` and `2 ≠ 0`, exactly
-one of `y - b` and `y + b` vanishes. -/
+/-- At a place over $`x = a`, on a point $`(a, b)` of $`y^2 = f(x)` with $`b \ne 0` and $`2 \ne 0`,
+exactly one of $`y - b` and $`y + b` vanishes. -/
 private theorem ord_sub_pos_iff_not_ord_add_pos (h2 : (2 : k) ≠ 0) {f : k[X]}
     (hdeg : 0 < f.natDegree) {y : F}
     (hy : y ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f)) {a b : k}
@@ -124,8 +128,8 @@ section Helpers
 
 variable [FiniteDimensional (RatFunc k) F] [Algebra.IsSeparable (RatFunc k) F]
 
-/-- Away from the branch locus, a point `(a, b)` of `y² = f(x)` has a place over `x = a` at which
-`y - b` vanishes and which is not fixed by the involution `y ↦ -y`. -/
+/-- Away from the branch locus, a point $`(a, b)` of $`y^2 = f(x)` has a place over $`x = a` at
+which $`y - b` vanishes and which is not fixed by the involution $`y \mapsto -y`. -/
 private theorem exists_smul_ne_ord_sub_pos (h2 : (2 : k) ≠ 0) {f : k[X]} (hf : Squarefree f)
     (hdeg : 0 < f.natDegree) {y : F} (hgen : (RatFunc k)⟮y⟯ = ⊤)
     (hy : y ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f)) {a b : k}
@@ -161,10 +165,11 @@ private theorem exists_smul_ne_ord_sub_pos (h2 : (2 : k) ≠ 0) {f : k[X]} (hf :
 
 end Helpers
 
-/-- **The rational place of an affine point of `y² = f(x)` off the branch locus**: away from
-characteristic two, if `F = k(x, y)` with `y² = f(x)` for a squarefree `f` of positive degree, and
-`(a, b)` is a point of the curve with `b ≠ 0`, then some place `P` of `F` over the place `x = a`
-of `k(x)` is rational, unramified over `k(x)`, and has both `x - a` and `y - b` vanishing at it. -/
+/-- *The rational place of an affine point of $`y^2 = f(x)` off the branch locus*: away from
+characteristic two, if $`F = k(x, y)` with $`y^2 = f(x)` for a squarefree {lean}`f` of positive
+degree, and $`(a, b)` is a point of the curve with $`b \ne 0`, then some place $`P` of {lean}`F`
+over the place $`x = a` of $`k(x)` is rational, unramified over $`k(x)`, and has both $`x - a` and
+$`y - b` vanishing at it. -/
 theorem exists_ord_sub_pos_of_sq_eq (h2 : (2 : k) ≠ 0) {f : k[X]} (hf : Squarefree f)
     (hdeg : 0 < f.natDegree) {y : F} (hgen : (RatFunc k)⟮y⟯ = ⊤)
     (hy : y ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) f)) {a b : k}

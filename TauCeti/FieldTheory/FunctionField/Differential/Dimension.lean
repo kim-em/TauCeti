@@ -7,47 +7,52 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.Weil
 public import TauCeti.FieldTheory.FunctionField.Repartition.IndexOfSpecialty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of the space of Weil differentials
 
-For an algebraic function field `F / k` with exact constant field this file computes the two
-dimensions of the space of Weil differentials, Stichtenoth, *Algebraic Function Fields and Codes*,
+For an algebraic function field $`F / k` with exact constant field this file computes the two
+dimensions of the space of Weil differentials, Stichtenoth, _Algebraic Function Fields and Codes_,
 2nd ed., Lemma 1.5.7 and Proposition 1.5.9:
 
-`dim_k Ω_F(D) = i(D)` and `dim_F Ω_F = 1`.
+$`\dim_k \Omega_F(D) = i(D)` and $`\dim_F \Omega_F = 1`.
 
-The first is formal.  By construction `Ω_F(D)` is the annihilator of `A_F(D) + F` in the dual of
-`A_F`, so `Submodule.dualQuotEquivDualAnnihilator` identifies it with the dual of the cokernel
-`A_F ⧸ (A_F(D) + F)`, whose dimension is the index of specialty
-(`TauCeti.finrank_quotient_repartitionSpace`).  In particular `Ω_F ≠ 0`, because a divisor of
-degree at most `-2` is special.
+The first is formal. By construction $`\Omega_F(D)` is the annihilator of $`A_F(D) + F` in the dual
+of $`A_F`, so {name}`Submodule.dualQuotEquivDualAnnihilator` identifies it with the dual of the
+cokernel $`A_F / (A_F(D) + F)`, whose dimension is the index of specialty
+({name}`TauCeti.finrank_quotient_repartitionSpace`). In particular $`\Omega_F \ne 0`, because a
+divisor of degree at most $`-2` is special.
 
-The second is the theorem with content.  Suppose `ω₁` and `ω₂` are Weil differentials, bounded by
-`D₁` and `D₂`, with `ω₂` not a function multiple of `ω₁`.  For `x ∈ L(Dᵢ + B)` the differential
-`x · ωᵢ` is bounded by `-B`, and the resulting `k`-linear map
-`L(D₁ + B) × L(D₂ + B) → Ω_F(-B)` is injective, so
+The second is the theorem with content. Suppose $`\omega_1` and $`\omega_2` are Weil differentials,
+bounded by $`D_1` and $`D_2`, with $`\omega_2` not a function multiple of $`\omega_1`. For
+$`x \in L(D_i + B)` the differential $`x \cdot \omega_i` is bounded by $`-B`, and the resulting
+$`k`-linear map $`L(D_1 + B) \times L(D_2 + B) \to \Omega_F(-B)` is injective, so
 
-`ℓ(D₁ + B) + ℓ(D₂ + B) ≤ dim_k Ω_F(-B) = i(-B) = deg B - 1 + g`
+$`\mathcal{l}(D_1 + B) + \mathcal{l}(D_2 + B) \le \dim_k \Omega_F(-B) = i(-B) = \deg B - 1 + g`
 
-for every `B > 0`, while Riemann's theorem bounds the left-hand side below by
-`2 · deg B + deg D₁ + deg D₂ + 2 - 2g`.  Divisors of arbitrarily large degree exist, so for `B`
-large the two bounds collide and no such `ω₂` exists.
+for every $`B > 0`, while Riemann's theorem bounds the left-hand side below by
+$`2 \cdot \deg B + \deg D_1 + \deg D_2 + 2 - 2g`. Divisors of arbitrarily large degree exist, so for
+$`B` large the two bounds collide and no such $`\omega_2` exists.
 
 ## Main results
 
-* `TauCeti.finrank_weilDifferentialFiltration`: **Stichtenoth, Lemma 1.5.7**,
-  `dim_k Ω_F(D) = i(D)`, together with
-  `TauCeti.finiteDimensional_weilDifferentialFiltration`.
-* `TauCeti.finrank_weilDifferentialFiltration_zero`: `dim_k Ω_F(0) = g` (Remark 1.5.12).
-* `TauCeti.weilDifferentialSpace_ne_bot`: there is a nonzero Weil differential.
-* `TauCeti.exists_repartitionDualMul_eq`: every Weil differential is a function multiple of a
-  fixed nonzero one.
-* `TauCeti.finrank_weilDifferentialSpace`: **Stichtenoth, Proposition 1.5.9**, `dim_F Ω_F = 1`.
+* {forward}`TauCeti.finrank_weilDifferentialFiltration`: *Stichtenoth, Lemma 1.5.7*,
+  $`\dim_k \Omega_F(D) = i(D)`, together with
+  {forward}`TauCeti.finiteDimensional_weilDifferentialFiltration`.
+* {forward}`TauCeti.finrank_weilDifferentialFiltration_zero`: $`\dim_k \Omega_F(0) = g` (Remark
+  1.5.12).
+* {forward}`TauCeti.weilDifferentialSpace_ne_bot`: there is a nonzero Weil differential.
+* {forward}`TauCeti.exists_repartitionDualMul_eq`: every Weil differential is a function multiple of
+  a fixed nonzero one.
+* {forward}`TauCeti.finrank_weilDifferentialSpace`: *Stichtenoth, Proposition 1.5.9*,
+  $`\dim_F \Omega_F = 1`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5.
 -/
 
@@ -59,10 +64,10 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-! ### `dim_k Ω_F(D) = i(D)` -/
+/-! ### $`\dim_k \Omega_F(D) = i(D)` -/
 
-/-- The Weil differentials bounded by a divisor form a finite-dimensional `k`-space: they are the
-dual of the finite-dimensional cokernel `A_F ⧸ (A_F(D) + F)`. -/
+/-- The Weil differentials bounded by a divisor form a finite-dimensional {lean}`k`-space: they are
+the dual of the finite-dimensional cokernel $`A_F / (A_F(D) + F)`. -/
 theorem finiteDimensional_weilDifferentialFiltration (hF : IsFunctionField k F)
     (D : Divisor k F) :
     FiniteDimensional k ↥(weilDifferentialFiltration D) := by
@@ -71,9 +76,9 @@ theorem finiteDimensional_weilDifferentialFiltration (hF : IsFunctionField k F)
   exact Submodule.finite_dualAnnihilator_iff.mpr
     (finiteDimensional_quotient_repartitionSpace hF D)
 
-/-- **Stichtenoth, Lemma 1.5.7**: `dim_k Ω_F(D) = i(D)`.  The Weil differentials bounded by `D`
-are the annihilator of `A_F(D) + F`, hence the dual of the cokernel `A_F ⧸ (A_F(D) + F)`, whose
-dimension is the index of specialty. -/
+/-- *Stichtenoth, Lemma 1.5.7*: $`\dim_k \Omega_F(D) = i(D)`. The Weil differentials bounded by
+{lean}`D` are the annihilator of $`A_F(D) + F`, hence the dual of the cokernel
+$`A_F / (A_F(D) + F)`, whose dimension is the index of specialty. -/
 theorem finrank_weilDifferentialFiltration (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (D : Divisor k F) :
     (Module.finrank k ↥(weilDifferentialFiltration D) : ℤ) = Divisor.indexOfSpecialty D := by
@@ -82,8 +87,8 @@ theorem finrank_weilDifferentialFiltration (hF : IsFunctionField k F)
     ← (Submodule.dualQuotEquivDualAnnihilator _).finrank_eq]
   exact Subspace.dual_finrank_eq
 
-/-- **Stichtenoth, Remark 1.5.12**: the regular Weil differentials, those bounded by the zero
-divisor, form a `k`-space of dimension the genus. -/
+/-- *Stichtenoth, Remark 1.5.12*: the regular Weil differentials, those bounded by the zero
+divisor, form a {lean}`k`-space of dimension the genus. -/
 theorem finrank_weilDifferentialFiltration_zero (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) :
     Module.finrank k ↥(weilDifferentialFiltration (0 : Divisor k F)) = genus k F := by
@@ -120,10 +125,10 @@ private theorem exists_pos_le_degree (hF : IsFunctionField k F) (c : ℤ) :
   rw [← h, Divisor.degree_zero] at hpos
   omega
 
-/-- **Stichtenoth, Lemma 1.5.7**, in the form that gets used: an algebraic function field has a
-nonzero Weil differential.  A strictly positive divisor `B` of degree larger than `ℓ(0)` has
-`i(-B) = deg B - 1 + g ≠ ℓ(0) - 1 + g = i(0)`, so `Ω_F(-B)` is already nonzero; no exactness of the
-constant field is needed. -/
+/-- *Stichtenoth, Lemma 1.5.7*, in the form that gets used: an algebraic function field has a
+nonzero Weil differential. A strictly positive divisor $`B` of degree larger than $`\mathcal{l}(0)`
+has $`i(-B) = \deg B - 1 + g \ne \mathcal{l}(0) - 1 + g = i(0)`, so $`\Omega_F(-B)` is already
+nonzero; no exactness of the constant field is needed. -/
 theorem weilDifferentialSpace_ne_bot (hF : IsFunctionField k F) :
     weilDifferentialSpace k F ≠ ⊥ := by
   obtain ⟨B, hBpos, hBdeg⟩ := exists_pos_le_degree hF (Divisor.dim (0 : Divisor k F) + 1)
@@ -144,10 +149,11 @@ theorem weilDifferentialSpace_ne_bot (hF : IsFunctionField k F) :
     Divisor.degree_zero] at hq
   omega
 
-/-! ### `dim_F Ω_F = 1` -/
+/-! ### $`\dim_F \Omega_F = 1` -/
 
-/-- **Multiplying a Weil differential into a prescribed step of the filtration**: if `ω` is
-bounded by `D` and the function `x` lies in `L(D + B)`, then `x · ω` is bounded by `-B`. -/
+/-- *Multiplying a Weil differential into a prescribed step of the filtration*: if {lean}`ω` is
+bounded by {lean}`D` and the function {lean}`x` lies in $`L(D + B)`, then $`x \cdot \omega` is
+bounded by $`-B`. -/
 theorem repartitionDualMul_mem_weilDifferentialFiltration_neg (hF : IsFunctionField k F)
     {ω : Module.Dual k ↥(repartitionSpace k F)} {D B : Divisor k F}
     (hω : ω ∈ weilDifferentialFiltration D) {x : F} (hx : x ∈ riemannRochSpace (D + B)) :
@@ -164,9 +170,10 @@ theorem repartitionDualMul_mem_weilDifferentialFiltration_neg (hF : IsFunctionFi
   exact weilDifferentialFiltration_antitone hle
     ((repartitionDualMul_mem_weilDifferentialFiltration_iff hF z).mpr hω)
 
-/-- The dimension estimate behind Proposition 1.5.9: if no nonzero pair of functions annihilates
-the two Weil differentials `ω₁` and `ω₂`, then `(x₁, x₂) ↦ x₁ · ω₁ + x₂ · ω₂` embeds
-`L(D₁ + B) × L(D₂ + B)` into `Ω_F(-B)`, whence `ℓ(D₁ + B) + ℓ(D₂ + B) ≤ i(-B)`. -/
+/-- The dimension estimate behind Proposition 1.5.9: if no nonzero pair of functions annihilates the
+two Weil differentials {lean}`ω₁` and {lean}`ω₂`, then
+$`(x_1, x_2) \mapsto x_1 \cdot \omega_1 + x_2 \cdot \omega_2` embeds $`L(D_1 + B) \times L(D_2 + B)`
+into $`\Omega_F(-B)`, whence $`\mathcal{l}(D_1 + B) + \mathcal{l}(D_2 + B) \le i(-B)`. -/
 private theorem dim_add_dim_le_indexOfSpecialty_neg (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω₁ ω₂ : Module.Dual k ↥(repartitionSpace k F)}
     {D₁ D₂ : Divisor k F} (h₁ : ω₁ ∈ weilDifferentialFiltration D₁)
@@ -208,7 +215,7 @@ private theorem dim_add_dim_le_indexOfSpecialty_neg (hF : IsFunctionField k F)
   rw [Divisor.dim_def, Divisor.dim_def]
   omega
 
-/-- **Stichtenoth, Proposition 1.5.9**, in element form: every Weil differential is a function
+/-- *Stichtenoth, Proposition 1.5.9*, in element form: every Weil differential is a function
 multiple of any fixed nonzero one. -/
 theorem exists_repartitionDualMul_eq (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω₁ ω₂ : Module.Dual k ↥(repartitionSpace k F)}
@@ -250,7 +257,7 @@ theorem exists_repartitionDualMul_eq (hF : IsFunctionField k F)
   rw [Divisor.degree_add] at hr₁ hr₂
   omega
 
-/-- **Stichtenoth, Proposition 1.5.9**: the Weil differentials of an algebraic function field with
+/-- *Stichtenoth, Proposition 1.5.9*: the Weil differentials of an algebraic function field with
 exact constant field form a one-dimensional vector space over the function field itself. -/
 theorem finrank_weilDifferentialSpace (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) :

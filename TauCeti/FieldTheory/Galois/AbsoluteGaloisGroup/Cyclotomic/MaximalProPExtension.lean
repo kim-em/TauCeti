@@ -7,49 +7,55 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Map
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.MaximalProPExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Presentations of maximal pro-`p` Galois groups along finite extensions
+# Presentations of maximal pro-$`p` Galois groups along finite extensions
 
-Let `L/K` be a finite extension, embedded by `σ` in the maximal pro-`p` extension `K(p)` of `K`, so
-that the map `G_L(p) → G_K(p)` induced by `absoluteGaloisGroupExtend K L σ` is injective with image
-of index `[L : K]` (`TauCeti.injective_maximalProPQuotient_map_absoluteGaloisGroupExtend`).
-Combined with the naturality of the cyclotomic orientation
-(`TauCeti.cyclotomicOrientation_maximalProPQuotient_map_absoluteGaloisGroupExtend`), this gives the
-compatibility of presentations of maximal pro-`p` Galois groups with such finite extensions: for
-any isomorphisms `m_K : G_K(p) ≃ₜ* P` and `m_L : G_L(p) ≃ₜ* Q` onto topological groups, `Q` is
-identified with an open subgroup `U` of index `[L : K]` of `P`,
+Let $`L/K` be a finite extension, embedded by $`\sigma` in the maximal pro-$`p` extension $`K(p)` of
+$`K`, so that the map $`G_L(p) \to G_K(p)` induced by
+$`\operatorname{absoluteGaloisGroupExtend}(K, L, \sigma)` is injective with image of index
+$`[L : K]` ({name}`TauCeti.injective_maximalProPQuotient_map_absoluteGaloisGroupExtend`). Combined
+with the naturality of the cyclotomic orientation
+({name}`TauCeti.cyclotomicOrientation_maximalProPQuotient_map_absoluteGaloisGroupExtend`), this
+gives the compatibility of presentations of maximal pro-$`p` Galois groups with such finite
+extensions: for any isomorphisms `m_K : G_K(p) ≃ₜ* P` and `m_L : G_L(p) ≃ₜ* Q` onto topological
+groups, $`Q` is identified with an open subgroup $`U` of index $`[L : K]` of $`P`,
 
-```text
+```
 Q ≃ₜ* U ≤ P,   [P : U] = [L : K],
 ```
 
-by the map that `m_K` and `m_L` read off from `G_L(p) → G_K(p)`, and when `K` contains a primitive
-`p`th root of unity the orientation `χ_K ∘ m_K⁻¹` of `P` restricts on `U` to the orientation
-`χ_L ∘ m_L⁻¹` of `Q`. The statement is uniform in `P`, `Q`, `m_K` and `m_L`, so it applies in
-particular to the marked presentations of `TauCeti.NumberTheory.LocalField.ProP.Marked.Basic`,
-whatever their branch; only the presented groups and their orientations are related, and no marking
-data (generators, relator, values of the orientation on the generators) is transported.
+by the map that $`m_K` and $`m_L` read off from $`G_L(p) \to G_K(p)`, and when $`K` contains a
+primitive $`p`th root of unity the orientation $`\chi_K \circ m_K^{-1}` of $`P` restricts on $`U` to
+the orientation $`\chi_L \circ m_L^{-1}` of $`Q`. The statement is uniform in $`P`, $`Q`, $`m_K` and
+$`m_L`, so it applies in particular to the marked presentations of
+{module -checked}`TauCeti.NumberTheory.LocalField.ProP.Marked.Basic`, whatever their branch; only
+the presented groups and their orientations are related, and no marking data (generators, relator,
+values of the orientation on the generators) is transported.
 
-Without the assumption that `σ(L)` lies in `K(p)`, the map `G_L(p) → G_K(p)` need not be injective,
-but it is still read off through `m_K` and `m_L` as a continuous homomorphism `φ : Q → P` with open
-image of index dividing `[L : K]`, and `φ` still carries the orientation of `Q` to that of `P`. The
-values of the orientation of `G_K(p)` on the images under `φ` of the marked generators of a marked
-presentation of `G_L(p)` are therefore the values recorded for `L`.
+Without the assumption that $`\sigma(L)` lies in $`K(p)`, the map $`G_L(p) \to G_K(p)` need not be
+injective, but it is still read off through $`m_K` and $`m_L` as a continuous homomorphism
+$`\varphi : Q \to P` with open image of index dividing $`[L : K]`, and $`\varphi` still carries the
+orientation of $`Q` to that of $`P`. The values of the orientation of $`G_K(p)` on the images under
+$`\varphi` of the marked generators of a marked presentation of $`G_L(p)` are therefore the values
+recorded for $`L`.
 
 ## Main results
 
-* `TauCeti.exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend`: when `G_L` contains
-  the pro-`p` kernel of `G_K`, any presentation of `G_L(p)` is an open subgroup of index `[L : K]`
-  of any presentation of `G_K(p)`, compatibly with the cyclotomic orientations.
-* `TauCeti.exists_continuousMonoidHom_absoluteGaloisGroupExtend`: for an arbitrary finite
-  extension, any presentation of `G_L(p)` maps to any presentation of `G_K(p)` with open image of
-  index dividing `[L : K]`, compatibly with the cyclotomic orientations.
+* {forward}`TauCeti.exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend`: when $`G_L`
+  contains the pro-$`p` kernel of $`G_K`, any presentation of $`G_L(p)` is an open subgroup of index
+  $`[L : K]` of any presentation of $`G_K(p)`, compatibly with the cyclotomic orientations.
+* {forward}`TauCeti.exists_continuousMonoidHom_absoluteGaloisGroupExtend`: for an arbitrary finite
+  extension, any presentation of $`G_L(p)` maps to any presentation of $`G_K(p)` with open image of
+  index dividing $`[L : K]`, compatibly with the cyclotomic orientations.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106-132.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (7.5.11) and
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106-132.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (7.5.11) and
   (7.5.12).
 -/
 
@@ -61,15 +67,15 @@ variable (p : ℕ) (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimens
   (σ : L →ₐ[K] SeparableClosure K) [Fact p.Prime]
   {P Q : Type*} [Group P] [TopologicalSpace P] [Group Q] [TopologicalSpace Q]
 
-/-- **Presentations of `G_L(p)` as open subgroups of presentations of `G_K(p)`.** Let `L/K` be a
-finite extension embedded by `σ` in the maximal pro-`p` extension of `K`, where `K` contains a
-primitive `p`th root of unity, and let `m_K : G_K(p) ≃ₜ* P` and `m_L : G_L(p) ≃ₜ* Q` be
-presentations of the maximal pro-`p` Galois groups. Then `Q` is isomorphic to an open subgroup `U`
-of index `[L : K]` of `P`, by the isomorphism `e` that `m_K` and `m_L` read off from the map
-`G_L(p) → G_K(p)` induced by `σ`, and `e` carries the cyclotomic orientation of `G_L(p)`, read on
-`Q` through `m_L`, to that of `G_K(p)`, read on `P` through `m_K`. No generators or orientation
-values are transported, so this applies to the marked presentations of every branch of the marked
-classification. -/
+/-- *Presentations of $`G_L(p)` as open subgroups of presentations of $`G_K(p)`.* Let $`L/K` be a
+finite extension embedded by {lean}`σ` in the maximal pro-{lean}`p` extension of {lean}`K`, where
+{lean}`K` contains a primitive {lean}`p`th root of unity, and let `m_K : G_K(p) ≃ₜ* P` and
+`m_L : G_L(p) ≃ₜ* Q` be presentations of the maximal pro-{lean}`p` Galois groups. Then {lean}`Q` is
+isomorphic to an open subgroup $`U` of index $`[L : K]` of {lean}`P`, by the isomorphism $`e` that
+$`m_K` and $`m_L` read off from the map $`G_L(p) \to G_K(p)` induced by {lean}`σ`, and $`e` carries
+the cyclotomic orientation of $`G_L(p)`, read on {lean}`Q` through $`m_L`, to that of $`G_K(p)`,
+read on {lean}`P` through $`m_K`. No generators or orientation values are transported, so this
+applies to the marked presentations of every branch of the marked classification. -/
 theorem exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p)
     (hle : proPKernel p (Field.absoluteGaloisGroup K) ≤ (absoluteGaloisGroupExtend K L σ).range)
@@ -114,15 +120,16 @@ theorem exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend
   · rw [ContinuousMonoidHom.equivRangeOfIsEmbedding_apply]
     simp only [hφ, ι, cyclotomicOrientation_maximalProPQuotient_map_absoluteGaloisGroupExtend]
 
-/-- **Presentations of maximal pro-`p` Galois groups along an arbitrary finite extension.** Let
-`L/K` be a finite extension embedded in `Kˢ` by `σ`, where `K` contains a primitive `p`th root of
-unity, and let `m_K : G_K(p) ≃ₜ* P` and `m_L : G_L(p) ≃ₜ* Q` be presentations of the maximal
-pro-`p` Galois groups. Then the map `G_L(p) → G_K(p)` induced by `σ` is read off through `m_K` and
-`m_L` as a continuous homomorphism `φ : Q →ₜ* P`, whose image is open of index dividing `[L : K]`,
-and the cyclotomic orientation of `G_K(p)`, read on `P` through `m_K`, restricts along `φ` to that
-of `G_L(p)`, read on `Q` through `m_L`. Unlike
-`TauCeti.exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend`, no containment of `σ(L)`
-in the maximal pro-`p` extension of `K` is assumed, and `φ` need not be injective. -/
+/-- *Presentations of maximal pro-{lean}`p` Galois groups along an arbitrary finite extension.* Let
+$`L/K` be a finite extension embedded in $`K^s` by {lean}`σ`, where {lean}`K` contains a primitive
+{lean}`p`th root of unity, and let `m_K : G_K(p) ≃ₜ* P` and `m_L : G_L(p) ≃ₜ* Q` be presentations of
+the maximal pro-{lean}`p` Galois groups. Then the map $`G_L(p) \to G_K(p)` induced by {lean}`σ` is
+read off through $`m_K` and $`m_L` as a continuous homomorphism `φ : Q →ₜ* P`, whose image is open
+of index dividing $`[L : K]`, and the cyclotomic orientation of $`G_K(p)`, read on {lean}`P` through
+$`m_K`, restricts along $`\varphi` to that of $`G_L(p)`, read on {lean}`Q` through $`m_L`. Unlike
+{name}`TauCeti.exists_continuousMulEquiv_of_le_range_absoluteGaloisGroupExtend`, no containment of
+$`\sigma(L)` in the maximal pro-{lean}`p` extension of {lean}`K` is assumed, and $`\varphi` need not
+be injective. -/
 theorem exists_continuousMonoidHom_absoluteGaloisGroupExtend
     (hmu : ∃ ζ : K, IsPrimitiveRoot ζ p)
     (mK : absoluteGaloisGroupProP p K ≃ₜ* P) (mL : absoluteGaloisGroupProP p L ≃ₜ* Q) :

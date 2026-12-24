@@ -7,35 +7,42 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.TotallyRamified
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.RamificationGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Function-field and local-ring ramification groups
 
-The lower ramification groups of a place `P` of `F' / k` over `F` are, by definition
-(`Place.ramificationGroup_def`), the generic local-ring ramification filtration
-`IsLocalRing.ramificationGroup (P.integers.decompositionSubgroup F) P.integers i` of its valuation
-ring, so the generic lower index (`IsLocalRing.mem_ramificationGroup_iff_le_lowerIndex`) and
-Hilbert counting identity
-(`IsLocalRing.sum_addVal_smul_sub_eq_finsum_card_ramificationGroup_sub_one`) apply directly to
-the function-field groups.
+The lower ramification groups of a place $`P` of $`F' / k` over $`F` are, by definition
+({name (full := TauCeti.Place.ramificationGroup_def)}`Place.ramificationGroup_def`), the generic
+local-ring ramification filtration
+{name (full := TauCeti.IsLocalRing.ramificationGroup)}`IsLocalRing.ramificationGroup`
+of the decomposition group of $`P` over $`F` acting on its valuation ring $`\mathcal{O}_P`,
+so the generic lower index
+({name (full := TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_lowerIndex)}`IsLocalRing.mem_ramificationGroup_iff_le_lowerIndex`)
+and Hilbert counting identity
+({name (full := TauCeti.IsLocalRing.sum_addVal_smul_sub_eq_finsum_card_ramificationGroup_sub_one)}`IsLocalRing.sum_addVal_smul_sub_eq_finsum_card_ramificationGroup_sub_one`)
+apply directly to the function-field groups.
 
-Over the inertia field `T` of `P`, the inertia group acts on `𝒪_P` by `𝒪_{P ∩ T}`-algebra
-automorphisms, and when the residue extension is separable `P` is totally ramified over `T`, so a
-uniformizer generates `𝒪_P` over `𝒪_{P ∩ T}`. The generic monogenic criterion then reads the
-ramification groups off a single uniformizer.
+Over the inertia field $`T` of $`P`, the inertia group acts on $`\mathcal{O}_P` by
+$`\mathcal{O}_{P \cap T}`-algebra automorphisms, and when the residue extension is separable $`P` is
+totally ramified over $`T`, so a uniformizer generates $`\mathcal{O}_P` over
+$`\mathcal{O}_{P \cap T}`. The generic monogenic criterion then reads the ramification groups off a
+single uniformizer.
 
 ## Main results
 
-* `TauCeti.Place.algebra_adjoin_restrict_inertiaField_eq_top_of_ord_eq_one`: a uniformizer at `P`
-  generates `𝒪_P` over the valuation ring below it in the inertia field.
-* `TauCeti.Place.mem_ramificationGroup_iff_sub_mem_filtration`: an element of the inertia group
-  lies in `G_i` exactly when it moves a uniformizer by something of order at least `i + 1`.
+* {forward}`TauCeti.Place.algebra_adjoin_restrict_inertiaField_eq_top_of_ord_eq_one`: a uniformizer
+  at $`P` generates $`\mathcal{O}_P` over the valuation ring below it in the inertia field.
+* {forward}`TauCeti.Place.mem_ramificationGroup_iff_sub_mem_filtration`: an element of the inertia
+  group lies in $`G_i` exactly when it moves a uniformizer by something of order at least $`i + 1`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Proposition 3.8.5 and
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Proposition 3.8.5 and
   Theorem 3.8.7.
-* J.-P. Serre, *Local Fields*, Chapter IV, Section 1.
+* J.-P. Serre, _Local Fields_, Chapter IV, Section 1.
 -/
 
 public section
@@ -57,8 +64,9 @@ attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExte
 variable (F) [FiniteDimensional F F'] [IsGalois F F'] (P : Place k F')
 
 omit [IsGalois F F'] in
-/-- The inertia group of `P` fixes the inertia field pointwise, so its action on `𝒪_P` is by
-algebra automorphisms over the valuation ring below `P` in the inertia field. -/
+/-- The inertia group of {lean}`P` fixes the inertia field pointwise, so its action on
+$`\mathcal{O}_P` is by algebra automorphisms over the valuation ring below {lean}`P` in the inertia
+field. -/
 instance instSMulCommClassInertiaSubgroupIntegers :
     SMulCommClass (P.integers.inertiaSubgroup F) (P.restrict k (inertiaField F P)).integers
       P.integers where
@@ -71,9 +79,10 @@ instance instSMulCommClassInertiaSubgroupIntegers :
 
 variable [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField]
 
-/-- **A uniformizer generates the valuation ring over the inertia field**: when the residue
-extension is separable, `P` is totally ramified over its inertia field `T`, so any `t` of order
-`1` at `P` generates `𝒪_P` as an algebra over the valuation ring of `P ∩ T`. -/
+/-- *A uniformizer generates the valuation ring over the inertia field*: when the residue extension
+is separable, {lean}`P` is totally ramified over its inertia field $`T`, so any {lean}`t` of order
+$`1` at {lean}`P` generates $`\mathcal{O}_P` as an algebra over the valuation ring of $`P \cap T`.
+-/
 theorem algebra_adjoin_restrict_inertiaField_eq_top_of_ord_eq_one {t : P.integers}
     (ht : P.ord (t : F') = 1) :
     Algebra.adjoin (P.restrict k (inertiaField F P)).integers {t} = ⊤ := by
@@ -98,10 +107,10 @@ theorem algebra_adjoin_restrict_inertiaField_eq_top_of_ord_eq_one {t : P.integer
   rw [← hft, ← Set.image_singleton, ← AlgHom.map_adjoin, hadj]
   exact ⟨⟨x, hint.mpr x.property⟩, Algebra.mem_top, rfl⟩
 
-/-- **The ramification groups are read off a uniformizer** (Stichtenoth, Proposition 3.8.5): when
-the residue extension is separable, an element `σ` of the inertia group of `P` lies in the `i`-th
-ramification group exactly when `σ t - t` has order at least `i + 1` for one uniformizer `t` at
-`P`. -/
+/-- *The ramification groups are read off a uniformizer* (Stichtenoth, Proposition 3.8.5): when the
+residue extension is separable, an element $`\sigma` of the inertia group of {lean}`P` lies in the
+{lean}`i`-th ramification group exactly when $`\sigma t - t` has order at least $`i + 1` for one
+uniformizer {lean}`t` at {lean}`P`. -/
 theorem mem_ramificationGroup_iff_sub_mem_filtration {t : F'} (ht : P.ord t = 1)
     {g : P.integers.decompositionSubgroup F} (hg : g ∈ P.integers.inertiaSubgroup F) (i : ℕ) :
     g ∈ ramificationGroup F P i ↔ (g : F' ≃ₐ[F] F') t - t ∈ P.filtration (i + 1) := by

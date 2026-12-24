@@ -8,57 +8,62 @@ module
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.LinearDisjoint
 public import TauCeti.FieldTheory.Separable.Regular
 public import TauCeti.RingTheory.TensorProduct.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant extension through the fraction field of a tensor product
 
-Suppose `F ⊗[k] K` is a domain. Its fraction field, with the scalar maps from both
-factors, is the linearly disjoint compositum `F · K`. If `F/k` is a one-variable
-function field, it is therefore a one-variable function field over `K` too, a
-transcendental (or separating) parameter `x` of `F/k` remains transcendental (or
-separating) over `K`, and `[Frac(F ⊗[k] K) : K(x)] = [F : k(x)]`.
-The extension `K/k` need not be algebraic.
+Suppose $`F \otimes_{k} K` is a domain. Its fraction field, with the scalar maps from both
+factors, is the linearly disjoint compositum $`F \cdot K`. If $`F/k` is a one-variable
+function field, it is therefore a one-variable function field over $`K` too, a
+transcendental (or separating) parameter $`x` of $`F/k` remains transcendental (or
+separating) over $`K`, and $`[\operatorname{Frac}(F \otimes_{k} K) : K(x)] = [F : k(x)]`.
+The extension $`K/k` need not be algebraic.
 
 The domain hypothesis is available from
-`TauCeti.isDomain_tensorProduct_of_isGeometricallyReduced` for a geometrically reduced
-field with exact constants (geometric reducedness is automatic when `k` is perfect), and
-automatically from the instance `TauCeti.isDomain_tensorProduct_of_isAlgClosed` whenever `k` is
-algebraically closed. Regularity — both exactness of `K` and geometric reducedness over `K` —
-persists in any fraction field of `F ⊗[k] K`
-(`TauCeti.isIntegrallyClosedIn_right_of_isFractionRing_tensorProduct` and
-`TauCeti.isGeometricallyReduced_of_isFractionRing_tensorProduct`). We retain
-the actual fraction-field carrier, rather than asserting that the tensor product itself
-is a field. The results also apply to any specified fraction field with compatible
-scalar maps (for instance `RatFunc K` for `RatFunc k ⊗[k] K`, proved in
-`TauCeti.FieldTheory.RatFunc.TensorProduct`); no `k`-algebra structure on the fraction field needs
-to be supplied. Conversely any linearly disjoint compositum `F · k'` is a fraction field of
-`F ⊗[k] k'` (`TauCeti.isFractionRing_tensorProduct_of_linearDisjoint`), for the multiplication
-algebra structure `TauCeti.compositumTensorProductAlgebra`.
+{name}`TauCeti.isDomain_tensorProduct_of_isGeometricallyReduced` for a geometrically reduced field
+with exact constants (geometric reducedness is automatic when $`k` is perfect), and automatically
+from the instance {name}`TauCeti.isDomain_tensorProduct_of_isAlgClosed` whenever $`k` is
+algebraically closed. Regularity — both exactness of $`K` and geometric reducedness over $`K` —
+persists in any fraction field of $`F \otimes_{k} K`
+({name}`TauCeti.isIntegrallyClosedIn_right_of_isFractionRing_tensorProduct` and
+{name (scope := "TauCeti.RingTheory.TensorProduct.Reduced")}`TauCeti.isGeometricallyReduced_of_isFractionRing_tensorProduct`).
+We retain the actual fraction-field carrier, rather than asserting that the tensor product itself is
+a field. The results also apply to any specified fraction field with compatible scalar maps (for
+instance $`\operatorname{RatFunc}(K)` for $`\operatorname{RatFunc}(k) \otimes_{k} K`, proved in
+{module -checked}`TauCeti.FieldTheory.RatFunc.TensorProduct`); no $`k`-algebra structure on the
+fraction field needs to be supplied. Conversely any linearly disjoint compositum $`F \cdot k'` is a
+fraction field of $`F \otimes_{k} k'`
+({forward}`TauCeti.isFractionRing_tensorProduct_of_linearDisjoint`), for the multiplication algebra
+structure {name}`TauCeti.compositumTensorProductAlgebra`.
 
 ## Main results
 
-* `TauCeti.constantCompositum_eq_top_of_isFractionRing_tensorProduct`,
-  `TauCeti.IsFunctionField.of_isFractionRing_tensorProduct`,
-  `TauCeti.transcendental_algebraMap_of_isFractionRing_tensorProduct`,
-  `TauCeti.adjoin_image_eq_top_of_isFractionRing_tensorProduct`,
-  `TauCeti.isSeparable_adjoin_image_of_isFractionRing_tensorProduct`,
-  `TauCeti.isSeparable_adjoin_simple_of_isFractionRing_tensorProduct`,
-  `TauCeti.finrank_over_adjoin_simple_eq_of_isFractionRing_tensorProduct`,
-  `TauCeti.isSeparable_ratFunc_of_isFractionRing_tensorProduct`, and
-  `TauCeti.finrank_ratFunc_eq_of_isFractionRing_tensorProduct`: compositum generation,
+* {forward}`TauCeti.constantCompositum_eq_top_of_isFractionRing_tensorProduct`,
+  {forward}`TauCeti.IsFunctionField.of_isFractionRing_tensorProduct`,
+  {forward}`TauCeti.transcendental_algebraMap_of_isFractionRing_tensorProduct`,
+  {forward}`TauCeti.adjoin_image_eq_top_of_isFractionRing_tensorProduct`,
+  {forward}`TauCeti.isSeparable_adjoin_image_of_isFractionRing_tensorProduct`,
+  {forward}`TauCeti.isSeparable_adjoin_simple_of_isFractionRing_tensorProduct`,
+  {forward}`TauCeti.finrank_over_adjoin_simple_eq_of_isFractionRing_tensorProduct`,
+  {forward}`TauCeti.isSeparable_ratFunc_of_isFractionRing_tensorProduct`, and
+  {forward}`TauCeti.finrank_ratFunc_eq_of_isFractionRing_tensorProduct`: compositum generation,
   function-field structure, generators, transcendental and separating parameters, and degrees over
-  `k(x)` and `RatFunc k` persist in any fraction field of `F ⊗[k] K`.
-* `TauCeti.IsFunctionField.fractionRing_tensorProduct` and
-  `TauCeti.IsFunctionField.fractionRing_tensorProduct_of_isAlgClosed`: `FractionRing (F ⊗[k] K)` is
-  a one-variable function field over `K` when `F/k` is regular (including over a perfect base field
-  with exact constants) or unconditionally over an algebraically closed base field.
-* `TauCeti.isFractionRing_tensorProduct_of_linearDisjoint`: a linearly disjoint compositum is a
-  fraction field of the tensor product.
+  $`k(x)` and $`\operatorname{RatFunc}(k)` persist in any fraction field of $`F \otimes_{k} K`.
+* {forward}`TauCeti.IsFunctionField.fractionRing_tensorProduct` and
+  {forward}`TauCeti.IsFunctionField.fractionRing_tensorProduct_of_isAlgClosed`:
+  $`\operatorname{FractionRing}(F \otimes_{k} K)` is a one-variable function field over $`K` when
+  $`F/k` is regular (including over a perfect base field with exact constants) or unconditionally
+  over an algebraically closed base field.
+* {forward}`TauCeti.isFractionRing_tensorProduct_of_linearDisjoint`: a linearly disjoint compositum
+  is a fraction field of the tensor product.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6.
-* S. Lang, *Algebra*, the theory of linearly disjoint field extensions.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6.
+* S. Lang, _Algebra_, the theory of linearly disjoint field extensions.
 -/
 
 public section
@@ -70,8 +75,8 @@ namespace TauCeti
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
   Algebra.TensorProduct.right_isScalarTower
 
-/-- The two factors generate any fraction field `Q` of `F ⊗[k] K` as the constant compositum
-`F · K`. -/
+/-- The two factors generate any fraction field {lean}`Q` of $`F \otimes_{k} K` as the constant
+compositum $`F \cdot K`. -/
 theorem constantCompositum_eq_top_of_isFractionRing_tensorProduct
     {k F K Q : Type*} [CommRing k] [Field F] [CommRing K] [Field Q]
     [Algebra k F] [Algebra k K] [Algebra (F ⊗[k] K) Q] [Algebra F Q] [Algebra K Q]
@@ -83,18 +88,22 @@ theorem constantCompositum_eq_top_of_isFractionRing_tensorProduct
 
 namespace ConstantExtension.Internal
 
-/-- Internal helper shared by `ConstantExtension.FractionField` and
-`ConstantExtension.Parameter`: the canonical `k`-algebra structure on an `(F ⊗[k] K)`-algebra `Q`,
-induced through `k → F ⊗[k] K → Q`. -/
+/-- Internal helper shared by
+{module -checked}`TauCeti.FieldTheory.FunctionField.ConstantExtension.FractionField` and
+{module -checked}`TauCeti.FieldTheory.FunctionField.ConstantExtension.Parameter`: the canonical
+{lean}`k`-algebra structure on an $`(F \otimes_{k} K)`-algebra {lean}`Q`, induced through
+$`k \to F \otimes_{k} K \to Q`. -/
 @[instance_reducible]
 noncomputable def baseAlgebra {k F K Q : Type*} [CommSemiring k] [CommSemiring F]
     [CommSemiring K] [CommSemiring Q] [Algebra k F] [Algebra k K] [Algebra (F ⊗[k] K) Q] :
     Algebra k Q :=
   ((algebraMap (F ⊗[k] K) Q).comp (algebraMap k (F ⊗[k] K))).toAlgebra
 
-/-- Internal helper shared by `ConstantExtension.FractionField` and
-`ConstantExtension.Parameter`: the induced `k`-algebra structure `baseAlgebra` makes both
-`k → F → Q` and `k → K → Q` scalar towers. -/
+/-- Internal helper shared by
+{module -checked}`TauCeti.FieldTheory.FunctionField.ConstantExtension.FractionField` and
+{module -checked}`TauCeti.FieldTheory.FunctionField.ConstantExtension.Parameter`: the induced
+{lean}`k`-algebra structure {name}`baseAlgebra` makes both $`k \to F \to Q` and $`k \to K \to Q`
+scalar towers. -/
 theorem baseAlgebra_isScalarTowers {k F K Q : Type*} [CommSemiring k] [CommSemiring F]
     [CommSemiring K] [CommSemiring Q] [Algebra k F] [Algebra k K] [Algebra (F ⊗[k] K) Q]
     [Algebra F Q] [Algebra K Q] [IsScalarTower F (F ⊗[k] K) Q] [IsScalarTower K (F ⊗[k] K) Q] :
@@ -131,8 +140,8 @@ theorem IsFunctionField.of_isFractionRing_tensorProduct (hF : IsFunctionField k 
     (linearDisjoint_of_isFractionRing_tensorProduct (k := k))
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k))
 
-/-- An element transcendental over `k` in `F` remains transcendental over `K` in any specified
-fraction field of `F ⊗[k] K`. -/
+/-- An element transcendental over {lean}`k` in {lean}`F` remains transcendental over {lean}`K` in
+any specified fraction field of $`F \otimes_{k} K`. -/
 theorem transcendental_algebraMap_of_isFractionRing_tensorProduct {x : F}
     (hx : Transcendental k x) : Transcendental K (algebraMap F Q x) := by
   let _ := ConstantExtension.Internal.baseAlgebra (k := k) (F := F) (K := K) (Q := Q)
@@ -140,8 +149,8 @@ theorem transcendental_algebraMap_of_isFractionRing_tensorProduct {x : F}
     (k := k) (F := F) (K := K) (Q := Q)
   exact (linearDisjoint_of_isFractionRing_tensorProduct (k := k)).transcendental_algebraMap hx
 
-/-- Generators of `F` over `k` map to generators of `Q` over `K` in any specified fraction field
-`Q` of `F ⊗[k] K`. -/
+/-- Generators of {lean}`F` over {lean}`k` map to generators of {lean}`Q` over {lean}`K` in any
+specified fraction field {lean}`Q` of $`F \otimes_{k} K`. -/
 theorem adjoin_image_eq_top_of_isFractionRing_tensorProduct {S : Set F}
     (hS : IntermediateField.adjoin k S = ⊤) :
     IntermediateField.adjoin K (algebraMap F Q '' S) = ⊤ := by
@@ -151,8 +160,8 @@ theorem adjoin_image_eq_top_of_isFractionRing_tensorProduct {S : Set F}
   exact adjoin_image_eq_top_of_constantCompositum_eq_top hS
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k))
 
-/-- If `F` is separable over `k(S)`, then a fraction field `Q` of `F ⊗[k] K` is separable over
-`K(S)`. -/
+/-- If {lean}`F` is separable over $`k(S)`, then a fraction field {lean}`Q` of $`F \otimes_{k} K` is
+separable over $`K(S)`. -/
 theorem isSeparable_adjoin_image_of_isFractionRing_tensorProduct {S : Set F}
     [Algebra.IsSeparable (IntermediateField.adjoin k S) F] :
     Algebra.IsSeparable (IntermediateField.adjoin K (algebraMap F Q '' S)) Q := by
@@ -162,9 +171,9 @@ theorem isSeparable_adjoin_image_of_isFractionRing_tensorProduct {S : Set F}
   exact isSeparable_adjoin_image_of_constantCompositum_eq_top (k := k)
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k))
 
-/-- If `F` is separable over `k(x)`, then a fraction field `Q` of `F ⊗[k] K` is separable over
-`K(x)`. In particular, a separating parameter of `F/k` remains separating in `Q/K` for any
-(possibly transcendental) field extension `K/k`. -/
+/-- If {lean}`F` is separable over $`k(x)`, then a fraction field {lean}`Q` of $`F \otimes_{k} K` is
+separable over $`K(x)`. In particular, a separating parameter of $`F/k` remains separating in $`Q/K`
+for any (possibly transcendental) field extension $`K/k`. -/
 theorem isSeparable_adjoin_simple_of_isFractionRing_tensorProduct (x : F)
     [Algebra.IsSeparable k⟮x⟯ F] :
     Algebra.IsSeparable K⟮algebraMap F Q x⟯ Q := by
@@ -188,8 +197,8 @@ section RatFunc
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
   [Algebra (RatFunc K) Q] [IsScalarTower K (RatFunc K) Q]
 
-/-- Separability over `RatFunc k` persists in any fraction field `Q` of `F ⊗[k] K` over
-`RatFunc K` when the rational variable `X` maps compatibly. -/
+/-- Separability over {lean}`RatFunc k` persists in any fraction field {lean}`Q` of
+$`F \otimes_{k} K` over {lean}`RatFunc K` when the rational variable $`X` maps compatibly. -/
 theorem isSeparable_ratFunc_of_isFractionRing_tensorProduct
     (hX : algebraMap F Q (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc K) Q RatFunc.X)
@@ -201,9 +210,10 @@ theorem isSeparable_ratFunc_of_isFractionRing_tensorProduct
   exact isSeparable_ratFunc_of_constantCompositum_eq_top (k := k)
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k)) hX
 
-/-- **Degree over the rational function field is preserved in any fraction field of `F ⊗[k] K`.**
-When `X` acts compatibly on `F` and `Q`, we have `[Q : RatFunc K] = [F : RatFunc k]`, with no
-algebraicity or separability hypothesis on `K / k` or `F / RatFunc k`. -/
+/-- *Degree over the rational function field is preserved in any fraction field of
+$`F \otimes_{k} K`.* When $`X` acts compatibly on {lean}`F` and {lean}`Q`, we have
+{lean}`Module.finrank (RatFunc K) Q = Module.finrank (RatFunc k) F`, with no algebraicity or
+separability hypothesis on $`K / k` or $`F / \operatorname{RatFunc}(k)`. -/
 theorem finrank_ratFunc_eq_of_isFractionRing_tensorProduct
     (hX : algebraMap F Q (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc K) Q RatFunc.X) :
@@ -223,8 +233,8 @@ section FractionRing
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] (K : Type*) [Field K] [Algebra k K]
 
-/-- If `F/k` is a geometrically reduced one-variable function field with exact constants,
-then the fraction field of `F ⊗[k] K` is a one-variable function field over `K`.
+/-- If $`F/k` is a geometrically reduced one-variable function field with exact constants,
+then the fraction field of $`F \otimes_{k} K` is a one-variable function field over {lean}`K`.
 The enlarged constant field may be transcendental over the original one. -/
 theorem IsFunctionField.fractionRing_tensorProduct
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
@@ -234,8 +244,9 @@ theorem IsFunctionField.fractionRing_tensorProduct
   have := isDomain_tensorProduct_of_isGeometricallyReduced hex K
   exact hF.of_isFractionRing_tensorProduct
 
-/-- Over an algebraically closed base field `k`, `FractionRing (F ⊗[k] K)` is unconditionally a
-one-variable function field over `K` for every function field `F/k` and field extension `K/k`. -/
+/-- Over an algebraically closed base field {lean}`k`, {lean}`FractionRing (F ⊗[k] K)` is
+unconditionally a one-variable function field over {lean}`K` for every function field $`F/k` and
+field extension $`K/k`. -/
 theorem IsFunctionField.fractionRing_tensorProduct_of_isAlgClosed [IsAlgClosed k]
     (hF : IsFunctionField k F) :
     IsFunctionField K (FractionRing (F ⊗[k] K)) :=
@@ -249,7 +260,7 @@ variable {k F k' F' : Type*} [Field k] [Field F] [Field k'] [Field F']
   [Algebra k F] [Algebra k k'] [Algebra k F'] [Algebra F F'] [Algebra k' F']
   [IsScalarTower k F F'] [IsScalarTower k k' F']
 
-/-- **A linearly disjoint compositum is the fraction field of the tensor product.** -/
+/-- *A linearly disjoint compositum is the fraction field of the tensor product.* -/
 theorem isFractionRing_tensorProduct_of_linearDisjoint
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F k' F' = ⊤) :

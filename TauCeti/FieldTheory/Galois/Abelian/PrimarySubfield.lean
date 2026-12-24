@@ -8,16 +8,22 @@ module
 public import Mathlib.FieldTheory.Galois.Abelian
 public import Mathlib.GroupTheory.PGroup
 public import TauCeti.FieldTheory.IntermediateField.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primary subfields of abelian Galois extensions
 
-For finite abelian extensions and prime `p`, `le_primarySubfield_iff` identifies
-`primarySubfield` as the maximal subextension of `p`-power degree via Mathlib's Galois
-correspondence. Its `finrank` is the `ordProj` of the full `finrank`
-(`finrank_primarySubfield`). For nonprime `p` or infinite-dimensional extensions it is bottom.
-`AlgHom.map_primarySubfield_eq_inf` and `IntermediateField.lift_primarySubfield_eq_inf`
-describe restriction to subextensions using Mathlib's intermediate-field maps.
+For finite abelian extensions and prime $`p`,
+{forward (full := TauCeti.le_primarySubfield_iff)}`le_primarySubfield_iff` identifies
+{forward (full := TauCeti.primarySubfield)}`primarySubfield` as the maximal subextension of
+$`p`-power degree via Mathlib's Galois correspondence. Its {name (full := Module.finrank)}`finrank`
+is the largest power of $`p` dividing the full {name (full := Module.finrank)}`finrank`
+({forward (full := TauCeti.finrank_primarySubfield)}`finrank_primarySubfield`). For nonprime $`p` or
+infinite-dimensional extensions it is bottom. {forward}`AlgHom.map_primarySubfield_eq_inf` and
+{forward}`IntermediateField.lift_primarySubfield_eq_inf` describe restriction to subextensions using
+Mathlib's intermediate-field maps.
 -/
 
 public section
@@ -29,12 +35,13 @@ namespace TauCeti
 
 variable (K L : Type*) [Field K] [Field L] [Algebra K L] [IsAbelianGalois K L]
 
-/-- The fixed field of the power map's image with exponent `ordProj[p] (Module.finrank K L)`.
-It is bottom if `p` is not prime or `L/K` is infinite-dimensional. -/
+/-- The fixed field of the power map's image with exponent {lean}`ordProj[p] (Module.finrank K L)`.
+It is bottom if {lean}`p` is not prime or $`L/K` is infinite-dimensional. -/
 noncomputable def primarySubfield (p : ℕ) : IntermediateField K L :=
   fixedField (powMonoidHom (α := Gal(L/K)) (ordProj[p] (Module.finrank K L))).range
 
-/-- The primary subfield is defined by the image of the `ordProj` power map. -/
+/-- The primary subfield is defined by the image of the power map with exponent
+{lean}`ordProj[p] (Module.finrank K L)`. -/
 theorem primarySubfield_def (p : ℕ) :
     primarySubfield K L p =
       fixedField (powMonoidHom (α := Gal(L/K)) (ordProj[p] (Module.finrank K L))).range := (rfl)
@@ -49,8 +56,8 @@ theorem mem_primarySubfield_iff {p : ℕ} {x : L} :
   simp only [← SetLike.mem_coe, MonoidHom.coe_range, Set.forall_mem_range, powMonoidHom_apply]
 
 -- Not a simp lemma: it expands inclusion into an existential degree condition.
-/-- For prime `p`, a subextension of a finite abelian extension lies in the primary subfield
-exactly when its degree is a power of `p`. -/
+/-- For prime {lean}`p`, a subextension of a finite abelian extension lies in the primary subfield
+exactly when its degree is a power of {lean}`p`. -/
 theorem le_primarySubfield_iff [FiniteDimensional K L] {p : ℕ} (hp : p.Prime)
     {E : IntermediateField K L} :
     E ≤ primarySubfield K L p ↔ ∃ n : ℕ, Module.finrank K E = p ^ n := by
@@ -72,8 +79,8 @@ theorem le_primarySubfield_iff [FiniteDimensional K L] {p : ℕ} (hp : p.Prime)
   rw [hproj] at hd'
   exact orderOf_dvd_iff_pow_eq_one.mp ((orderOf_dvd_natCard σ).trans hd')
 
-/-- For prime `p`, the degree above the primary subfield of a finite abelian extension
-is not divisible by `p`. -/
+/-- For prime {lean}`p`, the degree above the primary subfield of a finite abelian extension
+is not divisible by {lean}`p`. -/
 theorem not_dvd_finrank_over_primarySubfield [FiniteDimensional K L] {p : ℕ} (hp : p.Prime) :
     ¬ p ∣ Module.finrank (primarySubfield K L p) L := by
   rw [primarySubfield_def, finrank_fixedField_eq_card]
@@ -96,7 +103,9 @@ theorem not_dvd_finrank_over_primarySubfield [FiniteDimensional K L] {p : ℕ} (
   exact Nat.not_dvd_ordCompl hp Module.finrank_pos.ne'
     ((Nat.dvd_of_mem_primeFactors hmem).trans hexp)
 
-/-- The `finrank` of the primary subfield is `ordProj[p]` of the full `finrank`. -/
+/-- The {name (full := IntermediateField.adjoin.finrank)}`finrank` of the primary subfield is
+{lean}`ordProj[p] (Module.finrank K L)`, the largest power of {lean}`p` dividing the full
+{name (full := IntermediateField.adjoin.finrank)}`finrank`. -/
 theorem finrank_primarySubfield (p : ℕ) :
     Module.finrank K (primarySubfield K L p) = ordProj[p] (Module.finrank K L) := by
   by_cases hdeg : ordProj[p] (Module.finrank K L) = 1
@@ -120,7 +129,7 @@ theorem finrank_primarySubfield (p : ℕ) :
 instance finiteDimensional_primarySubfield (p : ℕ) : FiniteDimensional K (primarySubfield K L p) :=
   FiniteDimensional.of_finrank_pos (by rw [finrank_primarySubfield]; exact Nat.ordProj_pos _ _)
 
-/-- The primary subfield is bottom exactly when `ordProj[p] (Module.finrank K L) = 1`. -/
+/-- The primary subfield is bottom exactly when {lean}`ordProj[p] (Module.finrank K L) = 1`. -/
 @[simp] theorem primarySubfield_eq_bot_iff {p : ℕ} :
     primarySubfield K L p = ⊥ ↔ ordProj[p] (Module.finrank K L) = 1 := by
   rw [← finrank_primarySubfield, IntermediateField.finrank_eq_one_iff]
@@ -171,8 +180,8 @@ theorem AlgHom.map_primarySubfield_le [IsAbelianGalois K M]
   rw [f.map_primarySubfield_eq_inf p]
   exact inf_le_right
 
-/-- For prime `p`, a subfield lies in the primary layer of a finite abelian intermediate
-field exactly when it lies in that field and has `p`-power degree. -/
+/-- For prime {lean}`p`, a subfield lies in the primary layer of a finite abelian intermediate
+field exactly when it lies in that field and has {lean}`p`-power degree. -/
 theorem IntermediateField.le_lift_primarySubfield_iff (E : IntermediateField K L)
     {F : IntermediateField K L}
     [FiniteDimensional K F] [IsAbelianGalois K F] {p : ℕ} (hp : p.Prime) :

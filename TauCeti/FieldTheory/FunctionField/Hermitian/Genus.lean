@@ -11,17 +11,19 @@ import TauCeti.FieldTheory.FunctionField.Radical.Genus
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.FieldTheory.RatFunc.Transcendental
 
+set_option doc.verso true
+
 /-!
 # The genus of a Hermitian function field
 
-For Hermitian coordinates `y ^ q + y = x ^ (q + 1)`, with `q > 1` and `q = 0` in the
-constant field, the exact constant field is `K` and the genus is `q(q - 1)/2`.
-The projection to `y` is a tame radical extension of degree `q + 1`. Its radicand
-`T ^ q + T` is squarefree, and its zeros and its pole at infinity are totally ramified.
+For Hermitian coordinates $`y^q + y = x^{q + 1}`, with $`q > 1` and $`q = 0` in the
+constant field, the exact constant field is $`K` and the genus is $`q(q - 1)/2`.
+The projection to $`y` is a tame radical extension of degree $`q + 1`. Its radicand
+$`T^q + T` is squarefree, and its zeros and its pole at infinity are totally ramified.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section 6.4 and Proposition 3.7.3.
 -/
 
@@ -65,7 +67,7 @@ private theorem radicand_gcd_ord_infty (hq : 1 < q) :
     Int.gcd_natCast_natCast]
   simp
 
-/-- A Hermitian equation with `q = 0` in `K` acquires no new constants. -/
+/-- A Hermitian equation with $`q = 0` in {lean}`K` acquires no new constants. -/
 theorem isIntegrallyClosedIn (hq : 1 < q) (hchar : (q : K) = 0) : IsIntegrallyClosedIn K F := by
   let := ratFuncAlgebraOfTranscendental h.transcendental_y
   let := isScalarTower_ratFuncAlgebraOfTranscendental h.transcendental_y
@@ -75,7 +77,7 @@ theorem isIntegrallyClosedIn (hq : 1 < q) (hchar : (q : K) = 0) : IsIntegrallyCl
 
 end RationalBase
 
-/-- **The Hermitian genus formula**: `2g = q(q - 1)` when `q > 1` and `q = 0` in `K`. -/
+/-- *The Hermitian genus formula*: $`2g = q(q - 1)` when $`q > 1` and $`q = 0` in {lean}`K`. -/
 theorem two_mul_genus_eq (hq : 1 < q) (hchar : (q : K) = 0) :
     2 * genus K F = q * (q - 1) := by
   let := ratFuncAlgebraOfTranscendental h.transcendental_y

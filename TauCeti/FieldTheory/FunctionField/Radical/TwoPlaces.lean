@@ -19,57 +19,66 @@ import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.DegreeZero
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.RatFunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tame extensions of genus-zero function fields ramified over two rational places
 
-Let `F / K` be an algebraic function field of genus zero, and let `P₁ ≠ P₂` be two distinct places
-of degree one. Let `L / F` be a finite separable extension in which `K` remains the exact constant
-field (`IsIntegrallyClosedIn K L`), tamely ramified everywhere and unramified outside `{P₁, P₂}`.
+Let $`F / K` be an algebraic function field of genus zero, and let $`P_1 \ne P_2` be two distinct
+places of degree one. Let $`L / F` be a finite separable extension in which $`K` remains the exact
+constant field ({name}`IsIntegrallyClosedIn` $`K` $`L`), tamely ramified everywhere and unramified
+outside $`\{P_1, P_2\}`.
 
-By the Hurwitz genus formula (`TauCeti.hurwitz_genus_formula_geometricDegree`), because every place
-is tame the different divisor equals the tame different
-`∑_{P'} (e(P' ∣ P) - 1) · P'`, supported above `P₁` and `P₂`. For each `P ∈ {P₁, P₂}`, `deg P = 1`
-so `deg P' = f(P' ∣ P)`, and the fundamental inequality `∑_{P' ∣ P} e(P' ∣ P) f(P' ∣ P) ≤ [L : F]`
-yields `∑_{P' ∣ P} (e(P' ∣ P) - 1) deg P' ≤ [L : F] - ∑_{P' ∣ P} f(P' ∣ P) ≤ [L : F] - 1`.
-Substituting into `2g(L) - 2 = -2 [L : F] + deg Diff(L / F)` forces equality throughout:
-`g(L) = 0`, and there are unique places `Q₁ ∣ P₁` and `Q₂ ∣ P₂`, both of degree one and
-ramification index `[L : F]`
-(`TauCeti.genus_eq_zero_and_unique_places_of_unramified_outside_pair`).
+By the Hurwitz genus formula ({name}`TauCeti.hurwitz_genus_formula_geometricDegree`), because every
+place is tame the different divisor equals the tame different
+$`\sum_{P'} (e(P' \mid P) - 1) \cdot P'`, supported above $`P_1` and $`P_2`. For each
+$`P \in \{P_1, P_2\}`, $`\deg P = 1` so $`\deg P' = f(P' \mid P)`, and the fundamental inequality
+$`\sum_{P' \mid P} e(P' \mid P) f(P' \mid P) \le [L : F]` yields
+$`\sum_{P' \mid P} (e(P' \mid P) - 1) \deg P' \le [L : F] - \sum_{P' \mid P} f(P' \mid P) \le [L : F] - 1`.
+Substituting into $`2g(L) - 2 = -2 [L : F] + \deg \operatorname{Diff}(L / F)` forces equality
+throughout: $`g(L) = 0`, and there are unique places $`Q_1 \mid P_1` and $`Q_2 \mid P_2`, both of
+degree one and ramification index $`[L : F]`
+({forward}`TauCeti.genus_eq_zero_and_unique_places_of_unramified_outside_pair`).
 
-Given any unit `x ∈ Fˣ` with divisor `P₁ - P₂` (for instance `x = RatFunc.X` on `F = RatFunc K`
-with `P₁ = 0` and `P₂ = ∞`), Riemann–Roch on the degree-zero divisor `Q₁ - Q₂` of the genus-zero
-field `L` shows `ℓ(Q₁ - Q₂) = 1`, so `Q₁ - Q₂` is principal by
-`TauCeti.Divisor.one_le_dim_iff_exists_principal_eq_of_degree_eq_zero`, producing a unit `z ∈ Lˣ`
-with `(z) = Q₁ - Q₂`. When `Q₁` and `Q₂` both have ramification index `n`, `z ^ n` and `x` share
-the principal divisor `n(Q₁ - Q₂) = Con(P₁ - P₂)` in `L`, so they differ by a constant `c ∈ Kˣ`
-(`TauCeti.exists_pow_eq_mul_of_genus_zero_unique_places`, via
-`TauCeti.Divisor.exists_units_algebraMap_mul_of_principal_eq`). Over an algebraically closed field
-`K`, rescaling `z` by an `n`-th root of `c` in `K` produces `y ∈ L` with `y ^ n = x`
-(`TauCeti.exists_pow_eq_of_genus_zero_unique_places`), specializing to
-`y ^ [L : RatFunc K] = RatFunc.X` for tame extensions of `RatFunc K` unramified outside `0` and
-`∞` (`TauCeti.exists_pow_eq_X_of_unramified_outside_zero_infty`).
+Given any unit $`x \in F^x` with divisor $`P_1 - P_2` (for instance $`x =` {name}`RatFunc.X` on
+$`F =` {name}`RatFunc` $`K` with $`P_1 = 0` and $`P_2 = \infty`), Riemann–Roch on the degree-zero
+divisor $`Q_1 - Q_2` of the genus-zero field $`L` shows $`\mathcal{l}(Q_1 - Q_2) = 1`, so
+$`Q_1 - Q_2` is principal by
+{name}`TauCeti.Divisor.one_le_dim_iff_exists_principal_eq_of_degree_eq_zero`, producing a unit
+$`z \in L^x` with $`(z) = Q_1 - Q_2`. When $`Q_1` and $`Q_2` both have ramification index $`n`,
+$`z^n` and $`x` share the principal divisor $`n(Q_1 - Q_2) = \operatorname{Con}(P_1 - P_2)` in $`L`,
+so they differ by a constant $`c \in K^x`
+({forward}`TauCeti.exists_pow_eq_mul_of_genus_zero_unique_places`, via
+{name}`TauCeti.Divisor.exists_units_algebraMap_mul_of_principal_eq`). Over an algebraically closed
+field $`K`, rescaling $`z` by an $`n`-th root of $`c` in $`K` produces $`y \in L` with $`y^n = x`
+({forward}`TauCeti.exists_pow_eq_of_genus_zero_unique_places`), specializing to
+$`y^{[L : \operatorname{RatFunc}(K)]} =` {name}`RatFunc.X` for tame extensions of {name}`RatFunc`
+$`K` unramified outside $`0` and $`\infty`
+({forward}`TauCeti.exists_pow_eq_X_of_unramified_outside_zero_infty`).
 
 ## Main results
 
-* `TauCeti.genus_eq_zero_and_unique_places_of_unramified_outside_pair`: a tame finite separable
-  extension of a genus-zero function field unramified outside two rational places has genus zero
-  and unique totally ramified rational places above each of them.
-* `TauCeti.exists_pow_eq_mul_of_genus_zero_unique_places`: in a genus-zero extension with unique
-  rational places `Q₁ ∣ P₁`, `Q₂ ∣ P₂` of common ramification index `n`, any function `x ∈ Fˣ` with
-  divisor `P₁ - P₂` satisfies `z ^ n = c · x` for some `z ∈ L` and `c ∈ Kˣ`.
-* `TauCeti.exists_pow_eq_of_genus_zero_unique_places`: over an algebraically closed field `K`,
-  rescaling yields `y ∈ L` with `y ^ n = x`.
-* `TauCeti.exists_pow_eq_X_of_unramified_outside_zero_infty`: over an algebraically closed field
-  `K`, every tame finite separable extension `L / RatFunc K` unramified outside `0` and `∞`
-  contains an `[L : RatFunc K]`-th root of `RatFunc.X`.
+* {forward}`TauCeti.genus_eq_zero_and_unique_places_of_unramified_outside_pair`: a tame finite
+  separable extension of a genus-zero function field unramified outside two rational places has
+  genus zero and unique totally ramified rational places above each of them.
+* {forward}`TauCeti.exists_pow_eq_mul_of_genus_zero_unique_places`: in a genus-zero extension with
+  unique rational places $`Q_1 \mid P_1`, $`Q_2 \mid P_2` of common ramification index $`n`, any
+  function $`x \in F^x` with divisor $`P_1 - P_2` satisfies $`z^n = c \cdot x` for some $`z \in L`
+  and $`c \in K^x`.
+* {forward}`TauCeti.exists_pow_eq_of_genus_zero_unique_places`: over an algebraically closed field
+  $`K`, rescaling yields $`y \in L` with $`y^n = x`.
+* {forward}`TauCeti.exists_pow_eq_X_of_unramified_outside_zero_infty`: over an algebraically closed
+  field $`K`, every tame finite separable extension $`L /` {name}`RatFunc` $`K` unramified outside
+  $`0` and $`\infty` contains an $`[L : \operatorname{RatFunc}(K)]`-th root of {name}`RatFunc.X`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé XIII, §2.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé XIII, §2.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.4.13 and Corollary 3.5.6.
-* T. Szamuely, *Galois Groups and Fundamental Groups*, Example 4.6.12 (2).
+* T. Szamuely, _Galois Groups and Fundamental Groups_, Example 4.6.12 (2).
 -/
 
 public section
@@ -86,11 +95,11 @@ variable {K F L : Type*} [Field K] [Field F] [Field L]
 variable [Algebra K F] [Algebra K L] [Algebra F L] [IsScalarTower K F L]
 variable [FiniteDimensional F L]
 
-/-- **Hurwitz constraint for tame covers unramified outside two rational places.** Let `F / K` be
-a genus-zero function field with two distinct degree-one places `P₁ ≠ P₂`. Any finite separable
-extension `L / F` with exact constant field `K`, tamely ramified everywhere and unramified outside
-`{P₁, P₂}`, has genus zero and unique totally ramified places `Q₁ ∣ P₁` and `Q₂ ∣ P₂`, both of
-degree one. -/
+/-- *Hurwitz constraint for tame covers unramified outside two rational places.* Let $`F / K` be a
+genus-zero function field with two distinct degree-one places $`P_1 \ne P_2`. Any finite separable
+extension $`L / F` with exact constant field {lean}`K`, tamely ramified everywhere and unramified
+outside $`\{P_1, P_2\}`, has genus zero and unique totally ramified places $`Q_1 \mid P_1` and
+$`Q_2 \mid P_2`, both of degree one. -/
 theorem genus_eq_zero_and_unique_places_of_unramified_outside_pair
     [Algebra.IsSeparable F L] (hF : IsFunctionField K F) (hexL : IsIntegrallyClosedIn K L)
     (hgF : genus K F = 0) {P₁ P₂ : Place K F} (hne : P₁ ≠ P₂)
@@ -192,12 +201,13 @@ theorem genus_eq_zero_and_unique_places_of_unramified_outside_pair
   · rw [Place.degree_eq_degree_restrict_mul_relativeDegree K F Q₂,
       (hmemS₂ Q₂).mp (hS₂_eq ▸ Finset.mem_singleton_self Q₂), hP₂, hf₂_eq, mul_one]
 
-/-- **Riemann–Roch extraction of a radical generator up to a constant.** Given a genus-zero
-extension `L / F` with unique degree-one places `Q₁ ∣ P₁` and `Q₂ ∣ P₂` of common ramification
-index `n`, and a unit `x ∈ Fˣ` with divisor `P₁ - P₂`, the degree-zero divisor `Q₁ - Q₂` has
-Riemann–Roch dimension one, hence is principal (`(z) = Q₁ - Q₂` for some `z ∈ Lˣ`). Then `z ^ n`
-and `algebraMap F L x` share the principal divisor `n(Q₁ - Q₂) = Con(P₁ - P₂)`, so `z ^ n = c · x`
-for some constant `c ∈ Kˣ`. -/
+/-- *Riemann–Roch extraction of a radical generator up to a constant.* Given a genus-zero extension
+$`L / F` with unique degree-one places $`Q_1 \mid P_1` and $`Q_2 \mid P_2` of common ramification
+index {lean}`n`, and a unit $`x \in F^x` with divisor $`P_1 - P_2`, the degree-zero divisor
+$`Q_1 - Q_2` has Riemann–Roch dimension one, hence is principal ($`(z) = Q_1 - Q_2` for some
+$`z \in L^x`). Then $`z^n` and {lean}`algebraMap F L x` share the principal divisor
+$`n(Q_1 - Q_2) = \operatorname{Con}(P_1 - P_2)`, so $`z^n = c \cdot x` for some constant
+$`c \in K^x`. -/
 theorem exists_pow_eq_mul_of_genus_zero_unique_places
     (hF : IsFunctionField K F) (hgenus : genus K L = 0)
     {P₁ P₂ : Place K F} {x : Fˣ}
@@ -238,9 +248,10 @@ theorem exists_pow_eq_mul_of_genus_zero_unique_places
   obtain ⟨c, hc⟩ := Divisor.exists_units_algebraMap_mul_of_principal_eq hL hexL hdiv_eq
   exact ⟨z, c, by simpa using hc⟩
 
-/-- **Riemann–Roch extraction of an exact `n`-th root over an algebraically closed field.**
-Under the hypotheses of `exists_pow_eq_mul_of_genus_zero_unique_places`, if `K` is algebraically
-closed then rescaling by an `n`-th root in `K` produces `y ∈ L` with `y ^ n = algebraMap F L x`. -/
+/-- *Riemann–Roch extraction of an exact {lean}`n`-th root over an algebraically closed field.*
+Under the hypotheses of {name}`exists_pow_eq_mul_of_genus_zero_unique_places`, if {lean}`K` is
+algebraically closed then rescaling by an {lean}`n`-th root in {lean}`K` produces $`y \in L` with
+$`y^n =` {lean}`algebraMap F L x`. -/
 theorem exists_pow_eq_of_genus_zero_unique_places [IsAlgClosed K]
     (hF : IsFunctionField K F) (hgenus : genus K L = 0)
     {P₁ P₂ : Place K F} {x : Fˣ}
@@ -267,10 +278,10 @@ section RatFunc
 variable {K L : Type*} [Field K] [IsAlgClosed K] [Field L] [Algebra K L]
 variable [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L] [FiniteDimensional (RatFunc K) L]
 
-/-- **Tame covers of `ℙ¹ \ {0, ∞}` are radical over an algebraically closed field.**
-Every finite separable extension `L / RatFunc K` over an algebraically closed field `K` that is
-tamely ramified everywhere and unramified outside `0` and `∞` contains an `[L : RatFunc K]`-th
-root of `RatFunc.X`. -/
+/-- *Tame covers of $`\mathbb{P}^1 \setminus \{0, \infty\}` are radical over an algebraically closed
+field.* Every finite separable extension $`L /` {name}`RatFunc` $`K` over an algebraically closed
+field {lean}`K` that is tamely ramified everywhere and unramified outside $`0` and $`\infty`
+contains an $`[L : \operatorname{RatFunc}(K)]`-th root of {name}`RatFunc.X`. -/
 theorem exists_pow_eq_X_of_unramified_outside_zero_infty [Algebra.IsSeparable (RatFunc K) L]
     (htame : ∀ P' : Place K L, Place.IsTame K (RatFunc K) P')
     (hunram : ∀ P' : Place K L,

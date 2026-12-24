@@ -8,15 +8,17 @@ module
 import TauCeti.SetTheory.Descriptive.ClosedEquivalence
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 
+set_option doc.verso true
+
 /-!
 # Classifying closed equivalence relations
 
 The kernel of a continuous map from a Polish space to any Hausdorff space has a measurable
 classification by Cantor space. In particular, this applies to equality of absolute values on
-`ℝ`. The target of the original continuous map need not itself be Polish or measurable.
+$`\mathbb{R}`. The target of the original continuous map need not itself be Polish or measurable.
 
 The smoothness of equality of absolute values is also seen directly: the absolute value itself
-reduces it to equality on `ℝ`, which is smooth.
+reduces it to equality on $`\mathbb{R}`, which is smooth.
 -/
 
 /-- Continuous kernels have countably separated measurable quotients. -/

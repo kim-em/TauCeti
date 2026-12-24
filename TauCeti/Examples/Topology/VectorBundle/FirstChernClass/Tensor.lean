@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Tensor
 
-/-!
-# Clients of the naturality of `c₁` of a tensor product
+set_option doc.verso true
 
-The trivial line `B × ℂ` has the nowhere-zero constant section `1`, so tensoring with it on either
-side leaves `c₁` unchanged. The tensor square of the pullback of `E` along a continuous map `g` has
-the pullback along `g` of `c₁(E ⊗ E)` as its first Chern class.
+/-!
+# Clients of the naturality of $`c_1` of a tensor product
+
+The trivial line $`B \times \mathbb{C}` has the nowhere-zero constant section $`1`, so tensoring
+with it on either side leaves $`c_1` unchanged. The tensor square of the pullback of $`E` along a
+continuous map $`g` has the pullback along $`g` of $`c_1(E \otimes E)` as its first Chern class.
 -/
 
 public noncomputable section

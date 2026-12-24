@@ -11,21 +11,24 @@ public import TauCeti.RingTheory.Perfectoid.Plus
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Theta
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for Fontaine's map on the tilt of a uniform Tate ring
 
-These checks evaluate Fontaine's map `θ : W(B♭⁺) → B⁺` for `B = ℂ_p` and `B⁺ = ℂ_p°`, on the
-element `p♭ = (p ^ (1 / p ^ n))ₙ` of the integral tilt given by a compatible system of `p`-power
-roots of `p`:
+These checks evaluate Fontaine's map $`\theta : W(B^{\flat +}) \to B^{+}` for $`B = \mathbb{C}_p`
+and $`B^{+} = \mathbb{C}_p^{\circ}`, on the element $`p^\flat = (p^{1/p^n})_n` of the integral tilt
+given by a compatible system of $`p`-power roots of $`p`:
 
-* `θ [p♭] = p`;
-* `p - [p♭]` is a nonzero element of the kernel of `θ`, so `θ` is not injective;
-* `θ` is surjective, as `ℂ_p` is perfectoid;
-* in characteristic `p`, `θ` kills `p`, so it factors through `W(B♭⁺) ⧸ p = B♭⁺`.
+* $`\theta([p^\flat]) = p`;
+* $`p - [p^\flat]` is a nonzero element of the kernel of $`\theta`, so $`\theta` is not injective;
+* $`\theta` is surjective, as $`\mathbb{C}_p` is perfectoid;
+* in characteristic $`p`, $`\theta` kills $`p`, so it factors through
+  $`W(B^{\flat +}) / p = B^{\flat +}`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.14.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.14.
 -/
 
 public section
@@ -36,14 +39,15 @@ namespace TauCeti.Examples.UniformTiltTheta
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- `p` is topologically nilpotent in `ℂ_p`, as `‖p‖ < 1`. -/
+/-- {lean}`p` is topologically nilpotent in $`\mathbb{C}_p`, as $`\|p\| < 1`. -/
 local instance : Fact (IsTopologicallyNilpotent (p : ℂ_[p])) :=
   ⟨tendsto_pow_atTop_nhds_zero_of_norm_lt_one (PadicComplex.norm_p_lt_one p)⟩
 
 /-- The ring of integral elements `ℂ_p°`. -/
 local notation "hC" => isRingOfIntegralElements_powerBoundedSubring ℂ_[p]
 
-/-- A compatible system `(p ^ (1 / p ^ n))ₙ` of `p`-power roots of `p` in `ℂ_p`. -/
+/-- A compatible system $`(p^{1 / p^n})_n` of {lean}`p`-power roots of {lean}`p` in $`\mathbb{C}_p`.
+-/
 private noncomputable def rootsOfP : Perfection ℂ_[p] p :=
   (Perfection.coeffMonoidHom_surjective
     (fun x ↦ IsAlgClosed.exists_pow_nat_eq x hp.out.pos) 0 (p : ℂ_[p])).choose
@@ -52,7 +56,7 @@ private theorem coeff_zero_rootsOfP : Perfection.coeffMonoidHom ℂ_[p] p 0 (roo
   (Perfection.coeffMonoidHom_surjective
     (fun x ↦ IsAlgClosed.exists_pow_nat_eq x hp.out.pos) 0 (p : ℂ_[p])).choose_spec
 
-/-- The element `p♭ = (p ^ (1 / p ^ n))ₙ` of the integral tilt of `ℂ_p°`. -/
+/-- The element $`p^\flat = (p^{1/p^n})_n` of the integral tilt of $`\mathbb{C}_p^{\circ}`. -/
 private noncomputable def pFlat : uniformTilt.plusSubring p hC :=
   ⟨uniformTilt.mk (fun n ↦ Perfection.coeffMonoidHom ℂ_[p] p n (rootsOfP p))
       (Perfection.coeffMonoidHom_pow_p' (rootsOfP p)),

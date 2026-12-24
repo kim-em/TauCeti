@@ -9,31 +9,35 @@ public import TauCeti.NumberTheory.NewtonPolygon.IwasawaInvariants
 public import TauCeti.RingTheory.Valuation.NormNormalization
 public import TauCeti.Topology.Algebra.Valued.NormedValued
 
+set_option doc.verso true
+
 /-!
 # Weierstrass preparation over the valuation ring of a complete discretely valued field
 
-Let `K` be a complete nonarchimedean normed field whose valuation ring
-`O = (NormedField.valuation (K := K)).integer` is a discrete valuation ring, and let `π` be a
-uniformiser of `O`. The ring `O` is complete for its maximal ideal
-(`Valuation.integer.isAdicComplete_maximalIdeal`), so Weierstrass preparation with a uniformiser
-power applies to `O` with no further hypothesis: a nonzero `f ∈ O⟦X⟧` factors as
+Let $`K` be a complete nonarchimedean normed field whose valuation ring $`O`, the
+{name}`Valuation.integer` of {name}`NormedField.valuation` on $`K`, is a discrete valuation ring,
+and let $`\pi` be a uniformiser of $`O`. The ring $`O` is complete for its maximal ideal
+({name}`Valuation.integer.isAdicComplete_maximalIdeal`), so Weierstrass preparation with a
+uniformiser power applies to $`O` with no further hypothesis: a nonzero $`f \in O[\![X]\!]` factors
+as
 
-```text
+```
 f = C (π ^ μ(f)) * u * P,    u a unit of O⟦X⟧,    P distinguished of degree λ(f).
 ```
 
 No finiteness of the residue field is needed. These examples state this factorisation and its
-uniqueness for such `O`.
+uniqueness for such $`O`.
 
-Reading the coefficients in `K` with the real additive valuation `AddValuation.ofNorm b` at the
-base `b = ‖π‖⁻¹`, which is the normalised valuation of `O` (`AddValuation.ofNorm_map_eq_addVal`),
-the invariants are Newton polygon data: `μ(f)` is the minimum height of the Newton polygon of `f`
-and `λ(f)` is the first index at which it is attained.
+Reading the coefficients in $`K` with the real additive valuation {name}`AddValuation.ofNorm` $`b`
+at the base $`b = \|\pi\|^{-1}`, which is the normalised valuation of $`O`
+({name}`AddValuation.ofNorm_map_eq_addVal`), the invariants are Newton polygon data: $`\mu(f)` is
+the minimum height of the Newton polygon of $`f` and $`\lambda(f)` is the first index at which it is
+attained.
 
 ## References
 
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §7.1.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, second edition,
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §7.1.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, second edition,
   (5.3.1)–(5.3.4).
 -/
 
@@ -47,7 +51,7 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
   [IsDiscreteValuationRing (NormedField.valuation (K := K)).integer]
   {π : (NormedField.valuation (K := K)).integer}
 
-/-- **Weierstrass preparation over the valuation ring of a complete discretely valued field.** A
+/-- *Weierstrass preparation over the valuation ring of a complete discretely valued field.* A
 nonzero `f ∈ O⟦X⟧` is `C (π ^ μ(f))` times a unit times a distinguished polynomial of degree
 `λ(f)`. -/
 example [CompleteSpace K] (hπ : Irreducible π)

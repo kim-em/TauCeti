@@ -7,22 +7,26 @@ module
 
 import Mathlib.Analysis.Complex.Basic
 import TauCeti.Topology.Category.TopCat.GlueData.Double
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: the plane with a doubled origin
 
-These examples glue two copies of `ℂ` along `ℂ \ {0}` by the identity, as the double
-`TauCeti.doubleGlueData ℂ U` with `U = {0}ᶜ`, and check from a downstream module that the
-gluing API detects its failure to be Hausdorff:
+These examples glue two copies of $`\mathbb{C}` along $`\mathbb{C} \setminus \{0\}` by the identity,
+as the double {forward_lean}`TauCeti.doubleGlueData ℂ U` with {forward_lean}`U = ({0}ᶜ : Set ℂ)`,
+and check from a downstream module that the gluing API detects its failure to be Hausdorff:
 
 * two points of the glued space are equal exactly when they come from the same complex number,
   which is nonzero if they come from different copies, so the two origins are distinct;
-* the relation between the two copies, the diagonal of `ℂ \ {0}`, is not closed in `ℂ × ℂ`: the
-  pair of origins lies in its closure but not in the relation;
+* the relation between the two copies, the diagonal of $`\mathbb{C} \setminus \{0\}`, is not closed
+  in $`\mathbb{C} \times \mathbb{C}`: the pair of origins lies in its closure but not in the
+  relation;
 * the two origins have no disjoint neighbourhoods;
-* the Hausdorff criterion `TopCat.GlueData.t2Space_iff_isClosed_chartRel` rejects the glued
+* the Hausdorff criterion {name}`TopCat.GlueData.t2Space_iff_isClosed_chartRel` rejects the glued
   space, which is therefore not Hausdorff, although each of its two charts is an open copy
-  of `ℂ`.
+  of $`\mathbb{C}`.
 -/
 
 open Topology TauCeti

@@ -13,13 +13,15 @@ public import TauCeti.RingTheory.Huber.Prod
 public import Mathlib.Algebra.CharP.Basic
 import TauCeti.RingTheory.Huber.Perfect
 
-/-!
-# Characteristic-`p` self-identification on an actual tilt
+set_option doc.verso true
 
-The tilt of `ℂ_p` is a perfect Tate ring of characteristic `p`. Tilting it again recovers
+/-!
+# Characteristic-$`p` self-identification on an actual tilt
+
+The tilt of $`\mathbb{C}_p` is a perfect Tate ring of characteristic $`p`. Tilting it again recovers
 its elements and their compatible roots. These importing-only checks also exercise a
 nontrivial idempotent in its square, the chosen power-bounded integral subring, and convergence
-under the inverse homeomorphism. The mixed-characteristic ring `ℂ_p` itself cannot satisfy
+under the inverse homeomorphism. The mixed-characteristic ring $`\mathbb{C}_p` itself cannot satisfy
 the same self-identification.
 -/
 

@@ -8,45 +8,51 @@ module
 public import TauCeti.FieldTheory.FunctionField.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Basic
 import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian coordinates
 
-Let `q > 1`. Functions `x` and `y` of a field `F ⊇ K` are **Hermitian coordinates** with
-parameter `q` when `x` is transcendental over `K`, `F = K(x, y)`, and
+Let $`q > 1`. Functions $`x` and $`y` of a field $`F \supseteq K` are *Hermitian coordinates* with
+parameter $`q` when $`x` is transcendental over $`K`, $`F = K(x, y)`, and
 
-`y ^ q + y = x ^ (q + 1)`.
+$`y^q + y = x^{q + 1}`.
 
-When `q` is a power of the characteristic and `K = 𝔽_{q²}`, `F` is the Hermitian function field
-(Stichtenoth, Section 6.4), the standard example of a function field with a large
+When $`q` is a power of the characteristic and $`K = \mathbb{F}_{q^2}`, $`F` is the Hermitian
+function field (Stichtenoth, Section 6.4), the standard example of a function field with a large
 automorphism group; its translation automorphisms are constructed in
-`TauCeti.FieldTheory.FunctionField.Hermitian.Translation`.
+{module -checked}`TauCeti.FieldTheory.FunctionField.Hermitian.Translation`.
 
-This file computes the degree `[F : K(x)] = q`, with no assumption on `K` or on the
-characteristic. At a pole `P` of `x` the equation forces a pole of `y`, and comparing orders
-gives `q · ord_P y = (q + 1) · ord_P x`. So `q` divides the order of every pole of `x`, hence the
-degree of the pole divisor of `x`, which is `[F : K(x)]` (Stichtenoth, Theorem 1.4.11). As `y` is
-a root of the monic polynomial `T ^ q + T - x ^ (q + 1)` of degree `q`, the degree is exactly `q`
-and this polynomial is the minimal polynomial of `y` over `K(x)`.
+This file computes the degree $`[F : K(x)] = q`, with no assumption on $`K` or on the
+characteristic. At a pole $`P` of $`x` the equation forces a pole of $`y`, and comparing orders
+gives $`q \cdot \operatorname{ord}_P y = (q + 1) \cdot \operatorname{ord}_P x`. So $`q` divides the
+order of every pole of $`x`, hence the degree of the pole divisor of $`x`, which is $`[F : K(x)]`
+(Stichtenoth, Theorem 1.4.11). As $`y` is a root of the monic polynomial $`T^q + T - x^{q + 1}` of
+degree $`q`, the degree is exactly $`q` and this polynomial is the minimal polynomial of $`y` over
+$`K(x)`.
 
 ## Main definitions
 
-* `TauCeti.IsHermitianCoordinates`: `x` is transcendental, `F = K(x, y)` and
-  `y ^ q + y = x ^ (q + 1)`.
+* {forward}`TauCeti.IsHermitianCoordinates`: $`x` is transcendental, $`F = K(x, y)` and
+  $`y^q + y = x^{q + 1}`.
 
 ## Main results
 
-* `TauCeti.IsHermitianCoordinates.transcendental_y`: `y` is transcendental over `K`.
-* `TauCeti.IsHermitianCoordinates.isFunctionField`: `F / K` is an algebraic function field.
-* `TauCeti.IsHermitianCoordinates.mul_ord_y_eq`: `q · ord_P y = (q + 1) · ord_P x` at every pole
-  `P` of `x`.
-* `TauCeti.IsHermitianCoordinates.finrank_adjoin_x`: `[F : K(x)] = q`.
-* `TauCeti.IsHermitianCoordinates.minpoly_adjoin_x`: the minimal polynomial of `y` over `K(x)` is
-  `T ^ q + T - x ^ (q + 1)`.
+* {forward}`TauCeti.IsHermitianCoordinates.transcendental_y`: $`y` is transcendental over $`K`.
+* {forward}`TauCeti.IsHermitianCoordinates.isFunctionField`: $`F / K` is an algebraic function
+  field.
+* {forward}`TauCeti.IsHermitianCoordinates.mul_ord_y_eq`:
+  $`q \cdot \operatorname{ord}_P y = (q + 1) \cdot \operatorname{ord}_P x` at every pole $`P` of
+  $`x`.
+* {forward}`TauCeti.IsHermitianCoordinates.finrank_adjoin_x`: $`[F : K(x)] = q`.
+* {forward}`TauCeti.IsHermitianCoordinates.minpoly_adjoin_x`: the minimal polynomial of $`y` over
+  $`K(x)` is $`T^q + T - x^{q + 1}`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section 6.4 and Theorem 1.4.11.
 -/
 
@@ -61,13 +67,13 @@ open AlgebraicGeometry
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-/-- **Hermitian coordinates** with parameter `q`: `x` is transcendental over `K`, `x` and `y`
-generate `F`, and `y ^ q + y = x ^ (q + 1)`. -/
+/-- *Hermitian coordinates* with parameter {lean}`q`: {lean}`x` is transcendental over {lean}`K`,
+{lean}`x` and {lean}`y` generate {lean}`F`, and $`y^q + y = x^{q + 1}`. -/
 structure IsHermitianCoordinates (K : Type*) {F : Type*} [Field K] [Field F] [Algebra K F]
     (q : ℕ) (x y : F) : Prop where
-  /-- `x` is transcendental over `K`. -/
+  /-- {lean}`x` is transcendental over {lean}`K`. -/
   transcendental_x : Transcendental K x
-  /-- `x` and `y` generate `F` over `K`. -/
+  /-- {lean}`x` and {lean}`y` generate {lean}`F` over {lean}`K`. -/
   adjoin_eq_top : K⟮x, y⟯ = ⊤
   /-- The Hermitian equation. -/
   equation : y ^ q + y = x ^ (q + 1)
@@ -84,14 +90,14 @@ theorem transcendental_y : Transcendental K y := by
   have hx : IsAlgebraic K (x ^ (q + 1)) := h.equation ▸ (hy.pow q).add hy
   exact hx.of_pow (by omega)
 
-/-- `y` generates `F` over `K(x)`. -/
+/-- {lean}`y` generates {lean}`F` over $`K(x)`. -/
 theorem adjoin_adjoin_eq_top : K⟮x⟯⟮y⟯ = ⊤ :=
   IntermediateField.restrictScalars_injective K <| by
     rw [IntermediateField.adjoin_simple_adjoin_simple, h.adjoin_eq_top,
       IntermediateField.restrictScalars_top]
 
 omit h in
-/-- The polynomial `T ^ q + T - x ^ (q + 1)` over `K(x)` is monic of degree `q` for `q > 1`. -/
+/-- The polynomial $`T^q + T - x^{q + 1}` over $`K(x)` is monic of degree {lean}`q` for $`q > 1`. -/
 private theorem monic_poly (hq : 1 < q) :
     (X ^ q + X - C (IntermediateField.AdjoinSimple.gen K x ^ (q + 1))).Monic := by
   rw [add_sub_assoc]
@@ -109,8 +115,8 @@ private theorem aeval_poly :
     aeval y (X ^ q + X - C (IntermediateField.AdjoinSimple.gen K x ^ (q + 1))) = 0 := by
   simp [h.equation]
 
-/-- `y` is integral over `K(x)`. For `q ≤ 1` the equation determines `y` as a rational function
-of `x`. -/
+/-- {lean}`y` is integral over $`K(x)`. For $`q \le 1` the equation determines {lean}`y` as a
+rational function of {lean}`x`. -/
 theorem isIntegral_adjoin_x : IsIntegral K⟮x⟯ y := by
   rcases lt_or_ge 1 q with hq | hq
   · exact ⟨_, monic_poly hq, by rw [← aeval_def]; exact h.aeval_poly⟩
@@ -128,7 +134,7 @@ theorem isIntegral_adjoin_x : IsIntegral K⟮x⟯ y := by
         linear_combination h.equation
       exact hy ▸ isIntegral_algebraMap
 
-/-- `F` is finite over `K(x)`. -/
+/-- {lean}`F` is finite over $`K(x)`. -/
 theorem finiteDimensional_adjoin_x : FiniteDimensional K⟮x⟯ F := by
   have := IntermediateField.adjoin.finiteDimensional h.isIntegral_adjoin_x
   rw [h.adjoin_adjoin_eq_top] at this
@@ -148,8 +154,8 @@ theorem isFunctionField : IsFunctionField K F :=
   have := h.finiteDimensional_adjoin_x
   h.transcendental_x.isFunctionField_adjoin.finite_extension
 
-/-- At a pole `P` of `x`, the function `y` has a pole as well, and
-`q · ord_P y = (q + 1) · ord_P x`. -/
+/-- At a pole {lean}`P` of {lean}`x`, the function {lean}`y` has a pole as well, and
+$`q \cdot \operatorname{ord}_P y = (q + 1) \cdot \operatorname{ord}_P x`. -/
 theorem mul_ord_y_eq (hq : 1 < q) {P : Place K F} (hP : P.ord x < 0) :
     (q : ℤ) * P.ord y = (q + 1) * P.ord x := by
   have hrhs : P.ord (y ^ q + y) = (q + 1) * P.ord x := by
@@ -175,7 +181,8 @@ theorem mul_ord_y_eq (hq : 1 < q) {P : Place K F} (hP : P.ord x < 0) :
   rw [← hrhs, P.ord_add_eq_min_of_ord_ne (pow_ne_zero q hy0) hy0 hlt.ne, min_eq_left hlt.le,
     P.ord_pow]
 
-/-- `q` divides the pole order `max (-ord_P x) 0` of `x` at every place. -/
+/-- {lean}`q` divides the pole order $`\max(-\operatorname{ord}_P x, 0)` of {lean}`x` at every
+place. -/
 private theorem dvd_ord_x (hq : 1 < q) (P : Place K F) : (q : ℤ) ∣ -P.ord x ⊔ 0 := by
   by_cases hP : P.ord x < 0
   · rw [max_eq_left (by omega), dvd_neg]
@@ -184,7 +191,7 @@ private theorem dvd_ord_x (hq : 1 < q) (P : Place K F) : (q : ℤ) ∣ -P.ord x 
   · rw [max_eq_right (by omega)]
     exact dvd_zero _
 
-/-- **The degree of `x`**: `[F : K(x)] = q`. -/
+/-- *The degree of {lean}`x`*: $`[F : K(x)] = q`. -/
 theorem finrank_adjoin_x (hq : 1 < q) : Module.finrank K⟮x⟯ F = q := by
   classical
   have hF := h.isFunctionField
@@ -210,7 +217,7 @@ theorem finrank_adjoin_x (hq : 1 < q) : Module.finrank K⟮x⟯ F = q := by
       (monic_poly (K := K) (x := x) hq).ne_zero
   omega
 
-/-- **The minimal polynomial of `y` over `K(x)`** is `T ^ q + T - x ^ (q + 1)`. -/
+/-- *The minimal polynomial of {lean}`y` over $`K(x)`* is $`T^q + T - x^{q + 1}`. -/
 theorem minpoly_adjoin_x (hq : 1 < q) :
     minpoly K⟮x⟯ y = X ^ q + X - C (IntermediateField.AdjoinSimple.gen K x ^ (q + 1)) := by
   have hint := h.isIntegral_adjoin_x

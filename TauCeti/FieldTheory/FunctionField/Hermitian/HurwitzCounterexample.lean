@@ -14,22 +14,24 @@ public import TauCeti.SetTheory.Cardinal.Finite
 
 import TauCeti.Algebra.CharP.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Hermitian counterexamples to the Hurwitz automorphism bound
 
-Over the field with `q²` elements, the Hermitian function field has genus `q(q - 1)/2`
-and its translation subgroup has order `q³`. For `q ≥ 41`, this finite subgroup exceeds
-`84(g - 1)`. Thus the tame hypothesis in the Hurwitz automorphism bound is essential
+Over the field with $`q^2` elements, the Hermitian function field has genus $`q(q - 1)/2`
+and its translation subgroup has order $`q^3`. For $`q \ge 41`, this finite subgroup exceeds
+$`84(g - 1)`. Thus the tame hypothesis in the Hurwitz automorphism bound is essential
 in positive characteristic.
 
-The concrete counterexample uses `q = 64` over `GaloisField 2 12`: there is a function field
-of genus `2016` with a translation subgroup of order `262144`, exceeding `169260 = 84(g - 1)`.
+The concrete counterexample uses $`q = 64` over {lean}`GaloisField 2 12`: there is a function field
+of genus $`2016` with a translation subgroup of order $`262144`, exceeding $`169260 = 84(g - 1)`.
 The field and its coordinates are supplied by the existence theorem, and its genus and
 subgroup order are computed from those coordinates.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section 6.4 and Exercises 3.18 and 6.10.
 -/
 
@@ -42,8 +44,8 @@ namespace IsHermitianCoordinates
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {p n : ℕ} [ExpChar K p] {x y : F}
 
-/-- For `q = pⁿ ≥ 41` over a field with `q²` elements, the translation subgroup of the
-Hermitian function field exceeds the Hurwitz bound `84(g - 1)`. -/
+/-- For $`q = p^n \ge 41` over a field with $`q^2` elements, the translation subgroup of the
+Hermitian function field exceeds the Hurwitz bound $`84(g - 1)`. -/
 theorem eighty_four_mul_genus_sub_one_lt_natCard_hermitianTranslations
     (h : IsHermitianCoordinates K (p ^ n) x y)
     (hK : Nat.card K = (p ^ n) ^ 2) (hq : 41 ≤ p ^ n) :
@@ -59,7 +61,7 @@ theorem eighty_four_mul_genus_sub_one_lt_natCard_hermitianTranslations
   have hbound : 84 * genus K F < (p ^ n) ^ 3 := by nlinarith
   exact (Nat.mul_le_mul_left 84 (Nat.sub_le _ 1)).trans_lt hbound
 
-/-- Over a field with `q²` elements, where `q = pⁿ ≥ 41`, the Hermitian function field has a
+/-- Over a field with $`q^2` elements, where $`q = p^n \ge 41`, the Hermitian function field has a
 place that is not tame over the field fixed by its translations. -/
 theorem exists_not_isTame_hermitianTranslations
     (h : IsHermitianCoordinates K (p ^ n) x y)
@@ -82,8 +84,8 @@ theorem exists_not_isTame_hermitianTranslations
 
 end IsHermitianCoordinates
 
-/-- A characteristic-two Hermitian function field of genus `2016` has a finite translation
-subgroup of order `262144`, strictly greater than `84(g - 1)`. In particular, its genus is
+/-- A characteristic-two Hermitian function field of genus $`2016` has a finite translation
+subgroup of order $`262144`, strictly greater than $`84(g - 1)`. In particular, its genus is
 at least two, as required in the Hurwitz bound. -/
 theorem exists_hermitianTranslations_hurwitz_counterexample :
     ∃ (F : Type) (_ : Field F) (_ : Algebra (GaloisField 2 12) F), ∃ x y : F,

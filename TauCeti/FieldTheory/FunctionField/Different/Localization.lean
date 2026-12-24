@@ -7,34 +7,39 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Different.Basic
 public import TauCeti.RingTheory.DedekindDomain.Different.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing an affine model to the local model of a place
 
-Let `F' / F` be a finite separable field extension, `P` a place of `F / k`, `B` a Dedekind affine
-model of `F` contained in `𝒪_P`, and `C` its integral closure in `F'`. The valuation ring `𝒪_P` is
-the localization of `B` at the centre of `P`, and its integral closure `𝒪'_P` in `F'` is the
-matching localization of `C`.
+Let $`F' / F` be a finite separable field extension, $`P` a place of $`F / k`, $`B` a Dedekind
+affine model of $`F` contained in $`\mathcal{O}_P`, and $`C` its integral closure in $`F'`. The
+valuation ring $`\mathcal{O}_P` is the localization of $`B` at the centre of $`P`, and its integral
+closure $`\mathcal{O}'_P` in $`F'` is the matching localization of $`C`.
 
-Consequently, localizing `B ⊆ C` at the centre of `P` carries the complementary module
-`Submodule.traceDual B F 1` onto `Submodule.traceDual 𝒪_P F 1` and carries `differentIdeal B C`
-onto `differentIdeal 𝒪_P 𝒪'_P`. For any place `P'` of `F' / k'` lying over `P` and finite on `C`,
-this implies that the different exponent `d(P' ∣ P)` equals the coefficient of `differentIdeal B C`
-at the centre of `P'` on `C`.
+Consequently, localizing $`B \subseteq C` at the centre of $`P` carries the complementary module
+{name}`Submodule.traceDual` applied to $`B`, $`F` and $`1` onto {name}`Submodule.traceDual`
+applied to $`\mathcal{O}_P`, $`F` and $`1`, and carries $`\operatorname{differentIdeal}(B, C)` onto
+$`\operatorname{differentIdeal}(\mathcal{O}_P, \mathcal{O}'_P)`. For any place $`P'` of $`F' / k'`
+lying over $`P` and finite on $`C`, this implies that the different exponent $`d(P' \mid P)` equals
+the coefficient of $`\operatorname{differentIdeal}(B, C)` at the centre of $`P'` on $`C`.
 
 ## Main results
 
-* `TauCeti.Place.span_traceDual_one_eq_traceDual_one_integralClosure`: the complementary module of
-  the local model `𝒪_P ⊆ 𝒪'_P` is the `𝒪'_P`-span of the complementary module of `B ⊆ C`.
-* `TauCeti.Place.map_differentIdeal_eq_differentIdeal_integralClosure`: extending
-  `differentIdeal B C` along the canonical embedding `C →+* 𝒪'_P` yields
-  `differentIdeal 𝒪_P 𝒪'_P`.
-* `TauCeti.Place.differentExponent_eq_multiplicity_center`: the different exponent is the
+* {forward}`TauCeti.Place.span_traceDual_one_eq_traceDual_one_integralClosure`: the complementary
+  module of the local model $`\mathcal{O}_P \subseteq \mathcal{O}'_P` is the $`\mathcal{O}'_P`-span
+  of the complementary module of $`B \subseteq C`.
+* {forward}`TauCeti.Place.map_differentIdeal_eq_differentIdeal_integralClosure`: extending
+  $`\operatorname{differentIdeal}(B, C)` along the canonical embedding ring homomorphism from $`C`
+  to $`\mathcal{O}'_P` yields $`\operatorname{differentIdeal}(\mathcal{O}_P, \mathcal{O}'_P)`.
+* {forward}`TauCeti.Place.differentExponent_eq_multiplicity_center`: the different exponent is the
   coefficient of the different ideal of an affine model at the centre of the place.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.4.
 -/
 
@@ -91,10 +96,11 @@ private theorem with_integralClosure_localization (F' C : Type*) [Field F'] [Alg
     isLocalization_integralClosure_center P hB
   hQ
 
-/-- **The complementary module of the local model is spanned by the complementary module of any
-affine model**: if `B` is a Dedekind affine model of `F` contained in `𝒪_P` and `C` is its
-integral closure in `F'`, then `Submodule.traceDual 𝒪_P F 1` is the `𝒪'_P`-span of
-`Submodule.traceDual B F 1`. -/
+/-- *The complementary module of the local model is spanned by the complementary module of any
+affine model*: if {lean}`B` is a Dedekind affine model of {lean}`F` contained in $`\mathcal{O}_P`
+and {lean}`C` is its integral closure in {lean}`F'`, then {name}`Submodule.traceDual` applied to
+$`\mathcal{O}_P`, $`F` and $`1` is the $`\mathcal{O}'_P`-span of
+{name}`Submodule.traceDual` applied to $`B`, $`F` and $`1`. -/
 theorem span_traceDual_one_eq_traceDual_one_integralClosure (P : Place k F)
     (hB : ∀ b : B, algebraMap B F b ∈ P.integers) :
     Submodule.span (integralClosure P.integers F')
@@ -107,10 +113,12 @@ theorem span_traceDual_one_eq_traceDual_one_integralClosure (P : Place k F)
   exact TauCeti.span_traceDual_one_eq_traceDual_one (R := B) (Rₘ := P.integers) (S := C)
     (Sₘ := integralClosure P.integers F') (K := F) (L := F') (M := (P.center hB).asIdeal.primeCompl)
 
-/-- **The different ideal of an affine model localizes to the different ideal of the local model**:
-if `B` is a Dedekind affine model of `F` contained in `𝒪_P`, `C` is its integral closure in `F'`,
-and `f : C →+* 𝒪'_P` is compatible with the inclusions into `F'`, then extending
-`differentIdeal B C` along `f` yields `differentIdeal 𝒪_P 𝒪'_P`. -/
+/-- *The different ideal of an affine model localizes to the different ideal of the local model*: if
+{lean}`B` is a Dedekind affine model of {lean}`F` contained in $`\mathcal{O}_P`, {lean}`C` is its
+integral closure in {lean}`F'`, and $`f`, a ring homomorphism from $`C` to $`\mathcal{O}'_P`, is
+compatible with the inclusions into {lean}`F'`, then extending
+$`\operatorname{differentIdeal}(B, C)` along {lean}`f` yields
+$`\operatorname{differentIdeal}(\mathcal{O}_P, \mathcal{O}'_P)`. -/
 theorem map_differentIdeal_eq_differentIdeal_integralClosure (P : Place k F)
     (hB : ∀ b : B, algebraMap B F b ∈ P.integers)
     (f : C →+* integralClosure P.integers F')
@@ -152,9 +160,9 @@ variable {B : Type*} {C : Type*} [CommRing B] [IsDedekindDomain B] [Algebra B F]
   [Algebra B C] [Algebra B F'] [IsScalarTower B C F'] [IsScalarTower B F F']
   [IsIntegralClosure C B F'] [Module.IsTorsionFree B C]
 
-/-- **The different exponent can be read on an affine model**: if `P'` is finite on the integral
-closure `C` in `F'` of an affine model `B` of `F`, then `d(P' ∣ P)` is the coefficient of the
-different ideal of `C` over `B` at the centre of `P'`. -/
+/-- *The different exponent can be read on an affine model*: if {lean}`P'` is finite on the integral
+closure {lean}`C` in {lean}`F'` of an affine model {lean}`B` of {lean}`F`, then $`d(P' \mid P)` is
+the coefficient of the different ideal of {lean}`C` over {lean}`B` at the centre of {lean}`P'`. -/
 theorem differentExponent_eq_multiplicity_center (P' : Place k' F')
     (hC : ∀ c : C, algebraMap C F' c ∈ P'.integers) :
     differentExponent k F P' = multiplicity (P'.center hC).asIdeal (differentIdeal B C) := by

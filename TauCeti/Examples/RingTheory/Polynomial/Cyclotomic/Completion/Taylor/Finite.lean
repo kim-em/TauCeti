@@ -7,14 +7,16 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Finite
 
+set_option doc.verso true
+
 /-!
 # The finite Taylor maps: reference values
 
 Reducing from strict precision four to three, the finite Taylor maps keep the polynomial Taylor
-families of `q`, `q ^ 2` and `1 - q`. Reducing the coefficients modulo two, the factorial quotient
-map `ℤ[q]/(P_2) → 𝔽_2[q]/(P_2)` sends `q`, `2 q` and `1 - q` to `q`, `0` and `1 + q`. Accordingly
-the finite Taylor family of `q` at precision three goes to that of `q`, that of `2 q` vanishes,
-and that of `1 - q` goes to that of `1 + q`.
+families of $`q`, $`q^2` and $`1 - q`. Reducing the coefficients modulo two, the factorial quotient
+map $`\mathbb{Z}[q]/(P_2) \to \mathbb{F}_2[q]/(P_2)` sends $`q`, $`2q` and $`1 - q` to $`q`, $`0`
+and $`1 + q`. Accordingly the finite Taylor family of $`q` at precision three goes to that of $`q`,
+that of $`2q` vanishes, and that of $`1 - q` goes to that of $`1 + q`.
 -/
 
 public section

@@ -9,20 +9,22 @@ public import TauCeti.FieldTheory.Finite.Stepanov.Trace.Auxiliary
 public import Mathlib.Algebra.Polynomial.HasseDeriv
 import TauCeti.Algebra.Polynomial.Expand
 
+set_option doc.verso true
+
 /-!
 # Low-degree interpolation conditions for trace-zero values
 
-For positive derivative order `ℓ`, only the Frobenius powers up to `ℓ` contribute to
-the Hasse derivatives of a trace polynomial. At a zero of that polynomial, the term of
-order zero can be dropped when differentiating its powers. The resulting operator on the
-auxiliary coefficients is linear and has degree cost at most `ℓ deg f`.
+For positive derivative order $`\mathcal{l}`, only the Frobenius powers up to $`\mathcal{l}`
+contribute to the Hasse derivatives of a trace polynomial. At a zero of that polynomial, the term of
+order zero can be dropped when differentiating its powers. The resulting operator on the auxiliary
+coefficients is linear and has degree cost at most $`\mathcal{l} \deg f`.
 
 ## References
 
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* W. M. Schmidt, *Zur Methode von Stepanov*, Acta Arith. 24 (1973), 347–367.
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* W. M. Schmidt, _Zur Methode von Stepanov_, Acta Arith. 24 (1973), 347–367.
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter I, pp. 3–37.
 -/
 
@@ -52,25 +54,25 @@ theorem natDegree_hasseDeriv_frobeniusTracePoly_le {R : Type*} [CommSemiring R]
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The Hasse derivative of `S^i B` on the zero set of `S`, written as a polynomial linear
-in `B` and using only positive-order derivatives of every factor of `S`. -/
+/-- The Hasse derivative of $`S^i B` on the zero set of {lean}`S`, written as a polynomial linear
+in $`B` and using only positive-order derivatives of every factor of {lean}`S`. -/
 noncomputable def rootHasseDeriv (S : R[X]) : ℕ → ℕ → R[X] →ₗ[R] R[X]
   | 0, ℓ => hasseDeriv ℓ
   | i + 1, ℓ =>
     ∑ u ∈ (antidiagonal ℓ).filter (fun u ↦ 0 < u.1),
       LinearMap.mulLeft R (hasseDeriv u.1 S) ∘ₗ rootHasseDeriv S i u.2
 
-/-- With no factors of `S`, the reduced operator is the ordinary Hasse derivative. -/
+/-- With no factors of {lean}`S`, the reduced operator is the ordinary Hasse derivative. -/
 @[simp] theorem rootHasseDeriv_zero (S : R[X]) (ℓ : ℕ) :
     rootHasseDeriv S 0 ℓ = hasseDeriv ℓ := (rfl)
 
-/-- Adding a factor of `S` contributes only its positive-order derivatives on the zero set. -/
+/-- Adding a factor of {lean}`S` contributes only its positive-order derivatives on the zero set. -/
 theorem rootHasseDeriv_succ (S : R[X]) (i ℓ : ℕ) :
     rootHasseDeriv S (i + 1) ℓ =
       ∑ u ∈ (antidiagonal ℓ).filter (fun u ↦ 0 < u.1),
         LinearMap.mulLeft R (hasseDeriv u.1 S) ∘ₗ rootHasseDeriv S i u.2 := (rfl)
 
-/-- On the roots of `S`, the reduced operator gives the actual Hasse derivative. -/
+/-- On the roots of {lean}`S`, the reduced operator gives the actual Hasse derivative. -/
 theorem eval_rootHasseDeriv {S : R[X]} {x : R} (hx : S.eval x = 0) (i ℓ : ℕ) (B : R[X]) :
     (rootHasseDeriv S i ℓ B).eval x = (hasseDeriv ℓ (S ^ i * B)).eval x := by
   induction i generalizing ℓ with
@@ -85,7 +87,7 @@ theorem eval_rootHasseDeriv {S : R[X]} {x : R} (hx : S.eval x = 0) (i ℓ : ℕ)
     simp [h, hx]
 
 /-- The degree of the reduced operator is controlled by the positive-order derivatives of
-`S`. In particular, relative trace polynomials have a bound independent of the extension. -/
+{lean}`S`. In particular, relative trace polynomials have a bound independent of the extension. -/
 theorem natDegree_rootHasseDeriv_le (S : R[X]) {m : ℕ}
     (hS : ∀ j, 0 < j → (hasseDeriv j S).natDegree ≤ j * m) (i ℓ : ℕ) (B : R[X]) :
     (rootHasseDeriv S i ℓ B).natDegree ≤ ℓ * m + B.natDegree := by

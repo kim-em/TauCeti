@@ -17,43 +17,48 @@ import TauCeti.RingTheory.Ideal.Quotient.Coprime
 import TauCeti.RingTheory.Localization.Int
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Naturality
 
+set_option doc.verso true
+
 /-!
-# Valuation classes of orders and the completion over `ℤ[1/Δ]`
+# Valuation classes of orders and the completion over $`\mathbb{Z}[1/\Delta]`
 
-For `Δ ≠ 0` the primes inverted in `ℤ[1/Δ]` are the prime factors of `Δ`: no prime is a unit of
-`ℤ[1/1]`, while `2` is a unit of `ℤ[1/6]` and `5` is not. For `Δ = 1` there is a single valuation
-tuple, its class is the set of all positive orders, and its idempotent is `1`. For `Δ = 6` the
-class of the zero tuple is the set of orders prime to `6`: it contains `5` but neither `2` nor `3`,
-so it tests both the `2`-adic and the `3`-adic valuation. `ℤ[1/12]` inverts the same primes as
-`ℤ[1/6]`, and `Δ = 12` has the same class of the zero tuple as `Δ = 6`.
+For $`\Delta \ne 0` the primes inverted in $`\mathbb{Z}[1/\Delta]` are the prime factors of
+$`\Delta`: no prime is a unit of $`\mathbb{Z}[1/1]`, while $`2` is a unit of $`\mathbb{Z}[1/6]` and
+$`5` is not. For $`\Delta = 1` there is a single valuation tuple, its class is the set of all
+positive orders, and its idempotent is $`1`. For $`\Delta = 6` the class of the zero tuple is the
+set of orders prime to $`6`: it contains $`5` but neither $`2` nor $`3`, so it tests both the
+$`2`-adic and the $`3`-adic valuation. $`\mathbb{Z}[1/12]` inverts the same primes as
+$`\mathbb{Z}[1/6]`, and $`\Delta = 12` has the same class of the zero tuple as $`\Delta = 6`.
 
-Over a ring in which `2` is invertible, such as `ℤ[1/2]`, the projector `e_0` onto the odd orders
-is `(3 + 2q - q²) / 4` modulo `P_2` and `(7 + 2q - q² + q³ - 2q⁴ + q⁵) / 8` modulo `P_3`. These
-representatives are idempotent, the second reduces to the first, and both are zero modulo `Φ₂`.
-The first is one modulo `Φ₁²` and the second one modulo `Φ₁³ Φ₃`. The complementary projector
-`1 - e_0` has value one at `-1`, but the Taylor expansion at one and the restriction to the order
-one, both injective over `ℤ`, kill it.
-Over `𝔽_2`, where `3` is a unit, the projector onto the orders prime to `3` is `q⁵ + q + 1` modulo
-`P_3`: one modulo `(q + 1)⁴`, zero modulo `Φ₃`, and idempotent.
+Over a ring in which $`2` is invertible, such as $`\mathbb{Z}[1/2]`, the projector $`e_0` onto the
+odd orders is $`(3 + 2q - q^2) / 4` modulo $`P_2` and $`(7 + 2q - q^2 + q^3 - 2q^4 + q^5) / 8`
+modulo $`P_3`. These representatives are idempotent, the second reduces to the first, and both are
+zero modulo $`\Phi_2`. The first is one modulo $`\Phi_1^2` and the second one modulo
+$`\Phi_1^3 \Phi_3`. The complementary projector $`1 - e_0` has value one at $`-1`, but the Taylor
+expansion at one and the restriction to the order one, both injective over $`\mathbb{Z}`, kill it.
+Over $`\mathbb{F}_2`, where $`3` is a unit, the projector onto the orders prime to $`3` is
+$`q^5 + q + 1` modulo $`P_3`: one modulo $`(q + 1)^4`, zero modulo $`\Phi_3`, and idempotent.
 
-Over `ℤ[1/6]` the decomposition `ℤ[1/6][q]^{n > 0} ≃ ∏ a, ℤ[1/6][q]^{S_a}` keeps `q`, `q ^ 2` and
-`1 - q` in every class. The idempotent `e_a` restricts to `1` on its own class and to `0` on every
-other class; different idempotents are nonzero and have product `0`. Restriction to the orders
-prime to `6` kills the nonzero idempotent of another class, so it is not injective. The completion
-over the domain `ℤ[1/6]` has infinitely many idempotents and is not a domain.
+Over $`\mathbb{Z}[1/6]` the decomposition
+$`\mathbb{Z}[1/6][q]^{n > 0} \simeq \prod_a \mathbb{Z}[1/6][q]^{S_a}` keeps $`q`, $`q^2` and
+$`1 - q` in every class. The idempotent $`e_a` restricts to $`1` on its own class and to $`0` on
+every other class; different idempotents are nonzero and have product $`0`. Restriction to the
+orders prime to $`6` kills the nonzero idempotent of another class, so it is not injective. The
+completion over the domain $`\mathbb{Z}[1/6]` has infinitely many idempotents and is not a domain.
 
-Every valuation class for `Δ = 6` is connected over `ℤ[1/6]`, which is separated at the primes
-`p ≥ 5`; over `ℚ`, where `5` is a unit, the orders prime to `6` are not connected. Over `ℤ[1/2]`,
-restriction to the powers of `2` is injective, as they meet every class, but restriction to the odd
-orders is not, as they miss the orders `n` with `v₂(n) = 1`. More generally, over `ℤ[1/Δ]` with
-`Δ ≠ 0`, restriction to a set of positive orders is injective exactly when the set meets every
-class.
+Every valuation class for $`\Delta = 6` is connected over $`\mathbb{Z}[1/6]`, which is separated at
+the primes $`p \ge 5`; over $`\mathbb{Q}`, where $`5` is a unit, the orders prime to $`6` are not
+connected. Over $`\mathbb{Z}[1/2]`, restriction to the powers of $`2` is injective, as they meet
+every class, but restriction to the odd orders is not, as they miss the orders $`n` with
+$`v_2(n) = 1`. More generally, over $`\mathbb{Z}[1/\Delta]` with $`\Delta \ne 0`, restriction to a
+set of positive orders is injective exactly when the set meets every class.
 
-Over `𝔽_2`, where `3` is a unit, the idempotent of the orders prime to `3` is `1` on the orders
-`2 ^ k` and `0` on the orders `3 * 2 ^ k`, so it is neither `0` nor `1`. Since reduction modulo two
-identifies the quotient of `ℤ[q]^{n > 0}` by `2` with `𝔽_2[q]^{n > 0}`, the ideal generated by `2`
-in `ℤ[q]^{n > 0}` is not prime. More generally, the ideal generated by a positive integer `m` is
-not prime, as `m + 1` is a unit modulo `m`.
+Over $`\mathbb{F}_2`, where $`3` is a unit, the idempotent of the orders prime to $`3` is $`1` on
+the orders $`2^k` and $`0` on the orders $`3 \cdot 2^k`, so it is neither $`0` nor $`1`. Since
+reduction modulo two identifies the quotient of $`\mathbb{Z}[q]^{n > 0}` by $`2` with
+$`\mathbb{F}_2[q]^{n > 0}`, the ideal generated by $`2` in $`\mathbb{Z}[q]^{n > 0}` is not prime.
+More generally, the ideal generated by a positive integer $`m` is not prime, as $`m + 1` is a unit
+modulo $`m`.
 -/
 
 public section
@@ -132,19 +137,20 @@ private theorem two_mul_C_invOf : (2 : R[X]) * C ⅟2 = 1 := by
 private theorem isUnit_two_natCast : IsUnit ((2 : ℕ) : R) := by
   simpa using isUnit_of_invertible (2 : R)
 
-/-- The valuation tuple of a prime `p`, in the class of `Δ = p`, is not the zero tuple. -/
+/-- The valuation tuple of a prime {lean}`p`, in the class of $`\Delta = p`, is not the zero tuple.
+-/
 private theorem factorization_self_ne_zero {p : ℕ} (hp : p.Prime) :
     (fun q : p.primeFactors ↦ p.factorization q) ≠ 0 := fun h ↦ by
   simpa [hp.factorization_self] using congrFun h ⟨p, by simp [hp]⟩
 
-/-- The projector `e_0` onto the odd orders over a ring in which `2` is invertible. -/
+/-- The projector $`e_0` onto the odd orders over a ring in which $`2` is invertible. -/
 private noncomputable abbrev oddProjector (R : Type*) [CommRing R] [Invertible (2 : R)] :
     CycloCompletion R {n | 0 < n} :=
   (valuationOrdersEquiv (R := R) (Δ := 2) isUnit_two_natCast).symm (Pi.single 0 1)
 
 omit [Invertible (2 : R)] in
-/-- The residues of a representative of an idempotent `e` modulo `P_N` give the divisibility
-`P_N ∣ p ^ 2 - p`: the idempotent has `e * e = e`, and the residue map is a ring map. -/
+/-- The residues of a representative of an idempotent {lean}`e` modulo $`P_N` give the divisibility
+$`P_N \mid p^2 - p`: the idempotent has $`e \cdot e = e`, and the residue map is a ring map. -/
 private theorem factorialPoly_dvd_sq_sub {e : CycloCompletion R {n | 0 < n}} {N : ℕ}
     {p : R[X]} (he : IsIdempotentElem e) (h : proj (factorialIndex R N) e = AdjoinRoot.mk _ p) :
     factorialPoly R N ∣ p ^ 2 - p := by
@@ -172,8 +178,8 @@ private theorem dvd_cyclotomic_two₃ : cyclotomic 2 R ∣
   ⟨C (⅟2 : R) ^ 3 * (X ^ 4 - 3 * X ^ 3 + 4 * X ^ 2 - 5 * X + 7), by
     rw [cyclotomic_two]; ring⟩
 
-/-- Over a ring in which `2` is invertible, such as `ℤ[1/2]`, the projector `e_0` onto the odd
-orders is `(3 + 2q - q²) / 4` modulo `P_2 = (1 - q)(1 - q²)`. -/
+/-- Over a ring in which $`2` is invertible, such as $`\mathbb{Z}[1/2]`, the projector $`e_0` onto
+the odd orders is $`(3 + 2q - q^2) / 4` modulo $`P_2 = (1 - q)(1 - q^2)`. -/
 private theorem proj_factorialIndex_two_oddProjector :
     proj (factorialIndex R 2) (oddProjector R) =
       AdjoinRoot.mk _ (C (⅟2 : R) ^ 2 * (3 + 2 * X - X ^ 2)) := by
@@ -183,7 +189,7 @@ private theorem proj_factorialIndex_two_oddProjector :
     (cyclotomic_mem_cycloIndex (mem_valuationOrders_factorization (Δ := 2) two_pos))
     (dvd_of_eq coe_factorialIndex_two) dvd_cyclotomic_one_sq dvd_cyclotomic_two₂
 
-/-- Modulo `P_3`, the odd-order projector `e_0` is `(7 + 2q - q² + q³ - 2q⁴ + q⁵) / 8`. -/
+/-- Modulo $`P_3`, the odd-order projector $`e_0` is $`(7 + 2q - q^2 + q^3 - 2q^4 + q^5) / 8`. -/
 private theorem proj_factorialIndex_three_oddProjector :
     proj (factorialIndex R 3) (oddProjector R) =
       AdjoinRoot.mk _ (C (⅟2 : R) ^ 3 * (7 + 2 * X - X ^ 2 + X ^ 3 - 2 * X ^ 4 + X ^ 5)) := by
@@ -268,8 +274,8 @@ private theorem dvd_cyclotomic_three_zmod_two :
     rw [cyclotomic_three]
     linear_combination (-X ^ 2 * (X ^ 2 + X + 1)) * (CharTwo.two_eq_zero : (2 : (ZMod 2)[X]) = 0)⟩
 
-/-- Over `𝔽_2`, where `3` is a unit, the projector onto the orders prime to `3` is `q⁵ + q + 1`
-modulo `P_3`. -/
+/-- Over $`\mathbb{F}_2`, where $`3` is a unit, the projector onto the orders prime to $`3` is
+$`q^5 + q + 1` modulo $`P_3`. -/
 theorem proj_factorialIndex_three_zmod_two :
     proj (factorialIndex (ZMod 2) 3)
         ((valuationOrdersEquiv (R := ZMod 2) (Δ := 3) (isUnit_iff_ne_zero.2 (by decide))).symm

@@ -13,51 +13,57 @@ import TauCeti.FieldTheory.FunctionField.ConstantExtension.Unramified
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.FieldTheory.RatFunc.Map
 import TauCeti.FieldTheory.RatFunc.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification over the rational function field after extending constants
 
-Let `F` be a field over `k(t)` and let `F' = F · k'` be its compositum with an extension `k' / k`
-of a perfect field, carrying the `k'(t)`-algebra structure in which `t` acts as it does on `F`.
-Geometrically, `F / k(t)` is a finite map from a curve to the projective line, and `F' / k'(t)` is
-its base change to `k'`. This file shows that base change does not change ramification over the
-line: when `k' / k` is algebraic, a place `Q'` of `F'` has the same ramification index over `k'(t)`
-as the place `Q` of `F` below it has over `k(t)`, and the place of `k'(t)` below `Q'` gives every
-polynomial in `t` with coefficients in `k` the same order as the place of `k(t)` below `Q`.
+Let $`F` be a field over $`k(t)` and let $`F' = F \cdot k'` be its compositum with an extension
+$`k' / k` of a perfect field, carrying the $`k'(t)`-algebra structure in which $`t` acts as it does
+on $`F`. Geometrically, $`F / k(t)` is a finite map from a curve to the projective line, and
+$`F' / k'(t)` is its base change to $`k'`. This file shows that base change does not change
+ramification over the line: when $`k' / k` is algebraic, a place $`Q'` of $`F'` has the same
+ramification index over $`k'(t)` as the place $`Q` of $`F` below it has over $`k(t)`, and the place
+of $`k'(t)` below $`Q'` gives every polynomial in $`t` with coefficients in $`k` the same order as
+the place of $`k(t)` below $`Q`.
 
-Both statements come from comparing the orders at `Q'` of a polynomial in `t` computed through
-`F` and through `k'(t)`. Whenever `Q'` preserves normalized orders on `F` (`Q'.ord = Q.ord` on `F`),
-through `F` the order is `e(Q ∣ k(t))` times the order at the place of `k(t)` below `Q`, and
-through `k'(t)` it is `e(Q' ∣ k'(t))` times the order at the place of `k'(t)` below `Q'`. At the
-place at infinity the polynomial `t` has a simple pole on both sides. At the place of an
-irreducible `q` the polynomial `q` has order one, and it has order at most one at every finite
-place of `k'(t)`, because `q` stays squarefree over `k'`, `k` being perfect.
+Both statements come from comparing the orders at $`Q'` of a polynomial in $`t` computed through
+$`F` and through $`k'(t)`. Whenever $`Q'` preserves normalized orders on $`F`
+($`\operatorname{ord}_{Q'} = \operatorname{ord}_{Q}` on $`F`), through $`F` the order is
+$`e(Q \mid k(t))` times the order at the place of $`k(t)` below $`Q`, and through $`k'(t)` it is
+$`e(Q' \mid k'(t))` times the order at the place of $`k'(t)` below $`Q'`. At the place at infinity
+the polynomial $`t` has a simple pole on both sides. At the place of an irreducible $`q` the
+polynomial $`q` has order one, and it has order at most one at every finite place of $`k'(t)`,
+because $`q` stays squarefree over $`k'`, $`k` being perfect.
 
-For arbitrary (possibly transcendental) extensions `k' / k`, places of `F'` trivial on `F` are
-unramified over `k'(t)` when `F / k(t)` is finite separable, while places contracting to `Q` on `F`
-preserve `e(Q ∣ k(t))` and polynomial orders whenever `k` is perfect and exact in `F`.
+For arbitrary (possibly transcendental) extensions $`k' / k`, places of $`F'` trivial on $`F` are
+unramified over $`k'(t)` when $`F / k(t)` is finite separable, while places contracting to $`Q` on
+$`F` preserve $`e(Q \mid k(t))` and polynomial orders whenever $`k` is perfect and exact in $`F`.
 
-For a Belyi map this is what makes being unramified outside `t = 0`, `t = 1` and `t = ∞`
+For a Belyi map this is what makes being unramified outside $`t = 0`, $`t = 1` and $`t = \infty`
 invariant under extension of the constant field
-(`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`).
+({name (scope := "TauCeti.FieldTheory.FunctionField.Belyi.BaseChange")}`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`).
 
 ## Main results
 
-* `TauCeti.Place.ramificationIdx_ratFunc_eq_of_ord_algebraMap_eq` and
-  `TauCeti.Place.ord_restrict_algebraMap_eq_of_ord_algebraMap_eq`: any pair of places `Q` of `F`
-  and `Q'` of `F'` with `Q'.ord = Q.ord` on `F` (over perfect `k`) have the same ramification index
-  over `k(t)` and `k'(t)` and give polynomials over `k` the same order below.
-* `TauCeti.Place.ramificationIdx_ratFunc_eq_of_constantCompositum_eq_top` and
-  `TauCeti.Place.ord_restrict_algebraMap_eq_of_constantCompositum_eq_top`: the algebraic
-  constant-extension case (`Q = Q'.restrict k F`).
-* `TauCeti.Place.ramificationIdx_ratFunc_eq_one_of_isTrivialOn`,
-  `TauCeti.Place.ramificationIdx_ratFunc_eq_of_integers_comap_eq`, and
-  `TauCeti.Place.ord_restrict_algebraMap_eq_of_integers_comap_eq`: ramification and polynomial
-  orders under arbitrary constant extensions.
+* {forward}`TauCeti.Place.ramificationIdx_ratFunc_eq_of_ord_algebraMap_eq` and
+  {forward}`TauCeti.Place.ord_restrict_algebraMap_eq_of_ord_algebraMap_eq`: any pair of places $`Q`
+  of $`F` and $`Q'` of $`F'` with $`\operatorname{ord}_{Q'} = \operatorname{ord}_{Q}` on $`F` (over
+  perfect $`k`) have the same ramification index over $`k(t)` and $`k'(t)` and give polynomials over
+  $`k` the same order below.
+* {forward}`TauCeti.Place.ramificationIdx_ratFunc_eq_of_constantCompositum_eq_top` and
+  {forward}`TauCeti.Place.ord_restrict_algebraMap_eq_of_constantCompositum_eq_top`: the algebraic
+  constant-extension case ($`Q` is the restriction of $`Q'` to $`F` over $`k`).
+* {forward}`TauCeti.Place.ramificationIdx_ratFunc_eq_one_of_isTrivialOn`,
+  {forward}`TauCeti.Place.ramificationIdx_ratFunc_eq_of_integers_comap_eq`, and
+  {forward}`TauCeti.Place.ord_restrict_algebraMap_eq_of_integers_comap_eq`: ramification and
+  polynomial orders under arbitrary constant extensions.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.1.6 and Theorem 3.6.3.
 -/
 
@@ -79,9 +85,10 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F']
   [Algebra (RatFunc k') F'] [IsScalarTower k' (RatFunc k') F']
   [Algebra.IsIntegral (RatFunc k') F'] [PerfectField k]
 
-/-- **Order preservation on `F` preserves ramification over the line**: over a perfect field `k`, if
-`t` acts on `F'` as it does on `F` and `Q'` agrees with `Q` on normalized orders of `F`, then `Q'`
-has the same ramification index over `k'(t)` as `Q` has over `k(t)`. -/
+/-- *Order preservation on {lean}`F` preserves ramification over the line*: over a perfect field
+{lean}`k`, if $`t` acts on {lean}`F'` as it does on {lean}`F` and {lean}`Q'` agrees with {lean}`Q`
+on normalized orders of {lean}`F`, then {lean}`Q'` has the same ramification index over $`k'(t)` as
+{lean}`Q` has over $`k(t)`. -/
 theorem ramificationIdx_ratFunc_eq_of_ord_algebraMap_eq
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X)
@@ -119,9 +126,10 @@ theorem ramificationIdx_ratFunc_eq_of_ord_algebraMap_eq
   rw [hP', ord_adicOfIrreducible_algebraMap_of_squarefree hq' hsq] at h
   split_ifs at h <;> omega
 
-/-- **Order preservation on `F` preserves orders of polynomials in `t`**: under the hypotheses of
-`TauCeti.Place.ramificationIdx_ratFunc_eq_of_ord_algebraMap_eq`, the places of `k(t)` and `k'(t)`
-below `Q` and `Q'` give every polynomial in `t` over `k` the same order. -/
+/-- *Order preservation on {lean}`F` preserves orders of polynomials in $`t`*: under the hypotheses
+of {name}`TauCeti.Place.ramificationIdx_ratFunc_eq_of_ord_algebraMap_eq`, the places of $`k(t)` and
+$`k'(t)` below {lean}`Q` and {lean}`Q'` give every polynomial in $`t` over {lean}`k` the same order.
+-/
 theorem ord_restrict_algebraMap_eq_of_ord_algebraMap_eq
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X)
@@ -151,10 +159,10 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F']
   [Algebra.IsIntegral (RatFunc k') F'] [Algebra.IsIntegral F F']
   [Algebra.IsSeparable k k'] [PerfectField k]
 
-/-- **Extending constants does not change ramification over the line**: if `F' = F · k'` for an
-algebraic extension `k' / k` of a perfect field and `t` acts on `F'` as it does on `F`, then every
-place `Q'` of `F'` has the same ramification index over `k'(t)` as the place of `F` below it has
-over `k(t)`. -/
+/-- *Extending constants does not change ramification over the line*: if $`F' = F \cdot k'` for an
+algebraic extension $`k' / k` of a perfect field and $`t` acts on {lean}`F'` as it does on
+{lean}`F`, then every place {lean}`Q'` of {lean}`F'` has the same ramification index over $`k'(t)`
+as the place of {lean}`F` below it has over $`k(t)`. -/
 theorem ramificationIdx_ratFunc_eq_of_constantCompositum_eq_top
     (hcomp : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -164,10 +172,10 @@ theorem ramificationIdx_ratFunc_eq_of_constantCompositum_eq_top
     rw [ord_algebraMap_restrict k F Q',
       ramificationIdx_eq_one_of_constantCompositum_eq_top (k := k) hcomp, Nat.cast_one, one_mul]
 
-/-- **Extending constants does not change orders of polynomials in `t`**: under the hypotheses of
-`TauCeti.Place.ramificationIdx_ratFunc_eq_of_constantCompositum_eq_top`, the place of `k(t)` below
-the place `Q` of `F` under `Q'` and the place of `k'(t)` below `Q'` give every polynomial in `t`
-over `k` the same order. -/
+/-- *Extending constants does not change orders of polynomials in $`t`*: under the hypotheses of
+{name}`TauCeti.Place.ramificationIdx_ratFunc_eq_of_constantCompositum_eq_top`, the place of $`k(t)`
+below the place $`Q` of {lean}`F` under {lean}`Q'` and the place of $`k'(t)` below {lean}`Q'` give
+every polynomial in $`t` over {lean}`k` the same order. -/
 theorem ord_restrict_algebraMap_eq_of_constantCompositum_eq_top
     (hcomp : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -203,7 +211,8 @@ private theorem ord_restrict_ratFuncMapRingHom_eq_zero_of_isTrivialOn
   exact (mul_eq_zero.mp hord0).resolve_left
     (by exact_mod_cast (ramificationIdx_pos (RatFunc k') Q').ne')
 
-/-- **At a place of `F'` trivial on `F`, every nonzero polynomial over `k` has order zero.** -/
+/-- *At a place of {lean}`F'` trivial on {lean}`F`, every nonzero polynomial over {lean}`k` has
+order zero.* -/
 theorem ord_restrict_algebraMap_eq_zero_of_isTrivialOn [Algebra.IsIntegral (RatFunc k') F']
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
       algebraMap (RatFunc k') F' RatFunc.X) {Q' : Place k' F'}
@@ -232,7 +241,8 @@ private theorem adjoin_ratFunc_eq_top_of_adjoin_eq_top
   simpa using adjoin_image_eq_top_of_constantCompositum_eq_top
     (k := RatFunc k) (k' := RatFunc k') (S := {y}) hy hcomp_rat
 
-/-- Places of `F' = F · k'` trivial on `F` are unramified over `k'(t)` (`F / k(t)` separable). -/
+/-- Places of $`F' = F \cdot k'` trivial on {lean}`F` are unramified over $`k'(t)` ($`F / k(t)`
+separable). -/
 theorem ramificationIdx_ratFunc_eq_one_of_isTrivialOn [FiniteDimensional (RatFunc k) F]
     [Algebra.IsSeparable (RatFunc k) F] (hcomp : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -280,8 +290,8 @@ theorem ramificationIdx_ratFunc_eq_one_of_isTrivialOn [FiniteDimensional (RatFun
     ← centerIntegralClosure_def]
   exact Ideal.ramificationIdx_eq_one_of_isUnramifiedAt
 
-/-- Extending constants by an arbitrary extension preserves ramification over `k(t)` at contracting
-places (`k` perfect and exact in `F`). -/
+/-- Extending constants by an arbitrary extension preserves ramification over $`k(t)` at contracting
+places ({lean}`k` perfect and exact in {lean}`F`). -/
 theorem ramificationIdx_ratFunc_eq_of_integers_comap_eq [PerfectField k]
     [FiniteDimensional (RatFunc k) F]
     (hex : IsIntegrallyClosedIn k F) (hcomp : constantCompositum F k' F' = ⊤)
@@ -295,8 +305,8 @@ theorem ramificationIdx_ratFunc_eq_of_integers_comap_eq [PerfectField k]
   exact ramificationIdx_ratFunc_eq_of_ord_algebraMap_eq hX
     (ord_algebraMap_eq_of_integers_comap_eq hF hex hcomp hQ')
 
-/-- Extending constants preserves orders of polynomials over `k` at contracting places (`k` perfect
-and exact in `F`). -/
+/-- Extending constants preserves orders of polynomials over {lean}`k` at contracting places
+({lean}`k` perfect and exact in {lean}`F`). -/
 theorem ord_restrict_algebraMap_eq_of_integers_comap_eq [PerfectField k]
     [FiniteDimensional (RatFunc k) F] [Algebra.IsIntegral (RatFunc k') F']
     (hex : IsIntegrallyClosedIn k F) (hcomp : constantCompositum F k' F' = ⊤)

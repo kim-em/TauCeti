@@ -7,37 +7,41 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Fundamental
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A function with a single pole at an unramified place is a generator
 
-Let `F / K` be a finite extension of algebraic function fields over `k`, and let `P` be a place
-of `F` with ramification index `e(P ∣ K) = 1` and relative degree `f(P ∣ K) = 1` over the place
-of `K` below it. If `z ∈ F` has a pole at `P` and no other pole, then `F = K(z)`.
+Let $`F / K` be a finite extension of algebraic function fields over $`k`, and let $`P` be a place
+of $`F` with ramification index $`e(P \mid K) = 1` and relative degree $`f(P \mid K) = 1` over the
+place of $`K` below it. If $`z \in F` has a pole at $`P` and no other pole, then $`F = K(z)`.
 
-Indeed, put `E = K(z)` and let `Q` be the place of `E` below `P`. Ramification indices and
-relative degrees are multiplicative in the tower `K ⊆ E ⊆ F`, so `e(P ∣ Q) = f(P ∣ Q) = 1`. Every
-place `P'` of `F` over `Q` has `ord_{P'} z = e(P' ∣ Q) · ord_Q z`, and `ord_Q z = ord_P z < 0`, so
-`z` has a pole at `P'` and `P' = P`. The fundamental identity over `Q` then reads
-`[F : E] = e(P ∣ Q) · f(P ∣ Q) = 1`.
+Indeed, put $`E = K(z)` and let $`Q` be the place of $`E` below $`P`. Ramification indices and
+relative degrees are multiplicative in the tower $`K \subseteq E \subseteq F`, so
+$`e(P \mid Q) = f(P \mid Q) = 1`. Every place $`P'` of $`F` over $`Q` has
+$`\operatorname{ord}_{P'} z = e(P' \mid Q) \cdot \operatorname{ord}_Q z`, and
+$`\operatorname{ord}_Q z = \operatorname{ord}_P z < 0`, so $`z` has a pole at $`P'` and $`P' = P`.
+The fundamental identity over $`Q` then reads $`[F : E] = e(P \mid Q) \cdot f(P \mid Q) = 1`.
 
-Geometrically, `F / K` is a map of curves `X → Y` and `z` is a function on `X` with a single pole,
-at a point where the map is unramified and induces no residue field extension: then `X` is
-birational to its image under the pair of the map and `z`. Over an algebraically closed field of
-constants every place has degree one, so the relative degree hypothesis is automatic. This is how
-a function field over `ℂ(t)` is presented by a single generator whose minimal polynomial can be
-descended, in Köck's proof that Belyi pairs over `ℂ` are defined over number fields.
+Geometrically, $`F / K` is a map of curves $`X \to Y` and $`z` is a function on $`X` with a single
+pole, at a point where the map is unramified and induces no residue field extension: then $`X` is
+birational to its image under the pair of the map and $`z`. Over an algebraically closed field of
+constants every place has degree one, so the relative degree hypothesis is automatic. This is how a
+function field over $`\mathbb{C}(t)` is presented by a single generator whose minimal polynomial can
+be descended, in Köck's proof that Belyi pairs over $`\mathbb{C}` are defined over number fields.
 
 ## Main results
 
-* `TauCeti.Place.adjoin_simple_eq_top_of_forall_ne_ord_nonneg`: a function whose only pole is at
-  a place with `e = f = 1` over `K` generates `F` over `K`.
+* {forward}`TauCeti.Place.adjoin_simple_eq_top_of_forall_ne_ord_nonneg`: a function whose only pole
+  is at a place with $`e = f = 1` over $`K` generates $`F` over $`K`.
 
 ## References
 
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   proof of (2.2) Theorem.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.1.6 and Theorem 3.1.11.
 -/
 
@@ -52,10 +56,10 @@ namespace Place
 variable {k K F : Type*} [Field k] [Field K] [Field F] [Algebra k K] [Algebra k F] [Algebra K F]
   [IsScalarTower k K F] [FiniteDimensional K F]
 
-/-- **A function with a single pole at an unramified place generates the extension.** Let `F / K`
-be a finite extension of algebraic function fields over `k`, and let `P` be a place of `F` with
-ramification index and relative degree `1` over `K`. If `z` has a pole at `P` and is regular at
-every other place of `F`, then `F = K(z)`. -/
+/-- *A function with a single pole at an unramified place generates the extension.* Let $`F / K` be
+a finite extension of algebraic function fields over {lean}`k`, and let {lean}`P` be a place of
+{lean}`F` with ramification index and relative degree $`1` over {lean}`K`. If {lean}`z` has a pole
+at {lean}`P` and is regular at every other place of {lean}`F`, then $`F = K(z)`. -/
 theorem adjoin_simple_eq_top_of_forall_ne_ord_nonneg (hK : IsFunctionField k K)
     {P : Place k F} (he : ramificationIdx K P = 1) (hf : relativeDegree k K P = 1) {z : F}
     (hz : P.ord z < 0) (hreg : ∀ P' : Place k F, P' ≠ P → 0 ≤ P'.ord z) : K⟮z⟯ = ⊤ := by

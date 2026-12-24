@@ -10,36 +10,43 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.Dagger.OneVariable.Basic
 import TauCeti.RingTheory.PowerSeries.Exp.Padic.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples separating entire, overconvergent, restricted, and open-disc power series
 
 These examples witness that every inclusion in the univariate chain
 
-```text
+```
 Polynomial R ⊆ IsEntire.subring R ⊆ washnitzerAlgebra Unit R
   ⊆ IsRestricted.subring 1 ⊆ OnOpenDisc.subring R 1
 ```
 
-is strict over `ℚ_p`, and verify the exact `p`-adic convergence radius of the exponential series:
+is strict over $`\mathbb{Q}_p`, and verify the exact $`p`-adic convergence radius of the exponential
+series:
 
-* Over any nontrivial ultrametric normed commutative ring `R`, the geometric series `∑ Xⁿ` lies on
-  the open unit disc (`OnOpenDisc 1`), is not restricted at radius `1`, and is not overconvergent.
-* Over `ℚ_p`, `∑ p^(⌊√n⌋) Xⁿ` lies in `IsRestricted.subring 1`, yet is not overconvergent.
-* Over `ℚ_p`, `∑ pⁿ Xⁿ` is overconvergent (`washnitzerAlgebra Unit ℚ_p`) and lies on the open disc
-  of radius `p`, yet fails to be restricted at radius `p` (and hence at every scalar-norm radius
-  `‖a‖ > 1` with `a ∈ ℚ_p`), and is not entire.
-* Over `ℚ_p`, `∑ p^(n²) Xⁿ` is entire (hence overconvergent and on the open unit disc), yet is not
-  the image of any polynomial.
-* Every polynomial over `R` belongs to all three analytic classes (`IsEntire`,
-  `washnitzerAlgebra Unit R`, and `OnOpenDisc 1`).
-* Over `ℚ_p`, the exponential series `∑ Xⁿ / n!` lies on the open disc of finite radius
-  `p ^ (-1 / (p - 1))` and fails to be restricted at that boundary radius; since
-  `p ^ (-1 / (p - 1)) < 1`, it is neither open-unit-disc analytic, nor overconvergent, nor entire.
+* Over any nontrivial ultrametric normed commutative ring $`R`, the geometric series $`\sum_n X^n`
+  lies on the open unit disc ({name}`PowerSeries.OnOpenDisc` at radius $`1`), is not restricted at
+  radius $`1`, and is not overconvergent.
+* Over $`\mathbb{Q}_p`, $`\sum_n p^{\lfloor \sqrt{n} \rfloor} X^n` lies in
+  {name}`PowerSeries.IsRestricted.subring` at radius $`1`, yet is not overconvergent.
+* Over $`\mathbb{Q}_p`, $`\sum_n p^n X^n` is overconvergent
+  ($`\operatorname{washnitzerAlgebra}(\operatorname{Unit}, \mathbb{Q}_p)`) and lies on the open disc
+  of radius $`p`, yet fails to be restricted at radius $`p` (and hence at every scalar-norm radius
+  $`\|a\| > 1` with $`a \in \mathbb{Q}_p`), and is not entire.
+* Over $`\mathbb{Q}_p`, $`\sum_n p^{n^2} X^n` is entire (hence overconvergent and on the open unit
+  disc), yet is not the image of any polynomial.
+* Every polynomial over $`R` belongs to all three analytic classes ({name}`PowerSeries.IsEntire`,
+  $`\operatorname{washnitzerAlgebra}(\operatorname{Unit}, R)`, and {name}`PowerSeries.OnOpenDisc` at
+  radius $`1`).
+* Over $`\mathbb{Q}_p`, the exponential series $`\sum_n X^n / n!` lies on the open disc of finite
+  radius $`p^{-1 / (p - 1)}` and fails to be restricted at that boundary radius; since
+  $`p^{-1 / (p - 1)} < 1`, it is neither open-unit-disc analytic, nor overconvergent, nor entire.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §§I.4, II.1.
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §§I.4, II.1.
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.
 -/
 

@@ -11,61 +11,67 @@ import Mathlib.RingTheory.Finiteness.Quotient
 -- Non-public: `Algebra.HasSeparableResidueFieldsAt.isSeparable_quotient` supplies the separability
 -- half of tameness over a perfect residue field, in the proof below only.
 import Mathlib.RingTheory.LocalRing.ResidueField.Separable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different exponent of a tame or wild place
 
-Let `F' / k'` be an extension of the algebraic function field `F / k` with `F' / F` finite and
-separable, and let `P'` be a place of `F' / k'` over `P = P'.restrict k F`.  Dedekind's different
-theorem (Stichtenoth, Theorem 3.5.1) says that `d(P' ∣ P) ≥ e(P' ∣ P) - 1` always, with equality
-exactly when the place is **tame**.  The inequality is
-`TauCeti.Place.ramificationIdx_le_differentExponent_add_one`; this file introduces the tame/wild
-vocabulary (Stichtenoth, Definition 3.5.4) as `TauCeti.Place.IsTame` and `TauCeti.Place.IsWild` and
-supplies the second part: `e(P' ∣ P) = d(P' ∣ P) + 1` holds exactly at the tame places, those where
-the residue extension of the local model is separable and the residue characteristic does not
-divide `e(P' ∣ P)`, and at the wild places `d(P' ∣ P) ≥ e(P' ∣ P)` (Stichtenoth, Corollary 3.5.5).
+Let $`F' / k'` be an extension of the algebraic function field $`F / k` with $`F' / F` finite and
+separable, and let $`P'` be a place of $`F' / k'` over $`P` = {name}`TauCeti.Place.restrict` of
+$`P'` to $`F / k`. Dedekind's different theorem (Stichtenoth, Theorem 3.5.1) says that
+$`d(P' \mid P) \ge e(P' \mid P) - 1` always, with equality exactly when the place is *tame*. The
+inequality is {name}`TauCeti.Place.ramificationIdx_le_differentExponent_add_one`; this file
+introduces the tame/wild vocabulary (Stichtenoth, Definition 3.5.4) as
+{forward}`TauCeti.Place.IsTame` and {forward}`TauCeti.Place.IsWild` and supplies the second part:
+$`e(P' \mid P) = d(P' \mid P) + 1` holds exactly at the tame places, those where the residue
+extension of the local model is separable and the residue characteristic does not divide
+$`e(P' \mid P)`, and at the wild places $`d(P' \mid P) \ge e(P' \mid P)` (Stichtenoth, Corollary
+3.5.5).
 
-Everything is read on the local model `𝒪_P ⊆ 𝒪'_P` of
-`TauCeti/FieldTheory/FunctionField/Different/Basic.lean`, where the different exponent lives, so
-the two conditions are stated for the centre `𝔓` of `P'` on `𝒪'_P` over the maximal ideal of the
-discrete valuation ring `𝒪_P`, whose residue ring is the residue field of `P`
-(`TauCeti.Place.center_integers_asIdeal`).  This is the same ideal-theoretic
-reading of the residue extension that `TauCeti.Place.differentExponent_eq_zero_iff` uses for
-unramifiedness.  The theorem behind it is
-`TauCeti.ramificationIdx_le_multiplicity_differentIdeal_iff`.
+Everything is read on the local model $`\mathcal{O}_P \subseteq \mathcal{O}'_P` of
+{module}`TauCeti.FieldTheory.FunctionField.Different.Basic`, where the different exponent lives, so
+the two conditions are stated for the centre $`\mathfrak{P}` of $`P'` on $`\mathcal{O}'_P` over the
+maximal ideal of the discrete valuation ring $`\mathcal{O}_P`, whose residue ring is the residue
+field of $`P` ({name}`TauCeti.Place.center_integers_asIdeal`). This is the same ideal-theoretic
+reading of the residue extension that {name}`TauCeti.Place.differentExponent_eq_zero_iff` uses for
+unramifiedness. The theorem behind it is
+{name}`TauCeti.ramificationIdx_le_multiplicity_differentIdeal_iff`.
 
 Stichtenoth assumes a perfect constant field, under which residue extensions are separable and
-tameness is the single condition that the characteristic does not divide `e(P' ∣ P)`.  No such
+tameness is the single condition that the characteristic does not divide $`e(P' \mid P)`. No such
 assumption is made here: over an imperfect residue field an inseparable residue extension already
-forces `d(P' ∣ P) ≥ e(P' ∣ P)`, even at `e(P' ∣ P) = 1`, so the separability condition is part of
-the statement.
+forces $`d(P' \mid P) \ge e(P' \mid P)`, even at $`e(P' \mid P) = 1`, so the separability condition
+is part of the statement.
 
 ## Main results
 
-* `TauCeti.Place.IsTame` and `TauCeti.Place.IsWild`: tame and wild places, with
-  `TauCeti.Place.isTame_iff` and `TauCeti.Place.isWild_iff` unfolding the two predicates into
-  their defining residue conditions.
-* `TauCeti.Place.isTame_iff_isSeparable_residueField`: tameness read on the residue fields of
-  the two places rather than on the local model.
-* `TauCeti.Place.ramificationIdx_eq_differentExponent_add_one_iff`: **Dedekind's different theorem,
-  second part** (Stichtenoth, Theorem 3.5.1(b)), in the subtraction-free form
-  `e(P' ∣ P) = d(P' ∣ P) + 1`, holding exactly at the tame places.
-* `TauCeti.Place.ramificationIdx_le_differentExponent_iff`: `e(P' ∣ P) ≤ d(P' ∣ P)` exactly at the
-  wild places (Stichtenoth, Corollary 3.5.5).
-* `TauCeti.Place.ramificationIdx_eq_one_and_isSeparable_iff_isUnramifiedAt`: ramification index
-  one and separable residue extension characterize an unramified local model at the centre.
-* `TauCeti.Place.relativeDegree_eq_one_of_isSepClosed_of_differentExponent_eq_zero`: a place with
-  zero different exponent over a separably closed residue field has relative degree one.
-* `TauCeti.Divisor.coeff_different_add_one_eq_ramificationIdx_iff` and
-  `TauCeti.Divisor.ramificationIdx_le_coeff_different_iff`: the same statements read on the
+* {forward}`TauCeti.Place.IsTame` and {forward}`TauCeti.Place.IsWild`: tame and wild places, with
+  {forward}`TauCeti.Place.isTame_iff` and {forward}`TauCeti.Place.isWild_iff` unfolding the two
+  predicates into their defining residue conditions.
+* {forward}`TauCeti.Place.isTame_iff_isSeparable_residueField`: tameness read on the residue fields
+  of the two places rather than on the local model.
+* {forward}`TauCeti.Place.ramificationIdx_eq_differentExponent_add_one_iff`: *Dedekind's different
+  theorem, second part* (Stichtenoth, Theorem 3.5.1(b)), in the subtraction-free form
+  $`e(P' \mid P) = d(P' \mid P) + 1`, holding exactly at the tame places.
+* {forward}`TauCeti.Place.ramificationIdx_le_differentExponent_iff`:
+  $`e(P' \mid P) \le d(P' \mid P)` exactly at the wild places (Stichtenoth, Corollary 3.5.5).
+* {forward}`TauCeti.Place.ramificationIdx_eq_one_and_isSeparable_iff_isUnramifiedAt`: ramification
+  index one and separable residue extension characterize an unramified local model at the centre.
+* {forward}`TauCeti.Place.relativeDegree_eq_one_of_isSepClosed_of_differentExponent_eq_zero`: a
+  place with zero different exponent over a separably closed residue field has relative degree one.
+* {forward}`TauCeti.Divisor.coeff_different_add_one_eq_ramificationIdx_iff` and
+  {forward}`TauCeti.Divisor.ramificationIdx_le_coeff_different_iff`: the same statements read on the
   different divisor.
-* `TauCeti.Divisor.tameDifferent`: the divisor `∑_{P'} (e(P' ∣ P) - 1) · P'`, with
-  `TauCeti.Divisor.tameDifferent_le_different` and `TauCeti.Divisor.tameDifferent_eq_different_iff`:
-  it is bounded by the different divisor, with equality exactly when every place is tame.
+* {forward}`TauCeti.Divisor.tameDifferent`: the divisor $`\sum_{P'} (e(P' \mid P) - 1) \cdot P'`,
+  with {forward}`TauCeti.Divisor.tameDifferent_le_different` and
+  {forward}`TauCeti.Divisor.tameDifferent_eq_different_iff`: it is bounded by the different divisor,
+  with equality exactly when every place is tame.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.5.4, Theorem 3.5.1 and Corollary 3.5.5.
 -/
 
@@ -90,15 +96,15 @@ namespace Place
 
 variable (k F) (P' : Place k' F')
 
-/-- A place `P'` of `F'` is **tame** over `F` (Stichtenoth, Definition 3.5.4) when the residue
-extension of its local model is separable and its ramification index is invertible in the residue
-field of `P = P'.restrict k F`.
+/-- A place {lean}`P'` of {lean}`F'` is *tame* over {lean}`F` (Stichtenoth, Definition 3.5.4) when
+the residue extension of its local model is separable and its ramification index is invertible in
+the residue field of $`P` = {lean}`P'.restrict k F`.
 
 The residue extension is read on the local model, between the residue ring of the maximal ideal of
-the discrete valuation ring `𝒪_P` — which is the residue field of `P`, by
-`TauCeti.Place.center_integers_asIdeal` — and the residue ring of the centre of
-`P'` on `𝒪'_P`.  Stichtenoth assumes a perfect constant field, where the separability condition is
-automatic; unlike Stichtenoth's *tamely ramified*, an unramified place with separable residue
+the discrete valuation ring $`\mathcal{O}_P` — which is the residue field of $`P`, by
+{name}`TauCeti.Place.center_integers_asIdeal` — and the residue ring of the centre of {lean}`P'` on
+$`\mathcal{O}'_P`. Stichtenoth assumes a perfect constant field, where the separability condition is
+automatic; unlike Stichtenoth's _tamely ramified_, an unramified place with separable residue
 extension also counts as tame here. -/
 def IsTame : Prop :=
   Algebra.IsSeparable
@@ -108,7 +114,7 @@ def IsTame : Prop :=
       ((P'.restrict k F).integers) ⧸ IsLocalRing.maximalIdeal ((P'.restrict k F).integers)) ≠ 0
 
 /-- A place is tame exactly when the residue extension of its local model is separable and its
-ramification index is invertible in the residue field of `P`. -/
+ramification index is invertible in the residue field of $`P`. -/
 @[simp]
 theorem isTame_iff :
     IsTame k F P' ↔
@@ -121,9 +127,9 @@ theorem isTame_iff :
           0 :=
   Iff.rfl
 
-/-- **Tameness read on residue fields**: a place `P'` of `F' / k'` is tame over `F` exactly when
-the residue extension `F'_{P'} / F_P` of the two places is separable and `e(P' ∣ P)` is nonzero in
-`F_P`. -/
+/-- *Tameness read on residue fields*: a place {lean}`P'` of $`F' / k'` is tame over {lean}`F`
+exactly when the residue extension $`F'_{P'} / F_P` of the two places is separable and
+$`e(P' \mid P)` is nonzero in $`F_P`. -/
 theorem isTame_iff_isSeparable_residueField :
     IsTame k F P' ↔ Algebra.IsSeparable (P'.restrict k F).ResidueField P'.ResidueField ∧
       ((ramificationIdx F P' : ℕ) : (P'.restrict k F).ResidueField) ≠ 0 := by
@@ -158,14 +164,14 @@ theorem isTame_iff_isSeparable_residueField :
   rw [isTame_iff]
   exact and_congr (Algebra.IsSeparable.iff_of_equiv_equiv e₀ e he) Iff.rfl
 
-/-- A place `P'` of `F'` is **wild** over `F` (Stichtenoth, Definition 3.5.4) when it is not tame:
-the residue extension of its local model is inseparable or its ramification index vanishes in the
-residue field of `P`. -/
+/-- A place {lean}`P'` of {lean}`F'` is *wild* over {lean}`F` (Stichtenoth, Definition 3.5.4) when
+it is not tame: the residue extension of its local model is inseparable or its ramification index
+vanishes in the residue field of $`P`. -/
 def IsWild : Prop :=
   ¬ IsTame k F P'
 
 /-- A place is wild exactly when the residue extension of its local model is inseparable or its
-ramification index vanishes in the residue field of `P`. -/
+ramification index vanishes in the residue field of $`P`. -/
 @[simp]
 theorem isWild_iff :
     IsWild k F P' ↔
@@ -178,7 +184,7 @@ theorem isWild_iff :
           0 := by
   rw [IsWild, IsTame, not_and_or, not_not]
 
-/-- **A place is tame over a residue field of characteristic zero.** -/
+/-- *A place is tame over a residue field of characteristic zero.* -/
 theorem isTame_of_residueField_charZero [CharZero (P'.restrict k F).ResidueField] :
     IsTame k F P' := by
   classical
@@ -201,8 +207,8 @@ theorem isTame_of_residueField_charZero [CharZero (P'.restrict k F).ResidueField
   exact ⟨Algebra.HasSeparableResidueFieldsAt.isSeparable_quotient _ _,
     Nat.cast_ne_zero.mpr (P'.ramificationIdx_pos F).ne'⟩
 
-/-- **Over a perfect constant field a place is tame exactly when the characteristic does not divide
-its ramification index.** -/
+/-- *Over a perfect constant field a place is tame exactly when the characteristic does not divide
+its ramification index.* -/
 theorem isTame_iff_not_dvd_ramificationIdx [PerfectField k] (hF : IsFunctionField k F) (p : ℕ)
     [CharP k p] : IsTame k F P' ↔ ¬ p ∣ ramificationIdx F P' := by
   classical
@@ -239,15 +245,15 @@ theorem isTame_iff_not_dvd_ramificationIdx [PerfectField k] (hF : IsFunctionFiel
   rw [isTame_iff, and_iff_right (Algebra.HasSeparableResidueFieldsAt.isSeparable_quotient _ _),
     Ne, CharP.cast_eq_zero_iff _ p]
 
-/-- **In characteristic zero every place is tame**: if the constant field `k` has characteristic
-zero, every place of `F'` is tame over `F`. -/
+/-- *In characteristic zero every place is tame*: if the constant field {lean}`k` has characteristic
+zero, every place of {lean}`F'` is tame over {lean}`F`. -/
 theorem isTame_of_charZero [CharZero k] : IsTame k F P' :=
   have _ : CharZero (P'.restrict k F).ResidueField :=
     charZero_of_injective_algebraMap (algebraMap k (P'.restrict k F).ResidueField).injective
   isTame_of_residueField_charZero k F P'
 
-/-- **The different exponent reaches the ramification index exactly at the wild places**
-(Stichtenoth, Corollary 3.5.5): `e(P' ∣ P) ≤ d(P' ∣ P)` if and only if `P'` is wild. -/
+/-- *The different exponent reaches the ramification index exactly at the wild places* (Stichtenoth,
+Corollary 3.5.5): $`e(P' \mid P) \le d(P' \mid P)` if and only if {lean}`P'` is wild. -/
 theorem ramificationIdx_le_differentExponent_iff :
     ramificationIdx F P' ≤ differentExponent k F P' ↔ IsWild k F P' := by
   have hS := algebraMap_mem_integers_of_mem_integralClosure k F P'
@@ -261,10 +267,10 @@ theorem ramificationIdx_le_differentExponent_iff :
   rw [isWild_iff, differentExponent_def, ← hidx]
   exact ramificationIdx_le_multiplicity_differentIdeal_iff _ _
 
-/-- **Dedekind's different theorem, second part** (Stichtenoth, Theorem 3.5.1(b)): the different
-exponent of `P'` is exactly one less than its ramification index if and only if `P'` is tame.  It
-is stated as `e(P' ∣ P) = d(P' ∣ P) + 1` so that no truncated subtraction of natural numbers
-appears. -/
+/-- *Dedekind's different theorem, second part* (Stichtenoth, Theorem 3.5.1(b)): the different
+exponent of {lean}`P'` is exactly one less than its ramification index if and only if {lean}`P'` is
+tame. It is stated as $`e(P' \mid P) = d(P' \mid P) + 1` so that no truncated subtraction of natural
+numbers appears. -/
 theorem ramificationIdx_eq_differentExponent_add_one_iff :
     ramificationIdx F P' = differentExponent k F P' + 1 ↔ IsTame k F P' := by
   have hle := ramificationIdx_le_differentExponent_add_one k F P'
@@ -272,11 +278,11 @@ theorem ramificationIdx_eq_differentExponent_add_one_iff :
       ¬ ramificationIdx F P' ≤ differentExponent k F P' := ⟨fun _ ↦ by omega, fun _ ↦ by omega⟩
   rw [hiff, ramificationIdx_le_differentExponent_iff, IsWild, not_not]
 
-/-- **Unramified places are those with unramified local model**: a place `P'` has ramification
-index one and separable residue extension exactly when the local model `𝒪'_P` is unramified at
-the centre of `P'`, in Mathlib's `Algebra.IsUnramifiedAt` sense. Equivalently, the different
-exponent vanishes (Stichtenoth, Corollary 3.5.5; see
-`TauCeti.Place.differentExponent_eq_zero_iff`). -/
+/-- *Unramified places are those with unramified local model*: a place {lean}`P'` has ramification
+index one and separable residue extension exactly when the local model $`\mathcal{O}'_P` is
+unramified at the centre of {lean}`P'`, in Mathlib's {name}`Algebra.IsUnramifiedAt` sense.
+Equivalently, the different exponent vanishes (Stichtenoth, Corollary 3.5.5; see
+{name}`TauCeti.Place.differentExponent_eq_zero_iff`). -/
 theorem ramificationIdx_eq_one_and_isSeparable_iff_isUnramifiedAt :
     (ramificationIdx F P' = 1 ∧
       Algebra.IsSeparable (P'.restrict k F).ResidueField P'.ResidueField) ↔
@@ -297,8 +303,8 @@ theorem ramificationIdx_eq_one_and_isSeparable_iff_isUnramifiedAt :
     have htame := (ramificationIdx_eq_differentExponent_add_one_iff k F P').mp (by omega)
     exact ⟨he, ((isTame_iff_isSeparable_residueField k F P').mp htame).1⟩
 
-/-- If the residue field of the place below `P'` is separably closed and the different exponent
-of `P'` vanishes, then the relative residue degree of `P'` is one. -/
+/-- If the residue field of the place below {lean}`P'` is separably closed and the different
+exponent of {lean}`P'` vanishes, then the relative residue degree of {lean}`P'` is one. -/
 theorem relativeDegree_eq_one_of_isSepClosed_of_differentExponent_eq_zero
     (P' : Place k F') [IsSepClosed (P'.restrict k F).ResidueField]
     (hd : differentExponent k F P' = 0) :
@@ -356,16 +362,17 @@ end Place
 
 namespace Divisor
 
-/-- **The different divisor at a wild place** (Stichtenoth, Corollary 3.5.5): the coefficient of
-`P'` in `Diff(F'/F)` is at least `e(P' ∣ P)` if and only if `P'` is wild. -/
+/-- *The different divisor at a wild place* (Stichtenoth, Corollary 3.5.5): the coefficient of
+{lean}`P'` in $`\operatorname{Diff}(F'/F)` is at least $`e(P' \mid P)` if and only if {lean}`P'` is
+wild. -/
 theorem ramificationIdx_le_coeff_different_iff (hF : IsFunctionField k F) (P' : Place k' F') :
     (Place.ramificationIdx F P' : ℤ) ≤ (different k' F' hF).coeff P' ↔ Place.IsWild k F P' := by
   rw [coeff_different, ← Place.ramificationIdx_le_differentExponent_iff]
   norm_cast
 
-/-- **The different divisor detects tameness** (Stichtenoth, Theorem 3.5.1(b) and Remark 3.4.4):
-the coefficient of `P'` in `Diff(F'/F)` is `e(P' ∣ P) - 1`, stated without subtraction, exactly
-when `P'` is tame. -/
+/-- *The different divisor detects tameness* (Stichtenoth, Theorem 3.5.1(b) and Remark 3.4.4): the
+coefficient of {lean}`P'` in $`\operatorname{Diff}(F'/F)` is $`e(P' \mid P) - 1`, stated without
+subtraction, exactly when {lean}`P'` is tame. -/
 theorem coeff_different_add_one_eq_ramificationIdx_iff (hF : IsFunctionField k F)
     (P' : Place k' F') :
     (different k' F' hF).coeff P' + 1 = (Place.ramificationIdx F P' : ℤ) ↔ Place.IsTame k F P' := by
@@ -376,11 +383,12 @@ open AlgebraicGeometry
 
 variable (k' F') (hF : IsFunctionField k F)
 
-/-- **The tame different** `∑_{P'} (e(P' ∣ P) - 1) · P'` of a finite separable extension `F' / F`
-of an algebraic function field: the value the different divisor `Diff(F'/F)` would take if every
-place of `F'` were tame (Stichtenoth, Theorem 3.5.1(b)).  It is a divisor because a place with
-`e(P' ∣ P) > 1` lies in the support of the different, and it is the lower bound for the different
-in the Hurwitz genus formula (Stichtenoth, Corollary 3.5.6). -/
+/-- *The tame different* $`\sum_{P'} (e(P' \mid P) - 1) \cdot P'` of a finite separable extension
+$`F' / F` of an algebraic function field: the value the different divisor
+$`\operatorname{Diff}(F'/F)` would take if every place of {lean}`F'` were tame (Stichtenoth, Theorem
+3.5.1(b)). It is a divisor because a place with $`e(P' \mid P) > 1` lies in the support of the
+different, and it is the lower bound for the different in the Hurwitz genus formula (Stichtenoth,
+Corollary 3.5.6). -/
 noncomputable def tameDifferent : Divisor k' F' :=
   Finsupp.ofSupportFinite (fun P' ↦ (Place.ramificationIdx F P' : ℤ) - 1)
     ((different k' F' hF).support.finite_toSet.subset fun P' hP' ↦ by
@@ -388,20 +396,20 @@ noncomputable def tameDifferent : Divisor k' F' :=
       have hpos := Place.ramificationIdx_pos F P'
       exact mem_support_different_of_one_lt_ramificationIdx k' F' hF (by omega))
 
-/-- The coefficient of `P'` in the tame different is `e(P' ∣ P) - 1`. -/
+/-- The coefficient of {lean}`P'` in the tame different is $`e(P' \mid P) - 1`. -/
 @[simp]
 theorem coeff_tameDifferent (P' : Place k' F') :
     (tameDifferent k' F' hF).coeff P' = (Place.ramificationIdx F P' : ℤ) - 1 :=
   (rfl)
 
-/-- **The tame different is effective**: every ramification index is positive. -/
+/-- *The tame different is effective*: every ramification index is positive. -/
 theorem tameDifferent_nonneg : 0 ≤ tameDifferent k' F' hF := by
   refine (WeilDivisor.nonneg_iff _).mpr fun P' ↦ ?_
   have := Place.ramificationIdx_pos F P'
   rw [coeff_tameDifferent]
   omega
 
-/-- **Dedekind's different theorem, first part, as an inequality of divisors** (Stichtenoth,
+/-- *Dedekind's different theorem, first part, as an inequality of divisors* (Stichtenoth,
 Theorem 3.5.1(a)): the tame different is bounded by the different divisor. -/
 theorem tameDifferent_le_different : tameDifferent k' F' hF ≤ different k' F' hF := by
   refine WeilDivisor.le_iff.mpr fun P' ↦ ?_
@@ -409,7 +417,7 @@ theorem tameDifferent_le_different : tameDifferent k' F' hF ≤ different k' F' 
   rw [coeff_tameDifferent]
   omega
 
-/-- **The different divisor is the tame different exactly when every place is tame**
+/-- *The different divisor is the tame different exactly when every place is tame*
 (Stichtenoth, Theorem 3.5.1(b)). -/
 @[simp]
 theorem tameDifferent_eq_different_iff :

@@ -11,44 +11,49 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.GroupTheory.Index
 import TauCeti.Algebra.GroupWithZero.Units.Finite
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fibres of `b ↦ b ^ q + b` over a field with `q²` elements
+# The fibres of $`b \mapsto b^q + b` over a field with $`q^2` elements
 
-Let `K` be a field with `Nat.card K = q ^ 2`. The statements take only `q`, with no
-characteristic assumed. At `q = 0` the field is infinite, since `Nat.card K = 0`; the equations
-below are then solved directly, and `Nat.card` of a solution type is `0`, not a number of
-solutions.
+Let $`K` be a field with {forward_lean}`Nat.card K = q ^ 2`. The statements take only $`q`, with no
+characteristic assumed. At $`q = 0` the field is infinite, since {forward_lean}`Nat.card K = 0`; the
+equations below are then solved directly, and {name}`Nat.card` of a solution type is $`0`, not a
+number of solutions.
 
-For `q ≠ 0`, `K` is a finite field with `q²` elements, and `q = p ^ n` is a power of its
-characteristic `p`, which the proof of the count recovers. The map `T b = b ^ q + b` is then
-additive, and it is the trace from `K` to its subfield with `q` elements, although that subfield
-plays no role in the statement here. Every `c` with `c ^ q = c` has exactly `q` preimages under
-`T`. The kernel of `T` consists of roots of `X ^ q + X`, and its image of roots of `X ^ q - X`,
-since `(b ^ q + b) ^ q = b ^ (q²) + b ^ q = b + b ^ q`. So both have at most `q` elements. Their
-product is `|K| = q²`, so both have exactly `q` elements. The image is then the whole root set
-of `X ^ q - X` in `K`, and each fibre over it is a coset of the kernel.
+For $`q \ne 0`, $`K` is a finite field with $`q^2` elements, and $`q = p^n` is a power of its
+characteristic $`p`, which the proof of the count recovers. The map $`T b = b^q + b` is then
+additive, and it is the trace from $`K` to its subfield with $`q` elements, although that subfield
+plays no role in the statement here. Every $`c` with $`c^q = c` has exactly $`q` preimages under
+$`T`. The kernel of $`T` consists of roots of $`X^q + X`, and its image of roots of $`X^q - X`,
+since $`(b^q + b)^q = b^{q^2} + b^q = b + b^q`. So both have at most $`q` elements. Their
+product is $`|K| = q^2`, so both have exactly $`q` elements. The image is then the whole root set
+of $`X^q - X` in $`K`, and each fibre over it is a coset of the kernel.
 
-This is the count behind the order `q³` of the translation group of the Hermitian function
-field: for `a ∈ K`, the element `c = a ^ (q + 1)` satisfies `c ^ q = c`.
+This is the count behind the order $`q^3` of the translation group of the Hermitian function
+field: for $`a \in K`, the element $`c = a^{q + 1}` satisfies $`c^q = c`.
 
-For `ε = ±1`, every `c` with `c ^ q = ε c` is of the form `b + ε b ^ q`, and some nonzero `b`
-solves `b + ε b ^ q = 0`. For `ε = 1` this follows from the count above; for `ε = -1`, `b = 1`
-solves the second equation, and `b = c b₁` with `b₁ ^ q + b₁ = 1` solves the first. For `q ≠ 0`
-these say that the twisted trace `b ↦ b + ε b ^ q` is onto the elements `c` with `c ^ q = ε c`
-and has a nonzero kernel element. These are the two conditions on the form of the finite unitary
-groups under which their action on isotropic points is transitive with central kernel.
+For $`\varepsilon = \pm1`, every $`c` with $`c^q = \varepsilon c` is of the form
+$`b + \varepsilon b^q`, and some nonzero $`b` solves $`b + \varepsilon b^q = 0`. For
+$`\varepsilon = 1` this follows from the count above; for $`\varepsilon = -1`, $`b = 1` solves the
+second equation, and $`b = c b_1` with $`b_1^q + b_1 = 1` solves the first. For $`q \ne 0` these say
+that the twisted trace $`b \mapsto b + \varepsilon b^q` is onto the elements $`c` with
+$`c^q = \varepsilon c` and has a nonzero kernel element. These are the two conditions on the form of
+the finite unitary groups under which their action on isotropic points is transitive with central
+kernel.
 
 ## Main results
 
-* `TauCeti.FiniteField.natCard_pow_add_self_eq`: for `q ≠ 0`, `#{b | b ^ q + b = c} = q` whenever
-  `c ^ q = c`.
-* `TauCeti.FiniteField.exists_pow_add_self_eq`: every `c` with `c ^ q = c` is of the form
-  `b ^ q + b`.
-* `TauCeti.FiniteField.exists_add_neg_one_pow_mul_pow_eq`: for `ε = (-1) ^ k`, every `c` with
-  `c ^ q = ε c` is of the form `b + ε b ^ q`.
-* `TauCeti.FiniteField.exists_ne_zero_add_neg_one_pow_mul_pow_eq_zero`: for `ε = (-1) ^ k`, some
-  nonzero `b` satisfies `b + ε b ^ q = 0`.
+* {forward}`TauCeti.FiniteField.natCard_pow_add_self_eq`: for $`q \ne 0`,
+  $`\#\{b \mid b^q + b = c\} = q` whenever $`c^q = c`.
+* {forward}`TauCeti.FiniteField.exists_pow_add_self_eq`: every $`c` with $`c^q = c` is of the form
+  $`b^q + b`.
+* {forward}`TauCeti.FiniteField.exists_add_neg_one_pow_mul_pow_eq`: for $`\varepsilon = (-1)^k`,
+  every $`c` with $`c^q = \varepsilon c` is of the form $`b + \varepsilon b^q`.
+* {forward}`TauCeti.FiniteField.exists_ne_zero_add_neg_one_pow_mul_pow_eq_zero`: for
+  $`\varepsilon = (-1)^k`, some nonzero $`b` satisfies $`b + \varepsilon b^q = 0`.
 -/
 
 public section
@@ -61,8 +66,9 @@ namespace FiniteField
 
 variable {K : Type*} [Field K] {p n : ℕ} [ExpChar K p]
 
-/-- The count of `natCard_pow_add_self_eq` with `q = p ^ n` written as a power of the exponential
-characteristic `p`, the form in which the Frobenius `iterateFrobenius K p n` computes `b ^ q`. -/
+/-- The count of {forward}`natCard_pow_add_self_eq` with $`q = p^n` written as a power of the
+exponential characteristic {lean}`p`, the form in which the Frobenius {lean}`iterateFrobenius K p n`
+computes $`b^q`. -/
 private theorem natCard_pow_pow_add_self_eq (hK : Nat.card K = (p ^ n) ^ 2) {c : K}
     (hc : c ^ p ^ n = c) : Nat.card {b : K // b ^ p ^ n + b = c} = p ^ n := by
   have := finite_of_natCard_eq_pow (expChar_pow_pos K p n).ne' hK
@@ -110,11 +116,12 @@ private theorem natCard_pow_pow_add_self_eq (hK : Nat.card K = (p ^ n) ^ 2) {c :
   refine (Nat.card_congr ?_).trans hkerq
   exact (Equiv.subtypeEquivRight fun b ↦ by simp [hT]).trans (T.fiberEquivKer b₀)
 
-/-- In a field `K` with `Nat.card K = q ^ 2` for some `q ≠ 0`, every `c` with `c ^ q = c` is of the
-form `b ^ q + b` for exactly `q` elements `b`. No characteristic is assumed: `K` is then finite of
-order `q²`, so `q` is a power `p ^ n` of its characteristic, which the proof recovers. The
-hypothesis `q ≠ 0` is needed: over `ℚ`, where `Nat.card ℚ = 0 = 0 ^ 2`, the element `c = 1` has
-`c ^ 0 = c` and the single preimage `0` under `b ↦ b ^ 0 + b`. -/
+/-- In a field {lean}`K` with {lean}`Nat.card K = q ^ 2` for some $`q \ne 0`, every {lean}`c` with
+$`c^q = c` is of the form $`b^q + b` for exactly {lean}`q` elements $`b`. No characteristic is
+assumed: {lean}`K` is then finite of order $`q^2`, so {lean}`q` is a power $`p^n` of its
+characteristic, which the proof recovers. The hypothesis $`q \ne 0` is needed: over $`\mathbb{Q}`,
+where {lean}`Nat.card ℚ = 0` and $`0 = 0^2`, the element $`c = 1` has $`c^0 = c` and the single
+preimage $`0` under $`b \mapsto b^0 + b`. -/
 theorem natCard_pow_add_self_eq {q : ℕ} (hq : q ≠ 0) (hK : Nat.card K = q ^ 2) {c : K}
     (hc : c ^ q = c) : Nat.card {b : K // b ^ q + b = c} = q := by
   have := finite_of_natCard_eq_pow hq hK
@@ -129,8 +136,9 @@ theorem natCard_pow_add_self_eq {q : ℕ} (hq : q ≠ 0) (hK : Nat.card K = q ^ 
   obtain ⟨n, -, rfl⟩ := (Nat.dvd_prime_pow hprime).mp hdvd
   exact natCard_pow_pow_add_self_eq hK hc
 
-/-- In a field `K` with `Nat.card K = q ^ 2`, every `c` with `c ^ q = c` is of the form
-`b ^ q + b`. At `q = 0` the field is infinite, `c ^ 0 = c` forces `c = 1`, and `b = 0` works. -/
+/-- In a field {lean}`K` with {lean}`Nat.card K = q ^ 2`, every {lean}`c` with $`c^q = c` is of the
+form $`b^q + b`. At $`q = 0` the field is infinite, $`c^0 = c` forces $`c = 1`, and $`b = 0` works.
+-/
 theorem exists_pow_add_self_eq {q : ℕ} (hK : Nat.card K = q ^ 2) {c : K}
     (hc : c ^ q = c) : ∃ b : K, b ^ q + b = c := by
   rcases eq_or_ne q 0 with rfl | hq
@@ -141,10 +149,11 @@ theorem exists_pow_add_self_eq {q : ℕ} (hK : Nat.card K = q ^ 2) {c : K}
   obtain ⟨⟨b, hb⟩⟩ := Nat.card_pos_iff.mp hpos |>.1
   exact ⟨b, hb⟩
 
-/-- **Solving the twisted trace equation.** In a field `K` with `Nat.card K = q ^ 2`, and for
-`ε = (-1) ^ k`, every `c` with `c ^ q = ε c` is of the form `b + ε b ^ q`. For `q ≠ 0` this says
-that the twisted trace `b ↦ b + ε b ^ q` is onto the elements `c` with `c ^ q = ε c`. At `q = 0`
-the condition forces `c = ε`, and `b = 0` works. -/
+/-- *Solving the twisted trace equation.* In a field {lean}`K` with {lean}`Nat.card K = q ^ 2`, and
+for $`\varepsilon = (-1)^k`, every {lean}`c` with $`c^q = \varepsilon c` is of the form
+$`b + \varepsilon b^q`. For $`q \ne 0` this says that the twisted trace
+$`b \mapsto b + \varepsilon b^q` is onto the elements {lean}`c` with $`c^q = \varepsilon c`. At
+$`q = 0` the condition forces $`c = \varepsilon`, and $`b = 0` works. -/
 theorem exists_add_neg_one_pow_mul_pow_eq {q : ℕ} (hK : Nat.card K = q ^ 2) (k : ℕ)
     {c : K} (hc : c ^ q = (-1) ^ k * c) : ∃ b : K, b + (-1) ^ k * b ^ q = c := by
   rcases neg_one_pow_eq_or K k with h | h <;> rw [h] at hc ⊢
@@ -156,10 +165,11 @@ theorem exists_add_neg_one_pow_mul_pow_eq {q : ℕ} (hK : Nat.card K = q ^ 2) (k
     rw [mul_pow, hc]
     linear_combination c * hb
 
-/-- **A nonzero solution of the homogeneous twisted equation.** In a field `K` with
-`Nat.card K = q ^ 2`, and for `ε = (-1) ^ k`, some nonzero `b` satisfies `b + ε b ^ q = 0`. For
-`q ≠ 0` this is a nonzero element of the kernel of the twisted trace `b ↦ b + ε b ^ q`. At `q = 0`
-the equation is `b + ε = 0`, solved by `b = -ε`. -/
+/-- *A nonzero solution of the homogeneous twisted equation.* In a field {lean}`K` with
+{lean}`Nat.card K = q ^ 2`, and for $`\varepsilon = (-1)^k`, some nonzero $`b` satisfies
+$`b + \varepsilon b^q = 0`. For $`q \ne 0` this is a nonzero element of the kernel of the twisted
+trace $`b \mapsto b + \varepsilon b^q`. At $`q = 0` the equation is $`b + \varepsilon = 0`, solved
+by $`b = -\varepsilon`. -/
 theorem exists_ne_zero_add_neg_one_pow_mul_pow_eq_zero {q : ℕ}
     (hK : Nat.card K = q ^ 2) (k : ℕ) : ∃ b ≠ (0 : K), b + (-1) ^ k * b ^ q = 0 := by
   rcases neg_one_pow_eq_or K k with h | h <;> rw [h]
@@ -182,10 +192,10 @@ theorem exists_add_iterateFrobenius_eq_one (hK : Nat.card K = (p ^ n) ^ 2) :
   obtain ⟨t, ht⟩ := exists_pow_add_self_eq hK (one_pow (p ^ n))
   exact ⟨t, by simpa [iterateFrobenius_def, add_comm] using ht⟩
 
-/-- In a field `K` with `Nat.card K = q ^ 2`, the type of solutions `(z, x)` of the affine trace
-equation `z + z ^ q = x ^ q * x` has `Nat.card` equal to `q ^ 3`. For `q ≠ 0`, `K` is finite of
-order `q²` and the equation has exactly `q³` solutions. At `q = 0` the field is infinite, the
-solutions `(z, z + 1)` are infinitely many, and both sides are `0`. -/
+/-- In a field {lean}`K` with {lean}`Nat.card K = q ^ 2`, the type of solutions $`(z, x)` of the
+affine trace equation $`z + z^q = x^q \cdot x` has {name}`Nat.card` equal to $`q^3`. For $`q \ne 0`,
+{lean}`K` is finite of order $`q^2` and the equation has exactly $`q^3` solutions. At $`q = 0` the
+field is infinite, the solutions $`(z, z + 1)` are infinitely many, and both sides are $`0`. -/
 theorem natCard_add_pow_eq_pow_mul {q : ℕ} (hK : Nat.card K = q ^ 2) :
     Nat.card {c : K × K // c.1 + c.1 ^ q = c.2 ^ q * c.2} = q ^ 3 := by
   classical

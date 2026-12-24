@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.Finite.Extension
 public import Mathlib.FieldTheory.PrimitiveElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible polynomials over finite fields
@@ -14,32 +17,33 @@ public import Mathlib.FieldTheory.PrimitiveElement
 For every positive degree, a finite field has a monic irreducible polynomial of that degree. We
 obtain one as the minimal polynomial of a primitive element of a finite extension of that degree.
 
-Such a polynomial `f` of degree `d` over `k` presents the degree-`d` extension of `k` as the
-quotient `k[X] ⧸ (f)`. Over a prime field `ZMod p` these polynomials are the irreducible factors
-from which one assembles polynomials with a prescribed factorization pattern modulo `p`, as used
-when reading off cycle types of Galois groups by reduction modulo primes.
+Such a polynomial $`f` of degree $`d` over $`k` presents the degree-$`d` extension of $`k` as the
+quotient $`k[X] / (f)`. Over a prime field {forward_lean}`ZMod p` these polynomials are the
+irreducible factors from which one assembles polynomials with a prescribed factorization pattern
+modulo $`p`, as used when reading off cycle types of Galois groups by reduction modulo primes.
 
 ## Main results
 
-* `TauCeti.exists_monic_irreducible_natDegree_eq`: a monic irreducible polynomial of any
+* {forward}`TauCeti.exists_monic_irreducible_natDegree_eq`: a monic irreducible polynomial of any
   prescribed positive degree over a finite field.
-* `TauCeti.exists_monic_irreducible_natDegree_eq_ne_X`: such a polynomial can be chosen distinct
-  from `X`.
-* `Polynomial.mem_normalizedFactors_X_pow_card_pow_sub_X_iff`: for `n ≠ 0`, the normalized factors
-  of `X ^ q ^ n - X` are the monic irreducible polynomials whose degree divides `n`.
-* `Irreducible.exists_aeval_eq_zero_of_natDegree_dvd_finrank`: an irreducible polynomial over a
-  field has a root in every finite field extension whose degree its degree divides.
-* `Irreducible.exists_unit_aeval_eq_zero_of_natDegree_dvd_finrank`: when moreover `p.coeff 0 ≠ 0`,
-  the root lies in `Lˣ`.
-* `AdjoinRoot.finite_of_ne_zero`: for a nonzero polynomial `p` over a finite field, the quotient
-  `AdjoinRoot p` is finite.
+* {forward}`TauCeti.exists_monic_irreducible_natDegree_eq_ne_X`: such a polynomial can be chosen
+  distinct from $`X`.
+* {forward}`Polynomial.mem_normalizedFactors_X_pow_card_pow_sub_X_iff`: for $`n \ne 0`, the
+  normalized factors of $`X^{q^n} - X` are the monic irreducible polynomials whose degree divides
+  $`n`.
+* {forward}`Irreducible.exists_aeval_eq_zero_of_natDegree_dvd_finrank`: an irreducible polynomial
+  over a field has a root in every finite field extension whose degree its degree divides.
+* {forward}`Irreducible.exists_unit_aeval_eq_zero_of_natDegree_dvd_finrank`: when moreover
+  $`\operatorname{coeff}(p, 0) \ne 0`, the root lies in $`L^x`.
+* {forward}`AdjoinRoot.finite_of_ne_zero`: for a nonzero polynomial $`p` over a finite field, the
+  quotient {name}`AdjoinRoot` $`p` is finite.
 
 ## References
 
-The construction follows Mathlib's finite-field extensions `FiniteField.Extension` and
-`FiniteField.finrank_extension` (`Mathlib/FieldTheory/Finite/Extension.lean`) and its
-primitive element theorem `Field.exists_primitive_element_of_finite_top`
-(`Mathlib/FieldTheory/PrimitiveElement.lean`).
+The construction follows Mathlib's finite-field extensions {name}`FiniteField.Extension` and
+{name}`FiniteField.finrank_extension` ({module}`Mathlib.FieldTheory.Finite.Extension`) and its
+primitive element theorem {name}`Field.exists_primitive_element_of_finite_top`
+({module}`Mathlib.FieldTheory.PrimitiveElement`).
 -/
 
 public section
@@ -50,8 +54,8 @@ open Polynomial
 
 namespace Polynomial
 
-/-- For `n ≠ 0`, the normalized factors of `X ^ q ^ n - X` over a field with `q` elements are the
-monic irreducible polynomials whose degree divides `n`. -/
+/-- For $`n \ne 0`, the normalized factors of $`X^{q^n} - X` over a field with $`q` elements are the
+monic irreducible polynomials whose degree divides {lean}`n`. -/
 @[simp]
 theorem mem_normalizedFactors_X_pow_card_pow_sub_X_iff {K : Type*} [Field K] [Finite K]
     [DecidableEq K] {n : ℕ} (hn : n ≠ 0) {g : K[X]} :
@@ -64,8 +68,8 @@ theorem mem_normalizedFactors_X_pow_card_pow_sub_X_iff {K : Type*} [Field K] [Fi
 
 end Polynomial
 
-/-- An irreducible polynomial over a field whose degree divides the degree `[L : K]` of a finite
-field extension `L` has a root in `L`: `AdjoinRoot p` embeds into `L`. -/
+/-- An irreducible polynomial over a field whose degree divides the degree $`[L : K]` of a finite
+field extension {lean}`L` has a root in {lean}`L`: {lean}`AdjoinRoot p` embeds into {lean}`L`. -/
 theorem Irreducible.exists_aeval_eq_zero_of_natDegree_dvd_finrank {K : Type*} [Field K]
     {p : K[X]} (hp : Irreducible p) {L : Type*} [Field L] [Algebra K L] [Finite L]
     (h : p.natDegree ∣ Module.finrank K L) : ∃ x : L, aeval x p = 0 := by
@@ -75,7 +79,7 @@ theorem Irreducible.exists_aeval_eq_zero_of_natDegree_dvd_finrank {K : Type*} [F
   exact ⟨f (AdjoinRoot.root p), AdjoinRoot.aeval_algHom_eq_zero p f⟩
 
 /-- An irreducible polynomial over a field with nonzero constant term whose degree divides the
-degree `[L : K]` of a finite field extension `L` has a unit root in `Lˣ`. -/
+degree $`[L : K]` of a finite field extension {lean}`L` has a unit root in $`L^x`. -/
 theorem Irreducible.exists_unit_aeval_eq_zero_of_natDegree_dvd_finrank {K : Type*} [Field K]
     {p : K[X]} (hp : Irreducible p) (h0 : p.coeff 0 ≠ 0) {L : Type*} [Field L] [Algebra K L]
     [Finite L] (h : p.natDegree ∣ Module.finrank K L) : ∃ u : Lˣ, aeval (u : L) p = 0 := by
@@ -86,8 +90,8 @@ theorem Irreducible.exists_unit_aeval_eq_zero_of_natDegree_dvd_finrank {K : Type
     exact h0 ((algebraMap K L).injective (by simpa using hx))
   exact ⟨Units.mk0 x hx0, hx⟩
 
-/-- For a nonzero polynomial `p` over a finite field `K`, the quotient `K[X] ⧸ (p)` is finite,
-being a finite-dimensional `K`-vector space. -/
+/-- For a nonzero polynomial {lean}`p` over a finite field {lean}`K`, the quotient $`K[X] / (p)` is
+finite, being a finite-dimensional {lean}`K`-vector space. -/
 theorem AdjoinRoot.finite_of_ne_zero {K : Type*} [Field K] [Finite K] {p : K[X]} (hp : p ≠ 0) :
     Finite (AdjoinRoot p) :=
   have := (AdjoinRoot.powerBasis hp).finite
@@ -95,8 +99,8 @@ theorem AdjoinRoot.finite_of_ne_zero {K : Type*} [Field K] [Finite K] {p : K[X]}
 
 namespace TauCeti
 
-/-- For every positive `d`, there is a monic irreducible polynomial of degree `d` over any
-finite field. -/
+/-- For every positive {lean}`d`, there is a monic irreducible polynomial of degree {lean}`d` over
+any finite field. -/
 theorem exists_monic_irreducible_natDegree_eq
     (k : Type*) [Field k] [Finite k] (d : ℕ) (hd : 0 < d) :
     ∃ f : k[X], f.Monic ∧ Irreducible f ∧ f.natDegree = d := by
@@ -109,8 +113,8 @@ theorem exists_monic_irreducible_natDegree_eq
     ((Field.primitive_element_iff_minpoly_natDegree_eq k α).mp hα).trans
       (FiniteField.finrank_extension k _ d)⟩
 
-/-- For every positive `d`, a finite field has a monic irreducible polynomial of degree `d` other
-than `X`. -/
+/-- For every positive {lean}`d`, a finite field has a monic irreducible polynomial of degree
+{lean}`d` other than {name}`X`. -/
 theorem exists_monic_irreducible_natDegree_eq_ne_X
     (k : Type*) [Field k] [Finite k] (d : ℕ) (hd : 0 < d) :
     ∃ h : k[X], h.Monic ∧ Irreducible h ∧ h.natDegree = d ∧ h ≠ X := by

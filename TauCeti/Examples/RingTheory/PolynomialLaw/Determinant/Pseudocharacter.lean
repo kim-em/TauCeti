@@ -8,15 +8,18 @@ module
 import TauCeti.RingTheory.PolynomialLaw.Determinant.Pseudocharacter
 import Mathlib.LinearAlgebra.Matrix.Trace
 
+set_option doc.verso true
+
 /-!
 # Examples: the trace of a determinant is a pseudocharacter
 
-* The matrix trace on `Mₙ(A)` is an `n`-dimensional pseudocharacter over any commutative ring
-  `A`: it is the trace of the determinant of the identity representation.
-* Over `𝔽₂`, the trace on `M₂(𝔽₂)` therefore satisfies the `S₃` identity, although `2! = 0`
-  there.
-* In degree two the multilinear Amitsur formula reads off `Tr(r₀) Tr(r₁) − Tr(r₀ r₁)` as the
-  coefficient of `X₀ X₁` in `D(1 + X₀ r₀ + X₁ r₁)`.
+* The matrix trace on $`M_n(A)` is an $`n`-dimensional pseudocharacter over any commutative ring
+  $`A`: it is the trace of the determinant of the identity representation.
+* Over $`\mathbb{F}_2`, the trace on $`M_2(\mathbb{F}_2)` therefore satisfies the $`S_3` identity,
+  although $`2! = 0` there.
+* In degree two the multilinear Amitsur formula reads off
+  $`\operatorname{Tr}(r_0) \operatorname{Tr}(r_1) - \operatorname{Tr}(r_0 r_1)` as the coefficient
+  of $`X_0 X_1` in $`D(1 + X_0 r_0 + X_1 r_1)`.
 -/
 
 open TauCeti Determinant

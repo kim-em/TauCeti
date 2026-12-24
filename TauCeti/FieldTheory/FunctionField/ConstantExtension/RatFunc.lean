@@ -11,53 +11,58 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Unramified
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 public import TauCeti.FieldTheory.RatFunc.Map
 import Mathlib.FieldTheory.RatFunc.IntermediateField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant field extensions of the rational function field
 
-For a field extension `k' / k`, the rational function field `k'(X)` is the constant field
-extension `k(X) · k'` of `k(X)`, for any `k(X)`-algebra structure on `k'(X)` sending `X` to `X`.
-Such a structure maps a polynomial to the polynomial with the same coefficients read in `k'`.
-When `k' / k` is finite, the place at infinity of `k'(X)` is the only place over the place at
-infinity of `k(X)`.
+For a field extension $`k' / k`, the rational function field $`k'(X)` is the constant field
+extension $`k(X) \cdot k'` of $`k(X)`, for any $`k(X)`-algebra structure on $`k'(X)` sending $`X` to
+$`X`. Such a structure maps a polynomial to the polynomial with the same coefficients read in $`k'`.
+When $`k' / k` is finite, the place at infinity of $`k'(X)` is the only place over the place at
+infinity of $`k(X)`.
 
-The finite places are described by factorization. If `q ∈ k[X]` is irreducible, the places of
-`k'(X)` over the finite place of `q` are the finite places of the irreducible factors `q'` of `q`
-in `k'[X]`, and the ramification index of the place of `q'` is the multiplicity of `q'` in `q`.
-Neither separability of `k' / k` nor of `q` is assumed. When `q` is inseparable this
-multiplicity can exceed one: over a field of characteristic `p`, `X ^ p - a` becomes
-`(X - a ^ (1 / p)) ^ p` once a `p`-th root of `a` is adjoined. At a rational finite place, the
-place of `X - c` for `c ∈ k`, it cannot: the place of `X - c` in `k'(X)` is the only place above,
-with ramification index one and relative degree `[k' : k]`, and the conorm of the place is that
+The finite places are described by factorization. If $`q \in k[X]` is irreducible, the places of
+$`k'(X)` over the finite place of $`q` are the finite places of the irreducible factors $`q'` of
+$`q` in $`k'[X]`, and the ramification index of the place of $`q'` is the multiplicity of $`q'` in
+$`q`. Neither separability of $`k' / k` nor of $`q` is assumed. When $`q` is inseparable this
+multiplicity can exceed one: over a field of characteristic $`p`, $`X^p - a` becomes
+$`(X - a^{1 / p})^p` once a $`p`-th root of $`a` is adjoined. At a rational finite place, the place
+of $`X - c` for $`c \in k`, it cannot: the place of $`X - c` in $`k'(X)` is the only place above,
+with ramification index one and relative degree $`[k' : k]`, and the conorm of the place is that
 single place.
 
 ## Main results
 
-* `TauCeti.constantCompositum_eq_top_of_X_mem`: a compositum `F · k'` inside `k'(X)` containing
-  `X` is all of `k'(X)`.
-* `TauCeti.constantCompositum_ratFunc_eq_top`: `k'(X)` is the compositum of `k(X)` and `k'`.
-* `TauCeti.constantCompositum_adjoin_simple_ratFunc_eq_top`: if `z` generates `E` over `k'(X)`,
-  then `E` is the compositum of `k(X)(z)` and `k'`.
-* `TauCeti.Place.restrict_ratFunc_eq_infty_iff`: a place of `k'(X)` lies over the place at
-  infinity of `k(X)` exactly when it is the place at infinity of `k'(X)`.
-* `TauCeti.Place.restrict_adicOfIrreducible_eq_iff`: the finite place of `q'` lies over the
-  finite place of `q` exactly when `q'` divides `q` in `k'[X]`.
-* `TauCeti.Place.restrict_eq_adicOfIrreducible_iff`: the places over the finite place of `q` are
-  the finite places of the irreducible factors of `q` in `k'[X]`.
-* `TauCeti.Place.ramificationIdx_adicOfIrreducible_eq_multiplicity`: the ramification index of
-  the place of such a factor is its multiplicity in `q`.
-* `TauCeti.Place.restrict_eq_adicOfIrreducible_X_sub_C_iff`,
-  `TauCeti.Place.ramificationIdx_adicOfIrreducible_X_sub_C_algebraMap` and
-  `TauCeti.Place.conorm_ofPoint_adicOfIrreducible_X_sub_C`: for `c ∈ k`, the place of `X - c` in
-  `k'(X)` is the only place over the place of `X - c` in `k(X)`, with `e = 1` and `Con P = Q`.
-* `TauCeti.Place.relativeDegree_adicOfIrreducible_X_sub_C_algebraMap`: at that place
-  `f = [k' : k]`, since the residue extension is `k' / k`.
-* `TauCeti.Place.isUnramified_adicOfIrreducible_X_sub_C_iff`: the place of `X - c` in `k(X)` is
-  unramified in `k'(X)` exactly when `k' / k` is separable.
+* {forward}`TauCeti.constantCompositum_eq_top_of_X_mem`: a compositum $`F \cdot k'` inside $`k'(X)`
+  containing $`X` is all of $`k'(X)`.
+* {forward}`TauCeti.constantCompositum_ratFunc_eq_top`: $`k'(X)` is the compositum of $`k(X)` and
+  $`k'`.
+* {forward}`TauCeti.constantCompositum_adjoin_simple_ratFunc_eq_top`: if $`z` generates $`E` over
+  $`k'(X)`, then $`E` is the compositum of $`k(X)(z)` and $`k'`.
+* {forward}`TauCeti.Place.restrict_ratFunc_eq_infty_iff`: a place of $`k'(X)` lies over the place at
+  infinity of $`k(X)` exactly when it is the place at infinity of $`k'(X)`.
+* {forward}`TauCeti.Place.restrict_adicOfIrreducible_eq_iff`: the finite place of $`q'` lies over
+  the finite place of $`q` exactly when $`q'` divides $`q` in $`k'[X]`.
+* {forward}`TauCeti.Place.restrict_eq_adicOfIrreducible_iff`: the places over the finite place of
+  $`q` are the finite places of the irreducible factors of $`q` in $`k'[X]`.
+* {forward}`TauCeti.Place.ramificationIdx_adicOfIrreducible_eq_multiplicity`: the ramification index
+  of the place of such a factor is its multiplicity in $`q`.
+* {forward}`TauCeti.Place.restrict_eq_adicOfIrreducible_X_sub_C_iff`,
+  {forward}`TauCeti.Place.ramificationIdx_adicOfIrreducible_X_sub_C_algebraMap` and
+  {forward}`TauCeti.Place.conorm_ofPoint_adicOfIrreducible_X_sub_C`: for $`c \in k`, the place of
+  $`X - c` in $`k'(X)` is the only place over the place of $`X - c` in $`k(X)`, with $`e = 1` and
+  $`\operatorname{Con}(P) = Q`.
+* {forward}`TauCeti.Place.relativeDegree_adicOfIrreducible_X_sub_C_algebraMap`: at that place
+  $`f = [k' : k]`, since the residue extension is $`k' / k`.
+* {forward}`TauCeti.Place.isUnramified_adicOfIrreducible_X_sub_C_iff`: the place of $`X - c` in
+  $`k(X)` is unramified in $`k'(X)` exactly when $`k' / k` is separable.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section 3.6.
 -/
 
@@ -69,8 +74,8 @@ namespace TauCeti
 
 variable {k k' : Type*} [Field k] [Field k']
 
-/-- **A compositum with `k'` containing `X` is all of `k'(X)`**: for any field `F` inside `k'(X)`,
-if `X` lies in `F · k'`, then `F · k' = k'(X)`. -/
+/-- *A compositum with {lean}`k'` containing {name}`X` is all of $`k'(X)`*: for any field {lean}`F`
+inside $`k'(X)`, if {name}`X` lies in $`F \cdot k'`, then $`F \cdot k' = k'(X)`. -/
 theorem constantCompositum_eq_top_of_X_mem {F : Type*} [Field F] [Algebra F (RatFunc k')]
     (hX : (RatFunc.X : RatFunc k') ∈ constantCompositum F k' (RatFunc k')) :
     constantCompositum F k' (RatFunc k') = ⊤ := by
@@ -84,8 +89,8 @@ theorem constantCompositum_eq_top_of_X_mem {F : Type*} [Field F] [Algebra F (Rat
     RatFunc.adjoin_X.symm.le.trans (IntermediateField.adjoin_simple_le_iff.mpr hX)
   exact eq_top_iff.mpr fun f _ ↦ (hE ▸ IntermediateField.mem_top : f ∈ E)
 
-/-- **`k'(X)` is the compositum of `k(X)` with the constants `k'`**, for any `k(X)`-algebra
-structure on `k'(X)` sending `X` to `X`. -/
+/-- *$`k'(X)` is the compositum of $`k(X)` with the constants {lean}`k'`*, for any $`k(X)`-algebra
+structure on $`k'(X)` sending {name}`X` to {name}`X`. -/
 theorem constantCompositum_ratFunc_eq_top [Algebra (RatFunc k) (RatFunc k')]
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) :
     constantCompositum (RatFunc k) k' (RatFunc k') = ⊤ :=
@@ -99,9 +104,9 @@ variable {E : Type*} [Field E] [Algebra (RatFunc k) (RatFunc k')] [Algebra (RatF
   [Algebra (RatFunc k) E] [IsScalarTower (RatFunc k) (RatFunc k') E] [Algebra k' E]
   [IsScalarTower k' (RatFunc k') E]
 
-/-- **A simple extension descended to `k(X)` is a model.** If `z` generates `E` over `k'(X)`, then
-the compositum of `k(X)(z)` with the constants `k'` is all of `E`, for any `k(X)`-algebra
-structure on `k'(X)` sending `X` to `X`. -/
+/-- *A simple extension descended to $`k(X)` is a model.* If {lean}`z` generates {lean}`E` over
+$`k'(X)`, then the compositum of $`k(X)(z)` with the constants {lean}`k'` is all of {lean}`E`, for
+any $`k(X)`-algebra structure on $`k'(X)` sending {name}`X` to {name}`X`. -/
 theorem constantCompositum_adjoin_simple_ratFunc_eq_top
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) {z : E}
     (hgen : (RatFunc k')⟮z⟯ = ⊤) :
@@ -141,8 +146,9 @@ namespace Place
 variable [Algebra k k'] [FiniteDimensional k k']
 variable [Algebra (RatFunc k) (RatFunc k')] [IsScalarTower k (RatFunc k) (RatFunc k')]
 
-/-- **The place at infinity of `k'(X)` is the only place over the place at infinity of `k(X)`**,
-for a finite extension `k' / k` and any `k(X)`-algebra structure on `k'(X)` sending `X` to `X`. -/
+/-- *The place at infinity of $`k'(X)` is the only place over the place at infinity of $`k(X)`*, for
+a finite extension $`k' / k` and any $`k(X)`-algebra structure on $`k'(X)` sending {name}`X` to
+{name}`X`. -/
 @[simp]
 theorem restrict_ratFunc_eq_infty_iff
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X)
@@ -164,8 +170,9 @@ namespace Place
 variable [Algebra k k'] [Algebra (RatFunc k) (RatFunc k')]
 variable [IsScalarTower k (RatFunc k) (RatFunc k')] [Algebra.IsIntegral (RatFunc k) (RatFunc k')]
 
-/-- At the finite place of `q'`, the order of a polynomial `q` over `k` is the
-multiplicity of `q'` in `q`, and it is also `e` times the order of `q` at the place below. -/
+/-- At the finite place of {lean}`q'`, the order of a polynomial {lean}`q` over {lean}`k` is the
+multiplicity of {lean}`q'` in {lean}`q`, and it is also $`e` times the order of {lean}`q` at the
+place below. -/
 private theorem multiplicity_map_eq_ramificationIdx_mul_ord
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) {q' : k'[X]}
     (hq' : Irreducible q') {q : k[X]} :
@@ -175,7 +182,7 @@ private theorem multiplicity_map_eq_ramificationIdx_mul_ord
   rw [← ord_algebraMap_restrict, algebraMap_ratFunc_algebraMap_polynomial hX,
     ord_adicOfIrreducible_algebraMap hq']
 
-/-- **A finite place of `k'(X)` lies over a finite place of `k(X)`**: `X` is regular at it. -/
+/-- *A finite place of $`k'(X)` lies over a finite place of $`k(X)`*: {name}`X` is regular at it. -/
 theorem restrict_adicOfIrreducible_ne_infty
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) {q' : k'[X]}
     (hq' : Irreducible q') :
@@ -183,8 +190,8 @@ theorem restrict_adicOfIrreducible_ne_infty
   rw [Ne, ← X_notMem_integers_iff_eq_infty, not_not, mem_integers_restrict_iff, hX]
   exact X_mem_integers_adicOfIrreducible hq'
 
-/-- **The finite place of `q'` lies over the finite place of `q` exactly when `q'` divides `q` in
-`k'[X]`**, for irreducible `q ∈ k[X]` and `q' ∈ k'[X]`. -/
+/-- *The finite place of {lean}`q'` lies over the finite place of {lean}`q` exactly when {lean}`q'`
+divides {lean}`q` in $`k'[X]`*, for irreducible $`q \in k[X]` and $`q' \in k'[X]`. -/
 theorem restrict_adicOfIrreducible_eq_iff
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) {q' : k'[X]}
     (hq' : Irreducible q') {q : k[X]} (hq : Irreducible q) :
@@ -213,8 +220,8 @@ theorem restrict_adicOfIrreducible_eq_iff
     rw [ite_eq_right hrq] at h
     omega
 
-/-- **The places over the finite place of `q`** are the finite places of the irreducible factors
-of `q` in `k'[X]`. -/
+/-- *The places over the finite place of {lean}`q`* are the finite places of the irreducible factors
+of {lean}`q` in $`k'[X]`. -/
 theorem restrict_eq_adicOfIrreducible_iff
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) {q : k[X]}
     (hq : Irreducible q) (Q : Place k' (RatFunc k')) :
@@ -231,9 +238,9 @@ theorem restrict_eq_adicOfIrreducible_iff
   · rintro ⟨q', hq', hdvd, rfl⟩
     exact (restrict_adicOfIrreducible_eq_iff hX hq' hq).mpr hdvd
 
-/-- **The ramification index at an irreducible factor is its multiplicity**: if the irreducible
-`q' ∈ k'[X]` divides the irreducible `q ∈ k[X]`, then `e` at the finite place of `q'` over the
-finite place of `q` is the multiplicity of `q'` in `q`. -/
+/-- *The ramification index at an irreducible factor is its multiplicity*: if the irreducible
+$`q' \in k'[X]` divides the irreducible $`q \in k[X]`, then $`e` at the finite place of {lean}`q'`
+over the finite place of {lean}`q` is the multiplicity of {lean}`q'` in {lean}`q`. -/
 theorem ramificationIdx_adicOfIrreducible_eq_multiplicity
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) {q' : k'[X]}
     (hq' : Irreducible q') {q : k[X]} (hq : Irreducible q) (hdvd : q' ∣ q.map (algebraMap k k')) :
@@ -247,7 +254,8 @@ theorem ramificationIdx_adicOfIrreducible_eq_multiplicity
 
 /-! ### Rational finite places -/
 
-/-- The place of `X - c` in `k'(X)`, for `c ∈ k`, lies over the place of `X - c` in `k(X)`. -/
+/-- The place of $`X - c` in $`k'(X)`, for $`c \in k`, lies over the place of $`X - c` in $`k(X)`.
+-/
 @[simp]
 theorem restrict_adicOfIrreducible_X_sub_C_algebraMap
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) (c : k) :
@@ -255,8 +263,8 @@ theorem restrict_adicOfIrreducible_X_sub_C_algebraMap
       adicOfIrreducible (irreducible_X_sub_C c) :=
   (restrict_adicOfIrreducible_eq_iff hX _ _).mpr (by simp)
 
-/-- **Over a rational finite place there is only one place**: for `c ∈ k`, the place of `X - c`
-in `k'(X)` is the only place over the place of `X - c` in `k(X)`. -/
+/-- *Over a rational finite place there is only one place*: for $`c \in k`, the place of $`X - c`
+in $`k'(X)` is the only place over the place of $`X - c` in $`k(X)`. -/
 @[simp]
 theorem restrict_eq_adicOfIrreducible_X_sub_C_iff
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) (c : k)
@@ -272,8 +280,8 @@ theorem restrict_eq_adicOfIrreducible_X_sub_C_iff
   · rintro rfl
     exact ⟨_, irreducible_X_sub_C _, by simp, rfl⟩
 
-/-- **A rational finite place has ramification index one in `k'(X) / k(X)`**: for `c ∈ k`,
-`e = 1` at the place of `X - c` in `k'(X)`. -/
+/-- *A rational finite place has ramification index one in $`k'(X) / k(X)`*: for $`c \in k`,
+$`e = 1` at the place of $`X - c` in $`k'(X)`. -/
 @[simp]
 theorem ramificationIdx_adicOfIrreducible_X_sub_C_algebraMap
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) (c : k) :
@@ -283,9 +291,9 @@ theorem ramificationIdx_adicOfIrreducible_X_sub_C_algebraMap
     (irreducible_X_sub_C c) (by simp), Polynomial.map_sub, map_X, map_C,
     multiplicity_self (.of_not_isUnit (not_isUnit_X_sub_C _) (X_sub_C_ne_zero _))]
 
-/-- **A rational finite place has relative degree `[k' : k]` in `k'(X) / k(X)`**: for `c ∈ k`,
-the place of `X - c` in `k'(X)` and the place below it are both rational, so the residue extension
-is `k' / k`. -/
+/-- *A rational finite place has relative degree $`[k' : k]` in $`k'(X) / k(X)`*: for $`c \in k`,
+the place of $`X - c` in $`k'(X)` and the place below it are both rational, so the residue extension
+is $`k' / k`. -/
 @[simp]
 theorem relativeDegree_adicOfIrreducible_X_sub_C_algebraMap
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) (c : k) :
@@ -296,10 +304,10 @@ theorem relativeDegree_adicOfIrreducible_X_sub_C_algebraMap
   rwa [restrict_adicOfIrreducible_X_sub_C_algebraMap hX, degree_adicOfIrreducible_X_sub_C,
     degree_adicOfIrreducible_X_sub_C, mul_one, mul_one, eq_comm] at h
 
-/-- **A rational finite place of `k(X)` is unramified in `k'(X)` exactly when `k' / k` is
-separable**, when `k(X)` is embedded in `k'(X)` by `X ↦ X`. For `c ∈ k`, the only place above the
-place of `X - c` is the place of `X - c` in `k'(X)`, with ramification index one; both places are
-rational, so the residue extension is `k' / k`. -/
+/-- *A rational finite place of $`k(X)` is unramified in $`k'(X)` exactly when $`k' / k` is
+separable*, when $`k(X)` is embedded in $`k'(X)` by $`X \mapsto X`. For $`c \in k`, the only place
+above the place of $`X - c` is the place of $`X - c` in $`k'(X)`, with ramification index one; both
+places are rational, so the residue extension is $`k' / k`. -/
 @[simp]
 theorem isUnramified_adicOfIrreducible_X_sub_C_iff
     (hX : algebraMap (RatFunc k) (RatFunc k') RatFunc.X = RatFunc.X) (c : k) :
@@ -314,8 +322,8 @@ theorem isUnramified_adicOfIrreducible_X_sub_C_iff
   obtain rfl := (restrict_eq_adicOfIrreducible_X_sub_C_iff hX c Q').mp hQ'
   exact ⟨ramificationIdx_adicOfIrreducible_X_sub_C_algebraMap hX c, hsep.mpr h⟩
 
-/-- **The conorm of a rational finite place is a single place**: for `c ∈ k`, the conorm of the
-place of `X - c` in `k(X)` is the place of `X - c` in `k'(X)`. -/
+/-- *The conorm of a rational finite place is a single place*: for $`c \in k`, the conorm of the
+place of $`X - c` in $`k(X)` is the place of $`X - c` in $`k'(X)`. -/
 @[simp]
 theorem conorm_ofPoint_adicOfIrreducible_X_sub_C
     [∀ P : Place k (RatFunc k),

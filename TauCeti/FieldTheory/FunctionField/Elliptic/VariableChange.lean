@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
 public import TauCeti.FieldTheory.FunctionField.Elliptic.Weierstrass.Equation
 
+set_option doc.verso true
+
 /-!
 # Admissible changes of Weierstrass coordinates
 
@@ -15,13 +17,13 @@ An admissible change of variables over the constant field preserves the pole ord
 three of Weierstrass coordinates, and their regularity away from the chosen place. Consequently
 at a degree-one place of a function field, normalizing the equation also gives normalized
 generators of the field.
-The equation transport uses `WeierstrassCurve.Affine.variableChange_equation`.
+The equation transport uses {name}`WeierstrassCurve.Affine.variableChange_equation`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Springer, 2009,
   Proposition 6.1.2.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Springer, 2009,
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Springer, 2009,
   Chapter III, Section 1.
 -/
 
@@ -72,7 +74,7 @@ private theorem ord_scaled_y_add (h : P.IsWeierstrassCoordinates W x y)
     decide
 
 /-- An admissible change of variables over the constant field preserves Weierstrass
-coordinates. The coordinates on `C • W` are obtained by applying the inverse change. -/
+coordinates. The coordinates on $`C \cdot W` are obtained by applying the inverse change. -/
 theorem variableChange (h : P.IsWeierstrassCoordinates W x y) (C : VariableChange k) :
     P.IsWeierstrassCoordinates (C • W)
       (algebraMap k F ((C⁻¹).u : k) ^ 2 * x + algebraMap k F (C⁻¹).r)

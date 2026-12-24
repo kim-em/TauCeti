@@ -7,81 +7,90 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.Dimension
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor of a Weil differential, and the Riemann–Roch theorem
 
-`TauCeti.Divisor.IsRiemannRochDivisor` records what it means for a divisor `W` to satisfy the
-Riemann–Roch identity `ℓ(D) = deg D + 1 - g₀ + ℓ(W - D)`; for such a `W` the number `g₀` is the
-genus, `deg W = 2g - 2` and `ℓ(W) = g`, and any two such divisors are linearly equivalent.
-**The Riemann–Roch theorem**, proved here, is that such a `W` exists.
+{name}`TauCeti.Divisor.IsRiemannRochDivisor` records what it means for a divisor $`W` to satisfy the
+Riemann–Roch identity $`\mathcal{l}(D) = \deg D + 1 - g_0 + \mathcal{l}(W - D)`; for such a $`W` the
+number $`g_0` is the genus, $`\deg W = 2g - 2` and $`\mathcal{l}(W) = g`, and any two such divisors
+are linearly equivalent. *The Riemann–Roch theorem*, proved here, is that such a $`W` exists.
 
-The witness is the divisor of a nonzero Weil differential.  Enlarging a divisor shrinks the space
-`Ω_F(D)` of Weil differentials it bounds, so the divisors bounding a fixed `ω` form a downward
-closed family; the two facts that make it have a *greatest* element are that the family is stable
-under suprema (`TauCeti.weilDifferentialFiltration_sup`) and that its degrees are bounded
-above, because past the threshold of Riemann's theorem the index of specialty vanishes and with
-it `Ω_F(D)`.
-A divisor of maximal degree in the family is then the greatest, since places have positive degree.
+The witness is the divisor of a nonzero Weil differential. Enlarging a divisor shrinks the space
+$`\Omega_F(D)` of Weil differentials it bounds, so the divisors bounding a fixed $`\omega` form a
+downward closed family; the two facts that make it have a _greatest_ element are that the family is
+stable under suprema ({name}`TauCeti.weilDifferentialFiltration_sup`) and that its degrees are
+bounded above, because past the threshold of Riemann's theorem the index of specialty vanishes and
+with it $`\Omega_F(D)`. A divisor of maximal degree in the family is then the greatest, since places
+have positive degree.
 
-Writing `W` for that greatest divisor, multiplication by a function is an injective `k`-linear map
-`F → Ω_F` carrying `L(W - D)` onto `Ω_F(D)`: a nonzero `x` has `x · ω ∈ Ω_F(D)` exactly when
-`ω ∈ Ω_F(D - div x)`, which by maximality says `D - div x ≤ W`, that is `x ∈ L(W - D)`; and it is
-onto because every Weil differential is a multiple of `ω` (Proposition 1.5.9,
-`TauCeti.exists_repartitionDualMul_eq`).  So `ℓ(W - D) = dim_k Ω_F(D) = i(D)`, which rearranges to
-the Riemann–Roch identity.
+Writing $`W` for that greatest divisor, multiplication by a function is an injective $`k`-linear map
+$`F \to \Omega_F` carrying $`L(W - D)` onto $`\Omega_F(D)`: a nonzero $`x` has
+$`x \cdot \omega \in \Omega_F(D)` exactly when $`\omega \in \Omega_F(D - \operatorname{div}(x))`,
+which by maximality says $`D - \operatorname{div}(x) \le W`, that is $`x \in L(W - D)`; and it is
+onto because every Weil differential is a multiple of $`\omega` (Proposition 1.5.9,
+{name}`TauCeti.exists_repartitionDualMul_eq`). So $`\mathcal{l}(W - D) = \dim_k \Omega_F(D) = i(D)`,
+which rearranges to the Riemann–Roch identity.
 
 ## Main definitions
 
-* `TauCeti.weilDifferentialDivisor`: **the divisor `(ω)` of a nonzero Weil differential**
-  (Stichtenoth, Definition 1.5.11), the greatest divisor bounding it.
-* `TauCeti.canonicalClass`: **the canonical class** in the divisor class group, represented by
-  the divisor of any nonzero Weil differential.
-* `TauCeti.weilDifferentialOrder`: **the order `v_P(ω)`** of a nonzero Weil differential at a
-  place, the coefficient of `P` in `(ω)`.
-* `TauCeti.riemannRochSpaceEquivWeilDifferentialFiltration`: **the duality isomorphism**
-  `L(W - D) ≃ Ω_F(D)`, `x ↦ x · ω` (Stichtenoth, Theorem 1.5.14).
+* {forward}`TauCeti.weilDifferentialDivisor`: *the divisor $`(\omega)` of a nonzero Weil
+  differential* (Stichtenoth, Definition 1.5.11), the greatest divisor bounding it.
+* {forward}`TauCeti.canonicalClass`: *the canonical class* in the divisor class group, represented
+  by the divisor of any nonzero Weil differential.
+* {forward}`TauCeti.weilDifferentialOrder`: *the order $`v_P(\omega)`* of a nonzero Weil
+  differential at a place, the coefficient of $`P` in $`(\omega)`.
+* {forward}`TauCeti.riemannRochSpaceEquivWeilDifferentialFiltration`: *the duality isomorphism*
+  $`L(W - D) \simeq \Omega_F(D)`, $`x \mapsto x \cdot \omega` (Stichtenoth, Theorem 1.5.14).
 
 ## Main results
 
-* `TauCeti.exists_forall_degree_lt_of_mem_weilDifferentialFiltration`: the divisors bounding a
-  fixed nonzero Weil differential have bounded degree.
-* `TauCeti.exists_isGreatest_mem_weilDifferentialFiltration`: **the divisor of a nonzero Weil
-  differential** — among the divisors bounding it there is a greatest (Stichtenoth,
-  Lemma 1.5.10).
-* `TauCeti.mem_weilDifferentialFiltration_iff_le_of_isGreatest` and
-  `TauCeti.mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor`: `ω ∈ Ω_F(D) ↔ D ≤ (ω)`,
-  the characteristic property of that divisor.
-* `TauCeti.weilDifferentialDivisor_repartitionDualMul`: **the transformation law**
-  `(z · ω) = div z + (ω)` (Stichtenoth, Proposition 1.5.13), which is what makes the class of
-  `(ω)` — the canonical class — independent of `ω`;
-  `TauCeti.weilDifferentialOrder_repartitionDualMul` gives its coefficient form at each place.
-* `TauCeti.divisorClass_weilDifferentialDivisor`: the divisor of every nonzero Weil differential
-  represents `TauCeti.canonicalClass`.
-* `TauCeti.repartitionDualMul_mem_weilDifferentialFiltration_iff_mem_riemannRochSpace`: the
-  membership `x · ω ∈ Ω_F(D) ↔ x ∈ L(W - D)` that carries the theorem.
-* `TauCeti.map_riemannRochSpace_repartitionDualMulRight` and
-  `TauCeti.dim_sub_eq_finrank_weilDifferentialFiltration`: **the duality theorem** — `x ↦ x · ω`
-  maps `L(W - D)` onto `Ω_F(D)`, so `ℓ(W - D) = dim_k Ω_F(D)` (Stichtenoth, Theorem 1.5.14).
-* `TauCeti.isRiemannRochDivisor_of_isGreatest_mem_weilDifferentialFiltration` and
-  `TauCeti.isRiemannRochDivisor_weilDifferentialDivisor`: that divisor is a Riemann–Roch divisor
-  for the genus (Stichtenoth, Theorem 1.5.15).
-* `TauCeti.dim_weilDifferentialDivisor` and `TauCeti.degree_weilDifferentialDivisor`:
-  `ℓ((ω)) = g` and `deg (ω) = 2g - 2` (Stichtenoth, Corollary 1.5.16).
-* `TauCeti.degreeClass_canonicalClass`: the canonical class has degree `2g - 2`.
-* `TauCeti.exists_isRiemannRochDivisor`: **the Riemann–Roch theorem** — a Riemann–Roch divisor
-  exists.
-* `TauCeti.exists_nonneg_isRiemannRochDivisor`: in genus `g ≥ 1` the Riemann–Roch divisor can be
-  chosen effective.
-* `TauCeti.exists_isGreatest_of_divisorClass_eq_canonicalClass`: every divisor of the canonical
-  class is the divisor of a nonzero Weil differential.
-* `TauCeti.divisorClass_eq_canonicalClass_iff`: **the characterization of canonical divisors**
-  (Stichtenoth, Proposition 1.6.2) — a divisor represents the canonical class exactly when
-  `deg D = 2g - 2` and `ℓ(D) ≥ g`.
+* {forward}`TauCeti.exists_forall_degree_lt_of_mem_weilDifferentialFiltration`: the divisors
+  bounding a fixed nonzero Weil differential have bounded degree.
+* {forward}`TauCeti.exists_isGreatest_mem_weilDifferentialFiltration`: *the divisor of a nonzero
+  Weil differential* — among the divisors bounding it there is a greatest (Stichtenoth, Lemma
+  1.5.10).
+* {forward}`TauCeti.mem_weilDifferentialFiltration_iff_le_of_isGreatest` and
+  {forward}`TauCeti.mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor`:
+  $`\omega \in \Omega_F(D) \leftrightarrow D \le (\omega)`, the characteristic property of that
+  divisor.
+* {forward}`TauCeti.weilDifferentialDivisor_repartitionDualMul`: *the transformation law*
+  $`(z \cdot \omega) = \operatorname{div}(z) + (\omega)` (Stichtenoth, Proposition 1.5.13), which is
+  what makes the class of $`(\omega)` — the canonical class — independent of $`\omega`;
+  {forward}`TauCeti.weilDifferentialOrder_repartitionDualMul` gives its coefficient form at each
+  place.
+* {forward}`TauCeti.divisorClass_weilDifferentialDivisor`: the divisor of every nonzero Weil
+  differential represents {forward}`TauCeti.canonicalClass`.
+* {forward}`TauCeti.repartitionDualMul_mem_weilDifferentialFiltration_iff_mem_riemannRochSpace`: the
+  membership $`x \cdot \omega \in \Omega_F(D) \leftrightarrow x \in L(W - D)` that carries the
+  theorem.
+* {forward}`TauCeti.map_riemannRochSpace_repartitionDualMulRight` and
+  {forward}`TauCeti.dim_sub_eq_finrank_weilDifferentialFiltration`: *the duality theorem* —
+  $`x \mapsto x \cdot \omega` maps $`L(W - D)` onto $`\Omega_F(D)`, so
+  $`\mathcal{l}(W - D) = \dim_k \Omega_F(D)` (Stichtenoth, Theorem 1.5.14).
+* {forward}`TauCeti.isRiemannRochDivisor_of_isGreatest_mem_weilDifferentialFiltration` and
+  {forward}`TauCeti.isRiemannRochDivisor_weilDifferentialDivisor`: that divisor is a Riemann–Roch
+  divisor for the genus (Stichtenoth, Theorem 1.5.15).
+* {forward}`TauCeti.dim_weilDifferentialDivisor` and
+  {forward}`TauCeti.degree_weilDifferentialDivisor`: $`\mathcal{l}((\omega)) = g` and
+  $`\deg (\omega) = 2g - 2` (Stichtenoth, Corollary 1.5.16).
+* {forward}`TauCeti.degreeClass_canonicalClass`: the canonical class has degree $`2g - 2`.
+* {forward}`TauCeti.exists_isRiemannRochDivisor`: *the Riemann–Roch theorem* — a Riemann–Roch
+  divisor exists.
+* {forward}`TauCeti.exists_nonneg_isRiemannRochDivisor`: in genus $`g \ge 1` the Riemann–Roch
+  divisor can be chosen effective.
+* {forward}`TauCeti.exists_isGreatest_of_divisorClass_eq_canonicalClass`: every divisor of the
+  canonical class is the divisor of a nonzero Weil differential.
+* {forward}`TauCeti.divisorClass_eq_canonicalClass_iff`: *the characterization of canonical
+  divisors* (Stichtenoth, Proposition 1.6.2) — a divisor represents the canonical class exactly when
+  $`\deg D = 2g - 2` and $`\mathcal{l}(D) \ge g`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5, in particular Lemma 1.5.10, Theorem 1.5.14 and Theorem 1.5.15, and
   Proposition 1.6.2.
 -/
@@ -108,8 +117,8 @@ theorem exists_forall_degree_lt_of_mem_weilDifferentialFiltration (hF : IsFuncti
     (weilDifferentialFiltration_eq_bot_iff_indexOfSpecialty_eq_zero hF hex D).2 (hc D hcon)
   exact hω (by simpa [hbot] using hD)
 
-/-- **The divisor of a nonzero Weil differential** (Stichtenoth, Lemma 1.5.10): the
-divisors bounding `ω` have a greatest element. -/
+/-- *The divisor of a nonzero Weil differential* (Stichtenoth, Lemma 1.5.10): the
+divisors bounding {lean}`ω` have a greatest element. -/
 theorem exists_isGreatest_mem_weilDifferentialFiltration (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0) :
@@ -137,19 +146,19 @@ theorem exists_isGreatest_mem_weilDifferentialFiltration (hF : IsFunctionField k
   have hWeq : W = D ⊔ W := Divisor.eq_of_le_of_degree_eq hF le_sup_right (le_antisymm hge hle)
   exact hWeq ▸ le_sup_left
 
-/-- The characteristic property of the divisor of `ω`, in the form consumers use: `ω` is bounded
-by `D` exactly when `D` is at most the divisor of `ω`. -/
+/-- The characteristic property of the divisor of {lean}`ω`, in the form consumers use: {lean}`ω` is
+bounded by {lean}`D` exactly when {lean}`D` is at most the divisor of {lean}`ω`. -/
 theorem mem_weilDifferentialFiltration_iff_le_of_isGreatest
     {ω : Module.Dual k ↥(repartitionSpace k F)} {W : Divisor k F}
     (hW : IsGreatest {D : Divisor k F | ω ∈ weilDifferentialFiltration D} W) (D : Divisor k F) :
     ω ∈ weilDifferentialFiltration D ↔ D ≤ W :=
   ⟨fun h ↦ hW.2 h, fun h ↦ weilDifferentialFiltration_antitone h hW.1⟩
 
-/-- **The divisor `(ω)` of a nonzero Weil differential** (Stichtenoth, Definition 1.5.11): the
-greatest divisor bounding `ω`, which exists by
-`TauCeti.exists_isGreatest_mem_weilDifferentialFiltration`.  The hypotheses are exactly what that
-existence needs, so the value is always the divisor it is meant to denote; its characteristic
-property is `TauCeti.mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor`. -/
+/-- *The divisor $`(\omega)` of a nonzero Weil differential* (Stichtenoth, Definition 1.5.11): the
+greatest divisor bounding {lean}`ω`, which exists by
+{name}`TauCeti.exists_isGreatest_mem_weilDifferentialFiltration`. The hypotheses are exactly what
+that existence needs, so the value is always the divisor it is meant to denote; its characteristic
+property is {forward}`TauCeti.mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor`. -/
 noncomputable def weilDifferentialDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0) : Divisor k F :=
@@ -173,8 +182,8 @@ theorem isGreatest_weilDifferentialDivisor (hF : IsFunctionField k F)
       (weilDifferentialDivisor hF hex hmem hω) :=
   (exists_isGreatest_mem_weilDifferentialFiltration hF hex hmem hω).choose_spec
 
-/-- **The characteristic property of `(ω)`**: a nonzero Weil differential is bounded by `D`
-exactly when `D ≤ (ω)`. -/
+/-- *The characteristic property of $`(\omega)`*: a nonzero Weil differential is bounded by
+{lean}`D` exactly when $`D \le (\omega)`. -/
 @[simp]
 theorem mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
@@ -183,15 +192,15 @@ theorem mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor (hF : IsFu
   mem_weilDifferentialFiltration_iff_le_of_isGreatest
     (isGreatest_weilDifferentialDivisor hF hex hmem hω) D
 
-/-- **The order `v_P(ω)` of a nonzero Weil differential at a place** (Stichtenoth,
-Definition 1.5.11): the coefficient of `P` in the divisor `(ω)`.  A differential is regular, or
-holomorphic, exactly when all of its orders are nonnegative, that is when `0 ≤ (ω)`. -/
+/-- *The order $`v_P(\omega)` of a nonzero Weil differential at a place* (Stichtenoth, Definition
+1.5.11): the coefficient of {lean}`P` in the divisor $`(\omega)`. A differential is regular, or
+holomorphic, exactly when all of its orders are nonnegative, that is when $`0 \le (\omega)`. -/
 noncomputable def weilDifferentialOrder (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0) (P : Place k F) : ℤ :=
   (weilDifferentialDivisor hF hex hmem hω).coeff P
 
-/-- The divisor of a nonzero Weil differential has the orders `v_P(ω)` as its coefficients. -/
+/-- The divisor of a nonzero Weil differential has the orders $`v_P(\omega)` as its coefficients. -/
 @[simp]
 theorem coeff_weilDifferentialDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
@@ -199,10 +208,11 @@ theorem coeff_weilDifferentialDivisor (hF : IsFunctionField k F)
     (weilDifferentialDivisor hF hex hmem hω).coeff P = weilDifferentialOrder hF hex hmem hω P :=
   (rfl)
 
-/-- A nonzero Weil differential is regular (or holomorphic), meaning that it is bounded by the
-zero divisor, exactly when its order is nonnegative at every place.  This is deliberately not
-`@[simp]`: `TauCeti.mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor` already sends
-the left-hand side to the divisor inequality `0 ≤ (ω)`, which is the simp-normal form. -/
+/-- A nonzero Weil differential is regular (or holomorphic), meaning that it is bounded by the zero
+divisor, exactly when its order is nonnegative at every place. This is deliberately not
+{attr}`@[simp]`: {name}`TauCeti.mem_weilDifferentialFiltration_iff_le_weilDifferentialDivisor`
+already sends the left-hand side to the divisor inequality $`0 \le (\omega)`, which is the
+simp-normal form. -/
 theorem mem_weilDifferentialFiltration_zero_iff_forall_order_nonneg
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hmem : ω ∈ weilDifferentialSpace k F)
@@ -213,10 +223,10 @@ theorem mem_weilDifferentialFiltration_zero_iff_forall_order_nonneg
     AlgebraicGeometry.WeilDivisor.le_iff]
   simp only [AlgebraicGeometry.WeilDivisor.coeff_zero, coeff_weilDifferentialDivisor]
 
-/-- **The transformation law `(z · ω) = div z + (ω)`** (Stichtenoth, Proposition 1.5.13): the
-divisor of a Weil differential changes by a principal divisor when the differential is multiplied
-by a nonzero function, so the class of `(ω)` in the divisor class group — the canonical class —
-does not depend on `ω`. -/
+/-- *The transformation law $`(z \cdot \omega) = \operatorname{div}(z) + (\omega)`* (Stichtenoth,
+Proposition 1.5.13): the divisor of a Weil differential changes by a principal divisor when the
+differential is multiplied by a nonzero function, so the class of $`(\omega)` in the divisor class
+group — the canonical class — does not depend on {lean}`ω`. -/
 @[simp]
 theorem weilDifferentialDivisor_repartitionDualMul (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
@@ -243,8 +253,8 @@ theorem weilDifferentialDivisor_repartitionDualMul (hF : IsFunctionField k F)
     rw [add_comm]
     exact sub_le_iff_le_add.mp (hW.2 h)
 
-/-- Multiplication by a nonzero function adds its order to the order of a Weil differential
-at every place. This is the coefficient form of `weilDifferentialDivisor_repartitionDualMul`. -/
+/-- Multiplication by a nonzero function adds its order to the order of a Weil differential at every
+place. This is the coefficient form of {name}`weilDifferentialDivisor_repartitionDualMul`. -/
 @[simp]
 theorem weilDifferentialOrder_repartitionDualMul (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
@@ -255,9 +265,10 @@ theorem weilDifferentialOrder_repartitionDualMul (hF : IsFunctionField k F)
   simp only [weilDifferentialOrder, weilDifferentialDivisor_repartitionDualMul hF hex hmem hω z,
     AlgebraicGeometry.WeilDivisor.coeff_add, Divisor.coeff_principal]
 
-/-- If a nonzero Weil differential `ω` equals `z · η`, then `v_P(ω) = ord_P z + v_P(η)` at every
-place; here `z ≠ 0` is automatic. This is `weilDifferentialOrder_repartitionDualMul` for a
-differential given only up to equality, with its own proofs of membership and nonvanishing. -/
+/-- If a nonzero Weil differential {lean}`ω` equals $`z \cdot \eta`, then
+$`v_P(\omega) = \operatorname{ord}_P z + v_P(\eta)` at every place; here $`z \ne 0` is automatic.
+This is {name}`weilDifferentialOrder_repartitionDualMul` for a differential given only up to
+equality, with its own proofs of membership and nonvanishing. -/
 theorem weilDifferentialOrder_eq_ord_add_of_eq_repartitionDualMul (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω η : Module.Dual k ↥(repartitionSpace k F)}
     (hωmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0)
@@ -289,11 +300,11 @@ theorem divisorClass_weilDifferentialDivisor_eq (hF : IsFunctionField k F)
   rw [weilDifferentialDivisor_repartitionDualMul hF hex hωmem hω z, map_add,
     (Divisor.divisorClass_eq_zero_iff hF).mpr ⟨z, rfl⟩, zero_add]
 
-/-- **The canonical class** of an algebraic function field with exact constant field: the divisor
-class of a nonzero Weil differential.  Such a differential exists by
-`TauCeti.weilDifferentialSpace_ne_bot`, and
-`TauCeti.divisorClass_weilDifferentialDivisor` shows that the class is independent of the chosen
-differential. -/
+/-- *The canonical class* of an algebraic function field with exact constant field: the divisor
+class of a nonzero Weil differential. Such a differential exists by
+{name}`TauCeti.weilDifferentialSpace_ne_bot`, and
+{forward}`TauCeti.divisorClass_weilDifferentialDivisor` shows that the class is independent of the
+chosen differential. -/
 noncomputable def canonicalClass (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) : (Place.orderSystem hF).ClassGroup :=
   (Place.orderSystem hF).divisorClass
@@ -313,8 +324,8 @@ theorem divisorClass_weilDifferentialDivisor (hF : IsFunctionField k F)
 
 /-! ### The Riemann–Roch theorem -/
 
-/-- **Duality between `L(W - D)` and `Ω_F(D)`**, for `W` the divisor of `ω`: a function `x`
-multiplies `ω` into `Ω_F(D)` exactly when it lies in `L(W - D)`. -/
+/-- *Duality between $`L(W - D)` and $`\Omega_F(D)`*, for {lean}`W` the divisor of {lean}`ω`: a
+function {lean}`x` multiplies {lean}`ω` into $`\Omega_F(D)` exactly when it lies in $`L(W - D)`. -/
 theorem repartitionDualMul_mem_weilDifferentialFiltration_iff_mem_riemannRochSpace
     (hF : IsFunctionField k F) {ω : Module.Dual k ↥(repartitionSpace k F)} {W : Divisor k F}
     (hW : IsGreatest {D : Divisor k F | ω ∈ weilDifferentialFiltration D} W)
@@ -340,9 +351,9 @@ theorem repartitionDualMul_mem_weilDifferentialFiltration_iff_mem_riemannRochSpa
       (weilDifferentialFiltration_antitone h hW.1)
     rwa [hrw] at hmem
 
-/-- **A divisor of a differential is the greatest element of its set only for a nonzero
-differential**: `0` lies in every `Ω_F(D)`, so for `ω = 0` the set is all divisors, which has no
-greatest element. -/
+/-- *A divisor of a differential is the greatest element of its set only for a nonzero
+differential*: $`0` lies in every $`\Omega_F(D)`, so for $`\omega = 0` the set is all divisors,
+which has no greatest element. -/
 theorem ne_zero_of_isGreatest_mem_weilDifferentialFiltration (hF : IsFunctionField k F)
     {ω : Module.Dual k ↥(repartitionSpace k F)} {W : Divisor k F}
     (hW : IsGreatest {D : Divisor k F | ω ∈ weilDifferentialFiltration D} W) : ω ≠ 0 := by
@@ -352,8 +363,8 @@ theorem ne_zero_of_isGreatest_mem_weilDifferentialFiltration (hF : IsFunctionFie
     hW.2 (zero_mem (weilDifferentialFiltration (W + Finsupp.single P (1 : ℤ))))
   simpa using h P
 
-/-- **The image of `L(W - D)` under multiplication by `ω` is `Ω_F(D)`**, for `W` the divisor of
-a nonzero Weil differential `ω`. -/
+/-- *The image of $`L(W - D)` under multiplication by {lean}`ω` is $`\Omega_F(D)`*, for {lean}`W`
+the divisor of a nonzero Weil differential {lean}`ω`. -/
 theorem map_riemannRochSpace_repartitionDualMulRight (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     {W : Divisor k F}
@@ -376,8 +387,9 @@ theorem map_riemannRochSpace_repartitionDualMulRight (hF : IsFunctionField k F)
       (weilDifferentialFiltration_le_weilDifferentialSpace D hη)
     exact ⟨c, (key c).mp (by simpa [hc] using hη), by simpa using hc⟩
 
-/-- **The duality theorem** (Stichtenoth, Theorem 1.5.14): for `W` the divisor of a nonzero Weil
-differential `ω`, multiplication by `ω` is a `k`-linear isomorphism `L(W - D) ≃ Ω_F(D)`. -/
+/-- *The duality theorem* (Stichtenoth, Theorem 1.5.14): for {lean}`W` the divisor of a nonzero Weil
+differential {lean}`ω`, multiplication by {lean}`ω` is a {lean}`k`-linear isomorphism
+$`L(W - D) \simeq \Omega_F(D)`. -/
 noncomputable def riemannRochSpaceEquivWeilDifferentialFiltration (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     {W : Divisor k F}
@@ -387,7 +399,7 @@ noncomputable def riemannRochSpaceEquivWeilDifferentialFiltration (hF : IsFuncti
     (ne_zero_of_isGreatest_mem_weilDifferentialFiltration hF hW)) (riemannRochSpace (W - D))).trans
       (LinearEquiv.ofEq _ _ (map_riemannRochSpace_repartitionDualMulRight hF hex hW D))
 
-/-- The duality equivalence sends `x` to the Weil differential `x · ω`. -/
+/-- The duality equivalence sends {lean}`x` to the Weil differential $`x \cdot \omega`. -/
 @[simp]
 theorem riemannRochSpaceEquivWeilDifferentialFiltration_apply (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
@@ -400,7 +412,7 @@ theorem riemannRochSpaceEquivWeilDifferentialFiltration_apply (hF : IsFunctionFi
     LinearEquiv.coe_ofEq_apply, Submodule.coe_equivMapOfInjective_apply,
     repartitionDualMulRight_apply]
 
-/-- **The duality theorem, in dimensions**: `ℓ(W - D) = dim_k Ω_F(D)`. -/
+/-- *The duality theorem, in dimensions*: $`\mathcal{l}(W - D) = \dim_k \Omega_F(D)`. -/
 theorem dim_sub_eq_finrank_weilDifferentialFiltration (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     {W : Divisor k F}
@@ -409,7 +421,7 @@ theorem dim_sub_eq_finrank_weilDifferentialFiltration (hF : IsFunctionField k F)
   rw [Divisor.dim_def]
   exact (riemannRochSpaceEquivWeilDifferentialFiltration hF hex hW D).finrank_eq
 
-/-- **The Riemann–Roch theorem** (Stichtenoth, Theorem 1.5.15): the divisor of a nonzero Weil
+/-- *The Riemann–Roch theorem* (Stichtenoth, Theorem 1.5.15): the divisor of a nonzero Weil
 differential is a Riemann–Roch divisor for the genus. -/
 theorem isRiemannRochDivisor_of_isGreatest_mem_weilDifferentialFiltration
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
@@ -426,7 +438,7 @@ theorem isRiemannRochDivisor_of_isGreatest_mem_weilDifferentialFiltration
     Divisor.indexOfSpecialty_def] at hi
   omega
 
-/-- **The Riemann–Roch theorem** (Stichtenoth, Theorem 1.5.15), for the divisor `(ω)` itself:
+/-- *The Riemann–Roch theorem* (Stichtenoth, Theorem 1.5.15), for the divisor $`(\omega)` itself:
 the divisor of a nonzero Weil differential is a Riemann–Roch divisor for the genus. -/
 theorem isRiemannRochDivisor_weilDifferentialDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
@@ -435,23 +447,23 @@ theorem isRiemannRochDivisor_weilDifferentialDivisor (hF : IsFunctionField k F)
   isRiemannRochDivisor_of_isGreatest_mem_weilDifferentialFiltration hF hex
     (isGreatest_weilDifferentialDivisor hF hex hmem hω)
 
-/-- **`ℓ((ω)) = g`** (Stichtenoth, Corollary 1.5.16): the divisor of a nonzero Weil differential
-has Riemann–Roch space of dimension the genus. -/
+/-- *$`\mathcal{l}((\omega)) = g`* (Stichtenoth, Corollary 1.5.16): the divisor of a nonzero Weil
+differential has Riemann–Roch space of dimension the genus. -/
 theorem dim_weilDifferentialDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0) :
     Divisor.dim (weilDifferentialDivisor hF hex hmem hω) = genus k F :=
   (isRiemannRochDivisor_weilDifferentialDivisor hF hex hmem hω).dim_eq hF hex
 
-/-- **`deg (ω) = 2g - 2`** (Stichtenoth, Corollary 1.5.16): the divisor of a nonzero Weil
-differential has degree `2g - 2`, so the canonical class has that degree. -/
+/-- *$`\deg (\omega) = 2g - 2`* (Stichtenoth, Corollary 1.5.16): the divisor of a nonzero Weil
+differential has degree $`2g - 2`, so the canonical class has that degree. -/
 theorem degree_weilDifferentialDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0) :
     Divisor.degree (weilDifferentialDivisor hF hex hmem hω) = 2 * genus k F - 2 :=
   (isRiemannRochDivisor_weilDifferentialDivisor hF hex hmem hω).degree_eq hF hex
 
-/-- **The canonical class has degree `2g - 2`** (Stichtenoth, Corollary 1.5.16). -/
+/-- *The canonical class has degree $`2g - 2`* (Stichtenoth, Corollary 1.5.16). -/
 @[simp]
 theorem degreeClass_canonicalClass (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) :
     Divisor.degreeClass hF (canonicalClass hF hex) = 2 * genus k F - 2 := by
@@ -459,10 +471,10 @@ theorem degreeClass_canonicalClass (hF : IsFunctionField k F) (hex : IsIntegrall
   rw [← divisorClass_weilDifferentialDivisor hF hex hωmem hω0, Divisor.degreeClass_divisorClass,
     degree_weilDifferentialDivisor]
 
-/-- **The Riemann–Roch theorem, existence form** (Stichtenoth, Theorem 1.5.15): every algebraic
+/-- *The Riemann–Roch theorem, existence form* (Stichtenoth, Theorem 1.5.15): every algebraic
 function field with exact constant field has a Riemann–Roch divisor, namely the divisor of any
 nonzero Weil differential, whose dimension and degree are recorded by
-`TauCeti.dim_weilDifferentialDivisor` and `TauCeti.degree_weilDifferentialDivisor`. -/
+{name}`TauCeti.dim_weilDifferentialDivisor` and {name}`TauCeti.degree_weilDifferentialDivisor`. -/
 theorem exists_isRiemannRochDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) :
     ∃ W : Divisor k F, W.IsRiemannRochDivisor (genus k F) := by
@@ -470,8 +482,8 @@ theorem exists_isRiemannRochDivisor (hF : IsFunctionField k F)
   exact ⟨weilDifferentialDivisor hF hex hωmem hω0,
     isRiemannRochDivisor_weilDifferentialDivisor hF hex hωmem hω0⟩
 
-/-- **An effective canonical divisor**: a function field of genus `g ≥ 1` with exact constant
-field has an effective Riemann–Roch divisor `W`, so `ℓ(W) = g` and `deg W = 2g - 2`. -/
+/-- *An effective canonical divisor*: a function field of genus $`g \ge 1` with exact constant field
+has an effective Riemann–Roch divisor $`W`, so $`\mathcal{l}(W) = g` and $`\deg W = 2g - 2`. -/
 theorem exists_nonneg_isRiemannRochDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hg : 1 ≤ genus k F) :
     ∃ W : Divisor k F, 0 ≤ W ∧ W.IsRiemannRochDivisor (genus k F) := by
@@ -495,7 +507,7 @@ theorem isRiemannRochDivisor_of_divisorClass_eq_canonicalClass (hF : IsFunctionF
     ((Place.orderSystem hF).divisorClass_eq_iff.mp ?_)
   rw [divisorClass_weilDifferentialDivisor hF hex hωmem hω0, hD]
 
-/-- **Every divisor of the canonical class is the divisor of a Weil differential**: the canonical
+/-- *Every divisor of the canonical class is the divisor of a Weil differential*: the canonical
 class does not merely contain the divisors of nonzero Weil differentials up to linear equivalence,
 every one of its representatives is such a divisor on the nose. -/
 theorem exists_isGreatest_of_divisorClass_eq_canonicalClass (hF : IsFunctionField k F)
@@ -519,8 +531,8 @@ theorem exists_isGreatest_of_divisorClass_eq_canonicalClass (hF : IsFunctionFiel
   rwa [weilDifferentialDivisor_repartitionDualMul hF hex hωmem hω0 z, hz,
     sub_add_cancel] at hgreat
 
-/-- **The characterization of canonical divisors** (Stichtenoth, Proposition 1.6.2): a divisor
-represents the canonical class exactly when it has degree `2g - 2` and its Riemann–Roch space
+/-- *The characterization of canonical divisors* (Stichtenoth, Proposition 1.6.2): a divisor
+represents the canonical class exactly when it has degree $`2g - 2` and its Riemann–Roch space
 has dimension at least the genus. -/
 theorem divisorClass_eq_canonicalClass_iff (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (D : Divisor k F) :

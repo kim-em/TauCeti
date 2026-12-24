@@ -13,37 +13,42 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus
 import TauCeti.FieldTheory.FunctionField.ArtinSchreier.Additive.Basic
 import TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Additive
 import TauCeti.FieldTheory.FunctionField.Different.Hurwitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of elementary abelian Artin–Schreier extensions of function fields
 
-Let `F / k` be an algebraic function field, `V` a finite additive subgroup of `F` consisting of
-constants, with additive polynomial `a_V = ∏_{c ∈ V} (X - c)`, and `F' = F(y)` with
-`a_V (y) = u`. Suppose that reduced representatives are supplied at every place: at the places of
-a finite set `S` some `u - a_V (w)` has a pole of order `m P` prime to `|V|`, and at every other
-place some `u - a_V (w)` is regular. The local different exponents
-(`TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Additive`) give the different divisor
+Let $`F / k` be an algebraic function field, $`V` a finite additive subgroup of $`F` consisting of
+constants, with additive polynomial $`a_V = \prod_{c \in V} (X - c)`, and $`F' = F(y)` with
+$`a_V (y) = u`. Suppose that reduced representatives are supplied at every place: at the places of a
+finite set $`S` some $`u - a_V (w)` has a pole of order $`m(P)` prime to $`|V|`, and at every other
+place some $`u - a_V (w)` is regular. The local different exponents
+({module}`TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Additive`) give the different
+divisor
 
-`|V| • Diff(F' / F) = (|V| - 1) • Con (∑ P ∈ S, (m P + 1) P)`,
+$`|V| \cdot \operatorname{Diff}(F' / F) = (|V| - 1) \cdot \operatorname{Con}\left(\sum_{P \in S} (m(P) + 1) P\right)`,
 
-and when `k` is the exact constant field of `F` and `S` is nonempty, the Hurwitz genus formula
+and when $`k` is the exact constant field of $`F` and $`S` is nonempty, the Hurwitz genus formula
 becomes the genus formula of Stichtenoth's Proposition 3.7.10(e):
 
-`2 g' - 2 = |V| (2 g - 2) + (|V| - 1) ∑ P ∈ S, (m P + 1) deg P`.
+$`2 g' - 2 = |V| (2 g - 2) + (|V| - 1) \sum_{P \in S} (m(P) + 1) \deg P`.
 
-As in `TauCeti.FieldTheory.FunctionField.ArtinSchreier.Additive.Basic`, finiteness, separability
-and exactness of the constants of `F'` are derived from the equation and one pole, not assumed.
+As in {module}`TauCeti.FieldTheory.FunctionField.ArtinSchreier.Additive.Basic`, finiteness,
+separability and exactness of the constants of $`F'` are derived from the equation and one pole, not
+assumed.
 
 ## Main results
 
-* `TauCeti.Divisor.nsmul_different_eq_zsmul_conorm_of_aeval_additivePolynomial_eq`: the different
-  divisor of `F' / F`.
-* `TauCeti.two_mul_genus_sub_two_eq_of_exists_reduced_additivePolynomial_poles`: the genus
+* {forward}`TauCeti.Divisor.nsmul_different_eq_zsmul_conorm_of_aeval_additivePolynomial_eq`: the
+  different divisor of $`F' / F`.
+* {forward}`TauCeti.two_mul_genus_sub_two_eq_of_exists_reduced_additivePolynomial_poles`: the genus
   formula.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.10.
 -/
 
@@ -60,10 +65,11 @@ variable {k : Type*} {F : Type*} {F' : Type*} [Field k] [Field F] [Field F']
 variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable (V : AddSubgroup F) [Fintype V]
 
-/-- **The different divisor of an elementary abelian Artin–Schreier extension.** Let `V` consist
-of constants and `a_V (y) = u`. Suppose that at each place `P` of a finite set `S` some
-representative `u - a_V (w)` has a pole of order `m P` prime to `|V|`, and that at every other place
-some representative is regular. Then `|V| • Diff(F' / F) = (|V| - 1) • Con (∑ P ∈ S, (m P + 1) P)`
+/-- *The different divisor of an elementary abelian Artin–Schreier extension.* Let {lean}`V` consist
+of constants and $`a_V (y) = u`. Suppose that at each place $`P` of a finite set {lean}`S` some
+representative $`u - a_V (w)` has a pole of order $`m(P)` prime to $`|V|`, and that at every other
+place some representative is regular. Then
+$`|V| \cdot \operatorname{Diff}(F' / F) = (|V| - 1) \cdot \operatorname{Con}\left(\sum_{P \in S} (m(P) + 1) P\right)`
 (Stichtenoth, Proposition 3.7.10(c) and (d)). -/
 theorem Divisor.nsmul_different_eq_zsmul_conorm_of_aeval_additivePolynomial_eq
     {k' : Type*} [Field k'] [Algebra k k'] [Algebra k' F'] [IsScalarTower k k' F']
@@ -100,16 +106,16 @@ theorem Divisor.nsmul_different_eq_zsmul_conorm_of_aeval_additivePolynomial_eq
         hgen hy (hreg _ hP)]
     simp
 
-/-- **The genus of an elementary abelian Artin–Schreier extension** (Stichtenoth,
-Proposition 3.7.10(e)). Let `k` be the exact constant field of `F`, `V` a finite group of constants,
-and `F' = F(y)` with `a_V (y) = u`. Suppose that at each place `P` of a finite nonempty set `S` some
-representative `u - a_V (w)` has a pole of order `m P` prime to `|V|`, and that at every other place
-some representative is regular. Then
+/-- *The genus of an elementary abelian Artin–Schreier extension* (Stichtenoth, Proposition
+3.7.10(e)). Let {lean}`k` be the exact constant field of {lean}`F`, {lean}`V` a finite group of
+constants, and $`F' = F(y)` with $`a_V (y) = u`. Suppose that at each place $`P` of a finite
+nonempty set {lean}`S` some representative $`u - a_V (w)` has a pole of order $`m(P)` prime to
+$`|V|`, and that at every other place some representative is regular. Then
 
-`2 g' - 2 = |V| (2 g - 2) + (|V| - 1) ∑ P ∈ S, (m P + 1) deg P`.
+$`2 g' - 2 = |V| (2 g - 2) + (|V| - 1) \sum_{P \in S} (m(P) + 1) \deg P`.
 
 The representatives may vary with the place; finiteness, separability and exactness of the
-constants of `F'` follow from the equation and a pole. -/
+constants of {lean}`F'` follow from the equation and a pole. -/
 theorem two_mul_genus_sub_two_eq_of_exists_reduced_additivePolynomial_poles
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (hV : ∀ c ∈ V, IsAlgebraic k c)
     {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤) (hy : aeval y V.additivePolynomial = algebraMap F F' u)

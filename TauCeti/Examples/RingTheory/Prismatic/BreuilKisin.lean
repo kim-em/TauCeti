@@ -9,20 +9,27 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.WittVector.Frobenius
 public import TauCeti.RingTheory.PowerSeries.Expand
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.AevalRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Breuil–Kisin prism
 
-The Breuil–Kisin prism is `(W(k)⟦u⟧, (E))` for an Eisenstein polynomial `E`, with Frobenius lift
-`φ = σ ∘ (u ↦ u ^ p)` applying the Witt vector Frobenius `σ` to the coefficients (see
-`TauCeti.DeltaRing.IsFrobeniusLift.powerSeries`). The checks:
+The Breuil–Kisin prism is $`(W(k)[\![u]\!], (E))` for an Eisenstein polynomial
+{forward (full := TauCeti.Examples.BreuilKisin.E)}`E`, with Frobenius lift
+$`\varphi = \sigma \circ (u \mapsto u^p)` applying the Witt vector Frobenius $`\sigma` to the
+coefficients (see
+{name (scope := "TauCeti.RingTheory.DeltaRing.PowerSeries")}`TauCeti.DeltaRing.IsFrobeniusLift.powerSeries`).
+The checks:
 
-* for any nontrivial `k` of characteristic `p`, `u` is not in the image of `φ` on `W(k)⟦u⟧`
-  (`PowerSeries.X_notMem_range_map_comp_expand`, for any nontrivial coefficient ring and
-  any `σ`), so the prism is not perfect;
-* for `E = u - p` over `ℤ_p`, the ideal `(E)` of `ℤ_p⟦u⟧` is not `(p)`;
-* `ℤ_p⟦u⟧ ⧸ (u - p) ≃ ℤ_p` via `u ↦ p` (`TauCeti.PowerSeries.quotientSpanXSubCAlgEquiv`, from
-  Mathlib's Weierstrass division and `Polynomial.quotientSpanXSubCAlgEquiv`).
+* for any nontrivial $`k` of characteristic $`p`, $`u` is not in the image of $`\varphi` on
+  $`W(k)[\![u]\!]` ({name}`PowerSeries.X_notMem_range_map_comp_expand`, for any nontrivial
+  coefficient ring and any $`\sigma`), so the prism is not perfect;
+* for $`E = u - p` over $`\mathbb{Z}_p`, the ideal $`(E)` of $`\mathbb{Z}_p[\![u]\!]` is not $`(p)`;
+* $`\mathbb{Z}_p[\![u]\!] / (u - p) \simeq \mathbb{Z}_p` via $`u \mapsto p`
+  ({name}`TauCeti.PowerSeries.quotientSpanXSubCAlgEquiv`, from Mathlib's Weierstrass division and
+  {name}`Polynomial.quotientSpanXSubCAlgEquiv`).
 -/
 
 public section
@@ -40,7 +47,7 @@ example (k : Type*) [CommRing k] [Nontrivial k] [CharP k p] :
       (PowerSeries.expand p hp.out.ne_zero : (WittVector p k)⟦X⟧ →ₐ[_] _).toRingHom) :=
   PowerSeries.X_notMem_range_map_comp_expand _ hp.out.ne_zero hp.out.ne_one
 
-/-- The Eisenstein polynomial `E = u - p` over `ℤ_p`. -/
+/-- The Eisenstein polynomial $`E = u - p` over $`\mathbb{Z}_p`. -/
 noncomputable abbrev E : ℤ_[p][X] := X - C (p : ℤ_[p])
 
 /-- `ℤ_p⟦u⟧ ⧸ (u - p) ≃ ℤ_p` via `u ↦ p`. -/
@@ -50,8 +57,8 @@ example : ∃ e : (ℤ_[p]⟦X⟧ ⧸ Ideal.span {PowerSeries.X - PowerSeries.C 
     simp [PadicInt.maximalIdeal_eq_span_p]
   ⟨PowerSeries.quotientSpanXSubCAlgEquiv hmem, by simp⟩
 
-/-- **`(u - p) ≠ (p)`** in `ℤ_p⟦u⟧`: the coefficient `1` of `u` in `u - p` is not divisible
-by `p`. -/
+/-- *$`(u - p) \ne (p)`* in $`\mathbb{Z}_p[\![u]\!]`: the coefficient $`1` of $`u` in $`u - p` is
+not divisible by {lean}`p`. -/
 theorem span_E_ne_span_p :
     Ideal.span {((E p : ℤ_[p][X]) : ℤ_[p]⟦X⟧)} ≠ Ideal.span {(p : ℤ_[p]⟦X⟧)} := by
   intro h

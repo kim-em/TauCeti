@@ -11,55 +11,65 @@ public import TauCeti.FieldTheory.FunctionField.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Adic
 public import TauCeti.RingTheory.Valuation.Polynomial.Basic
 public import TauCeti.RingTheory.Valuation.Polynomial.LocalSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation rings of an algebraic function field are the rings of places
 
-Stichtenoth defines a *valuation ring* of `F / k` to be a subring `𝒪` with `k ⊊ 𝒪 ⊊ F` such that
-`z ∈ 𝒪` or `z⁻¹ ∈ 𝒪` for every `z : F` (Definition 1.1.4), and proves that every such ring is a
-discrete valuation ring (Theorem 1.1.6), so that the places of `F / k` are exactly the proper
-valuation subrings of `F` containing the constants (Theorem 1.1.13). This file proves that
-recognition theorem: `TauCeti.Place.ofValuationSubring` turns a proper `ValuationSubring F`
-containing `k` into a place whose valuation ring is the given one, and
-`TauCeti.Place.existsUnique_integers_eq` says the place is unique with that property.
+Stichtenoth defines a _valuation ring_ of $`F / k` to be a subring $`\mathcal{O}` with
+$`k \subsetneq \mathcal{O} \subsetneq F` such that $`z \in \mathcal{O}` or $`z^{-1} \in \mathcal{O}`
+for every $`z : F` (Definition 1.1.4), and proves that every such ring is a discrete valuation ring
+(Theorem 1.1.6), so that the places of $`F / k` are exactly the proper valuation subrings of $`F`
+containing the constants (Theorem 1.1.13). This file proves that recognition theorem:
+{forward}`TauCeti.Place.ofValuationSubring` turns a proper {name}`ValuationSubring` of $`F`
+containing $`k` into a place whose valuation ring is the given one, and
+{forward}`TauCeti.Place.existsUnique_integers_eq` says the place is unique with that property.
 
-The mathematical content is the discreteness, `TauCeti.isDiscreteValuationRing_of_isFunctionField`,
-and the argument is Stichtenoth's. The engine is Lemma 1.1.7: if `x` is a nonzero nonunit of `𝒪`,
-then a family `y i` of nonunits whose valuations increase strictly and stay above `v x` is linearly
-independent over `k(x)`, hence has at most `[F : k(x)]` members. Because `x` is transcendental —
-a nonunit cannot be algebraic over `k` — that degree is finite, so `𝒪` admits no infinite chain of
+The mathematical content is the discreteness,
+{forward}`TauCeti.isDiscreteValuationRing_of_isFunctionField`, and the argument is Stichtenoth's.
+The engine is Lemma 1.1.7: if $`x` is a nonzero nonunit of $`\mathcal{O}`, then a family $`y(i)` of
+nonunits whose valuations increase strictly and stay above $`v(x)` is linearly independent over
+$`k(x)`, hence has at most $`[F : k(x)]` members. Because $`x` is transcendental — a nonunit cannot
+be algebraic over $`k` — that degree is finite, so $`\mathcal{O}` admits no infinite chain of
 nonunits of strictly increasing valuation. Two applications finish the proof: the valuations of the
-nonzero nonunits attain a maximum, at an element `t`, and every nonzero `z : 𝒪` is `t ^ n` times a
-unit. That is exactly Mathlib's `HasUnitMulPowIrreducibleFactorization`.
+nonzero nonunits attain a maximum, at an element $`t`, and every nonzero $`z : \mathcal{O}` is
+$`t^n` times a unit. That is exactly Mathlib's
+{name (full := IsDiscreteValuationRing.HasUnitMulPowIrreducibleFactorization)}`HasUnitMulPowIrreducibleFactorization`.
 
 ## Main results
 
-* `TauCeti.linearIndependent_of_strictMono_valuation`: Stichtenoth, Lemma 1.1.7.
-* `TauCeti.isDiscreteValuationRing_of_isFunctionField`: a proper valuation subring of an algebraic
-  function field containing the constants is a discrete valuation ring (Stichtenoth,
+* {forward}`TauCeti.linearIndependent_of_strictMono_valuation`: Stichtenoth, Lemma 1.1.7.
+* {forward}`TauCeti.isDiscreteValuationRing_of_isFunctionField`: a proper valuation subring of an
+  algebraic function field containing the constants is a discrete valuation ring (Stichtenoth,
   Theorem 1.1.6).
-* `TauCeti.Place.ofValuationSubring`, with `TauCeti.Place.valuation_ofValuationSubring` and
-  `TauCeti.Place.integers_ofValuationSubring`: the place attached to such a valuation subring,
-  its valuation, and the fact that its valuation ring is the subring one started from.
-* `TauCeti.Place.existsUnique_integers_eq`: the place is the unique one with that valuation ring
-  (Stichtenoth, Theorem 1.1.13), and `TauCeti.Place.isTrivialOn_or_existsUnique_integers_comap_eq`:
-  every place of an extension field is trivial on `F` or contracts to the valuation ring of a
-  unique place of `F / k`.
+* {forward}`TauCeti.Place.ofValuationSubring`, with
+  {forward}`TauCeti.Place.valuation_ofValuationSubring` and
+  {forward}`TauCeti.Place.integers_ofValuationSubring`: the place attached to such a valuation
+  subring, its valuation, and the fact that its valuation ring is the subring one started from.
+* {forward}`TauCeti.Place.existsUnique_integers_eq`: the place is the unique one with that valuation
+  ring (Stichtenoth, Theorem 1.1.13), and
+  {forward}`TauCeti.Place.isTrivialOn_or_existsUnique_integers_comap_eq`: every place of an
+  extension field is trivial on $`F` or contracts to the valuation ring of a unique place of
+  $`F / k`.
 
 ## Implementation notes
 
-Everything is phrased through `ValuationSubring.valuation`, the tautological valuation of a
-valuation subring, rather than through membership in the subring: `x ∈ A` is `A.valuation x ≤ 1`
-and `x` is a nonunit of `A` exactly when `A.valuation x < 1`, and in this vocabulary the estimates
-of Lemma 1.1.7 are one-line applications of `Valuation.map_sum_eq_of_lt`. The value group of
-`A.valuation` is only known to be a linearly ordered commutative group with zero; that it is `ℤᵐ⁰`
-is the conclusion, not a hypothesis, and it is obtained by handing the discrete valuation ring back
-to Mathlib's `IsDiscreteValuationRing.maximalIdeal` and the adic valuation of that height-one
+Everything is phrased through {name}`ValuationSubring.valuation`, the tautological valuation of a
+valuation subring, rather than through membership in the subring: $`x \in A` is
+$`\operatorname{valuation}_A(x) \le 1` and $`x` is a nonunit of $`A` exactly when
+$`\operatorname{valuation}_A(x) < 1`, and in this vocabulary the estimates of Lemma 1.1.7 are
+one-line applications of {name}`Valuation.map_sum_eq_of_lt`.
+The value group of $`\operatorname{valuation}_A` is
+only known to be a linearly ordered commutative group with zero; that it is $`\mathbb{Z}^{m0}` is
+the conclusion, not a hypothesis, and it is obtained by handing the discrete valuation ring back to
+Mathlib's {name}`IsDiscreteValuationRing.maximalIdeal` and the adic valuation of that height-one
 prime.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.1.6, Lemma 1.1.7 and Theorem 1.1.13.
 -/
 
@@ -79,9 +89,10 @@ variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F] {A : Valuat
 
 /-! ### Stichtenoth's chain estimate -/
 
-/-- The estimate behind Stichtenoth's Lemma 1.1.7: if `j` is the largest index of `s` whose
-polynomial `q j` has nonzero constant term, and `q j (x)` is a unit, then the term `q j (x) * y j`
-strictly dominates, for the valuation of `A`, every other term `q i (x) * y i` with `i ∈ s`. -/
+/-- The estimate behind Stichtenoth's Lemma 1.1.7: if {lean}`j` is the largest index of {lean}`s`
+whose polynomial {lean}`q j` has nonzero constant term, and {lean}`aeval x (q j)` is a unit, then
+the term $`q(j, x) \cdot y(j)` strictly dominates, for the valuation of {lean}`A`, every other term
+$`q(i, x) \cdot y(i)` with $`i \in s`. -/
 private theorem valuation_aeval_mul_lt
     (hkle : ∀ c : k, A.valuation (algebraMap k F c) ≤ 1) {x : F} (hx : A.valuation x < 1)
     (hxpos : 0 < A.valuation x) {ι : Type*} [LinearOrder ι] {y : ι → F}
@@ -113,14 +124,14 @@ private theorem valuation_aeval_mul_lt
       _ = A.valuation x := mul_one _
       _ ≤ A.valuation (y j) := hxy j
 
-/-- **Stichtenoth, Lemma 1.1.7.** Let `x` be a nonzero element of a valuation subring `A` of `F`
-containing the constants. A family of nonunits of `A` whose valuations increase strictly
-along a linear order, and are all at least `A.valuation x` — hence nonzero — is linearly
-independent over `k(x)`.
+/-- *Stichtenoth, Lemma 1.1.7.* Let {lean}`x` be a nonzero element of a valuation subring {lean}`A`
+of {lean}`F` containing the constants. A family of nonunits of {lean}`A` whose valuations increase
+strictly along a linear order, and are all at least {lean}`A.valuation x` — hence nonzero — is
+linearly independent over $`k(x)`.
 
 In Stichtenoth's additive notation the hypothesis reads
-`ord x ≥ ord (y i₀) > ord (y i₁) > ⋯ > 0`, and the conclusion bounds the length of such a chain by
-`[F : k(x)]`. -/
+$`\operatorname{ord} x \ge \operatorname{ord}(y(i_0)) > \operatorname{ord}(y(i_1)) > \cdots > 0`,
+and the conclusion bounds the length of such a chain by $`[F : k(x)]`. -/
 theorem linearIndependent_of_strictMono_valuation (hk : ∀ c : k, algebraMap k F c ∈ A) {x : F}
     (hx0 : x ≠ 0) {ι : Type*} [LinearOrder ι] {y : ι → F}
     (hy : ∀ i, A.valuation (y i) < 1)
@@ -180,7 +191,7 @@ private theorem not_exists_seq_valuation_strictMono (hF : IsFunctionField k F)
       (fun _ _ hij ↦ hmono hij) fun i ↦ hxy.trans (hmono.monotone (Nat.zero_le _))
   simpa using hli.fintype_card_le_finrank
 
-/-- **Stichtenoth, Theorem 1.1.6**, key step: the valuations of the nonzero nonunits of a proper
+/-- *Stichtenoth, Theorem 1.1.6*, key step: the valuations of the nonzero nonunits of a proper
 valuation subring of an algebraic function field attain a maximum. In additive notation, the
 orders of the nonunits attain a minimum, at a prime element. -/
 private theorem exists_max_valuation_lt_one (hF : IsFunctionField k F)
@@ -211,7 +222,7 @@ private theorem exists_max_valuation_lt_one (hF : IsFunctionField k F)
   rw [Function.iterate_succ_apply']
   exact hg _
 
-/-- **Stichtenoth, Theorem 1.1.6.** A proper valuation subring of an algebraic function field that
+/-- *Stichtenoth, Theorem 1.1.6.* A proper valuation subring of an algebraic function field that
 contains the constants is a discrete valuation ring. -/
 theorem isDiscreteValuationRing_of_isFunctionField (hF : IsFunctionField k F)
     (hk : ∀ c : k, algebraMap k F c ∈ A) (hA : A ≠ ⊤) : IsDiscreteValuationRing A := by
@@ -271,8 +282,8 @@ theorem isDiscreteValuationRing_of_isFunctionField (hF : IsFunctionField k F)
 namespace Place
 
 /-- The valuation subring of the adic valuation of the maximal ideal of a discrete valuation
-subring `A` of `F` is `A` itself. This is Mathlib's
-`IsDiscreteValuationRing.map_algebraMap_eq_valuationSubring`, read through the fact that the
+subring {lean}`A` of {lean}`F` is {lean}`A` itself. This is Mathlib's
+{name}`IsDiscreteValuationRing.map_algebraMap_eq_valuationSubring`, read through the fact that the
 structure map of a valuation subring is the inclusion. -/
 theorem valuationSubring_valuation_maximalIdeal (A : ValuationSubring F)
     [IsDiscreteValuationRing A] :
@@ -282,10 +293,10 @@ theorem valuationSubring_valuation_maximalIdeal (A : ValuationSubring F)
   ext z
   simp [Subring.mem_map, ValuationSubring.algebraMap_apply]
 
-/-- **Stichtenoth, Theorem 1.1.13.** The place of `F / k` attached to a proper valuation subring
-of `F` containing the constants: its valuation is the adic valuation of the maximal ideal of the
+/-- *Stichtenoth, Theorem 1.1.13.* The place of $`F / k` attached to a proper valuation subring of
+{lean}`F` containing the constants: its valuation is the adic valuation of the maximal ideal of the
 subring, which is a discrete valuation ring by
-`TauCeti.isDiscreteValuationRing_of_isFunctionField`. -/
+{name}`TauCeti.isDiscreteValuationRing_of_isFunctionField`. -/
 def ofValuationSubring (hF : IsFunctionField k F) (hk : ∀ c : k, algebraMap k F c ∈ A)
     (hA : A ≠ ⊤) : Place k F :=
   haveI := isDiscreteValuationRing_of_isFunctionField hF hk hA
@@ -309,7 +320,7 @@ def ofValuationSubring (hF : IsFunctionField k F) (hk : ∀ c : k, algebraMap k 
           _ = (IsDiscreteValuationRing.maximalIdeal A).valuation F (algebraMap k F c) := mul_one _
           _ < 1 := hlt⟩ }
 
-/-- The valuation of `TauCeti.Place.ofValuationSubring` is the adic valuation of the maximal
+/-- The valuation of {name}`TauCeti.Place.ofValuationSubring` is the adic valuation of the maximal
 ideal of the subring. -/
 theorem valuation_ofValuationSubring (hF : IsFunctionField k F)
     (hk : ∀ c : k, algebraMap k F c ∈ A) (hA : A ≠ ⊤) :
@@ -321,7 +332,8 @@ theorem valuation_ofValuationSubring (hF : IsFunctionField k F)
   -- projection is only reducible here, inside the module that defines it.
   rfl
 
-/-- The valuation ring of `TauCeti.Place.ofValuationSubring` is the subring one started from. -/
+/-- The valuation ring of {name}`TauCeti.Place.ofValuationSubring` is the subring one started from.
+-/
 @[simp]
 theorem integers_ofValuationSubring (hF : IsFunctionField k F)
     (hk : ∀ c : k, algebraMap k F c ∈ A) (hA : A ≠ ⊤) :
@@ -331,16 +343,16 @@ theorem integers_ofValuationSubring (hF : IsFunctionField k F)
   rw [mem_integers_iff, valuation_ofValuationSubring, ← Valuation.mem_valuationSubring_iff,
     valuationSubring_valuation_maximalIdeal A]
 
-/-- **Stichtenoth, Theorem 1.1.13.** A proper valuation subring of an algebraic function field
+/-- *Stichtenoth, Theorem 1.1.13.* A proper valuation subring of an algebraic function field
 containing the constants is the valuation ring of exactly one place. -/
 theorem existsUnique_integers_eq (hF : IsFunctionField k F) (hk : ∀ c : k, algebraMap k F c ∈ A)
     (hA : A ≠ ⊤) : ∃! P : Place k F, P.integers = A :=
   ⟨ofValuationSubring hF hk hA, integers_ofValuationSubring hF hk hA, fun _ h ↦
     integers_injective (h.trans (integers_ofValuationSubring hF hk hA).symm)⟩
 
-/-- **Dichotomy for places over an algebraic function field.** Let `F' / K` lie over a function
-field `F / k`. Every place `Q'` of `F' / K` is either trivial on `F` or contracts to the valuation
-ring of a unique place `Q` of `F / k`. -/
+/-- *Dichotomy for places over an algebraic function field.* Let $`F' / K` lie over a function field
+$`F / k`. Every place {lean}`Q'` of $`F' / K` is either trivial on {lean}`F` or contracts to the
+valuation ring of a unique place $`Q` of $`F / k`. -/
 theorem isTrivialOn_or_existsUnique_integers_comap_eq {K F' : Type*} [Field K] [Field F']
     [Algebra k K] [Algebra k F'] [Algebra K F'] [Algebra F F']
     [IsScalarTower k K F'] [IsScalarTower k F F']

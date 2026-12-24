@@ -9,14 +9,16 @@ import TauCeti.Topology.MetricSpace.Perfect
 import TauCeti.Topology.MetricSpace.Polish.Pi
 import TauCeti.Topology.Perfect
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Cantor space is Polish
 
 These examples check from a downstream module that instance search finds the Polish structure of
 Cantor space and of the spaces built from it:
 
-* `ℕ → Bool`, `ℕ → Fin 3`, the square `(ℕ → Bool) × (ℕ → Bool)` and the power
-  `Fin 3 → ℕ → Bool` are Polish;
+* {lean}`ℕ → Bool`, {lean}`ℕ → Fin 3`, the square {lean}`(ℕ → Bool) × (ℕ → Bool)` and the power
+  {lean}`Fin 3 → ℕ → Bool` are Polish;
 * consequently Cantor space, being perfect and Polish, has cardinality continuum by the
   perfect-set cardinality theorem.
 -/

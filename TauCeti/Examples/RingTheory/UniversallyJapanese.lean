@@ -7,14 +7,17 @@ module
 
 import TauCeti.RingTheory.UniversallyJapanese
 
+set_option doc.verso true
+
 /-!
 # Examples of universally Japanese rings
 
 Fields are universally Japanese, and so are their algebras of finite type, which are therefore
 Nagata: for instance polynomial rings in finitely many variables over a field and their quotients.
-The ring of all `ZMod 2`-valued sequences is universally Japanese, every element being idempotent,
-but it is not Noetherian, so it is not Nagata: the Noetherian hypothesis of
-`IsUniversallyJapanese.isNagata` cannot be dropped.
+The ring of all {lean}`ZMod 2`-valued sequences is universally Japanese, every element being
+idempotent, but it is not Noetherian, so it is not Nagata: the Noetherian hypothesis of
+{name (full := TauCeti.Ring.IsUniversallyJapanese.isNagata)}`IsUniversallyJapanese.isNagata` cannot
+be dropped.
 -/
 
 open TauCeti.Ring

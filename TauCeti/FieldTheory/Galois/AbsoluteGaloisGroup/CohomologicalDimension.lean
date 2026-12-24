@@ -9,33 +9,38 @@ public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Extension
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Map
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ContinuousMulEquiv
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomological dimension of a field under algebraic extensions
 
-For a prime `p` and a field `K`, write `cd_p K` for the `p`-cohomological dimension
-`TauCeti.cohomologicalDimensionAt p` of Mathlib's absolute Galois group
-`Field.absoluteGaloisGroup K`. This file compares `cd_p L` with `cd_p K` for an algebraic
-extension `L/K`.
+For a prime $`p` and a field $`K`, write $`cd_p K` for the $`p`-cohomological dimension
+{forward_lean}`TauCeti.cohomologicalDimensionAt p` of Mathlib's absolute Galois group
+{name}`Field.absoluteGaloisGroup` of $`K`. This file compares $`cd_p L` with $`cd_p K` for an
+algebraic extension $`L/K`.
 
-Let `Lₛ` be the separable closure of `K` in `L`. Then `L/Lₛ` is purely inseparable, so it does not
-change the absolute Galois group (`TauCeti.absoluteGaloisGroupMapOfAlgebraEquiv`), and a
-`K`-embedding of `Lₛ` into a separable closure `Kˢ` of `K` identifies the absolute Galois group of
-`Lₛ` with the closed subgroup of `Gal(Kˢ/K)` fixing its image
-(`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`). Hence:
+Let $`L_s` be the separable closure of $`K` in $`L`. Then $`L/L_s` is purely inseparable, so it does
+not change the absolute Galois group ({name}`TauCeti.absoluteGaloisGroupMapOfAlgebraEquiv`), and a
+$`K`-embedding of $`L_s` into a separable closure $`K^s` of $`K` identifies the absolute Galois
+group of $`L_s` with the closed subgroup of $`\operatorname{Gal}(K^s/K)` fixing its image
+({name}`TauCeti.absoluteGaloisGroupEquivFixingSubgroup`). Hence:
 
-* `cd_p L = cd_p K` for `L/K` purely inseparable;
-* `cd_p L ≤ cd_p K` for every algebraic `L/K`, since the cohomological dimension does not increase
-  on closed subgroups;
-* `cd_p L = cd_p K` for a finite `L/K` when `cd_p K` is finite, since `Lₛ/K` is then finite, its
-  subgroup is open, and an open subgroup of a profinite group of finite `cd_p` has the same `cd_p`.
+* $`cd_p L = cd_p K` for $`L/K` purely inseparable;
+* $`cd_p L \le cd_p K` for every algebraic $`L/K`, since the cohomological dimension does not
+  increase on closed subgroups;
+* $`cd_p L = cd_p K` for a finite $`L/K` when $`cd_p K` is finite, since $`L_s/K` is then finite,
+  its subgroup is open, and an open subgroup of a profinite group of finite $`cd_p` has the same
+  $`cd_p`.
 
-No hypothesis on the characteristic is needed. The equality for finite `L/K` can fail when
-`cd_p K = ∞`: `cd₂ ℝ = ∞` while `cd₂ ℂ = 0`. By the Artin–Schreier theorem this happens only for
-`p = 2` and `K` formally real, where the absolute Galois group has elements of order two
-(`Field.absoluteGaloisGroup.isFormallyReal_of_isOfFinOrder`); outside that case, the equality for
-`cd_p K = ∞` is Serre's theorem that an open subgroup of a profinite group without elements of
-order `p` has the same `p`-cohomological dimension.
+No hypothesis on the characteristic is needed. The equality for finite $`L/K` can fail when
+$`cd_p K = \infty`: $`cd_2 \mathbb{R} = \infty` while $`cd_2 \mathbb{C} = 0`. By the Artin–Schreier
+theorem this happens only for $`p = 2` and $`K` formally real, where the absolute Galois group has
+elements of order two
+({name (scope := "TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Torsion")}`Field.absoluteGaloisGroup.isFormallyReal_of_isOfFinOrder`);
+outside that case, the equality for $`cd_p K = \infty` is Serre's theorem that an open subgroup of a
+profinite group without elements of order $`p` has the same $`p`-cohomological dimension.
 
 Applied to finite extensions of residue fields, the last two results enter the lower bound in
 Gabber's formula for the cohomological dimension of the fraction field of a henselian
@@ -43,16 +48,16 @@ quasi-excellent local domain (SGA 4, Exposé X, Corollaire 2.4).
 
 ## Main results
 
-* `TauCeti.cohomologicalDimensionAt_absoluteGaloisGroup_eq_of_isPurelyInseparable`:
-  `cd_p L = cd_p K` for `L/K` purely inseparable.
-* `TauCeti.cohomologicalDimensionAt_absoluteGaloisGroup_le_of_isAlgebraic`: `cd_p L ≤ cd_p K` for
-  `L/K` algebraic.
-* `TauCeti.cohomologicalDimensionAt_absoluteGaloisGroup_eq_of_finiteDimensional_of_ne_top`:
-  `cd_p L = cd_p K` for `L/K` finite and `cd_p K < ∞`.
+* {forward}`TauCeti.cohomologicalDimensionAt_absoluteGaloisGroup_eq_of_isPurelyInseparable`:
+  $`cd_p L = cd_p K` for $`L/K` purely inseparable.
+* {forward}`TauCeti.cohomologicalDimensionAt_absoluteGaloisGroup_le_of_isAlgebraic`:
+  $`cd_p L \le cd_p K` for $`L/K` algebraic.
+* {forward}`TauCeti.cohomologicalDimensionAt_absoluteGaloisGroup_eq_of_finiteDimensional_of_ne_top`:
+  $`cd_p L = cd_p K` for $`L/K` finite and $`cd_p K < \infty`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §4.1, Prop. 10.
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §4.1, Prop. 10.
 * M. Artin, A. Grothendieck and J.-L. Verdier, *Théorie des topos et cohomologie étale des schémas
   (SGA 4), tome 3*, Lecture Notes in Mathematics 305, Exposé X, Théorème 2.1 and Corollaire 2.4.
 -/
@@ -67,9 +72,9 @@ universe u v
 
 variable (p : ℕ) {K L : Type u} [Field K] [Field L] [Algebra K L]
 
-/-- **A purely inseparable extension does not change the `p`-cohomological dimension**:
-`cd_p L = cd_p K` for `L/K` purely inseparable, as the two absolute Galois groups are isomorphic
-topological groups (`absoluteGaloisGroupMapOfAlgebraEquiv`). -/
+/-- *A purely inseparable extension does not change the {lean}`p`-cohomological dimension*:
+$`cd_p L = cd_p K` for $`L/K` purely inseparable, as the two absolute Galois groups are isomorphic
+topological groups ({name}`absoluteGaloisGroupMapOfAlgebraEquiv`). -/
 theorem cohomologicalDimensionAt_absoluteGaloisGroup_eq_of_isPurelyInseparable
     [IsPurelyInseparable K L] :
     cohomologicalDimensionAt.{v} p (Field.absoluteGaloisGroup L) =
@@ -78,9 +83,10 @@ theorem cohomologicalDimensionAt_absoluteGaloisGroup_eq_of_isPurelyInseparable
     (IsAlgClosed.lift : AlgebraicClosure K →ₐ[K] AlgebraicClosure L).toAlgebra
   cohomologicalDimensionAt_congr (absoluteGaloisGroupMapOfAlgebraEquiv K L)
 
-/-- `cd_p L` is the `p`-cohomological dimension of the subgroup of `Gal(Kˢ/K)` fixing the image of
-the separable closure of `K` in `L`, for an algebraic `L/K` and any `K`-embedding `σ` of that
-separable closure into `Kˢ`. -/
+/-- $`cd_p L` is the {lean}`p`-cohomological dimension of the subgroup of
+$`\operatorname{Gal}(K^s/K)` fixing the image of the separable closure of {lean}`K` in {lean}`L`,
+for an algebraic $`L/K` and any {lean}`K`-embedding {lean}`σ` of that separable closure into $`K^s`.
+-/
 private theorem cohomologicalDimensionAt_absoluteGaloisGroup_eq_fixingSubgroup
     [Algebra.IsAlgebraic K L] (σ : separableClosure K L →ₐ[K] SeparableClosure K) :
     cohomologicalDimensionAt.{u} p (Field.absoluteGaloisGroup L) =
@@ -90,9 +96,10 @@ private theorem cohomologicalDimensionAt_absoluteGaloisGroup_eq_fixingSubgroup
     cohomologicalDimensionAt_congr (absoluteGaloisGroupRestrictEquiv (separableClosure K L)),
     cohomologicalDimensionAt_congr (absoluteGaloisGroupEquivFixingSubgroup K _ σ)]
 
-/-- **The `p`-cohomological dimension does not increase along an algebraic extension**:
-`cd_p L ≤ cd_p K` for `L/K` algebraic. The absolute Galois group of `L` is that of the separable
-closure `Lₛ` of `K` in `L`, which is a closed subgroup of the absolute Galois group of `K`. -/
+/-- *The {lean}`p`-cohomological dimension does not increase along an algebraic extension*:
+$`cd_p L \le cd_p K` for $`L/K` algebraic. The absolute Galois group of {lean}`L` is that of the
+separable closure $`L_s` of {lean}`K` in {lean}`L`, which is a closed subgroup of the absolute
+Galois group of {lean}`K`. -/
 theorem cohomologicalDimensionAt_absoluteGaloisGroup_le_of_isAlgebraic [Algebra.IsAlgebraic K L] :
     cohomologicalDimensionAt.{u} p (Field.absoluteGaloisGroup L) ≤
       cohomologicalDimensionAt.{u} p (Field.absoluteGaloisGroup K) := by
@@ -101,11 +108,11 @@ theorem cohomologicalDimensionAt_absoluteGaloisGroup_le_of_isAlgebraic [Algebra.
     cohomologicalDimensionAt_congr (absoluteGaloisGroupRestrictEquiv K)]
   exact cohomologicalDimensionAt_le_of_isClosed (InfiniteGalois.fixingSubgroup_isClosed _)
 
-/-- **A finite extension has the same `p`-cohomological dimension when `cd_p K` is finite**:
-`cd_p L = cd_p K` for `L/K` finite and `cd_p K < ∞`. The absolute Galois group of `L` is that of
-the separable closure `Lₛ` of `K` in `L`, which is an open subgroup of the absolute Galois group of
-`K` because `Lₛ/K` is finite. The finiteness of `cd_p K` is needed: `cd₂ ℂ = 0` while
-`cd₂ ℝ = ∞`. -/
+/-- *A finite extension has the same {lean}`p`-cohomological dimension when $`cd_p K` is finite*:
+$`cd_p L = cd_p K` for $`L/K` finite and $`cd_p K < \infty`. The absolute Galois group of {lean}`L`
+is that of the separable closure $`L_s` of {lean}`K` in {lean}`L`, which is an open subgroup of the
+absolute Galois group of {lean}`K` because $`L_s/K` is finite. The finiteness of $`cd_p K` is
+needed: $`cd_2 \mathbb{C} = 0` while $`cd_2 \mathbb{R} = \infty`. -/
 theorem cohomologicalDimensionAt_absoluteGaloisGroup_eq_of_finiteDimensional_of_ne_top
     [FiniteDimensional K L]
     (h : cohomologicalDimensionAt.{u} p (Field.absoluteGaloisGroup K) ≠ ⊤) :

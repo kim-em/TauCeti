@@ -11,43 +11,46 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Inertia
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.TameInertia
 import Mathlib.FieldTheory.Normal.Closure
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abhyankar's lemma
 
-Let `F' / F` be a finite separable extension of function fields, `F₁` and `F₂` intermediate
-fields, and `P'` a place of the compositum `F₁ F₂` lying over `P₁` in `F₁`, `P₂` in `F₂` and `P`
-in `F`. If the residue field of `P` is perfect (for instance if the constant field is perfect)
-and the ramification index `e(P₁ ∣ P)` is prime to the characteristic, then
+Let $`F' / F` be a finite separable extension of function fields, $`F_1` and $`F_2` intermediate
+fields, and $`P'` a place of the compositum $`F_1 F_2` lying over $`P_1` in $`F_1`, $`P_2` in $`F_2`
+and $`P` in $`F`. If the residue field of $`P` is perfect (for instance if the constant field is
+perfect) and the ramification index $`e(P_1 \mid P)` is prime to the characteristic, then
 
-`e(P' ∣ P) = lcm (e(P₁ ∣ P), e(P₂ ∣ P))`.
+$`e(P' \mid P) = \operatorname{lcm}(e(P_1 \mid P), e(P_2 \mid P))`.
 
 This controls ramification in composita, for instance in towers of function fields built by
-successive composita; in particular a compositum of two extensions in which `P` has ramification
-index `1` again has ramification index `1` over `P`.
+successive composita; in particular a compositum of two extensions in which $`P` has ramification
+index $`1` again has ramification index $`1` over $`P`.
 
-The proof is group-theoretic. Embed everything in a finite Galois extension and let `I` be the
-inertia group of a place `Q` above `P'`. When the residue extension at `Q` is separable, the
-ramification index of `Q` over `F` is `|I|`, so the ramification index over `F` of the restriction
-of `Q` to an intermediate field `E` is the index in `I` of the elements fixing `E`
-(`TauCeti.Place.ramificationIdx_restrict_eq_relIndex`). The wild inertia group `I₁` is a normal
-`p`-subgroup of `I` with `I / I₁` cyclic of order prime to `p`; for such a group, the index of an
-intersection `A ⊓ B` is the least common multiple of the indices as soon as `[I : A]` is prime to
-`p` (`Subgroup.index_inf_eq_lcm_of_isCyclic_quotient`).
+The proof is group-theoretic. Embed everything in a finite Galois extension and let $`I` be the
+inertia group of a place $`Q` above $`P'`. When the residue extension at $`Q` is separable, the
+ramification index of $`Q` over $`F` is $`|I|`, so the ramification index over $`F` of the
+restriction of $`Q` to an intermediate field $`E` is the index in $`I` of the elements fixing $`E`
+({name}`TauCeti.Place.ramificationIdx_restrict_eq_relIndex`). The wild inertia group $`I_1` is a
+normal $`p`-subgroup of $`I` with $`I / I_1` cyclic of order prime to $`p`; for such a group, the
+index of an intersection $`A \sqcap B` is the least common multiple of the indices as soon as
+$`[I : A]` is prime to $`p` ({name}`Subgroup.index_inf_eq_lcm_of_isCyclic_quotient`).
 
 ## Main results
 
-* `TauCeti.Place.ramificationIdx_restrict_sup_of_isGalois`: **Abhyankar's lemma** for
+* {forward}`TauCeti.Place.ramificationIdx_restrict_sup_of_isGalois`: *Abhyankar's lemma* for
   intermediate fields of a finite Galois extension with separable residue extension.
-* `TauCeti.Place.ramificationIdx_restrict_sup`: **Abhyankar's lemma** for intermediate fields of
-  a finite separable extension, when the residue field of the place below is perfect (for instance
-  when the constant field is perfect, by `TauCeti.Place.perfectField_residueField`).
+* {forward}`TauCeti.Place.ramificationIdx_restrict_sup`: *Abhyankar's lemma* for intermediate fields
+  of a finite separable extension, when the residue field of the place below is perfect (for
+  instance when the constant field is perfect, by {name}`TauCeti.Place.perfectField_residueField`).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.9.1.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter IV, Corollaries 1–4 of
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter IV, Corollaries 1–4 of
   Proposition 7, for the structure of the inertia group.
 -/
 
@@ -66,16 +69,17 @@ section Galois
 variable [FiniteDimensional F F'] [IsGalois F F'] (Q : Place k F')
 variable [Algebra.IsSeparable (Q.restrict k F).ResidueField Q.ResidueField]
 
-/-- **Abhyankar's lemma in a Galois extension** (Stichtenoth, Theorem 3.9.1). Let `E₁` and `E₂` be
-intermediate fields of a finite Galois extension `F' / F` and `Q` a place of `F'` whose residue
-extension over `F` is separable. If the ramification index of `Q ∩ E₁` over `F` is nonzero in `k`,
-then the ramification index of `Q ∩ E₁ E₂` over `F` is the least common multiple of those of
-`Q ∩ E₁` and `Q ∩ E₂`.
+/-- *Abhyankar's lemma in a Galois extension* (Stichtenoth, Theorem 3.9.1). Let {lean}`E₁` and
+{lean}`E₂` be intermediate fields of a finite Galois extension $`F' / F` and {lean}`Q` a place of
+{lean}`F'` whose residue extension over {lean}`F` is separable. If the ramification index of
+$`Q \cap E_1` over {lean}`F` is nonzero in {lean}`k`, then the ramification index of
+$`Q \cap E_1 E_2` over {lean}`F` is the least common multiple of those of $`Q \cap E_1` and
+$`Q \cap E_2`.
 
-The hypothesis on `E₁` cannot be dropped. Over `F = 𝔽_p(x)`, the Artin–Schreier extensions
-`y₁ ^ p - y₁ = x` and `y₂ ^ p - y₂ = x ^ (p + 1)` are totally ramified of degree `p` at the pole
-of `x`, and so is every other subextension of degree `p` of their compositum, which is therefore
-totally ramified of degree `p ^ 2` there. -/
+The hypothesis on {lean}`E₁` cannot be dropped. Over $`F = \mathbb{F}_p(x)`, the Artin–Schreier
+extensions $`y_1^p - y_1 = x` and $`y_2^p - y_2 = x^{p + 1}` are totally ramified of degree $`p` at
+the pole of $`x`, and so is every other subextension of degree $`p` of their compositum, which is
+therefore totally ramified of degree $`p^2` there. -/
 theorem ramificationIdx_restrict_sup_of_isGalois (E₁ E₂ : IntermediateField F F')
     (h₁ : (ramificationIdx F (Q.restrict k E₁) : k) ≠ 0) :
     ramificationIdx F (Q.restrict k ↥(E₁ ⊔ E₂)) =
@@ -131,15 +135,16 @@ section Separable
 
 variable [FiniteDimensional F F'] [Algebra.IsSeparable F F']
 
-/-- **Abhyankar's lemma** (Stichtenoth, Theorem 3.9.1). Let `E₁` and `E₂` be intermediate fields
-of a finite separable extension `F' / F` of function fields, and `P'` a place of `F'` such that
-the residue field of the place `P` below it in `F` is perfect, for instance because `k` is perfect
-(`TauCeti.Place.perfectField_residueField`). If the ramification index of `P' ∩ E₁` over `P` is
-nonzero in `k`, then the ramification index of `P' ∩ E₁ E₂` over `P` is the least common multiple
-of those of `P' ∩ E₁` and `P' ∩ E₂`.
+/-- *Abhyankar's lemma* (Stichtenoth, Theorem 3.9.1). Let {lean}`E₁` and {lean}`E₂` be intermediate
+fields of a finite separable extension $`F' / F` of function fields, and {lean}`P'` a place of
+{lean}`F'` such that the residue field of the place $`P` below it in {lean}`F` is perfect, for
+instance because {lean}`k` is perfect ({name}`TauCeti.Place.perfectField_residueField`). If the
+ramification index of $`P' \cap E_1` over $`P` is nonzero in {lean}`k`, then the ramification index
+of $`P' \cap E_1 E_2` over $`P` is the least common multiple of those of $`P' \cap E_1` and
+$`P' \cap E_2`.
 
-In particular, if `P' ∩ E₁` and `P' ∩ E₂` have ramification index `1` over `P`, then so does
-`P' ∩ E₁ E₂`. -/
+In particular, if $`P' \cap E_1` and $`P' \cap E_2` have ramification index $`1` over $`P`, then so
+does $`P' \cap E_1 E_2`. -/
 theorem ramificationIdx_restrict_sup (hF : IsFunctionField k F) (P' : Place k F')
     [PerfectField (P'.restrict k F).ResidueField] (E₁ E₂ : IntermediateField F F')
     (h₁ : (ramificationIdx F (P'.restrict k E₁) : k) ≠ 0) :

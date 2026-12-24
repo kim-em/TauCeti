@@ -7,12 +7,15 @@ module
 
 import TauCeti.RingTheory.WittVector.Big.Verschiebung
 
+set_option doc.verso true
+
 /-!
 # Checks for the big Witt Verschiebung
 
-On the truncation set `Div(2) = {1, 2}`, the Verschiebung `V_2 : W_{Div(1)}(R) → W_{Div(2)}(R)`
-sends `(a)` to `(0, a)`. Over `ℤ` it is additive but not multiplicative: `V_2(1)` has ghost
-components `(0, 2)`, whereas its square has ghost components `(0, 4)`.
+On the truncation set $`\operatorname{Div}(2) = \{1, 2\}`, the Verschiebung
+$`V_2 : W_{\operatorname{Div}(1)}(R) \to W_{\operatorname{Div}(2)}(R)` sends $`(a)` to $`(0, a)`.
+Over $`\mathbb{Z}` it is additive but not multiplicative: $`V_2(1)` has ghost components $`(0, 2)`,
+whereas its square has ghost components $`(0, 4)`.
 -/
 
 open TauCeti BigWitt

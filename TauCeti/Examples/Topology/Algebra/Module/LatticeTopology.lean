@@ -9,17 +9,20 @@ public import TauCeti.NumberTheory.Padics.Basic
 public import TauCeti.NumberTheory.Padics.FractionField
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.LatticeTopology
 
-/-!
-# Checks: the lattice topology on `ℚ_p ⊗[ℤ_p] M`
+set_option doc.verso true
 
-For `ℤ_p ⊆ ℚ_p` and the powers of `p`, the hypotheses of the scalar-extension results about
-`TauCeti.latticeTopology` hold: `ℤ_p` is a neighbourhood of zero in `ℚ_p`
-(`PadicInt.range_algebraMap_mem_nhds_zero`), and `p ^ n → 0`
-(`PadicInt.zero_mem_closure_algebraMap_image_powers`).
-So for every `ℤ_p`-module `M` with a group topology, Hausdorff or not, `ℚ_p ⊗[ℤ_p] M` with the
-lattice topology is a topological `ℚ_p`-vector space with the universal property for continuous
-`ℤ_p`-linear maps from `M`, and a jointly continuous representation of a compact group on `M`
-gives one on `ℚ_p ⊗[ℤ_p] M`.
+/-!
+# Checks: the lattice topology on $`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} M`
+
+For $`\mathbb{Z}_p \subseteq \mathbb{Q}_p` and the powers of $`p`, the hypotheses of the
+scalar-extension results about {name}`TauCeti.latticeTopology` hold: $`\mathbb{Z}_p` is a
+neighbourhood of zero in $`\mathbb{Q}_p` ({name}`PadicInt.range_algebraMap_mem_nhds_zero`), and
+$`p^n \to 0` ({name}`PadicInt.zero_mem_closure_algebraMap_image_powers`). So for every
+$`\mathbb{Z}_p`-module $`M` with a group topology, Hausdorff or not,
+$`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} M` with the lattice topology is a topological
+$`\mathbb{Q}_p`-vector space with the universal property for continuous $`\mathbb{Z}_p`-linear maps
+from $`M`, and a jointly continuous representation of a compact group on $`M` gives one on
+$`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} M`.
 -/
 
 public section

@@ -7,18 +7,20 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.TaylorProduct.Graded
 
+set_option doc.verso true
+
 /-!
 # The Taylor graded equivalence: reference values
 
-The Taylor graded equivalence `P_{R,N} / P_{R,N+1} ≃ ∏_{m ∣ N} A_m(R)` reads off, in each order `m`
-dividing `N`, the coefficient of `u ^ (N / m - 1)`, whose weight `m (N / m)` is `N`. A constant in
-order one has weight one, a constant in order two has weight two, and the coefficient of `u` in
-order two has weight four. Each lies in the filtration step of its weight and maps to itself in the
-component of its order.
+The Taylor graded equivalence $`P_{R,N} / P_{R,N+1} \simeq \prod_{m \mid N} A_m(R)` reads off, in
+each order $`m` dividing $`N`, the coefficient of $`u^{N / m - 1}`, whose weight $`m(N / m)` is
+$`N`. A constant in order one has weight one, a constant in order two has weight two, and the
+coefficient of $`u` in order two has weight four. Each lies in the filtration step of its weight and
+maps to itself in the component of its order.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, §5.1, (308)–(309), p. 61.
 -/
 

@@ -9,6 +9,8 @@ public import TauCeti.FieldTheory.FunctionField.Place.Basic
 public import TauCeti.FieldTheory.FunctionField.ConstantField
 import Mathlib.FieldTheory.FinTrdeg
 
+set_option doc.verso true
+
 /-!
 # A rational place forces exact constants
 
@@ -22,7 +24,7 @@ algebraic over the base.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.1 and Corollary 3.9.7.
 -/
 
@@ -32,8 +34,8 @@ namespace TauCeti.Place
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **The degree of every place is divisible by the degree of the field of constants**: the
-residue field is an algebra over `algebraicClosure k F`, which is regular at every place. -/
+/-- *The degree of every place is divisible by the degree of the field of constants*: the
+residue field is an algebra over {lean}`algebraicClosure k F`, which is regular at every place. -/
 theorem finrank_algebraicClosure_dvd_degree (P : Place k F) :
     Module.finrank k (algebraicClosure k F) ∣ P.degree := by
   let : Algebra (algebraicClosure k F) P.integers :=
@@ -49,8 +51,8 @@ theorem finrank_algebraicClosure_dvd_degree (P : Place k F) :
   rw [P.degree_eq_finrank, ← Module.finrank_mul_finrank k (algebraicClosure k F) P.ResidueField]
   exact dvd_mul_right _ _
 
-/-- If `F / k` has a rational place, every element of `F` algebraic over `k` belongs to `k`.
-No function-field or separability hypothesis is needed. -/
+/-- If $`F / k` has a rational place, every element of {lean}`F` algebraic over {lean}`k` belongs to
+{lean}`k`. No function-field or separability hypothesis is needed. -/
 theorem isIntegrallyClosedIn_of_degree_eq_one (P : Place k F) (hP : P.degree = 1) :
     IsIntegrallyClosedIn k F := by
   rw [TauCeti.isIntegrallyClosedIn_iff_forall_isAlgebraic]
@@ -67,8 +69,9 @@ theorem isIntegrallyClosedIn_of_degree_eq_one (P : Place k F) (hP : P.degree = 1
 
 universe u u' v'
 
-/-- If `F' / k` is a function field and `F'` has a place over `k'`, then it is a function field
-over `k'`: the existence of a place forces `k'` to be algebraic over `k`. -/
+/-- If $`F' / k` is a function field and {lean}`F'` has a place over {lean}`k'`, then it is a
+function field over {lean}`k'`: the existence of a place forces {lean}`k'` to be algebraic over
+{lean}`k`. -/
 theorem isFunctionField_of_place {k : Type u} {k' : Type u'} {F' : Type v'}
     [Field k] [Field k'] [Field F'] [Algebra k k'] [Algebra k F'] [Algebra k' F']
     [IsScalarTower k k' F'] (hFk : IsFunctionField k F') (P' : Place k' F') :

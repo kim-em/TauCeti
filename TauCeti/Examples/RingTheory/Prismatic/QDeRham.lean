@@ -10,22 +10,26 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.Algebra.Ring.QInteger
 import TauCeti.RingTheory.PowerSeries.QInteger
 import TauCeti.RingTheory.Polynomial.QInteger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the ideal of the `q`-de Rham prism
+# Checks for the ideal of the {forward (full := TauCeti.Examples.QDeRham.q)}`q`-de Rham prism
 
-The `q`-de Rham prism is `ℤ_p⟦q - 1⟧` with `φ(q) = q ^ p` and ideal `([p]_q)`. Writing `t = q - 1`
-for the variable of `ℤ_[p]⟦t⟧`, so that `q = 1 + t`:
+The {forward (full := TauCeti.Examples.QDeRham.q)}`q`-de Rham prism is $`\mathbb{Z}_p[[q - 1]]` with
+$`\varphi(q) = q^p` and ideal $`([p]_q)`. Writing $`t = q - 1` for the variable of
+$`\mathbb{Z}_p[[t]]`, so that $`q = 1 + t`:
 
-* in `ℤ[X]` with `q = X`, `[p]_q` is the `p`-th cyclotomic polynomial;
-* `[p]_q` has constant coefficient `p`, so `([p]_q) ≠ (q - 1)`;
-* `p ∈ ([p]_q, [p]_{q ^ p})`, the condition `p ∈ I + φ(I) A` for `I = ([p]_q)`;
-* `p ∉ (q - 1, q ^ p - 1)`, so the same condition fails for `I = (q - 1)`, and `(q - 1)` is not
-  the ideal of a prism.
+* in $`\mathbb{Z}[X]` with $`q = X`, $`[p]_q` is the $`p`-th cyclotomic polynomial;
+* $`[p]_q` has constant coefficient $`p`, so $`([p]_q) \ne (q - 1)`;
+* $`p \in ([p]_q, [p]_{q^p})`, the condition $`p \in I + \varphi(I) A` for $`I = ([p]_q)`;
+* $`p \notin (q - 1, q^p - 1)`, so the same condition fails for $`I = (q - 1)`, and $`(q - 1)` is
+  not the ideal of a prism.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Prisms and prismatic cohomology*, Ann. of Math. 196 (2022),
+* B. Bhatt and P. Scholze, _Prisms and prismatic cohomology_, Ann. of Math. 196 (2022),
   Example 1.3, Example 2.20 (2), Lemma 2.25, Lemma 3.1 and Notation 16.1.
 -/
 
@@ -41,15 +45,16 @@ variable (p : ℕ) [hp : Fact p.Prime]
 example : qInteger (Polynomial.X : ℤ[X]) p = cyclotomic p ℤ :=
   qInteger_X_eq_cyclotomic p
 
-/-- The element `q = 1 + t` of `ℤ_[p]⟦t⟧`, so that `t = q - 1`. -/
+/-- The element $`q = 1 + t` of $`\mathbb{Z}_p[[t]]`, so that $`t = q - 1`. -/
 noncomputable abbrev q : PowerSeries ℤ_[p] := 1 + PowerSeries.X
 
-/-- `p` is not a multiple of `t = q - 1` in `ℤ_[p]⟦t⟧`. -/
+/-- {lean}`p` is not a multiple of $`t = q - 1` in $`\mathbb{Z}_p[[t]]`. -/
 theorem natCast_notMem_span_X : (p : PowerSeries ℤ_[p]) ∉ Ideal.span {PowerSeries.X} := by
   rw [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff, map_natCast]
   exact_mod_cast hp.out.ne_zero
 
-/-- **`([p]_q) ≠ (q - 1)`** in `ℤ_[p]⟦q - 1⟧`: `[p]_q` has constant coefficient `p ≠ 0`. -/
+/-- *$`([p]_q) \ne (q - 1)`* in $`\mathbb{Z}_p[[q - 1]]`: $`[p]_q` has constant coefficient
+$`p \ne 0`. -/
 theorem span_qInteger_ne_span_sub_one :
     Ideal.span {qInteger (q p) p} ≠ Ideal.span {q p - 1} := by
   intro h
@@ -59,12 +64,12 @@ theorem span_qInteger_ne_span_sub_one :
   rw [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff, constantCoeff_qInteger_one_add_X] at hmem
   exact hp.out.ne_zero (by exact_mod_cast hmem)
 
-/-- **`p ∈ ([p]_q, [p]_{q ^ p})`** in `ℤ_[p]⟦q - 1⟧`: the condition `p ∈ I + φ(I) A` for
+/-- *`p ∈ ([p]_q, [p]_{q ^ p})`* in `ℤ_[p]⟦q - 1⟧`: the condition `p ∈ I + φ(I) A` for
 `I = ([p]_q)` and `φ(q) = q ^ p`. -/
 example : (p : PowerSeries ℤ_[p]) ∈ Ideal.span {qInteger (q p) p, qInteger (q p ^ p) p} :=
   natCast_mem_span_qInteger_qInteger_pow (q p) p
 
-/-- **`(q - 1)` is not the ideal of a prism**: `p ∉ (q - 1) + φ(q - 1) A = (q - 1, q ^ p - 1)`,
+/-- *`(q - 1)` is not the ideal of a prism*: `p ∉ (q - 1) + φ(q - 1) A = (q - 1, q ^ p - 1)`,
 as `q ^ p - 1 = [p]_q (q - 1)`. -/
 example : (p : PowerSeries ℤ_[p]) ∉ Ideal.span {q p - 1} ⊔ Ideal.span {q p ^ p - 1} := by
   have hX : q p - 1 = PowerSeries.X := by simp [q]

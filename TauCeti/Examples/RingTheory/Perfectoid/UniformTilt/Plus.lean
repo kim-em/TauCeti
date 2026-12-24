@@ -10,22 +10,26 @@ public import TauCeti.NumberTheory.Padics.Complex.Basic
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Plus
 public import Mathlib.Algebra.CharP.Quotient
 
+set_option doc.verso true
+
 /-!
 # Examples of the integral tilt
 
-These examples test the integral tilt `B♭⁺ = lim_{x ↦ x ^ p} B°` of `B = ℂ_p` and its comparison
-`B♭⁺ ≃+* PreTilt B° p` with Mathlib's tilt, for a pseudouniformiser `ϖ` of `ℂ_p` with compatible
-`p`-power roots `ϖ ^ (1 / p ^ n)`, which exists as `ℂ_p` is perfectoid:
+These examples test the integral tilt $`B^{\flat+} = \lim_{x \mapsto x^p} B^\circ` of
+$`B = \mathbb{C}_p` and its comparison $`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^\circ, p)`
+with Mathlib's tilt, for a pseudouniformiser $`\varpi` of $`\mathbb{C}_p` with compatible $`p`-power
+roots $`\varpi^{1 / p^n}`, which exists as $`\mathbb{C}_p` is perfectoid:
 
-* the element `ϖ♭ = (ϖ ^ (1 / p ^ n))ₙ` of the tilt lies in the integral tilt;
-* the element `ϖ♭⁻¹ = (ϖ ^ (-1 / p ^ n))ₙ` does not, its zeroth coordinate `ϖ⁻¹` not being
-  power-bounded, so the integral tilt is a proper subring of the tilt;
-* the zeroth coordinate of the image of `ϖ♭` in `PreTilt B° p = lim_{x ↦ x ^ p} B° ⧸ p` is the
-  class of `ϖ`, which is nonzero, as `ϖ ^ p ∣ p` forces `‖p‖ < ‖ϖ‖`.
+* the element $`\varpi^\flat = (\varpi^{1 / p^n})_n` of the tilt lies in the integral tilt;
+* the element $`(\varpi^\flat)^{-1} = (\varpi^{-1 / p^n})_n` does not, its zeroth coordinate
+  $`\varpi^{-1}` not being power-bounded, so the integral tilt is a proper subring of the tilt;
+* the zeroth coordinate of the image of $`\varpi^\flat` in
+  $`\operatorname{PreTilt}(B^\circ, p) = \lim_{x \mapsto x^p} B^\circ / p` is the class of
+  $`\varpi`, which is nonzero, as $`\varpi^p \mid p` forces $`\|p\| < \|\varpi\|`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.10.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.10.
 -/
 
 public section
@@ -36,16 +40,17 @@ namespace TauCeti.Examples.UniformTiltPlus
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- `p` is topologically nilpotent in `ℂ_p`, as `‖p‖ < 1`. -/
+/-- {lean}`p` is topologically nilpotent in $`\mathbb{C}_p`, as $`\|p\| < 1`. -/
 local instance : Fact (IsTopologicallyNilpotent (p : ℂ_[p])) :=
   ⟨tendsto_pow_atTop_nhds_zero_of_norm_lt_one (PadicComplex.norm_p_lt_one p)⟩
 
-/-- The power-bounded subring of `ℂ_p` is a ring of integral elements. -/
+/-- The power-bounded subring of $`\mathbb{C}_p` is a ring of integral elements. -/
 theorem isRingOfIntegralElements_padicComplex :
     IsRingOfIntegralElements (powerBoundedSubring ℂ_[p]) := by
   simpa only [Pair.powerBounded_plus] using (Pair.powerBounded ℂ_[p]).isRingOfIntegralElements
 
-/-- `ℂ_p° ⧸ p` has characteristic `p`, as `p` is not a unit of `ℂ_p°`. -/
+/-- $`\mathbb{C}_p^\circ / p` has characteristic {lean}`p`, as {lean}`p` is not a unit of
+$`\mathbb{C}_p^\circ`. -/
 local instance : CharP (powerBoundedSubring ℂ_[p] ⧸ Ideal.span {(p : powerBoundedSubring ℂ_[p])})
     p :=
   CharP.quotient _ p fun ⟨u, hu⟩ ↦ by
@@ -60,7 +65,7 @@ local instance : CharP (powerBoundedSubring ℂ_[p] ⧸ Ideal.span {(p : powerBo
     have := PadicComplex.norm_p_lt_one p
     nlinarith [norm_nonneg (p : ℂ_[p])]
 
-/-- `ℂ_p°` is `p`-adically complete. -/
+/-- $`\mathbb{C}_p^\circ` is {lean}`p`-adically complete. -/
 local instance :
     IsAdicComplete (Ideal.span {(p : powerBoundedSubring ℂ_[p])}) (powerBoundedSubring ℂ_[p]) :=
   IsUniform.isAdicComplete_span_singleton _ <| by
@@ -69,13 +74,14 @@ local instance :
 
 variable (ϖ : PseudoUniformizerRoots p ℂ_[p])
 
-/-- `ϖ♭ = (ϖ ^ (1 / p ^ n))ₙ` lies in the integral tilt. -/
+/-- $`\varpi^\flat = (\varpi^{1 / p^n})_n` lies in the integral tilt. -/
 theorem mk_root_mem_plusSubring : uniformTilt.mk ϖ.root ϖ.root_succ_pow ∈
     uniformTilt.plusSubring p (isRingOfIntegralElements_padicComplex p) := by
   rw [uniformTilt.mem_plusSubring_iff_coeff_zero, uniformTilt.coeff_mk, ← ϖ.coe_rootPB]
   exact (ϖ.rootPB 0).property
 
-/-- `ϖ♭⁻¹ = (ϖ ^ (-1 / p ^ n))ₙ` does not lie in the integral tilt: `‖ϖ⁻¹‖ > 1`. -/
+/-- $`(\varpi^\flat)^{-1} = (\varpi^{-1 / p^n})_n` does not lie in the integral tilt:
+$`\|\varpi^{-1}\| > 1`. -/
 theorem mk_inv_root_not_mem_plusSubring :
     uniformTilt.mk (fun n ↦ (ϖ.root n)⁻¹) (fun n ↦ by rw [inv_pow, ϖ.root_succ_pow]) ∉
       uniformTilt.plusSubring p (isRingOfIntegralElements_padicComplex p) := by
@@ -84,7 +90,8 @@ theorem mk_inv_root_not_mem_plusSubring :
   obtain ⟨h0, h1⟩ := isPseudoUniformizer_iff_norm_lt_one.mp ϖ.isPseudoUniformizer_root_zero
   exact (one_lt_inv₀ (norm_pos_iff.mpr h0)).mpr h1
 
-/-- The zeroth coordinate of the image of `ϖ♭` in `PreTilt ℂ_p° p`, the class of `ϖ` modulo `p`, is
+/-- The zeroth coordinate of the image of $`\varpi^\flat` in
+$`\operatorname{PreTilt}(\mathbb{C}_p^\circ, p)`, the class of {lean}`ϖ` modulo {lean}`p`, is
 nonzero. -/
 theorem coeff_zero_plusEquiv_mk_root_ne_zero :
     Perfection.coeff _ p 0 (uniformTilt.plusEquiv (isRingOfIntegralElements_padicComplex p)

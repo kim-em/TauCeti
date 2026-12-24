@@ -11,17 +11,21 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of the hyperbola `x y = r` over a finite field
+# Points of the hyperbola $`x y = r` over a finite field
 
-Over a finite field `F` with `q` elements, the equation `x y = r` has `q - 1` solutions when
-`r ≠ 0`, one for each nonzero `x`, and `2 q - 1` solutions when `r = 0`, the union of the two
-coordinate axes. Both cases are recorded together as `q - 1 + (if r = 0 then q else 0)`
-(`TauCeti.FiniteField.ncard_setOf_fst_mul_snd_eq`), the form in which the count is summed over a
-family of right-hand sides. For instance, a `2 × 2` matrix of determinant one and trace `t` with
-diagonal `(a, t - a)` has off-diagonal entries `b, c` with `b c = a (t - a) - 1`, so summing over
-`a` counts the elements of `SL₂(𝔽_q)` of a given trace.
+Over a finite field $`F` with $`q` elements, the equation $`x y = r` has $`q - 1` solutions when
+$`r \ne 0`, one for each nonzero $`x`, and $`2 q - 1` solutions when $`r = 0`, the union of the two
+coordinate axes. Both cases are recorded together as
+{forward_lean}`q - 1 + (if r = 0 then q else 0)`
+({forward}`TauCeti.FiniteField.ncard_setOf_fst_mul_snd_eq`), the form in which the count is summed
+over a family of right-hand sides. For instance, a $`2 \times 2` matrix of determinant one and trace
+$`t` with diagonal $`(a, t - a)` has off-diagonal entries $`b, c` with $`b c = a (t - a) - 1`, so
+summing over $`a` counts the elements of $`\operatorname{SL}_2(\mathbb{F}_q)` of a given trace.
 -/
 
 public section
@@ -30,9 +34,9 @@ namespace TauCeti.FiniteField
 
 variable {F : Type*} [Field F]
 
-/-- **Points of the hyperbola `x y = r` over a finite field `F`.** There are `q - 1` of them when
-`r ≠ 0` and `2 q - 1` when `r = 0`, where `q = Nat.card F`. For an infinite field both sides
-vanish. -/
+/-- *Points of the hyperbola $`x y = r` over a finite field {lean}`F`.* There are $`q - 1` of them
+when $`r \ne 0` and $`2 q - 1` when $`r = 0`, where {forward_lean}`q = Nat.card F`. For an infinite
+field both sides vanish. -/
 theorem ncard_setOf_fst_mul_snd_eq [DecidableEq F] (r : F) :
     {p : F × F | p.1 * p.2 = r}.ncard = Nat.card F - 1 + if r = 0 then Nat.card F else 0 := by
   rcases finite_or_infinite F with hF | hF

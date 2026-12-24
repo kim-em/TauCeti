@@ -8,15 +8,17 @@ module
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.RingTheory.PowerSeries.Entire.Resultant
 
+set_option doc.verso true
+
 /-!
 # Examples of entire division and entire resultants
 
-Over an arbitrary complete normed commutative ring `R`, which may have nilpotents:
+Over an arbitrary complete normed commutative ring $`R`, which may have nilpotents:
 
-* dividing `X³` by `X² + a X + b` gives quotient `X - a` and remainder `(a² - b) X + a b`;
-* `Res(X², a + b X) = a²`;
-* `Res(1, F) = 1` for every `F`, including `F = 0`, while `Res(P, 0) = Res(P, P) = 0` for monic
-  `P` of positive degree.
+* dividing $`X^3` by $`X^2 + a X + b` gives quotient $`X - a` and remainder $`(a^2 - b) X + a b`;
+* $`\operatorname{Res}(X^2, a + b X) = a^2`;
+* $`\operatorname{Res}(1, F) = 1` for every $`F`, including $`F = 0`, while
+  $`\operatorname{Res}(P, 0) = \operatorname{Res}(P, P) = 0` for monic $`P` of positive degree.
 -/
 
 open Polynomial

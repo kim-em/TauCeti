@@ -11,15 +11,18 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.IsAlgClosed
 public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.Basic
 public import TauCeti.RingTheory.WittVector.ArtinSchreier.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for algebraically closed tilts
 
-The tilt of `ℂ_p` is algebraically closed; this is found by instance search from the perfectoid
-structure of `ℂ_p`. In particular the Artin–Schreier equations `x ^ p - x = t` are solvable in it.
-For a complete algebraically closed nonarchimedean field `C` in which `p` is topologically
-nilpotent, the tilt `O_C♭ = PreTilt O_C p` of its valuation ring is absolutely integrally closed,
-so the fraction field `C♭` of `O_C♭` is algebraically closed, and the Artin–Schreier–Witt
-equations `φ(c) - ξ ^ n * c = x` are solvable in `A_inf = W(O_C♭)`.
+The tilt of $`\mathbb{C}_p` is algebraically closed; this is found by instance search from the
+perfectoid structure of $`\mathbb{C}_p`. In particular the Artin–Schreier equations $`x^p - x = t`
+are solvable in it. For a complete algebraically closed nonarchimedean field $`C` in which $`p` is
+topologically nilpotent, the tilt $`O_C^\flat = \operatorname{PreTilt}(O_C, p)` of its valuation
+ring is absolutely integrally closed, so the fraction field $`C^\flat` of $`O_C^\flat` is
+algebraically closed, and the Artin–Schreier–Witt equations $`\varphi(c) - \xi^n \cdot c = x` are
+solvable in $`A_{\inf} = W(O_C^\flat)`.
 -/
 
 public section

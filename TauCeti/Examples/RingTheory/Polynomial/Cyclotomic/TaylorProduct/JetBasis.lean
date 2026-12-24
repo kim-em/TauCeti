@@ -7,15 +7,18 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.TaylorProduct.JetBasis
 
+set_option doc.verso true
+
 /-!
 # The jet basis of the finite Taylor quotients: reference values
 
-At precision three the jet basis consists of the classes of `1` in order one, `1` in order two and
-`u` in order one. At precision four, the two basis vectors in order three are the classes of `1` and
-of the universal root `z_3`. The rank `N (N - 1) / 2` is `0`, `1` and `3` for `N = 1, 2, 3`.
+At precision three the jet basis consists of the classes of $`1` in order one, $`1` in order two and
+$`u` in order one. At precision four, the two basis vectors in order three are the classes of $`1`
+and of the universal root $`z_3`. The rank $`N(N - 1) / 2` is $`0`, $`1` and $`3` for
+$`N = 1, 2, 3`.
 
-A monomial of weight `N` belongs to the graded piece at `N`, not to precision `N`: the collection
-with `u` in order two, of weight four, is zero at precision four and a basis vector at precision
+A monomial of weight $`N` belongs to the graded piece at $`N`, not to precision $`N`: the collection
+with $`u` in order two, of weight four, is zero at precision four and a basis vector at precision
 five. In Mathlib's convention every module over the zero ring has rank one, so the rank formula
 needs a nontrivial ring.
 -/
@@ -26,7 +29,8 @@ open Polynomial TauCeti TaylorProduct
 
 namespace TauCeti.Examples
 
-/-- At precision three the jet basis is `1` in order one, `1` in order two and `u` in order one. -/
+/-- At precision three the jet basis is $`1` in order one, $`1` in order two and $`u` in order one.
+-/
 theorem jetBasis_three (R : Type*) [CommRing R] :
     jetBasis R 3 ⟨(1, 0, 0), by simp⟩ = Ideal.Quotient.mk _ (Pi.single 1 1 : TaylorProduct R) ∧
     jetBasis R 3 ⟨(2, 0, 0), by simp⟩ = Ideal.Quotient.mk _ (Pi.single 2 1 : TaylorProduct R) ∧

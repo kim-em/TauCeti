@@ -9,27 +9,34 @@ public import TauCeti.FieldTheory.FunctionField.Place.Completion.Extension
 public import TauCeti.FieldTheory.FunctionField.Place.Adic
 public import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic and affine-model completions
 
-The intrinsic completion at a place whose valuation agrees with that of a height-one prime `p` of a
-Dedekind domain `R` with fraction field `F` is canonically `p.adicCompletion F`
-(`TauCeti.Place.completionEquivAdicCompletionOfValuationEq`, requiring no `k`-algebra structure on
-`R`). The continuous `k`-algebra equivalence preserves the valuation, restricts to a continuous
-ring equivalence of completed valuation rings
-(`TauCeti.Place.completionIntegersRingEquivAdicCompletionIntegersOfValuationEq`), upgrades to a
-`k`-algebra equivalence when `R` is a `k`-algebra, identifies maximal ideals and residue fields,
-and commutes with completed field extensions
-(`TauCeti.Place.completionEquivAdicCompletionOfValuationEq_completionExtension`).
+The intrinsic completion at a place whose valuation agrees with that of a height-one prime $`p` of a
+Dedekind domain $`R` with fraction field $`F` is canonically
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletion` of $`p` with field $`F`
+({forward}`TauCeti.Place.completionEquivAdicCompletionOfValuationEq`, requiring no $`k`-algebra
+structure on $`R`). The continuous $`k`-algebra equivalence preserves the valuation, restricts to a
+continuous ring equivalence of completed valuation rings
+({forward}`TauCeti.Place.completionIntegersRingEquivAdicCompletionIntegersOfValuationEq`), upgrades
+to a $`k`-algebra equivalence when $`R` is a $`k`-algebra, identifies maximal ideals and residue
+fields, and commutes with completed field extensions
+({forward}`TauCeti.Place.completionEquivAdicCompletionOfValuationEq_completionExtension`).
 
-The field comparison uses Mathlib's `HeightOneSpectrum.adicCompletion.equiv` and
-`adicCompletion.uniformEquiv`; the residue comparison uses
-`IsLocalRing.ResidueField.mapAlgEquiv`. No finiteness assumption on the residue fields is needed.
+The field comparison uses Mathlib's
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion.equiv)}`HeightOneSpectrum.adicCompletion.equiv`
+and
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletion.uniformEquiv)}`adicCompletion.uniformEquiv`;
+the residue comparison uses {name}`IsLocalRing.ResidueField.mapAlgEquiv`. No finiteness assumption
+on the residue fields is needed.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section I.7.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section I.7.
 -/
 
 public section
@@ -84,7 +91,7 @@ section ValuationEq
 variable (P : Place k F) (hP : P.valuation = p.valuation F)
 
 /-- The completion of a place with the Dedekind model's valuation is its adic completion, over the
-constants `k` (with no `k`-algebra assumption on `R`). -/
+constants {lean}`k` (with no {lean}`k`-algebra assumption on {lean}`R`). -/
 def completionEquivAdicCompletionOfValuationEq : P.Completion ≃A[k] p.adicCompletion F where
   toAlgEquiv := AlgEquiv.ofCommutes (e := completionAdicRingEquiv F p _ hP) fun c ↦ by
     rw [← P.completionEmbedding.commutes, completionEmbedding_apply,
@@ -132,28 +139,29 @@ theorem completionEquivAdicCompletionOfValuationEq_mem_integers_iff (x : P.Compl
     valuation_completionEquivAdicCompletionOfValuationEq, mem_integers_iff]
 
 /-- The ring equivalence of completed valuation rings induced by
-`completionEquivAdicCompletionOfValuationEq`, requiring no `k`-algebra structure on `R`. -/
+{name}`completionEquivAdicCompletionOfValuationEq`, requiring no {lean}`k`-algebra structure on
+{lean}`R`. -/
 def completionIntegersRingEquivAdicCompletionIntegersOfValuationEq :
     P.completionPlace.integers ≃+* p.adicCompletionIntegers F :=
   (completionEquivAdicCompletionOfValuationEq k F p P hP).toAlgEquiv.toRingEquiv.restrict
     P.completionPlace.integers (p.adicCompletionIntegers F)
     fun x ↦ (completionEquivAdicCompletionOfValuationEq_mem_integers_iff k F p P hP x).symm
 
-/-- `completionIntegersRingEquivAdicCompletionIntegersOfValuationEq` is the restriction of
-`completionEquivAdicCompletionOfValuationEq`. -/
+/-- {name}`completionIntegersRingEquivAdicCompletionIntegersOfValuationEq` is the restriction of
+{name}`completionEquivAdicCompletionOfValuationEq`. -/
 @[simp]
 theorem completionIntegersRingEquivAdicCompletionIntegersOfValuationEq_apply
     (x : P.completionPlace.integers) :
     (completionIntegersRingEquivAdicCompletionIntegersOfValuationEq k F p P hP x :
         p.adicCompletion F) = completionEquivAdicCompletionOfValuationEq k F p P hP x := (rfl)
 
-/-- `completionIntegersRingEquivAdicCompletionIntegersOfValuationEq` is continuous. -/
+/-- {name}`completionIntegersRingEquivAdicCompletionIntegersOfValuationEq` is continuous. -/
 theorem continuous_completionIntegersRingEquivAdicCompletionIntegersOfValuationEq :
     Continuous (completionIntegersRingEquivAdicCompletionIntegersOfValuationEq k F p P hP) :=
   ((completionEquivAdicCompletionOfValuationEq k F p P hP).continuous.comp
     continuous_subtypeVal).subtype_mk _
 
-/-- The inverse of `completionIntegersRingEquivAdicCompletionIntegersOfValuationEq` is
+/-- The inverse of {name}`completionIntegersRingEquivAdicCompletionIntegersOfValuationEq` is
 continuous. -/
 theorem continuous_completionIntegersRingEquivAdicCompletionIntegersOfValuationEq_symm :
     Continuous (completionIntegersRingEquivAdicCompletionIntegersOfValuationEq k F p P hP).symm :=
@@ -267,8 +275,9 @@ theorem completionResidueFieldEquivAdicCompletionIntegers_apply_algebraMap
   rw [residueFieldAlgEquivAdicCompletionIntegers_apply]
   exact (p.residueFieldEquivAdicCompletionIntegers_apply_mk (K := F) r).symm
 
-/-- The affine-model residue equivalence is the composite of `quotientAlgEquivResidueFieldOfPrime`,
-`residueFieldEquivCompletion`, and `completionResidueFieldEquivAdicCompletionIntegers`. -/
+/-- The affine-model residue equivalence is the composite of
+{name}`quotientAlgEquivResidueFieldOfPrime`, {name}`residueFieldEquivCompletion`, and
+{name}`completionResidueFieldEquivAdicCompletionIntegers`. -/
 theorem residueFieldAlgEquivAdicCompletionIntegers_eq_trans :
     residueFieldAlgEquivAdicCompletionIntegers (K := F) k (v := p) =
       (quotientAlgEquivResidueFieldOfPrime k F p).trans
@@ -294,8 +303,8 @@ variable {k k' F F' R B : Type*} [Field k] [Field k'] [Field F] [Field F']
   (P : Place k F) (P' : Place k' F') (hP : P'.restrict k F = P)
   (hv : P.valuation = v.valuation F) (hw : P'.valuation = w.valuation F')
 
-/-- `completionEquivAdicCompletionOfValuationEq` intertwines `Place.completionExtension` with
-`HeightOneSpectrum.adicCompletionExtension`, even when the constant field grows. -/
+/-- {name}`completionEquivAdicCompletionOfValuationEq` intertwines {name}`Place.completionExtension`
+with {name}`HeightOneSpectrum.adicCompletionExtension`, even when the constant field grows. -/
 theorem completionEquivAdicCompletionOfValuationEq_completionExtension (x : P.Completion) :
     completionEquivAdicCompletionOfValuationEq k' F' w P' hw (P.completionExtension P' hP x) =
       v.adicCompletionExtension F F' w
@@ -317,8 +326,10 @@ theorem completionEquivAdicCompletionOfValuationEq_completionExtension (x : P.Co
   exact ((RingEquiv.symm_apply_eq eL.toRingEquiv).mp (congrArg (fun g : _ →+* _ ↦ g x) hf)).symm
 
 open scoped AdicCompletionExtension in
-/-- Naturality of `completionEquivAdicCompletionOfValuationEq` with `completionExtensionAlgebra`
-and `adicCompletionExtensionAlgebra`. -/
+/-- Naturality of {name}`completionEquivAdicCompletionOfValuationEq` with
+{name}`completionExtensionAlgebra` and
+{name (full := IsDedekindDomain.HeightOneSpectrum.adicCompletionExtensionAlgebra)}`adicCompletionExtensionAlgebra`.
+-/
 theorem algebraMap_comp_completionEquivAdicCompletionOfValuationEq :
     letI := P.completionExtensionAlgebra P' hP
     (algebraMap (v.adicCompletion F) (w.adicCompletion F')).comp

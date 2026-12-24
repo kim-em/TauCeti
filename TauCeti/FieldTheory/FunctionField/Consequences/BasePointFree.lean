@@ -7,50 +7,54 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Consequences.Clifford
 public import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-point-free divisors
 
-A divisor `D` of a function field `F / k` is *base-point-free* when no place is a base point of
-its complete linear system: removing any place `P` lowers the dimension, `ℓ(D - P) < ℓ(D)`.
-Equivalently, at every place `P` some function `f ∈ L(D)` has the exact pole order `D(P)`, that
-is `ord_P f = -D(P)`. The places of every degree are tested, not only the rational ones.
-Geometrically, these are the complete linear systems that define a morphism from the curve of `F`
-to projective space; base-point-freeness is the condition preceding very ampleness, and the input
-needed for the canonical map.
+A divisor $`D` of a function field $`F / k` is _base-point-free_ when no place is a base point of
+its complete linear system: removing any place $`P` lowers the dimension,
+$`\mathcal{l}(D - P) < \mathcal{l}(D)`. Equivalently, at every place $`P` some function
+$`f \in L(D)` has the exact pole order $`D(P)`, that is $`\operatorname{ord}_P f = -D(P)`. The
+places of every degree are tested, not only the rational ones. Geometrically, these are the complete
+linear systems that define a morphism from the curve of $`F` to projective space;
+base-point-freeness is the condition preceding very ampleness, and the input needed for the
+canonical map.
 
 This file proves the two standard sufficient conditions:
 
-* a divisor of degree at least `2g` is base-point-free (Hartshorne, Corollary IV.3.2(a));
-* in genus `g ≥ 1` a canonical divisor is base-point-free (Hartshorne, Lemma IV.5.1, states it
-  for `g ≥ 2` over an algebraically closed field; in genus one the canonical class is `0`).
+* a divisor of degree at least $`2g` is base-point-free (Hartshorne, Corollary IV.3.2(a));
+* in genus $`g \ge 1` a canonical divisor is base-point-free (Hartshorne, Lemma IV.5.1, states it
+  for $`g \ge 2` over an algebraically closed field; in genus one the canonical class is $`0`).
 
-The second rests on the bound `ℓ(A) ≤ deg A` for a divisor of positive degree on a function field
-of positive genus, which follows from Clifford's theorem below degree `2g - 1` and from
-Riemann–Roch in high degree above it.
+The second rests on the bound $`\mathcal{l}(A) \le \deg A` for a divisor of positive degree on a
+function field of positive genus, which follows from Clifford's theorem below degree $`2g - 1` and
+from Riemann–Roch in high degree above it.
 
 ## Main definitions
 
-* `TauCeti.Divisor.IsBasePointFree`: removing any place lowers `ℓ`.
+* {forward}`TauCeti.Divisor.IsBasePointFree`: removing any place lowers $`\mathcal{l}`.
 
 ## Main results
 
-* `TauCeti.Divisor.isBasePointFree_iff_forall_exists_ord_eq`: base-point-freeness means that at
-  every place some section has the exact pole order prescribed by `D`.
-* `TauCeti.Divisor.isBasePointFree_iff_of_linearlyEquivalent`: base-point-freeness depends only
-  on the divisor class.
-* `TauCeti.Divisor.isBasePointFree_of_two_mul_genus_le`: a divisor of degree at least `2g` is
-  base-point-free.
-* `TauCeti.Divisor.dim_le_degree_of_genus_pos`: in positive genus, `ℓ(A) ≤ deg A` for every
-  divisor of positive degree.
-* `TauCeti.Divisor.isBasePointFree_of_isRiemannRochDivisor`: in positive genus, a canonical
+* {forward}`TauCeti.Divisor.isBasePointFree_iff_forall_exists_ord_eq`: base-point-freeness means
+  that at every place some section has the exact pole order prescribed by $`D`.
+* {forward}`TauCeti.Divisor.isBasePointFree_iff_of_linearlyEquivalent`: base-point-freeness depends
+  only on the divisor class.
+* {forward}`TauCeti.Divisor.isBasePointFree_of_two_mul_genus_le`: a divisor of degree at least $`2g`
+  is base-point-free.
+* {forward}`TauCeti.Divisor.dim_le_degree_of_genus_pos`: in positive genus,
+  $`\mathcal{l}(A) \le \deg A` for every divisor of positive degree.
+* {forward}`TauCeti.Divisor.isBasePointFree_of_isRiemannRochDivisor`: in positive genus, a canonical
   divisor is base-point-free.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Corollary IV.3.2 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Corollary IV.3.2 and
   Lemma IV.5.1.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.5.17 and Theorem 1.6.13.
 -/
 
@@ -64,22 +68,22 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Divisor
 
-/-- A divisor `D` is **base-point-free** when its complete linear system has no base point:
-removing any place `P`, of any degree, strictly lowers the dimension of the Riemann–Roch space,
-`ℓ(D - P) < ℓ(D)`. On a function field, a divisor with `L(D) = 0` is not base-point-free
-(`IsBasePointFree.dim_pos`). -/
+/-- A divisor {lean}`D` is *base-point-free* when its complete linear system has no base point:
+removing any place $`P`, of any degree, strictly lowers the dimension of the Riemann–Roch space,
+$`\mathcal{l}(D - P) < \mathcal{l}(D)`. On a function field, a divisor with $`L(D) = 0` is not
+base-point-free ({forward}`IsBasePointFree.dim_pos`). -/
 def IsBasePointFree (D : Divisor k F) : Prop :=
   ∀ P : Place k F, dim (D - WeilDivisor.ofPoint P) < dim D
 
 variable {D E : Divisor k F}
 
-/-- The defining property of a base-point-free divisor, as an `Iff` for rewriting. -/
+/-- The defining property of a base-point-free divisor, as an {name}`Iff` for rewriting. -/
 theorem isBasePointFree_iff :
     IsBasePointFree D ↔ ∀ P : Place k F, dim (D - WeilDivisor.ofPoint P) < dim D :=
   Iff.rfl
 
-/-- Removing a place `P` lowers `ℓ(D)` exactly when some function of `L(D)` has the exact pole
-order `D(P)` at `P`, that is, when `P` is not a base point of `|D|`. -/
+/-- Removing a place {lean}`P` lowers $`\mathcal{l}(D)` exactly when some function of $`L(D)` has
+the exact pole order $`D(P)` at {lean}`P`, that is, when {lean}`P` is not a base point of $`|D|`. -/
 theorem dim_sub_ofPoint_lt_iff (hF : IsFunctionField k F) (P : Place k F) :
     dim (D - WeilDivisor.ofPoint P) < dim D ↔
       ∃ f ∈ riemannRochSpace D, f ≠ 0 ∧ P.ord f = -D.coeff P := by
@@ -93,9 +97,9 @@ theorem dim_sub_ofPoint_lt_iff (hF : IsFunctionField k F) (P : Place k F) :
   · rw [mem_riemannRochSpace_iff_neg_le_ord hf, not_forall]
     exact ⟨P, by simp [hord]⟩
 
-/-- **Base-point-freeness through sections**: `D` is base-point-free exactly when at every place
-`P` some function of `L(D)` has the exact pole order `D(P)`, so that `P` is not a common zero of
-the sections of `|D|`. -/
+/-- *Base-point-freeness through sections*: {lean}`D` is base-point-free exactly when at every place
+$`P` some function of $`L(D)` has the exact pole order $`D(P)`, so that $`P` is not a common zero of
+the sections of $`|D|`. -/
 theorem isBasePointFree_iff_forall_exists_ord_eq (hF : IsFunctionField k F) :
     IsBasePointFree D ↔
       ∀ P : Place k F, ∃ f ∈ riemannRochSpace D, f ≠ 0 ∧ P.ord f = -D.coeff P :=
@@ -107,8 +111,8 @@ theorem IsBasePointFree.dim_pos (hF : IsFunctionField k F) (hD : IsBasePointFree
   obtain ⟨P⟩ := Place.nonempty hF
   exact (Nat.zero_le _).trans_lt (hD P)
 
-/-- **The zero divisor is base-point-free**, over any constant field: its complete linear system
-is the single divisor `0`. -/
+/-- *The zero divisor is base-point-free*, over any constant field: its complete linear system
+is the single divisor $`0`. -/
 theorem isBasePointFree_zero (hF : IsFunctionField k F) : IsBasePointFree (0 : Divisor k F) := by
   -- The constants lie in `L(0)`, while `L(-P) = 0` since `-P` has negative degree.
   intro P
@@ -117,7 +121,7 @@ theorem isBasePointFree_zero (hF : IsFunctionField k F) : IsBasePointFree (0 : D
   exact (one_le_dim_iff_riemannRochSpace_ne_bot hF 0).mpr <|
     (Submodule.ne_bot_iff _).mpr ⟨1, one_mem_riemannRochSpace_iff.mpr le_rfl, one_ne_zero⟩
 
-/-- **Base-point-freeness is a property of the divisor class**: it passes to linearly equivalent
+/-- *Base-point-freeness is a property of the divisor class*: it passes to linearly equivalent
 divisors. -/
 theorem IsBasePointFree.of_linearlyEquivalent (hF : IsFunctionField k F)
     (h : (Place.orderSystem hF).LinearlyEquivalent D E) (hD : IsBasePointFree D) :
@@ -136,9 +140,9 @@ theorem isBasePointFree_iff_of_linearlyEquivalent (hF : IsFunctionField k F)
     IsBasePointFree D ↔ IsBasePointFree E :=
   ⟨IsBasePointFree.of_linearlyEquivalent hF h, IsBasePointFree.of_linearlyEquivalent hF h.symm⟩
 
-/-- **A divisor of degree at least `2g` is base-point-free** (Hartshorne, Corollary IV.3.2(a)),
-over an exact constant field. The bound is sharp: in genus one a rational place `P` has degree
-`1 < 2g` and `ℓ(P) = ℓ(0) = 1`. -/
+/-- *A divisor of degree at least $`2g` is base-point-free* (Hartshorne, Corollary IV.3.2(a)),
+over an exact constant field. The bound is sharp: in genus one a rational place {lean}`P` has degree
+$`1 < 2g` and $`\mathcal{l}(P) = \mathcal{l}(0) = 1`. -/
 theorem isBasePointFree_of_two_mul_genus_le (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hD : 2 * (genus k F : ℤ) ≤ degree D) :
     IsBasePointFree D := by
@@ -163,8 +167,8 @@ theorem isBasePointFree_of_two_mul_genus_le (hF : IsFunctionField k F)
   simp only [degree_sub, degree_ofPoint] at hRR
   omega
 
-/-- **In positive genus, `ℓ(A) ≤ deg A` for every divisor of positive degree**, over an exact
-constant field. In genus zero the bound fails: there `ℓ(A) = deg A + 1`. -/
+/-- *In positive genus, $`\mathcal{l}(A) \le \deg A` for every divisor of positive degree*, over an
+exact constant field. In genus zero the bound fails: there $`\mathcal{l}(A) = \deg A + 1`. -/
 theorem dim_le_degree_of_genus_pos (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (hg : 0 < genus k F) {A : Divisor k F} (hA : 0 < degree A) : (dim A : ℤ) ≤ degree A := by
   -- From degree `2g - 1` on, Riemann–Roch gives `ℓ(A) = deg A + 1 - g`; below it, Clifford's
@@ -175,9 +179,9 @@ theorem dim_le_degree_of_genus_pos (hF : IsFunctionField k F) (hex : IsIntegrall
   · have h := two_mul_dim_le_degree_add_two hF hex hA.le (by omega)
     omega
 
-/-- **The canonical linear system has no base points in positive genus** (Hartshorne,
-Lemma IV.5.1, for `g ≥ 2`), at places of every degree, over an exact constant field. In genus
-zero no canonical divisor is base-point-free, since a canonical divisor has degree `-2`. -/
+/-- *The canonical linear system has no base points in positive genus* (Hartshorne,
+Lemma IV.5.1, for $`g \ge 2`), at places of every degree, over an exact constant field. In genus
+zero no canonical divisor is base-point-free, since a canonical divisor has degree $`-2`. -/
 theorem isBasePointFree_of_isRiemannRochDivisor (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hg : 0 < genus k F) {W : Divisor k F}
     (hW : W.IsRiemannRochDivisor (genus k F)) : IsBasePointFree W := by

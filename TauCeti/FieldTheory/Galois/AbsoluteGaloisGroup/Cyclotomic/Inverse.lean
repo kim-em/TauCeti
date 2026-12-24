@@ -6,48 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse cyclotomic character on subgroups of an absolute Galois group
 
-Restrict the inverse `ℓ`-adic cyclotomic character of a field `F` to a subgroup `H` of
+Restrict the inverse $`\mathcal{l}`-adic cyclotomic character of a field $`F` to a subgroup $`H` of
 `Gal(AlgebraicClosure F/F)` (in particular, the fixing subgroup `E.fixingSubgroup` of an
-intermediate field `E`), and extend its coefficients along a ring homomorphism `ℚ_[ℓ] →+* K`. The
-resulting character is invariant under the normalizer of `H`, is continuous when the coefficient
-map is continuous, and has infinite range in every nontrivial coefficient semiring whenever `H` has
-infinite image under `localCyclotomicCharacter ℓ F`.
+intermediate field $`E`), and extend its coefficients along a ring homomorphism `ℚ_[ℓ] →+* K`. The
+resulting character is invariant under the normalizer of $`H`, is continuous when the coefficient
+map is continuous, and has infinite range in every nontrivial coefficient semiring whenever $`H` has
+infinite image under $`\operatorname{localCyclotomicCharacter}(\mathcal{l}, F)`.
 
-Unlike `TauCeti.cyclotomicPow` (a continuous character of the full absolute Galois group with
-values in the units `Aˣ` of a topological `ℤ_[ℓ]`-algebra `A`), `TauCeti.inverseCyclotomicCharacter`
-is defined on an arbitrary subgroup `H ≤ Gal(AlgebraicClosure F/F)` with arbitrary coefficients
-`ℚ_[ℓ] →+* K` so that conjugation by normalizer elements (such as a lift of complex conjugation
-preserving an intermediate field) acts on its domain.
+Unlike `TauCeti.cyclotomicPow` (a continuous character of the full absolute Galois group with values
+in the units $`A^x` of a topological `ℤ_[ℓ]`-algebra $`A`),
+{forward}`TauCeti.inverseCyclotomicCharacter` is defined on an arbitrary subgroup
+`H ≤ Gal(AlgebraicClosure F/F)` with arbitrary coefficients `ℚ_[ℓ] →+* K` so that conjugation by
+normalizer elements (such as a lift of complex conjugation preserving an intermediate field) acts on
+its domain.
 
 ## Main definitions
 
-* `TauCeti.inverseCyclotomicCharacter`: the inverse `ℓ`-adic cyclotomic character on a subgroup
-  `H ≤ Gal(AlgebraicClosure F/F)`, with coefficients mapped along `ι : ℚ_[ℓ] →+* K`.
+* {forward}`TauCeti.inverseCyclotomicCharacter`: the inverse $`\mathcal{l}`-adic cyclotomic
+  character on a subgroup `H ≤ Gal(AlgebraicClosure F/F)`, with coefficients mapped along
+  `ι : ℚ_[ℓ] →+* K`.
 
 ## Main results
 
-* `TauCeti.inverseCyclotomicCharacter_apply`: pointwise evaluation of the inverse cyclotomic
-  character.
-* `TauCeti.inverseCyclotomicCharacter_eq_comp`: factorization through `ι` and the `ℚ_[ℓ]`-valued
-  character.
-* `TauCeti.continuous_inverseCyclotomicCharacter`: continuity for any continuous `ι : ℚ_[ℓ] →+* K`.
-* `TauCeti.inverseCyclotomicCharacter_normalizerMonoidHom`: invariance under conjugation by
-  elements normalizing `H`.
-* `TauCeti.infinite_range_inverseCyclotomicCharacter`: infinite image in any nontrivial semiring
-  `K` whenever `H` has infinite image under `localCyclotomicCharacter ℓ F`.
+* {forward}`TauCeti.inverseCyclotomicCharacter_apply`: pointwise evaluation of the inverse
+  cyclotomic character.
+* {forward}`TauCeti.inverseCyclotomicCharacter_eq_comp`: factorization through $`\iota` and the
+  `ℚ_[ℓ]`-valued character.
+* {forward}`TauCeti.continuous_inverseCyclotomicCharacter`: continuity for any continuous
+  `ι : ℚ_[ℓ] →+* K`.
+* {forward}`TauCeti.inverseCyclotomicCharacter_normalizerMonoidHom`: invariance under conjugation by
+  elements normalizing $`H`.
+* {forward}`TauCeti.infinite_range_inverseCyclotomicCharacter`: infinite image in any nontrivial
+  semiring $`K` whenever $`H` has infinite image under
+  $`\operatorname{localCyclotomicCharacter}(\mathcal{l}, F)`.
 
 ## References
 
 * The folder `grh` of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207:
-  `src/Lib/GaloisRep/Main/SelmerModules.lean` (`cyclotomicInv`) and
-  `src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean`
+  [src/Lib/GaloisRep/Main/SelmerModules.lean][SelmerModules] (`cyclotomicInv`) and
+  [src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean][SelmerHypotheses]
   (`continuous_cyclotomicInv`), generalized here to an arbitrary base field, subgroup and
   coefficient ring homomorphism.
+
+[SelmerModules]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SelmerModules.lean
+[SelmerHypotheses]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean
 -/
 
 public section
@@ -58,8 +68,8 @@ namespace TauCeti
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {F K : Type*} [Field F] [Semiring K]
 
-/-- The inverse `ℓ`-adic cyclotomic character on a subgroup `H` of `Gal(AlgebraicClosure F/F)`,
-with coefficients mapped from `ℚ_[ℓ]` to `K`. -/
+/-- The inverse {lean}`ℓ`-adic cyclotomic character on a subgroup {lean}`H` of
+{lean}`Gal(AlgebraicClosure F/F)`, with coefficients mapped from {lean}`ℚ_[ℓ]` to {lean}`K`. -/
 def inverseCyclotomicCharacter
     (H : Subgroup Gal(AlgebraicClosure F/F)) (ι : ℚ_[ℓ] →+* K) :
     H →* K :=
@@ -67,7 +77,7 @@ def inverseCyclotomicCharacter
     ((Units.coeHom ℤ_[ℓ]).comp
       (((localCyclotomicCharacter ℓ F)⁻¹).comp H.subtype)))
 
-/-- Pointwise evaluation of `TauCeti.inverseCyclotomicCharacter`. -/
+/-- Pointwise evaluation of {name}`TauCeti.inverseCyclotomicCharacter`. -/
 @[simp]
 theorem inverseCyclotomicCharacter_apply
     (H : Subgroup Gal(AlgebraicClosure F/F)) (ι : ℚ_[ℓ] →+* K)
@@ -76,8 +86,8 @@ theorem inverseCyclotomicCharacter_apply
       ι ((((localCyclotomicCharacter ℓ F g.val)⁻¹ : ℤ_[ℓ]ˣ) : ℤ_[ℓ]) : ℚ_[ℓ]) :=
   congrArg ι (PadicInt.Coe.ringHom_apply _)
 
-/-- The inverse `ℓ`-adic cyclotomic character with coefficients in `K` factors through `ι` and
-the `ℚ_[ℓ]`-valued inverse cyclotomic character. -/
+/-- The inverse {lean}`ℓ`-adic cyclotomic character with coefficients in {lean}`K` factors through
+{lean}`ι` and the {lean}`ℚ_[ℓ]`-valued inverse cyclotomic character. -/
 theorem inverseCyclotomicCharacter_eq_comp
     (H : Subgroup Gal(AlgebraicClosure F/F)) (ι : ℚ_[ℓ] →+* K) :
     inverseCyclotomicCharacter H ι =
@@ -85,8 +95,8 @@ theorem inverseCyclotomicCharacter_eq_comp
   ext g
   simp
 
-/-- The inverse `ℓ`-adic cyclotomic character on `H` is continuous whenever the coefficient map
-`ι : ℚ_[ℓ] →+* K` is continuous. -/
+/-- The inverse {lean}`ℓ`-adic cyclotomic character on {lean}`H` is continuous whenever the
+coefficient map {lean}`ι : ℚ_[ℓ] →+* K` is continuous. -/
 theorem continuous_inverseCyclotomicCharacter [TopologicalSpace K]
     (H : Subgroup Gal(AlgebraicClosure F/F)) (ι : ℚ_[ℓ] →+* K)
     (hι : Continuous ι) :
@@ -96,8 +106,8 @@ theorem continuous_inverseCyclotomicCharacter [TopologicalSpace K]
       ((localCyclotomicCharacter_continuous ℓ F).comp continuous_subtypeVal)))).congr fun g =>
     (inverseCyclotomicCharacter_apply H ι g).symm
 
-/-- The inverse `ℓ`-adic cyclotomic character on `H` is invariant under conjugation by any element
-of the normalizer of `H` in `Gal(AlgebraicClosure F/F)`. -/
+/-- The inverse {lean}`ℓ`-adic cyclotomic character on {lean}`H` is invariant under conjugation by
+any element of the normalizer of {lean}`H` in {lean}`Gal(AlgebraicClosure F/F)`. -/
 theorem inverseCyclotomicCharacter_normalizerMonoidHom
     (H : Subgroup Gal(AlgebraicClosure F/F)) (ι : ℚ_[ℓ] →+* K)
     (c : Subgroup.normalizer (↑H : Set Gal(AlgebraicClosure F/F)))
@@ -112,8 +122,9 @@ theorem inverseCyclotomicCharacter_normalizerMonoidHom
       (isConj_iff.mpr ⟨c.val, rfl⟩))).symm
   rw [inverseCyclotomicCharacter_apply, inverseCyclotomicCharacter_apply, hconj]
 
-/-- Whenever `H` has infinite image under `localCyclotomicCharacter ℓ F`, the inverse `ℓ`-adic
-cyclotomic character on `H` has infinite range in any nontrivial semiring receiving `ℚ_[ℓ]`. -/
+/-- Whenever {lean}`H` has infinite image under {lean}`localCyclotomicCharacter ℓ F`, the inverse
+{lean}`ℓ`-adic cyclotomic character on {lean}`H` has infinite range in any nontrivial semiring
+receiving {lean}`ℚ_[ℓ]`. -/
 theorem infinite_range_inverseCyclotomicCharacter [Nontrivial K]
     (H : Subgroup Gal(AlgebraicClosure F/F))
     [Infinite (H.map (localCyclotomicCharacter ℓ F))]

@@ -15,71 +15,81 @@ public import TauCeti.FieldTheory.IntermediateField.ScalarTower
 public import TauCeti.RingTheory.Valuation.Ramification.Group
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.RingTheory.Valuation.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on the places lying over a place
 
-Let `F' / F` be an extension of fields and let `k` be a subfield of `F`. An `F`-automorphism `σ`
-of `F'` transports the places of `F' / k`: the valuation `v_P ∘ σ⁻¹` is again normalized and
-trivial on the constants, so `σ • P` is a place, and `v_{σ • P} (σ x) = v_P x`. Since `σ` fixes
-`F` pointwise, `σ • P` lies over the same place of `F / k` as `P` does, with the same
-ramification index and the same relative degree.
+Let $`F' / F` be an extension of fields and let $`k` be a subfield of $`F`. An $`F`-automorphism
+$`\sigma` of $`F'` transports the places of $`F' / k`: the valuation $`v_P \circ \sigma^{-1}` is
+again normalized and trivial on the constants, so $`\sigma \cdot P` is a place, and
+$`v_{\sigma \cdot P} (\sigma x) = v_P x`. Since $`\sigma` fixes $`F` pointwise, $`\sigma \cdot P`
+lies over the same place of $`F / k` as $`P` does, with the same ramification index and the same
+relative degree.
 
-The main theorem is that when `F' / F` is a finite Galois extension this action is transitive on
-each fibre: two places of `F' / k` lie over the same place of `F / k` exactly when one is carried
-to the other by an automorphism (Stichtenoth, Theorem 3.7.1). The proof is the classical one:
-weak approximation produces a function `z` with a zero at one of the two places and no zero or
-pole anywhere on either orbit, and the norm `N_{F'/F} (z) = ∏ σ, σ z` — an element of `F` —
-then has order `0` at one place of the fibre and order `> 0` at another, which is impossible
-because on `F` the order at a place of `F'` is a positive multiple of the order at the place
-below.
+The main theorem is that when $`F' / F` is a finite Galois extension this action is transitive on
+each fibre: two places of $`F' / k` lie over the same place of $`F / k` exactly when one is carried
+to the other by an automorphism (Stichtenoth, Theorem 3.7.1). The proof is the classical one: weak
+approximation produces a function $`z` with a zero at one of the two places and no zero or pole
+anywhere on either orbit, and the norm $`N_{F'/F}(z) = \prod_{\sigma} \sigma(z)` — an element of
+$`F` — then has order $`0` at one place of the fibre and order $`> 0` at another, which is
+impossible because on $`F` the order at a place of $`F'` is a positive multiple of the order at the
+place below.
 
 Consequently the ramification index and the relative degree are constant on a fibre, and the
-fundamental identity of `TauCeti/FieldTheory/FunctionField/Place/Extension/Fundamental.lean` —
+fundamental identity of {module}`TauCeti.FieldTheory.FunctionField.Place.Extension.Fundamental` —
 which applies because a Galois extension is separable — takes the product form
-`r · e · f = [F' : F]` (Stichtenoth, Corollary 3.7.2). The stabilizer of a place is the
-decomposition group, and is identified with Mathlib's `ValuationSubring.decompositionSubgroup`.
+$`r \cdot e \cdot f = [F' : F]` (Stichtenoth, Corollary 3.7.2). The stabilizer of a place is the
+decomposition group, and is identified with Mathlib's
+{name}`ValuationSubring.decompositionSubgroup`.
 
 ## Main definitions
 
-* the `MulAction (F' ≃ₐ[F] F') (Place k F')` instance: the action of the automorphism group of
-  `F' / F` on the places of `F' / k`, with `TauCeti.Place.valuation_smul` its defining property
-  and `TauCeti.Place.integers_smul` the induced action on valuation rings.
+* {forward}`TauCeti.Place.instMulActionAlgEquiv`: the {name}`MulAction` instance giving the action
+  of the automorphism group of $`F' / F` on the places of $`F' / k`, with
+  {forward}`TauCeti.Place.valuation_smul` its defining property and
+  {forward}`TauCeti.Place.integers_smul` the induced action on valuation rings.
 
 ## Main results
 
-* `TauCeti.Place.equivOfRingEquiv_autCongr_smul`: transport of places along an isomorphism of
-  fields intertwines the actions of the corresponding automorphism groups.
-* `TauCeti.Place.restrictScalars_smul`: the automorphisms of `F'` over an intermediate field of
-  `F' / F` act on the places of `F' / k` through the action of the automorphisms over `F`.
-* `TauCeti.Place.valuation_apply_sub_lt_one_of_smul_eq_of_degree_eq_one`: an automorphism fixing
-  a rational place has the same residue on every regular function at that place.
-* `TauCeti.Place.degree_smul`: the action preserves the degree of a place over the constants.
-* `TauCeti.Place.restrict_smul`, `TauCeti.Place.ramificationIdx_smul` and
-  `TauCeti.Place.relativeDegree_smul`: the action preserves the fibres of
-  `TauCeti.Place.restrict` and the two invariants attached to a place of a fibre.
-* `TauCeti.Place.exists_smul_eq_of_restrict_eq` and the packaged
-  `TauCeti.Place.restrict_eq_iff_exists_smul_eq`: **the Galois group acts transitively on the
-  places over a place** (Stichtenoth, Theorem 3.7.1), with
-  `TauCeti.Place.setOf_restrict_eq_eq_orbit` restating a fibre as an orbit.
-* `TauCeti.Place.ramificationIdx_eq_of_restrict_eq` and
-  `TauCeti.Place.relativeDegree_eq_of_restrict_eq`: `e` and `f` are constant on a fibre, whence
-  `TauCeti.Place.ncard_mul_ramificationIdx_mul_relativeDegree_eq_finrank`, the product form
-  `r · e · f = [F' : F]` of the fundamental identity (Stichtenoth, Corollary 3.7.2).
-* `TauCeti.Place.ramificationIdxIn_eq_ramificationIdx`: for a finite Galois extension the places
-  over a place `P` of `F` all share one ramification index, which is
-  `TauCeti.Place.ramificationIdxIn` (defined for any algebraic extension in
-  `TauCeti.FieldTheory.FunctionField.Place.Extension.Basic`), with
-  `TauCeti.Place.ramificationIdxIn_mul_sum_fibre_eq` summing `e - 1` over a fibre:
-  `∑_{P' ∣ P} (e(P' ∣ P) - 1) · deg P' = [F' : F] · (1 - 1/e) · deg P`, cleared of the division.
-* `TauCeti.Place.stabilizer_eq_decompositionSubgroup`: the stabilizer of a place is the
+* {forward}`TauCeti.Place.equivOfRingEquiv_autCongr_smul`: transport of places along an isomorphism
+  of fields intertwines the actions of the corresponding automorphism groups.
+* {forward}`TauCeti.Place.restrictScalars_smul`: the automorphisms of $`F'` over an intermediate
+  field of $`F' / F` act on the places of $`F' / k` through the action of the automorphisms over
+  $`F`.
+* {forward}`TauCeti.Place.valuation_apply_sub_lt_one_of_smul_eq_of_degree_eq_one`: an automorphism
+  fixing a rational place has the same residue on every regular function at that place.
+* {forward}`TauCeti.Place.degree_smul`: the action preserves the degree of a place over the
+  constants.
+* {forward}`TauCeti.Place.restrict_smul`, {forward}`TauCeti.Place.ramificationIdx_smul` and
+  {forward}`TauCeti.Place.relativeDegree_smul`: the action preserves the fibres of
+  {name}`TauCeti.Place.restrict` and the two invariants attached to a place of a fibre.
+* {forward}`TauCeti.Place.exists_smul_eq_of_restrict_eq` and the packaged
+  {forward}`TauCeti.Place.restrict_eq_iff_exists_smul_eq`: *the Galois group acts transitively on
+  the places over a place* (Stichtenoth, Theorem 3.7.1), with
+  {forward}`TauCeti.Place.setOf_restrict_eq_eq_orbit` restating a fibre as an orbit.
+* {forward}`TauCeti.Place.ramificationIdx_eq_of_restrict_eq` and
+  {forward}`TauCeti.Place.relativeDegree_eq_of_restrict_eq`: $`e` and $`f` are constant on a fibre,
+  whence {forward}`TauCeti.Place.ncard_mul_ramificationIdx_mul_relativeDegree_eq_finrank`, the
+  product form $`r \cdot e \cdot f = [F' : F]` of the fundamental identity (Stichtenoth, Corollary
+  3.7.2).
+* {forward}`TauCeti.Place.ramificationIdxIn_eq_ramificationIdx`: for a finite Galois extension the
+  places over a place $`P` of $`F` all share one ramification index, which is
+  {name}`TauCeti.Place.ramificationIdxIn` (defined for any algebraic extension in
+  {module}`TauCeti.FieldTheory.FunctionField.Place.Extension.Basic`), with
+  {forward}`TauCeti.Place.ramificationIdxIn_mul_sum_fibre_eq` summing $`e - 1` over a fibre:
+  $`\sum_{P' \mid P} (e(P' \mid P) - 1) \cdot \deg P' = [F' : F] \cdot (1 - 1/e) \cdot \deg P`,
+  cleared of the division.
+* {forward}`TauCeti.Place.stabilizer_eq_decompositionSubgroup`: the stabilizer of a place is the
   decomposition group of its valuation ring, and
-  `TauCeti.Place.ncard_mul_card_stabilizer_eq_finrank` is the orbit--stabilizer count of a
+  {forward}`TauCeti.Place.ncard_mul_card_stabilizer_eq_finrank` is the orbit--stabilizer count of a
   fibre.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.7.
 -/
 
@@ -99,10 +109,10 @@ variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 
 section Action
 
-/-- **The action of the automorphism group of `F' / F` on the places of `F' / k`**: an
-`F`-automorphism `σ` carries a place `P` to the place `σ • P` whose valuation is `v_P ∘ σ⁻¹`.
-Normalization is preserved because `σ` is bijective, and triviality on the constants because
-`σ` fixes `F`, hence `k`, pointwise. -/
+/-- *The action of the automorphism group of $`F' / F` on the places of $`F' / k`*: an
+{lean}`F`-automorphism $`\sigma` carries a place $`P` to the place $`\sigma \cdot P` whose valuation
+is $`v_P \circ \sigma^{-1}`. Normalization is preserved because $`\sigma` is bijective, and
+triviality on the constants because $`\sigma` fixes {lean}`F`, hence {lean}`k`, pointwise. -/
 instance instMulActionAlgEquiv : MulAction (F' ≃ₐ[F] F') (Place k F') where
   smul σ P := P.map (σ.restrictScalars k)
   one_smul P :=
@@ -116,27 +126,29 @@ instance instMulActionAlgEquiv : MulAction (F' ≃ₐ[F] F') (Place k F') where
 
 variable (σ : F' ≃ₐ[F] F') (P : Place k F')
 
-/-- **The action is transport along the automorphism**: `σ • P` is the place obtained from `P`
-by transport along `σ`, viewed as a `k`-algebra isomorphism of `F'` with itself. -/
+/-- *The action is transport along the automorphism*: $`\sigma \cdot P` is the place obtained from
+{lean}`P` by transport along {lean}`σ`, viewed as a {lean}`k`-algebra isomorphism of {lean}`F'` with
+itself. -/
 theorem smul_eq_map : σ • P = P.map (σ.restrictScalars k) := rfl
 
-/-- A `k`-automorphism acts on places of `F' / k` by transport along itself. -/
+/-- A {lean}`k`-automorphism acts on places of $`F' / k` by transport along itself. -/
 theorem smul_eq_map_self (σ : F' ≃ₐ[k] F') (P : Place k F') : σ • P = P.map σ :=
   Place.ext (Valuation.ext fun _ ↦ rfl)
 
-/-- **The defining property of the action**: the valuation of `σ • P` is the valuation of `P`
-composed with `σ⁻¹`. -/
+/-- *The defining property of the action*: the valuation of $`\sigma \cdot P` is the valuation of
+{lean}`P` composed with $`\sigma^{-1}`. -/
 @[simp]
 theorem valuation_smul (x : F') : (σ • P).valuation x = P.valuation (σ.symm x) := by
   rw [smul_eq_map, valuation_map, AlgEquiv.symm_restrictScalars, AlgEquiv.restrictScalars_apply]
 
-/-- The action moves the valuation along `σ`. -/
+/-- The action moves the valuation along {lean}`σ`. -/
 theorem valuation_smul_apply (x : F') : (σ • P).valuation (σ x) = P.valuation x := by
   simp
 
-/-- **An automorphism fixing a rational place has the same residue on regular functions**: if
-`σ` fixes the place `P` of degree one, then `σ z` and `z` have the same residue at `P` for every
-`z` regular at `P`, that is, `v_P (σ z - z) < 1`. -/
+/-- *An automorphism fixing a rational place has the same residue on regular functions*: if
+{lean}`σ` fixes the place {lean}`P` of degree one, then {lean}`σ z` and {lean}`z` have the same
+residue at {lean}`P` for every {lean}`z` regular at {lean}`P`, that is, $`v_P(\sigma(z) - z) < 1`.
+-/
 theorem valuation_apply_sub_lt_one_of_smul_eq_of_degree_eq_one (hσ : σ • P = P)
     (hP : P.degree = 1) {z : F'} (hz : z ∈ P.integers) : P.valuation (σ z - z) < 1 := by
   obtain ⟨c, hc⟩ := P.degree_eq_one_iff_forall_exists_valuation_sub_lt_one.mp hP z hz
@@ -150,36 +162,37 @@ theorem valuation_apply_sub_lt_one_of_smul_eq_of_degree_eq_one (hσ : σ • P =
   rw [hsub]
   exact (P.valuation.map_sub _ _).trans_lt (max_lt (hval ▸ hc) hc)
 
-/-- The order function of `σ • P` is the order function of `P` composed with `σ⁻¹`. -/
+/-- The order function of $`\sigma \cdot P` is the order function of {lean}`P` composed with
+$`\sigma^{-1}`. -/
 @[simp]
 theorem ord_smul (x : F') : (σ • P).ord x = P.ord (σ.symm x) := by
   rw [ord_def, ord_def, valuation_smul]
 
-/-- The action moves the order function along `σ`. -/
+/-- The action moves the order function along {lean}`σ`. -/
 theorem ord_smul_apply (x : F') : (σ • P).ord (σ x) = P.ord x := by
   simp
 
-/-- The involution `y ↦ -y` exchanges the orders of `y - c` and `y + c`, for a constant `c` of
-the base field `F`. -/
+/-- The involution $`y \mapsto -y` exchanges the orders of $`y - c` and $`y + c`, for a constant
+{lean}`c` of the base field {lean}`F`. -/
 theorem ord_smul_sub_eq_ord_add {y : F'} (hσ : σ y = -y) (c : F) :
     (σ • P).ord (y - algebraMap F F' c) = P.ord (y + algebraMap F F' c) := by
   have hσsymm : σ.symm y = -y := by rw [AlgEquiv.symm_apply_eq, map_neg, hσ, neg_neg]
   rw [ord_smul, map_sub, hσsymm, AlgEquiv.commutes, ← neg_add', ord_neg]
 
-/-- Membership in the valuation ring of `σ • P`, read off at `P`. -/
+/-- Membership in the valuation ring of $`\sigma \cdot P`, read off at {lean}`P`. -/
 theorem mem_integers_smul_iff {x : F'} : x ∈ (σ • P).integers ↔ σ.symm x ∈ P.integers := by
   simp
 
-/-- The valuation ring of `σ • P` is the image of the valuation ring of `P` under `σ`, for
-Mathlib's pointwise action on valuation subrings. -/
+/-- The valuation ring of $`\sigma \cdot P` is the image of the valuation ring of {lean}`P` under
+{lean}`σ`, for Mathlib's pointwise action on valuation subrings. -/
 theorem integers_smul : (σ • P).integers = σ • P.integers := by
   ext x
   rw [mem_integers_smul_iff, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem]
   rfl
 
-/-- **Transport of places intertwines the actions**: transporting places along the inverse of an
-`F`-isomorphism `e : L ≃ₐ[F] F'` carries the action of `e.autCongr τ` on the places of `F'` to
-the action of `τ` on the places of `L`. -/
+/-- *Transport of places intertwines the actions*: transporting places along the inverse of an
+{lean}`F`-isomorphism {lean}`e : L ≃ₐ[F] F'` carries the action of {lean}`e.autCongr τ` on the
+places of {lean}`F'` to the action of {lean}`τ` on the places of {lean}`L`. -/
 theorem equivOfRingEquiv_autCongr_smul {L : Type*} [Field L] [Algebra k L] [Algebra F L]
     [IsScalarTower k F L] (e : L ≃ₐ[F] F') (τ : L ≃ₐ[F] L) (Q : Place k F') :
     equivOfRingEquiv (RingEquiv.refl k) e.symm.toRingEquiv
@@ -188,13 +201,13 @@ theorem equivOfRingEquiv_autCongr_smul {L : Type*} [Field L] [Algebra k L] [Alge
         e.symm.toRingEquiv_algebraMap_of_tower Q :=
   Place.ext (Valuation.ext fun z ↦ by simp)
 
-/-- **The two actions on places agree**: restricting the scalars of an automorphism of `F'` over
-an intermediate field `E` down to `F` does not change the place it produces. -/
+/-- *The two actions on places agree*: restricting the scalars of an automorphism of {lean}`F'` over
+an intermediate field {lean}`E` down to {lean}`F` does not change the place it produces. -/
 @[simp]
 theorem restrictScalars_smul (E : IntermediateField F F') (τ : F' ≃ₐ[E] F') (Q : Place k F') :
     τ.restrictScalars F • Q = τ • Q := rfl
 
-/-- **The stabilizer of a place is the decomposition group** of its valuation ring
+/-- *The stabilizer of a place is the decomposition group* of its valuation ring
 (Stichtenoth, Definition 3.8.1). -/
 theorem stabilizer_eq_decompositionSubgroup :
     MulAction.stabilizer (F' ≃ₐ[F] F') P = P.integers.decompositionSubgroup F := by
@@ -207,7 +220,7 @@ section Transport
 variable (F) (g : P.integers.decompositionSubgroup F)
 
 omit [Algebra k F] [IsScalarTower k F F'] in
-/-- An automorphism fixing `P` leaves the valuation at `P` unchanged. -/
+/-- An automorphism fixing {lean}`P` leaves the valuation at {lean}`P` unchanged. -/
 @[simp]
 theorem valuation_decompositionSubgroup_apply (x : F') :
     P.valuation ((g : F' ≃ₐ[F] F') x) = P.valuation x := by
@@ -224,14 +237,14 @@ theorem valuation_decompositionSubgroup_apply (x : F') :
     (Valuation.isEquiv_iff_val_le_one.mpr fun {y} ↦ hint y)) x
 
 omit [Algebra k F] [IsScalarTower k F F'] in
-/-- An automorphism fixing `P` leaves the order at `P` unchanged. -/
+/-- An automorphism fixing {lean}`P` leaves the order at {lean}`P` unchanged. -/
 @[simp]
 theorem ord_decompositionSubgroup_apply (x : F') :
     P.ord ((g : F' ≃ₐ[F] F') x) = P.ord x := by
   rw [ord_def, ord_def, valuation_decompositionSubgroup_apply]
 
 omit [Algebra k F] [IsScalarTower k F F'] in
-/-- An automorphism fixing `P` preserves the valuation ring of `P`. -/
+/-- An automorphism fixing {lean}`P` preserves the valuation ring of {lean}`P`. -/
 theorem mem_integers_decompositionSubgroup_apply {x : F'} :
     (g : F' ≃ₐ[F] F') x ∈ P.integers ↔ x ∈ P.integers := by
   simp only [mem_integers_iff, valuation_decompositionSubgroup_apply]
@@ -252,8 +265,8 @@ private def integersEquivOfEq {P Q : Place k F} (h : P = Q) : P.integers ≃+* Q
 private theorem coe_integersEquivOfEq {P Q : Place k F} (h : P = Q) (x : P.integers) :
     ((integersEquivOfEq h x : Q.integers) : F) = (x : F) := rfl
 
-/-- **The action preserves the degree of a place**: it is transport along `σ`, which identifies
-the residue fields of `P` and `σ • P` as `k`-algebras. -/
+/-- *The action preserves the degree of a place*: it is transport along {lean}`σ`, which identifies
+the residue fields of {lean}`P` and $`\sigma \cdot P` as {lean}`k`-algebras. -/
 @[simp]
 theorem degree_smul : (σ • P).degree = P.degree := by
   rw [smul_eq_map, degree_map]
@@ -262,8 +275,8 @@ end Action
 
 section Restrict
 
-/-- **The action preserves the fibres of restriction**: `σ • P` lies over the same place of
-`F / k` as `P` does, because `σ` fixes `F` pointwise. -/
+/-- *The action preserves the fibres of restriction*: $`\sigma \cdot P` lies over the same place of
+$`F / k` as {lean}`P` does, because {lean}`σ` fixes {lean}`F` pointwise. -/
 @[simp]
 theorem restrict_smul [Algebra.IsIntegral F F'] (σ : F' ≃ₐ[F] F') (P : Place k F') :
     (σ • P).restrict k F = P.restrict k F :=
@@ -277,9 +290,9 @@ theorem ramificationIdx_smul (σ : F' ≃ₐ[F] F') (P : Place k F') :
   congr 1
   exact Valuation.ext fun f ↦ by simp [valuation_smul, AlgEquiv.commutes]
 
-/-- The relative degree is invariant under the action: `σ⁻¹` induces an isomorphism of the
-residue field of `σ • P` with the residue field of `P` over the residue field of the place
-below, which is the same for both. -/
+/-- The relative degree is invariant under the action: $`\sigma^{-1}` induces an isomorphism of the
+residue field of $`\sigma \cdot P` with the residue field of {lean}`P` over the residue field of the
+place below, which is the same for both. -/
 @[simp]
 theorem relativeDegree_smul [Algebra.IsIntegral F F'] (σ : F' ≃ₐ[F] F') (P : Place k F') :
     relativeDegree k F (σ • P) = relativeDegree k F P := by
@@ -302,9 +315,9 @@ section Quadratic
 
 variable [FiniteDimensional F F']
 
-/-- A place of a quadratic extension `F' / F` over a place `Q` of degree one which is not fixed by
-an automorphism of `F' / F` has degree one: it and its conjugate are two places over `Q`, so by the
-fundamental inequality each has ramification index and relative degree one. -/
+/-- A place of a quadratic extension $`F' / F` over a place {lean}`Q` of degree one which is not
+fixed by an automorphism of $`F' / F` has degree one: it and its conjugate are two places over
+{lean}`Q`, so by the fundamental inequality each has ramification index and relative degree one. -/
 theorem degree_eq_one_of_smul_ne (hrank : Module.finrank F F' = 2) {Q : Place k F}
     (hQ : Q.degree = 1) (σ : F' ≃ₐ[F] F') {P : Place k F'} (hP : P.restrict k F = Q)
     (hne : σ • P ≠ P) : P.degree = 1 := by
@@ -324,9 +337,9 @@ section Galois
 
 variable [FiniteDimensional F F'] [IsGalois F F']
 
-/-- **The Galois group acts transitively on the places over a place** (Stichtenoth,
-Theorem 3.7.1): if two places of `F' / k` lie over the same place of `F / k`, then some
-`F`-automorphism of `F'` carries one to the other. -/
+/-- *The Galois group acts transitively on the places over a place* (Stichtenoth,
+Theorem 3.7.1): if two places of $`F' / k` lie over the same place of $`F / k`, then some
+{lean}`F`-automorphism of {lean}`F'` carries one to the other. -/
 theorem exists_smul_eq_of_restrict_eq {P Q : Place k F'} (h : P.restrict k F = Q.restrict k F) :
     ∃ σ : F' ≃ₐ[F] F', σ • P = Q := by
   classical
@@ -370,13 +383,14 @@ theorem exists_smul_eq_of_restrict_eq {P Q : Place k F'} (h : P.restrict k F = Q
   rw [ord_algebraMap_restrict k F Q, ← h, hbelow, mul_zero] at hQord
   exact hQord.false
 
-/-- **The fibres of restriction are the orbits of the Galois group** (Stichtenoth,
+/-- *The fibres of restriction are the orbits of the Galois group* (Stichtenoth,
 Theorem 3.7.1). -/
 theorem restrict_eq_iff_exists_smul_eq {P Q : Place k F'} :
     P.restrict k F = Q.restrict k F ↔ ∃ σ : F' ≃ₐ[F] F', σ • P = Q :=
   ⟨exists_smul_eq_of_restrict_eq, by rintro ⟨σ, rfl⟩; rw [restrict_smul]⟩
 
-/-- The places lying over the place below `P` are exactly the places in the orbit of `P`. -/
+/-- The places lying over the place below {lean}`P` are exactly the places in the orbit of
+{lean}`P`. -/
 theorem setOf_restrict_eq_eq_orbit (P : Place k F') :
     {Q : Place k F' | Q.restrict k F = P.restrict k F} = MulAction.orbit (F' ≃ₐ[F] F') P := by
   ext Q
@@ -385,10 +399,10 @@ theorem setOf_restrict_eq_eq_orbit (P : Place k F') :
   exact restrict_smul σ P
 
 omit [FiniteDimensional F F'] in
-/-- **Orbit--stabilizer for the places over a place**: the number of places of `F' / k` lying
-over the place below `P`, times the order of the stabilizer of `P`, is `[F' : F]`. For an infinite
-Galois extension both sides are `0` by convention: the fibre is infinite, or it is finite and the
-stabilizer has finite index in an infinite group, hence is infinite. -/
+/-- *Orbit--stabilizer for the places over a place*: the number of places of $`F' / k` lying over
+the place below {lean}`P`, times the order of the stabilizer of {lean}`P`, is $`[F' : F]`. For an
+infinite Galois extension both sides are $`0` by convention: the fibre is infinite, or it is finite
+and the stabilizer has finite index in an infinite group, hence is infinite. -/
 theorem ncard_mul_card_stabilizer_eq_finrank (P : Place k F') :
     {Q : Place k F' | Q.restrict k F = P.restrict k F}.ncard *
       Nat.card (MulAction.stabilizer (F' ≃ₐ[F] F') P) = Module.finrank F F' := by
@@ -412,21 +426,21 @@ theorem ncard_mul_card_stabilizer_eq_finrank (P : Place k F') :
       Finite.of_equiv _ (MulAction.orbitProdStabilizerEquivGroup _ P)
     exact not_finite (F' ≃ₐ[F] F')
 
-/-- **The ramification index is constant on a fibre** (Stichtenoth, Corollary 3.7.2). -/
+/-- *The ramification index is constant on a fibre* (Stichtenoth, Corollary 3.7.2). -/
 theorem ramificationIdx_eq_of_restrict_eq {P Q : Place k F'}
     (h : P.restrict k F = Q.restrict k F) : ramificationIdx F P = ramificationIdx F Q := by
   obtain ⟨σ, rfl⟩ := exists_smul_eq_of_restrict_eq h
   rw [ramificationIdx_smul]
 
-/-- **The relative degree is constant on a fibre** (Stichtenoth, Corollary 3.7.2). -/
+/-- *The relative degree is constant on a fibre* (Stichtenoth, Corollary 3.7.2). -/
 theorem relativeDegree_eq_of_restrict_eq {P Q : Place k F'}
     (h : P.restrict k F = Q.restrict k F) : relativeDegree k F P = relativeDegree k F Q := by
   obtain ⟨σ, rfl⟩ := exists_smul_eq_of_restrict_eq h
   rw [relativeDegree_smul]
 
-/-- **The fundamental identity in product form** (Stichtenoth, Corollary 3.7.2): for a finite
-Galois extension the `r` places over a place all share one ramification index `e` and one relative
-degree `f`, and `r · e · f = [F' : F]`.
+/-- *The fundamental identity in product form* (Stichtenoth, Corollary 3.7.2): for a finite
+Galois extension the $`r` places over a place all share one ramification index $`e` and one relative
+degree $`f`, and $`r \cdot e \cdot f = [F' : F]`.
 
 A Galois extension is separable, so the fundamental identity applies with no further
 hypothesis. -/
@@ -450,14 +464,15 @@ theorem ramificationIdxIn_eq_ramificationIdx {P : Place k F} {P' : Place k F'}
   rw [ramificationIdxIn_of_exists hex]
   exact ramificationIdx_eq_of_restrict_eq (by rw [hex.choose_spec, hP'])
 
-/-- **The branch contribution of a Galois fibre**: the places over a place `P` of `F` share one
-ramification index `e` and one relative degree `f`, and there are `[F' : F] / (e f)` of them, so
+/-- *The branch contribution of a Galois fibre*: the places over a place {lean}`P` of {lean}`F`
+share one ramification index $`e` and one relative degree $`f`, and there are $`[F' : F] / (e f)` of
+them, so
 
-`∑_{P' ∣ P} (e(P' ∣ P) - 1) · deg P' = [F' : F] · (1 - 1/e) · deg P`.
+$`\sum_{P' \mid P} (e(P' \mid P) - 1) \cdot \deg P' = [F' : F] \cdot (1 - 1/e) \cdot \deg P`.
 
-This is that identity multiplied by `e`, which clears the division.  Summed over the places of `F`
-it turns the degree of the tame different into the branch data `(γ; e₁, …, e_r)` of `F' / F`, whose
-deficit the Hurwitz bound is about. -/
+This is that identity multiplied by $`e`, which clears the division. Summed over the places of
+{lean}`F` it turns the degree of the tame different into the branch data
+$`(\gamma; e_1, \ldots, e_r)` of $`F' / F`, whose deficit the Hurwitz bound is about. -/
 theorem ramificationIdxIn_mul_sum_fibre_eq {P : Place k F} {P' : Place k F'}
     (hP' : P'.restrict k F = P) :
     (P.ramificationIdxIn F' : ℤ) *

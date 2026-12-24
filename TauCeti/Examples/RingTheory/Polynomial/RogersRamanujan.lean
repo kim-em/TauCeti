@@ -7,12 +7,15 @@ module
 
 public import TauCeti.RingTheory.Polynomial.RogersRamanujan
 
+set_option doc.verso true
+
 /-!
 # Examples of Schur's polynomial identities
 
-At `n = 2` the two identities read `1 + t` and `1 + t²`, and at `n = 4` the first reads
-`1 + t + t² + t³ + t⁴`. The integer lower index of `TauCeti.gaussianBinomialInt` must not be
-truncated: `[0 -1]_t = 0`, while the truncated index `(-1).toNat = 0` would give `[0 0]_t = 1`.
+At $`n = 2` the two identities read $`1 + t` and $`1 + t^2`, and at $`n = 4` the first reads
+$`1 + t + t^2 + t^3 + t^4`. The integer lower index of {name}`TauCeti.gaussianBinomialInt` must not
+be truncated: $`[0 -1]_t = 0`, while the truncated index {lean}`(-1).toNat = 0` would give
+$`[0 0]_t = 1`.
 -/
 
 public section

@@ -10,21 +10,23 @@ import TauCeti.FieldTheory.FunctionField.Different.Radical
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum
 
+set_option doc.verso true
+
 /-!
 # The different of an odd-degree squarefree polynomial model
 
-For `y² = f(x)` with `f` squarefree of positive odd degree, there is a unique place above
+For $`y^2 = f(x)` with $`f` squarefree of positive odd degree, there is a unique place above
 infinity, and it is rational. Away from characteristic two the different is the zero divisor
-of `y` plus that place. In particular, every zero of `y` occurs with coefficient one. This
+of $`y` plus that place. In particular, every zero of $`y` occurs with coefficient one. This
 identifies the different itself, not just its degree, and applies over arbitrary constant
-fields, without requiring the roots of `f` to be rational.
+fields, without requiring the roots of $`f` to be rational.
 
 This gives an explicit ramification divisor (the different) for odd-degree hyperelliptic
-models, including the genus-two model `y² = x⁵ - 1`.
+models, including the genus-two model $`y^2 = x^5 - 1`.
 
 ## References
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition,
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition,
 Proposition 6.2.3 and Example 3.7.6.
 -/
 
@@ -40,9 +42,9 @@ open AlgebraicGeometry
 variable {k F : Type*} [Field k] [Field F] [Algebra (RatFunc k) F]
 variable [Algebra k F] [IsScalarTower k (RatFunc k) F]
 
-/-- **The different of an odd-degree squarefree polynomial model**: away from characteristic
-two, `Diff(F/k(x)) = (y)₀ + P∞`. The zero divisor includes the closed points over all irreducible
-factors of `f`, not just its roots in the constant field. -/
+/-- *The different of an odd-degree squarefree polynomial model*: away from characteristic two,
+$`\operatorname{Diff}(F/k(x)) = (y)_0 + P_\infty`. The zero divisor includes the closed points over
+all irreducible factors of {lean}`f`, not just its roots in the constant field. -/
 theorem different_ratFunc_eq_zeros_add_of_sq_eq_of_odd (h2 : (2 : k) ≠ 0)
     {f : k[X]} (hf : Squarefree f) (hodd : Odd f.natDegree) {y : Fˣ}
     (hgen : (RatFunc k)⟮(y : F)⟯ = ⊤)
@@ -94,7 +96,7 @@ theorem different_ratFunc_eq_zeros_add_of_sq_eq_of_odd (h2 : (2 : k) ≠ 0)
     · simp only [ite_eq_right hqf, dvd_zero, ite_true, mul_zero, add_zero] at hord ⊢
       omega
 
-/-- Every zero of `y` in a squarefree polynomial model has multiplicity one,
+/-- Every zero of {lean}`y` in a squarefree polynomial model has multiplicity one,
 in every degree and characteristic. -/
 theorem Divisor.coeff_zeros_eq_one_of_sq_eq (hF : IsFunctionField k F)
     {f : k[X]} (hf : Squarefree f) {y : Fˣ}
@@ -130,9 +132,9 @@ theorem Divisor.coeff_zeros_eq_one_of_sq_eq (hF : IsFunctionField k F)
     rw [coeff_zeros]
     omega
 
-/-- **The different as the divisor of distinct closed points**: the zeros of `y` in an odd-degree
-squarefree polynomial model each contribute once, together with the unique place at infinity.
-No splitting assumption on the polynomial over the constant field is needed. -/
+/-- *The different as the divisor of distinct closed points*: the zeros of {lean}`y` in an
+odd-degree squarefree polynomial model each contribute once, together with the unique place at
+infinity. No splitting assumption on the polynomial over the constant field is needed. -/
 theorem different_ratFunc_eq_ofFinset_add_of_sq_eq_of_odd (h2 : (2 : k) ≠ 0)
     {f : k[X]} (hf : Squarefree f) (hodd : Odd f.natDegree) {y : Fˣ}
     (hgen : (RatFunc k)⟮(y : F)⟯ = ⊤)

@@ -6,39 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch spaces of degree-zero divisors
 
-For an algebraic function field, an effective divisor of degree zero is zero.  Consequently, a
-degree-zero divisor `D` has a nonzero function in its Riemann–Roch space exactly when `D` is
-principal, equivalently when its divisor class is zero.  In general this is equivalent to
-`ℓ(D) = [algebraicClosure k F : k]`; over an exact constant field it specializes to
-`ℓ(D) = 1`.
+For an algebraic function field, an effective divisor of degree zero is zero. Consequently, a
+degree-zero divisor $`D` has a nonzero function in its Riemann–Roch space exactly when $`D` is
+principal, equivalently when its divisor class is zero. In general this is equivalent to
+$`\mathcal{l}(D) = [\operatorname{algebraicClosure}(k, F) : k]`; over an exact constant field it
+specializes to $`\mathcal{l}(D) = 1`.
 
-These are the degree-zero statements of Stichtenoth, *Algebraic Function Fields and Codes*,
+These are the degree-zero statements of Stichtenoth, _Algebraic Function Fields and Codes_,
 second edition, Corollary 1.4.12(c).  They use the product formula through invariance of degree
 under linear equivalence.
 
 ## Main results
 
-* `TauCeti.riemannRochSpace_ne_bot_iff_exists_principal_eq_of_degree_eq_zero`: `L(D)` is nonzero
-  exactly when a degree-zero `D` is principal.
-* `TauCeti.riemannRochSpace_ne_bot_iff_divisorClass_eq_zero_of_degree_eq_zero`: equivalently,
-  a degree-zero divisor has nonzero `L(D)` exactly when its divisor class is zero.
-* `TauCeti.Divisor.dim_eq_finrank_algebraicClosure_iff_exists_principal_eq_of_degree_eq_zero`:
-  in that case `ℓ(D)` is the degree of the full constant field, and only then.
-* `TauCeti.Divisor.one_le_dim_iff_exists_principal_eq_of_degree_eq_zero`: a degree-zero divisor
-  has `ℓ(D) ≥ 1` exactly when it is principal.
-* `TauCeti.Divisor.dim_eq_one_iff_exists_principal_eq_of_degree_eq_zero`: over an exact constant
-  field, `D` is principal exactly when `ℓ(D) = 1`.
-* `TauCeti.Divisor.dim_eq_zero_or_finrank_algebraicClosure_of_degree_eq_zero`: in general the
-  dimension is zero or the degree of the full constant field; over an exact constant field,
-  `TauCeti.Divisor.dim_eq_zero_or_one_of_degree_eq_zero` gives the zero-or-one dichotomy.
+* {forward}`TauCeti.riemannRochSpace_ne_bot_iff_exists_principal_eq_of_degree_eq_zero`: $`L(D)` is
+  nonzero exactly when a degree-zero $`D` is principal.
+* {forward}`TauCeti.riemannRochSpace_ne_bot_iff_divisorClass_eq_zero_of_degree_eq_zero`:
+  equivalently, a degree-zero divisor has nonzero $`L(D)` exactly when its divisor class is zero.
+* {forward}`TauCeti.Divisor.dim_eq_finrank_algebraicClosure_iff_exists_principal_eq_of_degree_eq_zero`:
+  in that case $`\mathcal{l}(D)` is the degree of the full constant field, and only then.
+* {forward}`TauCeti.Divisor.one_le_dim_iff_exists_principal_eq_of_degree_eq_zero`: a degree-zero
+  divisor has $`\mathcal{l}(D) \ge 1` exactly when it is principal.
+* {forward}`TauCeti.Divisor.dim_eq_one_iff_exists_principal_eq_of_degree_eq_zero`: over an exact
+  constant field, $`D` is principal exactly when $`\mathcal{l}(D) = 1`.
+* {forward}`TauCeti.Divisor.dim_eq_zero_or_finrank_algebraicClosure_of_degree_eq_zero`: in general
+  the dimension is zero or the degree of the full constant field; over an exact constant field,
+  {forward}`TauCeti.Divisor.dim_eq_zero_or_one_of_degree_eq_zero` gives the zero-or-one dichotomy.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, GTM 254, Springer,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, GTM 254, Springer,
   2009, Corollary 1.4.12(c).
 -/
 
@@ -75,9 +78,10 @@ theorem riemannRochSpace_ne_bot_iff_exists_principal_eq_of_degree_eq_zero
   rw [riemannRochSpace_ne_bot_iff_divisorClass_eq_zero_of_degree_eq_zero hF hD,
     Divisor.divisorClass_eq_zero_iff hF]
 
-/-- For a degree-zero divisor, `ℓ(D)` equals the degree of the full constant field exactly when
-`D` is principal.  A nonprincipal degree-zero divisor has `L(D) = 0`, while a principal one has a
-Riemann–Roch space obtained from `L(0)` by multiplication by a nonzero function. -/
+/-- For a degree-zero divisor, $`\mathcal{l}(D)` equals the degree of the full constant field
+exactly when {lean}`D` is principal. A nonprincipal degree-zero divisor has $`L(D) = 0`, while a
+principal one has a Riemann–Roch space obtained from $`L(0)` by multiplication by a nonzero
+function. -/
 theorem Divisor.dim_eq_finrank_algebraicClosure_iff_exists_principal_eq_of_degree_eq_zero
     (hF : IsFunctionField k F) {D : Divisor k F} (hD : Divisor.degree D = 0) :
     Divisor.dim D = Module.finrank k (algebraicClosure k F) ↔

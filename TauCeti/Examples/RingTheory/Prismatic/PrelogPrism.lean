@@ -10,15 +10,19 @@ public import TauCeti.RingTheory.Prismatic.Crystalline
 public import TauCeti.RingTheory.Prismatic.Log.PrelogPrism
 public import TauCeti.RingTheory.Prismatic.Orientation
 
+set_option doc.verso true
+
 /-!
 # Checks for prelog prisms
 
-* The zero chart `(ℤ_p, (p), ℕ → ℤ_p, 1 ↦ 0)` is a bounded prelog prism of rank one.
+* The zero chart $`(\mathbb{Z}_p, (p), \mathbb{N} \to \mathbb{Z}_p, 1 \mapsto 0)` is a bounded
+  prelog prism of rank one.
 * Over the trivial monoid, prelog prisms are exactly prisms.
-* Forgetting the zero chart `(W(k), (p), ℕ → W(k), 1 ↦ 0)` gives the crystalline prism
-  `(W(k), (p))`.
-* The rank-one `δ_log`-triple `(ℤ_p[x], (x), x^ℕ)`, with `δ x = 0`, is not a prelog prism: the
-  generator of a prism ideal is distinguished, so its `δ` is a unit, while `δ x = 0`.
+* Forgetting the zero chart $`(W(k), (p), \mathbb{N} \to W(k), 1 \mapsto 0)` gives the crystalline
+  prism $`(W(k), (p))`.
+* The rank-one $`\delta_{\log}`-triple $`(\mathbb{Z}_p[x], (x), x^{\mathbb{N}})`, with
+  $`\delta x = 0`, is not a prelog prism: the generator of a prism ideal is distinguished, so its
+  $`\delta` is a unit, while $`\delta x = 0`.
 -/
 
 public section
@@ -43,8 +47,8 @@ example (k : Type*) [CommRing k] [CharP k p] [PerfectRing k p] :
     (PrelogPrism.zeroChart (Prism.wittVector (p := p) (k := k))).toPrism.IsCrystalline := by
   simpa using Prism.isCrystalline_wittVector
 
-/-- The `δ`-structure on `ℤ_p[x]`, the monoid algebra of the multiplicative monoid `ℕ`, with
-`δ x = 0`. -/
+/-- The $`\delta`-structure on $`\mathbb{Z}_p[x]`, the monoid algebra of the multiplicative monoid
+$`\mathbb{N}`, with $`\delta x = 0`. -/
 noncomputable local instance : DeltaRing p (MonoidAlgebra ℤ_[p] (Multiplicative ℕ)) :=
   DeltaRing.monoidAlgebra _ PadicInt.isRegular_natCast_p
 

@@ -10,14 +10,17 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Character
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 
-/-!
-# Examples of smooth characters of `p`-adic groups
+set_option doc.verso true
 
-For `t ∈ Aˣ`, the character `x ↦ t ^ v_p(x)` of `ℚ_p^×`, which is the unramified character
-`TauCeti.unramifiedCharacter ℚ_[p] t`, is smooth, because the valuation is locally constant. An
-injective character of the additive group `ℤ_p` is not smooth, whatever its coefficients: its
-kernel is trivial, and `{0}` is not open in `ℤ_p`, since `p ^ n → 0`. In particular
-`x ↦ (1 + p) ^ x`, and every injective character `ℤ_p → ℤ_p^×`, is not smooth.
+/-!
+# Examples of smooth characters of $`p`-adic groups
+
+For $`t \in A^x`, the character $`x \mapsto t^v_p(x)` of $`\mathbb{Q}_p^\times`, which is the
+unramified character {name}`TauCeti.unramifiedCharacter` of $`\mathbb{Q}_p` at $`t`, is smooth,
+because the valuation is locally constant. An injective character of the additive group
+$`\mathbb{Z}_p` is not smooth, whatever its coefficients: its kernel is trivial, and $`\{0\}` is
+not open in $`\mathbb{Z}_p`, since $`p^n \to 0`. In particular $`x \mapsto (1 + p)^x`, and every
+injective character $`\mathbb{Z}_p \to \mathbb{Z}_p^\times`, is not smooth.
 -/
 
 public section

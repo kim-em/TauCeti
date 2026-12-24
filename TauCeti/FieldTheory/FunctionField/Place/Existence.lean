@@ -10,45 +10,50 @@ public import TauCeti.FieldTheory.FunctionField.Place.Approximation
 public import TauCeti.FieldTheory.FunctionField.Place.Degree
 public import TauCeti.FieldTheory.FunctionField.Place.OfValuationSubring
 import TauCeti.RingTheory.Algebraic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of places of an algebraic function field
 
-Stichtenoth's existence theorem (Theorem 1.1.19) produces a place out of nothing but a subring and
-a proper nonzero ideal: if `k ⊆ R ⊆ F` and `I` is a proper nonzero ideal of `R`, then some place
-`P` of `F / k` has `R ⊆ 𝒪_P` and `I ⊆ 𝔪_P`. Its consequence (Corollary 1.1.20) is the statement
-that gives the divisor theory its substance: every element of `F` transcendental over `k` has both
-a zero and a pole, so `ℙ_F` is nonempty and the constants `algebraicClosure k F` are exactly the
-functions regular at every place.
+Stichtenoth's existence theorem (Theorem 1.1.19) produces a place out of nothing but a subring and a
+proper nonzero ideal: if $`k \subseteq R \subseteq F` and $`I` is a proper nonzero ideal of $`R`,
+then some place $`P` of $`F / k` has $`R \subseteq \mathcal{O}_P` and $`I \subseteq \mathfrak{m}_P`.
+Its consequence (Corollary 1.1.20) is the statement that gives the divisor theory its substance:
+every element of $`F` transcendental over $`k` has both a zero and a pole, so $`\mathbb{P}_F` is
+nonempty and the constants $`\operatorname{algebraicClosure}(k, F)` are exactly the functions
+regular at every place.
 
 Combined with weak approximation, the existence of poles shows that there are infinitely many
 places (Stichtenoth, Corollary 1.3.2): at finitely many places a single function could be given a
 zero everywhere, and such a function would be transcendental yet have no pole.
 
 The Zorn's lemma half of Theorem 1.1.19 is Mathlib's
-`Ideal.image_subset_nonunits_valuationSubring`, which dominates a proper ideal of a subring of a
-field by a valuation subring. What is specific to function fields is that the resulting valuation
-subring is discrete, and that is
-`TauCeti.Place.ofValuationSubring`.
+{name}`Ideal.image_subset_nonunits_valuationSubring`, which dominates a proper ideal of a subring of
+a field by a valuation subring. What is specific to function fields is that the resulting valuation
+subring is discrete, and that is {name}`TauCeti.Place.ofValuationSubring`.
 
 ## Main results
 
-* `TauCeti.Place.exists_forall_mem_integers_and_valuation_lt_one`: Stichtenoth, Theorem 1.1.19.
-* `TauCeti.Place.exists_ord_pos` and `TauCeti.Place.exists_ord_neg`: an element transcendental over
-  the constants has a zero and a pole (Stichtenoth, Corollary 1.1.20).
-* `TauCeti.Place.nonempty`: an algebraic function field has at least one place.
-* `TauCeti.Place.infinite`: an algebraic function field has infinitely many places.
-* `TauCeti.Place.infinite_setOf_degree_eq_one`: over an algebraically closed field there are
-  infinitely many rational places.
-* `TauCeti.Place.mem_algebraicClosure_iff_forall_mem_integers` and
-  `TauCeti.Place.coe_algebraicClosure_eq_iInter_integers`: `algebraicClosure k F = ⋂_P 𝒪_P`, the
-  constants are the everywhere-regular functions.
-* `TauCeti.Place.exists_algebraMap_notMem_integers`: every subring with fraction field `F` has a
-  place at infinity.
+* {forward}`TauCeti.Place.exists_forall_mem_integers_and_valuation_lt_one`: Stichtenoth, Theorem
+  1.1.19.
+* {forward}`TauCeti.Place.exists_ord_pos` and {forward}`TauCeti.Place.exists_ord_neg`: an element
+  transcendental over the constants has a zero and a pole (Stichtenoth, Corollary 1.1.20).
+* {forward}`TauCeti.Place.nonempty`: an algebraic function field has at least one place.
+* {forward}`TauCeti.Place.infinite`: an algebraic function field has infinitely many places.
+* {forward}`TauCeti.Place.infinite_setOf_degree_eq_one`: over an algebraically closed field there
+  are infinitely many rational places.
+* {forward}`TauCeti.Place.mem_algebraicClosure_iff_forall_mem_integers` and
+  {forward}`TauCeti.Place.coe_algebraicClosure_eq_iInter_integers`:
+  $`\operatorname{algebraicClosure}(k, F) = \bigcap_P \mathcal{O}_P`, the constants are the
+  everywhere-regular functions.
+* {forward}`TauCeti.Place.exists_algebraMap_notMem_integers`: every subring with fraction field $`F`
+  has a place at infinity.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.1.19 and Corollaries 1.1.20 and 1.3.2.
 -/
 
@@ -66,13 +71,14 @@ namespace Place
 
 /-! ### The existence theorem -/
 
-/-- **Stichtenoth, Theorem 1.1.19.** Let `R` be a subring of `F` containing the constants and let
-`I` be a proper nonzero ideal of `R`. Then some place of `F / k` has `R` inside its valuation ring
-and `I` inside its maximal ideal.
+/-- *Stichtenoth, Theorem 1.1.19.* Let {lean}`R` be a subring of {lean}`F` containing the constants
+and let {lean}`I` be a proper nonzero ideal of {lean}`R`. Then some place of $`F / k` has {lean}`R`
+inside its valuation ring and {lean}`I` inside its maximal ideal.
 
-Mathlib's `Ideal.image_subset_nonunits_valuationSubring` supplies a valuation subring `B` of `F`
-with `R ≤ B` and `I` inside the nonunits of `B`; because `I` is nonzero, `B` is a *proper*
-valuation subring, so `TauCeti.Place.ofValuationSubring` turns it into a place. -/
+Mathlib's {name}`Ideal.image_subset_nonunits_valuationSubring` supplies a valuation subring $`B` of
+{lean}`F` with $`R \le B` and {lean}`I` inside the nonunits of $`B`; because {lean}`I` is nonzero,
+$`B` is a _proper_ valuation subring, so {name}`TauCeti.Place.ofValuationSubring` turns it into a
+place. -/
 theorem exists_forall_mem_integers_and_valuation_lt_one (hF : IsFunctionField k F) {R : Subring F}
     (hkR : ∀ c : k, algebraMap k F c ∈ R) {I : Ideal R} (hI : I ≠ ⊤) (hI0 : I ≠ ⊥) :
     ∃ P : Place k F, (∀ r : R, (r : F) ∈ P.integers) ∧ ∀ a ∈ I, P.valuation (a : F) < 1 := by
@@ -97,7 +103,7 @@ theorem exists_forall_mem_integers_and_valuation_lt_one (hF : IsFunctionField k 
 
 /-! ### Zeros and poles -/
 
-/-- **Stichtenoth, Corollary 1.1.20.** An element of an algebraic function field transcendental
+/-- *Stichtenoth, Corollary 1.1.20.* An element of an algebraic function field transcendental
 over the constants has a zero: some place at which its order is positive. -/
 theorem exists_ord_pos (hF : IsFunctionField k F) {x : F} (hx : Transcendental k x) :
     ∃ P : Place k F, 0 < P.ord x := by
@@ -124,7 +130,7 @@ theorem exists_ord_pos (hF : IsFunctionField k F) {x : F} (hx : Transcendental k
     (fun h ↦ hx0 (congrArg Subtype.val (Ideal.span_singleton_eq_bot.1 h)))
   exact ⟨P, (P.valuation_lt_one_iff_ord_pos hx0).1 (hP _ (Ideal.mem_span_singleton_self _))⟩
 
-/-- **Stichtenoth, Corollary 1.1.20.** An element of an algebraic function field transcendental
+/-- *Stichtenoth, Corollary 1.1.20.* An element of an algebraic function field transcendental
 over the constants has a pole: some place at which its order is negative. -/
 theorem exists_ord_neg (hF : IsFunctionField k F) {x : F} (hx : Transcendental k x) :
     ∃ P : Place k F, P.ord x < 0 := by
@@ -137,7 +143,7 @@ theorem nonempty (hF : IsFunctionField k F) : Nonempty (Place k F) := by
   obtain ⟨P, -⟩ := exists_ord_pos hF hx
   exact ⟨P⟩
 
-/-- **An algebraic function field has infinitely many places** (Stichtenoth, Corollary 1.3.2).
+/-- *An algebraic function field has infinitely many places* (Stichtenoth, Corollary 1.3.2).
 Were there only finitely many, weak approximation would give a function with a simple zero at
 every place; having nonzero order somewhere, it would be transcendental over the constants, yet
 it would have no pole. -/
@@ -159,8 +165,9 @@ theorem infinite_setOf_degree_eq_one [IsAlgClosed k] (hF : IsFunctionField k F) 
 
 /-! ### The constants are the everywhere-regular functions -/
 
-/-- `algebraicClosure k F = ⋂_P 𝒪_P` (Stichtenoth, Corollary 1.1.20): an element of an algebraic
-function field is algebraic over the constants exactly when it has no pole. -/
+/-- $`\operatorname{algebraicClosure}(k, F) = \bigcap_P \mathcal{O}_P` (Stichtenoth, Corollary
+1.1.20): an element of an algebraic function field is algebraic over the constants exactly when it
+has no pole. -/
 theorem mem_algebraicClosure_iff_forall_mem_integers (hF : IsFunctionField k F) {f : F} :
     f ∈ algebraicClosure k F ↔ ∀ P : Place k F, f ∈ P.integers := by
   refine ⟨fun h P ↦ P.mem_integers_of_mem_algebraicClosure h, fun h ↦ ?_⟩
@@ -168,8 +175,8 @@ theorem mem_algebraicClosure_iff_forall_mem_integers (hF : IsFunctionField k F) 
   obtain ⟨P, hP⟩ := exists_ord_neg hF (mem_algebraicClosure_iff.not.1 hf)
   exact absurd (P.mem_integers_iff_ord_nonneg.1 (h P)) (not_le.2 hP)
 
-/-- `algebraicClosure k F = ⋂_P 𝒪_P`, as an equality of subsets of `F` (Stichtenoth,
-Corollary 1.1.20). -/
+/-- $`\operatorname{algebraicClosure}(k, F) = \bigcap_P \mathcal{O}_P`, as an equality of subsets of
+{lean}`F` (Stichtenoth, Corollary 1.1.20). -/
 theorem coe_algebraicClosure_eq_iInter_integers (hF : IsFunctionField k F) :
     (algebraicClosure k F : Set F) = ⋂ P : Place k F, (P.integers : Set F) := by
   ext f
@@ -183,11 +190,12 @@ variable (k F)
 variable {R : Type w} [CommRing R] [Algebra R F] [IsFractionRing R F]
 
 variable (R) in
-/-- **Every affine model of an algebraic function field has a place at infinity.** If no place
-were infinite on `R`, every element of `R` would be regular at every place, hence algebraic over
-`k` (`TauCeti.Place.mem_algebraicClosure_iff_forall_mem_integers`); the algebraic elements form a
-subfield, so every fraction of two elements of `R` would be algebraic too, and `F` is the fraction
-field of `R`. That contradicts the transcendental element of an algebraic function field. -/
+/-- *Every affine model of an algebraic function field has a place at infinity.* If no place were
+infinite on {lean}`R`, every element of {lean}`R` would be regular at every place, hence algebraic
+over {lean}`k` ({name}`TauCeti.Place.mem_algebraicClosure_iff_forall_mem_integers`); the algebraic
+elements form a subfield, so every fraction of two elements of {lean}`R` would be algebraic too, and
+{lean}`F` is the fraction field of {lean}`R`. That contradicts the transcendental element of an
+algebraic function field. -/
 theorem exists_algebraMap_notMem_integers (hF : IsFunctionField k F) :
     ∃ (P : Place k F) (r : R), algebraMap R F r ∉ P.integers := by
   by_contra hcon

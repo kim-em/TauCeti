@@ -7,32 +7,35 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Union
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Genus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clifford's theorem for divisors of a function field
 
-This file proves Clifford's dimension bound for a divisor `D` of an algebraic function field
-over an arbitrary exact field of constants, assuming `0 ≤ deg D ≤ 2g - 2`:
+This file proves Clifford's dimension bound for a divisor $`D` of an algebraic function field
+over an arbitrary exact field of constants, assuming $`0 \le \deg D \le 2g - 2`:
 
-`2 * ℓ(D) ≤ deg D + 2`.
+$`2 \cdot \mathcal{l}(D) \le \deg D + 2`.
 
 The main input is the dimension inequality
 
-`ℓ(A) + ℓ(B) ≤ 1 + ℓ(A + B)`
+$`\mathcal{l}(A) + \mathcal{l}(B) \le 1 + \mathcal{l}(A + B)`
 
-when both Riemann–Roch spaces are nonzero.  Its proof replaces `A` and `B` by effective
-representatives, chooses a divisor `D₀ ≤ A` of least degree with `L(D₀) = L(A)`, and uses that a
-vector space over a field with more than `m` elements is not a union of `m` proper subspaces.
-A section of `L(D₀)` can therefore be chosen with the exact pole order prescribed by `D₀` at every
-place in the support of `B`, as soon as the constant field has more than `deg B + 1` elements.
-Multiplication by that section embeds `L(B) / k` into `L(A + B) / L(A)`.
+when both Riemann–Roch spaces are nonzero. Its proof replaces $`A` and $`B` by effective
+representatives, chooses a divisor $`D_0 \le A` of least degree with $`L(D_0) = L(A)`, and uses that
+a vector space over a field with more than $`m` elements is not a union of $`m` proper subspaces. A
+section of $`L(D_0)` can therefore be chosen with the exact pole order prescribed by $`D_0` at every
+place in the support of $`B`, as soon as the constant field has more than $`\deg B + 1` elements.
+Multiplication by that section embeds $`L(B) / k` into $`L(A + B) / L(A)`.
 
 Over a finite constant field there may be too few constants for this choice.  The inequality is
-then proved after a finite constant field extension `F · k' / k'` with enough constants: the
-conorm preserves degrees and the dimensions of Riemann–Roch spaces, and `k'` stays exact since
+then proved after a finite constant field extension $`F \cdot k' / k'` with enough constants: the
+conorm preserves degrees and the dimensions of Riemann–Roch spaces, and $`k'` stays exact since
 finite fields are perfect.
 
-Applying the inequality to `A = D` and `B = W - D`, for a canonical divisor `W`, and using
+Applying the inequality to $`A = D` and $`B = W - D`, for a canonical divisor $`W`, and using
 Riemann--Roch gives Clifford's theorem.  This is the route of Stichtenoth, *Algebraic Function
 Fields and Codes*, 2nd ed., Lemma 1.6.14 and Theorem 1.6.13, whose choice of the section uses an
 infinite constant field; the reduction from a finite constant field uses the constant field
@@ -40,17 +43,17 @@ extensions of Theorem 3.6.3.
 
 ## Main results
 
-* `TauCeti.Divisor.dim_add_dim_le_one_add_dim_add_of_lt_card`: Stichtenoth's dimension
-  inequality `ℓ(A) + ℓ(B) ≤ 1 + ℓ(A + B)` when the constant field has more than `deg B + 1`
-  elements, in particular when it is infinite.
-* `TauCeti.Divisor.dim_add_dim_le_one_add_dim_add`: the dimension inequality over an arbitrary
+* {forward}`TauCeti.Divisor.dim_add_dim_le_one_add_dim_add_of_lt_card`: Stichtenoth's dimension
+  inequality $`\mathcal{l}(A) + \mathcal{l}(B) \le 1 + \mathcal{l}(A + B)` when the constant field
+  has more than $`\deg B + 1` elements, in particular when it is infinite.
+* {forward}`TauCeti.Divisor.dim_add_dim_le_one_add_dim_add`: the dimension inequality over an
+  arbitrary exact constant field.
+* {forward}`TauCeti.Divisor.two_mul_dim_le_degree_add_two`: Clifford's theorem over an arbitrary
   exact constant field.
-* `TauCeti.Divisor.two_mul_dim_le_degree_add_two`: Clifford's theorem over an arbitrary exact
-  constant field.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Lemma 1.6.14, Theorem 1.6.13 and Theorem 3.6.3.
 -/
 
@@ -64,8 +67,8 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Divisor
 
-/-- Among the divisors below an effective divisor `A` with the same Riemann--Roch space, one has
-least degree.  Subtracting any place from such a divisor strictly decreases its Riemann--Roch
+/-- Among the divisors below an effective divisor {lean}`A` with the same Riemann--Roch space, one
+has least degree. Subtracting any place from such a divisor strictly decreases its Riemann--Roch
 space. -/
 private theorem exists_minimal_riemannRochSpace (hF : IsFunctionField k F)
     {A : Divisor k F} (hA : 0 ≤ A) :
@@ -110,9 +113,9 @@ private theorem exists_minimal_riemannRochSpace (hF : IsFunctionField k F)
     omega
   omega
 
-/-- For effective `A` and any divisor `B`, choose a section of a minimal pole bound for `L(A)`
-that has the exact allowed order at every place in the support of `B`, provided the constant field
-has more than `#supp B + 1` elements. -/
+/-- For effective {lean}`A` and any divisor {lean}`B`, choose a section of a minimal pole bound for
+$`L(A)` that has the exact allowed order at every place in the support of {lean}`B`, provided the
+constant field has more than $`\#\operatorname{supp}(B) + 1` elements. -/
 private theorem exists_section_exact_on_support (hF : IsFunctionField k F)
     {A B : Divisor k F} (hA : 0 ≤ A) (hcard : (B.support.card + 1 : ℕ∞) < ENat.card k) :
     ∃ (D : Divisor k F) (z : F), D ≤ A ∧ riemannRochSpace D = riemannRochSpace A ∧
@@ -154,7 +157,7 @@ private theorem exists_section_exact_on_support (hF : IsFunctionField k F)
   simpa only [U, Submodule.submoduleOf, Submodule.mem_comap, Submodule.subtype_apply] using hmem
 
 /-- Stichtenoth's dimension inequality for effective divisors, when the constant field has more
-than `deg B + 1` elements.  The general form follows by replacing both divisors by effective
+than $`\deg B + 1` elements.  The general form follows by replacing both divisors by effective
 representatives. -/
 private theorem dim_add_le_one_add_dim_add_of_effective (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {A B : Divisor k F} (hA : 0 ≤ A) (hB : 0 ≤ B)
@@ -208,10 +211,10 @@ private theorem dim_add_le_one_add_dim_add_of_effective (hF : IsFunctionField k 
   rw [hker]
   exact finrank_span_singleton fun h ↦ one_ne_zero (congrArg Subtype.val h)
 
-/-- **Stichtenoth, Lemma 1.6.14**: if `L(A)` and `L(B)` are nonzero and the exact constant field
-has more than `deg B + 1` elements, then
+/-- *Stichtenoth, Lemma 1.6.14*: if $`L(A)` and $`L(B)` are nonzero and the exact constant field
+has more than $`\deg B + 1` elements, then
 
-`ℓ(A) + ℓ(B) ≤ 1 + ℓ(A + B)`.
+$`\mathcal{l}(A) + \mathcal{l}(B) \le 1 + \mathcal{l}(A + B)`.
 
 The cardinality hypothesis holds for every infinite constant field. -/
 theorem dim_add_dim_le_one_add_dim_add_of_lt_card (hF : IsFunctionField k F)
@@ -232,10 +235,10 @@ theorem dim_add_dim_le_one_add_dim_add_of_lt_card (hF : IsFunctionField k F)
     ← dim_eq_of_linearlyEquivalent hF hsum] at h
   exact h
 
-/-- **Stichtenoth, Lemma 1.6.14, over any exact constant field**: if `L(A)` and `L(B)` are
+/-- *Stichtenoth, Lemma 1.6.14, over any exact constant field*: if $`L(A)` and $`L(B)` are
 nonzero, then
 
-`ℓ(A) + ℓ(B) ≤ 1 + ℓ(A + B)`. -/
+$`\mathcal{l}(A) + \mathcal{l}(B) \le 1 + \mathcal{l}(A + B)`. -/
 theorem dim_add_dim_le_one_add_dim_add (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {A B : Divisor k F} (hA : 0 < dim A) (hB : 0 < dim B) :
     dim A + dim B ≤ 1 + dim (A + B) := by
@@ -255,10 +258,10 @@ theorem dim_add_dim_le_one_add_dim_add (hF : IsFunctionField k F)
     rwa [← map_add, dim_conorm hex h hF, dim_conorm hex h hF, dim_conorm hex h hF] at hdim
   · exact dim_add_dim_le_one_add_dim_add_of_lt_card hF hex hA hB (by simp)
 
-/-- **Clifford's theorem** (Stichtenoth, Theorem 1.6.13), over an arbitrary exact field of
-constants: a divisor of degree between `0` and `2g - 2` satisfies
+/-- *Clifford's theorem* (Stichtenoth, Theorem 1.6.13), over an arbitrary exact field of
+constants: a divisor of degree between $`0` and $`2g - 2` satisfies
 
-`2 * ℓ(D) ≤ deg D + 2`.
+$`2 \cdot \mathcal{l}(D) \le \deg D + 2`.
 
 The bound includes the nonspecial and empty-linear-system edge cases. -/
 theorem two_mul_dim_le_degree_add_two (hF : IsFunctionField k F)

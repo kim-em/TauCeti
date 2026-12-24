@@ -19,49 +19,57 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Data.ZMod.Ico
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kontsevich's finite polylogarithm and the residue dilogarithm
 
-For a prime `p` and `n : ℤ`, Kontsevich's finite polylogarithm is the polynomial
-`li_{n,p}(X) = ∑_{k=1}^{p-1} X ^ k / k ^ n` over `𝔽_p`. It satisfies
-`X * li_{n,p}' = li_{n-1,p}`, and its value at `1` is the power sum `∑_{k=1}^{p-1} k ^ (-n)`,
-which is `-1` when `p - 1 ∣ n` and `0` otherwise. For `p > 3` this makes `1` a double root of
-the finite dilogarithm `li_{2,p}`, so `li_{2,p} = (X - 1) ^ 2 * g_p` with `g_p` of degree `p - 3`
-and `g_p(1) = -1/2`.
+For a prime $`p` and $`n : \mathbb{Z}`, Kontsevich's finite polylogarithm is the polynomial
+$`li_{n,p}(X) = \sum_{k=1}^{p-1} X^k / k^n` over $`\mathbb{F}_p`. It satisfies
+$`X \cdot li_{n,p}' = li_{n-1,p}`, and its value at $`1` is the power sum
+$`\sum_{k=1}^{p-1} k^{-n}`, which is $`-1` when $`p - 1 \mid n` and $`0` otherwise. For $`p > 3`
+this makes $`1` a double root of the finite dilogarithm $`li_{2,p}`, so
+$`li_{2,p} = (X - 1)^2 \cdot g_p` with $`g_p` of degree $`p - 3` and $`g_p(1) = -1/2`.
 
-On a field `F` over `𝔽_p`, the residue dilogarithm is `f_p(x) = li_{2,p}(x) / (x - 1) ^ p`. At the
-residue `x` of a root of unity `ζ ≠ 1` of order prime to `p` in an unramified extension of `ℚ_p`,
-it is the reduction modulo `p` of `p⁻² D(ζ ^ p)`, where `D` is Coleman's `p`-adic dilogarithm.
-The main result is that for `p > 3` and a finite field `F` of characteristic `p`, the values of
-`f_p` on `F ∖ {0, 1}` span `F` over `𝔽_p`, and so do their pairwise differences. Combined with
-Nakayama's lemma, this is the residue-field input to the computation of the image of the `p`-adic
-regulator on completed `K₃` of an unramified `p`-adic field.
+On a field $`F` over $`\mathbb{F}_p`, the residue dilogarithm is
+$`f_p(x) = li_{2,p}(x) / (x - 1)^p`. At the residue $`x` of a root of unity $`\zeta \ne 1` of order
+prime to $`p` in an unramified extension of $`\mathbb{Q}_p`, it is the reduction modulo $`p` of
+$`p^{-2} D(\zeta^p)`, where $`D` is Coleman's $`p`-adic dilogarithm. The main result is that for
+$`p > 3` and a finite field $`F` of characteristic $`p`, the values of $`f_p` on
+$`F \setminus \{0, 1\}` span $`F` over $`\mathbb{F}_p`, and so do their pairwise differences.
+Combined with Nakayama's lemma, this is the residue-field input to the computation of the image of
+the $`p`-adic regulator on completed $`K_3` of an unramified $`p`-adic field.
 
-The proof counts fibres: for `x ≠ 1` one has `f_p(x) = g_p(x) / (x - 1) ^ (p - 2)`, so each fibre
-of `f_p` has at most `p - 2` points, while a proper `𝔽_p`-subspace of `F` has at most `q / p`
-elements, where `q = |F|`.
+The proof counts fibres: for $`x \ne 1` one has $`f_p(x) = g_p(x) / (x - 1)^{p - 2}`, so each fibre
+of $`f_p` has at most $`p - 2` points, while a proper $`\mathbb{F}_p`-subspace of $`F` has at most
+$`q / p` elements, where $`q = |F|`.
 
 ## Main definitions
 
-* `TauCeti.finitePolylog p n`: the finite polylogarithm `li_{n,p} ∈ 𝔽_p[X]`.
-* `TauCeti.finiteDilogCofactor p`: the cofactor `g_p` of `(X - 1) ^ 2` in `li_{2,p}`.
-* `TauCeti.residueDilogValue p x`: the residue dilogarithm `li_{2,p}(x) / (x - 1) ^ p`.
+* {forward}`TauCeti.finitePolylog` $`p` $`n`: the finite polylogarithm
+  $`li_{n,p} \in \mathbb{F}_p[X]`.
+* {forward}`TauCeti.finiteDilogCofactor` $`p`: the cofactor $`g_p` of $`(X - 1)^2` in $`li_{2,p}`.
+* {forward}`TauCeti.residueDilogValue` $`p` $`x`: the residue dilogarithm
+  $`li_{2,p}(x) / (x - 1)^p`.
 
 ## Main results
 
-* `TauCeti.X_mul_derivative_finitePolylog`: `X * li_{n,p}' = li_{n-1,p}`.
-* `TauCeti.eval_one_finitePolylog`: `li_{n,p}(1)` is `-1` if `p - 1 ∣ n` and `0` otherwise.
-* `TauCeti.sq_X_sub_one_dvd_finitePolylog_two`: `(X - 1) ^ 2 ∣ li_{2,p}` for `p > 3`.
-* `TauCeti.residueDilogValue_eq_div`: `f_p(x) = g_p(x) / (x - 1) ^ (p - 2)` for `x ≠ 1`.
-* `TauCeti.span_residueDilogValue_eq_top`: the values of `f_p` on `F ∖ {0, 1}` span `F`.
-* `TauCeti.span_residueDilogValue_sub_eq_top`: so do their pairwise differences.
+* {forward}`TauCeti.X_mul_derivative_finitePolylog`: $`X \cdot li_{n,p}' = li_{n-1,p}`.
+* {forward}`TauCeti.eval_one_finitePolylog`: $`li_{n,p}(1)` is $`-1` if $`p - 1 \mid n` and $`0`
+  otherwise.
+* {forward}`TauCeti.sq_X_sub_one_dvd_finitePolylog_two`: $`(X - 1)^2 \mid li_{2,p}` for $`p > 3`.
+* {forward}`TauCeti.residueDilogValue_eq_div`: $`f_p(x) = g_p(x) / (x - 1)^{p - 2}` for $`x \ne 1`.
+* {forward}`TauCeti.span_residueDilogValue_eq_top`: the values of $`f_p` on $`F \setminus \{0, 1\}`
+  span $`F`.
+* {forward}`TauCeti.span_residueDilogValue_sub_eq_top`: so do their pairwise differences.
 
 ## References
 
-* M. Kontsevich, *The `1½`-logarithm*, appendix to P. Elbaz-Vincent and H. Gangl,
-  *On poly(ana)logs I*, Compositio Math. 130 (2002).
-* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, *The Habiro ring of a number field*,
+* M. Kontsevich, _The $`1\frac{1}{2}`-logarithm_, appendix to P. Elbaz-Vincent and H. Gangl,
+  _On poly(ana)logs I_, Compositio Math. 130 (2002).
+* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, _The Habiro ring of a number field_,
   §3.1, Propositions 3.2 and 3.3 (2024).
 -/
 
@@ -73,8 +81,8 @@ namespace TauCeti
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- Kontsevich's finite polylogarithm `li_{n,p}(X) = ∑_{k=1}^{p-1} X ^ k / k ^ n` over `𝔽_p`,
-for an integer index `n`. -/
+/-- Kontsevich's finite polylogarithm $`li_{n,p}(X) = \sum_{k=1}^{p-1} X^k / k^n` over
+$`\mathbb{F}_p`, for an integer index {lean}`n`. -/
 noncomputable def finitePolylog (n : ℤ) : (ZMod p)[X] :=
   ∑ k ∈ Ico 1 p, C ((k : ZMod p) ^ n)⁻¹ * X ^ k
 
@@ -89,7 +97,7 @@ theorem coeff_finitePolylog (n : ℤ) (k : ℕ) :
   simp only [finitePolylog_def, finsetSum_coeff, coeff_C_mul_X_pow]
   exact sum_ite_eq _ _ _
 
-/-- Evaluating `li_{n,p}` in an algebra over `𝔽_p`. -/
+/-- Evaluating $`li_{n,p}` in an algebra over $`\mathbb{F}_p`. -/
 theorem aeval_finitePolylog {A : Type*} [Semiring A] [Algebra (ZMod p) A] (n : ℤ) (x : A) :
     aeval x (finitePolylog p n) =
       ∑ k ∈ Ico 1 p, algebraMap (ZMod p) A ((k : ZMod p) ^ n)⁻¹ * x ^ k := by
@@ -104,7 +112,7 @@ theorem eval_zero_finitePolylog (n : ℤ) : (finitePolylog p n).eval 0 = 0 := by
   rw [← coeff_zero_eq_eval_zero, coeff_finitePolylog]
   simp
 
-/-- `X * li_{n,p}' = li_{n-1,p}`. -/
+/-- $`X \cdot li_{n,p}' = li_{n-1,p}`. -/
 theorem X_mul_derivative_finitePolylog (n : ℤ) :
     X * derivative (finitePolylog p n) = finitePolylog p (n - 1) := by
   rw [finitePolylog_def, finitePolylog_def, derivative_sum, mul_sum]
@@ -114,7 +122,7 @@ theorem X_mul_derivative_finitePolylog (n : ℤ) :
     Nat.add_sub_cancel]
   ring
 
-/-- The finite polylogarithm has degree `p - 1`. -/
+/-- The finite polylogarithm has degree $`p - 1`. -/
 theorem natDegree_finitePolylog (n : ℤ) : (finitePolylog p n).natDegree = p - 1 := by
   have hp2 := hp.out.two_le
   refine natDegree_eq_of_le_of_coeff_ne_zero ?_ ?_
@@ -128,7 +136,8 @@ theorem natDegree_finitePolylog (n : ℤ) : (finitePolylog p n).natDegree = p - 
     rw [coeff_finitePolylog, ite_eq_left hmem]
     exact inv_ne_zero (zpow_ne_zero _ (ZMod.natCast_ne_zero_of_mem_Ico hmem))
 
-/-- The value `li_{n,p}(1) = ∑_{k=1}^{p-1} k ^ (-n)` is `-1` if `p - 1 ∣ n` and `0` otherwise. -/
+/-- The value $`li_{n,p}(1) = \sum_{k=1}^{p-1} k^{-n}` is $`-1` if $`p - 1 \mid n` and $`0`
+otherwise. -/
 theorem eval_one_finitePolylog (n : ℤ) :
     (finitePolylog p n).eval 1 = if (p : ℤ) - 1 ∣ n then -1 else 0 := by
   classical
@@ -149,8 +158,8 @@ theorem eval_one_finitePolylog (n : ℤ) :
   congr 1
   simp [← Int.natCast_dvd_natCast, hd, hm', Int.emod_def, dvd_sub_left]
 
-/-- At `-1`, the finite polylogarithm of even index vanishes for odd `p`: the terms for `k` and
-`p - k` cancel. -/
+/-- At $`-1`, the finite polylogarithm of even index vanishes for odd {lean}`p`: the terms for $`k`
+and $`p - k` cancel. -/
 theorem eval_neg_one_finitePolylog (hp2 : p ≠ 2) {n : ℤ} (hn : Even n) :
     (finitePolylog p n).eval (-1) = 0 := by
   have hodd : Odd p := hp.out.odd_of_ne_two hp2
@@ -174,7 +183,7 @@ theorem eval_neg_one_finitePolylog (hp2 : p ≠ 2) {n : ℤ} (hn : Even n) :
   exact (mul_eq_zero.1 this).resolve_left
     (mod_cast CharP.cast_ne_zero_of_ne_of_prime (ZMod p) Nat.prime_two hp2)
 
-/-- For `p > 3`, `1` is a double root of the finite dilogarithm `li_{2,p}`. -/
+/-- For $`p > 3`, $`1` is a double root of the finite dilogarithm $`li_{2,p}`. -/
 theorem sq_X_sub_one_dvd_finitePolylog_two (hp3 : 3 < p) : (X - 1) ^ 2 ∣ finitePolylog p 2 := by
   have hne : finitePolylog p 2 ≠ 0 := fun h ↦ by
     have := natDegree_finitePolylog (p := p) 2
@@ -194,8 +203,8 @@ theorem sq_X_sub_one_dvd_finitePolylog_two (hp3 : 3 < p) : (X - 1) ^ 2 ∣ finit
   simpa using (pow_dvd_pow (X - C 1) hroot).trans (pow_rootMultiplicity_dvd _ 1)
 
 variable (p) in
-/-- The cofactor `g_p` of `(X - 1) ^ 2` in the finite dilogarithm: for `p > 3`,
-`li_{2,p} = (X - 1) ^ 2 * g_p` (`sq_X_sub_one_mul_finiteDilogCofactor`). -/
+/-- The cofactor $`g_p` of $`(X - 1)^2` in the finite dilogarithm: for $`p > 3`,
+$`li_{2,p} = (X - 1)^2 \cdot g_p` ({forward}`sq_X_sub_one_mul_finiteDilogCofactor`). -/
 noncomputable def finiteDilogCofactor : (ZMod p)[X] :=
   finitePolylog p 2 /ₘ (X - 1) ^ 2
 
@@ -213,7 +222,7 @@ theorem natDegree_finiteDilogCofactor : (finiteDilogCofactor p).natDegree = p - 
     natDegree_pow, ← C_1, natDegree_X_sub_C]
   omega
 
-/-- `g_p(1) = -1/2`: the finite dilogarithm has a root of multiplicity exactly two at `1`. -/
+/-- $`g_p(1) = -1/2`: the finite dilogarithm has a root of multiplicity exactly two at $`1`. -/
 theorem eval_one_finiteDilogCofactor (hp3 : 3 < p) : (finiteDilogCofactor p).eval 1 = -2⁻¹ := by
   have h2 : (2 : ZMod p) ≠ 0 :=
     mod_cast CharP.cast_ne_zero_of_ne_of_prime (ZMod p) Nat.prime_two (by omega : p ≠ 2)
@@ -234,10 +243,10 @@ theorem eval_one_finiteDilogCofactor (hp3 : 3 < p) : (finiteDilogCofactor p).eva
 variable {F : Type*} [Field F] [Algebra (ZMod p) F]
 
 variable (p) in
-/-- The residue dilogarithm `f_p(x) = li_{2,p}(x) / (x - 1) ^ p` on a field over `𝔽_p`. With the
-convention `0⁻¹ = 0` it takes the value `0` at `x = 1`, which carries no dilogarithm meaning; at
-the residue of a root of unity `ζ ≠ 1` of order prime to `p` it is the reduction of
-`p⁻² D(ζ ^ p)`. -/
+/-- The residue dilogarithm $`f_p(x) = li_{2,p}(x) / (x - 1)^p` on a field over $`\mathbb{F}_p`.
+With the convention $`0^{-1} = 0` it takes the value $`0` at $`x = 1`, which carries no dilogarithm
+meaning; at the residue of a root of unity $`\zeta \ne 1` of order prime to {lean}`p` it is the
+reduction of $`p^{-2} D(\zeta^p)`. -/
 noncomputable def residueDilogValue (x : F) : F :=
   aeval x (finitePolylog p 2) / (x - 1) ^ p
 
@@ -265,7 +274,7 @@ theorem residueDilogValue_neg_one : residueDilogValue p (-1 : F) = 0 := by
     aeval_algebraMap_apply_eq_algebraMap_eval, eval_neg_one_finitePolylog hp2 even_two, map_zero,
     zero_div]
 
-/-- Away from `1`, `f_p(x) = g_p(x) / (x - 1) ^ (p - 2)`. -/
+/-- Away from $`1`, $`f_p(x) = g_p(x) / (x - 1)^{p - 2}`. -/
 theorem residueDilogValue_eq_div (hp3 : 3 < p) {x : F} (hx : x ≠ 1) :
     residueDilogValue p x = aeval x (finiteDilogCofactor p) / (x - 1) ^ (p - 2) := by
   have hx1 : x - 1 ≠ 0 := sub_ne_zero.2 hx
@@ -280,7 +289,7 @@ theorem map_residueDilogValue {F' : Type*} [Field F'] [Algebra (ZMod p) F']
   rw [residueDilogValue_def, residueDilogValue_def, map_div₀, map_pow, map_sub, map_one,
     aeval_algHom_apply]
 
-/-- A fibre of `f_p` avoiding `1` lies in the roots of `g_p - y (X - 1) ^ (p - 2)`. -/
+/-- A fibre of $`f_p` avoiding $`1` lies in the roots of $`g_p - y (X - 1)^{p - 2}`. -/
 private lemma card_filter_residueDilogValue_eq_le [DecidableEq F] (hp3 : 3 < p) (s : Finset F)
     (hs : 1 ∉ s) (y : F) :
     #{x ∈ s | residueDilogValue p x = y} ≤
@@ -305,8 +314,8 @@ private lemma card_filter_residueDilogValue_eq_le [DecidableEq F] (hp3 : 3 < p) 
 
 variable [Finite F]
 
-/-- For `p > 3`, the values of the residue dilogarithm `f_p` on `F ∖ {0, 1}` span the finite
-field `F` over `𝔽_p`. -/
+/-- For $`p > 3`, the values of the residue dilogarithm $`f_p` on $`F \setminus \{0, 1\}` span the
+finite field {lean}`F` over $`\mathbb{F}_p`. -/
 theorem span_residueDilogValue_eq_top (hp3 : 3 < p) :
     Submodule.span (ZMod p) (residueDilogValue p '' ({0, 1}ᶜ : Set F)) = ⊤ := by
   classical
@@ -358,8 +367,8 @@ theorem span_residueDilogValue_eq_top (hp3 : 3 < p) :
     have := Nat.mul_le_mul_left (p - 2) himg
     omega
 
-/-- For `p > 3`, the pairwise differences of the values of the residue dilogarithm `f_p` on
-`F ∖ {0, 1}` span the finite field `F` over `𝔽_p`. -/
+/-- For $`p > 3`, the pairwise differences of the values of the residue dilogarithm $`f_p` on
+$`F \setminus \{0, 1\}` span the finite field {lean}`F` over $`\mathbb{F}_p`. -/
 theorem span_residueDilogValue_sub_eq_top (hp3 : 3 < p) :
     Submodule.span (ZMod p) (Set.image2 (fun x x' ↦ residueDilogValue p x - residueDilogValue p x')
       ({0, 1}ᶜ : Set F) {0, 1}ᶜ) = ⊤ := by

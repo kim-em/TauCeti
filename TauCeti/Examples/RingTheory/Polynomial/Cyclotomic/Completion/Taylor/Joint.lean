@@ -8,16 +8,18 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.AdjoinRoot
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Joint
 
+set_option doc.verso true
+
 /-!
 # The joint Taylor map: reference values
 
-In every order `m`, the joint Taylor map expands `q`, `q ^ 2` and `1 - q` as `z_m (1 - u)`,
-`z_m ^ 2 (1 - 2u + u ^ 2)` and `1 - z_m + z_m u`. At order one the universal root is `z_1 = 1`, so
-`q` expands as `1 - u`. Its coefficient of `u` is `-1`, whereas the coefficient of `X` in the
-additive Taylor expansion `1 + X` of `q` at `z_1` is `1`. The two differ in `A_1(ℤ) = ℤ[q]/(q - 1)`,
-so the joint Taylor map does not identify the two conventions. Since `Φ_1 ^ 2 = (1 - q) ^ 2`
-divides `P_2`, the coefficient of `u` in the order-one expansion of `P_2` vanishes: modulo `P_2`,
-`P_2` is represented by `0`.
+In every order $`m`, the joint Taylor map expands $`q`, $`q^2` and $`1 - q` as $`z_m (1 - u)`,
+$`z_m^2 (1 - 2u + u^2)` and $`1 - z_m + z_m u`. At order one the universal root is $`z_1 = 1`, so
+$`q` expands as $`1 - u`. Its coefficient of $`u` is $`-1`, whereas the coefficient of $`X` in the
+additive Taylor expansion $`1 + X` of $`q` at $`z_1` is $`1`. The two differ in
+$`A_1(\mathbb{Z}) = \mathbb{Z}[q]/(q - 1)`, so the joint Taylor map does not identify the two
+conventions. Since $`\Phi_1^2 = (1 - q)^2` divides $`P_2`, the coefficient of $`u` in the order-one
+expansion of $`P_2` vanishes: modulo $`P_2`, $`P_2` is represented by $`0`.
 -/
 
 public section

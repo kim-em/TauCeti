@@ -7,63 +7,77 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.CoefficientField
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed valuation ring at a place is a power-series ring over the residue field
 
-Let `P` be a place of `F / k`, let `s : F_P → 𝒪̂_P` be a coefficient field of the completed
-valuation ring, that is, a ring embedding of the residue field `F_P` lifting it, and let `t` be a
-uniformizer of the completion `F̂_P`. Then `𝒪̂_P` is the power-series ring `F_P[[T]]`: every
-completed integral function has a unique expansion `∑ s(aᵢ) tⁱ` with coefficients `aᵢ ∈ F_P`.
+Let $`P` be a place of $`F / k`, let $`s : F_P \to \hat{\mathcal{O}}_P` be a coefficient field of
+the completed valuation ring, that is, a ring embedding of the residue field $`F_P` lifting it, and
+let $`t` be a uniformizer of the completion $`\hat{F}_P`. Then $`\hat{\mathcal{O}}_P` is the
+power-series ring $`F_P[[T]]`: every completed integral function has a unique expansion
+$`\sum s(a_i) t^i` with coefficients $`a_i \in F_P`.
 
-Coefficient fields exist at every place (`TauCeti.Place.exists_completionResidueFieldSection`), so
-`𝒪̂_P ≃ F_P[[T]]` as rings at every place. When `F_P` is separable over `k` there is a unique
-coefficient field over `k` (`TauCeti.Place.completionResidueFieldSection`), and the expansion is a
-`k`-algebra isomorphism. When `F_P` is inseparable over `k` there may be no coefficient field over
-`k`, and then `𝒪̂_P` is not `k`-isomorphic to `F_P[[T]]` at all
-(`TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries`); the ring isomorphism still
-exists, but it depends on the choice of the coefficient field.
+Coefficient fields exist at every place
+({name}`TauCeti.Place.exists_completionResidueFieldSection`), so
+$`\hat{\mathcal{O}}_P \simeq F_P[[T]]` as rings at every place. When $`F_P` is separable over $`k`
+there is a unique coefficient field over $`k` ({name}`TauCeti.Place.completionResidueFieldSection`),
+and the expansion is a $`k`-algebra isomorphism. When $`F_P` is inseparable over $`k` there may be
+no coefficient field over $`k`, and then $`\hat{\mathcal{O}}_P` is not $`k`-isomorphic to
+$`F_P[[T]]` at all
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Completion.InseparableResidueField")}`TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries`);
+the ring isomorphism still exists, but it depends on the choice of the coefficient field.
 
-This is the identification of a completed valuation ring with `k[[T]]` at a rational place
-(`TauCeti.Place.completionIntegersEquivPowerSeries`) carried over to places of arbitrary degree.
-The coefficients lie in `F_P` rather than `k`, which is what makes the `t⁻¹`-coefficient of a
-Laurent expansion, the residue at `P`, an element of `F_P`.
+This is the identification of a completed valuation ring with $`k[[T]]` at a rational place
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.Completion")}`TauCeti.Place.completionIntegersEquivPowerSeries`)
+carried over to places of arbitrary degree. The coefficients lie in $`F_P` rather than $`k`, which
+is what makes the $`t^{-1}`-coefficient of a Laurent expansion, the residue at $`P`, an element of
+$`F_P`.
 
-The proof views `F̂_P` as an `F_P`-algebra through the coefficient field. The completed place is
-then trivial on `F_P`, and its residue field is `F_P` itself, so it is a *rational* place over
-`F_P`. The uniformizer expansions at rational places (`TauCeti.Place.powerSeriesExpansion`) and
-the completeness of `F̂_P` (`TauCeti.Place.powerSeriesExpansion_surjective`) apply to it verbatim.
+The proof views $`\hat{F}_P` as an $`F_P`-algebra through the coefficient field. The completed place
+is then trivial on $`F_P`, and its residue field is $`F_P` itself, so it is a _rational_ place over
+$`F_P`. The uniformizer expansions at rational places ({name}`TauCeti.Place.powerSeriesExpansion`)
+and the completeness of $`\hat{F}_P` ({name}`TauCeti.Place.powerSeriesExpansion_surjective`) apply
+to it verbatim.
 
 ## Main definitions
 
-* `TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`: the ring isomorphism
-  `𝒪̂_P ≃ F_P[[T]]` determined by a coefficient field `s` and a uniformizer `t`.
-* `TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`: the `k`-algebra isomorphism
-  `𝒪̂_P ≃ₐ[k] F_P[[T]]` at a place with separable residue field, through the coefficient field over
-  `k`.
+* {forward}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`: the ring isomorphism
+  $`\hat{\mathcal{O}}_P \simeq F_P[[T]]` determined by a coefficient field $`s` and a uniformizer
+  $`t`.
+* {forward}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`: the $`k`-algebra
+  isomorphism $`\hat{\mathcal{O}}_P \simeq_{k} F_P[[T]]` at a place with separable residue field,
+  through the coefficient field over $`k`.
 
 ## Main results
 
-* `TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_eq_iff`: the expansion of `x` is the
-  power series `∑ aᵢ Tⁱ` exactly when `x - ∑_{i < n} s(aᵢ) tⁱ` vanishes to order `n` for every `n`.
-* `TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_section` and
-  `TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_uniformizer`: the coefficient field
-  expands to the constant power series and `t` to `T`.
-* `TauCeti.Place.constantCoeff_completionIntegersEquivPowerSeriesOfSection`: the constant
-  coefficient is the value at `P`.
-* `TauCeti.Place.order_completionIntegersEquivPowerSeriesOfSection`: the expansion preserves
-  orders.
-* `TauCeti.Place.nonempty_completionIntegers_ringEquiv_powerSeries`: at every place, separable
-  residue field or not, `𝒪̂_P` is isomorphic to `F_P[[T]]`.
+* {forward}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_eq_iff`: the expansion of $`x`
+  is the power series $`\sum a_i T^i` exactly when $`x - \sum_{i < n} s(a_i) t^i` vanishes to order
+  $`n` for every $`n`.
+* {forward}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_section` and
+  {forward}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_uniformizer`: the coefficient
+  field expands to the constant power series and $`t` to $`T`.
+* {forward}`TauCeti.Place.constantCoeff_completionIntegersEquivPowerSeriesOfSection`: the constant
+  coefficient is the value at $`P`.
+* {forward}`TauCeti.Place.order_completionIntegersEquivPowerSeriesOfSection`: the expansion
+  preserves orders.
+* {forward}`TauCeti.Place.nonempty_completionIntegers_ringEquiv_powerSeries`: at every place,
+  separable residue field or not, $`\hat{\mathcal{O}}_P` is isomorphic to $`F_P[[T]]`.
 
-The same statements hold for the `k`-algebra isomorphism at a place with separable residue field,
-under the names with `ResidueField` in place of `OfSection`.
+The same statements hold for the $`k`-algebra isomorphism at a place with separable residue field:
+{forward}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField_eq_iff`,
+{forward}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField_completionResidueFieldSection`,
+{forward}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField_uniformizer`,
+{forward}`TauCeti.Place.constantCoeff_completionIntegersEquivPowerSeriesResidueField` and
+{forward}`TauCeti.Place.order_completionIntegersEquivPowerSeriesResidueField`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter II, §4.
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter II, §4.
 -/
 
 public section
@@ -84,8 +98,9 @@ below, which do not mention it, can supply it locally. -/
 variable [Algebra P.ResidueField P.Completion] {s : P.ResidueField →+* P.completionPlace.integers}
   (hA : ∀ a, algebraMap P.ResidueField P.Completion a = s a)
 
-/-- The completed place, viewed as a place over the residue field through the coefficient field:
-a nonzero element of the coefficient field is a unit of `𝒪̂_P`, so it has valuation one. -/
+/-- The completed place, viewed as a place over the residue field through the coefficient field: a
+nonzero element of the coefficient field is a unit of $`\hat{\mathcal{O}}_P`, so it has valuation
+one. -/
 private noncomputable def residueFieldPlace : Place P.ResidueField P.Completion where
   valuation := P.completionPlace.valuation
   valuation_surjective := P.completionPlace.valuation_surjective
@@ -123,7 +138,7 @@ private noncomputable def integersEquivResidueFieldPlace :
 private theorem coe_integersEquivResidueFieldPlace (x : P.completionPlace.integers) :
     (P.integersEquivResidueFieldPlace hA x : P.Completion) = x := (rfl)
 
-/-- The coefficient field is the image of the constants of the completed place over `F_P`. -/
+/-- The coefficient field is the image of the constants of the completed place over $`F_P`. -/
 private theorem integersEquivResidueFieldPlace_section (a : P.ResidueField) :
     P.integersEquivResidueFieldPlace hA (s a) =
       algebraMap P.ResidueField (P.residueFieldPlace hA).integers a :=
@@ -147,7 +162,7 @@ variable (hs : ∀ a, residue P.completionPlace.integers (s a) = P.residueFieldE
 include hs
 
 /-- Over its coefficient field, the completed place is rational: reduction of the coefficient
-field is the identification of `F_P` with the residue field of the completion. -/
+field is the identification of $`F_P` with the residue field of the completion. -/
 private theorem degree_residueFieldPlace : (P.residueFieldPlace hA).degree = 1 := by
   refine (P.residueFieldPlace hA).degree_eq_one_iff_algebraMap_surjective.mpr fun y ↦ ?_
   obtain ⟨z, rfl⟩ := residue_surjective y
@@ -162,7 +177,7 @@ private theorem degree_residueFieldPlace : (P.residueFieldPlace hA).degree = 1 :
 variable {t : P.Completion} (ht : P.completionPlace.ord t = 1)
 include ht
 
-/-- The uniformizer expansion over the coefficient field is a bijection onto `F_P[[T]]`. -/
+/-- The uniformizer expansion over the coefficient field is a bijection onto $`F_P[[T]]`. -/
 private theorem bijective_residueFieldPlace_powerSeriesExpansion :
     Function.Bijective ((P.residueFieldPlace hA).powerSeriesExpansion
       (P.degree_residueFieldPlace hA hs) (P.ord_residueFieldPlace_uniformizer hA ht)) :=
@@ -172,7 +187,7 @@ private theorem bijective_residueFieldPlace_powerSeriesExpansion :
       exact P.exists_forall_sub_mem_completionPlace_filtration hg⟩
 
 /-- The uniformizer expansion over the coefficient field, as a ring isomorphism of the completed
-valuation ring with `F_P[[T]]`. -/
+valuation ring with $`F_P[[T]]`. -/
 private noncomputable def ringEquivPowerSeries :
     P.completionPlace.integers ≃+* PowerSeries P.ResidueField :=
   (P.integersEquivResidueFieldPlace hA).trans
@@ -239,23 +254,26 @@ variable (s : P.ResidueField →+* P.completionPlace.integers)
   (hs : ∀ a, residue P.completionPlace.integers (s a) = P.residueFieldEquivCompletion a)
   {t : P.Completion} (ht : P.completionPlace.ord t = 1)
 
-/-- The residue field acts on the completion through the coefficient field `s`. For this action
-`algebraMap a = s a` holds by definition, which is the hypothesis `hA` of the construction above. -/
+/-- The residue field acts on the completion through the coefficient field {lean}`s`. For this
+action $`\operatorname{algebraMap}(a) = s(a)` holds by definition, which is the hypothesis hA of the
+construction above. -/
 private noncomputable abbrev algebraOfSection : Algebra P.ResidueField P.Completion :=
   (P.completionPlace.integers.subtype.comp s).toAlgebra
 
-/-- **The completed valuation ring at a place is `F_P[[T]]`.** Given a coefficient field `s` of
-`𝒪̂_P`, a ring embedding of the residue field `F_P` lifting it, and a uniformizer `t`, the
-isomorphism sends a completed integral function to its expansion `∑ aᵢ Tⁱ` in `t`, with
-coefficients `aᵢ ∈ F_P` read through `s`; it is characterized by
-`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_eq_iff`. -/
+/-- *The completed valuation ring at a place is $`F_P[[T]]`.* Given a coefficient field {lean}`s` of
+$`\hat{\mathcal{O}}_P`, a ring embedding of the residue field $`F_P` lifting it, and a uniformizer
+{lean}`t`, the isomorphism sends a completed integral function to its expansion $`\sum a_i T^i` in
+{lean}`t`, with coefficients $`a_i \in F_P` read through {lean}`s`; it is characterized by
+{forward}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection_eq_iff`. -/
 noncomputable def completionIntegersEquivPowerSeriesOfSection :
     P.completionPlace.integers ≃+* PowerSeries P.ResidueField :=
   letI := P.algebraOfSection s
   P.ringEquivPowerSeries (s := s) (fun _ ↦ rfl) hs ht
 
-/-- **The expansion is characterized by its truncations**: the expansion of `x` is the power
-series `∑ aᵢ Tⁱ` exactly when `x - ∑_{i < n} s(aᵢ) tⁱ` vanishes to order `n` for every `n`. -/
+/-- *The expansion is characterized by its truncations*: the expansion of {lean}`x` is the power
+series $`\sum a_i T^i` exactly when $`x - \sum_{i < n} s(a_i) t^i` vanishes to order $`n` for every
+$`n`.
+-/
 theorem completionIntegersEquivPowerSeriesOfSection_eq_iff (x : P.completionPlace.integers)
     (f : PowerSeries P.ResidueField) :
     P.completionIntegersEquivPowerSeriesOfSection s hs ht x = f ↔
@@ -265,8 +283,8 @@ theorem completionIntegersEquivPowerSeriesOfSection_eq_iff (x : P.completionPlac
   letI := P.algebraOfSection s
   P.ringEquivPowerSeries_eq_iff (s := s) (fun _ ↦ rfl) hs ht x f
 
-/-- Removing the first `n` terms of the expansion of a completed integral function leaves a
-function vanishing to order at least `n`. -/
+/-- Removing the first {lean}`n` terms of the expansion of a completed integral function leaves a
+function vanishing to order at least {lean}`n`. -/
 theorem sub_sum_coeff_completionIntegersEquivPowerSeriesOfSection_mem_filtration
     (x : P.completionPlace.integers) (n : ℕ) :
     (x : P.Completion) - ∑ i : Fin n, (s (PowerSeries.coeff i
@@ -302,7 +320,7 @@ theorem completionIntegersEquivPowerSeriesOfSection_uniformizer :
   letI := P.algebraOfSection s
   P.ringEquivPowerSeries_uniformizer (s := s) (fun _ ↦ rfl) hs ht
 
-/-- The constant coefficient of the expansion is the value at `P`, read in `F_P`. -/
+/-- The constant coefficient of the expansion is the value at {lean}`P`, read in $`F_P`. -/
 @[simp]
 theorem constantCoeff_completionIntegersEquivPowerSeriesOfSection
     (x : P.completionPlace.integers) :
@@ -313,7 +331,8 @@ theorem constantCoeff_completionIntegersEquivPowerSeriesOfSection
   simpa using
     P.sub_sum_coeff_completionIntegersEquivPowerSeriesOfSection_mem_filtration s hs ht x 1
 
-/-- Vanishing to order `n` is vanishing of the first `n` coefficients of the expansion. -/
+/-- Vanishing to order {lean}`n` is vanishing of the first {lean}`n` coefficients of the expansion.
+-/
 theorem mem_filtration_iff_le_order_completionIntegersEquivPowerSeriesOfSection (n : ℕ)
     (x : P.completionPlace.integers) :
     (x : P.Completion) ∈ P.completionPlace.filtration n ↔
@@ -332,29 +351,31 @@ theorem order_completionIntegersEquivPowerSeriesOfSection (x : P.completionPlace
 
 end OfSection
 
-/-- **At every place the completed valuation ring is `F_P[[T]]`**, separable residue field or
-not: a coefficient field exists by Cohen's theorem
-(`TauCeti.Place.exists_completionResidueFieldSection`) and a uniformizer exists because the
-valuation is normalized. When `F_P` is inseparable over `k` there may be no `k`-linear such
-isomorphism (`TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries`). -/
+/-- *At every place the completed valuation ring is $`F_P[[T]]`*, separable residue field or not: a
+coefficient field exists by Cohen's theorem
+({name}`TauCeti.Place.exists_completionResidueFieldSection`) and a uniformizer exists because the
+valuation is normalized. When $`F_P` is inseparable over {lean}`k` there may be no {lean}`k`-linear
+such isomorphism
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Completion.InseparableResidueField")}`TauCeti.Place.isEmpty_completionIntegers_algEquiv_powerSeries`).
+-/
 theorem nonempty_completionIntegers_ringEquiv_powerSeries :
     Nonempty (P.completionPlace.integers ≃+* PowerSeries P.ResidueField) := by
   obtain ⟨s, hs⟩ := P.exists_completionResidueFieldSection
   obtain ⟨t, -, ht⟩ := P.completionPlace.exists_ne_zero_ord_eq 1
   exact ⟨P.completionIntegersEquivPowerSeriesOfSection s hs ht⟩
 
-/-! ### The `k`-linear expansion at a place with separable residue field -/
+/-! ### The $`k`-linear expansion at a place with separable residue field -/
 
 section Separable
 
 variable [Algebra.IsSeparable k P.ResidueField] {t : P.Completion}
   (ht : P.completionPlace.ord t = 1)
 
-/-- **The completed valuation ring at a place with separable residue field is `F_P[[T]]` over
-`k`.** The isomorphism sends a completed integral function to its expansion `∑ aᵢ Tⁱ` in the
-uniformizer `t`, with coefficients `aᵢ ∈ F_P` read in the coefficient field
-`TauCeti.Place.completionResidueFieldSection` over `k`; it is
-`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection` for that coefficient field. -/
+/-- *The completed valuation ring at a place with separable residue field is $`F_P[[T]]` over
+{lean}`k`.* The isomorphism sends a completed integral function to its expansion $`\sum a_i T^i` in
+the uniformizer {lean}`t`, with coefficients $`a_i \in F_P` read in the coefficient field
+{name}`TauCeti.Place.completionResidueFieldSection` over {lean}`k`; it is
+{name}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection` for that coefficient field. -/
 noncomputable def completionIntegersEquivPowerSeriesResidueField :
     P.completionPlace.integers ≃ₐ[k] PowerSeries P.ResidueField :=
   AlgEquiv.ofCommutes (e := P.completionIntegersEquivPowerSeriesOfSection
@@ -363,15 +384,15 @@ noncomputable def completionIntegersEquivPowerSeriesResidueField :
         P.completionIntegersEquivPowerSeriesOfSection_section _
           P.residue_completionResidueFieldSection ht (algebraMap k P.ResidueField c)
 
-/-- The `k`-linear expansion is the expansion through the coefficient field over `k`. -/
+/-- The {lean}`k`-linear expansion is the expansion through the coefficient field over {lean}`k`. -/
 theorem completionIntegersEquivPowerSeriesResidueField_apply (x : P.completionPlace.integers) :
     P.completionIntegersEquivPowerSeriesResidueField ht x =
       P.completionIntegersEquivPowerSeriesOfSection P.completionResidueFieldSection
         P.residue_completionResidueFieldSection ht x := (rfl)
 
-/-- **The expansion is characterized by its truncations**: the expansion of `x` is the power
-series `∑ aᵢ Tⁱ` exactly when `x - ∑_{i < n} aᵢ tⁱ` vanishes to order `n` for every `n`, the
-coefficients `aᵢ` being read in the coefficient field. -/
+/-- *The expansion is characterized by its truncations*: the expansion of {lean}`x` is the power
+series $`\sum a_i T^i` exactly when $`x - \sum_{i < n} a_i t^i` vanishes to order $`n` for every
+$`n`, the coefficients $`a_i` being read in the coefficient field. -/
 theorem completionIntegersEquivPowerSeriesResidueField_eq_iff (x : P.completionPlace.integers)
     (f : PowerSeries P.ResidueField) :
     P.completionIntegersEquivPowerSeriesResidueField ht x = f ↔
@@ -381,8 +402,8 @@ theorem completionIntegersEquivPowerSeriesResidueField_eq_iff (x : P.completionP
   P.completionIntegersEquivPowerSeriesOfSection_eq_iff _
     P.residue_completionResidueFieldSection ht x f
 
-/-- Removing the first `n` terms of the expansion of a completed integral function leaves a
-function vanishing to order at least `n`. -/
+/-- Removing the first {lean}`n` terms of the expansion of a completed integral function leaves a
+function vanishing to order at least {lean}`n`. -/
 theorem sub_sum_coeff_completionIntegersEquivPowerSeriesResidueField_mem_filtration
     (x : P.completionPlace.integers) (n : ℕ) :
     (x : P.Completion) - ∑ i : Fin n, (P.completionResidueFieldSection
@@ -418,7 +439,7 @@ theorem completionIntegersEquivPowerSeriesResidueField_uniformizer :
   P.completionIntegersEquivPowerSeriesOfSection_uniformizer _
     P.residue_completionResidueFieldSection ht
 
-/-- The constant coefficient of the expansion is the value at `P`, read in `F_P`. -/
+/-- The constant coefficient of the expansion is the value at {lean}`P`, read in $`F_P`. -/
 @[simp]
 theorem constantCoeff_completionIntegersEquivPowerSeriesResidueField
     (x : P.completionPlace.integers) :
@@ -427,14 +448,16 @@ theorem constantCoeff_completionIntegersEquivPowerSeriesResidueField
   P.constantCoeff_completionIntegersEquivPowerSeriesOfSection _
     P.residue_completionResidueFieldSection ht x
 
-/-- The constant coefficient of the expansion of a function regular at `P` is its value at `P`. -/
+/-- The constant coefficient of the expansion of a function regular at {lean}`P` is its value at
+{lean}`P`. -/
 theorem constantCoeff_completionIntegersEquivPowerSeriesResidueField_completionIntegersEmbedding
     (x : P.integers) :
     PowerSeries.constantCoeff (P.completionIntegersEquivPowerSeriesResidueField ht
       (P.completionIntegersEmbedding x)) = residue P.integers x := by
   simp
 
-/-- Vanishing to order `n` is vanishing of the first `n` coefficients of the expansion. -/
+/-- Vanishing to order {lean}`n` is vanishing of the first {lean}`n` coefficients of the expansion.
+-/
 theorem mem_filtration_iff_le_order_completionIntegersEquivPowerSeriesResidueField (n : ℕ)
     (x : P.completionPlace.integers) :
     (x : P.Completion) ∈ P.completionPlace.filtration n ↔

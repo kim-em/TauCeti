@@ -7,32 +7,37 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.Eval
 public import TauCeti.FieldTheory.FunctionField.Divisor.TameReciprocity.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil reciprocity for functions with disjoint divisors
 
-For nonzero functions `f` and `g` on an algebraic function field `K / k` whose divisors have
-disjoint supports, **Weil reciprocity** is the identity
+For nonzero functions $`f` and $`g` on an algebraic function field $`K / k` whose divisors have
+disjoint supports, *Weil reciprocity* is the identity
 
-`f(div g) = g(div f)`,
+$`f(\operatorname{div}(g)) = g(\operatorname{div}(f))`,
 
-where `f(D) = ∏_P N_{k(P)/k}(f(P)) ^ (coeff D P)` is the evaluation of a function on a divisor
-(`TauCeti.Divisor.eval`).
+where $`f(D) = \prod_P N_{k(P)/k}(f(P))^{\operatorname{coeff}(D, P)}` is the evaluation of a
+function on a divisor ({name}`TauCeti.Divisor.eval`).
 
 It is the disjoint case of Weil reciprocity for the tame symbol,
-`TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`: where `f` is a unit the tame value
-of `f` and `g` is `f(P) ^ ord_P g`, and where `g` is a unit it is `g(P) ^ (-ord_P f)`, so that the
-product of the normed tame values over all places is `f(div g) / g(div f)`.
+{name}`TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`: where $`f` is a unit the tame
+value of $`f` and $`g` is $`f(P)^{\operatorname{ord}_P g}`, and where $`g` is a unit it is
+$`g(P)^{-\operatorname{ord}_P f}`, so that the product of the normed tame values over all places is
+$`f(\operatorname{div}(g)) / g(\operatorname{div}(f))`.
 
 ## Main results
 
-* `TauCeti.Divisor.eval_principal_comm`: **Weil reciprocity**, `f(div g) = g(div f)` whenever
-  `div f` and `div g` have disjoint supports.
+* {forward}`TauCeti.Divisor.eval_principal_comm`: *Weil reciprocity*,
+  $`f(\operatorname{div}(g)) = g(\operatorname{div}(f))` whenever $`\operatorname{div}(f)` and
+  $`\operatorname{div}(g)` have disjoint supports.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Exercise 2.11.
-* C. Weibel, *The K-book*, Weil Reciprocity Formula III.6.5.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Exercise 2.11.
+* C. Weibel, _The K-book_, Weil Reciprocity Formula III.6.5.3.
 -/
 
 public section
@@ -45,13 +50,14 @@ namespace Divisor
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- **Weil reciprocity** (Silverman, Exercise 2.11): on an algebraic function field `K / k`, if
-`f` and `g` are nonzero functions whose divisors have disjoint supports, then
-`f(div g) = g(div f)`.
+/-- *Weil reciprocity* (Silverman, Exercise 2.11): on an algebraic function field $`K / k`, if
+{lean}`f` and {lean}`g` are nonzero functions whose divisors have disjoint supports, then
+$`f(\operatorname{div}(g)) = g(\operatorname{div}(f))`.
 
-At each place one of `f` and `g` is a unit, and the normed tame value there is the quotient of
-the local factors of `f(div g)` and `g(div f)`; their product over all places is `1` by
-`TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`. -/
+At each place one of {lean}`f` and {lean}`g` is a unit, and the normed tame value there is the
+quotient of the local factors of $`f(\operatorname{div}(g))` and $`g(\operatorname{div}(f))`; their
+product over all places is $`1` by
+{name}`TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`. -/
 theorem eval_principal_comm (hK : IsFunctionField k K) {f g : Kˣ}
     (h : Disjoint (principal hK f).support (principal hK g).support) :
     eval (principal hK g) f = eval (principal hK f) g := by

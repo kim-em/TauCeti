@@ -11,50 +11,56 @@ import TauCeti.FieldTheory.Finite.Irreducible
 import TauCeti.FieldTheory.Finite.Polynomial
 import TauCeti.NumberTheory.Divisors
 import TauCeti.RingTheory.Polynomial.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of monic irreducible polynomials over a finite field
 
-Let `K` be a finite field with `q` elements and let `N_q(n)` be the number of monic irreducible
-polynomials of degree `n` over `K` (the set `Polynomial.monicIrreduciblesOfDegree K n`). For
-`n ≠ 0`, the normalized factors of `X ^ q ^ n - X` are exactly the monic irreducible polynomials
-whose degree divides `n` (`Polynomial.mem_normalizedFactors_X_pow_card_pow_sub_X_iff`), each with
-multiplicity one (`Polynomial.separable_X_pow_card_pow_sub_X`), and comparing degrees
-(`Polynomial.sum_natDegree_toFinset_normalizedFactors`) gives
-**Gauss's formula**
+Let $`K` be a finite field with $`q` elements and let $`N_q(n)` be the number of monic irreducible
+polynomials of degree $`n` over $`K` (the set {name}`Polynomial.monicIrreduciblesOfDegree` applied
+to $`K` and $`n`). For $`n \ne 0`, the normalized factors of $`X^{q^n} - X` are exactly the monic
+irreducible polynomials whose degree divides $`n`
+({name}`Polynomial.mem_normalizedFactors_X_pow_card_pow_sub_X_iff`), each with multiplicity one
+({name}`Polynomial.separable_X_pow_card_pow_sub_X`), and comparing degrees
+({name}`Polynomial.sum_natDegree_toFinset_normalizedFactors`) gives *Gauss's formula*
 
-`∑_{d ∣ n} d N_q(d) = q ^ n` for `n ≥ 1`, hence `n N_q(n) = ∑_{d ∣ n} μ(n / d) q ^ d`
+$`\sum_{d \mid n} d N_q(d) = q^n` for $`n \ge 1`, hence $`n N_q(n) = \sum_{d \mid n} \mu(n / d) q^d`
 
-by Möbius inversion (Mathlib's `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`, reindexed by
-`Nat.sum_divisorsAntidiagonal'`). The same holds for
-the count `N*_q(n)` of monic irreducible polynomials of degree `n` other than `X`, which are the
-monic irreducible polynomials of degree `n` with nonzero constant term
-(`Polynomial.monicIrreduciblesOfDegree_sdiff_singleton_X`): `∑_{d ∣ n} d N*_q(d) = q ^ n - 1` and
-`n N*_q(n) = ∑_{d ∣ n} μ(n / d) (q ^ d - 1)`.
+by Möbius inversion (Mathlib's {name}`ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`, reindexed
+by {name}`Nat.sum_divisorsAntidiagonal'`). The same holds for the count $`N^*_q(n)` of monic
+irreducible polynomials of degree $`n` other than $`X`, which are the monic irreducible polynomials
+of degree $`n` with nonzero constant term
+({name}`Polynomial.monicIrreduciblesOfDegree_sdiff_singleton_X`):
+$`\sum_{d \mid n} d N^*_q(d) = q^n - 1` and $`n N^*_q(n) = \sum_{d \mid n} \mu(n / d) (q^d - 1)`.
 
-Both counts satisfy `q ^ n - 2 q ^ ⌊n / 2⌋ ≤ n N ≤ q ^ n` for every `n`: the terms with `d < n`
-of the degree sum have `d ≤ n / 2` and total at most `∑_{d ≤ n / 2} q ^ d < 2 q ^ ⌊n / 2⌋`
-(`Nat.pow_sub_two_mul_pow_div_two_le_of_le_sum_divisors`).
+Both counts satisfy $`q^n - 2 q^{\lfloor n / 2 \rfloor} \le n N \le q^n` for every $`n`: the terms
+with $`d < n` of the degree sum have $`d \le n / 2` and total at most
+$`\sum_{d \le n / 2} q^d < 2 q^{\lfloor n / 2 \rfloor}`
+({name}`Nat.pow_sub_two_mul_pow_div_two_le_of_le_sum_divisors`).
 
 ## Main results
 
-* `Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree`: `∑_{d ∣ n} d N_q(d) = q ^ n`
-  for `n ≠ 0`.
-* `Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree`:
-  `n N_q(n) = ∑_{d ∣ n} μ(n / d) q ^ d` in `ℤ`.
-* `Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X`:
-  `∑_{d ∣ n} d N*_q(d) = q ^ n - 1` for every `n`, where `N*_q(d)` counts the monic irreducible
-  polynomials of degree `d` other than `X`.
-* `Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X`:
-  `n N*_q(n) = ∑_{d ∣ n} μ(n / d) (q ^ d - 1)` in `ℤ` for every `n`.
-* `Polynomial.mul_ncard_monicIrreduciblesOfDegree_le`,
-  `Polynomial.pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree` and their
-  `_sdiff_singleton_X` forms: `n N ≤ q ^ n` in `ℕ` and `q ^ n - 2 q ^ ⌊n / 2⌋ ≤ n N` in `ℤ`, for
-  every `n`.
+* {forward}`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree`:
+  $`\sum_{d \mid n} d N_q(d) = q^n` for $`n \ne 0`.
+* {forward}`Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree`:
+  $`n N_q(n) = \sum_{d \mid n} \mu(n / d) q^d` in $`\mathbb{Z}`.
+* {forward}`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X`:
+  $`\sum_{d \mid n} d N^*_q(d) = q^n - 1` for every $`n`, where $`N^*_q(d)` counts the monic
+  irreducible polynomials of degree $`d` other than $`X`.
+* {forward}`Polynomial.natCast_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X`:
+  $`n N^*_q(n) = \sum_{d \mid n} \mu(n / d) (q^d - 1)` in $`\mathbb{Z}` for every $`n`.
+* {forward}`Polynomial.mul_ncard_monicIrreduciblesOfDegree_le`,
+  {forward}`Polynomial.pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree` and their
+  ({forward}`Polynomial.mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X_le` and
+  {forward}`Polynomial.pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X`)
+  forms: $`n N \le q^n` in $`\mathbb{N}` and $`q^n - 2 q^{\lfloor n / 2 \rfloor} \le n N` in
+  $`\mathbb{Z}`, for every $`n`.
 
 ## References
 
-* R. Lidl, H. Niederreiter, *Finite fields*, Chapter 3, Theorem 3.25.
+* R. Lidl, H. Niederreiter, _Finite fields_, Chapter 3, Theorem 3.25.
 -/
 
 public section
@@ -66,8 +72,8 @@ namespace Polynomial
 
 variable {K : Type*} [Field K] [Finite K]
 
-/-- **Gauss's formula.** Over a field with `q` elements, `∑_{d ∣ n} d N_q(d) = q ^ n` for
-`n ≠ 0`, where `N_q(d)` is the number of monic irreducible polynomials of degree `d`. -/
+/-- *Gauss's formula.* Over a field with $`q` elements, $`\sum_{d \mid n} d N_q(d) = q^n` for
+$`n \ne 0`, where $`N_q(d)` is the number of monic irreducible polynomials of degree $`d`. -/
 theorem sum_divisors_mul_ncard_monicIrreduciblesOfDegree {n : ℕ} (hn : n ≠ 0) :
     ∑ d ∈ n.divisors, d * (monicIrreduciblesOfDegree K d).ncard = Nat.card K ^ n := by
   classical
@@ -91,7 +97,7 @@ theorem sum_divisors_mul_ncard_monicIrreduciblesOfDegree {n : ℕ} (hn : n ≠ 0
   refine sum_congr rfl fun d hd ↦ ?_
   rw [hS d hd, Set.ncard_coe_finset, sum_const_nat fun g hg ↦ (mem_filter.mp hg).2, mul_comm]
 
-/-- The degree sum for `N*_q`, in the form `∑_{d ∣ n} d N*_q(d) + 1 = q ^ n`. -/
+/-- The degree sum for $`N^*_q`, in the form $`\sum_{d \mid n} d N^*_q(d) + 1 = q^n`. -/
 private theorem sum_divisors_mul_ncard_sdiff_singleton_X_add_one (n : ℕ) :
     ∑ d ∈ n.divisors, d * (monicIrreduciblesOfDegree K d \ {X}).ncard + 1 = Nat.card K ^ n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -103,15 +109,15 @@ private theorem sum_divisors_mul_ncard_sdiff_singleton_X_add_one (n : ℕ) :
   refine sum_congr rfl fun d _ ↦ ?_
   rw [← mul_add, ncard_monicIrreduciblesOfDegree_sdiff_singleton_X_add]
 
-/-- Over a field with `q` elements, `∑_{d ∣ n} d N*_q(d) = q ^ n - 1`, where `N*_q(d)` is the
-number of monic irreducible polynomials of degree `d` other than `X`. At `n = 0` both sides
-are `0`. -/
+/-- Over a field with $`q` elements, $`\sum_{d \mid n} d N^*_q(d) = q^n - 1`, where $`N^*_q(d)` is
+the number of monic irreducible polynomials of degree $`d` other than {name}`X`. At $`n = 0` both
+sides are $`0`. -/
 theorem sum_divisors_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X (n : ℕ) :
     ∑ d ∈ n.divisors, d * (monicIrreduciblesOfDegree K d \ {X}).ncard = Nat.card K ^ n - 1 :=
   Nat.eq_sub_of_add_eq (sum_divisors_mul_ncard_sdiff_singleton_X_add_one n)
 
-/-- **Gauss's formula**, inverted: over a field with `q` elements,
-`n N_q(n) = ∑_{d ∣ n} μ(n / d) q ^ d` in `ℤ` for every `n`. -/
+/-- *Gauss's formula*, inverted: over a field with $`q` elements,
+$`n N_q(n) = \sum_{d \mid n} \mu(n / d) q^d` in $`\mathbb{Z}` for every {lean}`n`. -/
 theorem natCast_mul_ncard_monicIrreduciblesOfDegree (n : ℕ) :
     (n * (monicIrreduciblesOfDegree K n).ncard : ℤ) =
       ∑ d ∈ n.divisors, μ (n / d) * (Nat.card K : ℤ) ^ d := by
@@ -126,8 +132,9 @@ theorem natCast_mul_ncard_monicIrreduciblesOfDegree (n : ℕ) :
     (Nat.pos_of_ne_zero hn)
   simpa only [Int.cast_id] using this.symm
 
-/-- Over a field with `q` elements, `n N*_q(n) = ∑_{d ∣ n} μ(n / d) (q ^ d - 1)` in `ℤ` for every
-`n`, where `N*_q(n)` counts the monic irreducible polynomials of degree `n` other than `X`. -/
+/-- Over a field with $`q` elements, $`n N^*_q(n) = \sum_{d \mid n} \mu(n / d) (q^d - 1)` in
+$`\mathbb{Z}` for every {lean}`n`, where $`N^*_q(n)` counts the monic irreducible polynomials of
+degree {lean}`n` other than {name}`X`. -/
 theorem natCast_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X (n : ℕ) :
     (n * (monicIrreduciblesOfDegree K n \ {X}).ncard : ℤ) =
       ∑ d ∈ n.divisors, μ (n / d) * ((Nat.card K : ℤ) ^ d - 1) := by
@@ -142,7 +149,7 @@ theorem natCast_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X (n : ℕ) 
     (Nat.pos_of_ne_zero hn)
   simpa only [Int.cast_id] using this.symm
 
-/-- Over a field with `q` elements, `n N_q(n) ≤ q ^ n` for every `n`. -/
+/-- Over a field with $`q` elements, $`n N_q(n) \le q^n` for every {lean}`n`. -/
 theorem mul_ncard_monicIrreduciblesOfDegree_le (n : ℕ) :
     n * (monicIrreduciblesOfDegree K n).ncard ≤ Nat.card K ^ n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -151,15 +158,15 @@ theorem mul_ncard_monicIrreduciblesOfDegree_le (n : ℕ) :
     (fun _ _ ↦ Nat.zero_le _) (Nat.mem_divisors_self n hn)).trans
       (sum_divisors_mul_ncard_monicIrreduciblesOfDegree hn).le
 
-/-- Over a field with `q` elements, `n N*_q(n) ≤ q ^ n` for every `n`, where `N*_q(n)` counts the
-monic irreducible polynomials of degree `n` other than `X`. -/
+/-- Over a field with $`q` elements, $`n N^*_q(n) \le q^n` for every {lean}`n`, where $`N^*_q(n)`
+counts the monic irreducible polynomials of degree {lean}`n` other than {name}`X`. -/
 theorem mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X_le (n : ℕ) :
     n * (monicIrreduciblesOfDegree K n \ {X}).ncard ≤ Nat.card K ^ n :=
   (Nat.mul_le_mul_left n (Set.ncard_sdiff_singleton_le _ X)).trans
     (mul_ncard_monicIrreduciblesOfDegree_le n)
 
-/-- Over a field with `q` elements, `q ^ n - 2 q ^ (n / 2) ≤ n N_q(n)` in `ℤ` for every `n`, with
-`n / 2` the natural-number quotient. -/
+/-- Over a field with $`q` elements, $`q^n - 2 q^{n / 2} \le n N_q(n)` in $`\mathbb{Z}` for every
+{lean}`n`, with $`n / 2` the natural-number quotient. -/
 theorem pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree (n : ℕ) :
     ((Nat.card K : ℤ) ^ n - 2 * (Nat.card K : ℤ) ^ (n / 2)) ≤
       n * (monicIrreduciblesOfDegree K n).ncard := by
@@ -170,9 +177,9 @@ theorem pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree (n : ℕ) :
     (fun d _ ↦ mul_ncard_monicIrreduciblesOfDegree_le d)
     (Nat.le_succ_of_le (sum_divisors_mul_ncard_monicIrreduciblesOfDegree hn).ge)
 
-/-- Over a field with `q` elements, `q ^ n - 2 q ^ (n / 2) ≤ n N*_q(n)` in `ℤ` for every `n`, with
-`n / 2` the natural-number quotient, where `N*_q(n)` counts the monic irreducible polynomials of
-degree `n` other than `X`. -/
+/-- Over a field with $`q` elements, $`q^n - 2 q^{n / 2} \le n N^*_q(n)` in $`\mathbb{Z}` for every
+{lean}`n`, with $`n / 2` the natural-number quotient, where $`N^*_q(n)` counts the monic irreducible
+polynomials of degree {lean}`n` other than {name}`X`. -/
 theorem pow_sub_two_mul_pow_le_mul_ncard_monicIrreduciblesOfDegree_sdiff_singleton_X (n : ℕ) :
     ((Nat.card K : ℤ) ^ n - 2 * (Nat.card K : ℤ) ^ (n / 2)) ≤
       n * (monicIrreduciblesOfDegree K n \ {X}).ncard := by

@@ -7,14 +7,17 @@ module
 
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Factorial.DigitBasis
 
+set_option doc.verso true
+
 /-!
 # The truncated digit space: reference values
 
-Modulo `P_2 = (1 - q) (1 - q ^ 2)` the digit basis is `1`, `1 - q` and `q (1 - q)`, the classes of
-`q ^ k P_n` for `k ≤ n < 2`. The coordinates of a class are the coefficients of its digits:
-`q = 1 - (1 - q)` has coordinates `[1, -1, 0]`, `q ^ 2 = 1 - (1 + q) (1 - q)` has `[1, -1, -1]`,
-and `1 - q = P_1` has `[0, 1, 0]`. The rank `N (N + 1) / 2` of `ℤ[q]/(P_N)` is `0`, `1` and `3` for
-`N = 0, 1, 2`. Adding a multiple of `P_2` of any degree to `q` does not change its digit vector.
+Modulo $`P_2 = (1 - q) (1 - q^2)` the digit basis is $`1`, $`1 - q` and $`q(1 - q)`, the classes of
+$`q^k P_n` for $`k \le n < 2`. The coordinates of a class are the coefficients of its digits:
+$`q = 1 - (1 - q)` has coordinates $`[1, -1, 0]`, $`q^2 = 1 - (1 + q) (1 - q)` has $`[1, -1, -1]`,
+and $`1 - q = P_1` has $`[0, 1, 0]`. The rank $`N(N + 1) / 2` of $`\mathbb{Z}[q]/(P_N)` is $`0`,
+$`1` and $`3` for $`N = 0, 1, 2`. Adding a multiple of $`P_2` of any degree to $`q` does not change
+its digit vector.
 -/
 
 open Finset Polynomial TauCeti

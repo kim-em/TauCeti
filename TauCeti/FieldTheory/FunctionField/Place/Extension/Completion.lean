@@ -7,46 +7,52 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.Congr
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.LocalRamificationGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition group acts on the completion
 
-Let `F' / F` be an extension of fields, `k` a subfield of `F`, and `P` a place of `F' / k`. An
-element `σ` of the decomposition group of `P` preserves the valuation of `P`, so it extends by
-continuity to an automorphism of the completion `F'_P` preserving the completed valuation ring
-`𝒪̂_P`. This gives a homomorphism
+Let $`F' / F` be an extension of fields, $`k` a subfield of $`F`, and $`P` a place of $`F' / k`. An
+element $`\sigma` of the decomposition group of $`P` preserves the valuation of $`P`, so it extends
+by continuity to an automorphism of the completion $`F'_P` preserving the completed valuation ring
+$`\hat{\mathcal{O}}_P`. This gives a homomorphism
 
-`Place.completionDecompositionHom F P : G_Z(P) →* G_Z(P̂)`
+{forward}`Place.completionDecompositionHom` $`F` $`P`, a monoid homomorphism from $`G_Z(P)` to
+$`G_Z(\hat{P})`
 
-from the decomposition group of `P` to the decomposition group of the completed valuation ring
-in `Aut_k(F'_P)`. It is injective, since `F'` is dense in `F'_P`.
+from the decomposition group of $`P` to the decomposition group of the completed valuation ring
+in $`\operatorname{Aut}_k(F'_P)`. It is injective, since $`F'` is dense in $`F'_P`.
 
-The lower ramification groups do not change under completion: `σ` lies in `G_i(P)` exactly when
-its extension acts trivially on `𝒪̂_P ⧸ 𝔪̂ ^ (i + 1)`, that is, when the extension lies in the
-`i`-th ramification group of the action on the complete discrete valuation ring `𝒪̂_P`. Indeed,
-`𝒪_P → 𝒪̂_P` induces isomorphisms `𝒪_P ⧸ 𝔪 ^ n ≃ 𝒪̂_P ⧸ 𝔪̂ ^ n`, so the two congruence
-conditions agree.
+The lower ramification groups do not change under completion: $`\sigma` lies in $`G_i(P)` exactly
+when its extension acts trivially on $`\hat{\mathcal{O}}_P / \hat{\mathfrak{m}}^{i + 1}`, that is,
+when the extension lies in the $`i`-th ramification group of the action on the complete discrete
+valuation ring $`\hat{\mathcal{O}}_P`. Indeed, $`\mathcal{O}_P \to \hat{\mathcal{O}}_P` induces
+isomorphisms $`\mathcal{O}_P / \mathfrak{m}^n \simeq \hat{\mathcal{O}}_P / \hat{\mathfrak{m}}^n`, so
+the two congruence conditions agree.
 
 ## Main definitions
 
-* `TauCeti.Place.completionDecompositionHom`: the action of the decomposition group of `P` on the
-  completion at `P`, as a homomorphism into the decomposition group of the completed valuation
-  ring.
+* {forward}`TauCeti.Place.completionDecompositionHom`: the action of the decomposition group of $`P`
+  on the completion at $`P`, as a homomorphism into the decomposition group of the completed
+  valuation ring.
 
 ## Main results
 
-* `TauCeti.Place.completionDecompositionHom_completionEmbedding`: the action extends that of the
-  decomposition group on `F'`.
-* `TauCeti.Place.completionDecompositionHom_injective`: the action is faithful.
-* `TauCeti.Place.ramificationGroup_eq_comap_completionDecompositionHom`: **the ramification groups
-  of `P` are those of the complete discrete valuation ring `𝒪̂_P`**, pulled back along
-  `completionDecompositionHom`.
+* {forward}`TauCeti.Place.completionDecompositionHom_completionEmbedding`: the action extends that
+  of the decomposition group on $`F'`.
+* {forward}`TauCeti.Place.completionDecompositionHom_injective`: the action is faithful.
+* {forward}`TauCeti.Place.ramificationGroup_eq_comap_completionDecompositionHom`: *the ramification
+  groups of $`P` are those of the complete discrete valuation ring $`\hat{\mathcal{O}}_P`*, pulled
+  back along
+  {forward (full := TauCeti.Place.completionDecompositionHom)}`completionDecompositionHom`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.8.4.
-* J.-P. Serre, *Local Fields*, Chapter II, Section 3 and Chapter IV, Section 1.
+* J.-P. Serre, _Local Fields_, Chapter II, Section 3 and Chapter IV, Section 1.
 -/
 
 public section
@@ -59,9 +65,9 @@ variable {k F F' : Type*} [Field k] [Field F] [Field F']
 variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable (F) (P : Place k F')
 
-/-- **The action of the decomposition group on the completion**: an element of the decomposition
-group of `P` extends by continuity to an automorphism of the completion at `P` that preserves the
-completed valuation ring. -/
+/-- *The action of the decomposition group on the completion*: an element of the decomposition group
+of {lean}`P` extends by continuity to an automorphism of the completion at {lean}`P` that preserves
+the completed valuation ring. -/
 noncomputable def completionDecompositionHom :
     P.integers.decompositionSubgroup F →* P.completionPlace.integers.decompositionSubgroup k where
   toFun g := ⟨completionCongr P P ((g : F' ≃ₐ[F] F').restrictScalars k)
@@ -81,7 +87,7 @@ noncomputable def completionDecompositionHom :
 
 variable {F P}
 
-/-- An element of the decomposition group acts on the completion by `completionCongr`. -/
+/-- An element of the decomposition group acts on the completion by {name}`completionCongr`. -/
 theorem coe_completionDecompositionHom (g : P.integers.decompositionSubgroup F) :
     (completionDecompositionHom F P g : P.Completion ≃ₐ[k] P.Completion) =
       completionCongr P P ((g : F' ≃ₐ[F] F').restrictScalars k)
@@ -89,7 +95,7 @@ theorem coe_completionDecompositionHom (g : P.integers.decompositionSubgroup F) 
   -- This holds by definition of `completionDecompositionHom`.
   rfl
 
-/-- The action of the decomposition group on the completion extends its action on `F'`. -/
+/-- The action of the decomposition group on the completion extends its action on {lean}`F'`. -/
 @[simp]
 theorem completionDecompositionHom_completionEmbedding (g : P.integers.decompositionSubgroup F)
     (x : F') :
@@ -107,7 +113,7 @@ theorem continuous_completionDecompositionHom (g : P.integers.decompositionSubgr
   exact continuous_completionCongr _
 
 /-- On the completed valuation ring, the action of the decomposition group extends its action on
-the valuation ring of `P`. -/
+the valuation ring of {lean}`P`. -/
 theorem completionDecompositionHom_smul_completionIntegersEmbedding
     (g : P.integers.decompositionSubgroup F) (x : P.integers) :
     completionDecompositionHom F P g • P.completionIntegersEmbedding x =
@@ -118,7 +124,7 @@ theorem completionDecompositionHom_smul_completionIntegersEmbedding
     ValuationSubring.coe_decompositionSubgroup_smul]
 
 variable (F P) in
-/-- The decomposition group of `P` acts faithfully on the completion at `P`. -/
+/-- The decomposition group of {lean}`P` acts faithfully on the completion at {lean}`P`. -/
 theorem completionDecompositionHom_injective :
     Function.Injective (completionDecompositionHom F P) := by
   rw [injective_iff_map_eq_one]
@@ -131,9 +137,9 @@ theorem completionDecompositionHom_injective :
   exact P.completionEmbedding.injective h
 
 variable (F P) in
-/-- **The ramification groups do not change under completion.** The `i`-th ramification group of
-`P` is the preimage, under the action on the completion, of the `i`-th ramification group of the
-action on the complete discrete valuation ring `𝒪̂_P`. -/
+/-- *The ramification groups do not change under completion.* The {lean}`i`-th ramification group of
+{lean}`P` is the preimage, under the action on the completion, of the {lean}`i`-th ramification
+group of the action on the complete discrete valuation ring $`\hat{\mathcal{O}}_P`. -/
 theorem ramificationGroup_eq_comap_completionDecompositionHom (i : ℕ) :
     ramificationGroup F P i =
       (IsLocalRing.ramificationGroup (P.completionPlace.integers.decompositionSubgroup k)

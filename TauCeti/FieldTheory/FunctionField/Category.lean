@@ -7,28 +7,33 @@ module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import TauCeti.FieldTheory.FunctionField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of algebraic function fields
 
-For a field `k`, the algebraic function fields of one variable over `k` (fields `F` with a
-`k`-algebra structure satisfying `TauCeti.IsFunctionField k F`) form a category whose morphisms
-are the `k`-algebra homomorphisms. Every such homomorphism is injective, so the morphisms are the
-`k`-embeddings of function fields. This is the field side of the anti-equivalence between
-algebraic function fields of one variable over `k` and regular proper curves over `k`.
+For a field $`k`, the algebraic function fields of one variable over $`k` (fields $`F` with a
+$`k`-algebra structure satisfying {name}`TauCeti.IsFunctionField` $`k` $`F`) form a category whose
+morphisms are the $`k`-algebra homomorphisms. Every such homomorphism is injective, so the morphisms
+are the $`k`-embeddings of function fields. This is the field side of the anti-equivalence between
+algebraic function fields of one variable over $`k` and regular proper curves over $`k`.
 
-The bundled objects and the morphism structure follow Mathlib's `AlgCat`.
+The bundled objects and the morphism structure follow Mathlib's category of algebras AlgCat.
 
 ## Main definitions
 
-* `TauCeti.FunctionFieldCat k`: the category of algebraic function fields over `k`.
-* `TauCeti.FunctionFieldCat.of`: the object of `FunctionFieldCat k` given by a function field.
-* `TauCeti.FunctionFieldCat.Hom.hom` and `TauCeti.FunctionFieldCat.ofHom`: the passage between
-  morphisms of `FunctionFieldCat k` and `k`-algebra homomorphisms.
+* {forward}`TauCeti.FunctionFieldCat` $`k`: the category of algebraic function fields over $`k`.
+* {forward}`TauCeti.FunctionFieldCat.of`: the object of {forward}`TauCeti.FunctionFieldCat` $`k`
+  given by a function field.
+* {forward}`TauCeti.FunctionFieldCat.Hom.hom` and {forward}`TauCeti.FunctionFieldCat.ofHom`: the
+  passage between morphisms of {forward}`TauCeti.FunctionFieldCat` $`k` and $`k`-algebra
+  homomorphisms.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Appendix B.
 -/
 
@@ -40,15 +45,15 @@ universe u
 
 namespace TauCeti
 
-/-- The category of algebraic function fields of one variable over a field `k`: fields `F` with a
-`k`-algebra structure satisfying `IsFunctionField k F`, with `k`-algebra homomorphisms as
-morphisms. -/
+/-- The category of algebraic function fields of one variable over a field {lean}`k`: fields $`F`
+with a {lean}`k`-algebra structure satisfying {name}`IsFunctionField` {lean}`k` $`F`, with
+{lean}`k`-algebra homomorphisms as morphisms. -/
 structure FunctionFieldCat (k : Type u) [Field k] where
   /-- The underlying field. -/
   carrier : Type u
   [field : Field carrier]
   [algebra : Algebra k carrier]
-  /-- The underlying field is an algebraic function field over `k`. -/
+  /-- The underlying field is an algebraic function field over {lean}`k`. -/
   isFunctionField : IsFunctionField k carrier
 
 attribute [instance] FunctionFieldCat.field FunctionFieldCat.algebra
@@ -62,7 +67,8 @@ instance : CoeSort (FunctionFieldCat k) (Type u) :=
 
 attribute [coe] FunctionFieldCat.carrier
 
-/-- The object of `FunctionFieldCat k` given by an algebraic function field `F` over `k`. -/
+/-- The object of {lean}`FunctionFieldCat k` given by an algebraic function field {lean}`F` over
+{lean}`k`. -/
 abbrev of (F : Type u) [Field F] [Algebra k F] (hF : IsFunctionField k F) : FunctionFieldCat k :=
   ⟨F, hF⟩
 
@@ -70,10 +76,10 @@ lemma coe_of (F : Type u) [Field F] [Algebra k F] (hF : IsFunctionField k F) :
     (of F hF : Type u) = F :=
   rfl
 
-/-- The type of morphisms in `FunctionFieldCat k`. -/
+/-- The type of morphisms in {lean}`FunctionFieldCat k`. -/
 @[ext]
 structure Hom (F G : FunctionFieldCat k) where
-  /-- The underlying `k`-algebra homomorphism. -/
+  /-- The underlying {lean}`k`-algebra homomorphism. -/
   hom' : F →ₐ[k] G
 
 instance : Category (FunctionFieldCat k) where
@@ -85,15 +91,15 @@ instance : ConcreteCategory (FunctionFieldCat k) (· →ₐ[k] ·) where
   hom := Hom.hom'
   ofHom := Hom.mk
 
-/-- The `k`-algebra homomorphism underlying a morphism of `FunctionFieldCat k`. -/
+/-- The {lean}`k`-algebra homomorphism underlying a morphism of {lean}`FunctionFieldCat k`. -/
 abbrev Hom.hom {F G : FunctionFieldCat k} (f : Hom F G) : F →ₐ[k] G :=
   ConcreteCategory.hom (C := FunctionFieldCat k) f
 
-/-- The morphism of `FunctionFieldCat k` given by a `k`-algebra homomorphism. -/
+/-- The morphism of {lean}`FunctionFieldCat k` given by a {lean}`k`-algebra homomorphism. -/
 abbrev ofHom {F G : FunctionFieldCat k} (f : F →ₐ[k] G) : F ⟶ G :=
   ConcreteCategory.ofHom (C := FunctionFieldCat k) f
 
-/-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
+/-- Use the {name}`ConcreteCategory.hom` projection for {attr}`@[simps]` lemmas. -/
 def Hom.Simps.hom (F G : FunctionFieldCat k) (f : Hom F G) : F →ₐ[k] G :=
   f.hom
 
@@ -129,7 +135,7 @@ lemma ofHom_comp {F G H : FunctionFieldCat k} (f : F →ₐ[k] G) (g : G →ₐ[
     ofHom (g.comp f) = ofHom f ≫ ofHom g :=
   rfl
 
-/-- An isomorphism of `FunctionFieldCat k` from a `k`-algebra isomorphism. -/
+/-- An isomorphism of {lean}`FunctionFieldCat k` from a {lean}`k`-algebra isomorphism. -/
 def isoMk {F G : FunctionFieldCat k} (e : F ≃ₐ[k] G) : F ≅ G where
   hom := ofHom e
   inv := ofHom e.symm

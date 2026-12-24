@@ -9,29 +9,34 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Fraction
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Injective
 import TauCeti.RingTheory.Localization.AsSubring
 
+set_option doc.verso true
+
 /-!
 # Checks for the cyclotomic fractions of the Habiro ring
 
-These checks take the Habiro ring `H = ℤ[q]^{ℕ_{>0}}`, a domain, its fraction field `K`, and the
-Mathlib `Localization` carriers of `H[Φ⁻¹]` and of `ℤ[q, q⁻¹][Φ⁻¹]`, both mapped to `K`.
+These checks take the Habiro ring $`H = \mathbb{Z}[q]^{\mathbb{N}_{>0}}`, a domain, its fraction
+field $`K`, and the Mathlib {name}`Localization` carriers of $`H[\Phi^{-1}]` and of
+$`\mathbb{Z}[q, q^{-1}][\Phi^{-1}]`, both mapped to $`K`.
 
-* Both cyclotomic denominator monoids contain `Φ₁ = q - 1` and `Φ₂ Φ₃`, and neither contains `q`
-  or the constant `2`.
-* The rational functions `ℚ(q) = Frac(ℤ[q])` embed in `K`: `q` goes to the completed `q`, `q⁻¹` to
-  the Laurent polynomial `q⁻¹`, which lies in `H`, `1 / (q - 1)` to the inverse of the completed
-  `q - 1`, and the fraction `q / (q - 1)` to the quotient of the completed `q` by the completed
-  `q - 1`.
-* Both maps to `K` are injective. With denominator one they are the maps from `H` and from
-  `ℤ[q, q⁻¹]`, and numerator zero gives zero even over the cyclotomic denominator `Φ₂ = q + 1`.
-* `1 / Φ₂` lies in both images but not in `H`, since `Φ₂` is not a unit of `H`.
-* The Laurent polynomial `q⁻¹` lies in `H` and in the image of `ℤ[q, q⁻¹][Φ⁻¹]`, while the pole
-  `1 / (q - 1)` does not lie in their intersection, which consists of the Laurent polynomials.
-* Clearing the denominator `q - 1` from `q² = (q + 1)(q - 1) + 1` gives the decomposition
-  `q² / (q - 1) = (q + 1) + 1 / (q - 1)` of Proposition 7.2.
-* In `K`, the localized Habiro fractions `q / Φ₁`, `F / Φ₂` and `q⁻¹ / Φ₃`, with Kontsevich's
-  element `F`, and the localized Laurent fractions `q / Φ₁`, `1 / Φ₂` and `q⁻¹ / Φ₃` are the
-  quotients of their numerators by their denominators; those without `F` are the images of the
-  rational functions `q / Φ₁`, `1 / Φ₂` and `q⁻¹ / Φ₃`.
+* Both cyclotomic denominator monoids contain $`\Phi_1 = q - 1` and $`\Phi_2 \Phi_3`, and neither
+  contains $`q` or the constant $`2`.
+* The rational functions $`\mathbb{Q}(q) = \operatorname{Frac}(\mathbb{Z}[q])` embed in $`K`: $`q`
+  goes to the completed $`q`, $`q^{-1}` to the Laurent polynomial $`q^{-1}`, which lies in $`H`,
+  $`1 / (q - 1)` to the inverse of the completed $`q - 1`, and the fraction $`q / (q - 1)` to the
+  quotient of the completed $`q` by the completed $`q - 1`.
+* Both maps to $`K` are injective. With denominator one they are the maps from $`H` and from
+  $`\mathbb{Z}[q, q^{-1}]`, and numerator zero gives zero even over the cyclotomic denominator
+  $`\Phi_2 = q + 1`.
+* $`1 / \Phi_2` lies in both images but not in $`H`, since $`\Phi_2` is not a unit of $`H`.
+* The Laurent polynomial $`q^{-1}` lies in $`H` and in the image of
+  $`\mathbb{Z}[q, q^{-1}][\Phi^{-1}]`, while the pole $`1 / (q - 1)` does not lie in their
+  intersection, which consists of the Laurent polynomials.
+* Clearing the denominator $`q - 1` from $`q^2 = (q + 1)(q - 1) + 1` gives the decomposition
+  $`q^2 / (q - 1) = (q + 1) + 1 / (q - 1)` of Proposition 7.2.
+* In $`K`, the localized Habiro fractions $`q / \Phi_1`, $`F / \Phi_2` and $`q^{-1} / \Phi_3`, with
+  Kontsevich's element $`F`, and the localized Laurent fractions $`q / \Phi_1`, $`1 / \Phi_2` and
+  $`q^{-1} / \Phi_3` are the quotients of their numerators by their denominators; those without $`F`
+  are the images of the rational functions $`q / \Phi_1`, $`1 / \Phi_2` and $`q^{-1} / \Phi_3`.
 -/
 
 public section
@@ -40,23 +45,24 @@ open LaurentPolynomial Polynomial TauCeti.CycloCompletion
 
 namespace TauCeti.Examples.CycloFraction
 
-/-- The Habiro ring `ℤ[q]^{ℕ_{>0}}`. -/
+/-- The Habiro ring $`\mathbb{Z}[q]^{\mathbb{N}_{>0}}`. -/
 abbrev Hab := CycloCompletion ℤ {n | 0 < n}
 
 /-- The fraction field of the Habiro ring. -/
 abbrev Frac := FractionRing Hab
 
-/-- The localization `H[Φ⁻¹]` of the Habiro ring at its cyclotomic denominators. -/
+/-- The localization $`H[\Phi^{-1}]` of the Habiro ring at its cyclotomic denominators. -/
 abbrev LocHab := Localization (cycloDenominators ℤ {n | 0 < n})
 
-/-- The localization `ℤ[q, q⁻¹][Φ⁻¹]` of the Laurent polynomials at the cyclotomic denominators. -/
+/-- The localization $`\mathbb{Z}[q, q^{-1}][\Phi^{-1}]` of the Laurent polynomials at the
+cyclotomic denominators. -/
 abbrev LocLaurent := Localization (laurentCycloDenominators ℤ {n | 0 < n})
 
-/-- The rational functions `ℚ(q)`, the fraction field of `ℤ[q]`. -/
+/-- The rational functions $`\mathbb{Q}(q)`, the fraction field of $`\mathbb{Z}[q]`. -/
 abbrev RatFun := FractionRing ℤ[X]
 
-/-- For a positive order `n`, the cyclotomic pole `1 / Φ_n` is not in the Habiro ring, as `Φ_n` is
-not a unit there. -/
+/-- For a positive order {lean}`n`, the cyclotomic pole $`1 / \Phi_n` is not in the Habiro ring, as
+$`\Phi_n` is not a unit there. -/
 private theorem inv_cyclotomic_notMem_range {n : ℕ} (hn : 0 < n) :
     (algebraMap Hab Frac (fromPoly ℤ _ (cyclotomic n ℤ)))⁻¹ ∉ Set.range (algebraMap Hab Frac) := by
   rintro ⟨x, hx⟩
@@ -65,8 +71,8 @@ private theorem inv_cyclotomic_notMem_range {n : ℕ} (hn : 0 < n) :
   rw [map_mul, map_one, hx, mul_inv_cancel₀
     (IsUnit.ne_zero (isUnit_algebraMap_fromPoly (cyclotomic_mem_cycloIndex hn)))]
 
-/-- In the fraction field, the image of the Laurent polynomial `q⁻¹` is the inverse of the image of
-`q`. -/
+/-- In the fraction field, the image of the Laurent polynomial $`q^{-1}` is the inverse of the image
+of $`q`. -/
 private theorem algebraMap_fromLaurent_T_neg_one :
     algebraMap Hab Frac (fromLaurent ℤ _ (T (-1))) = (algebraMap Hab Frac (fromPoly ℤ _ X))⁻¹ := by
   rw [fromLaurent_T, zpow_neg_one, map_units_inv, val_unitX]

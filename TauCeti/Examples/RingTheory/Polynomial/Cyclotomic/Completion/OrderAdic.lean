@@ -10,24 +10,26 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.OrderAdic
 import Mathlib.RingTheory.AdicCompletion.LocalRing
 import TauCeti.RingTheory.AdicCompletion.Basic
 
+set_option doc.verso true
+
 /-!
 # The order-adic presentation of the integral Habiro ring
 
-Checks of the `(q ^ m - 1)`-adic completions of `ℤ[q]`, the transitions between them, the
-order-adic limit, and the presentation of the full cyclotomic completion `ℤ[q]^{n > 0}` as that
-limit.
+Checks of the $`(q^m - 1)`-adic completions of $`\mathbb{Z}[q]`, the transitions between them, the
+order-adic limit, and the presentation of the full cyclotomic completion $`\mathbb{Z}[q]^{n > 0}` as
+that limit.
 
-In the `(q ^ 2 - 1)`-adic completion the images of `q ^ 2 - 1` and `q ^ 4 - 1` are nonzero, as
-`(q ^ 2 - 1) ^ 2` divides neither, whereas `2 - q = 1 - (q - 1)` becomes a unit in the
-`(q - 1)`-adic completion. The transitions keep polynomials, and families of constants or of
-`q ^ 2 - 1` whose coordinates do not match under a transition are not compatible. The full
-completion, its image in an order-adic completion, and the divisor-set adic equivalence all keep
-polynomials. Over the divisors of two, the images at `q ^ 2 - 1` and at the index `Φ₂ = q + 1`
-correspond under the map induced by the identity, and residues modulo `Φ₂` are read off residues
-modulo `q ^ 2 - 1`.
+In the $`(q^2 - 1)`-adic completion the images of $`q^2 - 1` and $`q^4 - 1` are nonzero, as
+$`(q^2 - 1)^2` divides neither, whereas $`2 - q = 1 - (q - 1)` becomes a unit in the $`(q - 1)`-adic
+completion. The transitions keep polynomials, and families of constants or of $`q^2 - 1` whose
+coordinates do not match under a transition are not compatible. The full completion, its image in an
+order-adic completion, and the divisor-set adic equivalence all keep polynomials. Over the divisors
+of two, the images at $`q^2 - 1` and at the index $`\Phi_2 = q + 1` correspond under the map induced
+by the identity, and residues modulo $`\Phi_2` are read off residues modulo $`q^2 - 1`.
 
-Reduction modulo two keeps `q`, kills `2 q` and sends `1 - q` to `1 + q` in the order-adic limit.
-At order one it kills `2 q`, which is nonzero in the `(q - 1)`-adic completion of `ℤ[q]`.
+Reduction modulo two keeps $`q`, kills $`2 q` and sends $`1 - q` to $`1 + q` in the order-adic
+limit. At order one it kills $`2 q`, which is nonzero in the $`(q - 1)`-adic completion of
+$`\mathbb{Z}[q]`.
 -/
 
 public section
@@ -38,9 +40,9 @@ namespace TauCeti.Examples
 
 open CycloCompletion
 
-/-! ### Completion at a root-order ideal -/
+/-! ## Completion at a root-order ideal -/
 
-/-- `q ^ 2 - 1` remains nonzero in the `(q ^ 2 - 1)`-adic completion, as `(q ^ 2 - 1) ^ 2` does
+/-- $`q^2 - 1` remains nonzero in the $`(q^2 - 1)`-adic completion, as $`(q^2 - 1)^2` does
 not divide it. -/
 theorem adicCompletion_of_X_sq_sub_one_ne_zero :
     AdicCompletion.of (Ideal.span {(X ^ 2 - 1 : ℤ[X])}) ℤ[X] (X ^ 2 - 1) ≠ 0 := fun h ↦ by
@@ -113,9 +115,9 @@ example (F : CycloCompletion ℤ {n | 0 < n}) :
       orderAdicCompatSubalgebra ℤ :=
   mem_orderAdicCompatSubalgebra.2 fun _ _ h ↦ orderAdicTransition_toAdicCompletion h _ F
 
-/-- A family with `0` at order one and a polynomial `p` with `p(1) ≠ 0` at order two is not
-compatible: the transition keeps `p`, which is not divisible by `q - 1`, so its image in the
-`(q - 1)`-adic completion is nonzero. -/
+/-- A family with $`0` at order one and a polynomial {lean}`p` with $`p(1) \ne 0` at order two is
+not compatible: the transition keeps {lean}`p`, which is not divisible by $`q - 1`, so its image in
+the $`(q - 1)`-adic completion is nonzero. -/
 private theorem not_mem_orderAdicCompatSubalgebra_of_eval_one_ne_zero
     {x : ∀ m : ℕ+, AdicCompletion (Ideal.span {(X ^ (m : ℕ) - 1 : ℤ[X])}) ℤ[X]} {p : ℤ[X]}
     (hp : p.eval 1 ≠ 0) (h₁ : x 1 = 0) (h₂ : x 2 = AdicCompletion.of _ _ p) :

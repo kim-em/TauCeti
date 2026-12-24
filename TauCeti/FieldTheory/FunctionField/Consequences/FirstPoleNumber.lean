@@ -8,47 +8,51 @@ module
 public import TauCeti.FieldTheory.FunctionField.Consequences.WeierstrassGaps
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Equiv
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions whose pole order is the first pole number
 
-Let `P` be a rational place of a function field `F / k` with exact constant field `k`, and let
-`m` be the least positive pole number at `P`: the smallest pole order of a function regular away
-from `P`. Such an `m` exists, since every integer at least `2g` is a pole number.
+Let $`P` be a rational place of a function field $`F / k` with exact constant field $`k`, and let
+$`m` be the least positive pole number at $`P`: the smallest pole order of a function regular away
+from $`P`. Such an $`m` exists, since every integer at least $`2g` is a pole number.
 
-Every function whose only pole is at `P`, of order at most `m`, is a constant plus a multiple of
-any fixed function `z` with a pole of order exactly `m` at `P`:
+Every function whose only pole is at $`P`, of order at most $`m`, is a constant plus a multiple of
+any fixed function $`z` with a pole of order exactly $`m` at $`P`:
 
-`L(m P) = k ⊕ k z`.
+$`L(m P) = k \oplus k z`.
 
-Indeed, the gaps in `1, …, m` are `1, …, m - 1`, so by the gap count `ℓ(m P) = 2`.
+Indeed, the gaps in $`1, \ldots, m` are $`1, \ldots, m - 1`, so by the gap count
+$`\mathcal{l}(m P) = 2`.
 
-The affine freedom `z ↦ a z + b` is removed by a normalization of the Laurent expansion in a
-uniformizer `t` at `P`: there is exactly one `z ∈ L(m P)` whose coefficient of `t ^ (-m)` is `1`
-and whose constant coefficient is `0`. The normalized function depends only on `P` and `t`.
+The affine freedom $`z \mapsto a z + b` is removed by a normalization of the Laurent expansion in a
+uniformizer $`t` at $`P`: there is exactly one $`z \in L(m P)` whose coefficient of $`t^{-m}` is
+$`1` and whose constant coefficient is $`0`. The normalized function depends only on $`P` and $`t`.
 This rigidification is what makes the function canonical in Köck's proof that a Belyi pair over
-`ℂ` descends to a number field: a field automorphism carrying the constants along an automorphism
-`σ` of `k` and fixing `P` and `t` acts on Laurent coefficients by `σ`, which fixes `0` and `1`, so
-it fixes the normalized function.
+$`\mathbb{C}` descends to a number field: a field automorphism carrying the constants along an
+automorphism $`\sigma` of $`k` and fixing $`P` and $`t` acts on Laurent coefficients by $`\sigma`,
+which fixes $`0` and $`1`, so it fixes the normalized function.
 
 ## Main results
 
-* `TauCeti.Place.exists_pos_isPoleNumber_and_isGap_of_lt`: the least positive pole number at a
-  place exists.
-* `TauCeti.Place.riemannRochSpace_zsmul_ofPoint_eq_span_pair`: for the least positive pole
-  number `m` at a rational place and any `z` with a pole of order exactly `m` there and no other
-  pole, `L(m P)` is spanned by `1` and `z`.
-* `TauCeti.Place.existsUnique_laurentCoeff_eq_one_and_laurentCoeff_zero_eq_zero`: there is a
-  unique function in `L(m P)` whose Laurent expansion in `t` has coefficient `1` at `t ^ (-m)`
-  and constant coefficient `0`.
-* `TauCeti.Place.apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`: a semilinear
-  field automorphism fixing `P` and `t` fixes that function.
+* {forward}`TauCeti.Place.exists_pos_isPoleNumber_and_isGap_of_lt`: the least positive pole number
+  at a place exists.
+* {forward}`TauCeti.Place.riemannRochSpace_zsmul_ofPoint_eq_span_pair`: for the least positive pole
+  number $`m` at a rational place and any $`z` with a pole of order exactly $`m` there and no other
+  pole, $`L(m P)` is spanned by $`1` and $`z`.
+* {forward}`TauCeti.Place.existsUnique_laurentCoeff_eq_one_and_laurentCoeff_zero_eq_zero`: there is
+  a unique function in $`L(m P)` whose Laurent expansion in $`t` has coefficient $`1` at $`t^{-m}`
+  and constant coefficient $`0`.
+* {forward}`TauCeti.Place.apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero`: a
+  semilinear field automorphism fixing $`P` and $`t` fixes that function.
 
 ## References
 
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   proof of (2.2) Theorem.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.6.8.
 -/
 
@@ -62,8 +66,8 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Place
 
-/-- **The least positive pole number exists.** At every place of a function field with exact
-constant field there is a positive pole number `m` below which every positive integer is a gap. -/
+/-- *The least positive pole number exists.* At every place of a function field with exact
+constant field there is a positive pole number $`m` below which every positive integer is a gap. -/
 theorem exists_pos_isPoleNumber_and_isGap_of_lt (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (P : Place k F) :
     ∃ m : ℕ, 0 < m ∧ P.IsPoleNumber m ∧ ∀ n, 0 < n → n < m → P.IsGap n := by
@@ -75,11 +79,11 @@ theorem exists_pos_isPoleNumber_and_isGap_of_lt (hF : IsFunctionField k F)
     fun n hn hlt ↦ (P.isGap_iff_not_isPoleNumber n).mpr fun hpole ↦
       Nat.find_min h hlt ⟨hn, hpole⟩⟩
 
-/-- **`L(m P) = k ⊕ k z` for the first pole number `m`.** Let `P` be a rational place of a
-function field with exact constant field, and let `m > 0` be such that every positive integer
-below `m` is a gap at `P`. If `z` has a pole of order exactly `m` at `P` and no other pole, then
-the functions with poles bounded by `m P` are exactly the combinations `a z + b` with
-`a, b ∈ k`. -/
+/-- *$`L(m P) = k \oplus k z` for the first pole number {lean}`m`.* Let {lean}`P` be a rational
+place of a function field with exact constant field, and let $`m > 0` be such that every positive
+integer below {lean}`m` is a gap at {lean}`P`. If {lean}`z` has a pole of order exactly {lean}`m` at
+{lean}`P` and no other pole, then the functions with poles bounded by $`m P` are exactly the
+combinations {lean}`fun (a b : k) => a • z + algebraMap k F b` with $`a, b \in k`. -/
 theorem riemannRochSpace_zsmul_ofPoint_eq_span_pair (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {P : Place k F} (hP : P.degree = 1) {m : ℕ} (hm : 0 < m)
     (hgap : ∀ n, 0 < n → n < m → P.IsGap n) {z : F} (hzP : P.ord z = -m)
@@ -118,10 +122,11 @@ theorem riemannRochSpace_zsmul_ofPoint_eq_span_pair (hF : IsFunctionField k F)
   · rw [hspan, ← Divisor.dim_def]
     omega
 
-/-- **The normalized function with a pole of the first pole order.** Let `P` be a rational place
-of a function field with exact constant field, `t` a uniformizer at `P`, and `m` the least
-positive pole number at `P`. Then exactly one function `z` with poles bounded by `m P` has
-Laurent expansion in `t` with coefficient `1` at `t ^ (-m)` and constant coefficient `0`. -/
+/-- *The normalized function with a pole of the first pole order.* Let {lean}`P` be a rational place
+of a function field with exact constant field, {lean}`t` a uniformizer at {lean}`P`, and {lean}`m`
+the least positive pole number at {lean}`P`. Then exactly one function $`z` with poles bounded by
+$`m P` has Laurent expansion in {lean}`t` with coefficient $`1` at $`t^{-m}` and constant
+coefficient $`0`. -/
 theorem existsUnique_laurentCoeff_eq_one_and_laurentCoeff_zero_eq_zero
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) {P : Place k F}
     (hP : P.degree = 1) {t : F} (ht : P.ord t = 1) {m : ℕ} (hm : 0 < m)
@@ -152,12 +157,12 @@ theorem existsUnique_laurentCoeff_eq_one_and_laurentCoeff_zero_eq_zero
     have ha : a = -(c⁻¹ * d) := by rw [← hb]; linear_combination h0
     rw [ha, hb]
 
-/-- **Semilinear automorphisms fixing `P` and `t` fix the normalized function.** Let `P` be a
-rational place of a function field with exact constant field, `t` a uniformizer at `P`, `m` the
-least positive pole number at `P`, and `z` the function of
-`TauCeti.Place.existsUnique_laurentCoeff_eq_one_and_laurentCoeff_zero_eq_zero`. Every field
-automorphism `τ` of `F` that carries the constants along an automorphism `σ` of `k`, maps `P` to
-itself, and fixes `t`, fixes `z`. -/
+/-- *Semilinear automorphisms fixing {lean}`P` and {lean}`t` fix the normalized function.* Let
+{lean}`P` be a rational place of a function field with exact constant field, {lean}`t` a uniformizer
+at {lean}`P`, {lean}`m` the least positive pole number at {lean}`P`, and {lean}`z` the function of
+{name}`TauCeti.Place.existsUnique_laurentCoeff_eq_one_and_laurentCoeff_zero_eq_zero`. Every field
+automorphism {lean}`τ` of {lean}`F` that carries the constants along an automorphism {lean}`σ` of
+{lean}`k`, maps {lean}`P` to itself, and fixes {lean}`t`, fixes {lean}`z`. -/
 theorem apply_eq_self_of_laurentCoeff_eq_one_of_laurentCoeff_zero_eq_zero
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) {P : Place k F}
     (hP : P.degree = 1) {t : F} (ht : P.ord t = 1) {m : ℕ} (hm : 0 < m)

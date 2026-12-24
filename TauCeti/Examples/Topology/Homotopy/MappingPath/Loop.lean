@@ -9,27 +9,30 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TauCeti.Topology.Homotopy.MappingPath.Loop
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
 
+set_option doc.verso true
+
 /-!
 # Concatenation of loops on the path fibration of the circle is not an action
 
-The path fibration of the circle over `1` is the mapping-path fibre of the identity of `Circle`
-over `1`: the pairs `(x, γ)` of a point `x` and a path `γ` on the unit interval from `x` to `1`,
-with the projection to `x`. The loops at `1` act on it by concatenation,
-`(x, γ) · ℓ = (x, γ · ℓ)` (`TauCeti.MappingPathFiber.transLoop`), but only up to homotopy: the
-circle is path connected and has more than one point, so neither the unit law nor associativity
-holds (`TauCeti.MappingPathFiber.forall_transLoop_refl_eq_iff`,
-`TauCeti.MappingPathFiber.forall_transLoop_transLoop_eq_iff`). The two bracketings of
-`(x, γ) · ℓ · δ` differ by a reparametrization of the unit interval.
+The path fibration of the circle over $`1` is the mapping-path fibre of the identity of
+{name}`Circle` over $`1`: the pairs $`(x, \gamma)` of a point $`x` and a path $`\gamma` on the unit
+interval from $`x` to $`1`, with the projection to $`x`. The loops at $`1` act on it by
+concatenation, $`(x, \gamma) \cdot \mathcal{l} = (x, \gamma \cdot \mathcal{l})`
+({name}`TauCeti.MappingPathFiber.transLoop`), but only up to homotopy: the circle is path connected
+and has more than one point, so neither the unit law nor associativity holds
+({name}`TauCeti.MappingPathFiber.forall_transLoop_refl_eq_iff`,
+{name}`TauCeti.MappingPathFiber.forall_transLoop_transLoop_eq_iff`). The two bracketings of
+$`(x, \gamma) \cdot \mathcal{l} \cdot \delta` differ by a reparametrization of the unit interval.
 
-The Moore-path model of the same fibre, `TauCeti.MooreReplacement.Fiber`, has Moore paths of any
-duration, and concatenation adds durations; the Moore loops act on it strictly
-(`TauCeti.MooreReplacement.Fiber.act_one`, `TauCeti.MooreReplacement.Fiber.act_mul`). The
-comparison of the two actions therefore holds only up to the specified homotopies of
-`TauCeti.Topology.PathSpace.Moore.Replacement.MappingPathFiber`.
+The Moore-path model of the same fibre, {name}`TauCeti.MooreReplacement.Fiber`, has Moore paths of
+any duration, and concatenation adds durations; the Moore loops act on it strictly
+({name}`TauCeti.MooreReplacement.Fiber.act_one`, {name}`TauCeti.MooreReplacement.Fiber.act_mul`).
+The comparison of the two actions therefore holds only up to the specified homotopies of
+{module -checked}`TauCeti.Topology.PathSpace.Moore.Replacement.MappingPathFiber`.
 
 ## References
 
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapters I.7 and III.2.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapters I.7 and III.2.
 -/
 
 open TauCeti

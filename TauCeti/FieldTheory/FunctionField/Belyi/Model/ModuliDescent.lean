@@ -9,69 +9,76 @@ public import TauCeti.FieldTheory.FunctionField.Belyi.CoefficientDescent
 public import TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic
 import TauCeti.FieldTheory.FunctionField.Belyi.Model.AdjoinSimple
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of Belyi pairs to the pointed field of moduli
 
-Let `X = (F, k(t) ↪ F)` be an algebraic Belyi pair of degree `d` over a field `k` of characteristic
-zero — possibly transcendental over `ℚ`, such as `ℂ` — and let `P` be a place of `F` of degree one
-lying over a finite point `t = q` with `q : ℚ` and `q ≠ 0, 1`. In
-`TauCeti.FieldTheory.FunctionField.Belyi.CoefficientDescent` a Laurent-normalized primitive element
-`z` of `F / k(t)` at `P` is shown to have minimal polynomial over `k(t)` with coefficients in
-`K(t)`, where `K = X.pointedFieldOfModuli P` is the fixed field of the pointed stabilizer
-`U(X, P) ≤ Aut(k)`, with `[K(t)(z) : K(t)] = [F : k(t)]`
-(`TauCeti.AlgebraicBelyiPair.exists_generator_finrank_adjoin_eq`).
+Let $`X = (F, k(t) \hookrightarrow F)` be an algebraic Belyi pair of degree $`d` over a field $`k`
+of characteristic zero — possibly transcendental over $`\mathbb{Q}`, such as $`\mathbb{C}` — and let
+$`P` be a place of $`F` of degree one lying over a finite point $`t = q` with $`q : \mathbb{Q}` and
+$`q \ne 0, 1`. In {module}`TauCeti.FieldTheory.FunctionField.Belyi.CoefficientDescent` a
+Laurent-normalized primitive element $`z` of $`F / k(t)` at $`P` is shown to have minimal polynomial
+over $`k(t)` with coefficients in $`K(t)`, where $`K` :=
+{name}`TauCeti.AlgebraicBelyiPair.pointedFieldOfModuli` of $`X` at $`P` is the fixed field of the
+pointed stabilizer $`U(X, P) \le \operatorname{Aut}(k)`, with $`[K(t)(z) : K(t)] = [F : k(t)]`
+({name}`TauCeti.AlgebraicBelyiPair.exists_generator_finrank_adjoin_eq`).
 
-This file promotes that descended equation to a **model** of `X` over `K`
-(`TauCeti.AlgebraicBelyiPair.modelOverPointedFieldOfModuli`) via
-`TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple`, derives
-`TauCeti.AlgebraicBelyiPair.nonempty_model_pointedFieldOfModuli`, and proves **Köck's Theorem 2.2**:
+This file promotes that descended equation to a *model* of $`X` over $`K`
+({forward}`TauCeti.AlgebraicBelyiPair.modelOverPointedFieldOfModuli`) via
+{name}`TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple`, derives
+{forward}`TauCeti.AlgebraicBelyiPair.nonempty_model_pointedFieldOfModuli`, and proves *Köck's
+Theorem 2.2*:
 
-1. Because `[K(t)(z) : K(t)] = [F : k(t)]` and `K(t)(z) · k = F`, the image of `k` is linearly
-   disjoint from `K(t)(z)` over `K` (`TauCeti.linearDisjoint_of_finrank_ratFunc_eq`),
-   with no algebraicity assumption on `k / K`.
-2. Degree-preserving base-change descent (`TauCeti.IsAlgebraicBelyiPair.of_finrank_eq`, via
-   `TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`) therefore descends both
-   exactness of the constant field and unramifiedness outside `{0, 1, ∞}` from `F / k(t)` to
-   `K(t)(z) / K(t)`, making `K(t)(z)` a model of `X` over `K` of degree `d`.
-3. When `k` is algebraically closed (such as `ℂ` or `AlgebraicClosure ℚ`), choosing any place `P`
-   above `t = 2` yields a place of degree one whose pointed field of moduli has degree at most `d`
-   over the field of moduli of `X`. Every isomorphism class `c` of Belyi pairs over `k` is thus
-   defined over a finite extension of `c.fieldOfModuli` of degree at most `c.degree`
-   (`TauCeti.AlgebraicBelyiPair.IsoClass.exists_finrank_le_degree_and_isDefinedOver`, **Köck's
-   Theorem 2.2(a)**).
-4. When `F / k(t)` is Galois, `U(X, P) = U(X)`
-   (`pointedStabilizer_eq_stabilizer_of_isGalois_of_restrict_eq_adicOfIrreducible`), so `K` is
-   the field of moduli itself
-   (`pointedFieldOfModuli_eq_fieldOfModuli_of_isGalois_of_restrict_eq_adicOfIrreducible` in
-   `TauCeti.FieldTheory.FunctionField.Belyi.CoefficientDescent`), and over an algebraically closed
-   field `X` is defined over its field of moduli
-   (`TauCeti.AlgebraicBelyiPair.nonempty_model_fieldOfModuli_of_isGalois`, **Köck's
-   Theorem 2.2(b)**).
+1. Because $`[K(t)(z) : K(t)] = [F : k(t)]` and $`K(t)(z) \cdot k = F`, the image of $`k` is
+   linearly disjoint from $`K(t)(z)` over $`K`
+   ({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.LinearDisjoint")}`TauCeti.linearDisjoint_of_finrank_ratFunc_eq`),
+   with no algebraicity assumption on $`k / K`.
+2. Degree-preserving base-change descent ({name}`TauCeti.IsAlgebraicBelyiPair.of_finrank_eq`, via
+   {name}`TauCeti.isAlgebraicBelyiPair_iff_of_constantCompositum_eq_top`) therefore descends both
+   exactness of the constant field and unramifiedness outside $`\{0, 1, \infty\}` from $`F / k(t)`
+   to $`K(t)(z) / K(t)`, making $`K(t)(z)` a model of $`X` over $`K` of degree $`d`.
+3. When $`k` is algebraically closed (such as $`\mathbb{C}` or {lean}`AlgebraicClosure ℚ`), choosing
+   any place $`P` above $`t = 2` yields a place of degree one whose pointed field of moduli has
+   degree at most $`d` over the field of moduli of $`X`. Every isomorphism class $`c` of Belyi pairs
+   over $`k` is thus defined over a finite extension of $`\operatorname{fieldOfModuli}(c)` of degree
+   at most {name}`TauCeti.AlgebraicBelyiPair.IsoClass.degree` of $`c`
+   ({forward}`TauCeti.AlgebraicBelyiPair.IsoClass.exists_finrank_le_degree_and_isDefinedOver`,
+   *Köck's Theorem 2.2(a)*).
+4. When $`F / k(t)` is Galois, $`U(X, P) = U(X)`
+   ({name (full := TauCeti.AlgebraicBelyiPair.pointedStabilizer_eq_stabilizer_of_isGalois_of_restrict_eq_adicOfIrreducible)}`pointedStabilizer_eq_stabilizer_of_isGalois_of_restrict_eq_adicOfIrreducible`),
+   so $`K` is the field of moduli itself
+   ({name (full := TauCeti.AlgebraicBelyiPair.pointedFieldOfModuli_eq_fieldOfModuli_of_isGalois_of_restrict_eq_adicOfIrreducible)}`pointedFieldOfModuli_eq_fieldOfModuli_of_isGalois_of_restrict_eq_adicOfIrreducible`
+   in {module}`TauCeti.FieldTheory.FunctionField.Belyi.CoefficientDescent`), and over an
+   algebraically closed field $`X` is defined over its field of moduli
+   ({forward}`TauCeti.AlgebraicBelyiPair.nonempty_model_fieldOfModuli_of_isGalois`, *Köck's Theorem
+   2.2(b)*).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicBelyiPair.modelOverPointedFieldOfModuli`: a model of `X` over
-  `X.pointedFieldOfModuli P` attached to a degree-one place `P` over a finite point `t = q` with
-  `q : ℚ` and `q ≠ 0, 1`.
+* {forward}`TauCeti.AlgebraicBelyiPair.modelOverPointedFieldOfModuli`: a model of $`X` over
+  {name}`TauCeti.AlgebraicBelyiPair.pointedFieldOfModuli` of $`X` at $`P` attached to a degree-one
+  place $`P` over a finite point $`t = q` with $`q : \mathbb{Q}` and $`q \ne 0, 1`.
 
 ## Main results
 
-* `TauCeti.AlgebraicBelyiPair.exists_generator_fieldRange_modelOverPointedFieldOfModuli` and
-  `TauCeti.AlgebraicBelyiPair.nonempty_model_pointedFieldOfModuli`: existence and generator
-  properties of the model over the pointed field of moduli.
-* `TauCeti.AlgebraicBelyiPair.exists_relfinrank_le_finrank_and_nonempty_model` and
-  `TauCeti.AlgebraicBelyiPair.IsoClass.exists_finrank_le_degree_and_isDefinedOver`: **Köck's
-  Theorem 2.2(a)**, every Belyi pair over an algebraically closed field of characteristic zero is
+* {forward}`TauCeti.AlgebraicBelyiPair.exists_generator_fieldRange_modelOverPointedFieldOfModuli`
+  and {forward}`TauCeti.AlgebraicBelyiPair.nonempty_model_pointedFieldOfModuli`: existence and
+  generator properties of the model over the pointed field of moduli.
+* {forward}`TauCeti.AlgebraicBelyiPair.exists_relfinrank_le_finrank_and_nonempty_model` and
+  {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.exists_finrank_le_degree_and_isDefinedOver`: *Köck's
+  Theorem 2.2(a)*, every Belyi pair over an algebraically closed field of characteristic zero is
   defined over a finite extension of its field of moduli of degree at most the Belyi degree.
-* `TauCeti.AlgebraicBelyiPair.nonempty_model_fieldOfModuli_of_isGalois_of_degree_eq_one` and
-  `TauCeti.AlgebraicBelyiPair.nonempty_model_fieldOfModuli_of_isGalois`: **Köck's
-  Theorem 2.2(b)**, every Galois Belyi pair over an algebraically closed field of characteristic
-  zero has a model over its field of moduli.
+* {forward}`TauCeti.AlgebraicBelyiPair.nonempty_model_fieldOfModuli_of_isGalois_of_degree_eq_one`
+  and {forward}`TauCeti.AlgebraicBelyiPair.nonempty_model_fieldOfModuli_of_isGalois`: *Köck's
+  Theorem 2.2(b)*, every Galois Belyi pair over an algebraically closed field of characteristic zero
+  has a model over its field of moduli.
 
 ## References
 
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   (2.2) Theorem.
 -/
 
@@ -89,10 +96,11 @@ section PointedModel
 
 variable (X : AlgebraicBelyiPair k)
 
-/-- Auxiliary packaging of the model over `K = X.pointedFieldOfModuli P` together with its defining
-generator over `K(t)`, using the canonical coefficient-extension map `TauCeti.ratFuncMapRingHom K k`
-(which respects constants and fixes `t`) and the induced `K(t)`-action on `X` factoring through
-`k(t)`. -/
+/-- Auxiliary packaging of the model over $`K` :=
+{name}`TauCeti.AlgebraicBelyiPair.pointedFieldOfModuli` of $`X` at $`P` together with its defining
+generator over $`K(t)`, using the canonical coefficient-extension map
+{name}`TauCeti.ratFuncMapRingHom` applied to $`K` and $`k` (which respects constants and fixes $`t`)
+and the induced $`K(t)`-action on {name}`X` factoring through $`k(t)`. -/
 private noncomputable def modelOverPointedFieldOfModuliAux {P : Place k X} {q : ℚ}
     (hq₀ : (q : k) ≠ 0) (hq₁ : (q : k) ≠ 1)
     (hPa : P.restrict k (RatFunc k) = Place.adicOfIrreducible (irreducible_X_sub_C (q : k)))
@@ -117,20 +125,22 @@ private noncomputable def modelOverPointedFieldOfModuliAux {P : Place k X} {q : 
   exact ⟨X.modelOfAdjoinSimple hgen hfin,
     ⟨z, hgen, hint, hmap, X.fieldRange_modelOfAdjoinSimple_embedding hgen hfin⟩⟩
 
-/-- **Pointed-field model descent**: at a place `P` of `X` of degree one over a finite point
-`t = q` with `q : ℚ` and `q ≠ 0, 1`, `X` admits a model over `X.pointedFieldOfModuli P`. No
-algebraicity of `k / X.pointedFieldOfModuli P` is required. -/
+/-- *Pointed-field model descent*: at a place {lean}`P` of {name}`X` of degree one over a finite
+point $`t = q` with $`q : \mathbb{Q}` and $`q \ne 0, 1`, {name}`X` admits a model over
+{lean}`X.pointedFieldOfModuli P`. No algebraicity of {lean}`k` over {lean}`X.pointedFieldOfModuli P`
+is required. -/
 noncomputable def modelOverPointedFieldOfModuli {P : Place k X} {q : ℚ}
     (hq₀ : (q : k) ≠ 0) (hq₁ : (q : k) ≠ 1)
     (hPa : P.restrict k (RatFunc k) = Place.adicOfIrreducible (irreducible_X_sub_C (q : k)))
     (hP : P.degree = 1) : Model (X.pointedFieldOfModuli P) X :=
   (X.modelOverPointedFieldOfModuliAux hq₀ hq₁ hPa hP).val
 
-/-- The embedding image of `X.modelOverPointedFieldOfModuli hq₀ hq₁ hPa hP` is `K(t)⟮z⟯` for a
-primitive element `z` of `X / k(t)` whose minimal polynomial over `k(t)` descends to `K(t)`, where
-`K = X.pointedFieldOfModuli P`, using the canonical coefficient-extension map
-`TauCeti.ratFuncMapRingHom K k : K(t) →+* k(t)` (which respects constants and fixes `t`) and the
-induced `K(t)`-action on `X` factoring through `k(t)`. -/
+/-- The embedding image of {lean}`X.modelOverPointedFieldOfModuli hq₀ hq₁ hPa hP` is $`K(t)(z)` for
+a primitive element $`z` of $`X / k(t)` whose minimal polynomial over $`k(t)` descends to $`K(t)`,
+where $`K` := {name}`TauCeti.AlgebraicBelyiPair.pointedFieldOfModuli` of $`X` at $`P`, using the
+canonical coefficient-extension map {name}`TauCeti.ratFuncMapRingHom` applied to $`K` and $`k`, a
+ring homomorphism from $`K(t)` to $`k(t)` (which respects constants and fixes $`t`) and the induced
+$`K(t)`-action on {name}`X` factoring through $`k(t)`. -/
 theorem exists_generator_fieldRange_modelOverPointedFieldOfModuli {P : Place k X} {q : ℚ}
     (hq₀ : (q : k) ≠ 0) (hq₁ : (q : k) ≠ 1)
     (hPa : P.restrict k (RatFunc k) = Place.adicOfIrreducible (irreducible_X_sub_C (q : k)))
@@ -145,10 +155,11 @@ theorem exists_generator_fieldRange_modelOverPointedFieldOfModuli {P : Place k X
         ((RatFunc (X.pointedFieldOfModuli P))⟮z⟯).toSubfield :=
   (X.modelOverPointedFieldOfModuliAux hq₀ hq₁ hPa hP).property
 
-/-- **A pointed Belyi pair is defined over its pointed fixed field.** Let `P` be a place of degree
-one of an algebraic Belyi pair `X = (F, t)` over `k`, lying over the place `t = q` for a rational
-`q ≠ 0, 1`. Then `X` has a model over the fixed field of the pointed stabilizer of `P`, even when
-`k` is transcendental over this fixed field, as for `k = ℂ`. -/
+/-- *A pointed Belyi pair is defined over its pointed fixed field.* Let {lean}`P` be a place of
+degree one of an algebraic Belyi pair $`X = (F, t)` over {lean}`k`, lying over the place $`t = q`
+for a rational $`q \ne 0, 1`. Then {name}`X` has a model over the fixed field of the pointed
+stabilizer of {lean}`P`, even when {lean}`k` is transcendental over this fixed field, as for
+$`k = \mathbb{C}`. -/
 theorem nonempty_model_pointedFieldOfModuli {P : Place k X} {q : ℚ}
     (hq₀ : (q : k) ≠ 0) (hq₁ : (q : k) ≠ 1)
     (hPa : P.restrict k (RatFunc k) = Place.adicOfIrreducible (irreducible_X_sub_C (q : k)))
@@ -171,9 +182,10 @@ private theorem exists_place_over_two_and_degree_eq_one [IsAlgClosed k]
     (IsFunctionField.ratFunc k) hF (Place.adicOfIrreducible (irreducible_X_sub_C ((2 : ℚ) : k)))
   exact ⟨P, hPa, P.degree_eq_one_of_isAlgClosed_of_isFunctionField hF⟩
 
-/-- **Köck's Theorem 2.2(a), pair form**: over an algebraically closed field `k` of characteristic
-zero (such as `ℂ` or `AlgebraicClosure ℚ`), every algebraic Belyi pair `X` has a model over a
-finite extension `K` of its field of moduli inside `k` of degree at most `[X : k(t)]`. -/
+/-- *Köck's Theorem 2.2(a), pair form*: over an algebraically closed field {lean}`k` of
+characteristic zero (such as $`\mathbb{C}` or {lean}`AlgebraicClosure ℚ`), every algebraic Belyi
+pair {name}`X` has a model over a finite extension $`K` of its field of moduli inside {lean}`k` of
+degree at most $`[X : k(t)]`. -/
 theorem exists_relfinrank_le_finrank_and_nonempty_model [IsAlgClosed k]
     (X : AlgebraicBelyiPair k) :
     ∃ K : IntermediateField ℚ k,
@@ -188,9 +200,10 @@ theorem exists_relfinrank_le_finrank_and_nonempty_model [IsAlgClosed k]
 
 namespace IsoClass
 
-/-- **Köck's Theorem 2.2(a)**: over an algebraically closed field `k` of characteristic zero, every
-isomorphism class `c` of algebraic Belyi pairs is defined over a finite extension `K` of its field
-of moduli `c.fieldOfModuli` inside `k` with `[K : c.fieldOfModuli] ≤ c.degree`. -/
+/-- *Köck's Theorem 2.2(a)*: over an algebraically closed field {lean}`k` of characteristic zero,
+every isomorphism class {lean}`c` of algebraic Belyi pairs is defined over a finite extension $`K`
+of its field of moduli {lean}`c.fieldOfModuli` inside {lean}`k` with
+{name}`Module.finrank` of $`K` over {lean}`c.fieldOfModuli` at most {lean}`c.degree`. -/
 theorem exists_finrank_le_degree_and_isDefinedOver [IsAlgClosed k] (c : IsoClass k) :
     ∃ K : IntermediateField c.fieldOfModuli k,
       FiniteDimensional c.fieldOfModuli K ∧
@@ -217,8 +230,8 @@ section Galois
 
 variable (X : AlgebraicBelyiPair k) [IsGalois (RatFunc k) X]
 
-/-- A Galois Belyi pair admitting a degree-one place over a finite point `t = q` with `q : ℚ`
-and `q ≠ 0, 1` has a model over its field of moduli. -/
+/-- A Galois Belyi pair admitting a degree-one place over a finite point $`t = q` with
+$`q : \mathbb{Q}` and $`q \ne 0, 1` has a model over its field of moduli. -/
 theorem nonempty_model_fieldOfModuli_of_isGalois_of_degree_eq_one
     {P : Place k X} {q : ℚ}
     (hq₀ : (q : k) ≠ 0) (hq₁ : (q : k) ≠ 1)
@@ -228,9 +241,9 @@ theorem nonempty_model_fieldOfModuli_of_isGalois_of_degree_eq_one
   rw [← X.pointedFieldOfModuli_eq_fieldOfModuli_of_isGalois_of_restrict_eq_adicOfIrreducible hPa]
   exact X.nonempty_model_pointedFieldOfModuli hq₀ hq₁ hPa hP
 
-/-- **Köck's Theorem 2.2(b), model form**: over an algebraically closed field `k` of characteristic
-zero (such as `ℂ` or `AlgebraicClosure ℚ`), every Galois algebraic Belyi pair `X` has a model over
-its field of moduli. -/
+/-- *Köck's Theorem 2.2(b), model form*: over an algebraically closed field {lean}`k` of
+characteristic zero (such as $`\mathbb{C}` or {lean}`AlgebraicClosure ℚ`), every Galois algebraic
+Belyi pair {name}`X` has a model over its field of moduli. -/
 theorem nonempty_model_fieldOfModuli_of_isGalois [IsAlgClosed k] :
     Nonempty (Model (IsoClass.mk X).fieldOfModuli X) :=
   (exists_place_over_two_and_degree_eq_one X).elim fun P ⟨hPa, hP⟩ ↦

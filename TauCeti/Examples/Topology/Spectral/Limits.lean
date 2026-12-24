@@ -10,6 +10,8 @@ import TauCeti.Topology.Spectral.Limits.Detection
 import Mathlib.CategoryTheory.Functor.OfSequence
 import Mathlib.Topology.Order.UpperLowerSetTopology
 
+set_option doc.verso true
+
 /-!
 # Checks for maps and finite-stage detection in spectral limits
 
@@ -18,9 +20,9 @@ map is spectral, generalizing and a quotient map, and its image contains both di
 The diagonal into the product of two Sierpiński spaces is not generalizing even though both
 coordinate maps are identities. Thus the cofiltered hypothesis cannot simply be dropped.
 
-The tower of Sierpiński spaces with constant-false transitions tests finite-stage detection:
-the nonempty compact open singleton `{True}` misses the limit and disappears after refinement.
-In particular, the limit projection is not surjective.
+The tower of Sierpiński spaces with constant-false transitions tests finite-stage detection: the
+nonempty compact open singleton {lean}`({True} : Set Prop)` misses the limit and disappears after
+refinement. In particular, the limit projection is not surjective.
 -/
 
 open Set Topology CategoryTheory CategoryTheory.Limits TopCat

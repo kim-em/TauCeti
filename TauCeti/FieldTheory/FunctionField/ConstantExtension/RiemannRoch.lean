@@ -11,54 +11,63 @@ public import TauCeti.FieldTheory.FunctionField.ConstantExtension.IntegralBasis
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Conorm
 
 import TauCeti.FieldTheory.FunctionField.ConstantExtension.Fibre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch spaces under a constant field extension
 
-Let `F' = F · k'` be a separable algebraic constant field extension of an algebraic function field
-`F / k` with exact constant field `k`, and let `D` be a divisor of `F / k`.  The Riemann–Roch space
-`L(Con D)` of the conorm of `D` is spanned over `k'` by the image of `L(D)`, any `k`-basis of
-`L(D)` is a `k'`-basis of `L(Con D)`, and in particular `ℓ(Con D) = ℓ(D)`.
+Let $`F' = F \cdot k'` be a separable algebraic constant field extension of an algebraic function
+field $`F / k` with exact constant field $`k`, and let $`D` be a divisor of $`F / k`. The
+Riemann–Roch space $`L(\operatorname{Con} D)` of the conorm of $`D` is spanned over $`k'` by the
+image of $`L(D)`, any $`k`-basis of $`L(D)` is a $`k'`-basis of $`L(\operatorname{Con} D)`, and in
+particular $`\ell(\operatorname{Con} D) = \ell(D)`.
 
-The inclusion of `L(D)` into `L(Con D)` and the linear independence over `k'` of a `k`-basis of
-`L(D)` are the elementary half, coming from the local comparison of orders and from linear
-disjointness.  Spanning is the local integral-basis statement: an element of `L(Con D)` multiplied
-by a function of `F` of order `D P` at a place `P` is integral over `𝒪_P`, so its coordinates in a
-basis of constants lie in `𝒪_P`; running over all places, the coordinates lie in `L(D)`.
+The inclusion of $`L(D)` into $`L(\operatorname{Con} D)` and the linear independence over $`k'` of a
+$`k`-basis of $`L(D)` are the elementary half, coming from the local comparison of orders and from
+linear disjointness. Spanning is the local integral-basis statement: an element of
+$`L(\operatorname{Con} D)` multiplied by a function of $`F` of order $`D(P)` at a place $`P` is
+integral over $`\mathcal{O}_P`, so its coordinates in a basis of constants lie in $`\mathcal{O}_P`;
+running over all places, the coordinates lie in $`L(D)`.
 
 Together with the preservation of divisor degrees, the dimension identity is what transports the
-genus, the Riemann–Roch theorem and its consequences between `F / k` and `F' / k'`.
+genus, the Riemann–Roch theorem and its consequences between $`F / k` and $`F' / k'`.
 
-The extension `k' / k` need not be finite. An element of the larger space is defined over a
-finite subextension `L` of `k' / k` (`ConstantExtension.FiniteDescent`), where the finite theorem
-applies to `F · L / L`. Membership descends by comparing coefficients through the tower of
-restriction maps. Finiteness of the restriction fibres is expressed by `Finite` instances;
-`Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top` supplies these for a constant
-extension. Multiples of a pole divisor also admit a statement without any fibre instances.
+The extension $`k' / k` need not be finite. An element of the larger space is defined over a finite
+subextension $`L` of $`k' / k`
+({module}`TauCeti.FieldTheory.FunctionField.ConstantExtension.FiniteDescent`), where the finite
+theorem applies to $`F \cdot L / L`. Membership descends by comparing coefficients through the tower
+of restriction maps. Finiteness of the restriction fibres is expressed by {name}`Finite` instances;
+{name (full := TauCeti.Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top)}`Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top`
+supplies these for a constant extension. Multiples of a pole divisor also admit a statement without
+any fibre instances.
 
 ## Main results
 
-* `TauCeti.repr_constantBasis_mem_riemannRochSpace`: the coordinates of an element of `L(Con D)`
-  in a basis of constants lie in `L(D)`.
-* `TauCeti.riemannRochSpace_conorm_eq_span`: `L(Con D)` is the `k'`-span of the image of `L(D)`.
-* `TauCeti.riemannRochSpaceConormBasis`: a `k`-basis of `L(D)` as a `k'`-basis of `L(Con D)`.
-* `TauCeti.Divisor.dim_conorm`: `ℓ(Con D) = ℓ(D)`.
-* `TauCeti.Divisor.finrank_mul_dim_le_finrank_mul_dim_conorm`: for an arbitrary finite constant
-  field extension, separable or not and over any constant field, the inequality
-  `[F' : F] · ℓ(D) ≤ [k' : k] · ℓ(Con D)`.
-* `TauCeti.riemannRochSpace_nsmul_poles_eq_span_of_constantCompositum_eq_top` and
-  `TauCeti.Divisor.dim_nsmul_poles_of_constantCompositum_eq_top`: along any separable algebraic
-  constant field extension, `L(n (z)_∞)` of `F' / k'` is the `k'`-span of the image of
-  `L(n (z)_∞)` of `F / k`, and the two dimensions are equal.
-* `TauCeti.Divisor.dim_nsmul_poles_le_of_linearDisjoint`: if `F` and `k'` are linearly disjoint
-  over `k`, then `ℓ(n (z)_∞)` of `F / k` is at most that of `F' / k'`, with no separability or
-  exactness hypothesis.
-* `TauCeti.finrank_span_image_riemannRochSpace_of_linearDisjoint`: if `F` and `k'` are linearly
-  disjoint over `k`, then `L(D) · k'` has `k'`-dimension `ℓ(D)`.
+* {forward}`TauCeti.repr_constantBasis_mem_riemannRochSpace`: the coordinates of an element of
+  $`L(\operatorname{Con} D)` in a basis of constants lie in $`L(D)`.
+* {forward}`TauCeti.riemannRochSpace_conorm_eq_span`: $`L(\operatorname{Con} D)` is the $`k'`-span
+  of the image of $`L(D)`.
+* {forward}`TauCeti.riemannRochSpaceConormBasis`: a $`k`-basis of $`L(D)` as a $`k'`-basis of
+  $`L(\operatorname{Con} D)`.
+* {forward}`TauCeti.Divisor.dim_conorm`: $`\ell(\operatorname{Con} D) = \ell(D)`.
+* {forward}`TauCeti.Divisor.finrank_mul_dim_le_finrank_mul_dim_conorm`: for an arbitrary finite
+  constant field extension, separable or not and over any constant field, the inequality
+  $`[F' : F] \cdot \ell(D) \le [k' : k] \cdot \ell(\operatorname{Con} D)`.
+* {forward}`TauCeti.riemannRochSpace_nsmul_poles_eq_span_of_constantCompositum_eq_top` and
+  {forward}`TauCeti.Divisor.dim_nsmul_poles_of_constantCompositum_eq_top`: along any separable
+  algebraic constant field extension, $`L(n (z)_{\infty})` of $`F' / k'` is the $`k'`-span of the
+  image of $`L(n (z)_{\infty})` of $`F / k`, and the two dimensions are equal.
+* {forward}`TauCeti.Divisor.dim_nsmul_poles_le_of_linearDisjoint`: if $`F` and $`k'` are linearly
+  disjoint over $`k`, then $`\mathcal{l}(n (z)_{\infty})` of $`F / k` is at most that of $`F' / k'`,
+  with no separability or exactness hypothesis.
+* {forward}`TauCeti.finrank_span_image_riemannRochSpace_of_linearDisjoint`: if $`F` and $`k'` are
+  linearly disjoint over $`k`, then $`L(D) \cdot k'` has $`k'`-dimension $`\mathcal{l}(D)`.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
 Theorem 3.6.3(d).
 -/
 
@@ -82,9 +91,10 @@ variable [FiniteDimensional F F']
 
 attribute [local instance 10] Place.algebraIntegersExtension Place.isScalarTowerIntegersExtension
 
-/-- **The coordinates of an element of `L(Con D)` in a basis of constants lie in `L(D)`**: at each
-place `P` of `F / k`, clearing the pole order allowed by `D` makes the element integral over
-`𝒪_P`, and a basis of constants is an integral basis at `P`. -/
+/-- *The coordinates of an element of $`L(\operatorname{Con} D)` in a basis of constants lie in
+$`L(D)`*: at each place {lean}`P` of $`F / k`, clearing the pole order allowed by {lean}`D` makes
+the element integral over $`\mathcal{O}_P`, and a basis of constants is an integral basis at
+{lean}`P`. -/
 theorem repr_constantBasis_mem_riemannRochSpace (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (hF' : IsFunctionField k' F') {ι : Type*}
     (b : Basis ι k k') {D : Divisor k F} {z : F'}
@@ -116,9 +126,9 @@ theorem repr_constantBasis_mem_riemannRochSpace (hex : IsIntegrallyClosedIn k F)
     P.ord_mul hs0 hx0, hs] at hrepr
   linarith
 
-/-- **`L(Con D)` is spanned over `k'` by `L(D)`** (Stichtenoth, Theorem 3.6.3(d)): the
-Riemann–Roch space of the conorm of `D` in a finite separable constant field extension is the
-`k'`-span of the image of the Riemann–Roch space of `D`. -/
+/-- *$`L(\operatorname{Con} D)` is spanned over {lean}`k'` by $`L(D)`* (Stichtenoth, Theorem
+3.6.3(d)): the Riemann–Roch space of the conorm of {lean}`D` in a finite separable constant field
+extension is the {lean}`k'`-span of the image of the Riemann–Roch space of {lean}`D`. -/
 private theorem riemannRochSpace_conorm_eq_span_of_finite (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (hF' : IsFunctionField k' F') (D : Divisor k F) :
     riemannRochSpace (Divisor.conorm k' F' D) =
@@ -137,8 +147,8 @@ private theorem riemannRochSpace_conorm_eq_span_of_finite (hex : IsIntegrallyClo
 
 end Finite
 
-/-- The image of a `k`-basis of `L(D)` is linearly independent over `k'`: `F` and `k'` are
-linearly disjoint over `k` (Stichtenoth, Proposition 3.6.1(b)). -/
+/-- The image of a {lean}`k`-basis of $`L(D)` is linearly independent over {lean}`k'`: {lean}`F` and
+{lean}`k'` are linearly disjoint over {lean}`k` (Stichtenoth, Proposition 3.6.1(b)). -/
 theorem linearIndependent_algebraMap_riemannRochSpace (hex : IsIntegrallyClosedIn k F)
     {D : Divisor k F} {ι : Type*} (b : Basis ι k (riemannRochSpace D)) :
     LinearIndependent k' fun i ↦ algebraMap F F' (b i) :=
@@ -146,8 +156,8 @@ theorem linearIndependent_algebraMap_riemannRochSpace (hex : IsIntegrallyClosedI
     (b.linearIndependent.map' (riemannRochSpace D).subtype (Submodule.ker_subtype _))
 
 omit [Algebra.IsSeparable k k'] in
-/-- The `k'`-span of the image of `L(D)` in `F'` is the `k'`-span of the image of a `k`-basis of
-`L(D)`. -/
+/-- The {lean}`k'`-span of the image of $`L(D)` in {lean}`F'` is the {lean}`k'`-span of the image of
+a {lean}`k`-basis of $`L(D)`. -/
 theorem span_image_riemannRochSpace_eq_span_range {D : Divisor k F} {ι : Type*}
     (b : Basis ι k (riemannRochSpace D)) :
     Submodule.span k' (algebraMap F F' '' riemannRochSpace D) =
@@ -174,9 +184,9 @@ section FiniteFibres
 variable [Algebra.IsIntegral F F']
 variable [∀ P : Place k F, Finite {P' : Place k' F' // P'.restrict k F = P}]
 
-/-- **`L(Con D)` under an algebraic separable extension of constants** (Stichtenoth,
-Theorem 3.6.3(d)): every section is a `k'`-linear combination of sections over `k`, even when
-`k' / k` is infinite. -/
+/-- *$`L(\operatorname{Con} D)` under an algebraic separable extension of constants* (Stichtenoth,
+Theorem 3.6.3(d)): every section is a {lean}`k'`-linear combination of sections over {lean}`k`, even
+when $`k' / k` is infinite. -/
 theorem riemannRochSpace_conorm_eq_span (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (hF : IsFunctionField k F) (D : Divisor k F) :
     riemannRochSpace (Divisor.conorm k' F' D) =
@@ -212,7 +222,8 @@ theorem riemannRochSpace_conorm_eq_span (hex : IsIntegrallyClosedIn k F)
   · rintro _ ⟨f, hf, rfl⟩
     exact (mem_riemannRochSpace_conorm_iff hF' D f).2 hf
 
-/-- The `k'`-span of the image of a `k`-basis of `L(D)` is `L(Con D)`. -/
+/-- The {lean}`k'`-span of the image of a {lean}`k`-basis of $`L(D)` is $`L(\operatorname{Con} D)`.
+-/
 theorem span_range_algebraMap_eq_riemannRochSpace_conorm (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (hF : IsFunctionField k F) (D : Divisor k F)
     {ι : Type*} (b : Basis ι k (riemannRochSpace D)) :
@@ -220,9 +231,9 @@ theorem span_range_algebraMap_eq_riemannRochSpace_conorm (hex : IsIntegrallyClos
       riemannRochSpace (Divisor.conorm k' F' D) := by
   rw [riemannRochSpace_conorm_eq_span hex h hF, span_image_riemannRochSpace_eq_span_range b]
 
-/-- **A basis of `L(D)` is a basis of `L(Con D)`** (Stichtenoth, Theorem 3.6.3(d)): in an
-algebraic separable constant field extension, the image of a `k`-basis of `L(D)` is a
-`k'`-basis of the Riemann–Roch space of the conorm of `D`. -/
+/-- *A basis of $`L(D)` is a basis of $`L(\operatorname{Con} D)`* (Stichtenoth, Theorem 3.6.3(d)):
+in an algebraic separable constant field extension, the image of a {lean}`k`-basis of $`L(D)` is a
+{lean}`k'`-basis of the Riemann–Roch space of the conorm of {lean}`D`. -/
 noncomputable def riemannRochSpaceConormBasis (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (hF : IsFunctionField k F) (D : Divisor k F)
     {ι : Type*} (b : Basis ι k (riemannRochSpace D)) :
@@ -237,8 +248,9 @@ theorem riemannRochSpaceConormBasis_apply (hex : IsIntegrallyClosedIn k F)
     (riemannRochSpaceConormBasis hex h hF D b i : F') = algebraMap F F' (b i) := by
   simp [riemannRochSpaceConormBasis]
 
-/-- **`ℓ(Con D) = ℓ(D)`** (Stichtenoth, Theorem 3.6.3(d)): the dimension of a Riemann–Roch space
-is unchanged by an algebraic separable constant field extension, finite or not. -/
+/-- *$`\ell(\operatorname{Con} D) = \ell(D)`* (Stichtenoth, Theorem 3.6.3(d)): the dimension of a
+Riemann–Roch space is unchanged by an algebraic separable constant field extension, finite or not.
+-/
 theorem Divisor.dim_conorm (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤)
     (hF : IsFunctionField k F) (D : Divisor k F) : (Divisor.conorm k' F' D).dim = D.dim := by
   rw [Divisor.dim_def, Divisor.dim_def,
@@ -255,13 +267,13 @@ section Finite
 variable [FiniteDimensional F F']
 
 omit [Algebra.IsSeparable k k'] in
-/-- **`ℓ(D)` against `ℓ(Con D)` for an arbitrary finite constant field extension**: if
-`F' = F · k'` for a finite extension `k' / k`, then `[F' : F] · ℓ(D) ≤ [k' : k] · ℓ(Con D)` for
-every divisor `D` of `F / k`.  Neither exactness of `k` in `F` nor separability of `k' / k` is
-assumed.
+/-- *$`\mathcal{l}(D)` against $`\ell(\operatorname{Con} D)` for an arbitrary finite constant field
+extension*: if $`F' = F \cdot k'` for a finite extension $`k' / k`, then
+$`[F' : F] \cdot \ell(D) \le [k' : k] \cdot \ell(\operatorname{Con} D)` for every divisor {lean}`D`
+of $`F / k`. Neither exactness of {lean}`k` in {lean}`F` nor separability of $`k' / k` is assumed.
 
-For a separable `k' / k` over an exact constant field, `[F' : F] = [k' : k]` and the sharper
-`TauCeti.Divisor.dim_conorm` gives `ℓ(Con D) = ℓ(D)`. -/
+For a separable $`k' / k` over an exact constant field, $`[F' : F] = [k' : k]` and the sharper
+{name}`TauCeti.Divisor.dim_conorm` gives $`\ell(\operatorname{Con} D) = \ell(D)`. -/
 theorem Divisor.finrank_mul_dim_le_finrank_mul_dim_conorm [FiniteDimensional k k']
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) (D : Divisor k F) :
     Module.finrank F F' * D.dim ≤ Module.finrank k k' * (Divisor.conorm k' F' D).dim := by
@@ -284,11 +296,11 @@ theorem Divisor.finrank_mul_dim_le_finrank_mul_dim_conorm [FiniteDimensional k k
 end Finite
 
 /-! ### Separable algebraic constant field extensions -/
-/-- **`L(n (z)_∞)` along a separable algebraic constant field extension** (Stichtenoth,
-Theorem 3.6.3(d), for pole divisors): if `k` is the exact constant field of `F` and
-`F' = F · k'` for a separable algebraic, possibly infinite, extension `k' / k`, then the
-Riemann–Roch space of `n (z)_∞` in `F' / k'` is the `k'`-span of the image of the Riemann–Roch
-space of `n (z)_∞` in `F / k`. -/
+/-- *$`L(n (z)_{\infty})` along a separable algebraic constant field extension* (Stichtenoth,
+Theorem 3.6.3(d), for pole divisors): if {lean}`k` is the exact constant field of {lean}`F` and
+$`F' = F \cdot k'` for a separable algebraic, possibly infinite, extension $`k' / k`, then the
+Riemann–Roch space of $`n (z)_{\infty}` in $`F' / k'` is the {lean}`k'`-span of the image of the
+Riemann–Roch space of $`n (z)_{\infty}` in $`F / k`. -/
 theorem riemannRochSpace_nsmul_poles_eq_span_of_constantCompositum_eq_top
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (n : ℕ) (z : Fˣ) :
@@ -301,10 +313,10 @@ theorem riemannRochSpace_nsmul_poles_eq_span_of_constantCompositum_eq_top
   rw [← Divisor.conorm_poles k' F' hF (hF.of_constantCompositum_eq_top h), ← map_nsmul]
   exact riemannRochSpace_conorm_eq_span hex h hF _
 
-/-- **`ℓ(n (z)_∞)` is unchanged by a separable algebraic constant field extension** (Stichtenoth,
-Theorem 3.6.3(d), for pole divisors): if `k` is the exact constant field of `F` and
-`F' = F · k'` for a separable algebraic, possibly infinite, extension `k' / k`, then
-`n (z)_∞` has the same dimension in `F' / k'` as in `F / k`. -/
+/-- *$`\mathcal{l}(n (z)_{\infty})` is unchanged by a separable algebraic constant field extension*
+(Stichtenoth, Theorem 3.6.3(d), for pole divisors): if {lean}`k` is the exact constant field of
+{lean}`F` and $`F' = F \cdot k'` for a separable algebraic, possibly infinite, extension $`k' / k`,
+then $`n (z)_{\infty}` has the same dimension in $`F' / k'` as in $`F / k`. -/
 theorem Divisor.dim_nsmul_poles_of_constantCompositum_eq_top
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (n : ℕ) (z : Fˣ) :
@@ -320,11 +332,12 @@ theorem Divisor.dim_nsmul_poles_of_constantCompositum_eq_top
     Fintype.card_fin]
 
 omit [Algebra.IsSeparable k k'] in
-/-- **Under linear disjointness `ℓ(n (z)_∞)` can only grow**: if the image of `k'` in `F'` and `F`
-are linearly disjoint over `k` and `F' / F` is integral, then `n (z)_∞` has
-dimension in `F' / k'` at least its dimension in `F / k`, because a `k`-basis of `L(n (z)_∞)` stays
-linearly independent over `k'` inside `L(n (z)_∞)` of `F'`.  This is the inequality counterpart of
-`TauCeti.Divisor.dim_nsmul_poles_of_constantCompositum_eq_top`, with neither separability nor
+/-- *Under linear disjointness $`\mathcal{l}(n (z)_{\infty})` can only grow*: if the image of
+{lean}`k'` in {lean}`F'` and {lean}`F` are linearly disjoint over {lean}`k` and $`F' / F` is
+integral, then $`n (z)_{\infty}` has dimension in $`F' / k'` at least its dimension in $`F / k`,
+because a {lean}`k`-basis of $`L(n (z)_{\infty})` stays linearly independent over {lean}`k'` inside
+$`L(n (z)_{\infty})` of {lean}`F'`. This is the inequality counterpart of
+{name}`TauCeti.Divisor.dim_nsmul_poles_of_constantCompositum_eq_top`, with neither separability nor
 exactness assumed. -/
 theorem Divisor.dim_nsmul_poles_le_of_linearDisjoint [Algebra.IsIntegral F F']
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
@@ -348,9 +361,10 @@ theorem Divisor.dim_nsmul_poles_le_of_linearDisjoint [Algebra.IsIntegral F F']
 
 
 omit [Algebra.IsSeparable k k'] in
-/-- **Under linear disjointness `L(D) · k'` has dimension `ℓ(D)`**: if the image of `k'` in `F'`
-and `F` are linearly disjoint over `k`, then the `k'`-span of the image of `L(D)` in `F'` has
-`k'`-dimension `ℓ(D)`, because a `k`-basis of `L(D)` stays linearly independent over `k'`.  Neither
+/-- *Under linear disjointness $`L(D) \cdot k'` has dimension $`\mathcal{l}(D)`*: if the image of
+{lean}`k'` in {lean}`F'` and {lean}`F` are linearly disjoint over {lean}`k`, then the
+{lean}`k'`-span of the image of $`L(D)` in {lean}`F'` has {lean}`k'`-dimension $`\mathcal{l}(D)`,
+because a {lean}`k`-basis of $`L(D)` stays linearly independent over {lean}`k'`. Neither
 separability nor exactness is assumed. -/
 theorem finrank_span_image_riemannRochSpace_of_linearDisjoint (hF : IsFunctionField k F)
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F) (D : Divisor k F) :

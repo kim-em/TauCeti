@@ -10,27 +10,31 @@ public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.NumberTheory.Harmonic.Bounds
 import TauCeti.FieldTheory.Finite.Irreducible.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reciprocal sum over monic irreducible polynomials of bounded degree
 
-Let `K` be a finite field with `q` elements and let `N_q(j)` be the number of monic irreducible
-polynomials of degree `j` over `K`. Since `j N_q(j) ≤ q ^ j`
-(`Polynomial.mul_ncard_monicIrreduciblesOfDegree_le`), the sum of `q ^ (-deg J)` over the monic
-irreducible `J` with `1 ≤ deg J ≤ ℓ`, which is `∑_{1 ≤ j ≤ ℓ} N_q(j) q ^ (-j)`, is at most the
-harmonic sum `∑_{1 ≤ j ≤ ℓ} 1 / j ≤ 1 + log ℓ`. This is the function-field counterpart of the
-elementary bound for the sum of the reciprocals of the primes, and the input on irreducibles to
-Brun's sieve for polynomial vectors.
+Let $`K` be a finite field with $`q` elements and let $`N_q(j)` be the number of monic irreducible
+polynomials of degree $`j` over $`K`. Since $`j N_q(j) \le q^j`
+({name}`Polynomial.mul_ncard_monicIrreduciblesOfDegree_le`), the sum of $`q^{-\deg J}` over the
+monic irreducible $`J` with $`1 \le \deg J \le \mathcal{l}`, which is
+$`\sum_{1 \le j \le \mathcal{l}} N_q(j) q^{-j}`, is at most the harmonic sum
+$`\sum_{1 \le j \le \mathcal{l}} 1 / j \le 1 + \log \mathcal{l}`. This is the function-field
+counterpart of the elementary bound for the sum of the reciprocals of the primes, and the input on
+irreducibles to Brun's sieve for polynomial vectors.
 
-Both bounds are stated for an arbitrary field `K`. If `K` is infinite then `Nat.card K = 0`, every
-term `N_q(j) / q ^ j` with `j ≥ 1` is `0` by the convention `x / 0 = 0`, and the bounds hold
-trivially; the content is the case of a finite field.
+Both bounds are stated for an arbitrary field $`K`. If $`K` is infinite then
+{forward_lean}`Nat.card K = 0`, every term $`N_q(j) / q^j` with $`j \ge 1` is $`0` by the convention
+$`x / 0 = 0`, and the bounds hold trivially; the content is the case of a finite field.
 
 ## Main results
 
-* `Polynomial.ncard_monicIrreduciblesOfDegree_div_pow_le`: `N_q(j) / q ^ j ≤ 1 / j`.
-* `Polynomial.sum_Icc_ncard_monicIrreduciblesOfDegree_div_pow_le`:
-  `∑_{1 ≤ j ≤ ℓ} N_q(j) / q ^ j ≤ 1 + log ℓ`.
+* {forward}`Polynomial.ncard_monicIrreduciblesOfDegree_div_pow_le`: $`N_q(j) / q^j \le 1 / j`.
+* {forward}`Polynomial.sum_Icc_ncard_monicIrreduciblesOfDegree_div_pow_le`:
+  $`\sum_{1 \le j \le \mathcal{l}} N_q(j) / q^j \le 1 + \log \mathcal{l}`.
 
 ## References
 
@@ -46,9 +50,9 @@ namespace Polynomial
 
 variable {K : Type*} [Field K]
 
-/-- Over a field with `q` elements, the number `N_q(j)` of monic irreducible polynomials of degree
-`j` satisfies `N_q(j) / q ^ j ≤ 1 / j`. For `j = 0` both sides are `0`, and for an infinite field
-`K` the left side is `0` because `Nat.card K = 0`. -/
+/-- Over a field with $`q` elements, the number $`N_q(j)` of monic irreducible polynomials of degree
+{lean}`j` satisfies $`N_q(j) / q^j \le 1 / j`. For $`j = 0` both sides are $`0`, and for an infinite
+field {lean}`K` the left side is $`0` because {lean}`Nat.card K = 0`. -/
 theorem ncard_monicIrreduciblesOfDegree_div_pow_le (j : ℕ) :
     ((monicIrreduciblesOfDegree K j).ncard : ℝ) / (Nat.card K : ℝ) ^ j ≤ 1 / j := by
   rcases eq_or_ne j 0 with rfl | hj
@@ -63,10 +67,11 @@ theorem ncard_monicIrreduciblesOfDegree_div_pow_le (j : ℕ) :
   rw [div_le_div_iff₀ hq hj', one_mul, mul_comm]
   exact hle
 
-/-- **The reciprocal sum over monic irreducibles of degree at most `ℓ`.** Over a field with `q`
-elements, `∑_{1 ≤ j ≤ ℓ} N_q(j) / q ^ j ≤ 1 + log ℓ`, where `N_q(j)` is the number of monic
-irreducible polynomials of degree `j`. The left side is the sum of `q ^ (-deg J)` over the monic
-irreducible `J` with `1 ≤ deg J ≤ ℓ`. For an infinite field `K` every term is `0`. -/
+/-- *The reciprocal sum over monic irreducibles of degree at most {lean}`ℓ`.* Over a field with $`q`
+elements, $`\sum_{1 \le j \le \mathcal{l}} N_q(j) / q^j \le 1 + \log \mathcal{l}`, where $`N_q(j)`
+is the number of monic irreducible polynomials of degree $`j`. The left side is the sum of
+$`q^{-\deg J}` over the monic irreducible $`J` with $`1 \le \deg J \le \mathcal{l}`. For an infinite
+field {lean}`K` every term is $`0`. -/
 theorem sum_Icc_ncard_monicIrreduciblesOfDegree_div_pow_le (ℓ : ℕ) :
     ∑ j ∈ Icc 1 ℓ, ((monicIrreduciblesOfDegree K j).ncard : ℝ) / (Nat.card K : ℝ) ^ j ≤
       1 + Real.log ℓ := by

@@ -12,61 +12,66 @@ import TauCeti.FieldTheory.FunctionField.AffineModel.IntegralClosure
 import TauCeti.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.RingTheory.IntegralClosure.MvPolynomial
 import TauCeti.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental identity and local integral closure at an arbitrary place
 
-Let `F' / k'` be an extension of the field extension `F / k` in which `F' / F` is finite; of the
-constant fields only integrality of `k' / k` is asked.  This file establishes structural properties
-of the local integral closure `𝒪'_P = integralClosure 𝒪_P F'` and proves **the fundamental
-identity**
+Let $`F' / k'` be an extension of the field extension $`F / k` in which $`F' / F` is finite; of the
+constant fields only integrality of $`k' / k` is asked. This file establishes structural properties
+of the local integral closure $`\mathcal{O}'_P = \operatorname{integralClosure}(\mathcal{O}_P, F')`
+and proves *the fundamental identity*
 
-`∑_{P' ∣ P} e(P' ∣ P) · f(P' ∣ P) = [F' : F]`
+$`\sum_{P' \mid P} e(P' \mid P) \cdot f(P' \mid P) = [F' : F]`
 
-at **every** place `P` of `F / k`, upgrading the inequality of
-`TauCeti/FieldTheory/FunctionField/Place/Extension/Fibre.lean` and removing the restriction of
-`TauCeti/FieldTheory/FunctionField/AffineModel/Extension.lean` to the places of a chosen finite
+at *every* place $`P` of $`F / k`, upgrading the inequality of
+{module}`TauCeti.FieldTheory.FunctionField.Place.Extension.Fibre` and removing the restriction of
+{module}`TauCeti.FieldTheory.FunctionField.AffineModel.Extension` to the places of a chosen finite
 chart.
 
-Using the local model `𝒪_P ⊆ 𝒪'_P` from
-`TauCeti/FieldTheory/FunctionField/Place/Extension/Basic.lean`:
+Using the local model $`\mathcal{O}_P \subseteq \mathcal{O}'_P` from
+{module}`TauCeti.FieldTheory.FunctionField.Place.Extension.Basic`:
 
-* `𝒪'_P` is always a Dedekind domain with fraction field `F'`
-  (`TauCeti.integralClosure.isDedekindDomain`), and equals the intersection of the valuation rings
-  `𝒪_{P'}` over all places `P'` lying over `P`
-  (`TauCeti.Place.mem_integralClosure_iff_forall_restrict_eq_mem_integers`).
-* Whenever `𝒪'_P` is a finite `𝒪_P`-module, the affine-model identity at the centre of `P` on
-  `𝒪_P` directly gives the fundamental identity
-  (`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_moduleFinite`).
-* For `F' / F` separable, finiteness of `𝒪'_P` over `𝒪_P` comes from
-  `TauCeti.Place.moduleFinite_integralClosure`, with no hypothesis on `F / k`.
-* For `F / k` an algebraic function field with no separability hypothesis, choosing a uniformizer
-  `t` at `P` produces the affine model `R_t = integralClosure k[t] F`, whose integral closure in
-  `F'` is finite over `R_t`
-  (`TauCeti.IsIntegralClosure.finite_integralClosure_integralClosure_adjoin`); localizing at the
-  centre of `P` gives finiteness of `𝒪'_P` over `𝒪_P`
-  (`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`), and hence the fundamental
-  identity as well.
+* $`\mathcal{O}'_P` is always a Dedekind domain with fraction field $`F'`
+  ({name}`TauCeti.integralClosure.isDedekindDomain`), and equals the intersection of the valuation
+  rings $`\mathcal{O}_{P'}` over all places $`P'` lying over $`P`
+  ({forward}`TauCeti.Place.mem_integralClosure_iff_forall_restrict_eq_mem_integers`).
+* Whenever $`\mathcal{O}'_P` is a finite $`\mathcal{O}_P`-module, the affine-model identity at the
+  centre of $`P` on $`\mathcal{O}_P` directly gives the fundamental identity
+  ({forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_moduleFinite`).
+* For $`F' / F` separable, finiteness of $`\mathcal{O}'_P` over $`\mathcal{O}_P` comes from
+  {name}`TauCeti.Place.moduleFinite_integralClosure`, with no hypothesis on $`F / k`.
+* For $`F / k` an algebraic function field with no separability hypothesis, choosing a uniformizer
+  $`t` at $`P` produces the affine model $`R_t = \operatorname{integralClosure}(k[t], F)`, whose
+  integral closure in $`F'` is finite over $`R_t`
+  ({name}`TauCeti.IsIntegralClosure.finite_integralClosure_integralClosure_adjoin`); localizing at
+  the centre of $`P` gives finiteness of $`\mathcal{O}'_P` over $`\mathcal{O}_P`
+  ({forward}`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`), and hence the
+  fundamental identity as well.
 
 ## Main results
 
-* `TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`: over an algebraic function field
-  `F / k`, `𝒪'_P` is a finite `𝒪_P`-module for any finite extension `F' / F`, without separability.
-* `TauCeti.Place.mem_integralClosure_iff_forall_restrict_eq_mem_integers`: for any finite extension
-  `F' / F` over an integral constant extension, `𝒪'_P` is the intersection of `𝒪_{P'}` over
-  `P' ∣ P`.
-* `TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_moduleFinite`: the
-  fundamental identity at an arbitrary place whenever `𝒪'_P` is module-finite over `𝒪_P`.
-* `TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable`: the
+* {forward}`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`: over an algebraic
+  function field $`F / k`, $`\mathcal{O}'_P` is a finite $`\mathcal{O}_P`-module for any finite
+  extension $`F' / F`, without separability.
+* {forward}`TauCeti.Place.mem_integralClosure_iff_forall_restrict_eq_mem_integers`: for any finite
+  extension $`F' / F` over an integral constant extension, $`\mathcal{O}'_P` is the intersection of
+  $`\mathcal{O}_{P'}` over $`P' \mid P`.
+* {forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_moduleFinite`: the
+  fundamental identity at an arbitrary place whenever $`\mathcal{O}'_P` is module-finite over
+  $`\mathcal{O}_P`.
+* {forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable`: the
   fundamental identity at an arbitrary place, for a separable extension (Stichtenoth,
   Theorem 3.1.11).
-* `TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField`: the
+* {forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField`: the
   fundamental identity at an arbitrary place of an algebraic function field, for any finite
   extension (Stichtenoth, Theorem 3.1.11, which assumes no separability).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.1.11 and Section III.2.
 -/
 
@@ -83,10 +88,10 @@ universe u u' v v'
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
 open _root_.IntermediateField _root_.IntermediateField.algebraAdjoinAdjoin in
-/-- Over an algebraic function field `F / k`, the integral closure `𝒪'_P` of `𝒪_P` in any finite
-extension `F' / F` is a finite `𝒪_P`-module, with no separability hypothesis on `F' / F`: it is the
-localization at the centre of `P` of the integral closure of `k[t]` in `F'` for a uniformizer `t`
-at `P`. -/
+/-- Over an algebraic function field $`F / k`, the integral closure $`\mathcal{O}'_P` of
+$`\mathcal{O}_P` in any finite extension $`F' / F` is a finite $`\mathcal{O}_P`-module, with no
+separability hypothesis on $`F' / F`: it is the localization at the centre of {lean}`P` of the
+integral closure of $`k[t]` in {lean}`F'` for a uniformizer $`t` at {lean}`P`. -/
 theorem moduleFinite_integralClosure_of_isFunctionField {k : Type u} {F : Type v} [Field k]
     [Field F] [Algebra k F] (F' : Type v') [Field F'] [Algebra F F'] [FiniteDimensional F F']
     (P : Place k F) (hF : IsFunctionField k F) :
@@ -127,10 +132,11 @@ variable [Algebra.IsIntegral k k']
 variable [FiniteDimensional F F']
 
 variable (k') in
-/-- For any finite extension `F' / F` over an integral constant-field extension `k' / k`, an
-element of `F'` lies in `𝒪'_P` if and only if it is regular at every place of `F' / k'` lying over
-`P`. This removes the `IsFunctionField` hypothesis of
-`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers` when `F' / F` is finite. -/
+/-- For any finite extension $`F' / F` over an integral constant-field extension $`k' / k`, an
+element of {lean}`F'` lies in $`\mathcal{O}'_P` if and only if it is regular at every place of
+$`F' / k'` lying over {lean}`P`. This removes the {name}`IsFunctionField` hypothesis of
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Extension.Existence")}`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`
+when $`F' / F` is finite. -/
 theorem mem_integralClosure_iff_forall_restrict_eq_mem_integers (P : Place k F) {y : F'} :
     y ∈ integralClosure P.integers F' ↔
       ∀ P' : Place k' F', P'.restrict k F = P → y ∈ P'.integers := by
@@ -155,12 +161,12 @@ theorem mem_integralClosure_iff_forall_restrict_eq_mem_integers (P : Place k F) 
 
 variable (k F)
 
-/-- **The fundamental identity** (Stichtenoth, Theorem 3.1.11) at an arbitrary place `P` of
-`F / k`, whenever the local integral closure `𝒪'_P` is module-finite over `𝒪_P`:
-`∑_{P' ∣ P} e(P' ∣ P) · f(P' ∣ P) = [F' : F]`.
+/-- *The fundamental identity* (Stichtenoth, Theorem 3.1.11) at an arbitrary place {lean}`P` of
+$`F / k`, whenever the local integral closure $`\mathcal{O}'_P` is module-finite over
+$`\mathcal{O}_P`: $`\sum_{P' \mid P} e(P' \mid P) \cdot f(P' \mid P) = [F' : F]`.
 
-Both `TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable` and
-`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField` are
+Both {forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable` and
+{forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField` are
 specializations of this result. -/
 theorem sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_moduleFinite
     (P : Place k F) [Module.Finite P.integers (integralClosure P.integers F')]
@@ -175,35 +181,35 @@ theorem sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_moduleFinite
     k F (P.center hR) fun P' ↦ ?_
   rw [hs P', ofPrime_center]
 
-/-- **The fundamental identity** (Stichtenoth, Theorem 3.1.11) at an arbitrary place `P` of
-`F / k`, for an extension `F' / k'` whose extension of function fields `F' / F` is finite and
-**separable**: the ramification indices and relative degrees of the places of `F' / k'` lying
-over `P` satisfy `∑_{P' ∣ P} e(P' ∣ P) · f(P' ∣ P) = [F' : F]`.
+/-- *The fundamental identity* (Stichtenoth, Theorem 3.1.11) at an arbitrary place {lean}`P` of
+$`F / k`, for an extension $`F' / k'` whose extension of function fields $`F' / F` is finite and
+*separable*: the ramification indices and relative degrees of the places of $`F' / k'` lying
+over {lean}`P` satisfy $`\sum_{P' \mid P} e(P' \mid P) \cdot f(P' \mid P) = [F' : F]`.
 
-The finite set `s` is the fibre of `TauCeti.Place.restrict` over `P`, which is finite by
-`TauCeti.Place.finite_setOf_restrict_eq`.
+The finite set {lean}`s` is the fibre of {name}`TauCeti.Place.restrict` over {lean}`P`, which is
+finite by {name}`TauCeti.Place.finite_setOf_restrict_eq`.
 
 Separability is the hypothesis of Mathlib's finiteness theorem for integral closures, and is used
-only there. When `F / k` is an algebraic function field the identity holds for every finite
+only there. When $`F / k` is an algebraic function field the identity holds for every finite
 extension; that is
-`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField`. -/
+{forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField`. -/
 theorem sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable [Algebra.IsSeparable F F']
     (P : Place k F)
     {s : Finset (Place k' F')} (hs : ∀ P' : Place k' F', P' ∈ s ↔ P'.restrict k F = P) :
     ∑ P' ∈ s, ramificationIdx F P' * relativeDegree k F P' = Module.finrank F F' :=
   sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_moduleFinite k F P hs
 
-/-- **The fundamental identity** (Stichtenoth, Theorem 3.1.11) at an arbitrary place `P` of an
-algebraic function field `F / k`, for an extension `F' / k'` whose extension of function fields
-`F' / F` is finite, **with no separability hypothesis**: the ramification indices and relative
-degrees of the places of `F' / k'` lying over `P` satisfy
-`∑_{P' ∣ P} e(P' ∣ P) · f(P' ∣ P) = [F' : F]`.
+/-- *The fundamental identity* (Stichtenoth, Theorem 3.1.11) at an arbitrary place {lean}`P` of an
+algebraic function field $`F / k`, for an extension $`F' / k'` whose extension of function fields
+$`F' / F` is finite, *with no separability hypothesis*: the ramification indices and relative
+degrees of the places of $`F' / k'` lying over {lean}`P` satisfy
+$`\sum_{P' \mid P} e(P' \mid P) \cdot f(P' \mid P) = [F' : F]`.
 
-The finite set `s` is the fibre of `TauCeti.Place.restrict` over `P`, which is finite by
-`TauCeti.Place.finite_setOf_restrict_eq`.
+The finite set {lean}`s` is the fibre of {name}`TauCeti.Place.restrict` over {lean}`P`, which is
+finite by {name}`TauCeti.Place.finite_setOf_restrict_eq`.
 
-For a separable `F' / F` the identity holds without assuming that `F / k` is a function field;
-that is `TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable`. -/
+For a separable $`F' / F` the identity holds without assuming that $`F / k` is a function field;
+that is {name}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable`. -/
 theorem sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField
     (hF : IsFunctionField k F) (P : Place k F) {s : Finset (Place k' F')}
     (hs : ∀ P' : Place k' F', P' ∈ s ↔ P'.restrict k F = P) :

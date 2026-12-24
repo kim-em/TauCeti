@@ -9,44 +9,47 @@ public import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
 public import TauCeti.FieldTheory.FunctionField.Place.TameValue
 public import TauCeti.RingTheory.Norm.Units
 import TauCeti.Algebra.BigOperators.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of the normed tame values of two functions
 
-Let `K / k` be an algebraic function field and `f, g ∈ Kˣ`. **Weil reciprocity for the tame
-symbol** is the identity
+Let $`K / k` be an algebraic function field and $`f, g \in K^x`. *Weil reciprocity for the tame
+symbol* is the identity
 
-`∏_P N_{k(P)/k} (tameValue P f g) = 1`,
+$`\prod_P N_{k(P)/k}(\operatorname{tameValue}(P, f, g)) = 1`,
 
-the product running over all places `P` of `K / k`, with `N_{k(P)/k}` the field norm of the
-residue field (`TauCeti.Algebra.normUnits`). This file proves the properties of the left-hand side
-that hold on every algebraic function field: only finitely many factors differ from `1`, it is
-multiplicative in each of `f` and `g`, and it inverts when they are swapped. It also proves the
-identity in two cases.
-Against a constant `c ∈ kˣ` the local factor at `P` is `c ^ (deg P · ord_P g)`, so the product
-is `c ^ deg (div g)`, which is `1` by the product formula `TauCeti.Divisor.degree_principal`. For
-`f = g` the tame value `(-1) ^ ord_P f` is the tame value of `-1` and `f`, a case of the first.
+the product running over all places $`P` of $`K / k`, with $`N_{k(P)/k}` the field norm of the
+residue field ({name}`TauCeti.Algebra.normUnits`). This file proves the properties of the left-hand
+side that hold on every algebraic function field: only finitely many factors differ from $`1`, it is
+multiplicative in each of $`f` and $`g`, and it inverts when they are swapped. It also proves the
+identity in two cases. Against a constant $`c \in k^x` the local factor at $`P` is
+$`c^{\deg P \cdot \operatorname{ord}_P g}`, so the product is $`c^{\deg(\operatorname{div} g)}`,
+which is $`1` by the product formula {name}`TauCeti.Divisor.degree_principal`. For $`f = g` the tame
+value $`(-1)^{\operatorname{ord}_P f}` is the tame value of $`-1` and $`f`, a case of the first.
 
-On the rational function field `k(x)` these reduce the identity to the constants and the monic
-irreducible polynomials, which generate `k(x)ˣ`; it is proved there as
-`TauCeti.Place.finprod_normUnits_tameValue_ratFunc`.
+On the rational function field $`k(x)` these reduce the identity to the constants and the monic
+irreducible polynomials, which generate $`k(x)^x`; it is proved there as
+{name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.TameReciprocity.RatFunc")}`TauCeti.Place.finprod_normUnits_tameValue_ratFunc`.
 
 ## Main results
 
-* `TauCeti.Place.finite_mulSupport_normUnits_tameValue`: only finitely many factors differ from
-  `1`.
-* `TauCeti.Place.finprod_normUnits_tameValue_mul_left`,
-  `TauCeti.Place.finprod_normUnits_tameValue_mul_right` and
-  `TauCeti.Place.finprod_normUnits_tameValue_swap`: the product is bimultiplicative and inverts
-  when the two functions are swapped.
-* `TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_left`,
-  `TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_right`: reciprocity against a
+* {forward}`TauCeti.Place.finite_mulSupport_normUnits_tameValue`: only finitely many factors differ
+  from $`1`.
+* {forward}`TauCeti.Place.finprod_normUnits_tameValue_mul_left`,
+  {forward}`TauCeti.Place.finprod_normUnits_tameValue_mul_right` and
+  {forward}`TauCeti.Place.finprod_normUnits_tameValue_swap`: the product is bimultiplicative and
+  inverts when the two functions are swapped.
+* {forward}`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_left`,
+  {forward}`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_right`: reciprocity against a
   constant.
-* `TauCeti.Place.finprod_normUnits_tameValue_self`: reciprocity for `f = g`.
+* {forward}`TauCeti.Place.finprod_normUnits_tameValue_self`: reciprocity for $`f = g`.
 
 ## References
 
-* C. Weibel, *The K-book*, Weil Reciprocity Formula III.6.5.3 and V.6.12.1.
+* C. Weibel, _The K-book_, Weil Reciprocity Formula III.6.5.3 and V.6.12.1.
 -/
 
 public section
@@ -55,9 +58,9 @@ namespace TauCeti.Place
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- **The normed tame values have finite support**: at every place where `f` and `g` both have
-order zero the tame value is `1`, and on an algebraic function field there are only finitely many
-other places. -/
+/-- *The normed tame values have finite support*: at every place where {lean}`f` and {lean}`g` both
+have order zero the tame value is $`1`, and on an algebraic function field there are only finitely
+many other places. -/
 theorem finite_mulSupport_normUnits_tameValue (hK : IsFunctionField k K) (f g : Kˣ) :
     (Function.mulSupport fun P : Place k K ↦ Algebra.normUnits k (P.tameValue f g)).Finite := by
   refine ((finite_setOf_ord_ne_zero hK (f : K)).union
@@ -91,9 +94,10 @@ theorem finprod_normUnits_tameValue_swap (f g : Kˣ) :
   rw [← finprod_inv_distrib]
   exact finprod_congr fun P ↦ by rw [P.tameValue_swap f g, map_inv]
 
-/-- **Weil reciprocity against a constant.** For `c ∈ kˣ` the tame value of `c` and `g` at `P` is
-`c ^ ord_P g`, whose norm is `c ^ (deg P · ord_P g)`, so the product of the normed tame values is
-`c ^ deg (div g) = 1` by the product formula. -/
+/-- *Weil reciprocity against a constant.* For $`c \in k^x` the tame value of {lean}`c` and
+{lean}`g` at $`P` is $`c^{\operatorname{ord}_P g}`, whose norm is
+$`c^{\deg P \cdot \operatorname{ord}_P g}`, so the product of the normed tame values is
+$`c^{\deg(\operatorname{div} g)} = 1` by the product formula. -/
 theorem finprod_normUnits_tameValue_map_algebraMap_left (hK : IsFunctionField k K) (c : kˣ)
     (g : Kˣ) :
     ∏ᶠ P : Place k K,
@@ -112,9 +116,9 @@ theorem finprod_normUnits_tameValue_map_algebraMap_left (hK : IsFunctionField k 
     Finset.prod_zpow_eq_zpow_sum, ← Divisor.degree_eq_sum_support, Divisor.degree_principal,
     zpow_zero]
 
-/-- **Weil reciprocity against a constant**, with the constant on the right: swapping the two
-functions inverts the product, which is `1` by
-`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_left`. -/
+/-- *Weil reciprocity against a constant*, with the constant on the right: swapping the two
+functions inverts the product, which is $`1` by
+{name}`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_left`. -/
 theorem finprod_normUnits_tameValue_map_algebraMap_right (hK : IsFunctionField k K) (f : Kˣ)
     (c : kˣ) :
     ∏ᶠ P : Place k K,
@@ -122,8 +126,8 @@ theorem finprod_normUnits_tameValue_map_algebraMap_right (hK : IsFunctionField k
   rw [finprod_normUnits_tameValue_swap, finprod_normUnits_tameValue_map_algebraMap_left hK,
     inv_one]
 
-/-- **Weil reciprocity for a function and itself.** The tame value of `f` and `f` at `P` is
-`(-1) ^ ord_P f`, the tame value of the constant `-1` and `f`. -/
+/-- *Weil reciprocity for a function and itself.* The tame value of {lean}`f` and {lean}`f` at $`P`
+is $`(-1)^{\operatorname{ord}_P f}`, the tame value of the constant $`-1` and {lean}`f`. -/
 theorem finprod_normUnits_tameValue_self (hK : IsFunctionField k K) (f : Kˣ) :
     ∏ᶠ P : Place k K, Algebra.normUnits k (P.tameValue f f) = 1 := by
   have h (P : Place k K) :

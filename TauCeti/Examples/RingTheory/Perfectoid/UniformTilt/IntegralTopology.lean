@@ -10,13 +10,15 @@ public import TauCeti.RingTheory.Huber.Pair.Complete
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Checks for the topology on integral tilts
 
-The integral tilt of `ℂ_p` is homeomorphic to the perfection of its discrete residue ring
-modulo `p`. Powers of a nonzero compatible-root parameter converge to zero under that
+The integral tilt of $`\mathbb{C}_p` is homeomorphic to the perfection of its discrete residue ring
+modulo $`p`. Powers of a nonzero compatible-root parameter converge to zero under that
 comparison. The inverse-limit topology itself is also tested with constant sequences
-(`p = 1`), where it retains the nondiscrete topology of the real line, and with the zero ring.
+($`p = 1`), where it retains the nondiscrete topology of the real line, and with the zero ring.
 -/
 
 public section

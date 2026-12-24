@@ -21,65 +21,74 @@ import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import TauCeti.FieldTheory.Minpoly.IsIntegrallyClosedIn
 import Mathlib.RingTheory.MvPolynomial.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative algebraic closure: finiteness and extension of scalars
 
-Let `K / k` be a field extension, and write `algebraicClosure k K` for the relative algebraic
-closure of `k` in `K`: the elements of `K` algebraic over `k`.
+Let $`K / k` be a field extension, and write $`\operatorname{algebraicClosure}(k, K)` for the
+relative algebraic closure of $`k` in $`K`: the elements of $`K` algebraic over $`k`.
 
-If `K / k` is finitely generated (`Algebra.EssFiniteType k K`), then `algebraicClosure k K` is a
-finite extension of `k`. Choose a transcendence basis `x` of `K / k`. It stays algebraically
-independent over the algebraic extension `algebraicClosure k K`, which makes
-`algebraicClosure k K` linearly disjoint from the polynomial ring `k[x]` inside `K`. So
-`[algebraicClosure k K : k]` is the rank of `k[x][algebraicClosure k K]` over `k[x]`, which is at
-most the rank of `K` over `k[x]`, that is, the degree of `K` over the fraction field `k(x)`. That
-degree is finite because `K` is a finitely generated algebraic extension of `k(x)`. This
-finiteness is what reduces integral closures in finitely generated field extensions to integral
-closures in finite ones, as in Stacks, Lemma 10.162.2 (03GH).
+If $`K / k` is finitely generated ({name}`Algebra.EssFiniteType`), then
+$`\operatorname{algebraicClosure}(k, K)` is a finite extension of $`k`. Choose a transcendence basis
+$`x` of $`K / k`. It stays algebraically independent over the algebraic extension
+$`\operatorname{algebraicClosure}(k, K)`, which makes $`\operatorname{algebraicClosure}(k, K)`
+linearly disjoint from the polynomial ring $`k[x]` inside $`K`. So
+$`[\operatorname{algebraicClosure}(k, K) : k]` is the rank of
+$`k[x][\operatorname{algebraicClosure}(k, K)]` over $`k[x]`, which is at most the rank of $`K` over
+$`k[x]`, that is, the degree of $`K` over the fraction field $`k(x)`. That degree is finite because
+$`K` is a finitely generated algebraic extension of $`k(x)`. This finiteness is what reduces
+integral closures in finitely generated field extensions to integral closures in finite ones, as in
+Stacks, Lemma 10.162.2 (03GH).
 
-Second, let `L` be an algebraically closed field containing `k`. If `K ⊗[k] L` is a domain, then
-`k` is algebraically closed in `K`: the relative algebraic closure `algebraicClosure k K` is `⊥`.
+Second, let $`L` be an algebraically closed field containing $`k`. If $`K \otimes_{k} L` is a
+domain, then $`k` is algebraically closed in $`K`: the relative algebraic closure
+$`\operatorname{algebraicClosure}(k, K)` is $`\bot`.
 
-Indeed, `E = algebraicClosure k K` is algebraic over `k`, and `L ⊗[k] E` embeds in the domain
-`L ⊗[k] K` because every `k`-module is flat. So `L ⊗[k] E` is a domain that is integral over the
-algebraically closed field `L`, hence equal to `L`; comparing dimensions, `[E : k] = 1`.
+Indeed, $`E = \operatorname{algebraicClosure}(k, K)` is algebraic over $`k`, and $`L \otimes_{k} E`
+embeds in the domain $`L \otimes_{k} K` because every $`k`-module is flat. So $`L \otimes_{k} E` is
+a domain that is integral over the algebraically closed field $`L`, hence equal to $`L`; comparing
+dimensions, $`[E : k] = 1`.
 
-This is the field-theoretic content of the fact that the function field of a geometrically
-integral scheme over `k` contains no nontrivial algebraic extension of `k`: there `K ⊗[k] L` is a
-localization of the ring of functions on an affine open of the base change of the scheme to `L`,
+This is the field-theoretic content of the fact that the function field of a geometrically integral
+scheme over $`k` contains no nontrivial algebraic extension of $`k`: there $`K \otimes_{k} L` is a
+localization of the ring of functions on an affine open of the base change of the scheme to $`L`,
 which is integral.
 
-Conversely, exact constants ensure that `K ⊗[k] L` is a domain for every separable algebraic
-extension `L / k`. This follows from
-`TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`, by embedding `L` in an algebraic
-closure of `K`, and Mathlib's `IntermediateField.LinearDisjoint.isDomain`.
+Conversely, exact constants ensure that $`K \otimes_{k} L` is a domain for every separable algebraic
+extension $`L / k`. This follows from
+{name}`TauCeti.linearDisjoint_fieldRange_of_isIntegrallyClosedIn`, by embedding $`L` in an algebraic
+closure of $`K`, and Mathlib's {name}`IntermediateField.LinearDisjoint.isDomain`.
 
 ## Main results
 
-* `AlgebraicIndependent.linearDisjoint_algebraicClosure`: an algebraically independent family
-  generates a subalgebra linearly disjoint from the relative algebraic closure.
-* `TauCeti.finiteDimensional_algebraicClosure`: the relative algebraic closure of `k` in a
-  finitely generated field extension is finite over `k`.
-* `TauCeti.algebraicClosure_eq_bot_iff_isIntegrallyClosedIn`: `k` is integrally closed in `K` if
-  and only if `algebraicClosure k K = ⊥`.
-* `TauCeti.isIntegrallyClosedIn_of_isDomain_tensorProduct` and
-  `TauCeti.algebraicClosure_eq_bot_of_isDomain_tensorProduct`: if `A ⊗[k] L` is a domain for an
-  algebraically closed field `L` over `k`, then `k` is integrally closed in the commutative
-  `k`-algebra `A` (and `algebraicClosure k K = ⊥` when `K` is a field).
-* `TauCeti.isDomain_tensorProduct_of_isIntegrallyClosedIn`: exact constants give a domain after
-  a separable algebraic extension of scalars.
-* `TauCeti.countable_algebraicClosure`: the relative algebraic closure of a countable field is
-  countable.
-* `TauCeti.isAlgebraic_rat_algebraicClosure`: the algebraic closure of `ℚ` in a field `K` is
-  algebraic over `ℚ` for the `ℚ`-algebra structure `DivisionRing.toRatAlgebra` that instance
-  search finds on it, which differs from the intermediate field's own structure.
+* {forward}`AlgebraicIndependent.linearDisjoint_algebraicClosure`: an algebraically independent
+  family generates a subalgebra linearly disjoint from the relative algebraic closure.
+* {forward}`TauCeti.finiteDimensional_algebraicClosure`: the relative algebraic closure of $`k` in a
+  finitely generated field extension is finite over $`k`.
+* {forward}`TauCeti.algebraicClosure_eq_bot_iff_isIntegrallyClosedIn`: $`k` is integrally closed in
+  $`K` if and only if $`\operatorname{algebraicClosure}(k, K) = \bot`.
+* {forward}`TauCeti.isIntegrallyClosedIn_of_isDomain_tensorProduct` and
+  {forward}`TauCeti.algebraicClosure_eq_bot_of_isDomain_tensorProduct`: if $`A \otimes_{k} L` is a
+  domain for an algebraically closed field $`L` over $`k`, then $`k` is integrally closed in the
+  commutative $`k`-algebra $`A` (and $`\operatorname{algebraicClosure}(k, K) = \bot` when $`K` is a
+  field).
+* {forward}`TauCeti.isDomain_tensorProduct_of_isIntegrallyClosedIn`: exact constants give a domain
+  after a separable algebraic extension of scalars.
+* {forward}`TauCeti.countable_algebraicClosure`: the relative algebraic closure of a countable field
+  is countable.
+* {forward}`TauCeti.isAlgebraic_rat_algebraicClosure`: the algebraic closure of $`\mathbb{Q}` in a
+  field $`K` is algebraic over $`\mathbb{Q}` for the $`\mathbb{Q}`-algebra structure
+  {name}`DivisionRing.toRatAlgebra` that instance search finds on it, which differs from the
+  intermediate field's own structure.
 
 ## References
 
 * [Stacks Project, Lemma 10.162.2 (03GH)](https://stacks.math.columbia.edu/tag/03GH), whose proof
   uses the finiteness of the algebraic part of a finitely generated field extension.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6.
 -/
 
 public section
@@ -92,9 +101,10 @@ open scoped IntermediateField.algebraAdjoinAdjoin
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- A family `x` of elements of `K` algebraically independent over `k` generates a subalgebra
-`k[x]` linearly disjoint from the relative algebraic closure of `k` in `K`: the multiplication map
-`algebraicClosure k K ⊗[k] k[x] → K` is injective. -/
+/-- A family {lean}`x` of elements of {lean}`K` algebraically independent over {lean}`k` generates a
+subalgebra $`k[x]` linearly disjoint from the relative algebraic closure of {lean}`k` in {lean}`K`:
+the multiplication map $`\operatorname{algebraicClosure}(k, K) \otimes_{k} k[x] \to K` is injective.
+-/
 theorem AlgebraicIndependent.linearDisjoint_algebraicClosure {ι : Type*} {x : ι → K}
     (hx : AlgebraicIndependent k x) :
     (algebraicClosure k K).toSubalgebra.LinearDisjoint (Algebra.adjoin k (Set.range x)) := by
@@ -119,8 +129,8 @@ theorem AlgebraicIndependent.linearDisjoint_algebraicClosure {ι : Type*} {x : �
 
 namespace TauCeti
 
-/-- The relative algebraic closure of `k` in a finitely generated field extension `K` is a finite
-extension of `k`. -/
+/-- The relative algebraic closure of {lean}`k` in a finitely generated field extension {lean}`K` is
+a finite extension of {lean}`k`. -/
 instance finiteDimensional_algebraicClosure [Algebra.EssFiniteType k K] :
     FiniteDimensional k (algebraicClosure k K) := by
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k K
@@ -148,8 +158,8 @@ namespace TauCeti
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- `k` is integrally closed in `K` exactly when no element of `K` outside `k` is algebraic over
-`k`, that is, when `algebraicClosure k K = ⊥`. -/
+/-- {lean}`k` is integrally closed in {lean}`K` exactly when no element of {lean}`K` outside
+{lean}`k` is algebraic over {lean}`k`, that is, when {lean}`algebraicClosure k K = ⊥`. -/
 theorem algebraicClosure_eq_bot_iff_isIntegrallyClosedIn :
     algebraicClosure k K = ⊥ ↔ IsIntegrallyClosedIn k K := by
   rw [← IsIntegrallyClosedIn.integralClosure_eq_bot_iff K (algebraMap k K).injective,
@@ -171,8 +181,8 @@ theorem isDomain_tensorProduct_of_isIntegrallyClosedIn (hex : IsIntegrallyClosed
   exact ((Algebra.TensorProduct.congr e.equivFieldRange.symm (AlgEquiv.refl : K ≃ₐ[k] K)).trans
     (Algebra.TensorProduct.comm k L K)).symm.toMulEquiv.isDomain
 
-/-- If `A ⊗[k] L` is a domain for some algebraically closed field `L` over `k`, then `k` is
-integrally closed in the commutative `k`-algebra `A`. -/
+/-- If $`A \otimes_{k} L` is a domain for some algebraically closed field {lean}`L` over {lean}`k`,
+then {lean}`k` is integrally closed in the commutative {lean}`k`-algebra {lean}`A`. -/
 theorem isIntegrallyClosedIn_of_isDomain_tensorProduct {k A : Type*} [Field k] [CommRing A]
     [Algebra k A] (L : Type*) [Field L] [Algebra k L] [IsAlgClosed L] [IsDomain (A ⊗[k] L)] :
     IsIntegrallyClosedIn k A := by
@@ -195,15 +205,15 @@ theorem isIntegrallyClosedIn_of_isDomain_tensorProduct {k A : Type*} [Field k] [
   exact (IsIntegrallyClosedIn.integralClosure_eq_bot_iff A (algebraMap k A).injective).mp
     (Subalgebra.eq_bot_of_rank_le_one hrank.le)
 
-/-- If `K ⊗[k] L` is a domain for some algebraically closed field `L` over `k`, then `k` is
-algebraically closed in `K`. -/
+/-- If $`K \otimes_{k} L` is a domain for some algebraically closed field {lean}`L` over {lean}`k`,
+then {lean}`k` is algebraically closed in {lean}`K`. -/
 theorem algebraicClosure_eq_bot_of_isDomain_tensorProduct (L : Type*) [Field L] [Algebra k L]
     [IsAlgClosed L] [IsDomain (K ⊗[k] L)] : algebraicClosure k K = ⊥ :=
   algebraicClosure_eq_bot_iff_isIntegrallyClosedIn.mpr
     (isIntegrallyClosedIn_of_isDomain_tensorProduct (k := k) (A := K) L)
 
-/-- The relative algebraic closure of a countable field `k` in `K` is countable: there are only
-countably many polynomials over `k`, each with finitely many roots. -/
+/-- The relative algebraic closure of a countable field {lean}`k` in {lean}`K` is countable: there
+are only countably many polynomials over {lean}`k`, each with finitely many roots. -/
 instance countable_algebraicClosure [Countable k] : Countable (algebraicClosure k K) :=
   Set.Countable.to_subtype <|
     (Algebraic.countable k K).mono (s₁ := algebraicClosure k K) fun _ ↦ mem_algebraicClosure_iff.mp
@@ -214,9 +224,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [Algebra ℚ K]
 
-/-- The algebraic closure of `ℚ` in `K` is algebraic over `ℚ`. Since the intermediate field has
-characteristic zero, instance search finds the `ℚ`-algebra structure `DivisionRing.toRatAlgebra`
-on it rather than its own, so Mathlib's `algebraicClosure.isAlgebraic` does not apply directly. -/
+/-- The algebraic closure of $`\mathbb{Q}` in {lean}`K` is algebraic over $`\mathbb{Q}`. Since the
+intermediate field has characteristic zero, instance search finds the $`\mathbb{Q}`-algebra
+structure {name}`DivisionRing.toRatAlgebra` on it rather than its own, so Mathlib's
+{name}`algebraicClosure.isAlgebraic` does not apply directly. -/
 instance isAlgebraic_rat_algebraicClosure : Algebra.IsAlgebraic ℚ (algebraicClosure ℚ K) := by
   have h := algebraicClosure.isAlgebraic (F := ℚ) (E := K)
   rwa [Subsingleton.elim (algebraicClosure ℚ K).algebra' DivisionRing.toRatAlgebra] at h

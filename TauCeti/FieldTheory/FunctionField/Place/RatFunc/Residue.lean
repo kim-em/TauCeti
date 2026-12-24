@@ -8,25 +8,29 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 public import TauCeti.FieldTheory.FunctionField.Place.Residue
 public import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local factors at the places of the rational function field
 
-This file computes the norm of the residue of a function at the places of `k(x)`, the local
-factor `TauCeti.Place.normResidueOrOne` that enters the evaluation of a function on a divisor.
+This file computes the norm of the residue of a function at the places of $`k(x)`, the local
+factor {name}`TauCeti.Place.normResidueOrOne` that enters the evaluation of a function on a divisor.
 
-At the finite place `P_q` of a monic irreducible `q`, the residue field is `k[X] / (q)`, and the
-norm of the residue of a polynomial `r` is the norm of `r` in `k[X] / (q)`, which is the resultant
-`Res(q, r)` (`AdjoinRoot.norm_mk_eq_resultant`). At the place at infinity the residue field is
-`k`, and a function of degree `0` takes the value `lc(f.num)`, its denominator being monic.
+At the finite place $`P_q` of a monic irreducible $`q`, the residue field is $`k[X] / (q)`, and the
+norm of the residue of a polynomial $`r` is the norm of $`r` in $`k[X] / (q)`, which is the
+resultant $`\operatorname{Res}(q, r)` ({name}`AdjoinRoot.norm_mk_eq_resultant`). At the place at
+infinity the residue field is $`k`, and a function of degree $`0` takes the value
+$`\operatorname{lc}(\operatorname{num}(f))`, its denominator being monic.
 
 ## Main results
 
-* `TauCeti.Place.coe_normResidueOrOne_adicOfIrreducible`: at the place of a monic irreducible `q`,
-  the local factor of a function `f` regular and nonvanishing there is
-  `Res(q, f.num) / Res(q, f.denom)`.
-* `TauCeti.Place.coe_normResidueOrOne_infty`: at the place at infinity, the local factor of a
-  function of degree `0` is the leading coefficient of its numerator.
+* {forward}`TauCeti.Place.coe_normResidueOrOne_adicOfIrreducible`: at the place of a monic
+  irreducible $`q`, the local factor of a function $`f` regular and nonvanishing there is
+  $`\operatorname{Res}(q, \operatorname{num}(f)) / \operatorname{Res}(q, \operatorname{denom}(f))`.
+* {forward}`TauCeti.Place.coe_normResidueOrOne_infty`: at the place at infinity, the local factor of
+  a function of degree $`0` is the leading coefficient of its numerator.
 -/
 
 public section
@@ -41,10 +45,10 @@ namespace Place
 
 variable {k : Type*} [Field k]
 
-/-- The norm of the residue of a polynomial `r` at the place of a monic irreducible `q` is the
-resultant `Res(q, r)`: the residue field is `k[X] / (q)`, where the norm is a resultant. The place
-is written as the place `ofPrime` of the prime `(q)`, which is what `adicOfIrreducible` unfolds
-to. -/
+/-- The norm of the residue of a polynomial {lean}`r` at the place of a monic irreducible {lean}`q`
+is the resultant $`\operatorname{Res}(q, r)`: the residue field is $`k[X] / (q)`, where the norm is
+a resultant. The place is written as the place {name}`ofPrime` of the prime $`(q)`, which is what
+{name}`adicOfIrreducible` unfolds to. -/
 private theorem norm_residue_algebraMap_ofIrreducible {q : k[X]} (hq : Irreducible q)
     (hqm : q.Monic) (r : k[X]) :
     Algebra.norm k (algebraMap k[X]
@@ -55,9 +59,10 @@ private theorem norm_residue_algebraMap_ofIrreducible {q : k[X]} (hq : Irreducib
     Algebra.norm_eq_of_algEquiv]
   exact AdjoinRoot.norm_mk_eq_resultant hqm r
 
-/-- **The local factor of `k(x)` at a finite place is a quotient of resultants.** If `q` is monic
-irreducible and divides neither the numerator nor the denominator of `f`, the norm of the residue
-of `f` at the place of `q` is `Res(q, f.num) / Res(q, f.denom)`. -/
+/-- *The local factor of $`k(x)` at a finite place is a quotient of resultants.* If {lean}`q` is
+monic irreducible and divides neither the numerator nor the denominator of {lean}`f`, the norm of
+the residue of {lean}`f` at the place of {lean}`q` is
+$`\operatorname{Res}(q, \operatorname{num}(f)) / \operatorname{Res}(q, \operatorname{denom}(f))`. -/
 theorem coe_normResidueOrOne_adicOfIrreducible {q : k[X]} (hq : Irreducible q) (hqm : q.Monic)
     {f : (RatFunc k)ˣ} (hnum : ¬q ∣ (f : RatFunc k).num) (hden : ¬q ∣ (f : RatFunc k).denom) :
     ((adicOfIrreducible hq).normResidueOrOne f : k) =
@@ -84,9 +89,9 @@ theorem coe_normResidueOrOne_adicOfIrreducible {q : k[X]} (hq : Irreducible q) (
     ← norm_residue_algebraMap_ofIrreducible hq hqm, ← norm_residue_algebraMap_ofIrreducible hq hqm,
     ← map_mul, hres]
 
-/-- **The local factor of `k(x)` at infinity.** A function of degree `0` takes at the place at
-infinity the value `lc(f.num)`, the denominator being monic; this is the norm of its residue,
-the residue field at infinity being `k`. -/
+/-- *The local factor of $`k(x)` at infinity.* A function of degree $`0` takes at the place at
+infinity the value $`\operatorname{lc}(\operatorname{num}(f))`, the denominator being monic; this is
+the norm of its residue, the residue field at infinity being {lean}`k`. -/
 theorem coe_normResidueOrOne_infty {f : (RatFunc k)ˣ} (hf : (f : RatFunc k).intDegree = 0) :
     ((infty k).normResidueOrOne f : k) = (f : RatFunc k).num.leadingCoeff := by
   have hord : (infty k).ord (f : RatFunc k) = 0 := by rw [ord_infty, hf, neg_zero]

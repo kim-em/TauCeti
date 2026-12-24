@@ -11,70 +11,76 @@ public import TauCeti.FieldTheory.FunctionField.HolomorphyRing.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
 public import TauCeti.Topology.Algebra.Module.DenseBaseChange
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong approximation for an algebraic function field
 
-Weak approximation (`TauCeti.Place.exists_forall_mem_ord_sub_eq`) prescribes the behaviour of a
-function at finitely many places of `F / k` and says nothing whatever about the remaining ones.
-**Strong approximation** keeps that prescription and adds regularity at every place of a set `S`
-which misses at least one place of `F / k`: given such an `S`, a finite subset `s ⊆ S`, targets
-`f P` and prescribed orders `r P`, there is a single `x : F` with
+Weak approximation ({name}`TauCeti.Place.exists_forall_mem_ord_sub_eq`) prescribes the behaviour of
+a function at finitely many places of $`F / k` and says nothing whatever about the remaining ones.
+*Strong approximation* keeps that prescription and adds regularity at every place of a set $`S`
+which misses at least one place of $`F / k`: given such an $`S`, a finite subset $`s \subseteq S`,
+targets $`f(P)` and prescribed orders $`r(P)`, there is a single $`x : F` with
 
-`ord_P (x - f P) = r P` for every `P ∈ s`, and `x ∈ 𝒪_P` for every `P ∈ S` outside `s`.
+$`\operatorname{ord}_P(x - f(P)) = r(P)` for every $`P \in s`, and $`x \in \mathcal{O}_P` for every
+$`P \in S` outside $`s`.
 
-Some freedom is what pays for the extra control, and the properness of `S` is exactly that
-freedom: for `S` the set of *all* places the statement is false, because a function regular at
-every place is a constant (`TauCeti.Place.coe_algebraicClosure_eq_iInter_integers`).
+Some freedom is what pays for the extra control, and the properness of $`S` is exactly that
+freedom: for $`S` the set of _all_ places the statement is false, because a function regular at
+every place is a constant ({name}`TauCeti.Place.coe_algebraicClosure_eq_iInter_integers`).
 
-This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Theorem 1.6.5.  Unlike weak
+This is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Theorem 1.6.5.  Unlike weak
 approximation it is a consequence of Riemann's theorem, and it is the form of approximation that
-consumers working inside a holomorphy ring `𝒪_S` want.
+consumers working inside a holomorphy ring $`\mathcal{O}_S` want.
 
-The same holds in the completions, and there it is a density statement: for disjoint sets `S`
-and `T` of places which together miss a place of `F / k`, the holomorphy ring `𝒪_S` is dense in
-the product of the completions `F̂_P` over `P ∈ T`. It then passes to every finite
-`𝒪_S`-module `M`, which is dense in the product of its scalar extensions `F̂_P ⊗ M`
-(`DenseRange.pi_one_tmul`). This is the form in which approximation enters the construction of
-integral points on curves: global sections of a vector bundle on an affine curve are approximated
-at finitely many places outside it.
+The same holds in the completions, and there it is a density statement: for disjoint sets $`S` and
+$`T` of places which together miss a place of $`F / k`, the holomorphy ring $`\mathcal{O}_S` is
+dense in the product of the completions $`\hat{F}_P` over $`P \in T`. It then passes to every finite
+$`\mathcal{O}_S`-module $`M`, which is dense in the product of its scalar extensions
+$`\hat{F}_P \otimes M` ({name}`DenseRange.pi_one_tmul`). This is the form in which approximation
+enters the construction of integral points on curves: global sections of a vector bundle on an
+affine curve are approximated at finitely many places outside it.
 
 ## Main results
 
-* `TauCeti.Place.exists_forall_mem_valuation_sub_le_and_forall_mem_integers`: strong
-  approximation in the inequality form, `ord_P (x - f P) ≥ r P` on `s` and integrality on the
-  rest of `S`.
-* `TauCeti.Place.exists_forall_mem_ord_sub_eq_and_forall_mem_integers`: **strong approximation**
-  (Stichtenoth, Theorem 1.6.5), with the orders on `s` prescribed exactly.
-* `TauCeti.Place.denseRange_completionEmbedding_holomorphyRing_pi`: strong approximation in the
-  completions, the density of `𝒪_S` in `∏_{P ∈ T} F̂_P`.
-* `TauCeti.Place.denseRange_one_tmul_holomorphyRing_pi`: the density of a finite `𝒪_S`-module in
-  the product of its scalar extensions to the completions at `T`.
+* {forward}`TauCeti.Place.exists_forall_mem_valuation_sub_le_and_forall_mem_integers`: strong
+  approximation in the inequality form, $`\operatorname{ord}_P(x - f(P)) \ge r(P)` on $`s` and
+  integrality on the rest of $`S`.
+* {forward}`TauCeti.Place.exists_forall_mem_ord_sub_eq_and_forall_mem_integers`: *strong
+  approximation* (Stichtenoth, Theorem 1.6.5), with the orders on $`s` prescribed exactly.
+* {forward}`TauCeti.Place.denseRange_completionEmbedding_holomorphyRing_pi`: strong approximation in
+  the completions, the density of $`\mathcal{O}_S` in $`\prod_{P \in T} \hat{F}_P`.
+* {forward}`TauCeti.Place.denseRange_one_tmul_holomorphyRing_pi`: the density of a finite
+  $`\mathcal{O}_S`-module in the product of its scalar extensions to the completions at $`T`.
 
 ## Implementation notes
 
-The proof is the repartition-space argument.  Take a place `Q ∉ S` and let `E` be the divisor
-with coefficient `-r P` at each `P ∈ s` and `n` copies of `Q`, with `n` large enough that `E` is
-nonspecial; the enlargement happens at `Q` alone, so it disturbs no coefficient of `E` at a place
-of `S`.  Then `A_F(E) + F = A_F`
-(`TauCeti.adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace_iff`), so the repartition
-carrying `f P` at each `P ∈ s` and `0` elsewhere differs from a *constant* `x` by a repartition
-bounded by `E`.  Reading that bound off place by place gives both conclusions at once: at `P ∈ s`
-it is the approximation `ord_P (x - f P) ≥ r P`, and at the other places of `S`, where `E` has
-coefficient `0` and the repartition has entry `0`, it is the integrality of `x`.
+The proof is the repartition-space argument. Take a place $`Q \notin S` and let $`E` be the divisor
+with coefficient $`-r(P)` at each $`P \in s` and $`n` copies of $`Q`, with $`n` large enough that
+$`E` is nonspecial; the enlargement happens at $`Q` alone, so it disturbs no coefficient of $`E` at
+a place of $`S`. Then $`A_F(E) + F = A_F`
+({name}`TauCeti.adeleFiltration_sup_diagonalRepartitions_eq_repartitionSpace_iff`), so the
+repartition carrying $`f(P)` at each $`P \in s` and $`0` elsewhere differs from a _constant_ $`x` by
+a repartition bounded by $`E`. Reading that bound off place by place gives both conclusions at once:
+at $`P \in s` it is the approximation $`\operatorname{ord}_P(x - f(P)) \ge r(P)`, and at the other
+places of $`S`, where $`E` has coefficient $`0` and the repartition has entry $`0`, it is the
+integrality of $`x`.
 
-The inequality form is stated multiplicatively, as `v_P (x - f P) ≤ exp (-r P)`, for the reason
-recorded in `TauCeti/FieldTheory/FunctionField/Repartition/Basic.lean`: the additive reading
-`r P ≤ ord_P (x - f P)` is wrong at `x = f P`, where the junk value `ord_P 0 = 0` would exclude
-an exact hit whenever `r P > 0`.  No such guard is needed in the equality form, whose conclusion
-`ord_P (x - f P) = r P` already forces `x ≠ f P` when `r P ≠ 0`.
+The inequality form is stated multiplicatively, as $`v_P(x - f(P)) \le \exp(-r(P))`, for the reason
+recorded in {module}`TauCeti.FieldTheory.FunctionField.Repartition.Basic`: the additive reading
+$`r(P) \le \operatorname{ord}_P(x - f(P))` is wrong at $`x = f(P)`, where the junk value
+$`\operatorname{ord}_P 0 = 0` would exclude an exact hit whenever $`r(P) > 0`. No such guard is
+needed in the equality form, whose conclusion $`\operatorname{ord}_P(x - f(P)) = r(P)` already
+forces $`x \ne f P` when $`r P \ne 0`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.6 (Theorem 1.6.5).
-* L. Moret-Bailly, *Groupes de Picard et problèmes de Skolem II*, Ann. Sci. ÉNS 22 (1989),
-  proof of Lemme 3.8, for approximation in finite projective modules over `𝒪_S`.
+* L. Moret-Bailly, _Groupes de Picard et problèmes de Skolem II_, Ann. Sci. ÉNS 22 (1989),
+  proof of Lemme 3.8, for approximation in finite projective modules over $`\mathcal{O}_S`.
 -/
 
 public section
@@ -95,14 +101,14 @@ variable (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
 
 include hF hex hS hsS
 
-/-- **Strong approximation, in the inequality form** (Stichtenoth, Theorem 1.6.5): for a set `S`
-of places of `F / k` that is not all of them and a finite subset `s ⊆ S`, some `x : F`
-approximates the target `f P` to order `r P` at every `P ∈ s` and is regular at every place of
-`S` outside `s`.
+/-- *Strong approximation, in the inequality form* (Stichtenoth, Theorem 1.6.5): for a set {lean}`S`
+of places of $`F / k` that is not all of them and a finite subset $`s \subseteq S`, some $`x : F`
+approximates the target $`f(P)` to order $`r(P)` at every $`P \in s` and is regular at every place
+of {lean}`S` outside {lean}`s`.
 
-The approximation is the multiplicative bound `v_P (x - f P) ≤ exp (-r P)`, which reads
-`ord_P (x - f P) ≥ r P` at every place where `x ≠ f P` and is satisfied outright where
-`x = f P`. -/
+The approximation is the multiplicative bound $`v_P(x - f(P)) \le \exp(-r(P))`, which reads
+$`\operatorname{ord}_P(x - f(P)) \ge r(P)` at every place where $`x \ne f P` and is satisfied
+outright where $`x = f(P)`. -/
 theorem exists_forall_mem_valuation_sub_le_and_forall_mem_integers :
     ∃ x : F, (∀ P ∈ s, P.valuation (x - f P) ≤ WithZero.exp (-r P)) ∧
       ∀ P ∈ S, P ∉ s → x ∈ P.integers := by
@@ -143,13 +149,15 @@ theorem exists_forall_mem_valuation_sub_le_and_forall_mem_integers :
       WithZero.exp_zero] at this
     exact P.mem_integers_iff.mpr this
 
-/-- **Strong approximation** (Stichtenoth, Theorem 1.6.5): for a set `S` of places of `F / k`
-that is not all of them and a finite subset `s ⊆ S`, some `x : F` satisfies
-`ord_P (x - f P) = r P` at every `P ∈ s` and is regular at every place of `S` outside `s`.
+/-- *Strong approximation* (Stichtenoth, Theorem 1.6.5): for a set {lean}`S` of places of $`F / k`
+that is not all of them and a finite subset $`s \subseteq S`, some $`x : F` satisfies
+$`\operatorname{ord}_P(x - f(P)) = r(P)` at every $`P \in s` and is regular at every place of
+{lean}`S` outside {lean}`s`.
 
-The orders on `s` are prescribed exactly, as in weak approximation
-(`TauCeti.Place.exists_forall_mem_ord_sub_eq`); what strong approximation adds is the regularity
-of `x` at the remaining places of `S`, at the price of requiring `S` to be proper. -/
+The orders on {lean}`s` are prescribed exactly, as in weak approximation
+({name}`TauCeti.Place.exists_forall_mem_ord_sub_eq`); what strong approximation adds is the
+regularity of $`x` at the remaining places of {lean}`S`, at the price of requiring {lean}`S` to be
+proper. -/
 theorem exists_forall_mem_ord_sub_eq_and_forall_mem_integers :
     ∃ x : F, (∀ P ∈ s, P.ord (x - f P) = r P) ∧ ∀ P ∈ S, P ∉ s → x ∈ P.integers := by
   -- a single `t` with `ord_P t = r P` on `s`: approximating `f P + t` to order `r P + 1`
@@ -180,12 +188,12 @@ open scoped PlaceCompletionExtension TensorProduct
 variable (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
 
 include hF hex in
-/-- **Strong approximation in the completions.** Let `S` and `T` be disjoint sets of places of
-`F / k` which together miss at least one place. Then the holomorphy ring `𝒪_S` is dense in the
-product of the completions `F̂_P` over `P ∈ T`.
+/-- *Strong approximation in the completions.* Let {lean}`S` and {lean}`T` be disjoint sets of
+places of $`F / k` which together miss at least one place. Then the holomorphy ring $`\mathcal{O}_S`
+is dense in the product of the completions $`\hat{F}_P` over $`P \in T`.
 
-Some place must be missed: for the rational function field and `T` a single place `P`, the ring
-of functions regular away from `P` is a polynomial ring, which is discrete in `F̂_P`. -/
+Some place must be missed: for the rational function field and {lean}`T` a single place $`P`, the
+ring of functions regular away from $`P` is a polynomial ring, which is discrete in $`\hat{F}_P`. -/
 theorem denseRange_completionEmbedding_holomorphyRing_pi {S T : Set (Place k F)}
     (hST : Disjoint S T) (hSTu : S ∪ T ≠ Set.univ) :
     DenseRange fun x : holomorphyRing S ↦ fun P : T ↦ P.val.completionEmbedding x := by
@@ -221,10 +229,10 @@ theorem denseRange_completionEmbedding_holomorphyRing_pi {S T : Set (Place k F)}
   rwa [map_sub, neg_sub, sub_add_sub_cancel] at h
 
 include hF hex in
-/-- **Strong approximation for finite modules over a holomorphy ring.** Let `S` and `T` be
-disjoint sets of places of `F / k` which together miss at least one place. Then a finite module
-`M` over the holomorphy ring `𝒪_S` is dense in the product of its scalar extensions `F̂_P ⊗ M`
-over `P ∈ T`, each with its module topology. -/
+/-- *Strong approximation for finite modules over a holomorphy ring.* Let {lean}`S` and {lean}`T` be
+disjoint sets of places of $`F / k` which together miss at least one place. Then a finite module
+{lean}`M` over the holomorphy ring $`\mathcal{O}_S` is dense in the product of its scalar extensions
+$`\hat{F}_P \otimes M` over $`P \in T`, each with its module topology. -/
 theorem denseRange_one_tmul_holomorphyRing_pi {S T : Set (Place k F)}
     (hST : Disjoint S T) (hSTu : S ∪ T ≠ Set.univ) (M : Type*) [AddCommMonoid M]
     [Module (holomorphyRing S) M] [Module.Finite (holomorphyRing S) M]

@@ -9,6 +9,8 @@ public import TauCeti.FieldTheory.FunctionField.PlaneCurve.ConstantField
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import TauCeti.Algebra.Polynomial.Bivariate.Basic
 
+set_option doc.verso true
+
 /-!
 # Exact constants and absolute irreducibility of plane equations
 
@@ -22,14 +24,14 @@ The separability hypothesis matters. Over an imperfect field, exact constants al
 imply geometric integrality. The converse here therefore uses separability of the extension of
 constants, while the final equivalence uses perfectness of the base field.
 
-The argument uses `TauCeti.ker_aeval_eq_span_singleton_of_irreducible` to identify the ideal of
-relations, and `TauCeti.isDomain_tensorProduct_of_isIntegrallyClosedIn` to show that its scalar
-extension is prime. Flatness over the base field preserves the embedding of the coordinate
+The argument uses {name}`TauCeti.ker_aeval_eq_span_singleton_of_irreducible` to identify the ideal
+of relations, and {name}`TauCeti.isDomain_tensorProduct_of_isIntegrallyClosedIn` to show that its
+scalar extension is prime. Flatness over the base field preserves the embedding of the coordinate
 ring into the field containing the coordinates.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
   Corollary 3.6.8.
 -/
 

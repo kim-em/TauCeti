@@ -7,64 +7,71 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.AffineModel.Extension
 public import TauCeti.RingTheory.DedekindDomain.KummerDedekind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer's theorem at an affine model: the places over a place, exactly
 
-Let `F' / k'` be a finite extension of an extension of fields `F / k`, let `R` be an affine model
-of `F / k` and let `S` be a module-finite affine model of `F' / k'` over `R`, as in
-`TauCeti/FieldTheory/FunctionField/AffineModel/Extension.lean`.  Let `y : S` and let `𝔭` be a
-height one prime of `R` **prime to the conductor** of `R[y]` in `S` — Stichtenoth's monogenicity
-hypothesis `𝒪'_P = 𝒪_P[y]`, in the form that only asks for it after localizing at `𝔭`.  Then the
-factorization
+Let $`F' / k'` be a finite extension of an extension of fields $`F / k`, let $`R` be an affine model
+of $`F / k` and let $`S` be a module-finite affine model of $`F' / k'` over $`R`, as in
+{module}`TauCeti.FieldTheory.FunctionField.AffineModel.Extension`. Let $`y : S` and let
+$`\mathfrak{p}` be a height one prime of $`R` *prime to the conductor* of $`R[y]` in $`S` —
+Stichtenoth's monogenicity hypothesis $`\mathcal{O}'_P = \mathcal{O}_P[y]`, in the form that only
+asks for it after localizing at $`\mathfrak{p}`. Then the factorization
 
-`φ ≡ ∏ᵢ γᵢ ^ εᵢ (mod 𝔭)`,  `φ` the minimal polynomial of `y` over `R`,
+$`\varphi \equiv \prod_i \gamma_i^{\varepsilon_i} \pmod{\mathfrak{p}}`, $`\varphi` the minimal
+polynomial of $`y` over $`R`,
 
-determines the places of `F' / k'` over the place of `𝔭` completely: they are in bijection with
-the monic irreducible factors `γᵢ`, and the place attached to `γᵢ` has relative degree `deg γᵢ`
-and ramification index `εᵢ`.  This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed.,
-Corollary 3.3.8.  Theorem 3.3.7, in
-`TauCeti/FieldTheory/FunctionField/Place/Extension/Kummer.lean`, only bounds the splitting of a
-place without the monogenicity hypothesis: it neither computes the ramification indices nor rules
-out further places over `P`.  That file also derives the form of Corollary 3.3.8 at an arbitrary
-place, `TauCeti.Place.restrictEquivNormalizedFactors`, by applying this one to the local model
-`𝒪_P ⊆ 𝒪'_P`.
+determines the places of $`F' / k'` over the place of $`\mathfrak{p}` completely: they are in
+bijection with the monic irreducible factors $`\gamma_i`, and the place attached to $`\gamma_i` has
+relative degree $`\deg \gamma_i` and ramification index $`\varepsilon_i`. This is Stichtenoth,
+_Algebraic Function Fields and Codes_, 2nd ed., Corollary 3.3.8. Theorem 3.3.7, in
+{module -checked}`TauCeti.FieldTheory.FunctionField.Place.Extension.Kummer`, only bounds the
+splitting of a place without the monogenicity hypothesis: it neither computes the ramification
+indices nor rules out further places over $`P`. That file also derives the form of Corollary 3.3.8
+at an arbitrary place,
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Extension.Kummer")}`TauCeti.Place.restrictEquivNormalizedFactors`,
+by applying this one to the local model $`\mathcal{O}_P \subseteq \mathcal{O}'_P`.
 
 The proof is the affine-model dictionary of
-`TauCeti/FieldTheory/FunctionField/AffineModel/Extension.lean` — the places over the place of `𝔭`
-are the primes of `S` over `𝔭`, with `e` the ramification index and `f` the residue degree of the
-centre — composed with the Kummer–Dedekind criterion of
-`TauCeti/RingTheory/DedekindDomain/KummerDedekind.lean`.  Nothing about function fields enters
-beyond that dictionary; in particular no hypothesis on `k`, `k'` or the constant fields is needed.
+{module}`TauCeti.FieldTheory.FunctionField.AffineModel.Extension` — the places over the place of
+$`\mathfrak{p}` are the primes of $`S` over $`\mathfrak{p}`, with $`e` the ramification index and
+$`f` the residue degree of the centre — composed with the Kummer–Dedekind criterion of
+{module}`TauCeti.RingTheory.DedekindDomain.KummerDedekind`. Nothing about function fields enters
+beyond that dictionary; in particular no hypothesis on $`k`, $`k'` or the constant fields is needed.
 
-The polynomial being factored is Stichtenoth's `φ`: `R` is integrally closed with fraction field
-`F`, so `minpoly R y` maps to `minpoly F y` under `R → F`, by Mathlib's
-`minpoly.isIntegrallyClosed_eq_field_fractions`.  The conductor hypothesis holds at every prime
-as soon as `S = R[y]`, since then the conductor is the unit ideal by Mathlib's
-`conductor_eq_top_of_adjoin_eq_top`.
+The polynomial being factored is Stichtenoth's $`\varphi`: $`R` is integrally closed with fraction
+field $`F`, so $`\operatorname{minpoly}(R, y)` maps to $`\operatorname{minpoly}(F, y)` under
+$`R \to F`, by Mathlib's {name}`minpoly.isIntegrallyClosed_eq_field_fractions`. The conductor
+hypothesis holds at every prime as soon as $`S = R[y]`, since then the conductor is the unit ideal
+by Mathlib's {name}`conductor_eq_top_of_adjoin_eq_top`.
 
-The places of `F' / k'` outside the finite chart of `S` are reached, as always, by running the
+The places of $`F' / k'` outside the finite chart of $`S` are reached, as always, by running the
 same statement at a second model, exactly as for the fundamental identity.
 
 ## Main definitions
 
-* `TauCeti.Place.restrictOfPrimeEquivNormalizedFactors`: the places of `F' / k'` over the place of
-  `𝔭`, in bijection with the normalized irreducible factors of `minpoly R y` modulo `𝔭`.
+* {forward}`TauCeti.Place.restrictOfPrimeEquivNormalizedFactors`: the places of $`F' / k'` over the
+  place of $`\mathfrak{p}`, in bijection with the normalized irreducible factors of
+  $`\operatorname{minpoly}(R, y)` modulo $`\mathfrak{p}`.
 
 ## Main results
 
-* `TauCeti.Place.restrictOfPrimeEquivNormalizedFactors_symm_apply_coe_eq_ofPrime`: the place
-  attached to the class of a lift `Q` is the place of the prime `span (𝔭 S ∪ {Q (y)})` of `S`.
-* `TauCeti.Place.valuation_restrictOfPrimeEquivNormalizedFactors_symm_apply_lt_one`: the place
-  attached to a factor is a zero of that factor evaluated at `y`.
-* `TauCeti.Place.relativeDegree_restrictOfPrimeEquivNormalizedFactors_symm_apply`: the relative
-  degree of the place attached to a factor is the degree of that factor.
-* `TauCeti.Place.ramificationIdx_restrictOfPrimeEquivNormalizedFactors_symm_apply`: its
+* {forward}`TauCeti.Place.restrictOfPrimeEquivNormalizedFactors_symm_apply_coe_eq_ofPrime`: the
+  place attached to the class of a lift $`Q` is the place of the prime
+  $`\operatorname{span}(\mathfrak{p} S \cup \{Q(y)\})` of $`S`.
+* {forward}`TauCeti.Place.valuation_restrictOfPrimeEquivNormalizedFactors_symm_apply_lt_one`: the
+  place attached to a factor is a zero of that factor evaluated at $`y`.
+* {forward}`TauCeti.Place.relativeDegree_restrictOfPrimeEquivNormalizedFactors_symm_apply`: the
+  relative degree of the place attached to a factor is the degree of that factor.
+* {forward}`TauCeti.Place.ramificationIdx_restrictOfPrimeEquivNormalizedFactors_symm_apply`: its
   ramification index is the multiplicity of that factor.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Corollary 3.3.8.
 -/
 
@@ -97,9 +104,10 @@ variable (hy : (conductor R y).comap (algebraMap R S) ⊔ 𝔭.asIdeal = ⊤) (h
 include hy hy'
 
 open scoped Classical in
-/-- **Kummer's theorem** (Stichtenoth, Corollary 3.3.8): when the height one prime `𝔭` of the
-model `R` is prime to the conductor of `R[y]` in the model `S`, the places of `F' / k'` lying over
-the place of `𝔭` are exactly the normalized irreducible factors of `minpoly R y` modulo `𝔭`. -/
+/-- *Kummer's theorem* (Stichtenoth, Corollary 3.3.8): when the height one prime {lean}`𝔭` of the
+model {lean}`R` is prime to the conductor of $`R[y]` in the model {lean}`S`, the places of
+$`F' / k'` lying over the place of {lean}`𝔭` are exactly the normalized irreducible factors of
+{lean}`minpoly R y` modulo {lean}`𝔭`. -/
 noncomputable def restrictOfPrimeEquivNormalizedFactors :
     {P' : Place k' F' // P'.restrict k F = ofPrime k F 𝔭} ≃
       {d : (R ⧸ 𝔭.asIdeal)[X] |
@@ -109,8 +117,9 @@ noncomputable def restrictOfPrimeEquivNormalizedFactors :
     (KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk 𝔭.isMaximal 𝔭.ne_bot hy hy')
 
 open scoped Classical in
-/-- The prime of `S` over `𝔭` that the Kummer–Dedekind correspondence attaches to a normalized
-irreducible factor `d` of `minpoly R y` modulo `𝔭`, as a height one prime. -/
+/-- The prime of {lean}`S` over {lean}`𝔭` that the Kummer–Dedekind correspondence attaches to a
+normalized irreducible factor {lean}`d` of {lean}`minpoly R y` modulo {lean}`𝔭`, as a height one
+prime. -/
 private noncomputable def primeOfFactor {d : (R ⧸ 𝔭.asIdeal)[X]}
     (hd : d ∈ normalizedFactors ((minpoly R y).map (Ideal.Quotient.mk 𝔭.asIdeal))) :
     HeightOneSpectrum S :=
@@ -134,7 +143,8 @@ private theorem coe_restrictOfPrimeEquivNormalizedFactors_symm_apply {d : (R ⧸
 
 omit [IsFractionRing S F'] [Algebra.IsIntegral F F'] [Module.Finite R S] in
 open scoped Classical in
-/-- The prime attached to the class of a lift `Q` is `𝔭 S` together with `Q (y)`. -/
+/-- The prime attached to the class of a lift {lean}`Q` is $`\mathfrak{p} S` together with $`Q(y)`.
+-/
 private theorem asIdeal_primeOfFactor {Q : R[X]}
     (hQ : Q.map (Ideal.Quotient.mk 𝔭.asIdeal) ∈
       normalizedFactors ((minpoly R y).map (Ideal.Quotient.mk 𝔭.asIdeal))) :
@@ -145,9 +155,9 @@ private theorem asIdeal_primeOfFactor {Q : R[X]}
     𝔭.isMaximal 𝔭.ne_bot hy hy' hQ
 
 open scoped Classical in
-/-- **The place attached to a Kummer factor, explicitly**: for `Q` a lift of a normalized
-irreducible factor of `minpoly R y` modulo `𝔭`, the place of `F' / k'` attached to that factor is
-the place of the prime of `S` spanned by `𝔭 S` together with `Q (y)`. -/
+/-- *The place attached to a Kummer factor, explicitly*: for {lean}`Q` a lift of a normalized
+irreducible factor of {lean}`minpoly R y` modulo {lean}`𝔭`, the place of $`F' / k'` attached to that
+factor is the place of the prime of {lean}`S` spanned by $`\mathfrak{p} S` together with $`Q(y)`. -/
 theorem restrictOfPrimeEquivNormalizedFactors_symm_apply_coe_eq_ofPrime {Q : R[X]}
     (hQ : Q.map (Ideal.Quotient.mk 𝔭.asIdeal) ∈
       normalizedFactors ((minpoly R y).map (Ideal.Quotient.mk 𝔭.asIdeal)))
@@ -160,10 +170,10 @@ theorem restrictOfPrimeEquivNormalizedFactors_symm_apply_coe_eq_ofPrime {Q : R[X
   rw [coe_restrictOfPrimeEquivNormalizedFactors_symm_apply, h]
 
 open scoped Classical in
-/-- **The place attached to a Kummer factor is the one where that factor vanishes**: for `Q` a lift
-of a normalized irreducible factor of `minpoly R y` modulo `𝔭`, the place of `F' / k'` attached to
-that factor has a zero at `Q (y)`.  Since distinct factors give distinct places, this identifies
-the bijection concretely. -/
+/-- *The place attached to a Kummer factor is the one where that factor vanishes*: for {lean}`Q` a
+lift of a normalized irreducible factor of {lean}`minpoly R y` modulo {lean}`𝔭`, the place of
+$`F' / k'` attached to that factor has a zero at $`Q(y)`. Since distinct factors give distinct
+places, this identifies the bijection concretely. -/
 theorem valuation_restrictOfPrimeEquivNormalizedFactors_symm_apply_lt_one {Q : R[X]}
     (hQ : Q.map (Ideal.Quotient.mk 𝔭.asIdeal) ∈
       normalizedFactors ((minpoly R y).map (Ideal.Quotient.mk 𝔭.asIdeal))) :
@@ -175,9 +185,9 @@ theorem valuation_restrictOfPrimeEquivNormalizedFactors_symm_apply_lt_one {Q : R
   exact Ideal.subset_span (by simp)
 
 open scoped Classical in
-/-- **The relative degree of a Kummer factor is its degree** (Stichtenoth, Corollary 3.3.8): the
-place of `F' / k'` over the place of `𝔭` attached to a normalized irreducible factor `d` of
-`minpoly R y` modulo `𝔭` has relative degree `d.natDegree`. -/
+/-- *The relative degree of a Kummer factor is its degree* (Stichtenoth, Corollary 3.3.8): the place
+of $`F' / k'` over the place of {lean}`𝔭` attached to a normalized irreducible factor {lean}`d` of
+{lean}`minpoly R y` modulo {lean}`𝔭` has relative degree {lean}`d.natDegree`. -/
 theorem relativeDegree_restrictOfPrimeEquivNormalizedFactors_symm_apply {d : (R ⧸ 𝔭.asIdeal)[X]}
     (hd : d ∈ normalizedFactors ((minpoly R y).map (Ideal.Quotient.mk 𝔭.asIdeal))) :
     relativeDegree k F
@@ -190,10 +200,10 @@ theorem relativeDegree_restrictOfPrimeEquivNormalizedFactors_symm_apply {d : (R 
     𝔭.isMaximal 𝔭.ne_bot hy hy' hd
 
 open scoped Classical in
-/-- **The ramification index of a Kummer factor is its multiplicity** (Stichtenoth,
-Corollary 3.3.8): the place of `F' / k'` over the place of `𝔭` attached to a normalized
-irreducible factor `d` of `minpoly R y` modulo `𝔭` has ramification index the multiplicity of `d`
-in `minpoly R y` modulo `𝔭`. -/
+/-- *The ramification index of a Kummer factor is its multiplicity* (Stichtenoth, Corollary 3.3.8):
+the place of $`F' / k'` over the place of {lean}`𝔭` attached to a normalized irreducible factor
+{lean}`d` of {lean}`minpoly R y` modulo {lean}`𝔭` has ramification index the multiplicity of
+{lean}`d` in {lean}`minpoly R y` modulo {lean}`𝔭`. -/
 theorem ramificationIdx_restrictOfPrimeEquivNormalizedFactors_symm_apply {d : (R ⧸ 𝔭.asIdeal)[X]}
     (hd : d ∈ normalizedFactors ((minpoly R y).map (Ideal.Quotient.mk 𝔭.asIdeal))) :
     ramificationIdx F

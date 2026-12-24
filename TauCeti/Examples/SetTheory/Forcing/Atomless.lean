@@ -7,15 +7,17 @@ module
 
 import TauCeti.SetTheory.Forcing.FinitePartialFunction
 
+set_option doc.verso true
+
 /-!
 # Regression examples: atomless forcing
 
-* The tails preorder `ℕᵒᵈ`, with larger numbers stronger, has no minimal condition but is not
-  atomless, since any two conditions are compatible: the converse of
-  `TauCeti.Forcing.IsAtomless.noMinOrder` fails.
-* Cohen conditions, the finite partial functions from `ℕ` to `Bool`, are atomless, so no filter
-  of Cohen conditions meets every dense set, and neither does the restriction of one below a
-  condition.
+* The tails preorder $`\mathbb{N}^{od}`, with larger numbers stronger, has no minimal condition but
+  is not atomless, since any two conditions are compatible: the converse of
+  {name}`TauCeti.Forcing.IsAtomless.noMinOrder` fails.
+* Cohen conditions, the finite partial functions from $`\mathbb{N}` to {name}`Bool`, are atomless,
+  so no filter of Cohen conditions meets every dense set, and neither does the restriction of one
+  below a condition.
 -/
 
 open TauCeti.Forcing Order

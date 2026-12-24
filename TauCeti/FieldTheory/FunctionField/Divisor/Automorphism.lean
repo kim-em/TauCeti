@@ -8,38 +8,43 @@ module
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Action
 public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group acting on the divisors of a function field
 
-An `F`-automorphism `σ` of `F'` permutes the places of `F' / k`
-(`TauCeti.Place.instMulActionAlgEquiv`), hence permutes the divisors of `F' / k`. Taking the
-middle field to be `k` itself, this is the action of `Aut(F'/k)` on the divisor group of
-`F' / k`.
+An $`F`-automorphism $`\sigma` of $`F'` permutes the places of $`F' / k`
+({name}`TauCeti.Place.instMulActionAlgEquiv`), hence permutes the divisors of $`F' / k`. Taking the
+middle field to be $`k` itself, this is the action of $`\operatorname{Aut}(F'/k)` on the divisor
+group of $`F' / k`.
 
 The formal action is the one a permutation of the points induces on formal divisors
-(`TauCeti.AlgebraicGeometry.WeilDivisor.instDistribMulAction`, a scoped instance), registered
-here globally as `TauCeti.Divisor.instDistribMulActionAlgEquiv`: automorphisms do not act on the
-integer coefficients, so there is no competing action. What is new here is that it is
+({name}`TauCeti.AlgebraicGeometry.WeilDivisor.instDistribMulAction`, a scoped instance), registered
+here globally as {forward}`TauCeti.Divisor.instDistribMulActionAlgEquiv`: automorphisms do not act
+on the integer coefficients, so there is no competing action. What is new here is that it is
 compatible with the two pieces of structure that make a formal divisor a divisor of a function
-field. The degree is preserved, because an automorphism identifies the residue field of `σ • P`
-with that of `P` over the constants; and the divisor map `z ↦ div z` is equivariant, so the
-action carries principal divisors to principal divisors and descends to divisor classes.
+field. The degree is preserved, because an automorphism identifies the residue field of
+$`\sigma \cdot P` with that of $`P` over the constants; and the divisor map
+$`z \mapsto \operatorname{div}(z)` is equivariant, so the action carries principal divisors to
+principal divisors and descends to divisor classes.
 
 ## Main results
 
-* `TauCeti.Divisor.degree_smul`: an automorphism preserves the degree of a divisor;
-* `TauCeti.Divisor.principal_smul`: `div (σ z) = σ • div z`, the equivariance of the principal
-  divisor map;
-* `TauCeti.Divisor.smul_mem_principalSubgroup_iff` and
-  `TauCeti.Divisor.linearlyEquivalent_smul_iff`: the action preserves the principal divisors and
-  linear equivalence, so it descends to the divisor classes.
+* {forward}`TauCeti.Divisor.degree_smul`: an automorphism preserves the degree of a divisor;
+* {forward}`TauCeti.Divisor.principal_smul`:
+  $`\operatorname{div}(\sigma(z)) = \sigma \cdot \operatorname{div}(z)`, the equivariance of the
+  principal divisor map;
+* {forward}`TauCeti.Divisor.smul_mem_principalSubgroup_iff` and
+  {forward}`TauCeti.Divisor.linearlyEquivalent_smul_iff`: the action preserves the principal
+  divisors and linear equivalence, so it descends to the divisor classes.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4 for divisors and Section III.5 for the automorphism action on places.
-* G. D. Villa Salvador, *Topics in the Theory of Algebraic Function Fields*, Birkhäuser, 2006,
+* G. D. Villa Salvador, _Topics in the Theory of Algebraic Function Fields_, Birkhäuser, 2006,
   Chapter 9, for automorphism groups of function fields.
 -/
 
@@ -57,13 +62,13 @@ variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable (σ : F' ≃ₐ[F] F')
 
 open scoped AlgebraicGeometry.WeilDivisor in
-/-- **The automorphism group acts on the divisors** by moving the places: the specialization of
-the point-pushforward action on formal divisors to the action of `F' ≃ₐ[F] F'` on places. -/
+/-- *The automorphism group acts on the divisors* by moving the places: the specialization of
+the point-pushforward action on formal divisors to the action of {lean}`F' ≃ₐ[F] F'` on places. -/
 noncomputable instance instDistribMulActionAlgEquiv :
     DistribMulAction (F' ≃ₐ[F] F') (Divisor k F') :=
   AlgebraicGeometry.WeilDivisor.instDistribMulAction
 
-/-- **An automorphism preserves the degree of a divisor**: it permutes the places and leaves
+/-- *An automorphism preserves the degree of a divisor*: it permutes the places and leaves
 each residue degree unchanged, so the weighted sum defining the degree is only reindexed. -/
 @[simp]
 theorem degree_smul (D : Divisor k F') : degree (σ • D) = degree D := by
@@ -71,8 +76,8 @@ theorem degree_smul (D : Divisor k F') : degree (σ • D) = degree D := by
     AlgebraicGeometry.WeilDivisor.weightedDegree_smul]
   simp
 
-/-- **The principal divisor map is equivariant**: an automorphism carries `div z` to
-`div (σ z)`. -/
+/-- *The principal divisor map is equivariant*: an automorphism carries $`\operatorname{div}(z)` to
+$`\operatorname{div}(\sigma(z))`. -/
 @[simp]
 theorem principal_smul (hF : IsFunctionField k F') (z : F'ˣ) :
     principal hF (Units.map (σ : F' →* F') z) = σ • principal hF z := by
@@ -81,7 +86,7 @@ theorem principal_smul (hF : IsFunctionField k F') (z : F'ˣ) :
     Place.ord_smul, AlgEquiv.aut_inv, AlgEquiv.symm_symm]
   simp
 
-/-- **The action preserves the principal divisors**, so it descends to the divisor classes. -/
+/-- *The action preserves the principal divisors*, so it descends to the divisor classes. -/
 @[simp]
 theorem smul_mem_principalSubgroup_iff (hF : IsFunctionField k F') {D : Divisor k F'} :
     σ • D ∈ (Place.orderSystem hF).principalSubgroup ↔
@@ -94,8 +99,8 @@ theorem smul_mem_principalSubgroup_iff (hF : IsFunctionField k F') {D : Divisor 
   · rintro ⟨z, hz⟩
     exact ⟨Units.map (σ : F' →* F') z, by rw [principal_smul, hz]⟩
 
-/-- **Linear equivalence is preserved by the automorphism group**: `σ • A` and `σ • B` are
-linearly equivalent exactly when `A` and `B` are. -/
+/-- *Linear equivalence is preserved by the automorphism group*: $`\sigma \cdot A` and
+$`\sigma \cdot B` are linearly equivalent exactly when {lean}`A` and {lean}`B` are. -/
 @[simp]
 theorem linearlyEquivalent_smul_iff (hF : IsFunctionField k F') {A B : Divisor k F'} :
     (Place.orderSystem hF).LinearlyEquivalent (σ • A) (σ • B) ↔
@@ -104,7 +109,7 @@ theorem linearlyEquivalent_smul_iff (hF : IsFunctionField k F') {A B : Divisor k
     AlgebraicGeometry.WeilDivisor.OrderSystem.linearlyEquivalent_iff, ← smul_sub,
     smul_mem_principalSubgroup_iff]
 
-/-- **The automorphism group acts on divisor classes** by applying each automorphism to a
+/-- *The automorphism group acts on divisor classes* by applying each automorphism to a
 representative divisor. -/
 noncomputable instance instDistribMulActionClassGroup (hF : IsFunctionField k F') :
     DistribMulAction (F' ≃ₐ[F] F') (Place.orderSystem hF).ClassGroup := by
@@ -120,7 +125,7 @@ noncomputable instance instDistribMulActionClassGroup (hF : IsFunctionField k F'
     AlgebraicGeometry.WeilDivisor.OrderSystem.divisorClass_eq_mk']
   rfl
 
-/-- The action on divisor classes sends the class of `D` to the class of `σ • D`. -/
+/-- The action on divisor classes sends the class of {lean}`D` to the class of $`\sigma \cdot D`. -/
 @[simp]
 theorem smul_divisorClass (hF : IsFunctionField k F') (D : Divisor k F') :
     σ • (Place.orderSystem hF).divisorClass D =

@@ -9,19 +9,21 @@ public import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Algebra.CharP.CharAndCard
 import Mathlib.FieldTheory.Finite.GaloisField
 
+set_option doc.verso true
+
 /-!
 # Automorphisms of a finite field
 
 The order of the field automorphism group contributes the field degree factor in
 the order of semilinear groups. Every automorphism fixes the prime field, so the
-count follows from `IsGalois.card_aut_eq_finrank`.
+count follows from {name}`IsGalois.card_aut_eq_finrank`.
 -/
 
 public section
 
 namespace TauCeti.FiniteField
 
-/-- A field of order `p ^ e` for prime `p` has exactly `e` automorphisms. -/
+/-- A field of order $`p^e` for prime {lean}`p` has exactly {lean}`e` automorphisms. -/
 theorem natCard_ringAut (K : Type*) [Field K] {p e : ℕ} (hp : p.Prime)
     (hK : Nat.card K = p ^ e) : Nat.card (RingAut K) = e := by
   have := Nat.finite_of_card_ne_zero (α := K) (by rw [hK]; exact pow_ne_zero e hp.ne_zero)

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-order expansions in extensions of places
 
-Let `F' / k'` be a field extension lying over `F / k`, with `F'` algebraic over `F`, and let `P'`
-be a place of `F' / k'` lying over `P = P'.restrict k F` of `F / k`. Given elements
-`u i ∈ 𝒪_{P'}` whose residues span `F'_{P'}` over `F_P` and a uniformizer `t` at `P'`, every
-function regular at `P'` agrees modulo `P'.filtration n` with a finite combination
-`∑_{m < n} ∑_i c_{m,i} u_i t ^ m` whose coefficients `c_{m,i}` are regular at `P`.
+Let $`F' / k'` be a field extension lying over $`F / k`, with $`F'` algebraic over $`F`, and let
+$`P'` be a place of $`F' / k'` lying over $`P = \operatorname{restrict}(P', k, F)` of $`F / k`.
+Given elements $`u i \in \mathcal{O}_{P'}` whose residues span $`F'_{P'}` over $`F_P` and a
+uniformizer $`t` at $`P'`, every function regular at $`P'` agrees modulo
+$`\operatorname{filtration}(P', n)` with a finite combination $`\sum_{m < n} \sum_i c_{m,i} u_i t^m`
+whose coefficients $`c_{m,i}` are regular at $`P`.
 
 ## Main results
 
-* `TauCeti.Place.exists_sub_sum_mem_filtration`: finite-order expansion of a function regular at
-  `P'` in terms of lifts of a spanning family of `F'_{P'} / F_P` and powers of a uniformizer at
-  `P'`.
+* {forward}`TauCeti.Place.exists_sub_sum_mem_filtration`: finite-order expansion of a function
+  regular at $`P'` in terms of lifts of a spanning family of $`F'_{P'} / F_P` and powers of a
+  uniformizer at $`P'`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1.
 -/
 
@@ -44,10 +48,10 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 variable (k F) (P' : Place k' F') [Algebra.IsIntegral F F']
 
-/-- **Expansion to finite order.** If the residues of `u i ∈ 𝒪_{P'}` span the residue field of
-`P'` over that of the place below, and `t` is a uniformizer at `P'`, then every function regular
-at `P'` agrees to order `n` with a combination `∑_{m < n} ∑_i c_{m,i} u_i t ^ m` whose coefficients
-are regular at the place below. -/
+/-- *Expansion to finite order.* If the residues of $`u i \in \mathcal{O}_{P'}` span the residue
+field of {lean}`P'` over that of the place below, and {lean}`t` is a uniformizer at {lean}`P'`, then
+every function regular at {lean}`P'` agrees to order {lean}`n` with a combination
+$`\sum_{m < n} \sum_i c_{m,i} u_i t^m` whose coefficients are regular at the place below. -/
 theorem exists_sub_sum_mem_filtration {ι : Type*} [Fintype ι] (u : ι → P'.integers)
     (hu : Submodule.span (P'.restrict k F).ResidueField
       (Set.range fun i ↦ IsLocalRing.residue P'.integers (u i)) = ⊤)

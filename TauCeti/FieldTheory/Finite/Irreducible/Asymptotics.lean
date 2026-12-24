@@ -11,17 +11,19 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Tactic.Linarith
 import TauCeti.FieldTheory.Finite.Irreducible.Count
 
+set_option doc.verso true
+
 /-!
 # Density and asymptotics of irreducible polynomials over finite fields
 
-Let `N_q(n)` count the monic irreducible polynomials of degree `n` over a field with `q` elements.
-For positive `n`, at least one in `2n` of the monic polynomials of degree `n` is irreducible.
-The ratio `n N_q(n) / q^n` is within `2 / √(q^n)` of `1`, so it converges to `1` whenever
-`q^n` tends to infinity, even if both the field and the degree vary.
+Let $`N_q(n)` count the monic irreducible polynomials of degree $`n` over a field with $`q`
+elements. For positive $`n`, at least one in $`2n` of the monic polynomials of degree $`n` is
+irreducible. The ratio $`n N_q(n) / q^n` is within $`2 / \sqrt{q^n}` of $`1`, so it converges to
+$`1` whenever $`q^n` tends to infinity, even if both the field and the degree vary.
 
 The counting input is Gauss's formula and the estimates from
-`TauCeti.FieldTheory.Finite.Irreducible.Count`. Compare von zur Gathen and Gerhard,
-*Modern Computer Algebra*, 3rd ed., Lemma 14.38 for the density bound when `q^n ≥ 16`.
+{module}`TauCeti.FieldTheory.Finite.Irreducible.Count`. Compare von zur Gathen and Gerhard,
+_Modern Computer Algebra_, 3rd ed., Lemma 14.38 for the density bound when $`q^n \ge 16`.
 -/
 
 public section
@@ -31,8 +33,8 @@ open scoped Topology
 
 namespace Polynomial
 
-/-- Over a finite field with `q` elements, at least one in `2n` of the monic polynomials of positive
-degree `n` is irreducible. For an infinite field, `Nat.card K ^ n` is zero. -/
+/-- Over a finite field with $`q` elements, at least one in $`2n` of the monic polynomials of
+positive degree {lean}`n` is irreducible. For an infinite field, {lean}`Nat.card K ^ n` is zero. -/
 theorem pow_le_two_mul_mul_ncard_monicIrreduciblesOfDegree {K : Type*} [Field K] {n : ℕ}
     (hn : 0 < n) : Nat.card K ^ n ≤ 2 * n * (monicIrreduciblesOfDegree K n).ncard := by
   rcases finite_or_infinite K with hK | hK
@@ -69,9 +71,9 @@ theorem pow_le_two_mul_mul_ncard_monicIrreduciblesOfDegree {K : Type*} [Field K]
     rw [mul_assoc]
     omega
 
-/-- The relative error in approximating `n` times the number of monic irreducible polynomials
-of degree `n` by `q^n` is at most `2 / √(q^n)`, where `q` is the cardinality of the finite
-field. This includes `n = 0`. -/
+/-- The relative error in approximating {lean}`n` times the number of monic irreducible polynomials
+of degree {lean}`n` by $`q^n` is at most $`2 / \sqrt{q^n}`, where $`q` is the cardinality of the
+finite field. This includes $`n = 0`. -/
 theorem abs_mul_ncard_monicIrreduciblesOfDegree_div_sub_one_le {K : Type*} [Field K] [Finite K]
     (n : ℕ) :
     |(n : ℝ) * (monicIrreduciblesOfDegree K n).ncard / (Nat.card K : ℝ) ^ n - 1| ≤
@@ -97,9 +99,9 @@ theorem abs_mul_ncard_monicIrreduciblesOfDegree_div_sub_one_le {K : Type*} [Fiel
       apply (div_eq_div_iff hpos.ne' (Real.sqrt_pos.2 hpos).ne').2
       rw [mul_assoc, ← pow_two, Real.sq_sqrt hpos.le]
 
-/-- The ratio `n N_q(n) / q^n` tends to `1` along any filter on which `q^n` tends to infinity.
+/-- The ratio $`n N_q(n) / q^n` tends to $`1` along any filter on which $`q^n` tends to infinity.
 The field and degree may both vary. The divergence hypothesis ensures that the fields are
-eventually finite, since `Nat.card` is zero on infinite types. -/
+eventually finite, since {name}`Nat.card` is zero on infinite types. -/
 theorem tendsto_mul_ncard_monicIrreduciblesOfDegree_div {ι : Type*} {l : Filter ι}
     (K : ι → Type*) [∀ i, Field (K i)] (n : ι → ℕ)
     (h : Tendsto (fun i ↦ Nat.card (K i) ^ n i) l atTop) :

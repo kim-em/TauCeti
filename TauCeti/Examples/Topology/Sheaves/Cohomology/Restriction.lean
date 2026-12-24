@@ -9,6 +9,8 @@ public import TauCeti.Topology.Sheaves.Cohomology.Forget
 public import TauCeti.Topology.Sheaves.SheafCondition.Sites
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Native derived restriction on proper disconnected opens and endpoint coefficients
 

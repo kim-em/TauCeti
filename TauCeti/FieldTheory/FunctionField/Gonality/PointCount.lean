@@ -23,58 +23,68 @@ import TauCeti.FieldTheory.FunctionField.Place.Zeros
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Equiv
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.Principal
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-count bound by the gonality over a finite field
 
-Let `F / k` be an algebraic function field over a finite field `k` with `q` elements. A curve with
-a map of degree `d` to the projective line has at most `d (q + 1)` rational points: this file proves
+Let $`F / k` be an algebraic function field over a finite field $`k` with $`q` elements. A curve
+with a map of degree $`d` to the projective line has at most $`d(q + 1)` rational points: this file
+proves
 
-`#{P : deg P = 1} ≤ [F : k(x)] · (q + 1)`
+$`\#\{P : \deg P = 1\} \le [F : k(x)] \cdot (q + 1)`
 
-for every transcendental `x ∈ F`, and hence `#X(𝔽_q) ≤ gonality k F · (q + 1)`.
+for every transcendental $`x \in F`, and hence
+$`\#X(\mathbb{F}_q) \le \operatorname{gonality}(k, F) \cdot (q + 1)`.
 
-The rational function field `k(x)` has exactly `q + 1` rational places, one for each point of
-`ℙ¹(k)` (`TauCeti.Place.encard_setOf_degree_eq_one_adjoin`). A rational place of `F` lies over a
-rational place of `k(x)`, and each place of `k(x)` has at most `[F : k(x)]` places of `F` above it
-(`TauCeti.Place.encard_setOf_degree_eq_one_le_finrank_mul`).
+The rational function field $`k(x)` has exactly $`q + 1` rational places, one for each point of
+$`\mathbb{P}^1(k)` ({name}`TauCeti.Place.encard_setOf_degree_eq_one_adjoin`). A rational place of
+$`F` lies over a rational place of $`k(x)`, and each place of $`k(x)` has at most $`[F : k(x)]`
+places of $`F` above it ({name}`TauCeti.Place.encard_setOf_degree_eq_one_le_finrank_mul`).
 
 Neither bound needs exactness of the constant field. A point count is a lower bound for the
-gonality: a curve over `𝔽_q` with more than `d (q + 1)` rational points has gonality greater
-than `d`.
+gonality: a curve over $`\mathbb{F}_q` with more than $`d(q + 1)` rational points has gonality
+greater than $`d`.
 
-The bound also holds with the geometric gonality in place of the gonality over `k`: if `K` is an
-algebraic closure of `k`, then `#X(𝔽_q) ≤ gonality K (F · K) · (q + 1)`, where
-`gonality K (F · K) ≤ gonality k F`. This does not follow from the bound over `k`, since a map of
-least degree to `ℙ¹` over `K` need not be defined over `k`.
+The bound also holds with the geometric gonality in place of the gonality over $`k`: if $`K` is an
+algebraic closure of $`k`, then
+$`\#X(\mathbb{F}_q) \le \operatorname{gonality}(K, F \cdot K) \cdot (q + 1)`, where
+$`\operatorname{gonality}(K, F \cdot K) \le \operatorname{gonality}(k, F)`. This does not follow
+from the bound over $`k`, since a map of least degree to $`\mathbb{P}^1` over $`K` need not be
+defined over $`k`.
 
-Let `F' = F · k'` for an algebraic extension `k'` of `k`, and let `w ∈ F'` be transcendental over
-`k'` and regular at the places of `F'` over the rational places of `F`. The Frobenius `q`-power
-map of `k'` extends to an automorphism `τ` of `F'` fixing `F`, because `F'` is the tensor product
-`F ⊗[k] k'`. A rational place `P` of `F` lies under exactly one place `P'` of `F'`, which is
-rational over `k'` and fixed by `τ`; if `w` reduces to the constant `c` at `P'`, then `τ w`
-reduces to `c ^ q`, so `τ w - w ^ q` vanishes at `P'`. This function is nonzero, as `τ w` and
-`w ^ q` have pole divisors of degrees `[F' : k'(w)]` and `q [F' : k'(w)]`, so it has at most
-`(q + 1) [F' : k'(w)]` zeros. No exactness hypothesis is needed: a rational place forces `k` to be
-exact in `F`, and then `F'` is the tensor product. When `k'` is infinite, a function `z` of least
-degree `gonality k' F'` is made regular at the finitely many places `P'` by replacing it with
-`(z - a)⁻¹` for a constant `a ∈ k'` that it avoids at all of them.
+Let $`F' = F \cdot k'` for an algebraic extension $`k'` of $`k`, and let $`w \in F'` be
+transcendental over $`k'` and regular at the places of $`F'` over the rational places of $`F`. The
+Frobenius $`q`-power map of $`k'` extends to an automorphism $`\tau` of $`F'` fixing $`F`, because
+$`F'` is the tensor product $`F \otimes_{k} k'`. A rational place $`P` of $`F` lies under exactly
+one place $`P'` of $`F'`, which is rational over $`k'` and fixed by $`\tau`; if $`w` reduces to the
+constant $`c` at $`P'`, then $`\tau w` reduces to $`c^q`, so $`\tau w - w^q` vanishes at $`P'`. This
+function is nonzero, as $`\tau w` and $`w^q` have pole divisors of degrees $`[F' : k'(w)]` and
+$`q [F' : k'(w)]`, so it has at most $`(q + 1) [F' : k'(w)]` zeros. No exactness hypothesis is
+needed: a rational place forces $`k` to be exact in $`F`, and then $`F'` is the tensor product. When
+$`k'` is infinite, a function $`z` of least degree $`\operatorname{gonality}(k', F')` is made
+regular at the finitely many places $`P'` by replacing it with $`(z - a)^{-1}` for a constant
+$`a \in k'` that it avoids at all of them.
 
 ## Main results
 
-* `TauCeti.card_degree_eq_one_le`: `#X(𝔽_q) ≤ [F : k(x)] · (q + 1)`.
-* `TauCeti.card_degree_eq_one_le_gonality`: `#X(𝔽_q) ≤ gonality k F · (q + 1)`.
-* `TauCeti.card_degree_eq_one_le_of_constantCompositum_eq_top`: `#X(𝔽_q) ≤ [F' : k'(w)] · (q + 1)`
-  for `w` in a constant field extension `F' = F · k'`, regular at the places over the rational
-  places of `F`.
-* `TauCeti.card_degree_eq_one_le_geometric_gonality`: `#X(𝔽_q) ≤ gonality k' F' · (q + 1)` for
-  `F' = F · k'` and every infinite algebraic extension `k'` of `k`, such as an algebraic closure.
+* {forward}`TauCeti.card_degree_eq_one_le`: $`\#X(\mathbb{F}_q) \le [F : k(x)] \cdot (q + 1)`.
+* {forward}`TauCeti.card_degree_eq_one_le_gonality`:
+  $`\#X(\mathbb{F}_q) \le \operatorname{gonality}(k, F) \cdot (q + 1)`.
+* {forward}`TauCeti.card_degree_eq_one_le_of_constantCompositum_eq_top`:
+  $`\#X(\mathbb{F}_q) \le [F' : k'(w)] \cdot (q + 1)` for $`w` in a constant field extension
+  $`F' = F \cdot k'`, regular at the places over the rational places of $`F`.
+* {forward}`TauCeti.card_degree_eq_one_le_geometric_gonality`:
+  $`\#X(\mathbb{F}_q) \le \operatorname{gonality}(k', F') \cdot (q + 1)` for $`F' = F \cdot k'` and
+  every infinite algebraic extension $`k'` of $`k`, such as an algebraic closure.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Corollary 1.2.3 and Corollary 3.1.12.
-* B. Poonen, *Gonality of modular curves in characteristic `p`*, Math. Res. Lett. 14 (2007),
+* B. Poonen, _Gonality of modular curves in characteristic $`p`_, Math. Res. Lett. 14 (2007),
   Appendix A.
 -/
 
@@ -86,9 +96,9 @@ namespace TauCeti
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **A curve of degree `d` over the line has at most `d (q + 1)` rational points**: over a finite
-field `k`, the rational places of an algebraic function field `F` number at most
-`[F : k(x)] · (#k + 1)` for every transcendental `x ∈ F`. -/
+/-- *A curve of degree $`d` over the line has at most $`d(q + 1)` rational points*: over a finite
+field {lean}`k`, the rational places of an algebraic function field {lean}`F` number at most
+$`[F : k(x)] \cdot (\#k + 1)` for every transcendental $`x \in F`. -/
 theorem card_degree_eq_one_le [Finite k] (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) :
     Nat.card {P : Place k F // P.degree = 1} ≤ Module.finrank k⟮x⟯ F * (Nat.card k + 1) := by
@@ -99,8 +109,8 @@ theorem card_degree_eq_one_le [Finite k] (hF : IsFunctionField k F) {x : F}
   rw [← Set.coe_ofPred, Nat.card_coe_set_eq]
   exact_mod_cast h
 
-/-- **The point-count bound by the gonality**: over a finite field `k`, an algebraic function
-field has at most `gonality k F · (#k + 1)` rational places. -/
+/-- *The point-count bound by the gonality*: over a finite field {lean}`k`, an algebraic function
+field has at most $`\operatorname{gonality}(k, F) \cdot (\#k + 1)` rational places. -/
 theorem card_degree_eq_one_le_gonality [Finite k] (hF : IsFunctionField k F) :
     Nat.card {P : Place k F // P.degree = 1} ≤ gonality k F * (Nat.card k + 1) := by
   obtain ⟨x, hx, hrank⟩ := exists_finrank_adjoin_eq_gonality hF
@@ -112,9 +122,10 @@ variable {k' F' : Type*} [Field k'] [Field F'] [Algebra k k'] [Algebra k F'] [Al
   [Algebra F F'] [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 omit [Algebra k k'] [IsScalarTower k k' F'] in
-/-- At a rational place `Q` of `F'` fixed by `τ`, where `τ` raises the constants to the power
-`q = #k`, the function `τ w - w ^ q` vanishes for every `w` regular at `Q`: modulo `Q`, the
-function `w` is a constant `c`, and both terms reduce to `c ^ q`. -/
+/-- At a rational place {lean}`Q` of {lean}`F'` fixed by {lean}`τ`, where {lean}`τ` raises the
+constants to the power $`q = \#k`, the function $`\tau w - w^q` vanishes for every {lean}`w` regular
+at {lean}`Q`: modulo {lean}`Q`, the function {lean}`w` is a constant $`c`, and both terms reduce to
+$`c^q`. -/
 private theorem valuation_apply_sub_pow_lt_one [Fintype k] {Q : Place k' F'} (hQ : Q.degree = 1)
     {τ : F' ≃+* F'} (hτQ : ∀ x, Q.valuation (τ x) = Q.valuation x)
     (hτ : ∀ c, τ (algebraMap k' F' c) = algebraMap k' F' c ^ Fintype.card k) {w : F'}
@@ -135,9 +146,9 @@ private theorem valuation_apply_sub_pow_lt_one [Fintype k] {Q : Place k' F'} (hQ
   rw [map_pow]
   exact pow_lt_one hc Fintype.card_ne_zero
 
-/-- A semilinear automorphism `τ` of a function field does not send a transcendental `w` to a
-power `w ^ q` with `q ≥ 2`: the pole divisor of `τ w` has degree `[F' : k'(w)]`, while that of
-`w ^ q` has degree `q · [F' : k'(w)]`. -/
+/-- A semilinear automorphism {lean}`τ` of a function field does not send a transcendental {lean}`w`
+to a power $`w^q` with $`q \ge 2`: the pole divisor of {lean}`τ w` has degree $`[F' : k'(w)]`, while
+that of $`w^q` has degree $`q \cdot [F' : k'(w)]`. -/
 private theorem apply_ne_pow (hF' : IsFunctionField k' F') {σ : k' ≃+* k'} {τ : F' ≃+* F'}
     (hτ : ∀ c, τ (algebraMap k' F' c) = algebraMap k' F' (σ c)) {w : F'}
     (hw : Transcendental k' w) {q : ℕ} (hq : 2 ≤ q) : τ w ≠ w ^ q := by
@@ -161,9 +172,9 @@ private theorem apply_ne_pow (hF' : IsFunctionField k' F') {σ : k' ≃+* k'} {�
     exact_mod_cast hpow.trans_le hle
   nlinarith
 
-/-- For a semilinear automorphism `τ` and a transcendental `w`, the poles of `τ w - w ^ q` are
-bounded by those of `τ w` and of `w ^ q`, so its degree over `k'` is at most
-`(q + 1) [F' : k'(w)]`. -/
+/-- For a semilinear automorphism {lean}`τ` and a transcendental {lean}`w`, the poles of
+{lean}`τ w - w ^ q` are bounded by those of {lean}`τ w` and of $`w^q`, so its degree over {lean}`k'`
+is at most $`(q + 1) [F' : k'(w)]`. -/
 private theorem finrank_adjoin_apply_sub_pow_le (hF' : IsFunctionField k' F') {σ : k' ≃+* k'}
     {τ : F' ≃+* F'} (hτ : ∀ c, τ (algebraMap k' F' c) = algebraMap k' F' (σ c)) {w : F'}
     (hw : Transcendental k' w) (q : ℕ) :
@@ -187,11 +198,11 @@ private theorem finrank_adjoin_apply_sub_pow_le (hF' : IsFunctionField k' F') {�
     Divisor.degree_poles hF' u hw, smul_eq_mul]
   ring
 
-/-- **The point-count bound by a function regular at the rational points.** Let `F / k` be a
-function field over a finite field `k`, and `F' = F · k'` the compositum with an algebraic
-extension `k'` of the constants. If `w ∈ F'` is transcendental over `k'` and regular at every
-place of `F'` lying over a rational place of `F`, then the rational places of `F` number at most
-`[F' : k'(w)] · (#k + 1)`. -/
+/-- *The point-count bound by a function regular at the rational points.* Let $`F / k` be a function
+field over a finite field {lean}`k`, and $`F' = F \cdot k'` the compositum with an algebraic
+extension {lean}`k'` of the constants. If $`w \in F'` is transcendental over {lean}`k'` and regular
+at every place of {lean}`F'` lying over a rational place of {lean}`F`, then the rational places of
+{lean}`F` number at most $`[F' : k'(w)] \cdot (\#k + 1)`. -/
 theorem card_degree_eq_one_le_of_constantCompositum_eq_top [Finite k] [Algebra.IsAlgebraic k k']
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) {w : F'}
     (hw : Transcendental k' w)
@@ -249,9 +260,9 @@ theorem card_degree_eq_one_le_of_constantCompositum_eq_top [Finite k] [Algebra.I
   have hle := finrank_adjoin_apply_sub_pow_le hF' hτσ hw (Fintype.card k)
   exact_mod_cast (Nat.cast_le.mpr hcard).trans hle
 
-/-- **Finitely many constants are bad.** At the place of `F'` over a rational place of `F`, a
-function `z` agrees to first order with at most one constant, so only finitely many constants `a`
-make `z - a` vanish at a place over a rational place of `F`. -/
+/-- *Finitely many constants are bad.* At the place of {lean}`F'` over a rational place of
+{lean}`F`, a function {lean}`z` agrees to first order with at most one constant, so only finitely
+many constants $`a` make $`z - a` vanish at a place over a rational place of {lean}`F`. -/
 private theorem finite_setOf_valuation_sub_algebraMap_lt_one [Finite k] [Algebra.IsAlgebraic k k']
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) (z : F') :
     {a : k' | ∃ P : Place k F, P.degree = 1 ∧ ∃ Q : Place k' F',
@@ -267,11 +278,11 @@ private theorem finite_setOf_valuation_sub_algebraMap_lt_one [Finite k] [Algebra
   rw [Place.eq_of_degree_eq_one_of_integers_comap_eq H h hP hQ₁ hQ₂] at ha
   exact Q₂.eq_of_valuation_sub_lt_one ha hb
 
-/-- **The point-count bound by the geometric gonality.** Over a finite field `k`, an algebraic
-function field has at most `gonality k' F' · (#k + 1)` rational places,
-where `F' = F · k'` for an infinite algebraic extension `k'` of `k`. For `k'` an algebraic closure
-of `k` this is the bound by the geometric gonality, which can be sharper than
-`TauCeti.card_degree_eq_one_le_gonality`, since `gonality k' F' ≤ gonality k F`. -/
+/-- *The point-count bound by the geometric gonality.* Over a finite field {lean}`k`, an algebraic
+function field has at most $`\operatorname{gonality}(k', F') \cdot (\#k + 1)` rational places, where
+$`F' = F \cdot k'` for an infinite algebraic extension {lean}`k'` of {lean}`k`. For {lean}`k'` an
+algebraic closure of {lean}`k` this is the bound by the geometric gonality, which can be sharper
+than {name}`TauCeti.card_degree_eq_one_le_gonality`, since {lean}`gonality k' F' ≤ gonality k F`. -/
 theorem card_degree_eq_one_le_geometric_gonality [Finite k] [Infinite k']
     [Algebra.IsAlgebraic k k'] (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) :
     Nat.card {P : Place k F // P.degree = 1} ≤ gonality k' F' * (Nat.card k + 1) := by

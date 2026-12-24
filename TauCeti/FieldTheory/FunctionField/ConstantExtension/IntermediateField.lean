@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intermediate extensions after extending constants
 
-For an exact constant field `k` in `F`, a separable algebraic extension `k' / k` preserves
-linear independence over every intermediate field `C` of `F / k` after replacing `C` by
-`k' · C`. The extension of constants may be infinite. This is the linear-algebraic input
+For an exact constant field $`k` in $`F`, a separable algebraic extension $`k' / k` preserves
+linear independence over every intermediate field $`C` of $`F / k` after replacing $`C` by
+$`k' \cdot C`. The extension of constants may be infinite. This is the linear-algebraic input
 to comparing degrees after adjoining an algebraic closure of the constants.
 
-The spanning result `TauCeti.span_range_basis_of_isAlgebraic_constantCompositum` instead
+The spanning result {forward}`TauCeti.span_range_basis_of_isAlgebraic_constantCompositum` instead
 allows arbitrary new constants when the original relative extension is algebraic.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Proposition 3.6.1.
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Proposition 3.6.1.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable [Algebra.IsSeparable k k']
 omit [Algebra.IsSeparable k k'] [Algebra k k'] [Algebra k F']
     [IsScalarTower k k' F'] [IsScalarTower k F F'] in
 /-- If the original field generates the ambient field as an algebra over the enlarged
-intermediate field, its basis over `C` spans the ambient field over that enlarged field. -/
+intermediate field, its basis over {lean}`C` spans the ambient field over that enlarged field. -/
 theorem _root_.IntermediateField.span_range_basis_eq_top_of_adjoin_eq_top
     (C : IntermediateField k F)
     {ι : Type*} (b : Module.Basis ι C F)
@@ -133,8 +136,8 @@ theorem span_range_basis_of_isAlgebraic_constantCompositum
   rw [IntermediateField.adjoin_toSubalgebra_of_isAlgebraic halg] at htop'
   exact C.span_range_basis_eq_top_of_adjoin_eq_top b htop'
 
-/-- A basis of `F / C` remains a basis of `F · k' / C · k'` for a separable algebraic extension
-of an exact constant field. Neither extension of fields needs to be finite-dimensional. -/
+/-- A basis of $`F / C` remains a basis of $`F \cdot k' / C \cdot k'` for a separable algebraic
+extension of an exact constant field. Neither extension of fields needs to be finite-dimensional. -/
 noncomputable def constantExtensionBasis (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (C : IntermediateField k F)
     {ι : Type*} (b : Module.Basis ι C F) :

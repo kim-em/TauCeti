@@ -11,32 +11,37 @@ public import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 -- Proof-only: separability of a radical extension.
 import TauCeti.FieldTheory.Kummer.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The curve `y ^ 2 = x ^ 3 + a`
+# The curve $`y^2 = x^3 + a`
 
-Let `k` be a field, `a ∈ k`, and `F = k(x, y)` with `y` transcendental over `k` and
+Let $`k` be a field, $`a \in k`, and $`F = k(x, y)` with $`y` transcendental over $`k` and
 
-`y ^ 2 = x ^ 3 + a`.
+$`y^2 = x^3 + a`.
 
-Then `F / k(y)` has degree three. If `3` is invertible in `k`, then `y` is a separating element,
-`F / k(y)` being separable, and `k` is the exact constant field of `F`. If moreover `Y ^ 2 - a` is
-squarefree, then `F / k` has genus one. These follow from the radical extension
-`x ^ 3 = y ^ 2 - a` of `k(y)`, which is tame because `3` is invertible in `k`, with the
-superelliptic genus formula `TauCeti.two_mul_genus_eq_of_pow_eq_of_squarefree`: the zeros of
-`Y ^ 2 - a`, of total degree two, and the place at infinity are totally ramified, so
-`2g - 2 = 3 (-2) + 2 · 2 + 2 · 1 = 0`.
+Then $`F / k(y)` has degree three. If $`3` is invertible in $`k`, then $`y` is a separating element,
+$`F / k(y)` being separable, and $`k` is the exact constant field of $`F`. If moreover $`Y^2 - a` is
+squarefree, then $`F / k` has genus one. These follow from the radical extension
+$`x^3 = y^2 - a` of $`k(y)`, which is tame because $`3` is invertible in $`k`, with the
+superelliptic genus formula {name}`TauCeti.two_mul_genus_eq_of_pow_eq_of_squarefree`: the zeros of
+$`Y^2 - a`, of total degree two, and the place at infinity are totally ramified, so
+$`2g - 2 = 3 (-2) + 2 \cdot 2 + 2 \cdot 1 = 0`.
 
 ## Main results
 
-* `TauCeti.finrank_adjoin_eq_three_of_sq_eq_pow_three_add` and
-  `TauCeti.isSeparable_adjoin_of_sq_eq_pow_three_add`: `F / k(y)` is separable of degree three.
-* `TauCeti.isIntegrallyClosedIn_of_sq_eq_pow_three_add`: `k` is the exact constant field of `F`.
-* `TauCeti.genus_eq_one_of_sq_eq_pow_three_add`: `F / k` has genus one.
+* {forward}`TauCeti.finrank_adjoin_eq_three_of_sq_eq_pow_three_add` and
+  {forward}`TauCeti.isSeparable_adjoin_of_sq_eq_pow_three_add`: $`F / k(y)` is separable of degree
+  three.
+* {forward}`TauCeti.isIntegrallyClosedIn_of_sq_eq_pow_three_add`: $`k` is the exact constant field
+  of $`F`.
+* {forward}`TauCeti.genus_eq_one_of_sq_eq_pow_three_add`: $`F / k` has genus one.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.6 and Proposition 3.7.3.
 -/
 
@@ -51,7 +56,7 @@ namespace TauCeti
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 variable {a : k} {x y : F}
 
-/-- Over `k(y)`, the equation reads `x ^ 3 = y ^ 2 - a`. -/
+/-- Over $`k(y)`, the equation reads $`x^3 = y^2 - a`. -/
 private theorem pow_three_eq_algebraMap (hy : Transcendental k y)
     (heq : y ^ 2 = x ^ 3 + algebraMap k F a) :
     let := ratFuncAlgebraOfTranscendental hy
@@ -62,7 +67,7 @@ private theorem pow_three_eq_algebraMap (hy : Transcendental k y)
     algebraMap_ratFuncAlgebraOfTranscendental_X hy, RatFunc.algebraMap_C,
     ← RatFunc.algebraMap_eq_C, ← IsScalarTower.algebraMap_apply, heq, add_sub_cancel_right]
 
-/-- At the place at infinity of `k(y)`, `Y ^ 2 - a` has order `-2`, prime to `3`. -/
+/-- At the place at infinity of $`k(y)`, $`Y^2 - a` has order $`-2`, prime to $`3`. -/
 private theorem gcd_ord_infty :
     Int.gcd (3 : ℕ) ((Place.infty k).ord (algebraMap k[X] (RatFunc k) (X ^ 2 - C a))) = 1 := by
   rw [Place.ord_infty, RatFunc.intDegree_polynomial, natDegree_X_pow_sub_C, Int.gcd_neg]
@@ -72,7 +77,7 @@ variable (h3 : (3 : k) ≠ 0) (hy : Transcendental k y) (hgen : k⟮x, y⟯ = �
   (heq : y ^ 2 = x ^ 3 + algebraMap k F a)
 include hy hgen heq
 
-/-- **`y ^ 2 = x ^ 3 + a` has degree three over `k(y)`**, in every characteristic. -/
+/-- *$`y^2 = x^3 + a` has degree three over $`k(y)`*, in every characteristic. -/
 theorem finrank_adjoin_eq_three_of_sq_eq_pow_three_add : Module.finrank k⟮y⟯ F = 3 := by
   let := ratFuncAlgebraOfTranscendental hy
   have := isScalarTower_ratFuncAlgebraOfTranscendental hy
@@ -84,8 +89,8 @@ theorem finrank_adjoin_eq_three_of_sq_eq_pow_three_add : Module.finrank k⟮y⟯
 
 include h3
 
-/-- **`y` is a separating element of `y ^ 2 = x ^ 3 + a`** when `3` is invertible in `k`:
-`F / k(y)` is separable. -/
+/-- *{lean}`y` is a separating element of $`y^2 = x^3 + a`* when $`3` is invertible in {lean}`k`:
+$`F / k(y)` is separable. -/
 theorem isSeparable_adjoin_of_sq_eq_pow_three_add : Algebra.IsSeparable k⟮y⟯ F := by
   let := ratFuncAlgebraOfTranscendental hy
   have := isScalarTower_ratFuncAlgebraOfTranscendental hy
@@ -94,8 +99,8 @@ theorem isSeparable_adjoin_of_sq_eq_pow_three_add : Algebra.IsSeparable k⟮y⟯
       (algebraMap k (RatFunc k)), ne_eq, map_eq_zero]) (pow_three_eq_algebraMap hy heq)
     (adjoin_eq_top_ratFunc_of_adjoin_pair_eq_top hy hgen)
 
-/-- **`y ^ 2 = x ^ 3 + a` has exact constants** when `3` is invertible in `k`: `k` is
-algebraically closed in `F`. -/
+/-- *$`y^2 = x^3 + a` has exact constants* when $`3` is invertible in {lean}`k`: {lean}`k` is
+algebraically closed in {lean}`F`. -/
 theorem isIntegrallyClosedIn_of_sq_eq_pow_three_add : IsIntegrallyClosedIn k F := by
   let := ratFuncAlgebraOfTranscendental hy
   have := isScalarTower_ratFuncAlgebraOfTranscendental hy
@@ -103,7 +108,7 @@ theorem isIntegrallyClosedIn_of_sq_eq_pow_three_add : IsIntegrallyClosedIn k F :
     inferInstance (adjoin_eq_top_ratFunc_of_adjoin_pair_eq_top hy hgen)
     (pow_three_eq_algebraMap hy heq) (by rwa [Nat.cast_ofNat]) (Place.infty k) gcd_ord_infty
 
-/-- **`y ^ 2 = x ^ 3 + a` has genus one** when `3` is invertible in `k` and `Y ^ 2 - a` is
+/-- *$`y^2 = x^3 + a` has genus one* when $`3` is invertible in {lean}`k` and $`Y^2 - a` is
 squarefree. -/
 theorem genus_eq_one_of_sq_eq_pow_three_add (ha : Squarefree (X ^ 2 - C a)) :
     genus k F = 1 := by

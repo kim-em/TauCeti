@@ -7,35 +7,40 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.ChartIdeal
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch spaces as intersections of chart ideals
 
 This file proves that the Riemann–Roch space is cut out by the chart ideals of
-`TauCeti.FieldTheory.FunctionField.Divisor.ChartIdeal`. If two affine models `R₁` and `R₂` of an
-algebraic function field `F / k` have charts covering all places, then
+{module}`TauCeti.FieldTheory.FunctionField.Divisor.ChartIdeal`. If two affine models $`R_1` and
+$`R_2` of an algebraic function field $`F / k` have charts covering all places, then
 
-`L(D) = (D_{R₁})⁻¹ ∩ (D_{R₂})⁻¹`
+$`L(D) = (D_{R_1})^{-1} \cap (D_{R_2})^{-1}`
 
-as `k`-subspaces of `F` (`TauCeti.riemannRochSpace_eq_inf_chartIdeal`). This is because a nonzero
-function lies in `(D_R)⁻¹` exactly when its order at every place `P` of the chart of `R` is at least
-`-D P` (`TauCeti.Divisor.mem_chartIdeal_inv_iff`). The membership condition is the multiplicative
-one of `TauCeti.riemannRochSpace`, so `0` belongs to every side without a separate clause.
+as $`k`-subspaces of $`F` ({forward}`TauCeti.riemannRochSpace_eq_inf_chartIdeal`). This is because a
+nonzero function lies in $`(D_R)^{-1}` exactly when its order at every place $`P` of the chart of
+$`R` is at least $`-D(P)` ({name}`TauCeti.Divisor.mem_chartIdeal_inv_iff`). The membership condition
+is the multiplicative one of {name}`TauCeti.riemannRochSpace`, so $`0` belongs to every side without
+a separate clause.
 
-For the two charts of a function `x`, the functions regular wherever `x` is and the functions
-regular at the poles of `x`, this is the two-chart description `L(D) = (D_fin)⁻¹ ∩ (D_∞)⁻¹`
-(`TauCeti.riemannRochSpace_eq_inf_twoChartIdeal`). It is the starting point for computing
-Riemann–Roch spaces with bases of the two lattices over `k[x]` and over the local ring at infinity.
+For the two charts of a function $`x`, the functions regular wherever $`x` is and the functions
+regular at the poles of $`x`, this is the two-chart description
+$`L(D) = (D_{\mathrm{fin}})^{-1} \cap (D_{\infty})^{-1}`
+({forward}`TauCeti.riemannRochSpace_eq_inf_twoChartIdeal`). It is the starting point for computing
+Riemann–Roch spaces with bases of the two lattices over $`k[x]` and over the local ring at infinity.
 
 ## Main results
 
-* `TauCeti.riemannRochSpace_eq_inf_chartIdeal`: `L(D)` is the intersection of the inverse chart
-  ideals on two affine models whose charts cover the places.
-* `TauCeti.riemannRochSpace_eq_inf_twoChartIdeal`: the same for the two charts of `x`.
+* {forward}`TauCeti.riemannRochSpace_eq_inf_chartIdeal`: $`L(D)` is the intersection of the inverse
+  chart ideals on two affine models whose charts cover the places.
+* {forward}`TauCeti.riemannRochSpace_eq_inf_twoChartIdeal`: the same for the two charts of $`x`.
 
 ## References
 
-* F. Hess, *Computing Riemann–Roch spaces in algebraic function fields and related topics*,
+* F. Hess, _Computing Riemann–Roch spaces in algebraic function fields and related topics_,
   J. Symbolic Comput. 33 (2002), Proposition 9.
 -/
 
@@ -55,9 +60,9 @@ variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
   [Algebra R₁ F] [IsScalarTower k R₁ F] [IsFractionRing R₁ F] [CommRing R₂] [IsDedekindDomain R₂]
   [Algebra k R₂] [Algebra R₂ F] [IsScalarTower k R₂ F] [IsFractionRing R₂ F]
 
-/-- **The Riemann–Roch space is an intersection of chart ideals** (Hess, Proposition 9): if every
-place is finite on one of the affine models `R₁` and `R₂`, then
-`L(D) = (D_{R₁})⁻¹ ∩ (D_{R₂})⁻¹` as `k`-subspaces of `F`. -/
+/-- *The Riemann–Roch space is an intersection of chart ideals* (Hess, Proposition 9): if every
+place is finite on one of the affine models {lean}`R₁` and {lean}`R₂`, then
+$`L(D) = (D_{R_1})^{-1} \cap (D_{R_2})^{-1}` as {lean}`k`-subspaces of {lean}`F`. -/
 theorem riemannRochSpace_eq_inf_chartIdeal
     (hcover : ∀ P : Place k F, (∀ r : R₁, algebraMap R₁ F r ∈ P.integers) ∨
       ∀ r : R₂, algebraMap R₂ F r ∈ P.integers) (D : Divisor k F) :
@@ -82,9 +87,10 @@ variable (hF : IsFunctionField k F) (x : Fˣ)
   [IsDedekindDomain (holomorphyRing {P : Place k F | (x : F) ∈ P.integers}ᶜ)]
   [IsFractionRing (holomorphyRing {P : Place k F | (x : F) ∈ P.integers}ᶜ) F]
 
-/-- **The two-chart description of `L(D)`** (Hess, Proposition 9): `L(D) = (D_fin)⁻¹ ∩ (D_∞)⁻¹`,
-where `D_fin` and `D_∞` are the chart ideals of `D` on the functions regular wherever `x` is and on
-the functions regular at the poles of `x`. -/
+/-- *The two-chart description of $`L(D)`* (Hess, Proposition 9):
+$`L(D) = (D_{\mathrm{fin}})^{-1} \cap (D_{\infty})^{-1}`, where $`D_{\mathrm{fin}}` and
+$`D_{\infty}` are the chart ideals of {lean}`D` on the functions regular wherever {lean}`x` is and
+on the functions regular at the poles of {lean}`x`. -/
 theorem riemannRochSpace_eq_inf_twoChartIdeal (D : Divisor k F) :
     riemannRochSpace D =
       ((((Additive.toMul (twoChartIdealEquiv hF x D).1 :

@@ -9,10 +9,12 @@ public import TauCeti.RingTheory.LaurentSeries.RatFunc
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 
+set_option doc.verso true
+
 /-!
 # Laurent expansion of rational functions at infinity
 
-The Laurent expansion at the rational place at infinity, with uniformizer `X⁻¹`,
+The Laurent expansion at the rational place at infinity, with uniformizer $`X^{-1}`,
 carries a dilation to the reciprocal dilation.
 -/
 
@@ -24,7 +26,7 @@ namespace TauCeti.Place
 
 variable {K : Type*} [Field K]
 
-/-- Expansion at infinity in the uniformizer `X⁻¹` agrees with expansion at zero after
+/-- Expansion at infinity in the uniformizer $`X^{-1}` agrees with expansion at zero after
 substitution of the reciprocal variable. -/
 theorem laurentSeriesExpansion_infty_eq_algebraMap (f : RatFunc K) :
     (infty K).laurentSeriesExpansion (degree_infty K) ord_infty_inv_X f =
@@ -39,7 +41,7 @@ theorem laurentSeriesExpansion_infty_eq_algebraMap (f : RatFunc K) :
     simp
   exact DFunLike.congr_fun h f
 
-/-- Rational dilation by `q` becomes formal dilation by `q⁻¹` at infinity. -/
+/-- Rational dilation by {lean}`q` becomes formal dilation by $`q^{-1}` at infinity. -/
 @[simp]
 theorem laurentSeriesExpansion_infty_rescale (q : Kˣ) (f : RatFunc K) :
     (infty K).laurentSeriesExpansion (degree_infty K) ord_infty_inv_X (RatFunc.rescale q f) =

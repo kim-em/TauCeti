@@ -9,6 +9,8 @@ import TauCeti.RingTheory.Unramified.Section.Idempotent
 import Mathlib.RingTheory.Etale.Pi
 import Mathlib.RingTheory.Henselian
 
+set_option doc.verso true
+
 /-!
 # Tests for sections of unramified algebras
 

@@ -8,38 +8,44 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import TauCeti.FieldTheory.Finite.Minpoly.Orbit
 import TauCeti.LinearAlgebra.Charpoly.Aeval.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of the characteristic polynomial of left multiplication over a finite field
 
-Let `L` be a finite extension of a finite field `k` with `q = |k|` elements, and let `φ : L →ₐ[k] K`
-be a `k`-algebra homomorphism into a commutative domain `K`. For any `u : L`, the characteristic
-polynomial of left multiplication by `u` on `L` is a power of the minimal polynomial of `u` over
-`k`, and its multiset of roots in `K` consists of the Frobenius conjugates `φ u ^ q ^ i` for
-`i < [L : k]`.
+Let $`L` be a finite extension of a finite field $`k` with $`q = |k|` elements, and let
+$`\varphi : L \to K` be a $`k`-algebra homomorphism into a commutative domain $`K`. For any
+$`u : L`, the characteristic polynomial of left multiplication by $`u` on $`L` is a power of the
+minimal polynomial of $`u` over $`k`, and its multiset of roots in $`K` consists of the Frobenius
+conjugates $`\varphi u^{q^i}` for $`i < [L : k]`.
 
 ## Main results
 
-* `AlgHom.aroots_charpoly_mulLeft`: the roots in `K` of
-  `(LinearMap.mulLeft k u).charpoly` are
-  `(Multiset.range (Module.finrank k L)).map (fun i ↦ φ u ^ Nat.card k ^ i)`.
+* {forward}`AlgHom.aroots_charpoly_mulLeft`: the roots in $`K` of the {name}`LinearMap.charpoly`
+  of {name}`LinearMap.mulLeft` by $`u` over $`k` are the image under {name}`Multiset.map` of
+  $`i \mapsto \varphi(u)^{\operatorname{card}(k)^i}` (with {name}`Nat.card`) applied to
+  {name}`Multiset.range` of {name}`Module.finrank` of $`k` and $`L`.
 
 ## Provenance
 
 Adapted from grh-lean
 (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
 Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/LocalGL/Green/TauFunctions.lean` (`New.aroots_charpoly_mulLeft`).
+[src/Lib/LocalGL/Green/TauFunctions.lean][TauFunctions] (the source's corresponding lemma).
+
+[TauFunctions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/TauFunctions.lean
 -/
 
 public section
 
 open Polynomial TauCeti.FiniteField
 
-/-- Let `L` be a finite extension of a finite field `k` and `φ : L →ₐ[k] K` a `k`-algebra
-homomorphism into a commutative domain `K`. The roots in `K` of the characteristic polynomial of
-left multiplication by `u : L` on `L`, counted with multiplicity, are the Frobenius conjugates
-`φ u ^ |k| ^ i` for `i < [L : k]`. -/
+/-- Let {lean}`L` be a finite extension of a finite field {lean}`k` and {lean}`φ : L →ₐ[k] K` a
+{lean}`k`-algebra homomorphism into a commutative domain {lean}`K`. The roots in {lean}`K` of the
+characteristic polynomial of left multiplication by $`u : L` on {lean}`L`, counted with
+multiplicity, are the Frobenius conjugates $`\varphi(u)^{|k|^i}` for $`i < [L : k]`. -/
 theorem AlgHom.aroots_charpoly_mulLeft {k L K : Type*} [Field k] [_root_.Finite k] [Field L]
     [Algebra k L]
     [FiniteDimensional k L] [CommRing K] [IsDomain K] [Algebra k K] (φ : L →ₐ[k] K) (u : L) :

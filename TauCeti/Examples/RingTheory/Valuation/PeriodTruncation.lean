@@ -9,18 +9,22 @@ import Mathlib.NumberTheory.Padics.ValuativeRel
 import TauCeti.RingTheory.Valuation.PeriodTruncation.FilteredFrobeniusModule
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
 
+set_option doc.verso true
+
 /-!
-# Checks for Fontaine's filtered truncation over `ℚ_p`
+# Checks for Fontaine's filtered truncation over $`\mathbb{Q}_p`
 
-For `E = ℚ_p` with its `p`-adic valuation and `r < p - 1`, the valuation of an integer is an
-integer power of `v p`, so the period ideal `{x | v₀ x > r / (p - 1)}` is the maximal ideal
-`{x | v₀ x ≥ 1}` and the truncation `A(ℚ_p)` is the residue field `𝔽_p`: it has
-characteristic `p`, and `Fil¹ A(ℚ_p) = 0`, since `v₀ x ≥ 1 / p` already forces `v₀ x ≥ 1`. The
-general theorem `Valuation.periodFiltration_eq_bot` only gives `Filⁱ = 0` for `i > r`.
+For $`E = \mathbb{Q}_p` with its $`p`-adic valuation and $`r < p - 1`, the valuation of an integer
+is an integer power of $`v(p)`, so the period ideal $`\{x \mid v_0(x) > r / (p - 1)\}` is the
+maximal ideal $`\{x \mid v_0(x) \ge 1\}` and the truncation $`A(\mathbb{Q}_p)` is the residue field
+$`\mathbb{F}_p`: it has characteristic $`p`, and $`\operatorname{Fil}^1 A(\mathbb{Q}_p) = 0`, since
+$`v_0 x \ge 1 / p` already forces $`v_0 x \ge 1`. The general theorem
+{name}`Valuation.periodFiltration_eq_bot` only gives $`\operatorname{Fil}^i = 0` for $`i > r`.
 
-For a perfect ring `k` of characteristic `p` and any ring map `W(k) → v.integer`, the divided
-Frobenius is semilinear for the Witt-vector Frobenius `σ`, and the truncation is a filtered
-Frobenius module over `(W(k), σ, p)` with filtration supported in `[0, r]`.
+For a perfect ring $`k` of characteristic $`p` and any ring map
+$`W(k) \to v.\mathrm{integer}`, the divided Frobenius is semilinear for the Witt-vector
+Frobenius $`\sigma`, and the truncation is a filtered Frobenius module over
+$`(W(k), \sigma, p)` with filtration supported in $`[0, r]`.
 -/
 
 namespace Padic

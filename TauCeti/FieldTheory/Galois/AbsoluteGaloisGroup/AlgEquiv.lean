@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute Galois automorphisms as algebra automorphisms
 
-Mathlib defines `Field.absoluteGaloisGroup k` as the `k`-algebra automorphisms of
-`AlgebraicClosure k`, through a definition that instance search and `simp` do not unfold. This
-file names the identification of the two as a group isomorphism.
+Mathlib defines {name}`Field.absoluteGaloisGroup` of $`k` as the $`k`-algebra automorphisms of
+{name}`AlgebraicClosure` $`k`, through a definition that instance search and {tactic}`simp` do not
+unfold. This file names the identification of the two as a group isomorphism.
 
 ## Main definitions
 
-* `Field.absoluteGaloisGroup.toAlgEquiv`: an absolute Galois automorphism viewed as a
-  `k`-algebra automorphism of `AlgebraicClosure k`.
+* {forward}`Field.absoluteGaloisGroup.toAlgEquiv`: an absolute Galois automorphism viewed as a
+  $`k`-algebra automorphism of {name}`AlgebraicClosure` $`k`.
 -/
 
 public section

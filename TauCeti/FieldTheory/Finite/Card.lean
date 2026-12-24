@@ -12,56 +12,61 @@ import Mathlib.RingTheory.IntegralDomain
 import TauCeti.Algebra.Group.Pow
 import TauCeti.Algebra.GroupWithZero.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a finite field and the integers invertible in it
 
-A finite field `K` has `q = p ^ k` elements, where `p` is its characteristic. An integer `n` is
-nonzero in `K` exactly when `p ∤ n`, so `q` and `n` are then coprime. This is the form in which the
-order `q` of a residue field enters arguments about torsion of order prime to the residue
-characteristic: multiplication by `q` is injective on such torsion.
+A finite field $`K` has $`q = p^k` elements, where $`p` is its characteristic. An integer $`n` is
+nonzero in $`K` exactly when $`p \nmid n`, so $`q` and $`n` are then coprime. This is the form in
+which the order $`q` of a residue field enters arguments about torsion of order prime to the residue
+characteristic: multiplication by $`q` is injective on such torsion.
 
 ## Main results
 
-* `TauCeti.FiniteField.natCard_coprime_of_natCast_ne_zero`: if `(n : K) ≠ 0`, then `Nat.card K`
-  and `n` are coprime.
-* `TauCeti.FiniteField.natCard_eq_ringChar_pow_log`: the order of a finite field is the
+* {forward}`TauCeti.FiniteField.natCard_coprime_of_natCast_ne_zero`: if $`(n : K) \ne 0`, then
+  {forward_lean}`Nat.card K` and $`n` are coprime.
+* {forward}`TauCeti.FiniteField.natCard_eq_ringChar_pow_log`: the order of a finite field is the
   indicated power of its characteristic.
-* `TauCeti.FiniteField.charP_of_natCard_eq_prime_pow`: a domain with `p ^ f` elements, `p` prime,
-  has characteristic `p`.
-* `TauCeti.FiniteField.odd_card_of_not_isSquare`: a finite field with a nonsquare has odd order.
-* `TauCeti.FiniteField.ringChar_ne_two_of_odd_card`: a finite field of odd order does not have
-  characteristic two.
-* `TauCeti.FiniteField.natCard_ne_two_of_sq_add_self_add_one_eq_zero`,
-  `TauCeti.FiniteField.natCard_ne_three_of_sq_add_one_eq_zero`: a field with a root of
-  `X² + X + 1` is not `𝔽₂`, and one with a root of `X² + 1` is not `𝔽₃`.
-* `TauCeti.FiniteField.forall_pow_add_one_eq_self_iff_dvd`: in a finite field `F`, every element
-  satisfies `x ^ (i + 1) = x` exactly when `#F - 1 ∣ i`.
-* `TauCeti.FiniteField.forall_pow_pow_eq_self_iff_dvd`: in a field with `p ^ n` elements, `1 < p`,
-  every element is fixed by `x ↦ x ^ p ^ m` exactly when `n ∣ m`.
-* `TauCeti.FiniteField.card_sub_one_dvd_card_sub_one`: in a finite extension `F'/F` of finite
-  fields, `#F - 1 ∣ #F' - 1`.
-* `TauCeti.FiniteField.dvd_natCard_units_of_natCard_modEq`: if a nontrivial monoid with zero with
-  left cancellation (`IsLeftCancelMulZero`) has `Nat.card ≡ 1 (mod m)`, then `m` divides the order
-  of its unit group.
-* `TauCeti.FiniteField.card_div_two_eq_mul_card_div_two`: in a finite extension `F'/F` of finite
-  fields of odd order, `#F' / 2 = ((#F' - 1) / (#F - 1)) * (#F / 2)`.
+* {forward}`TauCeti.FiniteField.charP_of_natCard_eq_prime_pow`: a domain with $`p^f` elements, $`p`
+  prime, has characteristic $`p`.
+* {forward}`TauCeti.FiniteField.odd_card_of_not_isSquare`: a finite field with a nonsquare has odd
+  order.
+* {forward}`TauCeti.FiniteField.ringChar_ne_two_of_odd_card`: a finite field of odd order does not
+  have characteristic two.
+* {forward}`TauCeti.FiniteField.natCard_ne_two_of_sq_add_self_add_one_eq_zero`,
+  {forward}`TauCeti.FiniteField.natCard_ne_three_of_sq_add_one_eq_zero`: a field with a root of
+  $`X^2 + X + 1` is not $`\mathbb{F}_2`, and one with a root of $`X^2 + 1` is not $`\mathbb{F}_3`.
+* {forward}`TauCeti.FiniteField.forall_pow_add_one_eq_self_iff_dvd`: in a finite field $`F`, every
+  element satisfies $`x^{i + 1} = x` exactly when $`\#F - 1 \mid i`.
+* {forward}`TauCeti.FiniteField.forall_pow_pow_eq_self_iff_dvd`: in a field with $`p^n` elements,
+  $`1 < p`, every element is fixed by $`x \mapsto x^{p^m}` exactly when $`n \mid m`.
+* {forward}`TauCeti.FiniteField.card_sub_one_dvd_card_sub_one`: in a finite extension $`F'/F` of
+  finite fields, $`\#F - 1 \mid \#F' - 1`.
+* {forward}`TauCeti.FiniteField.dvd_natCard_units_of_natCard_modEq`: if a nontrivial monoid with
+  zero with left cancellation ({name}`IsLeftCancelMulZero`) has
+  $`\operatorname{Nat.card} \equiv 1 \pmod{m}`, then $`m` divides the order of its unit group.
+* {forward}`TauCeti.FiniteField.card_div_two_eq_mul_card_div_two`: in a finite extension $`F'/F` of
+  finite fields of odd order, $`\#F' / 2 = ((\#F' - 1) / (\#F - 1)) \cdot (\#F / 2)`.
 -/
 
 public section
 
 namespace TauCeti.FiniteField
 
-/-- The order of a finite field `K` is the power of `ringChar K` with exponent given by
-the integer logarithm of `Nat.card K`. -/
+/-- The order of a finite field {lean}`K` is the power of {lean}`ringChar K` with exponent given by
+the integer logarithm of {lean}`Nat.card K`. -/
 theorem natCard_eq_ringChar_pow_log (K : Type*) [Field K] [Finite K] :
     Nat.card K = ringChar K ^ Nat.log (ringChar K) (Nat.card K) := by
   let := Fintype.ofFinite K
   obtain ⟨a, hp, ha⟩ := FiniteField.card K (ringChar K)
   rw [Nat.card_eq_fintype_card, ha, Nat.log_pow hp.one_lt]
 
-/-- **The order of a finite field is prime to every integer nonzero in it.** If `(n : K) ≠ 0` in a
-finite field `K`, then `Nat.card K = p ^ k` and `n` are coprime, `p` being the characteristic. -/
+/-- *The order of a finite field is prime to every integer nonzero in it.* If $`(n : K) \ne 0` in a
+finite field {lean}`K`, then {forward_lean}`Nat.card K = p ^ k` and {lean}`n` are coprime, $`p`
+being the characteristic. -/
 theorem natCard_coprime_of_natCast_ne_zero {K : Type*} [Field K] [Finite K] {n : ℕ}
     (hn : (n : K) ≠ 0) : (Nat.card K).Coprime n := by
   let := Fintype.ofFinite K
@@ -69,9 +74,9 @@ theorem natCard_coprime_of_natCast_ne_zero {K : Type*} [Field K] [Finite K] {n :
   rw [Nat.card_eq_fintype_card, hcard]
   exact Nat.Coprime.pow_left _ (hp.coprime_iff_not_dvd.2 fun h ↦ hn ((ringChar.spec K n).2 h))
 
-/-- A commutative domain with `p ^ f` elements, `p` prime, has characteristic `p`. This is the
-`Nat.card` form of Mathlib's `charP_of_card_eq_prime_pow`; the cardinality equation already makes
-the domain finite. -/
+/-- A commutative domain with $`p^f` elements, {lean}`p` prime, has characteristic {lean}`p`. This
+is the {name}`Nat.card` form of Mathlib's {name}`charP_of_card_eq_prime_pow`; the cardinality
+equation already makes the domain finite. -/
 theorem charP_of_natCard_eq_prime_pow {R : Type*} [CommRing R] [IsDomain R] {p f : ℕ}
     [hp : Fact p.Prime] (hR : Nat.card R = p ^ f) : CharP R p := by
   have := finite_of_natCard_eq_pow hp.out.ne_zero hR
@@ -87,7 +92,7 @@ theorem odd_card_of_not_isSquare {r : F} (hr : ¬IsSquare r) : Odd (Nat.card F) 
   rw [Nat.card_eq_fintype_card, Nat.odd_iff]
   exact FiniteField.odd_card_of_char_ne_two fun h ↦ hr (FiniteField.isSquare_of_char_two h r)
 
-/-- In a finite field of odd cardinality the characteristic is not `2`. -/
+/-- In a finite field of odd cardinality the characteristic is not $`2`. -/
 theorem ringChar_ne_two_of_odd_card (hodd : Odd (Nat.card F)) : ringChar F ≠ 2 := by
   have := Fintype.ofFinite F
   rw [Nat.card_eq_fintype_card, Nat.odd_iff] at hodd
@@ -95,8 +100,8 @@ theorem ringChar_ne_two_of_odd_card (hodd : Odd (Nat.card F)) : ringChar F ≠ 2
   simp [FiniteField.even_card_of_char_two h] at hodd
 
 omit [Finite F] in
-/-- A field containing a root of `X² + X + 1` does not have two elements: in `𝔽₂` every element
-satisfies `x² = x`, so `x² + x + 1 = 2x + 1 = 1`. -/
+/-- A field containing a root of $`X^2 + X + 1` does not have two elements: in $`\mathbb{F}_2` every
+element satisfies $`x^2 = x`, so $`x^2 + x + 1 = 2x + 1 = 1`. -/
 theorem natCard_ne_two_of_sq_add_self_add_one_eq_zero {ω : F} (hω : ω ^ 2 + ω + 1 = 0) :
     Nat.card F ≠ 2 := by
   rcases finite_or_infinite F with hF | hF
@@ -110,8 +115,8 @@ theorem natCard_ne_two_of_sq_add_self_add_one_eq_zero {ω : F} (hω : ω ^ 2 + �
   exact one_ne_zero (by linear_combination hω - hp - ω * h2 : (1 : F) = 0)
 
 omit [Finite F] in
-/-- A field containing a root of `X² + 1` does not have three elements: in `𝔽₃` every element
-satisfies `x³ = x`, and `i³ = −i` would force `i = 0`. -/
+/-- A field containing a root of $`X^2 + 1` does not have three elements: in $`\mathbb{F}_3` every
+element satisfies $`x^3 = x`, and $`i^3 = -i` would force $`i = 0`. -/
 theorem natCard_ne_three_of_sq_add_one_eq_zero {i : F} (hi : i ^ 2 + 1 = 0) :
     Nat.card F ≠ 3 := by
   rcases finite_or_infinite F with hF | hF
@@ -124,10 +129,10 @@ theorem natCard_ne_three_of_sq_add_one_eq_zero {i : F} (hi : i ^ 2 + 1 = 0) :
   have hp : i ^ 3 = i := by simpa [h] using FiniteField.pow_card i
   exact one_ne_zero (by linear_combination hi - i ^ 2 * h3 + i ^ 2 * hi - i * hp : (1 : F) = 0)
 
-/-- In a finite field `F`, every element satisfies `x ^ (i + 1) = x` exactly when `#F - 1 ∣ i`.
-A nonzero element satisfies `x ^ (i + 1) = x` exactly when it satisfies `x ^ i = 1`, so this is
-Mathlib's `FiniteField.forall_pow_eq_one_iff`, stated for the units of `F`, read on the elements
-of `F`. -/
+/-- In a finite field {lean}`F`, every element satisfies $`x^{i + 1} = x` exactly when
+$`\#F - 1 \mid i`. A nonzero element satisfies $`x^{i + 1} = x` exactly when it satisfies
+$`x^i = 1`, so this is Mathlib's {name}`FiniteField.forall_pow_eq_one_iff`, stated for the units of
+{lean}`F`, read on the elements of {lean}`F`. -/
 theorem forall_pow_add_one_eq_self_iff_dvd {i : ℕ} :
     (∀ x : F, x ^ (i + 1) = x) ↔ Nat.card F - 1 ∣ i := by
   have := Fintype.ofFinite F
@@ -140,10 +145,10 @@ theorem forall_pow_add_one_eq_self_iff_dvd {i : ℕ} :
         (by simpa using congrArg Units.val (h (Units.mk0 x hx)))
 
 omit [Finite F] in
-/-- In a field with `p ^ n` elements, where `1 < p`, every element is fixed by `x ↦ x ^ p ^ m`
-exactly when `n ∣ m`. This is `TauCeti.FiniteField.forall_pow_add_one_eq_self_iff_dvd` at
-`i = p ^ m - 1`, combined with Mathlib's `Nat.pow_sub_one_dvd_pow_sub_one_iff`, which turns
-`p ^ n - 1 ∣ p ^ m - 1` into `n ∣ m`. -/
+/-- In a field with $`p^n` elements, where $`1 < p`, every element is fixed by $`x \mapsto x^{p^m}`
+exactly when $`n \mid m`. This is {name}`TauCeti.FiniteField.forall_pow_add_one_eq_self_iff_dvd` at
+$`i = p^m - 1`, combined with Mathlib's {name}`Nat.pow_sub_one_dvd_pow_sub_one_iff`, which turns
+$`p^n - 1 \mid p^m - 1` into $`n \mid m`. -/
 theorem forall_pow_pow_eq_self_iff_dvd {p n m : ℕ} (hp : 1 < p) (hF : Nat.card F = p ^ n) :
     (∀ x : F, x ^ p ^ m = x) ↔ n ∣ m := by
   have : Finite F := finite_of_natCard_eq_pow (by lia) hF
@@ -157,17 +162,17 @@ section Extension
 variable {F F' : Type*} [Field F] [Field F'] [Finite F'] [Algebra F F']
 
 variable (F F') in
-/-- In a finite extension `F'/F` of finite fields, `#F - 1` divides `#F' - 1`, since
-`#F' = #F ^ [F' : F]`. -/
+/-- In a finite extension $`F'/F` of finite fields, $`\#F - 1` divides $`\#F' - 1`, since
+$`\#F' = \#F^{[F' : F]}`. -/
 theorem card_sub_one_dvd_card_sub_one : Nat.card F - 1 ∣ Nat.card F' - 1 := by
   have : Finite F := Finite.of_injective _ (algebraMap F F').injective
   have : Module.Finite F F' := .of_finite
   rw [Module.natCard_eq_pow_finrank (K := F) (V := F')]
   exact Nat.sub_one_dvd_pow_sub_one _ _
 
-/-- In a finite extension `F'/F` of finite fields of odd order, the integer `#F' / 2` is
-`((#F' - 1) / (#F - 1)) * (#F / 2)`: raising to the power `#F / 2` after the norm, which is the
-power `(#F' - 1) / (#F - 1)`, is raising to the power `#F' / 2`. -/
+/-- In a finite extension $`F'/F` of finite fields of odd order, the integer $`\#F' / 2` is
+$`((\#F' - 1) / (\#F - 1)) \cdot (\#F / 2)`: raising to the power $`\#F / 2` after the norm, which
+is the power $`(\#F' - 1) / (\#F - 1)`, is raising to the power $`\#F' / 2`. -/
 theorem card_div_two_eq_mul_card_div_two (hF : Odd (Nat.card F)) :
     Nat.card F' / 2 = (Nat.card F' - 1) / (Nat.card F - 1) * (Nat.card F / 2) := by
   have : Finite F := Finite.of_injective _ (algebraMap F F').injective
@@ -183,9 +188,9 @@ end Extension
 
 section Units
 
-/-- If a nontrivial monoid with zero with left cancellation (`IsLeftCancelMulZero`) has
-`Nat.card ≡ 1 (mod m)`, then `m` divides the order of its unit group. `Nat.card` is `0` on an
-infinite type, where `m = 1`. -/
+/-- If a nontrivial monoid with zero with left cancellation ({name}`IsLeftCancelMulZero`) has
+{lean}`Nat.card A ≡ 1 [MOD m]`, then {lean}`m` divides the order of its unit group. {name}`Nat.card`
+is $`0` on an infinite type, where $`m = 1`. -/
 theorem dvd_natCard_units_of_natCard_modEq {A : Type*} [MonoidWithZero A] [IsLeftCancelMulZero A]
     [Nontrivial A] {m : ℕ} (h : Nat.card A ≡ 1 [MOD m]) : m ∣ Nat.card Aˣ := by
   rcases Nat.eq_zero_or_pos (Nat.card A) with h0 | h0

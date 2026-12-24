@@ -8,19 +8,23 @@ module
 public import TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic
 public import TauCeti.FieldTheory.Normal.Embeddings
 
+set_option doc.verso true
+
 /-!
 # Embeddings of a field of definition and the Galois orbit
 
-A model over an intermediate field `K` of a normal algebraic extension `k / ℚ` makes
-`Gal(k / K)` a subgroup of the stabilizer of its Belyi-pair class `c`. Consequently every
-embedding `K →ₐ[ℚ] k` determines a class in the Galois orbit of `c`, independently of the
-automorphism extending the embedding. Every orbit class is reached.
+A model over an intermediate field $`K` of a normal algebraic extension $`k / \mathbb{Q}` makes
+$`\operatorname{Gal}(k / K)` a subgroup of the stabilizer of its Belyi-pair class $`c`. Consequently
+every embedding a $`\mathbb{Q}`-algebra homomorphism from $`K` to $`k` determines a class in the
+Galois orbit of $`c`, independently of the automorphism extending the embedding. Every orbit class
+is reached.
 
-The fibre over each class has cardinality `[Stab(c) : Gal(k / K)]`. In particular the degree
-of a finite field of definition is the true orbit size times this multiplicity. The field
-`K` need not be normal over `ℚ`, and no closedness hypothesis on the stabilizer is used.
+The fibre over each class has cardinality $`[\operatorname{Stab}(c) : \operatorname{Gal}(k / K)]`.
+In particular the degree of a finite field of definition is the true orbit size times this
+multiplicity. The field $`K` need not be normal over $`\mathbb{Q}`, and no closedness hypothesis on
+the stabilizer is used.
 
-These are Belyi-pair specializations of `TauCeti.FieldTheory.embeddingToOrbit` and its
+These are Belyi-pair specializations of {name}`TauCeti.FieldTheory.embeddingToOrbit` and its
 fibre and degree formulas for an arbitrary action of the ambient Galois group.
 -/
 
@@ -32,12 +36,12 @@ variable {k : Type*} [Field k] [CharZero k] [Normal ℚ k]
   {K : IntermediateField ℚ k} {c : IsoClass k}
 
 /-- An embedding of a field of definition determines a conjugate class. This map sends the
-restriction of an automorphism `g` to the class `g • c`. -/
+restriction of an automorphism $`g` to the class $`g \cdot c`. -/
 noncomputable def IsDefinedOver.embeddingToOrbit (hc : c.IsDefinedOver K)
     (φ : K →ₐ[ℚ] k) : MulAction.orbit (k ≃ₐ[ℚ] k) c :=
   FieldTheory.embeddingToOrbit hc.fixingSubgroup_le_stabilizer φ
 
-/-- The embedding obtained by restricting `g` gives the conjugate class `g • c`. -/
+/-- The embedding obtained by restricting {lean}`g` gives the conjugate class $`g \cdot c`. -/
 @[simp]
 theorem IsDefinedOver.embeddingToOrbit_comp_val (hc : c.IsDefinedOver K) (g : k ≃ₐ[ℚ] k) :
     (hc.embeddingToOrbit (g.toAlgHom.comp K.val) : IsoClass k) = g • c :=
@@ -55,8 +59,8 @@ theorem IsDefinedOver.embeddingToOrbit_smul (hc : c.IsDefinedOver K)
       g • (hc.embeddingToOrbit φ : IsoClass k) :=
   FieldTheory.embeddingToOrbit_smul hc.fixingSubgroup_le_stabilizer g φ
 
-/-- Two embeddings represented by `g` and `h` give the same conjugate class exactly when
-`g` and `h` have the same left coset of the stabilizer. -/
+/-- Two embeddings represented by {lean}`g` and {lean}`h` give the same conjugate class exactly when
+{lean}`g` and {lean}`h` have the same left coset of the stabilizer. -/
 theorem IsDefinedOver.embeddingToOrbit_eq_iff (hc : c.IsDefinedOver K)
     (g h : k ≃ₐ[ℚ] k) :
     hc.embeddingToOrbit (g.toAlgHom.comp K.val) =
@@ -66,8 +70,8 @@ theorem IsDefinedOver.embeddingToOrbit_eq_iff (hc : c.IsDefinedOver K)
   FieldTheory.embeddingToOrbit_eq_iff hc.fixingSubgroup_le_stabilizer g h
 
 /-- Every fibre of the embedding map has cardinality equal to the relative index of
-`Gal(k / K)` in the stabilizer of the class. This includes infinite fibres, whose `Nat.card`
-is zero. -/
+$`\operatorname{Gal}(k / K)` in the stabilizer of the class. This includes infinite fibres, whose
+{name}`Nat.card` is zero. -/
 theorem IsDefinedOver.card_fiber_embeddingToOrbit (hc : c.IsDefinedOver K)
     (d : MulAction.orbit (k ≃ₐ[ℚ] k) c) :
     Nat.card {φ : K →ₐ[ℚ] k // hc.embeddingToOrbit φ = d} =

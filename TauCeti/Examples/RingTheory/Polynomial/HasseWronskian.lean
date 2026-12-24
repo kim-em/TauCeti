@@ -10,28 +10,33 @@ public import TauCeti.RingTheory.Polynomial.HasseWronskian
 import Mathlib.Algebra.CharP.Two
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Examples of Hasse Wronskians and their degree and multiplicity estimates
 
-The Hasse Wronskian of the monomials `1, X, …, X^(ℓ - 1)` is the determinant of a unitriangular
-matrix, so it is `1`; the degree estimate
-`natDegree W(g) + (0 + 1 + ⋯ + (ℓ - 1)) ≤ ∑ⱼ natDegree gⱼ` is then an equality. For
-`(1, X, X²)` the classical Wronskian is `0! · 1! · 2! = 2` times it: the normalisation matters.
-Further, `W(1, X) = 1`, `W(X, 2X) = 0` and `W(1, 1) = 0`; the last shows that the degree estimate
-needs `W(g) ≠ 0`, since `0 + 1 ≤ 0` fails.
+The Hasse Wronskian of the monomials $`1, X, \ldots, X^{\mathcal{l} - 1}` is the determinant of a
+unitriangular matrix, so it is $`1`; the degree estimate
+$`\operatorname{natDegree} W(g) + (0 + 1 + \cdots + (\mathcal{l} - 1)) \le \sum_j \operatorname{natDegree} g_j`
+is then an equality. For $`(1, X, X^2)` the classical Wronskian is $`0! \cdot 1! \cdot 2! = 2`
+times it: the normalisation matters. Further,
+$`W(1, X) = 1`, $`W(X, 2X) = 0` and $`W(1, 1) = 0`; the last shows that the degree estimate needs
+$`W(g) \ne 0`, since $`0 + 1 \le 0` fails.
 
-For a space `V` of polynomials with a basis `b` of `ℓ` members and a nonzero `f ∈ V` vanishing
-to order `μ` at `a`, the Hasse Wronskian `W(b)` vanishes to order at least `μ + 1 - ℓ` at `a` in
-characteristic zero. For `ℓ = 1` this is an equality, since `W(b) = b₀` is a nonzero multiple of
-`f`. For `V = span (1, X^μ)` with `μ ≥ 1` it is attained: `W(1, X^μ) = μ X^(μ - 1)` vanishes to
-order `μ - 1 = (μ + 1) - 2` at zero.
+For a space $`V` of polynomials with a basis $`b` of $`\mathcal{l}` members and a nonzero $`f \in V`
+vanishing to order $`\mu` at $`a`, the Hasse Wronskian $`W(b)` vanishes to order at least
+$`\mu + 1 - \mathcal{l}` at $`a` in characteristic zero. For $`\mathcal{l} = 1` this is an equality,
+since $`W(b) = b_0` is a nonzero multiple of $`f`. For $`V = \operatorname{span}(1, X^{\mu})` with
+$`\mu \ge 1` it is attained: $`W(1, X^{\mu}) = \mu X^{\mu - 1}` vanishes to order
+$`\mu - 1 = (\mu + 1) - 2` at zero.
 
-Characteristic zero is needed for the nonvanishing criterion and the numerical bound. Over `𝔽₂`
-the polynomials `1` and `X²` are linearly independent, but `W(1, X²) = 0`: the divisibility
-`X ∣ W(1, X²)` holds, while the bound `(2 + 1) - 2 = 1` on its root multiplicity at zero fails.
-And a commutative ring is too weak for dependence to force vanishing: over `ℤ/4ℤ` the constant
-`2` is dependent, since `2 · 2 = 0`, but `W(2) = 2 ≠ 0`; over the characteristic-zero ring `ℚ × ℚ`
-the constant `(1, 0)` behaves in the same way.
+Characteristic zero is needed for the nonvanishing criterion and the numerical bound. Over
+$`\mathbb{F}_2` the polynomials $`1` and $`X^2` are linearly independent, but $`W(1, X^2) = 0`: the
+divisibility $`X \mid W(1, X^2)` holds, while the bound $`(2 + 1) - 2 = 1` on its root multiplicity
+at zero fails. And a commutative ring is too weak for dependence to force vanishing: over
+$`\mathbb{Z}/4\mathbb{Z}` the constant $`2` is dependent, since $`2 \cdot 2 = 0`, but
+$`W(2) = 2 \ne 0`; over the characteristic-zero ring $`\mathbb{Q} \times \mathbb{Q}` the constant
+$`(1, 0)` behaves in the same way.
 -/
 
 public section
@@ -47,8 +52,8 @@ example (ℓ : ℕ) :
       ∑ j : Fin ℓ, ((X : ℤ[X]) ^ (j : ℕ)).natDegree := by
   simp
 
-/-- The Hasse Wronskian of `(1, X, X²)` over `ℚ` is `1`, the case `m = 3` of
-`Polynomial.hasseWronskian_X_pow`. -/
+/-- The Hasse Wronskian of $`(1, X, X^2)` over $`\mathbb{Q}` is $`1`, the case $`m = 3` of
+{name}`Polynomial.hasseWronskian_X_pow`. -/
 theorem hasseWronskian_one_X_X_sq : hasseWronskian ![(1 : ℚ[X]), X, X ^ 2] = 1 := by
   convert hasseWronskian_X_pow ℚ 3 using 2
   ext1 j
@@ -106,7 +111,7 @@ example : LinearIndependent (ZMod 2) ![(1 : (ZMod 2)[X]), X ^ 2] := by
   exact ⟨by simpa [coeff_one, coeff_X_pow] using congrArg (fun p ↦ p.coeff 0) h,
     by simpa [coeff_one, coeff_X_pow] using congrArg (fun p ↦ p.coeff 2) h⟩
 
-/-- Over `𝔽₂` the Hasse Wronskian of the independent family `(1, X²)` vanishes. -/
+/-- Over $`\mathbb{F}_2` the Hasse Wronskian of the independent family $`(1, X^2)` vanishes. -/
 theorem hasseWronskian_one_X_sq_zmod_two : hasseWronskian ![(1 : (ZMod 2)[X]), X ^ 2] = 0 := by
   have h : (1 : (ZMod 2)[X]) + 1 = 0 := CharTwo.add_self_eq_zero 1
   simp [wronskian, h]

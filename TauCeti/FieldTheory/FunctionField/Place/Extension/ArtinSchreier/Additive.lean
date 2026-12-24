@@ -11,54 +11,61 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Eisenstein
 import TauCeti.FieldTheory.ArtinSchreier.Additive
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.RingTheory.Valuation.PowSubPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total ramification at a reduced pole of an additive Artin–Schreier equation
 
-Let `V` be a finite additive subgroup of `F` consisting of constants, i.e. of elements algebraic
-over `k`, with additive polynomial `a_V = ∏_{c ∈ V} (X - c)`. Suppose `F' = F(y)` with
-`a_V (y) = u`. Constants have order zero at every place, so at a pole of `y` each factor `y - c`
-has the order of `y`, and
+Let $`V` be a finite additive subgroup of $`F` consisting of constants, i.e. of elements algebraic
+over $`k`, with additive polynomial $`a_V = \prod_{c \in V} (X - c)`. Suppose $`F' = F(y)` with
+$`a_V (y) = u`. Constants have order zero at every place, so at a pole of $`y` each factor $`y - c`
+has the order of $`y`, and
 
-`ord_{P'} (a_V (y)) = |V| · ord_{P'} y`.
+$`\operatorname{ord}_{P'} (a_V (y)) = |V| \cdot \operatorname{ord}_{P'} y`.
 
-If `u` has a pole at the place `P` below `P'`, so does `y`, and taking orders gives
-`|V| · ord_{P'} y = e(P' ∣ P) · ord_P u`. When `ord_P u` is prime to `|V|`, this makes `|V|`
-divide `e(P' ∣ P)`. The equation bounds `[F' : F]` by `|V|`, and the fundamental inequality
-bounds `e(P' ∣ P)` by `[F' : F]`. Hence `[F' : F] = e(P' ∣ P) = |V|`: the place is totally
-ramified and the degree is proved, not assumed.
+If $`u` has a pole at the place $`P` below $`P'`, so does $`y`, and taking orders gives
+$`|V| \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`. When
+$`\operatorname{ord}_P u` is prime to $`|V|`, this makes $`|V|` divide $`e(P' \mid P)`. The equation
+bounds $`[F' : F]` by $`|V|`, and the fundamental inequality bounds $`e(P' \mid P)` by $`[F' : F]`.
+Hence $`[F' : F] = e(P' \mid P) = |V|`: the place is totally ramified and the degree is proved, not
+assumed.
 
-Additivity of `a_V` turns `y - w`, for `w ∈ F`, into a root of `a_V - (u - a_V (w))`, so the same
-holds when only some representative `u - a_V (w)` has a pole of order prime to `|V|`. In
-characteristic `p`, `|V|` is a power of `p`, so the condition is that the pole order is prime to
-`p`: this is the totally ramified case of Stichtenoth's Proposition 3.7.10(d), with the reduced
-representative supplied as input. For `V` the prime field, `a_V = X ^ p - X` and this is the
-Artin–Schreier case of `TauCeti/FieldTheory/FunctionField/Place/Extension/ArtinSchreier/Basic.lean`.
+Additivity of $`a_V` turns $`y - w`, for $`w \in F`, into a root of $`a_V - (u - a_V (w))`, so the
+same holds when only some representative $`u - a_V (w)` has a pole of order prime to $`|V|`. In
+characteristic $`p`, $`|V|` is a power of $`p`, so the condition is that the pole order is prime to
+$`p`: this is the totally ramified case of Stichtenoth's Proposition 3.7.10(d), with the reduced
+representative supplied as input. For $`V` the prime field, $`a_V = X^p - X` and this is the
+Artin–Schreier case of
+{module -checked}`TauCeti.FieldTheory.FunctionField.Place.Extension.ArtinSchreier.Basic`.
 
-At such a pole the Bezout identity `|V| α + ord_P u · β = 1` gives a uniformizer
-`z = y ^ β · t ^ α`, with `t` a uniformizer of `P`, which generates `F' / F`. A nonidentity
-automorphism translates `y` by a nonzero constant `c ∈ V`, and `|V| = 0` in `F` forces `β ≠ 0` in
-`F'`, so the displacement `σ z - z = ((y + c) ^ β - y ^ β) · t ^ α` has order
-`ord z - ord y = 1 - ord_P u`. These displacements compute the different exponent of the
-extension.
+At such a pole the Bezout identity $`|V| \alpha + \operatorname{ord}_P u \cdot \beta = 1` gives a
+uniformizer $`z = y^{\beta} \cdot t^{\alpha}`, with $`t` a uniformizer of $`P`, which generates
+$`F' / F`. A nonidentity automorphism translates $`y` by a nonzero constant $`c \in V`, and
+$`|V| = 0` in $`F` forces $`\beta \ne 0` in $`F'`, so the displacement
+$`\sigma z - z = ((y + c)^{\beta} - y^{\beta}) \cdot t^{\alpha}` has order
+$`\operatorname{ord} z - \operatorname{ord} y = 1 - \operatorname{ord}_P u`. These displacements
+compute the different exponent of the extension.
 
 ## Main results
 
-* `TauCeti.Place.ord_aeval_additivePolynomial_of_ord_neg`: `ord (a_V (y)) = |V| · ord y` at a
-  pole of `y`; `TauCeti.Place.ord_aeval_additivePolynomial_neg_iff`: `a_V (y)` has a pole exactly
-  where `y` has one.
-* `TauCeti.Place.finrank_eq_card_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one` and
-  `TauCeti.Place.isTotallyRamified_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one`: at a pole of
-  `u` of order prime to `|V|`, `[F' : F] = |V|` and the place is totally ramified.
-* `TauCeti.Place.isTotallyRamified_of_exists_reduced_additivePolynomial_pole`: the same for a
-  supplied representative `u - a_V (w)`.
-* `TauCeti.Place.exists_uniformizer_ord_aut_sub_of_aeval_additivePolynomial_eq`: the Bezout
-  uniformizer `y ^ β · t ^ α` generates `F' / F`, and its displacement by every nonidentity
-  automorphism has order `1 - ord_P u`.
+* {forward}`TauCeti.Place.ord_aeval_additivePolynomial_of_ord_neg`:
+  $`\operatorname{ord} (a_V (y)) = |V| \cdot \operatorname{ord} y` at a pole of $`y`;
+  {forward}`TauCeti.Place.ord_aeval_additivePolynomial_neg_iff`: $`a_V (y)` has a pole exactly where
+  $`y` has one.
+* {forward}`TauCeti.Place.finrank_eq_card_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one` and
+  {forward}`TauCeti.Place.isTotallyRamified_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one`: at a
+  pole of $`u` of order prime to $`|V|`, $`[F' : F] = |V|` and the place is totally ramified.
+* {forward}`TauCeti.Place.isTotallyRamified_of_exists_reduced_additivePolynomial_pole`: the same for
+  a supplied representative $`u - a_V (w)`.
+* {forward}`TauCeti.Place.exists_uniformizer_ord_aut_sub_of_aeval_additivePolynomial_eq`: the Bezout
+  uniformizer $`y^{\beta} \cdot t^{\alpha}` generates $`F' / F`, and its displacement by every
+  nonidentity automorphism has order $`1 - \operatorname{ord}_P u`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.10.
 -/
 
@@ -78,7 +85,7 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable (k F) [Algebra.IsIntegral F F'] {P' : Place k' F'}
 
 omit [Algebra.IsIntegral F F'] in
-/-- At a pole of `y`, subtracting a constant does not change the order. -/
+/-- At a pole of {lean}`y`, subtracting a constant does not change the order. -/
 private theorem ord_sub_algebraMap_of_ord_neg {c : F} (hc : IsAlgebraic k c) {y : F'}
     (hy : P'.ord y < 0) : P'.ord (y - algebraMap F F' c) = P'.ord y := by
   rcases eq_or_ne c 0 with rfl | h0
@@ -95,8 +102,9 @@ private theorem ord_sub_algebraMap_of_ord_neg {c : F} (hc : IsAlgebraic k c) {y 
 variable (V : AddSubgroup F) [Fintype V]
 
 omit [Algebra.IsIntegral F F'] in
-/-- **The order of `a_V (y)` at a pole of `y`.** If `V` consists of constants, then
-`ord_{P'} (a_V (y)) = |V| · ord_{P'} y` whenever `ord_{P'} y < 0`. -/
+/-- *The order of $`a_V (y)` at a pole of {lean}`y`.* If {lean}`V` consists of constants, then
+$`\operatorname{ord}_{P'} (a_V (y)) = |V| \cdot \operatorname{ord}_{P'} y` whenever
+$`\operatorname{ord}_{P'} y < 0`. -/
 theorem ord_aeval_additivePolynomial_of_ord_neg (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'}
     (hy : P'.ord y < 0) :
     P'.ord (aeval y V.additivePolynomial) = Fintype.card V * P'.ord y := by
@@ -108,7 +116,8 @@ theorem ord_aeval_additivePolynomial_of_ord_neg (hV : ∀ c ∈ V, IsAlgebraic k
   exact hy.ne this.symm
 
 omit [Algebra.IsIntegral F F'] in
-/-- If `V` consists of constants, then `a_V (y)` has a pole exactly where `y` has one. -/
+/-- If {lean}`V` consists of constants, then $`a_V (y)` has a pole exactly where {lean}`y` has one.
+-/
 theorem ord_aeval_additivePolynomial_neg_iff (hV : ∀ c ∈ V, IsAlgebraic k c) (y : F') :
     P'.ord (aeval y V.additivePolynomial) < 0 ↔ P'.ord y < 0 := by
   refine ⟨fun hy ↦ ?_, fun hy ↦ ?_⟩
@@ -124,7 +133,8 @@ theorem ord_aeval_additivePolynomial_neg_iff (hV : ∀ c ∈ V, IsAlgebraic k c)
   · rw [ord_aeval_additivePolynomial_of_ord_neg k F V hV hy]
     exact mul_neg_of_pos_of_neg (by exact_mod_cast Fintype.card_pos) hy
 
-/-- Orders in `a_V (y) = u` at a pole of `u`: `|V| · ord_{P'} y = e(P' ∣ P) · ord_P u`. -/
+/-- Orders in $`a_V (y) = u` at a pole of {lean}`u`:
+$`|V| \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`. -/
 theorem natCast_card_mul_ord_eq_ramificationIdx_mul_ord_of_aeval_additivePolynomial_eq
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F}
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -162,8 +172,8 @@ private theorem finrank_eq_card_and_ramificationIdx_eq_card_of_aeval_additivePol
   have he : ramificationIdx F P' ≤ Module.finrank F F' := ramificationIdx_le_finrank F P'
   omega
 
-/-- A generator with `a_V (y) = u` has degree `|V|` if `u` has a pole of order prime to `|V|`
-and `V` consists of constants. -/
+/-- A generator with $`a_V (y) = u` has degree $`|V|` if {lean}`u` has a pole of order prime to
+$`|V|` and {lean}`V` consists of constants. -/
 theorem finrank_eq_card_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -173,7 +183,7 @@ theorem finrank_eq_card_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
   (finrank_eq_card_and_ramificationIdx_eq_card_of_aeval_additivePolynomial_eq k F V hV hgen hy hu
     hcop).1
 
-/-- A pole of `u` of order prime to `|V|` has ramification index `|V|` in `F(y) / F`. -/
+/-- A pole of {lean}`u` of order prime to $`|V|` has ramification index $`|V|` in $`F(y) / F`. -/
 theorem ramificationIdx_eq_card_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -183,7 +193,7 @@ theorem ramificationIdx_eq_card_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
   (finrank_eq_card_and_ramificationIdx_eq_card_of_aeval_additivePolynomial_eq k F V hV hgen hy hu
     hcop).2
 
-/-- A pole of `u` of order prime to `|V|` is totally ramified in `F(y) / F`. -/
+/-- A pole of {lean}`u` of order prime to $`|V|` is totally ramified in $`F(y) / F`. -/
 theorem isTotallyRamified_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -195,8 +205,8 @@ theorem isTotallyRamified_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
       hcop
   rw [isTotallyRamified_iff, h.1, h.2]
 
-/-- At a pole of `u` of order prime to `|V|`, the generator `y` has the order of `u`:
-`ord_{P'} y = ord_P u`. -/
+/-- At a pole of {lean}`u` of order prime to $`|V|`, the generator {lean}`y` has the order of
+{lean}`u`: $`\operatorname{ord}_{P'} y = \operatorname{ord}_P u`. -/
 theorem ord_eq_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -209,8 +219,8 @@ theorem ord_eq_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one
     hcop] at hkey
   exact mul_left_cancel₀ (by exact_mod_cast Fintype.card_ne_zero) hkey
 
-/-- Translating the generator by `-w` turns a pole of the representative `u - a_V (w)` into the
-pole case of `finrank_eq_card_and_ramificationIdx_eq_card_of_aeval_additivePolynomial_eq`. -/
+/-- Translating the generator by $`-w` turns a pole of the representative $`u - a_V (w)` into the
+pole case of {name}`finrank_eq_card_and_ramificationIdx_eq_card_of_aeval_additivePolynomial_eq`. -/
 private theorem finrank_eq_card_and_ramificationIdx_eq_card_of_exists_reduced_pole
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -226,10 +236,10 @@ private theorem finrank_eq_card_and_ramificationIdx_eq_card_of_exists_reduced_po
     ?_ hwneg hwcop
   rw [AddSubgroup.aeval_additivePolynomial_sub, hy, aeval_algebraMap_apply, map_sub]
 
-/-- **Total ramification at a reduced pole** (Stichtenoth, Proposition 3.7.10(d)): if `V`
-consists of constants and some representative `u - a_V (w)` has a pole of order prime to `|V|`
-below `P'`, then `P'` is totally ramified over that place. No hypothesis on the residue field is
-needed. -/
+/-- *Total ramification at a reduced pole* (Stichtenoth, Proposition 3.7.10(d)): if {lean}`V`
+consists of constants and some representative $`u - a_V (w)` has a pole of order prime to $`|V|`
+below {lean}`P'`, then {lean}`P'` is totally ramified over that place. No hypothesis on the residue
+field is needed. -/
 theorem isTotallyRamified_of_exists_reduced_additivePolynomial_pole
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -240,7 +250,7 @@ theorem isTotallyRamified_of_exists_reduced_additivePolynomial_pole
     hpole
   rw [isTotallyRamified_iff, h.1, h.2]
 
-/-- A reduced pole of order prime to `|V|` forces `[F(y) : F] = |V|`. -/
+/-- A reduced pole of order prime to $`|V|` forces $`[F(y) : F] = |V|`. -/
 theorem finrank_eq_card_of_exists_reduced_additivePolynomial_pole
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -249,7 +259,7 @@ theorem finrank_eq_card_of_exists_reduced_additivePolynomial_pole
     Module.finrank F F' = Fintype.card V :=
   (finrank_eq_card_and_ramificationIdx_eq_card_of_exists_reduced_pole k F V hV hgen hy hpole).1
 
-/-- A reduced pole of order prime to `|V|` has ramification index `|V|`. -/
+/-- A reduced pole of order prime to $`|V|` has ramification index $`|V|`. -/
 theorem ramificationIdx_eq_card_of_exists_reduced_additivePolynomial_pole
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -258,10 +268,11 @@ theorem ramificationIdx_eq_card_of_exists_reduced_additivePolynomial_pole
     ramificationIdx F P' = Fintype.card V :=
   (finrank_eq_card_and_ramificationIdx_eq_card_of_exists_reduced_pole k F V hV hgen hy hpole).2
 
-/-- At a pole of `u` of order prime to `|V|`, where `V` consists of constants and `a_V (y) = u`
-generates `F' / F`, a Bezout combination `z = y ^ β · t ^ α` of the generator and a uniformizer `t`
-of the place below, with `|V| α + ord_P u · β = 1`, is a uniformizer at `P'` that still generates
-`F' / F`. -/
+/-- At a pole of {lean}`u` of order prime to $`|V|`, where {lean}`V` consists of constants and
+$`a_V (y) = u` generates $`F' / F`, a Bezout combination $`z = y^{\beta} \cdot t^{\alpha}` of the
+generator and a uniformizer $`t` of the place below, with
+$`|V| \alpha + \operatorname{ord}_P u \cdot \beta = 1`, is a uniformizer at {lean}`P'` that still
+generates $`F' / F`. -/
 private theorem exists_eq_zpow_mul_adjoin_eq_top_ord_eq_one_of_aeval_additivePolynomial_eq
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -293,10 +304,11 @@ private theorem exists_eq_zpow_mul_adjoin_eq_top_ord_eq_one_of_aeval_additivePol
     (isTotallyRamified_of_aeval_additivePolynomial_eq_of_gcd_ord_eq_one k F V hV hgen hy hu hcop)
     hzo, hzo⟩
 
-/-- **A generating uniformizer with constant Galois displacements** at a pole of `u` of order
-prime to `|V|`, where `V` consists of constants and `a_V (y) = u` generates `F' / F`: some
-uniformizer `z` at `P'` generates `F' / F`, and `ord_{P'} (σ z - z) = 1 - ord_P u` for every
-nonidentity `F`-automorphism `σ` of `F'`. No hypothesis on the residue field is needed. -/
+/-- *A generating uniformizer with constant Galois displacements* at a pole of {lean}`u` of order
+prime to $`|V|`, where {lean}`V` consists of constants and $`a_V (y) = u` generates $`F' / F`: some
+uniformizer $`z` at {lean}`P'` generates $`F' / F`, and
+$`\operatorname{ord}_{P'} (\sigma z - z) = 1 - \operatorname{ord}_P u` for every nonidentity
+{lean}`F`-automorphism $`\sigma` of {lean}`F'`. No hypothesis on the residue field is needed. -/
 theorem exists_uniformizer_ord_aut_sub_of_aeval_additivePolynomial_eq
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)

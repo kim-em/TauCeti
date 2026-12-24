@@ -14,54 +14,59 @@ import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
 import TauCeti.GroupTheory.Subgroup.AdditiveRank
 import TauCeti.FieldTheory.FunctionField.RiemannRoch.AffineClassNumber
 import TauCeti.RingTheory.DedekindDomain.SInteger.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Units of holomorphy rings and the `S`-unit theorem for function fields
+# Units of holomorphy rings and the $`S`-unit theorem for function fields
 
-For a set `S` of places of an algebraic function field `F / k`, a nonzero function of the
-holomorphy ring `𝒪_S` is a unit of `𝒪_S` exactly when it has no zero on `S`. For a finite set `T`
-of places, the units of `𝒪_{Tᶜ}` are therefore the **`T`-units** of `F`: the functions with
-neither zeros nor poles outside `T`.
+For a set $`S` of places of an algebraic function field $`F / k`, a nonzero function of the
+holomorphy ring $`\mathcal{O}_S` is a unit of $`\mathcal{O}_S` exactly when it has no zero on $`S`.
+For a finite set $`T` of places, the units of $`\mathcal{O}_{T^c}` are therefore the *$`T`-units* of
+$`F`: the functions with neither zeros nor poles outside $`T`.
 
-This file proves **Dirichlet's `S`-unit theorem for function fields with a finite constant field**
-(Rosen, Proposition 14.2): for every finite set `T` of places, the group of `T`-units is finitely
-generated of rank `|T| - 1`. For `T` empty the `T`-units are the nonzero constants, a finite group,
-so the formula holds there too with truncated subtraction.
+This file proves *Dirichlet's $`S`-unit theorem for function fields with a finite constant field*
+(Rosen, Proposition 14.2): for every finite set $`T` of places, the group of $`T`-units is finitely
+generated of rank $`|T| - 1`. For $`T` empty the $`T`-units are the nonzero constants, a finite
+group, so the formula holds there too with truncated subtraction.
 
-The proof reduces to the `S`-unit theorem of a Dedekind domain with finite class group,
-`TauCeti.finrank_sUnits`. Fix a place `P₀ ∈ T` and let `R₀ = 𝒪_{{P₀}ᶜ}` be the ring of functions
-regular away from `P₀`. It is a Dedekind domain with fraction field `F` whose height one primes are
-the places other than `P₀`, its class group is finite over a finite constant field, and its units
-are the nonzero constants: by the product formula a function whose zeros and poles all lie at
-`P₀` has none at all (`TauCeti.Place.ord_eq_zero_of_forall_ne_ord_eq_zero`). The `T`-units of `F`
-are then the `S`-units of `R₀` for the set `S` of the `|T| - 1` primes coming from `T \ {P₀}`.
+The proof reduces to the $`S`-unit theorem of a Dedekind domain with finite class group,
+{name}`TauCeti.finrank_sUnits`. Fix a place $`P_0 \in T` and let $`R_0 = \mathcal{O}_{\{P_0\}^c}` be
+the ring of functions regular away from $`P_0`. It is a Dedekind domain with fraction field $`F`
+whose height one primes are the places other than $`P_0`, its class group is finite over a finite
+constant field, and its units are the nonzero constants: by the product formula a function whose
+zeros and poles all lie at $`P_0` has none at all
+({name}`TauCeti.Place.ord_eq_zero_of_forall_ne_ord_eq_zero`). The $`T`-units of $`F` are then the
+$`S`-units of $`R_0` for the set $`S` of the $`|T| - 1` primes coming from $`T \setminus \{P_0\}`.
 
 ## Main results
 
-* `TauCeti.isUnit_holomorphyRing_iff`: a nonzero function of `𝒪_S` is a unit exactly when it has
-  order zero at every place of `S`.
-* `TauCeti.mem_range_unitsMap_holomorphyRing_iff`: the same statement for the units of `𝒪_S`
-  viewed in `Fˣ`.
-* `TauCeti.Divisor.mem_range_unitsMap_holomorphyRing_compl_iff_support_principal_subset`:
-  the units of `𝒪_{Sᶜ}` are the nonzero functions whose principal divisors are supported on `S`.
-* `TauCeti.exists_units_holomorphyRing_principal_eq_classNumber_smul`: `h_F · D` is the divisor
-  of a unit of `𝒪_S` for every degree-zero divisor `D` with no coefficient on `S`, where `h_F` is
-  the class number.
-* `TauCeti.exists_units_holomorphyRing_forall_ord_eq`: the units of `𝒪_S` realize every vector
-  of orders at a finite set `T` disjoint from `S` divisible by `h_F · deg P₀`, for a place `P₀`
-  outside `S ∪ T`.
-* `TauCeti.isUnit_holomorphyRing_compl_singleton_iff`: the units of `𝒪_{{P}ᶜ}` are the nonzero
-  constants.
-* `TauCeti.fg_units_holomorphyRing_compl`: over a finite constant field, the units of `𝒪_{Tᶜ}`
-  form a finitely generated group for every finite `T`.
-* `TauCeti.finrank_units_holomorphyRing_compl`: **Dirichlet's `S`-unit theorem for function
-  fields** — their rank is `|T| - 1`.
+* {forward}`TauCeti.isUnit_holomorphyRing_iff`: a nonzero function of $`\mathcal{O}_S` is a unit
+  exactly when it has order zero at every place of $`S`.
+* {forward}`TauCeti.mem_range_unitsMap_holomorphyRing_iff`: the same statement for the units of
+  $`\mathcal{O}_S` viewed in $`F^x`.
+* {forward}`TauCeti.Divisor.mem_range_unitsMap_holomorphyRing_compl_iff_support_principal_subset`:
+  the units of $`\mathcal{O}_{S^c}` are the nonzero functions whose principal divisors are supported
+  on $`S`.
+* {forward}`TauCeti.exists_units_holomorphyRing_principal_eq_classNumber_smul`: $`h_F \cdot D` is
+  the divisor of a unit of $`\mathcal{O}_S` for every degree-zero divisor $`D` with no coefficient
+  on $`S`, where $`h_F` is the class number.
+* {forward}`TauCeti.exists_units_holomorphyRing_forall_ord_eq`: the units of $`\mathcal{O}_S`
+  realize every vector of orders at a finite set $`T` disjoint from $`S` divisible by
+  $`h_F \cdot \deg P_0`, for a place $`P_0` outside $`S \cup T`.
+* {forward}`TauCeti.isUnit_holomorphyRing_compl_singleton_iff`: the units of
+  $`\mathcal{O}_{\{P\}^c}` are the nonzero constants.
+* {forward}`TauCeti.fg_units_holomorphyRing_compl`: over a finite constant field, the units of
+  $`\mathcal{O}_{T^c}` form a finitely generated group for every finite $`T`.
+* {forward}`TauCeti.finrank_units_holomorphyRing_compl`: *Dirichlet's $`S`-unit theorem for function
+  fields* — their rank is $`|T| - 1`.
 
 ## References
 
-* M. Rosen, *Number Theory in Function Fields*, GTM 210, Springer, 2002, Chapter 14,
+* M. Rosen, _Number Theory in Function Fields_, GTM 210, Springer, 2002, Chapter 14,
   Proposition 14.2.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.2 and Proposition 5.1.3.
 -/
 
@@ -77,8 +82,8 @@ variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 
 /-! ### Units of a holomorphy ring -/
 
-/-- **A nonzero function of `𝒪_S` is a unit of `𝒪_S` exactly when it has no zero on `S`**: its
-inverse then has no pole on `S` either. -/
+/-- *A nonzero function of $`\mathcal{O}_S` is a unit of $`\mathcal{O}_S` exactly when it has no
+zero on {lean}`S`*: its inverse then has no pole on {lean}`S` either. -/
 theorem isUnit_holomorphyRing_iff {S : Set (Place k F)} {x : holomorphyRing S}
     (hx : (x : F) ≠ 0) : IsUnit x ↔ ∀ P ∈ S, P.ord (x : F) = 0 := by
   refine ⟨fun ⟨u, hu⟩ P hP ↦ ?_, fun h ↦ ?_⟩
@@ -94,8 +99,8 @@ theorem isUnit_holomorphyRing_iff {S : Set (Place k F)} {x : holomorphyRing S}
       fun P hP ↦ by rw [P.ord_inv, h P hP, neg_zero]
     exact isUnit_iff_exists_inv.mpr ⟨⟨_, hmem⟩, Subtype.ext (mul_inv_cancel₀ hx)⟩
 
-/-- **The units of `𝒪_S`, viewed in `Fˣ`, are the functions with neither zeros nor poles on
-`S`.** -/
+/-- *The units of $`\mathcal{O}_S`, viewed in $`F^x`, are the functions with neither zeros nor poles
+on {lean}`S`.* -/
 theorem mem_range_unitsMap_holomorphyRing_iff {S : Set (Place k F)} {u : Fˣ} :
     u ∈ (Units.map ((holomorphyRing S).val : holomorphyRing S →* F)).range ↔
       ∀ P ∈ S, P.ord (u : F) = 0 := by
@@ -110,9 +115,9 @@ theorem mem_range_unitsMap_holomorphyRing_iff {S : Set (Place k F)} {u : Fˣ} :
 
 namespace Divisor
 
-/-- A nonzero function is an `S`-unit, i.e. comes from a unit of `holomorphyRing Sᶜ`,
-if and only if its principal divisor is supported on `S`. This is the kernel condition
-in the `S`-unit sequence (Milne, *Arithmetic Duality Theorems*, I §4, Lemma 4.1). -/
+/-- A nonzero function is an {lean}`S`-unit, i.e. comes from a unit of {lean}`holomorphyRing Sᶜ`,
+if and only if its principal divisor is supported on {lean}`S`. This is the kernel condition
+in the {lean}`S`-unit sequence (Milne, _Arithmetic Duality Theorems_, I §4, Lemma 4.1). -/
 theorem mem_range_unitsMap_holomorphyRing_compl_iff_support_principal_subset
     (hF : IsFunctionField k F) {S : Set (Place k F)} {u : Fˣ} :
     u ∈ (Units.map ((holomorphyRing Sᶜ).val : holomorphyRing Sᶜ →* F)).range ↔
@@ -129,12 +134,13 @@ section ClassNumber
 
 open AlgebraicGeometry Divisor
 
-/-- **The class number kills the obstruction to being the divisor of a unit.** For a degree-zero
-divisor `D` with no coefficient on a set `S` of places, `h_F · D` is the divisor of a unit of the
-holomorphy ring `𝒪_S`, where `h_F` is the class number of `F / k`.
+/-- *The class number kills the obstruction to being the divisor of a unit.* For a degree-zero
+divisor {lean}`D` with no coefficient on a set {lean}`S` of places, $`h_F \cdot D` is the divisor of
+a unit of the holomorphy ring $`\mathcal{O}_S`, where $`h_F` is the class number of $`F / k`.
 
-The statement carries content when `Cl⁰(F)` is finite, for instance over a finite constant field
-(`TauCeti.Divisor.finite_ker_degreeClass`); otherwise `classNumber hF` is the junk value `0`. -/
+The statement carries content when $`\operatorname{Cl}^0(F)` is finite, for instance over a finite
+constant field ({name}`TauCeti.Divisor.finite_ker_degreeClass`); otherwise {lean}`classNumber hF` is
+the junk value $`0`. -/
 theorem exists_units_holomorphyRing_principal_eq_classNumber_smul (hF : IsFunctionField k F)
     {S : Set (Place k F)} {D : Divisor k F} (hD : degree D = 0)
     (hDS : ∀ P ∈ S, D.coeff P = 0) :
@@ -151,13 +157,15 @@ theorem exists_units_holomorphyRing_principal_eq_classNumber_smul (hF : IsFuncti
     rw [← coeff_principal hF, hz, WeilDivisor.coeff_nsmul, hDS P hP, mul_zero]
   exact ⟨u, by rw [hu, hz]⟩
 
-/-- **The units of a holomorphy ring realize every order vector divisible by `h_F · deg P₀`.**
-Let `T` be a finite set of places disjoint from a set `S` of places and `P₀` a place in neither.
-For every family of integers `m P` indexed by `T`, some unit of `𝒪_S` has order
-`h_F · deg P₀ · m P` at every `P ∈ T`, where `h_F` is the class number of `F / k`.
+/-- *The units of a holomorphy ring realize every order vector divisible by $`h_F \cdot \deg P_0`.*
+Let {lean}`T` be a finite set of places disjoint from a set {lean}`S` of places and {lean}`P₀` a
+place in neither. For every family of integers $`m(P)` indexed by {lean}`T`, some unit of
+$`\mathcal{O}_S` has order $`h_F \cdot \deg P_0 \cdot m P` at every $`P \in T`, where $`h_F` is the
+class number of $`F / k`.
 
-The statement carries content when `Cl⁰(F)` is finite, for instance over a finite constant field
-(`TauCeti.Divisor.finite_ker_degreeClass`); otherwise `classNumber hF` is the junk value `0`. -/
+The statement carries content when $`\operatorname{Cl}^0(F)` is finite, for instance over a finite
+constant field ({name}`TauCeti.Divisor.finite_ker_degreeClass`); otherwise {lean}`classNumber hF` is
+the junk value $`0`. -/
 theorem exists_units_holomorphyRing_forall_ord_eq (hF : IsFunctionField k F)
     {S T : Set (Place k F)} (hT : T.Finite) (hST : Disjoint S T) {P₀ : Place k F}
     (hP₀S : P₀ ∉ S) (hP₀T : P₀ ∉ T) (m : T → ℤ) :
@@ -188,8 +196,8 @@ end ClassNumber
 
 /-! ### Units of the ring of functions regular away from one place -/
 
-/-- **The units of `𝒪_{{P}ᶜ}` are the nonzero constants**: a function regular away from `P`
-whose inverse is too has neither zeros nor poles anywhere. -/
+/-- *The units of $`\mathcal{O}_{\{P\}^c}` are the nonzero constants*: a function regular away from
+{lean}`P` whose inverse is too has neither zeros nor poles anywhere. -/
 theorem isUnit_holomorphyRing_compl_singleton_iff (hF : IsFunctionField k F) {P : Place k F}
     {x : holomorphyRing ({P}ᶜ : Set (Place k F))} (hx : (x : F) ≠ 0) :
     IsUnit x ↔ (x : F) ∈ algebraicClosure k F := by
@@ -204,8 +212,8 @@ theorem isUnit_holomorphyRing_compl_singleton_iff (hF : IsFunctionField k F) {P 
     exact hP.ge
   · exact (hne Q hQ).ge
 
-/-- Over a finite constant field, `𝒪_{{P}ᶜ}` has only finitely many units: they are nonzero
-constants. -/
+/-- Over a finite constant field, $`\mathcal{O}_{\{P\}^c}` has only finitely many units: they are
+nonzero constants. -/
 theorem finite_units_holomorphyRing_compl_singleton (hF : IsFunctionField k F) [Finite k]
     (P : Place k F) : Finite (holomorphyRing ({P}ᶜ : Set (Place k F)))ˣ := by
   have := hF.finiteDimensional_algebraicClosure
@@ -216,16 +224,16 @@ theorem finite_units_holomorphyRing_compl_singleton (hF : IsFunctionField k F) [
   refine Finite.of_injective (β := algebraicClosure k F) (fun w ↦ ⟨_, hw w⟩) fun w₁ w₂ h ↦ ?_
   exact Units.ext (Subtype.ext (Subtype.mk.inj h))
 
-/-! ### `T`-units as `S`-units of an affine model -/
+/-! ### $`T`-units as $`S`-units of an affine model -/
 
 section AffineModel
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra k R] [Algebra R F]
   [IsFractionRing R F] [IsScalarTower k R F]
 
-/-- **The `T`-units of `F` are `S`-units of any affine model `R` all of whose places at infinity
-lie in `T`**: they are the `S`-units of `R` for `S` the height one primes of `R` whose places lie
-in `T`. -/
+/-- *The {lean}`T`-units of {lean}`F` are $`S`-units of any affine model {lean}`R` all of whose
+places at infinity lie in {lean}`T`*: they are the $`S`-units of {lean}`R` for $`S` the height one
+primes of {lean}`R` whose places lie in {lean}`T`. -/
 theorem range_unitsMap_holomorphyRing_compl_eq_unit {T : Set (Place k F)}
     (hT : ∀ P ∉ T, ∀ r : R, algebraMap R F r ∈ P.integers) :
     (Units.map ((holomorphyRing Tᶜ).val : holomorphyRing Tᶜ →* F)).range =
@@ -238,10 +246,10 @@ theorem range_unitsMap_holomorphyRing_compl_eq_unit {T : Set (Place k F)}
 
 end AffineModel
 
-/-! ### The `S`-unit theorem -/
+/-! ### The $`S`-unit theorem -/
 
-/-- Both halves of the `S`-unit theorem at once, so that they share the reduction to the
-`S`-units of the Dedekind domain `R₀ = 𝒪_{{P₀}ᶜ}` for a place `P₀ ∈ T`. -/
+/-- Both halves of the $`S`-unit theorem at once, so that they share the reduction to the
+$`S`-units of the Dedekind domain $`R_0 = \mathcal{O}_{\{P_0\}^c}` for a place $`P_0 \in T`. -/
 private theorem fg_and_finrank_units_holomorphyRing_compl (hF : IsFunctionField k F) [Finite k]
     {T : Set (Place k F)} (hT : T.Finite) :
     Monoid.FG (holomorphyRing Tᶜ)ˣ ∧
@@ -292,18 +300,19 @@ private theorem fg_and_finrank_units_holomorphyRing_compl (hF : IsFunctionField 
   rw [(MulEquiv.toAdditive e).toIntLinearEquiv.finrank_eq, finrank_sUnits R₀ F S, hS,
     finrank_zero, zero_add]
 
-/-- **The `T`-units of a function field with a finite constant field are finitely generated**:
-for every finite set `T` of places, the unit group of the ring `𝒪_{Tᶜ}` of functions regular
-outside `T` is a finitely generated group. -/
+/-- *The {lean}`T`-units of a function field with a finite constant field are finitely generated*:
+for every finite set {lean}`T` of places, the unit group of the ring $`\mathcal{O}_{T^c}` of
+functions regular outside {lean}`T` is a finitely generated group. -/
 theorem fg_units_holomorphyRing_compl (hF : IsFunctionField k F) [Finite k]
     {T : Set (Place k F)} (hT : T.Finite) : Monoid.FG (holomorphyRing Tᶜ)ˣ :=
   (fg_and_finrank_units_holomorphyRing_compl hF hT).1
 
-/-- **Dirichlet's `S`-unit theorem for function fields** (Rosen, Proposition 14.2): over a finite
-constant field, for every finite set `T` of places the group of `T`-units — the unit group of the
-ring `𝒪_{Tᶜ}` of functions regular outside `T` — has rank `|T| - 1`. For `T` empty both sides
-are `0`: the `∅`-units are the nonzero constants. For `T` infinite both sides are `0` as well: the
-rank is then infinite, and `Module.finrank` and `Set.ncard` both return `0`. -/
+/-- *Dirichlet's $`S`-unit theorem for function fields* (Rosen, Proposition 14.2): over a finite
+constant field, for every finite set {lean}`T` of places the group of {lean}`T`-units — the unit
+group of the ring $`\mathcal{O}_{T^c}` of functions regular outside {lean}`T` — has rank $`|T| - 1`.
+For {lean}`T` empty both sides are $`0`: the $`\emptyset`-units are the nonzero constants. For
+{lean}`T` infinite both sides are $`0` as well: the rank is then infinite, and
+{name}`Module.finrank` and {name}`Set.ncard` both return $`0`. -/
 theorem finrank_units_holomorphyRing_compl (hF : IsFunctionField k F) [Finite k]
     (T : Set (Place k F)) :
     Module.finrank ℤ (Additive (holomorphyRing Tᶜ)ˣ) = T.ncard - 1 := by

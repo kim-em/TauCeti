@@ -18,17 +18,22 @@ set_option doc.verso true
 /-!
 # Examples and counterexamples for linear Noether normalization
 
-* *Polynomial rings:* `MvPolynomial (Fin n) k` is normalized in its standard generators $`X` by
-  the identity matrix `1 : Matrix (Fin n) (Fin n) k` with $`d = n`.
-* *Zero-dimensional presentations:* a field $`k` presented by a single generator `![0] : Fin 1 → k`
-  is normalized with $`d = 0` and the unique $`0 \times 1` matrix over $`k`.
+* *Polynomial rings:* {name}`MvPolynomial` in variables indexed by {name}`Fin` $`n` over $`k` is
+  normalized in its standard generators $`X` by the identity matrix
+  $`1 \in \operatorname{Matrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), k)` with $`d = n`.
+* *Zero-dimensional presentations:* a field $`k` presented by a single generator
+  $`(0) : \operatorname{Fin}(1) \to k` is normalized with $`d = 0` and the unique $`0 \times 1`
+  matrix over $`k`.
 * *Nonreduced algebras:* $`k[X_0, X_1] / (X_1^2)` is nonreduced ($`X_1 \ne 0`, $`X_1^2 = 0`) and is
-  normalized by the projection matrix `!![1, 0] : Matrix (Fin 1) (Fin 2) k` onto $`X_0` ($`d = 1`;
+  normalized by the projection matrix
+  $`\begin{pmatrix} 1 & 0 \end{pmatrix} \in \operatorname{Matrix}(\operatorname{Fin}(1), \operatorname{Fin}(2), k)`
+  onto $`X_0` ($`d = 1`;
   {forward (full := TauCeti.NoetherNormalizationExamples.algebraicIndependent_mk_span_X_one_sq)}`algebraicIndependent_mk_span_X_one_sq`,
   {forward (full := TauCeti.NoetherNormalizationExamples.finite_aeval_mk_span_X_one_sq)}`finite_aeval_mk_span_X_one_sq`).
-* *Necessity of flatness for base change:* `![2 * Polynomial.X] : Fin 1 → ℤ[X]` is algebraically
-  independent over $`\mathbb{Z}`, yet its base change `(1 : ZMod 2) ⊗ₜ[ℤ] ·` in `ZMod 2 ⊗[ℤ] ℤ[X]`
-  vanishes, showing that `[Module.Flat R S]` in
+* *Necessity of flatness for base change:* {lean}`(![2 * Polynomial.X] : Fin 1 → Polynomial ℤ)` is
+  algebraically independent over $`\mathbb{Z}`, yet its base change
+  $`1 \otimes_{\mathbb{Z}} (\cdot)` in $`\operatorname{ZMod}(2) \otimes_{\mathbb{Z}} \mathbb{Z}[X]`
+  vanishes, showing that the instance hypothesis {name}`Module.Flat` $`R` $`S` in
   {name (scope := "TauCeti.RingTheory.AlgebraicIndependent.BaseChange")}`AlgebraicIndependent.one_tmul`
   cannot be dropped.
 * *Failure of linearity over finite fields:* over {forward_lean}`𝔽₂ = ZMod 2`, the nontrivial

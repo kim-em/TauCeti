@@ -8,47 +8,52 @@ module
 public import TauCeti.FieldTheory.FunctionField.Differential.Cotrace
 public import TauCeti.FieldTheory.FunctionField.Different.Tame
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.RatFunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hurwitz genus formula
 
-Let `F' / k'` be a finite separable extension of the algebraic function field `F / k`, with exact
-constant fields and `k' / k` finite separable, and write `g` and `g'` for the genera of `F` and
-`F'`.  The **Hurwitz genus formula** (Stichtenoth, Theorem 3.4.13) relates the two genera through
-the degree of the different divisor `Diff(F'/F)`:
+Let $`F' / k'` be a finite separable extension of the algebraic function field $`F / k`, with exact
+constant fields and $`k' / k` finite separable, and write $`g` and $`g'` for the genera of $`F` and
+$`F'`.  The *Hurwitz genus formula* (Stichtenoth, Theorem 3.4.13) relates the two genera through
+the degree of the different divisor $`\operatorname{Diff}(F'/F)`:
 
-`[k' : k] · (2g' - 2) = [F' : F] · (2g - 2) + [k' : k] · deg Diff(F'/F)`.
+$`[k' : k] \cdot (2g' - 2) = [F' : F] \cdot (2g - 2) + [k' : k] \cdot \deg \operatorname{Diff}(F'/F)`.
 
-It is the degree of the divisor identity `(Cotr ω) = Con (ω) + Diff(F'/F)`
-(`TauCeti.weilDifferentialDivisor_weilDifferentialCotrace`) for any nonzero Weil differential `ω`
-of `F`: the divisor of a nonzero Weil differential has degree `2g - 2`, and the conorm multiplies
-degrees by `[F' : F] / [k' : k]` (`TauCeti.Divisor.finrank_mul_degree_conorm`).  Since `k' / k`
-is separable and `k` is the exact constant field of `F`, `[k' : k]` divides `[F' : F]`, and
-dividing through gives the familiar form
+It is the degree of the divisor identity
+$`(\operatorname{Cotr} \omega) = \operatorname{Con}(\omega) + \operatorname{Diff}(F'/F)`
+({name}`TauCeti.weilDifferentialDivisor_weilDifferentialCotrace`) for any nonzero Weil differential
+$`\omega` of $`F`: the divisor of a nonzero Weil differential has degree $`2g - 2`, and the conorm
+multiplies degrees by $`[F' : F] / [k' : k]` ({name}`TauCeti.Divisor.finrank_mul_degree_conorm`).
+Since $`k' / k` is separable and $`k` is the exact constant field of $`F`, $`[k' : k]` divides
+$`[F' : F]`, and dividing through gives the familiar form
 
-`2g' - 2 = n(F'/F) · (2g - 2) + deg Diff(F'/F)`
+$`2g' - 2 = n(F'/F) \cdot (2g - 2) + \deg \operatorname{Diff}(F'/F)`
 
-with the geometric degree `n(F'/F) = [F' : F k']`; when `k' = k` this is `[F' : F]`.
+with the geometric degree $`n(F'/F) = [F' : F k']`; when $`k' = k` this is $`[F' : F]`.
 
 ## Main results
 
-* `TauCeti.hurwitz_genus_formula`: **the Hurwitz genus formula**, cross-multiplied
+* {forward}`TauCeti.hurwitz_genus_formula`: *the Hurwitz genus formula*, cross-multiplied
   (Stichtenoth, Theorem 3.4.13).
-* `TauCeti.hurwitz_genus_formula_geometricDegree`: the Hurwitz genus formula through the
+* {forward}`TauCeti.hurwitz_genus_formula_geometricDegree`: the Hurwitz genus formula through the
   geometric degree.
-* `TauCeti.geometricDegree_mul_add_degree_tameDifferent_le` and
-  `TauCeti.two_mul_genus_sub_two_eq_iff_forall_isTame`: the tame lower bound
-  `2g' - 2 ≥ n(F'/F) · (2g - 2) + ∑_{P'} (e(P' ∣ P) - 1) · deg P'`, with equality exactly when
-  every place of `F'` is tame (Stichtenoth, Corollary 3.5.6).
-* `TauCeti.genus_le_genus`: `g ≤ g'` (Stichtenoth, Corollary 3.5.7).
-* `TauCeti.hurwitz_genus_formula_ratFunc`: `2g - 2 = -2 [F : k(x)] + deg Diff(F / k(x))` for a
-  finite separable extension of the rational function field (Stichtenoth, Corollary 3.4.14).
-* `TauCeti.different_ne_zero_of_one_lt_finrank`: a finite separable extension of `k(x)` of degree
-  greater than one has nonzero different (Stichtenoth, Corollary 3.5.8).
+* {forward}`TauCeti.geometricDegree_mul_add_degree_tameDifferent_le` and
+  {forward}`TauCeti.two_mul_genus_sub_two_eq_iff_forall_isTame`: the tame lower bound
+  $`2g' - 2 \ge n(F'/F) \cdot (2g - 2) + \sum_{P'} (e(P' \mid P) - 1) \cdot \deg P'`, with equality
+  exactly when every place of $`F'` is tame (Stichtenoth, Corollary 3.5.6).
+* {forward}`TauCeti.genus_le_genus`: $`g \le g'` (Stichtenoth, Corollary 3.5.7).
+* {forward}`TauCeti.hurwitz_genus_formula_ratFunc`:
+  $`2g - 2 = -2 [F : k(x)] + \deg \operatorname{Diff}(F / k(x))` for a finite separable extension of
+  the rational function field (Stichtenoth, Corollary 3.4.14).
+* {forward}`TauCeti.different_ne_zero_of_one_lt_finrank`: a finite separable extension of $`k(x)` of
+  degree greater than one has nonzero different (Stichtenoth, Corollary 3.5.8).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.4.13, Corollaries 3.4.14, 3.5.6, 3.5.7 and 3.5.8.
 -/
 
@@ -66,9 +71,11 @@ variable [Algebra k k'] [Algebra k F] [Algebra k' F'] [Algebra F F'] [Algebra k 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F'] [FiniteDimensional F F']
 variable [Algebra.IsSeparable F F'] [FiniteDimensional k k'] [Algebra.IsSeparable k k']
 
-/-- **The Hurwitz genus formula** (Stichtenoth, Theorem 3.4.13): for a finite separable extension
-`F' / k'` of the function field `F / k`, both with exact constants and with `k' / k` finite
-separable, `[k' : k] · (2g' - 2) = [F' : F] · (2g - 2) + [k' : k] · deg Diff(F'/F)`. -/
+/-- *The Hurwitz genus formula* (Stichtenoth, Theorem 3.4.13): for a finite separable extension
+$`F' / k'` of the function field $`F / k`, both with exact constants and with $`k' / k` finite
+separable,
+$`[k' : k] \cdot (2g' - 2) = [F' : F] \cdot (2g - 2) + [k' : k] \cdot \deg \operatorname{Diff}(F'/F)`.
+-/
 theorem hurwitz_genus_formula (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k' F') :
@@ -82,10 +89,10 @@ theorem hurwitz_genus_formula (hF : IsFunctionField k F)
   rw [degree_weilDifferentialDivisor, map_add] at h
   rw [h, mul_add, Divisor.finrank_mul_degree_conorm _ _ hF, degree_weilDifferentialDivisor]
 
-/-- **The Hurwitz genus formula through the geometric degree** (Stichtenoth, Theorem 3.4.13): under
-the hypotheses of `TauCeti.hurwitz_genus_formula`,
-`2g' - 2 = n(F'/F) · (2g - 2) + deg Diff(F'/F)`, where `n(F'/F) = [F' : F k']` is the geometric
-degree. -/
+/-- *The Hurwitz genus formula through the geometric degree* (Stichtenoth, Theorem 3.4.13): under
+the hypotheses of {name}`TauCeti.hurwitz_genus_formula`,
+$`2g' - 2 = n(F'/F) \cdot (2g - 2) + \deg \operatorname{Diff}(F'/F)`, where $`n(F'/F) = [F' : F k']`
+is the geometric degree. -/
 theorem hurwitz_genus_formula_geometricDegree (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k' F') :
@@ -100,10 +107,10 @@ theorem hurwitz_genus_formula_geometricDegree (hF : IsFunctionField k F)
   push_cast
   ring
 
-/-- **The Hurwitz genus formula, tame lower bound** (Stichtenoth, Corollary 3.5.6(a)): under the
-hypotheses of `TauCeti.hurwitz_genus_formula`,
-`n(F'/F) · (2g - 2) + ∑_{P'} (e(P' ∣ P) - 1) · deg P' ≤ 2g' - 2`, the sum being the degree of the
-tame different. -/
+/-- *The Hurwitz genus formula, tame lower bound* (Stichtenoth, Corollary 3.5.6(a)): under the
+hypotheses of {name}`TauCeti.hurwitz_genus_formula`,
+$`n(F'/F) \cdot (2g - 2) + \sum_{P'} (e(P' \mid P) - 1) \cdot \deg P' \le 2g' - 2`, the sum being
+the degree of the tame different. -/
 theorem geometricDegree_mul_add_degree_tameDifferent_le (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k' F') :
@@ -113,10 +120,10 @@ theorem geometricDegree_mul_add_degree_tameDifferent_le (hF : IsFunctionField k 
   exact (add_le_add_iff_left _).mpr
     (Divisor.degree_le_of_le (Divisor.tameDifferent_le_different k' F' hF))
 
-/-- **The Hurwitz genus formula, tame case** (Stichtenoth, Corollary 3.5.6(b)): under the
-hypotheses of `TauCeti.hurwitz_genus_formula`, the tame lower bound
-`2g' - 2 = n(F'/F) · (2g - 2) + ∑_{P'} (e(P' ∣ P) - 1) · deg P'` is an equality exactly when every
-place of `F'` is tame over `F`. -/
+/-- *The Hurwitz genus formula, tame case* (Stichtenoth, Corollary 3.5.6(b)): under the hypotheses
+of {name}`TauCeti.hurwitz_genus_formula`, the tame lower bound
+$`2g' - 2 = n(F'/F) \cdot (2g - 2) + \sum_{P'} (e(P' \mid P) - 1) \cdot \deg P'` is an equality
+exactly when every place of {lean}`F'` is tame over {lean}`F`. -/
 theorem two_mul_genus_sub_two_eq_iff_forall_isTame (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k' F') :
@@ -129,8 +136,8 @@ theorem two_mul_genus_sub_two_eq_iff_forall_isTame (hF : IsFunctionField k F)
   exact ⟨fun h ↦ Divisor.eq_of_le_of_degree_eq hF'
     (Divisor.tameDifferent_le_different k' F' hF) h.symm, fun h ↦ by rw [h]⟩
 
-/-- **The genus does not decrease in a finite separable extension** (Stichtenoth,
-Corollary 3.5.7): under the hypotheses of `TauCeti.hurwitz_genus_formula`, `g ≤ g'`. -/
+/-- *The genus does not decrease in a finite separable extension* (Stichtenoth,
+Corollary 3.5.7): under the hypotheses of {name}`TauCeti.hurwitz_genus_formula`, $`g \le g'`. -/
 theorem genus_le_genus (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
     (hex : IsIntegrallyClosedIn k F) (hex' : IsIntegrallyClosedIn k' F') :
     genus k F ≤ genus k' F' := by
@@ -154,9 +161,9 @@ variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F]
 variable [Algebra.IsSeparable (RatFunc k) F]
 
-/-- **The Hurwitz genus formula over a rational subfield** (Stichtenoth, Corollary 3.4.14): for a
-finite separable extension `F` of the rational function field `k(x)` with exact constant field
-`k`, `2g - 2 = -2 [F : k(x)] + deg Diff(F / k(x))`. -/
+/-- *The Hurwitz genus formula over a rational subfield* (Stichtenoth, Corollary 3.4.14): for a
+finite separable extension {lean}`F` of the rational function field $`k(x)` with exact constant
+field {lean}`k`, $`2g - 2 = -2 [F : k(x)] + \deg \operatorname{Diff}(F / k(x))`. -/
 theorem hurwitz_genus_formula_ratFunc (hex : IsIntegrallyClosedIn k F) :
     2 * (genus k F : ℤ) - 2 =
       -2 * Module.finrank (RatFunc k) F +
@@ -166,10 +173,10 @@ theorem hurwitz_genus_formula_ratFunc (hex : IsIntegrallyClosedIn k F) :
     geometricDegree_eq_finrank, genus_ratFunc]
   ring
 
-/-- **A separable extension of the rational function field of degree greater than one has nonzero
-different** (Stichtenoth, Corollary 3.5.8): if `F / k(x)` is finite separable of degree `> 1` and
-`k` is the exact constant field of `F`, some place of `F` has positive different exponent over
-`k(x)`. -/
+/-- *A separable extension of the rational function field of degree greater than one has nonzero
+different* (Stichtenoth, Corollary 3.5.8): if $`F / k(x)` is finite separable of degree $`> 1` and
+{lean}`k` is the exact constant field of {lean}`F`, some place of {lean}`F` has positive different
+exponent over $`k(x)`. -/
 theorem different_ne_zero_of_one_lt_finrank (hex : IsIntegrallyClosedIn k F)
     (h : 1 < Module.finrank (RatFunc k) F) :
     Divisor.different k F (IsFunctionField.ratFunc k) ≠ 0 := by

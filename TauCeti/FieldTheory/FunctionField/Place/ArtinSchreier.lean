@@ -8,43 +8,51 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import TauCeti.FieldTheory.FunctionField.Place.Filtration
 public import TauCeti.RingTheory.Valuation.Discrete.PowerSubSelf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced Artin–Schreier representatives at a place
 
-In characteristic `p`, a function `u` defines the same Artin–Schreier extension as
-`u - (w ^ p - w)`. At a place with perfect residue field, such a representative can be
-chosen integral or with pole order prime to `p`. This is the local input for computing
+In characteristic $`p`, a function $`u` defines the same Artin–Schreier extension as
+$`u - (w^p - w)`. At a place with perfect residue field, such a representative can be
+chosen integral or with pole order prime to $`p`. This is the local input for computing
 ramification and the different of Artin–Schreier extensions.
 
-`exists_ord_sub_pow_sub_self_gt_of_dvd_ord` cancels a leading pole term whose order is
-divisible by the exponent, by lifting a root of its residue. Iteration gives
-`exists_reduced_artinSchreier_representative`. The one-step result only needs surjectivity
-of the power map on the residue field; the iteration uses additivity of Frobenius.
-Neither result requires completeness, an exact constant field, or a function-field hypothesis.
+{forward (full := TauCeti.Place.exists_ord_sub_pow_sub_self_gt_of_dvd_ord)}`exists_ord_sub_pow_sub_self_gt_of_dvd_ord`
+cancels a leading pole term whose order is divisible by the exponent, by lifting a root of its
+residue. Iteration gives
+{forward (full := TauCeti.Place.exists_reduced_artinSchreier_representative)}`exists_reduced_artinSchreier_representative`.
+The one-step result only needs surjectivity of the power map on the residue field; the iteration
+uses additivity of Frobenius. Neither result requires completeness, an exact constant field, or a
+function-field hypothesis.
 
 Over an imperfect residue field the reduction can fail.
-`ord_sub_pow_le_of_forall_pow_ne_residue` shows that if the leading coefficient of `u` is not an
-`n`-th power in the residue field, then no `y ^ n` agrees with `u` beyond the leading order of `u`.
-So when `n` divides the pole order of `u`,
-`not_exists_reduced_artinSchreier_representative_of_forall_pow_ne_residue` rules out every
-reduced representative. At a place of degree one,
-`not_exists_reduced_artinSchreier_representative_of_degree_eq_one` gives the explicit
-obstruction `a / t ^ n` for a constant `a` that is not an `n`-th power in `k`. Thus the
-perfectness hypothesis of `exists_reduced_artinSchreier_representative` cannot be dropped.
+{forward (full := TauCeti.Place.ord_sub_pow_le_of_forall_pow_ne_residue)}`ord_sub_pow_le_of_forall_pow_ne_residue`
+shows that if the leading coefficient of $`u` is not an $`n`-th power in the residue field, then no
+$`y^n` agrees with $`u` beyond the leading order of $`u`. So when $`n` divides the pole order of
+$`u`,
+{forward (full := TauCeti.Place.not_exists_reduced_artinSchreier_representative_of_forall_pow_ne_residue)}`not_exists_reduced_artinSchreier_representative_of_forall_pow_ne_residue`
+rules out every reduced representative. At a place of degree one,
+{forward (full := TauCeti.Place.not_exists_reduced_artinSchreier_representative_of_degree_eq_one)}`not_exists_reduced_artinSchreier_representative_of_degree_eq_one`
+gives the explicit obstruction $`a / t^n` for a constant $`a` that is not an $`n`-th power in $`k`.
+Thus the perfectness hypothesis of
+{forward (full := TauCeti.Place.exists_reduced_artinSchreier_representative)}`exists_reduced_artinSchreier_representative`
+cannot be dropped.
 
-A prime-to-`p` pole cannot be improved by any Artin–Schreier substitution, even with an
+A prime-to-$`p` pole cannot be improved by any Artin–Schreier substitution, even with an
 imperfect residue field.
-`TauCeti.ne_pow_sub_self_of_exists_reduced_artinSchreier_pole` proves that a class with such a
+{name}`TauCeti.ne_pow_sub_self_of_exists_reduced_artinSchreier_pole` proves that a class with such a
 representative is nontrivial.
-`TauCeti.ord_sub_pow_sub_self_le_of_ord_neg_of_not_dvd` records this maximality,
-and `TauCeti.ord_reduced_artinSchreier_representative_eq` gives uniqueness.
+{name}`TauCeti.ord_sub_pow_sub_self_le_of_ord_neg_of_not_dvd` records this maximality,
+and {name}`TauCeti.ord_reduced_artinSchreier_representative_eq` gives uniqueness.
 The integral alternative includes the zero representative, so no statement
-uses the junk value `ord_P 0 = 0` as a positive order of vanishing.
+uses the junk value $`\operatorname{ord}_P 0 = 0` as a positive order of vanishing.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.8.
 -/
 
@@ -54,8 +62,8 @@ namespace TauCeti.Place
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] (P : Place k F)
 
-/-- A pole of order divisible by `n > 1` can be improved by a substitution
-`u ↦ u - (w ^ n - w)` if the `n`-th power map of the residue field is surjective.
+/-- A pole of order divisible by $`n > 1` can be improved by a substitution
+$`u \mapsto u - (w^n - w)` if the {lean}`n`-th power map of the residue field is surjective.
 This cancellation step does not need a characteristic hypothesis. -/
 theorem exists_ord_sub_pow_sub_self_gt_of_dvd_ord {n : ℕ} (hn : 1 < n)
     (hpow : Function.Surjective fun a : P.ResidueField ↦ a ^ n) {u : F}
@@ -112,11 +120,12 @@ theorem exists_ord_sub_pow_sub_self_gt_of_dvd_ord {n : ℕ} (hn : 1 < n)
   · have := (P.mem_filtration_iff_le_ord hzero).mp hmem
     omega
 
-/-- Over a perfect residue field in characteristic `p`, with `p` prime, every Artin–Schreier class
-`u + {w ^ p - w}` has an integral representative or a representative with negative order not
-divisible by `p`. The substitution lies in `F` itself; no completion is used. For `p = 0` the map
-`w ↦ w ^ 0 - w` is not the Artin–Schreier map: the statement is then a formal extension, in which
-the zero (hence integral) representative `u - (w ^ 0 - w) = 0` is obtained with `w = 1 - u`. -/
+/-- Over a perfect residue field in characteristic {lean}`p`, with {lean}`p` prime, every
+Artin–Schreier class $`u + \{w^p - w\}` has an integral representative or a representative with
+negative order not divisible by {lean}`p`. The substitution lies in {lean}`F` itself; no completion
+is used. For $`p = 0` the map $`w \mapsto w^0 - w` is not the Artin–Schreier map: the statement is
+then a formal extension, in which the zero (hence integral) representative $`u - (w^0 - w) = 0` is
+obtained with $`w = 1 - u`. -/
 theorem exists_reduced_artinSchreier_representative (p : ℕ) [CharP F p]
     [PerfectField P.ResidueField] (u : F) :
     ∃ w : F, u - (w ^ p - w) ∈ P.integers ∨
@@ -152,8 +161,9 @@ theorem exists_reduced_artinSchreier_representative (p : ℕ) [CharP F p]
       rwa [heq]
     · exact ⟨0, by simpa [hp0] using Or.inr ⟨hu, hdiv⟩⟩
 
-/-- If no element of the residue field has `n`-th power equal to the residue of `u * s ^ n`, then
-`u * s ^ n` is nonzero, since its residue differs from that of `0 = 0 ^ n`. -/
+/-- If no element of the residue field has {lean}`n`-th power equal to the residue of
+$`u \cdot s^n`, then $`u \cdot s^n` is nonzero, since its residue differs from that of $`0 = 0^n`.
+-/
 theorem mul_pow_ne_zero_of_forall_pow_ne_residue {n : ℕ} (hn : n ≠ 0) {u s : F}
     (hs : u * s ^ n ∈ P.integers)
     (hres : ∀ c : P.ResidueField, c ^ n ≠ IsLocalRing.residue P.integers ⟨u * s ^ n, hs⟩) :
@@ -163,11 +173,11 @@ theorem mul_pow_ne_zero_of_forall_pow_ne_residue {n : ℕ} (hn : n ≠ 0) {u s :
   have h0 : (⟨u * s ^ n, hs⟩ : P.integers) = 0 := Subtype.ext h
   rw [zero_pow hn, h0, map_zero]
 
-/-- Suppose the leading coefficient of `u`, read in the residue field after multiplying by
-`s ^ n`, is not an `n`-th power. Then no `n`-th power `y ^ n` agrees with `u` beyond the
-leading order of `u`. This complements the cancellation step
-`exists_ord_sub_pow_sub_self_gt_of_dvd_ord`, which removes a leading term whose residue is an
-`n`-th power. -/
+/-- Suppose the leading coefficient of {lean}`u`, read in the residue field after multiplying by
+$`s^n`, is not an {lean}`n`-th power. Then no {lean}`n`-th power $`y^n` agrees with {lean}`u` beyond
+the leading order of {lean}`u`. This complements the cancellation step
+{name}`exists_ord_sub_pow_sub_self_gt_of_dvd_ord`, which removes a leading term whose residue is an
+{lean}`n`-th power. -/
 theorem ord_sub_pow_le_of_forall_pow_ne_residue {n : ℕ} {u s : F}
     (hs : u * s ^ n ∈ P.integers)
     (hres : ∀ c : P.ResidueField, c ^ n ≠ IsLocalRing.residue P.integers ⟨u * s ^ n, hs⟩)
@@ -217,12 +227,13 @@ theorem ord_sub_pow_le_of_forall_pow_ne_residue {n : ℕ} {u s : F}
   rw [← map_pow, P.residue_eq_iff_sub_mem_filtration_one]
   simpa using hmem
 
-/-- **Reduction fails over an imperfect residue field.** Let `u` have negative order
-and suppose the leading coefficient of `u`, read in the residue field after multiplying by `s ^ n`,
-is not an `n`-th power. Then `n` divides the order of `u`, and `u` has no reduced representative
-for the map `w ↦ w ^ n - w`: no `u - (w ^ n - w)` is integral or has a pole of order prime to `n`.
-For `n = p` in characteristic `p` this is the Artin–Schreier map, and this shows that
-`exists_reduced_artinSchreier_representative` needs its perfect residue field. -/
+/-- *Reduction fails over an imperfect residue field.* Let {lean}`u` have negative order and suppose
+the leading coefficient of {lean}`u`, read in the residue field after multiplying by $`s^n`, is not
+an {lean}`n`-th power. Then {lean}`n` divides the order of {lean}`u`, and {lean}`u` has no reduced
+representative for the map $`w \mapsto w^n - w`: no $`u - (w^n - w)` is integral or has a pole of
+order prime to {lean}`n`. For $`n = p` in characteristic $`p` this is the Artin–Schreier map, and
+this shows that {name}`exists_reduced_artinSchreier_representative` needs its perfect residue field.
+-/
 theorem not_exists_reduced_artinSchreier_representative_of_forall_pow_ne_residue {n : ℕ}
     {u s : F} (hu : P.ord u < 0)
     (hs : u * s ^ n ∈ P.integers)
@@ -261,10 +272,11 @@ theorem not_exists_reduced_artinSchreier_representative_of_forall_pow_ne_residue
     exact hneg.not_ge hint
   · exact hndvd hdvd'
 
-/-- **The explicit obstruction at a place of degree one.** If `a ∈ k` is not an `n`-th power
-for some `n > 1`, and `t` vanishes at a place `P` of degree one, then `a / t ^ n` has no
-reduced representative for the map `w ↦ w ^ n - w` at `P`. For `k = 𝔽_p(a)` and `n = p`, this
-is the imperfect-residue counterexample to reducing Artin–Schreier representatives. -/
+/-- *The explicit obstruction at a place of degree one.* If $`a \in k` is not an {lean}`n`-th power
+for some $`n > 1`, and {lean}`t` vanishes at a place {lean}`P` of degree one, then $`a / t^n` has no
+reduced representative for the map $`w \mapsto w^n - w` at {lean}`P`. For $`k = \mathbb{F}_p(a)` and
+$`n = p`, this is the imperfect-residue counterexample to reducing Artin–Schreier representatives.
+-/
 theorem not_exists_reduced_artinSchreier_representative_of_degree_eq_one (hP : P.degree = 1)
     {n : ℕ} (hn : 1 < n) {a : k} (ha : ∀ c : k, c ^ n ≠ a) {t : F} (ht : 0 < P.ord t) :
     ¬∃ w : F, algebraMap k F a / t ^ n - (w ^ n - w) ∈ P.integers ∨

@@ -9,64 +9,71 @@ public import TauCeti.FieldTheory.FunctionField.Differential.Cotrace
 public import TauCeti.FieldTheory.FunctionField.Differential.Kaehler
 public import TauCeti.FieldTheory.FunctionField.Differential.RatFunc.Basic
 import TauCeti.FieldTheory.FunctionField.Different.Tame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing Kähler and Weil differentials
 
-Let `F / k` be an algebraic function field and let `x ∈ F` be a separating element.  The
-embedding `k(X) → F` which sends `X` to `x` carries the normalized Weil differential `dX` of
-`k(X)` to a nonzero differential of `F` by cotrace.  This differential, written
-`TauCeti.weilDifferentialOfSeparating`, is the Weil-theoretic `dx`.
+Let $`F / k` be an algebraic function field and let $`x \in F` be a separating element.  The
+embedding $`k(X) \to F` which sends $`X` to $`x` carries the normalized Weil differential $`dX` of
+$`k(X)` to a nonzero differential of $`F` by cotrace.  This differential, written
+{forward}`TauCeti.weilDifferentialOfSeparating`, is the Weil-theoretic $`dx`.
 
-Assume in addition that `k` is algebraically closed in `F` (`IsIntegrallyClosedIn k F`).  Both
-the Kähler and Weil differential spaces are then one-dimensional over `F`.  Sending the Kähler
-differential `D k F x` to this cotrace therefore determines an `F`-linear equivalence
+Assume in addition that $`k` is algebraically closed in $`F` ({name}`IsIntegrallyClosedIn` $`k`
+$`F`). Both the Kähler and Weil differential spaces are then one-dimensional over $`F`. Sending the
+Kähler differential {name (full := KaehlerDifferential.D)}`D` $`k` $`F` $`x` to this cotrace
+therefore determines an $`F`-linear equivalence
 
-`Ω[F⁄k] ≃ₗ[F] weilDifferentialSpace k F`.
+$`\Omega_{F/k} \simeq_{F}` {name}`TauCeti.weilDifferentialSpace` $`k` $`F`.
 
-For every `y ∈ F`, the equivalence sends `dy` to `(dy/dx) dx`.  This is the linear comparison in
-Stichtenoth, Theorem 4.3.2.  The equivalence does not depend on the separating element, and at
-rational places with a separating prime element the local components of the Weil differential
-attached to `ω` are the residues of `ω`
-(`TauCeti.FieldTheory.FunctionField.Differential.Independence`).
+For every $`y \in F`, the equivalence sends $`dy` to $`\frac{dy}{dx}\, dx`. This is the linear
+comparison in Stichtenoth, Theorem 4.3.2. The equivalence does not depend on the separating element,
+and at rational places with a separating prime element the local components of the Weil differential
+attached to $`\omega` are the residues of $`\omega`
+({module -checked}`TauCeti.FieldTheory.FunctionField.Differential.Independence`).
 
-The divisor of `dx` is explicit: `(dx) = -2 (x)_∞ + Diff(F / k(x))` (Stichtenoth, Remark 4.3.7(c)).
-It is the divisor of a cotrace, `Con (η) + Diff(F / k(x))`, where the normalized differential `η` of
-`k(x)` has divisor `-2 P_∞`, and the conorm of `P_∞ = (X)_∞` is the pole divisor of `x`.  In
-particular `-2 (x)_∞ + Diff(F / k(x))` is a canonical divisor of `F`.  At a place with separable
-residue field where `x` is a prime element, the place is unramified and tame over `k(x)`, so `dx`
-has order zero there. The same holds, for any residue field, at a place where `x` is regular and
-`d x` generates the Kähler differentials of the valuation ring: then the valuation ring is formally
-unramified over that of `k(x)`, so the different exponent vanishes.
+The divisor of $`dx` is explicit: $`(dx) = -2 (x)_{\infty} + \operatorname{Diff}(F / k(x))`
+(Stichtenoth, Remark 4.3.7(c)). It is the divisor of a cotrace,
+$`\operatorname{Con}(\eta) + \operatorname{Diff}(F / k(x))`, where the normalized differential
+$`\eta` of $`k(x)` has divisor $`-2 P_{\infty}`, and the conorm of $`P_{\infty} = (X)_{\infty}` is
+the pole divisor of $`x`. In particular $`-2 (x)_{\infty} + \operatorname{Diff}(F / k(x))` is a
+canonical divisor of $`F`. At a place with separable residue field where $`x` is a prime element,
+the place is unramified and tame over $`k(x)`, so $`dx` has order zero there. The same holds, for
+any residue field, at a place where $`x` is regular and $`d x` generates the Kähler differentials of
+the valuation ring: then the valuation ring is formally unramified over that of $`k(x)`, so the
+different exponent vanishes.
 
 ## Main definitions
 
-* `TauCeti.weilDifferentialOfSeparating`: the cotrace of the normalized differential of `k(X)`
-  along the embedding `X ↦ x`.
-* `TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating`: the comparison equivalence
-  determined by a separating element.
+* {forward}`TauCeti.weilDifferentialOfSeparating`: the cotrace of the normalized differential of
+  $`k(X)` along the embedding $`X \mapsto x`.
+* {forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating`: the comparison
+  equivalence determined by a separating element.
 
 ## Main results
 
-* `TauCeti.weilDifferentialOfSeparating_ne_zero`: `dx` is nonzero.
-* `TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_D_self`: the comparison sends
-  `dx` to its Weil counterpart.
-* `TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_D`: the comparison sends `dy`
-  to `(dy/dx) dx`.
-* `TauCeti.weilDifferentialDivisor_weilDifferentialOfSeparating`:
-  `(dx) = -2 (x)_∞ + Diff(F / k(x))`, and
-  `TauCeti.weilDifferentialDivisor_weilDifferentialCotrace_ratFuncWeilDifferential`, the same
-  identity for any finite separable extension of `k(x)`.
-* `TauCeti.divisorClass_neg_two_zsmul_poles_add_different_eq_canonicalClass`:
-  `-2 (x)_∞ + Diff(F / k(x))` represents the canonical class.
-* `TauCeti.weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero`: `dx` has order zero at a
-  place with separable residue field at which `x` is a prime element.
-* `TauCeti.weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero_of_span_D_eq_top`:
-  `dx` has order zero at a place `P` at which `x` is regular and `d x` generates `Ω[𝒪_P⁄k]`.
+* {forward}`TauCeti.weilDifferentialOfSeparating_ne_zero`: $`dx` is nonzero.
+* {forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_D_self`: the comparison
+  sends $`dx` to its Weil counterpart.
+* {forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_D`: the comparison sends
+  $`dy` to $`\frac{dy}{dx}\, dx`.
+* {forward}`TauCeti.weilDifferentialDivisor_weilDifferentialOfSeparating`:
+  $`(dx) = -2 (x)_{\infty} + \operatorname{Diff}(F / k(x))`, and
+  {forward}`TauCeti.weilDifferentialDivisor_weilDifferentialCotrace_ratFuncWeilDifferential`, the
+  same identity for any finite separable extension of $`k(x)`.
+* {forward}`TauCeti.divisorClass_neg_two_zsmul_poles_add_different_eq_canonicalClass`:
+  $`-2 (x)_{\infty} + \operatorname{Diff}(F / k(x))` represents the canonical class.
+* {forward}`TauCeti.weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero`: $`dx` has order
+  zero at a place with separable residue field at which $`x` is a prime element.
+* {forward}`TauCeti.weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero_of_span_D_eq_top`:
+  $`dx` has order zero at a place $`P` at which $`x` is regular and $`d x` generates
+  $`\Omega_{\mathcal{O}_P/k}`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.3, Definition 4.3.1, Theorem 4.3.2 and Remark 4.3.7.
 -/
 
@@ -83,8 +90,9 @@ universe u v
 variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 variable {x : F}
 
-/-- The Weil differential `dx` attached to a separating element `x`: the cotrace to `F` of the
-normalized differential `dX` on the rational function field, along the embedding `X ↦ x`.
+/-- The Weil differential $`dx` attached to a separating element {lean}`x`: the cotrace to {lean}`F`
+of the normalized differential $`dX` on the rational function field, along the embedding
+$`X \mapsto x`.
 
 The result belongs to the intrinsic Weil differential space, so the chosen rational-function
 algebra structure used in its construction is not exposed in the type. -/
@@ -98,8 +106,8 @@ noncomputable def weilDifferentialOfSeparating (hF : IsFunctionField k F)
   weilDifferentialCotrace k F (IsFunctionField.ratFunc k) hF
     ⟨ratFuncWeilDifferential k, ratFuncWeilDifferential_mem k⟩
 
-/-- The Weil differential attached to `x` is the cotrace of the normalized differential on
-`k(X)` under the rational-function algebra structure induced by `X ↦ x`. -/
+/-- The Weil differential attached to {lean}`x` is the cotrace of the normalized differential on
+$`k(X)` under the rational-function algebra structure induced by $`X \mapsto x`. -/
 theorem weilDifferentialOfSeparating_def (hF : IsFunctionField k F)
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] :
     letI := ratFuncAlgebraOfTranscendental hx
@@ -111,7 +119,7 @@ theorem weilDifferentialOfSeparating_def (hF : IsFunctionField k F)
         ⟨ratFuncWeilDifferential k, ratFuncWeilDifferential_mem k⟩ := by
   rw [weilDifferentialOfSeparating]
 
-/-- The Weil differential `dx` attached to a separating element is nonzero. -/
+/-- The Weil differential $`dx` attached to a separating element is nonzero. -/
 theorem weilDifferentialOfSeparating_ne_zero (hF : IsFunctionField k F)
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] :
     weilDifferentialOfSeparating hF hx ≠ 0 := by
@@ -129,7 +137,7 @@ theorem coe_weilDifferentialOfSeparating_ne_zero (hF : IsFunctionField k F)
     (weilDifferentialOfSeparating hF hx : Module.Dual k (repartitionSpace k F)) ≠ 0 := by
   simpa only [ne_eq, Submodule.coe_eq_zero] using weilDifferentialOfSeparating_ne_zero hF hx
 
-/-- The basis of the Weil differential space whose unique vector is the differential `dx`
+/-- The basis of the Weil differential space whose unique vector is the differential $`dx`
 attached to a separating element. -/
 noncomputable def weilDifferentialBasisOfSeparating (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x)
@@ -150,9 +158,9 @@ theorem weilDifferentialBasisOfSeparating_apply (hF : IsFunctionField k F)
   rw [weilDifferentialBasisOfSeparating]
   exact FiniteDimensional.basisSingleton_apply _ _ _ _ i
 
-/-- **The Kähler–Weil differential comparison for a separating element** (Stichtenoth,
-Theorem 4.3.2): the `F`-linear equivalence which sends the Kähler differential `dx` to the
-cotrace of the normalized Weil differential `dX` along `k(X) → F`, `X ↦ x`. -/
+/-- *The Kähler–Weil differential comparison for a separating element* (Stichtenoth,
+Theorem 4.3.2): the {lean}`F`-linear equivalence which sends the Kähler differential $`dx` to the
+cotrace of the normalized Weil differential $`dX` along $`k(X) \to F`, $`X \mapsto x`. -/
 noncomputable def kaehlerDifferentialEquivWeilDifferentialOfSeparating
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] :
@@ -190,8 +198,8 @@ theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_symm_weilDifferenti
   rw [LinearEquiv.apply_symm_apply,
     kaehlerDifferentialEquivWeilDifferentialOfSeparating_D_self]
 
-/-- Under the Kähler–Weil comparison determined by `x`, the differential `dy` is
-`(dy/dx) dx`. -/
+/-- Under the Kähler–Weil comparison determined by {lean}`x`, the differential $`dy` is
+$`\frac{dy}{dx}\, dx`. -/
 @[simp]
 theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_D
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
@@ -203,8 +211,8 @@ theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_D
   rw [← derivativeOfSeparating_smul_D hx y, map_smul,
     kaehlerDifferentialEquivWeilDifferentialOfSeparating_D_self]
 
-/-- The Kähler–Weil comparison determined by `x` preserves coordinates: the coordinate in `dx` of
-the Weil differential attached to `ω` is the coordinate of `ω` in `dx`. -/
+/-- The Kähler–Weil comparison determined by {lean}`x` preserves coordinates: the coordinate in
+$`dx` of the Weil differential attached to {lean}`ω` is the coordinate of {lean}`ω` in $`dx`. -/
 theorem coord_kaehlerDifferentialEquivWeilDifferentialOfSeparating
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] (ω : Ω[F⁄k]) :
@@ -215,14 +223,14 @@ theorem coord_kaehlerDifferentialEquivWeilDifferentialOfSeparating
   let := weilDifferentialSpaceModule hF
   simp [kaehlerDifferentialEquivWeilDifferentialOfSeparating, Basis.equiv]
 
-/-! ### The divisor of `dx` -/
+/-! ### The divisor of $`dx` -/
 
 section RatFunc
 
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
 variable [FiniteDimensional (RatFunc k) F] [Algebra.IsSeparable (RatFunc k) F]
 
-/-- The cotrace to `F` of the normalized differential of `k(x)` is nonzero. -/
+/-- The cotrace to {lean}`F` of the normalized differential of $`k(x)` is nonzero. -/
 theorem weilDifferentialCotrace_ratFuncWeilDifferential_ne_zero (hF : IsFunctionField k F) :
     (weilDifferentialCotrace k F (IsFunctionField.ratFunc k) hF
         ⟨ratFuncWeilDifferential k, ratFuncWeilDifferential_mem k⟩ :
@@ -231,10 +239,10 @@ theorem weilDifferentialCotrace_ratFuncWeilDifferential_ne_zero (hF : IsFunction
     Submodule.mk_eq_zero]
   exact ratFuncWeilDifferential_ne_zero k
 
-/-- **The divisor of `dx`** (Stichtenoth, Remark 4.3.7(c)): for a finite separable extension `F`
-of `k(x)` with exact constant field `k`, the cotrace to `F` of the normalized differential `η` of
-`k(x)` has divisor `-2 (x)_∞ + Diff(F / k(x))`, where `x` is the image in `F` of the variable of
-`k(x)`. -/
+/-- *The divisor of $`dx`* (Stichtenoth, Remark 4.3.7(c)): for a finite separable extension
+{lean}`F` of $`k(x)` with exact constant field {lean}`k`, the cotrace to {lean}`F` of the normalized
+differential $`\eta` of $`k(x)` has divisor $`-2 (x)_{\infty} + \operatorname{Diff}(F / k(x))`,
+where $`x` is the image in {lean}`F` of the variable of $`k(x)`. -/
 @[simp]
 theorem weilDifferentialDivisor_weilDifferentialCotrace_ratFuncWeilDifferential
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) :
@@ -251,9 +259,9 @@ theorem weilDifferentialDivisor_weilDifferentialCotrace_ratFuncWeilDifferential
     weilDifferentialDivisor_ratFuncWeilDifferential, map_zsmul, ← Divisor.poles_X,
     Divisor.conorm_poles k F (IsFunctionField.ratFunc k) hF]
 
-/-- **`-2 (x)_∞ + Diff(F / k(x))` is a canonical divisor** (Stichtenoth, Remark 4.3.7(c)): for a
-finite separable extension `F` of `k(x)` with exact constant field `k`, this divisor represents the
-canonical class of `F`. -/
+/-- *$`-2 (x)_{\infty} + \operatorname{Diff}(F / k(x))` is a canonical divisor* (Stichtenoth, Remark
+4.3.7(c)): for a finite separable extension {lean}`F` of $`k(x)` with exact constant field
+{lean}`k`, this divisor represents the canonical class of {lean}`F`. -/
 @[simp]
 theorem divisorClass_neg_two_zsmul_poles_add_different_eq_canonicalClass
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) :
@@ -275,9 +283,10 @@ theorem divisorClass_neg_two_zsmul_poles_add_different_eq_canonicalClass
 
 end RatFunc
 
-/-- **The divisor of `dx`** (Stichtenoth, Remark 4.3.7(c)): for a separating element `x` of `F / k`
-with exact constant field `k`, the Weil differential `dx` has divisor `-2 (x)_∞ + Diff(F / k(x))`,
-the different being taken along the embedding `k(X) → F`, `X ↦ x`. -/
+/-- *The divisor of $`dx`* (Stichtenoth, Remark 4.3.7(c)): for a separating element {lean}`x` of
+$`F / k` with exact constant field {lean}`k`, the Weil differential $`dx` has divisor
+$`-2 (x)_{\infty} + \operatorname{Diff}(F / k(x))`, the different being taken along the embedding
+$`k(X) \to F`, $`X \mapsto x`. -/
 @[simp]
 theorem weilDifferentialDivisor_weilDifferentialOfSeparating (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] :
@@ -299,10 +308,10 @@ theorem weilDifferentialDivisor_weilDifferentialOfSeparating (hF : IsFunctionFie
   simp_rw [weilDifferentialOfSeparating_def, ← hX]
   exact weilDifferentialDivisor_weilDifferentialCotrace_ratFuncWeilDifferential hF hex
 
-/-- **The differential of a prime element has order zero**: if `t` is a separating element of
-`F / k` with exact constant field and `t` is a prime element at a place `P` whose residue field is
-separable over `k` (for instance a rational place, or any place over a perfect field), then the
-Weil differential `dt` has order zero at `P`. -/
+/-- *The differential of a prime element has order zero*: if {lean}`t` is a separating element of
+$`F / k` with exact constant field and {lean}`t` is a prime element at a place {lean}`P` whose
+residue field is separable over {lean}`k` (for instance a rational place, or any place over a
+perfect field), then the Weil differential $`dt` has order zero at {lean}`P`. -/
 theorem weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {t : F} (ht : Transcendental k t)
     [Algebra.IsSeparable k⟮t⟯ F] {P : Place k F} [Algebra.IsSeparable k P.ResidueField]
@@ -331,10 +340,10 @@ theorem weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero (hF : IsFunct
     Divisor.coeff_poles]
   simp [htP]
 
-/-- **The differential of a local generator has order zero**: let `x` be a separating element of
-`F / k` with exact constant field, and `P` a place, of any degree and with any residue field, at
-which `x` is regular and `d x` generates the `𝒪_P`-module `Ω[𝒪_P⁄k]`. Then the Weil differential
-`dx` has order zero at `P`. -/
+/-- *The differential of a local generator has order zero*: let {lean}`x` be a separating element of
+$`F / k` with exact constant field, and {lean}`P` a place, of any degree and with any residue field,
+at which {lean}`x` is regular and $`d x` generates the $`\mathcal{O}_P`-module
+$`\Omega_{\mathcal{O}_P/k}`. Then the Weil differential $`dx` has order zero at {lean}`P`. -/
 theorem weilDifferentialOrder_weilDifferentialOfSeparating_eq_zero_of_span_D_eq_top
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x)
     [Algebra.IsSeparable k⟮x⟯ F] {P : Place k F} (hxP : x ∈ P.integers)

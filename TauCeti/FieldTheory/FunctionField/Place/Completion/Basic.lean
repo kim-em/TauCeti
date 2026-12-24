@@ -9,6 +9,8 @@ public import TauCeti.FieldTheory.FunctionField.Place.Filtration
 public import Mathlib.Topology.Algebra.Valued.WithVal
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Completion at a place
 
@@ -25,16 +27,17 @@ interval in the completion. In particular, completion does not change the residu
 identifications allow local calculations with finitely many coefficients to pass between the
 field and its completion. No finiteness or perfectness of the residue field is assumed.
 
-The `PlaceCompletionExtension` scope installs the single-place completion algebra structures
-`F → F̂_P`, `𝒪_P → F̂_P`, and `𝒪_P → 𝒪̂_P` together with their `algebraMap` characterizations and
-scalar towers, kept scoped to avoid global `Algebra` instance diamonds.
+The PlaceCompletionExtension scope installs the single-place completion algebra structures
+$`F \to \hat{F}_P`, $`\mathcal{O}_P \to \hat{F}_P`, and $`\mathcal{O}_P \to \hat{\mathcal{O}}_P`
+together with their {name}`algebraMap` characterizations and scalar towers, kept scoped to avoid
+global {name}`Algebra` instance diamonds.
 
 The underlying complete field and extension of the valuation are Mathlib's
-`Valuation.Completion` and `Valued.valuedCompletion`.
+{name}`Valuation.Completion` and {name}`Valued.valuedCompletion`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section I.7.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section I.7.
 -/
 
 public section
@@ -46,25 +49,26 @@ namespace TauCeti.Place
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] (P : Place k F)
 
-/-- The completion of `F` for the valuation of `P`. -/
+/-- The completion of {lean}`F` for the valuation of {lean}`P`. -/
 abbrev Completion := P.valuation.Completion
 
-/-- The constants act continuously on `F` with the topology of the valuation of `P`, by
-multiplication through their embedding in `F`. -/
+/-- The constants act continuously on {lean}`F` with the topology of the valuation of {lean}`P`, by
+multiplication through their embedding in {lean}`F`. -/
 instance instContinuousConstSMulWithVal : ContinuousConstSMul k (WithVal P.valuation) :=
   ⟨fun c ↦ by simp only [Algebra.smul_def]; fun_prop⟩
 
-/-- The action of the constants on `F` is uniformly continuous for the valuation of `P`. -/
+/-- The action of the constants on {lean}`F` is uniformly continuous for the valuation of {lean}`P`.
+-/
 instance instUniformContinuousConstSMulWithVal :
     UniformContinuousConstSMul k (WithVal P.valuation) :=
   uniformContinuousConstSMul_of_continuousConstSMul _ _
 
-/-- The constants act on the completion through their embedding in `F`. This is Mathlib's
+/-- The constants act on the completion through their embedding in {lean}`F`. This is Mathlib's
 algebra structure on a completion, so its scalar action is the one extended by continuity. -/
 noncomputable instance instAlgebraCompletion : Algebra k P.Completion :=
   UniformSpace.Completion.algebra _ _
 
-/-- The canonical embedding of the field into its completion at `P`. -/
+/-- The canonical embedding of the field into its completion at {lean}`P`. -/
 noncomputable def completionEmbedding : F →ₐ[k] P.Completion :=
   { UniformSpace.Completion.coeRingHom.comp (WithVal.equiv P.valuation).symm.toRingHom with
     commutes' _ := rfl }
@@ -80,7 +84,7 @@ theorem valuation_completionEmbedding (x : F) :
     Valued.v (P.completionEmbedding x) = P.valuation x :=
   Valued.valuedCompletion_apply (WithVal.toVal P.valuation x)
 
-/-- The original field is dense in its completion at `P`. -/
+/-- The original field is dense in its completion at {lean}`P`. -/
 theorem denseRange_completionEmbedding : DenseRange P.completionEmbedding := by
   have h : (P.completionEmbedding : F → P.Completion) ∘ WithVal.ofVal =
       ((↑) : WithVal P.valuation → P.Completion) := by
@@ -89,7 +93,7 @@ theorem denseRange_completionEmbedding : DenseRange P.completionEmbedding := by
       (WithVal.toVal_ofVal P.valuation x)
   exact (h.symm ▸ UniformSpace.Completion.denseRange_coe).of_comp
 
-/-- The extension of `P` to the completed field, with its original normalization. -/
+/-- The extension of {lean}`P` to the completed field, with its original normalization. -/
 noncomputable def completionPlace : Place k P.Completion where
   valuation := Valued.v
   valuation_surjective := fun γ ↦ by
@@ -103,7 +107,7 @@ noncomputable def completionPlace : Place k P.Completion where
 theorem completionPlace_valuation (x : P.Completion) :
     P.completionPlace.valuation x = Valued.v x := (rfl)
 
-/-- The valuation of the completed place is the completed valuation `Valued.v`. -/
+/-- The valuation of the completed place is the completed valuation {name}`Valued.v`. -/
 theorem completionPlace_valuation_eq : P.completionPlace.valuation = Valued.v :=
   Valuation.ext P.completionPlace_valuation
 
@@ -144,8 +148,8 @@ theorem isClosed_completionPlace_filtration (a : ℤ) :
     Valuation.restrict_le_iff, valuation_completionEmbedding, P.valuation_eq_exp_neg_ord hs0, hs]
 
 /-- Completeness of the completed field, read through the order filtration: if the terms of a
-sequence agree to increasing order, `g n ≡ g m` to order `m` whenever `m ≤ n`, then some completed
-function agrees with each term `g n` to order `n`. -/
+sequence agree to increasing order, $`g n \equiv g m` to order $`m` whenever $`m \le n`, then some
+completed function agrees with each term $`g(n)` to order $`n`. -/
 theorem exists_forall_sub_mem_completionPlace_filtration {g : ℕ → P.Completion}
     (hg : ∀ ⦃m n : ℕ⦄, m ≤ n → g n - g m ∈ P.completionPlace.filtration m) :
     ∃ x : P.Completion, ∀ n : ℕ, x - g n ∈ P.completionPlace.filtration n := by
@@ -165,7 +169,9 @@ theorem exists_forall_sub_mem_completionPlace_filtration {g : ℕ → P.Completi
   exact hclosed.mem_of_tendsto hx (Filter.eventually_ge_atTop n |>.mono fun m hm ↦ hg hm)
 
 /-- The completed valuation ring is complete for the adic topology of its maximal ideal. In
-particular it is a Henselian local ring (`TauCeti.IsAdicComplete.henselianLocalRing`). -/
+particular it is a Henselian local ring
+({name (scope := "TauCeti.RingTheory.Henselian.Basic")}`TauCeti.IsAdicComplete.henselianLocalRing`).
+-/
 instance isAdicComplete_completionIntegers :
     IsAdicComplete (IsLocalRing.maximalIdeal P.completionPlace.integers)
       P.completionPlace.integers where
@@ -183,7 +189,7 @@ instance isAdicComplete_completionIntegers :
     refine ⟨⟨x, hx0⟩, fun n ↦ ?_⟩
     simpa using (P.completionPlace.filtration n).neg_mem (hx n)
 
-/-- A completed function can be approximated by a function in `F` to any prescribed order. -/
+/-- A completed function can be approximated by a function in {lean}`F` to any prescribed order. -/
 theorem exists_sub_completionEmbedding_mem_filtration (x : P.Completion) (b : ℤ) :
     ∃ y : F, x - P.completionEmbedding y ∈ P.completionPlace.filtration b := by
   obtain ⟨t, ht0, ht⟩ := P.exists_ne_zero_ord_eq b
@@ -199,8 +205,8 @@ theorem exists_sub_completionEmbedding_mem_filtration (x : P.Completion) (b : �
   rw [mem_filtration_iff, completionPlace_valuation, Valuation.map_sub_swap]
   exact hy.le
 
-/-- Every neighbourhood of a point `x` of the completion `F̂_P` contains the coset of some step
-of the filtration around `x`. -/
+/-- Every neighbourhood of a point {lean}`x` of the completion $`\hat{F}_P` contains the coset of
+some step of the filtration around {lean}`x`. -/
 theorem exists_forall_sub_mem_completionPlace_filtration_mem {x : P.Completion}
     {U : Set P.Completion} (hU : U ∈ 𝓝 x) :
     ∃ b : ℤ, ∀ y, y - x ∈ P.completionPlace.filtration b → y ∈ U := by
@@ -215,7 +221,7 @@ theorem exists_forall_sub_mem_completionPlace_filtration_mem {x : P.Completion}
   exact WithZero.exp_lt_exp.2 (by omega)
 
 /-- An element of the completed filtration has an approximation in the original filtration,
-with error in any step; for a step below the given one, `0` already approximates. -/
+with error in any step; for a step below the given one, $`0` already approximates. -/
 theorem exists_filtration_sub_completionEmbedding_mem {a : ℤ} (b : ℤ)
     (x : P.completionPlace.filtration a) :
     ∃ y : P.filtration a,
@@ -326,7 +332,8 @@ theorem residueFieldEquivCompletion_apply_residue (x : P.integers) :
       IsLocalRing.residue P.completionPlace.integers (P.completionIntegersEmbedding x) :=
   IsLocalRing.ResidueField.mapAlgHom_residue P.completionIntegersEmbedding x
 
-/-- Reading the residue of a function regular at `P` back in `F_P` gives its value at `P`. -/
+/-- Reading the residue of a function regular at {lean}`P` back in $`F_P` gives its value at
+{lean}`P`. -/
 @[simp]
 theorem residueFieldEquivCompletion_symm_residue_completionIntegersEmbedding (x : P.integers) :
     P.residueFieldEquivCompletion.symm
@@ -342,35 +349,38 @@ theorem degree_completionPlace : P.completionPlace.degree = P.degree := by
 
 section ScopedInstances
 
-/-- Scalar multiplication on `WithVal P.valuation` by any `F`-algebra base `S` is uniformly
-continuous. Kept as an explicit theorem rather than a global instance so it cannot compete with
-`TauCeti.Place.instAlgebraCompletion` at `S = k`. -/
+/-- Scalar multiplication on {lean}`WithVal P.valuation` by any {lean}`F`-algebra base {lean}`S` is
+uniformly continuous. Kept as an explicit theorem rather than a global instance so it cannot compete
+with {name}`TauCeti.Place.instAlgebraCompletion` at $`S = k`. -/
 theorem uniformContinuousConstSMul_withVal {S : Type*} [CommSemiring S]
     [Algebra S F] :
     UniformContinuousConstSMul S (WithVal P.valuation) := ⟨fun s ↦ by
   simp_rw [WithVal.smul_right_def, Algebra.smul_def]
   exact (Ring.uniformContinuousConstSMul (WithVal P.valuation)).uniformContinuous_const_smul _⟩
 
-/-- The `F`-algebra structure on `F̂_P` whose scalar multiplication matches
-`UniformSpace.Completion.instSMul`. Installed in the `PlaceCompletionExtension` scope. Marked
-`@[expose]` so downstream modules retain definitional equality between its `SMul` projection and
-`UniformSpace.Completion.instSMul` in `IsScalarTower` and tensor-product instances. -/
+/-- The {lean}`F`-algebra structure on $`\hat{F}_P` whose scalar multiplication matches
+{name}`UniformSpace.Completion.instSMul`. Installed in the PlaceCompletionExtension scope. Marked
+{attr}`@[expose]` so downstream modules retain definitional equality between its {name}`SMul`
+projection and {name}`UniformSpace.Completion.instSMul` in {name}`IsScalarTower` and tensor-product
+instances. -/
 @[expose, instance_reducible]
 noncomputable def completionAlgebra : Algebra F P.Completion :=
   haveI := P.uniformContinuousConstSMul_withVal (S := F)
   UniformSpace.Completion.algebra (WithVal P.valuation) F
 
-/-- The `𝒪_P`-algebra structure on `F̂_P` whose scalar multiplication matches
-`UniformSpace.Completion.instSMul`. Installed in the `PlaceCompletionExtension` scope. Marked
-`@[expose]` so downstream modules retain definitional equality between its `SMul` projection and
-`UniformSpace.Completion.instSMul` in `IsScalarTower` and tensor-product instances. -/
+/-- The $`\mathcal{O}_P`-algebra structure on $`\hat{F}_P` whose scalar multiplication matches
+{name}`UniformSpace.Completion.instSMul`. Installed in the PlaceCompletionExtension scope. Marked
+{attr}`@[expose]` so downstream modules retain definitional equality between its {name}`SMul`
+projection and {name}`UniformSpace.Completion.instSMul` in {name}`IsScalarTower` and tensor-product
+instances. -/
 @[expose, instance_reducible]
 noncomputable def completionIntegersFieldAlgebra : Algebra P.integers P.Completion :=
   haveI := P.uniformContinuousConstSMul_withVal (S := P.integers)
   UniformSpace.Completion.algebra (WithVal P.valuation) P.integers
 
-/-- The valuation ring `𝒪_P` acts on its completion `𝒪̂_P` through
-`TauCeti.Place.completionIntegersEmbedding`. Installed in the `PlaceCompletionExtension` scope. -/
+/-- The valuation ring $`\mathcal{O}_P` acts on its completion $`\hat{\mathcal{O}}_P` through
+{name}`TauCeti.Place.completionIntegersEmbedding`. Installed in the PlaceCompletionExtension
+scope. -/
 @[instance_reducible]
 noncomputable def completionIntegersAlgebra :
     Algebra P.integers P.completionPlace.integers :=
@@ -383,35 +393,39 @@ scoped[PlaceCompletionExtension] attribute [instance]
 
 open scoped PlaceCompletionExtension
 
-/-- The scoped `F`-algebra structure on `F̂_P` acts via `TauCeti.Place.completionEmbedding`. -/
+/-- The scoped {lean}`F`-algebra structure on $`\hat{F}_P` acts via
+{name}`TauCeti.Place.completionEmbedding`. -/
 @[simp]
 theorem algebraMap_completion (x : F) :
     algebraMap F P.Completion x = P.completionEmbedding x := by
   rw [UniformSpace.Completion.algebraMap_def, WithVal.algebraMap_right_apply,
     Algebra.algebraMap_self_apply, P.completionEmbedding_apply]
 
-/-- The scoped `𝒪_P`-algebra structure on `F̂_P` acts via `TauCeti.Place.completionEmbedding`. -/
+/-- The scoped $`\mathcal{O}_P`-algebra structure on $`\hat{F}_P` acts via
+{name}`TauCeti.Place.completionEmbedding`. -/
 @[simp]
 theorem algebraMap_completionIntegersFieldAlgebra (r : P.integers) :
     algebraMap P.integers P.Completion r = P.completionEmbedding r := by
   rw [UniformSpace.Completion.algebraMap_def, WithVal.algebraMap_right_apply,
     ValuationSubring.algebraMap_apply, P.completionEmbedding_apply]
 
-/-- The scoped `𝒪_P`-algebra structure on `𝒪̂_P` acts via
-`TauCeti.Place.completionIntegersEmbedding`. -/
+/-- The scoped $`\mathcal{O}_P`-algebra structure on $`\hat{\mathcal{O}}_P` acts via
+{name}`TauCeti.Place.completionIntegersEmbedding`. -/
 @[simp]
 theorem algebraMap_completionIntegersAlgebra (x : P.integers) :
     algebraMap P.integers P.completionPlace.integers x = P.completionIntegersEmbedding x :=
   (rfl)
 
-/-- The scalar tower `𝒪_P → F → F̂_P`. Installed in the `PlaceCompletionExtension` scope. -/
+/-- The scalar tower $`\mathcal{O}_P \to F \to \hat{F}_P`. Installed in the
+PlaceCompletionExtension scope. -/
 theorem completionIntegersFieldIsScalarTower :
     IsScalarTower P.integers F P.Completion :=
   IsScalarTower.of_algebraMap_eq fun r ↦ by
     rw [algebraMap_completionIntegersFieldAlgebra, algebraMap_completion,
       ValuationSubring.algebraMap_apply]
 
-/-- The scalar tower `𝒪_P → 𝒪̂_P → F̂_P`. Installed in the `PlaceCompletionExtension` scope. -/
+/-- The scalar tower $`\mathcal{O}_P \to \hat{\mathcal{O}}_P \to \hat{F}_P`. Installed in the
+PlaceCompletionExtension scope. -/
 theorem completionIntegersIsScalarTower :
     IsScalarTower P.integers P.completionPlace.integers P.Completion :=
   IsScalarTower.of_algebraMap_eq fun r ↦ by

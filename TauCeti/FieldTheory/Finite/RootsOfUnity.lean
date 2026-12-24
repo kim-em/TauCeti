@@ -7,24 +7,28 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 public import TauCeti.RingTheory.RootsOfUnity.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Roots of unity of order dividing `q - 1` in a finite field
+# Roots of unity of order dividing $`q - 1` in a finite field
 
-The unit group of a finite field `F` with `q` elements consists of the `(q - 1)`-st roots of unity
-(`TauCeti.rootsOfUnity_natCard_sub_one_eq_top`), and there are `q - 1` of them, so `F` has enough
-roots of unity of order `q - 1`, and hence of every order `d ∣ q - 1`. In particular `F` contains a
-primitive `d`-th root of unity for every such `d`.
+The unit group of a finite field $`F` with $`q` elements consists of the $`(q - 1)`-st roots of
+unity ({name}`TauCeti.rootsOfUnity_natCard_sub_one_eq_top`), and there are $`q - 1` of them, so $`F`
+has enough roots of unity of order $`q - 1`, and hence of every order $`d \mid q - 1`. In particular
+$`F` contains a primitive $`d`-th root of unity for every such $`d`.
 
-Mathlib has the case `d = p - 1` of the prime field `ZMod p`, as the instance
-`HasEnoughRootsOfUnity (ZMod p) (p - 1)` of `Mathlib.RingTheory.ZMod.Torsion`.
+Mathlib has the case $`d = p - 1` of the prime field {forward_lean}`ZMod p`, as the instance
+{forward_lean}`HasEnoughRootsOfUnity (ZMod p) (p - 1)` of
+{module -checked}`Mathlib.RingTheory.ZMod.Torsion`.
 
 ## Main results
 
-* `TauCeti.hasEnoughRootsOfUnity_of_dvd_natCard_sub_one`: a finite field with `q` elements has
-  enough roots of unity of every order dividing `q - 1`.
-* `TauCeti.exists_isPrimitiveRoot_of_dvd_natCard_sub_one`: hence a primitive `d`-th root of unity
-  for every such `d`.
+* {forward}`TauCeti.hasEnoughRootsOfUnity_of_dvd_natCard_sub_one`: a finite field with $`q` elements
+  has enough roots of unity of every order dividing $`q - 1`.
+* {forward}`TauCeti.exists_isPrimitiveRoot_of_dvd_natCard_sub_one`: hence a primitive $`d`-th root
+  of unity for every such $`d`.
 -/
 
 public section
@@ -33,8 +37,8 @@ namespace TauCeti
 
 variable {F : Type*} [Field F] [Finite F] {d : ℕ}
 
-/-- **A finite field with `q` elements has enough roots of unity of every order dividing
-`q - 1`.** -/
+/-- *A finite field with $`q` elements has enough roots of unity of every order dividing
+$`q - 1`.* -/
 theorem hasEnoughRootsOfUnity_of_dvd_natCard_sub_one (hd : d ∣ Nat.card F - 1) :
     HasEnoughRootsOfUnity F d := by
   have : NeZero (Nat.card F - 1) := ⟨Nat.card_units F ▸ Nat.card_pos.ne'⟩
@@ -42,8 +46,8 @@ theorem hasEnoughRootsOfUnity_of_dvd_natCard_sub_one (hd : d ∣ Nat.card F - 1)
     rw [Nat.card_congr (rootsOfUnityEquivUnits F).toEquiv, Nat.card_units]
   exact .of_dvd F hd
 
-/-- **A finite field with `q` elements contains a primitive `d`-th root of unity for every `d`
-dividing `q - 1`.** -/
+/-- *A finite field with $`q` elements contains a primitive {lean}`d`-th root of unity for every
+{lean}`d` dividing $`q - 1`.* -/
 theorem exists_isPrimitiveRoot_of_dvd_natCard_sub_one (hd : d ∣ Nat.card F - 1) :
     ∃ ζ : F, IsPrimitiveRoot ζ d :=
   have := hasEnoughRootsOfUnity_of_dvd_natCard_sub_one hd

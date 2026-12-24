@@ -10,21 +10,24 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Automorphism
 public import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 public import Mathlib.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Automorphisms on pluricanonical sections
 
-Fix a nonzero Weil differential `ω` on a function field `F / k` with exact constants, and
-write `W = (ω)`. An automorphism `σ` sends `ω` to a unique multiple `c(σ) · ω`. These
-multipliers satisfy `c(στ) = c(σ) σ(c(τ))`, and their principal divisors are `σ W - W`.
-Consequently `f ↦ c(σ)^n σ(f)` preserves `L(nW)` and defines a representation of
-`Aut(F/k)` on the regular pluricanonical sections, expressed in the rational frame `ω^n`.
-In genus at least two the `n`-canonical space has dimension `(2n - 1)(g - 1)` for
-`n ≥ 2`; in particular, the tricanonical space has dimension `5g - 5`.
+Fix a nonzero Weil differential $`\omega` on a function field $`F / k` with exact constants, and
+write $`W = (\omega)`. An automorphism $`\sigma` sends $`\omega` to a unique multiple
+$`c(\sigma) \cdot \omega`. These multipliers satisfy $`c(\sigma\tau) = c(\sigma) \sigma(c(\tau))`,
+and their principal divisors are $`\sigma W - W`. Consequently $`f \mapsto c(\sigma)^n \sigma(f)`
+preserves $`L(nW)` and defines a representation of $`\operatorname{Aut}(F/k)` on the regular
+pluricanonical sections, expressed in the rational frame $`\omega^n`. In genus at least two the
+$`n`-canonical space has dimension $`(2n - 1)(g - 1)` for $`n \ge 2`; in particular, the
+tricanonical space has dimension $`5g - 5`.
 
 This linear action is the input for the action by projective transformations on a
 pluricanonical model. It uses Weil differentials, so it requires neither perfect constants
 nor a separating element. The construction follows Rosenlicht, *Automorphisms of function
-fields* (1955), §2, first lemma, and Stichtenoth, *Algebraic Function Fields and Codes*,
+fields* (1955), §2, first lemma, and Stichtenoth, _Algebraic Function Fields and Codes_,
 §§1.5 and 1.7, for the one-dimensional space of Weil differentials and its divisor.
 -/
 
@@ -40,7 +43,7 @@ variable (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
   (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0)
 
 /-- The multiplier of a nonzero rational Weil differential under an automorphism:
-`σ ω = c(σ) · ω`. -/
+$`\sigma \omega = c(\sigma) \cdot \omega`. -/
 def weilDifferentialMultiplier (σ : F ≃ₐ[k] F) : F :=
   (exists_repartitionDualMul_eq hF hex hmem hω
     ((repartitionRepresentation_dual_mem_weilDifferentialSpace_iff σ).mpr hmem)).choose
@@ -106,7 +109,8 @@ theorem principal_weilDifferentialMultiplier (σ : F ≃ₐ[k] F) :
   rw [← coeff_weilDifferentialDivisor, ← coeff_weilDifferentialDivisor] at h
   omega
 
-/-- In the frame `ω^n`, the action of an automorphism preserves regular pluricanonical sections. -/
+/-- In the frame $`\omega^n`, the action of an automorphism preserves regular pluricanonical
+sections. -/
 theorem weilDifferentialMultiplier_pow_mul_apply_mem_riemannRochSpace (n : ℕ)
     (σ : F ≃ₐ[k] F) {f : F}
     (hf : f ∈ riemannRochSpace (n • weilDifferentialDivisor hF hex hmem hω)) :
@@ -120,7 +124,7 @@ theorem weilDifferentialMultiplier_pow_mul_apply_mem_riemannRochSpace (n : ℕ)
   simpa only [zpow_natCast, Units.val_pow_eq_pow_val, Units.val_mk0,
     smul_comm σ n, sub_sub_cancel] using h
 
-/-- The action on rational `n`-canonical coefficients in the frame `ω^n`. -/
+/-- The action on rational {lean}`n`-canonical coefficients in the frame $`\omega^n`. -/
 def rationalPluricanonicalRepresentation (n : ℕ) : Representation k (F ≃ₐ[k] F) F where
   toFun σ := (LinearMap.mulLeft k (weilDifferentialMultiplier hF hex hmem hω σ ^ n)).comp
     σ.toLinearMap
@@ -138,8 +142,8 @@ theorem rationalPluricanonicalRepresentation_apply (n : ℕ) (σ : F ≃ₐ[k] F
       weilDifferentialMultiplier hF hex hmem hω σ ^ n * σ f :=
   (rfl)
 
-/-- The automorphism representation on `L(n(ω))`, the regular `n`-canonical sections in the
-rational frame `ω^n`. -/
+/-- The automorphism representation on $`L(n(\omega))`, the regular {lean}`n`-canonical sections in
+the rational frame $`\omega^n`. -/
 def pluricanonicalRepresentation (n : ℕ) :
     Representation k (F ≃ₐ[k] F)
       ↥(riemannRochSpace (n • weilDifferentialDivisor hF hex hmem hω)) :=
@@ -148,7 +152,7 @@ def pluricanonicalRepresentation (n : ℕ) :
       rw [Submodule.mem_comap, rationalPluricanonicalRepresentation_apply]
       exact weilDifferentialMultiplier_pow_mul_apply_mem_riemannRochSpace hF hex hmem hω n σ hf
 
-/-- In a rational frame the pluricanonical action sends `f` to `c(σ)^n σ(f)`. -/
+/-- In a rational frame the pluricanonical action sends {lean}`f` to $`c(\sigma)^n \sigma(f)`. -/
 @[simp]
 theorem coe_pluricanonicalRepresentation_apply (n : ℕ) (σ : F ≃ₐ[k] F)
     (f : riemannRochSpace (n • weilDifferentialDivisor hF hex hmem hω)) :
@@ -194,8 +198,8 @@ theorem nsmul_weilDifferentialDivisor_repartitionDualMul (n : ℕ) (a : Fˣ) :
     weilDifferentialDivisor_repartitionDualMul, smul_add, natCast_zsmul]
   exact add_comm _ _
 
-/-- Changing the rational frame from `ω^n` to `(aω)^n` divides the coefficient by `a^n`.
-This identifies their automorphism representations on regular pluricanonical sections. -/
+/-- Changing the rational frame from $`\omega^n` to $`(a\omega)^n` divides the coefficient by
+$`a^n`. This identifies their automorphism representations on regular pluricanonical sections. -/
 def pluricanonicalChangeFrame (n : ℕ) (a : Fˣ) :
     (pluricanonicalRepresentation hF hex hmem hω n).Equiv
       (pluricanonicalRepresentation hF hex
@@ -227,7 +231,7 @@ theorem coe_pluricanonicalChangeFrame_apply (n : ℕ) (a : Fˣ)
     riemannRochSpaceEquivSubPrincipal_apply]
   simp
 
-/-- Returning to the original rational frame multiplies coefficients by `a^n`. -/
+/-- Returning to the original rational frame multiplies coefficients by $`a^n`. -/
 @[simp]
 theorem coe_pluricanonicalChangeFrame_symm_apply (n : ℕ) (a : Fˣ)
     (f : riemannRochSpace (n • weilDifferentialDivisor hF hex
@@ -256,7 +260,7 @@ theorem pluricanonicalChangeFrame_equivariant (n : ℕ) (a : Fˣ) (σ : F ≃ₐ
   Representation.IntertwiningMap.isIntertwining _ _
     (pluricanonicalChangeFrame hF hex hmem hω n a).toIntertwiningMap σ f
 
-/-- For `n ≥ 2`, the `n`-canonical representation has dimension `(2n - 1)(g - 1)`
+/-- For $`n \ge 2`, the {lean}`n`-canonical representation has dimension $`(2n - 1)(g - 1)`
 in genus at least two. -/
 theorem finrank_riemannRochSpace_nsmul_weilDifferentialDivisor (n : ℕ)
     (hn : 2 ≤ n) (hg : 2 ≤ genus k F) :
@@ -275,7 +279,7 @@ theorem finrank_riemannRochSpace_nsmul_weilDifferentialDivisor (n : ℕ)
   zify [hn', hg'] at *
   nlinarith
 
-/-- The tricanonical representation has dimension `5g - 5` in genus at least two. -/
+/-- The tricanonical representation has dimension $`5g - 5` in genus at least two. -/
 theorem finrank_riemannRochSpace_three_nsmul_weilDifferentialDivisor (hg : 2 ≤ genus k F) :
     Module.finrank k (riemannRochSpace (3 • weilDifferentialDivisor hF hex hmem hω)) =
       5 * genus k F - 5 := by

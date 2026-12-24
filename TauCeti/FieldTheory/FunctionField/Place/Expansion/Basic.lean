@@ -7,19 +7,22 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Filtration
 public import TauCeti.Algebra.Polynomial.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated uniformizer expansions at rational places
 
-Let `P` be a rational place of `F / k` and let `t` have order one at `P`. Every function
-integral at `P` has a unique expansion modulo the `n`-th order filtration as a polynomial in
-`t` with `n` coefficients in `k`. This file constructs these finite coefficient vectors and
+Let $`P` be a rational place of $`F / k` and let $`t` have order one at $`P`. Every function
+integral at $`P` has a unique expansion modulo the $`n`-th order filtration as a polynomial in
+$`t` with $`n` coefficients in $`k`. This file constructs these finite coefficient vectors and
 characterizes them by the order of the remainder. The coefficients depend only on the
 function modulo the same filtration, and successive truncations agree. Constants have only
 a constant coefficient, the chosen uniformizer has only a degree-one coefficient, and
 multiplication of integral functions gives coefficient convolution.
 
-Peeling off leading terms one at a time also shows that a `k`-linear map on `F` is determined
+Peeling off leading terms one at a time also shows that a $`k`-linear map on $`F` is determined
 by its values on a step of the order filtration and on the powers of the uniformizer below it.
 
 These are finite truncations: no completeness assumption or infinite series is used. They
@@ -29,7 +32,7 @@ completion once that place and its constant-field algebra have been supplied.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2.
 -/
 
@@ -134,9 +137,9 @@ private theorem sum_mem_filtration_iff (ht : P.ord t = 1) (n : ℕ) (c : Fin n �
     · intro hc
       simp [hc]
 
-/-- At a rational place, an integral function has a unique polynomial expansion of length
-`n` in a chosen uniformizer, with remainder vanishing to order at least `n`. The filtration
-condition includes the zero remainder, unlike an unguarded inequality for `ord`. -/
+/-- At a rational place, an integral function has a unique polynomial expansion of length {lean}`n`
+in a chosen uniformizer, with remainder vanishing to order at least {lean}`n`. The filtration
+condition includes the zero remainder, unlike an unguarded inequality for {name}`ord`. -/
 theorem existsUnique_sub_sum_mem_filtration (hP : P.degree = 1) (ht : P.ord t = 1)
     (n : ℕ) (x : F) (hx : x ∈ P.integers) :
     ∃! c : Fin n → k, x - ∑ i, algebraMap k F (c i) * t ^ (i : ℕ) ∈ P.filtration n := by
@@ -151,9 +154,10 @@ theorem existsUnique_sub_sum_mem_filtration (hP : P.degree = 1) (ht : P.ord t = 
 
 /-! ### Canonical finite coefficient vectors -/
 
-/-- The coefficients of the unique length-`n` uniformizer expansion of an integral function
-at a rational place. Its remainder is characterized by
-`TauCeti.Place.truncatedExpansion_eq_iff`; successive lengths agree on their common indices. -/
+/-- The coefficients of the unique length-{lean}`n` uniformizer expansion of an integral function at
+a rational place. Its remainder is characterized by
+{forward}`TauCeti.Place.truncatedExpansion_eq_iff`; successive lengths agree on their common
+indices. -/
 noncomputable def truncatedExpansion (hP : P.degree = 1) (ht : P.ord t = 1)
     (n : ℕ) (x : P.integers) : Fin n → k :=
   (P.existsUnique_sub_sum_mem_filtration hP ht n x x.property).exists.choose
@@ -267,7 +271,7 @@ theorem truncatedExpansion_uniformizer (hP : P.degree = 1) (ht : P.ord t = 1) (n
     | zero => simpa [Fin.sum_univ_succ, ht] using P.mem_filtration_ord t
     | succ n => simp [Fin.sum_univ_succ]
 
-/-- The value at a uniformizer `t` of a polynomial over the coefficient field is integral. -/
+/-- The value at a uniformizer {lean}`t` of a polynomial over the coefficient field is integral. -/
 private theorem eval₂_ofFn_mem_filtration_zero [DecidableEq k] (ht : P.ord t = 1) {n : ℕ}
     (c : Fin n → k) :
     (Polynomial.ofFn n c).eval₂ (algebraMap k F) t ∈ P.filtration 0 := by
@@ -278,7 +282,7 @@ private theorem eval₂_ofFn_mem_filtration_zero [DecidableEq k] (ht : P.ord t =
 
 /-- The coefficient of a product is the convolution of the coefficients of its factors.
 The sum ranges over bounded pairs of indices whose degrees add to the requested degree;
-terms of degree at least `n` vanish modulo the `n`-th order filtration. -/
+terms of degree at least {lean}`n` vanish modulo the {lean}`n`-th order filtration. -/
 @[simp]
 theorem truncatedExpansion_mul (hP : P.degree = 1) (ht : P.ord t = 1)
     (n : ℕ) (x y : P.integers) (i : Fin n) :
@@ -375,8 +379,8 @@ theorem truncatedExpansion_castLE (hP : P.degree = 1) (ht : P.ord t = 1)
       P.truncatedExpansion_castSucc hP ht]
     exact ih
 
-/-- Two integral functions have the same length-`n` coefficient vector exactly when they
-agree modulo the `n`-th order filtration. Thus coefficient extraction descends to finite
+/-- Two integral functions have the same length-{lean}`n` coefficient vector exactly when they
+agree modulo the {lean}`n`-th order filtration. Thus coefficient extraction descends to finite
 jets, with no choices of representatives visible in the coefficients. -/
 theorem truncatedExpansion_eq_iff_sub_mem_filtration (hP : P.degree = 1)
     (ht : P.ord t = 1) (n : ℕ) (x y : P.integers) :
@@ -396,9 +400,10 @@ theorem truncatedExpansion_eq_iff_sub_mem_filtration (hP : P.degree = 1)
 
 /-! ### Linear maps determined on powers of a uniformizer -/
 
-/-- At a rational place, two `k`-linear maps on `F` that agree on the step `𝔪_P^m` of the order
-filtration and on every power `t ^ j`, `j < m`, of a uniformizer `t` are equal: subtracting
-the leading term `c * t ^ j` of a function of order `j < m` raises its order. -/
+/-- At a rational place, two {lean}`k`-linear maps on {lean}`F` that agree on the step
+$`\mathfrak{m}_P^m` of the order filtration and on every power $`t^j`, $`j < m`, of a uniformizer
+{lean}`t` are equal: subtracting the leading term $`c \cdot t^j` of a function of order $`j < m`
+raises its order. -/
 theorem linearMap_ext_zpow {M : Type*} [AddCommGroup M] [Module k M] (hP : P.degree = 1)
     (ht : P.ord t = 1) {m : ℤ} {f g : F →ₗ[k] M}
     (hfg : ∀ z ∈ P.filtration m, f z = g z) (h : ∀ j < m, f (t ^ j) = g (t ^ j)) : f = g := by

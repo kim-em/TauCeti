@@ -9,48 +9,51 @@ public import TauCeti.FieldTheory.FunctionField.Place.Approximation
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.ResidueField
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The places lying over a fixed place: the fundamental inequality
 
-Let `F' / k'` be a finite extension of the field extension `F / k`. Every place of `F' / k'`
-restricts to a place of `F / k` (`TauCeti.Place.restrict`), and the places over a fixed place `P`
-of `F / k` form the fibre of that map. This file bounds that fibre: for any finite family of
-distinct places over `P`,
+Let $`F' / k'` be a finite extension of the field extension $`F / k`. Every place of $`F' / k'`
+restricts to a place of $`F / k` ({name}`TauCeti.Place.restrict`), and the places over a fixed place
+$`P` of $`F / k` form the fibre of that map. This file bounds that fibre: for any finite family of
+distinct places over $`P`,
 
-`∑ e(P' ∣ P) · f(P' ∣ P) ≤ [F' : F]`,
+$`\sum e(P' \mid P) \cdot f(P' \mid P) \le [F' : F]`,
 
-the **fundamental inequality**, one half of Stichtenoth's fundamental identity. Since each
-summand is at least `1`, the fibre is finite and has at most `[F' : F]` elements.
+the *fundamental inequality*, one half of Stichtenoth's fundamental identity. Since each
+summand is at least $`1`, the fibre is finite and has at most $`[F' : F]` elements.
 
-The bound at a single place, `e · f ≤ [F' : F]`, is
-`TauCeti.Place.ramificationIdx_mul_relativeDegree_le_finrank`, proved by exhibiting `e · f`
-elements of `F'` independent over `F`. The passage to several places is weak approximation: the
-`e · f` witnesses attached to a place `Q` of the family are replaced by functions agreeing with
-them to first order at `Q` and vanishing to order `[F' : F]` at every other place of the family,
-so the blocks belonging to different places cannot interfere. Normalizing the coefficients of a
-hypothetical relation by one of least order at `P` — which is where the places of the fibre being
-restrictions of *the same* `P` is used — makes one block a unit multiple of a power of a prime
-element, hence of order less than its ramification index, while every other block has order at
-least `[F' : F]`; the strict triangle inequality then forbids the relation.
+The bound at a single place, $`e \cdot f \le [F' : F]`, is
+{name}`TauCeti.Place.ramificationIdx_mul_relativeDegree_le_finrank`, proved by exhibiting
+$`e \cdot f` elements of $`F'` independent over $`F`. The passage to several places is weak
+approximation: the $`e \cdot f` witnesses attached to a place $`Q` of the family are replaced by
+functions agreeing with them to first order at $`Q` and vanishing to order $`[F' : F]` at every
+other place of the family, so the blocks belonging to different places cannot interfere. Normalizing
+the coefficients of a hypothetical relation by one of least order at $`P` — which is where the
+places of the fibre being restrictions of _the same_ $`P` is used — makes one block a unit multiple
+of a power of a prime element, hence of order less than its ramification index, while every other
+block has order at least $`[F' : F]`; the strict triangle inequality then forbids the relation.
 
 ## Main results
 
-* `TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_le_finrank`: **the fundamental
-  inequality** (Stichtenoth, Theorem 3.1.11).
-* `TauCeti.Place.finite_setOf_restrict_eq`: a place of `F / k` has only finitely many extensions
-  to `F' / k'` (Stichtenoth, Proposition 3.1.7).
-* `TauCeti.Place.ncard_setOf_restrict_eq_le_finrank`: it has at most `[F' : F]` of them
+* {forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_le_finrank`: *the fundamental
+  inequality* (Stichtenoth, Theorem 3.1.11).
+* {forward}`TauCeti.Place.finite_setOf_restrict_eq`: a place of $`F / k` has only finitely many
+  extensions to $`F' / k'` (Stichtenoth, Proposition 3.1.7).
+* {forward}`TauCeti.Place.ncard_setOf_restrict_eq_le_finrank`: it has at most $`[F' : F]` of them
   (Stichtenoth, Corollary 3.1.12).
-* `TauCeti.Place.image_eq_setOf_restrict_eq`: if `[F' : F]` distinct places of `F'` lie over
-  `P`, they exhaust the fibre.
-* `TauCeti.Place.encard_setOf_degree_eq_one_le_finrank_mul`: over the same constant field, `F'`
-  has at most `[F' : F]` times as many rational places as `F`, since a rational place of `F'` lies
-  over a rational place of `F`.
+* {forward}`TauCeti.Place.image_eq_setOf_restrict_eq`: if $`[F' : F]` distinct places of $`F'` lie
+  over $`P`, they exhaust the fibre.
+* {forward}`TauCeti.Place.encard_setOf_degree_eq_one_le_finrank_mul`: over the same constant field,
+  $`F'` has at most $`[F' : F]` times as many rational places as $`F`, since a rational place of
+  $`F'` lies over a rational place of $`F`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1.
 -/
 
@@ -71,8 +74,8 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F'] [FiniteDimensional F F']
 
 variable (k F)
 
-/-- Elements of `𝒪_{P'}` whose residues form a basis of the residue field extension: the
-`f(P' ∣ P)` witnesses that the fundamental inequality attaches to `P'`. -/
+/-- Elements of $`\mathcal{O}_{P'}` whose residues form a basis of the residue field extension: the
+$`f(P' \mid P)` witnesses that the fundamental inequality attaches to {lean}`P'`. -/
 private theorem exists_linearIndependent_residue (P' : Place k' F') :
     ∃ z : Fin (relativeDegree k F P') → P'.integers,
       LinearIndependent (P'.restrict k F).ResidueField
@@ -83,12 +86,13 @@ private theorem exists_linearIndependent_residue (P' : Place k' F') :
     IsLocalRing.residue_surjective (R := P'.integers) (B j)
   exact ⟨z, by simpa only [hz] using B.linearIndependent⟩
 
-/-- **One block of a relation, at its own place.** Take elements `s` of `𝒪_{P'}` with independent
-residues, a prime element `t` for `P'`, and coefficients `b` in `𝒪_P` indexed by the pairs
-`(j, l)` with `l < e(P' ∣ P)`, one of them — say the one at `(j₀, l₀)` — a unit. Then the
-combination `∑ b (j, l) · s j · t ^ l` is nonzero of order at most `l₀` at `P'`: the inner sums
-over `j` have order divisible by `e(P' ∣ P)`, so the `e(P' ∣ P)` blocks in `l` have pairwise
-distinct orders, and the block of `l₀` has order exactly `l₀`. -/
+/-- *One block of a relation, at its own place.* Take elements {lean}`s` of $`\mathcal{O}_{P'}` with
+independent residues, a prime element {lean}`t` for {lean}`P'`, and coefficients {lean}`b` in
+$`\mathcal{O}_P` indexed by the pairs $`(j, l)` with $`l < e(P' \mid P)`, one of them — say the one
+at $`(j_0, l_0)` — a unit. Then the combination $`\sum b(j, l) \cdot s(j) \cdot t^l` is nonzero of
+order at most {lean}`l₀` at {lean}`P'`: the inner sums over $`j` have order divisible by
+$`e(P' \mid P)`, so the $`e(P' \mid P)` blocks in $`l` have pairwise distinct orders, and the block
+of {lean}`l₀` has order exactly {lean}`l₀`. -/
 private theorem sum_block_ne_zero_and_ord_le (P' : Place k' F') {ι : Type*} [Fintype ι]
     (s : ι → P'.integers)
     (hind : LinearIndependent (P'.restrict k F).ResidueField
@@ -130,10 +134,11 @@ private theorem sum_block_ne_zero_and_ord_le (P' : Place k' F') {ι : Type*} [Fi
     _ = ((l₀ : ℕ) : ℤ) := by
         rw [hT, P'.ord_mul hA₀ne (pow_ne_zero _ ht0), P'.ord_pow, hA₀ord, ht, mul_one, zero_add]
 
-/-- **A block away from `Q₀` is small at `Q₀`.** A sum `∑ b q * (w q.1 * τ ^ q.2)` whose
-coefficients `b q` are integral at `Q₀` (as restrictions to `F`), whose `w j` have order at least
-`e(Q₀ ∣ P)` at `Q₀`, and whose prime-element powers `τ ^ l` are integral at `Q₀`, has valuation at
-most `exp (-e(Q₀ ∣ P))` at `Q₀`. -/
+/-- *A block away from {lean}`Q₀` is small at {lean}`Q₀`.* A sum
+$`\sum b(q) \cdot (w(q_1) \cdot \tau^{q_2})` whose coefficients $`b(q)` are integral at {lean}`Q₀`
+(as restrictions to {lean}`F`), whose $`w(j)` have order at least $`e(Q_0 \mid P)` at {lean}`Q₀`,
+and whose prime-element powers $`\tau^l` are integral at {lean}`Q₀`, has valuation at most
+$`\exp (-e(Q_0 \mid P))` at {lean}`Q₀`. -/
 private theorem valuation_sum_mul_le_exp_neg_ramificationIdx {a c : ℕ} {Q₀ : Place k' F'}
     (b : Fin a × Fin c → (Q₀.restrict k F).integers) {w : Fin a → F'} {τ : F'}
     (hw : ∀ j, (ramificationIdx F Q₀ : ℤ) ≤ Q₀.ord (w j)) (hτ : 0 ≤ Q₀.ord τ) :
@@ -161,9 +166,10 @@ private theorem valuation_sum_mul_le_exp_neg_ramificationIdx {a c : ℕ} {Q₀ :
   exact (mul_le_of_le_one_left' hb1).trans ((mul_le_of_le_one_right' hτval).trans hwval)
 
 omit [FiniteDimensional F F'] in
-/-- **The strict triangle inequality forbids a vanishing sum of blocks.** If the blocks `Z i` add
-up to `0`, the block at `i₀` is nonzero of order less than `e(Q i₀ ∣ P)` at `Q i₀`, and every other
-block has valuation at most `exp (-e(Q i₀ ∣ P))` at `Q i₀`, we reach a contradiction. -/
+/-- *The strict triangle inequality forbids a vanishing sum of blocks.* If the blocks $`Z(i)` add up
+to $`0`, the block at {lean}`i₀` is nonzero of order less than $`e(Q i_0 \mid P)` at {lean}`Q i₀`,
+and every other block has valuation at most $`\exp (-e(Q i_0 \mid P))` at {lean}`Q i₀`, we reach a
+contradiction. -/
 private theorem false_of_sum_eq_zero_of_valuation_lt {ι : Type*} [Fintype ι] {Q : ι → Place k' F'}
     {i₀ : ι} {Z : ι → F'} (hZsum : ∑ i, Z i = 0) (hZne : Z i₀ ≠ 0) {l : ℕ}
     (hZord : (Q i₀).ord (Z i₀) ≤ (l : ℤ)) (hl : l < ramificationIdx F (Q i₀))
@@ -181,15 +187,15 @@ private theorem false_of_sum_eq_zero_of_valuation_lt {ι : Type*} [Fintype ι] {
   rw [hZsum, map_zero] at hval
   exact ((Valuation.ne_zero_iff _).mpr hZne) hval.symm
 
-/-- **The products `w i j * τ i ^ l` are `F`-linearly independent across the whole fibre.** Given,
-at each place `Q i` over `P`, a prime element `τ i` for `Q i` that is integral at the other places
-of the family, and lifts `w i j` of a family of residues independent over the residue field of `P`,
-each of order at least `e(Q m ∣ P)` at every other place `Q m`, the `e(Q i ∣ P) · f(Q i ∣ P)`
-products `w i j * τ i ^ l` are linearly independent over `F` **jointly over all of `i`** — which is
-what distinguishes this from the one-place
-`TauCeti.Place.linearIndependent_mul_pow_of_linearIndependent_residue` in
-`Extension/Independence.lean`. Counting the resulting `∑ i, e(Q i ∣ P) · f(Q i ∣ P)` products is
-what gives the fundamental inequality. -/
+/-- *The products $`w(i, j) \cdot \tau(i)^l` are {lean}`F`-linearly independent across the whole
+fibre.* Given, at each place $`Q(i)` over {lean}`P`, a prime element $`\tau i` for $`Q(i)` that is
+integral at the other places of the family, and lifts $`w(i, j)` of a family of residues independent
+over the residue field of {lean}`P`, each of order at least $`e(Q m \mid P)` at every other place
+$`Q(m)`, the $`e(Q i \mid P) \cdot f(Q i \mid P)` products $`w(i, j) \cdot \tau(i)^l` are linearly
+independent over {lean}`F` *jointly over all of $`i`* — which is what distinguishes this from the
+one-place {name}`TauCeti.Place.linearIndependent_mul_pow_of_linearIndependent_residue` in
+{module}`TauCeti.FieldTheory.FunctionField.Place.Extension.Independence`. Counting the resulting
+$`\sum_i e(Q i \mid P) \cdot f(Q i \mid P)` products is what gives the fundamental inequality. -/
 private theorem linearIndependent_mul_pow_of_forall_linearIndependent_residue {ι : Type*}
     [Finite ι] {Q : ι → Place k' F'} {P : Place k F}
     (hQP : ∀ i, (Q i).restrict k F = P)
@@ -251,9 +257,9 @@ private theorem linearIndependent_mul_pow_of_forall_linearIndependent_residue {�
       (fun j ↦ hwN m j i₀ (Ne.symm hm)) (hτint m i₀ (Ne.symm hm))
   exact false_of_sum_eq_zero_of_valuation_lt F hZsum hZne hZord l₀.isLt hZm
 
-/-- **The fundamental inequality**, for a family of places indexed by a finite type. This is the
-form the proof produces; `TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_le_finrank` is the
-`Finset` restatement used elsewhere. -/
+/-- *The fundamental inequality*, for a family of places indexed by a finite type. This is the form
+the proof produces; {forward}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_le_finrank` is
+the {name}`Finset` restatement used elsewhere. -/
 private theorem sum_relativeDegree_mul_ramificationIdx_le_finrank {ι : Type*} [Fintype ι]
     {Q : ι → Place k' F'} (hQ : Function.Injective Q) {P : Place k F}
     (hQP : ∀ i, (Q i).restrict k F = P) :
@@ -307,12 +313,14 @@ private theorem sum_relativeDegree_mul_ramificationIdx_le_finrank {ι : Type*} [
         exact_mod_cast ramificationIdx_le_finrank F (Q m)) hindres
   simpa [Fintype.card_sigma, Fintype.card_prod] using hind.fintype_card_le_finrank
 
-/-- **The fundamental inequality** (Stichtenoth, Theorem 3.1.11): the ramification indices and
-relative degrees of finitely many distinct places of `F' / k'` lying over one place `P` of
-`F / k` satisfy `∑ e(P' ∣ P) · f(P' ∣ P) ≤ [F' : F]`.
+/-- *The fundamental inequality* (Stichtenoth, Theorem 3.1.11): the ramification indices and
+relative degrees of finitely many distinct places of $`F' / k'` lying over one place {lean}`P` of
+$`F / k` satisfy $`\sum e(P' \mid P) \cdot f(P' \mid P) \le [F' : F]`.
 
-The reverse inequality — the fundamental *identity* — is not proved here; it is the affine-model
-reconciliation with `Ideal.sum_ramification_inertia`. -/
+The reverse inequality — the fundamental _identity_ — is not proved here; it is the affine-model
+reconciliation with
+{name (scope := "Mathlib.NumberTheory.RamificationInertia.Basic")}`Ideal.sum_ramification_inertia`.
+-/
 theorem sum_ramificationIdx_mul_relativeDegree_le_finrank (P : Place k F)
     (s : Finset (Place k' F')) (hs : ∀ P' ∈ s, P'.restrict k F = P) :
     ∑ P' ∈ s, ramificationIdx F P' * relativeDegree k F P' ≤ Module.finrank F F' := by
@@ -326,9 +334,9 @@ private theorem one_le_ramificationIdx_mul_relativeDegree (P' : Place k' F') :
     1 ≤ ramificationIdx F P' * relativeDegree k F P' := by
   simpa using Nat.mul_le_mul (ramificationIdx_pos F P') (one_le_relativeDegree k F P')
 
-/-- **A place has only finitely many extensions** (Stichtenoth, Proposition 3.1.7): the fibre of
-`TauCeti.Place.restrict` over a place of `F / k` is finite, because each of its members
-contributes at least `1` to the fundamental inequality. -/
+/-- *A place has only finitely many extensions* (Stichtenoth, Proposition 3.1.7): the fibre of
+{name}`TauCeti.Place.restrict` over a place of $`F / k` is finite, because each of its members
+contributes at least $`1` to the fundamental inequality. -/
 theorem finite_setOf_restrict_eq (P : Place k F) :
     {P' : Place k' F' | P'.restrict k F = P}.Finite := by
   rw [← Set.not_infinite]
@@ -346,7 +354,7 @@ instance finite_restrict_eq (P : Place k F) :
     Finite {P' : Place k' F' // P'.restrict k F = P} :=
   (finite_setOf_restrict_eq k F P).to_subtype
 
-/-- **A place has at most `[F' : F]` extensions** (Stichtenoth, Corollary 3.1.12). -/
+/-- *A place has at most $`[F' : F]` extensions* (Stichtenoth, Corollary 3.1.12). -/
 theorem ncard_setOf_restrict_eq_le_finrank (P : Place k F) :
     {P' : Place k' F' | P'.restrict k F = P}.ncard ≤ Module.finrank F F' := by
   have hfin := finite_setOf_restrict_eq (k' := k') (F' := F') k F P
@@ -359,8 +367,8 @@ theorem ncard_setOf_restrict_eq_le_finrank (P : Place k F) :
   rw [Set.ncard_eq_toFinset_card _ hfin]
   omega
 
-/-- If `[F' : F]` distinct places of `F'` lie over a place `P` of `F`, they are all the places over
-`P`. -/
+/-- If $`[F' : F]` distinct places of {lean}`F'` lie over a place {lean}`P` of {lean}`F`, they are
+all the places over {lean}`P`. -/
 theorem image_eq_setOf_restrict_eq {P : Place k F} {α : Type*} {s : Finset α}
     (R : α → Place k' F') (hR : ∀ a ∈ s, (R a).restrict k F = P) (hRinj : Set.InjOn R s)
     (hsdeg : s.card = Module.finrank F F') :
@@ -370,10 +378,11 @@ theorem image_eq_setOf_restrict_eq {P : Place k F} {α : Type*} {s : Finset α}
   rw [hRinj.ncard_image, Set.ncard_coe_finset, hsdeg]
   exact ncard_setOf_restrict_eq_le_finrank (k' := k') (F' := F') k F P
 
-/-- **A finite extension of degree `n` with the same constant field has at most `n` times as many
-rational places**: a rational place of `F'` lies over a rational place of `F`, and each place of
-`F` has at most `[F' : F]` extensions (Stichtenoth, Corollary 3.1.12). The cardinalities are
-taken in `ℕ∞`, so the bound also says that `F'` has finitely many rational places when `F` does. -/
+/-- *A finite extension of degree $`n` with the same constant field has at most $`n` times as many
+rational places*: a rational place of {lean}`F'` lies over a rational place of {lean}`F`, and each
+place of {lean}`F` has at most $`[F' : F]` extensions (Stichtenoth, Corollary 3.1.12). The
+cardinalities are taken in {lean}`ℕ∞`, so the bound also says that {lean}`F'` has finitely many
+rational places when {lean}`F` does. -/
 theorem encard_setOf_degree_eq_one_le_finrank_mul :
     {P' : Place k F' | P'.degree = 1}.encard ≤
       Module.finrank F F' * {P : Place k F | P.degree = 1}.encard := by

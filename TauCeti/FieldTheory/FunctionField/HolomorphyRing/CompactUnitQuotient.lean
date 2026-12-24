@@ -15,74 +15,81 @@ import TauCeti.FieldTheory.FunctionField.Place.Completion.LocalField
 import TauCeti.NumberTheory.LocalField.Units.Shell
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Fibre
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the unit quotient of a holomorphy ring
 
-Let `F / k` be an algebraic function field over a finite field `k`, let `S` be a set of places
-and `𝒪_S` its holomorphy ring, and let `T` be a finite set of places disjoint from `S`. The units
-of `𝒪_S` map diagonally to the product `∏_{P ∈ T} F_Pˣ` of the unit groups of the completions.
-This file proves that, as soon as some place lies neither in `S` nor in `T`, the quotient
+Let $`F / k` be an algebraic function field over a finite field $`k`, let $`S` be a set of places
+and $`\mathcal{O}_S` its holomorphy ring, and let $`T` be a finite set of places disjoint from $`S`.
+The units of $`\mathcal{O}_S` map diagonally to the product $`\prod_{P \in T} F_P^x` of the unit
+groups of the completions. This file proves that, as soon as some place lies neither in $`S` nor in
+$`T`, the quotient
 
-`(∏_{P ∈ T} F_Pˣ) / 𝒪_Sˣ`
+$`(\prod_{P \in T} F_P^x) / \mathcal{O}_S^x`
 
-is compact (`TauCeti.compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion`). For the
-coordinate ring `R = 𝒪_S` of a smooth affine curve, whose places at infinity form the finite
-complement `Sᶜ`, this is the compactness of `(∏_{P ∈ T} F_Pˣ) / Rˣ` for every proper subset `T` of
-the places at infinity, an input to the approximation argument behind Moret-Bailly's
-integral-point theorem over global function fields.
+is compact ({forward}`TauCeti.compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion`). For
+the coordinate ring $`R = \mathcal{O}_S` of a smooth affine curve, whose places at infinity form the
+finite complement $`S^c`, this is the compactness of $`(\prod_{P \in T} F_P^x) / R^x` for every
+proper subset $`T` of the places at infinity, an input to the approximation argument behind
+Moret-Bailly's integral-point theorem over global function fields.
 
-Some place must be missed. For `F = 𝔽_q(t)`, `S` the places other than `0` and `∞` and
-`T = {0, ∞}`, the units of `𝒪_S = 𝔽_q[t, t⁻¹]` are the `c · t ^ n`, whose orders at `0` and `∞`
-are `n` and `-n`. The sum of the two orders is then a continuous homomorphism onto `ℤ` that
-vanishes on the units, so the quotient is not compact. For `T = {0}` alone the units already
-realize every order at `0`.
+Some place must be missed. For $`F = \mathbb{F}_q(t)`, $`S` the places other than $`0` and $`\infty`
+and $`T = \{0, \infty\}`, the units of $`\mathcal{O}_S = \mathbb{F}_q[t, t^{-1}]` are the
+$`c \cdot t^n`, whose orders at $`0` and $`\infty` are $`n` and $`-n`. The sum of the two orders is
+then a continuous homomorphism onto $`\mathbb{Z}` that vanishes on the units, so the quotient is not
+compact. For $`T = \{0\}` alone the units already realize every order at $`0`.
 
-The proof goes through the orders. The divisor of a unit of `𝒪_S` is supported off `S`, and the
-finiteness of the degree-zero divisor class group (`TauCeti.Divisor.finite_ker_degreeClass`)
-gives the converse up to the class number: `h_F · D` is the divisor of a unit of `𝒪_S` for every
-degree-zero divisor `D` supported off `S`
-(`TauCeti.exists_units_holomorphyRing_principal_eq_classNumber_smul`). Correcting the orders at
-`T` by a multiple of a place `P₀` outside `S ∪ T` makes them degree zero, so the orders of the
-units of `𝒪_S` at `T` contain every vector divisible by `h_F · deg P₀`
-(`TauCeti.exists_units_holomorphyRing_forall_ord_eq`, in
-`TauCeti.FieldTheory.FunctionField.HolomorphyRing.Unit`). Multiplying by such a unit moves every
-point of the product into the compact set of points whose orders lie in `[0, h_F · deg P₀)`, a
-finite union of products of translates of the compact groups `𝒪_Pˣ`.
+The proof goes through the orders. The divisor of a unit of $`\mathcal{O}_S` is supported off $`S`,
+and the finiteness of the degree-zero divisor class group
+({name}`TauCeti.Divisor.finite_ker_degreeClass`) gives the converse up to the class number:
+$`h_F \cdot D` is the divisor of a unit of $`\mathcal{O}_S` for every degree-zero divisor $`D`
+supported off $`S` ({name}`TauCeti.exists_units_holomorphyRing_principal_eq_classNumber_smul`).
+Correcting the orders at $`T` by a multiple of a place $`P_0` outside $`S \cup T` makes them degree
+zero, so the orders of the units of $`\mathcal{O}_S` at $`T` contain every vector divisible by
+$`h_F \cdot \deg P_0` ({name}`TauCeti.exists_units_holomorphyRing_forall_ord_eq`, in
+{module}`TauCeti.FieldTheory.FunctionField.HolomorphyRing.Unit`). Multiplying by such a unit moves
+every point of the product into the compact set of points whose orders lie in
+$`[0, h_F \cdot \deg P_0)`, a finite union of products of translates of the compact groups
+$`\mathcal{O}_P^x`.
 
-The same compactness holds over a finite extension `F' / F`, for the places of `F'` lying over
-`S` and over `T`, whose holomorphy ring is the integral closure of `𝒪_S` in `F'`. Taking a family
-`(F'ᵢ)` of finite extensions, the quotient of `∏ᵢ ∏_{P' ∣ T} F'_{i, P'}ˣ` by the product of the
-units of these holomorphy rings, together with the diagonal image of `∏_{P ∈ T} F_Pˣ`, is again
-compact. The intended reading is the unit quotient of a boundary algebra: for the coordinate ring
-`R` of an affine curve and `R_Z = ∏ᵢ R'ᵢ` a product of integral closures of `R` in finite
-extensions of `F`, the product of completions should be `(R_Z ⊗_R ∏_{P ∈ T} F_P)ˣ`, and the
-result then says that `(R_Z ⊗_R ∏_{P ∈ T} F_P)ˣ / (R_Zˣ · ∏_{P ∈ T} F_Pˣ)` is compact. That
-identification is not formalized here.
+The same compactness holds over a finite extension $`F' / F`, for the places of $`F'` lying over
+$`S` and over $`T`, whose holomorphy ring is the integral closure of $`\mathcal{O}_S` in $`F'`.
+Taking a family $`(F'_i)` of finite extensions, the quotient of
+$`\prod_i \prod_{P' \mid T} F'^{\times}_{i, P'}` by the product of the units of these holomorphy
+rings, together with the diagonal image of $`\prod_{P \in T} F_P^x`, is again compact. The intended
+reading is the unit quotient of a boundary algebra: for the coordinate ring $`R` of an affine curve
+and $`R_Z = \prod_i R'_i` a product of integral closures of $`R` in finite extensions of $`F`, the
+product of completions should be $`(R_Z \otimes_R \prod_{P \in T} F_P)^\times`, and the result then
+says that
+$`(R_Z \otimes_R \prod_{P \in T} F_P)^\times / (R_Z^\times \cdot \prod_{P \in T} F_P^\times)` is
+compact. That identification is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.holomorphyRingUnitsToPiCompletion S T`: the diagonal homomorphism
-  `𝒪_Sˣ → ∏_{P ∈ T} F_Pˣ`.
-* `TauCeti.piCompletionUnitsExtension T`: the diagonal homomorphism
-  `∏_{P ∈ T} F_Pˣ → ∏_{P' ∣ T} F'_{P'}ˣ` along an extension `F' / F`.
+* {forward}`TauCeti.holomorphyRingUnitsToPiCompletion` applied to $`S` and $`T`: the diagonal
+  homomorphism $`\mathcal{O}_S^x \to \prod_{P \in T} F_P^x`.
+* {forward}`TauCeti.piCompletionUnitsExtension` applied to $`T`: the diagonal homomorphism
+  $`\prod_{P \in T} F_P^\times \to \prod_{P' \mid T} F'^{\times}_{P'}` along an extension $`F' / F`.
 
 ## Main results
 
-* `TauCeti.compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion`: **the quotient of
-  `∏_{P ∈ T} F_Pˣ` by the units of `𝒪_S` is compact.**
-* `TauCeti.compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion_setOf_restrict_mem`: the
-  same over a finite extension `F' / F`, for the places lying over `S` and `T`.
-* `TauCeti.compactSpace_quotient_pi_range_sup_range_piCompletionUnitsExtension`: **the quotient
-  of `∏ᵢ ∏_{P' ∣ T} F'_{i, P'}ˣ` by the units of the holomorphy rings over `S` and the diagonal
-  image of `∏_{P ∈ T} F_Pˣ` is compact**, the product-of-completions form of the boundary-algebra
-  unit quotient.
+* {forward}`TauCeti.compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion`: *the quotient of
+  $`\prod_{P \in T} F_P^x` by the units of $`\mathcal{O}_S` is compact.*
+* {forward}`TauCeti.compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion_setOf_restrict_mem`:
+  the same over a finite extension $`F' / F`, for the places lying over $`S` and $`T`.
+* {forward}`TauCeti.compactSpace_quotient_pi_range_sup_range_piCompletionUnitsExtension`: *the
+  quotient of $`\prod_i \prod_{P' \mid T} F'^{\times}_{i, P'}` by the units of the holomorphy rings
+  over $`S` and the diagonal image of $`\prod_{P \in T} F_P^x` is compact*, the
+  product-of-completions form of the boundary-algebra unit quotient.
 
 ## References
 
-* L. Moret-Bailly, *Groupes de Picard et problèmes de Skolem II*, Ann. Sci. ÉNS 22 (1989),
+* L. Moret-Bailly, _Groupes de Picard et problèmes de Skolem II_, Ann. Sci. ÉNS 22 (1989),
   proof of Lemme 3.10.4.
-* M. Rosen, *Number Theory in Function Fields*, GTM 210, Springer, 2002, Chapter 14.
+* M. Rosen, _Number Theory in Function Fields_, GTM 210, Springer, 2002, Chapter 14.
 -/
 
 public section
@@ -93,8 +100,9 @@ open Divisor
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- The diagonal homomorphism `𝒪_Sˣ → ∏_{P ∈ T} F_Pˣ` from the units of the holomorphy ring `𝒪_S`
-to the unit groups of the completions of `F` at the places of `T`. -/
+/-- The diagonal homomorphism $`\mathcal{O}_S^x \to \prod_{P \in T} F_P^x` from the units of the
+holomorphy ring $`\mathcal{O}_S` to the unit groups of the completions of {lean}`F` at the places of
+{lean}`T`. -/
 noncomputable def holomorphyRingUnitsToPiCompletion (S T : Set (Place k F)) :
     (holomorphyRing S)ˣ →* ∀ P : T, P.val.Completionˣ :=
   MonoidHom.pi fun P ↦ Units.map ((P.val.completionEmbedding : F →* P.val.Completion).comp
@@ -109,21 +117,22 @@ theorem holomorphyRingUnitsToPiCompletion_apply (S T : Set (Place k F))
   rw [holomorphyRingUnitsToPiCompletion, MonoidHom.pi_apply, Units.map_comp,
     MonoidHom.comp_apply]
 
-/-- The component at `P ∈ T` of the image of a unit of `𝒪_S` is its image in the completion. -/
+/-- The component at $`P \in T` of the image of a unit of $`\mathcal{O}_S` is its image in the
+completion. -/
 theorem coe_holomorphyRingUnitsToPiCompletion_apply (S T : Set (Place k F))
     (u : (holomorphyRing S)ˣ) (P : T) :
     (holomorphyRingUnitsToPiCompletion S T u P : P.val.Completion) =
       P.val.completionEmbedding ((u : holomorphyRing S) : F) := by
   simp
 
-/-- **The unit quotient of a holomorphy ring is compact.** Let `F / k` be an algebraic function
-field over a finite field, `S` a set of places and `T` a finite set of places disjoint from `S`,
-such that some place lies in neither. Then the quotient of the product `∏_{P ∈ T} F_Pˣ` of the
-unit groups of the completions by the diagonal image of the units of the holomorphy ring `𝒪_S` is
-compact.
+/-- *The unit quotient of a holomorphy ring is compact.* Let $`F / k` be an algebraic function field
+over a finite field, {lean}`S` a set of places and {lean}`T` a finite set of places disjoint from
+{lean}`S`, such that some place lies in neither. Then the quotient of the product
+$`\prod_{P \in T} F_P^x` of the unit groups of the completions by the diagonal image of the units of
+the holomorphy ring $`\mathcal{O}_S` is compact.
 
-Some place must be missed: for `𝒪_S = 𝔽_q[t, t⁻¹]` and `T = {0, ∞}` the sum of the orders at `0`
-and `∞` maps the quotient onto `ℤ`. -/
+Some place must be missed: for $`\mathcal{O}_S = \mathbb{F}_q[t, t^{-1}]` and $`T = \{0, \infty\}`
+the sum of the orders at $`0` and $`\infty` maps the quotient onto $`\mathbb{Z}`. -/
 theorem compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion
     (hF : IsFunctionField k F) [Finite k] {S T : Set (Place k F)} (hT : T.Finite)
     (hST : Disjoint S T) (hSTu : S ∪ T ≠ Set.univ) :
@@ -172,9 +181,10 @@ section Map
 
 variable [Algebra.IsIntegral F F']
 
-/-- The diagonal homomorphism `∏_{P ∈ T} F_Pˣ → ∏_{P' ∣ T} F'_{P'}ˣ` along an integral extension
-`F' / F`: the component at a place `P'` of `F'` lying over `P ∈ T` is the image of the component
-at `P` under the completed extension `F_P → F'_{P'}` (`TauCeti.Place.completionExtension`). -/
+/-- The diagonal homomorphism $`\prod_{P \in T} F_P^\times \to \prod_{P' \mid T} F'^{\times}_{P'}`
+along an integral extension $`F' / F`: the component at a place $`P'` of {lean}`F'` lying over
+$`P \in T` is the image of the component at $`P` under the completed extension $`F_P \to F'_{P'}`
+({name}`TauCeti.Place.completionExtension`). -/
 noncomputable def piCompletionUnitsExtension (T : Set (Place k F)) :
     (∀ P : T, P.val.Completionˣ) →*
       ∀ P' : {P' : Place k' F' | P'.restrict k F ∈ T}, P'.val.Completionˣ :=
@@ -190,23 +200,24 @@ theorem piCompletionUnitsExtension_apply (T : Set (Place k F)) (x : ∀ P : T, P
         (x ⟨_, P'.prop⟩) :=
   (rfl)
 
-/-- The component at `P' ∣ P` of the image of a family of local units is the image of its
-component at `P` under the completed extension. -/
+/-- The component at $`P' \mid P` of the image of a family of local units is the image of its
+component at $`P` under the completed extension. -/
 theorem coe_piCompletionUnitsExtension_apply (T : Set (Place k F))
     (x : ∀ P : T, P.val.Completionˣ) (P' : {P' : Place k' F' | P'.restrict k F ∈ T}) :
     (piCompletionUnitsExtension T x P' : P'.val.Completion) =
       (P'.val.restrict k F).completionExtension P'.val rfl (x ⟨_, P'.prop⟩) := by
   simp
 
-/-- The diagonal homomorphism `∏_{P ∈ T} F_Pˣ → ∏_{P' ∣ T} F'_{P'}ˣ` is continuous. -/
+/-- The diagonal homomorphism $`\prod_{P \in T} F_P^\times \to \prod_{P' \mid T} F'^{\times}_{P'}`
+is continuous. -/
 theorem continuous_piCompletionUnitsExtension (T : Set (Place k F)) :
     Continuous (piCompletionUnitsExtension (k' := k') (F' := F') T) :=
   continuous_pi fun P' ↦ (Continuous.units_map _
     ((P'.val.restrict k F).continuous_completionExtension P'.val rfl)).comp (continuous_apply _)
 
 /-- The diagonal map of local unit groups is compatible with the diagonal embeddings of global
-units: a unit of `𝒪_S` lands, in the completions above `T`, where its image in the holomorphy
-ring of the places above `S` does. -/
+units: a unit of $`\mathcal{O}_S` lands, in the completions above {lean}`T`, where its image in the
+holomorphy ring of the places above {lean}`S` does. -/
 theorem piCompletionUnitsExtension_holomorphyRingUnitsToPiCompletion (S T : Set (Place k F))
     (u : (holomorphyRing S)ˣ) :
     piCompletionUnitsExtension T (holomorphyRingUnitsToPiCompletion S T u) =
@@ -219,12 +230,13 @@ theorem piCompletionUnitsExtension_holomorphyRingUnitsToPiCompletion (S T : Set 
 
 end Map
 
-/-- **The unit quotient over a finite extension is compact.** Let `F' / F` be a finite extension
-of algebraic function fields over a finite field, `S` a set of places of `F` and `T` a finite set
-of places of `F` disjoint from `S`, such that some place of `F` lies in neither. Then the
-quotient of `∏_{P' ∣ T} F'_{P'}ˣ` by the units of the holomorphy ring of the places of `F'` lying
-over `S` is compact. That holomorphy ring is the integral closure of `𝒪_S` in `F'`
-(`TauCeti.coe_holomorphyRing_setOf_restrict_mem`). -/
+/-- *The unit quotient over a finite extension is compact.* Let $`F' / F` be a finite extension of
+algebraic function fields over a finite field, {lean}`S` a set of places of {lean}`F` and {lean}`T`
+a finite set of places of {lean}`F` disjoint from {lean}`S`, such that some place of {lean}`F` lies
+in neither. Then the quotient of $`\prod_{P' \mid T} F'^{\times}_{P'}` by the units of the
+holomorphy ring of the places of {lean}`F'` lying over {lean}`S` is compact. That holomorphy ring is
+the integral closure of $`\mathcal{O}_S` in {lean}`F'`
+({name}`TauCeti.coe_holomorphyRing_setOf_restrict_mem`). -/
 theorem compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion_setOf_restrict_mem
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') [Finite k] [FiniteDimensional F F']
     {S T : Set (Place k F)} (hT : T.Finite) (hST : Disjoint S T) (hSTu : S ∪ T ≠ Set.univ) :
@@ -243,22 +255,25 @@ theorem compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion_setOf_rest
 
 end Extension
 
-/-- **The unit quotient over a family of extensions is compact.** Let `F / k` be an algebraic
-function field over a finite field, `S` a set of places and `T` a finite set of places disjoint
-from `S`, such that some place lies in neither, and let `(F'ᵢ)` be a family of finite extensions
-of `F`. Then the quotient of
+/-- *The unit quotient over a family of extensions is compact.* Let $`F / k` be an algebraic
+function field over a finite field, {lean}`S` a set of places and {lean}`T` a finite set of places
+disjoint from {lean}`S`, such that some place lies in neither, and let $`(F'_i)` be a family of
+finite extensions of {lean}`F`. Then the quotient of
 
-`∏ᵢ ∏_{P' ∣ T} F'_{i, P'}ˣ`
+$`\prod_i \prod_{P' \mid T} F'^{\times}_{i, P'}`
 
-by the product of the units of the holomorphy rings of the places of `F'ᵢ` over `S`, together with
-the diagonal image of `∏_{P ∈ T} F_Pˣ`, is compact.
+by the product of the units of the holomorphy rings of the places of $`F'_i` over {lean}`S`,
+together with the diagonal image of $`\prod_{P \in T} F_P^x`, is compact.
 
-Mathematically, for a finite family, with `𝒪_S` the coordinate ring `R` of an affine curve and
-`R_Z = ∏ᵢ R'ᵢ` the product of the integral closures `R'ᵢ` of `R` in the `F'ᵢ`
-(`TauCeti.coe_holomorphyRing_setOf_restrict_mem`), this corresponds to the compactness of
-`(R_Z ⊗_R ∏_{P ∈ T} F_P)ˣ / (R_Zˣ · ∏_{P ∈ T} F_Pˣ)`, under an identification of
-`R_Z ⊗_R ∏_{P ∈ T} F_P` with `∏ᵢ ∏_{P' ∣ T} F'_{i, P'}` that is not formalized here. Its per-place
-ingredient is `F_P ⊗_F F' ≃ ∏_{P' ∣ P} F'_{P'}` (`TauCeti.Place.completionSemilocalEquiv`). -/
+Mathematically, for a finite family, with $`\mathcal{O}_S` the coordinate ring $`R` of an affine
+curve and $`R_Z = \prod_i R'_i` the product of the integral closures $`R'_i` of $`R` in the $`F'_i`
+({name}`TauCeti.coe_holomorphyRing_setOf_restrict_mem`), this corresponds to the compactness of
+$`(R_Z \otimes_R \prod_{P \in T} F_P)^\times / (R_Z^\times \cdot \prod_{P \in T} F_P^\times)`, under
+an identification of $`R_Z \otimes_R \prod_{P \in T} F_P` with
+$`\prod_i \prod_{P' \mid T} F'_{i, P'}` that is not formalized here. Its per-place ingredient is
+$`F_P \otimes_F F' \simeq \prod_{P' \mid P} F'_{P'}`
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Completion.Semilocal")}`TauCeti.Place.completionSemilocalEquiv`).
+-/
 theorem compactSpace_quotient_pi_range_sup_range_piCompletionUnitsExtension {ι : Type*}
     {k' F' : ι → Type*} [∀ i, Field (k' i)] [∀ i, Field (F' i)] [∀ i, Algebra k (k' i)]
     [∀ i, Algebra (k' i) (F' i)] [∀ i, Algebra k (F' i)] [∀ i, Algebra F (F' i)]

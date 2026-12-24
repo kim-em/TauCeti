@@ -11,69 +11,76 @@ public import TauCeti.FieldTheory.Galois.FixedField
 -- Proof-only: every place of the base has a place above it; positivity of the relative degree.
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition group and the decomposition field of a place
 
-Let `F' / F` be a finite Galois extension of fields, `k` a subfield of `F`, and `P` a place of
-`F' / k`.  The Galois group acts on the places of `F' / k` and is transitive on each fibre of
-restriction, so the fibre through `P` is the orbit of `P` and the stabilizer of `P` — Mathlib's
-`ValuationSubring.decompositionSubgroup` of the valuation ring of `P` — has index the number of
-places over `P ∩ F`.  Comparing that count with the fundamental identity `r · e · f = [F' : F]`
-gives the order of the decomposition group,
-`TauCeti.Place.card_decompositionSubgroup`: it is `e(P ∣ P ∩ F) · f(P ∣ P ∩ F)`.
+Let $`F' / F` be a finite Galois extension of fields, $`k` a subfield of $`F`, and $`P` a place of
+$`F' / k`. The Galois group acts on the places of $`F' / k` and is transitive on each fibre of
+restriction, so the fibre through $`P` is the orbit of $`P` and the stabilizer of $`P` — Mathlib's
+{name}`ValuationSubring.decompositionSubgroup` of the valuation ring of $`P` — has index the number
+of places over $`P \cap F`. Comparing that count with the fundamental identity
+$`r \cdot e \cdot f = [F' : F]` gives the order of the decomposition group,
+{forward}`TauCeti.Place.card_decompositionSubgroup`: it is
+$`e(P \mid P \cap F) \cdot f(P \mid P \cap F)`.
 
-The **decomposition field** `Z` of `P` is the subfield of `F'` fixed by that group.  The Galois
-group of `F'` over `Z` is again the decomposition group, so every automorphism of `F'` over `Z`
-fixes `P`, and transitivity then forces `P` to be the *only* place of `F'` over its restriction
-to `Z`.  With the
-fibre a single point, the fundamental identity over the decomposition field reads
-`e(P ∣ P ∩ Z) · f(P ∣ P ∩ Z) = [F' : Z] = e(P ∣ P ∩ F) · f(P ∣ P ∩ F)`, and multiplicativity in
-the tower `F ⊆ Z ⊆ F'` then splits off `e = f = 1` below `Z`: the whole of the ramification and
-of the residue extension of `P` over `F` happens over the decomposition field.
+The *decomposition field* $`Z` of $`P` is the subfield of $`F'` fixed by that group. The Galois
+group of $`F'` over $`Z` is again the decomposition group, so every automorphism of $`F'` over $`Z`
+fixes $`P`, and transitivity then forces $`P` to be the _only_ place of $`F'` over its restriction
+to $`Z`. With the fibre a single point, the fundamental identity over the decomposition field reads
+$`e(P \mid P \cap Z) \cdot f(P \mid P \cap Z) = [F' : Z] = e(P \mid P \cap F) \cdot f(P \mid P \cap F)`,
+and multiplicativity in the tower $`F \subseteq Z \subseteq F'` then splits off $`e = f = 1` below
+$`Z`: the whole of the ramification and of the residue extension of $`P` over $`F` happens over the
+decomposition field.
 
 This is Stichtenoth, Definition 3.8.1 and the first half of Theorem 3.8.2.  The second half —
 that the decomposition group surjects onto the automorphism group of the separable part of the
-residue extension, with kernel the inertia group `ValuationSubring.inertiaSubgroup` — is not
+residue extension, with kernel the inertia group {name}`ValuationSubring.inertiaSubgroup` — is not
 proved here.
 
 ## Main definitions
 
-* `TauCeti.Place.decompositionField`: the subfield of `F'` fixed by the decomposition group of a
-  place, an `IntermediateField F F'`, with `TauCeti.Place.mem_decompositionField_iff` for its
-  membership and `TauCeti.Place.fixingSubgroup_decompositionField` for the Galois correspondence
-  it sits in: its fixing subgroup is the decomposition group again.
+* {forward}`TauCeti.Place.decompositionField`: the subfield of $`F'` fixed by the decomposition
+  group of a place, an {name}`IntermediateField` of $`F'` over $`F`, with
+  {forward}`TauCeti.Place.mem_decompositionField_iff` for its membership and
+  {forward}`TauCeti.Place.fixingSubgroup_decompositionField` for the Galois correspondence it sits
+  in: its fixing subgroup is the decomposition group again.
 
 ## Main results
 
-* `TauCeti.Place.card_decompositionSubgroup`: the decomposition group of `P` has order
-  `e(P ∣ P ∩ F) · f(P ∣ P ∩ F)`, and `TauCeti.Place.finrank_decompositionField` restates this as
-  the degree of `F'` over the decomposition field.
-* `TauCeti.Place.eq_of_restrict_decompositionField_eq` and
-  `TauCeti.Place.setOf_restrict_decompositionField_eq_eq_singleton`: **a place is the only
-  place of `F'` above its restriction to its decomposition field**.
-* `TauCeti.Place.ramificationIdx_restrict_decompositionField` and
-  `TauCeti.Place.relativeDegree_restrict_decompositionField`: below the decomposition field the
-  ramification index and the relative degree are `1`, so by
-  `TauCeti.Place.ramificationIdx_decompositionField` and
-  `TauCeti.Place.relativeDegree_decompositionField` both are unchanged above it.
-* `TauCeti.Place.decompositionSubgroup_decompositionField_eq_top`: over its decomposition field a
-  place is fixed by the whole Galois group.
-* `TauCeti.Place.decompositionSubgroup_integers_smul` and
-  `TauCeti.Place.decompositionField_smul`: conjugate places have conjugate decomposition groups
-  and decomposition fields.
-* `TauCeti.Place.decompositionField_eq_top_iff_isSplitCompletely`: the decomposition field is
-  everything exactly when the place below splits completely.
-* `TauCeti.Place.ramificationIdx_mul_relativeDegree_restrict_eq_relIndex`: the local degree in
-  an intermediate field is the index of its fixing subgroup in the decomposition group.
-* `TauCeti.Place.isSplitCompletely_iff_forall_decompositionSubgroup_le`: complete splitting in
-  an intermediate field is detected by all upstairs decomposition groups.
-* `TauCeti.Place.eq_one_of_smul_eq_self_of_ramificationIdx_eq_one_of_relativeDegree_eq_one`: in a
-  finite extension, Galois or not, an automorphism fixing a place with `e = f = 1` is the identity.
+* {forward}`TauCeti.Place.card_decompositionSubgroup`: the decomposition group of $`P` has order
+  $`e(P \mid P \cap F) \cdot f(P \mid P \cap F)`, and
+  {forward}`TauCeti.Place.finrank_decompositionField` restates this as the degree of $`F'` over the
+  decomposition field.
+* {forward}`TauCeti.Place.eq_of_restrict_decompositionField_eq` and
+  {forward}`TauCeti.Place.setOf_restrict_decompositionField_eq_eq_singleton`: *a place is the only
+  place of $`F'` above its restriction to its decomposition field*.
+* {forward}`TauCeti.Place.ramificationIdx_restrict_decompositionField` and
+  {forward}`TauCeti.Place.relativeDegree_restrict_decompositionField`: below the decomposition field
+  the ramification index and the relative degree are $`1`, so by
+  {forward}`TauCeti.Place.ramificationIdx_decompositionField` and
+  {forward}`TauCeti.Place.relativeDegree_decompositionField` both are unchanged above it.
+* {forward}`TauCeti.Place.decompositionSubgroup_decompositionField_eq_top`: over its decomposition
+  field a place is fixed by the whole Galois group.
+* {forward}`TauCeti.Place.decompositionSubgroup_integers_smul` and
+  {forward}`TauCeti.Place.decompositionField_smul`: conjugate places have conjugate decomposition
+  groups and decomposition fields.
+* {forward}`TauCeti.Place.decompositionField_eq_top_iff_isSplitCompletely`: the decomposition field
+  is everything exactly when the place below splits completely.
+* {forward}`TauCeti.Place.ramificationIdx_mul_relativeDegree_restrict_eq_relIndex`: the local degree
+  in an intermediate field is the index of its fixing subgroup in the decomposition group.
+* {forward}`TauCeti.Place.isSplitCompletely_iff_forall_decompositionSubgroup_le`: complete splitting
+  in an intermediate field is detected by all upstairs decomposition groups.
+* {forward}`TauCeti.Place.eq_one_of_smul_eq_self_of_ramificationIdx_eq_one_of_relativeDegree_eq_one`:
+  in a finite extension, Galois or not, an automorphism fixing a place with $`e = f = 1` is the
+  identity.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.8.1 and Theorem 3.8.2.
 -/
 
@@ -90,13 +97,14 @@ variable [Field k] [Field F] [Field F'] [Algebra k F'] [Algebra F F']
 
 variable (F)
 
-/-- **The decomposition field** of a place `P` of `F' / k` in a finite Galois extension `F' / F`
-(Stichtenoth, Definition 3.8.1): the subfield of `F'` fixed by the decomposition group of `P`. -/
+/-- *The decomposition field* of a place {lean}`P` of $`F' / k` in a finite Galois extension
+$`F' / F` (Stichtenoth, Definition 3.8.1): the subfield of {lean}`F'` fixed by the decomposition
+group of {lean}`P`. -/
 def decompositionField (P : Place k F') : IntermediateField F F' :=
   IntermediateField.fixedField (P.integers.decompositionSubgroup F)
 
-/-- An element of `F'` lies in the decomposition field of `P` exactly when the decomposition
-group of `P` fixes it. -/
+/-- An element of {lean}`F'` lies in the decomposition field of {lean}`P` exactly when the
+decomposition group of {lean}`P` fixes it. -/
 @[simp]
 theorem mem_decompositionField_iff (P : Place k F') (x : F') :
     x ∈ decompositionField F P ↔ ∀ σ ∈ P.integers.decompositionSubgroup F, σ x = x :=
@@ -106,8 +114,8 @@ section FiniteDimensional
 
 variable [FiniteDimensional F F']
 
-/-- **The Galois correspondence for the decomposition field**: the automorphisms of `F'` fixing
-the decomposition field of `P` pointwise are exactly the decomposition group of `P`. -/
+/-- *The Galois correspondence for the decomposition field*: the automorphisms of {lean}`F'` fixing
+the decomposition field of {lean}`P` pointwise are exactly the decomposition group of {lean}`P`. -/
 @[simp]
 theorem fixingSubgroup_decompositionField (P : Place k F') :
     (decompositionField F P).fixingSubgroup = P.integers.decompositionSubgroup F :=
@@ -117,7 +125,7 @@ end FiniteDimensional
 
 variable [Algebra k F] [IsScalarTower k F F']
 
-/-- **The decomposition group of a conjugate place is the conjugate decomposition group**
+/-- *The decomposition group of a conjugate place is the conjugate decomposition group*
 (Stichtenoth, Theorem 3.8.2). -/
 @[simp]
 theorem decompositionSubgroup_integers_smul (σ : F' ≃ₐ[F] F') (P : Place k F') :
@@ -127,7 +135,7 @@ theorem decompositionSubgroup_integers_smul (σ : F' ≃ₐ[F] F') (P : Place k 
     MulAction.stabilizer_smul_eq_stabilizer_map_conj]
   simp only [MulEquiv.toMonoidHom_eq_coe]
 
-/-- **The decomposition field of a conjugate place is the image of the decomposition field**
+/-- *The decomposition field of a conjugate place is the image of the decomposition field*
 (Stichtenoth, Theorem 3.8.2). -/
 @[simp]
 theorem decompositionField_smul (σ : F' ≃ₐ[F] F') (P : Place k F') :
@@ -137,8 +145,8 @@ theorem decompositionField_smul (σ : F' ≃ₐ[F] F') (P : Place k F') :
 
 variable [FiniteDimensional F F']
 
-/-- An automorphism of `F'` over the decomposition field of `P`, read as an automorphism over
-`F`, fixes `P`. -/
+/-- An automorphism of {lean}`F'` over the decomposition field of {lean}`P`, read as an automorphism
+over {lean}`F`, fixes {lean}`P`. -/
 -- The priority keeps this ahead of `TauCeti.Place.restrictScalars_smul`, which would otherwise
 -- rewrite the left-hand side to `τ • P` before this can close it.
 @[simp high]
@@ -149,9 +157,9 @@ theorem restrictScalars_smul_eq_self (P : Place k F') (τ : F' ≃ₐ[decomposit
   exact (IntermediateField.mem_fixingSubgroup_iff _ _).mpr fun x hx ↦ τ.commutes ⟨x, hx⟩
 
 omit [Algebra k F] [IsScalarTower k F F'] in
-/-- **Over its decomposition field a place is fixed by the whole Galois group** (Stichtenoth,
-Theorem 3.8.2): the decomposition group of `P` in `F' / Z` is everything, because the
-decomposition group of `P` in `F' / F` is by construction the Galois group of `F'` over `Z`. -/
+/-- *Over its decomposition field a place is fixed by the whole Galois group* (Stichtenoth, Theorem
+3.8.2): the decomposition group of {lean}`P` in $`F' / Z` is everything, because the decomposition
+group of {lean}`P` in $`F' / F` is by construction the Galois group of {lean}`F'` over $`Z`. -/
 @[simp]
 theorem decompositionSubgroup_decompositionField_eq_top (P : Place k F') :
     P.integers.decompositionSubgroup (decompositionField F P) = ⊤ := by
@@ -166,8 +174,8 @@ section IsGalois
 
 variable [IsGalois F F']
 
-/-- **The order of the decomposition group** (Stichtenoth, Theorem 3.8.2): the stabilizer of a
-place `P` in a finite Galois extension has order `e(P ∣ P ∩ F) · f(P ∣ P ∩ F)`. -/
+/-- *The order of the decomposition group* (Stichtenoth, Theorem 3.8.2): the stabilizer of a place
+{lean}`P` in a finite Galois extension has order $`e(P \mid P \cap F) \cdot f(P \mid P \cap F)`. -/
 theorem card_decompositionSubgroup (P : Place k F') :
     Nat.card (P.integers.decompositionSubgroup F) =
       ramificationIdx F P * relativeDegree k F P := by
@@ -180,7 +188,7 @@ theorem card_decompositionSubgroup (P : Place k F') :
   rw [← hstab] at hfund
   exact (Nat.eq_of_mul_eq_mul_left hpos hfund).symm
 
-/-- **A place is the only place of `F'` above its restriction to its decomposition field**
+/-- *A place is the only place of {lean}`F'` above its restriction to its decomposition field*
 (Stichtenoth, Theorem 3.8.2). -/
 theorem eq_of_restrict_decompositionField_eq {P Q : Place k F'}
     (h : restrict k (decompositionField F P) Q = restrict k (decompositionField F P) P) :
@@ -196,19 +204,19 @@ theorem setOf_restrict_decompositionField_eq_eq_singleton (P : Place k F') :
       restrict k (decompositionField F P) P} = {P} :=
   Set.eq_singleton_iff_unique_mem.mpr ⟨rfl, fun _ h ↦ eq_of_restrict_decompositionField_eq F h⟩
 
-/-- **The degree of `F'` over the decomposition field** (Stichtenoth, Theorem 3.8.2): it is the
-order of the decomposition group, that is `e(P ∣ P ∩ F) · f(P ∣ P ∩ F)`. -/
+/-- *The degree of {lean}`F'` over the decomposition field* (Stichtenoth, Theorem 3.8.2): it is the
+order of the decomposition group, that is $`e(P \mid P \cap F) \cdot f(P \mid P \cap F)`. -/
 theorem finrank_decompositionField (P : Place k F') :
     Module.finrank (decompositionField F P) F' =
       ramificationIdx F P * relativeDegree k F P := by
   rw [decompositionField, IntermediateField.finrank_fixedField_eq_card,
     card_decompositionSubgroup]
 
-/-- **The product `e · f` is the same over the decomposition field as over `F`** (Stichtenoth,
-Theorem 3.8.2): this is the form in which the fundamental identity over the decomposition field
-delivers it.  That each of the two factors is separately unchanged is
-`TauCeti.Place.ramificationIdx_decompositionField` and
-`TauCeti.Place.relativeDegree_decompositionField`. -/
+/-- *The product $`e \cdot f` is the same over the decomposition field as over {lean}`F`*
+(Stichtenoth, Theorem 3.8.2): this is the form in which the fundamental identity over the
+decomposition field delivers it. That each of the two factors is separately unchanged is
+{forward}`TauCeti.Place.ramificationIdx_decompositionField` and
+{forward}`TauCeti.Place.relativeDegree_decompositionField`. -/
 theorem ramificationIdx_mul_relativeDegree_decompositionField (P : Place k F') :
     ramificationIdx (decompositionField F P) P *
         relativeDegree k (decompositionField F P) P =
@@ -247,23 +255,23 @@ private theorem eq_one_of_restrict_decompositionField (P : Place k F') :
   exact ⟨Nat.dvd_one.mp ⟨_, hone.symm⟩,
     Nat.dvd_one.mp ⟨_, by rw [mul_comm]; exact hone.symm⟩⟩
 
-/-- **The restriction of a place to its decomposition field is unramified over `F`**
-(Stichtenoth, Theorem 3.8.2): no ramification of `P` over `F` happens below the decomposition
-field. -/
+/-- *The restriction of a place to its decomposition field is unramified over {lean}`F`*
+(Stichtenoth, Theorem 3.8.2): no ramification of {lean}`P` over {lean}`F` happens below the
+decomposition field. -/
 @[simp]
 theorem ramificationIdx_restrict_decompositionField (P : Place k F') :
     ramificationIdx F (restrict k (decompositionField F P) P) = 1 :=
   (eq_one_of_restrict_decompositionField F P).1
 
-/-- **The residue extension below the decomposition field is trivial** (Stichtenoth,
-Theorem 3.8.2): the restriction of `P` to its decomposition field has relative degree `1`
-over `F`. -/
+/-- *The residue extension below the decomposition field is trivial* (Stichtenoth,
+Theorem 3.8.2): the restriction of {lean}`P` to its decomposition field has relative degree $`1`
+over {lean}`F`. -/
 @[simp]
 theorem relativeDegree_restrict_decompositionField (P : Place k F') :
     relativeDegree k F (restrict k (decompositionField F P) P) = 1 :=
   (eq_one_of_restrict_decompositionField F P).2
 
-/-- **The ramification index is unchanged over the decomposition field** (Stichtenoth,
+/-- *The ramification index is unchanged over the decomposition field* (Stichtenoth,
 Theorem 3.8.2). -/
 @[simp]
 theorem ramificationIdx_decompositionField (P : Place k F') :
@@ -272,7 +280,7 @@ theorem ramificationIdx_decompositionField (P : Place k F') :
     (F₁ := (decompositionField F P : Type v')) P,
     ramificationIdx_restrict_decompositionField, mul_one]
 
-/-- **The relative degree is unchanged over the decomposition field** (Stichtenoth,
+/-- *The relative degree is unchanged over the decomposition field* (Stichtenoth,
 Theorem 3.8.2). -/
 @[simp]
 theorem relativeDegree_decompositionField (P : Place k F') :
@@ -283,8 +291,8 @@ theorem relativeDegree_decompositionField (P : Place k F') :
       (F₁ := (decompositionField F P : Type v')) P
   rw [hf, relativeDegree_restrict_decompositionField, mul_one]
 
-/-- **The degree of the decomposition field over `F`** (Stichtenoth, Theorem 3.8.2): it is the
-number of places of `F' / k` lying over the place below `P`. -/
+/-- *The degree of the decomposition field over {lean}`F`* (Stichtenoth, Theorem 3.8.2): it is the
+number of places of $`F' / k` lying over the place below {lean}`P`. -/
 theorem finrank_decompositionField_eq_ncard_setOf_restrict_eq (P : Place k F') :
     Module.finrank F (decompositionField F P) =
       {Q : Place k F' | Q.restrict k F = P.restrict k F}.ncard := by
@@ -294,7 +302,7 @@ theorem finrank_decompositionField_eq_ncard_setOf_restrict_eq (P : Place k F') :
   refine Nat.eq_of_mul_eq_mul_right ?_ (htower.trans hfund.symm)
   exact Nat.mul_pos (ramificationIdx_pos F P) (one_le_relativeDegree k F P)
 
-/-- **A place splits completely exactly when its decomposition field is everything**
+/-- *A place splits completely exactly when its decomposition field is everything*
 (Stichtenoth, Definition 3.1.13 and Theorem 3.8.2). -/
 theorem decompositionField_eq_top_iff_isSplitCompletely (P : Place k F') :
     decompositionField F P = ⊤ ↔
@@ -381,10 +389,10 @@ theorem isSplitCompletely_iff_forall_decompositionSubgroup_le
 end IsGalois
 
 variable {F} in
-/-- **An automorphism fixing an unramified place of relative degree one is the identity.** Let
-`F' / F` be a finite extension, not necessarily Galois, and `P` a place of `F' / k` with
-`e(P ∣ P ∩ F) = f(P ∣ P ∩ F) = 1`. Then the only automorphism of `F'` over `F` fixing `P` is the
-identity. -/
+/-- *An automorphism fixing an unramified place of relative degree one is the identity.* Let
+$`F' / F` be a finite extension, not necessarily Galois, and {lean}`P` a place of $`F' / k` with
+$`e(P \mid P \cap F) = f(P \mid P \cap F) = 1`. Then the only automorphism of {lean}`F'` over
+{lean}`F` fixing {lean}`P` is the identity. -/
 theorem eq_one_of_smul_eq_self_of_ramificationIdx_eq_one_of_relativeDegree_eq_one
     {σ : F' ≃ₐ[F] F'} {P : Place k F'}
     (hσ : σ • P = P) (he : ramificationIdx F P = 1) (hf : relativeDegree k F P = 1) : σ = 1 := by

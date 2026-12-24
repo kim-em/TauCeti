@@ -8,19 +8,23 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic
 public import TauCeti.FieldTheory.RatFunc.Map
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting places of the rational function field along the coefficient map
 
-A field isomorphism `σ : k ≃+* k'` induces the coefficient map
-`RatFunc.mapRingEquiv σ : k(t) ≃+* k'(t)`, and hence a bijection
-`TauCeti.Place.equivOfRingEquiv σ (RatFunc.mapRingEquiv σ) _` between the places of `k(t)` and
-those of `k'(t)`. This file computes that bijection on the degree-one finite places.
+A field isomorphism $`\sigma : k \simeq_{+*} k'` induces the coefficient map
+{name (full := TauCeti.RatFunc.mapRingEquiv)}`RatFunc.mapRingEquiv`, a ring isomorphism
+$`k(t) \simeq_{+*} k'(t)`, and hence, via {name}`TauCeti.Place.equivOfRingEquiv` applied to
+$`\sigma` and this map, a bijection between the places of $`k(t)` and those of $`k'(t)`.
+This file computes that bijection on the degree-one finite places.
 
 ## Main results
 
-* `TauCeti.Place.equivOfRingEquiv_mapRingEquiv_adicOfIrreducible_X_sub_C`: the bijection carries
-  the place `t = a` to the place `t = σ a`.
+* {forward}`TauCeti.Place.equivOfRingEquiv_mapRingEquiv_adicOfIrreducible_X_sub_C`: the bijection
+  carries the place $`t = a` to the place $`t = \sigma a`.
 -/
 
 public section
@@ -31,9 +35,9 @@ namespace TauCeti.Place
 
 variable {k k' : Type*} [Field k] [Field k'] (σ : k ≃+* k')
 
-/-- **The coefficient map moves the place `t = a` to the place `t = σ a`**: the bijection between
-the places of `k(t)` and those of `k'(t)` induced by the coefficient map of `σ : k ≃+* k'`
-carries the zero of `t - a` to the zero of `t - σ a`. -/
+/-- *The coefficient map moves the place $`t = a` to the place $`t = \sigma a`*: the bijection
+between the places of $`k(t)` and those of $`k'(t)` induced by the coefficient map of
+{lean}`σ : k ≃+* k'` carries the zero of $`t - a` to the zero of $`t - \sigma a`. -/
 @[simp]
 theorem equivOfRingEquiv_mapRingEquiv_adicOfIrreducible_X_sub_C (a : k) :
     equivOfRingEquiv σ (RatFunc.mapRingEquiv σ) (RatFunc.mapRingEquiv_algebraMap_const σ)

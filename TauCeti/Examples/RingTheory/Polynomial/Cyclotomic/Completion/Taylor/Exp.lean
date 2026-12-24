@@ -7,12 +7,15 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Exp
 
+set_option doc.verso true
+
 /-!
 # The exponential-coordinate Taylor expansion: reference values
 
-Let `ζ` be a root of `Φ_n`, `n ∈ S`, in a field of characteristic zero. In the exponential
-coordinate `q = ζ exp (-t)`, the polynomial `q` has initial coefficients `ζ, -ζ, ζ / 2`, the
-polynomial `q ^ 2` has `ζ ^ 2, -2 ζ ^ 2, 2 ζ ^ 2`, and `1 - q` has `1 - ζ, ζ, -ζ / 2`.
+Let $`\zeta` be a root of $`\Phi_n`, $`n \in S`, in a field of characteristic zero. In the
+exponential coordinate $`q = \zeta \exp (-t)`, the polynomial $`q` has initial coefficients
+$`\zeta, -\zeta, \zeta / 2`, the polynomial $`q^2` has $`\zeta^2, -2 \zeta^2, 2 \zeta^2`, and
+$`1 - q` has $`1 - \zeta, \zeta, -\zeta / 2`.
 -/
 
 public section

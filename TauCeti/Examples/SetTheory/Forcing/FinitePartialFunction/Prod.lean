@@ -8,20 +8,25 @@ module
 import TauCeti.SetTheory.Forcing.FinitePartialFunction.ChainCondition
 import TauCeti.SetTheory.Forcing.FinitePartialFunction.Prod
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Cohen forcing as a product
 
-Cohen conditions over the coordinates `ℕ` split along the even and the odd coordinates, and Cohen
-conditions over a sum of coordinate types split along the two summands.
+Cohen conditions over the coordinates $`\mathbb{N}` split along the even and the odd coordinates,
+and Cohen conditions over a sum of coordinate types split along the two summands.
 
 * The inclusions of a set of coordinates and of its complement have complementary ranges, so
-  `Fn(ℕ, 2)` is order isomorphic to `Fn(E, 2) × Fn(Eᶜ, 2)` for the set `E` of even numbers.
-* The condition `{0 ↦ true, 1 ↦ false}` corresponds to the pair of `{0 ↦ true}` on the even
-  coordinates and `{1 ↦ false}` on the odd ones.
-* The two injections into a sum have complementary ranges, so `Fn(ι ⊕ κ, 2)` is order isomorphic
-  to `Fn(ι, 2) × Fn(κ, 2)`.
+  $`\operatorname{Fn}(\mathbb{N}, 2)` is order isomorphic to
+  $`\operatorname{Fn}(E, 2) \times \operatorname{Fn}(E^c, 2)` for the set $`E` of even numbers.
+* The condition $`\{0 \mapsto \mathrm{true}, 1 \mapsto \mathrm{false}\}` corresponds to the pair of
+  $`\{0 \mapsto \mathrm{true}\}` on the even coordinates and $`\{1 \mapsto \mathrm{false}\}` on the
+  odd ones.
+* The two injections into a sum have complementary ranges, so
+  $`\operatorname{Fn}(\iota \oplus \kappa, 2)` is order isomorphic to
+  $`\operatorname{Fn}(\iota, 2) \times \operatorname{Fn}(\kappa, 2)`.
 * The product of the Cohen forcings on a set of coordinates and on its complement has the Knaster
-  property, transported from the Knaster property of `Fn(ℕ, 2)`.
+  property, transported from the Knaster property of $`\operatorname{Fn}(\mathbb{N}, 2)`.
 -/
 
 open TauCeti.Forcing FinitePartialFunction

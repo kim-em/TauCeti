@@ -9,11 +9,13 @@ import TauCeti.Topology.Compactification.OnePoint.Basic
 import TauCeti.Topology.Spectral.LocallyProConstructible
 import TauCeti.Topology.Spectral.PatchCriterion
 
+set_option doc.verso true
+
 /-!
 # Checks for locally pro-constructible images
 
-Every subset of discrete `ℕ` is locally pro-constructible, without being compact in general.
-The inclusion into its one-point compactification is locally spectral but its image is not
+Every subset of discrete $`\mathbb{N}` is locally pro-constructible, without being compact in
+general. The inclusion into its one-point compactification is locally spectral but its image is not
 locally pro-constructible: quasi-compactness in the image theorem cannot be dropped.
 
 The final check applies the closed-map criterion to a map with infinite noncompact domain.

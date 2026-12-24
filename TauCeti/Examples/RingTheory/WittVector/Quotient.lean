@@ -8,12 +8,14 @@ module
 import TauCeti.RingTheory.WittVector.Quotient
 import Mathlib.FieldTheory.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for reduction of Witt quotients
 
-The principal-ideal calculation specializes to `p - [a]`, as in mixed-characteristic
+The principal-ideal calculation specializes to $`p - [a]`, as in mixed-characteristic
 untilting, without requiring a primitive generator. The finite-field checks distinguish
-zero and one and record that reduction modulo `p` alone also accepts `(p²)`.
+zero and one and record that reduction modulo $`p` alone also accepts $`(p^2)`.
 -/
 
 noncomputable section

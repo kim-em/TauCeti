@@ -14,38 +14,46 @@ import TauCeti.Algebra.Group.Pow
 import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.FieldTheory.Finite.Minpoly.Orbit
 import TauCeti.RingTheory.RootsOfUnity.MinimalPeriod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomial degree of prime-power roots of unity over finite fields
 
-Over a finite field `k` of order `q`, if `r ∣ q - 1` for every prime `r ∣ n` (and `4 ∣ q - 1`
-when `2 ∣ n`), and `ξ` is a primitive `(q ^ n - 1)`-th root of unity in an integral domain
-`k`-algebra `K`, then every prime power `ξ ^ l ^ a` (`l` prime) has minimal polynomial of degree
-`n` over `k`. This combines `IsPrimitiveRoot.minimalPeriod_pow_prime_pow` from
-`TauCeti.RingTheory.RootsOfUnity.MinimalPeriod` with `TauCeti.FiniteField.pow_card_pow_eq_self_iff`
-and `TauCeti.FiniteField.pow_card_pow_natDegree_minpoly` from
-`TauCeti.FieldTheory.Finite.Minpoly.Orbit`.
+Over a finite field $`k` of order $`q`, if $`r \mid q - 1` for every prime $`r \mid n` (and
+$`4 \mid q - 1` when $`2 \mid n`), and $`\xi` is a primitive $`(q^n - 1)`-th root of unity in an
+integral domain $`k`-algebra $`K`, then every prime power $`\xi^{l^a}` ($`l` prime) has minimal
+polynomial of degree $`n` over $`k`. This combines
+{name}`IsPrimitiveRoot.minimalPeriod_pow_prime_pow` from
+{module}`TauCeti.RingTheory.RootsOfUnity.MinimalPeriod` with
+{name}`TauCeti.FiniteField.pow_card_pow_eq_self_iff` and
+{name}`TauCeti.FiniteField.pow_card_pow_natDegree_minpoly` from
+{module}`TauCeti.FieldTheory.Finite.Minpoly.Orbit`.
 
 ## Main results
 
-* `TauCeti.FiniteField.natDegree_minpoly_pow_prime_pow`: `(minpoly k (ξ ^ l ^ a)).natDegree = n`.
+* {forward}`TauCeti.FiniteField.natDegree_minpoly_pow_prime_pow`:
+  $`\deg(\operatorname{minpoly}_k(\xi^{l^a})) = n`.
 
 ## Attribution
 
-Adapted from grh-lean (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026
-Anthropic PBC), `src/Lib/LocalGL/Green/LabelCharacters.lean`
-(`New.injOn_Iio_pow_card_pow_of_isPrimitiveRoot`), generalized to arbitrary `n` whose prime factors
-`r` divide `q - 1` (with `4 ∣ q - 1` if `2 ∣ n`) and connected to `minpoly` via
-`TauCeti.FieldTheory.Finite.Minpoly.Orbit`.
+Adapted from grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
+Anthropic PBC),
+[src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean)
+(the source's lemma on injectivity of powers of a primitive root on an initial segment), generalized
+to arbitrary $`n` whose prime factors $`r` divide $`q - 1` (with $`4 \mid q - 1` if $`2 \mid n`) and
+connected to {name}`minpoly` via {module}`TauCeti.FieldTheory.Finite.Minpoly.Orbit`.
 -/
 
 public section
 
 namespace TauCeti.FiniteField
 
-/-- Over a finite field `k` of order `q`, if `r ∣ q - 1` for every prime `r ∣ n`, `4 ∣ q - 1` when
-`2 ∣ n`, `l` is prime, and `ξ` is a primitive `(q ^ n - 1)`-th root of unity in an integral domain
-`k`-algebra `K`, then the minimal polynomial of `ξ ^ l ^ a` over `k` has degree `n`. -/
+/-- Over a finite field {lean}`k` of order $`q`, if $`r \mid q - 1` for every prime $`r \mid n`,
+$`4 \mid q - 1` when $`2 \mid n`, {lean}`l` is prime, and {lean}`ξ` is a primitive $`(q^n - 1)`-th
+root of unity in an integral domain {lean}`k`-algebra {lean}`K`, then the minimal polynomial of
+$`\xi^{l^a}` over {lean}`k` has degree {lean}`n`. -/
 theorem natDegree_minpoly_pow_prime_pow {k K : Type*} [Field k] [Fintype k] [CommRing K]
     [IsDomain K] [Algebra k K] {ξ : K} {n l : ℕ} (a : ℕ)
     (hdvd : ∀ r, r.Prime → r ∣ n → r ∣ Fintype.card k - 1)

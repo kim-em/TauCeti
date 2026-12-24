@@ -9,24 +9,30 @@ import TauCeti.Topology.Spectral.Limits.Basic
 import TauCeti.Topology.Spectral.Quotient
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks and sharpness examples for spectral and locally spectral quotients
 
-This file exercises the quotient theorems in `TauCeti.Topology.Spectral.Quotient` on extreme
+This file exercises the quotient theorems in {module}`TauCeti.Topology.Spectral.Quotient` on extreme
 positive cases and records three counterexamples showing that key hypotheses are sharp:
 
-* the diagonal `⊥ : Setoid X` and the total relation `⊤ : Setoid X` on any spectral space `X`
-  (empty or nonempty) satisfy `spectralSpace_quotient_of_isOpenMap`;
-* on `OnePoint ℕ` with `0` identified with `∞`, all hypotheses of
-  `preimage_image_quotientMk_eq_sInter` hold, yet the saturation `{(0 : ℕ), ∞}` of the
-  quasi-compact open `{(0 : ℕ)}` is not itself open;
-* on the spectral product `Bool × Prop`, cross-identifying `(false, True) ~ (true, False)` and
-  `(false, False) ~ (true, True)` gives a pro-constructible equivalence relation whose first
-  projection is not generalizing and whose quotient is indiscrete on two points, hence not T₀;
-* on discrete `ℕ`, the total relation `⊤ : Setoid ℕ` has locally pro-constructible graph and open
-  projections, so `Quotient (⊤ : Setoid ℕ)` is locally spectral and quasiseparated with locally
-  spectral quotient map, while `Quotient.mk (⊤ : Setoid ℕ)` is not globally spectral
-  (`IsSpectralMap` fails because `ℕ` is not compact).
+* the diagonal $`\bot : \operatorname{Setoid}(X)` and the total relation
+  $`\top : \operatorname{Setoid}(X)` on any spectral space $`X` (empty or nonempty) satisfy
+  {name (full := TauCeti.spectralSpace_quotient_of_isOpenMap)}`spectralSpace_quotient_of_isOpenMap`;
+* on {lean}`OnePoint ℕ` with $`0` identified with $`\infty`, all hypotheses of
+  {name (full := TauCeti.preimage_image_quotientMk_eq_sInter)}`preimage_image_quotientMk_eq_sInter`
+  hold, yet the saturation $`\{0, \infty\}` of the quasi-compact open
+  {lean}`({((0 : ℕ) : OnePoint ℕ)} : Set (OnePoint ℕ))` is not itself open;
+* on the spectral product {lean}`Bool × Prop`, cross-identifying
+  {lean}`((false, True) : Bool × Prop)` $`\sim` {lean}`((true, False) : Bool × Prop)` and
+  {lean}`((false, False) : Bool × Prop)` $`\sim` {lean}`((true, True) : Bool × Prop)` gives a
+  pro-constructible equivalence relation whose first projection is not generalizing and whose
+  quotient is indiscrete on two points, hence not T₀;
+* on discrete $`\mathbb{N}`, the total relation {lean}`⊤ : Setoid ℕ` has locally pro-constructible
+  graph and open projections, so {lean}`Quotient (⊤ : Setoid ℕ)` is locally spectral and
+  quasiseparated with locally spectral quotient map, while {lean}`Quotient.mk (⊤ : Setoid ℕ)` is not
+  globally spectral ({name}`IsSpectralMap` fails because $`\mathbb{N}` is not compact).
 -/
 
 open Set Topology

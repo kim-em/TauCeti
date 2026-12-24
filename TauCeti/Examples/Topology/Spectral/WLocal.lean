@@ -12,29 +12,36 @@ import TauCeti.Topology.Order.Sierpinski
 import TauCeti.Topology.Spectral.Limits.Basic
 import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples and counterexamples for split open covers and w-local spaces
 
-This file tests the definitions and theorems of `TauCeti.Topology.ConnectedComponents`,
-`TauCeti.Topology.Spectral.ConnectedComponents`, and `TauCeti.Topology.Spectral.WLocal` across basic
-examples and boundary counterexamples:
+This file tests the definitions and theorems of {module}`TauCeti.Topology.ConnectedComponents`,
+{module}`TauCeti.Topology.Spectral.ConnectedComponents`, and
+{module}`TauCeti.Topology.Spectral.WLocal` across basic examples and boundary counterexamples:
 
-* Empty and profinite spaces (`Empty`, `Bool`, the Cantor space `ℕ → Bool`) are w-local and have
-  split open covers.
-* The Sierpiński space `Prop` is a connected non-Hausdorff w-local spectral space whose unique
-  closed point `False` maps homeomorphically to its singleton component space.
-* On the compact connected unit interval `unitInterval`, open covers do not split because `0` and
-  `1` are distinct closed points in a single connected component.
-* Discrete `ℕ` satisfies `OpenCoversSplit ℕ` and has a closed locus of closed points, yet is not
-  w-local because it is not compact (hence not spectral).
-* Inside `OnePoint ℕ × Prop`, the pro-constructible subspace
-  `({∞} ×ˢ univ) ∪ (univ ×ˢ {True})` is spectral and has split open covers, yet its closed points
-  omit only `(∞, True)`, which is not isolated; thus it is not w-local
-  (`TauCeti.Examples.WLocal.exists_spectralSpace_openCoversSplit_and_not_isWLocalSpace`), showing
-  both that the closed-point condition in `IsWLocalSpace` is independent of `OpenCoversSplit` on
-  spectral spaces and that `IsClosed.isWLocalSpace` cannot be weakened to pro-constructible
-  subspaces.
+* Empty and profinite spaces ({name}`Empty`, {name}`Bool`, the Cantor space {lean}`ℕ → Bool`) are
+  w-local and have split open covers.
+* The Sierpiński space {lean}`Prop` is a connected non-Hausdorff w-local spectral space whose unique
+  closed point {name}`False` maps homeomorphically to its singleton component space.
+* On the compact connected unit interval {name}`unitInterval`, open covers do not split because $`0`
+  and $`1` are distinct closed points in a single connected component.
+* Discrete $`\mathbb{N}` satisfies {forward_lean (ns := TauCeti.Examples.WLocal)}`OpenCoversSplit ℕ`
+  and has a closed locus of closed points, yet is not w-local because it is not compact (hence not
+  spectral).
+* Inside {lean}`OnePoint ℕ × Prop`, the pro-constructible subspace
+  {lean}`(({OnePoint.infty} ×ˢ Set.univ) ∪ (Set.univ ×ˢ {True}) : Set (OnePoint ℕ × Prop))` is
+  spectral and has split open covers, yet its closed points omit only
+  {lean}`((OnePoint.infty, True) : OnePoint ℕ × Prop)`, which is not isolated; thus it is not
+  w-local
+  ({forward}`TauCeti.Examples.WLocal.exists_spectralSpace_openCoversSplit_and_not_isWLocalSpace`),
+  showing both that the closed-point condition in
+  {forward_lean (ns := TauCeti.Examples.WLocal)}`IsWLocalSpace` is independent of
+  {forward_lean (ns := TauCeti.Examples.WLocal)}`OpenCoversSplit` on spectral spaces and that
+  {name}`IsClosed.isWLocalSpace` cannot be weakened to pro-constructible subspaces.
 -/
 
 open Set Topology TopologicalSpace
@@ -89,7 +96,8 @@ example : OpenCoversSplit ℕ ∧ IsClosed (closedPoints ℕ) ∧ ¬ IsWLocalSpa
   have hc : CompactSpace ℕ := h.spectralSpace.toCompactSpace
   exact infinite_univ (isCompact_iff_finite.1 hc.isCompact_univ)
 
-/-- The pro-constructible comb `({∞} ×ˢ univ) ∪ (univ ×ˢ {True})` inside `OnePoint ℕ × Prop`. -/
+/-- The pro-constructible comb {lean}`({∞} ×ˢ univ) ∪ (univ ×ˢ {True})` inside
+{lean}`OnePoint ℕ × Prop`. -/
 private def combSpace : Set (OnePoint ℕ × Prop) :=
   ({(∞ : OnePoint ℕ)} ×ˢ Set.univ) ∪ (Set.univ ×ˢ {True})
 
@@ -97,7 +105,7 @@ private theorem snd_eq_true_of_mem_combSpace {n : ℕ} {p : Prop}
     (hz : ((n : OnePoint ℕ), p) ∈ combSpace) : p = True :=
   (hz.resolve_left fun h ↦ OnePoint.coe_ne_infty n h.1).2
 
-/-- `combSpace` is pro-constructible in `OnePoint ℕ × Prop`. -/
+/-- {name}`combSpace` is pro-constructible in {lean}`OnePoint ℕ × Prop`. -/
 private theorem isProConstructible_combSpace : IsProConstructible combSpace := by
   have : SpectralSpace Prop := spectralSpace_prop
   have : SpectralSpace (OnePoint ℕ) := spectralSpace_of_zeroDimensionalSpace (OnePoint ℕ)
@@ -140,7 +148,7 @@ private theorem not_isClosed_combInfty_true : ¬ IsClosed ({combInfty True} : Se
     simp [combInfty, Subtype.ext_iff]
   exact not_isClosed_singleton_true hcP
 
-/-- Every open cover of `combSpace` splits. -/
+/-- Every open cover of {name}`combSpace` splits. -/
 private theorem openCoversSplit_combSpace : OpenCoversSplit combSpace := by
   have : SpectralSpace Prop := spectralSpace_prop
   have : SpectralSpace (OnePoint ℕ) := spectralSpace_of_zeroDimensionalSpace (OnePoint ℕ)
@@ -176,8 +184,8 @@ private theorem openCoversSplit_combSpace : OpenCoversSplit combSpace := by
       · exact (not_isClosed_combInfty_true (by simpa [combInfty, eq_true hq] using hwcl)).elim
       · simp [combInfty, eq_false hq]
 
-/-- There exists a spectral space whose open covers all split (`OpenCoversSplit`) yet whose closed
-points do not form a closed subset, so it is not w-local. -/
+/-- There exists a spectral space whose open covers all split ({name}`OpenCoversSplit`) yet whose
+closed points do not form a closed subset, so it is not w-local. -/
 public theorem exists_spectralSpace_openCoversSplit_and_not_isWLocalSpace :
     ∃ (X : Type) (_ : TopologicalSpace X),
       SpectralSpace X ∧ OpenCoversSplit X ∧ ¬ IsWLocalSpace X := by

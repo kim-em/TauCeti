@@ -13,17 +13,19 @@ set_option doc.verso true
 /-!
 # Checks for Fontaine's map on perfectoid Huber pairs
 
-* Every Huber pair $`P` on $`\mathbb{C}_p` has an integral perfectoid plus ring `P.plus`, so
-  $`(p)`-adic completeness is synthesized automatically when forming
-  `WittVector.fontaineTheta P.plus p`, its surjectivity, and its regular distinguished kernel
-  generator.
-* On `(Pair.powerBounded ℂ_p).plus = ℂ_p°`, extracting compatible $`p`-power roots $`\varpi` of $`p`
-  yields the explicit classical formula $`\ker \theta = (p - [\varpi])` for all primes $`p`
-  (including $`p = 2`), while the nonzero element $`\xi^2 \in \ker \theta` is not distinguished and
-  does not generate $`\ker \theta`.
-* No domain assumption is needed: `Pair.powerBounded (ℂ_p × ℂ_p)` has nontrivial zero divisors, yet
-  $`\ker \theta` still admits a distinguished nonzerodivisor generator.
-* On the zero Tate ring, `P.plus` is integral perfectoid and
+* Every Huber pair $`P` on $`\mathbb{C}_p` has an integral perfectoid plus ring
+  {name}`TauCeti.Huber.Pair.plus` of $`P`, so $`(p)`-adic completeness is synthesized automatically
+  when forming {name}`WittVector.fontaineTheta` for the plus ring {name}`TauCeti.Huber.Pair.plus` of
+  $`P` and the prime $`p`, its surjectivity, and its regular distinguished kernel generator.
+* On the plus ring {name}`TauCeti.Huber.Pair.plus` of {name}`TauCeti.Huber.Pair.powerBounded`
+  $`\mathbb{C}_p`, which is $`\mathbb{C}_p^\circ` ({name}`TauCeti.Huber.powerBoundedSubring`),
+  extracting compatible $`p`-power roots $`\varpi` of $`p` yields the explicit classical formula
+  $`\ker \theta = (p - [\varpi])` for all primes $`p` (including $`p = 2`), while the nonzero
+  element $`\xi^2 \in \ker \theta` is not distinguished and does not generate $`\ker \theta`.
+* No domain assumption is needed: {name}`TauCeti.Huber.Pair.powerBounded`
+  $`\mathbb{C}_p \times \mathbb{C}_p` has nontrivial zero divisors, yet $`\ker \theta` still
+  admits a distinguished nonzerodivisor generator.
+* On the zero Tate ring, {name}`TauCeti.Huber.Pair.plus` of $`P` is integral perfectoid and
   {name (full := TauCeti.Perfectoid.frobenius_surjective_plus)}`frobenius_surjective_plus` holds.
 -/
 
@@ -53,7 +55,8 @@ example (P : Pair ℂ_[p]) :
   exact ⟨surjective_fontaineTheta_of_isPerfectoidTateRing P,
     exists_regular_generator_ker_fontaineTheta P⟩
 
-/-! ### Explicit formula `ker θ = (p - [p♭])` on `ℂ_p°` (for all primes $`p`, including $`p = 2`) -/
+/-! ### Explicit formula $`\ker \theta = (p - [p^\flat])` on $`\mathbb{C}_p^\circ` (for all primes
+$`p`, including $`p = 2`) -/
 
 -- Extracting compatible `p`-power roots `ϖ` of `p` in `ℂ_p°` gives `ϖ.untilt = p` and
 -- `ker θ = (p - [ϖ])` for every prime `p` (including `p = 2`).

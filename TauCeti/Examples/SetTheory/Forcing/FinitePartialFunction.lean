@@ -8,23 +8,27 @@ module
 import TauCeti.SetTheory.Forcing.FinitePartialFunction
 import TauCeti.SetTheory.Forcing.RegularCompletion.Filter
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Cohen conditions
 
-Cohen conditions are finite partial functions from `ℕ` to `Bool`. The examples exercise
-compatibility on singleton conditions.
+Cohen conditions are finite partial functions from $`\mathbb{N}` to {name}`Bool`. The examples
+exercise compatibility on singleton conditions.
 
-* `{0 ↦ false}` and `{1 ↦ true}` agree, since they decide different coordinates, so they have a
-  common strengthening.
-* `{0 ↦ false}` and `{0 ↦ true}` conflict at `0`, so they have none.
+* $`\{0 \mapsto \mathrm{false}\}` and $`\{1 \mapsto \mathrm{true}\}` agree, since they decide
+  different coordinates, so they have a common strengthening.
+* $`\{0 \mapsto \mathrm{false}\}` and $`\{0 \mapsto \mathrm{true}\}` conflict at $`0`, so they have
+  none.
 * No filter of Cohen conditions, for instance the finite restrictions of a real, generates an
   ultrafilter of the regular-open completion: there are countably many conditions, and each has
   two incompatible strengthenings.
 
 ## References
 
-* Adapted from the sanity examples of `cameronfreer/forcing` at commit `5d77761d`,
-  `Forcing/Cohen/Basic.lean`.
+* Adapted from the sanity examples of
+  [cameronfreer/forcing](https://github.com/cameronfreer/forcing) at commit 5d77761d,
+  [Forcing/Cohen/Basic.lean](https://github.com/cameronfreer/forcing/blob/5d77761d/Forcing/Cohen/Basic.lean).
 -/
 
 open TauCeti.Forcing FinitePartialFunction

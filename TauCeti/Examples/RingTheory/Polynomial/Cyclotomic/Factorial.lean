@@ -8,26 +8,28 @@ module
 import TauCeti.Algebra.Polynomial.Coeff.List
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Series
 
+set_option doc.verso true
+
 /-!
 # Normalized factorial digit multiplication: reference values
 
 The digits of a product are computed by multiplication followed by finite normalization,
-`TauCeti.factorialDigitMul`. Zero times a digit sequence is zero. Kontsevich's element
-`F = ∑_{n ≥ 0} P_n` has all digits one, and modulo `P_4`
-`F² ≡ 1 + (3 - q) P_1 + (6 - 3q - q²) P_2 + (7 - 4q - 4q² + 2q³) P_3`.
+{name}`TauCeti.factorialDigitMul`. Zero times a digit sequence is zero. Kontsevich's element
+$`F = \sum_{n \ge 0} P_n` has all digits one, and modulo $`P_4`
+$`F^2 \equiv 1 + (3 - q) P_1 + (6 - 3q - q^2) P_2 + (7 - 4q - 4q^2 + 2q^3) P_3`.
 
-The third digit shows the upward carry. In the square of the truncation `P_0 + P_1 + P_2`, the
-factorial residual at position two is `q³ - q² - 3q + 5`, of degree three. The digit is its
-remainder `6 - 3q - q²` modulo `q³ - 1`, and the quotient `1` is carried up with a minus sign, as
-the next residual `-1`.
+The third digit shows the upward carry. In the square of the truncation $`P_0 + P_1 + P_2`, the
+factorial residual at position two is $`q^3 - q^2 - 3q + 5`, of degree three. The digit is its
+remainder $`6 - 3q - q^2` modulo $`q^3 - 1`, and the quotient $`1` is carried up with a minus sign,
+as the next residual $`-1`.
 
-A polynomial given by a descending list `l` of integer coefficients is `ofCoeffList l.reverse`. The
-empty list represents `0`, all of whose digits vanish; `[-1, 2]` represents `2 - q`, whose zeroth
-and first digits are `1`; and `[1, 0]` represents `q`, whose first digit `-1` records the sign of
-the quotient. Synthetic division of the list `[1, -1, -3, 5]` of the residual above, of degree
-above the digit bound two, by `q³ - 1`, presented by the list `[0, 0, -1]` of its lower
-coefficients, runs in the kernel. It returns the carry `[0, 0, 0, 1]`, which is `1` with leading
-zeros, and the digit `[-1, -3, 6]`.
+A polynomial given by a descending list $`l` of integer coefficients is
+$`\operatorname{ofCoeffList}(\operatorname{reverse}(l))`. The empty list represents $`0`, all of
+whose digits vanish; $`[-1, 2]` represents $`2 - q`, whose zeroth and first digits are $`1`; and
+$`[1, 0]` represents $`q`, whose first digit $`-1` records the sign of the quotient. Synthetic
+division of the list $`[1, -1, -3, 5]` of the residual above, of degree above the digit bound two,
+by $`q^3 - 1`, presented by the list $`[0, 0, -1]` of its lower coefficients, runs in the kernel. It
+returns the carry $`[0, 0, 0, 1]`, which is $`1` with leading zeros, and the digit $`[-1, -3, 6]`.
 -/
 
 open Finset Polynomial TauCeti.Polynomial
@@ -67,7 +69,7 @@ example : (kontsevich ℤ * kontsevich ℤ).factorialDigit 0 = 1 ∧
     exact factorialDigit_eq_of_sum_add_eq ha h hn
   exact ⟨hd 0 (by norm_num), hd 1 (by norm_num), hd 2 (by norm_num), hd 3 (by norm_num)⟩
 
-/-- **The upward carry.** In the square of the truncation `P_0 + P_1 + P_2` of `F`, the residual at
+/-- *The upward carry.* In the square of the truncation `P_0 + P_1 + P_2` of `F`, the residual at
 position two is `q³ - q² - 3q + 5`, an unnormalized candidate for the third digit. The normalized
 digit differs from it by `q³ - 1`, and the next residual is the negated quotient `-1`. -/
 example : ((∑ m ∈ range 3, factorialPoly ℤ m) ^ 2).factorialResidual 2 =

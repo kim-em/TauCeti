@@ -11,22 +11,29 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Unramified
 import TauCeti.FieldTheory.FunctionField.ConstantExtension.FiniteDescent
 import TauCeti.FieldTheory.FunctionField.Different.Tame
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramifiedness in algebraic extensions of constants
 
-For a separable algebraic extension of constants, each residue element comes from a finite
-constant subextension. The finite local criterion
-`Place.ramificationIdx_eq_one_and_isSeparable_iff_isUnramifiedAt` and
-`Place.isUnramifiedAt_of_constantCompositum_eq_top` give separability there.
+For a separable algebraic extension of constants, each residue element comes from a finite constant
+subextension. The finite local criterion
+{name (full := TauCeti.Place.ramificationIdx_eq_one_and_isSeparable_iff_isUnramifiedAt)}`Place.ramificationIdx_eq_one_and_isSeparable_iff_isUnramifiedAt`
+and
+{name (full := TauCeti.Place.isUnramifiedAt_of_constantCompositum_eq_top)}`Place.isUnramifiedAt_of_constantCompositum_eq_top`
+give separability there.
 
-* `Place.isSeparable_residueField_of_constantCompositum_eq_top` proves residue separability
-  for arbitrary separable algebraic extensions of constants.
-* `Place.isUnramified_restrict_of_constantCompositum_eq_top` combines residue separability with
-  `Place.ramificationIdx_eq_one_of_constantCompositum_eq_top`. For function fields, every place
-  below is covered by `Place.restrict_surjective`.
+* {forward (full := TauCeti.Place.isSeparable_residueField_of_constantCompositum_eq_top)}`Place.isSeparable_residueField_of_constantCompositum_eq_top`
+  proves residue separability for arbitrary separable algebraic extensions of constants.
+* {forward (full := TauCeti.Place.isUnramified_restrict_of_constantCompositum_eq_top)}`Place.isUnramified_restrict_of_constantCompositum_eq_top`
+  combines residue separability with
+  {name (full := TauCeti.Place.ramificationIdx_eq_one_of_constantCompositum_eq_top)}`Place.ramificationIdx_eq_one_of_constantCompositum_eq_top`.
+  For function fields, every place below is covered by
+  {name (full := TauCeti.Place.restrict_surjective)}`Place.restrict_surjective`.
 
-This extends Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Theorem 3.6.3(a),
+This extends Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Theorem 3.6.3(a),
 to algebraic separable extensions over arbitrary constant fields.
 -/
 

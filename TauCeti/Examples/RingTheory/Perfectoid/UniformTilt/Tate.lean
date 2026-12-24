@@ -9,11 +9,13 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.Tate
 public import TauCeti.RingTheory.Perfectoid.Padic
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # The Tate tilt of the p-adic complex numbers
 
-These checks construct the Tate and perfectoid structures on the tilt of `ℂ_p` using existence
-of compatible roots, test the zeroth-coordinate power-boundedness criterion, and exhibit a
+These checks construct the Tate and perfectoid structures on the tilt of $`\mathbb{C}_p` using
+existence of compatible roots, test the zeroth-coordinate power-boundedness criterion, and exhibit a
 pseudouniformiser and a unit outside the integral tilt.
 -/
 

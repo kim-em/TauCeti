@@ -10,41 +10,48 @@ public import TauCeti.FieldTheory.FunctionField.Different.Divisor
 -- `TauCeti.Divisor.tameDifferent` occurs in the statements below.
 public import TauCeti.FieldTheory.FunctionField.Different.Tame
 public import TauCeti.FieldTheory.FunctionField.Divisor.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different exponent under the Galois action
 
-Let `F / k` be a field extension and `F' / F` a finite separable extension.  An
-`F`-automorphism `σ` of `F'` moves the places of `F' / k` (`TauCeti.Place.instMulActionAlgEquiv`)
-without moving the places of `F / k` below them.  This file proves that it also preserves the
-different exponent: `d(σ • P' ∣ P) = d(P' ∣ P)`.  Together with the transitivity of the Galois
-action on the places over a place, this gives the remaining part of Stichtenoth's Corollary 3.7.2:
-in a finite Galois extension `F' / F` all places over a given place of `F` share one different
-exponent, as they share one ramification index and one relative degree
-(`TauCeti.Place.ramificationIdx_eq_of_restrict_eq`,
-`TauCeti.Place.relativeDegree_eq_of_restrict_eq`).  At the level of divisors, the different
-divisor `Diff(F' / F)` is fixed by every `F`-automorphism of `F'`.
+Let $`F / k` be a field extension and $`F' / F` a finite separable extension. An $`F`-automorphism
+$`\sigma` of $`F'` moves the places of $`F' / k` ({name}`TauCeti.Place.instMulActionAlgEquiv`)
+without moving the places of $`F / k` below them. This file proves that it also preserves the
+different exponent: $`d(\sigma \cdot P' \mid P) = d(P' \mid P)`. Together with the transitivity of
+the Galois action on the places over a place, this gives the remaining part of Stichtenoth's
+Corollary 3.7.2: in a finite Galois extension $`F' / F` all places over a given place of $`F` share
+one different exponent, as they share one ramification index and one relative degree
+({name}`TauCeti.Place.ramificationIdx_eq_of_restrict_eq`,
+{name}`TauCeti.Place.relativeDegree_eq_of_restrict_eq`). At the level of divisors, the different
+divisor $`\operatorname{Diff}(F' / F)` is fixed by every $`F`-automorphism of $`F'`.
 
-The different exponent is read off the different ideal of the local model `𝒪_P ⊆ 𝒪'_P`, where
-`𝒪'_P` is the integral closure in `F'` of the valuation ring `𝒪_P` of `P`.  Since `σ` fixes `F`, it
-maps `𝒪'_P` onto itself and preserves the trace of `F' / F`, so it preserves the complementary
-module `C_P = {z ∣ Tr_{F'/F} (z · 𝒪'_P) ⊆ 𝒪_P}` and hence the different ideal, the inverse of
-`C_P` (`TauCeti.galRestrict_apply_mem_differentIdeal_iff`).  An element of the different ideal of
-order exactly `d(P' ∣ P)` at `P'` (`TauCeti.Place.exists_mem_differentIdeal_ord_eq`) is carried to
-an element of the different ideal of the same order at `σ • P'`, which bounds `d(σ • P' ∣ P)` from
-above; applying this to `σ⁻¹` gives the reverse bound.
+The different exponent is read off the different ideal of the local model
+$`\mathcal{O}_P \subseteq \mathcal{O}'_P`, where $`\mathcal{O}'_P` is the integral closure in $`F'`
+of the valuation ring $`\mathcal{O}_P` of $`P`. Since $`\sigma` fixes $`F`, it maps
+$`\mathcal{O}'_P` onto itself and preserves the trace of $`F' / F`, so it preserves the
+complementary module
+$`C_P = \{z \mid \operatorname{Tr}_{F'/F}(z \cdot \mathcal{O}'_P) \subseteq \mathcal{O}_P\}` and
+hence the different ideal, the inverse of $`C_P`
+({name}`TauCeti.galRestrict_apply_mem_differentIdeal_iff`). An element of the different ideal of
+order exactly $`d(P' \mid P)` at $`P'` ({name}`TauCeti.Place.exists_mem_differentIdeal_ord_eq`) is
+carried to an element of the different ideal of the same order at $`\sigma \cdot P'`, which bounds
+$`d(\sigma \cdot P' \mid P)` from above; applying this to $`\sigma^{-1}` gives the reverse bound.
 
 ## Main results
 
-* `TauCeti.Place.differentExponent_smul`: an `F`-automorphism of `F'` preserves the different
-  exponent.
-* `TauCeti.Place.differentExponent_eq_of_restrict_eq`: **the different exponent is constant on the
-  places over a place** in a finite Galois extension (Stichtenoth, Corollary 3.7.2).
-* `TauCeti.Divisor.smul_different`: an `F`-automorphism of `F'` fixes the different divisor.
+* {forward}`TauCeti.Place.differentExponent_smul`: an $`F`-automorphism of $`F'` preserves the
+  different exponent.
+* {forward}`TauCeti.Place.differentExponent_eq_of_restrict_eq`: *the different exponent is constant
+  on the places over a place* in a finite Galois extension (Stichtenoth, Corollary 3.7.2).
+* {forward}`TauCeti.Divisor.smul_different`: an $`F`-automorphism of $`F'` fixes the different
+  divisor.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.7.1 and Corollary 3.7.2.
 -/
 
@@ -67,8 +74,8 @@ section Action
 
 variable [Algebra.IsSeparable F F']
 
-/-- The different exponent at `σ • P'` is at most the different exponent at `P'`; the reverse
-inequality is this one for `σ⁻¹`. -/
+/-- The different exponent at $`\sigma \cdot P'` is at most the different exponent at {lean}`P'`;
+the reverse inequality is this one for $`\sigma^{-1}`. -/
 private theorem differentExponent_smul_le (σ : F' ≃ₐ[F] F') (P' : Place k F') :
     differentExponent k F (σ • P') ≤ differentExponent k F P' := by
   -- An element `y` of the different ideal has order `d(P' ∣ P)` at `P'`, and its image under `σ`
@@ -88,8 +95,9 @@ private theorem differentExponent_smul_le (σ : F' ≃ₐ[F] F') (P' : Place k F
   rw [hyy', ord_smul_apply, hord] at hle
   exact_mod_cast hle
 
-/-- **An `F`-automorphism of `F'` preserves the different exponent**: `d(σ • P' ∣ P) = d(P' ∣ P)`
-for every place `P'` of `F' / k` over the place `P` of `F / k`. -/
+/-- *An {lean}`F`-automorphism of {lean}`F'` preserves the different exponent*:
+$`d(\sigma \cdot P' \mid P) = d(P' \mid P)` for every place {lean}`P'` of $`F' / k` over the place
+$`P` of $`F / k`. -/
 @[simp]
 theorem differentExponent_smul (σ : F' ≃ₐ[F] F') (P' : Place k F') :
     differentExponent k F (σ • P') = differentExponent k F P' := by
@@ -98,8 +106,8 @@ theorem differentExponent_smul (σ : F' ≃ₐ[F] F') (P' : Place k F') :
 
 end Action
 
-/-- **The different exponent is constant on a fibre** (Stichtenoth, Corollary 3.7.2): in a finite
-Galois extension `F' / F`, two places of `F' / k` over the same place of `F / k` have the same
+/-- *The different exponent is constant on a fibre* (Stichtenoth, Corollary 3.7.2): in a finite
+Galois extension $`F' / F`, two places of $`F' / k` over the same place of $`F / k` have the same
 different exponent. -/
 theorem differentExponent_eq_of_restrict_eq [IsGalois F F'] {P Q : Place k F'}
     (h : P.restrict k F = Q.restrict k F) :
@@ -107,8 +115,8 @@ theorem differentExponent_eq_of_restrict_eq [IsGalois F F'] {P Q : Place k F'}
   obtain ⟨σ, rfl⟩ := exists_smul_eq_of_restrict_eq h
   rw [differentExponent_smul]
 
-/-- The places of a function field `F` that ramify in a finite Galois extension `F'` are finitely
-many. -/
+/-- The places of a function field {lean}`F` that ramify in a finite Galois extension {lean}`F'` are
+finitely many. -/
 theorem finite_setOf_one_lt_ramificationIdxIn [IsGalois F F'] (hF' : IsFunctionField k F')
     (hF : IsFunctionField k F) : {P : Place k F | 1 < P.ramificationIdxIn F'}.Finite := by
   refine (finite_setOf_exists_differentExponent_ne_zero (k' := k) (F' := F') k F hF).subset ?_
@@ -126,8 +134,8 @@ namespace Divisor
 
 variable [Algebra.IsSeparable F F']
 
-/-- **An `F`-automorphism of `F'` fixes the different divisor** `Diff(F' / F)`, as it preserves the
-different exponent at every place. -/
+/-- *An {lean}`F`-automorphism of {lean}`F'` fixes the different divisor*
+$`\operatorname{Diff}(F' / F)`, as it preserves the different exponent at every place. -/
 @[simp]
 theorem smul_different (hF : IsFunctionField k F) (σ : F' ≃ₐ[F] F') :
     σ • different k F' hF = different k F' hF := by
@@ -135,15 +143,15 @@ theorem smul_different (hF : IsFunctionField k F) (σ : F' ≃ₐ[F] F') :
   rw [AlgebraicGeometry.WeilDivisor.coeff_smul, coeff_different, coeff_different,
     Place.differentExponent_smul]
 
-/-- **The degree of the tame different of a Galois extension, through its branch data**: the places
-over a place `P` of `F` share one ramification index `e_P`, so the tame different
-`∑_{P'} (e(P' ∣ P) - 1) · P'` has degree
+/-- *The degree of the tame different of a Galois extension, through its branch data*: the places
+over a place $`P` of {lean}`F` share one ramification index $`e_P`, so the tame different
+$`\sum_{P'} (e(P' \mid P) - 1) \cdot P'` has degree
 
-`[F' : F] · ∑_P (1 - 1/e_P) · deg P`,
+$`[F' : F] \cdot \sum_P (1 - 1/e_P) \cdot \deg P`,
 
-the sum being over any finite set of places of `F` containing every ramified one.  With the Hurwitz
-genus formula in its tame form this is Riemann--Hurwitz for the quotient `F' / F`: the branch data
-`(genus F; e_P)` has deficit `(2g' - 2)/[F' : F]`. -/
+the sum being over any finite set of places of {lean}`F` containing every ramified one. With the
+Hurwitz genus formula in its tame form this is Riemann--Hurwitz for the quotient $`F' / F`: the
+branch data $`(\operatorname{genus}(F); e_P)` has deficit $`(2g' - 2)/[F' : F]`. -/
 theorem degree_tameDifferent_eq_finrank_mul_sum [IsGalois F F'] (hF : IsFunctionField k F)
     (hF' : IsFunctionField k F') (s : Finset (Place k F))
     (hs : ∀ P' : Place k F', 1 < Place.ramificationIdx F P' → P'.restrict k F ∈ s) :

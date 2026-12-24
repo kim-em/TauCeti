@@ -10,24 +10,27 @@ import TauCeti.Topology.Spectral.LocallySpectral
 import TauCeti.Topology.Spectral.PatchCriterion
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Worked examples: locally spectral spaces and maps
 
-These examples test `TauCeti.IsLocallySpectralSpace` and `TauCeti.IsLocallySpectralMap` against
-the standard positive and negative cases.
+These examples test {name}`TauCeti.IsLocallySpectralSpace` and {name}`TauCeti.IsLocallySpectralMap`
+against the standard positive and negative cases.
 
-* Discrete `ℕ` is locally spectral but not compact, while `ℝ` is not locally spectral: its only
-  spectral open subset is empty.
-* The map from discrete `ℕ` to a point, the projection `ℕ × ℕ → ℕ` and the inclusion of `ℕ` into
-  its one-point compactification are locally spectral but not spectral, so the relative notion
-  is genuinely weaker than Mathlib's `IsSpectralMap` once the source is not spectral. The
+* Discrete $`\mathbb{N}` is locally spectral but not compact, while $`\mathbb{R}` is not locally
+  spectral: its only spectral open subset is empty.
+* The map from discrete $`\mathbb{N}` to a point, the projection
+  $`\mathbb{N} \times \mathbb{N} \to \mathbb{N}` and the inclusion of $`\mathbb{N}` into its
+  one-point compactification are locally spectral but not spectral, so the relative notion is
+  genuinely weaker than Mathlib's {name}`IsSpectralMap` once the source is not spectral. The
   positive halves are instances of the cover criterion
-  `TauCeti.IsLocallySpectralMap.of_forall_exists`.
-* The hypothesis on the middle space in `TauCeti.IsLocallySpectralMap.comp` cannot be dropped.
-  Send the point at infinity of the one-point compactification of `ℕ` to `0` and `n` to
-  `1 / (n + 1)` in `ℝ`, and map `ℝ` to the Sierpiński space `Prop` by positivity. Both maps are
-  locally spectral because `ℝ` has no nonempty spectral open subset, yet their composite is a
-  continuous map between spectral spaces that is not spectral.
+  {name}`TauCeti.IsLocallySpectralMap.of_forall_exists`.
+* The hypothesis on the middle space in {name}`TauCeti.IsLocallySpectralMap.comp` cannot be dropped.
+  Send the point at infinity of the one-point compactification of $`\mathbb{N}` to $`0` and $`n` to
+  $`1 / (n + 1)` in $`\mathbb{R}`, and map $`\mathbb{R}` to the Sierpiński space {lean}`Prop` by
+  positivity. Both maps are locally spectral because $`\mathbb{R}` has no nonempty spectral open
+  subset, yet their composite is a continuous map between spectral spaces that is not spectral.
 -/
 
 open Set Filter Topology

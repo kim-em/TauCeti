@@ -9,14 +9,18 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.RingTheory.Prismatic.Crystalline
 public import TauCeti.RingTheory.Prismatic.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the crystalline prisms `(ℤ_p, (p))` and `(W(k), (p))`
+# Checks for the crystalline prisms $`(\mathbb{Z}_p, (p))` and $`(W(k), (p))`
 
-The Frobenius lift of the prism `(ℤ_[p], (p))` is the identity, and the prism is perfect and
-bounded. The Frobenius lift of `(W(k), (p))` is the Witt vector Frobenius. The reduction
-`ℤ_[p] ⧸ (p)` of `(ℤ_[p], (p))` is `ZMod p`: in it `p = 0`, and it has exactly `p` elements.
-The prism `(ℤ_[p], (p))` is crystalline, and it is oriented by `p`, with `δ p = 1 - p ^ (p - 1)`.
+The Frobenius lift of the prism $`(\mathbb{Z}_p, (p))` is the identity, and the prism is perfect and
+bounded. The Frobenius lift of $`(W(k), (p))` is the Witt vector Frobenius. The reduction
+$`\mathbb{Z}_p / (p)` of $`(\mathbb{Z}_p, (p))` is {forward_lean}`ZMod p`: in it $`p = 0`, and it
+has exactly $`p` elements. The prism $`(\mathbb{Z}_p, (p))` is crystalline, and it is oriented by
+$`p`, with $`\delta p = 1 - p^{p - 1}`.
 -/
 
 public section

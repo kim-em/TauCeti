@@ -12,71 +12,78 @@ import TauCeti.FieldTheory.FunctionField.Different.Radical
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.Kummer.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal extension unramified outside a set of places
 
-Let `F / k` be an algebraic function field, `A / F` an algebraic extension, for instance an
-algebraic closure of `F`, and `S` a set of places of `F`. A subextension `E` of `A / F` is
-**unramified outside `S`** when it is finite and separable over `F` and its branch places, the
-places of `F` not unramified in `E`, all lie in `S` (`IntermediateField.IsUnramifiedOutside`).
-The compositum of all of them is the **maximal subextension of `A / F` unramified outside `S`**
-(`TauCeti.maximalUnramifiedOutside`). For `F = k(t)` with `k` algebraically closed and `S` the
-three places `t = 0`, `t = 1`, `t = ∞`, its Galois group is the geometric fundamental group of the
-projective line minus three points, realized field-theoretically.
+Let $`F / k` be an algebraic function field, $`A / F` an algebraic extension, for instance an
+algebraic closure of $`F`, and $`S` a set of places of $`F`. A subextension $`E` of $`A / F` is
+*unramified outside $`S`* when it is finite and separable over $`F` and its branch places, the
+places of $`F` not unramified in $`E`, all lie in $`S`
+({forward}`IntermediateField.IsUnramifiedOutside`). The compositum of all of them is the *maximal
+subextension of $`A / F` unramified outside $`S`* ({forward}`TauCeti.maximalUnramifiedOutside`). For
+$`F = k(t)` with $`k` algebraically closed and $`S` the three places $`t = 0`, $`t = 1`,
+$`t = \infty`, its Galois group is the geometric fundamental group of the projective line minus
+three points, realized field-theoretically.
 
-The finite subextensions unramified outside `S` are closed under composita
-(`IntermediateField.IsUnramifiedOutside.sup`, from Stichtenoth's Corollary 3.9.3,
-`TauCeti.Place.isUnramified_sup_iff`) and under passing to smaller fields
-(`IntermediateField.IsUnramifiedOutside.mono`, from multiplicativity of ramification in towers).
-A finite subextension of `A / F` lies in a finite compositum of members of the family as soon as it
-lies in the full compositum, since it is finitely generated. Hence the finite subextensions of the
-maximal one are exactly the finite subextensions unramified outside `S`
-(`TauCeti.le_maximalUnramifiedOutside_iff`).
+The finite subextensions unramified outside $`S` are closed under composita
+({forward}`IntermediateField.IsUnramifiedOutside.sup`, from Stichtenoth's Corollary 3.9.3,
+{name}`TauCeti.Place.isUnramified_sup_iff`) and under passing to smaller fields
+({forward}`IntermediateField.IsUnramifiedOutside.mono`, from multiplicativity of ramification in
+towers). A finite subextension of $`A / F` lies in a finite compositum of members of the family as
+soon as it lies in the full compositum, since it is finitely generated. Hence the finite
+subextensions of the maximal one are exactly the finite subextensions unramified outside $`S`
+({forward}`TauCeti.le_maximalUnramifiedOutside_iff`).
 
-Unramifiedness outside `S` is invariant under isomorphism over `F`, so every `F`-embedding of `A`
-into itself maps the maximal subextension into itself. When `A / F` is normal this makes it a
-Galois extension of `F` (`TauCeti.instIsGaloisMaximalUnramifiedOutside`), and its Galois group,
-with the Krull topology, is a profinite group. Through the Galois correspondence of infinite
-Galois theory, the open normal subgroups of that group correspond to the finite Galois
-subextensions of `A / F` unramified outside `S`
-(`TauCeti.maximalUnramifiedOutside.openNormalSubgroupEquiv`).
+Unramifiedness outside $`S` is invariant under isomorphism over $`F`, so every $`F`-embedding of
+$`A` into itself maps the maximal subextension into itself. When $`A / F` is normal this makes it a
+Galois extension of $`F` ({forward}`TauCeti.instIsGaloisMaximalUnramifiedOutside`), and its Galois
+group, with the Krull topology, is a profinite group. Through the Galois correspondence of infinite
+Galois theory, the open normal subgroups of that group correspond to the finite Galois subextensions
+of $`A / F` unramified outside $`S`
+({forward}`TauCeti.maximalUnramifiedOutside.openNormalSubgroupEquiv`).
 
 ## Main definitions
 
-* `IntermediateField.IsUnramifiedOutside`: a finite separable subextension whose branch places lie
-  in `S`.
-* `TauCeti.maximalUnramifiedOutside A S`: the compositum of the subextensions of `A / F`
-  unramified outside `S`.
-* `TauCeti.maximalUnramifiedOutside.openNormalSubgroupEquiv`: the open normal subgroups of its
-  Galois group, matched with the finite Galois subextensions of `A / F`
-  (`FiniteGaloisIntermediateField`) unramified outside `S`.
+* {forward}`IntermediateField.IsUnramifiedOutside`: a finite separable subextension whose branch
+  places lie in $`S`.
+* {forward}`TauCeti.maximalUnramifiedOutside` applied to $`A` and $`S`: the compositum of the
+  subextensions of $`A / F` unramified outside $`S`.
+* {forward}`TauCeti.maximalUnramifiedOutside.openNormalSubgroupEquiv`: the open normal subgroups of
+  its Galois group, matched with the finite Galois subextensions of $`A / F`
+  ({name}`FiniteGaloisIntermediateField`) unramified outside $`S`.
 
 ## Main results
 
-* `IntermediateField.IsUnramifiedOutside.isUnramified` and
-  `IntermediateField.IsUnramifiedOutside.of_isUnramified`: unramified outside `S` means finite,
-  separable and unramified at every place outside `S`.
-* `IntermediateField.IsUnramifiedOutside.sup`, `IntermediateField.IsUnramifiedOutside.mono`,
-  `IntermediateField.IsUnramifiedOutside.map` and `IntermediateField.isUnramifiedOutside_bot`:
-  the family is closed under composita, smaller fields and embeddings, and contains `F`.
-* `IntermediateField.IsUnramifiedOutside.mono_set` and `TauCeti.maximalUnramifiedOutside_mono`:
-  enlarging `S` keeps a subextension unramified outside it and enlarges the maximal one.
-* `IntermediateField.isUnramifiedOutside_adjoin_simple_of_pow_eq`: over a perfect field of
-  constants in which `n` is invertible, a radical extension `y ^ n = u` is unramified outside the
-  places where `n` does not divide the order of `u`.
-* `TauCeti.le_maximalUnramifiedOutside_iff`: a finite subextension lies in the maximal one
-  exactly when it is unramified outside `S`.
-* `TauCeti.mem_maximalUnramifiedOutside_iff`: an element lies in the maximal subextension exactly
-  when the subextension it generates is unramified outside `S`.
-* `TauCeti.instIsGaloisMaximalUnramifiedOutside`: over a normal `A / F`, the maximal subextension
-  unramified outside `S` is Galois.
+* {forward}`IntermediateField.IsUnramifiedOutside.isUnramified` and
+  {forward}`IntermediateField.IsUnramifiedOutside.of_isUnramified`: unramified outside $`S` means
+  finite, separable and unramified at every place outside $`S`.
+* {forward}`IntermediateField.IsUnramifiedOutside.sup`,
+  {forward}`IntermediateField.IsUnramifiedOutside.mono`,
+  {forward}`IntermediateField.IsUnramifiedOutside.map` and
+  {forward}`IntermediateField.isUnramifiedOutside_bot`: the family is closed under composita,
+  smaller fields and embeddings, and contains $`F`.
+* {forward}`IntermediateField.IsUnramifiedOutside.mono_set` and
+  {forward}`TauCeti.maximalUnramifiedOutside_mono`: enlarging $`S` keeps a subextension unramified
+  outside it and enlarges the maximal one.
+* {forward}`IntermediateField.isUnramifiedOutside_adjoin_simple_of_pow_eq`: over a perfect field of
+  constants in which $`n` is invertible, a radical extension $`y^n = u` is unramified outside the
+  places where $`n` does not divide the order of $`u`.
+* {forward}`TauCeti.le_maximalUnramifiedOutside_iff`: a finite subextension lies in the maximal one
+  exactly when it is unramified outside $`S`.
+* {forward}`TauCeti.mem_maximalUnramifiedOutside_iff`: an element lies in the maximal subextension
+  exactly when the subextension it generates is unramified outside $`S`.
+* {forward}`TauCeti.instIsGaloisMaximalUnramifiedOutside`: over a normal $`A / F`, the maximal
+  subextension unramified outside $`S` is Galois.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.1.13, Proposition 3.7.3 and Corollary 3.9.3.
-* T. Szamuely, *Galois Groups and Fundamental Groups*, Cambridge Studies in Advanced Mathematics
+* T. Szamuely, _Galois Groups and Fundamental Groups_, Cambridge Studies in Advanced Mathematics
   117, Cambridge University Press, 2009, Section 4.6, for the Galois group of the maximal
   extension of a function field unramified outside finitely many places as a fundamental group.
 -/
@@ -94,35 +101,36 @@ section Algebraic
 
 variable [Algebra.IsAlgebraic F A]
 
-/-- A subextension `E` of an algebraic extension `A / F` of a function field `F / k` is
-**unramified outside** a set `S` of places of `F` when it is finite and separable over `F` and
-its branch places `TauCeti.Place.branchPlaces k E`, the places of `F` not unramified in `E`, all
-lie in `S`. -/
+/-- A subextension {lean}`E` of an algebraic extension $`A / F` of a function field $`F / k` is
+*unramified outside* a set {lean}`S` of places of {lean}`F` when it is finite and separable over
+{lean}`F` and its branch places {name}`TauCeti.Place.branchPlaces` (of $`E`, relative to $`k`), the
+places of {lean}`F` not unramified in {lean}`E`, all lie in {lean}`S`. -/
 structure IsUnramifiedOutside (E : IntermediateField F A) (S : Set (TauCeti.Place k F)) :
     Prop where
-  /-- `E` is a finite extension of `F`. -/
+  /-- {lean}`E` is a finite extension of {lean}`F`. -/
   finiteDimensional : FiniteDimensional F E
-  /-- `E` is a separable extension of `F`. -/
+  /-- {lean}`E` is a separable extension of {lean}`F`. -/
   isSeparable : Algebra.IsSeparable F E
-  /-- Every branch place of `E` over `F` lies in `S`. -/
+  /-- Every branch place of {lean}`E` over {lean}`F` lies in {lean}`S`. -/
   branchPlaces_subset : TauCeti.Place.branchPlaces (k := k) (F := F) k E ⊆ S
 
 variable {S : Set (TauCeti.Place k F)} {E E₁ E₂ L : IntermediateField F A}
 
-/-- In a subextension unramified outside `S`, every place of `F` outside `S` is unramified. -/
+/-- In a subextension unramified outside {lean}`S`, every place of {lean}`F` outside {lean}`S` is
+unramified. -/
 theorem IsUnramifiedOutside.isUnramified (h : E.IsUnramifiedOutside S) {P : TauCeti.Place k F}
     (hP : P ∉ S) : P.IsUnramified (k' := k) (F' := E) :=
   not_not.mp fun hU ↦ hP (h.branchPlaces_subset (TauCeti.Place.mem_branchPlaces_iff.mpr hU))
 
-/-- A finite separable subextension in which every place of `F` outside `S` is unramified is
-unramified outside `S`. -/
+/-- A finite separable subextension in which every place of {lean}`F` outside {lean}`S` is
+unramified is unramified outside {lean}`S`. -/
 theorem IsUnramifiedOutside.of_isUnramified [FiniteDimensional F E] [Algebra.IsSeparable F E]
     (h : ∀ P ∉ S, P.IsUnramified (k' := k) (F' := E)) : E.IsUnramifiedOutside S :=
   ⟨inferInstance, inferInstance, fun P hP ↦
     not_not.mp fun hPS ↦ TauCeti.Place.mem_branchPlaces_iff.mp hP (h P hPS)⟩
 
-/-- **Being unramified outside `S` is invariant under isomorphism over `F`**, also between
-subextensions of different algebraic extensions of `F`. -/
+/-- *Being unramified outside {lean}`S` is invariant under isomorphism over {lean}`F`*, also between
+subextensions of different algebraic extensions of {lean}`F`. -/
 theorem IsUnramifiedOutside.of_algEquiv {K : Type*} [Field K] [Algebra F K] [Algebra k K]
     [IsScalarTower k F K] [Algebra.IsAlgebraic F K] {E' : IntermediateField F K}
     (h : E.IsUnramifiedOutside S) (e : E ≃ₐ[F] E') : E'.IsUnramifiedOutside S where
@@ -132,14 +140,14 @@ theorem IsUnramifiedOutside.of_algEquiv {K : Type*} [Field K] [Algebra F K] [Alg
     fun hU ↦ TauCeti.Place.mem_branchPlaces_iff.mp hP
       ((TauCeti.Place.isUnramified_iff_of_algEquiv P e).mp hU)
 
-/-- The image of a subextension unramified outside `S` under an embedding over `F` is unramified
-outside `S`. -/
+/-- The image of a subextension unramified outside {lean}`S` under an embedding over {lean}`F` is
+unramified outside {lean}`S`. -/
 theorem IsUnramifiedOutside.map {K : Type*} [Field K] [Algebra F K] [Algebra k K]
     [IsScalarTower k F K] [Algebra.IsAlgebraic F K] (h : E.IsUnramifiedOutside S)
     (f : A →ₐ[F] K) : (E.map f).IsUnramifiedOutside S :=
   h.of_algEquiv (E.equivMap f)
 
-/-- **The trivial extension is unramified outside every set of places.** -/
+/-- *The trivial extension is unramified outside every set of places.* -/
 theorem isUnramifiedOutside_bot (hF : TauCeti.IsFunctionField k F) (S : Set (TauCeti.Place k F)) :
     (⊥ : IntermediateField F A).IsUnramifiedOutside S := by
   -- Inside the trivial Galois extension `F / F`, the bottom field lies in every inertia field.
@@ -148,7 +156,7 @@ theorem isUnramifiedOutside_bot (hF : TauCeti.IsFunctionField k F) (S : Set (Tau
       (TauCeti.Place.isUnramified_iff_forall_le_inertiaField hF P ⊥).mpr fun _ _ ↦ bot_le
   exact hF'.of_algEquiv ((botEquiv F F).trans (botEquiv F A).symm)
 
-/-- **A compositum of two subextensions unramified outside `S` is unramified outside `S`**
+/-- *A compositum of two subextensions unramified outside {lean}`S` is unramified outside {lean}`S`*
 (Stichtenoth, Corollary 3.9.3). -/
 theorem IsUnramifiedOutside.sup (hF : TauCeti.IsFunctionField k F)
     (h₁ : E₁.IsUnramifiedOutside S) (h₂ : E₂.IsUnramifiedOutside S) :
@@ -160,8 +168,9 @@ theorem IsUnramifiedOutside.sup (hF : TauCeti.IsFunctionField k F)
   exact .of_isUnramified fun P hP ↦
     (TauCeti.Place.isUnramified_sup_iff hF P E₁ E₂).mpr ⟨h₁.isUnramified hP, h₂.isUnramified hP⟩
 
-/-- **A subfield of a subextension unramified outside `S` is unramified outside `S`**: in the
-tower `F ⊆ E ⊆ L`, a place of `F` unramified in `L` is unramified in `E`. -/
+/-- *A subfield of a subextension unramified outside {lean}`S` is unramified outside {lean}`S`*: in
+the tower $`F \subseteq E \subseteq L`, a place of {lean}`F` unramified in {lean}`L` is unramified
+in {lean}`E`. -/
 theorem IsUnramifiedOutside.mono (hF : TauCeti.IsFunctionField k F)
     (h : L.IsUnramifiedOutside S) (hEL : E ≤ L) : E.IsUnramifiedOutside S := by
   have := h.finiteDimensional
@@ -175,15 +184,17 @@ theorem IsUnramifiedOutside.mono (hF : TauCeti.IsFunctionField k F)
   exact ((TauCeti.Place.isUnramified_tower_iff (k₁ := k) (F₁ := restrict hEL) hL P).mp
     (h.isUnramified hP)).left
 
-/-- **A subextension unramified outside `S` is unramified outside every larger set of places.** -/
+/-- *A subextension unramified outside {lean}`S` is unramified outside every larger set of places.*
+-/
 theorem IsUnramifiedOutside.mono_set {T : Set (TauCeti.Place k F)} (h : E.IsUnramifiedOutside S)
     (hST : S ⊆ T) : E.IsUnramifiedOutside T :=
   ⟨h.finiteDimensional, h.isSeparable, h.branchPlaces_subset.trans hST⟩
 
-/-- **A radical extension is unramified outside the places where the exponent fails to divide the
-order of the radicand** (Stichtenoth, Proposition 3.7.3(b)), over a perfect field of constants
-`k`: if `y ^ n = u` with `u ∈ F` and `n` invertible in `k`, and `n` divides `ord_P u` at every
-place `P` of `F` outside `S`, then `F(y)` is unramified outside `S`. -/
+/-- *A radical extension is unramified outside the places where the exponent fails to divide the
+order of the radicand* (Stichtenoth, Proposition 3.7.3(b)), over a perfect field of constants
+{lean}`k`: if $`y^n = u` with $`u \in F` and {lean}`n` invertible in {lean}`k`, and {lean}`n`
+divides $`\operatorname{ord}_P u` at every place $`P` of {lean}`F` outside {lean}`S`, then $`F(y)`
+is unramified outside {lean}`S`. -/
 theorem isUnramifiedOutside_adjoin_simple_of_pow_eq [PerfectField k]
     (hF : TauCeti.IsFunctionField k F) {y : A} {n : ℕ} {u : F} (hy : y ^ n = algebraMap F A u)
     (hn : (n : k) ≠ 0) (hdvd : ∀ P ∉ S, (n : ℤ) ∣ P.ord u) : F⟮y⟯.IsUnramifiedOutside S := by
@@ -216,16 +227,17 @@ section Algebraic
 variable [Algebra.IsAlgebraic F A]
 
 variable (A) in
-/-- The **maximal subextension of `A / F` unramified outside `S`**: the compositum of all finite
-separable subextensions of `A / F` in which every place of `F` outside `S` is unramified. For an
-algebraic closure `A` of `k(t)` and the three places `t = 0`, `t = 1` and `t = ∞`, this is the
-field `Ω` of the Galois-theoretic fundamental group of the projective line minus three points. -/
+/-- The *maximal subextension of $`A / F` unramified outside {lean}`S`*: the compositum of all
+finite separable subextensions of $`A / F` in which every place of {lean}`F` outside {lean}`S` is
+unramified. For an algebraic closure {lean}`A` of $`k(t)` and the three places $`t = 0`, $`t = 1`
+and $`t = \infty`, this is the field $`\Omega` of the Galois-theoretic fundamental group of the
+projective line minus three points. -/
 def maximalUnramifiedOutside (S : Set (Place k F)) : IntermediateField F A :=
   ⨆ E : {E : IntermediateField F A // E.IsUnramifiedOutside S}, (E : IntermediateField F A)
 
 variable (A) in
-/-- The maximal subextension unramified outside `S` is the compositum of the subextensions
-unramified outside `S`. -/
+/-- The maximal subextension unramified outside {lean}`S` is the compositum of the subextensions
+unramified outside {lean}`S`. -/
 theorem maximalUnramifiedOutside_def (S : Set (Place k F)) :
     maximalUnramifiedOutside A S =
       ⨆ E : {E : IntermediateField F A // E.IsUnramifiedOutside S}, (E : IntermediateField F A) :=
@@ -234,21 +246,22 @@ theorem maximalUnramifiedOutside_def (S : Set (Place k F)) :
 
 variable {S : Set (Place k F)} {E : IntermediateField F A}
 
-/-- A subextension unramified outside `S` lies in the maximal one. -/
+/-- A subextension unramified outside {lean}`S` lies in the maximal one. -/
 theorem _root_.IntermediateField.IsUnramifiedOutside.le_maximalUnramifiedOutside
     (h : E.IsUnramifiedOutside S) : E ≤ maximalUnramifiedOutside A S :=
   (maximalUnramifiedOutside_def A S).symm ▸
     le_iSup (fun E : {E : IntermediateField F A // E.IsUnramifiedOutside S} ↦
       (E : IntermediateField F A)) ⟨E, h⟩
 
-/-- **The maximal subextension unramified outside `S` grows with `S`.** -/
+/-- *The maximal subextension unramified outside {lean}`S` grows with {lean}`S`.* -/
 @[gcongr]
 theorem maximalUnramifiedOutside_mono {T : Set (Place k F)} (hST : S ⊆ T) :
     maximalUnramifiedOutside A S ≤ maximalUnramifiedOutside A T := by
   rw [maximalUnramifiedOutside_def A S]
   exact iSup_le fun E ↦ (E.property.mono_set hST).le_maximalUnramifiedOutside
 
-/-- A finite compositum of subextensions unramified outside `S` is unramified outside `S`. -/
+/-- A finite compositum of subextensions unramified outside {lean}`S` is unramified outside
+{lean}`S`. -/
 private theorem isUnramifiedOutside_finsetSup (hF : IsFunctionField k F)
     (s : Finset {E : IntermediateField F A // E.IsUnramifiedOutside S}) :
     (⨆ E ∈ s, (E : IntermediateField F A)).IsUnramifiedOutside S := by
@@ -256,8 +269,8 @@ private theorem isUnramifiedOutside_finsetSup (hF : IsFunctionField k F)
   exact Finset.sup_induction (p := (IntermediateField.IsUnramifiedOutside · S))
     (isUnramifiedOutside_bot hF S) (fun _ h₁ _ h₂ ↦ h₁.sup hF h₂) fun E _ ↦ E.property
 
-/-- **The finite subextensions of the maximal subextension unramified outside `S` are exactly
-the finite subextensions unramified outside `S`.** A finite subextension is finitely generated,
+/-- *The finite subextensions of the maximal subextension unramified outside {lean}`S` are exactly
+the finite subextensions unramified outside {lean}`S`.* A finite subextension is finitely generated,
 so if it lies in the compositum of the family it lies in a finite compositum of members. -/
 theorem le_maximalUnramifiedOutside_iff (hF : IsFunctionField k F) [FiniteDimensional F E] :
     E ≤ maximalUnramifiedOutside A S ↔ E.IsUnramifiedOutside S := by
@@ -267,14 +280,14 @@ theorem le_maximalUnramifiedOutside_iff (hF : IsFunctionField k F) [FiniteDimens
   obtain ⟨s, hs⟩ := (adjoin_finite_isCompactElement ht).exists_finset_of_le_iSup _ hE
   exact (isUnramifiedOutside_finsetSup hF s).mono hF hs
 
-/-- An element lies in the maximal subextension unramified outside `S` exactly when the
-subextension of `A / F` it generates is unramified outside `S`. -/
+/-- An element lies in the maximal subextension unramified outside {lean}`S` exactly when the
+subextension of $`A / F` it generates is unramified outside {lean}`S`. -/
 theorem mem_maximalUnramifiedOutside_iff (hF : IsFunctionField k F) {x : A} :
     x ∈ maximalUnramifiedOutside A S ↔ F⟮x⟯.IsUnramifiedOutside S := by
   have : FiniteDimensional F F⟮x⟯ := adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral x)
   rw [← adjoin_simple_le_iff, le_maximalUnramifiedOutside_iff hF]
 
-/-- The maximal subextension unramified outside `S` is separable, as a compositum of separable
+/-- The maximal subextension unramified outside {lean}`S` is separable, as a compositum of separable
 extensions. -/
 instance instIsSeparableMaximalUnramifiedOutside :
     Algebra.IsSeparable F (maximalUnramifiedOutside A S) := by
@@ -284,9 +297,9 @@ instance instIsSeparableMaximalUnramifiedOutside :
   rw [maximalUnramifiedOutside_def]
   infer_instance
 
-/-- **Every embedding of `A` into itself over `F` maps the maximal subextension unramified
-outside `S` into itself**, since it carries each subextension unramified outside `S` to an
-isomorphic one. -/
+/-- *Every embedding of {lean}`A` into itself over {lean}`F` maps the maximal subextension
+unramified outside {lean}`S` into itself*, since it carries each subextension unramified outside
+{lean}`S` to an isomorphic one. -/
 theorem map_maximalUnramifiedOutside_le (σ : A →ₐ[F] A) :
     (maximalUnramifiedOutside A S).map σ ≤ maximalUnramifiedOutside A S := by
   rw [maximalUnramifiedOutside_def, IntermediateField.map_iSup]
@@ -298,13 +311,14 @@ section Normal
 
 variable [Normal F A] {S : Set (Place k F)}
 
-/-- Over a normal extension `A / F`, the maximal subextension unramified outside `S` is normal. -/
+/-- Over a normal extension $`A / F`, the maximal subextension unramified outside {lean}`S` is
+normal. -/
 instance instNormalMaximalUnramifiedOutside :
     Normal F (maximalUnramifiedOutside A S) :=
   normal_iff_forall_map_le.mpr map_maximalUnramifiedOutside_le
 
-/-- **Over a normal extension `A / F`, the maximal subextension unramified outside `S` is a
-Galois extension of `F`.** Its Galois group, with the Krull topology, is a profinite group. -/
+/-- *Over a normal extension $`A / F`, the maximal subextension unramified outside {lean}`S` is a
+Galois extension of {lean}`F`.* Its Galois group, with the Krull topology, is a profinite group. -/
 instance instIsGaloisMaximalUnramifiedOutside :
     IsGalois F (maximalUnramifiedOutside A S) :=
   ⟨⟩
@@ -315,8 +329,9 @@ section Algebraic
 
 variable [Algebra.IsAlgebraic F A] {S : Set (Place k F)}
 
-/-- An intermediate field of the maximal subextension unramified outside `S`, regarded as a
-subextension of `A`, is unramified outside `S` exactly when it is finite over `F`. -/
+/-- An intermediate field of the maximal subextension unramified outside {lean}`S`, regarded as a
+subextension of {lean}`A`, is unramified outside {lean}`S` exactly when it is finite over {lean}`F`.
+-/
 theorem isUnramifiedOutside_lift_iff (hF : IsFunctionField k F)
     (E : IntermediateField F (maximalUnramifiedOutside A S)) :
     (lift E).IsUnramifiedOutside S ↔ FiniteDimensional F E := by
@@ -330,9 +345,9 @@ end Algebraic
 
 variable [Normal F A] {S : Set (Place k F)}
 
-/-- The finite Galois subextension of `A / F` cut out by an open normal subgroup of the Galois
-group of the maximal subextension unramified outside `S`: the fixed field of the subgroup,
-regarded as a subextension of `A`. -/
+/-- The finite Galois subextension of $`A / F` cut out by an open normal subgroup of the Galois
+group of the maximal subextension unramified outside {lean}`S`: the fixed field of the subgroup,
+regarded as a subextension of {lean}`A`. -/
 private def fixedFieldLift (hF : IsFunctionField k F)
     (U : OpenNormalSubgroup Gal(maximalUnramifiedOutside A S/F)) :
     {L : FiniteGaloisIntermediateField F A // L.toIntermediateField.IsUnramifiedOutside S} :=
@@ -349,7 +364,7 @@ private def fixedFieldLift (hF : IsFunctionField k F)
     (isUnramifiedOutside_lift_iff hF _).mpr h.left⟩
 
 /-- The open normal subgroup of the Galois group of the maximal subextension unramified outside
-`S` fixing a finite Galois subextension of `A / F` unramified outside `S`. -/
+{lean}`S` fixing a finite Galois subextension of $`A / F` unramified outside {lean}`S`. -/
 private def fixingOpenNormalSubgroup
     (E : {L : FiniteGaloisIntermediateField F A // L.toIntermediateField.IsUnramifiedOutside S}) :
     OpenNormalSubgroup Gal(maximalUnramifiedOutside A S/F) :=
@@ -363,9 +378,10 @@ private def fixingOpenNormalSubgroup
 
 namespace maximalUnramifiedOutside
 
-/-- **The open normal subgroups of the Galois group of the maximal subextension of `A / F`
-unramified outside `S` correspond to the finite Galois subextensions of `A / F` unramified outside
-`S`**: a subgroup is sent to its fixed field and a subextension to the subgroup fixing it. -/
+/-- *The open normal subgroups of the Galois group of the maximal subextension of $`A / F`
+unramified outside {lean}`S` correspond to the finite Galois subextensions of $`A / F` unramified
+outside {lean}`S`*: a subgroup is sent to its fixed field and a subextension to the subgroup fixing
+it. -/
 def openNormalSubgroupEquiv (hF : IsFunctionField k F) :
     OpenNormalSubgroup Gal(maximalUnramifiedOutside A S/F) ≃
       {L : FiniteGaloisIntermediateField F A // L.toIntermediateField.IsUnramifiedOutside S} where

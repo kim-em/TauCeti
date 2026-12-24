@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Algebraic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite descent in an algebraic constant extension
@@ -23,20 +26,21 @@ comparison theorems.
 
 ## Main results
 
-* `TauCeti.constantCompositum_eq_iSup_adjoin_finset`: a constant compositum is the supremum of
-  the composita obtained from finitely generated constant subfields.
-* `TauCeti.exists_finset_of_mem_constantCompositum`: one element of a constant compositum is
-  defined over finitely many constants.
-* `TauCeti.exists_finiteDimensional_constantSubfield_of_finset_subset_constantCompositum`: a
-  finite set in an algebraic constant compositum is defined over one finite constant subextension.
-* `TauCeti.exists_finiteDimensional_constantSubfield_of_fg_le_constantCompositum`: a finitely
-  generated intermediate field in the compositum descends to one finite constant subextension.
-* `TauCeti.exists_finiteDimensional_constantSubfield_of_finiteDimensional_le_constantCompositum`:
+* {forward}`TauCeti.constantCompositum_eq_iSup_adjoin_finset`: a constant compositum is the supremum
+  of the composita obtained from finitely generated constant subfields.
+* {forward}`TauCeti.exists_finset_of_mem_constantCompositum`: one element of a constant compositum
+  is defined over finitely many constants.
+* {forward}`TauCeti.exists_finiteDimensional_constantSubfield_of_finset_subset_constantCompositum`:
+  a finite set in an algebraic constant compositum is defined over one finite constant subextension.
+* {forward}`TauCeti.exists_finiteDimensional_constantSubfield_of_fg_le_constantCompositum`: a
+  finitely generated intermediate field in the compositum descends to one finite constant
+  subextension.
+* {forward}`TauCeti.exists_finiteDimensional_constantSubfield_of_finiteDimensional_le_constantCompositum`:
   a finite-dimensional intermediate field descends to one finite constant subextension.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6.
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6.
 -/
 
 public section
@@ -51,7 +55,7 @@ variable {k : Type u} {k' : Type u'} {F : Type v} {F' : Type v'}
 variable [Field k] [Field k'] [Field F] [Field F']
 variable [Algebra k k'] [Algebra k' F'] [Algebra F F']
 
-/-- Enlarging an intermediate field of constants enlarges its compositum with `F`. -/
+/-- Enlarging an intermediate field of constants enlarges its compositum with {lean}`F`. -/
 theorem constantCompositum_mono {L M : IntermediateField k k'} (h : L ≤ M) :
     constantCompositum F L F' ≤ constantCompositum F M F' := by
   rw [constantCompositum_def, constantCompositum_def]
@@ -59,8 +63,8 @@ theorem constantCompositum_mono {L M : IntermediateField k k'} (h : L ≤ M) :
   rintro _ ⟨c, rfl⟩
   exact ⟨⟨c, h c.property⟩, rfl⟩
 
-/-- **A constant compositum is the directed union of its finitely generated constant
-subextensions.**  No algebraicity hypothesis is needed for this lattice identity. -/
+/-- *A constant compositum is the directed union of its finitely generated constant
+subextensions.*  No algebraicity hypothesis is needed for this lattice identity. -/
 theorem constantCompositum_eq_iSup_adjoin_finset :
     constantCompositum F k' F' =
       ⨆ S : Finset k', constantCompositum F (IntermediateField.adjoin k (S : Set k')) F' := by
@@ -87,8 +91,9 @@ theorem constantCompositum_eq_iSup_adjoin_finset :
         (IntermediateField.adjoin k (S : Set k')) k' F' c,
         IntermediateField.algebraMap_apply]⟩
 
-/-- **An element of a constant compositum uses only finitely many constants.**  If `x` belongs to
-`F · k'`, there is a finite set `S ⊆ k'` such that `x` already belongs to `F · k(S)`. -/
+/-- *An element of a constant compositum uses only finitely many constants.* If {lean}`x` belongs to
+$`F \cdot k'`, there is a finite set $`S \subseteq k'` such that {lean}`x` already belongs to
+$`F \cdot k(S)`. -/
 theorem exists_finset_of_mem_constantCompositum {x : F'}
     (hx : x ∈ constantCompositum F k' F') :
     ∃ S : Finset k',
@@ -117,8 +122,8 @@ theorem exists_finset_of_mem_constantCompositum {x : F'}
     (IntermediateField.adjoin k (S : Set k')) k' F' d,
     IntermediateField.algebraMap_apply]
 
-/-- **One element in an algebraic constant compositum descends to a finite constant
-subextension.** -/
+/-- *One element in an algebraic constant compositum descends to a finite constant
+subextension.* -/
 theorem exists_finiteDimensional_constantSubfield_of_mem_constantCompositum
     [Algebra.IsAlgebraic k k'] {x : F'} (hx : x ∈ constantCompositum F k' F') :
     ∃ L : IntermediateField k k',
@@ -132,8 +137,8 @@ theorem exists_finiteDimensional_constantSubfield_of_mem_constantCompositum
       Algebra.IsIntegral.isIntegral c
   exact ⟨L, inferInstance, hxS⟩
 
-/-- **A finite set in an algebraic constant compositum descends simultaneously to one finite
-constant subextension.** -/
+/-- *A finite set in an algebraic constant compositum descends simultaneously to one finite
+constant subextension.* -/
 theorem exists_finiteDimensional_constantSubfield_of_finset_subset_constantCompositum
     [Algebra.IsAlgebraic k k'] (S : Finset F')
     (hS : ∀ x ∈ S, x ∈ constantCompositum F k' F') :
@@ -159,10 +164,10 @@ theorem exists_finiteDimensional_constantSubfield_of_finset_subset_constantCompo
       · exact constantCompositum_mono (F := F) (F' := F') le_sup_left hxL
       · exact constantCompositum_mono (F := F) (F' := F') le_sup_right (hSM y hy)
 
-/-- **A finitely generated field inside an algebraic constant compositum descends to a finite
-constant subextension.**  This packages simultaneous finite descent in the form used for finite
-algebraic data: if `E / F` is generated by finitely many elements and `E ⊆ F · k'`, then some
-finite-dimensional `L / k` satisfies `E ⊆ F · L`. -/
+/-- *A finitely generated field inside an algebraic constant compositum descends to a finite
+constant subextension.* This packages simultaneous finite descent in the form used for finite
+algebraic data: if $`E / F` is generated by finitely many elements and $`E \subseteq F \cdot k'`,
+then some finite-dimensional $`L / k` satisfies $`E \subseteq F \cdot L`. -/
 theorem exists_finiteDimensional_constantSubfield_of_fg_le_constantCompositum
     [Algebra.IsAlgebraic k k'] {E : IntermediateField F F'} (hE : E.FG)
     (hle : E ≤ constantCompositum F k' F') :
@@ -181,10 +186,10 @@ theorem exists_finiteDimensional_constantSubfield_of_fg_le_constantCompositum
   rw [← hS, IntermediateField.adjoin_le_iff]
   exact hSL
 
-/-- **A finite-dimensional field inside an algebraic constant compositum descends to a finite
-constant subextension.**  This is the direct interface for finite algebraic data: if `E / F` is
-finite-dimensional and `E ⊆ F · k'`, then some finite-dimensional `L / k` satisfies
-`E ⊆ F · L`. -/
+/-- *A finite-dimensional field inside an algebraic constant compositum descends to a finite
+constant subextension.*  This is the direct interface for finite algebraic data: if $`E / F` is
+finite-dimensional and $`E \subseteq F \cdot k'`, then some finite-dimensional $`L / k` satisfies
+$`E \subseteq F \cdot L`. -/
 theorem
     exists_finiteDimensional_constantSubfield_of_finiteDimensional_le_constantCompositum
     [Algebra.IsAlgebraic k k'] {E : IntermediateField F F'} [FiniteDimensional F E]

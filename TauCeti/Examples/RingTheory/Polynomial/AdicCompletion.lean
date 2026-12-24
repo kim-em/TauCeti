@@ -11,12 +11,14 @@ import Mathlib.Algebra.CharP.Two
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficient change on adic completions of polynomial rings
 
-Over `𝔽_2` the polynomial `X - 1` is `X + 1`, so reduction modulo two maps the `(X - 1)`-adic
-completion of `ℤ[X]` to the `(X + 1)`-adic completion of `𝔽_2[X]`. This map sends `X - 1` to
-`X + 1` and kills `2`.
+Over $`\mathbb{F}_2` the polynomial $`X - 1` is $`X + 1`, so reduction modulo two maps the
+$`(X - 1)`-adic completion of $`\mathbb{Z}[X]` to the $`(X + 1)`-adic completion of
+$`\mathbb{F}_2[X]`. This map sends $`X - 1` to $`X + 1` and kills $`2`.
 -/
 
 public section

@@ -7,10 +7,12 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.Extension
 
+set_option doc.verso true
+
 /-!
 # Residue extensions under completion
 
-For a place `P'` of an integral extension `F' / F`, completion identifies not only
+For a place $`P'` of an integral extension $`F' / F`, completion identifies not only
 its residue field and the residue field of the place below, but also the embedding
 between them. The two completion isomorphisms form a commutative square with the
 original and completed residue embeddings.
@@ -21,16 +23,17 @@ on the fields or their residues is needed. In particular, the degree here includ
 any inseparable factor; this is the residue degree occurring in local different
 and discriminant formulas.
 
-The algebra structure of the completed valuation-ring extension is explicit, as
-in `TauCeti.Place.completionIntegersExtensionAlgebra`. This is the intrinsic-place
-counterpart of `IsDedekindDomain.HeightOneSpectrum.algebraMap_residueFieldEquivAdicCompletion`
-and `IsDedekindDomain.HeightOneSpectrum.finrank_residueField_adicCompletion`: it uses
-the chosen place completions directly, without choosing affine models or identifying
-them with adic completions.
+The algebra structure of the completed valuation-ring extension is explicit, as in
+{name}`TauCeti.Place.completionIntegersExtensionAlgebra`. This is the intrinsic-place counterpart of
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.InertiaDegree")}`IsDedekindDomain.HeightOneSpectrum.algebraMap_residueFieldEquivAdicCompletion`
+and
+{name (scope := "TauCeti.RingTheory.DedekindDomain.AdicValuation.InertiaDegree")}`IsDedekindDomain.HeightOneSpectrum.finrank_residueField_adicCompletion`:
+it uses the chosen place completions directly, without choosing affine models or identifying them
+with adic completions.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter II, §3.
+* J.-P. Serre, _Local Fields_, Chapter II, §3.
 -/
 
 public section

@@ -8,19 +8,21 @@ module
 public import TauCeti.FieldTheory.FunctionField.Automorphism.Rigidity
 public import Mathlib.Data.Fintype.Perm
 
+set_option doc.verso true
+
 /-!
 # Finite automorphism groups from invariant places
 
-A finite, automorphism-invariant set of sufficiently many rational places detects every
-automorphism of a function field. Restricting the action to this set embeds the full
-automorphism group in its symmetric group, and in particular makes it finite. This is the
-group-theoretic step in the Weierstrass-point argument for finiteness of the automorphism
-group in genus at least two. The finite invariant set is an explicit input; for the Weierstrass
-points it is supplied in `TauCeti.finite_algEquiv_of_not_isHyperellipticFunctionField`.
+A finite, automorphism-invariant set of sufficiently many rational places detects every automorphism
+of a function field. Restricting the action to this set embeds the full automorphism group in its
+symmetric group, and in particular makes it finite. This is the group-theoretic step in the
+Weierstrass-point argument for finiteness of the automorphism group in genus at least two. The
+finite invariant set is an explicit input; for the Weierstrass points it is supplied in
+{name (scope := "TauCeti.FieldTheory.FunctionField.Automorphism.HigherGenus")}`TauCeti.finite_algEquiv_of_not_isHyperellipticFunctionField`.
 
 ## References
 
-* G. D. Villa Salvador, *Topics in the Theory of Algebraic Function Fields*, Birkhäuser,
+* G. D. Villa Salvador, _Topics in the Theory of Algebraic Function Fields_, Birkhäuser,
   2006, Chapter 9.
 -/
 
@@ -35,8 +37,8 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 variable {G : Type*} [Group G] (φ : G →* (F ≃ₐ[k] F))
 
 /-- Restricting the action on places to an invariant finite set gives an action by permutations of
-that set, along a homomorphism `φ` into the automorphism group. Taking `φ` to be the identity gives
-the action of the automorphism group itself. -/
+that set, along a homomorphism {lean}`φ` into the automorphism group. Taking {lean}`φ` to be the
+identity gives the action of the automorphism group itself. -/
 noncomputable def placePermHomOfInvariant {S : Finset (Place k F)}
     (hS : ∀ (g : G) (P : Place k F), P ∈ S → φ g • P ∈ S) :
     G →* Equiv.Perm S where
@@ -68,8 +70,8 @@ noncomputable def placePermHomOfInvariant {S : Finset (Place k F)}
     (hS : ∀ (g : G) (P : Place k F), P ∈ S → φ g • P ∈ S) (g : G) (P : S) :
     (((placePermHomOfInvariant φ hS g).symm) P).val = (φ g)⁻¹ • P.val := (rfl)
 
-/-- **An invariant set of at least `2g + 3` rational places detects the kernel**: an element acting
-trivially on the set already acts trivially on `F`. -/
+/-- *An invariant set of at least $`2g + 3` rational places detects the kernel*: an element acting
+trivially on the set already acts trivially on {lean}`F`. -/
 theorem ker_placePermHomOfInvariant_le (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (S : Finset (Place k F))
     (hS : ∀ (g : G) (P : Place k F), P ∈ S → φ g • P ∈ S)
@@ -83,7 +85,7 @@ theorem ker_placePermHomOfInvariant_le (hF : IsFunctionField k F)
   have h := congrArg (fun e : Equiv.Perm S ↦ (e ⟨P, hP⟩).val) hg
   simpa using h
 
-/-- The restricted action is faithful when the invariant set contains at least `2g + 3`
+/-- The restricted action is faithful when the invariant set contains at least $`2g + 3`
 rational places. -/
 theorem placePermHomOfInvariant_injective (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (S : Finset (Place k F))
@@ -94,7 +96,7 @@ theorem placePermHomOfInvariant_injective (hF : IsFunctionField k F)
   rw [← MonoidHom.ker_eq_bot_iff, ← le_bot_iff]
   simpa using ker_placePermHomOfInvariant_le (MonoidHom.id (F ≃ₐ[k] F)) hF hex S hS hrat hcard
 
-/-- An invariant set of at least `2g + 3` rational places forces the full automorphism
+/-- An invariant set of at least $`2g + 3` rational places forces the full automorphism
 group to be finite. -/
 theorem finite_algEquiv_of_invariant_rational_places (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (S : Finset (Place k F))

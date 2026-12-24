@@ -7,39 +7,45 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.HolomorphyRing.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphy rings in an extension: `𝒪'_P` is the integral closure of `𝒪_P`
+# Holomorphy rings in an extension: $`\mathcal{O}'_P` is the integral closure of $`\mathcal{O}_P`
 
-Let `F' / k'` be an extension of the algebraic function field `F / k`, integral both on the
-constants and on the functions. Every place `P'` of `F' / k'` restricts to a place
-`P'.restrict k F` of `F / k` (`TauCeti.Place.restrict`), and at a single place `P` the integral
-closure `𝒪'_P` of `𝒪_P` in `F'` is already known to be the intersection of the valuation rings
-of the fibre over `P` (`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`). This file
-extends that computation from one place to a set of them: for a set `S` of places of `F / k`, the
-intersection of the valuation rings `𝒪_{P'}` over the places `P'` lying over `S` is the integral
-closure of the holomorphy ring `𝒪_S = ⋂_{P ∈ S} 𝒪_P` in `F'`. So integrality over an arbitrary
-holomorphy ring is regularity above its defining set of places.
+Let $`F' / k'` be an extension of the algebraic function field $`F / k`, integral both on the
+constants and on the functions. Every place $`P'` of $`F' / k'` restricts to a place
+{name}`TauCeti.Place.restrict` applied to $`P'`, $`k` and $`F` of $`F / k`
+({name}`TauCeti.Place.restrict`), and at a single place $`P` the integral closure $`\mathcal{O}'_P`
+of $`\mathcal{O}_P` in $`F'` is already known to be the intersection of the valuation rings of the
+fibre over $`P` ({name}`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`). This file
+extends that computation from one place to a set of them: for a set $`S` of places of $`F / k`, the
+intersection of the valuation rings $`\mathcal{O}_{P'}` over the places $`P'` lying over $`S` is the
+integral closure of the holomorphy ring $`\mathcal{O}_S = \bigcap_{P \in S} \mathcal{O}_P` in $`F'`.
+So integrality over an arbitrary holomorphy ring is regularity above its defining set of places.
 
-It also reads the fibre back off the integral closure: the places of `F' / k'` at which every
-function of `𝒪'_P` is regular are exactly the places over `P`, and likewise over a set.
+It also reads the fibre back off the integral closure: the places of $`F' / k'` at which every
+function of $`\mathcal{O}'_P` is regular are exactly the places over $`P`, and likewise over a set.
 
 ## Main results
 
-* `TauCeti.coe_holomorphyRing_setOf_restrict_mem` and
-  `TauCeti.mem_holomorphyRing_setOf_restrict_mem_iff_isIntegral`: the holomorphy ring of the
-  places lying over `S` is the integral closure of `𝒪_S` in `F'`, in set and membership form.
-* `TauCeti.coe_integralClosure_integers_subset_integers_iff`: the places of `F' / k'` at which
-  every function of `𝒪'_P` is regular are exactly the places over `P`, so `𝒪'_P` remembers the
-  fibre; `TauCeti.coe_integralClosure_holomorphyRing_subset_integers_iff` is the version over a
+* {forward}`TauCeti.coe_holomorphyRing_setOf_restrict_mem` and
+  {forward}`TauCeti.mem_holomorphyRing_setOf_restrict_mem_iff_isIntegral`: the holomorphy ring of
+  the places lying over $`S` is the integral closure of $`\mathcal{O}_S` in $`F'`, in set and
+  membership form.
+* {forward}`TauCeti.coe_integralClosure_integers_subset_integers_iff`: the places of $`F' / k'` at
+  which every function of $`\mathcal{O}'_P` is regular are exactly the places over $`P`, so
+  $`\mathcal{O}'_P` remembers the fibre;
+  {forward}`TauCeti.coe_integralClosure_holomorphyRing_subset_integers_iff` is the version over a
   set of places.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Sections III.2 and III.3.  The description of the integral closure of `𝒪_P` in `F'` as the
-  intersection of the valuation rings of the places over `P` is the opening result of
-  Section III.3, on which its local integral bases rest.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009, Sections
+  III.2 and III.3. The description of the integral closure of $`\mathcal{O}_P` in $`F'` as the
+  intersection of the valuation rings of the places over $`P` is the opening result of Section
+  III.3, on which its local integral bases rest.
 -/
 
 public section
@@ -58,11 +64,11 @@ section Engine
 
 variable (k F)
 
-/-- **Separating a non-integral function by a place.** If `z : F'` is not integral over a
-`k`-algebra `R` acting on `F'` through `F`, there is a place `P'` of `F' / k'` at which `z` is
-irregular while every function of `R` is regular at the place of `F / k` below `P'`. This
-separation statement extends the one-place integral-closure criterion to arbitrary holomorphy
-rings. -/
+/-- *Separating a non-integral function by a place.* If $`z : F'` is not integral over a
+{lean}`k`-algebra {lean}`R` acting on {lean}`F'` through {lean}`F`, there is a place $`P'` of
+$`F' / k'` at which {lean}`z` is irregular while every function of {lean}`R` is regular at the place
+of $`F / k` below $`P'`. This separation statement extends the one-place integral-closure criterion
+to arbitrary holomorphy rings. -/
 private theorem exists_place_of_not_isIntegral (hF' : IsFunctionField k' F')
     {R : Type*} [CommRing R] [Algebra k R] [Algebra R F] [Algebra R F']
     [IsScalarTower k R F'] [IsScalarTower R F F'] {z : F'} (hz : ¬ IsIntegral R z) :
@@ -84,9 +90,9 @@ end Engine
 
 /-! ### The integral closure of a holomorphy ring -/
 
-/-- **The integral closure of a holomorphy ring**, over a set of places: a function of `F'` is
-regular at every place of `F' / k'` lying over `S` exactly when it is integral over the holomorphy
-ring `𝒪_S` (Stichtenoth, Section III.3). -/
+/-- *The integral closure of a holomorphy ring*, over a set of places: a function of {lean}`F'` is
+regular at every place of $`F' / k'` lying over {lean}`S` exactly when it is integral over the
+holomorphy ring $`\mathcal{O}_S` (Stichtenoth, Section III.3). -/
 theorem mem_holomorphyRing_setOf_restrict_mem_iff_isIntegral (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') {S : Set (Place k F)} {z : F'} :
     z ∈ holomorphyRing {P' : Place k' F' | P'.restrict k F ∈ S} ↔
@@ -100,9 +106,9 @@ theorem mem_holomorphyRing_setOf_restrict_mem_iff_isIntegral (hF : IsFunctionFie
     rw [IsScalarTower.algebraMap_apply ↥(holomorphyRing S) F F']
     exact (Place.mem_integers_restrict_iff k F P' _).mp (mem_holomorphyRing_iff.mp r.property _ hP')
 
-/-- **The integral closure of a holomorphy ring**, over a set of places: the holomorphy ring of
-the places of `F' / k'` lying over `S` is the integral closure of `𝒪_S` in `F'` (Stichtenoth,
-Section III.3). -/
+/-- *The integral closure of a holomorphy ring*, over a set of places: the holomorphy ring of the
+places of $`F' / k'` lying over {lean}`S` is the integral closure of $`\mathcal{O}_S` in {lean}`F'`
+(Stichtenoth, Section III.3). -/
 theorem coe_holomorphyRing_setOf_restrict_mem (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (S : Set (Place k F)) :
     (holomorphyRing {P' : Place k' F' | P'.restrict k F ∈ S} : Set F') =
@@ -111,9 +117,9 @@ theorem coe_holomorphyRing_setOf_restrict_mem (hF : IsFunctionField k F)
 
 /-! ### Recovering the fibre from the integral closure -/
 
-/-- The places of `F' / k'` at which every function of the integral closure of `𝒪_S` is regular
-are exactly the places lying over `S` (Stichtenoth, Corollary 3.2.8 read through the theorem
-above). -/
+/-- The places of $`F' / k'` at which every function of the integral closure of $`\mathcal{O}_S` is
+regular are exactly the places lying over {lean}`S` (Stichtenoth, Corollary 3.2.8 read through the
+theorem above). -/
 @[simp]
 theorem coe_integralClosure_holomorphyRing_subset_integers_iff (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (S : Set (Place k F)) (P' : Place k' F') :
@@ -121,10 +127,11 @@ theorem coe_integralClosure_holomorphyRing_subset_integers_iff (hF : IsFunctionF
   rw [← coe_holomorphyRing_setOf_restrict_mem hF hF' S,
     coe_holomorphyRing_subset_integers_iff hF', Set.mem_ofPred_eq]
 
-/-- The places of `F' / k'` at which every function of `𝒪'_P` is regular are exactly the places
-lying over `P`, so the fibre over `P` is recovered from `𝒪'_P` (Stichtenoth, Corollary 3.2.8 read
-through `TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`).  Unlike the version over
-a set of places, this needs no hypothesis on `F / k`. -/
+/-- The places of $`F' / k'` at which every function of $`\mathcal{O}'_P` is regular are exactly the
+places lying over {lean}`P`, so the fibre over {lean}`P` is recovered from $`\mathcal{O}'_P`
+(Stichtenoth, Corollary 3.2.8 read through
+{name}`TauCeti.Place.isIntegral_iff_forall_restrict_eq_mem_integers`). Unlike the version over a set
+of places, this needs no hypothesis on $`F / k`. -/
 @[simp]
 theorem coe_integralClosure_integers_subset_integers_iff (hF' : IsFunctionField k' F')
     (P : Place k F) (P' : Place k' F') :
@@ -143,16 +150,17 @@ section Map
 variable {S : Set (Place k F)} {S' : Set (Place k' F')}
 
 omit [Algebra.IsIntegral k k'] in
-/-- If every place of `S'` lies over a place of `S`, then `F → F'` sends functions regular on `S`
-to functions regular on `S'`. -/
+/-- If every place of {lean}`S'` lies over a place of {lean}`S`, then $`F \to F'` sends functions
+regular on {lean}`S` to functions regular on {lean}`S'`. -/
 theorem algebraMap_mem_holomorphyRing (hS : ∀ P' ∈ S', P'.restrict k F ∈ S) {z : F}
     (hz : z ∈ holomorphyRing S) : algebraMap F F' z ∈ holomorphyRing S' :=
   mem_holomorphyRing_iff.mpr fun P' hP' ↦
     (Place.mem_integers_restrict_iff k F P' z).mp (mem_holomorphyRing_iff.mp hz _ (hS P' hP'))
 
 omit [Algebra.IsIntegral k k'] in
-/-- **The map of holomorphy rings induced by `F → F'`**: if every place of `S'` lies over a place
-of `S`, then `F → F'` restricts to a ring homomorphism `𝒪_S → 𝒪_{S'}`. -/
+/-- *The map of holomorphy rings induced by $`F \to F'`*: if every place of {lean}`S'` lies over a
+place of {lean}`S`, then $`F \to F'` restricts to a ring homomorphism
+$`\mathcal{O}_S \to \mathcal{O}_{S'}`. -/
 noncomputable def holomorphyRingMap (hS : ∀ P' ∈ S', P'.restrict k F ∈ S) :
     holomorphyRing S →+* holomorphyRing S' :=
   ((algebraMap F F').comp (holomorphyRing S).val.toRingHom).codRestrict _ fun z ↦
@@ -165,7 +173,7 @@ theorem coe_holomorphyRingMap_apply (hS : ∀ P' ∈ S', P'.restrict k F ∈ S)
   (rfl)
 
 omit [Algebra.IsIntegral k k'] in
-/-- The map of holomorphy rings induced by `F → F'` is injective. -/
+/-- The map of holomorphy rings induced by $`F \to F'` is injective. -/
 theorem holomorphyRingMap_injective (hS : ∀ P' ∈ S', P'.restrict k F ∈ S) :
     Function.Injective (holomorphyRingMap hS) := fun _ _ h ↦
   Subtype.ext ((algebraMap F F').injective (by simpa using congrArg Subtype.val h))

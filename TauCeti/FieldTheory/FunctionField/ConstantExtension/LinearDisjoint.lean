@@ -12,47 +12,54 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.FieldTheory.RatFunc.Map
 import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees and bases after a linearly disjoint extension of constants
 
-Let `F' = F · k'` in a common overfield, with `F` and `k'` linearly disjoint over `k`.
-For every intermediate field `C` of `F/k` with `F/C` algebraic, a `C`-basis of `F` remains a
-basis of `F'` over `k' · C`. In particular, `[F' : k'(x)] = [F : k(x)]` for every `x ∈ F`, and
-when `F` and `F'` carry compatible algebras over `RatFunc k` and `RatFunc k'`, linear independence
-over `RatFunc k`, bases of algebraic extensions `F / RatFunc k`, and the degree
-`[F : RatFunc k]` all persist over `RatFunc k'`.
-The extension `k'/k` can be transcendental; no perfectness or exact-constants hypothesis
-is needed once linear disjointness is supplied.
+Let $`F' = F \cdot k'` in a common overfield, with $`F` and $`k'` linearly disjoint over $`k`. For
+every intermediate field $`C` of $`F/k` with $`F/C` algebraic, a $`C`-basis of $`F` remains a basis
+of $`F'` over $`k' \cdot C`. In particular, $`[F' : k'(x)] = [F : k(x)]` for every $`x \in F`, and
+when $`F` and $`F'` carry compatible algebras over $`\operatorname{RatFunc}(k)` and
+$`\operatorname{RatFunc}(k')`, linear independence over $`\operatorname{RatFunc}(k)`, bases of
+algebraic extensions $`F / \operatorname{RatFunc}(k)`, and the degree
+$`[F : \operatorname{RatFunc}(k)]` all persist over $`\operatorname{RatFunc}(k')`. The extension
+$`k'/k` can be transcendental; no perfectness or exact-constants hypothesis is needed once linear
+disjointness is supplied.
 
 Linear independence is transported by
-`IntermediateField.LinearDisjoint.linearIndependent_adjoin_algebraMap_comp`.
-Spanning uses algebraicity of `F/C`: adjoining the algebraic image of `F` to `k' · C`
+{name}`IntermediateField.LinearDisjoint.linearIndependent_adjoin_algebraMap_comp`.
+Spanning uses algebraicity of $`F/C`: adjoining the algebraic image of $`F` to $`k' \cdot C`
 already gives the whole field compositum. A transcendental element also remains
 transcendental, so a linearly disjoint extension of constants of a one-variable function
 field is again a one-variable function field. Conversely, preserving the finite degree over
-a shared transcendental parameter `x` (or over `k(t)`) recovers linear disjointness.
+a shared transcendental parameter $`x` (or over $`k(t)`) recovers linear disjointness.
 
 ## Main definitions and results
 
-* `TauCeti.constantExtensionBasisOfLinearDisjoint` and `TauCeti.constantExtensionRatFuncBasis`:
-  transport a basis over `C` or over `RatFunc k` along a linearly disjoint constant extension,
-  together with `TauCeti.constantExtensionRatFuncBasis_repr_algebraMap`.
-* `IntermediateField.LinearDisjoint.linearIndependent_ratFunc_algebraMap_comp`: linearly disjoint
-  extensions preserve linear independence over `RatFunc`.
-* `TauCeti.finrank_over_adjoin_simple_eq_of_linearDisjoint` and
-  `TauCeti.finrank_ratFunc_eq_of_linearDisjoint`: preserve the degree over `k(x)` and `RatFunc k`.
-* `TauCeti.IsFunctionField.of_constantCompositum_eq_top_of_linearDisjoint`: preserve the
+* {forward}`TauCeti.constantExtensionBasisOfLinearDisjoint` and
+  {forward}`TauCeti.constantExtensionRatFuncBasis`: transport a basis over $`C` or over
+  the rational function field $`k(t)` ({name}`RatFunc`) along a linearly disjoint constant
+  extension, together with
+  {forward}`TauCeti.constantExtensionRatFuncBasis_repr_algebraMap`.
+* {forward}`IntermediateField.LinearDisjoint.linearIndependent_ratFunc_algebraMap_comp`: linearly
+  disjoint extensions preserve linear independence over {name}`RatFunc`.
+* {forward}`TauCeti.finrank_over_adjoin_simple_eq_of_linearDisjoint` and
+  {forward}`TauCeti.finrank_ratFunc_eq_of_linearDisjoint`: preserve the degree over $`k(x)` and
+  over $`k(t)` ({name}`RatFunc`).
+* {forward}`TauCeti.IsFunctionField.of_constantCompositum_eq_top_of_linearDisjoint`: preserve the
   one-variable function-field property under an arbitrary linearly disjoint extension of constants.
-* `TauCeti.linearDisjoint_of_transcendental_of_finrank_eq` and
-  `TauCeti.linearDisjoint_of_finrank_ratFunc_eq`: degree preservation over a shared parameter or
-  `k(t)` implies linear disjointness of constants.
+* {forward}`TauCeti.linearDisjoint_of_transcendental_of_finrank_eq` and
+  {forward}`TauCeti.linearDisjoint_of_finrank_ratFunc_eq`: degree preservation over a shared
+  parameter or $`k(t)` implies linear disjointness of constants.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
   Proposition 3.6.1(c), for the algebraic constant-extension specialization.
-* S. Lang, *Algebra*, the theory of linearly disjoint field extensions.
+* S. Lang, _Algebra_, the theory of linearly disjoint field extensions.
 -/
 
 public section
@@ -68,8 +75,8 @@ variable [Field k] [Field k'] [Field F] [Field F']
 variable [Algebra k k'] [Algebra k F] [Algebra k F'] [Algebra k' F'] [Algebra F F']
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
-/-- A basis of an algebraic extension `F/C` stays a basis over `k' · C` in the linearly disjoint
-constant compositum `F' = F · k'`. The constants `k'/k` need not be algebraic. -/
+/-- A basis of an algebraic extension $`F/C` stays a basis over $`k' \cdot C` in the linearly
+disjoint constant compositum $`F' = F \cdot k'`. The constants $`k'/k` need not be algebraic. -/
 noncomputable def constantExtensionBasisOfLinearDisjoint
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F k' F' = ⊤) (C : IntermediateField k F)
@@ -88,7 +95,7 @@ theorem constantExtensionBasisOfLinearDisjoint_apply
   Module.Basis.mk_apply _ _ i
 
 /-- An arbitrary linearly disjoint extension of constants preserves the degree over a
-simple intermediate field: `[F · k' : k'(x)] = [F : k(x)]`. -/
+simple intermediate field: $`[F \cdot k' : k'(x)] = [F : k(x)]`. -/
 theorem finrank_over_adjoin_simple_eq_of_linearDisjoint
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F k' F' = ⊤) (x : F) :
@@ -121,7 +128,7 @@ theorem IsFunctionField.of_constantCompositum_eq_top_of_linearDisjoint
   have := finiteDimensional_adjoin_simple_of_constantCompositum_eq_top (k := k) h x
   exact (H.transcendental_algebraMap hx).isFunctionField_adjoin.finite_extension
 
-/-- **Linear disjointness over a shared parameter from degree preservation.** -/
+/-- *Linear disjointness over a shared parameter from degree preservation.* -/
 theorem linearDisjoint_of_transcendental_of_finrank_eq (h : constantCompositum F k' F' = ⊤) {x : F}
     (hx' : Transcendental k' (algebraMap F F' x)) [FiniteDimensional k⟮x⟯ F]
     (hn : Module.finrank k'⟮algebraMap F F' x⟯ F' = Module.finrank k⟮x⟯ F) :
@@ -138,7 +145,7 @@ section RatFunc
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
   [Algebra (RatFunc k') F'] [IsScalarTower k' (RatFunc k') F']
 
-/-- **Degree preservation over `k(t)` implies linear disjointness of constants.** -/
+/-- *Degree preservation over $`k(t)` implies linear disjointness of constants.* -/
 theorem linearDisjoint_of_finrank_ratFunc_eq [FiniteDimensional (RatFunc k) F]
     (h : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -154,11 +161,11 @@ theorem linearDisjoint_of_finrank_ratFunc_eq [FiniteDimensional (RatFunc k) F]
   refine linearDisjoint_of_transcendental_of_finrank_eq h hx' ?_
   rw [hX, finrank_adjoin_algebraMap_X, finrank_adjoin_algebraMap_X, hn]
 
-/-- **Linearly disjoint extensions preserve linear independence over `RatFunc`**: if the images of
-`k'` and `F` in `F'` are linearly disjoint over `k` and `RatFunc.X` acts compatibly on `F` and
-`F'`, then any `RatFunc k`-linearly independent family in `F` maps to a `RatFunc k'`-linearly
-independent family in `F'`. Neither algebraicity of `k' / k` nor algebraicity of `F / RatFunc k`
-is required. -/
+/-- *Linearly disjoint extensions preserve linear independence over {name}`RatFunc`*: if the images
+of {lean}`k'` and {lean}`F` in {lean}`F'` are linearly disjoint over {lean}`k` and {name}`RatFunc.X`
+acts compatibly on {lean}`F` and {lean}`F'`, then any {lean}`RatFunc k`-linearly independent family
+in {lean}`F` maps to a {lean}`RatFunc k'`-linearly independent family in {lean}`F'`. Neither
+algebraicity of $`k' / k` nor algebraicity of $`F / \operatorname{RatFunc}(k)` is required. -/
 theorem _root_.IntermediateField.LinearDisjoint.linearIndependent_ratFunc_algebraMap_comp
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -176,10 +183,11 @@ theorem _root_.IntermediateField.LinearDisjoint.linearIndependent_ratFunc_algebr
     (adjoinRangeAlgEquivRatFunc hX) (.id F') (adjoinRangeAlgEquivRatFunc hX).surjective
     Function.injective_id fun r m ↦ (adjoinRangeAlgEquivRatFunc_smul hX r m).symm
 
-/-- **Transport of a `RatFunc k`-basis along a linearly disjoint extension of constants.**
-If `F' = F · k'` linearly disjointly over `k`, `F / RatFunc k` is algebraic, and the rational
-variable `X` acts compatibly on `F` and `F'`, any `RatFunc k`-basis of `F` maps to a
-`RatFunc k'`-basis of `F'`. The constant extension `k' / k` may be transcendental. -/
+/-- *Transport of a {lean}`RatFunc k`-basis along a linearly disjoint extension of constants.* If
+$`F' = F \cdot k'` linearly disjointly over {lean}`k`, $`F / \operatorname{RatFunc}(k)` is
+algebraic, and the rational variable $`X` acts compatibly on {lean}`F` and {lean}`F'`, any
+{lean}`RatFunc k`-basis of {lean}`F` maps to a {lean}`RatFunc k'`-basis of {lean}`F'`. The constant
+extension $`k' / k` may be transcendental. -/
 noncomputable def constantExtensionRatFuncBasis
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F k' F' = ⊤)
@@ -196,7 +204,8 @@ noncomputable def constantExtensionRatFuncBasis
       (fun _ _ ↦ by simp))).mapCoeffs
     (adjoinRangeAlgEquivRatFunc hX).toRingEquiv (fun _ _ ↦ by simp)
 
-/-- The transported `RatFunc k'`-basis consists of the images of the original basis vectors. -/
+/-- The transported {lean}`RatFunc k'`-basis consists of the images of the original basis vectors.
+-/
 @[simp]
 theorem constantExtensionRatFuncBasis_apply
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
@@ -207,10 +216,10 @@ theorem constantExtensionRatFuncBasis_apply
     constantExtensionRatFuncBasis H h hX b i = algebraMap F F' (b i) := by
   simp [constantExtensionRatFuncBasis]
 
-/-- **Linearly disjoint constant extensions preserve degree over the rational function field.**
-If `F' = F · k'` linearly disjointly over `k` and `X` acts compatibly on `F` and `F'`, then
-`[F' : RatFunc k'] = [F : RatFunc k]`. Unlike
-`TauCeti.finrank_ratFunc_eq_of_constantCompositum_eq_top`, the extension `k' / k` may be
+/-- *Linearly disjoint constant extensions preserve degree over the rational function field.* If
+$`F' = F \cdot k'` linearly disjointly over {lean}`k` and $`X` acts compatibly on {lean}`F` and
+{lean}`F'`, then $`[F' : \operatorname{RatFunc}(k')] = [F : \operatorname{RatFunc}(k)]`. Unlike
+{name}`TauCeti.finrank_ratFunc_eq_of_constantCompositum_eq_top`, the extension $`k' / k` may be
 transcendental or inseparable once linear disjointness holds. -/
 theorem finrank_ratFunc_eq_of_linearDisjoint
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
@@ -221,8 +230,8 @@ theorem finrank_ratFunc_eq_of_linearDisjoint
   rw [← finrank_adjoin_algebraMap_X (k := k') (F := F'), ← hX,
     finrank_over_adjoin_simple_eq_of_linearDisjoint H h, finrank_adjoin_algebraMap_X]
 
-/-- The coordinates of an element of `F` in `constantExtensionRatFuncBasis` are the images of its
-coordinates over `RatFunc k`. -/
+/-- The coordinates of an element of {lean}`F` in {name}`constantExtensionRatFuncBasis` are the
+images of its coordinates over {lean}`RatFunc k`. -/
 @[simp]
 theorem constantExtensionRatFuncBasis_repr_algebraMap
     [Algebra (RatFunc k) (RatFunc k')] [IsScalarTower k (RatFunc k) (RatFunc k')]

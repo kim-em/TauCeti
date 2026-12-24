@@ -16,38 +16,47 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.Basic
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilocal decomposition, norm, and trace at a completed place
 
-Let `F' / F` be a finite extension, `P` a place of `F / k`, and `P'` run over the finitely many
-places of `F' / k'` lying over `P`. Each completion `F̂'_{P'}` is a finite extension of the
-completion `F̂_P` (`TauCeti.Place.finrank_completion`), and the diagonal map
-`F' → ∏_{P' ∣ P} F̂'_{P'}` compares the scalar extension of `F'` to `F̂_P` with the product of
-completed extensions above `P`. No finiteness, compactness, or separability hypothesis on the
-residue fields is needed.
+Let $`F' / F` be a finite extension, $`P` a place of $`F / k`, and $`P'` run over the finitely many
+places of $`F' / k'` lying over $`P`. Each completion $`\hat{F}'_{P'}` is a finite extension of the
+completion $`\hat{F}_P` ({name}`TauCeti.Place.finrank_completion`), and the diagonal map
+$`F' \to \prod_{P' \mid P} \hat{F}'_{P'}` compares the scalar extension of $`F'` to $`\hat{F}_P`
+with the product of completed extensions above $`P`. No finiteness, compactness, or separability
+hypothesis on the residue fields is needed.
 
 This module develops the semilocal decomposition in both its unbundled family-of-vectors form and
-its bundled tensor-product `AlgEquiv` form (over the valuation rings as well as over the fields):
+its bundled tensor-product {name}`AlgEquiv` form (over the valuation rings as well as over the
+fields):
 
-* **Spanning and linear independence.** By weak approximation in the completions and Nakayama's
-  lemma over `𝒪̂_P`, the functions of `F'` regular at every place over `P` span `∏_{P' ∣ P} 𝒪̂_{P'}`
-  over `𝒪̂_P` (`TauCeti.Place.span_completionIntegers_pi_eq_top`), and `F'` spans
-  `∏_{P' ∣ P} F̂'_{P'}` over `F̂_P` (`TauCeti.Place.span_completion_pi_eq_top`) assuming only
-  `[FiniteDimensional F F']`. When `k' / k` is integral and `𝒪'_P` is finite over `𝒪_P` (in
-  particular, when `F' / F` is separable or `F / k` is an algebraic function field), the
-  fundamental identity gives `∑_{P' ∣ P} [F̂'_{P'} : F̂_P] = [F' : F]`, so linear independence over
-  `F` is preserved in `∏_{P' ∣ P} F̂'_{P'}` and the trace formula
-  `Tr_{F'/F} x = ∑_{P' ∣ P} Tr_{F̂'_{P'}/F̂_P} x` holds.
-* **Bundled integral and field semilocal equivalences.** In the `PlaceCompletionExtension` scope
-  (extending the single-place completion algebras from `Place/Completion/Basic.lean`), we register
-  the factorwise extension algebras over `{P' : Place k' F' // P'.restrict k F = P}`. Whenever the
-  local integral closure `𝒪'_P = integralClosure P.integers F'` is module-finite over `𝒪_P` — which
-  holds automatically when `F' / F` is separable (`TauCeti.Place.moduleFinite_integralClosure`) and
-  for every finite extension of an algebraic function field
-  (`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`) — completing along `P` gives
-  isomorphisms
-  ```text
+* *Spanning and linear independence.* By weak approximation in the completions and Nakayama's lemma
+  over $`\hat{\mathcal{O}}_P`, the functions of $`F'` regular at every place over $`P` span
+  $`\prod_{P' \mid P} \hat{\mathcal{O}}_{P'}` over $`\hat{\mathcal{O}}_P`
+  ({forward}`TauCeti.Place.span_completionIntegers_pi_eq_top`), and $`F'` spans
+  $`\prod_{P' \mid P} \hat{F}'_{P'}` over $`\hat{F}_P`
+  ({forward}`TauCeti.Place.span_completion_pi_eq_top`) assuming only that $`F'` is
+  finite-dimensional over $`F`. When $`k' / k` is integral and $`\mathcal{O}'_P` is finite over
+  $`\mathcal{O}_P` (in particular, when $`F' / F` is separable or $`F / k` is an algebraic function
+  field), the fundamental identity gives $`\sum_{P' \mid P} [\hat{F}'_{P'} : \hat{F}_P] = [F' : F]`,
+  so linear independence over $`F` is preserved in $`\prod_{P' \mid P} \hat{F}'_{P'}` and the trace
+  formula
+  $`\operatorname{Tr}_{F'/F}(x) = \sum_{P' \mid P} \operatorname{Tr}_{\hat{F}'_{P'}/\hat{F}_P}(x)`
+  holds.
+* *Bundled integral and field semilocal equivalences.* In the PlaceCompletionExtension scope
+  (extending the single-place completion algebras from
+  {module}`TauCeti.FieldTheory.FunctionField.Place.Completion.Basic`), we register the factorwise
+  extension algebras over the places $`P'` of $`F' / k'` whose restriction to $`F` is $`P`. Whenever
+  the local integral closure $`\mathcal{O}'_P = \operatorname{integralClosure}(\mathcal{O}_P, F')`
+  is module-finite over $`\mathcal{O}_P` — which holds automatically when $`F' / F` is separable
+  ({name}`TauCeti.Place.moduleFinite_integralClosure`) and for every finite extension of an
+  algebraic function field ({name}`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`) —
+  completing along $`P` gives isomorphisms
+  ```
   𝒪̂_P ⊗[𝒪_P] 𝒪'_P ≃ₐ[𝒪̂_P] ∏_{Q ∣ P} 𝒪̂_Q,
   F̂_P ⊗[F] F'     ≃ₐ[F̂_P] ∏_{Q ∣ P} F̂_Q,
   ```
@@ -57,49 +66,57 @@ its bundled tensor-product `AlgEquiv` form (over the valuation rings as well as 
 
 ## Main definitions
 
-* `TauCeti.Place.integralCompletionSemilocalHom` and
-  `TauCeti.Place.integralCompletionSemilocalEquiv`: the integral semilocal map and isomorphism
-  `𝒪̂_P ⊗[𝒪_P] 𝒪'_P ≃ₐ[𝒪̂_P] ∀ Q : {P' // P'.restrict k F = P}, 𝒪̂_Q`.
-* `TauCeti.Place.completionSemilocalHom` and `TauCeti.Place.completionSemilocalEquiv`: the field
-  semilocal map and isomorphism `F̂_P ⊗[F] F' ≃ₐ[F̂_P] ∀ Q : {P' // P'.restrict k F = P}, F̂_Q`.
-* `TauCeti.Place.integralCompletionSemilocalToField`: the canonical injection
-  `𝒪̂_P ⊗[𝒪_P] 𝒪'_P →ₐ[𝒪_P] F̂_P ⊗[F] F'`.
+* {forward}`TauCeti.Place.integralCompletionSemilocalHom` and
+  {forward}`TauCeti.Place.integralCompletionSemilocalEquiv`: the integral semilocal map and
+  isomorphism
+  $`\hat{\mathcal{O}}_P \otimes_{\mathcal{O}_P} \mathcal{O}'_P \simeq \prod_{Q} \hat{\mathcal{O}}_Q`
+  of $`\hat{\mathcal{O}}_P`-algebras, with $`Q` ranging over the places of $`F'` whose restriction
+  to $`F` is $`P`.
+* {forward}`TauCeti.Place.completionSemilocalHom` and
+  {forward}`TauCeti.Place.completionSemilocalEquiv`: the field semilocal map and isomorphism
+  $`\hat{F}_P \otimes_F F' \simeq_{\hat{F}_P} \prod_{Q} \hat{F}_Q` of $`\hat{F}_P`-algebras, with
+  $`Q` ranging over the places of $`F'` whose restriction to $`F` is $`P`.
+* {forward}`TauCeti.Place.integralCompletionSemilocalToField`: the canonical injection
+  $`\hat{\mathcal{O}}_P \otimes_{\mathcal{O}_P} \mathcal{O}'_P \to \hat{F}_P \otimes_F F'` of
+  $`\mathcal{O}_P`-algebras.
 
 ## Main results
 
-* `TauCeti.Place.span_completionIntegers_pi_eq_top`, `TauCeti.Place.span_completion_pi_eq_top`,
-  and `TauCeti.Place.span_completionEmbedding_pi_eq_top`: spanning of `∏_{P' ∣ P} 𝒪̂_{P'}` and
-  `∏_{P' ∣ P} F̂'_{P'}` by diagonal images from `F'`.
-* `TauCeti.Place.finsum_finrank_completion_eq_finrank_of_moduleFinite`,
-  `TauCeti.Place.finsum_finrank_completion_eq_finrank_of_isSeparable`, and
-  `TauCeti.Place.finsum_finrank_completion_eq_finrank`: the local degrees above `P` add up to
-  `[F' : F]`.
-* `TauCeti.Place.linearIndependent_completionEmbedding_pi_iff` and
-  `TauCeti.Place.linearIndependent_completionEmbedding_pi_iff_of_isSeparable`: linear independence
-  survives completion at `P`.
-* `TauCeti.Place.completionSemilocalHom_integralCompletionSemilocalToField`,
-  `TauCeti.Place.completionSemilocalEquiv_integralCompletionSemilocalToField`, and
-  `TauCeti.Place.integralCompletionSemilocalToField_injective`: compatibility of the integral and
-  field semilocal equivalences.
-* `TauCeti.Place.completionEmbedding_norm_of_moduleFinite`,
-  `TauCeti.Place.completionEmbedding_norm_of_isSeparable`, and
-  `TauCeti.Place.completionEmbedding_norm`: **the norm formula**
-  `N_{F'/F} x = ∏_{P' ∣ P} N_{F̂'_{P'}/F̂_P} x`.
-* `TauCeti.Place.completionEmbedding_trace_of_moduleFinite`,
-  `TauCeti.Place.completionEmbedding_trace_of_isSeparable`, and
-  `TauCeti.Place.completionEmbedding_trace`: **the trace formula**
-  `Tr_{F'/F} x = ∑_{P' ∣ P} Tr_{F̂'_{P'}/F̂_P} x`.
-* `TauCeti.Place.trace_completionSemilocalEquiv_symm_single_mul` and
-  `TauCeti.Place.trace_integralCompletionSemilocalToField_tmul_mul`: componentwise and integral
-  trace-pairing formulas.
+* {forward}`TauCeti.Place.span_completionIntegers_pi_eq_top`,
+  {forward}`TauCeti.Place.span_completion_pi_eq_top`, and
+  {forward}`TauCeti.Place.span_completionEmbedding_pi_eq_top`: spanning of
+  $`\prod_{P' \mid P} \hat{\mathcal{O}}_{P'}` and $`\prod_{P' \mid P} \hat{F}'_{P'}` by diagonal
+  images from $`F'`.
+* {forward}`TauCeti.Place.finsum_finrank_completion_eq_finrank_of_moduleFinite`,
+  {forward}`TauCeti.Place.finsum_finrank_completion_eq_finrank_of_isSeparable`, and
+  {forward}`TauCeti.Place.finsum_finrank_completion_eq_finrank`: the local degrees above $`P` add up
+  to $`[F' : F]`.
+* {forward}`TauCeti.Place.linearIndependent_completionEmbedding_pi_iff` and
+  {forward}`TauCeti.Place.linearIndependent_completionEmbedding_pi_iff_of_isSeparable`: linear
+  independence survives completion at $`P`.
+* {forward}`TauCeti.Place.completionSemilocalHom_integralCompletionSemilocalToField`,
+  {forward}`TauCeti.Place.completionSemilocalEquiv_integralCompletionSemilocalToField`, and
+  {forward}`TauCeti.Place.integralCompletionSemilocalToField_injective`: compatibility of the
+  integral and field semilocal equivalences.
+* {forward}`TauCeti.Place.completionEmbedding_norm_of_moduleFinite`,
+  {forward}`TauCeti.Place.completionEmbedding_norm_of_isSeparable`, and
+  {forward}`TauCeti.Place.completionEmbedding_norm`: *the norm formula*
+  $`\operatorname{N}_{F'/F}(x) = \prod_{P' \mid P} \operatorname{N}_{\hat{F}'_{P'}/\hat{F}_P}(x)`.
+* {forward}`TauCeti.Place.completionEmbedding_trace_of_moduleFinite`,
+  {forward}`TauCeti.Place.completionEmbedding_trace_of_isSeparable`, and
+  {forward}`TauCeti.Place.completionEmbedding_trace`: *the trace formula*
+  $`\operatorname{Tr}_{F'/F}(x) = \sum_{P' \mid P} \operatorname{Tr}_{\hat{F}'_{P'}/\hat{F}_P}(x)`.
+* {forward}`TauCeti.Place.trace_completionSemilocalEquiv_symm_single_mul` and
+  {forward}`TauCeti.Place.trace_integralCompletionSemilocalToField_tmul_mul`: componentwise and
+  integral trace-pairing formulas.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Sections III.1, III.4, and IV.2.
-* [J.-P. Serre, *Local Fields*][serre1968], Chapter II, §3, Theorem 1 and Corollary 4.
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992], Chapter II, Proposition (8.3).
-* Adapted in part from `TauCeti/NumberTheory/NumberField/LocalGlobal/Semilocal/`.
+* {cite "serre1968"}[J.-P. Serre, _Local Fields_], Chapter II, §3, Theorem 1 and Corollary 4.
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_], Chapter II, Proposition (8.3).
+* Adapted in part from the files under TauCeti/NumberTheory/NumberField/LocalGlobal/Semilocal/.
 -/
 
 public section
@@ -119,8 +136,8 @@ variable (k')
 
 section Spanning
 
-/-- The diagonal embedding `F' → ∏_{P' ∣ P} F̂'_{P'}`, semilinear over the embedding of `F` in
-`F̂_P`. -/
+/-- The diagonal embedding $`F' \to \prod_{P' \mid P} \hat{F}'_{P'}`, semilinear over the embedding
+of {lean}`F` in $`\hat{F}_P`. -/
 private noncomputable def completionEmbeddingPi :
     letI := fun P' : {P' : Place k' F' // P'.restrict k F = P} ↦
       P.completionExtensionAlgebra P'.val P'.property
@@ -132,15 +149,15 @@ private noncomputable def completionEmbeddingPi :
     map_add' _ _ := funext fun _ ↦ map_add _ _ _
     map_smul' c y := funext fun P' ↦ completionEmbedding_smul P P'.val P'.property c y }
 
-/-- `TauCeti.Place.completionEmbeddingPi` is the coordinatewise completion embedding. -/
+/-- {name}`TauCeti.Place.completionEmbeddingPi` is the coordinatewise completion embedding. -/
 private theorem completionEmbeddingPi_apply (y : F') :
     completionEmbeddingPi k' P y = fun P' ↦ P'.val.completionEmbedding y :=
   rfl
 
 variable (F') in
-/-- **The completed valuation rings above `P` are spanned by the functions regular above `P`**:
-the diagonal images of the functions of `F'` regular at every place over `P` span
-`∏_{P' ∣ P} 𝒪̂_{P'}` over `𝒪̂_P`. -/
+/-- *The completed valuation rings above {lean}`P` are spanned by the functions regular above
+{lean}`P`*: the diagonal images of the functions of {lean}`F'` regular at every place over {lean}`P`
+span $`\prod_{P' \mid P} \hat{\mathcal{O}}_{P'}` over $`\hat{\mathcal{O}}_P`. -/
 theorem span_completionIntegers_pi_eq_top :
     letI := fun P' : {P' : Place k' F' // P'.restrict k F = P} ↦
       P.completionIntegersExtensionAlgebra P'.val P'.property
@@ -177,8 +194,8 @@ theorem span_completionIntegers_pi_eq_top :
   simpa [my, completionIntegersEmbedding_apply] using hy P'
 
 variable (F') in
-/-- **`F'` spans the completions above `P`**: the diagonal image of `F'` spans
-`∏_{P' ∣ P} F̂'_{P'}` over `F̂_P`. -/
+/-- *{lean}`F'` spans the completions above {lean}`P`*: the diagonal image of {lean}`F'` spans
+$`\prod_{P' \mid P} \hat{F}'_{P'}` over $`\hat{F}_P`. -/
 theorem span_completion_pi_eq_top :
     letI := fun P' : {P' : Place k' F' // P'.restrict k F = P} ↦
       P.completionExtensionAlgebra P'.val P'.property
@@ -212,8 +229,9 @@ theorem span_completion_pi_eq_top :
   funext P'
   simp [toV]
 
-/-- **A spanning family of `F'` spans the completions above `P`**: if `v` spans `F'` over `F`,
-its diagonal image spans `∏_{P' ∣ P} F̂'_{P'}` over `F̂_P`. -/
+/-- *A spanning family of {lean}`F'` spans the completions above {lean}`P`*: if {lean}`v` spans
+{lean}`F'` over {lean}`F`, its diagonal image spans $`\prod_{P' \mid P} \hat{F}'_{P'}` over
+$`\hat{F}_P`. -/
 theorem span_completionEmbedding_pi_eq_top {ι' : Type*} {v : ι' → F'}
     (hv : Submodule.span F (Set.range v) = ⊤) :
     letI := fun P' : {P' : Place k' F' // P'.restrict k F = P} ↦
@@ -233,8 +251,8 @@ section Dimension
 /-! The local-degree sum and preservation of linear independence follow from the fundamental
 identity. -/
 
-/-- The diagonal image of an `F`-basis of `F'` is linearly independent over `F̂_P` whenever the
-local degrees above `P` add up to `[F' : F]`. -/
+/-- The diagonal image of an {lean}`F`-basis of {lean}`F'` is linearly independent over $`\hat{F}_P`
+whenever the local degrees above {lean}`P` add up to $`[F' : F]`. -/
 private theorem linearIndependent_completionEmbedding_basis_of_finsum
     (hdeg : ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
         (letI := P.completionExtensionAlgebra P'.val P'.property
@@ -255,8 +273,9 @@ private theorem linearIndependent_completionEmbedding_basis_of_finsum
     (span_completionEmbedding_pi_eq_top k' P b.span_eq).ge ?_
   rw [← finrank_eq_card_basis b, finrank_pi_fintype, ← hdeg, finsum_eq_sum_of_fintype]
 
-/-- A family of `F'` is linearly independent over `F` if and only if its diagonal image is
-linearly independent over `F̂_P`, whenever the local degrees above `P` add up to `[F' : F]`. -/
+/-- A family of {lean}`F'` is linearly independent over {lean}`F` if and only if its diagonal image
+is linearly independent over $`\hat{F}_P`, whenever the local degrees above {lean}`P` add up to
+$`[F' : F]`. -/
 private theorem linearIndependent_completionEmbedding_pi_iff_of_finsum
     (hdeg : ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
         (letI := P.completionExtensionAlgebra P'.val P'.property
@@ -291,8 +310,8 @@ variable [Algebra.IsIntegral k k']
 
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension in
 variable (F') in
-/-- **The local degrees above `P` add up to the global degree** whenever the local integral closure
-`𝒪'_P` is module-finite over `𝒪_P`. -/
+/-- *The local degrees above {lean}`P` add up to the global degree* whenever the local integral
+closure $`\mathcal{O}'_P` is module-finite over $`\mathcal{O}_P`. -/
 theorem finsum_finrank_completion_eq_finrank_of_moduleFinite
     [Module.Finite P.integers (integralClosure P.integers F')] :
     ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
@@ -307,10 +326,11 @@ theorem finsum_finrank_completion_eq_finrank_of_moduleFinite
   exact Finset.sum_congr rfl fun P' _ ↦ finrank_completion P P'.val P'.property
 
 variable (F') in
-/-- **The local degrees above `P` add up to the global degree**:
-`∑_{P' ∣ P} [F̂'_{P'} : F̂_P] = [F' : F]` for a finite separable extension `F' / F` whose constant
-field extension `k' / k` is integral. For an algebraic function field `F / k` separability is not
-needed; that is `TauCeti.Place.finsum_finrank_completion_eq_finrank`. -/
+/-- *The local degrees above {lean}`P` add up to the global degree*:
+$`\sum_{P' \mid P} [\hat{F}'_{P'} : \hat{F}_P] = [F' : F]` for a finite separable extension
+$`F' / F` whose constant field extension $`k' / k` is integral. For an algebraic function field
+$`F / k` separability is not needed; that is
+{forward}`TauCeti.Place.finsum_finrank_completion_eq_finrank`. -/
 theorem finsum_finrank_completion_eq_finrank_of_isSeparable [Algebra.IsSeparable F F'] :
     ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
         (letI := P.completionExtensionAlgebra P'.val P'.property
@@ -318,11 +338,12 @@ theorem finsum_finrank_completion_eq_finrank_of_isSeparable [Algebra.IsSeparable
   finsum_finrank_completion_eq_finrank_of_moduleFinite k' F' P
 
 variable (F') in
-/-- **The local degrees above `P` add up to the global degree**:
-`∑_{P' ∣ P} [F̂'_{P'} : F̂_P] = [F' : F]` for an algebraic function field `F / k` and a finite
-extension `F' / F` whose constant field extension `k' / k` is integral, with no separability
-hypothesis. For a separable `F' / F` this holds without assuming that `F / k` is a function field;
-that is `TauCeti.Place.finsum_finrank_completion_eq_finrank_of_isSeparable`. -/
+/-- *The local degrees above {lean}`P` add up to the global degree*:
+$`\sum_{P' \mid P} [\hat{F}'_{P'} : \hat{F}_P] = [F' : F]` for an algebraic function field $`F / k`
+and a finite extension $`F' / F` whose constant field extension $`k' / k` is integral, with no
+separability hypothesis. For a separable $`F' / F` this holds without assuming that $`F / k` is a
+function field; that is {name}`TauCeti.Place.finsum_finrank_completion_eq_finrank_of_isSeparable`.
+-/
 theorem finsum_finrank_completion_eq_finrank (hF : IsFunctionField k F) :
     ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
         (letI := P.completionExtensionAlgebra P'.val P'.property
@@ -330,13 +351,15 @@ theorem finsum_finrank_completion_eq_finrank (hF : IsFunctionField k F) :
   have := moduleFinite_integralClosure_of_isFunctionField F' P hF
   exact finsum_finrank_completion_eq_finrank_of_moduleFinite k' F' P
 
-/-- **Linear independence survives completion at `P`**: for a finite separable extension `F' / F`
-whose constant field extension `k' / k` is integral, a family of `F'` is linearly independent over
-`F` if and only if its diagonal image in `∏_{P' ∣ P} F̂'_{P'}` is linearly independent over `F̂_P`.
-Together with `TauCeti.Place.span_completionEmbedding_pi_eq_top`, the diagonal image of an
-`F`-basis of `F'` is an `F̂_P`-basis: this is the semilocal decomposition
-`F̂_P ⊗_F F' ≅ ∏_{P' ∣ P} F̂'_{P'}`. For an algebraic function field `F / k` separability is not
-needed; that is `TauCeti.Place.linearIndependent_completionEmbedding_pi_iff`. -/
+/-- *Linear independence survives completion at {lean}`P`*: for a finite separable extension
+$`F' / F` whose constant field extension $`k' / k` is integral, a family of {lean}`F'` is linearly
+independent over {lean}`F` if and only if its diagonal image in $`\prod_{P' \mid P} \hat{F}'_{P'}`
+is linearly independent over $`\hat{F}_P`. Together with
+{name}`TauCeti.Place.span_completionEmbedding_pi_eq_top`, the diagonal image of an {lean}`F`-basis
+of {lean}`F'` is an $`\hat{F}_P`-basis: this is the semilocal decomposition
+$`\hat{F}_P \otimes_F F' \cong \prod_{P' \mid P} \hat{F}'_{P'}`. For an algebraic function field
+$`F / k` separability is not needed; that is
+{forward}`TauCeti.Place.linearIndependent_completionEmbedding_pi_iff`. -/
 theorem linearIndependent_completionEmbedding_pi_iff_of_isSeparable [Algebra.IsSeparable F F']
     {ι' : Type*} {v : ι' → F'} :
     letI := fun P' : {P' : Place k' F' // P'.restrict k F = P} ↦
@@ -348,14 +371,15 @@ theorem linearIndependent_completionEmbedding_pi_iff_of_isSeparable [Algebra.IsS
   linearIndependent_completionEmbedding_pi_iff_of_finsum k' P
     (finsum_finrank_completion_eq_finrank_of_isSeparable k' F' P)
 
-/-- **Linear independence survives completion at `P`**: for an algebraic function field `F / k`
-and a finite extension `F' / F` whose constant field extension `k' / k` is integral, a family of
-`F'` is linearly independent over `F` if and only if its diagonal image in
-`∏_{P' ∣ P} F̂'_{P'}` is linearly independent over `F̂_P`. Together with
-`TauCeti.Place.span_completionEmbedding_pi_eq_top`, the diagonal image of an `F`-basis of `F'` is
-an `F̂_P`-basis: this is the semilocal decomposition `F̂_P ⊗_F F' ≅ ∏_{P' ∣ P} F̂'_{P'}`. For a
-separable `F' / F` this holds without assuming that `F / k` is a function field; that is
-`TauCeti.Place.linearIndependent_completionEmbedding_pi_iff_of_isSeparable`. -/
+/-- *Linear independence survives completion at {lean}`P`*: for an algebraic function field $`F / k`
+and a finite extension $`F' / F` whose constant field extension $`k' / k` is integral, a family of
+{lean}`F'` is linearly independent over {lean}`F` if and only if its diagonal image in
+$`\prod_{P' \mid P} \hat{F}'_{P'}` is linearly independent over $`\hat{F}_P`. Together with
+{name}`TauCeti.Place.span_completionEmbedding_pi_eq_top`, the diagonal image of an {lean}`F`-basis
+of {lean}`F'` is an $`\hat{F}_P`-basis: this is the semilocal decomposition
+$`\hat{F}_P \otimes_F F' \cong \prod_{P' \mid P} \hat{F}'_{P'}`. For a separable $`F' / F` this
+holds without assuming that $`F / k` is a function field; that is
+{name}`TauCeti.Place.linearIndependent_completionEmbedding_pi_iff_of_isSeparable`. -/
 theorem linearIndependent_completionEmbedding_pi_iff (hF : IsFunctionField k F)
     {ι' : Type*} {v : ι' → F'} :
     letI := fun P' : {P' : Place k' F' // P'.restrict k F = P} ↦
@@ -383,9 +407,9 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F']
   [Algebra k F] [Algebra k k'] [Algebra k' F'] [Algebra k F'] [Algebra F F']
   [IsScalarTower k k' F'] [IsScalarTower k F F']
 
-/-- For each place `Q` in the fibre above `P`, the `F`-algebra structure on `F̂_Q` whose scalar
-multiplication matches `UniformSpace.Completion.instSMul`. Installed in the
-`PlaceCompletionExtension` scope. -/
+/-- For each place {lean}`Q` in the fibre above {lean}`P`, the {lean}`F`-algebra structure on
+$`\hat{F}_Q` whose scalar multiplication matches {name}`UniformSpace.Completion.instSMul`. Installed
+in the PlaceCompletionExtension scope. -/
 @[instance_reducible]
 def completionFibreBaseAlgebra [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) :
@@ -393,21 +417,23 @@ def completionFibreBaseAlgebra [Algebra.IsIntegral F F'] (P : Place k F)
   haveI := Q.val.uniformContinuousConstSMul_withVal (S := F)
   UniformSpace.Completion.algebra (WithVal Q.val.valuation) F
 
-/-- For each place `Q` in the fibre above `P`, the local field extension algebra `F̂_P → F̂_Q`.
-Installed in the `PlaceCompletionExtension` scope so dependent products over the fibre inherit the
-factorwise `F̂_P`-algebra structure without introducing a global self-algebra diamond. Marked
-`@[expose]` so downstream modules retain definitional equality with
-`TauCeti.Place.completionExtensionAlgebra` across `Algebra`-indexed expressions. -/
+/-- For each place {lean}`Q` in the fibre above {lean}`P`, the local field extension algebra
+$`\hat{F}_P \to \hat{F}_Q`. Installed in the PlaceCompletionExtension scope so dependent products
+over the fibre inherit the factorwise $`\hat{F}_P`-algebra structure without introducing a global
+self-algebra diamond. Marked {attr}`@[expose]` so downstream modules retain definitional equality
+with {name}`TauCeti.Place.completionExtensionAlgebra` across {name}`Algebra`-indexed expressions. -/
 @[expose, instance_reducible]
 def completionFibreAlgebra [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) :
     Algebra P.Completion Q.val.Completion :=
   P.completionExtensionAlgebra Q.val Q.property
 
-/-- For each place `Q` in the fibre above `P`, the local valuation-ring algebra `𝒪̂_P → 𝒪̂_Q`.
-Installed in the `PlaceCompletionExtension` scope. Marked `@[expose]` so downstream modules retain
-definitional equality with `TauCeti.Place.completionIntegersExtensionAlgebra` across
-`Algebra`-indexed expressions such as `differentIdeal`. -/
+/-- For each place {lean}`Q` in the fibre above {lean}`P`, the local valuation-ring algebra
+$`\hat{\mathcal{O}}_P \to \hat{\mathcal{O}}_Q`. Installed in the PlaceCompletionExtension scope.
+Marked {attr}`@[expose]` so downstream modules retain definitional equality with
+{name}`TauCeti.Place.completionIntegersExtensionAlgebra` across {name}`Algebra`-indexed expressions
+such as the different ideal of
+{module -checked}`Mathlib.RingTheory.DedekindDomain.Different`. -/
 @[expose, instance_reducible]
 def completionIntegersFibreAlgebra [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) :
@@ -419,7 +445,8 @@ scoped[PlaceCompletionExtension] attribute [instance]
   TauCeti.Place.completionFibreAlgebra
   TauCeti.Place.completionIntegersFibreAlgebra
 
-/-- The scoped `F`-algebra map into `F̂_Q` embeds `F` into `F'` and then into `F̂_Q`. -/
+/-- The scoped {lean}`F`-algebra map into $`\hat{F}_Q` embeds {lean}`F` into {lean}`F'` and then
+into $`\hat{F}_Q`. -/
 @[simp]
 theorem algebraMap_completionFibreBaseAlgebra [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) (x : F) :
@@ -427,15 +454,16 @@ theorem algebraMap_completionFibreBaseAlgebra [Algebra.IsIntegral F F'] (P : Pla
   rw [UniformSpace.Completion.algebraMap_def, WithVal.algebraMap_right_apply,
     Q.val.completionEmbedding_apply]
 
-/-- The scoped `F̂_P`-algebra map into `F̂_Q` acts via `TauCeti.Place.completionExtension`. -/
+/-- The scoped $`\hat{F}_P`-algebra map into $`\hat{F}_Q` acts via
+{name}`TauCeti.Place.completionExtension`. -/
 @[simp]
 theorem algebraMap_completionFibreAlgebra [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) (x : P.Completion) :
     algebraMap P.Completion Q.val.Completion x = P.completionExtension Q.val Q.property x :=
   congrArg (fun f ↦ f x) (P.algebraMap_completionExtensionAlgebra Q.val Q.property)
 
-/-- The scoped `𝒪̂_P`-algebra map into `𝒪̂_Q` acts via
-`TauCeti.Place.completionIntegersExtension`. -/
+/-- The scoped $`\hat{\mathcal{O}}_P`-algebra map into $`\hat{\mathcal{O}}_Q` acts via
+{name}`TauCeti.Place.completionIntegersExtension`. -/
 @[simp]
 theorem algebraMap_completionIntegersFibreAlgebra [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) (x : P.completionPlace.integers) :
@@ -443,8 +471,8 @@ theorem algebraMap_completionIntegersFibreAlgebra [Algebra.IsIntegral F F'] (P :
       P.completionIntegersExtension Q.val Q.property x :=
   congrArg (fun f ↦ f x) (P.algebraMap_completionIntegersExtensionAlgebra Q.val Q.property)
 
-/-- For each place `Q` in the fibre above `P`, `F → F̂_P → F̂_Q` is a scalar tower. Installed in the
-`PlaceCompletionExtension` scope. -/
+/-- For each place {lean}`Q` in the fibre above {lean}`P`, $`F \to \hat{F}_P \to \hat{F}_Q` is a
+scalar tower. Installed in the PlaceCompletionExtension scope. -/
 theorem completionFibreIsScalarTower [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) :
     IsScalarTower F P.Completion Q.val.Completion :=
@@ -453,8 +481,8 @@ theorem completionFibreIsScalarTower [Algebra.IsIntegral F F'] (P : Place k F)
       algebraMap_completionFibreAlgebra,
       P.completionExtension_completionEmbedding Q.val Q.property x]
 
-/-- For each place `Q` in the fibre above `P`, `𝒪̂_Q` is torsion-free over `𝒪̂_P`. Installed in the
-`PlaceCompletionExtension` scope. -/
+/-- For each place {lean}`Q` in the fibre above {lean}`P`, $`\hat{\mathcal{O}}_Q` is torsion-free
+over $`\hat{\mathcal{O}}_P`. Installed in the PlaceCompletionExtension scope. -/
 theorem completionFibreIsTorsionFree [Algebra.IsIntegral F F'] (P : Place k F)
     (Q : {P' : Place k' F' // P'.restrict k F = P}) :
     Module.IsTorsionFree P.completionPlace.integers Q.val.completionPlace.integers :=
@@ -472,7 +500,9 @@ section ToField
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- The canonical `𝒪_P`-algebra homomorphism `𝒪̂_P ⊗[𝒪_P] 𝒪'_P →ₐ[𝒪_P] F̂_P ⊗[F] F'`. -/
+/-- The canonical $`\mathcal{O}_P`-algebra homomorphism
+$`\hat{\mathcal{O}}_P \otimes_{\mathcal{O}_P} \mathcal{O}'_P \to \hat{F}_P \otimes_F F'` of
+$`\mathcal{O}_P`-algebras. -/
 def integralCompletionSemilocalToField (F' : Type*) [Field F'] [Algebra F F'] (P : Place k F) :
     P.completionPlace.integers ⊗[P.integers] integralClosure P.integers F' →ₐ[P.integers]
       P.Completion ⊗[F] F' :=
@@ -498,7 +528,7 @@ def integralCompletionSemilocalToField (F' : Type*) [Field F'] [Algebra F F'] (P
 
 variable {F' : Type*} [Field F'] [Algebra F F']
 
-/-- `integralCompletionSemilocalToField` acts on pure tensors by coercion in both factors. -/
+/-- {name}`integralCompletionSemilocalToField` acts on pure tensors by coercion in both factors. -/
 @[simp]
 theorem integralCompletionSemilocalToField_tmul {P : Place k F} (a : P.completionPlace.integers)
     (b : integralClosure P.integers F') :
@@ -506,8 +536,8 @@ theorem integralCompletionSemilocalToField_tmul {P : Place k F} (a : P.completio
       (a : P.Completion) ⊗ₜ[F] (b : F') := by
   simp [integralCompletionSemilocalToField]
 
-/-- The trace of a pure integral tensor paired with `d ∈ F'` is the scalar extension of the global
-trace pairing. -/
+/-- The trace of a pure integral tensor paired with $`d \in F'` is the scalar extension of the
+global trace pairing. -/
 theorem trace_integralCompletionSemilocalToField_tmul_mul {P : Place k F}
     (a : P.completionPlace.integers) (b : integralClosure P.integers F') (d : F') :
     Algebra.trace P.Completion (P.Completion ⊗[F] F')
@@ -528,8 +558,9 @@ section Hom
 
 variable [Algebra.IsIntegral F F'] (k' F') (P : Place k F)
 
-/-- The integral semilocal algebra map `𝒪̂_P ⊗[𝒪_P] 𝒪'_P →ₐ[𝒪̂_P] ∏_{Q ∣ P} 𝒪̂_Q` sending `a ⊗ b`
-to `(a · b)_Q`. -/
+/-- The integral semilocal algebra map
+$`\hat{\mathcal{O}}_P \otimes_{\mathcal{O}_P} \mathcal{O}'_P \to \prod_{Q \mid P} \hat{\mathcal{O}}_Q`
+of $`\hat{\mathcal{O}}_P`-algebras sending $`a \otimes b` to $`(a \cdot b)_Q`. -/
 def integralCompletionSemilocalHom :
     P.completionPlace.integers ⊗[P.integers] integralClosure P.integers F' →ₐ[
         P.completionPlace.integers]
@@ -553,8 +584,8 @@ def integralCompletionSemilocalHom :
             algebraMap_completionIntegersFibreAlgebra] })
     fun _ _ ↦ .all _ _
 
-/-- The field semilocal algebra map `F̂_P ⊗[F] F' →ₐ[F̂_P] ∏_{Q ∣ P} F̂_Q` sending `a ⊗ x` to
-`(a · x)_Q`. -/
+/-- The field semilocal algebra map $`\hat{F}_P \otimes_F F' \to \prod_{Q \mid P} \hat{F}_Q` of
+$`\hat{F}_P`-algebras sending $`a \otimes x` to $`(a \cdot x)_Q`. -/
 def completionSemilocalHom :
     P.Completion ⊗[F] F' →ₐ[P.Completion]
       ∀ Q : {P' : Place k' F' // P'.restrict k F = P}, Q.val.Completion :=
@@ -566,7 +597,7 @@ def completionSemilocalHom :
 
 variable {k' F' P}
 
-/-- `integralCompletionSemilocalHom` acts componentwise on pure tensors. -/
+/-- {name}`integralCompletionSemilocalHom` acts componentwise on pure tensors. -/
 @[simp]
 theorem integralCompletionSemilocalHom_tmul (a : P.completionPlace.integers)
     (b : integralClosure P.integers F') (Q : {P' : Place k' F' // P'.restrict k F = P}) :
@@ -575,7 +606,7 @@ theorem integralCompletionSemilocalHom_tmul (a : P.completionPlace.integers)
         P.completionIntegersIntegralClosureHom Q.val Q.property b := by
   simp [integralCompletionSemilocalHom]
 
-/-- `completionSemilocalHom` acts componentwise on pure tensors. -/
+/-- {name}`completionSemilocalHom` acts componentwise on pure tensors. -/
 @[simp]
 theorem completionSemilocalHom_tmul (a : P.Completion) (x : F')
     (Q : {P' : Place k' F' // P'.restrict k F = P}) :
@@ -606,9 +637,10 @@ section Surjective
 
 variable [FiniteDimensional F F'] (k' F') (P : Place k F)
 
-/-- **The field semilocal map is surjective** for any finite extension `F' / F`: its `F̂_P`-linear
-range contains the diagonal image of `F'`, which spans `∏_{Q ∣ P} F̂_Q` over `F̂_P` by
-`TauCeti.Place.span_completion_pi_eq_top`. -/
+/-- *The field semilocal map is surjective* for any finite extension $`F' / F`: its
+$`\hat{F}_P`-linear range contains the diagonal image of {lean}`F'`, which spans
+$`\prod_{Q \mid P} \hat{F}_Q` over $`\hat{F}_P` by {name}`TauCeti.Place.span_completion_pi_eq_top`.
+-/
 theorem completionSemilocalHom_surjective :
     Function.Surjective (completionSemilocalHom k' F' P) := by
   rw [← AlgHom.coe_toLinearMap, ← LinearMap.range_eq_top, eq_top_iff,
@@ -619,9 +651,9 @@ theorem completionSemilocalHom_surjective :
 
 variable [Algebra.IsIntegral k k']
 
-/-- **The integral semilocal map is surjective** for arbitrary residue fields: functions regular at
-every place over `P` lie in `𝒪'_P` and span `∏_{Q ∣ P} 𝒪̂_Q` over `𝒪̂_P` by
-`TauCeti.Place.span_completionIntegers_pi_eq_top`. -/
+/-- *The integral semilocal map is surjective* for arbitrary residue fields: functions regular at
+every place over {lean}`P` lie in $`\mathcal{O}'_P` and span $`\prod_{Q \mid P} \hat{\mathcal{O}}_Q`
+over $`\hat{\mathcal{O}}_P` by {name}`TauCeti.Place.span_completionIntegers_pi_eq_top`. -/
 theorem integralCompletionSemilocalHom_surjective :
     Function.Surjective (integralCompletionSemilocalHom k' F' P) := by
   rw [← AlgHom.coe_toLinearMap, ← LinearMap.range_eq_top, eq_top_iff,
@@ -640,8 +672,8 @@ section Equiv
 variable [FiniteDimensional F F'] [Algebra.IsIntegral k k']
 variable (k' F') (P : Place k F) [Module.Finite P.integers (integralClosure P.integers F')]
 
-/-- Under `[Module.Finite P.integers (integralClosure P.integers F')]`, the local degrees above `P`
-sum to `[F' : F]`. -/
+/-- Under {lean}`[Module.Finite P.integers (integralClosure P.integers F')]`, the local degrees
+above {lean}`P` sum to $`[F' : F]`. -/
 theorem sum_finrank_completion_eq_finrank [Fintype {P' : Place k' F' // P'.restrict k F = P}] :
     ∑ Q : {P' : Place k' F' // P'.restrict k F = P},
       Module.finrank P.Completion Q.val.Completion = Module.finrank F F' := by
@@ -668,8 +700,9 @@ theorem integralCompletionSemilocalHom_bijective :
   refine le_of_eq (Finset.sum_congr rfl fun Q _ ↦ ?_)
   rw [finrank_completion P Q.val Q.property, finrank_completionIntegers P Q.val Q.property]
 
-/-- **The integral semilocal decomposition**
-`𝒪̂_P ⊗[𝒪_P] 𝒪'_P ≃ₐ[𝒪̂_P] ∏_{Q ∣ P} 𝒪̂_Q`, valid for arbitrary residue fields. -/
+/-- *The integral semilocal decomposition*
+$`\hat{\mathcal{O}}_P \otimes_{\mathcal{O}_P} \mathcal{O}'_P \simeq \prod_{Q \mid P} \hat{\mathcal{O}}_Q`
+of $`\hat{\mathcal{O}}_P`-algebras, valid for arbitrary residue fields. -/
 def integralCompletionSemilocalEquiv :
     P.completionPlace.integers ⊗[P.integers] integralClosure P.integers F' ≃ₐ[
         P.completionPlace.integers]
@@ -678,7 +711,7 @@ def integralCompletionSemilocalEquiv :
     (integralCompletionSemilocalHom_bijective k' F' P)
 
 variable {k' F' P} in
-/-- `integralCompletionSemilocalEquiv` acts componentwise on pure tensors. -/
+/-- {name}`integralCompletionSemilocalEquiv` acts componentwise on pure tensors. -/
 @[simp]
 theorem integralCompletionSemilocalEquiv_tmul (a : P.completionPlace.integers)
     (b : integralClosure P.integers F') (Q : {P' : Place k' F' // P'.restrict k F = P}) :
@@ -704,15 +737,15 @@ theorem completionSemilocalHom_bijective :
         (completionSemilocalHom_surjective k' F' P),
     completionSemilocalHom_surjective k' F' P⟩
 
-/-- **The field semilocal decomposition**
-`F̂_P ⊗[F] F' ≃ₐ[F̂_P] ∏_{Q ∣ P} F̂_Q`, valid for arbitrary residue fields. -/
+/-- *The field semilocal decomposition* $`\hat{F}_P \otimes_F F' \simeq \prod_{Q \mid P} \hat{F}_Q`
+of $`\hat{F}_P`-algebras, valid for arbitrary residue fields. -/
 def completionSemilocalEquiv :
     P.Completion ⊗[F] F' ≃ₐ[P.Completion]
       ∀ Q : {P' : Place k' F' // P'.restrict k F = P}, Q.val.Completion :=
   AlgEquiv.ofBijective (completionSemilocalHom k' F' P) (completionSemilocalHom_bijective k' F' P)
 
 variable {k' F' P} in
-/-- `completionSemilocalEquiv` acts componentwise on pure tensors. -/
+/-- {name}`completionSemilocalEquiv` acts componentwise on pure tensors. -/
 @[simp]
 theorem completionSemilocalEquiv_tmul (a : P.Completion) (x : F')
     (Q : {P' : Place k' F' // P'.restrict k F = P}) :
@@ -720,8 +753,8 @@ theorem completionSemilocalEquiv_tmul (a : P.Completion) (x : F')
       algebraMap P.Completion Q.val.Completion a * Q.val.completionEmbedding x :=
   completionSemilocalHom_tmul a x Q
 
-/-- After inclusion into the completions, `integralCompletionSemilocalEquiv` agrees with
-`completionSemilocalEquiv`. -/
+/-- After inclusion into the completions, {name}`integralCompletionSemilocalEquiv` agrees with
+{name}`completionSemilocalEquiv`. -/
 theorem completionSemilocalEquiv_integralCompletionSemilocalToField
     (z : P.completionPlace.integers ⊗[P.integers] integralClosure P.integers F') :
     completionSemilocalEquiv k' F' P (integralCompletionSemilocalToField F' P z) =
@@ -730,8 +763,8 @@ theorem completionSemilocalEquiv_integralCompletionSemilocalToField
 
 /-! ### Norm and trace in the semilocal decomposition -/
 
-/-- The norm of `F̂_P ⊗[F] F'` over `F̂_P` is the product of the norms of its semilocal
-components. -/
+/-- The norm of $`\hat{F}_P \otimes_{F} F'` over $`\hat{F}_P` is the product of the norms of its
+semilocal components. -/
 theorem norm_eq_prod_norm_completionSemilocalEquiv
     [Fintype {P' : Place k' F' // P'.restrict k F = P}] (ξ : P.Completion ⊗[F] F') :
     Algebra.norm P.Completion ξ =
@@ -744,10 +777,11 @@ theorem norm_eq_prod_norm_completionSemilocalEquiv
   exact TauCeti.Algebra.norm_pi _
 
 variable {F'} in
-/-- **Local–global norm decomposition** under `[Module.Finite P.integers (integralClosure
-P.integers F')]`: the norm of `x ∈ F'` in `F̂_P` is the product of its local norms across the
-places `P'` of `F' / k'` lying over `P`. When `F' / F` is separable, the finiteness hypothesis is
-supplied automatically by `TauCeti.Place.moduleFinite_integralClosure`. -/
+/-- *Local–global norm decomposition* under
+{lean}`Module.Finite P.integers (integralClosure P.integers F')`: the norm of $`x \in F'` in
+$`\hat{F}_P` is the product of its local norms across the places $`P'` of $`F' / k'` lying over
+{lean}`P`. When $`F' / F` is separable, the finiteness hypothesis is supplied automatically by
+{name}`TauCeti.Place.moduleFinite_integralClosure`. -/
 theorem completionEmbedding_norm_of_moduleFinite (x : F') :
     P.completionEmbedding (Algebra.norm F x) =
       ∏ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
@@ -759,7 +793,8 @@ theorem completionEmbedding_norm_of_moduleFinite (x : F') :
     norm_eq_prod_norm_completionSemilocalEquiv k' F' P]
   exact Finset.prod_congr rfl fun Q _ ↦ by simp
 
-/-- The trace of `F̂_P ⊗[F] F'` over `F̂_P` is the sum of the traces of its semilocal components. -/
+/-- The trace of $`\hat{F}_P \otimes_{F} F'` over $`\hat{F}_P` is the sum of the traces of its
+semilocal components. -/
 theorem trace_eq_sum_trace_completionSemilocalEquiv
     [Fintype {P' : Place k' F' // P'.restrict k F = P}] (ξ : P.Completion ⊗[F] F') :
     Algebra.trace P.Completion (P.Completion ⊗[F] F') ξ =
@@ -772,9 +807,10 @@ theorem trace_eq_sum_trace_completionSemilocalEquiv
   exact TauCeti.Algebra.trace_pi _
 
 variable {F'} in
-/-- **Local–global trace decomposition** under `[Module.Finite P.integers (integralClosure
-P.integers F')]`: the trace of `x ∈ F'` in `F̂_P` is the sum of its local traces across the
-places `P'` of `F' / k'` lying over `P`. -/
+/-- *Local–global trace decomposition* under
+{lean}`Module.Finite P.integers (integralClosure P.integers F')`: the trace of $`x \in F'` in
+$`\hat{F}_P` is the sum of its local traces across the places $`P'` of $`F' / k'` lying over
+{lean}`P`. -/
 theorem completionEmbedding_trace_of_moduleFinite (x : F') :
     P.completionEmbedding (Algebra.trace F F' x) =
       ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
@@ -787,8 +823,8 @@ theorem completionEmbedding_trace_of_moduleFinite (x : F') :
   exact Finset.sum_congr rfl fun Q _ ↦ by simp
 
 variable {k' F' P} in
-/-- An element of `F̂_{P'}`, placed in the `P'`-component of `F̂_P ⊗[F] F'`, has the same trace
-pairing with `x ∈ F'` as in `F̂_{P'}`. -/
+/-- An element of $`\hat{F}_{P'}`, placed in the {lean}`P'`-component of
+$`\hat{F}_P \otimes_{F} F'`, has the same trace pairing with $`x \in F'` as in $`\hat{F}_{P'}`. -/
 theorem trace_completionSemilocalEquiv_symm_single_mul
     [DecidableEq {Q : Place k' F' // Q.restrict k F = P}]
     (P' : Place k' F') (hP : P'.restrict k F = P) (z : P'.Completion) (x : F') :
@@ -812,11 +848,11 @@ section NormTraceSpecializations
 
 variable [FiniteDimensional F F'] [Algebra.IsIntegral k k'] (k') (P : Place k F)
 
-/-- **The norm formula**: for a finite separable extension `F' / F` whose constant field
-extension `k' / k` is integral and a place `P` of `F`, the norm of `x ∈ F'` over `F` is, in the
-completion at `P`, the product of the norms of `x` over the completions `F̂'_{P'} / F̂_P` at the
-places `P'` above `P`. For an algebraic function field `F / k` separability is not needed; that is
-`TauCeti.Place.completionEmbedding_norm`. -/
+/-- *The norm formula*: for a finite separable extension $`F' / F` whose constant field extension
+$`k' / k` is integral and a place {lean}`P` of {lean}`F`, the norm of $`x \in F'` over {lean}`F` is,
+in the completion at {lean}`P`, the product of the norms of {lean}`x` over the completions
+$`\hat{F}'_{P'} / \hat{F}_P` at the places $`P'` above {lean}`P`. For an algebraic function field
+$`F / k` separability is not needed; that is {forward}`TauCeti.Place.completionEmbedding_norm`. -/
 theorem completionEmbedding_norm_of_isSeparable [Algebra.IsSeparable F F'] (x : F') :
     P.completionEmbedding (Algebra.norm F x) =
       ∏ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
@@ -824,12 +860,13 @@ theorem completionEmbedding_norm_of_isSeparable [Algebra.IsSeparable F F'] (x : 
         Algebra.norm P.Completion (P'.val.completionEmbedding x)) :=
   completionEmbedding_norm_of_moduleFinite k' P x
 
-/-- **The norm formula**: for an algebraic function field `F / k`, a finite extension `F' / F`
-whose constant field extension `k' / k` is integral and a place `P` of `F`, the norm of `x ∈ F'`
-over `F` is, in the completion at `P`, the product of the norms of `x` over the completions
-`F̂'_{P'} / F̂_P` at the places `P'` above `P`. No separability hypothesis is needed, neither on
-`F' / F` nor on the residue field extensions. For a separable `F' / F` this holds without assuming
-that `F / k` is a function field; that is `TauCeti.Place.completionEmbedding_norm_of_isSeparable`.
+/-- *The norm formula*: for an algebraic function field $`F / k`, a finite extension $`F' / F` whose
+constant field extension $`k' / k` is integral and a place {lean}`P` of {lean}`F`, the norm of
+$`x \in F'` over {lean}`F` is, in the completion at {lean}`P`, the product of the norms of {lean}`x`
+over the completions $`\hat{F}'_{P'} / \hat{F}_P` at the places $`P'` above {lean}`P`. No
+separability hypothesis is needed, neither on $`F' / F` nor on the residue field extensions. For a
+separable $`F' / F` this holds without assuming that $`F / k` is a function field; that is
+{name}`TauCeti.Place.completionEmbedding_norm_of_isSeparable`.
 -/
 theorem completionEmbedding_norm (hF : IsFunctionField k F) (x : F') :
     P.completionEmbedding (Algebra.norm F x) =
@@ -839,11 +876,11 @@ theorem completionEmbedding_norm (hF : IsFunctionField k F) (x : F') :
   have := moduleFinite_integralClosure_of_isFunctionField F' P hF
   exact completionEmbedding_norm_of_moduleFinite k' P x
 
-/-- **The trace formula**: for a finite separable extension `F' / F` whose constant field
-extension `k' / k` is integral and a place `P` of `F`, the trace of `x ∈ F'` over `F` is, in the
-completion at `P`, the sum of the traces of `x` over the completions `F̂'_{P'} / F̂_P` at the places
-`P'` above `P`. For an algebraic function field `F / k` separability is not needed; that is
-`TauCeti.Place.completionEmbedding_trace`. -/
+/-- *The trace formula*: for a finite separable extension $`F' / F` whose constant field extension
+$`k' / k` is integral and a place {lean}`P` of {lean}`F`, the trace of $`x \in F'` over {lean}`F`
+is, in the completion at {lean}`P`, the sum of the traces of {lean}`x` over the completions
+$`\hat{F}'_{P'} / \hat{F}_P` at the places $`P'` above {lean}`P`. For an algebraic function field
+$`F / k` separability is not needed; that is {forward}`TauCeti.Place.completionEmbedding_trace`. -/
 theorem completionEmbedding_trace_of_isSeparable [Algebra.IsSeparable F F'] (x : F') :
     P.completionEmbedding (Algebra.trace F F' x) =
       ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
@@ -851,12 +888,13 @@ theorem completionEmbedding_trace_of_isSeparable [Algebra.IsSeparable F F'] (x :
         Algebra.trace P.Completion P'.val.Completion (P'.val.completionEmbedding x)) :=
   completionEmbedding_trace_of_moduleFinite k' P x
 
-/-- **The trace formula**: for an algebraic function field `F / k`, a finite extension `F' / F`
-whose constant field extension `k' / k` is integral and a place `P` of `F`, the trace of `x ∈ F'`
-over `F` is, in the completion at `P`, the sum of the traces of `x` over the completions
-`F̂'_{P'} / F̂_P` at the places `P'` above `P`. No separability hypothesis is needed. For a
-separable `F' / F` this holds without assuming that `F / k` is a function field; that is
-`TauCeti.Place.completionEmbedding_trace_of_isSeparable`. -/
+/-- *The trace formula*: for an algebraic function field $`F / k`, a finite extension $`F' / F`
+whose constant field extension $`k' / k` is integral and a place {lean}`P` of {lean}`F`, the trace
+of $`x \in F'` over {lean}`F` is, in the completion at {lean}`P`, the sum of the traces of {lean}`x`
+over the completions $`\hat{F}'_{P'} / \hat{F}_P` at the places $`P'` above {lean}`P`. No
+separability hypothesis is needed. For a separable $`F' / F` this holds without assuming that
+$`F / k` is a function field; that is
+{name}`TauCeti.Place.completionEmbedding_trace_of_isSeparable`. -/
 theorem completionEmbedding_trace (hF : IsFunctionField k F) (x : F') :
     P.completionEmbedding (Algebra.trace F F' x) =
       ∑ᶠ P' : {P' : Place k' F' // P'.restrict k F = P},
@@ -871,7 +909,9 @@ end Semilocal
 
 section ToFieldInjective
 
-/-- The canonical map `𝒪̂_P ⊗[𝒪_P] 𝒪'_P → F̂_P ⊗[F] F'` is injective. -/
+/-- The canonical map
+$`\hat{\mathcal{O}}_P \otimes_{\mathcal{O}_P} \mathcal{O}'_P \to \hat{F}_P \otimes_{F} F'` is
+injective. -/
 theorem integralCompletionSemilocalToField_injective {k F F' : Type*} [Field k] [Field F]
     [Field F'] [Algebra k F] [Algebra F F'] [FiniteDimensional F F'] (P : Place k F)
     [Module.Finite P.integers (integralClosure P.integers F')] :

@@ -9,20 +9,28 @@ public import TauCeti.Examples.RingTheory.Perfectoid.PrimitiveUntilt.Basic
 public import TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Map
 public import TauCeti.RingTheory.Huber.Prod
 
+set_option doc.verso true
+
 /-!
-# Checks for the sharp map, functoriality, quotients, and `(p)`-recovery of untilts
+# Checks for the sharp map, functoriality, quotients, and $`(p)`-recovery of untilts
 
-These checks exercise `TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Map` on:
+These checks exercise {module}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Map` on:
 
-* a zero characteristic-`p` base, where every untilt is zero and `sharp` vanishes identically;
-* the perfectoid tilt `(ℂ_p♭, ℂ_p♭°)` and a mixed-characteristic primitive element `ξ = p - [ϖ]`,
-  checking `sharp (ϖ ^ 2) = p ^ 2`, non-additivity of `sharp` for `p = 2` (`sharp (ϖ + ϖ) = 0`
-  while `sharp ϖ + sharp ϖ = 4 ≠ 0`), and the quotient identification `A⁺ ⧸ (sharp ϖ) ≃+* R⁺ ⧸ (ϖ)`;
-* functoriality `untilt.map` for enlarging `(p)` to `⊤`, enlarging `(p ^ 2)` to `(p)`
-  (non-injective: the nonzero class of `p` is sent to `0`), and the first projection on the
-  non-domain product `ℂ_p♭ × ℂ_p♭` (sending `sharp (1, 0) ↦ 1` and `sharp (0, 1) ↦ 0`);
-* characteristic-`p` recovery `spanPEquivSelf : untilt p (ℂ_p♭, ℂ_p♭°) (p) ≃+* ℂ_p♭` and its
-  homeomorphism property.
+* a zero characteristic-$`p` base, where every untilt is zero and
+  {name}`TauCeti.Perfectoid.untilt.sharp` vanishes identically;
+* the perfectoid tilt $`(\mathbb{C}_p^\flat, \mathbb{C}_p^{\flat\circ})` and a mixed-characteristic
+  primitive element $`\xi = p - [\varpi]`, checking $`\operatorname{sharp}(\varpi^2) = p^2`,
+  non-additivity of {name}`TauCeti.Perfectoid.untilt.sharp` for $`p = 2`
+  ($`\operatorname{sharp}(\varpi + \varpi) = 0` while
+  $`\operatorname{sharp}(\varpi) + \operatorname{sharp}(\varpi) = 4 \ne 0`), and the quotient
+  identification $`A^+ / (\operatorname{sharp}(\varpi)) \simeq_{+*} R^+ / (\varpi)`;
+* functoriality {name (full := TauCeti.Perfectoid.untilt.map)}`untilt.map` for enlarging $`(p)` to
+  $`\top`, enlarging $`(p^2)` to $`(p)` (non-injective: the nonzero class of $`p` is sent to $`0`),
+  and the first projection on the non-domain product $`\mathbb{C}_p^\flat \times \mathbb{C}_p^\flat`
+  (sending $`\operatorname{sharp}(1, 0) \mapsto 1` and $`\operatorname{sharp}(0, 1) \mapsto 0`);
+* characteristic-$`p` recovery
+  $`\operatorname{spanPEquivSelf} : \operatorname{untilt}(p, (\mathbb{C}_p^\flat, \mathbb{C}_p^{\flat\circ}), (p)) \simeq_{+*} \mathbb{C}_p^\flat`
+  and its homeomorphism property.
 -/
 
 public section
@@ -34,7 +42,7 @@ namespace TauCeti.Examples.PrimitiveUntiltMap
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-! ### Zero characteristic-`p` base -/
+/-! ## Zero characteristic-$`p` base -/
 
 -- Over a zero characteristic-`p` base, every untilt is zero and `sharp` sends everything to `0`.
 example {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R]
@@ -46,7 +54,8 @@ example {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsT
     (algebraMap (WittVector p P.plus ⧸ J) (untilt p P J)).codomain_trivial
   exact ⟨inferInstance, Subsingleton.elim _ _⟩
 
-/-! ### Computations on `sharp` along `ξ = p - [ϖ]` -/
+/-! ### Computations on {name (full := TauCeti.Perfectoid.untilt.sharp)}`sharp` along
+$`\xi = p - [\varpi]` -/
 
 -- Along `ξ = p - [ϖ]`, `sharp ϖ = p` and `sharp (ϖ ^ 2) = p ^ 2`.
 example :
@@ -84,7 +93,7 @@ example (a : (pair p).plus) :
       Ideal.Quotient.mk (span {varpi p}) a := by
   exact untilt.quotientSharpEquiv_mk_sharp (isPrimitive_xi p) _ a
 
-/-! ### Functoriality `untilt.map` -/
+/-! ### Functoriality {name}`untilt.map` -/
 
 -- Enlarging `(p)` to `⊤` kills the nonzero unit `sharp 1 = 1`.
 example :
@@ -166,7 +175,7 @@ example :
   intro Q hfplus f
   exact ⟨by rw [untilt.map_sharp]; simp, by rw [untilt.map_sharp]; simp⟩
 
-/-! ### Recovery along `(p)` -/
+/-! ### Recovery along $`(p)` -/
 
 -- `spanPEquivSelf` recovers `ℂ_p♭` as a topological ring from its untilt along `(p)`.
 example (x : uniformTilt p ℂ_[p]) :

@@ -10,17 +10,20 @@ public import Mathlib.RingTheory.Valuation.ValuativeRel.Trivial
 public import TauCeti.NumberTheory.LocalField.ModelField
 public import TauCeti.NumberTheory.LocalField.Unramified.ModelField
 
+set_option doc.verso true
+
 /-!
 # Tests for model fields
 
-* `ℚ_[p]` is a model field, through the instance for nonarchimedean local fields, so its
-  valuation ring `𝒪[ℚ_[p]]` is a discrete valuation ring.
-* A field whose valuative relation is the trivial one (compatible with the trivial valuation `1`)
+* $`\mathbb{Q}_p` is a model field, through the instance for nonarchimedean local fields, so its
+  valuation ring $`\mathcal{O}[\mathbb{Q}_p]` is a discrete valuation ring.
+* A field whose valuative relation is the trivial one (compatible with the trivial valuation $`1`)
   is not a model field.
-* The completion `Breve ℚ_[p]` of the maximal unramified extension of `ℚ_[p]` is a model field.
-* A valuation whose value group is `ℤ × ℤ`, ordered lexicographically, is discrete (`(0, -1)` is
-  the largest value below one) but does not have rank at most one (every power of `(0, 1)` lies
-  below `(1, 0)`), so it is not a model field.
+* The completion $`\operatorname{Breve}(\mathbb{Q}_p)` of the maximal unramified extension of
+  $`\mathbb{Q}_p` is a model field.
+* A valuation whose value group is $`\mathbb{Z} \times \mathbb{Z}`, ordered lexicographically, is
+  discrete ($`(0, -1)` is the largest value below one) but does not have rank at most one (every
+  power of $`(0, 1)` lies below $`(1, 0)`), so it is not a model field.
 -/
 
 public section

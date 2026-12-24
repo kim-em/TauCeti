@@ -12,23 +12,28 @@ import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Laurent
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
 
+set_option doc.verso true
+
 /-!
 # Power maps of cyclotomic completions: reference values
 
-On the full integral completion the power maps `q ↦ q ^ a` act on polynomials by substitution:
-`q ↦ q` retains `q ^ 2`, `q ↦ q ^ 2` sends `q ^ 2` to `q ^ 4`, and `q ↦ q ^ 3` sends `1 - q` to
-`1 - q ^ 3`. Squaring sends a root of `Φ_6` to a root of `Φ_3`, the order `6 / gcd(6, 2)`. By the
-evaluation equation, Kontsevich's element `F = ∑ P_n` composed with `q ↦ q ^ 2` takes at `q = -1`
-the value `F(1) = 1`, and at `q = i` the value of `F` at `i ^ 2 = -1`.
+On the full integral completion the power maps $`q \mapsto q^a` act on polynomials by substitution:
+$`q \mapsto q` retains $`q^2`, $`q \mapsto q^2` sends $`q^2` to $`q^4`, and $`q \mapsto q^3` sends
+$`1 - q` to $`1 - q^3`. Squaring sends a root of $`\Phi_6` to a root of $`\Phi_3`, the order
+$`6 / \gcd(6, 2)`. By the evaluation equation, Kontsevich's element $`F = \sum P_n` composed with
+$`q \mapsto q^2` takes at $`q = -1` the value $`F(1) = 1`, and at $`q = i` the value of $`F` at
+$`i^2 = -1`.
 
 The order condition cannot be dropped. Every ring map from the integral order-two completion
-`ℤ[q]^{2}` to `ℤ` sends `q` to `-1`, since `q` and `q + 2 = 1 + (q + 1)` are units there. So
-neither `q ↦ q ^ 2` nor the exponent-zero substitution `q ↦ 1` extends to an endomorphism of
-`ℤ[q]^{2}`, continuous or not: after evaluation at `-1` both would send `q` to `1`.
+$`\mathbb{Z}[q]^2` to $`\mathbb{Z}` sends $`q` to $`-1`, since $`q` and $`q + 2 = 1 + (q + 1)` are
+units there. So neither $`q \mapsto q^2` nor the exponent-zero substitution $`q \mapsto 1` extends
+to an endomorphism of $`\mathbb{Z}[q]^2`, continuous or not: after evaluation at $`-1` both would
+send $`q` to $`1`.
 
 Complex conjugation, an automorphism exchanging the primitive fourth roots of unity, carries the
-value of an integral completed element at `i` to its value at `-i`. Coefficient change from `ℤ`
-to `ℚ` carries the Taylor expansion at the integral root `-1` to the expansion at its image.
+value of an integral completed element at $`i` to its value at $`-i`. Coefficient change from
+$`\mathbb{Z}` to $`\mathbb{Q}` carries the Taylor expansion at the integral root $`-1` to the
+expansion at its image.
 -/
 
 public section
@@ -92,8 +97,8 @@ example {S : Set ℕ} (h4 : 4 ∈ S) (x : CycloCompletion ℤ S) :
   simpa using (evalRoot_algHom_apply h4 Complex.isPrimitiveRoot_I.aeval_cyclotomic
     (starRingEnd ℂ).toIntAlgHom x).symm
 
-/-- In the order-two completion `q + 2 = 1 + (q + 1)` is a unit: every index divides a power of
-`Φ_2 = q + 1`, so modulo every index the class of `q + 1` is nilpotent. -/
+/-- In the order-two completion $`q + 2 = 1 + (q + 1)` is a unit: every index divides a power of
+$`\Phi_2 = q + 1`, so modulo every index the class of $`q + 1` is nilpotent. -/
 private theorem isUnit_fromPoly_X_add_two : IsUnit (fromPoly ℤ {2} (X + 2)) := by
   refine PolyFamilyLimit.isUnit_iff_forall_isUnit_proj.mpr fun f ↦ ?_
   obtain ⟨k, hk⟩ := exists_dvd_prod_cyclotomic_pow (f := (f : ℤ[X])) (s := {2})
@@ -105,7 +110,8 @@ private theorem isUnit_fromPoly_X_add_two : IsUnit (fromPoly ℤ {2} (X + 2)) :=
   rw [PolyFamilyLimit.proj_fromPoly, h21, map_add, map_one]
   exact hnil.isUnit_one_add
 
-/-- Every ring map from the order-two completion `ℤ[q]^{2}` to `ℤ` sends `q` to `-1`. -/
+/-- Every ring map from the order-two completion $`\mathbb{Z}[q]^2` to $`\mathbb{Z}` sends $`q` to
+$`-1`. -/
 theorem ringHom_cycloCompletion_two_fromPoly_X_eq_neg_one (φ : CycloCompletion ℤ {2} →+* ℤ) :
     φ (fromPoly ℤ {2} X) = -1 := by
   have h₁ := Int.isUnit_iff.mp (isUnit_fromPoly_X.map φ)

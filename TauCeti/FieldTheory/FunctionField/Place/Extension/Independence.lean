@@ -6,49 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linear independence at a place and the single-place bound `e · f ≤ [F' : F]`
+# Linear independence at a place and the single-place bound $`e \cdot f \le [F' : F]`
 
-Let `F' / k'` be a field extension lying over `F / k`, with `F'` algebraic over `F`, and let `P'`
-be a place of `F' / k'` lying over `P = P'.restrict k F` of `F / k`.
+Let $`F' / k'` be a field extension lying over $`F / k`, with $`F'` algebraic over $`F`, and let
+$`P'` be a place of $`F' / k'` lying over the place $`P` of $`F / k` obtained as its restriction
+({name}`TauCeti.Place.restrict`).
 
-If the residues of elements `sᵢ ∈ 𝒪_{P'}` are independent over `F_P`, then the products `sᵢ tʲ`
-with a prime element `t` for `P'` and `0 ≤ j < e(P' ∣ P)` are independent over `F`, because the
-orders of the resulting blocks are pairwise distinct modulo `e(P' ∣ P)`. When `F' / F` is
-**finite**, this yields the single-place bound `e(P' ∣ P) · f(P' ∣ P) ≤ [F' : F]` and shows that
-the residue field extension `F'_{P'} / F_P` is finite-dimensional — supplying the
-residue-finiteness hypothesis for positivity `1 ≤ f(P' ∣ P)` (`TauCeti.Place.one_le_relativeDegree`)
-— so both `e(P' ∣ P)` and `f(P' ∣ P)` are bounded by `[F' : F]`.
+If the residues of elements $`s_i \in \mathcal{O}_{P'}` are independent over $`F_P`, then the
+products $`s_i t^j` with a prime element $`t` for $`P'` and $`0 \le j < e(P' \mid P)` are
+independent over $`F`, because the orders of the resulting blocks are pairwise distinct modulo
+$`e(P' \mid P)`. When $`F' / F` is *finite*, this yields the single-place bound
+$`e(P' \mid P) \cdot f(P' \mid P) \le [F' : F]` and shows that the residue field extension
+$`F'_{P'} / F_P` is finite-dimensional — supplying the residue-finiteness hypothesis for positivity
+$`1 \le f(P' \mid P)` ({name}`TauCeti.Place.one_le_relativeDegree`) — so both $`e(P' \mid P)` and
+$`f(P' \mid P)` are bounded by $`[F' : F]`.
 
-The file also records linear independence over a subfield `F₁` of families of functions of `F`
-with poles at distinct places of `F / k'` whose valuation rings contract to that of a single place
-`P₁` of `F₁ / k` (with no integrality assumption on `F / F₁`), together with the restriction case.
+The file also records linear independence over a subfield $`F_1` of families of functions of $`F`
+with poles at distinct places of $`F / k'` whose valuation rings contract to that of a single place
+$`P_1` of $`F_1 / k` (with no integrality assumption on $`F / F_1`), together with the restriction
+case.
 
 ## Main results
 
-* `TauCeti.Place.linearIndependent_mul_pow_of_linearIndependent_residue`: the independence
+* {forward}`TauCeti.Place.linearIndependent_mul_pow_of_linearIndependent_residue`: the independence
   statement carrying the fundamental inequality, together with the three ingredients of its
-  proof — `TauCeti.Place.sum_ne_zero_and_ord_eq_zero_of_isUnit`,
-  `TauCeti.Place.sum_ne_zero_of_linearIndependent_residue` and
-  `TauCeti.Place.ramificationIdx_dvd_ord_sum_of_linearIndependent_residue`.
-* `TauCeti.Place.linearIndependent_of_ord_neg_of_integers_comap_eq` and
-  `TauCeti.Place.linearIndependent_of_ord_neg_of_restrict_eq`: arbitrary families of functions
-  of `F`, each regular at the other indexed places of `F / k'` contracting to (or lying over) a
-  place `P₁` of `F₁ / k`, are linearly independent over `F₁` if each has a pole at its own place,
-  except that one distinguished nonzero function may have order at most zero at its place.
-* `TauCeti.Place.linearIndependent_pow_fin_ramificationIdx`: the first `e(P' ∣ P)` powers of
-  a uniformizer at `P'` are linearly independent over `F`.
-* `TauCeti.Place.finiteDimensional_residueField_restrict`: for finite `F' / F`, the residue
-  extension `F'_{P'} / F_P` is finite-dimensional, so `TauCeti.Place.relativeDegree` is not the
-  junk value of `Module.finrank` and `TauCeti.Place.one_le_relativeDegree` applies.
-* `TauCeti.Place.ramificationIdx_mul_relativeDegree_le_finrank`: for finite `F' / F`,
-  `e(P' ∣ P) · f(P' ∣ P) ≤ [F' : F]`, with `TauCeti.Place.ramificationIdx_le_finrank` and
-  `TauCeti.Place.relativeDegree_le_finrank` its two halves (Stichtenoth, Corollary 3.1.12).
+  proof — {forward}`TauCeti.Place.sum_ne_zero_and_ord_eq_zero_of_isUnit`,
+  {forward}`TauCeti.Place.sum_ne_zero_of_linearIndependent_residue` and
+  {forward}`TauCeti.Place.ramificationIdx_dvd_ord_sum_of_linearIndependent_residue`.
+* {forward}`TauCeti.Place.linearIndependent_of_ord_neg_of_integers_comap_eq` and
+  {forward}`TauCeti.Place.linearIndependent_of_ord_neg_of_restrict_eq`: arbitrary families of
+  functions of $`F`, each regular at the other indexed places of $`F / k'` contracting to (or lying
+  over) a place $`P_1` of $`F_1 / k`, are linearly independent over $`F_1` if each has a pole at its
+  own place, except that one distinguished nonzero function may have order at most zero at its
+  place.
+* {forward}`TauCeti.Place.linearIndependent_pow_fin_ramificationIdx`: the first $`e(P' \mid P)`
+  powers of a uniformizer at $`P'` are linearly independent over $`F`.
+* {forward}`TauCeti.Place.finiteDimensional_residueField_restrict`: for finite $`F' / F`, the
+  residue extension $`F'_{P'} / F_P` is finite-dimensional, so {name}`TauCeti.Place.relativeDegree`
+  is not the junk value of {name}`Module.finrank` and {name}`TauCeti.Place.one_le_relativeDegree`
+  applies.
+* {forward}`TauCeti.Place.ramificationIdx_mul_relativeDegree_le_finrank`: for finite $`F' / F`,
+  $`e(P' \mid P) \cdot f(P' \mid P) \le [F' : F]`, with
+  {forward}`TauCeti.Place.ramificationIdx_le_finrank` and
+  {forward}`TauCeti.Place.relativeDegree_le_finrank` its two halves (Stichtenoth, Corollary 3.1.12).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1.
 -/
 
@@ -70,8 +79,9 @@ section Independence
 
 variable (k F) (P' : Place k' F') [Algebra.IsIntegral F F']
 
-/-- A combination of elements of `𝒪_{P'}` with independent residues and coefficients in `𝒪_P`,
-one of them a unit, is nonzero and has order zero at `P'` — that is, it is a unit of `𝒪_{P'}`. -/
+/-- A combination of elements of $`\mathcal{O}_{P'}` with independent residues and coefficients in
+$`\mathcal{O}_P`, one of them a unit, is nonzero and has order zero at {lean}`P'` — that is, it is a
+unit of $`\mathcal{O}_{P'}`. -/
 theorem sum_ne_zero_and_ord_eq_zero_of_isUnit {ι : Type*} [Fintype ι] (s : ι → P'.integers)
     (hind : LinearIndependent (P'.restrict k F).ResidueField
       fun i ↦ IsLocalRing.residue P'.integers (s i))
@@ -96,9 +106,9 @@ theorem sum_ne_zero_and_ord_eq_zero_of_isUnit {ι : Type*} [Fintype ι] (s : ι 
   have hB0 : (B : F') ≠ 0 := by simpa using hunit.ne_zero
   exact ⟨hcoe ▸ hB0, hcoe ▸ (P'.isUnit_iff_ord_eq_zero hB0).mp hunit⟩
 
-/-- The order at `P'` of a nontrivial `F`-combination of elements of `𝒪_{P'}` with independent
-residues is a multiple of the ramification index: dividing by the coefficient of least order
-leaves a unit. -/
+/-- The order at {lean}`P'` of a nontrivial {lean}`F`-combination of elements of $`\mathcal{O}_{P'}`
+with independent residues is a multiple of the ramification index: dividing by the coefficient of
+least order leaves a unit. -/
 private theorem exists_ord_sum_eq_mul {ι : Type*} [Fintype ι] (s : ι → P'.integers)
     (hind : LinearIndependent (P'.restrict k F).ResidueField
       fun i ↦ IsLocalRing.residue P'.integers (s i))
@@ -126,8 +136,8 @@ private theorem exists_ord_sum_eq_mul {ι : Type*} [Fintype ι] (s : ι → P'.i
   refine ⟨by rw [hsum]; exact mul_ne_zero hd' hne, ⟨P.ord (c i₀), ?_⟩⟩
   rw [hsum, P'.ord_mul hd' hne, hord, add_zero, ord_algebraMap_restrict k F P' (c i₀)]
 
-/-- A nontrivial `F`-combination of elements of `𝒪_{P'}` whose residues are independent over the
-residue field of the place below is nonzero. -/
+/-- A nontrivial {lean}`F`-combination of elements of $`\mathcal{O}_{P'}` whose residues are
+independent over the residue field of the place below is nonzero. -/
 theorem sum_ne_zero_of_linearIndependent_residue {ι : Type*} [Fintype ι] (s : ι → P'.integers)
     (hind : LinearIndependent (P'.restrict k F).ResidueField
       fun i ↦ IsLocalRing.residue P'.integers (s i))
@@ -135,9 +145,9 @@ theorem sum_ne_zero_of_linearIndependent_residue {ι : Type*} [Fintype ι] (s : 
     (∑ i, algebraMap F F' (c i) * (s i : F')) ≠ 0 :=
   (exists_ord_sum_eq_mul k F P' s hind c hi₁).1
 
-/-- The order at `P'` of an `F`-combination of elements of `𝒪_{P'}` whose residues are independent
-over the residue field of the place below is divisible by the ramification index, because such a
-combination is a scalar in `F` times a unit at `P'`. -/
+/-- The order at {lean}`P'` of an {lean}`F`-combination of elements of $`\mathcal{O}_{P'}` whose
+residues are independent over the residue field of the place below is divisible by the ramification
+index, because such a combination is a scalar in {lean}`F` times a unit at {lean}`P'`. -/
 theorem ramificationIdx_dvd_ord_sum_of_linearIndependent_residue {ι : Type*} [Fintype ι]
     (s : ι → P'.integers)
     (hind : LinearIndependent (P'.restrict k F).ResidueField
@@ -193,12 +203,12 @@ private theorem linearIndependent_mul_pow_of_linearIndependent_residue_finite {�
   exact (sum_ne_zero_of_ord_eq_mul_add_natCast P' (fun j ↦ A j * t ^ (j : ℕ)) hTord
     (mul_ne_zero hA₁ (pow_ne_zero _ ht0))) hkey
 
-/-- **The independence statement behind the fundamental inequality** (Stichtenoth,
-Theorem 3.1.11): if the residues at `P'` of a family of elements of `𝒪_{P'}` are independent
-over the residue field of the place `P` below, and `t` is a prime element for `P'`, then the
-products of those elements with `t ^ j` for `0 ≤ j < e(P' ∣ P)` are independent over `F`. The
-reason is that the order at `P'` of an `F`-combination of the given elements is a multiple of
-`e(P' ∣ P)`, so the `e(P' ∣ P)` blocks have pairwise distinct orders. -/
+/-- *The independence statement behind the fundamental inequality* (Stichtenoth, Theorem 3.1.11): if
+the residues at {lean}`P'` of a family of elements of $`\mathcal{O}_{P'}` are independent over the
+residue field of the place $`P` below, and {lean}`t` is a prime element for {lean}`P'`, then the
+products of those elements with $`t^j` for $`0 \le j < e(P' \mid P)` are independent over {lean}`F`.
+The reason is that the order at {lean}`P'` of an {lean}`F`-combination of the given elements is a
+multiple of $`e(P' \mid P)`, so the $`e(P' \mid P)` blocks have pairwise distinct orders. -/
 theorem linearIndependent_mul_pow_of_linearIndependent_residue {ι : Type*}
     (s : ι → P'.integers)
     (hind : LinearIndependent (P'.restrict k F).ResidueField
@@ -224,11 +234,12 @@ section IndependenceOverPlace
 variable {k k' F₁ F : Type*} [Field k] [Field k'] [Field F₁] [Field F]
 variable [Algebra k F₁] [Algebra k' F] [Algebra F₁ F]
 
-/-- **Poles at places contracting to a place give independence over the subfield.** Let `P i` be
-places of `F / k'` whose valuation rings contract to that of one place `P₁` of `F₁ / k` (with no
-integrality or constant-field compatibility assumption), and let `z i ∈ F` be regular at `P j` for
-`j ≠ i`. If `z i` has a pole at `P i` for every `i ≠ i₀`, and `z i₀` is a nonzero function without
-zero at `P i₀`, then the `z i` are linearly independent over `F₁`. The index type may be infinite.
+/-- *Poles at places contracting to a place give independence over the subfield.* Let $`P(i)` be
+places of $`F / k'` whose valuation rings contract to that of one place {lean}`P₁` of $`F_1 / k`
+(with no integrality or constant-field compatibility assumption), and let $`z i \in F` be regular at
+$`P(j)` for $`j \ne i`. If $`z(i)` has a pole at $`P(i)` for every $`i \ne i_0`, and {lean}`z i₀` is
+a nonzero function without zero at {lean}`P i₀`, then the $`z(i)` are linearly independent over
+{lean}`F₁`. The index type may be infinite.
 -/
 theorem linearIndependent_of_ord_neg_of_integers_comap_eq {ι : Type*} {P₁ : Place k F₁}
     {P : ι → Place k' F} (hP : ∀ i, (P i).integers.comap (algebraMap F₁ F) = P₁.integers)
@@ -283,10 +294,11 @@ theorem linearIndependent_of_ord_neg_of_integers_comap_eq {ι : Type*} {P₁ : P
   rw [Finset.sum_filter_of_ne fun i _ h ↦ left_ne_zero_of_smul h]
   exact hc
 
-/-- **Poles at the places over a place give independence over the subfield.** Let `P i` be places
-of `F / k'` over one place `P₁` of `F₁ / k`, and let `z i ∈ F` be regular at `P j` for `j ≠ i`. If
-`z i` has a pole at `P i` for every `i ≠ i₀`, and `z i₀` is a nonzero function without zero at
-`P i₀`, then the `z i` are linearly independent over `F₁`. The index type may be infinite. -/
+/-- *Poles at the places over a place give independence over the subfield.* Let $`P(i)` be places of
+$`F / k'` over one place {lean}`P₁` of $`F_1 / k`, and let $`z i \in F` be regular at $`P(j)` for
+$`j \ne i`. If $`z(i)` has a pole at $`P(i)` for every $`i \ne i_0`, and {lean}`z i₀` is a nonzero
+function without zero at {lean}`P i₀`, then the $`z(i)` are linearly independent over {lean}`F₁`.
+The index type may be infinite. -/
 theorem linearIndependent_of_ord_neg_of_restrict_eq [Algebra k k'] [Algebra k F]
     [IsScalarTower k k' F] [IsScalarTower k F₁ F] [Algebra.IsIntegral F₁ F]
     {ι : Type*} {P₁ : Place k F₁} {P : ι → Place k' F} (hP : ∀ i, (P i).restrict k F₁ = P₁)
@@ -302,8 +314,8 @@ section RamificationIdxBound
 
 variable (F) (P' : Place k' F')
 
-/-- The first `e(P' | P)` powers of a uniformizer at `P'` are linearly independent over the
-field below. -/
+/-- The first $`e(P' \mid P)` powers of a uniformizer at {lean}`P'` are linearly independent over
+the field below. -/
 theorem linearIndependent_pow_fin_ramificationIdx {t : F'} (ht : P'.ord t = 1) :
     LinearIndependent F fun j : Fin (ramificationIdx F P') ↦ t ^ (j : ℕ) := by
   classical
@@ -332,7 +344,7 @@ theorem linearIndependent_pow_fin_ramificationIdx {t : F'} (ht : P'.ord t = 1) :
 
 variable [FiniteDimensional F F']
 
-/-- For a finite field extension `F' / F`, the ramification index of a place is at most the degree
+/-- For a finite field extension $`F' / F`, the ramification index of a place is at most the degree
 of the extension. -/
 theorem ramificationIdx_le_finrank : ramificationIdx F P' ≤ Module.finrank F F' := by
   obtain ⟨t, ht⟩ := P'.exists_isUniformizer
@@ -362,16 +374,16 @@ private theorem rank_residueField_le :
   rw [Fintype.card_prod, Fintype.card_coe, Fintype.card_fin] at hcard
   exact (Nat.le_div_iff_mul_le (ramificationIdx_pos F P')).mpr hcard
 
-/-- For a finite field extension `F' / F`, the residue field of a place is finite-dimensional over
+/-- For a finite field extension $`F' / F`, the residue field of a place is finite-dimensional over
 the residue field of the place below it. -/
 instance finiteDimensional_residueField_restrict :
     FiniteDimensional (P'.restrict k F).ResidueField P'.ResidueField :=
   Module.rank_lt_aleph0_iff.mp
     (lt_of_le_of_lt (rank_residueField_le k F P') (Cardinal.natCast_lt_aleph0))
 
-/-- **The fundamental inequality at a single place** (Stichtenoth, Theorem 3.1.11 and
-Corollary 3.1.12): for a finite field extension `F' / F`, the ramification index times the relative
-degree of a place `P'` of `F' / k'` over the place of `F / k` it lies over is at most the degree of
+/-- *The fundamental inequality at a single place* (Stichtenoth, Theorem 3.1.11 and Corollary
+3.1.12): for a finite field extension $`F' / F`, the ramification index times the relative degree of
+a place {lean}`P'` of $`F' / k'` over the place of $`F / k` it lies over is at most the degree of
 the extension. -/
 theorem ramificationIdx_mul_relativeDegree_le_finrank :
     ramificationIdx F P' * relativeDegree k F P' ≤ Module.finrank F F' := by
@@ -383,7 +395,7 @@ theorem ramificationIdx_mul_relativeDegree_le_finrank :
         rw [mul_comm]
         exact Nat.div_mul_le_self _ _
 
-/-- For a finite field extension `F' / F`, the relative degree of a place is at most the degree of
+/-- For a finite field extension $`F' / F`, the relative degree of a place is at most the degree of
 the extension. -/
 theorem relativeDegree_le_finrank : relativeDegree k F P' ≤ Module.finrank F F' :=
   le_trans (Nat.le_mul_of_pos_left _ (ramificationIdx_pos F P'))

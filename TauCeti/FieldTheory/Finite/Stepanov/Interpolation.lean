@@ -10,53 +10,62 @@ public import TauCeti.FieldTheory.Finite.Polynomial
 import TauCeti.Algebra.Polynomial.LinearFactor.Basic
 import TauCeti.Algebra.Polynomial.OfFn
 import TauCeti.LinearAlgebra.FiniteDimensional.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interpolation step of Stepanov's method
 
-Let `F` be a finite field with `q` elements, let `f ∈ F[X]` have degree `m`, and let `c ∈ ℕ`.
-Stepanov's method bounds the size of `S = {x ∈ F : f(x)^c = 1}` with an auxiliary polynomial
-`R = ∑_{i<e} f^(i c) · A_i(X, X^q)`, for `A_0, …, A_{e-1} ∈ F[X][Y]` that are not all zero, such
-that `R` vanishes to order `M` at every point of `S`. This file constructs such `A_i` by linear
-algebra.
+Let $`F` be a finite field with $`q` elements, let $`f \in F[X]` have degree $`m`, and let
+$`c \in \mathbb{N}`. Stepanov's method bounds the size of $`S = \{x \in F : f(x)^c = 1\}` with an
+auxiliary polynomial $`R = \sum_{i<e} f^{i c} \cdot A_i(X, X^q)`, for
+$`A_0, \ldots, A_{e-1} \in F[X][Y]` that are not all zero, such that $`R` vanishes to order $`M` at
+every point of $`S`. This file constructs such $`A_i` by linear algebra.
 
 ## Main results
 
-* `Polynomial.exists_ne_zero_and_forall_sum_apply_mul_X_pow_eq_zero` gives the shared
+* {forward}`Polynomial.exists_ne_zero_and_forall_sum_apply_mul_X_pow_eq_zero` gives the shared
   interpolation step over a ring with the strong rank condition. It constructs polynomial
   coefficients annihilating a finite family of linear constraints with bounded output degree.
-* `Polynomial.exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero`: if `M ≤ q` and
-  `∑_{ℓ<M} (ℓ m + D + J) < e J (D + 1)`, then there are `A_0, …, A_{e-1} ∈ F[X][Y]`, not all
-  zero, whose coefficients have degree at most `D` and whose `Y`-degrees are less than `J`, such
-  that the Hasse derivatives `D^ℓ R` with `ℓ < M` vanish on `S`.
+* {forward}`Polynomial.exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero`: if $`M \le q` and
+  $`\sum_{\mathcal{l}<M} (\mathcal{l} m + D + J) < e J (D + 1)`, then there are
+  $`A_0, \ldots, A_{e-1} \in F[X][Y]`, not all zero, whose coefficients have degree at most $`D` and
+  whose $`Y`-degrees are less than $`J`, such that the Hasse derivatives $`D^{\mathcal{l}} R` with
+  $`\mathcal{l} < M` vanish on $`S`.
 
 ## Implementation notes
 
-Let `B_{ij} ∈ F[X]` be the coefficient of `Y^j` in `A_i`. For `ℓ < q` the Hasse derivative `D^ℓ`
-commutes with multiplication by a `q`-th power, so `D^ℓ R = ∑_{i,j} D^ℓ(f^(i c) B_{ij}) X^(q j)`.
-Since `f^(N - ℓ)` divides `D^ℓ(f^N B)`, the polynomial `G_{N,ℓ}(B) = f^ℓ D^ℓ(f^N B) / f^N`
-(`Polynomial.hasseDerivCofactor`) has degree at most `ℓ m + deg B`, and it is linear in `B`.
-At `x ∈ S` we have `x^q = x` and `f(x)^(i c) = 1`, so `f(x)^ℓ (D^ℓ R)(x) = T_ℓ(x)` for
-`T_ℓ = ∑_{i,j} G_{i c, ℓ}(B_{ij}) X^j`.
-For arbitrary linear operators `T ℓ i` taking inputs of degree at most `D` to outputs of degree
-at most `K ℓ`, the coefficient count gives at most `∑_{ℓ<M} (K ℓ + J)` equations in
-`e J (D + 1)` unknowns. Strict inequality gives a nonzero solution. This count serves both the
-multiplicative construction here, where `K ℓ = ℓ m + D`, and the trace construction in
-`TauCeti.FieldTheory.Finite.Stepanov.Trace.Interpolation`. In the multiplicative argument,
-`c > 0` gives `f(x) ≠ 0` on `S`. When `c = 0`, `R` is independent of `f`, and the case `f = 1`,
-`c = 1` gives the statement. The main result is stated over a domain: a finite domain is a field,
-and over an infinite domain `Nat.card` is `0`, so `M = 0` and only the degree conditions remain.
+Let $`B_{ij} \in F[X]` be the coefficient of $`Y^j` in $`A_i`. For $`\mathcal{l} < q` the Hasse
+derivative $`D^{\mathcal{l}}` commutes with multiplication by a $`q`-th power, so
+$`D^{\mathcal{l}} R = \sum_{i,j} D^{\mathcal{l}}(f^{i c} B_{ij}) X^{q j}`. Since
+$`f^{N - \mathcal{l}}` divides $`D^{\mathcal{l}}(f^N B)`, the polynomial
+$`G_{N,\mathcal{l}}(B) = f^{\mathcal{l}} D^{\mathcal{l}}(f^N B) / f^N`
+({name}`Polynomial.hasseDerivCofactor`) has degree at most $`\mathcal{l} m + \deg B`, and it is
+linear in $`B`. At $`x \in S` we have $`x^q = x` and $`f(x)^{i c} = 1`, so
+$`f(x)^{\mathcal{l}} (D^{\mathcal{l}} R)(x) = T_{\mathcal{l}}(x)` for
+$`T_{\mathcal{l}} = \sum_{i,j} G_{i c, \mathcal{l}}(B_{ij}) X^j`. For arbitrary linear operators
+$`T \mathcal{l} i` taking inputs of degree at most $`D` to outputs of degree at most
+$`K \mathcal{l}`, the coefficient count gives at most $`\sum_{\mathcal{l}<M} (K \mathcal{l} + J)`
+equations in $`e J (D + 1)` unknowns. Strict inequality gives a nonzero solution. This count serves
+both the multiplicative construction here, where $`K \mathcal{l} = \mathcal{l} m + D`, and the trace
+construction in {module -checked}`TauCeti.FieldTheory.Finite.Stepanov.Trace.Interpolation`. In the
+multiplicative argument, $`c > 0` gives $`f(x) \ne 0` on $`S`. When $`c = 0`, $`R` is independent of
+$`f`, and the case $`f = 1`, $`c = 1` gives the statement. The main result is stated over a domain:
+a finite domain is a field, and over an infinite domain {name}`Nat.card` is $`0`, so $`M = 0` and
+only the degree conditions remain.
 
-The companion statement, that `R ≠ 0` when the `A_i` are not all zero, needs further hypotheses
-on `f`, `e` and the degrees. It is `Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff` in
-`TauCeti.FieldTheory.Finite.Stepanov.AuxiliaryPolynomial`.
+The companion statement, that $`R \ne 0` when the $`A_i` are not all zero, needs further hypotheses
+on $`f`, $`e` and the degrees. It is
+{name (scope := "TauCeti.FieldTheory.Finite.Stepanov.AuxiliaryPolynomial")}`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`
+in {module -checked}`TauCeti.FieldTheory.Finite.Stepanov.AuxiliaryPolynomial`.
 
 ## References
 
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* S. Kopparty, *The Weil bounds*, lecture notes, Rutgers University (2013), §2.2, part 2.
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* S. Kopparty, _The Weil bounds_, lecture notes, Rutgers University (2013), §2.2, part 2.
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter I.
 -/
 
@@ -66,9 +75,9 @@ open Polynomial
 
 namespace Polynomial
 
-/-- Choose polynomial coefficients `Bᵢⱼ` of degree at most `D`, not all zero, so that
-`∑ᵢⱼ T ℓ i (Bᵢⱼ) Xʲ = 0` for each `ℓ < M`. The degree bound on `T ℓ i` gives at most
-`K ℓ + J` linear conditions for each identity. -/
+/-- Choose polynomial coefficients $`B_{ij}` of degree at most {lean}`D`, not all zero, so that
+$`\sum_{i,j} T(\mathcal{l}, i)(B_{ij}) X^j = 0` for each $`\mathcal{l} < M`. The degree bound on
+$`T \mathcal{l} i` gives at most $`K \mathcal{l} + J` linear conditions for each identity. -/
 theorem exists_ne_zero_and_forall_sum_apply_mul_X_pow_eq_zero {R ι : Type*} [Ring R]
     [StrongRankCondition R] [Fintype ι] {D J M : ℕ} (K : ℕ → ℕ)
     (T : ℕ → ι → R[X] →ₗ[R] R[X])
@@ -118,8 +127,8 @@ theorem exists_ne_zero_and_forall_sum_apply_mul_X_pow_eq_zero {R ι : Type*} [Ri
 
 variable {F : Type*} [Field F]
 
-/-- At a point `x` with `f(x)^c = 1`, the value `f(x)^ℓ (D^ℓ R)(x)` is the value at `x` of the
-polynomial `∑_{i,j} G_{i c, ℓ}(B_{ij}) X^j`. -/
+/-- At a point {lean}`x` with $`f(x)^c = 1`, the value $`f(x)^{\mathcal{l}} (D^{\mathcal{l}} R)(x)`
+is the value at {lean}`x` of the polynomial $`\sum_{i,j} G_{i c, \mathcal{l}}(B_{ij}) X^j`. -/
 private theorem pow_mul_eval_hasseDeriv_eq [DecidableEq F] {e J ℓ c : ℕ} (hℓ : ℓ < Nat.card F)
     (f : F[X])
     {x : F} (hx : f.eval x ^ c = 1) (B : Fin e → Fin J → F[X]) :
@@ -144,7 +153,7 @@ private theorem pow_mul_eval_hasseDeriv_eq [DecidableEq F] {e J ℓ c : ℕ} (h�
   simp only [eval_mul, eval_pow, hxi, one_mul] at h
   simp only [eval_mul, eval_pow, eval_X, hq, h, mul_assoc]
 
-/-- The interpolation step for `c > 0`, where `f(x) ≠ 0` at every `x` with `f(x)^c = 1`. -/
+/-- The interpolation step for $`c > 0`, where $`f(x) \ne 0` at every $`x` with $`f(x)^c = 1`. -/
 private theorem exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero_of_pos {c e D J M : ℕ}
     (hc : 0 < c) (hM : M ≤ Nat.card F) (f : F[X])
     (hcount : ∑ ℓ ∈ Finset.range M, (ℓ * f.natDegree + D + J) < e * J * (D + 1)) :
@@ -190,13 +199,15 @@ private theorem exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero_of_field {
     exact ⟨A, hA0, hAc, hAY, fun x _ ℓ hℓ => by simpa using hAx x (by simp) ℓ hℓ⟩
   · exact exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero_of_pos hc hM f hcount
 
-/-- **Stepanov's interpolation step.** Let `R` be a domain, let `q = Nat.card R` and let `M ≤ q`.
-If the `e J (D + 1)` coefficients of `A_0, …, A_{e-1} ∈ R[X][Y]`, with coefficients of degree at
-most `D` and `Y`-degree less than `J`, outnumber the `∑_{ℓ<M} (ℓ deg f + D + J)` linear
-conditions, then some choice of the `A_i`, not all zero, makes `∑_i f^(i c) · A_i(X, X^q)` vanish
-to order `M` at every `x` with `f(x)^c = 1`: its Hasse derivatives of order `ℓ < M` vanish there.
-If `R` is finite, then `q` is the number of elements of `R` and `R` is a finite field. If `R` is
-infinite, then `q = 0`, so `M = 0` and only the degree conditions on the `A_i` remain. -/
+/-- *Stepanov's interpolation step.* Let {lean}`R` be a domain, let {forward_lean}`q = Nat.card R`
+and let $`M \le q`. If the $`e J (D + 1)` coefficients of $`A_0, \ldots, A_{e-1} \in R[X][Y]`, with
+coefficients of degree at most {lean}`D` and $`Y`-degree less than {lean}`J`, outnumber the
+$`\sum_{\mathcal{l}<M} (\mathcal{l} \deg f + D + J)` linear conditions, then some choice of the
+$`A_i`, not all zero, makes $`\sum_i f^{i c} \cdot A_i(X, X^q)` vanish to order {lean}`M` at every
+$`x` with $`f(x)^c = 1`: its Hasse derivatives of order $`\mathcal{l} < M` vanish there. If
+{lean}`R` is finite, then $`q` is the number of elements of {lean}`R` and {lean}`R` is a finite
+field. If {lean}`R` is infinite, then $`q = 0`, so $`M = 0` and only the degree conditions on the
+$`A_i` remain. -/
 theorem exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero {R : Type*} [CommRing R]
     [IsDomain R] {c e D J M : ℕ} (hM : M ≤ Nat.card R) (f : R[X])
     (hcount : ∑ ℓ ∈ Finset.range M, (ℓ * f.natDegree + D + J) < e * J * (D + 1)) :

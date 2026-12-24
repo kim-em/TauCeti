@@ -8,22 +8,25 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Basic
 public import Mathlib.RingTheory.PowerSeries.Order
 import TauCeti.Algebra.BigOperators.Finset.Pairs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-series expansions at rational places
 
-At a rational place with chosen uniformizer `t`, the compatible finite expansions define a
-`k`-algebra embedding of the valuation ring into `k[[T]]`. Its coefficients characterize
-congruence modulo every order-filtration step, so the embedding preserves orders and sends
-`t` to `T`. These statements do not require completeness. When the field is complete for the
-order filtration, every power series is an expansion
-(`TauCeti.Place.powerSeriesExpansion_surjective`); this applies to the completion at a rational
-place, and to the completion at any place with separable residue field viewed as a rational place
-over its coefficient field.
+At a rational place with chosen uniformizer $`t`, the compatible finite expansions define a
+$`k`-algebra embedding of the valuation ring into $`k[[T]]`. Its coefficients characterize
+congruence modulo every order-filtration step, so the embedding preserves orders and sends $`t` to
+$`T`. These statements do not require completeness. When the field is complete for the order
+filtration, every power series is an expansion
+({forward}`TauCeti.Place.powerSeriesExpansion_surjective`); this applies to the completion at a
+rational place, and to the completion at any place with separable residue field viewed as a rational
+place over its coefficient field.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2.
 -/
 
@@ -67,8 +70,8 @@ theorem coeff_powerSeriesExpansion (n : ℕ) (x : P.integers) (i : Fin n) :
   exact (P.truncatedExpansion_castLE hP ht
     (n := (i : ℕ) + 1) (m := n) (by omega) x ⟨i, by omega⟩).symm
 
-/-- Removing the first `n` coefficients of the power-series expansion leaves a function
-vanishing to order at least `n`. -/
+/-- Removing the first {lean}`n` coefficients of the power-series expansion leaves a function
+vanishing to order at least {lean}`n`. -/
 theorem sub_sum_coeff_powerSeriesExpansion_mem_filtration (n : ℕ) (x : P.integers) :
     (x : F) - ∑ i : Fin n, algebraMap k F
       (PowerSeries.coeff i (P.powerSeriesExpansion hP ht x)) * t ^ (i : ℕ) ∈
@@ -76,8 +79,8 @@ theorem sub_sum_coeff_powerSeriesExpansion_mem_filtration (n : ℕ) (x : P.integ
   simp only [P.coeff_powerSeriesExpansion hP ht]
   exact P.sub_sum_truncatedExpansion_mem_filtration hP ht n x
 
-/-- Vanishing of the first `n` expansion coefficients is exactly membership in the `n`-th
-order filtration, including the zero function. -/
+/-- Vanishing of the first {lean}`n` expansion coefficients is exactly membership in the
+{lean}`n`-th order filtration, including the zero function. -/
 theorem mem_filtration_iff_coeff_powerSeriesExpansion_eq_zero (n : ℕ) (x : P.integers) :
     (x : F) ∈ P.filtration n ↔
       ∀ i < n, PowerSeries.coeff i (P.powerSeriesExpansion hP ht x) = 0 := by
@@ -113,7 +116,7 @@ theorem powerSeriesExpansion_injective : Function.Injective (P.powerSeriesExpans
     (by simp [hx])
   exact (not_le.mpr hn) ((P.mem_filtration_iff_le_ord hxF).mp hm)
 
-/-- Two integral functions agree to order `n` precisely when their first `n` expansion
+/-- Two integral functions agree to order {lean}`n` precisely when their first {lean}`n` expansion
 coefficients agree. -/
 theorem sub_mem_filtration_iff_coeff_powerSeriesExpansion_eq (n : ℕ) (x y : P.integers) :
     (x : F) - (y : F) ∈ P.filtration n ↔
@@ -132,10 +135,10 @@ theorem powerSeriesExpansion_uniformizer :
     P.truncatedExpansion_uniformizer hP ht]
   simp [PowerSeries.coeff_X]
 
-/-- **Every power series is an expansion** when the field is complete for the order filtration of
-the rational place: if every sequence whose terms agree to increasing order, `g n ≡ g m` to order
-`m` whenever `m ≤ n`, is approximated to order `n` by a single function, then every power series
-is the uniformizer expansion of an integral function. -/
+/-- *Every power series is an expansion* when the field is complete for the order filtration of the
+rational place: if every sequence whose terms agree to increasing order, $`g n \equiv g m` to order
+$`m` whenever $`m \le n`, is approximated to order $`n` by a single function, then every power
+series is the uniformizer expansion of an integral function. -/
 theorem powerSeriesExpansion_surjective
     (hcomplete : ∀ g : ℕ → F, (∀ ⦃m n : ℕ⦄, m ≤ n → g n - g m ∈ P.filtration m) →
       ∃ x : F, ∀ n : ℕ, x - g n ∈ P.filtration n) :

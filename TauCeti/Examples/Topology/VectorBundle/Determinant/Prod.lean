@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.VectorBundle.Determinant.Prod
 
+set_option doc.verso true
+
 /-!
 # Native determinant Whitney clients
 

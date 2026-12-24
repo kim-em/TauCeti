@@ -11,23 +11,27 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+
 /-!
 # Examples of convergence in the Fell topology
 
-Sequences of closed subsets of `ℝ` and their limits in the Fell topology
-`TauCeti.fellTopology`:
+Sequences of closed subsets of $`\mathbb{R}` and their limits in the Fell topology
+{name}`TauCeti.fellTopology`:
 
-* the singletons `{n}` and the half-lines `[n, ∞)` converge to `∅`: every compact set is missed
-  for large `n`, although every `[n, ∞)` is unbounded;
-* the pairs `{0, n}` converge to `{0}`, although their Hausdorff distance to `{0}` is `n`: the
-  Fell topology is not the topology of the Hausdorff distance that Mathlib puts on `Closeds ℝ`;
-* the constant sequence `∅` does not converge to `{0}`, since `{0}` hits the open set `ℝ`;
-* the singletons `{(-1) ^ n}` have no Fell limit: along the even and the odd indices they are
-  constant, with the different Kuratowski limits `{1}` and `{-1}`.
+* the singletons $`\{n\}` and the half-lines $`[n, \infty)` converge to $`\emptyset`: every compact
+  set is missed for large $`n`, although every $`[n, \infty)` is unbounded;
+* the pairs $`\{0, n\}` converge to $`\{0\}`, although their Hausdorff distance to $`\{0\}` is $`n`:
+  the Fell topology is not the topology of the Hausdorff distance that Mathlib puts on
+  {lean}`TopologicalSpace.Closeds ℝ`;
+* the constant sequence $`\emptyset` does not converge to $`\{0\}`, since $`\{0\}` hits the open set
+  $`\mathbb{R}`;
+* the singletons $`\{(-1)^n\}` have no Fell limit: along the even and the odd indices they are
+  constant, with the different Kuratowski limits $`\{1\}` and $`\{-1\}`.
 
 The miss conditions in the first three examples all come from
-`Filter.Tendsto.eventually_forall_lt_of_bddAbove`: a set bounded above lies below `n` for every
-large natural number `n`.
+{name}`Filter.Tendsto.eventually_forall_lt_of_bddAbove`: a set bounded above lies below $`n` for
+every large natural number $`n`.
 -/
 
 open Filter Set Topology TopologicalSpace

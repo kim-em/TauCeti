@@ -10,26 +10,28 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.ArtinSchreier.Ba
 import TauCeti.FieldTheory.ArtinSchreier.Basic
 import TauCeti.RingTheory.Valuation.PowSubPow
 
+set_option doc.verso true
+
 /-!
 # Galois displacements at a reduced Artin--Schreier pole
 
-Let `F' = F(y)` with `y ^ p - y = u` in characteristic `p`, and suppose `u` has a pole
-of order `m` prime to `p`. There is a uniformizer `z` at every place above that pole
-which generates `F' / F` and satisfies
+Let $`F' = F(y)` with $`y^p - y = u` in characteristic $`p`, and suppose $`u` has a pole
+of order $`m` prime to $`p`. There is a uniformizer $`z` at every place above that pole
+which generates $`F' / F` and satisfies
 
-`ord (σ z - z) = m + 1` for every nonidentity `F`-automorphism `σ`.
+$`\operatorname{ord}(\sigma(z) - z) = m + 1` for every nonidentity $`F`-automorphism $`\sigma`.
 
 This is the local calculation used to evaluate the derivative of the uniformizer's minimal
-polynomial, and hence the different exponent of an Artin--Schreier extension. The uniformizer
-is the Bezout product supplied by
-`TauCeti.Place.exists_eq_zpow_mul_adjoin_eq_top_ord_eq_one_of_pow_sub_self_eq_of_gcd_ord_eq_one`;
-its integer exponent on `y` is nonzero in the prime field. Nonidentity automorphisms translate
-`y` by a nonzero prime-field constant, so the valuation of the displacement follows from
-`Valuation.map_add_zpow_sub_zpow`. Both positive and negative Bezout exponents are allowed.
+polynomial, and hence the different exponent of an Artin--Schreier extension. The uniformizer is the
+Bezout product supplied by
+{name}`TauCeti.Place.exists_eq_zpow_mul_adjoin_eq_top_ord_eq_one_of_pow_sub_self_eq_of_gcd_ord_eq_one`;
+its integer exponent on $`y` is nonzero in the prime field. Nonidentity automorphisms translate $`y`
+by a nonzero prime-field constant, so the valuation of the displacement follows from
+{name}`Valuation.map_add_zpow_sub_zpow`. Both positive and negative Bezout exponents are allowed.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.8.
 -/
 

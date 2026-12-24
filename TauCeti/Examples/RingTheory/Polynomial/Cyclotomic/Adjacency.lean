@@ -12,14 +12,16 @@ import Mathlib.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Adjacent and connected cyclotomic orders
 
-Over `ℤ` the orders `1` and `6` are not adjacent, but both are adjacent to `2`; so `{1, 6}` is
-not connected, although a chain through `2` joins them in the set of all orders. The divisors of
-twelve are connected over `ℤ` but not over `ℤ[1/3]`, where `3` is a unit. Over `ℚ` only equal
-orders are adjacent, since `ℚ` is not separated at any prime; equal orders are adjacent all the
-same.
+Over $`\mathbb{Z}` the orders $`1` and $`6` are not adjacent, but both are adjacent to $`2`; so
+$`\{1, 6\}` is not connected, although a chain through $`2` joins them in the set of all orders. The
+divisors of twelve are connected over $`\mathbb{Z}` but not over $`\mathbb{Z}[1/3]`, where $`3` is a
+unit. Over $`\mathbb{Q}` only equal orders are adjacent, since $`\mathbb{Q}` is not separated at any
+prime; equal orders are adjacent all the same.
 -/
 
 public section
@@ -28,13 +30,13 @@ open Relation
 
 namespace TauCeti.Examples
 
-/-- Six is not `p ^ a` for a prime `p`: it is not a prime power. -/
+/-- Six is not $`p^a` for a prime {lean}`p`: it is not a prime power. -/
 private theorem six_ne_prime_pow {p a : ℕ} (hp : p.Prime) (ha : 0 < a) : 6 ≠ p ^ a := by
   rintro h
   have : IsPrimePow 6 := h ▸ hp.isPrimePow.pow ha.ne'
   exact absurd this (by decide)
 
-/-! ### Adjacency indices -/
+/-! ## Adjacency indices -/
 
 example : cycloAdjIndex 5 5 = 0 := cycloAdjIndex_self 5
 
@@ -50,14 +52,14 @@ example : cycloAdjIndex 1 6 = 1 :=
   cycloAdjIndex_eq_one_iff.2 ⟨by decide, fun p a hp ha ↦
     ⟨by have := Nat.one_le_pow a p hp.pos; lia, by simpa using six_ne_prime_pow hp ha⟩⟩
 
-/-- The orders `4` and `6` are distinct and neither is the other times a prime power. -/
+/-- The orders $`4` and $`6` are distinct and neither is the other times a prime power. -/
 private theorem cycloAdjIndex_four_six : cycloAdjIndex 4 6 = 1 :=
   cycloAdjIndex_eq_one_iff.2 ⟨by decide, fun p a hp _ ↦
     ⟨by have := Nat.one_le_pow a p hp.pos; lia, fun h ↦ by
       have : 4 ∣ 6 := ⟨_, h⟩
       exact absurd this (by decide)⟩⟩
 
-/-! ### Adjacency over `ℤ` and `ℚ` -/
+/-! ### Adjacency over $`\mathbb{Z}` and $`\mathbb{Q}` -/
 
 example : CycloAdjacent ℤ 1 2 := by
   simpa using (cycloAdjacent_self_mul_prime_pow_iff (R := ℤ) (n := 1) (a := 1) one_ne_zero
@@ -69,7 +71,8 @@ example : CycloAdjacent ℤ 2 6 :=
 example : CycloAdjacent ℤ 3 12 :=
   cycloAdjacent_int_iff.2 (.inr ⟨2, Nat.prime_two, 2, two_pos, .inr rfl⟩)
 
-/-- The orders `1` and `6` are not adjacent over `ℤ`: their ratio is not a prime power. -/
+/-- The orders $`1` and $`6` are not adjacent over $`\mathbb{Z}`: their ratio is not a prime power.
+-/
 theorem not_cycloAdjacent_int_one_six : ¬CycloAdjacent ℤ 1 6 := by
   rw [cycloAdjacent_int_iff]
   rintro (h | ⟨p, hp, a, ha, h | h⟩)

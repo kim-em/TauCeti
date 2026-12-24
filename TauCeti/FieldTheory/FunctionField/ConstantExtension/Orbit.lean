@@ -8,13 +8,15 @@ module
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Fibre
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Equivariance
 
+set_option doc.verso true
+
 /-!
 # Finite place orbits under algebraic extension of constants
 
-Let `E = F · K` be an algebraic extension of constants of a function field `F / k`. Suppose a
-subgroup `H` of `Aut(F / k)` acts compatibly on `E / K` through a homomorphism `ρ`. Restriction
-maps the `ρ(H)`-orbit of a place of `E / K` onto the `H`-orbit of its restriction. Since the
-restriction fibres are finite, one orbit is finite exactly when the other is.
+Let $`E = F \cdot K` be an algebraic extension of constants of a function field $`F / k`. Suppose a
+subgroup $`H` of $`\operatorname{Aut}(F / k)` acts compatibly on $`E / K` through a homomorphism
+$`\rho`. Restriction maps the $`\rho(H)`-orbit of a place of $`E / K` onto the $`H`-orbit of its
+restriction. Since the restriction fibres are finite, one orbit is finite exactly when the other is.
 
 In particular, a finite exceptional orbit on a curve gives a finite orbit after extending
 constants to an algebraic closure. This allows passage to a subgroup of finite index fixing a
@@ -24,7 +26,7 @@ an explicit input.
 
 ## References
 
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955), 1–11,
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955), 1–11,
   Section 3, p. 5.
 -/
 

@@ -9,12 +9,15 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Basic
 import TauCeti.FieldTheory.RatFunc.Transcendental
 
-/-!
-# The constants of `ℂ(x)` over `ℝ`
+set_option doc.verso true
 
-The rational function field `ℂ(x)` is a function field over `ℝ`, but its full constant field is
-`ℂ`. Consequently its zero-divisor Riemann–Roch space has real dimension two. This concrete
-example shows why the equality `ℓ(0) = 1` requires the exact-constants hypothesis.
+/-!
+# The constants of $`\mathbb{C}(x)` over $`\mathbb{R}`
+
+The rational function field $`\mathbb{C}(x)` is a function field over $`\mathbb{R}`, but its full
+constant field is $`\mathbb{C}`. Consequently its zero-divisor Riemann–Roch space has real dimension
+two. This concrete example shows why the equality $`\mathcal{l}(0) = 1` requires the exact-constants
+hypothesis.
 -/
 
 public section
@@ -25,7 +28,7 @@ open AlgebraicGeometry
 
 namespace Divisor
 
-/-- The zero-divisor Riemann–Roch space of `ℂ(x)` has real dimension two. -/
+/-- The zero-divisor Riemann–Roch space of $`\mathbb{C}(x)` has real dimension two. -/
 @[simp]
 theorem dim_zero_real_ratFunc_complex :
     dim (0 : Divisor ℝ (RatFunc ℂ)) = 2 := by

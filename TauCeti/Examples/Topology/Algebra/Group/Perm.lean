@@ -7,12 +7,14 @@ module
 
 import TauCeti.Topology.Algebra.Group.Perm
 
+set_option doc.verso true
+
 /-!
 # Examples of pointwise permutation topology
 
-The infinite symmetric group is Polish and acts continuously on `ℕ`, while finite symmetric
-groups, including the group on the empty carrier, are discrete. Every identity neighbourhood
-in the infinite symmetric group contains a nonidentity transposition: finite pointwise
+The infinite symmetric group is Polish and acts continuously on $`\mathbb{N}`, while finite
+symmetric groups, including the group on the empty carrier, are discrete. Every identity
+neighbourhood in the infinite symmetric group contains a nonidentity transposition: finite pointwise
 stabilizers do not make this topology discrete.
 -/
 

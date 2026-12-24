@@ -12,35 +12,39 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
 public import TauCeti.RingTheory.DedekindDomain.Different.Tower
 import TauCeti.FieldTheory.FunctionField.Different.Derivative
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different in a tower of function fields
 
-For a tower of finite separable extensions `F₀ ⊆ F₁ ⊆ F₂`, the different exponent at a place
-`P₂` satisfies
+For a tower of finite separable extensions $`F_0 \subseteq F_1 \subseteq F_2`, the different
+exponent at a place $`P_2` satisfies
 
-`d(P₂ / P₀) = e(P₂ / P₁) d(P₁ / P₀) + d(P₂ / P₁)`.
+$`d(P_2 / P_0) = e(P_2 / P_1) d(P_1 / P_0) + d(P_2 / P_1)`.
 
 Consequently the different divisors satisfy
 
-`Diff(F₂ / F₀) = Con(Diff(F₁ / F₀)) + Diff(F₂ / F₁)`.
+$`\operatorname{Diff}(F_2 / F_0) = \operatorname{Con}(\operatorname{Diff}(F_1 / F_0)) + \operatorname{Diff}(F_2 / F_1)`.
 
 The proof reads Mathlib's transitivity theorem for different ideals coefficientwise on the local
-model over `P₀`.  Its middle layer is an affine model of `F₁` rather than the local model at `P₁`
-used to define `d(P₂ / P₁)`; `TauCeti.Place.differentExponent_eq_multiplicity_center` shows that
-the different exponent can be read on any affine model, by localizing it at the centre of `P₁`.
+model over $`P_0`. Its middle layer is an affine model of $`F_1` rather than the local model at
+$`P_1` used to define $`d(P_2 / P_1)`;
+{name}`TauCeti.Place.differentExponent_eq_multiplicity_center` shows that the different exponent can
+be read on any affine model, by localizing it at the centre of $`P_1`.
 
-This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Corollary 3.4.12.
+This is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Corollary 3.4.12.
 
 ## Main results
 
-* `TauCeti.Place.differentExponent_restrict_add`: transitivity of different exponents.
-* `TauCeti.Place.differentExponent_eq_of_finrank_left_eq_one` and
-  `TauCeti.Place.differentExponent_eq_restrict_of_finrank_right_eq_one`: a degree-one step on
-  either side of a tower leaves the different exponent unchanged.
-* `TauCeti.Place.differentExponent_map_restrictScalars`: an `F₀`-algebra isomorphism preserves
-  the different exponent.
-* `TauCeti.Divisor.different_eq_conorm_add`: transitivity of different divisors.
+* {forward}`TauCeti.Place.differentExponent_restrict_add`: transitivity of different exponents.
+* {forward}`TauCeti.Place.differentExponent_eq_of_finrank_left_eq_one` and
+  {forward}`TauCeti.Place.differentExponent_eq_restrict_of_finrank_right_eq_one`: a degree-one step
+  on either side of a tower leaves the different exponent unchanged.
+* {forward}`TauCeti.Place.differentExponent_map_restrictScalars`: an $`F_0`-algebra isomorphism
+  preserves the different exponent.
+* {forward}`TauCeti.Divisor.different_eq_conorm_add`: transitivity of different divisors.
 -/
 
 public section
@@ -85,9 +89,10 @@ variable (A : Type*) (B : Type*) {C : Type*} [CommRing A] [IsDedekindDomain A] [
   [IsIntegralClosure B A F₁] [IsIntegralClosure C A F₂]
 
 include A B in
-/-- The tower law for different exponents, read on any tower of affine models `A ⊆ B ⊆ C` of
-`F₀ ⊆ F₁ ⊆ F₂` on which `P₂` is finite: each exponent is the coefficient of a different ideal at
-a centre, so the formula is `TauCeti.multiplicity_differentIdeal_tower`. -/
+/-- The tower law for different exponents, read on any tower of affine models
+$`A \subseteq B \subseteq C` of $`F_0 \subseteq F_1 \subseteq F_2` on which {lean}`P₂` is finite:
+each exponent is the coefficient of a different ideal at a centre, so the formula is
+{name}`TauCeti.multiplicity_differentIdeal_tower`. -/
 private theorem differentExponent_restrict_add_of_affineModel (P₂ : Place k₂ F₂)
     (hC : ∀ c : C, algebraMap C F₂ c ∈ P₂.integers) :
     haveI : FiniteDimensional F₀ F₂ := FiniteDimensional.trans F₀ F₁ F₂
@@ -130,9 +135,9 @@ private theorem differentExponent_restrict_add_of_affineModel (P₂ : Place k₂
 
 end AffineTower
 
-/-- **Different exponents are transitive in towers** (Stichtenoth, Corollary 3.4.12): the
-different exponent of `P₂` over `P₀` is the different exponent over `P₁`, plus the exponent of
-`P₁` over `P₀` multiplied by `e(P₂ / P₁)`. -/
+/-- *Different exponents are transitive in towers* (Stichtenoth, Corollary 3.4.12): the different
+exponent of {lean}`P₂` over $`P_0` is the different exponent over $`P_1`, plus the exponent of
+$`P_1` over $`P_0` multiplied by $`e(P_2 / P_1)`. -/
 theorem differentExponent_restrict_add (P₂ : Place k₂ F₂) :
     haveI : FiniteDimensional F₀ F₂ := FiniteDimensional.trans F₀ F₁ F₂
     haveI : Algebra.IsSeparable F₀ F₂ := Algebra.IsSeparable.trans F₀ F₁ F₂
@@ -163,8 +168,9 @@ theorem differentExponent_restrict_add (P₂ : Place k₂ F₂) :
         ← IsScalarTower.algebraMap_apply]
   exact differentExponent_restrict_add_of_affineModel P₀.integers B P₂ hC
 
-/-- **A degree-one bottom step in a tower does not change the different exponent**: when
-`[F₁ : F₀] = 1`, the different exponent of `P₂` over `F₀` is its different exponent over `F₁`. -/
+/-- *A degree-one bottom step in a tower does not change the different exponent*: when
+$`[F_1 : F_0] = 1`, the different exponent of {lean}`P₂` over {lean}`F₀` is its different exponent
+over {lean}`F₁`. -/
 theorem differentExponent_eq_of_finrank_left_eq_one (P₂ : Place k₂ F₂)
     (h : Module.finrank F₀ F₁ = 1) :
     haveI : FiniteDimensional F₀ F₂ := FiniteDimensional.trans F₀ F₁ F₂
@@ -175,9 +181,9 @@ theorem differentExponent_eq_of_finrank_left_eq_one (P₂ : Place k₂ F₂)
   rw [differentExponent_restrict_add (k₁ := k₁) (F₁ := F₁),
     differentExponent_eq_zero_of_finrank_eq_one k₀ F₀ _ h, mul_zero, zero_add]
 
-/-- **A degree-one top step in a tower does not change the different exponent**: when
-`[F₂ : F₁] = 1`, the different exponent of `P₂` over `F₀` is the different exponent of its
-restriction to `F₁`. -/
+/-- *A degree-one top step in a tower does not change the different exponent*: when
+$`[F_2 : F_1] = 1`, the different exponent of {lean}`P₂` over {lean}`F₀` is the different exponent
+of its restriction to {lean}`F₁`. -/
 theorem differentExponent_eq_restrict_of_finrank_right_eq_one (P₂ : Place k₂ F₂)
     (h : Module.finrank F₁ F₂ = 1) :
     haveI : FiniteDimensional F₀ F₂ := FiniteDimensional.trans F₀ F₁ F₂
@@ -194,9 +200,9 @@ omit [Field k₁] [Field k₂] [Algebra k₀ k₁] [Algebra k₁ k₂] [Algebra 
   [IsScalarTower F₀ F₁ F₂] [Algebra k₁ F₁] [Algebra k₂ F₂] [Algebra k₁ F₂]
   [IsScalarTower k₀ k₁ F₁] [IsScalarTower k₁ k₂ F₂] [IsScalarTower k₁ F₁ F₂]
   [IsScalarTower k₀ k₂ F₂] [FiniteDimensional F₁ F₂] [Algebra.IsSeparable F₁ F₂] in
-/-- **Transport along an `F₀`-algebra isomorphism preserves the different exponent**: for
-`e : F₁ ≃ₐ[F₀] F₂`, the place `P₁.map (e.restrictScalars k₀)` of `F₂` has the same different
-exponent over `F₀` as `P₁` does. -/
+/-- *Transport along an {lean}`F₀`-algebra isomorphism preserves the different exponent*: for
+{lean}`e : F₁ ≃ₐ[F₀] F₂`, the place {lean}`P₁.map (e.restrictScalars k₀)` of {lean}`F₂` has the same
+different exponent over {lean}`F₀` as {lean}`P₁` does. -/
 @[simp]
 theorem differentExponent_map_restrictScalars [FiniteDimensional F₀ F₂] [Algebra.IsSeparable F₀ F₂]
     (P₁ : Place k₀ F₁) (e : F₁ ≃ₐ[F₀] F₂) :
@@ -238,9 +244,9 @@ variable [IsScalarTower k₀ k₂ F₂] [IsScalarTower k₀ F₀ F₂]
 variable [FiniteDimensional F₀ F₁] [FiniteDimensional F₁ F₂]
 variable [Algebra.IsSeparable F₀ F₁] [Algebra.IsSeparable F₁ F₂]
 
-/-- **Different divisors are transitive in towers** (Stichtenoth, Corollary 3.4.12): the
-different of `F₂ / F₀` is the conorm of the different of `F₁ / F₀`, plus the different of
-`F₂ / F₁`. -/
+/-- *Different divisors are transitive in towers* (Stichtenoth, Corollary 3.4.12): the
+different of $`F_2 / F_0` is the conorm of the different of $`F_1 / F_0`, plus the different of
+$`F_2 / F_1`. -/
 theorem different_eq_conorm_add (hF₀ : IsFunctionField k₀ F₀)
     (hF₁ : IsFunctionField k₁ F₁) :
     haveI : FiniteDimensional F₀ F₂ := FiniteDimensional.trans F₀ F₁ F₂

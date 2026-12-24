@@ -11,20 +11,23 @@ public import TauCeti.RingTheory.DeltaRing.Polynomial
 public import TauCeti.RingTheory.Smooth.FrobeniusLift
 public import TauCeti.RingTheory.WittVector.Frobenius.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for Frobenius-compatible lifts of residue points
 
-These checks compute `TauCeti.frobeniusCompatibleLift` on the affine line.
+These checks compute {name}`TauCeti.frobeniusCompatibleLift` on the affine line.
 
-* Over `W(k)`, for `k` perfect of characteristic `p`, with the Frobenius lift that applies the
-  Witt-vector Frobenius `φ` to the coefficients and sends `X` to `X ^ p`, the compatible lift of
-  the residue point `X ↦ [x]` sends `X` to the Teichmüller representative `[x]`, because
-  `φ [x] = [x] ^ p`. In particular the residue points `0` and `1` lift to `X ↦ 0` and `X ↦ 1`.
-* Over `ℤ_p` with `σ (X) = X ^ p`, the point `X ↦ p` lifts the residue point `0` but does not
-  intertwine `σ` with the identity, since `p ^ p ≠ p`. So the compatible lift is not an arbitrary
-  lift.
-* Over `ℤ_p` with `σ (X) = X ^ p + p`, the compatible lift of the residue point `0` sends `X` to a
-  solution of `y = y ^ p + p`, which is congruent to `p` modulo `p ^ 2`, not to `0`.
+* Over $`W(k)`, for $`k` perfect of characteristic $`p`, with the Frobenius lift that applies the
+  Witt-vector Frobenius $`\varphi` to the coefficients and sends $`X` to $`X^p`, the compatible lift
+  of the residue point $`X \mapsto [x]` sends $`X` to the Teichmüller representative $`[x]`, because
+  $`\varphi [x] = [x]^p`. In particular the residue points $`0` and $`1` lift to $`X \mapsto 0` and
+  $`X \mapsto 1`.
+* Over $`\mathbb{Z}_p` with $`\sigma (X) = X^p`, the point $`X \mapsto p` lifts the residue point
+  $`0` but does not intertwine $`\sigma` with the identity, since $`p^p \ne p`. So the compatible
+  lift is not an arbitrary lift.
+* Over $`\mathbb{Z}_p` with $`\sigma (X) = X^p + p`, the compatible lift of the residue point $`0`
+  sends $`X` to a solution of $`y = y^p + p`, which is congruent to $`p` modulo $`p^2`, not to $`0`.
 -/
 
 public section
@@ -41,22 +44,22 @@ section WittVector
 
 variable (k : Type*) [CommRing k] [CharP k p] [PerfectRing k p]
 
-/-- The Frobenius lift `∑ aₙ Xⁿ ↦ ∑ φ(aₙ) X ^ (p n)` of `W(k)[X]`. -/
+/-- The Frobenius lift $`\sum a_n X^n \mapsto \sum \varphi(a_n) X^{p n}` of $`W(k)[X]`. -/
 abbrev σW : (WittVector p k)[X] →+* (WittVector p k)[X] :=
   eval₂RingHom (C.comp WittVector.frobenius) (X ^ p)
 
-/-- `TauCeti.Examples.FrobeniusLift.σW` is a Frobenius lift. -/
+/-- {name}`TauCeti.Examples.FrobeniusLift.σW` is a Frobenius lift. -/
 theorem isFrobeniusLift_σW : IsFrobeniusLift p (σW p k) :=
   (WittVector.isFrobeniusLift_frobenius p k).polynomial (by simp)
 
-/-- `TauCeti.Examples.FrobeniusLift.σW` is semilinear over the Witt-vector Frobenius. -/
+/-- {name}`TauCeti.Examples.FrobeniusLift.σW` is semilinear over the Witt-vector Frobenius. -/
 theorem semiconj_algebraMap_σW :
     Semiconj (algebraMap (WittVector p k) (WittVector p k)[X]) (WittVector.frobeniusEquiv p k)
       (σW p k) :=
   fun r ↦ by simp [algebraMap_eq]
 
-/-- Over `W(k)[X]` with `X ↦ X ^ p`, the compatible lift of the residue point `X ↦ [x]` is
-evaluation at the Teichmüller representative `[x]`. -/
+/-- Over $`W(k)[X]` with $`X \mapsto X^p`, the compatible lift of the residue point $`X \mapsto [x]`
+is evaluation at the Teichmüller representative $`[x]`. -/
 theorem frobeniusCompatibleLift_teichmuller (x : k) :
     frobeniusCompatibleLift (F := WittVector.frobeniusEquiv p k) (isFrobeniusLift_σW p k)
         (semiconj_algebraMap_σW p k)
@@ -92,17 +95,18 @@ end WittVector
 
 section PadicInt
 
-/-- The Frobenius lift `∑ aₙ Xⁿ ↦ ∑ aₙ gⁿ` of `ℤ_p[X]`, for `g ≡ X ^ p` modulo `p`. -/
+/-- The Frobenius lift $`\sum a_n X^n \mapsto \sum a_n g^n` of $`\mathbb{Z}_p[X]`, for
+$`g \equiv X^p` modulo {lean}`p`. -/
 abbrev σZ (g : ℤ_[p][X]) : ℤ_[p][X] →+* ℤ_[p][X] :=
   eval₂RingHom (C.comp (RingHom.id ℤ_[p])) g
 
-/-- `TauCeti.Examples.FrobeniusLift.σZ` is `ℤ_p`-linear. -/
+/-- {name}`TauCeti.Examples.FrobeniusLift.σZ` is $`\mathbb{Z}_p`-linear. -/
 theorem semiconj_algebraMap_σZ (g : ℤ_[p][X]) :
     Semiconj (algebraMap ℤ_[p] ℤ_[p][X]) (RingEquiv.refl ℤ_[p]) (σZ p g) :=
   fun r ↦ by simp [algebraMap_eq]
 
-/-- With `σ (X) = X ^ p`, the point `X ↦ p`, which lifts the residue point `0`, does not
-intertwine `σ` with the identity of `ℤ_p`: `p ^ p ≠ p`. -/
+/-- With $`\sigma (X) = X^p`, the point $`X \mapsto p`, which lifts the residue point $`0`, does not
+intertwine $`\sigma` with the identity of $`\mathbb{Z}_p`: $`p^p \ne p`. -/
 theorem not_semiconj_aeval_p : ¬ Semiconj (aeval (p : ℤ_[p])) (σZ p (X ^ p)) id := by
   intro h
   have hX : (p : ℤ_[p]) ^ p = p := by simpa using h X
@@ -114,13 +118,15 @@ theorem not_semiconj_aeval_p : ¬ Semiconj (aeval (p : ℤ_[p])) (σZ p (X ^ p))
   have hp2 : p - 1 ≠ 0 := by have := hp.out.two_le; omega
   exact PadicInt.not_isUnit_iff_dvd.mpr dvd_rfl (IsUnit.of_pow_eq_one hunit hp2)
 
-/-- `TauCeti.Examples.FrobeniusLift.σZ` is a Frobenius lift when `g ≡ X ^ p` modulo `p`. -/
+/-- {name}`TauCeti.Examples.FrobeniusLift.σZ` is a Frobenius lift when $`g \equiv X^p` modulo
+{lean}`p`. -/
 theorem isFrobeniusLift_σZ {g : ℤ_[p][X]} (hg : (p : ℤ_[p][X]) ∣ g - X ^ p) :
     IsFrobeniusLift p (σZ p g) :=
   isFrobeniusLift_id_padicInt.polynomial hg
 
-/-- With `σ (X) = X ^ p + p`, an `ℤ_p`-point lifting the residue point `0` and intertwining `σ`
-with the identity of `ℤ_p` sends `X` to an element congruent to `p` modulo `p ^ 2`. -/
+/-- With $`\sigma (X) = X^p + p`, an $`\mathbb{Z}_p`-point lifting the residue point $`0` and
+intertwining $`\sigma` with the identity of $`\mathbb{Z}_p` sends {name}`X` to an element congruent
+to {lean}`p` modulo $`p^2`. -/
 theorem sq_dvd_X_sub_p_of_semiconj {P : ℤ_[p][X] →ₐ[ℤ_[p]] ℤ_[p]}
     (hPa : (Ideal.Quotient.mkₐ ℤ_[p] _).comp P =
       (Ideal.Quotient.mkₐ ℤ_[p] (Ideal.span {(p : ℤ_[p])})).comp (aeval 0))
@@ -134,8 +140,8 @@ theorem sq_dvd_X_sub_p_of_semiconj {P : ℤ_[p][X] →ₐ[ℤ_[p]] ℤ_[p]}
   rw [← hfix, add_sub_cancel_right]
   exact (pow_dvd_pow _ hp.out.two_le).trans (pow_dvd_pow_of_dvd hred p)
 
-/-- With `σ (X) = X ^ p + p`, the compatible lift of the residue point `0` sends `X` to an
-element congruent to `p` modulo `p ^ 2`. -/
+/-- With $`\sigma (X) = X^p + p`, the compatible lift of the residue point $`0` sends {name}`X` to
+an element congruent to {lean}`p` modulo $`p^2`. -/
 theorem sq_dvd_frobeniusCompatibleLift_X_sub_p :
     (p : ℤ_[p]) ^ 2 ∣ frobeniusCompatibleLift (F := RingEquiv.refl ℤ_[p])
       (isFrobeniusLift_σZ p (g := X ^ p + C (p : ℤ_[p])) (by simp)) (semiconj_algebraMap_σZ p _)

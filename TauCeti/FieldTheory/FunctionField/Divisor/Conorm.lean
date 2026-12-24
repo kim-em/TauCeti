@@ -12,90 +12,100 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Fundamental
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conorm of a divisor along an extension of function fields
 
-Let `F' / F` be an algebraic extension with compatible constant fields `k ⊆ k'`, and suppose
-that each place of `F / k` has only finitely many places of `F' / k'` above it. This includes
-finite extensions and algebraic constant field extensions, even infinite ones. The **conorm**
+Let $`F' / F` be an algebraic extension with compatible constant fields $`k \subseteq k'`, and
+suppose that each place of $`F / k` has only finitely many places of $`F' / k'` above it. This
+includes finite extensions and algebraic constant field extensions, even infinite ones. The *conorm*
 
-`Con(P) = ∑_{P' ∣ P} e(P' ∣ P) · P'`
+$`\operatorname{Con}(P) = \sum_{P' \mid P} e(P' \mid P) \cdot P'`
 
-therefore extends by additivity to a homomorphism `Con : Divisor k F →+ Divisor k' F'` of divisor
-groups.  Equivalently — and this is the definition used here, because it makes the coefficient
-formula definitional — the coefficient of `Con D` at `P'` is `e(P' ∣ P) · D(P)` for the place
-`P = P'.restrict k F` below `P'`.
+therefore extends by additivity to a homomorphism
+$`\operatorname{Con} \colon \operatorname{Div}(F) \to \operatorname{Div}(F')` of divisor
+groups. Equivalently — and this is the definition used here, because it makes the coefficient
+formula definitional — the coefficient of $`\operatorname{Con}(D)` at $`P'` is
+$`e(P' \mid P) \cdot D(P)` for the place $`P`, the restriction ({name}`TauCeti.Place.restrict`) of
+$`P'` to $`F / k`, below $`P'`.
 
-The conorm carries the divisor of a function `z` to the divisor of its image in `F'`, because on
-`F` the order function at `P'` is `e(P' ∣ P)` times the order function at `P`.  Hence it descends
-to a homomorphism of divisor class groups.
+The conorm carries the divisor of a function $`z` to the divisor of its image in $`F'`, because on
+$`F` the order function at $`P'` is $`e(P' \mid P)` times the order function at $`P`. Hence it
+descends to a homomorphism of divisor class groups.
 
-The degree identity `[k' : k] · deg (Con D) = [F' : F] · deg D` is proved here from the
-fundamental identity `∑_{P' ∣ P} e(P' ∣ P) f(P' ∣ P) = [F' : F]`.  It therefore holds without a
-separability hypothesis when `F / k` is an algebraic function field; a second form assumes
-separability of `F' / F` and does not require the function-field hypothesis.  The identity is
-stated cross-multiplied, since the divisibility `[k' : k] ∣ [F' : F]` that turns it into
-`deg (Con D) = n(F'/F) · deg D` needs `F` and `k'` to be linearly disjoint over `k`; under that
-hypothesis the divided form is `degree_conorm`, with `n(F'/F)` the geometric degree of the
-extension.
+The degree identity $`[k' : k] \cdot \deg(\operatorname{Con}(D)) = [F' : F] \cdot \deg(D)` is proved
+here from the fundamental identity $`\sum_{P' \mid P} e(P' \mid P) f(P' \mid P) = [F' : F]`. It
+therefore holds without a separability hypothesis when $`F / k` is an algebraic function field; a
+second form assumes separability of $`F' / F` and does not require the function-field hypothesis.
+The identity is stated cross-multiplied, since the divisibility $`[k' : k] \mid [F' : F]` that turns
+it into $`\deg(\operatorname{Con}(D)) = n(F'/F) \cdot \deg(D)` needs $`F` and $`k'` to be linearly
+disjoint over $`k`; under that hypothesis the divided form is
+{forward (full := TauCeti.Divisor.degree_conorm)}`degree_conorm`, with $`n(F'/F)` the geometric
+degree of the extension.
 
 ## Main definitions
 
-* `TauCeti.Divisor.conorm`: the conorm homomorphism `Con : Divisor k F →+ Divisor k' F'`
+* {forward}`TauCeti.Divisor.conorm`: the conorm homomorphism
+  $`\operatorname{Con} \colon \operatorname{Div}(F) \to \operatorname{Div}(F')`
   (Stichtenoth, Definition 3.1.8).
-* `TauCeti.Divisor.conormClassGroup`: the induced homomorphism `Cl(F) →+ Cl(F')` of divisor class
-  groups (Stichtenoth, Proposition 3.1.9).
+* {forward}`TauCeti.Divisor.conormClassGroup`: the induced homomorphism from $`\operatorname{Cl}(F)`
+  to $`\operatorname{Cl}(F')` of divisor class groups (Stichtenoth, Proposition 3.1.9).
 
 ## Main results
 
-* `TauCeti.Divisor.coeff_conorm`: the defining coefficient formula.
-* `TauCeti.Divisor.conorm_ofPoint`: the conorm of a place is `∑_{P' ∣ P} e(P' ∣ P) · P'`, the form
-  in which Stichtenoth defines it.
-* `TauCeti.Divisor.conorm_conorm`: the conorm is transitive in a tower of extensions
+* {forward}`TauCeti.Divisor.coeff_conorm`: the defining coefficient formula.
+* {forward}`TauCeti.Divisor.conorm_ofPoint`: the conorm of a place is
+  $`\sum_{P' \mid P} e(P' \mid P) \cdot P'`, the form in which Stichtenoth defines it.
+* {forward}`TauCeti.Divisor.conorm_conorm`: the conorm is transitive in a tower of extensions
   (Stichtenoth, Definition 3.1.8).
-* `TauCeti.Divisor.conorm_principal`: the conorm of `div z` is the divisor of the image of `z`
-  (Stichtenoth, Proposition 3.1.9).
-* `TauCeti.Divisor.conorm_zeros` and `TauCeti.Divisor.conorm_poles`: the conorm of the zero and
-  pole divisors of `z` are those of the image of `z`.
-* `TauCeti.Divisor.conorm_injective`: the conorm is injective.
-* `TauCeti.Divisor.exists_le_conorm`: every divisor of `F' / k'` is bounded above by a conorm.
-* `TauCeti.Divisor.finrank_mul_degree_conorm`: **the degree of a conorm**,
-  `[k' : k] · deg (Con D) = [F' : F] · deg D` for an algebraic function field, without a
-  separability hypothesis (Stichtenoth, Corollary 3.1.14).
-* `TauCeti.Divisor.finrank_mul_degree_conorm_of_isSeparable`: the same identity for an arbitrary
-  lower field when `F' / F` is separable.
-* `TauCeti.Divisor.degree_conorm`: the same identity divided through by `[k' : k]`, for `F` and
-  `k'` linearly disjoint over `k`: `deg (Con D) = n(F'/F) · deg D` (Stichtenoth,
-  Corollary 3.6.4).
-* `TauCeti.Divisor.degree_conorm_of_finrank_eq_finrank`: `deg (Con D) = deg D` when `F' = F · k'`
-  and `[F' : F] = [k' : k]`.
-* `TauCeti.Divisor.degree_conorm_of_finrank_eq_one`: `deg (Con D) = [F' : F] · deg D` when the
-  constant field does not grow, read straight off the cross-multiplied identity.
+* {forward}`TauCeti.Divisor.conorm_principal`: the conorm of $`\operatorname{div}(z)` is the divisor
+  of the image of $`z` (Stichtenoth, Proposition 3.1.9).
+* {forward}`TauCeti.Divisor.conorm_zeros` and {forward}`TauCeti.Divisor.conorm_poles`: the conorm of
+  the zero and pole divisors of $`z` are those of the image of $`z`.
+* {forward}`TauCeti.Divisor.conorm_injective`: the conorm is injective.
+* {forward}`TauCeti.Divisor.exists_le_conorm`: every divisor of $`F' / k'` is bounded above by a
+  conorm.
+* {forward}`TauCeti.Divisor.finrank_mul_degree_conorm`: *the degree of a conorm*,
+  $`[k' : k] \cdot \deg(\operatorname{Con}(D)) = [F' : F] \cdot \deg(D)` for an algebraic function
+  field, without a separability hypothesis (Stichtenoth, Corollary 3.1.14).
+* {forward}`TauCeti.Divisor.finrank_mul_degree_conorm_of_isSeparable`: the same identity for an
+  arbitrary lower field when $`F' / F` is separable.
+* {forward}`TauCeti.Divisor.degree_conorm`: the same identity divided through by $`[k' : k]`, for
+  $`F` and $`k'` linearly disjoint over $`k`: $`\deg(\operatorname{Con}(D)) = n(F'/F) \cdot \deg(D)`
+  (Stichtenoth, Corollary 3.6.4).
+* {forward}`TauCeti.Divisor.degree_conorm_of_finrank_eq_finrank`:
+  $`\deg(\operatorname{Con}(D)) = \deg(D)` when $`F' = F \cdot k'` and $`[F' : F] = [k' : k]`.
+* {forward}`TauCeti.Divisor.degree_conorm_of_finrank_eq_one`:
+  $`\deg(\operatorname{Con}(D)) = [F' : F] \cdot \deg(D)` when the constant field does not grow,
+  read straight off the cross-multiplied identity.
 
 ## Implementation notes
 
-The upper field `F' / k'` is an explicit argument of `conorm`, and the lower field `F / k` is
-implicit, because a divisor of `F / k` determines the latter but not the former.  This is the
-opposite convention to `TauCeti.Place.restrict`, and for the same reason: there the argument
-determines the upper field and the lower one has to be supplied.
+The upper field $`F' / k'` is an explicit argument of
+{forward (full := TauCeti.Divisor.conorm)}`conorm`, and the lower field $`F / k` is implicit,
+because a divisor of $`F / k` determines the latter but not the former. This is the opposite
+convention to {name}`TauCeti.Place.restrict`, and for the same reason: there the argument determines
+the upper field and the lower one has to be supplied.
 
-Finiteness is expressed by `Finite` instances on the restriction fibres. For finite extensions
-these are supplied by `TauCeti.Place.finite_restrict_eq`. For an algebraic constant extension,
-`TauCeti.Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top` supplies them locally.
-The degree identities below assume finite field extensions.
+Finiteness is expressed by {name}`Finite` instances on the restriction fibres. For finite extensions
+these are supplied by {name}`TauCeti.Place.finite_restrict_eq`. For an algebraic constant extension,
+{name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.Fibre")}`TauCeti.Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top`
+supplies them locally. The degree identities below assume finite field extensions.
 
-The conorm is built from its coefficients through `Finsupp.ofSupportFinite` rather than as the
-formal sum `∑_P D(P) · Con(P)`.  The coefficient formula is then definitional and additivity is
-immediate, whereas the sum form needs the fibres to be disjoint before either can be read off;
-`TauCeti.Divisor.conorm_ofPoint` recovers the sum form at a single place.
+The conorm is built from its coefficients through {name}`Finsupp.ofSupportFinite` rather than as the
+formal sum $`\sum_P D(P) \cdot \operatorname{Con}(P)`. The coefficient formula is then definitional
+and additivity is immediate, whereas the sum form needs the fibres to be disjoint before either can
+be read off; {forward}`TauCeti.Divisor.conorm_ofPoint` recovers the sum form at a single place.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Sections III.1 and III.6.  The conorm and its cross-multiplied degree identity are III.1
   (Definition 3.1.8, Proposition 3.1.9, Corollary 3.1.14); the quotient-valued degree identity
-  `deg (Con A) = [F' : F·k'] · deg A` is Corollary 3.6.4.
+  $`\deg(\operatorname{Con}(A)) = [F' : F \cdot k'] \cdot \deg(A)` is Corollary 3.6.4.
 -/
 
 public section
@@ -122,8 +132,8 @@ section FiniteFibres
 variable [Algebra.IsIntegral F F']
   [hfinite : ∀ P : Place k F, Finite {P' : Place k' F' // P'.restrict k F = P}]
 
-/-- The candidate coefficient family of the conorm is finitely supported: a place contributing to
-it lies over a place in the support of `D`, and each of those has only finitely many places above
+/-- The candidate coefficient family of the conorm is finitely supported: a place contributing to it
+lies over a place in the support of {lean}`D`, and each of those has only finitely many places above
 it. -/
 private theorem finite_support_conormCoeff (D : Divisor k F) :
     (Function.support fun P' : Place k' F' ↦
@@ -133,10 +143,11 @@ private theorem finite_support_conormCoeff (D : Divisor k F) :
   simp only [Function.mem_support, ne_eq, mul_eq_zero, not_or] at hP'
   exact Set.mem_biUnion (Finset.mem_coe.mpr (WeilDivisor.mem_support_iff.mpr hP'.2)) rfl
 
-/-- **The conorm of a divisor** along an algebraic extension with finite restriction fibres
-(Stichtenoth, Definition 3.1.8): the divisor whose coefficient at a place `P'` is `e(P' ∣ P)` times
-the coefficient of `D` at the place `P` that `P'` lies over.  On a single place it is the formal
-sum `∑_{P' ∣ P} e(P' ∣ P) · P'`; see `TauCeti.Divisor.conorm_ofPoint`. -/
+/-- *The conorm of a divisor* along an algebraic extension with finite restriction fibres
+(Stichtenoth, Definition 3.1.8): the divisor whose coefficient at a place $`P'` is $`e(P' \mid P)`
+times the coefficient of $`D` at the place $`P` that $`P'` lies over. On a single place it is the
+formal sum $`\sum_{P' \mid P} e(P' \mid P) \cdot P'`; see {forward}`TauCeti.Divisor.conorm_ofPoint`.
+-/
 noncomputable def conorm : Divisor k F →+ Divisor k' F' where
   toFun D := Finsupp.ofSupportFinite
     (fun P' : Place k' F' ↦ (Place.ramificationIdx F P' : ℤ) * D.coeff (P'.restrict k F))
@@ -151,14 +162,16 @@ noncomputable def conorm : Divisor k F →+ Divisor k' F' where
       Finsupp.ofSupportFinite_coe]
     simp [mul_add]
 
-/-- **The defining coefficient formula of the conorm**: the coefficient of `Con D` at a place `P'`
-of `F' / k'` is `e(P' ∣ P)` times the coefficient of `D` at the place `P` below it. -/
+/-- *The defining coefficient formula of the conorm*: the coefficient of $`\operatorname{Con}(D)` at
+a place {lean}`P'` of $`F' / k'` is $`e(P' \mid P)` times the coefficient of {lean}`D` at the place
+$`P` below it. -/
 @[simp]
 theorem coeff_conorm (D : Divisor k F) (P' : Place k' F') :
     (conorm k' F' D).coeff P' = Place.ramificationIdx F P' * D.coeff (P'.restrict k F) := (rfl)
 
-/-- A place of `F' / k'` lies in the support of `Con D` exactly when the place below it lies in
-the support of `D`: the ramification indices are positive, so nothing cancels. -/
+/-- A place of $`F' / k'` lies in the support of $`\operatorname{Con}(D)` exactly when the place
+below it lies in the support of {lean}`D`: the ramification indices are positive, so nothing
+cancels. -/
 theorem mem_support_conorm_iff {D : Divisor k F} {P' : Place k' F'} :
     P' ∈ (conorm k' F' D).support ↔ P'.restrict k F ∈ D.support := by
   have he : Place.ramificationIdx F P' ≠ 0 := (Place.ramificationIdx_pos F P').ne'
@@ -166,10 +179,11 @@ theorem mem_support_conorm_iff {D : Divisor k F} {P' : Place k' F'} :
     mul_eq_zero, not_or]
   simp [he]
 
-/-- **The conorm of a place** (Stichtenoth, Definition 3.1.8): `Con P = ∑_{P' ∣ P} e(P' ∣ P) · P'`,
-the divisor supported on the finitely many places of `F' / k'` lying over `P` with the
-ramification indices as multiplicities.  Its expansion as a sum of point divisors is
-`TauCeti.AlgebraicGeometry.WeilDivisor.ofFinsetWithMultiplicity_eq_sum`. -/
+/-- *The conorm of a place* (Stichtenoth, Definition 3.1.8):
+$`\operatorname{Con}(P) = \sum_{P' \mid P} e(P' \mid P) \cdot P'`, the divisor supported on the
+finitely many places of $`F' / k'` lying over {lean}`P` with the ramification indices as
+multiplicities. Its expansion as a sum of point divisors is
+{name}`TauCeti.AlgebraicGeometry.WeilDivisor.ofFinsetWithMultiplicity_eq_sum`. -/
 theorem conorm_ofPoint (P : Place k F) :
     conorm k' F' (WeilDivisor.ofPoint P) =
       WeilDivisor.ofFinsetWithMultiplicity
@@ -182,8 +196,8 @@ theorem conorm_ofPoint (P : Place k F) :
   · simp [h]
   · simp [h, WeilDivisor.coeff_ofPoint_of_ne h]
 
-/-- **The conorm along the identity extension is the identity.** Every place restricts to itself
-and the ramification index is `1`, so no coefficient moves. -/
+/-- *The conorm along the identity extension is the identity.* Every place restricts to itself
+and the ramification index is $`1`, so no coefficient moves. -/
 @[simp]
 theorem conorm_self {k F : Type*} [Field k] [Field F] [Algebra k F] (D : Divisor k F) :
     conorm k F D = D := by
@@ -201,9 +215,9 @@ theorem conorm_mono : Monotone (conorm k' F' : Divisor k F → Divisor k' F') :=
 theorem conorm_nonneg {D : Divisor k F} (hD : 0 ≤ D) : 0 ≤ conorm k' F' D := by
   simpa using conorm_mono k' F' hD
 
-/-- **Every divisor of `F' / k'` is bounded above by a conorm**: for every divisor `D'` of
-`F' / k'` there is a divisor `D` of `F / k` with `D' ≤ Con D`.  This transports estimates on the
-divisors of `F / k` to all divisors of `F' / k'`. -/
+/-- *Every divisor of $`F' / k'` is bounded above by a conorm*: for every divisor {lean}`D'` of
+$`F' / k'` there is a divisor $`D` of $`F / k` with $`D' \le \operatorname{Con}(D)`. This transports
+estimates on the divisors of $`F / k` to all divisors of $`F' / k'`. -/
 theorem exists_le_conorm (D' : Divisor k' F') : ∃ D : Divisor k F, D' ≤ conorm k' F' D := by
   classical
   induction D' using Finsupp.induction_linear with
@@ -228,7 +242,7 @@ theorem exists_le_conorm (D' : Divisor k' F') : ∃ D : Divisor k F, D' ≤ cono
         exact mul_nonneg (by positivity) le_sup_right
       · rw [WeilDivisor.coeff_ofPoint_of_ne hQ, mul_zero, mul_zero]
 
-/-- **The conorm is injective**: every place of `F / k` is the restriction of a place of `F' / k'`,
+/-- *The conorm is injective*: every place of $`F / k` is the restriction of a place of $`F' / k'`,
 and the ramification indices are nonzero. -/
 theorem conorm_injective [Algebra.IsIntegral k k'] (hF' : IsFunctionField k' F') :
     Function.Injective (conorm k' F' : Divisor k F → Divisor k' F') := by
@@ -249,11 +263,12 @@ section Degree
 
 variable [FiniteDimensional F F']
 
-/-- The degree of the conorm of a place: `[k' : k] · deg (Con P) = [F' : F] · deg P`.  The
-fundamental identity sums the products `e(P' ∣ P) · f(P' ∣ P)` over the fibre, and
-`TauCeti.Place.finrank_mul_degree_eq_relativeDegree_mul_degree_restrict` turns each residue degree
-`f(P' ∣ P)` into the ratio of the degrees of `P'` and `P`.  This is the case from which the
-general identity follows by additivity. -/
+/-- The degree of the conorm of a place:
+$`[k' : k] \cdot \deg(\operatorname{Con}(P)) = [F' : F] \cdot \deg(P)`. The fundamental identity
+sums the products $`e(P' \mid P) \cdot f(P' \mid P)` over the fibre, and
+{name}`TauCeti.Place.finrank_mul_degree_eq_relativeDegree_mul_degree_restrict` turns each residue
+degree $`f(P' \mid P)` into the ratio of the degrees of $`P'` and {lean}`P`. This is the case from
+which the general identity follows by additivity. -/
 private theorem finrank_mul_degree_conorm_ofPoint (P : Place k F)
     (hfund : ∑ P' ∈
       (Place.finite_setOf_restrict_eq (k' := k') (F' := F') k F P).toFinset,
@@ -295,32 +310,31 @@ private theorem finrank_mul_degree_conorm_of_fundamental_identity
 
 variable [Algebra.IsIntegral k k']
 
-/-- **The degree of a conorm for a separable extension, cross-multiplied** (Stichtenoth,
-Corollary 3.1.14):
-`[k' : k] · deg (Con D) = [F' : F] · deg D`.  Nothing here is divided, so no divisibility is
-presupposed; dividing through by `[k' : k]` needs
-`TauCeti.finrank_dvd_finrank_of_finrank_constantCompositum_eq`, and the divided identity is
-`TauCeti.Divisor.degree_conorm_of_isSeparable`.
+/-- *The degree of a conorm for a separable extension, cross-multiplied* (Stichtenoth, Corollary
+3.1.14): $`[k' : k] \cdot \deg(\operatorname{Con}(D)) = [F' : F] \cdot \deg(D)`. Nothing here is
+divided, so no divisibility is presupposed; dividing through by $`[k' : k]` needs
+{name}`TauCeti.finrank_dvd_finrank_of_finrank_constantCompositum_eq`, and the divided identity is
+{forward}`TauCeti.Divisor.degree_conorm_of_isSeparable`.
 
-This form requires no function-field hypothesis on `F / k`.  For an algebraic function field the
+This form requires no function-field hypothesis on $`F / k`.  For an algebraic function field the
 identity holds for every finite extension, without separability; that is
-`TauCeti.Divisor.finrank_mul_degree_conorm`. -/
+{forward}`TauCeti.Divisor.finrank_mul_degree_conorm`. -/
 theorem finrank_mul_degree_conorm_of_isSeparable [Algebra.IsSeparable F F'] (D : Divisor k F) :
     (Module.finrank k k' : ℤ) * degree (conorm k' F' D) = (Module.finrank F F' : ℤ) * degree D := by
   apply finrank_mul_degree_conorm_of_fundamental_identity k' F'
   exact fun P ↦ Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isSeparable k F P
     fun _ ↦ Set.Finite.mem_toFinset _
 
-/-- **The degree of a conorm, cross-multiplied** (Stichtenoth, Corollary 3.1.14): for an
-algebraic function field `F / k` and any finite extension `F' / F`,
-`[k' : k] · deg (Con D) = [F' : F] · deg D`.  No separability or perfectness hypothesis is
-required.
+/-- *The degree of a conorm, cross-multiplied* (Stichtenoth, Corollary 3.1.14): for an algebraic
+function field $`F / k` and any finite extension $`F' / F`,
+$`[k' : k] \cdot \deg(\operatorname{Con}(D)) = [F' : F] \cdot \deg(D)`. No separability or
+perfectness hypothesis is required.
 
-Nothing here is divided, so no divisibility is presupposed; dividing through by `[k' : k]` needs
-`TauCeti.finrank_dvd_finrank_of_finrank_constantCompositum_eq`, and the divided identity is
-`TauCeti.Divisor.degree_conorm`.  If `F' / F` is separable, the identity holds without assuming
-that `F / k` is a function field; see
-`TauCeti.Divisor.finrank_mul_degree_conorm_of_isSeparable`. -/
+Nothing here is divided, so no divisibility is presupposed; dividing through by $`[k' : k]` needs
+{name}`TauCeti.finrank_dvd_finrank_of_finrank_constantCompositum_eq`, and the divided identity is
+{forward}`TauCeti.Divisor.degree_conorm`. If $`F' / F` is separable, the identity holds without
+assuming that $`F / k` is a function field; see
+{name}`TauCeti.Divisor.finrank_mul_degree_conorm_of_isSeparable`. -/
 theorem finrank_mul_degree_conorm (hF : IsFunctionField k F) (D : Divisor k F) :
     (Module.finrank k k' : ℤ) * degree (conorm k' F' D) = (Module.finrank F F' : ℤ) * degree D := by
   apply finrank_mul_degree_conorm_of_fundamental_identity k' F'
@@ -343,23 +357,23 @@ private theorem degree_conorm_of_cross_mul
   ring
 
 omit [Algebra.IsIntegral k k'] in
-/-- **The degree of a conorm, divided through**: when adjoining the constant field `k'` to `F`
-costs exactly `[k' : k]` — the degree form of linear disjointness of `F` and `k'` over `k` — so
-that `[k' : k]` divides `[F' : F]` with quotient the geometric degree `n(F'/F)`, the conorm
-multiplies degrees by `n(F'/F)`.
+/-- *The degree of a conorm, divided through*: when adjoining the constant field {lean}`k'` to
+{lean}`F` costs exactly $`[k' : k]` — the degree form of linear disjointness of {lean}`F` and
+{lean}`k'` over {lean}`k` — so that $`[k' : k]` divides $`[F' : F]` with quotient the geometric
+degree $`n(F'/F)`, the conorm multiplies degrees by $`n(F'/F)`.
 
 This is Stichtenoth's Corollary 3.6.4.  The cross-multiplied
-`TauCeti.Divisor.finrank_mul_degree_conorm` (Corollary 3.1.14) is the form that holds without
-linear disjointness, and this is that identity divided through by `[k' : k]`.  No separability or
+{name}`TauCeti.Divisor.finrank_mul_degree_conorm` (Corollary 3.1.14) is the form that holds without
+linear disjointness, and this is that identity divided through by $`[k' : k]`.  No separability or
 perfectness hypothesis is required.
 
-The hypothesis `h` is supplied by
-`TauCeti.finrank_constantCompositum_eq_finrank_of_isSeparable` whenever `k' / k` is finite
-separable and `k` is the exact constant field of `F`, and by
-`TauCeti.finrank_constantCompositum_eq_finrank_of_linearDisjoint` from Mathlib's
-`IntermediateField.LinearDisjoint`.  Together with the section's `[FiniteDimensional F F']` it
-forces `[k' : k]` to be finite and positive, which is what licenses the division; no separate
-finiteness assumption on `k' / k` is needed. -/
+The hypothesis {lean}`h` is supplied by
+{name}`TauCeti.finrank_constantCompositum_eq_finrank_of_isSeparable` whenever $`k' / k` is finite
+separable and {lean}`k` is the exact constant field of {lean}`F`, and by
+{name}`TauCeti.finrank_constantCompositum_eq_finrank_of_linearDisjoint` from Mathlib's
+{name}`IntermediateField.LinearDisjoint`. Together with the section's
+{lean}`[FiniteDimensional F F']` it forces $`[k' : k]` to be finite and positive, which is what
+licenses the division; no separate finiteness assumption on $`k' / k` is needed. -/
 theorem degree_conorm (hF : IsFunctionField k F)
     (h : Module.finrank F (constantCompositum F k' F') = Module.finrank k k') (D : Divisor k F) :
     degree (conorm k' F' D) = geometricDegree F k' F' * degree D :=
@@ -367,8 +381,9 @@ theorem degree_conorm (hF : IsFunctionField k F)
   degree_conorm_of_cross_mul k' F' h D (finrank_mul_degree_conorm k' F' hF D)
 
 omit [Algebra.IsIntegral k k'] in
-/-- **The conorm preserves degrees when `F' = F · k'` and `[F' : F] = [k' : k]`**: the geometric
-degree is then one, so `deg (Con D) = deg D`. No separability of `k' / k` is assumed. -/
+/-- *The conorm preserves degrees when $`F' = F \cdot k'` and $`[F' : F] = [k' : k]`*: the geometric
+degree is then one, so $`\deg(\operatorname{Con}(D)) = \deg(D)`. No separability of $`k' / k` is
+assumed. -/
 theorem degree_conorm_of_finrank_eq_finrank (hF : IsFunctionField k F)
     (h : constantCompositum F k' F' = ⊤) (hn : Module.finrank F F' = Module.finrank k k')
     (D : Divisor k F) : degree (conorm k' F' D) = degree D := by
@@ -376,9 +391,9 @@ theorem degree_conorm_of_finrank_eq_finrank (hF : IsFunctionField k F)
     (geometricDegree_eq_one_iff F k' F').2 h, Nat.cast_one, one_mul]
 
 omit [Algebra.IsIntegral k k'] in
-/-- **The degree of a conorm for a separable extension, divided through**: the version of
-`TauCeti.Divisor.degree_conorm` which requires no function-field hypothesis on `F / k`, but
-instead assumes that `F' / F` is separable. -/
+/-- *The degree of a conorm for a separable extension, divided through*: the version of
+{name}`TauCeti.Divisor.degree_conorm` which requires no function-field hypothesis on $`F / k`, but
+instead assumes that $`F' / F` is separable. -/
 theorem degree_conorm_of_isSeparable [Algebra.IsSeparable F F']
     (h : Module.finrank F (constantCompositum F k' F') = Module.finrank k k') (D : Divisor k F) :
     degree (conorm k' F' D) = geometricDegree F k' F' * degree D :=
@@ -395,11 +410,11 @@ private theorem degree_conorm_of_finrank_eq_one_of_cross_mul
   simpa using hmul
 
 omit [Algebra.IsIntegral k k'] in
-/-- **The conorm multiplies degrees by `[F' : F]` when the constant field does not grow**, i.e.
-when `[k' : k] = 1`. No hypothesis on where the constants sit is needed: the cross-multiplied
-identity `finrank_mul_degree_conorm` already has `[k' : k]` as its left factor, so setting it to
-one reads the degree off directly. This is the shape a curve over its own base field presents,
-where `k' = k` is that base field. -/
+/-- *The conorm multiplies degrees by $`[F' : F]` when the constant field does not grow*, i.e. when
+$`[k' : k] = 1`. No hypothesis on where the constants sit is needed: the cross-multiplied identity
+{name}`finrank_mul_degree_conorm` already has $`[k' : k]` as its left factor, so setting it to one
+reads the degree off directly. This is the shape a curve over its own base field presents, where
+$`k' = k` is that base field. -/
 @[simp]
 theorem degree_conorm_of_finrank_eq_one (hF : IsFunctionField k F)
     (h : Module.finrank k k' = 1) (D : Divisor k F) :
@@ -409,8 +424,8 @@ theorem degree_conorm_of_finrank_eq_one (hF : IsFunctionField k F)
     (finrank_mul_degree_conorm k' F' hF D)
 
 omit [Algebra.IsIntegral k k'] in
-/-- **The conorm multiplies degrees by `[F' : F]` for a separable extension with unchanged
-constants**, without requiring a function-field hypothesis on `F / k`. -/
+/-- *The conorm multiplies degrees by $`[F' : F]` for a separable extension with unchanged
+constants*, without requiring a function-field hypothesis on $`F / k`. -/
 @[simp]
 theorem degree_conorm_of_isSeparable_of_finrank_eq_one [Algebra.IsSeparable F F']
     (h : Module.finrank k k' = 1) (D : Divisor k F) :
@@ -428,8 +443,8 @@ variable [Algebra.IsIntegral F F']
 
 /-! ### Principal divisors and divisor classes -/
 
-/-- **The conorm of a principal divisor is principal** (Stichtenoth, Proposition 3.1.9): the conorm
-of `div z` is the divisor of the image of `z` in `F'`. -/
+/-- *The conorm of a principal divisor is principal* (Stichtenoth, Proposition 3.1.9): the conorm
+of $`\operatorname{div}(z)` is the divisor of the image of {lean}`z` in {lean}`F'`. -/
 theorem conorm_principal (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (z : Fˣ) :
     conorm k' F' (principal hF z) =
       principal hF' (Units.map (algebraMap F F' : F →* F') z) := by
@@ -439,7 +454,8 @@ theorem conorm_principal (hF : IsFunctionField k F) (hF' : IsFunctionField k' F'
   rw [coeff_conorm, coeff_principal, coeff_principal, hz,
     Place.ord_algebraMap_restrict k F P' (z : F)]
 
-/-- The conorm of the zero divisor `(z)₀` is the zero divisor of the image of `z` in `F'`. -/
+/-- The conorm of the zero divisor $`(z)_0` is the zero divisor of the image of {lean}`z` in
+{lean}`F'`. -/
 @[simp]
 theorem conorm_zeros (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (z : Fˣ) :
     conorm k' F' (zeros hF z) = zeros hF' (Units.map (algebraMap F F' : F →* F') z) := by
@@ -448,7 +464,8 @@ theorem conorm_zeros (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (z
     Place.ord_algebraMap_restrict k F P' (z : F), mul_max_of_nonneg _ _ (Int.natCast_nonneg _),
     mul_zero]
 
-/-- The conorm of the pole divisor `(z)_∞` is the pole divisor of the image of `z` in `F'`. -/
+/-- The conorm of the pole divisor $`(z)_{\infty}` is the pole divisor of the image of {lean}`z` in
+{lean}`F'`. -/
 @[simp]
 theorem conorm_poles (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (z : Fˣ) :
     conorm k' F' (poles hF z) = poles hF' (Units.map (algebraMap F F' : F →* F') z) := by
@@ -462,7 +479,7 @@ theorem conorm_mem_principalSubgroup (hF : IsFunctionField k F) (hF' : IsFunctio
   exact (mem_principalSubgroup_iff hF').mpr
     ⟨Units.map (algebraMap F F' : F →* F') z, (conorm_principal k' F' hF hF' z).symm⟩
 
-/-- **The conorm respects linear equivalence** (Stichtenoth, Proposition 3.1.9). -/
+/-- *The conorm respects linear equivalence* (Stichtenoth, Proposition 3.1.9). -/
 theorem linearlyEquivalent_conorm (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
     {A B : Divisor k F} (h : (Place.orderSystem hF).LinearlyEquivalent A B) :
     (Place.orderSystem hF').LinearlyEquivalent (conorm k' F' A) (conorm k' F' B) := by
@@ -470,8 +487,8 @@ theorem linearlyEquivalent_conorm (hF : IsFunctionField k F) (hF' : IsFunctionFi
   rw [← map_sub]
   exact conorm_mem_principalSubgroup k' F' hF hF' h
 
-/-- **The conorm on divisor classes** (Stichtenoth, Proposition 3.1.9): the conorm descends to a
-homomorphism `Cl(F) →+ Cl(F')` of divisor class groups. -/
+/-- *The conorm on divisor classes* (Stichtenoth, Proposition 3.1.9): the conorm descends to a
+homomorphism from $`\operatorname{Cl}(F)` to $`\operatorname{Cl}(F')` of divisor class groups. -/
 noncomputable def conormClassGroup (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') :
     (Place.orderSystem hF).ClassGroup →+ (Place.orderSystem hF').ClassGroup :=
   WeilDivisor.OrderSystem.ClassGroup.lift (Place.orderSystem hF)
@@ -512,8 +529,8 @@ variable [hfinite₁ : ∀ P : Place k₁ F₁, Finite {P' : Place k₂ F₂ // 
 
 variable (k₁ F₁ k₂ F₂)
 
-/-- **The conorm is transitive in a tower** (Stichtenoth, Definition 3.1.8): the conorm from
-`F₀ / k₀` to `F₂ / k₂` factors through `F₁ / k₁`.  This is the divisor form of the
+/-- *The conorm is transitive in a tower* (Stichtenoth, Definition 3.1.8): the conorm from
+$`F_0 / k_0` to $`F_2 / k_2` factors through $`F_1 / k_1`.  This is the divisor form of the
 multiplicativity of the ramification indices in a tower.
 
 Only integrality and finite restriction fibres are assumed for the adjacent extensions.

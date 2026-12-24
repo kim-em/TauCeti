@@ -10,39 +10,44 @@ public import TauCeti.FieldTheory.FunctionField.Hyperelliptic.Genus.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Map
 -- Proof-only: `-(X ^ 2 + 1)` is squarefree away from characteristic two.
 import TauCeti.Algebra.Polynomial.Squarefree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A genus-zero function field that is not rational
 
 Genus zero together with a divisor of degree one forces a function field to be rational
-(`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`, Stichtenoth,
+({name}`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one`, Stichtenoth,
 Proposition 1.6.3). Genus zero alone does not. This file records the standard counterexample: the
-function field of the conic `x² + y² + 1 = 0` over a field `k` in which `a² + b² + 1 = 0` has no
-solution, such as `ℝ`, `ℚ`, or any ordered field (Stichtenoth, Remark 1.6.4).
+function field of the conic $`x^2 + y^2 + 1 = 0` over a field $`k` in which $`a^2 + b^2 + 1 = 0` has
+no solution, such as $`\mathbb{R}`, $`\mathbb{Q}`, or any ordered field (Stichtenoth, Remark 1.6.4).
 
-Over such a `k`, a field containing `x` and `y` with `x² + y² + 1 = 0` has no place of degree one:
-the residue field of a rational place `P` is `k`, so if `x` is regular at `P` the residues of `x`
-and `y` solve `a² + b² + 1 = 0`, and if `x` has a pole at `P` then so does `y`, and the residue of
-`y / x` is a square root of `−1`. In particular such a field is not isomorphic to `k(x)`.
+Over such a $`k`, a field containing $`x` and $`y` with $`x^2 + y^2 + 1 = 0` has no place of degree
+one: the residue field of a rational place $`P` is $`k`, so if $`x` is regular at $`P` the residues
+of $`x` and $`y` solve $`a^2 + b^2 + 1 = 0`, and if $`x` has a pole at $`P` then so does $`y`, and
+the residue of $`y / x` is a square root of $`-1`. In particular such a field is not isomorphic to
+$`k(x)`.
 
-The function field of the conic is `F = k(x, y)` with `y² = −(x² + 1)`, an extension
-`y² = f(x)` with `f` squarefree of degree two whenever `2 ≠ 0` in `k`; so it has genus
-`⌊(2 − 1) / 2⌋ = 0` and exact constant field `k` by `TauCeti.genus_eq_of_sq_eq`. When the conic
-has no `k`-point it therefore has no divisor of degree one either.
+The function field of the conic is $`F = k(x, y)` with $`y^2 = -(x^2 + 1)`, an extension
+$`y^2 = f(x)` with $`f` squarefree of degree two whenever $`2 \ne 0` in $`k`; so it has genus
+$`\lfloor(2 - 1) / 2\rfloor = 0` and exact constant field $`k` by {name}`TauCeti.genus_eq_of_sq_eq`.
+When the conic has no $`k`-point it therefore has no divisor of degree one either.
 
 ## Main results
 
-* `TauCeti.Place.degree_ne_one_of_sq_add_sq_add_one_eq_zero`: over such a `k`, a field containing
-  `x` and `y` with `x² + y² + 1 = 0` has no place of degree one.
-* `TauCeti.isEmpty_algEquiv_ratFunc_of_sq_add_sq_add_one_eq_zero`: **such a field is not
-  rational**.
-* `TauCeti.genus_eq_zero_of_sq_add_sq_add_one_eq_zero`: the conic has genus zero when `2 ≠ 0`.
-* `TauCeti.not_exists_divisor_degree_eq_one_of_sq_add_sq_add_one_eq_zero`: the conic without
-  `k`-points has no divisor of degree one.
+* {forward}`TauCeti.Place.degree_ne_one_of_sq_add_sq_add_one_eq_zero`: over such a $`k`, a field
+  containing $`x` and $`y` with $`x^2 + y^2 + 1 = 0` has no place of degree one.
+* {forward}`TauCeti.isEmpty_algEquiv_ratFunc_of_sq_add_sq_add_one_eq_zero`: *such a field is not
+  rational*.
+* {forward}`TauCeti.genus_eq_zero_of_sq_add_sq_add_one_eq_zero`: the conic has genus zero when
+  $`2 \ne 0`.
+* {forward}`TauCeti.not_exists_divisor_degree_eq_one_of_sq_add_sq_add_one_eq_zero`: the conic
+  without $`k`-points has no divisor of degree one.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Remark 1.6.4.
 -/
 
@@ -60,10 +65,11 @@ section Place
 
 variable [Algebra k F]
 
-/-- **The conic `x² + y² + 1 = 0` has no rational place.** If `a² + b² + 1 = 0` has no solution
-in `k`, then a field `F / k` containing `x` and `y` with `x² + y² + 1 = 0` has no place of degree
-one: at such a place the relation, or its rescaling `(y / x)² + (1 / x)² + 1 = 0` at a pole of
-`x`, would reduce to a solution in the residue field `k`. -/
+/-- *The conic $`x^2 + y^2 + 1 = 0` has no rational place.* If $`a^2 + b^2 + 1 = 0` has no solution
+in {lean}`k`, then a field $`F / k` containing {lean}`x` and {lean}`y` with $`x^2 + y^2 + 1 = 0` has
+no place of degree one: at such a place the relation, or its rescaling
+$`(y / x)^2 + (1 / x)^2 + 1 = 0` at a pole of {lean}`x`, would reduce to a solution in the residue
+field {lean}`k`. -/
 theorem Place.degree_ne_one_of_sq_add_sq_add_one_eq_zero (hk : ∀ a b : k, a ^ 2 + b ^ 2 + 1 ≠ 0)
     {x y : F} (hxy : x ^ 2 + y ^ 2 + 1 = 0) (P : Place k F) : P.degree ≠ 1 := by
   intro hP
@@ -113,10 +119,11 @@ theorem Place.degree_ne_one_of_sq_add_sq_add_one_eq_zero (hk : ∀ a b : k, a ^ 
     rw [map_add, map_add, map_pow, map_pow, map_one, map_zero, hφ ⟨x⁻¹, hinv'⟩ hinv] at this
     exact hk (φ ⟨y / x, hu⟩) 0 this
 
-/-- **A field with a pointless conic is not rational** (Stichtenoth, Remark 1.6.4): if
-`a² + b² + 1 = 0` has no solution in `k`, then a field `F / k` containing `x` and `y` with
-`x² + y² + 1 = 0` admits no `k`-isomorphism with `k(x)`, since such an isomorphism would transport
-the rational place at infinity of `k(x)` to a rational place of `F`. -/
+/-- *A field with a pointless conic is not rational* (Stichtenoth, Remark 1.6.4): if
+$`a^2 + b^2 + 1 = 0` has no solution in {lean}`k`, then a field $`F / k` containing {lean}`x` and
+{lean}`y` with $`x^2 + y^2 + 1 = 0` admits no {lean}`k`-isomorphism with $`k(x)`, since such an
+isomorphism would transport the rational place at infinity of $`k(x)` to a rational place of
+{lean}`F`. -/
 theorem isEmpty_algEquiv_ratFunc_of_sq_add_sq_add_one_eq_zero
     (hk : ∀ a b : k, a ^ 2 + b ^ 2 + 1 ≠ 0) {x y : F} (hxy : x ^ 2 + y ^ 2 + 1 = 0) :
     IsEmpty (F ≃ₐ[k] RatFunc k) :=
@@ -129,7 +136,7 @@ section Conic
 
 variable [Algebra (RatFunc k) F]
 
-/-- The conic relation in the form `y ^ 2 = f(x)` with `f = -(X ^ 2 + 1)`. -/
+/-- The conic relation in the form $`y^2 = f(x)` with $`f = -(X^2 + 1)`. -/
 private theorem sq_eq_of_sq_add_sq_add_one_eq_zero {y : F}
     (hy : algebraMap (RatFunc k) F RatFunc.X ^ 2 + y ^ 2 + 1 = 0) :
     y ^ 2 = algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) (-(X ^ 2 + 1))) := by
@@ -138,8 +145,8 @@ private theorem sq_eq_of_sq_add_sq_add_one_eq_zero {y : F}
 
 variable [Algebra k F] [IsScalarTower k (RatFunc k) F]
 
-/-- **The conic is a function field over `k`**, in every characteristic: `y` is a root of the
-monic quadratic `Y ^ 2 + (x ^ 2 + 1)` over `k(x)`. -/
+/-- *The conic is a function field over {lean}`k`*, in every characteristic: {lean}`y` is a root of
+the monic quadratic $`Y^2 + (x^2 + 1)` over $`k(x)`. -/
 theorem isFunctionField_of_sq_add_sq_add_one_eq_zero {y : F} (hgen : (RatFunc k)⟮y⟯ = ⊤)
     (hy : algebraMap (RatFunc k) F RatFunc.X ^ 2 + y ^ 2 + 1 = 0) :
     IsFunctionField k F := by
@@ -163,7 +170,7 @@ theorem isFunctionField_of_sq_add_sq_add_one_eq_zero {y : F} (hgen : (RatFunc k)
     .of_finrank_pos (by rw [← IntermediateField.finrank_top']; exact Module.finrank_pos)
   exact isFunctionField_iff_functionField.mpr inferInstance
 
-/-- **The conic has exact constant field `k`** when `2 ≠ 0` in `k`. -/
+/-- *The conic has exact constant field {lean}`k`* when $`2 \ne 0` in {lean}`k`. -/
 theorem isIntegrallyClosedIn_of_sq_add_sq_add_one_eq_zero (h2 : (2 : k) ≠ 0) {y : F}
     (hgen : (RatFunc k)⟮y⟯ = ⊤) (hy : algebraMap (RatFunc k) F RatFunc.X ^ 2 + y ^ 2 + 1 = 0) :
     IsIntegrallyClosedIn k F :=
@@ -171,8 +178,9 @@ theorem isIntegrallyClosedIn_of_sq_add_sq_add_one_eq_zero (h2 : (2 : k) ≠ 0) {
     (by rw [natDegree_neg, ← C_1, natDegree_X_pow_add_C]; omega) hgen
     (sq_eq_of_sq_add_sq_add_one_eq_zero hy)
 
-/-- **The conic has genus zero** when `2 ≠ 0` in `k`: `y ^ 2 = -(x ^ 2 + 1)` is an extension
-`y ^ 2 = f(x)` with `f` squarefree of degree two, so its genus is `⌊(2 - 1) / 2⌋ = 0`. -/
+/-- *The conic has genus zero* when $`2 \ne 0` in {lean}`k`: $`y^2 = -(x^2 + 1)` is an extension
+$`y^2 = f(x)` with $`f` squarefree of degree two, so its genus is $`\lfloor(2 - 1) / 2\rfloor = 0`.
+-/
 theorem genus_eq_zero_of_sq_add_sq_add_one_eq_zero (h2 : (2 : k) ≠ 0) {y : F}
     (hgen : (RatFunc k)⟮y⟯ = ⊤) (hy : algebraMap (RatFunc k) F RatFunc.X ^ 2 + y ^ 2 + 1 = 0) :
     genus k F = 0 := by
@@ -180,10 +188,10 @@ theorem genus_eq_zero_of_sq_add_sq_add_one_eq_zero (h2 : (2 : k) ≠ 0) {y : F}
     (by rw [natDegree_neg, ← C_1, natDegree_X_pow_add_C]; omega) hgen
     (sq_eq_of_sq_add_sq_add_one_eq_zero hy), natDegree_neg, ← C_1, natDegree_X_pow_add_C]
 
-/-- **The pointless conic has no divisor of degree one**: it has genus zero, and a genus-zero
-function field with a divisor of degree one has a rational place, which the conic lacks. With
-`TauCeti.genus_eq_zero_of_sq_add_sq_add_one_eq_zero`, this records that the degree-one divisor in
-`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one` cannot be
+/-- *The pointless conic has no divisor of degree one*: it has genus zero, and a genus-zero function
+field with a divisor of degree one has a rational place, which the conic lacks. With
+{name}`TauCeti.genus_eq_zero_of_sq_add_sq_add_one_eq_zero`, this records that the degree-one divisor
+in {name}`TauCeti.nonempty_algEquiv_ratFunc_of_genus_eq_zero_of_divisor_degree_eq_one` cannot be
 dropped. -/
 theorem not_exists_divisor_degree_eq_one_of_sq_add_sq_add_one_eq_zero
     (hk : ∀ a b : k, a ^ 2 + b ^ 2 + 1 ≠ 0) {y : F} (hgen : (RatFunc k)⟮y⟯ = ⊤)

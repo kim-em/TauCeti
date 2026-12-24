@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Algebra.Field.Rat
 public import TauCeti.RingTheory.Polynomial.Resultant.LinearSubst
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the resultant under linear changes of variables
 
-* Substituting `diag(a, 1)` in `(X₀ᵈ, X₁ᵈ)` gives `(aᵈ X₀ᵈ, X₁ᵈ)`, whose resultant is
-  `(aᵈ)ᵈ = a ^ (d²)`: the exponent `d²` of the substitution formula
-  (`TauCeti.Examples.ResultantLinearSubst.binaryResultant_C_pow_mul_X_pow_X_pow`).
-* Substituting the swap matrix in `(X₀ᵈ, X₁ᵈ)` gives `(X₁ᵈ, X₀ᵈ)`, with resultant
-  `(-1) ^ (d²)`, the orientation `Res(X₁ᵈ, X₀ᵈ) = (-1) ^ d`, matching
-  `MvPolynomial.binaryResultant_X_pow_X_pow_swap`.
-* Over `ℚ`, the homogeneous conjugate `adj(A) ∘ F ∘ A` of `F = (X₀², X₁²)` by `A = diag(2, 1)` is
-  `(4 X₀², 2 X₁²)`, a lift of `A⁻¹ ∘ z² ∘ A = 2 z²`, and its resultant is `64 = 2 ^ (2² + 2)`
-  (`TauCeti.Examples.ResultantLinearSubst.conj_diagonal_two_one_sq`,
-  `TauCeti.Examples.ResultantLinearSubst.binaryResultant_conj_diagonal_two_one_sq`).
+* Substituting $`\operatorname{diag}(a, 1)` in $`(X_0^d, X_1^d)` gives $`(a^d X_0^d, X_1^d)`, whose
+  resultant is $`(a^d)^d = a^{d^2}`: the exponent $`d^2` of the substitution formula
+  ({forward}`TauCeti.Examples.ResultantLinearSubst.binaryResultant_C_pow_mul_X_pow_X_pow`).
+* Substituting the swap matrix in $`(X_0^d, X_1^d)` gives $`(X_1^d, X_0^d)`, with resultant
+  $`(-1)^{d^2}`, the orientation $`\operatorname{Res}(X_1^d, X_0^d) = (-1)^d`, matching
+  {name}`MvPolynomial.binaryResultant_X_pow_X_pow_swap`.
+* Over $`\mathbb{Q}`, the homogeneous conjugate $`\operatorname{adj}(A) \circ F \circ A` of
+  $`F = (X_0^2, X_1^2)` by $`A = \operatorname{diag}(2, 1)` is $`(4 X_0^2, 2 X_1^2)`, a lift of
+  $`A^{-1} \circ z^2 \circ A = 2 z^2`, and its resultant is $`64 = 2^{2^2 + 2}`
+  ({forward}`TauCeti.Examples.ResultantLinearSubst.conj_diagonal_two_one_sq`,
+  {forward}`TauCeti.Examples.ResultantLinearSubst.binaryResultant_conj_diagonal_two_one_sq`).
 -/
 
 open MvPolynomial Matrix
@@ -31,7 +35,8 @@ namespace TauCeti.Examples.ResultantLinearSubst
 
 variable {R : Type*} [CommRing R]
 
-/-- `Res_{d,d}(aᵈ X₀ᵈ, X₁ᵈ) = a ^ (d²)`, read off from the substitution of `diag(a, 1)`. -/
+/-- $`\operatorname{Res}_{d,d}(a^d X_0^d, X_1^d) = a^{d^2}`, read off from the substitution of
+$`\operatorname{diag}(a, 1)`. -/
 theorem binaryResultant_C_pow_mul_X_pow_X_pow (a : R) (d : ℕ) :
     (C (a ^ d) * X 0 ^ d : MvPolynomial (Fin 2) R).binaryResultant (X 1 ^ d) d d =
       a ^ (d * d) := by
@@ -59,7 +64,8 @@ example (d : ℕ) :
         binaryResultant_X_pow_X_pow]
       simp [det_fin_two]
 
-/-- The homogeneous conjugate of `(X₀², X₁²)` by `diag(2, 1)` is `(4 X₀², 2 X₁²)`. -/
+/-- The homogeneous conjugate of $`(X_0^2, X_1^2)` by $`\operatorname{diag}(2, 1)` is
+$`(4 X_0^2, 2 X_1^2)`. -/
 theorem conj_diagonal_two_one_sq :
     (fun i ↦ ∑ j, (!![(2 : ℚ), 0; 0, 1]).adjugate i j •
       linearSubst !![(2 : ℚ), 0; 0, 1] (![X 0 ^ 2, X 1 ^ 2] j)) =
@@ -72,8 +78,8 @@ theorem conj_diagonal_two_one_sq :
     simpa [adjugate_fin_two_of, Fin.sum_univ_two] using h
   · simp [adjugate_fin_two_of, Fin.sum_univ_two, smul_eq_C_mul]
 
-/-- The homogeneous conjugate `(4 X₀², 2 X₁²)` of `(X₀², X₁²)` by `diag(2, 1)` has resultant
-`64 = 2 ^ (2² + 2)`. -/
+/-- The homogeneous conjugate $`(4 X_0^2, 2 X_1^2)` of $`(X_0^2, X_1^2)` by
+$`\operatorname{diag}(2, 1)` has resultant $`64 = 2^{2^2 + 2}`. -/
 theorem binaryResultant_conj_diagonal_two_one_sq :
     (C 4 * X 0 ^ 2 : MvPolynomial (Fin 2) ℚ).binaryResultant (C 2 * X 1 ^ 2) 2 2 = 64 := by
   have h := binaryResultant_sum_adjugate_smul_linearSubst !![(2 : ℚ), 0; 0, 1]

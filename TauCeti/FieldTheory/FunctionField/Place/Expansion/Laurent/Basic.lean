@@ -6,47 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions and residues at rational places
 
-Let `P` be a rational place of `F / k` and let `t` have order one at `P`. Passing to fraction
-fields, the identification of the completed valuation ring with `k[[T]]` becomes a
-`k`-algebra isomorphism of the completion of `F` at `P` with the Laurent-series field
-`k((T))`, sending `t` to `T`. It carries the valuation of `P` to the `T`-adic valuation.
+Let $`P` be a rational place of $`F / k` and let $`t` have order one at $`P`. Passing to fraction
+fields, the identification of the completed valuation ring with $`k[[T]]` becomes a
+$`k`-algebra isomorphism of the completion of $`F` at $`P` with the Laurent-series field
+$`k((T))`, sending $`t` to $`T`. It carries the valuation of $`P` to the $`T`-adic valuation.
 
-Composing with the completion map gives the Laurent expansion of every function in `F`.
-Its coefficients below `m` depend only on the function modulo the `m`-th order filtration,
-and a finite sum `∑ cᵢ tⁱ` congruent to the function modulo that filtration has exactly the
-coefficients `cᵢ`. The coefficient of `T⁻¹` is the residue `res_{P,t}` of a function with
-respect to `t`. It vanishes on functions integral at `P` and is read off the power-series
-expansion of `t ^ (n + 1) * z` whenever this product is integral.
+Composing with the completion map gives the Laurent expansion of every function in $`F`. Its
+coefficients below $`m` depend only on the function modulo the $`m`-th order filtration, and a
+finite sum $`\sum c_i t^i` congruent to the function modulo that filtration has exactly the
+coefficients $`c_i`. The coefficient of $`T^{-1}` is the residue $`\operatorname{res}_{P,t}` of a
+function with respect to $`t`. It vanishes on functions integral at $`P` and is read off the
+power-series expansion of $`t^{n + 1} \cdot z` whenever this product is integral.
 
 ## Main definitions
 
-* `TauCeti.Place.completionEquivLaurentSeries`: the completion at a rational place is `k((T))`.
-* `TauCeti.Place.laurentSeriesExpansion`: the Laurent expansion of functions at `P` in `t`.
-* `TauCeti.Place.residue`: the residue `res_{P,t}`, the coefficient of `t⁻¹`.
+* {name}`TauCeti.Place.completionEquivLaurentSeries`: the completion at a rational place is
+  $`k((T))`.
+* {forward}`TauCeti.Place.laurentSeriesExpansion`: the Laurent expansion of functions at $`P` in
+  $`t`.
+* {forward}`TauCeti.Place.residue`: the residue $`\operatorname{res}_{P,t}`, the coefficient of
+  $`t^{-1}`.
 
 ## Main results
 
-* `TauCeti.Place.valuation_completionEquivLaurentSeries`: the isomorphism with `k((T))`
-  identifies the valuation of `P` with the `T`-adic valuation.
-* `TauCeti.Place.coeff_laurentSeriesExpansion_eq_of_sub_sum_mem_filtration`: uniqueness of
+* {name}`TauCeti.Place.valuation_completionEquivLaurentSeries`: the isomorphism with $`k((T))`
+  identifies the valuation of $`P` with the $`T`-adic valuation.
+* {forward}`TauCeti.Place.coeff_laurentSeriesExpansion_eq_of_sub_sum_mem_filtration`: uniqueness of
   finite Laurent expansions.
-* `TauCeti.Place.mem_filtration_iff_forall_laurentCoeff_eq_zero`: a function vanishes to order at
-  least `m` exactly when its Laurent coefficients below `m` vanish; in particular the coefficient
-  in the degree of the order is nonzero (`TauCeti.Place.laurentCoeff_ord_ne_zero`), the
-  coefficients below the order vanish (`TauCeti.Place.laurentCoeff_eq_zero_of_lt_ord`), and a
-  nonzero coefficient bounds the order (`TauCeti.Place.ord_le_of_laurentCoeff_ne_zero`).
-* `TauCeti.Place.sub_sum_laurentCoeff_mem_filtration`: truncating the Laurent expansion below
-  `m` leaves a function vanishing to order at least `m`.
-* `TauCeti.Place.residue_eq_coeff_powerSeriesExpansion`: the residue as a power-series
+* {forward}`TauCeti.Place.mem_filtration_iff_forall_laurentCoeff_eq_zero`: a function vanishes to
+  order at least $`m` exactly when its Laurent coefficients below $`m` vanish; in particular the
+  coefficient in the degree of the order is nonzero
+  ({forward}`TauCeti.Place.laurentCoeff_ord_ne_zero`), the coefficients below the order vanish
+  ({forward}`TauCeti.Place.laurentCoeff_eq_zero_of_lt_ord`), and a nonzero coefficient bounds the
+  order ({forward}`TauCeti.Place.ord_le_of_laurentCoeff_ne_zero`).
+* {forward}`TauCeti.Place.sub_sum_laurentCoeff_mem_filtration`: truncating the Laurent expansion
+  below $`m` leaves a function vanishing to order at least $`m`.
+* {forward}`TauCeti.Place.residue_eq_coeff_powerSeriesExpansion`: the residue as a power-series
   coefficient.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2, Definition 4.2.8.
 -/
 
@@ -62,7 +69,7 @@ variable (P : Place k F) {t : F} (hP : P.degree = 1) (ht : P.ord t = 1)
 /-! ### Laurent expansions of functions -/
 
 /-- The Laurent expansion of a function at a rational place in a chosen uniformizer: the image
-of the function under completion and `TauCeti.Place.completionEquivLaurentSeries`. -/
+of the function under completion and {name}`TauCeti.Place.completionEquivLaurentSeries`. -/
 noncomputable def laurentSeriesExpansion : F →ₐ[k] LaurentSeries k :=
   -- `completionEquivLaurentSeries` is linear for the coefficientwise `k`-action on `k⸨X⸩`, so it
   -- is not an `AlgHom` for the `k`-algebra structure inherited from `k⟦X⟧` without a proof.
@@ -78,7 +85,8 @@ theorem laurentSeriesExpansion_apply (z : F) :
     P.laurentSeriesExpansion hP ht z =
       P.completionEquivLaurentSeries hP ht (P.completionEmbedding z) := (rfl)
 
-/-- The `n`-th Laurent coefficient of a function at the rational place, with respect to `t`. -/
+/-- The {lean}`n`-th Laurent coefficient of a function at the rational place, with respect to
+{lean}`t`. -/
 noncomputable def laurentCoeff (n : ℤ) : F →ₗ[k] k :=
   (P.completionLaurentCoeff hP ht n).comp P.completionEmbedding.toLinearMap
 
@@ -114,28 +122,28 @@ theorem laurentSeriesExpansion_zpow_uniformizer (n : ℤ) :
     completionEquivLaurentSeries_uniformizer, HahnSeries.ofPowerSeries_X]
   exact (RatFunc.single_zpow n).symm
 
-/-- The chosen uniformizer expands as the Laurent variable `T`. -/
+/-- The chosen uniformizer expands as the Laurent variable $`T`. -/
 @[simp]
 theorem laurentSeriesExpansion_uniformizer :
     P.laurentSeriesExpansion hP ht t = HahnSeries.single 1 1 := by
   simpa using P.laurentSeriesExpansion_zpow_uniformizer hP ht 1
 
-/-- Laurent expansion carries the valuation of `P` to the `T`-adic valuation. -/
+/-- Laurent expansion carries the valuation of {lean}`P` to the $`T`-adic valuation. -/
 @[simp]
 theorem valuation_laurentSeriesExpansion (z : F) :
     Valued.v (P.laurentSeriesExpansion hP ht z) = P.valuation z := by
   rw [laurentSeriesExpansion_apply, valuation_completionEquivLaurentSeries,
     completionPlace_valuation, valuation_completionEmbedding]
 
-/-- A function vanishing to order at least `m` has no Laurent coefficients below `m`. -/
+/-- A function vanishing to order at least {lean}`m` has no Laurent coefficients below {lean}`m`. -/
 theorem coeff_laurentSeriesExpansion_eq_zero_of_mem_filtration {m : ℤ} {z : F}
     (hz : z ∈ P.filtration m) {i : ℤ} (hi : i < m) :
     (P.laurentSeriesExpansion hP ht z).coeff i = 0 := by
   apply LaurentSeries.coeff_zero_of_lt_valuation k _ hi
   rwa [valuation_laurentSeriesExpansion, ← mem_filtration_iff]
 
-/-- The Laurent coefficients below `m` depend only on the function modulo the `m`-th order
-filtration. -/
+/-- The Laurent coefficients below {lean}`m` depend only on the function modulo the {lean}`m`-th
+order filtration. -/
 theorem coeff_laurentSeriesExpansion_eq_of_sub_mem_filtration {m : ℤ} {z w : F}
     (h : z - w ∈ P.filtration m) {i : ℤ} (hi : i < m) :
     (P.laurentSeriesExpansion hP ht z).coeff i = (P.laurentSeriesExpansion hP ht w).coeff i := by
@@ -152,9 +160,9 @@ theorem coeff_laurentSeriesExpansion_sum (s : Finset ℤ) (c : ℤ → k) (i : �
     mul_ite, mul_one, mul_zero]
   convert Finset.sum_ite_eq s i c
 
-/-- Uniqueness of finite Laurent expansions: if a function agrees with `∑ cⱼ tʲ` modulo the
-`m`-th order filtration, then its Laurent coefficients below `m` are the `cⱼ`, read as zero
-outside the summation range. -/
+/-- Uniqueness of finite Laurent expansions: if a function agrees with $`\sum c_j t^j` modulo the
+{lean}`m`-th order filtration, then its Laurent coefficients below {lean}`m` are the $`c_j`, read as
+zero outside the summation range. -/
 theorem coeff_laurentSeriesExpansion_eq_of_sub_sum_mem_filtration {m : ℤ} {z : F}
     (s : Finset ℤ) (c : ℤ → k) (h : z - ∑ j ∈ s, algebraMap k F (c j) * t ^ j ∈ P.filtration m)
     {i : ℤ} (hi : i < m) :
@@ -162,7 +170,7 @@ theorem coeff_laurentSeriesExpansion_eq_of_sub_sum_mem_filtration {m : ℤ} {z :
   rw [P.coeff_laurentSeriesExpansion_eq_of_sub_mem_filtration hP ht h hi,
     coeff_laurentSeriesExpansion_sum]
 
-/-- Multiplying by `t ^ n` to make a function integral shifts its Laurent coefficients onto
+/-- Multiplying by $`t^n` to make a function integral shifts its Laurent coefficients onto
 the coefficients of a power-series expansion. -/
 theorem coeff_laurentSeriesExpansion_eq_coeff_powerSeriesExpansion (n : ℤ) {z : F}
     (hz : t ^ n * z ∈ P.integers) (i : ℕ) :
@@ -188,8 +196,8 @@ theorem laurentCoeff_ext_iff {x y : F} :
     simpa only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       completionLaurentCoeff_completionEmbedding] using h n
 
-/-- A constant `c` expands as itself: its only nonzero Laurent coefficient is `c`, in degree
-zero. -/
+/-- A constant {lean}`c` expands as itself: its only nonzero Laurent coefficient is {lean}`c`, in
+degree zero. -/
 -- Not `@[simp]`: `laurentCoeff_apply` already simplifies the left-hand side.
 theorem laurentCoeff_algebraMap (n : ℤ) (c : k) :
     P.laurentCoeff hP ht n (algebraMap k F c) = if n = 0 then c else 0 := by
@@ -197,8 +205,8 @@ theorem laurentCoeff_algebraMap (n : ℤ) (c : k) :
     TauCeti.LaurentSeries.coeff_algebraMap_mul, HahnSeries.coeff_one]
   split_ifs <;> simp
 
-/-- A function vanishes to order at least `m` at the place exactly when its Laurent coefficients
-below `m` vanish. -/
+/-- A function vanishes to order at least {lean}`m` at the place exactly when its Laurent
+coefficients below {lean}`m` vanish. -/
 theorem mem_filtration_iff_forall_laurentCoeff_eq_zero {m : ℤ} {z : F} :
     z ∈ P.filtration m ↔ ∀ n < m, P.laurentCoeff hP ht n z = 0 := by
   rw [mem_filtration_iff, ← P.valuation_laurentSeriesExpansion hP ht,
@@ -228,8 +236,8 @@ theorem laurentCoeff_ord_ne_zero {z : F} (hz : z ≠ 0) :
   have := (P.mem_filtration_iff_le_ord hz).mp hmem
   omega
 
-/-- **Truncated Laurent expansions.** Removing the terms of the Laurent expansion of a function
-from its order up to degree `m - 1` leaves a function vanishing to order at least `m`. -/
+/-- *Truncated Laurent expansions.* Removing the terms of the Laurent expansion of a function
+from its order up to degree $`m - 1` leaves a function vanishing to order at least {lean}`m`. -/
 theorem sub_sum_laurentCoeff_mem_filtration (m : ℤ) (z : F) :
     z - ∑ j ∈ Finset.Ico (P.ord z) m, algebraMap k F (P.laurentCoeff hP ht j z) * t ^ j ∈
       P.filtration m := by
@@ -243,13 +251,13 @@ theorem sub_sum_laurentCoeff_mem_filtration (m : ℤ) (z : F) :
 
 /-! ### Residues -/
 
-/-- The residue `res_{P,t}` of a function at a rational place with respect to a chosen
-uniformizer: the coefficient of `t⁻¹` in its Laurent expansion (Stichtenoth,
-Definition 4.2.8). It is `k`-linear. -/
+/-- The residue $`\operatorname{res}_{P,t}` of a function at a rational place with respect to a
+chosen uniformizer: the coefficient of $`t^{-1}` in its Laurent expansion (Stichtenoth, Definition
+4.2.8). It is {lean}`k`-linear. -/
 noncomputable def residue : F →ₗ[k] k :=
   (P.completionResidue hP ht).comp P.completionEmbedding.toLinearMap
 
-/-- The residue is the coefficient of `T⁻¹` in the Laurent expansion. -/
+/-- The residue is the coefficient of $`T^{-1}` in the Laurent expansion. -/
 theorem residue_apply (z : F) :
     P.residue hP ht z = (P.laurentSeriesExpansion hP ht z).coeff (-1) := by
   rw [residue, LinearMap.comp_apply, AlgHom.toLinearMap_apply,
@@ -285,8 +293,8 @@ theorem residue_zpow_uniformizer (n : ℤ) :
 theorem residue_inv_uniformizer : P.residue hP ht t⁻¹ = 1 := by
   simpa using P.residue_zpow_uniformizer hP ht (-1)
 
-/-- If `t ^ (n + 1) * z` is integral, the residue of `z` is the degree-`n` coefficient of the
-power-series expansion of `t ^ (n + 1) * z`. -/
+/-- If $`t^{n + 1} \cdot z` is integral, the residue of {lean}`z` is the degree-{lean}`n`
+coefficient of the power-series expansion of $`t^{n + 1} \cdot z`. -/
 theorem residue_eq_coeff_powerSeriesExpansion (n : ℕ) {z : F}
     (hz : t ^ (n + 1) * z ∈ P.integers) :
     P.residue hP ht z =

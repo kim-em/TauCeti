@@ -12,28 +12,34 @@ import Mathlib.RingTheory.LittleWedderburn
 import TauCeti.Combinatorics.Words.Lyndon.Count
 import TauCeti.FieldTheory.Finite.Irreducible.Count
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monic irreducible polynomials and Lyndon words
 
-Let `F` be a finite field with `q` elements. For every `d`, the number of monic irreducible
-polynomials of degree `d` over `F` is the number of Lyndon words of length `d` on `q` letters.
+Let $`F` be a finite field with $`q` elements. For every $`d`, the number of monic irreducible
+polynomials of degree $`d` over $`F` is the number of Lyndon words of length $`d` on $`q` letters.
 
-For `n ≥ 1` both numbers `N(n)` satisfy `∑_{d ∣ n} d N(d) = q ^ n`
-(`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree` and
-`List.sum_divisors_mul_card_isLyndon`), so Möbius inversion makes them equal.
-For `d = 0` both numbers are `0`. The statement is for a domain `F`: a finite domain is a field.
-Over an infinite domain the statement is only an equality of `Set.ncard` and `Nat.card`, which
-are `0` on an infinite set by convention: both values are `0`
-(`Polynomial.ncard_monicIrreduciblesOfDegree_eq_zero_of_infinite`), as `Nat.card F = 0`.
+For $`n \ge 1` both numbers $`N(n)` satisfy $`\sum_{d \mid n} d N(d) = q^n`
+({name}`Polynomial.sum_divisors_mul_ncard_monicIrreduciblesOfDegree` and
+{name}`List.sum_divisors_mul_card_isLyndon`), so Möbius inversion makes them equal. For $`d = 0`
+both numbers are $`0`. The statement is for a domain $`F`: a finite domain is a field. Over an
+infinite domain the statement is only an equality of {name}`Set.ncard` and {name}`Nat.card`, which
+are $`0` on an infinite set by convention: both values are $`0`
+({name}`Polynomial.ncard_monicIrreduciblesOfDegree_eq_zero_of_infinite`), as
+{forward_lean}`Nat.card F = 0`.
 
 ## Main statements
 
-* `Polynomial.ncard_monicIrreduciblesOfDegree_eq_card_isLyndon`: over a finite domain `F`, the
-  number of monic irreducible polynomials of degree `d` is the number of Lyndon words of length
-  `d` on `Fin (Nat.card F)`. Over an infinite domain, the `Set.ncard` and `Nat.card` values agree.
-* `TauCeti.Polynomial.exists_equiv_monicIrreducible_isLyndon` matches the monic irreducibles
-  over a finite domain with Lyndon words so that each degree equals the corresponding length.
+* {forward}`Polynomial.ncard_monicIrreduciblesOfDegree_eq_card_isLyndon`: over a finite domain $`F`,
+  the number of monic irreducible polynomials of degree $`d` is the number of Lyndon words of length
+  $`d` on {forward_lean}`Fin (Nat.card F)`. Over an infinite domain, the {name}`Set.ncard` and
+  {name}`Nat.card` values agree.
+* {forward}`TauCeti.Polynomial.exists_equiv_monicIrreducible_isLyndon` matches the monic
+  irreducibles over a finite domain with Lyndon words so that each degree equals the corresponding
+  length.
 
 ## References
 
@@ -46,10 +52,11 @@ public section
 
 namespace Polynomial
 
-/-- Over a finite domain `F` with `q = Nat.card F`, the number of monic irreducible polynomials
-of degree `d` equals the number of Lyndon words of length `d` on the alphabet `Fin q`. For `d = 0`
-both numbers are `0`. For an infinite `F`, the `Set.ncard` and `Nat.card` values are both `0`:
-`Set.ncard` is `0` on an infinite set by convention, and `Nat.card F = 0`. -/
+/-- Over a finite domain {lean}`F` with {forward_lean}`q = Nat.card F`, the number of monic
+irreducible polynomials of degree {lean}`d` equals the number of Lyndon words of length {lean}`d` on
+the alphabet {forward_lean}`Fin q`. For $`d = 0` both numbers are $`0`. For an infinite {lean}`F`,
+the {name}`Set.ncard` and {name}`Nat.card` values are both $`0`: {name}`Set.ncard` is $`0` on an
+infinite set by convention, and {lean}`Nat.card F = 0`. -/
 theorem ncard_monicIrreduciblesOfDegree_eq_card_isLyndon (F : Type*) [CommRing F] [IsDomain F]
     (d : ℕ) :
     (monicIrreduciblesOfDegree F d).ncard =
@@ -84,8 +91,9 @@ namespace TauCeti.Polynomial
 
 open _root_.Polynomial
 
-/-- Over a finite domain of size `q`, there is a bijection from monic irreducible polynomials
-to Lyndon words on `Fin q` that sends a polynomial of degree `d` to a word of length `d`. -/
+/-- Over a finite domain of size $`q`, there is a bijection from monic irreducible polynomials to
+Lyndon words on {forward_lean}`Fin q` that sends a polynomial of degree $`d` to a word of length
+$`d`. -/
 theorem exists_equiv_monicIrreducible_isLyndon (F : Type*) [Ring F] [IsDomain F] [Finite F] :
     ∃ e : MonicIrreducible F ≃ Σ d, {w : Fin d → Fin (Nat.card F) // (List.ofFn w).IsLyndon},
       ∀ p, (e p).1 = p.val.natDegree := by

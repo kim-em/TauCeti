@@ -9,17 +9,20 @@ import TauCeti.Topology.Spectral.ProConstructible
 import Mathlib.Topology.Order.UpperLowerSetTopology
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+
 /-!
 # Worked examples: the constructible topology of the Sierpiński space
 
-The Sierpiński space `Prop` (with `{True}` its only nontrivial open subset) is the smallest space
-on which the constructible topology differs from the given one.
+The Sierpiński space {lean}`Prop` (with {lean}`({True} : Set Prop)` its only nontrivial open subset)
+is the smallest space on which the constructible topology differs from the given one.
 
-* Its constructible topology is discrete, as `WithConstructibleTopology.instTotallySeparatedSpace`
-  predicts for a finite T₀ prespectral space.
-* The identity from the constructible topology to `Prop` is a spectral bijection that is neither
-  generalizing nor a quotient map. So the generalizing hypothesis of
-  `IsSpectralMap.isQuotientMap_of_generalizingMap` cannot be dropped.
+* Its constructible topology is discrete, as
+  {name}`WithConstructibleTopology.instTotallySeparatedSpace` predicts for a finite T₀ prespectral
+  space.
+* The identity from the constructible topology to {lean}`Prop` is a spectral bijection that is
+  neither generalizing nor a quotient map. So the generalizing hypothesis of
+  {name}`IsSpectralMap.isQuotientMap_of_generalizingMap` cannot be dropped.
 -/
 
 open Topology

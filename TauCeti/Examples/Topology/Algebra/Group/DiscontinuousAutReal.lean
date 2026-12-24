@@ -8,21 +8,28 @@ module
 public import Mathlib.Topology.Instances.RealVectorSpace
 public import TauCeti.LinearAlgebra.Dimension.RealRat
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A discontinuous automorphism of the reals under addition
 
-An example showing that the topology matters for `TauCeti.ContinuousAut`. For
-`G = Multiplicative ℝ`, the reals under addition with their usual topology, the `ℚ`-linear
-automorphism exchanging two elements `b₁, b₂` of a Hamel basis (`swapAut`) is an element of
-`MulAut G` that is not continuous (`not_continuous_swapAut`), so `TauCeti.ContinuousAut.toMulAut`
-is not surjective (`swapAut_notMem_range_toMulAut`): a continuous additive self-map of `ℝ` is
-`x ↦ c x` (Mathlib's `map_real_smul`), and `c b₁ = b₂`, `c b₂ = b₁` force `c = ±1`, hence
-`b₂ = ±b₁`.
+An example showing that the topology matters for {name}`TauCeti.ContinuousAut`. For
+{forward_lean}`G = Multiplicative ℝ`, the reals under addition with their usual topology, the
+$`\mathbb{Q}`-linear automorphism exchanging two elements $`b_1, b_2` of a Hamel basis
+({forward (full := TauCeti.DiscontinuousAutReal.swapAut)}`swapAut`) is an element of
+$`\operatorname{MulAut}(G)` that is not continuous
+({forward (full := TauCeti.DiscontinuousAutReal.not_continuous_swapAut)}`not_continuous_swapAut`),
+so {name}`TauCeti.ContinuousAut.toMulAut` is not surjective
+({forward (full := TauCeti.DiscontinuousAutReal.swapAut_notMem_range_toMulAut)}`swapAut_notMem_range_toMulAut`):
+a continuous additive self-map of $`\mathbb{R}` is $`x \mapsto c x` (Mathlib's
+{name}`map_real_smul`), and $`c b_1 = b_2`, $`c b_2 = b_1` force $`c = \pm1`, hence
+$`b_2 = \pm b_1`.
 
-This motivates `TauCeti.ContinuousOut`: since `G` is abelian, `OuterAut G` is isomorphic to
-`MulAut G` (`TauCeti.OuterAut.mulEquivOfIsMulCommutative`), which therefore contains
-automorphisms not coming from `ContinuousAut G`.
+This motivates {name}`TauCeti.ContinuousOut`: since $`G` is abelian, {name}`TauCeti.OuterAut` of
+$`G` is isomorphic to {name}`MulAut` of $`G` ({name}`TauCeti.OuterAut.mulEquivOfIsMulCommutative`),
+which therefore contains automorphisms not coming from {name}`TauCeti.ContinuousAut` of $`G`.
 -/
 
 public noncomputable section
@@ -31,8 +38,8 @@ open Multiplicative
 
 namespace TauCeti.DiscontinuousAutReal
 
-/-- The automorphism of the reals under addition given by the `ℚ`-linear map exchanging the
-Hamel basis elements `b i` and `b j`. -/
+/-- The automorphism of the reals under addition given by the $`\mathbb{Q}`-linear map exchanging
+the Hamel basis elements $`b_i` and $`b_j`. -/
 def swapAut (i j : Module.Basis.ofVectorSpaceIndex ℚ ℝ) :
     MulAut (Multiplicative ℝ) :=
   AddEquiv.toMultiplicative
@@ -41,8 +48,8 @@ def swapAut (i j : Module.Basis.ofVectorSpaceIndex ℚ ℝ) :
 
 variable (i j : Module.Basis.ofVectorSpaceIndex ℚ ℝ)
 
-/-- Under `toAdd`, `swapAut i j` is the `ℚ`-linear map exchanging the Hamel basis elements
-`b i` and `b j`. -/
+/-- Under {name}`toAdd`, {lean}`swapAut i j` is the $`\mathbb{Q}`-linear map exchanging the Hamel
+basis elements $`b_i` and $`b_j`. -/
 @[simp]
 theorem toAdd_swapAut_apply (x : Multiplicative ℝ) :
     (swapAut i j x).toAdd =
@@ -50,7 +57,7 @@ theorem toAdd_swapAut_apply (x : Multiplicative ℝ) :
         (Equiv.swap i j) x.toAdd :=
   by simp [swapAut]
 
-/-- `swapAut i j` sends the Hamel basis element `b i` to `b j`. -/
+/-- {lean}`swapAut i j` sends the Hamel basis element $`b_i` to $`b_j`. -/
 theorem swapAut_ofAdd_left :
     swapAut i j (ofAdd (Module.Basis.ofVectorSpace ℚ ℝ i)) =
       ofAdd (Module.Basis.ofVectorSpace ℚ ℝ j) := by
@@ -58,7 +65,7 @@ theorem swapAut_ofAdd_left :
   rw [toAdd_swapAut_apply, toAdd_ofAdd, Module.Basis.equiv_apply,
     Equiv.swap_apply_left, toAdd_ofAdd]
 
-/-- `swapAut i j` sends the Hamel basis element `b j` to `b i`. -/
+/-- {lean}`swapAut i j` sends the Hamel basis element $`b_j` to $`b_i`. -/
 theorem swapAut_ofAdd_right :
     swapAut i j (ofAdd (Module.Basis.ofVectorSpace ℚ ℝ j)) =
       ofAdd (Module.Basis.ofVectorSpace ℚ ℝ i) := by
@@ -104,7 +111,7 @@ theorem exists_mulAut_not_continuous :
   exact ⟨swapAut i j, not_continuous_swapAut hij⟩
 
 /-- The forgetful map from continuous automorphisms of the reals under addition to all
-automorphisms is not surjective: it misses `swapAut i j`. -/
+automorphisms is not surjective: it misses {lean}`swapAut i j`. -/
 theorem swapAut_notMem_range_toMulAut (hij : i ≠ j) :
     swapAut i j ∉ (ContinuousAut.toMulAut : ContinuousAut (Multiplicative ℝ) →* _).range := by
   rintro ⟨φ, hφ⟩

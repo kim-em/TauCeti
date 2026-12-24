@@ -13,39 +13,42 @@ import TauCeti.FieldTheory.FunctionField.ConstantExtension.Ramification
 import TauCeti.FieldTheory.FunctionField.ConstantExtension.Regular
 import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric ramification partitions
 
 For a function field with perfect, exact constants, extending the constants (algebraically or
-transcendentally) to an algebraically closed field splits a place of degree `f` into `f` rational
+transcendentally) to an algebraically closed field splits a place of degree $`f` into $`f` rational
 places, without changing its ramification index. Consequently the unweighted ramification indices
 in each geometric marked fibre are exactly the weighted ramification partition over the original
 constants. Multiplicities, not just the sets of indices, are preserved.
 
-When the base constant field `k` is already algebraically closed, extending further to ANY field
-`k' / k` (algebraically closed or not) induces a ramification-preserving bijection on each marked
-fibre (`TauCeti.Place.map_fst_localData_markedPlace_eq_of_isAlgClosed_base`). Factoring an
-arbitrary extension `k → k'` to an algebraically closed `k'` through the relative algebraic closure
-of `k` in `k'` combines this invariance with the algebraic splitting case to yield
-`TauCeti.Place.map_fst_localData_markedPlace_eq_parts_weightedRamificationPartition`.
+When the base constant field $`k` is already algebraically closed, extending further to ANY field
+$`k' / k` (algebraically closed or not) induces a ramification-preserving bijection on each marked
+fibre ({forward}`TauCeti.Place.map_fst_localData_markedPlace_eq_of_isAlgClosed_base`). Factoring an
+arbitrary extension $`k \to k'` to an algebraically closed $`k'` through the relative algebraic
+closure of $`k` in $`k'` combines this invariance with the algebraic splitting case to yield
+{forward}`TauCeti.Place.map_fst_localData_markedPlace_eq_parts_weightedRamificationPartition`.
 
 The comparison is stated for a compositum of function fields with compatible rational parameters.
 It does not require the map to be unramified away from the marked fibres.
 
 ## Main results
 
-* `TauCeti.Place.map_fst_localData_markedPlace_eq_of_isAlgClosed_base`: over an algebraically
-  closed constant field `k`, extending constants to any field `k' / k` preserves the multiset of
-  ramification indices over each marked place.
-* `TauCeti.Place.map_fst_localData_markedPlace_eq_parts_weightedRamificationPartition`: over a
-  perfect exact constant field `k`, extending constants to any algebraically closed field `k' / k`
-  identifies the geometric ramification indices over each marked place with the parts of the
-  weighted ramification partition over `k`.
+* {forward}`TauCeti.Place.map_fst_localData_markedPlace_eq_of_isAlgClosed_base`: over an
+  algebraically closed constant field $`k`, extending constants to any field $`k' / k` preserves the
+  multiset of ramification indices over each marked place.
+* {forward}`TauCeti.Place.map_fst_localData_markedPlace_eq_parts_weightedRamificationPartition`:
+  over a perfect exact constant field $`k`, extending constants to any algebraically closed field
+  $`k' / k` identifies the geometric ramification indices over each marked place with the parts of
+  the weighted ramification partition over $`k`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section III.6,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section III.6,
   especially Theorem 3.6.3.
 -/
 
@@ -123,10 +126,10 @@ private theorem map_fst_localData_markedPlace_eq_of_isAlgebraic [Algebra.IsAlgeb
       (Finset.mem_filter.mp hQ').2]
 
 omit [PerfectField k] [IsAlgClosed k'] in
-/-- **Over an algebraically closed base field, extending constants to any field `k' / k` preserves
-the multiset of ramification indices over each marked place**, because every place over `k` has
-residue degree `1` and extends uniquely to a place of `F'` nontrivial on `F`, while places of `F'`
-trivial on `F` never lie over `{0, 1, ∞}`. -/
+/-- *Over an algebraically closed base field, extending constants to any field $`k' / k` preserves
+the multiset of ramification indices over each marked place*, because every place over {lean}`k` has
+residue degree $`1` and extends uniquely to a place of {lean}`F'` nontrivial on {lean}`F`, while
+places of {lean}`F'` trivial on {lean}`F` never lie over $`\{0, 1, \infty\}`. -/
 theorem map_fst_localData_markedPlace_eq_of_isAlgClosed_base [IsAlgClosed k]
     (hcomp : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -161,8 +164,8 @@ theorem map_fst_localData_markedPlace_eq_of_isAlgClosed_base [IsAlgClosed k]
   · exact fun Q _ ↦ by rw [ramificationIdx_ratFunc_eq_of_integers_comap_eq hex hcomp hX (hlift Q)]
 
 /-- After extending constants to an algebraically closed field, each marked fibre has
-one ramification index for each weighted part of the original fibre. A residue degree `f`
-over the original constants contributes `f` geometric points. -/
+one ramification index for each weighted part of the original fibre. A residue degree $`f`
+over the original constants contributes $`f` geometric points. -/
 theorem map_fst_localData_markedPlace_eq_parts_weightedRamificationPartition
     (hex : IsIntegrallyClosedIn k F) (hcomp : constantCompositum F k' F' = ⊤)
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =

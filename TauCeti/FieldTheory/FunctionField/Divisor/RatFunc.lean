@@ -8,42 +8,47 @@ module
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
 public import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisors of the rational function field
 
-The rational function field `k(x)` is the base case of the theory of algebraic function fields,
+The rational function field $`k(x)` is the base case of the theory of algebraic function fields,
 and this file computes its principal divisors: the divisor of an irreducible polynomial, its
-special case the divisor of `x`, and the degree of the pole divisor of a nonzero rational
+special case the divisor of $`x`, and the degree of the pole divisor of a nonzero rational
 function.  It continues the rational-function-field thread begun in
-`TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic`, where the places of `k(x)` are
+{module}`TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic`, where the places of $`k(x)` are
 classified, and its Riemann–Roch consequences are
-`TauCeti.FieldTheory.FunctionField.RiemannRoch.RatFunc`.
+{module -checked}`TauCeti.FieldTheory.FunctionField.RiemannRoch.RatFunc`.
 
-Both calculations run on the classification of the places of `k(x)` together with the order
-computations of `TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order`: an irreducible `p` has a
-simple zero at the place it defines, a pole of order `deg p` at infinity, and no other zeros or
-poles.
+Both calculations run on the classification of the places of $`k(x)` together with the order
+computations of {module}`TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order`: an irreducible $`p`
+has a simple zero at the place it defines, a pole of order $`\deg p` at infinity, and no other zeros
+or poles.
 
 ## Main results
 
-* `TauCeti.Divisor.principal_irreducible`: `div p = P_(p) - (deg p) · P_∞` for `p` irreducible,
-  and its special case `TauCeti.Divisor.principal_X`: `div x = P_(X) - P_∞`.
-* `TauCeti.AlgebraicGeometry.WeilDivisor.degree_principal_irreducible`: the unweighted
-  coefficient sum of `div p` is `1 - deg p`.
-* `TauCeti.Divisor.principal_X_sq_add_one`: `div (x ^ 2 + 1) = P_(X ^ 2 + 1) - 2 P_∞` when
-  `X ^ 2 + 1` is irreducible.
-* `TauCeti.AlgebraicGeometry.WeilDivisor.degree_principal_X_sq_add_one`: the unweighted
-  coefficient sum of `div (x ^ 2 + 1)` is `-1`, although its degree is `0`.
-* `TauCeti.Divisor.poles_X`: the pole divisor of `x` is `P_∞`.
-* `TauCeti.Divisor.degree_poles_eq_max_natDegree`: the pole divisor of `z ∈ k(x)ˣ` has degree
-  `max (deg z.num) (deg z.denom)`, which for nonconstant `z` is the degree of `k(x) / k(z)`.
-* `TauCeti.Divisor.degree_zeros_algebraMap`: the zero divisor of a nonzero polynomial has
+* {forward}`TauCeti.Divisor.principal_irreducible`:
+  $`\operatorname{div}(p) = P_p - (\deg p) \cdot P_{\infty}` for $`p` irreducible, and its special
+  case {forward}`TauCeti.Divisor.principal_X`: $`\operatorname{div}(x) = P_X - P_{\infty}`.
+* {forward}`TauCeti.AlgebraicGeometry.WeilDivisor.degree_principal_irreducible`: the unweighted
+  coefficient sum of $`\operatorname{div}(p)` is $`1 - \deg p`.
+* {forward}`TauCeti.Divisor.principal_X_sq_add_one`:
+  $`\operatorname{div}(x^2 + 1) = P_{X^2 + 1} - 2 P_{\infty}` when $`X^2 + 1` is irreducible.
+* {forward}`TauCeti.AlgebraicGeometry.WeilDivisor.degree_principal_X_sq_add_one`: the unweighted
+  coefficient sum of $`\operatorname{div}(x^2 + 1)` is $`-1`, although its degree is $`0`.
+* {forward}`TauCeti.Divisor.poles_X`: the pole divisor of $`x` is $`P_{\infty}`.
+* {forward}`TauCeti.Divisor.degree_poles_eq_max_natDegree`: the pole divisor of $`z \in k(x)^x` has
+  degree $`\max(\deg(\operatorname{num}(z)), \deg(\operatorname{denom}(z)))`, which for nonconstant
+  $`z` is the degree of $`k(x) / k(z)`.
+* {forward}`TauCeti.Divisor.degree_zeros_algebraMap`: the zero divisor of a nonzero polynomial has
   degree equal to its polynomial degree.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Sections I.2 and I.4.
 -/
 
@@ -61,9 +66,10 @@ variable {k : Type*} [Field k]
 
 /-! ### The divisor of an irreducible polynomial -/
 
-/-- **The divisor of an irreducible polynomial**: `div p = P_(p) - (deg p) · P_∞`.  An irreducible
-`p` has a simple zero at the finite place it defines, a pole of order `deg p` at infinity, and no
-other zeros or poles. -/
+/-- *The divisor of an irreducible polynomial*:
+$`\operatorname{div}(p) = P_p - (\deg p) \cdot P_{\infty}`. An irreducible {lean}`p` has a simple
+zero at the finite place it defines, a pole of order $`\deg p` at infinity, and no other zeros or
+poles. -/
 theorem Divisor.principal_irreducible {p : k[X]} (hp : Irreducible p) :
     Divisor.principal (IsFunctionField.ratFunc k)
         (Units.mk0 (algebraMap k[X] (RatFunc k) p)
@@ -82,8 +88,9 @@ theorem Divisor.principal_irreducible {p : k[X]} (hp : Irreducible p) :
         WeilDivisor.coeff_ofPoint_of_ne fun h ↦
           hqp ((Place.adicOfIrreducible_eq_adicOfIrreducible_iff hq hp).mp h), hqp]
 
-/-- **The divisor of `x`**: `div x = P_(X) - P_∞`.  The function `x` has a simple zero at the
-place of the polynomial `X`, a simple pole at infinity, and no other zeros or poles. -/
+/-- *The divisor of $`x`*: $`\operatorname{div}(x) = P_X - P_{\infty}`. The function $`x` has a
+simple zero at the place of the polynomial {name}`X`, a simple pole at infinity, and no other zeros
+or poles. -/
 theorem Divisor.principal_X :
     Divisor.principal (IsFunctionField.ratFunc k)
         (Units.mk0 (RatFunc.X : RatFunc k) RatFunc.X_ne_zero) =
@@ -95,10 +102,10 @@ theorem Divisor.principal_X :
     Units.ext RatFunc.algebraMap_X.symm
   rw [hX, Divisor.principal_irreducible, natDegree_X, one_nsmul]
 
-/-- **The unweighted degree of the divisor of an irreducible polynomial** is `1 - deg p`: the
-plain sum of the coefficients of `div p = P_(p) - (deg p) · P_∞`. The degree
-`TauCeti.Divisor.degree`, which weights each place by its degree, gives `deg p - deg p = 0`
-instead, as the product formula `TauCeti.Divisor.degree_principal` requires. -/
+/-- *The unweighted degree of the divisor of an irreducible polynomial* is $`1 - \deg p`: the plain
+sum of the coefficients of $`\operatorname{div}(p) = P_p - (\deg p) \cdot P_{\infty}`. The degree
+{name}`TauCeti.Divisor.degree`, which weights each place by its degree, gives $`\deg p - \deg p = 0`
+instead, as the product formula {name}`TauCeti.Divisor.degree_principal` requires. -/
 theorem AlgebraicGeometry.WeilDivisor.degree_principal_irreducible {p : k[X]}
     (hp : Irreducible p) :
     WeilDivisor.degree (Divisor.principal (IsFunctionField.ratFunc k)
@@ -107,9 +114,9 @@ theorem AlgebraicGeometry.WeilDivisor.degree_principal_irreducible {p : k[X]}
   rw [Divisor.principal_irreducible hp, map_sub, map_nsmul, WeilDivisor.degree_ofPoint,
     WeilDivisor.degree_ofPoint, nsmul_one]
 
-/-- **The divisor of `x ^ 2 + 1`**, when `X ^ 2 + 1` is irreducible: a simple zero at the place
-of `X ^ 2 + 1` and a double pole at infinity. The place of `X ^ 2 + 1` is studied in
-`TauCeti.FieldTheory.FunctionField.Place.RatFunc.XSqAddOne`. -/
+/-- *The divisor of $`x^2 + 1`*, when $`X^2 + 1` is irreducible: a simple zero at the place
+of $`X^2 + 1` and a double pole at infinity. The place of $`X^2 + 1` is studied in
+{module -checked}`TauCeti.FieldTheory.FunctionField.Place.RatFunc.XSqAddOne`. -/
 theorem Divisor.principal_X_sq_add_one (h : Irreducible (X ^ 2 + 1 : k[X])) :
     Divisor.principal (IsFunctionField.ratFunc k)
         (Units.mk0 (algebraMap k[X] (RatFunc k) (X ^ 2 + 1))
@@ -118,10 +125,10 @@ theorem Divisor.principal_X_sq_add_one (h : Irreducible (X ^ 2 + 1 : k[X])) :
         2 • WeilDivisor.ofPoint (Place.infty k) := by
   simpa using Divisor.principal_irreducible h
 
-/-- **The unweighted degree of `div (x ^ 2 + 1)` is `-1`**: the plain sum of the coefficients of
-a principal divisor need not vanish. The degree `TauCeti.Divisor.degree`, which weights each place
-by its degree, gives `1 · 2 - 2 · 1 = 0` instead, as the product formula
-`TauCeti.Divisor.degree_principal` requires. -/
+/-- *The unweighted degree of $`\operatorname{div}(x^2 + 1)` is $`-1`*: the plain sum of the
+coefficients of a principal divisor need not vanish. The degree {name}`TauCeti.Divisor.degree`,
+which weights each place by its degree, gives $`1 \cdot 2 - 2 \cdot 1 = 0` instead, as the product
+formula {name}`TauCeti.Divisor.degree_principal` requires. -/
 theorem AlgebraicGeometry.WeilDivisor.degree_principal_X_sq_add_one
     (h : Irreducible (X ^ 2 + 1 : k[X])) :
     WeilDivisor.degree (Divisor.principal (IsFunctionField.ratFunc k)
@@ -130,8 +137,8 @@ theorem AlgebraicGeometry.WeilDivisor.degree_principal_X_sq_add_one
   rw [WeilDivisor.degree_principal_irreducible h]
   norm_num
 
-/-- **The pole divisor of `x`**: `(x)_∞ = P_∞`.  The function `x` has a simple pole at infinity
-and is regular at every other place. -/
+/-- *The pole divisor of $`x`*: $`(x)_{\infty} = P_{\infty}`. The function $`x` has a simple pole at
+infinity and is regular at every other place. -/
 @[simp]
 theorem Divisor.poles_X :
     Divisor.poles (IsFunctionField.ratFunc k)
@@ -151,11 +158,13 @@ theorem Divisor.poles_X :
 
 /-! ### The degree of a rational map -/
 
-/-- **Stichtenoth, Theorem 1.4.11 on `ℙ¹`**: the pole divisor of a nonzero rational function
-`z ∈ k(x)ˣ` has degree `max (deg z.num) (deg z.denom)`.  For nonconstant `z` this is
-`[k(x) : k(z)]`, the degree of the covering `ℙ¹ → ℙ¹` that `z` defines; a constant `z = c` is a
-unit at every place, and both sides are `0`.  A rational function is transcendental over `k`
-exactly when it is not a constant, by `RatFunc.transcendental_of_ne_C`. -/
+/-- *Stichtenoth, Theorem 1.4.11 on $`\mathbb{P}^1`*: the pole divisor of a nonzero rational
+function $`z \in k(x)^x` has degree
+$`\max(\deg(\operatorname{num}(z)), \deg(\operatorname{denom}(z)))`. For nonconstant {lean}`z` this
+is $`[k(x) : k(z)]`, the degree of the covering $`\mathbb{P}^1 \to \mathbb{P}^1` that {lean}`z`
+defines; a constant $`z = c` is a unit at every place, and both sides are $`0`. A rational function
+is transcendental over {lean}`k` exactly when it is not a constant, by
+{name}`RatFunc.transcendental_of_ne_C`. -/
 theorem Divisor.degree_poles_eq_max_natDegree (z : (RatFunc k)ˣ) :
     Divisor.degree (Divisor.poles (IsFunctionField.ratFunc k) z) =
       max (z : RatFunc k).num.natDegree (z : RatFunc k).denom.natDegree := by
@@ -167,7 +176,7 @@ theorem Divisor.degree_poles_eq_max_natDegree (z : (RatFunc k)ˣ) :
     simp
   · rw [Divisor.degree_poles _ _ hz, RatFunc.finrank_eq_max_natDegree]
 
-/-- The zero divisor of a nonzero polynomial in `k(x)` has degree equal to the degree of the
+/-- The zero divisor of a nonzero polynomial in $`k(x)` has degree equal to the degree of the
 polynomial. By the product formula its zeros and poles have equal degrees. -/
 theorem Divisor.degree_zeros_algebraMap {f : k[X]} (hf : f ≠ 0) :
     Divisor.degree (Divisor.zeros (IsFunctionField.ratFunc k)

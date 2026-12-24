@@ -8,44 +8,53 @@ module
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Basis
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constants form integral bases in a constant field extension
 
-Let `F' = F · k'` be a finite separable constant field extension of a field `F` with exact
-constant field `k`, and let `P` be a place of `F / k`.  A basis of constants — the `F`-basis of
-`F'` given by a `k`-basis of `k'` — is an integral basis at `P`: its `𝒪_P`-span is the integral
-closure of `𝒪_P` in `F'`.  Both the basis and its trace dual consist of constants, which are
-integral over `𝒪_P`, and a basis whose trace dual is integral is an integral basis.
+Let $`F' = F \cdot k'` be a finite separable constant field extension of a field $`F` with exact
+constant field $`k`, and let $`P` be a place of $`F / k`. A basis of constants — the $`F`-basis of
+$`F'` given by a $`k`-basis of $`k'` — is an integral basis at $`P`: its $`\mathcal{O}_P`-span is
+the integral closure of $`\mathcal{O}_P` in $`F'`. Both the basis and its trace dual consist of
+constants, which are integral over $`\mathcal{O}_P`, and a basis whose trace dual is integral is an
+integral basis.
 
-So the elements of `F'` integral over `𝒪_P` are exactly the `𝒪_P`-combinations of constants: the
-local model of a constant field extension at `P` is `𝒪_P ⊗[k] k'`.  This is the local input to
-the comparison of the Riemann–Roch spaces of `F / k` and `F' / k'`.
+So the elements of $`F'` integral over $`\mathcal{O}_P` are exactly the
+$`\mathcal{O}_P`-combinations of constants: the local model of a constant field extension at $`P` is
+$`\mathcal{O}_P \otimes_{k} k'`. This is the local input to the comparison of the Riemann–Roch
+spaces of $`F / k` and $`F' / k'`.
 
-Without separability, the two sides of this equality are still defined and compared: the
-`k'`-span `𝒪_P · k'` of `𝒪_P` in `F'` lies in the integral closure `𝒪'_P` of `𝒪_P` in `F'`, and
-when `[F' : F] = [k' : k]` its elements are those whose coordinates in a basis of constants lie in
-`𝒪_P`. Over an imperfect field the inclusion can be strict; its failure measures the genus drop
-(`TauCeti.Place.singularityDegree`).
+Without separability, the two sides of this equality are still defined and compared: the $`k'`-span
+$`\mathcal{O}_P \cdot k'` of $`\mathcal{O}_P` in $`F'` lies in the integral closure
+$`\mathcal{O}'_P` of $`\mathcal{O}_P` in $`F'`, and when $`[F' : F] = [k' : k]` its elements are
+those whose coordinates in a basis of constants lie in $`\mathcal{O}_P`. Over an imperfect field the
+inclusion can be strict; its failure measures the genus drop
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.Genus.Change")}`TauCeti.Place.singularityDegree`).
 
 ## Main definitions
 
-* `TauCeti.Place.constantSpanIntegers`: the `k'`-span `𝒪_P · k'` of `𝒪_P` in `F'`.
-* `TauCeti.Place.integralClosureSubmodule`: the integral closure `𝒪'_P` of `𝒪_P` in `F'`.
+* {forward}`TauCeti.Place.constantSpanIntegers`: the $`k'`-span $`\mathcal{O}_P \cdot k'` of
+  $`\mathcal{O}_P` in $`F'`.
+* {forward}`TauCeti.Place.integralClosureSubmodule`: the integral closure $`\mathcal{O}'_P` of
+  $`\mathcal{O}_P` in $`F'`.
 
 ## Main results
 
-* `TauCeti.Place.isIntegralBasis_constantBasis`: a basis of constants is an integral basis at
-  every place of `F / k`.
-* `TauCeti.Place.constantSpanIntegers_le_iff`: `𝒪_P · k'` is the smallest `k'`-subspace of `F'`
-  containing the image of `𝒪_P`.
-* `TauCeti.Place.mem_constantSpanIntegers_iff`: `𝒪_P · k'` in the coordinates of a basis of
-  constants.
-* `TauCeti.Place.constantSpanIntegers_le_integralClosureSubmodule`: `𝒪_P · k' ⊆ 𝒪'_P`.
+* {forward}`TauCeti.Place.isIntegralBasis_constantBasis`: a basis of constants is an integral basis
+  at every place of $`F / k`.
+* {forward}`TauCeti.Place.constantSpanIntegers_le_iff`: $`\mathcal{O}_P \cdot k'` is the smallest
+  $`k'`-subspace of $`F'` containing the image of $`\mathcal{O}_P`.
+* {forward}`TauCeti.Place.mem_constantSpanIntegers_iff`: $`\mathcal{O}_P \cdot k'` in the
+  coordinates of a basis of constants.
+* {forward}`TauCeti.Place.constantSpanIntegers_le_integralClosureSubmodule`:
+  $`\mathcal{O}_P \cdot k' \subseteq \mathcal{O}'_P`.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6, the proof of
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6, the proof of
 Theorem 3.6.3.
 -/
 
@@ -66,10 +75,10 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
-/-- **A basis of constants is an integral basis at every place** (Stichtenoth, proof of
-Theorem 3.6.3): for a finite separable extension of constants `k' / k` with `k` exact in `F` and
-`F' = F · k'`, the `𝒪_P`-span of the image of a `k`-basis of `k'` is the integral closure of `𝒪_P`
-in `F'`, for every place `P` of `F / k`. -/
+/-- *A basis of constants is an integral basis at every place* (Stichtenoth, proof of Theorem
+3.6.3): for a finite separable extension of constants $`k' / k` with {lean}`k` exact in {lean}`F`
+and $`F' = F \cdot k'`, the $`\mathcal{O}_P`-span of the image of a {lean}`k`-basis of {lean}`k'` is
+the integral closure of $`\mathcal{O}_P` in {lean}`F'`, for every place {lean}`P` of $`F / k`. -/
 theorem isIntegralBasis_constantBasis [Algebra.IsSeparable k k'] (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) {ι : Type*} [Finite ι] (b : Basis ι k k')
     (P : Place k F) : P.IsIntegralBasis F' (constantBasis hex h b) := by
@@ -87,9 +96,10 @@ section ConstantSpan
 
 variable (k' F') (P : Place k F)
 
-/-- The `k'`-span `𝒪_P · k'` of the valuation ring of `P` inside `F'`. When `F` and `k'` are
-linearly disjoint over `k`, so that `F' = F ⊗_k k'`, this is `𝒪_P ⊗_k k'`: the semilocal ring along
-the fiber over `P` of the curve of `F / k` after extending the constants to `k'`. -/
+/-- The {lean}`k'`-span $`\mathcal{O}_P \cdot k'` of the valuation ring of {lean}`P` inside
+{lean}`F'`. When {lean}`F` and {lean}`k'` are linearly disjoint over {lean}`k`, so that
+$`F' = F \otimes_k k'`, this is $`\mathcal{O}_P \otimes_k k'`: the semilocal ring along the fiber
+over {lean}`P` of the curve of $`F / k` after extending the constants to {lean}`k'`. -/
 noncomputable def constantSpanIntegers : Submodule k' F' :=
   Submodule.span k' (algebraMap F F' '' P.integers)
 
@@ -105,7 +115,8 @@ theorem algebraMap_mem_constantSpanIntegers {f : F} (hf : f ∈ P.integers) :
   Submodule.subset_span ⟨f, hf, rfl⟩
 
 omit [Algebra k k'] [Algebra k F'] [IsScalarTower k k' F'] [IsScalarTower k F F'] in
-/-- `𝒪_P · k'` is the smallest `k'`-subspace of `F'` containing the image of `𝒪_P`. -/
+/-- $`\mathcal{O}_P \cdot k'` is the smallest {lean}`k'`-subspace of {lean}`F'` containing the image
+of $`\mathcal{O}_P`. -/
 theorem constantSpanIntegers_le_iff {N : Submodule k' F'} :
     constantSpanIntegers k' F' P ≤ N ↔ ∀ f ∈ P.integers, algebraMap F F' f ∈ N := by
   rw [constantSpanIntegers_def, Submodule.span_le, Set.image_subset_iff]
@@ -118,7 +129,7 @@ theorem one_mem_constantSpanIntegers : (1 : F') ∈ constantSpanIntegers k' F' P
 
 omit [Algebra k k'] [Algebra k F'] [IsScalarTower k k' F'] [IsScalarTower k F F'] in
 variable {P} in
-/-- `𝒪_P · k'` is closed under multiplication. -/
+/-- $`\mathcal{O}_P \cdot k'` is closed under multiplication. -/
 theorem mul_mem_constantSpanIntegers {x y : F'} (hx : x ∈ constantSpanIntegers k' F' P)
     (hy : y ∈ constantSpanIntegers k' F' P) : x * y ∈ constantSpanIntegers k' F' P := by
   have hxy := Submodule.mul_mem_mul hx hy
@@ -134,8 +145,9 @@ section FinrankEq
 variable [FiniteDimensional k k'] (h : constantCompositum F k' F' = ⊤)
   (hn : finrank F F' = finrank k k')
 
-/-- **`𝒪_P · k'` in coordinates**: an element of `F'` lies in `𝒪_P · k'` exactly when its
-coordinates in a basis of constants lie in `𝒪_P`. -/
+/-- *$`\mathcal{O}_P \cdot k'` in coordinates*: an element of {lean}`F'` lies in
+$`\mathcal{O}_P \cdot k'` exactly when its coordinates in a basis of constants lie in
+$`\mathcal{O}_P`. -/
 theorem mem_constantSpanIntegers_iff {ι : Type*} [Fintype ι] (b : Basis ι k k') (P : Place k F)
     {z : F'} :
     z ∈ P.constantSpanIntegers k' F' ↔
@@ -177,9 +189,10 @@ section IntegralClosure
 
 variable (k' F') (P : Place k F) [Algebra.IsIntegral k k']
 
-/-- The integral closure `𝒪'_P` of the valuation ring of `P` in `F'`, as a `k'`-subspace of `F'`.
-Its elements are the functions regular at every place of `F' / k'` over `P`
-(`TauCeti.Place.mem_integralClosureSubmodule_iff_forall_restrict_eq`). -/
+/-- The integral closure $`\mathcal{O}'_P` of the valuation ring of {lean}`P` in {lean}`F'`, as a
+{lean}`k'`-subspace of {lean}`F'`. Its elements are the functions regular at every place of
+$`F' / k'` over {lean}`P`
+({forward}`TauCeti.Place.mem_integralClosureSubmodule_iff_forall_restrict_eq`). -/
 noncomputable def integralClosureSubmodule : Submodule k' F' where
   carrier := {z | IsIntegral P.integers z}
   add_mem' ha hb := ha.add hb
@@ -197,20 +210,21 @@ theorem one_mem_integralClosureSubmodule : (1 : F') ∈ integralClosureSubmodule
   isIntegral_one
 
 variable {P} in
-/-- `𝒪'_P` is closed under multiplication. -/
+/-- $`\mathcal{O}'_P` is closed under multiplication. -/
 theorem mul_mem_integralClosureSubmodule {x y : F'} (hx : x ∈ integralClosureSubmodule k' F' P)
     (hy : y ∈ integralClosureSubmodule k' F' P) : x * y ∈ integralClosureSubmodule k' F' P :=
   IsIntegral.mul hx hy
 
-/-- `𝒪'_P` consists of the functions regular at every place of `F' / k'` over `P`. -/
+/-- $`\mathcal{O}'_P` consists of the functions regular at every place of $`F' / k'` over {lean}`P`.
+-/
 theorem mem_integralClosureSubmodule_iff_forall_restrict_eq [Algebra.IsIntegral F F']
     (hF' : IsFunctionField k' F') {z : F'} :
     z ∈ integralClosureSubmodule k' F' P ↔
       ∀ P' : Place k' F', P'.restrict k F = P → z ∈ P'.integers :=
   isIntegral_iff_forall_restrict_eq_mem_integers hF' P
 
-/-- `𝒪_P · k'` lies in the integral closure of `𝒪_P`: functions of `𝒪_P` and constants of `k'`
-are integral over `𝒪_P`. -/
+/-- $`\mathcal{O}_P \cdot k'` lies in the integral closure of $`\mathcal{O}_P`: functions of
+$`\mathcal{O}_P` and constants of {lean}`k'` are integral over $`\mathcal{O}_P`. -/
 theorem constantSpanIntegers_le_integralClosureSubmodule :
     constantSpanIntegers k' F' P ≤ integralClosureSubmodule k' F' P :=
   (constantSpanIntegers_le_iff k' F' P).2 fun f hf ↦

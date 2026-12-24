@@ -8,6 +8,8 @@ module
 public import TauCeti.FieldTheory.FunctionField.Divisor.Equiv
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus
 
+set_option doc.verso true
+
 /-!
 # Riemann–Roch spaces under semilinear field isomorphisms
 
@@ -17,13 +19,14 @@ Consequently it preserves the genus and the index of specialty. Semilinearity is
 Frobenius: over perfect constants Frobenius is an automorphism of the constants, not generally
 their identity.
 
-Divisor transport uses `Finsupp.domCongr` along `Place.equivOfRingEquiv`; no additional divisor
+Divisor transport uses {name}`Finsupp.domCongr` along
+{name (full := TauCeti.Place.equivOfRingEquiv)}`Place.equivOfRingEquiv`; no additional divisor
 carrier is introduced. These statements do not require exact constants or a function-field
 hypothesis, since they identify the sets and dimensions defining the genus directly.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Sections I.4 and III.10.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Sections I.4 and III.10.
 -/
 
 public section
@@ -55,7 +58,7 @@ theorem mem_riemannRochSpace_domCongr_equivOfRingEquiv_iff (D : Divisor k F) (z 
       Equiv.symm_apply_apply] using hz P
 
 /-- The semilinear isomorphism of Riemann–Roch spaces induced by an isomorphism of fields and
-constants. Its underlying map is the restriction of `τ`. -/
+constants. Its underlying map is the restriction of {lean}`τ`. -/
 noncomputable def riemannRochSpaceEquivOfRingEquiv (D : Divisor k F) :
     riemannRochSpace D ≃ₛₗ[(σ : k →+* k')]
       riemannRochSpace (Finsupp.domCongr (Place.equivOfRingEquiv σ τ h) D) where

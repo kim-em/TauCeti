@@ -8,74 +8,93 @@ module
 public import TauCeti.FieldTheory.FunctionField.Differential.LocalOrder
 public import TauCeti.FieldTheory.FunctionField.Repartition.Trace
 public import TauCeti.RingTheory.Trace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotrace of Weil differentials
 
-Let `F' / k'` be a finite separable extension of the algebraic function field `F / k`, with
-`k' / k` finite separable.  For every Weil differential `ω` of `F / k` there is exactly one Weil
-differential `ω'` of `F' / k'` with
+Let $`F' / k'` be a finite separable extension of the algebraic function field $`F / k`, with
+$`k' / k` finite separable. For every Weil differential $`\omega` of $`F / k` there is exactly one
+Weil differential $`\omega'` of $`F' / k'` with
 
-`Tr_{k'/k} (ω' α) = ω (Tr_{F'/F} α)`
+$`\operatorname{Tr}_{k'/k} (\omega' \alpha) = \omega (\operatorname{Tr}_{F'/F} \alpha)`
 
-for every repartition `α` of `F'` that is constant on the fibres over the places of `F`.  This
-`ω'` is the **cotrace** `Cotr_{F'/F} ω` (Stichtenoth, Definition 3.4.5 and Theorem 3.4.6).  Its
-divisor is `(Cotr ω) = Con (ω) + Diff(F'/F)`, the identity from which the Hurwitz genus formula
-follows (`TauCeti.FieldTheory.FunctionField.Different.Hurwitz`).
+for every repartition $`\alpha` of $`F'` that is constant on the fibres over the places of $`F`.
+This $`\omega'` is the *cotrace* $`\operatorname{Cotr}_{F'/F} \omega` (Stichtenoth, Definition 3.4.5
+and Theorem 3.4.6). Its divisor is
+$`(\operatorname{Cotr} \omega) = \operatorname{Con}(\omega) + \operatorname{Diff}(F'/F)`, the
+identity from which the Hurwitz genus formula follows
+({module -checked}`TauCeti.FieldTheory.FunctionField.Different.Hurwitz`).
 
-The construction follows Stichtenoth.  Every repartition of `F'` is a fibre-constant repartition
-modulo `A_{F'}(B')`, for any divisor `B'` of `F'`, by weak approximation on each of the finitely
-many fibres where the repartition is not already bounded by `B'`
-(`TauCeti.exists_sub_relativeRepartitionPullback_mem_adeleFiltration`).  With
-`B' = Con D + Diff(F'/F)`, the trace estimate `TauCeti.repartitionTrace_mem_adeleFiltration`
-shows that `α ↦ ω (Tr α)` is well defined on `A_{F'} ⧸ A_{F'}(B')`, which gives a `k`-linear form
-on `A_{F'}`; the trace form of `k' / k` turns it into a `k'`-linear one
-(`LinearMap.dualTransferEquiv`).
+The construction follows Stichtenoth. Every repartition of $`F'` is a fibre-constant repartition
+modulo $`A_{F'}(B')`, for any divisor $`B'` of $`F'`, by weak approximation on each of the finitely
+many fibres where the repartition is not already bounded by $`B'`
+({name}`TauCeti.exists_sub_relativeRepartitionPullback_mem_adeleFiltration`). With
+$`B' = \operatorname{Con} D + \operatorname{Diff}(F'/F)`, the trace estimate
+{name}`TauCeti.repartitionTrace_mem_adeleFiltration` shows that
+$`\alpha \mapsto \omega(\operatorname{Tr}(\alpha))` is well defined on $`A_{F'} / A_{F'}(B')`, which
+gives a $`k`-linear form on $`A_{F'}`; the trace form of $`k' / k` turns it into a $`k'`-linear one
+({name}`LinearMap.dualTransferEquiv`).
 
-This gives `Con (ω) + Diff(F'/F) ≤ (Cotr ω)`.  The reverse inequality is the sharpness of the trace
-estimate (`TauCeti.Place.exists_forall_valuation_le_and_trace_eq`): if `Cotr ω` were bounded by
-`Con (ω) + Diff(F'/F) + P'` for a place `P'` over `P`, then, as `v_P (ω)` is the largest bound the
-local component `ω_P` respects, some function `x` with `ord_P x ≥ -(v_P (ω) + 1)` and `ω_P x ≠ 0`
-would be the trace of a function of `F'` bounded by `Con (ω) + Diff(F'/F) + P'` along the fibre
-over `P`, and `Cotr ω` would have to kill the corresponding fibre-constant repartition.
+This gives
+$`\operatorname{Con}(\omega) + \operatorname{Diff}(F'/F) \le (\operatorname{Cotr} \omega)`. The
+reverse inequality is the sharpness of the trace estimate
+({name}`TauCeti.Place.exists_forall_valuation_le_and_trace_eq`): if $`\operatorname{Cotr} \omega`
+were bounded by $`\operatorname{Con}(\omega) + \operatorname{Diff}(F'/F) + P'` for a place $`P'`
+over $`P`, then, as $`v_P (\omega)` is the largest bound the local component $`\omega_P` respects,
+some function $`x` with $`\operatorname{ord}_P x \ge -(v_P (\omega) + 1)` and $`\omega_P x \ne 0`
+would be the trace of a function of $`F'` bounded by
+$`\operatorname{Con}(\omega) + \operatorname{Diff}(F'/F) + P'` along the fibre over $`P`, and
+$`\operatorname{Cotr} \omega` would have to kill the corresponding fibre-constant repartition.
 
-Both further properties of Stichtenoth's Proposition 3.4.11 follow from uniqueness.  Multiplying
-a fibre-constant repartition by a function of `F` keeps it fibre-constant and commutes with the
-trace, so the cotrace is `F`-semilinear.  In a tower `F₀ ⊆ F₁ ⊆ F₂`, a fibre-constant
-repartition for `F₂ / F₀` is also fibre-constant for `F₂ / F₁`, its entrywise trace to `F₁` is
-fibre-constant for `F₁ / F₀`, and the traces compose, so the cotrace is transitive.
+Both further properties of Stichtenoth's Proposition 3.4.11 follow from uniqueness. Multiplying a
+fibre-constant repartition by a function of $`F` keeps it fibre-constant and commutes with the
+trace, so the cotrace is $`F`-semilinear. In a tower $`F_0 \subseteq F_1 \subseteq F_2`, a
+fibre-constant repartition for $`F_2 / F_0` is also fibre-constant for $`F_2 / F_1`, its entrywise
+trace to $`F_1` is fibre-constant for $`F_1 / F_0`, and the traces compose, so the cotrace is
+transitive.
 
 ## Main definitions
 
-* `TauCeti.weilDifferentialCotrace`: the cotrace `Ω_F → Ω_{F'}`, as a `k`-linear map.
+* {forward}`TauCeti.weilDifferentialCotrace`: the cotrace $`\Omega_F \to \Omega_{F'}`, as a
+  $`k`-linear map.
 
 ## Main results
 
-* `TauCeti.exists_mem_weilDifferentialFiltration_trace_apply_eq`: existence of the cotrace, with
-  its bound.
-* `TauCeti.trace_weilDifferentialCotrace_apply`: the defining identity of the cotrace.
-* `TauCeti.eq_weilDifferentialCotrace`: the cotrace is the only Weil differential of `F'`
+* {forward}`TauCeti.exists_mem_weilDifferentialFiltration_trace_apply_eq`: existence of the cotrace,
+  with its bound.
+* {forward}`TauCeti.trace_weilDifferentialCotrace_apply`: the defining identity of the cotrace.
+* {forward}`TauCeti.eq_weilDifferentialCotrace`: the cotrace is the only Weil differential of $`F'`
   satisfying it.
-* `TauCeti.weilDifferentialCotrace_mem_weilDifferentialFiltration`: if `ω ∈ Ω_F(D)`, then
-  `Cotr ω ∈ Ω_{F'}(Con D + Diff(F'/F))`.
-* `TauCeti.weilDifferentialCotrace_eq_zero_iff` and `TauCeti.weilDifferentialCotrace_injective`:
-  the cotrace is injective.
-* `TauCeti.conorm_add_different_le_weilDifferentialDivisor`:
-  `Con (ω) + Diff(F'/F) ≤ (Cotr ω)` for a nonzero Weil differential `ω`.
-* `TauCeti.weilDifferentialDivisor_weilDifferentialCotrace`: **the divisor of the cotrace**,
-  `(Cotr ω) = Con (ω) + Diff(F'/F)` (Stichtenoth, Theorem 3.4.6).
-* `TauCeti.trace_finsum_repartitionDualComponent_weilDifferentialCotrace`: the local components of
-  `Cotr ω` at the places over `P` sum to `ω_P ∘ Tr_{F'/F}`, up to `Tr_{k'/k}`.
-* `TauCeti.weilDifferentialCotrace_smul`: the cotrace is `F`-semilinear,
-  `Cotr (f · ω) = f · Cotr ω` (Stichtenoth, Proposition 3.4.11(a)).
-* `TauCeti.weilDifferentialCotrace_weilDifferentialCotrace`: the cotrace is transitive in
-  towers, `Cotr_{F₂/F₁} ∘ Cotr_{F₁/F₀} = Cotr_{F₂/F₀}` (Stichtenoth, Proposition 3.4.11(b)).
-* `TauCeti.weilDifferentialCotrace_apply_eq_repartitionTrace`: the cotrace is compatible with a
-  `k`-isomorphism `F₁ ≃ F₂` respecting two embeddings of `E`.
+* {forward}`TauCeti.weilDifferentialCotrace_mem_weilDifferentialFiltration`: if
+  $`\omega \in \Omega_F(D)`, then
+  $`\operatorname{Cotr} \omega \in \Omega_{F'}(\operatorname{Con} D + \operatorname{Diff}(F'/F))`.
+* {forward}`TauCeti.weilDifferentialCotrace_eq_zero_iff` and
+  {forward}`TauCeti.weilDifferentialCotrace_injective`: the cotrace is injective.
+* {forward}`TauCeti.conorm_add_different_le_weilDifferentialDivisor`:
+  $`\operatorname{Con}(\omega) + \operatorname{Diff}(F'/F) \le (\operatorname{Cotr} \omega)` for a
+  nonzero Weil differential $`\omega`.
+* {forward}`TauCeti.weilDifferentialDivisor_weilDifferentialCotrace`: *the divisor of the cotrace*,
+  $`(\operatorname{Cotr} \omega) = \operatorname{Con}(\omega) + \operatorname{Diff}(F'/F)`
+  (Stichtenoth, Theorem 3.4.6).
+* {forward}`TauCeti.trace_finsum_repartitionDualComponent_weilDifferentialCotrace`: the local
+  components of $`\operatorname{Cotr} \omega` at the places over $`P` sum to
+  $`\omega_P \circ \operatorname{Tr}_{F'/F}`, up to $`\operatorname{Tr}_{k'/k}`.
+* {forward}`TauCeti.weilDifferentialCotrace_smul`: the cotrace is $`F`-semilinear,
+  $`\operatorname{Cotr}(f \cdot \omega) = f \cdot \operatorname{Cotr} \omega` (Stichtenoth,
+  Proposition 3.4.11(a)).
+* {forward}`TauCeti.weilDifferentialCotrace_weilDifferentialCotrace`: the cotrace is transitive in
+  towers,
+  $`\operatorname{Cotr}_{F_2/F_1} \circ \operatorname{Cotr}_{F_1/F_0} = \operatorname{Cotr}_{F_2/F_0}`
+  (Stichtenoth, Proposition 3.4.11(b)).
+* {forward}`TauCeti.weilDifferentialCotrace_apply_eq_repartitionTrace`: the cotrace is compatible
+  with a $`k`-isomorphism $`F_1 \simeq F_2` respecting two embeddings of $`E`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.4, Definition 3.4.5, Theorem 3.4.6 and Proposition 3.4.11.
 -/
 
@@ -98,7 +117,8 @@ variable [Algebra.IsSeparable F F'] [FiniteDimensional k k'] [Algebra.IsSeparabl
 
 omit [Algebra k k'] [IsScalarTower k k' F'] [Algebra.IsSeparable F F'] [FiniteDimensional k k']
   [Algebra.IsSeparable k k'] in
-/-- The linear form `β ↦ ω (Tr β)` on the relative repartitions. -/
+/-- The linear form $`\beta \mapsto \omega(\operatorname{Tr}(\beta))` on the relative repartitions.
+-/
 private noncomputable def traceDual (hF : IsFunctionField k F)
     (ω : Module.Dual k ↥(repartitionSpace k F)) :
     Module.Dual k ↥(relativeRepartitionSpace k F F') := by
@@ -116,10 +136,11 @@ private noncomputable def traceDual (hF : IsFunctionField k F)
       simp [Algebra.smul_def]
   exact ω.comp ((repartitionTrace k F F' hF).restrictScalars k)
 
-/-- **Existence of the cotrace** (Stichtenoth, Theorem 3.4.6): for a Weil differential `ω` of
-`F / k` bounded by `D`, some Weil differential `ω'` of `F' / k'` bounded by
-`Con D + Diff(F'/F)` satisfies `Tr_{k'/k} (ω' α) = ω (Tr_{F'/F} α)` on the fibre-constant
-repartitions `α` of `F'`. -/
+/-- *Existence of the cotrace* (Stichtenoth, Theorem 3.4.6): for a Weil differential {lean}`ω` of
+$`F / k` bounded by {lean}`D`, some Weil differential $`\omega'` of $`F' / k'` bounded by
+$`\operatorname{Con} D + \operatorname{Diff}(F'/F)` satisfies
+$`\operatorname{Tr}_{k'/k} (\omega' \alpha) = \omega (\operatorname{Tr}_{F'/F} \alpha)` on the
+fibre-constant repartitions $`\alpha` of {lean}`F'`. -/
 theorem exists_mem_weilDifferentialFiltration_trace_apply_eq (hF : IsFunctionField k F)
     {D : Divisor k F} {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hω : ω ∈ weilDifferentialFiltration D) :
@@ -186,8 +207,8 @@ theorem exists_mem_weilDifferentialFiltration_trace_apply_eq (hF : IsFunctionFie
     simp [hentry, ← hx]
 
 omit [Algebra.IsSeparable F F'] in
-/-- **Uniqueness of the cotrace** (Stichtenoth, Theorem 3.4.6): two Weil differentials of `F'`
-whose values on the fibre-constant repartitions have the same traces to `k` are equal. -/
+/-- *Uniqueness of the cotrace* (Stichtenoth, Theorem 3.4.6): two Weil differentials of {lean}`F'`
+whose values on the fibre-constant repartitions have the same traces to {lean}`k` are equal. -/
 theorem eq_of_trace_apply_relativeRepartitionPullback_eq (hF' : IsFunctionField k' F')
     {ω₁ ω₂ : Module.Dual k' ↥(repartitionSpace k' F')} (h₁ : ω₁ ∈ weilDifferentialSpace k' F')
     (h₂ : ω₂ ∈ weilDifferentialSpace k' F')
@@ -214,7 +235,7 @@ theorem eq_of_trace_apply_relativeRepartitionPullback_eq (hF' : IsFunctionField 
     LinearMap.zero_apply]
 
 /-- The underlying linear form of the cotrace, chosen by
-`TauCeti.exists_mem_weilDifferentialFiltration_trace_apply_eq`. -/
+{name}`TauCeti.exists_mem_weilDifferentialFiltration_trace_apply_eq`. -/
 private noncomputable def cotraceAux (hF : IsFunctionField k F)
     (ω : ↥(weilDifferentialSpace k F)) : Module.Dual k' ↥(repartitionSpace k' F') :=
   (exists_mem_weilDifferentialFiltration_trace_apply_eq (k' := k') (F' := F') hF
@@ -235,10 +256,12 @@ private theorem trace_cotraceAux_apply (hF : IsFunctionField k F)
     (mem_weilDifferentialSpace_iff.mp ω.property).choose_spec).choose_spec.2 β
 
 variable (k' F') in
-/-- **The cotrace of a Weil differential** `Cotr_{F'/F} ω` (Stichtenoth, Definition 3.4.5): the
-unique Weil differential of `F' / k'` with `Tr_{k'/k} (Cotr ω α) = ω (Tr_{F'/F} α)` for every
-fibre-constant repartition `α` of `F'`.  It is characterized by
-`TauCeti.trace_weilDifferentialCotrace_apply` and `TauCeti.eq_weilDifferentialCotrace`. -/
+/-- *The cotrace of a Weil differential* $`\operatorname{Cotr}_{F'/F} \omega` (Stichtenoth,
+Definition 3.4.5): the unique Weil differential of $`F' / k'` with
+$`\operatorname{Tr}_{k'/k}(\operatorname{Cotr}(\omega)(\alpha)) = \omega(\operatorname{Tr}_{F'/F}(\alpha))`
+for every fibre-constant repartition $`\alpha` of {lean}`F'`. It is characterized by
+{forward}`TauCeti.trace_weilDifferentialCotrace_apply` and
+{forward}`TauCeti.eq_weilDifferentialCotrace`. -/
 noncomputable def weilDifferentialCotrace (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') :
     ↥(weilDifferentialSpace k F) →ₗ[k] ↥(weilDifferentialSpace k' F') where
@@ -255,8 +278,9 @@ noncomputable def weilDifferentialCotrace (hF : IsFunctionField k F)
         simp only [trace_cotraceAux_apply, Submodule.coe_smul_of_tower, LinearMap.smul_apply,
           map_smul, RingHom.id_apply]
 
-/-- **The defining identity of the cotrace**: `Tr_{k'/k} (Cotr ω α) = ω (Tr_{F'/F} α)` for every
-fibre-constant repartition `α` of `F'`. -/
+/-- *The defining identity of the cotrace*:
+$`\operatorname{Tr}_{k'/k}(\operatorname{Cotr}(\omega)(\alpha)) = \omega(\operatorname{Tr}_{F'/F}(\alpha))`
+for every fibre-constant repartition $`\alpha` of {lean}`F'`. -/
 @[simp]
 theorem trace_weilDifferentialCotrace_apply (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (ω : ↥(weilDifferentialSpace k F))
@@ -266,7 +290,7 @@ theorem trace_weilDifferentialCotrace_apply (hF : IsFunctionField k F)
       (ω : Module.Dual k ↥(repartitionSpace k F)) (repartitionTrace k F F' hF β) :=
   trace_cotraceAux_apply hF ω β
 
-/-- **The cotrace is the only Weil differential with its defining identity** (Stichtenoth,
+/-- *The cotrace is the only Weil differential with its defining identity* (Stichtenoth,
 Theorem 3.4.6). -/
 theorem eq_weilDifferentialCotrace (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
     (ω : ↥(weilDifferentialSpace k F)) {ω' : Module.Dual k' ↥(repartitionSpace k' F')}
@@ -278,8 +302,9 @@ theorem eq_weilDifferentialCotrace (hF : IsFunctionField k F) (hF' : IsFunctionF
   eq_of_trace_apply_relativeRepartitionPullback_eq hF' hω' (Submodule.coe_mem _) fun β ↦ by
     rw [h, trace_weilDifferentialCotrace_apply]
 
-/-- **The cotrace raises the bound by the different** (Stichtenoth, Theorem 3.4.6): if `ω` is
-bounded by `D`, then `Cotr ω` is bounded by `Con D + Diff(F'/F)`. -/
+/-- *The cotrace raises the bound by the different* (Stichtenoth, Theorem 3.4.6): if {lean}`ω` is
+bounded by {lean}`D`, then $`\operatorname{Cotr} \omega` is bounded by
+$`\operatorname{Con} D + \operatorname{Diff}(F'/F)`. -/
 theorem weilDifferentialCotrace_mem_weilDifferentialFiltration (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (ω : ↥(weilDifferentialSpace k F)) {D : Divisor k F}
     (hD : (ω : Module.Dual k ↥(repartitionSpace k F)) ∈ weilDifferentialFiltration D) :
@@ -290,8 +315,8 @@ theorem weilDifferentialCotrace_mem_weilDifferentialFiltration (hF : IsFunctionF
   rwa [← eq_weilDifferentialCotrace hF hF' ω
     (weilDifferentialFiltration_le_weilDifferentialSpace _ hω') h]
 
-/-- **The cotrace is injective**: `Cotr ω = 0` only for `ω = 0`, because the trace of the
-fibre-constant repartitions is onto `A_F`. -/
+/-- *The cotrace is injective*: $`\operatorname{Cotr} \omega = 0` only for $`\omega = 0`, because
+the trace of the fibre-constant repartitions is onto $`A_F`. -/
 @[simp]
 theorem weilDifferentialCotrace_eq_zero_iff (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') {ω : ↥(weilDifferentialSpace k F)} :
@@ -318,9 +343,9 @@ theorem weilDifferentialCotrace_injective (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') : Function.Injective (weilDifferentialCotrace k' F' hF hF') :=
   (injective_iff_map_eq_zero _).mpr fun _ ↦ (weilDifferentialCotrace_eq_zero_iff hF hF').mp
 
-/-- **The cotrace is `F`-semilinear** (Stichtenoth, Proposition 3.4.11(a)):
-`Cotr (f · ω) = f · Cotr ω` for a function `f` of `F`, which acts on the Weil differentials of
-`F'` through `F → F'`. -/
+/-- *The cotrace is {lean}`F`-semilinear* (Stichtenoth, Proposition 3.4.11(a)):
+$`\operatorname{Cotr}(f \cdot \omega) = f \cdot \operatorname{Cotr} \omega` for a function {lean}`f`
+of {lean}`F`, which acts on the Weil differentials of {lean}`F'` through $`F \to F'`. -/
 @[simp]
 theorem weilDifferentialCotrace_smul (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
     (f : F) (ω : ↥(weilDifferentialSpace k F)) :
@@ -341,8 +366,9 @@ theorem weilDifferentialCotrace_smul (hF : IsFunctionField k F) (hF' : IsFunctio
     trace_weilDifferentialCotrace_apply, repartitionTrace_smul,
     coe_weilDifferentialSpaceModule_smul, repartitionDualMul_apply_apply]
 
-/-- **The divisor of the cotrace is at least `Con (ω) + Diff(F'/F)`** (Stichtenoth,
-Theorem 3.4.6), for a nonzero Weil differential `ω` of `F / k`. -/
+/-- *The divisor of the cotrace is at least
+$`\operatorname{Con}(\omega) + \operatorname{Diff}(F'/F)`* (Stichtenoth, Theorem 3.4.6), for a
+nonzero Weil differential {lean}`ω` of $`F / k`. -/
 theorem conorm_add_different_le_weilDifferentialDivisor (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k' F') (ω : ↥(weilDifferentialSpace k F)) (hω : ω ≠ 0) :
@@ -355,8 +381,9 @@ theorem conorm_add_different_le_weilDifferentialDivisor (hF : IsFunctionField k 
       (isGreatest_weilDifferentialDivisor hF hex ω.property _).1
 
 open AlgebraicGeometry in
-/-- **The divisor of the cotrace** (Stichtenoth, Theorem 3.4.6): `(Cotr ω) = Con (ω) + Diff(F'/F)`
-for every nonzero Weil differential `ω` of `F / k`. -/
+/-- *The divisor of the cotrace* (Stichtenoth, Theorem 3.4.6):
+$`(\operatorname{Cotr} \omega) = \operatorname{Con}(\omega) + \operatorname{Diff}(F'/F)` for every
+nonzero Weil differential {lean}`ω` of $`F / k`. -/
 @[simp]
 theorem weilDifferentialDivisor_weilDifferentialCotrace (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (hex : IsIntegrallyClosedIn k F)
@@ -420,14 +447,15 @@ theorem weilDifferentialDivisor_weilDifferentialCotrace (hF : IsFunctionField k 
   rw [repartitionDualComponent_apply, ← htrβ, ← trace_weilDifferentialCotrace_apply hF hF' ω,
     weilDifferentialFiltration_apply_eq_zero_of_mem_adeleFiltration hbound _ hpull, map_zero]
 
-/-- **The local components of a cotrace over one fibre**: for a place `P` of `F` and `v ∈ F'`,
-the local components at the places `P'` over `P` of `Cotr ω`, evaluated at `v`, sum to the local
-component of `ω` at `P` evaluated at `Tr_{F'/F} v`, up to the trace of `k' / k`:
+/-- *The local components of a cotrace over one fibre*: for a place {lean}`P` of {lean}`F` and
+$`v \in F'`, the local components at the places $`P'` over {lean}`P` of
+$`\operatorname{Cotr} \omega`, evaluated at {lean}`v`, sum to the local component of {lean}`ω` at
+{lean}`P` evaluated at $`\operatorname{Tr}_{F'/F} v`, up to the trace of $`k' / k`:
 
-`Tr_{k'/k} (∑_{P' ∣ P} (Cotr ω)_{P'} v) = ω_P (Tr_{F'/F} v)`.
+$`\operatorname{Tr}_{k'/k}\left(\sum_{P' \mid P} (\operatorname{Cotr} \omega)_{P'}(v)\right) = \omega_P(\operatorname{Tr}_{F'/F}(v))`.
 
-This is the defining identity of the cotrace on the fibre-constant repartition that is `v` over `P`
-and `0` elsewhere. -/
+This is the defining identity of the cotrace on the fibre-constant repartition that is {lean}`v`
+over {lean}`P` and $`0` elsewhere. -/
 theorem trace_finsum_repartitionDualComponent_weilDifferentialCotrace (hF : IsFunctionField k F)
     (hF' : IsFunctionField k' F') (ω : ↥(weilDifferentialSpace k F)) (P : Place k F) (v : F') :
     Algebra.trace k k' (∑ᶠ (P' : Place k' F') (_ : P'.restrict k F = P),
@@ -468,9 +496,10 @@ variable [FiniteDimensional k₀ k₁] [FiniteDimensional k₁ k₂]
 
 attribute [local instance 10] Place.algebraIntegersExtension Place.isScalarTowerIntegersExtension
 
-/-- A relative repartition of `F₂ / F₀`, read at the places of `F₁` through restriction, is a
-relative repartition of `F₂ / F₁`: an element integral over `𝒪_{P₀}` is regular at every place
-of `F₂` over `P₀`, in particular at every place over a place `P₁` of `F₁` lying over `P₀`. -/
+/-- A relative repartition of $`F_2 / F_0`, read at the places of {lean}`F₁` through restriction, is
+a relative repartition of $`F_2 / F_1`: an element integral over $`\mathcal{O}_{P_0}` is regular at
+every place of {lean}`F₂` over $`P_0`, in particular at every place over a place $`P_1` of
+{lean}`F₁` lying over $`P_0`. -/
 private theorem comp_restrict_mem_relativeRepartitionSpace (hF₂ : IsFunctionField k₂ F₂)
     {β : Place k₀ F₀ → F₂} (hβ : β ∈ relativeRepartitionSpace k₀ F₀ F₂) :
     (fun P₁ : Place k₁ F₁ ↦ β (P₁.restrict k₀ F₀)) ∈ relativeRepartitionSpace k₁ F₁ F₂ := by
@@ -486,8 +515,9 @@ private theorem comp_restrict_mem_relativeRepartitionSpace (hF₂ : IsFunctionFi
 
 omit [IsScalarTower k₀ k₁ k₂] [FiniteDimensional F₀ F₁] [FiniteDimensional k₀ k₁]
   [FiniteDimensional k₁ k₂] in
-/-- The entrywise trace to `F₁` of a relative repartition of `F₂ / F₀` is a relative repartition
-of `F₁ / F₀`: the trace of an element integral over `𝒪_{P₀}` is integral over `𝒪_{P₀}`. -/
+/-- The entrywise trace to {lean}`F₁` of a relative repartition of $`F_2 / F_0` is a relative
+repartition of $`F_1 / F_0`: the trace of an element integral over $`\mathcal{O}_{P_0}` is integral
+over $`\mathcal{O}_{P_0}`. -/
 private theorem trace_comp_mem_relativeRepartitionSpace {β : Place k₀ F₀ → F₂}
     (hβ : β ∈ relativeRepartitionSpace k₀ F₀ F₂) :
     (fun P₀ ↦ Algebra.trace F₁ F₂ (β P₀)) ∈ relativeRepartitionSpace k₀ F₀ F₁ :=
@@ -500,9 +530,11 @@ private theorem trace_comp_mem_relativeRepartitionSpace {β : Place k₀ F₀ �
 variable [Algebra.IsSeparable F₀ F₁] [Algebra.IsSeparable F₁ F₂]
 variable [Algebra.IsSeparable k₀ k₁] [Algebra.IsSeparable k₁ k₂]
 
-/-- **The cotrace is transitive in towers** (Stichtenoth, Proposition 3.4.11(b)): for finite
-separable extensions `F₀ ⊆ F₁ ⊆ F₂` of function fields, with finite separable extensions
-`k₀ ⊆ k₁ ⊆ k₂` of their constant fields, `Cotr_{F₂/F₁} ∘ Cotr_{F₁/F₀} = Cotr_{F₂/F₀}`. -/
+/-- *The cotrace is transitive in towers* (Stichtenoth, Proposition 3.4.11(b)): for finite separable
+extensions $`F_0 \subseteq F_1 \subseteq F_2` of function fields, with finite separable extensions
+$`k_0 \subseteq k_1 \subseteq k_2` of their constant fields,
+$`\operatorname{Cotr}_{F_2/F_1} \circ \operatorname{Cotr}_{F_1/F_0} = \operatorname{Cotr}_{F_2/F_0}`.
+-/
 @[simp]
 theorem weilDifferentialCotrace_weilDifferentialCotrace (hF₀ : IsFunctionField k₀ F₀)
     (hF₁ : IsFunctionField k₁ F₁) (hF₂ : IsFunctionField k₂ F₂)
@@ -552,10 +584,11 @@ variable [IsScalarTower k E F₁] [IsScalarTower k E F₂]
 variable [FiniteDimensional E F₁] [FiniteDimensional E F₂]
 variable [Algebra.IsSeparable E F₁]
 
-/-- Let `σ : F₁ ≃ F₂` be a `k`-isomorphism compatible with two embeddings of `E`. Then the cotrace
-to `F₁` of a Weil differential `ω` of `E`, evaluated at the repartition of `F₁` obtained by moving
-a fibre-constant repartition `β` of `F₂` back along `σ`, is `ω (Tr β)`: moving back along `σ`
-matches the fibres over `E`, the fibre-constant repartitions and the traces of the two
+/-- Let $`\sigma : F_1 \simeq F_2` be a {lean}`k`-isomorphism compatible with two embeddings of
+{lean}`E`. Then the cotrace to {lean}`F₁` of a Weil differential {lean}`ω` of {lean}`E`, evaluated
+at the repartition of {lean}`F₁` obtained by moving a fibre-constant repartition {lean}`β` of
+{lean}`F₂` back along {lean}`σ`, is $`\omega(\operatorname{Tr} \beta)`: moving back along {lean}`σ`
+matches the fibres over {lean}`E`, the fibre-constant repartitions and the traces of the two
 extensions. -/
 theorem weilDifferentialCotrace_apply_eq_repartitionTrace (hE : IsFunctionField k E)
     (hF₁ : IsFunctionField k F₁) (σ : F₁ ≃ₐ[k] F₂)

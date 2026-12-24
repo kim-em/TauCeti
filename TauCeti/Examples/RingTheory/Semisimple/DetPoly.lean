@@ -11,18 +11,20 @@ public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.RingTheory.Semisimple.DetPoly
 import Mathlib.Algebra.CharP.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Examples of the classification of modules by determinant polynomials
 
-* In characteristic `p`, the field `k` acting by scalars on `k ^ p` and on `0` gives two modules
-  with the same (zero) trace function. Their determinant polynomials, with respect to the basis
-  `1` of `k`, are `X ^ p` and `1`. Traces do not classify modules in positive characteristic, while
-  determinant polynomials do (`IsSemisimpleModule.nonempty_linearEquiv_iff_detPoly_eq`).
-* For the matrix algebra `M₂(R)` over a commutative ring `R`, with its basis of matrix units, the
-  determinant polynomial of the standard module `R²` is the generic determinant
-  `X₀₀ X₁₁ - X₀₁ X₁₀`, and that of two copies of the standard module is its square. When `R` is a
-  field, `M₂(R)` is a noncommutative simple algebra and `R²` is its simple module, whose
-  determinant polynomial is therefore the generic `2 × 2` determinant.
+* In characteristic $`p`, the field $`k` acting by scalars on $`k^p` and on $`0` gives two modules
+  with the same (zero) trace function. Their determinant polynomials, with respect to the basis $`1`
+  of $`k`, are $`X^p` and $`1`. Traces do not classify modules in positive characteristic, while
+  determinant polynomials do ({name}`IsSemisimpleModule.nonempty_linearEquiv_iff_detPoly_eq`).
+* For the matrix algebra $`M_2(R)` over a commutative ring $`R`, with its basis of matrix units, the
+  determinant polynomial of the standard module $`R^2` is the generic determinant
+  $`X_{00} X_{11} - X_{01} X_{10}`, and that of two copies of the standard module is its square.
+  When $`R` is a field, $`M_2(R)` is a noncommutative simple algebra and $`R^2` is its simple
+  module, whose determinant polynomial is therefore the generic $`2 \times 2` determinant.
 -/
 
 public section
@@ -35,7 +37,8 @@ section CharP
 
 variable (k : Type*) [Field k] (p : ℕ)
 
-/-- In characteristic `p`, the trace of a scalar `a` on `k ^ p` is zero, as it is on `0`. -/
+/-- In characteristic {lean}`p`, the trace of a scalar {lean}`a` on $`k^p` is zero, as it is on
+$`0`. -/
 theorem trace_lsmul_fin_eq [CharP k p] (a : k) :
     LinearMap.trace k (Fin p → k) (Algebra.lsmul k k (Fin p → k) a) =
       LinearMap.trace k (Fin 0 → k) (Algebra.lsmul k k (Fin 0 → k) a) := by
@@ -44,10 +47,10 @@ theorem trace_lsmul_fin_eq [CharP k p] (a : k) :
     simp
   simp [h, LinearMap.trace_id]
 
-/-- For `p ≠ 0`, the scalar modules `k ^ p` and `0` have different determinant polynomials,
-`X ^ p` and `1`. In characteristic `p` they have the same traces (`trace_lsmul_fin_eq`), so by
-`IsSemisimpleModule.nonempty_linearEquiv_iff_detPoly_eq` the determinant polynomial separates two
-modules that traces do not. -/
+/-- For $`p \ne 0`, the scalar modules $`k^p` and $`0` have different determinant polynomials,
+$`X^p` and $`1`. In characteristic {lean}`p` they have the same traces ({name}`trace_lsmul_fin_eq`),
+so by {name}`IsSemisimpleModule.nonempty_linearEquiv_iff_detPoly_eq` the determinant polynomial
+separates two modules that traces do not. -/
 theorem detPoly_lsmul_fin_ne [NeZero p] :
     (Algebra.lsmul k k (Fin p → k)).toLinearMap.detPoly (Basis.singleton Unit k) ≠
       (Algebra.lsmul k k (Fin 0 → k)).toLinearMap.detPoly (Basis.singleton Unit k) := by
@@ -66,8 +69,8 @@ section Matrix
 
 variable (R : Type*) [CommRing R]
 
-/-- The determinant polynomial of the standard module `R²` of `M₂(R)`, with respect to the basis
-of matrix units, is the generic determinant `X₀₀ X₁₁ - X₀₁ X₁₀`. -/
+/-- The determinant polynomial of the standard module $`R^2` of $`M_2(R)`, with respect to the basis
+of matrix units, is the generic determinant $`X_{00} X_{11} - X_{01} X_{10}`. -/
 theorem detPoly_toLin' :
     LinearMap.detPoly (Matrix.toLin' : Matrix (Fin 2) (Fin 2) R ≃ₗ[R] _).toLinearMap
         (Matrix.stdBasis R (Fin 2) (Fin 2)) =
@@ -77,8 +80,8 @@ theorem detPoly_toLin' :
     Matrix.det_fin_two]
   simp [Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.stdBasis_eq_single]
 
-/-- The determinant polynomial of two copies of the standard module of `M₂(R)`, on which a
-matrix acts diagonally on `R² × R²`, is the square of the generic determinant. -/
+/-- The determinant polynomial of two copies of the standard module of $`M_2(R)`, on which a
+matrix acts diagonally on $`R^2 \times R^2`, is the square of the generic determinant. -/
 theorem detPoly_prodMap_toLin' :
     LinearMap.detPoly (LinearMap.prodMapLinear R (Fin 2 → R) (Fin 2 → R) (Fin 2 → R) (Fin 2 → R) R
         ∘ₗ (Matrix.toLin'.toLinearMap.prod Matrix.toLin'.toLinearMap))

@@ -8,14 +8,17 @@ module
 import TauCeti.RingTheory.WittVector.Big.Basic
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the big Witt ring
 
-Over `ℤ` on the truncation set `Div(2) = {1, 2}`, the sum `1 + 1` has coordinates `(2, -1)`, so
-addition of big Witt vectors is not coordinatewise. Over `𝔽₂` the vector with coordinates `(0, 1)`
-is nonzero although both of its ghost components vanish, so the ghost map is not injective
-without the torsion hypothesis of `BigWittVector.ghostMap_injective`. The big Witt vectors indexed
-by the empty truncation set form the zero ring.
+Over $`\mathbb{Z}` on the truncation set $`\operatorname{Div}(2) = \{1, 2\}`, the sum $`1 + 1` has
+coordinates $`(2, -1)`, so addition of big Witt vectors is not coordinatewise. Over $`\mathbb{F}_2`
+the vector with coordinates $`(0, 1)` is nonzero although both of its ghost components vanish, so
+the ghost map is not injective without the torsion hypothesis of
+{name (full := TauCeti.BigWittVector.ghostMap_injective)}`BigWittVector.ghostMap_injective`. The big
+Witt vectors indexed by the empty truncation set form the zero ring.
 -/
 
 open TauCeti BigWitt

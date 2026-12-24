@@ -7,28 +7,31 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of automorphisms of a function field
 
-Let `F / k` be a function field of genus `g` with exact constant field `k`. An automorphism
-`σ ∈ Aut(F / k)` that fixes `2g + 3` distinct rational places is the identity. This is the
-rigidity statement behind the finiteness of `Aut(F / k)` in genus at least two: an automorphism
-group acting on a finite set of at least `2g + 3` rational places embeds into the permutations
-of that set.
+Let $`F / k` be a function field of genus $`g` with exact constant field $`k`. An automorphism
+$`\sigma \in \operatorname{Aut}(F / k)` that fixes $`2g + 3` distinct rational places is the
+identity. This is the rigidity statement behind the finiteness of $`\operatorname{Aut}(F / k)` in
+genus at least two: an automorphism group acting on a finite set of at least $`2g + 3` rational
+places embeds into the permutations of that set.
 
 ## Main results
 
-* `TauCeti.eq_one_of_two_mul_genus_add_three_le_card`: an automorphism of `F / k` fixing at
-  least `2g + 3` rational places is the identity.
-* `TauCeti.eq_of_forall_smul_eq_of_two_mul_genus_add_three_le_card`: two automorphisms agreeing
-  on at least `2g + 3` rational places are equal.
+* {forward}`TauCeti.eq_one_of_two_mul_genus_add_three_le_card`: an automorphism of $`F / k` fixing
+  at least $`2g + 3` rational places is the identity.
+* {forward}`TauCeti.eq_of_forall_smul_eq_of_two_mul_genus_add_three_le_card`: two automorphisms
+  agreeing on at least $`2g + 3` rational places are equal.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.6.6 and Exercise 3.17.
-* G. D. Villa Salvador, *Topics in the Theory of Algebraic Function Fields*, Birkhäuser, 2006,
+* G. D. Villa Salvador, _Topics in the Theory of Algebraic Function Fields_, Birkhäuser, 2006,
   Chapter 9.
 -/
 
@@ -44,8 +47,9 @@ section Aut
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- If `σ ∈ Aut(F / k)` fixes a function `z` whose pole divisor is `n P` for a rational place `P`
-and `n ≥ 1`, then the degree of `F` over the fixed field of `σ` divides `n = [F : k(z)]`. -/
+/-- If $`\sigma \in \operatorname{Aut}(F / k)` fixes a function {lean}`z` whose pole divisor is
+{lean}`(n : ℤ) • WeilDivisor.ofPoint P` for a rational place {lean}`P` and $`n \ge 1`, then the
+degree of {lean}`F` over the fixed field of {lean}`σ` divides $`n = [F : k(z)]`. -/
 private theorem finrank_fixedField_dvd_of_poles_eq (hF : IsFunctionField k F) {σ : F ≃ₐ[k] F}
     {P : Place k F} (hP : P.degree = 1) {n : ℕ} (hn : 0 < n) {z : Fˣ}
     (hz : Divisor.poles hF z = (n : ℤ) • WeilDivisor.ofPoint P) (hσz : σ z = z) :
@@ -72,8 +76,8 @@ private theorem finrank_fixedField_dvd_of_poles_eq (hF : IsFunctionField k F) {�
   exact IntermediateField.finrank_dvd_of_le_left
     (IntermediateField.adjoin_simple_le_iff.mpr hmem)
 
-/-- **Rigidity of automorphisms of a function field** (Stichtenoth, Exercise 3.17): over an exact
-constant field, an automorphism of `F / k` fixing at least `2g + 3` distinct rational places is
+/-- *Rigidity of automorphisms of a function field* (Stichtenoth, Exercise 3.17): over an exact
+constant field, an automorphism of $`F / k` fixing at least $`2g + 3` distinct rational places is
 the identity. -/
 theorem eq_one_of_two_mul_genus_add_three_le_card (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {σ : F ≃ₐ[k] F} {S : Finset (Place k F)}
@@ -127,10 +131,10 @@ theorem eq_one_of_two_mul_genus_add_three_le_card (hF : IsFunctionField k F)
   have hz : z ∈ IntermediateField.fixedField (Subgroup.zpowers σ) := htop ▸ trivial
   exact (IntermediateField.mem_fixedField_iff _ z).mp hz σ (Subgroup.mem_zpowers σ)
 
-/-- **Automorphisms are determined by their action on `2g + 3` rational places**: over an exact
-constant field, two automorphisms of `F / k` that move each place of a set of at least `2g + 3`
-rational places to the same place are equal. Hence `Aut(F / k)` acts faithfully on every invariant
-set of at least `2g + 3` rational places. -/
+/-- *Automorphisms are determined by their action on $`2g + 3` rational places*: over an exact
+constant field, two automorphisms of $`F / k` that move each place of a set of at least $`2g + 3`
+rational places to the same place are equal. Hence $`\operatorname{Aut}(F / k)` acts faithfully on
+every invariant set of at least $`2g + 3` rational places. -/
 theorem eq_of_forall_smul_eq_of_two_mul_genus_add_three_le_card (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {σ τ : F ≃ₐ[k] F} {S : Finset (Place k F)}
     (hS : ∀ P ∈ S, P.degree = 1 ∧ σ • P = τ • P) (hcard : 2 * genus k F + 3 ≤ S.card) :

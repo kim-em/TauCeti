@@ -8,35 +8,40 @@ module
 public import TauCeti.FieldTheory.FunctionField.Belyi.Bundled
 public import TauCeti.FieldTheory.FunctionField.Belyi.Polynomial.Basic
 public import TauCeti.FieldTheory.RatFunc.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundled polynomial Belyi pairs
 
-A polynomial `q ∈ k[X]` of positive degree whose critical values lie in `{0, 1}` defines an
-algebraic Belyi pair: the rational function field `k(x)` over `k(t)`, with `t = q(x)`
-(`TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`). As a map of the projective line its
-only pole is at `∞`. This file bundles that pair as
-`TauCeti.AlgebraicBelyiPair.ofPolynomial q`, with its coordinate `x`, and compares the
-isomorphism classes of such pairs: isomorphisms of polynomial pairs are affine changes of variable
-(`TauCeti.nonempty_algEquiv_iff_exists_comp_eq`).
+A polynomial $`q \in k[X]` of positive degree whose critical values lie in $`\{0, 1\}` defines an
+algebraic Belyi pair: the rational function field $`k(x)` over $`k(t)`, with $`t = q(x)`
+({name}`TauCeti.IsAlgebraicBelyiPair.of_criticalValues_subset`). As a map of the projective line its
+only pole is at $`\infty`. This file bundles that pair as
+{forward}`TauCeti.AlgebraicBelyiPair.ofPolynomial` of $`q`, with its coordinate $`x`, and compares
+the isomorphism classes of such pairs: isomorphisms of polynomial pairs are affine changes of
+variable ({name}`TauCeti.nonempty_algEquiv_iff_exists_comp_eq`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicBelyiPair.ofPolynomial`: the polynomial Belyi pair `x ↦ q(x)`.
-* `TauCeti.AlgebraicBelyiPair.ofPolynomialGen`: its coordinate `x`.
-* `TauCeti.AlgebraicBelyiPair.ofPolynomialEquiv`: its function field is `k(x)`.
+* {forward}`TauCeti.AlgebraicBelyiPair.ofPolynomial`: the polynomial Belyi pair $`x \mapsto q(x)`.
+* {forward}`TauCeti.AlgebraicBelyiPair.ofPolynomialGen`: its coordinate $`x`.
+* {forward}`TauCeti.AlgebraicBelyiPair.ofPolynomialEquiv`: its function field is $`k(x)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicBelyiPair.adjoin_ofPolynomialGen` and
-  `TauCeti.AlgebraicBelyiPair.algebraMap_ofPolynomial_X`: `x` generates the function field of
-  `ofPolynomial q`, and `t = q(x)` on it.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.mk_ofPolynomial_eq_mk_ofPolynomial_iff`: two polynomial
-  pairs are isomorphic exactly when their polynomials differ by an affine change of variable.
+* {forward}`TauCeti.AlgebraicBelyiPair.adjoin_ofPolynomialGen` and
+  {forward}`TauCeti.AlgebraicBelyiPair.algebraMap_ofPolynomial_X`: $`x` generates the function field
+  of the pair {forward}`TauCeti.AlgebraicBelyiPair.ofPolynomial` built from $`q`, and $`t = q(x)`
+  on it.
+* {forward}`TauCeti.AlgebraicBelyiPair.IsoClass.mk_ofPolynomial_eq_mk_ofPolynomial_iff`: two
+  polynomial pairs are isomorphic exactly when their polynomials differ by an affine change of
+  variable.
 
 ## References
 
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer, 2004, §2.2, for Shabat polynomials.
 -/
 
@@ -59,9 +64,11 @@ section OfPolynomial
 variable (q : k[X]) (hq : 0 < q.natDegree)
   (hcrit : ∀ (L : Type u) [Field L] [Algebra k L], q.criticalValues L ⊆ {0, 1})
 
-/-- **The polynomial Belyi pair** of a polynomial `q ∈ k[X]` of positive degree whose critical
-values, in every field extension of `k`, lie in `{0, 1}`: the rational function field `k(x)` over
-`k(t)`, with `t = q(x)`. Its Belyi map is `x ↦ q(x)`, whose only pole is at `∞`. -/
+/-- *The polynomial Belyi pair* of a polynomial $`q \in k[X]` of positive degree whose critical
+values, in every field extension of {lean}`k`, lie in $`\{0, 1\}`: the rational function field
+$`k(x)` over $`k(t)`, with $`t = q(x)`. Its Belyi map is $`x \mapsto q(x)`, whose only pole is at
+$`\infty`.
+-/
 noncomputable def ofPolynomial : AlgebraicBelyiPair k :=
   -- `q(x)` is transcendental over `k`, so `t ↦ q(x)` embeds `k(t)` into `k(x)`.
   have ht : Transcendental k (aeval (RatFunc.X : RatFunc k) q) :=
@@ -75,17 +82,17 @@ noncomputable def ofPolynomial : AlgebraicBelyiPair k :=
   { carrier := RatFunc k
     isAlgebraicBelyiPair := .of_criticalValues_subset RatFunc.adjoin_X hX hcrit }
 
-/-- The coordinate `x` of the polynomial Belyi pair `ofPolynomial q`, on which the Belyi map is
-`t = q(x)`. -/
+/-- The coordinate $`x` of the polynomial Belyi pair {lean}`ofPolynomial q`, on which the Belyi map
+is $`t = q(x)`. -/
 noncomputable def ofPolynomialGen : ofPolynomial q hq hcrit :=
   (RatFunc.X : RatFunc k)
 
-/-- The coordinate `x` generates the function field of `ofPolynomial q` over `k`. -/
+/-- The coordinate $`x` generates the function field of {lean}`ofPolynomial q` over {lean}`k`. -/
 theorem adjoin_ofPolynomialGen : k⟮ofPolynomialGen q hq hcrit⟯ = ⊤ :=
   -- The function field of `ofPolynomial q` is `k(X)`, with its usual `k`-algebra structure.
   RatFunc.adjoin_X
 
-/-- On the polynomial Belyi pair `ofPolynomial q`, the function `t` is `q(x)`. -/
+/-- On the polynomial Belyi pair {lean}`ofPolynomial q`, the function $`t` is $`q(x)`. -/
 @[simp]
 theorem algebraMap_ofPolynomial_X :
     algebraMap (RatFunc k) (ofPolynomial q hq hcrit) RatFunc.X =
@@ -93,10 +100,10 @@ theorem algebraMap_ofPolynomial_X :
   -- The `k(t)`-algebra structure of `ofPolynomial q` is the one sending `t` to `q(X)`.
   algebraMap_ratFuncAlgebraOfTranscendental_X _
 
-/-- The function field of the polynomial Belyi pair `ofPolynomial q` is the rational function
-field `k(x)` in its coordinate `x`: as a `k`-algebra it is `k(X)`, with `x` corresponding to the
-variable `X` (`TauCeti.AlgebraicBelyiPair.ofPolynomialEquiv_ofPolynomialGen`). This forgets the
-`k(t)`-algebra structure. -/
+/-- The function field of the polynomial Belyi pair {lean}`ofPolynomial q` is the rational function
+field $`k(x)` in its coordinate $`x`: as a {lean}`k`-algebra it is $`k(X)`, with $`x` corresponding
+to the variable {name}`X` ({forward}`TauCeti.AlgebraicBelyiPair.ofPolynomialEquiv_ofPolynomialGen`).
+This forgets the $`k(t)`-algebra structure. -/
 noncomputable def ofPolynomialEquiv : ofPolynomial q hq hcrit ≃ₐ[k] RatFunc k :=
   -- The function field of `ofPolynomial q` is `k(X)`, with its usual `k`-algebra structure.
   AlgEquiv.refl
@@ -115,8 +122,8 @@ namespace IsoClass
 
 variable {q}
 
-/-- **Isomorphic polynomial pairs**: two polynomial Belyi pairs are isomorphic exactly when their
-polynomials differ by an affine change of variable, `q' = q(a X + b)` with `a ≠ 0`. -/
+/-- *Isomorphic polynomial pairs*: two polynomial Belyi pairs are isomorphic exactly when their
+polynomials differ by an affine change of variable, $`q' = q(a X + b)` with $`a \ne 0`. -/
 theorem mk_ofPolynomial_eq_mk_ofPolynomial_iff {q' : k[X]} (hq' : 0 < q'.natDegree)
     (hcrit' : ∀ (L : Type u) [Field L] [Algebra k L], q'.criticalValues L ⊆ {0, 1}) :
     mk (ofPolynomial q hq hcrit) = mk (ofPolynomial q' hq' hcrit') ↔

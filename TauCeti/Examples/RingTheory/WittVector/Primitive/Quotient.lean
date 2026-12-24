@@ -7,18 +7,20 @@ module
 
 import TauCeti.RingTheory.WittVector.Primitive.Quotient
 
+set_option doc.verso true
+
 /-!
 # Checks for the quotient of the Witt vectors by a distinguished element
 
-Let `S` be a perfect ring of characteristic `p`.
+Let $`S` be a perfect ring of characteristic $`p`.
 
-* For `ξ = p`, whose zeroth Witt coordinate is `0`, the quotient `𝕎 S ⧸ (p)` is `[ϖ]`-adically
-  and `p`-adically complete whenever `S` is `ϖ`-adically complete, and the reduction modulo `[ϖ]`
-  sends the class of `[a] + p x` to the class of `a`: the Witt coordinates above the zeroth one
-  are forgotten.
-* For `ϖ = 1` the reduction is the zero ring.
-* For the nonzerodivisor `ϖ = 1`, the ideal `(p)` of the localization `𝕎 S [1/[1]] = 𝕎 S`
-  contracts to `(p)`.
+* For $`\xi = p`, whose zeroth Witt coordinate is $`0`, the quotient $`\mathbb{W} S / (p)` is
+  $`[\varpi]`-adically and $`p`-adically complete whenever $`S` is $`\varpi`-adically complete, and
+  the reduction modulo $`[\varpi]` sends the class of $`[a] + p x` to the class of $`a`: the Witt
+  coordinates above the zeroth one are forgotten.
+* For $`\varpi = 1` the reduction is the zero ring.
+* For the nonzerodivisor $`\varpi = 1`, the ideal $`(p)` of the localization
+  $`\mathbb{W} S [1/[1]] = \mathbb{W} S` contracts to $`(p)`.
 -/
 
 open Ideal WittVector

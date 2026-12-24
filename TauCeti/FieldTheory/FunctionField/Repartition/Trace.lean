@@ -11,61 +11,65 @@ public import TauCeti.FieldTheory.FunctionField.Different.Divisor
 public import TauCeti.FieldTheory.FunctionField.Divisor.Conorm
 public import TauCeti.FieldTheory.FunctionField.Place.Approximation
 public import TauCeti.FieldTheory.FunctionField.Repartition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of repartitions along an extension of function fields
 
-Let `F' / k'` be a finite extension of the algebraic function field `F / k`.  Stichtenoth builds
-the cotrace of Weil differentials (Section III.4) from the repartitions of `F'` that are
-**constant on the fibres** of the restriction map, that is, whose entries at two places
-`P', Q'` of `F'` agree whenever `P'` and `Q'` lie over the same place of `F`.  Such a repartition
-is a family indexed by the places of `F` itself, and its trace is taken entrywise:
+Let $`F' / k'` be a finite extension of the algebraic function field $`F / k`. Stichtenoth builds
+the cotrace of Weil differentials (Section III.4) from the repartitions of $`F'` that are *constant
+on the fibres* of the restriction map, that is, whose entries at two places $`P', Q'` of $`F'` agree
+whenever $`P'` and $`Q'` lie over the same place of $`F`. Such a repartition is a family indexed by
+the places of $`F` itself, and its trace is taken entrywise:
 
-`(Tr α)_P = Tr_{F'/F} (α_P)`.
+$`(\operatorname{Tr} \alpha)_P = \operatorname{Tr}_{F'/F} (\alpha_P)`.
 
-This file sets up that construction.  The **relative repartitions** are the families
-`β : Place k F → F'` whose entries are integral over `𝒪_P` at almost every place `P`; they are
-exactly the families whose pullback `P' ↦ β (P'.restrict k F)` is a repartition of `F' / k'`
-(`TauCeti.comp_restrict_mem_repartitionSpace_iff`), so they are Stichtenoth's fibre-constant
-repartitions, with the entries read at the places of `F`.  The entrywise trace carries them to
-repartitions of `F / k`, and the main theorem is the estimate that makes the divisor of the
-cotrace computable:
+This file sets up that construction. The *relative repartitions* are the families
+$`\beta : \operatorname{Place}(k, F) \to F'` whose entries are integral over $`\mathcal{O}_P` at
+almost every place $`P`; they are exactly the families whose pullback
+$`P' \mapsto \beta(\operatorname{restrict}_{k,F}(P'))` is a repartition of $`F' / k'`
+({forward}`TauCeti.comp_restrict_mem_repartitionSpace_iff`), so they are Stichtenoth's
+fibre-constant repartitions, with the entries read at the places of $`F`. The entrywise trace
+carries them to repartitions of $`F / k`, and the main theorem is the estimate that makes the
+divisor of the cotrace computable:
 
-`β ∘ restrict ∈ A_{F'}(Con D + Diff(F'/F)) → Tr β ∈ A_F(D)`,
+$`\beta \circ \operatorname{restrict} \in A_{F'}(\operatorname{Con} D + \operatorname{Diff}(F'/F)) \to \operatorname{Tr} \beta \in A_F(D)`,
 
 obtained place by place from the valuation criterion for the complementary module,
-`TauCeti.Place.valuation_trace_le_exp`.  The trace is compatible with the diagonal embeddings and
-with multiplication by functions of `F`.
+{name}`TauCeti.Place.valuation_trace_le_exp`. The trace is compatible with the diagonal embeddings
+and with multiplication by functions of $`F`.
 
 ## Main definitions
 
-* `TauCeti.relativeRepartitionSpace`: the relative repartitions of `F' / F`.
-* `TauCeti.relativeRepartitionPullback`: the pullback identifying relative repartitions with the
-  fibre-constant repartitions of `F' / k'`.
-* `TauCeti.repartitionTrace`: the entrywise trace `Tr_{F'/F}`, an `F`-linear map from the relative
-  repartitions to `A_F`.
+* {forward}`TauCeti.relativeRepartitionSpace`: the relative repartitions of $`F' / F`.
+* {forward}`TauCeti.relativeRepartitionPullback`: the pullback identifying relative repartitions
+  with the fibre-constant repartitions of $`F' / k'`.
+* {forward}`TauCeti.repartitionTrace`: the entrywise trace $`\operatorname{Tr}_{F'/F}`, an
+  $`F`-linear map from the relative repartitions to $`A_F`.
 
 ## Main results
 
-* `TauCeti.comp_restrict_mem_repartitionSpace` and
-  `TauCeti.comp_restrict_mem_repartitionSpace_iff`: the pullback of a relative repartition is a
-  repartition of `F' / k'`.
-* `TauCeti.relativeRepartitionPullback_injective`: pullback faithfully identifies relative
+* {forward}`TauCeti.comp_restrict_mem_repartitionSpace` and
+  {forward}`TauCeti.comp_restrict_mem_repartitionSpace_iff`: the pullback of a relative repartition
+  is a repartition of $`F' / k'`.
+* {forward}`TauCeti.relativeRepartitionPullback_injective`: pullback faithfully identifies relative
   repartitions with its range.
-* `TauCeti.mem_range_relativeRepartitionPullback_iff`: the range of pullback is exactly the
-  fibre-constant repartitions; they form a `k'`-subspace containing the constants
-  (`TauCeti.smul_mem_range_relativeRepartitionPullback`,
-  `TauCeti.const_mem_range_relativeRepartitionPullback`).
-* `TauCeti.exists_sub_relativeRepartitionPullback_mem_adeleFiltration`: every repartition of `F'`
-  is fibre-constant modulo `A_{F'}(B')`, for any divisor `B'` of `F'`.
-* `TauCeti.repartitionTrace_mem_adeleFiltration`: **the trace estimate**
-  `Tr (A_{F'/F} ∩ A_{F'}(Con D + Diff(F'/F))) ⊆ A_F(D)`.
-* `TauCeti.repartitionTrace_const` and `TauCeti.repartitionTrace_smul`: the trace of a diagonal
-  repartition is diagonal, and the trace is `F`-linear.
+* {forward}`TauCeti.mem_range_relativeRepartitionPullback_iff`: the range of pullback is exactly the
+  fibre-constant repartitions; they form a $`k'`-subspace containing the constants
+  ({forward}`TauCeti.smul_mem_range_relativeRepartitionPullback`,
+  {forward}`TauCeti.const_mem_range_relativeRepartitionPullback`).
+* {forward}`TauCeti.exists_sub_relativeRepartitionPullback_mem_adeleFiltration`: every repartition
+  of $`F'` is fibre-constant modulo $`A_{F'}(B')`, for any divisor $`B'` of $`F'`.
+* {forward}`TauCeti.repartitionTrace_mem_adeleFiltration`: *the trace estimate*
+  $`\operatorname{Tr}(A_{F'/F} \cap A_{F'}(\operatorname{Con} D + \operatorname{Diff}(F'/F))) \subseteq A_F(D)`.
+* {forward}`TauCeti.repartitionTrace_const` and {forward}`TauCeti.repartitionTrace_smul`: the trace
+  of a diagonal repartition is diagonal, and the trace is $`F`-linear.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.4, Definition 3.4.5 and the proof of Theorem 3.4.6.
 -/
 
@@ -84,12 +88,13 @@ attribute [local instance 10] Place.algebraIntegersExtension Place.isScalarTower
 /-! ### Relative repartitions -/
 
 variable (k F F') in
-/-- The **relative repartitions** of `F' / F`: the families `β : Place k F → F'` whose entry at
-`P` is integral over the valuation ring `𝒪_P` for all but finitely many places `P` of `F / k`.
+/-- The *relative repartitions* of $`F' / F`: the families
+$`\beta : \operatorname{Place}(k, F) \to F'` whose entry at $`P` is integral over the valuation ring
+$`\mathcal{O}_P` for all but finitely many places $`P` of $`F / k`.
 
-Pulled back along the restriction of places, these are the repartitions of `F'` that are
-constant on the fibres over the places of `F`, the space written `A_{F'/F}` by Stichtenoth
-(Section III.4); see `TauCeti.comp_restrict_mem_repartitionSpace_iff`. -/
+Pulled back along the restriction of places, these are the repartitions of {lean}`F'` that are
+constant on the fibres over the places of {lean}`F`, the space written $`A_{F'/F}` by Stichtenoth
+(Section III.4); see {forward}`TauCeti.comp_restrict_mem_repartitionSpace_iff`. -/
 noncomputable def relativeRepartitionSpace : Submodule k (Place k F → F') where
   carrier := {β | ∀ᶠ (P : Place k F) in Filter.cofinite, IsIntegral P.integers (β P)}
   add_mem' {a b} ha hb := by
@@ -111,7 +116,7 @@ theorem mem_relativeRepartitionSpace_iff {β : Place k F → F'} :
       ∀ᶠ (P : Place k F) in Filter.cofinite, IsIntegral P.integers (β P) :=
   (Iff.rfl)
 
-/-- The relative repartitions are stable under multiplication by a function of `F`, which has
+/-- The relative repartitions are stable under multiplication by a function of {lean}`F`, which has
 only finitely many poles. -/
 theorem smul_mem_relativeRepartitionSpace (hF : IsFunctionField k F) (f : F)
     {β : Place k F → F'} (hβ : β ∈ relativeRepartitionSpace k F F') :
@@ -121,16 +126,16 @@ theorem smul_mem_relativeRepartitionSpace (hF : IsFunctionField k F) (f : F)
   rw [Pi.smul_apply, Algebra.smul_def]
   exact (isIntegral_algebraMap (x := (⟨f, h.1⟩ : P.integers))).mul h.2
 
-/-- The constant families are relative repartitions: a function of `F'`, which is integral over
-`F`, is integral over `𝒪_P` at almost every place `P`. -/
+/-- The constant families are relative repartitions: a function of {lean}`F'`, which is integral
+over {lean}`F`, is integral over $`\mathcal{O}_P` at almost every place $`P`. -/
 theorem const_mem_relativeRepartitionSpace [Algebra.IsIntegral F F'] (hF : IsFunctionField k F)
     (x : F') : Function.const (Place k F) x ∈ relativeRepartitionSpace k F F' :=
   Filter.eventually_cofinite.mpr
     (Place.finite_setOf_not_isIntegral hF x (Algebra.IsIntegral.isIntegral x))
 
 open scoped Classical in
-/-- The family that is `z` at `P` and `0` elsewhere is a relative repartition: its entries are `0`,
-hence integral, at every place other than `P`. -/
+/-- The family that is {lean}`z` at {lean}`P` and $`0` elsewhere is a relative repartition: its
+entries are $`0`, hence integral, at every place other than {lean}`P`. -/
 theorem single_mem_relativeRepartitionSpace (P : Place k F) (z : F') :
     Pi.single P z ∈ relativeRepartitionSpace k F F' :=
   mem_relativeRepartitionSpace_iff.mpr <| Filter.eventually_cofinite.mpr <|
@@ -138,15 +143,15 @@ theorem single_mem_relativeRepartitionSpace (P : Place k F) (z : F') :
       by_contra hQP
       exact hQ (by simp [Pi.single_eq_of_ne hQP, isIntegral_zero])
 
-/-! ### Pulling relative repartitions back to `F'` -/
+/-! ### Pulling relative repartitions back to $`F'` -/
 
 section Pullback
 
 variable [Algebra k k'] [Algebra k' F'] [IsScalarTower k k' F'] [FiniteDimensional F F']
 
-/-- **The pullback of a relative repartition is a repartition of `F' / k'`**: at a place `P'`
-over a place `P` at which `β P` is integral over `𝒪_P`, the entry `β P` is regular at `P'`, and
-only finitely many places lie over the finitely many exceptional `P`. -/
+/-- *The pullback of a relative repartition is a repartition of $`F' / k'`*: at a place $`P'` over a
+place $`P` at which $`\beta P` is integral over $`\mathcal{O}_P`, the entry $`\beta P` is regular at
+$`P'`, and only finitely many places lie over the finitely many exceptional $`P`. -/
 theorem comp_restrict_mem_repartitionSpace {β : Place k F → F'}
     (hβ : β ∈ relativeRepartitionSpace k F F') :
     (fun P' : Place k' F' ↦ β (P'.restrict k F)) ∈ repartitionSpace k' F' := by
@@ -159,7 +164,7 @@ theorem comp_restrict_mem_repartitionSpace {β : Place k F → F'}
   exact (Place.mem_integers_restrict_iff k F P' (a : F)).mp a.property
 
 variable (k k' F F') in
-/-- Pullback of relative repartitions along restriction of places, as a `k`-linear map. -/
+/-- Pullback of relative repartitions along restriction of places, as a {lean}`k`-linear map. -/
 noncomputable def relativeRepartitionPullback :
     ↥(relativeRepartitionSpace k F F') →ₗ[k] ↥(repartitionSpace k' F') where
   toFun β := ⟨fun P' ↦ (β : Place k F → F') (P'.restrict k F),
@@ -188,11 +193,11 @@ theorem relativeRepartitionPullback_injective [Algebra.IsIntegral k k']
     (fun a : ↥(repartitionSpace k' F') ↦ (a : Place k' F' → F') P') h
   simpa only [relativeRepartitionPullback_apply, hP'] using hentry
 
-/-- **The relative repartitions are the fibre-constant repartitions of `F'`**: a family indexed by
-the places of `F` is a relative repartition exactly when its pullback to the places of `F'` is a
-repartition.  The converse direction needs every place of `F` to have a place above it and
-`𝒪'_P` to be the intersection of the valuation rings above `P`, hence the hypotheses on `F'` and
-on the constant fields. -/
+/-- *The relative repartitions are the fibre-constant repartitions of {lean}`F'`*: a family indexed
+by the places of {lean}`F` is a relative repartition exactly when its pullback to the places of
+{lean}`F'` is a repartition. The converse direction needs every place of {lean}`F` to have a place
+above it and $`\mathcal{O}'_P` to be the intersection of the valuation rings above $`P`, hence the
+hypotheses on {lean}`F'` and on the constant fields. -/
 theorem comp_restrict_mem_repartitionSpace_iff [Algebra.IsIntegral k k']
     (hF' : IsFunctionField k' F') {β : Place k F → F'} :
     (fun P' : Place k' F' ↦ β (P'.restrict k F)) ∈ repartitionSpace k' F' ↔
@@ -227,12 +232,14 @@ theorem mem_range_relativeRepartitionPullback_iff [Algebra.IsIntegral k k']
       (comp_restrict_mem_repartitionSpace_iff hF').mp (hpull ▸ a.property)
     exact ⟨⟨β, hβ⟩, Subtype.ext hpull⟩
 
-/-- **Every repartition of `F'` is fibre-constant modulo `A_{F'}(B')`** (Stichtenoth, proof of
-Theorem 3.4.6): for a repartition `a` of `F' / k'` and a divisor `B'` of `F'`, some relative
-repartition `β` of `F' / F` has `a - β ∘ restrict ∈ A_{F'}(B')`.
+/-- *Every repartition of {lean}`F'` is fibre-constant modulo $`A_{F'}(B')`* (Stichtenoth, proof of
+Theorem 3.4.6): for a repartition {lean}`a` of $`F' / k'` and a divisor {lean}`B'` of {lean}`F'`,
+some relative repartition $`\beta` of $`F' / F` has
+$`a - \beta \circ \operatorname{restrict} \in A_{F'}(B')`.
 
-Only finitely many fibres contain a place where `a` is not bounded by `B'`; on each of them weak
-approximation provides one function of `F'` close enough to `a` at all the places of the fibre. -/
+Only finitely many fibres contain a place where {lean}`a` is not bounded by {lean}`B'`; on each of
+them weak approximation provides one function of {lean}`F'` close enough to {lean}`a` at all the
+places of the fibre. -/
 theorem exists_sub_relativeRepartitionPullback_mem_adeleFiltration
     (a : ↥(repartitionSpace k' F')) (B' : Divisor k' F') :
     ∃ β : ↥(relativeRepartitionSpace k F F'),
@@ -274,8 +281,8 @@ theorem exists_sub_relativeRepartitionPullback_mem_adeleFiltration
     simp only [β, hP', ite_false, sub_zero]
     simpa [hT] using hPT
 
-/-- The fibre-constant repartitions of `F'` form a `k'`-subspace: multiplying a fibre-constant
-repartition by a constant of `F'` keeps it fibre-constant. -/
+/-- The fibre-constant repartitions of {lean}`F'` form a {lean}`k'`-subspace: multiplying a
+fibre-constant repartition by a constant of {lean}`F'` keeps it fibre-constant. -/
 theorem smul_mem_range_relativeRepartitionPullback [Algebra.IsIntegral k k']
     (hF' : IsFunctionField k' F') (c : k') {a : ↥(repartitionSpace k' F')}
     (ha : a ∈ LinearMap.range (relativeRepartitionPullback k k' F F')) :
@@ -284,7 +291,7 @@ theorem smul_mem_range_relativeRepartitionPullback [Algebra.IsIntegral k k']
   intro P' Q' h
   simp [ha P' Q' h]
 
-/-- The constant repartitions of `F'` are fibre-constant. -/
+/-- The constant repartitions of {lean}`F'` are fibre-constant. -/
 theorem const_mem_range_relativeRepartitionPullback [Algebra.IsIntegral k k']
     (hF' : IsFunctionField k' F') {a : ↥(repartitionSpace k' F')}
     (ha : (a : Place k' F' → F') ∈ diagonalRepartitions k' F') :
@@ -301,7 +308,7 @@ end Pullback
 section Trace
 
 variable (k F F') in
-/-- Multiplication by functions of `F` on relative repartitions. -/
+/-- Multiplication by functions of {lean}`F` on relative repartitions. -/
 noncomputable def relativeRepartitionMul (hF : IsFunctionField k F) :
     F →ₐ[k] Module.End k ↥(relativeRepartitionSpace k F F') where
   toFun f :=
@@ -314,21 +321,21 @@ noncomputable def relativeRepartitionMul (hF : IsFunctionField k F) :
   map_add' f g := LinearMap.ext fun β ↦ Subtype.ext (by simp [add_smul])
   commutes' c := LinearMap.ext fun β ↦ Subtype.ext (by simp [algebraMap_smul])
 
-/-- The natural `F`-module structure on relative repartitions. It is a definition rather than a
-global instance because it depends on the explicit function-field hypothesis. -/
+/-- The natural {lean}`F`-module structure on relative repartitions. It is a definition rather than
+a global instance because it depends on the explicit function-field hypothesis. -/
 @[instance_reducible]
 noncomputable def relativeRepartitionSpaceModule (hF : IsFunctionField k F) :
     Module F ↥(relativeRepartitionSpace k F F') :=
   Module.compHom _ (relativeRepartitionMul k F F' hF).toRingHom
 
-/-- The natural `F`-module structure on repartitions. It is a definition rather than a global
+/-- The natural {lean}`F`-module structure on repartitions. It is a definition rather than a global
 instance because it depends on the explicit function-field hypothesis. -/
 @[instance_reducible]
 noncomputable def repartitionSpaceModule (hF : IsFunctionField k F) :
     Module F ↥(repartitionSpace k F) :=
   Module.compHom _ (repartitionMul hF).toRingHom
 
-/-- Scalar multiplication for the natural `F`-module structure on relative repartitions is
+/-- Scalar multiplication for the natural {lean}`F`-module structure on relative repartitions is
 entrywise multiplication. -/
 @[simp]
 theorem coe_relativeRepartitionSpaceModule_smul (hF : IsFunctionField k F) (f : F)
@@ -338,7 +345,7 @@ theorem coe_relativeRepartitionSpaceModule_smul (hF : IsFunctionField k F) (f : 
       f • (β : Place k F → F') :=
   (rfl)
 
-/-- Scalar multiplication for the natural `F`-module structure on repartitions is entrywise
+/-- Scalar multiplication for the natural {lean}`F`-module structure on repartitions is entrywise
 multiplication. -/
 @[simp]
 theorem coe_repartitionSpaceModule_smul (hF : IsFunctionField k F) (f : F)
@@ -354,8 +361,8 @@ theorem coe_repartitionSpaceModule_smul (hF : IsFunctionField k F) (f : F)
 
 variable [FiniteDimensional F F']
 
-/-- The entrywise trace of a relative repartition is a repartition of `F / k`: the trace of an
-element integral over the integrally closed ring `𝒪_P` lies in `𝒪_P`. -/
+/-- The entrywise trace of a relative repartition is a repartition of $`F / k`: the trace of an
+element integral over the integrally closed ring $`\mathcal{O}_P` lies in $`\mathcal{O}_P`. -/
 theorem trace_comp_mem_repartitionSpace {β : Place k F → F'}
     (hβ : β ∈ relativeRepartitionSpace k F F') :
     (fun P ↦ Algebra.trace F F' (β P)) ∈ repartitionSpace k F :=
@@ -363,9 +370,9 @@ theorem trace_comp_mem_repartitionSpace {β : Place k F → F'}
     P.mem_integers_of_isIntegral (R := P.integers) (fun a ↦ a.property) (Algebra.isIntegral_trace h)
 
 variable (k F F') in
-/-- **The trace of relative repartitions** `Tr_{F'/F}`, taken entrywise (Stichtenoth,
-Section III.4): the `F`-linear map carrying a relative repartition `β` of `F' / F` to the
-repartition `P ↦ Tr_{F'/F} (β P)` of `F / k`. -/
+/-- *The trace of relative repartitions* $`\operatorname{Tr}_{F'/F}`, taken entrywise (Stichtenoth,
+Section III.4): the {lean}`F`-linear map carrying a relative repartition $`\beta` of $`F' / F` to
+the repartition $`P \mapsto \operatorname{Tr}_{F'/F} (\beta P)` of $`F / k`. -/
 noncomputable def repartitionTrace (hF : IsFunctionField k F) :
     letI := relativeRepartitionSpaceModule (F' := F') hF
     letI := repartitionSpaceModule hF
@@ -395,8 +402,8 @@ theorem repartitionTrace_apply (hF : IsFunctionField k F)
       Algebra.trace F F' ((β : Place k F → F') P) :=
   (rfl)
 
-/-- **The trace of a diagonal repartition is diagonal**: the trace of the constant family at `x`
-is the constant family at `Tr_{F'/F} x`. -/
+/-- *The trace of a diagonal repartition is diagonal*: the trace of the constant family at {lean}`x`
+is the constant family at $`\operatorname{Tr}_{F'/F} x`. -/
 theorem repartitionTrace_const (hF : IsFunctionField k F)
     (β : ↥(relativeRepartitionSpace k F F')) {x : F'}
     (hβ : (β : Place k F → F') = Function.const (Place k F) x) :
@@ -404,8 +411,8 @@ theorem repartitionTrace_const (hF : IsFunctionField k F)
       Function.const (Place k F) (Algebra.trace F F' x) :=
   funext fun P ↦ by rw [repartitionTrace_apply, hβ, Function.const_apply, Function.const_apply]
 
-/-- **The trace of repartitions is `F`-linear**: the trace of `f • β` is `f` times the trace of
-`β`. -/
+/-- *The trace of repartitions is {lean}`F`-linear*: the trace of $`f \cdot \beta` is {lean}`f`
+times the trace of {lean}`β`. -/
 theorem repartitionTrace_smul (hF : IsFunctionField k F) (f : F)
     (β : ↥(relativeRepartitionSpace k F F')) :
     repartitionTrace k F F' hF
@@ -417,7 +424,8 @@ theorem repartitionTrace_smul (hF : IsFunctionField k F) (f : F)
     exact map_smul (repartitionTrace k F F' hF) f β
 
 open scoped Classical in
-/-- The trace of the fibre-constant repartition `z` over `P` is `Tr z` at `P`. -/
+/-- The trace of the fibre-constant repartition {lean}`z` over {lean}`P` is $`\operatorname{Tr} z`
+at {lean}`P`. -/
 @[simp]
 theorem repartitionTrace_single (hF : IsFunctionField k F) (P : Place k F) (z : F') :
     repartitionTrace k F F' hF ⟨_, single_mem_relativeRepartitionSpace P z⟩ =
@@ -428,10 +436,12 @@ theorem repartitionTrace_single (hF : IsFunctionField k F) (P : Place k F) (z : 
     · simp
     · simp [hQ, singleRepartition_of_ne hQ]
 
-/-- **The trace estimate** (Stichtenoth, proof of Theorem 3.4.6): if the pullback of a relative
-repartition `β` to `F'` lies in `A_{F'}(Con D + Diff(F'/F))`, then its trace lies in `A_F(D)`.
-At each place `P` of `F` this is `TauCeti.Place.valuation_trace_le_exp`: the coefficient of
-`Con D + Diff(F'/F)` at a place `P'` over `P` is `e(P' ∣ P) · D(P) + d(P' ∣ P)`. -/
+/-- *The trace estimate* (Stichtenoth, proof of Theorem 3.4.6): if the pullback of a relative
+repartition {lean}`β` to {lean}`F'` lies in
+$`A_{F'}(\operatorname{Con} D + \operatorname{Diff}(F'/F))`, then its trace lies in $`A_F(D)`. At
+each place {lean}`P` of {lean}`F` this is {name}`TauCeti.Place.valuation_trace_le_exp`: the
+coefficient of $`\operatorname{Con} D + \operatorname{Diff}(F'/F)` at a place $`P'` over {lean}`P`
+is $`e(P' \mid P) \cdot D(P) + d(P' \mid P)`. -/
 theorem repartitionTrace_mem_adeleFiltration [Algebra k k'] [Algebra k' F']
     [IsScalarTower k k' F'] [Algebra.IsIntegral k k'] [Algebra.IsSeparable F F']
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') {D : Divisor k F}

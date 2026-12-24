@@ -9,69 +9,75 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 -- Proof-only: a rational place forces the constant field to be exact.
 import TauCeti.FieldTheory.FunctionField.Place.ConstantField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass gaps
 
-At a place `P`, a positive integer `n` is a pole number if some function has a pole of order
-exactly `n` at `P` and is regular at every other place.  Otherwise `n` is a gap.  At a rational
-place of a function field with integrally closed constants and positive genus `g`, there are
-exactly `g` gaps: the first is `1`, and every gap is at most `2g - 1`.  This is the Weierstrass
-gap theorem, Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Theorem 1.6.8.
+At a place $`P`, a positive integer $`n` is a pole number if some function has a pole of order
+exactly $`n` at $`P` and is regular at every other place.  Otherwise $`n` is a gap.  At a rational
+place of a function field with integrally closed constants and positive genus $`g`, there are
+exactly $`g` gaps: the first is $`1`, and every gap is at most $`2g - 1`.  This is the Weierstrass
+gap theorem, Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Theorem 1.6.8.
 
 The proof counts the jumps in the filtration
 
-`L(0) ⊆ L(P) ⊆ L(2P) ⊆ ...`.
+$`L(0) \subseteq L(P) \subseteq L(2P) \subseteq \cdots`.
 
 At a rational place each step changes the dimension by at most one, and it changes the dimension
-exactly when the index is a pole number.  Riemann--Roch computes `ℓ((2g - 1)P) = g`, so precisely
-`g` of the first `2g - 1` steps do not change the dimension.
+exactly when the index is a pole number. Riemann--Roch computes $`\mathcal{l}((2g - 1)P) = g`, so
+precisely $`g` of the first $`2g - 1` steps do not change the dimension.
 
 Pole numbers are closed under addition, so subtracting a pole number from a gap leaves a gap. Below
-a gap `n` there are therefore at least as many gaps as positive pole numbers, and the `j`-th gap is
-at most `2j - 1`. The **Weierstrass weight** `∑ⱼ (lⱼ - j)` of the gaps `l₁ < ⋯ < l_g` at a rational
-place thus lies between `0` and `g (g - 1) / 2`. It is `0` exactly when the gaps are `1, …, g`, and
-`g (g - 1) / 2` exactly when `2` is a pole number, in which case the gaps are `1, 3, …, 2g - 1`.
+a gap $`n` there are therefore at least as many gaps as positive pole numbers, and the $`j`-th gap
+is at most $`2j - 1`. The *Weierstrass weight* $`\sum_j (l_j - j)` of the gaps $`l_1 < \cdots < l_g`
+at a rational place thus lies between $`0` and $`g(g - 1) / 2`. It is $`0` exactly when the gaps are
+$`1, \ldots, g`, and $`g(g - 1) / 2` exactly when $`2` is a pole number, in which case the gaps are
+$`1, 3, \ldots, 2g - 1`.
 
 ## Main definitions
 
-* `TauCeti.Place.IsPoleNumber`: a natural number `n` witnessed by a nonzero function of order
-  `-n` at the place and nonnegative order elsewhere.
-* `TauCeti.Place.IsGap`: an integer which is not a pole number.
-* `TauCeti.Place.gapNumbersUpTo`: the gaps in a prescribed finite interval.
-* `TauCeti.Place.weierstrassGaps`: the finite set of gaps at a place.
-* `TauCeti.Place.weierstrassWeight`: the Weierstrass weight `∑ⱼ (lⱼ - j)` of the gaps at a place.
+* {forward}`TauCeti.Place.IsPoleNumber`: a natural number $`n` witnessed by a nonzero function of
+  order $`-n` at the place and nonnegative order elsewhere.
+* {forward}`TauCeti.Place.IsGap`: an integer which is not a pole number.
+* {forward}`TauCeti.Place.gapNumbersUpTo`: the gaps in a prescribed finite interval.
+* {forward}`TauCeti.Place.weierstrassGaps`: the finite set of gaps at a place.
+* {forward}`TauCeti.Place.weierstrassWeight`: the Weierstrass weight $`\sum_j (l_j - j)` of the gaps
+  at a place.
 
 ## Main results
 
-* `TauCeti.Place.isPoleNumber_iff_dim_lt`: pole numbers are exactly the strict jumps in the
+* {forward}`TauCeti.Place.isPoleNumber_iff_dim_lt`: pole numbers are exactly the strict jumps in the
   one-place Riemann--Roch filtration.
-* `TauCeti.Place.card_gapNumbersUpTo_add_dim`: among `1, ..., n`, the number of gaps plus
-  `ℓ(nP)` is `n + 1`.
-* `TauCeti.Place.card_weierstrassGaps`: the Weierstrass gap theorem: a rational place of a
-  function field with integrally closed constants and genus `g` has exactly `g` gaps.
-* `TauCeti.Place.one_mem_weierstrassGaps`: the first gap is `1`.
-* `TauCeti.Place.isGap_iff_exists_mem_riemannRochSpace_ord_eq`: for a divisor `W` satisfying the
-  Riemann--Roch identity, `n` is a gap at a rational place `P` exactly when some nonzero section of
-  `L(W)` has order `n - 1 - W(P)` at `P`.
-* `TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`: below a gap `n` at least
-  `(n - 1) / 2` numbers are gaps, so the `j`-th gap is at most `2j - 1`.
-* `TauCeti.Place.weierstrassWeight_le_genus_choose_two`: the weight of a rational place is at most
-  `g (g - 1) / 2`.
-* `TauCeti.Place.weierstrassWeight_eq_zero_iff`: the weight of a rational place vanishes exactly
-  when its gaps are `1, …, g`.
-* `TauCeti.Place.weierstrassWeight_eq_genus_choose_two_iff`: the weight of a rational place is
-  maximal exactly when `2` is a pole number there.
+* {forward}`TauCeti.Place.card_gapNumbersUpTo_add_dim`: among $`1, \ldots, n`, the number of gaps
+  plus $`\ell(nP)` is $`n + 1`.
+* {forward}`TauCeti.Place.card_weierstrassGaps`: the Weierstrass gap theorem: a rational place of a
+  function field with integrally closed constants and genus $`g` has exactly $`g` gaps.
+* {forward}`TauCeti.Place.one_mem_weierstrassGaps`: the first gap is $`1`.
+* {forward}`TauCeti.Place.isGap_iff_exists_mem_riemannRochSpace_ord_eq`: for a divisor $`W`
+  satisfying the Riemann--Roch identity, $`n` is a gap at a rational place $`P` exactly when some
+  nonzero section of $`L(W)` has order $`n - 1 - W(P)` at $`P`.
+* {forward}`TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`: below a gap $`n` at least
+  $`(n - 1) / 2` numbers are gaps, so the $`j`-th gap is at most $`2j - 1`.
+* {forward}`TauCeti.Place.weierstrassWeight_le_genus_choose_two`: the weight of a rational place is
+  at most $`g(g - 1) / 2`.
+* {forward}`TauCeti.Place.weierstrassWeight_eq_zero_iff`: the weight of a rational place vanishes
+  exactly when its gaps are $`1, \ldots, g`.
+* {forward}`TauCeti.Place.weierstrassWeight_eq_genus_choose_two_iff`: the weight of a rational place
+  is maximal exactly when $`2` is a pole number there.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.6.8.
-* H. M. Farkas and I. Kra, *Riemann Surfaces*, 2nd ed., GTM 71, Springer, 1992, Section III.5,
-  for the Weierstrass weight, its bound `g (g - 1) / 2`, and gaps as orders of regular
+* H. M. Farkas and I. Kra, _Riemann Surfaces_, 2nd ed., GTM 71, Springer, 1992, Section III.5,
+  for the Weierstrass weight, its bound $`g(g - 1) / 2`, and gaps as orders of regular
   differentials.
-* G. Li, `vaca22/riemann-roch-function-fields`, a separate Lean formalization of Weierstrass
-  gaps along the same function-field route.
+* G. Li,
+  [vaca22/riemann-roch-function-fields](https://github.com/vaca22/riemann-roch-function-fields), a
+  separate Lean formalization of Weierstrass gaps along the same function-field route.
 -/
 
 public section
@@ -86,15 +92,16 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Place
 
-/-- A natural number `n` is a **pole number** at `P` if some nonzero function has order `-n` at
-`P` and is regular at every other place (Stichtenoth, Definition preceding Theorem 1.6.8).
+/-- A natural number {lean}`n` is a *pole number* at {lean}`P` if some nonzero function has order
+$`-n` at {lean}`P` and is regular at every other place (Stichtenoth, Definition preceding Theorem
+1.6.8).
 
-Although the classical terminology is principally used for positive `n`, this definition also
-includes `0`: the constant function `1` witnesses that zero is a pole number. -/
+Although the classical terminology is principally used for positive {lean}`n`, this definition also
+includes $`0`: the constant function $`1` witnesses that zero is a pole number. -/
 def IsPoleNumber (P : Place k F) (n : ℕ) : Prop :=
   ∃ x : F, x ≠ 0 ∧ P.ord x = -(n : ℤ) ∧ ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord x
 
-/-- A pole number is witnessed by a nonzero function of order `-n` at `P` and nonnegative
+/-- A pole number is witnessed by a nonzero function of order $`-n` at {lean}`P` and nonnegative
 order at every other place. -/
 theorem isPoleNumber_iff (P : Place k F) (n : ℕ) :
     P.IsPoleNumber n ↔
@@ -102,17 +109,17 @@ theorem isPoleNumber_iff (P : Place k F) (n : ℕ) :
         ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord x :=
   Iff.rfl
 
-/-- A natural number is a **gap** at `P` if it is not a pole number at `P`. -/
+/-- A natural number is a *gap* at {lean}`P` if it is not a pole number at {lean}`P`. -/
 def IsGap (P : Place k F) (n : ℕ) : Prop :=
   ¬ P.IsPoleNumber n
 
-/-- Being a gap at `P` is being a non-pole number at `P`. -/
+/-- Being a gap at {lean}`P` is being a non-pole number at {lean}`P`. -/
 @[simp]
 theorem isGap_iff_not_isPoleNumber (P : Place k F) (n : ℕ) :
     P.IsGap n ↔ ¬ P.IsPoleNumber n :=
   Iff.rfl
 
-/-- Zero is a pole number at every place, witnessed by the constant function `1`. -/
+/-- Zero is a pole number at every place, witnessed by the constant function $`1`. -/
 @[simp]
 theorem isPoleNumber_zero (P : Place k F) : P.IsPoleNumber 0 := by
   refine ⟨1, one_ne_zero, ?_, fun Q _ ↦ ?_⟩ <;> simp
@@ -195,12 +202,12 @@ theorem dim_succ_zsmul_ofPoint_le (hF : IsFunctionField k F) {P : Place k F}
   simp only [Divisor.degree_zsmul, Divisor.degree_ofPoint, hP, Nat.cast_one, mul_one] at h
   omega
 
-/-- The gaps at `P` among the positive integers at most `n`. -/
+/-- The gaps at {lean}`P` among the positive integers at most {lean}`n`. -/
 noncomputable def gapNumbersUpTo (P : Place k F) (n : ℕ) : Finset ℕ := by
   classical
   exact (Finset.Icc 1 n).filter P.IsGap
 
-/-- Membership in `gapNumbersUpTo`: the gaps in `1, ..., n`. -/
+/-- Membership in {name}`gapNumbersUpTo`: the gaps in $`1, \ldots, n`. -/
 @[simp]
 theorem mem_gapNumbersUpTo_iff (P : Place k F) (m n : ℕ) :
     m ∈ P.gapNumbersUpTo n ↔ 1 ≤ m ∧ m ≤ n ∧ P.IsGap m := by
@@ -208,8 +215,8 @@ theorem mem_gapNumbersUpTo_iff (P : Place k F) (m n : ℕ) :
   simp only [gapNumbersUpTo, Finset.mem_filter, Finset.mem_Icc]
   tauto
 
-/-- Among the integers `1, ..., n` at a rational place, the number of gaps plus `ℓ(nP)` is
-`n + 1`.  This is the counting identity underlying the Weierstrass gap theorem. -/
+/-- Among the integers $`1, \ldots, n` at a rational place, the number of gaps plus $`\ell(nP)` is
+$`n + 1`.  This is the counting identity underlying the Weierstrass gap theorem. -/
 theorem card_gapNumbersUpTo_add_dim (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {P : Place k F} (hP : P.degree = 1) (n : ℕ) :
     (P.gapNumbersUpTo n).card +
@@ -261,9 +268,9 @@ theorem card_gapNumbersUpTo_add_dim (hF : IsFunctionField k F)
         rw [hdim_succ]
         omega
 
-/-- The gaps at `P` in the interval `1, ..., 2g - 1`.  For a function field whose constants are
-integrally closed this interval captures every gap, so it is the full set of Weierstrass gaps;
-see `mem_weierstrassGaps_iff_isGap`. -/
+/-- The gaps at {lean}`P` in the interval $`1, \ldots, 2g - 1`. For a function field whose constants
+are integrally closed this interval captures every gap, so it is the full set of Weierstrass gaps;
+see {forward}`mem_weierstrassGaps_iff_isGap`. -/
 noncomputable def weierstrassGaps (P : Place k F) : Finset ℕ :=
   P.gapNumbersUpTo (2 * genus k F - 1)
 
@@ -274,8 +281,8 @@ theorem mem_weierstrassGaps_iff (P : Place k F) (n : ℕ) :
     n ∈ P.weierstrassGaps ↔ 1 ≤ n ∧ n ≤ 2 * genus k F - 1 ∧ P.IsGap n :=
   P.mem_gapNumbersUpTo_iff n (2 * genus k F - 1)
 
-/-- No integer at least `2g` is a gap: Riemann--Roch produces a function whose only pole is at
-`P`, with the prescribed order. -/
+/-- No integer at least $`2g` is a gap: Riemann--Roch produces a function whose only pole is at
+{lean}`P`, with the prescribed order. -/
 theorem not_isGap_of_two_mul_genus_le (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (P : Place k F) {n : ℕ} (hn : 2 * genus k F ≤ n) :
     ¬ P.IsGap n := by
@@ -296,8 +303,8 @@ theorem mem_weierstrassGaps_iff_isGap (hF : IsFunctionField k F)
     have hlarge : 2 * genus k F ≤ n := by omega
     exact P.not_isGap_of_two_mul_genus_le hF hex hlarge hgap
 
-/-- **Weierstrass gap theorem** (Stichtenoth, Theorem 1.6.8): at a rational place of a function
-field with integrally closed constants and genus `g`, there are exactly `g` gaps. -/
+/-- *Weierstrass gap theorem* (Stichtenoth, Theorem 1.6.8): at a rational place of a function
+field with integrally closed constants and genus $`g`, there are exactly $`g` gaps. -/
 theorem card_weierstrassGaps (hF : IsFunctionField k F) {P : Place k F} (hP : P.degree = 1) :
     P.weierstrassGaps.card = genus k F := by
   have hex := P.isIntegrallyClosedIn_of_degree_eq_one hP
@@ -310,7 +317,7 @@ theorem card_weierstrassGaps (hF : IsFunctionField k F) {P : Place k F} (hP : P.
     mul_one] at hcount hdim ⊢
   omega
 
-/-- At a rational place of a positive-genus function field with integrally closed constants, `1`
+/-- At a rational place of a positive-genus function field with integrally closed constants, $`1`
 is a gap. -/
 theorem one_mem_weierstrassGaps (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {P : Place k F} (hP : P.degree = 1)
@@ -336,9 +343,9 @@ theorem one_mem_weierstrassGaps (hF : IsFunctionField k F)
 
 /-! ### Gaps and the canonical divisor -/
 
-/-- **Gaps are the jumps of the canonical filtration**: if `W` satisfies the Riemann--Roch
-identity, then `n` is a gap at a rational place `P` exactly when
-`ℓ(W - nP) < ℓ(W - (n - 1)P)`. For `n = 0` both sides are false. -/
+/-- *Gaps are the jumps of the canonical filtration*: if {lean}`W` satisfies the Riemann--Roch
+identity, then {lean}`n` is a gap at a rational place {lean}`P` exactly when
+$`\ell(W - nP) < \ell(W - (n - 1)P)`. For $`n = 0` both sides are false. -/
 theorem isGap_iff_dim_sub_lt (hF : IsFunctionField k F) {W : Divisor k F} {g₀ : ℕ}
     (hW : W.IsRiemannRochDivisor g₀) {P : Place k F} (hP : P.degree = 1) {n : ℕ} :
     P.IsGap n ↔
@@ -357,11 +364,11 @@ theorem isGap_iff_dim_sub_lt (hF : IsFunctionField k F) {W : Divisor k F} {g₀ 
   rw [P.isGap_iff_dim_eq hF hn]
   omega
 
-/-- **Gaps are the orders of canonical sections** (Farkas--Kra, Section III.5, in the
-divisor language of `L(W)`): if `W` satisfies the Riemann--Roch identity, then a natural number
-`n` is a gap at a rational place `P` exactly when some nonzero `f ∈ L(W)` has order
-`n - 1 - W(P)` at `P`. For `W` the divisor of a Weil differential `ω`, these `f` correspond to
-the regular differentials `f ω` with a zero of order `n - 1` at `P`. -/
+/-- *Gaps are the orders of canonical sections* (Farkas--Kra, Section III.5, in the divisor language
+of $`L(W)`): if {lean}`W` satisfies the Riemann--Roch identity, then a natural number {lean}`n` is a
+gap at a rational place {lean}`P` exactly when some nonzero $`f \in L(W)` has order $`n - 1 - W(P)`
+at {lean}`P`. For {lean}`W` the divisor of a Weil differential $`\omega`, these $`f` correspond to
+the regular differentials $`f \omega` with a zero of order $`n - 1` at {lean}`P`. -/
 theorem isGap_iff_exists_mem_riemannRochSpace_ord_eq (hF : IsFunctionField k F)
     {W : Divisor k F} {g₀ : ℕ} (hW : W.IsRiemannRochDivisor g₀) {P : Place k F}
     (hP : P.degree = 1) {n : ℕ} :
@@ -413,15 +420,17 @@ theorem isGap_iff_exists_mem_riemannRochSpace_ord_eq (hF : IsFunctionField k F)
 
 /-! ### Gaps below a gap -/
 
-/-- **Subtracting a pole number from a gap leaves a gap**: if `n` is a gap at `P` and `m ≤ n` is a
-pole number, then `n - m` is a gap, for otherwise `n = m + (n - m)` would be a pole number. -/
+/-- *Subtracting a pole number from a gap leaves a gap*: if {lean}`n` is a gap at {lean}`P` and
+$`m \le n` is a pole number, then $`n - m` is a gap, for otherwise $`n = m + (n - m)` would be a
+pole number. -/
 theorem IsGap.isGap_sub {P : Place k F} {m n : ℕ} (hn : P.IsGap n) (hm : P.IsPoleNumber m)
     (hmn : m ≤ n) : P.IsGap (n - m) := fun h ↦
   hn (Nat.add_sub_of_le hmn ▸ hm.add h)
 
-/-- **Below a gap there are at least as many gaps as positive pole numbers**, since `m ↦ n - m`
-sends the positive pole numbers below the gap `n` injectively to gaps below `n`. Hence
-`n - 1 ≤ 2 · #{gaps in 1, …, n - 1}`: the `j`-th gap is at most `2j - 1`. -/
+/-- *Below a gap there are at least as many gaps as positive pole numbers*, since $`m \mapsto n - m`
+sends the positive pole numbers below the gap {lean}`n` injectively to gaps below {lean}`n`. Hence
+$`n - 1 \le 2 \cdot \#\{\text{gaps in } 1, \ldots, n - 1\}`: the $`j`-th gap is at most $`2j - 1`.
+-/
 theorem IsGap.sub_one_le_two_mul_card_gapNumbersUpTo {P : Place k F} {n : ℕ} (hn : P.IsGap n) :
     n - 1 ≤ 2 * (P.gapNumbersUpTo (n - 1)).card := by
   classical
@@ -469,8 +478,9 @@ private theorem card_gapNumbersUpTo_le (P : Place k F) (N : ℕ) :
   classical
   simpa [gapNumbersUpTo] using Finset.card_filter_le (Finset.Icc 1 N) P.IsGap
 
-/-- The sum of the gaps up to `N`, minus `(c + 1).choose 2` for their number `c`, can only grow
-with `N`: a new gap `N + 1` raises the sum by `N + 1` and the binomial by `c + 1 ≤ N + 1`. -/
+/-- The sum of the gaps up to {lean}`N`, minus {forward_lean}`(c + 1).choose 2` for their number
+$`c`, can only grow with {lean}`N`: a new gap $`N + 1` raises the sum by $`N + 1` and the binomial
+by $`c + 1 \le N + 1`. -/
 private theorem choose_two_add_sum_gapNumbersUpTo_le (P : Place k F) {N M : ℕ} (hNM : N ≤ M) :
     ((P.gapNumbersUpTo M).card + 1).choose 2 + ∑ n ∈ P.gapNumbersUpTo N, n ≤
       ((P.gapNumbersUpTo N).card + 1).choose 2 + ∑ n ∈ P.gapNumbersUpTo M, n := by
@@ -487,9 +497,9 @@ private theorem choose_two_add_sum_gapNumbersUpTo_le (P : Place k F) {N M : ℕ}
       omega
     · rwa [gapNumbersUpTo_succ_of_not_isGap h]
 
-/-- The square of the number `c` of gaps up to `N`, minus their sum, can only grow with `N`: a new
-gap `N + 1` raises the square by `2c + 1 ≥ N + 1`, by
-`TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`. -/
+/-- The square of the number $`c` of gaps up to {lean}`N`, minus their sum, can only grow with
+{lean}`N`: a new gap $`N + 1` raises the square by $`2c + 1 \ge N + 1`, by
+{name}`TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`. -/
 private theorem sq_add_sum_gapNumbersUpTo_le (P : Place k F) {N M : ℕ} (hNM : N ≤ M) :
     (P.gapNumbersUpTo N).card ^ 2 + ∑ n ∈ P.gapNumbersUpTo M, n ≤
       (P.gapNumbersUpTo M).card ^ 2 + ∑ n ∈ P.gapNumbersUpTo N, n := by
@@ -505,7 +515,8 @@ private theorem sq_add_sum_gapNumbersUpTo_le (P : Place k F) {N M : ℕ} (hNM : 
       omega
     · rwa [gapNumbersUpTo_succ_of_not_isGap h]
 
-/-- If the gaps up to `N` have the least possible sum, they are an initial segment `1, …, c`. -/
+/-- If the gaps up to {lean}`N` have the least possible sum, they are an initial segment
+$`1, \ldots, c`. -/
 private theorem gapNumbersUpTo_eq_Icc_of_sum_eq (P : Place k F) (N : ℕ)
     (h : ∑ n ∈ P.gapNumbersUpTo N, n = ((P.gapNumbersUpTo N).card + 1).choose 2) :
     P.gapNumbersUpTo N = Finset.Icc 1 (P.gapNumbersUpTo N).card := by
@@ -531,26 +542,26 @@ private theorem gapNumbersUpTo_eq_Icc_of_sum_eq (P : Place k F) (N : ℕ)
     · rw [gapNumbersUpTo_succ_of_not_isGap hN] at h ⊢
       exact ih h
 
-/-- The **Weierstrass weight** of a place `P`: if `l₁ < ⋯ < l_c` are the Weierstrass gaps at `P`,
-it is `∑ⱼ (lⱼ - j) = (l₁ + ⋯ + l_c) - c (c + 1) / 2`.
+/-- The *Weierstrass weight* of a place {lean}`P`: if $`l_1 < \cdots < l_c` are the Weierstrass gaps
+at {lean}`P`, it is $`\sum_j (l_j - j) = (l_1 + \cdots + l_c) - c(c + 1) / 2`.
 
-It measures how far the gap sequence is from `1, …, c`: at a rational place of a function field
-with exact constants, `c` is the genus `g`, the weight vanishes exactly when the gaps are
-`1, …, g` (`TauCeti.Place.weierstrassWeight_eq_zero_iff`), and it is at most `g (g - 1) / 2`
-(`TauCeti.Place.weierstrassWeight_le_genus_choose_two`). -/
+It measures how far the gap sequence is from $`1, \ldots, c`: at a rational place of a function
+field with exact constants, $`c` is the genus $`g`, the weight vanishes exactly when the gaps are
+$`1, \ldots, g` ({forward}`TauCeti.Place.weierstrassWeight_eq_zero_iff`), and it is at most
+$`g(g - 1) / 2` ({forward}`TauCeti.Place.weierstrassWeight_le_genus_choose_two`). -/
 def weierstrassWeight (P : Place k F) : ℕ :=
   ∑ n ∈ P.weierstrassGaps, n - (P.weierstrassGaps.card + 1).choose 2
 
-/-- The Weierstrass weight and `(c + 1).choose 2`, for the number `c` of gaps, add up to the sum
-of the gaps; the subtraction defining the weight does not truncate. -/
+/-- The Weierstrass weight and {forward_lean}`(c + 1).choose 2`, for the number $`c` of gaps, add up
+to the sum of the gaps; the subtraction defining the weight does not truncate. -/
 theorem weierstrassWeight_add_card_add_one_choose_two (P : Place k F) :
     P.weierstrassWeight + (P.weierstrassGaps.card + 1).choose 2 = ∑ n ∈ P.weierstrassGaps, n := by
   have h := choose_two_add_sum_gapNumbersUpTo_le P (Nat.zero_le (2 * genus k F - 1))
   simp only [gapNumbersUpTo_zero, Finset.card_empty, Finset.sum_empty] at h
   exact Nat.sub_add_cancel (by simpa [weierstrassGaps] using h)
 
-/-- The weight in terms of `c²` for the number `c` of gaps, using
-`(c + 1).choose 2 + c.choose 2 = c²`. -/
+/-- The weight in terms of $`c^2` for the number $`c` of gaps, using
+$`\binom{c + 1}{2} + \binom{c}{2} = c^2`. -/
 private theorem weierstrassWeight_add_sq (P : Place k F) :
     P.weierstrassWeight + P.weierstrassGaps.card ^ 2 =
       P.weierstrassGaps.card.choose 2 + ∑ n ∈ P.weierstrassGaps, n := by
@@ -564,32 +575,32 @@ private theorem weierstrassWeight_add_sq (P : Place k F) :
   rw [← P.weierstrassWeight_add_card_add_one_choose_two, ← hsq]
   ring
 
-/-- The gaps at any place sum to at most `c²` for their number `c`: the `j`-th gap is at most
-`2j - 1` (`TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`). -/
+/-- The gaps at any place sum to at most $`c^2` for their number $`c`: the $`j`-th gap is at most
+$`2j - 1` ({name}`TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`). -/
 private theorem sum_weierstrassGaps_le_sq (P : Place k F) :
     ∑ n ∈ P.weierstrassGaps, n ≤ P.weierstrassGaps.card ^ 2 := by
   simpa [gapNumbersUpTo_zero, weierstrassGaps] using
     sq_add_sum_gapNumbersUpTo_le P (Nat.zero_le (2 * genus k F - 1))
 
-/-- **The Weierstrass weight is at most `c (c - 1) / 2`** for the number `c` of gaps, at every
-place: the `j`-th gap is at most `2j - 1`
-(`TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`), so the gaps sum to at most
-`1 + 3 + ⋯ + (2c - 1) = c²`. -/
+/-- *The Weierstrass weight is at most $`c(c - 1) / 2`* for the number $`c` of gaps, at every
+place: the $`j`-th gap is at most $`2j - 1`
+({name}`TauCeti.Place.IsGap.sub_one_le_two_mul_card_gapNumbersUpTo`), so the gaps sum to at most
+$`1 + 3 + \cdots + (2c - 1) = c^2`. -/
 theorem weierstrassWeight_le_card_choose_two (P : Place k F) :
     P.weierstrassWeight ≤ P.weierstrassGaps.card.choose 2 := by
   have := P.weierstrassWeight_add_sq
   have := P.sum_weierstrassGaps_le_sq
   omega
 
-/-- **The Weierstrass weight of a rational place is at most `g (g - 1) / 2`**, for a function field
-of genus `g` with exact constants. -/
+/-- *The Weierstrass weight of a rational place is at most $`g(g - 1) / 2`*, for a function field
+of genus $`g` with exact constants. -/
 theorem weierstrassWeight_le_genus_choose_two (hF : IsFunctionField k F)
     {P : Place k F} (hP : P.degree = 1) :
     P.weierstrassWeight ≤ (genus k F).choose 2 :=
   P.card_weierstrassGaps hF hP ▸ P.weierstrassWeight_le_card_choose_two
 
-/-- **A place has Weierstrass weight zero exactly when its gaps are `1, …, c`**, for the number
-`c` of gaps. -/
+/-- *A place has Weierstrass weight zero exactly when its gaps are $`1, \ldots, c`*, for the number
+$`c` of gaps. -/
 theorem weierstrassWeight_eq_zero_iff_card (P : Place k F) :
     P.weierstrassWeight = 0 ↔ P.weierstrassGaps = Finset.Icc 1 P.weierstrassGaps.card := by
   have hadd := P.weierstrassWeight_add_card_add_one_choose_two
@@ -602,16 +613,16 @@ theorem weierstrassWeight_eq_zero_iff_card (P : Place k F) :
     simp only [Nat.choose_one_right, Nat.reduceAdd] at hsum
     omega
 
-/-- **A rational place has Weierstrass weight zero exactly when its gaps are `1, …, g`**, for a
-function field of genus `g` with exact constants. -/
+/-- *A rational place has Weierstrass weight zero exactly when its gaps are $`1, \ldots, g`*, for a
+function field of genus $`g` with exact constants. -/
 theorem weierstrassWeight_eq_zero_iff (hF : IsFunctionField k F)
     {P : Place k F} (hP : P.degree = 1) :
     P.weierstrassWeight = 0 ↔ P.weierstrassGaps = Finset.Icc 1 (genus k F) := by
   rw [weierstrassWeight_eq_zero_iff_card, P.card_weierstrassGaps hF hP]
 
-/-- **The gaps at a rational place where `2` is a pole number are `1, 3, …, 2g - 1`**, for a
-function field of genus `g` with exact constants: every even number is then a pole number, and the
-gap theorem leaves exactly `g` gaps below `2g`. -/
+/-- *The gaps at a rational place where $`2` is a pole number are $`1, 3, \ldots, 2g - 1`*, for a
+function field of genus $`g` with exact constants: every even number is then a pole number, and the
+gap theorem leaves exactly $`g` gaps below $`2g`. -/
 theorem weierstrassGaps_eq_image_range_of_isPoleNumber_two (hF : IsFunctionField k F)
     {P : Place k F} (hP : P.degree = 1) (h2 : P.IsPoleNumber 2) :
     P.weierstrassGaps = (Finset.range (genus k F)).image fun i ↦ 2 * i + 1 := by
@@ -630,10 +641,11 @@ theorem weierstrassGaps_eq_image_range_of_isPoleNumber_two (hF : IsFunctionField
   · rw [card_weierstrassGaps hF hP, Finset.card_image_of_injective _
       (fun a b h ↦ by simpa using h), Finset.card_range]
 
-/-- **A rational place has the maximal Weierstrass weight `g (g - 1) / 2` exactly when `2` is a
-pole number there**, for a function field of genus `g` with exact constants; the gaps are then
-`1, 3, …, 2g - 1`. For `g ≥ 2` such a place makes the function field hyperelliptic, see
-`TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two`. -/
+/-- *A rational place has the maximal Weierstrass weight $`g(g - 1) / 2` exactly when $`2` is a pole
+number there*, for a function field of genus $`g` with exact constants; the gaps are then
+$`1, 3, \ldots, 2g - 1`. For $`g \ge 2` such a place makes the function field hyperelliptic, see
+{name (scope := "TauCeti.FieldTheory.FunctionField.Hyperelliptic.WeierstrassGaps")}`TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two`.
+-/
 theorem weierstrassWeight_eq_genus_choose_two_iff (hF : IsFunctionField k F)
     {P : Place k F} (hP : P.degree = 1) :
     P.weierstrassWeight = (genus k F).choose 2 ↔ P.IsPoleNumber 2 := by

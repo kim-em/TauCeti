@@ -13,16 +13,19 @@ import TauCeti.Topology.Baire.Perfect
 import TauCeti.Topology.MetricSpace.Polish.Pi
 import TauCeti.Topology.Perfect
 
+set_option doc.verso true
+
 /-!
 # Regression examples: countable sets in perfect spaces
 
 These examples exercise meagreness of countable sets and uncountability of comeagre sets:
 
-* the rationals are meagre in `ℝ`, so the irrationals are uncountable;
+* the rationals are meagre in $`\mathbb{R}`, so the irrationals are uncountable;
 * in Cantor space every countable set is meagre and every comeagre set is uncountable, so a
   comeagre Borel subset of Cantor space contains a Cantor copy by the Borel perfect set theorem;
 * a nonempty perfect Polish space contains the range of a continuous injection of Cantor space;
-* without perfectness the conclusion fails: a point of the discrete space `ℕ` is not meagre.
+* without perfectness the conclusion fails: a point of the discrete space $`\mathbb{N}` is not
+  meagre.
 -/
 
 open Set

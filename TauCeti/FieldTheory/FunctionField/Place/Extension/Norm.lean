@@ -14,62 +14,67 @@ import TauCeti.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.Length.Norm.Basic
 import TauCeti.RingTheory.Norm.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order and the residue of a norm at a place
 
-Let `F' / k'` be a finite extension of the field extension `F / k`, with `k'` integral over `k`,
-and let `P` be a place of `F / k` whose local model `𝒪'_P`, the integral closure of `𝒪_P` in
-`F'`, is a finite `𝒪_P`-module. This holds when `F' / F` is separable
-(`TauCeti.Place.moduleFinite_integralClosure`) and when `F / k` is an algebraic function field
-(`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`). For `x ∈ F'` this file then
-proves the **order-of-a-norm formula**
+Let $`F' / k'` be a finite extension of the field extension $`F / k`, with $`k'` integral over $`k`,
+and let $`P` be a place of $`F / k` whose local model $`\mathcal{O}'_P`, the integral closure of
+$`\mathcal{O}_P` in $`F'`, is a finite $`\mathcal{O}_P`-module. This holds when $`F' / F` is
+separable ({name}`TauCeti.Place.moduleFinite_integralClosure`) and when $`F / k` is an algebraic
+function field ({name}`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`). For
+$`x \in F'` this file then proves the *order-of-a-norm formula*
 
-`ord_P (N_{F'/F} x) = ∑_{P' ∣ P} f(P' ∣ P) · ord_{P'} x`,
+$`\operatorname{ord}_P (N_{F'/F} x) = \sum_{P' \mid P} f(P' \mid P) \cdot \operatorname{ord}_{P'} x`,
 
-the sum running over the finitely many places `P'` of `F' / k'` above `P`, weighted by their
+the sum running over the finitely many places $`P'` of $`F' / k'` above $`P`, weighted by their
 relative degrees. It is the coefficient identity behind the norm of divisors,
-`N(div x) = div (N_{F'/F} x)` (`TauCeti.Divisor.norm_principal`).
+$`N(\operatorname{div}(x)) = \operatorname{div}(N_{F'/F}(x))`
+({name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.Norm")}`TauCeti.Divisor.norm_principal`).
 
-The proof reads Fulton's order-of-a-norm formula `TauCeti.ordFrac_norm_eq_finprod` on the local
-model `𝒪_P ⊆ 𝒪'_P`, which needs `𝒪'_P` to be a finite `𝒪_P`-module. The maximal ideals of the
-Dedekind domain `𝒪'_P` are the centres of the places above `P`, their local rings are the
-valuation rings of those places, and the `𝒪_P`-length of each residue ring is the relative degree,
-so Fulton's formula is the displayed one.
+The proof reads Fulton's order-of-a-norm formula {name}`TauCeti.ordFrac_norm_eq_finprod` on the
+local model $`\mathcal{O}_P \subseteq \mathcal{O}'_P`, which needs $`\mathcal{O}'_P` to be a finite
+$`\mathcal{O}_P`-module. The maximal ideals of the Dedekind domain $`\mathcal{O}'_P` are the centres
+of the places above $`P`, their local rings are the valuation rings of those places, and the
+$`\mathcal{O}_P`-length of each residue ring is the relative degree, so Fulton's formula is the
+displayed one.
 
-For a finite extension `F' / F` of algebraic function fields over the same constant field `k`, the
-residues of a norm obey the companion **residue-of-a-norm formula**: if `x ∈ F'` is a unit at
-every place above `P`, then
+For a finite extension $`F' / F` of algebraic function fields over the same constant field $`k`, the
+residues of a norm obey the companion *residue-of-a-norm formula*: if $`x \in F'` is a unit at
+every place above $`P`, then
 
-`N_{k(P)/k} ((N_{F'/F} x)(P)) = ∏_{P' ∣ P} N_{k(P')/k} (x(P')) ^ e(P' ∣ P)`,
+$`N_{k(P)/k} ((N_{F'/F} x)(P)) = \prod_{P' \mid P} N_{k(P')/k} (x(P'))^e(P' \mid P)`,
 
-now weighted by the ramification indices. It is read off the same local model: the reduction at
-the maximal ideal of `𝒪_P` of the norm of `𝒪'_P / 𝒪_P` is the product of the norms of the residue
-extensions at the maximal ideals of `𝒪'_P`, each raised to its ramification index
-(`Ideal.algebraMap_projectiveNorm_eq_finprod_norm_pow_ramificationIdx`). Together with the
-order-of-a-norm formula it gives the **projection formula for tame values**,
+now weighted by the ramification indices. It is read off the same local model: the reduction at the
+maximal ideal of $`\mathcal{O}_P` of the norm of $`\mathcal{O}'_P / \mathcal{O}_P` is the product of
+the norms of the residue extensions at the maximal ideals of $`\mathcal{O}'_P`, each raised to its
+ramification index ({name}`Ideal.algebraMap_projectiveNorm_eq_finprod_norm_pow_ramificationIdx`).
+Together with the order-of-a-norm formula it gives the *projection formula for tame values*,
 
-`N_{k(P)/k} (tameValue P (N_{F'/F} x) u) = ∏_{P' ∣ P} N_{k(P')/k} (tameValue P' x u)`
+$`N_{k(P)/k}(\operatorname{tameValue}(P, N_{F'/F}(x), u)) = \prod_{P' \mid P} N_{k(P')/k}(\operatorname{tameValue}(P', x, u))`
 
-for `x ∈ F'ˣ` and `u ∈ Fˣ` such that at each place above `P` one of `x` and `u` is a unit. This
-is the local step of Weil reciprocity
-(`TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`).
+for $`x \in F'^x` and $`u \in F^x` such that at each place above $`P` one of $`x` and $`u` is a
+unit. This is the local step of Weil reciprocity
+({name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.TameReciprocity.Disjoint")}`TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`).
 
 ## Main results
 
-* `TauCeti.Place.ord_norm_of_moduleFinite`: the order-of-a-norm formula whenever `𝒪'_P` is a finite
-  `𝒪_P`-module, in particular for a separable extension.
-* `TauCeti.Place.ord_norm_of_isFunctionField`: the order-of-a-norm formula for any finite extension
-  of an algebraic function field, with no separability hypothesis.
-* `TauCeti.Place.normResidueOrOne_normUnits`: the residue-of-a-norm formula.
-* `TauCeti.Place.normResidueOrOne_map_algebraMap_restrict`: the residue of a function of `F` at a
-  place above `P` is its residue at `P`, so its norm is raised to the relative degree.
-* `TauCeti.Place.normUnits_tameValue_normUnits`: the projection formula for tame values.
+* {forward}`TauCeti.Place.ord_norm_of_moduleFinite`: the order-of-a-norm formula whenever
+  $`\mathcal{O}'_P` is a finite $`\mathcal{O}_P`-module, in particular for a separable extension.
+* {forward}`TauCeti.Place.ord_norm_of_isFunctionField`: the order-of-a-norm formula for any finite
+  extension of an algebraic function field, with no separability hypothesis.
+* {forward}`TauCeti.Place.normResidueOrOne_normUnits`: the residue-of-a-norm formula.
+* {forward}`TauCeti.Place.normResidueOrOne_map_algebraMap_restrict`: the residue of a function of
+  $`F` at a place above $`P` is its residue at $`P`, so its norm is raised to the relative degree.
+* {forward}`TauCeti.Place.normUnits_tameValue_normUnits`: the projection formula for tame values.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed., Springer, 1998, Appendix A.3 and Proposition 1.4.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* W. Fulton, _Intersection Theory_, 2nd ed., Springer, 1998, Appendix A.3 and Proposition 1.4.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1 (places of an extension, ramification index and relative degree).
 -/
 
@@ -96,17 +101,18 @@ section LocalModel
 
 /-! ### The order of a norm on the local model
 
-Throughout, `𝒪'_P` is the integral closure of `𝒪_P` in `F'`, assumed to be a finite `𝒪_P`-module,
-and given its `k'`-algebra structure. It is then a semilocal Dedekind domain whose maximal ideals
-are the centres of the places above `P`, so Fulton's order-of-a-norm formula
-`TauCeti.ordFrac_norm_eq_finprod` for `𝒪_P ⊆ 𝒪'_P` is the formula for `ord_P` of a norm. -/
+Throughout, $`\mathcal{O}'_P` is the integral closure of $`\mathcal{O}_P` in $`F'`, assumed to be a
+finite $`\mathcal{O}_P`-module, and given its $`k'`-algebra structure. It is then a semilocal
+Dedekind domain whose maximal ideals are the centres of the places above $`P`, so Fulton's
+order-of-a-norm formula {name}`TauCeti.ordFrac_norm_eq_finprod` for
+$`\mathcal{O}_P \subseteq \mathcal{O}'_P` is the formula for $`\operatorname{ord}_P` of a norm. -/
 
 variable (P : Place k F) [Module.Finite P.integers (integralClosure P.integers F')]
   [IsDedekindDomain (integralClosure P.integers F')] [Algebra k' (integralClosure P.integers F')]
   [IsScalarTower k' (integralClosure P.integers F') F']
 
-/-- The `𝒪_P`-length of the residue ring of a height one prime `𝔓` of the local model is the
-relative degree of the place of `𝔓`. -/
+/-- The $`\mathcal{O}_P`-length of the residue ring of a height one prime {lean}`𝔓` of the local
+model is the relative degree of the place of {lean}`𝔓`. -/
 private theorem length_quotient_toNat (𝔓 : HeightOneSpectrum (integralClosure P.integers F')) :
     (Module.length P.integers (integralClosure P.integers F' ⧸ 𝔓.asIdeal)).toNat =
       relativeDegree k F (ofPrime k' F' 𝔓) := by
@@ -120,7 +126,7 @@ private theorem length_quotient_toNat (𝔓 : HeightOneSpectrum (integralClosure
     Module.length_eq_of_surjective (R := P.integers ⧸ IsLocalRing.maximalIdeal P.integers)
       Ideal.Quotient.mk_surjective, Module.length_eq_finrank, ENat.toNat_natCast]
 
-/-- **The order of a norm on the local model**, in multiplicative form. -/
+/-- *The order of a norm on the local model*, in multiplicative form. -/
 private theorem valuation_norm_inv {s : Finset (Place k' F')}
     (hs : ∀ P' : Place k' F', P' ∈ s ↔ P'.restrict k F = P) {x : F'} (hx : x ≠ 0) :
     (P.valuation (Algebra.norm F x))⁻¹ =
@@ -172,13 +178,14 @@ end LocalModel
 
 variable [Algebra.IsIntegral k k']
 
-/-- **The order of a norm** at a place `P` of `F / k` whose local model `𝒪'_P` is a finite
-`𝒪_P`-module: for `x ∈ F'`, `ord_P (N_{F'/F} x) = ∑_{P' ∣ P} f(P' ∣ P) · ord_{P'} x`.
+/-- *The order of a norm* at a place {lean}`P` of $`F / k` whose local model $`\mathcal{O}'_P` is a
+finite $`\mathcal{O}_P`-module: for $`x \in F'`,
+$`\operatorname{ord}_P (N_{F'/F} x) = \sum_{P' \mid P} f(P' \mid P) \cdot \operatorname{ord}_{P'} x`.
 
-The finite set `s` is the fibre of `TauCeti.Place.restrict` over `P`. The finiteness hypothesis
-holds for a separable `F' / F` (`TauCeti.Place.moduleFinite_integralClosure`) and for any finite
-extension of an algebraic function field; that case is
-`TauCeti.Place.ord_norm_of_isFunctionField`. -/
+The finite set {lean}`s` is the fibre of {name}`TauCeti.Place.restrict` over {lean}`P`. The
+finiteness hypothesis holds for a separable $`F' / F`
+({name}`TauCeti.Place.moduleFinite_integralClosure`) and for any finite extension of an algebraic
+function field; that case is {forward}`TauCeti.Place.ord_norm_of_isFunctionField`. -/
 theorem ord_norm_of_moduleFinite (P : Place k F)
     [Module.Finite P.integers (integralClosure P.integers F')]
     {s : Finset (Place k' F')} (hs : ∀ P' : Place k' F', P' ∈ s ↔ P'.restrict k F = P)
@@ -195,11 +202,12 @@ theorem ord_norm_of_moduleFinite (P : Place k F)
   rw [← WithZero.exp_inj, hkey, ← WithZero.exp_sum]
   simp
 
-/-- **The order of a norm** at a place of an algebraic function field: if `F / k` is an algebraic
-function field, `F' / F` is finite, `P` is a place of `F / k` and `x ∈ F'`, then
-`ord_P (N_{F'/F} x) = ∑_{P' ∣ P} f(P' ∣ P) · ord_{P'} x`, with no separability hypothesis.
+/-- *The order of a norm* at a place of an algebraic function field: if $`F / k` is an algebraic
+function field, $`F' / F` is finite, {lean}`P` is a place of $`F / k` and $`x \in F'`, then
+$`\operatorname{ord}_P (N_{F'/F} x) = \sum_{P' \mid P} f(P' \mid P) \cdot \operatorname{ord}_{P'} x`,
+with no separability hypothesis.
 
-The finite set `s` is the fibre of `TauCeti.Place.restrict` over `P`. -/
+The finite set {lean}`s` is the fibre of {name}`TauCeti.Place.restrict` over {lean}`P`. -/
 theorem ord_norm_of_isFunctionField (hF : IsFunctionField k F) (P : Place k F)
     {s : Finset (Place k' F')} (hs : ∀ P' : Place k' F', P' ∈ s ↔ P'.restrict k F = P) (x : F') :
     P.ord (Algebra.norm F x) = ∑ P' ∈ s, (relativeDegree k F P' : ℤ) * P'.ord x := by
@@ -210,15 +218,16 @@ section Residue
 
 /-! ### The residue of a norm
 
-From now on `F' / F` is an extension of function fields over the same constant field `k`, so that
-residue fields at places of `F` and of `F'` are both `k`-algebras and their norms to `k` can be
+From now on $`F' / F` is an extension of function fields over the same constant field $`k`, so that
+residue fields at places of $`F` and of $`F'` are both $`k`-algebras and their norms to $`k` can be
 compared. -/
 
 omit [Algebra k F'] [IsScalarTower k F F'] [FiniteDimensional F F'] in
-/-- On the local model, the reduction at the maximal ideal `𝔭` of `𝒪_P` of the norm of `y ∈ 𝒪'_P`
-has, after the field norm to `k`, the norms of the residues of `y` at the primes `𝔮` over `𝔭` as
-factors, each raised to the ramification index `e(𝔮 ∣ 𝔭)`. The ideal `𝔭` is passed with an equation
-`h𝔭` so that it may be the centre of `P`. -/
+/-- On the local model, the reduction at the maximal ideal {lean}`𝔭` of $`\mathcal{O}_P` of the norm
+of $`y \in \mathcal{O}'_P` has, after the field norm to {lean}`k`, the norms of the residues of
+{lean}`y` at the primes $`\mathfrak{q}` over {lean}`𝔭` as factors, each raised to the ramification
+index $`e(\mathfrak{q} \mid \mathfrak{p})`. The ideal {lean}`𝔭` is passed with an equation
+{lean}`h𝔭` so that it may be the centre of {lean}`P`. -/
 private theorem norm_residue_norm_integralClosure (P : Place k F)
     [Module.Finite P.integers (integralClosure P.integers F')]
     [Algebra k (integralClosure P.integers F')]
@@ -257,9 +266,10 @@ private theorem norm_residue_norm_integralClosure (P : Place k F)
   rw [map_pow, Algebra.norm_norm]
 
 omit [IsScalarTower k F F'] in
-/-- The residue of an integral element `y` of `F'` at a place `P'` above `P` is its residue at the
-centre of `P'` on the local model, as elements of `k`-algebras identified by
-`TauCeti.Place.quotientAlgEquivResidueField`; in particular the two have the same norm to `k`. -/
+/-- The residue of an integral element {lean}`y` of {lean}`F'` at a place {lean}`P'` above {lean}`P`
+is its residue at the centre of {lean}`P'` on the local model, as elements of {lean}`k`-algebras
+identified by {name}`TauCeti.Place.quotientAlgEquivResidueField`; in particular the two have the
+same norm to {lean}`k`. -/
 private theorem norm_residue_eq_norm_algebraMap_residueField (P : Place k F)
     [IsDedekindDomain (integralClosure P.integers F')] [Algebra k (integralClosure P.integers F')]
     [IsScalarTower k (integralClosure P.integers F') F'] (P' : Place k F')
@@ -283,14 +293,14 @@ private theorem norm_residue_eq_norm_algebraMap_residueField (P : Place k F)
   -- the two members of `𝒪_{P'}` agree, since `algebraMap` of the integral closure is the inclusion
   rfl
 
-/-- **The residue of a norm**: if `F / k` is an algebraic function field, `F' / F` is finite and
-`x ∈ F'ˣ` is a unit at every place above the place `P`, then
-`N_{k(P)/k} ((N_{F'/F} x)(P)) = ∏_{P' ∣ P} N_{k(P')/k} (x(P')) ^ e(P' ∣ P)`.
+/-- *The residue of a norm*: if $`F / k` is an algebraic function field, $`F' / F` is finite and
+$`x \in F'^x` is a unit at every place above the place {lean}`P`, then
+$`N_{k(P)/k} ((N_{F'/F} x)(P)) = \prod_{P' \mid P} N_{k(P')/k} (x(P'))^e(P' \mid P)`.
 
-On the local model `𝒪'_P` this is the reduction formula
-`Ideal.algebraMap_projectiveNorm_eq_finprod_norm_pow_ramificationIdx` at the maximal ideal of
-`𝒪_P`, whose primes above it are the centres of the places above `P`. The finite set `s` is the
-fibre of `TauCeti.Place.restrict` over `P`. -/
+On the local model $`\mathcal{O}'_P` this is the reduction formula
+{name}`Ideal.algebraMap_projectiveNorm_eq_finprod_norm_pow_ramificationIdx` at the maximal ideal of
+$`\mathcal{O}_P`, whose primes above it are the centres of the places above {lean}`P`. The finite
+set {lean}`s` is the fibre of {name}`TauCeti.Place.restrict` over {lean}`P`. -/
 theorem normResidueOrOne_normUnits (hF : IsFunctionField k F) (P : Place k F)
     {s : Finset (Place k F')} (hs : ∀ P' : Place k F', P' ∈ s ↔ P'.restrict k F = P)
     {x : F'ˣ} (hx : ∀ P' ∈ s, P'.ord (x : F') = 0) :
@@ -338,10 +348,11 @@ theorem normResidueOrOne_normUnits (hF : IsFunctionField k F) (P : Place k F)
       (R := P.integers) k F P'.val hS, Equiv.trans_apply, ← h𝔮]
   exact congrArg (· ^ _) (norm_residue_eq_norm_algebraMap_residueField P P'.val hS _ h𝔮 y)
 
-/-- **The residue of a function of `F` at a place above `P`** is its residue at `P`, seen in the
-larger residue field, so its norm to `k` is raised to the relative degree: for `u ∈ Fˣ` and a
-place `P'` of `F'`, `N_{k(P')/k} (u(P')) = N_{k(P)/k} (u(P)) ^ f(P' ∣ P)`, both sides being `1`
-when `u` is not a unit at `P = P' ∩ F`. -/
+/-- *The residue of a function of {lean}`F` at a place above $`P`* is its residue at $`P`, seen in
+the larger residue field, so its norm to {lean}`k` is raised to the relative degree: for
+$`u \in F^x` and a place {lean}`P'` of {lean}`F'`,
+$`N_{k(P')/k} (u(P')) = N_{k(P)/k} (u(P))^f(P' \mid P)`, both sides being $`1` when {lean}`u` is not
+a unit at $`P = P' \cap F`. -/
 theorem normResidueOrOne_map_algebraMap_restrict (P' : Place k F') (u : Fˣ) :
     P'.normResidueOrOne (Units.map (algebraMap F F' : F →* F') u) =
       (P'.restrict k F).normResidueOrOne u ^ relativeDegree k F P' := by
@@ -369,15 +380,17 @@ theorem normResidueOrOne_map_algebraMap_restrict (P' : Place k F') (u : Fˣ) :
       exact mul_ne_zero (by exact_mod_cast (ramificationIdx_pos F P').ne') hu
     rw [normResidueOrOne_of_ord_ne_zero hu, normResidueOrOne_of_ord_ne_zero hu', one_pow]
 
-/-- **The projection formula for tame values**: if `F / k` is an algebraic function field,
-`F' / F` is finite, `x ∈ F'ˣ`, `u ∈ Fˣ`, and at every place `P'` above `P` one of `x` and `u` is a
-unit, then `N_{k(P)/k} (tameValue P (N_{F'/F} x) u) = ∏_{P' ∣ P} N_{k(P')/k} (tameValue P' x u)`.
+/-- *The projection formula for tame values*: if $`F / k` is an algebraic function field, $`F' / F`
+is finite, $`x \in F'^x`, $`u \in F^x`, and at every place $`P'` above {lean}`P` one of {lean}`x`
+and {lean}`u` is a unit, then
+$`N_{k(P)/k}(\operatorname{tameValue}(P, N_{F'/F}(x), u)) = \prod_{P' \mid P} N_{k(P')/k}(\operatorname{tameValue}(P', x, u))`.
 
-If `u` is a unit at `P`, both sides are powers of `N_{k(P)/k} (u(P))`, with exponents matched by
-the order-of-a-norm formula `TauCeti.Place.ord_norm_of_isFunctionField`; otherwise `x` is a unit
-at every place above `P`, and both sides are powers of the residue norms of `x`, matched by the
-residue-of-a-norm formula `TauCeti.Place.normResidueOrOne_normUnits`. The finite set `s` is the
-fibre of `TauCeti.Place.restrict` over `P`. -/
+If {lean}`u` is a unit at {lean}`P`, both sides are powers of $`N_{k(P)/k} (u(P))`, with exponents
+matched by the order-of-a-norm formula {name}`TauCeti.Place.ord_norm_of_isFunctionField`; otherwise
+{lean}`x` is a unit at every place above {lean}`P`, and both sides are powers of the residue norms
+of {lean}`x`, matched by the residue-of-a-norm formula
+{name}`TauCeti.Place.normResidueOrOne_normUnits`. The finite set {lean}`s` is the fibre of
+{name}`TauCeti.Place.restrict` over {lean}`P`. -/
 theorem normUnits_tameValue_normUnits (hF : IsFunctionField k F) (P : Place k F)
     {s : Finset (Place k F')} (hs : ∀ P' : Place k F', P' ∈ s ↔ P'.restrict k F = P)
     (x : F'ˣ) (u : Fˣ) (h : ∀ P' ∈ s, P'.ord (x : F') = 0 ∨

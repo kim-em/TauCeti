@@ -8,63 +8,74 @@ module
 public import TauCeti.FieldTheory.Galois.Abelian.Basic
 public import TauCeti.FieldTheory.Galois.Quotient
 public import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal abelian extension
 
-For an extension `Ω/K`, the **maximal abelian extension** `K^{ab}` of `K` in `Ω` is the compositum
-of all intermediate fields `E` of `Ω/K` that are abelian Galois over `K`. It is itself abelian
-Galois over `K`, so it is the largest such intermediate field: an intermediate field lies in
-`K^{ab}` exactly when it is abelian Galois over `K`.
+For an extension $`\Omega/K`, the *maximal abelian extension* $`K^{ab}` of $`K` in $`\Omega` is the
+compositum of all intermediate fields $`E` of $`\Omega/K` that are abelian Galois over $`K`. It is
+itself abelian Galois over $`K`, so it is the largest such intermediate field: an intermediate field
+lies in $`K^{ab}` exactly when it is abelian Galois over $`K`.
 
-When `Ω/K` is normal, for instance when `Ω` is an algebraic closure of `K`, the Galois
-correspondence identifies `K^{ab}` with the closed commutator subgroup of `Gal(Ω/K)`: the fixing
-subgroup of `K^{ab}` is the topological closure of `[Gal(Ω/K), Gal(Ω/K)]`. Consequently the
-topological abelianization `Gal(Ω/K)^{ab} = Gal(Ω/K) ⧸ closure [Gal(Ω/K), Gal(Ω/K)]` is the Galois
-group `Gal(K^{ab}/K)`, as a topological group. For `Ω = AlgebraicClosure K` this exhibits Mathlib's
-`Field.absoluteGaloisGroupAbelianization K` as the Galois group of an intermediate field of the
-algebraic closure, the target of the reciprocity maps of class field theory.
+When $`\Omega/K` is normal, for instance when $`\Omega` is an algebraic closure of $`K`, the Galois
+correspondence identifies $`K^{ab}` with the closed commutator subgroup of
+$`\operatorname{Gal}(\Omega/K)`: the fixing subgroup of $`K^{ab}` is the topological closure of
+$`[\operatorname{Gal}(\Omega/K), \operatorname{Gal}(\Omega/K)]`. Consequently the topological
+abelianization
+$`\operatorname{Gal}(\Omega/K)^{ab} = \operatorname{Gal}(\Omega/K) / \operatorname{closure}[\operatorname{Gal}(\Omega/K), \operatorname{Gal}(\Omega/K)]`
+is the Galois group $`\operatorname{Gal}(K^{ab}/K)`, as a topological group. For $`\Omega` equal to
+{name}`AlgebraicClosure` of $`K` this exhibits Mathlib's
+{name}`Field.absoluteGaloisGroupAbelianization` of $`K` as the Galois group of an intermediate field
+of the algebraic closure, the target of the reciprocity maps of class field theory.
 
 The commutator subgroup cuts out a field inside the separable closure only: in positive
 characteristic the fixed field of the closed commutator subgroup also contains the purely
-inseparable elements of `Ω`, which are fixed by every automorphism. This is why `K^{ab}` is
+inseparable elements of $`\Omega`, which are fixed by every automorphism. This is why $`K^{ab}` is
 defined as a compositum of Galois extensions rather than as a fixed field; it always lies in the
-separable closure of `K` in `Ω`.
+separable closure of $`K` in $`\Omega`.
 
 ## Main definitions
 
-* `TauCeti.maximalAbelianExtension K Ω`: the compositum of the abelian Galois subextensions of
-  `Ω/K`.
-* `TauCeti.topologicalAbelianizationEquivMaximalAbelianExtension`: for `Ω/K` normal, the
-  isomorphism of topological groups `Gal(Ω/K)^{ab} ≃ₜ* Gal(K^{ab}/K)` induced by restriction.
-* `IntermediateField.abelianizationRestrictNormal E`: restriction to an abelian Galois
-  intermediate field `E`, factored through the topological abelianization using
-  `TopologicalAbelianization.lift`.
+* {forward}`TauCeti.maximalAbelianExtension` of $`K` and Ω: the compositum of the abelian Galois
+  subextensions of $`\Omega/K`.
+* {forward}`TauCeti.topologicalAbelianizationEquivMaximalAbelianExtension`: for $`\Omega/K` normal,
+  the isomorphism of topological groups
+  $`\operatorname{Gal}(\Omega/K)^{ab} \simeq_{\mathrm{t}*} \operatorname{Gal}(K^{ab}/K)` induced by
+  restriction.
+* {forward}`IntermediateField.abelianizationRestrictNormal` of $`E`: restriction to an abelian
+  Galois intermediate field $`E`, factored through the topological abelianization using
+  {name}`TopologicalAbelianization.lift`.
 
 ## Main results
 
-* `IntermediateField.abelianizationRestrictNormal_mk` and
-  `IntermediateField.abelianizationRestrictNormal_comp_quotientMk`: abelianized restriction
+* {forward}`IntermediateField.abelianizationRestrictNormal_mk` and
+  {forward}`IntermediateField.abelianizationRestrictNormal_comp_quotientMk`: abelianized restriction
   recovers ordinary restriction on quotient representatives.
 
-* `TauCeti.isAbelianGalois_maximalAbelianExtension`: `K^{ab}/K` is abelian Galois.
-* `TauCeti.le_maximalAbelianExtension_iff`: an intermediate field lies in `K^{ab}` exactly when
-  it is abelian Galois over `K`.
-* `TauCeti.mem_maximalAbelianExtension_iff`: an element lies in `K^{ab}` exactly when it lies in
-  some abelian Galois subextension.
-* `TauCeti.maximalAbelianExtension_le_separableClosure`: `K^{ab}` lies in the separable closure.
-* `TauCeti.isAbelianGalois_fixedField_inf_separableClosure`: for `Ω/K` normal, the separable part
-  of the fixed field of the closed commutator subgroup of `Gal(Ω/K)` is abelian Galois over `K`.
-* `TauCeti.fixingSubgroup_maximalAbelianExtension`: for `Ω/K` normal, the fixing subgroup of
-  `K^{ab}` is the closed commutator subgroup of `Gal(Ω/K)`.
-* `TauCeti.maximalAbelianExtension_eq_fixedField_inf_separableClosure`: for `Ω/K` normal,
-  `K^{ab}` is the separable part of the fixed field of that subgroup.
-* `IntermediateField.isAbelianGalois_fixedField_ker`: for `Ω/K` Galois, the fixed field of the
-  closed kernel of a homomorphism from `Gal(Ω/K)` to a commutative group is abelian Galois.
+* {forward}`TauCeti.isAbelianGalois_maximalAbelianExtension`: $`K^{ab}/K` is abelian Galois.
+* {forward}`TauCeti.le_maximalAbelianExtension_iff`: an intermediate field lies in $`K^{ab}` exactly
+  when it is abelian Galois over $`K`.
+* {forward}`TauCeti.mem_maximalAbelianExtension_iff`: an element lies in $`K^{ab}` exactly when it
+  lies in some abelian Galois subextension.
+* {forward}`TauCeti.maximalAbelianExtension_le_separableClosure`: $`K^{ab}` lies in the separable
+  closure.
+* {forward}`TauCeti.isAbelianGalois_fixedField_inf_separableClosure`: for $`\Omega/K` normal, the
+  separable part of the fixed field of the closed commutator subgroup of
+  $`\operatorname{Gal}(\Omega/K)` is abelian Galois over $`K`.
+* {forward}`TauCeti.fixingSubgroup_maximalAbelianExtension`: for $`\Omega/K` normal, the fixing
+  subgroup of $`K^{ab}` is the closed commutator subgroup of $`\operatorname{Gal}(\Omega/K)`.
+* {forward}`TauCeti.maximalAbelianExtension_eq_fixedField_inf_separableClosure`: for $`\Omega/K`
+  normal, $`K^{ab}` is the separable part of the fixed field of that subgroup.
+* {forward}`IntermediateField.isAbelianGalois_fixedField_ker`: for $`\Omega/K` Galois, the fixed
+  field of the closed kernel of a homomorphism from $`\operatorname{Gal}(\Omega/K)` to a commutative
+  group is abelian Galois.
 
 ## References
 
-* J. S. Milne, *Fields and Galois Theory*, Ch. 7 (Prop. 7.12 and Thm. 7.13), for the Galois
+* J. S. Milne, _Fields and Galois Theory_, Ch. 7 (Prop. 7.12 and Thm. 7.13), for the Galois
   correspondence over an infinite extension: Krull's correspondence between closed subgroups and
   intermediate fields, and between closed normal subgroups and Galois subextensions.
 -/
@@ -78,8 +89,8 @@ namespace IntermediateField
 variable {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
 
 open scoped IsMulCommutative in
-/-- Restriction to an abelian Galois intermediate field `E/K` descends to a continuous
-homomorphism from the topological abelianization of `Gal(Ω/K)`. -/
+/-- Restriction to an abelian Galois intermediate field $`E/K` descends to a continuous
+homomorphism from the topological abelianization of $`\operatorname{Gal}(\Omega/K)`. -/
 def abelianizationRestrictNormal (E : IntermediateField K Ω) [IsAbelianGalois K E] :
     TopologicalAbelianization Gal(Ω/K) →ₜ* Gal(E/K) :=
   letI : T2Space Gal(E/K) := krullTopology_t2
@@ -87,7 +98,8 @@ def abelianizationRestrictNormal (E : IntermediateField K Ω) [IsAbelianGalois K
     ⟨AlgEquiv.restrictNormalHom E, InfiniteGalois.restrictNormalHom_continuous E⟩
 
 open scoped IsMulCommutative in
-/-- On the class of `σ`, abelianized restriction to `E` is ordinary Galois restriction. -/
+/-- On the class of {lean}`σ`, abelianized restriction to {lean}`E` is ordinary Galois restriction.
+-/
 @[simp]
 theorem abelianizationRestrictNormal_mk (E : IntermediateField K Ω) [IsAbelianGalois K E]
     (σ : Gal(Ω/K)) :
@@ -98,7 +110,7 @@ theorem abelianizationRestrictNormal_mk (E : IntermediateField K Ω) [IsAbelianG
     ⟨AlgEquiv.restrictNormalHom E, InfiniteGalois.restrictNormalHom_continuous E⟩
   exact TopologicalAbelianization.lift_mk f σ
 
-/-- Precomposing abelianized restriction to `E` with the quotient map recovers Galois
+/-- Precomposing abelianized restriction to {lean}`E` with the quotient map recovers Galois
 restriction. -/
 @[simp]
 theorem abelianizationRestrictNormal_comp_quotientMk (E : IntermediateField K Ω)
@@ -116,8 +128,8 @@ open IntermediateField
 
 variable (K Ω : Type*) [Field K] [Field Ω] [Algebra K Ω]
 
-/-- The **maximal abelian extension** `K^{ab}` of `K` in `Ω`: the compositum of all intermediate
-fields of `Ω/K` that are abelian Galois over `K`. -/
+/-- The *maximal abelian extension* $`K^{ab}` of {lean}`K` in {lean}`Ω`: the compositum of all
+intermediate fields of $`\Omega/K` that are abelian Galois over {lean}`K`. -/
 def maximalAbelianExtension : IntermediateField K Ω :=
   ⨆ E : {E : IntermediateField K Ω // IsAbelianGalois K E}, (E : IntermediateField K Ω)
 
@@ -137,7 +149,7 @@ theorem _root_.IntermediateField.le_maximalAbelianExtension (E : IntermediateFie
     ⟨E, ‹_›⟩
 
 variable (K Ω) in
-/-- **The maximal abelian extension is abelian Galois.** -/
+/-- *The maximal abelian extension is abelian Galois.* -/
 instance isAbelianGalois_maximalAbelianExtension :
     IsAbelianGalois K (maximalAbelianExtension K Ω) := by
   have : ∀ E : {E : IntermediateField K Ω // IsAbelianGalois K E},
@@ -145,20 +157,20 @@ instance isAbelianGalois_maximalAbelianExtension :
   rw [maximalAbelianExtension_def]
   infer_instance
 
-/-- **The maximal abelian extension is the largest abelian Galois subextension**: an intermediate
-field lies in it exactly when it is abelian Galois over `K`. -/
+/-- *The maximal abelian extension is the largest abelian Galois subextension*: an intermediate
+field lies in it exactly when it is abelian Galois over {lean}`K`. -/
 theorem le_maximalAbelianExtension_iff {E : IntermediateField K Ω} :
     E ≤ maximalAbelianExtension K Ω ↔ IsAbelianGalois K E :=
   ⟨fun h ↦ .of_algHom (IntermediateField.inclusion h), fun _ ↦ le_maximalAbelianExtension E⟩
 
 /-- An element lies in the maximal abelian extension exactly when it lies in some intermediate
-field that is abelian Galois over `K`. -/
+field that is abelian Galois over {lean}`K`. -/
 theorem mem_maximalAbelianExtension_iff {x : Ω} :
     x ∈ maximalAbelianExtension K Ω ↔ ∃ E : IntermediateField K Ω, IsAbelianGalois K E ∧ x ∈ E :=
   ⟨fun hx ↦ ⟨_, inferInstance, hx⟩, fun ⟨E, _, hx⟩ ↦ le_maximalAbelianExtension E hx⟩
 
 variable (K Ω) in
-/-- The maximal abelian extension lies in the separable closure of `K` in `Ω`. -/
+/-- The maximal abelian extension lies in the separable closure of {lean}`K` in {lean}`Ω`. -/
 theorem maximalAbelianExtension_le_separableClosure :
     maximalAbelianExtension K Ω ≤ separableClosure K Ω :=
   le_separableClosure K Ω _
@@ -170,8 +182,8 @@ section Normal
 variable [Normal K Ω]
 
 variable (K Ω) in
-/-- The separable part of the fixed field of the closed commutator subgroup of `Gal(Ω/K)` is an
-abelian Galois extension of `K`. -/
+/-- The separable part of the fixed field of the closed commutator subgroup of
+$`\operatorname{Gal}(\Omega/K)` is an abelian Galois extension of {lean}`K`. -/
 theorem isAbelianGalois_fixedField_inf_separableClosure :
     IsAbelianGalois K ↥(fixedField (commutator Gal(Ω/K)).topologicalClosure ⊓
       separableClosure K Ω) := by
@@ -193,9 +205,9 @@ theorem isAbelianGalois_fixedField_inf_separableClosure :
     (Subgroup.mem_top σ) (Subgroup.mem_top τ)))
 
 variable (K Ω) in
-/-- **The maximal abelian extension corresponds to the closed commutator subgroup**: for `Ω/K`
-normal, the subgroup of `Gal(Ω/K)` fixing `K^{ab}` is the topological closure of the commutator
-subgroup. -/
+/-- *The maximal abelian extension corresponds to the closed commutator subgroup*: for $`\Omega/K`
+normal, the subgroup of $`\operatorname{Gal}(\Omega/K)` fixing $`K^{ab}` is the topological closure
+of the commutator subgroup. -/
 theorem fixingSubgroup_maximalAbelianExtension :
     (maximalAbelianExtension K Ω).fixingSubgroup = (commutator Gal(Ω/K)).topologicalClosure := by
   set C := (commutator Gal(Ω/K)).topologicalClosure
@@ -216,10 +228,10 @@ theorem fixingSubgroup_maximalAbelianExtension :
     exact Group.Abelianization.commutator_le_ker _
 
 variable (K Ω) in
-/-- **The maximal abelian extension is the separable part of the fixed field of the closed
-commutator subgroup**, for `Ω/K` normal. The intersection with the separable closure cannot be
+/-- *The maximal abelian extension is the separable part of the fixed field of the closed
+commutator subgroup*, for $`\Omega/K` normal. The intersection with the separable closure cannot be
 dropped in positive characteristic, where the fixed field also contains the purely inseparable
-closure of `K` in `Ω`. -/
+closure of {lean}`K` in {lean}`Ω`. -/
 theorem maximalAbelianExtension_eq_fixedField_inf_separableClosure :
     maximalAbelianExtension K Ω =
       fixedField (commutator Gal(Ω/K)).topologicalClosure ⊓ separableClosure K Ω := by
@@ -228,10 +240,11 @@ theorem maximalAbelianExtension_eq_fixedField_inf_separableClosure :
     (le_maximalAbelianExtension _)
   rw [le_fixedField_iff_le_fixingSubgroup, fixingSubgroup_maximalAbelianExtension]
 
-/-- **The field cut out by an abelian character is abelian.** For a Galois extension `Ω/K`, not
-necessarily finite, and a homomorphism `ψ` from `Gal(Ω/K)` to a commutative group whose kernel is
-closed in the Krull topology, the fixed field of the kernel is an abelian Galois extension of `K`.
-It lies in `K^{ab}`, since the kernel contains the closed commutator subgroup. -/
+/-- *The field cut out by an abelian character is abelian.* For a Galois extension $`\Omega/K`, not
+necessarily finite, and a homomorphism {lean}`ψ` from $`\operatorname{Gal}(\Omega/K)` to a
+commutative group whose kernel is closed in the Krull topology, the fixed field of the kernel is an
+abelian Galois extension of {lean}`K`. It lies in $`K^{ab}`, since the kernel contains the closed
+commutator subgroup. -/
 theorem _root_.IntermediateField.isAbelianGalois_fixedField_ker [Algebra.IsSeparable K Ω]
     {A : Type*} [CommGroup A] (ψ : Gal(Ω/K) →* A) (hψ : IsClosed (ψ.ker : Set Gal(Ω/K))) :
     IsAbelianGalois K (fixedField ψ.ker) := by
@@ -241,9 +254,10 @@ theorem _root_.IntermediateField.isAbelianGalois_fixedField_ker [Algebra.IsSepar
     (TopologicalAbelianization.topologicalClosure_commutator_le_ker_of_isClosed ψ hψ)
 
 variable (K Ω) in
-/-- **The Galois group of the maximal abelian extension is the topological abelianization**: for
-`Ω/K` normal, restriction to `K^{ab}` induces an isomorphism of topological groups
-`Gal(Ω/K) ⧸ closure [Gal(Ω/K), Gal(Ω/K)] ≃ₜ* Gal(K^{ab}/K)`. -/
+/-- *The Galois group of the maximal abelian extension is the topological abelianization*: for
+$`\Omega/K` normal, restriction to $`K^{ab}` induces an isomorphism of topological groups
+$`\operatorname{Gal}(\Omega/K) / \operatorname{closure}[\operatorname{Gal}(\Omega/K), \operatorname{Gal}(\Omega/K)] \simeq_{\mathrm{t}*} \operatorname{Gal}(K^{ab}/K)`.
+-/
 def topologicalAbelianizationEquivMaximalAbelianExtension :
     TopologicalAbelianization Gal(Ω/K) ≃ₜ* Gal(maximalAbelianExtension K Ω/K) :=
   ((ContinuousMulEquiv.refl Gal(Ω/K)).quotientCongr _ _ (by
@@ -251,8 +265,9 @@ def topologicalAbelianizationEquivMaximalAbelianExtension :
       exact Subgroup.map_id _)).trans
     (quotientFixingSubgroupEquiv K Ω (maximalAbelianExtension K Ω))
 
-/-- The isomorphism `Gal(Ω/K)^{ab} ≃ₜ* Gal(K^{ab}/K)` sends the class of `σ` to its restriction to
-`K^{ab}`. -/
+/-- The isomorphism
+$`\operatorname{Gal}(\Omega/K)^{ab} \simeq_{\mathrm{t}*} \operatorname{Gal}(K^{ab}/K)` sends the
+class of {lean}`σ` to its restriction to $`K^{ab}`. -/
 @[simp]
 theorem _root_.AlgEquiv.topologicalAbelianizationEquivMaximalAbelianExtension_mk
     (σ : Gal(Ω/K)) :
@@ -262,9 +277,10 @@ theorem _root_.AlgEquiv.topologicalAbelianizationEquivMaximalAbelianExtension_mk
     ContinuousMulEquiv.quotientCongr_mk, ContinuousMulEquiv.refl_apply,
     quotientFixingSubgroupEquiv_mk]
 
-/-- The inverse isomorphism `Gal(K^{ab}/K) ≃ₜ* Gal(Ω/K)^{ab}` sends the restriction of `σ` to
-`K^{ab}` back to the class of `σ`; with `AlgEquiv.restrictNormalHom_surjective` this computes it
-on every element. -/
+/-- The inverse isomorphism
+$`\operatorname{Gal}(K^{ab}/K) \simeq_{\mathrm{t}*} \operatorname{Gal}(\Omega/K)^{ab}` sends the
+restriction of {lean}`σ` to $`K^{ab}` back to the class of {lean}`σ`; with
+{name}`AlgEquiv.restrictNormalHom_surjective` this computes it on every element. -/
 @[simp]
 theorem _root_.AlgEquiv.topologicalAbelianizationEquivMaximalAbelianExtension_symm_restrictNormalHom
     (σ : Gal(Ω/K)) :

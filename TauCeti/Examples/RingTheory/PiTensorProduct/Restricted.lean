@@ -10,19 +10,24 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import TauCeti.Algebra.MvPolynomial.Monomial
 public import TauCeti.RingTheory.PiTensorProduct.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for restricted tensor products of algebras: polynomial rings
 
-Stabilizing the polynomial rings `R[X_i]` by the idempotents `1` gives the polynomial ring in the
-variables `X_i`: the restricted tensor product algebra
-`TauCeti.RestrictedTensorAlgebra R (fun _ ↦ R[X]) (fun _ ↦ 1) _` is isomorphic to
-`MvPolynomial ι R` (`TauCeti.RestrictedTensorAlgebra.PolynomialCheck.eval_bijective`), by the
-morphism of nonunital algebras `eval` sending the restricted pure tensor `⨂ X^{s i}` to the
-monomial `∏ X_i ^ s i` (`TauCeti.RestrictedTensorAlgebra.PolynomialCheck.eval_tprodXPow`).
-Every element comes from a finite stage, so only monomials in finitely many variables occur: the
-exponents of `MvPolynomial ι R` are finitely supported functions `ι →₀ ℕ`, and a monomial using
-infinitely many variables is absent.
+Stabilizing the polynomial rings $`R[X_i]` by the idempotents $`1` gives the polynomial ring in the
+variables $`X_i`: the restricted tensor product algebra {name}`TauCeti.RestrictedTensorAlgebra` of
+the constant family $`R[X]` with the idempotents $`1` is isomorphic to
+$`\operatorname{MvPolynomial}(\iota, R)`
+({forward}`TauCeti.RestrictedTensorAlgebra.PolynomialCheck.eval_bijective`), by the morphism of
+nonunital algebras {forward (full := TauCeti.RestrictedTensorAlgebra.PolynomialCheck.eval)}`eval`
+sending the restricted pure tensor $`\bigotimes X^{s i}` to the monomial $`\prod X_i^{s(i)}`
+({forward}`TauCeti.RestrictedTensorAlgebra.PolynomialCheck.eval_tprodXPow`). Every element comes
+from a finite stage, so only monomials in finitely many variables occur: the exponents of
+$`\operatorname{MvPolynomial}(\iota, R)` are finitely supported functions {forward_lean}`ι →₀ ℕ`,
+and a monomial using infinitely many variables is absent.
 -/
 
 public noncomputable section
@@ -34,12 +39,13 @@ namespace TauCeti.RestrictedTensorAlgebra.PolynomialCheck
 variable {ι : Type*} [DecidableEq ι] (R : Type*) [CommSemiring R]
 
 variable (ι) in
-/-- The restricted tensor product of the polynomial rings `R[X_i]`, stabilized by `1`. -/
+/-- The restricted tensor product of the polynomial rings $`R[X_i]`, stabilized by $`1`. -/
 abbrev PolynomialRTA : Type _ :=
   RestrictedTensorAlgebra R (fun _ : ι ↦ R[X]) (fun _ ↦ 1) fun _ ↦ IsIdempotentElem.one
 
 omit [DecidableEq ι] in
-/-- On a finite stage `S`, evaluation `⨂_{i ∈ S} f_i ↦ ∏_{i ∈ S} f_i(X_i)`. -/
+/-- On a finite stage {lean}`S`, evaluation
+$`\bigotimes_{i \in S} f_i \mapsto \prod_{i \in S} f_i(X_i)`. -/
 def stageEval (S : Finset ι) : (⨂[R] _ : S, R[X]) →ₐ[R] MvPolynomial ι R :=
   PiTensorProduct.liftAlgHom
     ((MultilinearMap.mkPiAlgebra R S (MvPolynomial ι R)).compLinearMap
@@ -58,7 +64,7 @@ theorem stageEval_tprod (S : Finset ι) (f : S → R[X]) :
     MultilinearMap.compLinearMap_apply, MultilinearMap.mkPiAlgebra_apply]
   simp only [AlgHom.toLinearMap_apply]
 
-/-- Evaluation is compatible with adjoining the idempotents `1`. -/
+/-- Evaluation is compatible with adjoining the idempotents $`1`. -/
 theorem stageEval_stageMap {S T : Finset ι} (h : S ⊆ T) (x : ⨂[R] _ : S, R[X]) :
     stageEval R T (RestrictedTensor.stageMap R (fun _ : ι ↦ (1 : R[X])) h x) =
       stageEval R S x := by
@@ -78,7 +84,8 @@ theorem stageEval_stageMap {S T : Finset ι} (h : S ⊆ T) (x : ⨂[R] _ : S, R[
         simp [F, Function.updateFinset_apply_of_notMem hi]]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
 
-/-- Evaluation `⨂ f_i ↦ ∏ f_i(X_i)` on the restricted tensor product of the `R[X_i]`. -/
+/-- Evaluation $`\bigotimes f_i \mapsto \prod f_i(X_i)` on the restricted tensor product of the
+$`R[X_i]`. -/
 def eval : PolynomialRTA ι R →ₙₐ[R] MvPolynomial ι R :=
   lift _ (fun S ↦ (stageEval R S).toNonUnitalAlgHom) fun _ _ h x ↦ stageEval_stageMap R h x
 
@@ -87,7 +94,7 @@ theorem eval_ofFinite (S : Finset ι) (x : ⨂[R] _ : S, R[X]) :
     eval R (ofFinite (R := R) (A := fun _ : ι ↦ R[X]) (fun _ ↦ .one) S x) = stageEval R S x :=
   lift_ofFinite _ _ _ _
 
-/-- The restricted pure tensor `⨂ X^{s i}` of an exponent `s : ι →₀ ℕ`. -/
+/-- The restricted pure tensor $`\bigotimes X^{s i}` of an exponent {lean}`s : ι →₀ ℕ`. -/
 def tprodXPow (s : ι →₀ ℕ) : PolynomialRTA ι R :=
   tprod R _ (fun i ↦ (Polynomial.X : R[X]) ^ s i) (s.support.finite_toSet.subset fun i hi ↦ by
     by_contra h
@@ -99,8 +106,8 @@ theorem tprodXPow_eq_ofFinite (s : ι →₀ ℕ) (S : Finset ι) (hS : ∀ i �
         (⨂ₜ[R] i : S, (Polynomial.X : R[X]) ^ s i) :=
   tprod_eq_ofFinite _ _ S fun i hi ↦ by rw [hS i hi, pow_zero]
 
-/-- **Restricted pure tensors of powers of `X` evaluate to monomials**:
-`⨂ X^{s i} ↦ ∏ X_i^{s i}`. -/
+/-- *Restricted pure tensors of powers of $`X` evaluate to monomials*:
+$`\bigotimes X^{s i} \mapsto \prod X_i^{s i}`. -/
 @[simp]
 theorem eval_tprodXPow (s : ι →₀ ℕ) :
     eval R (tprodXPow R s) = MvPolynomial.monomial s 1 := by
@@ -108,7 +115,7 @@ theorem eval_tprodXPow (s : ι →₀ ℕ) :
     eval_ofFinite, stageEval_tprod]
   simp [Finset.prod_attach s.support fun i ↦ MvPolynomial.X i ^ s i]
 
-/-- The inverse of `eval`: the monomial `∏ X_i^{s i}` goes to `⨂ X^{s i}`. -/
+/-- The inverse of {name}`eval`: the monomial $`\prod X_i^{s i}` goes to $`\bigotimes X^{s i}`. -/
 def ofMvPolynomial : MvPolynomial ι R →ₗ[R] PolynomialRTA ι R :=
   (MvPolynomial.basisMonomials ι R).constr R (tprodXPow R)
 
@@ -142,7 +149,7 @@ theorem ofMvPolynomial_eval (z : PolynomialRTA ι R) : ofMvPolynomial R (eval R 
         Polynomial.coe_basisMonomials, Polynomial.X_pow_eq_monomial]
   exact LinearMap.congr_fun this x
 
-/-- **Stabilizing `R[X_i]` by `1` gives the polynomial ring in the variables `X_i`.** -/
+/-- *Stabilizing $`R[X_i]` by $`1` gives the polynomial ring in the variables $`X_i`.* -/
 theorem eval_bijective : Function.Bijective (eval R : PolynomialRTA ι R → MvPolynomial ι R) :=
   ⟨Function.LeftInverse.injective (ofMvPolynomial_eval R),
     Function.RightInverse.surjective (eval_ofMvPolynomial R)⟩

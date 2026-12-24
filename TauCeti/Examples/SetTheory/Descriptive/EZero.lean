@@ -12,6 +12,8 @@ import TauCeti.Topology.Baire.Mycielski
 import TauCeti.Topology.Baire.Perfect
 import TauCeti.Topology.Perfect
 
+set_option doc.verso true
+
 /-!
 # Open splitting, limit avoidance and the category method for E₀
 
@@ -27,12 +29,12 @@ statements only:
 * a Borel equivalence relation on Cantor space with countable classes is meagre in the square,
   by meagreness of countable sets and the Kuratowski–Ulam theorem;
 * the classes of E₀ are countable and dense;
-* generic ergodicity: the cylinder of points starting with `true` is clopen, neither meagre nor
-  comeagre, and so is not E₀-invariant;
+* generic ergodicity: the cylinder of points starting with {name}`true` is clopen, neither meagre
+  nor comeagre, and so is not E₀-invariant;
 * Mycielski's theorem applied to the meagre graph of E₀ gives a continuous injection of Cantor
   space whose distinct points are E₀-inequivalent.
 
-See A. S. Kechris, *Classical Descriptive Set Theory*, Theorem 19.1 (Mycielski's theorem).
+See A. S. Kechris, _Classical Descriptive Set Theory_, Theorem 19.1 (Mycielski's theorem).
 -/
 
 open Set TauCeti PiNat

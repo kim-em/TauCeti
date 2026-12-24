@@ -10,58 +10,63 @@ public import TauCeti.FieldTheory.FunctionField.AffineModel.Prime
 import TauCeti.RingTheory.DedekindDomain.IntegralClosure
 -- Proof-only: finiteness of the normalization of `k[x]` without separability.
 import TauCeti.RingTheory.IntegralClosure.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The affine model `R_x`: the integral closure of `k[x]`
+# The affine model $`R_x`: the integral closure of $`k[x]`
 
-Let `F / k` be an algebraic function field and `x ∈ F` transcendental over `k`. The integral
+Let $`F / k` be an algebraic function field and $`x \in F` transcendental over $`k`. The integral
 closure
 
-`R_x = integralClosure k[x] F`
+$`R_x = \operatorname{integralClosure}(k[x], F)`
 
-of the polynomial ring `k[x] = Algebra.adjoin k {x}` in `F` is the standard **affine model** of
-`F / k` attached to `x`: the coordinate ring of the part of the curve where `x` has no pole. This
-file shows that `R_x` has every property the affine-model API of
-`TauCeti/FieldTheory/FunctionField/AffineModel/` asks of a model, with no separability hypothesis
-on `F / k(x)`:
+of the polynomial ring $`k[x]` = {name}`Algebra.adjoin` $`k` $`\{x\}` in $`F` is the standard
+*affine model* of $`F / k` attached to $`x`: the coordinate ring of the part of the curve where $`x`
+has no pole. This file shows that $`R_x` has every property the affine-model API of
+TauCeti/FieldTheory/FunctionField/AffineModel/ asks of a model, with no separability hypothesis on
+$`F / k(x)`:
 
-* `R_x` is a Dedekind domain with fraction field `F`, and a finitely generated `k`-algebra;
-* its functions are exactly those whose poles are among the poles of `x`, that is, `R_x` is the
-  holomorphy ring of the places at which `x` is regular;
-* hence its finite chart consists of the places at which `x` has no pole, and those places are in
-  bijection with the height one primes of `R_x`.
+* $`R_x` is a Dedekind domain with fraction field $`F`, and a finitely generated $`k`-algebra;
+* its functions are exactly those whose poles are among the poles of $`x`, that is, $`R_x` is the
+  holomorphy ring of the places at which $`x` is regular;
+* hence its finite chart consists of the places at which $`x` has no pole, and those places are in
+  bijection with the height one primes of $`R_x`.
 
-The places missing from the finite chart are the poles of `x`, of which there are finitely many
-(`TauCeti.Place.finite_setOf_ord_neg`).
+The places missing from the finite chart are the poles of $`x`, of which there are finitely many
+({name}`TauCeti.Place.finite_setOf_ord_neg`).
 
 ## Main results
 
-* `TauCeti.isDedekindDomain_integralClosure_adjoin` and
-  `TauCeti.isFractionRing_integralClosure_adjoin`: `R_x` is a Dedekind domain, with fraction field
-  `F` when `x` is transcendental over `k` (for algebraic `x` it is the constant field).
-* `TauCeti.isDedekindDomain_holomorphyRing_setOf_mem` and
-  `TauCeti.finiteType_holomorphyRing_setOf_mem`: for every `x`, the holomorphy ring of the places
-  at which `x` is regular, which is `R_x`, is a Dedekind domain and a finitely generated
-  `k`-algebra. It is the affine model of `F` over `k[x]` when `x` is transcendental over `k`, and
-  collapses to the constant field `algebraicClosure k F` when `x` is algebraic. This is the form in
-  which it is a chart of the scheme of `F` in `TauCeti/AlgebraicGeometry/Curves/TwoChartModel/`.
-* `TauCeti.isDedekindDomain_holomorphyRing_compl` and `TauCeti.finiteType_holomorphyRing_compl`:
-  the ring of functions regular outside a finite set `T` of places is a finitely generated
-  Dedekind domain, since it is the holomorphy ring of a function `x` whose pole set is `T`
-  (`TauCeti.exists_setOf_mem_integers_eq_compl`).
-* `TauCeti.restrictScalars_integralClosure_adjoin_eq_holomorphyRing` and
-  `TauCeti.mem_integralClosure_adjoin_iff`: a function lies in `R_x` exactly when it is regular at
-  every place at which `x` is regular.
-* `TauCeti.isIntegral_map_holomorphyRing_setOf_mem`: a ring map out of `R_x` that sends the
-  constants and `x` to integral elements sends all of `R_x` to integral elements.
-* `TauCeti.Place.forall_algebraMap_mem_integers_integralClosure_adjoin_iff`: a place is finite on
-  `R_x` exactly when `x` has no pole there.
-* `TauCeti.integralClosureAdjoinHeightOneSpectrumEquiv`: the places at which `x` has no pole are in
-  bijection with the height one primes of `R_x`.
+* {forward}`TauCeti.isDedekindDomain_integralClosure_adjoin` and
+  {forward}`TauCeti.isFractionRing_integralClosure_adjoin`: $`R_x` is a Dedekind domain, with
+  fraction field $`F` when $`x` is transcendental over $`k` (for algebraic $`x` it is the constant
+  field).
+* {forward}`TauCeti.isDedekindDomain_holomorphyRing_setOf_mem` and
+  {forward}`TauCeti.finiteType_holomorphyRing_setOf_mem`: for every $`x`, the holomorphy ring of the
+  places at which $`x` is regular, which is $`R_x`, is a Dedekind domain and a finitely generated
+  $`k`-algebra. It is the affine model of $`F` over $`k[x]` when $`x` is transcendental over $`k`,
+  and collapses to the constant field $`\operatorname{algebraicClosure}(k, F)` when $`x` is
+  algebraic. This is the form in which it is a chart of the scheme of $`F` in
+  TauCeti/AlgebraicGeometry/Curves/TwoChartModel/.
+* {forward}`TauCeti.isDedekindDomain_holomorphyRing_compl` and
+  {forward}`TauCeti.finiteType_holomorphyRing_compl`: the ring of functions regular outside a finite
+  set $`T` of places is a finitely generated Dedekind domain, since it is the holomorphy ring of a
+  function $`x` whose pole set is $`T` ({name}`TauCeti.exists_setOf_mem_integers_eq_compl`).
+* {forward}`TauCeti.restrictScalars_integralClosure_adjoin_eq_holomorphyRing` and
+  {forward}`TauCeti.mem_integralClosure_adjoin_iff`: a function lies in $`R_x` exactly when it is
+  regular at every place at which $`x` is regular.
+* {forward}`TauCeti.isIntegral_map_holomorphyRing_setOf_mem`: a ring map out of $`R_x` that sends
+  the constants and $`x` to integral elements sends all of $`R_x` to integral elements.
+* {forward}`TauCeti.Place.forall_algebraMap_mem_integers_integralClosure_adjoin_iff`: a place is
+  finite on $`R_x` exactly when $`x` has no pole there.
+* {forward}`TauCeti.integralClosureAdjoinHeightOneSpectrumEquiv`: the places at which $`x` has no
+  pole are in bijection with the height one primes of $`R_x`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.2.
 -/
 
@@ -77,12 +82,12 @@ universe u v
 
 variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 
-/-! ### The finite chart of `R_x` -/
+/-! ### The finite chart of $`R_x` -/
 
 namespace Place
 
-/-- **The finite chart of `R_x`**: a place `P` is finite on the integral closure of `k[x]` in `F`
-exactly when `x` has no pole at `P`. -/
+/-- *The finite chart of $`R_x`*: a place {lean}`P` is finite on the integral closure of $`k[x]` in
+{lean}`F` exactly when {lean}`x` has no pole at {lean}`P`. -/
 @[simp]
 theorem forall_algebraMap_mem_integers_integralClosure_adjoin_iff (P : Place k F) {x : F} :
     (∀ a ∈ integralClosure (Algebra.adjoin k {x}) F, P.valuation a ≤ 1) ↔
@@ -97,12 +102,12 @@ theorem forall_algebraMap_mem_integers_integralClosure_adjoin_iff (P : Place k F
 
 end Place
 
-/-! ### `R_x` as a holomorphy ring -/
+/-! ### $`R_x` as a holomorphy ring -/
 
-/-- **`R_x` is the holomorphy ring of the places at which `x` is regular** (Stichtenoth,
-Section III.2): the integral closure of `k[x]` in `F` consists of the functions of `F` that are
-regular wherever `x` is. This is Stichtenoth's Theorem 3.2.6 for `k[x]`, whose functions are all
-regular at a place exactly when `x` is. -/
+/-- *$`R_x` is the holomorphy ring of the places at which {lean}`x` is regular* (Stichtenoth,
+Section III.2): the integral closure of $`k[x]` in {lean}`F` consists of the functions of {lean}`F`
+that are regular wherever {lean}`x` is. This is Stichtenoth's Theorem 3.2.6 for $`k[x]`, whose
+functions are all regular at a place exactly when {lean}`x` is. -/
 theorem restrictScalars_integralClosure_adjoin_eq_holomorphyRing (hF : IsFunctionField k F)
     (x : F) :
     (integralClosure (Algebra.adjoin k {x}) F).restrictScalars k =
@@ -112,8 +117,8 @@ theorem restrictScalars_integralClosure_adjoin_eq_holomorphyRing (hF : IsFunctio
   ext P
   exact P.adjoin_le_integers_iff
 
-/-- **A function is integral over `k[x]` exactly when its poles are among the poles of `x`**: it
-lies in `R_x` exactly when it is regular at every place at which `x` is regular. -/
+/-- *A function is integral over $`k[x]` exactly when its poles are among the poles of {lean}`x`*:
+it lies in $`R_x` exactly when it is regular at every place at which {lean}`x` is regular. -/
 theorem mem_integralClosure_adjoin_iff (hF : IsFunctionField k F) {x z : F} :
     z ∈ integralClosure (Algebra.adjoin k {x}) F ↔
       ∀ P : Place k F, x ∈ P.integers → z ∈ P.integers := by
@@ -121,10 +126,10 @@ theorem mem_integralClosure_adjoin_iff (hF : IsFunctionField k F) {x z : F} :
     restrictScalars_integralClosure_adjoin_eq_holomorphyRing hF, mem_holomorphyRing_iff]
   rfl
 
-/-- **A ring map out of `R_x` is integral wherever it is integral on `k[x]`**: if a ring
-homomorphism from the functions regular wherever `x` is sends the constants and `x` to elements
-integral over `R`, then it sends every such function to an element integral over `R`. These
-functions form the integral closure of `k[x]` in `F`. -/
+/-- *A ring map out of $`R_x` is integral wherever it is integral on $`k[x]`*: if a ring
+homomorphism from the functions regular wherever {lean}`x` is sends the constants and {lean}`x` to
+elements integral over {lean}`R`, then it sends every such function to an element integral over
+{lean}`R`. These functions form the integral closure of $`k[x]` in {lean}`F`. -/
 theorem isIntegral_map_holomorphyRing_setOf_mem (hF : IsFunctionField k F) {x : F}
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (φ : holomorphyRing {P : Place k F | x ∈ P.integers} →+* S)
@@ -159,7 +164,7 @@ theorem isIntegral_map_holomorphyRing_setOf_mem (hF : IsFunctionField k F) {x : 
       exact mul_mem hy' hw'
   exact isIntegral_trans _ (hz.map_of_comp_eq ((φ.comp ι.toRingHom).codRestrict _ hB) φ rfl)
 
-/-! ### `R_x` is an affine model -/
+/-! ### $`R_x` is an affine model -/
 
 section Model
 
@@ -167,9 +172,9 @@ variable {x : F}
 
 open _root_.IntermediateField.algebraAdjoinAdjoin
 
-/-- **`R_x` is a Dedekind domain**: the integral closure of `k[x]` in an algebraic function field
-`F`. No separability of `F / k(x)` is assumed. For `x` algebraic over `k` it is the constant field
-of `F`, a field. -/
+/-- *$`R_x` is a Dedekind domain*: the integral closure of $`k[x]` in an algebraic function field
+{lean}`F`. No separability of $`F / k(x)` is assumed. For {lean}`x` algebraic over {lean}`k` it is
+the constant field of {lean}`F`, a field. -/
 theorem isDedekindDomain_integralClosure_adjoin (hF : IsFunctionField k F) (x : F) :
     IsDedekindDomain (integralClosure (Algebra.adjoin k {x}) F) := by
   by_cases hx : IsAlgebraic k x
@@ -187,25 +192,26 @@ theorem isDedekindDomain_integralClosure_adjoin (hF : IsFunctionField k F) (x : 
       .of_surjective _ (Polynomial.algEquivOfTranscendental k x hx).surjective
     exact integralClosure.isDedekindDomain _ k⟮x⟯ F
 
-/-- **`F` is the field of fractions of `R_x`**, for `x ∈ F` transcendental over `k` in an
-algebraic function field `F`. -/
+/-- *{lean}`F` is the field of fractions of $`R_x`*, for $`x \in F` transcendental over {lean}`k` in
+an algebraic function field {lean}`F`. -/
 theorem isFractionRing_integralClosure_adjoin (hF : IsFunctionField k F)
     (hx : Transcendental k x) : IsFractionRing (integralClosure (Algebra.adjoin k {x}) F) F := by
   have : FiniteDimensional k⟮x⟯ F := hF.finiteDimensional_adjoin hx
   exact integralClosure.isFractionRing_of_finite_extension k⟮x⟯ F
 
-/-- **The functions regular wherever `x` is form a Dedekind domain**: for every `x` this holomorphy
-ring is `R_x` (`TauCeti.restrictScalars_integralClosure_adjoin_eq_holomorphyRing`), the affine
-model over `k[x]` when `x` is transcendental over `k`, and the constant field
-`algebraicClosure k F` when `x` is algebraic. -/
+/-- *The functions regular wherever {lean}`x` is form a Dedekind domain*: for every {lean}`x` this
+holomorphy ring is $`R_x`
+({name}`TauCeti.restrictScalars_integralClosure_adjoin_eq_holomorphyRing`), the affine model over
+$`k[x]` when {lean}`x` is transcendental over {lean}`k`, and the constant field
+{lean}`algebraicClosure k F` when {lean}`x` is algebraic. -/
 theorem isDedekindDomain_holomorphyRing_setOf_mem (hF : IsFunctionField k F) (x : F) :
     IsDedekindDomain (holomorphyRing {P : Place k F | x ∈ P.integers}) := by
   rw [← restrictScalars_integralClosure_adjoin_eq_holomorphyRing hF x]
   exact isDedekindDomain_integralClosure_adjoin hF x
 
-/-- **The functions regular wherever `x` is form a finitely generated `k`-algebra**: for every `x`
-this holomorphy ring is `R_x`. When `x` is algebraic over `k` it is the constant field
-`algebraicClosure k F`, which is a finite extension of `k`. -/
+/-- *The functions regular wherever {lean}`x` is form a finitely generated {lean}`k`-algebra*: for
+every {lean}`x` this holomorphy ring is $`R_x`. When {lean}`x` is algebraic over {lean}`k` it is the
+constant field {lean}`algebraicClosure k F`, which is a finite extension of {lean}`k`. -/
 theorem finiteType_holomorphyRing_setOf_mem (hF : IsFunctionField k F) (x : F) :
     Algebra.FiniteType k (holomorphyRing {P : Place k F | x ∈ P.integers}) := by
   by_cases hx : IsAlgebraic k x
@@ -221,30 +227,30 @@ end Model
 
 /-! ### Functions regular outside a finite set of places -/
 
-/-- **The ring of functions regular outside a finite set `T` of places is a Dedekind domain**: it
-is the holomorphy ring of a function `x` whose pole set is `T`. -/
+/-- *The ring of functions regular outside a finite set {lean}`T` of places is a Dedekind domain*:
+it is the holomorphy ring of a function $`x` whose pole set is {lean}`T`. -/
 theorem isDedekindDomain_holomorphyRing_compl (hF : IsFunctionField k F) {T : Set (Place k F)}
     (hT : T.Finite) : IsDedekindDomain (holomorphyRing Tᶜ) := by
   obtain ⟨x, hx⟩ := exists_setOf_mem_integers_eq_compl hF hT
   rw [← hx]
   exact isDedekindDomain_holomorphyRing_setOf_mem hF x
 
-/-- **The ring of functions regular outside a finite set `T` of places is a finitely generated
-`k`-algebra**: it is the holomorphy ring of a function `x` whose pole set is `T`. -/
+/-- *The ring of functions regular outside a finite set {lean}`T` of places is a finitely generated
+{lean}`k`-algebra*: it is the holomorphy ring of a function $`x` whose pole set is {lean}`T`. -/
 theorem finiteType_holomorphyRing_compl (hF : IsFunctionField k F) {T : Set (Place k F)}
     (hT : T.Finite) : Algebra.FiniteType k (holomorphyRing Tᶜ) := by
   obtain ⟨x, hx⟩ := exists_setOf_mem_integers_eq_compl hF hT
   rw [← hx]
   exact finiteType_holomorphyRing_setOf_mem hF x
 
-/-! ### Places and height one primes of `R_x` -/
+/-! ### Places and height one primes of $`R_x` -/
 
 section HeightOneSpectrum
 
 variable (x : F) [IsDedekindDomain (integralClosure (Algebra.adjoin k {x}) F)]
   [IsFractionRing (integralClosure (Algebra.adjoin k {x}) F) F]
 
-/-- **The places at which `x` has no pole are the height one primes of `R_x`** (Stichtenoth,
+/-- *The places at which {lean}`x` has no pole are the height one primes of $`R_x`* (Stichtenoth,
 Section III.2). -/
 noncomputable def integralClosureAdjoinHeightOneSpectrumEquiv :
     {P : Place k F // x ∈ P.integers} ≃

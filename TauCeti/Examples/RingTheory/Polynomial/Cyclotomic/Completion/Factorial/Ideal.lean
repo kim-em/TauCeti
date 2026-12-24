@@ -9,16 +9,18 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Idea
 
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Basic
 
+set_option doc.verso true
+
 /-!
 # The factorial ideals of the full cyclotomic completion: reference values
 
-The factorial ideal `H_{R,N}` at precision `N` is the kernel of the projection of the full
-cyclotomic completion to `R[q]/(P_{N-1})`. At precision `1` it is the whole ring, so the quotient
-is zero. At precision `2`, where `P_1 = 1 - q`, membership is the vanishing of the constant Taylor
-coefficient at the root `1` of `Φ_1`. Over `ℤ`, for `N ≥ 1`, `P_{N-1}` lies in `H_{ℤ,N}` but not
-in `H_{ℤ,N+1}`. At precision `3` the quotient equivalence keeps the residues of `q`, `q ^ 2` and
-`1 - q`; the last keeps its sign, since over `ℤ` the residues of `1 - q` and `q - 1` modulo `P_2`
-are distinct.
+The factorial ideal $`H_{R,N}` at precision $`N` is the kernel of the projection of the full
+cyclotomic completion to $`R[q]/(P_{N-1})`. At precision $`1` it is the whole ring, so the quotient
+is zero. At precision $`2`, where $`P_1 = 1 - q`, membership is the vanishing of the constant Taylor
+coefficient at the root $`1` of $`\Phi_1`. Over $`\mathbb{Z}`, for $`N \ge 1`, $`P_{N-1}` lies in
+$`H_{\mathbb{Z},N}` but not in $`H_{\mathbb{Z},N+1}`. At precision $`3` the quotient equivalence
+keeps the residues of $`q`, $`q^2` and $`1 - q`; the last keeps its sign, since over $`\mathbb{Z}`
+the residues of $`1 - q` and $`q - 1` modulo $`P_2` are distinct.
 -/
 
 public section

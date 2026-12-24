@@ -8,22 +8,25 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.FieldTheory.Finite.Trace
 import Mathlib.Data.Nat.ModEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing of the relative trace auxiliary polynomial
 
-In an extension of order `Q = q k` over a field of order `q`, the trace polynomial of a
-degree-`m` polynomial has degree `m k`. If `m` is coprime to `q`, its first `q` powers
-have distinct leading degrees modulo `Q`. Multiplying by polynomials of degree below `k`
-and powers of `X^Q` preserves this separation. This gives the nonvanishing step of
+In an extension of order $`Q = q^k` over a field of order $`q`, the trace polynomial of a
+degree-$`m` polynomial has degree $`m k`. If $`m` is coprime to $`q`, its first $`q` powers
+have distinct leading degrees modulo $`Q`. Multiplying by polynomials of degree below $`k`
+and powers of $`X^Q` preserves this separation. This gives the nonvanishing step of
 Stepanov interpolation for Artin–Schreier curves.
 
 ## References
 
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* W. M. Schmidt, *Zur Methode von Stepanov*, Acta Arith. 24 (1973), 347–367.
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* W. M. Schmidt, _Zur Methode von Stepanov_, Acta Arith. 24 (1973), 347–367.
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter I, pp. 3–37.
 -/
 
@@ -34,9 +37,9 @@ open scoped Polynomial
 
 namespace Polynomial
 
-/-- The Frobenius sum `∑ i ∈ range n, f ^ (q ^ i)`. For a finite field extension `E/F`,
-setting `q = |F|` and `n = [E : F]` gives the relative trace of each value of `f`
-(see `eval_frobeniusTracePoly`). -/
+/-- The Frobenius sum {lean}`∑ i ∈ range n, f ^ (q ^ i)`. For a finite field extension $`E/F`,
+setting $`q = |F|` and $`n = [E : F]` gives the relative trace of each value of {lean}`f`
+(see {forward}`eval_frobeniusTracePoly`). -/
 noncomputable def frobeniusTracePoly {R : Type*} [Semiring R] (q n : ℕ) (f : R[X]) : R[X] :=
   ∑ i ∈ range n, f ^ (q ^ i)
 
@@ -44,7 +47,7 @@ noncomputable def frobeniusTracePoly {R : Type*} [Semiring R] (q n : ℕ) (f : R
 @[simp] theorem frobeniusTracePoly_zero {R : Type*} [Semiring R] (q : ℕ) (f : R[X]) :
     frobeniusTracePoly q 0 f = 0 := by simp [frobeniusTracePoly]
 
-/-- Extending the Frobenius sum by one term adds the `q ^ n` power. -/
+/-- Extending the Frobenius sum by one term adds the $`q^n` power. -/
 theorem frobeniusTracePoly_succ {R : Type*} [Semiring R] (q n : ℕ) (f : R[X]) :
     frobeniusTracePoly q (n + 1) f = frobeniusTracePoly q n f + f ^ (q ^ n) := by
   rw [frobeniusTracePoly, sum_range_succ, frobeniusTracePoly]
@@ -56,8 +59,8 @@ theorem eval_frobeniusTracePoly {F E : Type*} [Field F] [Field E] [Finite E] [Al
       algebraMap F E (Algebra.trace F E (f.eval x)) := by
   simp only [frobeniusTracePoly, eval_finsetSum, eval_pow, FiniteField.algebraMap_trace_eq_sum_pow]
 
-/-- The Frobenius sum through the `q ^ n` power of `f` has natural degree `q ^ n * f.natDegree`
-when `1 < q` and the coefficients have no zero divisors. -/
+/-- The Frobenius sum through the $`q^n` power of {lean}`f` has natural degree
+{lean}`q ^ n * f.natDegree` when $`1 < q` and the coefficients have no zero divisors. -/
 theorem natDegree_frobeniusTracePoly_succ {R : Type*} [Semiring R] [NoZeroDivisors R] {q : ℕ}
     (hq : 1 < q) (n : ℕ) (f : R[X]) :
     (frobeniusTracePoly q (n + 1) f).natDegree = q ^ n * f.natDegree := by
@@ -74,7 +77,7 @@ theorem natDegree_frobeniusTracePoly_succ {R : Type*} [Semiring R] [NoZeroDiviso
     exact Nat.mul_lt_mul_of_pos_right (Nat.pow_lt_pow_right hq (Nat.lt_succ_self n))
       (Nat.pos_of_ne_zero hf)
 
-/-- The quotient by `k` records the leading block, then reduction modulo `q` recovers
+/-- The quotient by {lean}`k` records the leading block, then reduction modulo {lean}`q` recovers
 the index of the trace power. -/
 private theorem trace_block_injective {q k m i i' j j' r r' : ℕ}
     (hk : 0 < k) (hm : q.Coprime m) (hi : i < q) (hi' : i' < q)

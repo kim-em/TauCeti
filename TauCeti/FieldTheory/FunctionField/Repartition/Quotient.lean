@@ -6,93 +6,104 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Repartition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotients of the divisor filtration of the repartition space
 
-For two divisors `D ≤ E` of an algebraic function field `F / k`, the two steps `A_F(D)` and
-`A_F(E)` of the divisor filtration of the repartition space have a finite-dimensional quotient,
+For two divisors $`D \le E` of an algebraic function field $`F / k`, the two steps $`A_F(D)` and
+$`A_F(E)` of the divisor filtration of the repartition space have a finite-dimensional quotient,
 of dimension
 
-`dim_k (A_F(E) / A_F(D)) = deg E - deg D`
+$`\dim_k (A_F(E) / A_F(D)) = \deg E - \deg D`
 
-(`TauCeti.finrank_quotient_adeleFiltration`).  This is the global half of the local-to-global
-engine of Stichtenoth's Section I.5, whose local half — the dimension `(b - a) · deg P` of a
-quotient `𝔪_P^a / 𝔪_P^b` of two steps of the order filtration at a single place — is
-`TauCeti.Place.finrank_quotient_filtration`.  It is the linear-algebra input of Stichtenoth's
-Theorem 1.5.4, which identifies the index of specialty `i(D)` with `dim_k (A_F / (A_F(D) + F))`,
-and through it of the one-dimensionality of the space of Weil differentials and of the
-Riemann–Roch theorem.
+({forward}`TauCeti.finrank_quotient_adeleFiltration`). This is the global half of the
+local-to-global engine of Stichtenoth's Section I.5, whose local half — the dimension
+$`(b - a) \cdot \deg P` of a quotient $`\mathfrak{m}_P^a / \mathfrak{m}_P^b` of two steps of the
+order filtration at a single place — is {name}`TauCeti.Place.finrank_quotient_filtration`. It is the
+linear-algebra input of Stichtenoth's Theorem 1.5.4, which identifies the index of specialty $`i(D)`
+with $`\dim_k (A_F / (A_F(D) + F))`, and through it of the one-dimensionality of the space of Weil
+differentials and of the Riemann–Roch theorem.
 
-The two halves are joined one place at a time.  When `E - D` is supported at a single place `P`,
-reading a repartition off at `P` is an isomorphism
+The two halves are joined one place at a time.  When $`E - D` is supported at a single place $`P`,
+reading a repartition off at $`P` is an isomorphism
 
-`A_F(E) / A_F(D) ≃ₗ[k] 𝔪_P^(-E P) / 𝔪_P^(-D P)`
+$`A_F(E) / A_F(D) \simeq_{k} \mathfrak{m}_P^{-E P} / \mathfrak{m}_P^{-D P}` (as $`k`-linear spaces)
 
-(`TauCeti.adeleFiltrationQuotientEquiv`): its kernel is `A_F(D)` because away from `P` the two
-bounds agree, and it is surjective because a function prescribed at `P` and extended by zero
-elsewhere is a repartition bounded by `E`.  Running the same two arguments over a whole finite
-set `s` of places, one containing `supp (E - D)`, identifies
+({forward}`TauCeti.adeleFiltrationQuotientEquiv`): its kernel is $`A_F(D)` because away from $`P`
+the two bounds agree, and it is surjective because a function prescribed at $`P` and extended by
+zero elsewhere is a repartition bounded by $`E`. Running the same two arguments over a whole finite
+set $`s` of places, one containing $`\operatorname{supp}(E - D)`, identifies
 
-`A_F(E) / A_F(D) ≃ₗ[k] ⨁_{P ∈ s} 𝔪_P^(-E P) / 𝔪_P^(-D P)`
+$`A_F(E) / A_F(D) \simeq_{k} \bigoplus_{P \in s} \mathfrak{m}_P^{-E P} / \mathfrak{m}_P^{-D P}` (as
+$`k`-linear spaces)
 
-(`TauCeti.adeleFiltrationQuotientEquivPi`); at `s = supp (E - D)` this is the local-to-global
-identification of Section I.5.  The dimension count for a general pair `D ≤ E` is instead reached
-from the one-place case by walking up the finitely many places in the support of `E - D`, rank
-being additive along a tower of submodules (`TauCeti.rank_quotient_submoduleOf_tower`), which
-avoids having to sum the local dimensions.
+({forward}`TauCeti.adeleFiltrationQuotientEquivPi`); at $`s = \operatorname{supp}(E - D)` this is
+the local-to-global identification of Section I.5. The dimension count for a general pair $`D \le E`
+is instead reached from the one-place case by walking up the finitely many places in the support of
+$`E - D`, rank being additive along a tower of submodules
+({name}`TauCeti.rank_quotient_submoduleOf_tower`), which avoids having to sum the local dimensions.
 
 ## Main definitions
 
-* `TauCeti.localFiltrationQuotient`: the local quotient `𝔪_P^(-E P) / 𝔪_P^(-D P)` at a place `P`.
-* `TauCeti.adeleFiltrationEval`: evaluation of a repartition of `A_F(E)` at a place, landing in
-  the step `𝔪_P^(-E P)` of the order filtration there.
-* `TauCeti.adeleFiltrationLocalMap`: that evaluation, read modulo `𝔪_P^(-D P)`.
-* `TauCeti.adeleFiltrationQuotientEquiv`: the isomorphism
-  `A_F(E) / A_F(D) ≃ₗ[k] 𝔪_P^(-E P) / 𝔪_P^(-D P)` for `D` and `E` agreeing away from `P`.
-* `TauCeti.adeleFiltrationLocalMapPi`: the reduction read at every place of a finite set `s` at
-  once, and `TauCeti.adeleFiltrationQuotientLocalMapPi`: the same map descended to
-  `A_F(E) / A_F(D)`.
-* `TauCeti.adeleFiltrationQuotientEquivPi`: the isomorphism of `A_F(E) / A_F(D)` with the finite
-  direct sum of the local quotients over `s`, for any `s` containing `supp (E - D)`.
+* {forward}`TauCeti.localFiltrationQuotient`: the local quotient
+  $`\mathfrak{m}_P^{-E P} / \mathfrak{m}_P^{-D P}` at a place $`P`.
+* {forward}`TauCeti.adeleFiltrationEval`: evaluation of a repartition of $`A_F(E)` at a place,
+  landing in the step $`\mathfrak{m}_P^{-E P}` of the order filtration there.
+* {forward}`TauCeti.adeleFiltrationLocalMap`: that evaluation, read modulo $`\mathfrak{m}_P^{-D P}`.
+* {forward}`TauCeti.adeleFiltrationQuotientEquiv`: the isomorphism
+  $`A_F(E) / A_F(D) \simeq_{k} \mathfrak{m}_P^{-E P} / \mathfrak{m}_P^{-D P}` (as $`k`-linear
+  spaces) for $`D` and $`E` agreeing away from $`P`.
+* {forward}`TauCeti.adeleFiltrationLocalMapPi`: the reduction read at every place of a finite set
+  $`s` at once, and {forward}`TauCeti.adeleFiltrationQuotientLocalMapPi`: the same map descended to
+  $`A_F(E) / A_F(D)`.
+* {forward}`TauCeti.adeleFiltrationQuotientEquivPi`: the isomorphism of $`A_F(E) / A_F(D)` with the
+  finite direct sum of the local quotients over $`s`, for any $`s` containing
+  $`\operatorname{supp}(E - D)`.
 
 ## Main results
 
-* `TauCeti.ker_adeleFiltrationLocalMap` and `TauCeti.adeleFiltrationLocalMap_surjective`: the
-  local map has kernel `A_F(D)` — when the two divisors agree away from `P` — and is always
-  surjective.
-* `TauCeti.ker_adeleFiltrationLocalMapPi` and `TauCeti.adeleFiltrationLocalMapPi_surjective`: the
-  same two facts for the reduction over `s` — the kernel as soon as `s` contains
-  `supp (E - D)`, the surjectivity for any `s`.
-* `TauCeti.rank_quotient_adeleFiltration`: the rank form of the dimension formula, whose
+* {forward}`TauCeti.ker_adeleFiltrationLocalMap` and
+  {forward}`TauCeti.adeleFiltrationLocalMap_surjective`: the local map has kernel $`A_F(D)` — when
+  the two divisors agree away from $`P` — and is always surjective.
+* {forward}`TauCeti.ker_adeleFiltrationLocalMapPi` and
+  {forward}`TauCeti.adeleFiltrationLocalMapPi_surjective`: the same two facts for the reduction over
+  $`s` — the kernel as soon as $`s` contains $`\operatorname{supp}(E - D)`, the surjectivity for any
+  $`s`.
+* {forward}`TauCeti.rank_quotient_adeleFiltration`: the rank form of the dimension formula, whose
   natural-number right-hand side carries the finiteness with it.
-* `TauCeti.finiteDimensional_quotient_adeleFiltration`: the quotient is finite-dimensional.
-* `TauCeti.finrank_quotient_adeleFiltration`: `dim_k (A_F(E) / A_F(D)) = deg E - deg D`.
+* {forward}`TauCeti.finiteDimensional_quotient_adeleFiltration`: the quotient is finite-dimensional.
+* {forward}`TauCeti.finrank_quotient_adeleFiltration`:
+  $`\dim_k (A_F(E) / A_F(D)) = \deg E - \deg D`.
 
 ## Implementation notes
 
-Relative quotients are spelled with `Submodule.submoduleOf`, as in
-`TauCeti.Place.finrank_quotient_filtration` and `TauCeti.rank_quotient_submoduleOf_tower`:
-`A_F(D).submoduleOf (A_F(E))` is the trace of `A_F(D)` on `A_F(E)`, which needs no inclusion
-`A_F(D) ≤ A_F(E)` to make sense.  That is why the isomorphism above asks only that the two
-divisors agree away from `P`, and not that `D ≤ E`; the dimension count does need `D ≤ E`, since
-`(b - a) · deg P` is not the dimension of the trivial quotient obtained when `b < a`.
+Relative quotients are spelled with {name}`Submodule.submoduleOf`, as in
+{name}`TauCeti.Place.finrank_quotient_filtration` and
+{name}`TauCeti.rank_quotient_submoduleOf_tower`: {name}`Submodule.submoduleOf` applied to $`A_F(D)`
+and $`A_F(E)` is the trace of $`A_F(D)` on $`A_F(E)`, which needs no inclusion
+$`A_F(D) \le A_F(E)` to make sense. That is why the isomorphism above asks only that the two
+divisors agree away from $`P`, and not that $`D \le E`; the dimension count does
+need $`D \le E`, since $`(b - a) \cdot \deg P` is not the dimension of the trivial quotient
+obtained when $`b < a`.
 
-Mathlib has no `mem_submoduleOf` lemma.  Since `Submodule.submoduleOf` is by definition a comap
-along the inclusion, membership in it *is* `Submodule.mem_comap`, which the proofs below cite in
-a `show`.
+Mathlib has no {name (full := Submodule.mem_submoduleOf)}`mem_submoduleOf` lemma. Since
+{name}`Submodule.submoduleOf` is by definition a comap along the inclusion, membership in it _is_
+{name}`Submodule.mem_comap`, which the proofs below cite in a {tactic}`show`.
 
-`TauCeti.adeleFiltrationQuotientEquivPi` descends to the quotient one factor at a time, as a
-`LinearMap.pi` of `Submodule.liftQ`s, and is then turned into an equivalence by
-`LinearEquiv.ofBijective`.  The direct route — `Submodule.liftQ` or
-`LinearMap.quotKerEquivOfSurjective` applied to `TauCeti.adeleFiltrationLocalMapPi` itself —
-elaborates a `LinearMap` whose codomain is a product of quotients, and the unifier does not
-finish that within the heartbeat limit; descending factorwise keeps every quotient it meets a
-single one.
+{forward}`TauCeti.adeleFiltrationQuotientEquivPi` descends to the quotient one factor at a time, as
+a {name}`LinearMap.pi` of {name}`Submodule.liftQ`s, and is then turned into an equivalence by
+{name}`LinearEquiv.ofBijective`. The direct route — {name}`Submodule.liftQ` or
+{name}`LinearMap.quotKerEquivOfSurjective` applied to {forward}`TauCeti.adeleFiltrationLocalMapPi`
+itself — elaborates a {name}`LinearMap` whose codomain is a product of quotients, and the unifier
+does not finish that within the heartbeat limit; descending factorwise keeps every quotient it meets
+a single one.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5.
 -/
 
@@ -106,16 +117,17 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- The local quotient at a place `P` attached to two divisors `D` and `E`: the quotient
-`𝔪_P^(-E P) / 𝔪_P^(-D P)` of two steps of the order filtration of `F` at `P`.  Its dimension over
-`k` is `(E P - D P) · deg P` when `D P ≤ E P` (`TauCeti.Place.finrank_quotient_filtration`). -/
+/-- The local quotient at a place {lean}`P` attached to two divisors {lean}`D` and {lean}`E`: the
+quotient $`\mathfrak{m}_P^{-E P} / \mathfrak{m}_P^{-D P}` of two steps of the order filtration of
+{lean}`F` at {lean}`P`. Its dimension over {lean}`k` is $`(E P - D P) \cdot \deg P` when
+{lean}`D P ≤ E P` ({name}`TauCeti.Place.finrank_quotient_filtration`). -/
 noncomputable abbrev localFiltrationQuotient (D E : Divisor k F) (P : Place k F) : Type _ :=
   ↥(P.filtration (-E.coeff P)) ⧸
     (P.filtration (-D.coeff P)).submoduleOf (P.filtration (-E.coeff P))
 
-/-- Evaluation at a place `P` of the repartitions bounded by `E`: a repartition of `A_F(E)` has
-pole order at most `E P` at `P`, so its `P`-th entry lies in the step `𝔪_P^(-E P)` of the order
-filtration of `F` at `P`. -/
+/-- Evaluation at a place {lean}`P` of the repartitions bounded by {lean}`E`: a repartition of
+$`A_F(E)` has pole order at most {lean}`E P` at {lean}`P`, so its {lean}`P`-th entry lies in the
+step $`\mathfrak{m}_P^{-E P}` of the order filtration of {lean}`F` at {lean}`P`. -/
 noncomputable def adeleFiltrationEval (E : Divisor k F) (P : Place k F) :
     adeleFiltration E →ₗ[k] P.filtration (-E.coeff P) :=
   LinearMap.codRestrict _ ((LinearMap.proj P).comp (adeleFiltration E).subtype) fun a ↦ by
@@ -127,9 +139,10 @@ theorem coe_adeleFiltrationEval (E : Divisor k F) (P : Place k F) (a : adeleFilt
     (adeleFiltrationEval E P a : F) = (a : Place k F → F) P :=
   (rfl)
 
-/-- Reading a repartition of `A_F(E)` at the place `P` modulo `𝔪_P^(-D P)`, that is, modulo the
-bound that `A_F(D)` imposes there.  When `D` and `E` agree away from `P` this map is exactly the
-projection of `A_F(E)` onto `A_F(E) / A_F(D)`, which is `TauCeti.adeleFiltrationQuotientEquiv`. -/
+/-- Reading a repartition of $`A_F(E)` at the place {lean}`P` modulo $`\mathfrak{m}_P^{-D P}`, that
+is, modulo the bound that $`A_F(D)` imposes there. When {lean}`D` and {lean}`E` agree away from
+{lean}`P` this map is exactly the projection of $`A_F(E)` onto $`A_F(E) / A_F(D)`, which is
+{forward}`TauCeti.adeleFiltrationQuotientEquiv`. -/
 noncomputable def adeleFiltrationLocalMap (D E : Divisor k F) (P : Place k F) :
     adeleFiltration E →ₗ[k] localFiltrationQuotient D E P :=
   ((P.filtration (-D.coeff P)).submoduleOf (P.filtration (-E.coeff P))).mkQ.comp
@@ -141,7 +154,8 @@ theorem adeleFiltrationLocalMap_apply (D E : Divisor k F) (P : Place k F)
     adeleFiltrationLocalMap D E P a = Submodule.Quotient.mk (adeleFiltrationEval E P a) :=
   (rfl)
 
-/-- The local reduction at `P` vanishes exactly when the bound that `D` imposes at `P` holds. -/
+/-- The local reduction at {lean}`P` vanishes exactly when the bound that {lean}`D` imposes at
+{lean}`P` holds. -/
 theorem adeleFiltrationLocalMap_eq_zero_iff (D E : Divisor k F) (P : Place k F)
     (a : adeleFiltration E) :
     adeleFiltrationLocalMap D E P a = 0 ↔
@@ -152,9 +166,9 @@ theorem adeleFiltrationLocalMap_eq_zero_iff (D E : Divisor k F) (P : Place k F)
       ((a : Place k F → F) P ∈ P.filtration (-D.coeff P)) from Submodule.mem_comap,
     Place.mem_filtration_iff, neg_neg]
 
-/-- **The kernel of the local reduction at `P`** is the trace of `A_F(D)` on `A_F(E)`, as soon as
-the two divisors agree away from `P`: at every other place the bound imposed by `D` is the bound
-imposed by `E`, which every element of `A_F(E)` satisfies already. -/
+/-- *The kernel of the local reduction at {lean}`P`* is the trace of $`A_F(D)` on $`A_F(E)`, as soon
+as the two divisors agree away from {lean}`P`: at every other place the bound imposed by {lean}`D`
+is the bound imposed by {lean}`E`, which every element of $`A_F(E)` satisfies already. -/
 theorem ker_adeleFiltrationLocalMap {D E : Divisor k F} {P : Place k F}
     (hoff : ∀ Q, Q ≠ P → D.coeff Q = E.coeff Q) :
     LinearMap.ker (adeleFiltrationLocalMap D E P) =
@@ -170,8 +184,8 @@ theorem ker_adeleFiltrationLocalMap {D E : Divisor k F} {P : Place k F}
   · rw [hoff Q hQ]
     exact mem_adeleFiltration_iff.mp a.property Q
 
-/-- **The local reduction at `P` is surjective**: a function with pole order at most `E P` at `P`,
-extended by zero at every other place, is a repartition bounded by `E`. -/
+/-- *The local reduction at {lean}`P` is surjective*: a function with pole order at most {lean}`E P`
+at {lean}`P`, extended by zero at every other place, is a repartition bounded by {lean}`E`. -/
 theorem adeleFiltrationLocalMap_surjective (D E : Divisor k F) (P : Place k F) :
     Function.Surjective (adeleFiltrationLocalMap D E P) := by
   classical
@@ -186,10 +200,10 @@ theorem adeleFiltrationLocalMap_surjective (D E : Divisor k F) (P : Place k F) :
   · rw [adeleFiltrationLocalMap_apply]
     exact congrArg _ (Subtype.ext (ite_eq_left rfl))
 
-/-- **The local-to-global step**: for two divisors agreeing away from a place `P`, reading a
-repartition off at `P` identifies `A_F(E) / A_F(D)` with the local quotient
-`𝔪_P^(-E P) / 𝔪_P^(-D P)`.  This is the one-place case of Stichtenoth's computation of the
-quotients of the divisor filtration in Section I.5. -/
+/-- *The local-to-global step*: for two divisors agreeing away from a place {lean}`P`, reading a
+repartition off at {lean}`P` identifies $`A_F(E) / A_F(D)` with the local quotient
+$`\mathfrak{m}_P^{-E P} / \mathfrak{m}_P^{-D P}`. This is the one-place case of Stichtenoth's
+computation of the quotients of the divisor filtration in Section I.5. -/
 noncomputable def adeleFiltrationQuotientEquiv {D E : Divisor k F} {P : Place k F}
     (hoff : ∀ Q, Q ≠ P → D.coeff Q = E.coeff Q) :
     (↥(adeleFiltration E) ⧸ (adeleFiltration D).submoduleOf (adeleFiltration E)) ≃ₗ[k]
@@ -206,9 +220,9 @@ theorem adeleFiltrationQuotientEquiv_mk {D E : Divisor k F} {P : Place k F}
   simp only [adeleFiltrationQuotientEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk]
 
-/-- Reading a repartition of `A_F(E)` at each place of a finite set `s` of places, each entry
-taken modulo the bound that `A_F(D)` imposes there.  The index set being finite, the target is
-the direct sum of the local quotients over `s`. -/
+/-- Reading a repartition of $`A_F(E)` at each place of a finite set {lean}`s` of places, each entry
+taken modulo the bound that $`A_F(D)` imposes there.  The index set being finite, the target is
+the direct sum of the local quotients over {lean}`s`. -/
 noncomputable def adeleFiltrationLocalMapPi (D E : Divisor k F) (s : Finset (Place k F)) :
     adeleFiltration E →ₗ[k] ∀ P : ↥s, localFiltrationQuotient D E ↑P :=
   LinearMap.pi fun P ↦ adeleFiltrationLocalMap D E ↑P
@@ -219,9 +233,10 @@ theorem adeleFiltrationLocalMapPi_apply (D E : Divisor k F) (s : Finset (Place k
     adeleFiltrationLocalMapPi D E s a P = adeleFiltrationLocalMap D E ↑P a :=
   LinearMap.pi_apply _ _ _
 
-/-- **The kernel of the place-by-place reduction over `s`** is the trace of `A_F(D)` on `A_F(E)`,
-as soon as `s` contains the support of `E - D`: at every place outside that support the bound
-imposed by `D` is the bound imposed by `E`, which every element of `A_F(E)` satisfies already. -/
+/-- *The kernel of the place-by-place reduction over {lean}`s`* is the trace of $`A_F(D)` on
+$`A_F(E)`, as soon as {lean}`s` contains the support of $`E - D`: at every place outside that
+support the bound imposed by {lean}`D` is the bound imposed by {lean}`E`, which every element of
+$`A_F(E)` satisfies already. -/
 theorem ker_adeleFiltrationLocalMapPi {D E : Divisor k F} {s : Finset (Place k F)}
     (hs : (E - D).support ⊆ s) :
     LinearMap.ker (adeleFiltrationLocalMapPi D E s) =
@@ -245,8 +260,8 @@ theorem ker_adeleFiltrationLocalMapPi {D E : Divisor k F} {s : Finset (Place k F
     rw [hQD]
     exact mem_adeleFiltration_iff.mp a.property Q
 
-/-- **The place-by-place reduction over `s` is surjective**: entries prescribed at the finitely
-many places of `s`, extended by zero elsewhere, form a repartition bounded by `E`. -/
+/-- *The place-by-place reduction over {lean}`s` is surjective*: entries prescribed at the finitely
+many places of {lean}`s`, extended by zero elsewhere, form a repartition bounded by {lean}`E`. -/
 theorem adeleFiltrationLocalMapPi_surjective (D E : Divisor k F) (s : Finset (Place k F)) :
     Function.Surjective (adeleFiltrationLocalMapPi D E s) := by
   classical
@@ -263,9 +278,9 @@ theorem adeleFiltrationLocalMapPi_surjective (D E : Divisor k F) (s : Finset (Pl
     rw [coe_adeleFiltrationEval]
     exact dite_eq_left P.property
 
-/-- The place-by-place reduction over `s`, descended to the quotient `A_F(E) / A_F(D)`: it is
-well defined because a repartition bounded by `D` satisfies the bound `D` imposes at every place,
-so reduces to zero there. -/
+/-- The place-by-place reduction over {lean}`s`, descended to the quotient $`A_F(E) / A_F(D)`: it is
+well defined because a repartition bounded by {lean}`D` satisfies the bound {lean}`D` imposes at
+every place, so reduces to zero there. -/
 noncomputable def adeleFiltrationQuotientLocalMapPi (D E : Divisor k F)
     (s : Finset (Place k F)) :
     (↥(adeleFiltration E) ⧸ (adeleFiltration D).submoduleOf (adeleFiltration E)) →ₗ[k]
@@ -283,9 +298,9 @@ theorem adeleFiltrationQuotientLocalMapPi_mk (D E : Divisor k F) (s : Finset (Pl
       adeleFiltrationLocalMap D E ↑P a := by
   simp only [adeleFiltrationQuotientLocalMapPi, LinearMap.pi_apply, Submodule.liftQ_apply]
 
-/-- The descended place-by-place reduction is bijective as soon as `s` contains the support of
-`E - D`: injective by `TauCeti.ker_adeleFiltrationLocalMapPi`, surjective by
-`TauCeti.adeleFiltrationLocalMapPi_surjective`. -/
+/-- The descended place-by-place reduction is bijective as soon as {lean}`s` contains the support of
+$`E - D`: injective by {name}`TauCeti.ker_adeleFiltrationLocalMapPi`, surjective by
+{name}`TauCeti.adeleFiltrationLocalMapPi_surjective`. -/
 theorem adeleFiltrationQuotientLocalMapPi_bijective {D E : Divisor k F} {s : Finset (Place k F)}
     (hs : (E - D).support ⊆ s) :
     Function.Bijective (adeleFiltrationQuotientLocalMapPi D E s) := by
@@ -303,16 +318,17 @@ theorem adeleFiltrationQuotientLocalMapPi_bijective {D E : Divisor k F} {s : Fin
     exact ⟨Submodule.Quotient.mk a, funext fun P ↦ by
       rw [adeleFiltrationQuotientLocalMapPi_mk, ← adeleFiltrationLocalMapPi_apply, ha]⟩
 
-/-- **The local-to-global identification** (Stichtenoth, Section I.5): whenever a finite set `s`
-of places contains the support of `E - D`, reading a repartition of `A_F(E)` off at each place of
-`s` identifies
+/-- *The local-to-global identification* (Stichtenoth, Section I.5): whenever a finite set {lean}`s`
+of places contains the support of $`E - D`, reading a repartition of $`A_F(E)` off at each place of
+{lean}`s` identifies
 
-`A_F(E) / A_F(D) ≃ₗ[k] ⨁_{P ∈ s} 𝔪_P^(-E P) / 𝔪_P^(-D P)`,
+$`A_F(E) / A_F(D) \simeq_{k} \bigoplus_{P \in s} \mathfrak{m}_P^{-E P} / \mathfrak{m}_P^{-D P}` (as
+$`k`-linear spaces),
 
-the index set `s` being finite, so that the product below *is* that direct sum.  The smallest
-choice, and the one the local-to-global engine is usually stated with, is `s = supp (E - D)`; its
-`P`-th component is `TauCeti.adeleFiltrationLocalMap`
-(`TauCeti.adeleFiltrationQuotientEquivPi_mk`). -/
+the index set {lean}`s` being finite, so that the product below _is_ that direct sum. The smallest
+choice, and the one the local-to-global engine is usually stated with, is
+$`s = \operatorname{supp}(E - D)`; its $`P`-th component is {name}`TauCeti.adeleFiltrationLocalMap`
+({forward}`TauCeti.adeleFiltrationQuotientEquivPi_mk`). -/
 noncomputable def adeleFiltrationQuotientEquivPi {D E : Divisor k F} {s : Finset (Place k F)}
     (hs : (E - D).support ⊆ s) :
     (↥(adeleFiltration E) ⧸ (adeleFiltration D).submoduleOf (adeleFiltration E)) ≃ₗ[k]
@@ -333,9 +349,10 @@ section Rank
 variable (hF : IsFunctionField k F)
 include hF
 
-/-- The one-place case of the dimension formula, at the level of `Module.rank`: two divisors
-`D ≤ E` agreeing away from `P` have `rank_k (A_F(E) / A_F(D)) = deg E - deg D`, the difference of
-the degrees being `(E P - D P) · deg P`. -/
+/-- The one-place case of the dimension formula, at the level of {name}`Module.rank`: two divisors
+$`D \le E` agreeing away from {lean}`P` have
+$`\operatorname{rank}_k (A_F(E) / A_F(D)) = \deg E - \deg D`, the difference of the degrees being
+$`(E P - D P) \cdot \deg P`. -/
 private lemma rank_quotient_adeleFiltration_of_eq_off {D E : Divisor k F} {P : Place k F}
     (hDE : D ≤ E) (hoff : ∀ Q, Q ≠ P → D.coeff Q = E.coeff Q) :
     Module.rank k
@@ -417,11 +434,11 @@ private lemma rank_quotient_adeleFiltration_aux :
     congr 1
     omega
 
-/-- **The rank of a quotient of the divisor filtration of the repartition space**
-(Stichtenoth, Section I.5): for `D ≤ E`, the quotient `A_F(E) / A_F(D)` has rank `deg E - deg D`
-over `k`.  The right-hand side is a natural number, so the statement carries the
+/-- *The rank of a quotient of the divisor filtration of the repartition space* (Stichtenoth,
+Section I.5): for $`D \le E`, the quotient $`A_F(E) / A_F(D)` has rank $`\deg E - \deg D` over
+{lean}`k`. The right-hand side is a natural number, so the statement carries the
 finite-dimensionality of the quotient with it
-(`TauCeti.finiteDimensional_quotient_adeleFiltration`). -/
+({forward}`TauCeti.finiteDimensional_quotient_adeleFiltration`). -/
 theorem rank_quotient_adeleFiltration {D E : Divisor k F} (h : D ≤ E) :
     Module.rank k
         (↥(adeleFiltration E) ⧸ (adeleFiltration D).submoduleOf (adeleFiltration E)) =
@@ -437,16 +454,16 @@ theorem finiteDimensional_quotient_adeleFiltration {D E : Divisor k F} (h : D �
   rw [rank_quotient_adeleFiltration hF h]
   exact Cardinal.natCast_lt_aleph0
 
-/-- **The dimension of a quotient of the divisor filtration of the repartition space**
-(Stichtenoth, Section I.5): for `D ≤ E`,
+/-- *The dimension of a quotient of the divisor filtration of the repartition space*
+(Stichtenoth, Section I.5): for $`D \le E`,
 
-`dim_k (A_F(E) / A_F(D)) = deg E - deg D`.
+$`\dim_k (A_F(E) / A_F(D)) = \deg E - \deg D`.
 
 This is one of the two linear-algebra inputs to the later computation of the index of specialty,
-the other being the diagonal-intersection lemma `F ∩ A_F(D) = L(D)`
-(`TauCeti.diagonalRepartitions_inf_adeleFiltration`).  Turning the two into
-`i(D) = dim_k (A_F / (A_F(D) + F))` still needs the exact sequence relating `L(E)/L(D)`,
-`A_F(E)/A_F(D)` and the cokernels of `A_F(D) + F → A_F`, which is not established here. -/
+the other being the diagonal-intersection lemma $`F \cap A_F(D) = L(D)`
+({name}`TauCeti.diagonalRepartitions_inf_adeleFiltration`).  Turning the two into
+$`i(D) = \dim_k (A_F / (A_F(D) + F))` still needs the exact sequence relating $`L(E)/L(D)`,
+$`A_F(E)/A_F(D)` and the cokernels of $`A_F(D) + F \to A_F`, which is not established here. -/
 theorem finrank_quotient_adeleFiltration {D E : Divisor k F} (h : D ≤ E) :
     (Module.finrank k
         (↥(adeleFiltration E) ⧸ (adeleFiltration D).submoduleOf (adeleFiltration E)) : ℤ) =

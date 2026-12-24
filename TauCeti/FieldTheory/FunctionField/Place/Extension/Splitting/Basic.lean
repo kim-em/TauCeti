@@ -7,47 +7,50 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Galois
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Places that split completely in an extension of function fields
 
-Let `F' / k'` be a finite extension of `F / k`. A place `P` of `F / k` **splits completely**
-when it has `[F' : F]` distinct extensions to `F' / k'`, the largest number allowed by the
-fundamental inequality. This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed.,
+Let $`F' / k'` be a finite extension of $`F / k`. A place $`P` of $`F / k` *splits completely*
+when it has $`[F' : F]` distinct extensions to $`F' / k'`, the largest number allowed by the
+fundamental inequality. This is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed.,
 Definition 3.1.13.
 
 For a separable extension, the fundamental identity
 
-`sum_{P' | P} e(P' | P) * f(P' | P) = [F' : F]`
+$`\sum_{P' \mid P} e(P' \mid P) \cdot f(P' \mid P) = [F' : F]`
 
-shows that complete splitting is equivalent to every place above `P` having ramification index
+shows that complete splitting is equivalent to every place above $`P` having ramification index
 and relative degree both equal to one. In the Galois case these invariants are constant on the
-fibre, so it is enough to check either one place above `P`. Equivalently, the decomposition group
+fibre, so it is enough to check either one place above $`P`. Equivalently, the decomposition group
 of such a place is trivial.
 
 ## Main definitions
 
-* `TauCeti.Place.IsSplitCompletely`: a place has `[F' : F]` extensions.
+* {forward}`TauCeti.Place.IsSplitCompletely`: a place has $`[F' : F]` extensions.
 
 ## Main results
 
-* `TauCeti.Place.isSplitCompletely_iff_forall_ramificationIdx_eq_one_and_relativeDegree_eq_one`:
+* {forward}`TauCeti.Place.isSplitCompletely_iff_forall_ramificationIdx_eq_one_and_relativeDegree_eq_one`:
   the non-Galois characterization by trivial ramification and residue extensions.
-* `TauCeti.Place.isSplitCompletely_iff_ramificationIdx_eq_one_and_relativeDegree_eq_one`:
+* {forward}`TauCeti.Place.isSplitCompletely_iff_ramificationIdx_eq_one_and_relativeDegree_eq_one`:
   in a Galois extension it is enough to test one place in the fibre.
-* `TauCeti.Place.isSplitCompletely_iff_decompositionSubgroup_eq_bot`: in a Galois extension,
-  complete splitting is equivalent to a trivial decomposition group.
+* {forward}`TauCeti.Place.isSplitCompletely_iff_decompositionSubgroup_eq_bot`: in a Galois
+  extension, complete splitting is equivalent to a trivial decomposition group.
 
 ## Provenance
 
 The orbit--stabilizer proof of the Galois criterion follows the existing number-field analogue
-`NumberField.ncard_primesOver_eq_finrank_iff_stabilizer_eq_bot` in
-`TauCeti/NumberTheory/NumberField/SplitsCompletely/Basic.lean`. The non-Galois criterion is proved
-directly from the function-field fundamental identity.
+{name (scope := "TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic")}`NumberField.ncard_primesOver_eq_finrank_iff_stabilizer_eq_bot`
+in {module -checked}`TauCeti.NumberTheory.NumberField.SplitsCompletely.Basic`. The non-Galois
+criterion is proved directly from the function-field fundamental identity.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Sections III.1 and III.7.
 -/
 
@@ -67,9 +70,9 @@ variable [Algebra k k'] [Algebra k F] [Algebra k' F'] [Algebra F F'] [Algebra k 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable [Algebra.IsIntegral F F']
 
-/-- A place `P` of `F / k` **splits completely** in `F' / k'` if it has `[F' : F]`
-distinct extensions to `F' / k'` (Stichtenoth, Definition 3.1.13). This is the maximal possible
-cardinality by `TauCeti.Place.ncard_setOf_restrict_eq_le_finrank`. -/
+/-- A place {lean}`P` of $`F / k` *splits completely* in $`F' / k'` if it has $`[F' : F]`
+distinct extensions to $`F' / k'` (Stichtenoth, Definition 3.1.13). This is the maximal possible
+cardinality by {name}`TauCeti.Place.ncard_setOf_restrict_eq_le_finrank`. -/
 def IsSplitCompletely (P : Place k F) : Prop :=
   FiniteDimensional F F' ∧
     {P' : Place k' F' | P'.restrict k F = P}.ncard = Module.finrank F F'
@@ -159,11 +162,11 @@ section FundamentalIdentity
 
 variable [Algebra.IsIntegral k k'] [Algebra.IsSeparable F F']
 
-/-- **Complete splitting is equivalent to trivial ramification and residue extensions at every
-place above `P`** (Stichtenoth, Definition 3.1.13 and Theorem 3.1.11).
+/-- *Complete splitting is equivalent to trivial ramification and residue extensions at every
+place above {lean}`P`* (Stichtenoth, Definition 3.1.13 and Theorem 3.1.11).
 
-No Galois hypothesis is needed: if the number of summands in the fundamental identity already
-equals `[F' : F]`, then every positive summand `e(P' | P) * f(P' | P)` must equal one. -/
+No Galois hypothesis is needed: if the number of summands in the fundamental identity already equals
+$`[F' : F]`, then every positive summand $`e(P' \mid P) \cdot f(P' \mid P)` must equal one. -/
 theorem isSplitCompletely_iff_forall_ramificationIdx_eq_one_and_relativeDegree_eq_one
     (P : Place k F) :
     P.IsSplitCompletely (k' := k') (F' := F') ↔
@@ -194,8 +197,8 @@ section Galois
 
 variable [IsGalois F F']
 
-/-- **In a finite Galois extension, one place detects complete splitting** (Stichtenoth,
-Corollary 3.7.2): the place below `P'` splits completely exactly when the common ramification
+/-- *In a finite Galois extension, one place detects complete splitting* (Stichtenoth,
+Corollary 3.7.2): the place below {lean}`P'` splits completely exactly when the common ramification
 index and relative degree on its fibre are both one. -/
 theorem isSplitCompletely_iff_ramificationIdx_eq_one_and_relativeDegree_eq_one
     (P' : Place k F') :
@@ -206,8 +209,8 @@ theorem isSplitCompletely_iff_ramificationIdx_eq_one_and_relativeDegree_eq_one
   rw [ramificationIdx_eq_of_restrict_eq hQ, relativeDegree_eq_of_restrict_eq hQ]
   exact h
 
-/-- **Complete splitting is equivalent to a trivial stabilizer** in a finite Galois extension.
-The fibre of restriction is the orbit of `P'`, so this is the orbit--stabilizer form of complete
+/-- *Complete splitting is equivalent to a trivial stabilizer* in a finite Galois extension. The
+fibre of restriction is the orbit of {lean}`P'`, so this is the orbit--stabilizer form of complete
 splitting. -/
 theorem isSplitCompletely_iff_stabilizer_eq_bot (P' : Place k F') :
     (P'.restrict k F).IsSplitCompletely (k' := k) (F' := F') ↔
@@ -226,7 +229,7 @@ theorem isSplitCompletely_iff_stabilizer_eq_bot (P' : Place k F') :
     rw [isSplitCompletely_def]
     simpa using hkey
 
-/-- **Complete splitting is equivalent to a trivial decomposition group** in a finite Galois
+/-- *Complete splitting is equivalent to a trivial decomposition group* in a finite Galois
 extension (Stichtenoth, Definitions 3.1.13 and 3.8.1). -/
 theorem isSplitCompletely_iff_decompositionSubgroup_eq_bot (P' : Place k F') :
     (P'.restrict k F).IsSplitCompletely (k' := k) (F' := F') ↔

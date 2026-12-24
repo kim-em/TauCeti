@@ -12,62 +12,82 @@ import TauCeti.Algebra.Algebra.Equiv
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.IntermediateField.Isomorphic
 import TauCeti.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism classes of finite field extensions and transport of structure
 
-For a field `K` in `Type u`, a finite field extension `L/K` in an arbitrary universe embeds over
-`K` into `AlgebraicClosure K` with image a finite intermediate field, uniquely up to `K`-algebra
-isomorphism. Taking the quotient of the finite intermediate fields of `AlgebraicClosure K` by
-`K`-algebra equivalence therefore yields a small carrier `TauCeti.FiniteExtensionClass K : Type u`
-representing all `K`-isomorphism classes of finite extensions of `K`, separable or inseparable.
+For a field $`K` in {forward_lean}`Type u`, a finite field extension $`L/K` in an arbitrary universe
+embeds over $`K` into {name}`AlgebraicClosure` of $`K` with image a finite intermediate field,
+uniquely up to $`K`-algebra isomorphism. Taking the quotient of the finite intermediate fields of
+{name}`AlgebraicClosure` $`K` by $`K`-algebra equivalence therefore yields a small carrier
+{forward}`TauCeti.FiniteExtensionClass` $`K`, which lies in {forward_lean}`Type u`, representing all
+$`K`-isomorphism classes of finite extensions of $`K`, separable or inseparable.
 
 Beyond the intrinsic invariants of a class (degree, separability, and automorphism count) and
-restriction of scalars along a finite extension `F/K`, any ring isomorphism `e : F₁ ≃+* F₂` of base
-fields induces a bijection `FiniteExtensionClass.mapEquiv e` by transport of structure: the image of
-`[L₁]` is the `F₂`-isomorphism class of `L₁` with `F₂` acting through `e⁻¹`, characterized by
-`mapEquiv e [L₁] = [L₂]` if and only if there is a ring isomorphism `φ : L₁ ≃+* L₂` intertwining
-`algebraMap` with `e`. In particular, for any commutative semiring `R` and `R`-algebra `F`, the
-automorphism group `F ≃ₐ[R] F` acts on `FiniteExtensionClass F` on the left.
+restriction of scalars along a finite extension $`F/K`, any ring isomorphism
+$`e : F_1 \simeq_{+*} F_2` of base fields induces a bijection
+{forward}`TauCeti.FiniteExtensionClass.mapEquiv` $`e` by transport of structure: the image of
+$`[L_1]` is the $`F_2`-isomorphism class of $`L_1` with $`F_2` acting through $`e^{-1}`,
+characterized by $`\operatorname{mapEquiv}(e)([L_1]) = [L_2]` if and only if there is a ring
+isomorphism $`\varphi : L_1 \simeq_{+*} L_2` intertwining {name}`algebraMap` with $`e`. In
+particular, for any commutative semiring $`R` and $`R`-algebra $`F`, the automorphism group
+$`F \simeq_{R\text{-alg}} F` acts on {forward}`TauCeti.FiniteExtensionClass` $`F` on the left.
 
-When `F/K` is a normal extension of fields and `L/F` is finite, the stabilizer of `[L]` in
-`F ≃ₐ[K] F` consists of the automorphisms of `F/K` that extend to `L`, namely the image of
-`AlgEquiv.restrictNormalHom F : (L ≃ₐ[K] L) →* (F ≃ₐ[K] F)`. Since the kernel of restriction is
-`L ≃ₐ[F] L`, the automorphism counts satisfy `#Aut_K(L) = #Aut_F(L) · #Stab([L])`.
+When $`F/K` is a normal extension of fields and $`L/F` is finite, the stabilizer of $`[L]` in
+$`F \simeq_{K\text{-alg}} F` consists of the automorphisms of $`F/K` that extend to $`L`, namely the
+image of the monoid homomorphism {name}`AlgEquiv.restrictNormalHom` $`F`, from
+$`L \simeq_{K\text{-alg}} L` to $`F \simeq_{K\text{-alg}} F`. Since the kernel of
+restriction is $`L \simeq_{F\text{-alg}} L`, the automorphism counts satisfy
+$`\#\operatorname{Aut}_K(L) = \#\operatorname{Aut}_F(L) \cdot \#\operatorname{Stab}([L])`.
 
 ## Main definitions
 
-* `TauCeti.FiniteExtensionClass K`: the type of `K`-isomorphism classes of finite field extensions
-  of `K`.
-* `TauCeti.FiniteExtensionClass.mk K L`: the `K`-isomorphism class of a finite extension `L/K`.
-* `TauCeti.FiniteExtensionClass.self K`: the trivial class `[K/K]`.
-* `TauCeti.FiniteExtensionClass.lift`: universal property of `FiniteExtensionClass K` for
-  isomorphism-invariant functions on `Type u` extensions.
-* `TauCeti.FiniteExtensionClass.finrank`, `TauCeti.FiniteExtensionClass.IsSeparable`,
-  `TauCeti.FiniteExtensionClass.natCardAut`: degree, separability, and `#Aut_K(L)` of a class.
-* `TauCeti.FiniteExtensionClass.autWeight`: the weight `[L : K] / #Aut_K(L)` of a class.
-* `TauCeti.FiniteExtensionClass.restrictScalars K`: restriction of scalars from
-  `FiniteExtensionClass F` to `FiniteExtensionClass K` for `F/K` finite.
-* `TauCeti.FiniteExtensionClass.mapEquiv e`: bijection `FiniteExtensionClass F₁ ≃
-  FiniteExtensionClass F₂` induced by a ring isomorphism `e : F₁ ≃+* F₂`, giving the left
-  `MulAction (F ≃ₐ[R] F) (FiniteExtensionClass F)`.
+* {forward}`TauCeti.FiniteExtensionClass` $`K`: the type of $`K`-isomorphism classes of finite field
+  extensions of $`K`.
+* {forward}`TauCeti.FiniteExtensionClass.mk` $`K` $`L`: the $`K`-isomorphism class of a finite
+  extension $`L/K`.
+* {forward}`TauCeti.FiniteExtensionClass.self` $`K`: the trivial class $`[K/K]`.
+* {forward}`TauCeti.FiniteExtensionClass.lift`: universal property of
+  {forward}`TauCeti.FiniteExtensionClass` $`K` for isomorphism-invariant functions on
+  {forward_lean}`Type u` extensions.
+* {forward}`TauCeti.FiniteExtensionClass.finrank`,
+  {forward}`TauCeti.FiniteExtensionClass.IsSeparable`,
+  {forward}`TauCeti.FiniteExtensionClass.natCardAut`: degree, separability, and
+  $`\#\operatorname{Aut}_K(L)` of a class.
+* {forward}`TauCeti.FiniteExtensionClass.autWeight`: the weight
+  $`[L : K] / \#\operatorname{Aut}_K(L)` of a class.
+* {forward}`TauCeti.FiniteExtensionClass.restrictScalars` $`K`: restriction of scalars from
+  {forward}`TauCeti.FiniteExtensionClass` $`F` to {forward}`TauCeti.FiniteExtensionClass` $`K` for
+  $`F/K` finite.
+* {forward}`TauCeti.FiniteExtensionClass.mapEquiv` $`e`: bijection from
+  {forward}`TauCeti.FiniteExtensionClass` $`F_1` to {forward}`TauCeti.FiniteExtensionClass` $`F_2`
+  induced by a ring isomorphism $`e : F_1 \simeq_{+*} F_2`, giving the left action of
+  $`F \simeq_{R\text{-alg}} F` on $`\operatorname{FiniteExtensionClass}(F)`.
 
 ## Main results
 
-* `TauCeti.FiniteExtensionClass.mk_eq_mk_iff`: `mk K L₁ = mk K L₂ ↔ Nonempty (L₁ ≃ₐ[K] L₂)`.
-* `TauCeti.FiniteExtensionClass.autWeight_mul_natCardAut`: `w(L) · #Aut_K(L) = [L : K]`.
-* `TauCeti.FiniteExtensionClass.mapEquiv_mk_eq_mk_iff` and
-  `TauCeti.FiniteExtensionClass.smul_mk_eq_mk_iff`: transport of structure characterized by
-  semilinear ring or `K`-algebra isomorphisms.
-* `TauCeti.FiniteExtensionClass.restrictScalars_eq_restrictScalars_iff`: when `F/K` is finite and
-  normal, `c₁.restrictScalars K = c₂.restrictScalars K ↔ ∃ τ : F ≃ₐ[K] F, τ • c₁ = c₂`.
-* `TauCeti.FiniteExtensionClass.mem_stabilizer_mk_iff` and
-  `TauCeti.FiniteExtensionClass.range_restrictNormalHom_eq_stabilizer_mk`: the stabilizer of
-  `mk F L` in `F ≃ₐ[K] F` consists of the extendable automorphisms, and equals the range of
-  `AlgEquiv.restrictNormalHom F` when `F/K` is normal.
-* `TauCeti.FiniteExtensionClass.natCard_algEquiv_eq_mul_natCard_stabilizer_mk` and
-  `TauCeti.FiniteExtensionClass.natCardAut_restrictScalars`:
-  `#Aut_K(L) = #Aut_F(L) · #Stab([L])` for normal `F/K`.
+* {forward}`TauCeti.FiniteExtensionClass.mk_eq_mk_iff`:
+  $`\operatorname{mk}(K, L_1) = \operatorname{mk}(K, L_2) \iff \operatorname{Nonempty}(L_1 \simeq_{K\text{-alg}} L_2)`.
+* {forward}`TauCeti.FiniteExtensionClass.autWeight_mul_natCardAut`:
+  $`w(L) \cdot \#\operatorname{Aut}_K(L) = [L : K]`.
+* {forward}`TauCeti.FiniteExtensionClass.mapEquiv_mk_eq_mk_iff` and
+  {forward}`TauCeti.FiniteExtensionClass.smul_mk_eq_mk_iff`: transport of structure characterized by
+  semilinear ring or $`K`-algebra isomorphisms.
+* {forward}`TauCeti.FiniteExtensionClass.restrictScalars_eq_restrictScalars_iff`: when $`F/K` is
+  finite and normal,
+  $`\operatorname{restrictScalars}_K(c_1) = \operatorname{restrictScalars}_K(c_2) \iff \exists \tau : F \simeq_{K\text{-alg}} F,\ \tau \cdot c_1 = c_2`.
+* {forward}`TauCeti.FiniteExtensionClass.mem_stabilizer_mk_iff` and
+  {forward}`TauCeti.FiniteExtensionClass.range_restrictNormalHom_eq_stabilizer_mk`: the stabilizer
+  of {name}`TauCeti.FiniteExtensionClass.mk` $`F` $`L` in $`F \simeq_{K\text{-alg}} F` consists of
+  the extendable automorphisms, and equals the range of {name}`AlgEquiv.restrictNormalHom` $`F` when
+  $`F/K` is normal.
+* {forward}`TauCeti.FiniteExtensionClass.natCard_algEquiv_eq_mul_natCard_stabilizer_mk` and
+  {forward}`TauCeti.FiniteExtensionClass.natCardAut_restrictScalars`:
+  $`\#\operatorname{Aut}_K(L) = \#\operatorname{Aut}_F(L) \cdot \#\operatorname{Stab}([L])` for
+  normal $`F/K`.
 -/
 
 public section
@@ -77,8 +97,9 @@ universe u v w
 
 namespace TauCeti
 
-/-- The type of `K`-isomorphism classes of finite field extensions of `K`, realized as the quotient
-of the finite intermediate fields of `AlgebraicClosure K` by `K`-algebra equivalence. -/
+/-- The type of {lean}`K`-isomorphism classes of finite field extensions of {lean}`K`, realized as
+the quotient of the finite intermediate fields of {lean}`AlgebraicClosure K` by {lean}`K`-algebra
+equivalence. -/
 def FiniteExtensionClass (K : Type u) [Field K] : Type u :=
   Quotient ((IntermediateField.algEquivSetoid K (AlgebraicClosure K)).comap
     (Subtype.val (p := fun M : IntermediateField K (AlgebraicClosure K) ↦ Module.Finite K M)))
@@ -90,24 +111,24 @@ section Core
 variable {K : Type u} [Field K]
 
 variable (K) in
-/-- The `K`-isomorphism class of a finite field extension `L/K` in any universe. -/
+/-- The {lean}`K`-isomorphism class of a finite field extension $`L/K` in any universe. -/
 def mk (L : Type v) [Field L] [Algebra K L] [Module.Finite K L] : FiniteExtensionClass K :=
   let ι : L →ₐ[K] AlgebraicClosure K := IsAlgClosed.lift
   Quotient.mk ((IntermediateField.algEquivSetoid K (AlgebraicClosure K)).comap Subtype.val)
     ⟨ι.fieldRange, Module.Finite.equiv ι.equivFieldRange.toLinearEquiv⟩
 
 variable (K) in
-/-- The trivial `K`-isomorphism class `[K/K]`. -/
+/-- The trivial {lean}`K`-isomorphism class $`[K/K]`. -/
 def self : FiniteExtensionClass K := mk K K
 
 variable (K) in
-/-- Defining formula of `FiniteExtensionClass.self`: the class of `K` over itself. -/
+/-- Defining formula of {name}`FiniteExtensionClass.self`: the class of {lean}`K` over itself. -/
 theorem self_def : self K = mk K K := (rfl)
 
 instance : Inhabited (FiniteExtensionClass K) := ⟨self K⟩
 
-/-- **Equality of finite extension classes.** Two finite extensions of `K` determine the same class
-if and only if they are `K`-isomorphic. -/
+/-- *Equality of finite extension classes.* Two finite extensions of {lean}`K` determine the same
+class if and only if they are {lean}`K`-isomorphic. -/
 @[simp]
 theorem mk_eq_mk_iff (L₁ : Type v) (L₂ : Type w)
     [Field L₁] [Algebra K L₁] [Module.Finite K L₁]
@@ -119,8 +140,8 @@ theorem mk_eq_mk_iff (L₁ : Type v) (L₂ : Type w)
     ⟨fun ⟨e⟩ ↦ ⟨ι₁.equivFieldRange.trans (e.trans ι₂.equivFieldRange.symm)⟩,
       fun ⟨e⟩ ↦ ⟨ι₁.equivFieldRange.symm.trans (e.trans ι₂.equivFieldRange)⟩⟩
 
-/-- Induction principle for `FiniteExtensionClass K` in terms of finite intermediate fields of
-`AlgebraicClosure K`. -/
+/-- Induction principle for {lean}`FiniteExtensionClass K` in terms of finite intermediate fields of
+{lean}`AlgebraicClosure K`. -/
 @[elab_as_elim]
 theorem induction_on_intermediateField {motive : FiniteExtensionClass K → Prop}
     (c : FiniteExtensionClass K)
@@ -132,22 +153,23 @@ theorem induction_on_intermediateField {motive : FiniteExtensionClass K → Prop
     Quotient.sound <| IntermediateField.algEquivSetoid_apply.2 ⟨ι.equivFieldRange⟩
   exact hmk ▸ @h M hM
 
-/-- Induction principle for `FiniteExtensionClass K` in terms of finite field extensions in
-`Type u`. -/
+/-- Induction principle for {lean}`FiniteExtensionClass K` in terms of finite field extensions in
+{lean}`Type u`. -/
 @[elab_as_elim]
 theorem induction_on {motive : FiniteExtensionClass K → Prop} (c : FiniteExtensionClass K)
     (h : ∀ (L : Type u) [Field L] [Algebra K L] [Module.Finite K L], motive (mk K L)) :
     motive c :=
   c.induction_on_intermediateField fun M _ ↦ h M
 
-/-- Every finite extension class over `K : Type u` is represented by a finite extension in
-`Type u`. -/
+/-- Every finite extension class over {lean}`K : Type u` is represented by a finite extension in
+{lean}`Type u`. -/
 theorem exists_mk (c : FiniteExtensionClass K) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : Module.Finite K L), c = mk K L :=
   c.induction_on fun L _ _ _ ↦ ⟨L, inferInstance, inferInstance, inferInstance, rfl⟩
 
-/-- Universal property of `FiniteExtensionClass K`: a function on finite extensions of `K` in
-`Type u` that is invariant under `K`-algebra equivalence descends to `FiniteExtensionClass K`. -/
+/-- Universal property of {lean}`FiniteExtensionClass K`: a function on finite extensions of
+{lean}`K` in {lean}`Type u` that is invariant under {lean}`K`-algebra equivalence descends to
+{lean}`FiniteExtensionClass K`. -/
 def lift {α : Sort*}
     (f : ∀ (L : Type u) [Field L] [Algebra K L] [Module.Finite K L], α)
     (hf : ∀ (L₁ L₂ : Type u) [Field L₁] [Algebra K L₁] [Module.Finite K L₁]
@@ -157,7 +179,8 @@ def lift {α : Sort*}
     let ⟨e⟩ := IntermediateField.algEquivSetoid_apply.1 h
     @hf M₁.val M₂.val _ _ M₁.property _ _ M₂.property e
 
-/-- Evaluating `FiniteExtensionClass.lift` on `mk K L` recovers the value on `L`. -/
+/-- Evaluating {name}`FiniteExtensionClass.lift` on {lean}`mk K L` recovers the value on {lean}`L`.
+-/
 @[simp]
 theorem lift_mk {α : Sort*}
     (f : ∀ (L : Type u) [Field L] [Algebra K L] [Module.Finite K L], α)
@@ -175,11 +198,11 @@ section Invariants
 
 variable {K : Type u} [Field K]
 
-/-- The degree `[L : K]` of a finite extension class `[L]`. -/
+/-- The degree $`[L : K]` of a finite extension class $`[L]`. -/
 def finrank (c : FiniteExtensionClass K) : ℕ :=
   c.lift (fun L _ _ _ ↦ Module.finrank K L) fun _ _ _ _ _ _ _ _ e ↦ e.toLinearEquiv.finrank_eq
 
-/-- The degree of `mk K L` is `Module.finrank K L`. -/
+/-- The degree of {lean}`mk K L` is {lean}`Module.finrank K L`. -/
 @[simp]
 theorem finrank_mk (L : Type v) [Field L] [Algebra K L] [Module.Finite K L] :
     (mk K L).finrank = Module.finrank K L := by
@@ -196,12 +219,13 @@ theorem finrank_pos (c : FiniteExtensionClass K) : 0 < c.finrank :=
 theorem finrank_ne_zero (c : FiniteExtensionClass K) : c.finrank ≠ 0 :=
   c.finrank_pos.ne'
 
-/-- The trivial extension class `self K` has degree `1`. -/
+/-- The trivial extension class {lean}`self K` has degree $`1`. -/
 @[simp]
 theorem finrank_self : (self K).finrank = 1 := by
   rw [self, finrank_mk, Module.finrank_self]
 
-/-- A finite extension class has degree `1` if and only if it is the trivial class `self K`. -/
+/-- A finite extension class has degree $`1` if and only if it is the trivial class {lean}`self K`.
+-/
 @[simp]
 theorem finrank_eq_one_iff {c : FiniteExtensionClass K} :
     c.finrank = 1 ↔ c = self K := by
@@ -211,12 +235,12 @@ theorem finrank_eq_one_iff {c : FiniteExtensionClass K} :
   exact IntermediateField.finrank_eq_one_iff.1
     (e.toLinearEquiv.finrank_eq.trans (Module.finrank_self K))
 
-/-- Whether a finite extension class `[L]` is separable over `K`. -/
+/-- Whether a finite extension class $`[L]` is separable over {lean}`K`. -/
 def IsSeparable (c : FiniteExtensionClass K) : Prop :=
   c.lift (fun L _ _ _ ↦ Algebra.IsSeparable K L) fun _ _ _ _ _ _ _ _ e ↦
     propext (AlgEquiv.Algebra.isSeparable_iff e)
 
-/-- `mk K L` is separable if and only if `L/K` is separable. -/
+/-- {lean}`mk K L` is separable if and only if $`L/K` is separable. -/
 @[simp]
 theorem isSeparable_mk_iff (L : Type v) [Field L] [Algebra K L] [Module.Finite K L] :
     (mk K L).IsSeparable ↔ Algebra.IsSeparable K L := by
@@ -225,17 +249,18 @@ theorem isSeparable_mk_iff (L : Type v) [Field L] [Algebra K L] [Module.Finite K
   rw [hM, IsSeparable, lift_mk]
   exact (AlgEquiv.Algebra.isSeparable_iff e).symm
 
-/-- The trivial extension class `self K` is separable. -/
+/-- The trivial extension class {lean}`self K` is separable. -/
 @[simp]
 theorem isSeparable_self : (self K).IsSeparable := by
   rw [self, isSeparable_mk_iff]; infer_instance
 
-/-- The cardinality `#Aut_K(L)` of the `K`-automorphism group of a representative `L` of `c`. -/
+/-- The cardinality $`\#\operatorname{Aut}_K(L)` of the {lean}`K`-automorphism group of a
+representative $`L` of {lean}`c`. -/
 def natCardAut (c : FiniteExtensionClass K) : ℕ :=
   c.lift (fun L _ _ _ ↦ Nat.card (L ≃ₐ[K] L)) fun _ _ _ _ _ _ _ _ e ↦
     Nat.card_congr (AlgEquiv.autCongr e).toEquiv
 
-/-- The automorphism count of `mk K L` is `Nat.card (L ≃ₐ[K] L)`. -/
+/-- The automorphism count of {lean}`mk K L` is {lean}`Nat.card (L ≃ₐ[K] L)`. -/
 @[simp]
 theorem natCardAut_mk (L : Type v) [Field L] [Algebra K L] [Module.Finite K L] :
     (mk K L).natCardAut = Nat.card (L ≃ₐ[K] L) := by
@@ -253,7 +278,7 @@ theorem natCardAut_pos (c : FiniteExtensionClass K) : 0 < c.natCardAut :=
 theorem natCardAut_ne_zero (c : FiniteExtensionClass K) : c.natCardAut ≠ 0 :=
   c.natCardAut_pos.ne'
 
-/-- The trivial extension class `self K` has automorphism count `1`. -/
+/-- The trivial extension class {lean}`self K` has automorphism count $`1`. -/
 @[simp]
 theorem natCardAut_self : (self K).natCardAut = 1 := by
   rw [self, natCardAut_mk, Nat.card_unique]
@@ -264,23 +289,25 @@ theorem natCardAut_dvd_finrank (c : FiniteExtensionClass K) : c.natCardAut ∣ c
     rw [natCardAut_mk, finrank_mk]
     exact natCard_algEquiv_dvd_finrank K L
 
-/-- **The automorphism weight** `w(L) = [L : K] / #Aut_K(L)` of a finite extension class `[L]`.
-The division is exact (`TauCeti.FiniteExtensionClass.autWeight_mul_natCardAut`). -/
+/-- *The automorphism weight* $`w(L) = [L : K] / \#\operatorname{Aut}_K(L)` of a finite extension
+class $`[L]`. The division is exact
+({forward}`TauCeti.FiniteExtensionClass.autWeight_mul_natCardAut`). -/
 def autWeight (c : FiniteExtensionClass K) : ℕ :=
   c.finrank / c.natCardAut
 
-/-- The weight of `mk K L` is `[L : K] / #Aut_K(L)`. -/
+/-- The weight of {lean}`mk K L` is $`[L : K] / \#\operatorname{Aut}_K(L)`. -/
 @[simp]
 theorem autWeight_mk (L : Type v) [Field L] [Algebra K L] [Module.Finite K L] :
     (mk K L).autWeight = Module.finrank K L / Nat.card (L ≃ₐ[K] L) := by
   rw [autWeight, finrank_mk, natCardAut_mk]
 
-/-- The weight times the automorphism count is the degree: `w(L) · #Aut_K(L) = [L : K]`. -/
+/-- The weight times the automorphism count is the degree:
+$`w(L) \cdot \#\operatorname{Aut}_K(L) = [L : K]`. -/
 theorem autWeight_mul_natCardAut (c : FiniteExtensionClass K) :
     c.autWeight * c.natCardAut = c.finrank :=
   Nat.div_mul_cancel c.natCardAut_dvd_finrank
 
-/-- The trivial class `self K` has weight `1`. -/
+/-- The trivial class {lean}`self K` has weight $`1`. -/
 @[simp]
 theorem autWeight_self : (self K).autWeight = 1 := by
   rw [autWeight, finrank_self, natCardAut_self]
@@ -289,18 +316,18 @@ theorem autWeight_self : (self K).autWeight = 1 := by
 theorem autWeight_pos (c : FiniteExtensionClass K) : 0 < c.autWeight :=
   Nat.div_pos (Nat.le_of_dvd c.finrank_pos c.natCardAut_dvd_finrank) c.natCardAut_pos
 
-/-- A class has weight `[L : K]` exactly when `L` has no nontrivial `K`-automorphism. -/
+/-- A class has weight $`[L : K]` exactly when $`L` has no nontrivial {lean}`K`-automorphism. -/
 theorem autWeight_eq_finrank_iff (c : FiniteExtensionClass K) :
     c.autWeight = c.finrank ↔ c.natCardAut = 1 := by
   conv_lhs => rw [← autWeight_mul_natCardAut c]
   exact ⟨fun h ↦ (Nat.mul_eq_left c.autWeight_pos.ne').mp h.symm, fun h ↦ by rw [h, mul_one]⟩
 
-/-- A Galois extension has weight `1`. -/
+/-- A Galois extension has weight $`1`. -/
 theorem autWeight_mk_of_isGalois (L : Type v) [Field L] [Algebra K L] [Module.Finite K L]
     [IsGalois K L] : (mk K L).autWeight = 1 := by
   rw [autWeight_mk, IsGalois.card_aut_eq_finrank, Nat.div_self Module.finrank_pos]
 
-/-- A separable quadratic extension is Galois, so it has weight `1`. -/
+/-- A separable quadratic extension is Galois, so it has weight $`1`. -/
 theorem autWeight_mk_of_finrank_eq_two (L : Type v) [Field L] [Algebra K L] [Module.Finite K L]
     [Algebra.IsSeparable K L] (h : Module.finrank K L = 2) : (mk K L).autWeight = 1 :=
   have : Algebra.IsQuadraticExtension K L := ⟨h⟩
@@ -312,9 +339,9 @@ section RestrictScalars
 
 variable (K : Type u) {F : Type v} [Field K] [Field F] [Algebra K F] [Module.Finite K F]
 
-/-- Elimination principle for `FiniteExtensionClass F` over a finite base extension `F/K`: every
-class is `mk F L` for a finite extension `L : Type v` equipped with the induced `K/F/L`
-scalar-tower instances. -/
+/-- Elimination principle for {lean}`FiniteExtensionClass F` over a finite base extension $`F/K`:
+every class is {name}`TauCeti.FiniteExtensionClass.mk` $`F` $`L` for a finite extension $`L` in
+{lean}`Type v` equipped with the induced $`K/F/L` scalar-tower instances. -/
 @[elab_as_elim]
 theorem induction_on_tower {motive : FiniteExtensionClass F → Prop}
     (c : FiniteExtensionClass F)
@@ -326,8 +353,8 @@ theorem induction_on_tower {motive : FiniteExtensionClass F → Prop}
   have : Module.Finite K L := Module.Finite.trans F L
   exact h L
 
-/-- Restriction of scalars on finite extension classes: viewing a finite extension `L/F` as a
-finite extension `L/K`. -/
+/-- Restriction of scalars on finite extension classes: viewing a finite extension $`L/F` as a
+finite extension $`L/K`. -/
 def restrictScalars (c : FiniteExtensionClass F) : FiniteExtensionClass K :=
   c.lift
     (fun L _ _ _ ↦
@@ -344,7 +371,8 @@ def restrictScalars (c : FiniteExtensionClass F) : FiniteExtensionClass K :=
       have : Module.Finite K L₂ := Module.Finite.trans F L₂
       exact (mk_eq_mk_iff L₁ L₂).2 ⟨e.restrictScalars K⟩
 
-/-- Restricting scalars of `mk F L` along a scalar tower `K/F/L` yields `mk K L`. -/
+/-- Restricting scalars of {lean}`mk F L` along a scalar tower $`K/F/L` yields
+{name}`TauCeti.FiniteExtensionClass.mk` $`K` $`L`. -/
 @[simp]
 theorem restrictScalars_mk (L : Type w) [Field L] [Algebra K L] [Algebra F L]
     [IsScalarTower K F L] [Module.Finite F L] :
@@ -359,20 +387,21 @@ theorem restrictScalars_mk (L : Type w) [Field L] [Algebra K L] [Algebra F L]
   have : Module.Finite K L := Module.Finite.trans F L
   exact (mk_eq_mk_iff M L).2 ⟨(e.restrictScalars K).symm⟩
 
-/-- Restricting scalars of the trivial class `self F` down to `K` gives `mk K F`. -/
+/-- Restricting scalars of the trivial class {lean}`self F` down to {lean}`K` gives {lean}`mk K F`.
+-/
 @[simp]
 theorem restrictScalars_self : (self F).restrictScalars K = mk K F :=
   restrictScalars_mk K F
 
-/-- **Multiplicativity of degree under restriction of scalars.** -/
+/-- *Multiplicativity of degree under restriction of scalars.* -/
 @[simp]
 theorem finrank_restrictScalars (c : FiniteExtensionClass F) :
     (c.restrictScalars K).finrank = Module.finrank K F * c.finrank :=
   induction_on_tower K c fun L _ _ _ _ _ _ ↦ by
     rw [restrictScalars_mk (F := F) K L, finrank_mk, finrank_mk, Module.finrank_mul_finrank K F L]
 
-/-- **Tower law for separability of finite extension classes.** `c.restrictScalars K` is separable
-over `K` if and only if both `F/K` and `c` are separable. -/
+/-- *Tower law for separability of finite extension classes.* {lean}`c.restrictScalars K` is
+separable over {lean}`K` if and only if both $`F/K` and {lean}`c` are separable. -/
 theorem isSeparable_restrictScalars_iff (c : FiniteExtensionClass F) :
     (c.restrictScalars K).IsSeparable ↔ Algebra.IsSeparable K F ∧ c.IsSeparable :=
   induction_on_tower K c fun L _ _ _ _ _ _ ↦ by
@@ -387,7 +416,8 @@ section Transport
 
 variable {F₁ : Type u} {F₂ : Type v} [Field F₁] [Field F₂]
 
-/-- Auxiliary pushforward of finite extension classes along a ring isomorphism `e : F₁ ≃+* F₂`. -/
+/-- Auxiliary pushforward of finite extension classes along a ring isomorphism
+{lean}`e : F₁ ≃+* F₂`. -/
 private def mapAux (e : F₁ ≃+* F₂) (c : FiniteExtensionClass F₁) : FiniteExtensionClass F₂ :=
   c.lift
     (fun L _ _ _ ↦
@@ -441,17 +471,18 @@ private theorem mapAux_trans {F₃ : Type w} [Field F₃] (e₁ : F₁ ≃+* F�
   rw [hL₂, hL₃]
   exact (mapAux_mk_eq_mk_iff (e₁.trans e₂)).2 ⟨φ₁.trans φ₂, fun a ↦ by simp [hφ₁, hφ₂]⟩
 
-/-- **Transport of structure on finite extension classes.** A ring isomorphism `e : F₁ ≃+* F₂` of
-base fields induces a bijection between their finite extension classes, sending `[L₁]` to the
-`F₂`-class of `L₁` with `F₂` acting through `e⁻¹`. -/
+/-- *Transport of structure on finite extension classes.* A ring isomorphism {lean}`e : F₁ ≃+* F₂`
+of base fields induces a bijection between their finite extension classes, sending $`[L_1]` to the
+{lean}`F₂`-class of $`L_1` with {lean}`F₂` acting through $`e^{-1}`. -/
 def mapEquiv (e : F₁ ≃+* F₂) : FiniteExtensionClass F₁ ≃ FiniteExtensionClass F₂ where
   toFun := mapAux e
   invFun := mapAux e.symm
   left_inv c := by rw [← mapAux_trans, e.self_trans_symm, mapAux_refl]
   right_inv c := by rw [← mapAux_trans, e.symm_trans_self, mapAux_refl]
 
-/-- **Characterization of `mapEquiv` on classes.** `mapEquiv e (mk F₁ L₁) = mk F₂ L₂` if and only
-if there is a ring isomorphism `L₁ ≃+* L₂` intertwining `algebraMap` with `e`. -/
+/-- *Characterization of {name}`mapEquiv` on classes.* {lean}`mapEquiv e (mk F₁ L₁) = mk F₂ L₂` if
+and only if there is a ring isomorphism {lean}`L₁ ≃+* L₂` intertwining {name}`algebraMap` with
+{lean}`e`. -/
 theorem mapEquiv_mk_eq_mk_iff (e : F₁ ≃+* F₂)
     {L₁ L₂ : Type*} [Field L₁] [Algebra F₁ L₁] [Module.Finite F₁ L₁]
     [Field L₂] [Algebra F₂ L₂] [Module.Finite F₂ L₂] :
@@ -459,13 +490,14 @@ theorem mapEquiv_mk_eq_mk_iff (e : F₁ ≃+* F₂)
       ∃ φ : L₁ ≃+* L₂, ∀ a : F₁, φ (algebraMap F₁ L₁ a) = algebraMap F₂ L₂ (e a) :=
   mapAux_mk_eq_mk_iff e
 
-/-- Transport along the identity ring equivalence is the identity on `FiniteExtensionClass F`. -/
+/-- Transport along the identity ring equivalence is the identity on {lean}`FiniteExtensionClass F`.
+-/
 @[simp]
 theorem mapEquiv_refl {F : Type u} [Field F] :
     mapEquiv (RingEquiv.refl F) = Equiv.refl (FiniteExtensionClass F) :=
   Equiv.ext mapAux_refl
 
-/-- The inverse of `mapEquiv e` is `mapEquiv e.symm`. -/
+/-- The inverse of {lean}`mapEquiv e` is {lean}`mapEquiv e.symm`. -/
 @[simp]
 theorem mapEquiv_symm (e : F₁ ≃+* F₂) : (mapEquiv e).symm = mapEquiv e.symm := (rfl)
 
@@ -474,7 +506,8 @@ theorem mapEquiv_trans {F₃ : Type w} [Field F₃] (e₁ : F₁ ≃+* F₂) (e�
     mapEquiv (e₁.trans e₂) = (mapEquiv e₁).trans (mapEquiv e₂) :=
   Equiv.ext (mapAux_trans e₁ e₂)
 
-/-- Transport along `e : F₁ ≃+* F₂` sends the trivial class `self F₁` to `self F₂`. -/
+/-- Transport along {lean}`e : F₁ ≃+* F₂` sends the trivial class {lean}`self F₁` to
+{lean}`self F₂`. -/
 @[simp]
 theorem mapEquiv_self (e : F₁ ≃+* F₂) : mapEquiv e (self F₁) = self F₂ :=
   (mapEquiv_mk_eq_mk_iff e).2 ⟨e, fun _ ↦ by simp⟩
@@ -521,8 +554,10 @@ section MulAction
 
 variable {R : Type*} {F : Type u} [CommSemiring R] [Field F] [Algebra R F]
 
-/-- Left action of `F ≃ₐ[R] F` on `FiniteExtensionClass F` by transport of structure: `τ • [L]` is
-`mapEquiv (τ : F ≃+* F) [L]`, the `F`-isomorphism class of `L` with `F` acting through `τ⁻¹`. -/
+/-- Left action of {lean}`F ≃ₐ[R] F` on {lean}`FiniteExtensionClass F` by transport of structure:
+$`\tau \cdot [L]` is $`\operatorname{mapEquiv}(\tau)([L])` with $`\tau` viewed as a ring isomorphism
+$`F \simeq_{+*} F`, the {lean}`F`-isomorphism class of $`L` with {lean}`F` acting through
+$`\tau^{-1}`. -/
 instance instMulActionAlgEquiv : MulAction (F ≃ₐ[R] F) (FiniteExtensionClass F) where
   smul τ c := mapEquiv (τ : F ≃+* F) c
   one_smul c := by
@@ -532,36 +567,38 @@ instance instMulActionAlgEquiv : MulAction (F ≃ₐ[R] F) (FiniteExtensionClass
     dsimp only [HSMul.hSMul]
     rw [AlgEquiv.toRingEquiv_mul, mapEquiv_trans, Equiv.trans_apply]
 
-/-- The action of `τ : F ≃ₐ[R] F` on `FiniteExtensionClass F` is `mapEquiv (τ : F ≃+* F)`. -/
+/-- The action of {lean}`τ : F ≃ₐ[R] F` on {lean}`FiniteExtensionClass F` is
+{lean}`mapEquiv (τ : F ≃+* F)`. -/
 theorem smul_def (τ : F ≃ₐ[R] F) (c : FiniteExtensionClass F) :
     τ • c = mapEquiv (τ : F ≃+* F) c := (rfl)
 
-/-- Every `R`-algebra automorphism of `F` fixes the trivial class `self F`. -/
+/-- Every {lean}`R`-algebra automorphism of {lean}`F` fixes the trivial class {lean}`self F`. -/
 @[simp]
 theorem smul_self (τ : F ≃ₐ[R] F) : τ • self F = self F := mapEquiv_self _
 
-/-- The action of `F ≃ₐ[R] F` preserves extension degree. -/
+/-- The action of {lean}`F ≃ₐ[R] F` preserves extension degree. -/
 @[simp]
 theorem finrank_smul (τ : F ≃ₐ[R] F) (c : FiniteExtensionClass F) :
     (τ • c).finrank = c.finrank := finrank_mapEquiv _ c
 
-/-- The action of `F ≃ₐ[R] F` preserves and reflects separability. -/
+/-- The action of {lean}`F ≃ₐ[R] F` preserves and reflects separability. -/
 @[simp]
 theorem isSeparable_smul_iff (τ : F ≃ₐ[R] F) (c : FiniteExtensionClass F) :
     (τ • c).IsSeparable ↔ c.IsSeparable := isSeparable_mapEquiv_iff _ c
 
-/-- The action of `F ≃ₐ[R] F` preserves the automorphism count. -/
+/-- The action of {lean}`F ≃ₐ[R] F` preserves the automorphism count. -/
 @[simp]
 theorem natCardAut_smul (τ : F ≃ₐ[R] F) (c : FiniteExtensionClass F) :
     (τ • c).natCardAut = c.natCardAut := natCardAut_mapEquiv _ c
 
-/-- The action of `F ≃ₐ[R] F` preserves the automorphism weight. -/
+/-- The action of {lean}`F ≃ₐ[R] F` preserves the automorphism weight. -/
 @[simp]
 theorem autWeight_smul (τ : F ≃ₐ[R] F) (c : FiniteExtensionClass F) :
     (τ • c).autWeight = c.autWeight := autWeight_mapEquiv _ c
 
-/-- Over an `R`-algebra `F`, `τ • mk F L₁ = mk F L₂` if and only if there is an `R`-algebra
-isomorphism `L₁ ≃ₐ[R] L₂` intertwining the `F`-actions via `τ`. -/
+/-- Over an {lean}`R`-algebra {lean}`F`, {lean}`τ • mk F L₁ = mk F L₂` if and only if there is an
+{lean}`R`-algebra isomorphism {lean}`L₁ ≃ₐ[R] L₂` intertwining the {lean}`F`-actions via {lean}`τ`.
+-/
 theorem smul_mk_eq_mk_iff (τ : F ≃ₐ[R] F) {L₁ L₂ : Type*}
     [Field L₁] [Algebra R L₁] [Algebra F L₁] [IsScalarTower R F L₁] [Module.Finite F L₁]
     [Field L₂] [Algebra R L₂] [Algebra F L₂] [IsScalarTower R F L₂] [Module.Finite F L₂] :
@@ -573,8 +610,8 @@ theorem smul_mk_eq_mk_iff (τ : F ≃ₐ[R] F) {L₁ L₂ : Type*}
   rw [IsScalarTower.algebraMap_apply R F L₁, hφ, AlgEquiv.coe_toRingEquiv, τ.commutes,
     ← IsScalarTower.algebraMap_apply R F L₂]
 
-/-- **Stabilizer characterization.** An automorphism `τ : F ≃ₐ[R] F` fixes `mk F L` if and only if
-it extends to an `R`-algebra automorphism of `L`. -/
+/-- *Stabilizer characterization.* An automorphism {lean}`τ : F ≃ₐ[R] F` fixes {lean}`mk F L` if and
+only if it extends to an {lean}`R`-algebra automorphism of {lean}`L`. -/
 theorem mem_stabilizer_mk_iff (τ : F ≃ₐ[R] F) {L : Type*}
     [Field L] [Algebra R L] [Algebra F L] [IsScalarTower R F L] [Module.Finite F L] :
     τ ∈ MulAction.stabilizer (F ≃ₐ[R] F) (mk F L) ↔
@@ -587,7 +624,8 @@ section NormalTower
 
 variable {K : Type u} {F : Type v} [Field K] [Field F] [Algebra K F]
 
-/-- Transport of structure by `Gal(F/K)` preserves the underlying `K`-isomorphism class. -/
+/-- Transport of structure by $`\operatorname{Gal}(F/K)` preserves the underlying
+{lean}`K`-isomorphism class. -/
 @[simp]
 theorem restrictScalars_smul [Module.Finite K F] (τ : F ≃ₐ[K] F) (c : FiniteExtensionClass F) :
     (τ • c).restrictScalars K = c.restrictScalars K := by
@@ -599,9 +637,9 @@ theorem restrictScalars_smul [Module.Finite K F] (τ : F ≃ₐ[K] F) (c : Finit
   rw [restrictScalars_mk (F := F) K L₂, restrictScalars_mk (F := F) K L₁]
   exact (mk_eq_mk_iff L₂ L₁).2 ⟨e.symm⟩
 
-/-- **Orbit characterization of `restrictScalars` over a normal intermediate field.** When `F/K` is
-finite and normal, two finite extension classes of `F` induce the same `K`-extension class if and
-only if they lie in the same `(F ≃ₐ[K] F)`-orbit. -/
+/-- *Orbit characterization of {name}`restrictScalars` over a normal intermediate field.* When
+$`F/K` is finite and normal, two finite extension classes of {lean}`F` induce the same
+{lean}`K`-extension class if and only if they lie in the same {lean}`(F ≃ₐ[K] F)`-orbit. -/
 theorem restrictScalars_eq_restrictScalars_iff [Module.Finite K F] [Normal K F]
     (c₁ c₂ : FiniteExtensionClass F) :
     c₁.restrictScalars K = c₂.restrictScalars K ↔ ∃ τ : F ≃ₐ[K] F, τ • c₁ = c₂ :=
@@ -614,9 +652,9 @@ theorem restrictScalars_eq_restrictScalars_iff [Module.Finite K F] [Normal K F]
         (φ.toAlgHom.comp (IsScalarTower.toAlgHom K F L₁))
       exact ⟨τ, (smul_mk_eq_mk_iff τ).2 ⟨φ, fun a ↦ (AlgHom.congr_fun hτ a).symm⟩⟩
 
-/-- **Image of restriction to a normal intermediate field.** When `F/K` is normal and `L/F` is
-finite, the image of `AlgEquiv.restrictNormalHom F : (L ≃ₐ[K] L) →* (F ≃ₐ[K] F)` is the stabilizer
-of `mk F L` in `F ≃ₐ[K] F`. -/
+/-- *Image of restriction to a normal intermediate field.* When $`F/K` is normal and $`L/F` is
+finite, the image of {lean}`AlgEquiv.restrictNormalHom F : (L ≃ₐ[K] L) →* (F ≃ₐ[K] F)` is the
+stabilizer of {lean}`mk F L` in {lean}`F ≃ₐ[K] F`. -/
 theorem range_restrictNormalHom_eq_stabilizer_mk (K : Type u) (F : Type v) (L : Type w)
     [Field K] [Field F] [Algebra K F] [Normal K F] [Field L]
     [Algebra K L] [Algebra F L] [IsScalarTower K F L] [Module.Finite F L] :
@@ -629,8 +667,10 @@ theorem range_restrictNormalHom_eq_stabilizer_mk (K : Type u) (F : Type v) (L : 
     AlgHom.restrictNormalHom_eq_iff]
   simp only [IsScalarTower.toAlgHom_apply]
 
-/-- **Automorphism count in a tower with normal bottom step.** When `F/K` is normal and `L/F` is
-finite, `#Aut_K(L) = #Aut_F(L) · #Stab_{Gal(F/K)}([L])`. -/
+/-- *Automorphism count in a tower with normal bottom step.* When $`F/K` is normal and $`L/F` is
+finite,
+$`\#\operatorname{Aut}_K(L) = \#\operatorname{Aut}_F(L) \cdot \#\operatorname{Stab}_{\operatorname{Gal}(F/K)}([L])`.
+-/
 theorem natCard_algEquiv_eq_mul_natCard_stabilizer_mk (K : Type u) (F : Type v) (L : Type w)
     [Field K] [Field F] [Algebra K F] [Normal K F] [Field L]
     [Algebra K L] [Algebra F L] [IsScalarTower K F L] [Module.Finite F L] :
@@ -641,9 +681,9 @@ theorem natCard_algEquiv_eq_mul_natCard_stabilizer_mk (K : Type u) (F : Type v) 
     range_restrictNormalHom_eq_stabilizer_mk K F L,
     Nat.card_congr (MonoidHom.ofInjective (AlgEquiv.restrictScalarsHom_injective K)).toEquiv]
 
-/-- **Class-level automorphism count for restriction of scalars.** When `F/K` is finite and normal,
-the automorphism count of `c.restrictScalars K` is `c.natCardAut` times the size of the stabilizer
-of `c` in `F ≃ₐ[K] F`. -/
+/-- *Class-level automorphism count for restriction of scalars.* When $`F/K` is finite and normal,
+the automorphism count of {lean}`c.restrictScalars K` is {lean}`c.natCardAut` times the size of the
+stabilizer of {lean}`c` in {lean}`F ≃ₐ[K] F`. -/
 theorem natCardAut_restrictScalars [Module.Finite K F] [Normal K F]
     (c : FiniteExtensionClass F) :
     (c.restrictScalars K).natCardAut =

@@ -9,16 +9,18 @@ public import TauCeti.RingTheory.LaurentSeries.PowerSubSelf
 public import TauCeti.FieldTheory.RatFunc.Valuation
 public import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # An Artin–Schreier class over an imperfect residue field
 
-Let `k = 𝔽_p(a)`. In `k((T))`, the class of `a T⁻ᵖ` has no integral representative and no
-representative with pole order prime to `p`. Indeed, `a` is not a `p`-th power in `k`, since
-its order at infinity is `-1`. Cancellation of the leading Laurent coefficient would require
+Let $`k = \mathbb{F}_p(a)`. In $`k((T))`, the class of $`a T^{-p}` has no integral representative
+and no representative with pole order prime to $`p`. Indeed, $`a` is not a $`p`-th power in $`k`,
+since its order at infinity is $`-1`. Cancellation of the leading Laurent coefficient would require
 such a root.
 
 This is a concrete counterexample to removing the perfect-residue-field hypothesis from
-Artin–Schreier reduction (Stichtenoth, *Algebraic Function Fields and Codes*, second edition,
+Artin–Schreier reduction (Stichtenoth, _Algebraic Function Fields and Codes_, second edition,
 Proposition 3.7.8). The obstruction holds already in the completion, so allowing infinite
 Laurent series as substitutions does not repair it.
 -/
@@ -29,8 +31,8 @@ open scoped LaurentSeries
 
 namespace TauCeti
 
-/-- In `𝔽_p(a)((T))`, the class of `a T⁻ᵖ` has no reduced Artin–Schreier representative:
-every substitution leaves a pole whose order is divisible by `p`. -/
+/-- In $`\mathbb{F}_p(a)((T))`, the class of $`a T^{-p}` has no reduced Artin–Schreier
+representative: every substitution leaves a pole whose order is divisible by {lean}`p`. -/
 theorem not_exists_reduced_artinSchreier_representative_ratFunc_zmod
     (p : ℕ) [Fact p.Prime] :
     ¬ ∃ w : (RatFunc (ZMod p))⸨X⸩,

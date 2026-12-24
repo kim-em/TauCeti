@@ -8,40 +8,45 @@ module
 public import TauCeti.FieldTheory.FunctionField.Divisor.TameReciprocity.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Residue
 public import TauCeti.FieldTheory.RatFunc.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil reciprocity for the tame symbol on the projective line
 
-For nonzero rational functions `f, g ∈ k(x)` over an arbitrary field `k`, **Weil reciprocity** is
+For nonzero rational functions $`f, g \in k(x)` over an arbitrary field $`k`, *Weil reciprocity* is
 the identity
 
-`∏_P N_{k(P)/k} (tameValue P f g) = 1`,
+$`\prod_P N_{k(P)/k}(\operatorname{tameValue}(P, f, g)) = 1`,
 
-the product running over all places `P` of `k(x) / k`: the finite places `P_q` of the monic
-irreducible polynomials `q` and the place at infinity. This is the degree-two case of Weil
-reciprocity on `ℙ¹` (Weibel, *K-book*, III.6.5.3).
+the product running over all places $`P` of $`k(x) / k`: the finite places $`P_q` of the monic
+irreducible polynomials $`q` and the place at infinity. This is the degree-two case of Weil
+reciprocity on $`\mathbb{P}^1` (Weibel, _K-book_, III.6.5.3).
 
-The product is bimultiplicative in `f` and `g`
-(`TauCeti.Place.finprod_normUnits_tameValue_mul_left`), so it suffices to check the identity on
-generators of `k(x)ˣ`: the nonzero constants and the monic irreducible polynomials
-(`TauCeti.RatFunc.closure_unitsGenerators_eq_top`). Constants are handled on every function field
-by the product formula (`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_left` and
-`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_right`), and so is `{q, q}`
-(`TauCeti.Place.finprod_normUnits_tameValue_self`). For distinct monic irreducible polynomials `q`
-and `r` of degrees `m` and `n` only three places contribute. At `P_q` the tame value is the inverse
-of the residue of `r`, whose norm is the resultant `Res(q, r)`; at `P_r` it is the residue of `q`,
-of norm `Res(r, q)`; at infinity, where `q` and `r` have orders `-m` and `-n`, it is
-`(-1) ^ (m n)` times the value at infinity of `r ^ m / q ^ n`, which is `1`. The product
-`Res(q, r)⁻¹ · Res(r, q) · (-1) ^ (m n)` is `1` because `Res(r, q) = (-1) ^ (m n) Res(q, r)`.
+The product is bimultiplicative in $`f` and $`g`
+({name}`TauCeti.Place.finprod_normUnits_tameValue_mul_left`), so it suffices to check the identity
+on generators of $`k(x)^x`: the nonzero constants and the monic irreducible polynomials
+({name}`TauCeti.RatFunc.closure_unitsGenerators_eq_top`). Constants are handled on every function
+field by the product formula ({name}`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_left`
+and {name}`TauCeti.Place.finprod_normUnits_tameValue_map_algebraMap_right`), and so is $`\{q, q\}`
+({name}`TauCeti.Place.finprod_normUnits_tameValue_self`). For distinct monic irreducible polynomials
+$`q` and $`r` of degrees $`m` and $`n` only three places contribute. At $`P_q` the tame value is the
+inverse of the residue of $`r`, whose norm is the resultant $`\operatorname{Res}(q, r)`; at $`P_r`
+it is the residue of $`q`, of norm $`\operatorname{Res}(r, q)`; at infinity, where $`q` and $`r`
+have orders $`-m` and $`-n`, it is $`(-1)^{m n}` times the value at infinity of $`r^m / q^n`, which
+is $`1`. The product
+$`\operatorname{Res}(q, r)^{-1} \cdot \operatorname{Res}(r, q) \cdot (-1)^{m n}` is $`1` because
+$`\operatorname{Res}(r, q) = (-1)^{m n} \operatorname{Res}(q, r)`.
 
 ## Main results
 
-* `TauCeti.Place.finprod_normUnits_tameValue_ratFunc`: **Weil reciprocity for the tame symbol on
-  the rational function field.**
+* {forward}`TauCeti.Place.finprod_normUnits_tameValue_ratFunc`: *Weil reciprocity for the tame
+  symbol on the rational function field.*
 
 ## References
 
-* C. Weibel, *The K-book*, III.6.5.3 (Weil Reciprocity Formula) and III.7.5.1.
+* C. Weibel, _The K-book_, III.6.5.3 (Weil Reciprocity Formula) and III.7.5.1.
 -/
 
 public section
@@ -53,7 +58,7 @@ namespace TauCeti.Place
 variable {k : Type*} [Field k]
 
 /-- The quotient of two monic polynomials of the same degree is a unit at infinity, with local
-factor `1` there. -/
+factor $`1` there. -/
 private theorem ord_infty_polyUnit_div_polyUnit_eq_zero_and_normResidueOrOne_eq_one {A B : k[X]}
     (hA : A.Monic) (hB : B.Monic) (h : A.natDegree = B.natDegree) :
     (infty k).ord ((RatFunc.polyUnit A hA.ne_zero / RatFunc.polyUnit B hB.ne_zero : (RatFunc k)ˣ) :
@@ -88,8 +93,8 @@ private theorem ord_adicOfIrreducible_polyUnit {s t : k[X]} (hs : Irreducible s)
   rw [RatFunc.coe_polyUnit, ord_adicOfIrreducible_algebraMap_irreducible hs ht]
   simp [hst]
 
-/-- The local factor of `{q, r}` at the place of `q` is `Res(q, r)⁻¹`, for `q` monic irreducible
-and `r` irreducible and not associated to `q`. -/
+/-- The local factor of $`\{q, r\}` at the place of {lean}`q` is $`\operatorname{Res}(q, r)^{-1}`,
+for {lean}`q` monic irreducible and {lean}`r` irreducible and not associated to {lean}`q`. -/
 private theorem coe_normUnits_tameValue_adicOfIrreducible {q r : k[X]} (hq : q.Monic)
     (hqi : Irreducible q) (hri : Irreducible r) (hqr : ¬Associated q r) :
     (Algebra.normUnits k ((adicOfIrreducible hqi).tameValue (RatFunc.polyUnit q hqi.ne_zero)
@@ -107,8 +112,9 @@ private theorem coe_normUnits_tameValue_adicOfIrreducible {q r : k[X]} (hq : q.M
     RatFunc.num_algebraMap, RatFunc.denom_algebraMap]
   simp
 
-/-- The local factor of `{q, r}` at infinity is `(-1) ^ (deg q · deg r)`, for `q` and `r` monic:
-there `q` and `r` have orders `-deg q` and `-deg r`, and `r ^ deg q / q ^ deg r` has value `1`. -/
+/-- The local factor of $`\{q, r\}` at infinity is $`(-1)^{\deg q \cdot \deg r}`, for {lean}`q` and
+{lean}`r` monic: there {lean}`q` and {lean}`r` have orders $`-\deg q` and $`-\deg r`, and
+$`r^{\deg q} / q^{\deg r}` has value $`1`. -/
 private theorem coe_normUnits_tameValue_infty {q r : k[X]} (hq : q.Monic) (hr : r.Monic) :
     (Algebra.normUnits k ((infty k).tameValue (RatFunc.polyUnit q hq.ne_zero)
       (RatFunc.polyUnit r hr.ne_zero)) : k) = (-1) ^ (q.natDegree * r.natDegree) := by
@@ -133,8 +139,8 @@ private theorem coe_normUnits_tameValue_infty {q r : k[X]} (hq : q.Monic) (hr : 
     normResidueOrOne_zpow, hneg, zpow_natCast]
   simp
 
-/-- Only the places of `q` and `r` and the place at infinity contribute to the product of the
-normed tame values of two irreducible polynomials. -/
+/-- Only the places of {lean}`q` and {lean}`r` and the place at infinity contribute to the product
+of the normed tame values of two irreducible polynomials. -/
 private theorem mulSupport_normUnits_tameValue_polyUnit_subset {q r : k[X]} (hqi : Irreducible q)
     (hri : Irreducible r) [DecidableEq (Place k (RatFunc k))] :
     (Function.mulSupport fun P : Place k (RatFunc k) ↦ Algebra.normUnits k
@@ -152,9 +158,10 @@ private theorem mulSupport_normUnits_tameValue_polyUnit_subset {q r : k[X]} (hqi
     (ord_adicOfIrreducible_polyUnit hs hri fun h ↦
       hmem.2.1 ((adicOfIrreducible_eq_adicOfIrreducible_iff hs hri).2 h)), map_one]
 
-/-- **Weil reciprocity for two distinct monic irreducible polynomials.** The local factors at the
-places of `q` and `r` and at infinity are `Res(q, r)⁻¹`, `Res(r, q)` and
-`(-1) ^ (deg q · deg r)`, and `Res(r, q) = (-1) ^ (deg q · deg r) Res(q, r)`. -/
+/-- *Weil reciprocity for two distinct monic irreducible polynomials.* The local factors at the
+places of {lean}`q` and {lean}`r` and at infinity are $`\operatorname{Res}(q, r)^{-1}`,
+$`\operatorname{Res}(r, q)` and $`(-1)^{\deg q \cdot \deg r}`, and
+$`\operatorname{Res}(r, q) = (-1)^{\deg q \cdot \deg r} \operatorname{Res}(q, r)`. -/
 private theorem finprod_normUnits_tameValue_polyUnit {q r : k[X]} (hq : q.Monic)
     (hqi : Irreducible q) (hr : r.Monic) (hri : Irreducible r) (hqr : ¬Associated q r) :
     ∏ᶠ P : Place k (RatFunc k), Algebra.normUnits k
@@ -181,10 +188,10 @@ private theorem finprod_normUnits_tameValue_polyUnit {q r : k[X]} (hq : q.Monic)
         ((-1) ^ (q.natDegree * r.natDegree) * (-1) ^ (q.natDegree * r.natDegree)) := by ring
     _ = 1 := by rw [inv_mul_cancel₀ this, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_mul]
 
-/-- **Weil reciprocity for the tame symbol on the rational function field.** For nonzero
-`f, g ∈ k(x)`, the product over all places `P` of `k(x) / k` of the norms
-`N_{k(P)/k} (tameValue P f g)` is `1`. Only finitely many factors differ from `1`
-(`TauCeti.Place.finite_mulSupport_normUnits_tameValue`). -/
+/-- *Weil reciprocity for the tame symbol on the rational function field.* For nonzero
+$`f, g \in k(x)`, the product over all places $`P` of $`k(x) / k` of the norms
+$`N_{k(P)/k}(\operatorname{tameValue}(P, f, g))` is $`1`. Only finitely many factors differ from
+$`1` ({name}`TauCeti.Place.finite_mulSupport_normUnits_tameValue`). -/
 theorem finprod_normUnits_tameValue_ratFunc (f g : (RatFunc k)ˣ) :
     ∏ᶠ P : Place k (RatFunc k), Algebra.normUnits k (P.tameValue f g) = 1 := by
   have hK := IsFunctionField.ratFunc k

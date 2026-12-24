@@ -10,61 +10,73 @@ import Mathlib.FieldTheory.SeparableClosure
 import TauCeti.FieldTheory.FunctionField.Place.Expansion.Extension
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local degree of a completed extension of function fields
 
-Let `P'` be a place of `F' / k'` lying over the place `P` of `F / k`, where `F'` is integral over
-`F` and the residue extension `F'_{P'} / F_P` is finite, for instance because `F' / F` is finite.
-The completed extension `F̂_P → F̂'_{P'}` (`TauCeti.Place.completionExtension`) is then a finite
-extension of complete discretely valued fields of degree
+Let $`P'` be a place of $`F' / k'` lying over the place $`P` of $`F / k`, where $`F'` is integral
+over $`F` and the residue extension $`F'_{P'} / F_P` is finite, for instance because $`F' / F` is
+finite. The completed extension $`\hat{F}_P \to \hat{F}'_{P'}`
+({name}`TauCeti.Place.completionExtension`) is then a finite extension of complete discretely valued
+fields of degree
 
-`[F̂'_{P'} : F̂_P] = e(P' ∣ P) · f(P' ∣ P)`,
+$`[\hat{F}'_{P'} : \hat{F}_P] = e(P' \mid P) \cdot f(P' \mid P)`,
 
-and the completed valuation ring `𝒪̂_{P'}` is a free module of the same rank over `𝒪̂_P`. Neither
-separability nor perfectness is assumed, of `F' / F`, of the residue extension, or of the
-constants: an inseparable residue extension is counted with its full degree. This identifies the
-completion at a place as a finite extension of complete discrete valuation rings, the setting in
-which integral bases, trace forms and the different of a completed extension are computed.
+and the completed valuation ring $`\hat{\mathcal{O}}_{P'}` is a free module of the same rank over
+$`\hat{\mathcal{O}}_P`. Neither separability nor perfectness is assumed, of $`F' / F`, of the
+residue extension, or of the constants: an inseparable residue extension is counted with its full
+degree. This identifies the completion at a place as a finite extension of complete discrete
+valuation rings, the setting in which integral bases, trace forms and the different of a completed
+extension are computed.
 
-The proof exhibits an explicit basis. Choose `u_i ∈ 𝒪_{P'}` whose residues form a basis of
-`F'_{P'}` over `F_P`, and a uniformizer `t` at `P'`. The products `u_i t ^ j` for
-`0 ≤ j < e(P' ∣ P)` are linearly independent over `F̂_P`: the order at `P'` of an `F̂_P`-combination
-of the `u_i` is a multiple of `e(P' ∣ P)`, so the blocks attached to different powers of `t` have
-distinct orders. They span `𝒪̂_{P'}` over `𝒪̂_P`: every function regular at `P'` agrees to order
-`e(P' ∣ P)` with an `𝒪_P`-combination of them, that is, they span `𝒪̂_{P'}` modulo
-`𝔪̂_P 𝒪̂_{P'}`, and Nakayama's lemma over the complete ring `𝒪̂_P`
-(`AdicCompletion.surjective_of_mkQ_comp_surjective`) lifts this to an exact expansion. Finally,
-a power of a uniformizer of `P` carries every completed function into `𝒪̂_{P'}`, so the same
-products span `F̂'_{P'}` over `F̂_P`.
+The proof exhibits an explicit basis. Choose $`u_i \in \mathcal{O}_{P'}` whose residues form a basis
+of $`F'_{P'}` over $`F_P`, and a uniformizer $`t` at $`P'`. The products $`u_i t^j` for
+$`0 \le j < e(P' \mid P)` are linearly independent over $`\hat{F}_P`: the order at $`P'` of an
+$`\hat{F}_P`-combination of the $`u_i` is a multiple of $`e(P' \mid P)`, so the blocks attached to
+different powers of $`t` have distinct orders. They span $`\hat{\mathcal{O}}_{P'}` over
+$`\hat{\mathcal{O}}_P`: every function regular at $`P'` agrees to order $`e(P' \mid P)` with an
+$`\mathcal{O}_P`-combination of them, that is, they span $`\hat{\mathcal{O}}_{P'}` modulo
+$`\hat{\mathfrak{m}}_P \hat{\mathcal{O}}_{P'}`, and Nakayama's lemma over the complete ring
+$`\hat{\mathcal{O}}_P`
+({name (scope := "Mathlib.RingTheory.AdicCompletion.Functoriality")}`AdicCompletion.surjective_of_mkQ_comp_surjective`)
+lifts this to an exact expansion. Finally, a power of a uniformizer of $`P` carries every completed
+function into $`\hat{\mathcal{O}}_{P'}`, so the same products span $`\hat{F}'_{P'}` over
+$`\hat{F}_P`.
 
-The algebra structures are explicit, since different places over `P` give different completed
-extensions: install `TauCeti.Place.completionExtensionAlgebra` and
-`TauCeti.Place.completionIntegersExtensionAlgebra` locally. The latter is the algebra of the map
-`TauCeti.Place.completionIntegersExtension` of completed valuation rings, defined beside the
-completed extension.
+The algebra structures are explicit, since different places over $`P` give different completed
+extensions: install {name}`TauCeti.Place.completionExtensionAlgebra` and
+{name}`TauCeti.Place.completionIntegersExtensionAlgebra` locally. The latter is the algebra of the
+map {name}`TauCeti.Place.completionIntegersExtension` of completed valuation rings, defined beside
+the completed extension.
 
 ## Main results
 
-* `TauCeti.Place.linearIndependent_completionEmbedding_mul_pow` and
-  `TauCeti.Place.span_completion_eq_top`: the products `u_i t ^ j` form a basis of `F̂'_{P'}`
-  over `F̂_P`.
-* `TauCeti.Place.linearIndependent_completionIntegersEmbedding_mul_pow` and
-  `TauCeti.Place.span_completionIntegers_eq_top`: they form a basis of `𝒪̂_{P'}` over `𝒪̂_P`.
-* `TauCeti.Place.moduleFinite_completionIntegers`, `TauCeti.Place.moduleFree_completionIntegers`
-  and `TauCeti.Place.finrank_completionIntegers`: `𝒪̂_{P'}` is finite free over `𝒪̂_P` of rank
-  `e(P' ∣ P) f(P' ∣ P)`.
-* `TauCeti.Place.finiteDimensional_completion` and `TauCeti.Place.finrank_completion`: **the
-  local degree** `[F̂'_{P'} : F̂_P] = e(P' ∣ P) f(P' ∣ P)`.
-* `TauCeti.Place.isIntegralClosure_completionIntegers`,
-  `TauCeti.Place.isSeparable_completion`, and `TauCeti.Place.restrict_completionPlace`: `𝒪̂_{P'}`
-  is the integral closure of `𝒪̂_P` in `F̂'_{P'}`, separability of `F' / F` passes to
-  `F̂'_{P'} / F̂_P`, and over a common constant field `k` the completed upper place restricts to the
-  completed lower place.
+* {forward}`TauCeti.Place.linearIndependent_completionEmbedding_mul_pow` and
+  {forward}`TauCeti.Place.span_completion_eq_top`: the products $`u_i t^j` form a basis of
+  $`\hat{F}'_{P'}` over $`\hat{F}_P`.
+* {forward}`TauCeti.Place.linearIndependent_completionIntegersEmbedding_mul_pow` and
+  {forward}`TauCeti.Place.span_completionIntegers_eq_top`: they form a basis of
+  $`\hat{\mathcal{O}}_{P'}` over $`\hat{\mathcal{O}}_P`.
+* {forward}`TauCeti.Place.moduleFinite_completionIntegers`,
+  {forward}`TauCeti.Place.moduleFree_completionIntegers` and
+  {forward}`TauCeti.Place.finrank_completionIntegers`: $`\hat{\mathcal{O}}_{P'}` is finite free over
+  $`\hat{\mathcal{O}}_P` of rank $`e(P' \mid P) f(P' \mid P)`.
+* {forward}`TauCeti.Place.finiteDimensional_completion` and
+  {forward}`TauCeti.Place.finrank_completion`: *the local degree*
+  $`[\hat{F}'_{P'} : \hat{F}_P] = e(P' \mid P) f(P' \mid P)`.
+* {forward}`TauCeti.Place.isIntegralClosure_completionIntegers`,
+  {forward}`TauCeti.Place.isSeparable_completion`, and
+  {forward}`TauCeti.Place.restrict_completionPlace`: $`\hat{\mathcal{O}}_{P'}` is the integral
+  closure of $`\hat{\mathcal{O}}_P` in $`\hat{F}'_{P'}`, separability of $`F' / F` passes to
+  $`\hat{F}'_{P'} / \hat{F}_P`, and over a common constant field $`k` the completed upper place
+  restricts to the completed lower place.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter II, §§2–3.
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter II, §§2–3.
 -/
 
 public section
@@ -84,8 +96,9 @@ section Completion
 
 variable {ι : Type*}
 
-/-- A completed function regular at `P'` and vanishing there to order `e(P' ∣ P)` is a multiple of
-a uniformizer of `P`: it lies in `𝔪̂_P • 𝒪̂_{P'}`. -/
+/-- A completed function regular at {lean}`P'` and vanishing there to order $`e(P' \mid P)` is a
+multiple of a uniformizer of {lean}`P`: it lies in
+$`\hat{\mathfrak{m}}_P \cdot \hat{\mathcal{O}}_{P'}`. -/
 theorem mem_maximalIdeal_smul_top_of_mem_filtration {z : P'.completionPlace.integers}
     (hz : (z : P'.Completion) ∈ P'.completionPlace.filtration (ramificationIdx F P')) :
     letI := P.completionIntegersExtensionAlgebra P' hP
@@ -116,11 +129,12 @@ theorem mem_maximalIdeal_smul_top_of_mem_filtration {z : P'.completionPlace.inte
   rw [hzw]
   exact Submodule.smul_mem_smul hπm Submodule.mem_top
 
-/-- **The completed valuation ring is spanned by an expansion basis.** If the residues of
-`u i ∈ 𝒪_{P'}` span the residue field of `P'` over that of `P`, and `t` is a uniformizer at `P'`,
-then the products `u i * t ^ j` for `0 ≤ j < e(P' ∣ P)` span `𝒪̂_{P'}` over `𝒪̂_P`. Modulo
-`𝔪̂_P 𝒪̂_{P'}` this is the expansion of a function to order `e(P' ∣ P)`, and the completeness of
-`𝒪̂_P` lifts it to an exact expansion. -/
+/-- *The completed valuation ring is spanned by an expansion basis.* If the residues of
+$`u i \in \mathcal{O}_{P'}` span the residue field of {lean}`P'` over that of {lean}`P`, and
+{lean}`t` is a uniformizer at {lean}`P'`, then the products $`u(i) \cdot t^j` for
+$`0 \le j < e(P' \mid P)` span $`\hat{\mathcal{O}}_{P'}` over $`\hat{\mathcal{O}}_P`. Modulo
+$`\hat{\mathfrak{m}}_P \hat{\mathcal{O}}_{P'}` this is the expansion of a function to order
+$`e(P' \mid P)`, and the completeness of $`\hat{\mathcal{O}}_P` lifts it to an exact expansion. -/
 theorem span_completionIntegers_eq_top [Finite ι] (u : ι → P'.integers)
     (hu : Submodule.span (P'.restrict k F).ResidueField
       (Set.range fun i ↦ residue P'.integers (u i)) = ⊤)
@@ -166,7 +180,8 @@ theorem span_completionIntegers_eq_top [Finite ι] (u : ι → P'.integers)
     ((P'.completionEmbedding_mem_filtration_iff).mpr hc)
   simpa [map_sub] using this
 
-/-- The completed extension sends functions vanishing at `P` to functions vanishing at `P'`. -/
+/-- The completed extension sends functions vanishing at {lean}`P` to functions vanishing at
+{lean}`P'`. -/
 private theorem completionExtension_mem_filtration_one {x : P.Completion}
     (hx : x ∈ P.completionPlace.filtration 1) :
     P.completionExtension P' hP x ∈ P'.completionPlace.filtration 1 := by
@@ -178,10 +193,11 @@ private theorem completionExtension_mem_filtration_one {x : P.Completion}
   have he : (1 : ℤ) ≤ ramificationIdx F P' := by exact_mod_cast ramificationIdx_pos F P'
   nlinarith
 
-/-- Second stage of `exists_ord_sum_completion_eq_mul`: if the normalized coefficients `c i / c i₀`
-are approximated modulo `filtration 1` by functions `d i` regular at the place below, whose
-combination `T` with the `u i` is nonzero of order `0`, then the combination with the `c i` is
-nonzero of order a multiple of `e(P' ∣ P)`. -/
+/-- Second stage of {forward}`TauCeti.Place.exists_ord_sum_completion_eq_mul`: if the normalized
+coefficients $`c i / c i_0` are approximated modulo $`\operatorname{filtration}(1)` by functions
+{lean}`fun i => d i` regular at the place below, whose combination $`T` with the
+{lean}`fun i => u i` is nonzero of order $`0`, then the combination with the {lean}`fun i => c i` is
+nonzero of order a multiple of $`e(P' \mid P)`. -/
 private theorem exists_ord_sum_completion_eq_mul_of_approx [Fintype ι] (u : ι → P'.integers)
     (c : ι → (P'.restrict k F).Completion) {i₀ : ι} (hc₀ : c i₀ ≠ 0)
     (d : ι → (P'.restrict k F).integers)
@@ -233,9 +249,9 @@ private theorem exists_ord_sum_completion_eq_mul_of_approx [Fintype ι] (u : ι 
   refine ⟨hsum ▸ mul_ne_zero hE0 hS0, (P'.restrict k F).completionPlace.ord (c i₀), ?_⟩
   rw [hsum, P'.completionPlace.ord_mul hE0 hS0, ord_completionExtension, hordS, add_zero]
 
-/-- A nontrivial combination, with coefficients in the completion below, of functions `u i`
-regular at `P'` with independent residues is nonzero, and its order at `P'` is a multiple of
-`e(P' ∣ P)`. -/
+/-- A nontrivial combination, with coefficients in the completion below, of functions
+{lean}`fun i => u i` regular at {lean}`P'` with independent residues is nonzero, and its order at
+{lean}`P'` is a multiple of $`e(P' \mid P)`. -/
 private theorem exists_ord_sum_completion_eq_mul [Fintype ι] (u : ι → P'.integers)
     (hu : LinearIndependent (P'.restrict k F).ResidueField fun i ↦ residue P'.integers (u i))
     (c : ι → (P'.restrict k F).Completion) {i₁ : ι} (hi₁ : c i₁ ≠ 0) :
@@ -269,7 +285,7 @@ private theorem exists_ord_sum_completion_eq_mul [Fintype ι] (u : ι → P'.int
   obtain ⟨hne, hord⟩ := sum_ne_zero_and_ord_eq_zero_of_isUnit k F P' u hu d hunit
   exact exists_ord_sum_completion_eq_mul_of_approx P' u c hc₀ d hd hord hne
 
-/-- The finite case of `TauCeti.Place.linearIndependent_completionEmbedding_mul_pow`. -/
+/-- The finite case of {forward}`TauCeti.Place.linearIndependent_completionEmbedding_mul_pow`. -/
 private theorem linearIndependent_completionEmbedding_mul_pow_of_finite [Finite ι]
     (u : ι → P'.integers)
     (hu : LinearIndependent (P'.restrict k F).ResidueField fun i ↦ residue P'.integers (u i))
@@ -317,11 +333,11 @@ private theorem linearIndependent_completionEmbedding_mul_pow_of_finite [Finite 
     (fun j ↦ A j * P'.completionEmbedding t ^ (j : ℕ)) hTord
     (mul_ne_zero hA₁ (pow_ne_zero _ ht0)) hkey
 
-/-- **Independence over the completed field below.** If the residues of `u i ∈ 𝒪_{P'}` are
-independent over the residue field of `P`, and `t` is a uniformizer at `P'`, then the products
-`u i * t ^ j` for `0 ≤ j < e(P' ∣ P)` are linearly independent over the completion of `F` at `P`
-inside the completion of `F'` at `P'`. This is the completed form of
-`TauCeti.Place.linearIndependent_mul_pow_of_linearIndependent_residue`. -/
+/-- *Independence over the completed field below.* If the residues of $`u i \in \mathcal{O}_{P'}`
+are independent over the residue field of {lean}`P`, and {lean}`t` is a uniformizer at {lean}`P'`,
+then the products $`u(i) \cdot t^j` for $`0 \le j < e(P' \mid P)` are linearly independent over the
+completion of {lean}`F` at {lean}`P` inside the completion of {lean}`F'` at {lean}`P'`. This is the
+completed form of {name}`TauCeti.Place.linearIndependent_mul_pow_of_linearIndependent_residue`. -/
 theorem linearIndependent_completionEmbedding_mul_pow (u : ι → P'.integers)
     (hu : LinearIndependent (P'.restrict k F).ResidueField fun i ↦ residue P'.integers (u i))
     {t : F'} (ht : P'.ord t = 1) :
@@ -341,9 +357,9 @@ theorem linearIndependent_completionEmbedding_mul_pow (u : ι → P'.integers)
   exact hI.comp f fun p q h ↦ Subtype.ext <|
     congrArg (fun x : I × Fin (ramificationIdx F P') ↦ (x.1.val, x.2)) h
 
-/-- The expansion family spans the completion of `F'` at `P'` over the completion of `F` at
-`P`: a completed function becomes regular at `P'` after multiplication by a power of a
-uniformizer of `P`. -/
+/-- The expansion family spans the completion of {lean}`F'` at {lean}`P'` over the completion of
+{lean}`F` at {lean}`P`: a completed function becomes regular at {lean}`P'` after multiplication by a
+power of a uniformizer of {lean}`P`. -/
 theorem span_completion_eq_top [Finite ι] (u : ι → P'.integers)
     (hu : Submodule.span (P'.restrict k F).ResidueField
       (Set.range fun i ↦ residue P'.integers (u i)) = ⊤)
@@ -413,8 +429,8 @@ section Degree
 
 variable [FiniteDimensional (P'.restrict k F).ResidueField P'.ResidueField]
 
-/-- A family of functions regular at `P'` whose residues form a basis of the residue extension,
-together with a uniformizer at `P'`. -/
+/-- A family of functions regular at {lean}`P'` whose residues form a basis of the residue
+extension, together with a uniformizer at {lean}`P'`. -/
 private theorem exists_residue_basis :
     ∃ (u : Fin (relativeDegree k F P') → P'.integers) (t : P'.integers),
       LinearIndependent (P'.restrict k F).ResidueField (fun i ↦ residue P'.integers (u i)) ∧
@@ -428,7 +444,7 @@ private theorem exists_residue_basis :
   · simpa [hu] using bκ.linearIndependent
   · simp [hu]
 
-/-- The expansion family is a basis of `𝒪̂_{P'}` over `𝒪̂_P`. -/
+/-- The expansion family is a basis of $`\hat{\mathcal{O}}_{P'}` over $`\hat{\mathcal{O}}_P`. -/
 private theorem nonempty_basis_completionIntegers :
     letI := P.completionIntegersExtensionAlgebra P' hP
     Nonempty (Module.Basis (Fin (relativeDegree k F P') × Fin (ramificationIdx F P'))
@@ -438,7 +454,8 @@ private theorem nonempty_basis_completionIntegers :
     Module.Basis.mk (linearIndependent_completionIntegersEmbedding_mul_pow P P' hP u hli ht)
       (span_completionIntegers_eq_top P P' hP u hsp ht).ge⟩
 
-/-- The expansion family is a basis of the completion at `P'` over the completion at `P`. -/
+/-- The expansion family is a basis of the completion at {lean}`P'` over the completion at
+{lean}`P`. -/
 private theorem nonempty_basis_completion :
     letI := P.completionExtensionAlgebra P' hP
     Nonempty (Module.Basis (Fin (relativeDegree k F P') × Fin (ramificationIdx F P'))
@@ -448,23 +465,23 @@ private theorem nonempty_basis_completion :
     Module.Basis.mk (linearIndependent_completionEmbedding_mul_pow P P' hP u hli ht)
       (span_completion_eq_top P P' hP u hsp ht).ge⟩
 
-/-- The completed valuation ring of `P'` is a finite module over the completed valuation ring
-of `P`. -/
+/-- The completed valuation ring of {lean}`P'` is a finite module over the completed valuation ring
+of {lean}`P`. -/
 theorem moduleFinite_completionIntegers :
     letI := P.completionIntegersExtensionAlgebra P' hP
     Module.Finite P.completionPlace.integers P'.completionPlace.integers :=
   letI := P.completionIntegersExtensionAlgebra P' hP
   .of_basis (nonempty_basis_completionIntegers P P' hP).some
 
-/-- The completed valuation ring of `P'` is a free module over the completed valuation ring
-of `P`. -/
+/-- The completed valuation ring of {lean}`P'` is a free module over the completed valuation ring
+of {lean}`P`. -/
 theorem moduleFree_completionIntegers :
     letI := P.completionIntegersExtensionAlgebra P' hP
     Module.Free P.completionPlace.integers P'.completionPlace.integers :=
   letI := P.completionIntegersExtensionAlgebra P' hP
   .of_basis (nonempty_basis_completionIntegers P P' hP).some
 
-/-- **The rank of the completed valuation ring** is `e(P' ∣ P) f(P' ∣ P)`. -/
+/-- *The rank of the completed valuation ring* is $`e(P' \mid P) f(P' \mid P)`. -/
 theorem finrank_completionIntegers :
     letI := P.completionIntegersExtensionAlgebra P' hP
     Module.finrank P.completionPlace.integers P'.completionPlace.integers =
@@ -473,15 +490,16 @@ theorem finrank_completionIntegers :
   (Module.finrank_eq_card_basis (nonempty_basis_completionIntegers P P' hP).some).trans
     (by simp [mul_comm])
 
-/-- The completion of `F'` at `P'` is a finite extension of the completion of `F` at `P`. -/
+/-- The completion of {lean}`F'` at {lean}`P'` is a finite extension of the completion of {lean}`F`
+at {lean}`P`. -/
 theorem finiteDimensional_completion :
     letI := P.completionExtensionAlgebra P' hP
     FiniteDimensional P.Completion P'.Completion :=
   letI := P.completionExtensionAlgebra P' hP
   .of_basis (nonempty_basis_completion P P' hP).some
 
-/-- **The local degree is `e f`**: the completion of `F'` at `P'` has degree
-`e(P' ∣ P) f(P' ∣ P)` over the completion of `F` at `P`. -/
+/-- *The local degree is $`e f`*: the completion of {lean}`F'` at {lean}`P'` has degree
+$`e(P' \mid P) f(P' \mid P)` over the completion of {lean}`F` at {lean}`P`. -/
 theorem finrank_completion :
     letI := P.completionExtensionAlgebra P' hP
     Module.finrank P.Completion P'.Completion = ramificationIdx F P' * relativeDegree k F P' :=
@@ -489,8 +507,9 @@ theorem finrank_completion :
   (Module.finrank_eq_card_basis (nonempty_basis_completion P P' hP).some).trans
     (by simp [mul_comm])
 
-/-- For an integral extension `F' / F` with finite residue extension, `𝒪̂_{P'}` is the integral
-closure of `𝒪̂_P` in `F̂'_{P'}` (with no separability hypothesis). -/
+/-- For an integral extension $`F' / F` with finite residue extension, $`\hat{\mathcal{O}}_{P'}` is
+the integral closure of $`\hat{\mathcal{O}}_P` in $`\hat{F}'_{P'}` (with no separability
+hypothesis). -/
 theorem isIntegralClosure_completionIntegers :
     letI := P.completionExtensionAlgebra P' hP
     letI := P.completionIntegersExtensionAlgebra P' hP
@@ -500,8 +519,9 @@ theorem isIntegralClosure_completionIntegers :
   have := P.moduleFinite_completionIntegers P' hP
   infer_instance
 
-/-- **Completion preserves separability**: for an integral separable extension `F' / F` with finite
-residue extension at `P' ∣ P`, `F̂'_{P'} / F̂_P` is separable (with arbitrary residue fields). -/
+/-- *Completion preserves separability*: for an integral separable extension $`F' / F` with finite
+residue extension at $`P' \mid P`, $`\hat{F}'_{P'} / \hat{F}_P` is separable (with arbitrary residue
+fields). -/
 theorem isSeparable_completion [Algebra.IsSeparable F F'] :
     letI := P.completionExtensionAlgebra P' hP
     Algebra.IsSeparable P.Completion P'.Completion := by
@@ -537,8 +557,8 @@ variable {k F F' : Type*} [Field k] [Field F] [Field F']
   [Algebra.IsIntegral F F'] (P : Place k F) (P' : Place k F') (hP : P'.restrict k F = P)
   [FiniteDimensional (P'.restrict k F).ResidueField P'.ResidueField]
 
-/-- For an integral extension `F' / F` over `k` with finite residue extension at `P' ∣ P`, the
-completed upper place restricts to the completed lower place. -/
+/-- For an integral extension $`F' / F` over {lean}`k` with finite residue extension at
+$`P' \mid P`, the completed upper place restricts to the completed lower place. -/
 @[simp]
 theorem restrict_completionPlace :
     letI := P.completionExtensionAlgebra P' hP

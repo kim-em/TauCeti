@@ -11,40 +11,46 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.Ba
 public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Localization.NormTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomials and the norm of divisors
 
-Let `F' / F` be a finite extension of an algebraic function field `F / k`, and let `z ∈ F'` have
-its poles bounded by an effective divisor `D` of `F'`. The coefficients of the characteristic
-polynomial of `z` over `F` are functions on the curve of `F`; this file bounds their poles by the
-norm `N(D)` of `D` (`TauCeti.Divisor.norm`):
+Let $`F' / F` be a finite extension of an algebraic function field $`F / k`, and let $`z \in F'`
+have its poles bounded by an effective divisor $`D` of $`F'`. The coefficients of the characteristic
+polynomial of $`z` over $`F` are functions on the curve of $`F`; this file bounds their poles by the
+norm $`N(D)` of $`D` ({name}`TauCeti.Divisor.norm`):
 
-`z ∈ L(D) → every coefficient of charpoly_{F'/F}(z) lies in L(N(D))`.
+$`z \in L(D) \to` every coefficient of $`\operatorname{charpoly}_{F'/F}(z)` lies in $`L(N(D))`.
 
-For the constant term this is the statement `N_{F'/F}(z) ∈ L(N(D))`, which follows from the
-order-of-a-norm formula. The other coefficients are not norms, and the bound for them is local.
-At a place `P` of `F`, take `w ∈ F'` with `ord_{P'} w = D(P')` at every place `P'` above `P`. Then
-`w` and `w z` are integral over `𝒪_P`, and in a basis of the free `𝒪_P`-module `𝒪'_P` the identity
-`det (w) · det (X - z) = det (X · w - w z)` exhibits `N(w) · charpoly(z)` as a polynomial with
-coefficients in `𝒪_P`. Since `ord_P N(w) = N(D)(P)`, every coefficient has order at least
-`-N(D)(P)` at `P`.
+For the constant term this is the statement $`N_{F'/F}(z) \in L(N(D))`, which follows from the
+order-of-a-norm formula. The other coefficients are not norms, and the bound for them is local. At a
+place $`P` of $`F`, take $`w \in F'` with $`\operatorname{ord}_{P'} w = D(P')` at every place $`P'`
+above $`P`. Then $`w` and $`w z` are integral over $`\mathcal{O}_P`, and in a basis of the free
+$`\mathcal{O}_P`-module $`\mathcal{O}'_P` the identity
+$`\det(w) \cdot \det(X - z) = \det(X \cdot w - w(z))` exhibits
+$`N(w) \cdot \operatorname{charpoly}(z)` as a polynomial with coefficients in $`\mathcal{O}_P`.
+Since $`\operatorname{ord}_P N(w) = N(D)(P)`, every coefficient has order at least $`-N(D)(P)` at
+$`P`.
 
 This is the device behind the monotonicity of the gonality along finite extensions: a
-transcendental `z ∈ F'` has a coefficient transcendental over `k`, which then has at most
-`deg N(D) = [k' : k] · deg D` poles, that is `deg D` poles when `k' = k`.
+transcendental $`z \in F'` has a coefficient transcendental over $`k`, which then has at most
+$`\deg N(D) = [k' : k] \cdot \deg D` poles, that is $`\deg D` poles when $`k' = k`.
 
 ## Main results
 
-* `TauCeti.Place.norm_mul_coeff_charpoly_mem_integers`: if `w` and `w z` are integral over `𝒪_P`,
-  then `N_{F'/F}(w)` times each coefficient of the characteristic polynomial of `z` lies in `𝒪_P`.
-* `TauCeti.Divisor.coeff_charpoly_mem_riemannRochSpace_norm`: for an effective `D` and
-  `z ∈ L(D)`, every coefficient of the characteristic polynomial of `z` over `F` lies in
-  `L(N(D))`.
+* {forward}`TauCeti.Place.norm_mul_coeff_charpoly_mem_integers`: if $`w` and $`w z` are integral
+  over $`\mathcal{O}_P`, then $`N_{F'/F}(w)` times each coefficient of the characteristic polynomial
+  of $`z` lies in $`\mathcal{O}_P`.
+* {forward}`TauCeti.Divisor.coeff_charpoly_mem_riemannRochSpace_norm`: for an effective $`D` and
+  $`z \in L(D)`, every coefficient of the characteristic polynomial of $`z` over $`F` lies in
+  $`L(N(D))`.
 
 ## References
 
-* B. Poonen, *Gonality of modular curves in characteristic `p`*, Math. Res. Lett. 14 (2007),
+* B. Poonen, _Gonality of modular curves in characteristic $`p`_, Math. Res. Lett. 14 (2007),
   Appendix A, Proposition A.1(vii).
 -/
 
@@ -63,13 +69,14 @@ variable {k F F' : Type*} [Field k] [Field F] [Field F'] [Algebra k F] [Algebra 
 
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
-/-- **Clearing the denominators of a characteristic polynomial at a place.** Let `P` be a place of
-`F / k` whose local model `𝒪'_P`, the integral closure of `𝒪_P` in `F'`, is a finite `𝒪_P`-module.
-If `w` and `w z` are integral over `𝒪_P`, then `N_{F'/F}(w)` times every coefficient of the
-characteristic polynomial of `z` over `F` lies in `𝒪_P`.
+/-- *Clearing the denominators of a characteristic polynomial at a place.* Let {lean}`P` be a place
+of $`F / k` whose local model $`\mathcal{O}'_P`, the integral closure of $`\mathcal{O}_P` in
+{lean}`F'`, is a finite $`\mathcal{O}_P`-module. If {lean}`w` and $`w z` are integral over
+$`\mathcal{O}_P`, then $`N_{F'/F}(w)` times every coefficient of the characteristic polynomial of
+{lean}`z` over {lean}`F` lies in $`\mathcal{O}_P`.
 
 The finiteness hypothesis holds for every finite extension of an algebraic function field
-(`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`). -/
+({name}`TauCeti.Place.moduleFinite_integralClosure_of_isFunctionField`). -/
 theorem norm_mul_coeff_charpoly_mem_integers [FiniteDimensional F F'] (P : Place k F)
     [Module.Finite P.integers (integralClosure P.integers F')]
     {w z : F'} (hw : w ∈ integralClosure P.integers F')
@@ -135,11 +142,11 @@ variable [Algebra k k'] [Algebra k F] [Algebra k' F'] [Algebra F F'] [Algebra k 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F'] [FiniteDimensional F F']
   [Algebra.IsIntegral k k']
 
-/-- **The coefficients of a characteristic polynomial lie in the Riemann–Roch space of the norm**
-(Poonen, Proposition A.1(vii)): for a finite extension `F' / F` of an algebraic function field
-`F / k`, an effective divisor `D` of `F' / k'` and `z ∈ L(D)`, every coefficient of the
-characteristic polynomial of `z` over `F` lies in `L(N(D))`. No separability hypothesis is
-needed. -/
+/-- *The coefficients of a characteristic polynomial lie in the Riemann–Roch space of the norm*
+(Poonen, Proposition A.1(vii)): for a finite extension $`F' / F` of an algebraic function field
+$`F / k`, an effective divisor {lean}`D` of $`F' / k'` and $`z \in L(D)`, every coefficient of the
+characteristic polynomial of {lean}`z` over {lean}`F` lies in $`L(N(D))`. No separability hypothesis
+is needed. -/
 theorem coeff_charpoly_mem_riemannRochSpace_norm (hF : IsFunctionField k F) {D : Divisor k' F'}
     (hD : 0 ≤ D) {z : F'} (hz : z ∈ riemannRochSpace D) (i : ℕ) :
     (Algebra.lmul F F' z).charpoly.coeff i ∈ riemannRochSpace (norm k F D) := by

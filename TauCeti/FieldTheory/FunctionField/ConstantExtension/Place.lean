@@ -14,40 +14,48 @@ import TauCeti.FieldTheory.FunctionField.ConstantExtension.Unramified
 import TauCeti.FieldTheory.FunctionField.Place.Existence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Places under arbitrary constant field extensions
 
-When an extension of constants `K / k` is not algebraic, the constant compositum `F' = F · K` of an
-algebraic function field `F / k` is no longer integral over `F`: some places of `F' / K` are
-trivial on `F`, so `TauCeti.Place.restrict` does not apply to arbitrary places upstairs. Instead, a
-place `Q'` of `F' / K` that is nontrivial on `F` is linked to a place `Q` of `F / k` by contraction
-of valuation rings, `Q'.integers.comap (algebraMap F F') = Q.integers`
-(`TauCeti.Place.isTrivialOn_or_existsUnique_integers_comap_eq`).
+When an extension of constants $`K / k` is not algebraic, the constant compositum $`F' = F \cdot K`
+of an algebraic function field $`F / k` is no longer integral over $`F`: some places of $`F' / K`
+are trivial on $`F`, so {name}`TauCeti.Place.restrict` does not apply to arbitrary places upstairs.
+Instead, a place $`Q'` of $`F' / K` that is nontrivial on $`F` is linked to a place $`Q` of $`F / k`
+by contraction of valuation rings,
+$`\operatorname{comap}(\operatorname{algebraMap}(F, F'), \operatorname{integers}(Q')) = \operatorname{integers}(Q)`
+({name}`TauCeti.Place.isTrivialOn_or_existsUnique_integers_comap_eq`).
 
 This file develops the extension and ramification behaviour of contracting places across a linearly
-disjoint constant extension `F' = F · K` for arbitrary `K / k`, supplying the local inputs for
-transcendental `RatFunc` ramification (`ConstantExtension.Ramification`) and base change of Belyi
-maps and geometric ramification partitions (`Belyi.BaseChange`, `Belyi.LocalData`).
+disjoint constant extension $`F' = F \cdot K` for arbitrary $`K / k`, supplying the local inputs for
+transcendental {name}`RatFunc` ramification
+({module -checked}`TauCeti.FieldTheory.FunctionField.ConstantExtension.Ramification`) and base
+change of Belyi maps and geometric ramification partitions (the Belyi base-change file, the Belyi
+local-data file).
 
 ## Main results
 
-* `TauCeti.Place.exists_integers_comap_eq`: every place of `F / k` extends to a contracting place
-  of `F' / K`.
-* `TauCeti.Place.existsUnique_integers_comap_eq_of_degree_eq_one`,
-  `TauCeti.Place.degree_eq_one_of_degree_eq_one_of_integers_comap_eq`, and
-  `TauCeti.Place.ramificationIdx_eq_one_of_degree_eq_one_of_integers_comap_eq`: a rational place of
-  `F / k` extends to a unique contracting place of `F' / K`, which remains rational and is
-  unramified over `F`.
-* `TauCeti.Place.equivOfRingEquiv_eq_self_of_degree_eq_one_of_integers_comap_eq`: an automorphism
-  of `F'` fixing `F` and preserving the constants fixes the place over a rational place of `F`.
-* `TauCeti.Place.ramificationIdx_eq_one_of_integers_comap_eq` and
-  `TauCeti.Place.ord_algebraMap_eq_of_integers_comap_eq`: when `k` is perfect and exact in `F`,
-  every contracting place of `F' / K` is unramified over `F` and preserves normalized orders on `F`.
+* {forward}`TauCeti.Place.exists_integers_comap_eq`: every place of $`F / k` extends to a
+  contracting place of $`F' / K`.
+* {forward}`TauCeti.Place.existsUnique_integers_comap_eq_of_degree_eq_one`,
+  {forward}`TauCeti.Place.degree_eq_one_of_degree_eq_one_of_integers_comap_eq`, and
+  {forward}`TauCeti.Place.ramificationIdx_eq_one_of_degree_eq_one_of_integers_comap_eq`: a rational
+  place of $`F / k` extends to a unique contracting place of $`F' / K`, which remains rational and
+  is unramified over $`F`.
+* {forward}`TauCeti.Place.equivOfRingEquiv_eq_self_of_degree_eq_one_of_integers_comap_eq`: an
+  automorphism of $`F'` fixing $`F` and preserving the constants fixes the place over a rational
+  place of $`F`.
+* {forward}`TauCeti.Place.ramificationIdx_eq_one_of_integers_comap_eq` and
+  {forward}`TauCeti.Place.ord_algebraMap_eq_of_integers_comap_eq`: when $`k` is perfect and exact in
+  $`F`, every contracting place of $`F' / K` is unramified over $`F` and preserves normalized orders
+  on $`F`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.6 (for the algebraic constant-extension case).
 -/
 
@@ -79,7 +87,7 @@ private theorem productMap_integers_injective
     TensorProduct.AlgebraTensorModule.map_eq]
   exact Module.Flat.rTensor_preserves_injective_linearMap O.val.toLinearMap Subtype.val_injective
 
-/-- **Existence of place extensions across a linearly disjoint constant extension.** -/
+/-- *Existence of place extensions across a linearly disjoint constant extension.* -/
 theorem exists_integers_comap_eq (hF : IsFunctionField k F)
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (hcomp : constantCompositum F K F' = ⊤) (Q : Place k F) :
@@ -249,7 +257,7 @@ private theorem exists_ord_and_const_of_degree_eq_one
     exact (mul_le_of_le_one_left'
       (Q'.mem_integers_iff.mp (Q'.algebraMap_mem_integers _))).trans_lt hR₂
 
-/-- **A rational place is unramified under any linearly disjoint constant extension.** -/
+/-- *A rational place is unramified under any linearly disjoint constant extension.* -/
 theorem ramificationIdx_eq_one_of_degree_eq_one_of_integers_comap_eq
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (hcomp : constantCompositum F K F' = ⊤) {Q : Place k F} (hQ : Q.degree = 1) {Q' : Place K F'}
@@ -260,7 +268,7 @@ theorem ramificationIdx_eq_one_of_degree_eq_one_of_integers_comap_eq
   obtain ⟨n, -, hord, -⟩ := exists_ord_and_const_of_degree_eq_one H hcomp hQ hw0
   exact_mod_cast Int.eq_one_of_dvd_one (by positivity) ⟨n, hw1 ▸ hord hQ'⟩
 
-/-- **A rational place has at most one extension across a linearly disjoint constant extension.** -/
+/-- *A rational place has at most one extension across a linearly disjoint constant extension.* -/
 theorem eq_of_degree_eq_one_of_integers_comap_eq
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (hcomp : constantCompositum F K F' = ⊤) {Q : Place k F} (hQ : Q.degree = 1)
@@ -274,7 +282,7 @@ theorem eq_of_degree_eq_one_of_integers_comap_eq
   rw [Q₁'.valuation_eq_exp_neg_ord hw0, Q₂'.valuation_eq_exp_neg_ord hw0, hord h₁, hord h₂,
     he₁, he₂]
 
-/-- **Unique extension of rational places across a linearly disjoint constant extension.** -/
+/-- *Unique extension of rational places across a linearly disjoint constant extension.* -/
 theorem existsUnique_integers_comap_eq_of_degree_eq_one (hF : IsFunctionField k F)
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (hcomp : constantCompositum F K F' = ⊤) {Q : Place k F} (hQ : Q.degree = 1) :
@@ -300,9 +308,10 @@ theorem degree_eq_one_of_degree_eq_one_of_integers_comap_eq
       WithZero.exp_lt_one_iff, neg_lt_zero, hord hQ', he]; omega⟩
   · exact ⟨c, hval heq.symm hQ'⟩
 
-/-- **An automorphism fixing `F` fixes the place over a rational place.** A ring automorphism `τ`
-of `F'` that fixes `F` and carries the constants `K` onto themselves along `σ` fixes every place
-of `F' / K` over a rational place of `F`, that place being unique. -/
+/-- *An automorphism fixing {lean}`F` fixes the place over a rational place.* A ring automorphism
+{lean}`τ` of {lean}`F'` that fixes {lean}`F` and carries the constants {lean}`K` onto themselves
+along {lean}`σ` fixes every place of $`F' / K` over a rational place of {lean}`F`, that place being
+unique. -/
 theorem equivOfRingEquiv_eq_self_of_degree_eq_one_of_integers_comap_eq
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (hcomp : constantCompositum F K F' = ⊤) {σ : K ≃+* K} {τ : F' ≃+* F'}
@@ -377,7 +386,8 @@ private theorem ramificationIdx_eq_one_of_isAlgClosed [PerfectField k] [IsAlgClo
       ord_algebraMap_restrict k F Q₁, hQ₁Q, he_bot, Nat.cast_one, one_mul, hϖ]
   rw [hord', hϖ, mul_one] at h1; exact_mod_cast h1
 
-/-- Contracting places are unramified across any constant extension over perfect, exact `k`. -/
+/-- Contracting places are unramified across any constant extension over perfect, exact {lean}`k`.
+-/
 theorem ramificationIdx_eq_one_of_integers_comap_eq [PerfectField k] (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hcomp : constantCompositum F K F' = ⊤)
     {Q : Place k F} {Q' : Place K F'}
@@ -424,8 +434,8 @@ theorem ramificationIdx_eq_one_of_integers_comap_eq [PerfectField k] (hF : IsFun
     ord_algebraMap_restrict K F' Q'', hQ'', hord', hϖ, mul_one] at h1
   exact Nat.eq_one_of_mul_eq_one_left (by exact_mod_cast h1)
 
-/-- Normalized orders on `F` are preserved at contracting places across any constant extension over
-perfect, exact `k`. -/
+/-- Normalized orders on {lean}`F` are preserved at contracting places across any constant extension
+over perfect, exact {lean}`k`. -/
 theorem ord_algebraMap_eq_of_integers_comap_eq [PerfectField k] (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hcomp : constantCompositum F K F' = ⊤)
     {Q : Place k F} {Q' : Place K F'}

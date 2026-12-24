@@ -9,30 +9,35 @@ import TauCeti.Examples.RingTheory.Polynomial.Cyclotomic.Comaximal
 import TauCeti.Examples.RingTheory.Polynomial.Cyclotomic.Completion.FiniteSubset
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Comaximal
 
+set_option doc.verso true
+
 /-!
 # Comaximal decomposition of integral cyclotomic completions
 
-Over `ℤ` the cyclotomic polynomials `Φ₁` and `Φ₆` are coprime, so the restrictions give
-`ℤ[q]^{1, 6} ≃ ℤ[q]^{1} × ℤ[q]^{6}`, which keeps every polynomial, such as `q`, `q ^ 2` and
-`1 - q`, in each factor, and whose inverse glues `q` at order one and `1 - q` at order six. The
-element restricting to `1` at order one and to `0` at order six is an idempotent other than `0` and
-`1`, and a zero divisor, so `ℤ[q]^{1, 6}` is not a domain. For the orders `1` and `2` the
-restrictions do not give the product: no element of `ℤ[q]^{1, 2}` restricts to `1` at order one and
-to `0` at order two. Finally, for an indexed union of parts with coprime cyclotomic polynomials
-across parts, which may overlap, the restrictions to the parts decompose the completion.
+Over $`\mathbb{Z}` the cyclotomic polynomials $`\Phi_1` and $`\Phi_6` are coprime, so the
+restrictions give $`\mathbb{Z}[q]^{1, 6} \simeq \mathbb{Z}[q]^1 \times \mathbb{Z}[q]^6`, which keeps
+every polynomial, such as $`q`, $`q^2` and $`1 - q`, in each factor, and whose inverse glues $`q` at
+order one and $`1 - q` at order six. The element restricting to $`1` at order one and to $`0` at
+order six is an idempotent other than $`0` and $`1`, and a zero divisor, so $`\mathbb{Z}[q]^{1, 6}`
+is not a domain. For the orders $`1` and $`2` the restrictions do not give the product: no element
+of $`\mathbb{Z}[q]^{1, 2}` restricts to $`1` at order one and to $`0` at order two. Finally, for an
+indexed union of parts with coprime cyclotomic polynomials across parts, which may overlap, the
+restrictions to the parts decompose the completion.
 
-The decomposition of `ℤ[q]^{1, 6}` along the comaximal classes `{1}` and `{6}` keeps every
-polynomial, such as `q`, `q ^ 2` and `1 - q`, in every class, and both of its factors are nonzero.
-Inside `{0, 1}`, over any ring, the completion along the class `{0}` of `0` is the zero ring.
+The decomposition of $`\mathbb{Z}[q]^{1, 6}` along the comaximal classes $`\{1\}` and $`\{6\}` keeps
+every polynomial, such as $`q`, $`q^2` and $`1 - q`, in every class, and both of its factors are
+nonzero. Inside $`\{0, 1\}`, over any ring, the completion along the class $`\{0\}` of $`0` is the
+zero ring.
 
-Over `ℚ` every positive order is a unit, and the cyclotomic polynomials of distinct orders are
-coprime. So `ℚ[q]^{1, 2} ≃ ℚ[q]^{1} × ℚ[q]^{2}` by the restrictions to the single orders. This
-keeps every polynomial, such as `q` and `q ^ 2`, in each factor, and its inverse glues `1 - q` at
-both orders into `1 - q`. Its adic form sends every polynomial to its image in the `(Φ₁)`- and
-`(Φ₂)`-adic completions of `ℚ[q]`. A single order gives one factor, and the empty set of orders the
-zero ring. The elements restricting to `1` at one order and to `0` at the other are nonzero
-orthogonal idempotents, and `ℚ[q]^{1, 2}` is not a domain. Nor is `ℤ[1/2][q]^{1, 2}`, as `2` is a
-unit of `ℤ[1/2]`, and nor is `ℤ[q]^{1, 6}`, whose orders are not units.
+Over $`\mathbb{Q}` every positive order is a unit, and the cyclotomic polynomials of distinct orders
+are coprime. So $`\mathbb{Q}[q]^{1, 2} \simeq \mathbb{Q}[q]^1 \times \mathbb{Q}[q]^2` by the
+restrictions to the single orders. This keeps every polynomial, such as $`q` and $`q^2`, in each
+factor, and its inverse glues $`1 - q` at both orders into $`1 - q`. Its adic form sends every
+polynomial to its image in the $`(\Phi_1)`- and $`(\Phi_2)`-adic completions of $`\mathbb{Q}[q]`. A
+single order gives one factor, and the empty set of orders the zero ring. The elements restricting
+to $`1` at one order and to $`0` at the other are nonzero orthogonal idempotents, and
+$`\mathbb{Q}[q]^{1, 2}` is not a domain. Nor is $`\mathbb{Z}[1/2][q]^{1, 2}`, as $`2` is a unit of
+$`\mathbb{Z}[1/2]`, and nor is $`\mathbb{Z}[q]^{1, 6}`, whose orders are not units.
 -/
 
 open Polynomial
@@ -139,7 +144,7 @@ example : (∀ c, Nontrivial (CycloCompletion ℤ (cycloComaximalClass ℤ {1, 6
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hn
   rcases hn with rfl | rfl <;> norm_num
 
-/-! ### Single orders -/
+/-! ## Single orders -/
 
 /-- The decomposition `ℚ[q]^{1, 2} ≃ ℚ[q]^{1} × ℚ[q]^{2}` into the single orders keeps every
 polynomial in each factor: `q` is `q` at both orders, and `q ^ 2` keeps its whole jet at order

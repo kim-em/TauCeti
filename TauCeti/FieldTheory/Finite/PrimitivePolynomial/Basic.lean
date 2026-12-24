@@ -15,60 +15,68 @@ public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
 import TauCeti.Data.Nat.Totient.LowerBound
 import TauCeti.FieldTheory.Finite.RootsOfUnity
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive polynomials over a finite field
 
-Let `K` be a finite field with `q` elements. A monic polynomial `p` of degree `r` over `K` is
-*primitive* if it is irreducible and has a root of multiplicative order `q ^ r - 1`. All roots of
-an irreducible polynomial, in any nontrivial `K`-algebra, have the same multiplicative order as
-the root `AdjoinRoot.root p` of `p` in `AdjoinRoot p`, so the condition does not depend on where
-the root is taken (`Irreducible.orderOf_eq_orderOf_root`); we use `AdjoinRoot p` in the definition
-and `Polynomial.isPrimitivePolynomial_iff_orderOf_eq` to pass to a root in any other algebra.
+Let $`K` be a finite field with $`q` elements. A monic polynomial $`p` of degree $`r` over $`K` is
+_primitive_ if it is irreducible and has a root of multiplicative order $`q^r - 1`. All roots of an
+irreducible polynomial, in any nontrivial $`K`-algebra, have the same multiplicative order as the
+root {name}`AdjoinRoot.root` $`p` of $`p` in {name}`AdjoinRoot` $`p`, so the condition does not
+depend on where the root is taken ({name}`Irreducible.orderOf_eq_orderOf_root`); we use
+{name}`AdjoinRoot` $`p` in the definition and
+{forward}`Polynomial.isPrimitivePolynomial_iff_orderOf_eq` to pass to a root in any other algebra.
 
-The roots of the primitive polynomials of degree `r` in an extension `L` of degree `r` are the
-generators of the cyclic group `Lˣ`, of which there are `φ (q ^ r - 1)`, and each such polynomial
-has exactly `r` of them, so `φ (q ^ r - 1) = r · #{primitive polynomials of degree r}`. With the
-elementary lower bound `m ≤ φ(m) (2 log m + 1)` for the totient this shows that at most a share
-`exp(-1 / (2r (2r log q + 1)))` of the monic polynomials of degree `r` are not primitive.
+The roots of the primitive polynomials of degree $`r` in an extension $`L` of degree $`r` are the
+generators of the cyclic group $`L^x`, of which there are $`\varphi (q^r - 1)`, and each such
+polynomial has exactly $`r` of them, so
+$`\varphi(q^r - 1) = r \cdot \#\{\text{primitive polynomials of degree } r\}`. With the elementary
+lower bound $`m \le \varphi(m) (2 \log m + 1)` for the totient this shows that at most a share
+$`\exp(-1 / (2r (2r \log q + 1)))` of the monic polynomials of degree $`r` are not primitive.
 
-This is not Mathlib's `Polynomial.IsPrimitive`, which asks that the coefficients have no common
-non-unit divisor.
+This is not Mathlib's {name}`Polynomial.IsPrimitive`, which asks that the coefficients have no
+common non-unit divisor.
 
 ## Main definitions
 
-* `Polynomial.IsPrimitivePolynomial`: a monic irreducible polynomial over a finite field whose
-  root has order `q ^ natDegree - 1`.
+* {forward}`Polynomial.IsPrimitivePolynomial`: a monic irreducible polynomial over a finite field
+  whose root has order $`q^{\operatorname{natDegree}} - 1`.
 
 ## Main results
 
-* `Polynomial.isPrimitivePolynomial_iff_orderOf_eq`: primitivity read off at any root.
-* `Polynomial.IsPrimitivePolynomial.coeff_zero_ne_zero`, `Polynomial.IsPrimitivePolynomial.ne_X`:
-  over a finite field, a primitive polynomial has a nonzero constant term, so it is not `X`.
-* `Polynomial.isPrimitivePolynomial_minpoly`: over a finite extension `L` of `K`, the minimal
-  polynomial of an element of order `q ^ [L : K] - 1` is primitive of degree `[L : K]`.
-* `Polynomial.isPrimitivePolynomial_iff_exists_minpoly_eq`: a characterization of primitive
-  polynomials of degree `[L : K]` as the minimal polynomials of generators of `Lˣ`.
-* `Polynomial.totient_eq_finrank_mul_ncard_isPrimitivePolynomial`: for such an `L`,
-  `φ (q ^ [L : K] - 1) = [L : K] · #{primitive polynomials of degree [L : K]}`.
-* `Polynomial.totient_eq_mul_ncard_isPrimitivePolynomial`: for every `r`,
-  `φ (q ^ r - 1) = r · #{primitive polynomials of degree r}`.
-* `Polynomial.totient_le_mul_ncard_isPrimitivePolynomial`: the lower bound
-  `φ (q ^ r - 1) ≤ r · #{primitive polynomials of degree r}`.
-* `Polynomial.ncard_monic_not_isPrimitivePolynomial_div_le_exp`: the monic polynomials of degree
-  `r` that are not primitive make up at most a share `exp(-1 / (2r (2r log q + 1)))` of all
-  `q ^ r` of them.
+* {forward}`Polynomial.isPrimitivePolynomial_iff_orderOf_eq`: primitivity read off at any root.
+* {forward}`Polynomial.IsPrimitivePolynomial.coeff_zero_ne_zero`,
+  {forward}`Polynomial.IsPrimitivePolynomial.ne_X`: over a finite field, a primitive polynomial has
+  a nonzero constant term, so it is not $`X`.
+* {forward}`Polynomial.isPrimitivePolynomial_minpoly`: over a finite extension $`L` of $`K`, the
+  minimal polynomial of an element of order $`q^{[L : K]} - 1` is primitive of degree $`[L : K]`.
+* {forward}`Polynomial.isPrimitivePolynomial_iff_exists_minpoly_eq`: a characterization of primitive
+  polynomials of degree $`[L : K]` as the minimal polynomials of generators of $`L^x`.
+* {forward}`Polynomial.totient_eq_finrank_mul_ncard_isPrimitivePolynomial`: for such an $`L`,
+  $`\varphi(q^{[L : K]} - 1) = [L : K] \cdot \#\{\text{primitive polynomials of degree } [L : K]\}`.
+* {forward}`Polynomial.totient_eq_mul_ncard_isPrimitivePolynomial`: for every $`r`,
+  $`\varphi(q^r - 1) = r \cdot \#\{\text{primitive polynomials of degree } r\}`.
+* {forward}`Polynomial.totient_le_mul_ncard_isPrimitivePolynomial`: the lower bound
+  $`\varphi(q^r - 1) \le r \cdot \#\{\text{primitive polynomials of degree } r\}`.
+* {forward}`Polynomial.ncard_monic_not_isPrimitivePolynomial_div_le_exp`: the monic polynomials of
+  degree $`r` that are not primitive make up at most a share $`\exp(-1 / (2r (2r \log q + 1)))` of
+  all $`q^r` of them.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, Encyclopedia of Mathematics and its Applications
+* R. Lidl and H. Niederreiter, _Finite Fields_, Encyclopedia of Mathematics and its Applications
   20, Addison-Wesley (1983), ch. 3 (primitive polynomials and their number).
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., 1997, Definition 3.15, p. 89
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., 1997, Definition 3.15, p. 89
   (primitive polynomials as minimal polynomials).
-* The lower bound and the share of non-primitive polynomials follow
-  `New.totient_le_mul_card_isPrimitivePolynomial` and `New.card_not_primitive_mul_le` in
-  `New/Spanning/MainTerm/BadTypes.lean` of the folder `grh` of
+* The lower bound and the share of non-primitive polynomials follow the source's lemma bounding the
+  totient by the number of primitive polynomials and the source's lemma bounding the number of
+  non-primitive polynomials in [New/Spanning/MainTerm/BadTypes.lean][BadTypes] of the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+[BadTypes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/BadTypes.lean
 -/
 
 public section
@@ -80,31 +88,33 @@ namespace Polynomial
 
 variable {K : Type*} [Field K]
 
-/-- A polynomial `p` over a finite field `K` with `q` elements is *primitive* if it is monic,
-irreducible, and its root `AdjoinRoot.root p` in `AdjoinRoot p` (a field extension of `K` of
-degree `p.natDegree`) has multiplicative order `q ^ p.natDegree - 1`, that is, generates the
-multiplicative group of `AdjoinRoot p`.
+/-- A polynomial {lean}`p` over a finite field {lean}`K` with $`q` elements is _primitive_ if it is
+monic, irreducible, and its root {lean}`AdjoinRoot.root p` in {lean}`AdjoinRoot p` (a field
+extension of {lean}`K` of degree {lean}`p.natDegree`) has multiplicative order
+$`q^{\operatorname{natDegree}(p)} - 1`, that is, generates the multiplicative group of
+{lean}`AdjoinRoot p`.
 
-By `Polynomial.isPrimitivePolynomial_iff_orderOf_eq`, the root may be taken in any nontrivial
-commutative `K`-algebra, e.g. a fixed extension of degree `p.natDegree` or an algebraic closure.
+By {forward}`Polynomial.isPrimitivePolynomial_iff_orderOf_eq`, the root may be taken in any
+nontrivial commutative {lean}`K`-algebra, e.g. a fixed extension of degree {lean}`p.natDegree` or an
+algebraic closure.
 
-The definition does not assume `K` finite: for an infinite field `Nat.card K = 0`, and the
-condition says that the root has infinite order. It is meant for finite `K`.
+The definition does not assume {lean}`K` finite: for an infinite field {lean}`Nat.card K = 0`, and
+the condition says that the root has infinite order. It is meant for finite {lean}`K`.
 
-Not to be confused with `Polynomial.IsPrimitive` (coefficients without common divisor). -/
+Not to be confused with {name}`Polynomial.IsPrimitive` (coefficients without common divisor). -/
 def IsPrimitivePolynomial (p : K[X]) : Prop :=
   p.Monic ∧ Irreducible p ∧ orderOf (AdjoinRoot.root p) = Nat.card K ^ p.natDegree - 1
 
-/-- Unfolding `Polynomial.IsPrimitivePolynomial`. -/
+/-- Unfolding {name}`Polynomial.IsPrimitivePolynomial`. -/
 @[simp]
 theorem isPrimitivePolynomial_iff {p : K[X]} :
     p.IsPrimitivePolynomial ↔
       p.Monic ∧ Irreducible p ∧ orderOf (AdjoinRoot.root p) = Nat.card K ^ p.natDegree - 1 :=
   Iff.rfl
 
-/-- Primitivity of `p` can be read off at any root `x` of `p` in a nontrivial commutative
-`K`-algebra: `p` is primitive iff it is monic, irreducible, and `x` has order
-`q ^ p.natDegree - 1`. -/
+/-- Primitivity of {lean}`p` can be read off at any root {lean}`x` of {lean}`p` in a nontrivial
+commutative {lean}`K`-algebra: {lean}`p` is primitive iff it is monic, irreducible, and {lean}`x`
+has order $`q^{\operatorname{natDegree}(p)} - 1`. -/
 theorem isPrimitivePolynomial_iff_orderOf_eq {L : Type*} [CommRing L] [Nontrivial L]
     [Algebra K L] {p : K[X]} {x : L} (hx : aeval x p = 0) :
     p.IsPrimitivePolynomial ↔
@@ -127,8 +137,8 @@ theorem IsPrimitivePolynomial.mem_monicIrreduciblesOfDegree {p : K[X]}
 
 variable [Finite K]
 
-/-- A primitive polynomial over a finite field has a nonzero constant term: otherwise `0` would be
-a root, of order `0 ≠ q ^ natDegree - 1`. -/
+/-- A primitive polynomial over a finite field has a nonzero constant term: otherwise $`0` would be
+a root, of order $`0 \ne q^{\operatorname{natDegree}} - 1`. -/
 theorem IsPrimitivePolynomial.coeff_zero_ne_zero {p : K[X]} (hp : p.IsPrimitivePolynomial) :
     p.coeff 0 ≠ 0 := by
   intro h0
@@ -138,7 +148,7 @@ theorem IsPrimitivePolynomial.coeff_zero_ne_zero {p : K[X]} (hp : p.IsPrimitiveP
   have := Nat.one_lt_pow hp.irreducible.natDegree_pos.ne' (Finite.one_lt_card (α := K))
   omega
 
-/-- A primitive polynomial over a finite field is not `X`. -/
+/-- A primitive polynomial over a finite field is not {name}`X`. -/
 theorem IsPrimitivePolynomial.ne_X {p : K[X]} (hp : p.IsPrimitivePolynomial) : p ≠ X :=
   fun h ↦ hp.coeff_zero_ne_zero (by simp [h])
 
@@ -148,9 +158,9 @@ theorem finite_setOf_isPrimitivePolynomial (r : ℕ) :
   (finite_monicIrreduciblesOfDegree K r).subset fun _ ⟨hp, hr⟩ ↦
     hr ▸ hp.mem_monicIrreduciblesOfDegree
 
-/-- Over a finite extension `L` of a finite field `K` with `q` elements, the minimal polynomial of
-an element of multiplicative order `q ^ [L : K] - 1` (a generator of `Lˣ`) is primitive, of
-degree `[L : K]`. -/
+/-- Over a finite extension {lean}`L` of a finite field {lean}`K` with $`q` elements, the minimal
+polynomial of an element of multiplicative order $`q^{[L : K]} - 1` (a generator of $`L^x`) is
+primitive, of degree $`[L : K]`. -/
 theorem isPrimitivePolynomial_minpoly {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L]
     {x : L} (hx : orderOf x = Nat.card K ^ Module.finrank K L - 1) :
     (minpoly K x).IsPrimitivePolynomial ∧ (minpoly K x).natDegree = Module.finrank K L := by
@@ -160,8 +170,8 @@ theorem isPrimitivePolynomial_minpoly {L : Type*} [Field L] [Algebra K L] [Finit
     ⟨minpoly.monic hint, minpoly.irreducible hint, by rw [hdeg, hx]⟩, hdeg⟩
 
 omit [Finite K] in
-/-- Over a finite field extension `L/K` with `L` finite, the primitive polynomials of degree
-`[L : K]` are the minimal polynomials of elements of order `Nat.card L - 1`. -/
+/-- Over a finite field extension $`L/K` with {lean}`L` finite, the primitive polynomials of degree
+$`[L : K]` are the minimal polynomials of elements of order {lean}`Nat.card L - 1`. -/
 theorem isPrimitivePolynomial_iff_exists_minpoly_eq (L : Type*) [Field L] [Algebra K L]
     [Finite L] {f : K[X]} :
     f.IsPrimitivePolynomial ∧ f.natDegree = Module.finrank K L ↔
@@ -180,8 +190,9 @@ theorem isPrimitivePolynomial_iff_exists_minpoly_eq (L : Type*) [Field L] [Algeb
 
 open Module
 
-/-- In a finite extension `L` of `K`, the elements of order `q ^ [L : K] - 1` with a given
-minimal polynomial `minpoly K x₀` are the roots of `minpoly K x₀` in `L`, `[L : K]` of them. -/
+/-- In a finite extension {lean}`L` of {lean}`K`, the elements of order $`q^{[L : K]} - 1` with a
+given minimal polynomial {lean}`minpoly K x₀` are the roots of {lean}`minpoly K x₀` in {lean}`L`,
+$`[L : K]` of them. -/
 private theorem card_filter_minpoly_eq {L : Type*} [Field L] [Algebra K L] [FiniteDimensional K L]
     [DecidableEq K[X]] {x₀ : L} (hx₀ : orderOf x₀ = Nat.card K ^ finrank K L - 1) :
     #{x ∈ primitiveRoots (Nat.card K ^ finrank K L - 1) L | minpoly K x = minpoly K x₀} =
@@ -205,11 +216,12 @@ private theorem card_filter_minpoly_eq {L : Type*} [Field L] [Algebra K L] [Fini
   exact card_rootSet_eq_natDegree (Algebra.IsSeparable.isSeparable K x₀)
     (Normal.splits inferInstance x₀)
 
-/-- **The number of primitive polynomials, over an extension of the degree.** If `L` is an
-extension of the finite field `K` (with `q` elements) of degree `r = [L : K]`, then
-`φ (q ^ r - 1) = r · #{primitive polynomials of degree r over K}`: the roots of these
-polynomials in `L` are the `φ (q ^ r - 1)` generators of the cyclic group `Lˣ`, `r` for each.
-If `L` is infinite-dimensional over `K`, then `[L : K] = 0` and both sides vanish. -/
+/-- *The number of primitive polynomials, over an extension of the degree.* If {lean}`L` is an
+extension of the finite field {lean}`K` (with $`q` elements) of degree $`r = [L : K]`, then
+$`\varphi(q^r - 1) = r \cdot \#\{\text{primitive polynomials of degree } r \text{ over } K\}`: the
+roots of these polynomials in {lean}`L` are the $`\varphi (q^r - 1)` generators of the cyclic group
+$`L^x`, $`r` for each. If {lean}`L` is infinite-dimensional over {lean}`K`, then $`[L : K] = 0` and
+both sides vanish. -/
 theorem totient_eq_finrank_mul_ncard_isPrimitivePolynomial (L : Type*) [Field L] [Algebra K L] :
     φ (Nat.card K ^ finrank K L - 1) =
       finrank K L * {p : K[X] | p.IsPrimitivePolynomial ∧ p.natDegree = finrank K L}.ncard := by
@@ -237,9 +249,9 @@ theorem totient_eq_finrank_mul_ncard_isPrimitivePolynomial (L : Type*) [Field L]
   obtain ⟨x₀, hx₀, rfl⟩ := Finset.mem_image.mp hp
   exact card_filter_minpoly_eq ((hmem x₀).mp hx₀)
 
-/-- **The number of primitive polynomials.** Over a finite field `K` with `q` elements,
-`φ (q ^ r - 1) = r · #{primitive polynomials of degree r}` for every `r` (for `r = 0` both sides
-vanish). -/
+/-- *The number of primitive polynomials.* Over a finite field {lean}`K` with $`q` elements,
+$`\varphi(q^r - 1) = r \cdot \#\{\text{primitive polynomials of degree } r\}` for every {lean}`r`
+(for $`r = 0` both sides vanish). -/
 theorem totient_eq_mul_ncard_isPrimitivePolynomial (r : ℕ) :
     φ (Nat.card K ^ r - 1) = r * {p : K[X] | p.IsPrimitivePolynomial ∧ p.natDegree = r}.ncard := by
   rcases Nat.eq_zero_or_pos r with rfl | hr
@@ -250,18 +262,18 @@ theorem totient_eq_mul_ncard_isPrimitivePolynomial (r : ℕ) :
     totient_eq_finrank_mul_ncard_isPrimitivePolynomial (K := K)
       (FiniteField.Extension K (ringChar K) r)
 
-/-- **Lower bound for the number of primitive polynomials.** Over a finite field `K` with `q`
-elements, `φ (q ^ r - 1) ≤ r · #{primitive polynomials of degree r}`; equality holds, see
-`Polynomial.totient_eq_mul_ncard_isPrimitivePolynomial`. -/
+/-- *Lower bound for the number of primitive polynomials.* Over a finite field {lean}`K` with $`q`
+elements, $`\varphi(q^r - 1) \le r \cdot \#\{\text{primitive polynomials of degree } r\}`; equality
+holds, see {name}`Polynomial.totient_eq_mul_ncard_isPrimitivePolynomial`. -/
 theorem totient_le_mul_ncard_isPrimitivePolynomial (r : ℕ) :
     φ (Nat.card K ^ r - 1) ≤ r * {p : K[X] | p.IsPrimitivePolynomial ∧ p.natDegree = r}.ncard :=
   (totient_eq_mul_ncard_isPrimitivePolynomial r).le
 
-/-- **Few monic polynomials are not primitive.** Over a finite field with `q` elements, the monic
-polynomials of degree `r` that are not primitive make up at most a share
-`exp(-1 / (2r (2r log q + 1)))` of all `q ^ r` monic polynomials of degree `r`. This combines
-`φ (q ^ r - 1) ≤ r · #{primitive polynomials of degree r}` with
-`TauCeti.Nat.one_sub_totient_pow_sub_one_div_le_exp`. For `r = 0` both sides are `1`. -/
+/-- *Few monic polynomials are not primitive.* Over a finite field with $`q` elements, the monic
+polynomials of degree {lean}`r` that are not primitive make up at most a share
+$`\exp(-1 / (2r (2r \log q + 1)))` of all $`q^r` monic polynomials of degree {lean}`r`. This
+combines $`\varphi(q^r - 1) \le r \cdot \#\{\text{primitive polynomials of degree } r\}` with
+{name}`TauCeti.Nat.one_sub_totient_pow_sub_one_div_le_exp`. For $`r = 0` both sides are $`1`. -/
 theorem ncard_monic_not_isPrimitivePolynomial_div_le_exp (r : ℕ) :
     ({p : K[X] | p.Monic ∧ p.natDegree = r ∧ ¬p.IsPrimitivePolynomial}.ncard : ℝ) /
         (Nat.card K : ℝ) ^ r ≤

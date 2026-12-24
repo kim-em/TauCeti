@@ -8,16 +8,18 @@ module
 import TauCeti.RingTheory.PolynomialLaw.Determinant.Comap
 import Mathlib.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso true
+
 /-!
 # Examples: restriction of determinants and character twists
 
 * Restriction along the identity returns the determinant itself.
-* Restriction of `det ∘ ρ` along `φ` is `det ∘ (ρ ∘ φ)`.
-* Restriction along `A[H] → A[G]` computes the determinant at the images of elements of `H`.
-* For the rank-one identity determinant of `ℤ`, restriction along evaluation at two takes `X`
-  to `2`, and restriction along evaluation at zero kills `X` and preserves `1`.
-* Twisting by a character `θ` multiplies the characteristic coefficients at `g` by powers of
-  `θ(g)` and the value at `g` by `θ(g)ᵈ`.
+* Restriction of $`\det \circ \rho` along $`\varphi` is $`\det \circ (\rho \circ \varphi)`.
+* Restriction along $`A[H] \to A[G]` computes the determinant at the images of elements of $`H`.
+* For the rank-one identity determinant of $`\mathbb{Z}`, restriction along evaluation at two takes
+  $`X` to $`2`, and restriction along evaluation at zero kills $`X` and preserves $`1`.
+* Twisting by a character $`\theta` multiplies the characteristic coefficients at $`g` by powers of
+  $`\theta(g)` and the value at $`g` by $`\theta(g)^d`.
 -/
 
 open TauCeti Determinant Polynomial

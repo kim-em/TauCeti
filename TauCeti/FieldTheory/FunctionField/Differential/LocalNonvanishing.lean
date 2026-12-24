@@ -7,23 +7,27 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.Dimension
 public import TauCeti.FieldTheory.FunctionField.Differential.LocalComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing of local components of Weil differentials
 
 Every local component of a nonzero Weil differential on an algebraic function field with exact
-constants is nonzero.  Consequently, fixing any one place `P`, the map `ω ↦ ω_P` is injective on
-the space of Weil differentials: one local component determines the global differential.
+constants is nonzero. Consequently, fixing any one place $`P`, the map $`\omega \mapsto \omega_P` is
+injective on the space of Weil differentials: one local component determines the global
+differential.
 
-The key point is that allowing a double pole at `P` strictly enlarges the space of regular Weil
+The key point is that allowing a double pole at $`P` strictly enlarges the space of regular Weil
 differentials.  Indeed,
 
-`dim_k Ω_F(-2P) = 2 deg P - 1 + g > g = dim_k Ω_F(0)`.
+$`\dim_k \Omega_F(-2P) = 2 \deg P - 1 + g > g = \dim_k \Omega_F(0)`.
 
-Thus some differential in `Ω_F(-2P)` is not regular.  Its local component at `P` cannot vanish,
-because the local-component characterization of the filtration would then make it regular after
-all.  Since the full space of Weil differentials is one-dimensional over `F`, multiplication by a
-function carries this witness to any prescribed nonzero differential, and multiplication cannot
+Thus some differential in $`\Omega_F(-2P)` is not regular. Its local component at $`P` cannot
+vanish, because the local-component characterization of the filtration would then make it regular
+after all. Since the full space of Weil differentials is one-dimensional over $`F`, multiplication
+by a function carries this witness to any prescribed nonzero differential, and multiplication cannot
 create a zero local component.
 
 This is the nonvanishing assertion and the final clause of Stichtenoth, *Algebraic Function Fields
@@ -32,16 +36,16 @@ differential and for comparing Weil differentials with Kähler differentials thr
 
 ## Main results
 
-* `TauCeti.repartitionDualComponent_ne_zero`: over an exact constant field, every local component
-  of a nonzero Weil differential is nonzero.
-* `TauCeti.repartitionDualComponent_eq_zero_iff`: over an exact constant field, a Weil differential
-  is zero exactly when its local component at one fixed place is zero.
-* `TauCeti.repartitionDualComponent_inj`: over an exact constant field, two Weil differentials are
-  equal exactly when their local components at one fixed place are equal.
+* {forward}`TauCeti.repartitionDualComponent_ne_zero`: over an exact constant field, every local
+  component of a nonzero Weil differential is nonzero.
+* {forward}`TauCeti.repartitionDualComponent_eq_zero_iff`: over an exact constant field, a Weil
+  differential is zero exactly when its local component at one fixed place is zero.
+* {forward}`TauCeti.repartitionDualComponent_inj`: over an exact constant field, two Weil
+  differentials are equal exactly when their local components at one fixed place are equal.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.7.3(a).
 -/
 
@@ -56,8 +60,8 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 /-- At every place of an algebraic function field with exact constants, some Weil differential
 has a nonzero local component.
 
-The witness can be taken from `Ω_F(-2P)`: this space has dimension
-`2 * deg P - 1 + g`, strictly larger than the `g`-dimensional space `Ω_F(0)` of regular
+The witness can be taken from $`\Omega_F(-2P)`: this space has dimension
+$`2 \cdot \deg P - 1 + g`, strictly larger than the $`g`-dimensional space $`\Omega_F(0)` of regular
 differentials. -/
 private theorem exists_repartitionDualComponent_ne_zero (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (P : Place k F) :
@@ -100,8 +104,8 @@ private theorem exists_repartitionDualComponent_ne_zero (hF : IsFunctionField k 
   · exact repartitionDualComponent_apply_eq_zero_of_le hωD Q (by
       simpa [D, WeilDivisor.coeff_zsmul, WeilDivisor.coeff_ofPoint_of_ne hQP] using hx)
 
-/-- Over an exact constant field, **every local component of a nonzero Weil differential is
-nonzero** (Stichtenoth, Proposition 1.7.3(a)). -/
+/-- Over an exact constant field, *every local component of a nonzero Weil differential is
+nonzero* (Stichtenoth, Proposition 1.7.3(a)). -/
 theorem repartitionDualComponent_ne_zero (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hω : ω ∈ weilDifferentialSpace k F) (hω0 : ω ≠ 0) (P : Place k F) :
@@ -127,7 +131,7 @@ theorem repartitionDualComponent_eq_zero_iff (hF : IsFunctionField k F)
   ext x
   simp
 
-/-- Over an exact constant field, **one local component determines a Weil differential**: two Weil
+/-- Over an exact constant field, *one local component determines a Weil differential*: two Weil
 differentials are equal if and only if their local components at any one fixed place are equal. -/
 @[simp]
 theorem repartitionDualComponent_inj (hF : IsFunctionField k F)

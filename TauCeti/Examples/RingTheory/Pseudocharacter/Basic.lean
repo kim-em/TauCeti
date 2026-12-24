@@ -9,12 +9,14 @@ import TauCeti.RingTheory.Pseudocharacter.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Rat.Cast.CharZero
 
+set_option doc.verso true
+
 /-!
 # Examples: pseudocharacters
 
-* `id : ℚ → ℚ` is a `1`-dimensional pseudocharacter.
-* The trace on `M₂(ℚ)` is not `1`-dimensional: `T(1) = 2 ≠ 1`, and the `S₂` identity
-  `T(x)T(y) − T(xy) = 0` fails at `x = y = 1`.
+* $`id : \mathbb{Q} \to \mathbb{Q}` is a $`1`-dimensional pseudocharacter.
+* The trace on $`M_2(\mathbb{Q})` is not $`1`-dimensional: $`T(1) = 2 \ne 1`, and the $`S_2`
+  identity $`T(x)T(y) - T(xy) = 0` fails at $`x = y = 1`.
 -/
 
 open TauCeti

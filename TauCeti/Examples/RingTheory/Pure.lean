@@ -10,22 +10,25 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.Flat.Localization
 import TauCeti.RingTheory.RingHom.Pure
 
+set_option doc.verso true
+
 /-!
 # Examples of pure maps
 
 These examples test the notions of pure linear maps and pure ring homomorphisms:
 
-* split injections such as `ℤ → ℤ × ℤ` and `R → R[X]` are pure, and so is every faithfully flat
-  ring map, such as `R → R[X]` for nontrivial `R`; the base change `S → S ⊗[R] R[X]` is pure
-  too;
-* multiplication by `2` on `ℤ` is injective but not pure: after tensoring with `ℤ ⧸ 2` it becomes
-  the zero map on a nonzero module;
-* `ℤ → ℚ` is injective and flat but not pure: `(ℤ ⧸ 2) ⊗ ℚ = 0`.
+* split injections such as $`\mathbb{Z} \to \mathbb{Z} \times \mathbb{Z}` and $`R \to R[X]` are
+  pure, and so is every faithfully flat ring map, such as $`R \to R[X]` for nontrivial $`R`; the
+  base change $`S \to S \otimes_{R} R[X]` is pure too;
+* multiplication by $`2` on $`\mathbb{Z}` is injective but not pure: after tensoring with
+  $`\mathbb{Z} / 2` it becomes the zero map on a nonzero module;
+* $`\mathbb{Z} \to \mathbb{Q}` is injective and flat but not pure:
+  $`(\mathbb{Z} / 2) \otimes \mathbb{Q} = 0`.
 -/
 
 open TensorProduct Polynomial
 
-/-! ### Pure maps -/
+/-! ## Pure maps -/
 
 /-- The inclusion of the first factor `ℤ → ℤ × ℤ` is pure, being split by the first projection. -/
 example : (LinearMap.inl ℤ ℤ ℤ).IsPure :=

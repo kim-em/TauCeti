@@ -7,6 +7,8 @@ module
 
 import TauCeti.SetTheory.Descriptive.Antichain
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Cantor antichains
 
@@ -18,7 +20,7 @@ only:
 * a relation with countably many classes has no Cantor antichain: equality of first coordinates
   has two classes on Cantor space and countably many on Baire space;
 * the subtype bridge bounds the quotient of a specified subset: equality restricted to the
-  points of Cantor space starting with `true` has at least continuum many classes.
+  points of Cantor space starting with {name}`true` has at least continuum many classes.
 -/
 
 open Cardinal

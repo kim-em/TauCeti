@@ -10,19 +10,21 @@ import Mathlib.Basic.Complex.Basic
 import TauCeti.Topology.Algebra.PointTopology.Scheme.Functoriality
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of the chart topology on scheme-valued points
 
-Checks for the points `X(R)` of a scheme `X` over `Spec k`, the morphisms `Spec R → X` over
-`Spec k`:
+Checks for the points $`X(R)` of a scheme $`X` over $`\operatorname{Spec} k`, the morphisms
+$`\operatorname{Spec} R \to X` over $`\operatorname{Spec} k`:
 
-* the base `Spec k` has exactly one `R`-point over itself;
+* the base $`\operatorname{Spec} k` has exactly one $`R`-point over itself;
 * the empty scheme has no points over a nonzero ring;
-* on the affine line, `r ↦ (t ↦ r)` is a homeomorphism from `R` onto the points;
-* complex conjugation induces an endomorphism of `Spec ℂ` that is not a `ℂ`-point of `Spec ℂ`
-  over itself;
-* on an affine scheme `Spec A`, points are the algebra maps `A →ₐ[k] R`, compatibly with
-  composition;
+* on the affine line, $`r \mapsto (t \mapsto r)` is a homeomorphism from $`R` onto the points;
+* complex conjugation induces an endomorphism of $`\operatorname{Spec} \mathbb{C}` that is not a
+  $`\mathbb{C}`-point of $`\operatorname{Spec} \mathbb{C}` over itself;
+* on an affine scheme $`\operatorname{Spec} A`, points are the algebra maps from $`A` to $`R` over
+  $`k`, compatibly with composition;
 * over a discrete local ring, the points of a scheme locally of finite type form a discrete
   space.
 -/

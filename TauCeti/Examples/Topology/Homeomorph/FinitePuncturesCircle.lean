@@ -9,27 +9,32 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.Complex.Circle
 public import TauCeti.Analysis.Complex.Circle.Basic
 public import TauCeti.Topology.Homeomorph.FinitePunctures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle with two punctures: homeomorphisms need not extend
 
 The extension theorem for finitely many punctures
-(`TauCeti.existsUnique_homeomorph_extension`) assumes that every puncture has a basis of
-compact neighbourhoods with connected deleted neighbourhoods. This file checks that the
-hypothesis is needed. Remove `P = {1, -1}` from the circle: the complement is the two open arcs
-`Im z > 0` and `Im z < 0`. The map that is the identity on the upper arc and reverses the lower
-arc by `z ↦ -z⁻¹ = -conj z` is a homeomorphism of the complement, but it has no continuous
-extension to the circle: approaching `1` along the upper arc its values tend to `1`, along the
-lower arc they tend to `-1`. Hence `{1, -1}` has no connected puncture basis: not every puncture
-has arbitrarily small compact neighbourhoods with connected deleted neighbourhoods.
+({name}`TauCeti.existsUnique_homeomorph_extension`) assumes that every puncture has a basis of
+compact neighbourhoods with connected deleted neighbourhoods. This file checks that the hypothesis
+is needed. Remove {forward_lean (ns := TauCeti.Examples.CircleTwoPunctures)}`P = {1, -1}` from the
+circle: the complement is the two open arcs $`\operatorname{Im} z > 0` and
+$`\operatorname{Im} z < 0`. The map that is the identity on the upper arc and reverses the lower arc
+by $`z \mapsto -z^{-1} = -\operatorname{conj}(z)` is a homeomorphism of the complement, but it has
+no continuous extension to the circle: approaching $`1` along the upper arc its values tend to $`1`,
+along the lower arc they tend to $`-1`. Hence {lean}`({1, -1} : Set Circle)` has no connected
+puncture basis: not every puncture has arbitrarily small compact neighbourhoods with connected
+deleted neighbourhoods.
 
 ## Main results
 
-* `TauCeti.Examples.CircleTwoPunctures.arcReversal`: the homeomorphism of the complement.
-* `TauCeti.Examples.CircleTwoPunctures.not_exists_continuous_extension`: it has no continuous
-  extension to the circle.
-* `TauCeti.Examples.CircleTwoPunctures.not_hasConnectedPunctureBasis`: `{1, -1}` has no
-  connected puncture basis in the circle.
+* {forward}`TauCeti.Examples.CircleTwoPunctures.arcReversal`: the homeomorphism of the complement.
+* {forward}`TauCeti.Examples.CircleTwoPunctures.not_exists_continuous_extension`: it has no
+  continuous extension to the circle.
+* {forward}`TauCeti.Examples.CircleTwoPunctures.not_hasConnectedPunctureBasis`:
+  {lean}`({1, -1} : Set Circle)` has no connected puncture basis in the circle.
 -/
 
 public noncomputable section
@@ -38,11 +43,11 @@ open Complex Filter Set Topology
 
 namespace TauCeti.Examples.CircleTwoPunctures
 
-/-- The two punctures `1` and `-1` of the circle. -/
+/-- The two punctures $`1` and $`-1` of the circle. -/
 abbrev P : Set Circle := {1, -1}
 
-/-- The reflection `z ↦ -z⁻¹ = -conj z`, which fixes the imaginary part and exchanges `1` and
-`-1`. -/
+/-- The reflection $`z \mapsto -z^{-1} = -\operatorname{conj}(z)`, which fixes the imaginary part
+and exchanges $`1` and $`-1`. -/
 abbrev reflect (z : Circle) : Circle := -z⁻¹
 
 /-- The reflection preserves the imaginary part. -/
@@ -94,24 +99,24 @@ private theorem continuous_arcReversalFun : Continuous arcReversalFun := by
   rw [isClopen_lowerArc.frontier_eq] at ha
   exact ha.elim
 
-/-- **Reversing one arc.** The homeomorphism of the twice-punctured circle that is the identity
+/-- *Reversing one arc.* The homeomorphism of the twice-punctured circle that is the identity
 on the upper arc and reverses the lower arc. -/
 noncomputable def arcReversal : (Pᶜ : Set Circle) ≃ₜ (Pᶜ : Set Circle) where
   toEquiv := arcReversalFun_involutive.toPerm _
   continuous_toFun := continuous_arcReversalFun
   continuous_invFun := continuous_arcReversalFun
 
-/-- The image of a point of the complement under `arcReversal`. -/
+/-- The image of a point of the complement under {name}`arcReversal`. -/
 theorem coe_arcReversal_apply (y : (Pᶜ : Set Circle)) :
     (arcReversal y : Circle) = if ((y : Circle) : ℂ).im < 0 then reflect y else y :=
   coe_arcReversalFun y
 
-/-- `arcReversal` is an involution: its inverse is itself. -/
+/-- {name}`arcReversal` is an involution: its inverse is itself. -/
 @[simp]
 theorem arcReversal_symm : arcReversal.symm = arcReversal :=
   Homeomorph.toEquiv_injective arcReversalFun_involutive.toPerm_symm
 
-/-- **The hypothesis of the extension theorem is needed.** `arcReversal` has no continuous
+/-- *The hypothesis of the extension theorem is needed.* {name}`arcReversal` has no continuous
 extension to the circle. -/
 theorem not_exists_continuous_extension :
     ¬ ∃ F : Circle → Circle, Continuous F ∧ ∀ y : (Pᶜ : Set Circle), F y = arcReversal y := by
@@ -150,10 +155,10 @@ theorem not_exists_continuous_extension :
   have h1 := congrArg (fun z : Circle ↦ (z : ℂ).re) (hup.symm.trans hdown)
   norm_num at h1
 
-/-- **No connected puncture basis.** `{1, -1}` is not a set with a connected puncture basis in
-the circle (some puncture lacks a basis of compact neighbourhoods with connected deleted
-neighbourhoods): otherwise `arcReversal` would extend by
-`TauCeti.existsUnique_homeomorph_extension`. -/
+/-- *No connected puncture basis.* {lean}`({1, -1} : Set Circle)` is not a set with a connected
+puncture basis in the circle (some puncture lacks a basis of compact neighbourhoods with connected
+deleted neighbourhoods): otherwise {name}`arcReversal` would extend by
+{name}`TauCeti.existsUnique_homeomorph_extension`. -/
 theorem not_hasConnectedPunctureBasis : ¬ HasConnectedPunctureBasis P := by
   intro h
   obtain ⟨e, he, -⟩ := existsUnique_homeomorph_extension (Set.toFinite P) h arcReversal

@@ -11,23 +11,27 @@ public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 import TauCeti.Combinatorics.Words.Lyndon.GesselReutenauer
 import TauCeti.FieldTheory.Finite.Irreducible.Lyndon
 import TauCeti.RingTheory.Polynomial.Monic.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle lengths of standardized words and degrees of polynomial factors
 
-Over a finite field of size `q`, `TauCeti.exists_equiv_partition_standardize_eq_factorDegrees`
-proves that words on `Fin q` correspond bijectively to monic polynomials of the same degree
-as the word length, with cycle lengths of the standardization matching factor degrees.
-This gives the counting argument for the Diaconis–McGrath–Pitman shuffle theorem.
+Over a finite field of size $`q`,
+{forward}`TauCeti.exists_equiv_partition_standardize_eq_factorDegrees` proves that words on
+{forward_lean}`Fin q` correspond bijectively to monic polynomials of the same degree as the word
+length, with cycle lengths of the standardization matching factor degrees. This gives the counting
+argument for the Diaconis–McGrath–Pitman shuffle theorem.
 
-The Gessel–Reutenauer correspondence `TauCeti.exists_equiv_lyndonMultiset` turns cycles into
-Lyndon words. By `TauCeti.Polynomial.exists_equiv_monicIrreducible_isLyndon`, we can match
+The Gessel–Reutenauer correspondence {name}`TauCeti.exists_equiv_lyndonMultiset` turns cycles into
+Lyndon words. By {name}`TauCeti.Polynomial.exists_equiv_monicIrreducible_isLyndon`, we can match
 each Lyndon word with a monic irreducible of the same degree as its length. Then
-`TauCeti.Polynomial.monicFactorization` multiplies the factors with their multiplicities.
+{name}`TauCeti.Polynomial.monicFactorization` multiplies the factors with their multiplicities.
 
 ## References
 
-* P. Diaconis, M. McGrath and J. Pitman, *Riffle shuffles, cycles, and descents*,
+* P. Diaconis, M. McGrath and J. Pitman, _Riffle shuffles, cycles, and descents_,
   Combinatorica 15 (1995), 11–29. The bijective argument is described in J. Fulman,
   *Applications of the Brauer complex: card shuffling, permutation statistics, and
   dynamical systems*, §1, p. 4, arXiv:math/0102105v2.
@@ -39,10 +43,10 @@ open Polynomial TauCeti.Polynomial Tuple UniqueFactorizationMonoid
 
 namespace TauCeti
 
-/-- Over a finite field `F` of size `q`, there is a bijection from words of length `n` on
-`Fin q` to the lower coefficients of monic polynomials of degree `n` over `F`. It matches
-cycle lengths of the standardization, including fixed points, with irreducible factor
-degrees, including multiplicities. -/
+/-- Over a finite field {lean}`F` of size $`q`, there is a bijection from words of length {lean}`n`
+on {forward_lean}`Fin q` to the lower coefficients of monic polynomials of degree {lean}`n` over
+{lean}`F`. It matches cycle lengths of the standardization, including fixed points, with irreducible
+factor degrees, including multiplicities. -/
 public theorem exists_equiv_partition_standardize_eq_factorDegrees (F : Type*) [Field F]
     [Finite F] [DecidableEq F] (n : ℕ) :
     ∃ e : (Fin n → Fin (Nat.card F)) ≃ (Fin n → F), ∀ i,

@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.Module.Complexification
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso true
+
 /-! # Actual compact-dual clients, including a nonnormed product module -/
 public section
 noncomputable section
@@ -124,8 +126,9 @@ variable (E : Type*) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [Conti
   [IsComplexificationTopology (E →L_c[ℝ] ℝ)]
 
 /-- The native fixed submodule's real action agrees with restriction of the ambient complex action.
-This checks the actual `ComplexToReal` module used by `realPoints`, for arbitrary compatible
-complexification topologies on both the source and its real dual. -/
+This checks the actual {name (full := Module.complexToReal)}`complexToReal` module used by
+{name}`realPoints`, for arbitrary compatible complexification topologies
+on both the source and its real dual. -/
 theorem fixed_real_scalar (r : ℝ) (f : E →L_c[ℝ] ℝ) :
     (r • compactDualRealPointsCLE E f).val =
       (r : ℂ) • compactDualComplexExtension E f := by

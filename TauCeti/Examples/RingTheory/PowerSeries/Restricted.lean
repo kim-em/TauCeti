@@ -11,28 +11,31 @@ public import TauCeti.RingTheory.PowerSeries.Geometric.Basic
 public import TauCeti.RingTheory.PowerSeries.OpenDisc.Basic
 public import TauCeti.RingTheory.PowerSeries.TateAlgebra
 
+set_option doc.verso true
+
 /-!
 # Examples of restricted power series
 
-These examples test the definitions of restricted power series, their Gauss norms, their units
-and their reduction against the standard examples over `ℚ_p` and over general coefficient rings.
+These examples test the definitions of restricted power series, their Gauss norms, their units and
+their reduction against the standard examples over $`\mathbb{Q}_p` and over general coefficient
+rings.
 
-* The geometric series `∑ pⁿ Xⁿ` is restricted at radius one but not at radius `p`.
-* The powers `Xⁿ` tend to zero coefficientwise but not for the unit Gauss norm, where each has
+* The geometric series $`\sum p^n X^n` is restricted at radius one but not at radius $`p`.
+* The powers $`X^n` tend to zero coefficientwise but not for the unit Gauss norm, where each has
   norm one.
-* At the radius `√p` the variable has norm `√p`, although `√p` is not the norm of any element
-  of `ℚ_p`: the construction needs no scalar of norm equal to the radius.
-* Each row of the diagonal array `aᵢⱼ = δᵢⱼ` is a restricted family in one variable, but the array
-  is not restricted in two variables at unit radii.
-* `1 - p X` is a unit of `ℚ_p⟨X⟩`, with inverse `∑ pⁿ Xⁿ`, while `1 - X` is not a unit of the
-  unit-radius restricted series over any nontrivial ultrametric normed commutative ring: its
-  formal inverse `∑ Xⁿ` is not restricted there.
-* The reduction of `∑ pⁿ Xⁿ` to a polynomial over the residue field of `ℚ_p` is the constant
-  polynomial one.
+* At the radius $`\sqrt{p}` the variable has norm $`\sqrt{p}`, although $`\sqrt{p}` is not the norm
+  of any element of $`\mathbb{Q}_p`: the construction needs no scalar of norm equal to the radius.
+* Each row of the diagonal array $`a_{ij} = \delta_{ij}` is a restricted family in one variable, but
+  the array is not restricted in two variables at unit radii.
+* $`1 - p X` is a unit of $`\mathbb{Q}_p\langle X\rangle`, with inverse $`\sum p^n X^n`, while
+  $`1 - X` is not a unit of the unit-radius restricted series over any nontrivial ultrametric normed
+  commutative ring: its formal inverse $`\sum X^n` is not restricted there.
+* The reduction of $`\sum p^n X^n` to a polynomial over the residue field of $`\mathbb{Q}_p` is the
+  constant polynomial one.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§5.1.1–5.1.3.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§5.1.1–5.1.3.
 -/
 
 public section
@@ -120,7 +123,7 @@ example : ¬(mk fun n ↦ (p : ℚ_[p]) ^ n).IsRestricted p := by
   simpa [Padic.norm_p] using
     PowerSeries.not_isRestricted_mk_pow (R := ℚ_[p]) (a := p) (Nat.cast_ne_zero.mpr hp.out.ne_zero)
 
-/-- The radius `√p` is positive. -/
+/-- The radius $`\sqrt{p}` is positive. -/
 local instance : Fact (0 < √p) :=
   ⟨Real.sqrt_pos.mpr (Nat.cast_pos.mpr hp.out.pos)⟩
 

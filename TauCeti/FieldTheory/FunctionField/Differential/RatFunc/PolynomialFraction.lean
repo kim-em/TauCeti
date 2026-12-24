@@ -9,32 +9,35 @@ public import TauCeti.FieldTheory.FunctionField.Differential.RatFunc.Residue
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Trace
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.FieldTheory.KummerPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residues of polynomial fractions
 
-For a monic irreducible polynomial `q`, the residue of `(r / q^n) dx` at the place
-of `q` is `(r %ₘ q^n).coeff (n * q.natDegree - 1)`.
+For a monic irreducible polynomial $`q`, the residue of $`(r / q^n) dx` at the place
+of $`q` is the coefficient of degree $`n \cdot \deg(q) - 1` of $`r \bmod q^n`.
 
-In characteristic `p`, suppose `X^p - C a` is irreducible. At its place, the local
-component of `(x^(p-1) / (x^p - a)) dx` is `1`, while the residue-field trace
+In characteristic $`p`, suppose $`X^p - C a` is irreducible. At its place, the local
+component of $`(x^{p-1} / (x^p - a)) dx` is $`1`, while the residue-field trace
 vanishes on every element.
 
 ## Main results
 
-* `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_modByMonic`
-  preserves the local component when the numerator is replaced by `r %ₘ (q ^ n)`,
-  the remainder modulo `q^n` when `q` is monic.
-* `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_coeff`
+* {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_modByMonic`
+  preserves the local component when the numerator is replaced by $`r \bmod q^n`, the remainder
+  modulo $`q^n` when $`q` is monic.
+* {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_coeff`
   gives the remainder-coefficient formula.
-* `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_X_pow_pred_div_X_pow_sub_C_eq_one`
-  computes the component at the place of `X^p - C a`.
-* `TauCeti.repartitionDualComponent_ratFuncWeilDifferential_X_pow_pred_div_X_pow_sub_C_ne_trace`
-  compares this component with the residue-field trace in characteristic `p`.
+* {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_X_pow_pred_div_X_pow_sub_C_eq_one`
+  computes the component at the place of $`X^p - C a`.
+* {forward}`TauCeti.repartitionDualComponent_ratFuncWeilDifferential_X_pow_pred_div_X_pow_sub_C_ne_trace`
+  compares this component with the residue-field trace in characteristic $`p`.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. École Norm. Sup. (4) 1
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. École Norm. Sup. (4) 1
   (1968), §3, Theorem 3 and its corollary.
 -/
 
@@ -48,9 +51,9 @@ open Place
 
 variable {k : Type*} [Field k]
 
-/-- The local component of `(r / q^n) dx` at the place of `q` is unchanged when
-the numerator is replaced by `r %ₘ (q ^ n)`. For monic `q` this is the remainder
-modulo `q^n`, and the discarded polynomial `r /ₘ (q ^ n)` is regular at that place. -/
+/-- The local component of $`(r / q^n) dx` at the place of {lean}`q` is unchanged when
+the numerator is replaced by {lean}`r %ₘ (q ^ n)`. For monic {lean}`q` this is the remainder
+modulo $`q^n`, and the discarded polynomial {lean}`r /ₘ (q ^ n)` is regular at that place. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_modByMonic
     {q : k[X]} (hq : Irreducible q) (r : k[X]) (n : ℕ) :
     repartitionDualComponent (ratFuncWeilDifferential k) (adicOfIrreducible hq)
@@ -70,10 +73,10 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_p
   rw [hdiv, map_add, repartitionDualComponent_ratFuncWeilDifferential_of_ne_infty
     (adicOfIrreducible_ne_infty hq) hmem, add_zero]
 
-/-- **Polynomial formula for residues.** If `q` is monic irreducible,
-the residue of `(r / q^n) dx` at the place of `q` is the coefficient of
-degree `n * q.natDegree - 1` of the remainder of `r` modulo `q^n`.
-This computation uses no separability assumption on `q`. -/
+/-- *Polynomial formula for residues.* If {lean}`q` is monic irreducible,
+the residue of $`(r / q^n) dx` at the place of {lean}`q` is the coefficient of
+degree {lean}`n * q.natDegree - 1` of the remainder of {lean}`r` modulo $`q^n`.
+This computation uses no separability assumption on {lean}`q`. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_pow_eq_coeff
     {q : k[X]} (hq : Irreducible q) (hm : q.Monic) (r : k[X]) (n : ℕ) :
     repartitionDualComponent (ratFuncWeilDifferential k) (adicOfIrreducible hq)
@@ -104,8 +107,8 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_adicOfIrreducible_div_p
     symm
     exact coeff_eq_zero_of_natDegree_lt (by omega)
 
-/-- At the place of the irreducible polynomial `x^p - a`, the differential
-`x^(p-1) dx/(x^p-a)` has residue one, even in characteristic `p`. -/
+/-- At the place of the irreducible polynomial $`x^p - a`, the differential
+$`x^{p-1} dx/(x^p-a)` has residue one, even in characteristic {lean}`p`. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_X_pow_pred_div_X_pow_sub_C_eq_one
     {p : ℕ} {a : k} (hq : Irreducible (X ^ p - C a : k[X])) :
     repartitionDualComponent (ratFuncWeilDifferential k) (adicOfIrreducible hq)
@@ -121,8 +124,8 @@ theorem repartitionDualComponent_ratFuncWeilDifferential_X_pow_pred_div_X_pow_su
     leadingCoeff_pow, leadingCoeff_X, one_pow, (monic_X_pow_sub_C a hp).leadingCoeff,
     div_one] using h
 
-/-- **The inseparable residue example.** If `x^p-a` is irreducible in
-characteristic `p`, the local component of `x^(p-1) dx/(x^p-a)` at its place
+/-- *The inseparable residue example.* If $`x^p-a` is irreducible in
+characteristic {lean}`p`, the local component of $`x^{p-1} dx/(x^p-a)` at its place
 is one, while the ordinary residue-field trace is zero. -/
 theorem repartitionDualComponent_ratFuncWeilDifferential_X_pow_pred_div_X_pow_sub_C_ne_trace
     {p : ℕ} [CharP k p] {a : k} (hq : Irreducible (X ^ p - C a : k[X]))

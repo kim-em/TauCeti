@@ -12,52 +12,55 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Conorm
 import TauCeti.FieldTheory.FunctionField.Consequences.GenusZero
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass gaps at the rational places of a double cover of the line
 
-Let `F / k` be a function field with exact constant field `k` and genus `g`, and let `x ∈ F` be
-transcendental with `[F : k(x)] = 2`; for `g ≥ 2` this is a hyperelliptic function field. The
-Weierstrass gaps at a rational place `P` of `F` are decided by whether `P` ramifies over `k(x)`:
+Let $`F / k` be a function field with exact constant field $`k` and genus $`g`, and let $`x \in F`
+be transcendental with $`[F : k(x)] = 2`; for $`g \ge 2` this is a hyperelliptic function field. The
+Weierstrass gaps at a rational place $`P` of $`F` are decided by whether $`P` ramifies over $`k(x)`:
 
-* if `P` is ramified, its gaps are the odd numbers `1, 3, …, 2g - 1`;
-* if `P` is unramified, its gaps are `1, 2, …, g`.
+* if $`P` is ramified, its gaps are the odd numbers $`1, 3, \ldots, 2g - 1`;
+* if $`P` is unramified, its gaps are $`1, 2, \ldots, g`.
 
-For `g ≥ 2` the two gap sequences differ, so a rational place has `2` as a pole number exactly when
-it ramifies over `k(x)`: the rational places whose gap sequence is not `1, …, g` are exactly the
-ramified ones. In terms of Weierstrass weights, the ramified rational places have the maximal
-weight `g (g - 1) / 2` and the unramified ones have weight `0`. Conversely, away from
-characteristic two or over a perfect field, a function field of genus `g ≥ 2` with a rational
-place at which `2` is a pole number, that is, a rational place of maximal weight, is
-hyperelliptic.
+For $`g \ge 2` the two gap sequences differ, so a rational place has $`2` as a pole number exactly
+when it ramifies over $`k(x)`: the rational places whose gap sequence is not $`1, \ldots, g` are
+exactly the ramified ones. In terms of Weierstrass weights, the ramified rational places have the
+maximal weight $`g(g - 1) / 2` and the unramified ones have weight $`0`. Conversely, away from
+characteristic two or over a perfect field, a function field of genus $`g \ge 2` with a rational
+place at which $`2` is a pole number, that is, a rational place of maximal weight, is hyperelliptic.
 
 ## Main results
 
-* `TauCeti.Place.ramificationIdx_mul_relativeDegree_eq_two_of_isPoleNumber`: a positive pole
-  number `m` at `P` with `m · deg P ≤ g` makes `P` the only place over its restriction to `k(x)`.
-* `TauCeti.Place.isPoleNumber_two_of_one_lt_ramificationIdx`: `2` is a pole number at a ramified
-  rational place.
-* `TauCeti.Place.weierstrassGaps_eq_image_range_of_one_lt_ramificationIdx`: the gaps at a ramified
-  rational place are `1, 3, …, 2g - 1`.
-* `TauCeti.Place.weierstrassGaps_eq_Icc_of_ramificationIdx_eq_one`: the gaps at an unramified
-  rational place are `1, …, g`.
-* `TauCeti.Place.isPoleNumber_two_iff_one_lt_ramificationIdx`: for `g ≥ 2`, `2` is a pole number
-  at a rational place exactly when the place ramifies over `k(x)`.
-* `TauCeti.Place.weierstrassWeight_eq_genus_choose_two_iff_one_lt_ramificationIdx` and
-  `TauCeti.Place.weierstrassWeight_eq_zero_of_ramificationIdx_eq_one`: ramified rational places
-  have weight `g (g - 1) / 2`, unramified ones weight `0`.
-* `TauCeti.weierstrassWeight_eq_genus_choose_two_of_isHyperellipticFunctionField`: the rational
-  Weierstrass points of a hyperelliptic function field all have weight `g (g - 1) / 2`.
-* `TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two` and
-  `TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two_of_perfectField`: a rational place at
-  which `2` is a pole number makes a function field of genus at least two hyperelliptic, away from
-  characteristic two or over a perfect field.
+* {forward}`TauCeti.Place.ramificationIdx_mul_relativeDegree_eq_two_of_isPoleNumber`: a positive
+  pole number $`m` at $`P` with $`m \cdot \deg P \le g` makes $`P` the only place over its
+  restriction to $`k(x)`.
+* {forward}`TauCeti.Place.isPoleNumber_two_of_one_lt_ramificationIdx`: $`2` is a pole number at a
+  ramified rational place.
+* {forward}`TauCeti.Place.weierstrassGaps_eq_image_range_of_one_lt_ramificationIdx`: the gaps at a
+  ramified rational place are $`1, 3, \ldots, 2g - 1`.
+* {forward}`TauCeti.Place.weierstrassGaps_eq_Icc_of_ramificationIdx_eq_one`: the gaps at an
+  unramified rational place are $`1, \ldots, g`.
+* {forward}`TauCeti.Place.isPoleNumber_two_iff_one_lt_ramificationIdx`: for $`g \ge 2`, $`2` is a
+  pole number at a rational place exactly when the place ramifies over $`k(x)`.
+* {forward}`TauCeti.Place.weierstrassWeight_eq_genus_choose_two_iff_one_lt_ramificationIdx` and
+  {forward}`TauCeti.Place.weierstrassWeight_eq_zero_of_ramificationIdx_eq_one`: ramified rational
+  places have weight $`g(g - 1) / 2`, unramified ones weight $`0`.
+* {forward}`TauCeti.weierstrassWeight_eq_genus_choose_two_of_isHyperellipticFunctionField`: the
+  rational Weierstrass points of a hyperelliptic function field all have weight $`g(g - 1) / 2`.
+* {forward}`TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two` and
+  {forward}`TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two_of_perfectField`: a rational
+  place at which $`2` is a pole number makes a function field of genus at least two hyperelliptic,
+  away from characteristic two or over a perfect field.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.6.8 and Proposition 6.2.4.
-* H. M. Farkas and I. Kra, *Riemann Surfaces*, 2nd ed., GTM 71, Springer, 1992, Section III.7,
+* H. M. Farkas and I. Kra, _Riemann Surfaces_, 2nd ed., GTM 71, Springer, 1992, Section III.7,
   for the gap sequences of a hyperelliptic Riemann surface.
 -/
 
@@ -78,8 +81,8 @@ variable (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) {x : F}
 include hF hex hx hdeg
 
 omit hF hex in
-/-- If the conorm of an effective divisor `D₀` of `k(x)` is a positive multiple `m P` of a single
-place, then `e(P ∣ P₀) f(P ∣ P₀) = 2` for the restriction `P₀` of `P`. -/
+/-- If the conorm of an effective divisor {lean}`D₀` of $`k(x)` is a positive multiple $`m P` of a
+single place, then $`e(P \mid P_0) f(P \mid P_0) = 2` for the restriction $`P_0` of {lean}`P`. -/
 private theorem ramificationIdx_mul_relativeDegree_eq_two_of_conorm_eq {P : Place k F} {m : ℕ}
     (hm : 0 < m) {D₀ : Divisor k k⟮x⟯} (hD₀ : 0 ≤ D₀)
     (hcon : Divisor.conorm k F D₀ = (m : ℤ) • WeilDivisor.ofPoint P) :
@@ -130,9 +133,9 @@ private theorem ramificationIdx_mul_relativeDegree_eq_two_of_conorm_eq {P : Plac
   have h2 : (2 : ℤ) ≤ (e * f : ℕ) := le_of_mul_le_mul_left hkey hpos
   omega
 
-/-- **A positive pole number `m` with `m · deg P ≤ g` forces `e f = 2` over `k(x)`.** If
-`[F : k(x)] = 2`, then `e(P ∣ P₀) f(P ∣ P₀) = 2` for the restriction `P₀` of `P` to `k(x)`.
-This uses Stichtenoth, Proposition 6.2.4(a). -/
+/-- *A positive pole number {lean}`m` with $`m \cdot \deg P \le g` forces $`e f = 2` over $`k(x)`.*
+If $`[F : k(x)] = 2`, then $`e(P \mid P_0) f(P \mid P_0) = 2` for the restriction $`P_0` of
+{lean}`P` to $`k(x)`. This uses Stichtenoth, Proposition 6.2.4(a). -/
 theorem ramificationIdx_mul_relativeDegree_eq_two_of_isPoleNumber {P : Place k F} {m : ℕ}
     (hP : P.IsPoleNumber m) (hm : 0 < m) (hmg : m * P.degree ≤ genus k F) :
     ramificationIdx k⟮x⟯ P * relativeDegree k k⟮x⟯ P = 2 := by
@@ -166,8 +169,8 @@ theorem ramificationIdx_mul_relativeDegree_eq_two_of_isPoleNumber {P : Place k F
   exact Units.ext (by simp [z₀])
 
 omit hex in
-/-- At a rational place ramified over `k(x)`, the restriction `P₀` is rational and `P` is the only
-place above it: `Con(P₀) = 2 P`. -/
+/-- At a rational place ramified over $`k(x)`, the restriction $`P_0` is rational and {lean}`P` is
+the only place above it: $`\operatorname{Con}(P_0) = 2 P`. -/
 private theorem conorm_ofPoint_restrict_of_one_lt_ramificationIdx {P : Place k F}
     (hP : P.degree = 1) (hram : 1 < ramificationIdx k⟮x⟯ P) :
     (P.restrict k k⟮x⟯).degree = 1 ∧
@@ -197,7 +200,7 @@ private theorem conorm_ofPoint_restrict_of_one_lt_ramificationIdx {P : Place k F
     norm_num
   exact sub_eq_zero.mp ((Divisor.degree_eq_zero_iff hF hE).mp hEdeg)
 
-/-- **`2` is a pole number at a rational place ramified over `k(x)`.** -/
+/-- *$`2` is a pole number at a rational place ramified over $`k(x)`.* -/
 theorem isPoleNumber_two_of_one_lt_ramificationIdx {P : Place k F} (hP : P.degree = 1)
     (hram : 1 < ramificationIdx k⟮x⟯ P) : P.IsPoleNumber 2 := by
   have hK : IsFunctionField k k⟮x⟯ := hx.isFunctionField_adjoin
@@ -233,14 +236,14 @@ theorem isPoleNumber_two_of_one_lt_ramificationIdx {P : Place k F} (hP : P.degre
       omega)
     exact h1.add h1
 
-/-- **The Weierstrass gaps at a ramified rational place are `1, 3, …, 2g - 1`.** -/
+/-- *The Weierstrass gaps at a ramified rational place are $`1, 3, \ldots, 2g - 1`.* -/
 theorem weierstrassGaps_eq_image_range_of_one_lt_ramificationIdx {P : Place k F}
     (hP : P.degree = 1) (hram : 1 < ramificationIdx k⟮x⟯ P) :
     P.weierstrassGaps = (Finset.range (genus k F)).image fun i ↦ 2 * i + 1 :=
   weierstrassGaps_eq_image_range_of_isPoleNumber_two hF hP
     (isPoleNumber_two_of_one_lt_ramificationIdx hF hex hx hdeg hP hram)
 
-/-- **No number up to the genus is a pole number at an unramified rational place.** -/
+/-- *No number up to the genus is a pole number at an unramified rational place.* -/
 theorem isGap_of_ramificationIdx_eq_one {P : Place k F} (hP : P.degree = 1)
     (hram : ramificationIdx k⟮x⟯ P = 1) {m : ℕ} (hm : 0 < m) (hmg : m ≤ genus k F) :
     P.IsGap m := by
@@ -256,7 +259,7 @@ theorem isGap_of_ramificationIdx_eq_one {P : Place k F} (hP : P.degree = 1)
   rw [h, hP] at hPdeg
   omega
 
-/-- **The Weierstrass gaps at an unramified rational place are `1, …, g`.** -/
+/-- *The Weierstrass gaps at an unramified rational place are $`1, \ldots, g`.* -/
 theorem weierstrassGaps_eq_Icc_of_ramificationIdx_eq_one {P : Place k F} (hP : P.degree = 1)
     (hram : ramificationIdx k⟮x⟯ P = 1) : P.weierstrassGaps = Finset.Icc 1 (genus k F) := by
   refine (Finset.eq_of_subset_of_card_le (fun m hm ↦ ?_) ?_).symm
@@ -265,9 +268,9 @@ theorem weierstrassGaps_eq_Icc_of_ramificationIdx_eq_one {P : Place k F} (hP : P
       (isGap_of_ramificationIdx_eq_one hF hex hx hdeg hP hram hm1 hmg)
   · rw [card_weierstrassGaps hF hP, Nat.card_Icc, Nat.add_sub_cancel]
 
-/-- **For `g ≥ 2`, `2` is a pole number at a rational place exactly when the place ramifies over
-`k(x)`.** In particular the rational places whose gap sequence is not `1, …, g` are exactly the
-ramified ones. -/
+/-- *For $`g \ge 2`, $`2` is a pole number at a rational place exactly when the place ramifies over
+$`k(x)`.* In particular the rational places whose gap sequence is not $`1, \ldots, g` are exactly
+the ramified ones. -/
 theorem isPoleNumber_two_iff_one_lt_ramificationIdx (hg : 2 ≤ genus k F) {P : Place k F}
     (hP : P.degree = 1) : P.IsPoleNumber 2 ↔ 1 < ramificationIdx k⟮x⟯ P := by
   refine ⟨fun h2 ↦ ?_, isPoleNumber_two_of_one_lt_ramificationIdx hF hex hx hdeg hP⟩
@@ -278,8 +281,8 @@ theorem isPoleNumber_two_iff_one_lt_ramificationIdx (hg : 2 ≤ genus k F) {P : 
   exact absurd h2 ((P.isGap_iff_not_isPoleNumber 2).mp
     (isGap_of_ramificationIdx_eq_one hF hex hx hdeg hP he (by norm_num) hg))
 
-/-- **A rational place has the maximal Weierstrass weight `g (g - 1) / 2` exactly when it ramifies
-over `k(x)`**, for `g ≥ 2`: the branch places of the double cover are its places of maximal
+/-- *A rational place has the maximal Weierstrass weight $`g(g - 1) / 2` exactly when it ramifies
+over $`k(x)`*, for $`g \ge 2`: the branch places of the double cover are its places of maximal
 weight. -/
 theorem weierstrassWeight_eq_genus_choose_two_iff_one_lt_ramificationIdx (hg : 2 ≤ genus k F)
     {P : Place k F} (hP : P.degree = 1) :
@@ -287,7 +290,7 @@ theorem weierstrassWeight_eq_genus_choose_two_iff_one_lt_ramificationIdx (hg : 2
   (weierstrassWeight_eq_genus_choose_two_iff hF hP).trans
     (isPoleNumber_two_iff_one_lt_ramificationIdx hF hex hx hdeg hg hP)
 
-/-- **A rational place unramified over `k(x)` has Weierstrass weight zero.** -/
+/-- *A rational place unramified over $`k(x)` has Weierstrass weight zero.* -/
 theorem weierstrassWeight_eq_zero_of_ramificationIdx_eq_one {P : Place k F} (hP : P.degree = 1)
     (hram : ramificationIdx k⟮x⟯ P = 1) : P.weierstrassWeight = 0 :=
   (weierstrassWeight_eq_zero_iff hF hP).mpr
@@ -295,8 +298,8 @@ theorem weierstrassWeight_eq_zero_of_ramificationIdx_eq_one {P : Place k F} (hP 
 
 end Place
 
-/-- **Every rational Weierstrass point of a hyperelliptic function field has the maximal weight
-`g (g - 1) / 2`**: a rational place ramified over the index-two rational subfield has that weight,
+/-- *Every rational Weierstrass point of a hyperelliptic function field has the maximal weight
+$`g(g - 1) / 2`*: a rational place ramified over the index-two rational subfield has that weight,
 and an unramified one has weight zero. -/
 theorem weierstrassWeight_eq_genus_choose_two_of_isHyperellipticFunctionField
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
@@ -311,7 +314,8 @@ theorem weierstrassWeight_eq_genus_choose_two_of_isHyperellipticFunctionField
     exact absurd (Place.weierstrassWeight_eq_zero_of_ramificationIdx_eq_one hF hex hx hdeg hP₁
       (by omega)) hP
 
-/-- If `2` is a pole number at `P`, then `ℓ(2P) ≥ 2`: `ℓ(P) < ℓ(2P)` and `ℓ(P) ≥ ℓ(0) = 1`. -/
+/-- If $`2` is a pole number at {lean}`P`, then $`\mathcal{l}(2P) \ge 2`:
+$`\mathcal{l}(P) < \mathcal{l}(2P)` and $`\mathcal{l}(P) \ge \mathcal{l}(0) = 1`. -/
 private theorem two_le_dim_two_zsmul_ofPoint_of_isPoleNumber_two (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {P : Place k F} (hpole : P.IsPoleNumber 2) :
     2 ≤ Divisor.dim ((2 : ℤ) • WeilDivisor.ofPoint P) := by
@@ -322,12 +326,12 @@ private theorem two_le_dim_two_zsmul_ofPoint_of_isPoleNumber_two (hF : IsFunctio
   simp only [Nat.add_one_sub_one, Nat.cast_one, Nat.cast_ofNat] at hlt
   omega
 
-/-- **A rational place at which `2` is a pole number makes a function field of genus `g ≥ 2`
-hyperelliptic**, away from characteristic two: the divisor `2P` has degree two and `ℓ(2P) ≥ 2`.
-By `TauCeti.Place.weierstrassWeight_eq_genus_choose_two_iff`, these are the rational places of
-maximal Weierstrass weight `g (g - 1) / 2`, so a function field that is not hyperelliptic has
-none. Over a perfect field the characteristic hypothesis can be dropped, see
-`TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two_of_perfectField`. -/
+/-- *A rational place at which $`2` is a pole number makes a function field of genus $`g \ge 2`
+hyperelliptic*, away from characteristic two: the divisor $`2P` has degree two and
+$`\mathcal{l}(2P) \ge 2`. By {name}`TauCeti.Place.weierstrassWeight_eq_genus_choose_two_iff`, these
+are the rational places of maximal Weierstrass weight $`g(g - 1) / 2`, so a function field that is
+not hyperelliptic has none. Over a perfect field the characteristic hypothesis can be dropped, see
+{forward}`TauCeti.isHyperellipticFunctionField_of_isPoleNumber_two_of_perfectField`. -/
 theorem isHyperellipticFunctionField_of_isPoleNumber_two (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (h2 : (2 : k) ≠ 0) (hg : 2 ≤ genus k F) {P : Place k F}
     (hP : P.degree = 1) (hpole : P.IsPoleNumber 2) : IsHyperellipticFunctionField k F :=
@@ -335,11 +339,12 @@ theorem isHyperellipticFunctionField_of_isPoleNumber_two (hF : IsFunctionField k
     hF hex h2).mpr ⟨hg, (2 : ℤ) • WeilDivisor.ofPoint P, by simp [hP],
       two_le_dim_two_zsmul_ofPoint_of_isPoleNumber_two hF hex hpole⟩
 
-/-- **Over a perfect field, a rational place at which `2` is a pole number makes a function field
-of genus `g ≥ 2` hyperelliptic**, in every characteristic: the divisor `2P` of degree two with
-`ℓ(2P) ≥ 2` gives a rational subfield of index two. Over a perfect field the positive genus rules
-out a purely inseparable index-two extension, so `F` is separable over this subfield, see
-`TauCeti.isHyperellipticFunctionField_iff_two_le_genus_and_exists_finrank_adjoin_eq_two`. -/
+/-- *Over a perfect field, a rational place at which $`2` is a pole number makes a function field of
+genus $`g \ge 2` hyperelliptic*, in every characteristic: the divisor $`2P` of degree two with
+$`\mathcal{l}(2P) \ge 2` gives a rational subfield of index two. Over a perfect field the positive
+genus rules out a purely inseparable index-two extension, so {lean}`F` is separable over this
+subfield, see
+{name}`TauCeti.isHyperellipticFunctionField_iff_two_le_genus_and_exists_finrank_adjoin_eq_two`. -/
 theorem isHyperellipticFunctionField_of_isPoleNumber_two_of_perfectField [PerfectField k]
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (hg : 2 ≤ genus k F)
     {P : Place k F} (hP : P.degree = 1) (hpole : P.IsPoleNumber 2) :

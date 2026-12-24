@@ -8,14 +8,17 @@ module
 public import TauCeti.Topology.Algebra.Module.Alternating.HermitianForm
 public import TauCeti.Analysis.InnerProductSpace.TwoDim
 
-/-!
-# Examples: the Hermitian form of `dx ∧ dy` on `ℂ`
+set_option doc.verso true
 
-The area form `ω = dx ∧ dy` of `ℂ`, the continuous volume form of the standard orientation
-(`Orientation.volumeFormL`, evaluated by `Complex.orientation_volumeFormL_apply`), has
-`ω(1, i) = 1`. Its Hermitian form `H_ω(v, w) = ω(v, i w) + i·ω(v, w)` is the standard Hermitian
-product `conj v · w`. Exchanging the real and imaginary parts, `ω(v, w) + i·ω(v, i w)`, would give
-the non-real value `i` at `(1, 1)`.
+/-!
+# Examples: the Hermitian form of $`dx \land dy` on $`\mathbb{C}`
+
+The area form $`\omega = dx \land dy` of $`\mathbb{C}`, the continuous volume form of the standard
+orientation ({name}`Orientation.volumeFormL`, evaluated by
+{name}`Complex.orientation_volumeFormL_apply`), has $`\omega(1, i) = 1`. Its Hermitian form
+$`H_{\omega}(v, w) = \omega(v, i w) + i\cdot\omega(v, w)` is the standard Hermitian product
+$`\operatorname{conj}(v) \cdot w`. Exchanging the real and imaginary parts,
+$`\omega(v, w) + i\cdot\omega(v, i w)`, would give the non-real value $`i` at $`(1, 1)`.
 -/
 
 public section
@@ -30,7 +33,7 @@ attribute [local instance] Complex.finrank_real_complex_fact
 example : Complex.orientation.volumeFormL ![1, I] = 1 :=
   Complex.orientation_volumeFormL_one_I
 
-/-- **The Hermitian form of `dx ∧ dy` is `conj v · w`.** -/
+/-- *The Hermitian form of `dx ∧ dy` is `conj v · w`.* -/
 example (v w : ℂ) : Complex.orientation.volumeFormL.hermitianForm v w = conj v * w := by
   apply Complex.ext
   · rw [ContinuousAlternatingMap.re_hermitianForm, Complex.orientation_volumeFormL_apply]
@@ -38,7 +41,7 @@ example (v w : ℂ) : Complex.orientation.volumeFormL.hermitianForm v w = conj v
   · rw [ContinuousAlternatingMap.im_hermitianForm, Complex.orientation_volumeFormL_apply]
     simp
 
-/-- **Exchanging the parts gives a non-real value.** With `ω(v, w)` as the real part and
+/-- *Exchanging the parts gives a non-real value.* With `ω(v, w)` as the real part and
 `ω(v, i w)` as the imaginary part, the value at `(1, 1)` would be `i`. -/
 example :
     (⟨Complex.orientation.volumeFormL ![1, 1], Complex.orientation.volumeFormL ![1, I • 1]⟩ :

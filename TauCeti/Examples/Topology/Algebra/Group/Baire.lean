@@ -12,25 +12,28 @@ import Mathlib.Topology.Instances.RealVectorSpace
 import TauCeti.LinearAlgebra.Dimension.RealRat
 import TauCeti.Topology.Algebra.Group.Baire
 
-/-!
-# Counterexample: a discontinuous, non-Borel additive homomorphism `ℝ →+ ℝ`
+set_option doc.verso true
 
-A `ℚ`-linear coordinate projection along a Hamel basis of `ℝ` over `ℚ` sends one basis vector to `1`
-and another distinct basis vector to `0`. Because every continuous additive homomorphism `ℝ →+ ℝ` is
-`ℝ`-linear (`map_real_smul`), this homomorphism is not continuous; by Pettis automatic continuity
-(`TauCeti.continuous_of_measurable_addMonoidHom`), it is therefore not Borel-measurable either,
-showing that the measurability hypothesis in automatic continuity cannot be dropped.
+/-!
+# Counterexample: a discontinuous, non-Borel additive homomorphism {lean}`ℝ →+ ℝ`
+
+A {lean}`ℚ`-linear coordinate projection along a Hamel basis of {lean}`ℝ` over {lean}`ℚ` sends one
+basis vector to {lean}`1` and another distinct basis vector to {lean}`0`. Because every continuous
+additive homomorphism {lean}`ℝ →+ ℝ` is {lean}`ℝ`-linear ({name}`map_real_smul`), this homomorphism
+is not continuous; by Pettis automatic continuity
+({name}`TauCeti.continuous_of_measurable_addMonoidHom`), it is therefore not Borel-measurable
+either, showing that the measurability hypothesis in automatic continuity cannot be dropped.
 
 ## Main results
 
-* `TauCeti.exists_addMonoidHom_not_continuous_and_not_measurable`: there exists an additive
-  homomorphism `ℝ →+ ℝ` that is neither continuous nor Borel-measurable.
+* {forward}`TauCeti.exists_addMonoidHom_not_continuous_and_not_measurable`: there exists an
+  additive homomorphism {lean}`ℝ →+ ℝ` that is neither continuous nor Borel-measurable.
 
 ## References
 
-* B. J. Pettis, *On continuity and openness of homomorphisms in topological groups*, Ann. of Math.
-  (2) **52** (1950), 293–308.
-* D. P. Williams, *Crossed Products of C*-Algebras*, Mathematical Surveys and Monographs 134, AMS,
+* B. J. Pettis, _On continuity and openness of homomorphisms in topological groups_, Ann. of Math.
+  (2) *52* (1950), 293–308.
+* D. P. Williams, _Crossed Products of C\*-Algebras_, Mathematical Surveys and Monographs 134, AMS,
   2007, Remark D.17.
 -/
 
@@ -40,8 +43,8 @@ open MeasureTheory
 
 namespace TauCeti
 
-/-- **Measurability cannot be dropped in automatic continuity.** There exists an additive
-homomorphism `ℝ →+ ℝ` that is neither continuous nor Borel-measurable. -/
+/-- *Measurability cannot be dropped in automatic continuity.* There exists an additive
+homomorphism {lean}`ℝ →+ ℝ` that is neither continuous nor Borel-measurable. -/
 theorem exists_addMonoidHom_not_continuous_and_not_measurable :
     ∃ f : ℝ →+ ℝ, ¬ Continuous f ∧ ¬ Measurable f := by
   let b := Module.Basis.ofVectorSpace ℚ ℝ

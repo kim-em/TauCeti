@@ -8,6 +8,8 @@ module
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Fibre
 public import TauCeti.FieldTheory.FunctionField.Divisor.Conorm
 
+set_option doc.verso true
+
 /-!
 # Divisor degrees under algebraic extension of constants
 
@@ -20,7 +22,7 @@ constants.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition,
   Theorem 3.6.3(c).
 -/
 
@@ -39,10 +41,10 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable [Algebra.IsIntegral F F'] [Algebra.IsSeparable k k']
 variable [∀ P : Place k F, Finite {P' : Place k' F' // P'.restrict k F = P}]
 
-/-- **Conorm preserves degrees under separable algebraic extension of exact constants**
+/-- *Conorm preserves degrees under separable algebraic extension of exact constants*
 (Stichtenoth, Theorem 3.6.3(c)). The constant extension may be infinite; finiteness of its
 place fibres is supplied by
-`Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top`. -/
+{name}`Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top`. -/
 @[simp]
 theorem Divisor.degree_conorm_of_constantCompositum_eq_top (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤) (D : Divisor k F) :

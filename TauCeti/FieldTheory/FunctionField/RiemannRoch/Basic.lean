@@ -12,69 +12,79 @@ public import TauCeti.FieldTheory.FunctionField.ConstantField
 public import TauCeti.FieldTheory.FunctionField.Divisor.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Existence
 public import TauCeti.FieldTheory.FunctionField.Place.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann–Roch spaces
 
-The **Riemann–Roch space** of a divisor `D` of an algebraic function field `F / k` is the
-`k`-subspace
+The *Riemann–Roch space* of a divisor $`D` of an algebraic function field $`F / k` is the
+$`k`-subspace
 
-`L(D) = {f : F | div f + D ≥ 0}`
+$`L(D) = \{f \in F \mid \operatorname{div}(f) + D \ge 0\}`
 
-of functions whose poles are bounded by `D`, and `ℓ(D) = dim_k L(D)` is its dimension.  This
-file constructs `L(D)`, proves the two computations that pin it down at the bottom of the
+of functions whose poles are bounded by $`D`, and $`\mathcal{l}(D) = \dim_k L(D)` is its dimension.
+This file constructs $`L(D)`, proves the two computations that pin it down at the bottom of the
 divisor order, and proves that it is always finite-dimensional with the sharp bound
-`ℓ(D) ≤ deg D⁺ + 1` over an exact constant field.  It is Stichtenoth, *Algebraic Function
-Fields and Codes*, 2nd ed., Definition 1.4.4 through Definition 1.4.10.
+$`\mathcal{l}(D) \le \deg D^+ + 1` over an exact constant field. It is Stichtenoth, *Algebraic
+Function Fields and Codes*, 2nd ed., Definition 1.4.4 through Definition 1.4.10.
 
 ## Main definitions
 
-* `TauCeti.riemannRochSpace`: the Riemann–Roch space `L(D) : Submodule k F` (Definition 1.4.4).
-  Its membership condition is the multiplicative `v_P f ≤ exp (D P)`, which is junk-free at
-  `f = 0` — no separate `∪ {0}` clause is needed, unlike in the additive `ord_P` form.
-* `TauCeti.Divisor.dim`: the dimension `ℓ(D) = dim_k L(D)` (Definition 1.4.10).
+* {forward}`TauCeti.riemannRochSpace`: the Riemann–Roch space $`L(D)`, a $`k`-submodule of $`F`
+  (Definition 1.4.4). Its membership condition is the multiplicative $`v_P(f) \le \exp(D(P))`, which
+  is junk-free at $`f = 0` — no separate $`\cup \{0\}` clause is needed, unlike in the additive
+  $`\operatorname{ord}_P` form.
+* {forward}`TauCeti.Divisor.dim`: the dimension $`\mathcal{l}(D) = \dim_k L(D)` (Definition 1.4.10).
 
 ## Main results
 
-* `TauCeti.mem_riemannRochSpace_of_pow_mem`: if `f ^ n ∈ L(D)` and `D < n (E + 1)`, then
-  `f ∈ L(E)`.
-* `TauCeti.one_mem_riemannRochSpace_iff`: `1 ∈ L(D)` exactly when `D` is effective.
-* `TauCeti.mul_mem_riemannRochSpace_add`: multiplication maps `L(A) × L(B)` into `L(A + B)`.
-* `TauCeti.exists_linearMap_mul_riemannRochSpace`: multiplication by a section of `L(D)` is a
-  `k`-linear map `L(B) → L(E)` when `D + B ≤ E`.
-* `TauCeti.riemannRochSpace_mul_le_riemannRochSpace_add` and
-  `TauCeti.riemannRochSpace_pow_le_riemannRochSpace_nsmul`: as products of subspaces,
-  `L(A) · L(B) ⊆ L(A + B)` and `L(A)ⁿ ⊆ L(n A)`.
-* `TauCeti.riemannRochSpace_zero`: `L(0)` is the field of constants `algebraicClosure k F` — over
-  an exact constant field, `L(0) = k` (`TauCeti.riemannRochSpace_zero_of_isIntegrallyClosedIn`,
-  Lemma 1.4.7(a)).
-* `TauCeti.riemannRochSpace_eq_bot_of_lt_zero`: `L(D) = 0` for `D < 0` (Lemma 1.4.7(b)).
-* `TauCeti.riemannRochSpace_sub_ofFinset_eq`: if removing any single place of a finite set `T`
-  leaves `L(D)` unchanged, so does removing all of `T` at once.
-* `TauCeti.finrank_riemannRochSpace_add_ofPoint_le`: adding one place to a divisor raises `ℓ`
-  by at most the degree of that place (Lemma 1.4.8, the one-place-at-a-time estimate).
-* `TauCeti.finrank_quotient_riemannRochSpace_le_degree_sub`: for `D ≤ E` the quotient
-  `L(E)/L(D)` has dimension at most `deg E - deg D`, equivalently
-  `TauCeti.Divisor.dim_le_dim_add_degree_sub`: `ℓ(E) ≤ ℓ(D) + (deg E - deg D)` (Lemma 1.4.8).
-* `TauCeti.rank_quotient_riemannRochSpace_add_dim`: the rank of `L(E)/L(D)` is exactly
-  `ℓ(E) - ℓ(D)`, in the subtraction-free form `rank (L(E)/L(D)) + ℓ(D) = ℓ(E)`.
-* `TauCeti.finiteDimensional_riemannRochSpace` and
-  `TauCeti.Divisor.dim_le_degree_posPart_add_one`: `L(D)` is finite-dimensional, with
-  `ℓ(D) ≤ deg D⁺ + [algebraicClosure k F : k]` and hence `ℓ(D) ≤ deg D⁺ + 1` over an exact
-  constant field (Proposition 1.4.9).
-* `TauCeti.mem_algebraicClosure_of_mul_mem_riemannRochSpace`: a section `x` of `L(B)` with
-  `z * x ∈ L(D)`, for `z` of the exact order `-D.coeff P` on the support of `B`, is algebraic
-  over the constants.
-* `TauCeti.dim_add_le_one_add_dim_add_of_finrank_ker_eq_one`: a map `L(B) → L(A + B) / L(A)` with
-  one-dimensional kernel gives `ℓ(A) + ℓ(B) ≤ 1 + ℓ(A + B)`.
+* {forward}`TauCeti.mem_riemannRochSpace_of_pow_mem`: if $`f^n \in L(D)` and $`D < n(E + 1)`, then
+  $`f \in L(E)`.
+* {forward}`TauCeti.one_mem_riemannRochSpace_iff`: $`1 \in L(D)` exactly when $`D` is effective.
+* {forward}`TauCeti.mul_mem_riemannRochSpace_add`: multiplication maps $`L(A) \times L(B)` into
+  $`L(A + B)`.
+* {forward}`TauCeti.exists_linearMap_mul_riemannRochSpace`: multiplication by a section of $`L(D)`
+  is a $`k`-linear map $`L(B) \to L(E)` when $`D + B \le E`.
+* {forward}`TauCeti.riemannRochSpace_mul_le_riemannRochSpace_add` and
+  {forward}`TauCeti.riemannRochSpace_pow_le_riemannRochSpace_nsmul`: as products of subspaces,
+  $`L(A) \cdot L(B) \subseteq L(A + B)` and $`L(A)^n \subseteq L(n A)`.
+* {forward}`TauCeti.riemannRochSpace_zero`: $`L(0)` is the field of constants
+  $`\operatorname{algebraicClosure}(k, F)` — over an exact constant field, $`L(0) = k`
+  ({forward}`TauCeti.riemannRochSpace_zero_of_isIntegrallyClosedIn`, Lemma 1.4.7(a)).
+* {forward}`TauCeti.riemannRochSpace_eq_bot_of_lt_zero`: $`L(D) = 0` for $`D < 0` (Lemma 1.4.7(b)).
+* {forward}`TauCeti.riemannRochSpace_sub_ofFinset_eq`: if removing any single place of a finite set
+  $`T` leaves $`L(D)` unchanged, so does removing all of $`T` at once.
+* {forward}`TauCeti.finrank_riemannRochSpace_add_ofPoint_le`: adding one place to a divisor raises
+  $`\mathcal{l}` by at most the degree of that place (Lemma 1.4.8, the one-place-at-a-time
+  estimate).
+* {forward}`TauCeti.finrank_quotient_riemannRochSpace_le_degree_sub`: for $`D \le E` the quotient
+  $`L(E)/L(D)` has dimension at most $`\deg E - \deg D`, equivalently
+  {forward}`TauCeti.Divisor.dim_le_dim_add_degree_sub`:
+  $`\mathcal{l}(E) \le \mathcal{l}(D) + (\deg E - \deg D)` (Lemma 1.4.8).
+* {forward}`TauCeti.rank_quotient_riemannRochSpace_add_dim`: the rank of $`L(E)/L(D)` is exactly
+  $`\mathcal{l}(E) - \mathcal{l}(D)`, in the subtraction-free form
+  $`\operatorname{rank} (L(E)/L(D)) + \mathcal{l}(D) = \mathcal{l}(E)`.
+* {forward}`TauCeti.finiteDimensional_riemannRochSpace` and
+  {forward}`TauCeti.Divisor.dim_le_degree_posPart_add_one`: $`L(D)` is finite-dimensional, with
+  $`\mathcal{l}(D) \le \deg D^+ + [\operatorname{algebraicClosure}(k, F) : k]` and hence
+  $`\mathcal{l}(D) \le \deg D^+ + 1` over an exact constant field (Proposition 1.4.9).
+* {forward}`TauCeti.mem_algebraicClosure_of_mul_mem_riemannRochSpace`: a section $`x` of $`L(B)`
+  with $`z \cdot x \in L(D)`, for $`z` of the exact order $`-\operatorname{coeff}(D, P)` on the
+  support of $`B`, is algebraic over the constants.
+* {forward}`TauCeti.dim_add_le_one_add_dim_add_of_finrank_ker_eq_one`: a map
+  $`L(B) \to L(A + B) / L(A)` with one-dimensional kernel gives
+  $`\mathcal{l}(A) + \mathcal{l}(B) \le 1 + \mathcal{l}(A + B)`.
 
-Finite-dimensionality and the estimates leading to it are proved with no hypothesis on the
-constant field; only the sharp `+ 1` needs `IsIntegrallyClosedIn k F`.  For a non-exact constant
-field the bound genuinely degrades: over `ℝ ⊂ ℂ(x)` already `ℓ(0) = 2`.
+Finite-dimensionality and the estimates leading to it are proved with no hypothesis on the constant
+field; only the sharp $`+ 1` needs {name}`IsIntegrallyClosedIn` (of $`k` in $`F`). For a non-exact
+constant field the bound genuinely degrades: over $`\mathbb{R} \subset \mathbb{C}(x)` already
+$`\mathcal{l}(0) = 2`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4.
 -/
 
@@ -88,14 +98,14 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- The **Riemann–Roch space** `L(D)` of a divisor `D` of `F / k` (Stichtenoth,
-Definition 1.4.4): the `k`-subspace of functions whose poles are bounded by `D`, that is
-`div f + D ≥ 0`.
+/-- The *Riemann–Roch space* $`L(D)` of a divisor {lean}`D` of $`F / k` (Stichtenoth,
+Definition 1.4.4): the {lean}`k`-subspace of functions whose poles are bounded by {lean}`D`, that is
+$`\operatorname{div}(f) + D \ge 0`.
 
-The membership condition is stated multiplicatively as `v_P f ≤ exp (D P)`.  This is junk-free
-at `f = 0`, where the valuation is `0` and the condition holds at every place, so no separate
-`∪ {0}` clause is needed; the additive form is
-`TauCeti.mem_riemannRochSpace_iff_neg_le_ord`. -/
+The membership condition is stated multiplicatively as $`v_P(f) \le \exp(D(P))`.  This is junk-free
+at $`f = 0`, where the valuation is $`0` and the condition holds at every place, so no separate
+$`\cup \{0\}` clause is needed; the additive form is
+{forward}`TauCeti.mem_riemannRochSpace_iff_neg_le_ord`. -/
 noncomputable def riemannRochSpace (D : Divisor k F) : Submodule k F where
   carrier := {f : F | ∀ P : Place k F, P.valuation f ≤ WithZero.exp (D.coeff P)}
   add_mem' {a b} ha hb P := (P.valuation.map_add a b).trans (max_le (ha P) (hb P))
@@ -106,23 +116,26 @@ noncomputable def riemannRochSpace (D : Divisor k F) : Submodule k F where
     · rw [Algebra.smul_def, map_mul, P.isTrivialOn.eq_one c hc, one_mul]
       exact hf P
 
-/-- `ℓ(D) = dim_k L(D)` (Stichtenoth, Definition 1.4.10).  Its finiteness, which guards the
-junk value of `Module.finrank`, is `TauCeti.finiteDimensional_riemannRochSpace`. -/
+/-- $`\mathcal{l}(D) = \dim_k L(D)` (Stichtenoth, Definition 1.4.10). Its finiteness, which guards
+the junk value of {name}`Module.finrank`, is {forward}`TauCeti.finiteDimensional_riemannRochSpace`.
+-/
 noncomputable def Divisor.dim (D : Divisor k F) : ℕ :=
   Module.finrank k (riemannRochSpace D)
 
-/-- `ℓ(D)` unfolded to the dimension of `L(D)`. -/
+/-- $`\mathcal{l}(D)` unfolded to the dimension of $`L(D)`. -/
 theorem Divisor.dim_def (D : Divisor k F) :
     Divisor.dim D = Module.finrank k (riemannRochSpace D) := (rfl)
 
-/-- Membership in `L(D)`, unfolded: the poles of `f` are bounded by `D` at every place. -/
+/-- Membership in $`L(D)`, unfolded: the poles of {lean}`f` are bounded by {lean}`D` at every place.
+-/
 @[simp]
 theorem mem_riemannRochSpace_iff {D : Divisor k F} {f : F} :
     f ∈ riemannRochSpace D ↔ ∀ P : Place k F, P.valuation f ≤ WithZero.exp (D.coeff P) :=
   (Iff.rfl)
 
-/-- The additive form of membership in `L(D)`: away from the junk value `ord_P 0 = 0`, the
-functions of `L(D)` are those with `ord_P f ≥ -D P` at every place. -/
+/-- The additive form of membership in $`L(D)`: away from the junk value
+$`\operatorname{ord}_P 0 = 0`, the functions of $`L(D)` are those with
+$`\operatorname{ord}_P f \ge -D P` at every place. -/
 theorem mem_riemannRochSpace_iff_neg_le_ord {D : Divisor k F} {f : F} (hf : f ≠ 0) :
     f ∈ riemannRochSpace D ↔ ∀ P : Place k F, -D.coeff P ≤ P.ord f := by
   rw [mem_riemannRochSpace_iff]
@@ -130,10 +143,10 @@ theorem mem_riemannRochSpace_iff_neg_le_ord {D : Divisor k F} {f : F} (hf : f �
   rw [P.valuation_eq_exp_neg_ord hf, WithZero.exp_le_exp]
   omega
 
-/-- **Roots of functions in a Riemann–Roch space.** If `f ^ n ∈ L(D)` and `D < n (E + 1)` at
-every place, then `f ∈ L(E)`: the pole orders of `f` are those of `f ^ n` divided by `n`. For
-instance `E = ⌊D / n⌋`. For `n = 0` the hypotheses are contradictory as soon as there is a place,
-and otherwise `L(E)` is all of `F`. -/
+/-- *Roots of functions in a Riemann–Roch space.* If $`f^n \in L(D)` and $`D < n(E + 1)` at every
+place, then $`f \in L(E)`: the pole orders of {lean}`f` are those of $`f^n` divided by {lean}`n`.
+For instance $`E = \lfloor D / n\rfloor`. For $`n = 0` the hypotheses are contradictory as soon as
+there is a place, and otherwise $`L(E)` is all of {lean}`F`. -/
 theorem mem_riemannRochSpace_of_pow_mem {n : ℕ} {D E : Divisor k F}
     (hDE : ∀ P : Place k F, D.coeff P < n * (E.coeff P + 1)) {f : F}
     (hf : f ^ n ∈ riemannRochSpace D) : f ∈ riemannRochSpace E := by
@@ -150,8 +163,8 @@ theorem mem_riemannRochSpace_of_pow_mem {n : ℕ} {D E : Divisor k F}
     omega
   nlinarith
 
-/-- Membership in `L(nP)` for a single place `P`: a nonzero function lies in `L(nP)` exactly when
-its order at `P` is at least `-n` and it is regular at every other place. -/
+/-- Membership in $`L(nP)` for a single place {lean}`P`: a nonzero function lies in $`L(nP)` exactly
+when its order at {lean}`P` is at least $`-n` and it is regular at every other place. -/
 theorem mem_riemannRochSpace_zsmul_ofPoint_iff {P : Place k F} {n : ℤ} {f : F} (hf : f ≠ 0) :
     f ∈ riemannRochSpace (n • WeilDivisor.ofPoint P) ↔
       -n ≤ P.ord f ∧ ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord f := by
@@ -172,7 +185,7 @@ theorem riemannRochSpace_mono {D E : Divisor k F} (h : D ≤ E) :
   rw [mem_riemannRochSpace_iff] at hf ⊢
   exact fun P ↦ (hf P).trans (WithZero.exp_le_exp.mpr (WeilDivisor.coeff_le_coeff h P))
 
-/-- The bundled form of `TauCeti.riemannRochSpace_mono`. -/
+/-- The bundled form of {name}`TauCeti.riemannRochSpace_mono`. -/
 theorem riemannRochSpace_monotone :
     Monotone (riemannRochSpace : Divisor k F → Submodule k F) :=
   fun _ _ ↦ riemannRochSpace_mono
@@ -189,8 +202,8 @@ theorem riemannRochSpace_inf (D E : Divisor k F) :
   simp only [WeilDivisor.coeff_inf, ← forall_and]
   exact forall_congr' fun P ↦ by omega
 
-/-- If removing any single place of a finite set `T` leaves `L(D)` unchanged, then so does
-removing all of `T` at once: `L(D - ∑_{P ∈ T} P) = L(D)`. -/
+/-- If removing any single place of a finite set {lean}`T` leaves $`L(D)` unchanged, then so does
+removing all of {lean}`T` at once: $`L(D - \sum_{P \in T} P) = L(D)`. -/
 theorem riemannRochSpace_sub_ofFinset_eq {D : Divisor k F} {T : Finset (Place k F)}
     (hT : ∀ P ∈ T, riemannRochSpace (D - WeilDivisor.ofPoint P) = riemannRochSpace D) :
     riemannRochSpace (D - WeilDivisor.ofFinset T) = riemannRochSpace D := by
@@ -203,16 +216,16 @@ theorem riemannRochSpace_sub_ofFinset_eq {D : Divisor k F} {T : Finset (Place k 
     simpa [hQ] using hf Q
   · simpa [hQ] using mem_riemannRochSpace_iff.mp hf Q
 
-/-- The constant function `1` belongs to `L(D)` exactly when `D` is effective.
+/-- The constant function $`1` belongs to $`L(D)` exactly when {lean}`D` is effective.
 
-Not a `simp` lemma: `TauCeti.mem_riemannRochSpace_iff` already rewrites the left-hand side
-place by place, so this statement is not in `simp`-normal form. -/
+Not a {tactic}`simp` lemma: {name}`TauCeti.mem_riemannRochSpace_iff` already rewrites the left-hand
+side place by place, so this statement is not in {tactic}`simp`-normal form. -/
 theorem one_mem_riemannRochSpace_iff {D : Divisor k F} :
     (1 : F) ∈ riemannRochSpace D ↔ 0 ≤ D := by
   rw [mem_riemannRochSpace_iff, WeilDivisor.le_iff]
   simp only [map_one, WeilDivisor.coeff_zero, WithZero.one_le_exp_iff]
 
-/-- The product of a section of `L(A)` and a section of `L(B)` is a section of `L(A + B)`.
+/-- The product of a section of $`L(A)` and a section of $`L(B)` is a section of $`L(A + B)`.
 The pole orders of a product add, as do the coefficients of its bounding divisors. -/
 theorem mul_mem_riemannRochSpace_add {A B : Divisor k F} {f g : F}
     (hf : f ∈ riemannRochSpace A) (hg : g ∈ riemannRochSpace B) :
@@ -228,15 +241,15 @@ theorem mul_mem_riemannRochSpace_add {A B : Divisor k F} {f g : F}
   have hgP := (mem_riemannRochSpace_iff_neg_le_ord hg0).mp hg P
   omega
 
-/-- Multiplication by a section `z` of `L(D)` is a `k`-linear map `L(B) → L(E)` whenever
-`D + B ≤ E`. -/
+/-- Multiplication by a section {lean}`z` of $`L(D)` is a {lean}`k`-linear map $`L(B) \to L(E)`
+whenever $`D + B \le E`. -/
 theorem exists_linearMap_mul_riemannRochSpace {B D E : Divisor k F} (hDBE : D + B ≤ E)
     {z : F} (hz : z ∈ riemannRochSpace D) :
     ∃ f : riemannRochSpace B →ₗ[k] riemannRochSpace E, ∀ x, (f x : F) = z * x :=
   ⟨((LinearMap.mulLeft k z).domRestrict (riemannRochSpace B)).codRestrict (riemannRochSpace E)
     fun x ↦ riemannRochSpace_mono hDBE (mul_mem_riemannRochSpace_add hz x.property), fun _ ↦ rfl⟩
 
-/-- The `n`-th power of a section of `L(A)` is a section of `L(n A)`. -/
+/-- The {lean}`n`-th power of a section of $`L(A)` is a section of $`L(n A)`. -/
 theorem pow_mem_riemannRochSpace_zsmul {A : Divisor k F} {f : F} (hf : f ∈ riemannRochSpace A)
     (n : ℕ) : f ^ n ∈ riemannRochSpace ((n : ℤ) • A) := by
   induction n with
@@ -245,12 +258,12 @@ theorem pow_mem_riemannRochSpace_zsmul {A : Divisor k F} {f : F} (hf : f ∈ rie
     rw [pow_succ, Nat.cast_succ, add_smul, one_smul]
     exact mul_mem_riemannRochSpace_add ih hf
 
-/-- Products of sections of `L(A)` and `L(B)` span a subspace of `L(A + B)`. -/
+/-- Products of sections of $`L(A)` and $`L(B)` span a subspace of $`L(A + B)`. -/
 theorem riemannRochSpace_mul_le_riemannRochSpace_add (A B : Divisor k F) :
     riemannRochSpace A * riemannRochSpace B ≤ riemannRochSpace (A + B) :=
   Submodule.mul_le.mpr fun _ hf _ hg ↦ mul_mem_riemannRochSpace_add hf hg
 
-/-- Products of `n` sections of `L(A)` span a subspace of `L(n A)`. -/
+/-- Products of {lean}`n` sections of $`L(A)` span a subspace of $`L(n A)`. -/
 theorem riemannRochSpace_pow_le_riemannRochSpace_nsmul (A : Divisor k F) (n : ℕ) :
     riemannRochSpace A ^ n ≤ riemannRochSpace (n • A) := by
   induction n with
@@ -261,7 +274,7 @@ theorem riemannRochSpace_pow_le_riemannRochSpace_nsmul (A : Divisor k F) (n : �
 
 namespace Divisor
 
-/-- A section of `L(D)` outside `L(D-P)` has order exactly `-D(P)` at `P`. -/
+/-- A section of $`L(D)` outside $`L(D-P)` has order exactly $`-D(P)` at {lean}`P`. -/
 theorem ord_eq_neg_coeff_of_not_mem_sub_ofPoint {D : Divisor k F}
     {P : Place k F} {z : F} (hz : z ∈ riemannRochSpace D)
     (hzsub : z ∉ riemannRochSpace (D - WeilDivisor.ofPoint P)) :
@@ -285,15 +298,15 @@ end Divisor
 
 /-! ### The two ends of the divisor order -/
 
-/-- **Stichtenoth, Lemma 1.4.7(a)**, without a hypothesis on the constant field: the functions
-with no poles at all are exactly the constants `algebraicClosure k F`. -/
+/-- *Stichtenoth, Lemma 1.4.7(a)*, without a hypothesis on the constant field: the functions
+with no poles at all are exactly the constants {lean}`algebraicClosure k F`. -/
 theorem mem_riemannRochSpace_zero_iff (hF : IsFunctionField k F) {f : F} :
     f ∈ riemannRochSpace (0 : Divisor k F) ↔ f ∈ algebraicClosure k F := by
   rw [mem_riemannRochSpace_iff, Place.mem_algebraicClosure_iff_forall_mem_integers hF]
   simp [Place.mem_integers_iff]
 
-/-- **Stichtenoth, Lemma 1.4.7(a)**, as an equality of `k`-subspaces of `F`:
-`L(0) = algebraicClosure k F`. -/
+/-- *Stichtenoth, Lemma 1.4.7(a)*, as an equality of {lean}`k`-subspaces of {lean}`F`:
+$`L(0) = \operatorname{algebraicClosure}(k, F)`. -/
 theorem riemannRochSpace_zero (hF : IsFunctionField k F) :
     riemannRochSpace (0 : Divisor k F) =
       Subalgebra.toSubmodule (algebraicClosure k F).toSubalgebra := by
@@ -301,7 +314,7 @@ theorem riemannRochSpace_zero (hF : IsFunctionField k F) :
   rw [Subalgebra.mem_toSubmodule, IntermediateField.mem_toSubalgebra]
   exact mem_riemannRochSpace_zero_iff hF
 
-/-- **Stichtenoth, Lemma 1.4.7(a)**: over an exact constant field, `L(0) = k`. -/
+/-- *Stichtenoth, Lemma 1.4.7(a)*: over an exact constant field, $`L(0) = k`. -/
 theorem riemannRochSpace_zero_of_isIntegrallyClosedIn (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) :
     riemannRochSpace (0 : Divisor k F) = LinearMap.range (Algebra.linearMap k F) := by
@@ -309,9 +322,9 @@ theorem riemannRochSpace_zero_of_isIntegrallyClosedIn (hF : IsFunctionField k F)
   ext f
   simp [Algebra.mem_bot, eq_comm]
 
-/-- **Stichtenoth, Lemma 1.4.7(b)**: a divisor that is negative — everywhere at most zero, and
-somewhere strictly negative — has no functions at all.  A nonzero `f ∈ L(D)` would have no pole,
-hence be a constant, hence have `div f = 0`, contradicting `D < 0`. -/
+/-- *Stichtenoth, Lemma 1.4.7(b)*: a divisor that is negative — everywhere at most zero, and
+somewhere strictly negative — has no functions at all.  A nonzero $`f \in L(D)` would have no pole,
+hence be a constant, hence have $`\operatorname{div}(f) = 0`, contradicting $`D < 0`. -/
 theorem riemannRochSpace_eq_bot_of_lt_zero (hF : IsFunctionField k F) {D : Divisor k F}
     (hD : D < 0) : riemannRochSpace D = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun f hf ↦ ?_
@@ -331,22 +344,22 @@ section OnePlace
 
 variable {D : Divisor k F} {P : Place k F} {t : F}
 
-/-- `L(D)` bounds the pole at any single place: it sits inside the step `𝔪_P^(-D P)` of the
-order filtration at `P`. -/
+/-- $`L(D)` bounds the pole at any single place: it sits inside the step $`\mathfrak{m}_P^{-D P}` of
+the order filtration at {lean}`P`. -/
 private lemma riemannRochSpace_le_filtration (D : Divisor k F) (P : Place k F) :
     riemannRochSpace D ≤ P.filtration (-D.coeff P) := fun f hf ↦ by
   rw [Place.mem_filtration_iff, neg_neg]
   exact mem_riemannRochSpace_iff.mp hf P
 
-/-- The special case of `TauCeti.riemannRochSpace_le_filtration` used to build
-`TauCeti.residueEval`, with the coefficient of `D + P` at `P` computed. -/
+/-- The special case of {name}`TauCeti.riemannRochSpace_le_filtration` used to build
+{forward}`TauCeti.residueEval`, with the coefficient of $`D + P` at {lean}`P` computed. -/
 private lemma riemannRochSpace_add_ofPoint_le_filtration (D : Divisor k F) (P : Place k F) :
     riemannRochSpace (D + WeilDivisor.ofPoint P) ≤ P.filtration (-(D.coeff P + 1)) := by
   have h := riemannRochSpace_le_filtration (D + WeilDivisor.ofPoint P) P
   rwa [WeilDivisor.coeff_add, WeilDivisor.coeff_ofPoint_self] at h
 
-/-- Inside `L(D + P)`, belonging to `L(D)` is a condition at `P` alone: away from `P` the two
-divisors agree, so only the pole order at `P` can differ. -/
+/-- Inside $`L(D + P)`, belonging to $`L(D)` is a condition at {lean}`P` alone: away from {lean}`P`
+the two divisors agree, so only the pole order at {lean}`P` can differ. -/
 private lemma mem_riemannRochSpace_iff_mem_filtration {x : F}
     (hx : x ∈ riemannRochSpace (D + WeilDivisor.ofPoint P)) :
     x ∈ riemannRochSpace D ↔ x ∈ P.filtration (-D.coeff P) := by
@@ -359,19 +372,20 @@ private lemma mem_riemannRochSpace_iff_mem_filtration {x : F}
   · have hQ' := mem_riemannRochSpace_iff.mp hx Q
     rwa [WeilDivisor.coeff_add, WeilDivisor.coeff_ofPoint_of_ne hQ, add_zero] at hQ'
 
-/-- The evaluation map of Stichtenoth's proof of Lemma 1.4.8: for `t` of order `D P + 1` at `P`,
-the map `x ↦ (t · x)(P)` sends `L(D + P)` to the residue field of `P`, and its kernel is `L(D)`.
-It is the local map `TauCeti.Place.filtrationResidue` restricted along
-`L(D + P) ≤ 𝔪_P^(-(D P + 1))`. -/
+/-- The evaluation map of Stichtenoth's proof of Lemma 1.4.8: for {lean}`t` of order {lean}`D P + 1`
+at {lean}`P`, the map $`x \mapsto (t \cdot x)(P)` sends $`L(D + P)` to the residue field of
+{lean}`P`, and its kernel is $`L(D)`. It is the local map {name}`TauCeti.Place.filtrationResidue`
+restricted along $`L(D + P) \le \mathfrak{m}_P^{-(D P + 1)}`. -/
 private noncomputable def residueEval (D : Divisor k F) (P : Place k F) {t : F}
     (ht : P.ord t = D.coeff P + 1) :
     riemannRochSpace (D + WeilDivisor.ofPoint P) →ₗ[k] P.ResidueField :=
   (Place.filtrationResidue (a := -(D.coeff P + 1)) (by rw [neg_neg]; exact ht)).comp
     (Submodule.inclusion (riemannRochSpace_add_ofPoint_le_filtration D P))
 
-/-- The kernel of `TauCeti.residueEval` is `L(D)`, sitting inside `L(D + P)` as the comap of the
-inclusion `TauCeti.riemannRochSpace_mono`.  This is the structural heart of Stichtenoth's proof of
-Lemma 1.4.8, and here it is `TauCeti.Place.ker_filtrationResidue` read inside `L(D + P)`. -/
+/-- The kernel of {name}`TauCeti.residueEval` is $`L(D)`, sitting inside $`L(D + P)` as the comap of
+the inclusion {name}`TauCeti.riemannRochSpace_mono`. This is the structural heart of Stichtenoth's
+proof of Lemma 1.4.8, and here it is {name}`TauCeti.Place.ker_filtrationResidue` read inside
+$`L(D + P)`. -/
 private lemma ker_residueEval (ht : P.ord t = D.coeff P + 1) (ht0 : t ≠ 0) :
     LinearMap.ker (residueEval D P ht) =
       Submodule.comap (riemannRochSpace (D + WeilDivisor.ofPoint P)).subtype
@@ -384,9 +398,10 @@ private lemma ker_residueEval (ht : P.ord t = D.coeff P + 1) (ht0 : t ≠ 0) :
         x.property]
 
 /-- Stichtenoth's proof of Lemma 1.4.8 in its one-place form, carrying both conclusions the two
-public statements below project out of: `L(D + P)` stays finite-dimensional, and its dimension
-exceeds that of `L(D)` by at most `deg P`.  The evaluation map `x ↦ (t · x)(P)` embeds the
-quotient `L(D + P) / L(D)` in the residue field of `P`, for `t` of order `D P + 1` there. -/
+public statements below project out of: $`L(D + P)` stays finite-dimensional, and its dimension
+exceeds that of $`L(D)` by at most $`\deg P`. The evaluation map $`x \mapsto (t \cdot x)(P)` embeds
+the quotient $`L(D + P) / L(D)` in the residue field of {lean}`P`, for $`t` of order {lean}`D P + 1`
+there. -/
 private lemma finiteDimensional_and_finrank_add_ofPoint_le (hF : IsFunctionField k F)
     (D : Divisor k F) (P : Place k F) (h : FiniteDimensional k (riemannRochSpace D)) :
     FiniteDimensional k (riemannRochSpace (D + WeilDivisor.ofPoint P)) ∧
@@ -423,10 +438,10 @@ theorem finiteDimensional_riemannRochSpace_add_ofPoint (hF : IsFunctionField k F
     FiniteDimensional k (riemannRochSpace (D + WeilDivisor.ofPoint P)) :=
   (finiteDimensional_and_finrank_add_ofPoint_le hF D P h).1
 
-/-- **Stichtenoth, Lemma 1.4.8**, in its one-place form: passing from `D` to `D + P` raises the
-dimension of the Riemann–Roch space by at most `deg P`.  The proof embeds the quotient
-`L(D + P) / L(D)` in the residue field of `P` by evaluating `t · f` at `P`, for `t` a function
-of order `D P + 1` there. -/
+/-- *Stichtenoth, Lemma 1.4.8*, in its one-place form: passing from {lean}`D` to $`D + P` raises the
+dimension of the Riemann–Roch space by at most $`\deg P`. The proof embeds the quotient
+$`L(D + P) / L(D)` in the residue field of {lean}`P` by evaluating $`t \cdot f` at {lean}`P`, for
+$`t` a function of order {lean}`D P + 1` there. -/
 theorem finrank_riemannRochSpace_add_ofPoint_le (hF : IsFunctionField k F) (D : Divisor k F)
     (P : Place k F) (h : FiniteDimensional k (riemannRochSpace D)) :
     Module.finrank k (riemannRochSpace (D + WeilDivisor.ofPoint P)) ≤
@@ -437,14 +452,15 @@ end OnePlace
 
 /-! ### Finite-dimensionality -/
 
-/-- `ℓ(0) = [algebraicClosure k F : k]`: the functions without poles are the constants. -/
+/-- $`\mathcal{l}(0) = [\operatorname{algebraicClosure}(k, F) : k]`: the functions without poles are
+the constants. -/
 theorem Divisor.dim_zero (hF : IsFunctionField k F) :
     Divisor.dim (0 : Divisor k F) = Module.finrank k (algebraicClosure k F) := by
   rw [Divisor.dim_def, riemannRochSpace_zero hF, Subalgebra.finrank_toSubmodule]
   rfl
 
-/-- If `k'` is the exact field of constants of a function field `F / k`, then `ℓ(0)` is the
-degree of `k' / k`. -/
+/-- If {lean}`k'` is the exact field of constants of a function field $`F / k`, then
+$`\mathcal{l}(0)` is the degree of $`k' / k`. -/
 theorem Divisor.dim_zero_eq_finrank_of_isIntegrallyClosedIn {k' : Type*} [Field k']
     [Algebra k k'] [Algebra k' F] [IsScalarTower k k' F]
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F)
@@ -458,8 +474,8 @@ theorem Divisor.dim_zero_eq_finrank_of_isIntegrallyClosedIn {k' : Type*} [Field 
     _ = Module.finrank k k' :=
       ((IntermediateField.botEquiv k' F).toLinearEquiv.restrictScalars k).finrank_eq
 
-/-- `L(0) = algebraicClosure k F` is finite-dimensional: the constants form a finite extension of
-`k` (Stichtenoth, Corollary 1.1.16). -/
+/-- $`L(0) = \operatorname{algebraicClosure}(k, F)` is finite-dimensional: the constants form a
+finite extension of {lean}`k` (Stichtenoth, Corollary 1.1.16). -/
 theorem finiteDimensional_riemannRochSpace_zero (hF : IsFunctionField k F) :
     FiniteDimensional k (riemannRochSpace (0 : Divisor k F)) := by
   have := hF.finiteDimensional_algebraicClosure
@@ -467,8 +483,8 @@ theorem finiteDimensional_riemannRochSpace_zero (hF : IsFunctionField k F) :
   exact inferInstanceAs (FiniteDimensional k (algebraicClosure k F))
 
 /-- The engine of Stichtenoth's Lemma 1.4.8 and Proposition 1.4.9: an induction that walks from
-`D` up to `E` one place at a time, the number of steps being controlled by the difference of the
-degrees because every place has degree at least one. -/
+{lean}`D` up to {lean}`E` one place at a time, the number of steps being controlled by the
+difference of the degrees because every place has degree at least one. -/
 private lemma finiteDimensional_and_finrank_le_of_le (hF : IsFunctionField k F) :
     ∀ (m : ℕ) (D E : Divisor k F), D ≤ E → (Divisor.degree E - Divisor.degree D).toNat ≤ m →
       FiniteDimensional k (riemannRochSpace D) →
@@ -504,10 +520,11 @@ private lemma finiteDimensional_and_finrank_le_of_le (hF : IsFunctionField k F) 
     obtain ⟨hfinE, hleE⟩ := ih (D + WeilDivisor.ofPoint P) E hstep (by omega) hfin'
     exact ⟨hfinE, by omega⟩
 
-/-- **Stichtenoth, Proposition 1.4.9**: the Riemann–Roch space of any divisor is
-finite-dimensional over the constants.  No hypothesis on the constant field is needed here: the
-constants `algebraicClosure k F` form a finite extension of `k` and
-`L(0) = algebraicClosure k F`, and the estimate walking up from `0` to `D⁺` is hypothesis-free. -/
+/-- *Stichtenoth, Proposition 1.4.9*: the Riemann–Roch space of any divisor is finite-dimensional
+over the constants. No hypothesis on the constant field is needed here: the constants
+{lean}`algebraicClosure k F` form a finite extension of {lean}`k` and
+$`L(0) = \operatorname{algebraicClosure}(k, F)`, and the estimate walking up from $`0` to $`D^+` is
+hypothesis-free. -/
 theorem finiteDimensional_riemannRochSpace (hF : IsFunctionField k F) (D : Divisor k F) :
     FiniteDimensional k (riemannRochSpace D) := by
   have := (finiteDimensional_and_finrank_le_of_le hF
@@ -528,44 +545,47 @@ theorem Divisor.one_le_dim_iff_riemannRochSpace_ne_bot (hF : IsFunctionField k F
   let _ := finiteDimensional_riemannRochSpace hF D
   rw [Divisor.dim_def, Submodule.one_le_finrank_iff]
 
-/-- `ℓ` is monotone in the divisor (Stichtenoth, Lemma 1.4.8, first part). -/
+/-- $`\mathcal{l}` is monotone in the divisor (Stichtenoth, Lemma 1.4.8, first part). -/
 theorem Divisor.dim_mono (hF : IsFunctionField k F) {D E : Divisor k F} (h : D ≤ E) :
     Divisor.dim D ≤ Divisor.dim E := by
   have := finiteDimensional_riemannRochSpace hF E
   exact Submodule.finrank_mono (riemannRochSpace_mono h)
 
-/-- `ℓ` strictly increases along a strict inclusion of Riemann–Roch spaces. -/
+/-- $`\mathcal{l}` strictly increases along a strict inclusion of Riemann–Roch spaces. -/
 theorem Divisor.dim_lt_dim_of_riemannRochSpace_lt (hF : IsFunctionField k F) {D E : Divisor k F}
     (h : riemannRochSpace D < riemannRochSpace E) : Divisor.dim D < Divisor.dim E := by
   have := finiteDimensional_riemannRochSpace hF E
   rw [Divisor.dim_def, Divisor.dim_def]
   exact Submodule.finrank_lt_finrank_of_lt h
 
-/-- For nested Riemann–Roch spaces, a strict increase of `ℓ` forces a strict inclusion. -/
+/-- For nested Riemann–Roch spaces, a strict increase of $`\mathcal{l}` forces a strict inclusion.
+-/
 theorem Divisor.riemannRochSpace_lt_of_dim_lt {D E : Divisor k F}
     (h : riemannRochSpace D ≤ riemannRochSpace E) (hlt : Divisor.dim D < Divisor.dim E) :
     riemannRochSpace D < riemannRochSpace E :=
   h.lt_of_ne fun heq ↦ hlt.ne (by rw [Divisor.dim_def, Divisor.dim_def, heq])
 
-/-- For nested Riemann–Roch spaces, `ℓ` drops strictly exactly when the inclusion is strict. -/
+/-- For nested Riemann–Roch spaces, $`\mathcal{l}` drops strictly exactly when the inclusion is
+strict. -/
 theorem Divisor.dim_lt_dim_iff_riemannRochSpace_lt (hF : IsFunctionField k F)
     {D E : Divisor k F} (h : riemannRochSpace D ≤ riemannRochSpace E) :
     Divisor.dim D < Divisor.dim E ↔ riemannRochSpace D < riemannRochSpace E :=
   ⟨Divisor.riemannRochSpace_lt_of_dim_lt h, Divisor.dim_lt_dim_of_riemannRochSpace_lt hF⟩
 
-/-- **Stichtenoth, Lemma 1.4.8**: enlarging a divisor raises `ℓ` by at most the increase in
-degree.  Stichtenoth states this as `dim (L(E)/L(D)) ≤ deg E - deg D`; the two forms agree
-because `L(D)` is finite-dimensional. -/
+/-- *Stichtenoth, Lemma 1.4.8*: enlarging a divisor raises $`\mathcal{l}` by at most the increase in
+degree.  Stichtenoth states this as $`\dim (L(E)/L(D)) \le \deg E - \deg D`; the two forms agree
+because $`L(D)` is finite-dimensional. -/
 theorem Divisor.dim_le_dim_add_degree_sub (hF : IsFunctionField k F) {D E : Divisor k F}
     (h : D ≤ E) :
     (Divisor.dim E : ℤ) ≤ Divisor.dim D + (Divisor.degree E - Divisor.degree D) :=
   (finiteDimensional_and_finrank_le_of_le hF (Divisor.degree E - Divisor.degree D).toNat D E h
     le_rfl (finiteDimensional_riemannRochSpace hF D)).2
 
-/-- **Stichtenoth, Lemma 1.4.8** in the quotient form Stichtenoth states it in: for `D ≤ E` the
-quotient `L(E) / L(D)` has dimension at most `deg E - deg D`.  Inside `L(E)` the subspace `L(D)`
-is the trace `Submodule.submoduleOf` of the inclusion `TauCeti.riemannRochSpace_mono`; the
-arithmetic form of the same bound is `TauCeti.Divisor.dim_le_dim_add_degree_sub`. -/
+/-- *Stichtenoth, Lemma 1.4.8* in the quotient form Stichtenoth states it in: for $`D \le E` the
+quotient $`L(E) / L(D)` has dimension at most $`\deg E - \deg D`. Inside $`L(E)` the subspace
+$`L(D)` is the trace {name}`Submodule.submoduleOf` of the inclusion
+{name}`TauCeti.riemannRochSpace_mono`; the arithmetic form of the same bound is
+{name}`TauCeti.Divisor.dim_le_dim_add_degree_sub`. -/
 theorem finrank_quotient_riemannRochSpace_le_degree_sub (hF : IsFunctionField k F)
     {D E : Divisor k F} (h : D ≤ E) :
     (Module.finrank k (riemannRochSpace E ⧸
@@ -582,13 +602,13 @@ theorem finrank_quotient_riemannRochSpace_le_degree_sub (hF : IsFunctionField k 
   have hle := Divisor.dim_le_dim_add_degree_sub hF h
   omega
 
-/-- **Lemma 1.4.8 as an exact count of ranks**: for `D ≤ E` the rank of the quotient
-`L(E) / L(D)` is `ℓ(E) - ℓ(D)`, stated without subtraction as
+/-- *Lemma 1.4.8 as an exact count of ranks*: for $`D \le E` the rank of the quotient
+$`L(E) / L(D)` is $`\mathcal{l}(E) - \mathcal{l}(D)`, stated without subtraction as
 
-`rank (L(E)/L(D)) + ℓ(D) = ℓ(E)`.
+$`\operatorname{rank} (L(E)/L(D)) + \mathcal{l}(D) = \mathcal{l}(E)`.
 
-This is the `Module.rank`-valued companion of
-`TauCeti.finrank_quotient_riemannRochSpace_le_degree_sub`, for use where the ambient module is
+This is the {name}`Module.rank`-valued companion of
+{name}`TauCeti.finrank_quotient_riemannRochSpace_le_degree_sub`, for use where the ambient module is
 not yet known to be finite-dimensional. -/
 theorem rank_quotient_riemannRochSpace_add_dim (hF : IsFunctionField k F) {D E : Divisor k F}
     (h : D ≤ E) :
@@ -608,8 +628,8 @@ theorem rank_quotient_riemannRochSpace_add_dim (hF : IsFunctionField k F) {D E :
   rw [hdimE]
   exact hquot
 
-/-- **Stichtenoth, Proposition 1.4.9**, with the bound for a general constant field:
-`ℓ(D) ≤ deg D⁺ + [algebraicClosure k F : k]`. -/
+/-- *Stichtenoth, Proposition 1.4.9*, with the bound for a general constant field:
+$`\mathcal{l}(D) \le \deg D^+ + [\operatorname{algebraicClosure}(k, F) : k]`. -/
 theorem Divisor.dim_le_degree_posPart_add_finrank (hF : IsFunctionField k F) (D : Divisor k F) :
     (Divisor.dim D : ℤ) ≤
       Divisor.degree D⁺ + Module.finrank k (algebraicClosure k F) := by
@@ -618,15 +638,16 @@ theorem Divisor.dim_le_degree_posPart_add_finrank (hF : IsFunctionField k F) (D 
   rw [Divisor.dim_zero hF, Divisor.degree_zero] at h
   omega
 
-/-- **Stichtenoth, Proposition 1.4.9**: over an exact constant field the Riemann–Roch space of
-`D` has dimension at most `deg D⁺ + 1`.  In particular `ℓ(D) ≤ deg D + 1` for effective `D`. -/
+/-- *Stichtenoth, Proposition 1.4.9*: over an exact constant field the Riemann–Roch space of
+{lean}`D` has dimension at most $`\deg D^+ + 1`. In particular $`\mathcal{l}(D) \le \deg D + 1` for
+effective {lean}`D`. -/
 theorem Divisor.dim_le_degree_posPart_add_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (D : Divisor k F) :
     (Divisor.dim D : ℤ) ≤ Divisor.degree D⁺ + 1 := by
   have h := Divisor.dim_le_degree_posPart_add_finrank hF D
   rwa [isIntegrallyClosedIn_iff_finrank_algebraicClosure_eq_one.mp hex] at h
 
-/-- Over an exact constant field `ℓ(0) = 1`: the only functions without poles are the
+/-- Over an exact constant field $`\mathcal{l}(0) = 1`: the only functions without poles are the
 constants. -/
 theorem Divisor.dim_zero_of_isIntegrallyClosedIn (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) : Divisor.dim (0 : Divisor k F) = 1 := by
@@ -634,7 +655,7 @@ theorem Divisor.dim_zero_of_isIntegrallyClosedIn (hF : IsFunctionField k F)
   exact isIntegrallyClosedIn_iff_finrank_algebraicClosure_eq_one.mp hex
 
 /-- Over an exact constant field, a Riemann–Roch space of dimension at least two contains a
-transcendental function: the algebraic functions are the constants, which lie in `L(0)`, of
+transcendental function: the algebraic functions are the constants, which lie in $`L(0)`, of
 dimension one. -/
 theorem Divisor.exists_mem_riemannRochSpace_transcendental (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {D : Divisor k F} (hD : 2 ≤ Divisor.dim D) :
@@ -648,14 +669,16 @@ theorem Divisor.exists_mem_riemannRochSpace_transcendental (hF : IsFunctionField
     Divisor.dim_zero_of_isIntegrallyClosedIn hF hex] at this
   omega
 
-/-- `ℓ(D) = 0` for a negative divisor (Stichtenoth, Lemma 1.4.7(b)). -/
+/-- $`\mathcal{l}(D) = 0` for a negative divisor (Stichtenoth, Lemma 1.4.7(b)). -/
 theorem Divisor.dim_eq_zero_of_lt_zero (hF : IsFunctionField k F) {D : Divisor k F} (hD : D < 0) :
     Divisor.dim D = 0 := by
   exact (Divisor.dim_eq_zero_iff_riemannRochSpace_eq_bot hF D).mpr
     (riemannRochSpace_eq_bot_of_lt_zero hF hD)
 
-/-- A section `x` of `L(B)` such that `z * x ∈ L(D)`, where `z` has the exact order `-D.coeff P` at
-every place `P` in the support of `B`, is algebraic over the constants. -/
+/-- A section {lean}`x` of $`L(B)` such that $`z \cdot x \in L(D)`, where {lean}`z` has the exact
+order $`-\operatorname{coeff}(D, P)` at every place $`P` in the support of {lean}`B`, is algebraic
+over the constants.
+-/
 theorem mem_algebraicClosure_of_mul_mem_riemannRochSpace (hF : IsFunctionField k F)
     {B D : Divisor k F} {z x : F}
     (hz0 : z ≠ 0) (hzord : ∀ P ∈ B.support, P.ord z = -D.coeff P)
@@ -677,7 +700,7 @@ theorem mem_algebraicClosure_of_mul_mem_riemannRochSpace (hF : IsFunctionField k
     rw [hcoeff] at hxbound
     omega
 
-/-- Rank-nullity for a map `L(B) → L(A + B) / L(A)` with one-dimensional kernel gives the
+/-- Rank-nullity for a map $`L(B) \to L(A + B) / L(A)` with one-dimensional kernel gives the
 dimension inequality. -/
 theorem dim_add_le_one_add_dim_add_of_finrank_ker_eq_one (hF : IsFunctionField k F)
     {A B : Divisor k F} (hB : 0 ≤ B)
@@ -702,8 +725,8 @@ theorem dim_add_le_one_add_dim_add_of_finrank_ker_eq_one (hF : IsFunctionField k
 
 namespace Place
 
-/-- If the Riemann--Roch dimensions of `(n - 1)P` and `nP` differ, there is a nonzero function
-with order exactly `-n` at `P` that is regular at every other place. -/
+/-- If the Riemann--Roch dimensions of $`(n - 1)P` and $`nP` differ, there is a nonzero function
+with order exactly $`-n` at {lean}`P` that is regular at every other place. -/
 theorem exists_ord_eq_neg_and_forall_ne_ord_nonneg_of_dim_lt
     (P : Place k F) {n : ℕ}
     (hdimlt : Divisor.dim (((n - 1 : ℕ) : ℤ) • WeilDivisor.ofPoint P) <

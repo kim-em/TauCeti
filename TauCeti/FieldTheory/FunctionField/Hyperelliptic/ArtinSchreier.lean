@@ -13,30 +13,35 @@ import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.FieldTheory.FunctionField.Hyperelliptic.BranchPlaces
 -- Proof-only: a reduced Artin–Schreier pole forces the extension to have degree `p`.
 import TauCeti.FieldTheory.FunctionField.Place.Extension.ArtinSchreier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperelliptic function fields in characteristic two
 
-Let `F / k` be an algebraic function field with exact constants, `k` of characteristic two, and
-`x ∈ F` transcendental with `F / k(x)` separable of degree two, as for a hyperelliptic function
-field (`TauCeti.IsHyperellipticFunctionField`). Away from characteristic two such a field is
-`k(x, y)` with `y ^ 2 = f(x)`, and its genus and ramified places are read off `f`
-(`TauCeti.genus_eq_of_sq_eq`, `TauCeti.Place.one_lt_ramificationIdx_iff_of_sq_eq`). In
-characteristic two square roots generate only inseparable extensions, and the model is an
-Artin–Schreier one instead: `F = k(x, y)` with `y ^ 2 + y = u` for some `u ∈ k(x)`, by
-`IntermediateField.exists_sq_sub_self_eq_algebraMap_adjoin_simple_eq_top_of_finrank_eq_two`.
-Since `y ^ 2 + y = y ^ 2 - y` in characteristic two, the statements below use the form
-`y ^ 2 - y = u` of the general Artin–Schreier theory.
+Let $`F / k` be an algebraic function field with exact constants, $`k` of characteristic two, and
+$`x \in F` transcendental with $`F / k(x)` separable of degree two, as for a hyperelliptic function
+field ({name}`TauCeti.IsHyperellipticFunctionField`). Away from characteristic two such a field is
+$`k(x, y)` with $`y^2 = f(x)`, and its genus and ramified places are read off $`f`
+({name (scope := "TauCeti.FieldTheory.FunctionField.Hyperelliptic.Genus.Basic")}`TauCeti.genus_eq_of_sq_eq`,
+{name (scope := "TauCeti.FieldTheory.FunctionField.Hyperelliptic.Genus.Basic")}`TauCeti.Place.one_lt_ramificationIdx_iff_of_sq_eq`).
+In characteristic two square roots generate only inseparable extensions, and the model is an
+Artin–Schreier one instead: $`F = k(x, y)` with $`y^2 + y = u` for some $`u \in k(x)`, by
+{name (full := TauCeti.IntermediateField.exists_sq_sub_self_eq_algebraMap_adjoin_simple_eq_top_of_finrank_eq_two)}`IntermediateField.exists_sq_sub_self_eq_algebraMap_adjoin_simple_eq_top_of_finrank_eq_two`.
+Since $`y^2 + y = y^2 - y` in characteristic two, the statements below use the form $`y^2 - y = u`
+of the general Artin–Schreier theory.
 
-The ramification of `F / k(x)` is then wild, and it is read off *reduced* representatives of the
-class of `u` modulo `{w ^ 2 - w}`. Let `S` be a set of places of `k(x)` such that at each
-`P ∈ S` some `u - (w ^ 2 - w)` has a pole of odd order `m_P`, while at every place outside `S`
-some `u - (w ^ 2 - w)` is regular. Then the places of `F` ramified over `k(x)` are exactly those
-over `S` (`TauCeti.Place.one_lt_ramificationIdx_iff_restrict_mem_of_pow_sub_self_eq`), each with
-ramification index two and different exponent `m_P + 1`, and the Hurwitz genus formula over the
-genus-zero field `k(x)` becomes
+The ramification of $`F / k(x)` is then wild, and it is read off _reduced_ representatives of the
+class of $`u` modulo $`\{w^2 - w\}`. Let $`S` be a set of places of $`k(x)` such that at each
+$`P \in S` some $`u - (w^2 - w)` has a pole of odd order $`m_P`, while at every place outside $`S`
+some $`u - (w^2 - w)` is regular. Then the places of $`F` ramified over $`k(x)` are exactly those
+over $`S`
+({name (scope := "TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Basic")}`TauCeti.Place.one_lt_ramificationIdx_iff_restrict_mem_of_pow_sub_self_eq`),
+each with ramification index two and different exponent $`m_P + 1`, and the Hurwitz genus formula
+over the genus-zero field $`k(x)` becomes
 
-`2g + 2 = ∑_{P ∈ S} (m_P + 1) deg P`.
+$`2g + 2 = \sum_{P \in S} (m_P + 1) \deg P`.
 
 A reduced representative is guaranteed only at a place with perfect residue field, so the
 general statements take the representatives as hypotheses. Over a perfect constant field every
@@ -45,17 +50,18 @@ unconditionally.
 
 ## Main results
 
-* `TauCeti.two_mul_genus_add_two_eq_sum_of_sq_sub_self_eq`: `2g + 2 = ∑_{P ∈ S} (m_P + 1) deg P`.
-* `TauCeti.exists_sq_sub_self_eq_and_two_mul_genus_add_two_eq_sum`: over a perfect constant
-  field, `F = k(x, y)` with `y ^ 2 - y = u ∈ k(x)`, reduced representatives of `u` exist at every
+* {forward}`TauCeti.two_mul_genus_add_two_eq_sum_of_sq_sub_self_eq`:
+  $`2g + 2 = \sum_{P \in S} (m_P + 1) \deg P`.
+* {forward}`TauCeti.exists_sq_sub_self_eq_and_two_mul_genus_add_two_eq_sum`: over a perfect constant
+  field, $`F = k(x, y)` with $`y^2 - y = u \in k(x)`, reduced representatives of $`u` exist at every
   place, and the genus formula holds.
-* `TauCeti.isHyperellipticFunctionField_iff_six_le_sum_of_sq_sub_self_eq`: conversely,
-  `y ^ 2 - y = u` over `k(x)` with reduced representatives and at least one pole is hyperelliptic
-  exactly when `∑_{P ∈ S} (m_P + 1) deg P ≥ 6`.
+* {forward}`TauCeti.isHyperellipticFunctionField_iff_six_le_sum_of_sq_sub_self_eq`: conversely,
+  $`y^2 - y = u` over $`k(x)` with reduced representatives and at least one pole is hyperelliptic
+  exactly when $`\sum_{P \in S} (m_P + 1) \deg P \ge 6`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.8, Theorem 3.4.13 and Section VI.2.
 -/
 
@@ -67,13 +73,13 @@ namespace TauCeti
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] [CharP k 2] {x : F}
 
-/-- **The genus of `y ^ 2 + y = u` over `k(x)`** in characteristic two: for `F / k` with exact
-constants and `[F : k(x)] = 2`, if `S` is a finite set of places of `k(x)` at each of which some
-`u - (w ^ 2 - w)` has a pole of odd order `m P`, while at every other place some
-`u - (w ^ 2 - w)` is regular, then `2g + 2 = ∑_{P ∈ S} (m P + 1) deg P`.
+/-- *The genus of $`y^2 + y = u` over $`k(x)`* in characteristic two: for $`F / k` with exact
+constants and $`[F : k(x)] = 2`, if {lean}`S` is a finite set of places of $`k(x)` at each of which
+some $`u - (w^2 - w)` has a pole of odd order $`m(P)`, while at every other place some
+$`u - (w^2 - w)` is regular, then $`2g + 2 = \sum_{P \in S} (m P + 1) \deg P`.
 
-This is the Hurwitz genus formula over `k(x)`, of genus zero, with the Artin–Schreier different
-exponents `m P + 1`. -/
+This is the Hurwitz genus formula over $`k(x)`, of genus zero, with the Artin–Schreier different
+exponents $`m(P) + 1`. -/
 theorem two_mul_genus_add_two_eq_sum_of_sq_sub_self_eq (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) {y : F} {u : k⟮x⟯} (hgen : k⟮x⟯⟮y⟯ = ⊤)
@@ -96,14 +102,15 @@ theorem two_mul_genus_add_two_eq_sum_of_sq_sub_self_eq (hF : IsFunctionField k F
   push_cast at hlocal
   linarith
 
-/-- **The Artin–Schreier model of a separable quadratic extension of `k(x)`** over a perfect
-field of characteristic two (the characteristic-two counterpart of Stichtenoth,
-Proposition 6.2.3): if `F / k` has exact constants and `F / k(x)` is separable of degree two,
-then `F = k(x, y)` with `y ^ 2 - y = u ∈ k(x)`, there is a finite set `S` of places of `k(x)` at
-each of which some `u - (w ^ 2 - w)` has a pole of odd order `m P`, while at every other place
-some `u - (w ^ 2 - w)` is regular, and `2g + 2 = ∑_{P ∈ S} (m P + 1) deg P`. The places of `F`
-ramified over `k(x)` are those over `S`
-(`TauCeti.Place.one_lt_ramificationIdx_iff_restrict_mem_of_pow_sub_self_eq`). -/
+/-- *The Artin–Schreier model of a separable quadratic extension of $`k(x)`* over a perfect field of
+characteristic two (the characteristic-two counterpart of Stichtenoth, Proposition 6.2.3): if
+$`F / k` has exact constants and $`F / k(x)` is separable of degree two, then $`F = k(x, y)` with
+$`y^2 - y = u \in k(x)`, there is a finite set $`S` of places of $`k(x)` at each of which some
+$`u - (w^2 - w)` has a pole of odd order $`m(P)`, while at every other place some $`u - (w^2 - w)`
+is regular, and $`2g + 2 = \sum_{P \in S} (m P + 1) \deg P`. The places of {lean}`F` ramified over
+$`k(x)` are those over $`S`
+({name (scope := "TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Basic")}`TauCeti.Place.one_lt_ramificationIdx_iff_restrict_mem_of_pow_sub_self_eq`).
+-/
 theorem exists_sq_sub_self_eq_and_two_mul_genus_add_two_eq_sum [PerfectField k]
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (hx : Transcendental k x)
     (hdeg : Module.finrank k⟮x⟯ F = 2) [Algebra.IsSeparable k⟮x⟯ F] :
@@ -122,15 +129,18 @@ theorem exists_sq_sub_self_eq_and_two_mul_genus_add_two_eq_sum [PerfectField k]
   exact ⟨y, u, hgen, hy, S, m, hpole, hreg,
     two_mul_genus_add_two_eq_sum_of_sq_sub_self_eq hF hex hx hdeg hgen hy S m hpole hreg⟩
 
-/-- **`y ^ 2 + y = u` is hyperelliptic exactly when `∑ (m_P + 1) deg P ≥ 6`** (the
-characteristic-two counterpart of `TauCeti.isHyperellipticFunctionField_of_sq_eq`, Stichtenoth,
-Proposition 6.2.3): in characteristic two, let `F = k(x, y)` with `y ^ 2 - y = u ∈ k(x)`, and let
-`S` be a finite nonempty set of places of `k(x)` at each of which some `u - (w ^ 2 - w)` has a pole
-of odd order `m P`, while at every other place some `u - (w ^ 2 - w)` is regular. Then `F / k` is
-a hyperelliptic function field exactly when `∑_{P ∈ S} (m P + 1) deg P ≥ 6`.
+/-- *$`y^2 + y = u` is hyperelliptic exactly when $`\sum (m_P + 1) \deg P \ge 6`* (the
+characteristic-two counterpart of
+{name (scope := "TauCeti.FieldTheory.FunctionField.Hyperelliptic.Genus.Basic")}`TauCeti.isHyperellipticFunctionField_of_sq_eq`,
+Stichtenoth, Proposition 6.2.3): in characteristic two, let $`F = k(x, y)` with
+$`y^2 - y = u \in k(x)`, and let {lean}`S` be a finite nonempty set of places of $`k(x)` at each of
+which some $`u - (w^2 - w)` has a pole of odd order $`m(P)`, while at every other place some
+$`u - (w^2 - w)` is regular. Then $`F / k` is a hyperelliptic function field exactly when
+$`\sum_{P \in S} (m P + 1) \deg P \ge 6`.
 
-The genus is `2g + 2 = ∑_{P ∈ S} (m P + 1) deg P`, and `F / k(x)` is an Artin–Schreier extension,
-hence separable of degree two; the constants of `F` stay exact because of the pole. -/
+The genus is $`2g + 2 = \sum_{P \in S} (m P + 1) \deg P`, and $`F / k(x)` is an Artin–Schreier
+extension, hence separable of degree two; the constants of {lean}`F` stay exact because of the pole.
+-/
 theorem isHyperellipticFunctionField_iff_six_le_sum_of_sq_sub_self_eq
     [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F] {y : F} {u : RatFunc k}
     (hgen : (RatFunc k)⟮y⟯ = ⊤) (hy : y ^ 2 - y = algebraMap (RatFunc k) F u)

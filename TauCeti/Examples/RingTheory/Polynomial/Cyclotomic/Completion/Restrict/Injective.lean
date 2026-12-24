@@ -12,15 +12,18 @@ import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.Examples.RingTheory.Polynomial.Cyclotomic.Comaximal
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Restriction between integral cyclotomic completions
 
-Over `ℤ` the cyclotomic polynomial `Φ₂ = q + 1` is related to `Φ₁ = q - 1` with witnessing ideal
-`(2)`, as `Φ₂ = Φ₁ + 2`. Hence the `(q ^ 2 - 1)`-adic completion of `ℤ[q]` embeds in the
-`(q - 1)`-adic one, the restriction from the orders `{1, 2}` to `{1}` is injective, and the full
-integral cyclotomic completion embeds in its restriction to order one; `Φ₁` monic-separates
-`{Φ₁, Φ₂}`. On the other hand `Φ₆ - q Φ₁ = 1`: the comaximal pair `Φ₁`, `Φ₆` is not related, and
-`Φ₁` does not monic-separate `{Φ₁, Φ₆}`.
+Over $`\mathbb{Z}` the cyclotomic polynomial $`\Phi_2 = q + 1` is related to $`\Phi_1 = q - 1` with
+witnessing ideal $`(2)`, as $`\Phi_2 = \Phi_1 + 2`. Hence the $`(q^2 - 1)`-adic completion of
+$`\mathbb{Z}[q]` embeds in the $`(q - 1)`-adic one, the restriction from the orders $`\{1, 2\}` to
+$`\{1\}` is injective, and the full integral cyclotomic completion embeds in its restriction to
+order one; $`\Phi_1` monic-separates $`\{\Phi_1, \Phi_2\}`. On the other hand
+$`\Phi_6 - q \Phi_1 = 1`: the comaximal pair $`\Phi_1`, $`\Phi_6` is not related, and $`\Phi_1` does
+not monic-separate $`\{\Phi_1, \Phi_6\}`.
 -/
 
 public section
@@ -31,7 +34,7 @@ namespace TauCeti.Examples
 
 open CycloCompletion PolyFamilyLimit
 
-/-! ### The relation between cyclotomic polynomials -/
+/-! ## The relation between cyclotomic polynomials -/
 
 /-- `Φ₂ ⇒_ℤ Φ₁` with witnessing ideal `(2)`: `Φ₂ = Φ₁ + 2`. -/
 example : RadicalRel (cyclotomic 2 ℤ) (cyclotomic 1 ℤ) := by
@@ -41,7 +44,7 @@ example : RadicalRel (cyclotomic 2 ℤ) (cyclotomic 1 ℤ) := by
     show (X + 1 : ℤ[X]) = X - 1 + C 2 by rw [C_ofNat]; ring]
   exact Submodule.add_mem_sup (Ideal.mem_span_singleton_self _) (Ideal.mem_span_singleton_self _)
 
-/-- The comaximal pair `Φ₁`, `Φ₆` is not related over `ℤ`. -/
+/-- The comaximal pair $`\Phi_1`, $`\Phi_6` is not related over $`\mathbb{Z}`. -/
 theorem not_radicalRel_cyclotomic_one_six :
     ¬RadicalRel (cyclotomic 1 ℤ) (cyclotomic 6 ℤ) :=
   isCoprime_cyclotomic_one_six.not_radicalRel (cyclotomic.monic 6 ℤ)

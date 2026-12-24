@@ -9,19 +9,21 @@ public import TauCeti.FieldTheory.FunctionField.Place.Expansion.PowerSeries
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.Basic
 public import Mathlib.RingTheory.PowerSeries.PiTopology
 
+set_option doc.verso true
+
 /-!
 # The completed valuation ring at a rational place
 
 Uniformizer expansion identifies the completed valuation ring at a rational place with
-`k[[T]]`. Every coefficient sequence is realized: its polynomial partial sums are Cauchy,
+$`k[[T]]`. Every coefficient sequence is realized: its polynomial partial sums are Cauchy,
 and their limit has the prescribed finite expansions. The isomorphism sends a chosen
-uniformizer to `T`, identifies the order filtrations, and restricts on the valuation ring
-of `F` to the uniformizer expansion before completion. With the constants discrete and
+uniformizer to $`T`, identifies the order filtrations, and restricts on the valuation ring
+of $`F` to the uniformizer expansion before completion. With the constants discrete and
 power series given their coefficientwise topology, it is also a homeomorphism.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2.
 -/
 
@@ -162,7 +164,7 @@ theorem continuous_completionIntegersEquivPowerSeries_symm :
   simpa only [completionPlace_valuation, Function.comp_apply] using
     (P.completionPlace.mem_filtration_iff.mp hmem).trans_lt hn
 
-/-- The completed valuation ring at a rational place is topologically `k[[T]]`, with `k`
+/-- The completed valuation ring at a rational place is topologically $`k[[T]]`, with {lean}`k`
 discrete and the power-series ring carrying its coefficientwise topology. -/
 noncomputable def completionIntegersHomeomorphPowerSeries :
     P.completionPlace.integers ≃ₜ PowerSeries k where

@@ -7,15 +7,17 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Resultant.Remainder
 
+set_option doc.verso true
+
 /-!
 # Examples: the simultaneous remainder matrix and its determinant
 
 Explicit simultaneous remainder matrices of two monic polynomials, and their determinants, writing
-`q` for `X`. The column `k` of such a matrix holds the coefficients of the remainders of `q ^ k`.
-For `(1, q - 1)` the matrix is `[1]`, for `(q - 1, q + 1)` it has rows `[1, 1]` and `[1, -1]`, and
-for `(q - 1, q² + q + 1)` it has rows `[1, 1, 1]`, `[1, 0, -1]` and `[0, 1, -1]`. Over `ℤ` the
-absolute value of the determinant is that of the resultant, and for the cyclotomic factors `q - 1`
-and `q + 1` of `q² - 1` it is `2`.
+$`q` for $`X`. The column $`k` of such a matrix holds the coefficients of the remainders of $`q^k`.
+For $`(1, q - 1)` the matrix is $`[1]`, for $`(q - 1, q + 1)` it has rows $`[1, 1]` and $`[1, -1]`,
+and for $`(q - 1, q^2 + q + 1)` it has rows $`[1, 1, 1]`, $`[1, 0, -1]` and $`[0, 1, -1]`. Over
+$`\mathbb{Z}` the absolute value of the determinant is that of the resultant, and for the cyclotomic
+factors $`q - 1` and $`q + 1` of $`q^2 - 1` it is $`2`.
 -/
 
 public section
@@ -24,7 +26,7 @@ open Polynomial
 
 namespace TauCeti.Examples
 
-/-- For `(1, q - 1)` the remainder matrix is the one-entry matrix `[1]`. -/
+/-- For $`(1, q - 1)` the remainder matrix is the one-entry matrix $`[1]`. -/
 theorem remainderMatrix_one_X_sub_one : remainderMatrix (1 : ℤ[X]) (X - 1) 0 1 = !![1] := by
   have h (p : ℤ[X]) : p %ₘ (X - 1) = C (p.eval 1) := by
     simpa using modByMonic_X_sub_C_eq_C_eval p 1
@@ -35,7 +37,7 @@ theorem remainderMatrix_one_X_sub_one : remainderMatrix (1 : ℤ[X]) (X - 1) 0 1
   fin_cases k
   simp
 
-/-- For `(q - 1, q + 1)` the remainder matrix has rows `[1, 1]` and `[1, -1]`. -/
+/-- For $`(q - 1, q + 1)` the remainder matrix has rows $`[1, 1]` and $`[1, -1]`. -/
 theorem remainderMatrix_X_sub_one_X_add_one :
     remainderMatrix (X - 1 : ℤ[X]) (X + 1) 1 1 = !![1, 1; 1, -1] := by
   have h₁ (p : ℤ[X]) : p %ₘ (X - 1) = C (p.eval 1) := by
@@ -47,8 +49,8 @@ theorem remainderMatrix_X_sub_one_X_add_one :
     simp only [remainderMatrix_castAdd, remainderMatrix_natAdd, h₁, h₂] <;>
     fin_cases j <;> fin_cases k <;> simp
 
-/-- For `(q - 1, q² + q + 1)` the remainder matrix has rows `[1, 1, 1]`, `[1, 0, -1]` and
-`[0, 1, -1]`: the remainder of `q²` modulo `q² + q + 1` is `-q - 1`. -/
+/-- For $`(q - 1, q^2 + q + 1)` the remainder matrix has rows $`[1, 1, 1]`, $`[1, 0, -1]` and
+$`[0, 1, -1]`: the remainder of $`q^2` modulo $`q^2 + q + 1` is $`-q - 1`. -/
 theorem remainderMatrix_X_sub_one_X_sq_add_X_add_one :
     remainderMatrix (X - 1 : ℤ[X]) (X ^ 2 + X + 1) 1 2 = !![1, 1, 1; 1, 0, -1; 0, 1, -1] := by
   have hm : (X ^ 2 + X + 1 : ℤ[X]).Monic := by monicity!

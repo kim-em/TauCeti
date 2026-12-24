@@ -20,68 +20,74 @@ import TauCeti.FieldTheory.FunctionField.Different.Separating
 import TauCeti.FieldTheory.FunctionField.Different.Tame
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Castelnuovo's inequality
 
-Let `F / k` be an algebraic function field with exact constant field `k`, and let `F₁`, `F₂` be
-subfields of `F` containing `k`, of genera `g₁`, `g₂`, over which `F` is finite of degrees
-`n₁ = [F : F₁]` and `n₂ = [F : F₂]`. **Castelnuovo's inequality** bounds the genus of `F`:
+Let $`F / k` be an algebraic function field with exact constant field $`k`, and let $`F_1`, $`F_2`
+be subfields of $`F` containing $`k`, of genera $`g_1`, $`g_2`, over which $`F` is finite of degrees
+$`n_1 = [F : F_1]` and $`n_2 = [F : F_2]`. *Castelnuovo's inequality* bounds the genus of $`F`:
 
-`g ≤ n₁ g₁ + n₂ g₂ + (n₁ - 1) (n₂ - 1)`.
+$`g \le n_1 g_1 + n_2 g_2 + (n_1 - 1) (n_2 - 1)`.
 
-This file proves it first whenever `F₁` has a place `P₁` that splits completely in `F` into places
-whose restrictions to `F₂` are pairwise distinct and rational, and `F₂` has at least `g₂` further
-rational places. When `F` has a separating element, with `F = F₁ F₂`, the inequality then holds
-unconditionally; this covers every function field over a perfect constant field, and the
-separably generated ones over an imperfect constant field. At least one of `F / F₁` and `F / F₂`
-is separable: otherwise the universal `k`-differential vanishes on both subfields, hence on `F`,
-contradicting `dim_F Ω[F⁄k] = 1`.
-After interchanging the subfields if necessary, write a primitive element `y` of `F / F₁` as
-`∑ cᵢ zᵢ` with `cᵢ ∈ F₁` and `zᵢ ∈ F₂`, and take a place `P₁` of `F₁` at which the minimal
-polynomial of `y` has separable reduction, the `cᵢ` are regular, the `zᵢ` are regular at every
-place above, and `F / F₁` is unramified at every place above. A separating element supplies
-infinitely many places of `F` with residue field separable over `k`, so `P₁` can be taken among
-their restrictions to `F₁`; then every place above `P₁` has residue field separable over `k`, and
-so do `g₂ + n₁` places of `F₂`, chosen the same way. Pass to a finite Galois constant field
-extension `F · k'` into which all these residue fields embed, over which `F · k'`, `F₁ · k'` and
-`F₂ · k'` have the genera of `F`, `F₁` and `F₂`, and `[F · k' : Fᵢ · k'] = [F : Fᵢ]`. There every
-place above `P₁` is rational and `F₂ · k'` has enough rational places. Kummer's theorem then
-gives `n₁` places over `P₁` at which `y` takes distinct constant values. The presentation of `y`
-computes each of these values from the restrictions of the place to `F₁` and to `F₂`, so the
-places have distinct restrictions to `F₂`. This finite separable extension replaces Stichtenoth's
-passage to an algebraic closure of `k`, which over an imperfect field could lower the genus.
+This file proves it first whenever $`F_1` has a place $`P_1` that splits completely in $`F` into
+places whose restrictions to $`F_2` are pairwise distinct and rational, and $`F_2` has at least
+$`g_2` further rational places. When $`F` has a separating element, with $`F = F_1 F_2`, the
+inequality then holds unconditionally; this covers every function field over a perfect constant
+field, and the separably generated ones over an imperfect constant field. At least one of $`F / F_1`
+and $`F / F_2` is separable: otherwise the universal $`k`-differential vanishes on both subfields,
+hence on $`F`, contradicting $`\dim_F \Omega[F/k] = 1`. After interchanging the subfields if
+necessary, write a primitive element $`y` of $`F / F_1` as $`\sum c_i z_i` with $`c_i \in F_1` and
+$`z_i \in F_2`, and take a place $`P_1` of $`F_1` at which the minimal polynomial of $`y` has
+separable reduction, the $`c_i` are regular, the $`z_i` are regular at every place above, and
+$`F / F_1` is unramified at every place above. A separating element supplies infinitely many places
+of $`F` with residue field separable over $`k`, so $`P_1` can be taken among their restrictions to
+$`F_1`; then every place above $`P_1` has residue field separable over $`k`, and so do $`g_2 + n_1`
+places of $`F_2`, chosen the same way. Pass to a finite Galois constant field extension
+$`F \cdot k'` into which all these residue fields embed, over which $`F \cdot k'`, $`F_1 \cdot k'`
+and $`F_2 \cdot k'` have the genera of $`F`, $`F_1` and $`F_2`, and
+$`[F \cdot k' : F_i \cdot k'] = [F : F_i]`. There every place above $`P_1` is rational and
+$`F_2 \cdot k'` has enough rational places. Kummer's theorem then gives $`n_1` places over $`P_1` at
+which $`y` takes distinct constant values. The presentation of $`y` computes each of these values
+from the restrictions of the place to $`F_1` and to $`F_2`, so the places have distinct restrictions
+to $`F_2`. This finite separable extension replaces Stichtenoth's passage to an algebraic closure of
+$`k`, which over an imperfect field could lower the genus.
 
-The proof chooses an `F₁`-basis of `F` made of functions of `F₂` with few poles, and feeds it to
-the bound `g ≤ 1 + n₁ (g₁ - 1) + deg C` for a basis of `F / F₁` inside `L(C)`
-(`TauCeti.genus_le_one_add_finrank_mul_genus_sub_one_add_degree`). Let `P⁽⁰⁾, …, P⁽ⁿ¹⁻¹⁾` be the
-places of `F` over `P₁` and `Q⁽ⁱ⁾` their restrictions to `F₂`. Take a nonspecial effective
-divisor `B` of `F₂` of degree `g₂` away from the `Q⁽ⁱ⁾` (Stichtenoth, Proposition 1.6.12). For
-`i ≠ 0`, Riemann's theorem gives `ℓ(B + Q⁽ⁱ⁾) ≥ 2 > ℓ(B)`, so some `wᵢ ∈ L(B + Q⁽ⁱ⁾)` has a pole
-at `Q⁽ⁱ⁾` and none at the other `Q⁽ʲ⁾`; put `w₀ = 1`. In a relation `∑ aᵢ wᵢ = 0` with
-`aᵢ ∈ F₁`, the coefficients have the same order at every `P⁽ʲ⁾`, namely `e (P⁽ʲ⁾ ∣ P₁)` times
-their order at `P₁`; looking at the place `P⁽ⁱ⁾` of a coefficient of least order shows that the
-`i`-th term has strictly least order there, which is impossible. So the `wᵢ` are a basis of
-`F / F₁` inside `L(A)`, `A = B + ∑_{i ≠ 0} Q⁽ⁱ⁾`, of degree `g₂ + n₁ - 1`, and the conorm of `A`
-to `F` has degree `n₂ (g₂ + n₁ - 1)`.
+The proof chooses an $`F_1`-basis of $`F` made of functions of $`F_2` with few poles, and feeds it
+to the bound $`g \le 1 + n_1 (g_1 - 1) + \deg C` for a basis of $`F / F_1` inside $`L(C)`
+({name}`TauCeti.genus_le_one_add_finrank_mul_genus_sub_one_add_degree`). Let
+$`P^{(0)}, \ldots, P^{(n1-1)}` be the places of $`F` over $`P_1` and $`Q^{(i)}` their restrictions
+to $`F_2`. Take a nonspecial effective divisor $`B` of $`F_2` of degree $`g_2` away from the
+$`Q^{(i)}` (Stichtenoth, Proposition 1.6.12). For $`i \ne 0`, Riemann's theorem gives
+$`\mathcal{l}(B + Q^{(i)}) \ge 2 > \mathcal{l}(B)`, so some $`w_i \in L(B + Q^{(i)})` has a pole at
+$`Q^{(i)}` and none at the other $`Q^{(j)}`; put $`w_0 = 1`. In a relation $`\sum a_i w_i = 0` with
+$`a_i \in F_1`, the coefficients have the same order at every $`P^{(j)}`, namely
+$`e (P^{(j)} \mid P_1)` times their order at $`P_1`; looking at the place $`P^{(i)}` of a
+coefficient of least order shows that the $`i`-th term has strictly least order there, which is
+impossible. So the $`w_i` are a basis of $`F / F_1` inside $`L(A)`,
+$`A = B + \sum_{i \ne 0} Q^{(i)}`, of degree $`g_2 + n_1 - 1`, and the conorm of $`A` to $`F` has
+degree $`n_2 (g_2 + n_1 - 1)`.
 
-The split-place form of the inequality does not assume `F = F₁ F₂`: the basis above consists of
-elements of `F₂`. The hypothesis enters the general theorem only through the presentation of `y`.
+The split-place form of the inequality does not assume $`F = F_1 F_2`: the basis above consists of
+elements of $`F_2`. The hypothesis enters the general theorem only through the presentation of $`y`.
 
 ## Main results
 
-* `TauCeti.genus_le_finrank_mul_genus_add_finrank_mul_genus_add_of_isSplitCompletely`:
-  **Castelnuovo's inequality** `g ≤ n₁ g₁ + n₂ g₂ + (n₁ - 1) (n₂ - 1)`, from a place of `F₁`
-  splitting completely in `F` with distinct rational restrictions to `F₂`.
-* `TauCeti.genus_le_finrank_mul_genus_add_finrank_mul_genus_add`: **Castelnuovo's inequality**
-  for `F = F₁ F₂` with a separating element, over any constant field, without a separability
-  hypothesis on either subextension.
-* `TauCeti.genus_le_finrank_mul_genus_add_finrank_mul_genus_add_of_perfectField`: the same over a
-  perfect constant field, where a separating element always exists.
+* {forward}`TauCeti.genus_le_finrank_mul_genus_add_finrank_mul_genus_add_of_isSplitCompletely`:
+  *Castelnuovo's inequality* $`g \le n_1 g_1 + n_2 g_2 + (n_1 - 1) (n_2 - 1)`, from a place of
+  $`F_1` splitting completely in $`F` with distinct rational restrictions to $`F_2`.
+* {forward}`TauCeti.genus_le_finrank_mul_genus_add_finrank_mul_genus_add`: *Castelnuovo's
+  inequality* for $`F = F_1 F_2` with a separating element, over any constant field, without a
+  separability hypothesis on either subextension.
+* {forward}`TauCeti.genus_le_finrank_mul_genus_add_finrank_mul_genus_add_of_perfectField`: the same
+  over a perfect constant field, where a separating element always exists.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.11.1 and Theorem 3.11.3.
 -/
 
@@ -98,10 +104,11 @@ variable [Algebra k F₁] [Algebra k F₂] [Algebra k F] [Algebra F₁ F] [Algeb
 variable [IsScalarTower k F₁ F] [IsScalarTower k F₂ F]
 variable [FiniteDimensional F₁ F] [FiniteDimensional F₂ F]
 
-/-- The functions `1` at a distinguished place `P₀` over `P₁`, and `w` of the restriction at the
-other places `P` over `P₁`, are linearly independent over `F₁` inside `F`, when the `w Q` have a
-pole at `Q` and lie in `L(B + Q)` for a divisor `B` supported on a set `T` containing none of the
-restrictions of the places over `P₁`, which are pairwise distinct. -/
+/-- The functions $`1` at a distinguished place {lean}`P₀` over {lean}`P₁`, and {lean}`w` of the
+restriction at the other places $`P` over {lean}`P₁`, are linearly independent over {lean}`F₁`
+inside {lean}`F`, when the $`w(Q)` have a pole at $`Q` and lie in $`L(B + Q)` for a divisor
+{lean}`B` supported on a set {lean}`T` containing none of the restrictions of the places over
+{lean}`P₁`, which are pairwise distinct. -/
 private theorem linearIndependent_algebraMap_ite_of_ord_neg [DecidableEq (Place k F)]
     {P₁ : Place k F₁} {S : Finset (Place k F)} (hS : ∀ P, P ∈ S ↔ P.restrict k F₁ = P₁)
     {P₀ : Place k F} (hP₀ : P₀ ∈ S)
@@ -142,16 +149,17 @@ private theorem linearIndependent_algebraMap_ite_of_ord_neg [DecidableEq (Place 
       omega
     positivity
 
-/-- **Castelnuovo's inequality** (Stichtenoth, Theorem 3.11.3), from a split place. Let `F / k`
-have exact constants and let `F₁`, `F₂` be subfields of `F` containing `k` over which `F` is
-finite. Suppose a place `P₁` of `F₁` splits completely in `F`, the places of `F` over it restrict
-to pairwise distinct rational places of `F₂`, and `F₂` has a set `T` of at least `g(F₂)` rational
-places containing none of these restrictions. Then
+/-- *Castelnuovo's inequality* (Stichtenoth, Theorem 3.11.3), from a split place. Let $`F / k` have
+exact constants and let {lean}`F₁`, {lean}`F₂` be subfields of {lean}`F` containing {lean}`k` over
+which {lean}`F` is finite. Suppose a place {lean}`P₁` of {lean}`F₁` splits completely in {lean}`F`,
+the places of {lean}`F` over it restrict to pairwise distinct rational places of {lean}`F₂`, and
+{lean}`F₂` has a set {lean}`T` of at least $`g(F_2)` rational places containing none of these
+restrictions. Then
 
-`g(F) ≤ [F : F₁] g(F₁) + [F : F₂] g(F₂) + ([F : F₁] - 1) ([F : F₂] - 1)`.
+$`g(F) \le [F : F_1] g(F_1) + [F : F_2] g(F_2) + ([F : F_1] - 1) ([F : F_2] - 1)`.
 
-Neither `k` nor the subfields need be perfect or separable over anything; only the constants of
-`F` have to be exact. -/
+Neither {lean}`k` nor the subfields need be perfect or separable over anything; only the constants
+of {lean}`F` have to be exact. -/
 theorem genus_le_finrank_mul_genus_add_finrank_mul_genus_add_of_isSplitCompletely
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) {P₁ : Place k F₁}
     (hsplit : P₁.IsSplitCompletely (k' := k) (F' := F))
@@ -218,10 +226,11 @@ theorem genus_le_finrank_mul_genus_add_finrank_mul_genus_add_of_isSplitCompletel
   push_cast [hn₁] at h
   linarith
 
-/-- At a rational place `P₁` of `F₁`, let `y = ∑ cᵢ zᵢ` with `cᵢ ∈ F₁` regular at `P₁` and `zᵢ ∈ F₂`
-regular at the places of `F` above `P₁`. Then the constant to which `y` is congruent at a place
-over `P₁` is determined by the restriction of that place to `F₂`, when this restriction is
-rational: it is `∑ cᵢ(P₁) zᵢ(Q)`. -/
+/-- At a rational place {lean}`P₁` of {lean}`F₁`, let $`y = \sum c_i z_i` with $`c_i \in F_1`
+regular at {lean}`P₁` and $`z_i \in F_2` regular at the places of {lean}`F` above {lean}`P₁`. Then
+the constant to which {lean}`y` is congruent at a place over {lean}`P₁` is determined by the
+restriction of that place to {lean}`F₂`, when this restriction is rational: it is
+$`\sum c_i(P_1) z_i(Q)`. -/
 private theorem eq_of_valuation_sub_lt_one_of_restrict_eq {P₁ : Place k F₁} (hP₁ : P₁.degree = 1)
     {y : F} {ι : Type*} [Fintype ι] (c : ι → F₁) (z : ι → F₂)
     (hyz : y = ∑ i, algebraMap F₁ F (c i) * algebraMap F₂ F (z i)) (hc : ∀ i, c i ∈ P₁.integers)
@@ -264,10 +273,10 @@ private theorem eq_of_valuation_sub_lt_one_of_restrict_eq {P₁ : Place k F₁} 
   exact (P.eq_of_valuation_sub_lt_one ha (hval P hP rfl)).trans
     (P'.eq_of_valuation_sub_lt_one hb (hval P' hP' hPP'.symm)).symm
 
-/-- Castelnuovo's inequality from a place `P₁` of `F₁` all of whose extensions to `F` are rational,
-at which a primitive element `y` of `F / F₁` has separable reduction, given a presentation
-`y = ∑ cᵢ zᵢ` with `cᵢ ∈ F₁` regular at `P₁` and `zᵢ ∈ F₂` regular above `P₁`, and enough rational
-places of `F₂`. -/
+/-- Castelnuovo's inequality from a place {lean}`P₁` of {lean}`F₁` all of whose extensions to
+{lean}`F` are rational, at which a primitive element {lean}`y` of $`F / F_1` has separable
+reduction, given a presentation $`y = \sum c_i z_i` with $`c_i \in F_1` regular at {lean}`P₁` and
+$`z_i \in F_2` regular above {lean}`P₁`, and enough rational places of {lean}`F₂`. -/
 private theorem genus_le_of_forall_degree_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {P₁ : Place k F₁}
     (hdeg : ∀ P : Place k F, P.restrict k F₁ = P₁ → P.degree = 1) {y : F} (hy : F₁⟮y⟯ = ⊤)
@@ -343,10 +352,11 @@ private theorem genus_le_of_forall_degree_eq_one (hF : IsFunctionField k F)
   exact (ENat.add_le_add_iff_right (ENat.natCast_ne_top _)).mp this
 
 omit [Algebra k F₂] [IsScalarTower k F₂ F] [FiniteDimensional F₂ F] in
-/-- For `y ∈ F`, with `F / F₁` separable, finitely many `cᵢ ∈ F₁` and `zᵢ ∈ F₂`, and an infinite
-set `S` of places of `F₁`, some `P₁ ∈ S` has the following properties: the minimal polynomial of
-`y` has separable reduction at `P₁`, the `cᵢ` are regular at `P₁`, the `zᵢ` are regular at every
-place of `F` above `P₁`, and every place of `F` above `P₁` has different exponent zero. -/
+/-- For $`y \in F`, with $`F / F_1` separable, finitely many $`c_i \in F_1` and $`z_i \in F_2`, and
+an infinite set {lean}`S` of places of {lean}`F₁`, some $`P_1 \in S` has the following properties:
+the minimal polynomial of {lean}`y` has separable reduction at $`P_1`, the $`c_i` are regular at
+$`P_1`, the $`z_i` are regular at every place of {lean}`F` above $`P_1`, and every place of
+{lean}`F` above $`P_1` has different exponent zero. -/
 private theorem exists_place_separable_reduction (hF : IsFunctionField k F)
     [Algebra.IsSeparable F₁ F] (y : F) {ι : Type*} [Finite ι] (c : ι → F₁) (z : ι → F₂)
     {S : Set (Place k F₁)} (hS : S.Infinite) :
@@ -380,10 +390,10 @@ private theorem exists_place_separable_reduction (hF : IsFunctionField k F)
     fun R hR ↦ not_not.mp fun h ↦ hd ⟨R, hR, h⟩⟩
 
 omit [Algebra k F₂] [Algebra F₂ F] [IsScalarTower k F₂ F] [FiniteDimensional F₂ F] in
-/-- A subfield `F₁` of `F` after a finite separable constant field extension `F' = F · k'`: the
-compositum `F₁ · k'` inside `F'` is the constant field extension of `F₁` by `k'`, so it is a
-function field over `k'` of the genus of `F₁`, finite over `F₁`, and `F'` is finite over it of
-degree `[F : F₁]`. -/
+/-- A subfield {lean}`F₁` of {lean}`F` after a finite separable constant field extension
+$`F' = F \cdot k'`: the compositum $`F_1 \cdot k'` inside {lean}`F'` is the constant field extension
+of {lean}`F₁` by {lean}`k'`, so it is a function field over {lean}`k'` of the genus of {lean}`F₁`,
+finite over {lean}`F₁`, and {lean}`F'` is finite over it of degree $`[F : F_1]`. -/
 private theorem constantCompositum_subfield {k' F' : Type*} [Field k'] [Field F'] [Algebra k k']
     [Algebra k F'] [Algebra k' F'] [Algebra F F'] [IsScalarTower k k' F'] [IsScalarTower k F F']
     [FiniteDimensional k k'] [Algebra.IsSeparable k k'] [Algebra F₁ F'] [IsScalarTower F₁ F F']
@@ -410,11 +420,12 @@ private theorem constantCompositum_subfield {k' F' : Type*} [Field k'] [Field F'
     Module.finite_of_finrank_pos (hn ▸ Module.finrank_pos), hn,
     genus_eq_genus_of_constantCompositum_eq_top hF₁ hex₁ hcc⟩
 
-/-- Castelnuovo's inequality after a constant field extension. Let `F' = F · k'` for a finite Galois
-extension `k' / k`, let `P₁` be a place of `F₁` at which a primitive element `y = ∑ cᵢ zᵢ` of
-`F / F₁` has separable reduction, with `cᵢ ∈ F₁` regular at `P₁` and `zᵢ ∈ F₂` regular above `P₁`.
-If the residue fields of the places of `F` over `P₁`, and those of `g(F₂) + [F : F₁]` places of
-`F₂`, embed into `k'`, then the inequality holds for `F`. -/
+/-- Castelnuovo's inequality after a constant field extension. Let $`F' = F \cdot k'` for a finite
+Galois extension $`k' / k`, let {lean}`P₁` be a place of {lean}`F₁` at which a primitive element
+$`y = \sum c_i z_i` of $`F / F_1` has separable reduction, with $`c_i \in F_1` regular at {lean}`P₁`
+and $`z_i \in F_2` regular above {lean}`P₁`. If the residue fields of the places of {lean}`F` over
+{lean}`P₁`, and those of $`g(F_2) + [F : F_1]` places of {lean}`F₂`, embed into {lean}`k'`, then the
+inequality holds for {lean}`F`. -/
 private theorem genus_le_of_constantCompositum_eq_top {k' F' : Type*} [Field k'] [Field F']
     [Algebra k k'] [Algebra k F'] [Algebra k' F'] [Algebra F F'] [IsScalarTower k k' F']
     [IsScalarTower k F F'] [FiniteDimensional k k'] [Normal k k'] [Algebra.IsSeparable k k']
@@ -504,11 +515,11 @@ private theorem genus_le_of_constantCompositum_eq_top {k' F' : Type*} [Field k']
     hrat
   rwa [genus_eq_genus_of_constantCompositum_eq_top hF hex h, hg₁, hg₂, hn₁, hn₂] at key
 
-/-- Castelnuovo's inequality when `F / F₁` is separable. Let `F / k` have exact constants and a
-separating element, and let `F₁`, `F₂` be subfields of `F` containing `k` with `F = F₁ F₂`, `F`
-finite over both, and `F / F₁` separable. Then
+/-- Castelnuovo's inequality when $`F / F_1` is separable. Let $`F / k` have exact constants and a
+separating element, and let {lean}`F₁`, {lean}`F₂` be subfields of {lean}`F` containing {lean}`k`
+with $`F = F_1 F_2`, {lean}`F` finite over both, and $`F / F_1` separable. Then
 
-`g(F) ≤ [F : F₁] g(F₁) + [F : F₂] g(F₂) + ([F : F₁] - 1) ([F : F₂] - 1)`. -/
+$`g(F) \le [F : F_1] g(F_1) + [F : F_2] g(F_2) + ([F : F_1] - 1) ([F : F_2] - 1)`. -/
 private theorem genus_le_of_isSeparable (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     {x : F} [Algebra.IsSeparable k⟮x⟯ F] [Algebra.IsSeparable F₁ F]
     (htop : IntermediateField.adjoin F₁ (Set.range (algebraMap F₂ F)) = ⊤) :
@@ -548,11 +559,11 @@ private theorem genus_le_of_isSeparable (hF : IsFunctionField k F) (hex : IsInte
   exact genus_le_of_constantCompositum_eq_top hF hex h hy hmin hsep c z hyz hc hz'
     (fun R hR ↦ hembR R (hSR.mem_toFinset.mpr hR)) hTQ hembQ
 
-/-- **Castelnuovo's inequality** (Stichtenoth, Theorem 3.11.3). Let `F / k` be a function field
-with exact constants and a separating element `x`, and let `F₁`, `F₂` be subfields of `F`
-containing `k` with `F = F₁ F₂` and `F` finite over both. Then
-`g(F) ≤ [F : F₁] g(F₁) + [F : F₂] g(F₂) + ([F : F₁] - 1) ([F : F₂] - 1)`.
-The constant field `k` may be imperfect, and neither subextension is assumed separable. -/
+/-- *Castelnuovo's inequality* (Stichtenoth, Theorem 3.11.3). Let $`F / k` be a function field with
+exact constants and a separating element {lean}`x`, and let {lean}`F₁`, {lean}`F₂` be subfields of
+{lean}`F` containing {lean}`k` with $`F = F_1 F_2` and {lean}`F` finite over both. Then
+$`g(F) \le [F : F_1] g(F_1) + [F : F_2] g(F_2) + ([F : F_1] - 1) ([F : F_2] - 1)`. The constant
+field {lean}`k` may be imperfect, and neither subextension is assumed separable. -/
 theorem genus_le_finrank_mul_genus_add_finrank_mul_genus_add (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {x : F} (hx : Transcendental k x)
     [Algebra.IsSeparable k⟮x⟯ F]
@@ -573,9 +584,9 @@ theorem genus_le_finrank_mul_genus_add_finrank_mul_genus_add (hF : IsFunctionFie
         Set.union_comm] using congrArg IntermediateField.toSubfield htop
     simpa [add_comm, mul_comm] using genus_le_of_isSeparable hF hex (x := x) htop'
 
-/-- **Castelnuovo's inequality** over a perfect constant field (Stichtenoth, Theorem 3.11.3): if
-`F = F₁ F₂` is finite over both subfields and has exact constants, then
-`g(F) ≤ [F : F₁] g(F₁) + [F : F₂] g(F₂) + ([F : F₁] - 1) ([F : F₂] - 1)`.
+/-- *Castelnuovo's inequality* over a perfect constant field (Stichtenoth, Theorem 3.11.3): if
+$`F = F_1 F_2` is finite over both subfields and has exact constants, then
+$`g(F) \le [F : F_1] g(F_1) + [F : F_2] g(F_2) + ([F : F_1] - 1) ([F : F_2] - 1)`.
 Over a perfect field every function field has a separating element. -/
 theorem genus_le_finrank_mul_genus_add_finrank_mul_genus_add_of_perfectField [PerfectField k]
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)

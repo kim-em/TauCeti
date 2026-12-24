@@ -8,38 +8,40 @@ module
 public import Mathlib.RingTheory.Polynomial.Subring
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost every place admits a prescribed integral basis
 
-Let `F' / F` be a finite separable extension and fix an `F`-basis `b` of `F'`. This file proves
-that `b` is an integral basis over the valuation ring of all but finitely many places of an
-algebraic function field `F / k`. This is Stichtenoth, *Algebraic Function Fields and Codes*,
+Let $`F' / F` be a finite separable extension and fix an $`F`-basis $`b` of $`F'`. This file proves
+that $`b` is an integral basis over the valuation ring of all but finitely many places of an
+algebraic function field $`F / k`. This is Stichtenoth, _Algebraic Function Fields and Codes_,
 2nd ed., Theorem 3.3.6.
 
-There are two finiteness steps. First, any element integral over `F` in a ring algebra is
-integral over `𝒪_P` for all but finitely many `P`: outside the poles of the finitely many
-coefficients of its minimal polynomial over `F`, that polynomial is defined over `𝒪_P`.
-Second, apply this simultaneously to the vectors of `b` and its trace-dual basis. If both bases
-are integral at `P`, the trace formula
-for the coordinates in `b` shows that every integral element has integral coordinates;
-integrality of the vectors of `b` proves the converse.
+There are two finiteness steps. First, any element integral over $`F` in a ring algebra is integral
+over $`\mathcal{O}_P` for all but finitely many $`P`: outside the poles of the finitely many
+coefficients of its minimal polynomial over $`F`, that polynomial is defined over $`\mathcal{O}_P`.
+Second, apply this simultaneously to the vectors of $`b` and its trace-dual basis. If both bases are
+integral at $`P`, the trace formula for the coordinates in $`b` shows that every integral element
+has integral coordinates; integrality of the vectors of $`b` proves the converse.
 
 This theorem is the finiteness input for the different divisor: a single basis can be used to
 compute the complementary module away from finitely many places.
 
 ## Main results
 
-* `TauCeti.Place.finite_setOf_not_isIntegral`: an element integral over `F` is integral over the
-  valuation rings of all but finitely many places.
-* `TauCeti.Place.finite_setOf_not_exists_map_eq_and_separable`: a separable polynomial is
-  defined over `𝒪_P`, with separable reduction, at all but finitely many places.
-* `TauCeti.Place.finite_setOf_not_isIntegralBasis`: every basis is an integral basis at all but
-  finitely many places (Stichtenoth, Theorem 3.3.6).
+* {forward}`TauCeti.Place.finite_setOf_not_isIntegral`: an element integral over $`F` is integral
+  over the valuation rings of all but finitely many places.
+* {forward}`TauCeti.Place.finite_setOf_not_exists_map_eq_and_separable`: a separable polynomial is
+  defined over $`\mathcal{O}_P`, with separable reduction, at all but finitely many places.
+* {forward}`TauCeti.Place.finite_setOf_not_isIntegralBasis`: every basis is an integral basis at all
+  but finitely many places (Stichtenoth, Theorem 3.3.6).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.3.6.
 -/
 
@@ -60,10 +62,10 @@ attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExte
 
 /-! ### Elements integral at almost every place -/
 
-/-- **A fixed element integral over `F` is integral at all but finitely many places.**
+/-- *A fixed element integral over {lean}`F` is integral at all but finitely many places.*
 
-Indeed, outside the poles of the coefficients of its minimal polynomial over `F`, that monic
-polynomial has coefficients in `𝒪_P` and witnesses integrality over `𝒪_P`. -/
+Indeed, outside the poles of the coefficients of its minimal polynomial over {lean}`F`, that monic
+polynomial has coefficients in $`\mathcal{O}_P` and witnesses integrality over $`\mathcal{O}_P`. -/
 theorem finite_setOf_not_isIntegral [Ring F'] [Algebra F F']
     (hF : IsFunctionField k F) (x : F') (hx : IsIntegral F x) :
     {P : Place k F | ¬ IsIntegral P.integers x}.Finite := by
@@ -92,9 +94,9 @@ theorem finite_setOf_not_isIntegral [Ring F'] [Algebra F F']
     ← Polynomial.aeval_def]
   exact minpoly.aeval F x
 
-/-- **A separable polynomial has separable reduction almost everywhere.**
-At all but finitely many places `P`, a separable polynomial over `F` comes from a polynomial
-over `𝒪_P` whose reduction modulo `P` is separable. -/
+/-- *A separable polynomial has separable reduction almost everywhere.*
+At all but finitely many places $`P`, a separable polynomial over {lean}`F` comes from a polynomial
+over $`\mathcal{O}_P` whose reduction modulo $`P` is separable. -/
 theorem finite_setOf_not_exists_map_eq_and_separable (hF : IsFunctionField k F) (p : F[X])
     (hp : p.Separable) :
     {P : Place k F | ¬ ∃ φ : P.integers[X], φ.map (algebraMap P.integers F) = p ∧
@@ -132,8 +134,8 @@ theorem finite_setOf_not_exists_map_eq_and_separable (hF : IsFunctionField k F) 
 
 variable [Field F'] [Algebra F F']
 
-/-- **Every basis of a finite separable extension is an integral basis at all but finitely many
-places** (Stichtenoth, Theorem 3.3.6). -/
+/-- *Every basis of a finite separable extension is an integral basis at all but finitely many
+places* (Stichtenoth, Theorem 3.3.6). -/
 theorem finite_setOf_not_isIntegralBasis (hF : IsFunctionField k F) {ι : Type*}
     [FiniteDimensional F F'] [Algebra.IsSeparable F F'] (b : Basis ι F F') :
     {P : Place k F | ¬ P.IsIntegralBasis F' b}.Finite := by

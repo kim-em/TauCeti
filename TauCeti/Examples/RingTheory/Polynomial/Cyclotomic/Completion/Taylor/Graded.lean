@@ -10,22 +10,24 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Graded
 import Mathlib.Data.Nat.Factorial.NatCast
 import TauCeti.Examples.RingTheory.Polynomial.Cyclotomic.Comaximal
 
+set_option doc.verso true
+
 /-!
 # The graded Taylor map: reference values
 
-Under the graded equivalences, the graded Taylor map at precision `N` sends the class of `g` to
-`(D_{m,N/m} g(z_m))_{m ∣ N}`. At `N = 1` the constant class has scalar `D_{1,1} = 1`. At `N = 2`
-the class of `q` has value `D_{2,1} z_2 = -2` in order two, and at `N = 3` the class of `q ^ 2` has
-value `D_{3,1} z_3 ^ 2 = -3 - 3 z_3` in order three. Over `ℤ`, the finite Taylor map at precision
-three and the joint Taylor map are injective.
+Under the graded equivalences, the graded Taylor map at precision $`N` sends the class of $`g` to
+$`(D_{m,N/m} g(z_m))_{m \mid N}`. At $`N = 1` the constant class has scalar $`D_{1,1} = 1`. At
+$`N = 2` the class of $`q` has value $`D_{2,1} z_2 = -2` in order two, and at $`N = 3` the class of
+$`q^2` has value $`D_{3,1} z_3^2 = -3 - 3 z_3` in order three. Over $`\mathbb{Z}`, the finite Taylor
+map at precision three and the joint Taylor map are injective.
 
-Over `ℚ`, where every factorial is a unit, the finite Taylor maps are bijective, and the rational
-Taylor isomorphism sends `q`, `q ^ 2` and `1 - q` to `(z_m (1 - u))_m`,
-`(z_m ^ 2 (1 - 2u + u ^ 2))_m` and `(1 - z_m + z_m u)_m`. It is a homeomorphism for the product
-topology on the coefficients, with discrete `A_m(ℚ)`. Over `ℤ` the finite Taylor map at precision
-two is bijective too, as `1! = 1`, but at precision three it is not surjective: `2! = 2` is not a
-unit, and a multiple of `Φ_1` is not coprime to `Φ_2`. So over `ℤ` the joint Taylor map is not
-surjective either.
+Over $`\mathbb{Q}`, where every factorial is a unit, the finite Taylor maps are bijective, and the
+rational Taylor isomorphism sends $`q`, $`q^2` and $`1 - q` to $`(z_m (1 - u))_m`,
+$`(z_m^2 (1 - 2u + u^2))_m` and $`(1 - z_m + z_m u)_m`. It is a homeomorphism for the product
+topology on the coefficients, with discrete $`A_m(\mathbb{Q})`. Over $`\mathbb{Z}` the finite Taylor
+map at precision two is bijective too, as $`1! = 1`, but at precision three it is not surjective:
+$`2! = 2` is not a unit, and a multiple of $`\Phi_1` is not coprime to $`\Phi_2`. So over
+$`\mathbb{Z}` the joint Taylor map is not surjective either.
 -/
 
 public section

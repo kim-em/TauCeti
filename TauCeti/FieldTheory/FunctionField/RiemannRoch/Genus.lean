@@ -6,74 +6,78 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann's theorem and the genus
 
-For a divisor `D` of an algebraic function field `F / k`, the quantity `deg D - ℓ(D)` is bounded
-above by a constant depending only on `F / k`.  The **genus** of `F / k` is the supremum
+For a divisor $`D` of an algebraic function field $`F / k`, the quantity $`\deg D - \mathcal{l}(D)`
+is bounded above by a constant depending only on $`F / k`. The *genus* of $`F / k` is the supremum
 
-`g := sup {deg D + 1 - ℓ(D) | D a divisor}`,
+$`g := \sup \{\deg D + 1 - \ell(D) \mid D \text{ a divisor}\}`,
 
-truncated to `ℕ`.  Over an exact constant field the truncation changes nothing and `g` really is
-the maximum, attained at some divisor; over a non-exact one it is a junk value (see
-`TauCeti.genus`).  Unwinding the supremum gives **Riemann's theorem** `ℓ(D) ≥ deg D + 1 - g`,
-valid over any constant field; over an exact constant field there is moreover equality as soon
-as `deg D` is large.  This file is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed.,
-Proposition 1.4.14 through Definition 1.5.1.
+truncated to $`\mathbb{N}`. Over an exact constant field the truncation changes nothing and $`g`
+really is the maximum, attained at some divisor; over a non-exact one it is a junk value (see
+{forward}`TauCeti.genus`). Unwinding the supremum gives *Riemann's theorem*
+$`\mathcal{l}(D) \ge \deg D + 1 - g`, valid over any constant field; over an exact constant field
+there is moreover equality as soon as $`\deg D` is large. This file is Stichtenoth, _Algebraic
+Function Fields and Codes_, 2nd ed., Proposition 1.4.14 through Definition 1.5.1.
 
-The boundedness argument is the only substantial one.  Fix a transcendental `x`, let `B = (x)_∞`
-be its pole divisor, so that `deg B = [F : k(x)] = n` by the product formula, and let `C` be an
-effective divisor dominating the pole divisors of a `k(x)`-basis `u₁, …, uₙ` of `F`.  The
-`n (l + 1)` functions `uᵢ xʲ` with `j ≤ l` are `k`-linearly independent and lie in `L(l B + C)`,
-so `ℓ(l B + C) ≥ n (l + 1)`, whence `deg (l B) - ℓ(l B) ≤ deg C - n` uniformly in `l`.  Every
-divisor is linearly equivalent to one below some `l B`, and both `deg` and `ℓ` are
-linear-equivalence invariants, so the same bound holds for every divisor.
+The boundedness argument is the only substantial one. Fix a transcendental $`x`, let
+$`B = (x)_{\infty}` be its pole divisor, so that $`\deg B = [F : k(x)] = n` by the product formula,
+and let $`C` be an effective divisor dominating the pole divisors of a $`k(x)`-basis
+$`u_1, \ldots, u_n` of $`F`. The $`n(l + 1)` functions $`u_i x^j` with $`j \le l` are $`k`-linearly
+independent and lie in $`L(l B + C)`, so $`\mathcal{l}(l B + C) \ge n (l + 1)`, whence
+$`\deg(l B) - \ell(l B) \le \deg C - n` uniformly in $`l`. Every divisor is linearly equivalent to
+one below some $`l B`, and both $`\deg` and $`\mathcal{l}` are linear-equivalence invariants, so the
+same bound holds for every divisor.
 
 ## Main definitions
 
-* `TauCeti.genus`: the genus `g` of `F / k` (Definition 1.4.15), as a natural number.  It is
-  finite for a function field by Proposition 1.4.14, and truncation to `ℕ` is harmless when the
-  constant field is exact.
-* `TauCeti.Divisor.indexOfSpecialty`: the index of specialty `i(D) = ℓ(D) - deg D - 1 + g`
-  (Definition 1.5.1).
+* {forward}`TauCeti.genus`: the genus $`g` of $`F / k` (Definition 1.4.15), as a natural number. It
+  is finite for a function field by Proposition 1.4.14, and truncation to $`\mathbb{N}` is harmless
+  when the constant field is exact.
+* {forward}`TauCeti.Divisor.indexOfSpecialty`: the index of specialty
+  $`i(D) = \mathcal{l}(D) - \deg D - 1 + g` (Definition 1.5.1).
 
 ## Main results
 
-* `TauCeti.Divisor.bddAbove_range_degree_sub_dim`: **Proposition 1.4.14** — `deg D - ℓ(D)` is
-  bounded above.  This is what makes the genus well-defined.
-* `TauCeti.Divisor.dim_sub_degree_le_of_riemannRochSpace_ne_bot`: `ℓ(E) - deg E ≤ ℓ(A) - deg A`
-  whenever `L(E - A)` is nonzero.
-* `TauCeti.Divisor.degree_add_one_sub_genus_le_dim`: **Riemann's theorem** (Theorem 1.4.17),
-  `ℓ(D) ≥ deg D + 1 - g`, over an arbitrary constant field.
-* `TauCeti.genus_eq_zero_of_finiteDimensional`: the genus of a finite extension of `k`, which is
-  not a function field, evaluates to zero.
-* `TauCeti.exists_degree_add_one_sub_dim_eq_genus`: the genus is attained (Corollary 1.4.16);
-  `TauCeti.exists_degree_add_one_sub_dim_eq_genus_of_pos` attains a positive genus over any
-  constant field.
-* `TauCeti.exists_forall_dim_eq_degree_add_one_sub_genus`: **Theorem 1.4.17**, second half —
-  equality holds in Riemann's theorem once `deg D` is large enough.
-* `TauCeti.Place.exists_ord_neg_and_forall_ne_ord_nonneg`: every place is the only pole of some
-  function.
-* `TauCeti.Divisor.indexOfSpecialty_nonneg` and
-  `TauCeti.exists_forall_indexOfSpecialty_eq_zero`: the index of specialty is nonnegative, and
-  vanishes in large degree.
+* {forward}`TauCeti.Divisor.bddAbove_range_degree_sub_dim`: *Proposition 1.4.14* —
+  $`\deg D - \mathcal{l}(D)` is bounded above. This is what makes the genus well-defined.
+* {forward}`TauCeti.Divisor.dim_sub_degree_le_of_riemannRochSpace_ne_bot`:
+  $`\mathcal{l}(E) - \deg E \le \mathcal{l}(A) - \deg A` whenever $`L(E - A)` is nonzero.
+* {forward}`TauCeti.Divisor.degree_add_one_sub_genus_le_dim`: *Riemann's theorem* (Theorem 1.4.17),
+  $`\mathcal{l}(D) \ge \deg D + 1 - g`, over an arbitrary constant field.
+* {forward}`TauCeti.genus_eq_zero_of_finiteDimensional`: the genus of a finite extension of $`k`,
+  which is not a function field, evaluates to zero.
+* {forward}`TauCeti.exists_degree_add_one_sub_dim_eq_genus`: the genus is attained (Corollary
+  1.4.16); {forward}`TauCeti.exists_degree_add_one_sub_dim_eq_genus_of_pos` attains a positive genus
+  over any constant field.
+* {forward}`TauCeti.exists_forall_dim_eq_degree_add_one_sub_genus`: *Theorem 1.4.17*, second half —
+  equality holds in Riemann's theorem once $`\deg D` is large enough.
+* {forward}`TauCeti.Place.exists_ord_neg_and_forall_ne_ord_nonneg`: every place is the only pole of
+  some function.
+* {forward}`TauCeti.Divisor.indexOfSpecialty_nonneg` and
+  {forward}`TauCeti.exists_forall_indexOfSpecialty_eq_zero`: the index of specialty is nonnegative,
+  and vanishes in large degree.
 
-Only the statements that mention the *value* of the maximum need the constant field to be exact;
-the bound of Proposition 1.4.14 and Riemann's inequality itself hold with no hypothesis on `k`
-beyond `IsFunctionField k F`.
+Only the statements that mention the _value_ of the maximum need the constant field to be exact;
+the bound of Proposition 1.4.14 and Riemann's inequality itself hold with no hypothesis on $`k`
+beyond {name}`TauCeti.IsFunctionField` for $`k` and $`F`.
 
 ## Provenance
 
 The mathematics is Stichtenoth's and the Lean development is independent, as in
-`TauCeti.FieldTheory.FunctionField.Place.Zeros`. The separate
-`vaca22/riemann-roch-function-fields` project (Guanghao Li, Apache-2.0) carries a complete
-function-field Riemann–Roch development by the same Stichtenoth route; no code is copied or
-adapted from it here.
+{module}`TauCeti.FieldTheory.FunctionField.Place.Zeros`. The separate
+[vaca22/riemann-roch-function-fields](https://github.com/vaca22/riemann-roch-function-fields)
+project (Guanghao Li, Apache-2.0) carries a complete function-field Riemann–Roch development by the
+same Stichtenoth route; no code is copied or adapted from it here.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.4 and Definition 1.5.1.
 -/
 
@@ -87,10 +91,11 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-! ### The uniform bound on `deg D - ℓ(D)` -/
+/-! ### The uniform bound on $`\deg D - \mathcal{l}(D)` -/
 
-/-- The ladder underlying Stichtenoth's proof of Proposition 1.4.14: a divisor `B` of some positive
-degree `n` and an effective divisor `C` such that `ℓ(l B + C) ≥ n (l + 1)` for every `l`. -/
+/-- The ladder underlying Stichtenoth's proof of Proposition 1.4.14: a divisor $`B` of some positive
+degree $`n` and an effective divisor $`C` such that $`\mathcal{l}(l B + C) \ge n (l + 1)` for every
+$`l`. -/
 private theorem exists_growth_ladder (hF : IsFunctionField k F) :
     ∃ (B C : Divisor k F) (n : ℕ), 0 < n ∧ Divisor.degree B = n ∧ 0 ≤ C ∧
       ∀ l : ℕ, n * (l + 1) ≤ Divisor.dim (l • B + C) := by
@@ -123,7 +128,7 @@ private theorem exists_growth_ladder (hF : IsFunctionField k F) :
       Divisor.card_mul_succ_le_dim_nsmul_poles_add hF (Units.mk0 x hx0) hx c hli hC l
     simpa using hgrowth
 
-/-- If `L(E - A)` is nonzero, then `ℓ(E) - deg E ≤ ℓ(A) - deg A`. -/
+/-- If $`L(E - A)` is nonzero, then $`\mathcal{l}(E) - \deg E \le \mathcal{l}(A) - \deg A`. -/
 theorem Divisor.dim_sub_degree_le_of_riemannRochSpace_ne_bot (hF : IsFunctionField k F)
     {A E : Divisor k F} (h : riemannRochSpace (E - A) ≠ ⊥) :
     (Divisor.dim E : ℤ) - Divisor.degree E ≤ Divisor.dim A - Divisor.degree A := by
@@ -139,8 +144,8 @@ theorem Divisor.dim_sub_degree_le_of_riemannRochSpace_ne_bot (hF : IsFunctionFie
     Divisor.degree_principal, sub_zero] at hstep
   linarith
 
-/-- **Stichtenoth, Proposition 1.4.14**: over all divisors of an algebraic function field the
-quantity `deg D - ℓ(D)` is bounded above.  This finiteness is what makes the genus well-defined;
+/-- *Stichtenoth, Proposition 1.4.14*: over all divisors of an algebraic function field the quantity
+$`\deg D - \mathcal{l}(D)` is bounded above. This finiteness is what makes the genus well-defined;
 no hypothesis on the constant field is needed. -/
 theorem Divisor.bddAbove_range_degree_sub_dim (hF : IsFunctionField k F) :
     BddAbove (Set.range fun D : Divisor k F ↦ Divisor.degree D - (Divisor.dim D : ℤ)) := by
@@ -181,15 +186,17 @@ theorem Divisor.bddAbove_range_degree_sub_dim (hF : IsFunctionField k F) :
 /-! ### The genus -/
 
 variable (k F) in
-/-- **The genus of an algebraic function field** (Stichtenoth, Definition 1.4.15):
-`g = sup {deg D + 1 - ℓ(D)}` after truncation to natural numbers.  When `IsFunctionField k F`,
-`TauCeti.Divisor.bddAbove_range_degree_sub_dim` makes this supremum finite; without that hypothesis,
-an unbounded range gives the junk value `0`.
+/-- *The genus of an algebraic function field* (Stichtenoth, Definition 1.4.15):
+$`g = \sup \{\deg D + 1 - \ell(D)\}` after truncation to natural numbers. When
+{lean}`IsFunctionField k F`, {name}`TauCeti.Divisor.bddAbove_range_degree_sub_dim` makes this
+supremum finite; without that hypothesis, an unbounded range gives the junk value $`0`.
 
-The value is truncated to `ℕ`.  Over an exact constant field this loses nothing, because `D = 0`
-already gives `deg 0 + 1 - ℓ(0) = 0`; see `TauCeti.exists_degree_add_one_sub_dim_eq_genus`.  Over a
-non-exact constant field the truncation is a junk value: for `ℝ ⊆ ℂ(x)` the true maximum is `-1`,
-because every `ℝ`-degree and every `ℝ`-dimension is twice its `ℂ`-counterpart. -/
+The value is truncated to $`\mathbb{N}`. Over an exact constant field this loses nothing, because
+$`D = 0` already gives $`\deg 0 + 1 - \mathcal{l}(0) = 0`; see
+{forward}`TauCeti.exists_degree_add_one_sub_dim_eq_genus`. Over a non-exact constant field the
+truncation is a junk value: for $`\mathbb{R} \subseteq \mathbb{C}(x)` the true maximum is $`-1`,
+because every $`\mathbb{R}`-degree and every $`\mathbb{R}`-dimension is twice its
+$`\mathbb{C}`-counterpart. -/
 noncomputable def genus : ℕ :=
   sSup (Set.range fun D : Divisor k F ↦ (Divisor.degree D + 1 - Divisor.dim D).toNat)
 
@@ -217,11 +224,11 @@ theorem genus_le {c : ℕ}
   rintro _ ⟨D, rfl⟩
   exact Int.toNat_le.mpr (h D)
 
-/-- **A finite extension of the base field has genus zero.**  Such an `F` is not an algebraic
-function field (all its elements are algebraic over `k`), so this is the value the definition of
-`TauCeti.genus` takes in that degenerate case: `F` has no places, since a valuation trivial on `k`
-is trivial on every algebraic element, so the only divisor is `0`, and `ℓ(0)` is the dimension of
-`F` over `k`, which is at least `1`. -/
+/-- *A finite extension of the base field has genus zero.* Such an {lean}`F` is not an algebraic
+function field (all its elements are algebraic over {lean}`k`), so this is the value the definition
+of {name}`TauCeti.genus` takes in that degenerate case: {lean}`F` has no places, since a valuation
+trivial on {lean}`k` is trivial on every algebraic element, so the only divisor is $`0`, and
+$`\mathcal{l}(0)` is the dimension of {lean}`F` over {lean}`k`, which is at least $`1`. -/
 @[simp]
 theorem genus_eq_zero_of_finiteDimensional [FiniteDimensional k F] : genus k F = 0 := by
   have hP : IsEmpty (Place k F) := ⟨fun P ↦ by
@@ -239,23 +246,23 @@ theorem genus_eq_zero_of_finiteDimensional [FiniteDimensional k F] : genus k F =
   push_cast
   omega
 
-/-- **Riemann's theorem** (Stichtenoth, Theorem 1.4.17), in the form that unwinds the definition
-of the genus: `deg D + 1 - ℓ(D) ≤ g` for every divisor `D`. -/
+/-- *Riemann's theorem* (Stichtenoth, Theorem 1.4.17), in the form that unwinds the definition
+of the genus: $`\deg D + 1 - \mathcal{l}(D) \le g` for every divisor {lean}`D`. -/
 theorem Divisor.degree_add_one_sub_dim_le_genus (hF : IsFunctionField k F) (D : Divisor k F) :
     Divisor.degree D + 1 - Divisor.dim D ≤ (genus k F : ℤ) := by
   refine Int.self_le_toNat _ |>.trans ?_
   exact_mod_cast le_csSup (bddAbove_range_genusValue hF) (Set.mem_range_self D)
 
-/-- **Riemann's theorem** (Stichtenoth, Theorem 1.4.17): `ℓ(D) ≥ deg D + 1 - g`.  No hypothesis on
-the constant field is needed for the inequality. -/
+/-- *Riemann's theorem* (Stichtenoth, Theorem 1.4.17): $`\mathcal{l}(D) \ge \deg D + 1 - g`. No
+hypothesis on the constant field is needed for the inequality. -/
 theorem Divisor.degree_add_one_sub_genus_le_dim (hF : IsFunctionField k F) (D : Divisor k F) :
     Divisor.degree D + 1 - (genus k F : ℤ) ≤ Divisor.dim D := by
   have h := Divisor.degree_add_one_sub_dim_le_genus hF D
   linarith
 
-/-- For a transcendental function `u`, adding a sufficiently large multiple of its pole
-divisor to `C - A` gives a nonzero Riemann–Roch space. This allows comparison of the
-degree-dimension defects of `A` and `n (u)∞ + C`. -/
+/-- For a transcendental function {lean}`u`, adding a sufficiently large multiple of its pole
+divisor to $`C - A` gives a nonzero Riemann–Roch space. This allows comparison of the
+degree-dimension defects of {lean}`A` and $`n (u)\infty + C`. -/
 theorem exists_riemannRochSpace_nsmul_poles_add_sub_ne_bot
     (hF : IsFunctionField k F) {u : Fˣ}
     (hu : Transcendental k (u : F)) (A C : Divisor k F) :
@@ -270,8 +277,8 @@ theorem exists_riemannRochSpace_nsmul_poles_add_sub_ne_bot
     le_mul_of_one_le_right (by positivity) (by exact_mod_cast Module.finrank_pos)
   omega
 
-/-- A positive genus is attained: if `g > 0`, some divisor has `deg D + 1 - ℓ(D) = g`.  No
-hypothesis on the constant field is needed, because a positive value of the supremum is not a
+/-- A positive genus is attained: if $`g > 0`, some divisor has $`\deg D + 1 - \mathcal{l}(D) = g`.
+No hypothesis on the constant field is needed, because a positive value of the supremum is not a
 truncation artefact. -/
 theorem exists_degree_add_one_sub_dim_eq_genus_of_pos (hF : IsFunctionField k F)
     (hg : 0 < genus k F) :
@@ -282,8 +289,8 @@ theorem exists_degree_add_one_sub_dim_eq_genus_of_pos (hF : IsFunctionField k F)
   have hD' : (Divisor.degree D + 1 - (Divisor.dim D : ℤ)).toNat = genus k F := hD
   exact ⟨D, by omega⟩
 
-/-- **Stichtenoth, Corollary 1.4.16**: over an exact constant field the maximum defining the genus
-is attained, so `g ≥ 0` is the honest bound rather than an artefact of truncation. -/
+/-- *Stichtenoth, Corollary 1.4.16*: over an exact constant field the maximum defining the genus
+is attained, so $`g \ge 0` is the honest bound rather than an artefact of truncation. -/
 theorem exists_degree_add_one_sub_dim_eq_genus (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) :
     ∃ D : Divisor k F, Divisor.degree D + 1 - Divisor.dim D = (genus k F : ℤ) := by
@@ -293,7 +300,7 @@ theorem exists_degree_add_one_sub_dim_eq_genus (hF : IsFunctionField k F)
     norm_num
   · exact exists_degree_add_one_sub_dim_eq_genus_of_pos hF hg
 
-/-- **Stichtenoth, Theorem 1.4.17**, second half: equality holds in Riemann's theorem for every
+/-- *Stichtenoth, Theorem 1.4.17*, second half: equality holds in Riemann's theorem for every
 divisor of sufficiently large degree. -/
 theorem exists_forall_dim_eq_degree_add_one_sub_genus (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) :
@@ -314,12 +321,12 @@ theorem exists_forall_dim_eq_degree_add_one_sub_genus (hF : IsFunctionField k F)
 
 /-! ### Functions with a single pole -/
 
-/-- **Every place is the only pole of some function**: for a place `P` of an algebraic function
-field there is a function with a pole at `P` and no pole at any other place.
+/-- *Every place is the only pole of some function*: for a place {lean}`P` of an algebraic function
+field there is a function with a pole at {lean}`P` and no pole at any other place.
 
-Riemann's theorem makes `ℓ(n·P)` grow without bound, so some step of the ladder
-`L(0) ≤ L(P) ≤ L(2P) ≤ …` is strict, and a function in the larger space but not the smaller one
-has its only pole at `P`. -/
+Riemann's theorem makes $`\mathcal{l}(n\cdot P)` grow without bound, so some step of the ladder
+$`L(0) \le L(P) \le L(2P) \le \ldots` is strict, and a function in the larger space but not the
+smaller one has its only pole at {lean}`P`. -/
 theorem Place.exists_ord_neg_and_forall_ne_ord_nonneg (hF : IsFunctionField k F)
     (P : Place k F) : ∃ z : F, P.ord z < 0 ∧ ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord z := by
   set D : ℕ → Divisor k F := fun n ↦ Finsupp.single P (n : ℤ) with hD
@@ -374,8 +381,8 @@ theorem Place.exists_ord_neg_and_forall_ne_ord_nonneg (hF : IsFunctionField k F)
 
 /-! ### The index of specialty -/
 
-/-- **The index of specialty** of a divisor (Stichtenoth, Definition 1.5.1):
-`i(D) = ℓ(D) - deg D - 1 + g`, the defect in Riemann's theorem. -/
+/-- *The index of specialty* of a divisor (Stichtenoth, Definition 1.5.1):
+$`i(D) = \mathcal{l}(D) - \deg D - 1 + g`, the defect in Riemann's theorem. -/
 noncomputable def Divisor.indexOfSpecialty (D : Divisor k F) : ℤ :=
   Divisor.dim D - Divisor.degree D - 1 + genus k F
 

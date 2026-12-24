@@ -11,42 +11,46 @@ public import TauCeti.RingTheory.DedekindDomain.Different.Monogenic
 import TauCeti.FieldTheory.FunctionField.Different.Localization
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.Separable.SimpleRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different exponent and derivatives of generating equations
 
-Let `F' / k'` be an extension of the field extension `F / k` with `F' / F` finite and separable,
-let `P'` be a place of `F'` over the place `P` of `F`, and suppose `F' = F(y)`. If `y` is a root
-of a monic polynomial `ψ` with coefficients in the valuation ring `𝒪_P`, then
+Let $`F' / k'` be an extension of the field extension $`F / k` with $`F' / F` finite and separable,
+let $`P'` be a place of $`F'` over the place $`P` of $`F`, and suppose $`F' = F(y)`. If $`y` is a
+root of a monic polynomial $`\psi` with coefficients in the valuation ring $`\mathcal{O}_P`, then
 
-`d(P' ∣ P) ≤ ord_{P'} (ψ'(y))`
+$`d(P' \mid P) \le \operatorname{ord}_{P'} (\psi'(y))`
 
-provided `ψ'(y) ≠ 0` (Stichtenoth, Theorem 3.5.10(a), where `ψ` is the minimal polynomial of
-`y`). This is the tool that computes different exponents from an explicit equation: a place at
-which `ψ'(y)` is a unit is unramified, with `d(P' ∣ P) = 0`.
+provided $`\psi'(y) \ne 0` (Stichtenoth, Theorem 3.5.10(a), where $`\psi` is the minimal polynomial
+of $`y`). This is the tool that computes different exponents from an explicit equation: a place at
+which $`\psi'(y)` is a unit is unramified, with $`d(P' \mid P) = 0`.
 
 When an integral element generates the full local integral closure, the corresponding bound is
 an equality for the derivative of its minimal polynomial (Stichtenoth, Theorem 3.5.10(b)). The
-same holds for a generator of the integral closure `C` in `F'` of an affine model `B` of `F`, at
-every place `P'` finite on `C`.
+same holds for a generator of the integral closure $`C` in $`F'` of an affine model $`B` of $`F`, at
+every place $`P'` finite on $`C`.
 
 ## Main results
 
-* `TauCeti.Place.differentExponent_le_ord_aeval_derivative`: `d(P' ∣ P) ≤ ord_{P'} (ψ'(y))`.
-* `TauCeti.Place.differentExponent_le_ord_two_mul_add`: the case of a quadratic equation
-  `z² + u z - v = 0`, where `ψ'(z) = 2 z + u`.
-* `TauCeti.Place.differentExponent_eq_ord_aeval_derivative_minpoly`: equality for a generator of
-  the integral closure.
-* `TauCeti.Place.differentExponent_eq_ord_aeval_derivative_minpoly_of_isIntegralClosure`: equality
-  for a generator of the integral closure of an affine model.
-* `TauCeti.Place.differentExponent_eq_zero_of_valuation_aeval_derivative_eq_one`: if `ψ'(y)` is a
-  unit at `P'`, then `d(P' ∣ P) = 0`.
-* `TauCeti.Place.differentExponent_eq_zero_of_finrank_eq_one`: a degree-one extension has different
-  exponent zero.
+* {forward}`TauCeti.Place.differentExponent_le_ord_aeval_derivative`:
+  $`d(P' \mid P) \le \operatorname{ord}_{P'} (\psi'(y))`.
+* {forward}`TauCeti.Place.differentExponent_le_ord_two_mul_add`: the case of a quadratic equation
+  $`z^2 + u z - v = 0`, where $`\psi'(z) = 2 z + u`.
+* {forward}`TauCeti.Place.differentExponent_eq_ord_aeval_derivative_minpoly`: equality for a
+  generator of the integral closure.
+* {forward}`TauCeti.Place.differentExponent_eq_ord_aeval_derivative_minpoly_of_isIntegralClosure`:
+  equality for a generator of the integral closure of an affine model.
+* {forward}`TauCeti.Place.differentExponent_eq_zero_of_valuation_aeval_derivative_eq_one`: if
+  $`\psi'(y)` is a unit at $`P'`, then $`d(P' \mid P) = 0`.
+* {forward}`TauCeti.Place.differentExponent_eq_zero_of_finrank_eq_one`: a degree-one extension has
+  different exponent zero.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.5.10.
 -/
 
@@ -72,11 +76,12 @@ attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExte
 
 variable (k F) {P' : Place k' F'}
 
-/-- **The different exponent is bounded by the derivative of a generating equation**
-(Stichtenoth, Theorem 3.5.10(a)): if `F' = F(y)` and `y` is a root of a monic `ψ ∈ F[X]` whose
-coefficients are regular at the place `P` below `P'`, then `d(P' ∣ P) ≤ ord_{P'} (ψ'(y))`, as
-long as `ψ'(y) ≠ 0`. Stichtenoth takes `ψ` to be the minimal polynomial of `y`; any monic multiple
-of it with coefficients in `𝒪_P` works as well. -/
+/-- *The different exponent is bounded by the derivative of a generating equation* (Stichtenoth,
+Theorem 3.5.10(a)): if $`F' = F(y)` and {lean}`y` is a root of a monic $`\psi \in F[X]` whose
+coefficients are regular at the place $`P` below {lean}`P'`, then
+$`d(P' \mid P) \le \operatorname{ord}_{P'} (\psi'(y))`, as long as $`\psi'(y) \ne 0`. Stichtenoth
+takes {lean}`ψ` to be the minimal polynomial of {lean}`y`; any monic multiple of it with
+coefficients in $`\mathcal{O}_P` works as well. -/
 theorem differentExponent_le_ord_aeval_derivative {y : F'} (hgen : F⟮y⟯ = ⊤) {ψ : F[X]}
     (hψ : ψ.Monic) (hcoeff : ∀ i, ψ.coeff i ∈ (P'.restrict k F).integers)
     (hy : aeval y ψ = 0) (hψ' : aeval y (derivative ψ) ≠ 0) :
@@ -140,10 +145,10 @@ variable {B : Type*} {C : Type*} [CommRing B] [IsDedekindDomain B] [Algebra B F]
   [IsFractionRing B F] [CommRing C] [Algebra C F'] [Algebra B C] [Algebra B F']
   [IsScalarTower B C F'] [IsScalarTower B F F'] [IsIntegralClosure C B F']
 
-/-- **The different exponent from a generator of an affine model**: if `y` generates the integral
-closure `C` in `F'` of an affine model `B` of `F` as a `B`-algebra, then at every place `P'`
-finite on `C` the different exponent is the order of the derivative of the minimal polynomial
-of `y`. -/
+/-- *The different exponent from a generator of an affine model*: if {lean}`y` generates the
+integral closure {name}`C` in {lean}`F'` of an affine model {lean}`B` of {lean}`F` as a
+{lean}`B`-algebra, then at every place {lean}`P'` finite on {name}`C` the different exponent is the
+order of the derivative of the minimal polynomial of {lean}`y`. -/
 theorem differentExponent_eq_ord_aeval_derivative_minpoly_of_isIntegralClosure (P' : Place k' F')
     (hC : ∀ c : C, algebraMap C F' c ∈ P'.integers) {y : C} (hy : Algebra.adjoin B {y} = ⊤) :
     (differentExponent k F P' : ℤ) =
@@ -167,10 +172,10 @@ theorem differentExponent_eq_ord_aeval_derivative_minpoly_of_isIntegralClosure (
 
 end AffineModel
 
-/-- **A place at which the derivative of a generating equation is a unit is unramified**
-(Stichtenoth, Theorem 3.5.10(a)): if `F' = F(y)`, `y` is a root of a monic `ψ ∈ F[X]` whose
-coefficients are regular at the place `P` below `P'`, and `ψ'(y)` is a unit at `P'`, then
-`d(P' ∣ P) = 0`. -/
+/-- *A place at which the derivative of a generating equation is a unit is unramified* (Stichtenoth,
+Theorem 3.5.10(a)): if $`F' = F(y)`, {lean}`y` is a root of a monic $`\psi \in F[X]` whose
+coefficients are regular at the place $`P` below {lean}`P'`, and $`\psi'(y)` is a unit at
+{lean}`P'`, then $`d(P' \mid P) = 0`. -/
 theorem differentExponent_eq_zero_of_valuation_aeval_derivative_eq_one {y : F'}
     (hgen : F⟮y⟯ = ⊤) {ψ : F[X]} (hψ : ψ.Monic)
     (hcoeff : ∀ i, ψ.coeff i ∈ (P'.restrict k F).integers) (hy : aeval y ψ = 0)
@@ -182,8 +187,8 @@ theorem differentExponent_eq_zero_of_valuation_aeval_derivative_eq_one {y : F'}
   have := differentExponent_le_ord_aeval_derivative k F hgen hψ hcoeff hy hne
   omega
 
-/-- **A degree-one extension has different exponent zero**: when `[F' : F] = 1`, every place
-of `F'` has different exponent zero over its restriction to `F`. -/
+/-- *A degree-one extension has different exponent zero*: when $`[F' : F] = 1`, every place
+of {lean}`F'` has different exponent zero over its restriction to {lean}`F`. -/
 theorem differentExponent_eq_zero_of_finrank_eq_one (P' : Place k' F')
     (h : Module.finrank F F' = 1) : differentExponent k F P' = 0 :=
   differentExponent_eq_zero_of_valuation_aeval_derivative_eq_one k F
@@ -191,10 +196,11 @@ theorem differentExponent_eq_zero_of_finrank_eq_one (P' : Place k' F')
       (by rw [IntermediateField.adjoin_zero, IntermediateField.finrank_bot', h]))
     monic_X (fun i ↦ by rw [coeff_X]; split_ifs <;> simp) (aeval_X 0) (by simp)
 
-/-- **The different exponent of a quadratic equation**: if `F' = F(z)` with
-`z² + u z - v = 0` and `u, v ∈ F` regular at `P'`, then `d(P' ∣ P) ≤ ord_{P'} (2 z + u)`. When
-`2 z + u = 0` the extension has degree one, so the different exponent and `P'.ord 0` both vanish.
-This is `differentExponent_le_ord_aeval_derivative` for `ψ = X² + u X - v`. -/
+/-- *The different exponent of a quadratic equation*: if $`F' = F(z)` with $`z^2 + u z - v = 0` and
+$`u, v \in F` regular at {lean}`P'`, then $`d(P' \mid P) \le \operatorname{ord}_{P'} (2 z + u)`.
+When $`2 z + u = 0` the extension has degree one, so the different exponent and {lean}`P'.ord 0`
+both vanish. This is {name}`differentExponent_le_ord_aeval_derivative` for $`\psi = X^2 + u X - v`.
+-/
 theorem differentExponent_le_ord_two_mul_add {u v : F} (hu : algebraMap F F' u ∈ P'.integers)
     (hv : algebraMap F F' v ∈ P'.integers) {z : F'} (hgen : F⟮z⟯ = ⊤)
     (hz : z ^ 2 + algebraMap F F' u * z - algebraMap F F' v = 0) :

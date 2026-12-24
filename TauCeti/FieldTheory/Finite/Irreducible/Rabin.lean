@@ -8,36 +8,39 @@ module
 public import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rabin's irreducibility criterion
 
-Let `F` be a finite field with `q` elements and `f ∈ F[X]` monic of degree `n > 0`. Rabin's
-criterion says that `f` is irreducible exactly when `f ∣ X ^ q ^ n - X` and `f` is coprime to
-`X ^ q ^ (n / s) - X` for every prime `s ∣ n`. Only the prime divisors of `n` are tested, so the
-test costs one divisibility check and one gcd per prime factor of `n`.
+Let $`F` be a finite field with $`q` elements and $`f \in F[X]` monic of degree $`n > 0`. Rabin's
+criterion says that $`f` is irreducible exactly when $`f \mid X^{q^n} - X` and $`f` is coprime to
+$`X^{q^{n / s}} - X` for every prime $`s \mid n`. Only the prime divisors of $`n` are tested, so the
+test costs one divisibility check and one gcd per prime factor of $`n`.
 
-Mathlib proves the version that tests every proper divisor `m` of `n`
-(`Polynomial.irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime`). The prime-divisor version
-follows from it: for a proper divisor `m` of `n`, a prime `s` dividing `n / m` divides `n` and
-satisfies `m ∣ n / s`, so `X ^ q ^ m - X` divides `X ^ q ^ (n / s) - X`, and coprimality with
-`f` passes to that divisor.
+Mathlib proves the version that tests every proper divisor $`m` of $`n`
+({name}`Polynomial.irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime`). The prime-divisor
+version follows from it: for a proper divisor $`m` of $`n`, a prime $`s` dividing $`n / m` divides
+$`n` and satisfies $`m \mid n / s`, so $`X^{q^m} - X` divides $`X^{q^{n / s}} - X`, and coprimality
+with $`f` passes to that divisor.
 
 ## Main definitions
 
-* `Polynomial.RabinCriterion`: Rabin's conditions on a polynomial over a finite field.
+* {forward}`Polynomial.RabinCriterion`: Rabin's conditions on a polynomial over a finite field.
 
 ## Main results
 
-* `Polynomial.rabin_iff_irreducible`: a monic polynomial over a finite field satisfies
+* {forward}`Polynomial.rabin_iff_irreducible`: a monic polynomial over a finite field satisfies
   Rabin's conditions exactly when it is irreducible.
 
-The file ends with computed checks: `X ^ 2 + X + 1` over `ZMod 2` passes, every `X - C a` passes,
-and `X ^ 2 + 1` over `ZMod 5` fails because it divides `X ^ 5 - X`.
+The file ends with computed checks: $`X^2 + X + 1` over {lean}`ZMod 2` passes, every $`X - C(a)`
+passes, and $`X^2 + 1` over {lean}`ZMod 5` fails because it divides $`X^5 - X`.
 
 ## References
 
-* V. Shoup, *A Computational Introduction to Number Theory and Algebra*, 2nd ed., Exercise 20.2(a),
+* V. Shoup, _A Computational Introduction to Number Theory and Algebra_, 2nd ed., Exercise 20.2(a),
   p. 524; Theorem 19.10, p. 513; Algorithm IPT and Theorem 20.1, §20.1, p. 523.
 -/
 
@@ -45,21 +48,21 @@ public section
 
 namespace Polynomial
 
-/-- Rabin's irreducibility conditions: `f` is monic of positive degree `n`, divides
-`X ^ q ^ n - X`, and is coprime to `X ^ q ^ (n / s) - X` for every prime `s ∣ n`. -/
+/-- Rabin's irreducibility conditions: {lean}`f` is monic of positive degree $`n`, divides
+$`X^{q^n} - X`, and is coprime to $`X^{q^{n / s}} - X` for every prime $`s \mid n`. -/
 structure RabinCriterion {F : Type*} [Field F] [Finite F] (f : F[X]) : Prop where
   /-- The polynomial is monic. -/
   monic : f.Monic
   /-- The polynomial has positive degree. -/
   natDegree_pos : 0 < f.natDegree
-  /-- The polynomial divides `X ^ q ^ n - X`. -/
+  /-- The polynomial divides $`X^{q^n} - X`. -/
   dvd_frobenius : f ∣ X ^ (Nat.card F ^ f.natDegree) - X
-  /-- The polynomial is coprime to `X ^ q ^ (n / s) - X` for every prime `s ∣ n`. -/
+  /-- The polynomial is coprime to $`X^{q^{n / s}} - X` for every prime $`s \mid n`. -/
   coprime : ∀ s ∈ f.natDegree.primeFactors,
     IsCoprime (X ^ (Nat.card F ^ (f.natDegree / s)) - X) f
 
-/-- **Rabin's irreducibility criterion.** A monic polynomial over a finite field satisfies
-`RabinCriterion` exactly when it is irreducible. -/
+/-- *Rabin's irreducibility criterion.* A monic polynomial over a finite field satisfies
+{name}`RabinCriterion` exactly when it is irreducible. -/
 theorem rabin_iff_irreducible {F : Type*} [Field F] [Finite F] (f : F[X]) (hf : f.Monic) :
     RabinCriterion f ↔ Irreducible f := by
   constructor
@@ -95,7 +98,7 @@ example : RabinCriterion (X ^ 2 + X + 1 : (ZMod 2)[X]) := by
 example {F : Type*} [Field F] [Finite F] (a : F) : RabinCriterion (X - C a) :=
   (rabin_iff_irreducible _ (monic_X_sub_C a)).2 (irreducible_X_sub_C a)
 
-/-- `5` is prime, so `ZMod 5` is a field. -/
+/-- $`5` is prime, so {lean}`ZMod 5` is a field. -/
 private local instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 
 /-- Over `ZMod 5`, `X ^ 2 + 1` fails: it divides `X ^ 5 - X = (X ^ 2 + 1) * (X ^ 3 - X)`, so it is

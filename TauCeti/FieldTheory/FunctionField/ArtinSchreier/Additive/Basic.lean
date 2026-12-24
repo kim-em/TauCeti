@@ -11,34 +11,38 @@ public import TauCeti.FieldTheory.FunctionField.Place.Basic
 import TauCeti.FieldTheory.FunctionField.ConstantExtension.Unramified
 import TauCeti.FieldTheory.FunctionField.Place.Extension.ArtinSchreier.Additive
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary abelian Artin–Schreier extensions of function fields
 
-Let `F / k` be an algebraic function field, `V` a finite additive subgroup of `F` consisting of
-constants, with additive polynomial `a_V = ∏_{c ∈ V} (X - c)`, and `F' = F(y)` with
-`a_V (y) = u`. In characteristic `p` every separable additive polynomial
-`a (T) = a_n T ^ (p ^ n) + ⋯ + a_0 T` with all its roots in the constant field is `a_n · a_V`
-for its group of roots `V`, so these are the extensions of Stichtenoth's Proposition 3.7.10.
+Let $`F / k` be an algebraic function field, $`V` a finite additive subgroup of $`F` consisting of
+constants, with additive polynomial $`a_V = \prod_{c \in V} (X - c)`, and $`F' = F(y)` with
+$`a_V (y) = u`. In characteristic $`p` every separable additive polynomial
+$`a (T) = a_n T^{p^n} + \cdots + a_0 T` with all its roots in the constant field is $`a_n \cdot a_V`
+for its group of roots $`V`, so these are the extensions of Stichtenoth's Proposition 3.7.10.
 
-Suppose some place `P` of `F` has a representative `u - a_V (w)`, `w ∈ F`, with a pole of order
-prime to `|V|`; in characteristic `p` this means prime to `p`. Then:
+Suppose some place $`P` of $`F` has a representative $`u - a_V (w)`, $`w \in F`, with a pole of
+order prime to $`|V|`; in characteristic $`p` this means prime to $`p`. Then:
 
-* `[F' : F] = |V|`, so `F' / F` is Galois with group `V`
-  (`TauCeti.finrank_eq_card_of_exists_reduced_additivePolynomial_pole`, with
-  `AddSubgroup.artinSchreierAutEquiv`). This is part (a) of Proposition 3.7.10.
-* If `k` is the exact constant field of `F`, it is also the exact constant field of `F'`
-  (`TauCeti.isIntegrallyClosedIn_of_exists_reduced_additivePolynomial_pole`). This is part (b).
+* $`[F' : F] = |V|`, so $`F' / F` is Galois with group $`V`
+  ({forward}`TauCeti.finrank_eq_card_of_exists_reduced_additivePolynomial_pole`, with
+  {name}`AddSubgroup.artinSchreierAutEquiv`). This is part (a) of Proposition 3.7.10.
+* If $`k` is the exact constant field of $`F`, it is also the exact constant field of $`F'`
+  ({forward}`TauCeti.isIntegrallyClosedIn_of_exists_reduced_additivePolynomial_pole`). This is part
+  (b).
 
-Both follow from the total ramification of the places above `P`
-(`TauCeti.Place.isTotallyRamified_of_exists_reduced_additivePolynomial_pole`). The reduced
-representative `w` is an explicit hypothesis of these results. The different divisor and the
+Both follow from the total ramification of the places above $`P`
+({name}`TauCeti.Place.isTotallyRamified_of_exists_reduced_additivePolynomial_pole`). The reduced
+representative $`w` is an explicit hypothesis of these results. The different divisor and the
 genus formula, parts (c)-(e), are in
-`TauCeti.FieldTheory.FunctionField.ArtinSchreier.Additive.Genus`.
+{module -checked}`TauCeti.FieldTheory.FunctionField.ArtinSchreier.Additive.Genus`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.10.
 -/
 
@@ -53,10 +57,10 @@ variable {k : Type*} {F : Type*} {F' : Type*} [Field k] [Field F] [Field F']
 variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable (V : AddSubgroup F) [Fintype V]
 
-/-- **The degree of an elementary abelian Artin–Schreier extension** (Stichtenoth,
-Proposition 3.7.10(a)). If `V` consists of constants and, at some place `P` of `F`, a
-representative `u - a_V (w)` has a pole of order prime to `|V|`, then `[F(y) : F] = |V|`; by
-`AddSubgroup.artinSchreierAutEquiv` the Galois group of `F(y) / F` is then `V`. -/
+/-- *The degree of an elementary abelian Artin–Schreier extension* (Stichtenoth, Proposition
+3.7.10(a)). If {lean}`V` consists of constants and, at some place {lean}`P` of {lean}`F`, a
+representative $`u - a_V (w)` has a pole of order prime to $`|V|`, then $`[F(y) : F] = |V|`; by
+{name}`AddSubgroup.artinSchreierAutEquiv` the Galois group of $`F(y) / F` is then {lean}`V`. -/
 theorem finrank_eq_card_of_exists_reduced_additivePolynomial_pole
     (hF : IsFunctionField k F) (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : aeval y V.additivePolynomial = algebraMap F F' u) (P : Place k F)
@@ -69,10 +73,10 @@ theorem finrank_eq_card_of_exists_reduced_additivePolynomial_pole
   exact Place.finrank_eq_card_of_exists_reduced_additivePolynomial_pole k F V hV hgen hy
     (P' := P') hpole
 
-/-- **Exactness of the constants of an elementary abelian Artin–Schreier extension**
-(Stichtenoth, Proposition 3.7.10(b)). If `k` is the exact constant field of `F`, `V` consists of
-constants, and at some place a representative `u - a_V (w)` has a pole of order prime to `|V|`,
-then `k` is the exact constant field of `F(y)`. -/
+/-- *Exactness of the constants of an elementary abelian Artin–Schreier extension* (Stichtenoth,
+Proposition 3.7.10(b)). If {lean}`k` is the exact constant field of {lean}`F`, {lean}`V` consists of
+constants, and at some place a representative $`u - a_V (w)` has a pole of order prime to $`|V|`,
+then {lean}`k` is the exact constant field of $`F(y)`. -/
 theorem isIntegrallyClosedIn_of_exists_reduced_additivePolynomial_pole
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (hV : ∀ c ∈ V, IsAlgebraic k c)
     {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤) (hy : aeval y V.additivePolynomial = algebraMap F F' u)

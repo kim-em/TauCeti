@@ -9,73 +9,79 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import TauCeti.FieldTheory.FunctionField.Place.Approximation
 public import TauCeti.FieldTheory.FunctionField.Place.Degree
 public import TauCeti.RingTheory.Valuation.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zeros of a function of an algebraic function field are few
 
-A nonzero element `x` of a function field `F / k` has, at every place `P`, an order `ord_P x`,
-and the places where that order is nonzero are the zeros and the poles of `x`. This file proves
-that a function has only finitely many of each, and quantifies the statement: the zeros of `x`,
-counted with multiplicity `ord_P x` and weighted by the residue degree `deg P`, number at most
-`[F : k(x)]`. This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed. (GTM 254),
-Proposition 1.3.3 and Corollary 1.3.4.
+A nonzero element $`x` of a function field $`F / k` has, at every place $`P`, an order
+$`\operatorname{ord}_P x`, and the places where that order is nonzero are the zeros and the poles of
+$`x`. This file proves that a function has only finitely many of each, and quantifies the statement:
+the zeros of $`x`, counted with multiplicity $`\operatorname{ord}_P x` and weighted by the residue
+degree $`\deg P`, number at most $`[F : k(x)]`. This is Stichtenoth, _Algebraic Function Fields and
+Codes_, 2nd ed. (GTM 254), Proposition 1.3.3 and Corollary 1.3.4.
 
-The finiteness statement is what makes the divisor theory possible at all: without it the
-principal divisor `div x = ∑_P ord_P x · P` of a function is not a finitely supported formal sum
-and does not lie in `Place k F →₀ ℤ`.
+The finiteness statement is what makes the divisor theory possible at all: without it the principal
+divisor $`\operatorname{div} x = \sum_P \operatorname{ord}_P x \cdot P` of a function is not a
+finitely supported formal sum and does not lie in the finitely supported functions from the places
+of $`F / k` to $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.Place.sum_ord_mul_degree_le_finrank`: **Stichtenoth, Proposition 1.3.3**. For any
-  finite set `S` of places at which `x` has positive order,
-  `∑ P ∈ S, ord_P x · deg P ≤ [F : k(x)]`.
-* `TauCeti.Place.card_le_finrank_of_forall_ord_pos`: in particular `x` has at most `[F : k(x)]`
-  zeros.
-* `TauCeti.Place.finite_setOf_ord_pos_of_finiteDimensional`: finiteness of the zeros when
-  `F / k(x)` is finite-dimensional.
-* `TauCeti.Place.finite_setOf_ord_pos`, `TauCeti.Place.finite_setOf_ord_neg` and
-  `TauCeti.Place.finite_setOf_ord_ne_zero`: **Stichtenoth, Corollary 1.3.4**. Every element of
-  an algebraic function field has finitely many zeros and finitely many poles. Each of the
-  three is a statement about the totalized order function `ord_P`, and so is stated for every
-  `x : F`: for `x ≠ 0` it is Corollary 1.3.4 as Stichtenoth states it, while at `x = 0` the
-  junk value `ord_P 0 = 0` makes all three sets empty and the statement degenerate.
+* {forward}`TauCeti.Place.sum_ord_mul_degree_le_finrank`: *Stichtenoth, Proposition 1.3.3*. For any
+  finite set $`S` of places at which $`x` has positive order,
+  $`\sum_{P \in S} \operatorname{ord}_P x \cdot \deg P \le [F : k(x)]`.
+* {forward}`TauCeti.Place.card_le_finrank_of_forall_ord_pos`: in particular $`x` has at most
+  $`[F : k(x)]` zeros.
+* {forward}`TauCeti.Place.finite_setOf_ord_pos_of_finiteDimensional`: finiteness of the zeros when
+  $`F / k(x)` is finite-dimensional.
+* {forward}`TauCeti.Place.finite_setOf_ord_pos`, {forward}`TauCeti.Place.finite_setOf_ord_neg` and
+  {forward}`TauCeti.Place.finite_setOf_ord_ne_zero`: *Stichtenoth, Corollary 1.3.4*. Every element
+  of an algebraic function field has finitely many zeros and finitely many poles. Each of the three
+  is a statement about the totalized order function $`\operatorname{ord}_P`, and so is stated for
+  every $`x : F`: for $`x \ne 0` it is Corollary 1.3.4 as Stichtenoth states it, while at $`x = 0`
+  the junk value $`\operatorname{ord}_P 0 = 0` makes all three sets empty and the statement
+  degenerate.
 
 ## Implementation notes
 
-Proposition 1.3.3 is proved exactly as in Stichtenoth, by exhibiting `∑ P ∈ S, ord_P x · deg P`
-elements of `F` that are linearly independent over `k(x)`. For each place `P` of `S` choose
+Proposition 1.3.3 is proved exactly as in Stichtenoth, by exhibiting
+$`\sum_{P \in S} \operatorname{ord}_P x \cdot \deg P` elements of $`F` that are linearly independent
+over $`k(x)`. For each place $`P` of $`S` choose
 
-* a uniformizer `t_P` (`TauCeti.Place.exists_ord_eq_one_and_forall_mem_ord_eq_zero`) which is a
-  unit at every other place of `S`, and
-* lifts `u_{P,j}` of a `k`-basis of the residue field `F_P`
-  (`TauCeti.Place.exists_residue_eq_and_forall_mem_ord_eq`) whose order at every other place
-  `Q` of `S` is at least `ord_Q x`;
+* a uniformizer $`t_P` ({name}`TauCeti.Place.exists_ord_eq_one_and_forall_mem_ord_eq_zero`) which is
+  a unit at every other place of $`S`, and
+* lifts $`u_{P,j}` of a $`k`-basis of the residue field $`F_P`
+  ({name}`TauCeti.Place.exists_residue_eq_and_forall_mem_ord_eq`) whose order at every other place
+  $`Q` of $`S` is at least $`\operatorname{ord}_Q x`;
 
-the family is then `u_{P,j} · t_P ^ a` for `0 ≤ a < ord_P x`. Both choices are weak
-approximation, and both are what make the places of `S` interact: a relation among the family
-is grouped by place, and the group belonging to one place `P₀` is seen to have order exactly
-`a₀ < ord_{P₀} x` at `P₀`, where `a₀` is the least exponent surviving the clearing of a common
-factor `x`, while every other group has order at least `ord_{P₀} x` there. The two are
-incompatible, so no relation exists.
+the family is then $`u_{P,j} \cdot t_P^a` for $`0 \le a < \operatorname{ord}_P x`. Both choices are
+weak approximation, and both are what make the places of $`S` interact: a relation among the family
+is grouped by place, and the group belonging to one place $`P_0` is seen to have order exactly
+$`a_0 < \operatorname{ord}_{P_0} x` at $`P_0`, where $`a_0` is the least exponent surviving the
+clearing of a common factor $`x`, while every other group has order at least
+$`\operatorname{ord}_{P_0} x` there. The two are incompatible, so no relation exists.
 
-As in `TauCeti.FieldTheory.FunctionField.Place.Degree`, the relation is taken over the
-polynomial subalgebra `k[x] = Algebra.adjoin k {x}` and upgraded by
-`LinearIndependent.iff_fractionRing`; the common power of `x` is cleared by
-`TauCeti.Polynomial.exists_polynomial_relation_of_sum_smul_eq_zero`. Orders are compared in the
-multiplicative form `P.valuation`, which is free of the junk value `ord_P 0 = 0`, so no term of a
-sum has to be proved nonzero.
+As in {module}`TauCeti.FieldTheory.FunctionField.Place.Degree`, the relation is taken over the
+polynomial subalgebra $`k[x]`, the {name}`Algebra.adjoin` of $`\{x\}` over $`k`, and upgraded by
+{name}`LinearIndependent.iff_fractionRing`; the common power of $`x` is cleared by
+{name}`TauCeti.Polynomial.exists_polynomial_relation_of_sum_smul_eq_zero`. Orders are compared in
+the multiplicative form {name}`TauCeti.Place.valuation` of $`P`, which is free of the junk value
+$`\operatorname{ord}_P 0 = 0`, so no term of a sum has to be proved nonzero.
 
 ## Provenance
 
 The mathematics is Stichtenoth's and the Lean development is independent. The separate
-`vaca22/riemann-roch-function-fields` project (Guanghao Li, Apache-2.0) carries a complete
-function-field Riemann–Roch development by the same Stichtenoth route; no code is copied or
-adapted from it here. In particular, this file uses Tau Ceti's normalized-`ℤᵐ⁰`-valuation
-`TauCeti.Place` API.
+[vaca22/riemann-roch-function-fields](https://github.com/vaca22/riemann-roch-function-fields)
+project (Guanghao Li, Apache-2.0) carries a complete function-field Riemann–Roch development by the
+same Stichtenoth route; no code is copied or adapted from it here. In particular, this file uses Tau
+Ceti's normalized-$`\mathbb{Z}^{m0}`-valuation {name}`TauCeti.Place` API.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.3.3 and Corollary 1.3.4.
 -/
 
@@ -99,13 +105,16 @@ variable {P : Place k F}
 
 /-! ### The order of a two-parameter polynomial combination at a single place
 
-The local computation of Stichtenoth's Proposition 1.3.3 is `valuation_sum_eq_exp_neg`: the
-value of `P` on `∑ a, ∑ j, p_{a,j}(x) · u_j · t ^ a` when `P` is the place the family belongs to.
-The lemma `valuation_sum_le` gives a general bound on this combination. The auxiliary lemmas
-compute the value of `t ^ a` and bound the value of a single block `∑ j, c_j(x) · u_j`. -/
+The local computation of Stichtenoth's Proposition 1.3.3 is
+{forward}`TauCeti.Place.valuation_sum_eq_exp_neg`: the value of $`P` on
+$`\sum_a \sum_j p_{a,j}(x) \cdot u_j \cdot t^a` when $`P` is the place the family belongs to. The
+lemma {forward}`TauCeti.Place.valuation_sum_le` gives a general bound on this combination. The
+auxiliary lemmas compute the value of $`t^a` and bound the value of a single block
+$`\sum_j c_j(x) \cdot u_j`. -/
 
-/-- A crude bound: if `x` and `t` are integral at `P` and every `u j` has value at most `γ`,
-then so does any polynomial combination `∑ a, ∑ j, p_{a,j}(x) · u_j · t ^ a`. -/
+/-- A crude bound: if {lean}`x` and {lean}`t` are integral at {lean}`P` and every $`u_j` has value
+at most {lean}`γ`, then so does any polynomial combination
+$`\sum_a \sum_j p_{a,j}(x) \cdot u_j \cdot t^a`. -/
 private theorem valuation_sum_le {x t : F} (hx : x ∈ P.integers) (ht : P.valuation t ≤ 1)
     {E N : ℕ} {u : Fin N → F} {γ : ℤᵐ⁰} (hu : ∀ j, P.valuation (u j) ≤ γ)
     (q : Fin E → Fin N → k[X]) :
@@ -120,13 +129,14 @@ private theorem valuation_sum_le {x t : F} (hx : x ∈ P.integers) (ht : P.valua
     _ ≤ 1 * (γ * 1) := mul_le_mul' h1 (mul_le_mul' (hu j) (pow_le_one ht _))
     _ = γ := by rw [mul_one, one_mul]
 
-/-- A prime element `t` at `P` has `P.valuation (t ^ a) = exp (-a)`. -/
+/-- A prime element {lean}`t` at {lean}`P` has
+{lean}`P.valuation (t ^ a) = WithZero.exp (-(a : ℤ))`. -/
 private theorem valuation_pow_eq_exp_neg {t : F} (ht : P.ord t = 1) (a : ℕ) :
     P.valuation (t ^ a) = WithZero.exp (-(a : ℤ)) := by
   have ht0 : t ≠ 0 := by rintro rfl; simp at ht
   rw [P.valuation_eq_exp_neg_ord (pow_ne_zero a ht0), P.ord_pow, ht, mul_one]
 
-/-- A `k[X]`-combination of integral elements, evaluated at an integral `x`, is integral. -/
+/-- A $`k[X]`-combination of integral elements, evaluated at an integral {lean}`x`, is integral. -/
 private theorem valuation_sum_aeval_mul_le_one {x : F} (hx : x ∈ P.integers) {N : ℕ}
     {u : Fin N → F} (humem : ∀ j, u j ∈ P.integers) (c : Fin N → k[X]) :
     P.valuation (∑ j, aeval x (c j) * u j) ≤ 1 := by
@@ -136,8 +146,10 @@ private theorem valuation_sum_aeval_mul_le_one {x : F} (hx : x ∈ P.integers) {
     (fun c ↦ P.mem_integers_iff.mp (P.algebraMap_mem_integers c)) (P.mem_integers_iff.mp hx) _)
     (P.mem_integers_iff.mp (humem j))
 
-/-- If `x` has positive order at `P` and every coefficient `c j` has constant term zero, then the
-combination `∑ j, c_j(x) · u_j` of integral elements has value at most that of `x`. -/
+/-- If {lean}`x` has positive order at {lean}`P` and every coefficient $`c_j` has constant term
+zero, then the combination $`\sum_j c_j(x) \cdot u_j` of integral elements has value at most that of
+{lean}`x`.
+-/
 private theorem valuation_sum_aeval_mul_le_of_coeff_zero {x : F} (hx : 0 < P.ord x) {N : ℕ}
     {u : Fin N → F} (humem : ∀ j, u j ∈ P.integers) (c : Fin N → k[X])
     (hc : ∀ j, (c j).coeff 0 = 0) :
@@ -155,9 +167,9 @@ private theorem valuation_sum_aeval_mul_le_of_coeff_zero {x : F} (hx : 0 < P.ord
           (P.mem_integers_iff.mp hxmem) q')) (P.mem_integers_iff.mp (humem j))
     _ = WithZero.exp (-P.ord x) := by rw [mul_one, mul_one]
 
-/-- If `x` has positive order at `P`, the residues of the integral elements `u j` are linearly
-independent over `k` and some coefficient `c j` has nonzero constant term, then the combination
-`∑ j, c_j(x) · u_j` is a unit at `P`. -/
+/-- If {lean}`x` has positive order at {lean}`P`, the residues of the integral elements $`u_j` are
+linearly independent over {lean}`k` and some coefficient $`c_j` has nonzero constant term, then the
+combination $`\sum_j c_j(x) \cdot u_j` is a unit at {lean}`P`. -/
 private theorem valuation_sum_aeval_mul_eq_one {x : F} (hx : 0 < P.ord x) {N : ℕ} {u : Fin N → F}
     (humem : ∀ j, u j ∈ P.integers)
     (hu : LinearIndependent k fun j ↦ IsLocalRing.residue P.integers ⟨u j, humem j⟩)
@@ -187,16 +199,17 @@ private theorem valuation_sum_aeval_mul_eq_one {x : F} (hx : 0 < P.ord x) {N : �
   exact P.isUnit_iff_valuation_eq_one.mp
     (by_contra fun h ↦ hresYne ((IsLocalRing.residue_eq_zero_iff Y).mpr h))
 
-/-- **The local computation of Stichtenoth, Proposition 1.3.3.** Let `x` have positive order at
-`P`, let `t` be a prime element at `P`, and let `u_1, …, u_N` be elements of `𝒪_P` whose
-residues are linearly independent over `k`. Given coefficients `q a j ∈ k[X]`, let `A` be the
-least exponent `a` at which some `q a j` has a nonzero constant term, and assume
-`A < ord_P x`. Then the polynomial combination `∑ a, ∑ j, q_{a,j}(x) · u_j · t ^ a` has order
-exactly `A` at `P`.
+/-- *The local computation of Stichtenoth, Proposition 1.3.3.* Let {lean}`x` have positive order at
+{lean}`P`, let {lean}`t` be a prime element at {lean}`P`, and let $`u_1, \ldots, u_N` be elements of
+$`\mathcal{O}_P` whose residues are linearly independent over {lean}`k`. Given coefficients
+$`q a j \in k[X]`, let {lean}`A` be the least exponent $`a` at which some $`q_{a,j}` has a nonzero
+constant term, and assume $`A < \operatorname{ord}_P x`. Then the polynomial combination
+$`\sum_a \sum_j q_{a,j}(x) \cdot u_j \cdot t^a` has order exactly {lean}`A` at {lean}`P`.
 
-The point is that the exponents below `A` contribute a factor `x`, hence order at least
-`ord_P x > A`, the exponents above `A` contribute order at least `a > A` through `t ^ a`, and
-the exponent `A` itself contributes exactly `A` because the residues are independent. -/
+The point is that the exponents below {lean}`A` contribute a factor {lean}`x`, hence order at least
+$`\operatorname{ord}_P x > A`, the exponents above {lean}`A` contribute order at least $`a > A`
+through $`t^a`, and the exponent {lean}`A` itself contributes exactly {lean}`A` because the residues
+are independent. -/
 private theorem valuation_sum_eq_exp_neg {x t : F} (hx : 0 < P.ord x) (ht : P.ord t = 1)
     {E N : ℕ} {u : Fin N → F} (humem : ∀ j, u j ∈ P.integers)
     (hu : LinearIndependent k fun j ↦ IsLocalRing.residue P.integers ⟨u j, humem j⟩)
@@ -243,9 +256,9 @@ private theorem valuation_sum_eq_exp_neg {x t : F} (hx : 0 < P.ord x) (ht : P.or
 
 /-! ### Proposition 1.3.3 -/
 
-/-- If `x` has positive order at `Q`, `t` has order zero and every `u j` is nonzero of the same
-order as `x`, then any polynomial combination `∑ a, ∑ j, p_{a,j}(x) · u_j · t ^ a` has value at
-most that of `x`. -/
+/-- If {lean}`x` has positive order at {lean}`Q`, {lean}`t` has order zero and every $`u_j` is
+nonzero of the same order as {lean}`x`, then any polynomial combination
+$`\sum_a \sum_j p_{a,j}(x) \cdot u_j \cdot t^a` has value at most that of {lean}`x`. -/
 private theorem valuation_sum_le_exp_neg_ord {Q : Place k F} {x t : F} (hx : 0 < Q.ord x)
     (ht : Q.ord t = 0) {E N : ℕ} {u : Fin N → F} (hu0 : ∀ j, u j ≠ 0)
     (hu : ∀ j, Q.ord (u j) = Q.ord x) (q : Fin E → Fin N → k[X]) :
@@ -257,11 +270,12 @@ private theorem valuation_sum_le_exp_neg_ord {Q : Place k F} {x t : F} (hx : 0 <
   · intro j
     rw [Q.valuation_eq_exp_neg_ord (hu0 j), hu j]
 
-/-- **The products `u P j * t P ^ a` are linearly independent over `k⟮x⟯`.** Given
-uniformizers `t P` at each place of `S` that are units at the other places of `S`, and lifts
-`u P j` of a `k`-basis of each residue field that are as small as `x` at the other places, the
-products `u P j * t P ^ a` for `a < ord_P x` form a `k⟮x⟯`-linearly independent family. This is
-the content of Stichtenoth, Proposition 1.3.3; counting the family is all that remains. -/
+/-- *The products $`u(P, j) \cdot t(P)^a` are linearly independent over {lean}`k⟮x⟯`.* Given
+uniformizers $`t(P)` at each place of {lean}`S` that are units at the other places of {lean}`S`, and
+lifts $`u(P, j)` of a {lean}`k`-basis of each residue field that are as small as {lean}`x` at the
+other places, the products $`u(P, j) \cdot t(P)^a` for $`a < \operatorname{ord}_P x` form a
+{lean}`k⟮x⟯`-linearly independent family. This is the content of Stichtenoth, Proposition 1.3.3;
+counting the family is all that remains. -/
 private theorem linearIndependent_mul_pow_of_linearIndependent_residue {x : F}
     {S : Finset (Place k F)} (hS : ∀ P ∈ S, 0 < P.ord x)
     {t : {P : Place k F // P ∈ S} → F}
@@ -363,10 +377,10 @@ private theorem sum_toNat_mul_finrank_le {x : F} [FiniteDimensional k⟮x⟯ F]
   rwa [Finset.sum_coe_sort S
     (fun P ↦ (P.ord x).toNat * Module.finrank k P.ResidueField)] at hcard
 
-/-- **Stichtenoth, Proposition 1.3.3**: the zeros of `x`, counted with multiplicity and weighted
-by their residue degrees, number at most `[F : k(x)]`. The statement is for an arbitrary finite
-set `S` of zeros of `x`; that there are only finitely many of them is the corollary
-`TauCeti.Place.finite_setOf_ord_pos`. -/
+/-- *Stichtenoth, Proposition 1.3.3*: the zeros of {lean}`x`, counted with multiplicity and weighted
+by their residue degrees, number at most $`[F : k(x)]`. The statement is for an arbitrary finite
+set {lean}`S` of zeros of {lean}`x`; that there are only finitely many of them is the corollary
+{forward}`TauCeti.Place.finite_setOf_ord_pos`. -/
 theorem sum_ord_mul_degree_le_finrank {x : F} [FiniteDimensional k⟮x⟯ F]
     {S : Finset (Place k F)} (hS : ∀ P ∈ S, 0 < P.ord x) :
     ∑ P ∈ S, P.ord x * (P.degree : ℤ) ≤ (Module.finrank k⟮x⟯ F : ℤ) := by
@@ -378,8 +392,8 @@ theorem sum_ord_mul_degree_le_finrank {x : F} [FiniteDimensional k⟮x⟯ F]
           rw [Int.toNat_of_nonneg (hS P hP).le, P.degree_eq_finrank]
     _ ≤ (Module.finrank k⟮x⟯ F : ℤ) := by exact_mod_cast key
 
-/-- A function of a function field has at most `[F : k(x)]` zeros: the degree-weighted count of
-`TauCeti.Place.sum_ord_mul_degree_le_finrank`, read with every weight replaced by `1`. -/
+/-- A function of a function field has at most $`[F : k(x)]` zeros: the degree-weighted count of
+{name}`TauCeti.Place.sum_ord_mul_degree_le_finrank`, read with every weight replaced by $`1`. -/
 theorem card_le_finrank_of_forall_ord_pos {x : F} [FiniteDimensional k⟮x⟯ F]
     {S : Finset (Place k F)} (hS : ∀ P ∈ S, 0 < P.ord x) :
     S.card ≤ Module.finrank k⟮x⟯ F := by
@@ -396,9 +410,9 @@ theorem card_le_finrank_of_forall_ord_pos {x : F} [FiniteDimensional k⟮x⟯ F]
 
 /-! ### Corollary 1.3.4: the zeros and the poles are finite in number -/
 
-/-- The places at which `x` has positive order are finite in number whenever `F / k(x)` is
-finite-dimensional. For `x ≠ 0` these places are the zeros of `x`; at `x = 0` the set is empty,
-by the junk value `ord_P 0 = 0`. -/
+/-- The places at which {lean}`x` has positive order are finite in number whenever $`F / k(x)` is
+finite-dimensional. For $`x \ne 0` these places are the zeros of {lean}`x`; at $`x = 0` the set is
+empty, by the junk value $`\operatorname{ord}_P 0 = 0`. -/
 theorem finite_setOf_ord_pos_of_finiteDimensional {x : F} [FiniteDimensional k⟮x⟯ F] :
     {P : Place k F | 0 < P.ord x}.Finite := by
   rw [← Set.not_infinite]
@@ -407,11 +421,11 @@ theorem finite_setOf_ord_pos_of_finiteDimensional {x : F} [FiniteDimensional k�
   have := card_le_finrank_of_forall_ord_pos (S := T) fun P hP ↦ hTsub hP
   omega
 
-/-- **Stichtenoth, Corollary 1.3.4**: an element of an algebraic function field has only
-finitely many zeros. The set is the support of the totalized order function `ord_P` on the
-positive side, so the statement holds for every `x : F`; it is Corollary 1.3.4 for `x ≠ 0`,
-while at `x = 0` the junk value `ord_P 0 = 0` empties it, the zero function having in truth a
-zero at every place. -/
+/-- *Stichtenoth, Corollary 1.3.4*: an element of an algebraic function field has only finitely many
+zeros. The set is the support of the totalized order function $`\operatorname{ord}_P` on the
+positive side, so the statement holds for every $`x : F`; it is Corollary 1.3.4 for $`x \ne 0`,
+while at $`x = 0` the junk value $`\operatorname{ord}_P 0 = 0` empties it, the zero function having
+in truth a zero at every place. -/
 theorem finite_setOf_ord_pos (hF : IsFunctionField k F) (x : F) :
     {P : Place k F | 0 < P.ord x}.Finite := by
   by_cases hx : IsAlgebraic k x
@@ -424,21 +438,22 @@ theorem finite_setOf_ord_pos (hF : IsFunctionField k F) (x : F) :
   · let _ := hF.finiteDimensional_adjoin (y := x) hx
     exact finite_setOf_ord_pos_of_finiteDimensional (x := x)
 
-/-- **Stichtenoth, Corollary 1.3.4**: an element of an algebraic function field has only
-finitely many poles. A pole of `x` is a zero of `x⁻¹`. As for the zeros, the set is a side of
-the support of the totalized `ord_P` and the statement is Corollary 1.3.4 for `x ≠ 0`; at
-`x = 0`, where `ord_P 0 = 0`, it is empty, as the zero function indeed has no pole. -/
+/-- *Stichtenoth, Corollary 1.3.4*: an element of an algebraic function field has only finitely many
+poles. A pole of {lean}`x` is a zero of $`x^{-1}`. As for the zeros, the set is a side of the
+support of the totalized $`\operatorname{ord}_P` and the statement is Corollary 1.3.4 for
+$`x \ne 0`; at $`x = 0`, where $`\operatorname{ord}_P 0 = 0`, it is empty, as the zero function
+indeed has no pole. -/
 theorem finite_setOf_ord_neg (hF : IsFunctionField k F) (x : F) :
     {P : Place k F | P.ord x < 0}.Finite := by
   refine (finite_setOf_ord_pos hF x⁻¹).subset fun P hP ↦ ?_
   simp only [Set.mem_ofPred_eq, P.ord_inv] at hP ⊢
   omega
 
-/-- **Stichtenoth, Corollary 1.3.4**: the places at which an element of an algebraic function
-field has nonzero order are finite in number. This is the finiteness that makes the principal
-divisor `div x = ∑_P ord_P x · P` of a nonzero `x` a finitely supported formal sum; `0` has no
-principal divisor, and the statement at `x = 0` is the degenerate one that the junk value
-`ord_P 0 = 0` has empty support. -/
+/-- *Stichtenoth, Corollary 1.3.4*: the places at which an element of an algebraic function field
+has nonzero order are finite in number. This is the finiteness that makes the principal divisor
+$`\operatorname{div} x = \sum_P \operatorname{ord}_P x \cdot P` of a nonzero {lean}`x` a finitely
+supported formal sum; $`0` has no principal divisor, and the statement at $`x = 0` is the degenerate
+one that the junk value $`\operatorname{ord}_P 0 = 0` has empty support. -/
 theorem finite_setOf_ord_ne_zero (hF : IsFunctionField k F) (x : F) :
     {P : Place k F | P.ord x ≠ 0}.Finite := by
   refine ((finite_setOf_ord_pos hF x).union (finite_setOf_ord_neg hF x)).subset fun P hP ↦ ?_

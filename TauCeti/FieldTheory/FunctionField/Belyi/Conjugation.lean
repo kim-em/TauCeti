@@ -12,30 +12,35 @@ public import TauCeti.FieldTheory.RatFunc.Map
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Equiv
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois conjugation of algebraic Belyi pairs
 
-Let `σ : k ≃+* k'` be an isomorphism of fields of characteristic zero, for instance an element of
-the absolute Galois group of `ℚ` acting on an algebraic closure. The conjugate of an algebraic
-Belyi pair `F / k(t)` along `σ` is the same field `F`, with its structure maps from `k` and from
-`k(t)` precomposed with `σ⁻¹` and with the coefficient map of `σ⁻¹`, and with the same
-distinguished function `t`. This is the function-field form of base change of a Belyi map along
-`σ`. Here a conjugate is described by any field `F'` over `k'(t)` together with a ring isomorphism
-`τ : F ≃+* F'` carrying `k(t)` onto `k'(t)` by the coefficient map `RatFunc.mapRingEquiv σ`; for
-the conjugate structure on `F` itself, `τ` is the identity.
+Let $`\sigma : k \simeq_{+*} k'` be an isomorphism of fields of characteristic zero, for instance an
+element of the absolute Galois group of $`\mathbb{Q}` acting on an algebraic closure. The conjugate
+of an algebraic Belyi pair $`F / k(t)` along $`\sigma` is the same field $`F`, with its structure
+maps from $`k` and from $`k(t)` precomposed with $`\sigma^{-1}` and with the coefficient map of
+$`\sigma^{-1}`, and with the same distinguished function $`t`. This is the function-field form of
+base change of a Belyi map along $`\sigma`. Here a conjugate is described by any field $`F'` over
+$`k'(t)` together with a ring isomorphism $`\tau : F \simeq_{+*} F'` carrying $`k(t)` onto $`k'(t)`
+by the coefficient map {name (full := TauCeti.RatFunc.mapRingEquiv)}`RatFunc.mapRingEquiv` of
+$`\sigma`; for the conjugate structure on $`F` itself, $`\tau` is the identity.
 
-The coefficient map fixes `t` and `t - 1`, so the bijection it induces between the places of
-`k(t)` and those of `k'(t)` fixes each of the three marked places `t = 0`, `t = 1` and `t = ∞`
-(`TauCeti.Place.equivOfRingEquiv_mapRingEquiv_markedPlace`); the marked places are
-`k`-rational, which is why conjugation preserves them. Consequently conjugation carries algebraic
-Belyi pairs to algebraic Belyi pairs (`TauCeti.IsAlgebraicBelyiPair.of_mapRingEquiv`) of the same
-degree by `Algebra.finrank_eq_of_equiv_equiv`. For each `i`, the equivalence `τ` carries the places
-of `F` over the marked place numbered `i` bijectively onto the places of `F'` over that place
-(`TauCeti.Place.restrict_equivOfRingEquiv_eq_markedPlace_iff`), with the same ramification indices
-(`TauCeti.Place.ramificationIdx_equivOfRingEquiv_of_comm`) and residue degrees
-(`TauCeti.Place.degree_equivOfRingEquiv`), so the local data `(e, f)` over each marked place are
-unchanged (`TauCeti.Place.localData_markedPlace_of_mapRingEquiv`).
+The coefficient map fixes $`t` and $`t - 1`, so the bijection it induces between the places of
+$`k(t)` and those of $`k'(t)` fixes each of the three marked places $`t = 0`, $`t = 1` and
+$`t = \infty` ({forward}`TauCeti.Place.equivOfRingEquiv_mapRingEquiv_markedPlace`); the marked
+places are $`k`-rational, which is why conjugation preserves them. Consequently conjugation carries
+algebraic Belyi pairs to algebraic Belyi pairs
+({forward}`TauCeti.IsAlgebraicBelyiPair.of_mapRingEquiv`) of the same degree by
+{name}`Algebra.finrank_eq_of_equiv_equiv`. For each $`i`, the equivalence $`\tau` carries the places
+of $`F` over the marked place numbered $`i` bijectively onto the places of $`F'` over that place
+({forward}`TauCeti.Place.restrict_equivOfRingEquiv_eq_markedPlace_iff`), with the same ramification
+indices ({name}`TauCeti.Place.ramificationIdx_equivOfRingEquiv_of_comm`) and residue degrees
+({name}`TauCeti.Place.degree_equivOfRingEquiv`), so the local data $`(e, f)` over each marked place
+are unchanged ({forward}`TauCeti.Place.localData_markedPlace_of_mapRingEquiv`).
 
 Conjugation does not in general preserve the isomorphism class of a Belyi pair: the action of the
 absolute Galois group on isomorphism classes, its orbits and stabilizers, and the field of moduli
@@ -43,19 +48,20 @@ are built on top of this transport.
 
 ## Main results
 
-* `TauCeti.Place.equivOfRingEquiv_mapRingEquiv_markedPlace`: conjugation fixes the marked places.
-* `TauCeti.IsAlgebraicBelyiPair.of_mapRingEquiv`: the conjugate of an algebraic Belyi pair is an
-  algebraic Belyi pair.
-* `TauCeti.Place.restrict_equivOfRingEquiv_eq_markedPlace_iff`: conjugation keeps the fibres over
-  the marked places.
-* `TauCeti.Place.localData_markedPlace_of_mapRingEquiv`: conjugation keeps the local data over the
-  marked places.
+* {forward}`TauCeti.Place.equivOfRingEquiv_mapRingEquiv_markedPlace`: conjugation fixes the marked
+  places.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.of_mapRingEquiv`: the conjugate of an algebraic Belyi pair
+  is an algebraic Belyi pair.
+* {forward}`TauCeti.Place.restrict_equivOfRingEquiv_eq_markedPlace_iff`: conjugation keeps the
+  fibres over the marked places.
+* {forward}`TauCeti.Place.localData_markedPlace_of_mapRingEquiv`: conjugation keeps the local data
+  over the marked places.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, Chapter 3.
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265.
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265.
 -/
 
 public section
@@ -68,9 +74,9 @@ namespace Place
 
 variable {k k' : Type*} [Field k] [Field k'] (σ : k ≃+* k')
 
-/-- **Conjugation fixes the marked places**: the bijection between the places of `k(t)` and
-those of `k'(t)` induced by the coefficient map of `σ : k ≃+* k'` carries the marked place
-numbered `i` to the marked place numbered `i`. -/
+/-- *Conjugation fixes the marked places*: the bijection between the places of $`k(t)` and
+those of $`k'(t)` induced by the coefficient map of {lean}`σ : k ≃+* k'` carries the marked place
+numbered {lean}`i` to the marked place numbered {lean}`i`. -/
 @[simp]
 theorem equivOfRingEquiv_mapRingEquiv_markedPlace (i : Fin 3) :
     equivOfRingEquiv σ (RatFunc.mapRingEquiv σ)
@@ -87,7 +93,7 @@ theorem equivOfRingEquiv_mapRingEquiv_markedPlace (i : Fin 3) :
       equivOfRingEquiv_mapRingEquiv_adicOfIrreducible_X_sub_C, map_one]
   · exact h2 (by simp [ord_infty])
 
-/-- **Conjugation preserves the three marked places as a set.** -/
+/-- *Conjugation preserves the three marked places as a set.* -/
 @[simp]
 theorem equivOfRingEquiv_mapRingEquiv_mem_zeroOneInfty_iff {P : Place k (RatFunc k)} :
     equivOfRingEquiv σ (RatFunc.mapRingEquiv σ)
@@ -109,9 +115,10 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F'] [Algebra 
 
 include hτ
 
-/-- **Conjugation keeps the fibres over the marked places**: if `τ : F ≃+* F'` carries `k(t)`
-onto `k'(t)` by the coefficient map of `σ`, then a place of `F` lies over the marked place
-numbered `i` exactly when its transport along `τ` lies over the marked place numbered `i`. -/
+/-- *Conjugation keeps the fibres over the marked places*: if {lean}`τ : F ≃+* F'` carries $`k(t)`
+onto $`k'(t)` by the coefficient map of {lean}`σ`, then a place of {lean}`F` lies over the marked
+place numbered {lean}`i` exactly when its transport along {lean}`τ` lies over the marked place
+numbered {lean}`i`. -/
 theorem Place.restrict_equivOfRingEquiv_eq_markedPlace_iff [Algebra.IsIntegral (RatFunc k) F]
     [Algebra.IsIntegral (RatFunc k') F'] {P : Place k F} {i : Fin 3} :
     (Place.equivOfRingEquiv σ τ (apply_algebraMap_eq_of_mapRingEquiv σ τ hτ) P).restrict k'
@@ -121,10 +128,10 @@ theorem Place.restrict_equivOfRingEquiv_eq_markedPlace_iff [Algebra.IsIntegral (
     (RatFunc.mapRingEquiv_algebraMap_const σ),
     ← Place.equivOfRingEquiv_mapRingEquiv_markedPlace σ i, Equiv.apply_eq_iff_eq]
 
-/-- **Conjugation keeps the local data over the marked places**: if `τ : F ≃+* F'` carries `k(t)`
-onto `k'(t)` by the coefficient map of `σ`, then the multiset of pairs `(e, f)` of ramification
-indices and relative degrees at the places of `F'` over the marked place numbered `i` is the one at
-the places of `F` over the marked place numbered `i`. -/
+/-- *Conjugation keeps the local data over the marked places*: if {lean}`τ : F ≃+* F'` carries
+$`k(t)` onto $`k'(t)` by the coefficient map of {lean}`σ`, then the multiset of pairs $`(e, f)` of
+ramification indices and relative degrees at the places of {lean}`F'` over the marked place numbered
+{lean}`i` is the one at the places of {lean}`F` over the marked place numbered {lean}`i`. -/
 theorem Place.localData_markedPlace_of_mapRingEquiv [FiniteDimensional (RatFunc k) F]
     [FiniteDimensional (RatFunc k') F'] (i : Fin 3) :
     Place.localData (k' := k') (F' := F') k' (RatFunc k') (Place.markedPlace k' i) =
@@ -135,12 +142,12 @@ theorem Place.localData_markedPlace_of_mapRingEquiv [FiniteDimensional (RatFunc 
     (fun P _ ↦ Place.ramificationIdx_equivOfRingEquiv_of_comm σ τ _ _ hτ P)
     (fun P _ ↦ Place.relativeDegree_equivOfRingEquiv_of_comm σ τ _ _ hτ P)
 
-/-- **The Galois conjugate of an algebraic Belyi pair is an algebraic Belyi pair**: if `F` is an
-algebraic Belyi pair over `k`, and `τ : F ≃+* F'` carries `k(t)` onto `k'(t)` by the coefficient
-map of `σ : k ≃+* k'`, then `F'` is an algebraic Belyi pair over `k'`.
+/-- *The Galois conjugate of an algebraic Belyi pair is an algebraic Belyi pair*: if {lean}`F` is an
+algebraic Belyi pair over {lean}`k`, and {lean}`τ : F ≃+* F'` carries $`k(t)` onto $`k'(t)` by the
+coefficient map of {lean}`σ : k ≃+* k'`, then {lean}`F'` is an algebraic Belyi pair over {lean}`k'`.
 
-Taking `F' = F` with its structure maps precomposed with `σ⁻¹` and `τ` the identity, this is the
-conjugation of a Belyi pair by an automorphism `σ` of the constants. -/
+Taking $`F' = F` with its structure maps precomposed with $`\sigma^{-1}` and {lean}`τ` the identity,
+this is the conjugation of a Belyi pair by an automorphism {lean}`σ` of the constants. -/
 theorem IsAlgebraicBelyiPair.of_mapRingEquiv [CharZero k] [CharZero k']
     [FiniteDimensional (RatFunc k) F] [FiniteDimensional (RatFunc k') F']
     (h : IsAlgebraicBelyiPair k F) : IsAlgebraicBelyiPair k' F' where

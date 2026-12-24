@@ -7,14 +7,18 @@ module
 
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Resultant
 
+set_option doc.verso true
+
 /-!
 # Resultants of cyclotomic polynomials: examples
 
-Over `ℤ`, `|Res(Φ₁₂, Φ₃)| = 2 ^ φ(3) = 4`, although the ideal `(Φ₃, Φ₁₂)` contains `2`, and
-`|Res(Φ₉, Φ₃)| = 3 ^ φ(3) = 9`, although the ideal `(Φ₃, Φ₉)` contains `3`. So the resultant is
-not the smallest positive integer in the ideal. The ratio `6` of the orders `6` and `1` is not a
-prime power, so `Φ₆` and `Φ₁` have resultant `± 1`. Against the order `1` the resultant is, up to
-sign, the value at one: `|Res(Φ₈, Φ₁)| = Φ₈(1) = 2`. Equal positive orders have resultant `0`.
+Over $`\mathbb{Z}`, $`|\operatorname{Res}(\Phi_{12}, \Phi_3)| = 2^{\varphi}(3) = 4`, although the
+ideal $`(\Phi_3, \Phi_{12})` contains $`2`, and
+$`|\operatorname{Res}(\Phi_9, \Phi_3)| = 3^{\varphi}(3) = 9`, although the ideal $`(\Phi_3, \Phi_9)`
+contains $`3`. So the resultant is not the smallest positive integer in the ideal. The ratio $`6` of
+the orders $`6` and $`1` is not a prime power, so $`\Phi_6` and $`\Phi_1` have resultant $`\pm 1`.
+Against the order $`1` the resultant is, up to sign, the value at one:
+$`|\operatorname{Res}(\Phi_8, \Phi_1)| = \Phi_8(1) = 2`. Equal positive orders have resultant $`0`.
 -/
 
 open Polynomial

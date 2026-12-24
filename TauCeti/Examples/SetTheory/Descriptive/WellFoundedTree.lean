@@ -7,6 +7,8 @@ module
 
 public import TauCeti.SetTheory.Descriptive.KleeneBrouwer
 
+set_option doc.verso true
+
 /-!
 # Regression examples: bodies, tree ranks and the Kleene–Brouwer order
 
@@ -16,9 +18,10 @@ These examples exercise the tree API from a downstream module, through public st
   that tests only the empty initial segment;
 * the tree of constant-zero sequences has the zero sequence as its only branch, and the full tree
   has a branch;
-* the empty tree has rank `0` and the root alone has rank `1`, so the rank is the strict supremum
+* the empty tree has rank $`0` and the root alone has rank $`1`, so the rank is the strict supremum
   of the node ranks;
-* the tree of strictly decreasing sequences of natural numbers is well-founded of rank `ω + 1`;
+* the tree of strictly decreasing sequences of natural numbers is well-founded of rank
+  $`\omega + 1`;
 * the Kleene–Brouwer order puts a proper extension first, and otherwise lets the first difference
   decide.
 -/
@@ -77,11 +80,12 @@ example : rank rootTree = 1 := by
   have hsub (a : ℕ) : subAt rootTree [a] = ⊥ := tree_eq_bot.2 (by simp [mem_rootTree])
   simp [hwf.rank_eq_succ_iSup (mem_rootTree.2 rfl), hsub]
 
-/-- The predicate of the tree of strictly decreasing sequences of natural numbers below `m`. -/
+/-- The predicate of the tree of strictly decreasing sequences of natural numbers below {lean}`m`.
+-/
 def DecBelow (m : ℕ) (l : List ℕ) : Prop :=
   l.Pairwise (· > ·) ∧ ∀ a ∈ l, a < m
 
-/-- The tree of strictly decreasing sequences of natural numbers below `m`. -/
+/-- The tree of strictly decreasing sequences of natural numbers below {lean}`m`. -/
 def decBelow (m : ℕ) : tree ℕ :=
   ⟨{l | DecBelow m l}, fun _ _ h =>
     ⟨h.1.sublist (List.sublist_append_left _ _), fun b hb => h.2 b (List.mem_append_left _ hb)⟩⟩
@@ -90,7 +94,7 @@ def decBelow (m : ℕ) : tree ℕ :=
 def decTree : tree ℕ :=
   ⟨{l | l.Pairwise (· > ·)}, fun _ _ h => h.sublist (List.sublist_append_left _ _)⟩
 
-/-- Membership in the tree of strictly decreasing sequences below `m`. -/
+/-- Membership in the tree of strictly decreasing sequences below {lean}`m`. -/
 theorem mem_decBelow {m : ℕ} {l : List ℕ} :
     l ∈ decBelow m ↔ l.Pairwise (· > ·) ∧ ∀ a ∈ l, a < m :=
   Iff.rfl
@@ -99,13 +103,14 @@ theorem mem_decBelow {m : ℕ} {l : List ℕ} :
 theorem mem_decTree {l : List ℕ} : l ∈ decTree ↔ l.Pairwise (· > ·) :=
   Iff.rfl
 
-/-- Below the node `[a]`, the decreasing sequences are those below `a`. -/
+/-- Below the node $`[a]`, the decreasing sequences are those below {lean}`a`. -/
 theorem subAt_decTree (a : ℕ) : subAt decTree [a] = decBelow a := by
   ext l
   simp only [mem_subAt, mem_decTree, mem_decBelow, List.singleton_append, List.pairwise_cons]
   exact and_comm
 
-/-- Below a node `[a]` with `a < m`, the decreasing sequences below `m` are those below `a`. -/
+/-- Below a node $`[a]` with $`a < m`, the decreasing sequences below {lean}`m` are those below
+{lean}`a`. -/
 theorem subAt_decBelow_of_lt {m a : ℕ} (ha : a < m) :
     subAt (decBelow m) [a] = decBelow a := by
   ext l
@@ -113,7 +118,7 @@ theorem subAt_decBelow_of_lt {m a : ℕ} (ha : a < m) :
     forall_eq_or_imp]
   exact ⟨fun h => ⟨h.1.2, h.1.1⟩, fun h => ⟨⟨h.2, h.1⟩, ha, fun b hb => (h.2 b hb).trans ha⟩⟩
 
-/-- There is no node `[a]` with `m ≤ a` in the tree of decreasing sequences below `m`. -/
+/-- There is no node $`[a]` with $`m \le a` in the tree of decreasing sequences below {lean}`m`. -/
 theorem subAt_decBelow_of_le {m a : ℕ} (ha : m ≤ a) : subAt (decBelow m) [a] = ⊥ :=
   tree_eq_bot.2 fun h => ((mem_decBelow.1 h).2 a (by simp)).not_ge ha
 
@@ -126,11 +131,11 @@ theorem isWellFounded_decTree : IsWellFounded decTree := by
     exact h.2.2 (x n) (by simp [initialSegment_succ]) (x (n + 1)) (by simp)
   exact (wellFounded_iff_isEmpty_descending_chain.mp wellFounded_lt).false ⟨x, hstep⟩
 
-/-- The tree of strictly decreasing sequences below `m` is well-founded. -/
+/-- The tree of strictly decreasing sequences below {lean}`m` is well-founded. -/
 theorem isWellFounded_decBelow (m : ℕ) : IsWellFounded (decBelow m) :=
   isWellFounded_decTree.mono fun _ h => (mem_decBelow.1 h).1
 
-/-- The tree of strictly decreasing sequences below `a` has rank `a + 1`. -/
+/-- The tree of strictly decreasing sequences below {lean}`a` has rank $`a + 1`. -/
 theorem rank_decBelow (a : ℕ) : rank (decBelow a) = Order.succ (a : Ordinal) := by
   induction a using Nat.strong_induction_on with
   | _ a ih =>

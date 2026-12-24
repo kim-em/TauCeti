@@ -7,37 +7,43 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.Independence
 public import TauCeti.FieldTheory.IntermediateField.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling Kähler differentials back along a separable extension
 
-Let `F' / F` be a finite separable extension of algebraic function fields over the same constant
-field `k`. Kähler differentials pull back along it by functoriality,
-`KaehlerDifferential.map : Ω[F⁄k] → Ω[F'⁄k]`, `z dx ↦ z dx`, while Weil differentials pull back
-by the cotrace `Cotr_{F'/F}` (`TauCeti.weilDifferentialCotrace`). This file shows that the
-Kähler–Weil comparison of Stichtenoth's Theorem 4.3.2 intertwines the two.
+Let $`F' / F` be a finite separable extension of algebraic function fields over the same constant
+field $`k`. Kähler differentials pull back along it by functoriality,
+{name}`KaehlerDifferential.map`, $`\Omega_{F/k} \to \Omega_{F'/k}`, $`z dx \mapsto z dx`, while Weil
+differentials pull back by the cotrace $`\operatorname{Cotr}_{F'/F}`
+({name}`TauCeti.weilDifferentialCotrace`). This file shows that the Kähler–Weil
+comparison of Stichtenoth's Theorem 4.3.2 intertwines the two.
 
-The key case is the differential of a separating element: the cotrace carries the Weil
-differential `dx` of `F` to the Weil differential `dx` of `F'`. Indeed `dx` is the cotrace of the
-normalized differential of `k(X)` along `X ↦ x`, the map `F → F'` is `k(X)`-linear when `X` acts
-on `F'` as the image of `x` (`TauCeti.isScalarTower_ratFuncAlgebraOfTranscendental_algebraMap`),
-and the cotrace is transitive in the tower `k(X) ⊆ F ⊆ F'`.
+The key case is the differential of a separating element: the cotrace carries the Weil differential
+$`dx` of $`F` to the Weil differential $`dx` of $`F'`. Indeed $`dx` is the cotrace of the normalized
+differential of $`k(X)` along $`X \mapsto x`, the map $`F \to F'` is $`k(X)`-linear when $`X` acts
+on $`F'` as the image of $`x`
+({name}`TauCeti.isScalarTower_ratFuncAlgebraOfTranscendental_algebraMap`), and the cotrace is
+transitive in the tower $`k(X) \subseteq F \subseteq F'`.
 
 Through the comparison, the divisor of the pulled-back Kähler differential is therefore
-`Con (ω) + Diff(F'/F)` (`TauCeti.weilDifferentialDivisor_weilDifferentialCotrace`). This is how
-the pullback of the invariant differential along an isogeny of elliptic curves is computed.
+$`\operatorname{Con}(\omega) + \operatorname{Diff}(F'/F)`
+({name}`TauCeti.weilDifferentialDivisor_weilDifferentialCotrace`). This is how the pullback of the
+invariant differential along an isogeny of elliptic curves is computed.
 
 ## Main results
 
-* `TauCeti.weilDifferentialCotrace_weilDifferentialOfSeparating_algebraMap`: the cotrace from `F`
-  to `F'` carries `dx` to `dx`.
-* `TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_map`: the comparison carries the
-  pullback `KaehlerDifferential.map k k F F' ω` to the cotrace of the Weil differential attached
-  to `ω`.
+* {forward}`TauCeti.weilDifferentialCotrace_weilDifferentialOfSeparating_algebraMap`: the cotrace
+  from $`F` to $`F'` carries $`dx` to $`dx`.
+* {forward}`TauCeti.kaehlerDifferentialEquivWeilDifferentialOfSeparating_map`: the comparison
+  carries the pullback of $`\omega` by {name}`KaehlerDifferential.map` to the cotrace of the Weil
+  differential attached to $`\omega`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definition 3.4.5, Proposition 3.4.11 and Theorem 4.3.2.
 -/
 
@@ -52,9 +58,10 @@ open KaehlerDifferential
 variable {k F F' : Type*} [Field k] [Field F] [Field F'] [Algebra k F] [Algebra k F']
   [Algebra F F'] [IsScalarTower k F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F']
 
-/-- **The cotrace carries `dx` to `dx`**: for a finite separable extension `F' / F` of function
-fields over `k` and a separating element `x` of `F / k`, the cotrace to `F'` of the Weil
-differential `dx` of `F` is the Weil differential of the image of `x` in `F'`. -/
+/-- *The cotrace carries $`dx` to $`dx`*: for a finite separable extension $`F' / F` of function
+fields over {lean}`k` and a separating element {lean}`x` of $`F / k`, the cotrace to {lean}`F'` of
+the Weil differential $`dx` of {lean}`F` is the Weil differential of the image of {lean}`x` in
+{lean}`F'`. -/
 theorem weilDifferentialCotrace_weilDifferentialOfSeparating_algebraMap
     (hF : IsFunctionField k F) (hF' : IsFunctionField k F') {x : F} (hx : Transcendental k x)
     [Algebra.IsSeparable k⟮x⟯ F] :
@@ -75,11 +82,11 @@ theorem weilDifferentialCotrace_weilDifferentialOfSeparating_algebraMap
   rw [weilDifferentialOfSeparating_def hF hx, weilDifferentialOfSeparating_def hF' hx',
     weilDifferentialCotrace_weilDifferentialCotrace (k₁ := k) (F₁ := F)]
 
-/-- **The Kähler–Weil comparison intertwines the pullback with the cotrace**: for a finite
-separable extension `F' / F` of function fields with exact constant field `k`, the comparison of
-`F'` (built from any separating element `y`) applied to the pullback of a Kähler differential `ω`
-of `F` is the cotrace of the Weil differential that the comparison of `F` (built from any
-separating element `x`) attaches to `ω`. -/
+/-- *The Kähler–Weil comparison intertwines the pullback with the cotrace*: for a finite separable
+extension $`F' / F` of function fields with exact constant field {lean}`k`, the comparison of
+{lean}`F'` (built from any separating element {lean}`y`) applied to the pullback of a Kähler
+differential {lean}`ω` of {lean}`F` is the cotrace of the Weil differential that the comparison of
+{lean}`F` (built from any separating element {lean}`x`) attaches to {lean}`ω`. -/
 theorem kaehlerDifferentialEquivWeilDifferentialOfSeparating_map (hF : IsFunctionField k F)
     (hF' : IsFunctionField k F') (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k F') {x : F} (hx : Transcendental k x)

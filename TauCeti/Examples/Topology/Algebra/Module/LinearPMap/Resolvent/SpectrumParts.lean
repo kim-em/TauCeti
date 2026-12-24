@@ -7,14 +7,20 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.SpectrumParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The parts of the spectrum of the zero operator on `ℂ`
+# The parts of the spectrum of the zero operator on $`\mathbb{C}`
 
-For the zero operator `A = 0` on `ℂ`, defined everywhere, the shift `z • I - A` is multiplication
-by `z`. It is not injective exactly at `z = 0`, and it is bijective at every `z ≠ 0`. So the point
-spectrum is `{0}` (`pointSpectrum_zero`) and the continuous and residual spectra are empty
-(`continuousSpectrum_zero`, `residualSpectrum_zero`).
+For the zero operator $`A = 0` on $`\mathbb{C}`, defined everywhere, the shift $`z \cdot I - A` is
+multiplication by $`z`. It is not injective exactly at $`z = 0`, and it is bijective at every
+$`z \ne 0`. So the point spectrum is {lean}`({0} : Set ℂ)`
+({forward (full := TauCeti.Examples.SpectrumParts.pointSpectrum_zero)}`pointSpectrum_zero`) and the
+continuous and residual spectra are empty
+({forward (full := TauCeti.Examples.SpectrumParts.continuousSpectrum_zero)}`continuousSpectrum_zero`,
+{forward (full := TauCeti.Examples.SpectrumParts.residualSpectrum_zero)}`residualSpectrum_zero`).
 -/
 
 public section
@@ -23,19 +29,19 @@ open Set
 
 namespace TauCeti.Examples.SpectrumParts
 
-/-- The zero operator on `ℂ`, defined on all of `ℂ`. -/
+/-- The zero operator on $`\mathbb{C}`, defined on all of $`\mathbb{C}`. -/
 abbrev zeroOp : ℂ →ₗ.[ℂ] ℂ := ⟨⊤, 0⟩
 
-/-- The shift `z • I - 0` of the zero operator is multiplication by `z`. -/
+/-- The shift $`z \cdot I - 0` of the zero operator is multiplication by {lean}`z`. -/
 theorem shift_zeroOp (z : ℂ) (x : zeroOp.domain) : z • (x : ℂ) - zeroOp x = z * x := by
   simp [zeroOp]
 
-/-- At `z ≠ 0` the shift of the zero operator is surjective. -/
+/-- At $`z \ne 0` the shift of the zero operator is surjective. -/
 theorem surjective_shift_zeroOp {z : ℂ} (hz : z ≠ 0) :
     Function.Surjective fun x : zeroOp.domain ↦ z • (x : ℂ) - zeroOp x := fun y ↦
   ⟨⟨z⁻¹ * y, by simp⟩, (shift_zeroOp z _).trans (mul_inv_cancel_left₀ hz y)⟩
 
-/-- **Check.** The point spectrum of the zero operator on `ℂ` is `{0}`. -/
+/-- *Check.* The point spectrum of the zero operator on $`\mathbb{C}` is {lean}`({0} : Set ℂ)`. -/
 theorem pointSpectrum_zero : zeroOp.pointSpectrum = {0} := by
   ext z
   rw [mem_singleton_iff, LinearPMap.mem_pointSpectrum_iff_exists]
@@ -48,7 +54,7 @@ theorem pointSpectrum_zero : zeroOp.pointSpectrum = {0} := by
     refine ⟨⟨1, by simp⟩, one_ne_zero, ?_⟩
     simp [zeroOp]
 
-/-- **Check.** The continuous spectrum of the zero operator on `ℂ` is empty. -/
+/-- *Check.* The continuous spectrum of the zero operator on $`\mathbb{C}` is empty. -/
 theorem continuousSpectrum_zero : zeroOp.continuousSpectrum = ∅ := by
   refine eq_empty_of_forall_notMem fun z hz ↦ ?_
   rw [LinearPMap.mem_continuousSpectrum_iff] at hz
@@ -56,7 +62,7 @@ theorem continuousSpectrum_zero : zeroOp.continuousSpectrum = ∅ := by
   · exact LinearPMap.mem_pointSpectrum_iff.1 (by rw [pointSpectrum_zero]; rfl) hz.1
   · exact hz.2.2 (surjective_shift_zeroOp h0)
 
-/-- **Check.** The residual spectrum of the zero operator on `ℂ` is empty. -/
+/-- *Check.* The residual spectrum of the zero operator on $`\mathbb{C}` is empty. -/
 theorem residualSpectrum_zero : zeroOp.residualSpectrum = ∅ := by
   refine eq_empty_of_forall_notMem fun z hz ↦ ?_
   rw [LinearPMap.mem_residualSpectrum_iff] at hz

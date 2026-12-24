@@ -10,15 +10,19 @@ public import TauCeti.RingTheory.PowerSeries.TwistedTeichmuller
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Checks for twisted Teichmüller lifts in equal characteristic
 
-Over `𝔽₂` with `Q = X ^ 2 + π X`, the `Q`-Teichmüller lift of `1` is `1 + π`, a fixed point of
-`Q`, rather than the constant lift `1`. The same lift shows `[1 * 1]_Q ≠ [1]_Q * [1]_Q`, so the
-lift is not multiplicative, while evaluation at this `Q` is additive and so is the lift.
+Over $`\mathbb{F}_2` with $`Q = X^2 + \pi X`, the $`Q`-Teichmüller lift of $`1` is $`1 + \pi`, a
+fixed point of $`Q`, rather than the constant lift $`1`. The same lift shows
+$`[1 \cdot 1]_Q \ne [1]_Q \cdot [1]_Q`, so the lift is not multiplicative, while evaluation at this
+$`Q` is additive and so is the lift.
 
-Over `𝔽₃` with `Q = X ^ 3 + π X`, the second iterate `Q(Q(1)) = 1 + π + π ^ 2 + π ^ 3` determines
-`[1]_Q ≡ 1 + π + π ^ 2` modulo `π ^ 3`; the first iterate `1 + π` is not enough.
+Over $`\mathbb{F}_3` with $`Q = X^3 + \pi X`, the second iterate
+$`Q(Q(1)) = 1 + \pi + \pi^2 + \pi^3` determines $`[1]_Q \equiv 1 + \pi + \pi^2` modulo $`\pi^3`; the
+first iterate $`1 + \pi` is not enough.
 -/
 
 public section
@@ -38,8 +42,8 @@ local notation "Q₂" =>
 private theorem map_constantCoeff_Q₂ : Polynomial.map constantCoeff Q₂ = Polynomial.X ^ 2 ^ 1 := by
   simp
 
-/-- For `Q = X ^ 2 + π X` over `𝔽₂⟦π⟧`, `[1]_Q = 1 + π`, since `1 + π` lifts `1` and is fixed
-by `Q`. -/
+/-- For $`Q = X^2 + \pi X` over $`\mathbb{F}_2[[\pi]]`, $`[1]_Q = 1 + \pi`, since $`1 + \pi` lifts
+$`1` and is fixed by $`Q`. -/
 theorem twistedTeichmuller_Q₂_one : twistedTeichmuller 2 1 Q₂ 1 = 1 + X := by
   have hfix : Polynomial.eval (1 + X : (ZMod 2)⟦X⟧) Q₂ = 1 + X := by
     simp only [Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_mul,

@@ -13,27 +13,29 @@ import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.UniversalValues.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Units
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Factorial
 
+set_option doc.verso true
+
 /-!
 # Checks for restriction to a comaximal part as a localization
 
-* For `T = ∅` the restriction projector is `0` and the localization away from it is the zero
-  ring.
-* For `T = S` the restriction projector is `1` and the localization equivalence is the identity
-  on the images of `R[q]^S`.
-* Over `ℚ` the cyclotomic polynomials of the orders `1` and `2` are coprime, so the projector
-  retaining the order `1` of `{1, 2}` is defined. It has value `1` at order one and `0` at order
-  two.
-* Over `ℚ`, the localization equivalence retaining the order `1` of `{1, 2}` sends `q` and `q ^ 2`
-  to the retained `q` and `q ^ 2`.
-* Retaining all orders, the localization equivalence sends `1 - q` to `1 - q`.
-* Over `ℤ`, no ring map from the completion at `{1, 2}` localized away from `Φ₂` to the completion
-  at `{1}` keeps `Φ₂`.
-* Over `ℚ` the projector `e₁` retaining the order `1` of all positive orders is a nonzero
-  idempotent, with restriction one at the order one and zero at every other order. Modulo `P_3` it
-  is `(47 + 42q + 7q² - 23q³ - 18q⁴ + 17q⁵) / 72`.
-* The element `(q - 1) e₁` is killed by every root evaluation, but its Taylor series at one is `X`,
-  so it is nonzero: values cannot replace Taylor series. Modulo `P_3` it is
-  `(-5 - 2q + 3q² + 5q³ + 2q⁴ - 3q⁵) / 12`.
+* For $`T = \emptyset` the restriction projector is $`0` and the localization away from it is the
+  zero ring.
+* For $`T = S` the restriction projector is $`1` and the localization equivalence is the identity
+  on the images of $`R[q]^S`.
+* Over $`\mathbb{Q}` the cyclotomic polynomials of the orders $`1` and $`2` are coprime, so the
+  projector retaining the order $`1` of $`\{1, 2\}` is defined. It has value $`1` at order one and
+  $`0` at order two.
+* Over $`\mathbb{Q}`, the localization equivalence retaining the order $`1` of $`\{1, 2\}` sends
+  $`q` and $`q^2` to the retained $`q` and $`q^2`.
+* Retaining all orders, the localization equivalence sends $`1 - q` to $`1 - q`.
+* Over $`\mathbb{Z}`, no ring map from the completion at $`\{1, 2\}` localized away from $`\Phi_2`
+  to the completion at $`\{1\}` keeps $`\Phi_2`.
+* Over $`\mathbb{Q}` the projector $`e_1` retaining the order $`1` of all positive orders is a
+  nonzero idempotent, with restriction one at the order one and zero at every other order. Modulo
+  $`P_3` it is $`(47 + 42q + 7q^2 - 23q^3 - 18q^4 + 17q^5) / 72`.
+* The element $`(q - 1) e_1` is killed by every root evaluation, but its Taylor series at one is
+  $`X`, so it is nonzero: values cannot replace Taylor series. Modulo $`P_3` it is
+  $`(-5 - 2q + 3q^2 + 5q^3 + 2q^4 - 3q^5) / 12`.
 -/
 
 open Polynomial
@@ -102,19 +104,19 @@ section SingletonProjector
 
 open PolyFamilyLimit
 
-/-- Over `ℚ` the cyclotomic polynomial of the order `1` is coprime to that of every other positive
-order. -/
+/-- Over $`\mathbb{Q}` the cyclotomic polynomial of the order $`1` is coprime to that of every other
+positive order. -/
 public theorem isCoprime_one_of_mem_sdiff :
     ∀ m ∈ ({1} : Set ℕ), ∀ n ∈ ({n | 0 < n} : Set ℕ) \ {1},
       IsCoprime (cyclotomic m ℚ) (cyclotomic n ℚ) :=
   fun _ hm _ hk ↦ cyclotomic.isCoprime_rat fun h ↦ hk.2 (h ▸ hm)
 
-/-- The projector `e₁` over `ℚ` retaining the order `1` of all positive orders. -/
+/-- The projector {name}`e₁` over $`\mathbb{Q}` retaining the order $`1` of all positive orders. -/
 private noncomputable abbrev e₁ : CycloCompletion ℚ {n | 0 < n} :=
   restrictProjector (T := {1}) (by simp) isCoprime_one_of_mem_sdiff
 
-/-- The coordinate of `a e₁` at `P_3` is `p` when `p` is congruent to `a` modulo `Φ₁³` and zero
-modulo `Φ₂ Φ₃`. -/
+/-- The coordinate of $`a e_1` at $`P_3` is {lean}`p` when {lean}`p` is congruent to {lean}`a`
+modulo $`\Phi_1^3` and zero modulo $`\Phi_2 \Phi_3`. -/
 private theorem proj_factorialIndex_three_fromPoly_mul_e₁ {a p : ℚ[X]}
     (h1 : cyclotomic 1 ℚ ^ 3 ∣ a - p) (h2 : cyclotomic 2 ℚ * cyclotomic 3 ℚ ∣ p) :
     proj (factorialIndex ℚ 3) (fromPoly ℚ _ a * e₁) = AdjoinRoot.mk _ p :=

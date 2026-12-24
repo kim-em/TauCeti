@@ -13,21 +13,27 @@ public import TauCeti.RingTheory.WittVector.KisinMap
 import TauCeti.FieldTheory.Finite.PowNeOne
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the Kisin maps and their specializations
 
-Let `ι₀ = TauCeti.WittVector.kisinMap p σ ϖ : W(k)⟦u⟧ → W(R)` be the Kisin map, `u ↦ [ϖ]`, and
-`ι₁ = φ ∘ ι₀` its Frobenius twist. The checks:
+Let $`\iota_0`, given by {name}`TauCeti.WittVector.kisinMap` applied to $`p`, $`\sigma` and
+$`\varpi`, a map $`W(k)[[u]] \to W(R)` be the Kisin map, $`u \mapsto [\varpi]`, and
+$`\iota_1 = \varphi \circ \iota_0` its Frobenius twist. The checks:
 
-* `ι₁` sends `u` to `[ϖ] ^ p` and uses the Witt vector Frobenius on coefficients;
-* reducing `ι₁` along a map `ρ` killing `ϖ` is the specialization `ε₁`, evaluation at `u = 0`
-  followed by the Witt vector Frobenius, composed with `W(ρ ∘ σ)`;
-* the twisted Fontaine map `θ' = θ ∘ φ⁻¹` turns `ι₁` into `θ ∘ ι₀`;
-* for `k = 𝔽_{p²}` the specialization `ε₁` is not evaluation at `u = 0`: it moves the
-  Teichmüller representative of an element outside `𝔽_p`;
-* there is no ring homomorphism `W(𝔽_p^alg) → ℤ_p`, so the coefficient lift of a Breuil–Kisin ring
-  over an arithmetic base cannot start from the Witt vectors of an algebraically closed residue
-  field: reduction modulo `p` would embed `𝔽_p^alg` into `𝔽_p`.
+* $`\iota_1` sends $`u` to $`[\varpi]^p` and uses the Witt vector Frobenius on coefficients;
+* reducing $`\iota_1` along a map $`\rho` killing $`\varpi` is the specialization $`\varepsilon_1`,
+  evaluation at $`u = 0` followed by the Witt vector Frobenius, composed with
+  $`W(\rho \circ \sigma)`;
+* the twisted Fontaine map $`\theta' = \theta \circ \varphi^{-1}` turns $`\iota_1` into
+  $`\theta \circ \iota_0`;
+* for $`k = \mathbb{F}_{p^2}` the specialization $`\varepsilon_1` is not evaluation at $`u = 0`: it
+  moves the Teichmüller representative of an element outside $`\mathbb{F}_p`;
+* there is no ring homomorphism $`W(\mathbb{F}_p^{\mathrm{alg}}) \to \mathbb{Z}_p`, so the
+  coefficient lift of a Breuil–Kisin ring over an arithmetic base cannot start from the Witt vectors
+  of an algebraically closed residue field: reduction modulo $`p` would embed
+  $`\mathbb{F}_p^{\mathrm{alg}}` into $`\mathbb{F}_p`.
 -/
 
 public section
@@ -82,9 +88,9 @@ example : ∃ a : GaloisField p 2, frobenius (constantCoeff
   simp only [constantCoeff_C, frobenius_teichmuller, ← map_pow, teichmuller_coeff_zero] at h0
   rw [pow_one, h0]
 
-/-- **There is no ring homomorphism `W(𝔽_p^alg) → ℤ_p`.** Reducing modulo `p` and restricting to
-Teichmüller representatives would give a ring homomorphism from the infinite field `𝔽_p^alg` to
-`𝔽_p`, which is injective. -/
+/-- *There is no ring homomorphism $`W(\mathbb{F}_p^{\mathrm{alg}}) \to \mathbb{Z}_p`.* Reducing
+modulo {lean}`p` and restricting to Teichmüller representatives would give a ring homomorphism from
+the infinite field $`\mathbb{F}_p^{\mathrm{alg}}` to $`\mathbb{F}_p`, which is injective. -/
 theorem isEmpty_ringHom_wittVector_algebraicClosure_padicInt :
     IsEmpty (WittVector p (AlgebraicClosure (ZMod p)) →+* ℤ_[p]) := by
   refine ⟨fun f ↦ ?_⟩

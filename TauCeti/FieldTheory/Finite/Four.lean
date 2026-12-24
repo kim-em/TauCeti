@@ -12,19 +12,24 @@ public import Mathlib.Algebra.CharP.Two
 public import Mathlib.Data.Fin.VecNotation
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The four elements of a field of order four
 
-A root `ω` of `X² + X + 1` labels the four elements as `0, 1, ω, ω²`.
+A root $`\omega` of $`X^2 + X + 1` labels the four elements as $`0, 1, \omega, \omega^2`.
 The explicit enumeration supports finite calculations over this alphabet without choosing
 another model of the field. In a field of order four the roots are exactly the elements other
-than `0` and `1`. Such a root is a cube root of unity, a field of order four has characteristic
+than $`0` and $`1`. Such a root is a cube root of unity, a field of order four has characteristic
 two, and squaring exchanges the two roots.
 
-Additively, a field of four elements is the Klein four-group: `zmodTwoProdAddEquiv` sends
-`(a, b) : ZMod 2 × ZMod 2` to `a + bω`, so that the three nonzero elements `1, ω, ω²` correspond
-to `(1, 0)`, `(0, 1)` and `(1, 1)`. The absolute trace to the prime field is `z ↦ z + z²`.
+Additively, a field of four elements is the Klein four-group:
+{forward (full := TauCeti.zmodTwoProdAddEquiv)}`zmodTwoProdAddEquiv` sends
+{forward_lean (ns := TauCeti)}`((a, b) : ZMod 2 × ZMod 2)` to $`a + b\omega`, so that the three
+nonzero elements $`1, \omega, \omega^2` correspond to $`(1, 0)`, $`(0, 1)` and $`(1, 1)`. The
+absolute trace to the prime field is $`z \mapsto z + z^2`.
 -/
 
 public section
@@ -42,7 +47,7 @@ theorem two_eq_zero_of_natCard_eq_four (hF : Nat.card F = 4) : (2 : F) = 0 := by
   exact CharTwo.two_eq_zero
 
 omit [Finite F] in
-/-- In a field of order four, the roots of `X² + X + 1` are exactly the elements other than zero
+/-- In a field of order four, the roots of $`X^2 + X + 1` are exactly the elements other than zero
 and one. -/
 @[simp]
 theorem sq_add_self_add_one_eq_zero_iff_of_natCard_eq_four (hF : Nat.card F = 4) {ω : F} :
@@ -60,7 +65,7 @@ theorem sq_add_self_add_one_eq_zero_iff_of_natCard_eq_four (hF : Nat.card F = 4)
     linear_combination hpow
   exact (mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr h1)
 
-/-- In any commutative semiring, the square of a root of `X² + X + 1` is again a root. -/
+/-- In any commutative semiring, the square of a root of $`X^2 + X + 1` is again a root. -/
 theorem sq_sq_add_sq_add_one_eq_zero {R : Type*} [CommSemiring R]
     {ω : R} (hω : ω ^ 2 + ω + 1 = 0) : (ω ^ 2) ^ 2 + ω ^ 2 + 1 = 0 := by
   -- `(ω ^ 2 + 1) * (ω ^ 2 + ω + 1) = ((ω ^ 2) ^ 2 + ω ^ 2 + 1) + ω * (ω ^ 2 + ω + 1)`
@@ -69,13 +74,13 @@ theorem sq_sq_add_sq_add_one_eq_zero {R : Type*} [CommSemiring R]
   rw [hω] at h
   simpa using h.symm
 
-/-- A root of `X² + X + 1` is a cube root of unity. -/
+/-- A root of $`X^2 + X + 1` is a cube root of unity. -/
 theorem pow_three_eq_one_of_sq_add_self_add_one_eq_zero {R : Type*} [CommRing R] {ω : R}
     (hω : ω ^ 2 + ω + 1 = 0) : ω ^ 3 = 1 := by
   linear_combination (ω - 1) * hω
 
 omit [Finite F] in
-/-- Every field of order four contains a root of `X² + X + 1`. -/
+/-- Every field of order four contains a root of $`X^2 + X + 1`. -/
 theorem exists_sq_add_self_add_one_eq_zero_of_natCard_eq_four (hF : Nat.card F = 4) :
     ∃ ω : F, ω ^ 2 + ω + 1 = 0 := by
   classical
@@ -87,9 +92,9 @@ theorem exists_sq_add_self_add_one_eq_zero_of_natCard_eq_four (hF : Nat.card F =
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hω
   exact ⟨ω, (sq_add_self_add_one_eq_zero_iff_of_natCard_eq_four hF).mpr hω⟩
 
-/-! ### The additive group of a field of order four -/
+/-! ## The additive group of a field of order four -/
 
-/-- The additive homomorphism `ℤ/2 → F` sending `1` to `x`. -/
+/-- The additive homomorphism $`\mathbb{Z}/2 \to F` sending $`1` to {lean}`x`. -/
 private noncomputable def zmodTwoHom (hF : Nat.card F = 4) (x : F) : ZMod 2 →+ F :=
   ZMod.lift 2 ⟨zmultiplesHom F x, by simp [two_eq_zero_of_natCard_eq_four hF]⟩
 
@@ -103,8 +108,8 @@ private theorem zmodTwoHom_apply (hF : Nat.card F = 4) (x : F) (a : ZMod 2) :
       one_mul]
     exact one_zsmul x
 
-/-- **A field of order four is additively the Klein four-group**: given a root `ω` of
-`X² + X + 1`, the pair `(a, b)` of residues modulo two corresponds to `a + bω`. -/
+/-- *A field of order four is additively the Klein four-group*: given a root {lean}`ω` of
+$`X^2 + X + 1`, the pair $`(a, b)` of residues modulo two corresponds to $`a + b\omega`. -/
 noncomputable def zmodTwoProdAddEquiv (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : ZMod 2 × ZMod 2 ≃+ F := by
   refine AddEquiv.ofBijective ((zmodTwoHom hF 1).coprod (zmodTwoHom hF ω)) ?_
@@ -121,54 +126,54 @@ noncomputable def zmodTwoProdAddEquiv (hF : Nat.card F = 4) {ω : F}
   · exact absurd hx h0
   · exact absurd (by linear_combination hω - ω * hx) (one_ne_zero (α := F))
 
-/-- The additive identification sends `(a, b)` to `a + bω`, using the canonical
-representatives of `a` and `b`. -/
+/-- The additive identification sends $`(a, b)` to $`a + b\omega`, using the canonical
+representatives of {lean}`a` and {lean}`b`. -/
 theorem zmodTwoProdAddEquiv_apply (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) (a b : ZMod 2) :
     zmodTwoProdAddEquiv hF hω (a, b) = (a.val : F) + (b.val : F) * ω := by
   rw [zmodTwoProdAddEquiv, AddEquiv.ofBijective_apply, AddMonoidHom.coprod_apply,
     zmodTwoHom_apply, zmodTwoHom_apply, mul_one]
 
-/-- The additive identification sends the first generator to `1`. -/
+/-- The additive identification sends the first generator to $`1`. -/
 @[simp]
 theorem zmodTwoProdAddEquiv_apply_one_zero (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : zmodTwoProdAddEquiv hF hω (1, 0) = 1 := by
   rw [zmodTwoProdAddEquiv_apply, ZMod.val_one, ZMod.val_zero, Nat.cast_one, Nat.cast_zero,
     zero_mul, add_zero]
 
-/-- The additive identification sends the second generator to `ω`. -/
+/-- The additive identification sends the second generator to {lean}`ω`. -/
 @[simp]
 theorem zmodTwoProdAddEquiv_apply_zero_one (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : zmodTwoProdAddEquiv hF hω (0, 1) = ω := by
   rw [zmodTwoProdAddEquiv_apply, ZMod.val_one, ZMod.val_zero, Nat.cast_one, Nat.cast_zero,
     one_mul, zero_add]
 
-/-- The additive identification sends the diagonal generator to `ω²`. -/
+/-- The additive identification sends the diagonal generator to $`\omega^2`. -/
 @[simp]
 theorem zmodTwoProdAddEquiv_apply_one_one (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : zmodTwoProdAddEquiv hF hω (1, 1) = ω ^ 2 := by
   rw [zmodTwoProdAddEquiv_apply, ZMod.val_one, Nat.cast_one, one_mul]
   linear_combination hω - ω ^ 2 * two_eq_zero_of_natCard_eq_four hF
 
-/-- The inverse additive identification sends `1` to the first generator. -/
+/-- The inverse additive identification sends $`1` to the first generator. -/
 @[simp]
 theorem zmodTwoProdAddEquiv_symm_one (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : (zmodTwoProdAddEquiv hF hω).symm 1 = (1, 0) :=
   (AddEquiv.symm_apply_eq _).mpr (zmodTwoProdAddEquiv_apply_one_zero hF hω).symm
 
-/-- The inverse additive identification sends `ω` to the second generator. -/
+/-- The inverse additive identification sends {lean}`ω` to the second generator. -/
 @[simp]
 theorem zmodTwoProdAddEquiv_symm_root (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : (zmodTwoProdAddEquiv hF hω).symm ω = (0, 1) :=
   (AddEquiv.symm_apply_eq _).mpr (zmodTwoProdAddEquiv_apply_zero_one hF hω).symm
 
-/-- The inverse additive identification sends `ω²` to the diagonal generator. -/
+/-- The inverse additive identification sends $`\omega^2` to the diagonal generator. -/
 @[simp]
 theorem zmodTwoProdAddEquiv_symm_root_sq (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : (zmodTwoProdAddEquiv hF hω).symm (ω ^ 2) = (1, 1) :=
   (AddEquiv.symm_apply_eq _).mpr (zmodTwoProdAddEquiv_apply_one_one hF hω).symm
 
-/-- Label a field of four elements by `0, 1, ω, ω²`, in that order. -/
+/-- Label a field of four elements by $`0, 1, \omega, \omega^2`, in that order. -/
 noncomputable def finFourEquiv (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : Fin 4 ≃ F :=
   (Equiv.ofBijective ![(0, 0), (1, 0), (0, 1), (1, 1)] (by decide)).trans
@@ -181,9 +186,9 @@ theorem finFourEquiv_apply (hF : Nat.card F = 4) {ω : F}
     finFourEquiv hF hω i = ![0, 1, ω, ω ^ 2] i := by
   fin_cases i <;> simp [finFourEquiv]
 
-/-- **Every unit of a field of four elements is a power of `ω²`.** Labelling the field as
-`0, 1, ω, ω²` by `finFourEquiv`, the unit with label `i` is `(ω²)ᵏ` for the exponent `k = 0, 2, 1`
-displayed at positions `1, 2, 3`. -/
+/-- *Every unit of a field of four elements is a power of $`\omega^2`.* Labelling the field as
+$`0, 1, \omega, \omega^2` by {name}`finFourEquiv`, the unit with label $`i` is $`(\omega^2)^k` for
+the exponent $`k = 0, 2, 1` displayed at positions $`1, 2, 3`. -/
 theorem sq_pow_finFourEquiv_symm (hF : Nat.card F = 4) {ω : F} (hω : ω ^ 2 + ω + 1 = 0)
     (a : Fˣ) : (ω ^ 2) ^ ![0, 0, 2, 1] ((finFourEquiv hF hω).symm a) = a := by
   have h3 := pow_three_eq_one_of_sq_add_self_add_one_eq_zero hω
@@ -198,7 +203,7 @@ theorem sq_pow_finFourEquiv_symm (hF : Nat.card F = 4) {ω : F} (hω : ω ^ 2 + 
   · simp
 
 omit [Finite F] in
-/-- The four elements of a field of order four, labelled by a root of `X² + X + 1`. -/
+/-- The four elements of a field of order four, labelled by a root of $`X^2 + X + 1`. -/
 theorem univ_eq_zero_one_root_sq [Fintype F] [DecidableEq F] (hF : Nat.card F = 4) {ω : F}
     (hω : ω ^ 2 + ω + 1 = 0) : Finset.univ = {0, 1, ω, ω ^ 2} := by
   have hfin : Finset.univ (α := Fin 4) = {0, 1, 2, 3} := by decide
@@ -206,7 +211,7 @@ theorem univ_eq_zero_one_root_sq [Fintype F] [DecidableEq F] (hF : Nat.card F = 
   simp [finFourEquiv_apply]
 
 omit [Finite F] in
-/-- The absolute trace of a field of order four to its prime field is `z ↦ z + z²`. -/
+/-- The absolute trace of a field of order four to its prime field is $`z \mapsto z + z^2`. -/
 theorem algebraMap_trace_eq_add_sq_of_natCard_eq_four [Algebra (ZMod 2) F] (hF : Nat.card F = 4)
     (z : F) :
     algebraMap (ZMod 2) F (Algebra.trace (ZMod 2) F z) = z + z ^ 2 := by

@@ -8,18 +8,20 @@ module
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.UniversalValues.Basic
 
+set_option doc.verso true
+
 /-!
 # Universal values at the orders one and two
 
-Over `ℚ` the cyclotomic polynomials of distinct orders are coprime. So every pair of residues
-modulo `Φ₁` and `Φ₂` is the pair of universal values of an element of `ℚ[q]^{1, 2}`, but the
-universal values do not determine the element. Let `e₁` be the singleton projector at order one,
-restricting to `1` at order one and to `0` at order two. Then `(q - 1) e₁` is nonzero, with
-universal values `0`.
+Over $`\mathbb{Q}` the cyclotomic polynomials of distinct orders are coprime. So every pair of
+residues modulo $`\Phi_1` and $`\Phi_2` is the pair of universal values of an element of
+$`\mathbb{Q}[q]^{1, 2}`, but the universal values do not determine the element. Let $`e_1` be the
+singleton projector at order one, restricting to $`1` at order one and to $`0` at order two. Then
+$`(q - 1) e_1` is nonzero, with universal values $`0`.
 
-Over `ℤ` the universal values at the orders one and two do not determine the elements of the Habiro
-ring `ℤ[q]^{n > 0}` either: the nonzero element `Φ₁ Φ₂ = q ^ 2 - 1` has residues `0` modulo `Φ₁`
-and `Φ₂`.
+Over $`\mathbb{Z}` the universal values at the orders one and two do not determine the elements of
+the Habiro ring $`\mathbb{Z}[q]^{n > 0}` either: the nonzero element $`\Phi_1 \Phi_2 = q^2 - 1` has
+residues $`0` modulo $`\Phi_1` and $`\Phi_2`.
 -/
 
 open Polynomial

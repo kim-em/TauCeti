@@ -9,14 +9,17 @@ import TauCeti.RingTheory.Coherent.Bezout
 import TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing
 import TauCeti.RingTheory.WittVector.Truncated.Coherent
 
+set_option doc.verso true
+
 /-!
 # Checks for coherence of truncated Witt vectors of tilts
 
-For a `p`-adically complete valuation ring `V`, such as the ring of integers `O_C` of a complete
-algebraically closed extension `C` of `ℚ_p`, the tilt `V♭` is a perfect valuation ring, so the
-instances `IsBezout.isCoherentRing` and `TruncatedWittVector.isCoherentRing` make every `W_r(V♭)`
-coherent. Concretely, a linear map between finite free `W_r(V♭)`-modules has finitely generated
-kernel, also in rank zero. At length one this is the coherence of `V♭` itself.
+For a $`p`-adically complete valuation ring $`V`, such as the ring of integers $`O_C` of a complete
+algebraically closed extension $`C` of $`\mathbb{Q}_p`, the tilt $`V^\flat` is a perfect valuation
+ring, so the instances {name}`IsBezout.isCoherentRing` and
+{name}`TruncatedWittVector.isCoherentRing` make every $`W_r(V^\flat)` coherent. Concretely, a linear
+map between finite free $`W_r(V^\flat)`-modules has finitely generated kernel, also in rank zero. At
+length one this is the coherence of $`V^\flat` itself.
 -/
 
 namespace TauCeti.WittVectorCoherentChecks

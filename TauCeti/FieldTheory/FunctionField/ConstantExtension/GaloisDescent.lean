@@ -13,55 +13,62 @@ import TauCeti.FieldTheory.FunctionField.ConstantExtension.Algebraic
 import TauCeti.FieldTheory.FunctionField.ConstantExtension.LinearDisjoint
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.FieldTheory.RatFunc.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of function fields
 
-Let `L / k` be a Galois extension, possibly of infinite degree, and let `F / L` be an algebraic
-function field. A discrete semilinear action `ρ : Gal(L/k) →* (F ≃ₐ[k] F)` — one whose
-automorphisms restrict to the elements of `Gal(L/k)` on the constants and under which every element
-of `F` has an open stabilizer in `Gal(L/k)` for the Krull topology (automatic when `L / k` is
-finite) — is the descent datum of Weil's criterion for the field of definition of a curve, applied
-to its function field. Its fixed field `F₀` is the function field of the descended curve:
+Let $`L / k` be a Galois extension, possibly of infinite degree, and let $`F / L` be an algebraic
+function field. A discrete semilinear action a monoid homomorphism $`\rho` from
+$`\operatorname{Gal}(L/k)` to the group of $`k`-algebra automorphisms of $`F` — one whose
+automorphisms restrict to the elements of $`\operatorname{Gal}(L/k)` on the constants and under
+which every element of $`F` has an open stabilizer in $`\operatorname{Gal}(L/k)` for the Krull
+topology (automatic when $`L / k` is finite) — is the descent datum of Weil's criterion for the
+field of definition of a curve, applied to its function field. Its fixed field $`F_0` is the
+function field of the descended curve:
 
-* `F` is the constant field extension `F₀ · L` of `F₀`
-  (`TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top_of_isOpen`, and
-  `TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top` when `Aut_k(L)` is finite);
-* `F₀ / k` is an algebraic function field (`TauCeti.GaloisDescent.isFunctionField_fixedField`), with
-  exact constant field `k` whenever `L` is exact in `F`
-  (`TauCeti.GaloisDescent.isIntegrallyClosedIn_fixedField`);
+* $`F` is the constant field extension $`F_0 \cdot L` of $`F_0`
+  ({forward}`TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top_of_isOpen`, and
+  {forward}`TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top` when
+  $`\operatorname{Aut}_k(L)` is finite);
+* $`F_0 / k` is an algebraic function field
+  ({forward}`TauCeti.GaloisDescent.isFunctionField_fixedField`), with exact constant field $`k`
+  whenever $`L` is exact in $`F` ({name}`TauCeti.GaloisDescent.isIntegrallyClosedIn_fixedField`);
 * degrees over rational subfields descend without assuming exactness of constants: for every
-  `x ∈ F₀`, `[F₀ : k(x)] = [F : L(x)]`
-  (`TauCeti.GaloisDescent.finrank_fixedField_over_adjoin_simple`). For a Belyi function `t` fixed by
-  the action, this says that `t` has the same degree as a function on `F₀` as on `F`. When `F` is
-  an algebra over `L(t)` and `F₀` over `k(t)` compatibly, this is `[F₀ : k(t)] = [F : L(t)]`
-  (`TauCeti.GaloisDescent.finrank_ratFunc_fixedField`).
+  $`x \in F_0`, $`[F_0 : k(x)] = [F : L(x)]`
+  ({forward}`TauCeti.GaloisDescent.finrank_fixedField_over_adjoin_simple`). For a Belyi function
+  $`t` fixed by the action, this says that $`t` has the same degree as a function on $`F_0` as on
+  $`F`. When $`F` is an algebra over $`L(t)` and $`F_0` over $`k(t)` compatibly, this is
+  $`[F_0 : k(t)] = [F : L(t)]` ({forward}`TauCeti.GaloisDescent.finrank_ratFunc_fixedField`).
 
-Effectiveness is discrete Galois descent for `F` as an `L`-vector space with a semilinear action,
-which needs no finiteness of `F` over `L`: `F` is spanned over `L` by `F₀`
-(`TauCeti.GaloisDescent.span_fixedField_eq_top_of_isOpen`), and is the base change `L ⊗[k] F₀`
-(`TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv`).
+Effectiveness is discrete Galois descent for $`F` as an $`L`-vector space with a semilinear action,
+which needs no finiteness of $`F` over $`L`: $`F` is spanned over $`L` by $`F_0`
+({name}`TauCeti.GaloisDescent.span_fixedField_eq_top_of_isOpen`), and is the base change
+$`L \otimes_{k} F_0` ({name}`TauCeti.GaloisDescent.fixedFieldBaseChangeEquiv`).
 
 ## Main results
 
-* `TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top_of_isOpen` and
-  `TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top`: `F` is the constant-field
-  compositum of `fixedField ρ.range` with `L`.
-* `TauCeti.GaloisDescent.isFunctionField_fixedField`: `fixedField ρ.range` is an algebraic function
-  field over `k`.
-* `TauCeti.GaloisDescent.finrank_fixedField_over_adjoin_simple`: degrees over rational subfields
-  `k(x)` descend.
-* `TauCeti.GaloisDescent.finrank_ratFunc_fixedField` and
-  `TauCeti.GaloisDescent.finiteDimensional_ratFunc_fixedField`: degree and finiteness over `k(t)`
-  descend.
+* {forward}`TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top_of_isOpen` and
+  {forward}`TauCeti.GaloisDescent.constantCompositum_fixedField_eq_top`: $`F` is the constant-field
+  compositum of $`F^{\rho(\operatorname{Gal}(L/k))}` with $`L`.
+* {forward}`TauCeti.GaloisDescent.isFunctionField_fixedField`: the fixed field
+  ({name}`IntermediateField.fixedField`) of the range ({name}`MonoidHom.range`) of $`\rho` is an
+  algebraic function field over $`k`.
+* {forward}`TauCeti.GaloisDescent.finrank_fixedField_over_adjoin_simple`: degrees over rational
+  subfields $`k(x)` descend.
+* {forward}`TauCeti.GaloisDescent.finrank_ratFunc_fixedField` and
+  {forward}`TauCeti.GaloisDescent.finiteDimensional_ratFunc_fixedField`: degree and finiteness over
+  $`k(t)` descend.
 
 ## References
 
-* B. Köck, *Belyi's theorem revisited*, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
+* B. Köck, _Belyi's theorem revisited_, Beiträge zur Algebra und Geometrie 45 (2004), 253–265,
   (1.9) Theorem.
-* J.-M. Couveignes, *Calcul et rationalité de fonctions de Belyi en genre 0*, Annales de
+* J.-M. Couveignes, _Calcul et rationalité de fonctions de Belyi en genre 0_, Annales de
   l'Institut Fourier 44 (1994), Théorème 3 (critère de Weil).
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section 3.6.
 -/
 
@@ -80,8 +87,9 @@ private theorem setRange_algebraMap (E : IntermediateField k F) :
     Set.range (algebraMap E F) = (E : Set F) :=
   E.toSubalgebra.setRange_algebraMap
 
-/-- **The descended field generates.** For a semilinear action `ρ` of a finite automorphism group
-of `L / k` on `F`, the field `F` is the compositum of the fixed field of `ρ` with `L`. -/
+/-- *The descended field generates.* For a semilinear action {lean}`ρ` of a finite automorphism
+group of $`L / k` on {lean}`F`, the field {lean}`F` is the compositum of the fixed field of
+{lean}`ρ` with {lean}`L`. -/
 theorem constantCompositum_fixedField_eq_top [Finite (L ≃ₐ[k] L)]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a)) :
@@ -92,9 +100,9 @@ theorem constantCompositum_fixedField_eq_top [Finite (L ≃ₐ[k] L)]
 
 variable [IsScalarTower k L F]
 
-/-- **The descended field of a discrete semilinear action generates.** For an arbitrary Galois
-extension `L / k` and a semilinear action `ρ` of `Gal(L/k)` on `F` with open stabilizers, `F` is
-the compositum of `fixedField ρ.range` with `L`. -/
+/-- *The descended field of a discrete semilinear action generates.* For an arbitrary Galois
+extension $`L / k` and a semilinear action {lean}`ρ` of $`\operatorname{Gal}(L/k)` on {lean}`F` with
+open stabilizers, {lean}`F` is the compositum of {lean}`fixedField ρ.range` with {lean}`L`. -/
 theorem constantCompositum_fixedField_eq_top_of_isOpen [IsGalois k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -146,10 +154,10 @@ private theorem finiteDimensional_fixedField_adjoin_simple [IsGalois k L]
   have : Finite (Module.Basis.ofVectorSpaceIndex k⟮x⟯ F₀) := Module.Finite.finite_basis b'
   exact Module.Finite.of_basis b
 
-/-- **The function-field property descends along a discrete semilinear action.** Let `L / k` be an
-arbitrary Galois extension and let `F / L` be an algebraic function field. For a semilinear action
-`ρ` of `Gal(L/k)` on `F` whose stabilizers are open, the fixed field `fixedField ρ.range` is an
-algebraic function field over `k`. -/
+/-- *The function-field property descends along a discrete semilinear action.* Let $`L / k` be an
+arbitrary Galois extension and let $`F / L` be an algebraic function field. For a semilinear action
+{lean}`ρ` of $`\operatorname{Gal}(L/k)` on {lean}`F` whose stabilizers are open, the fixed field
+{lean}`fixedField ρ.range` is an algebraic function field over {lean}`k`. -/
 theorem isFunctionField_fixedField [IsGalois k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -174,9 +182,10 @@ theorem isFunctionField_fixedField [IsGalois k L]
   have : FiniteDimensional k⟮x⟯ F₀ := finiteDimensional_fixedField_adjoin_simple hρ hopen x
   exact .of_finiteDimensional_adjoin hx
 
-/-- **Degrees descend along discrete semilinear actions.** For an arbitrary Galois extension
-`L / k`, a semilinear action `ρ` of `Gal(L/k)` on `F` with open stabilizers, and an element `x` of
-its fixed field `F₀`, the degree of `F₀` over `k(x)` is the degree of `F` over `L(x)`. -/
+/-- *Degrees descend along discrete semilinear actions.* For an arbitrary Galois extension $`L / k`,
+a semilinear action {lean}`ρ` of $`\operatorname{Gal}(L/k)` on {lean}`F` with open stabilizers, and
+an element {lean}`x` of its fixed field $`F_0`, the degree of $`F_0` over $`k(x)` is the degree of
+{lean}`F` over $`L(x)`. -/
 theorem finrank_fixedField_over_adjoin_simple [IsGalois k L]
     {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)}
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
@@ -197,10 +206,10 @@ variable [Algebra (RatFunc L) F] [IsScalarTower L (RatFunc L) F] [IsGalois k L]
   {ρ : (L ≃ₐ[k] L) →* (F ≃ₐ[k] F)} [Algebra (RatFunc k) (fixedField ρ.range)]
   [IsScalarTower k (RatFunc k) (fixedField ρ.range)]
 
-/-- **The degree of a Belyi map descends along discrete semilinear actions.** Let `ρ` be a
-semilinear action of `Gal(L/k)` with open stabilizers on a field `F` over `L(t)`. If the variable
-of `k(t)` acts on the fixed field `F₀` of `ρ` as the variable of `L(t)` acts on `F`, then
-`[F₀ : k(t)] = [F : L(t)]`. -/
+/-- *The degree of a Belyi map descends along discrete semilinear actions.* Let {lean}`ρ` be a
+semilinear action of $`\operatorname{Gal}(L/k)` with open stabilizers on a field {lean}`F` over
+$`L(t)`. If the variable of $`k(t)` acts on the fixed field $`F_0` of {lean}`ρ` as the variable of
+$`L(t)` acts on {lean}`F`, then $`[F_0 : k(t)] = [F : L(t)]`. -/
 theorem finrank_ratFunc_fixedField
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
     (hopen : ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x})
@@ -211,9 +220,9 @@ theorem finrank_ratFunc_fixedField
   exact finrank_fixedField_over_adjoin_simple hρ hopen
     (algebraMap (RatFunc k) (fixedField ρ.range) RatFunc.X)
 
-/-- The fixed field of a discrete semilinear action of `Gal(L/k)` on a field `F` finite over
-`L(t)` is finite over `k(t)`, when the variable of `k(t)` acts on it as the variable of `L(t)` acts
-on `F`. -/
+/-- The fixed field of a discrete semilinear action of $`\operatorname{Gal}(L/k)` on a field
+{lean}`F` finite over $`L(t)` is finite over $`k(t)`, when the variable of $`k(t)` acts on it as the
+variable of $`L(t)` acts on {lean}`F`. -/
 theorem finiteDimensional_ratFunc_fixedField [FiniteDimensional (RatFunc L) F]
     (hρ : ∀ σ a, ρ σ (algebraMap L F a) = algebraMap L F (σ a))
     (hopen : ∀ x : F, IsOpen {σ : L ≃ₐ[k] L | ρ σ x = x})

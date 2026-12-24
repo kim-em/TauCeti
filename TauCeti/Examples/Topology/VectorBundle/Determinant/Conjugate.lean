@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.VectorBundle.Determinant.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Clients of native determinant conjugation
 
@@ -25,7 +27,7 @@ namespace TauCeti.Examples.DetBundleConjugate
 
 universe u
 
-/-- The scalar `I` really becomes `-I` after forgetting a conjugate scalar action, even on
+/-- The scalar $`I` really becomes $`-I` after forgetting a conjugate scalar action, even on
 an exterior power of an infinite-dimensional module. -/
 theorem nonrealScalar_on_infiniteModule (a : Fin 2 → (ℕ → ℂ)) :
     ofConj (exteriorPower.conjugateEquiv 2
@@ -107,7 +109,7 @@ theorem zeroMap_independentModel_naturality
     (E := Trivial Unit Plane) (E' := Trivial Unit Plane)
     (by simp) () (0 : Plane →ₗ[ℂ] Plane) v
 
-/-- Pullback along `z ↦ z²` commutes on the actual native total spaces. -/
+/-- Pullback along $`z \mapsto z^2` commutes on the actual native total spaces. -/
 theorem square_pullback :
     let f : C(ℂ, ℂ) := ⟨fun z => z ^ 2, continuous_id.pow 2⟩
     (DetBundle.pullbackHomeomorph (𝕜 := ℂ) (F := Conjugate Plane)
@@ -146,7 +148,7 @@ theorem rankTwo_nonreal_inverse_chart :
         Complex.I))
 
 /-- The pointwise bundle-isomorphism corollary elaborates over an empty base without a
-`Nonempty` hypothesis, with model presentations in independent universes. -/
+{name}`Nonempty` hypothesis, with model presentations in independent universes. -/
 theorem emptyBase_bundleIso_naturality (x : Empty)
     (v : DetBundle ℂ (Conjugate Plane) (ConjugateBundle (Trivial Empty Plane)) x) :
     let e : ∀ _ : Empty, Plane ≃L[ℂ] ULift.{u} Plane := fun _ =>
@@ -174,7 +176,7 @@ theorem unitBase_bundleIso_naturality (x : Unit)
   DetBundle.conjugateLinearEquiv_bundleIso_naturality _ x v
 
 /-- The inverse target comparison conjugates the inverse determinant pullback on arbitrary
-rank-two vectors over the pullback along `z ↦ z²`. -/
+rank-two vectors over the pullback along $`z \mapsto z^2`. -/
 theorem square_pullback_target_inverse :
     let f : C(ℂ, ℂ) := ⟨fun z => z ^ 2, continuous_id.pow 2⟩
     ∀ p : TotalSpace (Conjugate ℂ)

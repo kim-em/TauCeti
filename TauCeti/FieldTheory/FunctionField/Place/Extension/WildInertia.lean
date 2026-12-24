@@ -9,16 +9,18 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.RamificationGrou
 public import Mathlib.GroupTheory.PGroup
 import TauCeti.RingTheory.LocalRing.RamificationGroup.Graded
 
+set_option doc.verso true
+
 /-!
 # Positive ramification groups are p-groups
 
-For a place in residue characteristic `p`, every successive quotient of the positive
-ramification filtration has exponent `p`. When the inertia group is finite, the filtration
+For a place in residue characteristic $`p`, every successive quotient of the positive
+ramification filtration has exponent $`p`. When the inertia group is finite, the filtration
 eventually reaches the trivial group. Iterating the quotient statement shows that every
-element of a positive ramification group has `p`-power order, so the whole group is a
-`p`-group. In particular, the first positive group is the wild inertia group.
+element of a positive ramification group has $`p`-power order, so the whole group is a
+$`p`-group. In particular, the first positive group is the wild inertia group.
 
-This is the group-theoretic conclusion of Stichtenoth, *Algebraic Function Fields and Codes*,
+This is the group-theoretic conclusion of Stichtenoth, _Algebraic Function Fields and Codes_,
 second edition, Proposition 3.8.5. It uses no perfectness assumption on the residue field.
 -/
 
@@ -36,9 +38,10 @@ variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 variable (F)
 
 omit [Algebra k F] [IsScalarTower k F F'] in
-/-- Every positive ramification group of a finite inertia group is a `p`-group in residue
-characteristic `p`. This includes the wild inertia group `G₁`. It is the case of the valuation ring
-`𝒪_P` of `TauCeti.IsLocalRing.isPGroup_ramificationGroup_of_eq_bot`. -/
+/-- Every positive ramification group of a finite inertia group is a {lean}`p`-group in residue
+characteristic {lean}`p`. This includes the wild inertia group $`G_1`. It is the case of the
+valuation ring $`\mathcal{O}_P` of {name}`TauCeti.IsLocalRing.isPGroup_ramificationGroup_of_eq_bot`.
+-/
 theorem isPGroup_ramificationGroup_succ (P : Place k F') (p i : ℕ)
     [CharP P.ResidueField p] [Finite (ramificationGroup F P 0)] :
     IsPGroup p (ramificationGroup F P (i + 1)) := by

@@ -14,35 +14,43 @@ import TauCeti.FieldTheory.Finite.Minpoly.BaseChange
 import TauCeti.FieldTheory.Finite.Minpoly.Orbit
 import TauCeti.RingTheory.Adjoin.Polynomial.Basic
 import TauCeti.RingTheory.TensorProduct.BaseChange.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of a finite field extension along a finite field extension
 
-Let `k ⊆ k'` be finite fields, `q = |k|`, `l = [k' : k]`, `K` a field containing `k'`, and
-`P ∈ k[X]` irreducible of degree `m`. Let `L` be a field of degree `m` over `k` with a root `α` of
-`P`, and `φ : k' ⊗[k] L →ₐ[k'] K`. Put `x = φ(1 ⊗ α)` and `d = gcd(m, l)`.
+Let $`k \subseteq k'` be finite fields, $`q = |k|`, $`l = [k' : k]`, $`K` a field containing $`k'`,
+and $`P \in k[X]` irreducible of degree $`m`. Let $`L` be a field of degree $`m` over $`k` with a
+root $`\alpha` of $`P`, and $`\varphi`, a $`k'`-algebra map from $`k' \otimes_{k} L` to $`K`. Put
+$`x = \varphi(1 \otimes \alpha)` and $`d = \gcd(m, l)`.
 
-For `c : ℕ`, the Frobenius twist `AlgHom.frobeniusTwist φ c` is the `k'`-algebra map
-`a ⊗ b ↦ a · φ(1 ⊗ b) ^ q ^ c`; it takes values in `k'(x)`. The `d` twists by `m - i`, `i < d`,
-together give a `k'`-algebra isomorphism
-`TauCeti.FiniteField.tensorProductAlgEquivPi : k' ⊗[k] L ≃ₐ[k'] (Fin d → k'(x))`. It is onto by
-the Chinese remainder theorem, as its components at `1 ⊗ α` have pairwise distinct minimal
-polynomials over `k'`, and both sides have dimension `m` over `k'`.
+For $`c : \mathbb{N}`, the Frobenius twist $`\operatorname{frobeniusTwist}(\varphi, c)` is the
+$`k'`-algebra map $`a \otimes b \mapsto a \cdot \varphi(1 \otimes b)^{q^c}`; it takes values in
+$`k'(x)`. The $`d` twists by $`m - i`, $`i < d`, together give a $`k'`-algebra isomorphism
+{forward}`TauCeti.FiniteField.tensorProductAlgEquivPi`,
+$`k' \otimes_{k} L \simeq_{k'} (\operatorname{Fin}(d) \to k'(x))`. It is onto by the
+Chinese remainder theorem, as its components at $`1 \otimes \alpha` have pairwise distinct minimal
+polynomials over $`k'`, and both sides have dimension $`m` over $`k'`.
 
-Through these components, the image under `φ` of the norm `∏_{τ ∈ Gal(k'/k)} (τ ⊗ 1) t` is
-`∏_{i < d} (frobeniusTwist φ (m - i) t ^ S) ^ q ^ i`, `S = ∑_{j < l / d} q ^ (m j)`
-(`TauCeti.FiniteField.map_prod_map_eq_prod_frobeniusTwist`): the `l` ring maps `φ ∘ (τ ⊗ 1)` are
-the maps `t ↦ frobeniusTwist φ (m - i) t ^ q ^ (m j + i)`, matched through
-`τ = Frob ^ ((m j + i) mod l)` (`Nat.bijective_mul_add_mod`).
+Through these components, the image under $`\varphi` of the norm
+$`\prod_{\tau \in \operatorname{Gal}(k'/k)} (\tau \otimes 1) t` is
+$`\prod_{i < d} \left(\operatorname{frobeniusTwist}(\varphi, m - i)(t)^{S}\right)^{q^{i}}`,
+$`S = \sum_{j < l / d} q^{m j}`
+({forward}`TauCeti.FiniteField.map_prod_map_eq_prod_frobeniusTwist`): the $`l` ring maps
+$`\varphi \circ (\tau \otimes 1)` are the maps
+$`t \mapsto \operatorname{frobeniusTwist}(\varphi, m - i)(t)^{q^{m j + i}}`, matched through
+$`\tau = \operatorname{Frob}^{(m j + i) \bmod l}` ({name}`Nat.bijective_mul_add_mod`).
 
 ## Main results
 
-* `AlgHom.frobeniusTwist`, `AlgHom.frobeniusTwist_tmul`: the Frobenius
-  twists of `φ`.
-* `TauCeti.FiniteField.map_prod_map_eq_prod_frobeniusTwist`: the norm through the twists.
-* `TauCeti.FiniteField.tensorProductAlgEquivPi`,
-  `TauCeti.FiniteField.coe_tensorProductAlgEquivPi_apply`: the isomorphism
-  `k' ⊗[k] L ≃ₐ[k'] (Fin d → k'(x))`.
+* {forward}`AlgHom.frobeniusTwist`, {forward}`AlgHom.frobeniusTwist_tmul`: the Frobenius
+  twists of $`\varphi`.
+* {forward}`TauCeti.FiniteField.map_prod_map_eq_prod_frobeniusTwist`: the norm through the twists.
+* {forward}`TauCeti.FiniteField.tensorProductAlgEquivPi`,
+  {forward}`TauCeti.FiniteField.coe_tensorProductAlgEquivPi_apply`: the isomorphism
+  of $`k'`-algebras from $`k' \otimes_{k} L` to $`(\operatorname{Fin}(d) \to k'(x))`.
 -/
 
 public section
@@ -60,13 +68,15 @@ variable {k k' K L : Type*} [Field k] [CommSemiring k'] [Algebra k k']
   [CommRing K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
   [Semiring L] [Algebra k L]
 
-/-- The Frobenius twist `a ⊗ b ↦ a · φ(1 ⊗ b) ^ q ^ c` of `φ : k' ⊗[k] L →ₐ[k'] K`, `q = |k|`. -/
+/-- The Frobenius twist $`a \otimes b \mapsto a \cdot \varphi(1 \otimes b)^{q^c}` of
+{lean}`φ : k' ⊗[k] L →ₐ[k'] K`, $`q = |k|`. -/
 noncomputable def frobeniusTwist [Fintype k] (φ : k' ⊗[k] L →ₐ[k'] K) (c : ℕ) :
     k' ⊗[k] L →ₐ[k'] K :=
   let e := Algebra.TensorProduct.liftEquivRight k k' L K
   e ((FiniteField.frobeniusAlgHom k K ^ c).comp (e.symm φ))
 
-/-- The Frobenius twist on pure tensors: `a ⊗ b ↦ a · φ(1 ⊗ b) ^ q ^ c`. -/
+/-- The Frobenius twist on pure tensors: $`a \otimes b \mapsto a \cdot \varphi(1 \otimes b)^{q^c}`.
+-/
 @[simp]
 theorem frobeniusTwist_tmul [Fintype k] (φ : k' ⊗[k] L →ₐ[k'] K) (c : ℕ) (a : k') (b : L) :
     frobeniusTwist φ c (a ⊗ₜ b) = algebraMap k' K a * φ (1 ⊗ₜ b) ^ Fintype.card k ^ c := by
@@ -88,8 +98,8 @@ variable {k k' K L : Type*} [Field k] [Field k'] [Algebra k k']
   [CommRing K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
   [Field L] [Algebra k L]
 
-/-- The `l` ring maps `φ ∘ (τ ⊗ 1)` are the `q ^ (n j + i)`-th powers of the twist by `n - i`,
-for `τ` the `(n j + i) mod l`-th power of the Frobenius. -/
+/-- The $`l` ring maps $`\varphi \circ (\tau \otimes 1)` are the $`q^{n j + i}`-th powers of the
+twist by $`n - i`, for $`\tau` the $`(n j + i) \bmod l`-th power of the Frobenius. -/
 private theorem map_frobenius_pow_eq [Fintype k] [Finite k'] [Finite L] {n : ℕ}
     (hn : finrank k L = n) (φ : k' ⊗[k] L →ₐ[k'] K) {i j : ℕ} (hi : i ≤ n) (t : k' ⊗[k] L) :
     φ (Algebra.TensorProduct.map
@@ -120,9 +130,10 @@ private theorem map_frobenius_pow_eq [Fintype k] [Finite k'] [Finite L] {n : ℕ
   refine (DFunLike.congr_fun hgh t).trans ?_
   simp [h, FiniteField.coe_frobeniusAlgHom, pow_iterate]
 
-/-- **The norm through the Frobenius twists.** With `d = gcd(n, l)` and
-`S = ∑_{j < l / d} q ^ (n j)`, `φ(∏_τ (τ ⊗ 1) t) = ∏_{i < d} (φ_i(t) ^ S) ^ q ^ i`, where
-`φ_i = frobeniusTwist φ (n - i)`. -/
+/-- *The norm through the Frobenius twists.* With $`d = \gcd(n, l)` and
+$`S = \sum_{j < l / d} q^{n j}`,
+$`\varphi(\prod_{\tau} (\tau \otimes 1) t) = \prod_{i < d} (\varphi_i(t)^S)^{q^i}`, where
+$`\varphi_i = \operatorname{frobeniusTwist}(\varphi, n - i)`. -/
 theorem map_prod_map_eq_prod_frobeniusTwist [Fintype k] [Finite k'] [Finite L] {n : ℕ}
     (hn : finrank k L = n) (φ : k' ⊗[k] L →ₐ[k'] K) (t : k' ⊗[k] L) :
     φ (∏ τ : k' ≃ₐ[k] k', Algebra.TensorProduct.map τ.toAlgHom (AlgHom.id k L) t) =
@@ -151,7 +162,7 @@ end Norm
 variable {k k' K L : Type*} [Field k] [Field k'] [Algebra k k'] [Field K] [Algebra k K]
   [Algebra k' K] [IsScalarTower k k' K] [Ring L] [Nontrivial L] [Algebra k L]
 
-/-- The Frobenius twists of `φ` take values in `k'(x)`, `x = φ(1 ⊗ α)`. -/
+/-- The Frobenius twists of {lean}`φ` take values in $`k'(x)`, $`x = \varphi(1 \otimes \alpha)`. -/
 theorem frobeniusTwist_mem_adjoin [Fintype k] {P : k[X]} (hP : Irreducible P)
     (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L} (hα : aeval α P = 0)
     (c : ℕ) (t : k' ⊗[k] L) : frobeniusTwist φ c t ∈ k'⟮φ (1 ⊗ₜ α)⟯ := by
@@ -171,7 +182,8 @@ theorem frobeniusTwist_mem_adjoin [Fintype k] {P : k[X]} (hP : Irreducible P)
   have htop : Algebra.adjoin k' {(1 : k') ⊗ₜ[k] α} = ⊤ := by simpa using hbase
   exact hle (htop ▸ Algebra.mem_top)
 
-/-- The `k'`-algebra map `k' ⊗ L → k'(x) ^ d`, `t ↦ (frobeniusTwist φ (n - i) t)_{i < d}`. -/
+/-- The {lean}`k'`-algebra map $`k' \otimes L \to k'(x)^d`,
+$`t \mapsto (\operatorname{frobeniusTwist}(\varphi, n - i)(t))_{i < d}`. -/
 private noncomputable def decomp [Fintype k] {P : k[X]} (hP : Irreducible P)
     (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L} (hα : aeval α P = 0) :
     k' ⊗[k] L →ₐ[k'] (Fin (Nat.gcd P.natDegree (finrank k k')) → k'⟮φ (1 ⊗ₜ α)⟯) :=
@@ -184,15 +196,17 @@ private theorem coe_decomp_apply [Fintype k] {P : k[X]} (hP : Irreducible P)
     (decomp hP hL φ hα t i : K) = frobeniusTwist φ (P.natDegree - i) t :=
   rfl
 
-/-- The `i`-th component of `decomp` at `1 ⊗ α` is `x ^ q ^ (deg P - i)`, `x = φ(1 ⊗ α)`. -/
+/-- The {lean}`i`-th component of {name}`decomp` at $`1 \otimes \alpha` is $`x^{q^{\deg P - i}}`,
+$`x = \varphi(1 \otimes \alpha)`. -/
 private theorem coe_decomp_one_tmul [Fintype k] {P : k[X]} (hP : Irreducible P)
     (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L} (hα : aeval α P = 0)
     (i : Fin (Nat.gcd P.natDegree (finrank k k'))) :
     (decomp hP hL φ hα (1 ⊗ₜ α) i : K) = φ (1 ⊗ₜ α) ^ Fintype.card k ^ (P.natDegree - i) := by
   simp [coe_decomp_apply, frobeniusTwist_tmul]
 
-/-- The components of `decomp` at `1 ⊗ α` have pairwise distinct minimal polynomials over `k'`:
-they are Frobenius conjugates of `x` over `k` that are not conjugate over `k'`. -/
+/-- The components of {name}`decomp` at $`1 \otimes \alpha` have pairwise distinct minimal
+polynomials over {lean}`k'`: they are Frobenius conjugates of $`x` over {lean}`k` that are not
+conjugate over {lean}`k'`. -/
 private theorem injective_minpoly_decomp [Fintype k] [Finite k'] {P : k[X]}
     (hP : Irreducible P) (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L}
     (hα : aeval α P = 0) :
@@ -218,9 +232,9 @@ private theorem injective_minpoly_decomp [Fintype k] [Finite k'] {P : k[X]}
   rw [hmin, hmin]
   exact hij
 
-/-- **Chinese remainder theorem for `decomp`.** The map `decomp` is onto: the minimal polynomials
-over `k'` of its components at `1 ⊗ α` are pairwise coprime, and each component generates
-`k'(x)`. -/
+/-- *Chinese remainder theorem for {name}`decomp`.* The map {name}`decomp` is onto: the minimal
+polynomials over {lean}`k'` of its components at $`1 \otimes \alpha` are pairwise coprime, and each
+component generates $`k'(x)`. -/
 private theorem surjective_decomp [Fintype k] [Finite k'] {P : k[X]}
     (hP : Irreducible P) (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L}
     (hα : aeval α P = 0) : Function.Surjective (decomp hP hL φ hα) := by
@@ -259,8 +273,8 @@ private theorem surjective_decomp [Fintype k] [Finite k'] {P : k[X]}
   rw [he, hi, aeval_comp, map_pow, aeval_X, hy_pow,
     ← adjoin.powerBasis_gen hint, ← (hg i).2]
 
-/-- The map `decomp` is an isomorphism: it is onto (`surjective_decomp`), and both sides
-have dimension `deg P` over `k'`. -/
+/-- The map {name}`decomp` is an isomorphism: it is onto ({name}`surjective_decomp`), and both sides
+have dimension $`\deg P` over {lean}`k'`. -/
 private theorem bijective_decomp [Fintype k] [Finite k'] {P : k[X]}
     (hP : Irreducible P) (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L}
     (hα : aeval α P = 0) : Function.Bijective (decomp hP hL φ hα) := by
@@ -282,17 +296,20 @@ private theorem bijective_decomp [Fintype k] [Finite k'] {P : k[X]}
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank
     (f := (decomp hP hL φ hα).toLinearMap)).mpr hsurj
 
-/-- **The decomposition of `k' ⊗[k] L`.** For finite fields `k ⊆ k'` and `L` of degree
-`m = deg P` over `k` generated by a root `α` of the irreducible `P ∈ k[X]`, and
-`φ : k' ⊗[k] L →ₐ[k'] K`, the Frobenius twists `frobeniusTwist φ (m - i)`, `i < gcd(m, [k' : k])`,
-give a `k'`-algebra isomorphism of `k' ⊗[k] L` with `gcd(m, [k' : k])` copies of `k'(φ(1 ⊗ α))`. -/
+/-- *The decomposition of $`k' \otimes_{k} L`.* For finite fields $`k \subseteq k'` and {lean}`L` of
+degree $`m = \deg P` over {lean}`k` generated by a root {lean}`α` of the irreducible $`P \in k[X]`,
+and {lean}`φ : k' ⊗[k] L →ₐ[k'] K`, the Frobenius twists
+$`\operatorname{frobeniusTwist}(\varphi, m - i)`, $`i < \gcd(m, [k' : k])`, give a
+{lean}`k'`-algebra isomorphism of $`k' \otimes_{k} L` with $`\gcd(m, [k' : k])` copies of
+$`k'(\varphi(1 \otimes \alpha))`. -/
 noncomputable def tensorProductAlgEquivPi [Fintype k] [Finite k'] {P : k[X]}
     (hP : Irreducible P) (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L}
     (hα : aeval α P = 0) :
     k' ⊗[k] L ≃ₐ[k'] (Fin (Nat.gcd P.natDegree (finrank k k')) → k'⟮φ (1 ⊗ₜ α)⟯) :=
   AlgEquiv.ofBijective (decomp hP hL φ hα) (bijective_decomp hP hL φ hα)
 
-/-- The `i`-th component of `tensorProductAlgEquivPi` is the twist `frobeniusTwist φ (m - i)`. -/
+/-- The {lean}`i`-th component of {name}`tensorProductAlgEquivPi` is the twist
+$`\operatorname{frobeniusTwist}(\varphi, m - i)`. -/
 @[simp]
 theorem coe_tensorProductAlgEquivPi_apply [Fintype k] [Finite k'] {P : k[X]}
     (hP : Irreducible P) (hL : finrank k L = P.natDegree) (φ : k' ⊗[k] L →ₐ[k'] K) {α : L}

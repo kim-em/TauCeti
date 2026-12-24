@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Polynomial.XPow.SubOne
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Remainder
 import TauCeti.Examples.RingTheory.Polynomial.Resultant.Remainder
 
+set_option doc.verso true
+
 /-!
 # Examples: the simultaneous remainder map
 
-At order three, the simultaneous remainder map `E_3` sends `q`, `q ^ 2` and `1 - q` to `z_3`,
-`-1 - z_3` and `1 - z_3`. Over `ℤ` the factors `q - 1` and `q + 1` of `q ^ 2 - 1` generate an
-ideal containing `2`. They are not coprime (`TauCeti.Examples.not_isCoprime_cyclotomic_one_two`),
-but a common multiple of them is still a multiple of `q ^ 2 - 1`, and `E_2` is injective but not
-surjective. Over `ℚ`, `E_2` is bijective. Over `ZMod 4`, where `2` is a zero divisor, `E_2` is not
-injective. For `N ≥ 1`, `E_N` is injective over every ring that is torsion-free as a `ℤ`-module
-and bijective over every `ℚ`-algebra.
+At order three, the simultaneous remainder map $`E_3` sends $`q`, $`q^2` and $`1 - q` to $`z_3`,
+$`-1 - z_3` and $`1 - z_3`. Over $`\mathbb{Z}` the factors $`q - 1` and $`q + 1` of $`q^2 - 1`
+generate an ideal containing $`2`. They are not coprime
+({name (scope := "TauCeti.Examples.RingTheory.Polynomial.Cyclotomic.Comaximal")}`TauCeti.Examples.not_isCoprime_cyclotomic_one_two`),
+but a common multiple of them is still a multiple of $`q^2 - 1`, and $`E_2` is injective but not
+surjective. Over $`\mathbb{Q}`, $`E_2` is bijective. Over {lean}`ZMod 4`, where $`2` is a zero
+divisor, $`E_2` is not injective. For $`N \ge 1`, $`E_N` is injective over every ring that is
+torsion-free as a $`\mathbb{Z}`-module and bijective over every $`\mathbb{Q}`-algebra.
 
-The rows of the remainder matrix of `E_N` are `(1, 0)` at `N = 1`, `(1, 0), (2, 0)` at `N = 2`
-and `(1, 0), (3, 0), (3, 1)` at `N = 3`, and the matrices are `[1]`, `[[1, 1], [1, -1]]` and
-`[[1, 1, 1], [1, 0, -1], [0, 1, -1]]`. Its absolute determinant `D_2(N)` is
-`1, 2, 3, 8, 5, 72, 7, 128` for `N = 1, …, 8`.
+The rows of the remainder matrix of $`E_N` are $`(1, 0)` at $`N = 1`, $`(1, 0), (2, 0)` at $`N = 2`
+and $`(1, 0), (3, 0), (3, 1)` at $`N = 3`, and the matrices are $`[1]`, $`[[1, 1], [1, -1]]` and
+$`[[1, 1, 1], [1, 0, -1], [0, 1, -1]]`. Its absolute determinant $`D_2(N)` is
+$`1, 2, 3, 8, 5, 72, 7, 128` for $`N = 1, \ldots, 8`.
 -/
 
 public section
@@ -137,19 +140,19 @@ example {R : Type*} [CommRing R] [Algebra ℚ R] (N : ℕ) [NeZero N] :
   simpa using (isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 (NeZero.ne N) : (N : ℚ) ≠ 0)).map
     (algebraMap ℚ R)
 
-/-- At order one the remainder matrix has the single row `(1, 0)`. -/
+/-- At order one the remainder matrix has the single row $`(1, 0)`. -/
 theorem listRemainderLabels_divisors_one :
     listRemainderLabels Nat.totient (Nat.divisors 1).sort = [(1, 0)] := by
   rw [Nat.divisors_one, Finset.sort_singleton]
   simp
 
-/-- At order two the rows of the remainder matrix are `(1, 0)` and `(2, 0)`. -/
+/-- At order two the rows of the remainder matrix are $`(1, 0)` and $`(2, 0)`. -/
 theorem listRemainderLabels_divisors_two :
     listRemainderLabels Nat.totient (Nat.divisors 2).sort = [(1, 0), (2, 0)] := by
   rw [Nat.prime_two.divisors]
   simp [Finset.sort_insert]
 
-/-- At order three the rows of the remainder matrix are `(1, 0)`, `(3, 0)` and `(3, 1)`. -/
+/-- At order three the rows of the remainder matrix are $`(1, 0)`, $`(3, 0)` and $`(3, 1)`. -/
 theorem listRemainderLabels_divisors_three :
     listRemainderLabels Nat.totient (Nat.divisors 3).sort = [(1, 0), (3, 0), (3, 1)] := by
   rw [Nat.prime_three.divisors]

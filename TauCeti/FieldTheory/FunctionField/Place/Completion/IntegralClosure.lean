@@ -8,60 +8,68 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.LocalDegree
 public import TauCeti.FieldTheory.FunctionField.Place.Completion.ResidueExtension
 import Mathlib.FieldTheory.SeparableClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closure, separability, and local invariants of completed places
 
-Let `P'` be a place of `F' / k'` lying over a place `P` of `F / k` in an integral field extension
-`F' / F`. Without any residue-field finiteness hypothesis, the local integral closure `𝒪'_P` of
-`𝒪_P` in `F'` embeds injectively into the completed valuation ring `𝒪̂_{P'}` via
-`TauCeti.Place.completionIntegersIntegralClosureHom`, and when `F' / F` is separable every
-completed element of `F'` remains separable over `F̂_P`
-(`TauCeti.Place.isSeparable_completionEmbedding`).
+Let $`P'` be a place of $`F' / k'` lying over a place $`P` of $`F / k` in an integral field
+extension $`F' / F`. Without any residue-field finiteness hypothesis, the local integral closure
+$`\mathcal{O}'_P` of $`\mathcal{O}_P` in $`F'` embeds injectively into the completed valuation ring
+$`\hat{\mathcal{O}}_{P'}` via {forward}`TauCeti.Place.completionIntegersIntegralClosureHom`, and
+when $`F' / F` is separable every completed element of $`F'` remains separable over $`\hat{F}_P`
+({forward}`TauCeti.Place.isSeparable_completionEmbedding`).
 
-Under the locally installed algebra structures `TauCeti.Place.completionExtensionAlgebra` and
-`TauCeti.Place.completionIntegersExtensionAlgebra`, when the residue extension at `P'` is finite,
-`𝒪̂_{P'}` is finite over `𝒪̂_P` (`TauCeti.Place.moduleFinite_completionIntegers`), hence integral
-over `𝒪̂_P`; since valuation rings are integrally closed in their fraction fields, `𝒪̂_{P'}` is the
-integral closure of `𝒪̂_P` in `F̂_{P'}` (`TauCeti.Place.isIntegralClosure_completionIntegers`). If
-`F' / F` is also separable, those completed elements of `F'` span `F̂_{P'}` over `F̂_P`, so the
-completed extension `F̂_{P'} / F̂_P` is separable as well (`TauCeti.Place.isSeparable_completion`),
+Under the locally installed algebra structures {name}`TauCeti.Place.completionExtensionAlgebra` and
+{name}`TauCeti.Place.completionIntegersExtensionAlgebra`, when the residue extension at $`P'` is
+finite, $`\hat{\mathcal{O}}_{P'}` is finite over $`\hat{\mathcal{O}}_P`
+({name}`TauCeti.Place.moduleFinite_completionIntegers`), hence integral over $`\hat{\mathcal{O}}_P`;
+since valuation rings are integrally closed in their fraction fields, $`\hat{\mathcal{O}}_{P'}` is
+the integral closure of $`\hat{\mathcal{O}}_P` in $`\hat{F}_{P'}`
+({name}`TauCeti.Place.isIntegralClosure_completionIntegers`). If $`F' / F` is also separable, those
+completed elements of $`F'` span $`\hat{F}_{P'}` over $`\hat{F}_P`, so the completed extension
+$`\hat{F}_{P'} / \hat{F}_P` is separable as well ({name}`TauCeti.Place.isSeparable_completion`),
 regardless of whether the residue extension is separable.
 
-When `F` and `F'` share a constant field `k` and the residue extension is finite, the completed
-places `P'.completionPlace` and `P.completionPlace` form an extension of places with
-`P'.completionPlace.restrict k P.Completion = P.completionPlace` and matching relative degree. This
-makes `𝒪̂_P ⊆ 𝒪̂_{P'}` an instance of the general local-extension and different-ideal machinery for
-discrete valuation rings.
+When $`F` and $`F'` share a constant field $`k` and the residue extension is finite, the completed
+places {name}`TauCeti.Place.completionPlace` of $`P'` and {name}`TauCeti.Place.completionPlace` of
+$`P` form an extension of places with
+$`\operatorname{restrict}_{k, \hat{F}_P}(\operatorname{completionPlace}(P')) = \operatorname{completionPlace}(P)`
+and matching relative degree. This makes $`\hat{\mathcal{O}}_P \subseteq \hat{\mathcal{O}}_{P'}` an
+instance of the general local-extension and different-ideal machinery for discrete valuation rings.
 
 The integral-closure identification parallels the affine-model theorem in
-`TauCeti/RingTheory/DedekindDomain/AdicValuation/IntegralClosure.lean`, and the separability
-transfer provides the intrinsic-place counterpart of
-`TauCeti/NumberTheory/NumberField/LocalGlobal/Separable.lean`.
+{module -checked}`TauCeti.RingTheory.DedekindDomain.AdicValuation.IntegralClosure`, and the
+separability transfer provides the intrinsic-place counterpart of
+the local-global separability transfer for number fields.
 
 ## Main definitions
 
-* `TauCeti.Place.completionIntegersIntegralClosureHom`: the canonical ring homomorphism
-  `𝒪'_P →+* 𝒪̂_{P'}` from the local integral closure at `P` to the completed valuation ring at `P'`.
+* {forward}`TauCeti.Place.completionIntegersIntegralClosureHom`: the canonical ring homomorphism
+  $`\mathcal{O}'_P \to \hat{\mathcal{O}}_{P'}` from the local integral closure at $`P` to the
+  completed valuation ring at $`P'`.
 
 ## Main results
 
-* `TauCeti.Place.completionIntegersIntegralClosureHom_injective`: the canonical homomorphism
-  `𝒪'_P →+* 𝒪̂_{P'}` is injective.
-* `TauCeti.Place.isIntegralClosure_completionIntegers`: when the residue extension is finite,
-  `𝒪̂_{P'}` is the integral closure of `𝒪̂_P` in `F̂_{P'}`.
-* `TauCeti.Place.isSeparable_completionEmbedding` and `TauCeti.Place.isSeparable_completion`:
-  when `F' / F` is separable, completed elements of `F'` are separable over `F̂_P`, and when the
-  residue extension is finite `F̂_{P'} / F̂_P` is separable (even if the residue extension is
-  inseparable).
-* `TauCeti.Place.completionPlace_restrict` and `TauCeti.Place.relativeDegree_completionPlace`:
-  over a common constant field and with finite residue extension, completion commutes with place
-  restriction and preserves the full relative degree.
+* {forward}`TauCeti.Place.completionIntegersIntegralClosureHom_injective`: the canonical
+  homomorphism $`\mathcal{O}'_P \to \hat{\mathcal{O}}_{P'}` is injective.
+* {name}`TauCeti.Place.isIntegralClosure_completionIntegers`: when the residue extension is finite,
+  $`\hat{\mathcal{O}}_{P'}` is the integral closure of $`\hat{\mathcal{O}}_P` in $`\hat{F}_{P'}`.
+* {forward}`TauCeti.Place.isSeparable_completionEmbedding` and
+  {name}`TauCeti.Place.isSeparable_completion`: when $`F' / F` is separable, completed elements of
+  $`F'` are separable over $`\hat{F}_P`, and when the residue extension is finite
+  $`\hat{F}_{P'} / \hat{F}_P` is separable (even if the residue extension is inseparable).
+* {forward}`TauCeti.Place.completionPlace_restrict` and
+  {forward}`TauCeti.Place.relativeDegree_completionPlace`: over a common constant field and with
+  finite residue extension, completion commutes with place restriction and preserves the full
+  relative degree.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Sections I.7 and III.1.
-* J.-P. Serre, *Local Fields*, Chapter II, Section 3.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Sections I.7 and III.1.
+* J.-P. Serre, _Local Fields_, Chapter II, Section 3.
 -/
 
 public section
@@ -80,7 +88,7 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F']
   [Algebra.IsIntegral F F'] (P : Place k F) (P' : Place k' F')
   (hP : P'.restrict k F = P)
 
-/-- Every element of `F'` remains separable over `F̂_P` inside `F̂_{P'}`. -/
+/-- Every element of {lean}`F'` remains separable over $`\hat{F}_P` inside $`\hat{F}_{P'}`. -/
 theorem isSeparable_completionEmbedding [Algebra.IsSeparable F F'] (y : F') :
     letI := P.completionExtensionAlgebra P' hP
     IsSeparable P.Completion (P'.completionEmbedding y) := by
@@ -96,8 +104,8 @@ theorem isSeparable_completionEmbedding [Algebra.IsSeparable F F'] (y : F') :
   rw [aeval_def, eval₂_map, hcomp, ← AlgHom.coe_toRingHom (f := P'.completionEmbedding),
     ← hom_eval₂, ← aeval_def, minpoly.aeval, map_zero]
 
-/-- The canonical ring homomorphism from the local integral closure `𝒪'_P` to the completed
-valuation ring `𝒪̂_{P'}` at a place `P'` lying over `P`. -/
+/-- The canonical ring homomorphism from the local integral closure $`\mathcal{O}'_P` to the
+completed valuation ring $`\hat{\mathcal{O}}_{P'}` at a place {lean}`P'` lying over {lean}`P`. -/
 noncomputable def completionIntegersIntegralClosureHom :
     integralClosure P.integers F' →+* P'.completionPlace.integers :=
   P'.completionIntegersEmbedding.toRingHom.comp
@@ -105,15 +113,17 @@ noncomputable def completionIntegersIntegralClosureHom :
       subst hP
       exact algebraMap_mem_integers_of_mem_integralClosure k F P' b)
 
-/-- Coercing `completionIntegersIntegralClosureHom` to `F̂_{P'}` is `P'.completionEmbedding`. -/
+/-- Coercing {name}`completionIntegersIntegralClosureHom` to $`\hat{F}_{P'}` is
+{lean}`P'.completionEmbedding`. -/
 @[simp]
 theorem coe_completionIntegersIntegralClosureHom (b : integralClosure P.integers F') :
     (P.completionIntegersIntegralClosureHom P' hP b : P'.Completion) =
       P'.completionEmbedding (b : F') := by
   simp [completionIntegersIntegralClosureHom]
 
-/-- `P'.completionEmbedding` intertwines `algebraMap 𝒪'_P F'` and `algebraMap 𝒪̂_{P'} F̂_{P'}`
-via `TauCeti.Place.completionIntegersIntegralClosureHom`. -/
+/-- {lean}`P'.completionEmbedding` intertwines $`\operatorname{algebraMap}(\mathcal{O}'_P, F')` and
+$`\operatorname{algebraMap}(\hat{\mathcal{O}}_{P'}, \hat{F}_{P'})` via
+{name}`TauCeti.Place.completionIntegersIntegralClosureHom`. -/
 theorem completionEmbedding_algebraMap_eq_completionIntegersIntegralClosureHom
     (b : integralClosure P.integers F') :
     P'.completionEmbedding (algebraMap (integralClosure P.integers F') F' b) =
@@ -122,7 +132,8 @@ theorem completionEmbedding_algebraMap_eq_completionIntegersIntegralClosureHom
   rw [ValuationSubring.algebraMap_apply, coe_completionIntegersIntegralClosureHom,
     Subalgebra.algebraMap_apply]
 
-/-- On `𝒪_P`, `completionIntegersIntegralClosureHom` agrees with `completionIntegersExtension`. -/
+/-- On $`\mathcal{O}_P`, {name}`completionIntegersIntegralClosureHom` agrees with
+{name}`completionIntegersExtension`. -/
 @[simp]
 theorem completionIntegersIntegralClosureHom_algebraMap (r : P.integers) :
     P.completionIntegersIntegralClosureHom P' hP
@@ -131,7 +142,7 @@ theorem completionIntegersIntegralClosureHom_algebraMap (r : P.integers) :
   apply Subtype.ext
   simp [coe_completionIntegersIntegralClosureHom, IsScalarTower.algebraMap_apply P.integers F F']
 
-/-- The canonical homomorphism `𝒪'_P →+* 𝒪̂_{P'}` is injective. -/
+/-- The canonical homomorphism $`\mathcal{O}'_P \to \hat{\mathcal{O}}_{P'}` is injective. -/
 theorem completionIntegersIntegralClosureHom_injective :
     Function.Injective (P.completionIntegersIntegralClosureHom P' hP) := fun _ _ h ↦
   Subtype.ext <| P'.completionEmbedding.toRingHom.injective <| by
@@ -154,8 +165,8 @@ variable {k F F' : Type*} [Field k] [Field F] [Field F']
   (hP : P'.restrict k F = P)
   [FiniteDimensional (P'.restrict k F).ResidueField P'.ResidueField]
 
-/-- Over a common constant field `k`, the completed place `P'.completionPlace` restricts to
-`P.completionPlace` along the completed field extension. -/
+/-- Over a common constant field {lean}`k`, the completed place {lean}`P'.completionPlace` restricts
+to {lean}`P.completionPlace` along the completed field extension. -/
 theorem completionPlace_restrict :
     letI := P.completionExtensionAlgebra P' hP
     letI := P.isScalarTower_completionExtensionAlgebra P' hP
@@ -168,8 +179,8 @@ theorem completionPlace_restrict :
   refine ⟨ramificationIdx F P', ramificationIdx_pos F P', fun x ↦ ?_⟩
   rw [algebraMap_completionExtensionAlgebra, P.ord_completionExtension P' hP x]
 
-/-- Over a common constant field `k`, completion preserves the full relative degree `f(P' ∣ P)`,
-including any inseparable residue factor. -/
+/-- Over a common constant field {lean}`k`, completion preserves the full relative degree
+$`f(P' \mid P)`, including any inseparable residue factor. -/
 theorem relativeDegree_completionPlace :
     letI := P.completionExtensionAlgebra P' hP
     letI := P.isScalarTower_completionExtensionAlgebra P' hP

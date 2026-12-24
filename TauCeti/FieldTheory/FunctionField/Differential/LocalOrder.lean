@@ -7,44 +7,49 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
 public import TauCeti.FieldTheory.FunctionField.Differential.LocalComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a Weil differential is a local invariant
 
-The divisor `(ω)` of a nonzero Weil differential of an algebraic function field `F / k` with exact
-constant field is the greatest divisor `D` with `ω ∈ Ω_F(D)`, a condition on *all* the places at
-once.  Its coefficient `v_P (ω)` at a single place is nevertheless determined by the local
-component `ω_P` alone:
+The divisor $`(\omega)` of a nonzero Weil differential of an algebraic function field $`F / k` with
+exact constant field is the greatest divisor $`D` with $`\omega \in \Omega_F(D)`, a condition on
+_all_ the places at once. Its coefficient $`v_P (\omega)` at a single place is nevertheless
+determined by the local component $`\omega_P` alone:
 
-`v_P (ω) = max {m : ℤ | ω_P z = 0 whenever v_P z ≤ exp m}`.
+$`v_P(\omega) = \max \{ m \in \mathbb{Z} \mid \omega_P(z) = 0 \text{ whenever } v_P(z) \le \exp(m) \}`.
 
-That the maximum is attained by `v_P (ω)` is the bound `ω ∈ Ω_F ((ω))` read at `P`; that nothing
-larger belongs to the set is the maximality of `(ω)`, applied to the divisor obtained from `(ω)`
-by resetting its coefficient at `P` to `m` — the other coefficients are unchanged, so the
-local-component criterion for membership in `Ω_F` needs only the hypothesis at `P`.
+That the maximum is attained by $`v_P (\omega)` is the bound $`\omega \in \Omega_F ((\omega))` read
+at $`P`; that nothing larger belongs to the set is the maximality of $`(\omega)`, applied to the
+divisor obtained from $`(\omega)` by resetting its coefficient at $`P` to $`m` — the other
+coefficients are unchanged, so the local-component criterion for membership in $`\Omega_F` needs
+only the hypothesis at $`P`.
 
-This is the half of Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed.,
-Proposition 1.7.3(a) that mentions the divisor `(ω)`; the other half, that `ω_P` never vanishes
-identically, is in `TauCeti.FieldTheory.FunctionField.Differential.LocalNonvanishing`.
+This is the half of Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Proposition
+1.7.3(a) that mentions the divisor $`(\omega)`; the other half, that $`\omega_P` never vanishes
+identically, is in
+{module -checked}`TauCeti.FieldTheory.FunctionField.Differential.LocalNonvanishing`.
 
-At a **rational** place the characterization sharpens to a single value: writing `r = v_P (ω)`,
-some function with a pole of order at most `r + 1` at `P` is not killed by `ω_P`, and subtracting
-a constant multiple of `t ^ (-r - 1)` from it — possible because the residue field is `k` — lands
-in the part `ω_P` does kill.  So `ω_P` is already nonzero on the single power `t ^ (-r - 1)` of
-any uniformizer `t`.  This is what pins down the normalization of the canonical Weil differential
-of the rational function field.
+At a *rational* place the characterization sharpens to a single value: writing $`r = v_P (\omega)`,
+some function with a pole of order at most $`r + 1` at $`P` is not killed by $`\omega_P`, and
+subtracting a constant multiple of $`t^{-r - 1}` from it — possible because the residue field is
+$`k` — lands in the part $`\omega_P` does kill. So $`\omega_P` is already nonzero on the single
+power $`t^{-r - 1}` of any uniformizer $`t`. This is what pins down the normalization of the
+canonical Weil differential of the rational function field.
 
 ## Main results
 
-* `TauCeti.isGreatest_weilDifferentialOrder` and `TauCeti.le_weilDifferentialOrder_iff`: the order
-  `v_P (ω)` is the largest bound the local component `ω_P` respects (Stichtenoth,
-  Proposition 1.7.3(a)).
-* `TauCeti.repartitionDualComponent_uniformizer_zpow_ne_zero`: at a rational place, `ω_P` is
-  nonzero on `t ^ (-v_P (ω) - 1)` for every uniformizer `t`.
+* {forward}`TauCeti.isGreatest_weilDifferentialOrder` and
+  {forward}`TauCeti.le_weilDifferentialOrder_iff`: the order $`v_P (\omega)` is the largest bound
+  the local component $`\omega_P` respects (Stichtenoth, Proposition 1.7.3(a)).
+* {forward}`TauCeti.repartitionDualComponent_uniformizer_zpow_ne_zero`: at a rational place,
+  $`\omega_P` is nonzero on $`t^{-v_P (\omega) - 1}` for every uniformizer $`t`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 1.7.3(a).
 -/
 
@@ -56,9 +61,9 @@ open AlgebraicGeometry
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **The order of a nonzero Weil differential at a place is determined by its local component
-there** (Stichtenoth, Proposition 1.7.3(a)): `v_P (ω)` is the greatest `m` for which `ω_P` kills
-every function whose pole at `P` is bounded by `m`. -/
+/-- *The order of a nonzero Weil differential at a place is determined by its local component there*
+(Stichtenoth, Proposition 1.7.3(a)): $`v_P (\omega)` is the greatest $`m` for which $`\omega_P`
+kills every function whose pole at {lean}`P` is bounded by $`m`. -/
 theorem isGreatest_weilDifferentialOrder (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0) (P : Place k F) :
@@ -91,9 +96,9 @@ theorem isGreatest_weilDifferentialOrder (hF : IsFunctionField k F)
     rw [hDP] at hle
     rwa [← coeff_weilDifferentialDivisor hF hex hmem hω]
 
-/-- **The order of a nonzero Weil differential, as a bound on its local component** (Stichtenoth,
-Proposition 1.7.3(a)): `m ≤ v_P (ω)` exactly when `ω_P` kills every function whose pole at `P` is
-bounded by `m`. -/
+/-- *The order of a nonzero Weil differential, as a bound on its local component* (Stichtenoth,
+Proposition 1.7.3(a)): $`m \le v_P (\omega)` exactly when $`\omega_P` kills every function whose
+pole at {lean}`P` is bounded by {lean}`m`. -/
 theorem le_weilDifferentialOrder_iff (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {ω : Module.Dual k ↥(repartitionSpace k F)}
     (hmem : ω ∈ weilDifferentialSpace k F) (hω : ω ≠ 0) (P : Place k F) (m : ℤ) :
@@ -103,9 +108,9 @@ theorem le_weilDifferentialOrder_iff (hF : IsFunctionField k F)
     (hz.trans (WithZero.exp_le_exp.mpr hm)),
     fun hm ↦ (isGreatest_weilDifferentialOrder hF hex hmem hω P).2 hm⟩
 
-/-- **At a rational place the order of a nonzero Weil differential is attained on a power of any
-uniformizer**: with `r = v_P (ω)` and `t` a uniformizer at `P`, the local component `ω_P` does not
-kill `t ^ (-r - 1)`.
+/-- *At a rational place the order of a nonzero Weil differential is attained on a power of any
+uniformizer*: with $`r = v_P (\omega)` and {lean}`t` a uniformizer at {lean}`P`, the local component
+$`\omega_P` does not kill $`t^{-r - 1}`.
 
 So at a rational place a single power of a uniformizer already detects the order, which is what
 lets a normalization prescribe one value of one local component. -/

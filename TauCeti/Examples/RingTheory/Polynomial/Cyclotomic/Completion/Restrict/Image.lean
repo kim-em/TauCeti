@@ -13,21 +13,24 @@ import TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Restrict.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Basic
 
+set_option doc.verso true
+
 /-!
 # Restrictions between integral cyclotomic completions are not surjective
 
-Over `ℤ`, the polynomial `3 - 2q = 1 - 2 Φ₁` is a unit of the order-one completion `ℤ[q]^{1}`,
-but not of `ℤ[q]^{1, 2}`: its value at `q = -1` is `5`. Since the restriction from `{1, 2}` to
-`{1}` is injective, the inverse of `3 - 2q` in `ℤ[q]^{1}` is not a restriction.
+Over $`\mathbb{Z}`, the polynomial $`3 - 2q = 1 - 2 \Phi_1` is a unit of the order-one completion
+$`\mathbb{Z}[q]^1`, but not of $`\mathbb{Z}[q]^{1, 2}`: its value at $`q = -1` is $`5`. Since the
+restriction from {lean}`({1, 2} : Set ℕ)` to {lean}`({1} : Set ℕ)` is injective, the inverse of
+$`3 - 2q` in $`\mathbb{Z}[q]^1` is not a restriction.
 
-The examples then check Habiro's three cases over `ℤ` (Habiro, Proposition 7.4): restriction from
-two distinct adjacent orders to one of them, from the positive divisors of `n` to those of a
-proper divisor of `n`, and from all positive orders to a nonempty finite set of positive orders is
-not surjective. Only positive orders occur. Distinct adjacent orders are positive, and the divisor
-case takes positive divisors: for `n = 0` its source is the set of all positive orders, and it is
-the third case. Over `ℤ`, which is separated at every prime, a natural number other than `1` is
-not a unit; the examples use the adjacency index plus one, `n + 1`, and `3`. Specific orders, and
-the criterion with the ideal `(3)` of `ℤ`, follow.
+The examples then check Habiro's three cases over $`\mathbb{Z}` (Habiro, Proposition 7.4):
+restriction from two distinct adjacent orders to one of them, from the positive divisors of $`n` to
+those of a proper divisor of $`n`, and from all positive orders to a nonempty finite set of positive
+orders is not surjective. Only positive orders occur. Distinct adjacent orders are positive, and the
+divisor case takes positive divisors: for $`n = 0` its source is the set of all positive orders, and
+it is the third case. Over $`\mathbb{Z}`, which is separated at every prime, a natural number other
+than $`1` is not a unit; the examples use the adjacency index plus one, $`n + 1`, and $`3`. Specific
+orders, and the criterion with the ideal $`(3)` of $`\mathbb{Z}`, follow.
 -/
 
 public section
@@ -38,22 +41,23 @@ namespace TauCeti.Examples
 
 open CycloCompletion
 
-/-- The orders `{1}` lie in `{1, 2}`. -/
+/-- The orders {lean}`({1} : Set ℕ)` lie in {lean}`({1, 2} : Set ℕ)`. -/
 theorem one_subset_one_two : ({1} : Set ℕ) ⊆ {1, 2} :=
   Set.singleton_subset_iff.2 (Set.mem_insert 1 {2})
 
-/-- The orders `1` and `2 = 1 * 2 ^ 1` are adjacent over `ℤ`, which is separated at `2`. -/
+/-- The orders $`1` and $`2 = 1 \cdot 2^1` are adjacent over $`\mathbb{Z}`, which is separated at
+$`2`. -/
 theorem cycloAdjacent_int_one_two : CycloAdjacent ℤ 1 2 := by
   simpa using (cycloAdjacent_self_mul_prime_pow_iff one_ne_zero Nat.prime_two one_ne_zero).2
     Nat.prime_two.isHausdorff_int_span_singleton
 
-/-- The restriction from `ℤ[q]^{1, 2}` to `ℤ[q]^{1}` is injective. -/
+/-- The restriction from $`\mathbb{Z}[q]^{1, 2}` to $`\mathbb{Z}[q]^1` is injective. -/
 theorem restrict_int_one_two_injective : Function.Injective (restrict ℤ one_subset_one_two) :=
   restrict_injective_of_isCycloAdjConnected
     (Relation.isChainConnectedOn_pair_iff.2 cycloAdjacent_int_one_two)
     (Set.singleton_nonempty 1) _
 
-/-! ### The inverse of `3 - 2q` -/
+/-! ## The inverse of $`3 - 2q` -/
 
 /-- `3 - 2q` is a unit of `ℤ[q]^{1}`: `2 Φ₁ + (3 - 2q) = 1`, so it is coprime to `Φ₁ = q - 1`. -/
 example : IsUnit (fromPoly ℤ {1} (3 - 2 * X)) := by
@@ -76,7 +80,7 @@ example (x : CycloCompletion ℤ {1, 2}) :
   rw [evalRoot_fromPoly] at h
   norm_num [Int.isUnit_iff] at h
 
-/-! ### Habiro's three cases over `ℤ` -/
+/-! ### Habiro's three cases over $`\mathbb{Z}` -/
 
 /-- Restriction from two distinct adjacent orders `m` and `n` to `m` is not surjective. -/
 example {m n : ℕ} (hmn : m ≠ n) (h : CycloAdjacent ℤ m n) :
@@ -143,7 +147,7 @@ example : ¬Function.Surjective (restrict ℤ (Finset.coe_subset.2
     (fun p hp ↦ (Nat.prime_of_mem_primeFactors hp).isHausdorff_int_span_singleton) (N := 5)
     (by norm_num [Int.isUnit_iff]) (by decide)
 
-/-- The order `1` is positive. -/
+/-- The order $`1` is positive. -/
 private theorem one_subset_pos : ({1} : Set ℕ) ⊆ {n | 0 < n} :=
   Set.singleton_subset_iff.2 Nat.one_pos
 

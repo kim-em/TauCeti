@@ -7,14 +7,16 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Cyclotomic.OddDegree
 
+set_option doc.verso true
+
 /-!
 # Arithmetic cases for marked local Galois presentations
 
-The marked classification of maximal pro-`p` local Galois groups separates the dyadic fields
-with exactly two `2`-power roots of unity according to the parity of their degree and, in even
-degree, according to whether `-1` belongs to the cyclotomic image. This file defines those
-arithmetic predicates and proves that every finite extension of `ℚ₂` lies in exactly one of the
-four resulting cases. At an odd prime, it proves that exactly one of the free and nonexceptional
+The marked classification of maximal pro-$`p` local Galois groups separates the dyadic fields with
+exactly two $`2`-power roots of unity according to the parity of their degree and, in even degree,
+according to whether $`-1` belongs to the cyclotomic image. This file defines those arithmetic
+predicates and proves that every finite extension of $`\mathbb{Q}_2` lies in exactly one of the four
+resulting cases. At an odd prime, it proves that exactly one of the free and nonexceptional
 Demushkin cases applies.
 
 The partition is purely arithmetic: it does not assume a Demushkin presentation. It is the case
@@ -29,7 +31,7 @@ section FreeCase
 
 variable (p : ℕ) (K : Type*) [Field K]
 
-/-- The free arithmetic case: `K` does not contain a primitive `p`-th root of unity. -/
+/-- The free arithmetic case: {lean}`K` does not contain a primitive {lean}`p`-th root of unity. -/
 def IsFreeCase : Prop :=
   ¬ ∃ ζ : K, IsPrimitiveRoot ζ p
 
@@ -39,8 +41,8 @@ theorem isFreeCase_iff : IsFreeCase p K ↔ ¬ ∃ ζ : K, IsPrimitiveRoot ζ p 
 
 variable {K}
 
-/-- A field in which `2 ≠ 0` (for example, any field of characteristic zero) is never in the
-free arithmetic case at `p = 2`, since `-1` is a primitive square root of unity. -/
+/-- A field in which $`2 \ne 0` (for example, any field of characteristic zero) is never in the
+free arithmetic case at $`p = 2`, since $`-1` is a primitive square root of unity. -/
 @[simp]
 theorem not_isFreeCase_two [NeZero (2 : K)] : ¬ IsFreeCase 2 K := by
   rw [isFreeCase_iff]
@@ -56,8 +58,8 @@ section QNeTwoCase
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [Algebra ℚ_[p] K]
   [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- The nonexceptional Demushkin case: `K` contains `μ_p` and its group of `p`-power roots of
-unity does not have order two. -/
+/-- The nonexceptional Demushkin case: {lean}`K` contains $`\mu_p` and its group of {lean}`p`-power
+roots of unity does not have order two. -/
 def IsQNeTwoCase : Prop :=
   let _ : CharZero K :=
     charZero_of_injective_algebraMap (algebraMap ℚ_[p] K).injective
@@ -86,8 +88,8 @@ variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [Algebra ℚ_[p] K]
   [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
 /-- At an odd prime, exactly one of the free and nonexceptional Demushkin arithmetic cases
-applies. The exceptional value `q = 2` cannot occur because the local root-of-unity order is a
-power of `p`. -/
+applies. The exceptional value $`q = 2` cannot occur because the local root-of-unity order is a
+power of {lean}`p`. -/
 theorem odd_isFreeCase_xor_isQNeTwoCase (hp : p ≠ 2) :
     (IsFreeCase p K ∧ ¬ IsQNeTwoCase p K) ∨
       (¬ IsFreeCase p K ∧ IsQNeTwoCase p K) := by
@@ -111,7 +113,7 @@ section Dyadic
 variable (K : Type*) [Field K] [Algebra ℚ_[2] K]
   [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-/-- The even dyadic case in which the cyclotomic image contains `-1`. -/
+/-- The even dyadic case in which the cyclotomic image contains $`-1`. -/
 def IsDyadicEvenPlusMinusCase : Prop :=
   let _ : CharZero K :=
     charZero_of_injective_algebraMap (algebraMap ℚ_[2] K).injective
@@ -120,7 +122,7 @@ def IsDyadicEvenPlusMinusCase : Prop :=
     Even (Module.finrank ℚ_[2] K) ∧
       (-1 : ℤ_[2]ˣ) ∈ (localCyclotomicCharacter 2 K).range
 
-/-- The even dyadic case in which the cyclotomic image does not contain `-1`. -/
+/-- The even dyadic case in which the cyclotomic image does not contain $`-1`. -/
 def IsDyadicEvenPrincipalCase : Prop :=
   let _ : CharZero K :=
     charZero_of_injective_algebraMap (algebraMap ℚ_[2] K).injective
@@ -185,7 +187,7 @@ theorem isDyadicEvenPrincipalCase_iff : IsDyadicEvenPrincipalCase K ↔
         (-1 : ℤ_[2]ˣ) ∉ (localCyclotomicCharacter 2 K).range :=
   Iff.rfl
 
-/-- The even plus-minus case has exactly two `2`-power roots of unity. -/
+/-- The even plus-minus case has exactly two $`2`-power roots of unity. -/
 theorem IsDyadicEvenPlusMinusCase.localRootOfUnityOrder_eq_two
     (hcase : IsDyadicEvenPlusMinusCase K) :
     let _ : CharZero K :=
@@ -199,12 +201,12 @@ theorem IsDyadicEvenPlusMinusCase.even_finrank (hcase : IsDyadicEvenPlusMinusCas
     Even (Module.finrank ℚ_[2] K) :=
   ((isDyadicEvenPlusMinusCase_iff (K := K)).mp hcase).2.1
 
-/-- In the even plus-minus case, the cyclotomic image contains `-1`. -/
+/-- In the even plus-minus case, the cyclotomic image contains $`-1`. -/
 theorem IsDyadicEvenPlusMinusCase.neg_one_mem_range (hcase : IsDyadicEvenPlusMinusCase K) :
     (-1 : ℤ_[2]ˣ) ∈ (localCyclotomicCharacter 2 K).range :=
   ((isDyadicEvenPlusMinusCase_iff (K := K)).mp hcase).2.2
 
-/-- The even principal case has exactly two `2`-power roots of unity. -/
+/-- The even principal case has exactly two $`2`-power roots of unity. -/
 theorem IsDyadicEvenPrincipalCase.localRootOfUnityOrder_eq_two
     (hcase : IsDyadicEvenPrincipalCase K) :
     let _ : CharZero K :=
@@ -218,13 +220,13 @@ theorem IsDyadicEvenPrincipalCase.even_finrank (hcase : IsDyadicEvenPrincipalCas
     Even (Module.finrank ℚ_[2] K) :=
   ((isDyadicEvenPrincipalCase_iff (K := K)).mp hcase).2.1
 
-/-- In the even principal case, the cyclotomic image does not contain `-1`. -/
+/-- In the even principal case, the cyclotomic image does not contain $`-1`. -/
 theorem IsDyadicEvenPrincipalCase.neg_one_notMem_range
     (hcase : IsDyadicEvenPrincipalCase K) :
     (-1 : ℤ_[2]ˣ) ∉ (localCyclotomicCharacter 2 K).range :=
   ((isDyadicEvenPrincipalCase_iff (K := K)).mp hcase).2.2
 
-/-- Every finite extension of `ℚ₂` belongs to exactly one arithmetic branch of the marked
+/-- Every finite extension of $`\mathbb{Q}_2` belongs to exactly one arithmetic branch of the marked
 classification. -/
 theorem dyadic_markedCase_exists_unique :
     ∃! c : DyadicMarkedCase, c.Holds K := by

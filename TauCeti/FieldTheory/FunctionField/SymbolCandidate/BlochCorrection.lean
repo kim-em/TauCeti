@@ -7,53 +7,60 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 public import TauCeti.FieldTheory.FunctionField.SymbolCandidate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bloch's correction of a symbol
 
-Let `K / k` be a function field of one variable, `O` a place of `K` and `S` a finite set of
-places not containing `O`. Let `f, g ∈ Kˣ` have zeros and poles only at `O` and at the places of
-`S`, and suppose that at each `P ∈ S` the tame value of `{f, g}` is a constant `c_P ∈ kˣ`. For an
-integer `C`, let `f_P` be a function with divisor `C(P) − C(O)` for each `P ∈ S`. **Bloch's
-correction** of `C {f, g}` is the symbol candidate
+Let $`K / k` be a function field of one variable, $`O` a place of $`K` and $`S` a finite set of
+places not containing $`O`. Let $`f, g \in K^x` have zeros and poles only at $`O` and at the places
+of $`S`, and suppose that at each $`P \in S` the tame value of $`\{f, g\}` is a constant
+$`c_P \in k^x`. For an integer $`C`, let $`f_P` be a function with divisor $`C(P) - C(O)` for each
+$`P \in S`. *Bloch's correction* of $`C \{f, g\}` is the symbol candidate
 
-`C {f, g} + ∑_{P ∈ S} {f_P, c_P}`
+$`C \{f, g\} + \sum_{P \in S} \{f_P, c_P\}`
 
-(`TauCeti.SymbolCandidate.blochCorrection`). At a place `P ∈ S` the correction term `{f_P, c_P}`
-has tame value `c_P ^ (−C)`, which cancels the tame value `c_P ^ C` of `C {f, g}`; at a place
-outside `S` other than `O` every function involved is a unit. So the correction has tame value one
-at every place other than `O`. At `O` its tame value is `(tameValue O f g · ∏_{P ∈ S} c_P) ^ C`.
+({forward}`TauCeti.SymbolCandidate.blochCorrection`). At a place $`P \in S` the correction term
+$`\{f_P, c_P\}` has tame value $`c_P^{-C}`, which cancels the tame value $`c_P^C` of $`C \{f, g\}`;
+at a place outside $`S` other than $`O` every function involved is a unit. So the correction has
+tame value one at every place other than $`O`. At $`O` its tame value is
+$`\left(\operatorname{tameValue}(O, f, g) \cdot \prod_{P \in S} c_P\right)^C`.
 
-On an elliptic curve `E` with origin `O`, a finite group `T` of rational points annihilated by
-`C` gives such functions `f_P` for the nonzero `P ∈ T`, since `C(P) − C(O)` is principal when
-`C • P = 0`. When `f` and `g` are supported on `T`, the places of `T` all have degree one, so the
-product formula for tame symbols (Weil reciprocity) forces `tameValue O f g · ∏_{P ∈ S} c_P = 1`,
-and the correction then has tame value one everywhere. This is how Bloch's elements of `K₂` of an
-elliptic curve are constructed from torsion points (Bloch; Young, Lemma 3.1).
+On an elliptic curve $`E` with origin $`O`, a finite group $`T` of rational points annihilated by
+$`C` gives such functions $`f_P` for the nonzero $`P \in T`, since $`C(P) - C(O)` is principal when
+$`C \cdot P = 0`. When $`f` and $`g` are supported on $`T`, the places of $`T` all have degree one,
+so the product formula for tame symbols (Weil reciprocity) forces
+$`\operatorname{tameValue}(O, f, g) \cdot \prod_{P \in S} c_P = 1`, and the correction then has tame
+value one everywhere. This is how Bloch's elements of $`K_2` of an elliptic curve are constructed
+from torsion points (Bloch; Young, Lemma 3.1).
 
 ## Main definitions
 
-* `TauCeti.SymbolCandidate.blochCorrection C f g S fP c`: the candidate
-  `C {f, g} + ∑_{P ∈ S} {f_P, c_P}`.
+* {forward}`TauCeti.SymbolCandidate.blochCorrection` applied to $`C`, $`f`, $`g`, $`S`, $`fP` and
+  $`c`: the candidate $`C \{f, g\} + \sum_{P \in S} \{f_P, c_P\}`.
 
 ## Main results
 
-* `TauCeti.SymbolCandidate.tame_blochCorrection`: the tame value of the correction at any place
-  `Q`, `tameValue Q f g ^ C · ∏_{P ∈ S} c_P ^ (−ord_Q f_P)`.
-* `TauCeti.SymbolCandidate.tame_blochCorrection_eq_one_of_ne`: the correction has tame value one
-  at every place other than `O`.
-* `TauCeti.SymbolCandidate.tame_blochCorrection_base`: its tame value at `O` is
-  `(tameValue O f g · ∏_{P ∈ S} c_P) ^ C`.
-* `TauCeti.SymbolCandidate.forall_tame_blochCorrection_eq_one_iff`: the correction has tame value
-  one at every place exactly when `(tameValue O f g · ∏_{P ∈ S} c_P) ^ C = 1`.
+* {forward}`TauCeti.SymbolCandidate.tame_blochCorrection`: the tame value of the correction at any
+  place $`Q`,
+  $`\operatorname{tameValue}(Q, f, g)^C \cdot \prod_{P \in S} c_P^{-\operatorname{ord}_Q(f_P)}`.
+* {forward}`TauCeti.SymbolCandidate.tame_blochCorrection_eq_one_of_ne`: the correction has tame
+  value one at every place other than $`O`.
+* {forward}`TauCeti.SymbolCandidate.tame_blochCorrection_base`: its tame value at $`O` is
+  $`\left(\operatorname{tameValue}(O, f, g) \cdot \prod_{P \in S} c_P\right)^C`.
+* {forward}`TauCeti.SymbolCandidate.forall_tame_blochCorrection_eq_one_iff`: the correction has tame
+  value one at every place exactly when
+  $`\left(\operatorname{tameValue}(O, f, g) \cdot \prod_{P \in S} c_P\right)^C = 1`.
 
 ## References
 
-* S. Bloch, *Algebraic K-theory and zeta functions of elliptic curves*, Proceedings of the
+* S. Bloch, _Algebraic K-theory and zeta functions of elliptic curves_, Proceedings of the
   International Congress of Mathematicians, Helsinki, 1978, vol. 2, 511–515.
 * R. de Jeu, T. Dokchitser and D. Zagier, *Numerical verification of Beilinson's conjecture for
   K₂ of hyperelliptic curves*, Compos. Math. 142 (2006), §4.
-* M. Young, *K₂ and L-series of elliptic curves over real quadratic fields*, Lemma 3.1.
+* M. Young, _K₂ and L-series of elliptic curves over real quadratic fields_, Lemma 3.1.
 -/
 
 public section
@@ -64,10 +71,11 @@ open AlgebraicGeometry
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-/-- **Bloch's correction** `C {f, g} + ∑_{P ∈ S} {f_P, c_P}` of the symbol `C {f, g}` along a
-finite set `S` of places, by functions `f_P` and constants `c_P ∈ kˣ`. When `f_P` has divisor
-`C(P) − C(O)` and `c_P` is the tame value of `{f, g}` at `P`, it has tame value one at every
-place other than `O` (`TauCeti.SymbolCandidate.tame_blochCorrection_eq_one_of_ne`). -/
+/-- *Bloch's correction* $`C \{f, g\} + \sum_{P \in S} \{f_P, c_P\}` of the symbol $`C \{f, g\}`
+along a finite set {lean}`S` of places, by functions $`f_P` and constants $`c_P \in k^x`. When
+$`f_P` has divisor $`C(P) - C(O)` and $`c_P` is the tame value of $`\{f, g\}` at $`P`, it has tame
+value one at every place other than $`O`
+({forward}`TauCeti.SymbolCandidate.tame_blochCorrection_eq_one_of_ne`). -/
 noncomputable def blochCorrection (C : ℤ) (f g : Kˣ) (S : Finset (Place k K))
     (fP : Place k K → Kˣ) (c : Place k K → kˣ) : SymbolCandidate K :=
   C • Finsupp.single (f, g) 1 +
@@ -79,8 +87,8 @@ theorem blochCorrection_def (C : ℤ) (f g : Kˣ) (S : Finset (Place k K))
       ∑ P ∈ S, Finsupp.single (fP P, Units.map (algebraMap k K : k →* K) (c P)) 1 :=
   (rfl)
 
-/-- The tame value of Bloch's correction at a place `Q` is
-`tameValue Q f g ^ C · ∏_{P ∈ S} c_P ^ (−ord_Q f_P)`. -/
+/-- The tame value of Bloch's correction at a place {lean}`Q` is
+$`\operatorname{tameValue}(Q, f, g)^C \cdot \prod_{P \in S} c_P^{-\operatorname{ord}_Q(f_P)}`. -/
 @[simp]
 theorem tame_blochCorrection (C : ℤ) (f g : Kˣ) (S : Finset (Place k K))
     (fP : Place k K → Kˣ) (c : Place k K → kˣ) (Q : Place k K) :
@@ -90,7 +98,7 @@ theorem tame_blochCorrection (C : ℤ) (f g : Kˣ) (S : Finset (Place k K))
   simp only [blochCorrection_def, tame_add, tame_zsmul, tame_single, zpow_one, tame_sum,
     Place.tameValue_map_algebraMap_right]
 
-/-- The order at `Q` of a function with divisor `C(P) − C(O)`. -/
+/-- The order at {lean}`Q` of a function with divisor $`C(P) - C(O)`. -/
 private theorem ord_eq_of_principal_eq (hK : IsFunctionField k K) {C : ℤ} {O P : Place k K}
     {z : Kˣ} (hz : Divisor.principal hK z = C • (WeilDivisor.ofPoint P - WeilDivisor.ofPoint O))
     (Q : Place k K) :
@@ -98,10 +106,11 @@ private theorem ord_eq_of_principal_eq (hK : IsFunctionField k K) {C : ℤ} {O P
       C * ((WeilDivisor.ofPoint P).coeff Q - (WeilDivisor.ofPoint O).coeff Q) := by
   rw [← Divisor.coeff_principal hK, hz, WeilDivisor.coeff_zsmul, WeilDivisor.coeff_sub]
 
-/-- **Bloch's correction is unramified away from `O`.** Let `f, g` have zeros and poles only at
-`O` and at the places of `S`, let `f_P` have divisor `C(P) − C(O)` and let `c_P ∈ kˣ` be the tame
-value of `{f, g}` at `P`, for each `P ∈ S`. Then `C {f, g} + ∑_{P ∈ S} {f_P, c_P}` has tame value
-one at every place other than `O`. -/
+/-- *Bloch's correction is unramified away from {lean}`O`.* Let $`f, g` have zeros and poles only at
+{lean}`O` and at the places of {lean}`S`, let $`f_P` have divisor $`C(P) - C(O)` and let
+$`c_P \in k^x` be the tame value of $`\{f, g\}` at $`P`, for each $`P \in S`. Then
+$`C \{f, g\} + \sum_{P \in S} \{f_P, c_P\}` has tame value one at every place other than {lean}`O`.
+-/
 theorem tame_blochCorrection_eq_one_of_ne (hK : IsFunctionField k K) {C : ℤ} {f g : Kˣ}
     {O : Place k K} {S : Finset (Place k K)}
     (hsupp : ∀ Q : Place k K, (Q.ord (f : K) ≠ 0 ∨ Q.ord (g : K) ≠ 0) → Q = O ∨ Q ∈ S)
@@ -134,9 +143,9 @@ theorem tame_blochCorrection_eq_one_of_ne (hK : IsFunctionField k K) {C : ℤ} {
     refine Finset.prod_eq_one fun P hP ↦ ?_
     rw [hord P hP (ne_of_mem_of_not_mem hP hQS), neg_zero, zpow_zero]
 
-/-- **The tame value of Bloch's correction at `O`.** If `O ∉ S` and each `f_P`, `P ∈ S`, has
-divisor `C(P) − C(O)`, then `C {f, g} + ∑_{P ∈ S} {f_P, c_P}` has tame value
-`(tameValue O f g · ∏_{P ∈ S} c_P) ^ C` at `O`. -/
+/-- *The tame value of Bloch's correction at {lean}`O`.* If $`O \notin S` and each $`f_P`,
+$`P \in S`, has divisor $`C(P) - C(O)`, then $`C \{f, g\} + \sum_{P \in S} \{f_P, c_P\}` has tame
+value $`\left(\operatorname{tameValue}(O, f, g) \cdot \prod_{P \in S} c_P\right)^C` at {lean}`O`. -/
 theorem tame_blochCorrection_base (hK : IsFunctionField k K) {C : ℤ} (f g : Kˣ)
     {O : Place k K} {S : Finset (Place k K)} (hO : O ∉ S) {fP : Place k K → Kˣ}
     (hfP : ∀ P ∈ S,
@@ -154,10 +163,10 @@ theorem tame_blochCorrection_base (hK : IsFunctionField k K) {C : ℤ} (f g : K�
     WeilDivisor.coeff_ofPoint_self]
   simp
 
-/-- **Bloch's correction is unramified exactly when its tame value at `O` is one**:
-under the hypotheses of `TauCeti.SymbolCandidate.tame_blochCorrection_eq_one_of_ne` and `O ∉ S`,
-`C {f, g} + ∑_{P ∈ S} {f_P, c_P}` has tame value one at every place if and only if
-`(tameValue O f g · ∏_{P ∈ S} c_P) ^ C = 1`. -/
+/-- *Bloch's correction is unramified exactly when its tame value at {lean}`O` is one*: under the
+hypotheses of {name}`TauCeti.SymbolCandidate.tame_blochCorrection_eq_one_of_ne` and $`O \notin S`,
+$`C \{f, g\} + \sum_{P \in S} \{f_P, c_P\}` has tame value one at every place if and only if
+$`\left(\operatorname{tameValue}(O, f, g) \cdot \prod_{P \in S} c_P\right)^C = 1`. -/
 theorem forall_tame_blochCorrection_eq_one_iff (hK : IsFunctionField k K) {C : ℤ} {f g : Kˣ}
     {O : Place k K} {S : Finset (Place k K)}
     (hsupp : ∀ Q : Place k K, (Q.ord (f : K) ≠ 0 ∨ Q.ord (g : K) ≠ 0) → Q = O ∨ Q ∈ S)

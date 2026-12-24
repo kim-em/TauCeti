@@ -19,65 +19,71 @@ import TauCeti.FieldTheory.FunctionField.Place.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Fibre
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The places over a place in an algebraic constant field extension
 
-Let `F / k` be an algebraic function field, let `k' / k` be an algebraic extension, finite or not,
-and let `F' = F · k'` be the compositum. This file proves that a place `P` of `F / k` has at most
-`deg P` places of `F' / k'` above it. In particular the fibre over `P` is finite even when
-`F' / F` is an infinite extension, and a rational place has exactly one place above it. Neither
-separability of `k' / k` nor exactness of `k` in `F` is assumed for these bounds.
+Let $`F / k` be an algebraic function field, let $`k' / k` be an algebraic extension, finite or not,
+and let $`F' = F \cdot k'` be the compositum. This file proves that a place $`P` of $`F / k` has at
+most $`\deg P` places of $`F' / k'` above it. In particular the fibre over $`P` is finite even when
+$`F' / F` is an infinite extension, and a rational place has exactly one place above it. Neither
+separability of $`k' / k` nor exactness of $`k` in $`F` is assumed for these bounds.
 
-For a finite extension `k' / k` this is a count in the fundamental inequality. A place `P'` over
-`P` has residue field containing both `F_P` and `k'`, so the tower identity
-`[k' : k] · deg P' = f(P' ∣ P) · deg P` gives `[k' : k] ≤ f(P' ∣ P) · deg P`. Summing over the
-fibre and using `∑ e(P' ∣ P) f(P' ∣ P) ≤ [F' : F] ≤ [k' : k]` bounds the number of places by
-`deg P`.
+For a finite extension $`k' / k` this is a count in the fundamental inequality. A place $`P'` over
+$`P` has residue field containing both $`F_P` and $`k'`, so the tower identity
+$`[k' : k] \cdot \deg P' = f(P' \mid P) \cdot \deg P` gives
+$`[k' : k] \le f(P' \mid P) \cdot \deg P`. Summing over the fibre and using
+$`\sum e(P' \mid P) f(P' \mid P) \le [F' : F] \le [k' : k]` bounds the number of places by
+$`\deg P`.
 
-For an arbitrary algebraic `k' / k`, finitely many distinct places of `F'` are told apart by
+For an arbitrary algebraic $`k' / k`, finitely many distinct places of $`F'` are told apart by
 finitely many functions, one in the valuation ring of each place and outside that of another.
-These functions already lie in `F · L` for a finite subextension `L / k`
-(`TauCeti.exists_finiteDimensional_constantSubfield_of_finset_subset_constantCompositum`), so
-the places stay distinct after restriction to `F · L`, where the finite bound applies.
+These functions already lie in $`F \cdot L` for a finite subextension $`L / k`
+({name}`TauCeti.exists_finiteDimensional_constantSubfield_of_finset_subset_constantCompositum`), so
+the places stay distinct after restriction to $`F \cdot L`, where the finite bound applies.
 
-When `k' / k` is separable and `k` is the exact constant field of `F`, the degrees of the places
-over `P` add up to the degree of `P`:
+When $`k' / k` is separable and $`k` is the exact constant field of $`F`, the degrees of the places
+over $`P` add up to the degree of $`P`:
 
-`∑_{P' ∣ P} deg P' = deg P`.
+$`\sum_{P' \mid P} \deg P' = \deg P`.
 
-This is Stichtenoth's Theorem 3.6.3(c), `deg (Con A) = deg A`, for the divisor `A = P`, and it
-holds for infinite `k' / k` as well. The place `P` is the only pole of some function `z ∈ F`.
-Every place over `P` has ramification index one, so the pole divisor of `z` in `F'` is `m` times
-the sum of the places over `P`, where `m = -ord_P z`, while in `F` it is `m P`. The degree of a
-pole divisor is the degree `[F : k(z)]`, which does not change when the constants are extended.
-Equality `#{P' ∣ P} = deg P` holds when every place over `P` is rational. This is the case when
-`k' / k` is normal and the residue field of `P` embeds into `k'`, for example when `k'` is a
-separable closure of `k` and the residue field of `P` is separable over `k`: then `P` splits into
-exactly `deg P` rational places.
+This is Stichtenoth's Theorem 3.6.3(c), $`\deg(\operatorname{Con} A) = \deg A`, for the divisor
+$`A = P`, and it holds for infinite $`k' / k` as well. The place $`P` is the only pole of some
+function $`z \in F`. Every place over $`P` has ramification index one, so the pole divisor of $`z`
+in $`F'` is $`m` times the sum of the places over $`P`, where $`m = -\operatorname{ord}_P z`, while
+in $`F` it is $`m P`. The degree of a pole divisor is the degree $`[F : k(z)]`, which does not
+change when the constants are extended. Equality $`\#\{P' \mid P\} = \deg P` holds when every place
+over $`P` is rational. This is the case when $`k' / k` is normal and the residue field of $`P`
+embeds into $`k'`, for example when $`k'` is a separable closure of $`k` and the residue field of
+$`P` is separable over $`k`: then $`P` splits into exactly $`\deg P` rational places.
 
 The finiteness of the fibre is what the conorm of a divisor needs, so these statements are the
-first step in comparing the divisor theories of `F / k` and `F · k' / k'` for an infinite
-algebraic extension of constants, such as an algebraic closure of `k`.
+first step in comparing the divisor theories of $`F / k` and $`F \cdot k' / k'` for an infinite
+algebraic extension of constants, such as an algebraic closure of $`k`.
 
 ## Main results
 
-* `TauCeti.Place.card_le_degree_of_constantCompositum_eq_top`: finitely many distinct places of
-  `F · k'` over `P` number at most `deg P`.
-* `TauCeti.Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top`: the fibre over `P` is
-  finite.
-* `TauCeti.Place.ncard_setOf_restrict_eq_le_degree_of_constantCompositum_eq_top`: the fibre over
-  `P` has at most `deg P` elements.
-* `TauCeti.Place.existsUnique_restrict_eq_of_degree_eq_one_of_constantCompositum_eq_top`:
+* {forward}`TauCeti.Place.card_le_degree_of_constantCompositum_eq_top`: finitely many distinct
+  places of $`F \cdot k'` over $`P` number at most $`\deg P`.
+* {forward}`TauCeti.Place.finite_setOf_restrict_eq_of_constantCompositum_eq_top`: the fibre over
+  $`P` is finite.
+* {forward}`TauCeti.Place.ncard_setOf_restrict_eq_le_degree_of_constantCompositum_eq_top`: the fibre
+  over $`P` has at most $`\deg P` elements.
+* {forward}`TauCeti.Place.existsUnique_restrict_eq_of_degree_eq_one_of_constantCompositum_eq_top`:
   exactly one place lies over a rational place.
-* `TauCeti.Place.finsum_degree_restrict_eq_degree_of_constantCompositum_eq_top`: **the degrees of
-  the places over `P` add up to `deg P`** in a separable algebraic constant field extension.
-* `TauCeti.Place.ncard_setOf_restrict_eq_eq_degree_of_constantCompositum_eq_top`: there are exactly
-  `deg P` places over `P` when `k' / k` is normal and the residue field of `P` embeds into `k'`.
+* {forward}`TauCeti.Place.finsum_degree_restrict_eq_degree_of_constantCompositum_eq_top`: *the
+  degrees of the places over $`P` add up to $`\deg P`* in a separable algebraic constant field
+  extension.
+* {forward}`TauCeti.Place.ncard_setOf_restrict_eq_eq_degree_of_constantCompositum_eq_top`: there are
+  exactly $`\deg P` places over $`P` when $`k' / k` is normal and the residue field of $`P` embeds
+  into $`k'`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.1.11, Section III.6 and Theorem 3.6.3(c), (g).
 -/
 
@@ -98,8 +104,8 @@ section Integral
 
 variable [Algebra.IsIntegral F F']
 
-/-- The bound for a finite extension of constants: each place over `P` contributes at least
-`[k' : k]` to `deg P · ∑ e(P' ∣ P) f(P' ∣ P) ≤ deg P · [k' : k]`. -/
+/-- The bound for a finite extension of constants: each place over {lean}`P` contributes at least
+$`[k' : k]` to $`\deg P \cdot \sum e(P' \mid P) f(P' \mid P) \le \deg P \cdot [k' : k]`. -/
 private theorem card_le_degree_of_finiteDimensional [FiniteDimensional k k']
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) (P : Place k F)
     (t : Finset (Place k' F')) (ht : ∀ P' ∈ t, P'.restrict k F = P) :
@@ -131,9 +137,9 @@ private theorem card_le_degree_of_finiteDimensional [FiniteDimensional k k']
     _ ≤ Module.finrank k k' * P.degree := Nat.mul_le_mul_right _ (hsum.trans hcomp)
     _ = P.degree * Module.finrank k k' := mul_comm _ _
 
-/-- The bound once finitely many places over `P` are told apart by functions of `F · L` for a
-finite subextension `L / k`: restriction to `F · L` is then injective on them, and the finite
-bound applies there. -/
+/-- The bound once finitely many places over {lean}`P` are told apart by functions of $`F \cdot L`
+for a finite subextension $`L / k`: restriction to $`F \cdot L` is then injective on them, and the
+finite bound applies there. -/
 private theorem card_le_degree_of_separated (hF : IsFunctionField k F) (L : IntermediateField k k')
     [FiniteDimensional k L] (P : Place k F) (t : Finset (Place k' F'))
     (ht : ∀ P' ∈ t, P'.restrict k F = P)
@@ -166,10 +172,10 @@ private theorem card_le_degree_of_separated (hF : IsFunctionField k F) (L : Inte
 
 variable [Algebra.IsAlgebraic k k']
 
-/-- **A place has at most `deg P` places above it in a constant field extension**: if
-`F' = F · k'` for an algebraic extension `k' / k`, finite or not, then finitely many distinct places
-of `F' / k'` lying over a place `P` of `F / k` number at most `deg P`. Neither separability of
-`k' / k` nor exactness of the constants is needed. -/
+/-- *A place has at most $`\deg P` places above it in a constant field extension*: if
+$`F' = F \cdot k'` for an algebraic extension $`k' / k`, finite or not, then finitely many distinct
+places of $`F' / k'` lying over a place {lean}`P` of $`F / k` number at most $`\deg P`. Neither
+separability of $`k' / k` nor exactness of the constants is needed. -/
 theorem card_le_degree_of_constantCompositum_eq_top (hF : IsFunctionField k F)
     (h : constantCompositum F k' F' = ⊤) (P : Place k F) (t : Finset (Place k' F'))
     (ht : ∀ P' ∈ t, P'.restrict k F = P) :
@@ -192,9 +198,9 @@ theorem card_le_degree_of_constantCompositum_eq_top (hF : IsFunctionField k F)
     ⟨z P₁ P₂, hzL _ (Finset.mem_image.mpr ⟨(P₁, P₂), Finset.mem_product.mpr ⟨h₁, h₂⟩, rfl⟩),
       hz P₁ P₂ hne⟩
 
-/-- **A place has only finitely many places above it in a constant field extension**: if
-`F' = F · k'` for an algebraic extension `k' / k`, finite or not, the places of `F' / k'` lying
-over a place of `F / k` form a finite set. -/
+/-- *A place has only finitely many places above it in a constant field extension*: if
+$`F' = F \cdot k'` for an algebraic extension $`k' / k`, finite or not, the places of $`F' / k'`
+lying over a place of $`F / k` form a finite set. -/
 theorem finite_setOf_restrict_eq_of_constantCompositum_eq_top (hF : IsFunctionField k F)
     (h : constantCompositum F k' F' = ⊤) (P : Place k F) :
     {P' : Place k' F' | P'.restrict k F = P}.Finite := by
@@ -204,9 +210,9 @@ theorem finite_setOf_restrict_eq_of_constantCompositum_eq_top (hF : IsFunctionFi
   have := card_le_degree_of_constantCompositum_eq_top hF h P t fun P' hP' ↦ hts hP'
   omega
 
-/-- **A place has at most `deg P` places above it in a constant field extension**: if
-`F' = F · k'` for an algebraic extension `k' / k`, finite or not, the set of places of `F' / k'`
-lying over a place `P` of `F / k` has at most `deg P` elements. -/
+/-- *A place has at most $`\deg P` places above it in a constant field extension*: if
+$`F' = F \cdot k'` for an algebraic extension $`k' / k`, finite or not, the set of places of
+$`F' / k'` lying over a place {lean}`P` of $`F / k` has at most $`\deg P` elements. -/
 theorem ncard_setOf_restrict_eq_le_degree_of_constantCompositum_eq_top
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) (P : Place k F) :
     {P' : Place k' F' | P'.restrict k F = P}.ncard ≤ P.degree := by
@@ -215,9 +221,9 @@ theorem ncard_setOf_restrict_eq_le_degree_of_constantCompositum_eq_top
   exact card_le_degree_of_constantCompositum_eq_top hF h P _ fun P' hP' ↦
     hfin.mem_toFinset.mp hP'
 
-/-- **A rational place has exactly one place above it in a constant field extension**: if
-`F' = F · k'` for an algebraic extension `k' / k`, finite or not, and `P` is a place of `F / k`
-of degree one, then exactly one place of `F' / k'` lies over `P`. -/
+/-- *A rational place has exactly one place above it in a constant field extension*: if
+$`F' = F \cdot k'` for an algebraic extension $`k' / k`, finite or not, and {lean}`P` is a place of
+$`F / k` of degree one, then exactly one place of $`F' / k'` lies over {lean}`P`. -/
 theorem existsUnique_restrict_eq_of_degree_eq_one_of_constantCompositum_eq_top
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) {P : Place k F}
     (hP : P.degree = 1) :
@@ -234,14 +240,14 @@ end Integral
 
 variable [Algebra.IsSeparable k k']
 
-/-- **The degrees of the places over a place add up to its degree** (Stichtenoth,
-Theorem 3.6.3(c), for a single place): if `k` is the exact constant field of `F` and
-`F' = F · k'` for a separable algebraic extension `k' / k`, finite or not, then for every place
-`P` of `F / k`,
+/-- *The degrees of the places over a place add up to its degree* (Stichtenoth, Theorem 3.6.3(c),
+for a single place): if {lean}`k` is the exact constant field of {lean}`F` and $`F' = F \cdot k'`
+for a separable algebraic extension $`k' / k`, finite or not, then for every place {lean}`P` of
+$`F / k`,
 
-`∑_{P' ∣ P} deg P' = deg P`,
+$`\sum_{P' \mid P} \deg P' = \deg P`,
 
-where `deg P'` is the degree of `P'` over `k'`. -/
+where $`\deg P'` is the degree of $`P'` over {lean}`k'`. -/
 theorem finsum_degree_restrict_eq_degree_of_constantCompositum_eq_top
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (P : Place k F) :
@@ -286,12 +292,12 @@ theorem finsum_degree_restrict_eq_degree_of_constantCompositum_eq_top
   push_cast at hdeg
   exact_mod_cast mul_left_cancel₀ (by exact_mod_cast hn0 : (n : ℤ) ≠ 0) hdeg
 
-/-- **A place splits into `deg P` rational places once its residue field embeds into the
-constants**: if `k` is the exact constant field of `F`, `F' = F · k'` for a separable normal
-algebraic extension `k' / k`, finite or not, and the residue field of a place `P` of `F / k`
-admits a `k`-embedding into `k'`, then exactly `deg P` places of `F' / k'` lie over `P`. This
-applies to every place with residue field separable over `k` when `k'` is a separable closure of
-`k`. -/
+/-- *A place splits into $`\deg P` rational places once its residue field embeds into the
+constants*: if {lean}`k` is the exact constant field of {lean}`F`, $`F' = F \cdot k'` for a
+separable normal algebraic extension $`k' / k`, finite or not, and the residue field of a place
+{lean}`P` of $`F / k` admits a {lean}`k`-embedding into {lean}`k'`, then exactly $`\deg P` places of
+$`F' / k'` lie over {lean}`P`. This applies to every place with residue field separable over
+{lean}`k` when {lean}`k'` is a separable closure of {lean}`k`. -/
 theorem ncard_setOf_restrict_eq_eq_degree_of_constantCompositum_eq_top [Normal k k']
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (h : constantCompositum F k' F' = ⊤) (P : Place k F) (φ : P.ResidueField →ₐ[k] k') :

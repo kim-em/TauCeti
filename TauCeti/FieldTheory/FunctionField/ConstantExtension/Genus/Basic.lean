@@ -10,55 +10,61 @@ public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Conorm
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.RiemannRoch
 public import TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.DegreeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus under a constant field extension
 
-Let `F' = F · k'` be a separable algebraic constant field extension of an algebraic function
-field `F / k` with exact constant field `k`.  The genus of `F' / k'` is the genus of `F / k`, also
-when `k' / k` is infinite, for instance an algebraic closure of a perfect `k`.  Riemann's theorem
-reads the genus off the multiples `l B` of the pole divisor `B` of a transcendental `x ∈ F`: their
-degrees `l [F : k(x)]` and their dimensions do not change in `F'`
-(`TauCeti.Divisor.dim_nsmul_poles_of_constantCompositum_eq_top`), and every divisor of `F'` is
-linearly equivalent to one below some `l B`.
+Let $`F' = F \cdot k'` be a separable algebraic constant field extension of an algebraic function
+field $`F / k` with exact constant field $`k`. The genus of $`F' / k'` is the genus of $`F / k`,
+also when $`k' / k` is infinite, for instance an algebraic closure of a perfect $`k`. Riemann's
+theorem reads the genus off the multiples $`l B` of the pole divisor $`B` of a transcendental
+$`x \in F`: their degrees $`l [F : k(x)]` and their dimensions do not change in $`F'`
+({name}`TauCeti.Divisor.dim_nsmul_poles_of_constantCompositum_eq_top`), and every divisor of $`F'`
+is linearly equivalent to one below some $`l B`.
 
-The conorm `Con : Div(F) → Div(F')` preserves degrees and the dimensions of Riemann–Roch
-spaces, so it carries the canonical class to the canonical class and is injective on divisor
-classes, including when the separable algebraic constant extension is infinite.
+The conorm $`\operatorname{Con} : \operatorname{Div}(F) \to \operatorname{Div}(F')` preserves
+degrees and the dimensions of Riemann–Roch spaces, so it carries the canonical class to the
+canonical class and is injective on divisor classes, including when the separable algebraic constant
+extension is infinite.
 
-Exactness of `k'` in `F'` is not needed for the degree and genus identities; where the canonical
-class of `F' / k'` is spoken of, it follows from exactness of `k` in `F`
-(`IsIntegrallyClosedIn.of_constantCompositum_eq_top`).
+Exactness of $`k'` in $`F'` is not needed for the degree and genus identities; where the canonical
+class of $`F' / k'` is spoken of, it follows from exactness of $`k` in $`F`
+({name}`IsIntegrallyClosedIn.of_constantCompositum_eq_top`).
 
-The genus never increases under any algebraic extension of constants, including inseparable
-and infinite extensions. For a finite extension the conorm comparison also gives
-`[k' : k] (g(F' / k') - 1) ≤ [F' : F] (g(F / k) - 1)`. Without separability the genus inequality
-can be strict (`TauCeti.GenusDrop.genus_lt_genus`).
+The genus never increases under any algebraic extension of constants, including inseparable and
+infinite extensions. For a finite extension the conorm comparison also gives
+$`[k' : k] (g(F' / k') - 1) \le [F' : F] (g(F / k) - 1)`. Without separability the genus inequality
+can be strict
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.InseparableGenusDrop")}`TauCeti.GenusDrop.genus_lt_genus`).
 
 ## Main results
 
-* `TauCeti.finrank_mul_genus_sub_one_le_of_constantCompositum_eq_top`:
-  `[k' : k] (g(F' / k') - 1) ≤ [F' : F] (g(F / k) - 1)` for any finite `k' / k`.
-* `TauCeti.genus_le_genus_of_constantCompositum_eq_top`: `g(F' / k') ≤ g(F / k)` for any
-  algebraic `k' / k`, finite or not, separable or not.
-* `TauCeti.Divisor.degree_conorm_of_constantCompositum_eq_top`: `deg (Con D) = deg D`.
-* `TauCeti.genus_eq_genus_of_constantCompositum_eq_top`: `g(F' / k') = g(F / k)` for a separable
-  algebraic `k' / k`, finite or not.
-* `TauCeti.conormClassGroup_canonicalClass_of_forall_dim_conorm_eq` and
-  `TauCeti.conormClassGroup_injective_of_forall_dim_conorm_eq`: a conorm preserving degrees and
-  Riemann–Roch dimensions, along an extension that preserves the genus, carries the canonical
+* {forward}`TauCeti.finrank_mul_genus_sub_one_le_of_constantCompositum_eq_top`:
+  $`[k' : k] (g(F' / k') - 1) \le [F' : F] (g(F / k) - 1)` for any finite $`k' / k`.
+* {forward}`TauCeti.genus_le_genus_of_constantCompositum_eq_top`: $`g(F' / k') \le g(F / k)` for any
+  algebraic $`k' / k`, finite or not, separable or not.
+* {name}`TauCeti.Divisor.degree_conorm_of_constantCompositum_eq_top`:
+  $`\deg(\operatorname{Con}(D)) = \deg(D)`.
+* {forward}`TauCeti.genus_eq_genus_of_constantCompositum_eq_top`: $`g(F' / k') = g(F / k)` for a
+  separable algebraic $`k' / k`, finite or not.
+* {forward}`TauCeti.conormClassGroup_canonicalClass_of_forall_dim_conorm_eq` and
+  {forward}`TauCeti.conormClassGroup_injective_of_forall_dim_conorm_eq`: a conorm preserving degrees
+  and Riemann–Roch dimensions, along an extension that preserves the genus, carries the canonical
   class to the canonical class; one preserving degrees and dimensions is injective on divisor
   classes.
-* `TauCeti.conormClassGroup_canonicalClass_of_constantCompositum_eq_top`: the conorm of the
+* {forward}`TauCeti.conormClassGroup_canonicalClass_of_constantCompositum_eq_top`: the conorm of the
   canonical class is the canonical class.
-* `TauCeti.conormClassGroup_injective_of_constantCompositum_eq_top`: the conorm is injective on
-  divisor classes.
+* {forward}`TauCeti.conormClassGroup_injective_of_constantCompositum_eq_top`: the conorm is
+  injective on divisor classes.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
   Theorem 3.6.3(b), (c), (e) and (f).
-* J. Tate, *Genus change in inseparable extensions of function fields*, Proc. Amer. Math. Soc. 3
+* J. Tate, _Genus change in inseparable extensions of function fields_, Proc. Amer. Math. Soc. 3
   (1952), 400–406, for the genus change under inseparable constant field extensions.
 -/
 
@@ -81,17 +87,19 @@ section Finite
 
 variable [FiniteDimensional k k']
 
-/-- **The genus cannot grow under a finite constant field extension**, in quantitative form: if
-`F' = F · k'` for a finite extension `k' / k`, then
+/-- *The genus cannot grow under a finite constant field extension*, in quantitative form: if
+$`F' = F \cdot k'` for a finite extension $`k' / k`, then
 
-`[k' : k] (g(F' / k') - 1) ≤ [F' : F] (g(F / k) - 1)`.
+$`[k' : k] (g(F' / k') - 1) \le [F' : F] (g(F / k) - 1)`.
 
-No separability of `k' / k` is assumed, nor exactness of `k` in `F` or of `k'` in `F'`.  Since
-`[F' : F] ≤ [k' : k]`, this gives `g(F' / k') ≤ g(F / k)`
-(`TauCeti.genus_le_genus_of_constantCompositum_eq_top`).  For a separable `k' / k` over an exact
-constant field the two degrees agree and the genus is unchanged
-(`TauCeti.genus_eq_genus_of_constantCompositum_eq_top`); an inseparable `k' / k` can make it drop
-(`TauCeti.GenusDrop.genus_lt_genus`). -/
+No separability of $`k' / k` is assumed, nor exactness of {lean}`k` in {lean}`F` or of {lean}`k'` in
+{lean}`F'`. Since $`[F' : F] \le [k' : k]`, this gives $`g(F' / k') \le g(F / k)`
+({forward}`TauCeti.genus_le_genus_of_constantCompositum_eq_top`). For a separable $`k' / k` over an
+exact constant field the two degrees agree and the genus is unchanged
+({forward}`TauCeti.genus_eq_genus_of_constantCompositum_eq_top`); an inseparable $`k' / k` can make
+it drop
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.InseparableGenusDrop")}`TauCeti.GenusDrop.genus_lt_genus`).
+-/
 theorem finrank_mul_genus_sub_one_le_of_constantCompositum_eq_top (hF : IsFunctionField k F)
     (h : constantCompositum F k' F' = ⊤) :
     (Module.finrank k k' : ℤ) * (genus k' F' - 1) ≤ Module.finrank F F' * (genus k F - 1) := by
@@ -122,8 +130,9 @@ theorem finrank_mul_genus_sub_one_le_of_constantCompositum_eq_top (hF : IsFuncti
     rw [hD'] at this
     linarith
 
-/-- The finite case of `TauCeti.genus_le_genus_of_constantCompositum_eq_top`, read off the
-quantitative inequality `TauCeti.finrank_mul_genus_sub_one_le_of_constantCompositum_eq_top`. -/
+/-- The finite case of {forward}`TauCeti.genus_le_genus_of_constantCompositum_eq_top`, read off the
+quantitative inequality {name}`TauCeti.finrank_mul_genus_sub_one_le_of_constantCompositum_eq_top`.
+-/
 private theorem genus_le_genus_of_finiteDimensional (hF : IsFunctionField k F)
     (h : constantCompositum F k' F' = ⊤) : genus k' F' ≤ genus k F := by
   have := finiteDimensional_of_constantCompositum_eq_top (k := k) h
@@ -186,8 +195,8 @@ private theorem genus_le_genus_of_linearDisjoint [Algebra.IsAlgebraic k k']
     mul_le_mul_of_nonneg_left hdeg (Nat.cast_nonneg l)
   omega
 
-/-- For a function field `E / K` of degree `n` over a rational subfield, every algebraic
-extension of its constants has genus at most that of `E / K`. -/
+/-- For a function field $`E / K` of degree {lean}`n` over a rational subfield, every algebraic
+extension of its constants has genus at most that of $`E / K`. -/
 private theorem genus_le_genus_aux (n : ℕ) :
     ∀ (K : Type u') (E : Type v') [Field K] [Field E] [Algebra K k'] [Algebra K E]
       [Algebra K F'] [Algebra E F'] [IsScalarTower K k' F'] [IsScalarTower K E F']
@@ -239,12 +248,14 @@ private theorem genus_le_genus_aux (n : ℕ) :
         rfl
     _ ≤ genus K E := genus_le_genus_of_finiteDimensional hE hEM
 
-/-- **The genus never increases under an algebraic constant field extension**: if `F' = F · k'`
-for an algebraic extension `k' / k`, finite or not, then `g(F' / k') ≤ g(F / k)`.  No separability
-or exactness hypothesis is needed.  The inequality is strict for some inseparable extensions
-(`TauCeti.GenusDrop.genus_lt_genus`), and an equality for separable ones over an exact constant
-field (`TauCeti.genus_eq_genus_of_constantCompositum_eq_top`).  For an algebraic closure `k'` of
-`k`, it bounds the genus of `F · k' / k'` by that of `F / k`. -/
+/-- *The genus never increases under an algebraic constant field extension*: if $`F' = F \cdot k'`
+for an algebraic extension $`k' / k`, finite or not, then $`g(F' / k') \le g(F / k)`. No
+separability or exactness hypothesis is needed. The inequality is strict for some inseparable
+extensions
+({name (scope := "TauCeti.FieldTheory.FunctionField.ConstantExtension.InseparableGenusDrop")}`TauCeti.GenusDrop.genus_lt_genus`),
+and an equality for separable ones over an exact constant field
+({forward}`TauCeti.genus_eq_genus_of_constantCompositum_eq_top`). For an algebraic closure
+{lean}`k'` of {lean}`k`, it bounds the genus of $`F \cdot k' / k'` by that of $`F / k`. -/
 theorem genus_le_genus_of_constantCompositum_eq_top [Algebra.IsAlgebraic k k']
     (hF : IsFunctionField k F) (h : constantCompositum F k' F' = ⊤) : genus k' F' ≤ genus k F := by
   -- pass to the copy `F · ⊥` of `F` inside `F'`, whose constants live in the universe of `k'`
@@ -271,10 +282,11 @@ section Algebraic
 
 variable [Algebra.IsSeparable k k']
 
-/-- **The genus is unchanged by a separable algebraic constant field extension** (Stichtenoth,
-Theorem 3.6.3(b)): if `k` is the exact constant field of `F` and `F' = F · k'` for a separable
-algebraic extension `k' / k`, finite or not, then `g(F' / k') = g(F / k)`.  Exactness of `k'` in
-`F'` is not assumed.  Over a perfect `k` this applies to an algebraic closure of `k`. -/
+/-- *The genus is unchanged by a separable algebraic constant field extension* (Stichtenoth, Theorem
+3.6.3(b)): if {lean}`k` is the exact constant field of {lean}`F` and $`F' = F \cdot k'` for a
+separable algebraic extension $`k' / k`, finite or not, then $`g(F' / k') = g(F / k)`. Exactness of
+{lean}`k'` in {lean}`F'` is not assumed. Over a perfect {lean}`k` this applies to an algebraic
+closure of {lean}`k`. -/
 theorem genus_eq_genus_of_constantCompositum_eq_top (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤) :
     genus k' F' = genus k F := by
@@ -321,9 +333,9 @@ variable (hF : IsFunctionField k F) (hF' : IsFunctionField k' F')
 
 include hdeg hdim
 
-/-- **The conorm of the canonical class is the canonical class** when the conorm preserves the
+/-- *The conorm of the canonical class is the canonical class* when the conorm preserves the
 degrees and Riemann–Roch dimensions of all divisors (the genus then does not change): the
-canonical class is the class of degree `2g - 2` and dimension `g`. -/
+canonical class is the class of degree $`2g - 2` and dimension $`g`. -/
 theorem conormClassGroup_canonicalClass_of_forall_dim_conorm_eq (hex : IsIntegrallyClosedIn k F)
     (hex' : IsIntegrallyClosedIn k' F') :
     Divisor.conormClassGroup k' F' hF hF' (canonicalClass hF hex) = canonicalClass hF' hex' := by
@@ -343,7 +355,7 @@ theorem conormClassGroup_canonicalClass_of_forall_dim_conorm_eq (hex : IsIntegra
     hdim, hdeg, hg]
   exact hW'
 
-/-- **The conorm is injective on divisor classes** when it preserves the degrees and Riemann–Roch
+/-- *The conorm is injective on divisor classes* when it preserves the degrees and Riemann–Roch
 dimensions of all divisors: a divisor of degree zero whose conorm is principal has a nonzero
 Riemann–Roch space, so it is itself principal. -/
 theorem conormClassGroup_injective_of_forall_dim_conorm_eq :
@@ -368,10 +380,10 @@ end DegreeDim
 
 variable [Algebra.IsSeparable k k']
 
-/-- **The conorm of the canonical class is the canonical class** (Stichtenoth,
-Theorem 3.6.3(e)): for a separable algebraic constant field extension `F · k' / k'` of `F / k` with
-exact constant field `k`, the conorm on divisor classes sends the canonical class of `F / k` to the
-canonical class of `F · k' / k'`, whose constant field `k'` is exact as well. -/
+/-- *The conorm of the canonical class is the canonical class* (Stichtenoth, Theorem 3.6.3(e)): for
+a separable algebraic constant field extension $`F \cdot k' / k'` of $`F / k` with exact constant
+field {lean}`k`, the conorm on divisor classes sends the canonical class of $`F / k` to the
+canonical class of $`F \cdot k' / k'`, whose constant field {lean}`k'` is exact as well. -/
 @[simp]
 theorem conormClassGroup_canonicalClass_of_constantCompositum_eq_top (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤) :
@@ -382,7 +394,7 @@ theorem conormClassGroup_canonicalClass_of_constantCompositum_eq_top (hF : IsFun
     (Divisor.degree_conorm_of_constantCompositum_eq_top hF hex h) (Divisor.dim_conorm hex h hF)
     hex _
 
-/-- **The conorm is injective on divisor classes** (Stichtenoth, Theorem 3.6.3(f)):
+/-- *The conorm is injective on divisor classes* (Stichtenoth, Theorem 3.6.3(f)):
 along a separable algebraic constant field extension of a function field with exact constants,
 two divisors with the same conorm class lie in the same class; equivalently, a divisor whose
 conorm is principal is itself principal. -/

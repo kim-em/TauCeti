@@ -8,17 +8,19 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 public import TauCeti.FieldTheory.FunctionField.Elliptic.VariableChange
 
+set_option doc.verso true
+
 /-!
 # Normal forms of genus-one function fields
 
 When two is invertible in the constant field, completing the square puts the Weierstrass
-equation supplied by Riemann–Roch in the form `Y² = X³ + a₂X² + a₄X + a₆`.  The coordinate
+equation supplied by Riemann–Roch in the form $`Y^2 = X^3 + a_2X^2 + a_4X + a_6`.  The coordinate
 change preserves the pole orders two and three at the chosen rational place, so the resulting
 coordinates still generate the function field.  The change of the Weierstrass curve itself is
-Mathlib's `WeierstrassCurve.toCharNeTwoNF`.
+Mathlib's {name}`WeierstrassCurve.toCharNeTwoNF`.
 
-In characteristic two, Mathlib's `WeierstrassCurve.toCharTwoNF` gives either
-`Y² + XY = X³ + a₂X² + a₆` or `Y² + a₃Y = X³ + a₄X + a₆`. Transport under an admissible
+In characteristic two, Mathlib's {name}`WeierstrassCurve.toCharTwoNF` gives either
+$`Y^2 + XY = X^3 + a_2X^2 + a_6` or $`Y^2 + a_3Y = X^3 + a_4X + a_6`. Transport under an admissible
 variable change preserves the same pole orders, so these normal forms also have coordinates
 that generate the function field. These statements concern equations and pole orders;
 nonsingularity is a separate assertion.
@@ -27,9 +29,9 @@ These are the normal-form coordinate changes of Stichtenoth, Proposition 6.1.2.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Springer, 2009,
   Proposition 6.1.2.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Springer, 2009,
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Springer, 2009,
   Chapter III, Section 1.
 -/
 
@@ -61,7 +63,7 @@ end Place.IsWeierstrassCoordinates
 namespace Place
 
 /-- At every degree-one place of a genus-one function field in characteristic other than two,
-there are Weierstrass coordinates in the normal form `Y² = X³ + a₂X² + a₄X + a₆`.
+there are Weierstrass coordinates in the normal form $`Y^2 = X^3 + a_2X^2 + a_4X + a_6`.
 Their pole orders are two and three, so they generate the function field. -/
 theorem exists_isWeierstrassCoordinates_isCharNeTwoNF_of_genus_eq_one
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
@@ -90,7 +92,7 @@ theorem exists_isWeierstrassCoordinates_isCharTwoNF_of_genus_eq_one
 end Place
 
 /-- An elliptic function field in characteristic other than two has a rational place with
-Weierstrass coordinates in the form `Y² = X³ + a₂X² + a₄X + a₆`. -/
+Weierstrass coordinates in the form $`Y^2 = X^3 + a_2X^2 + a_4X + a_6`. -/
 theorem IsEllipticFunctionField.exists_isWeierstrassCoordinates_isCharNeTwoNF
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (he : IsEllipticFunctionField k F) (h2 : (2 : k) ≠ 0) :
@@ -103,7 +105,7 @@ theorem IsEllipticFunctionField.exists_isWeierstrassCoordinates_isCharNeTwoNF
   exact ⟨P, W, x, y, hP, hW, h⟩
 
 /-- An elliptic function field in characteristic two has a rational place with Weierstrass
-coordinates in the form `Y² + XY = X³ + a₂X² + a₆` or `Y² + a₃Y = X³ + a₄X + a₆`. -/
+coordinates in the form $`Y^2 + XY = X^3 + a_2X^2 + a_6` or $`Y^2 + a_3Y = X^3 + a_4X + a_6`. -/
 theorem IsEllipticFunctionField.exists_isWeierstrassCoordinates_isCharTwoNF
     [CharP k 2] (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     (he : IsEllipticFunctionField k F) :

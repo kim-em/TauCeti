@@ -7,16 +7,19 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.Degree
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees under algebraic extensions of constants for separably generated fields
 
-If `F / E` is separable algebraic, adjoining purely inseparable constants preserves its degree:
-`[F · k' : E · k'] = [F : E]`. In particular, for a separating variable `x` of a function field,
-`[F · k' : k'(x)] = [F : k(x)]`, even over an imperfect constant field and without assuming that
-its constants are exact. Factoring an arbitrary algebraic extension of constants through its
-separable closure then proves the same degree identity for a separating variable when the
-original constants are exact. Thus separable generation, rather than perfectness, suffices for
+If $`F / E` is separable algebraic, adjoining purely inseparable constants preserves its degree:
+$`[F \cdot k' : E \cdot k'] = [F : E]`. In particular, for a separating variable $`x` of a function
+field, $`[F \cdot k' : k'(x)] = [F : k(x)]`, even over an imperfect constant field and without
+assuming that its constants are exact. Factoring an arbitrary algebraic extension of constants
+through its separable closure then proves the same degree identity for a separating variable when
+the original constants are exact. Thus separable generation, rather than perfectness, suffices for
 the degree comparison. The extension of constants need not be finite.
 
 The proof uses Mathlib's linear disjointness of separable and purely inseparable extensions,
@@ -25,15 +28,15 @@ inseparable compositum over any field containing the original constants.
 
 ## Main results
 
-* `TauCeti.finrank_over_adjoin_simple_eq_of_separating`: an arbitrary algebraic extension of
-  exact constants preserves the degree over a separating rational subfield.
-* `TauCeti.finrank_over_adjoin_simple_eq_of_isPurelyInseparable`: purely inseparable
+* {forward}`TauCeti.finrank_over_adjoin_simple_eq_of_separating`: an arbitrary algebraic extension
+  of exact constants preserves the degree over a separating rational subfield.
+* {forward}`TauCeti.finrank_over_adjoin_simple_eq_of_isPurelyInseparable`: purely inseparable
   constants preserve the degree over a separating rational subfield, without an exactness
   assumption.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6,
   Proposition 3.6.1(c), and Section III.10 for separating elements.
 -/
 
@@ -51,7 +54,7 @@ variable [Algebra k k'] [Algebra k F] [Algebra k F'] [Algebra k' F'] [Algebra F 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 
 /-- A purely inseparable extension of constants preserves the degree over a separating rational
-subfield: `[F · k' : k'(x)] = [F : k(x)]`. The constants need not be perfect or exact. -/
+subfield: $`[F \cdot k' : k'(x)] = [F : k(x)]`. The constants need not be perfect or exact. -/
 theorem finrank_over_adjoin_simple_eq_of_isPurelyInseparable
     [IsPurelyInseparable k k'] (h : constantCompositum F k' F' = ⊤)
     (x : F) [Algebra.IsSeparable k⟮x⟯ F] :

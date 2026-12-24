@@ -7,16 +7,20 @@ module
 
 import TauCeti.SetTheory.Descriptive.Tree.Descending
 
+set_option doc.verso true
+
 /-!
 # Regression examples: descending trees
 
-These examples evaluate the rank formulas `Descriptive.Tree.rank_descendingTree` and
-`Descriptive.Tree.rank_descendingTree_eq_succ_type` on boundary cases:
+These examples evaluate the rank formulas {name}`Descriptive.Tree.rank_descendingTree` and
+{name}`Descriptive.Tree.rank_descendingTree_eq_succ_type` on boundary cases:
 
-* on an empty carrier the descending tree still contains the empty sequence, so its rank is `1`;
-* the empty relation on `ℕ` has rank `2`: the empty sequence above the one-term sequences;
-* the descending tree of `(ℕ, <)` has rank `ω + 1`, one more than the order type `ω`;
-* the descending tree of `(ℕ, >)`, which is not well-founded, has a branch.
+* on an empty carrier the descending tree still contains the empty sequence, so its rank is $`1`;
+* the empty relation on $`\mathbb{N}` has rank $`2`: the empty sequence above the one-term
+  sequences;
+* the descending tree of $`(\mathbb{N}, <)` has rank $`\omega + 1`, one more than the order type
+  $`\omega`;
+* the descending tree of $`(\mathbb{N}, >)`, which is not well-founded, has a branch.
 -/
 
 open Descriptive Tree Ordinal

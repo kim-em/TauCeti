@@ -15,6 +15,8 @@ public import Mathlib.Analysis.Normed.Field.WithAbs
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Values, translations and derivatives of restricted power series
 
@@ -22,30 +24,31 @@ These examples test how restricted power series behave as functions on a closed 
 values at points, their translations, and the Hasse derivatives that give the coefficients of
 their expansions at points.
 
-* **Hasse derivatives in characteristic two.** In every commutative semiring the second Hasse
-  derivative of `X²` is `1`, while in characteristic two the second ordinary derivative of `X²`
-  is `2 = 0`. The coefficients of the expansion of a series at a point are the values of its
+* *Hasse derivatives in characteristic two.* In every commutative semiring the second Hasse
+  derivative of $`X^2` is $`1`, while in characteristic two the second ordinary derivative of $`X^2`
+  is $`2 = 0`. The coefficients of the expansion of a series at a point are the values of its
   Hasse derivatives, not of its ordinary derivatives divided by factorials.
-* **Translation by a unit.** The series `X + 1` cannot be substituted formally into a power
-  series over a nontrivial ring, since its constant coefficient `1` is not nilpotent. Analytic
-  translation `X ↦ X + 1` is nevertheless an isometric automorphism of the series restricted at
-  the unit radius.
-* **Maximum modulus over `ℚ_p`.** The polynomial `X ^ p - X` has Gauss norm one at the unit radius,
-  but by Fermat's little theorem all its values at points of `ℤ_p` have norm at most `p⁻¹`. So the
-  Gauss norm of a series over `K` need not be attained at a point of the closed unit disc of `K`
-  itself. The maximum modulus principle `TauCeti.MvPowerSeries.exists_pointNorm_eq_norm` attains
-  it at a maximal ideal, whose residue field is a finite extension of `K`.
-* **No coefficient recovery over `𝔽_p`.** Over `𝔽_p` with its trivial norm, every element lies in
-  the closed unit disc and is a root of `X ^ p - X`. So this nonzero restricted series vanishes at
-  every point of the closed unit disc, and a restricted series over an arbitrary complete field is
-  not determined by its values there. The identity principle
-  `PowerSeries.IsRestricted.eq_zero_of_infinite_of_evalAt_eq_zero` needs infinitely many zeros,
-  and the closed unit disc of `𝔽_p` is finite.
+* *Translation by a unit.* The series $`X + 1` cannot be substituted formally into a power series
+  over a nontrivial ring, since its constant coefficient $`1` is not nilpotent. Analytic translation
+  $`X \mapsto X + 1` is nevertheless an isometric automorphism of the series restricted at the unit
+  radius.
+* *Maximum modulus over $`\mathbb{Q}_p`.* The polynomial $`X^p - X` has Gauss norm one at the unit
+  radius, but by Fermat's little theorem all its values at points of $`\mathbb{Z}_p` have norm at
+  most $`p^{-1}`. So the Gauss norm of a series over $`K` need not be attained at a point of the
+  closed unit disc of $`K` itself. The maximum modulus principle
+  {name (scope := "TauCeti.RingTheory.Dagger.SupSeminorm")}`TauCeti.MvPowerSeries.exists_pointNorm_eq_norm`
+  attains it at a maximal ideal, whose residue field is a finite extension of $`K`.
+* *No coefficient recovery over $`\mathbb{F}_p`.* Over $`\mathbb{F}_p` with its trivial norm, every
+  element lies in the closed unit disc and is a root of $`X^p - X`. So this nonzero restricted
+  series vanishes at every point of the closed unit disc, and a restricted series over an arbitrary
+  complete field is not determined by its values there. The identity principle
+  {name (scope := "TauCeti.RingTheory.PowerSeries.Weierstrass.Strassmann")}`PowerSeries.IsRestricted.eq_zero_of_infinite_of_evalAt_eq_zero`
+  needs infinitely many zeros, and the closed unit disc of $`\mathbb{F}_p` is finite.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§5.1.3–5.1.4.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§5.1.3–5.1.4.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -104,8 +107,8 @@ section Padic
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The polynomial `X ^ p - X` over `ℚ_p` has Gauss norm one at the unit radius: its coefficients
-have norm at most one, and its linear coefficient is `-1`. -/
+/-- The polynomial $`X^p - X` over $`\mathbb{Q}_p` has Gauss norm one at the unit radius: its
+coefficients have norm at most one, and its linear coefficient is $`-1`. -/
 theorem norm_polynomialToRestricted_X_pow_sub_X :
     ‖polynomialToRestricted 1 (Polynomial.X ^ p - Polynomial.X : ℚ_[p][X])‖ = 1 := by
   refine le_antisymm (norm_le_iff.mpr fun n ↦ ?_) ?_
@@ -119,16 +122,17 @@ theorem norm_polynomialToRestricted_X_pow_sub_X :
   · refine (le_of_eq ?_).trans (norm_coeff_mul_pow_le _ 1)
     simp [hp.out.one_lt.ne]
 
-/-- At every point `x` of `ℤ_p`, the value of `X ^ p - X` has norm at most `p⁻¹`: by Fermat's
-little theorem, `x ^ p - x` reduces to zero in `𝔽_p`. -/
+/-- At every point {lean}`x` of $`\mathbb{Z}_p`, the value of $`X^p - X` has norm at most $`p^{-1}`:
+by Fermat's little theorem, $`x^p - x` reduces to zero in $`\mathbb{F}_p`. -/
 theorem norm_evalAt_X_pow_sub_X_le {x : ℚ_[p]} (hx : ‖x‖ ≤ 1) :
     ‖(polynomialToRestricted 1 (Polynomial.X ^ p - Polynomial.X : ℚ_[p][X]) :
       ℚ_[p]⟦X⟧).evalAt x‖ ≤ (p : ℝ)⁻¹ := by
   rw [coe_polynomialToRestricted, evalAt_coe, map_sub, map_pow, Polynomial.aeval_X]
   exact Padic.norm_pow_sub_self_le hx
 
-/-- **The Gauss norm is not attained at a point of the closed unit disc of `ℚ_p`.** The value of
-`X ^ p - X` at every point of `ℤ_p` has norm smaller than its Gauss norm one at the unit radius. -/
+/-- *The Gauss norm is not attained at a point of the closed unit disc of $`\mathbb{Q}_p`.* The
+value of $`X^p - X` at every point of $`\mathbb{Z}_p` has norm smaller than its Gauss norm one at
+the unit radius. -/
 theorem not_exists_norm_evalAt_X_pow_sub_X_eq :
     ¬∃ x : ℚ_[p], ‖x‖ ≤ 1 ∧
       ‖(polynomialToRestricted 1 (Polynomial.X ^ p - Polynomial.X : ℚ_[p][X]) :
@@ -145,9 +149,9 @@ section FiniteField
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- **Coefficient recovery fails over `𝔽_p`.** With its trivial norm, `𝔽_p` is a complete
-ultrametric field all of whose elements lie in the closed unit disc. The nonzero series `X ^ p - X`,
-restricted at the unit radius, vanishes at each of them. -/
+/-- *Coefficient recovery fails over $`\mathbb{F}_p`.* With its trivial norm, $`\mathbb{F}_p` is a
+complete ultrametric field all of whose elements lie in the closed unit disc. The nonzero series
+$`X^p - X`, restricted at the unit radius, vanishes at each of them. -/
 theorem exists_ne_zero_forall_evalAt_eq_zero :
     ∃ f : IsRestricted.subring (R := WithAbs (AbsoluteValue.trivial : AbsoluteValue (ZMod p) ℝ)) 1,
       f ≠ 0 ∧ ∀ x : WithAbs (AbsoluteValue.trivial : AbsoluteValue (ZMod p) ℝ), ‖x‖ ≤ 1 →

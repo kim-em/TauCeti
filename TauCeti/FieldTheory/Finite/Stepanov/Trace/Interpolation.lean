@@ -8,6 +8,8 @@ module
 public import TauCeti.FieldTheory.Finite.Stepanov.Trace.Derivative
 import TauCeti.FieldTheory.Finite.Stepanov.Interpolation
 
+set_option doc.verso true
+
 /-!
 # Stepanov interpolation on a zero set
 
@@ -17,10 +19,10 @@ original trace polynomial has large degree in the size of the finite field.
 
 ## References
 
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* W. M. Schmidt, *Zur Methode von Stepanov*, Acta Arith. 24 (1973), 347–367.
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* W. M. Schmidt, _Zur Methode von Stepanov_, Acta Arith. 24 (1973), 347–367.
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter I, pp. 3–37.
 -/
 
@@ -34,7 +36,7 @@ namespace Polynomial
 variable {F : Type*} [Field F] [Finite F]
 
 /-- Replacing the Frobenius coordinate by the ordinary coordinate and the Hasse derivatives
-by their reduced forms gives the same value at every root of `S`. -/
+by their reduced forms gives the same value at every root of {lean}`S`. -/
 private theorem eval_hasseDeriv_sum_mul_X_pow {S : F[X]} {x : F} (hx : S.eval x = 0)
     {q J ℓ : ℕ} (hℓ : ℓ < Nat.card F) (B : Fin q × Fin J → F[X]) :
     (hasseDeriv ℓ (∑ u, B u * S ^ (u.1 : ℕ) * X ^ ((u.2 : ℕ) * Nat.card F))).eval x =
@@ -46,7 +48,7 @@ private theorem eval_hasseDeriv_sum_mul_X_pow {S : F[X]} {x : F} (hx : S.eval x 
   simp only [eval_mul, eval_pow, eval_X, Nat.card_eq_fintype_card, FiniteField.pow_card,
     eval_rootHasseDeriv hx, mul_comm (B u)]
 
-/-- A nonzero solution of the Stepanov interpolation conditions for the zero set of `S`.
+/-- A nonzero solution of the Stepanov interpolation conditions for the zero set of {lean}`S`.
 All bounds use the degree cost of positive derivatives, so they apply to relative traces. -/
 theorem exists_ne_zero_and_forall_eval_hasseDeriv_sum_mul_X_pow_eq_zero (S : F[X]) {m q D J M : ℕ}
     (hS : ∀ ℓ, 0 < ℓ → (hasseDeriv ℓ S).natDegree ≤ ℓ * m) (hM : M ≤ Nat.card F)

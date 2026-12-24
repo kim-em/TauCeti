@@ -10,26 +10,29 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Units
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Laurent
 
+set_option doc.verso true
+
 /-!
 # Units of integral cyclotomic completions
 
-Over `ℤ`, `1 - q` is a unit of `ℤ[q]^S` exactly when `S` contains neither one nor a prime power.
-So `1 - q` is not a unit of the integral Habiro ring `ℤ[q]^{n > 0}`, where its value at one is
-zero, nor of the order-two completion `ℤ[q]^{2}`, where its value at `-1` is two. It is a unit of
-`ℤ[q]^{6}`, with inverse `q ∑_{k ≥ 0} Φ₆ ^ k`: modulo `Φ₆ ^ (K + 1)` the inverse is the partial sum
-`q ∑_{k ≤ K} Φ₆ ^ k`, as `(1 - q) q = 1 - Φ₆`.
+Over $`\mathbb{Z}`, $`1 - q` is a unit of $`\mathbb{Z}[q]^S` exactly when $`S` contains neither one
+nor a prime power. So $`1 - q` is not a unit of the integral Habiro ring $`\mathbb{Z}[q]^{n > 0}`,
+where its value at one is zero, nor of the order-two completion $`\mathbb{Z}[q]^2`, where its value
+at $`-1` is two. It is a unit of $`\mathbb{Z}[q]^6`, with inverse $`q \sum_{k \ge 0} \Phi_6^k`:
+modulo $`\Phi_6^{K + 1}` the inverse is the partial sum $`q \sum_{k \le K} \Phi_6^k`, as
+$`(1 - q) q = 1 - \Phi_6`.
 
-For odd `m`, the alternating sum `∑_{i < m} (-1) ^ i q ^ i` is a unit of the completion at the
-positive orders coprime to `2 m`. For `m = 3` it is `1 - q + q ^ 2 = Φ₆`.
+For odd $`m`, the alternating sum $`\sum_{i < m} (-1)^i q^i` is a unit of the completion at the
+positive orders coprime to $`2m`. For $`m = 3` it is $`1 - q + q^2 = \Phi_6`.
 
-Finally, the geometric series `∑ q ^ n` does not define an element of a cyclotomic completion
-with a positive order: its partial sums are not Cauchy. When `S` contains one, as for the Habiro
-ring, the partial sums have value `N` at one, and the usual manipulation of geometric series would
-wrongly make the nonunit `1 - q` invertible.
+Finally, the geometric series $`\sum_n q^n` does not define an element of a cyclotomic completion
+with a positive order: its partial sums are not Cauchy. When $`S` contains one, as for the Habiro
+ring, the partial sums have value $`N` at one, and the usual manipulation of geometric series would
+wrongly make the nonunit $`1 - q` invertible.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Proposition 7.1 and Remark 7.1, pp. 1141–1142.
 -/
 
@@ -41,7 +44,7 @@ namespace TauCeti.Examples
 
 open CycloCompletion PolyFamilyLimit
 
-/-! ### The unit `1 - q` -/
+/-! ### The unit $`1 - q` -/
 
 /-- Over `ℤ`, `1 - q` is a unit of `ℤ[q]^S` exactly when `S` contains neither one nor a prime
 power, since no prime is a unit of `ℤ`. -/

@@ -7,23 +7,28 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic class-module extension over a finite Galois group
 
-For a finite normal extension `L/K` embedded in a separable closure of `K`, let `V` be the
-open subgroup fixing `L`. The pro-`p` class-module extension has kernel `Vᵃᵇ(p)` and quotient
-`G_K/V`. This file reads its conjugation action and its projection over `Gal(L/K)`, using
-the topological Galois correspondence. Its total group and kernel remain the canonical
-class-module carriers. The construction relabels `abelianizationProPProfiniteExtension`
-through `quotientGaloisSubgroupEquiv`, using `ProfiniteGroupExtension.relabelQuotient`.
+For a finite normal extension $`L/K` embedded in a separable closure of $`K`, let $`V` be the open
+subgroup fixing $`L`. The pro-$`p` class-module extension has kernel $`V^{\mathrm{ab}}(p)` and
+quotient $`G_K/V`. This file reads its conjugation action and its projection over
+$`\operatorname{Gal}(L/K)`, using the topological Galois correspondence. Its total group and kernel
+remain the canonical class-module carriers. The construction relabels
+{forward_lean (ns := TauCeti)}`abelianizationProPProfiniteExtension` through
+{forward_lean (ns := TauCeti)}`quotientGaloisSubgroupEquiv`, using
+{name (full := TauCeti.ProfiniteGroupExtension.relabelQuotient)}`ProfiniteGroupExtension.relabelQuotient`.
 
-This supplies an arithmetic extension over the same finite group as a free profinite
-presentation of `Gal(L/K)`, so equivariant kernel maps can be lifted between the extensions.
+This supplies an arithmetic extension over the same finite group as a free profinite presentation of
+$`\operatorname{Gal}(L/K)`, so equivariant kernel maps can be lifted between the extensions.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -36,22 +41,22 @@ universe u v
 variable (p : ℕ) (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L]
   [FiniteDimensional K L] [Normal K L] (j : L →ₐ[K] SeparableClosure K)
 
-/-- The action of `Gal(L/K)` on the pro-`p` abelianization of the subgroup fixing `L`,
-transported from the canonical quotient conjugation action. -/
+/-- The action of $`\operatorname{Gal}(L/K)` on the pro-{lean}`p` abelianization of the subgroup
+fixing {lean}`L`, transported from the canonical quotient conjugation action. -/
 abbrev galoisClassModuleAction :
     MulDistribMulAction (L ≃ₐ[K] L)
       (abelianizationProP p (AbsoluteGaloisGroup K) (galoisSubgroup K L j).toSubgroup) :=
   MulDistribMulAction.compHom _
     (quotientGaloisSubgroupEquiv K L j).symm.toMulEquiv.toMonoidHom
 
-/-- The transported action is conjugation by the corresponding class in `G_K/V`. -/
+/-- The transported action is conjugation by the corresponding class in $`G_K/V`. -/
 theorem galoisClassModuleAction_smul (t : L ≃ₐ[K] L)
     (x : abelianizationProP p (AbsoluteGaloisGroup K) (galoisSubgroup K L j).toSubgroup) :
     letI := galoisClassModuleAction p K L j
     t • x = (quotientGaloisSubgroupEquiv K L j).symm t • x :=
   (rfl)
 
-/-- In the transported action, restriction to `L` acts by the class of the original
+/-- In the transported action, restriction to {lean}`L` acts by the class of the original
 absolute Galois automorphism. -/
 @[simp]
 theorem galoisClassModuleAction_restrict_smul (s : AbsoluteGaloisGroup K)
@@ -75,8 +80,8 @@ theorem continuousSMul_galoisClassModuleAction :
 variable (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L] [Normal K L]
   (j : L →ₐ[K] SeparableClosure K)
 
-/-- The arithmetic pro-`p` class-module extension with quotient `Gal(L/K)` and its
-prescribed conjugation action on `Vᵃᵇ(p)`. -/
+/-- The arithmetic pro-{lean}`p` class-module extension with quotient $`\operatorname{Gal}(L/K)` and
+its prescribed conjugation action on $`V^{\mathrm{ab}}(p)`. -/
 abbrev galoisClassModuleExtension :
     let := galoisClassModuleAction p K L j
     ProfiniteGroupExtension (L ≃ₐ[K] L)

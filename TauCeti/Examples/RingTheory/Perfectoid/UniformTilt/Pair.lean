@@ -11,14 +11,16 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.CharP
 public import TauCeti.RingTheory.Perfectoid.Padic
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for tilted Huber pairs
 
-We test the plus ring on `ℂ_p` using a compatible-root parameter and its inverse, compare it
-with the original plus ring in characteristic `p`, and include the zero ring. The two projections
-of `ℂ_p × ℂ_p` remain distinct after tilting: they send the compatible idempotent `(1, 0)` to
-`1` and `0`, respectively. Thus the pair-morphism construction retains both the coordinates
-and the variance of the original map.
+We test the plus ring on $`\mathbb{C}_p` using a compatible-root parameter and its inverse, compare
+it with the original plus ring in characteristic $`p`, and include the zero ring. The two
+projections of $`\mathbb{C}_p \times \mathbb{C}_p` remain distinct after tilting: they send the
+compatible idempotent $`(1, 0)` to $`1` and $`0`, respectively. Thus the pair-morphism construction
+retains both the coordinates and the variance of the original map.
 -/
 
 public section

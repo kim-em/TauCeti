@@ -11,90 +11,102 @@ public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Principal
 public import TauCeti.RingTheory.GradedAlgebra.CoeffSubalgebra.Basic
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 import TauCeti.RingTheory.GradedAlgebra.Veronese.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The section ring of a divisor
 
-Let `F / k` be an algebraic function field and `D` a divisor of `F`. Since
-`L(mD) · L(nD) ⊆ L((m + n)D)`, the Riemann–Roch spaces `L(nD)`, `n ∈ ℕ`, form a graded family of
-`k`-subspaces of `F`, and their direct sum `⨁ₙ L(nD)` is a graded `k`-algebra, the
-**section ring** of `D`. It is realized as the subalgebra `TauCeti.Divisor.sectionRing D` of
-`F[X]` of polynomials `∑ fₙ Xⁿ` with `fₙ ∈ L(nD)`, graded by the power of `X`.
+Let $`F / k` be an algebraic function field and $`D` a divisor of $`F`. Since
+$`L(mD) \cdot L(nD) \subseteq L((m + n)D)`, the Riemann–Roch spaces $`L(nD)`, $`n \in \mathbb{N}`,
+form a graded family of $`k`-subspaces of $`F`, and their direct sum $`\bigoplus_n L(nD)` is a
+graded $`k`-algebra, the *section ring* of $`D`. It is realized as the subalgebra
+{forward}`TauCeti.Divisor.sectionRing` of $`D` in $`F[X]` of polynomials $`\sum f_n X^n`
+with $`f_n \in L(nD)`, graded by the power of $`X`.
 
-Section rings of divisors are the graded rings from which projective models of a curve are built
-as `Proj`. If a section ring is finitely generated, then sufficiently divisible Veronese subrings
-are generated in degree one over their degree-zero part `L(0)`, which is `k` exactly when `k` is
-the exact constant field: for some `e > 0`, and every positive multiple `e'` of `e`,
-`L(m e' D) = L(e' D) ^ m` for `m > 0`. This file also computes the rings of the standard affine
-charts `D₊(f Xⁿ)`, `n > 0`, of `Proj` of the section ring, and which of these charts cover it. If
-`f Xⁿ` is homogeneous of degree `n`
-with `f ∈ L(nD)` nonzero, the degree-zero fractions `g Xⁿʳ / (f Xⁿ)ʳ`, with `g ∈ L(nrD)`, are
-the functions `g / fʳ`, and these are exactly the functions regular at every place `P` at which
-`f` attains the bound `ord_P f ≥ -n D(P)` defining `L(nD)`, that is, every place outside the
-support of the effective divisor `div f + nD`. So the homogeneous localization at `f Xⁿ` is a
-holomorphy ring (`TauCeti.Divisor.sectionRingAwayEquiv`). Sections `sᵢ ∈ L(D)` without a common
-base point, meaning that at every place `P` one of them has order exactly `-D(P)`, give elements
-`sᵢ X` of degree one whose standard opens cover `Proj`
-(`TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne`).
+Section rings of divisors are the graded rings from which projective models of a curve are built as
+$`\operatorname{Proj}`. If a section ring is finitely generated, then sufficiently divisible
+Veronese subrings are generated in degree one over their degree-zero part $`L(0)`, which is $`k`
+exactly when $`k` is the exact constant field: for some $`e > 0`, and every positive multiple $`e'`
+of $`e`, $`L(m e' D) = L(e' D)^m` for $`m > 0`. This file also computes the rings of the standard
+affine charts $`D_+(f X^n)`, $`n > 0`, of $`\operatorname{Proj}` of the section ring, and which of
+these charts cover it. If $`f X^n` is homogeneous of degree $`n` with $`f \in L(nD)` nonzero, the
+degree-zero fractions $`g X^{nr} / (f X^n)^r`, with $`g \in L(nrD)`, are the functions $`g / f^r`,
+and these are exactly the functions regular at every place $`P` at which $`f` attains the bound
+$`\operatorname{ord}_P f \ge -n D(P)` defining $`L(nD)`, that is, every place outside the support of
+the effective divisor $`\operatorname{div} f + nD`. So the homogeneous localization at $`f X^n` is a
+holomorphy ring ({forward}`TauCeti.Divisor.sectionRingAwayEquiv`). Sections $`s_i \in L(D)` without
+a common base point, meaning that at every place $`P` one of them has order exactly $`-D(P)`, give
+elements $`s_i X` of degree one whose standard opens cover $`\operatorname{Proj}`
+({forward}`TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne`).
 
-For the pole divisor `D = (x)_∞` of a nonzero `x` and the sections `1, x ∈ L(D)`, the two
-holomorphy rings are the rings `𝒪_x` and `𝒪_{x⁻¹}` of functions regular wherever `x`,
-respectively `x⁻¹`, is regular (`TauCeti.Divisor.coeff_poles_eq_zero_iff` and
-`TauCeti.Divisor.valuation_eq_exp_coeff_poles_iff`), and `1, x` have no common base point
-(`TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne_poles`). These are the two affine
-charts from which `TauCeti.AlgebraicGeometry.twoChartModel` is glued.
+For the pole divisor $`D = (x)_{\infty}` of a nonzero $`x` and the sections $`1, x \in L(D)`, the
+two holomorphy rings are the rings $`\mathcal{O}_x` and $`\mathcal{O}_{x^{-1}}` of functions regular
+wherever $`x`, respectively $`x^{-1}`, is regular ({name}`TauCeti.Divisor.coeff_poles_eq_zero_iff`
+and {name}`TauCeti.Divisor.valuation_eq_exp_coeff_poles_iff`), and $`1, x` have no common base point
+({forward}`TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne_poles`). These are the two
+affine charts from which
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Basic")}`TauCeti.AlgebraicGeometry.twoChartModel`
+is glued.
 
-The section ring is generated by its elements `s X` of degree one exactly when
-`L(nD) ⊆ L(D)ⁿ` for every `n` (`TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top_iff`). In
-degree zero this asks that `L(0)` be `k`, which holds exactly for an exact constant field, but
-`Proj` only sees positive degrees: if `L(nD) ⊆ L(D)ⁿ` for every `n ≠ 0`, then `Proj` of the section
-ring is a closed subscheme of the projective space of `L(D)`, by
-`AlgebraicGeometry.Proj.isClosedImmersion_map_gradedLift` and
-`TauCeti.Divisor.sectionRingGrade_subset_adjoin_range_sectionRingGradeOneEquiv_iff`.
+The section ring is generated by its elements $`s X` of degree one exactly when
+$`L(nD) \subseteq L(D)^n` for every $`n`
+({forward}`TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top_iff`). In degree zero this asks that
+$`L(0)` be $`k`, which holds exactly for an exact constant field, but $`\operatorname{Proj}` only
+sees positive degrees: if $`L(nD) \subseteq L(D)^n` for every $`n \ne 0`, then
+$`\operatorname{Proj}` of the section ring is a closed subscheme of the projective space of $`L(D)`,
+by
+{name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ClosedImmersion")}`AlgebraicGeometry.Proj.isClosedImmersion_map_gradedLift`
+and {forward}`TauCeti.Divisor.sectionRingGrade_subset_adjoin_range_sectionRingGradeOneEquiv_iff`.
 
 ## Main definitions
 
-* `TauCeti.Divisor.sectionRing D`: the section ring `⨁ₙ L(nD)` of `D`, inside `F[X]`.
-* `TauCeti.Divisor.sectionRingGrade D`: its grading, `n ↦ L(nD) Xⁿ`.
-* `TauCeti.Divisor.monomialDegreeOne hs`: the element `s X` of degree one, for `s ∈ L(D)`.
-* `TauCeti.Divisor.sectionRingGradeOneEquiv D`: the isomorphism `s ↦ s X` from `L(D)` onto the
-  degree-one piece.
-* `TauCeti.Divisor.sectionRingAwayEquiv hF hf hf0`: for a nonzero homogeneous element `f Xⁿ`, the
-  isomorphism from the homogeneous localization at `f Xⁿ` onto the holomorphy ring of the places
-  at which `f` has valuation `exp (n D(P))`.
-* `TauCeti.Divisor.sectionRingAwayOneEquiv hF z` and
-  `TauCeti.Divisor.sectionRingAwayGeneratorEquiv hF z`: the homogeneous localizations of the
-  section ring of `(z)_∞` at `X` and at `z X` are the holomorphy rings `𝒪_z` and `𝒪_{z⁻¹}`.
+* {forward}`TauCeti.Divisor.sectionRing` of $`D`: the section ring $`\bigoplus_n L(nD)` of $`D`,
+  inside $`F[X]`.
+* {forward}`TauCeti.Divisor.sectionRingGrade` of $`D`: its grading, $`n \mapsto L(nD) X^n`.
+* {forward}`TauCeti.Divisor.monomialDegreeOne` hs: the element $`s X` of degree one, for
+  $`s \in L(D)`.
+* {forward}`TauCeti.Divisor.sectionRingGradeOneEquiv` of $`D`: the isomorphism $`s \mapsto s X` from
+  $`L(D)` onto the degree-one piece.
+* {forward}`TauCeti.Divisor.sectionRingAwayEquiv` hF hf hf0: for a nonzero homogeneous element
+  $`f X^n`, the isomorphism from the homogeneous localization at $`f X^n` onto the holomorphy ring
+  of the places at which $`f` has valuation $`\exp(n D(P))`.
+* {forward}`TauCeti.Divisor.sectionRingAwayOneEquiv` hF z and
+  {forward}`TauCeti.Divisor.sectionRingAwayGeneratorEquiv` hF z: the homogeneous localizations of
+  the section ring of $`(z)_{\infty}` at $`X` and at $`z X` are the holomorphy rings
+  $`\mathcal{O}_z` and $`\mathcal{O}_{z^{-1}}`.
 
 ## Main results
 
-* `TauCeti.Divisor.mem_holomorphyRing_iff_exists_mul_pow_mem_riemannRochSpace`: for `f ∈ L(nD)`,
-  a function `z` is regular at every place `P` where `ord_P f = -n D(P)` exactly when
-  `z fʳ ∈ L(nrD)` for some `r`.
-* `TauCeti.Divisor.exists_riemannRochSpace_mul_eq_pow`: if the section ring of `D` is finitely
-  generated over its degree-zero part `L(0)`, then sufficiently divisible section rings are
-  generated in degree one over `L(0)`, so over `k` when `L(0) = k`.
-* `TauCeti.Divisor.sectionRingAwayEquiv_mk`: the isomorphism sends `g Xⁿʳ / (f Xⁿ)ʳ` to `g / fʳ`.
-* `TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne`: sections of `L(D)` without a
-  common base point generate the irrelevant ideal up to radical.
-* `TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne_poles`: for `D = (x)_∞`, the
-  elements `X` and `x X` generate the irrelevant ideal up to radical.
-* `TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top_iff`: the section ring is generated in
-  degree one exactly when `L(nD) ⊆ L(D)ⁿ` for every `n`.
-* `TauCeti.Divisor.adjoin_range_sectionRingGradeOneEquiv_eq_top_iff`: the same condition, stated
-  as generation by the image of `L(D)`.
-* `TauCeti.Divisor.sectionRingGrade_subset_adjoin_range_sectionRingGradeOneEquiv_iff`: the
-  elements of degree `n` are generated by the image of `L(D)` exactly when `L(nD) ⊆ L(D)ⁿ`; for
-  every `n ≠ 0`, this is the hypothesis of
-  `AlgebraicGeometry.Proj.isClosedImmersion_map_gradedLift`.
-* `TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top`: over an exact constant field, it is
-  generated in degree one as soon as `L((n + 1)D) ⊆ L(D) L(nD)` for every `n ≥ 1`.
+* {forward}`TauCeti.Divisor.mem_holomorphyRing_iff_exists_mul_pow_mem_riemannRochSpace`: for
+  $`f \in L(nD)`, a function $`z` is regular at every place $`P` where
+  $`\operatorname{ord}_P f = -n D(P)` exactly when $`z f^r \in L(nrD)` for some $`r`.
+* {forward}`TauCeti.Divisor.exists_riemannRochSpace_mul_eq_pow`: if the section ring of $`D` is
+  finitely generated over its degree-zero part $`L(0)`, then sufficiently divisible section rings
+  are generated in degree one over $`L(0)`, so over $`k` when $`L(0) = k`.
+* {forward}`TauCeti.Divisor.sectionRingAwayEquiv_mk`: the isomorphism sends $`g X^{nr} / (f X^n)^r`
+  to $`g / f^r`.
+* {forward}`TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne`: sections of $`L(D)`
+  without a common base point generate the irrelevant ideal up to radical.
+* {forward}`TauCeti.Divisor.irrelevant_le_radical_span_monomialDegreeOne_poles`: for
+  $`D = (x)_{\infty}`, the elements $`X` and $`x X` generate the irrelevant ideal up to radical.
+* {forward}`TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top_iff`: the section ring is generated
+  in degree one exactly when $`L(nD) \subseteq L(D)^n` for every $`n`.
+* {forward}`TauCeti.Divisor.adjoin_range_sectionRingGradeOneEquiv_eq_top_iff`: the same condition,
+  stated as generation by the image of $`L(D)`.
+* {forward}`TauCeti.Divisor.sectionRingGrade_subset_adjoin_range_sectionRingGradeOneEquiv_iff`: the
+  elements of degree $`n` are generated by the image of $`L(D)` exactly when
+  $`L(nD) \subseteq L(D)^n`; for every $`n \ne 0`, this is the hypothesis of
+  {name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ClosedImmersion")}`AlgebraicGeometry.Proj.isClosedImmersion_map_gradedLift`.
+* {forward}`TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top`: over an exact constant field, it is
+  generated in degree one as soon as $`L((n + 1)D) \subseteq L(D) L(nD)` for every $`n \ge 1`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section II.2 (the affine charts of
-  `Proj`) and Section IV.3 (embedding a curve by the sections of a divisor).
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section II.2 (the affine charts of
+  $`\operatorname{Proj}`) and Section IV.3 (embedding a curve by the sections of a divisor).
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.2 (holomorphy rings) and Theorem 1.1.19.
 -/
 
@@ -112,8 +124,8 @@ namespace Divisor
 
 /-! ### The section ring and its grading -/
 
-/-- The Riemann–Roch spaces `L(nD)` form a graded family: `1 ∈ L(0)` and
-`L(mD) · L(nD) ⊆ L((m + n)D)`. -/
+/-- The Riemann–Roch spaces $`L(nD)` form a graded family: $`1 \in L(0)` and
+$`L(mD) \cdot L(nD) \subseteq L((m + n)D)`. -/
 instance gradedMonoid_riemannRochSpace (D : Divisor k F) :
     SetLike.GradedMonoid fun n : ℕ ↦ riemannRochSpace (n • D) where
   one_mem := one_mem_riemannRochSpace_iff.mpr (by rw [zero_nsmul])
@@ -121,20 +133,20 @@ instance gradedMonoid_riemannRochSpace (D : Divisor k F) :
     rw [add_nsmul]
     exact mul_mem_riemannRochSpace_add hf hg
 
-/-- The **section ring** `⨁ₙ L(nD)` of a divisor `D`: the `k`-subalgebra of `F[X]` of polynomials
-`∑ fₙ Xⁿ` with `fₙ ∈ L(nD)` for every `n`.
+/-- The *section ring* $`\bigoplus_n L(nD)` of a divisor {lean}`D`: the {lean}`k`-subalgebra of
+$`F[X]` of polynomials $`\sum f_n X^n` with $`f_n \in L(nD)` for every $`n`.
 
-It is an abbreviation for `TauCeti.coeffSubalgebra` of the family `n ↦ L(nD)`, so that the
-grading and its API apply to it directly. -/
+It is an abbreviation for {name}`TauCeti.coeffSubalgebra` of the family $`n \mapsto L(nD)`, so that
+the grading and its API apply to it directly. -/
 noncomputable abbrev sectionRing (D : Divisor k F) : Subalgebra k F[X] :=
   coeffSubalgebra fun n : ℕ ↦ riemannRochSpace (n • D)
 
-/-- The grading of the section ring of `D`: its degree `n` piece consists of the monomials
-`f Xⁿ` with `f ∈ L(nD)`. -/
+/-- The grading of the section ring of {lean}`D`: its degree $`n` piece consists of the monomials
+$`f X^n` with $`f \in L(nD)`. -/
 noncomputable abbrev sectionRingGrade (D : Divisor k F) : ℕ → Submodule k (sectionRing D) :=
   coeffSubalgebra.grade fun n : ℕ ↦ riemannRochSpace (n • D)
 
-/-- The element `s X` of degree one of the section ring of `D`, for `s ∈ L(D)`. -/
+/-- The element $`s X` of degree one of the section ring of {lean}`D`, for $`s \in L(D)`. -/
 noncomputable def monomialDegreeOne {D : Divisor k F} {s : F} (hs : s ∈ riemannRochSpace D) :
     sectionRing D :=
   coeffSubalgebra.monomial _ 1 s (by rwa [one_nsmul])
@@ -148,8 +160,8 @@ theorem monomialDegreeOne_mem_sectionRingGrade {D : Divisor k F} {s : F}
     (hs : s ∈ riemannRochSpace D) : monomialDegreeOne hs ∈ sectionRingGrade D 1 :=
   coeffSubalgebra.monomial_mem_grade _ _ _
 
-/-- The `k`-linear isomorphism `s ↦ s X` from `L(D)` onto the degree-one piece of the section
-ring of `D`. -/
+/-- The {lean}`k`-linear isomorphism $`s \mapsto s X` from $`L(D)` onto the degree-one piece of the
+section ring of {lean}`D`. -/
 noncomputable def sectionRingGradeOneEquiv (D : Divisor k F) :
     riemannRochSpace D ≃ₗ[k] sectionRingGrade D 1 :=
   (LinearEquiv.ofEq _ _ (by rw [one_nsmul])).trans (coeffSubalgebra.gradeEquiv _ 1)
@@ -167,37 +179,39 @@ theorem coe_sectionRingGradeOneEquiv_symm_apply (D : Divisor k F) (f : sectionRi
 
 /-! ### Generation in degree one -/
 
-/-- **The section ring of `D` is generated in degree one** exactly when `L(nD) ⊆ L(D)ⁿ` for
-every `n`, that is, when every function in `L(nD)` is a sum of products of `n` functions in
-`L(D)`. For `n = 0` this asks that `L(0)` be the constants `k`, which holds exactly when `k` is
-the exact constant field of `F` (`TauCeti.riemannRochSpace_zero`). -/
+/-- *The section ring of {lean}`D` is generated in degree one* exactly when
+$`L(nD) \subseteq L(D)^n` for every $`n`, that is, when every function in $`L(nD)` is a sum of
+products of $`n` functions in $`L(D)`. For $`n = 0` this asks that $`L(0)` be the constants
+{lean}`k`, which holds exactly when {lean}`k` is the exact constant field of {lean}`F`
+({name}`TauCeti.riemannRochSpace_zero`). -/
 theorem adjoin_sectionRingGrade_one_eq_top_iff {D : Divisor k F} :
     Algebra.adjoin k (sectionRingGrade D 1 : Set (sectionRing D)) = ⊤ ↔
       ∀ n : ℕ, riemannRochSpace (n • D) ≤ riemannRochSpace D ^ n := by
   rw [coeffSubalgebra.adjoin_grade_one_eq_top_iff, one_nsmul]
 
-/-- The elements `s X`, `s ∈ L(D)`, are the elements of degree one of the section ring. -/
+/-- The elements $`s X`, $`s \in L(D)`, are the elements of degree one of the section ring. -/
 private theorem range_sectionRingGradeOneEquiv (D : Divisor k F) :
     Set.range (fun s ↦ ((sectionRingGradeOneEquiv D).toLinearMap s : sectionRing D)) =
       sectionRingGrade D 1 :=
   ((sectionRingGradeOneEquiv D).surjective.range_comp Subtype.val).trans Subtype.range_coe
 
-/-- The elements `s X`, `s ∈ L(D)`, generate the section ring of `D` exactly when
-`L(nD) ⊆ L(D)ⁿ` for every `n`. In this form the condition is the generation hypothesis of
-`SymmetricAlgebra.gradedLift_surjective` for the linear map
-`(sectionRingGradeOneEquiv D).toLinearMap`: `Sym_k L(D)` then maps onto the section ring. -/
+/-- The elements $`s X`, $`s \in L(D)`, generate the section ring of {lean}`D` exactly when
+$`L(nD) \subseteq L(D)^n` for every $`n`. In this form the condition is the generation hypothesis of
+{name (scope := "TauCeti.LinearAlgebra.SymmetricAlgebra.GradedMap")}`SymmetricAlgebra.gradedLift_surjective`
+for the linear map {lean}`(sectionRingGradeOneEquiv D).toLinearMap`: $`\operatorname{Sym}_k L(D)`
+then maps onto the section ring. -/
 theorem adjoin_range_sectionRingGradeOneEquiv_eq_top_iff {D : Divisor k F} :
     Algebra.adjoin k (Set.range fun s ↦ ((sectionRingGradeOneEquiv D).toLinearMap s :
       sectionRing D)) = ⊤ ↔ ∀ n : ℕ, riemannRochSpace (n • D) ≤ riemannRochSpace D ^ n := by
   rw [range_sectionRingGradeOneEquiv, adjoin_sectionRingGrade_one_eq_top_iff]
 
-/-- **Generation in a single degree.** The elements `f Xⁿ`, `f ∈ L(nD)`, of degree `n` of the
-section ring of `D` lie in the subalgebra generated by the elements `s X`, `s ∈ L(D)`, exactly
-when `L(nD) ⊆ L(D)ⁿ`. For every `n ≠ 0`, this is the generation hypothesis of
-`AlgebraicGeometry.Proj.isClosedImmersion_map_gradedLift` for the linear map
-`(sectionRingGradeOneEquiv D).toLinearMap`: `Proj` of the section ring is then a closed subscheme
-of `Proj (Sym_k L(D))`. Unlike generation of the whole section ring, it does not ask that `L(0)`
-be `k`. -/
+/-- *Generation in a single degree.* The elements $`f X^n`, $`f \in L(nD)`, of degree {lean}`n` of
+the section ring of {lean}`D` lie in the subalgebra generated by the elements $`s X`, $`s \in L(D)`,
+exactly when $`L(nD) \subseteq L(D)^n`. For every $`n \ne 0`, this is the generation hypothesis of
+{name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ClosedImmersion")}`AlgebraicGeometry.Proj.isClosedImmersion_map_gradedLift`
+for the linear map {lean}`(sectionRingGradeOneEquiv D).toLinearMap`: $`\operatorname{Proj}` of the
+section ring is then a closed subscheme of $`\operatorname{Proj} (\operatorname{Sym}_k L(D))`.
+Unlike generation of the whole section ring, it does not ask that $`L(0)` be {lean}`k`. -/
 theorem sectionRingGrade_subset_adjoin_range_sectionRingGradeOneEquiv_iff {D : Divisor k F}
     {n : ℕ} :
     (sectionRingGrade D n : Set (sectionRing D)) ⊆ Algebra.adjoin k (Set.range fun s ↦
@@ -205,9 +219,9 @@ theorem sectionRingGrade_subset_adjoin_range_sectionRingGradeOneEquiv_iff {D : D
       riemannRochSpace (n • D) ≤ riemannRochSpace D ^ n := by
   rw [range_sectionRingGradeOneEquiv, coeffSubalgebra.grade_subset_adjoin_grade_one_iff, one_nsmul]
 
-/-- **A criterion for generation in degree one.** If `k` is the exact constant field of `F` and
-the products `L(D) · L(nD)` span `L((n + 1)D)` for every `n ≥ 1`, then the section ring of `D` is
-generated by its elements `s X` of degree one, `s ∈ L(D)`. -/
+/-- *A criterion for generation in degree one.* If {lean}`k` is the exact constant field of
+{lean}`F` and the products $`L(D) \cdot L(nD)` span $`L((n + 1)D)` for every $`n \ge 1`, then the
+section ring of {lean}`D` is generated by its elements $`s X` of degree one, $`s \in L(D)`. -/
 theorem adjoin_sectionRingGrade_one_eq_top (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {D : Divisor k F}
     (hD : ∀ n ≠ 0, riemannRochSpace ((n + 1) • D) ≤
@@ -226,9 +240,9 @@ theorem adjoin_sectionRingGrade_one_eq_top (hF : IsFunctionField k F)
 
 /-! ### Functions regular where a section attains its bound -/
 
-/-- The forward direction of `mem_holomorphyRing_iff_exists_mul_pow_mem_riemannRochSpace`: if `z`
-is regular at the places where `f` attains the bound `-n D(P)`, then a high power of `f` absorbs the
-poles of `z`. -/
+/-- The forward direction of {forward}`mem_holomorphyRing_iff_exists_mul_pow_mem_riemannRochSpace`:
+if {lean}`z` is regular at the places where {lean}`f` attains the bound $`-n D(P)`, then a high
+power of {lean}`f` absorbs the poles of {lean}`z`. -/
 private theorem exists_mul_pow_mem_riemannRochSpace_of_forall_ord_nonneg
     (hF : IsFunctionField k F) {D : Divisor k F} {n : ℕ} {f : F} (hf0 : f ≠ 0)
     (hfP : ∀ P : Place k F, 0 ≤ P.ord f + n * D.coeff P) {z : F}
@@ -259,13 +273,13 @@ private theorem exists_mul_pow_mem_riemannRochSpace_of_forall_ord_nonneg
       mul_nonneg (Nat.cast_nonneg r) (hfP P)
     linarith
 
-/-- **Functions regular where a section attains its bound.** Let `f ∈ L(nD)`. A function `z` is
-regular at every place `P` at which `f` has valuation `exp (n D(P))`, that is,
-`ord_P f = -n D(P)`, so that `f` attains the bound defining `L(nD)`, exactly when `z fʳ ∈ L(nrD)`
-for some `r`: the other places are zeros of the effective divisor `div f + nD`, where a high power
-of `f` absorbs the poles of `z`.
+/-- *Functions regular where a section attains its bound.* Let $`f \in L(nD)`. A function {lean}`z`
+is regular at every place $`P` at which {lean}`f` has valuation $`\exp(n D(P))`, that is,
+$`\operatorname{ord}_P f = -n D(P)`, so that {lean}`f` attains the bound defining $`L(nD)`, exactly
+when $`z f^r \in L(nrD)` for some $`r`: the other places are zeros of the effective divisor
+$`\operatorname{div} f + nD`, where a high power of {lean}`f` absorbs the poles of {lean}`z`.
 
-At `f = 0` the set of places is empty and both sides hold for every `z`. -/
+At $`f = 0` the set of places is empty and both sides hold for every {lean}`z`. -/
 theorem mem_holomorphyRing_iff_exists_mul_pow_mem_riemannRochSpace (hF : IsFunctionField k F)
     {D : Divisor k F} {n : ℕ} {f : F} (hf : f ∈ riemannRochSpace (n • D)) {z : F} :
     z ∈ holomorphyRing {P : Place k F | P.valuation f = WithZero.exp (n * D.coeff P)} ↔
@@ -296,18 +310,19 @@ theorem mem_holomorphyRing_iff_exists_mul_pow_mem_riemannRochSpace (hF : IsFunct
 
 /-! ### Veronese section rings -/
 
-/-- Evaluation at `X = 1`, `∑ fₙ Xⁿ ↦ ∑ fₙ`, on the section ring. It sends a homogeneous element
-`f Xⁿ` to `f`. -/
+/-- Evaluation at $`X = 1`, $`\sum f_n X^n \mapsto \sum f_n`, on the section ring. It sends a
+homogeneous element $`f X^n` to $`f`. -/
 noncomputable def evalOne (D : Divisor k F) : sectionRing D →ₐ[k] F :=
   ((Polynomial.aeval (R := F) (1 : F)).restrictScalars k).comp (sectionRing D).val
 
-/-- Evaluation at `X = 1` on the section ring is polynomial evaluation at `1`. -/
+/-- Evaluation at $`X = 1` on the section ring is polynomial evaluation at $`1`. -/
 theorem evalOne_apply (D : Divisor k F) (f : sectionRing D) :
     evalOne D f = (f : F[X]).eval 1 := by
   rw [evalOne, AlgHom.comp_apply, Subalgebra.coe_val, AlgHom.restrictScalars_apply,
     coe_aeval_eq_eval]
 
-/-- On a homogeneous element of degree `n`, evaluation at `X = 1` is the `n`-th coefficient. -/
+/-- On a homogeneous element of degree {lean}`n`, evaluation at $`X = 1` is the {lean}`n`-th
+coefficient. -/
 theorem evalOne_of_mem {D : Divisor k F} {n : ℕ} {f : sectionRing D}
     (hf : f ∈ sectionRingGrade D n) : evalOne D f = (f : F[X]).coeff n := by
   rw [evalOne_apply, coeffSubalgebra.eval_one_of_mem_grade hf]
@@ -327,14 +342,15 @@ private theorem map_evalOne_sectionRingGrade (D : Divisor k F) (n : ℕ) :
     rw [AlgHom.toLinearMap_apply, evalOne_of_mem hf, coeffSubalgebra.coe_monomial,
       coeff_monomial_same]
 
-/-- **Sufficiently divisible section rings are generated in degree one over `L(0)`.** If the
-section ring of `D` is finitely generated over its degree-zero part `L(0)` (for instance when it is
-finitely generated over `k`), then there is an `e > 0` such that for every multiple `e'` of `e` and
-every `m > 0`, every section in `L(m e' D)` is a sum of products of `m` sections in `L(e' D)`. So
-the section ring of `e' D` is generated by its elements of degree one over its degree-zero part
-`L(0)`. By `TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top_iff`, it is generated in degree one
-over `k` exactly when `L(0) = k`; for a function field `F` this holds exactly when `k` is the exact
-constant field of `F` (`TauCeti.riemannRochSpace_zero`). -/
+/-- *Sufficiently divisible section rings are generated in degree one over $`L(0)`.* If the section
+ring of {lean}`D` is finitely generated over its degree-zero part $`L(0)` (for instance when it is
+finitely generated over {lean}`k`), then there is an $`e > 0` such that for every multiple $`e'` of
+$`e` and every $`m > 0`, every section in $`L(m e' D)` is a sum of products of $`m` sections in
+$`L(e' D)`. So the section ring of $`e' D` is generated by its elements of degree one over its
+degree-zero part $`L(0)`. By {name}`TauCeti.Divisor.adjoin_sectionRingGrade_one_eq_top_iff`, it is
+generated in degree one over {lean}`k` exactly when $`L(0) = k`; for a function field {lean}`F` this
+holds exactly when {lean}`k` is the exact constant field of {lean}`F`
+({name}`TauCeti.riemannRochSpace_zero`). -/
 theorem exists_riemannRochSpace_mul_eq_pow (D : Divisor k F)
     [Algebra.FiniteType (sectionRingGrade D 0) (sectionRing D)] :
     ∃ e, 0 < e ∧ ∀ ⦃e'⦄, e ∣ e' → ∀ ⦃m⦄, m ≠ 0 →
@@ -357,8 +373,8 @@ private theorem isUnit_evalOne : IsUnit (evalOne D f) := by
   rw [evalOne_of_mem hf]
   exact isUnit_iff_ne_zero.mpr ((coeffSubalgebra.coeff_eq_zero_iff_of_mem_grade hf).not.mpr hf0)
 
-/-- The ring homomorphism from the homogeneous localization at `f Xⁿ` to `F` sending
-`g Xⁿʳ / (f Xⁿ)ʳ` to `g / fʳ`. -/
+/-- The ring homomorphism from the homogeneous localization at $`f X^n` to {lean}`F` sending
+$`g X^{nr} / (f X^n)^r` to $`g / f^r`. -/
 private noncomputable def awayLift : Away (sectionRingGrade D) f →ₐ[k] F where
   __ := Away.lift (sectionRingGrade D) (evalOne D).toRingHom (isUnit_evalOne hf hf0)
   commutes' c := by
@@ -415,17 +431,19 @@ private theorem awayLift_injective : Function.Injective (awayLift hf hf0) := by
   apply val_injective
   simp [hg0, Localization.mk_zero]
 
-/-- **The homogeneous localization of the section ring at a nonzero homogeneous element.** Let
-`f Xⁿ` be a nonzero homogeneous element of degree `n` of the section ring of `D`, so
-`f ∈ L(nD)`. Its homogeneous localization, the ring of fractions `g Xⁿʳ / (f Xⁿ)ʳ` with
-`g ∈ L(nrD)`, is isomorphic to the holomorphy ring of the places at which `f` has valuation
-`exp (n D(P))`, that is, `ord_P f = -n D(P)`; the fraction corresponds to `g / fʳ`
-(`TauCeti.Divisor.sectionRingAwayEquiv_mk`).
+/-- *The homogeneous localization of the section ring at a nonzero homogeneous element.* Let
+$`f X^n` be a nonzero homogeneous element of degree {lean}`n` of the section ring of {lean}`D`, so
+$`f \in L(nD)`. Its homogeneous localization, the ring of fractions $`g X^{nr} / (f X^n)^r` with
+$`g \in L(nrD)`, is isomorphic to the holomorphy ring of the places at which {lean}`f` has valuation
+$`\exp(n D(P))`, that is, $`\operatorname{ord}_P f = -n D(P)`; the fraction corresponds to
+$`g / f^r` ({forward}`TauCeti.Divisor.sectionRingAwayEquiv_mk`).
 
-Geometrically, for `n > 0`, the standard open `D₊(f Xⁿ)` of `Proj` of the section ring is the
-spectrum of the ring of functions regular outside the support of `div f + nD`, by this isomorphism
-and `AlgebraicGeometry.Proj.basicOpenIsoSpec`. For `n = 0` the isomorphism still holds, but the
-geometric statement can fail: `D₊(1)` is all of `Proj`. -/
+Geometrically, for $`n > 0`, the standard open $`D_+(f X^n)` of $`\operatorname{Proj}` of the
+section ring is the spectrum of the ring of functions regular outside the support of
+$`\operatorname{div} f + nD`, by this isomorphism and
+{name (scope := "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic")}`AlgebraicGeometry.Proj.basicOpenIsoSpec`.
+For $`n = 0` the isomorphism still holds, but the geometric statement can fail: $`D_+(1)` is all of
+$`\operatorname{Proj}`. -/
 noncomputable def sectionRingAwayEquiv :
     Away (sectionRingGrade D) f ≃ₐ[k]
       holomorphyRing {P : Place k F | P.valuation ((f : F[X]).coeff n) =
@@ -433,8 +451,8 @@ noncomputable def sectionRingAwayEquiv :
   (AlgEquiv.ofInjective _ (awayLift_injective hf hf0)).trans
     (Subalgebra.equivOfEq _ _ (range_awayLift hF hf hf0))
 
-/-- The isomorphism `TauCeti.Divisor.sectionRingAwayEquiv` sends the fraction
-`g Xⁿʳ / (f Xⁿ)ʳ` to `g / fʳ`. -/
+/-- The isomorphism {name}`TauCeti.Divisor.sectionRingAwayEquiv` sends the fraction
+$`g X^{nr} / (f X^n)^r` to $`g / f^r`. -/
 @[simp]
 theorem sectionRingAwayEquiv_mk (r : ℕ) (g : sectionRing D)
     (hg : g ∈ sectionRingGrade D (r • n)) :
@@ -443,7 +461,7 @@ theorem sectionRingAwayEquiv_mk (r : ℕ) (g : sectionRing D)
   rw [sectionRingAwayEquiv, AlgEquiv.trans_apply, Subalgebra.equivOfEq_apply,
     AlgEquiv.ofInjective_apply, awayLift_mk]
 
-/-- The isomorphism `TauCeti.Divisor.sectionRingAwayEquiv` is the identity on constants. -/
+/-- The isomorphism {name}`TauCeti.Divisor.sectionRingAwayEquiv` is the identity on constants. -/
 theorem coe_sectionRingAwayEquiv_algebraMap (c : k) :
     (sectionRingAwayEquiv hF hf hf0
         (@algebraMap k (Away (sectionRingGrade D) f) _ _
@@ -453,11 +471,11 @@ theorem coe_sectionRingAwayEquiv_algebraMap (c : k) :
     AlgEquiv.ofInjective_apply]
   exact (awayLift hf hf0).commutes c
 
-/-! ### Sections without a common base point cover `Proj` -/
+/-! ### Sections without a common base point cover $`\operatorname{Proj}` -/
 
-/-- If the sections `sᵢ ∈ L(D)` have no common base point, then for every nonzero `a` the functions
-`sᵢᵐ / a` generate the unit ideal of the ring of functions regular at the places `P` where
-`ord_P a = -m D(P)`. -/
+/-- If the sections $`s_i \in L(D)` have no common base point, then for every nonzero {lean}`a` the
+functions $`s_i^m / a` generate the unit ideal of the ring of functions regular at the places $`P`
+where $`\operatorname{ord}_P a = -m D(P)`. -/
 private theorem span_range_div_pow_eq_top (hF : IsFunctionField k F) {D : Divisor k F}
     {ι : Type*} {s : ι → F}
     (hbase : ∀ P : Place k F, ∃ i, P.valuation (s i) = WithZero.exp (D.coeff P)) {m : ℕ} {a : F}
@@ -493,7 +511,8 @@ private theorem span_range_div_pow_eq_top (hF : IsFunctionField k F) {D : Diviso
     div_self (pow_ne_zero m WithZero.exp_ne_zero)] at hlt
   exact lt_irrefl _ hlt
 
-/-- A section `s ∈ L(D)` has `sᵐ / a` regular at the places `P` where `ord_P a = -m D(P)`. -/
+/-- A section $`s \in L(D)` has $`s^m / a` regular at the places {lean}`P` where
+$`\operatorname{ord}_P a = -m D(P)`. -/
 private theorem div_pow_mem_holomorphyRing_toSubring {D : Divisor k F} {m : ℕ} {a s : F}
     (hs : s ∈ riemannRochSpace D) :
     s ^ m / a ∈ (holomorphyRing
@@ -505,8 +524,8 @@ private theorem div_pow_mem_holomorphyRing_toSubring {D : Divisor k F} {m : ℕ}
     WithZero.exp_ne_zero), ← nsmul_eq_mul, WithZero.exp_nsmul]
   exact pow_le_pow_left₀ zero_le hsi m
 
-/-- Finitely many functions `cᵢ`, each regular where `ord_P a = -m D(P)`, are simultaneously
-brought into `L(m R D)` by one power `aᴿ`, when `a ∈ L(m D)`. -/
+/-- Finitely many functions $`c_i`, each regular where $`\operatorname{ord}_P a = -m D(P)`, are
+simultaneously brought into $`L(m R D)` by one power $`a^R`, when $`a \in L(m D)`. -/
 private theorem exists_forall_mul_pow_mem_riemannRochSpace (hF : IsFunctionField k F)
     {D : Divisor k F} {ι : Type*} {m : ℕ} {a : F} (ha : a ∈ riemannRochSpace (m • D))
     (c : ι →₀ (holomorphyRing
@@ -526,14 +545,14 @@ private theorem exists_forall_mul_pow_mem_riemannRochSpace (hF : IsFunctionField
       exact zero_mem _
   exact ⟨R, hR⟩
 
-/-- A homogeneous element `f Xᵐ` of positive degree has a power in the ideal generated by the
-elements `sᵢ X` of degree one, when the sections `sᵢ ∈ L(D)` have no common base point.
+/-- A homogeneous element $`f X^m` of positive degree has a power in the ideal generated by the
+elements $`s_i X` of degree one, when the sections $`s_i \in L(D)` have no common base point.
 
-The functions `sᵢᵐ / f` generate the unit ideal of the ring of functions regular at the places
-`P` where `ord_P f = -m D(P)`: by Stichtenoth's Theorem 1.1.19 a proper ideal would lie in the
-maximal ideal of such a place, but there some `sᵢ` has `ord_P sᵢ = -D(P)` and `sᵢᵐ / f` is a
-unit. Clearing denominators in `1 = ∑ cᵢ sᵢᵐ / f` gives
-`fʳ⁺¹ = ∑ (cᵢ fʳ) sᵢᵐ` with `cᵢ fʳ ∈ L(mrD)`. -/
+The functions $`s_i^m / f` generate the unit ideal of the ring of functions regular at the places
+$`P` where $`\operatorname{ord}_P f = -m D(P)`: by Stichtenoth's Theorem 1.1.19 a proper ideal would
+lie in the maximal ideal of such a place, but there some $`s_i` has
+$`\operatorname{ord}_P s_i = -D(P)` and $`s_i^m / f` is a unit. Clearing denominators in
+$`1 = \sum c_i s_i^m / f` gives $`f^{r+1} = \sum (c_i f^r) s_i^m` with $`c_i f^r \in L(mrD)`. -/
 private theorem pow_mem_span_monomialDegreeOne (hF : IsFunctionField k F) {D : Divisor k F}
     {ι : Type*} {s : ι → F} (hs : ∀ i, s i ∈ riemannRochSpace D)
     (hbase : ∀ P : Place k F, ∃ i, P.valuation (s i) = WithZero.exp (D.coeff P)) {m : ℕ}
@@ -574,11 +593,11 @@ private theorem pow_mem_span_monomialDegreeOne (hF : IsFunctionField k F) {D : D
   refine Ideal.sum_mem _ fun i _ ↦ Ideal.mul_mem_left _ _ ?_
   exact Ideal.pow_mem_of_mem _ (Ideal.subset_span (Set.mem_range_self i)) m hm
 
-/-- **Sections without a common base point cover `Proj` of the section ring.** If the sections
-`sᵢ ∈ L(D)` have no common base point, that is, at every place `P` some `sᵢ` has valuation
-`exp (D(P))` (equivalently, `ord_P sᵢ = -D(P)`), then the elements `sᵢ X` of degree one generate
-the irrelevant ideal of the section ring of `D` up to radical. Equivalently, the standard opens
-`D₊(sᵢ X)` cover `Proj` of the section ring. -/
+/-- *Sections without a common base point cover $`\operatorname{Proj}` of the section ring.* If the
+sections $`s_i \in L(D)` have no common base point, that is, at every place $`P` some $`s_i` has
+valuation $`\exp (D(P))` (equivalently, $`\operatorname{ord}_P s_i = -D(P)`), then the elements
+$`s_i X` of degree one generate the irrelevant ideal of the section ring of {lean}`D` up to radical.
+Equivalently, the standard opens $`D_+(s_i X)` cover $`\operatorname{Proj}` of the section ring. -/
 theorem irrelevant_le_radical_span_monomialDegreeOne (hF : IsFunctionField k F)
     {D : Divisor k F} {ι : Type*} {s : ι → F} (hs : ∀ i, s i ∈ riemannRochSpace D)
     (hbase : ∀ P : Place k F, ∃ i, P.valuation (s i) = WithZero.exp (D.coeff P)) :
@@ -589,8 +608,9 @@ theorem irrelevant_le_radical_span_monomialDegreeOne (hF : IsFunctionField k F)
 
 /-! ### The pole divisor of a function -/
 
-/-- **The sections `1` and `z` of the pole divisor of `z` cover `Proj` of its section ring**:
-the elements `X` and `z X` of degree one generate the irrelevant ideal up to radical. -/
+/-- *The sections $`1` and {lean}`z` of the pole divisor of {lean}`z` cover $`\operatorname{Proj}`
+of its section ring*: the elements {name}`X` and $`z X` of degree one generate the irrelevant ideal
+up to radical. -/
 theorem irrelevant_le_radical_span_monomialDegreeOne_poles (hF : IsFunctionField k F) (z : Fˣ) :
     (HomogeneousIdeal.irrelevant (sectionRingGrade (poles hF z))).toIdeal ≤
       (Ideal.span {monomialDegreeOne (one_mem_riemannRochSpace_iff.mpr
@@ -613,18 +633,18 @@ theorem irrelevant_le_radical_span_monomialDegreeOne_poles (hF : IsFunctionField
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_range, Fin.exists_fin_two]
   exact or_congr eq_comm eq_comm
 
-/-- The degree-one section `X` in the section ring of the pole divisor of `z`. -/
+/-- The degree-one section {name}`X` in the section ring of the pole divisor of {lean}`z`. -/
 noncomputable abbrev polesSectionOne (hF : IsFunctionField k F) (z : Fˣ) :
     sectionRing (poles hF z) :=
   monomialDegreeOne (one_mem_riemannRochSpace_iff.mpr (poles_nonneg hF z))
 
-/-- The degree-one section `z X` in the section ring of the pole divisor of `z`. -/
+/-- The degree-one section $`z X` in the section ring of the pole divisor of {lean}`z`. -/
 noncomputable abbrev polesSectionGenerator (hF : IsFunctionField k F) (z : Fˣ) :
     sectionRing (poles hF z) :=
   monomialDegreeOne (mem_riemannRochSpace_poles hF z)
 
-/-- Localizing the section ring of `(z)_∞` at `X` gives the holomorphy ring of the places at
-which `z` is regular. -/
+/-- Localizing the section ring of $`(z)_{\infty}` at {name}`X` gives the holomorphy ring of the
+places at which {lean}`z` is regular. -/
 noncomputable def sectionRingAwayOneEquiv (hF : IsFunctionField k F) (z : Fˣ) :
     Away (sectionRingGrade (poles hF z)) (polesSectionOne hF z) ≃ₐ[k]
       holomorphyRing {P : Place k F | (z : F) ∈ P.integers} := by
@@ -643,8 +663,8 @@ noncomputable def sectionRingAwayOneEquiv (hF : IsFunctionField k F) (z : Fˣ) :
   rw [Nat.cast_one, one_mul, map_one, ← WithZero.exp_zero, WithZero.exp_inj, eq_comm]
   exact coeff_poles_eq_zero_iff hF z P
 
-/-- Under `TauCeti.Divisor.sectionRingAwayOneEquiv`, the fraction `g / Xʳ`, for `g` a section
-of degree `r`, is sent to the degree-`r` coefficient of `g`. -/
+/-- Under {name}`TauCeti.Divisor.sectionRingAwayOneEquiv`, the fraction $`g / X^r`, for {lean}`g` a
+section of degree {lean}`r`, is sent to the degree-{lean}`r` coefficient of {lean}`g`. -/
 @[simp]
 theorem sectionRingAwayOneEquiv_mk (hF : IsFunctionField k F) (z : Fˣ) (r : ℕ)
     (g : sectionRing (poles hF z)) (hg : g ∈ sectionRingGrade (poles hF z) r) :
@@ -655,7 +675,7 @@ theorem sectionRingAwayOneEquiv_mk (hF : IsFunctionField k F) (z : Fˣ) (r : ℕ
       (g : F[X]).coeff r := by
   simp [sectionRingAwayOneEquiv, sectionRingAwayEquiv_mk]
 
-/-- The isomorphism `TauCeti.Divisor.sectionRingAwayOneEquiv` is the identity on constants. -/
+/-- The isomorphism {name}`TauCeti.Divisor.sectionRingAwayOneEquiv` is the identity on constants. -/
 theorem sectionRingAwayOneEquiv_algebraMap (hF : IsFunctionField k F) (z : Fˣ) (c : k) :
     sectionRingAwayOneEquiv hF z
         (@algebraMap k (Away (sectionRingGrade (poles hF z)) (polesSectionOne hF z)) _ _
@@ -664,8 +684,8 @@ theorem sectionRingAwayOneEquiv_algebraMap (hF : IsFunctionField k F) (z : Fˣ) 
   apply Subtype.ext
   simp [sectionRingAwayOneEquiv, coe_sectionRingAwayEquiv_algebraMap]
 
-/-- Localizing the section ring of `(z)_∞` at `z X` gives the holomorphy ring of the places at
-which `z⁻¹` is regular. -/
+/-- Localizing the section ring of $`(z)_{\infty}` at $`z X` gives the holomorphy ring of the places
+at which $`z^{-1}` is regular. -/
 noncomputable def sectionRingAwayGeneratorEquiv (hF : IsFunctionField k F) (z : Fˣ) :
     Away (sectionRingGrade (poles hF z)) (polesSectionGenerator hF z) ≃ₐ[k]
       holomorphyRing {P : Place k F | (z : F)⁻¹ ∈ P.integers} := by
@@ -682,8 +702,8 @@ noncomputable def sectionRingAwayGeneratorEquiv (hF : IsFunctionField k F) (z : 
     Polynomial.coeff_monomial_same]
   simpa only [Nat.cast_one, one_mul] using valuation_eq_exp_coeff_poles_iff hF z P
 
-/-- Under `TauCeti.Divisor.sectionRingAwayGeneratorEquiv`, the fraction
-`g Xʳ / (z X)ʳ` is sent to `g / zʳ`. -/
+/-- Under {name}`TauCeti.Divisor.sectionRingAwayGeneratorEquiv`, the fraction
+$`g X^r / (z X)^r` is sent to $`g / z^r`. -/
 @[simp]
 theorem sectionRingAwayGeneratorEquiv_mk (hF : IsFunctionField k F) (z : Fˣ) (r : ℕ)
     (g : sectionRing (poles hF z)) (hg : g ∈ sectionRingGrade (poles hF z) r) :
@@ -693,7 +713,7 @@ theorem sectionRingAwayGeneratorEquiv_mk (hF : IsFunctionField k F) (z : Fˣ) (r
       (g : F[X]).coeff r * ((z : F) ^ r)⁻¹ := by
   simp [sectionRingAwayGeneratorEquiv, sectionRingAwayEquiv_mk]
 
-/-- The isomorphism `TauCeti.Divisor.sectionRingAwayGeneratorEquiv` is the identity on
+/-- The isomorphism {name}`TauCeti.Divisor.sectionRingAwayGeneratorEquiv` is the identity on
 constants. -/
 theorem sectionRingAwayGeneratorEquiv_algebraMap (hF : IsFunctionField k F) (z : Fˣ) (c : k) :
     sectionRingAwayGeneratorEquiv hF z

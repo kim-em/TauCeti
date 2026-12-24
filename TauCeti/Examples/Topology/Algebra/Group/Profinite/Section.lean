@@ -11,22 +11,27 @@ public import Mathlib.Topology.Instances.ZMod
 public import TauCeti.GroupTheory.GroupExtension.ZModFour
 public import TauCeti.Topology.Algebra.Group.Profinite.Section
 import TauCeti.Topology.Circle.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for continuous sections of coefficient surjections
 
-`AddMonoidHom.exists_continuous_section_of_surjective` gives a continuous surjective additive
-homomorphism `f : A → B` from a profinite additive group onto a Hausdorff one a continuous section
-`s` with `s 0 = 0`. The examples below show what the theorem does and does not give:
+{name}`AddMonoidHom.exists_continuous_section_of_surjective` gives a continuous surjective additive
+homomorphism $`f : A \to B` from a profinite additive group onto a Hausdorff one a continuous
+section $`s` with $`s(0) = 0`. The examples below show what the theorem does and does not give:
 
-* the section need not be additive: the reduction `ZMod.castHom : ℤ/4 → ℤ/2` has continuous
-  normalised sections (`exists_continuous_section_castHom_four_two`) but no additive one
-  (`not_exists_addMonoidHom_section_castHom_four_two`, read off from
-  `TauCeti.isEmpty_splitting_zmodFourExtension`);
+* the section need not be additive: the reduction {lean}`ZMod.castHom : ℤ/4 → ℤ/2` has continuous
+  normalised sections
+  ({forward (full := TauCeti.exists_continuous_section_castHom_four_two)}`exists_continuous_section_castHom_four_two`)
+  but no additive one
+  ({forward (full := TauCeti.not_exists_addMonoidHom_section_castHom_four_two)}`not_exists_addMonoidHom_section_castHom_four_two`,
+  read off from {name}`TauCeti.isEmpty_splitting_zmodFourExtension`);
 * profiniteness is needed: the squaring map of the circle group is a continuous surjective
   homomorphism of compact groups without a continuous section
-  (`not_exists_continuous_section_circle_sq`), since a continuous square root on the circle does
-  not exist;
+  ({forward (full := TauCeti.not_exists_continuous_section_circle_sq)}`not_exists_continuous_section_circle_sq`),
+  since a continuous square root on the circle does not exist;
 * the identity of an additive group has the identity as its unique section.
 -/
 
@@ -36,7 +41,7 @@ open Multiplicative
 
 namespace TauCeti
 
-/-- The reduction `ℤ/4 → ℤ/2` has a continuous section sending `0` to `0`. -/
+/-- The reduction $`\mathbb{Z}/4 \to \mathbb{Z}/2` has a continuous section sending $`0` to $`0`. -/
 theorem exists_continuous_section_castHom_four_two :
     ∃ s : ZMod 2 → ZMod 4, Continuous s ∧
       (∀ b, ZMod.castHom (by decide : (2 : ℕ) ∣ 4) (ZMod 2) (s b) = b) ∧ s 0 = 0 :=
@@ -44,7 +49,8 @@ theorem exists_continuous_section_castHom_four_two :
     |>.exists_continuous_section_of_surjective continuous_of_discreteTopology
       (ZMod.castHom_surjective (by decide : (2 : ℕ) ∣ 4))
 
-/-- The reduction `ℤ/4 → ℤ/2` has no additive section: the space of additive sections is empty. -/
+/-- The reduction $`\mathbb{Z}/4 \to \mathbb{Z}/2` has no additive section: the space of additive
+sections is empty. -/
 theorem not_exists_addMonoidHom_section_castHom_four_two :
     ¬∃ s : ZMod 2 →+ ZMod 4, ∀ b, ZMod.castHom (by decide : (2 : ℕ) ∣ 4) (ZMod 2) (s b) = b := by
   rintro ⟨s, hs⟩
@@ -52,7 +58,7 @@ theorem not_exists_addMonoidHom_section_castHom_four_two :
     { toMonoidHom := AddMonoidHom.toMultiplicative s
       rightInverse_rightHom := fun b ↦ toAdd.injective <| by simpa using hs (toAdd b) }
 
-/-- **Profiniteness is needed.** The squaring map `z ↦ z²` of the circle group is a continuous
+/-- *Profiniteness is needed.* The squaring map $`z \mapsto z^2` of the circle group is a continuous
 surjective homomorphism of compact groups, but it has no continuous section: there is no
 continuous square root on the circle. -/
 theorem not_exists_continuous_section_circle_sq :

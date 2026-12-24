@@ -15,93 +15,99 @@ import TauCeti.FieldTheory.FunctionField.AffineModel.Kummer
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import TauCeti.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.RingTheory.Valuation.Root.Monic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer's theorem: places over a place, from a factorization modulo that place
 
-Let `P` be a place of an algebraic function field `F / k`, let `F' / k'` be a finite extension of
-`F / k`, and let `y : F'` be integral over the valuation ring `𝒪_P`, say `φ (y) = 0` for a monic
-`φ ∈ 𝒪_P[X]` whose image in `F[X]` is the minimal polynomial of `y`.  Reducing `φ` modulo the
-maximal ideal of `𝒪_P` gives a polynomial over the residue field `F_P`, and **each monic
-irreducible factor `γ` of that reduction produces a place `P'` of `F' / k'` over `P`** at which
-`γ (y)` vanishes and whose relative degree is at least `deg γ`; distinct factors produce distinct
-places.  This is the unconditional half of Kummer's theorem, Stichtenoth, *Algebraic Function
-Fields and Codes*, 2nd ed., Theorem 3.3.7.
+Let $`P` be a place of an algebraic function field $`F / k`, let $`F' / k'` be a finite extension of
+$`F / k`, and let $`y : F'` be integral over the valuation ring $`\mathcal{O}_P`, say
+$`\varphi (y) = 0` for a monic $`\varphi \in \mathcal{O}_P[X]` whose image in $`F[X]` is the minimal
+polynomial of $`y`. Reducing $`\varphi` modulo the maximal ideal of $`\mathcal{O}_P` gives a
+polynomial over the residue field $`F_P`, and *each monic irreducible factor $`\gamma` of that
+reduction produces a place $`P'` of $`F' / k'` over $`P`* at which $`\gamma (y)` vanishes and whose
+relative degree is at least $`\deg \gamma`; distinct factors produce distinct places. This is the
+unconditional half of Kummer's theorem, Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed.,
+Theorem 3.3.7.
 
-The construction is direct.  A monic lift `g ∈ 𝒪_P[X]` of `γ` spans, together with the maximal
-ideal of `𝒪_P`, an ideal of `𝒪_P[y]` whose quotient is `F_P[X] / (γ)`, a field; the ideal is
-therefore proper, and it is nonzero because it contains a uniformizer of `P`.  Stichtenoth's
-existence theorem for places dominates it by a place `P'` of `F'`.  The valuation ring of `P'`
-then contains `𝒪_P`, so `P'` lies over `P`; and `g (y)` lies in the maximal ideal of `P'`, so the
-residue of `y` is a root of `γ` in `F'_{P'}`.  Since `γ` is irreducible it is the minimal
-polynomial of that residue over `F_P`, which both bounds the relative degree below by `deg γ` and
-shows that `γ` is recovered from `P'` — whence the distinctness of the places attached to distinct
-factors.
+The construction is direct. A monic lift $`g \in \mathcal{O}_P[X]` of $`\gamma` spans, together with
+the maximal ideal of $`\mathcal{O}_P`, an ideal of $`\mathcal{O}_P[y]` whose quotient is
+$`F_P[X] / (\gamma)`, a field; the ideal is therefore proper, and it is nonzero because it contains
+a uniformizer of $`P`. Stichtenoth's existence theorem for places dominates it by a place $`P'` of
+$`F'`. The valuation ring of $`P'` then contains $`\mathcal{O}_P`, so $`P'` lies over $`P`; and
+$`g(y)` lies in the maximal ideal of $`P'`, so the residue of $`y` is a root of $`\gamma` in
+$`F'_{P'}`. Since $`\gamma` is irreducible it is the minimal polynomial of that residue over $`F_P`,
+which both bounds the relative degree below by $`\deg \gamma` and shows that $`\gamma` is recovered
+from $`P'` — whence the distinctness of the places attached to distinct factors.
 
-⚠ Kummer's theorem in this unconditional form **bounds** the splitting of `P` in `F'` but does not
-determine it: the ramification indices are not computed and there may be places over `P` that no
-factor of the reduction produces.  The complementary statement, that the places produced are all
-of them with `e (P' ∣ P) = ε` the multiplicity of `γ` in the reduction and `f (P' ∣ P) = deg γ`,
-needs the monogenicity hypothesis `𝒪'_P = 𝒪_P[y]` on the integral closure `𝒪'_P` of `𝒪_P` in
-`F'` (Stichtenoth, Corollary 3.3.8).  Under that hypothesis it is proved in the last section, by
-running the affine-model form of `TauCeti/FieldTheory/FunctionField/AffineModel/Kummer.lean` on
-the local model `𝒪_P ⊆ 𝒪'_P`.  That model is a Dedekind domain with no separability hypothesis
-(`TauCeti.integralClosure.isDedekindDomain`), and monogenicity makes it a finite `𝒪_P`-module and
-its conductor trivial.  Unlike the affine-model form, only integrality of `y` at `P` is asked, not
-at every place of a whole chart.
+⚠ Kummer's theorem in this unconditional form *bounds* the splitting of $`P` in $`F'` but does not
+determine it: the ramification indices are not computed and there may be places over $`P` that no
+factor of the reduction produces. The complementary statement, that the places produced are all of
+them with $`e (P' \mid P) = \varepsilon` the multiplicity of $`\gamma` in the reduction and
+$`f (P' \mid P) = \deg \gamma`, needs the monogenicity hypothesis
+$`\mathcal{O}'_P = \mathcal{O}_P[y]` on the integral closure $`\mathcal{O}'_P` of $`\mathcal{O}_P`
+in $`F'` (Stichtenoth, Corollary 3.3.8). Under that hypothesis it is proved in the last section, by
+running the affine-model form of {module}`TauCeti.FieldTheory.FunctionField.AffineModel.Kummer` on
+the local model $`\mathcal{O}_P \subseteq \mathcal{O}'_P`. That model is a Dedekind domain with no
+separability hypothesis ({name}`TauCeti.integralClosure.isDedekindDomain`), and monogenicity makes
+it a finite $`\mathcal{O}_P`-module and its conductor trivial. Unlike the affine-model form, only
+integrality of $`y` at $`P` is asked, not at every place of a whole chart.
 
-When `y` generates `F'` over `F` and the reduction of `φ` has no repeated factors, the splitting is
-determined without monogenicity, by counting (Stichtenoth, Theorem 3.3.7): the relative degrees of
-the places attached to the factors are at least their degrees, which add up to `[F' : F]`, so by
-the fundamental inequality these places are all the places over `P`, each unramified with relative
-degree the degree of its factor.
+When $`y` generates $`F'` over $`F` and the reduction of $`\varphi` has no repeated factors, the
+splitting is determined without monogenicity, by counting (Stichtenoth, Theorem 3.3.7): the relative
+degrees of the places attached to the factors are at least their degrees, which add up to
+$`[F' : F]`, so by the fundamental inequality these places are all the places over $`P`, each
+unramified with relative degree the degree of its factor.
 
 ## Main definitions
 
-* `TauCeti.Place.integersEval`: evaluation at `y : F'` of a polynomial over the valuation ring
-  `𝒪_P` of a place `P` of `F / k`.
-* `TauCeti.Place.restrictEquivNormalizedFactors`: under monogenicity, the places over `P` in
-  bijection with the normalized irreducible factors of the reduction of `φ`.
+* {forward}`TauCeti.Place.integersEval`: evaluation at $`y : F'` of a polynomial over the valuation
+  ring $`\mathcal{O}_P` of a place $`P` of $`F / k`.
+* {forward}`TauCeti.Place.restrictEquivNormalizedFactors`: under monogenicity, the places over $`P`
+  in bijection with the normalized irreducible factors of the reduction of $`\varphi`.
 
 ## Main results
 
-* `TauCeti.Place.exists_monic_map_residue_eq`: monic polynomials over the residue field `F_P` lift
-  to monic polynomials over `𝒪_P`.
-* `TauCeti.Place.exists_restrict_eq_of_irreducible_map_residue`: **Kummer's theorem** for a single
-  irreducible factor (Stichtenoth, Theorem 3.3.7).
-* `TauCeti.Place.map_residue_eq_of_valuation_lt_one`: a place over `P` sees at most one
+* {forward}`TauCeti.Place.exists_monic_map_residue_eq`: monic polynomials over the residue field
+  $`F_P` lift to monic polynomials over $`\mathcal{O}_P`.
+* {forward}`TauCeti.Place.exists_restrict_eq_of_irreducible_map_residue`: *Kummer's theorem* for a
+  single irreducible factor (Stichtenoth, Theorem 3.3.7).
+* {forward}`TauCeti.Place.map_residue_eq_of_valuation_lt_one`: a place over $`P` sees at most one
   irreducible factor, which is what makes the places of distinct factors distinct.
-* `TauCeti.Place.exists_injective_restrict_eq`: **Kummer's theorem**, packaged: an injective
-  family of places over `P`, indexed by a family of monic irreducible factors of the reduction of
-  `φ`, whose relative degrees are at least the degrees of the factors.
-* `TauCeti.Place.splits_map_residue_of_forall_relativeDegree_eq_one`: if every place over `P` has
-  relative degree one, the reduction of `φ` splits.
-* `TauCeti.Place.exists_finset_card_eq_forall_exists_restrict_eq_valuation_sub_lt_one`: at a
-  rational place, a separable split reduction of `φ` gives `deg φ` constants `a`, each with a
-  place over `P` at which `y - a` vanishes.
-* `TauCeti.Place.exists_restrict_eq_relativeDegree_eq_and_isSeparable`: for a generator `y` with
-  separable reduction of `φ`, each irreducible factor `γ` of the reduction is attained by a
-  place over `P` of relative degree exactly `deg γ` with separable residue field extension.
-* `TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue` and
-  `TauCeti.Place.ramificationIdx_eq_one_of_prod_eq_map_residue`: **Kummer's theorem for a
-  reduction without repeated factors** (Stichtenoth, Theorem 3.3.7): if `F' = F(y)` and the
-  reduction of `φ` is a product of pairwise distinct monic irreducible factors, the places over
-  `P` correspond to these factors, are unramified, and have relative degree the degree of their
-  factor.
-* `TauCeti.Place.restrictEquivNormalizedFactors`: **Kummer's theorem under monogenicity**
-  (Stichtenoth, Corollary 3.3.8): if `𝒪'_P = 𝒪_P[y]`, the places over `P` are in bijection with
-  the normalized irreducible factors `γ` of the reduction of `φ`.
-* `TauCeti.Place.relativeDegree_restrictEquivNormalizedFactors_symm_apply`,
-  `TauCeti.Place.ramificationIdx_restrictEquivNormalizedFactors_symm_apply` and
-  `TauCeti.Place.valuation_integersEval_restrictEquivNormalizedFactors_symm_apply_lt_one`: the
-  place attached to `γ` has relative degree `deg γ`, ramification index the multiplicity of `γ`,
-  and is a zero of any lift of `γ` evaluated at `y`.
-* `TauCeti.Place.natCard_setOf_restrict_eq`: under monogenicity, the number of places over `P`
-  is the number of distinct irreducible factors of the reduction of `φ`.
+* {forward}`TauCeti.Place.exists_injective_restrict_eq`: *Kummer's theorem*, packaged: an injective
+  family of places over $`P`, indexed by a family of monic irreducible factors of the reduction of
+  $`\varphi`, whose relative degrees are at least the degrees of the factors.
+* {forward}`TauCeti.Place.splits_map_residue_of_forall_relativeDegree_eq_one`: if every place over
+  $`P` has relative degree one, the reduction of $`\varphi` splits.
+* {forward}`TauCeti.Place.exists_finset_card_eq_forall_exists_restrict_eq_valuation_sub_lt_one`: at
+  a rational place, a separable split reduction of $`\varphi` gives $`\deg \varphi` constants $`a`,
+  each with a place over $`P` at which $`y - a` vanishes.
+* {forward}`TauCeti.Place.exists_restrict_eq_relativeDegree_eq_and_isSeparable`: for a generator
+  $`y` with separable reduction of $`\varphi`, each irreducible factor $`\gamma` of the reduction is
+  attained by a place over $`P` of relative degree exactly $`\deg \gamma` with separable residue
+  field extension.
+* {forward}`TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue` and
+  {forward}`TauCeti.Place.ramificationIdx_eq_one_of_prod_eq_map_residue`: *Kummer's theorem for a
+  reduction without repeated factors* (Stichtenoth, Theorem 3.3.7): if $`F' = F(y)` and the
+  reduction of $`\varphi` is a product of pairwise distinct monic irreducible factors, the places
+  over $`P` correspond to these factors, are unramified, and have relative degree the degree of
+  their factor.
+* {forward}`TauCeti.Place.restrictEquivNormalizedFactors`: *Kummer's theorem under monogenicity*
+  (Stichtenoth, Corollary 3.3.8): if $`\mathcal{O}'_P = \mathcal{O}_P[y]`, the places over $`P` are
+  in bijection with the normalized irreducible factors $`\gamma` of the reduction of $`\varphi`.
+* {forward}`TauCeti.Place.relativeDegree_restrictEquivNormalizedFactors_symm_apply`,
+  {forward}`TauCeti.Place.ramificationIdx_restrictEquivNormalizedFactors_symm_apply` and
+  {forward}`TauCeti.Place.valuation_integersEval_restrictEquivNormalizedFactors_symm_apply_lt_one`:
+  the place attached to $`\gamma` has relative degree $`\deg \gamma`, ramification index the
+  multiplicity of $`\gamma`, and is a zero of any lift of $`\gamma` evaluated at $`y`.
+* {forward}`TauCeti.Place.natCard_setOf_restrict_eq`: under monogenicity, the number of places over
+  $`P` is the number of distinct irreducible factors of the reduction of $`\varphi`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 3.3.7 and Corollary 3.3.8.
 -/
 
@@ -125,8 +131,8 @@ section IntegersEval
 
 variable (P : Place k F)
 
-/-- Evaluation at `y : F'` of a polynomial whose coefficients are integral at the place `P` of
-`F / k`, along the inclusions `𝒪_P ⊆ F ⊆ F'`. -/
+/-- Evaluation at $`y : F'` of a polynomial whose coefficients are integral at the place {lean}`P`
+of $`F / k`, along the inclusions $`\mathcal{O}_P \subseteq F \subseteq F'`. -/
 noncomputable def integersEval (y : F') : P.integers[X] →+* F' :=
   eval₂RingHom ((algebraMap F F').comp (algebraMap P.integers F)) y
 
@@ -152,9 +158,10 @@ theorem integersEval_algebraMap (y : F') (c : k) :
     P.integersEval y (C (algebraMap k P.integers c)) = algebraMap k F' c := by
   rw [integersEval_C, coe_algebraMap_constants, ← IsScalarTower.algebraMap_apply]
 
-/-- A polynomial over `𝒪_P` vanishing at `y` is divisible by any monic `φ` over `𝒪_P` whose image
-in `F[X]` is the minimal polynomial of `y`: division by a monic polynomial does not leave
-`𝒪_P[X]`, so divisibility may be tested over `F`. -/
+/-- A polynomial over $`\mathcal{O}_P` vanishing at {lean}`y` is divisible by any monic {lean}`φ`
+over $`\mathcal{O}_P` whose image in $`F[X]` is the minimal polynomial of {lean}`y`: division by a
+monic polynomial does not leave $`\mathcal{O}_P[X]`, so divisibility may be tested over {lean}`F`.
+-/
 theorem dvd_of_integersEval_eq_zero {y : F'} {φ : P.integers[X]} (hφ : φ.Monic)
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y) {q : P.integers[X]}
     (hq : P.integersEval y q = 0) : φ ∣ q := by
@@ -165,23 +172,24 @@ theorem dvd_of_integersEval_eq_zero {y : F'} {φ : P.integers[X]} (hφ : φ.Moni
 
 end IntegersEval
 
-/-! ### Integrality of `y` at a place over `P` -/
+/-! ### Integrality of $`y` at a place over $`P` -/
 
 section Integral
 
 variable [FiniteDimensional F F']
 
-/-- A polynomial over `𝒪_P` whose image in `F[X]` is the minimal polynomial of `y : F'` is monic,
-because `𝒪_P → F` is injective. -/
+/-- A polynomial over $`\mathcal{O}_P` whose image in $`F[X]` is the minimal polynomial of $`y : F'`
+is monic, because $`\mathcal{O}_P \to F` is injective. -/
 theorem monic_of_map_eq_minpoly {P : Place k F} {y : F'} {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y) : φ.Monic :=
   Polynomial.monic_of_injective (IsFractionRing.injective P.integers F)
     (hmin ▸ minpoly.monic (IsIntegral.of_finite F y))
 
 omit [FiniteDimensional F F'] in
-/-- A polynomial over `𝒪_P` whose image in `F[X]` is the minimal polynomial of a generator `y` of
-`F' / F` has degree `[F' : F]`. For a transcendental generator `y` the extension `F' / F` is
-infinite, the minimal polynomial and hence `φ` are `0`, and both degrees are `0`. -/
+/-- A polynomial over $`\mathcal{O}_P` whose image in $`F[X]` is the minimal polynomial of a
+generator {lean}`y` of $`F' / F` has degree $`[F' : F]`. For a transcendental generator {lean}`y`
+the extension $`F' / F` is infinite, the minimal polynomial and hence {lean}`φ` are $`0`, and both
+degrees are $`0`. -/
 theorem natDegree_eq_finrank_of_map_eq_minpoly {P : Place k F} {y : F'}
     (hy : IntermediateField.adjoin F {y} = ⊤) {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y) :
@@ -198,9 +206,10 @@ theorem natDegree_eq_finrank_of_map_eq_minpoly {P : Place k F} {y : F'}
 
 variable [Algebra k F'] [IsScalarTower k k' F'] [IsScalarTower k F F']
 
-/-- A root `y : F'` of a polynomial over `𝒪_P` whose image in `F[X]` is the minimal polynomial of
-`y` is integral at every place of `F' / k'` lying over `P`: that polynomial is monic, the
-valuation ring of such a place contains `𝒪_P`, and valuation rings are integrally closed. -/
+/-- A root $`y : F'` of a polynomial over $`\mathcal{O}_P` whose image in $`F[X]` is the minimal
+polynomial of {lean}`y` is integral at every place of $`F' / k'` lying over {lean}`P`: that
+polynomial is monic, the valuation ring of such a place contains $`\mathcal{O}_P`, and valuation
+rings are integrally closed. -/
 private theorem mem_integers_of_map_eq_minpoly {P : Place k F} {P' : Place k' F'}
     (hres : P'.restrict k F = P) {y : F'} {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y) : y ∈ P'.integers := by
@@ -214,7 +223,7 @@ private theorem mem_integers_of_map_eq_minpoly {P : Place k F} {P' : Place k' F'
 
 end Integral
 
-/-! ### The residue of `y` at a place over `P` -/
+/-! ### The residue of $`y` at a place over $`P` -/
 
 section Residue
 
@@ -224,8 +233,9 @@ section IsIntegral
 
 variable [Algebra.IsIntegral F F']
 
-/-- If `g (y)` vanishes at a place `P'` of `F' / k'` over `P` at which `y` is integral, then the
-residue of `y` at `P'` is a root of the reduction of `g` over the residue field `F_P`. -/
+/-- If $`g(y)` vanishes at a place {lean}`P'` of $`F' / k'` over $`P` at which {lean}`y` is
+integral, then the residue of {lean}`y` at {lean}`P'` is a root of the reduction of {lean}`g` over
+the residue field $`F_P`. -/
 private theorem aeval_residue_eq_zero (P' : Place k' F') {y : F'} (hy : y ∈ P'.integers)
     {g : (P'.restrict k F).integers[X]}
     (hv : P'.valuation ((P'.restrict k F).integersEval y g) < 1) :
@@ -254,9 +264,10 @@ private theorem aeval_residue_eq_zero (P' : Place k' F') {y : F'} (hy : y ∈ P'
     RingHom.ext fun a ↦ (IsLocalRing.ResidueField.algebraMap_residue a).symm
   rw [aeval_def, eval₂_map, ← hres, ← hom_eval₂, hzero]
 
-/-- **Integrality from a small value of a monic polynomial**: if a monic `g` over `𝒪_P` has
-`P'`-valuation of `g (y)` less than one, at a place `P'` over `P`, then `y` is integral at `P'`:
-otherwise the leading term of `g (y)` dominates its valuation. -/
+/-- *Integrality from a small value of a monic polynomial*: if a monic {lean}`g` over
+$`\mathcal{O}_P` has {lean}`P'`-valuation of $`g(y)` less than one, at a place {lean}`P'` over $`P`,
+then {lean}`y` is integral at {lean}`P'`: otherwise the leading term of $`g(y)` dominates its
+valuation. -/
 private theorem mem_integers_of_valuation_integersEval_lt_one (P' : Place k' F') {y : F'}
     {g : (P'.restrict k F).integers[X]} (hg : g.Monic)
     (hv : P'.valuation ((P'.restrict k F).integersEval y g) < 1) : y ∈ P'.integers := by
@@ -272,10 +283,10 @@ private theorem mem_integers_of_valuation_integersEval_lt_one (P' : Place k' F')
   · rw [coeff_map]
     exact hcoeff _
 
-/-- **Kummer's theorem at a single place, in residue-field form**: if `g` is monic over `𝒪_P` with
-irreducible reduction `γ` over the residue field `F_P`, and `g (y)` vanishes at a place `P'` of
-`F' / k'` over `P` at which `y` is integral, then `γ` is the minimal polynomial over `F_P` of the
-residue of `y` at `P'`. -/
+/-- *Kummer's theorem at a single place, in residue-field form*: if {lean}`g` is monic over
+$`\mathcal{O}_P` with irreducible reduction $`\gamma` over the residue field $`F_P`, and $`g(y)`
+vanishes at a place {lean}`P'` of $`F' / k'` over $`P` at which {lean}`y` is integral, then
+$`\gamma` is the minimal polynomial over $`F_P` of the residue of {lean}`y` at {lean}`P'`. -/
 private theorem minpoly_residue_eq (P' : Place k' F') {y : F'} (hy : y ∈ P'.integers)
     {g : (P'.restrict k F).integers[X]} (hg : g.Monic)
     (hirr : Irreducible (g.map (IsLocalRing.residue (P'.restrict k F).integers)))
@@ -285,9 +296,10 @@ private theorem minpoly_residue_eq (P' : Place k' F') {y : F'} (hy : y ∈ P'.in
   (minpoly.eq_of_irreducible_of_monic hirr (aeval_residue_eq_zero k F P' hy hv)
     (hg.map _)).symm
 
-/-- If a monic `g` over `𝒪_P` with irreducible **separable** reduction `γ` vanishes at `y` modulo
-a place `P'` over `P`, and `f (P' ∣ P) = deg γ`, then the residue field `F'_{P'}` is generated over
-`F_P` by the residue of `y`, a root of `γ`, so it is separable over `F_P`. -/
+/-- If a monic {lean}`g` over $`\mathcal{O}_P` with irreducible *separable* reduction $`\gamma`
+vanishes at {lean}`y` modulo a place {lean}`P'` over $`P`, and $`f (P' \mid P) = \deg \gamma`, then
+the residue field $`F'_{P'}` is generated over $`F_P` by the residue of {lean}`y`, a root of
+$`\gamma`, so it is separable over $`F_P`. -/
 private theorem isSeparable_residueField_of_relativeDegree_eq (P' : Place k' F') {y : F'}
     (hy : y ∈ P'.integers) {g : (P'.restrict k F).integers[X]} (hg : g.Monic)
     (hirr : Irreducible (g.map (IsLocalRing.residue (P'.restrict k F).integers)))
@@ -314,10 +326,10 @@ private theorem isSeparable_residueField_of_relativeDegree_eq (P' : Place k' F')
 
 variable {k F}
 
-/-- **Kummer's theorem sees one factor per place**: a place `P'` over `P` at which two monic
-polynomials with irreducible reductions both vanish reduces them to the same irreducible
-polynomial, namely the minimal polynomial of the residue of `y`.  This is what makes the places
-attached to distinct irreducible factors of the reduction of `φ` distinct (Stichtenoth,
+/-- *Kummer's theorem sees one factor per place*: a place {lean}`P'` over {lean}`P` at which two
+monic polynomials with irreducible reductions both vanish reduces them to the same irreducible
+polynomial, namely the minimal polynomial of the residue of {lean}`y`. This is what makes the places
+attached to distinct irreducible factors of the reduction of $`\varphi` distinct (Stichtenoth,
 Theorem 3.3.7). -/
 theorem map_residue_eq_of_valuation_lt_one {P : Place k F} {P' : Place k' F'}
     (hres : P'.restrict k F = P) {y : F'} {g₁ g₂ : P.integers[X]}
@@ -334,11 +346,11 @@ end IsIntegral
 
 variable {k F} [FiniteDimensional F F']
 
-/-- **The relative degree bound of Kummer's theorem** (Stichtenoth, Theorem 3.3.7): let `P'` be a
-place over `P` at which `y` is integral, and let `g` be a polynomial over `𝒪_P` with irreducible
-reduction `γ` such that `g (y)` vanishes at `P'`. Then `P'` has relative degree at least `deg γ`,
-because `γ` is associated to the minimal polynomial of the residue of `y` at `P'`, and so has the
-same degree. -/
+/-- *The relative degree bound of Kummer's theorem* (Stichtenoth, Theorem 3.3.7): let {lean}`P'` be
+a place over {lean}`P` at which {lean}`y` is integral, and let {lean}`g` be a polynomial over
+$`\mathcal{O}_P` with irreducible reduction $`\gamma` such that $`g(y)` vanishes at {lean}`P'`. Then
+{lean}`P'` has relative degree at least $`\deg \gamma`, because $`\gamma` is associated to the
+minimal polynomial of the residue of {lean}`y` at {lean}`P'`, and so has the same degree. -/
 theorem natDegree_map_residue_le_relativeDegree {P : Place k F} {P' : Place k' F'}
     (hres : P'.restrict k F = P) {y : F'} (hy : y ∈ P'.integers) {g : P.integers[X]}
     (hirr : Irreducible (g.map (IsLocalRing.residue P.integers)))
@@ -364,8 +376,8 @@ end Residue
 
 section Kummer
 
-/-- Every monic polynomial over the residue field `F_P` lifts to a monic polynomial over the
-valuation ring `𝒪_P`. -/
+/-- Every monic polynomial over the residue field $`F_P` lifts to a monic polynomial over the
+valuation ring $`\mathcal{O}_P`. -/
 theorem exists_monic_map_residue_eq (P : Place k F) {γ : P.ResidueField[X]} (hγ : γ.Monic) :
     ∃ g : P.integers[X], g.Monic ∧ g.map (IsLocalRing.residue P.integers) = γ := by
   obtain ⟨g, hmap, -, hmonic⟩ := lifts_and_natDegree_eq_and_monic
@@ -376,9 +388,10 @@ variable [Algebra k F'] [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable [FiniteDimensional F F'] [Algebra.IsIntegral k k']
 
 omit [Algebra k F'] [IsScalarTower k F F'] in
-/-- Let `φ` be a lift of the minimal polynomial of `y`, and let `g` be a polynomial whose reduction
-is a nonunit dividing the reduction of `φ`.  Then the evaluations at `y` of the polynomials
-whose reduction is divisible by the reduction of `g` lie in a proper ideal of `𝒪_P[y]`. -/
+/-- Let {lean}`φ` be a lift of the minimal polynomial of {lean}`y`, and let {lean}`g` be a
+polynomial whose reduction is a nonunit dividing the reduction of {lean}`φ`. Then the evaluations at
+{lean}`y` of the polynomials whose reduction is divisible by the reduction of {lean}`g` lie in a
+proper ideal of $`\mathcal{O}_P[y]`. -/
 private theorem exists_ideal_ne_top_of_not_isUnit_map_residue (P : Place k F) (y : F')
     {φ g : P.integers[X]} (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     (hγ : ¬IsUnit (g.map (IsLocalRing.residue P.integers)))
@@ -415,14 +428,15 @@ private theorem exists_ideal_ne_top_of_not_isUnit_map_residue (P : Place k F) (y
     exact hKtop hcomap
   exact ⟨J, hJtop, fun q hq ↦ Ideal.mem_map_of_mem _ ((hmemK q).mpr hq)⟩
 
-/-- **Kummer's theorem** (Stichtenoth, Theorem 3.3.7), for one irreducible factor.  Let `P` be a
-place of `F / k`, let `y : F'` be a root of a monic `φ ∈ 𝒪_P[X]` whose image in `F[X]` is the
-minimal polynomial of `y`, and let `g ∈ 𝒪_P[X]` have irreducible reduction dividing the
-reduction of `φ`.  Then some place `P'` of `F' / k'` lies over `P`, has `g (y)` in its maximal
-ideal, and has relative degree at least the degree of the reduction of `g`.
+/-- *Kummer's theorem* (Stichtenoth, Theorem 3.3.7), for one irreducible factor. Let {lean}`P` be a
+place of $`F / k`, let $`y : F'` be a root of a monic $`\varphi \in \mathcal{O}_P[X]` whose image in
+$`F[X]` is the minimal polynomial of {lean}`y`, and let $`g \in \mathcal{O}_P[X]` have irreducible
+reduction dividing the reduction of {lean}`φ`. Then some place $`P'` of $`F' / k'` lies over
+{lean}`P`, has $`g(y)` in its maximal ideal, and has relative degree at least the degree of the
+reduction of {lean}`g`.
 
-The theorem bounds the splitting of `P` without determining it: nothing here says that every
-place over `P` arises this way, and the ramification indices are not computed. -/
+The theorem bounds the splitting of {lean}`P` without determining it: nothing here says that every
+place over {lean}`P` arises this way, and the ramification indices are not computed. -/
 theorem exists_restrict_eq_of_irreducible_map_residue (hF : IsFunctionField k F) (P : Place k F)
     (y : F') {φ g : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
@@ -467,17 +481,19 @@ theorem exists_restrict_eq_of_irreducible_map_residue (hF : IsFunctionField k F)
   exact ⟨P', hrestrict, hvg, natDegree_map_residue_le_relativeDegree hrestrict
     (mem_integers_of_map_eq_minpoly hrestrict hmin) hirr hvg⟩
 
-/-- **Kummer's theorem** (Stichtenoth, Theorem 3.3.7), packaged.  Let `P` be a place of `F / k`
-and let `y : F'` be a root of a monic `φ ∈ 𝒪_P[X]` whose image in `F[X]` is the minimal
-polynomial of `y`.  To a family of pairwise distinct monic irreducible factors `γ i` of the
-reduction of `φ` modulo `P` there is an injective family of places of `F' / k'` over `P`, the
-place attached to `γ i` having relative degree at least `deg (γ i)`, and the value at `y` of a
-monic lift of `γ i` to `𝒪_P[X]` vanishing there.
+/-- *Kummer's theorem* (Stichtenoth, Theorem 3.3.7), packaged. Let {lean}`P` be a place of $`F / k`
+and let $`y : F'` be a root of a monic $`\varphi \in \mathcal{O}_P[X]` whose image in $`F[X]` is the
+minimal polynomial of {lean}`y`. To a family of pairwise distinct monic irreducible factors
+$`\gamma i` of the reduction of {lean}`φ` modulo {lean}`P` there is an injective family of places of
+$`F' / k'` over {lean}`P`, the place attached to $`\gamma i` having relative degree at least
+$`\deg(\gamma(i))`, and the value at {lean}`y` of a monic lift of $`\gamma i` to $`\mathcal{O}_P[X]`
+vanishing there.
 
-The factorization of the reduction of `φ` therefore bounds the splitting of `P` in `F' / F` from
-below.  It is determined when the reduction has no repeated factors and `y` generates `F'`
-(`TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue`), and under the monogenicity
-hypothesis of Stichtenoth's Corollary 3.3.8 (`TauCeti.Place.restrictEquivNormalizedFactors`). -/
+The factorization of the reduction of {lean}`φ` therefore bounds the splitting of {lean}`P` in
+$`F' / F` from below. It is determined when the reduction has no repeated factors and {lean}`y`
+generates {lean}`F'` ({forward}`TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue`), and
+under the monogenicity hypothesis of Stichtenoth's Corollary 3.3.8
+({forward}`TauCeti.Place.restrictEquivNormalizedFactors`). -/
 theorem exists_injective_restrict_eq (hF : IsFunctionField k F) (P : Place k F) (y : F')
     {φ : P.integers[X]} (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     {ι : Type*} {γ : ι → P.ResidueField[X]} (hmonic : ∀ i, (γ i).Monic)
@@ -498,10 +514,11 @@ theorem exists_injective_restrict_eq (hF : IsFunctionField k F) (P : Place k F) 
   rw [hij]
   exact hQval j
 
-/-- **The reduction splits when every place above has relative degree one.**  Let `y : F'` be a
-root of a monic `φ` over the valuation ring of a place `P` of `F / k`, whose image in `F[X]` is the
-minimal polynomial of `y`.  If every place of `F' / k'` over `P` has relative degree one, then the
-reduction of `φ` modulo `P` splits over the residue field `F_P`. -/
+/-- *The reduction splits when every place above has relative degree one.* Let $`y : F'` be a root
+of a monic {lean}`φ` over the valuation ring of a place {lean}`P` of $`F / k`, whose image in
+$`F[X]` is the minimal polynomial of {lean}`y`. If every place of $`F' / k'` over {lean}`P` has
+relative degree one, then the reduction of {lean}`φ` modulo {lean}`P` splits over the residue field
+$`F_P`. -/
 theorem splits_map_residue_of_forall_relativeDegree_eq_one (hF : IsFunctionField k F)
     (P : Place k F) (y : F') {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
@@ -516,14 +533,16 @@ theorem splits_map_residue_of_forall_relativeDegree_eq_one (hF : IsFunctionField
     hmin hγ hdvd
   rwa [h P' hP'] at hdeg
 
-/-- **Kummer's theorem at a rational place of split separable reduction.**  Let `y : F'` be a
-root of a monic `φ` over the valuation ring of a rational place `P` of `F / k`, whose image in
-`F[X]` is the minimal polynomial of `y`.  If the reduction of `φ` modulo `P` is separable and
-splits over the residue field `F_P = k`, then there are `deg φ` constants `a`, the roots of the
-reduction, each with a place of `F' / k'` over `P` at which `y - a` vanishes.
+/-- *Kummer's theorem at a rational place of split separable reduction.* Let $`y : F'` be a root of
+a monic {lean}`φ` over the valuation ring of a rational place {lean}`P` of $`F / k`, whose image in
+$`F[X]` is the minimal polynomial of {lean}`y`. If the reduction of {lean}`φ` modulo {lean}`P` is
+separable and splits over the residue field $`F_P = k`, then there are $`\deg \varphi` constants
+$`a`, the roots of the reduction, each with a place of $`F' / k'` over {lean}`P` at which $`y - a`
+vanishes.
 
-Over an algebraically closed `k` the rationality of `P` and the splitting are automatic
-(`TauCeti.Place.degree_eq_one_of_isAlgClosed_of_isFunctionField`, `IsAlgClosed.splits`). -/
+Over an algebraically closed {lean}`k` the rationality of {lean}`P` and the splitting are automatic
+({name}`TauCeti.Place.degree_eq_one_of_isAlgClosed_of_isFunctionField`, {name}`IsAlgClosed.splits`).
+-/
 theorem exists_finset_card_eq_forall_exists_restrict_eq_valuation_sub_lt_one
     (hF : IsFunctionField k F) (P : Place k F) (hdeg : P.degree = 1) (y : F') {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
@@ -559,15 +578,17 @@ theorem exists_finset_card_eq_forall_exists_restrict_eq_valuation_sub_lt_one
   rwa [map_sub, integersEval_X, integersEval_algebraMap] at hv
 
 open UniqueFactorizationMonoid in
-/-- **Kummer's theorem at a place of separable reduction.**  Let `y` generate `F'` over `F`, and
-let `φ ∈ 𝒪_P[X]` be monic, with image in `F[X]` the minimal polynomial of `y` and with
-**separable** reduction modulo `P`.  Then every irreducible factor `γ` of that reduction is
-attained by a place `P'` of `F' / k'` over `P` of relative degree exactly `deg γ`, whose residue
-field is separable over `F_P`: it is generated by the residue of `y`, a root of `γ`.
+/-- *Kummer's theorem at a place of separable reduction.* Let {lean}`y` generate {lean}`F'` over
+{lean}`F`, and let $`\varphi \in \mathcal{O}_P[X]` be monic, with image in $`F[X]` the minimal
+polynomial of {lean}`y` and with *separable* reduction modulo {lean}`P`. Then every irreducible
+factor {lean}`γ` of that reduction is attained by a place $`P'` of $`F' / k'` over {lean}`P` of
+relative degree exactly $`\deg \gamma`, whose residue field is separable over $`F_P`: it is
+generated by the residue of {lean}`y`, a root of {lean}`γ`.
 
-The distinct irreducible factors of the reduction have degrees adding up to `deg φ = [F' : F]`,
-so the lower bounds of `TauCeti.Place.exists_injective_restrict_eq` and the fundamental inequality
-`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_le_finrank` pin every relative degree
+The distinct irreducible factors of the reduction have degrees adding up to
+$`\deg \varphi = [F' : F]`, so the lower bounds of
+{name}`TauCeti.Place.exists_injective_restrict_eq` and the fundamental inequality
+{name}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_le_finrank` pin every relative degree
 down. -/
 theorem exists_restrict_eq_relativeDegree_eq_and_isSeparable (hF : IsFunctionField k F)
     (P : Place k F) {y : F'} (hy : IntermediateField.adjoin F {y} = ⊤) {φ : P.integers[X]}
@@ -638,10 +659,10 @@ open scoped _root_.IntermediateField
 variable [Algebra k F'] [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable [FiniteDimensional F F'] [Algebra.IsIntegral k k']
 
-/-- The counting behind Kummer's theorem for a reduction without repeated factors.  The places
-attached to the factors `γ i` have relative degrees at least `deg (γ i)`, which add up to
-`deg φ = [F' : F]`; by the fundamental inequality they therefore exhaust the places over `P`,
-with ramification index one and relative degree exactly `deg (γ i)`. -/
+/-- The counting behind Kummer's theorem for a reduction without repeated factors. The places
+attached to the factors $`\gamma i` have relative degrees at least $`\deg(\gamma(i))`, which add up
+to $`\deg \varphi = [F' : F]`; by the fundamental inequality they therefore exhaust the places over
+{lean}`P`, with ramification index one and relative degree exactly $`\deg(\gamma(i))`. -/
 private theorem exists_injective_restrict_eq_of_prod_eq (hF : IsFunctionField k F)
     (P : Place k F) {y : F'} (hy : F⟮y⟯ = ⊤) {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y) {ι : Type*} [Fintype ι]
@@ -690,16 +711,18 @@ private theorem exists_injective_restrict_eq_of_prod_eq (hF : IsFunctionField k 
   have := Nat.mul_le_mul (ramificationIdx_pos F P') (one_le_relativeDegree k F P')
   omega
 
-/-- **Kummer's theorem for a reduction without repeated factors** (Stichtenoth, Theorem 3.3.7).
-Let `P` be a place of an algebraic function field `F / k` and let `y` generate the finite
-extension `F' / F`, a root of a monic `φ ∈ 𝒪_P[X]` whose image in `F[X]` is the minimal
-polynomial of `y`.  If the reduction of `φ` modulo `P` is the product of pairwise distinct monic
-irreducible polynomials `γ i`, then the places of `F' / k'` over `P` correspond to the factors
-`γ i`, the place attached to `γ i` having relative degree `deg (γ i)`.  Every one of them is
-unramified over `P` (`TauCeti.Place.ramificationIdx_eq_one_of_prod_eq_map_residue`).
+/-- *Kummer's theorem for a reduction without repeated factors* (Stichtenoth, Theorem 3.3.7). Let
+{lean}`P` be a place of an algebraic function field $`F / k` and let {lean}`y` generate the finite
+extension $`F' / F`, a root of a monic $`\varphi \in \mathcal{O}_P[X]` whose image in $`F[X]` is the
+minimal polynomial of {lean}`y`. If the reduction of {lean}`φ` modulo {lean}`P` is the product of
+pairwise distinct monic irreducible polynomials $`\gamma i`, then the places of $`F' / k'` over
+{lean}`P` correspond to the factors $`\gamma i`, the place attached to $`\gamma i` having relative
+degree $`\deg(\gamma(i))`. Every one of them is unramified over {lean}`P`
+({forward}`TauCeti.Place.ramificationIdx_eq_one_of_prod_eq_map_residue`).
 
-Unlike `TauCeti.Place.restrictEquivNormalizedFactors`, no monogenicity of the integral closure of
-`𝒪_P` is assumed: the absence of repeated factors is what determines the splitting. -/
+Unlike {forward}`TauCeti.Place.restrictEquivNormalizedFactors`, no monogenicity of the integral
+closure of $`\mathcal{O}_P` is assumed: the absence of repeated factors is what determines the
+splitting. -/
 theorem exists_equiv_restrict_eq_of_prod_eq_map_residue (hF : IsFunctionField k F)
     (P : Place k F) {y : F'} (hy : F⟮y⟯ = ⊤) {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y) {ι : Type*} [Fintype ι]
@@ -714,9 +737,9 @@ theorem exists_equiv_restrict_eq_of_prod_eq_map_residue (hF : IsFunctionField k 
   obtain ⟨i, hi⟩ := hsurj P'.val P'.property
   exact ⟨i, Subtype.ext hi⟩
 
-/-- **A reduction without repeated factors is unramified** (Stichtenoth, Theorem 3.3.7): under the
-hypotheses of `TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue`, every place of
-`F' / k'` over `P` has ramification index one. -/
+/-- *A reduction without repeated factors is unramified* (Stichtenoth, Theorem 3.3.7): under the
+hypotheses of {name}`TauCeti.Place.exists_equiv_restrict_eq_of_prod_eq_map_residue`, every place of
+$`F' / k'` over {lean}`P` has ramification index one. -/
 theorem ramificationIdx_eq_one_of_prod_eq_map_residue (hF : IsFunctionField k F)
     (P : Place k F) {y : F'} (hy : F⟮y⟯ = ⊤) {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y) {ι : Type*} [Fintype ι]
@@ -739,7 +762,7 @@ open IsDedekindDomain UniqueFactorizationMonoid
 attribute [local instance 10] algebraIntegersExtension isScalarTowerIntegersExtension
 
 variable (k) in
-/-- The place of the maximal ideal of `𝒪_P` is `P`. -/
+/-- The place of the maximal ideal of $`\mathcal{O}_P` is {lean}`P`. -/
 private theorem ofPrime_maximalIdeal (P : Place k F) :
     ofPrime k F (IsDiscreteValuationRing.maximalIdeal P.integers) = P := by
   have hR : ∀ r : P.integers, algebraMap P.integers F r ∈ P.integers := fun r ↦ by
@@ -751,13 +774,13 @@ private theorem ofPrime_maximalIdeal (P : Place k F) :
 
 variable {P : Place k F} {y : F'}
 
-/-- Under monogenicity, `y` lies in the local model `𝒪'_P`. -/
+/-- Under monogenicity, {lean}`y` lies in the local model $`\mathcal{O}'_P`. -/
 private theorem mem_integralClosure_of_adjoin_eq
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :
     y ∈ integralClosure P.integers F' :=
   hy ▸ Algebra.subset_adjoin rfl
 
-/-- Under monogenicity, `𝒪'_P = 𝒪_P[y]` as an algebra over itself. -/
+/-- Under monogenicity, $`\mathcal{O}'_P = \mathcal{O}_P[y]` as an algebra over itself. -/
 private theorem adjoin_eq_top_of_adjoin_eq
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :
     Algebra.adjoin P.integers
@@ -767,14 +790,15 @@ private theorem adjoin_eq_top_of_adjoin_eq
   rw [AlgHom.map_adjoin, Set.image_singleton, Algebra.map_top, Subalgebra.range_val]
   exact hy
 
-/-- Under monogenicity, `𝒪'_P` is a finite `𝒪_P`-module. -/
+/-- Under monogenicity, $`\mathcal{O}'_P` is a finite $`\mathcal{O}_P`-module. -/
 private theorem moduleFinite_integralClosure_of_adjoin_eq
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :
     Module.Finite P.integers (integralClosure P.integers F') :=
   hy ▸ Algebra.finite_adjoin_simple_of_isIntegral (mem_integralClosure_of_adjoin_eq hy)
 
-/-- The monic polynomial `φ` over `𝒪_P` lifting the minimal polynomial of `y` over `F` is the
-minimal polynomial of `y` over `𝒪_P`, viewed in the local model `𝒪'_P`. -/
+/-- The monic polynomial {lean}`φ` over $`\mathcal{O}_P` lifting the minimal polynomial of {lean}`y`
+over {lean}`F` is the minimal polynomial of {lean}`y` over $`\mathcal{O}_P`, viewed in the local
+model $`\mathcal{O}'_P`. -/
 private theorem minpoly_eq_of_adjoin_eq {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :
@@ -786,8 +810,8 @@ private theorem minpoly_eq_of_adjoin_eq {φ : P.integers[X]}
   exact (minpoly.isIntegrallyClosed_eq_field_fractions' F
     (mem_integralClosure_of_adjoin_eq hy)).symm
 
-/-- Under monogenicity, `P` is prime to the conductor of `𝒪_P[y]` in `𝒪'_P`: that conductor is
-the unit ideal. -/
+/-- Under monogenicity, {lean}`P` is prime to the conductor of $`\mathcal{O}_P[y]` in
+$`\mathcal{O}'_P`: that conductor is the unit ideal. -/
 private theorem conductor_sup_eq_top_of_adjoin_eq
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :
     (conductor P.integers
@@ -800,8 +824,9 @@ private theorem conductor_sup_eq_top_of_adjoin_eq
 attribute [local instance] Ideal.Quotient.field
 
 open scoped Classical in
-/-- Under monogenicity, the normalized factors of `minpoly 𝒪_P y` modulo the maximal ideal of
-`𝒪_P` are the normalized factors of the reduction of `φ` over the residue field `F_P`. -/
+/-- Under monogenicity, the normalized factors of $`\operatorname{minpoly}(\mathcal{O}_P, y)` modulo
+the maximal ideal of $`\mathcal{O}_P` are the normalized factors of the reduction of {lean}`φ` over
+the residue field $`F_P`. -/
 private def normalizedFactorsEquiv {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :
@@ -822,18 +847,21 @@ variable [FiniteDimensional F F']
 variable (k k' F) (P)
 
 open scoped Classical in
-/-- **Kummer's theorem under monogenicity** (Stichtenoth, Corollary 3.3.8).  Let `P` be a place of
-`F / k` and let `y : F'` generate the integral closure `𝒪'_P` of `𝒪_P` in `F'` as an
-`𝒪_P`-algebra, `𝒪'_P = 𝒪_P[y]`; let `φ ∈ 𝒪_P[X]` have image the minimal polynomial of `y` over
-`F`, so that `φ` is the minimal polynomial of `y` over `𝒪_P`.  Then the places of `F' / k'` over
-`P` are in bijection with the monic irreducible factors of the reduction of `φ` modulo `P`.  The
-place attached to a factor `γ` has relative degree `deg γ` and ramification index the multiplicity
-of `γ` (`TauCeti.Place.relativeDegree_restrictEquivNormalizedFactors_symm_apply` and
-`TauCeti.Place.ramificationIdx_restrictEquivNormalizedFactors_symm_apply`), and `γ (y)` vanishes
-there (`TauCeti.Place.valuation_integersEval_restrictEquivNormalizedFactors_symm_apply_lt_one`).
+/-- *Kummer's theorem under monogenicity* (Stichtenoth, Corollary 3.3.8). Let {lean}`P` be a place
+of $`F / k` and let $`y : F'` generate the integral closure $`\mathcal{O}'_P` of $`\mathcal{O}_P` in
+{lean}`F'` as an $`\mathcal{O}_P`-algebra, $`\mathcal{O}'_P = \mathcal{O}_P[y]`; let
+$`\varphi \in \mathcal{O}_P[X]` have image the minimal polynomial of {lean}`y` over {lean}`F`, so
+that {lean}`φ` is the minimal polynomial of {lean}`y` over $`\mathcal{O}_P`. Then the places of
+$`F' / k'` over {lean}`P` are in bijection with the monic irreducible factors of the reduction of
+{lean}`φ` modulo {lean}`P`. The place attached to a factor $`\gamma` has relative degree
+$`\deg \gamma` and ramification index the multiplicity of $`\gamma`
+({forward}`TauCeti.Place.relativeDegree_restrictEquivNormalizedFactors_symm_apply` and
+{forward}`TauCeti.Place.ramificationIdx_restrictEquivNormalizedFactors_symm_apply`), and
+$`\gamma (y)` vanishes there
+({forward}`TauCeti.Place.valuation_integersEval_restrictEquivNormalizedFactors_symm_apply_lt_one`).
 
-No separability of `F' / F` and no hypothesis on the constant fields beyond integrality of
-`k' / k` is needed. -/
+No separability of $`F' / F` and no hypothesis on the constant fields beyond integrality of
+$`k' / k` is needed. -/
 noncomputable def restrictEquivNormalizedFactors {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :
@@ -850,8 +878,9 @@ noncomputable def restrictEquivNormalizedFactors {φ : P.integers[X]}
 variable {k k' F P}
 
 open scoped Classical in
-/-- The place attached by `TauCeti.Place.restrictEquivNormalizedFactors` to a factor is the one
-attached to it by the affine-model form of Kummer's theorem, for the model `𝒪_P ⊆ 𝒪'_P`. -/
+/-- The place attached by {name}`TauCeti.Place.restrictEquivNormalizedFactors` to a factor is the
+one attached to it by the affine-model form of Kummer's theorem, for the model
+$`\mathcal{O}_P \subseteq \mathcal{O}'_P`. -/
 private theorem coe_restrictEquivNormalizedFactors_symm_apply {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F')
@@ -867,9 +896,9 @@ private theorem coe_restrictEquivNormalizedFactors_symm_apply {φ : P.integers[X
   rfl
 
 open scoped Classical in
-/-- **The relative degree of a Kummer factor is its degree** (Stichtenoth, Corollary 3.3.8): under
-monogenicity, the place of `F' / k'` over `P` attached to a normalized irreducible factor `γ` of
-the reduction of `φ` has relative degree `deg γ`. -/
+/-- *The relative degree of a Kummer factor is its degree* (Stichtenoth, Corollary 3.3.8): under
+monogenicity, the place of $`F' / k'` over {lean}`P` attached to a normalized irreducible factor
+{lean}`γ` of the reduction of {lean}`φ` has relative degree $`\deg \gamma`. -/
 @[simp]
 theorem relativeDegree_restrictEquivNormalizedFactors_symm_apply {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
@@ -885,10 +914,10 @@ theorem relativeDegree_restrictEquivNormalizedFactors_symm_apply {φ : P.integer
   rfl
 
 open scoped Classical in
-/-- **The ramification index of a Kummer factor is its multiplicity** (Stichtenoth,
-Corollary 3.3.8): under monogenicity, the place of `F' / k'` over `P` attached to a normalized
-irreducible factor `γ` of the reduction of `φ` has ramification index the multiplicity of `γ` in
-that reduction. -/
+/-- *The ramification index of a Kummer factor is its multiplicity* (Stichtenoth, Corollary 3.3.8):
+under monogenicity, the place of $`F' / k'` over {lean}`P` attached to a normalized irreducible
+factor {lean}`γ` of the reduction of {lean}`φ` has ramification index the multiplicity of {lean}`γ`
+in that reduction. -/
 @[simp]
 theorem ramificationIdx_restrictEquivNormalizedFactors_symm_apply {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
@@ -905,9 +934,10 @@ theorem ramificationIdx_restrictEquivNormalizedFactors_symm_apply {φ : P.intege
   rfl
 
 open scoped Classical in
-/-- **The place attached to a Kummer factor is the one where that factor vanishes**: under
-monogenicity, if `Q ∈ 𝒪_P[X]` reduces to a normalized irreducible factor of the reduction of
-`φ`, then `Q (y)` has a zero at the place of `F' / k'` attached to that factor. -/
+/-- *The place attached to a Kummer factor is the one where that factor vanishes*: under
+monogenicity, if $`Q \in \mathcal{O}_P[X]` reduces to a normalized irreducible factor of the
+reduction of {lean}`φ`, then $`Q(y)` has a zero at the place of $`F' / k'` attached to that factor.
+-/
 theorem valuation_integersEval_restrictEquivNormalizedFactors_symm_apply_lt_one
     {φ : P.integers[X]} (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') {Q : P.integers[X]}
@@ -932,9 +962,9 @@ theorem valuation_integersEval_restrictEquivNormalizedFactors_symm_apply_lt_one
   rwa [coe_restrictEquivNormalizedFactors_symm_apply]
 
 open scoped Classical in
-/-- **The number of places over a place, under monogenicity** (Stichtenoth, Corollary 3.3.8):
-when `𝒪'_P = 𝒪_P[y]`, the places of `F' / k'` over `P` are as many as the distinct monic
-irreducible factors of the reduction of `φ` modulo `P`. -/
+/-- *The number of places over a place, under monogenicity* (Stichtenoth, Corollary 3.3.8): when
+$`\mathcal{O}'_P = \mathcal{O}_P[y]`, the places of $`F' / k'` over {lean}`P` are as many as the
+distinct monic irreducible factors of the reduction of {lean}`φ` modulo {lean}`P`. -/
 theorem natCard_setOf_restrict_eq {φ : P.integers[X]}
     (hmin : φ.map (algebraMap P.integers F) = minpoly F y)
     (hy : Algebra.adjoin P.integers {y} = integralClosure P.integers F') :

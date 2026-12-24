@@ -17,42 +17,46 @@ import TauCeti.FieldTheory.ArtinSchreier.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 
+set_option doc.verso true
+
 /-!
 # Total ramification at a prime-to-characteristic Artin–Schreier pole
 
-Suppose `F' = F(y)` and `y ^ p - y = u` in characteristic `p`. If `u` has a pole at `P`
-whose order is not divisible by `p`, every place `P'` above `P` is totally ramified:
-`[F' : F] = e(P' ∣ P) = p` and `ord_{P'} y = ord_P u`. The existing total-ramification
-API then gives relative degree one and uniqueness of the place above `P`.
+Suppose $`F' = F(y)` and $`y^p - y = u` in characteristic $`p`. If $`u` has a pole at $`P` whose
+order is not divisible by $`p`, every place $`P'` above $`P` is totally ramified:
+$`[F' : F] = e(P' \mid P) = p` and $`\operatorname{ord}_{P'} y = \operatorname{ord}_P u`. The
+existing total-ramification API then gives relative degree one and uniqueness of the place above
+$`P`.
 
-The results are stated in the characteristic-independent form `y ^ n - y = u`, `n > 1`,
-and `gcd(n, ord_P u) = 1`. Taking orders gives `n · ord_{P'} y = e(P' ∣ P) · ord_P u`,
-so `n` divides `e`. The polynomial relation bounds the degree by `n`, and the fundamental
-inequality bounds `e` by that degree. Thus the extension degree is proved, rather than
-assumed. No existence of a reduced representative is claimed: in the Artin–Schreier
-application, the prime-to-`p` pole is an explicit input.
+The results are stated in the characteristic-independent form $`y^n - y = u`, $`n > 1`, and
+$`\gcd(n, \operatorname{ord}_P u) = 1`. Taking orders gives
+$`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`, so $`n` divides
+$`e`. The polynomial relation bounds the degree by $`n`, and the fundamental inequality bounds $`e`
+by that degree. Thus the extension degree is proved, rather than assumed. No existence of a reduced
+representative is claimed: in the Artin–Schreier application, the prime-to-$`p` pole is an explicit
+input.
 
-Applying the degree formula to a root of any irreducible factor of `Y ^ n - Y - u` shows
-that the factor has degree `n`. This proves irreducibility over `F` in any characteristic.
-The polynomial and Laurent plane curves in `ArtinSchreier/PlaneCurve` use this criterion
+Applying the degree formula to a root of any irreducible factor of $`Y^n - Y - u` shows
+that the factor has degree $`n`. This proves irreducibility over $`F` in any characteristic.
+The polynomial and Laurent plane curves in the Artin–Schreier plane curve module use this criterion
 at infinity and at zero, respectively.
 
-Replacing `y` by `y - w` with `w ∈ F` replaces `u` by the equivalent representative
-`u - (w ^ p - w)` (`TauCeti.sub_algebraMap_pow_sub_self_eq`). Hence the same conclusions hold
-when only some translate `u - (w ^ p - w)` has a prime-to-`p` pole, i.e. for a supplied reduced
+Replacing $`y` by $`y - w` with $`w \in F` replaces $`u` by the equivalent representative
+$`u - (w^p - w)` ({name}`TauCeti.sub_algebraMap_pow_sub_self_eq`). Hence the same conclusions hold
+when only some translate $`u - (w^p - w)` has a prime-to-$`p` pole, i.e. for a supplied reduced
 Artin–Schreier representative.
 
 The base-field obstruction is
-`Valuation.ne_pow_sub_self_of_ord_neg_of_not_dvd`: such a pole also ensures
-`u ≠ w ^ p - w` for every `w ∈ F`.
+{name}`Valuation.ne_pow_sub_self_of_ord_neg_of_not_dvd`: such a pole also ensures
+$`u \ne w^p - w` for every $`w \in F`.
 
 The Bezout identity between the characteristic and a reduced pole order gives an explicit
-uniformizer generator `z = y ^ β * t ^ α`.  This is the generator whose Galois displacements
-enter the derivative calculation for the Artin--Schreier different.
+uniformizer generator $`z = y^{\beta} \cdot t^{\alpha}`. This is the generator whose Galois
+displacements enter the derivative calculation for the Artin--Schreier different.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.8.
 -/
 
@@ -71,8 +75,8 @@ variable [Algebra k k'] [Algebra k F] [Algebra k' F'] [Algebra F F'] [Algebra k 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable (k F) [Algebra.IsIntegral F F'] {P' : Place k' F'}
 
-/-- Orders in `y ^ n - y = u` at a pole of `u`: the power term dominates, giving
-`n · ord_{P'} y = e(P' ∣ P) · ord_P u`. -/
+/-- Orders in $`y^n - y = u` at a pole of {lean}`u`: the power term dominates, giving
+$`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`. -/
 theorem natCast_mul_ord_eq_ramificationIdx_mul_ord_of_pow_sub_self_eq
     {y : F'} {n : ℕ} {u : F} (hn : 1 < n)
     (hy : y ^ n - y = algebraMap F F' u) (hu : (P'.restrict k F).ord u < 0) :
@@ -90,9 +94,10 @@ theorem natCast_mul_ord_eq_ramificationIdx_mul_ord_of_pow_sub_self_eq
     _ = ramificationIdx F P' * (P'.restrict k F).ord u := by
       rw [hy, ord_algebraMap_restrict k F P']
 
-/-- A pole of `u` of order coprime to `n` forces `n` to divide the ramification index in
-`y ^ n - y = u`: comparing orders gives `n · ord_{P'} y = e(P' ∣ P) · ord_P u`. No generation
-hypothesis on `y` is needed. -/
+/-- A pole of {lean}`u` of order coprime to {lean}`n` forces {lean}`n` to divide the ramification
+index in $`y^n - y = u`: comparing orders gives
+$`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P) \cdot \operatorname{ord}_P u`. No generation
+hypothesis on {lean}`y` is needed. -/
 theorem dvd_ramificationIdx_of_pow_sub_self_eq_of_gcd_ord_eq_one
     {y : F'} {n : ℕ} {u : F} (hn : 1 < n)
     (hy : y ^ n - y = algebraMap F F' u) (hu : (P'.restrict k F).ord u < 0)
@@ -130,25 +135,25 @@ private theorem finrank_eq_and_ramificationIdx_eq_of_pow_sub_self_eq
   have he : ramificationIdx F P' ≤ Module.finrank F F' := ramificationIdx_le_finrank F P'
   omega
 
-/-- A generator satisfying `y ^ n - y = u` has degree `n` if `u` has a pole of order
-coprime to `n`. In particular this proves degree `p` for an Artin–Schreier equation with a
-prime-to-`p` pole. -/
+/-- A generator satisfying $`y^n - y = u` has degree {lean}`n` if {lean}`u` has a pole of order
+coprime to {lean}`n`. In particular this proves degree $`p` for an Artin–Schreier equation with a
+prime-to-$`p` pole. -/
 theorem finrank_eq_of_pow_sub_self_eq_of_gcd_ord_eq_one
     {y : F'} {n : ℕ} {u : F} (hn : 1 < n) (hgen : F⟮y⟯ = ⊤)
     (hy : y ^ n - y = algebraMap F F' u) (hu : (P'.restrict k F).ord u < 0)
     (hcop : Int.gcd n ((P'.restrict k F).ord u) = 1) : Module.finrank F F' = n :=
   (finrank_eq_and_ramificationIdx_eq_of_pow_sub_self_eq k F hn hgen hy hu hcop).1
 
-/-- A pole of order coprime to `n` is totally ramified in a generated extension
-`y ^ n - y = u`: the ramification index equals `n`. -/
+/-- A pole of order coprime to {lean}`n` is totally ramified in a generated extension
+$`y^n - y = u`: the ramification index equals {lean}`n`. -/
 theorem ramificationIdx_eq_of_pow_sub_self_eq_of_gcd_ord_eq_one
     {y : F'} {n : ℕ} {u : F} (hn : 1 < n) (hgen : F⟮y⟯ = ⊤)
     (hy : y ^ n - y = algebraMap F F' u) (hu : (P'.restrict k F).ord u < 0)
     (hcop : Int.gcd n ((P'.restrict k F).ord u) = 1) : ramificationIdx F P' = n :=
   (finrank_eq_and_ramificationIdx_eq_of_pow_sub_self_eq k F hn hgen hy hu hcop).2
 
-/-- A pole of order coprime to `n` is totally ramified in `F(y) / F` when
-`y ^ n - y = u`. The existing total-ramification API gives relative degree one and a
+/-- A pole of order coprime to {lean}`n` is totally ramified in $`F(y) / F` when
+$`y^n - y = u`. The existing total-ramification API gives relative degree one and a
 singleton fibre over the restricted place. -/
 theorem isTotallyRamified_of_pow_sub_self_eq_of_gcd_ord_eq_one
     {y : F'} {n : ℕ} {u : F} (hn : 1 < n) (hgen : F⟮y⟯ = ⊤)
@@ -157,8 +162,8 @@ theorem isTotallyRamified_of_pow_sub_self_eq_of_gcd_ord_eq_one
   have h := finrank_eq_and_ramificationIdx_eq_of_pow_sub_self_eq k F hn hgen hy hu hcop
   rw [isTotallyRamified_iff, h.1, h.2]
 
-/-- The generator has the same order as `u` below a totally ramified pole of
-`y ^ n - y = u`, provided the pole order is coprime to `n`. -/
+/-- The generator has the same order as {lean}`u` below a totally ramified pole of
+$`y^n - y = u`, provided the pole order is coprime to {lean}`n`. -/
 theorem ord_eq_of_pow_sub_self_eq_of_gcd_ord_eq_one
     {y : F'} {n : ℕ} {u : F} (hn : 1 < n) (hgen : F⟮y⟯ = ⊤)
     (hy : y ^ n - y = algebraMap F F' u) (hu : (P'.restrict k F).ord u < 0)
@@ -207,9 +212,9 @@ theorem exists_eq_zpow_mul_adjoin_eq_top_ord_eq_one_of_pow_sub_self_eq_of_gcd_or
   exact ⟨z, t, α, β, ht, hab, rfl,
     adjoin_eq_top_of_isTotallyRamified_of_ord_eq_one F htot hzord, hzord⟩
 
-/-- Shared setup for reduced Artin–Schreier poles: translating the generator by `-w` turns a
-reduced pole of `u - (w ^ p - w)` into the prime-to-`p` pole case of
-`finrank_eq_and_ramificationIdx_eq_of_pow_sub_self_eq`. -/
+/-- Shared setup for reduced Artin–Schreier poles: translating the generator by $`-w` turns a
+reduced pole of $`u - (w^p - w)` into the prime-to-{lean}`p` pole case of
+{name}`finrank_eq_and_ramificationIdx_eq_of_pow_sub_self_eq`. -/
 private theorem finrank_eq_and_ramificationIdx_eq_of_exists_reduced_artinSchreier_pole
     (p : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ p - y = algebraMap F F' u)
@@ -229,8 +234,8 @@ private theorem finrank_eq_and_ramificationIdx_eq_of_exists_reduced_artinSchreie
   · exact Int.isCoprime_iff_gcd_eq_one.mp
       ((Nat.prime_iff_prime_int.mp (Fact.out : p.Prime)).coprime_iff_not_dvd.mpr hwdvd)
 
-/-- A reduced Artin–Schreier pole is totally ramified: if some representative
-`u - (w ^ p - w)` of the class of `u` has a pole of order prime to `p` below `P'`, then `P'` is
+/-- A reduced Artin–Schreier pole is totally ramified: if some representative $`u - (w^p - w)` of
+the class of {lean}`u` has a pole of order prime to {lean}`p` below {lean}`P'`, then {lean}`P'` is
 totally ramified over that place. No perfection hypothesis on the residue field is needed. -/
 theorem isTotallyRamified_of_exists_reduced_artinSchreier_pole
     (p : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
@@ -242,9 +247,9 @@ theorem isTotallyRamified_of_exists_reduced_artinSchreier_pole
     hgen hy hpole
   rw [isTotallyRamified_iff, h.1, h.2]
 
-/-- A reduced Artin–Schreier pole forces the extension to have degree `p`: if some
-representative `u - (w ^ p - w)` of the class of `u` has a pole of order prime to `p` below
-`P'`, then `[F' : F] = p`. -/
+/-- A reduced Artin–Schreier pole forces the extension to have degree {lean}`p`: if some
+representative $`u - (w^p - w)` of the class of {lean}`u` has a pole of order prime to {lean}`p`
+below {lean}`P'`, then $`[F' : F] = p`. -/
 theorem finrank_eq_of_exists_reduced_artinSchreier_pole
     (p : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ p - y = algebraMap F F' u)
@@ -254,7 +259,7 @@ theorem finrank_eq_of_exists_reduced_artinSchreier_pole
   (finrank_eq_and_ramificationIdx_eq_of_exists_reduced_artinSchreier_pole k F p
     hgen hy hpole).1
 
-/-- At a reduced Artin–Schreier pole the ramification index is `p`. -/
+/-- At a reduced Artin–Schreier pole the ramification index is {lean}`p`. -/
 theorem ramificationIdx_eq_of_exists_reduced_artinSchreier_pole
     (p : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
     (hgen : F⟮y⟯ = ⊤) (hy : y ^ p - y = algebraMap F F' u)
@@ -264,9 +269,10 @@ theorem ramificationIdx_eq_of_exists_reduced_artinSchreier_pole
   (finrank_eq_and_ramificationIdx_eq_of_exists_reduced_artinSchreier_pole k F p
     hgen hy hpole).2
 
-/-- At a reduced Artin--Schreier pole, `p` divides the ramification index: comparing orders in
-`(y - w) ^ p - (y - w) = u - (w ^ p - w)` gives `p · ord (y - w) = e · ord (u - (w ^ p - w))`,
-and `p` does not divide the second order. -/
+/-- At a reduced Artin--Schreier pole, {lean}`p` divides the ramification index: comparing orders in
+$`(y - w)^p - (y - w) = u - (w^p - w)` gives
+$`p \cdot \operatorname{ord} (y - w) = e \cdot \operatorname{ord} (u - (w^p - w))`, and {lean}`p`
+does not divide the second order. -/
 theorem dvd_ramificationIdx_of_exists_reduced_artinSchreier_pole
     (p : ℕ) [Fact p.Prime] [CharP F p] {y : F'} {u : F}
     (hy : y ^ p - y = algebraMap F F' u)
@@ -287,7 +293,7 @@ namespace TauCeti.ArtinSchreier
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- If `u` has a pole of order coprime to `q > 1`, then `Y ^ q - Y - u` is irreducible over
+/-- If {lean}`u` has a pole of order coprime to $`q > 1`, then $`Y^q - Y - u` is irreducible over
 the function field. The exponent and the characteristic may be chosen independently. -/
 theorem irreducible_X_pow_sub_X_sub_C_of_coprime_pole (hF : IsFunctionField k F)
     (P : Place k F) {q : ℕ} (hq : 1 < q) {u : F} (hu : P.ord u < 0)

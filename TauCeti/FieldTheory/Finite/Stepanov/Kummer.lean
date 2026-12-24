@@ -18,62 +18,69 @@ import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.FieldTheory.Finite.Stepanov.AuxiliaryPolynomial
 import TauCeti.FieldTheory.Finite.Stepanov.Interpolation
 import TauCeti.RingTheory.Polynomial.PowerReduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stepanov's bound for the equation `y ^ d = f(x)`
+# Stepanov's bound for the equation $`y^d = f(x)`
 
-Let `F` be a finite field with `q` elements, let `d ≠ 0`, and let `f ∈ F[X]` of degree `m` not be
-of the form `C b * hˡ` for any `ℓ > 1` dividing both `d` and `q - 1`. The curve
-`y ^ d = f(x)` has `q + O(√q)` points over `F`, with an implied constant depending only on `d` and
-`m`:
+Let $`F` be a finite field with $`q` elements, let $`d \ne 0`, and let $`f \in F[X]` of degree $`m`
+not be of the form $`C(b) \cdot h^l` for any $`\mathcal{l} > 1` dividing both $`d` and $`q - 1`. The
+curve $`y^d = f(x)` has $`q + O(\sqrt{q})` points over $`F`, with an implied constant depending only
+on $`d` and $`m`:
 
-`|#{(x, y) ∈ F² : y ^ d = f(x)} - q| ≤ (5 m + 6) d² √q`
-(`Polynomial.abs_card_filter_pow_eq_eval_sub_le`).
+$`|\#\{(x, y) \in F^2 : y^d = f(x)\} - q| \le (5 m + 6) d^2 \sqrt{q}`
+({forward}`Polynomial.abs_card_filter_pow_eq_eval_sub_le`).
 
-For a finite extension `E`, one tests the power exclusions for divisors of `gcd(d, #E - 1)`
-over the base field (`TauCeti.Polynomial.exists_map_eq_C_mul_pow_iff`). Excluding all nontrivial
-divisors of `d` there thus gives a uniform bound over every finite extension
-(`Polynomial.abs_card_filter_pow_eq_eval_map_sub_le`).
-Such a uniform bound with an error of order `√q` is what the power-sum lemma turns into Weil's
-bound `|∑_x χ(f(x))| ≤ (m - 1) √q` for multiplicative character sums.
+For a finite extension $`E`, one tests the power exclusions for divisors of $`\gcd(d, \#E - 1)` over
+the base field ({name}`TauCeti.Polynomial.exists_map_eq_C_mul_pow_iff`). Excluding all nontrivial
+divisors of $`d` there thus gives a uniform bound over every finite extension
+({forward}`Polynomial.abs_card_filter_pow_eq_eval_map_sub_le`). Such a uniform bound with an error
+of order $`\sqrt{q}` is what the power-sum lemma turns into Weil's bound
+$`|\sum_x \chi(f(x))| \le (m - 1) \sqrt{q}` for multiplicative character sums.
 
 ## Main results
 
-* `Polynomial.mul_card_filter_pow_eq_one_le`: for `e ∣ q - 1` and `c = (q - 1) / e`, if the
-  parameters `M`, `D` and `J` satisfy the conditions of the interpolation step and of the
+* {forward}`Polynomial.mul_card_filter_pow_eq_one_le`: for $`e \mid q - 1` and $`c = (q - 1) / e`,
+  if the parameters $`M`, $`D` and $`J` satisfy the conditions of the interpolation step and of the
   nonvanishing of the auxiliary polynomial, then
-  `M · #{x : f(x) ^ c = 1} ≤ (e - 1) c m + D + q (J - 1)`.
-* `Polynomial.card_filter_pow_eq_one_le`: `#{x : f(x) ^ c = 1} ≤ q / e + 2 (2 m + 3) √q` once
-  `q ≥ (2 e (m + 3))²`.
-* `Polynomial.le_card_filter_pow_eq_one`: the matching lower bound
-  `q / e - m - (e - 1) · 2 (2 m + 3) √q ≤ #{x : f(x) ^ c = 1}` for `f ≠ 0`.
-* `Polynomial.abs_card_filter_pow_eq_eval_sub_le`: the point count of `y ^ d = f(x)` over `F`.
-* `Polynomial.abs_card_filter_pow_eq_eval_map_sub_le`: the same bound over every finite extension.
+  $`M \cdot \#\{x : f(x)^c = 1\} \le (e - 1) c m + D + q (J - 1)`.
+* {forward}`Polynomial.card_filter_pow_eq_one_le`:
+  $`\#\{x : f(x)^c = 1\} \le q / e + 2 (2 m + 3) \sqrt{q}` once $`q \ge (2 e (m + 3))^2`.
+* {forward}`Polynomial.le_card_filter_pow_eq_one`: the matching lower bound
+  $`q / e - m - (e - 1) \cdot 2 (2 m + 3) \sqrt{q} \le \#\{x : f(x)^c = 1\}` for $`f \ne 0`.
+* {forward}`Polynomial.abs_card_filter_pow_eq_eval_sub_le`: the point count of $`y^d = f(x)` over
+  $`F`.
+* {forward}`Polynomial.abs_card_filter_pow_eq_eval_map_sub_le`: the same bound over every finite
+  extension.
 
 ## Implementation notes
 
-Put `S = {x ∈ F : f(x) ^ c = 1}`. The interpolation step
-(`Polynomial.exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero`) gives an auxiliary
-polynomial `R = ∑_{i < e} f ^ (i c) · Aᵢ(X, X ^ q)` whose Hasse derivatives of order less than `M`
-vanish on `S`, and `R ≠ 0` by `Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`. Counting roots
-with multiplicity gives `M · #S ≤ deg R`. The explicit bound takes `s = ⌊√q⌋`, `t = ⌊s / e⌋`,
-`M = e t`, `J = t + m + 3` and `D = c - m`, which gives `e t · #S ≤ q (t + 2 m + 3)`.
+Put $`S = \{x \in F : f(x)^c = 1\}`. The interpolation step
+({name}`Polynomial.exists_ne_zero_and_forall_eval_hasseDeriv_sum_eq_zero`) gives an auxiliary
+polynomial $`R = \sum_{i < e} f^{i c} \cdot A_i(X, X^q)` whose Hasse derivatives of order less than
+$`M` vanish on $`S`, and $`R \ne 0` by {name}`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`.
+Counting roots with multiplicity gives $`M \cdot \#S \le \deg R`. The explicit bound takes
+$`s = \lfloor\sqrt{q}\rfloor`, $`t = \lfloor s / e\rfloor`, $`M = e t`, $`J = t + m + 3` and
+$`D = c - m`, which gives $`e t \cdot \#S \le q (t + 2 m + 3)`.
 
-For the lower bound, each `a ∈ Fˣ` rescales `f` to `a f`, which satisfies the same hypothesis, so
-the upper bound applies to `{x : (a f(x)) ^ c = 1}`. These sets cover each `x` with `f(x) ≠ 0`
-exactly `c` times (`TauCeti.sum_card_filter_mul_pow_eq_one`), and the `c` units with `a ^ c = 1`
-all give `S`. Hence `q - m ≤ #S + (e - 1) · (q / e + 2 (2 m + 3) √q)`. Finally
-`#{(x, y) : y ^ d = f(x)} = #{x : f(x) = 0} + e · #S` for `e = gcd(q - 1, d)`
-(`TauCeti.card_filter_pow_eq_eq_card_filter_zero_add_mul`).
+For the lower bound, each $`a \in F^x` rescales $`f` to $`a f`, which satisfies the same hypothesis,
+so the upper bound applies to $`\{x : (a f(x))^c = 1\}`. These sets cover each $`x` with
+$`f(x) \ne 0` exactly $`c` times ({name}`TauCeti.sum_card_filter_mul_pow_eq_one`), and the $`c`
+units with $`a^c = 1` all give $`S`. Hence
+$`q - m \le \#S + (e - 1) \cdot (q / e + 2 (2 m + 3) \sqrt{q})`. Finally
+$`\#\{(x, y) : y^d = f(x)\} = \#\{x : f(x) = 0\} + e \cdot \#S` for $`e = \gcd(q - 1, d)`
+({name}`TauCeti.card_filter_pow_eq_eq_card_filter_zero_add_mul`).
 
 ## References
 
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), 1171–1181.
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976), Chapter I.
-* S. Kopparty, *The Weil bounds*, lecture notes, Rutgers University (2013), §2.2.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, AMS Colloquium Publications 53 (2004),
+* S. Kopparty, _The Weil bounds_, lecture notes, Rutgers University (2013), §2.2.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, AMS Colloquium Publications 53 (2004),
   §11.4.
 -/
 
@@ -86,9 +93,9 @@ namespace Polynomial
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 omit [Fintype F] [DecidableEq F] in
-/-- The auxiliary polynomial `∑_{i < e} f ^ (i c) · Aᵢ(X, X ^ q)` has degree at most
-`(e - 1) c deg f + D + q (J - 1)` when the coefficients of the `Aᵢ` have degree at most `D` and
-the `Aᵢ` have `Y`-degree less than `J`. -/
+/-- The auxiliary polynomial $`\sum_{i < e} f^{i c} \cdot A_i(X, X^q)` has degree at most
+$`(e - 1) c \deg f + D + q (J - 1)` when the coefficients of the $`A_i` have degree at most
+{lean}`D` and the $`A_i` have $`Y`-degree less than {lean}`J`. -/
 private theorem natDegree_sum_pow_mul_eval_X_pow_le {e c D J : ℕ} (f : F[X])
     (A : Fin e → F[X][X]) (hAD : ∀ i j, ((A i).coeff j).natDegree ≤ D)
     (hAJ : ∀ i, (A i).natDegree < J) :
@@ -108,10 +115,12 @@ private theorem natDegree_sum_pow_mul_eval_X_pow_le {e c D J : ℕ} (f : F[X])
     exact add_le_add (hAD i j) (natDegree_X_pow_le _ |>.trans (Nat.mul_le_mul_left _ hjJ))
   omega
 
-/-- **Stepanov's bound, with free parameters.** Let `F` be a finite field with `q` elements, let
-`e ∣ q - 1` and `c = (q - 1) / e`, and let `f` not be of the form `C b * hˡ` for any `ℓ > 1`
-dividing `e`. If `M ≤ q`, `∑_{ℓ < M} (ℓ deg f + D + J) < e J (D + 1)` and
-`e D + (e - 1) deg f < q`, then `M · #{x : f(x) ^ c = 1} ≤ (e - 1) c deg f + D + q (J - 1)`. -/
+/-- *Stepanov's bound, with free parameters.* Let {lean}`F` be a finite field with $`q` elements,
+let $`e \mid q - 1` and $`c = (q - 1) / e`, and let {lean}`f` not be of the form $`C(b) \cdot h^l`
+for any $`\mathcal{l} > 1` dividing {lean}`e`. If $`M \le q`,
+$`\sum_{\mathcal{l} < M} (\mathcal{l} \deg f + D + J) < e J (D + 1)` and
+$`e D + (e - 1) \deg f < q`, then
+$`M \cdot \#\{x : f(x)^c = 1\} \le (e - 1) c \deg f + D + q (J - 1)`. -/
 theorem mul_card_filter_pow_eq_one_le {e D J M : ℕ} (he : e ∣ Nat.card F - 1) {f : F[X]}
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ e → f ≠ C b * h ^ ℓ) (hM : M ≤ Nat.card F)
     (hcount : ∑ ℓ ∈ range M, (ℓ * f.natDegree + D + J) < e * J * (D + 1))
@@ -124,8 +133,9 @@ theorem mul_card_filter_pow_eq_one_le {e D J M : ℕ} (he : e ∣ Nat.card F - 1
   exact (mul_card_le_natDegree_of_forall_eval_hasseDeriv_eq_zero hR fun x hx ↦
     hA x (mem_filter.1 hx).2).trans (natDegree_sum_pow_mul_eval_X_pow_le f A hAD hAJ)
 
-/-- The parameters `M = e t`, `J = t + m + 3` and `D = c - m`, for `e t ≤ ⌊√q⌋` and
-`2 e (m + 3) ≤ ⌊√q⌋`, satisfy the counting condition of the interpolation step. -/
+/-- The parameters $`M = e t`, $`J = t + m + 3` and $`D = c - m`, for
+$`e t \le \lfloor\sqrt{q}\rfloor` and $`2 e (m + 3) \le \lfloor\sqrt{q}\rfloor`, satisfy the
+counting condition of the interpolation step. -/
 private theorem sum_range_lt_of_mul_le_sqrt {q e c m t D s : ℕ} (he : 0 < e) (hce : c * e + 1 = q)
     (hDm : D + m = c) (hss : s * s ≤ q) (hts : e * t ≤ s) (hs : 2 * e * (m + 3) ≤ s) :
     ∑ ℓ ∈ range (e * t), (ℓ * m + D + (t + m + 3)) < e * (t + m + 3) * (D + 1) := by
@@ -159,8 +169,9 @@ private theorem sum_range_lt_of_mul_le_sqrt {q e c m t D s : ℕ} (he : 0 < e) (
   rw [h8, ← h7]
   nlinarith
 
-/-- If `e t X ≤ q (t + 2 m + 3)` with `t = ⌊⌊√q⌋ / e⌋` and `2 e (m + 3) ≤ √q`, then
-`X ≤ q / e + 2 (2 m + 3) √q`, because then `√q ≤ 2 e t`. -/
+/-- If $`e t X \le q (t + 2 m + 3)` with $`t = \lfloor\lfloor\sqrt{q}\rfloor / e\rfloor` and
+$`2 e (m + 3) \le \sqrt{q}`, then $`X \le q / e + 2 (2 m + 3) \sqrt{q}`, because then
+$`\sqrt{q} \le 2 e t`. -/
 private theorem le_div_add_mul_sqrt_of_mul_le {q e t m : ℕ} {X : ℝ} (he0 : 0 < e)
     (hq : (2 * e * (m + 3)) ^ 2 ≤ q) (hst : Nat.sqrt q < e * (t + 1))
     (h : (e : ℝ) * t * X ≤ q * (t + 2 * m + 3)) :
@@ -189,9 +200,10 @@ private theorem le_div_add_mul_sqrt_of_mul_le {q e t m : ℕ} {X : ℝ} (he0 : 0
   rw [mul_add, show (e : ℝ) * t * (q / e) = q * t by field_simp]
   linarith
 
-/-- **Stepanov's upper bound.** Let `F` be a finite field with `q` elements, let `e ∣ q - 1` and
-`c = (q - 1) / e`, and let `f` of degree `m` not be of the form `C b * hˡ` for any `ℓ > 1`
-dividing `e`. If `q ≥ (2 e (m + 3))²`, then `#{x : f(x) ^ c = 1} ≤ q / e + 2 (2 m + 3) √q`. -/
+/-- *Stepanov's upper bound.* Let {lean}`F` be a finite field with $`q` elements, let
+$`e \mid q - 1` and $`c = (q - 1) / e`, and let {lean}`f` of degree $`m` not be of the form
+$`C(b) \cdot h^l` for any $`\mathcal{l} > 1` dividing {lean}`e`. If $`q \ge (2 e (m + 3))^2`, then
+$`\#\{x : f(x)^c = 1\} \le q / e + 2 (2 m + 3) \sqrt{q}`. -/
 theorem card_filter_pow_eq_one_le {e : ℕ} (he : e ∣ Nat.card F - 1) {f : F[X]}
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ e → f ≠ C b * h ^ ℓ)
     (hq : (2 * e * (f.natDegree + 3)) ^ 2 ≤ Nat.card F) :
@@ -233,9 +245,9 @@ theorem card_filter_pow_eq_one_le {e : ℕ} (he : e ∣ Nat.card F - 1) {f : F[X
     nlinarith
   exact le_div_add_mul_sqrt_of_mul_le he0 hq hst (by exact_mod_cast hle)
 
-/-- The `c` units `a` with `a ^ c = 1`, for `c ∣ q - 1`, rescale `f` without changing the set
-`{x : f(x) ^ c = 1}`; the other units contribute at most `(e - 1) c` times any common bound `U`
-on the sets `{x : (a f(x)) ^ c = 1}`. -/
+/-- The {lean}`c` units $`a` with $`a^c = 1`, for $`c \mid q - 1`, rescale {lean}`f` without
+changing the set $`\{x : f(x)^c = 1\}`; the other units contribute at most $`(e - 1) c` times any
+common bound {lean}`U` on the sets $`\{x : (a f(x))^c = 1\}`. -/
 private theorem mul_card_filter_ne_zero_le {e c U : ℕ} (hce : c * e = Nat.card F - 1) (f : F[X])
     (hU : ∀ a : Fˣ, #{x | ((a : F) * f.eval x) ^ c = 1} ≤ U) :
     c * #{x | f.eval x ≠ 0} ≤ c * #{x | f.eval x ^ c = 1} + (e - 1) * c * U := by
@@ -263,11 +275,11 @@ private theorem mul_card_filter_ne_zero_le {e c U : ℕ} (hce : c * e = Nat.card
     (sum_le_sum fun a _ ↦ hU a).trans_eq (by rw [sum_const, hcard', smul_eq_mul])
   omega
 
-/-- **Stepanov's lower bound.** Let `F` be a finite field with `q` elements, let `e ∣ q - 1` and
-`c = (q - 1) / e`, and let `f ≠ 0` of degree `m` not be of the form `C b * hˡ` for any `ℓ > 1`
-dividing `e`. If `q ≥ (2 e (m + 3))²`, then
-`q / e - m - (e - 1) · 2 (2 m + 3) √q ≤ #{x : f(x) ^ c = 1}`. The hypothesis `f ≠ 0` follows from
-the one on `f` when `e > 1`, and is needed when `e = 1`. -/
+/-- *Stepanov's lower bound.* Let {lean}`F` be a finite field with $`q` elements, let
+$`e \mid q - 1` and $`c = (q - 1) / e`, and let $`f \ne 0` of degree $`m` not be of the form
+$`C(b) \cdot h^l` for any $`\mathcal{l} > 1` dividing {lean}`e`. If $`q \ge (2 e (m + 3))^2`, then
+$`q / e - m - (e - 1) \cdot 2 (2 m + 3) \sqrt{q} \le \#\{x : f(x)^c = 1\}`. The hypothesis
+$`f \ne 0` follows from the one on {lean}`f` when $`e > 1`, and is needed when $`e = 1`. -/
 theorem le_card_filter_pow_eq_one {e : ℕ} (he : e ∣ Nat.card F - 1) {f : F[X]} (hf0 : f ≠ 0)
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ e → f ≠ C b * h ^ ℓ)
     (hq : (2 * e * (f.natDegree + 3)) ^ 2 ≤ Nat.card F) :
@@ -314,8 +326,9 @@ theorem le_card_filter_pow_eq_one {e : ℕ} (he : e ∣ Nat.card F - 1) {f : F[X
   have hqe : ((e : ℝ) - 1) * (q / e) = q - q / e := by field_simp
   nlinarith
 
-/-- If `0 ≤ Z ≤ m` and `q / e - m - (e - 1) B ≤ X ≤ q / e + B` with `B = 2 (2 m + 3) √q`, then
-`|Z + e X - q| ≤ (5 m + 6) d² √q` for every `d ≥ e ≥ 1`. -/
+/-- If $`0 \le Z \le m` and $`q / e - m - (e - 1) B \le X \le q / e + B` with
+$`B = 2 (2 m + 3) \sqrt{q}`, then $`|Z + e X - q| \le (5 m + 6) d^2 \sqrt{q}` for every
+$`d \ge e \ge 1`. -/
 private theorem abs_add_mul_sub_le {q e d m : ℕ} {Z X : ℝ} (he0 : 0 < e) (hle : e ≤ d)
     (hq : 1 ≤ q) (hZ0 : 0 ≤ Z) (hZr : Z ≤ m) (hup : X ≤ q / e + 2 * (2 * m + 3) * √q)
     (hlow : q / e - m - (e - 1) * (2 * (2 * m + 3) * √q) ≤ X) :
@@ -372,10 +385,10 @@ private theorem abs_add_mul_sub_le_of_small {q e d m : ℕ} {Z X : ℝ}
     _ = (2 * (m : ℝ) + 6) * e ^ 2 * √q := by ring
     _ ≤ (5 * m + 6) * d ^ 2 * √q := by gcongr; norm_num
 
-/-- **Stepanov's bound for `y ^ d = f(x)`.** Let `F` be a field of order `q`, let
-`d ≠ 0`, and let `f` have degree `m`. If `f` is not a scalar multiple of an `ℓ`-th power for
-any `ℓ > 1` dividing `gcd(q - 1, d)`, then the number of pairs `(x, y) ∈ F²` satisfying
-`y ^ d = f(x)` differs from `q` by at most `(5m + 6)d²√q`. -/
+/-- *Stepanov's bound for $`y^d = f(x)`.* Let {lean}`F` be a field of order $`q`, let $`d \ne 0`,
+and let {lean}`f` have degree $`m`. If {lean}`f` is not a scalar multiple of an $`\mathcal{l}`-th
+power for any $`\mathcal{l} > 1` dividing $`\gcd(q - 1, d)`, then the number of pairs
+$`(x, y) \in F^2` satisfying $`y^d = f(x)` differs from $`q` by at most $`(5m + 6)d^2\sqrt{q}`. -/
 theorem abs_card_filter_pow_eq_eval_sub_le {d : ℕ} (hd : d ≠ 0) {f : F[X]}
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ (Nat.card F - 1).gcd d →
       f ≠ C b * h ^ ℓ) :
@@ -415,11 +428,12 @@ theorem abs_card_filter_pow_eq_eval_sub_le {d : ℕ} (hd : d ≠ 0) {f : F[X]}
   generalize ((#{x | f.eval x ^ ((q - 1) / e) = 1} : ℕ) : ℝ) = X at hup hlow ⊢
   exact abs_add_mul_sub_le he0 hle hq1.le hZ0 hZr hup hlow
 
-/-- **Stepanov's bound over extensions.** Let `E` be a field of order `q` containing `K`,
-let `d ≠ 0`, and let `f ∈ K[X]` have degree `m`. Suppose that over `K`, `f` is not a scalar
-multiple of an `ℓ`-th power for any `ℓ > 1` dividing `gcd(q - 1, d)`. Then the number of
-solutions to `y ^ d = f(x)` in `E²` differs from `q` by at most `(5m + 6)d²√q`. Excluding all
-nontrivial divisors of `d` gives the bound uniformly over finite fields containing `K`. -/
+/-- *Stepanov's bound over extensions.* Let {lean}`E` be a field of order $`q` containing {lean}`K`,
+let $`d \ne 0`, and let $`f \in K[X]` have degree $`m`. Suppose that over {lean}`K`, {lean}`f` is
+not a scalar multiple of an $`\mathcal{l}`-th power for any $`\mathcal{l} > 1` dividing
+$`\gcd(q - 1, d)`. Then the number of solutions to $`y^d = f(x)` in $`E^2` differs from $`q` by at
+most $`(5m + 6)d^2\sqrt{q}`. Excluding all nontrivial divisors of {lean}`d` gives the bound
+uniformly over finite fields containing {lean}`K`. -/
 theorem abs_card_filter_pow_eq_eval_map_sub_le {K : Type*} [Field K] {d : ℕ}
     (hd : d ≠ 0) {f : K[X]} (E : Type*) [Field E] [Fintype E] [DecidableEq E] [Algebra K E]
     (hf : ∀ (b : K) (h : K[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ (Nat.card E - 1).gcd d →

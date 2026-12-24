@@ -9,19 +9,24 @@ public import TauCeti.Geometry.Manifold.Degree.HairyBall
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 public import TauCeti.Topology.VectorBundle.GrassmannBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: the Grassmann bundle `G_1(S²)` of the round sphere
+# Check: the Grassmann bundle $`G_1(S^2)` of the round sphere
 
-Let `S²` be the unit sphere of `ℝ³` with its round metric (`TauCeti.instRiemannianBundleSphere`).
-Its bundle of tangent lines `G_1(S²)` is compact (`compactSpace_grassmannBundle_sphere`): the base
-`S²` is compact and the projection `G_1(S²) → S²` is proper
-(`TauCeti.grassmannBundle.isProperMap_proj`). This holds although the tangent bundle `TS²` is not
-trivial: it has no nowhere-vanishing continuous section
-(`not_exists_continuous_section_ne_zero`, by the hairy ball theorem
-`TauCeti.exists_eq_zero_of_continuous_section`), so no linear trivialization of `TS²` is defined
-on all of `S²` (`not_exists_trivialization_baseSet_eq_univ`). Compactness of `G_1(S²)` comes from
-properness, not from a product structure.
+Let $`S^2` be the unit sphere of $`\mathbb{R}^3` with its round metric
+({name}`TauCeti.instRiemannianBundleSphere`). Its bundle of tangent lines $`G_1(S^2)` is compact
+({forward (full := TauCeti.Examples.GrassmannBundleSphere.compactSpace_grassmannBundle_sphere)}`compactSpace_grassmannBundle_sphere`):
+the base $`S^2` is compact and the projection $`G_1(S^2) \to S^2` is proper
+({name}`TauCeti.grassmannBundle.isProperMap_proj`). This holds although the tangent bundle $`TS^2`
+is not trivial: it has no nowhere-vanishing continuous section
+({forward (full := TauCeti.Examples.GrassmannBundleSphere.not_exists_continuous_section_ne_zero)}`not_exists_continuous_section_ne_zero`,
+by the hairy ball theorem {name}`TauCeti.exists_eq_zero_of_continuous_section`), so no linear
+trivialization of $`TS^2` is defined on all of $`S^2`
+({forward (full := TauCeti.Examples.GrassmannBundleSphere.not_exists_trivialization_baseSet_eq_univ)}`not_exists_trivialization_baseSet_eq_univ`).
+Compactness of $`G_1(S^2)` comes from properness, not from a product structure.
 -/
 
 public section
@@ -35,14 +40,14 @@ namespace TauCeti.Examples.GrassmannBundleSphere
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- **`G_1(S²)` is compact.** The bundle of tangent lines of the round sphere is compact, since
-`S²` is compact and the projection to `S²` is proper. -/
+/-- *$`G_1(S^2)` is compact.* The bundle of tangent lines of the round sphere is compact, since
+$`S^2` is compact and the projection to $`S^2` is proper. -/
 theorem compactSpace_grassmannBundle_sphere :
     CompactSpace (grassmannBundle (EuclideanSpace ℝ (Fin 2))
       (fun x : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ↦ TangentSpace (𝓡 2) x) 1) :=
   inferInstance
 
-/-- **`TS²` has no nowhere-vanishing continuous section** (the hairy ball theorem). -/
+/-- *$`TS^2` has no nowhere-vanishing continuous section* (the hairy ball theorem). -/
 theorem not_exists_continuous_section_ne_zero :
     ¬ ∃ V : (x : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → TangentSpace (𝓡 2) x,
       Continuous (fun x ↦
@@ -52,8 +57,8 @@ theorem not_exists_continuous_section_ne_zero :
   obtain ⟨x, hx⟩ := exists_eq_zero_of_continuous_section (n := 2) even_two hV
   exact hne x hx
 
-/-- **`TS²` is not trivial.** No linear trivialization of the tangent bundle of `S²` has all of
-`S²` as its base set: it would give a nowhere-vanishing continuous section. -/
+/-- *$`TS^2` is not trivial.* No linear trivialization of the tangent bundle of $`S^2` has all of
+$`S^2` as its base set: it would give a nowhere-vanishing continuous section. -/
 theorem not_exists_trivialization_baseSet_eq_univ :
     ¬ ∃ (e : Trivialization (EuclideanSpace ℝ (Fin 2))
         (π (EuclideanSpace ℝ (Fin 2))

@@ -7,48 +7,54 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.WildInertia
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tame quotient of a place
 
-Let `F' / F` be an extension of fields, `k` a subfield of `F`, and `P` a place of `F' / k`.  The
-inertia group `G_0(P)` acts on the valuation ring `𝒪_P`, a discrete valuation ring, and the
-ramification groups of `P` are the generic local-ring ramification groups of this action
-(`TauCeti.Place.ramificationGroup_def`).  So the **tame character** of `P` is the generic
-`TauCeti.IsLocalRing.tameCharacter (P.integers.decompositionSubgroup F) P.integers`, which sends
-`σ` to the value at `P` of the unit `σ t / t` for any uniformizer `t`, and its kernel contains
-`G_1(P)`.
+Let $`F' / F` be an extension of fields, $`k` a subfield of $`F`, and $`P` a place of $`F' / k`. The
+inertia group $`G_0(P)` acts on the valuation ring $`\mathcal{O}_P`, a discrete valuation ring, and
+the ramification groups of $`P` are the generic local-ring ramification groups of this action
+({name}`TauCeti.Place.ramificationGroup_def`). So the *tame character* of $`P` is the generic
+{name}`TauCeti.IsLocalRing.tameCharacter` of the decomposition group
+({name}`ValuationSubring.decompositionSubgroup`) of $`\mathcal{O}_P` over $`F` acting on
+$`\mathcal{O}_P`, which sends
+$`\sigma` to the value at $`P` of the unit $`\sigma t / t` for any uniformizer $`t`, and its kernel
+contains $`G_1(P)`.
 
-The decomposition group fixes the valuation ring `𝒪_{P ∩ F}` of the place below `P`
-(`TauCeti.Place.instSMulCommClassIntegers`).  When the residue extension
-`F'_P / F_{P ∩ F}` is separable, the generic uniformizer criterion therefore applies: an element of
-`G_0(P)` lies in `G_1(P)` exactly when it fixes a uniformizer modulo `𝔪_P²`, the kernel of the tame
-character is exactly `G_1(P)`, and `G_0(P) / G_1(P)` embeds in the multiplicative group of the
-residue field.  When the inertia group is finite, `G_0(P) / G_1(P)` is then **cyclic of order prime
-to the residue characteristic** `p`.  Since `G_1(P)` is a `p`-group
-(`TauCeti.Place.isPGroup_ramificationGroup_succ`), the place has no wild inertia exactly when `p`
-does not divide `|G_0(P)|`, which in a finite Galois extension is the ramification index.
+The decomposition group fixes the valuation ring $`\mathcal{O}_{P \cap F}` of the place below $`P`
+({name}`TauCeti.Place.instSMulCommClassIntegers`). When the residue extension $`F'_P / F_{P \cap F}`
+is separable, the generic uniformizer criterion therefore applies: an element of $`G_0(P)` lies in
+$`G_1(P)` exactly when it fixes a uniformizer modulo $`\mathfrak{m}_P^2`, the kernel of the tame
+character is exactly $`G_1(P)`, and $`G_0(P) / G_1(P)` embeds in the multiplicative group of the
+residue field. When the inertia group is finite, $`G_0(P) / G_1(P)` is then *cyclic of order prime
+to the residue characteristic* $`p`. Since $`G_1(P)` is a $`p`-group
+({name}`TauCeti.Place.isPGroup_ramificationGroup_succ`), the place has no wild inertia exactly when
+$`p` does not divide $`|G_0(P)|`, which in a finite Galois extension is the ramification index.
 
 This is part of Stichtenoth, Proposition 3.8.5, which is stated over a perfect constant field, so
 that all residue fields are perfect; here the only hypothesis is that the residue extension is
-separable.  Without it the kernel of the tame character can be strictly larger than `G_1(P)`.
+separable.  Without it the kernel of the tame character can be strictly larger than $`G_1(P)`.
 
 ## Main results
 
-* `TauCeti.Place.mem_ramificationGroup_one_iff`: for a separable residue extension, an element of
-  `G_0(P)` lies in `G_1(P)` exactly when it fixes a uniformizer modulo `𝔪_P²`.
-* `TauCeti.Place.isCyclic_quotient_ramificationGroup_one` and
-  `TauCeti.Place.not_dvd_index_ramificationGroup_one`: for finite inertia and a separable residue
-  extension, **`G_0(P) / G_1(P)` is cyclic of order prime to the residue characteristic**.
-* `TauCeti.Place.ramificationGroup_one_eq_bot_iff_not_dvd_card_ramificationGroup_zero`: for finite
-  inertia and a separable residue extension, the first
-  ramification group is trivial exactly when the residue characteristic does not divide the order
-  of the inertia group, and `TauCeti.Place.ramificationGroup_one_eq_bot_iff_not_dvd_ramificationIdx`
-  its form for a finite Galois extension: **no wild inertia exactly in the tame case**.
+* {forward}`TauCeti.Place.mem_ramificationGroup_one_iff`: for a separable residue extension, an
+  element of $`G_0(P)` lies in $`G_1(P)` exactly when it fixes a uniformizer modulo
+  $`\mathfrak{m}_P^2`.
+* {forward}`TauCeti.Place.isCyclic_quotient_ramificationGroup_one` and
+  {forward}`TauCeti.Place.not_dvd_index_ramificationGroup_one`: for finite inertia and a separable
+  residue extension, *$`G_0(P) / G_1(P)` is cyclic of order prime to the residue characteristic*.
+* {forward}`TauCeti.Place.ramificationGroup_one_eq_bot_iff_not_dvd_card_ramificationGroup_zero`: for
+  finite inertia and a separable residue extension, the first ramification group is trivial exactly
+  when the residue characteristic does not divide the order of the inertia group, and
+  {forward}`TauCeti.Place.ramificationGroup_one_eq_bot_iff_not_dvd_ramificationIdx` its form for a
+  finite Galois extension: *no wild inertia exactly in the tame case*.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.8.5.
 -/
 
@@ -68,10 +74,10 @@ section Separable
 
 variable (F) [Algebra.IsIntegral F F'] (P : Place k F') {t : F'}
 
-/-- **Membership in the first ramification group is decided at a uniformizer**, when the residue
-extension is separable (Stichtenoth, Proposition 3.8.5): an element of `G_0(P)` lies in `G_1(P)`
-exactly when it fixes `t` modulo `𝔪_P²`. This is the case of the valuation ring `𝒪_P` of
-`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem`. -/
+/-- *Membership in the first ramification group is decided at a uniformizer*, when the residue
+extension is separable (Stichtenoth, Proposition 3.8.5): an element of $`G_0(P)` lies in $`G_1(P)`
+exactly when it fixes {lean}`t` modulo $`\mathfrak{m}_P^2`. This is the case of the valuation ring
+$`\mathcal{O}_P` of {name}`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_smul_sub_mem`. -/
 theorem mem_ramificationGroup_one_iff
     [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField] (ht : P.ord t = 1)
     {g : P.integers.decompositionSubgroup F} (hg : g ∈ ramificationGroup F P 0) :
@@ -85,10 +91,10 @@ theorem mem_ramificationGroup_one_iff
     ValuationSubring.coe_decompositionSubgroup_smul]
   norm_num
 
-/-- **The tame quotient `G_0(P) / G_1(P)` is cyclic** when the inertia group is finite and the
+/-- *The tame quotient $`G_0(P) / G_1(P)` is cyclic* when the inertia group is finite and the
 residue extension is separable (Stichtenoth, Proposition 3.8.5): it embeds in the multiplicative
 group of the residue field, whose finite subgroups are cyclic. This is the case of the valuation
-ring `𝒪_P` of `TauCeti.IsLocalRing.isCyclic_ramificationGroupGraded_zero`. -/
+ring $`\mathcal{O}_P` of {name}`TauCeti.IsLocalRing.isCyclic_ramificationGroupGraded_zero`. -/
 theorem isCyclic_quotient_ramificationGroup_one
     [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField]
     [Finite (ramificationGroup F P 0)] :
@@ -104,10 +110,10 @@ theorem isCyclic_quotient_ramificationGroup_one
     exact IsLocalRing.isCyclic_ramificationGroupGraded_zero (P.restrict k F).integers
   exact key _ _ (ramificationGroup_def F P 0) (ramificationGroup_def F P 1)
 
-/-- **The index of `G_1(P)` in `G_0(P)` is prime to the residue characteristic `p`**, when the
+/-- *The index of $`G_1(P)` in $`G_0(P)` is prime to the residue characteristic {lean}`p`*, when the
 inertia group is finite and the residue extension is separable (Stichtenoth, Proposition 3.8.5).
-This is the case of the valuation ring `𝒪_P` of
-`TauCeti.IsLocalRing.not_dvd_index_ramificationGroup_one`. -/
+This is the case of the valuation ring $`\mathcal{O}_P` of
+{name}`TauCeti.IsLocalRing.not_dvd_index_ramificationGroup_one`. -/
 theorem not_dvd_index_ramificationGroup_one (p : ℕ) [CharP P.ResidueField p]
     [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField]
     [Finite (ramificationGroup F P 0)] :
@@ -117,9 +123,10 @@ theorem not_dvd_index_ramificationGroup_one (p : ℕ) [CharP P.ResidueField p]
   rw [ramificationGroup_def, ramificationGroup_def]
   exact IsLocalRing.not_dvd_index_ramificationGroup_one (P.restrict k F).integers p
 
-/-- **A place has no wild inertia exactly when the residue characteristic `p` does not divide the
-order of its inertia group**, when that group is finite and the residue extension is separable:
-`G_1(P)` is a `p`-group (`TauCeti.Place.isPGroup_ramificationGroup_succ`) of index prime to `p`. -/
+/-- *A place has no wild inertia exactly when the residue characteristic {lean}`p` does not divide
+the order of its inertia group*, when that group is finite and the residue extension is separable:
+$`G_1(P)` is a {lean}`p`-group ({name}`TauCeti.Place.isPGroup_ramificationGroup_succ`) of index
+prime to {lean}`p`. -/
 theorem ramificationGroup_one_eq_bot_iff_not_dvd_card_ramificationGroup_zero (p : ℕ)
     [Fact p.Prime] [CharP P.ResidueField p]
     [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField]
@@ -135,9 +142,9 @@ section Galois
 
 variable (F) [FiniteDimensional F F'] [IsGalois F F'] (P : Place k F')
 
-/-- **A place of a finite Galois extension is tamely ramified exactly when it has no wild
-inertia**, when the residue extension is separable: the first ramification group is trivial if and
-only if the residue characteristic `p` does not divide the ramification index. -/
+/-- *A place of a finite Galois extension is tamely ramified exactly when it has no wild
+inertia*, when the residue extension is separable: the first ramification group is trivial if and
+only if the residue characteristic {lean}`p` does not divide the ramification index. -/
 theorem ramificationGroup_one_eq_bot_iff_not_dvd_ramificationIdx (p : ℕ) [Fact p.Prime]
     [CharP P.ResidueField p]
     [Algebra.IsSeparable (P.restrict k F).ResidueField P.ResidueField] :

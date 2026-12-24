@@ -14,42 +14,52 @@ import TauCeti.Analysis.Normed.Field.WithAbs
 import TauCeti.Analysis.Normed.Ring.DualNumber
 import TauCeti.RingTheory.PowerSeries.CoeffProd
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Schwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples and counterexamples for Schwarz contraction of power series
 
 These examples exercise the two-radii Gauss-norm contraction and the characteristic-zero unit-disc
-coefficient and evaluation bounds in `TauCeti.RingTheory.PowerSeries.Weierstrass.Schwarz`:
+coefficient and evaluation bounds in {module}`TauCeti.RingTheory.PowerSeries.Weierstrass.Schwarz`:
 
-* **Sharpness over `ℚ_[p]`.** For `f = (X - 1) ^ S` over `ℚ_[p]` and any outer radius `r > 1`,
-  `‖coeff k f‖ * r ^ k ≤ r ^ S` for all `k` and the iterated formal derivatives of order `j < S`
-  vanish at `1`. Both `PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` and
-  `PowerSeries.norm_ofScalarsSum_le_of_ofScalarsSum_iterate_derivative_eq_zero` give the bound
-  `r ^ S * (r ^ S)⁻¹ = 1`, which is attained at `k = 0` and at `x = 0`.
-* **Non-restricted boundary series over `ℚ_[p]`.** The series
-  `f = (X - 1) * ∑ p ^ n X ^ n` over `ℚ_[p]` satisfies `‖coeff (n + 1) f‖ * p ^ (n + 1) = p` for
-  every `n`, so it is *not* restricted at the outer radius `r = p` and restricted-series Schwarz
-  bounds such as `PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod` do not apply at
-  `r = p`. Its weighted coefficients are nevertheless bounded by `M = p`, it vanishes at `1`, and
-  `PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` yields the sharp bound
-  `‖coeff k f‖ ≤ 1` for all `k`.
-* **Necessity of `‖a‖ ≤ 1`.** Over `ℚ_[p]` at radius `r = p > 1`, the polynomial `f = X - p⁻¹` has
-  `‖coeff k f‖ * p ^ k ≤ p` for all `k` and vanishes at `a = p⁻¹`, which lies outside the unit disc
-  (`‖p⁻¹‖ = p > 1`); its constant coefficient has norm `p > 1 = p * (p ^ 1)⁻¹`.
-* **Trivial valuation: non-`NontriviallyNormedField` witness and necessity of `[CharZero K]`.**
-  Equipping a field `F` with `AbsoluteValue.trivial` gives a complete ultrametric `NormedField`
-  whose norms lie in `{0, 1}`, so it is never nontrivially normed. Taking `F = ℚ` exercises
-  `PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` outside
-  `NontriviallyNormedField`. Taking `F = ZMod p` (`p` prime), the polynomial `f = X ^ p - 1`
-  vanishes at `1` and has `(d⁄dX)^[j] f = 0` for every `j ≥ 1`, so all formal derivatives of order
-  `< p + 1` vanish at `1`, yet at `r = 2` (`M = 2 ^ p`) we have
-  `‖coeff 0 f‖ = 1 > 2⁻¹ = 2 ^ p * (2 ^ (p + 1))⁻¹`; meanwhile `(D⁽ᵖ⁾ f)(1) = 1 ≠ 0` and the
-  Hasse-derivative contraction `PowerSeries.HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow_sum`
-  applies in characteristic `p` with multiplicity `p`.
-* **Integral domains vs. zero divisors.** Over `ℤ_[p]` (a non-field domain), two-radii Gauss-norm
-  contraction applies directly; over `MaxDualNumber ℚ_[p]` (`ε ^ 2 = 0`, `‖ε‖ = 1`), the monomial
-  `ε X` vanishes at both `0` and `ε` in the unit disc yet `‖ε X‖₁ = 1 > 2 * (1 / 2) ^ 2`, showing
-  `[NoZeroDivisors R]` is necessary.
+* *Sharpness over $`\mathbb{Q}_p`.* For $`f = (X - 1)^S` over $`\mathbb{Q}_p` and any outer radius
+  $`r > 1`, $`\|\operatorname{coeff}(k, f)\| \cdot r^k \le r^S` for all $`k` and the iterated formal
+  derivatives of order $`j < S` vanish at $`1`. Both
+  {name}`PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` and
+  {name}`PowerSeries.norm_ofScalarsSum_le_of_ofScalarsSum_iterate_derivative_eq_zero` give the bound
+  $`r^S \cdot (r^S)^{-1} = 1`, which is attained at $`k = 0` and at $`x = 0`.
+* *Non-restricted boundary series over $`\mathbb{Q}_p`.* The series
+  $`f = (X - 1) \cdot \sum_n p^n X^n` over $`\mathbb{Q}_p` satisfies
+  $`\|\operatorname{coeff}(n + 1, f)\| \cdot p^{n+1} = p` for every $`n`, so it is _not_ restricted
+  at the outer radius $`r = p` and restricted-series Schwarz bounds such as
+  {name}`PowerSeries.IsRestricted.norm_evalAt_le_gaussNorm_mul_prod` do not apply at $`r = p`. Its
+  weighted coefficients are nevertheless bounded by $`M = p`, it vanishes at $`1`, and
+  {name}`PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` yields the sharp
+  bound $`\|\operatorname{coeff}(k, f)\| \le 1` for all $`k`.
+* *Necessity of $`\|a\| \le 1`.* Over $`\mathbb{Q}_p` at radius $`r = p > 1`, the polynomial
+  $`f = X - p^{-1}` has $`\|\operatorname{coeff}(k, f)\| \cdot p^k \le p` for all $`k` and vanishes
+  at $`a = p^{-1}`, which lies outside the unit disc ($`\|p^{-1}\| = p > 1`); its constant
+  coefficient has norm $`p > 1 = p \cdot (p^1)^{-1}`.
+* *Trivial valuation: non-{name}`NontriviallyNormedField` witness and necessity of the
+  {name}`CharZero` hypothesis.*
+  Equipping a field $`F` with {name}`AbsoluteValue.trivial` gives a complete ultrametric
+  {name}`NormedField` whose norms lie in $`\{0, 1\}`, so it is never nontrivially normed. Taking
+  $`F = \mathbb{Q}` exercises
+  {name}`PowerSeries.norm_coeff_le_of_ofScalarsSum_iterate_derivative_eq_zero` outside
+  {name}`NontriviallyNormedField`. Taking {forward_lean}`F = ZMod p` ($`p` prime), the polynomial
+  $`f = X^p - 1` vanishes at $`1` and has $`(d/dX)^{[j]} f = 0` for every $`j \ge 1`, so all formal
+  derivatives of order $`< p + 1` vanish at $`1`, yet at $`r = 2` ($`M = 2^p`) we have
+  $`\|\operatorname{coeff}(0, f)\| = 1 > 2^{-1} = 2^p \cdot (2^{p+1})^{-1}`; meanwhile
+  $`(D^{(p)} f)(1) = 1 \ne 0` and the Hasse-derivative contraction
+  {name}`PowerSeries.HasGaussNorm.gaussNorm_le_gaussNorm_mul_div_pow_sum` applies in characteristic
+  $`p` with multiplicity $`p`.
+* *Integral domains vs. zero divisors.* Over $`\mathbb{Z}_p` (a non-field domain), two-radii
+  Gauss-norm contraction applies directly; over $`\operatorname{MaxDualNumber}(\mathbb{Q}_p)`
+  ($`\varepsilon^2 = 0`, $`\|\varepsilon\| = 1`), the monomial $`\varepsilon X` vanishes at both
+  $`0` and $`\varepsilon` in the unit disc yet $`\|\varepsilon X\|_1 = 1 > 2 \cdot (1/2)^2`, showing
+  {name}`NoZeroDivisors` for $`R` is necessary.
 -/
 
 open PowerSeries TauCeti.PowerSeries TauCeti.MaxDualNumber

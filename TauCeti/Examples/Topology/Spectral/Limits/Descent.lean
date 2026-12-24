@@ -8,6 +8,8 @@ module
 import TauCeti.Topology.Spectral.Limits.Descent
 import Mathlib.Topology.Category.Profinite.Product
 
+set_option doc.verso true
+
 /-!
 # Finite-coordinate descent in Cantor space
 
@@ -15,7 +17,7 @@ Constructible subsets of the Boolean product depend on finitely many coordinates
 particular this applies to every clopen subset of Cantor space. The open complement of a
 point does not depend on finitely many coordinates and is not compact.
 
-The finite-coordinate presentation is Mathlib's `Profinite.indexCone_isLimit`, applied to
+The finite-coordinate presentation is Mathlib's {name}`Profinite.indexCone_isLimit`, applied to
 the whole Boolean product; the descent statement exercises the spectral-limit API.
 -/
 

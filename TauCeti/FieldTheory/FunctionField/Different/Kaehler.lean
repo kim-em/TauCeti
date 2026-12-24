@@ -8,30 +8,37 @@ module
 public import TauCeti.FieldTheory.FunctionField.Different.Completion
 public import TauCeti.RingTheory.FittingIdeal.Basic
 import TauCeti.RingTheory.DedekindDomain.Different.Kaehler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kähler different of a place with separable residue field
 
-Let `F' / F` be a finite separable extension of function fields and `P'` a place of `F'` over
-`P = P'.restrict k F`. The Kähler different of the completed extension `𝒪̂_{P'} / 𝒪̂_P` is the
-zeroth Fitting ideal of `Ω[𝒪̂_{P'}⁄𝒪̂_P]`, the completed local form of the ramification ideal
-sheaf `TauCeti.AlgebraicGeometry.ramificationIdealSheaf` of a finite map of curves.
+Let $`F' / F` be a finite separable extension of function fields and $`P'` a place of $`F'` over
+$`P` {name}`TauCeti.Place.restrict` of $`P'` to $`k` and $`F`. The Kähler different of the completed
+extension $`\hat{\mathcal{O}}_{P'} / \hat{\mathcal{O}}_P` is the zeroth Fitting ideal of
+$`\Omega_{\hat{\mathcal{O}}_{P'}/\hat{\mathcal{O}}_P}`, the completed local form of the ramification
+ideal sheaf
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Differentials.Ramification")}`TauCeti.AlgebraicGeometry.ramificationIdealSheaf`
+of a finite map of curves.
 
-When the residue extension at `P'` is separable, the completed extension is monogenic, and the
-Kähler different is `𝔪̂_{P'} ^ d(P' ∣ P)`, with `d(P' ∣ P)` the exponent of the trace-dual
-different. Only the residue extension at `P'` is assumed separable: the constant fields are
-arbitrary, and other places of `F'` may be wildly ramified or have inseparable residue
+When the residue extension at $`P'` is separable, the completed extension is monogenic, and the
+Kähler different is $`\hat{\mathfrak{m}}_{P'}^d(P' \mid P)`, with $`d(P' \mid P)` the exponent of
+the trace-dual different. Only the residue extension at $`P'` is assumed separable: the constant
+fields are arbitrary, and other places of $`F'` may be wildly ramified or have inseparable residue
 extensions.
 
 ## Main results
 
-* `TauCeti.Place.fittingIdeal_kaehlerDifferential_completionIntegers_eq_maximalIdeal_pow`:
-  `Fitt₀(Ω[𝒪̂_{P'}⁄𝒪̂_P]) = 𝔪̂_{P'} ^ d(P' ∣ P)` when the residue extension is separable.
+* {forward}`TauCeti.Place.fittingIdeal_kaehlerDifferential_completionIntegers_eq_maximalIdeal_pow`:
+  $`\operatorname{Fitt}_0(\Omega_{\hat{\mathcal{O}}_{P'}/\hat{\mathcal{O}}_P}) = \hat{\mathfrak{m}}_{P'}^{d(P' \mid P)}`
+  when the residue extension is separable.
 
 ## References
 
 * [Stacks Project, Tag 0BVH](https://stacks.math.columbia.edu/tag/0BVH): the Kähler different.
-* J.-P. Serre, *Local Fields*, Chapter III, §6, Corollary 2 of Proposition 11 and Proposition 12.
+* J.-P. Serre, _Local Fields_, Chapter III, §6, Corollary 2 of Proposition 11 and Proposition 12.
 -/
 
 public section
@@ -45,10 +52,11 @@ variable {k k' F F' : Type*} [Field k] [Field k'] [Field F] [Field F']
   [IsScalarTower k k' F'] [IsScalarTower k F F']
   [FiniteDimensional F F'] [Algebra.IsSeparable F F']
 
-/-- **The Kähler different at a place with separable residue field.** If the residue extension at
-`P'` over `P = P'.restrict k F` is separable, the zeroth Fitting ideal of the differentials of the
-completed valuation ring `𝒪̂_{P'}` over `𝒪̂_P` is `𝔪̂_{P'} ^ d(P' ∣ P)`, the trace-dual different
-of `P'`. -/
+/-- *The Kähler different at a place with separable residue field.* If the residue extension at
+{lean}`P'` over $`P` {name}`TauCeti.Place.restrict` of $`P'` to $`k` and $`F` is separable, the
+zeroth Fitting ideal of the differentials of the completed valuation ring $`\hat{\mathcal{O}}_{P'}`
+over $`\hat{\mathcal{O}}_P` is $`\hat{\mathfrak{m}}_{P'}^d(P' \mid P)`, the trace-dual different of
+{lean}`P'`. -/
 theorem fittingIdeal_kaehlerDifferential_completionIntegers_eq_maximalIdeal_pow (P' : Place k' F')
     [Algebra.IsSeparable (P'.restrict k F).ResidueField P'.ResidueField] :
     letI := (P'.restrict k F).completionIntegersExtensionAlgebra P' rfl

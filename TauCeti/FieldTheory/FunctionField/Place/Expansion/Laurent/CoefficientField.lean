@@ -8,67 +8,75 @@ module
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.CoefficientField
 public import TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Basic
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions over the residue field, and residues at places with separable residue field
 
-Let `P` be a place of `F / k` and let `t` be a uniformizer of the completion `F̂_P`. Through any
-coefficient field `s` of the completed valuation ring, the identification of `𝒪̂_P` with
-`F_P[[T]]` (`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`) extends to fraction
-fields: `F̂_P` is the Laurent-series field `F_P((T))`, with `t` sent to `T` and the valuation of
-`P` sent to the `T`-adic valuation. This holds at every place, but when `F_P` is inseparable over
-`k` there may be no `k`-linear coefficient field, and then no `k`-linear expansion.
+Let $`P` be a place of $`F / k` and let $`t` be a uniformizer of the completion $`\hat{F}_P`.
+Through any coefficient field $`s` of the completed valuation ring, the identification of
+$`\hat{\mathcal{O}}_P` with $`F_P[[T]]`
+({name}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`) extends to fraction fields:
+$`\hat{F}_P` is the Laurent-series field $`F_P((T))`, with $`t` sent to $`T` and the valuation of
+$`P` sent to the $`T`-adic valuation. This holds at every place, but when $`F_P` is inseparable over
+$`k` there may be no $`k`-linear coefficient field, and then no $`k`-linear expansion.
 
-Now let `F_P` be separable over `k`, and let `t ∈ F` have order one at `P`. The coefficient
-field over `k` gives the `k`-linear identification
-(`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`), and its extension to fraction
-fields identifies the completion of `F` at `P` with `F_P((T))` over `k`. Every function `z ∈ F`
-therefore has a Laurent expansion `∑ aᵢ tⁱ` with coefficients `aᵢ ∈ F_P`, and its coefficient of
-`t⁻¹` is the residue `res_{P,t}(z) ∈ F_P`. Composing with the trace of `F_P / k` gives a
-`k`-valued residue, the form in which residues at places of arbitrary degree enter the residue
-theorem and the comparison of Weil differentials with differentials.
+Now let $`F_P` be separable over $`k`, and let $`t \in F` have order one at $`P`. The coefficient
+field over $`k` gives the $`k`-linear identification
+({name}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`), and its extension to
+fraction fields identifies the completion of $`F` at $`P` with $`F_P((T))` over $`k`. Every function
+$`z \in F` therefore has a Laurent expansion $`\sum a_i t^i` with coefficients $`a_i \in F_P`, and
+its coefficient of $`t^{-1}` is the residue $`\operatorname{res}_{P,t}(z) \in F_P`. Composing with
+the trace of $`F_P / k` gives a $`k`-valued residue, the form in which residues at places of
+arbitrary degree enter the residue theorem and the comparison of Weil differentials with
+differentials.
 
-At a rational place the coefficient field is `k` itself, and these expansions and residues are
-the ones of `TauCeti.Place.laurentSeriesExpansion` and `TauCeti.Place.residue`, read in `F_P`
-(`TauCeti.Place.residueResidueField_eq_algebraMap_residue`); the trace of the residue is then the
-residue (`TauCeti.Place.traceResidue_eq_residue`).
+At a rational place the coefficient field is $`k` itself, and these expansions and residues are the
+ones of {name}`TauCeti.Place.laurentSeriesExpansion` and {name}`TauCeti.Place.residue`, read in
+$`F_P` ({forward}`TauCeti.Place.residueResidueField_eq_algebraMap_residue`); the trace of the
+residue is then the residue ({forward}`TauCeti.Place.traceResidue_eq_residue`).
 
 ## Main definitions
 
-* `TauCeti.Place.completionEquivLaurentSeriesOfSection`: through a coefficient field, the
-  completion at any place is `F_P((T))`.
-* `TauCeti.Place.completionEquivLaurentSeriesResidueField`: the completion at `P` is `F_P((T))`.
-* `TauCeti.Place.laurentSeriesExpansionResidueField`: the Laurent expansion of functions at `P`
-  in `t`, with coefficients in `F_P`.
-* `TauCeti.Place.residueResidueField`: the residue `res_{P,t} : F → F_P`, the coefficient of
-  `t⁻¹`.
-* `TauCeti.Place.traceResidue`: the `k`-valued residue `Tr_{F_P/k} ∘ res_{P,t}`.
-* `TauCeti.Place.traceResidue_mul_inv_uniformizer`: for an integral numerator `u`, the
-  `k`-valued residue of `u / t` is the trace of its value at `P`.
+* {forward}`TauCeti.Place.completionEquivLaurentSeriesOfSection`: through a coefficient field, the
+  completion at any place is $`F_P((T))`.
+* {forward}`TauCeti.Place.completionEquivLaurentSeriesResidueField`: the completion at $`P` is
+  $`F_P((T))`.
+* {forward}`TauCeti.Place.laurentSeriesExpansionResidueField`: the Laurent expansion of functions at
+  $`P` in $`t`, with coefficients in $`F_P`.
+* {forward}`TauCeti.Place.residueResidueField`: the residue $`\operatorname{res}_{P,t} : F \to F_P`,
+  the coefficient of $`t^{-1}`.
+* {forward}`TauCeti.Place.traceResidue`: the $`k`-valued residue
+  $`\operatorname{Tr}_{F_P/k} \circ \operatorname{res}_{P,t}`.
+* {forward}`TauCeti.Place.traceResidue_mul_inv_uniformizer`: for an integral numerator $`u`, the
+  $`k`-valued residue of $`u / t` is the trace of its value at $`P`.
 
 ## Main results
 
-* `TauCeti.Place.exists_completion_ringEquiv_laurentSeries`: at every place, separable residue
-  field or not, `F̂_P` is isomorphic to `F_P((T))` by a valuation-preserving ring isomorphism.
-* `TauCeti.Place.mem_filtration_iff_le_order_powerSeriesExpansionResidueField`: a regular
-  function vanishes to order `n` exactly when its expansion has order at least `n`.
-* `TauCeti.Place.exists_trunc_powerSeriesExpansionResidueField_eq`: every power series over
-  `F_P` is the expansion of a regular function up to any prescribed order.
-* `TauCeti.Place.valuation_laurentSeriesExpansionResidueField`: Laurent expansion carries the
-  valuation of `P` to the `T`-adic valuation.
-* `TauCeti.Place.coeff_zero_laurentSeriesExpansionResidueField`: the constant coefficient of a
-  function regular at `P` is its value at `P`.
-* `TauCeti.Place.residueResidueField_mul_inv_uniformizer`: `res_{P,t}(u / t) = u(P)` for `u`
-  regular at `P`.
-* `TauCeti.Place.residueResidueField_eq_algebraMap_residue` and
-  `TauCeti.Place.traceResidue_eq_residue`: at a rational place these residues are the residue
-  `TauCeti.Place.residue` with coefficients in `k`.
+* {forward}`TauCeti.Place.exists_completion_ringEquiv_laurentSeries`: at every place, separable
+  residue field or not, $`\hat{F}_P` is isomorphic to $`F_P((T))` by a valuation-preserving ring
+  isomorphism.
+* {forward}`TauCeti.Place.mem_filtration_iff_le_order_powerSeriesExpansionResidueField`: a regular
+  function vanishes to order $`n` exactly when its expansion has order at least $`n`.
+* {forward}`TauCeti.Place.exists_trunc_powerSeriesExpansionResidueField_eq`: every power series over
+  $`F_P` is the expansion of a regular function up to any prescribed order.
+* {forward}`TauCeti.Place.valuation_laurentSeriesExpansionResidueField`: Laurent expansion carries
+  the valuation of $`P` to the $`T`-adic valuation.
+* {forward}`TauCeti.Place.coeff_zero_laurentSeriesExpansionResidueField`: the constant coefficient
+  of a function regular at $`P` is its value at $`P`.
+* {forward}`TauCeti.Place.residueResidueField_mul_inv_uniformizer`:
+  $`\operatorname{res}_{P,t}(u / t) = u(P)` for $`u` regular at $`P`.
+* {forward}`TauCeti.Place.residueResidueField_eq_algebraMap_residue` and
+  {forward}`TauCeti.Place.traceResidue_eq_residue`: at a rational place these residues are the
+  residue {name}`TauCeti.Place.residue` with coefficients in $`k`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section IV.2, Definition 4.2.8, and Remark 4.3.7.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter II, §4.
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter II, §4.
 -/
 
 public section
@@ -87,11 +95,11 @@ variable (s : P.ResidueField →+* P.completionPlace.integers)
   (hs : ∀ a, IsLocalRing.residue P.completionPlace.integers (s a) = P.residueFieldEquivCompletion a)
   {t : P.Completion} (ht : P.completionPlace.ord t = 1)
 
-/-- **The completion at a place is `F_P((T))`.** Given a coefficient field `s` of the completed
-valuation ring, a ring embedding of the residue field `F_P` lifting it, a uniformizer `t` of the
-completion identifies it with the Laurent-series field over the residue field, sending `t` to
-`T`; this is the fraction-field extension of
-`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`. -/
+/-- *The completion at a place is $`F_P((T))`.* Given a coefficient field {lean}`s` of the completed
+valuation ring, a ring embedding of the residue field $`F_P` lifting it, a uniformizer {lean}`t` of
+the completion identifies it with the Laurent-series field over the residue field, sending {lean}`t`
+to $`T`; this is the fraction-field extension of
+{name}`TauCeti.Place.completionIntegersEquivPowerSeriesOfSection`. -/
 noncomputable def completionEquivLaurentSeriesOfSection :
     P.Completion ≃+* LaurentSeries P.ResidueField :=
   IsFractionRing.ringEquivOfRingEquiv (P.completionIntegersEquivPowerSeriesOfSection s hs ht)
@@ -115,7 +123,7 @@ theorem exists_powerSeries_eq_completionEquivLaurentSeriesOfSection_iff_mem_inte
   P.exists_powerSeries_eq_iff_mem_integers
     (P.completionEquivLaurentSeriesOfSection_apply_integer s hs ht) z
 
-/-- The uniformizer expands as the Laurent variable `T`. -/
+/-- The uniformizer expands as the Laurent variable $`T`. -/
 @[simp]
 theorem completionEquivLaurentSeriesOfSection_uniformizer :
     P.completionEquivLaurentSeriesOfSection s hs ht t = HahnSeries.single 1 1 := by
@@ -140,10 +148,12 @@ theorem valuation_completionEquivLaurentSeriesOfSection (x : P.Completion) :
 
 end OfSection
 
-/-- **At every place the completion is `F_P((T))`**, separable residue field or not: some
-isomorphism of the completion with the Laurent-series field over the residue field carries the
-valuation of `P` to the `T`-adic valuation. When `F_P` is inseparable over `k` there may be no
-`k`-linear such isomorphism (`TauCeti.Place.isEmpty_completion_algEquiv_laurentSeries`). -/
+/-- *At every place the completion is $`F_P((T))`*, separable residue field or not: some isomorphism
+of the completion with the Laurent-series field over the residue field carries the valuation of
+{lean}`P` to the $`T`-adic valuation. When $`F_P` is inseparable over {lean}`k` there may be no
+{lean}`k`-linear such isomorphism
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Completion.InseparableResidueField")}`TauCeti.Place.isEmpty_completion_algEquiv_laurentSeries`).
+-/
 theorem exists_completion_ringEquiv_laurentSeries :
     ∃ e : P.Completion ≃+* LaurentSeries P.ResidueField,
       ∀ x, Valued.v (e x) = P.completionPlace.valuation x := by
@@ -160,10 +170,10 @@ section Completion
 
 variable {t : P.Completion} (ht : P.completionPlace.ord t = 1)
 
-/-- **The completion at a place with separable residue field is `F_P((T))`.** A uniformizer `t`
-of the completion identifies it with the Laurent-series field over the residue field, sending `t`
-to `T`; this is the fraction-field extension of
-`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`. -/
+/-- *The completion at a place with separable residue field is $`F_P((T))`.* A uniformizer {lean}`t`
+of the completion identifies it with the Laurent-series field over the residue field, sending
+{lean}`t` to $`T`; this is the fraction-field extension of
+{name}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`. -/
 noncomputable def completionEquivLaurentSeriesResidueField :
     P.Completion ≃ₐ[k] LaurentSeries P.ResidueField :=
   -- The `k`-action on `F_P((T))` in the statement is the one instance search finds, while the
@@ -208,7 +218,7 @@ theorem exists_powerSeries_eq_completionEquivLaurentSeriesResidueField_iff_mem_i
     (e' := (P.completionEquivLaurentSeriesResidueField ht).toRingEquiv)
     (P.completionEquivLaurentSeriesResidueField_apply_integer ht) z
 
-/-- The uniformizer expands as the Laurent variable `T`. -/
+/-- The uniformizer expands as the Laurent variable $`T`. -/
 @[simp]
 theorem completionEquivLaurentSeriesResidueField_uniformizer :
     P.completionEquivLaurentSeriesResidueField ht t = HahnSeries.single 1 1 := by
@@ -244,8 +254,8 @@ end Completion
 variable {t : F} (ht : P.ord t = 1)
 
 /-- The power-series expansion of a function regular at a place with separable residue field in a
-chosen uniformizer `t`, with coefficients in the residue field: the image of the function under
-completion and `TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`. -/
+chosen uniformizer {lean}`t`, with coefficients in the residue field: the image of the function
+under completion and {name}`TauCeti.Place.completionIntegersEquivPowerSeriesResidueField`. -/
 noncomputable def powerSeriesExpansionResidueField : P.integers →ₐ[k] PowerSeries P.ResidueField :=
   (P.completionIntegersEquivPowerSeriesResidueField
     (t := P.completionEmbedding t) (by rwa [ord_completionEmbedding])).toAlgHom.comp
@@ -259,8 +269,8 @@ theorem powerSeriesExpansionResidueField_apply (x : P.integers) :
         (t := P.completionEmbedding t) (by rwa [ord_completionEmbedding])
         (P.completionIntegersEmbedding x) := (rfl)
 
-/-- The constant coefficient of the power-series expansion of a function regular at `P` is its
-value at `P`. -/
+/-- The constant coefficient of the power-series expansion of a function regular at {lean}`P` is its
+value at {lean}`P`. -/
 @[simp]
 theorem constantCoeff_powerSeriesExpansionResidueField (x : P.integers) :
     PowerSeries.constantCoeff (P.powerSeriesExpansionResidueField ht x) =
@@ -268,16 +278,16 @@ theorem constantCoeff_powerSeriesExpansionResidueField (x : P.integers) :
   P.constantCoeff_completionIntegersEquivPowerSeriesResidueField_completionIntegersEmbedding
     (by rwa [ord_completionEmbedding]) x
 
-/-- A function regular at `P` vanishes to order at least `n` exactly when its power-series
-expansion has order at least `n`. -/
+/-- A function regular at {lean}`P` vanishes to order at least {lean}`n` exactly when its
+power-series expansion has order at least {lean}`n`. -/
 theorem mem_filtration_iff_le_order_powerSeriesExpansionResidueField (n : ℕ) (x : P.integers) :
     (x : F) ∈ P.filtration n ↔ (n : ℕ∞) ≤ (P.powerSeriesExpansionResidueField ht x).order := by
   rw [powerSeriesExpansionResidueField_apply,
     ← mem_filtration_iff_le_order_completionIntegersEquivPowerSeriesResidueField,
     completionIntegersEmbedding_apply, completionEmbedding_mem_filtration_iff]
 
-/-- A function regular at `P` vanishes to order at least `n` exactly when its power-series
-expansion has vanishing `n`-truncation. -/
+/-- A function regular at {lean}`P` vanishes to order at least {lean}`n` exactly when its
+power-series expansion has vanishing {lean}`n`-truncation. -/
 theorem trunc_powerSeriesExpansionResidueField_eq_zero_iff (n : ℕ) (x : P.integers) :
     PowerSeries.trunc n (P.powerSeriesExpansionResidueField ht x) = 0 ↔
       (x : F) ∈ P.filtration n := by
@@ -294,8 +304,8 @@ theorem powerSeriesExpansionResidueField_uniformizer :
     (t := P.completionEmbedding t) (by rwa [ord_completionEmbedding]) using 2
   exact Subtype.ext (completionIntegersEmbedding_apply _ _)
 
-/-- **Expansions are onto modulo `Tⁿ`**: every power series over the residue field agrees with
-the expansion of some function regular at `P` up to order `n`. -/
+/-- *Expansions are onto modulo $`T^n`*: every power series over the residue field agrees with
+the expansion of some function regular at {lean}`P` up to order {lean}`n`. -/
 theorem exists_trunc_powerSeriesExpansionResidueField_eq (g : PowerSeries P.ResidueField)
     (n : ℕ) : ∃ x : P.integers,
       PowerSeries.trunc n (P.powerSeriesExpansionResidueField ht x) = PowerSeries.trunc n g := by
@@ -319,8 +329,8 @@ theorem exists_trunc_powerSeriesExpansionResidueField_eq (g : PowerSeries P.Resi
   · rfl
 
 /-- The Laurent expansion of a function at a place with separable residue field in a chosen
-uniformizer `t`, with coefficients in the residue field: the image of the function under
-completion and `TauCeti.Place.completionEquivLaurentSeriesResidueField`. -/
+uniformizer {lean}`t`, with coefficients in the residue field: the image of the function under
+completion and {name}`TauCeti.Place.completionEquivLaurentSeriesResidueField`. -/
 noncomputable def laurentSeriesExpansionResidueField : F →ₐ[k] LaurentSeries P.ResidueField :=
   -- `completionEquivLaurentSeriesResidueField` is linear for the `k`-action found by instance
   -- search on `F_P((T))`, so it is not an `AlgHom` without a proof.
@@ -340,7 +350,7 @@ theorem laurentSeriesExpansionResidueField_apply (z : F) :
         (t := P.completionEmbedding t) (by rwa [ord_completionEmbedding])
         (P.completionEmbedding z) := (rfl)
 
-/-- The Laurent expansion of a function regular at `P` is its power-series expansion. -/
+/-- The Laurent expansion of a function regular at {lean}`P` is its power-series expansion. -/
 @[simp]
 theorem laurentSeriesExpansionResidueField_coe (x : P.integers) :
     P.laurentSeriesExpansionResidueField ht x =
@@ -357,13 +367,13 @@ theorem laurentSeriesExpansionResidueField_zpow_uniformizer (n : ℤ) :
     completionEquivLaurentSeriesResidueField_uniformizer]
   exact (RatFunc.single_zpow n).symm
 
-/-- The chosen uniformizer expands as the Laurent variable `T`. -/
+/-- The chosen uniformizer expands as the Laurent variable $`T`. -/
 @[simp]
 theorem laurentSeriesExpansionResidueField_uniformizer :
     P.laurentSeriesExpansionResidueField ht t = HahnSeries.single 1 1 := by
   simpa using P.laurentSeriesExpansionResidueField_zpow_uniformizer ht 1
 
-/-- Laurent expansion carries the valuation of `P` to the `T`-adic valuation. -/
+/-- Laurent expansion carries the valuation of {lean}`P` to the $`T`-adic valuation. -/
 @[simp]
 theorem valuation_laurentSeriesExpansionResidueField (z : F) :
     Valued.v (P.laurentSeriesExpansionResidueField ht z) = P.valuation z := by
@@ -371,15 +381,15 @@ theorem valuation_laurentSeriesExpansionResidueField (z : F) :
     valuation_completionEquivLaurentSeriesResidueField, completionPlace_valuation,
     valuation_completionEmbedding]
 
-/-- A function vanishing to order at least `m` has no Laurent coefficients below `m`. -/
+/-- A function vanishing to order at least {lean}`m` has no Laurent coefficients below {lean}`m`. -/
 theorem coeff_laurentSeriesExpansionResidueField_eq_zero_of_mem_filtration {m : ℤ} {z : F}
     (hz : z ∈ P.filtration m) {i : ℤ} (hi : i < m) :
     (P.laurentSeriesExpansionResidueField ht z).coeff i = 0 := by
   apply LaurentSeries.coeff_zero_of_lt_valuation P.ResidueField _ hi
   rwa [valuation_laurentSeriesExpansionResidueField, ← mem_filtration_iff]
 
-/-- The Laurent coefficients below `m` depend only on the function modulo the `m`-th order
-filtration. -/
+/-- The Laurent coefficients below {lean}`m` depend only on the function modulo the {lean}`m`-th
+order filtration. -/
 theorem coeff_laurentSeriesExpansionResidueField_eq_of_sub_mem_filtration {m : ℤ} {z w : F}
     (h : z - w ∈ P.filtration m) {i : ℤ} (hi : i < m) :
     (P.laurentSeriesExpansionResidueField ht z).coeff i =
@@ -387,7 +397,7 @@ theorem coeff_laurentSeriesExpansionResidueField_eq_of_sub_mem_filtration {m : �
   have h0 := P.coeff_laurentSeriesExpansionResidueField_eq_zero_of_mem_filtration ht h hi
   rwa [map_sub, HahnSeries.coeff_sub, sub_eq_zero] at h0
 
-/-- Multiplying by `t ^ n` to make a function integral shifts its Laurent coefficients onto the
+/-- Multiplying by $`t^n` to make a function integral shifts its Laurent coefficients onto the
 coefficients of the power-series expansion of the product. -/
 theorem coeff_laurentSeriesExpansionResidueField_eq_coeff_powerSeriesExpansionResidueField
     (n : ℤ) {z : F} (hz : t ^ n * z ∈ P.integers) (i : ℕ) :
@@ -397,8 +407,8 @@ theorem coeff_laurentSeriesExpansionResidueField_eq_coeff_powerSeriesExpansionRe
     map_mul, laurentSeriesExpansionResidueField_zpow_uniformizer, HahnSeries.coeff_single_mul,
     one_mul]
 
-/-- The constant coefficient of the Laurent expansion of a function regular at `P` is its value
-at `P`. -/
+/-- The constant coefficient of the Laurent expansion of a function regular at {lean}`P` is its
+value at {lean}`P`. -/
 theorem coeff_zero_laurentSeriesExpansionResidueField (x : P.integers) :
     (P.laurentSeriesExpansionResidueField ht x).coeff 0 = IsLocalRing.residue P.integers x := by
   rw [laurentSeriesExpansionResidueField_coe, ← Nat.cast_zero,
@@ -407,16 +417,16 @@ theorem coeff_zero_laurentSeriesExpansionResidueField (x : P.integers) :
 
 /-! ### Residues -/
 
-/-- The residue `res_{P,t}` of a function at a place with separable residue field with respect to
-a chosen uniformizer: the coefficient of `t⁻¹` in its Laurent expansion, an element of the
-residue field `F_P` (Stichtenoth, Definition 4.2.8). It is `k`-linear. -/
+/-- The residue $`\operatorname{res}_{P,t}` of a function at a place with separable residue field
+with respect to a chosen uniformizer: the coefficient of $`t^{-1}` in its Laurent expansion, an
+element of the residue field $`F_P` (Stichtenoth, Definition 4.2.8). It is {lean}`k`-linear. -/
 noncomputable def residueResidueField : F →ₗ[k] P.ResidueField where
   toFun z := (P.laurentSeriesExpansionResidueField ht z).coeff (-1)
   map_add' z w := by rw [map_add, HahnSeries.coeff_add]
   map_smul' c z := by
     simp [Algebra.smul_def, HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply]
 
-/-- The residue is the coefficient of `T⁻¹` in the Laurent expansion. -/
+/-- The residue is the coefficient of $`T^{-1}` in the Laurent expansion. -/
 theorem residueResidueField_apply (z : F) :
     P.residueResidueField ht z = (P.laurentSeriesExpansionResidueField ht z).coeff (-1) := (rfl)
 
@@ -444,8 +454,8 @@ theorem residueResidueField_zpow_uniformizer (n : ℤ) :
 theorem residueResidueField_inv_uniformizer : P.residueResidueField ht t⁻¹ = 1 := by
   simpa using P.residueResidueField_zpow_uniformizer ht (-1)
 
-/-- If `t ^ (n + 1) * z` is integral, the residue of `z` is the degree-`n` coefficient of the
-power-series expansion of `t ^ (n + 1) * z`. -/
+/-- If $`t^{n + 1} \cdot z` is integral, the residue of {lean}`z` is the degree-{lean}`n`
+coefficient of the power-series expansion of $`t^{n + 1} \cdot z`. -/
 theorem residueResidueField_eq_coeff_powerSeriesExpansionResidueField (n : ℕ) {z : F}
     (hz : t ^ (n + 1) * z ∈ P.integers) :
     P.residueResidueField ht z =
@@ -457,7 +467,8 @@ theorem residueResidueField_eq_coeff_powerSeriesExpansionResidueField (n : ℕ) 
   congr 1
   omega
 
-/-- **The residue of `u / t` is the value of `u` at `P`** for a function `u` regular at `P`. -/
+/-- *The residue of $`u / t` is the value of {lean}`u` at {lean}`P`* for a function {lean}`u`
+regular at {lean}`P`. -/
 @[simp]
 theorem residueResidueField_mul_inv_uniformizer (u : P.integers) :
     P.residueResidueField ht (u * t⁻¹) = IsLocalRing.residue P.integers u := by
@@ -473,26 +484,29 @@ theorem residueResidueField_mul_inv_uniformizer (u : P.integers) :
   rw [P.residueResidueField_eq_coeff_powerSeriesExpansionResidueField ht 0 hmem, hsub,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_powerSeriesExpansionResidueField]
 
-/-- The `k`-valued residue at a place with separable residue field: the trace from `F_P` to `k`
-of the residue `res_{P,t}` (Stichtenoth, Remark 4.3.7).
+/-- The {lean}`k`-valued residue at a place with separable residue field: the trace from $`F_P` to
+{lean}`k` of the residue $`\operatorname{res}_{P,t}` (Stichtenoth, Remark 4.3.7).
 
-This is the classical residue-field trace precisely when `Module.Finite k P.ResidueField`, which
-`TauCeti.Place.finiteDimensional_residueField` supplies for every place of a function field.
-Absent that, `Algebra.trace` is the junk value `0` (`Algebra.trace_eq_zero_of_not_exists_basis`),
-the convention `TauCeti.Place.normResidue` and `TauCeti.Place.degree` follow as well. -/
+This is the classical residue-field trace precisely when {lean}`Module.Finite k P.ResidueField`,
+which
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Degree")}`TauCeti.Place.finiteDimensional_residueField`
+supplies for every place of a function field. Absent that, {name}`Algebra.trace` is the junk value
+$`0` ({name}`Algebra.trace_eq_zero_of_not_exists_basis`), the convention
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Residue")}`TauCeti.Place.normResidue` and
+{name}`TauCeti.Place.degree` follow as well. -/
 -- Finiteness is documented rather than assumed: `Algebra.trace` consumes no such argument, so a
 -- hypothesis here would be unused, which `unusedArguments` rejects.
 noncomputable def traceResidue : F →ₗ[k] k :=
   (Algebra.trace k P.ResidueField).comp (P.residueResidueField ht)
 
-/-- The `k`-valued residue is the trace of the residue. -/
+/-- The {lean}`k`-valued residue is the trace of the residue. -/
 theorem traceResidue_apply (z : F) :
     P.traceResidue ht z = Algebra.trace k P.ResidueField (P.residueResidueField ht z) := (rfl)
 
-/-- **The trace residue of `u / t` is the trace of the value of `u` at `P`**, for a function `u`
-regular at `P`. This is the `k`-valued form of
-`TauCeti.Place.residueResidueField_mul_inv_uniformizer`, used when local components are expressed
-as trace residues at places with nontrivial residue field. -/
+/-- *The trace residue of $`u / t` is the trace of the value of {lean}`u` at {lean}`P`*, for a
+function {lean}`u` regular at {lean}`P`. This is the {lean}`k`-valued form of
+{name}`TauCeti.Place.residueResidueField_mul_inv_uniformizer`, used when local components are
+expressed as trace residues at places with nontrivial residue field. -/
 theorem traceResidue_mul_inv_uniformizer (u : P.integers) :
     P.traceResidue ht (u * t⁻¹) =
       Algebra.trace k P.ResidueField (IsLocalRing.residue P.integers u) := by
@@ -504,8 +518,8 @@ section Rational
 
 variable (hP : P.degree = 1)
 
-/-- **At a rational place, the power-series expansion in the residue field is the power-series
-expansion over `k`**, read in `F_P`. -/
+/-- *At a rational place, the power-series expansion in the residue field is the power-series
+expansion over {lean}`k`*, read in $`F_P`. -/
 theorem powerSeriesExpansionResidueField_eq_map (x : P.integers) :
     P.powerSeriesExpansionResidueField ht x =
       PowerSeries.map (algebraMap k P.ResidueField) (P.powerSeriesExpansion hP ht x) := by
@@ -517,8 +531,8 @@ theorem powerSeriesExpansionResidueField_eq_map (x : P.integers) :
   rw [AlgEquiv.symm_apply_apply] at h
   simpa only [PowerSeries.coeff_map, AlgHom.commutes, coe_algebraMap_constants] using h
 
-/-- **At a rational place, Laurent coefficients in the residue field are the Laurent coefficients
-over `k`**, read in `F_P`. -/
+/-- *At a rational place, Laurent coefficients in the residue field are the Laurent coefficients
+over {lean}`k`*, read in $`F_P`. -/
 theorem coeff_laurentSeriesExpansionResidueField_eq_algebraMap (z : F) (n : ℤ) :
     (P.laurentSeriesExpansionResidueField ht z).coeff n =
       algebraMap k P.ResidueField ((P.laurentSeriesExpansion hP ht z).coeff n) := by
@@ -533,14 +547,14 @@ theorem coeff_laurentSeriesExpansionResidueField_eq_algebraMap (z : F) (n : ℤ)
     P.coeff_laurentSeriesExpansion_eq_coeff_powerSeriesExpansion hP ht _ hz,
     P.powerSeriesExpansionResidueField_eq_map ht hP, PowerSeries.coeff_map]
 
-/-- **At a rational place the residue in the residue field is the residue over `k`**, read in
-`F_P`. -/
+/-- *At a rational place the residue in the residue field is the residue over {lean}`k`*, read in
+$`F_P`. -/
 theorem residueResidueField_eq_algebraMap_residue (z : F) :
     P.residueResidueField ht z = algebraMap k P.ResidueField (P.residue hP ht z) := by
   rw [residueResidueField_apply, residue_apply,
     P.coeff_laurentSeriesExpansionResidueField_eq_algebraMap ht hP]
 
-/-- **At a rational place the `k`-valued residue is the residue over `k`.** -/
+/-- *At a rational place the {lean}`k`-valued residue is the residue over {lean}`k`.* -/
 theorem traceResidue_eq_residue (z : F) : P.traceResidue ht z = P.residue hP ht z := by
   rw [traceResidue_apply, P.residueResidueField_eq_algebraMap_residue ht hP,
     Algebra.trace_algebraMap, ← degree_eq_finrank, hP, one_smul]

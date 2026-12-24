@@ -12,61 +12,73 @@ import TauCeti.FieldTheory.RatFunc.TensorProduct
 import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.RingTheory.TensorProduct.Basic
 import TauCeti.RingTheory.TensorProduct.LiftEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor presentations over an extended parameter field
 
-Let `F' = F · K` be a linearly disjoint extension of constants of `F/k`, and let `C` be
-an intermediate field with `F/C` algebraic. Multiplication identifies
-`(C · K) ⊗[C] F` with `F'`, as algebras over `C · K`. More generally, for any external
-subfield `E` of `F` over `k` with `F/E` algebraic and any field `E'` with `E' = E · K`
-mapping compatibly into `F'`, multiplication gives an `E'`-algebra isomorphism
-`E' ⊗[E] F ≃ₐ[E'] F'` and transports `E`-bases of `F` to `E'`-bases of `F'`.
-In particular, when `F/k` is algebraic over `RatFunc k`, this presents `F'` (or any
-specified fraction field `Q` of `F ⊗[k] K`) as `RatFunc K ⊗[RatFunc k] F`, proves
-`[Q : RatFunc K] = [F : RatFunc k]`, shows that `RatFunc K ⊗[RatFunc k] F` is a domain
-whenever `F ⊗[k] K` is a domain (and a field when `F / RatFunc k` is moreover algebraic), and
-shows that `AlgHom.fractionRingTensorMap` acts as `id ⊗ g` for every `RatFunc k`-algebra map
-`g : F₁ →ₐ[RatFunc k] F₂`.
+Let $`F' = F \cdot K` be a linearly disjoint extension of constants of $`F/k`, and let $`C` be an
+intermediate field with $`F/C` algebraic. Multiplication identifies $`(C \cdot K) \otimes_{C} F`
+with $`F'`, as algebras over $`C \cdot K`. More generally, for any external subfield $`E` of $`F`
+over $`k` with $`F/E` algebraic and any field $`E'` with $`E' = E \cdot K` mapping compatibly into
+$`F'`, multiplication gives an $`E'`-algebra isomorphism
+$`E' \otimes_{E} F \simeq_{E'\text{-alg}} F'` and transports $`E`-bases of $`F` to $`E'`-bases of
+$`F'`. In particular, when $`F/k` is algebraic over $`\operatorname{RatFunc}(k)`, this presents
+$`F'` (or any specified fraction field $`Q` of $`F \otimes_{k} K`) as
+$`\operatorname{RatFunc}(K) \otimes_{\operatorname{RatFunc}(k)} F`, proves
+$`[Q : \operatorname{RatFunc}(K)] = [F : \operatorname{RatFunc}(k)]`, shows that
+$`\operatorname{RatFunc}(K) \otimes_{\operatorname{RatFunc}(k)} F` is a domain whenever
+$`F \otimes_{k} K` is a domain (and a field when $`F / \operatorname{RatFunc}(k)` is moreover
+algebraic), and shows that {name}`AlgHom.fractionRingTensorMap` acts as $`id \otimes g` for every
+$`\operatorname{RatFunc}(k)`-algebra map $`g` from $`F_1` to $`F_2`.
 
-The extension `K/k` can be transcendental. The original extension `F/C` (or `F/E`) need
+The extension $`K/k` can be transcendental. The original extension $`F/C` (or $`F/E`) need
 only be algebraic, and need not be separable or finite. It does not assert that the
-original tensor product `F ⊗[k] K` is itself a field.
+original tensor product $`F \otimes_{k} K` is itself a field.
 
-The construction uses `constantExtensionBasisOfLinearDisjoint` for basis transport
-and `AlgHom.liftEquiv_bijective_of_basis` (built from Mathlib's `Module.Basis.baseChange` and
-`AlgHom.liftEquiv`) for the tensor algebra.
+The construction uses {name}`TauCeti.constantExtensionBasisOfLinearDisjoint` for basis transport and
+{name}`AlgHom.liftEquiv_bijective_of_basis` (built from Mathlib's {name}`Module.Basis.baseChange`
+and {name}`AlgHom.liftEquiv`) for the tensor algebra.
 
 ## Main declarations
 
-* `TauCeti.constantExtensionParameterBasis`, `IntermediateField.fractionFieldParameterBasis`:
-  transport a `C`-basis of `F` to a `(C · K)`-basis of `F'`.
-* `TauCeti.constantExtensionTensorEquiv`, `IntermediateField.fractionFieldParameterEquiv`:
-  the `(C · K)`-algebra isomorphism `(C · K) ⊗[C] F ≃ₐ[C · K] F'`.
-* `TauCeti.constantExtensionTowerBasis`, `TauCeti.constantExtensionTowerTensorEquiv`,
-  `TauCeti.finrank_eq_of_linearDisjoint_tower`: external-base counterparts `E' ⊗[E] F ≃ₐ[E'] F'`
-  and `[F' : E'] = [F : E]`.
-* `TauCeti.fractionFieldTowerBasis`, `TauCeti.fractionFieldTowerTensorEquiv`,
-  `TauCeti.finrank_fractionRing_tensorProduct_eq`,
-  `TauCeti.isField_tensorProduct_of_isFractionRing_tensorProduct`: specialization to specified
-  fraction fields `Q₁` of `E ⊗[k] K` and `Q₂` of `F ⊗[k] K`, together with naturality
-  (`TauCeti.fractionRingTowerAlgHom`,
-  `TauCeti.fractionRingTensorMap_fractionFieldTowerTensorEquiv`).
-* `TauCeti.constantExtensionRatFuncTensorEquiv`: the `RatFunc K`-algebra isomorphism
-  `RatFunc K ⊗[RatFunc k] F ≃ₐ[RatFunc K] F'` for a linearly disjoint compositum `F' = F · K`.
-* `TauCeti.isDomain_ratFunc_tensorProduct_of_linearDisjoint`,
-  `TauCeti.isDomain_ratFunc_tensorProduct_of_isDomain_tensorProduct`: `RatFunc K ⊗[RatFunc k] F`
-  is a domain, without algebraicity of `F / RatFunc k`.
-* `TauCeti.ratFuncFractionFieldBasis`, `TauCeti.ratFuncFractionFieldTensorEquiv`,
-  `TauCeti.isField_ratFunc_tensorProduct`,
-  `TauCeti.isFractionRing_ratFunc_tensorProduct_tensorProduct`, `TauCeti.ratFuncFractionRingAlgHom`,
-  `TauCeti.fractionRingTensorMap_ratFuncFractionFieldTensorEquiv`: rational-parameter
-  specializations for `E = RatFunc k` and `Q₁ = RatFunc K`.
+* {forward}`TauCeti.constantExtensionParameterBasis`,
+  {forward}`IntermediateField.fractionFieldParameterBasis`: transport a $`C`-basis of $`F` to a
+  $`(C \cdot K)`-basis of $`F'`.
+* {forward}`TauCeti.constantExtensionTensorEquiv`,
+  {forward}`IntermediateField.fractionFieldParameterEquiv`: the $`(C \cdot K)`-algebra isomorphism
+  $`(C \cdot K) \otimes_{C} F \simeq_{(C \cdot K)\text{-alg}} F'`.
+* {forward}`TauCeti.constantExtensionTowerBasis`,
+  {forward}`TauCeti.constantExtensionTowerTensorEquiv`,
+  {forward}`TauCeti.finrank_eq_of_linearDisjoint_tower`: external-base counterparts
+  $`E' \otimes_{E} F \simeq_{E'\text{-alg}} F'` and $`[F' : E'] = [F : E]`.
+* {forward}`TauCeti.fractionFieldTowerBasis`, {forward}`TauCeti.fractionFieldTowerTensorEquiv`,
+  {forward}`TauCeti.finrank_fractionRing_tensorProduct_eq`,
+  {forward}`TauCeti.isField_tensorProduct_of_isFractionRing_tensorProduct`: specialization to
+  specified fraction fields $`Q_1` of $`E \otimes_{k} K` and $`Q_2` of $`F \otimes_{k} K`, together
+  with naturality ({forward}`TauCeti.fractionRingTowerAlgHom`,
+  {forward}`TauCeti.fractionRingTensorMap_fractionFieldTowerTensorEquiv`).
+* {forward}`TauCeti.constantExtensionRatFuncTensorEquiv`: the $`\operatorname{RatFunc}(K)`-algebra
+  isomorphism
+  $`\operatorname{RatFunc}(K) \otimes_{\operatorname{RatFunc}(k)} F \simeq_{\operatorname{RatFunc}(K)\text{-alg}} F'`
+  for a linearly disjoint compositum $`F' = F \cdot K`.
+* {forward}`TauCeti.isDomain_ratFunc_tensorProduct_of_linearDisjoint`,
+  {forward}`TauCeti.isDomain_ratFunc_tensorProduct_of_isDomain_tensorProduct`:
+  $`\operatorname{RatFunc}(K) \otimes_{\operatorname{RatFunc}(k)} F` is a domain, without
+  algebraicity of $`F / \operatorname{RatFunc}(k)`.
+* {forward}`TauCeti.ratFuncFractionFieldBasis`, {forward}`TauCeti.ratFuncFractionFieldTensorEquiv`,
+  {forward}`TauCeti.isField_ratFunc_tensorProduct`,
+  {forward}`TauCeti.isFractionRing_ratFunc_tensorProduct_tensorProduct`,
+  {forward}`TauCeti.ratFuncFractionRingAlgHom`,
+  {forward}`TauCeti.fractionRingTensorMap_ratFuncFractionFieldTensorEquiv`: rational-parameter
+  specializations for $`E = \operatorname{RatFunc}(k)` and $`Q_1 = \operatorname{RatFunc}(K)`.
 
 ## References
 
-* S. Lang, *Algebra*, the theory of linearly disjoint field extensions.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6.
+* S. Lang, _Algebra_, the theory of linearly disjoint field extensions.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6.
 -/
 
 public section
@@ -81,8 +93,8 @@ variable {k K F F' : Type*} [Field k] [Field K] [Field F] [Field F']
   [Algebra k K] [Algebra k F] [Algebra k F'] [Algebra K F'] [Algebra F F']
   [IsScalarTower k K F'] [IsScalarTower k F F']
 
-/-- A `C`-basis of an algebraic extension `F/C` transported to a `(C · K)`-basis of the linearly
-disjoint constant compositum `F' = F · K`. -/
+/-- A {lean}`C`-basis of an algebraic extension $`F/C` transported to a $`(C \cdot K)`-basis of the
+linearly disjoint constant compositum $`F' = F \cdot K`. -/
 noncomputable def constantExtensionParameterBasis
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F K F' = ⊤) (C : IntermediateField k F)
@@ -92,7 +104,8 @@ noncomputable def constantExtensionParameterBasis
     (RingEquiv.subfieldCongr (constantCompositum_toSubfield_eq_adjoin_toSubfield C K F').symm)
     (fun _ _ ↦ rfl)
 
-/-- `TauCeti.constantExtensionParameterBasis` maps each index `i` to `algebraMap F F' (b i)`. -/
+/-- {name}`TauCeti.constantExtensionParameterBasis` maps each index {lean}`i` to
+{lean}`algebraMap F F' (b i)`. -/
 @[simp]
 theorem constantExtensionParameterBasis_apply
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -115,10 +128,10 @@ private theorem bijective_parameterLift
   exact AlgHom.liftEquiv_bijective_of_basis _ b (constantExtensionParameterBasis H h C b) fun i ↦
     (constantExtensionParameterBasis_apply H h C b i).trans (by simp)
 
-/-- **The tensor presentation over an extended intermediate field.** If `F' = F · K`
-linearly disjointly over `k`, and `F/C` is algebraic, multiplication gives an algebra
-isomorphism `(C · K) ⊗[C] F ≃ₐ[C · K] F'`. For a function field and `C = k(t)`,
-this presents the extended field as a finite algebra over `K(t)`. -/
+/-- *The tensor presentation over an extended intermediate field.* If $`F' = F \cdot K` linearly
+disjointly over {lean}`k`, and $`F/C` is algebraic, multiplication gives an algebra isomorphism
+$`(C \cdot K) \otimes_{C} F \simeq_{(C \cdot K)\text{-alg}} F'`. For a function field and
+$`C = k(t)`, this presents the extended field as a finite algebra over $`K(t)`. -/
 noncomputable def constantExtensionTensorEquiv
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F K F' = ⊤) (C : IntermediateField k F)
@@ -147,7 +160,8 @@ theorem constantExtensionTensorEquiv_symm_mul
   apply (constantExtensionTensorEquiv H h C).injective
   simp
 
-/-- On the enlarged intermediate field `C · K`, the inverse sends `a` to `a ⊗ₜ 1`. -/
+/-- On the enlarged intermediate field $`C \cdot K`, the inverse sends {lean}`a` to $`a \otimes 1`.
+-/
 @[simp]
 theorem constantExtensionTensorEquiv_symm_coe
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -156,7 +170,8 @@ theorem constantExtensionTensorEquiv_symm_coe
     (constantExtensionTensorEquiv H h C).symm (a : F') = a ⊗ₜ[C] 1 := by
   simpa using constantExtensionTensorEquiv_symm_mul H h C a 1
 
-/-- On the original field `F`, the inverse sends `algebraMap F F' f` to `1 ⊗ₜ f`. -/
+/-- On the original field {lean}`F`, the inverse sends {lean}`algebraMap F F' f` to $`1 \otimes f`.
+-/
 @[simp]
 theorem constantExtensionTensorEquiv_symm_algebraMap
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -175,8 +190,8 @@ variable {k K E E' F F' : Type*} [Field k] [Field K] [Field E] [Field E'] [Field
   [Algebra K E'] [Algebra E E'] [Algebra E' F'] [IsScalarTower K E' F']
 
 omit [Algebra k K] [Algebra k F'] [IsScalarTower k K F'] [IsScalarTower k F F'] in
-/-- When `E' = E · K` and `E → E' → F'` agrees with `E → F → F'`, the image of `E'` in `F'` has
-the same underlying subfield as `(image of E) · K`. -/
+/-- When $`E' = E \cdot K` and $`E \to E' \to F'` agrees with $`E \to F \to F'`, the image of
+{lean}`E'` in {lean}`F'` has the same underlying subfield as $`(\text{image of } E) \cdot K`. -/
 private theorem fieldRange_toSubfield_eq_constantCompositum
     (hE' : constantCompositum E K E' = ⊤)
     (hcomm : ∀ e : E, algebraMap E' F' (algebraMap E E' e) = algebraMap F F' (algebraMap E F e)) :
@@ -204,7 +219,8 @@ private theorem fieldRange_toSubfield_eq_constantCompositum
     · exact ⟨algebraMap K E' c, (IsScalarTower.algebraMap_apply K E' F' c).symm⟩
 
 omit [Algebra k K] [Algebra k F'] [IsScalarTower k K F'] [IsScalarTower k F F'] in
-/-- Ring isomorphism identifying `E'` with the compositum `(image of E) · K` inside `F'`. -/
+/-- Ring isomorphism identifying {lean}`E'` with the compositum $`(\text{image of } E) \cdot K`
+inside {lean}`F'`. -/
 private noncomputable def towerCompositumRingEquiv
     (hE' : constantCompositum E K E' = ⊤)
     (hcomm : ∀ e : E, algebraMap E' F' (algebraMap E E' e) = algebraMap F F' (algebraMap E F e)) :
@@ -213,9 +229,10 @@ private noncomputable def towerCompositumRingEquiv
     (RingEquiv.subfieldCongr (fieldRange_toSubfield_eq_constantCompositum hE' hcomm))
 
 omit [Algebra k K] [Algebra k F'] [IsScalarTower k K F'] [IsScalarTower k F F'] in
-/-- Coercing `towerCompositumRingEquiv` to `F'` recovers `algebraMap E' F'`: both
-`RingEquiv.subfieldCongr` (via `Equiv.subtypeEquivProp`) and `AlgHom.equivFieldRange` (whose
-forward map is `AlgHom.rangeRestrict`) preserve underlying `F'` values definitionally. -/
+/-- Coercing {name}`towerCompositumRingEquiv` to {lean}`F'` recovers {lean}`algebraMap E' F'`: both
+{name}`RingEquiv.subfieldCongr` (via {name}`Equiv.subtypeEquivProp`) and
+{name}`AlgHom.equivFieldRange` (whose forward map is {name}`AlgHom.rangeRestrict`) preserve
+underlying {lean}`F'` values definitionally. -/
 private theorem coe_towerCompositumRingEquiv_apply
     (hE' : constantCompositum E K E' = ⊤)
     (hcomm : ∀ e : E, algebraMap E' F' (algebraMap E E' e) = algebraMap F F' (algebraMap E F e))
@@ -223,8 +240,8 @@ private theorem coe_towerCompositumRingEquiv_apply
     (towerCompositumRingEquiv (k := k) hE' hcomm y : F') = algebraMap E' F' y :=
   rfl
 
-/-- Transport an `E`-basis of an algebraic extension `F/E` to an `E'`-basis of `F' = F · K` when
-`E' = E · K` maps compatibly into `F'`. -/
+/-- Transport an {lean}`E`-basis of an algebraic extension $`F/E` to an {lean}`E'`-basis of
+$`F' = F \cdot K` when $`E' = E \cdot K` maps compatibly into {lean}`F'`. -/
 noncomputable def constantExtensionTowerBasis [Algebra.IsAlgebraic E F]
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F K F' = ⊤) (hE' : constantCompositum E K E' = ⊤)
@@ -243,7 +260,7 @@ noncomputable def constantExtensionTowerBasis [Algebra.IsAlgebraic E F]
       obtain ⟨y, rfl⟩ := (towerCompositumRingEquiv (k := k) hE' hcomm).surjective a
       simp [Algebra.smul_def, coe_towerCompositumRingEquiv_apply]
 
-/-- `TauCeti.constantExtensionTowerBasis` sends `i` to `algebraMap F F' (b i)`. -/
+/-- {name}`TauCeti.constantExtensionTowerBasis` sends {lean}`i` to {lean}`algebraMap F F' (b i)`. -/
 @[simp]
 theorem constantExtensionTowerBasis_apply [Algebra.IsAlgebraic E F]
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -253,8 +270,8 @@ theorem constantExtensionTowerBasis_apply [Algebra.IsAlgebraic E F]
     constantExtensionTowerBasis H h hE' hcomm b i = algebraMap F F' (b i) := by
   simp [constantExtensionTowerBasis]
 
-/-- Linearly disjoint constant extension preserves the degree over any algebraic base field `E`:
-if `F' = F · K` and `E' = E · K` compatibly, then `[F' : E'] = [F : E]`. -/
+/-- Linearly disjoint constant extension preserves the degree over any algebraic base field
+{lean}`E`: if $`F' = F \cdot K` and $`E' = E \cdot K` compatibly, then $`[F' : E'] = [F : E]`. -/
 theorem finrank_eq_of_linearDisjoint_tower [Algebra.IsAlgebraic E F]
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F K F' = ⊤) (hE' : constantCompositum E K E' = ⊤)
@@ -264,9 +281,10 @@ theorem finrank_eq_of_linearDisjoint_tower [Algebra.IsAlgebraic E F]
   exact (Module.finrank_eq_nat_card_basis (constantExtensionTowerBasis H h hE' hcomm b)).trans
     (Module.finrank_eq_nat_card_basis b).symm
 
-/-- **External-base tensor presentation of a linearly disjoint constant extension.** If `F/E` is
-algebraic, `F' = F · K` linearly disjointly over `k`, and `E' = E · K` maps compatibly into `F'`,
-multiplication gives an `E'`-algebra isomorphism `E' ⊗[E] F ≃ₐ[E'] F'`. -/
+/-- *External-base tensor presentation of a linearly disjoint constant extension.* If $`F/E` is
+algebraic, $`F' = F \cdot K` linearly disjointly over {lean}`k`, and $`E' = E \cdot K` maps
+compatibly into {lean}`F'`, multiplication gives an {lean}`E'`-algebra isomorphism
+{lean}`E' ⊗[E] F ≃ₐ[E'] F'`. -/
 noncomputable def constantExtensionTowerTensorEquiv [Algebra.IsAlgebraic E F]
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F K F' = ⊤) (hE' : constantCompositum E K E' = ⊤)
@@ -293,7 +311,8 @@ noncomputable def constantExtensionTowerTensorEquiv [Algebra.IsAlgebraic E F]
       exact e.bijective
     exact hb
 
-/-- On pure tensors `constantExtensionTowerTensorEquiv` multiplies the two images in `F'`. -/
+/-- On pure tensors {name}`constantExtensionTowerTensorEquiv` multiplies the two images in
+{lean}`F'`. -/
 @[simp]
 theorem constantExtensionTowerTensorEquiv_tmul [Algebra.IsAlgebraic E F]
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -304,7 +323,7 @@ theorem constantExtensionTowerTensorEquiv_tmul [Algebra.IsAlgebraic E F]
       algebraMap E' F' a * algebraMap F F' f :=
   Algebra.smul_def a (algebraMap F F' f)
 
-/-- The inverse of `constantExtensionTowerTensorEquiv` sends a product of images to a pure
+/-- The inverse of {name}`constantExtensionTowerTensorEquiv` sends a product of images to a pure
 tensor. -/
 @[simp]
 theorem constantExtensionTowerTensorEquiv_symm_mul [Algebra.IsAlgebraic E F]
@@ -317,8 +336,8 @@ theorem constantExtensionTowerTensorEquiv_symm_mul [Algebra.IsAlgebraic E F]
   apply (constantExtensionTowerTensorEquiv H h hE' hcomm).injective
   simp
 
-/-- On `E'`, the inverse of `constantExtensionTowerTensorEquiv` sends `algebraMap E' F' a` to
-`a ⊗ₜ 1`. -/
+/-- On {lean}`E'`, the inverse of {name}`constantExtensionTowerTensorEquiv` sends
+{lean}`algebraMap E' F' a` to $`a \otimes 1`. -/
 theorem constantExtensionTowerTensorEquiv_symm_algebraMap_left [Algebra.IsAlgebraic E F]
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F K F' = ⊤) (hE' : constantCompositum E K E' = ⊤)
@@ -327,8 +346,8 @@ theorem constantExtensionTowerTensorEquiv_symm_algebraMap_left [Algebra.IsAlgebr
     (constantExtensionTowerTensorEquiv H h hE' hcomm).symm (algebraMap E' F' a) = a ⊗ₜ[E] 1 := by
   simp
 
-/-- On `F`, the inverse of `constantExtensionTowerTensorEquiv` sends `algebraMap F F' f` to
-`1 ⊗ₜ f`. -/
+/-- On {lean}`F`, the inverse of {name}`constantExtensionTowerTensorEquiv` sends
+{lean}`algebraMap F F' f` to $`1 \otimes f`. -/
 @[simp]
 theorem constantExtensionTowerTensorEquiv_symm_algebraMap_right [Algebra.IsAlgebraic E F]
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -348,8 +367,8 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 variable {k F F' : Type*} [Field k] [Field F] [Field F']
   [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 
-/-- Transport a `C`-basis of an algebraic extension `F/C` to a `(C · K)`-basis of any specified
-fraction field `F'` of `F ⊗[k] K`. -/
+/-- Transport a {lean}`C`-basis of an algebraic extension $`F/C` to a $`(C \cdot K)`-basis of any
+specified fraction field {lean}`F'` of $`F \otimes_{k} K`. -/
 noncomputable def _root_.IntermediateField.fractionFieldParameterBasis (C : IntermediateField k F)
     (K : Type*) [Field K] [Algebra k K] [Algebra K F'] [IsScalarTower k K F']
     [Algebra (F ⊗[k] K) F'] [IsScalarTower F (F ⊗[k] K) F']
@@ -359,7 +378,8 @@ noncomputable def _root_.IntermediateField.fractionFieldParameterBasis (C : Inte
   constantExtensionParameterBasis (linearDisjoint_of_isFractionRing_tensorProduct (k := k))
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k) (K := K)) C b
 
-/-- `IntermediateField.fractionFieldParameterBasis` sends `i` to `algebraMap F F' (b i)`. -/
+/-- {name}`IntermediateField.fractionFieldParameterBasis` sends {lean}`i` to
+{lean}`algebraMap F F' (b i)`. -/
 @[simp]
 theorem _root_.IntermediateField.fractionFieldParameterBasis_apply (C : IntermediateField k F)
     (K : Type*) [Field K] [Algebra k K] [Algebra K F'] [IsScalarTower k K F']
@@ -373,12 +393,12 @@ variable {K : Type*} [Field K] [Algebra k K] [Algebra K F'] [IsScalarTower k K F
   [Algebra (F ⊗[k] K) F'] [IsScalarTower F (F ⊗[k] K) F']
   [IsScalarTower K (F ⊗[k] K) F'] [IsFractionRing (F ⊗[k] K) F']
 
-/-- **A tensor presentation of the fraction field after extension of constants.**
-For any specified fraction field `F'` of the domain `F ⊗[k] K`, and any intermediate
-field `C` with `F/C` algebraic, multiplication identifies `(C · K) ⊗[C] F` with `F'`.
-For a transcendental parameter `t` of a function field, take `C = k(t)`; the
-coefficient field is `K(t)` by `constantCompositum_adjoin_simple_toSubfield`.
-No algebraicity or separability of `K/k` is required. -/
+/-- *A tensor presentation of the fraction field after extension of constants.* For any specified
+fraction field {lean}`F'` of the domain $`F \otimes_{k} K`, and any intermediate field {lean}`C`
+with $`F/C` algebraic, multiplication identifies $`(C \cdot K) \otimes_{C} F` with {lean}`F'`. For a
+transcendental parameter $`t` of a function field, take $`C = k(t)`; the coefficient field is
+$`K(t)` by {name}`constantCompositum_adjoin_simple_toSubfield`. No algebraicity or separability of
+$`K/k` is required. -/
 noncomputable def _root_.IntermediateField.fractionFieldParameterEquiv (C : IntermediateField k F)
     [Algebra.IsAlgebraic C F] :
     (constantCompositum C K F') ⊗[C] F ≃ₐ[constantCompositum C K F'] F' :=
@@ -421,8 +441,9 @@ variable {k K E F Q₁ Q₂ : Type*} [Field k] [Field K] [Field E] [Field F] [Fi
   [Algebra Q₁ Q₂] [IsScalarTower K Q₁ Q₂]
 
 include k K in
-/-- Transport an `E`-basis of an algebraic extension `F/E` to a `Q₁`-basis of `Q₂`, for specified
-fraction fields `Q₁` of `E ⊗[k] K` and `Q₂` of `F ⊗[k] K`. -/
+/-- Transport an {lean}`E`-basis of an algebraic extension $`F/E` to a {lean}`Q₁`-basis of
+{lean}`Q₂`, for specified fraction fields {lean}`Q₁` of $`E \otimes_{k} K` and {lean}`Q₂` of
+$`F \otimes_{k} K`. -/
 noncomputable def fractionFieldTowerBasis [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e))
     {ι : Type*} (b : Module.Basis ι E F) : Module.Basis ι Q₁ Q₂ :=
@@ -430,7 +451,7 @@ noncomputable def fractionFieldTowerBasis [Algebra.IsAlgebraic E F]
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k) (K := K))
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k) (K := K)) hcomm b
 
-/-- `TauCeti.fractionFieldTowerBasis` sends `i` to `algebraMap F Q₂ (b i)`. -/
+/-- {name}`TauCeti.fractionFieldTowerBasis` sends {lean}`i` to {lean}`algebraMap F Q₂ (b i)`. -/
 @[simp]
 theorem fractionFieldTowerBasis_apply [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e))
@@ -439,8 +460,8 @@ theorem fractionFieldTowerBasis_apply [Algebra.IsAlgebraic E F]
   constantExtensionTowerBasis_apply _ _ _ hcomm b i
 
 include k K in
-/-- Extending constants via fraction fields of tensor products preserves `[F : E]` for any
-algebraic extension `F/E`. -/
+/-- Extending constants via fraction fields of tensor products preserves $`[F : E]` for any
+algebraic extension $`F/E`. -/
 theorem finrank_fractionRing_tensorProduct_eq [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e)) :
     Module.finrank Q₁ Q₂ = Module.finrank E F :=
@@ -449,10 +470,12 @@ theorem finrank_fractionRing_tensorProduct_eq [Algebra.IsAlgebraic E F]
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k) (K := K)) hcomm
 
 include k K in
-/-- **Tensor presentation of a fraction field over a base fraction field.** For an algebraic
-extension `F/E` over `k` and specified fraction fields `Q₁` of `E ⊗[k] K` and `Q₂` of `F ⊗[k] K`
-mapping compatibly on `E` and `K`, multiplication gives `Q₁ ⊗[E] F ≃ₐ[Q₁] Q₂` (and hence
-`Q₁ ⊗[E] F ≃ₐ[K] Q₂` via `AlgEquiv.restrictScalars K`). -/
+/-- *Tensor presentation of a fraction field over a base fraction field.* For an algebraic extension
+$`F/E` over {lean}`k` and specified fraction fields {lean}`Q₁` of $`E \otimes_{k} K` and {lean}`Q₂`
+of $`F \otimes_{k} K` mapping compatibly on {lean}`E` and {lean}`K`, multiplication gives
+{lean}`Q₁ ⊗[E] F ≃ₐ[Q₁] Q₂` (and hence {lean}`Q₁ ⊗[E] F ≃ₐ[K] Q₂` via
+{name}`AlgEquiv.restrictScalars` {lean}`K`).
+-/
 noncomputable def fractionFieldTowerTensorEquiv [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e)) :
     Q₁ ⊗[E] F ≃ₐ[Q₁] Q₂ :=
@@ -460,7 +483,8 @@ noncomputable def fractionFieldTowerTensorEquiv [Algebra.IsAlgebraic E F]
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k) (K := K))
     (constantCompositum_eq_top_of_isFractionRing_tensorProduct (k := k) (K := K)) hcomm
 
-/-- On pure tensors `fractionFieldTowerTensorEquiv` multiplies the two images in `Q₂`. -/
+/-- On pure tensors {name}`fractionFieldTowerTensorEquiv` multiplies the two images in {lean}`Q₂`.
+-/
 @[simp]
 theorem fractionFieldTowerTensorEquiv_tmul [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e))
@@ -469,7 +493,8 @@ theorem fractionFieldTowerTensorEquiv_tmul [Algebra.IsAlgebraic E F]
       algebraMap Q₁ Q₂ q * algebraMap F Q₂ f :=
   constantExtensionTowerTensorEquiv_tmul _ _ _ hcomm q f
 
-/-- The inverse of `fractionFieldTowerTensorEquiv` sends a product of images to a pure tensor. -/
+/-- The inverse of {name}`fractionFieldTowerTensorEquiv` sends a product of images to a pure tensor.
+-/
 @[simp]
 theorem fractionFieldTowerTensorEquiv_symm_mul [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e))
@@ -478,8 +503,8 @@ theorem fractionFieldTowerTensorEquiv_symm_mul [Algebra.IsAlgebraic E F]
         (algebraMap Q₁ Q₂ q * algebraMap F Q₂ f) = q ⊗ₜ[E] f :=
   constantExtensionTowerTensorEquiv_symm_mul _ _ _ hcomm q f
 
-/-- On `Q₁`, `(fractionFieldTowerTensorEquiv hcomm).symm` sends `algebraMap Q₁ Q₂ q` to
-`q ⊗ₜ 1`. -/
+/-- On {lean}`Q₁`, {lean}`(fractionFieldTowerTensorEquiv (k := k) (K := K) hcomm).symm` sends
+{lean}`algebraMap Q₁ Q₂ q` to $`q \otimes 1`. -/
 theorem fractionFieldTowerTensorEquiv_symm_algebraMap_left [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e))
     (q : Q₁) :
@@ -487,8 +512,8 @@ theorem fractionFieldTowerTensorEquiv_symm_algebraMap_left [Algebra.IsAlgebraic 
       q ⊗ₜ[E] 1 :=
   constantExtensionTowerTensorEquiv_symm_algebraMap_left _ _ _ hcomm q
 
-/-- On `F`, `(fractionFieldTowerTensorEquiv hcomm).symm` sends `algebraMap F Q₂ f` to
-`1 ⊗ₜ f`. -/
+/-- On {lean}`F`, {lean}`(fractionFieldTowerTensorEquiv (k := k) (K := K) hcomm).symm` sends
+{lean}`algebraMap F Q₂ f` to $`1 \otimes f`. -/
 @[simp]
 theorem fractionFieldTowerTensorEquiv_symm_algebraMap_right [Algebra.IsAlgebraic E F]
     (hcomm : ∀ e : E, algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F Q₂ (algebraMap E F e))
@@ -508,14 +533,15 @@ variable {k K E : Type*} [Field k] [Field K] [Field E] [Algebra k K] [Algebra k 
   [IsScalarTower E (E ⊗[k] K) Q₁] [IsScalarTower K (E ⊗[k] K) Q₁] [IsFractionRing (E ⊗[k] K) Q₁]
 
 omit [Algebra E Q₁] [IsScalarTower E (E ⊗[k] K) Q₁] in
-/-- Canonical `Q₁`-algebra structure on `FractionRing (F ⊗[k] K)` induced by `E → F`. -/
+/-- Canonical {lean}`Q₁`-algebra structure on {lean}`FractionRing (F ⊗[k] K)` induced by $`E \to F`.
+-/
 @[instance_reducible]
 private noncomputable def towerFractionRingAlgebra : Algebra Q₁ (FractionRing (F ⊗[k] K)) :=
   ((IsScalarTower.toAlgHom k E F).fractionRingTensorMap (algebraMap E F).injective
     K Q₁ (FractionRing (F ⊗[k] K))).toRingHom.toAlgebra
 
 omit [Algebra E Q₁] [IsScalarTower E (E ⊗[k] K) Q₁] in
-/-- Scalar tower `K → Q₁ → FractionRing (F ⊗[k] K)` for `towerFractionRingAlgebra`. -/
+/-- Scalar tower {lean}`K → Q₁ → FractionRing (F ⊗[k] K)` for {name}`towerFractionRingAlgebra`. -/
 private theorem isScalarTower_towerFractionRingAlgebra :
     letI := towerFractionRingAlgebra (k := k) (K := K) (E := E) F Q₁
     IsScalarTower K Q₁ (FractionRing (F ⊗[k] K)) := by
@@ -524,7 +550,8 @@ private theorem isScalarTower_towerFractionRingAlgebra :
     (((IsScalarTower.toAlgHom k E F).fractionRingTensorMap (algebraMap E F).injective
       K Q₁ (FractionRing (F ⊗[k] K))).commutes c).symm
 
-/-- Compatibility of `towerFractionRingAlgebra` with `E → F → FractionRing (F ⊗[k] K)`. -/
+/-- Compatibility of {name}`towerFractionRingAlgebra` with {lean}`E → F → FractionRing (F ⊗[k] K)`.
+-/
 private theorem algebraMap_towerFractionRingAlgebra_comm (e : E) :
     letI := towerFractionRingAlgebra (k := k) (K := K) (E := E) F Q₁
     algebraMap Q₁ (FractionRing (F ⊗[k] K)) (algebraMap E Q₁ e) =
@@ -533,9 +560,9 @@ private theorem algebraMap_towerFractionRingAlgebra_comm (e : E) :
     (algebraMap E F).injective K Q₁ (FractionRing (F ⊗[k] K)) e
 
 include k K in
-/-- **If `F ⊗[k] K` is a domain and `F/E` is algebraic, `Q₁ ⊗[E] F` is a field**, for any
-specified fraction field `Q₁` of `E ⊗[k] K`: it is isomorphic as a `Q₁`-algebra to
-`FractionRing (F ⊗[k] K)`. -/
+/-- *If $`F \otimes_{k} K` is a domain and $`F/E` is algebraic, $`Q_1 \otimes_{E} F` is a field*,
+for any specified fraction field {lean}`Q₁` of $`E \otimes_{k} K`: it is isomorphic as a
+{lean}`Q₁`-algebra to {lean}`FractionRing (F ⊗[k] K)`. -/
 theorem isField_tensorProduct_of_isFractionRing_tensorProduct [Algebra.IsAlgebraic E F] :
     IsField (Q₁ ⊗[E] F) := by
   let _ := towerFractionRingAlgebra (k := k) (K := K) (E := E) F Q₁
@@ -562,8 +589,9 @@ variable {k K E F₁ F₂ Q₁ Q₂ Q₂' : Type*}
   [IsFractionRing (F₂ ⊗[k] K) Q₂']
   [Algebra Q₁ Q₂] [Algebra Q₁ Q₂'] [IsScalarTower K Q₁ Q₂] [IsScalarTower K Q₁ Q₂']
 
-/-- For any `E`-algebra map `g : F₁ →ₐ[E] F₂`, the induced `K`-algebra map `Q₂ →ₐ[K] Q₂'` on
-specified fraction fields automatically fixes the base fraction field `Q₁`. -/
+/-- For any {lean}`E`-algebra map {lean}`g : F₁ →ₐ[E] F₂`, the induced {lean}`K`-algebra map
+{lean}`Q₂ →ₐ[K] Q₂'` on specified fraction fields automatically fixes the base fraction field
+{lean}`Q₁`. -/
 theorem fractionRingTensorMap_algebraMap_tower
     (hcomm₁ : ∀ e : E,
       algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F₁ Q₂ (algebraMap E F₁ e))
@@ -583,8 +611,9 @@ theorem fractionRingTensorMap_algebraMap_tower
   exact congr($hG q)
 
 include k K in
-/-- An `E`-algebra map `g : F₁ →ₐ[E] F₂` induces a canonical `Q₁`-algebra map `Q₂ →ₐ[Q₁] Q₂'`
-between specified fraction fields of `F₁ ⊗[k] K` and `F₂ ⊗[k] K`, extending `g` on `F₁`. -/
+/-- An {lean}`E`-algebra map {lean}`g : F₁ →ₐ[E] F₂` induces a canonical {lean}`Q₁`-algebra map
+{lean}`Q₂ →ₐ[Q₁] Q₂'` between specified fraction fields of $`F_1 \otimes_{k} K` and
+$`F_2 \otimes_{k} K`, extending {lean}`g` on {lean}`F₁`. -/
 noncomputable def fractionRingTowerAlgHom
     (hcomm₁ : ∀ e : E,
       algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F₁ Q₂ (algebraMap E F₁ e))
@@ -595,7 +624,7 @@ noncomputable def fractionRingTowerAlgHom
       Q₂').toRingHom with
     commutes' := fractionRingTensorMap_algebraMap_tower hcomm₁ hcomm₂ g }
 
-/-- Underlying function of `TauCeti.fractionRingTowerAlgHom`. -/
+/-- Underlying function of {name}`TauCeti.fractionRingTowerAlgHom`. -/
 theorem coe_fractionRingTowerAlgHom
     (hcomm₁ : ∀ e : E,
       algebraMap Q₁ Q₂ (algebraMap E Q₁ e) = algebraMap F₁ Q₂ (algebraMap E F₁ e))
@@ -607,7 +636,7 @@ theorem coe_fractionRingTowerAlgHom
   ext
   rfl
 
-/-- On `F₁`, `TauCeti.fractionRingTowerAlgHom` agrees with `g`. -/
+/-- On {lean}`F₁`, {name}`TauCeti.fractionRingTowerAlgHom` agrees with {lean}`g`. -/
 @[simp]
 theorem fractionRingTowerAlgHom_algebraMap_left
     (hcomm₁ : ∀ e : E,
@@ -620,9 +649,9 @@ theorem fractionRingTowerAlgHom_algebraMap_left
   (g.restrictScalars k).fractionRingTensorMap_algebraMap_left
     (g.restrictScalars k).injective K Q₂ Q₂' f
 
-/-- **Naturality of `fractionFieldTowerTensorEquiv`.** Under the tensor presentations
-`Q₁ ⊗[E] F₁ ≃ₐ[Q₁] Q₂` and `Q₁ ⊗[E] F₂ ≃ₐ[Q₁] Q₂'`, the map induced on fraction fields by an
-`E`-algebra homomorphism `g : F₁ →ₐ[E] F₂` is `id ⊗ g`. -/
+/-- *Naturality of {name}`fractionFieldTowerTensorEquiv`.* Under the tensor presentations
+{lean}`Q₁ ⊗[E] F₁ ≃ₐ[Q₁] Q₂` and {lean}`Q₁ ⊗[E] F₂ ≃ₐ[Q₁] Q₂'`, the map induced on fraction fields
+by an {lean}`E`-algebra homomorphism {lean}`g : F₁ →ₐ[E] F₂` is $`id \otimes g`. -/
 theorem fractionRingTensorMap_fractionFieldTowerTensorEquiv
     [Algebra k Q₂] [IsScalarTower k F₁ Q₂]
     [IsScalarTower k K Q₂] [Algebra k Q₂']
@@ -665,12 +694,13 @@ variable {k K F F' : Type*} [Field k] [Field K] [Field F] [Field F']
   [Algebra (RatFunc K) F'] [IsScalarTower K (RatFunc K) F']
   [Algebra (RatFunc k) (RatFunc K)] [IsScalarTower k (RatFunc k) (RatFunc K)]
 
-/-- **The tensor presentation over the extended rational function field.**
-If `F' = F · K` linearly disjointly over `k`, `F / RatFunc k` is algebraic, and the rational
-variable `X` maps compatibly along `RatFunc k → RatFunc K` and `F → F'`, multiplication gives
-an algebra isomorphism `RatFunc K ⊗[RatFunc k] F ≃ₐ[RatFunc K] F'`. The constant extension `K/k`
-may be transcendental, and `F / RatFunc k` need not be separable or finite. This is
-`TauCeti.constantExtensionTowerTensorEquiv` for `E = RatFunc k` and `E' = RatFunc K`. -/
+/-- *The tensor presentation over the extended rational function field.* If $`F' = F \cdot K`
+linearly disjointly over {lean}`k`, $`F / \operatorname{RatFunc}(k)` is algebraic, and the rational
+variable $`X` maps compatibly along {lean}`RatFunc k → RatFunc K` and $`F \to F'`, multiplication
+gives an algebra isomorphism {lean}`RatFunc K ⊗[RatFunc k] F ≃ₐ[RatFunc K] F'`. The constant
+extension $`K/k` may be transcendental, and $`F / \operatorname{RatFunc}(k)` need not be separable
+or finite. This is {name}`TauCeti.constantExtensionTowerTensorEquiv` for
+$`E = \operatorname{RatFunc}(k)` and $`E' = \operatorname{RatFunc}(K)`. -/
 noncomputable def constantExtensionRatFuncTensorEquiv
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (h : constantCompositum F K F' = ⊤)
@@ -682,8 +712,8 @@ noncomputable def constantExtensionRatFuncTensorEquiv
   constantExtensionTowerTensorEquiv H h (constantCompositum_ratFunc_eq_top hX)
     (algebraMap_ratFunc_apply_eq hX hXF)
 
-/-- On pure tensors, `constantExtensionRatFuncTensorEquiv` multiplies the `RatFunc K` scalar
-and the image of `F` in `F'`. -/
+/-- On pure tensors, {name}`constantExtensionRatFuncTensorEquiv` multiplies the {lean}`RatFunc K`
+scalar and the image of {lean}`F` in {lean}`F'`. -/
 @[simp]
 theorem constantExtensionRatFuncTensorEquiv_tmul
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -696,8 +726,8 @@ theorem constantExtensionRatFuncTensorEquiv_tmul
       algebraMap (RatFunc K) F' r * algebraMap F F' f :=
   constantExtensionTowerTensorEquiv_tmul _ _ _ _ r f
 
-/-- The inverse of `constantExtensionRatFuncTensorEquiv` sends a product of the two images to a
-pure tensor. -/
+/-- The inverse of {name}`constantExtensionRatFuncTensorEquiv` sends a product of the two images to
+a pure tensor. -/
 @[simp]
 theorem constantExtensionRatFuncTensorEquiv_symm_mul
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -711,7 +741,8 @@ theorem constantExtensionRatFuncTensorEquiv_symm_mul
       r ⊗ₜ[RatFunc k] f :=
   constantExtensionTowerTensorEquiv_symm_mul _ _ _ _ r f
 
-/-- The inverse of `constantExtensionRatFuncTensorEquiv` embeds `K` into the left factor. -/
+/-- The inverse of {name}`constantExtensionRatFuncTensorEquiv` embeds {lean}`K` into the left
+factor. -/
 @[simp]
 theorem constantExtensionRatFuncTensorEquiv_symm_algebraMap_left
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -725,7 +756,8 @@ theorem constantExtensionRatFuncTensorEquiv_symm_algebraMap_left
   rw [IsScalarTower.algebraMap_apply K (RatFunc K) F']
   exact constantExtensionTowerTensorEquiv_symm_algebraMap_left _ _ _ _ _
 
-/-- The inverse of `constantExtensionRatFuncTensorEquiv` embeds `F` into the right factor. -/
+/-- The inverse of {name}`constantExtensionRatFuncTensorEquiv` embeds {lean}`F` into the right
+factor. -/
 @[simp]
 theorem constantExtensionRatFuncTensorEquiv_symm_algebraMap_right
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
@@ -738,9 +770,9 @@ theorem constantExtensionRatFuncTensorEquiv_symm_algebraMap_right
       1 ⊗ₜ[RatFunc k] f :=
   constantExtensionTowerTensorEquiv_symm_algebraMap_right _ _ _ _ f
 
-/-- In any linearly disjoint ambient extension `F'` where `RatFunc.X` maps compatibly, the
-parameter tensor product `RatFunc K ⊗[RatFunc k] F` embeds into `F'` and is therefore a domain.
-No algebraicity of `F / RatFunc k` is needed. -/
+/-- In any linearly disjoint ambient extension {lean}`F'` where {name}`RatFunc.X` maps compatibly,
+the parameter tensor product {lean}`RatFunc K ⊗[RatFunc k] F` embeds into {lean}`F'` and is
+therefore a domain. No algebraicity of $`F / \operatorname{RatFunc}(k)` is needed. -/
 theorem isDomain_ratFunc_tensorProduct_of_linearDisjoint
     (H : (IsScalarTower.toAlgHom k K F').fieldRange.LinearDisjoint F)
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -777,8 +809,8 @@ variable {k K F Q : Type*} [Field k] [Field K] [Field F] [Field Q]
   [IsScalarTower k F Q] [IsScalarTower k K Q] [IsFractionRing (F ⊗[k] K) Q]
   [Algebra (RatFunc K) Q] [IsScalarTower K (RatFunc K) Q]
 
-/-- Transport a `RatFunc k`-basis of an algebraic extension `F / RatFunc k` to a `RatFunc K`-basis
-of any specified fraction field `Q` of `F ⊗[k] K`. -/
+/-- Transport a {lean}`RatFunc k`-basis of an algebraic extension $`F / \operatorname{RatFunc}(k)`
+to a {lean}`RatFunc K`-basis of any specified fraction field {lean}`Q` of $`F \otimes_{k} K`. -/
 noncomputable def ratFuncFractionFieldBasis
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
     (hX' : algebraMap F Q (algebraMap (RatFunc k) F RatFunc.X) =
@@ -789,7 +821,7 @@ noncomputable def ratFuncFractionFieldBasis
     (constantCompositum_ratFunc_eq_top hX)
     (algebraMap_ratFunc_apply_eq hX hX') b
 
-/-- `TauCeti.ratFuncFractionFieldBasis` sends `i` to `algebraMap F Q (b i)`. -/
+/-- {name}`TauCeti.ratFuncFractionFieldBasis` sends {lean}`i` to {lean}`algebraMap F Q (b i)`. -/
 @[simp]
 theorem ratFuncFractionFieldBasis_apply
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -799,11 +831,11 @@ theorem ratFuncFractionFieldBasis_apply
     ratFuncFractionFieldBasis hX hX' b i = algebraMap F Q (b i) :=
   constantExtensionTowerBasis_apply _ _ _ _ b i
 
-/-- **Tensor presentation of a fraction field over `RatFunc K`.** If `F` is algebraic over
-`RatFunc k` and `Q` is a specified fraction field of `F ⊗[k] K` on which the variables of
-`RatFunc k` and `RatFunc K` act compatibly, multiplication gives an isomorphism
-`RatFunc K ⊗[RatFunc k] F ≃ₐ[RatFunc K] Q` (and hence `RatFunc K ⊗[RatFunc k] F ≃ₐ[K] Q` via
-`AlgEquiv.restrictScalars K`). -/
+/-- *Tensor presentation of a fraction field over {lean}`RatFunc K`.* If {lean}`F` is algebraic over
+{lean}`RatFunc k` and {lean}`Q` is a specified fraction field of $`F \otimes_{k} K` on which the
+variables of {lean}`RatFunc k` and {lean}`RatFunc K` act compatibly, multiplication gives an
+isomorphism {lean}`RatFunc K ⊗[RatFunc k] F ≃ₐ[RatFunc K] Q` (and hence
+{lean}`RatFunc K ⊗[RatFunc k] F ≃ₐ[K] Q` via {name}`AlgEquiv.restrictScalars` {lean}`K`). -/
 noncomputable def ratFuncFractionFieldTensorEquiv
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
     (hX' : algebraMap F Q (algebraMap (RatFunc k) F RatFunc.X) =
@@ -814,7 +846,8 @@ noncomputable def ratFuncFractionFieldTensorEquiv
     (constantCompositum_ratFunc_eq_top hX)
     (algebraMap_ratFunc_apply_eq hX hX')
 
-/-- On pure tensors `ratFuncFractionFieldTensorEquiv` multiplies the two images in `Q`. -/
+/-- On pure tensors {name}`ratFuncFractionFieldTensorEquiv` multiplies the two images in {lean}`Q`.
+-/
 @[simp]
 theorem ratFuncFractionFieldTensorEquiv_tmul
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -825,7 +858,8 @@ theorem ratFuncFractionFieldTensorEquiv_tmul
       algebraMap (RatFunc K) Q a * algebraMap F Q f :=
   constantExtensionTowerTensorEquiv_tmul _ _ _ _ a f
 
-/-- The inverse of `ratFuncFractionFieldTensorEquiv` sends a product of images to a pure tensor. -/
+/-- The inverse of {name}`ratFuncFractionFieldTensorEquiv` sends a product of images to a pure
+tensor. -/
 @[simp]
 theorem ratFuncFractionFieldTensorEquiv_symm_mul
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -836,7 +870,8 @@ theorem ratFuncFractionFieldTensorEquiv_symm_mul
       a ⊗ₜ[RatFunc k] f :=
   constantExtensionTowerTensorEquiv_symm_mul _ _ _ _ a f
 
-/-- On `RatFunc K`, `(ratFuncFractionFieldTensorEquiv hX hX').symm` sends `a` to `a ⊗ₜ 1`. -/
+/-- On {lean}`RatFunc K`, {lean}`(ratFuncFractionFieldTensorEquiv hX hX').symm` sends {lean}`a` to
+$`a \otimes 1`. -/
 theorem ratFuncFractionFieldTensorEquiv_symm_algebraMap_left
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
     (hX' : algebraMap F Q (algebraMap (RatFunc k) F RatFunc.X) =
@@ -846,7 +881,9 @@ theorem ratFuncFractionFieldTensorEquiv_symm_algebraMap_left
       a ⊗ₜ[RatFunc k] 1 :=
   constantExtensionTowerTensorEquiv_symm_algebraMap_left _ _ _ _ a
 
-/-- On `F`, `(ratFuncFractionFieldTensorEquiv hX hX').symm` sends `f` to `1 ⊗ₜ f`. -/
+/-- On {lean}`F`, {lean}`(ratFuncFractionFieldTensorEquiv hX hX').symm` sends {lean}`f` to
+$`1 \otimes f`.
+-/
 @[simp]
 theorem ratFuncFractionFieldTensorEquiv_symm_algebraMap_right
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -856,8 +893,9 @@ theorem ratFuncFractionFieldTensorEquiv_symm_algebraMap_right
     (ratFuncFractionFieldTensorEquiv hX hX').symm (algebraMap F Q f) = 1 ⊗ₜ[RatFunc k] f :=
   constantExtensionTowerTensorEquiv_symm_algebraMap_right _ _ _ _ f
 
-/-- The inverse of `ratFuncFractionFieldTensorEquiv` carries the image in `Q` of a pure tensor
-`f ⊗ₜ c` of `F ⊗[k] K` to `c ⊗ₜ f` in `RatFunc K ⊗[RatFunc k] F`. -/
+/-- The inverse of {name}`ratFuncFractionFieldTensorEquiv` carries the image in {lean}`Q` of a pure
+tensor {lean}`f ⊗ₜ[k] c` of $`F \otimes_{k} K` to $`c \otimes f` in
+{lean}`RatFunc K ⊗[RatFunc k] F`. -/
 @[simp]
 theorem ratFuncFractionFieldTensorEquiv_symm_algebraMap_tensorProduct_tmul
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -890,16 +928,17 @@ variable {k K F : Type*} [Field k] [Field K] [Field F]
   [Algebra.IsAlgebraic (RatFunc k) F]
   [Algebra (RatFunc k) (RatFunc K)] [IsScalarTower k (RatFunc k) (RatFunc K)]
 
-/-- **If `F ⊗[k] K` is a domain and `F` is algebraic over `RatFunc k`, then
-`RatFunc K ⊗[RatFunc k] F` is a field**, even when `K/k` is transcendental. -/
+/-- *If $`F \otimes_{k} K` is a domain and {lean}`F` is algebraic over {lean}`RatFunc k`, then
+{lean}`RatFunc K ⊗[RatFunc k] F` is a field*, even when $`K/k` is transcendental. -/
 theorem isField_ratFunc_tensorProduct [IsDomain (F ⊗[k] K)]
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X) :
     IsField (RatFunc K ⊗[RatFunc k] F) := by
   have := isFractionRing_ratFunc_compositumTensorProductAlgebra hX
   exact isField_tensorProduct_of_isFractionRing_tensorProduct (k := k) (K := K) F (RatFunc K)
 
-/-- **`RatFunc K ⊗[RatFunc k] F` is itself a fraction ring of `F ⊗[k] K`** along any compatible
-`F ⊗[k] K`-algebra map sending `f ⊗ₜ c` to `algebraMap K (RatFunc K) c ⊗ₜ f`. -/
+/-- *{lean}`RatFunc K ⊗[RatFunc k] F` is itself a fraction ring of $`F \otimes_{k} K`* along any
+compatible $`F \otimes_{k} K`-algebra map sending $`f \otimes c` to
+$`\operatorname{algebraMap}_{K, \operatorname{RatFunc}(K)}(c) \otimes f`. -/
 theorem isFractionRing_ratFunc_tensorProduct_tensorProduct [IsDomain (F ⊗[k] K)]
     [Algebra (F ⊗[k] K) (RatFunc K ⊗[RatFunc k] F)]
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -931,9 +970,11 @@ variable {k K F : Type*} [Field k] [Field K] [Field F]
   [Algebra k K] [Algebra k F] [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
   [Algebra (RatFunc k) (RatFunc K)] [IsScalarTower k (RatFunc k) (RatFunc K)]
 
-/-- **The parameter tensor product `RatFunc K ⊗[RatFunc k] F` is an integral domain** whenever
-`F ⊗[k] K` is an integral domain and `RatFunc.X` maps to `RatFunc.X`, with no algebraicity
-hypothesis on `F / RatFunc k` (compare `TauCeti.isField_ratFunc_tensorProduct`). -/
+/-- *The parameter tensor product {lean}`RatFunc K ⊗[RatFunc k] F` is an integral domain* whenever
+$`F \otimes_{k} K` is an integral domain and {name}`RatFunc.X` maps to {name}`RatFunc.X`, with no
+algebraicity hypothesis on $`F / \operatorname{RatFunc}(k)` (compare
+{name}`TauCeti.isField_ratFunc_tensorProduct`).
+-/
 theorem isDomain_ratFunc_tensorProduct_of_isDomain_tensorProduct [IsDomain (F ⊗[k] K)]
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X) :
     IsDomain (RatFunc K ⊗[RatFunc k] F) := by
@@ -978,8 +1019,9 @@ variable {k K F₁ F₂ Q₁ Q₂ : Type*}
   [Algebra (RatFunc K) Q₁] [Algebra (RatFunc K) Q₂]
   [IsScalarTower K (RatFunc K) Q₁] [IsScalarTower K (RatFunc K) Q₂]
 
-/-- For a `RatFunc k`-algebra map `g : F₁ →ₐ[RatFunc k] F₂`, the induced `K`-algebra map
-`Q₁ →ₐ[K] Q₂` on specified fraction fields automatically fixes `RatFunc K`. -/
+/-- For a {lean}`RatFunc k`-algebra map {lean}`g : F₁ →ₐ[RatFunc k] F₂`, the induced
+{lean}`K`-algebra map {lean}`Q₁ →ₐ[K] Q₂` on specified fraction fields automatically fixes
+{lean}`RatFunc K`. -/
 theorem fractionRingTensorMap_algebraMap_ratFunc
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
     (hX₁ : algebraMap F₁ Q₁ (algebraMap (RatFunc k) F₁ RatFunc.X) =
@@ -994,8 +1036,8 @@ theorem fractionRingTensorMap_algebraMap_ratFunc
   exact fractionRingTensorMap_algebraMap_tower
     (algebraMap_ratFunc_apply_eq hX hX₁) (algebraMap_ratFunc_apply_eq hX hX₂) g a
 
-/-- Canonical `RatFunc K`-algebra map `Q₁ →ₐ[RatFunc K] Q₂` induced on specified fraction fields by
-a `RatFunc k`-algebra homomorphism `g : F₁ →ₐ[RatFunc k] F₂`. -/
+/-- Canonical {lean}`RatFunc K`-algebra map {lean}`Q₁ →ₐ[RatFunc K] Q₂` induced on specified
+fraction fields by a {lean}`RatFunc k`-algebra homomorphism {lean}`g : F₁ →ₐ[RatFunc k] F₂`. -/
 noncomputable def ratFuncFractionRingAlgHom
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
     (hX₁ : algebraMap F₁ Q₁ (algebraMap (RatFunc k) F₁ RatFunc.X) =
@@ -1007,7 +1049,7 @@ noncomputable def ratFuncFractionRingAlgHom
   fractionRingTowerAlgHom (k := k) (K := K)
     (algebraMap_ratFunc_apply_eq hX hX₁) (algebraMap_ratFunc_apply_eq hX hX₂) g
 
-/-- Underlying function of `TauCeti.ratFuncFractionRingAlgHom`. -/
+/-- Underlying function of {name}`TauCeti.ratFuncFractionRingAlgHom`. -/
 theorem coe_ratFuncFractionRingAlgHom
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
     (hX₁ : algebraMap F₁ Q₁ (algebraMap (RatFunc k) F₁ RatFunc.X) =
@@ -1021,7 +1063,7 @@ theorem coe_ratFuncFractionRingAlgHom
   exact coe_fractionRingTowerAlgHom (k := k) (K := K)
     (algebraMap_ratFunc_apply_eq hX hX₁) (algebraMap_ratFunc_apply_eq hX hX₂) g
 
-/-- On `F₁`, `TauCeti.ratFuncFractionRingAlgHom` agrees with `g`. -/
+/-- On {lean}`F₁`, {name}`TauCeti.ratFuncFractionRingAlgHom` agrees with {lean}`g`. -/
 @[simp]
 theorem ratFuncFractionRingAlgHom_algebraMap_left
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)
@@ -1035,9 +1077,10 @@ theorem ratFuncFractionRingAlgHom_algebraMap_left
   exact fractionRingTowerAlgHom_algebraMap_left (k := k) (K := K)
     (algebraMap_ratFunc_apply_eq hX hX₁) (algebraMap_ratFunc_apply_eq hX hX₂) g f
 
-/-- **Naturality of `ratFuncFractionFieldTensorEquiv`.** Under the tensor presentations
-`RatFunc K ⊗[RatFunc k] F₁ ≃ₐ[RatFunc K] Q₁` and `RatFunc K ⊗[RatFunc k] F₂ ≃ₐ[RatFunc K] Q₂`, the
-map induced on fraction fields by `g : F₁ →ₐ[RatFunc k] F₂` is `id ⊗ g`. -/
+/-- *Naturality of {name}`ratFuncFractionFieldTensorEquiv`.* Under the tensor presentations
+{lean}`RatFunc K ⊗[RatFunc k] F₁ ≃ₐ[RatFunc K] Q₁` and
+{lean}`RatFunc K ⊗[RatFunc k] F₂ ≃ₐ[RatFunc K] Q₂`, the map induced on fraction fields by
+{lean}`g : F₁ →ₐ[RatFunc k] F₂` is $`id \otimes g`. -/
 theorem fractionRingTensorMap_ratFuncFractionFieldTensorEquiv
     [Algebra.IsAlgebraic (RatFunc k) F₁] [Algebra.IsAlgebraic (RatFunc k) F₂]
     (hX : algebraMap (RatFunc k) (RatFunc K) RatFunc.X = RatFunc.X)

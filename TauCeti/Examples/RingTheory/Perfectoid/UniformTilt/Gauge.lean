@@ -9,13 +9,15 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.Gauge
 public import TauCeti.RingTheory.Perfectoid.Padic
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the spectral gauge on a tilt
 
-The tilt of `ℂ_p` contains the shifted compatible roots of any compatible-root parameter. Its
-spectral gauge agrees with the original gauge after applying sharp. These checks compute the
-gauges of the parameter, its fractional powers and its inverse, and detect that the inverse is
-not power-bounded. The final check exercises the comparison on a zero ring.
+The tilt of $`\mathbb{C}_p` contains the shifted compatible roots of any compatible-root parameter.
+Its spectral gauge agrees with the original gauge after applying sharp. These checks compute the
+gauges of the parameter, its fractional powers and its inverse, and detect that the inverse is not
+power-bounded. The final check exercises the comparison on a zero ring.
 -/
 
 public section

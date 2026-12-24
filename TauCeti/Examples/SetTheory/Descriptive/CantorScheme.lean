@@ -7,16 +7,19 @@ module
 
 import TauCeti.SetTheory.Descriptive.CantorScheme
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Cantor antichains from Cantor schemes
 
 These examples exercise the extraction from a downstream module, through public statements only:
 
 * for a closure-antitone scheme of nonempty sets with vanishing diameter in a complete space,
-  Mathlib's `CantorScheme.ClosureAntitone.map_of_vanishingDiam` discharges the hypothesis that the
-  branch intersections are nonempty, so inequivalent siblings give a Cantor antichain on the root;
+  Mathlib's {name}`CantorScheme.ClosureAntitone.map_of_vanishingDiam` discharges the hypothesis that
+  the branch intersections are nonempty, so inequivalent siblings give a Cantor antichain on the
+  root;
 * for equality, siblings sharing no point give a continuous injection along the scheme, the
-  situation of Mathlib's `CantorScheme.Disjoint.map_injective`.
+  situation of Mathlib's {name}`CantorScheme.Disjoint.map_injective`.
 -/
 
 open CantorScheme

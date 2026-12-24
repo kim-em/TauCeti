@@ -7,6 +7,8 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Galois
 
+set_option doc.verso true
+
 /-!
 # Equivariance of place restriction across constant fields
 
@@ -17,7 +19,7 @@ extended automorphisms onto the corresponding orbit downstairs.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section III.6.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section III.6.
 -/
 
 public section

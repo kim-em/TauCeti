@@ -8,42 +8,45 @@ module
 public import TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
 -- Proof-only: a rational place forces the constant field to be exact.
 import TauCeti.FieldTheory.FunctionField.Place.ConstantField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann--Roch in high degree
 
-For a divisor `D` of a function field of genus `g`, the Riemann--Roch theorem simplifies to
+For a divisor $`D` of a function field of genus $`g`, the Riemann--Roch theorem simplifies to
 
-`ℓ(D) = deg D + 1 - g`
+$`\mathcal{l}(D) = \deg D + 1 - g`
 
-as soon as `deg D > 2g - 2`.  Indeed, if `W` is a canonical divisor, then `W - D` has negative
+as soon as $`\deg D > 2g - 2`.  Indeed, if $`W` is a canonical divisor, then $`W - D` has negative
 degree, so its Riemann--Roch space vanishes.  This is Stichtenoth, *Algebraic Function Fields and
 Codes*, 2nd ed., Theorem 1.5.17.
 
-The genus-one specialization gives the section-dimension ladder `ℓ(nP) = n * deg P` at every
-place `P` and every positive integer `n`; at a rational place it reads `ℓ(nP) = n`, the dimension
-input for the construction of Weierstrass coordinates.
+The genus-one specialization gives the section-dimension ladder $`\ell(nP) = n \cdot \deg P` at
+every place $`P` and every positive integer $`n`; at a rational place it reads $`\ell(nP) = n`, the
+dimension input for the construction of Weierstrass coordinates.
 
 ## Main results
 
-* `TauCeti.Divisor.dim_eq_degree_add_one_sub_genus_of_two_mul_genus_sub_one_le_degree`: the
+* {forward}`TauCeti.Divisor.dim_eq_degree_add_one_sub_genus_of_two_mul_genus_sub_one_le_degree`: the
   high-degree form of Riemann--Roch.
-* `TauCeti.Divisor.indexOfSpecialty_eq_zero_of_two_mul_genus_sub_one_le_degree`: divisors above
-  the canonical degree are nonspecial.
-* `TauCeti.Divisor.dim_eq_degree_of_genus_eq_one`: in genus one, every positive-degree divisor
-  has dimension equal to its degree.
-* `TauCeti.Divisor.dim_natCast_zsmul_ofPoint_of_genus_eq_one`: `ℓ(nP) = n * deg P` at a place of
-  a genus-one function field, for `n >= 1`.
-* `TauCeti.Divisor.dim_single_of_genus_eq_one`: `ℓ(nP) = n` at a rational place of a genus-one
-  function field, for `n >= 1`.
-* `Place.exists_poles_eq_natCast_zsmul_ofPoint_of_two_mul_genus_sub_one_le_sub_one_mul_degree`: a
-  function with pole divisor exactly `nP` exists as soon as `2g - 1 <= (n - 1) * deg P`.
-* `TauCeti.Place.exists_ord_eq_neg_and_forall_ne_ord_nonneg`: for every `n >= 2g`, a nonzero
-  function has order `-n` at a prescribed place and is regular elsewhere.
+* {forward}`TauCeti.Divisor.indexOfSpecialty_eq_zero_of_two_mul_genus_sub_one_le_degree`: divisors
+  above the canonical degree are nonspecial.
+* {forward}`TauCeti.Divisor.dim_eq_degree_of_genus_eq_one`: in genus one, every positive-degree
+  divisor has dimension equal to its degree.
+* {forward}`TauCeti.Divisor.dim_natCast_zsmul_ofPoint_of_genus_eq_one`: $`\ell(nP) = n \cdot \deg P`
+  at a place of a genus-one function field, for $`n \ge 1`.
+* {forward}`TauCeti.Divisor.dim_single_of_genus_eq_one`: $`\ell(nP) = n` at a rational place of a
+  genus-one function field, for $`n \ge 1`.
+* {forward (full := TauCeti.Place.exists_poles_eq_natCast_zsmul_ofPoint_of_two_mul_genus_sub_one_le_sub_one_mul_degree)}`Place.exists_poles_eq_natCast_zsmul_ofPoint_of_two_mul_genus_sub_one_le_sub_one_mul_degree`:
+  a function with pole divisor exactly $`nP` exists as soon as $`2g - 1 \le (n - 1) \cdot \deg P`.
+* {forward}`TauCeti.Place.exists_ord_eq_neg_and_forall_ne_ord_nonneg`: for every $`n \ge 2g`, a
+  nonzero function has order $`-n` at a prescribed place and is regular elsewhere.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.5.17.
 -/
 
@@ -57,10 +60,10 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 namespace Divisor
 
-/-- **Riemann--Roch in high degree** (Stichtenoth, Theorem 1.5.17): if
-`deg D >= 2g - 1`, then
+/-- *Riemann--Roch in high degree* (Stichtenoth, Theorem 1.5.17): if
+$`\deg D \ge 2g - 1`, then
 
-`ℓ(D) = deg D + 1 - g`.
+$`\mathcal{l}(D) = \deg D + 1 - g`.
 
 The statement uses integers throughout, matching both divisor degree and the Riemann--Roch
 identity and avoiding a truncated natural-number subtraction. -/
@@ -77,7 +80,7 @@ theorem dim_eq_degree_add_one_sub_genus_of_two_mul_genus_sub_one_le_degree
   simpa [hzero] using Divisor.isRiemannRochDivisor_iff.mp hW D
 
 /-- The weak-inequality spelling of nonspeciality in high degree:
-`deg D >= 2g - 1` implies `i(D) = 0`. -/
+$`\deg D \ge 2g - 1` implies $`i(D) = 0`. -/
 theorem indexOfSpecialty_eq_zero_of_two_mul_genus_sub_one_le_degree
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) {D : Divisor k F}
     (hD : 2 * (genus k F : ℤ) - 1 ≤ degree D) :
@@ -102,10 +105,10 @@ theorem dim_eq_degree_of_genus_eq_one (hF : IsFunctionField k F)
   rw [hg] at h
   omega
 
-/-- On a genus-one function field, the Riemann--Roch space of `nP` has dimension `n * deg P` for
-every place `P` and every positive natural number `n`.
+/-- On a genus-one function field, the Riemann--Roch space of $`nP` has dimension $`n \cdot \deg P`
+for every place {lean}`P` and every positive natural number {lean}`n`.
 
-This is the genus-one section-dimension ladder; at a rational place it reads `ℓ(nP) = n`, the
+This is the genus-one section-dimension ladder; at a rational place it reads $`\ell(nP) = n`, the
 dimension input used to construct Weierstrass coordinates. -/
 theorem dim_natCast_zsmul_ofPoint_of_genus_eq_one (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (hg : genus k F = 1) {P : Place k F}
@@ -122,8 +125,8 @@ theorem dim_natCast_zsmul_ofPoint_of_genus_eq_one (hF : IsFunctionField k F)
   rw [hdeg] at hdim
   exact_mod_cast hdim
 
-/-- On a genus-one function field, the Riemann--Roch space of `nP` at a rational place has
-dimension `n` for every positive natural number `n`. -/
+/-- On a genus-one function field, the Riemann--Roch space of $`nP` at a rational place has
+dimension {lean}`n` for every positive natural number {lean}`n`. -/
 theorem dim_single_of_genus_eq_one (hF : IsFunctionField k F) (hg : genus k F = 1)
     {P : Place k F} (hP : P.degree = 1) {n : ℕ} (hn : 1 ≤ n) :
     dim (Finsupp.single P (n : ℤ) : Divisor k F) = n := by
@@ -137,8 +140,8 @@ end Divisor
 
 namespace Place
 
-/-- The uniform bound `2g <= n` implies the sharper hypothesis `2g - 1 <= (n - 1) * deg P` used
-by the prescribed-pole construction, because every place has degree at least one. -/
+/-- The uniform bound $`2g \le n` implies the sharper hypothesis $`2g - 1 \le (n - 1) \cdot \deg P`
+used by the prescribed-pole construction, because every place has degree at least one. -/
 private theorem two_mul_genus_sub_one_le_sub_one_mul_degree (hF : IsFunctionField k F)
     {P : Place k F} {n : ℕ} (hn : 2 * genus k F ≤ n) (hnpos : 0 < n) :
     2 * (genus k F : ℤ) - 1 ≤ ((n : ℤ) - 1) * P.degree := by
@@ -148,12 +151,13 @@ private theorem two_mul_genus_sub_one_le_sub_one_mul_degree (hF : IsFunctionFiel
     le_mul_of_one_le_right (by omega) hPdeg
   omega
 
-/-- For every place `P` and natural number `n` with `2g - 1 <= (n - 1) * deg P`, there is a
-nonzero function of order exactly `-n` at `P` that is regular at every other place (Stichtenoth,
-Proposition 1.6.6). For `n = 0` this is a function regular and nonvanishing at `P` (the constant
-`1`); for `n > 0` it has a pole of order exactly `n` at `P` and no other poles.
+/-- For every place {lean}`P` and natural number {lean}`n` with $`2g - 1 \le (n - 1) \cdot \deg P`,
+there is a nonzero function of order exactly $`-n` at {lean}`P` that is regular at every other place
+(Stichtenoth, Proposition 1.6.6). For $`n = 0` this is a function regular and nonvanishing at
+{lean}`P` (the constant $`1`); for $`n > 0` it has a pole of order exactly {lean}`n` at {lean}`P`
+and no other poles.
 
-The hypothesis is exactly what makes `(n - 1)P` a high-degree divisor, so the consecutive
+The hypothesis is exactly what makes $`(n - 1)P` a high-degree divisor, so the consecutive
 Riemann--Roch spaces differ in dimension. -/
 theorem exists_ord_eq_neg_and_forall_ne_ord_nonneg_of_two_mul_genus_sub_one_le_sub_one_mul_degree
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (P : Place k F) {n : ℕ}
@@ -195,8 +199,8 @@ theorem exists_ord_eq_neg_and_forall_ne_ord_nonneg_of_two_mul_genus_sub_one_le_s
   exact P.exists_ord_eq_neg_and_forall_ne_ord_nonneg_of_dim_lt (by
     simpa only [E, D] using hdimlt)
 
-/-- For every place `P` and natural number `n >= 2g`, there is a nonzero function with order `-n`
-at `P` that is regular at every other place (Stichtenoth, Proposition 1.6.6). -/
+/-- For every place {lean}`P` and natural number $`n \ge 2g`, there is a nonzero function with order
+$`-n` at {lean}`P` that is regular at every other place (Stichtenoth, Proposition 1.6.6). -/
 theorem exists_ord_eq_neg_and_forall_ne_ord_nonneg (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (P : Place k F) {n : ℕ} (hn : 2 * genus k F ≤ n) :
     ∃ x : F, x ≠ 0 ∧ P.ord x = -(n : ℤ) ∧ ∀ Q : Place k F, Q ≠ P → 0 ≤ Q.ord x := by
@@ -208,8 +212,8 @@ theorem exists_ord_eq_neg_and_forall_ne_ord_nonneg (hF : IsFunctionField k F)
       P.exists_ord_eq_neg_and_forall_ne_ord_nonneg_of_two_mul_genus_sub_one_le_sub_one_mul_degree
         hF hex (two_mul_genus_sub_one_le_sub_one_mul_degree hF hn hnpos)
 
-/-- For every place `P` and natural number `n` with `2g - 1 <= (n - 1) * deg P`, some function
-has pole divisor exactly `nP` (Stichtenoth, Proposition 1.6.6). -/
+/-- For every place {lean}`P` and natural number {lean}`n` with $`2g - 1 \le (n - 1) \cdot \deg P`,
+some function has pole divisor exactly $`nP` (Stichtenoth, Proposition 1.6.6). -/
 theorem exists_poles_eq_natCast_zsmul_ofPoint_of_two_mul_genus_sub_one_le_sub_one_mul_degree
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F) (P : Place k F) {n : ℕ}
     (hn : 2 * (genus k F : ℤ) - 1 ≤ ((n : ℤ) - 1) * P.degree) :
@@ -219,7 +223,7 @@ theorem exists_poles_eq_natCast_zsmul_ofPoint_of_two_mul_genus_sub_one_le_sub_on
       hF hex hn
   exact ⟨Units.mk0 x hx0, Divisor.poles_eq_natCast_zsmul_ofPoint_of_ord_eq_neg hF hxP hxQ⟩
 
-/-- For every place `P` and `n >= 2g`, some function has pole divisor exactly `nP`
+/-- For every place {lean}`P` and $`n \ge 2g`, some function has pole divisor exactly $`nP`
 (Stichtenoth, Proposition 1.6.6). -/
 theorem exists_poles_eq_natCast_zsmul_ofPoint (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (P : Place k F) {n : ℕ} (hn : 2 * genus k F ≤ n) :

@@ -15,64 +15,69 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.RingTheory.TensorProduct.IsDomain
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant field extensions of regular fields
 
-Let `F / k` be a field extension that is geometrically reduced and has exact constants, for
-instance one with a separating element and exact constants. Then `F` is a regular extension of `k`
-(`TauCeti.isDomain_tensorProduct_of_isGeometricallyReduced`), so `F ⊗[k] k'` is a domain for every
-field extension `k' / k`. When `k' / k` is algebraic, multiplication `F ⊗[k] k' → F · k'` is an
-isomorphism onto the constant field extension, discharging the domain hypothesis of
-`TauCeti.productMap_bijective_of_constantCompositum_eq_top`. For a function field `F`, this says
-that the function field of the curve after an algebraic extension of the constants is
-`F ⊗[k] k'`.
+Let $`F / k` be a field extension that is geometrically reduced and has exact constants, for
+instance one with a separating element and exact constants. Then $`F` is a regular extension of $`k`
+({name}`TauCeti.isDomain_tensorProduct_of_isGeometricallyReduced`), so $`F \otimes_{k} k'` is a
+domain for every field extension $`k' / k`. When $`k' / k` is algebraic, multiplication
+$`F \otimes_{k} k' \to F \cdot k'` is an isomorphism onto the constant field extension, discharging
+the domain hypothesis of {name}`TauCeti.productMap_bijective_of_constantCompositum_eq_top`. For a
+function field $`F`, this says that the function field of the curve after an algebraic extension of
+the constants is $`F \otimes_{k} k'`.
 
-Because `F · k'` is therefore the fraction field of `F ⊗[k] k'`, scalar stability of regular
-extensions (`TauCeti.isIntegrallyClosedIn_right_of_isFractionRing_tensorProduct`) implies that
-`k'` is again the exact constant field of `F · k'`, even when `k' / k` is inseparable. Compare
-`IsIntegrallyClosedIn.of_constantCompositum_eq_top`, which drops geometric reducedness of `F / k`
-at the cost of requiring `k' / k` to be separable. Geometric reducedness of `F · k'` over `k'`
-holds for every geometrically reduced `F / k` and algebraic `k' / k` without assuming exact
-constants, since `F ⊗[k] k'` is reduced, integral over the field `F` (hence zero-dimensional), and
-maps onto `F · k'`, identifying `F · k'` with the localization of `F ⊗[k] k'` at the kernel.
+Because $`F \cdot k'` is therefore the fraction field of $`F \otimes_{k} k'`, scalar stability of
+regular extensions ({name}`TauCeti.isIntegrallyClosedIn_right_of_isFractionRing_tensorProduct`)
+implies that $`k'` is again the exact constant field of $`F \cdot k'`, even when $`k' / k` is
+inseparable. Compare {name}`IsIntegrallyClosedIn.of_constantCompositum_eq_top`, which drops
+geometric reducedness of $`F / k` at the cost of requiring $`k' / k` to be separable. Geometric
+reducedness of $`F \cdot k'` over $`k'` holds for every geometrically reduced $`F / k` and algebraic
+$`k' / k` without assuming exact constants, since $`F \otimes_{k} k'` is reduced, integral over the
+field $`F` (hence zero-dimensional), and maps onto $`F \cdot k'`, identifying $`F \cdot k'` with the
+localization of $`F \otimes_{k} k'` at the kernel.
 
-For arbitrary extensions `k' / k`, exactness of constants ascends along any linearly disjoint
-compositum `F · k'`; symmetrically, when `k' / k` is regular, `F` is relatively algebraically closed
-in such a compositum. When `F` is algebraic over a shared transcendental parameter (or over
-`k(t)`), regularity of `F / k` supplies linear disjointness and degree preservation over `k'(t)`;
-over `k(t)`, regularity of `k' / k` supplies linear disjointness as well.
+For arbitrary extensions $`k' / k`, exactness of constants ascends along any linearly disjoint
+compositum $`F \cdot k'`; symmetrically, when $`k' / k` is regular, $`F` is relatively algebraically
+closed in such a compositum. When $`F` is algebraic over a shared transcendental parameter (or over
+$`k(t)`), regularity of $`F / k` supplies linear disjointness and degree preservation over $`k'(t)`;
+over $`k(t)`, regularity of $`k' / k` supplies linear disjointness as well.
 
 ## Main results
 
-* `TauCeti.productMap_bijective_of_isGeometricallyReduced` and
-  `TauCeti.productMap_bijective_of_separating`: for `F` regular over `k`, multiplication
-  `F ⊗[k] k' → F · k'` is an isomorphism for every algebraic extension `k' / k`.
-* `TauCeti.isDomain_tensorProduct_of_constantCompositum_eq_top_of_isGeometricallyReduced`: for any
-  algebraic `k' / k` and domain `k'`-algebra `A`, `(F · k') ⊗[k'] A` is a domain.
-* `TauCeti.isIntegrallyClosedIn_of_constantCompositum_eq_top_of_isGeometricallyReduced`: `k'` is
-  exact in `F · k'` when `F / k` is regular, whether or not `k' / k` is separable.
-* `TauCeti.isGeometricallyReduced_of_constantCompositum_eq_top_of_isGeometricallyReduced`: `F · k'`
-  is geometrically reduced over `k'` whenever `F / k` is geometrically reduced and `k' / k` is
-  algebraic, with no exact-constants or separability hypothesis.
-* `IsIntegrallyClosedIn.of_constantCompositum_eq_top_of_linearDisjoint`: exact constants ascend
-  along a linearly disjoint constant extension of a regular field.
-* `TauCeti.isIntegrallyClosedIn_left_of_constantCompositum_eq_top_of_linearDisjoint`:
-  symmetrically, `F` is relatively algebraically closed in a linearly disjoint compositum `F · k'`
-  with a regular extension `k' / k`.
-* `TauCeti.linearDisjoint_of_transcendental_of_isDomain`,
-  `TauCeti.linearDisjoint_of_isGeometricallyReduced_of_transcendental`,
-  `TauCeti.linearDisjoint_of_isDomain_ratFunc`,
-  `TauCeti.linearDisjoint_of_isGeometricallyReduced_ratFunc`, and
-  `TauCeti.linearDisjoint_of_isGeometricallyReduced_right_ratFunc`: linear disjointness over a
-  shared parameter or `RatFunc` tower.
-* `TauCeti.finrank_ratFunc_eq_of_isGeometricallyReduced`: a regular function field over `k(t)`
-  keeps its degree `[F · k' : k'(t)] = [F : k(t)]` under any constant extension.
+* {forward}`TauCeti.productMap_bijective_of_isGeometricallyReduced` and
+  {forward}`TauCeti.productMap_bijective_of_separating`: for $`F` regular over $`k`, multiplication
+  $`F \otimes_{k} k' \to F \cdot k'` is an isomorphism for every algebraic extension $`k' / k`.
+* {forward}`TauCeti.isDomain_tensorProduct_of_constantCompositum_eq_top_of_isGeometricallyReduced`:
+  for any algebraic $`k' / k` and domain $`k'`-algebra $`A`, $`(F \cdot k') \otimes_{k'} A` is a
+  domain.
+* {forward}`TauCeti.isIntegrallyClosedIn_of_constantCompositum_eq_top_of_isGeometricallyReduced`:
+  $`k'` is exact in $`F \cdot k'` when $`F / k` is regular, whether or not $`k' / k` is separable.
+* {forward}`TauCeti.isGeometricallyReduced_of_constantCompositum_eq_top_of_isGeometricallyReduced`:
+  $`F \cdot k'` is geometrically reduced over $`k'` whenever $`F / k` is geometrically reduced and
+  $`k' / k` is algebraic, with no exact-constants or separability hypothesis.
+* {forward}`IsIntegrallyClosedIn.of_constantCompositum_eq_top_of_linearDisjoint`: exact constants
+  ascend along a linearly disjoint constant extension of a regular field.
+* {forward}`TauCeti.isIntegrallyClosedIn_left_of_constantCompositum_eq_top_of_linearDisjoint`:
+  symmetrically, $`F` is relatively algebraically closed in a linearly disjoint compositum
+  $`F \cdot k'` with a regular extension $`k' / k`.
+* {forward}`TauCeti.linearDisjoint_of_transcendental_of_isDomain`,
+  {forward}`TauCeti.linearDisjoint_of_isGeometricallyReduced_of_transcendental`,
+  {forward}`TauCeti.linearDisjoint_of_isDomain_ratFunc`,
+  {forward}`TauCeti.linearDisjoint_of_isGeometricallyReduced_ratFunc`, and
+  {forward}`TauCeti.linearDisjoint_of_isGeometricallyReduced_right_ratFunc`: linear disjointness
+  over a shared parameter or {name}`RatFunc` tower.
+* {forward}`TauCeti.finrank_ratFunc_eq_of_isGeometricallyReduced`: a regular function field over
+  $`k(t)` keeps its degree $`[F \cdot k' : k'(t)] = [F : k(t)]` under any constant extension.
 
 ## References
 
-* S. Lang, *Introduction to Algebraic Geometry*, Interscience, 1958, Chapter III, Section 1.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Section III.6.
+* S. Lang, _Introduction to Algebraic Geometry_, Interscience, 1958, Chapter III, Section 1.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Section III.6.
 -/
 
 public section
@@ -87,9 +92,9 @@ variable {k F k' F' : Type*} [Field k] [Field F] [Algebra k F] [Field k'] [Field
   [Algebra k F'] [Algebra k' F'] [Algebra F F'] [IsScalarTower k k' F'] [IsScalarTower k F F']
   [Algebra.IsAlgebraic k k']
 
-/-- **A constant field extension of a regular field is a tensor product.** If `F` is geometrically
-reduced with exact constants, then multiplication `F ⊗[k] k' → F · k'` is bijective for every
-algebraic extension `k' / k`, separable or not. -/
+/-- *A constant field extension of a regular field is a tensor product.* If {lean}`F` is
+geometrically reduced with exact constants, then multiplication $`F \otimes_{k} k' \to F \cdot k'`
+is bijective for every algebraic extension $`k' / k`, separable or not. -/
 theorem productMap_bijective_of_isGeometricallyReduced (hex : IsIntegrallyClosedIn k F)
     [Algebra.IsGeometricallyReduced k F] (h : constantCompositum F k' F' = ⊤) :
     Function.Bijective (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k F F')
@@ -97,9 +102,9 @@ theorem productMap_bijective_of_isGeometricallyReduced (hex : IsIntegrallyClosed
   have := isDomain_tensorProduct_of_isGeometricallyReduced hex k'
   productMap_bijective_of_constantCompositum_eq_top h
 
-/-- **A constant field extension of a separably generated field is a tensor product.** If `F` has
-a separating element and exact constants, then multiplication `F ⊗[k] k' → F · k'` is bijective for
-every algebraic extension `k' / k`, separable or not. -/
+/-- *A constant field extension of a separably generated field is a tensor product.* If {lean}`F`
+has a separating element and exact constants, then multiplication $`F \otimes_{k} k' \to F \cdot k'`
+is bijective for every algebraic extension $`k' / k`, separable or not. -/
 theorem productMap_bijective_of_separating (hex : IsIntegrallyClosedIn k F) {x : F}
     (hx : Transcendental k x) [Algebra.IsSeparable k⟮x⟯ F] (h : constantCompositum F k' F' = ⊤) :
     Function.Bijective (Algebra.TensorProduct.productMap (IsScalarTower.toAlgHom k F F')
@@ -112,9 +117,10 @@ section Stability
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
   Algebra.TensorProduct.right_isScalarTower
 
-/-- **An algebraic constant field extension of a regular field stays regular.** If `F / k` is
-geometrically reduced with exact constants and `F' = F · k'` for an algebraic extension `k' / k`
-(separable or inseparable), then `F' ⊗[k'] A` is a domain for every domain `k'`-algebra `A`. -/
+/-- *An algebraic constant field extension of a regular field stays regular.* If $`F / k` is
+geometrically reduced with exact constants and $`F' = F \cdot k'` for an algebraic extension
+$`k' / k` (separable or inseparable), then $`F' \otimes_{k'} A` is a domain for every domain
+{lean}`k'`-algebra {lean}`A`. -/
 theorem isDomain_tensorProduct_of_constantCompositum_eq_top_of_isGeometricallyReduced
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsGeometricallyReduced k F]
     (h : constantCompositum F k' F' = ⊤) (A : Type*) [CommRing A] [IsDomain A] [Algebra k' A] :
@@ -136,9 +142,9 @@ theorem isDomain_tensorProduct_of_constantCompositum_eq_top_of_isGeometricallyRe
       fun x ↦ by simp [RingHom.algebraMap_toAlgebra])
   exact isDomain_tensorProduct_right_of_isFractionRing_tensorProduct (K := k') (Q := F') hex A
 
-/-- **Exact constants after any algebraic constant extension of a regular field.** If `F / k` is
-geometrically reduced with exact constants and `F' = F · k'` for an algebraic extension `k' / k`
-(separable or inseparable), then `k'` is the exact constant field of `F'`. -/
+/-- *Exact constants after any algebraic constant extension of a regular field.* If $`F / k` is
+geometrically reduced with exact constants and $`F' = F \cdot k'` for an algebraic extension
+$`k' / k` (separable or inseparable), then {lean}`k'` is the exact constant field of {lean}`F'`. -/
 theorem isIntegrallyClosedIn_of_constantCompositum_eq_top_of_isGeometricallyReduced
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsGeometricallyReduced k F]
     (h : constantCompositum F k' F' = ⊤) :
@@ -147,9 +153,9 @@ theorem isIntegrallyClosedIn_of_constantCompositum_eq_top_of_isGeometricallyRedu
     hex h (AlgebraicClosure k')
   exact isIntegrallyClosedIn_of_isDomain_tensorProduct (k := k') (A := F') (AlgebraicClosure k')
 
-/-- **Geometric reducedness after any algebraic constant extension.** If `F / k` is geometrically
-reduced and `F' = F · k'` for an algebraic extension `k' / k` (separable or inseparable), then `F'`
-is geometrically reduced over `k'`, without assuming exact constants. -/
+/-- *Geometric reducedness after any algebraic constant extension.* If $`F / k` is geometrically
+reduced and $`F' = F \cdot k'` for an algebraic extension $`k' / k` (separable or inseparable), then
+{lean}`F'` is geometrically reduced over {lean}`k'`, without assuming exact constants. -/
 theorem isGeometricallyReduced_of_constantCompositum_eq_top_of_isGeometricallyReduced
     [Algebra.IsGeometricallyReduced k F] (h : constantCompositum F k' F' = ⊤) :
     Algebra.IsGeometricallyReduced k' F' := by
@@ -199,7 +205,7 @@ section LinearDisjoint
 variable {k F k' F' : Type*} [Field k] [Field F] [Algebra k F] [Field k'] [Field F'] [Algebra k k']
   [Algebra k F'] [Algebra k' F'] [Algebra F F'] [IsScalarTower k k' F'] [IsScalarTower k F F']
 
-/-- **Exact constants ascend along a linearly disjoint constant extension of a regular field.** -/
+/-- *Exact constants ascend along a linearly disjoint constant extension of a regular field.* -/
 theorem _root_.IsIntegrallyClosedIn.of_constantCompositum_eq_top_of_linearDisjoint
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsGeometricallyReduced k F]
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
@@ -223,10 +229,11 @@ theorem _root_.IsIntegrallyClosedIn.of_constantCompositum_eq_top_of_linearDisjoi
   exact algebraicClosure_eq_bot_iff_isIntegrallyClosedIn.mp
     (algebraicClosure_eq_bot_of_isDomain_tensorProduct (AlgebraicClosure k'))
 
-/-- **`F` is relatively algebraically closed in a linearly disjoint compositum with a regular
-extension.** If `k' / k` is regular and `F' = F · k'` with `F` and `k'` linearly disjoint over `k`,
-then every element of `F'` integral over `F` already lies in `F`. Over an algebraically closed `k`
-every extension `k' / k` is regular (`TauCeti.isIntegrallyClosedIn_of_isAlgClosed`). -/
+/-- *{lean}`F` is relatively algebraically closed in a linearly disjoint compositum with a regular
+extension.* If $`k' / k` is regular and $`F' = F \cdot k'` with {lean}`F` and {lean}`k'` linearly
+disjoint over {lean}`k`, then every element of {lean}`F'` integral over {lean}`F` already lies in
+{lean}`F`. Over an algebraically closed {lean}`k` every extension $`k' / k` is regular
+({name}`TauCeti.isIntegrallyClosedIn_of_isAlgClosed`). -/
 theorem isIntegrallyClosedIn_left_of_constantCompositum_eq_top_of_linearDisjoint
     (hex : IsIntegrallyClosedIn k k') [Algebra.IsGeometricallyReduced k k']
     (H : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F)
@@ -238,7 +245,7 @@ theorem isIntegrallyClosedIn_left_of_constantCompositum_eq_top_of_linearDisjoint
 
 section Parameter
 
-/-- **Linear disjointness over a shared parameter when `F ⊗[k] k'` is a domain.** -/
+/-- *Linear disjointness over a shared parameter when $`F \otimes_{k} k'` is a domain.* -/
 theorem linearDisjoint_of_transcendental_of_isDomain {x : F}
     (hx' : Transcendental k' (algebraMap F F' x)) [Algebra.IsAlgebraic k⟮x⟯ F]
     [IsDomain (F ⊗[k] k')] : (IsScalarTower.toAlgHom k k' F').fieldRange.LinearDisjoint F := by
@@ -291,7 +298,7 @@ theorem linearDisjoint_of_transcendental_of_isDomain {x : F}
     (b.baseChange k'⟮y⟯).linearIndependent.map' ψ.toLinearMap
       (LinearMap.ker_eq_bot.mpr ψ.toRingHom.injective)
 
-/-- Linear disjointness over a shared parameter for regular `F / k`. -/
+/-- Linear disjointness over a shared parameter for regular $`F / k`. -/
 theorem linearDisjoint_of_isGeometricallyReduced_of_transcendental
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsGeometricallyReduced k F] {x : F}
     (hx' : Transcendental k' (algebraMap F F' x)) [Algebra.IsAlgebraic k⟮x⟯ F] :
@@ -306,8 +313,8 @@ section RatFunc
 variable [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F]
   [Algebra (RatFunc k') F'] [IsScalarTower k' (RatFunc k') F']
 
-/-- Linear disjointness in a compatible `RatFunc` tower for `F` algebraic over `k(t)` with
-`F ⊗[k] k'` a domain. -/
+/-- Linear disjointness in a compatible {name}`RatFunc` tower for {lean}`F` algebraic over $`k(t)`
+with $`F \otimes_{k} k'` a domain. -/
 theorem linearDisjoint_of_isDomain_ratFunc [IsDomain (F ⊗[k] k')]
     [Algebra.IsAlgebraic (RatFunc k) F]
     (hX : algebraMap F F' (algebraMap (RatFunc k) F RatFunc.X) =
@@ -328,8 +335,8 @@ theorem linearDisjoint_of_isDomain_ratFunc [IsDomain (F ⊗[k] k')]
     rw [Polynomial.aeval_def, Polynomial.eval₂_map, hew, ← Polynomial.aeval_def, hp]⟩
   exact linearDisjoint_of_transcendental_of_isDomain hx'
 
-/-- Linear disjointness in a compatible `RatFunc` tower for `F` algebraic over `k(t)` and regular
-over `k`. -/
+/-- Linear disjointness in a compatible {name}`RatFunc` tower for {lean}`F` algebraic over $`k(t)`
+and regular over {lean}`k`. -/
 theorem linearDisjoint_of_isGeometricallyReduced_ratFunc
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsGeometricallyReduced k F]
     [Algebra.IsAlgebraic (RatFunc k) F]
@@ -339,8 +346,8 @@ theorem linearDisjoint_of_isGeometricallyReduced_ratFunc
   have := isDomain_tensorProduct_of_isGeometricallyReduced hex k'
   linearDisjoint_of_isDomain_ratFunc hX
 
-/-- Linear disjointness in a compatible `RatFunc` tower for `F` algebraic over `k(t)` and a regular
-extension of constants `k' / k`. -/
+/-- Linear disjointness in a compatible {name}`RatFunc` tower for {lean}`F` algebraic over $`k(t)`
+and a regular extension of constants $`k' / k`. -/
 theorem linearDisjoint_of_isGeometricallyReduced_right_ratFunc
     (hex : IsIntegrallyClosedIn k k') [Algebra.IsGeometricallyReduced k k']
     [Algebra.IsAlgebraic (RatFunc k) F]
@@ -350,7 +357,7 @@ theorem linearDisjoint_of_isGeometricallyReduced_right_ratFunc
   have := isDomain_tensorProduct_of_isGeometricallyReduced_right hex F
   linearDisjoint_of_isDomain_ratFunc hX
 
-/-- **A regular function field over `k(t)` keeps its degree under any constant extension.** -/
+/-- *A regular function field over $`k(t)` keeps its degree under any constant extension.* -/
 theorem finrank_ratFunc_eq_of_isGeometricallyReduced [FiniteDimensional (RatFunc k) F]
     (hex : IsIntegrallyClosedIn k F) [Algebra.IsGeometricallyReduced k F]
     (h : constantCompositum F k' F' = ⊤)

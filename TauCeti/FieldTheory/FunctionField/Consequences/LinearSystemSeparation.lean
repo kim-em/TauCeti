@@ -7,29 +7,31 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Consequences.BasePointFree
 
+set_option doc.verso true
+
 /-!
 # Separation of places and local parameters by linear systems
 
-Let `D` be a divisor of a function field with exact constants. If
-`deg D ≥ 2g + deg Q`, a section of `L(D)` can vanish at `Q` without vanishing at any
-specified distinct place `P`. Vanishing here is measured relative to the local frame of
-`D`: the section has order strictly greater than `-D(Q)`, and nonvanishing at `P` means
-order exactly `-D(P)`. If `deg D ≥ 2g + deg P`, there are two sections whose ratio is a
-uniformizer at `P`, with the denominator nonvanishing in the local frame.
+Let $`D` be a divisor of a function field with exact constants. If
+$`\deg D \ge 2g + \deg Q`, a section of $`L(D)` can vanish at $`Q` without vanishing at any
+specified distinct place $`P`. Vanishing here is measured relative to the local frame of
+$`D`: the section has order strictly greater than $`-D(Q)`, and nonvanishing at $`P` means
+order exactly $`-D(P)`. If $`\deg D \ge 2g + \deg P`, there are two sections whose ratio is a
+uniformizer at $`P`, with the denominator nonvanishing in the local frame.
 
 These are the point and tangent separation properties used to embed a regular curve by
 a complete linear system. The weighted bounds allow places of arbitrary residue degree
 over arbitrary exact constant fields. Over algebraically closed constants all places
-have degree one. In genus at least two the tricanonical divisor `3W` satisfies both bounds,
+have degree one. In genus at least two the tricanonical divisor $`3W` satisfies both bounds,
 in every characteristic, with no condition on Weierstrass gaps. The last two theorems give
-the corresponding sections of `L(3W)`. They concern sections and orders; constructing the
+the corresponding sections of $`L(3W)`. They concern sections and orders; constructing the
 associated morphism to projective space requires the scheme interpretation of the linear
 system.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Corollary IV.3.2.
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955),
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Corollary IV.3.2.
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955),
   Section 2, first lemma (the tricanonical model).
 -/
 
@@ -44,8 +46,8 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 namespace Divisor
 
 /-- A high-degree complete linear system separates distinct places: there is a nonzero
-section attaining the allowed pole order at `P` and vanishing in the local frame at `Q`.
-Only the degree of `Q` enters the bound; neither place has to be rational. -/
+section attaining the allowed pole order at {lean}`P` and vanishing in the local frame at {lean}`Q`.
+Only the degree of {lean}`Q` enters the bound; neither place has to be rational. -/
 theorem exists_mem_ord_eq_and_lt_ord_of_ne (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) {D : Divisor k F} {P Q : Place k F}
     (hPQ : P ≠ Q) (hD : 2 * (genus k F : ℤ) + Q.degree ≤ degree D) :
@@ -85,8 +87,8 @@ theorem exists_mem_ord_eq_and_ord_div_eq_one (hF : IsFunctionField k F)
   omega
 
 /-- Over algebraically closed constants, the tricanonical linear system in genus at least
-two separates distinct places, in every characteristic. Its section vanishes at `Q` and
-is nonvanishing at `P`, relative to the local frames of `3W`. -/
+two separates distinct places, in every characteristic. Its section vanishes at {lean}`Q` and
+is nonvanishing at {lean}`P`, relative to the local frames of $`3W`. -/
 theorem IsRiemannRochDivisor.exists_mem_three_nsmul_ord_eq_and_lt_ord_of_ne
     [IsAlgClosed k] (hF : IsFunctionField k F) {W : Divisor k F}
     (hW : W.IsRiemannRochDivisor (genus k F)) (hg : 2 ≤ genus k F)

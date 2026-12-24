@@ -8,31 +8,35 @@ module
 public import TauCeti.FieldTheory.FunctionField.Belyi.Model.Basic
 public import TauCeti.FieldTheory.FunctionField.Belyi.BaseChange
 public import TauCeti.FieldTheory.FunctionField.ConstantExtension.RatFunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructing a Belyi model by adjoining a primitive element
 
-Given an algebraic Belyi pair `X = (F, k(t) ↪ F)` over a field `k` of characteristic zero and a
-subfield `K → k`, using the canonical coefficient-extension map
-`TauCeti.ratFuncMapRingHom K k : K(t) →+* k(t)` (which respects `K → k` and fixes `t`) and the
-induced `K(t)`-action on `F` factoring through `k(t)`, a primitive element `z` of `F / k(t)`
-satisfying `[K(t)⟮z⟯ : K(t)] = [F : k(t)]` defines a model of `X` over `K`
-(`TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple`) without requiring `k / K` to be algebraic.
+Given an algebraic Belyi pair $`X = (F, k(t) \hookrightarrow F)` over a field $`k` of characteristic
+zero and a subfield $`K \to k`, using the canonical coefficient-extension map
+{name}`TauCeti.ratFuncMapRingHom` of $`K` and $`k`, a ring homomorphism from $`K(t)` to $`k(t)`
+(which respects $`K \to k` and fixes $`t`) and the induced $`K(t)`-action on $`F` factoring through
+$`k(t)`, a primitive element $`z` of $`F / k(t)` satisfying $`[K(t)(z) : K(t)] = [F : k(t)]` defines
+a model of $`X` over $`K` ({forward}`TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple`) without
+requiring $`k / K` to be algebraic.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple`: promotes a primitive element of `X / k(t)` with
-  full degree over `K(t)` (with respect to the canonical map `K(t) → k(t) → X` fixing `K` and
-  `t`) to a model of `X` over `K`.
+* {forward}`TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple`: promotes a primitive element of
+  $`X / k(t)` with full degree over $`K(t)` (with respect to the canonical map
+  $`K(t) \to k(t) \to X` fixing $`K` and $`t`) to a model of $`X` over $`K`.
 
 ## Main results
 
-* `TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple_pair_carrier`: the underlying field of the
-  constructed model is `K(t)⟮z⟯`.
-* `TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple_embedding`: the embedding of the constructed
-  model is the inclusion `K(t)⟮z⟯ →+* X`.
-* `TauCeti.AlgebraicBelyiPair.fieldRange_modelOfAdjoinSimple_embedding`: the embedding image of the
-  constructed model is `K(t)⟮z⟯`.
+* {forward}`TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple_pair_carrier`: the underlying field of
+  the constructed model is $`K(t)(z)`.
+* {forward}`TauCeti.AlgebraicBelyiPair.modelOfAdjoinSimple_embedding`: the embedding of the
+  constructed model is the inclusion ring homomorphism from $`K(t)(z)` to $`X`.
+* {forward}`TauCeti.AlgebraicBelyiPair.fieldRange_modelOfAdjoinSimple_embedding`: the embedding
+  image of the constructed model is $`K(t)(z)`.
 -/
 
 public section
@@ -45,10 +49,11 @@ namespace TauCeti.AlgebraicBelyiPair
 
 variable {k : Type u} [Field k] [CharZero k] (X : AlgebraicBelyiPair k)
 
-/-- Promote a primitive element `z` of `X / k(t)` of full degree `[K(t)⟮z⟯ : K(t)] = [X : k(t)]`
-to a model of `X` over `K`, using the canonical coefficient-extension map
-`TauCeti.ratFuncMapRingHom K k : K(t) →+* k(t)` (which respects `K → k` and fixes `t`) and the
-induced `K(t)`-action on `X` factoring through `k(t)`. -/
+/-- Promote a primitive element {lean}`z` of $`X / k(t)` of full degree
+$`[K(t)(z) : K(t)] = [X : k(t)]` to a model of {lean}`X` over {lean}`K`, using the canonical
+coefficient-extension map {name}`TauCeti.ratFuncMapRingHom` of $`K` and $`k`, a ring homomorphism
+from $`K(t)` to $`k(t)` (which respects $`K \to k` and fixes $`t`) and the induced $`K(t)`-action on
+{lean}`X` factoring through $`k(t)`. -/
 @[expose]
 noncomputable def modelOfAdjoinSimple {K : Type u} [Field K] [CharZero K] [Algebra K k]
     {z : X} (hgen : (RatFunc k)⟮z⟯ = ⊤)
@@ -91,7 +96,7 @@ noncomputable def modelOfAdjoinSimple {K : Type u} [Field K] [CharZero K] [Algeb
     embedding_algebraMap_X := hX_E
     adjoin_range_embedding := hadj }
 
-/-- The underlying field of the model constructed from `z` is `K(t)⟮z⟯`. -/
+/-- The underlying field of the model constructed from {lean}`z` is $`K(t)(z)`. -/
 @[simp]
 theorem modelOfAdjoinSimple_pair_carrier {K : Type u} [Field K] [CharZero K] [Algebra K k]
     {z : X} (hgen : (RatFunc k)⟮z⟯ = ⊤)
@@ -103,7 +108,8 @@ theorem modelOfAdjoinSimple_pair_carrier {K : Type u} [Field K] [CharZero K] [Al
       ↥(RatFunc K)⟮z⟯) :=
   (rfl)
 
-/-- The embedding of the model constructed from `z` is the inclusion of `K(t)⟮z⟯` into `X`. -/
+/-- The embedding of the model constructed from {lean}`z` is the inclusion of $`K(t)(z)` into
+{lean}`X`. -/
 theorem modelOfAdjoinSimple_embedding {K : Type u} [Field K] [CharZero K] [Algebra K k]
     {z : X} (hgen : (RatFunc k)⟮z⟯ = ⊤)
     (hfinrank :
@@ -114,7 +120,7 @@ theorem modelOfAdjoinSimple_embedding {K : Type u} [Field K] [CharZero K] [Algeb
       algebraMap (RatFunc K)⟮z⟯ X) :=
   (rfl)
 
-/-- The embedding image of the model constructed from `z` is `K(t)⟮z⟯`. -/
+/-- The embedding image of the model constructed from {lean}`z` is $`K(t)(z)`. -/
 @[simp]
 theorem fieldRange_modelOfAdjoinSimple_embedding {K : Type u} [Field K] [CharZero K] [Algebra K k]
     {z : X} (hgen : (RatFunc k)⟮z⟯ = ⊤)

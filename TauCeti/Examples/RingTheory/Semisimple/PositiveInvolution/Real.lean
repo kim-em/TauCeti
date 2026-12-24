@@ -8,12 +8,16 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.RingTheory.Semisimple.PositiveInvolution.Real
 
-/-!
-# Positive involutions after extension to `ℝ`: examples
+set_option doc.verso true
 
-On `B = ℚ` with the identity involution, positivity `x² > 0` gives, through
-`PositiveInvolution.iff_real`, positivity of `v ↦ Trd_ℝ(v v*)` on `ℝ ⊗[ℚ] ℚ`, including at
-`√2 ⊗ 1`, which is not of the form `1 ⊗ x`; there the value is `2`.
+/-!
+# Positive involutions after extension to $`\mathbb{R}`: examples
+
+On $`B = \mathbb{Q}` with the identity involution, positivity $`x^2 > 0` gives, through
+{name (full := TauCeti.PositiveInvolution.iff_real)}`PositiveInvolution.iff_real`, positivity of
+$`v \mapsto \operatorname{Trd}_{\mathbb{R}}(v v^*)` on
+$`\mathbb{R} \otimes_{\mathbb{Q}} \mathbb{Q}`, including at $`\sqrt{2} \otimes 1`, which is not of
+the form $`1 \otimes x`; there the value is $`2`.
 -/
 
 public section
@@ -22,7 +26,7 @@ open TensorProduct TauCeti TauCeti.Algebra
 
 namespace TauCeti.PositiveInvolutionRealExamples
 
-/-- The identity of `ℚ` is a positive involution. -/
+/-- The identity of $`\mathbb{Q}` is a positive involution. -/
 theorem rat_pos (x : ℚ) (hx : x ≠ 0) : 0 < semisimpleReducedTrace ℚ ℚ (x * star x) := by
   simpa [Algebra.trace_self_apply] using mul_self_pos.2 hx
 

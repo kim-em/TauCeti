@@ -16,74 +16,81 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.RatFunc.Transcendental
 import TauCeti.RingTheory.Algebraic.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The translations of the Hermitian function field
 
-Let `K` have exponential characteristic `p`, let `q = p ^ n > 1`, and let `x, y` be Hermitian
-coordinates on `F / K`: `F = K(x, y)` with `x` transcendental and `y ^ q + y = x ^ (q + 1)`. For
-`a, b ∈ K` with
+Let $`K` have exponential characteristic $`p`, let $`q = p^n > 1`, and let $`x, y` be Hermitian
+coordinates on $`F / K`: $`F = K(x, y)` with $`x` transcendental and $`y^q + y = x^{q + 1}`. For
+$`a, b \in K` with
 
-`a ^ (q ^ 2) = a` and `b ^ q + b = a ^ (q + 1)`
+$`a^{q^2} = a` and $`b^q + b = a^{q + 1}`
 
-there is a unique `K`-automorphism `σ_{a,b}` of `F` with
+there is a unique $`K`-automorphism $`\sigma_{a,b}` of $`F` with
 
-`σ_{a,b} x = x + a` and `σ_{a,b} y = y + a ^ q x + b`.
+$`\sigma_{a,b} x = x + a` and $`\sigma_{a,b} y = y + a^q x + b`.
 
-Over `K = 𝔽_{q²}`, where `F` is the Hermitian function field (Stichtenoth, Section 6.4), these
-automorphisms form a group of order `q³` (`natCard_hermitianTranslations` below). Its order is a
-power of `p`. Classically the genus of `F` is `q (q - 1) / 2`, so for large `q` the order `q³`
-exceeds `84 (g - 1)`. This is why the Hurwitz bound
-`TauCeti.natCard_le_eighty_four_mul_genus_sub_one` needs its tameness hypothesis. The genus and
-this comparison are not proved in this file.
+Over $`K = \mathbb{F}_{q^2}`, where $`F` is the Hermitian function field (Stichtenoth, Section 6.4),
+these automorphisms form a group of order $`q^3`
+({forward (full := TauCeti.IsHermitianCoordinates.natCard_hermitianTranslations)}`natCard_hermitianTranslations`
+below). Its order is a power of $`p`. Classically the genus of $`F` is $`q(q - 1) / 2`, so for large
+$`q` the order $`q^3` exceeds $`84(g - 1)`. This is why the Hurwitz bound
+{name (scope := "TauCeti.FieldTheory.FunctionField.Automorphism.HurwitzBound")}`TauCeti.natCard_le_eighty_four_mul_genus_sub_one`
+needs its tameness hypothesis. The genus and this comparison are not proved in this file.
 
-The automorphism is built in two steps. On `K(x)`, the substitution `x ↦ x + a` is defined
-because `x + a` is again transcendental. It extends to `F = K(x)(y)`, because the minimal
-polynomial of `y` over `K(x)` is `T ^ q + T - x ^ (q + 1)`
-(`TauCeti.IsHermitianCoordinates.minpoly_adjoin_x`). Its image under the substitution is
-`T ^ q + T - (x + a) ^ (q + 1)`, and `y + a ^ q x + b` is a root, since raising to the power `q`
-is additive. The two conditions on `(a, b)` are exactly what this needs.
+The automorphism is built in two steps. On $`K(x)`, the substitution $`x \mapsto x + a` is defined
+because $`x + a` is again transcendental. It extends to $`F = K(x)(y)`, because the minimal
+polynomial of $`y` over $`K(x)` is $`T^q + T - x^{q + 1}`
+({name}`TauCeti.IsHermitianCoordinates.minpoly_adjoin_x`). Its image under the substitution is
+$`T^q + T - (x + a)^{q + 1}`, and $`y + a^q x + b` is a root, since raising to the power $`q`
+is additive. The two conditions on $`(a, b)` are exactly what this needs.
 
-Closure of the set of these automorphisms under composition and inverses is a computation on
-the two generators: `σ_{a,b} ∘ σ_{a',b'} = σ_{a + a', b + b' + a a'^q}` and
-`σ_{a,b}⁻¹ = σ_{-a, b^q}` (`TauCeti.IsHermitianCoordinates.translation_mul` and
-`TauCeti.IsHermitianCoordinates.translation_inv`). The subgroup `TauCeti.hermitianTranslations`
-is defined by this action on `x` and `y`, so it makes sense with no hypothesis on `x` and `y`.
-Over `K = 𝔽_{q²}` every `a` satisfies `a ^ (q ^ 2) = a`, so the translations correspond to the
-pairs `(a, b)` with `b ^ q + b = a ^ (q + 1)`. Swapped, these are the solutions `(b, a)` of the
-affine trace equation `b + b ^ q = a ^ q a`, and `TauCeti.FiniteField.natCard_add_pow_eq_pow_mul`
-counts `q³` of them: `q` choices of `b` for each of the `q²` choices of `a`.
+Closure of the set of these automorphisms under composition and inverses is a computation on the two
+generators: $`\sigma_{a,b} \circ \sigma_{a',b'} = \sigma_{a + a', b + b' + a a'^q}` and
+$`\sigma_{a,b}^{-1} = \sigma_{-a, b^q}` ({forward}`TauCeti.IsHermitianCoordinates.translation_mul`
+and {forward}`TauCeti.IsHermitianCoordinates.translation_inv`). The subgroup
+{forward}`TauCeti.hermitianTranslations` is defined by this action on $`x` and $`y`, so it makes
+sense with no hypothesis on $`x` and $`y`. Over $`K = \mathbb{F}_{q^2}` every $`a` satisfies
+$`a^{q^2} = a`, so the translations correspond to the pairs $`(a, b)` with $`b^q + b = a^{q + 1}`.
+Swapped, these are the solutions $`(b, a)` of the affine trace equation $`b + b^q = a^q a`, and
+{name}`TauCeti.FiniteField.natCard_add_pow_eq_pow_mul` counts $`q^3` of them: $`q` choices of $`b`
+for each of the $`q^2` choices of $`a`.
 
 ## Main definitions
 
-* `TauCeti.hermitianTranslations K p n x y`: the subgroup of `K`-automorphisms `σ` of `F` with
-  `σ x = x + a` and `σ y = y + a ^ q x + b` for some `a, b ∈ K` with `a ^ (q ^ 2) = a` and
-  `b ^ q + b = a ^ (q + 1)`, where `q = p ^ n`.
-* `TauCeti.IsHermitianCoordinates.translation`: the automorphism `σ_{a,b}`.
+* {forward}`TauCeti.hermitianTranslations` applied to $`K`, $`p`, $`n`, $`x`, $`y`: the subgroup of
+  $`K`-automorphisms $`\sigma` of $`F` with $`\sigma x = x + a` and $`\sigma y = y + a^q x + b` for
+  some $`a, b \in K` with $`a^{q^2} = a` and $`b^q + b = a^{q + 1}`, where $`q = p^n`.
+* {forward}`TauCeti.IsHermitianCoordinates.translation`: the automorphism $`\sigma_{a,b}`.
 
 ## Main results
 
-* `TauCeti.IsHermitianCoordinates.translation_apply_x` and
-  `TauCeti.IsHermitianCoordinates.translation_apply_y`: the values of `σ_{a,b}` on `x` and `y`.
-* `TauCeti.mem_hermitianTranslations`: membership in the translation group, unfolded.
-* `TauCeti.IsHermitianCoordinates.translation_mem_hermitianTranslations` and
-  `TauCeti.IsHermitianCoordinates.exists_translation_eq`: the translation group consists exactly
-  of the automorphisms `σ_{a,b}`.
-* `TauCeti.IsHermitianCoordinates.translation_inj`: `σ_{a,b}` determines `(a, b)`.
-* `TauCeti.IsHermitianCoordinates.translation_mul`, `TauCeti.IsHermitianCoordinates.translation_inv`
-  and `TauCeti.IsHermitianCoordinates.translation_zero`: the group law on the parameters.
-* `TauCeti.add_pow_pow_sq_eq_add`, `TauCeti.neg_pow_pow_sq_eq_neg`,
-  `TauCeti.pow_add_self_add_add_mul_pow_eq_add_pow_succ` and
-  `TauCeti.pow_pow_add_pow_eq_neg_pow_succ`: the parameters of a composite and of an inverse again
-  satisfy the two conditions on `(a, b)`.
-* `TauCeti.IsHermitianCoordinates.finite_hermitianTranslations`: the translation group is
+* {forward}`TauCeti.IsHermitianCoordinates.translation_apply_x` and
+  {forward}`TauCeti.IsHermitianCoordinates.translation_apply_y`: the values of $`\sigma_{a,b}` on
+  $`x` and $`y`.
+* {forward}`TauCeti.mem_hermitianTranslations`: membership in the translation group, unfolded.
+* {forward}`TauCeti.IsHermitianCoordinates.translation_mem_hermitianTranslations` and
+  {forward}`TauCeti.IsHermitianCoordinates.exists_translation_eq`: the translation group consists
+  exactly of the automorphisms $`\sigma_{a,b}`.
+* {forward}`TauCeti.IsHermitianCoordinates.translation_inj`: $`\sigma_{a,b}` determines $`(a, b)`.
+* {forward}`TauCeti.IsHermitianCoordinates.translation_mul`,
+  {forward}`TauCeti.IsHermitianCoordinates.translation_inv` and
+  {forward}`TauCeti.IsHermitianCoordinates.translation_zero`: the group law on the parameters.
+* {forward}`TauCeti.add_pow_pow_sq_eq_add`, {forward}`TauCeti.neg_pow_pow_sq_eq_neg`,
+  {forward}`TauCeti.pow_add_self_add_add_mul_pow_eq_add_pow_succ` and
+  {forward}`TauCeti.pow_pow_add_pow_eq_neg_pow_succ`: the parameters of a composite and of an
+  inverse again satisfy the two conditions on $`(a, b)`.
+* {forward}`TauCeti.IsHermitianCoordinates.finite_hermitianTranslations`: the translation group is
   finite over any finite constant field.
-* `TauCeti.IsHermitianCoordinates.natCard_hermitianTranslations`: over a field `K` with
-  `Nat.card K = q ^ 2`, the group of translations has order `q³`.
+* {forward}`TauCeti.IsHermitianCoordinates.natCard_hermitianTranslations`: over a field $`K` with
+  {forward_lean}`Nat.card K = q ^ 2`, the group of translations has order $`q^3`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section 6.4.
 -/
 
@@ -98,19 +105,20 @@ section Parameters
 
 variable {R : Type*} [CommRing R] {p n : ℕ} [ExpChar R p] {a b a' b' : R}
 
-/-- The solutions of `a ^ (q ^ 2) = a`, `q = p ^ n`, are closed under addition. -/
+/-- The solutions of $`a^{q^2} = a`, $`q = p^n`, are closed under addition. -/
 theorem add_pow_pow_sq_eq_add (ha : a ^ (p ^ n) ^ 2 = a) (ha' : a' ^ (p ^ n) ^ 2 = a') :
     (a + a') ^ (p ^ n) ^ 2 = a + a' := by
   rw [sq, pow_mul, add_pow_expChar_pow, add_pow_expChar_pow,
     pow_pow_eq_self_of_pow_sq_eq_self ha, pow_pow_eq_self_of_pow_sq_eq_self ha']
 
-/-- The solutions of `a ^ (q ^ 2) = a`, `q = p ^ n`, are closed under negation. -/
+/-- The solutions of $`a^{q^2} = a`, $`q = p^n`, are closed under negation. -/
 theorem neg_pow_pow_sq_eq_neg (ha : a ^ (p ^ n) ^ 2 = a) : (-a) ^ (p ^ n) ^ 2 = -a := by
   rw [sq, pow_mul, neg_pow_expChar_pow, neg_pow_expChar_pow,
     pow_pow_eq_self_of_pow_sq_eq_self ha]
 
-/-- The parameters of the composite translation `σ_{a,b} ∘ σ_{a',b'} = σ_{a + a', b + b' + a a'^q}`
-satisfy the Hermitian equation `b ^ q + b = a ^ (q + 1)`. -/
+/-- The parameters of the composite translation
+$`\sigma_{a,b} \circ \sigma_{a',b'} = \sigma_{a + a', b + b' + a a'^q}` satisfy the Hermitian
+equation $`b^q + b = a^{q + 1}`. -/
 theorem pow_add_self_add_add_mul_pow_eq_add_pow_succ (ha' : a' ^ (p ^ n) ^ 2 = a')
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) (hb' : b' ^ p ^ n + b' = a' ^ (p ^ n + 1)) :
     (b + b' + a * a' ^ p ^ n) ^ p ^ n + (b + b' + a * a' ^ p ^ n) = (a + a') ^ (p ^ n + 1) := by
@@ -118,8 +126,8 @@ theorem pow_add_self_add_add_mul_pow_eq_add_pow_succ (ha' : a' ^ (p ^ n) ^ 2 = a
     at hb hb' ⊢
   linear_combination hb + hb'
 
-/-- The parameters of the inverse translation `σ_{a,b}⁻¹ = σ_{-a, b^q}` satisfy the Hermitian
-equation `b ^ q + b = a ^ (q + 1)`. -/
+/-- The parameters of the inverse translation $`\sigma_{a,b}^{-1} = \sigma_{-a, b^q}` satisfy the
+Hermitian equation $`b^q + b = a^{q + 1}`. -/
 theorem pow_pow_add_pow_eq_neg_pow_succ (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) :
     (b ^ p ^ n) ^ p ^ n + b ^ p ^ n = (-a) ^ (p ^ n + 1) := by
@@ -135,12 +143,12 @@ section Subgroup
 
 variable (K) (p n : ℕ) [ExpChar K p] (x y : F)
 
-/-- The **translations of the Hermitian function field**, with `q = p ^ n`: the
-`K`-automorphisms `σ` of `F` for which there are `a, b ∈ K` with `a ^ (q ^ 2) = a`,
-`b ^ q + b = a ^ (q + 1)`, `σ x = x + a` and `σ y = y + a ^ q x + b`.
+/-- The *translations of the Hermitian function field*, with $`q = p^n`: the {lean}`K`-automorphisms
+$`\sigma` of {lean}`F` for which there are $`a, b \in K` with $`a^{q^2} = a`,
+$`b^q + b = a^{q + 1}`, $`\sigma x = x + a` and $`\sigma y = y + a^q x + b`.
 
-When `x` and `y` are Hermitian coordinates, each such pair `(a, b)` is realized
-(`TauCeti.IsHermitianCoordinates.translation`) by exactly one automorphism. -/
+When {lean}`x` and {lean}`y` are Hermitian coordinates, each such pair $`(a, b)` is realized
+({forward}`TauCeti.IsHermitianCoordinates.translation`) by exactly one automorphism. -/
 noncomputable def hermitianTranslations : Subgroup (F ≃ₐ[K] F) where
   carrier := {σ | ∃ a b : K, a ^ (p ^ n) ^ 2 = a ∧ b ^ p ^ n + b = a ^ (p ^ n + 1) ∧
     σ x = x + algebraMap K F a ∧ σ y = y + algebraMap K F (a ^ p ^ n) * x + algebraMap K F b}
@@ -187,7 +195,7 @@ section AdjoinRoot
 variable {q : ℕ} (h : IsHermitianCoordinates K q x y)
 include h
 
-/-- The identification of `F` with `K(x)[T] / (T ^ q + T - x ^ (q + 1))`. -/
+/-- The identification of {lean}`F` with $`K(x)[T] / (T^q + T - x^{q + 1})`. -/
 private noncomputable def adjoinRootEquiv : AdjoinRoot (minpoly K⟮x⟯ y) ≃ₐ[K⟮x⟯] F :=
   (IntermediateField.adjoinRootEquivAdjoin K⟮x⟯ h.isIntegral_adjoin_x).trans
     ((IntermediateField.equivOfEq h.adjoin_adjoin_eq_top).trans IntermediateField.topEquiv)
@@ -200,7 +208,7 @@ end AdjoinRoot
 variable {p n : ℕ} [ExpChar K p] (h : IsHermitianCoordinates K (p ^ n) x y) (hq : 1 < p ^ n)
 
 include h in
-/-- `y + a ^ q x + b` is a root of `T ^ q + T - (x + a) ^ (q + 1)`. -/
+/-- $`y + a^q x + b` is a root of $`T^q + T - (x + a)^{q + 1}`. -/
 private theorem pow_add_self_eq {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) :
     (y + algebraMap K F (a ^ p ^ n) * x + algebraMap K F b) ^ p ^ n +
@@ -214,8 +222,8 @@ private theorem pow_add_self_eq {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
 
 include h hq
 
-/-- `y + a ^ q x + b` is a root of the image of the minimal polynomial of `y` under the
-substitution `x ↦ x + a`. -/
+/-- $`y + a^q x + b` is a root of the image of the minimal polynomial of {lean}`y` under the
+substitution $`x \mapsto x + a`. -/
 private theorem eval₂_minpoly {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) :
     (minpoly K⟮x⟯ y).eval₂ (h.transcendental_x.algHomAdjoin
@@ -223,8 +231,9 @@ private theorem eval₂_minpoly {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
       (y + algebraMap K F (a ^ p ^ n) * x + algebraMap K F b) = 0 := by
   simpa [h.minpoly_adjoin_x hq, sub_eq_zero, eval₂_pow] using h.pow_add_self_eq ha hb
 
-/-- The `K`-algebra endomorphism `σ_{a,b}` of `F`, before it is shown to be bijective: the
-substitution `x ↦ x + a` on `K(x)`, extended to `F = K(x)[T] / (minpoly)` by `T ↦ y + a ^ q x + b`.
+/-- The {lean}`K`-algebra endomorphism $`\sigma_{a,b}` of {lean}`F`, before it is shown to be
+bijective: the substitution $`x \mapsto x + a` on $`K(x)`, extended to
+$`F = K(x)[T] / (\operatorname{minpoly})` by $`T \mapsto y + a^q x + b`.
 -/
 private noncomputable def translationAlgHom {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) : F →ₐ[K] F :=
@@ -253,9 +262,9 @@ private theorem translationAlgHom_apply_y {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     simp [translationAlgHom]
   rwa [h.adjoinRootEquiv_root] at this
 
-/-- **The translation `σ_{a,b}` of the Hermitian function field**: the `K`-automorphism of `F`
-with `x ↦ x + a` and `y ↦ y + a ^ q x + b`, where `q = p ^ n`, for `a ^ (q ^ 2) = a` and
-`b ^ q + b = a ^ (q + 1)`. -/
+/-- *The translation $`\sigma_{a,b}` of the Hermitian function field*: the {lean}`K`-automorphism of
+{lean}`F` with $`x \mapsto x + a` and $`y \mapsto y + a^q x + b`, where $`q = p^n`, for
+$`a^{q^2} = a` and $`b^q + b = a^{q + 1}`. -/
 noncomputable def translation {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) : F ≃ₐ[K] F :=
   AlgEquiv.ofBijective (h.translationAlgHom hq ha hb) ⟨(h.translationAlgHom hq ha hb).injective, by
@@ -274,27 +283,27 @@ noncomputable def translation {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     rintro z (rfl | rfl)
     exacts [hx, hy]⟩
 
-/-- `σ_{a,b} x = x + a`. -/
+/-- $`\sigma_{a,b} x = x + a`. -/
 @[simp]
 theorem translation_apply_x {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) :
     h.translation hq ha hb x = x + algebraMap K F a :=
   h.translationAlgHom_apply_x hq ha hb
 
-/-- `σ_{a,b} y = y + a ^ q x + b`. -/
+/-- $`\sigma_{a,b} y = y + a^q x + b`. -/
 @[simp]
 theorem translation_apply_y {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) :
     h.translation hq ha hb y = y + algebraMap K F (a ^ p ^ n) * x + algebraMap K F b :=
   h.translationAlgHom_apply_y hq ha hb
 
-/-- The translation `σ_{a,b}` lies in the translation group. -/
+/-- The translation $`\sigma_{a,b}` lies in the translation group. -/
 theorem translation_mem_hermitianTranslations {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) :
     h.translation hq ha hb ∈ hermitianTranslations K p n x y :=
   ⟨a, b, ha, hb, h.translation_apply_x hq ha hb, h.translation_apply_y hq ha hb⟩
 
-/-- **Faithfulness**: `σ_{a,b} = σ_{a',b'}` exactly when `a = a'` and `b = b'`. -/
+/-- *Faithfulness*: $`\sigma_{a,b} = \sigma_{a',b'}` exactly when $`a = a'` and $`b = b'`. -/
 @[simp]
 theorem translation_inj {a b a' b' : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) (ha' : a' ^ (p ^ n) ^ 2 = a')
@@ -308,7 +317,7 @@ theorem translation_inj {a b a' b' : K} (ha : a ^ (p ^ n) ^ 2 = a)
   simp only [translation_apply_y, add_right_inj] at hy
   exact ⟨rfl, (algebraMap K F).injective hy⟩
 
-/-- Every element of `TauCeti.hermitianTranslations` is a translation `σ_{a,b}`. -/
+/-- Every element of {name}`TauCeti.hermitianTranslations` is a translation $`\sigma_{a,b}`. -/
 theorem exists_translation_eq {σ : F ≃ₐ[K] F} (hσ : σ ∈ hermitianTranslations K p n x y) :
     ∃ (a b : K) (ha : a ^ (p ^ n) ^ 2 = a) (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)),
       h.translation hq ha hb = σ := by
@@ -316,7 +325,8 @@ theorem exists_translation_eq {σ : F ≃ₐ[K] F} (hσ : σ ∈ hermitianTransl
   refine ⟨a, b, ha, hb, IntermediateField.algEquiv_ext_of_adjoin_eq_top h.adjoin_eq_top ?_⟩
   rintro z (rfl | rfl) <;> simp [hσx, hσy]
 
-/-- **The composition law**: `σ_{a,b} ∘ σ_{a',b'} = σ_{a + a', b + b' + a a'^q}`. -/
+/-- *The composition law*: $`\sigma_{a,b} \circ \sigma_{a',b'} = \sigma_{a + a', b + b' + a a'^q}`.
+-/
 theorem translation_mul {a b a' b' : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) (ha' : a' ^ (p ^ n) ^ 2 = a')
     (hb' : b' ^ p ^ n + b' = a' ^ (p ^ n + 1)) :
@@ -328,7 +338,7 @@ theorem translation_mul {a b a' b' : K} (ha : a ^ (p ^ n) ^ 2 = a)
   · simp [add_assoc]
   · simp [add_pow_expChar_pow]; ring
 
-/-- **The inverse law**: `σ_{a,b}⁻¹ = σ_{-a, b^q}`. -/
+/-- *The inverse law*: $`\sigma_{a,b}^{-1} = \sigma_{-a, b^q}`. -/
 theorem translation_inv {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     (hb : b ^ p ^ n + b = a ^ (p ^ n + 1)) :
     (h.translation hq ha hb)⁻¹ =
@@ -342,7 +352,7 @@ theorem translation_inv {a b : K} (ha : a ^ (p ^ n) ^ 2 = a)
     simp [neg_pow_expChar_pow, (expChar_pos K p).ne']
     linear_combination hbF
 
-/-- **The identity**: `σ_{0,0} = 1`. -/
+/-- *The identity*: $`\sigma_{0,0} = 1`. -/
 @[simp]
 theorem translation_zero (ha : (0 : K) ^ (p ^ n) ^ 2 = 0)
     (hb : (0 : K) ^ p ^ n + 0 = 0 ^ (p ^ n + 1)) : h.translation hq ha hb = 1 := by
@@ -367,9 +377,10 @@ theorem finite_hermitianTranslations [Finite K] :
   · rw [hy σ, hy τ, ha', hb']
 
 omit hq in
-/-- **The order of the translation group**: over a field `K` with `Nat.card K = q ^ 2`,
-`q = p ^ n`, the translations of the Hermitian function field form a group of order `q³`. No
-`[Finite K]` is assumed: the `Nat.card` equation implies it. -/
+/-- *The order of the translation group*: over a field {lean}`K` with
+{forward_lean}`Nat.card K = q ^ 2`, $`q = p^n`, the translations of the Hermitian function field
+form a group of order $`q^3`. No {lean}`[Finite K]` is assumed: the {name}`Nat.card` equation
+implies it. -/
 theorem natCard_hermitianTranslations (hK : Nat.card K = (p ^ n) ^ 2) :
     Nat.card (hermitianTranslations K p n x y) = (p ^ n) ^ 3 := by
   have := finite_of_natCard_eq_pow (expChar_pow_pos K p n).ne' hK

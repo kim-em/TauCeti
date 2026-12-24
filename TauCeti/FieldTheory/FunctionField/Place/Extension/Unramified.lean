@@ -10,72 +10,78 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Inertia
 -- Proof-only: every place of the base has a place above it.
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified places in composita and Galois closures
 
-A place `P` of `F / k` is **unramified** in an algebraic extension `F' / k'` when some place of
-`F'` lies above it and every place `P'` of `F'` above it has ramification index
-`e(P' ∣ P) = 1` and separable residue extension `F'_{P'} / F_P`. Over a perfect residue field
-the separability condition is automatic, and this is Stichtenoth's notion (Definition 3.1.13).
-In general it cannot be dropped. Over `𝔽_p(s)(t)`, the Artin–Schreier extensions
-`y^p - y = s t^{-p}` and `y^p - y = (s + t) t^{-p}` both have `e = 1` at `t = 0`, with residue
-extension `𝔽_p(s^{1/p}) / 𝔽_p(s)`. Their compositum contains a root of `y^p - y = -t^{1 - p}`,
-so it is ramified there.
+A place $`P` of $`F / k` is *unramified* in an algebraic extension $`F' / k'` when some place of
+$`F'` lies above it and every place $`P'` of $`F'` above it has ramification index
+$`e(P' \mid P) = 1` and separable residue extension $`F'_{P'} / F_P`. Over a perfect residue field
+the separability condition is automatic, and this is Stichtenoth's notion (Definition 3.1.13). In
+general it cannot be dropped. Over $`\mathbb{F}_p(s)(t)`, the Artin–Schreier extensions
+$`y^p - y = s t^{-p}` and $`y^p - y = (s + t) t^{-p}` both have $`e = 1` at $`t = 0`, with residue
+extension $`\mathbb{F}_p(s^{1/p}) / \mathbb{F}_p(s)`. Their compositum contains a root of
+$`y^p - y = -t^{1 - p}`, so it is ramified there.
 
-In a finite Galois extension `M / F`, the restriction of a place `Q` of `M` to an intermediate
-field `E` is unramified over `F` exactly when `E` lies in the inertia field of `Q`
-(`TauCeti.Place.le_inertiaField_iff`). This file draws the two consequences of Stichtenoth's
+In a finite Galois extension $`M / F`, the restriction of a place $`Q` of $`M` to an intermediate
+field $`E` is unramified over $`F` exactly when $`E` lies in the inertia field of $`Q`
+({name}`TauCeti.Place.le_inertiaField_iff`). This file draws the two consequences of Stichtenoth's
 Corollary 3.9.3, for arbitrary residue fields. The fixing subgroup of a compositum is the
-intersection of the fixing subgroups, so a place is unramified in `E₁ E₂` exactly when it is
-unramified in `E₁` and in `E₂`. The Galois group permutes the places above `P` and carries their
-inertia fields along (`TauCeti.Place.inertiaField_smul`), so a place unramified in `E` is
-unramified in every conjugate of `E`, hence in the Galois closure of `E`, which those conjugates
-generate. Every finite separable extension of `F` embeds into a finite Galois one, and
-unramifiedness is invariant under isomorphism over `F`
-(`TauCeti.Place.isUnramified_iff_of_algEquiv`), so these statements cover the composita and
+intersection of the fixing subgroups, so a place is unramified in $`E_1 E_2` exactly when it is
+unramified in $`E_1` and in $`E_2`. The Galois group permutes the places above $`P` and carries
+their inertia fields along ({name}`TauCeti.Place.inertiaField_smul`), so a place unramified in $`E`
+is unramified in every conjugate of $`E`, hence in the Galois closure of $`E`, which those
+conjugates generate. Every finite separable extension of $`F` embeds into a finite Galois one, and
+unramifiedness is invariant under isomorphism over $`F`
+({forward}`TauCeti.Place.isUnramified_iff_of_algEquiv`), so these statements cover the composita and
 Galois closures of finite separable extensions. This transport through a finite Galois overfield
-follows the proof of `TauCeti.Place.isSplitCompletely_sup_iff` in
-`TauCeti/FieldTheory/FunctionField/Place/Extension/Splitting/Compositum.lean`.
+follows the proof of
+{name (scope := "TauCeti.FieldTheory.FunctionField.Place.Extension.Splitting.Compositum")}`TauCeti.Place.isSplitCompletely_sup_iff`
+in {module -checked}`TauCeti.FieldTheory.FunctionField.Place.Extension.Splitting.Compositum`.
 
-Ramification indices multiply in a tower `F₀ ⊆ F₁ ⊆ F₂`, and residue extensions are separable for
-the whole tower exactly when they are for both steps (`TauCeti.Place.ramificationIdx_restrict_mul`
-and its companions in `TauCeti/FieldTheory/FunctionField/Place/Extension/Tower.lean`). So a place
-of `F₀` is unramified in `F₂` exactly when it is unramified in `F₁` and every place of `F₁` above
-it is unramified in `F₂`. The **branch places** of an extension are the places that are not
-unramified in it; for finite maps of curves `f : X → Y` and `g : Y → Z` the tower statement reads
-`Branch(g ∘ f) = g(Branch f) ∪ Branch g`.
+Ramification indices multiply in a tower $`F_0 \subseteq F_1 \subseteq F_2`, and residue extensions
+are separable for the whole tower exactly when they are for both steps
+({name}`TauCeti.Place.ramificationIdx_restrict_mul` and its companions in
+{module}`TauCeti.FieldTheory.FunctionField.Place.Extension.Tower`). So a place of $`F_0` is
+unramified in $`F_2` exactly when it is unramified in $`F_1` and every place of $`F_1` above it is
+unramified in $`F_2`. The *branch places* of an extension are the places that are not unramified in
+it; for finite maps of curves $`f : X \to Y` and $`g : Y \to Z` the tower statement reads
+$`\operatorname{Branch}(g \circ f) = g(\operatorname{Branch}(f)) \cup \operatorname{Branch}(g)`.
 
 ## Main definitions
 
-* `TauCeti.Place.IsUnramified`: a place is unramified in an extension, with the characteristic
-  property `TauCeti.Place.isUnramified_iff` and the projections
-  `IsUnramified.exists_restrict_eq`, `IsUnramified.ramificationIdx_eq_one` and
-  `IsUnramified.isSeparable`.
-* `TauCeti.Place.branchPlaces`: the places of the base field that are not unramified in an
+* {forward}`TauCeti.Place.IsUnramified`: a place is unramified in an extension, with the
+  characteristic property {forward}`TauCeti.Place.isUnramified_iff` and the projections
+  {forward (full := TauCeti.Place.IsUnramified.exists_restrict_eq)}`IsUnramified.exists_restrict_eq`,
+  {forward (full := TauCeti.Place.IsUnramified.ramificationIdx_eq_one)}`IsUnramified.ramificationIdx_eq_one`
+  and {forward (full := TauCeti.Place.IsUnramified.isSeparable)}`IsUnramified.isSeparable`.
+* {forward}`TauCeti.Place.branchPlaces`: the places of the base field that are not unramified in an
   extension.
 
 ## Main results
 
-* `TauCeti.Place.not_isUnramified_of_degree_eq_one`: a place of degree one is not unramified once
-  the constants contain a purely inseparable element outside `k`, whatever the ramification
-  indices are.
-* `TauCeti.Place.isUnramified_iff_of_algEquiv`: unramifiedness is invariant under an isomorphism
-  of the upstairs field over the base field.
-* `TauCeti.Place.isUnramified_tower_iff`: **a place is unramified in a tower exactly when it is
-  unramified in the lower step and every place above it is unramified in the upper step**.
-* `TauCeti.Place.branchPlaces_eq_image_union`: the branch places of a tower are the branch places
-  of the lower step together with the places below the branch places of the upper step.
-* `TauCeti.Place.isUnramified_iff_forall_le_inertiaField`: a place is unramified in `E` exactly
-  when `E` lies in the inertia field of every place of `M` above it.
-* `TauCeti.Place.isUnramified_sup_iff`: **a place is unramified in a compositum of finite
-  separable extensions exactly when it is unramified in both constituents**.
-* `TauCeti.Place.isUnramified_normalClosure_iff`: **a place is unramified in the Galois closure
-  of `E` exactly when it is unramified in `E`**.
+* {forward}`TauCeti.Place.not_isUnramified_of_degree_eq_one`: a place of degree one is not
+  unramified once the constants contain a purely inseparable element outside $`k`, whatever the
+  ramification indices are.
+* {forward}`TauCeti.Place.isUnramified_iff_of_algEquiv`: unramifiedness is invariant under an
+  isomorphism of the upstairs field over the base field.
+* {forward}`TauCeti.Place.isUnramified_tower_iff`: *a place is unramified in a tower exactly when it
+  is unramified in the lower step and every place above it is unramified in the upper step*.
+* {forward}`TauCeti.Place.branchPlaces_eq_image_union`: the branch places of a tower are the branch
+  places of the lower step together with the places below the branch places of the upper step.
+* {forward}`TauCeti.Place.isUnramified_iff_forall_le_inertiaField`: a place is unramified in $`E`
+  exactly when $`E` lies in the inertia field of every place of $`M` above it.
+* {forward}`TauCeti.Place.isUnramified_sup_iff`: *a place is unramified in a compositum of finite
+  separable extensions exactly when it is unramified in both constituents*.
+* {forward}`TauCeti.Place.isUnramified_normalClosure_iff`: *a place is unramified in the Galois
+  closure of $`E` exactly when it is unramified in $`E`*.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.1.6, Definition 3.1.13 and Corollary 3.9.3.
 -/
 
@@ -97,11 +103,12 @@ variable [Algebra k k'] [Algebra k F] [Algebra k' F'] [Algebra F F'] [Algebra k 
 variable [IsScalarTower k k' F'] [IsScalarTower k F F']
 variable [Algebra.IsIntegral F F']
 
-/-- A place `P` of `F / k` is **unramified** in `F' / k'` when it has a place `P'` of `F'`
-above it, and every such `P'` has ramification index `e(P' ∣ P) = 1` and a separable residue
-extension `F'_{P'} / F_P` (Stichtenoth, Definition 3.1.13, where the residue extensions are
+/-- A place {lean}`P` of $`F / k` is *unramified* in $`F' / k'` when it has a place $`P'` of
+{lean}`F'` above it, and every such $`P'` has ramification index $`e(P' \mid P) = 1` and a separable
+residue extension $`F'_{P'} / F_P` (Stichtenoth, Definition 3.1.13, where the residue extensions are
 separable because the constant field is perfect). The existence clause keeps the predicate from
-holding vacuously when no place of `F' / k'` lies above `P`, for instance when `k' = F' = F`. -/
+holding vacuously when no place of $`F' / k'` lies above {lean}`P`, for instance when
+$`k' = F' = F`. -/
 def IsUnramified (P : Place k F) : Prop :=
   (∃ P' : Place k' F', P'.restrict k F = P) ∧
     ∀ P' : Place k' F', P'.restrict k F = P →
@@ -138,11 +145,11 @@ theorem IsUnramified.isSeparable {P : Place k F}
   (hP.2 P' hP').2
 
 variable (k' F') in
-/-- The **branch places** of `F' / k'` over `F / k`: the places of `F` that are not unramified in
-`F'`. When every place of `F` lies below a place of `F'`, as for a finite extension of function
-fields, these are the places of `F` lying below a place of `F'` with ramification index greater
-than one or with an inseparable residue extension. When moreover the residue fields have
-characteristic zero, only the ramification index matters. -/
+/-- The *branch places* of $`F' / k'` over $`F / k`: the places of {lean}`F` that are not unramified
+in {lean}`F'`. When every place of {lean}`F` lies below a place of {lean}`F'`, as for a finite
+extension of function fields, these are the places of {lean}`F` lying below a place of {lean}`F'`
+with ramification index greater than one or with an inseparable residue extension. When moreover the
+residue fields have characteristic zero, only the ramification index matters. -/
 def branchPlaces : Set (Place k F) :=
   {P | ¬P.IsUnramified (k' := k') (F' := F')}
 
@@ -151,9 +158,9 @@ theorem mem_branchPlaces_iff {P : Place k F} :
     P ∈ branchPlaces k' F' ↔ ¬P.IsUnramified (k' := k') (F' := F') :=
   Iff.rfl
 
-/-- **A rational place is not unramified in a purely inseparable extension of constants**: if `P`
-has degree one and `k'` contains `α ∉ k` with `α ^ (q ^ n) ∈ k`, then `P` is not unramified in
-`F' / k'`, whatever the ramification indices are. -/
+/-- *A rational place is not unramified in a purely inseparable extension of constants*: if
+{lean}`P` has degree one and {lean}`k'` contains $`\alpha \notin k` with $`\alpha^{q^n} \in k`, then
+{lean}`P` is not unramified in $`F' / k'`, whatever the ramification indices are. -/
 theorem not_isUnramified_of_degree_eq_one {P : Place k F} (hP : P.degree = 1) (q : ℕ)
     [ExpChar k q] {α : k'} (hα : α ∉ (algebraMap k k').range) {n : ℕ}
     (hn : α ^ q ^ n ∈ (algebraMap k k').range) :
@@ -181,8 +188,8 @@ private theorem cast_residue {Q₁ Q₂ : Place k F} (hQ : Q₁ = Q₂) (x : Q�
   obtain rfl : y = x := Subtype.ext hy
   rfl
 
-/-- Transport along an isomorphism `e : L ≃ L'` over `F` preserves both conditions defining an
-unramified place, place by place. -/
+/-- Transport along an isomorphism $`e : L \simeq L'` over {lean}`F` preserves both conditions
+defining an unramified place, place by place. -/
 private theorem unramified_map_iff (e : L ≃ₐ[F] L') (Q : Place k L) :
     (ramificationIdx F (Q.map (e.restrictScalars k)) = 1 ∧
       Algebra.IsSeparable ((Q.map (e.restrictScalars k)).restrict k F).ResidueField
@@ -208,7 +215,7 @@ private theorem unramified_map_iff (e : L ≃ₐ[F] L') (Q : Place k L) :
   rw [Subtype.ext_iff, coe_integersEquivMap, coe_algebraMap_integers, coe_algebraMap_integers]
   exact e.commutes (x : F)
 
-/-- **Unramifiedness depends only on the extension**: it is invariant under an isomorphism of the
+/-- *Unramifiedness depends only on the extension*: it is invariant under an isomorphism of the
 upstairs field over the base field. This moves a finite separable extension into a finite Galois
 overfield without changing which places are unramified in it. -/
 theorem isUnramified_iff_of_algEquiv (P : Place k F) (e : L ≃ₐ[F] L') :
@@ -240,9 +247,9 @@ variable [IsScalarTower k₀ k₂ F₂] [IsScalarTower k₀ F₀ F₂]
 -- found by instance search, and restricting places of `F₂` to `F₀` needs it.
 variable [Algebra.IsIntegral F₀ F₁] [Algebra.IsIntegral F₁ F₂] [Algebra.IsIntegral F₀ F₂]
 
-/-- A place `P₂` of `F₂` is unramified over `F₀` exactly when it is unramified over `F₁` and its
-restriction `P₂ ∩ F₁` is unramified over `F₀`, both for the ramification index and for the
-separability of the residue extension. -/
+/-- A place {lean}`P₂` of {lean}`F₂` is unramified over {lean}`F₀` exactly when it is unramified
+over {lean}`F₁` and its restriction $`P_2 \cap F_1` is unramified over {lean}`F₀`, both for the
+ramification index and for the separability of the residue extension. -/
 private theorem unramified_restrict_iff (P₂ : Place k₂ F₂) :
     (ramificationIdx F₀ P₂ = 1 ∧
         Algebra.IsSeparable (P₂.restrict k₀ F₀).ResidueField P₂.ResidueField) ↔
@@ -256,11 +263,13 @@ private theorem unramified_restrict_iff (P₂ : Place k₂ F₂) :
     h₁, isSeparable_residueField_restrict_bot P₂⟩, fun ⟨⟨h₂, _⟩, h₁, _⟩ ↦
     ⟨⟨h₂, h₁⟩, isSeparable_residueField_restrict_trans (k₁ := k₁) (F₁ := F₁) P₂⟩⟩
 
-/-- **Unramifiedness in a tower** (Stichtenoth, Proposition 3.1.6 and Definition 3.1.13): for a
-tower `F₀ ⊆ F₁ ⊆ F₂`, a place `P` of `F₀` is unramified in `F₂` exactly when it is unramified in
-`F₁` and every place of `F₁` above it is unramified in `F₂`.
+/-- *Unramifiedness in a tower* (Stichtenoth, Proposition 3.1.6 and Definition 3.1.13): for a tower
+$`F_0 \subseteq F_1 \subseteq F_2`, a place {lean}`P` of {lean}`F₀` is unramified in {lean}`F₂`
+exactly when it is unramified in {lean}`F₁` and every place of {lean}`F₁` above it is unramified in
+{lean}`F₂`.
 
-The function-field hypothesis on `F₂` provides a place of `F₂` above every place of `F₁`. -/
+The function-field hypothesis on {lean}`F₂` provides a place of {lean}`F₂` above every place of
+{lean}`F₁`. -/
 theorem isUnramified_tower_iff [Algebra.IsIntegral k₁ k₂] (hF₂ : IsFunctionField k₂ F₂)
     (P : Place k₀ F₀) :
     P.IsUnramified (k' := k₂) (F' := F₂) ↔
@@ -280,10 +289,11 @@ theorem isUnramified_tower_iff [Algebra.IsIntegral k₁ k₂] (hF₂ : IsFunctio
     have hP₂' : (P₂.restrict k₁ F₁).restrict k₀ F₀ = P := (hrestrict P₂).trans hP₂
     exact (unramified_restrict_iff P₂).2 ⟨(h _ hP₂').2 P₂ rfl, h₁ _ hP₂'⟩
 
-/-- **Branch places of a tower**: for a tower `F₀ ⊆ F₁ ⊆ F₂`, the branch places of `F₂ / F₀` are
-the branch places of `F₁ / F₀` together with the places of `F₀` below the branch places of
-`F₂ / F₁`. For finite maps of curves `f : X → Y` and `g : Y → Z` this is the formula
-`Branch(g ∘ f) = g(Branch f) ∪ Branch g`. -/
+/-- *Branch places of a tower*: for a tower $`F_0 \subseteq F_1 \subseteq F_2`, the branch places of
+$`F_2 / F_0` are the branch places of $`F_1 / F_0` together with the places of {lean}`F₀` below the
+branch places of $`F_2 / F_1`. For finite maps of curves $`f : X \to Y` and $`g : Y \to Z` this is
+the formula
+$`\operatorname{Branch}(g \circ f) = g(\operatorname{Branch}(f)) \cup \operatorname{Branch}(g)`. -/
 theorem branchPlaces_eq_image_union [Algebra.IsIntegral k₁ k₂] (hF₂ : IsFunctionField k₂ F₂) :
     branchPlaces (k := k₀) (F := F₀) k₂ F₂ =
       (fun P₁ : Place k₁ F₁ ↦ P₁.restrict k₀ F₀) '' branchPlaces k₂ F₂ ∪ branchPlaces k₁ F₁ := by
@@ -304,8 +314,8 @@ section Galois
 
 variable [FiniteDimensional F M] [IsGalois F M]
 
-/-- A place is unramified in an intermediate field `E` of a finite Galois extension `M` exactly
-when `E` lies in the inertia field of every place of `M` above it. -/
+/-- A place is unramified in an intermediate field {lean}`E` of a finite Galois extension {lean}`M`
+exactly when {lean}`E` lies in the inertia field of every place of {lean}`M` above it. -/
 theorem isUnramified_iff_forall_le_inertiaField
     (hF : TauCeti.IsFunctionField k F) (P : Place k F) (E : IntermediateField F M) :
     P.IsUnramified (k' := k) (F' := E) ↔
@@ -355,9 +365,9 @@ private theorem isUnramified_sup_iff_of_isSeparable [FiniteDimensional F M]
     isUnramified_iff_of_algEquiv P (E₂.equivMap g), IntermediateField.map_sup]
   exact isUnramified_sup_iff_of_isGalois hF P (E₁.map g) (E₂.map g)
 
-/-- **Unramifiedness in a compositum** (Stichtenoth, Corollary 3.9.3): a place is unramified in
-the compositum of two finite separable intermediate fields of `M / F` exactly when it is
-unramified in each of them. The ambient extension `M / F` need not be finite or separable. -/
+/-- *Unramifiedness in a compositum* (Stichtenoth, Corollary 3.9.3): a place is unramified in
+the compositum of two finite separable intermediate fields of $`M / F` exactly when it is
+unramified in each of them. The ambient extension $`M / F` need not be finite or separable. -/
 @[simp]
 theorem isUnramified_sup_iff
     (hF : TauCeti.IsFunctionField k F) (P : Place k F) (E₁ E₂ : IntermediateField F M)
@@ -380,9 +390,9 @@ theorem isUnramified_sup_iff
   exact isUnramified_sup_iff_of_isSeparable hF P _ _
 
 variable [FiniteDimensional F M] [IsGalois F M] in
-/-- **Unramifiedness in a Galois closure** (Stichtenoth, Corollary 3.9.3): a place is unramified
-in the normal closure of an intermediate field `E` of a finite Galois extension `M / F` exactly
-when it is unramified in `E`. -/
+/-- *Unramifiedness in a Galois closure* (Stichtenoth, Corollary 3.9.3): a place is unramified in
+the normal closure of an intermediate field {lean}`E` of a finite Galois extension $`M / F` exactly
+when it is unramified in {lean}`E`. -/
 @[simp]
 theorem isUnramified_normalClosure_iff
     (hF : TauCeti.IsFunctionField k F) (P : Place k F) (E : IntermediateField F M) :

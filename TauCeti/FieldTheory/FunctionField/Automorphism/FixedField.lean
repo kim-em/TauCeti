@@ -10,23 +10,26 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.Invariant.Basic
 import TauCeti.FieldTheory.Galois.FixedField
 
+set_option doc.verso true
+
 /-!
 # Fixed fields of automorphism groups of function fields
 
-If a finite group of automorphisms acts on an algebraic function field `F / k`, its fixed field
-is again an algebraic function field over `k`. The extension of the fixed field is finite Galois,
+If a finite group of automorphisms acts on an algebraic function field $`F / k`, its fixed field
+is again an algebraic function field over $`k`. The extension of the fixed field is finite Galois,
 and its Galois group is the acting group. This is the field-theoretic input to applying
 Riemann--Hurwitz to a quotient by a finite automorphism group.
 
-At the other extreme, if `F / k` has exact constants and infinitely many `k`-automorphisms, they
-fix nothing outside `k`: `F` is finite over any subfield containing an element transcendental over
-`k`, and has only finitely many automorphisms over it. This feeds Rosenlicht's separability
-criterion `TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`.
+At the other extreme, if $`F / k` has exact constants and infinitely many $`k`-automorphisms, they
+fix nothing outside $`k`: $`F` is finite over any subfield containing an element transcendental over
+$`k`, and has only finitely many automorphisms over it. This feeds Rosenlicht's separability
+criterion
+{name (scope := "TauCeti.FieldTheory.Separable.FixedField")}`TauCeti.exists_isTranscendenceBasis_and_isSeparable_of_fixedField_eq_bot`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section III.7.
-* M. Rosenlicht, *Automorphisms of function fields*, Trans. Amer. Math. Soc. 79 (1955), 1–11,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section III.7.
+* M. Rosenlicht, _Automorphisms of function fields_, Trans. Amer. Math. Soc. 79 (1955), 1–11,
   §3, p. 5.
 -/
 
@@ -38,10 +41,10 @@ namespace TauCeti
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- The fixed field of a finite group of `k`-automorphisms of a function field is itself a
-function field over `k`. `IsGalois.of_fixed_field` makes `F` Galois over
-this field, and `FixedPoints.toAlgAutMulEquiv` identifies its Galois group
-with `H`. -/
+/-- The fixed field of a finite group of {lean}`k`-automorphisms of a function field is itself a
+function field over {lean}`k`. {name}`IsGalois.of_fixed_field` makes {lean}`F` Galois over
+this field, and {name}`FixedPoints.toAlgAutMulEquiv` identifies its Galois group
+with {lean}`H`. -/
 theorem IsFunctionField.fixedField (hF : IsFunctionField k F)
     (H : Subgroup (F ≃ₐ[k] F)) [Finite H] :
     IsFunctionField k (IntermediateField.fixedField H) := by
@@ -53,12 +56,13 @@ theorem IsFunctionField.fixedField (hF : IsFunctionField k F)
   have := Algebra.IsInvariant.isIntegral (IntermediateField.fixedField H) F H
   exact hF.of_isAlgebraic_top (E := IntermediateField.fixedField H)
 
-/-- **A function field with infinitely many automorphisms has fixed field `k`**: if `F / k` has
-exact constants and infinitely many `k`-automorphisms, the only elements of `F` fixed by all of them
-are those of `k`.
+/-- *A function field with infinitely many automorphisms has fixed field {lean}`k`*: if $`F / k` has
+exact constants and infinitely many {lean}`k`-automorphisms, the only elements of {lean}`F` fixed by
+all of them are those of {lean}`k`.
 
-Exactness cannot be dropped: every `ℚ`-automorphism of `ℚ(∛2)(x)` fixes `∛2`, the only cube root of
-`2` in this field, while the translations `x ↦ x + n` are infinitely many. -/
+Exactness cannot be dropped: every $`\mathbb{Q}`-automorphism of $`\mathbb{Q}(\sqrt[3]{2})(x)` fixes
+$`\sqrt[3]{2}`, the only cube root of $`2` in this field, while the translations $`x \mapsto x + n`
+are infinitely many. -/
 theorem IsFunctionField.fixedField_top_eq_bot (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) [Infinite (F ≃ₐ[k] F)] :
     IntermediateField.fixedField (⊤ : Subgroup (F ≃ₐ[k] F)) = ⊥ := by

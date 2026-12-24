@@ -7,33 +7,36 @@ module
 
 public import TauCeti.FieldTheory.FunctionField.Differential.Residue
 
+set_option doc.verso true
+
 /-!
 # Trace residues of Weil differentials
 
-Let `F / k` be an algebraic function field with exact constant field `k`.
-At a place `P` with separable residue field, choose a separating uniformizer `t`.
-Every Weil differential has a unique expression `ω = z dt`, since the Weil differential
-space is one-dimensional. Its local component at `u` is the residue-field trace of the
-coefficient of `t⁻¹` in the Laurent expansion of `z u`.
+Let $`F / k` be an algebraic function field with exact constant field $`k`.
+At a place $`P` with separable residue field, choose a separating uniformizer $`t`.
+Every Weil differential has a unique expression $`\omega = z dt`, since the Weil differential
+space is one-dimensional. Its local component at $`u` is the residue-field trace of the
+coefficient of $`t^{-1}` in the Laurent expansion of $`z u`.
 
-Here `z` is obtained from the existing basis `weilDifferentialBasisOfSeparating`, rather
-than from a new differential carrier. The formula extends
-`repartitionDualComponent_weilDifferentialOfSeparating_eq_traceResidue` from `dt` to
-arbitrary Weil differentials, including at nonrational places. In particular, the trace
-residue is independent of the separating uniformizer, because it equals the intrinsic
-local component.
+Here $`z` is obtained from the existing basis
+{name (full := TauCeti.weilDifferentialBasisOfSeparating)}`weilDifferentialBasisOfSeparating`,
+rather than from a new differential carrier. The formula extends
+{name (full := TauCeti.repartitionDualComponent_weilDifferentialOfSeparating_eq_traceResidue)}`repartitionDualComponent_weilDifferentialOfSeparating_eq_traceResidue`
+from $`dt` to arbitrary Weil differentials, including at nonrational places. In particular, the
+trace residue is independent of the separating uniformizer, because it equals the intrinsic local
+component.
 
-For a family of separating uniformizers, these trace residues have finite support on
-every repartition. Their sum on a diagonal function is zero. This is the residue theorem
-with residue-field traces; no algebraic closure or infinitude of the constant field is
-required. The hypotheses explicitly require separable residue fields and separating
-uniformizers, both available over a perfect constant field. Once `F / k` has a separating
-element, every uniformizer at a place with separable residue field is separating
-(`TauCeti.Place.isSeparable_adjoin_of_ord_eq_one`).
+For a family of separating uniformizers, these trace residues have finite support on every
+repartition. Their sum on a diagonal function is zero. This is the residue theorem with
+residue-field traces; no algebraic closure or infinitude of the constant field is required. The
+hypotheses explicitly require separable residue fields and separating uniformizers, both available
+over a perfect constant field. Once $`F / k` has a separating element, every uniformizer at a place
+with separable residue field is separating
+({name (scope := "TauCeti.FieldTheory.FunctionField.Place.Expansion.Laurent.Derivative")}`TauCeti.Place.isSeparable_adjoin_of_ord_eq_one`).
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Theorem 4.3.2(d),
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Theorem 4.3.2(d),
   Corollary 4.3.3 and Remark 4.3.7(d).
 -/
 
@@ -45,9 +48,9 @@ namespace TauCeti
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- The local component of `ω = z dt` is the trace residue of `z u`, at a place of any
-degree with separable residue field and a separating uniformizer `t`. The coefficient `z`
-is the coordinate of `ω` in the basis `dt`. -/
+/-- The local component of $`\omega = z dt` is the trace residue of $`z u`, at a place of any
+degree with separable residue field and a separating uniformizer {lean}`t`. The coefficient $`z`
+is the coordinate of {lean}`ω` in the basis $`dt`. -/
 theorem repartitionDualComponent_eq_traceResidue_coord
     (hF : IsFunctionField k F) (hex : IsIntegrallyClosedIn k F)
     {P : Place k F} [Algebra.IsSeparable k P.ResidueField] {t : F}
@@ -102,9 +105,10 @@ theorem finite_support_traceResidue_coord (ω : ↥(weilDifferentialSpace k F))
   rw [heq]
   exact finite_support_repartitionDualComponent_apply ω.property a
 
-/-- The residue theorem with residue-field traces: if `ω = z_P dt_P` at each place,
-then `∑_P Tr(res_{P,t_P}(z_P u)) = 0` for every function `u`. The summands have finite
-support by `finite_support_traceResidue_coord`, applied to the constant repartition. -/
+/-- The residue theorem with residue-field traces: if $`\omega = z_P dt_P` at each place, then
+$`\sum_P \operatorname{Tr}(\operatorname{res}_{P,t_P}(z_P u)) = 0` for every function {lean}`u`. The
+summands have finite support by {name}`finite_support_traceResidue_coord`, applied to the constant
+repartition. -/
 theorem finsum_traceResidue_coord_eq_zero (ω : ↥(weilDifferentialSpace k F)) (u : F) :
     letI := weilDifferentialSpaceModule hF
     let htr : ∀ P, Transcendental k (t P) :=

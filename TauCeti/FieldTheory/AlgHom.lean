@@ -7,22 +7,25 @@ module
 
 public import Mathlib.FieldTheory.Galois.Basic
 import TauCeti.FieldTheory.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving roots by algebra homomorphisms
 
-If `y` and `z` are square roots of the same scalar `r : K` and `K(y)` is quadratic, any
-`K`-algebra homomorphism from the algebra containing `z` into the normal field containing `y`
-can be adjusted to carry `z` to `y`. Also, an `n`th root of a unit of `K` in `L` maps under a
-`K`-embedding `L → E` of fields to the underlying element of a unit of `E` with the same `n`th
+If $`y` and $`z` are square roots of the same scalar $`r : K` and $`K(y)` is quadratic, any
+$`K`-algebra homomorphism from the algebra containing $`z` into the normal field containing $`y`
+can be adjusted to carry $`z` to $`y`. Also, an $`n`th root of a unit of $`K` in $`L` maps under a
+$`K`-embedding $`L \to E` of fields to the underlying element of a unit of $`E` with the same $`n`th
 power.
 
 ## Main statements
 
-* `TauCeti.exists_algHom_apply_eq_of_sq_eq`: a `K`-algebra homomorphism can be adjusted by an
-  automorphism of the target to carry one square root of a scalar to another.
-* `AlgHom.exists_unit_pow_eq_map`: an embedding carries an `n`th root of a unit of `K` to the
-  underlying element of a unit of the target.
+* {forward}`TauCeti.exists_algHom_apply_eq_of_sq_eq`: a $`K`-algebra homomorphism can be adjusted by
+  an automorphism of the target to carry one square root of a scalar to another.
+* {forward}`AlgHom.exists_unit_pow_eq_map`: an embedding carries an $`n`th root of a unit of $`K` to
+  the underlying element of a unit of the target.
 -/
 
 public section
@@ -32,9 +35,10 @@ namespace TauCeti
 variable {K L M : Type*} [Field K] [Field L] [Semiring M] [Algebra K L] [Algebra K M]
   {r : K} {y : L} {z : M}
 
-/-- If `y` and `z` are square roots of the same scalar and `K(y)` is quadratic, any
-`K`-algebra homomorphism from the algebra containing `z` into the normal field containing `y` can
-be adjusted by an automorphism of the target to carry `z` to `y`. -/
+/-- If {lean}`y` and {lean}`z` are square roots of the same scalar and $`K(y)` is quadratic, any
+{lean}`K`-algebra homomorphism from the algebra containing {lean}`z` into the normal field
+containing {lean}`y` can be adjusted by an automorphism of the target to carry {lean}`z` to
+{lean}`y`. -/
 theorem exists_algHom_apply_eq_of_sq_eq [Normal K L]
     (hy : y ^ 2 = algebraMap K L r)
     (hydegree : Module.finrank K (IntermediateField.adjoin K {y}) = 2)
@@ -56,8 +60,9 @@ end TauCeti
 
 variable {K L E : Type*} [Field K] [Field L] [Field E] [Algebra K L] [Algebra K E] {n : ℕ}
 
-/-- If `s ^ n = b` in `L`, then the image of `s` under a `K`-embedding `ι : L → E` is the
-underlying element of a unit of `E` whose `n`-th power is `b`. -/
+/-- If $`s^n = b` in {lean}`L`, then the image of {lean}`s` under a {lean}`K`-embedding
+$`\iota : L \to E` is the underlying element of a unit of {lean}`E` whose {lean}`n`-th power is
+{lean}`b`. -/
 theorem AlgHom.exists_unit_pow_eq_map [NeZero n] (ι : L →ₐ[K] E)
     (b : Kˣ) {s : L} (hs : s ^ n = algebraMap K L b) :
     ∃ β : Eˣ, (β : E) = ι s ∧ β ^ n = Units.map (algebraMap K E).toMonoidHom b := by

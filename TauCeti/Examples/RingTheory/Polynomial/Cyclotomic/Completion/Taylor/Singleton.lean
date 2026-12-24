@@ -10,17 +10,20 @@ import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Image
 
+set_option doc.verso true
+
 /-!
 # Checks for the completion at a single order as a power series ring
 
-Over `ℚ`, the Taylor expansion at a primitive `n`-th root of unity `ζ_n` identifies the completion
-`ℚ[q]^{n}` at the single order `n` with `ℚ(ζ_n)⟦X⟧`, `X = q - ζ_n`. At the order one the
-expansion at `1` identifies `ℚ[q]^{1}` with `ℚ⟦X⟧`, so `2 - q`, whose expansion `1 - X` is a unit,
-is a unit of `ℚ[q]^{1}`. Over `ℤ` the same holds at the order one: `Φ_1 = q - 1` has derivative
-`1`, and the expansion at `1` identifies `ℤ[q]^{1}` with `ℤ⟦X⟧`. The expansion at `1` of the
-completion `ℚ[q]^{1, 2}` at the orders one and two is surjective but not injective. So is the
-expansion at `1` of the completion `ℤ[q]^{1, 6}` at the orders one and six, as `Φ_1` and `Φ_6` are
-coprime over `ℤ`.
+Over $`\mathbb{Q}`, the Taylor expansion at a primitive $`n`-th root of unity $`\zeta_n` identifies
+the completion $`\mathbb{Q}[q]^n` at the single order $`n` with $`\mathbb{Q}(\zeta_n)[[X]]`,
+$`X = q - \zeta_n`. At the order one the expansion at $`1` identifies $`\mathbb{Q}[q]^1` with
+$`\mathbb{Q}[[X]]`, so $`2 - q`, whose expansion $`1 - X` is a unit, is a unit of
+$`\mathbb{Q}[q]^1`. Over $`\mathbb{Z}` the same holds at the order one: $`\Phi_1 = q - 1` has
+derivative $`1`, and the expansion at $`1` identifies $`\mathbb{Z}[q]^1` with $`\mathbb{Z}[[X]]`.
+The expansion at $`1` of the completion $`\mathbb{Q}[q]^{1, 2}` at the orders one and two is
+surjective but not injective. So is the expansion at $`1` of the completion $`\mathbb{Z}[q]^{1, 6}`
+at the orders one and six, as $`\Phi_1` and $`\Phi_6` are coprime over $`\mathbb{Z}`.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti.Examples
 
 open CycloCompletion
 
-/-- **The rational singleton completion**: in the `n`-th cyclotomic field `K = ℚ(ζ_n)`, the Taylor
+/-- *The rational singleton completion*: in the `n`-th cyclotomic field `K = ℚ(ζ_n)`, the Taylor
 expansion at the primitive `n`-th root of unity `ζ_n` identifies the completion `ℚ[q]^{n}` with
 `K⟦X⟧`, `X = q - ζ_n`. -/
 noncomputable example {n : ℕ} [NeZero n] {K : Type*} [Field K] [CharZero K]

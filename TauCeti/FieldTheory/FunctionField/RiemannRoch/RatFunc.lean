@@ -10,70 +10,77 @@ public import TauCeti.FieldTheory.FunctionField.Divisor.RatFunc
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.AffineClassNumber
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.DegreeZero
 public import TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann–Roch spaces and the genus of the rational function field
 
-The rational function field `k(x)` is the base case of the theory, and its Riemann–Roch spaces
-can be written down by hand, long before the Riemann–Roch theorem is available.  For `n : ℕ`, a
-rational function lies in `L(n · P_∞)` exactly when it is a polynomial of degree at most `n`:
-having no pole at any finite place makes it a polynomial, and `ord_∞ f = -deg f` turns the
-remaining condition into the degree bound.  Hence
+The rational function field $`k(x)` is the base case of the theory, and its Riemann–Roch spaces can
+be written down by hand, long before the Riemann–Roch theorem is available. For $`n : \mathbb{N}`, a
+rational function lies in $`L(n \cdot P_{\infty})` exactly when it is a polynomial of degree at most
+$`n`: having no pole at any finite place makes it a polynomial, and
+$`\operatorname{ord}_{\infty} f = -\deg f` turns the remaining condition into the degree bound.
+Hence
 
-`ℓ(n · P_∞) = n + 1 = deg (n · P_∞) + 1`,
+$`\mathcal{l}(n \cdot P_{\infty}) = n + 1 = \deg (n \cdot P_{\infty}) + 1`,
 
-and comparing this with Riemann's theorem in large degree gives **`g(k(x)) = 0`**: the rational
-function field has genus zero, and Riemann's inequality `ℓ(D) ≥ deg D + 1 - g` is sharp at
-`n · P_∞` for every `n ≥ 0`.
+and comparing this with Riemann's theorem in large degree gives *$`g(k(x)) = 0`*: the rational
+function field has genus zero, and Riemann's inequality $`\mathcal{l}(D) \ge \deg D + 1 - g` is
+sharp at $`n \cdot P_{\infty}` for every $`n \ge 0`.
 
-This is Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Example 1.4.18 (with
-Proposition 1.4.9 for the description of `L(n · P_∞)`).
+This is Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Example 1.4.18 (with
+Proposition 1.4.9 for the description of $`L(n \cdot P_{\infty})`).
 
-The polynomiality step is `TauCeti.Place.forall_ord_adicOfIrreducible_nonneg_iff`, which reads
-Mathlib's `IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one` for the Dedekind
-domain `k[X]` in place vocabulary.  It combines with
-`TauCeti.Place.eq_infty_or_exists_eq_ofPrime`: the places of `k(x)` are the height-one primes of
-`k[X]` together with `P_∞`, so the two conditions defining `L(n · P_∞)` split exactly along that
-classification.
+The polynomiality step is {name}`TauCeti.Place.forall_ord_adicOfIrreducible_nonneg_iff`, which reads
+Mathlib's {name}`IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one` for the
+Dedekind domain $`k[X]` in place vocabulary. It combines with
+{name}`TauCeti.Place.eq_infty_or_exists_eq_ofPrime`: the places of $`k(x)` are the height-one primes
+of $`k[X]` together with $`P_{\infty}`, so the two conditions defining $`L(n \cdot P_{\infty})`
+split exactly along that classification.
 
 ## Main results
 
-* `TauCeti.mem_riemannRochSpace_zsmul_ofPoint_infty_iff` and
-  `TauCeti.riemannRochSpace_zsmul_ofPoint_infty`: `L(n · P_∞)` is the space of polynomials of
-  degree at most `n` for `n : ℕ`, in membership form and as an equality of `k`-subspaces of
-  `k(x)`.
-* `TauCeti.Divisor.dim_natCast_zsmul_ofPoint_infty`: `ℓ(n · P_∞) = n + 1` for `n : ℕ`, the
-  model computation of Example 1.4.18; `TauCeti.Divisor.dim_zsmul_ofPoint_infty` gives the
-  formula for every integer, including negative multiples where the space is trivial.
-* `TauCeti.genus_ratFunc`: **the rational function field has genus zero**.
-* `TauCeti.Divisor.degree_add_one_le_dim_ratFunc`: Riemann's theorem on `k(x)`, with the genus
-  evaluated: `ℓ(D) ≥ deg D + 1` for every divisor `D` of `k(x)`.
-* `TauCeti.Divisor.linearlyEquivalent_zsmul_ofPoint_infty`: every divisor of `k(x)` is linearly
-  equivalent to `(deg D) · P_∞`, so a divisor class on the rational function field is determined
-  by its degree; hence `TauCeti.Divisor.dim_ratFunc`, the closed formula
-  `ℓ(D) = (deg D + 1)⁺` for **every** divisor of `k(x)`, not only the multiples of `P_∞`.
-* `TauCeti.Divisor.degreeZeroClassGroupEquivPolynomial`: `Cl⁰(k(x)) ≃+ ClassGroup k[X]`, the
-  affine class-group bridge at the model `k[X]`, whose only place at infinity is the rational
-  place `P_∞`; hence `TauCeti.Divisor.ker_degreeClass_ratFunc_eq_bot` and
-  `TauCeti.Divisor.classNumber_ratFunc`, **the rational function field has class number one**
+* {forward}`TauCeti.mem_riemannRochSpace_zsmul_ofPoint_infty_iff` and
+  {forward}`TauCeti.riemannRochSpace_zsmul_ofPoint_infty`: $`L(n \cdot P_{\infty})` is the space of
+  polynomials of degree at most $`n` for $`n : \mathbb{N}`, in membership form and as an equality of
+  $`k`-subspaces of $`k(x)`.
+* {forward}`TauCeti.Divisor.dim_natCast_zsmul_ofPoint_infty`:
+  $`\mathcal{l}(n \cdot P_{\infty}) = n + 1` for $`n : \mathbb{N}`, the model computation of Example
+  1.4.18; {forward}`TauCeti.Divisor.dim_zsmul_ofPoint_infty` gives the formula for every integer,
+  including negative multiples where the space is trivial.
+* {forward}`TauCeti.genus_ratFunc`: *the rational function field has genus zero*.
+* {forward}`TauCeti.Divisor.degree_add_one_le_dim_ratFunc`: Riemann's theorem on $`k(x)`, with the
+  genus evaluated: $`\mathcal{l}(D) \ge \deg D + 1` for every divisor $`D` of $`k(x)`.
+* {forward}`TauCeti.Divisor.linearlyEquivalent_zsmul_ofPoint_infty`: every divisor of $`k(x)` is
+  linearly equivalent to $`(\deg D) \cdot P_{\infty}`, so a divisor class on the rational function
+  field is determined by its degree; hence {forward}`TauCeti.Divisor.dim_ratFunc`, the closed
+  formula $`\mathcal{l}(D) = (\deg D + 1)^+` for *every* divisor of $`k(x)`, not only the multiples
+  of $`P_{\infty}`.
+* {forward}`TauCeti.Divisor.degreeZeroClassGroupEquivPolynomial`:
+  $`\operatorname{Cl}^0(k(x)) \simeq_{+} \operatorname{ClassGroup}(k[X])`, the affine class-group
+  bridge at the model $`k[X]`, whose only place at infinity is the rational place $`P_{\infty}`;
+  hence {forward}`TauCeti.Divisor.ker_degreeClass_ratFunc_eq_bot` and
+  {forward}`TauCeti.Divisor.classNumber_ratFunc`, *the rational function field has class number one*
   (Stichtenoth, Example 5.1).
 
 ## Provenance
 
 The mathematics is Stichtenoth's and the Lean development is independent, as in
-`TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus`. The separate
-`vaca22/riemann-roch-function-fields` project (Guanghao Li, Apache-2.0) carries a complete
-function-field Riemann–Roch development by the same Stichtenoth route; no code is copied or
-adapted from it here.
+{module}`TauCeti.FieldTheory.FunctionField.RiemannRoch.Genus`. The separate
+[vaca22/riemann-roch-function-fields](https://github.com/vaca22/riemann-roch-function-fields)
+project (Guanghao Li, Apache-2.0) carries a complete function-field Riemann–Roch development by the
+same Stichtenoth route; no code is copied or adapted from it here.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Example 1.4.18.
 * The polynomials of bounded degree and their basis of monomials are
-  `Mathlib/RingTheory/Polynomial/Basic.lean` and `Mathlib/RingTheory/Polynomial/DegreeLT.lean`
+  {module}`Mathlib.RingTheory.Polynomial.Basic` and {module}`Mathlib.RingTheory.Polynomial.DegreeLT`
   (Anne Baanen, Kenny Lau); the criterion for a fraction to be integral at every height-one
-  prime is `Mathlib/RingTheory/DedekindDomain/AdicValuation.lean`
+  prime is {module -checked}`Mathlib.RingTheory.DedekindDomain.AdicValuation`
   (María Inés de Frutos-Fernández).
 -/
 
@@ -91,10 +98,10 @@ open AlgebraicGeometry
 
 variable {k : Type*} [Field k]
 
-/-! ### `L(n · P_∞)` is the space of polynomials of degree at most `n` -/
+/-! ### $`L(n \cdot P_{\infty})` is the space of polynomials of degree at most $`n` -/
 
-/-- At infinity, the valuation of a polynomial is bounded by `exp n` exactly when its degree is
-at most `n`. -/
+/-- At infinity, the valuation of a polynomial is bounded by $`\exp n` exactly when its degree is
+at most {lean}`n`. -/
 private lemma valuation_infty_algebraMap_le_exp_iff (q : k[X]) (n : ℕ) :
     (Place.infty k).valuation (algebraMap k[X] (RatFunc k) q) ≤ WithZero.exp (n : ℤ) ↔
       q.degree ≤ (n : WithBot ℕ) := by
@@ -104,12 +111,13 @@ private lemma valuation_infty_algebraMap_le_exp_iff (q : k[X]) (n : ℕ) :
     RatFunc.intDegree_polynomial, WithZero.exp_le_exp]
   exact_mod_cast natDegree_le_iff_degree_le
 
-/-- **The Riemann–Roch spaces of `k(x)` at infinity** (Stichtenoth, Example 1.4.18): a rational
-function lies in `L(n · P_∞)` for `n : ℕ` exactly when it is a polynomial of degree at most `n`.
+/-- *The Riemann–Roch spaces of $`k(x)` at infinity* (Stichtenoth, Example 1.4.18): a rational
+function lies in $`L(n \cdot P_{\infty})` for $`n : \mathbb{N}` exactly when it is a polynomial of
+degree at most {lean}`n`.
 
 Regularity at the finite places is exactly polynomiality, by
-`TauCeti.Place.forall_ord_adicOfIrreducible_nonneg_iff`; the remaining condition at infinity is
-`deg f ≤ n`, because `ord_∞` is minus the degree. -/
+{name}`TauCeti.Place.forall_ord_adicOfIrreducible_nonneg_iff`; the remaining condition at infinity
+is $`\deg f \le n`, because $`\operatorname{ord}_{\infty}` is minus the degree. -/
 theorem mem_riemannRochSpace_zsmul_ofPoint_infty_iff {n : ℕ} {f : RatFunc k} :
     f ∈ riemannRochSpace ((n : ℤ) • WeilDivisor.ofPoint (Place.infty k)) ↔
       ∃ q : k[X], q.degree ≤ (n : WithBot ℕ) ∧ algebraMap k[X] (RatFunc k) q = f := by
@@ -138,8 +146,9 @@ theorem mem_riemannRochSpace_zsmul_ofPoint_infty_iff {n : ℕ} {f : RatFunc k} :
         WithZero.exp_zero, Place.valuation_ofPrime]
       exact p.valuation_le_one q
 
-/-- **The Riemann–Roch spaces of `k(x)` at infinity**, as an equality of `k`-subspaces of `k(x)`:
-for `n : ℕ`, `L(n · P_∞)` is the image of the polynomials of degree at most `n`. -/
+/-- *The Riemann–Roch spaces of $`k(x)` at infinity*, as an equality of {lean}`k`-subspaces of
+$`k(x)`: for $`n : \mathbb{N}`, $`L(n \cdot P_{\infty})` is the image of the polynomials of degree
+at most {lean}`n`. -/
 theorem riemannRochSpace_zsmul_ofPoint_infty (k : Type*) [Field k] (n : ℕ) :
     riemannRochSpace ((n : ℤ) • WeilDivisor.ofPoint (Place.infty k)) =
       (degreeLE k (n : WithBot ℕ)).map
@@ -149,8 +158,9 @@ theorem riemannRochSpace_zsmul_ofPoint_infty (k : Type*) [Field k] (n : ℕ) :
   exact ⟨fun ⟨q, hq, hf⟩ => ⟨q, mem_degreeLE.mpr hq, hf⟩,
     fun ⟨q, hq, hf⟩ => ⟨q, mem_degreeLE.mp hq, hf⟩⟩
 
-/-- **`ℓ(n · P_∞) = n + 1`** (Stichtenoth, Example 1.4.18): the polynomials of degree at most `n`
-form a `k`-space of dimension `n + 1`, with basis `1, x, …, xⁿ`. -/
+/-- *$`\mathcal{l}(n \cdot P_{\infty}) = n + 1`* (Stichtenoth, Example 1.4.18): the polynomials of
+degree at most {lean}`n` form a {lean}`k`-space of dimension $`n + 1`, with basis
+$`1, x, \ldots, x^n`. -/
 theorem Divisor.dim_natCast_zsmul_ofPoint_infty (k : Type*) [Field k] (n : ℕ) :
     Divisor.dim ((n : ℤ) • WeilDivisor.ofPoint (Place.infty k)) = n + 1 := by
   have hinj : Function.Injective
@@ -168,7 +178,8 @@ theorem Divisor.dim_natCast_zsmul_ofPoint_infty (k : Type*) [Field k] (n : ℕ) 
   rw [Divisor.dim_def, hmap, ← hLT, Module.finrank_eq_card_basis (degreeLT.basis k (n + 1)),
     Fintype.card_fin]
 
-/-- **`ℓ(n · P_∞)` for every integer `n`**: it is `n + 1` for `n ≥ 0`, and `0` once `n < 0`. -/
+/-- *$`\mathcal{l}(n \cdot P_{\infty})` for every integer {lean}`n`*: it is $`n + 1` for $`n \ge 0`,
+and $`0` once $`n < 0`. -/
 @[simp]
 theorem Divisor.dim_zsmul_ofPoint_infty (k : Type*) [Field k] (n : ℤ) :
     Divisor.dim (n • WeilDivisor.ofPoint (Place.infty k)) = (n + 1).toNat := by
@@ -182,11 +193,11 @@ theorem Divisor.dim_zsmul_ofPoint_infty (k : Type*) [Field k] (n : ℤ) :
 
 /-! ### The genus is zero -/
 
-/-- **The rational function field has genus zero** (Stichtenoth, Example 1.4.18).
+/-- *The rational function field has genus zero* (Stichtenoth, Example 1.4.18).
 
-Riemann's theorem gives a degree beyond which `ℓ(D) = deg D + 1 - g`; evaluating it at
-`D = n · P_∞` for large `n` and comparing with `ℓ(n · P_∞) = n + 1 = deg (n · P_∞) + 1`
-forces `g = 0`. -/
+Riemann's theorem gives a degree beyond which $`\mathcal{l}(D) = \deg D + 1 - g`; evaluating it at
+$`D = n \cdot P_{\infty}` for large $`n` and comparing with
+$`\mathcal{l}(n \cdot P_{\infty}) = n + 1 = \deg (n \cdot P_{\infty}) + 1` forces $`g = 0`. -/
 @[simp]
 theorem genus_ratFunc (k : Type*) [Field k] : genus k (RatFunc k) = 0 := by
   obtain ⟨c, hc⟩ :=
@@ -197,24 +208,24 @@ theorem genus_ratFunc (k : Type*) [Field k] : genus k (RatFunc k) = 0 := by
     Divisor.degree_ofPoint, Place.degree_infty] at h
   omega
 
-/-- **Riemann's theorem on `k(x)`**, with the genus evaluated: every divisor `D` of the rational
-function field satisfies `ℓ(D) ≥ deg D + 1`.  Equality holds at `D = n · P_∞` for `n ≥ 0`
-by `TauCeti.Divisor.dim_natCast_zsmul_ofPoint_infty`, so Riemann's inequality is sharp on
-`k(x)`. -/
+/-- *Riemann's theorem on $`k(x)`*, with the genus evaluated: every divisor {lean}`D` of the
+rational function field satisfies $`\mathcal{l}(D) \ge \deg D + 1`. Equality holds at
+$`D = n \cdot P_{\infty}` for $`n \ge 0` by {name}`TauCeti.Divisor.dim_natCast_zsmul_ofPoint_infty`,
+so Riemann's inequality is sharp on $`k(x)`. -/
 theorem Divisor.degree_add_one_le_dim_ratFunc (D : Divisor k (RatFunc k)) :
     Divisor.degree D + 1 ≤ Divisor.dim D := by
   have h := Divisor.degree_add_one_sub_genus_le_dim (IsFunctionField.ratFunc k) D
   rw [genus_ratFunc] at h
   omega
 
-/-! ### Divisor classes on `k(x)` -/
+/-! ### Divisor classes on $`k(x)` -/
 
-/-- **A divisor class on `k(x)` is determined by its degree**: every divisor `D` of the rational
-function field is linearly equivalent to `(deg D) · P_∞`.
+/-- *A divisor class on $`k(x)` is determined by its degree*: every divisor {lean}`D` of the
+rational function field is linearly equivalent to $`(\deg D) \cdot P_{\infty}`.
 
-Since `deg P_∞ = 1`, the difference `D - (deg D) · P_∞` has degree zero, and Riemann's theorem
-on `k(x)` gives it a nonzero Riemann–Roch space; a degree-zero divisor with a nonzero
-Riemann–Roch space is principal (Stichtenoth, Corollary 1.4.12(c)). -/
+Since $`\deg P_{\infty} = 1`, the difference $`D - (\deg D) \cdot P_{\infty}` has degree zero, and
+Riemann's theorem on $`k(x)` gives it a nonzero Riemann–Roch space; a degree-zero divisor with a
+nonzero Riemann–Roch space is principal (Stichtenoth, Corollary 1.4.12(c)). -/
 theorem Divisor.linearlyEquivalent_zsmul_ofPoint_infty (D : Divisor k (RatFunc k)) :
     (Place.orderSystem (IsFunctionField.ratFunc k)).LinearlyEquivalent D
       (Divisor.degree D • WeilDivisor.ofPoint (Place.infty k)) := by
@@ -235,27 +246,28 @@ theorem Divisor.linearlyEquivalent_zsmul_ofPoint_infty (D : Divisor k (RatFunc k
       (IsFunctionField.ratFunc k) hdeg).mp hdim
   exact (Divisor.linearlyEquivalent_iff _).mpr ⟨z, hz⟩
 
-/-- **`ℓ(D)` on the rational function field, for every divisor**: `ℓ(D) = (deg D + 1)⁺`.
+/-- *$`\mathcal{l}(D)` on the rational function field, for every divisor*:
+$`\mathcal{l}(D) = (\deg D + 1)^+`.
 
-Every divisor of `k(x)` is linearly equivalent to `(deg D) · P_∞`, where the dimension was
-computed by hand in `TauCeti.Divisor.dim_zsmul_ofPoint_infty`.  This is the Riemann–Roch answer
-on `k(x)`, obtained without the Riemann–Roch theorem. -/
+Every divisor of $`k(x)` is linearly equivalent to $`(\deg D) \cdot P_{\infty}`, where the dimension
+was computed by hand in {name}`TauCeti.Divisor.dim_zsmul_ofPoint_infty`. This is the Riemann–Roch
+answer on $`k(x)`, obtained without the Riemann–Roch theorem. -/
 theorem Divisor.dim_ratFunc (D : Divisor k (RatFunc k)) :
     Divisor.dim D = (Divisor.degree D + 1).toNat := by
   rw [Divisor.dim_eq_of_linearlyEquivalent (IsFunctionField.ratFunc k)
       (Divisor.linearlyEquivalent_zsmul_ofPoint_infty D),
     Divisor.dim_zsmul_ofPoint_infty]
 
-/-! ### The class number of `k(x)` -/
+/-! ### The class number of $`k(x)` -/
 
 section ClassNumber
 
 variable (k)
 
-/-- **The degree-zero divisor class group of `k(x)` is the ideal class group of `k[X]`**: the
-model `k[X]` has a single place at infinity
-(`TauCeti.Place.exists_algebraMap_notMem_integers_iff_eq_infty`), and that place is rational, so
-the affine bridge `TauCeti.Divisor.degreeZeroClassGroupEquiv` applies. -/
+/-- *The degree-zero divisor class group of $`k(x)` is the ideal class group of $`k[X]`*: the model
+$`k[X]` has a single place at infinity
+({name}`TauCeti.Place.exists_algebraMap_notMem_integers_iff_eq_infty`), and that place is rational,
+so the affine bridge {name}`TauCeti.Divisor.degreeZeroClassGroupEquiv` applies. -/
 def Divisor.degreeZeroClassGroupEquivPolynomial :
     (Divisor.degreeClass (IsFunctionField.ratFunc k)).ker ≃+ Additive (ClassGroup k[X]) :=
   Divisor.degreeZeroClassGroupEquiv k[X] (IsFunctionField.ratFunc k)
@@ -269,10 +281,10 @@ theorem Divisor.degreeZeroClassGroupEquivPolynomial_apply
       Divisor.classGroupHom k[X] (IsFunctionField.ratFunc k) c :=
   Divisor.degreeZeroClassGroupEquiv_apply k[X] (IsFunctionField.ratFunc k) _ _ c
 
-/-- **Every degree-zero divisor class of the rational function field is trivial**: through the
-affine bridge it is an ideal class of `k[X]`, and `k[X]` is a principal ideal domain.  The
-description of the divisor classes of `k(x)` in
-`TauCeti.Divisor.linearlyEquivalent_zsmul_ofPoint_infty` gives the same conclusion directly. -/
+/-- *Every degree-zero divisor class of the rational function field is trivial*: through the affine
+bridge it is an ideal class of $`k[X]`, and $`k[X]` is a principal ideal domain. The description of
+the divisor classes of $`k(x)` in {name}`TauCeti.Divisor.linearlyEquivalent_zsmul_ofPoint_infty`
+gives the same conclusion directly. -/
 @[simp]
 theorem Divisor.ker_degreeClass_ratFunc_eq_bot :
     (Divisor.degreeClass (IsFunctionField.ratFunc k)).ker = ⊥ :=
@@ -286,7 +298,7 @@ theorem Divisor.ker_degreeClass_ratFunc_eq_bot :
     (Divisor.degreeZeroClassGroupEquivPolynomial k).toEquiv.subsingleton
   AddSubgroup.eq_bot_of_subsingleton _
 
-/-- **The rational function field has class number one** (Stichtenoth, Example 5.1). -/
+/-- *The rational function field has class number one* (Stichtenoth, Example 5.1). -/
 @[simp]
 theorem Divisor.classNumber_ratFunc : Divisor.classNumber (IsFunctionField.ratFunc k) = 1 := by
   rw [Divisor.classNumber_def, Divisor.ker_degreeClass_ratFunc_eq_bot, AddSubgroup.card_bot]

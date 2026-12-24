@@ -17,40 +17,47 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.PowChar
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `p`-monomials and `p`-independent families
+# $`p`-monomials and $`p`-independent families
 
-Let `k` be a field of exponential characteristic `p` and let `k ^ p = (frobenius k p).fieldRange`
-be its subfield of `p`-th powers. A family `b : ι → k` is **`p`-independent**
-(`TauCeti.IsPIndependent p b`) when its `p`-monomials `∏ i, b i ^ (e i : ℕ)` (`e : ι →₀ Fin p`)
-are linearly independent over `k ^ p`.
+Let $`k` be a field of exponential characteristic $`p` and let $`k^p` (the
+{name}`RingHom.fieldRange` of {name}`frobenius` $`k` $`p`) be its subfield of $`p`-th powers. A
+family $`b : \iota \to k` is *$`p`-independent* ({forward}`TauCeti.IsPIndependent` $`p` $`b`) when
+its $`p`-monomials $`\prod_{i} b(i)^{e(i)}` ($`e` a finitely supported function from $`\iota` to
+$`\operatorname{Fin}(p)`) are linearly independent over $`k^p`.
 
-In the two-element case `![a, b]`, `p`-independence means that the monomials `a ^ i * b ^ j` with
-`i, j < p` are linearly independent over `k ^ p`; for instance, independent indeterminates `a` and
-`b` over `𝔽_p`.
+In the two-element case {forward_lean}`![a, b]`, $`p`-independence means that the monomials
+$`a^i \cdot b^j` with $`i, j < p` are linearly independent over $`k^p`; for instance, independent
+indeterminates $`a` and $`b` over $`\mathbb{F}_p`.
 
 ## Main definitions
 
-* `TauCeti.pMonomial`: the `p`-monomial `∏ i, b i ^ (e i : ℕ)` for `e : ι →₀ Fin p`.
-* `TauCeti.IsPIndependent`: linear independence of `pMonomial p b` over
-  `(frobenius k p).fieldRange`.
+* {forward}`TauCeti.pMonomial`: the $`p`-monomial $`\prod_{i} b(i)^{e(i)}` for $`e` a finitely
+  supported function from $`\iota` to $`\operatorname{Fin}(p)`.
+* {forward}`TauCeti.IsPIndependent`: linear independence of {forward}`TauCeti.pMonomial` $`p` $`b`
+  over {name}`RingHom.fieldRange` of {name}`frobenius` $`k` $`p`.
 
 ## Main results
 
-* `TauCeti.isPIndependent_iff_finset`: `p`-independence has finite character.
-* `TauCeti.isPIndependent_pair_iff_linearIndependent`: `p`-independence of `![a, b]` is linear
-  independence of the monomials `a ^ i * b ^ j` over the field range of Frobenius.
-* `TauCeti.isPIndependent_pair_iff`: coefficient criterion for `IsPIndependent p ![a, b]`.
-* `TauCeti.IsPIndependent.eq_zero_of_sum_pow_mul_C_pair`: a `p`-independent pair stays
-  `p`-independent over the `p`-th powers of `k[X]`.
-* `TauCeti.notMem_span_pair_of_pow_eq`: `α ∉ k + k β` for `p`-th roots `α` of `a` and `β` of `b`
-  in an extension of `k`.
+* {forward}`TauCeti.isPIndependent_iff_finset`: $`p`-independence has finite character.
+* {forward}`TauCeti.isPIndependent_pair_iff_linearIndependent`: $`p`-independence of
+  {forward_lean}`![a, b]` is linear independence of the monomials $`a^i \cdot b^j` over the field
+  range of Frobenius.
+* {forward}`TauCeti.isPIndependent_pair_iff`: coefficient criterion for
+  {forward_lean (ns := TauCeti)}`IsPIndependent p ![a, b]`.
+* {forward}`TauCeti.IsPIndependent.eq_zero_of_sum_pow_mul_C_pair`: a $`p`-independent pair stays
+  $`p`-independent over the $`p`-th powers of $`k[X]`.
+* {forward}`TauCeti.notMem_span_pair_of_pow_eq`: $`\alpha \notin k + k \beta` for $`p`-th roots
+  $`\alpha` of $`a` and $`\beta` of $`b` in an extension of $`k`.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, second edition, Cambridge University Press, 1989, §26.
-* S. Lang, *Algebra*, 3rd ed., GTM 211, Springer, 2002, Chapter VIII, Section 4, on separable
+* H. Matsumura, _Commutative Ring Theory_, second edition, Cambridge University Press, 1989, §26.
+* S. Lang, _Algebra_, 3rd ed., GTM 211, Springer, 2002, Chapter VIII, Section 4, on separable
   and regular extensions.
 -/
 
@@ -62,17 +69,17 @@ section PMonomial
 
 variable (p : ℕ) [NeZero p] {ι ι' M : Type*} [CommMonoid M]
 
-/-- The `p`-monomial `∏ i, b i ^ (e i : ℕ)` attached to a family `b : ι → M` and a finitely
-supported exponent function `e : ι →₀ Fin p`. -/
+/-- The {lean}`p`-monomial $`\prod_{i} b(i)^{e(i)}` attached to a family $`b : \iota \to M` and a
+finitely supported exponent function {lean}`e : ι →₀ Fin p`. -/
 def pMonomial (b : ι → M) (e : ι →₀ Fin p) : M :=
   e.prod fun i n ↦ b i ^ (n : ℕ)
 
-/-- Unfolding `pMonomial` as a `Finsupp.prod`. -/
+/-- Unfolding {name}`pMonomial` as a {name}`Finsupp.prod`. -/
 theorem pMonomial_def (b : ι → M) (e : ι →₀ Fin p) :
     pMonomial p b e = e.prod fun i n ↦ b i ^ (n : ℕ) :=
   (rfl)
 
-/-- The empty exponent gives the unit `p`-monomial `1`. -/
+/-- The empty exponent gives the unit {lean}`p`-monomial $`1`. -/
 @[simp]
 theorem pMonomial_zero (b : ι → M) : pMonomial p b 0 = 1 :=
   Finsupp.prod_zero_index
@@ -83,30 +90,32 @@ theorem pMonomial_single (b : ι → M) (i : ι) (n : Fin p) :
     pMonomial p b (Finsupp.single i n) = b i ^ (n : ℕ) :=
   Finsupp.prod_single_index (pow_zero _)
 
-/-- A unit exponent in coordinate `i` recovers `b i`. -/
+/-- A unit exponent in coordinate {lean}`i` recovers {lean}`b i`. -/
 theorem pMonomial_single_one (hp : 1 < p) (b : ι → M) (i : ι) :
     pMonomial p b (Finsupp.single i 1) = b i := by
   rw [pMonomial_single, Fin.val_one_of_two_le hp, pow_one]
 
-/-- On a finite index type, `pMonomial` is the ordinary finite product over all indices. -/
+/-- On a finite index type, {name}`pMonomial` is the ordinary finite product over all indices. -/
 theorem pMonomial_eq_fintype_prod [Fintype ι] (b : ι → M) (e : ι →₀ Fin p) :
     pMonomial p b e = ∏ i, b i ^ (e i : ℕ) :=
   Finsupp.prod_fintype _ _ fun _ ↦ pow_zero _
 
-/-- Reindexing `pMonomial` along `Finsupp.equivFunOnFinite.symm` gives the finite-product family
-indexed by `ι → Fin p`. -/
+/-- Reindexing {name}`pMonomial` along
+{lean}`(Finsupp.equivFunOnFinite.symm : (ι → Fin p) → ι →₀ Fin p)` gives the finite-product family
+indexed by {lean}`ι → Fin p`. -/
 theorem pMonomial_comp_equivFunOnFinite_symm [Fintype ι] (b : ι → M) :
     pMonomial p b ∘ Finsupp.equivFunOnFinite.symm = fun e : ι → Fin p ↦ ∏ i, b i ^ (e i : ℕ) :=
   funext fun e ↦ by
     simpa using pMonomial_eq_fintype_prod p b (Finsupp.equivFunOnFinite.symm e)
 
-/-- A monoid homomorphism carries the `p`-monomials of `b` to those of its image family. -/
+/-- A monoid homomorphism carries the {lean}`p`-monomials of {lean}`b` to those of its image family.
+-/
 @[simp]
 theorem map_pMonomial {N F : Type*} [CommMonoid N] [FunLike F M N] [MonoidHomClass F M N]
     (f : F) (b : ι → M) (e : ι →₀ Fin p) : f (pMonomial p b e) = pMonomial p (f ∘ b) e := by
   simp only [pMonomial_def, map_finsuppProd, map_pow, Function.comp_apply]
 
-/-- Reindexing along an injective map corresponds to `Finsupp.mapDomain` on exponents. -/
+/-- Reindexing along an injective map corresponds to {name}`Finsupp.mapDomain` on exponents. -/
 theorem pMonomial_comp_of_injective (b : ι → M) {f : ι' → ι} (hf : Function.Injective f)
     (e : ι' →₀ Fin p) : pMonomial p (b ∘ f) e = pMonomial p b (e.mapDomain f) := by
   unfold pMonomial
@@ -114,7 +123,8 @@ theorem pMonomial_comp_of_injective (b : ι → M) {f : ι' → ι} (hf : Functi
     (s := e) (h := fun i (n : Fin p) ↦ b i ^ (n : ℕ)) hf).symm using 1
   rfl
 
-/-- Reindexing along `Option.elim' x b` splits off the `none` power from the `some` monomial. -/
+/-- Reindexing along {lean}`Option.elim' x b` splits off the {name}`none` power from the
+{name}`some` monomial. -/
 theorem pMonomial_option_elim' (x : M) (b : ι → M) (e : Option ι →₀ Fin p) :
     pMonomial p (Option.elim' x b) e = x ^ (e none : ℕ) * pMonomial p b e.some := by
   have he : pMonomial p (Option.elim' x b) e =
@@ -131,8 +141,8 @@ theorem pMonomial_option_elim' (x : M) (b : ι → M) (e : Option ι →₀ Fin 
     Finsupp.mapRange_apply, hsome]
   simp only [Option.elim'_none, Option.elim'_some]
 
-/-- The product of two `p`-monomials differs from the `p`-monomial of their modulo-`p` sum by a
-`p`-th power. -/
+/-- The product of two {lean}`p`-monomials differs from the {lean}`p`-monomial of their
+modulo-{lean}`p` sum by a {lean}`p`-th power. -/
 theorem exists_mul_pMonomial_eq_pow_mul_pMonomial_add (b : ι → M) (e f : ι →₀ Fin p) :
     ∃ c : M, pMonomial p b e * pMonomial p b f = c ^ p * pMonomial p b (e + f) := by
   classical
@@ -151,8 +161,8 @@ theorem exists_mul_pMonomial_eq_pow_mul_pMonomial_add (b : ι → M) (e f : ι �
   refine Finset.prod_congr rfl fun i _ ↦ ?_
   rw [← pow_mul, mul_comm _ p, ← pow_add, ← pow_add, hexp i]
 
-/-- Multiplying the decremented `p`-monomial at a nonzero coordinate `j` by `b j` recovers the
-original `p`-monomial. -/
+/-- Multiplying the decremented {lean}`p`-monomial at a nonzero coordinate {lean}`j` by {lean}`b j`
+recovers the original {lean}`p`-monomial. -/
 theorem mul_pMonomial_sub_single (b : ι → M) (e : ι →₀ Fin p) {j : ι} (hj : e j ≠ 0) :
     b j * pMonomial p b (e - Finsupp.single j 1) = pMonomial p b e := by
   let e' : ι →₀ Fin p := e - Finsupp.single j 1
@@ -178,33 +188,36 @@ section ExpCharField
 
 variable {p : ℕ} {k : Type*} [Field k] [ExpChar k p] {ι ι' : Type*}
 
-/-- A family `b : ι → k` in a field `k` of exponential characteristic `p` is **`p`-independent**
-when its `p`-monomials `∏ i, b i ^ (e i : ℕ)` (`e : ι →₀ Fin p`) are linearly independent over
-the subfield `k ^ p` of `p`-th powers. -/
+/-- A family $`b : \iota \to k` in a field {lean}`k` of exponential characteristic {lean}`p` is
+*{lean}`p`-independent* when its {lean}`p`-monomials $`\prod_{i} b(i)^{e(i)}` ($`e` a finitely
+supported function from $`\iota` to $`\operatorname{Fin}(p)`) are linearly independent over the
+subfield $`k^p` of {lean}`p`-th powers. -/
 def IsPIndependent (p : ℕ) {k : Type*} [Field k] [ExpChar k p] {ι : Type*} (b : ι → k) : Prop :=
   have : NeZero p := ⟨expChar_ne_zero k p⟩
   LinearIndependent (frobenius k p).fieldRange (pMonomial p b)
 
-/-- Unfolding `IsPIndependent` as linear independence of the `p`-monomials over `k ^ p`. -/
+/-- Unfolding {name}`IsPIndependent` as linear independence of the {lean}`p`-monomials over $`k^p`.
+-/
 theorem isPIndependent_iff (b : ι → k) :
     IsPIndependent p b ↔
       LinearIndependent (frobenius k p).fieldRange (@pMonomial p ⟨expChar_ne_zero k p⟩ _ _ _ b) :=
   Iff.rfl
 
-/-- Unfold `IsPIndependent` to linear independence of the `p`-monomials over `k ^ p`. -/
+/-- Unfold {name}`IsPIndependent` to linear independence of the {lean}`p`-monomials over $`k^p`. -/
 theorem IsPIndependent.linearIndependent {b : ι → k} (hb : IsPIndependent p b) :
     LinearIndependent (frobenius k p).fieldRange (@pMonomial p ⟨expChar_ne_zero k p⟩ _ _ _ b) :=
   hb
 
-/-- For a finite index type, `IsPIndependent` is linear independence of `e ↦ ∏ i, b i ^ e i`
-indexed by `ι → Fin p`. -/
+/-- For a finite index type, {name}`IsPIndependent` is linear independence of
+{lean}`fun e : ι → Fin p => ∏ i, b i ^ (e i : ℕ)` indexed by {lean}`ι → Fin p`. -/
 theorem isPIndependent_iff_fintype [Fintype ι] (b : ι → k) :
     IsPIndependent p b ↔
       LinearIndependent (frobenius k p).fieldRange (fun e : ι → Fin p ↦ ∏ i, b i ^ (e i : ℕ)) := by
   have : NeZero p := ⟨expChar_ne_zero k p⟩
   rw [← pMonomial_comp_equivFunOnFinite_symm, IsPIndependent, linearIndependent_equiv]
 
-/-- Composing a `p`-independent family with an injective map preserves `p`-independence. -/
+/-- Composing a {lean}`p`-independent family with an injective map preserves {lean}`p`-independence.
+-/
 theorem IsPIndependent.comp {b : ι → k} (hb : IsPIndependent p b) {f : ι' → ι}
     (hf : Function.Injective f) : IsPIndependent p (b ∘ f) := by
   have : NeZero p := ⟨expChar_ne_zero k p⟩
@@ -213,7 +226,7 @@ theorem IsPIndependent.comp {b : ι → k} (hb : IsPIndependent p b) {f : ι' �
   rw [isPIndependent_iff, hcomp]
   exact hb.linearIndependent.comp _ (Finsupp.mapDomain_injective hf)
 
-/-- `p`-independence is invariant under reindexing by an equivalence. -/
+/-- {lean}`p`-independence is invariant under reindexing by an equivalence. -/
 theorem isPIndependent_equiv (b : ι → k) (e : ι' ≃ ι) :
     IsPIndependent p (b ∘ e) ↔ IsPIndependent p b :=
   ⟨fun h ↦ by
@@ -221,14 +234,14 @@ theorem isPIndependent_equiv (b : ι → k) (e : ι' ≃ ι) :
     rwa [Function.comp_assoc, Equiv.self_comp_symm, Function.comp_id] at this,
     fun h ↦ h.comp e.injective⟩
 
-/-- Any empty family is `p`-independent. -/
+/-- Any empty family is {lean}`p`-independent. -/
 theorem isPIndependent_empty [IsEmpty ι] (b : ι → k) : IsPIndependent p b := by
   have : NeZero p := ⟨expChar_ne_zero k p⟩
   rw [IsPIndependent]
   exact LinearIndependent.of_subsingleton 0 (by simp)
 
-/-- `p`-independence has finite character: a family is `p`-independent iff every finite subfamily
-is `p`-independent. -/
+/-- {lean}`p`-independence has finite character: a family is {lean}`p`-independent iff every finite
+subfamily is {lean}`p`-independent. -/
 theorem isPIndependent_iff_finset (b : ι → k) :
     IsPIndependent p b ↔ ∀ s : Finset ι, IsPIndependent p (fun i : s ↦ b i) := by
   have : NeZero p := ⟨expChar_ne_zero k p⟩
@@ -254,13 +267,13 @@ theorem isPIndependent_iff_finset (b : ι → k) :
   refine (h s).linearIndependent.comp _ fun f₁ f₂ heq ↦ Subtype.ext ?_
   rw [← hsect f₁.val f₁.property, ← hsect f₂.val f₂.property, heq]
 
-/-- Every element of a `p`-independent family is nonzero. -/
+/-- Every element of a {lean}`p`-independent family is nonzero. -/
 theorem IsPIndependent.ne_zero [Fact p.Prime] {b : ι → k} (hb : IsPIndependent p b) (i : ι) :
     b i ≠ 0 := by
   have h := hb.linearIndependent.ne_zero (Finsupp.single i (1 : Fin p))
   rwa [pMonomial_single_one p (Fact.out : p.Prime).one_lt] at h
 
-/-- A `p`-independent family is injective. -/
+/-- A {lean}`p`-independent family is injective. -/
 theorem IsPIndependent.injective [Fact p.Prime] {b : ι → k} (hb : IsPIndependent p b) :
     Function.Injective b := by
   intro i j hij
@@ -280,9 +293,9 @@ open Finset
 
 variable {k : Type*} [Field k] {p : ℕ} {a b : k}
 
-/-- Two elements `a` and `b` form a `p`-independent family `![a, b]` exactly when the monomials
-`a ^ i * b ^ j` with `i, j < p` are linearly independent over the field range `k ^ p` of
-Frobenius. -/
+/-- Two elements {lean}`a` and {lean}`b` form a {lean}`p`-independent family {lean}`![a, b]` exactly
+when the monomials $`a^i \cdot b^j` with $`i, j < p` are linearly independent over the field range
+$`k^p` of Frobenius. -/
 theorem isPIndependent_pair_iff_linearIndependent [ExpChar k p] :
     IsPIndependent p ![a, b] ↔ LinearIndependent (frobenius k p).fieldRange
       (fun ij : Fin p × Fin p ↦ a ^ (ij.1 : ℕ) * b ^ (ij.2 : ℕ)) := by
@@ -292,8 +305,8 @@ theorem isPIndependent_pair_iff_linearIndependent [ExpChar k p] :
     simp [Fin.prod_univ_two, finTwoArrowEquiv]
   rw [isPIndependent_iff_fintype, heq, linearIndependent_equiv]
 
-/-- Unfolding `IsPIndependent p ![a, b]` as the vanishing criterion for `∑ cᵢⱼ ^ p * a ^ i * b ^ j`
-with `i, j < p`. -/
+/-- Unfolding {lean}`IsPIndependent p ![a, b]` as the vanishing criterion for
+$`\sum c_{ij}^p \cdot a^i \cdot b^j` with $`i, j < p`. -/
 theorem isPIndependent_pair_iff [ExpChar k p] :
     IsPIndependent p ![a, b] ↔ ∀ c : ℕ → ℕ → k,
       ∑ i ∈ range p, ∑ j ∈ range p, c i j ^ p * a ^ i * b ^ j = 0 →
@@ -315,16 +328,17 @@ theorem isPIndependent_pair_iff [ExpChar k p] :
     · rw [Fintype.sum_prod_type] at hg
       simpa [sum_range, Subfield.smul_def, ← hc, frobenius_def, mul_assoc] using hg
 
-/-- A vanishing combination `∑ cᵢⱼ ^ p a ^ i b ^ j` of a `p`-independent pair has all its
-coefficients `cᵢⱼ` with `i, j < p` equal to zero. -/
+/-- A vanishing combination $`\sum c_{ij}^p a^i b^j` of a {lean}`p`-independent pair has all its
+coefficients $`c_{ij}` with $`i, j < p` equal to zero. -/
 theorem IsPIndependent.eq_zero_of_sum_pow_mul_pair [ExpChar k p] (hab : IsPIndependent p ![a, b])
     {c : ℕ → ℕ → k} (h : ∑ i ∈ range p, ∑ j ∈ range p, c i j ^ p * a ^ i * b ^ j = 0)
     {i j : ℕ} (hi : i < p) (hj : j < p) : c i j = 0 :=
   isPIndependent_pair_iff.mp hab c h i hi j hj
 
 open Polynomial in
-/-- `p`-independence of `a` and `b` over `k ^ p` gives `p`-independence over `k[X] ^ p`: a
-vanishing combination `∑ Pᵢⱼ ^ p a ^ i b ^ j` with polynomial `Pᵢⱼ` has `Pᵢⱼ = 0` for `i, j < p`. -/
+/-- {lean}`p`-independence of {lean}`a` and {lean}`b` over $`k^p` gives {lean}`p`-independence over
+$`k[X]^p`: a vanishing combination $`\sum P_{ij}^p a^i b^j` with polynomial $`P_{ij}` has
+$`P_{ij} = 0` for $`i, j < p`. -/
 theorem IsPIndependent.eq_zero_of_sum_pow_mul_C_pair [ExpChar k p]
     (hab : IsPIndependent p ![a, b]) {P : ℕ → ℕ → k[X]}
     (h : ∑ i ∈ range p, ∑ j ∈ range p, P i j ^ p * C (a ^ i * b ^ j) = 0) {i j : ℕ} (hi : i < p)
@@ -335,7 +349,8 @@ theorem IsPIndependent.eq_zero_of_sum_pow_mul_C_pair [ExpChar k p]
   exact hab.eq_zero_of_sum_pow_mul_pair (c := fun i j ↦ (P i j).coeff n)
     (by simpa only [mul_assoc] using hn) hi hj
 
-/-- `α ∉ k + k β` when `α` and `β` are `p`-th roots of a `p`-independent pair `a, b`. -/
+/-- $`\alpha \notin k + k \beta` when {lean}`α` and {lean}`β` are {lean}`p`-th roots of a
+{lean}`p`-independent pair $`a, b`. -/
 theorem notMem_span_pair_of_pow_eq [hp : Fact p.Prime] [CharP k p]
     (hab : IsPIndependent p ![a, b]) {K : Type*} [Field K] [Algebra k K] {α β : K}
     (hα : α ^ p = algebraMap k K a) (hβ : β ^ p = algebraMap k K b) :

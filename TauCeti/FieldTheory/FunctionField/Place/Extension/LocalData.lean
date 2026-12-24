@@ -10,26 +10,29 @@ public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
 import Mathlib.Data.Multiset.Bind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local ramification data and weighted partitions
 
-For a finite extension of fields, `TauCeti.Place.localData` records the pair consisting of the
-ramification index and the relative residue degree at each place above a fixed place. For an
+For a finite extension of fields, {forward}`TauCeti.Place.localData` records the pair consisting of
+the ramification index and the relative residue degree at each place above a fixed place. For an
 algebraic function field, repeating each index by its residue degree gives a partition of the
-extension degree. If all residue degrees are one, its parts are the unweighted ramification
-indices; this applies in particular over algebraically closed constants. The local data depend
-only on the fibre with its ramification indices and relative degrees, so a bijection of fibres
-preserving both identifies them (`TauCeti.Place.localData_eq_of_equiv`).
+extension degree. If all residue degrees are one, its parts are the unweighted ramification indices;
+this applies in particular over algebraically closed constants. The local data depend only on the
+fibre with its ramification indices and relative degrees, so a bijection of fibres preserving both
+identifies them ({forward}`TauCeti.Place.localData_eq_of_equiv`).
 
 The finite fibre and the sum of products are supplied by
-`TauCeti.Place.finite_setOf_restrict_eq` and
-`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField`.
-The partition uses Mathlib's `Nat.Partition` without discarding residue degrees.
+{name}`TauCeti.Place.finite_setOf_restrict_eq` and
+{name}`TauCeti.Place.sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField`.
+The partition uses Mathlib's {name}`Nat.Partition` without discarding residue degrees.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1, especially Theorem 3.1.11.
 -/
 
@@ -46,7 +49,7 @@ variable [IsScalarTower k k' F'] [IsScalarTower k F F'] [FiniteDimensional F F']
 
 variable (k F)
 
-/-- The local pairs `(e, f)` at the places above `P`, with one entry per place, retaining
+/-- The local pairs $`(e, f)` at the places above {lean}`P`, with one entry per place, retaining
 multiplicity when different places have the same invariants. -/
 noncomputable def localData (P : Place k F) : Multiset (ℕ × ℕ) :=
   (finite_setOf_restrict_eq (k' := k') (F' := F') k F P).toFinset.val.map
@@ -59,7 +62,7 @@ theorem localData_def (P : Place k F) :
         (fun P' ↦ (ramificationIdx F P', relativeDegree k F P')) :=
   (rfl)
 
-/-- A pair occurs exactly when it is realized by a place above `P`. -/
+/-- A pair occurs exactly when it is realized by a place above {lean}`P`. -/
 @[simp]
 theorem mem_localData {P : Place k F} {ef : ℕ × ℕ} :
     ef ∈ localData (k' := k') (F' := F') k F P ↔
@@ -68,7 +71,7 @@ theorem mem_localData {P : Place k F} {ef : ℕ × ℕ} :
   classical
   simp [localData_def]
 
-/-- The number of local-data entries is the number of places above `P`. -/
+/-- The number of local-data entries is the number of places above {lean}`P`. -/
 @[simp]
 theorem card_localData (P : Place k F) :
     (localData (k' := k') (F' := F') k F P).card =
@@ -82,11 +85,11 @@ variable {k F} {l : Type*} {l' : Type*} {L : Type*} {L' : Type*} [Field l] [Fiel
   [Field L'] [Algebra l l'] [Algebra l L] [Algebra l' L'] [Algebra L L'] [Algebra l L']
   [IsScalarTower l l' L'] [IsScalarTower l L L'] [FiniteDimensional L L']
 
-/-- **Local data are invariant under a matching of fibres**: a bijection between the places of
-`F'` and those of `L'` carrying the places above `P` onto the places above `Q`, with the same
-ramification indices and relative degrees, identifies the local data at `Q` with those at `P`.
-Transport along an isomorphism of extensions, or along a substitution of the base field, provides
-such a bijection. -/
+/-- *Local data are invariant under a matching of fibres*: a bijection between the places of
+{lean}`F'` and those of {lean}`L'` carrying the places above {lean}`P` onto the places above
+{lean}`Q`, with the same ramification indices and relative degrees, identifies the local data at
+{lean}`Q` with those at {lean}`P`. Transport along an isomorphism of extensions, or along a
+substitution of the base field, provides such a bijection. -/
 theorem localData_eq_of_equiv (P : Place k F) (Q : Place l L) (Φ : Place k' F' ≃ Place l' L')
     (hΦ : ∀ P', (Φ P').restrict l L = Q ↔ P'.restrict k F = P)
     (he : ∀ P', P'.restrict k F = P → ramificationIdx L (Φ P') = ramificationIdx F P')
@@ -115,7 +118,7 @@ theorem sum_mul_localData (hF : IsFunctionField k F) (P : Place k F) :
   exact sum_ramificationIdx_mul_relativeDegree_eq_finrank_of_isFunctionField k F hF P
     fun P' ↦ (finite_setOf_restrict_eq k F P).mem_toFinset
 
-/-- The partition of `[F' : F]` in which the ramification index at a place above `P` occurs
+/-- The partition of $`[F' : F]` in which the ramification index at a place above {lean}`P` occurs
 as many times as its relative residue degree. Unlike the unweighted indices, these parts sum
 to the extension degree without any rationality assumption on the places. -/
 noncomputable def weightedRamificationPartition (hF : IsFunctionField k F) (P : Place k F) :
@@ -137,8 +140,8 @@ theorem parts_weightedRamificationPartition (hF : IsFunctionField k F) (P : Plac
         (fun ef ↦ Multiset.replicate ef.2 ef.1) :=
   (rfl)
 
-/-- A part is precisely a ramification index realized above `P`. Multiplicities are specified by
-`parts_weightedRamificationPartition`, not by this membership statement. -/
+/-- A part is precisely a ramification index realized above {lean}`P`. Multiplicities are specified
+by {name}`parts_weightedRamificationPartition`, not by this membership statement. -/
 @[simp]
 theorem mem_parts_weightedRamificationPartition (hF : IsFunctionField k F)
     {P : Place k F} {e : ℕ} :
@@ -159,7 +162,7 @@ theorem card_parts_weightedRamificationPartition (hF : IsFunctionField k F) (P :
       ((localData (k' := k') (F' := F') k F P).map Prod.snd).sum := by
   simp [parts_weightedRamificationPartition, Multiset.card_bind]
 
-/-- When every place above `P` has relative residue degree one, the partition consists of the
+/-- When every place above {lean}`P` has relative residue degree one, the partition consists of the
 unweighted ramification indices, one per place. -/
 theorem parts_weightedRamificationPartition_of_relativeDegree_eq_one
     (hF : IsFunctionField k F) (P : Place k F)

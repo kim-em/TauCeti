@@ -16,52 +16,61 @@ import Mathlib.FieldTheory.PrimitiveElement
 import TauCeti.FieldTheory.Finite.Frobenius
 import TauCeti.FieldTheory.Finite.Irreducible
 import TauCeti.FieldTheory.Finite.Minpoly.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular Frobenius orbits and monic irreducible polynomials over finite fields
 
-Let `k` be a finite field of cardinality `q = Nat.card k` and `L` a finite field extension of `k`
-of degree `d = Module.finrank k L`. An element `a` of a monoid `M` is *Frobenius-regular* for
-`L / k` (`TauCeti.IsFrobeniusRegular k L a`) when `k` is finite, `L / k` is finite, and its `d`
-Frobenius conjugates `a ^ (q ^ i)` (`0 ≤ i < d`) are pairwise distinct, equivalently when
-`TauCeti.frobeniusOrbit q d a` has cardinality `d`.
+Let $`k` be a finite field of cardinality {forward_lean}`q = Nat.card k` and $`L` a finite field
+extension of $`k` of degree $`d = \operatorname{finrank}_k(L)`. An element $`a` of a monoid $`M` is
+_Frobenius-regular_ for $`L / k` ({forward}`TauCeti.IsFrobeniusRegular` applied to $`k`, $`L`, $`a`)
+when $`k` is finite, $`L / k` is finite, and its $`d` Frobenius conjugates $`a^{q^i}`
+($`0 \le i < d`) are pairwise distinct, equivalently when {name}`TauCeti.frobeniusOrbit` applied to
+$`q`, $`d`, $`a` has cardinality $`d`.
 
-Through any injective monoid homomorphism `f : Lˣ →* M`, regularity of `f u` is equivalent to
-`(minpoly k (u : L)).natDegree = d`. Through any group isomorphism `e : M ≃* Lˣ` (in particular
-`MulEquiv.refl Lˣ` for `Lˣ` itself, or `MulChar.thetaCharMulEquiv T hT` for finite-field
-multiplicative characters), the Frobenius orbits of regular elements of `M` correspond bijectively
-(`TauCeti.regularFrobeniusOrbitEquiv`) to monic irreducible polynomials `P ∈ k[X]` of degree `d`
-with `P.coeff 0 ≠ 0`, and an element `a : M` lies in the orbit attached to `P` if and only if
-`aeval (e a : L) P = 0`.
+Through any injective monoid homomorphism $`f` from $`L^\times` to $`M`, regularity of $`f(u)` is
+equivalent to $`\operatorname{natDegree}(\operatorname{minpoly}(k, u)) = d`. Through any group
+isomorphism $`e : M \simeq_{*} L^\times` (in particular {name}`MulEquiv.refl` on $`L^\times` for
+$`L^x` itself, or $`\operatorname{thetaCharMulEquiv}(T, hT)` for finite-field multiplicative
+characters), the Frobenius orbits of regular elements of $`M` correspond bijectively
+({forward}`TauCeti.regularFrobeniusOrbitEquiv`) to monic irreducible polynomials $`P \in k[X]` of
+degree $`d` with $`\operatorname{coeff}(P, 0) \ne 0`, and an element $`a : M` lies in the orbit
+attached to $`P` if and only if $`\operatorname{aeval}(e(a), P) = 0`.
 
 ## Main definitions
 
-* `TauCeti.IsFrobeniusRegular`: an element `a : M` is Frobenius-regular for `L / k` if `k` is
-  finite, `L / k` is finite, and its `Module.finrank k L` Frobenius powers `a ^ (Nat.card k ^ i)`
-  are pairwise distinct.
-* `TauCeti.RegularFrobeniusPoly`: the subtype of monic irreducible polynomials `P ∈ k[X]` of
-  degree `Module.finrank k L` with `P.coeff 0 ≠ 0`.
-* `TauCeti.regularFrobeniusOrbitEquiv`: given `e : M ≃* Lˣ`, the bijection between
-  `TauCeti.RegularFrobeniusPoly k L` and Frobenius orbits of regular elements of `M`.
+* {forward}`TauCeti.IsFrobeniusRegular`: an element $`a : M` is Frobenius-regular for $`L / k` if
+  $`k` is finite, $`L / k` is finite, and its $`\operatorname{finrank}_k(L)` Frobenius powers
+  $`a^{(\operatorname{card} k)^i}` are pairwise distinct.
+* {forward}`TauCeti.RegularFrobeniusPoly`: the subtype of monic irreducible polynomials
+  $`P \in k[X]` of degree $`\operatorname{finrank}_k(L)` with $`\operatorname{coeff}(P, 0) \ne 0`.
+* {forward}`TauCeti.regularFrobeniusOrbitEquiv`: given $`e : M \simeq_{*} L^\times`, the bijection
+  between {forward}`TauCeti.RegularFrobeniusPoly` applied to $`k`, $`L` and Frobenius orbits of
+  regular elements of $`M`.
 
 ## Main results
 
-* `TauCeti.isFrobeniusRegular_def`, `TauCeti.isFrobeniusRegular_iff`: defining equivalences for
-  `TauCeti.IsFrobeniusRegular`.
-* `TauCeti.isFrobeniusRegular_iff_card_frobeniusOrbit`,
-  `TauCeti.IsFrobeniusRegular.of_mem_frobeniusOrbit`: cardinality characterization and orbit
-  invariance of regularity.
-* `TauCeti.IsFrobeniusRegular.map_iff_natDegree_minpoly`,
-  `TauCeti.IsFrobeniusRegular.map_of_aeval_eq_zero`,
-  `TauCeti.IsFrobeniusRegular.natDegree_minpoly`: regularity along injective homomorphisms
-  `Lˣ →* M` and minimal-polynomial degree along isomorphisms `M ≃* Lˣ`.
-* `TauCeti.regularFrobeniusOrbitEquiv_apply_of_aeval_eq_zero`,
-  `TauCeti.mem_regularFrobeniusOrbitEquiv_iff`, `TauCeti.regularFrobeniusOrbitEquiv_symm_apply`:
-  evaluation and membership characterization of `regularFrobeniusOrbitEquiv`.
+* {forward}`TauCeti.isFrobeniusRegular_def`, {forward}`TauCeti.isFrobeniusRegular_iff`: defining
+  equivalences for {forward}`TauCeti.IsFrobeniusRegular`.
+* {forward}`TauCeti.isFrobeniusRegular_iff_card_frobeniusOrbit`,
+  {forward}`TauCeti.IsFrobeniusRegular.of_mem_frobeniusOrbit`: cardinality characterization and
+  orbit invariance of regularity.
+* {forward}`TauCeti.IsFrobeniusRegular.map_iff_natDegree_minpoly`,
+  {forward}`TauCeti.IsFrobeniusRegular.map_of_aeval_eq_zero`,
+  {forward}`TauCeti.IsFrobeniusRegular.natDegree_minpoly`: regularity along injective homomorphisms
+  from $`L^\times` to $`M` and minimal-polynomial degree along isomorphisms
+  $`M \simeq_{*} L^\times`.
+* {forward}`TauCeti.regularFrobeniusOrbitEquiv_apply_of_aeval_eq_zero`,
+  {forward}`TauCeti.mem_regularFrobeniusOrbitEquiv_iff`,
+  {forward}`TauCeti.regularFrobeniusOrbitEquiv_symm_apply`: evaluation and membership
+  characterization of
+  {forward (full := TauCeti.regularFrobeniusOrbitEquiv)}`regularFrobeniusOrbitEquiv`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 -/
 
@@ -73,22 +82,22 @@ namespace TauCeti
 
 variable (k L : Type*) [Field k] [Field L] [Algebra k L]
 
-/-- An element `a` of a monoid `M` is *Frobenius-regular* for `L / k` if `k` is finite, `L / k`
-is finite, and its `Module.finrank k L` Frobenius powers `a ^ (Nat.card k ^ i)` are pairwise
-distinct. -/
+/-- An element {lean}`a` of a monoid {lean}`M` is _Frobenius-regular_ for $`L / k` if {lean}`k` is
+finite, $`L / k` is finite, and its {lean}`Module.finrank k L` Frobenius powers
+$`a^{(\operatorname{card} k)^i}` are pairwise distinct. -/
 def IsFrobeniusRegular {M : Type*} [Monoid M] (a : M) : Prop :=
   Finite k ∧ Module.Finite k L ∧
     Function.Injective (fun i : Fin (Module.finrank k L) ↦ a ^ Nat.card k ^ (i : ℕ))
 
-/-- Defining equivalence for `TauCeti.IsFrobeniusRegular`. -/
+/-- Defining equivalence for {name}`TauCeti.IsFrobeniusRegular`. -/
 theorem isFrobeniusRegular_def {M : Type*} [Monoid M] (a : M) :
     IsFrobeniusRegular k L a ↔
       Finite k ∧ Module.Finite k L ∧
         Function.Injective (fun i : Fin (Module.finrank k L) ↦ a ^ Nat.card k ^ (i : ℕ)) :=
   Iff.rfl
 
-/-- Monic irreducible polynomials `P ∈ k[X]` of degree `Module.finrank k L` with nonzero constant
-term (`P.coeff 0 ≠ 0`). -/
+/-- Monic irreducible polynomials $`P \in k[X]` of degree {lean}`Module.finrank k L` with nonzero
+constant term ($`\operatorname{coeff}(P, 0) \ne 0`). -/
 abbrev RegularFrobeniusPoly :=
   {P : k[X] // P.Monic ∧ Irreducible P ∧ P.natDegree = Module.finrank k L ∧ P.coeff 0 ≠ 0}
 
@@ -96,19 +105,19 @@ namespace RegularFrobeniusPoly
 
 variable {k L}
 
-/-- A polynomial in `RegularFrobeniusPoly k L` is monic. -/
+/-- A polynomial in {lean}`RegularFrobeniusPoly k L` is monic. -/
 theorem monic (P : RegularFrobeniusPoly k L) : P.val.Monic :=
   let ⟨hPm, _, _, _⟩ := P.property; hPm
 
-/-- A polynomial in `RegularFrobeniusPoly k L` is irreducible. -/
+/-- A polynomial in {lean}`RegularFrobeniusPoly k L` is irreducible. -/
 theorem irreducible (P : RegularFrobeniusPoly k L) : Irreducible P.val :=
   let ⟨_, hPi, _, _⟩ := P.property; hPi
 
-/-- A polynomial in `RegularFrobeniusPoly k L` has degree `Module.finrank k L`. -/
+/-- A polynomial in {lean}`RegularFrobeniusPoly k L` has degree {lean}`Module.finrank k L`. -/
 theorem natDegree_eq (P : RegularFrobeniusPoly k L) : P.val.natDegree = Module.finrank k L :=
   let ⟨_, _, hPd, _⟩ := P.property; hPd
 
-/-- A polynomial in `RegularFrobeniusPoly k L` has nonzero constant term. -/
+/-- A polynomial in {lean}`RegularFrobeniusPoly k L` has nonzero constant term. -/
 theorem coeff_zero_ne_zero (P : RegularFrobeniusPoly k L) : P.val.coeff 0 ≠ 0 :=
   let ⟨_, _, _, hP0⟩ := P.property; hP0
 
@@ -130,15 +139,16 @@ private theorem aeval_chosenUnitRoot (P : RegularFrobeniusPoly k L) :
 
 variable [Finite k]
 
-/-- Over a finite field extension `L / k`, `TauCeti.IsFrobeniusRegular k L a` holds iff the
-`Module.finrank k L` Frobenius powers `a ^ (Nat.card k ^ i)` are pairwise distinct. -/
+/-- Over a finite field extension $`L / k`, {lean}`TauCeti.IsFrobeniusRegular k L a` holds iff the
+{lean}`Module.finrank k L` Frobenius powers $`a^{(\operatorname{card} k)^i}` are pairwise
+distinct. -/
 theorem isFrobeniusRegular_iff {M : Type*} [Monoid M] (a : M) :
     IsFrobeniusRegular k L a ↔
       Function.Injective (fun i : Fin (Module.finrank k L) ↦ a ^ Nat.card k ^ (i : ℕ)) :=
   ⟨fun h ↦ h.right.right, fun h ↦ ⟨inferInstance, inferInstance, h⟩⟩
 
-/-- An element `a : M` is Frobenius-regular for `L / k` if and only if its Frobenius orbit has
-cardinality `Module.finrank k L`. -/
+/-- An element $`a : M` is Frobenius-regular for $`L / k` if and only if its Frobenius orbit has
+cardinality {lean}`Module.finrank k L`. -/
 theorem isFrobeniusRegular_iff_card_frobeniusOrbit {M : Type*} [Monoid M] (a : M) :
     IsFrobeniusRegular k L a ↔
       (frobeniusOrbit (Nat.card k) (Module.finrank k L) a).card = Module.finrank k L := by
@@ -150,8 +160,8 @@ theorem isFrobeniusRegular_iff_card_frobeniusOrbit {M : Type*} [Monoid M] (a : M
   · intro hinj i j h
     exact Fin.ext (hinj (Finset.mem_range.mpr i.isLt) (Finset.mem_range.mpr j.isLt) h)
 
-/-- If `a` is fixed by the `Nat.card k ^ Module.finrank k L`-th power map and is regular, then
-every element in its Frobenius orbit is regular. -/
+/-- If {lean}`a` is fixed by the {lean}`Nat.card k ^ Module.finrank k L`-th power map and is
+regular, then every element in its Frobenius orbit is regular. -/
 theorem IsFrobeniusRegular.of_mem_frobeniusOrbit {M : Type*} [Monoid M] {a b : M}
     (hreg : IsFrobeniusRegular k L a) (hfix : a ^ (Nat.card k ^ Module.finrank k L) = a)
     (hmem : b ∈ frobeniusOrbit (Nat.card k) (Module.finrank k L) a) :
@@ -161,8 +171,8 @@ theorem IsFrobeniusRegular.of_mem_frobeniusOrbit {M : Type*} [Monoid M] {a b : M
     ← isFrobeniusRegular_iff_card_frobeniusOrbit]
   exact hreg
 
-/-- For an injective monoid homomorphism `f : Lˣ →* M`, `f u` is Frobenius-regular for `L / k` if
-and only if `u : Lˣ` has degree `Module.finrank k L` over `k`. -/
+/-- For an injective monoid homomorphism {lean}`f : Lˣ →* M`, {lean}`f u` is Frobenius-regular for
+$`L / k` if and only if $`u : L^x` has degree {lean}`Module.finrank k L` over {lean}`k`. -/
 theorem IsFrobeniusRegular.map_iff_natDegree_minpoly {M : Type*} [Monoid M] {f : Lˣ →* M}
     (hf : Function.Injective f) (u : Lˣ) :
     IsFrobeniusRegular k L (f u) ↔ (minpoly k (u : L)).natDegree = Module.finrank k L := by
@@ -184,9 +194,9 @@ theorem IsFrobeniusRegular.map_iff_natDegree_minpoly {M : Type*} [Monoid M] {f :
       (fun x ↦ Normal.splits (inferInstance : Normal k L) x) (u : L),
     Field.primitive_element_iff_minpoly_natDegree_eq]
 
-/-- For an injective monoid homomorphism `f : Lˣ →* M`, an irreducible polynomial `P ∈ k[X]` of
-degree `Module.finrank k L`, and a unit root `u : Lˣ` of `P`, `f u` is Frobenius-regular for
-`L / k`. -/
+/-- For an injective monoid homomorphism {lean}`f : Lˣ →* M`, an irreducible polynomial
+$`P \in k[X]` of degree {lean}`Module.finrank k L`, and a unit root $`u : L^x` of {lean}`P`,
+{lean}`f u` is Frobenius-regular for $`L / k`. -/
 theorem IsFrobeniusRegular.map_of_aeval_eq_zero {M : Type*} [Monoid M] {f : Lˣ →* M}
     (hf : Function.Injective f) {P : k[X]} (hirr : Irreducible P)
     (hdeg : P.natDegree = Module.finrank k L) {u : Lˣ} (hu : aeval (u : L) P = 0) :
@@ -194,8 +204,8 @@ theorem IsFrobeniusRegular.map_of_aeval_eq_zero {M : Type*} [Monoid M] {f : Lˣ 
   rw [isFrobeniusRegular_iff_card_frobeniusOrbit, ← hdeg]
   exact f.card_frobeniusOrbit_map hf hirr hu
 
-/-- For a group isomorphism `e : M ≃* Lˣ` and a Frobenius-regular element `a : M`, the minimal
-polynomial of `e a : L` over `k` has degree `Module.finrank k L`. -/
+/-- For a group isomorphism {lean}`e : M ≃* Lˣ` and a Frobenius-regular element $`a : M`, the
+minimal polynomial of {lean}`e a : L` over {lean}`k` has degree {lean}`Module.finrank k L`. -/
 theorem IsFrobeniusRegular.natDegree_minpoly {M : Type*} [Monoid M] (e : M ≃* Lˣ) {a : M}
     (hreg : IsFrobeniusRegular k L a) :
     (minpoly k (e a : L)).natDegree = Module.finrank k L :=
@@ -226,8 +236,9 @@ private noncomputable def minpolyOfRegular {M : Type*} [Monoid M] (e : M ≃* L�
   ⟨minpoly k (e a : L), minpoly.monic hint, minpoly.irreducible hint,
     hreg.natDegree_minpoly k L e, minpoly.coeff_zero_ne_zero hint (e a).ne_zero⟩
 
-/-- Given `e : M ≃* Lˣ`, the bijection between monic irreducible polynomials `P ∈ k[X]` of degree
-`Module.finrank k L` with `P.coeff 0 ≠ 0` and Frobenius orbits of regular elements of `M`. -/
+/-- Given {lean}`e : M ≃* Lˣ`, the bijection between monic irreducible polynomials $`P \in k[X]` of
+degree {lean}`Module.finrank k L` with $`\operatorname{coeff}(P, 0) \ne 0` and Frobenius orbits of
+regular elements of {lean}`M`. -/
 noncomputable def regularFrobeniusOrbitEquiv {M : Type*} [Monoid M] (e : M ≃* Lˣ) :
     RegularFrobeniusPoly k L ≃
       {O : Finset M // ∃ a : M, IsFrobeniusRegular k L a ∧
@@ -259,16 +270,16 @@ noncomputable def regularFrobeniusOrbitEquiv {M : Type*} [Monoid M] (e : M ≃* 
     rw [e.symm_apply_apply] at h
     exact h.trans hO.symm
 
-/-- Evaluating `regularFrobeniusOrbitEquiv` on a polynomial `P` with any root `u : Lˣ` gives the
-Frobenius orbit of `e.symm u`. -/
+/-- Evaluating {name}`regularFrobeniusOrbitEquiv` on a polynomial {lean}`P` with any root $`u : L^x`
+gives the Frobenius orbit of {lean}`e.symm u`. -/
 theorem regularFrobeniusOrbitEquiv_apply_of_aeval_eq_zero {M : Type*} [Monoid M] (e : M ≃* Lˣ)
     (P : RegularFrobeniusPoly k L) {u : Lˣ} (hu : aeval (u : L) P.val = 0) :
     (regularFrobeniusOrbitEquiv k L e P).val =
       frobeniusOrbit (Nat.card k) (Module.finrank k L) (e.symm u) :=
   regularFrobeniusOrbitOfPoly_eq_of_aeval_eq_zero k L e P hu
 
-/-- An element `a : M` lies in the Frobenius orbit attached to `P` by
-`regularFrobeniusOrbitEquiv k L e` if and only if `e a` is a root of `P`. -/
+/-- An element $`a : M` lies in the Frobenius orbit attached to {lean}`P` by
+{lean}`regularFrobeniusOrbitEquiv k L e` if and only if {lean}`e a` is a root of {lean}`P`. -/
 @[simp]
 theorem mem_regularFrobeniusOrbitEquiv_iff {M : Type*} [Monoid M] (e : M ≃* Lˣ)
     (P : RegularFrobeniusPoly k L) (a : M) :
@@ -294,8 +305,8 @@ theorem mem_regularFrobeniusOrbitEquiv_iff {M : Type*} [Monoid M] (e : M ≃* L�
     obtain ⟨v, hv, hveq⟩ := Finset.mem_image.mp ha'
     exact ⟨v, hv, by simpa using congrArg e.symm (Units.val_injective hveq)⟩
 
-/-- Evaluating `(regularFrobeniusOrbitEquiv k L e).symm` on the Frobenius orbit of a regular
-element `a : M` gives `minpoly k (e a : L)`. -/
+/-- Evaluating {lean}`(regularFrobeniusOrbitEquiv k L e).symm` on the Frobenius orbit of a regular
+element $`a : M` gives {lean}`minpoly k (e a : L)`. -/
 @[simp]
 theorem regularFrobeniusOrbitEquiv_symm_apply {M : Type*} [Monoid M] (e : M ≃* Lˣ) {a : M}
     (hreg : IsFrobeniusRegular k L a) :

@@ -9,30 +9,34 @@ public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertibility of the matrix of conjugates of a basis
 
-Let `M` be a `K`-algebra with a finite basis `b` indexed by `ι`, and let `g j` for
-`j : ι` be pairwise distinct `K`-algebra maps `M → L` into a field. Dedekind's lemma on the
-independence of characters says that the maps `g j` are linearly independent over `L`.
-This file turns it into the statement that the square matrix with entries `c j * g j (b i)` is
-invertible, for every family `c` of units of `L`.
+Let $`M` be a $`K`-algebra with a finite basis $`b` indexed by $`\iota`, and let $`g(j)` for
+$`j : \iota` be pairwise distinct $`K`-algebra maps $`M \to L` into a field. Dedekind's lemma on the
+independence of characters says that the maps $`g(j)` are linearly independent over $`L`. This file
+turns it into the statement that the square matrix with entries $`c(j) \cdot g(j, b(i))` is
+invertible, for every family $`c` of units of $`L`.
 
-The second statement applies this to the powers `φ ^ j`, `j < k`, of an automorphism `φ` of `L`
-that fixes `K`, after one map `M → L`, and then applies a ring homomorphism `ψ` to every entry.
+The second statement applies this to the powers $`\varphi^j`, $`j < k`, of an automorphism
+$`\varphi` of $`L` that fixes $`K`, after one map $`M \to L`, and then applies a ring homomorphism
+$`\psi` to every entry.
 
 ## Main results
 
-* `Module.Basis.isUnit_det_units_mul_apply`: the matrix `(c j * g j (b i))` has a unit
-  determinant when the algebra maps `g j` are pairwise distinct.
-* `Module.Basis.isUnit_det_map_mul_pow_apply`: for a `K`-algebra map `f : M → L`, the matrix
-  `(ψ (c j * (φ ^ j) (f (b i))))` has a unit determinant when the maps `φ ^ j ∘ f`, `j < k`, are
-  pairwise distinct.
+* {forward}`Module.Basis.isUnit_det_units_mul_apply`: the matrix $`(c(j) \cdot g(j, b(i)))` has a
+  unit determinant when the algebra maps $`g(j)` are pairwise distinct.
+* {forward}`Module.Basis.isUnit_det_map_mul_pow_apply`: for a $`K`-algebra map $`f : M \to L`, the
+  matrix $`(\psi(c(j) \cdot (\varphi^j)(f(b(i)))))` has a unit determinant when the maps
+  $`\varphi^j \circ f`, $`j < k`, are pairwise distinct.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   Astérisque 406 (2018), Section 8.2.
 -/
 
@@ -43,9 +47,10 @@ namespace Module.Basis
 variable {ι K M L : Type*} [Fintype ι] [DecidableEq ι] [CommSemiring K] [Semiring M] [Field L]
   [Algebra K M] [Algebra K L]
 
-/-- **The matrix of conjugates of a basis is invertible.** Let `b` be a basis of a `K`-algebra `M`
-indexed by `ι`, let `g j` be pairwise distinct `K`-algebra maps `M → L`, and let `c j` be units
-of `L`. Then the matrix with entries `c j * g j (b i)` has a unit determinant. -/
+/-- *The matrix of conjugates of a basis is invertible.* Let {lean}`b` be a basis of a
+{lean}`K`-algebra {lean}`M` indexed by {lean}`ι`, let $`g(j)` be pairwise distinct {lean}`K`-algebra
+maps $`M \to L`, and let $`c(j)` be units of {lean}`L`. Then the matrix with entries
+$`c(j) \cdot g(j, b(i))` has a unit determinant. -/
 theorem isUnit_det_units_mul_apply (b : Basis ι K M) {g : ι → M →ₐ[K] L}
     (hg : Function.Injective g) (c : ι → Lˣ) :
     IsUnit (Matrix.of fun j i => (c j : L) * g j (b i)).det := by
@@ -61,11 +66,12 @@ theorem isUnit_det_units_mul_apply (b : Basis ι K M) {g : ι → M →ₐ[K] L}
   have h : v j * (c j : L) = 0 := hli (fun j => v j * (c j : L)) hv' j
   exact (mul_eq_zero.mp h).resolve_right (c j).ne_zero
 
-/-- Let `b` be a `K`-basis of a `K`-algebra `M` with `k` elements, let `f : M → L` be a
-`K`-algebra map, and let `φ` be a `K`-automorphism of `L` such that the maps `φ ^ j ∘ f`, `j < k`,
-are pairwise distinct. For units `c j` of `L` and a ring homomorphism `ψ` from `L` to a commutative
-ring, the matrix with entries `ψ (c j * (φ ^ j) (f (b i)))` has a unit determinant. For an
-intermediate field `M` of `L / K` take `f = M.val`. -/
+/-- Let {lean}`b` be a {lean}`K`-basis of a {lean}`K`-algebra {lean}`M` with {lean}`k` elements, let
+$`f : M \to L` be a {lean}`K`-algebra map, and let {lean}`φ` be a {lean}`K`-automorphism of
+{lean}`L` such that the maps $`\varphi^j \circ f`, $`j < k`, are pairwise distinct. For units
+$`c(j)` of {lean}`L` and a ring homomorphism {lean}`ψ` from {lean}`L` to a commutative ring, the
+matrix with entries $`\psi(c(j) \cdot (\varphi^j)(f(b(i))))` has a unit determinant. For an
+intermediate field {lean}`M` of $`L / K` take $`f` to be the inclusion of $`M` into $`L`. -/
 theorem isUnit_det_map_mul_pow_apply {L' : Type*} [CommRing L'] {k : ℕ} (b : Basis (Fin k) K M)
     (f : M →ₐ[K] L) (φ : L ≃ₐ[K] L)
     (hφ : Function.Injective fun j : Fin k => (φ ^ (j : ℕ)).toAlgHom.comp f)

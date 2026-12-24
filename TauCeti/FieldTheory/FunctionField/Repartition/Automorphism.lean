@@ -8,48 +8,56 @@ module
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.FieldTheory.FunctionField.Divisor.Automorphism
 public import TauCeti.FieldTheory.FunctionField.Repartition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The automorphism group acting on repartitions
 
-Let `F' / F` be an extension of fields and `k` a subfield of `F`. An `F`-automorphism `σ` of
-`F'` permutes the places of `F' / k` (`TauCeti.Place.instMulActionAlgEquiv`) and moves functions,
-so it moves families of functions indexed by the places: the family `a` goes to
+Let $`F' / F` be an extension of fields and $`k` a subfield of $`F`. An $`F`-automorphism $`\sigma`
+of $`F'` permutes the places of $`F' / k` ({name}`TauCeti.Place.instMulActionAlgEquiv`) and moves
+functions, so it moves families of functions indexed by the places: the family $`a` goes to
 
-`(σ • a) Q = σ (a (σ⁻¹ • Q))`,
+$`(\sigma \cdot a) Q = \sigma (a (\sigma^{-1} \cdot Q))`,
 
-whose entry at `σ • P` is `σ (a P)`. This is a `k`-linear representation of `F' ≃ₐ[F] F'` on
-`Place k F' → F'`. Because `σ` carries the valuation at `P` to the valuation at `σ • P`, it is
-compatible with every piece of structure from which Weil differentials are built: it preserves the
-repartition space `A_F`, carries the filtration step `A_F(D)` onto `A_F(σ • D)`, preserves the
-diagonal copy of `F'`, is semilinear for multiplication by functions, and moves the repartition
-`ι_P x` supported at one place to `ι_{σ • P} (σ x)`.
+whose entry at $`\sigma \cdot P` is $`\sigma(a(P))`. This is a $`k`-linear representation of
+$`\operatorname{Aut}_F(F')` on $`\operatorname{Place}(k, F') \to F'`. Because $`\sigma` carries the
+valuation at $`P` to the valuation at $`\sigma \cdot P`, it is compatible with every piece of
+structure from which Weil differentials are built: it preserves the repartition space $`A_F`,
+carries the filtration step $`A_F(D)` onto $`A_F(\sigma \cdot D)`, preserves the diagonal copy of
+$`F'`, is semilinear for multiplication by functions, and moves the repartition $`\iota_P x`
+supported at one place to $`\iota_{\sigma \cdot P} (\sigma x)`.
 
-The restriction to `A_F` is the representation whose dual gives the action of the automorphism
+The restriction to $`A_F` is the representation whose dual gives the action of the automorphism
 group on Weil differentials, in
-`TauCeti.FieldTheory.FunctionField.Differential.Automorphism`.
+{module -checked}`TauCeti.FieldTheory.FunctionField.Differential.Automorphism`.
 
 ## Main definitions
 
-* `TauCeti.placeFamilyRepresentation`: the representation of `F' ≃ₐ[F] F'` on the families
-  `Place k F' → F'`, `(σ • a) Q = σ (a (σ⁻¹ • Q))`.
-* `TauCeti.repartitionRepresentation`: its restriction to the repartition space `A_F`.
+* {forward}`TauCeti.placeFamilyRepresentation`: the representation of $`\operatorname{Aut}_F(F')` on
+  the families $`\operatorname{Place}(k, F') \to F'`,
+  $`(\sigma \cdot a) Q = \sigma (a (\sigma^{-1} \cdot Q))`.
+* {forward}`TauCeti.repartitionRepresentation`: its restriction to the repartition space $`A_F`.
 
 ## Main results
 
-* `TauCeti.placeFamilyRepresentation_mem_repartitionSpace_iff`: the action preserves `A_F`.
-* `TauCeti.placeFamilyRepresentation_mem_adeleFiltration_smul_iff`: it carries `A_F(D)` onto
-  `A_F(σ • D)`.
-* `TauCeti.placeFamilyRepresentation_mem_diagonalRepartitions_iff` and
-  `TauCeti.placeFamilyRepresentation_const`: it preserves the constant families, acting on their
-  value by `σ`.
-* `TauCeti.placeFamilyRepresentation_smul` and `TauCeti.repartitionRepresentation_repartitionMul`:
-  it is `σ`-semilinear for multiplication by a function.
-* `TauCeti.repartitionRepresentation_singleRepartition`: `σ • ι_P x = ι_{σ • P} (σ x)`.
+* {forward}`TauCeti.placeFamilyRepresentation_mem_repartitionSpace_iff`: the action preserves
+  $`A_F`.
+* {forward}`TauCeti.placeFamilyRepresentation_mem_adeleFiltration_smul_iff`: it carries $`A_F(D)`
+  onto $`A_F(\sigma \cdot D)`.
+* {forward}`TauCeti.placeFamilyRepresentation_mem_diagonalRepartitions_iff` and
+  {forward}`TauCeti.placeFamilyRepresentation_const`: it preserves the constant families, acting on
+  their value by $`\sigma`.
+* {forward}`TauCeti.placeFamilyRepresentation_smul` and
+  {forward}`TauCeti.repartitionRepresentation_repartitionMul`: it is $`\sigma`-semilinear for
+  multiplication by a function.
+* {forward}`TauCeti.repartitionRepresentation_singleRepartition`:
+  $`\sigma \cdot \iota_P x = \iota_{\sigma \cdot P} (\sigma x)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5 for repartitions and Section III.5 for the automorphism action on places.
 -/
 
@@ -68,9 +76,10 @@ variable [Algebra k F] [Algebra k F'] [Algebra F F'] [IsScalarTower k F F']
 /-! ### The action on families indexed by the places -/
 
 variable (k F F') in
-/-- **The automorphism group acting on families indexed by the places**: `σ` sends a family `a`
-to the family whose entry at `Q` is `σ (a (σ⁻¹ • Q))`, so the entry `a P` is moved by `σ` to the
-place `σ • P`. It is `k`-linear because `σ` fixes `F`, hence `k`, pointwise. -/
+/-- *The automorphism group acting on families indexed by the places*: $`\sigma` sends a family $`a`
+to the family whose entry at $`Q` is $`\sigma (a (\sigma^{-1} \cdot Q))`, so the entry $`a(P)` is
+moved by $`\sigma` to the place $`\sigma \cdot P`. It is {lean}`k`-linear because $`\sigma` fixes
+{lean}`F`, hence {lean}`k`, pointwise. -/
 noncomputable def placeFamilyRepresentation :
     Representation k (F' ≃ₐ[F] F') (Place k F' → F') where
   toFun σ := LinearMap.pi fun Q ↦ (σ.restrictScalars k).toLinearMap ∘ₗ LinearMap.proj (σ⁻¹ • Q)
@@ -79,14 +88,15 @@ noncomputable def placeFamilyRepresentation :
 
 variable (σ : F' ≃ₐ[F] F')
 
-/-- The defining formula `(σ • a) Q = σ (a (σ⁻¹ • Q))` of the action on families. -/
+/-- The defining formula {lean}`(σ • a) Q = σ (a (σ⁻¹ • Q))` of the action on families. -/
 @[simp]
 theorem placeFamilyRepresentation_apply (a : Place k F' → F') (Q : Place k F') :
     placeFamilyRepresentation k F F' σ a Q = σ (a (σ⁻¹ • Q)) :=
   (rfl)
 
-/-- **The action carries `A_F(D)` onto `A_F(σ • D)`**: `σ` moves the valuation at a place to the
-valuation at the moved place, where the bound imposed by `σ • D` is the one `D` imposed before. -/
+/-- *The action carries $`A_F(D)` onto $`A_F(\sigma \cdot D)`*: {lean}`σ` moves the valuation at a
+place to the valuation at the moved place, where the bound imposed by $`\sigma \cdot D` is the one
+{lean}`D` imposed before. -/
 @[simp high]
 theorem placeFamilyRepresentation_mem_adeleFiltration_smul_iff {D : Divisor k F'}
     {a : Place k F' → F'} :
@@ -99,12 +109,12 @@ theorem placeFamilyRepresentation_mem_adeleFiltration_smul_iff {D : Divisor k F'
     have hQ := h (σ⁻¹ • Q)
     rwa [Place.valuation_smul, AlgEquiv.aut_inv, AlgEquiv.symm_symm] at hQ
 
-/-- **The action preserves the repartition space**: a family is integral at all but finitely many
+/-- *The action preserves the repartition space*: a family is integral at all but finitely many
 places exactly when its image is, because both are bounded by some divisor and the action moves
 the bounding divisor.
 
-This is not `@[simp]`: `TauCeti.mem_repartitionSpace_iff` is, and it rewrites this left-hand side
-first. -/
+This is not {attr}`@[simp]`: {name}`TauCeti.mem_repartitionSpace_iff` is, and it rewrites this
+left-hand side first. -/
 theorem placeFamilyRepresentation_mem_repartitionSpace_iff {a : Place k F' → F'} :
     placeFamilyRepresentation k F F' σ a ∈ repartitionSpace k F' ↔ a ∈ repartitionSpace k F' := by
   constructor
@@ -117,15 +127,15 @@ theorem placeFamilyRepresentation_mem_repartitionSpace_iff {a : Place k F' → F
     exact adeleFiltration_le_repartitionSpace _
       ((placeFamilyRepresentation_mem_adeleFiltration_smul_iff σ).mpr hD)
 
-/-- The action on a constant family applies `σ` to its value. -/
+/-- The action on a constant family applies {lean}`σ` to its value. -/
 @[simp]
 theorem placeFamilyRepresentation_const (f : F') :
     placeFamilyRepresentation k F F' σ (Function.const (Place k F') f) =
       Function.const (Place k F') (σ f) :=
   funext fun _ ↦ by simp
 
-/-- **The action preserves the diagonal copy of `F'`**: a family is constant exactly when its image
-is. -/
+/-- *The action preserves the diagonal copy of {lean}`F'`*: a family is constant exactly when its
+image is. -/
 @[simp]
 theorem placeFamilyRepresentation_mem_diagonalRepartitions_iff {a : Place k F' → F'} :
     placeFamilyRepresentation k F F' σ a ∈ diagonalRepartitions k F' ↔
@@ -138,8 +148,8 @@ theorem placeFamilyRepresentation_mem_diagonalRepartitions_iff {a : Place k F' �
   · rintro ⟨f, rfl⟩
     exact ⟨σ f, (placeFamilyRepresentation_const σ f).symm⟩
 
-/-- **The action is `σ`-semilinear for multiplication by a function**: `σ • (f • a)` is
-`σ f • (σ • a)`. -/
+/-- *The action is {lean}`σ`-semilinear for multiplication by a function*:
+$`\sigma \cdot (f \cdot a)` is {lean}`σ f • (σ • a)`. -/
 theorem placeFamilyRepresentation_smul (f : F') (a : Place k F' → F') :
     placeFamilyRepresentation k F F' σ (f • a) = σ f • placeFamilyRepresentation k F F' σ a :=
   funext fun _ ↦ by simp
@@ -147,8 +157,8 @@ theorem placeFamilyRepresentation_smul (f : F') (a : Place k F' → F') :
 /-! ### The action on repartitions -/
 
 variable (k F F') in
-/-- **The automorphism group acting on the repartition space** `A_F` of `F' / k`: the restriction
-of `TauCeti.placeFamilyRepresentation` to the stable subspace `A_F`. -/
+/-- *The automorphism group acting on the repartition space* $`A_F` of $`F' / k`: the restriction
+of {name}`TauCeti.placeFamilyRepresentation` to the stable subspace $`A_F`. -/
 noncomputable def repartitionRepresentation :
     Representation k (F' ≃ₐ[F] F') ↥(repartitionSpace k F') :=
   (placeFamilyRepresentation k F F').subrepresentation (repartitionSpace k F') fun σ _ ha ↦
@@ -161,7 +171,8 @@ theorem coe_repartitionRepresentation_apply (a : ↥(repartitionSpace k F')) :
       placeFamilyRepresentation k F F' σ a :=
   (rfl)
 
-/-- **The action on repartitions is `σ`-semilinear**: `σ • (f · a) = σ f · (σ • a)`. -/
+/-- *The action on repartitions is {lean}`σ`-semilinear*:
+$`\sigma \cdot (f \cdot a) = \sigma f \cdot (\sigma \cdot a)`. -/
 theorem repartitionRepresentation_repartitionMul (hF : IsFunctionField k F') (f : F')
     (a : ↥(repartitionSpace k F')) :
     repartitionRepresentation k F F' σ (repartitionMul hF f a) =
@@ -170,8 +181,8 @@ theorem repartitionRepresentation_repartitionMul (hF : IsFunctionField k F') (f 
     simp only [coe_repartitionRepresentation_apply, coe_repartitionMul_apply,
       placeFamilyRepresentation_smul]
 
-/-- **The action moves the repartition supported at a place to the moved place**:
-`σ • ι_P x = ι_{σ • P} (σ x)`. -/
+/-- *The action moves the repartition supported at a place to the moved place*:
+$`\sigma \cdot \iota_P x = \iota_{\sigma \cdot P} (\sigma x)`. -/
 @[simp]
 theorem repartitionRepresentation_singleRepartition (P : Place k F') (x : F') :
     repartitionRepresentation k F F' σ (singleRepartition P x) = singleRepartition (σ • P) (σ x) :=

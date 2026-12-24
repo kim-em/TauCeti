@@ -8,15 +8,18 @@ module
 import TauCeti.RingTheory.WittVector.Dwork
 import TauCeti.RingTheory.WittVector.Teichmuller.Congruence
 
-/-!
-# Checks for the congruences of Teichmüller representatives modulo `p`
+set_option doc.verso true
 
-These examples test the hypothesis `p ≠ 2` of the sign congruences `WittVector.teichmuller_neg`
-and `WittVector.natCast_dvd_verschiebung_one_sub_teichmuller_neg_natCast`. For `p = 2` both fail
-over `ℤ`, by the ghost-component criterion for divisibility by `p` with the identity of `ℤ` as
-Frobenius lift: `[-1] + 1` is not divisible by `2` in `W_2(ℤ)`, and `V(1) - [-2]` is divisible by
-`2` in `W_2(ℤ)` but not in `W_3(ℤ)`. The additivity of `p`-th powers of Teichmüller
-representatives holds for `p = 2` as well.
+/-!
+# Checks for the congruences of Teichmüller representatives modulo $`p`
+
+These examples test the hypothesis $`p \ne 2` of the sign congruences
+{name}`WittVector.teichmuller_neg` and
+{name}`WittVector.natCast_dvd_verschiebung_one_sub_teichmuller_neg_natCast`. For $`p = 2` both fail
+over $`\mathbb{Z}`, by the ghost-component criterion for divisibility by $`p` with the identity of
+$`\mathbb{Z}` as Frobenius lift: $`[-1] + 1` is not divisible by $`2` in $`W_2(\mathbb{Z})`, and
+$`V(1) - [-2]` is divisible by $`2` in $`W_2(\mathbb{Z})` but not in $`W_3(\mathbb{Z})`. The
+additivity of $`p`-th powers of Teichmüller representatives holds for $`p = 2` as well.
 -/
 
 namespace TauCeti.Examples

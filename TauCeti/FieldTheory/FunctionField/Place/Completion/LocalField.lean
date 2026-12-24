@@ -12,46 +12,56 @@ public import TauCeti.Topology.Algebra.Valued.WithVal
 public import TauCeti.Topology.Algebra.ValuativeRel.Completion
 import TauCeti.RingTheory.Valuation.Surjective
 import TauCeti.Topology.Algebra.Valued.DiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion at a place with finite residue field is a local field
 
-Let `P` be a place of `F/k` whose residue field is finite, for instance any place of an algebraic
-function field over a finite field. Its completion `F_P = P.Completion` carries Mathlib's valuative
-relation, induced by the valuation of `F`, and its valuative topology. This file shows that `F_P` is
-then a nonarchimedean local field, so the local theory stated for such fields (local class field
+Let $`P` be a place of $`F/k` whose residue field is finite, for instance any place of an algebraic
+function field over a finite field. Its completion $`F_P`, the field
+{name (full := TauCeti.Place.Completion)}`Place.Completion` of $`P`, carries Mathlib's valuative
+relation, induced by the valuation of $`F`, and its valuative topology. This file shows that $`F_P`
+is then a nonarchimedean local field, so the local theory stated for such fields (local class field
 theory, the Artin-defined norm-residue symbol, unit filtrations) applies to every completion of a
 global function field.
 
-It also reads the invariants of the valuative relation on `F_P` back in terms of `P`. Its ring of
+It also reads the invariants of the valuative relation on $`F_P` back in terms of $`P`. Its ring of
 integers is the valuation ring of the completed place, its residue field is the residue field of
-`P`, of cardinality `q ^ deg P` over a field with `q` elements, and its normalized valuation is the
-order of the completed place. In particular a function of order one at `P` is a uniformizer of
-`F_P`.
+$`P`, of cardinality $`q^{\deg P}` over a field with $`q` elements, and its normalized valuation is
+the order of the completed place. In particular a function of order one at $`P` is a uniformizer of
+$`F_P`.
 
 The valuative relation is the one Mathlib puts on every completion of a field at a valuation; the
-completed valuation `Valued.v` is compatible with it by `Valuation.Completion.compatible_valued`.
-Local compactness comes from `Valued.integer.locallyCompactSpace_of_finite_residueField`, which
-also gives it for the adic completions of Dedekind domains in
-`TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel`.
+completed valuation {name}`Valued.v` is compatible with it by
+{name}`Valuation.Completion.compatible_valued`. Local compactness comes from
+{name}`Valued.integer.locallyCompactSpace_of_finite_residueField`, which also gives it for the adic
+completions of Dedekind domains in
+{module -checked}`TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel`.
 
 ## Main results
 
-* `TauCeti.Place.instIsNonarchimedeanLocalFieldCompletion`: the completion at a place with finite
-  residue field is a nonarchimedean local field.
-* `TauCeti.Place.integer_completion_eq`: the ring of integers of the valuative relation on `F_P`
-  is the valuation ring of the completed place.
-* `TauCeti.Place.valuativeResidueFieldEquiv`: the residue field of the valuative relation on `F_P`
-  is the residue field of `P`, with its value on residues (`valuativeResidueFieldEquiv_residue`);
-  `natCard_valuativeResidueField` computes its cardinality.
-* `TauCeti.Place.normalizedValuation_completion`: the normalized valuation of `F_P` is the order of
-  the completed place; `normalizedValuation_unitsMap_completionEmbedding` reads it on `Fˣ` as
-  `ord_P`, and `isUniformizer_unitsMap_completionEmbedding_iff` characterizes uniformizers.
+* {forward}`TauCeti.Place.instIsNonarchimedeanLocalFieldCompletion`: the completion at a place with
+  finite residue field is a nonarchimedean local field.
+* {forward}`TauCeti.Place.integer_completion_eq`: the ring of integers of the valuative relation on
+  $`F_P` is the valuation ring of the completed place.
+* {forward}`TauCeti.Place.valuativeResidueFieldEquiv`: the residue field of the valuative relation
+  on $`F_P` is the residue field of $`P`, with its value on residues
+  ({forward (full := TauCeti.Place.valuativeResidueFieldEquiv_residue)}`valuativeResidueFieldEquiv_residue`);
+  {forward (full := TauCeti.Place.natCard_valuativeResidueField)}`natCard_valuativeResidueField`
+  computes its cardinality.
+* {forward}`TauCeti.Place.normalizedValuation_completion`: the normalized valuation of $`F_P` is the
+  order of the completed place;
+  {forward (full := TauCeti.Place.normalizedValuation_unitsMap_completionEmbedding)}`normalizedValuation_unitsMap_completionEmbedding`
+  reads it on $`F^x` as $`\operatorname{ord}_P`, and
+  {forward (full := TauCeti.Place.isUniformizer_unitsMap_completionEmbedding_iff)}`isUniformizer_unitsMap_completionEmbedding_iff`
+  characterizes uniformizers.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Section I.7.
-* J.-P. Serre, *Local Fields*, Chapter II, §1.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Section I.7.
+* J.-P. Serre, _Local Fields_, Chapter II, §1.
 -/
 
 public section
@@ -65,17 +75,17 @@ namespace TauCeti.Place
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] (P : Place k F)
 
-/-- The valuative relation of `F` with the valuation of a place is nontrivial. Through
-`UniformSpace.Completion.isNontrivial` this makes the valuative relation of the completion
-`P.Completion` nontrivial. -/
+/-- The valuative relation of {lean}`F` with the valuation of a place is nontrivial. Through
+{name}`UniformSpace.Completion.isNontrivial` this makes the valuative relation of the completion
+{lean}`P.Completion` nontrivial. -/
 instance instIsNontrivialWithVal : ValuativeRel.IsNontrivial (WithVal P.valuation) :=
   (ValuativeRel.isNontrivial_iff_isNontrivial (WithVal.valuation P.valuation)).mpr <|
     Valuation.isNontrivial_of_surjective fun γ ↦ by
       obtain ⟨x, hx⟩ := P.valuation_surjective γ
       exact ⟨WithVal.toVal P.valuation x, (WithVal.valuation_toVal P.valuation x).trans hx⟩
 
-/-- **The ring of integers of the completion.** The ring of integers of the valuative relation on
-`P.Completion` is the valuation ring of the completed place. -/
+/-- *The ring of integers of the completion.* The ring of integers of the valuative relation on
+{lean}`P.Completion` is the valuation ring of the completed place. -/
 theorem integer_completion_eq : 𝒪[P.Completion] = P.completionPlace.integers.toSubring := by
   ext x
   rw [ValuationSubring.mem_toSubring, mem_integers_iff, completionPlace_valuation,
@@ -83,8 +93,8 @@ theorem integer_completion_eq : 𝒪[P.Completion] = P.completionPlace.integers.
   exact (Valuation.vle_one_iff (ValuativeRel.valuation P.Completion)).symm.trans
     (Valuation.vle_one_iff (Valued.v : Valuation P.Completion ℤᵐ⁰))
 
-/-- The ring of integers of the valuative relation on `P.Completion` is the valuation ring of the
-completed place, as a ring isomorphism. -/
+/-- The ring of integers of the valuative relation on {lean}`P.Completion` is the valuation ring of
+the completed place, as a ring isomorphism. -/
 def integerCompletionEquiv : 𝒪[P.Completion] ≃+* P.completionPlace.integers :=
   RingEquiv.subringCongr P.integer_completion_eq
 
@@ -96,14 +106,15 @@ theorem coe_integerCompletionEquiv (x : 𝒪[P.Completion]) :
 theorem coe_integerCompletionEquiv_symm (x : P.completionPlace.integers) :
     (P.integerCompletionEquiv.symm x : P.Completion) = x := (rfl)
 
-/-- **The residue field of the completion.** The residue field of the valuative relation on
-`P.Completion` is the residue field of `P`. -/
+/-- *The residue field of the completion.* The residue field of the valuative relation on
+{lean}`P.Completion` is the residue field of {lean}`P`. -/
 def valuativeResidueFieldEquiv : 𝓀[P.Completion] ≃+* P.ResidueField :=
   (IsLocalRing.ResidueField.mapEquiv P.integerCompletionEquiv).trans
     P.residueFieldEquivCompletion.symm.toRingEquiv
 
-/-- The residue-field isomorphism on the residue of an integer `x` of `P.Completion`: it is the
-residue of `x` in the valuation ring of the completed place, read in the residue field of `P`. -/
+/-- The residue-field isomorphism on the residue of an integer {lean}`x` of {lean}`P.Completion`: it
+is the residue of {lean}`x` in the valuation ring of the completed place, read in the residue field
+of {lean}`P`. -/
 @[simp]
 theorem valuativeResidueFieldEquiv_residue (x : 𝒪[P.Completion]) :
     P.valuativeResidueFieldEquiv (IsLocalRing.residue 𝒪[P.Completion] x) =
@@ -111,8 +122,8 @@ theorem valuativeResidueFieldEquiv_residue (x : 𝒪[P.Completion]) :
         (IsLocalRing.residue P.completionPlace.integers (P.integerCompletionEquiv x)) := by
   simp [valuativeResidueFieldEquiv]
 
-/-- The residue-field isomorphism sends the residue of the image of a function regular at `P` to
-its value at `P`. -/
+/-- The residue-field isomorphism sends the residue of the image of a function regular at {lean}`P`
+to its value at {lean}`P`. -/
 theorem valuativeResidueFieldEquiv_residue_completionIntegersEmbedding (x : P.integers) :
     P.valuativeResidueFieldEquiv (IsLocalRing.residue 𝒪[P.Completion]
         (P.integerCompletionEquiv.symm (P.completionIntegersEmbedding x))) =
@@ -120,7 +131,7 @@ theorem valuativeResidueFieldEquiv_residue_completionIntegersEmbedding (x : P.in
   rw [valuativeResidueFieldEquiv_residue, RingEquiv.apply_symm_apply,
     residueFieldEquivCompletion_symm_residue_completionIntegersEmbedding]
 
-/-- **The completion at a place with finite residue field is a nonarchimedean local field.** -/
+/-- *The completion at a place with finite residue field is a nonarchimedean local field.* -/
 instance instIsNonarchimedeanLocalFieldCompletion [Finite P.ResidueField] :
     IsNonarchimedeanLocalField P.Completion := by
   -- The completed valuation is discrete of rank one.
@@ -139,9 +150,10 @@ instance instIsNonarchimedeanLocalFieldCompletion [Finite P.ResidueField] :
     Valued.integer.locallyCompactSpace_of_finite_residueField
   exact ⟨⟩
 
-/-- **The residue cardinality of the completion.** If the residue field of `P` is finite-dimensional
-over the constants `k`, the residue field of `P.Completion` has `(Nat.card k) ^ deg P` elements; for
-a finite field `k` with `q` elements this is `q ^ deg P`. -/
+/-- *The residue cardinality of the completion.* If the residue field of {lean}`P` is
+finite-dimensional over the constants {lean}`k`, the residue field of {lean}`P.Completion` has
+{lean}`Nat.card k ^ P.degree` elements; for a finite field {lean}`k` with $`q` elements this is
+$`q^{\deg P}`. -/
 theorem natCard_valuativeResidueField [Module.Finite k P.ResidueField] :
     Nat.card 𝓀[P.Completion] = Nat.card k ^ P.degree := by
   rw [Nat.card_congr P.valuativeResidueFieldEquiv.toEquiv]
@@ -158,15 +170,15 @@ theorem natCard_valuativeResidueField [Module.Finite k P.ResidueField] :
 
 variable [Finite P.ResidueField]
 
-/-- The zero-preserving normalized valuation of `P.Completion` is the inverse of its completed
-valuation `Valued.v`. -/
+/-- The zero-preserving normalized valuation of {lean}`P.Completion` is the inverse of its completed
+valuation {name}`Valued.v`. -/
 @[simp]
 theorem normalizedValuationWithZero_completion (x : P.Completion) :
     normalizedValuationWithZero P.Completion x = (Valued.v x)⁻¹ :=
   Valuation.normalizedValuationWithZero_eq_inv_of_surjective _
     (P.completionPlace_valuation_eq ▸ P.completionPlace.valuation_surjective) x
 
-/-- **The normalized valuation of the completion is the order of the completed place.** -/
+/-- *The normalized valuation of the completion is the order of the completed place.* -/
 theorem normalizedValuation_completion (x : P.Completionˣ) :
     normalizedValuation P.Completion x = Multiplicative.ofAdd (P.completionPlace.ord x) := by
   rw [← WithZero.coe_inj, ← normalizedValuationWithZero_coe,
@@ -174,16 +186,16 @@ theorem normalizedValuation_completion (x : P.Completionˣ) :
     P.completionPlace.valuation_eq_exp_neg_ord x.ne_zero, ← WithZero.exp_neg, neg_neg,
     WithZero.exp_eq_coe_ofAdd]
 
-/-- **The normalized valuation on functions.** The normalized valuation of the local field
-`P.Completion` at the image of a nonzero function is its order at `P`. -/
+/-- *The normalized valuation on functions.* The normalized valuation of the local field
+{lean}`P.Completion` at the image of a nonzero function is its order at {lean}`P`. -/
 @[simp]
 theorem normalizedValuation_unitsMap_completionEmbedding (a : Fˣ) :
     normalizedValuation P.Completion (Units.map (P.completionEmbedding : F →* P.Completion) a) =
       Multiplicative.ofAdd (P.ord a) := by
   rw [normalizedValuation_completion, Units.coe_map, MonoidHom.coe_ofClass, ord_completionEmbedding]
 
-/-- **Uniformizers from functions.** The image of a nonzero function is a uniformizer of the local
-field `P.Completion` exactly when the function has order one at `P`. -/
+/-- *Uniformizers from functions.* The image of a nonzero function is a uniformizer of the local
+field {lean}`P.Completion` exactly when the function has order one at {lean}`P`. -/
 theorem isUniformizer_unitsMap_completionEmbedding_iff (a : Fˣ) :
     IsUniformizer P.Completion (Units.map (P.completionEmbedding : F →* P.Completion) a) ↔
       P.ord a = 1 := by

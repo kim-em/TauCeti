@@ -8,39 +8,45 @@ module
 public import TauCeti.FieldTheory.FunctionField.AffineModel.Prime
 public import TauCeti.RingTheory.Localization.AsSubring
 public import TauCeti.RingTheory.Localization.Subalgebra.Membership
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The localization of a holomorphy ring away from a function
 
-Let `F / k` be an algebraic function field, `S` a set of places of `F / k` and `𝒪_S` its
-holomorphy ring. For a nonzero `x ∈ 𝒪_S`, inverting `x` gives the localization `𝒪_S[1/x]`,
-realized inside `F` by Mathlib's `Localization.subalgebra.ofField`. This file identifies it:
-`𝒪_S[1/x]` is the holomorphy ring of the places of `S` at which `x⁻¹` is regular. A function
-regular at those places has its poles on `S` only among the finitely many zeros of `x`, so a
-sufficiently high power of `x` clears them (`TauCeti.exists_pow_mul_mem_holomorphyRing`).
+Let $`F / k` be an algebraic function field, $`S` a set of places of $`F / k` and $`\mathcal{O}_S`
+its holomorphy ring. For a nonzero $`x \in \mathcal{O}_S`, inverting $`x` gives the localization
+$`\mathcal{O}_S[1/x]`, realized inside $`F` by Mathlib's {name}`Localization.subalgebra.ofField`.
+This file identifies it: $`\mathcal{O}_S[1/x]` is the holomorphy ring of the places of $`S` at which
+$`x^{-1}` is regular. A function regular at those places has its poles on $`S` only among the
+finitely many zeros of $`x`, so a sufficiently high power of $`x` clears them
+({name}`TauCeti.exists_pow_mul_mem_holomorphyRing`).
 
-The identification is stated for a subalgebra `A` of `F` that is, as a set, the holomorphy ring of
-`S`, so that it applies to the affine models of `F / k` as well as to `𝒪_S` itself. When `A` is a
-Dedekind domain, the places of the localization's finite chart are its height one primes.
+The identification is stated for a subalgebra $`A` of $`F` that is, as a set, the holomorphy ring of
+$`S`, so that it applies to the affine models of $`F / k` as well as to $`\mathcal{O}_S` itself.
+When $`A` is a Dedekind domain, the places of the localization's finite chart are its height one
+primes.
 
 ## Main results
 
-* `TauCeti.coe_ofField_powers_eq_holomorphyRing`: if a subalgebra `A` of `F` is the holomorphy ring
-  of a set `S` of places and `x ∈ A`, then the localization `A[1/x] ⊆ F` is the holomorphy ring of
-  the places of `S` at which `x⁻¹` is regular; `TauCeti.mem_ofField_powers_iff_forall_mem_integers`
-  is the membership form.
-* `TauCeti.isLocalization_away_holomorphyRing_inter`: the same statement with the localization
-  realized as a holomorphy ring rather than inside `Localization.subalgebra.ofField`: the
-  holomorphy ring of the places of `S` at which `x⁻¹` is regular is a localization of `𝒪_S` away
-  from `x`, for any algebra structure compatible with the inclusions into `F`.
-* `TauCeti.forall_algebraMap_mem_integers_ofField_powers_iff`: the finite chart of `A[1/x]` is the
-  set of places of `S` at which `x⁻¹` is regular.
-* `TauCeti.ofFieldPowersHeightOneSpectrumEquiv`: for a Dedekind `A`, the places of that chart are
-  the height one primes of `A[1/x]`.
+* {forward}`TauCeti.coe_ofField_powers_eq_holomorphyRing`: if a subalgebra $`A` of $`F` is the
+  holomorphy ring of a set $`S` of places and $`x \in A`, then the localization
+  $`A[1/x] \subseteq F` is the holomorphy ring of the places of $`S` at which $`x^{-1}` is regular;
+  {forward}`TauCeti.mem_ofField_powers_iff_forall_mem_integers` is the membership form.
+* {forward}`TauCeti.isLocalization_away_holomorphyRing_inter`: the same statement with the
+  localization realized as a holomorphy ring rather than inside
+  {name}`Localization.subalgebra.ofField`: the holomorphy ring of the places of $`S` at which
+  $`x^{-1}` is regular is a localization of $`\mathcal{O}_S` away from $`x`, for any algebra
+  structure compatible with the inclusions into $`F`.
+* {forward}`TauCeti.forall_algebraMap_mem_integers_ofField_powers_iff`: the finite chart of
+  $`A[1/x]` is the set of places of $`S` at which $`x^{-1}` is regular.
+* {forward}`TauCeti.ofFieldPowersHeightOneSpectrumEquiv`: for a Dedekind $`A`, the places of that
+  chart are the height one primes of $`A[1/x]`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.2.
 -/
 
@@ -59,9 +65,9 @@ variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 variable {R : Type*} [CommRing R] [Algebra R F] {A : Subalgebra R F} [IsFractionRing A F]
   {S : Set (Place k F)}
 
-/-- **`𝒪_S[1/x]` is the holomorphy ring of the places of `S` at which `x⁻¹` is regular.** Stated
-for a subalgebra `A` of `F` that is, as a set, the holomorphy ring of `S`, so that it applies to the
-affine model `R_x` as well as to `𝒪_S` itself. -/
+/-- *$`\mathcal{O}_S[1/x]` is the holomorphy ring of the places of {lean}`S` at which $`x^{-1}` is
+regular.* Stated for a subalgebra {lean}`A` of {lean}`F` that is, as a set, the holomorphy ring of
+{lean}`S`, so that it applies to the affine model $`R_x` as well as to $`\mathcal{O}_S` itself. -/
 theorem coe_ofField_powers_eq_holomorphyRing (hF : IsFunctionField k F)
     (hA : (A : Set F) = (holomorphyRing S : Set F)) (x : A) (hx : Submonoid.powers x ≤ A⁰) :
     (ofField F (Submonoid.powers x) hx : Set F) =
@@ -90,8 +96,8 @@ theorem coe_ofField_powers_eq_holomorphyRing (hF : IsFunctionField k F)
       exists_pow_mul_mem_holomorphyRing hF ((hA' x).mp x.property) fun P hP hPx ↦ h P hP hPx
     exact ⟨n, mem_holomorphyRing_iff.mp hn⟩
 
-/-- **Membership in `𝒪_S[1/x]`**: a function lies in the localization exactly when it is regular
-at every place of `S` at which `x⁻¹` is regular. -/
+/-- *Membership in $`\mathcal{O}_S[1/x]`*: a function lies in the localization exactly when it is
+regular at every place of {lean}`S` at which $`x^{-1}` is regular. -/
 theorem mem_ofField_powers_iff_forall_mem_integers (hF : IsFunctionField k F)
     (hA : (A : Set F) = (holomorphyRing S : Set F)) (x : A) (hx : Submonoid.powers x ≤ A⁰)
     {z : F} :
@@ -101,8 +107,8 @@ theorem mem_ofField_powers_iff_forall_mem_integers (hF : IsFunctionField k F)
     mem_holomorphyRing_iff]
   simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, and_imp]
 
-/-- **The finite chart of `𝒪_S[1/x]`**: a place is finite on the localization exactly when it
-belongs to `S` and `x⁻¹` is regular there. -/
+/-- *The finite chart of $`\mathcal{O}_S[1/x]`*: a place is finite on the localization exactly when
+it belongs to {lean}`S` and $`x^{-1}` is regular there. -/
 theorem forall_algebraMap_mem_integers_ofField_powers_iff (hF : IsFunctionField k F)
     (hA : (A : Set F) = (holomorphyRing S : Set F)) (x : A) (hx : Submonoid.powers x ≤ A⁰)
     {P : Place k F} :
@@ -112,11 +118,12 @@ theorem forall_algebraMap_mem_integers_ofField_powers_iff (hF : IsFunctionField 
     ← coe_ofField_powers_eq_holomorphyRing hF hA x hx]
   exact ⟨fun h a ha ↦ h ⟨a, ha⟩, fun h a ↦ h a.property⟩
 
-/-- **`𝒪_S[1/x]` is a holomorphy ring, as a localization**: for a nonzero `x ∈ 𝒪_S`, the
-holomorphy ring of the places of `S` at which `x⁻¹` is regular is the localization of `𝒪_S` away
-from `x`. The algebra structure may be any one compatible with the inclusions into `F`, which
-forces it to be the inclusion. The set `T` is a parameter so that the statement applies to sets
-of places that are only propositionally of the form `S ∩ {P | x⁻¹ ∈ 𝒪_P}`. -/
+/-- *$`\mathcal{O}_S[1/x]` is a holomorphy ring, as a localization*: for a nonzero
+$`x \in \mathcal{O}_S`, the holomorphy ring of the places of {lean}`S` at which $`x^{-1}` is regular
+is the localization of $`\mathcal{O}_S` away from {lean}`x`. The algebra structure may be any one
+compatible with the inclusions into {lean}`F`, which forces it to be the inclusion. The set
+{lean}`T` is a parameter so that the statement applies to sets of places that are only
+propositionally of the form $`S \cap \{P \mid x^{-1} \in \mathcal{O}_P\}`. -/
 theorem isLocalization_away_holomorphyRing_inter (hF : IsFunctionField k F)
     {S T : Set (Place k F)} (x : holomorphyRing S) (hx : (x : F) ≠ 0)
     (hT : T = S ∩ {P : Place k F | (x : F)⁻¹ ∈ P.integers})
@@ -143,9 +150,9 @@ theorem isLocalization_away_holomorphyRing_inter (hF : IsFunctionField k F)
 
 variable [Algebra k A] [IsScalarTower k A F] [IsDedekindDomain A]
 
-/-- **The height one primes of `𝒪_S[1/x]` are the places of `S` at which `x⁻¹` is regular**, for
-a Dedekind `𝒪_S`: `TauCeti.Place.heightOneSpectrumEquiv` for the localization, read along the
-identification of its finite chart. -/
+/-- *The height one primes of $`\mathcal{O}_S[1/x]` are the places of {lean}`S` at which $`x^{-1}`
+is regular*, for a Dedekind $`\mathcal{O}_S`: {name}`TauCeti.Place.heightOneSpectrumEquiv` for the
+localization, read along the identification of its finite chart. -/
 noncomputable def ofFieldPowersHeightOneSpectrumEquiv (hF : IsFunctionField k F)
     (hA : (A : Set F) = (holomorphyRing S : Set F)) (x : A) (hx : Submonoid.powers x ≤ A⁰) :
     ↥(S ∩ {P : Place k F | (x : F)⁻¹ ∈ P.integers}) ≃

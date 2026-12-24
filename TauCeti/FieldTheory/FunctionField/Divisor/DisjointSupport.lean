@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.FieldTheory.FunctionField.Divisor.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving a divisor within its class to avoid finitely many places
@@ -18,19 +21,19 @@ any prescribed finite set of places:
 ```
 
 Weak approximation is what makes this true. Finitely many distinct places impose independent
-conditions on `F`, so there is a function whose order at each place of `s` is exactly the negative
-of the coefficient of `D` there; adding its divisor cancels `D` on `s` and changes nothing about
+conditions on $`F`, so there is a function whose order at each place of $`s` is exactly the negative
+of the coefficient of $`D` there; adding its divisor cancels $`D` on $`s` and changes nothing about
 the class.
 
 ## Main results
 
-* `TauCeti.Divisor.exists_linearlyEquivalent_disjoint_support`: the statement above.
+* {forward}`TauCeti.Divisor.exists_linearlyEquivalent_disjoint_support`: the statement above.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Theorem 1.3.1 (weak approximation) and Definition 1.4.3 (linear equivalence).
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8 — the divisor
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8 — the divisor
   construction of the Weil pairing, where evaluating one function on another's divisor requires
   exactly this move.
 -/
@@ -45,7 +48,7 @@ namespace Divisor
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-/-- **Every divisor class has a representative avoiding a given finite set of places.**
+/-- *Every divisor class has a representative avoiding a given finite set of places.*
 
 Evaluating a function on a divisor requires the divisor's support to miss the function's zeros and
 poles; this is what makes that arrangeable, by replacing the divisor with a linearly equivalent one

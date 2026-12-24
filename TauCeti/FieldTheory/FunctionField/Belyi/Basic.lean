@@ -12,66 +12,72 @@ import TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 import TauCeti.FieldTheory.RatFunc.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic Belyi pairs
 
-A *Belyi map* is a finite map from a curve to the projective line that is unramified outside
-`t = 0`, `t = 1` and `t = ∞`. In the language of function fields, over a field `k` of
-characteristic zero, an **algebraic Belyi pair** is a function field `F / k` with exact constant
-field `k`, together with a finite embedding `k(t) ↪ F` of the rational function field, such that
-every place of `F` lying over a place of `k(t)` other than the three marked places `t = 0`,
-`t = 1` and `t = ∞` has ramification index `1`. The embedding is recorded as an
-`Algebra (RatFunc k) F` structure, with `F` finite over `RatFunc k`; the degree of the Belyi map is
-`Module.finrank (RatFunc k) F`.
+A _Belyi map_ is a finite map from a curve to the projective line that is unramified outside
+$`t = 0`, $`t = 1` and $`t = \infty`. In the language of function fields, over a field $`k` of
+characteristic zero, an *algebraic Belyi pair* is a function field $`F / k` with exact constant
+field $`k`, together with a finite embedding $`k(t) \hookrightarrow F` of the rational function
+field, such that every place of $`F` lying over a place of $`k(t)` other than the three marked
+places $`t = 0`, $`t = 1` and $`t = \infty` has ramification index $`1`. The embedding is recorded
+as an {name}`Algebra` $`(\operatorname{RatFunc}(k), F)` structure, with $`F` finite over
+{name}`RatFunc` $`k`; the degree of the Belyi map is the {name}`Module.finrank`
+$`[F : \operatorname{RatFunc}(k)]`.
 
-The three marked places are the finite places of the monic irreducibles `t` and `t - 1`, and the
-place at infinity (`TauCeti.Place.zeroOneInfty`). The definition asks only that the branch locus
-be *contained* in them: a Belyi map need not ramify over all three points.
+The three marked places are the finite places of the monic irreducibles $`t` and $`t - 1`, and the
+place at infinity ({forward}`TauCeti.Place.zeroOneInfty`). The definition asks only that the branch
+locus be _contained_ in them: a Belyi map need not ramify over all three points.
 
-In characteristic zero the extension `F / k(t)` is automatically separable, and so are the
-residue field extensions at all places. Hence `F` is an algebraic Belyi pair exactly when every
-place of `k(t)` outside the three marked places is unramified in `F` in Stichtenoth's sense
-(`TauCeti.isAlgebraicBelyiPair_iff`). Characteristic zero is also what makes the standard
-examples behave: in characteristic `p` the map `t ↦ t ^ p` is inseparable, and `4t(1 - t)` is
-constant in characteristic `2`.
+In characteristic zero the extension $`F / k(t)` is automatically separable, and so are the
+residue field extensions at all places. Hence $`F` is an algebraic Belyi pair exactly when every
+place of $`k(t)` outside the three marked places is unramified in $`F` in Stichtenoth's sense
+({forward}`TauCeti.isAlgebraicBelyiPair_iff`). Characteristic zero is also what makes the standard
+examples behave: in characteristic $`p` the map $`t \mapsto t^p` is inseparable, and $`4t(1 - t)` is
+constant in characteristic $`2`.
 
-The rational function field itself, with the identity embedding, is the Belyi pair of degree
-one (`TauCeti.isAlgebraicBelyiPair_ratFunc`). Being a Belyi pair is invariant under
-isomorphisms over `k(t)`, and more generally under a commutative square of isomorphisms whose
-automorphism of `k(t)` permutes the three marked places
-(`TauCeti.IsAlgebraicBelyiPair.of_equiv_equiv`); the six automorphisms permuting them are in
-`TauCeti.FieldTheory.FunctionField.Belyi.BranchPoints`. Radical examples
-`y ^ n = c t ^ a (t - 1) ^ b`, among them the power maps, are in
-`TauCeti.FieldTheory.FunctionField.Belyi.Radical`.
+The rational function field itself, with the identity embedding, is the Belyi pair of degree one
+({forward}`TauCeti.isAlgebraicBelyiPair_ratFunc`). Being a Belyi pair is invariant under
+isomorphisms over $`k(t)`, and more generally under a commutative square of isomorphisms whose
+automorphism of $`k(t)` permutes the three marked places
+({forward}`TauCeti.IsAlgebraicBelyiPair.of_equiv_equiv`); the six automorphisms permuting them are
+in {module -checked}`TauCeti.FieldTheory.FunctionField.Belyi.BranchPoints`. Radical examples
+$`y^n = c t^a (t - 1)^b`, among them the power maps, are in
+{module -checked}`TauCeti.FieldTheory.FunctionField.Belyi.Radical`.
 
 ## Main definitions
 
-* `TauCeti.Place.zeroOneInfty`: the places `t = 0`, `t = 1` and `t = ∞` of `k(t)`, and
-  `TauCeti.Place.markedPlace`, the same places numbered `0`, `1` and `2`.
-* `TauCeti.IsAlgebraicBelyiPair`: `F / k(t)` is an algebraic Belyi pair.
+* {forward}`TauCeti.Place.zeroOneInfty`: the places $`t = 0`, $`t = 1` and $`t = \infty` of $`k(t)`,
+  and {forward}`TauCeti.Place.markedPlace`, the same places numbered $`0`, $`1` and $`2`.
+* {forward}`TauCeti.IsAlgebraicBelyiPair`: $`F / k(t)` is an algebraic Belyi pair.
 
 ## Main results
 
-* `TauCeti.Place.notMem_zeroOneInfty_iff`: the unmarked places are those at which `t` and
-  `t - 1` both have order zero.
-* `TauCeti.isAlgebraicBelyiPair_iff`: the characterization by unramified places, and
-  `TauCeti.isAlgebraicBelyiPair_iff_branchPlaces_subset`: the same statement as containment of the
-  branch places of `F / k(t)` in the three marked places.
-* `TauCeti.isAlgebraicBelyiPair_ratFunc`: `k(t)` over itself is an algebraic Belyi pair.
-* `TauCeti.IsAlgebraicBelyiPair.of_equiv_equiv` and `TauCeti.IsAlgebraicBelyiPair.of_algEquiv`:
-  transport along isomorphisms.
-* `TauCeti.IsAlgebraicBelyiPair.of_isScalarTower`: a finite extension of an algebraic Belyi pair
-  that is unramified over the places outside the three marked fibres is an algebraic Belyi pair.
-* `TauCeti.isAlgebraicBelyiPair_iff_of_isScalarTower`: for a tower `k(t) ⊆ E ⊆ F`, the branch
-  places of `E / k(t)` and the places below the branch places of `F / E` are all marked exactly
-  when `F` is an algebraic Belyi pair with constant field `k`.
+* {forward}`TauCeti.Place.notMem_zeroOneInfty_iff`: the unmarked places are those at which $`t` and
+  $`t - 1` both have order zero.
+* {forward}`TauCeti.isAlgebraicBelyiPair_iff`: the characterization by unramified places, and
+  {forward}`TauCeti.isAlgebraicBelyiPair_iff_branchPlaces_subset`: the same statement as containment
+  of the branch places of $`F / k(t)` in the three marked places.
+* {forward}`TauCeti.isAlgebraicBelyiPair_ratFunc`: $`k(t)` over itself is an algebraic Belyi pair.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.of_equiv_equiv` and
+  {forward}`TauCeti.IsAlgebraicBelyiPair.of_algEquiv`: transport along isomorphisms.
+* {forward}`TauCeti.IsAlgebraicBelyiPair.of_isScalarTower`: a finite extension of an algebraic Belyi
+  pair that is unramified over the places outside the three marked fibres is an algebraic Belyi
+  pair.
+* {forward}`TauCeti.isAlgebraicBelyiPair_iff_of_isScalarTower`: for a tower
+  $`k(t) \subseteq E \subseteq F`, the branch places of $`E / k(t)` and the places below the branch
+  places of $`F / E` are all marked exactly when $`F` is an algebraic Belyi pair with constant field
+  $`k`.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, Chapter 3.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Definitions 3.1.5 and 3.1.13.
 -/
 
@@ -85,9 +91,9 @@ namespace Place
 
 variable (k : Type*) [Field k]
 
-/-- The **three marked places** of the rational function field `k(t)`: the places `t = 0` and
-`t = 1` of the monic irreducibles `t` and `t - 1`, and the place `t = ∞` at infinity. A Belyi map
-is unramified over every other place. -/
+/-- The *three marked places* of the rational function field $`k(t)`: the places $`t = 0` and
+$`t = 1` of the monic irreducibles $`t` and $`t - 1`, and the place $`t = \infty` at infinity. A
+Belyi map is unramified over every other place. -/
 noncomputable def zeroOneInfty : Set (Place k (RatFunc k)) :=
   {adicOfIrreducible (irreducible_X (R := k)), adicOfIrreducible (irreducible_X_sub_C (1 : k)),
     infty k}
@@ -113,8 +119,8 @@ theorem adicOfIrreducible_X_sub_one_mem_zeroOneInfty :
 theorem infty_mem_zeroOneInfty : infty k ∈ zeroOneInfty k :=
   Or.inr (Or.inr rfl)
 
-/-- The place `t = a` of `k(t)` is one of the three marked places exactly when `a` is `0` or
-`1`. -/
+/-- The place $`t = a` of $`k(t)` is one of the three marked places exactly when {lean}`a` is $`0`
+or $`1`. -/
 @[simp]
 theorem adicOfIrreducible_X_sub_C_mem_zeroOneInfty_iff {a : k} :
     adicOfIrreducible (irreducible_X_sub_C a) ∈ zeroOneInfty k ↔ a = 0 ∨ a = 1 := by
@@ -125,8 +131,8 @@ theorem adicOfIrreducible_X_sub_C_mem_zeroOneInfty_iff {a : k} :
     adicOfIrreducible_ne_infty, or_false]
 
 variable (k) in
-/-- The three marked places `t = 0`, `t = 1` and `t = ∞` of `k(t)`, numbered `0`, `1` and `2`:
-the numbering of the branch points used for permutation triples. -/
+/-- The three marked places $`t = 0`, $`t = 1` and $`t = \infty` of $`k(t)`, numbered $`0`, $`1` and
+$`2`: the numbering of the branch points used for permutation triples. -/
 noncomputable def markedPlace : Fin 3 → Place k (RatFunc k) :=
   ![adicOfIrreducible (irreducible_X (R := k)), adicOfIrreducible (irreducible_X_sub_C (1 : k)),
     infty k]
@@ -149,8 +155,8 @@ theorem range_markedPlace : Set.range (markedPlace k) = zeroOneInfty k := by
   ext P
   simp [mem_zeroOneInfty_iff, Fin.exists_fin_succ, eq_comm]
 
-/-- **The marked places are the zeros and poles of `t` and `t - 1`**: a place of `k(t)` is none of
-`t = 0`, `t = 1` and `t = ∞` exactly when both `t` and `t - 1` have order zero there. -/
+/-- *The marked places are the zeros and poles of $`t` and $`t - 1`*: a place of $`k(t)` is none of
+$`t = 0`, $`t = 1` and $`t = \infty` exactly when both $`t` and $`t - 1` have order zero there. -/
 theorem notMem_zeroOneInfty_iff {P : Place k (RatFunc k)} :
     P ∉ zeroOneInfty k ↔ P.ord RatFunc.X = 0 ∧ P.ord (RatFunc.X - 1) = 0 := by
   have hC : (RatFunc.X - 1 : RatFunc k) = RatFunc.X - RatFunc.C 1 := by rw [map_one]
@@ -163,7 +169,7 @@ theorem notMem_zeroOneInfty_iff {P : Place k (RatFunc k)} :
     exact one_ne_zero h1
   · simp at h0
 
-/-- Away from `0`, `1` and `∞`, the function `t (t - 1)` is a unit. -/
+/-- Away from $`0`, $`1` and $`\infty`, the function $`t(t - 1)` is a unit. -/
 theorem valuation_X_mul_X_sub_one_of_notMem_zeroOneInfty {P : Place k (RatFunc k)}
     (hP : P ∉ zeroOneInfty k) : P.valuation (RatFunc.X * (RatFunc.X - 1)) = 1 := by
   obtain ⟨h0, h1⟩ := notMem_zeroOneInfty_iff.mp hP
@@ -173,31 +179,33 @@ theorem valuation_X_mul_X_sub_one_of_notMem_zeroOneInfty {P : Place k (RatFunc k
 
 end Place
 
-/-- An **algebraic Belyi pair** over a field `k` of characteristic zero: a function field `F / k`
-with exact constant field `k`, finite over the rational function field `k(t)` through the given
-`Algebra (RatFunc k) F` structure, in which every place lying over a place of `k(t)` other than
-`t = 0`, `t = 1` and `t = ∞` has ramification index `1`.
+/-- An *algebraic Belyi pair* over a field {lean}`k` of characteristic zero: a function field
+$`F / k` with exact constant field {lean}`k`, finite over the rational function field $`k(t)`
+through the given {lean}`Algebra (RatFunc k) F` structure, in which every place lying over a place
+of $`k(t)` other than $`t = 0`, $`t = 1` and $`t = \infty` has ramification index $`1`.
 
 The branch locus is only required to be contained in the three marked places. The base field is
-pinned to characteristic zero, where `F / k(t)` is automatically separable; in characteristic `p`
-the power map `t ↦ t ^ p` is inseparable and `4t(1 - t)` is constant in characteristic `2`. -/
+pinned to characteristic zero, where $`F / k(t)` is automatically separable; in characteristic $`p`
+the power map $`t \mapsto t^p` is inseparable and $`4t(1 - t)` is constant in characteristic $`2`.
+-/
 structure IsAlgebraicBelyiPair (k F : Type*) [Field k] [CharZero k] [Field F] [Algebra k F]
     [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F] :
     Prop where
-  /-- The constant field of `F` is exactly `k`. -/
+  /-- The constant field of {lean}`F` is exactly {lean}`k`. -/
   isIntegrallyClosedIn : IsIntegrallyClosedIn k F
-  /-- Every place of `F` over a place of `k(t)` other than `0`, `1`, `∞` is unramified. -/
+  /-- Every place of {lean}`F` over a place of $`k(t)` other than $`0`, $`1`, $`\infty` is
+  unramified. -/
   ramificationIdx_eq_one {P : Place k F} :
     P.restrict k (RatFunc k) ∉ Place.zeroOneInfty k → Place.ramificationIdx (RatFunc k) P = 1
 
 variable {k F : Type*} [Field k] [CharZero k] [Field F] [Algebra k F] [Algebra (RatFunc k) F]
   [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F]
 
-/-- **An algebraic Belyi pair is a function field unramified outside `0`, `1` and `∞`**: `F` is
-an algebraic Belyi pair exactly when its constant field is `k` and every place of `k(t)` other
-than the three marked places is unramified in `F`. In characteristic zero the residue field
-extensions are separable, so being unramified is just having ramification index `1` at every
-place above, of which there is at least one. -/
+/-- *An algebraic Belyi pair is a function field unramified outside $`0`, $`1` and $`\infty`*:
+{lean}`F` is an algebraic Belyi pair exactly when its constant field is {lean}`k` and every place of
+$`k(t)` other than the three marked places is unramified in {lean}`F`. In characteristic zero the
+residue field extensions are separable, so being unramified is just having ramification index $`1`
+at every place above, of which there is at least one. -/
 theorem isAlgebraicBelyiPair_iff :
     IsAlgebraicBelyiPair k F ↔ IsIntegrallyClosedIn k F ∧
       ∀ P ∉ Place.zeroOneInfty k, P.IsUnramified (k' := k) (F' := F) := by
@@ -213,9 +221,9 @@ theorem isAlgebraicBelyiPair_iff :
   exact Place.restrict_surjective_of_finiteDimensional (IsFunctionField.ratFunc k)
     (isFunctionField_iff_functionField.mpr inferInstance) P
 
-/-- **An algebraic Belyi pair is branched only over `0`, `1` and `∞`**: `F` is an algebraic Belyi
-pair exactly when its constant field is `k` and every branch place of `F / k(t)` is one of the
-three marked places. -/
+/-- *An algebraic Belyi pair is branched only over $`0`, $`1` and $`\infty`*: {lean}`F` is an
+algebraic Belyi pair exactly when its constant field is {lean}`k` and every branch place of
+$`F / k(t)` is one of the three marked places. -/
 theorem isAlgebraicBelyiPair_iff_branchPlaces_subset :
     IsAlgebraicBelyiPair k F ↔ IsIntegrallyClosedIn k F ∧
       Place.branchPlaces (k := k) (F := RatFunc k) k F ⊆ Place.zeroOneInfty k := by
@@ -227,12 +235,15 @@ theorem isAlgebraicBelyiPair_iff_branchPlaces_subset :
 variable {F' : Type*} [Field F'] [Algebra k F'] [Algebra (RatFunc k) F']
   [IsScalarTower k (RatFunc k) F'] [FiniteDimensional (RatFunc k) F']
 
-/-- **Transport of Belyi pairs along a commutative square of isomorphisms.** Let
-`σ : k(t) ≃ₐ[k] k(t)` carry the three marked places into themselves, and let `e : F ≃ₐ[k] F'`
-restrict to `σ` on `k(t)`. If `F` is an algebraic Belyi pair then so is `F'`.
+/-- *Transport of Belyi pairs along a commutative square of isomorphisms.* Let
+$`\sigma : k(t) \simeq_{k} k(t)` carry the three marked places into themselves, and let
+{lean}`e : F ≃ₐ[k] F'` restrict to {lean}`σ` on $`k(t)`. If {lean}`F` is an algebraic Belyi pair
+then so is {lean}`F'`.
 
-For `F' = F` as fields, this changes the Belyi function `t` of `F` into its image under an
-automorphism of `k(t)`; see `TauCeti.IsAlgebraicBelyiPair.of_branchPointAut`. -/
+For $`F' = F` as fields, this changes the Belyi function $`t` of {lean}`F` into its image under an
+automorphism of $`k(t)`; see
+{name (scope := "TauCeti.FieldTheory.FunctionField.Belyi.BranchPoints")}`TauCeti.IsAlgebraicBelyiPair.of_branchPointAut`.
+-/
 theorem IsAlgebraicBelyiPair.of_equiv_equiv (h : IsAlgebraicBelyiPair k F)
     (σ : RatFunc k ≃ₐ[k] RatFunc k)
     (hσ : Set.MapsTo (Place.map σ) (Place.zeroOneInfty k) (Place.zeroOneInfty k))
@@ -246,14 +257,14 @@ theorem IsAlgebraicBelyiPair.of_equiv_equiv (h : IsAlgebraicBelyiPair k F)
     rw [Place.restrict_map e σ he]
     exact hσ hQ
 
-/-- **Being an algebraic Belyi pair is invariant under isomorphism over `k(t)`.** -/
+/-- *Being an algebraic Belyi pair is invariant under isomorphism over $`k(t)`.* -/
 theorem IsAlgebraicBelyiPair.of_algEquiv (h : IsAlgebraicBelyiPair k F)
     (e : F ≃ₐ[RatFunc k] F') : IsAlgebraicBelyiPair k F' :=
   h.of_equiv_equiv AlgEquiv.refl (fun P hP ↦ by rwa [Place.map_refl]) (e.restrictScalars k)
     e.commutes
 
 variable (k) in
-/-- **The trivial Belyi pair**: the rational function field `k(t)` over itself, the Belyi map of
+/-- *The trivial Belyi pair*: the rational function field $`k(t)` over itself, the Belyi map of
 degree one, is an algebraic Belyi pair. -/
 theorem isAlgebraicBelyiPair_ratFunc : IsAlgebraicBelyiPair k (RatFunc k) where
   isIntegrallyClosedIn := isIntegrallyClosedIn_ratFunc
@@ -263,10 +274,10 @@ variable {E : Type*} [Field E] [Algebra k E] [Algebra (RatFunc k) E]
   [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E] [Algebra E F]
   [IsScalarTower k E F] [IsScalarTower (RatFunc k) E F]
 
-/-- **Composing a Belyi map with a cover unramified over its unmarked fibres**: if `E / k(t)` is an
-algebraic Belyi pair and `F / E` is a finite extension, with exact constant field `k`, in which
-every place of `F` over a place of `k(t)` other than `t = 0`, `t = 1` and `t = ∞` is unramified
-over `E`, then `F / k(t)` is an algebraic Belyi pair. -/
+/-- *Composing a Belyi map with a cover unramified over its unmarked fibres*: if $`E / k(t)` is an
+algebraic Belyi pair and $`F / E` is a finite extension, with exact constant field {lean}`k`, in
+which every place of {lean}`F` over a place of $`k(t)` other than $`t = 0`, $`t = 1` and
+$`t = \infty` is unramified over {lean}`E`, then $`F / k(t)` is an algebraic Belyi pair. -/
 theorem IsAlgebraicBelyiPair.of_isScalarTower (hE : IsAlgebraicBelyiPair k E)
     (hF : IsIntegrallyClosedIn k F)
     (h : ∀ P : Place k F, P.restrict k (RatFunc k) ∉ Place.zeroOneInfty k →
@@ -278,11 +289,12 @@ theorem IsAlgebraicBelyiPair.of_isScalarTower (hE : IsAlgebraicBelyiPair k E)
     rw [Place.ramificationIdx_restrict_mul (k₁ := k) (F₁ := E) P, h P hP, one_mul]
     exact hE.ramificationIdx_eq_one (by rwa [Place.restrict_restrict])
 
-/-- **Belyi maps through an intermediate cover**: for a tower `k(t) ⊆ E ⊆ F`, the field `F` is an
-algebraic Belyi pair exactly when its constant field is `k`, the branch places of `E / k(t)` are
-among `0`, `1` and `∞`, and so are the places of `k(t)` below the branch places of `F / E`. This
-follows from the branch-value formula `Place.branchPlaces_eq_image_union` for a composite of finite
-maps of curves `f : X → Y` and `g : Y → ℙ¹`. -/
+/-- *Belyi maps through an intermediate cover*: for a tower $`k(t) \subseteq E \subseteq F`, the
+field {lean}`F` is an algebraic Belyi pair exactly when its constant field is {lean}`k`, the branch
+places of $`E / k(t)` are among $`0`, $`1` and $`\infty`, and so are the places of $`k(t)` below the
+branch places of $`F / E`. This follows from the branch-value formula
+{name}`Place.branchPlaces_eq_image_union` for a composite of finite maps of curves $`f : X \to Y`
+and $`g : Y \to \mathbb{P}^1`. -/
 theorem isAlgebraicBelyiPair_iff_of_isScalarTower :
     letI : Algebra.IsIntegral E F := .tower_top (RatFunc k)
     IsAlgebraicBelyiPair k F ↔ IsIntegrallyClosedIn k F ∧

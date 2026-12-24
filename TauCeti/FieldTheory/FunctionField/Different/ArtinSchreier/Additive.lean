@@ -11,42 +11,48 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.ArtinSchreier.Ad
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.TotallyRamified
 
 import TauCeti.FieldTheory.ArtinSchreier.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The different of an elementary abelian Artin–Schreier extension
 
-Let `V` be a finite additive subgroup of `F` consisting of constants, with additive polynomial
-`a_V = ∏_{c ∈ V} (X - c)`, and let `F' = F(y)` with `a_V (y) = u`. Replacing `y` by `y - w`
-replaces `u` by the representative `u - a_V (w)` of its class. This file computes the different
-exponent at a place `P'` of `F'` from a representative reduced at the place `P` below:
+Let $`V` be a finite additive subgroup of $`F` consisting of constants, with additive polynomial
+$`a_V = \prod_{c \in V} (X - c)`, and let $`F' = F(y)` with $`a_V (y) = u`. Replacing $`y` by
+$`y - w` replaces $`u` by the representative $`u - a_V (w)` of its class. This file computes the
+different exponent at a place $`P'` of $`F'` from a representative reduced at the place $`P` below:
 
-* if the representative is regular at `P`, then `d(P' ∣ P) = 0` and `e(P' ∣ P) = 1`;
-* if it has a pole of order `m` prime to `|V|`, then `P'` is totally ramified and
-  `d(P' ∣ P) = (|V| - 1) (m + 1)`.
+* if the representative is regular at $`P`, then $`d(P' \mid P) = 0` and $`e(P' \mid P) = 1`;
+* if it has a pole of order $`m` prime to $`|V|`, then $`P'` is totally ramified and
+  $`d(P' \mid P) = (|V| - 1) (m + 1)`.
 
-This is Stichtenoth's Proposition 3.7.10(c) and (d). For `V` the prime field these are the
-Artin–Schreier formulas of `TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Basic`.
+This is Stichtenoth's Proposition 3.7.10(c) and (d). For $`V` the prime field these are the
+Artin–Schreier formulas of
+{module -checked}`TauCeti.FieldTheory.FunctionField.Different.ArtinSchreier.Basic`.
 
-In the regular case the derivative of `a_V - u` is the nonzero constant `∏_{c ≠ 0} (-c)`
-(`AddSubgroup.derivative_additivePolynomial`), a unit at `P'`. In the pole case a generating
-uniformizer `z` has displacement `ord (σ z - z) = m + 1` under every nonidentity automorphism
-(`TauCeti.Place.exists_uniformizer_ord_aut_sub_of_aeval_additivePolynomial_eq`), its powers form an
-integral basis at the totally ramified place, and the different exponent is the sum of the
-`|V| - 1` displacements.
+In the regular case the derivative of $`a_V - u` is the nonzero constant $`\prod_{c \ne 0} (-c)`
+({name}`AddSubgroup.derivative_additivePolynomial`), a unit at $`P'`. In the pole case a generating
+uniformizer $`z` has displacement $`\operatorname{ord}(\sigma(z) - z) = m + 1` under every
+nonidentity automorphism
+({name}`TauCeti.Place.exists_uniformizer_ord_aut_sub_of_aeval_additivePolynomial_eq`), its powers
+form an integral basis at the totally ramified place, and the different exponent is the sum of the
+$`|V| - 1` displacements.
 
 ## Main results
 
-* `TauCeti.Place.differentExponent_eq_zero_of_exists_sub_aeval_additivePolynomial_mem_integers`
-  and `TauCeti.Place.ramificationIdx_eq_one_of_exists_sub_aeval_additivePolynomial_mem_integers`:
+* {forward}`TauCeti.Place.differentExponent_eq_zero_of_exists_sub_aeval_additivePolynomial_mem_integers`
+  and
+  {forward}`TauCeti.Place.ramificationIdx_eq_one_of_exists_sub_aeval_additivePolynomial_mem_integers`:
   a place with a regular representative is unramified, with different exponent zero.
-* `TauCeti.Place.isWild_of_exists_reduced_additivePolynomial_pole`: for nontrivial `V`, a reduced
-  pole of order prime to `|V|` is wildly ramified.
-* `TauCeti.Place.differentExponent_eq_of_sub_aeval_additivePolynomial_ord_eq_neg`: at a reduced
-  pole of order `m` prime to `|V|`, `d(P' ∣ P) = (|V| - 1) (m + 1)`.
+* {forward}`TauCeti.Place.isWild_of_exists_reduced_additivePolynomial_pole`: for nontrivial $`V`, a
+  reduced pole of order prime to $`|V|` is wildly ramified.
+* {forward}`TauCeti.Place.differentExponent_eq_of_sub_aeval_additivePolynomial_ord_eq_neg`: at a
+  reduced pole of order $`m` prime to $`|V|`, $`d(P' \mid P) = (|V| - 1) (m + 1)`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Proposition 3.7.10.
 -/
 
@@ -67,8 +73,8 @@ variable [FiniteDimensional F F'] [Algebra.IsSeparable F F']
 
 variable (k F) (V : AddSubgroup F) [Fintype V] {P' : Place k' F'}
 
-/-- If `a_V (y) = a` with `a` regular below `P'` and `V` consisting of constants, then the different
-exponent at `P'` is zero. -/
+/-- If $`a_V (y) = a` with {lean}`a` regular below {lean}`P'` and {lean}`V` consisting of constants,
+then the different exponent at {lean}`P'` is zero. -/
 theorem differentExponent_eq_zero_of_aeval_additivePolynomial_eq_of_mem_integers
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {a : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' a)
@@ -100,8 +106,8 @@ theorem differentExponent_eq_zero_of_aeval_additivePolynomial_eq_of_mem_integers
   rw [coeff_sub, coeff_C]
   exact sub_mem (hcoeff i) (by split_ifs <;> simp [ha])
 
-/-- If `a_V (y) = a` with `a` regular below `P'` and `V` consisting of constants, then `P'` is
-unramified. -/
+/-- If $`a_V (y) = a` with {lean}`a` regular below {lean}`P'` and {lean}`V` consisting of constants,
+then {lean}`P'` is unramified. -/
 theorem ramificationIdx_eq_one_of_aeval_additivePolynomial_eq_of_mem_integers
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {a : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' a)
@@ -112,9 +118,9 @@ theorem ramificationIdx_eq_one_of_aeval_additivePolynomial_eq_of_mem_integers
     ha] at hle
   exact le_antisymm hle (ramificationIdx_pos F P')
 
-/-- If the class of `u` has a representative `u - a_V (w)` regular below `P'`, where `a_V (y) = u`
-and `V` consists of constants, then the different exponent at `P'` is zero (Stichtenoth,
-Proposition 3.7.10(c)). -/
+/-- If the class of {lean}`u` has a representative $`u - a_V (w)` regular below {lean}`P'`, where
+$`a_V (y) = u` and {lean}`V` consists of constants, then the different exponent at {lean}`P'` is
+zero (Stichtenoth, Proposition 3.7.10(c)). -/
 theorem differentExponent_eq_zero_of_exists_sub_aeval_additivePolynomial_mem_integers
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -129,8 +135,9 @@ theorem differentExponent_eq_zero_of_exists_sub_aeval_additivePolynomial_mem_int
     ?_ hw
   rw [AddSubgroup.aeval_additivePolynomial_sub, hy, aeval_algebraMap_apply, map_sub]
 
-/-- If the class of `u` has a representative `u - a_V (w)` regular below `P'`, where `a_V (y) = u`
-and `V` consists of constants, then `P'` is unramified (Stichtenoth, Proposition 3.7.10(c)). -/
+/-- If the class of {lean}`u` has a representative $`u - a_V (w)` regular below {lean}`P'`, where
+$`a_V (y) = u` and {lean}`V` consists of constants, then {lean}`P'` is unramified (Stichtenoth,
+Proposition 3.7.10(c)). -/
 theorem ramificationIdx_eq_one_of_exists_sub_aeval_additivePolynomial_mem_integers
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -141,8 +148,8 @@ theorem ramificationIdx_eq_one_of_exists_sub_aeval_additivePolynomial_mem_intege
     hy hreg] at hle
   exact le_antisymm hle (ramificationIdx_pos F P')
 
-/-- A reduced pole of order prime to `|V|`, for a nontrivial `V` consisting of constants, is wildly
-ramified: its ramification index `|V|` vanishes in the residue field of the place below. -/
+/-- A reduced pole of order prime to $`|V|`, for a nontrivial {lean}`V` consisting of constants, is
+wildly ramified: its ramification index $`|V|` vanishes in the residue field of the place below. -/
 theorem isWild_of_exists_reduced_additivePolynomial_pole [Nontrivial V]
     (hV : ∀ c ∈ V, IsAlgebraic k c) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
     (hy : aeval y V.additivePolynomial = algebraMap F F' u)
@@ -162,9 +169,9 @@ theorem isWild_of_exists_reduced_additivePolynomial_pole [Nontrivial V]
     hy hpole, ← map_natCast (Ideal.Quotient.mk _), hcard', map_zero]
   exact Or.inr rfl
 
-/-- At a pole of `u` of order `m` prime to `|V|`, where `a_V (y) = u` and `V` consists of
-constants, the different exponent is `(|V| - 1) (m + 1)`. No hypothesis on the residue field is
-needed. -/
+/-- At a pole of {lean}`u` of order {lean}`m` prime to $`|V|`, where $`a_V (y) = u` and {lean}`V`
+consists of constants, the different exponent is {lean}`(Fintype.card V - 1) * (m + 1)`. No
+hypothesis on the residue field is needed. -/
 theorem differentExponent_eq_of_aeval_additivePolynomial_eq_of_ord_eq_neg
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (hV : ∀ c ∈ V, IsAlgebraic k c)
     (m : ℕ) {y : F'} {u : F} (hgen : F⟮y⟯ = ⊤)
@@ -212,9 +219,9 @@ theorem differentExponent_eq_of_aeval_additivePolynomial_eq_of_ord_eq_neg
         ring
   exact_mod_cast hd'
 
-/-- **The different exponent at a reduced pole** (Stichtenoth, Proposition 3.7.10(d)): if
-`a_V (y) = u`, `V` consists of constants, and some representative `u - a_V (w)` has a pole of
-order `m` prime to `|V|` below `P'`, then `d(P' ∣ P) = (|V| - 1) (m + 1)`. -/
+/-- *The different exponent at a reduced pole* (Stichtenoth, Proposition 3.7.10(d)): if
+$`a_V (y) = u`, {lean}`V` consists of constants, and some representative $`u - a_V (w)` has a pole
+of order {lean}`m` prime to $`|V|` below {lean}`P'`, then $`d(P' \mid P) = (|V| - 1) (m + 1)`. -/
 theorem differentExponent_eq_of_sub_aeval_additivePolynomial_ord_eq_neg
     (hF : IsFunctionField k F) (hF' : IsFunctionField k' F') (hV : ∀ c ∈ V, IsAlgebraic k c)
     (m : ℕ) {y : F'} {u w : F} (hgen : F⟮y⟯ = ⊤)

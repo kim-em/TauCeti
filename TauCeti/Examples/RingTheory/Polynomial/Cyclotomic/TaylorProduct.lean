@@ -10,33 +10,36 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.TaylorProduct
 
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Separable
 
+set_option doc.verso true
+
 /-!
 # The universal Taylor product: reference values
 
-The jet coordinates at precision `N` are the reduced coordinates `γ_{m,k+1,j}` of weight
-`m (k + 1) < N`. Precision one keeps none of them, precision two keeps the order-one value, and
-precision three keeps the order-one value and first jet and the order-two value: three
-coordinates. At precision three the weighted Taylor filtration asks exactly for those three
-coefficients to vanish. The collection with `u` in order two and zero elsewhere has its only
-nonzero coefficient in weight four, so it lies in `P_{ℤ,4}` but not in `P_{ℤ,5}`; a filtration
-without the weights, or without the shift `l = k + 1`, places it differently.
+The jet coordinates at precision $`N` are the reduced coordinates $`\gamma_{m,k+1,j}` of weight
+$`m(k + 1) < N`. Precision one keeps none of them, precision two keeps the order-one value, and
+precision three keeps the order-one value and first jet and the order-two value: three coordinates.
+At precision three the weighted Taylor filtration asks exactly for those three coefficients to
+vanish. The collection with $`u` in order two and zero elsewhere has its only nonzero coefficient in
+weight four, so it lies in $`P_{\mathbb{Z},4}` but not in $`P_{\mathbb{Z},5}`; a filtration without
+the weights, or without the shift $`l = k + 1`, places it differently.
 
-The reduced representative of `q ^ 2` modulo `Φ_3 = q ^ 2 + q + 1` is `-q - 1`, so the `q`
-coordinate of the constant collection `(z_m ^ 2)_m` in order three is `-1`. The zero collection
-has all coordinates zero, and the one collection has `γ_{m,1,0} = 1` and no other nonzero
-coordinate. Coefficient maps fix the universal roots. Over a nontrivial ring `K` with a root `ζ`
-of `Φ_4`, such as `i` in `ℚ(i)`, the universal algebra `A_4(K)` has rank two, and evaluation at `ζ`
-kills its nonzero class `q - ζ`: one embedded copy of `K` would lose a component.
+The reduced representative of $`q^2` modulo $`\Phi_3 = q^2 + q + 1` is $`-q - 1`, so the $`q`
+coordinate of the constant collection $`(z_m^2)_m` in order three is $`-1`. The zero collection has
+all coordinates zero, and the one collection has $`\gamma_{m,1,0} = 1` and no other nonzero
+coordinate. Coefficient maps fix the universal roots. Over a nontrivial ring $`K` with a root
+$`\zeta` of $`\Phi_4`, such as $`i` in $`\mathbb{Q}(i)`, the universal algebra $`A_4(K)` has rank
+two, and evaluation at $`\zeta` kills its nonzero class $`q - \zeta`: one embedded copy of $`K`
+would lose a component.
 
-The product is the limit of its finite Taylor quotients. The classes modulo the `P_{ℤ,N}` of the
-partial sums `∑_{k < N} u ^ k`, in every order, reconstruct the geometric series `∑_k u ^ k`, which
-no single partial sum represents. Without compatibility nothing is reconstructed: a collection with
-the class of the constant `N` modulo every `P_{ℤ,N}` would have the coordinate `2` and the
-coordinate `3` in weight one.
+The product is the limit of its finite Taylor quotients. The classes modulo the $`P_{\mathbb{Z},N}`
+of the partial sums $`\sum_{k < N} u^k`, in every order, reconstruct the geometric series
+$`\sum_k u^k`, which no single partial sum represents. Without compatibility nothing is
+reconstructed: a collection with the class of the constant $`N` modulo every $`P_{\mathbb{Z},N}`
+would have the coordinate $`2` and the coordinate $`3` in weight one.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, §5.1, (298)–(300), p. 59, and (304)–(305), p. 60.
 -/
 

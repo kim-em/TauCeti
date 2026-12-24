@@ -8,6 +8,9 @@ module
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.FiniteExtension
 import TauCeti.FieldTheory.Normal.Embeddings
 import Mathlib.GroupTheory.IndexNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixing subgroups of conjugate embeddings
@@ -18,20 +21,20 @@ the Galois correspondence carries them to conjugate open subgroups of the absolu
 group. This is the subgroup comparison used when transporting restriction, corestriction,
 and the Evens norm between different choices of embedding.
 
-The automorphism carrying one embedding to the other comes from the transitive action on
-embeddings in `TauCeti.FieldTheory.Normal.Embeddings`. Conjugacy of the fixing subgroups
-follows from the corresponding stabilizer conjugacy theorem. The finer statement
-`TauCeti.exists_galoisSubgroupEquiv_eq_conj` says that the two identifications of the absolute
-Galois group of `L` with these subgroups differ by conjugation by a single element of `G_K`;
-`TauCeti.exists_galoisSubgroupComparison_eq_conj` is the same fact read on the comparison
-`TauCeti.galoisSubgroupComparison` of the two subgroups through `G_L`.
+The automorphism carrying one embedding to the other comes from the transitive action on embeddings
+in {module}`TauCeti.FieldTheory.Normal.Embeddings`. Conjugacy of the fixing subgroups follows from
+the corresponding stabilizer conjugacy theorem. The finer statement
+{forward}`TauCeti.exists_galoisSubgroupEquiv_eq_conj` says that the two identifications of the
+absolute Galois group of $`L` with these subgroups differ by conjugation by a single element of
+$`G_K`; {forward}`TauCeti.exists_galoisSubgroupComparison_eq_conj` is the same fact read on the
+comparison {forward}`TauCeti.galoisSubgroupComparison` of the two subgroups through $`G_L`.
 
-The same holds for any other way of realizing `G_L` inside `G_K`: if a ring isomorphism
-`e : AlgebraicClosure L ≃+* AlgebraicClosure K` of algebraic closures extends the embedding `σ`,
-then conjugation by `e` agrees with `TauCeti.absoluteGaloisGroupExtend K L σ` up to a single inner
-automorphism of `G_K` (`TauCeti.exists_absoluteGaloisGroupExtend_eq_conj`). The isomorphism `e`
-restricts to the separable closures because separability over `L` and over `K` agree, `L/K` being
-separable.
+The same holds for any other way of realizing $`G_L` inside $`G_K`: if a ring isomorphism
+$`e : \operatorname{AlgebraicClosure}(L) \simeq_{+*} \operatorname{AlgebraicClosure}(K)` of
+algebraic closures extends the embedding $`\sigma`, then conjugation by $`e` agrees with
+`TauCeti.absoluteGaloisGroupExtend K L σ` up to a single inner automorphism of $`G_K`
+({forward}`TauCeti.exists_absoluteGaloisGroupExtend_eq_conj`). The isomorphism $`e` restricts to the
+separable closures because separability over $`L` and over $`K` agree, $`L/K` being separable.
 -/
 
 public section
@@ -42,9 +45,9 @@ universe u v
 
 variable (K : Type u) [Field K] (L : Type v) [Field L] [Algebra K L]
 
-/-- The open subgroups of `G_K` fixing two embedded copies of a finite extension `L/K`
-are conjugate. The conjugating automorphism extends the natural `K`-algebra isomorphism
-between the two copies of `L`. -/
+/-- The open subgroups of $`G_K` fixing two embedded copies of a finite extension $`L/K`
+are conjugate. The conjugating automorphism extends the natural {lean}`K`-algebra isomorphism
+between the two copies of {lean}`L`. -/
 theorem galoisSubgroup_conj [FiniteDimensional K L]
     (σ τ : L →ₐ[K] SeparableClosure K) :
     ∃ g : AbsoluteGaloisGroup K,
@@ -53,11 +56,12 @@ theorem galoisSubgroup_conj [FiniteDimensional K L]
   simpa only [galoisSubgroup_toSubgroup] using
     AlgHom.fixingSubgroup_fieldRange_conj σ τ
 
-/-- **The identifications of `G_L` with the subgroups cut out by two embeddings differ by an
-inner automorphism of `G_K`**: for `K`-embeddings `σ τ : L →ₐ[K] Kˢ` there is `γ : G_K` with
-`galoisSubgroupEquiv K L τ x = γ * galoisSubgroupEquiv K L σ x * γ⁻¹` for every `x : G_L`. The
-element `γ` is the automorphism of `Kˢ` carrying the identification of separable closures attached
-to `σ` to the one attached to `τ`. -/
+/-- *The identifications of $`G_L` with the subgroups cut out by two embeddings differ by an inner
+automorphism of $`G_K`*: for {lean}`K`-embeddings $`\sigma, \tau` from $`L` to $`K^s` there is
+$`\gamma : G_K` with
+$`\operatorname{galoisSubgroupEquiv}(K, L, \tau, x) = \gamma \cdot \operatorname{galoisSubgroupEquiv}(K, L, \sigma, x) \cdot \gamma^{-1}`
+for every $`x : G_L`. The element $`\gamma` is the automorphism of $`K^s` carrying the
+identification of separable closures attached to {lean}`σ` to the one attached to {lean}`τ`. -/
 theorem exists_galoisSubgroupEquiv_eq_conj [FiniteDimensional K L]
     (σ τ : L →ₐ[K] SeparableClosure K) :
     ∃ γ : AbsoluteGaloisGroup K, ∀ x : AbsoluteGaloisGroup L,
@@ -78,16 +82,17 @@ theorem exists_galoisSubgroupEquiv_eq_conj [FiniteDimensional K L]
     galoisSubgroupEquiv_apply_separableClosureRingEquiv,
     galoisSubgroupEquiv_apply_separableClosureRingEquiv, hγ]
 
-/-- **The comparison of the subgroups cut out by two embeddings**: for `K`-embeddings
-`σ τ : L →ₐ[K] Kˢ`, the isomorphism `galoisSubgroup K L τ ≃ₜ* galoisSubgroup K L σ` through `G_L`,
-the inverse of `galoisSubgroupEquiv K L τ` followed by `galoisSubgroupEquiv K L σ`. By
-`exists_galoisSubgroupComparison_eq_conj` it is conjugation by an element of `G_K`. -/
+/-- *The comparison of the subgroups cut out by two embeddings*: for {lean}`K`-embeddings
+$`\sigma, \tau` from $`L` to $`K^s`, the isomorphism
+{lean}`galoisSubgroup K L τ ≃ₜ* galoisSubgroup K L σ` through $`G_L`, the inverse of
+{lean}`galoisSubgroupEquiv K L τ` followed by {lean}`galoisSubgroupEquiv K L σ`. By
+{forward}`exists_galoisSubgroupComparison_eq_conj` it is conjugation by an element of $`G_K`. -/
 noncomputable def galoisSubgroupComparison [FiniteDimensional K L]
     (σ τ : L →ₐ[K] SeparableClosure K) :
     (galoisSubgroup K L τ).toSubgroup ≃ₜ* (galoisSubgroup K L σ).toSubgroup :=
   (galoisSubgroupEquiv K L τ).symm.trans (galoisSubgroupEquiv K L σ)
 
-/-- `galoisSubgroupComparison K L σ τ` passes through `G_L`. -/
+/-- {lean}`galoisSubgroupComparison K L σ τ` passes through $`G_L`. -/
 @[simp]
 theorem galoisSubgroupComparison_apply [FiniteDimensional K L] (σ τ : L →ₐ[K] SeparableClosure K)
     (v : (galoisSubgroup K L τ).toSubgroup) :
@@ -95,9 +100,10 @@ theorem galoisSubgroupComparison_apply [FiniteDimensional K L] (σ τ : L →ₐ
       galoisSubgroupEquiv K L σ ((galoisSubgroupEquiv K L τ).symm v) := by
   rw [galoisSubgroupComparison, ContinuousMulEquiv.trans_apply]
 
-/-- **The comparison of the subgroups cut out by two embeddings is conjugation**: for `K`-embeddings
-`σ τ : L →ₐ[K] Kˢ` there is `γ : G_K` such that `galoisSubgroupComparison K L σ τ`, passing from
-`galoisSubgroup K L τ` to `galoisSubgroup K L σ` through `G_L`, is `v ↦ γ⁻¹ * v * γ`. -/
+/-- *The comparison of the subgroups cut out by two embeddings is conjugation*: for
+{lean}`K`-embeddings $`\sigma, \tau` from $`L` to $`K^s` there is $`\gamma : G_K` such that
+{lean}`galoisSubgroupComparison K L σ τ`, passing from {lean}`galoisSubgroup K L τ` to
+{lean}`galoisSubgroup K L σ` through $`G_L`, is $`v \mapsto \gamma^{-1} \cdot v \cdot \gamma`. -/
 theorem exists_galoisSubgroupComparison_eq_conj [FiniteDimensional K L]
     (σ τ : L →ₐ[K] SeparableClosure K) :
     ∃ γ : AbsoluteGaloisGroup K, ∀ v : (galoisSubgroup K L τ).toSubgroup,
@@ -108,12 +114,14 @@ theorem exists_galoisSubgroupComparison_eq_conj [FiniteDimensional K L]
   rw [ContinuousMulEquiv.apply_symm_apply] at h
   simp [h, mul_assoc]
 
-/-- **`absoluteGaloisGroupExtend` is conjugation by any extension of the embedding, up to an inner
-automorphism of `G_K`.** Let `e : AlgebraicClosure L ≃+* AlgebraicClosure K` be a ring isomorphism
-of algebraic closures that extends `σ : L →ₐ[K] Kˢ`. There is `γ : G_K` such that, whenever
-`τ' ∈ G_K` corresponds to `τ ∈ G_L` under `e` (that is, `e ∘ τ = τ' ∘ e`), the image of `τ` under
-`absoluteGaloisGroupExtend K L σ` is `γ * τ' * γ⁻¹`. The element `γ` is the automorphism of `Kˢ`
-carrying the restriction of `e` to the separable closures to `separableClosureRingEquiv K L σ`. -/
+/-- *{name}`absoluteGaloisGroupExtend` is conjugation by any extension of the embedding, up to an
+inner automorphism of $`G_K`.* Let {lean}`e : AlgebraicClosure L ≃+* AlgebraicClosure K` be a ring
+isomorphism of algebraic closures that extends $`\sigma` from $`L` to $`K^s`. There is
+$`\gamma : G_K` such that, whenever $`\tau' \in G_K` corresponds to $`\tau \in G_L` under {lean}`e`
+(that is, $`e \circ \tau = \tau' \circ e`), the image of $`\tau` under
+{lean}`absoluteGaloisGroupExtend K L σ` is $`\gamma \cdot \tau' \cdot \gamma^{-1}`. The element
+$`\gamma` is the automorphism of $`K^s` carrying the restriction of {lean}`e` to the separable
+closures to {lean}`separableClosureRingEquiv K L σ`. -/
 theorem exists_absoluteGaloisGroupExtend_eq_conj [FiniteDimensional K L]
     (σ : L →ₐ[K] SeparableClosure K) (e : AlgebraicClosure L ≃+* AlgebraicClosure K)
     (he : ∀ x : L, e (algebraMap L (AlgebraicClosure L) x) = σ x) :
@@ -166,9 +174,9 @@ theorem exists_absoluteGaloisGroupExtend_eq_conj [FiniteDimensional K L]
   rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, hg', hτ', hg,
     absoluteGaloisGroupExtend_apply_separableClosureRingEquiv]
 
-/-- **The subgroup cut out by a quadratic extension is independent of its embedding.**
-For a quadratic extension `L/K`, any two embeddings of `L` into the separable closure have the
-same fixing subgroup of `G_K`. -/
+/-- *The subgroup cut out by a quadratic extension is independent of its embedding.* For a quadratic
+extension $`L/K`, any two embeddings of {lean}`L` into the separable closure have the same fixing
+subgroup of $`G_K`. -/
 theorem galoisSubgroup_eq_of_finrank_eq_two [FiniteDimensional K L]
     (σ τ : L →ₐ[K] SeparableClosure K) (hL : Module.finrank K L = 2) :
     galoisSubgroup K L σ = galoisSubgroup K L τ := by

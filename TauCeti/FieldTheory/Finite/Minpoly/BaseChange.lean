@@ -10,55 +10,67 @@ public import Mathlib.FieldTheory.Minpoly.Field
 public import TauCeti.FieldTheory.Minpoly.BaseChange
 import TauCeti.Data.Nat.GCD
 import TauCeti.FieldTheory.Finite.Minpoly.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of irreducible polynomials over finite fields
 
-Let `k ⊆ k'` be finite fields of degree `l = [k' : k]`, and let `P ∈ k[X]` be irreducible of
-degree `m` with a root `x` in an extension field `K` of `k'`. Put `d = gcd(m, l)`.
+Let $`k \subseteq k'` be finite fields of degree $`l = [k' : k]`, and let $`P \in k[X]` be
+irreducible of degree $`m` with a root $`x` in an extension field $`K` of $`k'`. Put
+$`d = \gcd(m, l)`.
 
-Over `k'`, the minimal polynomial of `x` has degree `m / d`
-(`Irreducible.natDegree_minpoly_baseChange`), the `d` polynomials
-`minpoly k' (x ^ |k| ^ i)` (`0 ≤ i < d`) are pairwise distinct
-(`Irreducible.minpoly_pow_card_pow_injective`), their product multiplied by `C P.leadingCoeff` is
-`P.map (algebraMap k k')` (`Irreducible.map_eq_C_leadingCoeff_mul_prod_minpoly_pow_card_pow`,
-and `Irreducible.map_eq_prod_minpoly_pow_card_pow` for monic `P`), and each generates a field of
-cardinality `|k'| ^ (m / d) = |k| ^ lcm(m, l)` (`Irreducible.card_pow_natDegree_minpoly`).
+Over $`k'`, the minimal polynomial of $`x` has degree $`m / d`
+({forward}`Irreducible.natDegree_minpoly_baseChange`), the $`d` polynomials
+$`\operatorname{minpoly}(k', x^{|k|^i})` ($`0 \le i < d`) are pairwise distinct
+({forward}`Irreducible.minpoly_pow_card_pow_injective`), their product multiplied by
+$`C(\operatorname{leadingCoeff}(P))` is $`\operatorname{map}(\operatorname{algebraMap}(k, k'), P)`
+({forward}`Irreducible.map_eq_C_leadingCoeff_mul_prod_minpoly_pow_card_pow`, and
+{forward}`Irreducible.map_eq_prod_minpoly_pow_card_pow` for monic $`P`), and each generates a field
+of cardinality $`|k'|^{m / d} = |k|^{\operatorname{lcm}(m, l)}`
+({forward}`Irreducible.card_pow_natDegree_minpoly`).
 
 ## Main results
 
-* `Irreducible.natDegree_dvd_iff_of_aeval_eq_zero`,
-  `Irreducible.natDegree_eq_div_gcd_of_aeval_eq_zero`:
-  any irreducible `Q ∈ k'[X]` with a root in common with `P` in a nontrivial ring has
-  `deg Q ∣ n ↔ m ∣ l * n` and `deg Q = m / gcd(m, l)`.
-* `Irreducible.natDegree_minpoly_baseChange`: `(minpoly k' x).natDegree = P.natDegree / gcd(m, l)`.
-* `Irreducible.minpoly_pow_card_pow_injective`: `i ↦ minpoly k' (x ^ |k| ^ i)` is injective on
-  `Fin (gcd(m, l))`.
-* `Irreducible.map_eq_C_leadingCoeff_mul_prod_minpoly_pow_card_pow` and
-  `Irreducible.map_eq_prod_minpoly_pow_card_pow`: factorization of `P.map (algebraMap k k')` into
-  the `gcd(m, l)` minimal polynomials `minpoly k' (x ^ |k| ^ i)`.
-* `Irreducible.card_pow_natDegree_minpoly`: `|k'| ^ deg(minpoly k' x) = |k| ^ lcm(m, l)`.
-* `Irreducible.card_pow_natDegree_minpoly_eq_of_dvd`: `|k'| ^ deg(minpoly k' x) = |k| ^ m`
-  when `Module.finrank k k' ∣ P.natDegree`.
-* `Irreducible.surjective_frobeniusAlgEquivOfAlgebraic_pow_of_roots`,
-  `Irreducible.bijective_frobeniusAlgEquivOfAlgebraic_pow_of_roots`: if every root of `P` is
-  conjugate over `k'` to some `x ^ |k| ^ a j` by an exponent `|k'| ^ v` with `v < f`, and
-  `l * f = m * s`, the powers `F ^ (a j + m * i)` (`i < s`) of the Frobenius `F` of `k'/k`
-  exhaust `Gal(k'/k)`, once each when `g * f = m`. They are used to compare the irreducible
-  factors of `P` over `k'` with the cosets of `⟨F ^ m⟩` in `Gal(k'/k)`.
+* {forward}`Irreducible.natDegree_dvd_iff_of_aeval_eq_zero`,
+  {forward}`Irreducible.natDegree_eq_div_gcd_of_aeval_eq_zero`:
+  any irreducible $`Q \in k'[X]` with a root in common with $`P` in a nontrivial ring has
+  $`\deg Q \mid n \leftrightarrow m \mid l \cdot n` and $`\deg Q = m / \gcd(m, l)`.
+* {forward}`Irreducible.natDegree_minpoly_baseChange`:
+  $`\operatorname{natDegree}(\operatorname{minpoly}(k', x)) = \operatorname{natDegree}(P) / \gcd(m, l)`.
+* {forward}`Irreducible.minpoly_pow_card_pow_injective`:
+  $`i \mapsto \operatorname{minpoly}(k', x^{|k|^i})` is injective on
+  $`\operatorname{Fin}(\gcd(m, l))`.
+* {forward}`Irreducible.map_eq_C_leadingCoeff_mul_prod_minpoly_pow_card_pow` and
+  {forward}`Irreducible.map_eq_prod_minpoly_pow_card_pow`: factorization of
+  $`\operatorname{map}(\operatorname{algebraMap}(k, k'), P)` into the $`\gcd(m, l)` minimal
+  polynomials $`\operatorname{minpoly}(k', x^{|k|^i})`.
+* {forward}`Irreducible.card_pow_natDegree_minpoly`:
+  $`|k'|^{\deg(\operatorname{minpoly}(k', x))} = |k|^{\operatorname{lcm}(m, l)}`.
+* {forward}`Irreducible.card_pow_natDegree_minpoly_eq_of_dvd`:
+  $`|k'|^{\deg(\operatorname{minpoly}(k', x))} = |k|^m` when
+  $`\operatorname{finrank}(k, k') \mid \operatorname{natDegree}(P)`.
+* {forward}`Irreducible.surjective_frobeniusAlgEquivOfAlgebraic_pow_of_roots`,
+  {forward}`Irreducible.bijective_frobeniusAlgEquivOfAlgebraic_pow_of_roots`: if every root of $`P`
+  is conjugate over $`k'` to some $`x^{|k|^{a(j)}}` by an exponent $`|k'|^v` with $`v < f`, and
+  $`l \cdot f = m \cdot s`, the powers $`F^{a(j) + m \cdot i}` ($`i < s`) of the Frobenius $`F` of
+  $`k'/k` exhaust $`\operatorname{Gal}(k'/k)`, once each when $`g \cdot f = m`. They are used to
+  compare the irreducible factors of $`P` over $`k'` with the cosets of $`\langle F^m\rangle` in
+  $`\operatorname{Gal}(k'/k)`.
 
 ## References
 
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Cambridge University Press (1997),
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Cambridge University Press (1997),
   Theorem 3.46.
-* The common-root degree lemmas and the Frobenius coset lemmas are adapted from
-  `New.natDegree_eq_div_gcd_of_common_root` in
-  `grh/src/Lib/General/NumberTheory/FrobeniusOrbits.lean`, and from
-  `New.natDegree_dvd_iff_of_common_root` and the Frobenius lemmas of
-  `New.exists_isChar_descendsTo_labelChar` in
-  `grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean`, of lsernau/grh-lean (`72fead1`,
-  Apache 2.0, Copyright 2026 Anthropic PBC). There the degree `[k'(x) : k']` appears in the root
-  hypothesis; here it is any `f`.
+* The common-root degree lemmas and the Frobenius coset lemmas are adapted from the source's
+  common-root degree lemma New.natDegree\_eq\_div\_gcd\_of\_common\_root in the source file
+  grh/src/Lib/General/NumberTheory/FrobeniusOrbits.lean, and from the source's common-root
+  divisibility lemma New.natDegree\_dvd\_iff\_of\_common\_root and the Frobenius lemmas of the
+  source's lemma New.exists\_isChar\_descendsTo\_labelChar in the source file
+  grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean, of lsernau/grh-lean (commit 72fead1,
+  Apache 2.0, Copyright 2026 Anthropic PBC). There the degree $`[k'(x) : k']` appears in the root
+  hypothesis; here it is any $`f`.
 -/
 
 public section
@@ -73,8 +85,9 @@ section CommonRoot
 variable {k k' K : Type*} [Field k] [Finite k] [Field k'] [Finite k'] [Algebra k k']
   [Ring K] [Nontrivial K] [Algebra k K] [Algebra k' K]
 
-/-- For irreducible `P` over `k` and `Q` over `k'` with a common root,
-`deg Q ∣ n ↔ deg P ∣ [k' : k] * n`: both say that the root is fixed by `y ↦ y ^ |k'| ^ n`. -/
+/-- For irreducible {lean}`P` over {lean}`k` and {lean}`Q` over {lean}`k'` with a common root,
+$`\deg Q \mid n \leftrightarrow \deg P \mid [k' : k] \cdot n`: both say that the root is fixed by
+$`y \mapsto y^{|k'|^n}`. -/
 theorem natDegree_dvd_iff_of_aeval_eq_zero {P : k[X]} (hP : Irreducible P) {Q : k'[X]}
     (hQ : Irreducible Q) {x : K} (hxP : aeval x P = 0) (hxQ : aeval x Q = 0) (n : ℕ) :
     Q.natDegree ∣ n ↔ P.natDegree ∣ Module.finrank k k' * n := by
@@ -83,8 +96,8 @@ theorem natDegree_dvd_iff_of_aeval_eq_zero {P : k[X]} (hP : Irreducible P) {Q : 
   rw [← pow_card_pow_eq_self_iff hQ hxQ, Module.card_eq_pow_finrank (K := k) (V := k'),
     ← pow_mul, pow_card_pow_eq_self_iff hP hxP]
 
-/-- Irreducible `P` over `k` and `Q` over `k'` with a common root have
-`deg Q = deg P / gcd (deg P) [k' : k]`. -/
+/-- Irreducible {lean}`P` over {lean}`k` and {lean}`Q` over {lean}`k'` with a common root have
+$`\deg Q = \deg P / \gcd(\deg P, [k' : k])`. -/
 theorem natDegree_eq_div_gcd_of_aeval_eq_zero {P : k[X]} (hP : Irreducible P) {Q : k'[X]}
     (hQ : Irreducible Q) {x : K} (hxP : aeval x P = 0) (hxQ : aeval x Q = 0) :
     Q.natDegree = P.natDegree / Nat.gcd P.natDegree (Module.finrank k k') := by
@@ -101,16 +114,18 @@ section MinimalPolynomial
 variable {k k' K : Type*} [Field k] [Finite k] [Field k'] [Finite k'] [Algebra k k']
   [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
 
-/-- Over a finite field extension `k'/k`, a root `x ∈ K` of an irreducible polynomial `P ∈ k[X]`
-has `k'`-minimal polynomial of degree `P.natDegree / gcd(P.natDegree, [k' : k])`. -/
+/-- Over a finite field extension $`k'/k`, a root $`x \in K` of an irreducible polynomial
+$`P \in k[X]` has {lean}`k'`-minimal polynomial of degree
+{lean}`P.natDegree / Nat.gcd P.natDegree (Module.finrank k k')`. -/
 theorem natDegree_minpoly_baseChange {P : k[X]} (hP : Irreducible P) {x : K}
     (hx : aeval x P = 0) :
     (minpoly k' x).natDegree = P.natDegree / Nat.gcd P.natDegree (Module.finrank k k') :=
   hP.natDegree_eq_div_gcd_of_aeval_eq_zero (irreducible_minpoly_of_aeval_eq_zero hP.ne_zero hx) hx
     (minpoly.aeval k' x)
 
-/-- For an irreducible polynomial `P ∈ k[X]` with root `x ∈ K`, the map
-`i ↦ minpoly k' (x ^ |k| ^ i)` is injective on `Fin (gcd(deg P, [k' : k]))`. -/
+/-- For an irreducible polynomial $`P \in k[X]` with root $`x \in K`, the map
+$`i \mapsto \operatorname{minpoly}(k', x^{|k|^i})` is injective on
+$`\operatorname{Fin}(\gcd(\deg P, [k' : k]))`. -/
 theorem minpoly_pow_card_pow_injective {P : k[X]} (hP : Irreducible P) {x : K}
     (hx : aeval x P = 0) :
     Function.Injective fun i : Fin (Nat.gcd P.natDegree (Module.finrank k k')) ↦
@@ -142,9 +157,9 @@ theorem minpoly_pow_card_pow_injective {P : k[X]} (hP : Irreducible P) {x : K}
     rw [Nat.ModEq, Nat.mod_eq_of_lt i.isLt, Nat.mod_eq_of_lt j.isLt] at hmod
     exact hmod)
 
-/-- Over a finite field extension `k'/k`, a monic irreducible polynomial `P ∈ k[X]` with root
-`x ∈ K` factors in `k'[X]` as the product of the `gcd(deg P, [k' : k])` distinct minimal
-polynomials `minpoly k' (x ^ |k| ^ i)`. -/
+/-- Over a finite field extension $`k'/k`, a monic irreducible polynomial $`P \in k[X]` with root
+$`x \in K` factors in $`k'[X]` as the product of the $`\gcd(\deg P, [k' : k])` distinct minimal
+polynomials $`\operatorname{minpoly}(k', x^{|k|^i})`. -/
 theorem map_eq_prod_minpoly_pow_card_pow {P : k[X]} (hP : Irreducible P) (hPm : P.Monic) {x : K}
     (hx : aeval x P = 0) :
     P.map (algebraMap k k') =
@@ -174,9 +189,10 @@ theorem map_eq_prod_minpoly_pow_card_pow {P : k[X]} (hP : Irreducible P) (hPm : 
   exact eq_of_monic_of_dvd_of_natDegree_le (monic_prod_of_monic _ _ fun i _ ↦ hQ_monic i)
     (hPm.map _) hprod_dvd hdeg.ge
 
-/-- Non-monic version of `Irreducible.map_eq_prod_minpoly_pow_card_pow`: any irreducible
-`P ∈ k[X]` with root `x ∈ K` factors over `k'` as `C P.leadingCoeff` times the product of the
-`gcd(deg P, [k' : k])` distinct minimal polynomials `minpoly k' (x ^ |k| ^ i)`. -/
+/-- Non-monic version of {name}`Irreducible.map_eq_prod_minpoly_pow_card_pow`: any irreducible
+$`P \in k[X]` with root $`x \in K` factors over {lean}`k'` as {lean}`C P.leadingCoeff` times the
+product of the $`\gcd(\deg P, [k' : k])` distinct minimal polynomials
+$`\operatorname{minpoly}(k', x^{|k|^i})`. -/
 theorem map_eq_C_leadingCoeff_mul_prod_minpoly_pow_card_pow {P : k[X]} (hP : Irreducible P)
     {x : K} (hx : aeval x P = 0) :
     P.map (algebraMap k k') =
@@ -191,8 +207,8 @@ theorem map_eq_C_leadingCoeff_mul_prod_minpoly_pow_card_pow {P : k[X]} (hP : Irr
   rw [← hmap, Polynomial.map_mul, Polynomial.map_C, mul_left_comm, ← C_mul, ← map_mul,
     mul_inv_cancel₀ hlc, map_one, C_1, mul_one]
 
-/-- For any root `x ∈ K` of an irreducible `P ∈ k[X]`, `minpoly k' x` generates a field of
-cardinality `|k| ^ lcm(deg P, [k' : k])`. -/
+/-- For any root $`x \in K` of an irreducible $`P \in k[X]`, {lean}`minpoly k' x` generates a field
+of cardinality $`|k|^{\operatorname{lcm}(\deg P, [k' : k])}`. -/
 theorem card_pow_natDegree_minpoly {P : k[X]} (hP : Irreducible P) {x : K} (hx : aeval x P = 0) :
     Nat.card k' ^ (minpoly k' x).natDegree =
       Nat.card k ^ Nat.lcm P.natDegree (Module.finrank k k') := by
@@ -200,8 +216,8 @@ theorem card_pow_natDegree_minpoly {P : k[X]} (hP : Irreducible P) {x : K} (hx :
   rw [hP.natDegree_minpoly_baseChange hx, Module.natCard_eq_pow_finrank (K := k) (V := k'),
     ← pow_mul, Nat.gcd_comm, Nat.mul_div_gcd_eq_lcm, Nat.lcm_comm]
 
-/-- When `[k' : k] ∣ deg P`, for any root `x ∈ K` of `P`, `minpoly k' x` generates a field of
-the same cardinality `|k| ^ deg P`. -/
+/-- When $`[k' : k] \mid \deg P`, for any root $`x \in K` of {lean}`P`, {lean}`minpoly k' x`
+generates a field of the same cardinality $`|k|^{\deg P}`. -/
 theorem card_pow_natDegree_minpoly_eq_of_dvd {P : k[X]} (hP : Irreducible P)
     (hdvd : Module.finrank k k' ∣ P.natDegree) {x : K} (hx : aeval x P = 0) :
     Nat.card k' ^ (minpoly k' x).natDegree = Nat.card k ^ P.natDegree := by
@@ -214,10 +230,11 @@ section FrobeniusCoset
 variable {k k' K : Type*} [Field k] [Fintype k] [Field k'] [Fintype k'] [Algebra k k']
   [CommRing K] [Nontrivial K] [Algebra k K]
 
-/-- Let `x` be a root of the irreducible `P` over `k`, and let every root of `P` be conjugate
-over `k'` to some `x ^ |k| ^ a j` (`a j < deg P`) by an exponent `|k'| ^ v` with `v < f`. If
-`[k' : k] * f = deg P * s`, the powers `F ^ (a j + deg P * i)`, `i < s`, of the Frobenius `F` of
-`k'` over `k` exhaust `Gal(k'/k)`. -/
+/-- Let {lean}`x` be a root of the irreducible {lean}`P` over {lean}`k`, and let every root of
+{lean}`P` be conjugate over {lean}`k'` to some $`x^{|k|^{a(j)}}` ($`a(j) < \deg P`) by an exponent
+$`|k'|^v` with $`v < f`. If $`[k' : k] \cdot f = \deg P \cdot s`, the powers
+$`F^{a(j) + \deg P \cdot i}`, $`i < s`, of the Frobenius $`F` of {lean}`k'` over {lean}`k` exhaust
+$`\operatorname{Gal}(k'/k)`. -/
 theorem surjective_frobeniusAlgEquivOfAlgebraic_pow_of_roots {P : k[X]} (hP : Irreducible P)
     {x : K} (hx : aeval x P = 0) {g s f : ℕ} {a : Fin g → ℕ}
     (roots : ∀ z : K, aeval z P = 0 →
@@ -248,9 +265,10 @@ theorem surjective_frobeniusAlgEquivOfAlgebraic_pow_of_roots {P : k[X]} (hP : Ir
   dsimp only
   rw [h_exp, pow_add, pow_mul, hF, one_pow, mul_one]
 
-/-- Under the hypotheses of `Irreducible.surjective_frobeniusAlgEquivOfAlgebraic_pow_of_roots`,
-if moreover `g * f = deg P`, the powers `F ^ (a j + deg P * i)` run through `Gal(k'/k)` exactly
-once. -/
+/-- Under the hypotheses of
+{name}`Irreducible.surjective_frobeniusAlgEquivOfAlgebraic_pow_of_roots`, if moreover
+$`g \cdot f = \deg P`, the powers $`F^{a(j) + \deg P \cdot i}` run through
+$`\operatorname{Gal}(k'/k)` exactly once. -/
 theorem bijective_frobeniusAlgEquivOfAlgebraic_pow_of_roots {P : k[X]} (hP : Irreducible P)
     {x : K} (hx : aeval x P = 0) {g s f : ℕ} {a : Fin g → ℕ}
     (roots : ∀ z : K, aeval z P = 0 →

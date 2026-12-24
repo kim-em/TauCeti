@@ -8,15 +8,19 @@ module
 import TauCeti.Topology.Algebra.Group.Profinite.Index.IsUnit
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of invertible indices of open subgroups
 
-For `ℓ ≠ p` the group `ℤ_p` has pro-order prime to `ℓ`, so the index `p ^ k` of each level
-`p ^ k ℤ_p` is a unit of `𝔽_ℓ`; for `p = 2`, `ℓ = 5` and `k = 1` its inverse is `3`. A finite
-cyclic group of order prime to `ℓ` behaves the same way, and the trivial group has invertible
-indices in every commutative ring, including the zero ring. For `K = ℤ_ℓ` over `𝔽_ℓ` the level
-`ℓ ℤ_ℓ` has index `ℓ = 0`, which is not a unit, and correspondingly `ℓ` has nonzero exponent in the
-supernatural order of `ℤ_ℓ`.
+For $`\mathcal{l} \ne p` the group $`\mathbb{Z}_p` has pro-order prime to $`\mathcal{l}`, so the
+index $`p^k` of each level $`p^k \mathbb{Z}_p` is a unit of $`\mathbb{F}_{\mathcal{l}}`; for
+$`p = 2`, $`\mathcal{l} = 5` and $`k = 1` its inverse is $`3`. A finite cyclic group of order prime
+to $`\mathcal{l}` behaves the same way, and the trivial group has invertible indices in every
+commutative ring, including the zero ring. For $`K = \mathbb{Z}_{\mathcal{l}}` over
+$`\mathbb{F}_{\mathcal{l}}` the level $`\mathcal{l} \mathbb{Z}_{\mathcal{l}}` has index
+$`\mathcal{l} = 0`, which is not a unit, and correspondingly $`\mathcal{l}` has nonzero exponent in
+the supernatural order of $`\mathbb{Z}_{\mathcal{l}}`.
 -/
 
 namespace TauCeti

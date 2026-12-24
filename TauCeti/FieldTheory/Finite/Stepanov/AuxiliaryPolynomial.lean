@@ -16,50 +16,56 @@ import TauCeti.FieldTheory.Finite.Polynomial
 import TauCeti.FieldTheory.Finite.RootsOfUnity
 import TauCeti.FieldTheory.Kummer.RationalFunction
 import TauCeti.RingTheory.RootsOfUnity.PolynomialNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stepanov's auxiliary polynomial is nonzero
 
-Let `F` be a finite field with `q` elements, let `e ∣ q - 1` and `c = (q - 1) / e`, and let
-`f ∈ F[X]` not be of the form `C b * hˡ` for any `ℓ > 1` dividing `e`. Stepanov's
-method bounds the number of `x ∈ F` with `f(x) ^ c = 1` by the degree of an auxiliary polynomial
-`R = ∑_{i < e} f ^ (i c) · Aᵢ(X, X ^ q)` that vanishes to high order at these points. The method
-needs `R ≠ 0` whenever the `Aᵢ ∈ F[X][Y]` are not all zero and have small degree in `X`. This file
-proves that statement (`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`).
+Let $`F` be a finite field with $`q` elements, let $`e \mid q - 1` and $`c = (q - 1) / e`, and let
+$`f \in F[X]` not be of the form $`C(b) \cdot h^l` for any $`\mathcal{l} > 1` dividing $`e`.
+Stepanov's method bounds the number of $`x \in F` with $`f(x)^c = 1` by the degree of an auxiliary
+polynomial $`R = \sum_{i < e} f^{i c} \cdot A_i(X, X^q)` that vanishes to high order at these
+points. The method needs $`R \ne 0` whenever the $`A_i \in F[X][Y]` are not all zero and have small
+degree in $`X`. This file proves that statement
+({forward}`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`).
 
 ## Main results
 
-* `Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`: if the coefficients of the `Aᵢ` have degree at
-  most `D` in `X`, with `e D + (e - 1) deg f < q`, then `∑ᵢ f ^ (i c) · Aᵢ(X, X ^ q) = 0` if and
-  only if every `Aᵢ` is zero.
+* {forward}`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`: if the coefficients of the $`A_i` have
+  degree at most $`D` in $`X`, with $`e D + (e - 1) \deg f < q`, then
+  $`\sum_i f^{i c} \cdot A_i(X, X^q) = 0` if and only if every $`A_i` is zero.
 
 ## Implementation notes
 
-For `e > 1` the bound on `e D + (e - 1) deg f` gives `deg f < q`, so some `a ∈ F` has
-`f(a) ≠ 0`. If every `Aᵢ(X, a)` is zero, then `Aᵢ = (Y - a) A'ᵢ`, the coefficients of the `A'ᵢ`
-again have degree at most `D` in `X`, and `R = (X ^ q - a) R'` for the sum `R'` of the `A'ᵢ`. So
-it is enough to show that `R = 0` forces every `Bᵢ = Aᵢ(X, a)` to be zero, and an induction on
-`∑ᵢ deg_Y Aᵢ` gives the claim.
+For $`e > 1` the bound on $`e D + (e - 1) \deg f` gives $`\deg f < q`, so some $`a \in F` has
+$`f(a) \ne 0`. If every $`A_i(X, a)` is zero, then $`A_i = (Y - a) A'_i`, the coefficients of the
+$`A'_i` again have degree at most $`D` in $`X`, and $`R = (X^q - a) R'` for the sum $`R'` of the
+$`A'_i`. So it is enough to show that $`R = 0` forces every $`B_i = A_i(X, a)` to be zero, and an
+induction on $`\sum_i \deg_Y A_i` gives the claim.
 
-Modulo `(X - a) ^ q = X ^ q - a` (`Polynomial.X_sub_C_pow_natCard`), the polynomial `X ^ q` acts
-as `a` and `f ^ q` as `f(a)`, so `R = 0` gives `P(u) ≡ 0` for `P = ∑ᵢ Bᵢ Tⁱ` (Mathlib's
-`Polynomial.ofFn`) and `u = f ^ c`. Kopparty squares this relation when `e = 2`. For general `e`,
-this file takes the norm `N(T) = ∏_{k < e} P(ζᵏ T)` for a primitive `e`-th root of unity `ζ ∈ F`,
-which is `Q(Tᵉ)` with `deg Q < e` (`Polynomial.expand_contract_prod_comp_C_mul_X`). Since
-`uᵉ = f ^ (q - 1)`, the polynomial `G = f ^ (deg Q) · Q(f(a) / f)`, the value of
-`Polynomial.scaleRoots Q f` at `f(a)`, is divisible by `(X - a) ^ q` and has degree less than `q`,
-so `G = 0`. Hence `Q(f(a) / f) = 0` in the fraction field. The binomial `Tᵉ - f(a) / f` is
-irreducible (`Polynomial.irreducible_X_pow_sub_C_div`, from Capelli's theorem) of degree
-`e > deg P`, so `P = 0` (`Polynomial.eq_zero_of_prod_comp_C_mul_X_eq_expand`), and every `Bᵢ` is
-zero. For `e = 1` the sum does not depend on `f`, and it is the one for `f = 1`.
+Modulo $`(X - a)^q = X^q - a` ({name}`Polynomial.X_sub_C_pow_natCard`), the polynomial $`X^q` acts
+as $`a` and $`f^q` as $`f(a)`, so $`R = 0` gives $`P(u) \equiv 0` for $`P = \sum_i B_i T^i`
+(Mathlib's {name}`Polynomial.ofFn`) and $`u = f^c`. Kopparty squares this relation when $`e = 2`.
+For general $`e`, this file takes the norm $`N(T) = \prod_{k < e} P(\zeta^k T)` for a primitive
+$`e`-th root of unity $`\zeta \in F`, which is $`Q(T^e)` with $`\deg Q < e`
+({name}`Polynomial.expand_contract_prod_comp_C_mul_X`). Since $`u^e = f^{q - 1}`, the polynomial
+$`G = f^{\deg Q} \cdot Q(f(a) / f)`, the value at $`f(a)` of $`Q` with roots scaled by $`f`
+({name}`Polynomial.scaleRoots`), is divisible by $`(X - a)^q` and has degree less than $`q`, so
+$`G = 0`. Hence $`Q(f(a) / f) = 0` in
+the fraction field. The binomial $`T^e - f(a) / f` is irreducible
+({name}`Polynomial.irreducible_X_pow_sub_C_div`, from Capelli's theorem) of degree $`e > \deg P`, so
+$`P = 0` ({name}`Polynomial.eq_zero_of_prod_comp_C_mul_X_eq_expand`), and every $`B_i` is zero. For
+$`e = 1` the sum does not depend on $`f`, and it is the one for $`f = 1`.
 
 ## References
 
-* S. Kopparty, *The Weil bounds*, lecture notes, Topics in Finite Fields (Fall 2013), Rutgers
-  University, §2.2, Lemma 3 (the case `e = 2`).
-* S. A. Stepanov, *On the number of points of a hyperelliptic curve over a finite prime field*,
+* S. Kopparty, _The Weil bounds_, lecture notes, Topics in Finite Fields (Fall 2013), Rutgers
+  University, §2.2, Lemma 3 (the case $`e = 2`).
+* S. A. Stepanov, _On the number of points of a hyperelliptic curve over a finite prime field_,
   Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969).
-* W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach*, Lecture Notes in
+* W. M. Schmidt, _Equations over Finite Fields: An Elementary Approach_, Lecture Notes in
   Mathematics 536, Springer (1976).
 -/
 
@@ -71,8 +77,8 @@ namespace Polynomial
 
 variable {F : Type*} [Field F]
 
-/-- Modulo `(X - a) ^ q`, the sum `∑ᵢ f ^ (i c) · Aᵢ(X, X ^ q)` is `P(f ^ c)` for
-`P = ∑ᵢ Aᵢ(X, a) Tⁱ`. -/
+/-- Modulo $`(X - a)^q`, the sum $`\sum_i f^{i c} \cdot A_i(X, X^q)` is $`P(f^c)` for
+$`P = \sum_i A_i(X, a) T^i`. -/
 private theorem dvd_eval_sub_sum {e : ℕ} (a : F) (f : F[X]) (c : ℕ) (A : Fin e → F[X][X]) :
     (X - C a) ^ Nat.card F ∣ (∑ i : Fin e, monomial (i : ℕ) ((A i).eval (C a))).eval (f ^ c) -
       ∑ i : Fin e, f ^ ((i : ℕ) * c) * (A i).eval (X ^ Nat.card F) := by
@@ -81,9 +87,11 @@ private theorem dvd_eval_sub_sum {e : ℕ} (a : F) (f : F[X]) (c : ℕ) (A : Fin
   rw [pow_mul', mul_comm, ← mul_sub]
   exact dvd_mul_of_dvd_right (dvd_sub_comm.1 (X_sub_C_pow_natCard_dvd_eval_sub_eval a (A i))) _
 
-/-- If `(X - a) ^ q` divides `Q(f ^ (q - 1))`, where `deg Q < e` and the coefficients of `Q` have
-degree at most `E` with `E + (e - 1) deg f < q`, then `Q(f(a) / f) = 0` in the fraction field. For
-`f = 0` the point is `0`, and `(X - a) ^ q` divides `Q(0)`, of degree at most `E < q`. -/
+/-- If $`(X - a)^q` divides $`Q(f^{q - 1})`, where $`\deg Q < e` and the coefficients of {lean}`Q`
+have degree at most {lean}`E` with $`E + (e - 1) \deg f < q`, then $`Q(f(a) / f) = 0` in the
+fraction field. For $`f = 0` the point is $`0`, and $`(X - a)^q` divides $`Q(0)`, of degree at most
+$`E < q`.
+-/
 private theorem aeval_div_eq_zero_of_dvd {e E : ℕ} {f : F[X]} {a : F}
     {Q : F[X][X]} (hQdeg : Q.natDegree < e) (hQcd : ∀ j, (Q.coeff j).natDegree ≤ E)
     (hE : E + (e - 1) * f.natDegree < Nat.card F)
@@ -127,8 +135,9 @@ private theorem aeval_div_eq_zero_of_dvd {e E : ℕ} {f : F[X]} {a : F}
   rw [mul_div_cancel₀ _ hfK, eval₂_at_apply, hG0, map_zero, eq_comm, ← aeval_def] at h
   exact (mul_eq_zero.1 h).resolve_left (pow_ne_zero _ hfK)
 
-/-- For `P` of degree `< e` whose coefficients have degree at most `D`, the norm
-`∏_{k < e} P(ζᵏ T)` is `Q(Tᵉ)` with `deg Q < e` and coefficients of degree at most `e D`. -/
+/-- For {lean}`P` of degree $`< e` whose coefficients have degree at most {lean}`D`, the norm
+$`\prod_{k < e} P(\zeta^k T)` is $`Q(T^e)` with $`\deg Q < e` and coefficients of degree at most
+$`e D`. -/
 private theorem exists_prod_comp_eq_expand {e D : ℕ} {ζ : F}
     (hζ : IsPrimitiveRoot ζ e) {P : F[X][X]} (hPdeg : P.natDegree < e)
     (hPcd : ∀ j, (P.coeff j).natDegree ≤ D) :
@@ -152,8 +161,8 @@ private theorem exists_prod_comp_eq_expand {e D : ℕ} {ζ : F}
     rw [comp_C_mul_X_coeff]
     exact natDegree_mul_le.trans (by rw [← C_pow, ← C_pow, natDegree_C, add_zero]; exact hPcd _)
 
-/-- If `f(a) ≠ 0` and `∑ᵢ f ^ (i c) · Aᵢ(X, X ^ q) = 0` under the degree bound of
-`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`, then every `Aᵢ` vanishes at `Y = a`. -/
+/-- If $`f(a) \ne 0` and $`\sum_i f^{i c} \cdot A_i(X, X^q) = 0` under the degree bound of
+{forward}`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`, then every $`A_i` vanishes at $`Y = a`. -/
 private theorem eval_C_eq_zero_of_sum_pow_mul_eval_X_pow_eq_zero {e D : ℕ}
     (he : e ∣ Nat.card F - 1) {f : F[X]} {a : F} (hfa : f.eval a ≠ 0)
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ e → f ≠ C b * h ^ ℓ)
@@ -205,9 +214,9 @@ private theorem eval_C_eq_zero_of_sum_pow_mul_eval_X_pow_eq_zero {e D : ℕ}
   rw [hP0, coeff_zero] at h₀
   exact h₀.symm
 
-/-- The case `f ≠ 0` of `Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`, for `a` with `f(a) ≠ 0`.
-Every `Aᵢ` vanishes at `Y = a`, so `Aᵢ = (Y - a) A'ᵢ`, and the `A'ᵢ` satisfy the same hypotheses
-with a smaller sum of degrees in `Y`. -/
+/-- The case $`f \ne 0` of {forward}`Polynomial.sum_pow_mul_eval_X_pow_eq_zero_iff`, for {lean}`a`
+with $`f(a) \ne 0`. Every $`A_i` vanishes at $`Y = a`, so $`A_i = (Y - a) A'_i`, and the $`A'_i`
+satisfy the same hypotheses with a smaller sum of degrees in $`Y`. -/
 private theorem forall_eq_zero_of_sum_pow_mul_eval_X_pow_eq_zero {e D : ℕ}
     (he : e ∣ Nat.card F - 1) {f : F[X]} {a : F} (hfa : f.eval a ≠ 0)
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ e → f ≠ C b * h ^ ℓ)
@@ -252,12 +261,13 @@ private theorem forall_eq_zero_of_sum_pow_mul_eval_X_pow_eq_zero {e D : ℕ}
     intro i
     rw [hAA' i, h' i, mul_zero]
 
-/-- **Stepanov's auxiliary polynomial is nonzero.** Let `F` be a finite field with `q` elements,
-`e ∣ q - 1` and `c = (q - 1) / e`, and let `f` not be of the form `C b * hˡ` for any `ℓ > 1`
-dividing `e`. If the coefficients of `A₀, …, A_{e-1} ∈ F[X][Y]` have degree at most `D` in `X`, with
-`e D + (e - 1) deg f < q`, then `∑ᵢ f ^ (i c) · Aᵢ(X, X ^ q) = 0` if and only if every `Aᵢ` is
-zero. The statement does not assume that `F` is finite: over an infinite field `Nat.card F = 0`,
-and the degree bound does not hold. -/
+/-- *Stepanov's auxiliary polynomial is nonzero.* Let {lean}`F` be a finite field with $`q`
+elements, $`e \mid q - 1` and $`c = (q - 1) / e`, and let {lean}`f` not be of the form
+$`C(b) \cdot h^l` for any $`\mathcal{l} > 1` dividing {lean}`e`. If the coefficients of
+$`A_0, \ldots, A_{e-1} \in F[X][Y]` have degree at most {lean}`D` in {name}`X`, with
+$`e D + (e - 1) \deg f < q`, then $`\sum_i f^{i c} \cdot A_i(X, X^q) = 0` if and only if every
+$`A_i` is zero. The statement does not assume that {lean}`F` is finite: over an infinite field
+{lean}`Nat.card F = 0`, and the degree bound does not hold. -/
 theorem sum_pow_mul_eval_X_pow_eq_zero_iff {e D : ℕ} (he : e ∣ Nat.card F - 1) {f : F[X]}
     (hf : ∀ (b : F) (h : F[X]) (ℓ : ℕ), 1 < ℓ → ℓ ∣ e → f ≠ C b * h ^ ℓ)
     {A : Fin e → F[X][X]} (hA : ∀ i j, ((A i).coeff j).natDegree ≤ D)

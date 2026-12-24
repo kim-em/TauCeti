@@ -8,60 +8,67 @@ module
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Fibre
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally ramified places, and the Eisenstein criterion
 
-Let `F' / k'` be a finite extension of the field extension `F / k`. A place `P'` of `F' / k'` is
-**totally ramified** over `F` when its ramification index is as large as the fundamental
-inequality allows, `e(P' ∣ P) = [F' : F]`. The inequality then forces the rest of the picture:
-the relative degree is `1` and `P'` is the *only* place of `F'` lying over `P`, which is
-Stichtenoth's Definition 3.1.13 read at `P`.
+Let $`F' / k'` be a finite extension of the field extension $`F / k`. A place $`P'` of $`F' / k'` is
+*totally ramified* over $`F` when its ramification index is as large as the fundamental
+inequality allows, $`e(P' \mid P) = [F' : F]`. The inequality then forces the rest of the picture:
+the relative degree is $`1` and $`P'` is the _only_ place of $`F'` lying over $`P`, which is
+Stichtenoth's Definition 3.1.13 read at $`P`.
 
-The criterion that produces totally ramified places is Eisenstein's. Call `φ ∈ F[X]`
-*Eisenstein at a place `P` of `F / k`* when its leading coefficient is a unit of `𝒪_P`, every
-coefficient below the leading one vanishes at `P`, and the constant coefficient vanishes to
-order exactly one — the three conditions of Mathlib's `Polynomial.IsEisensteinAt` at the maximal
-ideal of `𝒪_P`, read off the order function so that a polynomial over `F` may be tested. If `y`
-generates `F'` over `F` and its minimal polynomial is Eisenstein at `P`, then every place `P'`
-of `F'` over `P` is totally ramified and `y` is a prime element at `P'`.
+The criterion that produces totally ramified places is Eisenstein's. Call $`\varphi \in F[X]`
+_Eisenstein at a place $`P` of $`F / k`_ when its leading coefficient is a unit of $`\mathcal{O}_P`,
+every coefficient below the leading one vanishes at $`P`, and the constant coefficient vanishes to
+order exactly one — the three conditions of Mathlib's {name}`Polynomial.IsEisensteinAt` at the
+maximal ideal of $`\mathcal{O}_P`, read off the order function so that a polynomial over $`F` may be
+tested. If $`y` generates $`F'` over $`F` and its minimal polynomial is Eisenstein at $`P`, then
+every place $`P'` of $`F'` over $`P` is totally ramified and $`y` is a prime element at $`P'`.
 
 The proof is the Newton-polygon computation, run with the strict triangle inequality. Write
-`n = deg φ`, `e = e(P' ∣ P)` and `m = ord_{P'} y`, and expand `0 = φ(y)` as the sum of its
-`n + 1` terms. The term of index `i < n` has order at least `e + i·m` because its coefficient
-vanishes at `P`, the term of index `0` has order exactly `e`, and the leading term has order
-`n·m`. If any one of the terms had order strictly smaller than all the others, the strict
-triangle inequality would make the sum nonzero; so neither the leading term nor the constant
-term can dominate, and comparing the two possibilities gives `n·m = e` — first for `m ≤ 0`,
-where the leading term would dominate, and then for the two ways `n·m` and `e` could differ.
-Since `e ≤ [F' : F] = n` and `m ≥ 1`, this forces `e = n` and `m = 1`.
+$`n = \deg \varphi`, $`e = e(P' \mid P)` and $`m = \operatorname{ord}_{P'} y`, and expand
+$`0 = \varphi(y)` as the sum of its $`n + 1` terms. The term of index $`i < n` has order at least
+$`e + i\cdot m` because its coefficient vanishes at $`P`, the term of index $`0` has order exactly
+$`e`, and the leading term has order $`n\cdot m`. If any one of the terms had order strictly smaller
+than all the others, the strict triangle inequality would make the sum nonzero; so neither the
+leading term nor the constant term can dominate, and comparing the two possibilities gives
+$`n\cdot m = e` — first for $`m \le 0`, where the leading term would dominate, and then for the two
+ways $`n\cdot m` and $`e` could differ. Since $`e \le [F' : F] = n` and $`m \ge 1`, this forces
+$`e = n` and $`m = 1`.
 
 ## Main definitions
 
-* `TauCeti.Place.IsTotallyRamified`: `e(P' ∣ P) = [F' : F]` (Stichtenoth, Definition 3.1.13).
-* `TauCeti.Place.IsEisensteinAt`: a polynomial over `F` is Eisenstein at a place of `F / k`.
+* {forward}`TauCeti.Place.IsTotallyRamified`: $`e(P' \mid P) = [F' : F]` (Stichtenoth, Definition
+  3.1.13).
+* {forward}`TauCeti.Place.IsEisensteinAt`: a polynomial over $`F` is Eisenstein at a place of
+  $`F / k`.
 
 ## Main results
 
-* `TauCeti.Place.relativeDegree_eq_one_of_isTotallyRamified` and
-  `TauCeti.Place.eq_of_isTotallyRamified`: a totally ramified place has relative degree `1` and
-  is the only place lying over the place below it, packaged as
-  `TauCeti.Place.setOf_restrict_eq_eq_singleton_of_isTotallyRamified`.
-* `TauCeti.Place.adjoin_eq_top_of_isTotallyRamified_of_ord_eq_one`: every uniformizer at a
+* {forward}`TauCeti.Place.relativeDegree_eq_one_of_isTotallyRamified` and
+  {forward}`TauCeti.Place.eq_of_isTotallyRamified`: a totally ramified place has relative degree
+  $`1` and is the only place lying over the place below it, packaged as
+  {forward}`TauCeti.Place.setOf_restrict_eq_eq_singleton_of_isTotallyRamified`.
+* {forward}`TauCeti.Place.adjoin_eq_top_of_isTotallyRamified_of_ord_eq_one`: every uniformizer at a
   totally ramified place generates the field extension.
-* `TauCeti.Place.IsEisensteinAt.natDegree_pos`: an Eisenstein polynomial has positive degree.
-* `TauCeti.Place.natDegree_mul_ord_eq_ramificationIdx`: the order of a root of an Eisenstein
-  polynomial, `n · ord_{P'} y = e(P' ∣ P)`.
-* `TauCeti.Place.isTotallyRamified_of_isEisensteinAt` and
-  `TauCeti.Place.ord_eq_one_of_isEisensteinAt`: **the Eisenstein criterion** (Stichtenoth,
+* {forward}`TauCeti.Place.IsEisensteinAt.natDegree_pos`: an Eisenstein polynomial has positive
+  degree.
+* {forward}`TauCeti.Place.natDegree_mul_ord_eq_ramificationIdx`: the order of a root of an
+  Eisenstein polynomial, $`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P)`.
+* {forward}`TauCeti.Place.isTotallyRamified_of_isEisensteinAt` and
+  {forward}`TauCeti.Place.ord_eq_one_of_isEisensteinAt`: *the Eisenstein criterion* (Stichtenoth,
   Proposition 3.1.15).
-* `TauCeti.Place.isEisensteinAt_map`: a polynomial over `𝒪_P` that is Eisenstein at the maximal
-  ideal of `𝒪_P` in the sense of Mathlib's `Polynomial.IsEisensteinAt` is Eisenstein at `P` in
-  the sense used here.
+* {forward}`TauCeti.Place.isEisensteinAt_map`: a polynomial over $`\mathcal{O}_P` that is Eisenstein
+  at the maximal ideal of $`\mathcal{O}_P` in the sense of Mathlib's
+  {name}`Polynomial.IsEisensteinAt` is Eisenstein at $`P` in the sense used here.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section III.1.
 -/
 
@@ -85,12 +92,13 @@ section TotallyRamified
 
 variable (F)
 
-/-- A place `P'` of `F' / k'` is **totally ramified** over `F` when its ramification index is
-the full degree `[F' : F]`. By the fundamental inequality this is the largest value the
-ramification index can take, and it forces the relative degree to be `1`
-(`TauCeti.Place.relativeDegree_eq_one_of_isTotallyRamified`) and `P'` to be the only place of
-`F'` over the place of `F` below it (`TauCeti.Place.eq_of_isTotallyRamified`): the situation
-Stichtenoth's Definition 3.1.13 calls total ramification of that place of `F`. -/
+/-- A place {lean}`P'` of $`F' / k'` is *totally ramified* over {lean}`F` when its ramification
+index is the full degree $`[F' : F]`. By the fundamental inequality this is the largest value the
+ramification index can take, and it forces the relative degree to be $`1`
+({forward}`TauCeti.Place.relativeDegree_eq_one_of_isTotallyRamified`) and {lean}`P'` to be the only
+place of {lean}`F'` over the place of {lean}`F` below it
+({forward}`TauCeti.Place.eq_of_isTotallyRamified`): the situation Stichtenoth's Definition 3.1.13
+calls total ramification of that place of {lean}`F`. -/
 def IsTotallyRamified (P' : Place k' F') : Prop :=
   ramificationIdx F P' = Module.finrank F F'
 
@@ -101,7 +109,7 @@ theorem isTotallyRamified_iff {P' : Place k' F'} :
 
 variable (k) [FiniteDimensional F F']
 
-/-- **A totally ramified place has relative degree one**: the fundamental inequality has no room
+/-- *A totally ramified place has relative degree one*: the fundamental inequality has no room
 left for a residue field extension. -/
 @[simp]
 theorem relativeDegree_eq_one_of_isTotallyRamified {P' : Place k' F'}
@@ -112,8 +120,8 @@ theorem relativeDegree_eq_one_of_isTotallyRamified {P' : Place k' F'}
   have h1 := one_le_relativeDegree k F P'
   nlinarith
 
-/-- **A totally ramified place is the only place over the place below it**: a second place in
-the fibre would contribute at least `1` more to the fundamental inequality. -/
+/-- *A totally ramified place is the only place over the place below it*: a second place in
+the fibre would contribute at least $`1` more to the fundamental inequality. -/
 theorem eq_of_isTotallyRamified {P' Q' : Place k' F'} (h : IsTotallyRamified F P')
     (hQ : Q'.restrict k F = P'.restrict k F) : Q' = P' := by
   classical
@@ -131,7 +139,7 @@ theorem eq_of_isTotallyRamified {P' Q' : Place k' F'} (h : IsTotallyRamified F P
   have h3 := one_le_relativeDegree k F Q'
   nlinarith
 
-/-- The fibre of `TauCeti.Place.restrict` over the place below a totally ramified place is a
+/-- The fibre of {name}`TauCeti.Place.restrict` over the place below a totally ramified place is a
 single point. -/
 @[simp]
 theorem setOf_restrict_eq_eq_singleton_of_isTotallyRamified {P' : Place k' F'}
@@ -140,7 +148,7 @@ theorem setOf_restrict_eq_eq_singleton_of_isTotallyRamified {P' : Place k' F'}
   Set.eq_singleton_iff_unique_mem.mpr ⟨rfl, fun _ hQ => eq_of_isTotallyRamified k F h hQ⟩
 
 /-- A uniformizer at a totally ramified place generates the field extension.  Its first
-`e(P' | P) = [F' : F]` powers are linearly independent, hence form a basis. -/
+$`e(P' \mid P) = [F' : F]` powers are linearly independent, hence form a basis. -/
 theorem adjoin_eq_top_of_isTotallyRamified_of_ord_eq_one {P' : Place k' F'} {t : F'}
     (h : IsTotallyRamified F P') (ht : P'.ord t = 1) : F⟮t⟯ = ⊤ := by
   classical
@@ -168,23 +176,25 @@ end TotallyRamified
 
 section Eisenstein
 
-/-- A polynomial over `F` is **Eisenstein at a place `P` of `F / k`** when its leading
-coefficient is a unit of `𝒪_P`, every coefficient below the leading one vanishes at `P`, and the
-constant coefficient vanishes to order exactly one. For a polynomial with coefficients in `𝒪_P`
-these are the three conditions of Mathlib's `Polynomial.IsEisensteinAt` at the maximal ideal of
-`𝒪_P`; see `TauCeti.Place.isEisensteinAt_map`. The conditions are stated through the valuation
-and the order function rather than through membership in the maximal ideal, so that a polynomial
-over `F` — for instance a minimal polynomial — may be tested directly; the junk value
-`ord_P 0 = 0` is avoided by using the valuation in the condition that admits zero coefficients. -/
+/-- A polynomial over {lean}`F` is *Eisenstein at a place {lean}`P` of $`F / k`* when its leading
+coefficient is a unit of $`\mathcal{O}_P`, every coefficient below the leading one vanishes at
+{lean}`P`, and the constant coefficient vanishes to order exactly one. For a polynomial with
+coefficients in $`\mathcal{O}_P` these are the three conditions of Mathlib's
+{name}`Polynomial.IsEisensteinAt` at the maximal ideal of $`\mathcal{O}_P`; see
+{forward}`TauCeti.Place.isEisensteinAt_map`. The conditions are stated through the valuation and the
+order function rather than through membership in the maximal ideal, so that a polynomial over
+{lean}`F` — for instance a minimal polynomial — may be tested directly; the junk value
+$`\operatorname{ord}_P 0 = 0` is avoided by using the valuation in the condition that admits zero
+coefficients. -/
 structure IsEisensteinAt (P : Place k F) (φ : F[X]) : Prop where
-  /-- The leading coefficient is a unit of `𝒪_P`; monic polynomials qualify. -/
+  /-- The leading coefficient is a unit of $`\mathcal{O}_P`; monic polynomials qualify. -/
   ord_leadingCoeff : P.ord φ.leadingCoeff = 0
-  /-- Every coefficient below the leading one lies in the maximal ideal of `𝒪_P`. -/
+  /-- Every coefficient below the leading one lies in the maximal ideal of $`\mathcal{O}_P`. -/
   valuation_coeff_lt_one : ∀ i < φ.natDegree, P.valuation (φ.coeff i) < 1
   /-- The constant coefficient vanishes to order exactly one. -/
   ord_coeff_zero : P.ord (φ.coeff 0) = 1
 
-/-- An Eisenstein polynomial has positive degree: in degree zero the leading coefficient *is*
+/-- An Eisenstein polynomial has positive degree: in degree zero the leading coefficient _is_
 the constant coefficient, and the two order conditions contradict each other. -/
 theorem IsEisensteinAt.natDegree_pos {P : Place k F} {φ : F[X]} (h : P.IsEisensteinAt φ) :
     0 < φ.natDegree := by
@@ -194,8 +204,9 @@ theorem IsEisensteinAt.natDegree_pos {P : Place k F} {φ : F[X]} (h : P.IsEisens
     exact absurd hl (by decide)
   · exact h0
 
-/-- An element of `𝒪_P` of order at least two lies in the square of the maximal ideal: a prime
-element `t` for `P` factors it as `t · t · u` with `u ∈ 𝒪_P`. -/
+/-- An element of $`\mathcal{O}_P` of order at least two lies in the square of the maximal ideal: a
+prime element {lean}`t` for {lean}`P` factors it as $`t \cdot t \cdot u` with
+$`u \in \mathcal{O}_P`. -/
 private theorem mem_maximalIdeal_sq_of_two_le_ord (P : Place k F) {f : P.integers}
     (h : 2 ≤ P.ord (f : F)) : f ∈ IsLocalRing.maximalIdeal P.integers ^ 2 := by
   rcases eq_or_ne (f : F) 0 with hf0 | hf0
@@ -223,12 +234,13 @@ private theorem mem_maximalIdeal_sq_of_two_le_ord (P : Place k F) {f : P.integer
   rw [hfeq, pow_two]
   exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_mul hmem hmem)
 
-/-- **Mathlib's Eisenstein condition is this one**: a polynomial over `𝒪_P` of positive degree
-which is Eisenstein at the maximal ideal of `𝒪_P` in the sense of `Polynomial.IsEisensteinAt`
-becomes, read in `F[X]`, a polynomial Eisenstein at `P`. No monicity is needed: the
-`Polynomial.IsEisensteinAt.leading` field already puts the leading coefficient outside the
-maximal ideal, hence makes it a unit of `𝒪_P`. The `Polynomial.IsEisensteinAt.notMem` field is
-what pins the order of the constant coefficient down to exactly one. -/
+/-- *Mathlib's Eisenstein condition is this one*: a polynomial over $`\mathcal{O}_P` of positive
+degree which is Eisenstein at the maximal ideal of $`\mathcal{O}_P` in the sense of
+{name}`Polynomial.IsEisensteinAt` becomes, read in $`F[X]`, a polynomial Eisenstein at {lean}`P`. No
+monicity is needed: the {name}`Polynomial.IsEisensteinAt.leading` field already puts the leading
+coefficient outside the maximal ideal, hence makes it a unit of $`\mathcal{O}_P`. The
+{name}`Polynomial.IsEisensteinAt.notMem` field is what pins the order of the constant coefficient
+down to exactly one. -/
 theorem isEisensteinAt_map (P : Place k F) {ψ : Polynomial P.integers}
     (hdeg : 0 < ψ.natDegree) (h : ψ.IsEisensteinAt (IsLocalRing.maximalIdeal P.integers)) :
     P.IsEisensteinAt (ψ.map (algebraMap P.integers F)) := by
@@ -264,8 +276,9 @@ theorem isEisensteinAt_map (P : Place k F) {ψ : Polynomial P.integers}
 
 variable {P' : Place k' F'}
 
-/-- Comparison of valuations from a comparison of orders, with the junk value `ord_P 0 = 0`
-guarded: the zero element has valuation `0`, below the valuation of any nonzero element. -/
+/-- Comparison of valuations from a comparison of orders, with the junk value
+$`\operatorname{ord}_P 0 = 0` guarded: the zero element has valuation $`0`, below the valuation of
+any nonzero element. -/
 private theorem valuation_lt_of_ord_lt {a b : F'} (hb : b ≠ 0)
     (h : a ≠ 0 → P'.ord b < P'.ord a) : P'.valuation a < P'.valuation b := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -275,7 +288,7 @@ private theorem valuation_lt_of_ord_lt {a b : F'} (hb : b ≠ 0)
     have := h ha
     omega
 
-/-- **The strict triangle inequality for a finite sum**: a sum with a strictly dominant term is
+/-- *The strict triangle inequality for a finite sum*: a sum with a strictly dominant term is
 nonzero. -/
 private theorem sum_ne_zero_of_forall_valuation_lt (Q' : Place k' F') {ι : Type*} {s : Finset ι}
     {T : ι → F'} {j : ι} (hj : j ∈ s) (hTj : T j ≠ 0)
@@ -289,9 +302,10 @@ private theorem sum_ne_zero_of_forall_valuation_lt (Q' : Place k' F') {ι : Type
   rw [hsum, map_zero] at hval
   exact (Q'.valuation.ne_zero_iff.mpr hTj) hval.symm
 
-/-- **A strictly dominant term of a vanishing sum cannot exist**: if `y ≠ 0` is a root of
-`φ ∈ F[X]` and some term `c_j y ^ j` with `c_j ≠ 0` has strictly smaller order at `P'` than every
-other term of nonzero coefficient, the strict triangle inequality is contradicted. -/
+/-- *A strictly dominant term of a vanishing sum cannot exist*: if $`y \ne 0` is a root of
+$`\varphi \in F[X]` and some term $`c_j y^j` with $`c_j \ne 0` has strictly smaller order at
+{lean}`P'` than every other term of nonzero coefficient, the strict triangle inequality is
+contradicted. -/
 private theorem false_of_ord_term_lt {φ : F[X]} {y : F'} (hy : aeval y φ = 0) (hy0 : y ≠ 0)
     {j : ℕ} (hj : j ≤ φ.natDegree) (hcj : φ.coeff j ≠ 0)
     (h : ∀ i ≤ φ.natDegree, i ≠ j → φ.coeff i ≠ 0 →
@@ -312,8 +326,8 @@ section Integral
 
 variable (k F) [Algebra.IsIntegral F F']
 
-/-- For a polynomial Eisenstein at the place below `P'`, a lower-order term `c_i y ^ i` with
-`c_i ≠ 0` has order at least `e(P' ∣ P) + i · ord_{P'} y`. -/
+/-- For a polynomial Eisenstein at the place below {lean}`P'`, a lower-order term $`c_i y^i` with
+$`c_i \ne 0` has order at least $`e(P' \mid P) + i \cdot \operatorname{ord}_{P'} y`. -/
 private theorem ramificationIdx_add_mul_ord_le_ord_term {φ : F[X]}
     (hφ : (P'.restrict k F).IsEisensteinAt φ) {y : F'} (hy0 : y ≠ 0) {i : ℕ}
     (hi : i < φ.natDegree) (hci : φ.coeff i ≠ 0) :
@@ -326,10 +340,10 @@ private theorem ramificationIdx_add_mul_ord_le_ord_term {φ : F[X]}
   rw [ord_algebraMap_mul_pow k F P' hy0 hci]
   linarith
 
-/-- **The order of a root of an Eisenstein polynomial** (Stichtenoth, Proposition 3.1.15): if
-`φ ∈ F[X]` of degree `n` is Eisenstein at the place of `F / k` below `P'`, then a root `y ∈ F'`
-of `φ` satisfies `n · ord_{P'} y = e(P' ∣ P)`. In particular `n` divides the ramification index,
-which is the whole content of the criterion. -/
+/-- *The order of a root of an Eisenstein polynomial* (Stichtenoth, Proposition 3.1.15): if
+$`\varphi \in F[X]` of degree $`n` is Eisenstein at the place of $`F / k` below {lean}`P'`, then a
+root $`y \in F'` of {lean}`φ` satisfies $`n \cdot \operatorname{ord}_{P'} y = e(P' \mid P)`. In
+particular $`n` divides the ramification index, which is the whole content of the criterion. -/
 theorem natDegree_mul_ord_eq_ramificationIdx {φ : F[X]}
     (hφ : (P'.restrict k F).IsEisensteinAt φ)
     {y : F'} (hy : aeval y φ = 0) :
@@ -411,19 +425,19 @@ private theorem ramificationIdx_eq_and_ord_eq_one {y : F'}
     rw [hfr, ← hkey, hm, mul_one]
   exact_mod_cast this
 
-/-- **The Eisenstein criterion** (Stichtenoth, Proposition 3.1.15): if `F' = F(y)` and the
-minimal polynomial of `y` over `F` is Eisenstein at the place of `F / k` below `P'`, then `P'`
-is totally ramified over `F`. Together with
-`TauCeti.Place.setOf_restrict_eq_eq_singleton_of_isTotallyRamified` this says that the place
-below `P'` is totally ramified in `F' / F`: it has exactly one extension, of ramification index
-`[F' : F]` and relative degree `1`. -/
+/-- *The Eisenstein criterion* (Stichtenoth, Proposition 3.1.15): if $`F' = F(y)` and the minimal
+polynomial of {lean}`y` over {lean}`F` is Eisenstein at the place of $`F / k` below {lean}`P'`, then
+{lean}`P'` is totally ramified over {lean}`F`. Together with
+{name}`TauCeti.Place.setOf_restrict_eq_eq_singleton_of_isTotallyRamified` this says that the place
+below {lean}`P'` is totally ramified in $`F' / F`: it has exactly one extension, of ramification
+index $`[F' : F]` and relative degree $`1`. -/
 theorem isTotallyRamified_of_isEisensteinAt {y : F'}
     (htop : IntermediateField.adjoin F {y} = ⊤)
     (hφ : (P'.restrict k F).IsEisensteinAt (minpoly F y)) :
     IsTotallyRamified F P' :=
   (ramificationIdx_eq_and_ord_eq_one k F htop hφ).1
 
-/-- **A generator with an Eisenstein minimal polynomial is a prime element** (Stichtenoth,
+/-- *A generator with an Eisenstein minimal polynomial is a prime element* (Stichtenoth,
 Proposition 3.1.15). -/
 theorem ord_eq_one_of_isEisensteinAt {y : F'}
     (htop : IntermediateField.adjoin F {y} = ⊤)

@@ -9,37 +9,41 @@ public import TauCeti.FieldTheory.FunctionField.Divisor.TameReciprocity.RatFunc
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Norm
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.FieldTheory.RatFunc.Transcendental
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil reciprocity for the tame symbol: functions with disjoint divisors
 
-Let `K / k` be an algebraic function field and `f, g ∈ Kˣ` such that at every place one of `f`
-and `g` is a unit. This file proves **Weil reciprocity for the tame symbol** for such `f` and `g`,
+Let $`K / k` be an algebraic function field and $`f, g \in K^x` such that at every place one of $`f`
+and $`g` is a unit. This file proves *Weil reciprocity for the tame symbol* for such $`f` and $`g`,
 
-`∏_P N_{k(P)/k} (tameValue P f g) = 1`.
+$`\prod_P N_{k(P)/k}(\operatorname{tameValue}(P, f, g)) = 1`.
 
-For `g` transcendental over `k`, `K` is a finite extension of the rational function field
-`k(g) = k(X)`, with `X ↦ g` (`TauCeti.ratFuncAlgebraOfTranscendental`). Grouping the places of
-`K` by the place `Q` of `k(X)` below them, the projection formula for tame values
-`TauCeti.Place.normUnits_tameValue_normUnits` collapses each group to the single factor
-`N_{k(Q)/k} (tameValue Q (N_{K/k(X)} f) X)`: this is where disjointness is used, since above each
-`Q` one of `f` and `g` must be a unit. The product of these factors over the places of `k(X)` is
-`1` by Weil reciprocity on the rational function field
-(`TauCeti.Place.finprod_normUnits_tameValue_ratFunc`). If `g` is algebraic over `k` and `f` is
-not, the same argument applies to `g` and `f`, swapped; if both are algebraic, every factor is `1`.
+For $`g` transcendental over $`k`, $`K` is a finite extension of the rational function field
+$`k(g) = k(X)`, with $`X \mapsto g` ({name}`TauCeti.ratFuncAlgebraOfTranscendental`). Grouping the
+places of $`K` by the place $`Q` of $`k(X)` below them, the projection formula for tame values
+{name}`TauCeti.Place.normUnits_tameValue_normUnits` collapses each group to the single factor
+$`N_{k(Q)/k}(\operatorname{tameValue}(Q, N_{K/k(X)}(f), X))`: this is where disjointness is used,
+since above each $`Q` one of $`f` and $`g` must be a unit. The product of these factors over the
+places of $`k(X)` is $`1` by Weil reciprocity on the rational function field
+({name}`TauCeti.Place.finprod_normUnits_tameValue_ratFunc`). If $`g` is algebraic over $`k` and $`f`
+is not, the same argument applies to $`g` and $`f`, swapped; if both are algebraic, every factor is
+$`1`.
 
-The classical form of the theorem, `f(div g) = g(div f)`, is
-`TauCeti.Divisor.eval_principal_comm`.
+The classical form of the theorem, $`f(\operatorname{div}(g)) = g(\operatorname{div}(f))`, is
+{name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.WeilReciprocity")}`TauCeti.Divisor.eval_principal_comm`.
 
 ## Main results
 
-* `TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`: Weil reciprocity for the tame
-  symbol when one of the two functions is a unit at each place.
+* {forward}`TauCeti.Place.finprod_normUnits_tameValue_eq_one_of_disjoint`: Weil reciprocity for the
+  tame symbol when one of the two functions is a unit at each place.
 
 ## References
 
-* C. Weibel, *The K-book*, Weil Reciprocity Formula III.6.5.3.
-* J. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009,
+* C. Weibel, _The K-book_, Weil Reciprocity Formula III.6.5.3.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., GTM 106, Springer, 2009,
   Exercise 2.11.
 -/
 
@@ -50,7 +54,7 @@ namespace TauCeti.Place
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 /-- Weil reciprocity for disjoint divisors when the second function is transcendental: the
-product is taken through the norm to `k(X)`, `X ↦ g`, place by place of `k(X)`. -/
+product is taken through the norm to $`k(X)`, $`X \mapsto g`, place by place of $`k(X)`. -/
 private theorem finprod_normUnits_tameValue_eq_one_of_transcendental (hK : IsFunctionField k K)
     {f g : Kˣ} (hg : Transcendental k (g : K))
     (h : ∀ P : Place k K, P.ord (f : K) = 0 ∨ P.ord (g : K) = 0) :
@@ -73,10 +77,10 @@ private theorem finprod_normUnits_tameValue_eq_one_of_transcendental (hK : IsFun
     (f := fun P : Place k K ↦ Algebra.normUnits k (P.tameValue f g)) _).trans
     (finprod_mem_eq_finite_toFinset_prod _ hfin)
 
-/-- **Weil reciprocity for the tame symbol, disjoint case** (Weibel, *K-book*, III.6.5.3): on an
-algebraic function field `K / k`, if `f, g ∈ Kˣ` are such that at every place one of them is a
-unit, then `∏_P N_{k(P)/k} (tameValue P f g) = 1`. Only finitely many factors differ from `1`
-(`TauCeti.Place.finite_mulSupport_normUnits_tameValue`). -/
+/-- *Weil reciprocity for the tame symbol, disjoint case* (Weibel, _K-book_, III.6.5.3): on an
+algebraic function field $`K / k`, if $`f, g \in K^x` are such that at every place one of them is a
+unit, then $`\prod_P N_{k(P)/k}(\operatorname{tameValue}(P, f, g)) = 1`. Only finitely many factors
+differ from $`1` ({name}`TauCeti.Place.finite_mulSupport_normUnits_tameValue`). -/
 theorem finprod_normUnits_tameValue_eq_one_of_disjoint (hK : IsFunctionField k K) {f g : Kˣ}
     (h : ∀ P : Place k K, P.ord (f : K) = 0 ∨ P.ord (g : K) = 0) :
     ∏ᶠ P : Place k K, Algebra.normUnits k (P.tameValue f g) = 1 := by

@@ -12,42 +12,46 @@ public import TauCeti.RingTheory.Valuation.Discrete.Frobenius
 import TauCeti.FieldTheory.Frobenius.Range
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Transcendental
 import TauCeti.RingTheory.Kaehler.PBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius and separating elements of a function field
 
 This file proves the fixed-parameter part of Stichtenoth's separable-generation criterion.  For a
-one-variable function field `F / k` over a perfect field of exponential characteristic `p`, an
-element outside the subfield `F^p` of Frobenius powers is separating.  Consequently, a place at
-which the order of `x` is not divisible by `p` certifies that `x` is separating.
+one-variable function field $`F / k` over a perfect field of exponential characteristic $`p`, an
+element outside the subfield $`F^p` of Frobenius powers is separating.  Consequently, a place at
+which the order of $`x` is not divisible by $`p` certifies that $`x` is separating.
 
-A separating parameter exists over a perfect field, which makes the Kähler differentials `Ω[F⁄k]`
-one-dimensional; in positive characteristic, the finiteness criterion
-`TauCeti.finiteDimensional_kaehlerDifferential_iff` and the degree–dimension formula
-`TauCeti.finrank_fieldRange_frobenius_eq_pow_finrank_kaehlerDifferential` then give
-`[F : F^p] = p`. Combined with `TauCeti.D_eq_zero_iff_mem_fieldRange_frobenius` for the kernel
-identification `ker (D k F) = F^p` and the differential separability criterion, this characterizes
-separating elements in positive characteristic as the elements outside `F^p`.
+A separating parameter exists over a perfect field, which makes the Kähler differentials
+$`\Omega[F/k]` one-dimensional; in positive characteristic, the finiteness criterion
+{name}`TauCeti.finiteDimensional_kaehlerDifferential_iff` and the degree–dimension formula
+{name}`TauCeti.finrank_fieldRange_frobenius_eq_pow_finrank_kaehlerDifferential` then give
+$`[F : F^p] = p`. Combined with {name}`TauCeti.D_eq_zero_iff_mem_fieldRange_frobenius` for the
+kernel identification $`\ker(D(k, F)) = F^p` and the differential separability criterion, this
+characterizes separating elements in positive characteristic as the elements outside $`F^p`.
 
 ## Main results
 
-* `TauCeti.IsFunctionField.finrank_fieldRange_frobenius`: `[F : F^p] = p`.
-* `TauCeti.IsFunctionField.isSeparable_adjoin_iff_notMem_fieldRange_frobenius`: in prime
-  characteristic `p`, `x` is separating exactly when it lies outside `F^p`.
-* `TauCeti.IsFunctionField.transcendental_and_isSeparable_adjoin_of_notMem_fieldRange_frobenius`:
-  an element outside `F^p` is transcendental and separating.
-* `TauCeti.IsFunctionField.exists_pow_eq_and_adjoin_eq_top_of_finrank_prime_of_not_isSeparable`:
-  an inseparable subextension `F / k(x)` of prime degree has `x = y ^ p` with `F = k(y)`.
-* `TauCeti.IsFunctionField.transcendental_and_isSeparable_adjoin_of_not_dvd_ord`: the
+* {forward}`TauCeti.IsFunctionField.finrank_fieldRange_frobenius`: $`[F : F^p] = p`.
+* {forward}`TauCeti.IsFunctionField.isSeparable_adjoin_iff_notMem_fieldRange_frobenius`: in prime
+  characteristic $`p`, $`x` is separating exactly when it lies outside $`F^p`.
+* {forward}`TauCeti.IsFunctionField.transcendental_and_isSeparable_adjoin_of_notMem_fieldRange_frobenius`:
+  an element outside $`F^p` is transcendental and separating.
+* {forward}`TauCeti.IsFunctionField.exists_pow_eq_and_adjoin_eq_top_of_finrank_prime_of_not_isSeparable`:
+  an inseparable subextension $`F / k(x)` of prime degree has $`x = y^p` with $`F = k(y)`.
+* {forward}`TauCeti.IsFunctionField.transcendental_and_isSeparable_adjoin_of_not_dvd_ord`: the
   valuation-order criterion.
-* `TauCeti.Place.transcendental_and_isSeparable_adjoin_of_not_dvd_ord`: its form for places, in
-  every characteristic: an element whose order at a place is not divisible by the characteristic
-  is separating, and `TauCeti.Place.transcendental_and_isSeparable_adjoin_of_ord_eq_one`: in
-  particular every prime element of a place is separating.
+* {forward}`TauCeti.Place.transcendental_and_isSeparable_adjoin_of_not_dvd_ord`: its form for
+  places, in every characteristic: an element whose order at a place is not divisible by the
+  characteristic is separating, and
+  {forward}`TauCeti.Place.transcendental_and_isSeparable_adjoin_of_ord_eq_one`: in particular every
+  prime element of a place is separating.
 
 ## Reference
 
-H. Stichtenoth, *Algebraic Function Fields and Codes*, second edition, Proposition 3.10.2.
+H. Stichtenoth, _Algebraic Function Fields and Codes_, second edition, Proposition 3.10.2.
 -/
 
 public section
@@ -67,7 +71,7 @@ variable {k : Type u} {F : Type v} [Field k] [Field F] [Algebra k F]
 namespace IsFunctionField
 
 /-- The degree of a one-variable function field over a perfect field over its subfield of
-`p`-th powers is `p`, for any exponential characteristic `p`. -/
+{lean}`p`-th powers is {lean}`p`, for any exponential characteristic {lean}`p`. -/
 theorem finrank_fieldRange_frobenius [PerfectField k] (hF : TauCeti.IsFunctionField k F)
     (p : ℕ) [ExpChar F p] :
     Module.finrank (frobenius F p).fieldRange F = p := by
@@ -90,9 +94,9 @@ theorem finrank_fieldRange_frobenius [PerfectField k] (hF : TauCeti.IsFunctionFi
     rw [finrank_fieldRange_frobenius_eq_pow_finrank_kaehlerDifferential p k F
       (fun c ↦ algebraMap_mem_fieldRange_frobenius_of_perfectRing p c), hdim, pow_one]
 
-/-- **Separating elements are the elements outside `F^p`** (Stichtenoth, Proposition 3.10.2(a)):
-in a one-variable function field over a perfect field of characteristic `p`, `F / k(x)` is
-separable exactly when `x` is not a `p`-th power in `F`. -/
+/-- *Separating elements are the elements outside $`F^p`* (Stichtenoth, Proposition 3.10.2(a)):
+in a one-variable function field over a perfect field of characteristic {lean}`p`, $`F / k(x)` is
+separable exactly when {lean}`x` is not a {lean}`p`-th power in {lean}`F`. -/
 theorem isSeparable_adjoin_iff_notMem_fieldRange_frobenius [PerfectField k]
     (hF : TauCeti.IsFunctionField k F) (p : ℕ) [ExpChar F p] [Fact p.Prime] (x : F) :
     Algebra.IsSeparable k⟮x⟯ F ↔ x ∉ (frobenius F p).fieldRange := by
@@ -102,10 +106,10 @@ theorem isSeparable_adjoin_iff_notMem_fieldRange_frobenius [PerfectField k]
     TauCeti.D_eq_zero_iff_mem_fieldRange_frobenius
       (fun c ↦ algebraMap_mem_fieldRange_frobenius_of_perfectRing p c) x]
 
-/-- **An element outside `F^p` is separating** (Stichtenoth, Proposition 3.10.2(a)): in a
-one-variable function field over a perfect field of exponential characteristic `p`, an element
-that is not a `p`-th power in `F` is transcendental over `k`, and `F / k(x)` is separable. In
-characteristic zero (`p = 1`) the hypothesis `x ∉ F^p` is contradictory. -/
+/-- *An element outside $`F^p` is separating* (Stichtenoth, Proposition 3.10.2(a)): in a
+one-variable function field over a perfect field of exponential characteristic {lean}`p`, an element
+that is not a {lean}`p`-th power in {lean}`F` is transcendental over {lean}`k`, and $`F / k(x)` is
+separable. In characteristic zero ($`p = 1`) the hypothesis $`x \notin F^p` is contradictory. -/
 theorem transcendental_and_isSeparable_adjoin_of_notMem_fieldRange_frobenius [PerfectField k]
     (hF : TauCeti.IsFunctionField k F) (p : ℕ) [ExpChar F p] {x : F}
     (hx : x ∉ (frobenius F p).fieldRange) :
@@ -120,11 +124,11 @@ theorem transcendental_and_isSeparable_adjoin_of_notMem_fieldRange_frobenius [Pe
       (fun c ↦ algebraMap_mem_fieldRange_frobenius_of_perfectRing p c) x).mp h)
     exact ⟨transcendental_of_D_ne_zero hDx, hF.isSeparable_adjoin_iff_D_ne_zero.mpr hDx⟩
 
-/-- **An inseparable subextension of prime degree comes from a `p`-th root.** Over a perfect
-field of exponential characteristic `p`, if `[F : k(x)]` is prime and
-`F / k(x)` is not separable, then `x = y ^ p` for an element `y` that generates `F` over `k`. So
-`F` is then a rational function field, and `[F : k(x)] = p`. In characteristic zero the
-hypotheses are contradictory. -/
+/-- *An inseparable subextension of prime degree comes from a {lean}`p`-th root.* Over a perfect
+field of exponential characteristic {lean}`p`, if $`[F : k(x)]` is prime and $`F / k(x)` is not
+separable, then $`x = y^p` for an element $`y` that generates {lean}`F` over {lean}`k`. So {lean}`F`
+is then a rational function field, and $`[F : k(x)] = p`. In characteristic zero the hypotheses are
+contradictory. -/
 theorem exists_pow_eq_and_adjoin_eq_top_of_finrank_prime_of_not_isSeparable [PerfectField k]
     (hF : TauCeti.IsFunctionField k F) (p : ℕ) [ExpChar F p] {x : F}
     (hprime : (Module.finrank k⟮x⟯ F).Prime) (hsep : ¬ Algebra.IsSeparable k⟮x⟯ F) :
@@ -151,9 +155,9 @@ theorem exists_pow_eq_and_adjoin_eq_top_of_finrank_prime_of_not_isSeparable [Per
     · exact h
     · exact (hp.ne_one h).elim
 
-/-- **The valuation-order criterion for a separating element** (Stichtenoth, Proposition
-3.10.2): if the order of `x` at a discrete valuation is not divisible by the exponential
-characteristic `p`, then `x` is transcendental and `F / k(x)` is separable. -/
+/-- *The valuation-order criterion for a separating element* (Stichtenoth, Proposition
+3.10.2): if the order of {lean}`x` at a discrete valuation is not divisible by the exponential
+characteristic {lean}`p`, then {lean}`x` is transcendental and $`F / k(x)` is separable. -/
 theorem transcendental_and_isSeparable_adjoin_of_not_dvd_ord [PerfectField k]
     (hF : TauCeti.IsFunctionField k F) (v : Valuation F ℤᵐ⁰) (p : ℕ)
     [ExpChar F p] {x : F} (hx : ¬ (p : ℤ) ∣ v.ord x) :
@@ -172,11 +176,11 @@ end IsFunctionField
 
 namespace Place
 
-/-- **The valuation-order criterion for a separating element, at a place** (Stichtenoth,
-Proposition 3.10.2): over a perfect field, if the order of `x` at a place is not divisible by the
-characteristic of `F`, then `x` is transcendental and `F / k(x)` is separable. In characteristic
-zero the hypothesis says that the order of `x` is nonzero. In particular every prime element of a
-place, an element of order one, is separating. -/
+/-- *The valuation-order criterion for a separating element, at a place* (Stichtenoth, Proposition
+3.10.2): over a perfect field, if the order of {lean}`x` at a place is not divisible by the
+characteristic of {lean}`F`, then {lean}`x` is transcendental and $`F / k(x)` is separable. In
+characteristic zero the hypothesis says that the order of {lean}`x` is nonzero. In particular every
+prime element of a place, an element of order one, is separating. -/
 theorem transcendental_and_isSeparable_adjoin_of_not_dvd_ord [PerfectField k]
     (hF : TauCeti.IsFunctionField k F) (P : Place k F) {x : F}
     (hx : ¬ (ringChar F : ℤ) ∣ P.ord x) :
@@ -193,8 +197,8 @@ theorem transcendental_and_isSeparable_adjoin_of_not_dvd_ord [PerfectField k]
     exact hF.transcendental_and_isSeparable_adjoin_of_not_dvd_ord P.valuation (ringChar F)
       (by rwa [Valuation.ord_def, ← P.ord_def])
 
-/-- **Every prime element of a place is separating** over a perfect field: an element of order one
-at a place is transcendental, and `F` is separable over the subfield it generates. -/
+/-- *Every prime element of a place is separating* over a perfect field: an element of order one
+at a place is transcendental, and {lean}`F` is separable over the subfield it generates. -/
 theorem transcendental_and_isSeparable_adjoin_of_ord_eq_one [PerfectField k]
     (hF : TauCeti.IsFunctionField k F) (P : Place k F) {t : F} (ht : P.ord t = 1) :
     Transcendental k t ∧ Algebra.IsSeparable k⟮t⟯ F :=

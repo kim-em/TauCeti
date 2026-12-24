@@ -8,36 +8,39 @@ module
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary nonsquares in a finite field
 
-The nonzero squares of a finite field `F` form a subgroup of index at most two in `Fˣ`, so the
+The nonzero squares of a finite field $`F` form a subgroup of index at most two in $`F^x`, so the
 product of two nonsquares is a square. In characteristic two every element is a square and the
 statement is vacuous; otherwise it is multiplicativity of the quadratic character.
 
-In a finite field `F` of odd characteristic some `x` has both `x` and `1 - x` nonsquares. Indeed,
-multiplication by a fixed nonsquare sends the nonzero squares injectively to the nonsquares, so
-there are at least as many nonsquares as nonzero squares. If `1 - x` were a square for every
-nonsquare `x`, then `x ↦ 1 - x` would send the nonsquares injectively to the nonzero squares
-other than `1`, which are fewer.
+In a finite field $`F` of odd characteristic some $`x` has both $`x` and $`1 - x` nonsquares.
+Indeed, multiplication by a fixed nonsquare sends the nonzero squares injectively to the nonsquares,
+so there are at least as many nonsquares as nonzero squares. If $`1 - x` were a square for every
+nonsquare $`x`, then $`x \mapsto 1 - x` would send the nonsquares injectively to the nonzero squares
+other than $`1`, which are fewer.
 
-This is the input to the vanishing of every Steinberg symbol over a finite field: writing `x` and
-`1 - x` as powers of a generator `g` of the cyclic group `Fˣ`, both exponents are odd, so the
-relation `{x, 1 - x} = 0` kills the two-torsion symbol `{g, g}`.
+This is the input to the vanishing of every Steinberg symbol over a finite field: writing $`x` and
+$`1 - x` as powers of a generator $`g` of the cyclic group $`F^x`, both exponents are odd, so the
+relation $`\{x, 1 - x\} = 0` kills the two-torsion symbol $`\{g, g\}`.
 
 ## Main results
 
-* `TauCeti.FiniteField.isSquare_mul_of_not_isSquare`: in a finite field, the product of two
+* {forward}`TauCeti.FiniteField.isSquare_mul_of_not_isSquare`: in a finite field, the product of two
   nonsquares is a square.
-* `TauCeti.FiniteField.exists_not_isSquare_and_not_isSquare_one_sub`: in a finite field of
-  characteristic other than `2`, some `x` has `x` and `1 - x` both nonsquares.
-* `TauCeti.FiniteField.exists_odd_zpow_add_eq_one`: in a finite field of characteristic other than
-  `2`, any generator `g` of `Fˣ` has odd powers summing to `1`.
+* {forward}`TauCeti.FiniteField.exists_not_isSquare_and_not_isSquare_one_sub`: in a finite field of
+  characteristic other than $`2`, some $`x` has $`x` and $`1 - x` both nonsquares.
+* {forward}`TauCeti.FiniteField.exists_odd_zpow_add_eq_one`: in a finite field of characteristic
+  other than $`2`, any generator $`g` of $`F^x` has odd powers summing to $`1`.
 
 ## References
 
-* C. Weibel, *The K-book*, Chapter III, Corollary 6.1.1.
+* C. Weibel, _The K-book_, Chapter III, Corollary 6.1.1.
 -/
 
 public section
@@ -59,8 +62,8 @@ theorem isSquare_mul_of_not_isSquare {a b : F} (ha : ¬IsSquare a) (hb : ¬IsSqu
     quadraticChar_neg_one_iff_not_isSquare.mpr ha, quadraticChar_neg_one_iff_not_isSquare.mpr hb,
     neg_one_mul, neg_neg]
 
-/-- **Complementary nonsquares.** In a finite field of characteristic other than `2` there is an
-`x` such that neither `x` nor `1 - x` is a square. -/
+/-- *Complementary nonsquares.* In a finite field of characteristic other than $`2` there is an
+$`x` such that neither $`x` nor $`1 - x` is a square. -/
 theorem exists_not_isSquare_and_not_isSquare_one_sub (hF : ringChar F ≠ 2) :
     ∃ x : F, ¬IsSquare x ∧ ¬IsSquare (1 - x) := by
   classical
@@ -93,8 +96,8 @@ theorem exists_not_isSquare_and_not_isSquare_one_sub (hF : ringChar F ≠ 2) :
   have := Finset.card_pos.2 ⟨1, h1⟩
   omega
 
-/-- In a finite field of characteristic other than `2`, any generator `g` of `Fˣ` has odd powers
-`g ^ m` and `g ^ n` with `g ^ m + g ^ n = 1`. -/
+/-- In a finite field of characteristic other than $`2`, any generator {lean}`g` of $`F^x` has odd
+powers $`g^m` and $`g^n` with $`g^m + g^n = 1`. -/
 theorem exists_odd_zpow_add_eq_one (hchar : ringChar F ≠ 2)
     {g : Fˣ} (hg : ∀ x : Fˣ, x ∈ Subgroup.zpowers g) :
     ∃ m n : ℤ, Odd m ∧ Odd n ∧ ((g ^ m : Fˣ) : F) + (g ^ n : Fˣ) = 1 := by

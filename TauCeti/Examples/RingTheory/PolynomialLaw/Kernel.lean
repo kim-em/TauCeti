@@ -9,15 +9,17 @@ import TauCeti.RingTheory.PolynomialLaw.Kernel
 import TauCeti.RingTheory.PolynomialLaw.Determinant.Triangular
 import Mathlib.Algebra.Field.Rat
 
+set_option doc.verso true
+
 /-!
 # Examples: the kernel of a polynomial law
 
-* The identity law is faithful: `b ⊗ x + m = m` for all `S`, `b`, `m` forces `x = 0`.
+* The identity law is faithful: $`b \otimes x + m = m` for all $`S`, $`b`, $`m` forces $`x = 0`.
 * The zero law has kernel everything, so it is not faithful on a nonzero module.
-* The law of the first projection `ℚ × ℚ → ℚ` has kernel the second factor, and the law it
-  induces on the quotient is faithful.
-* On upper-triangular `2 × 2` matrices the determinant is not faithful: the strictly
-  upper-triangular matrix `!![0, 1; 0, 0]` lies in its kernel.
+* The law of the first projection $`\mathbb{Q} \times \mathbb{Q} \to \mathbb{Q}` has kernel the
+  second factor, and the law it induces on the quotient is faithful.
+* On upper-triangular $`2 \times 2` matrices the determinant is not faithful: the strictly
+  upper-triangular matrix {lean}`!![0, 1; 0, 0]` lies in its kernel.
 -/
 
 open PolynomialLaw

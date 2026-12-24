@@ -9,84 +9,92 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.FieldTheory.FunctionField.Repartition.Basic
 -- Proof-only: the powers of a transcendental element are linearly independent.
 import TauCeti.RingTheory.Algebraic.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil differentials of an algebraic function field
 
-A **Weil differential** of an algebraic function field `F / k` is a `k`-linear form on the
-repartition space `A_F` that vanishes on `A_F(D) + F` for some divisor `D`.  Writing
+A *Weil differential* of an algebraic function field $`F / k` is a $`k`-linear form on the
+repartition space $`A_F` that vanishes on $`A_F(D) + F` for some divisor $`D`.  Writing
 
-`Ω_F(D) = {ω : A_F →ₗ[k] k | ω vanishes on (A_F(D) + F) ∩ A_F}`,
+$`\Omega_F(D) = \{\omega \mid \omega \text{ a } k\text{-linear form on } A_F \text{ vanishing on } (A_F(D) + F) \cap A_F\}`,
 
-the space of all Weil differentials is `Ω_F = ⨆_D Ω_F(D)`, and multiplying repartitions by a
-function `f ∈ F` makes `Ω_F` a vector space over `F` itself, by `(f · ω) a := ω (f · a)`.
+the space of all Weil differentials is $`\Omega_F = \bigsqcup_D \Omega_F(D)`, and multiplying
+repartitions by a function $`f \in F` makes $`\Omega_F` a vector space over $`F` itself, by
+$`(f \cdot \omega)(a) := \omega(f \cdot a)`.
 
-This file constructs `Ω_F(D)`, `Ω_F` and that `F`-action.  It is Stichtenoth, *Algebraic Function
-Fields and Codes*, 2nd ed., Definitions 1.5.6 and 1.5.8.  The two theorems that make the objects
-built here compute — `dim_k Ω_F(D) = i(D)` (Lemma 1.5.7) and `dim_F Ω_F = 1` (Proposition 1.5.9)
-— rest on the quotient interpretation `i(D) = dim_k (A_F ⧸ (A_F(D) + F))` of the index of
-specialty, and are proved in `TauCeti/FieldTheory/FunctionField/Differential/Dimension.lean`.
+This file constructs $`\Omega_F(D)`, $`\Omega_F` and that $`F`-action. It is Stichtenoth, *Algebraic
+Function Fields and Codes*, 2nd ed., Definitions 1.5.6 and 1.5.8. The two theorems that make the
+objects built here compute — $`\dim_k \Omega_F(D) = i(D)` (Lemma 1.5.7) and $`\dim_F \Omega_F = 1`
+(Proposition 1.5.9) — rest on the quotient interpretation $`i(D) = \dim_k (A_F / (A_F(D) + F))` of
+the index of specialty, and are proved in
+{module -checked}`TauCeti.FieldTheory.FunctionField.Differential.Dimension`.
 
 ## Main definitions
 
-* `TauCeti.weilDifferentialFiltration`: the space `Ω_F(D)` of Weil differentials bounded by a
-  divisor (Definition 1.5.6), as a `k`-subspace of the dual of `A_F`.
-* `TauCeti.weilDifferentialSpace`: the space `Ω_F` of all Weil differentials.
-* `TauCeti.repartitionDualMul`: the action of `F` on the `k`-linear forms on `A_F`, induced by
-  multiplication of repartitions by a function (Definition 1.5.8).
-* `TauCeti.weilDifferentialSpaceMul` and `TauCeti.weilDifferentialSpaceModule`: its restriction
-  to `Ω_F`, and the resulting `F`-vector space structure.
-* `TauCeti.repartitionDualMulRight`: that action with the linear form frozen, as the `k`-linear
-  map `F → Module.Dual k A_F`, `x ↦ x · ω`.  It restricts to a map `F → Ω_F` when `ω` is a Weil
-  differential, by `TauCeti.repartitionDualMul_mem_weilDifferentialSpace`.
+* {forward}`TauCeti.weilDifferentialFiltration`: the space $`\Omega_F(D)` of Weil differentials
+  bounded by a divisor (Definition 1.5.6), as a $`k`-subspace of the dual of $`A_F`.
+* {forward}`TauCeti.weilDifferentialSpace`: the space $`\Omega_F` of all Weil differentials.
+* {forward}`TauCeti.repartitionDualMul`: the action of $`F` on the $`k`-linear forms on $`A_F`,
+  induced by multiplication of repartitions by a function (Definition 1.5.8).
+* {forward}`TauCeti.weilDifferentialSpaceMul` and {forward}`TauCeti.weilDifferentialSpaceModule`:
+  its restriction to $`\Omega_F`, and the resulting $`F`-vector space structure.
+* {forward}`TauCeti.repartitionDualMulRight`: that action with the linear form frozen, as the
+  $`k`-linear map from $`F` to {name}`Module.Dual` of $`k` and $`A_F`, $`x \mapsto x \cdot \omega`.
+  It restricts to a map $`F \to \Omega_F` when $`\omega` is a Weil differential, by
+  {forward}`TauCeti.repartitionDualMul_mem_weilDifferentialSpace`.
 
 ## Main results
 
-* `TauCeti.mem_weilDifferentialFiltration_of_apply_eq_zero` with
-  `TauCeti.weilDifferentialFiltration_apply_eq_zero_of_mem_adeleFiltration` and
-  `TauCeti.weilDifferentialFiltration_apply_eq_zero_of_mem_diagonalRepartitions`: membership in
-  `Ω_F(D)` is vanishing on the repartitions bounded by `D` together with vanishing on the
-  constants.
-* `TauCeti.weilDifferentialFiltration_antitone` and `TauCeti.mem_weilDifferentialSpace_iff`: the
-  filtration is antitone and directed, so a `k`-linear form is a Weil differential exactly when
-  some single divisor bounds it.
-* `TauCeti.weilDifferentialFiltration_sup`: the exact supremum rule
-  `Ω_F(D ⊔ E) = Ω_F(D) ∩ Ω_F(E)`.
-* `TauCeti.weilDifferentialFiltration_eq_bot_iff`: `Ω_F(D) = 0` exactly when every repartition
-  differs from a constant by one bounded by `D`.
-* `TauCeti.repartitionDualMul_inv_repartitionDualMul`: multiplying by a unit and then by its
-  inverse restores the form, so the action of a nonzero function is invertible.
-* `TauCeti.repartitionDualMulRight_injective` and `TauCeti.repartitionDualMul_ne_zero`: for a
-  nonzero linear form `ω`, the map `x ↦ x · ω` is injective, so `z · ω` is again nonzero for
-  `z ≠ 0`.
-* `TauCeti.linearIndependent_repartitionDualMul_pow`: for a transcendental `x` and a nonzero
-  linear form `ω`, the forms `x ^ n · ω` are linearly independent over `k`.
-* `TauCeti.repartitionDualMul_mem_weilDifferentialFiltration_iff`: for `z ∈ Fˣ`, a linear form
-  lies in `Ω_F(D)` exactly when `z · ω` lies in `Ω_F(D + div z)`, so `Ω_F` is stable under the
-  action (`TauCeti.repartitionDualMul_mem_weilDifferentialSpace`).
+* {forward}`TauCeti.mem_weilDifferentialFiltration_of_apply_eq_zero` with
+  {forward}`TauCeti.weilDifferentialFiltration_apply_eq_zero_of_mem_adeleFiltration` and
+  {forward}`TauCeti.weilDifferentialFiltration_apply_eq_zero_of_mem_diagonalRepartitions`:
+  membership in $`\Omega_F(D)` is vanishing on the repartitions bounded by $`D` together with
+  vanishing on the constants.
+* {forward}`TauCeti.weilDifferentialFiltration_antitone` and
+  {forward}`TauCeti.mem_weilDifferentialSpace_iff`: the filtration is antitone and directed, so a
+  $`k`-linear form is a Weil differential exactly when some single divisor bounds it.
+* {forward}`TauCeti.weilDifferentialFiltration_sup`: the exact supremum rule
+  $`\Omega_F(D \sqcup E) = \Omega_F(D) \cap \Omega_F(E)`.
+* {forward}`TauCeti.weilDifferentialFiltration_eq_bot_iff`: $`\Omega_F(D) = 0` exactly when every
+  repartition differs from a constant by one bounded by $`D`.
+* {forward}`TauCeti.repartitionDualMul_inv_repartitionDualMul`: multiplying by a unit and then by
+  its inverse restores the form, so the action of a nonzero function is invertible.
+* {forward}`TauCeti.repartitionDualMulRight_injective` and
+  {forward}`TauCeti.repartitionDualMul_ne_zero`: for a nonzero linear form $`\omega`, the map
+  $`x \mapsto x \cdot \omega` is injective, so $`z \cdot \omega` is again nonzero for $`z \ne 0`.
+* {forward}`TauCeti.linearIndependent_repartitionDualMul_pow`: for a transcendental $`x` and a
+  nonzero linear form $`\omega`, the forms $`x^n \cdot \omega` are linearly independent over $`k`.
+* {forward}`TauCeti.repartitionDualMul_mem_weilDifferentialFiltration_iff`: for $`z \in F^x`, a
+  linear form lies in $`\Omega_F(D)` exactly when $`z \cdot \omega` lies in
+  $`\Omega_F(D + \operatorname{div}(z))`, so $`\Omega_F` is stable under the action
+  ({forward}`TauCeti.repartitionDualMul_mem_weilDifferentialSpace`).
 
 ## Implementation notes
 
-`Ω_F(D)` is the annihilator, in the sense of `Submodule.dualAnnihilator`, of the subspace
-`(A_F(D) + F) ∩ A_F` of `A_F`, which is
-`TauCeti.submoduleOfAdeleFiltrationSupDiagonalRepartitions`.  The intersection with `A_F` is not
-a restriction: the constants are repartitions as soon as `F / k` is a function field
-(`TauCeti.diagonalRepartitions_le_repartitionSpace`), and taking it means the definition of
-`Ω_F(D)` itself needs no such hypothesis.  Because the definition is an annihilator —
-`TauCeti.weilDifferentialFiltration_eq_dualAnnihilator` —
-`Submodule.dualQuotEquivDualAnnihilator` identifies `Ω_F(D)` with the dual of the cokernel
-`A_F ⧸ (A_F(D) + F)` with no further work, which is how Lemma 1.5.7 will read `dim_k Ω_F(D)` off
-the index of specialty.
+$`\Omega_F(D)` is the annihilator, in the sense of {name}`Submodule.dualAnnihilator`, of the
+subspace $`(A_F(D) + F) \cap A_F` of $`A_F`, which is
+{name}`TauCeti.submoduleOfAdeleFiltrationSupDiagonalRepartitions`. The intersection with $`A_F` is
+not a restriction: the constants are repartitions as soon as $`F / k` is a function field
+({name}`TauCeti.diagonalRepartitions_le_repartitionSpace`), and taking it means the definition of
+$`\Omega_F(D)` itself needs no such hypothesis. Because the definition is an annihilator —
+{forward}`TauCeti.weilDifferentialFiltration_eq_dualAnnihilator` —
+{name}`Submodule.dualQuotEquivDualAnnihilator` identifies $`\Omega_F(D)` with the dual of the
+cokernel $`A_F / (A_F(D) + F)` with no further work, which is how Lemma 1.5.7 will read
+$`\dim_k \Omega_F(D)` off the index of specialty.
 
-The `F`-vector space structure `TauCeti.weilDifferentialSpaceModule` is a `def`, not an instance:
-it exists only when `F / k` is a function field, and `IsFunctionField k F` is a hypothesis passed
-explicitly rather than a class.  Consumers introduce it with `letI`, as
-`TauCeti.coe_weilDifferentialSpaceModule_smul` and
-`TauCeti.isScalarTower_weilDifferentialSpace` do.
+The $`F`-vector space structure {forward}`TauCeti.weilDifferentialSpaceModule` is a definition, not
+an instance: it exists only when $`F / k` is a function field, and the hypothesis
+{name}`TauCeti.IsFunctionField` (for $`F / k`) is passed explicitly rather than as a class.
+Consumers introduce it with {tactic}`letI`, as
+{forward}`TauCeti.coe_weilDifferentialSpaceModule_smul` and
+{forward}`TauCeti.isScalarTower_weilDifferentialSpace` do.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Section I.5.
 -/
 
@@ -98,35 +106,36 @@ variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
 /-! ### Weil differentials bounded by a divisor -/
 
-/-- The space `Ω_F(D)` of **Weil differentials bounded by `D`** (Stichtenoth, Definition 1.5.6):
-the `k`-linear forms on the repartition space that vanish on `A_F(D) + F`. -/
+/-- The space $`\Omega_F(D)` of *Weil differentials bounded by {lean}`D`* (Stichtenoth, Definition
+1.5.6): the {lean}`k`-linear forms on the repartition space that vanish on $`A_F(D) + F`. -/
 noncomputable def weilDifferentialFiltration (D : Divisor k F) :
     Submodule k (Module.Dual k ↥(repartitionSpace k F)) :=
   (submoduleOfAdeleFiltrationSupDiagonalRepartitions D).dualAnnihilator
 
-/-- `Ω_F(D)` is the annihilator of `(A_F(D) + F) ∩ A_F`, which is how
-`Submodule.dualQuotEquivDualAnnihilator` identifies it with the dual of the cokernel
-`A_F ⧸ (A_F(D) + F)`. -/
+/-- $`\Omega_F(D)` is the annihilator of $`(A_F(D) + F) \cap A_F`, which is how
+{name}`Submodule.dualQuotEquivDualAnnihilator` identifies it with the dual of the cokernel
+$`A_F / (A_F(D) + F)`. -/
 theorem weilDifferentialFiltration_eq_dualAnnihilator (D : Divisor k F) :
     weilDifferentialFiltration D =
       (submoduleOfAdeleFiltrationSupDiagonalRepartitions D).dualAnnihilator := by
   rfl
 
-/-- Membership in `Ω_F(D)`, unfolded: the form kills every repartition in `A_F(D) + F`. -/
+/-- Membership in $`\Omega_F(D)`, unfolded: the form kills every repartition in $`A_F(D) + F`. -/
 theorem mem_weilDifferentialFiltration_iff {D : Divisor k F}
     {ω : Module.Dual k ↥(repartitionSpace k F)} :
     ω ∈ weilDifferentialFiltration D ↔
       ∀ a ∈ submoduleOfAdeleFiltrationSupDiagonalRepartitions D, ω a = 0 :=
   Submodule.mem_dualAnnihilator ω
 
-/-- A Weil differential bounded by `D` kills every repartition whose poles are bounded by `D`. -/
+/-- A Weil differential bounded by {lean}`D` kills every repartition whose poles are bounded by
+{lean}`D`. -/
 theorem weilDifferentialFiltration_apply_eq_zero_of_mem_adeleFiltration {D : Divisor k F}
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ∈ weilDifferentialFiltration D)
     (a : ↥(repartitionSpace k F)) (ha : (a : Place k F → F) ∈ adeleFiltration D) : ω a = 0 :=
   mem_weilDifferentialFiltration_iff.mp hω a
     (mem_submoduleOfAdeleFiltrationSupDiagonalRepartitions_iff.mpr (Submodule.mem_sup_left ha))
 
-/-- A Weil differential bounded by `D` kills every constant repartition. -/
+/-- A Weil differential bounded by {lean}`D` kills every constant repartition. -/
 theorem weilDifferentialFiltration_apply_eq_zero_of_mem_diagonalRepartitions {D : Divisor k F}
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ∈ weilDifferentialFiltration D)
     (a : ↥(repartitionSpace k F)) (ha : (a : Place k F → F) ∈ diagonalRepartitions k F) :
@@ -134,8 +143,9 @@ theorem weilDifferentialFiltration_apply_eq_zero_of_mem_diagonalRepartitions {D 
   mem_weilDifferentialFiltration_iff.mp hω a
     (mem_submoduleOfAdeleFiltrationSupDiagonalRepartitions_iff.mpr (Submodule.mem_sup_right ha))
 
-/-- **The two vanishing conditions defining `Ω_F(D)`**: a `k`-linear form on `A_F` that kills the
-repartitions bounded by `D` and kills the constants is a Weil differential bounded by `D`. -/
+/-- *The two vanishing conditions defining $`\Omega_F(D)`*: a {lean}`k`-linear form on $`A_F` that
+kills the repartitions bounded by {lean}`D` and kills the constants is a Weil differential bounded
+by {lean}`D`. -/
 theorem mem_weilDifferentialFiltration_of_apply_eq_zero {D : Divisor k F}
     {ω : Module.Dual k ↥(repartitionSpace k F)}
     (h₁ : ∀ a : ↥(repartitionSpace k F), (a : Place k F → F) ∈ adeleFiltration D → ω a = 0)
@@ -159,8 +169,8 @@ theorem weilDifferentialFiltration_antitone :
       Submodule k (Module.Dual k ↥(repartitionSpace k F))) := fun _ _ h ↦
   Submodule.dualAnnihilator_anti (submoduleOfAdeleFiltrationSupDiagonalRepartitions_mono h)
 
-/-- **The filtration turns suprema of divisors into intersections of spaces of Weil
-differentials**: `Ω_F(D ⊔ E) = Ω_F(D) ∩ Ω_F(E)`. -/
+/-- *The filtration turns suprema of divisors into intersections of spaces of Weil
+differentials*: $`\Omega_F(D \sqcup E) = \Omega_F(D) \cap \Omega_F(E)`. -/
 @[simp]
 theorem weilDifferentialFiltration_sup (D E : Divisor k F) :
     weilDifferentialFiltration (D ⊔ E) =
@@ -196,9 +206,9 @@ theorem weilDifferentialFiltration_sup (D E : Divisor k F) :
     weilDifferentialFiltration_eq_dualAnnihilator,
     weilDifferentialFiltration_eq_dualAnnihilator, hsub, Submodule.dualAnnihilator_sup_eq]
 
-/-- **`Ω_F(D)` vanishes exactly when `A_F(D) + F` is everything**: the only `k`-linear form on
-`A_F` vanishing on `A_F(D) + F` is `0` precisely when every repartition already differs from a
-constant by one whose poles are bounded by `D`. -/
+/-- *$`\Omega_F(D)` vanishes exactly when $`A_F(D) + F` is everything*: the only {lean}`k`-linear
+form on $`A_F` vanishing on $`A_F(D) + F` is $`0` precisely when every repartition already differs
+from a constant by one whose poles are bounded by {lean}`D`. -/
 theorem weilDifferentialFiltration_eq_bot_iff (hF : IsFunctionField k F) (D : Divisor k F) :
     weilDifferentialFiltration D = ⊥ ↔
       adeleFiltration D ⊔ diagonalRepartitions k F = repartitionSpace k F := by
@@ -210,8 +220,8 @@ theorem weilDifferentialFiltration_eq_bot_iff (hF : IsFunctionField k F) (D : Di
 /-! ### The space of all Weil differentials -/
 
 variable (k F) in
-/-- The space `Ω_F` of **Weil differentials** of `F / k` (Stichtenoth, Definition 1.5.6): the
-`k`-linear forms on the repartition space that some divisor bounds. -/
+/-- The space $`\Omega_F` of *Weil differentials* of $`F / k` (Stichtenoth, Definition 1.5.6): the
+{lean}`k`-linear forms on the repartition space that some divisor bounds. -/
 noncomputable def weilDifferentialSpace : Submodule k (Module.Dual k ↥(repartitionSpace k F)) :=
   ⨆ D : Divisor k F, weilDifferentialFiltration D
 
@@ -227,17 +237,19 @@ theorem directed_weilDifferentialFiltration :
       Submodule k (Module.Dual k ↥(repartitionSpace k F))) :=
   weilDifferentialFiltration_antitone.directed_le
 
-/-- **A `k`-linear form on `A_F` is a Weil differential exactly when a single divisor bounds
-it**: the supremum defining `Ω_F` is the union of the `Ω_F(D)`, because they are directed. -/
+/-- *A {lean}`k`-linear form on $`A_F` is a Weil differential exactly when a single divisor bounds
+it*: the supremum defining $`\Omega_F` is the union of the $`\Omega_F(D)`, because they are
+directed. -/
 theorem mem_weilDifferentialSpace_iff {ω : Module.Dual k ↥(repartitionSpace k F)} :
     ω ∈ weilDifferentialSpace k F ↔ ∃ D : Divisor k F, ω ∈ weilDifferentialFiltration D :=
   Submodule.mem_iSup_of_directed _ directed_weilDifferentialFiltration
 
 /-! ### Multiplication by a function -/
 
-/-- The multiplication action of `F` on the `k`-linear forms on the repartition space
-(Stichtenoth, Definition 1.5.8): `(f · ω) a = ω (f · a)`.  It is a `k`-algebra map because `F` is
-commutative, so the transposes of the multiplication maps compose in either order. -/
+/-- The multiplication action of {lean}`F` on the {lean}`k`-linear forms on the repartition space
+(Stichtenoth, Definition 1.5.8): $`(f \cdot \omega) a = \omega (f \cdot a)`. It is a
+{lean}`k`-algebra map because {lean}`F` is commutative, so the transposes of the multiplication maps
+compose in either order. -/
 noncomputable def repartitionDualMul (hF : IsFunctionField k F) :
     F →ₐ[k] Module.End k (Module.Dual k ↥(repartitionSpace k F)) where
   toFun f := (repartitionMul hF f).dualMap
@@ -248,35 +260,36 @@ noncomputable def repartitionDualMul (hF : IsFunctionField k F) :
   map_add' f g := LinearMap.ext fun ω ↦ LinearMap.ext fun a ↦ by simp
   commutes' c := LinearMap.ext fun ω ↦ LinearMap.ext fun a ↦ by simp [map_smul]
 
-/-- The defining formula `(f · ω) a = ω (f · a)` of the action of `F` on the linear forms. -/
+/-- The defining formula $`(f \cdot \omega) a = \omega (f \cdot a)` of the action of {lean}`F` on
+the linear forms. -/
 @[simp]
 theorem repartitionDualMul_apply_apply (hF : IsFunctionField k F) (f : F)
     (ω : Module.Dual k ↥(repartitionSpace k F)) (a : ↥(repartitionSpace k F)) :
     repartitionDualMul hF f ω a = ω (repartitionMul hF f a) :=
   (rfl)
 
-/-- Multiplying twice is multiplying once by the product.  It is not a `simp` lemma: `map_mul`
-rewrites in the opposite direction. -/
+/-- Multiplying twice is multiplying once by the product. It is not a {tactic}`simp` lemma:
+{name}`map_mul` rewrites in the opposite direction. -/
 theorem repartitionDualMul_repartitionDualMul (hF : IsFunctionField k F) (f g : F)
     (ω : Module.Dual k ↥(repartitionSpace k F)) :
     repartitionDualMul hF f (repartitionDualMul hF g ω) = repartitionDualMul hF (f * g) ω := by
   rw [← mul_apply_eq_comp, ← map_mul]
 
-/-- **Multiplying by a nonzero function and then by its inverse restores the linear form**, so
-multiplication by a nonzero function is invertible on `Ω_F`. -/
+/-- *Multiplying by a nonzero function and then by its inverse restores the linear form*, so
+multiplication by a nonzero function is invertible on $`\Omega_F`. -/
 @[simp]
 theorem repartitionDualMul_inv_repartitionDualMul (hF : IsFunctionField k F) {x : F} (hx : x ≠ 0)
     (ω : Module.Dual k ↥(repartitionSpace k F)) :
     repartitionDualMul hF x⁻¹ (repartitionDualMul hF x ω) = ω := by
   rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel₀ hx, map_one, one_apply_eq_self]
 
-/-- **Multiplication of a fixed linear form by a varying function**, as a `k`-linear map
-`F → Module.Dual k A_F`: the map `x ↦ x · ω` obtained by freezing the second argument of
-`TauCeti.repartitionDualMul`.  Here `ω` is an arbitrary `k`-linear form on `A_F`; when it is a
-Weil differential the map lands in `Ω_F`, by
-`TauCeti.repartitionDualMul_mem_weilDifferentialSpace`.  For `ω ≠ 0` it is injective
-(`TauCeti.repartitionDualMulRight_injective`), and Riemann–Roch is the computation of its image
-on a Riemann–Roch space. -/
+/-- *Multiplication of a fixed linear form by a varying function*, as a {lean}`k`-linear map from
+$`F` to {name}`Module.Dual` of $`k` and $`A_F`: the map $`x \mapsto x \cdot \omega` obtained by
+freezing the second argument of {name}`TauCeti.repartitionDualMul`. Here {lean}`ω` is an arbitrary
+{lean}`k`-linear form on $`A_F`; when it is a Weil differential the map lands in $`\Omega_F`, by
+{forward}`TauCeti.repartitionDualMul_mem_weilDifferentialSpace`. For $`\omega \ne 0` it is injective
+({forward}`TauCeti.repartitionDualMulRight_injective`), and Riemann–Roch is the computation of its
+image on a Riemann–Roch space. -/
 noncomputable def repartitionDualMulRight (hF : IsFunctionField k F)
     (ω : Module.Dual k ↥(repartitionSpace k F)) :
     F →ₗ[k] Module.Dual k ↥(repartitionSpace k F) :=
@@ -288,8 +301,8 @@ theorem repartitionDualMulRight_apply (hF : IsFunctionField k F)
     repartitionDualMulRight hF ω x = repartitionDualMul hF x ω :=
   (rfl)
 
-/-- **Multiplication by a nonzero linear form is injective**: a function `x` with `x · ω = 0`
-is itself zero. -/
+/-- *Multiplication by a nonzero linear form is injective*: a function $`x` with
+$`x \cdot \omega = 0` is itself zero. -/
 theorem repartitionDualMulRight_injective (hF : IsFunctionField k F)
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ≠ 0) :
     Function.Injective (repartitionDualMulRight hF ω) := by
@@ -303,24 +316,25 @@ theorem repartitionDualMulRight_injective (hF : IsFunctionField k F)
   rw [← repartitionDualMul_inv_repartitionDualMul hF (Units.ne_zero z) ω,
     ← repartitionDualMulRight_apply hF ω (z : F), hx, map_zero]
 
-/-- **A nonzero function times a nonzero linear form is nonzero.** -/
+/-- *A nonzero function times a nonzero linear form is nonzero.* -/
 theorem repartitionDualMul_ne_zero (hF : IsFunctionField k F) {z : F} (hz : z ≠ 0)
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ≠ 0) :
     repartitionDualMul hF z ω ≠ 0 := fun h ↦ hz <|
   (injective_iff_map_eq_zero _).mp (repartitionDualMulRight_injective hF hω) z
     (by rw [repartitionDualMulRight_apply, h])
 
-/-- **The multiples of a nonzero linear form by the powers of a transcendental element are
-linearly independent** over `k`. -/
+/-- *The multiples of a nonzero linear form by the powers of a transcendental element are
+linearly independent* over {lean}`k`. -/
 theorem linearIndependent_repartitionDualMul_pow (hF : IsFunctionField k F) {x : F}
     (hx : Transcendental k x) {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ≠ 0) :
     LinearIndependent k fun n : ℕ ↦ repartitionDualMul hF (x ^ n) ω :=
   hx.linearIndependent_pow.map' (repartitionDualMulRight hF ω)
     (LinearMap.ker_eq_bot.mpr (repartitionDualMulRight_injective hF hω))
 
-/-- **Multiplication translates the filtration by a principal divisor**: for a nonzero function
-`z`, a linear form is bounded by `D` exactly when `z · ω` is bounded by `D + div z`, exactly as
-multiplication by `z` carries `A_F(D + div z)` into `A_F(D)`. -/
+/-- *Multiplication translates the filtration by a principal divisor*: for a nonzero function
+{lean}`z`, a linear form is bounded by {lean}`D` exactly when $`z \cdot \omega` is bounded by
+$`D + \operatorname{div}(z)`, exactly as multiplication by {lean}`z` carries
+$`A_F(D + \operatorname{div}(z))` into $`A_F(D)`. -/
 theorem repartitionDualMul_mem_weilDifferentialFiltration_iff (hF : IsFunctionField k F) (z : Fˣ)
     {D : Divisor k F} {ω : Module.Dual k ↥(repartitionSpace k F)} :
     repartitionDualMul hF (z : F) ω ∈ weilDifferentialFiltration (D + Divisor.principal hF z) ↔
@@ -347,8 +361,8 @@ theorem repartitionDualMul_mem_weilDifferentialFiltration_iff (hF : IsFunctionFi
   have h' := key z⁻¹ _ _ h
   rwa [hzz, hD] at h'
 
-/-- **`Ω_F` is stable under multiplication by a function**, which is what makes it a vector space
-over `F` and not merely over `k`. -/
+/-- *$`\Omega_F` is stable under multiplication by a function*, which is what makes it a vector
+space over {lean}`F` and not merely over {lean}`k`. -/
 theorem repartitionDualMul_mem_weilDifferentialSpace (hF : IsFunctionField k F) (f : F)
     {ω : Module.Dual k ↥(repartitionSpace k F)} (hω : ω ∈ weilDifferentialSpace k F) :
     repartitionDualMul hF f ω ∈ weilDifferentialSpace k F := by
@@ -358,8 +372,8 @@ theorem repartitionDualMul_mem_weilDifferentialSpace (hF : IsFunctionField k F) 
     exact weilDifferentialFiltration_le_weilDifferentialSpace _
       ((repartitionDualMul_mem_weilDifferentialFiltration_iff hF (Units.mk0 f hf)).mpr hD)
 
-/-- The multiplication action of `F` on `Ω_F` itself, the restriction of
-`TauCeti.repartitionDualMul` to the stable subspace of Weil differentials. -/
+/-- The multiplication action of {lean}`F` on $`\Omega_F` itself, the restriction of
+{name}`TauCeti.repartitionDualMul` to the stable subspace of Weil differentials. -/
 noncomputable def weilDifferentialSpaceMul (hF : IsFunctionField k F) :
     F →ₐ[k] Module.End k ↥(weilDifferentialSpace k F) where
   toFun f := LinearMap.restrict (repartitionDualMul hF f)
@@ -370,7 +384,8 @@ noncomputable def weilDifferentialSpaceMul (hF : IsFunctionField k F) :
   map_add' f g := LinearMap.ext fun ω ↦ Subtype.ext (by simp)
   commutes' c := LinearMap.ext fun ω ↦ Subtype.ext (by simp)
 
-/-- The action of `F` on `Ω_F` is the restriction of its action on all the linear forms. -/
+/-- The action of {lean}`F` on $`\Omega_F` is the restriction of its action on all the linear forms.
+-/
 @[simp]
 theorem coe_weilDifferentialSpaceMul_apply (hF : IsFunctionField k F) (f : F)
     (ω : ↥(weilDifferentialSpace k F)) :
@@ -378,17 +393,17 @@ theorem coe_weilDifferentialSpaceMul_apply (hF : IsFunctionField k F) (f : F)
       Module.Dual k ↥(repartitionSpace k F)) = repartitionDualMul hF f ω :=
   (rfl)
 
-/-- **The `F`-vector space structure on `Ω_F`** (Stichtenoth, Definition 1.5.8): `(f · ω) a` is
-`ω (f · a)`.  It is a `def` and not an instance because it exists only for an algebraic function
-field, and `TauCeti.IsFunctionField` is an explicit hypothesis, not a class; introduce it with
-`letI`. -/
+/-- *The {lean}`F`-vector space structure on $`\Omega_F`* (Stichtenoth, Definition 1.5.8):
+$`(f \cdot \omega) a` is $`\omega (f \cdot a)`. It is a definition and not an instance because it
+exists only for an algebraic function field, and {name}`TauCeti.IsFunctionField` is an explicit
+hypothesis, not a class; introduce it with {tactic}`letI`. -/
 @[instance_reducible]
 noncomputable def weilDifferentialSpaceModule (hF : IsFunctionField k F) :
     Module F ↥(weilDifferentialSpace k F) :=
   Module.compHom _ (weilDifferentialSpaceMul hF).toRingHom
 
-/-- The scalar multiplication of `TauCeti.weilDifferentialSpaceModule` is the multiplication
-action `TauCeti.repartitionDualMul`. -/
+/-- The scalar multiplication of {name}`TauCeti.weilDifferentialSpaceModule` is the multiplication
+action {name}`TauCeti.repartitionDualMul`. -/
 theorem coe_weilDifferentialSpaceModule_smul (hF : IsFunctionField k F) (f : F)
     (ω : ↥(weilDifferentialSpace k F)) :
     letI := weilDifferentialSpaceModule hF
@@ -396,7 +411,8 @@ theorem coe_weilDifferentialSpaceModule_smul (hF : IsFunctionField k F) (f : F)
       Module.Dual k ↥(repartitionSpace k F)) = repartitionDualMul hF f ω :=
   (rfl)
 
-/-- The `F`-vector space structure on `Ω_F` extends its `k`-vector space structure. -/
+/-- The {lean}`F`-vector space structure on $`\Omega_F` extends its {lean}`k`-vector space
+structure. -/
 theorem isScalarTower_weilDifferentialSpace (hF : IsFunctionField k F) :
     letI := weilDifferentialSpaceModule hF
     IsScalarTower k F ↥(weilDifferentialSpace k F) := by

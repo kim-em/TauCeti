@@ -10,13 +10,16 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.CharP
 public import TauCeti.RingTheory.Perfectoid.Padic
 public import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for isomorphisms of tilts
 
-The identity fixes the tilt of `ℂ_p`, and swapping the two factors of `ℂ_p × ℂ_p`
-swaps every coordinate in its tilt. The latter is not the identity: it exchanges the
-nontrivial idempotents. In characteristic `p`, the induced isomorphism agrees with the
-original one under the zeroth-coordinate identifications. The checks use only the public API.
+The identity fixes the tilt of $`\mathbb{C}_p`, and swapping the two factors of
+$`\mathbb{C}_p \times \mathbb{C}_p` swaps every coordinate in its tilt. The latter is not the
+identity: it exchanges the nontrivial idempotents. In characteristic $`p`, the induced isomorphism
+agrees with the original one under the zeroth-coordinate identifications. The checks use only the
+public API.
 -/
 
 public section

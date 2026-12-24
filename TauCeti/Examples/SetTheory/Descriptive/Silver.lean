@@ -7,6 +7,8 @@ module
 
 import TauCeti.SetTheory.Descriptive.Silver
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Silver's theorem
 
@@ -15,7 +17,7 @@ only:
 
 * for equality on an uncountable Polish space, Silver's theorem gives a continuous injection of
   Cantor space, the conclusion of Mathlib's perfect set theorem
-  `IsClosed.exists_nat_bool_injection_of_not_countable` for the whole space;
+  {name}`IsClosed.exists_nat_bool_injection_of_not_countable` for the whole space;
 * equality on an uncountable Polish space is smooth, and the cardinal form of Silver's theorem
   gives it exactly continuum many classes;
 * the relative form, applied to equality on a Borel subset, gives the same conclusion inside the
