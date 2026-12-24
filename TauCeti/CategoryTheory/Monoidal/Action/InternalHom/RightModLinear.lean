@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Monoidal.Mod.Action
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.Linear
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.RightMod
 
+set_option doc.verso true
+
 /-!
 # Left-linearity of the right-module-valued internal Hom
 
@@ -17,7 +19,7 @@ lift the representing functor's left-linear structure to the canonical right-mod
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §7.9,
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.9,
   equation (7.31).
 -/
 

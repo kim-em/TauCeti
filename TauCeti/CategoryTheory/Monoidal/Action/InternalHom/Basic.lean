@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Evaluation and units of represented internal Homs
 
@@ -18,7 +20,7 @@ endomorphism unit. No rigidity, braiding or semisimplicity is required.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §7.9, Exercise 7.9.9.
 -/
 

@@ -8,22 +8,26 @@ module
 public import Mathlib.CategoryTheory.Discrete.Basic
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical pullbacks of groupoids
 
-For functors `F : A ⥤ B` and `G : C ⥤ B`, a morphism of the categorical pullback `F ⊡ G` is an
-isomorphism exactly when both of its components are (`CategoricalPullback.isIso_iff`). Hence the
-categorical pullback of two groupoids over any category is a groupoid. This is what makes a
-2-fibre product of stacks in groupoids again have groupoid fibres. Likewise the categorical
+For functors $`F : A \to B` and $`G : C \to B`, a morphism of the categorical pullback
+$`F \boxdot G` is an isomorphism exactly when both of its components are
+({name (full := CategoryTheory.Limits.CategoricalPullback.isIso_iff)}`CategoricalPullback.isIso_iff`).
+Hence the categorical pullback of two groupoids over any category is a groupoid. This is what makes
+a 2-fibre product of stacks in groupoids again have groupoid fibres. Likewise the categorical
 pullback of two discrete categories over any category is discrete.
 
 ## Main declarations
 
-* `CategoryTheory.Limits.CategoricalPullback.isGroupoid`: `F ⊡ G` is a groupoid when `A` and `C`
-  are.
-* `CategoryTheory.Limits.CategoricalPullback.isDiscrete`: `F ⊡ G` is discrete when `A` and `C`
-  are.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.isGroupoid`: $`F \boxdot G` is a groupoid when
+  $`A` and $`C` are.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.isDiscrete`: $`F \boxdot G` is discrete when
+  $`A` and $`C` are.
 -/
 
 public section
@@ -41,7 +45,7 @@ instance isGroupoid [IsGroupoid A] [IsGroupoid C] (F : A ⥤ B) (G : C ⥤ B) :
   all_isIso u := (isIso_iff F G u).mpr ⟨inferInstance, inferInstance⟩
 
 /-- The categorical pullback of two discrete categories over any category is discrete: a morphism
-`(x, y, e) ⟶ (x', y', e')` forces `x = x'` and `y = y'`, and then `e = e'`. -/
+$`(x, y, e) \longrightarrow (x', y', e')` forces $`x = x'` and $`y = y'`, and then $`e = e'`. -/
 instance isDiscrete [IsDiscrete A] [IsDiscrete C] (F : A ⥤ B) (G : C ⥤ B) :
     IsDiscrete (F ⊡ G) where
   subsingleton _ _ := ⟨fun _ _ ↦ hom_ext (Subsingleton.elim _ _) (Subsingleton.elim _ _)⟩

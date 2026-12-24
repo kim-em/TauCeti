@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges and their complements in a pushout of types
@@ -19,20 +22,21 @@ f │      │ f'
   A' ──> B'
      g'
 ```
-The map `g'` is injective off the range of `f` (`TauCeti.Types.injOn_compl_range_of_isPushout`),
-and it carries the complement of the range of `f` exactly onto the complement of the range of
-`f'` (`TauCeti.Types.image_compl_range_of_isPushout`). No injectivity of `f` is needed: the points
-of `A'` outside the range of `f` are not identified with anything in the pushout.
+The map $`g'` is injective off the range of $`f`
+({forward}`TauCeti.Types.injOn_compl_range_of_isPushout`), and it carries the complement of the
+range of $`f` exactly onto the complement of the range of $`f'`
+({forward}`TauCeti.Types.image_compl_range_of_isPushout`). No injectivity of $`f` is needed: the
+points of $`A'` outside the range of $`f` are not identified with anything in the pushout.
 
-When `f` attaches cells along their boundaries, the complement of the range of `f` is the union of
+When $`f` attaches cells along their boundaries, the complement of the range of $`f` is the union of
 the interiors of the cells, so these statements say that the open cells of the pushout are copies
-of the open cells of `A'`, disjoint from `B`.
+of the open cells of $`A'`, disjoint from $`B`.
 
-The two pieces of the pushout meet exactly along the image of `A`
-(`TauCeti.Types.range_inter_range_of_isPushout`). Away from that image, the pushout is the
+The two pieces of the pushout meet exactly along the image of $`A`
+({forward}`TauCeti.Types.range_inter_range_of_isPushout`). Away from that image, the pushout is the
 union of the images of the complements of the two attaching ranges
-(`TauCeti.Types.compl_range_comp_eq_union_image_compl_ranges_of_isPushout`), and these two
-images are disjoint (`TauCeti.Types.disjoint_images_compl_ranges_of_isPushout`).
+({forward}`TauCeti.Types.compl_range_comp_eq_union_image_compl_ranges_of_isPushout`), and these two
+images are disjoint ({forward}`TauCeti.Types.disjoint_images_compl_ranges_of_isPushout`).
 -/
 
 public section
@@ -45,8 +49,8 @@ namespace TauCeti.Types
 
 variable {A A' B B' : Type u} {g : A ⟶ B} {f : A ⟶ A'} {f' : B ⟶ B'} {g' : A' ⟶ B'}
 
-/-- The map from a pushout to `Option A'` that remembers the points of `A'` outside the range of
-`f` and forgets everything else. -/
+/-- The map from a pushout to {lean}`Option A'` that remembers the points of {lean}`A'` outside the
+range of {lean}`f` and forgets everything else. -/
 private noncomputable def complRangeIndicator (sq : IsPushout g f f' g') : B' ⟶ Option A' := by
   classical
   exact sq.desc (TypeCat.ofHom fun _ ↦ none)
@@ -62,15 +66,15 @@ private lemma complRangeIndicator_inr (sq : IsPushout g f f' g') {a' : A'}
     (ha' : a' ∉ Set.range f) : complRangeIndicator sq (g' a') = some a' := by
   simp [complRangeIndicator, ← types_comp_apply g' (sq.desc _ _ _), ha']
 
-/-- In a pushout square of types, the map opposite to `f'` is injective on the complement of the
-range of `f`. -/
+/-- In a pushout square of types, the map opposite to {lean}`f'` is injective on the complement of
+the range of {lean}`f`. -/
 theorem injOn_compl_range_of_isPushout (sq : IsPushout g f f' g') :
     Set.InjOn g' (Set.range f)ᶜ := fun a₁ h₁ a₂ h₂ h ↦ by
   simpa [complRangeIndicator_inr sq h₁, complRangeIndicator_inr sq h₂] using
     congr(complRangeIndicator sq $h)
 
-/-- In a pushout square of types, the map opposite to `f'` carries the complement of the range of
-`f` onto the complement of the range of `f'`. -/
+/-- In a pushout square of types, the map opposite to {lean}`f'` carries the complement of the range
+of {lean}`f` onto the complement of the range of {lean}`f'`. -/
 theorem image_compl_range_of_isPushout (sq : IsPushout g f f' g') :
     g' '' (Set.range f)ᶜ = (Set.range f')ᶜ := by
   refine subset_antisymm ?_ fun b' hb' ↦ ?_
@@ -82,8 +86,8 @@ theorem image_compl_range_of_isPushout (sq : IsPushout g f f' g') :
     · exact ⟨a', ha', rfl⟩
 
 open Set in
-/-- In a pushout square of types, the ranges of `g'` and `f'` meet exactly along the image of the
-attaching type. -/
+/-- In a pushout square of types, the ranges of {lean}`g'` and {lean}`f'` meet exactly along the
+image of the attaching type. -/
 theorem range_inter_range_of_isPushout (sq : IsPushout g f f' g') :
     range g' ∩ range f' = range (g' ∘ f) := by
   ext z

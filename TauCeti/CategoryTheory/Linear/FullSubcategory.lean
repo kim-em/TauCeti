@@ -7,28 +7,36 @@ module
 
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive and linear structure on morphisms of a full subcategory
 
-A full subcategory of a preadditive (resp. `R`-linear) category inherits a preadditive
-(resp. `R`-linear) structure. This file records that the underlying morphism of a sum, a
+A full subcategory of a preadditive (resp. $`R`-linear) category inherits a preadditive
+(resp. $`R`-linear) structure. This file records that the underlying morphism of a sum, a
 negation, a difference or a scalar multiple of morphisms in the full subcategory is the
 corresponding operation applied to the underlying morphisms in the ambient category. The zero
-morphism is Mathlib's `CategoryTheory.ObjectProperty.zero_hom`.
+morphism is Mathlib's {name}`CategoryTheory.ObjectProperty.zero_hom`.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.add_hom`, `CategoryTheory.ObjectProperty.neg_hom`,
-  `CategoryTheory.ObjectProperty.sub_hom`: the underlying morphism of a morphism built from the
-  preadditive structure.
-* `CategoryTheory.ObjectProperty.smul_hom`: the underlying morphism of a scalar multiple.
-* `CategoryTheory.ObjectProperty.nsmul_hom`, `CategoryTheory.ObjectProperty.zsmul_hom`:
-  the underlying morphism of a natural or integer multiple in a preadditive category.
-* `CategoryTheory.ObjectProperty.restrictEndAlgHom`: for `P ≤ Q` and a functor `F` to an
-  `R`-linear category, restricting natural endomorphisms of `Q.ι ⋙ F` to the smaller full
-  subcategory is an `R`-algebra homomorphism; restriction along `le_rfl` is the identity and
-  restrictions compose (`restrictEndAlgHom_refl`, `restrictEndAlgHom_comp`).
+* {forward}`CategoryTheory.ObjectProperty.add_hom`,
+  {forward}`CategoryTheory.ObjectProperty.neg_hom`,
+  {forward}`CategoryTheory.ObjectProperty.sub_hom`: the underlying morphism of a morphism built from
+  the preadditive structure.
+* {forward}`CategoryTheory.ObjectProperty.smul_hom`: the underlying morphism of a scalar multiple.
+* {forward}`CategoryTheory.ObjectProperty.nsmul_hom`,
+  {forward}`CategoryTheory.ObjectProperty.zsmul_hom`: the underlying morphism of a natural or
+  integer multiple in a preadditive category.
+* {forward}`CategoryTheory.ObjectProperty.restrictEndAlgHom`: for $`P \le Q` and a functor $`F` to
+  an $`R`-linear category, restricting natural endomorphisms of
+  {forward_lean (ns := CategoryTheory)}`ObjectProperty.ι Q ⋙ F` to the smaller full subcategory is
+  an $`R`-algebra homomorphism; restriction along {name}`le_rfl` is the identity and restrictions
+  compose
+  ({forward (full := CategoryTheory.ObjectProperty.restrictEndAlgHom_refl)}`restrictEndAlgHom_refl`,
+  {forward (full := CategoryTheory.ObjectProperty.restrictEndAlgHom_comp)}`restrictEndAlgHom_comp`).
 -/
 
 public section
@@ -75,8 +83,8 @@ section Restrict
 variable {D : Type*} [Category* D] [Preadditive D] {R : Type w} [CommSemiring R] [Linear R D]
   {Q S : ObjectProperty C}
 
-/-- For `P ≤ Q`, restricting a natural endomorphism of `Q.ι ⋙ F` to objects satisfying `P` is an
-algebra homomorphism `End (Q.ι ⋙ F) →ₐ[R] End (P.ι ⋙ F)`. -/
+/-- For $`P \le Q`, restricting a natural endomorphism of {lean}`Q.ι ⋙ F` to objects satisfying
+{lean}`P` is an algebra homomorphism {lean}`End (Q.ι ⋙ F) →ₐ[R] End (P.ι ⋙ F)`. -/
 def restrictEndAlgHom (h : P ≤ Q) (F : C ⥤ D) : End (Q.ι ⋙ F) →ₐ[R] End (P.ι ⋙ F) where
   toFun η := .of
     { app Y := η.asHom.app ((ιOfLE h).obj Y)

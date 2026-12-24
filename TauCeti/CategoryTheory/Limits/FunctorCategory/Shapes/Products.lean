@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the evaluation of products and coproducts of functors
 
-Mathlib's `CategoryTheory.Limits.piObjIso F d` identifies the value at `d` of a product of
-functors `F j : D ⥤ C` with the product of their values at `d`. This file records that the
-isomorphism is natural in `d`: under it, the value of the product on a morphism `g : d ⟶ d'` is the
-product of the morphisms `(F j).map g` (`CategoryTheory.Limits.piObjIso_hom_naturality`). For
-presheaves this says that the restriction maps of a product are the products of the restriction
-maps.
+Mathlib's {name}`CategoryTheory.Limits.piObjIso` applied to $`F` and $`d` identifies the value at
+$`d` of a product of functors $`F(j) : D \rightsquigarrow C` with the product of their values at
+$`d`. This file records that the isomorphism is natural in $`d`: under it, the value of the product
+on a morphism $`g : d \longrightarrow d'` is the product of the morphisms $`F(j)(g)`
+({forward}`CategoryTheory.Limits.piObjIso_hom_naturality`). For presheaves this says that the
+restriction maps of a product are the products of the restriction maps.
 
-Dually, `CategoryTheory.Limits.sigmaObjIso_hom_naturality` says that under `sigmaObjIso F d` the
-value of a coproduct of functors on `g` is the coproduct of the morphisms `(F j).map g`. For
-persistence modules this says that the structure maps of a direct sum are the direct sums of the
-structure maps.
+Dually, {forward}`CategoryTheory.Limits.sigmaObjIso_hom_naturality` says that under
+$`\operatorname{sigmaObjIso}(F, d)` the value of a coproduct of functors on $`g` is the coproduct of
+the morphisms $`F(j)(g)`. For persistence modules this says that the structure maps of a direct
+sum are the direct sums of the structure maps.
 -/
 
 public section
@@ -29,7 +32,7 @@ universe w
 
 namespace CategoryTheory.Limits
 
-/-- Under `piObjIso`, the value of a product of functors on a morphism is the product of their
+/-- Under {name}`piObjIso`, the value of a product of functors on a morphism is the product of their
 values on it. -/
 @[reassoc]
 theorem piObjIso_hom_naturality {C D : Type*} [Category* C] [Category* D] {J : Type w}
@@ -39,8 +42,8 @@ theorem piObjIso_hom_naturality {C D : Type*} [Category* C] [Category* D] {J : T
   ext j
   simp [piObjIso_hom_comp_π]
 
-/-- Under `sigmaObjIso`, the value of a coproduct of functors on a morphism is the coproduct of
-their values on it. -/
+/-- Under {name}`sigmaObjIso`, the value of a coproduct of functors on a morphism is the coproduct
+of their values on it. -/
 @[reassoc]
 theorem sigmaObjIso_hom_naturality {C D : Type*} [Category* C] [Category* D] {J : Type w}
     [HasColimitsOfShape (Discrete J) C] (F : J → D ⥤ C) {d d' : D} (g : d ⟶ d') :

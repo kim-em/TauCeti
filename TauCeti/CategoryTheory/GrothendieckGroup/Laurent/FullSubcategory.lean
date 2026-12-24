@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Exact.Graded.FullSubcategory
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Basic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded Grothendieck groups of full subcategories
@@ -20,15 +23,18 @@ exact category.
 
 ## Main results
 
-* `TauCeti.GradedExactStructure.ofExactK0_toUngraded_symm_eulerClassFullSubcategory`: the graded
-  Euler class of a finite resolution is the alternating sum of the graded classes of its terms.
-* `TauCeti.GradedExactStructure.forgetGrading_foldAlternating`: at `q = 1`, forgetting the grading
-  carries the graded Euler class of a finite resolution to the Euler class of its image
+* {forward}`TauCeti.GradedExactStructure.ofExactK0_toUngraded_symm_eulerClassFullSubcategory`: the
+  graded Euler class of a finite resolution is the alternating sum of the graded classes of its
+  terms.
+* {forward}`TauCeti.GradedExactStructure.forgetGrading_foldAlternating`: at $`q = 1`, forgetting the
+  grading carries the graded Euler class of a finite resolution to the Euler class of its image
   resolution.
-* `TauCeti.LaurentK0.mapEquiv_congrFullSubcategory_of`: a graded exact equivalence restricted to
-  full subcategories induces the isomorphism of graded Grothendieck groups `[X] ↦ [e X]`.
-* `TauCeti.LaurentK0.map_lift_surjective`: a graded conflation-exact functor whose images exhaust
-  the target full subcategory up to isomorphism induces a surjection of graded Grothendieck groups.
+* {forward}`TauCeti.LaurentK0.mapEquiv_congrFullSubcategory_of`: a graded exact equivalence
+  restricted to full subcategories induces the isomorphism of graded Grothendieck groups
+  $`[X] \mapsto [e X]`.
+* {forward}`TauCeti.LaurentK0.map_lift_surjective`: a graded conflation-exact functor whose images
+  exhaust the target full subcategory up to isomorphism induces a surjection of graded Grothendieck
+  groups.
 -/
 
 public section
@@ -67,8 +73,8 @@ lemma toUngraded_symm_of (X : R.FullSubcategory) :
     (toUngraded E R hR hRshift).symm (ExactK0.of X) = ExactK0.of X :=
   ExactK0.ofLEEquiv_symm_of _ X
 
-/-- Transported to the graded Grothendieck group, the Euler class of a finite `R`-resolution is
-the alternating sum of the graded classes of its terms. -/
+/-- Transported to the graded Grothendieck group, the Euler class of a finite {lean}`R`-resolution
+is the alternating sum of the graded classes of its terms. -/
 lemma ofExactK0_toUngraded_symm_eulerClassFullSubcategory {X : C}
     (r : E.toExactStructure.FiniteResolution R X) :
     LaurentK0.ofExactK0 _ ((toUngraded E R hR hRshift).symm (r.eulerClassFullSubcategory hR)) =
@@ -105,11 +111,12 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D]
   {F : C ⥤ D} [F.Additive] (hF : E.toExactStructure.IsConflationExact E' F)
   (comm : E.shift.functor ⋙ F ≅ F) (hRQ : ∀ Y : R.FullSubcategory, Q (F.obj Y.obj))
 
-/-- **Forgetting the grading of a finite resolution.** Let `F` be a conflation-exact functor into
-an ungraded exact category with `{1} ⋙ F ≅ F`, carrying the shift-stable extension-closed
-property `R` into an extension-closed property `Q`. Applying `F` to a finite `R`-resolution of `X`
-gives a finite `Q`-resolution of `F X`, and the graded Euler class of the first, specialized at
-`q = 1`, is the Euler class of the second.
+/-- *Forgetting the grading of a finite resolution.* Let {lean}`F` be a conflation-exact functor
+into an ungraded exact category with $`\{1\} \ggg F \cong F`, carrying the shift-stable
+extension-closed property {lean}`R` into an extension-closed property {lean}`Q`. Applying {lean}`F`
+to a finite {lean}`R`-resolution of {lean}`X` gives a finite {lean}`Q`-resolution of
+{lean}`F.obj X`, and the graded Euler class of the first, specialized at $`q = 1`, is the Euler
+class of the second.
 
 Both alternating sums are computed termwise, and forgetting the grading sends the graded class of
 each term to the ungraded class of its image. -/
@@ -161,8 +168,8 @@ local instance : Q.IsClosedUnderIsomorphisms :=
   ObjectProperty.isClosedUnderIsomorphisms_of_containsZero Q
 
 /-- The isomorphism of graded Grothendieck groups induced by a graded exact equivalence restricted
-to full subcategories sends `[X]` to the class of its image under Mathlib's restricted
-equivalence `CategoryTheory.Equivalence.congrFullSubcategory`. -/
+to full subcategories sends $`[X]` to the class of its image under Mathlib's restricted
+equivalence {name}`CategoryTheory.Equivalence.congrFullSubcategory`. -/
 theorem mapEquiv_congrFullSubcategory_of (X : P.FullSubcategory) :
     mapEquiv.{w, w'} (e.congrFullSubcategory hP hQ hPshift hQshift h)
         (of (E.fullSubcategory P hP hPshift) X) =
@@ -171,8 +178,8 @@ theorem mapEquiv_congrFullSubcategory_of (X : P.FullSubcategory) :
     congrArg (fun F ↦ of (E'.fullSubcategory Q hQ hQshift) (F.functor.obj X))
       (GradedExactEquiv.congrFullSubcategory_equiv _ _ _ _ _ h)
 
-/-- The inverse of the isomorphism in `TauCeti.LaurentK0.mapEquiv_congrFullSubcategory_of` sends
-`[Y]` to the class of its image under the inverse of Mathlib's restricted equivalence. -/
+/-- The inverse of the isomorphism in {name}`TauCeti.LaurentK0.mapEquiv_congrFullSubcategory_of`
+sends $`[Y]` to the class of its image under the inverse of Mathlib's restricted equivalence. -/
 theorem mapEquiv_congrFullSubcategory_symm_of (Y : Q.FullSubcategory) :
     (mapEquiv.{w, w'} (e.congrFullSubcategory hP hQ hPshift hQshift h)).symm
         (of (E'.fullSubcategory Q hQ hQshift) Y) =
@@ -191,7 +198,7 @@ theorem map_lift_surjective {F : C ⥤ D} [F.Additive] (hF : GradedConflationExa
     rwa [ObjectProperty.essSurj_lift_iff, Functor.essImage_ι_comp]
   map_surjective _
 
-/-- The class of an explicitly presented ambient finite biproduct in the graded `K₀` of an
+/-- The class of an explicitly presented ambient finite biproduct in the graded $`K_0` of an
 extension-closed, shift-stable full subcategory is the sum of the classes of its summands. -/
 theorem of_biproduct_fullSubcategory {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] {E : GradedExactStructure C} {R : ObjectProperty C}

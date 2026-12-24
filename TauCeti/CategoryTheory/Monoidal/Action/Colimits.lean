@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
+set_option doc.verso true
+
 /-!
 # Colimit preservation for the tensor self-action
 

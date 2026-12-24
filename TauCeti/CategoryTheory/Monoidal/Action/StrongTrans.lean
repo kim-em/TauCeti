@@ -8,34 +8,53 @@ module
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import Mathlib.CategoryTheory.Monoidal.Action.LinearFunctor
 public import TauCeti.CategoryTheory.Monoidal.Action.Pseudofunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant functors as strong transformations
 
-Let a monoid `M` act on categories `C` and `D`, that is, let `Discrete M` act on the left on
-both. A functor `F : C ⥤ D` is equivariant when it is left-linear for these actions in the sense
-of Mathlib's `Functor.LeftLinear`: it carries isomorphisms `F (g ⊙ₗ X) ≅ g ⊙ₗ F X` compatible
-with the unitors and associators of the two actions. Equivalently, it carries natural
-isomorphisms `actionLeft C g ⋙ F ≅ F ⋙ actionLeft D g` satisfying the unit and product
-diagrams; this is `Functor.commActionLeftIso`, defined for an arbitrary monoidal category acting.
+Let a monoid $`M` act on categories $`C` and $`D`, that is, let
+{forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`Discrete M` act on the
+left on both. A functor $`F : C \longrightarrow D` is equivariant when it is left-linear for these
+actions in the sense of Mathlib's
+{name (full := CategoryTheory.Functor.LeftLinear)}`Functor.LeftLinear`: it carries isomorphisms
+$`F(g \odot_l X) \cong g \odot_l F(X)` compatible with the unitors and associators of the two
+actions. Equivalently, it carries natural isomorphisms
+$`\operatorname{actionLeft}(C, g) \ggg F \cong F \ggg \operatorname{actionLeft}(D, g)` satisfying
+the unit and product diagrams; this is
+{forward (full := CategoryTheory.Functor.commActionLeftIso)}`Functor.commActionLeftIso`, defined for
+an arbitrary monoidal category acting.
 
-The actions correspond to the pseudofunctors `pseudofunctor M C` and `pseudofunctor M D` out of
-`LocallyDiscrete (SingleObj M)`, and this file shows that equivariant functors are exactly the
-strong transformations between these pseudofunctors.
+The actions correspond to the pseudofunctors $`\operatorname{pseudofunctor}(M, C)` and
+$`\operatorname{pseudofunctor}(M, D)` out of
+{forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`LocallyDiscrete (SingleObj M)`,
+and this file shows that equivariant functors are exactly the strong transformations between these
+pseudofunctors.
 
-* `MonoidalLeftAction.strongTrans M F` is the strong transformation with component `F` whose
-  naturality isomorphism at `g` comes from `F.commActionLeftIso ⟨g⟩`: its components are the oplax
-  lineators `δₗ F ⟨g⟩ X : F (g ⊙ₗ X) ⟶ g ⊙ₗ F X`. The unit and composition axioms of a strong
-  transformation are the unitality and associativity of these lineators.
-* Conversely `MonoidalLeftAction.functorOfStrongTrans η` is the component of a strong
-  transformation `η` at the unique object, and it is left-linear with lineators the components
-  of the naturality isomorphisms of `η`.
-* `MonoidalLeftAction.strongTransEquiv` packages the two constructions as an equivalence between
-  functors equipped with a left-linear structure and strong transformations. Both round trips
-  hold definitionally, so the comparison keeps the lineators, and not only the functor.
+* {forward (full := CategoryTheory.MonoidalCategory.MonoidalLeftAction.strongTrans)}`MonoidalLeftAction.strongTrans`
+  applied to $`M` and $`F` is the strong transformation with component $`F` whose naturality
+  isomorphism at $`g` comes from
+  {forward (full := CategoryTheory.Functor.commActionLeftIso)}`Functor.commActionLeftIso` of $`F` at
+  $`\langle g \rangle`: its components are the oplax lineators
+  $`\delta_l(F, \langle g \rangle, X) : F(g \odot_l X) \longrightarrow g \odot_l F(X)`. The unit and
+  composition axioms of a strong transformation are the unitality and associativity of these
+  lineators.
+* Conversely $`\operatorname{functorOfStrongTrans}(\eta)` is the component of a strong
+  transformation $`\eta` at the unique object, and it is left-linear with lineators the components
+  of the naturality isomorphisms of $`\eta`.
+* {forward (full := CategoryTheory.MonoidalCategory.MonoidalLeftAction.strongTransEquiv)}`MonoidalLeftAction.strongTransEquiv`
+  packages the two constructions as an equivalence between functors equipped with a left-linear
+  structure and strong transformations. Both round trips hold definitionally, so the comparison
+  keeps the lineators, and not only the functor.
 
-The order conventions are those of `MonoidalLeftAction.pseudofunctor`: the composite `g ≫ h` in
-`SingleObj M` is the product `h * g`, which acts by `actionLeft C g ⋙ actionLeft C h`.
+The order conventions are those of
+{name (full := CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctor)}`MonoidalLeftAction.pseudofunctor`:
+the composite $`g \gg h` in
+{forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`SingleObj M` is the
+product $`h \cdot g`, which acts by
+$`\operatorname{actionLeft}(C, g) \ggg \operatorname{actionLeft}(C, h)`.
 -/
 
 public section
@@ -54,8 +73,9 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] {D D' : Type*} [Category
   [F.LeftLinear C]
 
 /-- A left-linear functor commutes with the action functors: the natural isomorphism
-`actionLeft D c ⋙ F ≅ F ⋙ actionLeft D' c` whose components are the oplax lineators
-`δₗ F c X : F (c ⊙ₗ X) ⟶ c ⊙ₗ F X`, with inverse the lax lineators `μₗ F c X`. -/
+{lean}`actionLeft D c ⋙ F ≅ F ⋙ actionLeft D' c` whose components are the oplax lineators
+$`\delta_l(F, c, X) : F(c \odot_l X) \longrightarrow c \odot_l F(X)`, with inverse the lax lineators
+$`\mu_l F c X`. -/
 def commActionLeftIso (c : C) : actionLeft D c ⋙ F ≅ F ⋙ actionLeft D' c :=
   NatIso.ofComponents (fun X ↦ (LeftLinear.μₗIso F c X).symm)
     (fun f ↦ δₗ_naturality_right F c f)
@@ -81,10 +101,13 @@ section strongTrans
 
 variable (M) (F : C ⥤ D) [F.LeftLinear (Discrete M)]
 
-/-- A functor that is left-linear for actions of a monoid `M` on `C` and on `D` is a strong
-transformation `pseudofunctor M C ⟶ pseudofunctor M D`. Its component at the unique object is
-`F`, and its naturality isomorphism at `g` is the `2`-isomorphism of `Cat` given by
-`F.commActionLeftIso ⟨g⟩ : actionLeft C ⟨g⟩ ⋙ F ≅ F ⋙ actionLeft D ⟨g⟩`. -/
+/-- A functor that is left-linear for actions of a monoid {lean}`M` on {lean}`C` and on {lean}`D` is
+a strong transformation
+$`\operatorname{pseudofunctor}(M, C) \longrightarrow \operatorname{pseudofunctor}(M, D)`. Its
+component at the unique object is {lean}`F`, and its naturality isomorphism at $`g` is the
+$`2`-isomorphism of {name}`Cat` given by
+$`\operatorname{commActionLeftIso}(F, \langle g \rangle) : \operatorname{actionLeft}(C, \langle g \rangle) \ggg F \cong F \ggg \operatorname{actionLeft}(D, \langle g \rangle)`.
+-/
 @[expose] def strongTrans : Pseudofunctor.StrongTrans (pseudofunctor M C) (pseudofunctor M D) where
   app _ := F.toCatHom
   naturality g := Cat.Hom.isoMk (F.commActionLeftIso (⟨g.as⟩ : Discrete M))
@@ -143,15 +166,17 @@ section functorOfStrongTrans
 
 variable (η : Pseudofunctor.StrongTrans (pseudofunctor M C) (pseudofunctor M D))
 
-/-- The functor `C ⥤ D` underlying a strong transformation
-`η : pseudofunctor M C ⟶ pseudofunctor M D`: its component at the unique object. -/
+/-- The functor {lean}`C ⥤ D` underlying a strong transformation
+$`\eta : \operatorname{pseudofunctor}(M, C) \longrightarrow \operatorname{pseudofunctor}(M, D)`: its
+component at the unique object. -/
 @[expose] def functorOfStrongTrans : C ⥤ D :=
   (η.app ⟨SingleObj.star M⟩).toFunctor
 
-/-- The functor underlying a strong transformation `η : pseudofunctor M C ⟶ pseudofunctor M D`
-is left-linear: its oplax lineator `δₗ _ c X` is the component at `X` of the naturality
-isomorphism of `η` at `c`, and its lax lineator is the inverse. The unitality and associativity
-of the lineators are the unit and composition axioms of `η`. -/
+/-- The functor underlying a strong transformation
+$`\eta : \operatorname{pseudofunctor}(M, C) \longrightarrow \operatorname{pseudofunctor}(M, D)` is
+left-linear: its oplax lineator $`{\delta_l}_c X` is the component at $`X` of the naturality
+isomorphism of {lean}`η` at $`c`, and its lax lineator is the inverse. The unitality and
+associativity of the lineators are the unit and composition axioms of {lean}`η`. -/
 instance leftLinearFunctorOfStrongTrans : (functorOfStrongTrans η).LeftLinear (Discrete M) where
   μₗ c X := (η.naturality c).inv.toNatTrans.app X
   δₗ c X := (η.naturality c).hom.toNatTrans.app X
@@ -280,11 +305,12 @@ lemma strongTrans_functorOfStrongTrans
   (rfl)
 
 variable (M C D) in
-/-- Equivariant functors are the strong transformations between the pseudofunctors attached to
-the actions: functors `C ⥤ D` equipped with a left-linear structure for the actions of
-`Discrete M` correspond to strong transformations `pseudofunctor M C ⟶ pseudofunctor M D`. The
-correspondence keeps the lineators: the naturality isomorphisms of `strongTrans M F` have
-components the lineators of `F`. -/
+/-- Equivariant functors are the strong transformations between the pseudofunctors attached to the
+actions: functors {lean}`C ⥤ D` equipped with a left-linear structure for the actions of
+{lean}`Discrete M` correspond to strong transformations
+$`\operatorname{pseudofunctor}(M, C) \longrightarrow \operatorname{pseudofunctor}(M, D)`. The
+correspondence keeps the lineators: the naturality isomorphisms of {name}`strongTrans` applied to
+$`M` and $`F` have components the lineators of $`F`. -/
 def strongTransEquiv : (Σ F : C ⥤ D, F.LeftLinear (Discrete M)) ≃
     Pseudofunctor.StrongTrans (pseudofunctor M C) (pseudofunctor M D) where
   toFun F := letI := F.2; strongTrans M F.1

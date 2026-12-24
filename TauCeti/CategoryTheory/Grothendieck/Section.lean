@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Grothendieck
 public import TauCeti.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.Limits.HasLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections and their coefficient limits
@@ -18,27 +21,33 @@ and compatible transport arrows. Its morphisms are natural transformations over
 the identity of the base. If the fibers are groupoids, these section morphisms
 are invertible, even when the base is not a groupoid.
 
-A functor from the total category to a category `V` restricts to a diagram
-along each section. Taking limits of these diagrams gives a functor from sections
-to `V`. Section isomorphisms induce isomorphisms of the limits via `Functor.mapIso`;
-when every fiber is a groupoid, every section morphism induces an isomorphism.
-After importing `Mathlib.CategoryTheory.Endomorphism`, apply `Functor.mapAut`
-to obtain an action of the automorphism group of a section.
-The projection formula computes the induced maps at every base object;
-functoriality supplies identity and composition.
+A functor from the total category to a category $`V` restricts to a diagram along each section.
+Taking limits of these diagrams gives a functor from sections to $`V`. Section isomorphisms induce
+isomorphisms of the limits via {name (full := CategoryTheory.Functor.mapIso)}`Functor.mapIso`; when
+every fiber is a groupoid, every section morphism induces an isomorphism. After importing
+{module -checked}`Mathlib.CategoryTheory.Endomorphism`, apply
+{name (scope := "Mathlib.CategoryTheory.Endomorphism") (full := CategoryTheory.Functor.mapAut)}`Functor.mapAut`
+to obtain an action of the automorphism group of a section. The projection formula computes the
+induced maps at every base object; functoriality supplies identity and composition.
 
-Construct sections with `Functor.Fiber.mk` from a functor whose composite with the
-projection is the identity. `Section.homMk` constructs a section morphism from a
-natural transformation satisfying the corresponding base identity.
+Construct sections with {name (full := CategoryTheory.Functor.Fiber.mk)}`Functor.Fiber.mk` from a
+functor whose composite with the projection is the identity.
+{forward (full := TauCeti.CategoryTheory.Grothendieck.Section.homMk)}`Section.homMk` constructs a
+section morphism from a natural transformation satisfying the corresponding base identity.
 
-The section category uses Mathlib's `Functor.Fiber` of the postcomposition
-functor, rather than a separate encoding of transport coherence. Coefficient
-maps and their limits use `whiskeringRight`, `limMap` and `Functor.mapAut`.
+The section category uses Mathlib's {name (full := CategoryTheory.Functor.Fiber)}`Functor.Fiber` of
+the postcomposition functor, rather than a separate encoding of transport coherence. Coefficient
+maps and their limits use {name (full := CategoryTheory.Functor.whiskeringRight)}`whiskeringRight`,
+{name (full := CategoryTheory.Limits.limMap)}`limMap` and
+{name (scope := "Mathlib.CategoryTheory.Endomorphism") (full := CategoryTheory.Functor.mapAut)}`Functor.mapAut`.
 No faithfulness of the functor from the total category is required.
 
-Adapted from `Mei/CategoryTheory/Grothendieck/Section.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/Section.lean][Section] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `68536122a97fed8e87bc6870b9427151971b9ab2` (Apache 2.0).
+commit [68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612] (Apache 2.0).
+
+[Section]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/CategoryTheory/Grothendieck/Section.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section

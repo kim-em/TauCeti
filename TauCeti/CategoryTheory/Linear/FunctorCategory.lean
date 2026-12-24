@@ -8,20 +8,29 @@ module
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linearity of evaluation, of `colim` and of flipped functors
+# Linearity of evaluation, of {name (full := CategoryTheory.Limits.colim)}`colim` and of flipped
+functors
 
-For an `R`-linear category `C`, the functor category `J ⥤ C` is `R`-linear with the objectwise
-scalar action (`CategoryTheory.functorCategoryLinear`). This file records three consequences, the
-scalar counterparts of the additivity of evaluation, of `colim` and of `Functor.flip`:
+For an $`R`-linear category $`C`, the functor category $`J \rightarrow C` is $`R`-linear with the
+objectwise scalar action ({name}`CategoryTheory.functorCategoryLinear`). This file records three
+consequences, the scalar counterparts of the additivity of evaluation, of
+{name (full := CategoryTheory.Limits.colim)}`colim` and of
+{name (full := CategoryTheory.Functor.flip)}`Functor.flip`:
 
-* `CategoryTheory.evaluation_obj_linear`: evaluation at an object is an `R`-linear functor;
-* `CategoryTheory.Limits.colim_linear`: taking colimits of shape `J` is an `R`-linear functor
-  `(J ⥤ C) ⥤ C`, since a map out of a colimit is determined by its composites with the
-  colimit insertions;
-* `CategoryTheory.Functor.flip_linear`: if `F : C ⥤ D ⥤ E` is objectwise `R`-linear, that is, each
-  `F.obj X` is `R`-linear, then `F.flip : D ⥤ C ⥤ E` is `R`-linear.
+* {forward}`CategoryTheory.evaluation_obj_linear`: evaluation at an object is an $`R`-linear
+  functor;
+* {forward}`CategoryTheory.Limits.colim_linear`: taking colimits of shape $`J` is an $`R`-linear
+  functor $`(J \rightarrow C) \rightarrow C`, since a map out of a colimit is determined by its
+  composites with the colimit insertions;
+* {forward}`CategoryTheory.Functor.flip_linear`: if $`F \colon C \rightarrow D \rightarrow E` is
+  objectwise $`R`-linear, that is, each $`F(X)` is $`R`-linear, then
+  {name}`CategoryTheory.Functor.flip` of $`F`, a functor $`D \rightarrow C \rightarrow E` is
+  $`R`-linear.
 -/
 
 public section
@@ -37,15 +46,15 @@ instance evaluation_obj_linear {J C : Type*} [Category* J] [Category* C] [Preadd
     [Linear R C] (j : J) : ((evaluation J C).obj j).Linear R where
   map_smul _ _ := NatTrans.app_smul _ _ _
 
-/-- **`colim` is linear.** For an `R`-linear category `C` with colimits of shape `J`, taking the
-colimit is an `R`-linear functor `(J ⥤ C) ⥤ C`. -/
+/-- *{name}`colim` is linear.* For an {lean}`R`-linear category {lean}`C` with colimits of shape
+{lean}`J`, taking the colimit is an {lean}`R`-linear functor {lean}`(J ⥤ C) ⥤ C`. -/
 instance Limits.colim_linear {J C : Type*} [Category* J] [Category* C] [Preadditive C]
     [Linear R C] [HasColimitsOfShape J C] : (colim (J := J) (C := C)).Linear R where
   map_smul {F G} α r := colimit.hom_ext fun j ↦ by
     rw [colimit.ι_map, Linear.comp_smul, colimit.ι_map, NatTrans.app_smul, Linear.smul_comp]
 
-/-- **Flipping an objectwise linear functor gives a linear functor.** If each `F.obj X` is
-`R`-linear, then `F.flip` is `R`-linear. -/
+/-- *Flipping an objectwise linear functor gives a linear functor.* If each $`F(X)` is
+{lean}`R`-linear, then {lean}`F.flip` is {lean}`R`-linear. -/
 instance Functor.flip_linear {C D E : Type*} [Category* C] [Category* D] [Category* E]
     [Preadditive D] [Preadditive E] [CategoryTheory.Linear R D] [CategoryTheory.Linear R E]
     (F : C ⥤ D ⥤ E)

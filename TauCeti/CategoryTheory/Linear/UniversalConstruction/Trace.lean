@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Linear.CyclicTrace
 public import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Trace quotients and state spaces
 
@@ -25,7 +27,7 @@ resolutions into faithfulness of the state functor.
 
 * C. Blanchet, N. Habegger, G. Masbaum and P. Vogel, *Topological quantum field theories
   derived from the Kauffman bracket*, Topology 34 (1995), 883–927, Proposition 1.1.
-* H. Goertz, L. Marino and P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+* H. Goertz, L. Marino and P. Wedrich, _Monoidal 2-categories from foam evaluation_,
   arXiv:2602.11120v1, Lemmas 3.18–3.19 and 3.24–3.26.
 -/
 
@@ -103,7 +105,7 @@ theorem mem_ideal_iff_of_id_eq_sum {X Y : C} {ι : Type*} (s : Finset ι)
       simpa only [Category.assoc] using
         (mem_actionIdeal_iff U (t.trace U) f).mp hf (a i) (g ≫ b i)
 
-/-- If all objects admit finite identity resolutions through `U`, trace tests and
+/-- If all objects admit finite identity resolutions through {lean}`U`, trace tests and
 state-action tests define the same ideal. This does not assert such resolutions exist. -/
 theorem ideal_eq_actionIdeal
     (h : ∀ X : C, ∃ (n : ℕ) (a : Fin n → (U ⟶ X)) (b : Fin n → (X ⟶ U)),

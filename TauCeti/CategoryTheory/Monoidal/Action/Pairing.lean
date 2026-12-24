@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Monoidal.Action.Coherence
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Dual pairs acting by adjoint functors
 

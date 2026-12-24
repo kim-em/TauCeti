@@ -8,15 +8,17 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option doc.verso true
+
 /-!
 # Invertibility of natural transformations along colimits
 
-A natural transformation `α : F ⟶ G` between functors preserving a colimit is invertible at the
-colimit point once it is invertible on the diagram. In particular, if `F` and `G` preserve
-colimits of parallel pairs (hence cokernels) and every object is the cokernel of a morphism
-between objects at which `α` is invertible, then `α` is an isomorphism. This is how a natural
-transformation between colimit-preserving functors out of a module category is shown to be an
-isomorphism from its values on generators.
+A natural transformation $`\alpha : F \longrightarrow G` between functors preserving a colimit is
+invertible at the colimit point once it is invertible on the diagram. In particular, if $`F` and
+$`G` preserve colimits of parallel pairs (hence cokernels) and every object is the cokernel of a
+morphism between objects at which $`\alpha` is invertible, then $`\alpha` is an isomorphism. This is
+how a natural transformation between colimit-preserving functors out of a module category is shown
+to be an isomorphism from its values on generators.
 -/
 
 public section
@@ -36,9 +38,9 @@ theorem isIso_app_coconePt_of_forall_isIso_app {J : Type*} [Category* J] {K : J 
   have : IsIso (Functor.whiskerLeft K α) := NatIso.isIso_of_isIso_app _
   exact isIso_app_coconePt_of_preservesColimit K α c hc
 
-/-- A natural transformation between functors preserving colimits of shape `WalkingParallelPair`
-(hence cokernels) is an isomorphism if every object is the cokernel of a morphism between objects
-at which it is invertible. -/
+/-- A natural transformation between functors preserving colimits of shape
+{name}`WalkingParallelPair` (hence cokernels) is an isomorphism if every object is the cokernel of a
+morphism between objects at which it is invertible. -/
 theorem isIso_of_forall_isColimit_cokernelCofork [HasZeroMorphisms C]
     [PreservesColimitsOfShape WalkingParallelPair F]
     [PreservesColimitsOfShape WalkingParallelPair G]

@@ -8,59 +8,72 @@ module
 public import TauCeti.CategoryTheory.GrothendieckGroup.Relative.Boundary
 
 import TauCeti.CategoryTheory.GrothendieckGroup.Relative.StableClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the boundary map without fullness
 
-Let `T : C ⥤ D` be a functor preserving zero morphisms and binary biproducts, such as an additive
-functor between additive categories, and let `K₀(T)` be its relative group (`TauCeti.RelativeK0`).
-This file proves that for every summand-dense `T` the sequence
+Let $`T : C \to D` be a functor preserving zero morphisms and binary biproducts, such as an additive
+functor between additive categories, and let $`K_0(T)` be its relative group
+({name}`TauCeti.RelativeK0`). This file proves that for every summand-dense $`T` the sequence
 
-```text
+```
 K₁ᴮ(C) ──▶ K₁ᴮ(D) ──δ──▶ K₀(T)
 ```
 
-is exact at `K₁ᴮ(D)` (`TauCeti.RelativeK0.exact_bassK1Map_boundary`), where `δ` is the boundary
-map `TauCeti.RelativeK0.boundary`. Together with `TauCeti.RelativeK0.exact_boundary_toSplitK0` and
-`TauCeti.RelativeK0.exact_toSplitK0_splitK0Map`, the sequence
-`K₁ᴮ(C) → K₁ᴮ(D) → K₀(T) → K₀(C) → K₀(D)` is then exact at its three interior terms for every
-summand-dense `T` out of a category with a zero object. No fullness of `T` is assumed.
+is exact at $`K_1^B(D)` ({forward}`TauCeti.RelativeK0.exact_bassK1Map_boundary`), where $`\delta` is
+the boundary map {name}`TauCeti.RelativeK0.boundary`. Together with
+{name}`TauCeti.RelativeK0.exact_boundary_toSplitK0` and
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Relative.Exact")}`TauCeti.RelativeK0.exact_toSplitK0_splitK0Map`,
+the sequence $`K_1^B(C) \to K_1^B(D) \to K_0(T) \to K_0(C) \to K_0(D)` is then exact at its three
+interior terms for every summand-dense $`T` out of a category with a zero object. No fullness of
+$`T` is assumed.
 
 The input is a criterion for a triple to have class zero
-(`TauCeti.RelativeK0.of_eq_zero_iff_exists_bassK1_mem_range`): `(P, α, Q)` has class zero in
-`K₀(T)` iff, after adding an identity triple `(S, 1, S)`, there is an isomorphism
-`g : Q ⊞ S ≅ P ⊞ S` of `C` such that the automorphism `T g ∘ (α ⊞ 1)` of `T (P ⊞ S)` has a class
-in `K₁ᴮ(D)` which comes from `K₁ᴮ(C)`. For a full `T` the stronger stable isomorphism criterion
-`TauCeti.RelativeK0.of_eq_zero_iff` holds, but without fullness it fails: for base change from
-finitely generated free `ℤ`-modules to `ℚ`-modules, the triple `(ℤ², diag(2, 1/2), ℤ²)` has class
-zero without being stably isomorphic to an identity triple. The criterion accepts it with `S = 0`
-and `g = 1`: the automorphism `diag(2, 1/2)` of `ℚ²` has determinant one, so its class in `K₁ᴮ(D)`
-is zero, since `K₁` of a field is detected by the determinant.
+({forward}`TauCeti.RelativeK0.of_eq_zero_iff_exists_bassK1_mem_range`): $`(P, \alpha, Q)` has class
+zero in $`K_0(T)` iff, after adding an identity triple $`(S, 1, S)`, there is an isomorphism
+$`g : Q \oplus S \cong P \oplus S` of $`C` such that the automorphism
+$`T(g) \circ (\alpha \oplus 1)` of $`T(P \oplus S)` has a class in $`K_1^B(D)` which comes from
+$`K_1^B(C)`. For a full $`T` the stronger stable isomorphism criterion
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Relative.StableIso")}`TauCeti.RelativeK0.of_eq_zero_iff`
+holds, but without fullness it fails: for base change from finitely generated free
+$`\mathbb{Z}`-modules to $`\mathbb{Q}`-modules, the triple
+$`(\mathbb{Z}^2, \operatorname{diag}(2, 1/2), \mathbb{Z}^2)` has class zero without being stably
+isomorphic to an identity triple. The criterion accepts it with $`S = 0` and $`g = 1`: the
+automorphism $`\operatorname{diag}(2, 1/2)` of $`\mathbb{Q}^2` has determinant one, so its class in
+$`K_1^B(D)` is zero, since $`K_1` of a field is detected by the determinant.
 
 ## Implementation notes
 
-The criterion comes from a relation on triples. Call two triples `x` and `y` related when there
-are isomorphisms `u : x.fst ≅ y.fst` and `v : x.snd ≅ y.snd` in `C` whose square with the
-isomorphisms of the triples commutes up to an automorphism of `T x.fst`, the *defect*
-`T u⁻¹ ∘ y⁻¹ ∘ T v ∘ x`, whose class in `K₁ᴮ(D)` comes from `K₁ᴮ(C)`. When the square commutes the
-triples are isomorphic. This relation is a triple congruence
-(`TauCeti.RelativeK0.TripleCongruence`), so triples of the same class in `K₀(T)` become related
-after adding identity triples (`TauCeti.RelativeK0.TripleCongruence.exists_r_of_of_eq`). Unlike
-isomorphism of triples, which gives `TauCeti.RelativeK0.of_eq_of_iff`, it satisfies the
-composition relation without fullness: `(P, α, Q) ⊞ (Q, β, S)` and `(P, β ∘ α, S) ⊞ (Q, 1, Q)`
-are related by the identity of `P ⊞ Q` and the braiding `Q ⊞ S ≅ S ⊞ Q`, with defect the
-automorphism `[[0, α⁻¹], [α, 0]]` of `T P ⊞ T Q`. Transporting it along `α ⊞ 1` gives the braiding
-of `T Q ⊞ T Q`, the image of the braiding of `Q ⊞ Q`.
+The criterion comes from a relation on triples. Call two triples $`x` and $`y` related when there
+are isomorphisms $`u` from the first end of $`x` to the first end of $`y` and $`v` from the second
+end of $`x` to the second end of $`y` in $`C` whose square with the isomorphisms of the triples
+commutes up to an automorphism of $`T(x.\mathrm{fst})`, the _defect_
+$`T u^{-1} \circ y^{-1} \circ T v \circ x`, whose class in $`K_1^B(D)` comes from $`K_1^B(C)`. When
+the square commutes the triples are isomorphic. This relation is a triple congruence
+({name}`TauCeti.RelativeK0.TripleCongruence`), so triples of the same class in $`K_0(T)` become
+related after adding identity triples
+({name}`TauCeti.RelativeK0.TripleCongruence.exists_r_of_of_eq`). Unlike isomorphism of triples,
+which gives
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Relative.StableIso")}`TauCeti.RelativeK0.of_eq_of_iff`,
+it satisfies the composition relation without fullness: $`(P, \alpha, Q) \oplus (Q, \beta, S)` and
+$`(P, \beta \circ \alpha, S) \oplus (Q, 1, Q)` are related by the identity of $`P \oplus Q` and the
+braiding $`Q \oplus S \cong S \oplus Q`, with defect the automorphism
+$`[[0, \alpha^{-1}], [\alpha, 0]]` of $`T(P) \oplus T(Q)`. Transporting it along $`\alpha \oplus 1`
+gives the braiding of $`T(Q) \oplus T(Q)`, the image of the braiding of $`Q \oplus Q`.
 
 ## Main results
 
-* `TauCeti.RelativeK0.of_eq_zero_iff_exists_bassK1_mem_range`: the zero criterion for `K₀(T)`.
-* `TauCeti.RelativeK0.exact_bassK1Map_boundary`: for summand-dense `T`, the sequence
-  `K₁ᴮ(C) → K₁ᴮ(D) → K₀(T)` is exact at `K₁ᴮ(D)`.
+* {forward}`TauCeti.RelativeK0.of_eq_zero_iff_exists_bassK1_mem_range`: the zero criterion for
+  $`K_0(T)`.
+* {forward}`TauCeti.RelativeK0.exact_bassK1Map_boundary`: for summand-dense $`T`, the sequence
+  $`K_1^B(C) \to K_1^B(D) \to K_0(T)` is exact at $`K_1^B(D)`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Definition 2.10, (2.10.2) and Exercise 2.17 (the relative group of a cofinal functor and its
   exact sequence).
 -/
@@ -81,15 +94,15 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts
   {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D] [HasBinaryBiproducts D]
   {T : C ⥤ D} [T.PreservesZeroMorphisms] [PreservesBiproductsOfShape WalkingPair T]
 
-/-- The defect of a pair of isomorphisms `u : x.fst ≅ y.fst` and `v : x.snd ≅ y.snd` between the
-ends of two triples: the automorphism `T u⁻¹ ∘ y⁻¹ ∘ T v ∘ x` of `T x.fst`, which is the identity
-exactly when `(u, v)` is an isomorphism of triples. -/
+/-- The defect of a pair of isomorphisms {lean}`u : x.fst ≅ y.fst` and {lean}`v : x.snd ≅ y.snd`
+between the ends of two triples: the automorphism $`T u^{-1} \circ y^{-1} \circ T v \circ x` of
+{lean}`T.obj x.fst`, which is the identity exactly when $`(u, v)` is an isomorphism of triples. -/
 private noncomputable def defect {x y : T ⊡ T} (u : x.fst ≅ y.fst) (v : x.snd ≅ y.snd) :
     T.obj x.fst ≅ T.obj x.fst :=
   x.iso ≪≫ T.mapIso v ≪≫ y.iso.symm ≪≫ T.mapIso u.symm
 
-/-- Two triples are related when isomorphisms of their ends have a defect whose class in `K₁ᴮ(D)`
-comes from `K₁ᴮ(C)`. -/
+/-- Two triples are related when isomorphisms of their ends have a defect whose class in $`K_1^B(D)`
+comes from $`K_1^B(C)`. -/
 private def DefectIso (x y : T ⊡ T) : Prop :=
   ∃ (u : x.fst ≅ y.fst) (v : x.snd ≅ y.snd), BassK1.of (defect u v) ∈ (BassK1.map T).range
 
@@ -153,10 +166,11 @@ private lemma DefectIso.tripleBiprod {x x' y y' : T ⊡ T} :
     rw [hc, BassK1.of_mapIso]
     exact add_mem h h'
 
-/-- **The composition relation up to defect.** The triples `(P, α, Q) ⊞ (Q, β, S)` and
-`(P, β ∘ α, S) ⊞ (Q, 1, Q)` are related through the identity of `P ⊞ Q` and the braiding of
-`Q ⊞ S`. The defect is the automorphism `[[0, α⁻¹], [α, 0]]` of `T P ⊞ T Q`, which is the
-braiding of `T Q ⊞ T Q` transported along `α ⊞ 1`. -/
+/-- *The composition relation up to defect.* The triples $`(P, \alpha, Q) \oplus (Q, \beta, S)` and
+$`(P, \beta \circ \alpha, S) \oplus (Q, 1, Q)` are related through the identity of {lean}`P ⊞ Q` and
+the braiding of {lean}`Q ⊞ S`. The defect is the automorphism $`[[0, \alpha^{-1}], [\alpha, 0]]` of
+$`T(P) \oplus T(Q)`, which is the braiding of $`T(Q) \oplus T(Q)` transported along
+$`\alpha \oplus 1`. -/
 private lemma defectIso_trans {P Q S : C} (α : T.obj P ≅ T.obj Q) (β : T.obj Q ≅ T.obj S) :
     DefectIso (tripleBiprod T ⟨P, Q, α⟩ ⟨Q, S, β⟩)
       (tripleBiprod T ⟨P, S, α ≪≫ β⟩ ⟨Q, Q, Iso.refl _⟩) := by
@@ -181,7 +195,7 @@ private lemma defectIso_trans {P Q S : C} (α : T.obj P ≅ T.obj Q) (β : T.obj
   exact ⟨BassK1.of (biprod.braiding Q Q), (BassK1.map_of T _).trans (BassK1.of_conjugate e _).symm⟩
 
 variable (T) in
-/-- Isomorphism of triples up to a defect coming from `K₁ᴮ(C)`, as a triple congruence. -/
+/-- Isomorphism of triples up to a defect coming from $`K_1^B(C)`, as a triple congruence. -/
 private noncomputable def defectTripleCongruence : TripleCongruence T where
   r := DefectIso
   r_of_iso := defectIso_of_iso
@@ -199,11 +213,12 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts
   {T : C ⥤ D} [T.PreservesZeroMorphisms] [PreservesBiproductsOfShape WalkingPair T]
   [T.IsSummandDense] [EssentiallySmall.{w} C] [LocallySmall.{w} D]
 
-/-- **The zero criterion for the relative group.** For a summand-dense functor `T`, a triple
-`(P, α, Q)` has class zero in `K₀(T)` iff, for some object `S` of `C` and some isomorphism
-`g : Q ⊞ S ≅ P ⊞ S` of `C`, the automorphism `T g ∘ (α ⊞ 1_S)` of `T (P ⊞ S)` has a class in
-`K₁ᴮ(D)` which is the image of a class in `K₁ᴮ(C)`. Here `α ⊞ 1_S` is read through the
-identifications `T (X ⊞ S) ≅ T X ⊞ T S`. -/
+/-- *The zero criterion for the relative group.* For a summand-dense functor {lean}`T`, a triple
+$`(P, \alpha, Q)` has class zero in $`K_0(T)` iff, for some object $`S` of {lean}`C` and some
+isomorphism $`g : Q \oplus S \cong P \oplus S` of {lean}`C`, the automorphism
+$`T(g) \circ (\alpha \oplus 1_S)` of $`T(P \oplus S)` has a class in $`K_1^B(D)` which is the image
+of a class in $`K_1^B(C)`. Here $`\alpha \oplus 1_S` is read through the identifications
+$`T(X \oplus S) \cong T(X) \oplus T(S)`. -/
 theorem of_eq_zero_iff_exists_bassK1_mem_range {P Q : C} (α : T.obj P ≅ T.obj Q) :
     (of ⟨P, Q, α⟩ : RelativeK0.{w} T) = 0 ↔ ∃ (S : C) (g : Q ⊞ S ≅ P ⊞ S),
       BassK1.of (T.mapBiprod P S ≪≫ biprod.mapIso α (Iso.refl _) ≪≫ (T.mapBiprod Q S).symm ≪≫
@@ -238,9 +253,9 @@ theorem of_eq_zero_iff_exists_bassK1_mem_range {P Q : C} (α : T.obj P ≅ T.obj
       boundary_bassK1Map_eq_zero]
 
 variable (T) in
-/-- **Exactness of `K₁ᴮ(C) → K₁ᴮ(D) → K₀(T)` at `K₁ᴮ(D)`** for a summand-dense functor `T`, which
-need not be full: a class in `K₁ᴮ(D)` has zero boundary exactly when it is the image of a class in
-`K₁ᴮ(C)`. -/
+/-- *Exactness of $`K_1^B(C) \to K_1^B(D) \to K_0(T)` at $`K_1^B(D)`* for a summand-dense functor
+{lean}`T`, which need not be full: a class in $`K_1^B(D)` has zero boundary exactly when it is the
+image of a class in $`K_1^B(C)`. -/
 theorem exact_bassK1Map_boundary : Function.Exact (BassK1.map T) (boundary.{w} T) := by
   intro z
   refine ⟨fun hz ↦ ?_, fun ⟨y, hy⟩ ↦ hy ▸ boundary_bassK1Map_eq_zero T y⟩

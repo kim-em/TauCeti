@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 public import Mathlib.CategoryTheory.Adjunction.Comma
 public import TauCeti.CategoryTheory.Adjunction.Whiskering
 
+set_option doc.verso true
+
 /-!
 # Pointwise left Kan extension along a left adjoint
 

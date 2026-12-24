@@ -10,68 +10,75 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
 public import Mathlib.CategoryTheory.GradedObject.Monoidal
 public import Mathlib.Algebra.Order.Antidiag.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness and reindexing for tensor products of graded objects
 
-The tensor product of two graded objects `X` and `Y` has the coproduct of the `X i ⊗ Y j` with
-`i + j = n` in degree `n` (`CategoryTheory.GradedObject.Monoidal.tensorObj`).  This file records
-facts about these coproducts which are used to compare homology of tensor products of complexes.
+The tensor product of two graded objects $`X` and $`Y` has the coproduct of the $`X i \otimes Y j`
+with $`i + j = n` in degree $`n` ({name}`CategoryTheory.GradedObject.Monoidal.tensorObj`). This file
+records facts about these coproducts which are used to compare homology of tensor products of
+complexes.
 
 * The map of coproducts over the fibres of a map induced by a morphism of graded objects is a
-  map of colimits of discrete diagrams (`CategoryTheory.GradedObject.mapMap_eq_colimMap`).
+  map of colimits of discrete diagrams ({forward}`CategoryTheory.GradedObject.mapMap_eq_colimMap`).
 * A family of monomorphisms induces a monomorphism on coproducts over the fibres of a map, when
-  colimits of that shape preserve monomorphisms (`CategoryTheory.GradedObject.mono_mapMap`), and
-  a family of epimorphisms induces an epimorphism (`CategoryTheory.GradedObject.epi_mapMap`).
-  When these coproducts are exact, a family of exact sequences induces an exact sequence
-  (`CategoryTheory.GradedObject.exact_mapMap`), and likewise a family of short exact sequences
-  induces a short exact sequence (`CategoryTheory.GradedObject.shortExact_mapMap`).  In particular
-  the tensor product of morphisms of graded objects is a monomorphism in a degree whose
-  coproducts preserve monomorphisms as soon as each summand is
-  (`CategoryTheory.GradedObject.Monoidal.mono_tensorHom`), for instance in a degree with finitely
-  many summands, or for graded modules.  Tensoring with an identity is the map of coproducts
-  induced by the whiskerings (`CategoryTheory.GradedObject.Monoidal.id_tensorHom_eq_mapMap`), so
-  these facts apply to it.
-* The inclusion of a summand `X i ⊗ Y j` into the tensor product is a split monomorphism in a
-  category with zero morphisms (`CategoryTheory.GradedObject.Monoidal.isSplitMono_ιTensorObj`).
-  It is an isomorphism when one factor vanishes outside a single degree
-  (`CategoryTheory.GradedObject.Monoidal.isIso_ιTensorObj_of_isZero_right`,
-  `CategoryTheory.GradedObject.Monoidal.isIso_ιTensorObj_of_isZero_left`), and the tensor
+  colimits of that shape preserve monomorphisms
+  ({forward}`CategoryTheory.GradedObject.mono_mapMap`), and a family of epimorphisms induces an
+  epimorphism ({forward}`CategoryTheory.GradedObject.epi_mapMap`). When these coproducts are exact,
+  a family of exact sequences induces an exact sequence
+  ({forward}`CategoryTheory.GradedObject.exact_mapMap`), and likewise a family of short exact
+  sequences induces a short exact sequence
+  ({forward}`CategoryTheory.GradedObject.shortExact_mapMap`). In particular the tensor product of
+  morphisms of graded objects is a monomorphism in a degree whose coproducts preserve monomorphisms
+  as soon as each summand is ({forward}`CategoryTheory.GradedObject.Monoidal.mono_tensorHom`), for
+  instance in a degree with finitely many summands, or for graded modules. Tensoring with an
+  identity is the map of coproducts induced by the whiskerings
+  ({forward}`CategoryTheory.GradedObject.Monoidal.id_tensorHom_eq_mapMap`), so these facts apply to
+  it.
+* The inclusion of a summand $`X i \otimes Y j` into the tensor product is a split monomorphism in a
+  category with zero morphisms
+  ({forward}`CategoryTheory.GradedObject.Monoidal.isSplitMono_ιTensorObj`). It is an isomorphism
+  when one factor vanishes outside a single degree
+  ({forward}`CategoryTheory.GradedObject.Monoidal.isIso_ιTensorObj_of_isZero_right`,
+  {forward}`CategoryTheory.GradedObject.Monoidal.isIso_ιTensorObj_of_isZero_left`), and the tensor
   product vanishes in a degree when one factor vanishes in every degree contributing to it
-  (`CategoryTheory.GradedObject.Monoidal.isZero_tensorObj_of_isZero_right`,
-  `CategoryTheory.GradedObject.Monoidal.isZero_tensorObj_of_isZero_left`). For any bifunctor
-  `F`, `CategoryTheory.GradedObject.mapBifunctorMapObj` vanishes in a degree all of whose summands
-  vanish (`CategoryTheory.GradedObject.isZero_mapBifunctorMapObj`), and the inclusion of a summand
-  is an isomorphism when the other summands of its degree vanish
-  (`CategoryTheory.GradedObject.isIso_ιMapBifunctorMapObj_of_isZero`).
-* If `Y` vanishes in the degrees which are not of the form `q + 1`, for instance in degree `0` for
-  graded objects indexed by `ℕ`, then the summands of `X ⊗ Y` in degree `m + 1` are those of `X`
-  tensored with `Y` shifted down by one, in degree `m`
-  (`CategoryTheory.GradedObject.Monoidal.tensorObjSuccIso`), and symmetrically for `X` when the
-  indices commute (`CategoryTheory.GradedObject.Monoidal.succTensorObjIso`).  This identifies the
-  degree shift of a connecting morphism between tensor products.
-* For graded objects indexed by a type with an addition and antidiagonals, such as `ℕ`, the
-  coproduct over `i + j = n` defining `CategoryTheory.GradedObject.mapBifunctorMapObj` is the
-  biproduct indexed by `Finset.antidiagonal n`
-  (`CategoryTheory.GradedObject.mapBifunctorMapObjIsoBiproduct`), and so is the tensor product in
-  degree `n` (`CategoryTheory.GradedObject.Monoidal.tensorObjIsoBiproduct`).
-* For graded objects indexed by an additive commutative group, such as `ℤ`, the coproduct over
-  `p + q = m` defining `CategoryTheory.GradedObject.mapBifunctorMapObj` for `X` and `Y` reindexed
-  by `p ↦ -p` is the coproduct over `a + b = n` for `X` and `Y`, when `m + n = 0`
-  (`CategoryTheory.GradedObject.mapBifunctorMapObjNegIso`).
+  ({forward}`CategoryTheory.GradedObject.Monoidal.isZero_tensorObj_of_isZero_right`,
+  {forward}`CategoryTheory.GradedObject.Monoidal.isZero_tensorObj_of_isZero_left`). For any
+  bifunctor $`F`, {name}`CategoryTheory.GradedObject.mapBifunctorMapObj` vanishes in a degree all of
+  whose summands vanish ({forward}`CategoryTheory.GradedObject.isZero_mapBifunctorMapObj`), and the
+  inclusion of a summand is an isomorphism when the other summands of its degree vanish
+  ({forward}`CategoryTheory.GradedObject.isIso_ιMapBifunctorMapObj_of_isZero`).
+* If $`Y` vanishes in the degrees which are not of the form $`q + 1`, for instance in degree $`0`
+  for graded objects indexed by $`\mathbb{N}`, then the summands of $`X \otimes Y` in degree
+  $`m + 1` are those of $`X` tensored with $`Y` shifted down by one, in degree $`m`
+  ({forward}`CategoryTheory.GradedObject.Monoidal.tensorObjSuccIso`), and symmetrically for $`X`
+  when the indices commute ({forward}`CategoryTheory.GradedObject.Monoidal.succTensorObjIso`). This
+  identifies the degree shift of a connecting morphism between tensor products.
+* For graded objects indexed by a type with an addition and antidiagonals, such as $`\mathbb{N}`,
+  the coproduct over $`i + j = n` defining {name}`CategoryTheory.GradedObject.mapBifunctorMapObj` is
+  the biproduct indexed by {name}`Finset.antidiagonal` of $`n`
+  ({forward}`CategoryTheory.GradedObject.mapBifunctorMapObjIsoBiproduct`), and so is the tensor
+  product in degree $`n` ({forward}`CategoryTheory.GradedObject.Monoidal.tensorObjIsoBiproduct`).
+* For graded objects indexed by an additive commutative group, such as $`\mathbb{Z}`, the coproduct
+  over $`p + q = m` defining {name}`CategoryTheory.GradedObject.mapBifunctorMapObj` for $`X` and
+  $`Y` reindexed by $`p \mapsto -p` is the coproduct over $`a + b = n` for $`X` and $`Y`, when
+  $`m + n = 0` ({forward}`CategoryTheory.GradedObject.mapBifunctorMapObjNegIso`).
 * For graded objects indexed by an additive group, tensoring with a graded object which is the
   tensor unit in every degree gives, in each degree, the coproduct of all the terms of the other
-  factor (`CategoryTheory.GradedObject.Monoidal.tensorObjIsoSigmaOfIsoTensorUnit`). If it is the
-  tensor unit in the degrees satisfying a predicate `S` and zero in the others, the tensor product
-  in degree `n` is the coproduct of the terms `Y q` with `S (n - q)`
-  (`CategoryTheory.GradedObject.Monoidal.tensorObjIsoSigmaOfIsoTensorUnitOfIsZero`).
-* The inclusions of summands of a tensor product with equal bidegrees agree up to the
-  identification of the summands (`CategoryTheory.GradedObject.Monoidal.eqToHom_comp_ιTensorObj`),
-  and the unitors of graded objects act on the summands of bidegrees `(0, j)` and `(j, 0)` by the
-  unitors of `C` (`CategoryTheory.GradedObject.Monoidal.ιTensorObj_leftUnitor_hom`,
-  `CategoryTheory.GradedObject.Monoidal.ιTensorObj_rightUnitor_hom`). The identifications of the
-  units of two gradings in degree `0` with `𝟙_ C` agree
-  (`CategoryTheory.GradedObject.Monoidal.eqToHom_comp_tensorUnit₀_hom`).
+  factor ({forward}`CategoryTheory.GradedObject.Monoidal.tensorObjIsoSigmaOfIsoTensorUnit`). If it
+  is the tensor unit in the degrees satisfying a predicate $`S` and zero in the others, the tensor
+  product in degree $`n` is the coproduct of the terms $`Y(q)` with $`S(n - q)`
+  ({forward}`CategoryTheory.GradedObject.Monoidal.tensorObjIsoSigmaOfIsoTensorUnitOfIsZero`).
+* The inclusions of summands of a tensor product with equal bidegrees agree up to the identification
+  of the summands ({forward}`CategoryTheory.GradedObject.Monoidal.eqToHom_comp_ιTensorObj`), and the
+  unitors of graded objects act on the summands of bidegrees $`(0, j)` and $`(j, 0)` by the unitors
+  of $`C` ({forward}`CategoryTheory.GradedObject.Monoidal.ιTensorObj_leftUnitor_hom`,
+  {forward}`CategoryTheory.GradedObject.Monoidal.ιTensorObj_rightUnitor_hom`). The identifications
+  of the units of two gradings in degree $`0` with $`𝟙_C` agree
+  ({forward}`CategoryTheory.GradedObject.Monoidal.eqToHom_comp_tensorUnit₀_hom`).
 -/
 
 public section
@@ -84,8 +91,8 @@ namespace CategoryTheory.GradedObject
 
 variable {I J C : Type*} [Category* C]
 
-/-- The map of coproducts over the fibre of `p : I → J` over `j` induced by a morphism of graded
-objects is the map of colimits of the corresponding discrete diagrams. -/
+/-- The map of coproducts over the fibre of $`p : I \to J` over {lean}`j` induced by a morphism of
+graded objects is the map of colimits of the corresponding discrete diagrams. -/
 lemma mapMap_eq_colimMap {X Y : GradedObject I C} (φ : X ⟶ Y) (p : I → J) [X.HasMap p]
     [Y.HasMap p] (j : J) :
     mapMap φ p j = colimMap (Discrete.natTrans fun i ↦ φ i.as.val :
@@ -97,7 +104,7 @@ lemma mapMap_eq_colimMap {X Y : GradedObject I C} (φ : X ⟶ Y) (p : I → J) [
     Discrete.functor (X.mapObjFun p j) ⟶ Discrete.functor (Y.mapObjFun p j)) ⟨⟨i, hi⟩⟩).symm
 
 /-- A morphism of graded objects which is a monomorphism in each degree induces a monomorphism on
-the coproducts over the fibre of `p : I → J` over `j`, when colimits of that shape preserve
+the coproducts over the fibre of $`p : I \to J` over {lean}`j`, when colimits of that shape preserve
 monomorphisms. -/
 lemma mono_mapMap {X Y : GradedObject I C} (φ : X ⟶ Y) (p : I → J) [X.HasMap p]
     [Y.HasMap p] (j : J) [HasColimitsOfShape (Discrete (p ⁻¹' {j})) C]
@@ -111,14 +118,15 @@ lemma mono_mapMap {X Y : GradedObject I C} (φ : X ⟶ Y) (p : I → J) [X.HasMa
   exact CategoryTheory.Functor.map_mono colim α
 
 /-- A morphism of graded objects which is an epimorphism in each degree induces an epimorphism on
-the coproducts over the fibre of `p : I → J` over `j`. -/
+the coproducts over the fibre of $`p : I \to J` over {lean}`j`. -/
 lemma epi_mapMap {X Y : GradedObject I C} (φ : X ⟶ Y) (p : I → J) [X.HasMap p]
     [Y.HasMap p] (j : J) [∀ i, Epi (φ i)] : Epi (mapMap φ p j) where
   left_cancellation g₁ g₂ h := mapObj_ext _ _ _ _ fun i hi ↦ by
     rw [← cancel_epi (φ i), ← ι_mapMap_assoc φ p i j hi, h, ι_mapMap_assoc]
 
-/-- A short complex of graded objects which is exact in each degree induces an exact sequence on
-the coproducts over the fibre of `p : I → J` over `j`, when coproducts of that shape are exact. -/
+/-- A short complex of graded objects which is exact in each degree induces an exact sequence on the
+coproducts over the fibre of $`p : I \to J` over {lean}`j`, when coproducts of that shape are exact.
+-/
 lemma exact_mapMap [Abelian C] (S : ShortComplex (GradedObject I C)) (p : I → J)
     [S.X₁.HasMap p] [S.X₂.HasMap p] [S.X₃.HasMap p] (j : J)
     [HasColimitsOfShape (Discrete (p ⁻¹' {j})) C]
@@ -144,8 +152,8 @@ lemma exact_mapMap [Abelian C] (S : ShortComplex (GradedObject I C)) (p : I → 
         i.as.property)
 
 /-- A short complex of graded objects which is short exact in each degree induces a short exact
-sequence on the coproducts over the fibre of `p : I → J` over `j`, when coproducts of that shape
-are exact. -/
+sequence on the coproducts over the fibre of $`p : I \to J` over {lean}`j`, when coproducts of that
+shape are exact. -/
 lemma shortExact_mapMap [Abelian C] (S : ShortComplex (GradedObject I C)) (p : I → J)
     [S.X₁.HasMap p] [S.X₂.HasMap p] [S.X₃.HasMap p] (j : J)
     [HasColimitsOfShape (Discrete (p ⁻¹' {j})) C]
@@ -165,16 +173,16 @@ variable {I J K : Type*} {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C�
   [HasZeroMorphisms C₃] (F : C₁ ⥤ C₂ ⥤ C₃) (r : I × J → K) (X : GradedObject I C₁)
   (Y : GradedObject J C₂) [HasMap (((mapBifunctor F I J).obj X).obj Y) r]
 
-/-- `mapBifunctorMapObj F r X Y k` vanishes when each of its summands `(F.obj (X i)).obj (Y j)`
-with `r (i, j) = k` vanishes. -/
+/-- {lean}`mapBifunctorMapObj F r X Y k` vanishes when each of its summands
+$`(F(X(i)))(Y(j))` with $`r(i, j) = k` vanishes. -/
 lemma isZero_mapBifunctorMapObj {k : K}
     (h : ∀ i j, r ⟨i, j⟩ = k → IsZero ((F.obj (X i)).obj (Y j))) :
     IsZero (mapBifunctorMapObj F r X Y k) :=
   (IsZero.iff_id_eq_zero _).2 <| mapBifunctorMapObj_ext F r fun i j hij ↦
     (h i j hij).eq_of_src _ _
 
-/-- The inclusion of the summand `(F.obj (X i)).obj (Y j)` into `mapBifunctorMapObj F r X Y k` is
-an isomorphism when every other summand vanishes. -/
+/-- The inclusion of the summand {lean}`(F.obj (X i)).obj (Y j)` into
+{lean}`mapBifunctorMapObj F r X Y k` is an isomorphism when every other summand vanishes. -/
 lemma isIso_ιMapBifunctorMapObj_of_isZero {i : I} {j : J} {k : K} (hij : r ⟨i, j⟩ = k)
     (h : ∀ i' j', r ⟨i', j'⟩ = k → (i', j') ≠ (i, j) → IsZero ((F.obj (X i')).obj (Y j'))) :
     IsIso (ιMapBifunctorMapObj F r X Y i j k hij) := by
@@ -191,10 +199,10 @@ end Single
 
 namespace Monoidal
 
-/-- In a degree `n`, the tensor product of two morphisms of graded objects is a monomorphism as soon
-as each of its summands `f i ⊗ g j` is, when coproducts over the pairs `i + j = n` preserve
-monomorphisms; for instance when there are finitely many such pairs in a category with finite
-biproducts, or in a category of modules. -/
+/-- In a degree {lean}`n`, the tensor product of two morphisms of graded objects is a monomorphism
+as soon as each of its summands $`f i \otimes g j` is, when coproducts over the pairs $`i + j = n`
+preserve monomorphisms; for instance when there are finitely many such pairs in a category with
+finite biproducts, or in a category of modules. -/
 lemma mono_tensorHom [AddMonoid I] [MonoidalCategory C] {X₁ X₂ Y₁ Y₂ : GradedObject I C}
     (f : X₁ ⟶ X₂) (g : Y₁ ⟶ Y₂) [HasTensor X₁ Y₁] [HasTensor X₂ Y₂] (n : I)
     [HasColimitsOfShape (Discrete ((fun x : I × I ↦ x.1 + x.2) ⁻¹' {n})) C]
@@ -208,8 +216,8 @@ lemma mono_tensorHom [AddMonoid I] [MonoidalCategory C] {X₁ X₂ Y₁ Y₂ : G
   rw [← MonoidalCategory.tensorHom_def]
   infer_instance
 
-/-- Tensoring a morphism of graded objects with the identity of `X` is, in each degree, the map of
-coproducts induced by the morphisms `X i ◁ g j`. -/
+/-- Tensoring a morphism of graded objects with the identity of {lean}`X` is, in each degree, the
+map of coproducts induced by the morphisms $`X(i) \triangleleft g(j)`. -/
 lemma id_tensorHom_eq_mapMap [AddMonoid I] [MonoidalCategory C] (X : GradedObject I C)
     {Y Y' : GradedObject I C} (g : Y ⟶ Y') [HasTensor X Y] [HasTensor X Y'] (n : I) :
     tensorHom (𝟙 X) g n =
@@ -217,8 +225,8 @@ lemma id_tensorHom_eq_mapMap [AddMonoid I] [MonoidalCategory C] (X : GradedObjec
   dsimp [tensorHom, mapBifunctorMapMap]
   simp only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
 
-/-- Tensoring a morphism of graded objects with the identity of `Y` is, in each degree, the map of
-coproducts induced by the morphisms `f i ▷ Y j`. -/
+/-- Tensoring a morphism of graded objects with the identity of {lean}`Y` is, in each degree, the
+map of coproducts induced by the morphisms $`f(i) \triangleright Y(j)`. -/
 lemma tensorHom_id_eq_mapMap [AddMonoid I] [MonoidalCategory C] {X X' : GradedObject I C}
     (f : X ⟶ X') (Y : GradedObject I C) [HasTensor X Y] [HasTensor X' Y] (n : I) :
     tensorHom f (𝟙 Y) n =
@@ -226,8 +234,8 @@ lemma tensorHom_id_eq_mapMap [AddMonoid I] [MonoidalCategory C] {X X' : GradedOb
   dsimp [tensorHom, mapBifunctorMapMap]
   simp only [CategoryTheory.Functor.map_id, Category.comp_id]
 
-/-- The inclusion of the summand `X₁ i₁ ⊗ X₂ i₂` into the tensor product of graded objects in
-degree `i₁ + i₂` is a split monomorphism in a category with zero morphisms, being a coprojection
+/-- The inclusion of the summand {lean}`X₁ i₁ ⊗ X₂ i₂` into the tensor product of graded objects in
+degree $`i_1 + i_2` is a split monomorphism in a category with zero morphisms, being a coprojection
 into a coproduct. -/
 instance isSplitMono_ιTensorObj [AddMonoid I] [MonoidalCategory C] [HasZeroMorphisms C]
     (X₁ X₂ : GradedObject I C) [HasTensor X₁ X₂] (i₁ i₂ i₁₂ : I) (h : i₁ + i₂ = i₁₂) :
@@ -235,8 +243,8 @@ instance isSplitMono_ιTensorObj [AddMonoid I] [MonoidalCategory C] [HasZeroMorp
   unfold ιTensorObj ιMapBifunctorMapObj GradedObject.ιMapObj
   exact isSplitMono_sigma_ι _ _
 
-/-- If `Y` vanishes outside degree `j`, the summand `X i ⊗ Y j` is all of the tensor product of
-graded objects in degree `i + j`. -/
+/-- If {lean}`Y` vanishes outside degree {lean}`j`, the summand {lean}`X i ⊗ Y j` is all of the
+tensor product of graded objects in degree $`i + j`. -/
 lemma isIso_ιTensorObj_of_isZero_right [AddMonoid I] [IsRightCancelAdd I] [MonoidalCategory C]
     [HasZeroMorphisms C] (X Y : GradedObject I C) [HasTensor X Y]
     [∀ i, (tensorLeft (X i)).PreservesZeroMorphisms] {j : I} (hY : ∀ j' ≠ j, IsZero (Y j'))
@@ -246,8 +254,8 @@ lemma isIso_ιTensorObj_of_isZero_right [AddMonoid I] [IsRightCancelAdd I] [Mono
       subst hj
       exact Prod.ext (add_right_cancel (h'.trans h.symm)) rfl
 
-/-- If `X` vanishes outside degree `i`, the summand `X i ⊗ Y j` is all of the tensor product of
-graded objects in degree `i + j`. -/
+/-- If {lean}`X` vanishes outside degree {lean}`i`, the summand {lean}`X i ⊗ Y j` is all of the
+tensor product of graded objects in degree $`i + j`. -/
 lemma isIso_ιTensorObj_of_isZero_left [AddMonoid I] [IsLeftCancelAdd I] [MonoidalCategory C]
     [HasZeroMorphisms C] (X Y : GradedObject I C) [HasTensor X Y]
     [∀ j, (tensorRight (Y j)).PreservesZeroMorphisms] {i : I} (hX : ∀ i' ≠ i, IsZero (X i'))
@@ -257,15 +265,15 @@ lemma isIso_ιTensorObj_of_isZero_left [AddMonoid I] [IsLeftCancelAdd I] [Monoid
       subst hi
       exact Prod.ext rfl (add_left_cancel (h'.trans h.symm))
 
-/-- If `Y` vanishes in every degree `j` with `i + j = n` for some `i`, the tensor product of graded
-objects vanishes in degree `n`. -/
+/-- If {lean}`Y` vanishes in every degree $`j` with $`i + j = n` for some $`i`, the tensor product
+of graded objects vanishes in degree {lean}`n`. -/
 lemma isZero_tensorObj_of_isZero_right [AddMonoid I] [MonoidalCategory C] [HasZeroMorphisms C]
     (X Y : GradedObject I C) [HasTensor X Y] [∀ i, (tensorLeft (X i)).PreservesZeroMorphisms]
     {n : I} (hY : ∀ i j, i + j = n → IsZero (Y j)) : IsZero (tensorObj X Y n) :=
   isZero_mapBifunctorMapObj _ _ _ _ fun i j h ↦ (tensorLeft (X i)).map_isZero (hY i j h)
 
-/-- If `X` vanishes in every degree `i` with `i + j = n` for some `j`, the tensor product of graded
-objects vanishes in degree `n`. -/
+/-- If {lean}`X` vanishes in every degree $`i` with $`i + j = n` for some $`j`, the tensor product
+of graded objects vanishes in degree {lean}`n`. -/
 lemma isZero_tensorObj_of_isZero_left [AddMonoid I] [MonoidalCategory C] [HasZeroMorphisms C]
     (X Y : GradedObject I C) [HasTensor X Y] [∀ j, (tensorRight (Y j)).PreservesZeroMorphisms]
     {n : I} (hX : ∀ i j, i + j = n → IsZero (X i)) : IsZero (tensorObj X Y n) :=
@@ -277,9 +285,9 @@ variable [AddRightCancelMonoid I] [One I] [HasZeroMorphisms C] [MonoidalCategory
   (X Y : GradedObject I C) [HasTensor X (fun q ↦ Y (q + 1))]
 
 open Classical in
-/-- The component of the inverse of `tensorObjSuccIso` on the summand `X p ⊗ Y q` of degree
-`m + 1`: the inclusion of the same summand of degree `m` if `q` is of the form `q' + 1`, and zero
-otherwise. -/
+/-- The component of the inverse of {forward}`tensorObjSuccIso` on the summand {lean}`X p ⊗ Y q` of
+degree $`m + 1`: the inclusion of the same summand of degree {lean}`m` if {lean}`q` is of the form
+$`q' + 1`, and zero otherwise. -/
 private def tensorObjSuccInvComponent (m p q : I) (h : p + q = m + 1) :
     X p ⊗ Y q ⟶ tensorObj X (fun q ↦ Y (q + 1)) m :=
   if hq : ∃ q', q' + 1 = q then
@@ -304,10 +312,10 @@ private lemma tensorObjSuccInvComponent_add_one (m p q : I) (h : p + (q + 1) = m
 variable [∀ p, (tensorLeft (X p)).PreservesZeroMorphisms]
   (hY : ∀ q, (∀ q', q' + 1 ≠ q) → IsZero (Y q)) [HasTensor X Y] (m : I)
 
-/-- If `Y` vanishes in every degree which is not of the form `q + 1`, as for graded objects indexed
-by `ℕ` with `Y 0 = 0`, then the tensor product of `X` with `Y` shifted down by one in degree `m`
-is the tensor product of `X` and `Y` in degree `m + 1`: both are the coproduct of the
-`X p ⊗ Y (q + 1)` with `p + q = m`. -/
+/-- If {lean}`Y` vanishes in every degree which is not of the form $`q + 1`, as for graded objects
+indexed by $`\mathbb{N}` with $`Y(0) = 0`, then the tensor product of {lean}`X` with {lean}`Y`
+shifted down by one in degree {lean}`m` is the tensor product of {lean}`X` and {lean}`Y` in degree
+$`m + 1`: both are the coproduct of the $`X p \otimes Y (q + 1)` with $`p + q = m`. -/
 def tensorObjSuccIso : tensorObj X (fun q ↦ Y (q + 1)) m ≅ tensorObj X Y (m + 1) where
   hom := tensorObjDesc fun p q h ↦ ιTensorObj X Y p (q + 1) (m + 1) (by rw [← add_assoc, h])
   inv := tensorObjDesc (tensorObjSuccInvComponent X Y m)
@@ -322,16 +330,16 @@ def tensorObjSuccIso : tensorObj X (fun q ↦ Y (q + 1)) m ≅ tensorObj X Y (m 
       simp [tensorObjSuccInvComponent_add_one _ _ _ _ _ _ h']
     · exact ((tensorLeft _).map_isZero (hY q (not_exists.1 hq))).eq_of_src _ _
 
-/-- `tensorObjSuccIso` sends the summand `X p ⊗ Y (q + 1)` of degree `m` to the same summand of
-degree `m + 1`. -/
+/-- {name}`tensorObjSuccIso` sends the summand {lean}`X p ⊗ Y (q + 1)` of degree {lean}`m` to the
+same summand of degree $`m + 1`. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjSuccIso_hom (p q : I) (h : p + q = m) :
     ιTensorObj X (fun q ↦ Y (q + 1)) p q m h ≫ (tensorObjSuccIso X Y hY m).hom =
       ιTensorObj X Y p (q + 1) (m + 1) (by rw [← add_assoc, h]) := by
   simp [tensorObjSuccIso]
 
-/-- The inverse of `tensorObjSuccIso` sends the summand `X p ⊗ Y (q + 1)` of degree `m + 1` to the
-same summand of degree `m`. -/
+/-- The inverse of {name}`tensorObjSuccIso` sends the summand {lean}`X p ⊗ Y (q + 1)` of degree
+$`m + 1` to the same summand of degree {lean}`m`. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjSuccIso_inv (p q : I) (h : p + (q + 1) = m + 1) :
     ιTensorObj X Y p (q + 1) (m + 1) h ≫ (tensorObjSuccIso X Y hY m).inv =
@@ -347,18 +355,18 @@ section SuccLeft
 variable [AddCancelCommMonoid I] [One I] [HasZeroMorphisms C] [MonoidalCategory C]
   (X Y : GradedObject I C) [HasTensor (fun p ↦ X (p + 1)) Y]
 
-/-- `(p + 1) + q = (p + q) + 1` in an additive commutative monoid. -/
+/-- $`(p + 1) + q = (p + q) + 1` in an additive commutative monoid. -/
 private lemma succ_add_eq {p q m : I} (h : p + q = m) : p + 1 + q = m + 1 := by
   rw [add_right_comm, h]
 
-/-- `p + q = m` if `(p + 1) + q = m + 1` in an additive cancellative commutative monoid. -/
+/-- $`p + q = m` if $`(p + 1) + q = m + 1` in an additive cancellative commutative monoid. -/
 private lemma add_eq_of_succ_add_eq {p q m : I} (h : p + 1 + q = m + 1) : p + q = m :=
   add_right_cancel (b := 1) (by rw [← h, add_right_comm])
 
 open Classical in
-/-- The component of the inverse of `succTensorObjIso` on the summand `X p ⊗ Y q` of degree
-`m + 1`: the inclusion of the same summand of degree `m` if `p` is of the form `p' + 1`, and zero
-otherwise. -/
+/-- The component of the inverse of {forward}`succTensorObjIso` on the summand {lean}`X p ⊗ Y q` of
+degree $`m + 1`: the inclusion of the same summand of degree {lean}`m` if {lean}`p` is of the form
+$`p' + 1`, and zero otherwise. -/
 private def succTensorObjInvComponent (m p q : I) (h : p + q = m + 1) :
     X p ⊗ Y q ⟶ tensorObj (fun p ↦ X (p + 1)) Y m :=
   if hp : ∃ p', p' + 1 = p then
@@ -383,11 +391,11 @@ private lemma succTensorObjInvComponent_add_one (m p q : I) (h : p + 1 + q = m +
 variable [∀ q, (tensorRight (Y q)).PreservesZeroMorphisms]
   (hX : ∀ p, (∀ p', p' + 1 ≠ p) → IsZero (X p)) [HasTensor X Y] (m : I)
 
-/-- If `X` vanishes in every degree which is not of the form `p + 1`, as for graded objects indexed
-by `ℕ` with `X 0 = 0`, then the tensor product of `X` shifted down by one with `Y` in degree `m` is
-the tensor product of `X` and `Y` in degree `m + 1`: both are the coproduct of the
-`X (p + 1) ⊗ Y q` with `p + q = m`.  This is the counterpart of `tensorObjSuccIso` for the first
-factor. -/
+/-- If {lean}`X` vanishes in every degree which is not of the form $`p + 1`, as for graded objects
+indexed by $`\mathbb{N}` with $`X(0) = 0`, then the tensor product of {lean}`X` shifted down by one
+with {lean}`Y` in degree {lean}`m` is the tensor product of {lean}`X` and {lean}`Y` in degree
+$`m + 1`: both are the coproduct of the $`X (p + 1) \otimes Y q` with $`p + q = m`. This is the
+counterpart of {name}`tensorObjSuccIso` for the first factor. -/
 def succTensorObjIso : tensorObj (fun p ↦ X (p + 1)) Y m ≅ tensorObj X Y (m + 1) where
   hom := tensorObjDesc fun p q h ↦ ιTensorObj X Y (p + 1) q (m + 1) (succ_add_eq h)
   inv := tensorObjDesc (succTensorObjInvComponent X Y m)
@@ -401,16 +409,16 @@ def succTensorObjIso : tensorObj (fun p ↦ X (p + 1)) Y m ≅ tensorObj X Y (m 
       simp [succTensorObjInvComponent_add_one _ _ _ _ _ _ (add_eq_of_succ_add_eq h)]
     · exact ((tensorRight _).map_isZero (hX p (not_exists.1 hp))).eq_of_src _ _
 
-/-- `succTensorObjIso` sends the summand `X (p + 1) ⊗ Y q` of degree `m` to the same summand of
-degree `m + 1`. -/
+/-- {name}`succTensorObjIso` sends the summand {lean}`X (p + 1) ⊗ Y q` of degree {lean}`m` to the
+same summand of degree $`m + 1`. -/
 @[reassoc (attr := simp)]
 lemma ι_succTensorObjIso_hom (p q : I) (h : p + q = m) :
     ιTensorObj (fun p ↦ X (p + 1)) Y p q m h ≫ (succTensorObjIso X Y hX m).hom =
       ιTensorObj X Y (p + 1) q (m + 1) (by rw [add_right_comm, h]) := by
   simp [succTensorObjIso]
 
-/-- The inverse of `succTensorObjIso` sends the summand `X (p + 1) ⊗ Y q` of degree `m + 1` to the
-same summand of degree `m`. -/
+/-- The inverse of {name}`succTensorObjIso` sends the summand {lean}`X (p + 1) ⊗ Y q` of degree
+$`m + 1` to the same summand of degree {lean}`m`. -/
 @[reassoc (attr := simp)]
 lemma ι_succTensorObjIso_inv (p q : I) (h : p + 1 + q = m + 1) :
     ιTensorObj X Y (p + 1) q (m + 1) h ≫ (succTensorObjIso X Y hX m).inv =
@@ -428,8 +436,8 @@ variable {I J K : Type*} {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C�
   (F : C₁ ⥤ C₂ ⥤ C₃) (r : I × J → K) (X : GradedObject I C₁) (Y : GradedObject J C₂)
   [HasMap (((mapBifunctor F I J).obj X).obj Y) r]
 
-/-- The inclusions `ιMapBifunctorMapObj` of the summands of indices `(i, j)` and `(i', j')` with
-`i = i'` and `j = j'` agree up to the identification of the summands. -/
+/-- The inclusions {name}`ιMapBifunctorMapObj` of the summands of indices $`(i, j)` and $`(i', j')`
+with $`i = i'` and $`j = j'` agree up to the identification of the summands. -/
 @[reassoc]
 lemma eqToHom_comp_ιMapBifunctorMapObj {i i' : I} {j j' : J} {k : K} (hi : i = i') (hj : j = j')
     (h : (F.obj (X i)).obj (Y j) = (F.obj (X i')).obj (Y j')) (h' : r ⟨i', j'⟩ = k)
@@ -442,8 +450,8 @@ end EqToHom
 
 namespace Monoidal
 
-/-- The inclusions of the summands of bidegrees `(i, j)` and `(i', j')` of a tensor product of
-graded objects agree when `i = i'` and `j = j'`, up to the identification of the summands. -/
+/-- The inclusions of the summands of bidegrees $`(i, j)` and $`(i', j')` of a tensor product of
+graded objects agree when $`i = i'` and $`j = j'`, up to the identification of the summands. -/
 @[reassoc]
 lemma eqToHom_comp_ιTensorObj [AddMonoid I] [MonoidalCategory C] (X Y : GradedObject I C)
     [HasTensor X Y] {i i' j j' : I} (hi : i = i') (hj : j = j') (h : X i ⊗ Y j = X i' ⊗ Y j')
@@ -456,7 +464,7 @@ end Monoidal
 
 section Antidiagonal
 
-/-! ### Graded objects indexed by a type with antidiagonals as finite biproducts -/
+/-! ## Graded objects indexed by a type with antidiagonals as finite biproducts -/
 
 variable {I : Type*} [Add I] [Finset.HasAntidiagonal I]
   {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C₂] [Category* C₃] [HasZeroMorphisms C₃]
@@ -464,9 +472,9 @@ variable {I : Type*} [Add I] [Finset.HasAntidiagonal I]
   [HasMap (((mapBifunctor F I I).obj X).obj Y) (fun x ↦ x.1 + x.2)] (n : I)
   [HasBiproduct fun x : Finset.antidiagonal n ↦ (F.obj (X x.val.1)).obj (Y x.val.2)]
 
-/-- For graded objects indexed by a type with an addition and antidiagonals, such as `ℕ`, the
-coproduct of the `(F.obj (X i)).obj (Y j)` with `i + j = n` is the biproduct of these objects
-indexed by `Finset.antidiagonal n`. -/
+/-- For graded objects indexed by a type with an addition and antidiagonals, such as $`\mathbb{N}`,
+the coproduct of the $`(F(X(i)))(Y(j))` with $`i + j = n` is the biproduct of these objects
+indexed by {lean}`Finset.antidiagonal n`. -/
 noncomputable def mapBifunctorMapObjIsoBiproduct :
     mapBifunctorMapObj F (fun x ↦ x.1 + x.2) X Y n ≅
       ⨁ fun x : Finset.antidiagonal n ↦ (F.obj (X x.val.1)).obj (Y x.val.2) where
@@ -478,7 +486,7 @@ noncomputable def mapBifunctorMapObjIsoBiproduct :
   hom_inv_id := mapBifunctorMapObj_ext F _ fun i j h ↦ by simp
   inv_hom_id := biproduct.hom_ext' _ _ fun x ↦ by simp
 
-/-- `mapBifunctorMapObjIsoBiproduct` sends the summand `(F.obj (X i)).obj (Y j)` to the
+/-- {name}`mapBifunctorMapObjIsoBiproduct` sends the summand {lean}`(F.obj (X i)).obj (Y j)` to the
 corresponding summand of the biproduct. -/
 @[reassoc (attr := simp)]
 lemma ι_mapBifunctorMapObjIsoBiproduct_hom (i j : I) (h : i + j = n) :
@@ -488,8 +496,8 @@ lemma ι_mapBifunctorMapObjIsoBiproduct_hom (i j : I) (h : i + j = n) :
         ⟨(i, j), Finset.mem_antidiagonal.2 h⟩ := by
   simp [mapBifunctorMapObjIsoBiproduct]
 
-/-- The inverse of `mapBifunctorMapObjIsoBiproduct` sends each summand of the biproduct to the
-corresponding summand of `mapBifunctorMapObj`. -/
+/-- The inverse of {name}`mapBifunctorMapObjIsoBiproduct` sends each summand of the biproduct to the
+corresponding summand of {name}`mapBifunctorMapObj`. -/
 @[reassoc (attr := simp)]
 lemma ι_mapBifunctorMapObjIsoBiproduct_inv (x : Finset.antidiagonal n) :
     biproduct.ι (fun x : Finset.antidiagonal n ↦ (F.obj (X x.val.1)).obj (Y x.val.2)) x ≫
@@ -515,8 +523,9 @@ include h in
 private lemma neg_add_neg_eq {p q : I} (hpq : p + q = m) : -p + -q = n := by
   rw [← neg_add, hpq, neg_eq_of_add_eq_zero_right h]
 
-/-- The component of the inverse of `mapBifunctorMapObjNegIso` on the summand
-`(F.obj (X p)).obj (Y q)`: the summand of `-p` and `-q`, read through `- -p = p` and `- -q = q`. -/
+/-- The component of the inverse of {forward}`mapBifunctorMapObjNegIso` on the summand
+{lean}`(F.obj (X p)).obj (Y q)`: the summand of $`-p` and $`-q`, read through $`- -p = p` and
+$`- -q = q`. -/
 private noncomputable def mapBifunctorMapObjNegInvComponent (p q : I) (hpq : p + q = n) :
     (F.obj (X p)).obj (Y q) ⟶
       mapBifunctorMapObj F (fun x ↦ x.1 + x.2) (fun p ↦ X (-p)) (fun q ↦ Y (-q)) m :=
@@ -524,11 +533,11 @@ private noncomputable def mapBifunctorMapObjNegInvComponent (p q : I) (hpq : p +
     ιMapBifunctorMapObj F _ (fun p ↦ X (-p)) (fun q ↦ Y (-q)) (-p) (-q) m
       (neg_add_neg_eq (n := m) (by rw [add_comm, h]) hpq)
 
-/-- **Reindexing by negation**: for `m + n = 0`, the coproduct of the
-`(F.obj (X (-p))).obj (Y (-q))` with `p + q = m` is the coproduct of the `(F.obj (X a)).obj (Y b)`
-with `a + b = n`, the summand of `p` and `q` going to that of `-p` and `-q`. This identifies the
-graded pieces of a bifunctor applied to graded objects indexed by `ℤ` when the grading is reversed,
-as in passing between chain and cochain complexes. -/
+/-- *Reindexing by negation*: for $`m + n = 0`, the coproduct of the $`(F(X(-p)))(Y(-q))`
+with $`p + q = m` is the coproduct of the $`(F(X(a)))(Y(b))` with $`a + b = n`, the summand
+of $`p` and $`q` going to that of $`-p` and $`-q`. This identifies the graded pieces of a bifunctor
+applied to graded objects indexed by $`\mathbb{Z}` when the grading is reversed, as in passing
+between chain and cochain complexes. -/
 noncomputable def mapBifunctorMapObjNegIso :
     mapBifunctorMapObj F (fun x ↦ x.1 + x.2) (fun p ↦ X (-p)) (fun q ↦ Y (-q)) m ≅
       mapBifunctorMapObj F (fun x ↦ x.1 + x.2) X Y n where
@@ -545,7 +554,8 @@ noncomputable def mapBifunctorMapObjNegIso :
       Category.assoc, ι_mapBifunctorMapObjDesc, Category.comp_id]
     exact eqToHom_comp_ιMapBifunctorMapObj F _ X Y (neg_neg p).symm (neg_neg q).symm _ _ hpq
 
-/-- `mapBifunctorMapObjNegIso` sends the summand of `p` and `q` to the summand of `-p` and `-q`. -/
+/-- {name}`mapBifunctorMapObjNegIso` sends the summand of {lean}`p` and {lean}`q` to the summand of
+$`-p` and $`-q`. -/
 @[reassoc (attr := simp)]
 lemma ι_mapBifunctorMapObjNegIso_hom (p q : I) (hpq : p + q = m) :
     ιMapBifunctorMapObj F (fun x ↦ x.1 + x.2) (fun p ↦ X (-p)) (fun q ↦ Y (-q)) p q m hpq ≫
@@ -554,8 +564,8 @@ lemma ι_mapBifunctorMapObjNegIso_hom (p q : I) (hpq : p + q = m) :
         (by rw [← neg_add, hpq, neg_eq_of_add_eq_zero_right h]) := by
   simp [mapBifunctorMapObjNegIso]
 
-/-- The inverse of `mapBifunctorMapObjNegIso` sends the summand of `a` and `b` to the summand of
-`-a` and `-b`, read through `- -a = a` and `- -b = b`. -/
+/-- The inverse of {name}`mapBifunctorMapObjNegIso` sends the summand of {lean}`a` and {lean}`b` to
+the summand of $`-a` and $`-b`, read through $`- -a = a` and $`- -b = b`. -/
 @[reassoc (attr := simp)]
 lemma ι_mapBifunctorMapObjNegIso_inv (a b : I) (hab : a + b = n) :
     ιMapBifunctorMapObj F (fun x ↦ x.1 + x.2) X Y a b n hab ≫
@@ -580,14 +590,15 @@ private instance : HasBiproduct fun x : Finset.antidiagonal n ↦
     ((curriedTensor C).obj (X x.val.1)).obj (Y x.val.2) :=
   ‹HasBiproduct fun x : Finset.antidiagonal n ↦ X x.val.1 ⊗ Y x.val.2›
 
-/-- For graded objects indexed by an additive monoid with antidiagonals, such as `ℕ`, the tensor
-product in degree `n` is the biproduct of the `X i ⊗ Y j` indexed by `Finset.antidiagonal n`. -/
+/-- For graded objects indexed by an additive monoid with antidiagonals, such as $`\mathbb{N}`, the
+tensor product in degree {lean}`n` is the biproduct of the $`X i \otimes Y j` indexed by
+{lean}`Finset.antidiagonal n`. -/
 noncomputable def tensorObjIsoBiproduct :
     tensorObj X Y n ≅ ⨁ fun x : Finset.antidiagonal n ↦ X x.val.1 ⊗ Y x.val.2 :=
   mapBifunctorMapObjIsoBiproduct (curriedTensor C) X Y n
 
-/-- `tensorObjIsoBiproduct` sends the summand `X i ⊗ Y j` to the corresponding summand of the
-biproduct. -/
+/-- {name}`tensorObjIsoBiproduct` sends the summand {lean}`X i ⊗ Y j` to the corresponding summand
+of the biproduct. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjIsoBiproduct_hom (i j : I) (h : i + j = n) :
     ιTensorObj X Y i j n h ≫ (tensorObjIsoBiproduct X Y n).hom =
@@ -595,7 +606,7 @@ lemma ι_tensorObjIsoBiproduct_hom (i j : I) (h : i + j = n) :
         ⟨(i, j), Finset.mem_antidiagonal.2 h⟩ :=
   ι_mapBifunctorMapObjIsoBiproduct_hom (curriedTensor C) X Y n i j h
 
-/-- The inverse of `tensorObjIsoBiproduct` sends each summand of the biproduct to the
+/-- The inverse of {name}`tensorObjIsoBiproduct` sends each summand of the biproduct to the
 corresponding summand of the tensor product. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjIsoBiproduct_inv (x : Finset.antidiagonal n) :
@@ -611,9 +622,10 @@ section TensorUnit
 variable [AddGroup I] [MonoidalCategory C] (X Y : GradedObject I C) [HasTensor X Y]
   [HasCoproduct Y]
 
-/-- **Tensoring with a graded object which is the unit in every degree.** If every `X p` is
-isomorphic to the tensor unit, the tensor product `X ⊗ Y` in degree `n` is the coproduct of all
-the `Y q`: the summand `X (n - q) ⊗ Y q ≅ 𝟙_ C ⊗ Y q ≅ Y q` goes to the summand `Y q`. -/
+/-- *Tensoring with a graded object which is the unit in every degree.* If every $`X(p)` is
+isomorphic to the tensor unit, the tensor product $`X \otimes Y` in degree {lean}`n` is the
+coproduct of all the $`Y(q)`: the summand $`X (n - q) \otimes Y q \cong 𝟙_C \otimes Y q \cong Y q`
+goes to the summand $`Y(q)`. -/
 def tensorObjIsoSigmaOfIsoTensorUnit (eX : ∀ p, X p ≅ 𝟙_ C) (n : I) :
     tensorObj X Y n ≅ ∐ Y where
   hom := tensorObjDesc fun p q _ ↦ (eX p).hom ▷ Y q ≫ (λ_ (Y q)).hom ≫ Sigma.ι Y q
@@ -627,8 +639,9 @@ def tensorObjIsoSigmaOfIsoTensorUnit (eX : ∀ p, X p ≅ 𝟙_ C) (n : I) :
     refine Sigma.hom_ext _ _ fun q ↦ ?_
     simp [ι_tensorObjDesc, ← comp_whiskerRight_assoc]
 
-/-- On the summand `X p ⊗ Y q`, the isomorphism `tensorObjIsoSigmaOfIsoTensorUnit` is
-`X p ⊗ Y q ≅ 𝟙_ C ⊗ Y q ≅ Y q` followed by the inclusion of the summand `Y q`. -/
+/-- On the summand {lean}`X p ⊗ Y q`, the isomorphism {name}`tensorObjIsoSigmaOfIsoTensorUnit` is
+$`X p \otimes Y q \cong 𝟙_C \otimes Y q \cong Y q` followed by the inclusion of the summand
+{lean}`Y q`. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjIsoSigmaOfIsoTensorUnit_hom (eX : ∀ p, X p ≅ 𝟙_ C) (p q n : I)
     (h : p + q = n) :
@@ -636,8 +649,9 @@ lemma ι_tensorObjIsoSigmaOfIsoTensorUnit_hom (eX : ∀ p, X p ≅ 𝟙_ C) (p q
       (eX p).hom ▷ Y q ≫ (λ_ (Y q)).hom ≫ Sigma.ι Y q := by
   simp [tensorObjIsoSigmaOfIsoTensorUnit]
 
-/-- On the summand `Y q`, the inverse of `tensorObjIsoSigmaOfIsoTensorUnit` is
-`Y q ≅ 𝟙_ C ⊗ Y q ≅ X (n - q) ⊗ Y q` followed by the inclusion of the summand `X (n - q) ⊗ Y q`. -/
+/-- On the summand {lean}`Y q`, the inverse of {name}`tensorObjIsoSigmaOfIsoTensorUnit` is
+$`Y q \cong 𝟙_C \otimes Y q \cong X (n - q) \otimes Y q` followed by the inclusion of the summand
+{lean}`X (n - q) ⊗ Y q`. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjIsoSigmaOfIsoTensorUnit_inv (eX : ∀ p, X p ≅ 𝟙_ C) (n q : I) :
     Sigma.ι Y q ≫ (tensorObjIsoSigmaOfIsoTensorUnit X Y eX n).inv =
@@ -653,10 +667,11 @@ variable [AddGroup I] [MonoidalCategory C] [HasZeroMorphisms C] (X Y : GradedObj
   [HasTensor X Y] [∀ q, (tensorRight (Y q)).PreservesZeroMorphisms] (S : I → Prop)
   [DecidablePred S] (n : I) [HasCoproduct fun q : {q // S (n - q)} ↦ Y q]
 
-/-- **Tensoring with a graded object which is the unit in some degrees and zero in the others.**
-If `X p` is isomorphic to the tensor unit when `S p` holds and is zero otherwise, the tensor
-product `X ⊗ Y` in degree `n` is the coproduct of the `Y q` with `S (n - q)`: the summand
-`X (n - q) ⊗ Y q ≅ 𝟙_ C ⊗ Y q ≅ Y q` goes to the summand `Y q`, and the other summands vanish. -/
+/-- *Tensoring with a graded object which is the unit in some degrees and zero in the others.* If
+$`X(p)` is isomorphic to the tensor unit when $`S(p)` holds and is zero otherwise, the tensor
+product $`X \otimes Y` in degree {lean}`n` is the coproduct of the $`Y(q)` with $`S(n - q)`: the
+summand $`X (n - q) \otimes Y q \cong 𝟙_C \otimes Y q \cong Y q` goes to the summand $`Y(q)`, and
+the other summands vanish. -/
 def tensorObjIsoSigmaOfIsoTensorUnitOfIsZero (eX : ∀ p, S p → (X p ≅ 𝟙_ C))
     (hX : ∀ p, ¬S p → IsZero (X p)) :
     tensorObj X Y n ≅ ∐ fun q : {q // S (n - q)} ↦ Y q where
@@ -677,9 +692,10 @@ def tensorObjIsoSigmaOfIsoTensorUnitOfIsZero (eX : ∀ p, S p → (X p ≅ 𝟙_
     refine Sigma.hom_ext _ _ fun q ↦ ?_
     simp [ι_tensorObjDesc, q.property, ← comp_whiskerRight_assoc]
 
-/-- On a summand `X p ⊗ Y q` with `S p`, the isomorphism
-`tensorObjIsoSigmaOfIsoTensorUnitOfIsZero` is `X p ⊗ Y q ≅ 𝟙_ C ⊗ Y q ≅ Y q` followed by the
-inclusion of the summand `Y q`. -/
+/-- On a summand {lean}`X p ⊗ Y q` with {lean}`S p`, the isomorphism
+{name}`tensorObjIsoSigmaOfIsoTensorUnitOfIsZero` is
+$`X p \otimes Y q \cong 𝟙_C \otimes Y q \cong Y q` followed by the inclusion of the summand
+{lean}`Y q`. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjIsoSigmaOfIsoTensorUnitOfIsZero_hom (eX : ∀ p, S p → (X p ≅ 𝟙_ C))
     (hX : ∀ p, ¬S p → IsZero (X p)) (p q : I) (h : p + q = n) (hp : S p) :
@@ -688,9 +704,9 @@ lemma ι_tensorObjIsoSigmaOfIsoTensorUnitOfIsZero_hom (eX : ∀ p, S p → (X p 
         Sigma.ι (fun q : {q // S (n - q)} ↦ Y q) ⟨q, eq_sub_of_add_eq h ▸ hp⟩ := by
   simp [tensorObjIsoSigmaOfIsoTensorUnitOfIsZero, ι_tensorObjDesc, hp]
 
-/-- On the summand `Y q`, the inverse of `tensorObjIsoSigmaOfIsoTensorUnitOfIsZero` is
-`Y q ≅ 𝟙_ C ⊗ Y q ≅ X (n - q) ⊗ Y q` followed by the inclusion of the summand
-`X (n - q) ⊗ Y q`. -/
+/-- On the summand {lean}`Y q`, the inverse of {name}`tensorObjIsoSigmaOfIsoTensorUnitOfIsZero` is
+$`Y q \cong 𝟙_C \otimes Y q \cong X (n - q) \otimes Y q` followed by the inclusion of the summand
+{lean}`X (n - q) ⊗ Y q`. -/
 @[reassoc (attr := simp)]
 lemma ι_tensorObjIsoSigmaOfIsoTensorUnitOfIsZero_inv (eX : ∀ p, S p → (X p ≅ 𝟙_ C))
     (hX : ∀ p, ¬S p → IsZero (X p)) (q : {q // S (n - q)}) :
@@ -706,8 +722,8 @@ section Unitor
 
 variable [AddMonoid I] [DecidableEq I] [MonoidalCategory C] [HasInitial C]
 
-/-- The identifications `tensorUnit₀` of the units of graded objects in degree `0` with `𝟙_ C`
-agree for any two gradings, up to the identification of the units in degree `0`. -/
+/-- The identifications {name}`tensorUnit₀` of the units of graded objects in degree $`0` with
+$`𝟙_C` agree for any two gradings, up to the identification of the units in degree $`0`. -/
 @[reassoc (attr := simp)]
 lemma eqToHom_comp_tensorUnit₀_hom {K : Type*} [AddMonoid K] [DecidableEq K]
     (h : (tensorUnit : GradedObject I C) 0 = (tensorUnit : GradedObject K C) 0) :
@@ -715,7 +731,8 @@ lemma eqToHom_comp_tensorUnit₀_hom {K : Type*} [AddMonoid K] [DecidableEq K]
   -- Both `tensorUnit₀` are `eqToIso` by definition of `singleObjApplyIsoOfEq`.
   eqToHom_trans h (by simp [tensorUnit, single])
 
-/-- The left unitor of graded objects on the summand `tensorUnit 0 ⊗ X j` of degree `j`. -/
+/-- The left unitor of graded objects on the summand {lean}`tensorUnit 0 ⊗ X j` of degree {lean}`j`.
+-/
 @[reassoc]
 lemma ιTensorObj_leftUnitor_hom
     [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X₂)]
@@ -726,7 +743,8 @@ lemma ιTensorObj_leftUnitor_hom
     Category.comp_id, leftUnitor_inv_apply]
   simp [← comp_whiskerRight_assoc]
 
-/-- The right unitor of graded objects on the summand `X j ⊗ tensorUnit 0` of degree `j`. -/
+/-- The right unitor of graded objects on the summand {lean}`X j ⊗ tensorUnit 0` of degree
+{lean}`j`. -/
 @[reassoc]
 lemma ιTensorObj_rightUnitor_hom
     [∀ X₁, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X₁)]

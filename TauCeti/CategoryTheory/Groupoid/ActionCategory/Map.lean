@@ -9,84 +9,97 @@ public import TauCeti.CategoryTheory.Category.QuiverTotal
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Basic
 public import TauCeti.Combinatorics.Quiver.Prefunctor
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of action categories and subgroup restrictions
 
-A map `f : X → Y` that is equivariant along a monoid homomorphism `φ : M →* N`, that is
-`f (m • x) = φ m • f x`, induces a functor `ActionCategory.map φ f` from the action category
-`M ⋉ X` to `N ⋉ Y`: it sends the point `x` to `f x` and the arrow labelled `m` to the arrow
-labelled `φ m`. It is faithful exactly when two labels carrying a point to the same point and
-having the same image under `φ` are equal (`CategoryTheory.ActionCategory.faithful_map_iff`), in
-particular when `φ` is injective. It is full exactly when every arrow between two image points
-lifts: whenever `n • f x = f x'`, some `m` with `φ m = n` carries `x` to `x'`
-(`CategoryTheory.ActionCategory.full_map_iff`). When `N` is a group, it is essentially surjective
-exactly when every point of `Y` lies in the orbit of an image point
-(`CategoryTheory.ActionCategory.essSurj_map_iff`).
+A map $`f : X \to Y` that is equivariant along a monoid homomorphism $`\varphi` from $`M` to $`N`,
+that is $`f (m \cdot x) = \varphi m \cdot f x`, induces a functor
+{forward_lean (ns := CategoryTheory)}`ActionCategory.map φ f` from the action category
+$`M \ltimes X` to $`N \ltimes Y`: it sends the point $`x` to $`f(x)` and the arrow
+labelled $`m` to the arrow labelled $`\varphi m`. It is faithful exactly when two labels carrying a
+point to the same point and having the same image under $`\varphi` are equal
+({forward}`CategoryTheory.ActionCategory.faithful_map_iff`), in particular when $`\varphi` is
+injective. It is full exactly when every arrow between two image points lifts: whenever
+$`n \cdot f x = f x'`, some $`m` with $`\varphi m = n` carries $`x` to $`x'`
+({forward}`CategoryTheory.ActionCategory.full_map_iff`). When $`N` is a group, it is essentially
+surjective exactly when every point of $`Y` lies in the orbit of an image point
+({forward}`CategoryTheory.ActionCategory.essSurj_map_iff`).
 
-The main instance is the restriction of an action groupoid to a subset. Let `H` be a subgroup of a
-group `G` acting on `X`, and let `S` be a subset of `X` preserved by `H`, as a `SubMulAction H X`.
-The functor `CategoryTheory.ActionCategory.inclusion S : H ⋉ S ⥤ G ⋉ X` keeps each label of `H`
-as an element of `G`, so it is faithful and injective on objects, and its objects are exactly
-the points of `S`. It is full exactly when `S` is a *slice* for `H`: every element of `G`
-carrying a point of `S` into `S` lies in `H` (`CategoryTheory.ActionCategory.full_inclusion_iff`).
-In that case the inclusion identifies `H ⋉ S` with the full subgroupoid of `G ⋉ X` on the points
-of `S`. For a proper action of a discrete group, a slice at `x` for the stabilizer of `x` is the
-local isotropy model of the quotient `[X/G]` near the orbit of `x`. Labels acting trivially are
-kept, so the identification retains ineffective isotropy.
+The main instance is the restriction of an action groupoid to a subset. Let $`H` be a subgroup of a
+group $`G` acting on $`X`, and let $`S` be a subset of $`X` preserved by $`H`, as a
+{name}`SubMulAction` of $`X` for $`H`. The functor
+{forward}`CategoryTheory.ActionCategory.inclusion` applied to $`S`, from $`H \ltimes S` to
+$`G \ltimes X`, keeps each label of $`H` as an element of $`G`, so it is faithful and injective on
+objects, and its objects are exactly the points of $`S`. It is full exactly when $`S` is a _slice_
+for $`H`: every element of $`G` carrying a point of $`S` into $`S` lies in $`H`
+({forward}`CategoryTheory.ActionCategory.full_inclusion_iff`). In that case the inclusion identifies
+$`H \ltimes S` with the full subgroupoid of $`G \ltimes X` on the points of $`S`. For a proper
+action of a discrete group, a slice at $`x` for the stabilizer of $`x` is the local isotropy model
+of the quotient $`[X/G]` near the orbit of $`x`. Labels acting trivially are kept, so the
+identification retains ineffective isotropy.
 
-For a monoid `M` and an `M`-invariant subset `U`, `CategoryTheory.ActionCategory.restrict U` is
-the inclusion `M ⋉ U ⥤ M ⋉ X` keeping every label; it is fully faithful, so `M ⋉ U` is the
-full subcategory of `M ⋉ X` on the points of `U`. When `U` is open, this is the restriction of a
-topological action groupoid to a saturated open set of objects.
+For a monoid $`M` and an $`M`-invariant subset $`U`,
+{forward}`CategoryTheory.ActionCategory.restrict` applied to $`U` is the inclusion from
+$`M \ltimes U` to $`M \ltimes X` keeping every label; it is fully faithful, so $`M \ltimes U` is the
+full subcategory of $`M \ltimes X` on the points of $`U`. When $`U` is open, this is the restriction
+of a topological action groupoid to a saturated open set of objects.
 
-Finally, let a group `G` act on `M` and on `N`, and let `σ : X → M` and `τ : X → N` be two maps
-from the same type `X`. The pullbacks of `G ⋉ M` along `σ` and of `G ⋉ N` along `τ` both have the
-points of `X` as objects, with arrows from `x` to `y` the labels `g` with `g • σ x = σ y`,
-respectively `g • τ x = τ y`. When the first condition implies the second, keeping the objects and
-the labels is a prefunctor between them
-(`CategoryTheory.InducedCategory.actionCategoryPrefunctor`). For families of slices it compares
-two slice presentations of the same orbit space.
+Finally, let a group $`G` act on $`M` and on $`N`, and let $`\sigma : X \to M` and $`\tau : X \to N`
+be two maps from the same type $`X`. The pullbacks of $`G \ltimes M` along $`\sigma` and of
+$`G \ltimes N` along $`\tau` both have the points of $`X` as objects, with arrows from $`x` to $`y`
+the labels $`g` with $`g \cdot \sigma x = \sigma y`, respectively $`g \cdot \tau x = \tau y`. When
+the first condition implies the second, keeping the objects and the labels is a prefunctor between
+them ({forward}`CategoryTheory.InducedCategory.actionCategoryPrefunctor`). For families of slices it
+compares two slice presentations of the same orbit space.
 
 ## Main declarations
 
-* `CategoryTheory.ActionCategory.map`: the functor induced by an equivariant map.
-* `CategoryTheory.ActionCategory.map_id`, `CategoryTheory.ActionCategory.map_comp`: it preserves
-  identities and composites.
-* `CategoryTheory.ActionCategory.faithful_map_iff`, `CategoryTheory.ActionCategory.faithful_map`:
-  it is faithful exactly when labels are determined by their images and their effect on a point,
-  in particular along an injective homomorphism.
-* `CategoryTheory.ActionCategory.full_map_iff`: it is full exactly when arrows between image
-  points lift.
-* `CategoryTheory.ActionCategory.map_obj_injective`,
-  `CategoryTheory.ActionCategory.mapTotal_map_injective`: it is injective on objects for an
+* {forward}`CategoryTheory.ActionCategory.map`: the functor induced by an equivariant map.
+* {forward}`CategoryTheory.ActionCategory.map_id`,
+  {forward}`CategoryTheory.ActionCategory.map_comp`: it preserves identities and composites.
+* {forward}`CategoryTheory.ActionCategory.faithful_map_iff`,
+  {forward}`CategoryTheory.ActionCategory.faithful_map`: it is faithful exactly when labels are
+  determined by their images and their effect on a point, in particular along an injective
+  homomorphism.
+* {forward}`CategoryTheory.ActionCategory.full_map_iff`: it is full exactly when arrows between
+  image points lift.
+* {forward}`CategoryTheory.ActionCategory.map_obj_injective`,
+  {forward}`CategoryTheory.ActionCategory.mapTotal_map_injective`: it is injective on objects for an
   injective map, and on arrows when the homomorphism is injective too.
-* `CategoryTheory.ActionCategory.range_map_obj`, `CategoryTheory.ActionCategory.range_mapTotal_map`:
-  its objects are the image points, and its arrows the arrows with label in the image of the
-  homomorphism and source an image point.
-* `CategoryTheory.ActionCategory.essSurj_map_iff`: for a group action on the target, it is
+* {forward}`CategoryTheory.ActionCategory.range_map_obj`,
+  {forward}`CategoryTheory.ActionCategory.range_mapTotal_map`: its objects are the image points, and
+  its arrows the arrows with label in the image of the homomorphism and source an image point.
+* {forward}`CategoryTheory.ActionCategory.essSurj_map_iff`: for a group action on the target, it is
   essentially surjective exactly when every point lies in the orbit of an image point.
-* `CategoryTheory.ActionCategory.restrict`: the full inclusion of the action category on an
+* {forward}`CategoryTheory.ActionCategory.restrict`: the full inclusion of the action category on an
   invariant subset.
-* `CategoryTheory.ActionCategory.restrictLift`: a functor whose objects lie in the invariant subset
-  factors through that inclusion.
-* `CategoryTheory.ActionCategory.exists_functor_of_sections`: a functor out of the action category
-  on a subset of the objects of a category, given by sections of arrows labelled by the monoid.
-* `CategoryTheory.ActionCategory.singleObjFunctor`: the functor `SingleObj K ⥤ M ⋉ X` at a point
-  fixed by the image of a monoid homomorphism `K →* M`.
-* `CategoryTheory.ActionCategory.inclusion`: the inclusion of the action category of a subgroup
-  on an invariant subset.
-* `CategoryTheory.ActionCategory.full_inclusion_iff`: the inclusion is full exactly for a slice.
-* `CategoryTheory.ActionCategory.range_inclusion_obj`: its objects are the points of the subset.
-* `CategoryTheory.ActionCategory.range_inclusion_total`: for a slice, its arrows are the arrows
-  with source and target in the subset.
-* `CategoryTheory.InducedCategory.actionCategoryPrefunctor`: the prefunctor between the pullbacks
-  of two action categories along maps from the same objects that keeps the labels.
+* {forward}`CategoryTheory.ActionCategory.restrictLift`: a functor whose objects lie in the
+  invariant subset factors through that inclusion.
+* {forward}`CategoryTheory.ActionCategory.exists_functor_of_sections`: a functor out of the action
+  category on a subset of the objects of a category, given by sections of arrows labelled by the
+  monoid.
+* {forward}`CategoryTheory.ActionCategory.singleObjFunctor`: the functor from
+  {name}`CategoryTheory.SingleObj` $`K` to $`M \ltimes X` at a point fixed by the image of a monoid
+  homomorphism from $`K` to $`M`.
+* {forward}`CategoryTheory.ActionCategory.inclusion`: the inclusion of the action category of a
+  subgroup on an invariant subset.
+* {forward}`CategoryTheory.ActionCategory.full_inclusion_iff`: the inclusion is full exactly for a
+  slice.
+* {forward}`CategoryTheory.ActionCategory.range_inclusion_obj`: its objects are the points of the
+  subset.
+* {forward}`CategoryTheory.ActionCategory.range_inclusion_total`: for a slice, its arrows are the
+  arrows with source and target in the subset.
+* {forward}`CategoryTheory.InducedCategory.actionCategoryPrefunctor`: the prefunctor between the
+  pullbacks of two action categories along maps from the same objects that keeps the labels.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Section 5.1.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Section 5.1.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2.
 -/
 
 public section
@@ -99,9 +112,9 @@ section Map
 
 variable {M N : Type*} [Monoid M] [Monoid N] {X Y : Type*} [MulAction M X] [MulAction N Y]
 
-/-- The functor `M ⋉ X ⥤ N ⋉ Y` induced by a map `f : X → Y` that is equivariant along a monoid
-homomorphism `φ : M →* N`. It sends the point `x` to `f x` and the arrow labelled `m` to the
-arrow labelled `φ m`. -/
+/-- The functor {lean}`ActionCategory M X ⥤ ActionCategory N Y` induced by a map $`f : X \to Y` that
+is equivariant along a monoid homomorphism {lean}`φ : M →* N`. It sends the point $`x` to $`f(x)`
+and the arrow labelled $`m` to the arrow labelled $`\varphi m`. -/
 def map (φ : M →* N) (f : X →ₑ[φ] Y) : ActionCategory M X ⥤ ActionCategory N Y where
   obj a := objEquiv N Y (f a.back)
   map {a _} g := Functor.Elements.homMk (φ g.hom)
@@ -111,7 +124,7 @@ def map (φ : M →* N) (f : X →ₑ[φ] Y) : ActionCategory M X ⥤ ActionCate
 
 variable (φ : M →* N) (f : X →ₑ[φ] Y)
 
-/-- The functor induced by an equivariant map sends the point `x` to `f x`. -/
+/-- The functor induced by an equivariant map sends the point {lean}`x` to {lean}`f x`. -/
 @[simp]
 theorem map_obj (x : X) : (map φ f).obj (objEquiv M X x) = objEquiv N Y (f x) := (rfl)
 
@@ -147,7 +160,7 @@ theorem map_comp {P Z : Type*} [Monoid P] [MulAction P Z] {ψ : N →* P} (g : Y
     heq_of_eq <| Functor.Elements.hom_ext (MonoidHom.CompTriple.comp_apply ‹_› h.hom)
 
 /-- The functor induced by an equivariant map is faithful exactly when two labels that carry a
-point `x` to the same point and have the same image under the homomorphism are equal. -/
+point $`x` to the same point and have the same image under the homomorphism are equal. -/
 theorem faithful_map_iff : (map φ f).Faithful ↔
     ∀ (x : X) (m m' : M), m • x = m' • x → φ m = φ m' → m = m' := by
   constructor
@@ -164,7 +177,8 @@ theorem faithful_map (hφ : Function.Injective φ) : (map φ f).Faithful where
   map_injective h := Functor.Elements.hom_ext (hφ (congrArg Functor.Elements.Hom.hom h))
 
 /-- The functor induced by an equivariant map is full exactly when every arrow between two image
-points lifts: if `n • f x = f x'`, then some `m` with `φ m = n` carries `x` to `x'`. -/
+points lifts: if $`n \cdot f x = f x'`, then some $`m` with $`\varphi m = n` carries $`x` to $`x'`.
+-/
 theorem full_map_iff : (map φ f).Full ↔
     ∀ (x x' : X) (n : N), n • f x = f x' → ∃ m : M, φ m = n ∧ m • x = x' := by
   constructor
@@ -251,11 +265,12 @@ section SingleObj
 
 variable {K : Type*} [Monoid K] (φ : K →* M) (x : X) (hx : ∀ k, φ k • x = x)
 
-/-- The functor `SingleObj K ⥤ M ⋉ X` at a point `x` fixed by the image of `φ : K →* M`. It sends
-the unique object to `x` and `k` to the arrow `x ⟶ x` labelled `φ k`: this is Mathlib's
-`SingleObj.functor` for `φ`, corestricted to the stabilizer of `x` and composed with
-`ActionCategory.stabilizerIsoEnd`. Restricting a family of categories over `M ⋉ X` along it gives
-a categorical action of `K` on the category over `x`. -/
+/-- The functor from {name}`CategoryTheory.SingleObj` $`K` to $`M \ltimes X` at a point {lean}`x`
+fixed by the image of {lean}`φ : K →* M`. It sends the unique object to {lean}`x` and $`k` to the
+arrow $`x \longrightarrow x` labelled $`\varphi k`: this is Mathlib's {name}`SingleObj.functor` for
+{lean}`φ`, corestricted to the stabilizer of {lean}`x` and composed with
+{name}`ActionCategory.stabilizerIsoEnd`. Restricting a family of categories over $`M \ltimes X`
+along it gives a categorical action of {lean}`K` on the category over {lean}`x`. -/
 -- The body is exposed: a family of categories over `M ⋉ X` restricted along this functor must
 -- have, definitionally, the category over `x` as its value at the unique object.
 @[expose]
@@ -268,7 +283,7 @@ def singleObjFunctor : SingleObj K ⥤ ActionCategory M X :=
 theorem singleObjFunctor_obj (a : SingleObj K) :
     (singleObjFunctor φ x hx).obj a = objEquiv M X x := (rfl)
 
-/-- The functor at a fixed point labels the arrow of `k` by `φ k`. -/
+/-- The functor at a fixed point labels the arrow of {lean}`k` by {lean}`φ k`. -/
 @[simp]
 theorem singleObjFunctor_map_hom {a b : SingleObj K} (k : a ⟶ b) :
     ((singleObjFunctor φ x hx).map k).hom = φ k := (rfl)
@@ -281,15 +296,16 @@ section Restrict
 
 variable {M : Type*} [Monoid M] {X : Type*} [MulAction M X]
 
-/-- The inclusion `M ⋉ U ⥤ M ⋉ X` of the action category on an invariant subset `U`. It sends a
-point of `U` to itself and keeps each label, so it identifies `M ⋉ U` with the full subcategory
-of `M ⋉ X` on the points of `U`. -/
+/-- The inclusion from $`M \ltimes U` to $`M \ltimes X` of the action category on an invariant
+subset {lean}`U`. It sends a point of {lean}`U` to itself and keeps each label, so it identifies
+$`M \ltimes U` with the full subcategory of $`M \ltimes X` on the points of {lean}`U`. -/
 def restrict (U : SubMulAction M X) : ActionCategory M U ⥤ ActionCategory M X :=
   map (MonoidHom.id M) { toFun := Subtype.val, map_smul' := fun _ _ => rfl }
 
 variable (U : SubMulAction M X)
 
-/-- The restriction inclusion is the functor induced by the inclusion of `U`, keeping labels. -/
+/-- The restriction inclusion is the functor induced by the inclusion of {lean}`U`, keeping labels.
+-/
 theorem restrict_eq_map :
     restrict U = map (MonoidHom.id M) { toFun := Subtype.val, map_smul' := fun _ _ => rfl } :=
   (rfl)
@@ -308,12 +324,13 @@ theorem restrict_map_hom {a b : ActionCategory M U} (g : a ⟶ b) :
 instance faithful_restrict : (restrict U).Faithful :=
   faithful_map _ _ fun _ _ h => h
 
-/-- The restriction inclusion is full: every arrow between points of `U` lies in `M ⋉ U`. -/
+/-- The restriction inclusion is full: every arrow between points of {lean}`U` lies in
+$`M \ltimes U`. -/
 instance full_restrict : (restrict U).Full :=
   full_map_of_injective _ Subtype.val_injective
 
-/-- A functor into `M ⋉ X` all of whose objects lie in the invariant subset `U` factors through
-`M ⋉ U`: this lifts it along the restriction inclusion. -/
+/-- A functor into $`M \ltimes X` all of whose objects lie in the invariant subset {lean}`U` factors
+through $`M \ltimes U`: this lifts it along the restriction inclusion. -/
 def restrictLift {J : Type*} [Category J] (F : J ⥤ ActionCategory M X)
     (hF : ∀ j, (F.obj j).back ∈ U) : J ⥤ ActionCategory M U where
   obj j := objEquiv M U ⟨(F.obj j).back, hF j⟩
@@ -323,7 +340,7 @@ def restrictLift {J : Type*} [Category J] (F : J ⥤ ActionCategory M X)
   map_comp g g' := Functor.Elements.hom_ext
     ((congrArg Functor.Elements.Hom.hom (F.map_comp g g')).trans (ActionCategory.comp_hom _ _))
 
-/-- The lift of a functor along the restriction inclusion sends an object to the point of `U`
+/-- The lift of a functor along the restriction inclusion sends an object to the point of {lean}`U`
 underlying its image. -/
 @[simp]
 theorem back_restrictLift_obj {J : Type*} [Category J] (F : J ⥤ ActionCategory M X)
@@ -348,14 +365,16 @@ section Inclusion
 
 variable {G : Type*} [Group G] {X : Type*} [MulAction G X] {H : Subgroup G}
 
-/-- The inclusion `H ⋉ S ⥤ G ⋉ X` of the action category of a subgroup `H` on an `H`-invariant
-subset `S`. It sends a point of `S` to itself and keeps each label of `H` as an element of `G`. -/
+/-- The inclusion {lean}`ActionCategory H S ⥤ ActionCategory G X` of the action category of a
+subgroup {lean}`H` on an {lean}`H`-invariant subset {lean}`S`. It sends a point of {lean}`S` to
+itself and keeps each label of {lean}`H` as an element of {lean}`G`. -/
 def inclusion (S : SubMulAction H X) : ActionCategory H S ⥤ ActionCategory G X :=
   map H.subtype { toFun := Subtype.val, map_smul' := fun _ _ => rfl }
 
 variable (S : SubMulAction H X)
 
-/-- The inclusion is the functor induced by the inclusion of `S` along the inclusion of `H`. -/
+/-- The inclusion is the functor induced by the inclusion of {lean}`S` along the inclusion of
+{lean}`H`. -/
 theorem inclusion_eq_map :
     inclusion S = map H.subtype { toFun := Subtype.val, map_smul' := fun _ _ => rfl } :=
   (rfl)
@@ -393,9 +412,9 @@ theorem range_inclusion_obj : Set.range (inclusion S).obj = {a | a.back ∈ S} :
   rw [inclusion_eq_map, range_map_obj, hval, Subtype.range_coe_subtype]
   simp only [Set.mem_ofPred_eq]
 
-/-- The inclusion of the action category of a subgroup `H` on an invariant subset `S` is full
-exactly when `S` is a slice for `H`: every element of `G` carrying a point of `S` into `S`
-lies in `H`. -/
+/-- The inclusion of the action category of a subgroup {lean}`H` on an invariant subset {lean}`S` is
+full exactly when {lean}`S` is a slice for {lean}`H`: every element of {lean}`G` carrying a point of
+{lean}`S` into {lean}`S` lies in {lean}`H`. -/
 theorem full_inclusion_iff :
     (inclusion S).Full ↔ ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H := by
   refine (full_map_iff _ _).trans ⟨fun h g y hy hgy => ?_, fun h y y' g hg => ?_⟩
@@ -405,8 +424,8 @@ theorem full_inclusion_iff :
     have hg' : g • (y : X) = y' := hg
     exact ⟨⟨g, h g y y.property (hg' ▸ y'.property)⟩, rfl, Subtype.ext hg'⟩
 
-/-- For a slice `S` for `H`, the arrows of `H ⋉ S` are, through the inclusion, exactly the arrows
-of `G ⋉ X` with source and target in `S`. -/
+/-- For a slice {lean}`S` for {lean}`H`, the arrows of $`H \ltimes S` are, through the inclusion,
+exactly the arrows of $`G \ltimes X` with source and target in {lean}`S`. -/
 theorem range_inclusion_total (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H) :
     Set.range (inclusion S).toPrefunctor.mapTotal = {f | f.left.back ∈ S ∧ f.right.back ∈ S} := by
   ext ⟨l, r, g⟩
@@ -429,11 +448,12 @@ section OfSections
 
 variable {M : Type*} [Monoid M] {C : Type*} [Category C]
 
-/-- A functor out of the action category of a monoid acting on a subset `U` of the objects of `C`,
-given by a section `σ g y` of arrows with source `y` for each label `g` and point `y`: it is the
-identity on objects and sends the arrow labelled `g` at `a` to the arrow `σ g a`. The sections
-must have the unit and composition behaviour of the action: `σ 1 y` is the identity at `y`, and
-`σ (g * h) y` is `σ h y` followed by `σ g` at the target of `σ h y`. -/
+/-- A functor out of the action category of a monoid acting on a subset {lean}`U` of the objects of
+{lean}`C`, given by a section $`\sigma g y` of arrows with source $`y` for each label $`g` and point
+$`y`: it is the identity on objects and sends the arrow labelled $`g` at $`a` to the arrow
+$`\sigma g a`. The sections must have the unit and composition behaviour of the action:
+$`\sigma 1 y` is the identity at $`y`, and $`\sigma(g \cdot h, y)` is $`\sigma h y` followed by
+$`\sigma g` at the target of $`\sigma h y`. -/
 theorem exists_functor_of_sections {U : Set C} [MulAction M U] {σ : M → C → Quiver.Total C}
     (hsmul : ∀ (g : M) (y : U), ((g • y : U) : C) = (σ g y).right)
     (hσl : ∀ g : M, ∀ y ∈ U, (σ g y).left = y)
@@ -469,9 +489,10 @@ section Prefunctor
 
 variable {G M N X : Type*} [Group G] [MulAction G M] [MulAction G N] {σ : X → M} {τ : X → N}
 
-/-- The prefunctor from the pullback of `G ⋉ M` along `σ` to the pullback of `G ⋉ N` along `τ`
-that is the identity on the common objects `X` and keeps the label of every arrow. It exists when
-every `g` with `g • σ x = σ y` also satisfies `g • τ x = τ y`. -/
+/-- The prefunctor from the pullback of $`G \ltimes M` along {lean}`σ` to the pullback of
+$`G \ltimes N` along {lean}`τ` that is the identity on the common objects {lean}`X` and keeps the
+label of every arrow. It exists when every $`g` with $`g \cdot \sigma x = \sigma y` also satisfies
+$`g \cdot \tau x = \tau y`. -/
 def actionCategoryPrefunctor (h : ∀ (g : G) (x y : X), g • σ x = σ y → g • τ x = τ y) :
     InducedCategory (ActionCategory G M) (fun x : X ↦ ActionCategory.objEquiv G M (σ x)) ⥤q
       InducedCategory (ActionCategory G N) (fun x : X ↦ ActionCategory.objEquiv G N (τ x)) where
@@ -487,7 +508,7 @@ variable (h : ∀ (g : G) (x y : X), g • σ x = σ y → g • τ x = τ y)
 theorem actionCategoryPrefunctor_obj (x : X) : (actionCategoryPrefunctor h).obj x = x :=
   (rfl)
 
-/-- The object map of the prefunctor is the identity of `X`. -/
+/-- The object map of the prefunctor is the identity of {lean}`X`. -/
 theorem actionCategoryPrefunctor_obj_eq_id : (actionCategoryPrefunctor h).obj = id :=
   funext (actionCategoryPrefunctor_obj h)
 

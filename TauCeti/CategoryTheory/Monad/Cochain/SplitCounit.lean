@@ -12,42 +12,53 @@ public import TauCeti.CategoryTheory.Monad.SimplicialResolution.SplitCounit
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.SingleHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comonad cohomology of objects whose counit splits
 
-Let `G` be a comonad on a `k`-linear category `C`, and let `X` be an object whose counit
-`G X ⟶ X` has a section, that is, an object which is projective relative to `G`. Then the
-comonad cochain complex `C_G(X, Y)`, with `Hom(G^(n+1) X, Y)` in degree `n`, is exact in positive
-degrees and its degree zero cohomology is `Hom(X, Y)`, for every coefficient object `Y`.
+Let $`G` be a comonad on a $`k`-linear category $`C`, and let $`X` be an object whose counit
+$`G X \longrightarrow X` has a section, that is, an object which is projective relative to $`G`.
+Then the comonad cochain complex $`C_G(X, Y)`, with $`\operatorname{Hom}(G^{n+1} X, Y)` in degree
+$`n`, is exact in positive degrees and its degree zero cohomology is $`\operatorname{Hom}(X, Y)`,
+for every coefficient object $`Y`.
 
-More precisely, a section of the counit makes the augmentation `Hom(X, Y) ⟶ C_G(X, Y)`,
-precomposition with the counit, a homotopy equivalence (`Comonad.cochainComplexHomotopyEquiv`).
-It is obtained by applying `Hom(-, Y)` to the extra degeneracy
-`Comonad.opResolutionExtraDegeneracy` of the reversed resolution of `X`, which inserts the section
-as the innermost layer, and contracting the resulting complex with
-`CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquivOfOpFunctor`. Only the existence of
-a section matters for the cohomology, so the remaining statements assume
-`IsSplitEpi (G.ε.app X)`.
+More precisely, a section of the counit makes the augmentation
+$`\operatorname{Hom}(X, Y) \longrightarrow C_G(X, Y)`, precomposition with the counit, a homotopy
+equivalence
+({forward (full := CategoryTheory.Comonad.cochainComplexHomotopyEquiv)}`Comonad.cochainComplexHomotopyEquiv`).
+It is obtained by applying $`\operatorname{Hom}(-, Y)` to the extra degeneracy
+{name (full := CategoryTheory.Comonad.opResolutionExtraDegeneracy)}`Comonad.opResolutionExtraDegeneracy`
+of the reversed resolution of $`X`, which inserts the section as the innermost layer, and
+contracting the resulting complex with
+{name (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquivOfOpFunctor)}`CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquivOfOpFunctor`.
+Only the existence of a section matters for the cohomology, so the remaining statements assume that
+the counit component $`\varepsilon_X` of $`G` is a split epimorphism
+({name (full := CategoryTheory.IsSplitEpi)}`IsSplitEpi`).
 
-In particular this holds for every free object `G W`, whose counit is split by the
-comultiplication (`Comonad.isSplitEpi_ε_app_obj`, from `SimplicialResolution.SplitCounit`).
+In particular this holds for every free object $`G(W)`, whose counit is split by the
+comultiplication
+({name (full := CategoryTheory.Comonad.isSplitEpi_ε_app_obj)}`Comonad.isSplitEpi_ε_app_obj`, from
+{module}`TauCeti.CategoryTheory.Monad.SimplicialResolution.SplitCounit`).
 
 ## Main declarations
 
-* `CategoryTheory.Comonad.cochainComplexHomotopyEquiv`: a section of the counit at `X` makes the
-  augmentation `Hom(X, Y) ⟶ C_G(X, Y)` a homotopy equivalence;
-* `CategoryTheory.Comonad.quasiIso_cochainComplexAugmentation`: if the counit at `X` splits, the
-  augmentation is a quasi-isomorphism;
-* `CategoryTheory.Comonad.exactAt_cochainComplex` and
-  `CategoryTheory.Comonad.isZero_cochainComplex_homology`: the comonad cohomology `H^n(X, Y)`
-  vanishes for `n ≠ 0`;
-* `CategoryTheory.Comonad.cochainComplexHomologyZeroIso`: `H^0(X, Y) ≅ Hom(X, Y)`, induced by
-  precomposition with the counit.
+* {forward}`CategoryTheory.Comonad.cochainComplexHomotopyEquiv`: a section of the counit at $`X`
+  makes the augmentation $`\operatorname{Hom}(X, Y) \longrightarrow C_G(X, Y)` a homotopy
+  equivalence;
+* {forward}`CategoryTheory.Comonad.quasiIso_cochainComplexAugmentation`: if the counit at $`X`
+  splits, the augmentation is a quasi-isomorphism;
+* {forward}`CategoryTheory.Comonad.exactAt_cochainComplex` and
+  {forward}`CategoryTheory.Comonad.isZero_cochainComplex_homology`: the comonad cohomology
+  $`H^n(X, Y)` vanishes for $`n \ne 0`;
+* {forward}`CategoryTheory.Comonad.cochainComplexHomologyZeroIso`:
+  $`H^0(X, Y) \cong \operatorname{Hom}(X, Y)`, induced by precomposition with the counit.
 
 ## References
 
-* M. Barr and J. Beck, *Homology and standard constructions*, in *Seminar on Triples and
+* M. Barr and J. Beck, _Homology and standard constructions_, in *Seminar on Triples and
   Categorical Homology Theory*, Lecture Notes in Math. 80, Springer, 1969, §§1, 4.
 * A. M. Gainutdinov, J. Haferkamp and C. Schweigert, *Davydov–Yetter cohomology, comonads and
   Ocneanu rigidity*, Adv. Math. 414 (2023), arXiv:1910.06094, Lemma 2.5 and Proposition 2.12.
@@ -68,8 +79,8 @@ section SplitEpi
 
 variable {G} {X : C}
 
-/-- A section `a` of the counit `G X ⟶ X` makes the augmentation of the comonad cochain complex,
-from `Hom(X, Y)` placed in degree zero, a homotopy equivalence. -/
+/-- A section {lean}`a` of the counit $`G X \longrightarrow X` makes the augmentation of the comonad
+cochain complex, from $`\operatorname{Hom}(X, Y)` placed in degree zero, a homotopy equivalence. -/
 def cochainComplexHomotopyEquiv (a : SplitEpi (G.ε.app X)) (Y : C) :
     HomotopyEquiv ((CochainComplex.single₀ (ModuleCat k)).obj (ModuleCat.of k (X ⟶ Y)))
       (((G.cochainComplex k).obj (op X)).obj Y) :=
@@ -97,35 +108,36 @@ section IsSplitEpi
 
 variable (X Y : C) [IsSplitEpi (G.ε.app X)]
 
-/-- If the counit `G X ⟶ X` has a section, the augmentation of the comonad cochain complex,
-from `Hom(X, Y)` placed in degree zero, is a quasi-isomorphism. -/
+/-- If the counit $`G X \longrightarrow X` has a section, the augmentation of the comonad cochain
+complex, from $`\operatorname{Hom}(X, Y)` placed in degree zero, is a quasi-isomorphism. -/
 instance quasiIso_cochainComplexAugmentation :
     QuasiIso (G.cochainComplexAugmentation k X Y) := by
   rw [← cochainComplexHomotopyEquiv_hom k (IsSplitEpi.exists_splitEpi (f := G.ε.app X)).some Y]
   infer_instance
 
-/-- If the counit `G X ⟶ X` has a section, the comonad cochain complex of `X` with coefficients
-in `Y` is exact in every nonzero degree. -/
+/-- If the counit $`G X \longrightarrow X` has a section, the comonad cochain complex of {lean}`X`
+with coefficients in {lean}`Y` is exact in every nonzero degree. -/
 theorem exactAt_cochainComplex (n : ℕ) (hn : n ≠ 0) :
     (((G.cochainComplex k).obj (op X)).obj Y).ExactAt n :=
   (exactAt_iff_of_quasiIsoAt (G.cochainComplexAugmentation k X Y) n).1
     (HomologicalComplex.exactAt_single_obj _ _ _ _ hn)
 
-/-- If the counit `G X ⟶ X` has a section, the comonad cohomology of `X` with coefficients in `Y`
-vanishes in every nonzero degree. -/
+/-- If the counit $`G X \longrightarrow X` has a section, the comonad cohomology of {lean}`X` with
+coefficients in {lean}`Y` vanishes in every nonzero degree. -/
 theorem isZero_cochainComplex_homology (n : ℕ) (hn : n ≠ 0) :
     IsZero ((((G.cochainComplex k).obj (op X)).obj Y).homology n) :=
   (G.exactAt_cochainComplex k X Y n hn).isZero_homology
 
-/-- If the counit `G X ⟶ X` has a section, the degree zero comonad cohomology of `X` with
-coefficients in `Y` is `Hom(X, Y)`, through the augmentation, precomposition with the counit. -/
+/-- If the counit $`G X \longrightarrow X` has a section, the degree zero comonad cohomology of
+{lean}`X` with coefficients in {lean}`Y` is $`\operatorname{Hom}(X, Y)`, through the augmentation,
+precomposition with the counit. -/
 def cochainComplexHomologyZeroIso :
     ModuleCat.of k (X ⟶ Y) ≅ (((G.cochainComplex k).obj (op X)).obj Y).homology 0 :=
   (HomologicalComplex.singleObjHomologySelfIso _ _ _).symm ≪≫
     isoOfQuasiIsoAt (G.cochainComplexAugmentation k X Y) 0
 
-/-- The identification `Hom(X, Y) ≅ H^0(X, Y)` sends `f` to the class of the degree zero cocycle
-`G.ε.app X ≫ f`. -/
+/-- The identification $`\operatorname{Hom}(X, Y) \cong H^0(X, Y)` sends $`f` to the class of the
+degree zero cocycle $`\varepsilon_X \gg f`. -/
 lemma cochainComplexHomologyZeroIso_hom :
     (G.cochainComplexHomologyZeroIso k X Y).hom =
       (((G.cochainComplex k).obj (op X)).obj Y).liftCycles (G.cochainAugmentation k X Y) 1

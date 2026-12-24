@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.TensorProduct.Finite
 public import TauCeti.Algebra.Category.ModuleCat.Colimits
 public import TauCeti.CategoryTheory.GradedObject.FiniteSupport
 
+set_option doc.verso true
+
 /-!
 # Finiteness and projectivity of graded modules under convolution
 
@@ -72,7 +74,7 @@ lemma projective_single_obj [DecidableEq I] (i : I) (M : ModuleCat.{w} R)
 
 /-- Reindexing projective modules by coproducts gives projective modules in each degree. The
 modules live in the universe of the ring, so that a categorically projective module is
-projective (`ModuleCat.projective_of_module_projective`). -/
+projective ({name}`ModuleCat.projective_of_module_projective`). -/
 lemma projective_mapObj (X : GradedObject I (ModuleCat.{u} R)) [∀ i, Module.Projective R (X i)]
     (p : I → J) [X.HasMap p] (j : J) : Module.Projective R (X.mapObj p j) :=
   -- Each summand is a projective object of `ModuleCat R`, hence so is their coproduct

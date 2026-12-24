@@ -10,63 +10,71 @@ public import TauCeti.CategoryTheory.GrothendieckGroup.Resolution
 public import TauCeti.CategoryTheory.ObjectProperty.Small
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolution theorem for a resolving subcategory
 
-Let `E` be an exact structure on an additive category `C` and let `P` be a resolving property:
+Let $`E` be an exact structure on an additive category $`C` and let $`P` be a resolving property:
 it contains a zero object, is closed under binary direct sums and extensions, is closed under
-kernels of deflations between its objects, and every object of `C` admits a finite
-`P`-resolution. This file proves Weibel's **resolution theorem** in this generality: the
-inclusion of the full subcategory on `P`, with its induced exact structure, induces an isomorphism
+kernels of deflations between its objects, and every object of $`C` admits a finite
+$`P`-resolution. This file proves Weibel's *resolution theorem* in this generality: the
+inclusion of the full subcategory on $`P`, with its induced exact structure, induces an isomorphism
 
-```text
+```
 K₀(P) ≃ K₀(C)
 ```
 
-whose inverse sends the class of an object `X` to the alternating class
-`[Q₀] - [Q₁] + ⋯ + (-1)ⁿ [Kₙ]` of any finite `P`-resolution of `X`, computed in `K₀(P)`.
+whose inverse sends the class of an object $`X` to the alternating class
+$`[Q_0] - [Q_1] + \cdots + (-1)^n [K_n]` of any finite $`P`-resolution of $`X`, computed in
+$`K_0(P)`.
 
-Unlike the projective case of `TauCeti/CategoryTheory/GrothendieckGroup/ProjectiveResolution.lean`,
-conflations with a resolving quotient need not split, so neither Schanuel's lemma nor the horseshoe
-lemma is available. Both are replaced by pullbacks of deflations and the Noether conflation
-`TauCeti.ExactStructure.exists_conflation_comp'`: two first steps `K ↪ Q ↠ X` and `K' ↪ Q' ↠ X`
-are compared through a single object `Q''` of `P` covering their pullback, and the dimension
-shifting of `TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₁_length_le_of_prop_X₂`
-keeps the inductions on lengths well founded.
+Unlike the projective case of
+{module -checked}`TauCeti.CategoryTheory.GrothendieckGroup.ProjectiveResolution`, conflations with a
+resolving quotient need not split, so neither Schanuel's lemma nor the horseshoe lemma is available.
+Both are replaced by pullbacks of deflations and the Noether conflation
+{name}`TauCeti.ExactStructure.exists_conflation_comp'`: two first steps
+$`K \hookrightarrow Q \twoheadrightarrow X` and $`K' \hookrightarrow Q' \twoheadrightarrow X` are
+compared through a single object $`Q''` of $`P` covering their pullback, and the dimension shifting
+of {name}`TauCeti.ExactStructure.IsResolving.exists_finiteResolution_X₁_length_le_of_prop_X₂` keeps
+the inductions on lengths well founded.
 
 ## Main results
 
-* `TauCeti.ExactStructure.IsResolving.eulerClassFullSubcategory_eq_eulerClassFullSubcategory`:
-  **the alternating class of a finite `P`-resolution in `K₀(P)` depends only on the resolved
-  object**.
-* `TauCeti.ExactStructure.IsResolving.eulerClassOf_eq_add_of_conflation`: the Euler class is
-  additive on the conflations of `C`.
-* `TauCeti.ExactStructure.IsResolving.resolutionEquiv`,
-  `TauCeti.ExactStructure.IsResolving.resolutionEquiv_of` and
-  `TauCeti.ExactStructure.IsResolving.resolutionEquiv_symm_of`: **the resolution theorem**.
-* `TauCeti.ExactStructure.IsResolving.map_comp_resolutionEquiv` and
-  `TauCeti.ExactStructure.IsResolving.map_comp_resolutionEquiv_symm`: naturality of the resolution
-  theorem in a conflation-exact functor preserving the resolving properties.
-* `TauCeti.ExactStructure.IsResolving.mapEquiv_comp_resolutionEquiv`: invariance of the resolution
-  theorem under an exact equivalence identifying the resolving properties.
+* {forward}`TauCeti.ExactStructure.IsResolving.eulerClassFullSubcategory_eq_eulerClassFullSubcategory`:
+  *the alternating class of a finite $`P`-resolution in $`K_0(P)` depends only on the resolved
+  object*.
+* {forward}`TauCeti.ExactStructure.IsResolving.eulerClassOf_eq_add_of_conflation`: the Euler class
+  is additive on the conflations of $`C`.
+* {forward}`TauCeti.ExactStructure.IsResolving.resolutionEquiv`,
+  {forward}`TauCeti.ExactStructure.IsResolving.resolutionEquiv_of` and
+  {forward}`TauCeti.ExactStructure.IsResolving.resolutionEquiv_symm_of`: *the resolution theorem*.
+* {forward}`TauCeti.ExactStructure.IsResolving.map_comp_resolutionEquiv` and
+  {forward}`TauCeti.ExactStructure.IsResolving.map_comp_resolutionEquiv_symm`: naturality of the
+  resolution theorem in a conflation-exact functor preserving the resolving properties.
+* {forward}`TauCeti.ExactStructure.IsResolving.mapEquiv_comp_resolutionEquiv`: invariance of the
+  resolution theorem under an exact equivalence identifying the resolving properties.
 
 ## Implementation notes
 
-The Euler class of an object is `TauCeti.ExactStructure.eulerClassOf`, with values in the exact
-`K₀` of `TauCeti.ExactStructure.fullSubcategory`; the exact structure
-`TauCeti.ExactStructure.resolvingSubcategory` is by definition that induced structure, which is
-how the two are identified in the statement of the resolution theorem.
+The Euler class of an object is {name}`TauCeti.ExactStructure.eulerClassOf`, with values in the
+exact $`K_0` of {name}`TauCeti.ExactStructure.fullSubcategory`; the exact structure
+{name}`TauCeti.ExactStructure.resolvingSubcategory` is by definition that induced structure, which
+is how the two are identified in the statement of the resolution theorem.
 
 Well-definedness is proved by induction on the length of one of the two resolutions, and
 additivity by induction on the length of a resolution of the quotient term; both are stated as
-`private` auxiliaries over an explicit bound.
+private auxiliaries over an explicit bound,
+{forward}`TauCeti.ExactStructure.IsResolving.eulerClassFullSubcategory_eq_aux` and
+{forward}`TauCeti.ExactStructure.IsResolving.eulerClassOf_add_aux`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Theorem 7.6 and Lemma 7.6.1: the resolution theorem and the independence of the Euler class.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69,
   Proposition 2.12 and Lemma 3.5, for base change of conflations and the Noether conflation.
 -/
 
@@ -94,8 +102,9 @@ section EulerClass
 
 variable [LocallySmall.{w} C] [ObjectProperty.EssentiallySmall.{w} P]
 
-/-- An object satisfying `P` is its own resolution, and every other resolution of it has the same
-alternating class: the kernel of the first step is again in `P`, by closure under kernels. -/
+/-- An object satisfying {lean}`P` is its own resolution, and every other resolution of it has the
+same alternating class: the kernel of the first step is again in {lean}`P`, by closure under
+kernels. -/
 private theorem eulerClassFullSubcategory_base_eq {X : C} (hX : P X)
     (s : E.FiniteResolution P X) :
     (base (E := E) hX).eulerClassFullSubcategory hP = s.eulerClassFullSubcategory hP := by
@@ -110,8 +119,8 @@ private theorem eulerClassFullSubcategory_base_eq {X : C} (hX : P X)
         eulerClassFullSubcategory_base, key]
       abel
 
-/-- Two finite `P`-resolutions have the same alternating class when the first has length at most
-`n`. -/
+/-- Two finite {lean}`P`-resolutions have the same alternating class when the first has length at
+most {lean}`n`. -/
 private theorem eulerClassFullSubcategory_eq_aux (n : ℕ) :
     ∀ {X : C} (r s : E.FiniteResolution P X), r.length ≤ n →
       r.eulerClassFullSubcategory hP = s.eulerClassFullSubcategory hP := by
@@ -165,29 +174,31 @@ private theorem eulerClassFullSubcategory_eq_aux (n : ℕ) :
                 eulerClassFullSubcategory_step, eulerClassFullSubcategory_step]
               linear_combination (norm := module) k₁ - k₂
 
-/-- **The Euler class in the `K₀` of a resolving subcategory depends only on the resolved
-object.** Any two finite `P`-resolutions of the same object have the same alternating class in the
-exact `K₀` of the structure induced on `P`, whatever their lengths. -/
+/-- *The Euler class in the $`K_0` of a resolving subcategory depends only on the resolved object.*
+Any two finite {lean}`P`-resolutions of the same object have the same alternating class in the exact
+$`K_0` of the structure induced on {lean}`P`, whatever their lengths. -/
 theorem eulerClassFullSubcategory_eq_eulerClassFullSubcategory {X : C}
     (r s : E.FiniteResolution P X) :
     r.eulerClassFullSubcategory hP = s.eulerClassFullSubcategory hP :=
   eulerClassFullSubcategory_eq_aux _ r s le_rfl
 
-/-- Every finite `P`-resolution of `X` computes `TauCeti.ExactStructure.eulerClassOf`. -/
+/-- Every finite {lean}`P`-resolution of {lean}`X` computes
+{name}`TauCeti.ExactStructure.eulerClassOf`. -/
 theorem eulerClassOf_eq {X : C} (hX : E.admitsFiniteResolution P X)
     (r : E.FiniteResolution P X) :
     E.eulerClassOf hP hX = r.eulerClassFullSubcategory hP :=
   ExactStructure.eulerClassOf_eq_of_forall_eulerClassFullSubcategory_eq hP hX r fun s =>
     eulerClassFullSubcategory_eq_eulerClassFullSubcategory s r
 
-/-- On an object satisfying `P` the Euler class is the class of that object. -/
+/-- On an object satisfying {lean}`P` the Euler class is the class of that object. -/
 @[simp]
 theorem eulerClassOf_of_prop {X : C} (hX : P X) (h : E.admitsFiniteResolution P X) :
     E.eulerClassOf hP h = ExactK0.of (⟨X, hX⟩ : P.FullSubcategory) := by
   rw [eulerClassOf_eq h (.base hX), eulerClassFullSubcategory_base]
 
-/-- **The Euler class drops by one step along a conflation with resolving middle term**:
-`χ(X) = [Q] - χ(K)` for a conflation `K ↪ Q ↠ X` with `P Q`. -/
+/-- *The Euler class drops by one step along a conflation with resolving middle term*:
+$`\chi(X) = [Q] - \chi(K)` for a conflation $`K \hookrightarrow Q \twoheadrightarrow X` with
+{lean}`P Q`. -/
 theorem eulerClassOf_eq_sub_of_conflation {K Q X : C} (hQ : P Q) {i : K ⟶ Q} {p : Q ⟶ X}
     {zero : i ≫ p = 0} (hp : E.Conflation (ShortComplex.mk i p zero))
     (hK : E.admitsFiniteResolution P K) (hX : E.admitsFiniteResolution P X) :
@@ -203,7 +214,7 @@ theorem eulerClassOf_congr {X Y : C} (e : X ≅ Y) (hX : E.admitsFiniteResolutio
     eulerClassFullSubcategory_ofIso]
   exact eulerClassOf_eq hX _
 
-/-- The Euler class is additive on a conflation whose quotient term satisfies `P`. -/
+/-- The Euler class is additive on a conflation whose quotient term satisfies {lean}`P`. -/
 private theorem eulerClassOf_eq_add_of_prop_X₃ {S : ShortComplex C} (hS : E.Conflation S)
     (h₃ : P S.X₃) (a₁ : E.admitsFiniteResolution P S.X₁)
     (a₂ : E.admitsFiniteResolution P S.X₂) (a₃ : E.admitsFiniteResolution P S.X₃) :
@@ -222,8 +233,8 @@ private theorem eulerClassOf_eq_add_of_prop_X₃ {S : ShortComplex C} (hS : E.Co
     eulerClassOf_eq_sub_of_conflation hM hKM hK a₁, eulerClassOf_of_prop h₃, key]
   abel
 
-/-- The Euler class is additive when the quotient has a finite `P`-resolution of length at most
-`n`. -/
+/-- The Euler class is additive when the quotient has a finite {lean}`P`-resolution of length at
+most {lean}`n`. -/
 private theorem eulerClassOf_add_aux (n : ℕ) :
     ∀ {S : ShortComplex C}, E.Conflation S →
       (∃ t : E.FiniteResolution P S.X₃, t.length ≤ n) →
@@ -266,9 +277,9 @@ private theorem eulerClassOf_add_aux (n : ℕ) :
         eulerClassOf_eq_sub_of_conflation hQZ hcZ aKZ a₃, eM]
       linear_combination (norm := module) eY
 
-/-- **The Euler class is additive on conflations.** Together with
-`TauCeti.ExactStructure.IsResolving.eulerClassOf_eq` it makes the alternating class of a finite
-`P`-resolution a conflation-additive invariant of the objects of `C`. -/
+/-- *The Euler class is additive on conflations.* Together with
+{name}`TauCeti.ExactStructure.IsResolving.eulerClassOf_eq` it makes the alternating class of a
+finite {lean}`P`-resolution a conflation-additive invariant of the objects of {lean}`C`. -/
 theorem eulerClassOf_eq_add_of_conflation {S : ShortComplex C} (hS : E.Conflation S)
     (a₁ : E.admitsFiniteResolution P S.X₁) (a₂ : E.admitsFiniteResolution P S.X₂)
     (a₃ : E.admitsFiniteResolution P S.X₃) :
@@ -287,14 +298,14 @@ local instance : ObjectProperty.EssentiallySmall.{w} P :=
 
 variable (E P)
 
-/-- The Euler class as a conflation-additive invariant of the objects of `C`. -/
+/-- The Euler class as a conflation-additive invariant of the objects of {lean}`C`. -/
 private noncomputable def eulerInvariant :
     ExactK0.AdditiveInvariant E (ExactK0 (E.resolvingSubcategory P)) where
   obj X := E.eulerClassOf hP (IsResolving.finiteResolution X)
   map_conflation _ hS := eulerClassOf_eq_add_of_conflation hS _ _ _
 
-/-- **The inverse of the comparison map of the resolution theorem**: the homomorphism sending the
-class of an object to the alternating class of any of its finite `P`-resolutions. -/
+/-- *The inverse of the comparison map of the resolution theorem*: the homomorphism sending the
+class of an object to the alternating class of any of its finite {lean}`P`-resolutions. -/
 noncomputable def eulerHom : ExactK0 E →+ ExactK0 (E.resolvingSubcategory P) :=
   ExactK0.lift (eulerInvariant E P)
 
@@ -302,10 +313,10 @@ noncomputable def eulerHom : ExactK0 E →+ ExactK0 (E.resolvingSubcategory P) :
     eulerHom E P (ExactK0.of X) = E.eulerClassOf hP (IsResolving.finiteResolution X) :=
   ExactK0.lift_of _ _
 
-/-- **The resolution theorem.** For a resolving property `P` of an exact category, the inclusion
-of the full subcategory on `P` induces an isomorphism of exact Grothendieck groups. Its inverse
-sends the class of an object to the alternating class of any finite `P`-resolution of it, by
-`TauCeti.ExactStructure.IsResolving.resolutionEquiv_symm_of`. -/
+/-- *The resolution theorem.* For a resolving property {lean}`P` of an exact category, the inclusion
+of the full subcategory on {lean}`P` induces an isomorphism of exact Grothendieck groups. Its
+inverse sends the class of an object to the alternating class of any finite {lean}`P`-resolution of
+it, by {forward}`TauCeti.ExactStructure.IsResolving.resolutionEquiv_symm_of`. -/
 noncomputable def resolutionEquiv : ExactK0 (E.resolvingSubcategory P) ≃+ ExactK0 E where
   toFun := ExactK0.map P.ι (IsResolving.isConflationExact_ι E P)
   invFun := eulerHom E P
@@ -326,7 +337,7 @@ noncomputable def resolutionEquiv : ExactK0 (E.resolvingSubcategory P) ≃+ Exac
         (IsResolving.finiteResolution X)).some,
       FiniteResolution.map_eulerClassFullSubcategory, FiniteResolution.eulerClass_eq_of]
 
-/-- The forward map of the resolution theorem sends a `P`-object to its class in `K₀(C)`. -/
+/-- The forward map of the resolution theorem sends a {lean}`P`-object to its class in $`K_0(C)`. -/
 @[simp] theorem resolutionEquiv_of (X : P.FullSubcategory) :
     resolutionEquiv E P (ExactK0.of X) = ExactK0.of X.obj :=
   ExactK0.map_of _ _ _
@@ -346,9 +357,9 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D]
   [HasBinaryBiproducts D] [EssentiallySmall.{w'} D]
   {E' : ExactStructure D} {P' : ObjectProperty D} [E'.IsResolving P']
 
-/-- **Naturality of the resolution theorem.** A conflation-exact functor carrying the resolving
-property `P` into `P'` commutes with the comparison from the exact `K₀` of the resolving
-subcategory to the ambient exact `K₀`. -/
+/-- *Naturality of the resolution theorem.* A conflation-exact functor carrying the resolving
+property {lean}`P` into {lean}`P'` commutes with the comparison from the exact $`K_0` of the
+resolving subcategory to the ambient exact $`K_0`. -/
 theorem map_comp_resolutionEquiv (F : C ⥤ D) [F.Additive]
     (hF : E.IsConflationExact E' F) (hPP' : ∀ X : P.FullSubcategory, P' (F.obj X.obj)) :
     (ExactK0.map F hF).comp (resolutionEquiv E P).toAddMonoidHom =
@@ -398,8 +409,8 @@ local instance (Q : ObjectProperty D) [Q.ContainsZero] [Q.IsClosedUnderBinaryPro
     Q.IsClosedUnderIsomorphisms :=
   ObjectProperty.isClosedUnderIsomorphisms_of_containsZero Q
 
-/-- **Equivalence invariance of the resolution theorem.** An exact equivalence identifying two
-resolving properties intertwines both the ambient exact `K₀` equivalence and the equivalence of
+/-- *Equivalence invariance of the resolution theorem.* An exact equivalence identifying two
+resolving properties intertwines both the ambient exact $`K_0` equivalence and the equivalence of
 the resolving subcategories with their resolution-theorem comparisons. -/
 theorem mapEquiv_comp_resolutionEquiv (e : C ≌ D) [e.functor.Additive] [e.inverse.Additive]
     (hF : E.IsConflationExact E' e.functor) (hG : E'.IsConflationExact E e.inverse)

@@ -11,80 +11,88 @@ public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Split `K₀` from biproduct relations
+# Split $`K_0` from biproduct relations
 
-The split Grothendieck group `TauCeti.SplitK0 C` of an essentially small category `C` with zero
-morphisms and binary biproducts -- an additive category, in the intended application -- is the
-free abelian group on the isomorphism classes of objects modulo the biproduct relations
-`[X ⊞ Y] = [X] + [Y]`. It is the universal recipient of an invariant which is constant on
+The split Grothendieck group {forward}`TauCeti.SplitK0` $`C` of an essentially small category $`C`
+with zero morphisms and binary biproducts -- an additive category, in the intended application -- is
+the free abelian group on the isomorphism classes of objects modulo the biproduct relations
+$`[X \boxplus Y] = [X] + [Y]`. It is the universal recipient of an invariant which is constant on
 isomorphism classes and additive on binary biproducts.
 
-A short complex with a splitting is a conflation of *every* exact structure on `C`
-(`TauCeti.ExactStructure.conflation_of_splitting`), so the biproduct relations are imposed by
-every exact structure. The comparison homomorphism `TauCeti.ExactK0.fromSplit` sends each
-object class in split `K₀` to its class in exact `K₀`.
+A short complex with a splitting is a conflation of _every_ exact structure on $`C`
+({name (scope := "TauCeti.CategoryTheory.Exact.Split")}`TauCeti.ExactStructure.conflation_of_splitting`),
+so the biproduct relations are imposed by every exact structure. The comparison homomorphism
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Exact")}`TauCeti.ExactK0.fromSplit` sends
+each object class in split $`K_0` to its class in exact $`K_0`.
 
 The construction is the presentation engine of
-`TauCeti/CategoryTheory/GrothendieckGroup/Presentation.lean` applied to the biproduct relations,
+{module}`TauCeti.CategoryTheory.GrothendieckGroup.Presentation` applied to the biproduct relations,
 so smallness is handled once and for all there and the whole public API below is phrased in terms
-of objects of `C`.
+of objects of $`C`.
 
-The last section identifies `SplitK0 C` with Mathlib's group completion
-`Algebra.GrothendieckAddGroup` of the additive monoid of isomorphism classes under `⊞`, built in
-`TauCeti/CategoryTheory/GrothendieckGroup/ObjectCodeMonoid.lean`. That monoid structure is carried
-by `TauCeti.ObjectCode C` itself, so the identification is an isomorphism of additive groups in
-the same small universe. The final section presents split `K₀` over every model of the
-isomorphism classes, so that it does not depend on the skeleton used to build it.
+The last section identifies {forward}`TauCeti.SplitK0` $`C` with Mathlib's group completion
+{name}`Algebra.GrothendieckAddGroup` of the additive monoid of isomorphism classes under
+$`\boxplus`, built in {module}`TauCeti.CategoryTheory.GrothendieckGroup.ObjectCodeMonoid`. That
+monoid structure is carried by {name}`TauCeti.ObjectCode` $`C` itself, so the identification is an
+isomorphism of additive groups in the same small universe. The final section presents split $`K_0`
+over every model of the isomorphism classes, so that it does not depend on the skeleton used to
+build it.
 
 ## Main definitions
 
-* `TauCeti.splitRelation X Y`: the relation `[X ⊞ Y] - [X] - [Y]`, and `TauCeti.splitRelations C`
-  the family of all of them.
-* `TauCeti.SplitK0 C`: split `K₀`, with class map `TauCeti.SplitK0.of`.
-* `TauCeti.SplitK0.ofLE`: the comparison to a presentation imposing more relations.
-* `TauCeti.SplitK0.AdditiveInvariant C G`: an isomorphism-invariant, biproduct-additive function
-  on objects, and `TauCeti.SplitK0.lift` the bijection between such invariants and homomorphisms
-  out of `K₀`.
-* `TauCeti.SplitK0.map` and `TauCeti.SplitK0.mapEquiv`: functoriality for functors preserving
-  zero morphisms and binary biproducts, and invariance under equivalences.
-* `TauCeti.SplitK0.BiadditiveInvariant C D G`: a function on pairs of objects which is
-  isomorphism-invariant and biproduct-additive in each variable, and
-  `TauCeti.SplitK0.BiadditiveInvariant.bilift` its descent to a biadditive map.
-* `TauCeti.SplitK0.map₂`: the biadditive map induced by a bifunctor preserving zero morphisms and
-  binary biproducts in each variable.
-* `TauCeti.SplitK0.ofCode`: the class map on the monoid of isomorphism classes of objects.
-* `TauCeti.splitObjectRelations C`: the biproduct relations as integral combinations of objects,
-  and `TauCeti.SplitK0.isoClassModelEquiv m`: the canonical isomorphism from `SplitK0 C` to the
-  group they present over a model `m` of the isomorphism classes of `C`
-  (`TauCeti.IsoClassModel`), such as a chosen skeleton.
+* {forward}`TauCeti.splitRelation` $`X` $`Y`: the relation $`[X \boxplus Y] - [X] - [Y]`, and
+  {forward}`TauCeti.splitRelations` $`C` the family of all of them.
+* {forward}`TauCeti.SplitK0` $`C`: split $`K_0`, with class map {forward}`TauCeti.SplitK0.of`.
+* {forward}`TauCeti.SplitK0.ofLE`: the comparison to a presentation imposing more relations.
+* {forward}`TauCeti.SplitK0.AdditiveInvariant` $`C` $`G`: an isomorphism-invariant,
+  biproduct-additive function on objects, and {forward}`TauCeti.SplitK0.lift` the bijection between
+  such invariants and homomorphisms out of $`K_0`.
+* {forward}`TauCeti.SplitK0.map` and {forward}`TauCeti.SplitK0.mapEquiv`: functoriality for functors
+  preserving zero morphisms and binary biproducts, and invariance under equivalences.
+* {forward}`TauCeti.SplitK0.BiadditiveInvariant` $`C` $`D` $`G`: a function on pairs of objects
+  which is isomorphism-invariant and biproduct-additive in each variable, and
+  {forward}`TauCeti.SplitK0.BiadditiveInvariant.bilift` its descent to a biadditive map.
+* {forward}`TauCeti.SplitK0.map₂`: the biadditive map induced by a bifunctor preserving zero
+  morphisms and binary biproducts in each variable.
+* {forward}`TauCeti.SplitK0.ofCode`: the class map on the monoid of isomorphism classes of objects.
+* {forward}`TauCeti.splitObjectRelations` $`C`: the biproduct relations as integral combinations of
+  objects, and {forward}`TauCeti.SplitK0.isoClassModelEquiv` $`m`: the canonical isomorphism from
+  {forward}`TauCeti.SplitK0` $`C` to the group they present over a model $`m` of the isomorphism
+  classes of $`C` ({name}`TauCeti.IsoClassModel`), such as a chosen skeleton.
 
 ## Main results
 
-* `TauCeti.SplitK0.of_biprod` and `TauCeti.SplitK0.of_eq_zero_of_isZero`: the defining biproduct
-  relation and its consequence for a zero object.
-* `TauCeti.SplitK0.exists_eq_sub`: every split-`K₀` class is a difference of two object classes.
-* `TauCeti.SplitK0.AdditiveInvariant.obj_biproduct` and `TauCeti.SplitK0.of_biproduct`: additive
-  invariants, and in particular the class map, are additive on finite biproducts.
-* `TauCeti.SplitK0.lift`: the universal property. Biproduct-additive invariants with values
-  in `G` correspond bijectively to homomorphisms `SplitK0 C →+ G`.
-* `TauCeti.SplitK0.BiadditiveInvariant.bilift_of_of` and
-  `TauCeti.SplitK0.BiadditiveInvariant.bilift_unique`: the two-variable universal property, and
-  `TauCeti.SplitK0.map₂_of_of`: a bifunctor sends `([X], [Y])` to `[F(X, Y)]`.
-* `TauCeti.SplitK0.grothendieckAddGroupEquiv`: split `K₀` is the group completion of the additive
-  monoid of isomorphism classes of objects.
-* `TauCeti.SplitK0.of_eq_of_iff`: two objects have the same class exactly when `X ⊞ T ≅ Y ⊞ T`
-  for some object `T`, and `TauCeti.SplitK0.of_sub_of_eq_of_sub_of_iff` the same criterion for
-  formal differences `[X] - [Y]`, and `TauCeti.SplitK0.of_eq_of_iff_of_forall_exists_biprod` the
-  choice of `T` satisfying a property `A` for which every object has a complement in `A`.
+* {forward}`TauCeti.SplitK0.of_biprod` and {forward}`TauCeti.SplitK0.of_eq_zero_of_isZero`: the
+  defining biproduct relation and its consequence for a zero object.
+* {forward}`TauCeti.SplitK0.exists_eq_sub`: every split-$`K_0` class is a difference of two object
+  classes.
+* {forward}`TauCeti.SplitK0.AdditiveInvariant.obj_biproduct` and
+  {forward}`TauCeti.SplitK0.of_biproduct`: additive invariants, and in particular the class map, are
+  additive on finite biproducts.
+* {forward}`TauCeti.SplitK0.lift`: the universal property. Biproduct-additive invariants with values
+  in $`G` correspond bijectively to homomorphisms from {forward}`TauCeti.SplitK0` $`C` to $`G`.
+* {forward}`TauCeti.SplitK0.BiadditiveInvariant.bilift_of_of` and
+  {forward}`TauCeti.SplitK0.BiadditiveInvariant.bilift_unique`: the two-variable universal property,
+  and {forward}`TauCeti.SplitK0.map₂_of_of`: a bifunctor sends $`([X], [Y])` to $`[F(X, Y)]`.
+* {forward}`TauCeti.SplitK0.grothendieckAddGroupEquiv`: split $`K_0` is the group completion of the
+  additive monoid of isomorphism classes of objects.
+* {forward}`TauCeti.SplitK0.of_eq_of_iff`: two objects have the same class exactly when
+  $`X \boxplus T \cong Y \boxplus T` for some object $`T`, and
+  {forward}`TauCeti.SplitK0.of_sub_of_eq_of_sub_of_iff` the same criterion for formal differences
+  $`[X] - [Y]`, and {forward}`TauCeti.SplitK0.of_eq_of_iff_of_forall_exists_biprod` the choice of
+  $`T` satisfying a property $`A` for which every object has a complement in $`A`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 5,
-  where split `K₀` of a symmetric monoidal category is constructed as the group completion of the
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 5,
+  where split $`K_0` of a symmetric monoidal category is constructed as the group completion of the
   monoid of isomorphism classes, and Section 6 for the presentation by generators and relations.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69, Section 13.1,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69, Section 13.1,
   for the split exact structure whose conflations impose exactly these relations.
 -/
 
@@ -101,16 +109,16 @@ section Relations
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts C]
   [EssentiallySmall.{w} C]
 
-/-- The biproduct relation `[X ⊞ Y] - [X] - [Y]` imposed in split `K₀`. -/
+/-- The biproduct relation $`[X \boxplus Y] - [X] - [Y]` imposed in split $`K_0`. -/
 noncomputable def splitRelation (X Y : C) : FreeAddCommGroup (ObjectCode C) :=
   freeOf (X ⊞ Y) - freeOf X - freeOf Y
 
-/-- The defining equation of `TauCeti.splitRelation`. -/
+/-- The defining equation of {name}`TauCeti.splitRelation`. -/
 lemma splitRelation_def (X Y : C) :
     splitRelation X Y = freeOf (X ⊞ Y) - freeOf X - freeOf Y := (rfl)
 
 variable (C) in
-/-- The family of biproduct relations presenting split `K₀`. -/
+/-- The family of biproduct relations presenting split $`K_0`. -/
 def splitRelations : Set (FreeAddCommGroup (ObjectCode C)) :=
   {r | ∃ X Y : C, r = splitRelation X Y}
 
@@ -129,7 +137,7 @@ variable (C : Type u) [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts
 
 /-- The split Grothendieck group of an essentially small category with zero morphisms and binary
 biproducts: the free abelian group on the isomorphism classes of objects, modulo
-`[X ⊞ Y] = [X] + [Y]`. -/
+$`[X \boxplus Y] = [X] + [Y]`. -/
 def SplitK0 : Type w := PresentedK0 (splitRelations C)
 
 noncomputable instance : AddCommGroup (SplitK0 C) :=
@@ -139,13 +147,13 @@ namespace SplitK0
 
 variable {C}
 
-/-- The class of an object in split `K₀`. -/
+/-- The class of an object in split $`K_0`. -/
 noncomputable def of (X : C) : SplitK0 C := PresentedK0.of X
 
 lemma of_congr {X Y : C} (e : X ≅ Y) : (of X : SplitK0 C) = of Y :=
   PresentedK0.of_congr e
 
-/-- The comparison from split `K₀` to a presentation imposing every split relation. -/
+/-- The comparison from split $`K_0` to a presentation imposing every split relation. -/
 noncomputable def ofLE {rels : Set (FreeAddCommGroup (ObjectCode C))}
     (h : splitRelations C ⊆ AddSubgroup.closure rels) : SplitK0 C →+ PresentedK0 rels :=
   PresentedK0.ofLE h
@@ -166,7 +174,8 @@ noncomputable def ofLEEquiv
     (h' : rels ⊆ AddSubgroup.closure (splitRelations C)) : SplitK0 C ≃+ PresentedK0 rels :=
   PresentedK0.ofLEEquiv h h'
 
-/-- The comparison `ofLEEquiv` sends split object classes to the corresponding presented classes. -/
+/-- The comparison {name}`ofLEEquiv` sends split object classes to the corresponding presented
+classes. -/
 @[simp]
 lemma ofLEEquiv_of
     (h : splitRelations C ⊆ AddSubgroup.closure rels)
@@ -174,7 +183,8 @@ lemma ofLEEquiv_of
     ofLEEquiv h h' (of X) = PresentedK0.of X :=
   PresentedK0.ofLEEquiv_of h h' X
 
-/-- The inverse of `ofLEEquiv` sends presented object classes to the corresponding split classes. -/
+/-- The inverse of {name}`ofLEEquiv` sends presented object classes to the corresponding split
+classes. -/
 @[simp]
 lemma ofLEEquiv_symm_of
     (h : splitRelations C ⊆ AddSubgroup.closure rels)
@@ -184,7 +194,7 @@ lemma ofLEEquiv_symm_of
 
 end
 
-/-- The defining relation of split `K₀`: the class of a biproduct is the sum of the classes. -/
+/-- The defining relation of split $`K_0`: the class of a biproduct is the sum of the classes. -/
 @[simp]
 theorem of_biprod (X Y : C) : (of (X ⊞ Y) : SplitK0 C) = of X + of Y := by
   have h : (PresentedK0.mk (splitRelation X Y) : PresentedK0 (splitRelations C)) = 0 :=
@@ -204,18 +214,18 @@ theorem of_eq_zero_of_isZero {X : C} (hX : IsZero X) : (of X : SplitK0 C) = 0 :=
 theorem of_zero [HasZeroObject C] : (of (0 : C) : SplitK0 C) = 0 :=
   of_eq_zero_of_isZero (isZero_zero C)
 
-/-- The image of the class map generates split `K₀`. -/
+/-- The image of the class map generates split $`K_0`. -/
 theorem closure_range_of : AddSubgroup.closure (Set.range (of : C → SplitK0 C)) = ⊤ :=
   PresentedK0.closure_range_of
 
-/-- Induction on the classes of objects of `C`. -/
+/-- Induction on the classes of objects of {lean}`C`. -/
 @[elab_as_elim]
 theorem induction_on {motive : SplitK0 C → Prop} (x : SplitK0 C) (zero : motive 0)
     (of : ∀ X : C, motive (SplitK0.of X)) (add : ∀ a b, motive a → motive b → motive (a + b))
     (neg : ∀ a, motive a → motive (-a)) : motive x :=
   PresentedK0.induction_on x zero of add neg
 
-/-- Every element of split `K₀` is a difference of the classes of two objects. -/
+/-- Every element of split $`K_0` is a difference of the classes of two objects. -/
 theorem exists_eq_sub [HasZeroObject C] (x : SplitK0 C) :
     ∃ X Y : C, x = of X - of Y := by
   induction x using induction_on with
@@ -237,14 +247,15 @@ section HomExt
 
 variable {G : Type*} [AddMonoid G]
 
-/-- Two homomorphisms out of split `K₀` agreeing on the classes of objects are equal. -/
+/-- Two homomorphisms out of split $`K_0` agreeing on the classes of objects are equal. -/
 @[ext]
 theorem hom_ext {f g : SplitK0 C →+ G} (h : ∀ X : C, f (of X) = g (of X)) : f = g :=
   PresentedK0.hom_ext h
 
 end HomExt
 
-/-- A homomorphism into split `K₀` whose range contains the class of every object is surjective. -/
+/-- A homomorphism into split $`K_0` whose range contains the class of every object is surjective.
+-/
 theorem surjective_of_forall_of_mem_range {G : Type*} [AddGroup G] {f : G →+ SplitK0 C}
     (h : ∀ X : C, of X ∈ f.range) : Function.Surjective f :=
   PresentedK0.surjective_of_forall_of_mem_range h
@@ -252,9 +263,9 @@ theorem surjective_of_forall_of_mem_range {G : Type*} [AddGroup G] {f : G →+ S
 variable {G : Type*} [AddCommGroup G]
 
 variable (C) in
-/-- An additive invariant for split `K₀`: a function on objects of `C`, constant on isomorphism
-classes and additive on binary biproducts. These are exactly the data that factor through
-`TauCeti.SplitK0 C`; see `TauCeti.SplitK0.lift`. -/
+/-- An additive invariant for split $`K_0`: a function on objects of {lean}`C`, constant on
+isomorphism classes and additive on binary biproducts. These are exactly the data that factor
+through {forward}`TauCeti.SplitK0` $`C`; see {forward}`TauCeti.SplitK0.lift`. -/
 @[ext]
 structure AdditiveInvariant (G : Type*) [AddCommGroup G] where
   /-- The value of the invariant on an object. -/
@@ -286,8 +297,8 @@ private noncomputable def AdditiveInvariant.toPresented (a : AdditiveInvariant C
     a.toPresented.obj = a.obj :=
   (rfl)
 
-/-- The universal property of split `K₀`: biproduct-additive invariants with values in `G`
-correspond bijectively to additive homomorphisms `SplitK0 C →+ G`. -/
+/-- The universal property of split $`K_0`: biproduct-additive invariants with values in {lean}`G`
+correspond bijectively to additive homomorphisms {lean}`SplitK0 C →+ G`. -/
 noncomputable def lift : AdditiveInvariant C G ≃ (SplitK0 C →+ G) where
   toFun a := PresentedK0.lift a.toPresented
   invFun f :=
@@ -311,7 +322,8 @@ lemma lift_symm_apply_obj (f : SplitK0 C →+ G) (X : C) :
     ((lift (C := C) (G := G)).symm f).obj X = f (of X) := (rfl)
 
 variable (C) in
-/-- The class map `X ↦ [X]`, as a biproduct-additive invariant valued in split `K₀` itself. -/
+/-- The class map $`X \mapsto [X]`, as a biproduct-additive invariant valued in split $`K_0` itself.
+-/
 noncomputable def ofInvariant : AdditiveInvariant C (SplitK0 C) where
   obj := of
   map_iso _ _ e := of_congr e
@@ -369,12 +381,12 @@ lemma map_of (F : C ⥤ D) [F.PreservesZeroMorphisms]
     [PreservesBiproductsOfShape WalkingPair F] (X : C) : map F (of X) = of (F.obj X) :=
   PresentedK0.map_of F _ X
 
-/-- `SplitK0.map` sends the identity functor to the identity homomorphism. -/
+/-- {name}`SplitK0.map` sends the identity functor to the identity homomorphism. -/
 @[simp]
 lemma map_id : map (𝟭 C) = AddMonoidHom.id (SplitK0 C) :=
   PresentedK0.map_id _
 
-/-- `SplitK0.map` sends a composite of biproduct-preserving functors to the composite
+/-- {name}`SplitK0.map` sends a composite of biproduct-preserving functors to the composite
 homomorphism. -/
 @[simp]
 lemma map_comp {E : Type u''} [Category.{v''} E] [HasZeroMorphisms E] [HasBinaryBiproducts E]
@@ -392,7 +404,7 @@ lemma map_congr {F G : C ⥤ D} [F.PreservesZeroMorphisms]
     (h : ∀ X : C, Nonempty (F.obj X ≅ G.obj X)) : map F = map G :=
   PresentedK0.map_congr h _ _
 
-/-- Split `K₀` is invariant under equivalences of categories. -/
+/-- Split $`K_0` is invariant under equivalences of categories. -/
 noncomputable def mapEquiv (e : C ≌ D) : SplitK0 C ≃+ SplitK0 D :=
   PresentedK0.mapEquiv e (freeMap_splitRelations_mem_closure e.functor)
     (freeMap_splitRelations_mem_closure e.inverse)
@@ -427,11 +439,11 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts
 namespace SplitK0
 
 variable (C D) in
-/-- A biadditive invariant for split `K₀`: a function on pairs of objects which, in each variable
-separately, is constant on isomorphism classes and additive on binary biproducts. These are
-exactly the data that descend to a biadditive map `SplitK0 C →+ SplitK0 D →+ G`; see
-`TauCeti.SplitK0.BiadditiveInvariant.bilift` and
-`TauCeti.SplitK0.BiadditiveInvariant.bilift_unique`. -/
+/-- A biadditive invariant for split $`K_0`: a function on pairs of objects which, in each variable
+separately, is constant on isomorphism classes and additive on binary biproducts. These are exactly
+the data that descend to a biadditive map from {name}`TauCeti.SplitK0` $`C` and
+{name}`TauCeti.SplitK0` $`D` to $`G`; see {forward}`TauCeti.SplitK0.BiadditiveInvariant.bilift` and
+{forward}`TauCeti.SplitK0.BiadditiveInvariant.bilift_unique`. -/
 @[ext]
 structure BiadditiveInvariant (G : Type*) [AddCommGroup G] where
   /-- The value of the invariant on a pair of objects. -/
@@ -450,7 +462,7 @@ namespace BiadditiveInvariant
 variable {G : Type*} [AddCommGroup G] (a : BiadditiveInvariant C D G)
 
 /-- Regard a biproduct-additive invariant in two variables as an invariant for the two
-`splitRelations` presentations. -/
+{name}`splitRelations` presentations. -/
 private noncomputable def toPresented :
     PresentedK0.BiadditiveInvariant (splitRelations C) (splitRelations D) G where
   obj := a.obj
@@ -490,7 +502,7 @@ variable {K : Type u''} [Category.{v''} K] [HasZeroMorphisms K] [HasBinaryBiprod
   [∀ Y, (F.flip.obj Y).PreservesZeroMorphisms]
   [∀ Y, PreservesBiproductsOfShape WalkingPair (F.flip.obj Y)]
 
-/-- The class `[F(X, Y)]` of a bifunctor preserving zero morphisms and binary biproducts in each
+/-- The class $`[F(X, Y)]` of a bifunctor preserving zero morphisms and binary biproducts in each
 variable, as a biadditive invariant. -/
 private noncomputable def map₂Invariant : BiadditiveInvariant C D (SplitK0 K) where
   obj X Y := of ((F.obj X).obj Y)
@@ -502,9 +514,9 @@ private noncomputable def map₂Invariant : BiadditiveInvariant C D (SplitK0 K) 
   map_biprod₂ X Y Y' := by
     simpa only [map_add, map_of] using congrArg (map (F.obj X)) (of_biprod Y Y')
 
-/-- **Biadditivity of split `K₀`**: a bifunctor preserving zero morphisms and binary biproducts
+/-- *Biadditivity of split $`K_0`*: a bifunctor preserving zero morphisms and binary biproducts
 in each variable induces a biadditive map of split Grothendieck groups, sending the pair of classes
-`([X], [Y])` to `[F(X, Y)]`. -/
+$`([X], [Y])` to $`[F(X, Y)]`. -/
 noncomputable def map₂ : SplitK0 C →+ SplitK0 D →+ SplitK0 K :=
   (map₂Invariant F).bilift
 
@@ -573,7 +585,7 @@ private lemma of_eq_of_objectCode_eq {X Y : C} (h : objectCode X = objectCode Y)
     (of X : SplitK0 C) = of Y :=
   of_congr (objectCode_eq_objectCode_iff.1 h).some
 
-/-- The class map of split `K₀`, as a homomorphism from the additive monoid of isomorphism
+/-- The class map of split $`K_0`, as a homomorphism from the additive monoid of isomorphism
 classes of objects. -/
 noncomputable def ofCode : ObjectCode C →+ SplitK0 C where
   toFun c := of (Function.surjInv objectCode_surjective c)
@@ -607,8 +619,8 @@ lemma grothendieckAddGroupInvariant_obj (X : C) :
   (rfl)
 
 variable (C) in
-/-- Split `K₀` is the group completion of the additive monoid of isomorphism classes of objects
-under the binary biproduct. This is Weibel's description of split `K₀`. -/
+/-- Split $`K_0` is the group completion of the additive monoid of isomorphism classes of objects
+under the binary biproduct. This is Weibel's description of split $`K_0`. -/
 noncomputable def grothendieckAddGroupEquiv :
     Algebra.GrothendieckAddGroup (ObjectCode C) ≃+ SplitK0 C where
   toFun := Algebra.GrothendieckAddGroup.lift ofCode
@@ -635,8 +647,8 @@ noncomputable def grothendieckAddGroupEquiv :
     exact DFunLike.congr_fun h x
 
 /-- The group-completion isomorphism sends the class of an isomorphism class to the class of the
-object. It is not a `simp` lemma: `Algebra.GrothendieckAddGroup.of` is reducible, so `simp`
-rewrites its left-hand side. -/
+object. It is not a {tactic}`simp` lemma: {name}`Algebra.GrothendieckAddGroup.of` is reducible, so
+{tactic}`simp` rewrites its left-hand side. -/
 lemma grothendieckAddGroupEquiv_of_objectCode (X : C) :
     grothendieckAddGroupEquiv C (Algebra.GrothendieckAddGroup.of (objectCode X)) =
       (of X : SplitK0 C) :=
@@ -648,9 +660,9 @@ lemma grothendieckAddGroupEquiv_symm_of (X : C) :
       Algebra.GrothendieckAddGroup.of (objectCode X) :=
   (grothendieckAddGroupEquiv C).symm_apply_eq.2 (grothendieckAddGroupEquiv_of_objectCode X).symm
 
-/-- Two objects have the same class in split `K₀` exactly when they become isomorphic after adding
-a common object: `[X] = [Y]` if and only if `X ⊞ T ≅ Y ⊞ T` for some `T`. This is equality in the
-group completion of the monoid of isomorphism classes. -/
+/-- Two objects have the same class in split $`K_0` exactly when they become isomorphic after adding
+a common object: $`[X] = [Y]` if and only if $`X \boxplus T \cong Y \boxplus T` for some $`T`. This
+is equality in the group completion of the monoid of isomorphism classes. -/
 theorem of_eq_of_iff {X Y : C} :
     (of X : SplitK0 C) = of Y ↔ ∃ T : C, Nonempty (X ⊞ T ≅ Y ⊞ T) := by
   rw [← (grothendieckAddGroupEquiv C).symm.injective.eq_iff, grothendieckAddGroupEquiv_symm_of,
@@ -665,17 +677,17 @@ theorem of_eq_of_iff {X Y : C} :
     rwa [objectCode_biprod, objectCode_biprod, add_comm, add_comm (objectCode Y)] at h
 
 /-- Two formal differences of object classes agree exactly when the cross sums become isomorphic
-after adding a common object: `[X] - [Y] = [X'] - [Y']` if and only if
-`(X ⊞ Y') ⊞ T ≅ (X' ⊞ Y) ⊞ T` for some `T`. This is the presentation of split `K₀` by pairs of
-objects. -/
+after adding a common object: $`[X] - [Y] = [X'] - [Y']` if and only if
+$`(X \boxplus Y') \boxplus T \cong (X' \boxplus Y) \boxplus T` for some $`T`. This is the
+presentation of split $`K_0` by pairs of objects. -/
 theorem of_sub_of_eq_of_sub_of_iff {X Y X' Y' : C} :
     (of X - of Y : SplitK0 C) = of X' - of Y' ↔
       ∃ T : C, Nonempty ((X ⊞ Y') ⊞ T ≅ (X' ⊞ Y) ⊞ T) := by
   rw [sub_eq_sub_iff_add_eq_add, ← of_biprod, ← of_biprod, of_eq_of_iff]
 
-/-- **Stable isomorphisms are realised in a summand-dense property**: if every object has a
-complement whose biproduct with it satisfies `A`, two objects have the same class in split `K₀`
-exactly when they become isomorphic after adding an object satisfying `A`. -/
+/-- *Stable isomorphisms are realised in a summand-dense property*: if every object has a complement
+whose biproduct with it satisfies {lean}`A`, two objects have the same class in split $`K_0` exactly
+when they become isomorphic after adding an object satisfying {lean}`A`. -/
 theorem of_eq_of_iff_of_forall_exists_biprod (A : ObjectProperty C)
     (hA : ∀ W : C, ∃ W' : C, A (W ⊞ W')) {X Y : C} :
     (of X : SplitK0 C) = of Y ↔ ∃ B : C, A B ∧ Nonempty (X ⊞ B ≅ Y ⊞ B) := by
@@ -694,9 +706,10 @@ section IsoClassModel
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts C]
 
 variable (C) in
-/-- The biproduct relations `[X ⊞ Y] - [X] - [Y]` as integral combinations of objects of `C`,
-before passing to isomorphism classes. Their codes are the relations `TauCeti.splitRelations C`,
-so they present split `K₀` over every model of the isomorphism classes of `C`. -/
+/-- The biproduct relations $`[X \boxplus Y] - [X] - [Y]` as integral combinations of objects of
+{lean}`C`, before passing to isomorphism classes. Their codes are the relations
+{forward}`TauCeti.splitRelations` $`C`, so they present split $`K_0` over every model of the
+isomorphism classes of {lean}`C`. -/
 def splitObjectRelations : Set (FreeAddCommGroup C) :=
   {r | ∃ X Y : C, r = .of (X ⊞ Y) - .of X - .of Y}
 
@@ -708,7 +721,7 @@ lemma mem_splitObjectRelations_iff {r : FreeAddCommGroup C} :
 variable [EssentiallySmall.{w} C]
 
 /-- The codes of the object-level biproduct relations are the biproduct relations presenting
-split `K₀`. -/
+split $`K_0`. -/
 lemma image_splitObjectRelations :
     FreeAddCommGroup.map objectCode '' splitObjectRelations C = splitRelations C := by
   ext r
@@ -718,10 +731,10 @@ namespace SplitK0
 
 variable {I J : Type*}
 
-/-- Split `K₀` presented over a model `m` of the isomorphism classes of `C`: the canonical
-isomorphism from `SplitK0 C` to the free abelian group on the index type of `m` modulo the codes
-of the biproduct relations. It preserves the class of every object, so split `K₀` does not depend
-on the skeleton used to build it. -/
+/-- Split $`K_0` presented over a model {lean}`m` of the isomorphism classes of {lean}`C`: the
+canonical isomorphism from {lean}`SplitK0 C` to the free abelian group on the index type of
+{lean}`m` modulo the codes of the biproduct relations. It preserves the class of every object, so
+split $`K_0` does not depend on the skeleton used to build it. -/
 noncomputable def isoClassModelEquiv (m : IsoClassModel C I) :
     SplitK0 C ≃+ m.K0 (splitObjectRelations C) :=
   IsoClassModel.K0.presentedK0Equiv m image_splitObjectRelations
@@ -736,8 +749,8 @@ lemma isoClassModelEquiv_symm_of (m : IsoClassModel C I) (X : C) :
     (isoClassModelEquiv m).symm (IsoClassModel.K0.of X) = of X :=
   IsoClassModel.K0.presentedK0Equiv_symm_of _ X
 
-/-- The presentations of split `K₀` over two models differ by the canonical isomorphism
-`TauCeti.IsoClassModel.K0.equiv` between them. -/
+/-- The presentations of split $`K_0` over two models differ by the canonical isomorphism
+{name}`TauCeti.IsoClassModel.K0.equiv` between them. -/
 @[simp]
 lemma isoClassModelEquiv_trans_equiv (m : IsoClassModel C I) (m' : IsoClassModel C J) :
     (isoClassModelEquiv m).trans (IsoClassModel.K0.equiv m m' (splitObjectRelations C)) =

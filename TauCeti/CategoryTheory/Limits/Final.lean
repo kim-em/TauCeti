@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Filtered.Final
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cones along initial functors
 
-For an initial functor `F : C ⥤ D`, Mathlib's `CategoryTheory.Functor.Initial.conesEquiv`
-identifies the category of cones over `G : D ⥤ E` with the category of cones over `F ⋙ G`, and
-both of its unit and counit are the identity on cone points. This file records the resulting
-bijection between natural transformations `const X ⟶ G` and `const X ⟶ F ⋙ G` for a fixed apex
-`X`, given by whiskering along `F`. It is the form in which initiality is used to compare
-constant presheaves on two sites.
+For an initial functor $`F : C \rightsquigarrow D`, Mathlib's
+{name}`CategoryTheory.Functor.Initial.conesEquiv` identifies the category of cones over
+$`G : D \rightsquigarrow E` with the category of cones over $`F \ggg G`, and both of its unit and
+counit are the identity on cone points. This file records the resulting bijection between natural
+transformations $`\operatorname{const}(X) \longrightarrow G` and
+$`\operatorname{const}(X) \longrightarrow F \ggg G` for a fixed apex $`X`, given by whiskering along
+$`F`. It is the form in which initiality is used to compare constant presheaves on two sites.
 
-`CategoryTheory.Limits.IsLimit.whiskerOfCofinal` combines Mathlib's
-`Monotone.final_functor_iff` with `Functor.Initial.isLimitWhiskerEquiv`: a limit cone
-over an inverse system remains a limit after restriction along a cofinal monotone map
+{forward}`CategoryTheory.Limits.IsLimit.whiskerOfCofinal` combines Mathlib's
+{name}`Monotone.final_functor_iff` with
+{name (full := CategoryTheory.Functor.Initial.isLimitWhiskerEquiv)}`Functor.Initial.isLimitWhiskerEquiv`:
+a limit cone over an inverse system remains a limit after restriction along a cofinal monotone map
 from a directed preorder.
 -/
 
@@ -32,8 +37,9 @@ open Limits
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {E : Type*} [Category* E]
   (F : C ⥤ D) [F.Initial] (G : D ⥤ E) (X : E)
 
-/-- For an initial functor `F : C ⥤ D`, whiskering along `F` identifies cones with apex `X` over
-`G : D ⥤ E` with cones with apex `X` over `F ⋙ G`; the inverse is `Initial.extendCone`. -/
+/-- For an initial functor {lean}`F : C ⥤ D`, whiskering along {lean}`F` identifies cones with apex
+{lean}`X` over {lean}`G : D ⥤ E` with cones with apex {lean}`X` over {lean}`F ⋙ G`; the inverse is
+{name}`Initial.extendCone`. -/
 noncomputable def constHomEquiv :
     ((Functor.const D).obj X ⟶ G) ≃ ((Functor.const C).obj X ⟶ F ⋙ G) where
   toFun π := Functor.whiskerLeft F π

@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Generator.Biproduct
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.CategoryTheory.Simple.Artinian
 
+set_option doc.verso true
+
 /-!
 # Simple quotients and projective generators
 
@@ -23,8 +25,8 @@ Every simple object is a quotient of any separator. Since an Artinian object has
 finitely many simple quotients up to isomorphism, an Artinian separator gives
 finiteness of all simple classes.
 
-See Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories*, §1.8, and Douglas,
-Schommer-Pries and Snyder, *The balanced tensor product of module categories*, Prop. 1.4.
+See Etingof, Gelaki, Nikshych and Ostrik, _Tensor Categories_, §1.8, and Douglas,
+Schommer-Pries and Snyder, _The balanced tensor product of module categories_, Prop. 1.4.
 -/
 
 public section

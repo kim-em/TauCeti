@@ -7,23 +7,28 @@ module
 
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of orthogonal split idempotents
 
-An idempotent `e` of `X` splits when `e = r ≫ i` for morphisms `i : Y ⟶ X` and `r : X ⟶ Y` with
-`i ≫ r = 𝟙 Y`, as in Mathlib's `CategoryTheory.IsIdempotentComplete`. In a preadditive category
-with binary biproducts, the sum of two orthogonal split idempotents splits through the biproduct
-of their images. When all idempotents split, a split monomorphism is a biproduct inclusion and a
-split epimorphism a biproduct projection, with complement the image of the complementary
-idempotent.
+An idempotent $`e` of $`X` splits when $`e = r \gg i` for morphisms $`i : Y \longrightarrow X` and
+$`r : X \longrightarrow Y` with $`i \gg r = 𝟙 Y`, as in Mathlib's
+{name}`CategoryTheory.IsIdempotentComplete`. In a preadditive category with binary biproducts, the
+sum of two orthogonal split idempotents splits through the biproduct of their images. When all
+idempotents split, a split monomorphism is a biproduct inclusion and a split epimorphism a biproduct
+projection, with complement the image of the complementary idempotent.
 
 ## Main results
 
-* `TauCeti.exists_split_add_of_comp_eq_zero`: the sum of two orthogonal split idempotents splits.
-* `TauCeti.exists_isIso_biprod_desc_of_isSplitMono` and
-  `TauCeti.exists_isIso_biprod_lift_of_isSplitEpi`: in an idempotent-complete preadditive category,
-  a split monomorphism is a biproduct inclusion and a split epimorphism a biproduct projection.
+* {forward}`TauCeti.exists_split_add_of_comp_eq_zero`: the sum of two orthogonal split idempotents
+  splits.
+* {forward}`TauCeti.exists_isIso_biprod_desc_of_isSplitMono` and
+  {forward}`TauCeti.exists_isIso_biprod_lift_of_isSplitEpi`: in an idempotent-complete preadditive
+  category, a split monomorphism is a biproduct inclusion and a split epimorphism a biproduct
+  projection.
 -/
 
 public section
@@ -34,8 +39,9 @@ open CategoryTheory CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C]
 
-/-- **Orthogonal split idempotents have a split sum**: if `e₁` and `e₂` split and `e₁ ≫ e₂ = 0 =
-e₂ ≫ e₁`, then `e₁ + e₂` splits, through the biproduct of the two images. -/
+/-- *Orthogonal split idempotents have a split sum*: if {lean}`e₁` and {lean}`e₂` split and
+$`e_1 \gg e_2 = 0 = e_2 \gg e_1`, then $`e_1 + e_2` splits, through the biproduct of the two images.
+-/
 theorem exists_split_add_of_comp_eq_zero {X : C} {e₁ e₂ : X ⟶ X}
     (h₁ : ∃ (Y : C) (i : Y ⟶ X) (r : X ⟶ Y), i ≫ r = 𝟙 Y ∧ r ≫ i = e₁)
     (h₂ : ∃ (Y : C) (i : Y ⟶ X) (r : X ⟶ Y), i ≫ r = 𝟙 Y ∧ r ≫ i = e₂)
@@ -54,8 +60,9 @@ section Complement
 
 variable [IsIdempotentComplete C]
 
-/-- **A split monomorphism is a biproduct inclusion** when idempotents split: for a split
-monomorphism `s : X ⟶ Y` there is `i : X' ⟶ Y` with `(s, i) : X ⊞ X' ⟶ Y` invertible. -/
+/-- *A split monomorphism is a biproduct inclusion* when idempotents split: for a split monomorphism
+$`s : X \longrightarrow Y` there is $`i : X' \longrightarrow Y` with
+$`(s, i) : X \boxplus X' \longrightarrow Y` invertible. -/
 theorem exists_isIso_biprod_desc_of_isSplitMono {X Y : C} (s : X ⟶ Y) [IsSplitMono s] :
     ∃ (X' : C) (i : X' ⟶ Y), IsIso (biprod.desc s i) := by
   -- Split the complementary idempotent `𝟙 Y - retraction s ≫ s` as `r ≫ i`.
@@ -71,8 +78,9 @@ theorem exists_isIso_biprod_desc_of_isSplitMono {X Y : C} (s : X ⟶ Y) [IsSplit
   rw [biprod.lift_desc, hri]
   abel
 
-/-- **A split epimorphism is a biproduct projection** when idempotents split: for a split
-epimorphism `p : Y ⟶ X` there is `q : Y ⟶ X'` with `(p, q) : Y ⟶ X ⊞ X'` invertible. -/
+/-- *A split epimorphism is a biproduct projection* when idempotents split: for a split epimorphism
+$`p : Y \longrightarrow X` there is $`q : Y \longrightarrow X'` with
+$`(p, q) : Y \longrightarrow X \boxplus X'` invertible. -/
 theorem exists_isIso_biprod_lift_of_isSplitEpi {X Y : C} (p : Y ⟶ X) [IsSplitEpi p] :
     ∃ (X' : C) (q : Y ⟶ X'), IsIso (biprod.lift p q) := by
   -- Split the complementary idempotent `𝟙 Y - p ≫ section_ p` as `r ≫ i`.

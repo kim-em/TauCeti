@@ -8,18 +8,22 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Center.Semisimple
 public import TauCeti.CategoryTheory.Semisimple.FrobeniusPerron
 
+set_option doc.verso true
+
 /-!
 # Frobenius–Perron dimension of the Drinfeld centre
 
-The object underlying the induction of `X` to the Drinfeld centre has Frobenius–Perron dimension
-`FPdim(C) * FPdim(X)`, by its biproduct decomposition into `S ⊗ (X ⊗ Sᘁ)` over simple classes `S`.
-When the centre is finite semisimple, its forgetful functor preserves Frobenius–Perron dimensions.
-Frobenius reciprocity for simple multiplicities then gives
-`FPdim(Center C) = FPdim(C)^2` by summing over the simple classes of both categories.
+The object underlying the induction of $`X` to the Drinfeld centre has Frobenius–Perron dimension
+$`\operatorname{FPdim}(C) \cdot \operatorname{FPdim}(X)`, by its biproduct decomposition into
+$`S \otimes (X \otimes S^\vee)` over simple classes $`S`. When the centre is finite semisimple, its
+forgetful functor preserves Frobenius–Perron dimensions. Frobenius reciprocity for simple
+multiplicities then gives
+$`\operatorname{FPdim}(\operatorname{Center} C) = \operatorname{FPdim}(C)^2` by summing over the
+simple classes of both categories.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   Theorem 6.2.1, Lemma 6.2.4, Proposition 7.16.5, and Theorem 7.16.6.
 -/
 

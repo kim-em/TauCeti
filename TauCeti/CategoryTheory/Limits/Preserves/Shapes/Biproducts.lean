@@ -7,13 +7,16 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of binary biproducts
 
-This module provides binary biproduct preservation instances for composition and functors
-preserving biproducts of shape `WalkingPair`. The latter instance also supplies preservation for
-identities and equivalences.
+This module provides binary biproduct preservation instances for composition and functors preserving
+biproducts of shape {forward_lean (ns := CategoryTheory.Limits)}`WalkingPair`. The latter instance
+also supplies preservation for identities and equivalences.
 -/
 
 public section

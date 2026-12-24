@@ -7,18 +7,22 @@ module
 
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and colimits from a retraction of one leg
 
-Let `c` be a cone over a diagram `F`, and let `g : F.obj i ⟶ c.pt` be a retraction of the leg at
-`i` that inverts every leg up to transition maps: for each `j` there are `a : k ⟶ i` and
-`b : k ⟶ j` with `F.map a ≫ g ≫ c.π.app j = F.map b`. Then `c` is an *absolute* limit cone:
-every functor `G` sends it to a limit cone (`CategoryTheory.Limits.IsLimit.mapConeOfRetraction`),
-and in particular `c` itself is a limit cone (`CategoryTheory.Limits.IsLimit.ofRetraction`). The
-lift of a cone `s` over `F ⋙ G` is `s.π.app i ≫ G.map g`.
+Let $`c` be a cone over a diagram $`F`, and let $`g : F(i) \longrightarrow \operatorname{pt}(c)` be
+a retraction of the leg at $`i` that inverts every leg up to transition maps: for each $`j` there
+are $`a : k \longrightarrow i` and $`b : k \longrightarrow j` with $`F(a) \gg g \gg \pi^c_j = F(b)`.
+Then $`c` is an _absolute_ limit cone: every functor $`G` sends it to a limit cone
+({forward}`CategoryTheory.Limits.IsLimit.mapConeOfRetraction`), and in particular $`c` itself is a
+limit cone ({forward}`CategoryTheory.Limits.IsLimit.ofRetraction`). The lift of a cone $`s` over
+$`F \ggg G` is $`\pi^s_i \gg G(g)`.
 
-Dually, `Quiver.Hom.isColimitOfSequenceOfIsSplitEpi` presents the target of a split
+Dually, {forward}`Quiver.Hom.isColimitOfSequenceOfIsSplitEpi` presents the target of a split
 epimorphism as the colimit of the sequence formed by iterating its associated idempotent.
 -/
 
@@ -31,8 +35,9 @@ universe v' v u' u w w'
 variable {I : Type w} [Category.{w'} I] {C : Type u} [Category.{v} C] {F : I ⥤ C}
   {D : Type u'} [Category.{v'} D]
 
-/-- A cone `c` whose leg at a stage `i` has a retraction `g` inverting all legs up to transition
-maps stays a limit cone under every functor `G`: the lift of a cone `s` is `s.π.app i ≫ G.map g`.
+/-- A cone {lean}`c` whose leg at a stage {lean}`i` has a retraction {lean}`g` inverting all legs up
+to transition maps stays a limit cone under every functor {lean}`G`: the lift of a cone $`s` is
+$`\pi^s_i \gg G(g)`.
 -/
 def mapConeOfRetraction (G : C ⥤ D) (c : Cone F) {i : I} (g : F.obj i ⟶ c.pt)
     (hg : c.π.app i ≫ g = 𝟙 c.pt)
@@ -47,8 +52,8 @@ def mapConeOfRetraction (G : C ⥤ D) (c : Cone F) {i : I} (g : F.obj i ⟶ c.pt
   uniq s m hm := by
     simp [← hm i, ← G.map_comp, hg]
 
-/-- A cone `c` whose leg at a stage `i` has a retraction `g` inverting all legs up to transition
-maps is a limit cone. -/
+/-- A cone {lean}`c` whose leg at a stage {lean}`i` has a retraction {lean}`g` inverting all legs up
+to transition maps is a limit cone. -/
 noncomputable def ofRetraction (c : Cone F) {i : I} (g : F.obj i ⟶ c.pt)
     (hg : c.π.app i ≫ g = 𝟙 c.pt)
     (h : ∀ j, ∃ (k : I) (a : k ⟶ i) (b : k ⟶ j), F.map a ≫ g ≫ c.π.app j = F.map b) :
@@ -59,8 +64,8 @@ end CategoryTheory.Limits.IsLimit
 
 open CategoryTheory Limits
 
-/-- For a split epimorphism `p : X ⟶ Y`, the sequence on `X` with every successor map
-`p ≫ section_ p` has colimit `Y`, with every leg equal to `p`. -/
+/-- For a split epimorphism $`p : X \longrightarrow Y`, the sequence on {lean}`X` with every
+successor map {lean}`p ≫ section_ p` has colimit {lean}`Y`, with every leg equal to {lean}`p`. -/
 noncomputable def Quiver.Hom.isColimitOfSequenceOfIsSplitEpi {C : Type*} [Category* C]
     {X Y : C} (p : X ⟶ Y) [IsSplitEpi p] :
     IsColimit (Cocone.mk (F := Functor.ofSequence (X := fun _ ↦ X) (fun _ ↦ p ≫ section_ p))

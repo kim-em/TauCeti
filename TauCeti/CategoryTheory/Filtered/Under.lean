@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 import Mathlib.CategoryTheory.Filtered.Final
 
+set_option doc.verso true
+
 /-!
 # Filtered colimits over undercategories
 

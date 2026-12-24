@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.ModCat.SimpleFunctor
 
+set_option doc.verso true
+
 /-!
 # Simple additive functors and finite presentation
 
@@ -17,8 +19,8 @@ every simple additive functor.
 
 ## References
 
-* H. Enomoto, *Classifications of exact structures and Cohen-Macaulay-finite algebras*,
-  Adv. Math. **335** (2018), 838–877, Proposition A.2.
+* H. Enomoto, _Classifications of exact structures and Cohen-Macaulay-finite algebras_,
+  Adv. Math. *335* (2018), 838–877, Proposition A.2.
 -/
 
 public section

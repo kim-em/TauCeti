@@ -8,25 +8,31 @@ module
 public import TauCeti.CategoryTheory.Grothendieck.Intertwiner.Basic
 public import TauCeti.CategoryTheory.Grothendieck.SingleObj
 
+set_option doc.verso true
+
 /-!
 # Intertwiners of one-object label systems
 
-An equivariant map of coefficient diagrams, together with a map of group diagrams
-over a change of base, gives an `ActionIntertwiner` of their one-object
-representations. Its coefficient component at a total object is the original
-comparison at that object’s base, retaining both restriction and label actions.
-It applies in particular to filtered representations with different cutoff moduli.
+An equivariant map of coefficient diagrams, together with a map of group diagrams over a change of
+base, gives an {name (full := TauCeti.ActionIntertwiner)}`ActionIntertwiner` of their one-object
+representations. Its coefficient component at a total object is the original comparison at that
+object’s base, retaining both restriction and label actions. It applies in particular to filtered
+representations with different cutoff moduli.
 
-The construction uses `Functor.singleObjRepresentation` and
-`ActionIntertwiner`, so their section-limit and label-equivariance laws apply
-without choosing new completion carriers.
+The construction uses
+{name (full := CategoryTheory.Functor.singleObjRepresentation)}`Functor.singleObjRepresentation` and
+{name (full := TauCeti.ActionIntertwiner)}`ActionIntertwiner`, so their section-limit and
+label-equivariance laws apply without choosing new completion carriers.
 
 ## Attribution
 
-Adapted from `Mei/CategoryTheory/Grothendieck/Intertwiner/SingleObj.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/Intertwiner/SingleObj.lean][SingleObj] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original author credit is retained; the file uses the required Tau Ceti copyright header.
+
+[SingleObj]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Grothendieck/Intertwiner/SingleObj.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

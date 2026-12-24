@@ -7,83 +7,90 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Projective
 public import TauCeti.CategoryTheory.GrothendieckGroup.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of a finite projective resolution, and the resolution theorem
 
-Let `E` be an exact structure on an additive category `C` and let `P` be a property of objects
-consisting of `E`-projectives, containing a zero object and closed under binary biproducts. Then
-`P` is extension closed, so the full subcategory on `P` carries an induced exact structure — in
-fact the split one — and every finite `P`-resolution
+Let $`E` be an exact structure on an additive category $`C` and let $`P` be a property of objects
+consisting of $`E`-projectives, containing a zero object and closed under binary biproducts. Then
+$`P` is extension closed, so the full subcategory on $`P` carries an induced exact structure — in
+fact the split one — and every finite $`P`-resolution
 
-```text
+```
 Kₙ ↪ Qₙ₋₁ ↠ Kₙ₋₁,   …,   K₁ ↪ Q₀ ↠ X
 ```
 
-has an alternating class `[Q₀] - [Q₁] + ⋯ + (-1)ⁿ [Kₙ]` in the exact `K₀` of that subcategory.
-Unlike the ambient class of `TauCeti/CategoryTheory/GrothendieckGroup/Resolution.lean`, which
-telescopes to `[X]` and is therefore independent of every choice for trivial reasons, this class
-is not visibly determined by `X`: nothing in the subcategory relates `[Q₀] - [K₁]` to `X`.
+has an alternating class $`[Q_0] - [Q_1] + \cdots + (-1)^n [K_n]` in the exact $`K_0` of that
+subcategory. Unlike the ambient class of
+{module}`TauCeti.CategoryTheory.GrothendieckGroup.Resolution`, which telescopes to $`[X]` and is
+therefore independent of every choice for trivial reasons, this class is not visibly determined by
+$`X`: nothing in the subcategory relates $`[Q_0] - [K_1]` to $`X`.
 
-That it *is* determined by `X` is the content of this file. Schanuel's lemma turns two first
-steps `K ↪ Q ↠ X` and `K' ↪ Q' ↠ X` into an isomorphism `K ⊞ Q' ≅ K' ⊞ Q`, and an induction on
-the sum of the two lengths does the rest. The horseshoe lemma then makes the resulting invariant
-additive on conflations, so it factors through the exact `K₀` of the objects of finite
-`P`-dimension and inverts the map induced by the inclusion: this is Weibel's **resolution
-theorem** in the projective case.
+That it _is_ determined by $`X` is the content of this file. Schanuel's lemma turns two first steps
+$`K \hookrightarrow Q \twoheadrightarrow X` and $`K' \hookrightarrow Q' \twoheadrightarrow X` into
+an isomorphism $`K \boxplus Q' \cong K' \boxplus Q`, and an induction on the sum of the two lengths
+does the rest. The horseshoe lemma then makes the resulting invariant additive on conflations, so it
+factors through the exact $`K_0` of the objects of finite $`P`-dimension and inverts the map induced
+by the inclusion: this is Weibel's *resolution theorem* in the projective case.
 
 ## Main definitions
 
-* `TauCeti.ExactStructure.FiniteResolution.eulerClassFullSubcategory`: the alternating class of a
-  finite `P`-resolution, in the exact `K₀` of the exact structure induced on the full subcategory
-  on `P`. On top of the additivity hypotheses assumed throughout, its definition needs only
-  extension closure of `P`, not projectivity.
-* `TauCeti.ExactStructure.resolutionEquiv`: the isomorphism of the resolution theorem.
+* {name}`TauCeti.ExactStructure.FiniteResolution.eulerClassFullSubcategory`: the alternating class
+  of a finite $`P`-resolution, in the exact $`K_0` of the exact structure induced on the full
+  subcategory on $`P`. On top of the additivity hypotheses assumed throughout, its definition needs
+  only extension closure of $`P`, not projectivity.
+* {forward}`TauCeti.ExactStructure.resolutionEquiv`: the isomorphism of the resolution theorem.
 
 ## Main results
 
-* `TauCeti.ExactStructure.FiniteResolution.eulerClassFullSubcategory_eq_eulerClassFullSubcategory`:
-  **the Euler class depends only on the resolved object**, by Schanuel's lemma.
-* `TauCeti.ExactStructure.eulerClassOf_eq_sub_of_conflation` and
-  `TauCeti.ExactStructure.eulerClassOf_eq_add_of_conflation`: the Euler class drops by one step
-  along a conflation with resolving middle term, and is additive on conflations. The second is
+* {forward}`TauCeti.ExactStructure.FiniteResolution.eulerClassFullSubcategory_eq_eulerClassFullSubcategory`:
+  *the Euler class depends only on the resolved object*, by Schanuel's lemma.
+* {forward}`TauCeti.ExactStructure.eulerClassOf_eq_sub_of_conflation` and
+  {forward}`TauCeti.ExactStructure.eulerClassOf_eq_add_of_conflation`: the Euler class drops by one
+  step along a conflation with resolving middle term, and is additive on conflations. The second is
   the horseshoe lemma, iterated.
-* `TauCeti.ExactStructure.map_eulerClassFullSubcategory_eq_of`: in the exact `K₀` of the objects
-  of finite `P`-dimension the alternating class of a resolution of `X` is `[X]`.
-* `TauCeti.ExactStructure.resolutionEquiv`, `TauCeti.ExactStructure.resolutionEquiv_of` and
-  `TauCeti.ExactStructure.resolutionEquiv_symm_of`: **the resolution theorem**. The inclusion of
-  the full subcategory on `P` into the objects admitting a finite `P`-resolution induces an
-  isomorphism on exact `K₀`, whose inverse is the Euler class.
+* {forward}`TauCeti.ExactStructure.map_eulerClassFullSubcategory_eq_of`: in the exact $`K_0` of the
+  objects of finite $`P`-dimension the alternating class of a resolution of $`X` is $`[X]`.
+* {forward}`TauCeti.ExactStructure.resolutionEquiv`,
+  {forward}`TauCeti.ExactStructure.resolutionEquiv_of` and
+  {forward}`TauCeti.ExactStructure.resolutionEquiv_symm_of`: *the resolution theorem*. The inclusion
+  of the full subcategory on $`P` into the objects admitting a finite $`P`-resolution induces an
+  isomorphism on exact $`K_0`, whose inverse is the Euler class.
 
 ## Implementation notes
 
 The well-definedness, conflation-additivity, and resolution-theorem results here carry
-`P ≤ E.isProjective` as an explicit hypothesis. On top of `ContainsZero` and
-`IsClosedUnderBinaryProducts`, which are assumed throughout, the underlying Euler-class definitions
-and formal computation lemmas need only extension closure. The resolution theorem for a resolving
-subcategory, where every object of the ambient category has a finite resolution and Schanuel's
-lemma and the horseshoe are replaced by pullbacks of deflations and dimension shifting, is
-`TauCeti.ExactStructure.IsResolving.resolutionEquiv` in
-`TauCeti/CategoryTheory/GrothendieckGroup/Resolving.lean`. The projective case proved here needs
-no kernel closure and resolves only the objects of finite `P`-dimension.
+$`P \le \operatorname{isProjective}(E)` as an explicit hypothesis. On top of
+{name (full := CategoryTheory.ObjectProperty.ContainsZero)}`ContainsZero` and
+{name (full := CategoryTheory.ObjectProperty.IsClosedUnderBinaryProducts)}`IsClosedUnderBinaryProducts`,
+which are assumed throughout, the underlying Euler-class definitions and formal computation lemmas
+need only extension closure. The resolution theorem for a resolving subcategory, where every object
+of the ambient category has a finite resolution and Schanuel's lemma and the horseshoe are replaced
+by pullbacks of deflations and dimension shifting, is
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Resolving")}`TauCeti.ExactStructure.IsResolving.resolutionEquiv`
+in {module -checked}`TauCeti.CategoryTheory.GrothendieckGroup.Resolving`. The projective case proved
+here needs no kernel closure and resolves only the objects of finite $`P`-dimension.
 
 The class of an object, as opposed to that of a resolution, is
-`TauCeti.ExactStructure.eulerClassOf` of
-`TauCeti/CategoryTheory/GrothendieckGroup/Resolution.lean`, defined by choosing a resolution with
-`Nonempty.some`; `TauCeti.ExactStructure.eulerClassOf_eq` immediately removes the choice under the
-projectivity hypothesis, so no result below depends on it.
+{name}`TauCeti.ExactStructure.eulerClassOf` of
+{module}`TauCeti.CategoryTheory.GrothendieckGroup.Resolution`, defined by choosing a resolution with
+{name}`Nonempty.some`; {forward}`TauCeti.ExactStructure.eulerClassOf_eq` immediately removes the
+choice under the projectivity hypothesis, so no result below depends on it.
 
 Two inductions are carried out on a numerical bound rather than on the resolutions themselves:
 the well-definedness induction consumes the sum of the two lengths, because Schanuel's lemma
 replaces both chains at once, and the additivity induction consumes a common bound for the two
-outer lengths, because the horseshoe replaces both at once. Both are stated as `private`
-auxiliaries over an explicit `n`.
+outer lengths, because the horseshoe replaces both at once. Both are stated as private
+auxiliaries over an explicit $`n`.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Theorem 7.6
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Theorem 7.6
   and Lemma 7.6.1: the resolution theorem and the independence of the Euler class.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1--69, Sections
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1--69, Sections
   11--12, for Schanuel's lemma and the horseshoe lemma in a Quillen exact category.
 -/
 
@@ -106,7 +113,7 @@ section
 variable [P.ContainsZero] [P.IsClosedUnderBinaryProducts]
 
 /-- A property containing a zero object and closed under binary products is automatically
-replete, by `CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_of_containsZero`. -/
+replete, by {name}`CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_of_containsZero`. -/
 local instance : P.IsClosedUnderIsomorphisms :=
   ObjectProperty.isClosedUnderIsomorphisms_of_containsZero P
 
@@ -119,7 +126,7 @@ variable (hproj : P ≤ E.isProjective)
 local notation "hP" => E.isExtensionClosed_of_le_isProjective hproj
 
 /-- The inductive core of
-`TauCeti.ExactStructure.FiniteResolution.eulerClassFullSubcategory_eq_eulerClassFullSubcategory`,
+{forward}`TauCeti.ExactStructure.FiniteResolution.eulerClassFullSubcategory_eq_eulerClassFullSubcategory`,
 on the sum of the two lengths. Schanuel's lemma compares the two first steps, and the induction
 hypothesis then compares the two remaining chains, each enlarged by the other's resolving term. -/
 private theorem eulerClassFullSubcategory_eq_aux (n : ℕ) :
@@ -177,15 +184,16 @@ private theorem eulerClassFullSubcategory_eq_aux (n : ℕ) :
                 sub_eq_sub_iff_add_eq_add]
               exact (add_comm _ _).trans (hcmp.symm.trans (add_comm _ _))
 
-/-- **The Euler class in the `K₀` of the full subcategory on `P` depends only on the resolved
-object.** Any two finite `P`-resolutions of the same object have the same alternating class in the
-exact `K₀` of the canonically induced structure on `P`, as soon as every object satisfying `P` is
-`E`-projective.
+/-- *The Euler class in the $`K_0` of the full subcategory on {lean}`P` depends only on the resolved
+object.* Any two finite {lean}`P`-resolutions of the same object have the same alternating class in
+the exact $`K_0` of the canonically induced structure on {lean}`P`, as soon as every object
+satisfying {lean}`P` is {lean}`E`-projective.
 
 The proof is an induction on the sum of the two lengths whose only geometric input is Schanuel's
-lemma `TauCeti.ExactStructure.nonempty_iso_biprod_of_projective`: it turns the two first steps
-`K ↪ Q ↠ X` and `K' ↪ Q' ↠ X` into an isomorphism `K ⊞ Q' ≅ K' ⊞ Q`, and the two remaining
-chains, each enlarged by the other's resolving term, resolve the two sides. -/
+lemma {name}`TauCeti.ExactStructure.nonempty_iso_biprod_of_projective`: it turns the two first steps
+$`K \hookrightarrow Q \twoheadrightarrow X` and $`K' \hookrightarrow Q' \twoheadrightarrow X` into
+an isomorphism $`K \boxplus Q' \cong K' \boxplus Q`, and the two remaining chains, each enlarged by
+the other's resolving term, resolve the two sides. -/
 theorem eulerClassFullSubcategory_eq_eulerClassFullSubcategory
     {X : C} (r s : E.FiniteResolution P X) :
     r.eulerClassFullSubcategory hP = s.eulerClassFullSubcategory hP :=
@@ -203,7 +211,8 @@ variable (hproj : P ≤ E.isProjective)
 local notation "hP" => E.isExtensionClosed_of_le_isProjective hproj
 
 include hproj in
-/-- Every finite `P`-resolution of `X` computes `TauCeti.ExactStructure.eulerClassOf`. -/
+/-- Every finite {lean}`P`-resolution of {lean}`X` computes
+{name}`TauCeti.ExactStructure.eulerClassOf`. -/
 theorem eulerClassOf_eq {X : C} (hX : E.admitsFiniteResolution P X)
     (r : E.FiniteResolution P X) :
     E.eulerClassOf hP hX = r.eulerClassFullSubcategory hP :=
@@ -211,7 +220,7 @@ theorem eulerClassOf_eq {X : C} (hX : E.admitsFiniteResolution P X)
     FiniteResolution.eulerClassFullSubcategory_eq_eulerClassFullSubcategory hproj s r
 
 include hproj in
-/-- On an object satisfying `P` the Euler class is the class of that object. -/
+/-- On an object satisfying {lean}`P` the Euler class is the class of that object. -/
 @[simp]
 theorem eulerClassOf_of_prop {X : C} (hX : P X) :
     E.eulerClassOf hP (E.le_admitsFiniteResolution P X hX) =
@@ -220,8 +229,9 @@ theorem eulerClassOf_of_prop {X : C} (hX : P X) :
     FiniteResolution.eulerClassFullSubcategory_base]
 
 include hproj in
-/-- **The Euler class drops by one step along a conflation with resolving middle term**:
-`χ(X) = [Q] - χ(K)` for a conflation `K ↪ Q ↠ X` with `P Q`. -/
+/-- *The Euler class drops by one step along a conflation with resolving middle term*:
+$`\chi(X) = [Q] - \chi(K)` for a conflation $`K \hookrightarrow Q \twoheadrightarrow X` with
+{lean}`P Q`. -/
 theorem eulerClassOf_eq_sub_of_conflation {K Q X : C} (hQ : P Q) {i : K ⟶ Q} {p : Q ⟶ X}
     {zero : i ≫ p = 0} (hp : E.Conflation (ShortComplex.mk i p zero))
     (hK : E.admitsFiniteResolution P K) :
@@ -233,9 +243,9 @@ theorem eulerClassOf_eq_sub_of_conflation {K Q X : C} (hQ : P Q) {i : K ⟶ Q} {
     E.eulerClassOf_eq hproj hK ((E.admitsFiniteResolution_iff P).mp hK).some]
 
 include hproj in
-/-- The inductive core of `TauCeti.ExactStructure.eulerClassOf_eq_add_of_conflation`, on a common
-bound for the lengths of resolutions of the two outer terms. Its inductive step is the horseshoe
-lemma: the resolving terms add, and the new syzygy is an extension of the two old ones. -/
+/-- The inductive core of {forward}`TauCeti.ExactStructure.eulerClassOf_eq_add_of_conflation`, on a
+common bound for the lengths of resolutions of the two outer terms. Its inductive step is the
+horseshoe lemma: the resolving terms add, and the new syzygy is an extension of the two old ones. -/
 private theorem eulerClassOf_add_aux (n : ℕ) :
     ∀ {S : ShortComplex C}, E.Conflation S →
       ∀ (h₁ : E.admitsFiniteResolution P S.X₁) (h₃ : E.admitsFiniteResolution P S.X₃)
@@ -289,10 +299,10 @@ private theorem eulerClassOf_add_aux (n : ℕ) :
       rw [e₁, e₂, e₃, eK, ExactK0.of_biprod_fullSubcategory hP hQX hQZ]
       abel
 
-/-- **The Euler class is additive on conflations.** This is the second half of the Euler-class
-package: together with `TauCeti.ExactStructure.eulerClassOf_eq` it makes the alternating class of
-a finite projective resolution a conflation-additive invariant of the objects of finite
-`P`-dimension. -/
+/-- *The Euler class is additive on conflations.* This is the second half of the Euler-class
+package: together with {name}`TauCeti.ExactStructure.eulerClassOf_eq` it makes the alternating class
+of a finite projective resolution a conflation-additive invariant of the objects of finite
+{lean}`P`-dimension. -/
 theorem eulerClassOf_eq_add_of_conflation {S : ShortComplex C} (hS : E.Conflation S)
     (h₁ : E.admitsFiniteResolution P S.X₁) (h₃ : E.admitsFiniteResolution P S.X₃) :
     E.eulerClassOf hP ((E.isExtensionClosed_admitsFiniteResolution hproj).prop_X₂ hS h₁ h₃) =
@@ -315,11 +325,11 @@ section ResolutionTheorem
 
 variable [ObjectProperty.EssentiallySmall.{w} (E.admitsFiniteResolution P)]
 
-/-- **The class of an object of finite `P`-dimension is the alternating class of any of its
-finite `P`-resolutions**, after pushing the latter forward along the inclusion. This is the
-telescoping computation of `TauCeti.ExactStructure.FiniteResolution.eulerClass_eq_of`, carried
-out in the exact `K₀` of the objects of finite `P`-dimension rather than in that of the whole
-ambient category. -/
+/-- *The class of an object of finite {lean}`P`-dimension is the alternating class of any of its
+finite {lean}`P`-resolutions*, after pushing the latter forward along the inclusion. This is the
+telescoping computation of {name}`TauCeti.ExactStructure.FiniteResolution.eulerClass_eq_of`, carried
+out in the exact $`K_0` of the objects of finite {lean}`P`-dimension rather than in that of the
+whole ambient category. -/
 @[simp]
 theorem map_eulerClassFullSubcategory_eq_of {X : C} (r : E.FiniteResolution P X) :
     ExactK0.map _ (E.isConflationExact_ιOfLE hP
@@ -344,8 +354,8 @@ theorem map_eulerClassFullSubcategory_eq_of {X : C} (r : E.FiniteResolution P X)
       rw [FiniteResolution.eulerClassFullSubcategory_step, map_sub, ExactK0.map_of, ih, hsum]
       abel
 
-/-- The Euler class of the objects of finite `P`-dimension, as a conflation-additive invariant
-with values in the exact `K₀` of the full subcategory on `P`. -/
+/-- The Euler class of the objects of finite {lean}`P`-dimension, as a conflation-additive invariant
+with values in the exact $`K_0` of the full subcategory on {lean}`P`. -/
 private noncomputable def eulerInvariant :
     ExactK0.AdditiveInvariant
       (E.fullSubcategory (E.admitsFiniteResolution P)
@@ -356,9 +366,9 @@ private noncomputable def eulerInvariant :
     rw [fullSubcategory_conflation_iff] at hS
     exact E.eulerClassOf_eq_add_of_conflation hproj hS _ _
 
-/-- **The inverse of the comparison map of the resolution theorem**: the homomorphism sending the
-class of an object of finite `P`-dimension to the alternating class of any of its finite
-`P`-resolutions. -/
+/-- *The inverse of the comparison map of the resolution theorem*: the homomorphism sending the
+class of an object of finite {lean}`P`-dimension to the alternating class of any of its finite
+{lean}`P`-resolutions. -/
 noncomputable def eulerHom :
     ExactK0 (E.fullSubcategory (E.admitsFiniteResolution P)
         (E.isExtensionClosed_admitsFiniteResolution hproj)) →+
@@ -369,11 +379,11 @@ noncomputable def eulerHom :
     E.eulerHom hproj (ExactK0.of ⟨X, hX⟩) = E.eulerClassOf hP hX :=
   ExactK0.lift_of _ _
 
-/-- **The resolution theorem for finite projective resolutions.** When every object satisfying
-`P` is `E`-projective, the inclusion of the full subcategory on `P` into the full subcategory of
-objects admitting a finite `P`-resolution induces an isomorphism of exact Grothendieck groups.
-Its inverse sends the class of an object to the alternating class of any finite `P`-resolution of
-it, by `TauCeti.ExactStructure.resolutionEquiv_symm_of`. -/
+/-- *The resolution theorem for finite projective resolutions.* When every object satisfying
+{lean}`P` is {lean}`E`-projective, the inclusion of the full subcategory on {lean}`P` into the full
+subcategory of objects admitting a finite {lean}`P`-resolution induces an isomorphism of exact
+Grothendieck groups. Its inverse sends the class of an object to the alternating class of any finite
+{lean}`P`-resolution of it, by {forward}`TauCeti.ExactStructure.resolutionEquiv_symm_of`. -/
 noncomputable def resolutionEquiv :
     ExactK0 (E.fullSubcategory P hP) ≃+
       ExactK0 (E.fullSubcategory (E.admitsFiniteResolution P)
@@ -400,8 +410,8 @@ noncomputable def resolutionEquiv :
       E.eulerClassOf_eq hproj Y.property ((E.admitsFiniteResolution_iff P).mp Y.property).some,
       E.map_eulerClassFullSubcategory_eq_of hproj]
 
-/-- The forward map of the resolution equivalence sends a `P`-object to its class in the full
-subcategory of objects admitting a finite `P`-resolution. -/
+/-- The forward map of the resolution equivalence sends a {lean}`P`-object to its class in the full
+subcategory of objects admitting a finite {lean}`P`-resolution. -/
 @[simp] theorem resolutionEquiv_of (X : P.FullSubcategory) :
     E.resolutionEquiv hproj (ExactK0.of X) =
       ExactK0.of ⟨X.obj, E.le_admitsFiniteResolution P X.obj X.property⟩ :=

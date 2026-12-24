@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.GradedObject.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back the grading of a tensor product of graded objects
 
-Let `e : I ≃+ J` be an isomorphism of additive monoids. Pulling back the grading of graded
-objects, `X ↦ X ∘ e`, commutes with Mathlib's tensor product of graded objects
-(`CategoryTheory.GradedObject.Monoidal.comapTensorObjIso`): the summand `X (e i) ⊗ Y (e j)` of
-the pulled back tensor product in degree `i + j` is the summand of bidegree `(e i, e j)` of
-`X ⊗ Y` in degree `e (i + j)`, and `e` is a bijection between the index sets of these
-coproducts. It also preserves the unit
-(`CategoryTheory.GradedObject.Monoidal.comapTensorUnitIso`), compatibly with the unitors
-(`CategoryTheory.GradedObject.Monoidal.comap_leftUnitor_hom`,
-`CategoryTheory.GradedObject.Monoidal.comap_rightUnitor_hom`). These comparisons are the tensorator
-and unit comparison of pulling back the grading as a monoidal functor, also for cocycle-twisted
-graded objects (`TauCeti.TwistedGradedObject.comapMonoidal`).
+Let $`e : I \simeq_{+} J` be an isomorphism of additive monoids. Pulling back the grading of graded
+objects, $`X \mapsto X \circ e`, commutes with Mathlib's tensor product of graded objects
+({forward}`CategoryTheory.GradedObject.Monoidal.comapTensorObjIso`): the summand
+$`X(e(i)) \otimes Y(e(j))` of the pulled back tensor product in degree $`i + j` is the summand of
+bidegree $`(e(i), e(j))` of $`X \otimes Y` in degree $`e(i + j)`, and $`e` is a bijection between
+the index sets of these coproducts. It also preserves the unit
+({forward}`CategoryTheory.GradedObject.Monoidal.comapTensorUnitIso`), compatibly with the unitors
+({forward}`CategoryTheory.GradedObject.Monoidal.comap_leftUnitor_hom`,
+{forward}`CategoryTheory.GradedObject.Monoidal.comap_rightUnitor_hom`). These comparisons are the
+tensorator and unit comparison of pulling back the grading as a monoidal functor, also for
+cocycle-twisted graded objects
+({name (scope := "TauCeti.CategoryTheory.GradedObject.Twisted.Comap")}`TauCeti.TwistedGradedObject.comapMonoidal`).
 -/
 
 public section
@@ -41,8 +45,9 @@ variable (X Y : GradedObject J C) [HasTensor X Y]
   [HasTensor ((comap C e).obj X) ((comap C e).obj Y)]
 
 /-- The tensor product of two graded objects commutes with pulling back the grading along an
-additive isomorphism: the summand `X (e i) ⊗ Y (e j)` of the pulled back tensor product in degree
-`i + j` is the summand of bidegree `(e i, e j)` of `X ⊗ Y` in degree `e (i + j)`. -/
+additive isomorphism: the summand $`X(e(i)) \otimes Y(e(j))` of the pulled back tensor product in
+degree $`i + j` is the summand of bidegree $`(e(i), e(j))` of $`X \otimes Y` in degree $`e(i + j)`.
+-/
 def comapTensorObjIso :
     tensorObj ((comap C e).obj X) ((comap C e).obj Y) ≅ (comap C e).obj (tensorObj X Y) where
   hom n := tensorObjDesc (X₁ := (comap C e).obj X) (X₂ := (comap C e).obj Y) fun i j h ↦
@@ -65,7 +70,7 @@ def comapTensorObjIso :
     refine (eqToHom_comp_ιTensorObj X Y (e.apply_symm_apply a).symm (e.apply_symm_apply b).symm
       _ _ _).trans (comp_id _).symm
 
-/-- The comparison `comapTensorObjIso` on the summand of bidegree `(i, j)`. -/
+/-- The comparison {name}`comapTensorObjIso` on the summand of bidegree $`(i, j)`. -/
 @[reassoc (attr := simp)]
 lemma ι_comapTensorObjIso_hom (i j n : I) (h : i + j = n) :
     ιTensorObj ((comap C e).obj X) ((comap C e).obj Y) i j n h ≫
@@ -73,8 +78,8 @@ lemma ι_comapTensorObjIso_hom (i j n : I) (h : i + j = n) :
       ιTensorObj X Y (e i) (e j) (e n) (by rw [← h, map_add]) :=
   by simp [comapTensorObjIso]
 
-/-- The inverse comparison `comapTensorObjIso` on the summand of bidegree `(a, b)`: it is the
-summand of bidegree `(e⁻¹ a, e⁻¹ b)` of the pulled back tensor product. -/
+/-- The inverse comparison {name}`comapTensorObjIso` on the summand of bidegree $`(a, b)`: it is the
+summand of bidegree $`(e^{-1} a, e^{-1} b)` of the pulled back tensor product. -/
 @[reassoc (attr := simp)]
 lemma ι_comapTensorObjIso_inv (a b : J) (n : I) (h : a + b = e n) :
     ιTensorObj X Y a b (e n) h ≫ (comapTensorObjIso e X Y).inv n =
@@ -88,9 +93,9 @@ section Triple
 
 variable (X Y Z : GradedObject J C)
 
-/-- On the summand `(X (e i) ⊗ Y (e j)) ⊗ Z (e k)`, the two comparisons `comapTensorObjIso`
-from the pulled back left-associated triple tensor product are the inclusion of that summand in
-`(X ⊗ Y) ⊗ Z`. -/
+/-- On the summand {lean}`(X (e i) ⊗ Y (e j)) ⊗ Z (e k)`, the two comparisons
+{name}`comapTensorObjIso` from the pulled back left-associated triple tensor product are the
+inclusion of that summand in $`(X \otimes Y) \otimes Z`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃'_comapTensorObjIso_hom [HasTensor X Y] [HasTensor (tensorObj X Y) Z]
     [HasTensor ((comap C e).obj X) ((comap C e).obj Y)]
@@ -105,9 +110,9 @@ lemma ιTensorObj₃'_comapTensorObjIso_hom [HasTensor X Y] [HasTensor (tensorOb
   rw [ιTensorObj₃'_eq X Y Z _ _ _ _ _ (e (i + j)) (map_add e i j).symm]
   simp [ιTensorObj₃', ← comp_whiskerRight_assoc]
 
-/-- On the summand `X (e i) ⊗ Y (e j) ⊗ Z (e k)`, the two comparisons `comapTensorObjIso`
-from the pulled back right-associated triple tensor product are the inclusion of that summand in
-`X ⊗ (Y ⊗ Z)`. -/
+/-- On the summand {lean}`X (e i) ⊗ Y (e j) ⊗ Z (e k)`, the two comparisons
+{name}`comapTensorObjIso` from the pulled back right-associated triple tensor product are the
+inclusion of that summand in $`X \otimes (Y \otimes Z)`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃_comapTensorObjIso_hom [HasTensor Y Z] [HasTensor X (tensorObj Y Z)]
     [HasTensor ((comap C e).obj Y) ((comap C e).obj Z)]
@@ -130,24 +135,25 @@ section Unit
 variable [DecidableEq I] [DecidableEq J] [HasInitial C]
 
 /-- The unit graded object is preserved by pulling back the grading along an additive
-isomorphism: in each degree `n`, both sides are `𝟙_ C` when `n = 0` and initial otherwise. -/
+isomorphism: in each degree $`n`, both sides are $`𝟙_C` when $`n = 0` and initial otherwise. -/
 def comapTensorUnitIso : (tensorUnit : GradedObject I C) ≅ (comap C e).obj tensorUnit :=
   GradedObject.isoMk _ _ fun n ↦ eqToIso (by simp [tensorUnit, single])
 
-/-- In each degree, the comparison `comapTensorUnitIso` is an identification of objects. -/
+/-- In each degree, the comparison {name}`comapTensorUnitIso` is an identification of objects. -/
 @[simp]
 lemma comapTensorUnitIso_hom_apply (n : I) :
     (comapTensorUnitIso (C := C) e).hom n = eqToHom (by simp [tensorUnit, single]) :=
   (rfl)
 
-/-- In each degree, the inverse comparison `comapTensorUnitIso` is an identification of objects. -/
+/-- In each degree, the inverse comparison {name}`comapTensorUnitIso` is an identification of
+objects. -/
 @[simp]
 lemma comapTensorUnitIso_inv_apply (n : I) :
     (comapTensorUnitIso (C := C) e).inv n = eqToHom (by simp [tensorUnit, single]) :=
   (rfl)
 
 /-- Pulling back the grading along an additive isomorphism is compatible with the left unitors,
-through the comparisons `comapTensorUnitIso` and `comapTensorObjIso`. -/
+through the comparisons {name}`comapTensorUnitIso` and {name}`comapTensorObjIso`. -/
 lemma comap_leftUnitor_hom
     [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X₂)]
     (X : GradedObject J C) [HasTensor ((comap C e).obj tensorUnit) ((comap C e).obj X)] :
@@ -174,7 +180,7 @@ lemma comap_leftUnitor_hom
       ((curriedTensor C).flip.obj (X (e j)))).hom_ext _ _
 
 /-- Pulling back the grading along an additive isomorphism is compatible with the right unitors,
-through the comparisons `comapTensorUnitIso` and `comapTensorObjIso`. -/
+through the comparisons {name}`comapTensorUnitIso` and {name}`comapTensorObjIso`. -/
 lemma comap_rightUnitor_hom
     [∀ X₁, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X₁)]
     (X : GradedObject J C) [HasTensor ((comap C e).obj X) ((comap C e).obj tensorUnit)] :

@@ -10,12 +10,15 @@ public import TauCeti.CategoryTheory.Filtration.FiniteFlag.Basic
 public import TauCeti.CategoryTheory.Exact.Split
 import TauCeti.CategoryTheory.ComposableArrows.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjoining a single quotient to a finite flag
 
 For a conflation with a filtered first object and an allowed quotient, postcompose the old
-filtration with the inflation and use `ComposableArrows.postcomp` to adjoin the identity
-of the middle object. The final quotient is the third object of the conflation itself.
+filtration with the inflation and use
+{name (full := CategoryTheory.ComposableArrows.postcomp)}`ComposableArrows.postcomp` to adjoin the
+identity of the middle object. The final quotient is the third object of the conflation itself.
 -/
 
 public section
@@ -135,7 +138,7 @@ lemma piece_snoc (F : FiniteFlag E P S.X₁ n) (hS : E.Conflation S) (h : P S.X�
     (F.snoc hS h).piece = Fin.snoc F.piece S.X₃ :=
   (F.exists_snoc hS h).choose_spec.1
 
-/-- The previous projections are unchanged and the new one is exactly `S.g`. -/
+/-- The previous projections are unchanged and the new one is exactly {lean}`S.g`. -/
 @[simp]
 lemma stepFan_snoc (F : FiniteFlag E P S.X₁ n) (hS : E.Conflation S) (h : P S.X₃)
     (i : Fin (n + 1)) {Y : C} (d : S.X₂ ⟶ Y) :
@@ -210,7 +213,7 @@ noncomputable def single (E : ExactStructure C) (hX : P X) : FiniteFlag E P X 1 
   have hp : p 0 = 𝟙 X := rfl
   exact E.conflation_mk_of_eq (E.conflation_zero_id X) hu.symm hp.symm
 
-/-- The one-step flag consists of the zero and identity monomorphisms into `X`. -/
+/-- The one-step flag consists of the zero and identity monomorphisms into {lean}`X`. -/
 @[simp]
 lemma filtration_single (E : ExactStructure C) (hX : P X) :
     (single E hX).filtration =
@@ -236,7 +239,7 @@ lemma ι_app_single_one (E : ExactStructure C) (hX : P X) :
 lemma π_single (E : ExactStructure C) (hX : P X) :
     (single E hX).π 0 = eqToHom ((obj_single_one E hX).trans (piece_single E hX 0).symm) := (rfl)
 
-/-- The sole step pairs the given map with the identity quotient of `X`. -/
+/-- The sole step pairs the given map with the identity quotient of {lean}`X`. -/
 @[simp]
 lemma stepFan_single {Y : C} (E : ExactStructure C) (hX : P X) (i : Fin 1) (d : X ⟶ Y) :
     (single E hX).stepFan i d = ⟨X, BinaryFan.mk d (𝟙 X)⟩ := by

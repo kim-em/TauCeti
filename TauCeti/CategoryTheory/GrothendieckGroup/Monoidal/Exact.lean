@@ -8,55 +8,60 @@ module
 public import TauCeti.CategoryTheory.Exact.Monoidal
 public import TauCeti.CategoryTheory.GrothendieckGroup.Exact
 public import TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tensor product makes exact `K₀` a ring
+# The tensor product makes exact $`K_0` a ring
 
-Let `E` be an exact structure on an essentially small monoidal additive category `C` whose tensor
-product is biexact (`TauCeti.ExactStructure.IsMonoidal`). Then `(X, Y) ↦ [X ⊗ Y]` is additive on
-`E`-conflations in each variable, so it descends to a biadditive multiplication on the exact
-Grothendieck group `TauCeti.ExactK0 E`, which makes it a ring with unit the class of the tensor
-unit, commutative as soon as `C` is braided.
+Let $`E` be an exact structure on an essentially small monoidal additive category $`C` whose tensor
+product is biexact ({name}`TauCeti.ExactStructure.IsMonoidal`). Then $`(X, Y) \mapsto [X \otimes Y]`
+is additive on $`E`-conflations in each variable, so it descends to a biadditive multiplication on
+the exact Grothendieck group {name}`TauCeti.ExactK0` of $`E`, which makes it a ring with unit the
+class of the tensor unit, commutative as soon as $`C` is braided.
 
-This is the ring structure of the Grothendieck ring `G₀(k[G])` of all finite-dimensional
+This is the ring structure of the Grothendieck ring $`G_0(k[G])` of all finite-dimensional
 representations of a finite group over a field, where the relations come from every short exact
 sequence rather than only the split ones. Biexactness is exactly what is needed: over a field the
 tensor product is exact in each variable, even when short exact sequences of representations do
 not split.
 
-The construction parallels `TauCeti/CategoryTheory/GrothendieckGroup/Monoidal/Basic.lean` for
-split `K₀`, with the biproduct relations replaced by conflations: the multiplication is the
-biadditive map `TauCeti.ExactK0.map₂` induced by the tensor product bifunctor. The
-canonical comparison `TauCeti.ExactK0.fromSplit` from split `K₀` is a ring homomorphism,
-`TauCeti.ExactK0.fromSplitRingHom`.
+The construction parallels {module}`TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic` for
+split $`K_0`, with the biproduct relations replaced by conflations: the multiplication is the
+biadditive map {name}`TauCeti.ExactK0.map₂` induced by the tensor product bifunctor. The
+canonical comparison {name}`TauCeti.ExactK0.fromSplit` from split $`K_0` is a ring homomorphism,
+{forward}`TauCeti.ExactK0.fromSplitRingHom`.
 
 ## Main definitions
 
-* `TauCeti.ExactK0.mulHom E`: multiplication on exact `K₀`, as a biadditive map.
-* `TauCeti.ExactK0.instRing` and `TauCeti.ExactK0.instCommRing`: the ring structure, commutative
-  for a braided category.
-* `TauCeti.ExactK0.liftRingHom`: the ring homomorphism induced by a multiplicative, unit-preserving
-  conflation-additive invariant.
-* `TauCeti.ExactK0.mapRingHom`: the ring homomorphism induced by a conflation-exact monoidal
-  additive functor.
-* `TauCeti.ExactK0.fromSplitRingHom`: the comparison from split `K₀` as a ring homomorphism.
-* `TauCeti.ExactK0.fromSplitRingEquiv`: the comparison as a ring equivalence when every
+* {forward}`TauCeti.ExactK0.mulHom` applied to $`E`: multiplication on exact $`K_0`, as a biadditive
+  map.
+* {forward}`TauCeti.ExactK0.instRing` and {forward}`TauCeti.ExactK0.instCommRing`: the ring
+  structure, commutative for a braided category.
+* {forward}`TauCeti.ExactK0.liftRingHom`: the ring homomorphism induced by a multiplicative,
+  unit-preserving conflation-additive invariant.
+* {forward}`TauCeti.ExactK0.mapRingHom`: the ring homomorphism induced by a conflation-exact
+  monoidal additive functor.
+* {forward}`TauCeti.ExactK0.fromSplitRingHom`: the comparison from split $`K_0` as a ring
+  homomorphism.
+* {forward}`TauCeti.ExactK0.fromSplitRingEquiv`: the comparison as a ring equivalence when every
   conflation splits.
 
 ## Main results
 
-* `TauCeti.ExactK0.of_mul_of`: the computation rule `[X] * [Y] = [X ⊗ Y]`, and
-  `TauCeti.ExactK0.one_def`: the unit is the class of the tensor unit.
-* `TauCeti.ExactK0.ringHom_ext`: two ring homomorphisms out of exact `K₀` agreeing on the classes
-  of objects are equal.
+* {forward}`TauCeti.ExactK0.of_mul_of`: the computation rule $`[X] \cdot [Y] = [X \otimes Y]`, and
+  {forward}`TauCeti.ExactK0.one_def`: the unit is the class of the tensor unit.
+* {forward}`TauCeti.ExactK0.ringHom_ext`: two ring homomorphisms out of exact $`K_0` agreeing on the
+  classes of objects are equal.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 7,
-  for exact `K₀` and the products induced on it by biexact pairings, and Section 4 for the ring
-  structure on `K₀` of a symmetric monoidal category.
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §14.1, for the
-  ring `R_k(G)` of a finite group over a field of arbitrary characteristic.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 7,
+  for exact $`K_0` and the products induced on it by biexact pairings, and Section 4 for the ring
+  structure on $`K_0` of a symmetric monoidal category.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §14.1, for the
+  ring $`R_k(G)` of a finite group over a field of arbitrary characteristic.
 -/
 
 public section
@@ -75,7 +80,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBin
   [MonoidalCategory C] [MonoidalPreadditive C] [EssentiallySmall.{w} C]
   (E : ExactStructure C) [E.IsMonoidal]
 
-/-- Multiplication on exact `K₀`, as a biadditive map: the map induced by the tensor product,
+/-- Multiplication on exact $`K_0`, as a biadditive map: the map induced by the tensor product,
 which is conflation-exact in each variable. -/
 noncomputable def mulHom : ExactK0 E →+ ExactK0 E →+ ExactK0 E :=
   map₂ (curriedTensor C) ExactStructure.IsMonoidal.isConflationExact_tensorRight
@@ -87,19 +92,19 @@ variable {E}
 private lemma mulHom_of_of (X Y : C) : mulHom E (of X) (of Y) = of (X ⊗ Y) :=
   map₂_of_of (curriedTensor C) _ _ X Y
 
-/-- The multiplication on exact `K₀` induced by the tensor product. -/
+/-- The multiplication on exact $`K_0` induced by the tensor product. -/
 noncomputable instance instMul : Mul (ExactK0 E) where
   mul a b := mulHom E a b
 
-/-- The multiplication on exact `K₀` is `TauCeti.ExactK0.mulHom`. -/
+/-- The multiplication on exact $`K_0` is {name}`TauCeti.ExactK0.mulHom`. -/
 lemma mul_def (a b : ExactK0 E) : a * b = mulHom E a b := (rfl)
 
-/-- The unit of exact `K₀` is the class of the tensor unit. -/
+/-- The unit of exact $`K_0` is the class of the tensor unit. -/
 noncomputable instance instOne : One (ExactK0 E) where
   one := of (𝟙_ C)
 
 omit [MonoidalPreadditive C] [E.IsMonoidal] in
-/-- The unit of exact `K₀` is the class of the tensor unit. -/
+/-- The unit of exact $`K_0` is the class of the tensor unit. -/
 lemma one_def : (1 : ExactK0 E) = of (𝟙_ C) := (rfl)
 
 /-- The computation rule for the product: the class of a tensor product is the product of the
@@ -111,7 +116,7 @@ theorem of_mul_of (X Y : C) : (of X : ExactK0 E) * of Y = of (X ⊗ Y) :=
 -- This structure makes Mathlib's bundled multiplications `AddMonoidHom.mulLeft₃` and
 -- `AddMonoidHom.mulRight₃` available for the associativity proof; it is private, so the `Ring`
 -- instance below repeats its one-line fields rather than extending it.
-/-- Exact `K₀` with the multiplication descended from the tensor product is a non-unital,
+/-- Exact $`K_0` with the multiplication descended from the tensor product is a non-unital,
 non-associative ring: the multiplication distributes over addition on both sides. -/
 @[reducible]
 private noncomputable def nonUnitalNonAssocRing : NonUnitalNonAssocRing (ExactK0 E) where
@@ -125,7 +130,7 @@ section Associativity
 attribute [local instance] nonUnitalNonAssocRing
 
 /-- Associativity of the tensor multiplication, as the equality of the two bundled triple
-products: this is the associator of `C`. -/
+products: this is the associator of {lean}`C`. -/
 private theorem mulLeft₃_eq_mulRight₃ :
     (AddMonoidHom.mulLeft₃ : ExactK0 E →+ _) = AddMonoidHom.mulRight₃ := by
   refine hom_ext fun X => hom_ext fun Y => hom_ext fun Z => ?_
@@ -136,7 +141,7 @@ end Associativity
 
 -- Associativity comes from the associator of `C`, and the unit laws from its unitors.
 /-- The tensor product makes the exact Grothendieck group of a monoidal exact category a ring, with
-`[X] * [Y] = [X ⊗ Y]` and unit the class of the tensor unit. -/
+$`[X] \cdot [Y] = [X \otimes Y]` and unit the class of the tensor unit. -/
 noncomputable instance instRing : Ring (ExactK0 E) where
   __ := (inferInstance : AddCommGroup (ExactK0 E))
   left_distrib a b c := map_add (mulHom E a) b c
@@ -159,7 +164,7 @@ noncomputable instance instRing : Ring (ExactK0 E) where
     rw [AddMonoidHom.flip_apply, one_def, mulHom_of_of, AddMonoidHom.id_apply]
     exact of_congr (ρ_ X)
 
-/-- Two ring homomorphisms out of exact `K₀` agreeing on the classes of objects are equal. -/
+/-- Two ring homomorphisms out of exact $`K_0` agreeing on the classes of objects are equal. -/
 @[ext]
 theorem ringHom_ext {R : Type*} [NonAssocSemiring R] {f g : ExactK0 E →+* R}
     (h : ∀ X : C, f (of X) = g (of X)) : f = g :=
@@ -170,10 +175,10 @@ section Lift
 variable {R : Type*} [NonAssocRing R] (a : AdditiveInvariant E R) (hone : a.obj (𝟙_ C) = 1)
   (hmul : ∀ X Y : C, a.obj (X ⊗ Y) = a.obj X * a.obj Y)
 
-/-- The ring homomorphism out of exact `K₀` induced by a conflation-additive invariant which sends
-the tensor unit to `1` and is multiplicative on tensor products. With
-`TauCeti.ExactK0.ringHom_ext` for uniqueness, this is the universal property of exact `K₀` as a
-ring. -/
+/-- The ring homomorphism out of exact $`K_0` induced by a conflation-additive invariant which sends
+the tensor unit to $`1` and is multiplicative on tensor products. With
+{name}`TauCeti.ExactK0.ringHom_ext` for uniqueness, this is the universal property of exact $`K_0`
+as a ring. -/
 noncomputable def liftRingHom : ExactK0 E →+* R where
   toFun := lift a
   __ := lift a
@@ -192,8 +197,8 @@ noncomputable def liftRingHom : ExactK0 E →+* R where
 lemma liftRingHom_of (X : C) : liftRingHom a hone hmul (of X) = a.obj X :=
   lift_of a X
 
-/-- The additive homomorphism underlying `TauCeti.ExactK0.liftRingHom` is the additive lift of the
-invariant. -/
+/-- The additive homomorphism underlying {name}`TauCeti.ExactK0.liftRingHom` is the additive lift of
+the invariant. -/
 @[simp]
 lemma liftRingHom_toAddMonoidHom :
     ((liftRingHom a hone hmul : ExactK0 E →+* R) : ExactK0 E →+ R) = lift a :=
@@ -202,9 +207,9 @@ lemma liftRingHom_toAddMonoidHom :
 end Lift
 
 variable (E) in
-/-- **The comparison from split `K₀` is a ring homomorphism.** The canonical surjection
-`TauCeti.ExactK0.fromSplit` from the split Grothendieck ring onto the exact one preserves the unit
-and the product, since both are given by the tensor product on classes of objects. -/
+/-- *The comparison from split $`K_0` is a ring homomorphism.* The canonical surjection
+{name}`TauCeti.ExactK0.fromSplit` from the split Grothendieck ring onto the exact one preserves the
+unit and the product, since both are given by the tensor product on classes of objects. -/
 noncomputable def fromSplitRingHom : SplitK0 C →+* ExactK0 E where
   toFun := fromSplit E
   __ := fromSplit E
@@ -220,8 +225,8 @@ noncomputable def fromSplitRingHom : SplitK0 C →+* ExactK0 E where
 lemma fromSplitRingHom_of (X : C) : fromSplitRingHom E (SplitK0.of X) = of X :=
   fromSplit_of X
 
-/-- The additive homomorphism underlying `TauCeti.ExactK0.fromSplitRingHom` is
-`TauCeti.ExactK0.fromSplit`. -/
+/-- The additive homomorphism underlying {name}`TauCeti.ExactK0.fromSplitRingHom` is
+{name}`TauCeti.ExactK0.fromSplit`. -/
 @[simp]
 lemma fromSplitRingHom_toAddMonoidHom :
     ((fromSplitRingHom E : SplitK0 C →+* ExactK0 E) : SplitK0 C →+ ExactK0 E) = fromSplit E :=
@@ -270,8 +275,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBin
   [MonoidalCategory C] [MonoidalPreadditive C] [BraidedCategory C] [EssentiallySmall.{w} C]
   {E : ExactStructure C} [E.IsMonoidal]
 
-/-- For a braided monoidal exact category the ring structure on exact `K₀` is commutative:
-`[X] * [Y] = [X ⊗ Y] = [Y ⊗ X] = [Y] * [X]` by the braiding of `C`. -/
+/-- For a braided monoidal exact category the ring structure on exact $`K_0` is commutative:
+$`[X] \cdot [Y] = [X \otimes Y] = [Y \otimes X] = [Y] \cdot [X]` by the braiding of {lean}`C`. -/
 noncomputable instance instCommRing : CommRing (ExactK0 E) where
   __ := instRing
   mul_comm a b := by
@@ -294,8 +299,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBin
   {E : ExactStructure C} [E.IsMonoidal] {E' : ExactStructure D} [E'.IsMonoidal]
 
 /-- The ring homomorphism of exact Grothendieck groups induced by a conflation-exact monoidal
-additive functor: the functorial map `TauCeti.ExactK0.map`, which the comparison isomorphisms of
-`F` make unit-preserving and multiplicative on tensor products. -/
+additive functor: the functorial map {name}`TauCeti.ExactK0.map`, which the comparison isomorphisms
+of {lean}`F` make unit-preserving and multiplicative on tensor products. -/
 noncomputable def mapRingHom (F : C ⥤ D) [F.Additive] [F.Monoidal]
     (hF : E.IsConflationExact E' F) : ExactK0 E →+* ExactK0 E' where
   toFun := map F hF
@@ -310,7 +315,8 @@ noncomputable def mapRingHom (F : C ⥤ D) [F.Additive] [F.Monoidal]
       AddMonoidHom.comp_apply, of_mul_of, map_of]
     exact of_congr (Functor.Monoidal.μIso F X Y).symm
 
-/-- The additive homomorphism underlying `TauCeti.ExactK0.mapRingHom` is the functorial map. -/
+/-- The additive homomorphism underlying {name}`TauCeti.ExactK0.mapRingHom` is the functorial map.
+-/
 @[simp]
 lemma mapRingHom_toAddMonoidHom (F : C ⥤ D) [F.Additive] [F.Monoidal]
     (hF : E.IsConflationExact E' F) :
@@ -323,14 +329,15 @@ lemma mapRingHom_of (F : C ⥤ D) [F.Additive] [F.Monoidal] (hF : E.IsConflation
     (X : C) : mapRingHom F hF (of X : ExactK0 E) = of (F.obj X) :=
   map_of F hF X
 
-/-- `TauCeti.ExactK0.mapRingHom` sends the identity functor to the identity ring homomorphism. -/
+/-- {name}`TauCeti.ExactK0.mapRingHom` sends the identity functor to the identity ring homomorphism.
+-/
 @[simp]
 lemma mapRingHom_id :
     mapRingHom (𝟭 C) ExactStructure.IsConflationExact.id = RingHom.id (ExactK0 E) :=
   ringHom_ext fun X => by rw [mapRingHom_of, RingHom.id_apply, Functor.id_obj]
 
-/-- `TauCeti.ExactK0.mapRingHom` sends a composite of conflation-exact monoidal additive functors
-to the composite ring homomorphism. -/
+/-- {name}`TauCeti.ExactK0.mapRingHom` sends a composite of conflation-exact monoidal additive
+functors to the composite ring homomorphism. -/
 lemma mapRingHom_comp {K : Type u''} [Category.{v''} K] [Preadditive K] [HasZeroObject K]
     [HasBinaryBiproducts K] [MonoidalCategory K] [MonoidalPreadditive K] [EssentiallySmall.{w''} K]
     {E'' : ExactStructure K} [E''.IsMonoidal] (F : C ⥤ D) (G : D ⥤ K) [F.Additive] [G.Additive]

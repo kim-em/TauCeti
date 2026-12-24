@@ -9,43 +9,52 @@ public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.Data.Finset.Grade
 public import TauCeti.CategoryTheory.Category.Preorder
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors on finite subsets from their edge maps
 
-A functor `F : Finset ι ⥤ C` out of the finite subsets of `ι`, ordered by inclusion, is a
-commutative cube: a vertex `F(S)` for every finite subset `S`, an edge map `F(S) ⟶ F(T)` for
-every covering pair `S ⋖ T` (that is, `T = S ∪ {a}` with `a ∉ S`), and commuting square faces.
-This file shows that this data presents the functor: the edge maps can be prescribed freely,
-subject only to the commutativity of the square faces, and they determine everything else.
+A functor $`F \colon \operatorname{Finset}(\iota) \to C` out of the finite subsets of $`\iota`,
+ordered by inclusion, is a commutative cube: a vertex $`F(S)` for every finite subset $`S`, an edge
+map $`F(S) \longrightarrow F(T)` for every covering pair $`S \lessdot T` (that is,
+$`T = S \cup \{a\}` with $`a \notin S`), and commuting square faces. This file shows that this data
+presents the functor: the edge maps can be prescribed freely, subject only to the commutativity of
+the square faces, and they determine everything else.
 
-In the cubes of resolutions of link diagrams the edge maps are merges and splits of circles,
-which are only specified along edges; the constructions here turn such edge data, together with
-the commutativity of the faces, into a functor to which the signed totalization
-`CategoryTheory.Functor.cubeComplex` applies. Maps of cubes are likewise specified on vertices
-and checked along edges.
+In the cubes of resolutions of link diagrams the edge maps are merges and splits of circles, which
+are only specified along edges; the constructions here turn such edge data, together with the
+commutativity of the faces, into a functor to which the signed totalization
+{name (scope := "TauCeti.Algebra.Homology.Cube.Basic")}`CategoryTheory.Functor.cubeComplex` applies.
+Maps of cubes are likewise specified on vertices and checked along edges.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.ofCovBy f comm`: the functor `Finset ι ⥤ C` with vertices `X` and edge
-  maps `f`, given that the two routes `S ⋖ T ⋖ U` and `S ⋖ T' ⋖ U` around every square face
-  agree (`comm`). The map along `S ⊆ T` composes the edge maps along any maximal chain from `S`
-  to `T`.
+* {forward}`CategoryTheory.Functor.ofCovBy` applied to $`f` and $`\operatorname{comm}`: the functor
+  $`\operatorname{Finset}(\iota) \to C` with vertices $`X` and edge maps $`f`, given that the two
+  routes $`S \lessdot T \lessdot U` and $`S \lessdot T' \lessdot U` around every square face agree
+  ({name}`comm`). The map along $`S \subseteq T` composes the edge maps along any maximal chain from
+  $`S` to $`T`.
 
 ## Main results
 
-* `CategoryTheory.Functor.ofCovBy_map_of_covBy`, `CategoryTheory.Functor.ofCovBy_map_insert`:
-  the edge maps of `Functor.ofCovBy f comm` are those of `f`.
-* `CategoryTheory.Functor.ext_of_covBy`: two functors `Finset ι ⥤ C` agreeing on vertices and
-  edge maps are equal, so `Functor.ofCovBy f comm` is the only functor with vertices `X` and edge
-  maps `f`.
+* {forward}`CategoryTheory.Functor.ofCovBy_map_of_covBy`,
+  {forward}`CategoryTheory.Functor.ofCovBy_map_insert`: the edge maps of
+  {forward}`CategoryTheory.Functor.ofCovBy` applied to $`f` and $`\operatorname{comm}` are those of
+  $`f`.
+* {forward}`CategoryTheory.Functor.ext_of_covBy`: two functors $`\operatorname{Finset}(\iota) \to C`
+  agreeing on vertices and edge maps are equal, so {forward}`CategoryTheory.Functor.ofCovBy` applied
+  to $`f` and $`\operatorname{comm}` is the only functor with vertices $`X` and edge maps $`f`.
 
-Maps of cubes are built by `CategoryTheory.NatTrans.ofCovBy` in
-`TauCeti.CategoryTheory.Category.Preorder`, from their components and naturality along the edges
-only; it applies to functors on any locally finite partial order, such as `Finset ι`.
+Maps of cubes are built by {name}`CategoryTheory.NatTrans.ofCovBy` in
+{module}`TauCeti.CategoryTheory.Category.Preorder`, from their components and naturality along the
+edges only; it applies to functors on any locally finite partial order, such as
+{forward_lean}`Finset ι`.
 
-The analogous constructions for functors out of `ℕ` are `CategoryTheory.Functor.ofSequence` and
-`CategoryTheory.NatTrans.ofSequence`.
+The analogous constructions for functors out of $`\mathbb{N}` are
+{name (scope := "Mathlib.CategoryTheory.Functor.OfSequence")}`CategoryTheory.Functor.ofSequence` and
+{name (scope := "Mathlib.CategoryTheory.Functor.OfSequence")}`CategoryTheory.NatTrans.ofSequence`.
 -/
 
 public section
@@ -68,8 +77,9 @@ section DecidableEq
 
 variable [DecidableEq ι]
 
-/-- The composite of the edge maps `f` along a chain of covers from `S` to `T`, by recursion on
-the number `k` of elements of `T` outside `S`; each step adds a chosen element of `T \ S`. -/
+/-- The composite of the edge maps {lean}`f` along a chain of covers from {lean}`S` to {lean}`T`, by
+recursion on the number {lean}`k` of elements of {lean}`T` outside {lean}`S`; each step adds a
+chosen element of {lean}`T \ S`. -/
 private noncomputable def chain :
     ∀ (k : ℕ) (S T : Finset ι), S ⊆ T → #(T \ S) = k → (X S ⟶ X T)
   | 0, S, T, h, hk =>
@@ -102,9 +112,9 @@ private theorem comp_chain_zero {S T : Finset ι} {A : Finset ι} (h : A ⋖ T)
 
 end DecidableEq
 
-/-- The map `X S ⟶ X T` along `S ⊆ T` obtained by composing the edge maps `f` along a maximal
-chain of covers from `S` to `T`. When the square faces commute, it does not depend on the
-chain, and it is the action of `Functor.ofCovBy` on morphisms. -/
+/-- The map {lean}`X S ⟶ X T` along $`S \subseteq T` obtained by composing the edge maps {lean}`f`
+along a maximal chain of covers from {lean}`S` to {lean}`T`. When the square faces commute, it does
+not depend on the chain, and it is the action of {forward}`Functor.ofCovBy` on morphisms. -/
 private noncomputable def map {S T : Finset ι} (h : S ⊆ T) : X S ⟶ X T :=
   open Classical in chain f #(T \ S) S T h rfl
 
@@ -120,7 +130,7 @@ private theorem map_eq_chain {k : ℕ} {S T : Finset ι} (h : S ⊆ T) (hk : #(T
   rfl
 
 omit [DecidableEq ι] in
-/-- The map along `S ⊆ S` is the identity. -/
+/-- The map along $`S \subseteq S` is the identity. -/
 private theorem map_id (S : Finset ι) : map f (Subset.refl S) = 𝟙 (X S) := by
   classical
   rw [map_eq_chain f _ (by simp : #(S \ S) = 0), chain, eqToHom_refl]
@@ -134,7 +144,7 @@ variable {f} (comm : ∀ ⦃S T T' U : Finset ι⦄ (h₁ : S ⋖ T) (h₂ : T �
   (h₂' : T' ⋖ U), f h₁ ≫ f h₂ = f h₁' ≫ f h₂')
 include comm
 
-/-- The chain may start with any element `a` of `T \ S`, not only the chosen one. -/
+/-- The chain may start with any element {lean}`a` of {lean}`T \ S`, not only the chosen one. -/
 private theorem chain_succ_eq (k : ℕ) {S T : Finset ι} (h : S ⊆ T) (hk : #(T \ S) = k + 1)
     {a : ι} (ha : a ∈ T \ S) :
     chain f (k + 1) S T h hk = f (covBy_insert (mem_sdiff.1 ha).2) ≫
@@ -162,7 +172,8 @@ private theorem chain_succ_eq (k : ℕ) {S T : Finset ι} (h : S ⊆ T) (hk : #(
     exact chain_congr f (insert_comm a m S) _ _ _ _ _ _
       (by rw [assoc, comp_eqToHom f _ (insert_comm a m S), comm])
 
-/-- Along `S ⊆ T`, the map first follows the edge `S ⋖ S ∪ {a}` for any `a ∈ T \ S`. -/
+/-- Along $`S \subseteq T`, the map first follows the edge {lean}`S ⋖ S ∪ {a}` for any
+{lean}`a ∈ T \ S`. -/
 private theorem map_eq_comp {S T : Finset ι} (h : S ⊆ T) {a : ι} (ha : a ∈ T \ S) :
     map f h = f (covBy_insert (mem_sdiff.1 ha).2) ≫ map f (insert_subset (mem_sdiff.1 ha).1 h) := by
   obtain ⟨k, hk⟩ := Nat.exists_eq_add_one_of_ne_zero (card_ne_zero_of_mem ha)
@@ -170,7 +181,8 @@ private theorem map_eq_comp {S T : Finset ι} (h : S ⊆ T) {a : ι} (ha : a ∈
     map_eq_chain f (k := k) _ (by have := card_sdiff_insert_add_one ha; omega)]
 
 omit [DecidableEq ι] in
-/-- The maps along `S ⊆ T` and `T ⊆ U` compose to the map along `S ⊆ U`. -/
+/-- The maps along $`S \subseteq T` and $`T \subseteq U` compose to the map along $`S \subseteq U`.
+-/
 private theorem map_comp {S T U : Finset ι} (h₁ : S ⊆ T) (h₂ : T ⊆ U) :
     map f (h₁.trans h₂) = map f h₁ ≫ map f h₂ := by
   classical
@@ -188,21 +200,22 @@ variable {X : Finset ι → C} (f : ∀ ⦃S T : Finset ι⦄, S ⋖ T → (X S 
   (comm : ∀ ⦃S T T' U : Finset ι⦄ (h₁ : S ⋖ T) (h₂ : T ⋖ U) (h₁' : S ⋖ T') (h₂' : T' ⋖ U),
     f h₁ ≫ f h₂ = f h₁' ≫ f h₂')
 
-/-- The functor `Finset ι ⥤ C` with vertices `X` and edge maps `f` along the covers `S ⋖ T`,
-given that the two routes around every square face `S ⋖ T ⋖ U`, `S ⋖ T' ⋖ U` agree. The map
-along `S ⊆ T` is the composite of the edge maps along any maximal chain from `S` to `T`. -/
+/-- The functor {lean}`Finset ι ⥤ C` with vertices {lean}`X` and edge maps {lean}`f` along the
+covers $`S \lessdot T`, given that the two routes around every square face
+$`S \lessdot T \lessdot U`, $`S \lessdot T' \lessdot U` agree. The map along $`S \subseteq T` is the
+composite of the edge maps along any maximal chain from $`S` to $`T`. -/
 noncomputable def ofCovBy : Finset ι ⥤ C where
   obj := X
   map φ := OfCovBy.map f (leOfHom φ)
   map_id S := OfCovBy.map_id f S
   map_comp φ ψ := OfCovBy.map_comp comm (leOfHom φ) (leOfHom ψ)
 
-/-- The vertices of `Functor.ofCovBy f comm` are those prescribed by `X`. -/
+/-- The vertices of {lean}`Functor.ofCovBy f comm` are those prescribed by {lean}`X`. -/
 @[simp]
 theorem ofCovBy_obj (S : Finset ι) : (ofCovBy f comm).obj S = X S :=
   (rfl)
 
-/-- The edge maps of `Functor.ofCovBy f comm` are those prescribed by `f`. -/
+/-- The edge maps of {lean}`Functor.ofCovBy f comm` are those prescribed by {lean}`f`. -/
 theorem ofCovBy_map_of_covBy {S T : Finset ι} (h : S ⋖ T) (φ : S ⟶ T) :
     (ofCovBy f comm).map φ =
       eqToHom (ofCovBy_obj f comm S) ≫ f h ≫ eqToHom (ofCovBy_obj f comm T).symm := by
@@ -213,7 +226,7 @@ theorem ofCovBy_map_of_covBy {S T : Finset ι} (h : S ⋖ T) (φ : S ⟶ T) :
   change OfCovBy.map f h.le = eqToHom rfl ≫ f h ≫ eqToHom rfl
   rw [eqToHom_refl, eqToHom_refl, id_comp, comp_id, OfCovBy.map_of_covBy f h]
 
-/-- The edge map of `Functor.ofCovBy f comm` from `S` to `S ∪ {a}`. -/
+/-- The edge map of {lean}`Functor.ofCovBy f comm` from {lean}`S` to {lean}`S ∪ {a}`. -/
 @[simp]
 theorem ofCovBy_map_insert [DecidableEq ι] {S : Finset ι} {a : ι} (ha : a ∉ S)
     (φ : S ⟶ insert a S) :
@@ -221,7 +234,7 @@ theorem ofCovBy_map_insert [DecidableEq ι] {S : Finset ι} {a : ι} (ha : a ∉
       eqToHom (ofCovBy_obj f comm (insert a S)).symm :=
   ofCovBy_map_of_covBy f comm _ φ
 
-/-- Two functors `Finset ι ⥤ C` with the same vertices and the same edge maps are equal. -/
+/-- Two functors {lean}`Finset ι ⥤ C` with the same vertices and the same edge maps are equal. -/
 theorem ext_of_covBy {F G : Finset ι ⥤ C} (h_obj : ∀ S, F.obj S = G.obj S)
     (h_map : ∀ ⦃S T : Finset ι⦄ (h : S ⋖ T), F.map (homOfLE h.le) =
       eqToHom (h_obj S) ≫ G.map (homOfLE h.le) ≫ eqToHom (h_obj T).symm) : F = G := by

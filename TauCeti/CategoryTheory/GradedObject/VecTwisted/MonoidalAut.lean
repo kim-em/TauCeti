@@ -8,50 +8,57 @@ module
 public import TauCeti.CategoryTheory.GradedObject.VecTwisted
 import TauCeti.CategoryTheory.GradedObject.VecTwisted.Gauge
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monoidal automorphisms of the identity of `Vec^ω_G`
+# Monoidal automorphisms of the identity of $`\operatorname{Vec}^{\omega}_G`
 
-Let `R` be a commutative ring, `G` a monoid and `c` a normalized three-cocycle on `G` with values
-in `Rˣ`. A character `χ : G →* Rˣ` gives a monoidal natural automorphism of the identity functor
-of `VecTwisted R G c`: it multiplies the component of every object in degree `g` by `χ g`. It is
-monoidal because the component of `X ⊗ Y` in degree `g` is the sum of the `X a ⊗ Y b` with
-`a * b = g`, and `χ g = χ a * χ b` there; the twisted associator plays no role.
+Let $`R` be a commutative ring, $`G` a monoid and $`c` a normalized three-cocycle on $`G` with
+values in $`R^x`. A character $`\chi` (a monoid homomorphism from $`G` to $`R^\times`) gives a
+monoidal natural automorphism of the identity functor of {name}`TauCeti.VecTwisted` $`R` $`G` $`c`:
+it multiplies the component of every object in degree $`g` by $`\chi g`. It is monoidal because the
+component of $`X \otimes Y` in degree $`g` is the sum of the $`X a \otimes Y b` with
+$`a \cdot b = g`, and $`\chi(g) = \chi(a) \cdot \chi(b)` there; the twisted associator plays no
+role.
 
-Conversely, every monoidal natural automorphism `u` of the identity is of this form. Since `δ_g`
-has scalar endomorphisms, `u` acts on `δ_g` by a scalar `χ g`, and since every element `x` of
-the component of an object `X` in degree `g` is the image of `1` under a morphism `δ_g ⟶ X`,
-naturality forces `u` to act on that component by `χ g` as well. Compatibility of `u` with the
-unit and with the tensor product makes `χ` a character. The resulting group isomorphism
-`Aut_⊗(𝟭) ≃* (G →* Rˣ)` is `TauCeti.VecTwisted.monoidalAutCharacterEquiv`. No finiteness of
-`G`, no hypothesis on `R` and no rigidity is needed.
+Conversely, every monoidal natural automorphism $`u` of the identity is of this form. Since
+$`\delta_g` has scalar endomorphisms, $`u` acts on $`\delta_g` by a scalar $`\chi g`, and since
+every element $`x` of the component of an object $`X` in degree $`g` is the image of $`1` under a
+morphism $`\delta_g \longrightarrow X`, naturality forces $`u` to act on that component by $`\chi g`
+as well. Compatibility of $`u` with the unit and with the tensor product makes $`\chi` a character.
+The resulting group isomorphism between $`\operatorname{Aut}_{\otimes}(\mathbb{1})` and the group of
+monoid homomorphisms from $`G` to $`R^\times` is
+{forward}`TauCeti.VecTwisted.monoidalAutCharacterEquiv`. No finiteness of $`G`, no hypothesis on
+$`R` and no rigidity is needed.
 
-When `G` is a group, `VecTwisted R G c` is rigid, and its pivotal structures, when there is one,
-form a torsor over `Aut_⊗(𝟭)`. Relative to any pivotal structure `P`, the pivotal structures
-are therefore classified by the characters of `G`
-(`TauCeti.VecTwisted.pivotalCategoryCharacterEquiv`): twisting `P` by `χ` multiplies its
-component at `δ_g` by `χ g`.
+When $`G` is a group, {name}`TauCeti.VecTwisted` $`R` $`G` $`c` is rigid, and its pivotal
+structures, when there is one, form a torsor over $`\operatorname{Aut}_{\otimes}(\mathbb{1})`.
+Relative to any pivotal structure $`P`, the pivotal structures are therefore classified by the
+characters of $`G` ({forward}`TauCeti.VecTwisted.pivotalCategoryCharacterEquiv`): twisting $`P` by
+$`\chi` multiplies its component at $`\delta_g` by $`\chi g`.
 
 ## Main declarations
 
-* `TauCeti.VecTwisted.characterMonoidalAut`: the monoidal natural automorphism of the identity
-  given by a character, acting in degree `g` by `χ g`
-  (`TauCeti.VecTwisted.characterMonoidalAut_app_hom`);
-* `TauCeti.VecTwisted.monoidalAutCharacter`: the character of a monoidal natural automorphism of
-  the identity, its scalar on the objects `δ_g`; the automorphism acts on the component of every
-  object in degree `g` by the value of its character at `g`
-  (`TauCeti.VecTwisted.forgetAut_app_hom_eq_monoidalAutCharacter_smul`);
-* `TauCeti.VecTwisted.monoidalAutCharacterEquiv`: these are inverse group isomorphisms;
-* `TauCeti.VecTwisted.pivotalCategoryCharacterEquiv` and
-  `TauCeti.VecTwisted.existsUnique_character_smul_eq`: the classification of pivotal structures
-  relative to a given one.
+* {forward}`TauCeti.VecTwisted.characterMonoidalAut`: the monoidal natural automorphism of the
+  identity given by a character, acting in degree $`g` by $`\chi g`
+  ({forward}`TauCeti.VecTwisted.characterMonoidalAut_app_hom`);
+* {forward}`TauCeti.VecTwisted.monoidalAutCharacter`: the character of a monoidal natural
+  automorphism of the identity, its scalar on the objects $`\delta_g`; the automorphism acts on the
+  component of every object in degree $`g` by the value of its character at $`g`
+  ({forward}`TauCeti.VecTwisted.forgetAut_app_hom_eq_monoidalAutCharacter_smul`);
+* {forward}`TauCeti.VecTwisted.monoidalAutCharacterEquiv`: these are inverse group isomorphisms;
+* {forward}`TauCeti.VecTwisted.pivotalCategoryCharacterEquiv` and
+  {forward}`TauCeti.VecTwisted.existsUnique_character_smul_eq`: the classification of pivotal
+  structures relative to a given one.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], Example 2.3.8
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], Example 2.3.8
   and §4.7
-* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion categories I*,
-  Selecta Math. **16** (2010), Proposition 2.3
+* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, _On braided fusion categories I_,
+  Selecta Math. *16* (2010), Proposition 2.3
 -/
 
 public section
@@ -72,7 +79,8 @@ variable [Monoid G] {c : GradedObject.TwistingCocycle (Additive G) R}
 
 section Character
 
-/-- The natural automorphism of the identity multiplying the component in degree `g` by `χ g`. -/
+/-- The natural automorphism of the identity multiplying the component in degree $`g` by $`\chi g`.
+-/
 private def characterNatIso (χ : G →* Rˣ) : 𝟭 (VecTwisted R G c) ≅ 𝟭 (VecTwisted R G c) :=
   -- Use the definitional equality recorded by gaugeFunctor_refl to avoid transporting components.
   gaugeNatIso (.refl c) (.refl c) fun n ↦ χ n.toMul
@@ -110,8 +118,9 @@ private theorem forgetAut_monoidalAut_app (χ : G →* Rˣ) (X : VecTwisted R G 
   rw [LaxMonoidalFunctor.forgetAut_apply_asIso_hom]
   exact characterNatIso_hom_app χ X
 
-/-- The monoidal natural automorphism of the identity functor of `Vec^ω_G` given by a character
-`χ : G →* Rˣ`: it multiplies the component of every object in degree `g` by `χ g`. -/
+/-- The monoidal natural automorphism of the identity functor of $`\operatorname{Vec}^{\omega}_G`
+given by a character $`\chi` (a monoid homomorphism from $`G` to $`R^\times`): it multiplies the
+component of every object in degree $`g` by $`\chi g`. -/
 def characterMonoidalAut : (G →* Rˣ) →* Aut (LaxMonoidalFunctor.of (𝟭 (VecTwisted R G c))) where
   toFun := monoidalAut
   map_one' := by
@@ -127,8 +136,8 @@ def characterMonoidalAut : (G →* Rˣ) →* Aut (LaxMonoidalFunctor.of (𝟭 (V
     rw [ObjectProperty.FullSubcategory.comp_hom, TwistedGradedObject.comp_apply]
     simp [forgetAut_monoidalAut_app, smul_smul]
 
-/-- The monoidal natural automorphism given by a character `χ` multiplies the component of every
-object in degree `g` by `χ g`. -/
+/-- The monoidal natural automorphism given by a character {lean}`χ` multiplies the component of
+every object in degree $`g` by $`\chi g`. -/
 @[simp]
 theorem characterMonoidalAut_app_hom (χ : G →* Rˣ) (X : VecTwisted R G c) (n : Additive G) :
     ((LaxMonoidalFunctor.forgetAut _ (characterMonoidalAut (c := c) χ)).asIso.hom.app X).hom n =
@@ -141,19 +150,20 @@ section Classification
 
 variable [DecidableEq G]
 
-/-- The scalar by which a natural endomorphism of the identity acts on `δ_g`: the preimage of its
-component at `δ_g` under the bijection `algebraMap R (End δ_g)` of
-`VecTwisted.bijective_algebraMap_delta`. -/
+/-- The scalar by which a natural endomorphism of the identity acts on $`\delta_g`: the preimage of
+its component at $`\delta_g` under the bijection
+$`\operatorname{algebraMap}(R, \operatorname{End}(\delta_g))` of
+{name}`VecTwisted.bijective_algebraMap_delta`. -/
 private def deltaScalar (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwisted R G c)) (g : G) : R :=
   (RingEquiv.ofBijective _ (bijective_algebraMap_delta (c := c) g)).symm
     (End.of (τ.app (delta g)))
 
-/-- The component at `δ_g` of a natural endomorphism of the identity is its scalar. -/
+/-- The component at $`\delta_g` of a natural endomorphism of the identity is its scalar. -/
 private theorem algebraMap_deltaScalar (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwisted R G c))
     (g : G) : algebraMap R (End (delta (c := c) g)) (deltaScalar τ g) = End.of (τ.app (delta g)) :=
   (RingEquiv.ofBijective _ (bijective_algebraMap_delta (c := c) g)).apply_symm_apply _
 
-/-- A natural endomorphism of the identity acts on `δ_g` by its scalar. -/
+/-- A natural endomorphism of the identity acts on $`\delta_g` by its scalar. -/
 private theorem app_delta_apply (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwisted R G c)) (g : G) :
     ((τ.app (delta g)).hom (Additive.ofMul g)).hom
         ((deltaObjIso (c := c) g (Additive.ofMul g) rfl).inv.hom 1) =
@@ -162,8 +172,8 @@ private theorem app_delta_apply (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwist
     congr(((($(algebraMap_deltaScalar τ g)).asHom.hom (Additive.ofMul g)).hom
       ((deltaObjIso (c := c) g (Additive.ofMul g) rfl).inv.hom 1))).symm
 
-/-- The scalar of a natural endomorphism of the identity on `δ_g` is the image of `1` in
-degree `g`. -/
+/-- The scalar of a natural endomorphism of the identity on $`\delta_g` is the image of $`1` in
+degree {lean}`g`. -/
 private theorem deltaScalar_eq (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwisted R G c)) (g : G) :
     deltaScalar τ g = (deltaObjIso (c := c) g (Additive.ofMul g) rfl).hom.hom
       (((τ.app (delta g)).hom (Additive.ofMul g)).hom
@@ -171,9 +181,10 @@ private theorem deltaScalar_eq (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwiste
   rw [app_delta_apply]
   simp
 
-/-- **A natural endomorphism of the identity acts in degree `g` by its scalar on `δ_g`**: every
-element `x` of the component of `X` in degree `g` is the image of `1` under `deltaHom X g x`,
-and naturality along this morphism moves the action from `x` to `1`. -/
+/-- *A natural endomorphism of the identity acts in degree {lean}`g` by its scalar on $`\delta_g`*:
+every element {lean}`x` of the component of {lean}`X` in degree {lean}`g` is the image of $`1` under
+{lean}`deltaHom X g x`, and naturality along this morphism moves the action from {lean}`x` to $`1`.
+-/
 private theorem app_hom_apply (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwisted R G c))
     (X : VecTwisted R G c) (g : G) (x : X.obj (Additive.ofMul g)) :
     ((τ.app X).hom (Additive.ofMul g)).hom x = deltaScalar τ g • x := by
@@ -190,11 +201,11 @@ private theorem deltaScalar_comp (τ σ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecT
   (map_mul (RingEquiv.ofBijective _ (bijective_algebraMap_delta (c := c) g)).symm
     (End.of (σ.app (delta g))) (End.of (τ.app (delta g)))).trans (mul_comm _ _)
 
-/-- The scalar of the identity is `1`. -/
+/-- The scalar of the identity is $`1`. -/
 private theorem deltaScalar_id (g : G) : deltaScalar (𝟙 (𝟭 (VecTwisted R G c))) g = 1 :=
   map_one (RingEquiv.ofBijective _ (bijective_algebraMap_delta (c := c) g)).symm
 
-/-- A monoidal natural endomorphism of the identity acts on the unit `δ_1` by `1`. -/
+/-- A monoidal natural endomorphism of the identity acts on the unit $`\delta_1` by $`1`. -/
 private theorem deltaScalar_one (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwisted R G c))
     [NatTrans.IsMonoidal τ] : deltaScalar τ 1 = 1 := by
   have hτ : τ.app (𝟙_ (VecTwisted R G c)) = 𝟙 _ := by
@@ -204,8 +215,8 @@ private theorem deltaScalar_one (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwist
   rw [hτ] at h
   simpa using congr(e.hom.hom $h).symm
 
-/-- The linear functional on the component of `δ_g ⊗ δ_h` in degree `g * h` which is `1` on the
-tensor product of the elements corresponding to `1`. -/
+/-- The linear functional on the component of $`\delta_g \otimes \delta_h` in degree $`g \cdot h`
+which is $`1` on the tensor product of the elements corresponding to $`1`. -/
 private def tensorDeltaFunctional (g h : G) :
     (delta (c := c) g ⊗ delta h).obj (Additive.ofMul (g * h)) ⟶ ModuleCat.of R R :=
   GradedObject.Monoidal.tensorObjDesc fun a b _ ↦
@@ -214,8 +225,8 @@ private def tensorDeltaFunctional (g h : G) :
         ModuleCat.ofHom (LinearMap.mul' R R)
     else 0
 
-/-- The tensor product of the elements of `δ_g` and `δ_h` corresponding to `1`, in the
-component of `δ_g ⊗ δ_h` in degree `g * h`. -/
+/-- The tensor product of the elements of $`\delta_g` and $`\delta_h` corresponding to $`1`, in the
+component of $`\delta_g \otimes \delta_h` in degree $`g \cdot h`. -/
 private def tensorDeltaOne (g h : G) :
     (delta (c := c) g ⊗ delta h).obj (Additive.ofMul (g * h)) :=
   (GradedObject.Monoidal.ιTensorObj (delta (c := c) g).obj (delta (c := c) h).obj
@@ -230,8 +241,8 @@ private theorem tensorDeltaOne_def (g h : G) :
         (deltaObjIso (c := c) h (Additive.ofMul h) rfl).inv.hom 1) = tensorDeltaOne g h :=
   (rfl)
 
-/-- On the summand `δ_g ⊗ δ_h` of degree `g * h`, the functional `tensorDeltaFunctional` is the
-multiplication of the ring. -/
+/-- On the summand $`\delta_g \otimes \delta_h` of degree $`g \cdot h`, the functional
+{name}`tensorDeltaFunctional` is the multiplication of the ring. -/
 private theorem ι_tensorDeltaFunctional (g h : G) :
     GradedObject.Monoidal.ιTensorObj (delta (c := c) g).obj (delta (c := c) h).obj
         (Additive.ofMul g) (Additive.ofMul h) (Additive.ofMul (g * h)) rfl ≫
@@ -248,8 +259,9 @@ private theorem tensorDeltaFunctional_tensorDeltaOne (g h : G) :
   exact (LinearMap.mul'_apply (R := R) (a := (1 : R)) (b := (1 : R))).trans (mul_one 1)
 
 /-- A monoidal natural endomorphism of the identity has multiplicative scalars: it acts on the
-summand `δ_g ⊗ δ_h` of degree `g * h` both by its scalar on `δ_{g * h}` and, by monoidality, by
-the product of its scalars on `δ_g` and `δ_h`. -/
+summand $`\delta_g \otimes \delta_h` of degree $`g \cdot h` both by its scalar on
+$`\delta_{g \cdot h}` and, by monoidality, by the product of its scalars on $`\delta_g` and
+$`\delta_h`. -/
 private theorem deltaScalar_mul (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwisted R G c))
     [NatTrans.IsMonoidal τ] (g h : G) :
     deltaScalar τ (g * h) = deltaScalar τ g * deltaScalar τ h := by
@@ -271,7 +283,7 @@ private theorem deltaScalar_mul (τ : 𝟭 (VecTwisted R G c) ⟶ 𝟭 (VecTwist
   rw [map_smul, map_smul, tensorDeltaFunctional_tensorDeltaOne] at this
   simpa using this
 
-/-- The scalars of a monoidal natural automorphism of the identity on the objects `δ_g`, as a
+/-- The scalars of a monoidal natural automorphism of the identity on the objects $`\delta_g`, as a
 character. -/
 private def characterOfAut (u : Aut (LaxMonoidalFunctor.of (𝟭 (VecTwisted R G c)))) :
     G →* Rˣ where
@@ -288,8 +300,9 @@ private theorem characterOfAut_apply (u : Aut (LaxMonoidalFunctor.of (𝟭 (VecT
     (characterOfAut u g : R) = deltaScalar (LaxMonoidalFunctor.forgetAut _ u).asIso.hom g :=
   (rfl)
 
-/-- The character of a monoidal natural automorphism `u` of the identity functor of `Vec^ω_G`: its
-value at `g` is the scalar by which `u` acts on `δ_g`. -/
+/-- The character of a monoidal natural automorphism $`u` of the identity functor of
+$`\operatorname{Vec}^{\omega}_G`: its value at $`g` is the scalar by which $`u` acts on $`\delta_g`.
+-/
 def monoidalAutCharacter :
     Aut (LaxMonoidalFunctor.of (𝟭 (VecTwisted R G c))) →* (G →* Rˣ) where
   toFun := characterOfAut
@@ -302,8 +315,8 @@ def monoidalAutCharacter :
       Iso.trans_hom, deltaScalar_comp]
     exact mul_comm _ _
 
-/-- The value at `g` of the character of a monoidal natural automorphism of the identity is the
-scalar by which it acts on the component of every object in degree `g`. -/
+/-- The value at $`g` of the character of a monoidal natural automorphism of the identity is the
+scalar by which it acts on the component of every object in degree $`g`. -/
 theorem forgetAut_app_hom_eq_monoidalAutCharacter_smul
     (u : Aut (LaxMonoidalFunctor.of (𝟭 (VecTwisted R G c)))) (X : VecTwisted R G c)
     (n : Additive G) :
@@ -321,8 +334,8 @@ theorem monoidalAutCharacter_characterMonoidalAut (χ : G →* Rˣ) :
   rw [characterOfAut_apply, deltaScalar_eq, characterMonoidalAut_app_hom]
   simp
 
-/-- Every monoidal natural automorphism of the identity functor of `Vec^ω_G` is given by its
-character. -/
+/-- Every monoidal natural automorphism of the identity functor of $`\operatorname{Vec}^{\omega}_G`
+is given by its character. -/
 @[simp]
 theorem characterMonoidalAut_monoidalAutCharacter
     (u : Aut (LaxMonoidalFunctor.of (𝟭 (VecTwisted R G c)))) :
@@ -333,9 +346,11 @@ theorem characterMonoidalAut_monoidalAutCharacter
   exact (characterMonoidalAut_app_hom _ X n).trans
     (forgetAut_app_hom_eq_monoidalAutCharacter_smul u X n).symm
 
-/-- **The monoidal natural automorphisms of the identity functor of `Vec^ω_G` are the characters
-of `G`**: the isomorphism of groups `Aut_⊗(𝟭) ≃* (G →* Rˣ)` sends an automorphism to its scalars on
-the objects `δ_g`, and a character `χ` to the automorphism multiplying degree `g` by `χ g`. -/
+/-- *The monoidal natural automorphisms of the identity functor of $`\operatorname{Vec}^{\omega}_G`
+are the characters of {lean}`G`*: the isomorphism of groups between
+$`\operatorname{Aut}_{\otimes}(\mathbb{1})` and the group of monoid homomorphisms from $`G` to
+$`R^\times` sends an automorphism to its scalars on the objects $`\delta_g`, and a character $`\chi`
+to the automorphism multiplying degree $`g` by $`\chi g`. -/
 def monoidalAutCharacterEquiv :
     Aut (LaxMonoidalFunctor.of (𝟭 (VecTwisted R G c))) ≃* (G →* Rˣ) :=
   { monoidalAutCharacter with
@@ -363,8 +378,8 @@ section Pivotal
 
 variable [Group G] [DecidableEq G] {c : GradedObject.TwistingCocycle (Additive G) R}
 
-/-- Twisting a pivotal structure on `Vec^ω_G` by a character `χ` multiplies the component of its
-pivotal isomorphism at every object in degree `g` by `χ g`. -/
+/-- Twisting a pivotal structure on $`\operatorname{Vec}^{\omega}_G` by a character {lean}`χ`
+multiplies the component of its pivotal isomorphism at every object in degree $`g` by $`\chi g`. -/
 theorem characterMonoidalAut_smul_pivotalIso_hom_app_hom (χ : G →* Rˣ)
     (P : PivotalCategory (VecTwisted R G c)) (X : VecTwisted R G c) (n : Additive G) :
     ((characterMonoidalAut (c := c) χ • P).pivotalIso.hom.app X).hom n =
@@ -376,13 +391,14 @@ theorem characterMonoidalAut_smul_pivotalIso_hom_app_hom (χ : G →* Rˣ)
   -- `Category.id_comp` is applied up to definitional equality.
   exact congrArg _ (Category.id_comp _)
 
-/-- Relative to a chosen pivotal structure `P`, the pivotal structures on `Vec^ω_G` are
-parametrized by the characters of `G`: `Q` corresponds to the character of `Q /ₛ P`. -/
+/-- Relative to a chosen pivotal structure {lean}`P`, the pivotal structures on
+$`\operatorname{Vec}^{\omega}_G` are parametrized by the characters of {lean}`G`: $`Q` corresponds
+to the character of $`Q /_{s} P`. -/
 def pivotalCategoryCharacterEquiv (P : PivotalCategory (VecTwisted R G c)) :
     PivotalCategory (VecTwisted R G c) ≃ (G →* Rˣ) :=
   PivotalCategory.equivOfMulEquiv monoidalAutCharacterEquiv P
 
-/-- The character of `Q` relative to `P` is that of the automorphism `Q /ₛ P`. -/
+/-- The character of {lean}`Q` relative to {lean}`P` is that of the automorphism {lean}`Q /ₛ P`. -/
 @[simp]
 theorem pivotalCategoryCharacterEquiv_apply (P Q : PivotalCategory (VecTwisted R G c)) :
     pivotalCategoryCharacterEquiv P Q = monoidalAutCharacter (Q /ₛ P) := by
@@ -395,7 +411,8 @@ theorem pivotalCategoryCharacterEquiv_symm_apply (P : PivotalCategory (VecTwiste
     (pivotalCategoryCharacterEquiv P).symm χ = characterMonoidalAut (c := c) χ • P := by
   simp [pivotalCategoryCharacterEquiv]
 
-/-- Any two pivotal structures on `Vec^ω_G` differ by exactly one character of `G`. -/
+/-- Any two pivotal structures on $`\operatorname{Vec}^{\omega}_G` differ by exactly one character
+of {lean}`G`. -/
 theorem existsUnique_character_smul_eq (P Q : PivotalCategory (VecTwisted R G c)) :
     ∃! χ : G →* Rˣ, characterMonoidalAut (c := c) χ • P = Q := by
   simpa using PivotalCategory.existsUnique_smul_eq monoidalAutCharacterEquiv P Q

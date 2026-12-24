@@ -8,51 +8,57 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential monomorphisms and the uniqueness of an injective envelope
 
-An *injective envelope* of an object `M` is a monomorphism `ι : M ⟶ I` into an injective object
-which is minimal, in the sense of being an **essential monomorphism**: a morphism `g` out of `I`
-is a monomorphism as soon as `ι ≫ g` is one. This file packages that condition as
-`TauCeti.IsEssentialMono` and proves the categorical uniqueness and minimality properties of an
-injective envelope.
+An _injective envelope_ of an object $`M` is a monomorphism $`\iota : M \longrightarrow I` into an
+injective object which is minimal, in the sense of being an *essential monomorphism*: a morphism
+$`g` out of $`I` is a monomorphism as soon as $`\iota \gg g` is one. This file packages that
+condition as {forward}`TauCeti.IsEssentialMono` and proves the categorical uniqueness and minimality
+properties of an injective envelope.
 
-The definition and results are dual to `TauCeti.IsEssentialEpi` in
-`TauCeti/CategoryTheory/Projective/Cover.lean`. They are stated directly in the original category,
-so users do not have to move an injective-envelope argument through the opposite category.
+The definition and results are dual to
+{name (scope := "TauCeti.CategoryTheory.Projective.Cover")}`TauCeti.IsEssentialEpi` in
+{module -checked}`TauCeti.CategoryTheory.Projective.Cover`. They are stated directly in the original
+category, so users do not have to move an injective-envelope argument through the opposite category.
 
-For module categories this is the categorical form of `TauCeti.IsInjectiveEnvelope` from
-`TauCeti/Algebra/Module/Injective/Envelope/Basic.lean`: the latter asks that the range be an
-essential submodule. Its `TauCeti.isInjectiveEnvelope_iff_forall_injective` theorem identifies
-that condition with the one used here. The categorical formulation also applies to functor
-categories, in particular to representations of a quiver.
+For module categories this is the categorical form of
+{name (scope := "TauCeti.Algebra.Module.Injective.Envelope.Basic")}`TauCeti.IsInjectiveEnvelope`
+from {module -checked}`TauCeti.Algebra.Module.Injective.Envelope.Basic`: the latter asks that the
+range be an essential submodule. Its
+{name (scope := "TauCeti.Algebra.Module.Injective.Envelope.Basic")}`TauCeti.isInjectiveEnvelope_iff_forall_injective`
+theorem identifies that condition with the one used here. The categorical formulation also applies
+to functor categories, in particular to representations of a quiver.
 
 ## Main definitions
 
-* `TauCeti.IsEssentialMono`: `ι` is a monomorphism, and every morphism out of its target whose
-  composite with `ι` is a monomorphism is already one.
+* {forward}`TauCeti.IsEssentialMono`: $`\iota` is a monomorphism, and every morphism out of its
+  target whose composite with $`\iota` is a monomorphism is already one.
 
 ## Main results
 
-* `TauCeti.IsEssentialMono.isIso_of_isSplitMono`: a split essential monomorphism is an isomorphism;
-  hence `TauCeti.IsEssentialMono.isIso_of_injective_source`, an injective object is its own
-  injective envelope.
-* `TauCeti.IsEssentialMono.isIso_of_comp_eq`: a comparison morphism between injective envelopes
-  which commutes with their structure maps is an isomorphism.
-* `TauCeti.IsEssentialMono.exists_iso`: two injective envelopes of the same object are isomorphic
-  under that object.
-* `TauCeti.IsEssentialMono.exists_comp_eq_and_isSplitMono`: every embedding of the object into an
-  injective object receives the envelope by a split monomorphism.
-* `TauCeti.IsEssentialMono.comp` and `TauCeti.isEssentialMono_of_isIso`: essential monomorphisms
-  are closed under composition and contain the isomorphisms.
-* `TauCeti.isEssentialMono_cokernelDesc_iff_of_eq_zero` and
-  `TauCeti.isEssentialMono_cokernelDesc_epi_comp_iff`: the map out of a cokernel induced by `g` is
-  essential exactly when `g` is, if the morphism divided out is zero, and dividing out `p ≫ f` for
-  an epimorphism `p` is the same as dividing out `f`.
-* `CategoryTheory.Functor.isEssentialMono_map_iff`: equivalences preserve and reflect essential
-  monomorphisms.
-* `CategoryTheory.Functor.isEssentialMono_cokernelDesc_map_iff`: equivalences preserve the
+* {forward}`TauCeti.IsEssentialMono.isIso_of_isSplitMono`: a split essential monomorphism is an
+  isomorphism; hence {forward}`TauCeti.IsEssentialMono.isIso_of_injective_source`, an injective
+  object is its own injective envelope.
+* {forward}`TauCeti.IsEssentialMono.isIso_of_comp_eq`: a comparison morphism between injective
+  envelopes which commutes with their structure maps is an isomorphism.
+* {forward}`TauCeti.IsEssentialMono.exists_iso`: two injective envelopes of the same object are
+  isomorphic under that object.
+* {forward}`TauCeti.IsEssentialMono.exists_comp_eq_and_isSplitMono`: every embedding of the object
+  into an injective object receives the envelope by a split monomorphism.
+* {forward}`TauCeti.IsEssentialMono.comp` and {forward}`TauCeti.isEssentialMono_of_isIso`: essential
+  monomorphisms are closed under composition and contain the isomorphisms.
+* {forward}`TauCeti.isEssentialMono_cokernelDesc_iff_of_eq_zero` and
+  {forward}`TauCeti.isEssentialMono_cokernelDesc_epi_comp_iff`: the map out of a cokernel induced by
+  $`g` is essential exactly when $`g` is, if the morphism divided out is zero, and dividing out
+  $`p \gg f` for an epimorphism $`p` is the same as dividing out $`f`.
+* {forward}`CategoryTheory.Functor.isEssentialMono_map_iff`: equivalences preserve and reflect
+  essential monomorphisms.
+* {forward}`CategoryTheory.Functor.isEssentialMono_cokernelDesc_map_iff`: equivalences preserve the
   essentiality of the map out of a cokernel.
 
 ## References
@@ -71,13 +77,14 @@ open CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-/-- An **essential monomorphism** is a monomorphism `ι : M ⟶ I` such that a morphism out of
-`I` is a monomorphism as soon as its composite with `ι` is one. An essential monomorphism into
-an injective object is an **injective envelope**. -/
+/-- An *essential monomorphism* is a monomorphism $`\iota : M \longrightarrow I` such that a
+morphism out of {lean}`I` is a monomorphism as soon as its composite with {lean}`ι` is one. An
+essential monomorphism into an injective object is an *injective envelope*. -/
 structure IsEssentialMono {M I : C} (ι : M ⟶ I) : Prop where
   /-- An essential monomorphism is in particular a monomorphism. -/
   mono : Mono ι
-  /-- A morphism out of the target is a monomorphism as soon as its composite with `ι` is one. -/
+  /-- A morphism out of the target is a monomorphism as soon as its composite with {lean}`ι` is one.
+-/
   mono_of_mono_comp {X : C} (g : I ⟶ X) : Mono (ι ≫ g) → Mono g
 
 /-- An isomorphism is an essential monomorphism: composing with it changes nothing. -/
@@ -88,21 +95,22 @@ theorem isEssentialMono_of_isIso {M I : C} (f : M ⟶ I) [IsIso f] : IsEssential
 
 namespace IsEssentialMono
 
-/-- Essential monomorphisms are closed under composition: if `ι` and `κ` are both essential then a
-morphism whose composite with `ι ≫ κ` is a monomorphism is caught first by `ι`, then by `κ`. -/
+/-- Essential monomorphisms are closed under composition: if {lean}`ι` and {lean}`κ` are both
+essential then a morphism whose composite with $`\iota \gg \kappa` is a monomorphism is caught first
+by {lean}`ι`, then by {lean}`κ`. -/
 theorem comp {M I J : C} {ι : M ⟶ I} {κ : I ⟶ J} (hι : IsEssentialMono ι)
     (hκ : IsEssentialMono κ) : IsEssentialMono (ι ≫ κ) where
   mono := mono_comp' hι.mono hκ.mono
   mono_of_mono_comp g hg :=
     hκ.mono_of_mono_comp g (hι.mono_of_mono_comp (κ ≫ g) (by rwa [← Category.assoc]))
 
-/-- **An essential monomorphism that splits is an isomorphism.** -/
+/-- *An essential monomorphism that splits is an isomorphism.* -/
 theorem isIso_of_isSplitMono {M I : C} {ι : M ⟶ I} (hι : IsEssentialMono ι)
     [IsSplitMono ι] : IsIso ι := by
   have : Mono (retraction ι) := hι.mono_of_mono_comp _ (by rw [IsSplitMono.id]; infer_instance)
   exact IsIso.of_mono_retraction ι
 
-/-- **An injective object is its own injective envelope.** An essential monomorphism from an
+/-- *An injective object is its own injective envelope.* An essential monomorphism from an
 injective object splits, hence is an isomorphism. -/
 theorem isIso_of_injective_source {M I : C} [Injective M] {ι : M ⟶ I}
     (hι : IsEssentialMono ι) : IsIso ι := by
@@ -110,10 +118,11 @@ theorem isIso_of_injective_source {M I : C} [Injective M] {ι : M ⟶ I}
   have : IsSplitMono ι := .mk' ⟨Injective.factorThru (𝟙 M) ι, Injective.comp_factorThru _ _⟩
   exact hι.isIso_of_isSplitMono
 
-/-- **Rigidity of an injective envelope.** If `ι : M ⟶ I` and `ι' : M ⟶ I'` are
-essential monomorphisms with `I` injective, then any `h : I ⟶ I'` under `M` is an isomorphism.
-Only the source of `h` has to be injective; taking `ι' = ι` this says that an endomorphism of an
-injective envelope fixing `M` is automatically an isomorphism. -/
+/-- *Rigidity of an injective envelope.* If $`\iota : M \longrightarrow I` and
+$`\iota' : M \longrightarrow I'` are essential monomorphisms with {lean}`I` injective, then any
+$`h : I \longrightarrow I'` under {lean}`M` is an isomorphism. Only the source of {lean}`h` has to
+be injective; taking $`\iota' = \iota` this says that an endomorphism of an injective envelope
+fixing {lean}`M` is automatically an isomorphism. -/
 theorem isIso_of_comp_eq {M I I' : C} [Injective I] {ι : M ⟶ I} {ι' : M ⟶ I'}
     (hι : IsEssentialMono ι) (hι' : IsEssentialMono ι') {h : I ⟶ I'}
     (hh : ι ≫ h = ι') : IsIso h :=
@@ -124,7 +133,7 @@ theorem isIso_of_comp_eq {M I I' : C} [Injective I] {ι : M ⟶ I} {ι' : M ⟶ 
         rw [← hh, Category.assoc]
         exact mono_comp' hι.mono hg }
 
-/-- **The injective envelope is unique.** Two essential monomorphisms out of `M` into injective
+/-- *The injective envelope is unique.* Two essential monomorphisms out of {lean}`M` into injective
 objects are related by an isomorphism of their targets commuting with them. -/
 theorem exists_iso {M I I' : C} [Injective I] [Injective I'] {ι : M ⟶ I} {ι' : M ⟶ I'}
     (hι : IsEssentialMono ι) (hι' : IsEssentialMono ι') :
@@ -134,9 +143,9 @@ theorem exists_iso {M I I' : C} [Injective I] [Injective I'] {ι : M ⟶ I} {ι'
   have := hι.isIso_of_comp_eq hι' hcomp
   exact ⟨asIso (Injective.factorThru ι' ι), hcomp⟩
 
-/-- **The injective envelope is minimal.** Every monomorphism from `M` into an injective object
+/-- *The injective envelope is minimal.* Every monomorphism from {lean}`M` into an injective object
 extends along an injective envelope by a split monomorphism, so the envelope is a retract of every
-injective copresentation of `M`. -/
+injective copresentation of {lean}`M`. -/
 theorem exists_comp_eq_and_isSplitMono {M I : C} [Injective I] {ι : M ⟶ I}
     (hι : IsEssentialMono ι) {X : C} [Injective X] {f : M ⟶ X} (hf : Mono f) :
     ∃ g : I ⟶ X, ι ≫ g = f ∧ IsSplitMono g := by
@@ -162,7 +171,8 @@ theorem isEssentialMono_comp_isIso_iff {M I I' : C} (f : M ⟶ I) (e : I ⟶ I')
     fun h ↦ h.comp (isEssentialMono_of_isIso e)⟩
 
 open Limits in
-/-- If `f` is a kernel of `g`, then `kernel.ι g` is essential exactly when `f` is. -/
+/-- If {lean}`f` is a kernel of {lean}`g`, then {lean}`kernel.ι g` is essential exactly when
+{lean}`f` is. -/
 theorem _root_.CategoryTheory.Limits.IsLimit.isEssentialMono_kernel_ι_iff
     [HasZeroMorphisms C] {K I J : C} {f : K ⟶ I} {g : I ⟶ J} [HasKernel g]
     {w : f ≫ g = 0} (hf : IsLimit (KernelFork.ofι f w)) :
@@ -179,8 +189,8 @@ open Limits
 
 variable [HasZeroMorphisms C]
 
-/-- If `f = f'` and `g = g'`, then `cokernel.desc f g w` is an essential monomorphism exactly when
-`cokernel.desc f' g' w'` is. -/
+/-- If $`f = f'` and $`g = g'`, then {lean}`cokernel.desc f g w` is an essential monomorphism
+exactly when {lean}`cokernel.desc f' g' w'` is. -/
 theorem isEssentialMono_cokernelDesc_congr {A B D : C} {f f' : A ⟶ B} {g g' : B ⟶ D}
     [HasCokernel f] [HasCokernel f'] (hf : f = f') (hg : g = g') (w : f ≫ g = 0)
     (w' : f' ≫ g' = 0) :
@@ -209,7 +219,7 @@ theorem isEssentialMono_cokernelDesc_epi_comp_iff {A A' B D : C} (p : A' ⟶ A) 
 
 end Cokernel
 
-/-- **Equivalences preserve and reflect essential monomorphisms.** -/
+/-- *Equivalences preserve and reflect essential monomorphisms.* -/
 @[simp]
 theorem _root_.CategoryTheory.Functor.isEssentialMono_map_iff {D : Type*} [Category* D]
     (F : C ⥤ D) [F.IsEquivalence] {M I : C} (ι : M ⟶ I) :
@@ -228,9 +238,9 @@ theorem _root_.CategoryTheory.Functor.isEssentialMono_map_iff {D : Type*} [Categ
     exact mono_of_mono g e.inv
 
 open Limits in
-/-- **Equivalences preserve the essentiality of the map out of a cokernel**: for `w : f ≫ g = 0`,
-the map `cokernel (F.map f) ⟶ F.obj Z` induced by `F.map g` is an essential monomorphism exactly
-when `cokernel.desc f g w` is. -/
+/-- *Equivalences preserve the essentiality of the map out of a cokernel*: for $`w : f \gg g = 0`,
+the map {lean}`cokernel (F.map f) ⟶ F.obj Z` induced by {lean}`F.map g` is an essential monomorphism
+exactly when {lean}`cokernel.desc f g w` is. -/
 theorem _root_.CategoryTheory.Functor.isEssentialMono_cokernelDesc_map_iff {D : Type*}
     [Category* D] [HasZeroMorphisms C] [HasZeroMorphisms D] (F : C ⥤ D) [F.IsEquivalence]
     {A B Z : C} (f : A ⟶ B) [HasCokernel f] [HasCokernel (F.map f)] (g : B ⟶ Z) (w : f ≫ g = 0)

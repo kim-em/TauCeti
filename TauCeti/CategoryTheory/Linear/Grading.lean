@@ -9,14 +9,18 @@ public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.CategoryTheory.Preadditive.SingleObj
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal gradings of linear categories
 
-`TauCeti.HomGrading` equips the morphism modules of a linear category with internal
-integer gradings. Identities have degree zero and composition adds degrees. The underlying
-category retains all morphisms; `HomGrading.DegreeZero` selects the degree-zero morphisms.
-In particular, forgetting the grading and selecting degree zero are different operations.
+{forward}`TauCeti.HomGrading` equips the morphism modules of a linear category with internal integer
+gradings. Identities have degree zero and composition adds degrees. The underlying category retains
+all morphisms; {forward (full := TauCeti.HomGrading.DegreeZero)}`HomGrading.DegreeZero` selects the
+degree-zero morphisms. In particular, forgetting the grading and selecting degree zero are different
+operations.
 
 Degree-preserving functors restrict to the degree-zero categories, preserving additivity
 and linearity. A graded algebra gives a one-object example. These data also allow formal
@@ -34,7 +38,7 @@ universe v u v' u' w
 variable (k : Type w) [CommRing k] (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C]
 
 /-- Internal gradings of the morphism modules, compatible with identities and composition.
-The coefficient ring `k` acts in degree zero; additional graded coefficient actions can be
+The coefficient ring {lean}`k` acts in degree zero; additional graded coefficient actions can be
 specified on the same underlying morphism modules. -/
 @[ext]
 structure HomGrading where
@@ -131,7 +135,7 @@ instance : G.forget.Linear k where
 
 variable (k) in
 /-- A graded algebra, viewed as the internally graded one-object linear category.
-Composition in `SingleObj` is multiplication in reverse order. -/
+Composition in {name}`SingleObj` is multiplication in reverse order. -/
 noncomputable def singleObj {A : Type v} [Ring A] [Algebra k A]
     (𝒜 : ℤ → Submodule k A) [GradedAlgebra 𝒜] : HomGrading k (SingleObj A) where
   hom _ _ := InternalGrading.ofDecomposition 𝒜

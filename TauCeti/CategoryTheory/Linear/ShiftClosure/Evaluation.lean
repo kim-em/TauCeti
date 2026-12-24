@@ -8,26 +8,28 @@ module
 public import TauCeti.CategoryTheory.Linear.ShiftClosure.Basic
 public import Mathlib.CategoryTheory.Adjunction.Unique
 
+set_option doc.verso true
+
 /-!
 # Evaluating formal internal shifts
 
-In an internally graded linear category, a representation of `X{a}` is an object equipped
-with an isomorphism to `X` of degree `-a`, whose inverse has degree `a`. These isomorphisms
+In an internally graded linear category, a representation of $`X\{a\}` is an object equipped
+with an isomorphism to $`X` of degree $`-a`, whose inverse has degree $`a`. These isomorphisms
 live in the category of all morphisms, rather than its degree-zero subcategory.
 
 Chosen representations evaluate the formal shift closure in the degree-zero category.
-Conjugating a morphism of degree `a-b` by the two representing isomorphisms makes it have
+Conjugating a morphism of degree $`a-b` by the two representing isomorphisms makes it have
 degree zero. This gives a linear equivalence on hom spaces and a category equivalence
 with the degree-zero category, whose inverse is the inclusion at shift zero.
 Changing the chosen representations gives a canonical natural isomorphism, satisfying the
 identity and cocycle laws. A degree-preserving functor into a category with represented
 shifts therefore extends to the formal shift closure.
 
-The construction restricts Mathlib’s `CategoryTheory.Linear.homCongr` using
-`LinearEquiv.ofSubmodules`. Comparisons of choices use
-`CategoryTheory.Adjunction.leftAdjointUniq`.
+The construction restricts Mathlib’s {name}`CategoryTheory.Linear.homCongr` using
+{name}`LinearEquiv.ofSubmodules`. Comparisons of choices use
+{name}`CategoryTheory.Adjunction.leftAdjointUniq`.
 
-The sign convention is `(M{a})_d = M_(d-a)`, with unsigned composition throughout.
+The sign convention is $`(M\{a\})_d = M_{d-a}`, with unsigned composition throughout.
 -/
 
 public section
@@ -42,10 +44,10 @@ variable {k : Type w} [CommRing k]
   {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
   (G : HomGrading k C)
 
-/-- A representation of an internal shift. The comparison lowers degree by `a`, and its
-inverse raises degree by `a`; neither map is required to have degree zero. -/
+/-- A representation of an internal shift. The comparison lowers degree by {lean}`a`, and its
+inverse raises degree by {lean}`a`; neither map is required to have degree zero. -/
 structure ShiftRepresentation (X : C) (a : ℤ) where
-  /-- The object representing `X{a}`. -/
+  /-- The object representing $`X\{a\}`. -/
   obj : C
   /-- The comparison in the category of all morphisms. -/
   iso : obj ≅ X

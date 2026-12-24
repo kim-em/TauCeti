@@ -7,27 +7,31 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 public import TauCeti.CategoryTheory.GrothendieckGroup.EulerCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating classes of a homological functor
 
-Let `F : C ⥤ A` be a homological functor from a pretriangulated category to an essentially small
-abelian category, equipped with a shift sequence, so that `F.shift n` is its cohomology in degree
-`n`. For an object `X` with cohomology in only finitely many degrees, the alternating class
-`∑ₙ (-1)ⁿ [Fⁿ X]` in abelian `K₀` does not depend on the finite range of summation, and it is
-additive on distinguished triangles whose vertices have cohomology in only finitely many degrees.
+Let $`F \colon C \to A` be a homological functor from a pretriangulated category to an essentially
+small abelian category, equipped with a shift sequence, so that $`F^n` is its cohomology in degree
+$`n`. For an object $`X` with cohomology in only finitely many degrees, the alternating class
+$`\sum_n (-1)^n [F^n X]` in abelian $`K_0` does not depend on the finite range of summation, and it
+is additive on distinguished triangles whose vertices have cohomology in only finitely many degrees.
 
-This is the triangle additivity behind the comparisons of triangulated `K₀` with abelian `K₀`
+This is the triangle additivity behind the comparisons of triangulated $`K_0` with abelian $`K_0`
 through cohomology: the cohomology of the bounded derived category
-(`TauCeti.AbelianK0.boundedDerivedK0Equiv`) and the heart-valued cohomology of a bounded
-t-structure (`CategoryTheory.Triangulated.TStructure.heartK0Equiv`).
+({name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Derived.Basic")}`TauCeti.AbelianK0.boundedDerivedK0Equiv`)
+and the heart-valued cohomology of a bounded t-structure
+({name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Heart")}`CategoryTheory.Triangulated.TStructure.heartK0Equiv`).
 
 ## Main results
 
-* `TauCeti.AbelianK0.sum_negOnePow_of_shift_obj_eq_of_isZero`: enlarging the finite set of degrees
-  beyond the support of the cohomology does not change the alternating class.
-* `TauCeti.AbelianK0.sum_negOnePow_of_shift_obj_of_distTriang`: the alternating class of the
-  cohomology is additive on distinguished triangles.
+* {forward}`TauCeti.AbelianK0.sum_negOnePow_of_shift_obj_eq_of_isZero`: enlarging the finite set of
+  degrees beyond the support of the cohomology does not change the alternating class.
+* {forward}`TauCeti.AbelianK0.sum_negOnePow_of_shift_obj_of_distTriang`: the alternating class of
+  the cohomology is additive on distinguished triangles.
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace AbelianK0
 
 variable [HasShift C ℤ] (F : C ⥤ A) [F.ShiftSequence ℤ]
 
-/-- Enlarging a finite range of degrees beyond the support of the cohomology `F.shift n` of an
+/-- Enlarging a finite range of degrees beyond the support of the cohomology $`F^n` of an
 object does not change the alternating class of its cohomology. -/
 theorem sum_negOnePow_of_shift_obj_eq_of_isZero (X : C) {s t : Finset ℤ}
     (hs : ∀ n ∉ s, IsZero ((F.shift n).obj X)) (ht : ∀ n ∉ t, IsZero ((F.shift n).obj X)) :
@@ -57,8 +61,9 @@ theorem sum_negOnePow_of_shift_obj_eq_of_isZero (X : C) {s t : Finset ℤ}
 variable [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
   [Pretriangulated C] [F.IsHomological]
 
-/-- The degree-`n` relation behind additivity on a distinguished triangle: cutting the long exact
-cohomology sequence at the kernels of `Fⁿ(T.mor₁)` and `Fⁿ⁺¹(T.mor₁)`. -/
+/-- The degree-{lean}`n` relation behind additivity on a distinguished triangle: cutting the long
+exact cohomology sequence at the kernels of $`F^n(\operatorname{mor}_1)` and
+$`F^{n+1}(\operatorname{mor}_1)`. -/
 private lemma of_shift_obj₁_add_of_shift_obj₃ {T : Triangle C} (hT : T ∈ distTriang C) (n : ℤ) :
     of ((F.shift n).obj T.obj₁) + of ((F.shift n).obj T.obj₃) =
       of ((F.shift n).obj T.obj₂) +
@@ -70,10 +75,12 @@ private lemma of_shift_obj₁_add_of_shift_obj₃ {T : Triangle C} (hT : T ∈ d
   rw [← h₁, ← h₂, ← h₃]
   abel
 
-/-- **The alternating class of the cohomology is additive on distinguished triangles.** For a
-homological functor `F` with a shift sequence, a distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` and
-finite sets `s₁`, `s₂`, `s₃` of degrees outside which the cohomology of `X`, `Y` and `Z` vanishes,
-`∑ n ∈ s₂, (-1)ⁿ [Fⁿ Y] = ∑ n ∈ s₁, (-1)ⁿ [Fⁿ X] + ∑ n ∈ s₃, (-1)ⁿ [Fⁿ Z]` in abelian `K₀`. -/
+/-- *The alternating class of the cohomology is additive on distinguished triangles.* For a
+homological functor {lean}`F` with a shift sequence, a distinguished triangle
+$`X \to Y \to Z \to X[1]` and finite sets {lean}`s₁`, {lean}`s₂`, {lean}`s₃` of degrees outside
+which the cohomology of $`X`, $`Y` and $`Z` vanishes,
+$`\sum_{n \in s_2} (-1)^n [F^n Y] = \sum_{n \in s_1} (-1)^n [F^n X] + \sum_{n \in s_3} (-1)^n [F^n Z]`
+in abelian $`K_0`. -/
 theorem sum_negOnePow_of_shift_obj_of_distTriang {T : Triangle C} (hT : T ∈ distTriang C)
     {s₁ s₂ s₃ : Finset ℤ} (h₁ : ∀ n ∉ s₁, IsZero ((F.shift n).obj T.obj₁))
     (h₂ : ∀ n ∉ s₂, IsZero ((F.shift n).obj T.obj₂))

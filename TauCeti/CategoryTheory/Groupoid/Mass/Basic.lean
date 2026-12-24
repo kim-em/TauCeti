@@ -19,49 +19,56 @@ import TauCeti.CategoryTheory.Aut.Basic
 import TauCeti.CategoryTheory.IsomorphismClasses
 import TauCeti.CategoryTheory.Products.Basic
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of a groupoid
 
-The **mass** of a category `C` (the groupoid cardinality of its core) is the rational number
+The *mass* of a category $`C` (the groupoid cardinality of its core) is the rational number
 
-  `mass C = ∑_{[x]} 1 / #Aut x`,
+  $`\operatorname{mass}(C) = \sum_{[x]} 1 / \#\operatorname{Aut}(x)`,
 
 the sum running over the isomorphism classes of objects. It is the weighted count of a groupoid in
 which every object is counted with the inverse of the order of its automorphism group. The weighted
 number of rational points of a stack over a finite field is the mass of its groupoid of points.
 
-The summand is a function of the isomorphism class because an isomorphism `x ≅ y` conjugates
-`Aut x` onto `Aut y` (`CategoryTheory.Aut.autMulEquivOfIso`). The definition uses `finsum` and
-`Nat.card`, so no finiteness is required to state it: an object with infinitely many
-automorphisms contributes `0`, and when infinitely many classes have finite automorphism groups
-(so the sum has infinite support) the mass is `0` by convention. Theorems that need finiteness take
-it as a hypothesis.
+The summand is a function of the isomorphism class because an isomorphism $`x \cong y` conjugates
+$`\operatorname{Aut} x` onto $`\operatorname{Aut} y` ({name}`CategoryTheory.Aut.autMulEquivOfIso`).
+The definition uses {name}`finsum` and {name}`Nat.card`, so no finiteness is required to state it:
+an object with infinitely many automorphisms contributes $`0`, and when infinitely many classes have
+finite automorphism groups (so the sum has infinite support) the mass is $`0` by convention.
+Theorems that need finiteness take it as a hypothesis.
 
 ## Main declarations
 
-* `TauCeti.groupoidMass`: the mass of a category.
-* `TauCeti.groupoidMass_eq_finsum`: the mass is the sum of `1 / #Aut (s i)` over any family `s`
-  of objects meeting every isomorphism class exactly once.
-* `CategoryTheory.Equivalence.groupoidMass_eq`: equivalent categories have the same mass.
-* `TauCeti.groupoidMass_discrete`: a discrete category has mass equal to its number of objects.
-* `TauCeti.groupoidMass_singleObj`: the single-object groupoid of a group `G` has mass `1 / #G`.
-* `TauCeti.groupoidMass_prod`: masses multiply under products, with no finiteness hypotheses.
-* `TauCeti.groupoidMass_sum`: masses add under disjoint unions of categories with finitely many
-  isomorphism classes.
-* `TauCeti.groupoidMass_actionCategory`: for a finite group `G` acting on a type `Y`,
-  the action groupoid has mass `#Y / #G`, whether or not the action is free.
-* `TauCeti.groupoidMass_eq_finsum_of_orbits`: the mass of a category whose isomorphism classes
-  are the orbits of groups `G i` on finite types `X i`, with the stabilizers as automorphism
-  groups, is `∑_i #X i / #G i`.
-* `TauCeti.groupoidMass_nonneg`: masses are nonnegative.
+* {forward}`TauCeti.groupoidMass`: the mass of a category.
+* {forward}`TauCeti.groupoidMass_eq_finsum`: the mass is the sum of
+  $`1 / \#\operatorname{Aut}(s(i))` over any family $`s` of objects meeting every isomorphism class
+  exactly once.
+* {forward}`CategoryTheory.Equivalence.groupoidMass_eq`: equivalent categories have the same mass.
+* {forward}`TauCeti.groupoidMass_discrete`: a discrete category has mass equal to its number of
+  objects.
+* {forward}`TauCeti.groupoidMass_singleObj`: the single-object groupoid of a group $`G` has mass
+  $`1 / \#G`.
+* {forward}`TauCeti.groupoidMass_prod`: masses multiply under products, with no finiteness
+  hypotheses.
+* {forward}`TauCeti.groupoidMass_sum`: masses add under disjoint unions of categories with finitely
+  many isomorphism classes.
+* {forward}`TauCeti.groupoidMass_actionCategory`: for a finite group $`G` acting on a type $`Y`,
+  the action groupoid has mass $`\#Y / \#G`, whether or not the action is free.
+* {forward}`TauCeti.groupoidMass_eq_finsum_of_orbits`: the mass of a category whose isomorphism
+  classes are the orbits of groups $`G(i)` on finite types $`X(i)`, with the stabilizers as
+  automorphism groups, is $`\sum_i \#X(i) / \#G(i)`.
+* {forward}`TauCeti.groupoidMass_nonneg`: masses are nonnegative.
 
 ## References
 
 * J. Bergström, C. Faber, S. Payne, *Polynomial point counts and odd cohomology vanishing on
   moduli spaces of stable curves*, Ann. of Math. (2) 199 (2024), §1, the weighted count
   preceding Proposition 1.3.
-* J. C. Baez, J. Dolan, *From finite sets to Feynman diagrams*, in Mathematics Unlimited — 2001
+* J. C. Baez, J. Dolan, _From finite sets to Feynman diagrams_, in Mathematics Unlimited — 2001
   and Beyond, Springer (2001), for groupoid cardinality.
 -/
 
@@ -75,13 +82,14 @@ namespace TauCeti
 
 variable (C : Type u₁) [Category.{v₁} C]
 
-/-- The **mass** of a category: the sum, over the isomorphism classes of objects, of the inverse
+/-- The *mass* of a category: the sum, over the isomorphism classes of objects, of the inverse
 of the order of the automorphism group of a representative.
 
-When `C` has finitely many isomorphism classes and finite automorphism groups this is the
-groupoid cardinality `∑_{[x]} 1 / #Aut x`. Without these finiteness conditions it is a junk value:
-an object with an infinite automorphism group contributes `0`, and the mass is `0` when infinitely
-many isomorphism classes have finite automorphism groups (the sum has infinite support). -/
+When {lean}`C` has finitely many isomorphism classes and finite automorphism groups this is the
+groupoid cardinality $`\sum_{[x]} 1 / \#\operatorname{Aut}(x)`. Without these finiteness conditions
+it is a junk value: an object with an infinite automorphism group contributes $`0`, and the mass is
+$`0` when infinitely many isomorphism classes have finite automorphism groups (the sum has infinite
+support). -/
 noncomputable def groupoidMass : ℚ :=
   ∑ᶠ c : _root_.Quotient (isIsomorphicSetoid C),
     Quotient.lift (s := isIsomorphicSetoid C) (fun x => ((Nat.card (Aut x) : ℚ))⁻¹)
@@ -89,16 +97,16 @@ noncomputable def groupoidMass : ℚ :=
 
 variable {C}
 
-/-- The mass is the sum of `1 / #Aut (s i)` over any family `s` of objects which meets every
-isomorphism class exactly once. -/
+/-- The mass is the sum of $`1 / \#\operatorname{Aut}(s(i))` over any family {lean}`s` of objects
+which meets every isomorphism class exactly once. -/
 theorem groupoidMass_eq_finsum {ι : Type*} (s : ι → C)
     (hs : Bijective fun i => (⟦s i⟧ : _root_.Quotient (isIsomorphicSetoid C))) :
     groupoidMass C = ∑ᶠ i, ((Nat.card (Aut (s i)) : ℚ))⁻¹ := by
   rw [groupoidMass, ← finsum_comp_equiv (Equiv.ofBijective _ hs)]
   simp only [Equiv.ofBijective_apply, Quotient.lift_mk]
 
-/-- The mass is the sum of `1 / #Aut x` over chosen representatives `x` of the isomorphism
-classes. -/
+/-- The mass is the sum of $`1 / \#\operatorname{Aut}(x)` over chosen representatives $`x` of the
+isomorphism classes. -/
 theorem groupoidMass_eq_finsum_out :
     groupoidMass C = ∑ᶠ c : _root_.Quotient (isIsomorphicSetoid C),
       ((Nat.card (Aut c.out) : ℚ))⁻¹ :=
@@ -133,7 +141,7 @@ end CategoryTheory.Equivalence
 namespace TauCeti
 
 /-- A discrete category has mass equal to its number of objects. With the junk value conventions
-of `groupoidMass` and `Nat.card`, both sides vanish for an infinite type. -/
+of {name}`groupoidMass` and {name}`Nat.card`, both sides vanish for an infinite type. -/
 @[simp]
 theorem groupoidMass_discrete (α : Type u₁) : groupoidMass (Discrete α) = Nat.card α := by
   have hs : Bijective fun a : α =>
@@ -150,8 +158,8 @@ theorem groupoidMass_discrete (α : Type u₁) : groupoidMass (Discrete α) = Na
   · rw [finsum_of_infinite_support (by rw [support_const one_ne_zero]; exact Set.infinite_univ),
       Nat.card_eq_zero_of_infinite (α := α), Nat.cast_zero]
 
-/-- The single-object category of a monoid `M` has mass `1 / #Mˣ`: its one object has
-automorphism group the units of `M`. -/
+/-- The single-object category of a monoid {lean}`M` has mass $`1 / \#M^\times`: its one object has
+automorphism group the units of {lean}`M`. -/
 theorem groupoidMass_singleObj_units (M : Type u₁) [Monoid M] :
     groupoidMass (SingleObj M) = ((Nat.card Mˣ : ℚ))⁻¹ := by
   have hs : Bijective fun _ : Unit =>
@@ -159,7 +167,7 @@ theorem groupoidMass_singleObj_units (M : Type u₁) [Monoid M] :
     ⟨fun _ _ _ => rfl, fun c => Quotient.inductionOn c fun _ => ⟨(), rfl⟩⟩
   rw [groupoidMass_eq_finsum _ hs, finsum_unique, Nat.card_congr (Units.toAut M).toEquiv.symm]
 
-/-- The single-object groupoid of a group `G` has mass `1 / #G`. -/
+/-- The single-object groupoid of a group {lean}`G` has mass $`1 / \#G`. -/
 @[simp]
 theorem groupoidMass_singleObj (G : Type u₁) [Group G] :
     groupoidMass (SingleObj G) = ((Nat.card G : ℚ))⁻¹ := by
@@ -169,7 +177,7 @@ variable (C : Type u₁) [Category.{v₁} C] (D : Type u₂) [Category.{v₂} D]
 
 /-- The mass of a product of two categories is the product of their masses. No finiteness is
 needed: when one factor's sum has infinite support and the other's is nonempty, so does the sum
-for the product, and both sides are `0`. -/
+for the product, and both sides are $`0`. -/
 @[simp]
 theorem groupoidMass_prod : groupoidMass (C × D) = groupoidMass C * groupoidMass D := by
   have hs : Bijective fun p : _root_.Quotient (isIsomorphicSetoid C) ×
@@ -200,11 +208,11 @@ theorem groupoidMass_sum [Finite (_root_.Quotient (isIsomorphicSetoid C))]
   · exact finsum_congr fun b => congrArg (fun n : ℕ => (n : ℚ)⁻¹)
       ((Sum.fullyFaithfulInr C D).natCard_aut_obj b.out)
 
-/-- **Orbit–stabilizer for masses.** For a finite group `G` acting on a type `Y`, the action
-groupoid `G ⋉ Y` has mass `#Y / #G`. The action need not be free: the orbit of a point
-with stabilizer `H` is one isomorphism class, contributing `1 / #H`, and it has `#G / #H` points.
-When `Y` is infinite there are infinitely many orbits, and both sides are `0` by the junk value
-conventions of `groupoidMass` and `Nat.card`. -/
+/-- *Orbit–stabilizer for masses.* For a finite group {lean}`G` acting on a type {lean}`Y`, the
+action groupoid $`G \ltimes Y` has mass $`\#Y / \#G`. The action need not be free: the orbit of a
+point with stabilizer $`H` is one isomorphism class, contributing $`1 / \#H`, and it has
+$`\#G / \#H` points. When {lean}`Y` is infinite there are infinitely many orbits, and both sides are
+$`0` by the junk value conventions of {name}`groupoidMass` and {name}`Nat.card`. -/
 theorem groupoidMass_actionCategory (G : Type u₁) (Y : Type u₂) [Group G] [MulAction G Y]
     [Finite G] : groupoidMass (ActionCategory G Y) = Nat.card Y / Nat.card G := by
   have hs : Bijective fun ω : MulAction.orbitRel.Quotient G Y =>
@@ -237,10 +245,11 @@ theorem groupoidMass_actionCategory (G : Type u₁) (Y : Type u₂) [Group G] [M
       (Nat.cast_ne_zero.mpr Nat.card_pos.ne')
 
 open MulAction in
-/-- **Masses from orbits.** Suppose that the isomorphism classes of a category `D` are the objects
-`s (i, ω)`, each met once, for `i` in a finite type and `ω` an orbit of a group `G i` acting on a
-finite type `X i`, and that `s (i, ω)` has as many automorphisms as a point of `ω` has stabilizing
-elements. Then by orbit–stabilizer the mass of `D` is `∑_i #X i / #G i`. -/
+/-- *Masses from orbits.* Suppose that the isomorphism classes of a category {lean}`D` are the
+objects $`s (i, \omega)`, each met once, for $`i` in a finite type and $`\omega` an orbit of a group
+$`G(i)` acting on a finite type $`X(i)`, and that $`s (i, \omega)` has as many automorphisms as a
+point of $`\omega` has stabilizing elements. Then by orbit–stabilizer the mass of {lean}`D` is
+$`\sum_i \#X(i) / \#G(i)`. -/
 theorem groupoidMass_eq_finsum_of_orbits {D : Type u₂} [Category.{v₂} D] {ι : Type*} [Finite ι]
     {G X : ι → Type*} [∀ i, Group (G i)] [∀ i, MulAction (G i) (X i)] [∀ i, Finite (X i)]
     (s : (Σ i, orbitRel.Quotient (G i) (X i)) → D)

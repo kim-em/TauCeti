@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Graded.ComposableWords
 public import TauCeti.LinearAlgebra.TensorCoalgebra.Brace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braces on composable paths
@@ -16,15 +19,16 @@ morphism module. The tensor-word brace restricts to these submodules: inserting 
 a composable block preserves the endpoints, and every insertion into a non-composable word
 vanishes after the outer operation. This also makes them closed under the Gerstenhaber bracket.
 
-`WordPathCochain.component` evaluates a cochain on a path, with output in the Hom module between
-its endpoints. The homogeneous evaluation formula for a brace retains the exact Koszul prefix
-sign, including a possible shift of the grading. No equality transports between Hom modules are
-part of this interface. These constructions supply the pathwise operations used in Hochschild
-cochains of an A-infinity category.
+{forward (full := TauCeti.GradedLinearQuiver.WordPathCochain.component)}`WordPathCochain.component`
+evaluates a cochain on a path, with output in the Hom module between its endpoints. The homogeneous
+evaluation formula for a brace retains the exact Koszul prefix sign, including a possible shift of
+the grading. No equality transports between Hom modules are part of this interface. These
+constructions supply the pathwise operations used in Hochschild cochains of an A-infinity category.
 
 The brace and its signs are those of Getzler--Jones, *A-infinity algebras and the cyclic bar
-complex*, Sections 1--2; the path convention follows Keller, *Introduction to A-infinity
-algebras and modules*, Section 7. We restrict `ReducedTensorWords.brace`, rather than introducing
+complex*, Sections 1--2; the path convention follows Keller, *Introduction to A-infinity algebras
+and modules*, Section 7. We restrict
+{name (full := TauCeti.ReducedTensorWords.brace)}`ReducedTensorWords.brace`, rather than introducing
 a second substitution or sign calculus.
 -/
 
@@ -67,7 +71,7 @@ theorem gerstenhaberBracket_mem_wordPathCochains
   exact (wordPathCochains id).sub_mem (hF.comp_gradedCoderiv hG c q)
     ((wordPathCochains id).smul_mem _ (hG.comp_gradedCoderiv hF c p))
 
-/-- A path-compatible Taylor map along `φ`, viewed as an element of its cochain module. -/
+/-- A path-compatible Taylor map along {lean}`φ`, viewed as an element of its cochain module. -/
 abbrev WordPathCochain (φ : C → D) : Type (max u u' v v' w) :=
   ↥(wordPathCochains (R := R) φ)
 
@@ -152,8 +156,8 @@ theorem coe_brace (c q : ℤ) (F G : WordPathCochain (R := R) (id : C → C)) :
     (brace c q F G).val = ReducedTensorWords.brace ((totalGrading R C).shift c) F G q := by
   simp [brace]
 
-/-- On a homogeneous path, insertion after `r` inputs has sign
-`(-1)^(q * ((d₀-c) + ⋯ + (dᵣ₋₁-c)))`. Thus `c = 1` uses suspended input degrees.
+/-- On a homogeneous path, insertion after $`r` inputs has sign
+$`(-1)^{q \cdot ((d_0-c) + \cdots + (d_{r-1}-c))}`. Thus $`c = 1` uses suspended input degrees.
 All sums are finite even when the cochains have infinitely many nonzero Taylor components. -/
 theorem component_brace (c q : ℤ) (F G : WordPathCochain (R := R) (id : C → C))
     {n : ℕ} (hn : 0 < n) (X : Fin (n + 1) → C) (d : Fin n → ℤ)

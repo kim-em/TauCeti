@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preserving the coproducts that exist
 
-A functor preserves the colimit of a diagram that has no colimit, because there is no colimit
-cocone to preserve. So a functor preserves all colimits of shape `Discrete J` as soon as it
-preserves the coproducts of shape `J` that exist. This reduces a proof of coproduct preservation
-to the case of an existing coproduct, where its cofan and the comparison map are available.
+A functor preserves the colimit of a diagram that has no colimit, because there is no colimit cocone
+to preserve. So a functor preserves all colimits of shape
+{forward_lean (ns := CategoryTheory.Limits)}`Discrete J` as soon as it preserves the coproducts of
+shape $`J` that exist. This reduces a proof of coproduct preservation to the case of an existing
+coproduct, where its cofan and the comparison map are available.
 
 ## Main results
 
-* `CategoryTheory.Limits.preservesColimitsOfShape_discrete_of_hasCoproduct`: a functor that
-  preserves every existing coproduct of shape `J` preserves all colimits of shape `Discrete J`.
+* {forward}`CategoryTheory.Limits.preservesColimitsOfShape_discrete_of_hasCoproduct`: a functor that
+  preserves every existing coproduct of shape $`J` preserves all colimits of shape
+  {forward_lean (ns := CategoryTheory.Limits)}`Discrete J`.
 -/
 
 public section
@@ -27,8 +32,8 @@ universe w v v' u u'
 
 namespace CategoryTheory.Limits
 
-/-- A functor preserves all coproducts of shape `Discrete J` once it preserves those that exist:
-a missing coproduct has no colimit cocone to preserve. -/
+/-- A functor preserves all coproducts of shape {lean}`Discrete J` once it preserves those that
+exist: a missing coproduct has no colimit cocone to preserve. -/
 lemma preservesColimitsOfShape_discrete_of_hasCoproduct {C : Type u'} [Category.{v'} C]
     {D : Type u} [Category.{v} D] {J : Type w} (F : C ⥤ D)
     (h : ∀ X : J → C, HasCoproduct X → PreservesColimit (Discrete.functor X) F) :

@@ -7,35 +7,40 @@ module
 
 public import TauCeti.CategoryTheory.GrothendieckGroup.Presentation
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoid of isomorphism classes under the binary biproduct
 
-For an essentially small category `C` with zero morphisms, a zero object and binary biproducts,
-the small type `TauCeti.ObjectCode C` of codes for the isomorphism classes of objects carries an
-additive commutative monoid structure: the sum of two classes is the class of the biproduct of
+For an essentially small category $`C` with zero morphisms, a zero object and binary biproducts, the
+small type {name}`TauCeti.ObjectCode` $`C` of codes for the isomorphism classes of objects carries
+an additive commutative monoid structure: the sum of two classes is the class of the biproduct of
 representatives, and the neutral element is the class of the zero object.
 
 Representatives are chosen internally to define addition, through
-`Function.surjInv TauCeti.objectCode_surjective`, but they never escape:
-`TauCeti.objectCode_biprod` computes the sum on the codes of actual objects, and the monoid laws
-are transported from `biprod.associator`, `biprod.braiding` and the two zero-summand isomorphisms
-of Mathlib.
+{name}`Function.surjInv` applied to {name}`TauCeti.objectCode_surjective`, but they never escape:
+{forward}`TauCeti.objectCode_biprod` computes the sum on the codes of actual objects, and the monoid
+laws are transported from
+{name (full := CategoryTheory.Limits.biprod.associator)}`biprod.associator`,
+{name (full := CategoryTheory.Limits.biprod.braiding)}`biprod.braiding` and the two zero-summand
+isomorphisms of Mathlib.
 
 ## Main definitions
 
-* the `AddCommMonoid (TauCeti.ObjectCode C)` instance.
+* the {name}`AddCommMonoid` ({name}`TauCeti.ObjectCode` $`C`) instance.
 
 ## Main results
 
-* `TauCeti.objectCode_biprod` and `TauCeti.objectCode_zero`: the code of a binary biproduct is the
-  sum of the codes, and the code of the zero object is the neutral element.
+* {forward}`TauCeti.objectCode_biprod` and {forward}`TauCeti.objectCode_zero`: the code of a binary
+  biproduct is the sum of the codes, and the code of the zero object is the neutral element.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 5,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 5,
   where the monoid of isomorphism classes of objects under the biproduct is the starting point of
-  the group-completion description of split `K₀`.
+  the group-completion description of split $`K_0`.
 -/
 
 public section

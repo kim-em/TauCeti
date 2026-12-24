@@ -8,21 +8,25 @@ module
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
 public import Mathlib.CategoryTheory.Preadditive.SingleObj
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Karoubi envelope of a commutative ring as a one-object category
 
-For a commutative monoid `M`, the endomorphisms of each object of the Karoubi envelope of the
-one-object category `SingleObj M` commute, since they are elements of `M`. If the endomorphisms
-of `P ⊞ P` commute, then `P = 0`
-(`CategoryTheory.Limits.isZero_of_hasBinaryBiproduct_of_comp_comm`). So for a commutative ring
-`A`, no object of the Karoubi envelope of `SingleObj A` with nonzero idempotent has a biproduct
-with itself.
+For a commutative monoid $`M`, the endomorphisms of each object of the Karoubi envelope of the
+one-object category {forward_lean (ns := CategoryTheory.Idempotents.Karoubi)}`SingleObj M` commute,
+since they are elements of $`M`. If the endomorphisms of $`P \boxplus P` commute, then $`P = 0`
+({name}`CategoryTheory.Limits.isZero_of_hasBinaryBiproduct_of_comp_comm`). So for a commutative ring
+$`A`, no object of the Karoubi envelope of
+{forward_lean (ns := CategoryTheory.Idempotents.Karoubi)}`SingleObj A` with nonzero idempotent has a
+biproduct with itself.
 
 ## Main results
 
-* `CategoryTheory.Idempotents.Karoubi.singleObj_comp_comm`.
-* `CategoryTheory.Idempotents.Karoubi.singleObj_not_hasBinaryBiproduct`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.singleObj_comp_comm`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.singleObj_not_hasBinaryBiproduct`.
 -/
 
 public section
@@ -35,7 +39,7 @@ universe u
 
 namespace Idempotents.Karoubi
 
-/-- **Endomorphisms in the Karoubi envelope of a commutative monoid commute.** -/
+/-- *Endomorphisms in the Karoubi envelope of a commutative monoid commute.* -/
 theorem singleObj_comp_comm {M : Type u} [CommMonoid M] {P : Karoubi (SingleObj M)}
     (f g : P ⟶ P) : f ≫ g = g ≫ f :=
   Karoubi.hom_ext _ _ (by simp only [Karoubi.comp_f, SingleObj.comp_as_mul, mul_comm])

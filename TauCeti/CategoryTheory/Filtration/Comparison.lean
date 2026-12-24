@@ -14,41 +14,45 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 import Mathlib.CategoryTheory.Abelian.Refinements
 import Mathlib.CategoryTheory.Filtered.Connected
 import Mathlib.CategoryTheory.Limits.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded pieces detect isomorphisms of complete filtrations
 
 A morphism of finitely filtered objects that is an isomorphism on every graded piece is an
-isomorphism (`CategoryTheory.FilteredObject.isIso_of_isIso_gr`). This file proves the same for
+isomorphism ({name}`CategoryTheory.FilteredObject.isIso_of_isIso_gr`). This file proves the same for
 decreasing filtrations that are exhaustive and complete but need not be finite, in an abelian
 category with exact sequential colimits
-(`CategoryTheory.FilteredObject.isIso_of_isIso_gr_of_isComplete`). This is the step from graded
-pieces to abutments in the comparison theorem for strongly converging spectral sequences.
+({forward}`CategoryTheory.FilteredObject.isIso_of_isIso_gr_of_isComplete`). This is the step from
+graded pieces to abutments in the comparison theorem for strongly converging spectral sequences.
 
-The argument passes twice to the limit. First, for each `q`, the morphism
-`X / F^q ⟶ Y / G^q` induced on quotients is an isomorphism: descending induction handles each
-step `F^p` with `p ≤ q`, and exhaustiveness passes to their union. Surjectivity needs only that
-the target filtration is exhaustive. Injectivity needs the exactness of sequential colimits: under
-it, the underlying object of an exhaustive filtration is the colimit of its steps
-(`CategoryTheory.FilteredObject.IsExhaustive.isColimit`), and kernels can be compared on each step
-(`CategoryTheory.Limits.IsColimit.comp_eq_zero_of_comp_eq_zero`). Second, completeness presents
-`X` and `Y` as the limits of the quotients `X / F^q` and `Y / G^q`.
+The argument passes twice to the limit. First, for each $`q`, the morphism
+$`X / F^q \longrightarrow Y / G^q` induced on quotients is an isomorphism: descending induction
+handles each step $`F^p` with $`p \le q`, and exhaustiveness passes to their union. Surjectivity
+needs only that the target filtration is exhaustive. Injectivity needs the exactness of sequential
+colimits: under it, the underlying object of an exhaustive filtration is the colimit of its steps
+({forward}`CategoryTheory.FilteredObject.IsExhaustive.isColimit`), and kernels can be compared on
+each step ({name}`CategoryTheory.Limits.IsColimit.comp_eq_zero_of_comp_eq_zero`). Second,
+completeness presents $`X` and $`Y` as the limits of the quotients $`X / F^q` and $`Y / G^q`.
 
-Completeness cannot be dropped: the inclusion `ℤ ⟶ ℤ_ℓ`, both filtered `ℓ`-adically, is an
-isomorphism on every graded piece, and `ℤ` is not complete.
+Completeness cannot be dropped: the inclusion
+$`\mathbb{Z} \longrightarrow \mathbb{Z}_{\mathcal{l}}`, both filtered $`\mathcal{l}`-adically, is an
+isomorphism on every graded piece, and $`\mathbb{Z}` is not complete.
 
 ## Main results
 
-* `CategoryTheory.FilteredObject.isExhaustive_iff_nonempty_isColimit`: when colimits of shape `I`
-  are exact, a filtration indexed by a connected category `I` is exhaustive exactly when its
-  underlying object is the colimit of its steps.
-* `CategoryTheory.FilteredObject.isIso_of_isIso_gr_of_isComplete`: a morphism of exhaustive and
-  complete decreasing filtrations which is an isomorphism on every graded piece is an isomorphism
-  of filtered objects.
+* {forward}`CategoryTheory.FilteredObject.isExhaustive_iff_nonempty_isColimit`: when colimits of
+  shape $`I` are exact, a filtration indexed by a connected category $`I` is exhaustive exactly when
+  its underlying object is the colimit of its steps.
+* {forward}`CategoryTheory.FilteredObject.isIso_of_isIso_gr_of_isComplete`: a morphism of exhaustive
+  and complete decreasing filtrations which is an isomorphism on every graded piece is an
+  isomorphism of filtered objects.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press, 1994,
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press, 1994,
   Theorem 5.2.12 (Comparison Theorem) and its proof.
 -/
 
@@ -64,8 +68,8 @@ section Colimit
 
 variable {I : Type*} [Category* I] (F : FilteredObject C I)
 
-/-- If colimits of shape `I` are exact, the underlying object of an exhaustive filtration indexed
-by a connected category `I` is the colimit of its steps. -/
+/-- If colimits of shape {lean}`I` are exact, the underlying object of an exhaustive filtration
+indexed by a connected category {lean}`I` is the colimit of its steps. -/
 noncomputable def IsExhaustive.isColimit [Abelian C] [IsConnected I] [HasColimitsOfShape I C]
     [HasExactColimitsOfShape I C] {F : FilteredObject C I} (hF : F.IsExhaustive) :
     IsColimit (Cocone.mk F.X F.filtration.ι) :=
@@ -83,8 +87,8 @@ noncomputable def IsExhaustive.isColimit [Abelian C] [IsConnected I] [HasColimit
         (F.mk_stepι i).symm.le.trans (Subobject.mk_le_mk_of_comm (colimit.ι _ i) (hfac i))
   IsColimit.ofPointIso P
 
-/-- If colimits of shape `I` are exact, a filtration indexed by a connected category `I` is
-exhaustive exactly when its underlying object is the colimit of its steps. -/
+/-- If colimits of shape {lean}`I` are exact, a filtration indexed by a connected category {lean}`I`
+is exhaustive exactly when its underlying object is the colimit of its steps. -/
 theorem isExhaustive_iff_nonempty_isColimit [Abelian C] [IsConnected I] [HasColimitsOfShape I C]
     [HasExactColimitsOfShape I C] :
     F.IsExhaustive ↔ Nonempty (IsColimit (Cocone.mk F.X F.filtration.ι)) :=
@@ -96,9 +100,9 @@ section Decreasing
 
 variable [Abelian C] {F G : FilteredObject C ℤᵒᵖ} (φ : F ⟶ G)
 
-/-- Descending induction towards `q` with steps from `p + 1` to `p`, the indices of the inclusion
-`F^{p+1} ⟶ F^p` whose cokernel is `gr^p`: a property of integers which holds at every `p ≥ q`, and
-at `p < q` whenever it holds at `p + 1`, holds everywhere. -/
+/-- Descending induction towards {lean}`q` with steps from $`p + 1` to {lean}`p`, the indices of the
+inclusion $`F^{p+1} \longrightarrow F^p` whose cokernel is $`gr^p`: a property of integers which
+holds at every $`p \ge q`, and at $`p < q` whenever it holds at $`p + 1`, holds everywhere. -/
 private lemma int_induction_down {q : ℤ} {motive : ℤ → Prop} (of_le : ∀ p, q ≤ p → motive p)
     (step : ∀ p, p + 1 ≤ q → motive (p + 1) → motive p) (p : ℤ) : motive p := by
   obtain hqp | hpq := le_or_gt q p
@@ -108,8 +112,8 @@ private lemma int_induction_down {q : ℤ} {motive : ℤ → Prop} (of_le : ∀ 
   | base => exact of_le q le_rfl
   | pred p hpq ih => exact step _ (by lia) (by rwa [sub_add_cancel])
 
-/-- If a filtered morphism `φ` is a monomorphism on every graded piece, then a morphism `t` into
-a step `F^p` is sent into `F^q` as soon as `φ ∘ t` lands in `G^q`. -/
+/-- If a filtered morphism {lean}`φ` is a monomorphism on every graded piece, then a morphism
+{lean}`t` into a step $`F^p` is sent into $`F^q` as soon as $`\varphi \circ t` lands in $`G^q`. -/
 private lemma comp_stepι_comp_cokernel_π_eq_zero (hφ : ∀ p, Mono ((gr p).map φ)) (p q : ℤ)
     {W : C} (t : W ⟶ F.filtration.obj (op p))
     (ht : t ≫ F.stepι (op p) ≫ φ.hom ≫ cokernel.π (G.stepι (op q)) = 0) :
@@ -156,8 +160,8 @@ private lemma comp_stepι_comp_cokernel_π_eq_zero (hφ : ∀ p, Mono ((gr p).ma
     rw [← cancel_epi π, comp_zero, reassoc_of% hx', F.stepMap_stepι_assoc]
     exact this
 
-/-- If a filtered morphism `φ` is an epimorphism on every graded piece, a morphism out of `G.X`
-which kills `φ` and the step `G^q` kills every step of `G`. -/
+/-- If a filtered morphism {lean}`φ` is an epimorphism on every graded piece, a morphism out of
+{lean}`G.X` which kills {lean}`φ` and the step $`G^q` kills every step of {lean}`G`. -/
 private lemma stepι_comp_eq_zero (hφ : ∀ p, Epi ((gr p).map φ)) {Q : C} (κ : G.X ⟶ Q)
     (hκ : φ.hom ≫ κ = 0) (q : ℤ) (hq : G.stepι (op q) ≫ κ = 0) (p : ℤ) :
     G.stepι (op p) ≫ κ = 0 := by
@@ -181,8 +185,9 @@ private lemma stepι_comp_eq_zero (hφ : ∀ p, Epi ((gr p).map φ)) {Q : C} (κ
       simp [hκ]
     rw [← cokernel.π_desc _ _ h₁, h₂, comp_zero]
 
-/-- If a filtered morphism `φ` from an exhaustive filtration is a monomorphism on every graded
-piece, and sequential colimits are exact, `φ` induces monomorphisms `X / F^q ⟶ Y / G^q`. -/
+/-- If a filtered morphism {lean}`φ` from an exhaustive filtration is a monomorphism on every graded
+piece, and sequential colimits are exact, {lean}`φ` induces monomorphisms
+$`X / F^q \longrightarrow Y / G^q`. -/
 private lemma mono_cokernel_map [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C]
     (hF : F.IsExhaustive) (hφ : ∀ p, Mono ((gr p).map φ)) (q : ℤ) :
     Mono (cokernel.map (F.stepι (op q)) (G.stepι (op q)) (φ.natTrans.app (op q)) φ.hom
@@ -205,8 +210,8 @@ private lemma mono_cokernel_map [HasColimitsOfShape ℕ C] [HasExactColimitsOfSh
     simpa using this
   rw [← cancel_epi π, comp_zero, ht, ← kernel.lift_ι _ t htφ, Category.assoc, hker, comp_zero]
 
-/-- If a filtered morphism `φ` into an exhaustive filtration is an epimorphism on every graded
-piece, `φ` induces epimorphisms `X / F^q ⟶ Y / G^q`. -/
+/-- If a filtered morphism {lean}`φ` into an exhaustive filtration is an epimorphism on every graded
+piece, {lean}`φ` induces epimorphisms $`X / F^q \longrightarrow Y / G^q`. -/
 private lemma epi_cokernel_map (hG : G.IsExhaustive) (hφ : ∀ p, Epi ((gr p).map φ)) (q : ℤ) :
     Epi (cokernel.map (F.stepι (op q)) (G.stepι (op q)) (φ.natTrans.app (op q)) φ.hom
       (φ.natTrans_app_stepι _)) := by
@@ -225,7 +230,7 @@ private lemma epi_cokernel_map (hG : G.IsExhaustive) (hφ : ∀ p, Epi ((gr p).m
     (cancel_epi (cokernel.π (G.stepι (op q)))).1 (hκ.trans comp_zero.symm)
   exact epi_of_epi_fac (cokernel.π_desc _ _ _)
 
-/-- **Graded pieces detect isomorphisms of complete filtrations.** In an abelian category with
+/-- *Graded pieces detect isomorphisms of complete filtrations.* In an abelian category with
 exact sequential colimits, a morphism of exhaustive and complete decreasing filtrations that is
 an isomorphism on every graded piece is an isomorphism of filtered objects: on the underlying
 objects and on every step. -/

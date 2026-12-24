@@ -8,15 +8,19 @@ module
 public import Mathlib.CategoryTheory.Functor.Currying
 public import TauCeti.CategoryTheory.Linear.DeligneProduct.Basic
 public import TauCeti.CategoryTheory.Monoidal.Envelope.Mat.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure on the Deligne tensor product
 
-For two monoidal linear categories over a commutative semiring, the tensor product of pairs
-in `LinearTensor k C D` is componentwise, as are the associator and unitors. On morphisms the
-tensor product is the bilinear extension of `(f ⊗ g) ⊗ₘ (f' ⊗ g') = (f ⊗ₘ f') ⊗ (g ⊗ₘ g')`.
-The Deligne product inherits its tensor product from the matrix category, so the tensor product
-of two finite families is indexed by the product of their index types.
+For two monoidal linear categories over a commutative semiring, the tensor product of pairs in
+{forward_lean (ns := TauCeti.LinearTensor)}`LinearTensor k C D` is componentwise, as are the
+associator and unitors. On morphisms the tensor product is the bilinear extension of
+$`(f \otimes g) \otimes_{m} (f' \otimes g') = (f \otimes_{m} f') \otimes (g \otimes_{m} g')`. The
+Deligne product inherits its tensor product from the matrix category, so the tensor product of two
+finite families is indexed by the product of their index types.
 
 The canonical functor from the ordinary product category to the Deligne product is strong
 monoidal. Its tensorator identifies the tensor product of two one-term families with the
@@ -24,16 +28,22 @@ one-term family on their componentwise tensor product.
 
 ## Main declarations
 
-* `LinearTensor.instMonoidalCategory`, `LinearTensor.instMonoidalPreadditive` and
-  `LinearTensor.instMonoidalLinear` equip pairs with their componentwise tensor.
-  `LinearTensor.tmul_tensorHom_tmul` computes the tensor of two pure morphisms.
-* `DeligneProduct.uncurryBifunctorMonoidal` makes the inclusion of pairs strong monoidal.
-  `DeligneProduct.uncurry_bifunctor_ε` and `DeligneProduct.uncurry_bifunctor_μ`
+* {forward (full := TauCeti.LinearTensor.instMonoidalCategory)}`LinearTensor.instMonoidalCategory`,
+  {forward (full := TauCeti.LinearTensor.instMonoidalPreadditive)}`LinearTensor.instMonoidalPreadditive`
+  and {forward (full := TauCeti.LinearTensor.instMonoidalLinear)}`LinearTensor.instMonoidalLinear`
+  equip pairs with their componentwise tensor.
+  {forward (full := TauCeti.LinearTensor.tmul_tensorHom_tmul)}`LinearTensor.tmul_tensorHom_tmul`
+  computes the tensor of two pure morphisms.
+* {forward (full := TauCeti.DeligneProduct.uncurryBifunctorMonoidal)}`DeligneProduct.uncurryBifunctorMonoidal`
+  makes the inclusion of pairs strong monoidal.
+  {forward (full := TauCeti.DeligneProduct.uncurry_bifunctor_ε)}`DeligneProduct.uncurry_bifunctor_ε`
+  and
+  {forward (full := TauCeti.DeligneProduct.uncurry_bifunctor_μ)}`DeligneProduct.uncurry_bifunctor_μ`
   identify its comparison morphisms with those of the matrix embedding.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, and V. Ostrik, *Tensor Categories*][egno15], §4.6.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, and V. Ostrik, _Tensor Categories_], §4.6.
 -/
 
 public section

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Monad.SimplicialResolution.Augmented
 
+set_option doc.verso true
+
 /-!
 # Splitting a comonad resolution into ordinal blocks
 

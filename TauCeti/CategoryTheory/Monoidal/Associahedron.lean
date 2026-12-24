@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Multifunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Propagating pentagons across the associahedron
@@ -15,21 +18,29 @@ five-object associahedron nevertheless relates its six pentagon faces: the remai
 commute by naturality. This permits propagation of pentagons before a monoidal category has been
 constructed.
 
-`CategoryTheory.Functor.PentagonAt` is the pointwise pentagon for a tensor bifunctor and a natural
-associator, without a tensor unit. Any one of the six pentagon faces follows from the other five:
+{forward}`CategoryTheory.Functor.PentagonAt` is the pointwise pentagon for a tensor bifunctor and a
+natural associator, without a tensor unit. Any one of the six pentagon faces follows from the other
+five:
 
-* `pentagonAt_tensor_outer_iff` relates the faces at `(A ⊗ B, C, D, E)` and
-  `(A, B, C, D ⊗ E)`. These propagate pentagons through the first or fourth tensor slot.
-* `pentagonAt_tensor_second` and `pentagonAt_tensor_third` recover the two middle faces.
-* `pentagonAt_whisker_left` and `pentagonAt_whisker_right` recover the whiskered faces.
+* {forward (full := CategoryTheory.Functor.pentagonAt_tensor_outer_iff)}`pentagonAt_tensor_outer_iff`
+  relates the faces at $`(A \otimes B, C, D, E)` and $`(A, B, C, D \otimes E)`. These propagate
+  pentagons through the first or fourth tensor slot.
+* {forward (full := CategoryTheory.Functor.pentagonAt_tensor_second)}`pentagonAt_tensor_second` and
+  {forward (full := CategoryTheory.Functor.pentagonAt_tensor_third)}`pentagonAt_tensor_third`
+  recover the two middle faces.
+* {forward (full := CategoryTheory.Functor.pentagonAt_whisker_left)}`pentagonAt_whisker_left` and
+  {forward (full := CategoryTheory.Functor.pentagonAt_whisker_right)}`pentagonAt_whisker_right`
+  recover the whiskered faces.
 
 The whiskered faces are assumed and concluded only after whiskering; tensoring need not be
 faithful. All arrows in the boundary are isomorphisms, so composing with the paths leading to or
 from a face does not change whether it commutes.
 
-The bifunctor interface follows Mathlib's `MonoidalCategory.ofBifunctor` (Dagur Asgeirsson).
-`forall_pentagonAt_iff` identifies the pointwise hypothesis with the equality of natural
-transformations used by that constructor.
+The bifunctor interface follows Mathlib's
+{name (full := CategoryTheory.MonoidalCategory.ofBifunctor)}`MonoidalCategory.ofBifunctor` (Dagur
+Asgeirsson). {forward (full := CategoryTheory.Functor.forall_pentagonAt_iff)}`forall_pentagonAt_iff`
+identifies the pointwise hypothesis with the equality of natural transformations used by that
+constructor.
 -/
 
 public section
@@ -60,7 +71,7 @@ theorem pentagonAt_iff (A B C D : 𝒞) :
         (α₀ (A ⊗ B) C D).hom ≫ (α₀ A B (C ⊗ D)).hom := Iff.rfl
 
 /-- Pointwise pentagons are equivalent to Mathlib's pentagon between quadrifunctors.
-This is the pentagon hypothesis of `MonoidalCategory.ofBifunctor`. -/
+This is the pentagon hypothesis of {name}`MonoidalCategory.ofBifunctor`. -/
 theorem forall_pentagonAt_iff :
     (∀ A B C D, T.PentagonAt α A B C D) ↔
       MonoidalCategory.ofBifunctor.Pentagon.firstMap T α =

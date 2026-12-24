@@ -6,17 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits commute with coequalizers
 
-Let `α β : F ⟶ G` and `π : G ⟶ H` be natural transformations of diagrams `J ⥤ D` such that each
-component `π j` is a coequalizer of `α j` and `β j`.  If `F` and `G` have colimit cocones, then a
-cocone on `H` whose apex is the coequalizer of the maps induced by `α` and `β` on the colimits is
-itself a colimit cocone (`TauCeti.isColimitOfIsColimitCofork`).  No existence of colimits or
-coequalizers in `D` is assumed: all the relevant cocones and coforks are given.
+Let $`\alpha \beta : F \longrightarrow G` and $`\pi : G \longrightarrow H` be natural
+transformations of diagrams $`J \rightsquigarrow D` such that each component $`\pi j` is a
+coequalizer of $`\alpha j` and $`\beta j`. If $`F` and $`G` have colimit cocones, then a cocone on
+$`H` whose apex is the coequalizer of the maps induced by $`\alpha` and $`\beta` on the colimits is
+itself a colimit cocone ({forward}`TauCeti.isColimitOfIsColimitCofork`). No existence of colimits or
+coequalizers in $`D` is assumed: all the relevant cocones and coforks are given.
 
-The special case of cokernels is `TauCeti.isColimitOfIsColimitCokernelCofork`.
+The special case of cokernels is
+{name (scope := "TauCeti.CategoryTheory.Limits.Shapes.Kernels")}`TauCeti.isColimitOfIsColimitCokernelCofork`.
 -/
 
 public section
@@ -32,10 +37,10 @@ variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D]
   {cF : Cocone F} {cG : Cocone G} {cH : Cocone H} {f g : cF.pt ⟶ cG.pt} {p : cG.pt ⟶ cH.pt}
   {wp : f ≫ p = g ≫ p}
 
-/-- **Colimits commute with coequalizers.**  Let `π j` be a coequalizer of `α j` and `β j` for
-every `j`, let `cF` and `cG` be colimit cocones, and let `f`, `g` and `p` be maps of apexes
-compatible with `α`, `β` and `π`.  If `p` is a coequalizer of `f` and `g`, then `cH` is a colimit
-cocone. -/
+/-- *Colimits commute with coequalizers.* Let $`\pi j` be a coequalizer of $`\alpha j` and
+$`\beta j` for every $`j`, let {lean}`cF` and {lean}`cG` be colimit cocones, and let {lean}`f`,
+{lean}`g` and {lean}`p` be maps of apexes compatible with {lean}`α`, {lean}`β` and {lean}`π`. If
+{lean}`p` is a coequalizer of {lean}`f` and {lean}`g`, then {lean}`cH` is a colimit cocone. -/
 def isColimitOfIsColimitCofork (hπ : ∀ j, IsColimit (Cofork.ofπ _ (w j)))
     (hF : IsColimit cF) (hG : IsColimit cG)
     (hf : ∀ j, cF.ι.app j ≫ f = α.app j ≫ cG.ι.app j)

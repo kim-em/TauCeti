@@ -8,13 +8,15 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Center.Induction.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
 
+set_option doc.verso true
+
 /-!
 # Faithfulness of induction into the Drinfeld centre
 
-When the tensor unit is simple, the induction functor into the Drinfeld centre is faithful.
-Indeed, its underlying object is the sum of `S ⊗ X ⊗ Sᘁ` over simple classes `S`. The summand
-indexed by the class of the unit is naturally isomorphic to `X`, and the unit-to-unit matrix
-entry of an induced morphism recovers that morphism.
+When the tensor unit is simple, the induction functor into the Drinfeld centre is faithful. Indeed,
+its underlying object is the sum of $`S \otimes X \otimes S^{\vee}` over simple classes $`S`. The
+summand indexed by the class of the unit is naturally isomorphic to $`X`, and the unit-to-unit
+matrix entry of an induced morphism recovers that morphism.
 
 This argument uses neither a pivotal structure nor a characteristic assumption, and does not
 require the induction adjunctions. The recovery formula is an identity in the underlying
@@ -22,7 +24,7 @@ category, not a retraction in the centre.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §7.13
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.13
 -/
 
 public section
@@ -42,9 +44,9 @@ section UnitSummand
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C]
   [Simple (𝟙_ C)] [HasRightDual (SimpleClasses.classOf (𝟙_ C)).repr]
 
-/-- The summand indexed by the class of the tensor unit is isomorphic to `X`, naturally in `X`.
-This uses `SimpleClasses.classOfReprIso (𝟙_ C)`, the right adjoint mate of its inverse,
-and the unitors. -/
+/-- The summand indexed by the class of the tensor unit is isomorphic to {lean}`X`, naturally in
+{lean}`X`. This uses {lean}`SimpleClasses.classOfReprIso (𝟙_ C)`, the right adjoint mate of its
+inverse, and the unitors. -/
 def inductionUnitSummandIso (X : C) :
     (SimpleClasses.classOf (𝟙_ C)).repr ⊗ X ⊗ (SimpleClasses.classOf (𝟙_ C)).reprᘁ ≅ X :=
   tensorIso (SimpleClasses.classOfReprIso (𝟙_ C))
@@ -52,8 +54,8 @@ def inductionUnitSummandIso (X : C) :
       (λ_ (X ⊗ 𝟙_ C)) ≪≫ (ρ_ X)
 
 /-- The forward unit-summand identification is the composite of
-`(SimpleClasses.classOfReprIso (𝟙_ C)).hom`, the right adjoint mate of
-`(SimpleClasses.classOfReprIso (𝟙_ C)).inv`, and the left and right unitors. -/
+{lean}`(SimpleClasses.classOfReprIso (𝟙_ C)).hom`, the right adjoint mate of
+{lean}`(SimpleClasses.classOfReprIso (𝟙_ C)).inv`, and the left and right unitors. -/
 theorem inductionUnitSummandIso_hom (X : C) :
     (inductionUnitSummandIso X).hom =
       (SimpleClasses.classOfReprIso (𝟙_ C)).hom ▷
@@ -63,8 +65,8 @@ theorem inductionUnitSummandIso_hom (X : C) :
   simp [inductionUnitSummandIso, tensorHom_def]
 
 /-- The inverse unit-summand identification is the composite of the inverse right and left
-unitors, the right adjoint mate of `(SimpleClasses.classOfReprIso (𝟙_ C)).hom`, and
-`(SimpleClasses.classOfReprIso (𝟙_ C)).inv`. -/
+unitors, the right adjoint mate of {lean}`(SimpleClasses.classOfReprIso (𝟙_ C)).hom`, and
+{lean}`(SimpleClasses.classOfReprIso (𝟙_ C)).inv`. -/
 theorem inductionUnitSummandIso_inv (X : C) :
     (inductionUnitSummandIso X).inv =
       (ρ_ X).inv ≫ (λ_ (X ⊗ 𝟙_ C)).inv ≫
@@ -73,7 +75,7 @@ theorem inductionUnitSummandIso_inv (X : C) :
           (X ⊗ (SimpleClasses.classOf (𝟙_ C)).reprᘁ) := by
   simp [inductionUnitSummandIso, tensorHom_def', Category.assoc, HasRightDual.rightDual]
 
-/-- The identification of the unit summand is natural in `X`. -/
+/-- The identification of the unit summand is natural in {lean}`X`. -/
 @[reassoc]
 theorem inductionUnitSummandIso_hom_naturality {X Y : C} (f : X ⟶ Y) :
     (SimpleClasses.classOf (𝟙_ C)).repr ◁ f ▷ (SimpleClasses.classOf (𝟙_ C)).reprᘁ ≫
@@ -84,7 +86,7 @@ theorem inductionUnitSummandIso_hom_naturality {X Y : C} (f : X ⟶ Y) :
   rw [whisker_exchange_assoc, ← whiskerLeft_comp_assoc, ← whisker_exchange,
     whiskerLeft_comp_assoc, leftUnitor_naturality_assoc, rightUnitor_naturality]
 
-/-- The inverse identification of the unit summand is natural in `X`. -/
+/-- The inverse identification of the unit summand is natural in {lean}`X`. -/
 @[reassoc]
 theorem inductionUnitSummandIso_inv_naturality {X Y : C} (f : X ⟶ Y) :
     f ≫ (inductionUnitSummandIso Y).inv =

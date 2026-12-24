@@ -6,14 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps factoring through a lift into a pullback
 
-If a map `r : W ⟶ pullback f₁ f₂` has components `u` and `v`, and a map `l : P ⟶ W` satisfies
-`l ≫ r = pullback.lift b₁ b₂ hb`, then `l ≫ u = b₁` and `l ≫ v = b₂`
-(`CategoryTheory.Limits.comp_eq_of_comp_eq_pullback_lift`). This extracts both components of a
-lifting problem into a pullback in one step.
+If a map $`r : W \longrightarrow \operatorname{pullback}(f_1, f_2)` has components $`u` and $`v`,
+and a map $`l : P \longrightarrow W` satisfies $`l \gg r` equals
+{name (full := CategoryTheory.Limits.pullback.lift)}`pullback.lift` applied to $`b_1`, $`b_2` and
+the compatibility proof $`hb`, then $`l \gg u = b_1` and $`l \gg v = b_2`
+({forward}`CategoryTheory.Limits.comp_eq_of_comp_eq_pullback_lift`). This extracts both components
+of a lifting problem into a pullback in one step.
 -/
 
 public section
@@ -22,8 +27,9 @@ namespace CategoryTheory.Limits
 
 variable {C : Type*} [Category* C]
 
-/-- A map `l` whose composite with a map `r` into a pullback is `pullback.lift b₁ b₂ hb` has
-composites `b₁` and `b₂` with the components `u` and `v` of `r`. -/
+/-- A map {lean}`l` whose composite with a map {lean}`r` into a pullback is
+{lean}`pullback.lift b₁ b₂ hb` has composites {lean}`b₁` and {lean}`b₂` with the components
+{lean}`u` and {lean}`v` of {lean}`r`. -/
 theorem comp_eq_of_comp_eq_pullback_lift {P W Y₁ Y₂ Z : C} {f₁ : Y₁ ⟶ Z} {f₂ : Y₂ ⟶ Z}
     [HasPullback f₁ f₂] {r : W ⟶ pullback f₁ f₂} {u : W ⟶ Y₁} {v : W ⟶ Y₂}
     (hu : r ≫ pullback.fst _ _ = u) (hv : r ≫ pullback.snd _ _ = v) {l : P ⟶ W} {b₁ : P ⟶ Y₁}

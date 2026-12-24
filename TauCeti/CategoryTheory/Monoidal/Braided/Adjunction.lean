@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
+set_option doc.verso true
+
 /-!
 # Braiding and monoidal adjunctions
 
@@ -45,7 +47,7 @@ theorem map_braiding_hom_comp_δ (adj : F ⊣ G)
     adj.unit_app_tensor_comp_map_δ_assoc, Functor.LaxBraided.braided, braiding_naturality_assoc]
 
 /-- A strong monoidal left adjoint of a lax braided right adjoint is braided, for compatible
-monoidal structures. Its monoidal structure is the given structure on `F`. -/
+monoidal structures. Its monoidal structure is the given structure on {lean}`F`. -/
 @[expose, instance_reducible]
 def leftAdjointBraided (adj : F ⊣ G)
     [F.Monoidal] [G.LaxBraided] [adj.IsMonoidal] : F.Braided where
@@ -61,8 +63,8 @@ theorem leftAdjointBraided_toMonoidal (adj : F ⊣ G)
     adj.leftAdjointBraided.toMonoidal = hF :=
   (rfl)
 
-/-- The lax tensor map of a right adjoint respects braiding when the oplax tensor map of its
-left adjoint does. This is the converse of `Adjunction.map_braiding_hom_comp_δ`; no invertibility
+/-- The lax tensor map of a right adjoint respects braiding when the oplax tensor map of its left
+adjoint does. This is the converse of {name}`Adjunction.map_braiding_hom_comp_δ`; no invertibility
 of the left adjoint's tensor map is required. -/
 @[reassoc]
 theorem μ_comp_map_braiding_hom (adj : F ⊣ G)
@@ -76,7 +78,7 @@ theorem μ_comp_map_braiding_hom (adj : F ⊣ G)
     adj.map_μ_comp_counit_app_tensor, reassoc_of% h, braiding_naturality]
 
 /-- A braided strong monoidal left adjoint gives a compatible lax monoidal right adjoint a
-lax braided structure, with the given lax monoidal structure on `G`. -/
+lax braided structure, with the given lax monoidal structure on {lean}`G`. -/
 @[expose, instance_reducible]
 def rightAdjointLaxBraided (adj : F ⊣ G)
     [F.Braided] [G.LaxMonoidal] [adj.IsMonoidal] : G.LaxBraided where

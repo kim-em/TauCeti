@@ -8,36 +8,43 @@ module
 public import Mathlib.CategoryTheory.Idempotents.FunctorExtension
 public import TauCeti.CategoryTheory.ObjectProperty.Retract
 public import TauCeti.CategoryTheory.Retract.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending fully faithful functors across the Karoubi envelope
 
-A fully faithful functor to an idempotent-complete category extends to a fully faithful functor
-on the Karoubi envelope. Its essential image consists of retracts of objects in the original
-essential image. More generally, the essential image of any fully faithful functor out of
-`Karoubi C` is the retract closure of the essential image of its restriction to `C`
-(`CategoryTheory.Functor.FullyFaithful.essImage_eq_retractClosure`).
+A fully faithful functor to an idempotent-complete category extends to a fully faithful functor on
+the Karoubi envelope. Its essential image consists of retracts of objects in the original essential
+image. More generally, the essential image of any fully faithful functor out of
+$`\operatorname{Karoubi}(C)` is the retract closure of the essential image of its restriction to
+$`C` ({forward}`CategoryTheory.Functor.FullyFaithful.essImage_eq_retractClosure`).
 
-The extension `Karoubi C ⥤ Karoubi D` of a fully faithful functor `F : C ⥤ D` is therefore an
-equivalence exactly when every object of `D` is a retract of an object of the essential image of
-`F` (`CategoryTheory.Functor.FullyFaithful.essSurj_functorExtension₂_iff`); that essential
+The extension $`\operatorname{Karoubi}(C) \to \operatorname{Karoubi}(D)` of a fully faithful functor
+$`F : C \to D` is therefore an equivalence exactly when every object of $`D` is a retract of an
+object of the essential image of $`F`
+({forward}`CategoryTheory.Functor.FullyFaithful.essSurj_functorExtension₂_iff`); that essential
 surjectivity forces this uses that fully faithful functors reflect retracts
-(`CategoryTheory.Functor.FullyFaithful.preimageRetract`). In that case
-`CategoryTheory.Functor.FullyFaithful.karoubiEquivalence` is the resulting equivalence
-`Karoubi C ≌ Karoubi D`. This is the cofinality statement for idempotent completions: for
-instance, a dense triangulated subcategory has the same idempotent completion as its ambient
-category.
+({name}`CategoryTheory.Functor.FullyFaithful.preimageRetract`). In that case
+{forward}`CategoryTheory.Functor.FullyFaithful.karoubiEquivalence` is the resulting equivalence
+$`\operatorname{Karoubi}(C) \simeq \operatorname{Karoubi}(D)`. This is the cofinality statement for
+idempotent completions: for instance, a dense triangulated subcategory has the same idempotent
+completion as its ambient category.
 
-A natural transformation between functors out of `Karoubi C` is determined by its components at
-the objects of `C` (`CategoryTheory.Idempotents.natTrans_ext`). The extension `functorExtension₂`
-of functors to Karoubi envelopes is compatible with identities and composites:
-`CategoryTheory.Idempotents.functorExtension₂Id` identifies the extension of
-`𝟭 C` with `𝟭 (Karoubi C)`, and `CategoryTheory.Idempotents.functorExtension₂Comp` identifies
-the extension of `F ⋙ G` with the composite of the extensions. Both have identity components.
+A natural transformation between functors out of $`\operatorname{Karoubi}(C)` is determined by its
+components at the objects of $`C` ({forward}`CategoryTheory.Idempotents.natTrans_ext`). The
+extension
+{forward (full := CategoryTheory.Functor.FullyFaithful.functorExtension₂)}`functorExtension₂` of
+functors to Karoubi envelopes is compatible with identities and composites:
+{forward}`CategoryTheory.Idempotents.functorExtension₂Id` identifies the extension of
+$`\mathbf{1}_C` with $`\mathbf{1}_{\operatorname{Karoubi}(C)}`, and
+{forward}`CategoryTheory.Idempotents.functorExtension₂Comp` identifies the extension of $`F \ggg G`
+with the composite of the extensions. Both have identity components.
 
 ## References
 
-* M. Schlichting, *Negative K-theory of derived categories*, preprint (2003), Facts 1.2.
+* M. Schlichting, _Negative K-theory of derived categories_, preprint (2003), Facts 1.2.
 -/
 
 public section
@@ -76,8 +83,8 @@ noncomputable def functorExtension [IsIdempotentComplete D] (hF : F.FullyFaithfu
     ((Idempotents.functorExtension C D).obj F).FullyFaithful :=
   hF.functorExtension₂.comp (ofFullyFaithful (toKaroubiEquivalence D).inverse)
 
-/-- The essential image of a fully faithful functor out of `Karoubi C` is the retract closure of
-the essential image of its restriction to `C`. -/
+/-- The essential image of a fully faithful functor out of {lean}`Karoubi C` is the retract closure
+of the essential image of its restriction to {lean}`C`. -/
 theorem essImage_eq_retractClosure {E : Type*} [Category* E] {G : Karoubi C ⥤ E}
     (hG : G.FullyFaithful) : G.essImage = (toKaroubi C ⋙ G).essImage.retractClosure := by
   let : G.Full := hG.full
@@ -96,8 +103,8 @@ theorem essImage_functorExtension [IsIdempotentComplete D] (hF : F.FullyFaithful
   rw [hF.functorExtension.essImage_eq_retractClosure,
     essImage_eq_of_natIso F.toKaroubiCompFunctorExtensionIso]
 
-/-- The essential image of the extension of `F` to the Karoubi envelopes is the retract closure of
-the essential image of `F ⋙ toKaroubi D`. -/
+/-- The essential image of the extension of {lean}`F` to the Karoubi envelopes is the retract
+closure of the essential image of {lean}`F ⋙ toKaroubi D`. -/
 theorem essImage_functorExtension₂ (hF : F.FullyFaithful) :
     ((Idempotents.functorExtension₂ C D).obj F).essImage =
       (F ⋙ toKaroubi D).essImage.retractClosure := by
@@ -105,9 +112,9 @@ theorem essImage_functorExtension₂ (hF : F.FullyFaithful) :
     (functorExtension₂CompWhiskeringLeftToKaroubiIso C D).app F
   rw [hF.functorExtension₂.essImage_eq_retractClosure, essImage_eq_of_natIso e]
 
-/-- **Cofinality for idempotent completions.** The extension of a fully faithful functor
-`F : C ⥤ D` to the Karoubi envelopes is essentially surjective exactly when every object of `D` is
-a retract of an object of the essential image of `F`. -/
+/-- *Cofinality for idempotent completions.* The extension of a fully faithful functor
+{lean}`F : C ⥤ D` to the Karoubi envelopes is essentially surjective exactly when every object of
+{lean}`D` is a retract of an object of the essential image of {lean}`F`. -/
 theorem essSurj_functorExtension₂_iff (hF : F.FullyFaithful) :
     ((Idempotents.functorExtension₂ C D).obj F).EssSurj ↔ F.essImage.retractClosure = ⊤ := by
   rw [essSurj_iff_essImage_eq_top, hF.essImage_functorExtension₂]
@@ -120,8 +127,9 @@ theorem essSurj_functorExtension₂_iff (hF : F.FullyFaithful) :
     exact ⟨_, (F ⋙ toKaroubi D).obj_mem_essImage X,
       ⟨P.retract.trans ((r.trans i.symm.retract).map (toKaroubi D))⟩⟩
 
-/-- The extension to the Karoubi envelopes of a fully faithful functor `F : C ⥤ D` such that every
-object of `D` is a retract of an object of the essential image of `F` is an equivalence. -/
+/-- The extension to the Karoubi envelopes of a fully faithful functor {lean}`F : C ⥤ D` such that
+every object of {lean}`D` is a retract of an object of the essential image of {lean}`F` is an
+equivalence. -/
 theorem isEquivalence_functorExtension₂ (hF : F.FullyFaithful)
     (h : F.essImage.retractClosure = ⊤) :
     ((Idempotents.functorExtension₂ C D).obj F).IsEquivalence where
@@ -129,10 +137,11 @@ theorem isEquivalence_functorExtension₂ (hF : F.FullyFaithful)
   full := hF.functorExtension₂.full
   essSurj := hF.essSurj_functorExtension₂_iff.2 h
 
-/-- The equivalence `Karoubi C ≌ Karoubi D` of idempotent completions induced by a fully faithful
-functor `F : C ⥤ D` such that every object of `D` is a retract of an object of the essential image
-of `F`. Its functor is the extension `(functorExtension₂ C D).obj F` of `F`, definitionally, so that
-the shift and triangulated structures of the extension apply to it. -/
+/-- The equivalence {lean}`Karoubi C ≌ Karoubi D` of idempotent completions induced by a fully
+faithful functor {lean}`F : C ⥤ D` such that every object of {lean}`D` is a retract of an object of
+the essential image of {lean}`F`. Its functor is the extension
+{lean}`(Idempotents.functorExtension₂ C D).obj F` of {lean}`F`, definitionally, so that the shift
+and triangulated structures of the extension apply to it. -/
 @[expose]
 noncomputable def karoubiEquivalence (hF : F.FullyFaithful) (h : F.essImage.retractClosure = ⊤) :
     Karoubi C ≌ Karoubi D :=
@@ -150,15 +159,15 @@ namespace Idempotents
 
 variable {E : Type*} [Category* E]
 
-/-- A natural transformation between functors out of `Karoubi C` is determined by its components
-at the objects `(X : Karoubi C)` of `C`. -/
+/-- A natural transformation between functors out of {lean}`Karoubi C` is determined by its
+components at the objects $`X : \operatorname{Karoubi}(C)` of {lean}`C`. -/
 theorem natTrans_ext {G₁ G₂ : Karoubi C ⥤ E} {φ ψ : G₁ ⟶ G₂}
     (h : ∀ X : C, φ.app X = ψ.app X) : φ = ψ := by
   ext P : 2
   rw [natTrans_eq φ, natTrans_eq ψ, h]
 
 variable (C) in
-/-- The extension of the identity functor of `C` to the idempotent completion is the identity
+/-- The extension of the identity functor of {lean}`C` to the idempotent completion is the identity
 functor. -/
 def functorExtension₂Id : (functorExtension₂ C C).obj (𝟭 C) ≅ 𝟭 (Karoubi C) :=
   NatIso.ofComponents (fun P ↦ Iso.refl P)

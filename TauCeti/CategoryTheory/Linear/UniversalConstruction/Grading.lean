@@ -10,12 +10,14 @@ public import TauCeti.CategoryTheory.Linear.Grading
 public import TauCeti.Algebra.Category.GradedModuleCat.Monoidal
 public import TauCeti.Algebra.Module.GradedModule.Quotient
 
+set_option doc.verso true
+
 /-!
 # Graded state spaces from outgoing tests
 
 A homogeneous evaluation on a category with internally graded morphisms has a homogeneous
 outgoing-test radical. The quotient state spaces therefore inherit internal gradings, and
-a morphism of degree `d` induces a map on states of degree `d`. On degree-zero morphisms
+a morphism of degree $`d` induces a map on states of degree $`d`. On degree-zero morphisms
 this gives a functor to graded modules, compatible with forgetting the grading.
 
 The coefficient ring may itself be graded: its homogeneous scalars act on states in their
@@ -26,9 +28,9 @@ For a multiplicative normalized evaluation of degree zero, the state space of th
 distinguished object is the regular graded coefficient module.
 
 The underlying universal construction follows C. Blanchet, N. Habegger, G. Masbaum and
-P. Vogel, *Topological quantum field theories derived from the Kauffman bracket*,
+P. Vogel, _Topological quantum field theories derived from the Kauffman bracket_,
 Topology 34 (1995), Proposition 1.1, and H. Goertz, L. Marino and P. Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1, Lemmas 3.18–3.19.
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1, Lemmas 3.18–3.19.
 -/
 
 public section
@@ -142,7 +144,7 @@ abbrev gradedState (X : C) : GradedModuleCat.{v} ℛ where
       ⟨r • a, SetLike.GradedSMul.smul_mem hr ha, rfl⟩⟩
 
 /-- The graded state functor, defined on the degree-zero category. All homogeneous state maps
-remain available through `isHomogeneous_stateMap`. -/
+remain available through {name}`isHomogeneous_stateMap`. -/
 -- The object carrier must reduce to `State` for the quotient and graded-module APIs to agree.
 @[expose, implicit_reducible, simps obj]
 def gradedStateFunctor : G.DegreeZero ⥤ GradedModuleCat.{v} ℛ where

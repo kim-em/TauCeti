@@ -6,17 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel pairs and diagonals under base change
 
-Let `f : Y ⟶ X` and `g : Z ⟶ X`. If the base change `pullback.snd f g : Y ×_X Z ⟶ Z` of `f`
-along `g` is a monomorphism (for instance an isomorphism), then the part of `Y ×_X Y` over `Z`
-lies in the diagonal of `f`: the base change of `Y ×_X Y ⟶ X` along `g` factors through
-`pullback.diagonal f` (`CategoryTheory.Limits.pullback.fst_eq_comp_diagonal_of_mono_snd`).
+Let $`f : Y \longrightarrow X` and $`g : Z \longrightarrow X`. If the base change
+$`Y \times_X Z \longrightarrow Z`
+({name (full := CategoryTheory.Limits.pullback.snd)}`pullback.snd` $`f\ g`) of $`f` along $`g` is a
+monomorphism (for instance an isomorphism), then the part of $`Y \times_X Y` over $`Z` lies in the
+diagonal of $`f`: the base change of
+$`Y \times_X Y \longrightarrow X` along $`g` factors through
+{name (full := CategoryTheory.Limits.pullback.diagonal)}`pullback.diagonal` $`f`
+({forward}`CategoryTheory.Limits.pullback.fst_eq_comp_diagonal_of_mono_snd`).
 
-`CategoryTheory.Limits.isPullback_diagonal_baseChange` identifies the base change of a diagonal.
-It yields `Scheme.Pullback.mem_range_diagonal_baseChange_iff` for distinct fibre powers.
+{forward}`CategoryTheory.Limits.isPullback_diagonal_baseChange` identifies the base change of a
+diagonal. It yields
+{name (scope := "TauCeti.AlgebraicGeometry.Pullback.Carrier")}`AlgebraicGeometry.Scheme.Pullback.mem_range_diagonal_baseChange_iff`
+for distinct fibre powers.
 -/
 
 public section
@@ -25,8 +34,8 @@ namespace CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {X Y Z : C}
 
-/-- If the base change of `f` along `g` is a monomorphism, then the base change of
-`Y ×_X Y ⟶ X` along `g` factors through the diagonal of `f`. -/
+/-- If the base change of {lean}`f` along {lean}`g` is a monomorphism, then the base change of
+$`Y \times_X Y \longrightarrow X` along {lean}`g` factors through the diagonal of {lean}`f`. -/
 theorem pullback.fst_eq_comp_diagonal_of_mono_snd (f : Y ⟶ X) (g : Z ⟶ X) [HasPullback f f]
     [HasPullback (pullback.fst f f ≫ f) g] [HasPullback f g] [Mono (pullback.snd f g)] :
     pullback.fst (pullback.fst f f ≫ f) g =

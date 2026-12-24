@@ -7,14 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
+set_option doc.verso true
+
 /-!
 # The product comparison map, lifts and the braiding
 
-For a functor `F` between cartesian monoidal categories, the comparison map
-`CartesianMonoidalCategory.prodComparison F A B : F (A ⊗ B) ⟶ F A ⊗ F B` sends the image of a
-lift `lift f g` to the lift of the images `lift (F.map f) (F.map g)`, and it commutes with the
-braidings, which swap the factors.  The latter is the analogue for chosen finite products of
-Mathlib's `CategoryTheory.Limits.map_braiding_hom_comp_prodComparison`.
+For a functor $`F` between cartesian monoidal categories, the comparison map
+{name (full := CategoryTheory.CartesianMonoidalCategory.prodComparison)}`CartesianMonoidalCategory.prodComparison`
+$`F`, $`A`, $`B`, a morphism $`F(A \otimes B) \longrightarrow F(A) \otimes F(B)` sends the image of
+a lift $`\operatorname{lift}(f, g)` to the lift of the images $`\operatorname{lift}(F(f), F(g))`,
+and it commutes with the braidings, which swap the factors. The latter is the analogue for chosen
+finite products of Mathlib's {name}`CategoryTheory.Limits.map_braiding_hom_comp_prodComparison`.
 -/
 
 public section

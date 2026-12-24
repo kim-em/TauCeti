@@ -10,22 +10,28 @@ public import Mathlib.CategoryTheory.Linear.Yoneda
 import Mathlib.Algebra.Category.Grp.Limits
 import Mathlib.Algebra.Category.ModuleCat.Limits
 import Mathlib.CategoryTheory.Limits.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and the linear Yoneda embedding
 
-For an object `Y` of a `k`-linear preadditive category `C`, the functor
-`Hom(-, Y) = (linearYoneda k C).obj Y : Cᵒᵖ ⥤ ModuleCat k` preserves limits of every size: it
-sends colimits in `C` to limits of `k`-modules. Read as a functor `C ⥤ (ModuleCat k)ᵒᵖ`, it
-preserves colimits. Both follow from the corresponding statement for the Yoneda embedding, through
-Mathlib's `whiskering_linearYoneda` and the reflection of limits of every size by the forgetful
-functor of `k`-modules, which factors through additive groups.
+For an object $`Y` of a $`k`-linear preadditive category $`C`, the functor
+$`\operatorname{Hom}(-, Y) = \operatorname{linearYoneda}(k, C)(Y) : C^{\mathrm{op}} \to \operatorname{ModuleCat}(k)`
+preserves limits of every size: it sends colimits in $`C` to limits of $`k`-modules. Read as a
+functor $`C \to (\operatorname{ModuleCat}(k))^{\mathrm{op}}`, it preserves colimits. Both follow
+from the corresponding statement for the Yoneda embedding, through Mathlib's
+{name (full := CategoryTheory.whiskering_linearYoneda)}`whiskering_linearYoneda` and the reflection
+of limits of every size by the forgetful functor of $`k`-modules, which factors through additive
+groups.
 
 ## Main declarations
 
-* `CategoryTheory.preservesLimits_linearYoneda_obj`: `Hom(-, Y)` preserves limits.
-* `CategoryTheory.preservesColimits_linearYoneda_obj_rightOp`: `Hom(-, Y)`, read in the opposite
-  category of `k`-modules, preserves colimits.
+* {forward}`CategoryTheory.preservesLimits_linearYoneda_obj`: $`\operatorname{Hom}(-, Y)` preserves
+  limits.
+* {forward}`CategoryTheory.preservesColimits_linearYoneda_obj_rightOp`: $`\operatorname{Hom}(-, Y)`,
+  read in the opposite category of $`k`-modules, preserves colimits.
 -/
 
 public section
@@ -38,7 +44,7 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] (k : Type w) [Ring k] [Linear k C]
 
-/-- `Hom(-, Y)` sends colimits in `C` to limits of `k`-modules. -/
+/-- $`\operatorname{Hom}(-, Y)` sends colimits in {lean}`C` to limits of {lean}`k`-modules. -/
 instance preservesLimits_linearYoneda_obj (Y : C) :
     PreservesLimitsOfSize.{t, t'} ((linearYoneda k C).obj Y) := by
   have hforget : (linearYoneda k C).obj Y ⋙ forget (ModuleCat.{v} k) = yoneda.obj Y :=
@@ -52,7 +58,8 @@ instance preservesLimits_linearYoneda_obj (Y : C) :
       (forget₂ (ModuleCat.{v} k) AddCommGrpCat.{v} ⋙ forget AddCommGrpCat.{v}))
   exact preservesLimits_of_reflects_of_preserves _ (forget (ModuleCat.{v} k))
 
-/-- `Hom(-, Y)`, read as a functor to the opposite category of `k`-modules, preserves colimits. -/
+/-- $`\operatorname{Hom}(-, Y)`, read as a functor to the opposite category of {lean}`k`-modules,
+preserves colimits. -/
 instance preservesColimits_linearYoneda_obj_rightOp (Y : C) :
     PreservesColimitsOfSize.{t, t'} ((linearYoneda k C).obj Y).rightOp :=
   preservesColimitsOfSize_rightOp _

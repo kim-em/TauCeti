@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 public import Mathlib.CategoryTheory.Monad.Monadicity
 
+set_option doc.verso true
+
 /-!
 # Generation and conservativity of represented internal Homs
 
@@ -23,7 +25,7 @@ abelian module categories.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   Theorem 7.10.1.
 -/
 

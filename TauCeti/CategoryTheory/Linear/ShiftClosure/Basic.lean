@@ -7,19 +7,21 @@ module
 
 public import TauCeti.CategoryTheory.Linear.Grading
 
+set_option doc.verso true
+
 /-!
 # Formal shifts in internally graded linear categories
 
-`TauCeti.GradedShiftClosure G` adjoins objects `X{a}` to a category with morphism grading `G`.
-Its morphisms are the degree-zero part of the shifted full morphism modules:
+{forward}`TauCeti.GradedShiftClosure` of $`G` adjoins objects $`X\{a\}` to a category with morphism
+grading $`G`. Its morphisms are the degree-zero part of the shifted full morphism modules:
 
-`Hom⁰(X{a}, Y{b}) = Hom^(a-b)(X, Y)`.
+$`\operatorname{Hom}^0(X\{a\}, Y\{b\}) = \operatorname{Hom}^{a-b}(X, Y)`.
 
 The full morphism module is regraded by
-`Hom^d(X{a}, Y{b}) = Hom^(d+a-b)(X, Y)`. Composition is the original composition,
-with no sign. This is the internal-grading convention `(M{a})_d = M_(d-a)`.
-The inclusion of the original degree-zero category is fully faithful. Its composite with
-forgetting formal shifts is the original inclusion into the category of all morphisms.
+$`\operatorname{Hom}^d(X\{a\}, Y\{b\}) = \operatorname{Hom}^{d+a-b}(X, Y)`. Composition is the
+original composition, with no sign. This is the internal-grading convention $`(M\{a\})_d = M_{d-a}`.
+The inclusion of the original degree-zero category is fully faithful. Its composite with forgetting
+formal shifts is the original inclusion into the category of all morphisms.
 
 The full-module grading retains any compatible graded coefficient action; selecting degree zero
 retains only the degree-zero scalars. Formal shifts do not require boundedness or finite
@@ -36,21 +38,21 @@ universe v u w
 
 variable {k : Type w} [CommRing k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
 
-/-- A formally shifted object `X{a}`. The category structure selects degree-zero morphisms
+/-- A formally shifted object $`X\{a\}`. The category structure selects degree-zero morphisms
 in the shifted full morphism module. -/
 @[ext]
 structure GradedShiftClosure (G : HomGrading k C) where
-  /-- The underlying object `X`. -/
+  /-- The underlying object $`X`. -/
   obj : C
-  /-- The internal grading shift `a`. -/
+  /-- The internal grading shift $`a`. -/
   shift : ℤ
 
 namespace GradedShiftClosure
 
 variable (G : HomGrading k C)
 
-/-- The full morphism module from `X{a}` to `Y{b}`, regraded so that its degree-`d` part is
-the original degree-`(d+a-b)` part. -/
+/-- The full morphism module from $`X\{a\}` to $`Y\{b\}`, regraded so that its degree-$`d` part is
+the original degree-$`(d+a-b)` part. -/
 def homGrading (X Y : GradedShiftClosure G) : InternalGrading k (X.obj ⟶ Y.obj) ℤ :=
   (G.hom X.obj Y.obj).shift (X.shift - Y.shift)
 
@@ -191,7 +193,7 @@ variable {A : Type*} [Semiring A] [Module k A] [Linear A C]
   [∀ X Y : C, SetLike.GradedSMul 𝒜 (G.hom X Y).piece]
 
 /-- Graded coefficients still act on the full shifted morphism modules. A coefficient of
-degree `r` raises the morphism degree by `r`. -/
+degree $`r` raises the morphism degree by $`r`. -/
 instance gradedSMul_homGrading (X Y : GradedShiftClosure G) :
     SetLike.GradedSMul 𝒜 (homGrading G X Y).piece where
   smul_mem {i j} a f ha hf := by

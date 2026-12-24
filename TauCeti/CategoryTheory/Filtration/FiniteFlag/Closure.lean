@@ -8,17 +8,19 @@ module
 public import TauCeti.CategoryTheory.Filtration.FiniteFlag.Extension
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 
+set_option doc.verso true
+
 /-!
 # Objects with finite flags
 
-For an exact structure `E`, the objects admitting a finite flag with factors in `P` form the
-least class containing zero and `P` and closed under extensions for `E`. A flag whose factors
-themselves admit such flags can be refined to a single flag with factors in `P`.
+For an exact structure $`E`, the objects admitting a finite flag with factors in $`P` form the
+least class containing zero and $`P` and closed under extensions for $`E`. A flag whose factors
+themselves admit such flags can be refined to a single flag with factors in $`P`.
 
 Binary biproducts are split extensions in every exact structure. Together with the empty flag,
-this gives closure under finite coproducts of objects admitting finite flags with factors in `P`.
+this gives closure under finite coproducts of objects admitting finite flags with factors in $`P`.
 
-For minimality see Enomoto, *Schur’s lemma for exact categories implies abelian*, Lemma 3.3.
+For minimality see Enomoto, _Schur’s lemma for exact categories implies abelian_, Lemma 3.3.
 The empty flag accounts for the zero object even if the allowed class is empty.
 -/
 
@@ -31,7 +33,8 @@ open CategoryTheory CategoryTheory.Limits ZeroObject
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
   {E : ExactStructure C} {P Q : ObjectProperty C} {X : C}
 
-/-- The object property of admitting a finite flag for `E` all of whose factors satisfy `P`. -/
+/-- The object property of admitting a finite flag for {lean}`E` all of whose factors satisfy
+{lean}`P`. -/
 def hasFiniteFlag (E : ExactStructure C) (P : ObjectProperty C) : ObjectProperty C :=
   fun X ↦ ∃ n, Nonempty (FiniteFlag E P X n)
 
@@ -51,20 +54,21 @@ lemma hasFiniteFlag_monotone (E : ExactStructure C) : Monotone (E.hasFiniteFlag)
   rintro P Q h X ⟨n, ⟨F⟩⟩
   exact (F.ofLE h).hasFiniteFlag
 
-/-- Extensivity of `hasFiniteFlag`. For the one-step flag itself, see `FiniteFlag.single`. -/
+/-- Extensivity of {name}`hasFiniteFlag`. For the one-step flag itself, see
+{name}`FiniteFlag.single`. -/
 @[simp]
 lemma le_hasFiniteFlag (E : ExactStructure C) (P : ObjectProperty C) :
     P ≤ E.hasFiniteFlag P :=
   fun _ hX ↦ (FiniteFlag.single E hX).hasFiniteFlag
 
-/-- If each chosen factor of the given flag has a flag by `Q`, so does the whole object. -/
+/-- If each chosen factor of the given flag has a flag by {lean}`Q`, so does the whole object. -/
 lemma FiniteFlag.hasFiniteFlag_of_factors {n : ℕ} (F : FiniteFlag E P X n)
     (h : ∀ i, E.hasFiniteFlag Q (F.piece i)) : E.hasFiniteFlag Q X := by
   choose k hk using h
   exact (F.refinement (fun i ↦ (hk i).some)).hasFiniteFlag
 
-/-- To prove a property for all objects filtered by `P`, start with zero objects and
-extend a previously treated object by one factor in `P`. -/
+/-- To prove a property for all objects filtered by {lean}`P`, start with zero objects and
+extend a previously treated object by one factor in {lean}`P`. -/
 @[elab_as_elim]
 lemma hasFiniteFlag.induction_on {motive : C → Prop} (hX : E.hasFiniteFlag P X)
     (zero : ∀ {Z : C}, IsZero Z → motive Z)
@@ -73,7 +77,7 @@ lemma hasFiniteFlag.induction_on {motive : C → Prop} (hX : E.hasFiniteFlag P X
   obtain ⟨n, ⟨F⟩⟩ := hX
   exact F.induction_on (motive := fun _ ↦ motive) zero (fun hS ↦ step hS)
 
-/-- Objects admitting flags with factors in `P` are closed under extensions for `E`. -/
+/-- Objects admitting flags with factors in {lean}`P` are closed under extensions for {lean}`E`. -/
 lemma isExtensionClosed_hasFiniteFlag (E : ExactStructure C) (P : ObjectProperty C) :
     E.IsExtensionClosed (E.hasFiniteFlag P) where
   prop_X₂ := by
@@ -100,7 +104,7 @@ section Abelian
 variable {A : Type*} [Category* A] [Abelian A]
 
 /-- For the canonical abelian exact structure, a flag of prescribed length exists precisely
-when there is an exhaustive filtration from zero whose successive cokernels satisfy `P`.
+when there is an exhaustive filtration from zero whose successive cokernels satisfy {lean}`P`.
 Isomorphism closure allows the chosen factors to be replaced by these cokernels. -/
 theorem FiniteFlag.nonempty_abelian_iff {P : ObjectProperty A} [P.IsClosedUnderIsomorphisms]
     {Y : A} {n : ℕ} :
@@ -135,7 +139,7 @@ lemma hasFiniteFlag_le [Q.ContainsZero] (hQ : E.IsExtensionClosed Q) (h : P ≤ 
   exact hX.induction_on (motive := Q) Q.prop_of_isZero
     (fun hS h₁ h₃ ↦ hQ.prop_X₂ hS h₁ (h _ h₃))
 
-/-- Finite flags generate the least extension-closed class containing zero and `P`. -/
+/-- Finite flags generate the least extension-closed class containing zero and {lean}`P`. -/
 lemma hasFiniteFlag_le_iff [Q.ContainsZero] (hQ : E.IsExtensionClosed Q) :
     E.hasFiniteFlag P ≤ Q ↔ P ≤ Q :=
   ⟨(E.le_hasFiniteFlag P).trans, hasFiniteFlag_le hQ⟩
@@ -145,8 +149,8 @@ lemma hasFiniteFlag_eq_self (E : ExactStructure C) (P : ObjectProperty C) [P.Con
     (hP : E.IsExtensionClosed P) : E.hasFiniteFlag P = P :=
   le_antisymm (hasFiniteFlag_le hP le_rfl) (E.le_hasFiniteFlag P)
 
-/-- Idempotence of `hasFiniteFlag`. For refinement of a given flag with specified flags
-on its factors, see `FiniteFlag.refinement`. -/
+/-- Idempotence of {name}`hasFiniteFlag`. For refinement of a given flag with specified flags
+on its factors, see {name}`FiniteFlag.refinement`. -/
 @[simp]
 lemma hasFiniteFlag_hasFiniteFlag (E : ExactStructure C) (P : ObjectProperty C) :
     E.hasFiniteFlag (E.hasFiniteFlag P) = E.hasFiniteFlag P :=

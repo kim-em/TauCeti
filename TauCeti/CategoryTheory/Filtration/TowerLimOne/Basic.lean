@@ -13,29 +13,35 @@ public import Mathlib.Data.Nat.Cast.Order.Basic
 public import TauCeti.CategoryTheory.Filtration.Basic
 public import TauCeti.CategoryTheory.Limits.Final
 public import TauCeti.CategoryTheory.Preadditive.Tower.Lim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complete filtrations have vanishing `lim¹` of their steps
+# Complete filtrations have vanishing $`\lim^1` of their steps
 
-Let `F` be a decreasing filtration of an object `X` of an abelian category with countable products,
-indexed by `ℤᵒᵖ`. Its *step tower* is the tower `n ↦ F^n X` (`n : ℕ`) with the inclusions as
-transitions; the indices `n ≥ 0` are cofinal in `ℤ`. We show that if the filtration is complete,
-then the product–difference map `1 - s` of the step tower is a split epimorphism, so
-`lim¹_n F^n X = 0`.
+Let $`F` be a decreasing filtration of an object $`X` of an abelian category with countable
+products, indexed by $`\mathbb{Z}^{\mathrm{op}}`. Its _step tower_ is the tower $`n \mapsto F^n X`
+($`n : \mathbb{N}`) with the inclusions as transitions; the indices $`n \ge 0` are cofinal in
+$`\mathbb{Z}`. We show that if the filtration is complete, then the product–difference map $`1 - s`
+of the step tower is a split epimorphism, so $`\lim^1_n F^n X = 0`.
 
-The proof: with `πₖ` the projections of `∏ₙ F^n X` and `ιₖ : F^k X ⟶ X` the inclusions, the
-partial sums `σₙ = Σ_{k<n} πₖ ≫ ιₖ` become compatible in the quotients `X / F^n X`, so completeness
-lifts them to `c : ∏ₙ F^n X ⟶ X`. Each `c - σₙ` vanishes in `X / F^n X`, hence factors as
-`tₙ ≫ ιₙ`, and the `tₙ` assemble to a section of `1 - s`.
+The proof: with $`\pi_k` the projections of $`\prod_n F^n X` and
+$`\iota_k : F^k X \longrightarrow X` the inclusions, the partial sums
+$`\sigma_n = \Sigma_{k<n} \pi_k \gg \iota_k` become compatible in the quotients $`X / F^n X`, so
+completeness lifts them to $`c : \prod_n F^n X \longrightarrow X`. Each $`c - \sigma_n` vanishes in
+$`X / F^n X`, hence factors as $`t_n \gg \iota_n`, and the $`t_n` assemble to a section of $`1 - s`.
 
 ## Main declarations
 
-* `CategoryTheory.FilteredObject.stepTower`: the tower `n ↦ F^n X` of a decreasing filtration.
-* `CategoryTheory.FilteredObject.quotientTower`, `CategoryTheory.FilteredObject.quotientTowerCone`:
-  the tower `n ↦ X / F^n X` of its quotients, and the cone of the projections `X ⟶ X / F^n X`.
-* `CategoryTheory.FilteredObject.IsComplete.isSplitEpi_towerDifference_stepTower`,
-  `CategoryTheory.FilteredObject.IsComplete.isZero_towerLimOne_stepTower`: for a complete
-  filtration, `1 - s` on the step tower is a split epimorphism and `lim¹_n F^n X = 0`.
+* {forward}`CategoryTheory.FilteredObject.stepTower`: the tower $`n \mapsto F^n X` of a decreasing
+  filtration.
+* {forward}`CategoryTheory.FilteredObject.quotientTower`,
+  {forward}`CategoryTheory.FilteredObject.quotientTowerCone`: the tower $`n \mapsto X / F^n X` of
+  its quotients, and the cone of the projections $`X \longrightarrow X / F^n X`.
+* {forward}`CategoryTheory.FilteredObject.IsComplete.isSplitEpi_towerDifference_stepTower`,
+  {forward}`CategoryTheory.FilteredObject.IsComplete.isZero_towerLimOne_stepTower`: for a complete
+  filtration, $`1 - s` on the step tower is a split epimorphism and $`\lim^1_n F^n X = 0`.
 
 ## References
 
@@ -53,8 +59,8 @@ open Limits Opposite
 
 variable {C : Type*} [Category* C]
 
-/-- The *step tower* `n ↦ F^n X` (`n : ℕ`) of a decreasing filtration, with the inclusions of steps
-as transitions. -/
+/-- The _step tower_ $`n \mapsto F^n X` ($`n : \mathbb{N}`) of a decreasing filtration, with the
+inclusions of steps as transitions. -/
 @[expose]
 def stepTower (F : FilteredObject C ℤᵒᵖ) : ℕᵒᵖ ⥤ C :=
   (Monotone.functor (Nat.mono_cast (α := ℤ))).op ⋙ F.filtrationDiagram
@@ -69,11 +75,12 @@ lemma stepTower_map (F : FilteredObject C ℤᵒᵖ) {m n : ℕ} (f : op n ⟶ o
     F.stepTower.map f = F.stepMap (homOfLE (Nat.cast_le.2 (leOfHom f.unop))).op :=
   F.filtrationDiagram_map _
 
-/-- The inclusion `F^n X ⟶ X` of the `n`-th term of the step tower. -/
+/-- The inclusion $`F^n X \longrightarrow X` of the {lean}`n`-th term of the step tower. -/
 def stepTowerι (F : FilteredObject C ℤᵒᵖ) (n : ℕ) : F.stepTower.obj (op n) ⟶ F.X :=
   F.stepι (op (n : ℤ))
 
-/-- The inclusion of the `n`-th term of the step tower is the inclusion of the step `F^n X`. -/
+/-- The inclusion of the {lean}`n`-th term of the step tower is the inclusion of the step $`F^n X`.
+-/
 lemma stepTowerι_eq (F : FilteredObject C ℤᵒᵖ) (n : ℕ) :
     F.stepTowerι n = F.stepι (op (n : ℤ)) :=
   (rfl)
@@ -92,12 +99,13 @@ section Quotient
 
 variable [HasZeroMorphisms C] [HasCokernels C]
 
-/-- The tower `n ↦ X / F^n X` (`n : ℕ`) of quotients of a decreasingly filtered object. -/
+/-- The tower $`n \mapsto X / F^n X` ($`n : \mathbb{N}`) of quotients of a decreasingly filtered
+object. -/
 @[expose]
 def quotientTower (F : FilteredObject C ℤᵒᵖ) : ℕᵒᵖ ⥤ C :=
   (Monotone.functor (Nat.mono_cast (α := ℤ))).op ⋙ F.quotientDiagram
 
-/-- The terms of the quotient tower are the quotients `X / F^n X`. -/
+/-- The terms of the quotient tower are the quotients $`X / F^n X`. -/
 @[simp]
 lemma quotientTower_obj (F : FilteredObject C ℤᵒᵖ) (n : ℕ) :
     F.quotientTower.obj (op n) = F.quotientDiagram.obj (op (n : ℤ)) :=
@@ -108,26 +116,28 @@ lemma quotientTower_map (F : FilteredObject C ℤᵒᵖ) {m n : ℕ} (f : op n �
     F.quotientTower.map f = F.quotientDiagram.map (homOfLE (Nat.cast_le.2 (leOfHom f.unop))).op :=
   (rfl)
 
-/-- The projections `X ⟶ X / F^n X` are compatible with the transitions of the quotient tower. -/
+/-- The projections $`X \longrightarrow X / F^n X` are compatible with the transitions of the
+quotient tower. -/
 @[reassoc, simp]
 lemma cokernel_π_quotientTower_map (F : FilteredObject C ℤᵒᵖ) {m n : ℕ} (f : op n ⟶ op m) :
     cokernel.π (F.stepι (op (n : ℤ))) ≫ F.quotientTower.map f =
       cokernel.π (F.stepι (op (m : ℤ))) :=
   F.cokernel_π_quotientDiagram_map (homOfLE (Nat.cast_le.2 (leOfHom f.unop))).op
 
-/-- The projections `X ⟶ X / F^n X` (`n : ℕ`), as a cone over the quotient tower: the cone
-`quotientCone` of all projections, restricted to the indices `n ≥ 0`. -/
+/-- The projections $`X \longrightarrow X / F^n X` ($`n : \mathbb{N}`), as a cone over the quotient
+tower: the cone {name}`quotientCone` of all projections, restricted to the indices $`n \ge 0`. -/
 abbrev quotientTowerCone (F : FilteredObject C ℤᵒᵖ) : Cone F.quotientTower where
   pt := F.X
   π := Functor.whiskerLeft (Monotone.functor (Nat.mono_cast (α := ℤ))).op F.quotientCone.π
 
-/-- The legs of the cone over the quotient tower are the projections `X ⟶ X / F^n X`. -/
+/-- The legs of the cone over the quotient tower are the projections $`X \longrightarrow X / F^n X`.
+-/
 lemma quotientTowerCone_π_app (F : FilteredObject C ℤᵒᵖ) (n : ℕ) :
     F.quotientTowerCone.π.app (op n) = cokernel.π (F.stepι (op (n : ℤ))) :=
   (rfl)
 
-/-- The cone over the quotient tower is the cone `quotientCone` of all projections, whiskered
-along the inclusion `ℕ → ℤ`. -/
+/-- The cone over the quotient tower is the cone {name}`quotientCone` of all projections, whiskered
+along the inclusion $`\mathbb{N} \to \mathbb{Z}`. -/
 lemma quotientTowerCone_eq_whisker (F : FilteredObject C ℤᵒᵖ) :
     F.quotientTowerCone = F.quotientCone.whisker (Monotone.functor (Nat.mono_cast (α := ℤ))).op :=
   (rfl)
@@ -138,7 +148,8 @@ namespace IsComplete
 
 variable [Abelian C] [HasCountableProducts C] {F : FilteredObject C ℤᵒᵖ}
 
-/-- The partial sums `σₙ = Σ_{k<n} πₖ ≫ ιₖ : ∏ₖ F^k X ⟶ X`. -/
+/-- The partial sums $`\sigma_n = \Sigma_{k<n} \pi_k \gg \iota_k : \prod_k F^k X \longrightarrow X`.
+-/
 private def partialSum (F : FilteredObject C ℤᵒᵖ) (n : ℕ) :
     (∏ᶜ fun k : ℕ ↦ F.stepTower.obj (op k)) ⟶ F.X :=
   ∑ k ∈ Finset.range n, Pi.π _ k ≫ F.stepTowerι k
@@ -147,8 +158,8 @@ private lemma partialSum_succ (F : FilteredObject C ℤᵒᵖ) (n : ℕ) :
     partialSum F (n + 1) = partialSum F n + Pi.π _ n ≫ F.stepTowerι n :=
   Finset.sum_range_succ _ n
 
-/-- The partial sums, followed by the projections to `X / F^n X`, as a cone over the quotients
-indexed by `ℕ`. -/
+/-- The partial sums, followed by the projections to $`X / F^n X`, as a cone over the quotients
+indexed by $`\mathbb{N}`. -/
 private def partialSumCone (F : FilteredObject C ℤᵒᵖ) : Cone F.quotientTower where
   pt := ∏ᶜ fun k : ℕ ↦ F.stepTower.obj (op k)
   π := NatTrans.ofOpSequence (fun n ↦ partialSum F n ≫ cokernel.π (F.stepι (op (n : ℤ))))
@@ -167,7 +178,8 @@ private def partialSumCone (F : FilteredObject C ℤᵒᵖ) : Cone F.quotientTow
       -- `F.quotientDiagram.map (homOfLE _).op` by `quotientTower_map`, so this is `h₁` and `h₂`.
       exact (Category.id_comp _).trans (h₁.trans h₂).symm
 
-/-- For a complete filtration, the lift `c : ∏ₖ F^k X ⟶ X` of the partial sums. -/
+/-- For a complete filtration, the lift $`c : \prod_k F^k X \longrightarrow X` of the partial sums.
+-/
 private def partialSumLift (hF : F.IsComplete) :
     (∏ᶜ fun k : ℕ ↦ F.stepTower.obj (op k)) ⟶ F.X :=
   (hF.isLimit.whiskerOfCofinal ⟨Nat.cast, Nat.mono_cast⟩
@@ -179,7 +191,7 @@ private lemma partialSumLift_π (hF : F.IsComplete) (n : ℕ) :
   (hF.isLimit.whiskerOfCofinal ⟨Nat.cast, Nat.mono_cast⟩ fun p ↦ ⟨p.toNat, Int.self_le_toNat p⟩).fac
     (partialSumCone F) (op n)
 
-/-- `c - σₙ` factors through `F^n X`. -/
+/-- $`c - \sigma_n` factors through $`F^n X`. -/
 private def sectionComponentAux (hF : F.IsComplete) (n : ℕ) :
     { t : (∏ᶜ fun k : ℕ ↦ F.stepTower.obj (op k)) ⟶ F.stepTower.obj (op n) //
       t ≫ F.stepTowerι n = partialSumLift hF - partialSum F n } :=
@@ -190,7 +202,7 @@ private def sectionComponentAux (hF : F.IsComplete) (n : ℕ) :
       simp only [Cofork.π_ofπ, Preadditive.sub_comp, sub_eq_zero]
       exact partialSumLift_π hF n)
 
-/-- The factorisation `tₙ` of `c - σₙ` through `F^n X`. -/
+/-- The factorisation $`t_n` of $`c - \sigma_n` through $`F^n X`. -/
 private def sectionComponent (hF : F.IsComplete) (n : ℕ) :
     (∏ᶜ fun k : ℕ ↦ F.stepTower.obj (op k)) ⟶ F.stepTower.obj (op n) :=
   (sectionComponentAux hF n).val
@@ -199,9 +211,9 @@ private lemma sectionComponent_stepι (hF : F.IsComplete) (n : ℕ) :
     sectionComponent hF n ≫ F.stepTowerι n = partialSumLift hF - partialSum F n :=
   (sectionComponentAux hF n).property
 
-/-- **Complete filtrations have split `1 - s` on their step towers.** For a complete decreasing
+/-- *Complete filtrations have split $`1 - s` on their step towers.* For a complete decreasing
 filtration of an object of an abelian category, the product–difference map of the tower
-`n ↦ F^n X` is a split epimorphism. -/
+$`n \mapsto F^n X` is a split epimorphism. -/
 theorem isSplitEpi_towerDifference_stepTower (hF : F.IsComplete) :
     IsSplitEpi F.stepTower.towerDifference := by
   refine ⟨⟨Pi.lift (sectionComponent hF), Pi.hom_ext _ _ fun n ↦ ?_⟩⟩
@@ -211,7 +223,7 @@ theorem isSplitEpi_towerDifference_stepTower (hF : F.IsComplete) :
     sectionComponent_stepι, partialSum_succ]
   abel
 
-/-- **Complete filtrations have `lim¹_n F^n X = 0`.** -/
+/-- *Complete filtrations have $`\lim^1_n F^n X = 0`.* -/
 theorem isZero_towerLimOne_stepTower (hF : F.IsComplete) : IsZero F.stepTower.towerLimOne := by
   have := hF.isSplitEpi_towerDifference_stepTower
   exact isZero_cokernel_of_epi _

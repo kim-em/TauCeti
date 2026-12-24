@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.TensorIso
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Basic
 
+set_option doc.verso true
+
 /-!
 # The represented internal-Hom comparison with free right modules
 
@@ -21,7 +23,7 @@ with the free-module counit; these identities require no rigidity.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §7.9 and Theorem 7.10.1.
 -/
 

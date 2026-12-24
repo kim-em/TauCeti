@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.RingTheory.Finiteness.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom to and from a biproduct in a linear category
@@ -18,8 +21,9 @@ morphisms out of its summands. In a linear category this is a linear equivalence
 and rank of the Hom module can be read summand by summand. Dually, morphisms into a biproduct
 are families of morphisms into its summands.
 
-Scalars also pull out of the morphism `biproduct.matrix m` between biproducts assembled from a
-matrix `m` of morphisms between the summands (`CategoryTheory.Limits.biproduct.matrix_smul`).
+Scalars also pull out of the morphism {name}`CategoryTheory.Limits.biproduct.matrix` of $`m` between
+biproducts assembled from a matrix $`m` of morphisms between the summands
+({forward}`CategoryTheory.Limits.biproduct.matrix_smul`).
 -/
 
 public section

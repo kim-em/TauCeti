@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Comma.Arrow.StageColimits
 public import TauCeti.CategoryTheory.Elements.WeightedColimit.Diagram
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
+set_option doc.verso true
+
 /-!
 # Hom weights for arrows between stages
 
@@ -432,7 +434,7 @@ theorem stageArrowWeightedDiagramDiagonalIso_hom_app (i : I) :
   rfl
 
 /-- At each stage the inverse diagonal comparison is the inverse identity-arrow evaluation,
-which `identityArrowWeightColimitIso_inv` identifies with the distinguished generator. -/
+which {name}`identityArrowWeightColimitIso_inv` identifies with the distinguished generator. -/
 theorem stageArrowWeightedDiagramDiagonalIso_inv_app (i : I) :
     letI : HasColimit ((Elements.π (F.stageArrowWeight D U (.mk (𝟙 i)))).op ⋙ P i) :=
       inferInstanceAs (HasColimit ((Elements.π (F.stageArrowWeight D U (.mk (𝟙 i)))).op ⋙

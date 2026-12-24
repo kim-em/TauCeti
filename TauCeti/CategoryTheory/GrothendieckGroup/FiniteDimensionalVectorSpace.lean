@@ -9,39 +9,44 @@ public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import TauCeti.Algebra.Category.FGModuleCat.Projective
 public import TauCeti.CategoryTheory.GrothendieckGroup.Abelian
 public import Mathlib.Algebra.Category.FGModuleCat.EssentiallySmall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grothendieck groups of finite-dimensional vector spaces
 
-For a division ring `k`, `FGModuleCat k` is Mathlib's category of finite-dimensional left
-`k`-vector spaces.
-Every object is projective, so every short exact sequence in this category splits. Dimension is
-therefore additive for both split and abelian Grothendieck groups.
+For a division ring $`k`, {name}`FGModuleCat` of $`k` is Mathlib's category of finite-dimensional
+left $`k`-vector spaces. Every object is projective, so every short exact sequence in this category
+splits. Dimension is therefore additive for both split and abelian Grothendieck groups.
 
 This file computes both groups. The dimension homomorphisms are upgraded to the additive
-equivalences `TauCeti.SplitK0.finrankEquiv` and `TauCeti.AbelianK0.finrankEquiv`. Every
-one-dimensional space has class a generator, and every object class is its dimension times that
-generator. The corresponding formulas for arbitrary additive invariants record the universal
-property in this concrete example. The equivalences assume `Small.{v} k`, ensuring that the
-carrier universe `v` contains a model of the one-dimensional space; this is automatic when the
-scalars and carriers live in the same universe.
+equivalences {forward}`TauCeti.SplitK0.finrankEquiv` and {forward}`TauCeti.AbelianK0.finrankEquiv`.
+Every one-dimensional space has class a generator, and every object class is its dimension times
+that generator. The corresponding formulas for arbitrary additive invariants record the universal
+property in this concrete example. The equivalences assume {forward_lean}`Small.{v} k`, ensuring
+that the carrier universe $`v` contains a model of the one-dimensional space; this is automatic when
+the scalars and carriers live in the same universe.
 
 ## Main results
 
-* `FGModuleCat.projective`: every finite-dimensional vector space is projective.
-* `FGModuleCat.nonempty_splitting_of_shortExact`: every short exact sequence of
+* {name}`FGModuleCat.projective`: every finite-dimensional vector space is projective.
+* {name}`FGModuleCat.nonempty_splitting_of_shortExact`: every short exact sequence of
   finite-dimensional vector spaces splits.
-* `TauCeti.SplitK0.finrankEquiv`: split `K₀` of finite-dimensional vector spaces is `ℤ`.
-* `TauCeti.AbelianK0.finrankEquiv`: abelian `K₀` of finite-dimensional vector spaces is `ℤ`.
-* `TauCeti.SplitK0.isoClassModelFinrankEquiv` and `TauCeti.AbelianK0.isoClassModelFinrankEquiv`:
-  the same computations over any model of the isomorphism classes, such as a chosen skeleton,
-  with `TauCeti.SplitK0.equiv_trans_isoClassModelFinrankEquiv` and
-  `TauCeti.AbelianK0.equiv_trans_isoClassModelFinrankEquiv`: the computation is independent of the
-  model, since the canonical isomorphism between two presentations commutes with dimension.
+* {forward}`TauCeti.SplitK0.finrankEquiv`: split $`K_0` of finite-dimensional vector spaces is
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.AbelianK0.finrankEquiv`: abelian $`K_0` of finite-dimensional vector spaces is
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.SplitK0.isoClassModelFinrankEquiv` and
+  {forward}`TauCeti.AbelianK0.isoClassModelFinrankEquiv`: the same computations over any model of
+  the isomorphism classes, such as a chosen skeleton, with
+  {forward}`TauCeti.SplitK0.equiv_trans_isoClassModelFinrankEquiv` and
+  {forward}`TauCeti.AbelianK0.equiv_trans_isoClassModelFinrankEquiv`: the computation is independent
+  of the model, since the canonical isomorphism between two presentations commutes with dimension.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Sections 5--6.
 -/
 
@@ -115,7 +120,8 @@ private noncomputable def finrankInvariant : AdditiveInvariant (FGModuleCat.{v} 
   map_iso {_ _} e := congrArg Int.ofNat (FGModuleCat.isoToLinearEquiv e).finrank_eq
   map_biprod X Y := congrArg Int.ofNat (FGModuleCat.finrank_biprod k X Y)
 
-/-- Dimension as a homomorphism from split `K₀` of finite-dimensional vector spaces to `ℤ`. -/
+/-- Dimension as a homomorphism from split $`K_0` of finite-dimensional vector spaces to
+$`\mathbb{Z}`. -/
 noncomputable def finrank : SplitK0 (FGModuleCat.{v} k) →+ ℤ :=
   lift (finrankInvariant k)
 
@@ -125,7 +131,7 @@ theorem finrank_of (X : FGModuleCat.{v} k) :
     finrank k (of X) = Module.finrank k X :=
   lift_of (finrankInvariant k) X
 
-/-- Every object class in split `K₀` is its dimension times the class of the one-dimensional
+/-- Every object class in split $`K_0` is its dimension times the class of the one-dimensional
 space. -/
 theorem of_eq_finrank_nsmul (L X : FGModuleCat.{v} k) (hL : Module.finrank k L = 1) :
     (of X : SplitK0 (FGModuleCat.{v} k)) = Module.finrank k X • of L :=
@@ -149,7 +155,7 @@ private theorem eq_finrank_zsmul [Small.{v} k] (x : SplitK0 (FGModuleCat.{v} k))
         _ = (-finrank k x) • of (line k) := (neg_zsmul _ _).symm
         _ = finrank k (-x) • of (line k) := by rw [map_neg]
 
-/-- Dimension identifies split `K₀` of finite-dimensional vector spaces with `ℤ`. -/
+/-- Dimension identifies split $`K_0` of finite-dimensional vector spaces with $`\mathbb{Z}`. -/
 noncomputable def finrankEquiv [Small.{v} k] : SplitK0 (FGModuleCat.{v} k) ≃+ ℤ :=
   AddEquiv.ofBijective (finrank k) ⟨
     fun x y h ↦ by rw [eq_finrank_zsmul k x, eq_finrank_zsmul k y, h],
@@ -208,7 +214,8 @@ private noncomputable def fromSplitEquiv :
   apply (fromSplitEquiv k).injective
   simp
 
-/-- Dimension as a homomorphism from abelian `K₀` of finite-dimensional vector spaces to `ℤ`. -/
+/-- Dimension as a homomorphism from abelian $`K_0` of finite-dimensional vector spaces to
+$`\mathbb{Z}`. -/
 noncomputable def finrank : AbelianK0 (FGModuleCat.{v} k) →+ ℤ :=
   (SplitK0.finrank k).comp (fromSplitEquiv k).symm.toAddMonoidHom
 
@@ -219,7 +226,7 @@ theorem finrank_of (X : FGModuleCat.{v} k) :
   simp only [finrank, AddMonoidHom.comp_apply, AddEquiv.toAddMonoidHom_eq_coe,
     AddMonoidHom.coe_ofClass, fromSplitEquiv_symm_of, SplitK0.finrank_of]
 
-/-- Every object class in abelian `K₀` is its dimension times the class of the one-dimensional
+/-- Every object class in abelian $`K_0` is its dimension times the class of the one-dimensional
 space. -/
 theorem of_eq_finrank_nsmul (L X : FGModuleCat.{v} k) (hL : Module.finrank k L = 1) :
     (of X : AbelianK0 (FGModuleCat.{v} k)) = Module.finrank k X • of L := by
@@ -227,7 +234,7 @@ theorem of_eq_finrank_nsmul (L X : FGModuleCat.{v} k) (hL : Module.finrank k L =
   simpa only [map_nsmul, fromSplitEquiv_symm_of] using
     SplitK0.of_eq_finrank_nsmul k L X hL
 
-/-- Dimension identifies abelian `K₀` of finite-dimensional vector spaces with `ℤ`. -/
+/-- Dimension identifies abelian $`K_0` of finite-dimensional vector spaces with $`\mathbb{Z}`. -/
 noncomputable def finrankEquiv [Small.{v} k] : AbelianK0 (FGModuleCat.{v} k) ≃+ ℤ :=
   (fromSplitEquiv k).symm.trans (SplitK0.finrankEquiv k)
 
@@ -265,8 +272,9 @@ variable (k : Type u) [DivisionRing k] [Small.{v} k] {I J : Type*}
 
 namespace SplitK0
 
-/-- Over any model `m` of the isomorphism classes of finite-dimensional vector spaces, such as a
-chosen skeleton, the split `K₀` presented on `m` is identified with `ℤ` by dimension. -/
+/-- Over any model {lean}`m` of the isomorphism classes of finite-dimensional vector spaces, such as
+a chosen skeleton, the split $`K_0` presented on {lean}`m` is identified with $`\mathbb{Z}` by
+dimension. -/
 noncomputable def isoClassModelFinrankEquiv (m : IsoClassModel (FGModuleCat.{v} k) I) :
     m.K0 (splitObjectRelations (FGModuleCat.{v} k)) ≃+ ℤ :=
   (isoClassModelEquiv m).symm.trans (finrankEquiv k)
@@ -278,7 +286,7 @@ theorem isoClassModelFinrankEquiv_of (m : IsoClassModel (FGModuleCat.{v} k) I)
     isoClassModelFinrankEquiv k m (IsoClassModel.K0.of X) = Module.finrank k X := by
   simp [isoClassModelFinrankEquiv]
 
-/-- The dimension computation of split `K₀` is independent of the chosen model: over two models,
+/-- The dimension computation of split $`K_0` is independent of the chosen model: over two models,
 the dimension equivalences differ by the canonical isomorphism between the two presentations. -/
 @[simp]
 theorem equiv_trans_isoClassModelFinrankEquiv (m : IsoClassModel (FGModuleCat.{v} k) I)
@@ -292,9 +300,9 @@ end SplitK0
 
 namespace AbelianK0
 
-/-- Over any model `m` of the isomorphism classes of finite-dimensional vector spaces, such as a
-chosen skeleton, the abelian `K₀` presented on `m` by the short exact sequences is identified with
-`ℤ` by dimension. -/
+/-- Over any model {lean}`m` of the isomorphism classes of finite-dimensional vector spaces, such as
+a chosen skeleton, the abelian $`K_0` presented on {lean}`m` by the short exact sequences is
+identified with $`\mathbb{Z}` by dimension. -/
 noncomputable def isoClassModelFinrankEquiv (m : IsoClassModel (FGModuleCat.{v} k) I) :
     m.K0 (exactObjectRelations (ExactStructure.abelian (FGModuleCat.{v} k))) ≃+ ℤ :=
   (ExactK0.isoClassModelEquiv m).symm.trans ((toExactK0 _).symm.trans (finrankEquiv k))
@@ -306,7 +314,7 @@ theorem isoClassModelFinrankEquiv_of (m : IsoClassModel (FGModuleCat.{v} k) I)
     isoClassModelFinrankEquiv k m (IsoClassModel.K0.of X) = Module.finrank k X := by
   simp [isoClassModelFinrankEquiv]
 
-/-- The dimension computation of abelian `K₀` is independent of the chosen model: over two
+/-- The dimension computation of abelian $`K_0` is independent of the chosen model: over two
 models, the dimension equivalences differ by the canonical isomorphism between the two
 presentations. -/
 @[simp]

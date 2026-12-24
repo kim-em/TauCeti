@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 
+set_option doc.verso true
+
 /-!
 # Subdivisions of multispan diagrams
 
@@ -16,11 +18,14 @@ identity faces to their original chamber. Any coefficient category supports the
 refined index and its comparison with the original diagram pulled back along
 this projection. The identity-face relation records the graph used for descent.
 
-Adapted from `Mei/CategoryTheory/Limits/Multispan/Subdivision.lean` in
+Adapted from [Mei/CategoryTheory/Limits/Multispan/Subdivision.lean][Subdivision] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 The original source credits Codex and carries the notice
 Copyright (c) 2026 Mei contributors. All rights reserved.
+
+[Subdivision]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Limits/Multispan/Subdivision.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

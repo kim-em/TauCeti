@@ -8,44 +8,49 @@ module
 public import Mathlib.CategoryTheory.Abelian.Subcategory
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakKernels
 public import TauCeti.CategoryTheory.FinitelyPresentedFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Freyd-Auslander criterion
 
-Let `C` be a preadditive category with finite biproducts. The finitely presented functors
-`Cᵒᵖ ⥤ AddCommGrpCat` (`TauCeti.isFinitelyPresentedFunctor C`, the category `mod C`) are closed
-under kernels in the functor category exactly when `C` has weak kernels
-(`TauCeti.hasWeakKernels_iff_isClosedUnderKernels`).
+Let $`C` be a preadditive category with finite biproducts. The finitely presented functors
+$`C^{\mathrm{op}} \to \operatorname{AddCommGrpCat}` ({name}`TauCeti.isFinitelyPresentedFunctor`
+$`C`, the category $`\operatorname{mod}(C)`) are closed under kernels in the functor category
+exactly when $`C` has weak kernels ({forward}`TauCeti.hasWeakKernels_iff_isClosedUnderKernels`).
 
-Since `mod C` already contains zero and is closed under cokernels and finite
+Since $`\operatorname{mod}(C)` already contains zero and is closed under cokernels and finite
 products, Mathlib's instance for subcategories of abelian categories closed under kernels and
-cokernels then makes `(isFinitelyPresentedFunctor C).FullSubcategory` abelian, with kernels and
-cokernels computed in the functor category, whenever `C` has weak kernels. Abelian and
-pretriangulated categories have weak kernels.
+cokernels then makes {name}`CategoryTheory.ObjectProperty.FullSubcategory` of
+{name}`TauCeti.isFinitelyPresentedFunctor` $`C` abelian, with kernels and cokernels computed in the
+functor category, whenever $`C` has weak kernels. Abelian and pretriangulated categories have weak
+kernels.
 
-The proof goes through representable functors. If `C` has weak kernels, the kernel of any
-morphism `(-, Z) ⟶ F` to a finitely presented functor `F` is the image of `(-, w)` for some
-`w : W ⟶ Z`: if `F` is presented by `f : X ⟶ Y` and the morphism is `(-, u)` followed by the
-projection `(-, Y) ⟶ F`, take for `w` a weak kernel of `[u, f] : Z ⊞ X ⟶ Y` followed by the
-projection to `Z`. Applying this twice presents the kernel of a morphism of finitely presented
-functors. Conversely, if the kernel of `(-, g)` is finitely presented, it is a quotient of some
-representable `(-, X)`, and the corresponding morphism `X ⟶ Y` is a weak kernel of `g`.
+The proof goes through representable functors. If $`C` has weak kernels, the kernel of any morphism
+$`(-, Z) \longrightarrow F` to a finitely presented functor $`F` is the image of $`(-, w)` for some
+$`w : W \longrightarrow Z`: if $`F` is presented by $`f : X \longrightarrow Y` and the morphism is
+$`(-, u)` followed by the projection $`(-, Y) \longrightarrow F`, take for $`w` a weak kernel of
+$`[u, f] : Z \boxplus X \longrightarrow Y` followed by the projection to $`Z`. Applying this twice
+presents the kernel of a morphism of finitely presented functors. Conversely, if the kernel of
+$`(-, g)` is finitely presented, it is a quotient of some representable $`(-, X)`, and the
+corresponding morphism $`X \longrightarrow Y` is a weak kernel of $`g`.
 
 ## Main declarations
 
-* `TauCeti.IsFinitelyPresentedFunctor.exists_exact_preadditiveYoneda_map`: with weak kernels,
-  the kernel of a morphism from a representable functor to a finitely presented functor is the
-  image of a representable functor.
-* `TauCeti.IsFinitelyPresentedFunctor.of_isLimit_kernelFork`: with weak kernels, the kernel of a
-  morphism of finitely presented functors is finitely presented.
-* `TauCeti.hasWeakKernels_of_isClosedUnderKernels`: the converse.
-* `TauCeti.hasWeakKernels_iff_isClosedUnderKernels`: the Freyd-Auslander criterion.
+* {forward}`TauCeti.IsFinitelyPresentedFunctor.exists_exact_preadditiveYoneda_map`: with weak
+  kernels, the kernel of a morphism from a representable functor to a finitely presented functor is
+  the image of a representable functor.
+* {forward}`TauCeti.IsFinitelyPresentedFunctor.of_isLimit_kernelFork`: with weak kernels, the kernel
+  of a morphism of finitely presented functors is finitely presented.
+* {forward}`TauCeti.hasWeakKernels_of_isClosedUnderKernels`: the converse.
+* {forward}`TauCeti.hasWeakKernels_iff_isClosedUnderKernels`: the Freyd-Auslander criterion.
 
 ## References
 
-* M. Auslander, *Coherent functors*, Proceedings of the Conference on Categorical Algebra
+* M. Auslander, _Coherent functors_, Proceedings of the Conference on Categorical Algebra
   (La Jolla, 1965), Springer, 1966, 189-231.
-* P. Freyd, *Representations in abelian categories*, Proceedings of the Conference on Categorical
+* P. Freyd, _Representations in abelian categories_, Proceedings of the Conference on Categorical
   Algebra (La Jolla, 1965), Springer, 1966, 95-120.
 -/
 
@@ -65,8 +70,9 @@ variable [HasWeakKernels C] [HasFiniteBiproducts C]
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-/-- If `C` has weak kernels, the kernel of a morphism `α : (-, Z) ⟶ F` to a finitely presented
-functor is the image of `(-, w)` for some morphism `w : W ⟶ Z` of `C`. -/
+/-- If {lean}`C` has weak kernels, the kernel of a morphism $`\alpha : (-, Z) \longrightarrow F` to
+a finitely presented functor is the image of $`(-, w)` for some morphism $`w : W \longrightarrow Z`
+of {lean}`C`. -/
 theorem IsFinitelyPresentedFunctor.exists_exact_preadditiveYoneda_map
     (hF : IsFinitelyPresentedFunctor F) {Z : C} (α : preadditiveYoneda.obj Z ⟶ F) :
     ∃ (W : C) (w : W ⟶ Z) (h : preadditiveYoneda.map w ≫ α = 0),
@@ -91,8 +97,8 @@ theorem IsFinitelyPresentedFunctor.exists_exact_preadditiveYoneda_map
       simp [hx]
     exact ⟨weakKernel.lift _ _ hzx, by simp⟩
 
-/-- If `C` has weak kernels, the kernel of a morphism of finitely presented functors is finitely
-presented. -/
+/-- If {lean}`C` has weak kernels, the kernel of a morphism of finitely presented functors is
+finitely presented. -/
 theorem IsFinitelyPresentedFunctor.of_isLimit_kernelFork {φ : F ⟶ G} {c : KernelFork φ}
     (hc : IsLimit c) (hF : IsFinitelyPresentedFunctor F) (hG : IsFinitelyPresentedFunctor G) :
     IsFinitelyPresentedFunctor c.pt := by
@@ -128,7 +134,7 @@ theorem IsFinitelyPresentedFunctor.of_isLimit_kernelFork {φ : F ⟶ G} {c : Ker
     exact hw'S x ((congrArg (fun ψ ↦ ψ.app (op V) x) hr).symm.trans
       ((congrArg (c.ι.app (op V)) hx).trans (map_zero _)))
 
-/-- If `C` has weak kernels, the finitely presented functors are closed under kernels in the
+/-- If {lean}`C` has weak kernels, the finitely presented functors are closed under kernels in the
 functor category. -/
 instance : (isFinitelyPresentedFunctor C).IsClosedUnderKernels where
   kernels_le := by
@@ -137,9 +143,10 @@ instance : (isFinitelyPresentedFunctor C).IsClosedUnderKernels where
 
 end WeakKernels
 
-/-- If `C` has finite biproducts and the finitely presented functors are closed under kernels in
-the functor category, then `C` has weak kernels: a weak kernel of `g : Y ⟶ Z` is given by a
-representable functor mapping onto the kernel of `(-, g)`. -/
+/-- If {lean}`C` has finite biproducts and the finitely presented functors are closed under kernels
+in the functor category, then {lean}`C` has weak kernels: a weak kernel of
+$`g : Y \longrightarrow Z` is given by a representable functor mapping onto the kernel of $`(-, g)`.
+-/
 theorem hasWeakKernels_of_isClosedUnderKernels [HasFiniteBiproducts C]
     [(isFinitelyPresentedFunctor C).IsClosedUnderKernels] : HasWeakKernels C where
   hasWeakLimit {Y Z} g := by
@@ -156,10 +163,10 @@ theorem hasWeakKernels_of_isClosedUnderKernels [HasFiniteBiproducts C]
     refine ⟨hl.choose, preadditiveYoneda.map_injective ?_⟩
     simp [hw, reassoc_of% hl.choose_spec]
 
-/-- **The Freyd-Auslander criterion.** A preadditive category `C` with finite biproducts has weak
-kernels exactly when the finitely presented functors `Cᵒᵖ ⥤ AddCommGrpCat` are closed under
-kernels in the functor category. This makes `mod C` an abelian category, with kernels and
-cokernels computed in the functor category. -/
+/-- *The Freyd-Auslander criterion.* A preadditive category {lean}`C` with finite biproducts has
+weak kernels exactly when the finitely presented functors {lean}`Cᵒᵖ ⥤ AddCommGrpCat` are closed
+under kernels in the functor category. This makes $`\operatorname{mod}(C)` an abelian category, with
+kernels and cokernels computed in the functor category. -/
 theorem hasWeakKernels_iff_isClosedUnderKernels [HasFiniteBiproducts C] :
     HasWeakKernels C ↔ (isFinitelyPresentedFunctor C).IsClosedUnderKernels :=
   ⟨fun _ ↦ inferInstance, fun _ ↦ hasWeakKernels_of_isClosedUnderKernels⟩

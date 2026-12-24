@@ -9,61 +9,67 @@ public import Mathlib.CategoryTheory.Action
 public import Mathlib.Data.Bundle
 public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.CategoryTheory.Groupoid.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear representations of groupoids on families of modules
 
-A **representation** of a groupoid `C` on a family `V` of `R`-modules indexed by its objects
-(`TauCeti.GroupoidRepresentation R C V`) lets each arrow `f : m ⟶ n` act by an `R`-linear map
-`V m → V n`, the identities acting by the identity and composites by composites. When `V` is a
-vector bundle over the objects of a Lie groupoid, this is the algebraic part of a vector bundle
-with an action of the arrows: on a proper étale presentation of an orbifold it is the data of a
-vector orbibundle, whose smoothness is the subject of
-`TauCeti.Geometry.Manifold.Groupoid.Representation`. The fibres are those of the given family `V`,
-so a representation is data over `V`, rather than a functor to modules with arbitrary values on
-objects.
+A *representation* of a groupoid $`C` on a family $`V` of $`R`-modules indexed by its objects
+({forward}`TauCeti.GroupoidRepresentation` applied to $`R`, $`C` and $`V`) lets each arrow
+$`f : m \longrightarrow n` act by an $`R`-linear map $`V m \to V n`, the identities acting by the
+identity and composites by composites. When $`V` is a vector bundle over the objects of a Lie
+groupoid, this is the algebraic part of a vector bundle with an action of the arrows: on a proper
+étale presentation of an orbifold it is the data of a vector orbibundle, whose smoothness is the
+subject of {module -checked}`TauCeti.Geometry.Manifold.Groupoid.Representation`. The fibres are
+those of the given family $`V`, so a representation is data over $`V`, rather than a functor to
+modules with arbitrary values on objects.
 
-A representation acts on the total space `Bundle.TotalSpace F V` along its projection
-(`TauCeti.GroupoidRepresentation.toGroupoidAction`): the arrow `f : m ⟶ n` sends `(m, v)` to
-`(n, f · v)`. In a groupoid every arrow acts by a linear equivalence
-(`TauCeti.GroupoidRepresentation.linearEquiv`), with inverse the action of the inverse arrow.
+A representation acts on the total space {forward_lean}`Bundle.TotalSpace F V` along its projection
+({forward}`TauCeti.GroupoidRepresentation.toGroupoidAction`): the arrow $`f : m \longrightarrow n`
+sends $`(m, v)` to $`(n, f \cdot v)`. In a groupoid every arrow acts by a linear equivalence
+({forward}`TauCeti.GroupoidRepresentation.linearEquiv`), with inverse the action of the inverse
+arrow.
 
-The **invariant sections** (`TauCeti.GroupoidRepresentation.invariants`) are the families
-`s m ∈ V m` with `f · s m = s n` for every arrow `f : m ⟶ n`. They form a submodule of the
-sections, and the value of an invariant section at `m` is fixed by the automorphism group of
-`m`, which acts on `V m` through the representation
-`TauCeti.GroupoidRepresentation.autRepresentation m`. So an invariant section vanishes wherever
-this isotropy representation has no nonzero fixed vector
-(`TauCeti.GroupoidRepresentation.apply_eq_zero_of_mem_invariants`), even though the family `V`
-itself may be trivial.
+The *invariant sections* ({forward}`TauCeti.GroupoidRepresentation.invariants`) are the families
+$`s m \in V m` with $`f \cdot s m = s n` for every arrow $`f : m \longrightarrow n`. They form a
+submodule of the sections, and the value of an invariant section at $`m` is fixed by the
+automorphism group of $`m`, which acts on $`V(m)` through the representation
+{forward}`TauCeti.GroupoidRepresentation.autRepresentation` at $`m`. So an invariant section
+vanishes wherever this isotropy representation has no nonzero fixed vector
+({forward}`TauCeti.GroupoidRepresentation.apply_eq_zero_of_mem_invariants`), even though the family
+$`V` itself may be trivial.
 
-For the action category `G ⋉ Y` of a monoid action, a representation `σ` of `G` on a module `W`
-gives a representation of `G ⋉ Y` on the trivial family with fibre `W`
-(`TauCeti.GroupoidRepresentation.ofRepresentation`), the arrow labelled `g` acting by `σ g`. Its
-invariant sections are the maps `s : Y → W` with `s (g • y) = σ g (s y)`
-(`TauCeti.GroupoidRepresentation.mem_invariants_ofRepresentation_iff`). Over the point with the
-action of `ℤˣ`, the global quotient `[*/(ℤ/2)]`, the sign representation on `R` is a
-representation of a trivial family with no nonzero invariant section
-(`TauCeti.GroupoidRepresentation.invariants_ofRepresentation_sign_eq_bot`): its invariant sections
-contain no frame, although the constant section `1` frames the family.
+For the action category $`G \ltimes Y` of a monoid action, a representation $`\sigma` of $`G` on a
+module $`W` gives a representation of $`G \ltimes Y` on the trivial family with fibre $`W`
+({forward}`TauCeti.GroupoidRepresentation.ofRepresentation`), the arrow labelled $`g` acting by
+$`\sigma g`. Its invariant sections are the maps $`s : Y \to W` with
+$`s(g \cdot y) = \sigma(g)(s(y))`
+({forward}`TauCeti.GroupoidRepresentation.mem_invariants_ofRepresentation_iff`). Over the point with
+the action of $`\mathbb{Z}^x`, the global quotient $`[\cdot/(\mathbb{Z}/2)]`, the sign
+representation on $`R` is a representation of a trivial family with no nonzero invariant section
+({forward}`TauCeti.GroupoidRepresentation.invariants_ofRepresentation_sign_eq_bot`): its invariant
+sections contain no frame, although the constant section $`1` frames the family.
 
 ## Main definitions
 
-* `TauCeti.GroupoidRepresentation R C V`: a representation of `C` on the family `V`.
-* `TauCeti.GroupoidRepresentation.toGroupoidAction`: its action on the total space.
-* `TauCeti.GroupoidRepresentation.linearEquiv`: the linear equivalence by which an arrow of a
-  groupoid acts.
-* `TauCeti.GroupoidRepresentation.autRepresentation`: the representation of the automorphism
-  group of an object on its fibre.
-* `TauCeti.GroupoidRepresentation.invariants`: the submodule of invariant sections.
-* `TauCeti.GroupoidRepresentation.ofRepresentation`: the representation of an action category
-  given by a representation of the acting monoid.
+* {forward}`TauCeti.GroupoidRepresentation` applied to $`R`, $`C` and $`V`: a representation of $`C`
+  on the family $`V`.
+* {forward}`TauCeti.GroupoidRepresentation.toGroupoidAction`: its action on the total space.
+* {forward}`TauCeti.GroupoidRepresentation.linearEquiv`: the linear equivalence by which an arrow of
+  a groupoid acts.
+* {forward}`TauCeti.GroupoidRepresentation.autRepresentation`: the representation of the
+  automorphism group of an object on its fibre.
+* {forward}`TauCeti.GroupoidRepresentation.invariants`: the submodule of invariant sections.
+* {forward}`TauCeti.GroupoidRepresentation.ofRepresentation`: the representation of an action
+  category given by a representation of the acting monoid.
 
 ## References
 
-* I. Moerdijk and J. Mrčun, *Introduction to foliations and Lie groupoids*, Cambridge Stud. Adv.
+* I. Moerdijk and J. Mrčun, _Introduction to foliations and Lie groupoids_, Cambridge Stud. Adv.
   Math. 91, Cambridge University Press (2003), Section 5.3 (representations of groupoids).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and stringy topology*, Cambridge Tracts in Math. 171,
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and stringy topology_, Cambridge Tracts in Math. 171,
   Cambridge University Press (2007), Section 2.1 (orbifold vector bundles).
 -/
 
@@ -73,16 +79,18 @@ open CategoryTheory Bundle
 
 namespace TauCeti
 
-/-- A **representation** of the category `C`, typically a groupoid, on a family `V` of `R`-modules
-indexed by its objects: each arrow `f : m ⟶ n` acts by an `R`-linear map `V m → V n`, the identity
-arrows by the identity maps, and composites of arrows by composites of the maps. -/
+/-- A *representation* of the category {lean}`C`, typically a groupoid, on a family {lean}`V` of
+{lean}`R`-modules indexed by its objects: each arrow $`f : m \longrightarrow n` acts by an
+{lean}`R`-linear map $`V m \to V n`, the identity arrows by the identity maps, and composites of
+arrows by composites of the maps. -/
 structure GroupoidRepresentation (R : Type*) [Semiring R] (C : Type*) [Category C]
     (V : C → Type*) [∀ m, AddCommMonoid (V m)] [∀ m, Module R (V m)] where
-  /-- The linear map `V m → V n` by which an arrow `m ⟶ n` acts. -/
+  /-- The linear map {lean}`V m → V n` by which an arrow $`m \longrightarrow n` acts. -/
   map {m n : C} : (m ⟶ n) → V m →ₗ[R] V n
-  /-- The identity arrow of `m` acts by the identity of `V m`. -/
+  /-- The identity arrow of {lean}`m` acts by the identity of {lean}`V m`. -/
   map_id (m : C) : map (𝟙 m) = LinearMap.id
-  /-- The composite `f ≫ g` acts by the action of `f` followed by the action of `g`. -/
+  /-- The composite $`f \gg g` acts by the action of {lean}`f` followed by the action of {lean}`g`.
+-/
   map_comp {m n k : C} (f : m ⟶ n) (g : n ⟶ k) : map (f ≫ g) = map g ∘ₗ map f
 
 namespace GroupoidRepresentation
@@ -117,9 +125,9 @@ theorem map_comp_apply {m n k : C} (f : m ⟶ n) (g : n ⟶ k) (v : V m) :
 
 variable (F : Type*)
 
-/-- **The action of a representation on the total space.** The arrow `f : m ⟶ n` sends the
-point `(m, v)` of the total space `Bundle.TotalSpace F V` to `(n, f · v)`; this is an action of
-`C` along the projection to the objects. -/
+/-- *The action of a representation on the total space.* The arrow $`f : m \longrightarrow n` sends
+the point $`(m, v)` of the total space {lean}`Bundle.TotalSpace F V` to $`(n, f \cdot v)`; this is
+an action of {lean}`C` along the projection to the objects. -/
 @[implicit_reducible]
 def toGroupoidAction : GroupoidAction C (TotalSpace.proj : TotalSpace F V → C) where
   act a x h := ⟨a.right, ρ.map (eqToHom h.symm ≫ a.hom) x.snd⟩
@@ -140,14 +148,15 @@ def toGroupoidAction : GroupoidAction C (TotalSpace.proj : TotalSpace F V → C)
     refine (key _ (Quiver.Total.mk_comp_mk f g) (Quiver.Total.comp_left _ _ rfl)).trans ?_
     simp
 
-/-- The action of a total arrow `a` on a point `x` over its source: the arrow, moved to start at
-the base point of `x`, acts on the vector of `x`. -/
+/-- The action of a total arrow {lean}`a` on a point {lean}`x` over its source: the arrow, moved to
+start at the base point of {lean}`x`, acts on the vector of {lean}`x`. -/
 theorem act_toGroupoidAction (a : Quiver.Total C) (x : TotalSpace F V) (h : a.left = x.proj) :
     (ρ.toGroupoidAction F).act a x h =
       TotalSpace.mk' F a.right (ρ.map (eqToHom h.symm ≫ a.hom) x.snd) :=
   (rfl)
 
-/-- An arrow `f : m ⟶ n` acts on the point `(m, v)` of the total space as `(n, f · v)`. -/
+/-- An arrow $`f : m \longrightarrow n` acts on the point $`(m, v)` of the total space as
+$`(n, f \cdot v)`. -/
 @[simp]
 theorem act_toGroupoidAction_mk {m n : C} (f : m ⟶ n) (v : V m) :
     (ρ.toGroupoidAction F).act ⟨m, n, f⟩ (TotalSpace.mk' F m v) rfl =
@@ -160,8 +169,8 @@ section IsGroupoid
 
 variable [IsGroupoid C]
 
-/-- In a groupoid every arrow `f : m ⟶ n` acts by a linear equivalence `V m ≃ V n`, whose inverse
-is the action of the inverse arrow. -/
+/-- In a groupoid every arrow $`f : m \longrightarrow n` acts by a linear equivalence
+{lean}`V m ≃ V n`, whose inverse is the action of the inverse arrow. -/
 noncomputable def linearEquiv {m n : C} (f : m ⟶ n) : V m ≃ₗ[R] V n :=
   LinearEquiv.ofLinearMap (ρ.map f) (ρ.map (inv f))
     (by rw [← ρ.map_comp, IsIso.inv_hom_id, ρ.map_id])
@@ -180,8 +189,8 @@ end IsGroupoid
 
 /-! ### Invariant sections -/
 
-/-- The **invariant sections** of a representation: the families `s m ∈ V m` with `f · s m = s n`
-for every arrow `f : m ⟶ n`. -/
+/-- The *invariant sections* of a representation: the families $`s m \in V m` with
+$`f \cdot s m = s n` for every arrow $`f : m \longrightarrow n`. -/
 def invariants : Submodule R (Π m, V m) where
   carrier := {s | ∀ ⦃m n : C⦄ (f : m ⟶ n), ρ.map f (s m) = s n}
   add_mem' hs ht _ _ f := by simp [hs f, ht f]
@@ -200,8 +209,8 @@ section CommSemiring
 variable {R : Type*} [CommSemiring R] {C : Type*} [Category C] {V : C → Type*}
   [∀ m, AddCommMonoid (V m)] [∀ m, Module R (V m)] (ρ : GroupoidRepresentation R C V)
 
-/-- The **isotropy representation** at an object `m`: the automorphism group of `m` acts on the
-fibre `V m`. -/
+/-- The *isotropy representation* at an object {lean}`m`: the automorphism group of {lean}`m` acts
+on the fibre {lean}`V m`. -/
 def autRepresentation (m : C) : Representation R (Aut m) (V m) where
   toFun e := ρ.map e.asIso.hom
   map_one' := by simp [Module.End.one_eq_id]
@@ -237,9 +246,9 @@ section ActionCategory
 variable {R : Type*} [CommSemiring R] {G Y W : Type*} [Monoid G] [MulAction G Y]
   [AddCommMonoid W] [Module R W]
 
-/-- **The representation of an action category given by a representation of the monoid.** For a
-representation `σ` of `G` on `W`, the action category `G ⋉ Y` acts on the trivial family with
-fibre `W`, the arrow labelled `g` by `σ g`. -/
+/-- *The representation of an action category given by a representation of the monoid.* For a
+representation {lean}`σ` of {lean}`G` on {lean}`W`, the action category $`G \ltimes Y` acts on the
+trivial family with fibre {lean}`W`, the arrow labelled $`g` by $`\sigma g`. -/
 def ofRepresentation (σ : Representation R G W) :
     GroupoidRepresentation R (ActionCategory G Y) (Trivial (ActionCategory G Y) W) where
   map f := σ f.hom
@@ -251,9 +260,9 @@ theorem ofRepresentation_map (σ : Representation R G W) {m n : ActionCategory G
     (ofRepresentation σ).map f = σ f.hom :=
   (rfl)
 
-/-- **Invariant sections over a global quotient are equivariant maps.** A section `s` of the
-trivial family over `G ⋉ Y` is invariant exactly when, read as a map `Y → W`, it satisfies
-`s (g • y) = σ g (s y)`. -/
+/-- *Invariant sections over a global quotient are equivariant maps.* A section {lean}`s` of the
+trivial family over $`G \ltimes Y` is invariant exactly when, read as a map $`Y \to W`, it satisfies
+$`s(g \cdot y) = \sigma(g)(s(y))`. -/
 theorem mem_invariants_ofRepresentation_iff {σ : Representation R G W}
     {s : Π m : ActionCategory G Y, Trivial (ActionCategory G Y) W m} :
     s ∈ (ofRepresentation σ).invariants ↔
@@ -269,12 +278,12 @@ theorem mem_invariants_ofRepresentation_iff {σ : Representation R G W}
   rw [hm, hn] at h
   exact h.symm
 
-/-- **The sign representation over `[*/(ℤ/2)]`.** Over the point with the action of `ℤˣ`, the
-global quotient `[*/(ℤ/2)]`, let the arrow labelled `u = ±1` act on the trivial family with fibre
-`R` by multiplication by `u`. When `2 ≠ 0` in a ring `R` without zero divisors, this
-representation has no nonzero invariant section, although the trivial family on the single object
-has the nowhere-vanishing section `1`: the invariant sections of a representation need not
-contain a frame. -/
+/-- *The sign representation over $`[\cdot/(\mathbb{Z}/2)]`.* Over the point with the action of
+$`\mathbb{Z}^x`, the global quotient $`[\cdot/(\mathbb{Z}/2)]`, let the arrow labelled $`u = \pm1`
+act on the trivial family with fibre {lean}`R` by multiplication by $`u`. When $`2 \ne 0` in a ring
+{lean}`R` without zero divisors, this representation has no nonzero invariant section, although the
+trivial family on the single object has the nowhere-vanishing section $`1`: the invariant sections
+of a representation need not contain a frame. -/
 theorem invariants_ofRepresentation_sign_eq_bot {R : Type*} [CommRing R] [NoZeroDivisors R]
     [NeZero (2 : R)] :
     (ofRepresentation (Y := PUnit) (Representation.ofDistribMulAction R ℤˣ R)).invariants = ⊥ := by

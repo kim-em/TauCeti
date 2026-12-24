@@ -10,26 +10,37 @@ public import Mathlib.CategoryTheory.Skeletal
 public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Widesubcategory
 public import Mathlib.CategoryTheory.MorphismProperty.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer and uniqueness of strong epi-mono factorizations
 
-Wide subcategories inherit `StrongEpiCategory` and `HasStrongEpiMonoFactorisations` under
-suitable cancellation hypotheses. In a skeletal category whose endomorphism isomorphisms are all
-identities, strong epi-mono factorizations—and hence, in a `StrongEpiCategory`, all epi-mono
-factorizations—are unique up to the identity equality on the intermediate object.
+Wide subcategories inherit
+{forward_lean (ns := CategoryTheory.Limits.StrongEpiMonoFactorisation)}`StrongEpiCategory` and
+{forward_lean (ns := CategoryTheory.Limits.StrongEpiMonoFactorisation)}`HasStrongEpiMonoFactorisations`
+under suitable cancellation hypotheses. In a skeletal category whose endomorphism isomorphisms are
+all identities, strong epi-mono factorizations—and hence, in a
+{forward_lean (ns := CategoryTheory.Limits.StrongEpiMonoFactorisation)}`StrongEpiCategory`, all
+epi-mono factorizations—are unique up to the identity equality on the intermediate object.
 
 ## Main results
 
-* `CategoryTheory.Limits.StrongEpiMonoFactorisation.obj_eq_of_skeletal`: two strong epi-mono
-  factorizations of the same morphism in a skeletal category have equal intermediate objects.
-* `CategoryTheory.Limits.StrongEpiMonoFactorisation.eq_of_skeletal` and
-  `CategoryTheory.Limits.epi_mono_factorization_unique_of_skeletal`: in a skeletal category whose
-  only endo-isomorphisms are identities, strong epi-mono (and, under `StrongEpiCategory`, general
-  epi-mono) factorizations of the same morphism are unique.
-* `CategoryTheory.MorphismProperty.strongEpiCategory_wideSubcategory` and
-  `CategoryTheory.MorphismProperty.hasStrongEpiMonoFactorisations_wideSubcategory`: inheritance of
-  `StrongEpiCategory` and `HasStrongEpiMonoFactorisations` by a wide subcategory.
+* {forward}`CategoryTheory.Limits.StrongEpiMonoFactorisation.obj_eq_of_skeletal`: two strong
+  epi-mono factorizations of the same morphism in a skeletal category have equal intermediate
+  objects.
+* {forward}`CategoryTheory.Limits.StrongEpiMonoFactorisation.eq_of_skeletal` and
+  {forward}`CategoryTheory.Limits.epi_mono_factorization_unique_of_skeletal`: in a skeletal category
+  whose only endo-isomorphisms are identities, strong epi-mono (and, under
+  {forward_lean (ns := CategoryTheory.Limits.StrongEpiMonoFactorisation)}`StrongEpiCategory`,
+  general epi-mono) factorizations of the same morphism are unique.
+* {forward}`CategoryTheory.MorphismProperty.strongEpiCategory_wideSubcategory` and
+  {forward}`CategoryTheory.MorphismProperty.hasStrongEpiMonoFactorisations_wideSubcategory`:
+  inheritance of
+  {forward_lean (ns := CategoryTheory.Limits.StrongEpiMonoFactorisation)}`StrongEpiCategory` and
+  {forward_lean (ns := CategoryTheory.Limits.StrongEpiMonoFactorisation)}`HasStrongEpiMonoFactorisations`
+  by a wide subcategory.
 -/
 
 public section
@@ -60,7 +71,7 @@ theorem StrongEpiMonoFactorisation.eq_of_skeletal {C : Type*} [Category* C] (hS 
   · rw [← he_hom]
     exact (IsImage.lift_fac F₁.toMonoIsImage F₂.toMonoFactorisation).symm
 
-/-- In a skeletal `StrongEpiCategory` whose only endo-isomorphisms are identities, epi-mono
+/-- In a skeletal {name}`StrongEpiCategory` whose only endo-isomorphisms are identities, epi-mono
 factorizations of the same morphism are unique. -/
 theorem epi_mono_factorization_unique_of_skeletal {C : Type*} [Category* C] [StrongEpiCategory C]
     (hS : Skeletal C) (hIso : ∀ {Z : C} (g : Z ⟶ Z) [IsIso g], g = 𝟙 Z)
@@ -80,9 +91,9 @@ namespace CategoryTheory.MorphismProperty
 
 open Limits
 
-/-- A multiplicative wide subcategory of a `StrongEpiCategory` whose monomorphisms and
+/-- A multiplicative wide subcategory of a {name}`StrongEpiCategory` whose monomorphisms and
 epimorphisms are preserved by the inclusion into the ambient category is itself a
-`StrongEpiCategory` when `P` cancels along monomorphisms on the right. -/
+{name}`StrongEpiCategory` when {lean}`P` cancels along monomorphisms on the right. -/
 theorem strongEpiCategory_wideSubcategory {C : Type*} [Category* C] [StrongEpiCategory C]
     (P : MorphismProperty C) [P.IsMultiplicative]
     [P.HasOfPostcompProperty (monomorphisms C)]
@@ -104,7 +115,7 @@ theorem strongEpiCategory_wideSubcategory {C : Type*} [Category* C] [StrongEpiCa
       fac_right := WideSubcategory.hom_ext _ hsq.fac_right }⟩⟩
 
 /-- A multiplicative wide subcategory of a category with strong epi-mono factorizations admits
-strong epi-mono factorizations when `P` cancels along arbitrary morphisms on the left and
+strong epi-mono factorizations when {lean}`P` cancels along arbitrary morphisms on the left and
 monomorphisms on the right. -/
 theorem hasStrongEpiMonoFactorisations_wideSubcategory {C : Type*} [Category* C]
     [HasStrongEpiMonoFactorisations C] (P : MorphismProperty C) [P.IsMultiplicative]

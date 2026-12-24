@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting scalar linearity through a comparison square
@@ -15,24 +18,24 @@ A faithful scalar-linear functor detects scalar linearity of a functor composed 
 Together with Mathlib's detection through a full essentially surjective functor on the source,
 this proves invariance under a naturally commuting square of scalar-linear comparisons.
 In particular, scalar-linear equivalences of source and target preserve linearity. The opposite of
-a linear functor is linear (`CategoryTheory.Functor.op_linear`).
+a linear functor is linear ({forward}`CategoryTheory.Functor.op_linear`).
 
-Additive maps from the Hom functor `Hom(X, Q(-))` of a scalar-linear functor `Q` to a functor `G`
-with values in modules are automatically scalar-linear once they are natural, provided scalars act
-on the values of `G` through the images of scalar multiples of identities, as they do when `G` is
-scalar-linear (`CategoryTheory.Functor.map_smul_of_naturality`).
+Additive maps from the Hom functor $`\operatorname{Hom}(X, Q(-))` of a scalar-linear functor $`Q` to
+a functor $`G` with values in modules are automatically scalar-linear once they are natural,
+provided scalars act on the values of $`G` through the images of scalar multiples of identities, as
+they do when $`G` is scalar-linear ({forward}`CategoryTheory.Functor.map_smul_of_naturality`).
 
 ## Identity, composite and inverse equivalences
 
 The functor of the identity equivalence is the identity functor, and the functor of a composite
 equivalence is the composite of the two functors. The first is therefore additive and linear, and
-the second is additive or linear as soon as both factors are. The functors of the inverse
-and of the opposite equivalence are linear when the original functor is. These six facts are
-instances, so that statements about additive or linear equivalences can be specialized to
-`CategoryTheory.Equivalence.refl`, `CategoryTheory.Equivalence.trans`,
-`CategoryTheory.Equivalence.symm` and `CategoryTheory.Equivalence.op`. In particular, the
-existence of a linear equivalence is invariant under linear equivalences of source and target
-(`CategoryTheory.Equivalence.exists_linear_congr`).
+the second is additive or linear as soon as both factors are. The functors of the inverse and of the
+opposite equivalence are linear when the original functor is. These six facts are instances, so that
+statements about additive or linear equivalences can be specialized to
+{name}`CategoryTheory.Equivalence.refl`, {name}`CategoryTheory.Equivalence.trans`,
+{name}`CategoryTheory.Equivalence.symm` and {name}`CategoryTheory.Equivalence.op`. In particular,
+the existence of a linear equivalence is invariant under linear equivalences of source and target
+({forward}`CategoryTheory.Equivalence.exists_linear_congr`).
 -/
 
 public section
@@ -72,18 +75,18 @@ lemma linear_iff_of_comp_iso (F : C ⥤ D) (G : C' ⥤ D') (U : C ⥤ C') (V : D
 instance op_linear (F : C ⥤ D) [F.Linear R] : F.op.Linear R where
   map_smul f r := Quiver.Hom.unop_inj (F.map_smul r f.unop)
 
-/-- **Scalar commutation**: for an `R`-linear category `C`, the image under any functor of a
-morphism `f : X ⟶ Y` commutes with the images of `r • 𝟙`. -/
+/-- *Scalar commutation*: for an {lean}`R`-linear category {lean}`C`, the image under any functor of
+a morphism $`f : X \longrightarrow Y` commutes with the images of $`r \cdot 𝟙`. -/
 theorem map_smul_id_comp_map {R : Type*} [Semiring R] {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [CategoryTheory.Linear R C] (H : C ⥤ D) {X Y : C} (f : X ⟶ Y) (r : R) :
     H.map (r • 𝟙 X) ≫ H.map f = H.map f ≫ H.map (r • 𝟙 Y) := by
   rw [← H.map_comp, ← H.map_comp, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
     Category.comp_id]
 
-/-- **Natural additive maps are linear.** Let `Q : C ⥤ D` be an `R`-linear functor, `X` an object
-of `D`, and `G : C ⥤ ModuleCat R` a functor on which a scalar `r` acts through `G.map (r • 𝟙 N)`,
-as it does when `G` is `R`-linear. Additive maps `e N : (X ⟶ Q.obj N) →+ G.obj N`, natural in
-`N : C`, commute with scalars. -/
+/-- *Natural additive maps are linear.* Let {lean}`Q : C ⥤ D` be an {lean}`R`-linear functor,
+{lean}`X` an object of {lean}`D`, and {lean}`G : C ⥤ ModuleCat R` a functor on which a scalar
+{lean}`r` acts through {lean}`G.map (r • 𝟙 N)`, as it does when {lean}`G` is {lean}`R`-linear.
+Additive maps {lean}`e N : (X ⟶ Q.obj N) →+ G.obj N`, natural in $`N : C`, commute with scalars. -/
 theorem map_smul_of_naturality {R : Type*} [Ring R] {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Preadditive D] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D]
     (Q : C ⥤ D) [Q.Linear R] (G : C ⥤ ModuleCat R)
@@ -129,9 +132,9 @@ instance symm_functor_linear (e : C ≌ D) [e.functor.Linear R] : e.symm.functor
 instance op_functor_linear (e : C ≌ D) [e.functor.Linear R] : e.op.functor.Linear R :=
   inferInstanceAs (e.functor.op.Linear R)
 
-/-- **Transport of linear equivalences.** Along `R`-linear equivalences `E₁ : C ≌ C'` and
-`E₂ : D ≌ D'`, there is an `R`-linear equivalence `C ≌ D` exactly when there is an `R`-linear
-equivalence `C' ≌ D'`. -/
+/-- *Transport of linear equivalences.* Along {lean}`R`-linear equivalences {lean}`E₁ : C ≌ C'` and
+{lean}`E₂ : D ≌ D'`, there is an {lean}`R`-linear equivalence {lean}`C ≌ D` exactly when there is an
+{lean}`R`-linear equivalence {lean}`C' ≌ D'`. -/
 theorem exists_linear_congr {C' D' : Type*} [Category* C'] [Category* D'] [Preadditive C']
     [Preadditive D'] [Linear R C'] [Linear R D'] (E₁ : C ≌ C') (E₂ : D ≌ D')
     [E₁.functor.Linear R] [E₂.functor.Linear R] :

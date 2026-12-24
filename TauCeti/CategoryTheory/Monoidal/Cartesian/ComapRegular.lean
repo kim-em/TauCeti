@@ -7,14 +7,17 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Action
 public import TauCeti.CategoryTheory.Monoidal.Mod.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit morphisms of a monoid acting through a homomorphism
 
-Let `f : G ⟶ H` be a morphism of monoid objects in a cartesian monoidal category. Through `f`,
-the monoid `G` acts on `H` by left multiplication (`CategoryTheory.Mod.comapRegular f`). The orbit
-morphism of the unit point of `H` for this action is `f` itself
-(`TauCeti.orbitMap_one_comapRegular`).
+Let $`f : G \longrightarrow H` be a morphism of monoid objects in a cartesian monoidal category.
+Through $`f`, the monoid $`G` acts on $`H` by left multiplication
+({name}`CategoryTheory.Mod.comapRegular` applied to $`f`). The orbit morphism of the unit point of
+$`H` for this action is $`f` itself ({forward}`TauCeti.orbitMap_one_comapRegular`).
 
 For group schemes this identifies a homomorphism with an orbit morphism, so that the theory of
 orbits and translations applies to it.
@@ -31,8 +34,8 @@ universe u v
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] {G H : C} [MonObj G]
   [MonObj H]
 
-/-- For the action of `G` on `H` by left multiplication through `f` (`Mod.comapRegular f`), the
-orbit morphism of the unit point is `f`. -/
+/-- For the action of {lean}`G` on {lean}`H` by left multiplication through {lean}`f`
+({lean}`Mod.comapRegular f`), the orbit morphism of the unit point is {lean}`f`. -/
 theorem orbitMap_one_comapRegular (f : G ⟶ H) [IsMonHom f] :
     letI : ModObj G H := (Mod.comapRegular f).mod
     orbitMap G (1 : 𝟙_ C ⟶ H) = f := by

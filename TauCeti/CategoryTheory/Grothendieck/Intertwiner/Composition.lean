@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Grothendieck.Intertwiner.Basic
 
+set_option doc.verso true
+
 /-!
 # Identity and composition of represented-action intertwiners
 
@@ -15,16 +17,20 @@ are different. The composite first applies the old coefficient comparison at the
 reindexed object, then the new comparison. Its transported sections and induced
 maps of limits agree with successive transport and comparison.
 
-We use Mathlib's `Grothendieck.pre_comp_map` and `Grothendieck.map_comp_eq`
-to identify the total-category functors, and the existing section pullback,
-pushforward and reindexed limit maps.
+We use Mathlib's
+{name (full := CategoryTheory.Grothendieck.pre_comp_map)}`Grothendieck.pre_comp_map` and
+{name (full := CategoryTheory.Grothendieck.map_comp_eq)}`Grothendieck.map_comp_eq` to identify the
+total-category functors, and the existing section pullback, pushforward and reindexed limit maps.
 
 ## Attribution
 
-Adapted from `Mei/CategoryTheory/Grothendieck/Intertwiner/Composition.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/Intertwiner/Composition.lean][Composition] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original author credit is retained; the file uses the required Tau Ceti copyright header.
+
+[Composition]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Grothendieck/Intertwiner/Composition.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -53,7 +59,7 @@ def id (A : Grothendieck C ⥤ V) : ActionIntertwiner (𝟭 D) A A where
 @[simp]
 theorem id_labelMap : (id A).labelMap = 𝟙 C := (rfl)
 
-/-- Compose comparisons, applying `f` before `g`. The base functor is `H ⋙ G`. -/
+/-- Compose comparisons, applying {lean}`f` before {lean}`g`. The base functor is {lean}`H ⋙ G`. -/
 -- Expose the label map for dependent types; coefficient simplification uses the app lemma.
 @[expose]
 def comp (g : ActionIntertwiner H A' A'') (f : ActionIntertwiner G A A') :
@@ -167,7 +173,7 @@ theorem sectionComparison_id (s : Section C) :
   rfl
 
 /-- The comparison along a composite is the successive coefficient comparison,
-with the transported section identified by `mapSection_comp`. -/
+with the transported section identified by {name}`mapSection_comp`. -/
 @[reassoc]
 theorem sectionComparison_comp (g : ActionIntertwiner H A' A'')
     (f : ActionIntertwiner G A A') (s : Section C) :

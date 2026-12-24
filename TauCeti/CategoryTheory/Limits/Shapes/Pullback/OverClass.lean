@@ -7,27 +7,33 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.OverClass
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms over a base into a fibre product over that base
 
-Let `X` and `Y` be objects over `S`, and let `P` with projections `fst` and `snd` be a pullback of
-their structure morphisms, itself over `S` so that `fst` is a morphism over `S`. For every object
-`T` over `S`, the morphisms `T ⟶ P` over `S` are then exactly the pairs of morphisms `T ⟶ X` and
-`T ⟶ Y` over `S`. This is the universal property of the fibre product in the `OverClass`
-vocabulary, where morphisms over `S` are recorded by `HomIsOver` rather than as morphisms of the
-bundled category `Over S`.
+Let $`X` and $`Y` be objects over $`S`, and let $`P` with projections $`\operatorname{fst}` and
+$`\operatorname{snd}` be a pullback of their structure morphisms, itself over $`S` so that
+$`\operatorname{fst}` is a morphism over $`S`. For every object $`T` over $`S`, the morphisms
+$`T \longrightarrow P` over $`S` are then exactly the pairs of morphisms $`T \longrightarrow X` and
+$`T \longrightarrow Y` over $`S`. This is the universal property of the fibre product in the
+{name}`CategoryTheory.OverClass` vocabulary, where morphisms over $`S` are recorded by
+{name}`CategoryTheory.HomIsOver` rather than as morphisms of the bundled category
+{name}`CategoryTheory.Over` $`S`.
 
-For schemes, with `T = Spec K` over `S = Spec K`, it says that the `K`-points of a fibre product
-over `Spec K` are the pairs of `K`-points of the factors.
+For schemes, with $`T = \operatorname{Spec} K` over $`S = \operatorname{Spec} K`, it says that the
+$`K`-points of a fibre product over $`\operatorname{Spec} K` are the pairs of $`K`-points of the
+factors.
 
 ## Main declarations
 
-* `CategoryTheory.CommSq.homIsOver_snd`: in a commutative square of two structure morphisms over
-  `S`, the second projection is a morphism over `S` once the first one is. Through dot notation
-  it applies to pullback squares as well.
-* `CategoryTheory.IsPullback.homIsOverEquiv`: morphisms over `S` into the fibre product are pairs
-  of morphisms over `S` into the factors.
+* {forward}`CategoryTheory.CommSq.homIsOver_snd`: in a commutative square of two structure morphisms
+  over $`S`, the second projection is a morphism over $`S` once the first one is. Through dot
+  notation it applies to pullback squares as well.
+* {forward}`CategoryTheory.IsPullback.homIsOverEquiv`: morphisms over $`S` into the fibre product
+  are pairs of morphisms over $`S` into the factors.
 -/
 
 public section
@@ -39,8 +45,8 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] {S P X Y : C} [OverClass P S] [OverClass X S]
   [OverClass Y S] {fst : P ⟶ X} {snd : P ⟶ Y} [HomIsOver fst S]
 
-/-- In a commutative square of two structure morphisms over `S`, the second projection is a
-morphism over `S` once the first one is. -/
+/-- In a commutative square of two structure morphisms over {lean}`S`, the second projection is a
+morphism over {lean}`S` once the first one is. -/
 theorem CommSq.homIsOver_snd (h : CommSq fst snd (X ↘ S) (Y ↘ S)) : HomIsOver snd S :=
   ⟨by rw [← h.w, comp_over]⟩
 
@@ -48,8 +54,9 @@ namespace IsPullback
 
 variable (T : C) [OverClass T S]
 
-/-- Morphisms `T ⟶ P` over `S` into a fibre product over `S` are the pairs of morphisms
-`T ⟶ X` and `T ⟶ Y` over `S`, by composition with the two projections. -/
+/-- Morphisms $`T \longrightarrow P` over {lean}`S` into a fibre product over {lean}`S` are the
+pairs of morphisms $`T \longrightarrow X` and $`T \longrightarrow Y` over {lean}`S`, by composition
+with the two projections. -/
 noncomputable def homIsOverEquiv (h : IsPullback fst snd (X ↘ S) (Y ↘ S)) :
     {p : T ⟶ P // HomIsOver p S} ≃
       {a : T ⟶ X // HomIsOver a S} × {b : T ⟶ Y // HomIsOver b S} where
@@ -67,19 +74,19 @@ noncomputable def homIsOverEquiv (h : IsPullback fst snd (X ↘ S) (Y ↘ S)) :
 
 variable {T} (h : IsPullback fst snd (X ↘ S) (Y ↘ S))
 
-/-- The first component of `homIsOverEquiv` is composition with the first projection. -/
+/-- The first component of {name}`homIsOverEquiv` is composition with the first projection. -/
 @[simp]
 theorem coe_homIsOverEquiv_apply_fst (p : {p : T ⟶ P // HomIsOver p S}) :
     ((homIsOverEquiv T h p).1 : T ⟶ X) = p.val ≫ fst :=
   (rfl)
 
-/-- The second component of `homIsOverEquiv` is composition with the second projection. -/
+/-- The second component of {name}`homIsOverEquiv` is composition with the second projection. -/
 @[simp]
 theorem coe_homIsOverEquiv_apply_snd (p : {p : T ⟶ P // HomIsOver p S}) :
     ((homIsOverEquiv T h p).2 : T ⟶ Y) = p.val ≫ snd :=
   (rfl)
 
-/-- The inverse of `homIsOverEquiv` is the lift through the pullback. -/
+/-- The inverse of {name}`homIsOverEquiv` is the lift through the pullback. -/
 theorem coe_homIsOverEquiv_symm_apply
     (ab : {a : T ⟶ X // HomIsOver a S} × {b : T ⟶ Y // HomIsOver b S}) :
     ((homIsOverEquiv T h).symm ab : T ⟶ P) =

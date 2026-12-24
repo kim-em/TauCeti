@@ -8,28 +8,33 @@ module
 public import TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Biproduct
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality on the Grothendieck ring of a rigid category
 
 In a right rigid monoidal additive category, taking right duals respects isomorphisms and binary
-biproducts (`TauCeti.rightDualBiprodIso`), so it descends to an additive endomorphism
-`TauCeti.SplitK0.dual` of the split Grothendieck group, `[X] ↦ [Xᘁ]`. Since
-`(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ` and `(𝟙_ C)ᘁ ≅ 𝟙_ C`, it is an anti-endomorphism of the Grothendieck ring:
-`dual (x * y) = dual y * dual x` and `dual 1 = 1`.
+biproducts ({name}`TauCeti.rightDualBiprodIso`), so it descends to an additive endomorphism
+{forward}`TauCeti.SplitK0.dual` of the split Grothendieck group, $`[X] \mapsto [X^\vee]`. Since
+$`(X \otimes Y)^\vee \cong Y^\vee \otimes X^\vee` and $`(\mathbb{1}_C)^\vee \cong \mathbb{1}_C`, it
+is an anti-endomorphism of the Grothendieck ring:
+$`\operatorname{dual}(x * y) = \operatorname{dual}(y) * \operatorname{dual}(x)` and
+$`\operatorname{dual}(1) = 1`.
 
 For a fusion category this is the involution of the Grothendieck ring as a based ring, which
 permutes the basis of simple classes; that is developed in
-`TauCeti/CategoryTheory/Semisimple/Rigid.lean`.
+{module -checked}`TauCeti.CategoryTheory.Semisimple.Rigid`.
 
 ## Main declarations
 
-* `TauCeti.SplitK0.dual`: the duality `[X] ↦ [Xᘁ]` on split `K₀`;
-* `TauCeti.SplitK0.dual_one` and `TauCeti.SplitK0.dual_mul`: it reverses products.
+* {forward}`TauCeti.SplitK0.dual`: the duality $`[X] \mapsto [X^\vee]` on split $`K_0`;
+* {forward}`TauCeti.SplitK0.dual_one` and {forward}`TauCeti.SplitK0.dual_mul`: it reverses products.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.5
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.5
 -/
 
 public section
@@ -54,8 +59,8 @@ private def dualInvariant : AdditiveInvariant C (SplitK0 C) where
   map_iso _ _ e := of_congr e.rightAdjointMate.symm
   map_biprod X Y := by rw [of_congr (rightDualBiprodIso X Y), of_biprod]
 
-/-- The duality `[X] ↦ [Xᘁ]` on the split Grothendieck group of a right rigid monoidal additive
-category. It reverses products (`TauCeti.SplitK0.dual_mul`). -/
+/-- The duality $`[X] \mapsto [X^\vee]` on the split Grothendieck group of a right rigid monoidal
+additive category. It reverses products ({forward}`TauCeti.SplitK0.dual_mul`). -/
 def dual : SplitK0 C →+ SplitK0 C :=
   lift (dualInvariant C)
 
@@ -70,7 +75,7 @@ theorem dual_one : dual (1 : SplitK0 C) = 1 := by
   rw [one_def, dual_of]
   exact of_congr (rightDualIso inferInstance exactPairingUnit)
 
-/-- The duality reverses products, since `(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ`. -/
+/-- The duality reverses products, since $`(X \otimes Y)^\vee \cong Y^\vee \otimes X^\vee`. -/
 @[simp]
 theorem dual_mul (x y : SplitK0 C) : dual (x * y) = dual y * dual x := by
   -- Both sides are biadditive in `(x, y)`, so it suffices to compare them on classes of objects.

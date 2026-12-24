@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.EqToHom
 
+set_option doc.verso true
+
 /-!
 # Heterogeneous equality of isomorphisms
 

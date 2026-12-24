@@ -14,6 +14,8 @@ import TauCeti.CategoryTheory.Linear.Biproduct
 import TauCeti.CategoryTheory.Linear.FullyFaithful
 import TauCeti.CategoryTheory.Subobject.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Projective generators of finite linear categories
 
@@ -27,8 +29,8 @@ dimensional by lifting to finite sums. These spaces detect both chain conditions
 bound the dimensions of all morphism spaces. The generator itself is therefore Artinian
 and has only finitely many simple quotients up to isomorphism.
 
-See Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories*, §1.8, and Douglas,
-Schommer-Pries and Snyder, *The balanced tensor product of module categories*, Prop. 1.4.
+See Etingof, Gelaki, Nikshych and Ostrik, _Tensor Categories_, §1.8, and Douglas,
+Schommer-Pries and Snyder, _The balanced tensor product of module categories_, Prop. 1.4.
 -/
 
 public section

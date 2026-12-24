@@ -8,49 +8,63 @@ module
 public import TauCeti.CategoryTheory.Limits.FunctorCategory.Shapes.FiberPower
 public import TauCeti.CategoryTheory.Limits.Shapes.WidePushout.Basic
 import TauCeti.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corepresentability of fibre powers via wide pushouts
 
-When `J` is nonempty and `p : E ⟶ Y` is compatible with corepresentations `E.CorepresentableBy X`
-and `Y.CorepresentableBy B` along `φ : B ⟶ X`, the `J`-fold fibre power `fiberPower p J` is
-corepresented by the wide pushout of `J` copies of `φ`
-(`CategoryTheory.Functor.CorepresentableBy.fiberPower`), compatibly with index reindexing.
-Specializing to `coyoneda` and `uliftCoyoneda` yields
-`TauCeti.CategoryTheory.Limits.fiberPowerCoyonedaMapCorepresentableBy` and
-`TauCeti.CategoryTheory.Limits.fiberPowerUliftCoyonedaMapCorepresentableBy`.
+When $`J` is nonempty and $`p : E \longrightarrow Y` is compatible with corepresentations
+{name}`CategoryTheory.Functor.CorepresentableBy` of $`E` by $`X` and
+{name}`CategoryTheory.Functor.CorepresentableBy` of $`Y` by $`B` along
+$`\varphi : B \longrightarrow X`, the $`J`-fold fibre power
+{name (full := TauCeti.CategoryTheory.Limits.fiberPower)}`fiberPower` of $`p` and $`J` is
+corepresented by the wide pushout of $`J` copies of $`\varphi`
+({forward}`CategoryTheory.Functor.CorepresentableBy.fiberPower`), compatibly with index reindexing.
+Specializing to {name}`CategoryTheory.coyoneda` and {name}`CategoryTheory.uliftCoyoneda` yields
+{forward}`TauCeti.CategoryTheory.Limits.fiberPowerCoyonedaMapCorepresentableBy` and
+{forward}`TauCeti.CategoryTheory.Limits.fiberPowerUliftCoyonedaMapCorepresentableBy`.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.CorepresentableBy.fiberPower`: corepresentation of `fiberPower p J` by
-  `widePushout B (fun _ ↦ X) (fun _ ↦ φ)` for any compatible corepresentations of `E` and `Y`.
-* `TauCeti.CategoryTheory.Limits.fiberPowerCoyonedaMapCorepresentableBy`: specialization to
-  `coyoneda.map φ.op`.
-* `TauCeti.CategoryTheory.Limits.fiberPowerUliftCoyonedaMapCorepresentableBy`: specialization to
-  `uliftCoyoneda.map φ.op`.
+* {forward}`CategoryTheory.Functor.CorepresentableBy.fiberPower`: corepresentation of
+  $`\operatorname{fiberPower}(p, J)` by
+  $`\operatorname{widePushout}(B, (\_ \mapsto X), (\_ \mapsto \varphi))` for any compatible
+  corepresentations of $`E` and $`Y`.
+* {forward}`TauCeti.CategoryTheory.Limits.fiberPowerCoyonedaMapCorepresentableBy`: specialization to
+  $`\operatorname{coyoneda}(\varphi^{\mathrm{op}})`.
+* {forward}`TauCeti.CategoryTheory.Limits.fiberPowerUliftCoyonedaMapCorepresentableBy`:
+  specialization to $`\operatorname{uliftCoyoneda}(\varphi^{\mathrm{op}})`.
 
 ## Main results
 
-* `CategoryTheory.Functor.CorepresentableBy.fiberPower_homEquiv_apply`,
-  `CategoryTheory.Functor.CorepresentableBy.multiequalizer_ι_fiberPower_homEquiv`,
-  `CategoryTheory.Functor.CorepresentableBy.ι_fiberPower_homEquiv_symm`:
+* {forward}`CategoryTheory.Functor.CorepresentableBy.fiberPower_homEquiv_apply`,
+  {forward}`CategoryTheory.Functor.CorepresentableBy.multiequalizer_ι_fiberPower_homEquiv`,
+  {forward}`CategoryTheory.Functor.CorepresentableBy.ι_fiberPower_homEquiv_symm`:
   characterization and leg evaluation of the general corepresentation equivalence and its inverse.
-* `CategoryTheory.Functor.CorepresentableBy.fiberPower_homEquiv_widePushoutReindex_comp`:
+* {forward}`CategoryTheory.Functor.CorepresentableBy.fiberPower_homEquiv_widePushoutReindex_comp`:
   compatibility of the general corepresentation with wide-pushout reindexing.
-* `multiequalizer_ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv`,
-  `ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv_symm`,
-  `multiequalizer_ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv`,
-  `ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_symm`,
-  `fiberPowerCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp`,
-  `fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp`:
-  leg evaluation and reindex compatibility for the `coyoneda` and `uliftCoyoneda` specializations.
+* {forward (full := TauCeti.CategoryTheory.Limits.multiequalizer_ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv)}`multiequalizer_ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv`,
+  {forward (full := TauCeti.CategoryTheory.Limits.ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv_symm)}`ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv_symm`,
+  {forward (full := TauCeti.CategoryTheory.Limits.multiequalizer_ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv)}`multiequalizer_ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv`,
+  {forward (full := TauCeti.CategoryTheory.Limits.ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_symm)}`ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_symm`,
+  {forward (full := TauCeti.CategoryTheory.Limits.fiberPowerCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp)}`fiberPowerCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp`,
+  {forward (full := TauCeti.CategoryTheory.Limits.fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp)}`fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp`:
+  leg evaluation and reindex compatibility for the {name}`CategoryTheory.coyoneda` and
+  {name}`CategoryTheory.uliftCoyoneda` specializations.
 
 ## References
 
-* Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  `src/Lib/Cohomology/Etale/Basic.lean` (`New.Variety.cech`, `New.Variety.cech.proj`) and
-  `src/Lib/PadicComparison/Descent/AlmostDescent.lean` (`New.Variety.exists_repr_cech`).
+* Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), files [src/Lib/Cohomology/Etale/Basic.lean][Basic] (the source's Čech construction, the
+  source's Čech projection) and [src/Lib/PadicComparison/Descent/AlmostDescent.lean][AlmostDescent]
+  (the source's lemma on representatives of Čech classes).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean
+[AlmostDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean
 -/
 
 public section
@@ -86,9 +100,10 @@ private theorem multiequalizer_ι_fiberPowerWidePushoutHomEquiv (J : Type w) [No
       ULift.up (hE.homEquiv (WidePushout.ι (fun _ : J ↦ φ) j ≫ g)) :=
   ULift.ext <| by simp [fiberPowerWidePushoutHomEquiv]
 
-/-- If `E.CorepresentableBy X` and `Y.CorepresentableBy B` are compatible with `p : E ⟶ Y` along
-`φ : B ⟶ X`, then for nonempty `J` the `J`-fold fibre power `fiberPower p J` is corepresented by
-the wide pushout of `J` copies of `φ`. -/
+/-- If {lean}`E.CorepresentableBy X` and {lean}`Y.CorepresentableBy B` are compatible with
+$`p : E \longrightarrow Y` along $`\varphi : B \longrightarrow X`, then for nonempty {lean}`J` the
+{lean}`J`-fold fibre power {name (full := TauCeti.CategoryTheory.Limits.fiberPower)}`fiberPower` of
+$`p` and $`J` is corepresented by the wide pushout of {lean}`J` copies of {lean}`φ`. -/
 noncomputable def fiberPower (J : Type w) [Nonempty J]
     [HasWidePushout B (fun _ : J ↦ X) (fun _ ↦ φ)] :
     (TauCeti.CategoryTheory.Limits.fiberPower p J).CorepresentableBy
@@ -101,8 +116,9 @@ noncomputable def fiberPower (J : Type w) [Nonempty J]
       ConcreteCategory.comp_apply] at hnat ⊢
     exact hnat.symm
 
-/-- The corepresentation equivalence sends `g` to the fibre-power element whose `j`-th component
-is `hE.homEquiv (WidePushout.ι _ j ≫ g)`. -/
+/-- The corepresentation equivalence sends {lean}`g` to the fibre-power element whose $`j`-th
+component is {lean}`fun j : J ↦ hE.homEquiv (WidePushout.ι (fun _ ↦ φ) j ≫ g)` evaluated at
+$`j`. -/
 theorem fiberPower_homEquiv_apply
     (J : Type w) [Nonempty J] [HasWidePushout B (fun _ : J ↦ X) (fun _ ↦ φ)] {A : C}
     (g : widePushout B (fun _ : J ↦ X) (fun _ ↦ φ) ⟶ A) :
@@ -114,8 +130,8 @@ theorem fiberPower_homEquiv_apply
   rw [multiequalizer_ι_fiberPowerObjEquiv_symm]
   exact multiequalizer_ι_fiberPowerWidePushoutHomEquiv hE hY hp J A g j
 
-/-- The `j`-th component of the corepresenting section of `g` is
-`ULift.up (hE.homEquiv (WidePushout.ι _ j ≫ g))`. -/
+/-- The {lean}`j`-th component of the corepresenting section of {lean}`g` is
+{lean}`ULift.up (hE.homEquiv (WidePushout.ι (fun _ : J ↦ φ) j ≫ g))`. -/
 @[simp] theorem multiequalizer_ι_fiberPower_homEquiv
     (J : Type w) [Nonempty J] [HasWidePushout B (fun _ : J ↦ X) (fun _ ↦ φ)] {A : C}
     (g : widePushout B (fun _ : J ↦ X) (fun _ ↦ φ) ⟶ A) (j : J) :
@@ -124,8 +140,8 @@ theorem fiberPower_homEquiv_apply
       ULift.up (hE.homEquiv (WidePushout.ι (fun _ : J ↦ φ) j ≫ g)) := by
   rw [fiberPower_homEquiv_apply, multiequalizer_ι_fiberPowerObjEquiv_symm]
 
-/-- Composing `WidePushout.ι _ j` with the inverse of the corepresentation equivalence recovers
-`hE.homEquiv.symm` of the `j`-th projection of `e`. -/
+/-- Composing {lean}`WidePushout.ι (fun _ : J ↦ φ) j` with the inverse of the corepresentation
+equivalence recovers {lean}`hE.homEquiv.symm` of the {lean}`j`-th projection of {lean}`e`. -/
 @[reassoc (attr := simp)]
 theorem ι_fiberPower_homEquiv_symm
     (J : Type w) [Nonempty J] [HasWidePushout B (fun _ : J ↦ X) (fun _ ↦ φ)] {A : C}
@@ -137,8 +153,8 @@ theorem ι_fiberPower_homEquiv_symm
   rw [Equiv.apply_symm_apply] at h
   exact hE.homEquiv.injective (by simpa using (congrArg ULift.down h).symm)
 
-/-- Under `CorepresentableBy.fiberPower`, precomposition with `widePushoutReindex φ σ` corresponds
-to reindexing along `σ`. -/
+/-- Under {name}`CorepresentableBy.fiberPower`, precomposition with {lean}`widePushoutReindex φ σ`
+corresponds to reindexing along {lean}`σ`. -/
 theorem fiberPower_homEquiv_widePushoutReindex_comp
     {J J' : Type w} [Nonempty J] [Nonempty J']
     [HasWidePushout B (fun _ : J ↦ X) (fun _ ↦ φ)]
@@ -163,8 +179,8 @@ section ConstantCopies
 variable {B X : C} (φ : B ⟶ X) (J : Type w) [Nonempty J]
   [HasWidePushout B (fun _ : J ↦ X) (fun _ ↦ φ)]
 
-/-- The `J`-fold fibre power of `coyoneda.map φ.op` is corepresented by the wide pushout of `J`
-copies of `φ`. -/
+/-- The {lean}`J`-fold fibre power of {lean}`coyoneda.map φ.op` is corepresented by the wide pushout
+of {lean}`J` copies of {lean}`φ`. -/
 noncomputable def fiberPowerCoyonedaMapCorepresentableBy :
     (fiberPower (coyoneda.map φ.op) J).CorepresentableBy
       (widePushout B (fun _ : J ↦ X) (fun _ ↦ φ)) :=
@@ -172,8 +188,8 @@ noncomputable def fiberPowerCoyonedaMapCorepresentableBy :
     (Functor.CorepresentableBy.coyoneda (Opposite.op B))
     (Functor.CorepresentableBy.coyoneda_map_app_homEquiv φ) J
 
-/-- The `j`-th component of the corepresenting section of `g` for `coyoneda.map φ.op` is
-`ULift.up (WidePushout.ι _ j ≫ g)`. -/
+/-- The {lean}`j`-th component of the corepresenting section of {lean}`g` for
+{lean}`coyoneda.map φ.op` is {lean}`ULift.up (WidePushout.ι _ j ≫ g)`. -/
 @[simp] theorem multiequalizer_ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv {A : C}
     (g : widePushout B (fun _ : J ↦ X) (fun _ ↦ φ) ⟶ A) (j : J) :
     (Multiequalizer.ι (fiberPowerIndex (coyoneda.map φ.op) J) j).app A
@@ -183,8 +199,8 @@ noncomputable def fiberPowerCoyonedaMapCorepresentableBy :
     (Functor.CorepresentableBy.coyoneda (Opposite.op B))
     (Functor.CorepresentableBy.coyoneda_map_app_homEquiv φ) J g j
 
-/-- Composing `WidePushout.ι _ j` with the inverse of `fiberPowerCoyonedaMapCorepresentableBy`
-recovers the `j`-th projection of `e`. -/
+/-- Composing {lean}`WidePushout.ι (fun _ : J ↦ φ) j` with the inverse of
+{name}`fiberPowerCoyonedaMapCorepresentableBy` recovers the {lean}`j`-th projection of {lean}`e`. -/
 @[reassoc (attr := simp)] theorem ι_fiberPowerCoyonedaMapCorepresentableBy_homEquiv_symm {A : C}
     (e : (fiberPower (coyoneda.map φ.op) J).obj A) (j : J) :
     WidePushout.ι (fun _ : J ↦ φ) j ≫
@@ -194,8 +210,8 @@ recovers the `j`-th projection of `e`. -/
     (Functor.CorepresentableBy.coyoneda (Opposite.op B))
     (Functor.CorepresentableBy.coyoneda_map_app_homEquiv φ) J e j
 
-/-- The `J`-fold fibre power of `uliftCoyoneda.map φ.op` is corepresented by the wide pushout of
-`J` copies of `φ`. -/
+/-- The {lean}`J`-fold fibre power of {lean}`uliftCoyoneda.map φ.op` is corepresented by the wide
+pushout of {lean}`J` copies of {lean}`φ`. -/
 noncomputable def fiberPowerUliftCoyonedaMapCorepresentableBy :
     (fiberPower (uliftCoyoneda.{w'}.map φ.op) J).CorepresentableBy
       (widePushout B (fun _ : J ↦ X) (fun _ ↦ φ)) :=
@@ -205,8 +221,8 @@ noncomputable def fiberPowerUliftCoyonedaMapCorepresentableBy :
       (Functor.CorepresentableBy.coyoneda (Opposite.op B)))
     (Functor.CorepresentableBy.uliftCoyoneda_map_app_homEquiv φ) J
 
-/-- The `j`-th component of the corepresenting section of `g` for `uliftCoyoneda.map φ.op` is
-`ULift.up (ULift.up (WidePushout.ι _ j ≫ g))`. -/
+/-- The {lean}`j`-th component of the corepresenting section of {lean}`g` for
+{lean}`uliftCoyoneda.map φ.op` is {lean}`ULift.up (ULift.up (WidePushout.ι _ j ≫ g))`. -/
 @[simp] theorem multiequalizer_ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv {A : C}
     (g : widePushout B (fun _ : J ↦ X) (fun _ ↦ φ) ⟶ A) (j : J) :
     (Multiequalizer.ι (fiberPowerIndex (uliftCoyoneda.{w'}.map φ.op) J) j).app A
@@ -218,8 +234,9 @@ noncomputable def fiberPowerUliftCoyonedaMapCorepresentableBy :
       (Functor.CorepresentableBy.coyoneda (Opposite.op B)))
     (Functor.CorepresentableBy.uliftCoyoneda_map_app_homEquiv φ) J g j
 
-/-- Composing `WidePushout.ι _ j` with the inverse of
-`fiberPowerUliftCoyonedaMapCorepresentableBy` recovers the unlifted `j`-th projection of `e`. -/
+/-- Composing {lean}`WidePushout.ι (fun _ : J ↦ φ) j` with the inverse of
+{name}`fiberPowerUliftCoyonedaMapCorepresentableBy` recovers the unlifted {lean}`j`-th projection of
+{lean}`e`. -/
 @[reassoc (attr := simp)]
 theorem ι_fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_symm {A : C}
     (e : (fiberPower (uliftCoyoneda.{w'}.map φ.op) J).obj A) (j : J) :
@@ -240,8 +257,8 @@ section ReindexCompat
 variable {B X : C} (φ : B ⟶ X) {J J' : Type w} [Nonempty J] [Nonempty J']
   [HasWidePushout B (fun _ : J ↦ X) (fun _ ↦ φ)] [HasWidePushout B (fun _ : J' ↦ X) (fun _ ↦ φ)]
 
-/-- Under `fiberPowerCoyonedaMapCorepresentableBy`, precomposition with `widePushoutReindex φ σ`
-corresponds to reindexing along `σ`. -/
+/-- Under {name}`fiberPowerCoyonedaMapCorepresentableBy`, precomposition with
+{lean}`widePushoutReindex φ σ` corresponds to reindexing along {lean}`σ`. -/
 theorem fiberPowerCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp
     (σ : J' → J) {A : C} (g : widePushout B (fun _ : J ↦ X) (fun _ ↦ φ) ⟶ A) :
     (fiberPowerCoyonedaMapCorepresentableBy φ J').homEquiv (widePushoutReindex φ σ ≫ g) =
@@ -251,8 +268,8 @@ theorem fiberPowerCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp
     (Functor.CorepresentableBy.coyoneda (Opposite.op B))
     (Functor.CorepresentableBy.coyoneda_map_app_homEquiv φ) σ g
 
-/-- Under `fiberPowerUliftCoyonedaMapCorepresentableBy`, precomposition with
-`widePushoutReindex φ σ` corresponds to reindexing along `σ`. -/
+/-- Under {name}`fiberPowerUliftCoyonedaMapCorepresentableBy`, precomposition with
+{lean}`widePushoutReindex φ σ` corresponds to reindexing along {lean}`σ`. -/
 theorem fiberPowerUliftCoyonedaMapCorepresentableBy_homEquiv_widePushoutReindex_comp
     (σ : J' → J) {A : C} (g : widePushout B (fun _ : J ↦ X) (fun _ ↦ φ) ⟶ A) :
     (fiberPowerUliftCoyonedaMapCorepresentableBy.{u, v, w, w'} φ J').homEquiv

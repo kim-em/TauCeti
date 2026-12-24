@@ -8,33 +8,39 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Action.FullSubcategory
 public import Mathlib.CategoryTheory.Monoidal.Discrete
 public import Mathlib.Algebra.Group.Subgroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Objectwise congruence invariance of categorical group actions
 
-For a group `H` acting on `C` and a family of subgroups `K : ℕ → Subgroup H`,
-`congruenceInvariant K` is the object property that some `K N`, with `0 < N`, fixes the
-object up to isomorphism. `IsObjectwiseCongruenceInvariant K C` requires this for every
-object, allowing the bound to depend on the object.
+For a group $`H` acting on $`C` and a family of subgroups
+$`K : \mathbb{N} \to \operatorname{Subgroup}(H)`, $`\operatorname{congruenceInvariant}(K)` is the
+object property that some $`K(N)`, with $`0 < N`, fixes the object up to isomorphism.
+$`\operatorname{IsObjectwiseCongruenceInvariant}(K, C)` requires this for every object, allowing the
+bound to depend on the object.
 
-Equivariant functors preserve this property, and fully faithful equivariant functors
-reflect it. Consequently it is invariant under equivariant equivalence and restricts
-to invariant full subcategories. Equivariance uses Mathlib's `Functor.LeftLinear`;
-restriction uses the native full-subcategory action.
+Equivariant functors preserve this property, and fully faithful equivariant functors reflect it.
+Consequently it is invariant under equivariant equivalence and restricts to invariant full
+subcategories. Equivariance uses Mathlib's
+{name (full := CategoryTheory.Functor.LeftLinear)}`Functor.LeftLinear`; restriction uses the native
+full-subcategory action.
 
 The fixing isomorphisms are only required to exist separately for each group element.
 They carry no multiplication coherence or rational integration data. No normality or
-monotonicity of `K` is needed for these comparisons.
+monotonicity of $`K` is needed for these comparisons.
 
 ## References
 
-`congruenceInvariant` follows the objectwise `K_N`-invariance condition in Frenkel's
-local-category discussion:
+{forward (full := TauCeti.congruenceInvariant)}`congruenceInvariant` follows the objectwise
+$`K_N`-invariance condition in Frenkel's local-category discussion:
 
-* Edward Frenkel, [Langlands Correspondence for Loop Groups](https://math.berkeley.edu/~frenkel/loop.pdf),
-  §1.3.4 (congruence subgroups and stability under twisting).
-* Edward Frenkel and Dennis Gaitsgory,
-  [Local geometric Langlands correspondence and affine Kac–Moody algebras](https://arxiv.org/abs/math/0508382).
+* Edward Frenkel, [Langlands Correspondence for Loop
+  Groups](https://math.berkeley.edu/~frenkel/loop.pdf), §1.3.4 (congruence subgroups and stability
+  under twisting).
+* Edward Frenkel and Dennis Gaitsgory, [Local geometric Langlands correspondence and affine
+  Kac–Moody algebras](https://arxiv.org/abs/math/0508382).
 -/
 
 public section

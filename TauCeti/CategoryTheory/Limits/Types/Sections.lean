@@ -7,13 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import Mathlib.CategoryTheory.Limits.Types.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of functors to types
 
 A functor to types with an element over an initial object has a section
-(`CategoryTheory.Functor.nonempty_sections_of_isInitial`). For a presheaf of types on `C` this
-applies to the initial object `op T` of `Cᵒᵖ` given by a terminal object `T` of `C`.
+({forward}`CategoryTheory.Functor.nonempty_sections_of_isInitial`). For a presheaf of types on $`C`
+this applies to the initial object $`\operatorname{op} T` of $`C^{\mathrm{op}}` given by a terminal
+object $`T` of $`C`.
 -/
 
 public section

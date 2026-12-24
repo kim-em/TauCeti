@@ -7,33 +7,42 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Transport
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a lax monoidal functor
 
-Let `F : C ⥤ D` be a lax monoidal functor between monoidal categories. A half-braiding relative
-to `F` on an object `X : D` is a family of isomorphisms `β U : X ⊗ F.obj U ≅ F.obj U ⊗ X`,
-natural in `U : C`, which is compatible with the tensorator `μ` and the unit `ε` of `F`: applying
-`μ` and then moving `X` past `F.obj (U ⊗ U')` agrees with moving `X` past `F.obj U` and then past
-`F.obj U'` and then applying `μ`, and applying `ε` and then moving `X` past `F.obj (𝟙_ C)` agrees,
-up to unitors, with applying `ε` on the other side of `X`. Since `μ` and `ε` need not be
-invertible, these laws only constrain the half-braiding after precomposition with them. The
-centre `Functor.RelativeCenter F` of `F` (the relative centre `Z(F)` of
-Gainutdinov–Haferkamp–Schweigert) has as objects the pairs of an object of `D` and a half-braiding
-relative to `F` on it, and as morphisms the morphisms of `D` commuting with the half-braidings.
+Let $`F \colon C \to D` be a lax monoidal functor between monoidal categories. A half-braiding
+relative to $`F` on an object $`X : D` is a family of isomorphisms
+$`\beta_U : X \otimes F(U) \cong F(U) \otimes X`, natural in $`U : C`, which is compatible with the
+tensorator $`\mu` and the unit $`\varepsilon` of $`F`: applying $`\mu` and then moving $`X` past
+$`F(U \otimes U')` agrees with moving $`X` past $`F(U)` and then past $`F(U')` and then applying
+$`\mu`, and applying $`\varepsilon` and then moving $`X` past $`F(\mathbb{1}_C)` agrees, up to
+unitors, with applying $`\varepsilon` on the other side of $`X`. Since $`\mu` and $`\varepsilon`
+need not be invertible, these laws only constrain the half-braiding after precomposition with them.
+The centre {forward}`CategoryTheory.Functor.RelativeCenter` of $`F` (the relative centre
+$`Z(F)` of Gainutdinov–Haferkamp–Schweigert) has as objects the pairs of an object of $`D` and a
+half-braiding relative to $`F` on it, and as morphisms the morphisms of $`D` commuting with the half-braidings.
 
-For `F` the identity functor the half-braidings relative to `F` are Mathlib's `HalfBraiding`s,
-which satisfy the compatibility with the unit automatically. For a lax monoidal functor whose unit
-`ε` is not invertible, this compatibility is an additional condition.
+For $`F` the identity functor the half-braidings relative to $`F` are Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Center")}`CategoryTheory.HalfBraiding`s, which
+satisfy the compatibility with the unit automatically. For a lax monoidal functor whose unit
+$`\varepsilon` is not invertible, this compatibility is an additional condition.
 
-Following Mathlib's `Center`, this file makes `Functor.RelativeCenter F` a monoidal category,
-with tensor product computed in `D`: the half-braiding `RelativeHalfBraiding.tensor` of `X ⊗ Y`
-moves `Y` and then `X`, and the unit is `𝟙_ D` with the half-braiding
-`RelativeHalfBraiding.tensorUnit` given by the unitors. The coherence laws are transported along
-the faithful forgetful functor `Functor.RelativeCenter.forget F` to `D` with
-`Monoidal.induced`, which also makes this functor monoidal, with identity tensorator and unit;
-it reflects isomorphisms. Nothing here uses rigidity, linearity or a strong monoidal
-structure on `F`.
+Following Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Center")}`CategoryTheory.Center`, this file makes
+{forward}`CategoryTheory.Functor.RelativeCenter` of $`F` a monoidal category, with tensor product
+computed in $`D`: the half-braiding
+{forward (full := CategoryTheory.Functor.RelativeHalfBraiding.tensor)}`RelativeHalfBraiding.tensor`
+of $`X \otimes Y` moves $`Y` and then $`X`, and the unit is $`𝟙_D` with the half-braiding
+{forward (full := CategoryTheory.Functor.RelativeHalfBraiding.tensorUnit)}`RelativeHalfBraiding.tensorUnit`
+given by the unitors. The coherence laws are transported along the faithful forgetful functor
+{forward}`CategoryTheory.Functor.RelativeCenter.forget` of $`F` to $`D` with
+{name (full := CategoryTheory.Monoidal.induced)}`Monoidal.induced`, which also makes this functor
+monoidal, with identity tensorator and unit; it reflects isomorphisms. Nothing here uses rigidity,
+linearity or a strong monoidal structure on $`F`.
 
 The relative centre is where the coefficients of Davydov–Yetter cohomology of a tensor functor
 live; for fusion categories of nonzero global dimension the vanishing of this cohomology in
@@ -41,16 +50,19 @@ positive degrees is Ocneanu rigidity.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.RelativeHalfBraiding`: a half-braiding relative to `F`;
-* `CategoryTheory.Functor.RelativeCenter`: the centre of `F`, with its `MonoidalCategory`
-  instance;
-* `CategoryTheory.Functor.RelativeCenter.forget`: the faithful monoidal forgetful functor to `D`.
+* {forward}`CategoryTheory.Functor.RelativeHalfBraiding`: a half-braiding relative to $`F`;
+* {forward}`CategoryTheory.Functor.RelativeCenter`: the centre of $`F`, with its
+  {forward_lean (ns := CategoryTheory.Functor.RelativeCenter.Hom)}`MonoidalCategory` instance;
+* {forward}`CategoryTheory.Functor.RelativeCenter.forget`: the faithful monoidal forgetful functor
+  to $`D`.
 
 ## References
 
 * A. M. Gainutdinov, J. Haferkamp, C. Schweigert, *Davydov–Yetter cohomology, comonads and
   Ocneanu rigidity*, Adv. Math. 414 (2023), arXiv:1910.06094, Definitions 3.1 and 3.2.
-* The construction follows Mathlib's `CategoryTheory.Center`, by Kim Morrison.
+* The construction follows Mathlib's
+  {name (scope := "Mathlib.CategoryTheory.Monoidal.Center")}`CategoryTheory.Center`, by Kim
+  Morrison.
 -/
 
 public section
@@ -68,23 +80,24 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
 variable (F : C ⥤ D) [F.LaxMonoidal]
 
-/-- A half-braiding relative to a lax monoidal functor `F : C ⥤ D` on an object `X : D` is a
-family of isomorphisms `X ⊗ F.obj U ≅ F.obj U ⊗ X`, natural in `U : C` and compatible with the
-tensorator and the unit of `F`. -/
+/-- A half-braiding relative to a lax monoidal functor {lean}`F : C ⥤ D` on an object $`X : D` is a
+family of isomorphisms {lean}`∀ U, X ⊗ F.obj U ≅ F.obj U ⊗ X`, natural in $`U : C` and compatible
+with the tensorator and the unit of {lean}`F`. -/
 structure RelativeHalfBraiding (X : D) where
-  /-- The family of isomorphisms `X ⊗ F.obj U ≅ F.obj U ⊗ X`. -/
+  /-- The family of isomorphisms {lean}`X ⊗ F.obj U ≅ F.obj U ⊗ X`. -/
   β : ∀ U, X ⊗ F.obj U ≅ F.obj U ⊗ X
-  /-- Applying the tensorator `μ` and then moving `X` past `F.obj (U ⊗ U')` agrees with moving `X`
-  past `F.obj U` and then past `F.obj U'` and then applying `μ`. -/
+  /-- Applying the tensorator {name}`μ` and then moving {lean}`X` past {lean}`F.obj (U ⊗ U')` agrees
+  with moving {lean}`X` past {lean}`F.obj U` and then past {lean}`F.obj U'` and then applying
+  {name}`μ`. -/
   monoidal : ∀ U U', X ◁ μ F U U' ≫ (β (U ⊗ U')).hom =
       (α_ _ _ _).inv ≫ (β U).hom ▷ F.obj U' ≫ (α_ _ _ _).hom ≫ F.obj U ◁ (β U').hom ≫
         (α_ _ _ _).inv ≫ μ F U U' ▷ X := by
     cat_disch
-  /-- Applying the unit `ε` and then moving `X` past `F.obj (𝟙_ C)` agrees, up to unitors, with
-  applying `ε` on the other side of `X`. -/
+  /-- Applying the unit {name}`ε` and then moving {lean}`X` past {lean}`F.obj (𝟙_ C)` agrees, up to
+  unitors, with applying {name}`ε` on the other side of {lean}`X`. -/
   unit : X ◁ ε F ≫ (β (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv ≫ ε F ▷ X := by
     cat_disch
-  /-- The isomorphisms `β U` are natural in `U`. -/
+  /-- The isomorphisms $`\beta U` are natural in {lean}`U`. -/
   naturality : ∀ {U U'} (f : U ⟶ U'),
       X ◁ F.map f ≫ (β U').hom = (β U).hom ≫ F.map f ▷ X := by
     cat_disch
@@ -97,7 +110,7 @@ namespace RelativeHalfBraiding
 
 variable {F}
 
-/-- Two half-braidings relative to `F` on the same object agree if their components do. -/
+/-- Two half-braidings relative to {lean}`F` on the same object agree if their components do. -/
 @[ext]
 theorem ext {X : D} {b b' : F.RelativeHalfBraiding X} (h : ∀ U, (b.β U).hom = (b'.β U).hom) :
     b = b' := by
@@ -106,8 +119,8 @@ theorem ext {X : D} {b b' : F.RelativeHalfBraiding X} (h : ∀ U, (b.β U).hom =
   obtain rfl : β = β' := funext fun U ↦ Iso.ext (h U)
   rfl
 
-/-- The half-braiding relative to `F` on `X ⊗ Y` built from half-braidings on `X` and `Y`: it
-moves `Y` and then `X`. -/
+/-- The half-braiding relative to {lean}`F` on $`X \otimes Y` built from half-braidings on {lean}`X`
+and {lean}`Y`: it moves {lean}`Y` and then {lean}`X`. -/
 def tensor {X Y : D} (bX : F.RelativeHalfBraiding X) (bY : F.RelativeHalfBraiding Y) :
     F.RelativeHalfBraiding (X ⊗ Y) where
   β U := α_ _ _ _ ≪≫ MonoidalCategory.whiskerLeftIso X (bY.β U) ≪≫ (α_ _ _ _).symm ≪≫
@@ -160,7 +173,7 @@ theorem tensor_β_inv {X Y : D} (bX : F.RelativeHalfBraiding X) (bY : F.Relative
   simp [tensor]
 
 variable (F) in
-/-- The half-braiding relative to `F` on the unit object `𝟙_ D`, given by the unitors. -/
+/-- The half-braiding relative to {lean}`F` on the unit object $`𝟙_D`, given by the unitors. -/
 def tensorUnit : F.RelativeHalfBraiding (𝟙_ D) where
   β U := λ_ (F.obj U) ≪≫ (ρ_ (F.obj U)).symm
   monoidal U U' := by
@@ -188,23 +201,23 @@ theorem tensorUnit_β_inv (U : C) :
 
 end RelativeHalfBraiding
 
-/-- The centre of a lax monoidal functor `F : C ⥤ D`, also called the relative centre `Z(F)`: its
-objects are pairs of an object of `D` and a half-braiding relative to `F` on it. -/
+/-- The centre of a lax monoidal functor {lean}`F : C ⥤ D`, also called the relative centre $`Z(F)`:
+its objects are pairs of an object of {lean}`D` and a half-braiding relative to {lean}`F` on it. -/
 structure RelativeCenter where
-  /-- The underlying object of `D`. -/
+  /-- The underlying object of {lean}`D`. -/
   obj : D
-  /-- The half-braiding relative to `F` on the underlying object. -/
+  /-- The half-braiding relative to {lean}`F` on the underlying object. -/
   halfBraiding : F.RelativeHalfBraiding obj
 
 namespace RelativeCenter
 
 variable {F}
 
-/-- A morphism in the centre of `F`: a morphism of `D` between the underlying objects which
-commutes with the half-braidings. -/
+/-- A morphism in the centre of {lean}`F`: a morphism of {lean}`D` between the underlying objects
+which commutes with the half-braidings. -/
 @[ext]
 structure Hom (X Y : F.RelativeCenter) where
-  /-- The underlying morphism of `D`. -/
+  /-- The underlying morphism of {lean}`D`. -/
   f : X.obj ⟶ Y.obj
   /-- The underlying morphism commutes with the half-braidings. -/
   comm : ∀ U, f ▷ F.obj U ≫ (Y.halfBraiding.β U).hom =
@@ -232,8 +245,8 @@ theorem id_f (X : F.RelativeCenter) : Hom.f (𝟙 X) = 𝟙 X.obj :=
 theorem comp_f {X Y Z : F.RelativeCenter} (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).f = f.f ≫ g.f :=
   rfl
 
-/-- An isomorphism in the centre of `F` built from an isomorphism of the underlying objects whose
-forward map commutes with the half-braidings; its inverse is `e.inv`. -/
+/-- An isomorphism in the centre of {lean}`F` built from an isomorphism of the underlying objects
+whose forward map commutes with the half-braidings; its inverse is {lean}`e.inv`. -/
 @[expose, simps]
 def isoMk {X Y : F.RelativeCenter} (e : X.obj ≅ Y.obj)
     (comm : ∀ U, e.hom ▷ F.obj U ≫ (Y.halfBraiding.β U).hom =
@@ -251,17 +264,17 @@ section
 
 variable (F)
 
-/-- The forgetful functor from the centre of `F` to the target of `F`. -/
+/-- The forgetful functor from the centre of {lean}`F` to the target of {lean}`F`. -/
 @[expose, simps]
 def forget : F.RelativeCenter ⥤ D where
   obj X := X.obj
   map f := f.f
 
-/-- The forgetful functor from the centre of `F` is faithful. -/
+/-- The forgetful functor from the centre of {lean}`F` is faithful. -/
 instance : (forget F).Faithful where
   map_injective h := ext _ _ h
 
-/-- The forgetful functor from the centre of `F` reflects isomorphisms. -/
+/-- The forgetful functor from the centre of {lean}`F` reflects isomorphisms. -/
 instance : (forget F).ReflectsIsomorphisms where
   reflects f i := by
     have : IsIso f.f := i
@@ -299,9 +312,9 @@ private theorem whiskerRight_comm {X₁ X₂ : F.RelativeCenter} (f : X₁ ⟶ X
       rw [← whisker_exchange]; monoidal
     _ = _ := by rw [f.comm]; monoidal
 
-/-- The monoidal operations on the centre of `F`, computed in the target: the tensor product of
-the underlying objects carries the half-braiding `RelativeHalfBraiding.tensor`, and the unit `𝟙_ D`
-carries `RelativeHalfBraiding.tensorUnit`. -/
+/-- The monoidal operations on the centre of {lean}`F`, computed in the target: the tensor product
+of the underlying objects carries the half-braiding {name}`RelativeHalfBraiding.tensor`, and the
+unit $`𝟙_D` carries {name}`RelativeHalfBraiding.tensorUnit`. -/
 instance : MonoidalCategoryStruct F.RelativeCenter where
   -- Instance bodies are exposed, so the private commutation lemmas enter through tactic proofs.
   tensorObj X Y := ⟨X.obj ⊗ Y.obj, X.halfBraiding.tensor Y.halfBraiding⟩
@@ -381,7 +394,7 @@ theorem rightUnitor_inv_f (X : F.RelativeCenter) : Hom.f (ρ_ X).inv = (ρ_ X.ob
 
 /-- The centre of a lax monoidal functor is a monoidal category, with tensor product, unit and
 structure isomorphisms computed in the target. Its coherence laws are transported along the
-faithful functor `forget F`, which preserves all the monoidal operations on the nose. -/
+faithful functor {lean}`forget F`, which preserves all the monoidal operations on the nose. -/
 instance : MonoidalCategory F.RelativeCenter :=
   Monoidal.induced (forget F)
     { μIso _ _ := Iso.refl _
@@ -408,7 +421,8 @@ section
 
 variable (F)
 
-/-- The forgetful functor from the centre of `F` is monoidal, with identity tensorator and unit. -/
+/-- The forgetful functor from the centre of {lean}`F` is monoidal, with identity tensorator and
+unit. -/
 instance : (forget F).Monoidal :=
   -- The transport data is recovered by unification with the `MonoidalCategory` instance above.
   Monoidal.fromInducedMonoidal (forget F) _

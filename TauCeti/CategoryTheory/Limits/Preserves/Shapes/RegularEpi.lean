@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 
+set_option doc.verso true
+
 /-!
 # Preservation of regular epimorphisms
 

@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.CategoryTheory.Linear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left multiples of idempotent endomorphisms
 
-In an `R`-linear category, the left multiples `{e ≫ g}` of an endomorphism `e : X ⟶ X` form the
-`R`-submodule `LinearMap.range (Linear.leftComp R X e)` of `X ⟶ X`. For an idempotent `f` and an
-endomorphism `e` with `e ≫ f = f` and `f ≫ e = f`, for instance an idempotent `f` below an
-idempotent `e`, the submodule of `f` lies in the one of `e`, and strictly exactly when `f ≠ e`
-(`TauCeti.range_leftComp_lt_range_leftComp_iff`). When `X ⟶ X` is an Artinian `R`-module, this
-bounds how often an idempotent can be split into smaller ones, as in the existence half of the
-Krull-Schmidt theorem.
+In an $`R`-linear category, the left multiples $`\{e \gg g\}` of an endomorphism
+$`e : X \longrightarrow X` form an $`R`-submodule of $`X \longrightarrow X`, the range of the
+$`R`-linear map {name}`CategoryTheory.Linear.leftComp` at $`e`. For an idempotent $`f` and an
+endomorphism $`e` with $`e \gg f = f` and $`f \gg e = f`, for instance an
+idempotent $`f` below an idempotent $`e`, the submodule of $`f` lies in the one of $`e`, and
+strictly exactly when $`f \ne e` ({forward}`TauCeti.range_leftComp_lt_range_leftComp_iff`). When
+$`X \longrightarrow X` is an Artinian $`R`-module, this bounds how often an idempotent can be split
+into smaller ones, as in the existence half of the Krull-Schmidt theorem.
 -/
 
 public section
@@ -28,9 +32,10 @@ open CategoryTheory
 
 variable (R : Type*) [Semiring R] {C : Type*} [Category* C] [Preadditive C] [Linear R C]
 
-/-- **Left multiples of a smaller idempotent form a smaller submodule.** If `f` is an idempotent
-endomorphism of `X` and `e` an endomorphism of `X` with `e ≫ f = f` and `f ≫ e = f`, then the left
-multiples of `f` form a proper submodule of the left multiples of `e` exactly when `f ≠ e`. -/
+/-- *Left multiples of a smaller idempotent form a smaller submodule.* If {lean}`f` is an idempotent
+endomorphism of {lean}`X` and {lean}`e` an endomorphism of {lean}`X` with $`e \gg f = f` and
+$`f \gg e = f`, then the left multiples of {lean}`f` form a proper submodule of the left multiples
+of {lean}`e` exactly when $`f \ne e`. -/
 theorem range_leftComp_lt_range_leftComp_iff {X : C} {e f : X ⟶ X} (hf : f ≫ f = f)
     (hef : e ≫ f = f) (hfe : f ≫ e = f) :
     LinearMap.range (Linear.leftComp R X f) < LinearMap.range (Linear.leftComp R X e) ↔

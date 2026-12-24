@@ -9,48 +9,67 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import TauCeti.CategoryTheory.Monoidal.Center.Induction.End
 public import TauCeti.CategoryTheory.Monoidal.Center.Preadditive
 public import TauCeti.CategoryTheory.Monoidal.Rigid.DualFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right adjunction for induction into the Drinfeld centre
 
-Let `C` be a rigid, `k`-linear, finite semisimple abelian monoidal category over an algebraically
-closed field `k`, with finitely many isomorphism classes of simple objects and finite-dimensional
-morphism spaces. In `TauCeti.CategoryTheory.Monoidal.Center.Induction.Basic`, the induction functor
-`Center.induction k C : C ⥤ Center C` sends `X : C` to `inductionObj X = ⨁ S, S.repr ⊗ X ⊗ S.reprᘁ`
-with half-braiding `inductionHalfBraiding k X` assembled from dual bases of `S.repr ⟶ U ⊗ T.repr`.
-In `TauCeti.CategoryTheory.Monoidal.Center.Induction.End`, `inductionObj X` is equipped with its
-universal dinatural end projections `inductionEndπ X Y : inductionObj X ⟶ Y ⊗ X ⊗ Yᘁ`.
+Let $`C` be a rigid, $`k`-linear, finite semisimple abelian monoidal category over an algebraically
+closed field $`k`, with finitely many isomorphism classes of simple objects and finite-dimensional
+morphism spaces. In {module}`TauCeti.CategoryTheory.Monoidal.Center.Induction.Basic`, the induction
+functor {name (full := CategoryTheory.Center.induction)}`Center.induction` (for $`k` and $`C`),
+from $`C` to its Drinfeld centre {name (full := CategoryTheory.Center)}`Center` $`C`, sends
+$`X : C` to
+$`\operatorname{inductionObj}(X) = \bigoplus_S \operatorname{repr}(S) \otimes X \otimes \operatorname{repr}(S)^{ᘁ}`
+with half-braiding $`\operatorname{inductionHalfBraiding}(k, X)` assembled from dual bases of
+$`\operatorname{repr}(S) \to U \otimes \operatorname{repr}(T)`. In
+{module}`TauCeti.CategoryTheory.Monoidal.Center.Induction.End`, $`\operatorname{inductionObj}(X)` is
+equipped with its universal dinatural end projections
+$`\operatorname{inductionEnd\pi}(X, Y) : \operatorname{inductionObj}(X) \to Y \otimes X \otimes Y^\vee`.
 
 This file connects the dual-basis half-braiding to the universal end structure: composing
-`inductionβHom k X U` with `U ◁ inductionEndπ X Y` transposes `inductionEndπ X (U ⊗ Y)` along
-the Frobenius reciprocity `tensorRightHomEquiv` (`inductionβHom_comp_whiskerLeft_inductionEndπ`).
-From this characterization we equip `Center.induction k C` with its `Functor.Additive` and
-`Functor.Linear k` instances and construct the right adjunction
-`forgetInductionAdjunction k C : Center.forget C ⊣ Center.induction k C` (hence
-`(Center.induction k C).IsRightAdjoint`), without assuming simplicity of the tensor unit or a
-pivotal structure.
+$`\operatorname{induction\beta Hom}(k, X, U)` with
+$`U \triangleleft \operatorname{inductionEnd\pi}(X, Y)` transposes
+$`\operatorname{inductionEnd\pi}(X, U \otimes Y)` along the Frobenius reciprocity
+{name (full := CategoryTheory.tensorRightHomEquiv)}`tensorRightHomEquiv`
+({forward (full := CategoryTheory.Center.inductionβHom_comp_whiskerLeft_inductionEndπ)}`inductionβHom_comp_whiskerLeft_inductionEndπ`).
+From this characterization we equip
+{name (full := CategoryTheory.Center.induction)}`Center.induction` applied to $`k` and $`C` with its
+{name (full := CategoryTheory.Functor.Additive)}`Functor.Additive` and
+{name (full := CategoryTheory.Functor.Linear)}`Functor.Linear` over $`k` instances and construct the
+right adjunction {forward}`CategoryTheory.Center.forgetInductionAdjunction` (for $`k` and $`C`),
+with {name (full := CategoryTheory.Center.forget)}`Center.forget` left adjoint to
+{name (full := CategoryTheory.Center.induction)}`Center.induction` (hence
+{name}`CategoryTheory.Functor.IsRightAdjoint` for {name}`CategoryTheory.Center.induction` with $`k`,
+$`C`), without assuming simplicity of the tensor unit or a pivotal structure.
 
 ## Main declarations
 
-* `CategoryTheory.Center.inductionβHom_comp_whiskerLeft_inductionEndπ`: characterizes the
-  half-braiding `inductionβHom k X U` against the dinatural end projections `inductionEndπ X Y`;
-* `CategoryTheory.Center.instAdditiveInduction` and `CategoryTheory.Center.instLinearInduction`:
-  `Center.induction k C` is additive and `k`-linear;
-* `CategoryTheory.Center.forgetInductionAdjunction` and
-  `CategoryTheory.Center.instIsRightAdjointInduction`: the right adjunction
-  `Center.forget C ⊣ Center.induction k C`, with unit and counit characterized by
-  `CategoryTheory.Center.forgetInductionAdjunction_unit_app_f_comp_endπ`,
-  `CategoryTheory.Center.forgetInductionAdjunction_unit_app_f_comp_π`, and
-  `CategoryTheory.Center.forgetInductionAdjunction_counit_app`;
-* `CategoryTheory.Center.induction_hom_ext`: morphisms of the centre into an induced object are
-  determined by their projection onto the summand of the class of the unit.
+* {forward}`CategoryTheory.Center.inductionβHom_comp_whiskerLeft_inductionEndπ`: characterizes the
+  half-braiding $`\operatorname{induction\beta Hom}(k, X, U)` against the dinatural end projections
+  $`\operatorname{inductionEnd\pi}(X, Y)`;
+* {forward}`CategoryTheory.Center.instAdditiveInduction` and
+  {forward}`CategoryTheory.Center.instLinearInduction`:
+  {name (full := CategoryTheory.Center.induction)}`Center.induction` is additive and $`k`-linear;
+* {forward}`CategoryTheory.Center.forgetInductionAdjunction` and
+  {forward}`CategoryTheory.Center.instIsRightAdjointInduction`: the right adjunction, with
+  {name (full := CategoryTheory.Center.forget)}`Center.forget` left adjoint to
+  {name (full := CategoryTheory.Center.induction)}`Center.induction`, with unit and counit
+  characterized by
+  {forward}`CategoryTheory.Center.forgetInductionAdjunction_unit_app_f_comp_endπ`,
+  {forward}`CategoryTheory.Center.forgetInductionAdjunction_unit_app_f_comp_π`, and
+  {forward}`CategoryTheory.Center.forgetInductionAdjunction_counit_app`;
+* {forward}`CategoryTheory.Center.induction_hom_ext`: morphisms of the centre into an induced object
+  are determined by their projection onto the summand of the class of the unit.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005), §§2, 8
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005), §§2, 8
 * M. Müger, *From subfactors to categories and topology II: The quantum double of tensor
-  categories and subfactors*, J. Pure Appl. Algebra **180** (2003), 159–219
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§7.13, 9.3
+  categories and subfactors*, J. Pure Appl. Algebra *180* (2003), 159–219
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§7.13, 9.3
 -/
 
 public section
@@ -71,13 +90,13 @@ variable (k : Type w) [Field k]
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
   [MonoidalPreadditive C] [MonoidalLinear k C] [RightRigidCategory C]
 
-/-- Reassociation isomorphism `(U ⊗ Y) ⊗ X ⊗ (Z ⊗ Uᘁ) ⟶ (U ⊗ Y ⊗ X ⊗ Z) ⊗ Uᘁ`. -/
+/-- Reassociation isomorphism {lean}`(U ⊗ Y) ⊗ X ⊗ (Z ⊗ Uᘁ) ⟶ (U ⊗ Y ⊗ X ⊗ Z) ⊗ Uᘁ`. -/
 private def reassocRight (U Y X Z : C) :
     (U ⊗ Y) ⊗ X ⊗ (Z ⊗ Uᘁ) ⟶ (U ⊗ Y ⊗ X ⊗ Z) ⊗ Uᘁ :=
   (U ⊗ Y) ◁ (α_ X Z Uᘁ).inv ≫ (α_ (U ⊗ Y) (X ⊗ Z) Uᘁ).inv ≫ (α_ U Y (X ⊗ Z)).hom ▷ Uᘁ
 
-/-- Transposing `inductionMate k U g : Aᘁ ⊗ U ⟶ Bᘁ` along `tensorRightHomEquiv` recovers the right
-adjoint mate `gᘁ` followed by `(rightDualTensorIso U B).hom`. -/
+/-- Transposing {lean}`inductionMate k U g : Aᘁ ⊗ U ⟶ Bᘁ` along {name}`tensorRightHomEquiv` recovers
+the right adjoint mate {lean}`gᘁ` followed by {lean}`(rightDualTensorIso U B).hom`. -/
 private theorem tensorRightHomEquiv_inductionMate {U A B : C} (g : U ⊗ B ⟶ A) :
     tensorRightHomEquiv Aᘁ U Uᘁ Bᘁ (inductionMate k U g) =
       gᘁ ≫ (rightDualTensorIso U B).hom := by
@@ -96,8 +115,8 @@ private theorem tensorRightHomEquiv_inductionMate {U A B : C} (g : U ⊗ B ⟶ A
           rw [comp_whiskerRight_assoc, rightDualTensorIso_hom_whiskerRight_evaluation,
             rightAdjointMate_comp_evaluation]
 
-/-- Transposing `inductionTerm k X g f` along `tensorRightHomEquiv` applies `f` on the left factor
-and `gᘁ ≫ (rightDualTensorIso U B).hom` on the right factor. -/
+/-- Transposing {lean}`inductionTerm k X g f` along {name}`tensorRightHomEquiv` applies {lean}`f` on
+the left factor and {lean}`gᘁ ≫ (rightDualTensorIso U B).hom` on the right factor. -/
 private theorem tensorRightHomEquiv_inductionTerm (X : C) {U A B : C}
     (g : U ⊗ B ⟶ A) (f : A ⟶ U ⊗ B) :
     tensorRightHomEquiv (A ⊗ X ⊗ Aᘁ) U Uᘁ (U ⊗ B ⊗ X ⊗ Bᘁ) (inductionTerm k X g f) =
@@ -131,7 +150,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear k C] [MonoidalCategor
   [MonoidalPreadditive C] [MonoidalLinear k C] [RightRigidCategory C]
   [IsFiniteSemisimpleCategory C]
 
-/-- The `Y`-component wedge of the unit `A ⟶ inductionObj A` for a half-braiding `b` on `A`. -/
+/-- The {lean}`Y`-component wedge of the unit $`A \longrightarrow \operatorname{inductionObj}(A)`
+for a half-braiding {lean}`b` on {lean}`A`. -/
 private def unitWedge {A : C} (b : HalfBraiding A) (Y : C) : A ⟶ Y ⊗ A ⊗ Yᘁ :=
   tensorRightHomEquiv A Y Yᘁ (Y ⊗ A) (b.β Y).hom ≫ (α_ Y A Yᘁ).hom
 
@@ -147,8 +167,8 @@ section FiniteSimpleClasses
 
 variable [Fintype (SimpleClasses C)]
 
-/-- Underlying morphism `A ⟶ inductionObj A` of
-`(forgetInductionAdjunction k C).unit.app ⟨A, b⟩`. -/
+/-- Underlying morphism {lean}`A ⟶ inductionObj A` of the unit of
+{forward}`CategoryTheory.Center.forgetInductionAdjunction` at {lean}`(⟨A, b⟩ : Center C)`. -/
 private def unitF {A : C} (b : HalfBraiding A) : A ⟶ inductionObj A :=
   biproduct.lift (f := inductionSummand A) fun S ↦ unitWedge b S.repr
 
@@ -169,7 +189,8 @@ private theorem unitF_naturality {A A' : C} {b : HalfBraiding A} {b' : HalfBraid
     hf S.repr, tensorRightHomEquiv_naturality, Category.assoc, associator_naturality_middle,
     Category.assoc]
 
-/-- Component `inductionObj X ⟶ X` of `(forgetInductionAdjunction k C).counit.app X`. -/
+/-- Component {lean}`inductionObj X ⟶ X` of the counit of
+{forward}`CategoryTheory.Center.forgetInductionAdjunction` at {lean}`X`. -/
 private def counitF (X : C) : inductionObj X ⟶ X :=
   inductionEndπ X (𝟙_ C) ≫
     (λ_ (X ⊗ (RightRigidCategory.rightDual (𝟙_ C)).rightDual)).hom ≫
@@ -201,7 +222,7 @@ private theorem unitF_comp_counitF {A : C} (b : HalfBraiding A) :
 
 variable [∀ S : SimpleClasses C, FiniteDimensional k (S.repr ⟶ S.repr)]
 
-/-- The `Y`-component wedge of `inductionβHom k X U`. -/
+/-- The {lean}`Y`-component wedge of $`\operatorname{induction\beta Hom}(k, X, U)`. -/
 private def βHomWedge (X U Y : C) : inductionObj X ⊗ U ⟶ U ⊗ Y ⊗ X ⊗ Yᘁ :=
   (tensorRightHomEquiv (inductionObj X) U Uᘁ (U ⊗ Y ⊗ X ⊗ Yᘁ)).symm
     (inductionEndπ X (U ⊗ Y) ≫
@@ -250,9 +271,9 @@ private theorem inductionβHom_eq_inductionMapLift (X U : C) :
   simp only [tensorRightHomEquiv_inductionTerm, Preadditive.sum_comp, Category.assoc,
     whiskerLeft_comp]
 
-/-- Characterizing equation for `inductionβHom k X U` against the dinatural end projections
-`inductionEndπ X Y`: moving `U` past `inductionObj X` and projecting at `Y` transposes the
-`(U ⊗ Y)`-projection along `tensorRightHomEquiv`. -/
+/-- Characterizing equation for {lean}`inductionβHom k X U` against the dinatural end projections
+{lean}`inductionEndπ X Y`: moving {lean}`U` past {lean}`inductionObj X` and projecting at {lean}`Y`
+transposes the $`(U \otimes Y)`-projection along {name}`tensorRightHomEquiv`. -/
 @[reassoc]
 theorem inductionβHom_comp_whiskerLeft_inductionEndπ (X U Y : C) :
     inductionβHom k X U ≫ U ◁ inductionEndπ X Y =
@@ -369,7 +390,7 @@ private theorem induction_unitF_comp_map_counitF (X : C) :
 
 variable (C)
 
-/-- The induction functor `Center.induction k C` is additive. -/
+/-- The induction functor {lean}`Center.induction k C` is additive. -/
 instance instAdditiveInduction : (induction k C).Additive where
   map_add {X Y} f g := by
     refine Center.ext _ _ ?_
@@ -379,7 +400,7 @@ instance instAdditiveInduction : (induction k C).Additive where
     simp [Preadditive.add_comp, MonoidalPreadditive.whiskerLeft_add,
       MonoidalPreadditive.add_whiskerRight]
 
-/-- The induction functor `Center.induction k C` is `k`-linear. -/
+/-- The induction functor {lean}`Center.induction k C` is {lean}`k`-linear. -/
 instance instLinearInduction : (induction k C).Linear k where
   map_smul {X Y} f r := by
     refine Center.ext _ _ ?_
@@ -388,10 +409,10 @@ instance instLinearInduction : (induction k C).Linear k where
     refine biproduct.hom_ext _ _ fun S ↦ ?_
     simp [Linear.smul_comp, MonoidalLinear.whiskerLeft_smul, MonoidalLinear.smul_whiskerRight]
 
-/-- **Right adjunction for centre induction**: `Center.forget C ⊣ Center.induction k C`. This holds
-for any rigid `k`-linear finite semisimple abelian monoidal category over an algebraically closed
-field with finitely many simple classes and finite-dimensional Hom spaces, without assuming
-simplicity of the tensor unit or a pivotal structure. -/
+/-- *Right adjunction for centre induction*: {lean}`Center.forget C ⊣ Center.induction k C`. This
+holds for any rigid {lean}`k`-linear finite semisimple abelian monoidal category over an
+algebraically closed field with finitely many simple classes and finite-dimensional Hom spaces,
+without assuming simplicity of the tensor unit or a pivotal structure. -/
 def forgetInductionAdjunction : forget C ⊣ induction k C :=
   Adjunction.mkOfUnitCounit
     { unit :=
@@ -417,13 +438,13 @@ def forgetInductionAdjunction : forget C ⊣ induction k C :=
         rw [Category.id_comp]
         exact Center.ext _ _ (induction_unitF_comp_map_counitF k X) }
 
-/-- `Center.induction k C` is a right adjoint (in particular, it preserves all limits that exist in
-`C`). -/
+/-- {lean}`Center.induction k C` is a right adjoint (in particular, it preserves all limits that
+exist in {lean}`C`). -/
 instance instIsRightAdjointInduction : (induction k C).IsRightAdjoint :=
   (forgetInductionAdjunction k C).isRightAdjoint
 
-/-- Component of the unit of `forgetInductionAdjunction` along the end projection
-`inductionEndπ Z.1 Y`. -/
+/-- Component of the unit of {name}`forgetInductionAdjunction` along the end projection
+{lean}`inductionEndπ Z.1 Y`. -/
 @[reassoc]
 theorem forgetInductionAdjunction_unit_app_f_comp_endπ (Z : Center C) (Y : C) :
     ((forgetInductionAdjunction k C).unit.app Z).f ≫ inductionEndπ Z.1 Y =
@@ -433,8 +454,8 @@ theorem forgetInductionAdjunction_unit_app_f_comp_endπ (Z : Center C) (Y : C) :
   change unitF Z.2 ≫ inductionEndπ Z.1 Y = _
   simpa [unitWedge, tensorRightHomEquiv] using unitF_comp_endπ Z.2 Y
 
-/-- Component of the unit of `forgetInductionAdjunction` on the `S`-summand of
-`inductionObj Z.1`. -/
+/-- Component of the unit of {name}`forgetInductionAdjunction` on the {lean}`S`-summand of
+{lean}`inductionObj Z.1`. -/
 @[reassoc (attr := simp)]
 theorem forgetInductionAdjunction_unit_app_f_comp_π (Z : Center C) (S : SimpleClasses C) :
     ((forgetInductionAdjunction k C).unit.app Z).f ≫
@@ -443,7 +464,7 @@ theorem forgetInductionAdjunction_unit_app_f_comp_π (Z : Center C) (S : SimpleC
         (Z.2.β S.repr).hom ▷ S.reprᘁ ≫ (α_ S.repr Z.1 S.reprᘁ).hom := by
   rw [← inductionEndπ_repr k Z.1 S, forgetInductionAdjunction_unit_app_f_comp_endπ]
 
-/-- Explicit formula for the counit of `forgetInductionAdjunction` at `X`. -/
+/-- Explicit formula for the counit of {name}`forgetInductionAdjunction` at {lean}`X`. -/
 @[reassoc, simp]
 theorem forgetInductionAdjunction_counit_app (X : C) :
     (forgetInductionAdjunction k C).counit.app X =
@@ -454,9 +475,9 @@ theorem forgetInductionAdjunction_counit_app (X : C) :
   (rfl)
 
 variable {C} [Simple (𝟙_ C)] in
-/-- Morphisms of the centre into an induced object agree once their underlying morphisms agree
-after the projection onto the summand of the class of the unit. This is the uniqueness half of
-the right adjunction `forgetInductionAdjunction`, whose counit factors through that projection. -/
+/-- Morphisms of the centre into an induced object agree once their underlying morphisms agree after
+the projection onto the summand of the class of the unit. This is the uniqueness half of the right
+adjunction {name}`forgetInductionAdjunction`, whose counit factors through that projection. -/
 theorem induction_hom_ext {W : Center C} {X : C} {f g : W ⟶ (induction k C).obj X}
     (h : f.f ≫ biproduct.π (inductionSummand X) (SimpleClasses.classOf (𝟙_ C)) =
       g.f ≫ biproduct.π (inductionSummand X) (SimpleClasses.classOf (𝟙_ C))) : f = g := by

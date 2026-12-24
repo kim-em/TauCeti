@@ -7,15 +7,20 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Mono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback squares and postcomposition with a monomorphism
 
-A pullback square `IsPullback fst snd f g` stays a pullback square after postcomposing the cospan
-`f`, `g` with a monomorphism `i` (`CategoryTheory.IsPullback.comp_mono`). This is the
-`IsPullback` form of Mathlib's `CategoryTheory.Limits.PullbackCone.isLimitOfCompMono`. In
-particular any `f` is the base change of `f ≫ i` along a monomorphism `i`, with the identity as
-the other projection (`CategoryTheory.IsPullback.of_id_snd_comp_mono`).
+A pullback square {name (full := CategoryTheory.IsPullback)}`IsPullback` of $`fst`, $`snd`, $`f`,
+$`g` stays a pullback square after postcomposing the cospan $`f`, $`g` with a monomorphism $`i`
+({forward}`CategoryTheory.IsPullback.comp_mono`). This is the
+{name (full := CategoryTheory.IsPullback)}`IsPullback` form of Mathlib's
+{name}`CategoryTheory.Limits.PullbackCone.isLimitOfCompMono`. In particular any $`f` is the base
+change of $`f \gg i` along a monomorphism $`i`, with the identity as the other projection
+({forward}`CategoryTheory.IsPullback.of_id_snd_comp_mono`).
 -/
 
 public section
@@ -27,13 +32,14 @@ open Limits
 variable {C : Type*} [Category* C] {P X Y Z W : C} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z}
   {g : Y ⟶ Z}
 
-/-- A pullback of `f` and `g` is also a pullback of `f ≫ i` and `g ≫ i` for a monomorphism `i`. -/
+/-- A pullback of {lean}`f` and {lean}`g` is also a pullback of $`f \gg i` and $`g \gg i` for a
+monomorphism {lean}`i`. -/
 theorem comp_mono (h : IsPullback fst snd f g) (i : Z ⟶ W) [Mono i] :
     IsPullback fst snd (f ≫ i) (g ≫ i) :=
   .of_isLimit' ⟨by rw [h.w_assoc]⟩ (PullbackCone.isLimitOfCompMono f g i _ h.isLimit)
 
-/-- For a monomorphism `i`, any `f` is the base change of `f ≫ i` along `i`, with the identity
-as the other projection. -/
+/-- For a monomorphism {lean}`i`, any {lean}`f` is the base change of $`f \gg i` along {lean}`i`,
+with the identity as the other projection. -/
 theorem of_id_snd_comp_mono (f : X ⟶ Z) (i : Z ⟶ W) [Mono i] : IsPullback f (𝟙 X) i (f ≫ i) :=
   .of_vert_isIso_mono ⟨(Category.id_comp _).symm⟩
 

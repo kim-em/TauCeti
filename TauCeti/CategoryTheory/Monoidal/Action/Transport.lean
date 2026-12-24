@@ -7,33 +7,43 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting a monoidal left action along an equivalence
 
-Let a monoidal category `C` act on the left on a category `D`, and let `e : D ≌ D'` be an
-equivalence of categories. Then `C` acts on `D'` by conjugating with `e`:
-`c ⊙ₗ X = e.functor.obj (c ⊙ₗ e.inverse.obj X)`, with the associator and unitor of `D` conjugated
-by `e` and corrected by the unit and counit of `e`. This file constructs this action and shows
-that `e` becomes an equivalence of categories with an action.
+Let a monoidal category $`C` act on the left on a category $`D`, and let $`e : D \simeq D'` be an
+equivalence of categories. Then $`C` acts on $`D'` by conjugating with $`e`:
+$`c \odot_l X = F(c \odot_l G(X))`, where $`F` is the functor and $`G` the inverse of $`e`, with the
+associator and unitor of $`D` conjugated by $`e` and corrected by the unit and counit of $`e`. This
+file constructs this action and shows that $`e` becomes an equivalence of categories with an action.
 
-* `CategoryTheory.Equivalence.transportMonoidalLeftAction C e` is the transported action of `C`
-  on `D'`. For a group `G`, it transports a categorical action of `G` (an action of
-  `Discrete G`) along an equivalence, for instance from one presentation of a representation
-  category to an equivalent one.
-* `CategoryTheory.Equivalence.functorLeftLinearOfTransport C e` makes `e.functor` left-linear for
-  the transported action, with lineators `e.functor.map (c ⊴ₗ e.unitInv.app X)`. Combined with
-  `Equivalence.inverseLeftLinear`, the inverse functor is left-linear too, with lineators the
-  components `e.unit.app (c ⊙ₗ e.inverse.obj X)` of the unit
-  (`Equivalence.inverseLeftLinear_μₗ_transport`), and the unit and counit of `e` are left-linear
-  by `Equivalence.isLeftLinear_unit` and `Equivalence.isLeftLinear_counit`.
-* `CategoryTheory.Equivalence.actionLeftTransportIso` identifies the transported action functor
-  of `c` with `e.inverse ⋙ actionLeft D c ⋙ e.functor`, with identity components. Consequently,
-  if the action functors on a preadditive category `D` are additive or `R`-linear and `e` is
-  additive or `R`-linear, so are the transported action functors.
+* {forward}`CategoryTheory.Equivalence.transportMonoidalLeftAction` applied to $`C` and $`e` is the
+  transported action of $`C` on $`D'`. For a group $`G`, it transports a categorical action of $`G`
+  (an action of {forward_lean (ns := CategoryTheory.Equivalence)}`Discrete G`) along an equivalence,
+  for instance from one presentation of a representation category to an equivalent one.
+* {forward}`CategoryTheory.Equivalence.functorLeftLinearOfTransport` applied to $`C` and $`e` makes
+  {name}`CategoryTheory.Equivalence.functor` of $`e` left-linear for the transported action, with
+  lineators the images under the functor of $`e` of the whiskerings by $`c` (via
+  $`\trianglelefteq_l`) of the components at $`X` of the inverse of the unit of $`e`. Combined with
+  {name (full := CategoryTheory.Equivalence.inverseLeftLinear)}`Equivalence.inverseLeftLinear`, the
+  inverse functor is left-linear too, with lineators the components
+  $`\eta_{c \odot_l G(X)}` of the unit $`\eta`
+  ({forward (full := CategoryTheory.Equivalence.inverseLeftLinear_μₗ_transport)}`Equivalence.inverseLeftLinear_μₗ_transport`),
+  and the unit and counit of $`e` are left-linear by
+  {name (full := CategoryTheory.Equivalence.isLeftLinear_unit)}`Equivalence.isLeftLinear_unit` and
+  {name (full := CategoryTheory.Equivalence.isLeftLinear_counit)}`Equivalence.isLeftLinear_counit`.
+* {forward}`CategoryTheory.Equivalence.actionLeftTransportIso` identifies the transported action
+  functor of $`c` with the composite of the inverse of $`e`, the action functor of $`c` on $`D`, and
+  the functor of $`e`, with identity components. Consequently, if the action functors on a
+  preadditive category $`D` are additive or $`R`-linear and $`e` is additive or $`R`-linear, so are
+  the transported action functors.
 
 This is the analogue for actions of Mathlib's transport of a monoidal structure along an
-equivalence, `CategoryTheory.Monoidal.transport`.
+equivalence,
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Transport")}`CategoryTheory.Monoidal.transport`.
 -/
 
 public section
@@ -45,8 +55,9 @@ open MonoidalCategory MonoidalLeftAction Functor.LaxLeftLinear Functor.OplaxLeft
 variable (C : Type*) [Category* C] [MonoidalCategory C]
   {D : Type*} [Category* D] [MonoidalLeftAction C D] {D' : Type*} [Category* D']
 
-/-- The data of the left action of `C` on `D'` transported along an equivalence `e : D ≌ D'`:
-`c ⊙ₗ X = e.functor.obj (c ⊙ₗ e.inverse.obj X)`. -/
+/-- The data of the left action of {lean}`C` on {lean}`D'` transported along an equivalence
+{lean}`e : D ≌ D'`: $`c \odot_l X = F(c \odot_l G(X))`, where $`F` is the functor and $`G` the
+inverse of $`e`. -/
 @[expose, instance_reducible]
 def transportMonoidalLeftActionStruct (e : D ≌ D') : MonoidalLeftActionStruct C D' where
   actionObj c X := e.functor.obj (c ⊙ₗ e.inverse.obj X)
@@ -64,10 +75,10 @@ def transportMonoidalLeftActionStruct (e : D ≌ D') : MonoidalLeftActionStruct 
       hom_inv_id := by simp
       inv_hom_id := by simp }
 
-/-- The left action of `C` on `D'` transported along an equivalence `e : D ≌ D'`. Its action on
-objects is `c ⊙ₗ X = e.functor.obj (c ⊙ₗ e.inverse.obj X)`, its associator is conjugated from
-that of `D` and corrected by the unit of `e`, and its unitor is conjugated from that of `D` and
-corrected by the counit of `e`. -/
+/-- The left action of {lean}`C` on {lean}`D'` transported along an equivalence {lean}`e : D ≌ D'`.
+Its action on objects is $`c \odot_l X = e.\mathrm{functor}(c \odot_l e.\mathrm{inverse}(X))`, its
+associator is conjugated from that of {lean}`D` and corrected by the unit of {lean}`e`, and its
+unitor is conjugated from that of {lean}`D` and corrected by the counit of {lean}`e`. -/
 @[expose, instance_reducible]
 def transportMonoidalLeftAction (e : D ≌ D') : MonoidalLeftAction C D' where
   toMonoidalLeftActionStruct := transportMonoidalLeftActionStruct C e
@@ -166,9 +177,11 @@ lemma transportMonoidalLeftAction_actionUnitIso_inv (X : D') :
 
 end Formulas
 
-/-- For the transported action `e.transportMonoidalLeftAction C`, the functor of `e` is
-left-linear, with lax lineators `e.functor.map (c ⊴ₗ e.unitInv.app X)` and oplax lineators
-`e.functor.map (c ⊴ₗ e.unit.app X)`. -/
+/-- For the transported action {lean}`e.transportMonoidalLeftAction C`, the functor of {lean}`e` is
+left-linear, with lax lineators the images under the functor of $`e` of the whiskerings by $`c` (via
+$`\trianglelefteq_l`) of the components at $`X` of the inverse of the unit of $`e` and oplax
+lineators the images under the functor of $`e` of the whiskerings by $`c` (via $`\trianglelefteq_l`)
+of the components at $`X` of the unit of $`e`. -/
 @[expose, instance_reducible]
 def functorLeftLinearOfTransport :
     letI := e.transportMonoidalLeftAction C
@@ -209,23 +222,24 @@ section Lineators
 
 variable {C}
 
-/-- The lax lineators of `e.functorLeftLinearOfTransport C`. -/
+/-- The lax lineators of {lean}`e.functorLeftLinearOfTransport C`. -/
 lemma functorLeftLinearOfTransport_μₗ (c : C) (X : D) :
     letI := e.transportMonoidalLeftAction C
     letI := e.functorLeftLinearOfTransport C
     μₗ e.functor c X = e.functor.map (c ⊴ₗ e.unitInv.app X) :=
   rfl
 
-/-- The oplax lineators of `e.functorLeftLinearOfTransport C`. -/
+/-- The oplax lineators of {lean}`e.functorLeftLinearOfTransport C`. -/
 lemma functorLeftLinearOfTransport_δₗ (c : C) (X : D) :
     letI := e.transportMonoidalLeftAction C
     letI := e.functorLeftLinearOfTransport C
     δₗ e.functor c X = e.functor.map (c ⊴ₗ e.unit.app X) :=
   rfl
 
-/-- For the transported action, the left-linear structure `e.inverseLeftLinear C` that the
-inverse functor inherits from `e.functorLeftLinearOfTransport C` has as lax lineators the
-components of the unit of `e`. -/
+/-- For the transported action, the left-linear structure
+{name}`CategoryTheory.Equivalence.inverseLeftLinear` applied to $`e` and $`C` that the inverse
+functor inherits from {lean}`e.functorLeftLinearOfTransport C` has as lax lineators the components
+of the unit of {lean}`e`. -/
 lemma inverseLeftLinear_μₗ_transport (c : C) (X : D') :
     letI := e.transportMonoidalLeftAction C
     letI := e.functorLeftLinearOfTransport C
@@ -243,9 +257,9 @@ section Linear
 
 variable {C}
 
-/-- The transported action functor of `c` is the conjugate
-`e.inverse ⋙ actionLeft D c ⋙ e.functor` of the action functor of `c` on `D`, with identity
-components. -/
+/-- The transported action functor of {lean}`c` is the conjugate
+{lean}`e.inverse ⋙ actionLeft D c ⋙ e.functor` of the action functor of {lean}`c` on {lean}`D`, with
+identity components. -/
 def actionLeftTransportIso (c : C) :
     letI := e.transportMonoidalLeftAction C
     actionLeft D' c ≅ e.inverse ⋙ actionLeft D c ⋙ e.functor :=
@@ -268,16 +282,17 @@ lemma actionLeftTransportIso_inv_app (c : C) (X : D') :
 
 variable [Preadditive D] [Preadditive D'] (c : C)
 
-/-- If the action of `c` on a preadditive category `D` is additive and `e.functor` is additive,
-the transported action of `c` on `D'` is additive. -/
+/-- If the action of {lean}`c` on a preadditive category {lean}`D` is additive and {lean}`e.functor`
+is additive, the transported action of {lean}`c` on {lean}`D'` is additive. -/
 lemma additive_actionLeft_transport [e.functor.Additive] [(actionLeft D c).Additive] :
     letI := e.transportMonoidalLeftAction C
     (actionLeft D' c).Additive :=
   letI := e.transportMonoidalLeftAction C
   Functor.additive_of_iso (actionLeftTransportIso e c).symm
 
-/-- If the action of `c` on a preadditive category `D` is `R`-linear and `e.functor` is
-`R`-linear, the transported action of `c` on `D'` is `R`-linear. -/
+/-- If the action of {lean}`c` on a preadditive category {lean}`D` is {lean}`R`-linear and
+{lean}`e.functor` is {lean}`R`-linear, the transported action of {lean}`c` on {lean}`D'` is
+{lean}`R`-linear. -/
 lemma linear_actionLeft_transport (R : Type*) [Semiring R] [Linear R D] [Linear R D']
     [e.functor.Linear R] [(actionLeft D c).Linear R] :
     letI := e.transportMonoidalLeftAction C

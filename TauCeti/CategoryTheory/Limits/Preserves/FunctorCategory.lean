@@ -9,6 +9,8 @@ module
 public import Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
+set_option doc.verso true
+
 /-!
 # Exact limits and finite-colimit preservation in functor categories
 

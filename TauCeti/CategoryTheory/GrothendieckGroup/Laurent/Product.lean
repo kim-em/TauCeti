@@ -9,22 +9,25 @@ public import TauCeti.CategoryTheory.Exact.Graded.Product
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Basic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Product.Basic
 
+set_option doc.verso true
+
 /-!
 # Laurent Grothendieck groups of product categories
 
-For graded exact categories `E` and `E'`, the canonical equivalence
-`LaurentK0 (E.prod E') ≃ₗ[LaurentPolynomial ℤ] LaurentK0 E × LaurentK0 E'` sends the class of
-`(X, Y)` to `([X], [Y])`. Its inverse is the sum of the maps induced by inserting a zero object
-in either coordinate. Thus a product decomposition of graded exact categories gives a product
-decomposition of their Laurent modules, retaining the internal shift action.
+For graded exact categories $`E` and $`E'`, the canonical equivalence
+$`\operatorname{LaurentK0}(\operatorname{prod}(E, E')) \simeq_{\operatorname{LaurentPolynomial}(\mathbb{Z})} \operatorname{LaurentK0}(E) \times \operatorname{LaurentK0}(E')`
+sends the class of $`(X, Y)` to $`([X], [Y])`. Its inverse is the sum of the maps induced by
+inserting a zero object in either coordinate. Thus a product decomposition of graded exact
+categories gives a product decomposition of their Laurent modules, retaining the internal shift
+action.
 
 The equivalence is natural in graded conflation-exact functors. On underlying additive groups,
 it is the existing exact Grothendieck group product equivalence, rather than a new presentation.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter II, Sections 6–7, for exact Grothendieck groups.
-* Zsuzsanna Dancso and Anthony Licata, *Koszul algebras and flow lattices*, Section 2.2,
+* Charles A. Weibel, _The K-book_, Chapter II, Sections 6–7, for exact Grothendieck groups.
+* Zsuzsanna Dancso and Anthony Licata, _Koszul algebras and flow lattices_, Section 2.2,
   for the Laurent action on graded Grothendieck groups.
 -/
 
@@ -58,7 +61,7 @@ private theorem prodAddEquiv_of (X : C × D) :
     prodAddEquiv E E' (of (E.prod E') X) = (of E X.1, of E' X.2) := by
   simp [prodAddEquiv, ← ofExactK0_exactK0_of]
 
-/-- Graded exact `K₀` takes a product of graded exact categories to the product of their Laurent
+/-- Graded exact $`K_0` takes a product of graded exact categories to the product of their Laurent
 modules. Its two components are induced by the projection functors. -/
 noncomputable def prodEquiv :
     LaurentK0 (E.prod E') ≃ₗ[LaurentPolynomial ℤ] LaurentK0 E × LaurentK0 E' :=
@@ -114,7 +117,7 @@ theorem prodEquiv_symm_apply (x : LaurentK0 E × LaurentK0 E') :
   simpa using (congrArg₂ (· + ·) (DFunLike.congr_fun hL x.1)
     (DFunLike.congr_fun hR x.2)).symm
 
-/-- The inverse product equivalence sends the pair `([X], [Y])` to `[(X, Y)]`. -/
+/-- The inverse product equivalence sends the pair $`([X], [Y])` to $`[(X, Y)]`. -/
 @[simp]
 theorem prodEquiv_symm_of (X : C) (Y : D) :
     (prodEquiv E E').symm (of E X, of E' Y) = of (E.prod E') (X, Y) := by
@@ -137,7 +140,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   {K : GradedExactStructure C'} {K' : GradedExactStructure D'}
   {F : C ⥤ C'} {G : D ⥤ D'} [F.Additive] [G.Additive]
 
-/-- The product decomposition of Laurent `K₀` is natural in graded conflation-exact functors in
+/-- The product decomposition of Laurent $`K_0` is natural in graded conflation-exact functors in
 both variables. -/
 theorem prodEquiv_naturality (hF : GradedConflationExact E K F)
     (hG : GradedConflationExact E' K' G) :

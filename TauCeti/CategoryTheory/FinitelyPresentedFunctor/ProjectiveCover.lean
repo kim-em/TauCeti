@@ -10,73 +10,85 @@ public import TauCeti.CategoryTheory.FinitelyPresentedFunctor.Basic
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Basic
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 import TauCeti.CategoryTheory.Preadditive.Radical.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective covers of functors
 
-Let `C` be a preadditive category and `F : Cᵒᵖ ⥤ AddCommGrpCat` a functor. A *projective cover*
-of `F` is an epimorphism `p : (-, P) ⟶ F` from a representable functor which is *right minimal*:
-every endomorphism `φ` of `P` with `(-, φ) ≫ p = p` is an isomorphism. A functor with a
-projective cover is finitely generated. In the functorial approach to Auslander-Reiten theory,
-minimal projective presentations of finitely generated functors are built from such covers.
+Let $`C` be a preadditive category and
+$`F : C^{\mathrm{op}} \longrightarrow \operatorname{AddCommGrpCat}` a functor. A _projective cover_
+of $`F` is an epimorphism $`p : (-, P) \longrightarrow F` from a representable functor which is
+_right minimal_: every endomorphism $`\varphi` of $`P` with $`(-, \varphi) \gg p = p` is an
+isomorphism. A functor with a projective cover is finitely generated. In the functorial approach to
+Auslander-Reiten theory, minimal projective presentations of finitely generated functors are built
+from such covers.
 
-The notion is phrased through representable functors rather than through projective objects of
-the functor category: a representable functor `(-, P)` is projective among the additive functors,
-but it need not be projective in the whole category `Cᵒᵖ ⥤ AddCommGrpCat`, so the general
-`TauCeti.IsEssentialEpi` is not the right notion there. The lifting property that is always
-available, along epimorphisms out of representable functors
-(`CategoryTheory.exists_preadditiveYoneda_map_comp_eq`), is all that the arguments below use.
+The notion is phrased through representable functors rather than through projective objects of the
+functor category: a representable functor $`(-, P)` is projective among the additive functors, but
+it need not be projective in the whole category
+$`C^{\mathrm{op}} \longrightarrow \operatorname{AddCommGrpCat}`, so the general
+{name (scope := "TauCeti.CategoryTheory.Projective.Cover")}`TauCeti.IsEssentialEpi` is not the right
+notion there. The lifting property that is always available, along epimorphisms out of representable
+functors ({name}`CategoryTheory.exists_preadditiveYoneda_map_comp_eq`), is all that the arguments
+below use.
 
-* **The radical criterion.** An epimorphism `p : (-, P) ⟶ F` is right minimal exactly when every
-  `ψ : P ⟶ P` with `(-, ψ) ≫ p = 0` lies in the radical of `End P`
-  (`TauCeti.isRepresentableProjectiveCover_iff`).
-* **Rigidity and uniqueness.** A morphism between the sources of two projective covers of `F`
+* *The radical criterion.* An epimorphism $`p : (-, P) \longrightarrow F` is right minimal exactly
+  when every $`\psi : P \longrightarrow P` with $`(-, \psi) \gg p = 0` lies in the radical of
+  $`\operatorname{End} P` ({forward}`TauCeti.isRepresentableProjectiveCover_iff`).
+* *Rigidity and uniqueness.* A morphism between the sources of two projective covers of $`F`
   commuting with them is an isomorphism, so projective covers are unique up to isomorphism. A
-  projective cover `(-, P) ⟶ F` is a retract of every epimorphism `(-, Y) ⟶ F`: there is a split
-  epimorphism `Y ⟶ P` compatible with the two.
-* **Tops of representable functors.** For an ideal `I` of `C`, the quotient
-  `(-, X) ⟶ (-, X) / I(-, X)`, read as the functor `Z ↦ Hom_{C/I}(Z, X)` of the quotient category,
-  is a projective cover exactly when `I(X, X)` lies in the radical of `End X`. In particular the
-  quotient `(-, X) ⟶ S_X = (-, X) / rad(-, X)` by the radical is a projective cover for every `X`,
-  and when `End X` is local the functor `S_X` is simple.
-* **Existence.** A quotient of `(-, P₁ ⊞ ⋯ ⊞ Pₙ)` with every `End Pᵢ` local has a projective
-  cover; so in a Krull-Schmidt category every finitely generated functor has one. If an
-  epimorphism `p : (-, P₁ ⊞ ⋯ ⊞ Pₙ) ⟶ F` with local `End Pᵢ` is not right minimal, the radical
-  criterion gives `ψ` outside the radical with `(-, ψ) ≫ p = 0`. One component `Pᵢ ⟶ Pⱼ` of `ψ`
-  is then an isomorphism, which lets the summand `Pⱼ` be dropped while keeping an epimorphism
-  onto `F`; the number of summands decreases.
+  projective cover $`(-, P) \longrightarrow F` is a retract of every epimorphism
+  $`(-, Y) \longrightarrow F`: there is a split epimorphism $`Y \longrightarrow P` compatible with
+  the two.
+* *Tops of representable functors.* For an ideal $`I` of $`C`, the quotient
+  $`(-, X) \longrightarrow (-, X) / I(-, X)`, read as the functor
+  $`Z \mapsto \operatorname{Hom}_{C/I}(Z, X)` of the quotient category, is a projective cover
+  exactly when $`I(X, X)` lies in the radical of $`\operatorname{End} X`. In particular the quotient
+  $`(-, X) \longrightarrow S_X = (-, X) / \operatorname{rad}(-, X)` by the radical is a projective
+  cover for every $`X`, and when $`\operatorname{End} X` is local the functor $`S_X` is simple.
+* *Existence.* A quotient of $`(-, P_1 \boxplus \cdots \boxplus P_n)` with every
+  $`\operatorname{End} P_i` local has a projective cover; so in a Krull-Schmidt category every
+  finitely generated functor has one. If an epimorphism
+  $`p : (-, P_1 \boxplus \cdots \boxplus P_n) \longrightarrow F` with local
+  $`\operatorname{End} P_i` is not right minimal, the radical criterion gives $`\psi` outside the
+  radical with $`(-, \psi) \gg p = 0`. One component $`P_i \longrightarrow P_j` of $`\psi` is then
+  an isomorphism, which lets the summand $`P_j` be dropped while keeping an epimorphism onto $`F`;
+  the number of summands decreases.
 
 ## Main definitions
 
-* `TauCeti.IsRepresentableProjectiveCover`: `p : (-, P) ⟶ F` is a projective cover of `F`.
+* {forward}`TauCeti.IsRepresentableProjectiveCover`: $`p : (-, P) \longrightarrow F` is a projective
+  cover of $`F`.
 
 ## Main results
 
-* `TauCeti.isRepresentableProjectiveCover_iff`: the radical criterion for right minimality.
-* `TauCeti.IsRepresentableProjectiveCover.isIso_of_comp_eq`: rigidity, and
-  `TauCeti.IsRepresentableProjectiveCover.exists_iso` the uniqueness of projective covers.
-* `TauCeti.IsRepresentableProjectiveCover.comp_isIso` and
-  `TauCeti.IsRepresentableProjectiveCover.preadditiveYoneda_map_comp`: transport of projective
-  covers along isomorphisms of targets and of sources.
-* `TauCeti.IsRepresentableProjectiveCover.exists_comp_eq_and_isSplitEpi`: a projective cover is a
-  retract of every epimorphism from a representable functor.
-* `TauCeti.MorphismIdeal.isRepresentableProjectiveCover_preadditiveYonedaMap_quotientFunctor_iff`:
-  the cover of `(-, X) / I(-, X)`, and
-  `TauCeti.isRepresentableProjectiveCover_preadditiveYonedaMap_jacobsonRadicalIdeal` its radical
-  case.
-* `TauCeti.simple_comp_preadditiveYoneda_obj_quotientFunctor_jacobsonRadicalIdeal`: `S_X` is simple
-  when `End X` is local.
-* `TauCeti.exists_isRepresentableProjectiveCover_of_epi_biproduct`: a quotient of the
+* {forward}`TauCeti.isRepresentableProjectiveCover_iff`: the radical criterion for right minimality.
+* {forward}`TauCeti.IsRepresentableProjectiveCover.isIso_of_comp_eq`: rigidity, and
+  {forward}`TauCeti.IsRepresentableProjectiveCover.exists_iso` the uniqueness of projective covers.
+* {forward}`TauCeti.IsRepresentableProjectiveCover.comp_isIso` and
+  {forward}`TauCeti.IsRepresentableProjectiveCover.preadditiveYoneda_map_comp`: transport of
+  projective covers along isomorphisms of targets and of sources.
+* {forward}`TauCeti.IsRepresentableProjectiveCover.exists_comp_eq_and_isSplitEpi`: a projective
+  cover is a retract of every epimorphism from a representable functor.
+* {forward}`TauCeti.MorphismIdeal.isRepresentableProjectiveCover_preadditiveYonedaMap_quotientFunctor_iff`:
+  the cover of $`(-, X) / I(-, X)`, and
+  {forward}`TauCeti.isRepresentableProjectiveCover_preadditiveYonedaMap_jacobsonRadicalIdeal` its
+  radical case.
+* {forward}`TauCeti.simple_comp_preadditiveYoneda_obj_quotientFunctor_jacobsonRadicalIdeal`: $`S_X`
+  is simple when $`\operatorname{End} X` is local.
+* {forward}`TauCeti.exists_isRepresentableProjectiveCover_of_epi_biproduct`: a quotient of the
   representable functor of a finite biproduct of objects with local endomorphism rings has a
-  projective cover, and `TauCeti.IsKrullSchmidt.exists_isRepresentableProjectiveCover` the
+  projective cover, and {forward}`TauCeti.IsKrullSchmidt.exists_isRepresentableProjectiveCover` the
   resulting existence of projective covers of finitely generated functors in a Krull-Schmidt
   category.
 
 ## References
 
-* Henning Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015),
+* Henning Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015),
   535–549, Sections 3 and 4.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), I.2 and I.4.
 -/
 
@@ -90,17 +102,18 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {F G : Cᵒᵖ ⥤ AddCommGrpCat.{v}}
 
-/-- A **projective cover** of a functor `F : Cᵒᵖ ⥤ AddCommGrpCat` by a representable functor: an
-epimorphism `p : (-, P) ⟶ F` that is right minimal, in that every endomorphism `φ` of `P` with
-`(-, φ) ≫ p = p` is an isomorphism. -/
+/-- A *projective cover* of a functor {lean}`F : Cᵒᵖ ⥤ AddCommGrpCat` by a representable functor: an
+epimorphism $`p : (-, P) \longrightarrow F` that is right minimal, in that every endomorphism
+$`\varphi` of {lean}`P` with $`(-, \varphi) \gg p = p` is an isomorphism. -/
 structure IsRepresentableProjectiveCover {P : C} (p : preadditiveYoneda.obj P ⟶ F) : Prop where
   /-- A projective cover is an epimorphism. -/
   epi : Epi p
   /-- A projective cover is right minimal. -/
   isIso_of_preadditiveYoneda_map_comp_eq (φ : P ⟶ P) : preadditiveYoneda.map φ ≫ p = p → IsIso φ
 
-/-- **The radical criterion.** An epimorphism `p : (-, P) ⟶ F` is a projective cover exactly
-when every endomorphism `ψ` of `P` with `(-, ψ) ≫ p = 0` lies in the radical of `End P`. -/
+/-- *The radical criterion.* An epimorphism $`p : (-, P) \longrightarrow F` is a projective cover
+exactly when every endomorphism $`\psi` of {lean}`P` with $`(-, \psi) \gg p = 0` lies in the radical
+of {lean}`End P`. -/
 theorem isRepresentableProjectiveCover_iff {P : C} (p : preadditiveYoneda.obj P ⟶ F) :
     IsRepresentableProjectiveCover p ↔
       Epi p ∧ ∀ ψ : P ⟶ P, preadditiveYoneda.map ψ ≫ p = 0 → ψ ∈ jacobsonRadical P P := by
@@ -117,8 +130,8 @@ theorem isFinitelyGeneratedFunctor (hp : IsRepresentableProjectiveCover p) :
   have := hp.epi
   (isFinitelyGeneratedFunctor_preadditiveYoneda_obj P).of_epi p
 
-/-- **Rigidity of projective covers.** A morphism `u : P ⟶ Q` between the sources of two
-projective covers of `F` that commutes with them is an isomorphism. -/
+/-- *Rigidity of projective covers.* A morphism $`u : P \longrightarrow Q` between the sources of
+two projective covers of {lean}`F` that commutes with them is an isomorphism. -/
 theorem isIso_of_comp_eq (hp : IsRepresentableProjectiveCover p)
     (hq : IsRepresentableProjectiveCover q) {u : P ⟶ Q} (hu : preadditiveYoneda.map u ≫ q = p) :
     IsIso u := by
@@ -132,7 +145,7 @@ theorem isIso_of_comp_eq (hp : IsRepresentableProjectiveCover p)
   have : IsSplitEpi u := .mk' ⟨inv (v ≫ u) ≫ v, by rw [Category.assoc, IsIso.inv_hom_id]⟩
   exact isIso_of_mono_of_isSplitEpi u
 
-/-- **Uniqueness of projective covers.** Two projective covers of `F` are isomorphic by an
+/-- *Uniqueness of projective covers.* Two projective covers of {lean}`F` are isomorphic by an
 isomorphism commuting with them. -/
 theorem exists_iso (hp : IsRepresentableProjectiveCover p) (hq : IsRepresentableProjectiveCover q) :
     ∃ e : P ≅ Q, preadditiveYoneda.map e.hom ≫ q = p := by
@@ -141,9 +154,10 @@ theorem exists_iso (hp : IsRepresentableProjectiveCover p) (hq : IsRepresentable
   have := hp.isIso_of_comp_eq hq hu
   exact ⟨asIso u, hu⟩
 
-/-- **A projective cover is a retract of every epimorphism from a representable functor.** If
-`p : (-, P) ⟶ F` is a projective cover and `q : (-, Y) ⟶ F` is an epimorphism, then `q` factors
-through `p` by a split epimorphism `Y ⟶ P`. -/
+/-- *A projective cover is a retract of every epimorphism from a representable functor.* If
+$`p : (-, P) \longrightarrow F` is a projective cover and $`q : (-, Y) \longrightarrow F` is an
+epimorphism, then {lean}`q` factors through {lean}`p` by a split epimorphism $`Y \longrightarrow P`.
+-/
 theorem exists_comp_eq_and_isSplitEpi (hp : IsRepresentableProjectiveCover p) {Y : C}
     (q : preadditiveYoneda.obj Y ⟶ F) [Epi q] :
     ∃ u : Y ⟶ P, preadditiveYoneda.map u ≫ p = q ∧ IsSplitEpi u := by
@@ -161,7 +175,7 @@ theorem comp_isIso (hp : IsRepresentableProjectiveCover p) (e : F ⟶ G) [IsIso 
   isIso_of_preadditiveYoneda_map_comp_eq φ hφ :=
     hp.isIso_of_preadditiveYoneda_map_comp_eq φ (by simpa using hφ =≫ inv e)
 
-/-- Precomposing a projective cover with `(-, e)` for an isomorphism `e` of sources gives a
+/-- Precomposing a projective cover with $`(-, e)` for an isomorphism {lean}`e` of sources gives a
 projective cover. -/
 theorem preadditiveYoneda_map_comp (hp : IsRepresentableProjectiveCover p) {P' : C}
     (e : P' ≅ P) : IsRepresentableProjectiveCover (preadditiveYoneda.map e.hom ≫ p) where
@@ -176,7 +190,7 @@ theorem preadditiveYoneda_map_comp (hp : IsRepresentableProjectiveCover p) {P' :
 end IsRepresentableProjectiveCover
 
 /-- An epimorphism out of the representable functor of a zero object is a projective cover. In
-particular `(-, 0) ⟶ 0` is a projective cover of the zero functor. -/
+particular $`(-, 0) \longrightarrow 0` is a projective cover of the zero functor. -/
 theorem isRepresentableProjectiveCover_of_isZero {P : C} (hP : IsZero P)
     (p : preadditiveYoneda.obj P ⟶ F) [Epi p] : IsRepresentableProjectiveCover p where
   epi := inferInstance
@@ -188,8 +202,9 @@ theorem isRepresentableProjectiveCover_of_isZero {P : C} (hP : IsZero P)
 
 section Top
 
-/-- For a full additive functor `Φ : C ⥤ D`, the epimorphism `(-, X) ⟶ (Φ -, Φ X)` applying `Φ`
-is a projective cover exactly when every endomorphism of `X` killed by `Φ` is radical. -/
+/-- For a full additive functor {lean}`Φ : C ⥤ D`, the epimorphism
+$`(-, X) \longrightarrow (\Phi -, \Phi X)` applying {lean}`Φ` is a projective cover exactly when
+every endomorphism of {lean}`X` killed by {lean}`Φ` is radical. -/
 theorem isRepresentableProjectiveCover_preadditiveYonedaMap_iff {D : Type*} [Category.{v} D]
     [Preadditive D] (Φ : C ⥤ D) [Φ.Additive] [Φ.Full] (X : C) :
     IsRepresentableProjectiveCover (preadditiveYonedaMap Φ X) ↔
@@ -198,9 +213,10 @@ theorem isRepresentableProjectiveCover_preadditiveYonedaMap_iff {D : Type*} [Cat
     preadditiveYoneda_map_comp_preadditiveYonedaMap_eq_zero_iff]
   exact and_iff_right inferInstance
 
-/-- **Projective covers of the tops of representable functors.** For an ideal `I` of `C`, the
-quotient `(-, X) ⟶ (-, X) / I(-, X)`, the functor `Z ↦ Hom_{C/I}(Z, X)` of the quotient
-category, is a projective cover exactly when `I(X, X)` lies in the radical of `End X`. -/
+/-- *Projective covers of the tops of representable functors.* For an ideal {lean}`I` of {lean}`C`,
+the quotient $`(-, X) \longrightarrow (-, X) / I(-, X)`, the functor
+$`Z \mapsto \operatorname{Hom}_{C/I}(Z, X)` of the quotient category, is a projective cover exactly
+when $`I(X, X)` lies in the radical of {lean}`End X`. -/
 theorem MorphismIdeal.isRepresentableProjectiveCover_preadditiveYonedaMap_quotientFunctor_iff
     (I : MorphismIdeal C) (X : C) :
     IsRepresentableProjectiveCover (preadditiveYonedaMap I.quotientFunctor X) ↔
@@ -208,15 +224,16 @@ theorem MorphismIdeal.isRepresentableProjectiveCover_preadditiveYonedaMap_quotie
   rw [isRepresentableProjectiveCover_preadditiveYonedaMap_iff, IsMemLE.le_iff_mem_imp_mem]
   simp only [MorphismIdeal.quotientFunctor_map_eq_zero_iff]
 
-/-- **The radical top of a representable functor.** For every object `X`, the quotient
-`(-, X) ⟶ S_X = (-, X) / rad(-, X)` is a projective cover. -/
+/-- *The radical top of a representable functor.* For every object {lean}`X`, the quotient
+$`(-, X) \longrightarrow S_X = (-, X) / \operatorname{rad}(-, X)` is a projective cover. -/
 theorem isRepresentableProjectiveCover_preadditiveYonedaMap_jacobsonRadicalIdeal (X : C) :
     IsRepresentableProjectiveCover
       (preadditiveYonedaMap (jacobsonRadicalIdeal C).quotientFunctor X) :=
   ((jacobsonRadicalIdeal C).isRepresentableProjectiveCover_preadditiveYonedaMap_quotientFunctor_iff
     X).2 (jacobsonRadicalIdeal_hom X X).le
 
-/-- **The top `S_X = (-, X) / rad(-, X)` is a simple functor** when `End X` is local. -/
+/-- *The top $`S_X = (-, X) / \operatorname{rad}(-, X)` is a simple functor* when {lean}`End X` is
+local. -/
 theorem simple_comp_preadditiveYoneda_obj_quotientFunctor_jacobsonRadicalIdeal (X : C)
     [IsLocalRing (End X)] :
     Simple ((jacobsonRadicalIdeal C).quotientFunctor.op ⋙
@@ -264,7 +281,7 @@ section KrullSchmidt
 
 variable [HasFiniteBiproducts C]
 
-/-- An epimorphism onto `F` out of the representable functor of a biproduct of objects with
+/-- An epimorphism onto {lean}`F` out of the representable functor of a biproduct of objects with
 local endomorphism rings that is not a projective cover can be replaced by one out of a
 biproduct with one summand fewer. -/
 private theorem exists_epi_of_not_isRepresentableProjectiveCover {J : Type*} [Finite J]
@@ -308,8 +325,8 @@ private theorem exists_epi_of_not_isRepresentableProjectiveCover {J : Type*} [Fi
       comp_zero, zero_add]
   exact epi_of_epi_fac hfac
 
-/-- An epimorphism onto `F` out of the representable functor of a finite biproduct of objects
-with local endomorphism rings can be shrunk to a projective cover of `F`. -/
+/-- An epimorphism onto {lean}`F` out of the representable functor of a finite biproduct of objects
+with local endomorphism rings can be shrunk to a projective cover of {lean}`F`. -/
 private theorem exists_isRepresentableProjectiveCover_of_biproduct (n : ℕ) :
     ∀ {J : Type*} [Fintype J] (P : J → C), Fintype.card J = n → (∀ j, IsLocalRing (End (P j))) →
       ∀ (p : preadditiveYoneda.obj (⨁ P) ⟶ F), Epi p →
@@ -324,16 +341,16 @@ private theorem exists_isRepresentableProjectiveCover_of_biproduct (n : ℕ) :
     exact ih _ (hn ▸ Fintype.card_subtype_lt (x := j) (by simp))
       (Subtype.restrict (· ≠ j) P) rfl (fun k ↦ hP k.val) _ hj
 
-/-- A quotient of the representable functor `(-, P₁ ⊞ ⋯ ⊞ Pₙ)` of a finite biproduct of objects
-with local endomorphism rings has a projective cover. -/
+/-- A quotient of the representable functor $`(-, P_1 \boxplus \cdots \boxplus P_n)` of a finite
+biproduct of objects with local endomorphism rings has a projective cover. -/
 theorem exists_isRepresentableProjectiveCover_of_epi_biproduct {J : Type*} [Finite J] (P : J → C)
     (hP : ∀ j, IsLocalRing (End (P j))) (p : preadditiveYoneda.obj (⨁ P) ⟶ F) [Epi p] :
     ∃ (Q : C) (q : preadditiveYoneda.obj Q ⟶ F), IsRepresentableProjectiveCover q := by
   have := Fintype.ofFinite J
   exact exists_isRepresentableProjectiveCover_of_biproduct _ P rfl hP p inferInstance
 
-/-- **Projective covers exist in Krull-Schmidt categories.** In a Krull-Schmidt category every
-finitely generated functor `F : Cᵒᵖ ⥤ AddCommGrpCat` has a projective cover. -/
+/-- *Projective covers exist in Krull-Schmidt categories.* In a Krull-Schmidt category every
+finitely generated functor {lean}`F : Cᵒᵖ ⥤ AddCommGrpCat` has a projective cover. -/
 theorem IsKrullSchmidt.exists_isRepresentableProjectiveCover [IsKrullSchmidt C]
     (hF : IsFinitelyGeneratedFunctor F) :
     ∃ (P : C) (p : preadditiveYoneda.obj P ⟶ F), IsRepresentableProjectiveCover p := by

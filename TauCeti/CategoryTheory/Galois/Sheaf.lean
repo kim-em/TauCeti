@@ -11,49 +11,54 @@ public import Mathlib.CategoryTheory.Sites.Point.Category
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import TauCeti.CategoryTheory.Action.Smooth
 public import TauCeti.CategoryTheory.Galois.ContAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sheaves on finite continuous `G`-sets
+# Sheaves on finite continuous $`G`-sets
 
-Let `G` be a topological group. The finite continuous `G`-sets `ContAction FintypeCat G` carry the
-*jointly surjective* topology `ContAction.jointlySurjectiveTopology G`, whose covering families are
-the families of `G`-maps that are jointly surjective on underlying sets. This file shows that, for
-compact `G` (for instance a profinite Galois group), sheaves of sets for this topology are the
-same as sets with a `G`-action whose stabilizers are open, the continuous `G`-actions on discrete
-sets (`ContAction.sheafEquiv`).
+Let $`G` be a topological group. The finite continuous $`G`-sets {name}`ContAction`
+{name}`FintypeCat` $`G` carry the _jointly surjective_ topology
+{forward}`ContAction.jointlySurjectiveTopology` $`G`, whose covering families are the families of
+$`G`-maps that are jointly surjective on underlying sets. This file shows that, for compact $`G`
+(for instance a profinite Galois group), sheaves of sets for this topology are the same as sets with
+a $`G`-action whose stabilizers are open, the continuous $`G`-actions on discrete sets
+({forward}`ContAction.sheafEquiv`).
 
-The forgetful functor is a point of the site (`ContAction.point`) in the sense of
-`CategoryTheory.GrothendieckTopology.Point`, and `G` acts on it by translation. The equivalence
-sends a sheaf to its stalk at this point with the induced `G`-action (`ContAction.fromSheaf`),
-and a `G`-set `X` to the sheaf of `G`-maps into `X` (`ContAction.toSheaf`). The germ maps
-identify a sheaf with `G`-maps into its stalk: separation and gluing are checked on Galois
-objects, on whose underlying set `G` acts transitively. Evaluation of germs identifies the stalk
-of `G`-maps into `X` with `X`: every point of `X` lies in a finite orbit, which is a finite
-continuous `G`-set because `G` is compact and stabilizers are open.
+The forgetful functor is a point of the site ({forward}`ContAction.point`) in the sense of
+{name}`CategoryTheory.GrothendieckTopology.Point`, and $`G` acts on it by translation. The
+equivalence sends a sheaf to its stalk at this point with the induced $`G`-action
+({forward}`ContAction.fromSheaf`), and a $`G`-set $`X` to the sheaf of $`G`-maps into $`X`
+({forward}`ContAction.toSheaf`). The germ maps identify a sheaf with $`G`-maps into its stalk:
+separation and gluing are checked on Galois objects, on whose underlying set $`G` acts transitively.
+Evaluation of germs identifies the stalk of $`G`-maps into $`X` with $`X`: every point of $`X` lies
+in a finite orbit, which is a finite continuous $`G`-set because $`G` is compact and stabilizers are
+open.
 
 ## Main definitions
 
-* `ContAction.jointlySurjectiveTopology G`: the jointly surjective topology on finite continuous
-  `G`-sets.
-* `ContAction.point G`: the forgetful functor as a point of the site.
-* `ContAction.stalk G`: the stalk of a presheaf at this point, as a `G`-set.
-* `ContAction.homPresheaf G`: the presheaf of `G`-maps into a `G`-set.
-* `ContAction.sheafEquiv G`: for compact `G`, sheaves of sets on finite continuous `G`-sets are
-  equivalent to smooth `G`-sets (`Action.SmoothSet G`, from
-  `TauCeti.CategoryTheory.Action.Smooth`).
-* `ContAction.fromSheafFullyFaithful G`: for compact `G`, taking stalks is fully faithful on
-  sheaves of sets.
+* {forward}`ContAction.jointlySurjectiveTopology` $`G`: the jointly surjective topology on finite
+  continuous $`G`-sets.
+* {forward}`ContAction.point` $`G`: the forgetful functor as a point of the site.
+* {forward}`ContAction.stalk` $`G`: the stalk of a presheaf at this point, as a $`G`-set.
+* {forward}`ContAction.homPresheaf` $`G`: the presheaf of $`G`-maps into a $`G`-set.
+* {forward}`ContAction.sheafEquiv` $`G`: for compact $`G`, sheaves of sets on finite continuous
+  $`G`-sets are equivalent to smooth $`G`-sets ({name}`Action.SmoothSet` $`G`, from
+  {module}`TauCeti.CategoryTheory.Action.Smooth`).
+* {forward}`ContAction.fromSheafFullyFaithful` $`G`: for compact $`G`, taking stalks is fully
+  faithful on sheaves of sets.
 
 ## Main results
 
-* `ContAction.mem_jointlySurjectiveTopology_iff`,
-  `ContAction.ofArrows_mem_jointlySurjectiveTopology_iff`: the covering sieves and families are
-  the jointly surjective ones.
-* `ContAction.isSheaf_homPresheaf`: `G`-maps into a `G`-set form a sheaf.
+* {forward}`ContAction.mem_jointlySurjectiveTopology_iff`,
+  {forward}`ContAction.ofArrows_mem_jointlySurjectiveTopology_iff`: the covering sieves and families
+  are the jointly surjective ones.
+* {forward}`ContAction.isSheaf_homPresheaf`: $`G`-maps into a $`G`-set form a sheaf.
 
 ## References
 
-* [A. Grothendieck, M. Artin, J.-L. Verdier, *SGA 4*, Exposé IV, 2.7 and Exposé VIII, 2]
+* \[A. Grothendieck, M. Artin, J.-L. Verdier, _SGA 4_, Exposé IV, 2.7 and Exposé VIII, 2\]
 -/
 
 public section
@@ -66,7 +71,7 @@ namespace ContAction
 
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The jointly surjective topology on finite continuous `G`-sets: its covering sieves are
+/-- The jointly surjective topology on finite continuous {lean}`G`-sets: its covering sieves are
 those whose maps are jointly surjective on underlying sets. -/
 noncomputable abbrev jointlySurjectiveTopology :
     GrothendieckTopology (ContAction FintypeCat.{u} G) :=
@@ -114,7 +119,7 @@ noncomputable abbrev point : (jointlySurjectiveTopology G).Point where
     obtain ⟨T, f, hf, t, rfl⟩ := mem_jointlySurjectiveTopology_iff.1 hR s
     exact ⟨T, f, hf, t, rfl⟩
 
-/-- An element `g : G` acts on the point `point G` by translation. -/
+/-- An element $`g : G` acts on the point {lean}`point G` by translation. -/
 @[expose, simps]
 def pointSMul (g : G) : point G ⟶ point G where
   hom :=
@@ -135,7 +140,7 @@ theorem pointSMul_mul (g h : G) : pointSMul G (g * h) = pointSMul G g ≫ pointS
 
 variable (G)
 
-/-- The stalk of a presheaf at `point G`, with `G` acting by translating the point. -/
+/-- The stalk of a presheaf at {lean}`point G`, with {lean}`G` acting by translating the point. -/
 @[expose, simps]
 noncomputable def stalk : ((ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u) ⥤ Action (Type u) G where
   obj P :=
@@ -152,13 +157,13 @@ noncomputable def stalk : ((ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u) ⥤ A
 
 variable {G}
 
-/-- The germ at `s` of a section `z` over `S`, as an element of the stalk. -/
+/-- The germ at {lean}`s` of a section {lean}`z` over {lean}`S`, as an element of the stalk. -/
 noncomputable abbrev germ (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
     (S : ContAction FintypeCat.{u} G) (s : (fiberFunctor G).obj S) (z : P.obj (op S)) :
     ((stalk G).obj P).V :=
   (point G).toPresheafFiber S s P z
 
-/-- `G` acts on germs by translating the point. -/
+/-- {lean}`G` acts on germs by translating the point. -/
 @[simp]
 theorem smul_germ (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
     (S : ContAction FintypeCat.{u} G) (s : (fiberFunctor G).obj S) (z : P.obj (op S)) (g : G) :
@@ -175,7 +180,7 @@ theorem germ_map (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
     germ P S s (P.map f.op z) = germ P T ((fiberFunctor G).map f s) z :=
   (point G).toPresheafFiber_w_apply f s P z
 
-/-- The map of stalks induced by a morphism of presheaves commutes with the action of `G`. -/
+/-- The map of stalks induced by a morphism of presheaves commutes with the action of {lean}`G`. -/
 theorem presheafFiber_map_smul {P Q : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u} (φ : P ⟶ Q)
     (g : G) (x : ((stalk G).obj P).V) :
     (point G).presheafFiber.map φ (g • x) =
@@ -185,7 +190,7 @@ theorem presheafFiber_map_smul {P Q : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Ty
   -- of `(stalk G).map φ` is `(point G).presheafFiber.map φ`, and it is a morphism of `G`-sets.
   ConcreteCategory.congr_hom (((stalk G).map φ).comm g) x
 
-/-- The stalk of a presheaf is a smooth `G`-set. -/
+/-- The stalk of a presheaf is a smooth {lean}`G`-set. -/
 theorem isSmooth_stalk (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u) :
     Action.isSmooth G ((stalk G).obj P) := by
   refine (Action.isSmooth_iff _).2 fun p ↦ ?_
@@ -196,7 +201,8 @@ theorem isSmooth_stalk (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u) :
 
 variable (G)
 
-/-- The presheaf of `G`-maps from finite continuous `G`-sets into a fixed `G`-set. -/
+/-- The presheaf of {lean}`G`-maps from finite continuous {lean}`G`-sets into a fixed {lean}`G`-set.
+-/
 @[expose]
 def homPresheaf : Action (Type u) G ⥤ (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u where
   obj X :=
@@ -210,13 +216,14 @@ def homPresheaf : Action (Type u) G ⥤ (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ 
 
 variable {G}
 
-/-- A section of `(homPresheaf G).obj X` over `S` is a `G`-map from `S` to `X`. -/
+/-- A section of {lean}`(homPresheaf G).obj X` over {lean}`S` is a {lean}`G`-map from {lean}`S` to
+{lean}`X`. -/
 def homPresheafObjEquiv (X : Action (Type u) G) (S : ContAction FintypeCat.{u} G) :
     ((homPresheaf G).obj X).obj (op S) ≃ ((fiberFunctor G).obj S →[G] X.V) :=
   Equiv.refl _
 
 omit [IsTopologicalGroup G] in
-/-- Restriction of `G`-maps is precomposition. -/
+/-- Restriction of {lean}`G`-maps is precomposition. -/
 theorem homPresheafObjEquiv_map (X : Action (Type u) G) {S T : ContAction FintypeCat.{u} G}
     (f : T ⟶ S) (φ : ((homPresheaf G).obj X).obj (op S)) (t : (fiberFunctor G).obj T) :
     homPresheafObjEquiv X T (((homPresheaf G).obj X).map f.op φ) t =
@@ -224,7 +231,7 @@ theorem homPresheafObjEquiv_map (X : Action (Type u) G) {S T : ContAction Fintyp
   (rfl)
 
 omit [IsTopologicalGroup G] in
-/-- A morphism of `G`-sets acts on `G`-maps into its source by postcomposition. -/
+/-- A morphism of {lean}`G`-sets acts on {lean}`G`-maps into its source by postcomposition. -/
 theorem homPresheafObjEquiv_map_app {X Y : Action (Type u) G} (f : X ⟶ Y)
     (S : ContAction FintypeCat.{u} G) (φ : ((homPresheaf G).obj X).obj (op S))
     (s : (fiberFunctor G).obj S) :
@@ -233,13 +240,13 @@ theorem homPresheafObjEquiv_map_app {X Y : Action (Type u) G} (f : X ⟶ Y)
   (rfl)
 
 omit [IsTopologicalGroup G] in
-/-- Sections of `(homPresheaf G).obj X` are determined by their values. -/
+/-- Sections of {lean}`(homPresheaf G).obj X` are determined by their values. -/
 theorem homPresheafObj_ext {X : Action (Type u) G} {S : ContAction FintypeCat.{u} G}
     {φ ψ : ((homPresheaf G).obj X).obj (op S)}
     (h : ∀ s, homPresheafObjEquiv X S φ s = homPresheafObjEquiv X S ψ s) : φ = ψ :=
   (homPresheafObjEquiv X S).injective (MulActionHom.ext h)
 
-/-- `G`-maps into a fixed `G`-set form a sheaf for the jointly surjective topology. -/
+/-- {lean}`G`-maps into a fixed {lean}`G`-set form a sheaf for the jointly surjective topology. -/
 theorem isSheaf_homPresheaf (X : Action (Type u) G) :
     Presheaf.IsSheaf (jointlySurjectiveTopology G) ((homPresheaf G).obj X) := by
   rw [isSheaf_iff_isSheaf_of_type]
@@ -268,13 +275,13 @@ theorem isSheaf_homPresheaf (X : Action (Type u) G) :
     rw [homPresheafObjEquiv_map, ht] at this
     exact this
 
-/-- Evaluation of germs of `G`-maps into `X` at the point. -/
+/-- Evaluation of germs of {lean}`G`-maps into {lean}`X` at the point. -/
 noncomputable def evalStalk (X : Action (Type u) G) :
     ((stalk G).obj ((homPresheaf G).obj X)).V ⟶ X.V :=
   (point G).presheafFiberDesc
     (fun S s ↦ TypeCat.ofHom fun φ ↦ homPresheafObjEquiv X S φ s) (fun _ _ _ _ ↦ rfl)
 
-/-- Evaluating the germ at `s` of a `G`-map `φ` gives `φ s`. -/
+/-- Evaluating the germ at {lean}`s` of a {lean}`G`-map {lean}`φ` gives $`\varphi s`. -/
 @[simp]
 theorem evalStalk_germ (X : Action (Type u) G) (S : ContAction FintypeCat.{u} G)
     (s : (fiberFunctor G).obj S) (φ : ((homPresheaf G).obj X).obj (op S)) :
@@ -283,7 +290,7 @@ theorem evalStalk_germ (X : Action (Type u) G) (S : ContAction FintypeCat.{u} G)
     (P := (homPresheaf G).obj X)
     (fun S s ↦ TypeCat.ofHom fun φ ↦ homPresheafObjEquiv X S φ s) (fun _ _ _ _ ↦ rfl) S s) φ
 
-/-- Evaluation of germs is `G`-equivariant. -/
+/-- Evaluation of germs is {lean}`G`-equivariant. -/
 theorem evalStalk_smul (X : Action (Type u) G) (g : G)
     (p : ((stalk G).obj ((homPresheaf G).obj X)).V) :
     evalStalk X (g • p) = g • evalStalk X p := by
@@ -291,20 +298,20 @@ theorem evalStalk_smul (X : Action (Type u) G) (g : G)
     (point G).toPresheafFiber_jointly_surjective (P := (homPresheaf G).obj X) p
   rw [smul_germ, evalStalk_germ, evalStalk_germ, map_smul]
 
-/-- Evaluation of germs as a morphism of `G`-sets. -/
+/-- Evaluation of germs as a morphism of {lean}`G`-sets. -/
 noncomputable def evalAction (X : Action (Type u) G) :
     (stalk G).obj ((homPresheaf G).obj X) ⟶ X where
   hom := evalStalk X
   comm g := by ext p; exact evalStalk_smul X g p
 
-/-- The underlying map of `evalAction X` is evaluation of germs. -/
+/-- The underlying map of {lean}`evalAction X` is evaluation of germs. -/
 @[simp]
 theorem evalAction_hom (X : Action (Type u) G) : (evalAction X).hom = evalStalk X :=
   (rfl)
 
 variable (G)
 
-/-- The `G`-equivariant germs of a section of a presheaf. -/
+/-- The {lean}`G`-equivariant germs of a section of a presheaf. -/
 noncomputable def germHom (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
     (S : ContAction FintypeCat.{u} G) (z : P.obj (op S)) :
     (fiberFunctor G).obj S →[G] ((stalk G).obj P).V where
@@ -313,7 +320,7 @@ noncomputable def germHom (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
 
 variable {G}
 
-/-- `germHom G P S z` sends a point to the germ of `z` there. -/
+/-- {lean}`germHom G P S z` sends a point to the germ of {lean}`z` there. -/
 theorem germHom_apply (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
     (S : ContAction FintypeCat.{u} G) (z : P.obj (op S)) (s : (fiberFunctor G).obj S) :
     germHom G P S z s = germ P S s z :=
@@ -321,7 +328,7 @@ theorem germHom_apply (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
 
 variable (G)
 
-/-- A presheaf maps to the presheaf of `G`-maps into its stalk, by taking germs. -/
+/-- A presheaf maps to the presheaf of {lean}`G`-maps into its stalk, by taking germs. -/
 noncomputable def germNatTrans :
     𝟭 ((ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u) ⟶ stalk G ⋙ homPresheaf G where
   app P :=
@@ -336,8 +343,8 @@ noncomputable def germNatTrans :
 
 variable {G}
 
-/-- The section of `G`-maps into the stalk given by a section of a presheaf sends a point to the
-germ of the section there. -/
+/-- The section of {lean}`G`-maps into the stalk given by a section of a presheaf sends a point to
+the germ of the section there. -/
 theorem homPresheafObjEquiv_germNatTrans_app_app (P : (ContAction FintypeCat.{u} G)ᵒᵖ ⥤ Type u)
     (S : (ContAction FintypeCat.{u} G)ᵒᵖ) (z : P.obj S) :
     homPresheafObjEquiv _ S.unop (((germNatTrans G).app P).app S z) = germHom G P S.unop z :=
@@ -354,7 +361,7 @@ theorem germ_ext (P : Sheaf (jointlySurjectiveTopology G) (Type u))
   exact (((isSheaf_iff_isSheaf_of_type _ _).1 P.property).isSheafFor _ hR).isSeparatedFor.ext
     fun _ _ ⟨s⟩ ↦ hz s
 
-/-- Every `G`-map into the stalk of a sheaf is given by the germs of a section. -/
+/-- Every {lean}`G`-map into the stalk of a sheaf is given by the germs of a section. -/
 theorem germHom_surjective (P : Sheaf (jointlySurjectiveTopology G) (Type u))
     (S : ContAction FintypeCat.{u} G) : Function.Surjective (germHom G P.obj S) := by
   intro φ
@@ -393,26 +400,28 @@ theorem germHom_surjective (P : Sheaf (jointlySurjectiveTopology G) (Type u))
 
 variable (G)
 
-/-- Sheaves on finite continuous `G`-sets give smooth `G`-sets, by taking the stalk. -/
+/-- Sheaves on finite continuous {lean}`G`-sets give smooth {lean}`G`-sets, by taking the stalk. -/
 @[expose]
 noncomputable def fromSheaf :
     Sheaf (jointlySurjectiveTopology G) (Type u) ⥤ Action.SmoothSet G :=
   ObjectProperty.lift _ (sheafToPresheaf _ _ ⋙ stalk G) fun P ↦ isSmooth_stalk P.obj
 
-/-- Smooth `G`-sets give sheaves on finite continuous `G`-sets, by taking `G`-maps into them. -/
+/-- Smooth {lean}`G`-sets give sheaves on finite continuous {lean}`G`-sets, by taking {lean}`G`-maps
+into them. -/
 @[expose]
 noncomputable def toSheaf : Action.SmoothSet G ⥤ Sheaf (jointlySurjectiveTopology G) (Type u) :=
   ObjectProperty.lift _ ((Action.isSmooth G).ι ⋙ homPresheaf G) fun X ↦ isSheaf_homPresheaf X.obj
 
 variable {G}
 
-/-- The `G`-set underlying `(fromSheaf G).obj P` is the stalk of `P`. -/
+/-- The {lean}`G`-set underlying {lean}`(fromSheaf G).obj P` is the stalk of {lean}`P`. -/
 @[simp]
 theorem fromSheaf_obj_obj (P : Sheaf (jointlySurjectiveTopology G) (Type u)) :
     ((fromSheaf G).obj P).obj = (stalk G).obj P.obj :=
   (rfl)
 
-/-- The presheaf underlying `(toSheaf G).obj X` is the presheaf of `G`-maps into `X`. -/
+/-- The presheaf underlying {lean}`(toSheaf G).obj X` is the presheaf of {lean}`G`-maps into
+{lean}`X`. -/
 @[simp]
 theorem toSheaf_obj_obj (X : Action.SmoothSet G) :
     ((toSheaf G).obj X).obj = (homPresheaf G).obj X.obj :=
@@ -420,12 +429,13 @@ theorem toSheaf_obj_obj (X : Action.SmoothSet G) :
 
 variable (G)
 
-/-- The unit of `sheafEquiv`: a sheaf maps to `G`-maps into its stalk. -/
+/-- The unit of {forward}`sheafEquiv`: a sheaf maps to {lean}`G`-maps into its stalk. -/
 noncomputable def sheafEquivUnit : 𝟭 _ ⟶ fromSheaf G ⋙ toSheaf G where
   app P := ObjectProperty.homMk ((germNatTrans G).app P.obj)
   naturality _ _ f := ObjectProperty.hom_ext _ ((germNatTrans G).naturality f.hom)
 
-/-- The counit of `sheafEquiv`: evaluation of germs of `G`-maps into a smooth `G`-set. -/
+/-- The counit of {forward}`sheafEquiv`: evaluation of germs of {lean}`G`-maps into a smooth
+{lean}`G`-set. -/
 noncomputable def sheafEquivCounit : toSheaf G ⋙ fromSheaf G ⟶ 𝟭 _ where
   app X := ObjectProperty.homMk (evalAction X.obj)
   naturality X Y f := by
@@ -441,13 +451,13 @@ noncomputable def sheafEquivCounit : toSheaf G ⋙ fromSheaf G ⟶ 𝟭 _ where
 
 variable {G}
 
-/-- The unit of `sheafEquiv` at a sheaf `P` takes germs of sections of `P`. -/
+/-- The unit of {forward}`sheafEquiv` at a sheaf {lean}`P` takes germs of sections of {lean}`P`. -/
 @[simp]
 theorem sheafEquivUnit_app_hom (P : Sheaf (jointlySurjectiveTopology G) (Type u)) :
     ((sheafEquivUnit G).app P).hom = (germNatTrans G).app P.obj :=
   (rfl)
 
-/-- The counit of `sheafEquiv` at a smooth `G`-set `X` evaluates germs. -/
+/-- The counit of {forward}`sheafEquiv` at a smooth {lean}`G`-set {lean}`X` evaluates germs. -/
 @[simp]
 theorem sheafEquivCounit_app_hom (X : Action.SmoothSet G) :
     ((sheafEquivCounit G).app X).hom = evalAction X.obj :=
@@ -473,7 +483,7 @@ variable {G}
 
 variable [CompactSpace G]
 
-/-- The orbit of a point of a smooth `G`-set, as a finite continuous `G`-set. -/
+/-- The orbit of a point of a smooth {lean}`G`-set, as a finite continuous {lean}`G`-set. -/
 @[expose]
 noncomputable def orbitObj {X : Action (Type u) G} (hX : Action.isSmooth G X) (x : X.V) :
     ContAction FintypeCat.{u} G :=
@@ -485,19 +495,20 @@ noncomputable def orbitObj {X : Action (Type u) G} (hX : Action.isSmooth G X) (x
       ext g
       exact Subtype.ext_iff⟩
 
-/-- The inclusion of an orbit, as a `G`-map. -/
+/-- The inclusion of an orbit, as a {lean}`G`-map. -/
 def orbitHom {X : Action (Type u) G} (hX : Action.isSmooth G X) (x : X.V) :
     (fiberFunctor G).obj (orbitObj hX x) →[G] X.V where
   toFun y := (y : MulAction.orbit G x).val
   map_smul' _ _ := rfl
 
-/-- `orbitHom hX x` sends a point of the orbit of `x` to itself. -/
+/-- {lean}`orbitHom hX x` sends a point of the orbit of {lean}`x` to itself. -/
 theorem orbitHom_apply {X : Action (Type u) G} (hX : Action.isSmooth G X) (x : X.V)
     (y : (fiberFunctor G).obj (orbitObj hX x)) :
     orbitHom hX x y = (y : MulAction.orbit G x).val :=
   (rfl)
 
-/-- For compact `G`, the stalk of `G`-maps into a smooth `G`-set `X` is `X`. -/
+/-- For compact {lean}`G`, the stalk of {lean}`G`-maps into a smooth {lean}`G`-set {lean}`X` is
+{lean}`X`. -/
 theorem evalStalk_bijective {X : Action (Type u) G} (hX : Action.isSmooth G X) :
     Function.Bijective (evalStalk X) := by
   refine ⟨fun p₁ p₂ h ↦ ?_, fun x ↦ ?_⟩
@@ -531,25 +542,25 @@ instance instIsIsoSheafEquivCounit : IsIso (sheafEquivCounit G) := by
     exact (ObjectProperty.fullyFaithfulι _).isIso_of_isIso_map ((sheafEquivCounit G).app X)
   exact NatIso.isIso_of_isIso_app _
 
-/-- **Sheaves on finite continuous `G`-sets are smooth `G`-sets.** For a compact group `G`,
-sheaves of sets on the site of finite continuous `G`-sets with the jointly surjective topology
-are equivalent to sets with a `G`-action whose stabilizers are open. -/
+/-- *Sheaves on finite continuous {lean}`G`-sets are smooth {lean}`G`-sets.* For a compact group
+{lean}`G`, sheaves of sets on the site of finite continuous {lean}`G`-sets with the jointly
+surjective topology are equivalent to sets with a {lean}`G`-action whose stabilizers are open. -/
 noncomputable def sheafEquiv :
     Sheaf (jointlySurjectiveTopology G) (Type u) ≌ Action.SmoothSet G :=
   .mk (fromSheaf G) (toSheaf G) (asIso (sheafEquivUnit G)) (asIso (sheafEquivCounit G))
 
-/-- The functor of `sheafEquiv` takes stalks. -/
+/-- The functor of {name}`sheafEquiv` takes stalks. -/
 @[simp]
 theorem sheafEquiv_functor : (sheafEquiv G).functor = fromSheaf G :=
   (rfl)
 
-/-- The inverse of `sheafEquiv` takes `G`-maps into a smooth `G`-set. -/
+/-- The inverse of {name}`sheafEquiv` takes {lean}`G`-maps into a smooth {lean}`G`-set. -/
 @[simp]
 theorem sheafEquiv_inverse : (sheafEquiv G).inverse = toSheaf G :=
   (rfl)
 
-/-- For compact `G`, taking stalks is a fully faithful functor from sheaves of sets on finite
-continuous `G`-sets to smooth `G`-sets. -/
+/-- For compact {lean}`G`, taking stalks is a fully faithful functor from sheaves of sets on finite
+continuous {lean}`G`-sets to smooth {lean}`G`-sets. -/
 noncomputable def fromSheafFullyFaithful : (fromSheaf G).FullyFaithful :=
   (sheafEquiv G).fullyFaithfulFunctor
 

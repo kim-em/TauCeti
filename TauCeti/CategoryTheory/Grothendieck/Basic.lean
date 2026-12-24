@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Grothendieck
 
+set_option doc.verso true
+
 /-!
 # Canonical transport in a Grothendieck construction
 
@@ -15,9 +17,12 @@ inside that fiber. Successive transports agree with transport along the composit
 the canonical identification of the fiber objects. These identities allow naturality
 conditions on the total category to be checked using fiber inclusions and base arrows.
 
-Adapted from `Mei/CategoryTheory/Grothendieck/Basic.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0).
+[bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0).
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/CategoryTheory/Grothendieck/Basic.lean
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/tree/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public section

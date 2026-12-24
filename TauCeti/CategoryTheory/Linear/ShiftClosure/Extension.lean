@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Linear.ShiftClosure.Evaluation
 public import TauCeti.CategoryTheory.Linear.ShiftClosure.Functor
 
+set_option doc.verso true
+
 /-!
 # Extending graded functors to represented shifts
 
@@ -17,7 +19,7 @@ up to its chosen shift-zero comparisons. The extension is linear when the origin
 is linear.
 
 The extension has a natural comparison with the original functor after forgetting degrees.
-Its component at `X{a}` has degree `-a`, and its inverse has degree `a`. Any other functor
+Its component at $`X\{a\}` has degree $`-a`, and its inverse has degree $`a`. Any other functor
 with such a comparison is uniquely isomorphic to the extension compatibly with that
 comparison. This is a relative uniqueness statement: the homogeneous comparison is part
 of the data, and ordinary functors on the degree-zero category alone need not determine an

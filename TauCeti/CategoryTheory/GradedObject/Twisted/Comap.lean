@@ -7,33 +7,40 @@ module
 
 public import TauCeti.CategoryTheory.GradedObject.Comap
 public import TauCeti.CategoryTheory.GradedObject.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back cocycle-twisted graded objects along an isomorphism of gradings
 
-Let `e : I ≃+ J` be an isomorphism of additive monoids and `c` a twisting cocycle on `J`. Pulling
-back the grading, `X ↦ X ∘ e`, is a strong monoidal equivalence from graded objects twisted by `c`
-to graded objects twisted by the pulled back cocycle `c.comap e`, whose value at `(i₁, i₂, i₃)` is
-`c.ω (e i₁) (e i₂) (e i₃)`. Combined with a change of cocycle
-(`TauCeti.GradedObject.TwistingCocycle.Gauge.equivalence`), this transports a twisted graded
-category along a group isomorphism and a two-cochain trivializing the difference of the cocycles.
+Let $`e : I \simeq_{+} J` be an isomorphism of additive monoids and $`c` a twisting cocycle on $`J`.
+Pulling back the grading, $`X \mapsto X \circ e`, is a strong monoidal equivalence from graded
+objects twisted by $`c` to graded objects twisted by the pulled back cocycle
+{name}`TauCeti.GradedObject.TwistingCocycle.comap` of $`c` along $`e`, whose value at
+$`(i_1, i_2, i_3)` is $`\omega(e(i_1), e(i_2), e(i_3))`, with $`\omega` the cocycle function of
+$`c`. Combined with a change of cocycle
+({name (scope := "TauCeti.CategoryTheory.GradedObject.Twisted.Equivalence")}`TauCeti.GradedObject.TwistingCocycle.Gauge.equivalence`),
+this transports a twisted graded category along a group isomorphism and a two-cochain trivializing
+the difference of the cocycles.
 
-The tensorator identifies the summand `X (e i) ⊗ Y (e j)` of the pulled back tensor product in
-degree `i + j` with the summand of bidegree `(e i, e j)` of `X ⊗ Y` in degree `e (i + j)`
-(`CategoryTheory.GradedObject.Monoidal.comapTensorObjIso`). The twisted associators then agree
-summand by summand, because `c.comap e` evaluates `c` at the images.
+The tensorator identifies the summand $`X(e(i)) \otimes Y(e(j))` of the pulled back tensor product
+in degree $`i + j` with the summand of bidegree $`(e(i), e(j))` of $`X \otimes Y` in degree
+$`e(i + j)` ({name}`CategoryTheory.GradedObject.Monoidal.comapTensorObjIso`). The twisted
+associators then agree summand by summand, because
+{name}`TauCeti.GradedObject.TwistingCocycle.comap` of $`c` along $`e` evaluates $`c` at the images.
 
 ## Main definitions
 
-* `TauCeti.GradedObject.TwistingCocycle.comap`: the pullback of a twisting cocycle along an
+* {forward}`TauCeti.GradedObject.TwistingCocycle.comap`: the pullback of a twisting cocycle along an
   additive monoid homomorphism;
-* `TauCeti.TwistedGradedObject.comap`: pulling back the grading of twisted graded objects, with
-  its strong monoidal structure `TauCeti.TwistedGradedObject.comapMonoidal`;
-* `TauCeti.TwistedGradedObject.comapEquivalence`: the resulting monoidal equivalence.
+* {forward}`TauCeti.TwistedGradedObject.comap`: pulling back the grading of twisted graded objects,
+  with its strong monoidal structure {forward}`TauCeti.TwistedGradedObject.comapMonoidal`;
+* {forward}`TauCeti.TwistedGradedObject.comapEquivalence`: the resulting monoidal equivalence.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.3 and §2.6
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.3 and §2.6
 -/
 
 public section
@@ -74,7 +81,9 @@ variable {I J : Type w} {R : Type*} [AddMonoid I] [AddMonoid J] [CommSemiring R]
   (c : GradedObject.TwistingCocycle J R) (e : I ≃+ J) (C : Type*) [Category* C]
 
 /-- Pulling back the grading of cocycle-twisted graded objects along an additive isomorphism
-`e : I ≃+ J`, from the twist by `c` to the twist by the pulled back cocycle `c.comap e`. -/
+{lean}`e : I ≃+ J`, from the twist by {lean}`c` to the twist by the pulled back cocycle
+{lean}`c.comap e.toAddMonoidHom`.
+-/
 -- Expose the carrier so that the tensorators on graded objects have the required types.
 @[expose]
 def comap : TwistedGradedObject c C ⥤ TwistedGradedObject (c.comap e.toAddMonoidHom) C :=
@@ -82,12 +91,13 @@ def comap : TwistedGradedObject c C ⥤ TwistedGradedObject (c.comap e.toAddMono
 
 variable {c e C}
 
-/-- Pulling back the grading reads the component of degree `e i` in degree `i`. -/
+/-- Pulling back the grading reads the component of degree {lean}`e i` in degree {lean}`i`. -/
 @[simp]
 lemma comap_obj_apply (X : TwistedGradedObject c C) (i : I) : (comap c e C).obj X i = X (e i) :=
   (rfl)
 
-/-- Pulling back the grading reads the component of degree `e i` of a morphism in degree `i`. -/
+/-- Pulling back the grading reads the component of degree {lean}`e i` of a morphism in degree
+{lean}`i`. -/
 @[simp]
 lemma comap_map_apply {X Y : TwistedGradedObject c C} (f : X ⟶ Y) (i : I) :
     (comap c e C).map f i = f (e i) :=
@@ -103,12 +113,12 @@ def comapEquivalence :
     TwistedGradedObject c C ≌ TwistedGradedObject (c.comap e.toAddMonoidHom) C :=
   GradedObject.comapEquiv C e.toEquiv.symm
 
-/-- The functor of `comapEquivalence` pulls back the grading. -/
+/-- The functor of {name}`comapEquivalence` pulls back the grading. -/
 @[simp]
 lemma comapEquivalence_functor : (comapEquivalence c e C).functor = comap c e C :=
   (rfl)
 
-/-- The inverse of `comapEquivalence` pulls back the grading along the inverse isomorphism. -/
+/-- The inverse of {name}`comapEquivalence` pulls back the grading along the inverse isomorphism. -/
 @[simp]
 lemma comapEquivalence_inverse :
     (comapEquivalence c e C).inverse = GradedObject.comap C e.symm :=
@@ -129,8 +139,10 @@ variable [MonoidalCategory C] [Preadditive C] [Linear R C] [MonoidalPreadditive 
   [∀ (W X Y Z : GradedObject J C), HasTensor₄ObjExt W X Y Z]
 
 /-- Pulling back the grading along an additive isomorphism is strong monoidal, from the twist by
-`c` to the twist by `c.comap e`: the tensorator identifies the summand `X (e i) ⊗ Y (e j)` of
-both sides, and the twisted associators agree because `c.comap e` evaluates `c` at the images. -/
+{lean}`c` to the twist by {lean}`c.comap e.toAddMonoidHom`: the tensorator identifies the summand
+$`X(e(i)) \otimes Y(e(j))` of both sides, and the twisted associators agree because
+{lean}`c.comap e.toAddMonoidHom` evaluates {lean}`c` at the images.
+-/
 instance comapMonoidal : (comap c e C).Monoidal :=
   Functor.CoreMonoidal.toMonoidal {
   εIso := comapTensorUnitIso e
@@ -173,14 +185,15 @@ instance comapMonoidal : (comap c e C).Monoidal :=
 
 variable {c e C}
 
-/-- The unit comparison of the pullback of the grading is `comapTensorUnitIso`. -/
+/-- The unit comparison of the pullback of the grading is {name}`comapTensorUnitIso`. -/
 @[simp]
 lemma comap_ε :
     Functor.LaxMonoidal.ε (comap c e C) = (comapTensorUnitIso (C := C) e).hom :=
   (rfl)
 
-/-- The tensorator of the pullback of the grading identifies the summand `X (e i) ⊗ Y (e j)` of
-the pulled back tensor product with the summand of bidegree `(e i, e j)` of `X ⊗ Y`. -/
+/-- The tensorator of the pullback of the grading identifies the summand {lean}`X (e i) ⊗ Y (e j)`
+of the pulled back tensor product with the summand of bidegree {lean}`(e i, e j)` of $`X \otimes Y`.
+-/
 @[reassoc (attr := simp)]
 lemma ι_comap_μ (X Y : GradedObject J C) (i j n : I) (h : i + j = n) :
     ιTensorObj ((GradedObject.comap C e).obj X) ((GradedObject.comap C e).obj Y) i j n h ≫
@@ -188,16 +201,16 @@ lemma ι_comap_μ (X Y : GradedObject J C) (i j n : I) (h : i + j = n) :
       ιTensorObj X Y (e i) (e j) (e n) (by rw [← h, map_add]) :=
   ι_comapTensorObjIso_hom e X Y i j n h
 
-/-- The functor of `comapEquivalence` is strong monoidal by `comapMonoidal`. -/
+/-- The functor of {name}`comapEquivalence` is strong monoidal by {name}`comapMonoidal`. -/
 instance : (comapEquivalence c e C).functor.Monoidal :=
   inferInstanceAs (comap c e C).Monoidal
 
-/-- The inverse of `comapEquivalence` is strong monoidal, as the inverse of a monoidal
+/-- The inverse of {name}`comapEquivalence` is strong monoidal, as the inverse of a monoidal
 equivalence. -/
 instance : (comapEquivalence c e C).inverse.Monoidal :=
   (comapEquivalence c e C).inverseMonoidal
 
-/-- `comapEquivalence` is a monoidal equivalence. -/
+/-- {name}`comapEquivalence` is a monoidal equivalence. -/
 instance : (comapEquivalence c e C).IsMonoidal :=
   inferInstance
 

@@ -10,26 +10,29 @@ public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braids modulo their exponent sum
 
-The category `TauCeti.BraidExponent` has an object for each number of strands and only
+The category {forward}`TauCeti.BraidExponent` has an object for each number of strands and only
 endomorphisms, each recorded by an integer exponent; composition and tensor product add exponents,
-and the braiding of `m` strands past `n` strands has exponent `m * n`. Sending a braid to its
+and the braiding of $`m` strands past $`n` strands has exponent $`m \cdot n`. Sending a braid to its
 exponent sum (the number of positive crossings minus the number of negative ones) is compatible
 with composition, tensor product and braiding. For fewer than two strands this category has more
 endomorphisms than the trivial braid group.
 
-It is a strict braided monoidal category which is not symmetric: braiding `m` strands past `n`
-strands and back has exponent `2 * m * n`. Its one-object bicategory is strict, so it supplies
-non-symmetric one-object models in which coherence data given by equalities coexists with a
+It is a strict braided monoidal category which is not symmetric: braiding $`m` strands past $`n`
+strands and back has exponent $`2 \cdot m \cdot n`. Its one-object bicategory is strict, so it
+supplies non-symmetric one-object models in which coherence data given by equalities coexists with a
 nontrivial braiding.
 
 ## References
 
-* E. Artin, *Theory of braids*, Ann. of Math. 48 (1947).
-* A. Joyal, R. Street, *Braided tensor categories*, Adv. Math. 102 (1993), §2.
+* E. Artin, _Theory of braids_, Ann. of Math. 48 (1947).
+* A. Joyal, R. Street, _Braided tensor categories_, Adv. Math. 102 (1993), §2.
 -/
 
 @[expose] public section
@@ -46,7 +49,7 @@ structure BraidExponent where
 
 namespace BraidExponent
 
-/-- A morphism of `BraidExponent`: a braid between equal numbers of strands, recorded by its
+/-- A morphism of {name}`BraidExponent`: a braid between equal numbers of strands, recorded by its
 exponent sum. -/
 @[ext]
 structure Hom (m n : BraidExponent) where
@@ -83,7 +86,7 @@ theorem eqToHom_exponent (h : m = n) : Hom.exponent (eqToHom h) = 0 := by
   subst h
   rfl
 
-/-- The braid of exponent `e` between equal numbers of strands, as an isomorphism. -/
+/-- The braid of exponent {lean}`e` between equal numbers of strands, as an isomorphism. -/
 def isoOfExponent (h : m = n) (e : ℤ) : m ≅ n where
   hom := ⟨h, e⟩
   inv := ⟨h.symm, -e⟩
@@ -167,7 +170,8 @@ theorem leftUnitor_inv_exponent (m : BraidExponent) : Hom.exponent (λ_ m).inv =
 theorem rightUnitor_inv_exponent (m : BraidExponent) : Hom.exponent (ρ_ m).inv = 0 :=
   neg_zero
 
-/-- The braiding of `m` strands past `n` strands is the positive braid with `m * n` crossings. -/
+/-- The braiding of $`m` strands past $`n` strands is the positive braid with $`m \cdot n`
+crossings. -/
 instance : BraidedCategory BraidExponent where
   braiding m n := isoOfExponent (BraidExponent.ext (Nat.add_comm m.strands n.strands))
     (m.strands * n.strands)
@@ -191,7 +195,7 @@ theorem braiding_inv_exponent (m n : BraidExponent) :
   rfl
 
 /-- Braids modulo exponent sum do not form a symmetric monoidal category: braiding one strand
-past another and back has exponent `2`, not `0`. -/
+past another and back has exponent $`2`, not $`0`. -/
 theorem braiding_hom_comp_braiding_hom_ne_id :
     (β_ (⟨1⟩ : BraidExponent) ⟨1⟩).hom ≫ (β_ (⟨1⟩ : BraidExponent) ⟨1⟩).hom ≠ 𝟙 _ := by
   intro h

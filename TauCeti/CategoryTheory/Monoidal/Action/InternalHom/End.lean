@@ -8,18 +8,20 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.Composition
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
+set_option doc.verso true
+
 /-!
 # Internal endomorphism algebras of a monoidal action
 
-If the functor sending `X` to `X ⊙ₗ m` has a right adjoint `R`, the internal
-endomorphism object `R.obj m` is an algebra object. Its multiplication is the transpose
+If the functor sending $`X` to $`X \odot_{l} m` has a right adjoint $`R`, the internal
+endomorphism object $`R(m)` is an algebra object. Its multiplication is the transpose
 of two successive evaluations. Its unit is the transpose of the action unitor.
 No braiding, rigidity, semisimplicity or simplicity of the tensor unit is required.
 Existence of the right adjoint is a separate representability requirement.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §7.9, Exercise 7.9.9.
 -/
 

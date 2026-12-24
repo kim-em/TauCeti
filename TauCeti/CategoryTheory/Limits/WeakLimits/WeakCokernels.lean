@@ -7,13 +7,15 @@ module
 
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakKernels
 
+set_option doc.verso true
+
 /-!
 # Weak cokernels
 
 A weak cokernel is a weak kernel in the opposite category. In terms of the
 original category, it is a morphism through which every morphism annihilating
 the given arrow factors. Crawley-Boevey uses the term pseudo-cokernel in
-*Locally finitely presented additive categories*, §1.2.
+_Locally finitely presented additive categories_, §1.2.
 -/
 
 public section
@@ -24,7 +26,7 @@ namespace TauCeti
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 
-/-- A weak cokernel of `f` is a weak kernel of `f.op` in the opposite category. -/
+/-- A weak cokernel of {lean}`f` is a weak kernel of {lean}`f.op` in the opposite category. -/
 def IsWeakCokernel {X Y Z : C} (f : X ⟶ Y) (q : Y ⟶ Z) : Prop :=
   ∃ h : q.op ≫ f.op = 0, Nonempty (IsWeakLimit (KernelFork.ofι q.op h))
 

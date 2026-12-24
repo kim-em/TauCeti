@@ -9,11 +9,13 @@ public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Restricting sections over a terminal object
 
-For a concrete-category-valued presheaf, a section over a terminal object `X` restricts to
-every object. These restrictions are compatible, and the restriction to `X` itself is the
+For a concrete-category-valued presheaf, a section over a terminal object $`X` restricts to
+every object. These restrictions are compatible, and the restriction to $`X` itself is the
 original section.
 -/
 
@@ -25,7 +27,8 @@ variable {C : Type*} [Category* C] {X : C} (hX : IsTerminal X)
   {A : Type*} [Category* A] {FA : A → A → Type*} {CA : A → Type*}
   [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA] (P : Cᵒᵖ ⥤ A)
 
-/-- The restriction to `X` of a section over the terminal object `X` is the section itself. -/
+/-- The restriction to {lean}`X` of a section over the terminal object {lean}`X` is the section
+itself. -/
 lemma map_from_self_op_apply (s : ToType (P.obj (.op X))) : P.map (hX.from X).op s = s := by
   rw [hX.from_self, op_id, Functor.map_id_apply]
 

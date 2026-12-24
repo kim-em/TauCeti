@@ -8,44 +8,51 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.CategoryTheory.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category and groupoid of strong braided monoidal functors
 
-Mathlib bundles lax monoidal functors as `CategoryTheory.LaxMonoidalFunctor` and lax braided
-functors as `CategoryTheory.LaxBraidedFunctor`, with monoidal natural transformations as morphisms.
-This file introduces `TauCeti.BraidedFunctor C D`, the category of bundled *strong* braided
-monoidal functors from `C` to `D` and monoidal natural transformations, whose core
-`Core (BraidedFunctor C D)` is the groupoid of strong braided functors and monoidal natural
-isomorphisms.
+Mathlib bundles lax monoidal functors as {name}`CategoryTheory.LaxMonoidalFunctor` and lax braided
+functors as {name}`CategoryTheory.LaxBraidedFunctor`, with monoidal natural transformations as
+morphisms. This file introduces {forward}`TauCeti.BraidedFunctor` $`C` $`D`, the category of bundled
+_strong_ braided monoidal functors from $`C` to $`D` and monoidal natural transformations, whose
+core {name}`CategoryTheory.Core` of {forward}`TauCeti.BraidedFunctor` $`C` $`D` is the groupoid of
+strong braided functors and monoidal natural isomorphisms.
 
 Two strong braided functors agree as soon as their underlying lax monoidal functors agree
-(`TauCeti.BraidedFunctor.ext`): the inverse coherence maps `η` and `δ` of a strong monoidal functor
-are uniquely determined by `ε` and `μ` (`CategoryTheory.Functor.Monoidal.toLaxMonoidal_injective`),
-and the braiding condition is a proposition (`CategoryTheory.Functor.Braided.toMonoidal_injective`).
-Likewise, morphisms need no extra braiding condition beyond `CategoryTheory.NatTrans.IsMonoidal`, so
-the forgetful functors to `LaxBraidedFunctor C D` and `LaxMonoidalFunctor C D` (and their induced
-functors on cores) are fully faithful.
+({forward}`TauCeti.BraidedFunctor.ext`): the inverse coherence maps $`\eta` and $`\delta` of a
+strong monoidal functor are uniquely determined by $`\varepsilon` and $`\mu`
+({name}`CategoryTheory.Functor.Monoidal.toLaxMonoidal_injective`), and the braiding condition is a
+proposition ({name}`CategoryTheory.Functor.Braided.toMonoidal_injective`). Likewise, morphisms need
+no extra braiding condition beyond {name}`CategoryTheory.NatTrans.IsMonoidal`, so the forgetful
+functors to {name}`CategoryTheory.LaxBraidedFunctor` $`C` $`D` and
+{name}`CategoryTheory.LaxMonoidalFunctor` $`C` $`D` (and their induced functors on cores) are fully
+faithful.
 
 ## Main declarations
 
-* `TauCeti.BraidedFunctor`: bundled strong braided monoidal functors, with category structure given
-  by monoidal natural transformations and extensionality `TauCeti.BraidedFunctor.ext`;
-* `TauCeti.BraidedFunctor.homMk`, `TauCeti.BraidedFunctor.isoMk`, and
-  `TauCeti.BraidedFunctor.isoOfComponents`: constructors for morphisms and isomorphisms, modeled on
-  `CategoryTheory.LaxMonoidalFunctor` and `CategoryTheory.LaxBraidedFunctor`, and
-  `TauCeti.BraidedFunctor.toFunctorIso`, the underlying natural isomorphism of an isomorphism;
-* `TauCeti.BraidedFunctor.forgetToLaxBraided` and `TauCeti.BraidedFunctor.forgetToLaxMonoidal`:
-  fully faithful forgetful functors;
-* `TauCeti.BraidedFunctor.id`, `TauCeti.BraidedFunctor.comp`,
-  `TauCeti.BraidedFunctor.whiskeringLeft`, and `TauCeti.BraidedFunctor.whiskeringRight`: identity,
-  composition, and whiskering of bundled strong braided functors, together with unitors and
-  associators.
+* {forward}`TauCeti.BraidedFunctor`: bundled strong braided monoidal functors, with category
+  structure given by monoidal natural transformations and extensionality
+  {forward}`TauCeti.BraidedFunctor.ext`;
+* {forward}`TauCeti.BraidedFunctor.homMk`, {forward}`TauCeti.BraidedFunctor.isoMk`, and
+  {forward}`TauCeti.BraidedFunctor.isoOfComponents`: constructors for morphisms and isomorphisms,
+  modeled on {name}`CategoryTheory.LaxMonoidalFunctor` and {name}`CategoryTheory.LaxBraidedFunctor`,
+  and {forward}`TauCeti.BraidedFunctor.toFunctorIso`, the underlying natural isomorphism of an
+  isomorphism;
+* {forward}`TauCeti.BraidedFunctor.forgetToLaxBraided` and
+  {forward}`TauCeti.BraidedFunctor.forgetToLaxMonoidal`: fully faithful forgetful functors;
+* {forward}`TauCeti.BraidedFunctor.id`, {forward}`TauCeti.BraidedFunctor.comp`,
+  {forward}`TauCeti.BraidedFunctor.whiskeringLeft`, and
+  {forward}`TauCeti.BraidedFunctor.whiskeringRight`: identity, composition, and whiskering of
+  bundled strong braided functors, together with unitors and associators.
 
 ## References
 
-* A. Joyal, R. Street, *Braided tensor categories*, Adv. Math. **102** (1993), 20–78
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.1
+* A. Joyal, R. Street, _Braided tensor categories_, Adv. Math. *102* (1993), 20–78
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.1
 -/
 
 public section
@@ -56,9 +63,9 @@ namespace TauCeti
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-/-- Bundled strong braided monoidal functors from `C` to `D`. Morphisms are monoidal natural
-transformations, and `Core (BraidedFunctor C D)` is the groupoid of strong braided functors and
-monoidal natural isomorphisms. -/
+/-- Bundled strong braided monoidal functors from {lean}`C` to {lean}`D`. Morphisms are monoidal
+natural transformations, and {lean}`Core (BraidedFunctor C D)` is the groupoid of strong braided
+functors and monoidal natural isomorphisms. -/
 structure BraidedFunctor (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
     (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D] [BraidedCategory D] extends C ⥤ D where
   /-- The underlying functor is strong braided monoidal. -/
@@ -73,7 +80,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCatego
   {E : Type u₃} [Category.{v₃} E] [MonoidalCategory E] [BraidedCategory E]
   {E' : Type u₄} [Category.{v₄} E'] [MonoidalCategory E'] [BraidedCategory E']
 
-/-- Bundle an unbundled strong braided monoidal functor `F : C ⥤ D`. -/
+/-- Bundle an unbundled strong braided monoidal functor {lean}`F : C ⥤ D`. -/
 @[simps toFunctor]
 abbrev of (F : C ⥤ D) [F.Braided] : BraidedFunctor C D where
   toFunctor := F
@@ -88,8 +95,8 @@ abbrev toLaxBraidedFunctor (F : BraidedFunctor C D) : LaxBraidedFunctor C D wher
 abbrev toLaxMonoidalFunctor (F : BraidedFunctor C D) : LaxMonoidalFunctor C D where
   toFunctor := F.toFunctor
 
-/-- Forgetting from `BraidedFunctor` to `LaxBraidedFunctor` and then `LaxMonoidalFunctor` agrees
-with forgetting directly to `LaxMonoidalFunctor`. -/
+/-- Forgetting from {name}`BraidedFunctor` to {name}`LaxBraidedFunctor` and then
+{name}`LaxMonoidalFunctor` agrees with forgetting directly to {name}`LaxMonoidalFunctor`. -/
 @[simp]
 theorem toLaxBraidedFunctor_toLaxMonoidalFunctor (F : BraidedFunctor C D) :
     F.toLaxBraidedFunctor.toLaxMonoidalFunctor = F.toLaxMonoidalFunctor :=
@@ -158,13 +165,13 @@ agree. -/
 theorem hom_ext {F G : BraidedFunctor C D} {α β : F ⟶ G} (h : α.hom = β.hom) : α = β :=
   Hom.ext h
 
-/-- Construct a morphism in `BraidedFunctor C D` from a monoidal natural transformation. -/
+/-- Construct a morphism in {lean}`BraidedFunctor C D` from a monoidal natural transformation. -/
 @[expose, simps]
 def homMk {F G : BraidedFunctor C D} (f : F.toFunctor ⟶ G.toFunctor) [NatTrans.IsMonoidal f] :
     F ⟶ G :=
   ⟨f, inferInstance⟩
 
-/-- Construct an isomorphism in `BraidedFunctor C D` from a monoidal natural isomorphism. -/
+/-- Construct an isomorphism in {lean}`BraidedFunctor C D` from a monoidal natural isomorphism. -/
 @[expose, simps! hom_hom inv_hom]
 def isoMk {F G : BraidedFunctor C D} (e : F.toFunctor ≅ G.toFunctor)
     [NatTrans.IsMonoidal e.hom] : F ≅ G where
@@ -173,8 +180,8 @@ def isoMk {F G : BraidedFunctor C D} (e : F.toFunctor ≅ G.toFunctor)
   hom_inv_id := hom_ext e.hom_inv_id
   inv_hom_id := hom_ext e.inv_hom_id
 
-/-- Construct an isomorphism in `BraidedFunctor C D` from objectwise isomorphisms compatible with
-morphisms, the unit comparison, and the tensor comparison. -/
+/-- Construct an isomorphism in {lean}`BraidedFunctor C D` from objectwise isomorphisms compatible
+with morphisms, the unit comparison, and the tensor comparison. -/
 @[expose, simps! hom_hom_app inv_hom_app]
 def isoOfComponents {F G : BraidedFunctor C D} (e : ∀ X, F.obj X ≅ G.obj X)
     (naturality : ∀ {X Y : C} (f : X ⟶ Y), F.map f ≫ (e Y).hom = (e X).hom ≫ G.map f := by
@@ -246,8 +253,8 @@ instance : (forgetToLaxBraided C D).Full :=
 instance : (forgetToLaxBraided C D).Faithful :=
   (fullyFaithfulForgetToLaxBraided C D).faithful
 
-/-- Forgetting to `LaxBraidedFunctor` and then to `LaxMonoidalFunctor` is forgetting directly to
-`LaxMonoidalFunctor`. -/
+/-- Forgetting to {name}`LaxBraidedFunctor` and then to {name}`LaxMonoidalFunctor` is forgetting
+directly to {name}`LaxMonoidalFunctor`. -/
 @[simp]
 theorem forgetToLaxBraided_comp_forget :
     forgetToLaxBraided C D ⋙ LaxBraidedFunctor.forget = forgetToLaxMonoidal C D :=
@@ -257,7 +264,7 @@ end Forget
 
 /-! ### Identity, composition, and whiskering -/
 
-/-- The identity strong braided monoidal functor on `C`. -/
+/-- The identity strong braided monoidal functor on {lean}`C`. -/
 abbrev id (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C] :
     BraidedFunctor C C :=
   of (𝟭 C)
@@ -272,7 +279,7 @@ def hcomp {F₁ F₂ : BraidedFunctor C D} {G₁ G₂ : BraidedFunctor D E}
     (α : F₁ ⟶ F₂) (β : G₁ ⟶ G₂) : F₁.comp G₁ ⟶ F₂.comp G₂ :=
   homMk (α.hom ◫ β.hom)
 
-/-- Precomposition with a strong braided functor `F : BraidedFunctor C D`. -/
+/-- Precomposition with a strong braided functor {lean}`F : BraidedFunctor C D`. -/
 @[expose, simps! obj map_hom]
 def whiskeringLeft (F : BraidedFunctor C D)
     (E : Type u₃) [Category.{v₃} E] [MonoidalCategory E] [BraidedCategory E] :
@@ -280,7 +287,7 @@ def whiskeringLeft (F : BraidedFunctor C D)
   obj G := F.comp G
   map β := homMk (Functor.whiskerLeft F.toFunctor β.hom)
 
-/-- Postcomposition with a strong braided functor `G : BraidedFunctor D E`. -/
+/-- Postcomposition with a strong braided functor {lean}`G : BraidedFunctor D E`. -/
 @[expose, simps! obj map_hom]
 def whiskeringRight (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
     (G : BraidedFunctor D E) :
@@ -288,17 +295,18 @@ def whiskeringRight (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [Br
   obj F := F.comp G
   map α := homMk (Functor.whiskerRight α.hom G.toFunctor)
 
-/-- Left unitor isomorphism `(id C).comp F ≅ F` in `BraidedFunctor C D`. -/
+/-- Left unitor isomorphism {lean}`(id C).comp F ≅ F` in {lean}`BraidedFunctor C D`. -/
 @[expose, simps! hom_hom inv_hom]
 def leftUnitor (F : BraidedFunctor C D) : (id C).comp F ≅ F :=
   isoMk F.toFunctor.leftUnitor
 
-/-- Right unitor isomorphism `F.comp (id D) ≅ F` in `BraidedFunctor C D`. -/
+/-- Right unitor isomorphism {lean}`F.comp (id D) ≅ F` in {lean}`BraidedFunctor C D`. -/
 @[expose, simps! hom_hom inv_hom]
 def rightUnitor (F : BraidedFunctor C D) : F.comp (id D) ≅ F :=
   isoMk F.toFunctor.rightUnitor
 
-/-- Associator isomorphism `(F.comp G).comp H ≅ F.comp (G.comp H)` in `BraidedFunctor C E'`. -/
+/-- Associator isomorphism {lean}`(F.comp G).comp H ≅ F.comp (G.comp H)` in
+{lean}`BraidedFunctor C E'`. -/
 @[expose, simps! hom_hom inv_hom]
 def associator (F : BraidedFunctor C D) (G : BraidedFunctor D E) (H : BraidedFunctor E E') :
     (F.comp G).comp H ≅ F.comp (G.comp H) :=

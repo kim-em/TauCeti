@@ -8,32 +8,42 @@ module
 public import TauCeti.CategoryTheory.Grothendieck.Basic
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+
 /-!
 # Fiberwise limits over a Grothendieck construction
 
-For a diagram on a Grothendieck construction, taking limits on the fibers is covariant
-in the base whenever restriction along each transition induces an isomorphism of limits.
-The limit of this fiberwise diagram is the limit of the original diagram, naturally
-in that diagram. Initial transition functors supply the restriction hypothesis through
-Mathlib's `Functor.Initial.limit_pre_isIso`.
+For a diagram on a Grothendieck construction, taking limits on the fibers is covariant in the base
+whenever restriction along each transition induces an isomorphism of limits. The limit of this
+fiberwise diagram is the limit of the original diagram, naturally in that diagram. Initial
+transition functors supply the restriction hypothesis through Mathlib's
+{name (full := CategoryTheory.Functor.Initial.limit_pre_isIso)}`Functor.Initial.limit_pre_isIso`.
 
 The functor and cone constructions are reducible on objects and cone points: the fiber
 limits and the original cone points are retained as their actual carriers.
 
-The construction uses Mathlib's fiber inclusions `Grothendieck.ι`, their transformations
-`Grothendieck.ιNatTrans`, and the inverse of `limit.pre`. It is the limit counterpart of
-Mathlib's `fiberwiseColimit`, with an additional restriction hypothesis because the
-Grothendieck construction is covariant in its fibers.
+The construction uses Mathlib's fiber inclusions
+{name (full := CategoryTheory.Grothendieck.ι)}`Grothendieck.ι`, their transformations
+{name (full := CategoryTheory.Grothendieck.ιNatTrans)}`Grothendieck.ιNatTrans`, and the inverse of
+{name (full := CategoryTheory.Limits.limit.pre)}`limit.pre`. It is the limit counterpart of
+Mathlib's {name (full := CategoryTheory.Limits.fiberwiseColimit)}`fiberwiseColimit`, with an
+additional restriction hypothesis because the Grothendieck construction is covariant in its fibers.
 
-Restricting the total diagram along Mathlib's `Grothendieck.pre C G` for `G : D' ⥤ D`
-corresponds to restricting the fiberwise diagram along `G`. Consequently, when `G` is initial,
-restriction along `Grothendieck.pre C G` is an isomorphism of limits under the same hypothesis on
-the transition functors, which need not themselves be initial.
+Restricting the total diagram along Mathlib's
+{name (full := CategoryTheory.Grothendieck.pre)}`Grothendieck.pre` applied to $`C` and $`G` for a
+functor $`G : D' \to D` corresponds to restricting the fiberwise diagram along $`G`. Consequently,
+when $`G` is initial, restriction along
+{name (full := CategoryTheory.Grothendieck.pre)}`Grothendieck.pre` applied to $`C` and $`G` is an
+isomorphism of limits under the same hypothesis on the transition functors, which need not
+themselves be initial.
 
-Adapted from `Mei/CategoryTheory/Limits/Grothendieck.lean` in
+Adapted from [Mei/CategoryTheory/Limits/Grothendieck.lean][Grothendieck] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0). The construction is the
-limit counterpart of Mathlib's `CategoryTheory/Limits/Shapes/Grothendieck.lean`.
+[bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0). The construction is the
+limit counterpart of Mathlib's {module}`Mathlib.CategoryTheory.Limits.Shapes.Grothendieck`.
+
+[Grothendieck]: https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/CategoryTheory/Limits/Grothendieck.lean
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/tree/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public section
@@ -126,8 +136,8 @@ section Pre
 
 variable {D' : Type u''} [Category.{v''} D'] (G : D' ⥤ D)
 
-/-- A cone on the fiber limits restricted along `G` induces a cone on the total diagram
-restricted along `Grothendieck.pre C G`. -/
+/-- A cone on the fiber limits restricted along {lean}`G` induces a cone on the total diagram
+restricted along {lean}`Grothendieck.pre C G`. -/
 noncomputable abbrev preCone (c : Cone (G ⋙ fiberwiseLimit F)) :
     Cone (Grothendieck.pre C G ⋙ F) where
   pt := c.pt
@@ -153,8 +163,8 @@ theorem preCone_π_app (c : Cone (G ⋙ fiberwiseLimit F)) (X : Grothendieck (G 
     (preCone F G c).π.app X =
       c.π.app X.base ≫ limit.π (Grothendieck.ι C (G.obj X.base) ⋙ F) X.fiber := (rfl)
 
-/-- A cone on the total diagram restricted along `Grothendieck.pre C G` induces a cone on the
-fiber limits restricted along `G`. -/
+/-- A cone on the total diagram restricted along {lean}`Grothendieck.pre C G` induces a cone on the
+fiber limits restricted along {lean}`G`. -/
 noncomputable abbrev coneOfPreCone (s : Cone (Grothendieck.pre C G ⋙ F)) :
     Cone (G ⋙ fiberwiseLimit F) where
   pt := s.pt
@@ -201,8 +211,8 @@ theorem coneOfPreCone_π_app_π (s : Cone (Grothendieck.pre C G ⋙ F)) (d' : D'
       s.π.app ⟨d', x⟩ :=
   limit.lift_π _ _
 
-/-- A limiting cone on the fiber limits restricted along `G` gives a limiting cone on the total
-diagram restricted along `Grothendieck.pre C G`. -/
+/-- A limiting cone on the fiber limits restricted along {lean}`G` gives a limiting cone on the
+total diagram restricted along {lean}`Grothendieck.pre C G`. -/
 noncomputable def isLimitPreCone {c : Cone (G ⋙ fiberwiseLimit F)} (hc : IsLimit c) :
     IsLimit (preCone F G c) where
   lift s := hc.lift (coneOfPreCone F G s)
@@ -219,8 +229,8 @@ noncomputable def isLimitPreCone {c : Cone (G ⋙ fiberwiseLimit F)} (hc : IsLim
     erw [Category.assoc (obj := V), coneOfPreCone_π_app_π]
     exact hm ⟨d', x⟩
 
-/-- A limiting cone on the total diagram restricted along `Grothendieck.pre C G` gives a limiting
-cone on the fiber limits restricted along `G`. -/
+/-- A limiting cone on the total diagram restricted along {lean}`Grothendieck.pre C G` gives a
+limiting cone on the fiber limits restricted along {lean}`G`. -/
 noncomputable def isLimitConeOfPreCone {s : Cone (Grothendieck.pre C G ⋙ F)} (hs : IsLimit s) :
     IsLimit (coneOfPreCone F G s) where
   lift c := hs.lift (preCone F G c)
@@ -238,19 +248,19 @@ noncomputable def isLimitConeOfPreCone {s : Cone (Grothendieck.pre C G ⋙ F)} (
 end Pre
 
 /-- A cone on the total diagram induces a cone on its fiber limits. This is
-`coneOfPreCone` along the identity of the base. -/
+{name}`coneOfPreCone` along the identity of the base. -/
 noncomputable abbrev coneOfCone (c : Cone F) : Cone (fiberwiseLimit F) :=
   coneOfPreCone F (𝟭 D) c
 
 @[simp]
 theorem coneOfCone_pt (c : Cone F) : (coneOfCone F c).pt = c.pt := (rfl)
 
-/-- The component of `coneOfCone` at a base object is the lift of the whiskered cone. It is not
-a simp lemma: simp unfolds the reducible `coneOfCone` itself. -/
+/-- The component of {name}`coneOfCone` at a base object is the lift of the whiskered cone. It is
+not a simp lemma: simp unfolds the reducible {name}`coneOfCone` itself. -/
 theorem coneOfCone_π_app (c : Cone F) (d : D) :
     (coneOfCone F c).π.app d = limit.lift _ (c.whisker (Grothendieck.ι C d)) := (rfl)
 
-/-- A cone on the fiber limits induces a cone on the total diagram. This is `preCone` along
+/-- A cone on the fiber limits induces a cone on the total diagram. This is {name}`preCone` along
 the identity of the base. -/
 noncomputable abbrev totalCone (c : Cone (fiberwiseLimit F)) : Cone F :=
   preCone F (𝟭 D) c
@@ -373,22 +383,23 @@ section Pre
 
 variable {D' : Type u''} [Category.{v''} D'] (G : D' ⥤ D)
 
-/-- Existence of a limit of the fiberwise diagram restricted along `G` is equivalent to existence
-of a limit of the total diagram restricted along `Grothendieck.pre C G`. -/
+/-- Existence of a limit of the fiberwise diagram restricted along {lean}`G` is equivalent to
+existence of a limit of the total diagram restricted along {lean}`Grothendieck.pre C G`. -/
 theorem hasLimit_comp_fiberwiseLimit_iff :
     HasLimit (G ⋙ fiberwiseLimit F) ↔ HasLimit (Grothendieck.pre C G ⋙ F) :=
   ⟨fun _ => ⟨⟨_, FiberwiseLimit.isLimitPreCone F G (limit.isLimit _)⟩⟩,
     fun _ => ⟨⟨_, FiberwiseLimit.isLimitConeOfPreCone F G (limit.isLimit _)⟩⟩⟩
 
-/-- Restriction along `Grothendieck.pre C G` preserves existence of limits when `G` is initial. -/
+/-- Restriction along {lean}`Grothendieck.pre C G` preserves existence of limits when {lean}`G` is
+initial. -/
 instance hasLimit_grothendieckPre_comp [G.Initial] [HasLimit F] :
     HasLimit (Grothendieck.pre C G ⋙ F) := by
   have := (hasLimit_fiberwiseLimit_iff F).mpr ‹_›
   exact (hasLimit_comp_fiberwiseLimit_iff F G).mp inferInstance
 
-/-- Restriction along `Grothendieck.pre C G` is an isomorphism of limits when `G` is initial.
-No initiality of the transition functors is needed, only invertibility of the restrictions of
-fiber limits along them. -/
+/-- Restriction along {lean}`Grothendieck.pre C G` is an isomorphism of limits when {lean}`G` is
+initial. No initiality of the transition functors is needed, only invertibility of the restrictions
+of fiber limits along them. -/
 instance isIso_limit_pre_grothendieckPre [G.Initial] [HasLimit F] :
     IsIso (limit.pre F (Grothendieck.pre C G)) := by
   have := (hasLimit_fiberwiseLimit_iff F).mpr ‹_›

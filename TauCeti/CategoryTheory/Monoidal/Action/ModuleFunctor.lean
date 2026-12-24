@@ -6,22 +6,27 @@ Authors: Jin-Cheng Guu
 module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-linear module functors
 
-The category `ModuleFunctor R C M N` bundles scalar-linear functors from `M` to `N`
-with coherent `C`-module lineators. Morphisms are equivariant natural transformations.
-The identity and composition retain these structures; `ModuleFunctor.forget` is the
-faithful functor to `M ⥤ N`, and `ModuleFunctor.precompose` acts by an actual module
-functor on objects and by left whiskering on equivariant transformations.
+The category {forward (full := TauCeti.ModuleFunctor)}`ModuleFunctor` applied to $`R`, $`C`, $`M`
+and $`N` bundles scalar-linear functors from $`M` to $`N` with coherent $`C`-module lineators.
+Morphisms are equivariant natural transformations. The identity and composition retain these
+structures; {forward (full := TauCeti.ModuleFunctor.forget)}`ModuleFunctor.forget` is the faithful
+functor to the category of functors from $`M` to $`N`, and
+{forward (full := TauCeti.ModuleFunctor.precompose)}`ModuleFunctor.precompose` acts by an actual
+module functor on objects and by left whiskering on equivariant transformations.
 
 These categories and precomposition are used to construct dual tensor categories
 and their actions on categories of module functors.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §§7.11–7.12, module functors and dual categories.
 
 Author: jcguu95@gmail.com; aided by Muse Spark and Codex.

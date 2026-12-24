@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Linear.DeligneProduct.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.Envelope.Mat.Rigid
 
+set_option doc.verso true
+
 /-!
 # Duals in the Deligne tensor product
 

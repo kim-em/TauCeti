@@ -10,26 +10,34 @@ public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Skeletal
 public import Mathlib.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-bijection groupoid
 
-The groupoid `FiniteBijection` has one object `mk n` for each natural number `n`, and its
-morphisms `mk n ⟶ mk m` are the bijections `Fin n ≃ Fin m`. It is the standard skeleton of the
-groupoid of finite sets and bijections, and its automorphism group at `mk n` is the symmetric
-group `Equiv.Perm (Fin n)`.
+The groupoid {forward (full := TauCeti.FiniteBijection)}`FiniteBijection` has one object
+{forward_lean (ns := TauCeti.FiniteBijection.Hom)}`mk n` for each natural number $`n`, and its
+morphisms $`mk n \longrightarrow mk m` are the bijections {forward_lean}`Fin n ≃ Fin m`. It is the
+standard skeleton of the groupoid of finite sets and bijections, and its automorphism group at
+{forward_lean (ns := TauCeti.FiniteBijection.Hom)}`mk n` is the symmetric group
+{forward_lean}`Equiv.Perm (Fin n)`.
 
-Block sum makes it a symmetric monoidal category: the tensor product of `mk n` and `mk m` is
-`mk (n + m)`, a pair of bijections acts on the two blocks `Fin.castAdd` and `Fin.natAdd`
-separately, and the braiding is the block swap `finAddFlip`. The associator and unitors are the
-casts along `Nat.add_assoc`, `Nat.zero_add` and `Nat.add_zero`.
+Block sum makes it a symmetric monoidal category: the tensor product of
+{forward_lean (ns := TauCeti.FiniteBijection.Hom)}`mk n` and
+{forward_lean (ns := TauCeti.FiniteBijection.Hom)}`mk m` is
+{forward_lean (ns := TauCeti.FiniteBijection)}`mk (n + m)`, a pair of bijections acts on the two
+blocks {name}`Fin.castAdd` and {name}`Fin.natAdd` separately, and the braiding is the block swap
+{name}`finAddFlip`. The associator and unitors are the casts along {name}`Nat.add_assoc`,
+{name}`Nat.zero_add` and {name}`Nat.add_zero`.
 
 Functors out of this symmetric monoidal groupoid are symmetric sequences, and Day convolution
 along its block sum is the product of symmetric sequences used to define symmetric spectra.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.1.
 -/
 
@@ -39,11 +47,11 @@ open CategoryTheory MonoidalCategory
 
 namespace TauCeti
 
-/-- The finite-bijection groupoid: an object is a natural number `n`, standing for the
-standard finite set `Fin n`. -/
+/-- The finite-bijection groupoid: an object is a natural number $`n`, standing for the
+standard finite set {forward_lean}`Fin n`. -/
 @[ext]
 structure FiniteBijection : Type where
-  /-- The object standing for `Fin n`. -/
+  /-- The object standing for {forward_lean}`Fin n`. -/
   mk ::
   /-- The cardinality of the standard finite set an object stands for. -/
   len : ℕ
@@ -53,7 +61,7 @@ namespace FiniteBijection
 @[simp]
 lemma mk_len (n : FiniteBijection) : mk n.len = n := rfl
 
-/-- A morphism of `FiniteBijection` is a bijection of the standard finite sets. -/
+/-- A morphism of {name}`FiniteBijection` is a bijection of the standard finite sets. -/
 @[ext]
 structure Hom (n m : FiniteBijection) where
   /-- The morphism given by a bijection of the standard finite sets. -/
@@ -87,7 +95,7 @@ lemma toEquiv_inv (f : n ⟶ m) : (inv f).toEquiv = f.toEquiv.symm := by
   rw [← Groupoid.inv_eq_inv]
   rfl
 
-/-- The isomorphism of `FiniteBijection` given by a bijection of the standard finite sets. -/
+/-- The isomorphism of {name}`FiniteBijection` given by a bijection of the standard finite sets. -/
 @[expose, simps]
 def isoMk (e : Fin n.len ≃ Fin m.len) : n ≅ m where
   hom := ⟨e⟩
@@ -95,7 +103,7 @@ def isoMk (e : Fin n.len ≃ Fin m.len) : n ≅ m where
   hom_inv_id := Hom.ext e.self_trans_symm
   inv_hom_id := Hom.ext e.symm_trans_self
 
-/-- Isomorphisms of `FiniteBijection` are the bijections of the standard finite sets. -/
+/-- Isomorphisms of {name}`FiniteBijection` are the bijections of the standard finite sets. -/
 @[expose, simps]
 def isoEquiv : (n ≅ m) ≃ (Fin n.len ≃ Fin m.len) where
   toFun e := e.hom.toEquiv
@@ -103,15 +111,15 @@ def isoEquiv : (n ≅ m) ≃ (Fin n.len ≃ Fin m.len) where
   left_inv _ := by ext; rfl
   right_inv _ := rfl
 
-/-- Two objects of `FiniteBijection` are isomorphic only if they are equal. -/
+/-- Two objects of {name}`FiniteBijection` are isomorphic only if they are equal. -/
 lemma skeletal : Skeletal FiniteBijection := fun _ _ ⟨e⟩ ↦
   FiniteBijection.ext (Fin.equiv_iff_eq.mp ⟨isoEquiv e⟩)
 
-/-- `FiniteBijection` has morphisms only between equal objects. -/
+/-- {name}`FiniteBijection` has morphisms only between equal objects. -/
 lemma eq_of_hom (f : n ⟶ m) : n = m :=
   skeletal ⟨Groupoid.isoEquivHom n m |>.symm f⟩
 
-/-- The automorphism group of an object of `FiniteBijection` is the symmetric group of the
+/-- The automorphism group of an object of {name}`FiniteBijection` is the symmetric group of the
 standard finite set it stands for. -/
 @[expose, simps]
 def autMulEquiv (n : FiniteBijection) : Aut n ≃* Equiv.Perm (Fin n.len) where
@@ -142,12 +150,12 @@ lemma tensorObj_len (n m : FiniteBijection) : (n ⊗ m).len = n.len + m.len := r
 
 lemma tensorUnit_len : (𝟙_ FiniteBijection).len = 0 := rfl
 
-/-- There is at most one morphism out of the tensor unit `mk 0`, the empty bijection. In
+/-- There is at most one morphism out of the tensor unit {lean}`mk 0`, the empty bijection. In
 particular the only endomorphism of the tensor unit is the identity. -/
 instance (n : FiniteBijection) : Subsingleton (𝟙_ FiniteBijection ⟶ n) :=
   ⟨fun _ _ ↦ hom_ext fun i ↦ Fin.elim0 i⟩
 
-/-- There is no morphism from the tensor unit `mk 0` to a nonempty standard finite set. -/
+/-- There is no morphism from the tensor unit {lean}`mk 0` to a nonempty standard finite set. -/
 instance (n : ℕ) : IsEmpty (𝟙_ FiniteBijection ⟶ mk (n + 1)) :=
   ⟨fun f ↦ n.succ_ne_zero (congrArg len (eq_of_hom f)).symm⟩
 
@@ -324,8 +332,8 @@ instance : MonoidalCategory FiniteBijection where
       | right i => exact i.elim0
     | right i => simp
 
-/-- The block swap `finAddFlip`, as an isomorphism `n ⊗ m ≅ m ⊗ n`. This is the braiding `β_ n m`
-of the symmetric monoidal structure on `FiniteBijection`. -/
+/-- The block swap {name}`finAddFlip`, as an isomorphism $`n \otimes m \cong m \otimes n`. This is
+the braiding {lean}`β_ n m` of the symmetric monoidal structure on {name}`FiniteBijection`. -/
 def braiding (n m : FiniteBijection) : n ⊗ m ≅ m ⊗ n := isoMk finAddFlip
 
 /- The `SymmetricCategory` instance below is built from `braiding`, so its coherence goals mention

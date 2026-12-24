@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 import Mathlib.Algebra.Module.Presentation.Basic
 import TauCeti.CategoryTheory.Preadditive.UnipotentCommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass's automorphism presentation of K₁
@@ -18,15 +21,15 @@ binary direct sum give addition, and transport along an isomorphism preserves th
 A triangular automorphism whose diagonal blocks are automorphisms has class equal to the sum of
 their classes. This gives additivity on split short exact sequences even when the automorphism
 moves a chosen complement.
-The presentation uses Mathlib’s integral module presentations, `Module.Relations`.
+The presentation uses Mathlib’s integral module presentations, {name}`Module.Relations`.
 
-* `TauCeti.BassK1.of` is the class of an automorphism.
-* `TauCeti.BassK1.lift` descends an invariant satisfying the three relations.
-* `TauCeti.BassK1.map` applies a biproduct-preserving functor to representatives.
+* {forward}`TauCeti.BassK1.of` is the class of an automorphism.
+* {forward}`TauCeti.BassK1.lift` descends an invariant satisfying the three relations.
+* {forward}`TauCeti.BassK1.map` applies a biproduct-preserving functor to representatives.
 
 ## References
 
-* C. Weibel, *The K-book*, III, Lemma 1.6 and Corollary 1.6.3, for the presentation
+* C. Weibel, _The K-book_, III, Lemma 1.6 and Corollary 1.6.3, for the presentation
   by automorphisms of finitely generated projective modules.
 -/
 
@@ -70,7 +73,7 @@ namespace BassK1
 
 variable {C}
 
-/-- The class of the automorphism `a` in the Bass group. -/
+/-- The class of the automorphism {lean}`a` in the Bass group. -/
 def of {X : C} (a : X ≅ X) : BassK1 C :=
   (relations C).toQuotient (generator C a)
 
@@ -105,7 +108,7 @@ theorem of_congr {X Y : C} {a : X ≅ X} {b : Y ≅ Y} (e : X ≅ Y)
   apply eq_neg_of_add_eq_zero_left
   simpa using (of_trans a.symm a).symm
 
-/-- The class homomorphism from the automorphism group of `X` to the Bass group. -/
+/-- The class homomorphism from the automorphism group of {lean}`X` to the Bass group. -/
 def ofAut (X : C) : Aut X →* Multiplicative (BassK1 C) where
   toFun a := Multiplicative.ofAdd (of a.asIso)
   map_one' := by simp only [Aut.one_asIso, of_refl, ofAdd_zero]
@@ -253,7 +256,7 @@ open scoped commutatorElement in
 
 /-- A block triangular automorphism whose diagonal blocks are automorphisms has class equal to the
 sum of their classes, independently of the off-diagonal morphism. The block indices here follow
-Mathlib's `Biprod.ofComponents`. -/
+Mathlib's {name}`Biprod.ofComponents`. -/
 theorem of_upperTriangular (e : X ⊞ Y ≅ X ⊞ Y) (a : X ≅ X) (b : Y ≅ Y) (r : X ⟶ Y)
     (h : e.hom = Biprod.ofComponents a.hom r 0 b.hom) : of e = of a + of b := by
   have he : e = biprod.mapIso a b ≪≫ Biprod.unipotentUpper (a.inv ≫ r) := by
@@ -261,7 +264,7 @@ theorem of_upperTriangular (e : X ⊞ Y ≅ X ⊞ Y) (a : X ≅ X) (b : Y ≅ Y)
     ext <;> simp [h, Biprod.ofComponents]
   simp [he]
 
-/-- The lower triangular block formula, with morphisms indexed as in `Biprod.ofComponents`. -/
+/-- The lower triangular block formula, with morphisms indexed as in {name}`Biprod.ofComponents`. -/
 theorem of_lowerTriangular (e : X ⊞ Y ≅ X ⊞ Y) (a : X ≅ X) (b : Y ≅ Y) (r : Y ⟶ X)
     (h : e.hom = Biprod.ofComponents a.hom 0 r b.hom) : of e = of a + of b := by
   have he : e = biprod.mapIso a b ≪≫ Biprod.unipotentLower (b.inv ≫ r) := by

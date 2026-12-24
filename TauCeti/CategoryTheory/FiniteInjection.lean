@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Logic.Embedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of finite sets and injections
@@ -14,17 +17,18 @@ public import Mathlib.Logic.Embedding.Basic
 The objects are indexed by their cardinalities, including zero. Morphisms are embeddings
 between the standard finite sets, with composition given by composition of embeddings.
 Contravariant functors to types on this category are augmented symmetric Δ-complexes
-(Chan, Galatius and Payne, §3.2), used in Tau Ceti as `TauCeti.BranchComplex`.
+(Chan, Galatius and Payne, §3.2), used in Tau Ceti as {forward}`TauCeti.BranchComplex`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The category of finite sets `Fin n` and injections `Fin m ↪ Fin n`. -/
+/-- The category of finite sets {forward_lean}`Fin n` and injections {forward_lean}`Fin m ↪ Fin n`.
+-/
 @[ext]
 structure FinInj : Type where
-  /-- Cardinality of the finite set `Fin len`. -/
+  /-- Cardinality of the finite set $`\operatorname{Fin}(\mathrm{len})`. -/
   len : ℕ
 
 instance : CategoryTheory.SmallCategory FinInj where

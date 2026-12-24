@@ -9,60 +9,68 @@ public import TauCeti.CategoryTheory.Exact.Abelian
 public import TauCeti.CategoryTheory.Exact.Functor
 public import TauCeti.CategoryTheory.GrothendieckGroup.Exact
 public import TauCeti.CategoryTheory.ObjectProperty.AdditiveFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Abelian `K₀` of an essentially small abelian category
+# Abelian $`K_0` of an essentially small abelian category
 
-The abelian Grothendieck group `TauCeti.AbelianK0 C` of an essentially small abelian category `C`
-is the free abelian group on the isomorphism classes of objects modulo the relations
-`[X₂] = [X₁] + [X₃]`, one for each short exact sequence `X₁ ⟶ X₂ ⟶ X₃`.
+The abelian Grothendieck group {forward}`TauCeti.AbelianK0` of an essentially small abelian
+category $`C` is the free abelian group on the isomorphism classes of objects modulo the relations
+$`[X_2] = [X_1] + [X_3]`, one for each short exact sequence
+$`X_1 \longrightarrow X_2 \longrightarrow X_3`.
 
-It is *not* a second presentation: it is defined as the exact `K₀` of the canonical exact
-structure `TauCeti.ExactStructure.abelian C`, whose conflations are exactly the short exact short
-complexes. The whole exact-`K₀` API therefore applies verbatim, along the identification
-`TauCeti.AbelianK0.toExactK0`; what this file adds is the same API phrased in terms of
-`CategoryTheory.ShortComplex.ShortExact` instead of conflations, functoriality under the exactness
-hypothesis appropriate to abelian categories, and the calculus of kernels and cokernels which is
-available here but not in a general exact category.
+It is _not_ a second presentation: it is defined as the exact $`K_0` of the canonical exact
+structure {name}`TauCeti.ExactStructure.abelian` of $`C`, whose conflations are exactly the short
+exact short complexes. The whole exact-$`K_0` API therefore applies verbatim, along the
+identification {forward}`TauCeti.AbelianK0.toExactK0`; what this file adds is the same API phrased
+in terms of {name}`CategoryTheory.ShortComplex.ShortExact` instead of conflations, functoriality
+under the exactness hypothesis appropriate to abelian categories, and the calculus of kernels and
+cokernels which is available here but not in a general exact category.
 
-The last point is the substance of the file. Because an abelian category factors every morphism,
-an arbitrary `f : X ⟶ Y` — with no monomorphism or epimorphism hypothesis whatsoever — satisfies
-`[X] - [Y] = [ker f] - [coker f]` in `AbelianK0 C`; see
-`TauCeti.AbelianK0.of_sub_of_eq_of_kernel_sub_of_cokernel`. The proof splits `f` through its
-coimage and its image and uses that the two agree.
+The last point is the substance of the file. Because an abelian category factors every morphism, an
+arbitrary $`f : X \longrightarrow Y` — with no monomorphism or epimorphism hypothesis whatsoever —
+satisfies $`[X] - [Y] = [\ker f] - [\operatorname{coker}(f)]` in {forward}`TauCeti.AbelianK0` of
+$`C`; see {forward}`TauCeti.AbelianK0.of_sub_of_eq_of_kernel_sub_of_cokernel`. The proof splits $`f`
+through its coimage and its image and uses that the two agree.
 
 ## Main definitions
 
-* `TauCeti.AbelianK0 C`: abelian `K₀`, with class map `TauCeti.AbelianK0.of`, defined as the exact
-  `K₀` of `TauCeti.ExactStructure.abelian C`.
-* `TauCeti.AbelianK0.toExactK0`: the identification of abelian `K₀` with that exact `K₀`, along
-  which the exact-`K₀` API transfers.
-* `TauCeti.AbelianK0.AdditiveInvariant C G`: a function on objects which is additive on short exact
-  sequences, and `TauCeti.AbelianK0.lift` the bijection between such invariants and homomorphisms
-  out of `K₀`.
-* `TauCeti.AbelianK0.map` and `TauCeti.AbelianK0.mapEquiv`: functoriality for an additive functor
-  preserving finite limits and finite colimits, and invariance under an additive equivalence.
-* `TauCeti.AbelianK0.fromSplit`: the canonical comparison out of split `K₀`.
+* {forward}`TauCeti.AbelianK0` of $`C`: abelian $`K_0`, with class map
+  {forward}`TauCeti.AbelianK0.of`, defined as the exact $`K_0` of
+  {name}`TauCeti.ExactStructure.abelian` of $`C`.
+* {forward}`TauCeti.AbelianK0.toExactK0`: the identification of abelian $`K_0` with that exact
+  $`K_0`, along which the exact-$`K_0` API transfers.
+* {forward}`TauCeti.AbelianK0.AdditiveInvariant` of $`C` and $`G`: a function on objects which is
+  additive on short exact sequences, and {forward}`TauCeti.AbelianK0.lift` the bijection between
+  such invariants and homomorphisms out of $`K_0`.
+* {forward}`TauCeti.AbelianK0.map` and {forward}`TauCeti.AbelianK0.mapEquiv`: functoriality for an
+  additive functor preserving finite limits and finite colimits, and invariance under an additive
+  equivalence.
+* {forward}`TauCeti.AbelianK0.fromSplit`: the canonical comparison out of split $`K_0`.
 
 ## Main results
 
-* `TauCeti.AbelianK0.of_shortExact`: the defining relation, with
-  `TauCeti.AbelianK0.of_eq_add_of_cokernel` and `TauCeti.AbelianK0.of_eq_of_kernel_add` its
-  consequences for a monomorphism and for an epimorphism.
-* `TauCeti.AbelianK0.of_sub_of_eq_of_kernel_sub_of_cokernel`: for *every* morphism `f : X ⟶ Y`,
-  `[X] - [Y] = [ker f] - [coker f]`.
-* `TauCeti.AbelianK0.lift`: the universal property. Invariants additive on short exact
-  sequences correspond bijectively to homomorphisms `AbelianK0 C →+ G`.
-* `TauCeti.AbelianK0.map_comp_fromSplit`: naturality of the comparison out of split `K₀` in an
-  exact functor.
+* {forward}`TauCeti.AbelianK0.of_shortExact`: the defining relation, with
+  {forward}`TauCeti.AbelianK0.of_eq_add_of_cokernel` and
+  {forward}`TauCeti.AbelianK0.of_eq_of_kernel_add` its consequences for a monomorphism and for an
+  epimorphism.
+* {forward}`TauCeti.AbelianK0.of_sub_of_eq_of_kernel_sub_of_cokernel`: for _every_ morphism
+  $`f : X \longrightarrow Y`, $`[X] - [Y] = [\ker f] - [\operatorname{coker}(f)]`.
+* {forward}`TauCeti.AbelianK0.lift`: the universal property. Invariants additive on short exact
+  sequences correspond bijectively to additive group homomorphisms from
+  {forward}`TauCeti.AbelianK0` of $`C` to $`G`.
+* {forward}`TauCeti.AbelianK0.map_comp_fromSplit`: naturality of the comparison out of split $`K_0`
+  in an exact functor.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Section 6.1.2, where `K₀` of an abelian category and its universal property for invariants
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Section 6.1.2, where $`K_0` of an abelian category and its universal property for invariants
   additive on short exact sequences are stated.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69, Section 13.2,
-  for the canonical exact structure whose exact `K₀` this is.
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69, Section 13.2,
+  for the canonical exact structure whose exact $`K_0` this is.
 -/
 
 public section
@@ -76,8 +84,9 @@ universe w w' w'' v v' v'' u u' u''
 variable (C : Type u) [Category.{v} C] [Abelian C] [EssentiallySmall.{w} C]
 
 /-- The Grothendieck group of an essentially small abelian category: the free abelian group on the
-isomorphism classes of objects, modulo `[X₂] = [X₁] + [X₃]` for every short exact sequence
-`X₁ ⟶ X₂ ⟶ X₃`. It is the exact `K₀` of the canonical exact structure. -/
+isomorphism classes of objects, modulo $`[X_2] = [X_1] + [X_3]` for every short exact sequence
+$`X_1 \longrightarrow X_2 \longrightarrow X_3`. It is the exact $`K_0` of the canonical exact
+structure. -/
 def AbelianK0 : Type w := ExactK0 (ExactStructure.abelian C)
 
 noncomputable instance : AddCommGroup (AbelianK0 C) :=
@@ -85,14 +94,14 @@ noncomputable instance : AddCommGroup (AbelianK0 C) :=
 
 namespace AbelianK0
 
-/-- Abelian `K₀` is the exact `K₀` of the canonical exact structure, by definition. This
-identification is the bridge along which the exact-`K₀` API applies to abelian `K₀`. -/
+/-- Abelian $`K_0` is the exact $`K_0` of the canonical exact structure, by definition. This
+identification is the bridge along which the exact-$`K_0` API applies to abelian $`K_0`. -/
 noncomputable def toExactK0 : AbelianK0 C ≃+ ExactK0 (ExactStructure.abelian C) :=
   AddEquiv.refl _
 
 variable {C}
 
-/-- The class of an object in abelian `K₀`. -/
+/-- The class of an object in abelian $`K_0`. -/
 noncomputable def of (X : C) : AbelianK0 C := ExactK0.of X
 
 @[simp]
@@ -105,13 +114,13 @@ lemma toExactK0_symm_of (X : C) :
 lemma of_congr {X Y : C} (e : X ≅ Y) : (of X : AbelianK0 C) = of Y :=
   ExactK0.of_congr e
 
-/-- **The defining relation of abelian `K₀`**: the class of the middle term of a short exact
+/-- *The defining relation of abelian $`K_0`*: the class of the middle term of a short exact
 sequence is the sum of the classes of its outer terms. -/
 theorem of_shortExact {S : ShortComplex C} (hS : S.ShortExact) :
     (of S.X₂ : AbelianK0 C) = of S.X₁ + of S.X₃ :=
   ExactK0.of_conflation ((ExactStructure.abelian_conflation S).mpr hS)
 
-/-- The defining relation of abelian `K₀`, stated for a short exact sequence presented by its two
+/-- The defining relation of abelian $`K_0`, stated for a short exact sequence presented by its two
 maps. -/
 theorem of_eq_add_of_shortExact {X Y Z : C} {i : X ⟶ Y} {p : Y ⟶ Z} (zero : i ≫ p = 0)
     (hS : (ShortComplex.mk i p zero).ShortExact) : (of Y : AbelianK0 C) = of X + of Z :=
@@ -139,11 +148,12 @@ theorem of_eq_zero_of_isZero {X : C} (hX : IsZero X) : (of X : AbelianK0 C) = 0 
 theorem of_zero : (of (0 : C) : AbelianK0 C) = 0 :=
   ExactK0.of_zero
 
-/-- The image of the class map generates abelian `K₀`. -/
+/-- The image of the class map generates abelian $`K_0`. -/
 theorem closure_range_of : AddSubgroup.closure (Set.range (of : C → AbelianK0 C)) = ⊤ :=
   ExactK0.closure_range_of
 
-/-- Induction on the classes of objects of `C`: no skeleton representative is ever mentioned. -/
+/-- Induction on the classes of objects of {lean}`C`: no skeleton representative is ever mentioned.
+-/
 @[elab_as_elim]
 theorem induction_on {motive : AbelianK0 C → Prop} (x : AbelianK0 C) (zero : motive 0)
     (of : ∀ X : C, motive (AbelianK0.of X)) (add : ∀ a b, motive a → motive b → motive (a + b))
@@ -154,20 +164,20 @@ section HomExt
 
 variable {G : Type*} [AddMonoid G]
 
-/-- Two homomorphisms out of abelian `K₀` agreeing on the classes of objects are equal. -/
+/-- Two homomorphisms out of abelian $`K_0` agreeing on the classes of objects are equal. -/
 @[ext]
 theorem hom_ext {f g : AbelianK0 C →+ G} (h : ∀ X : C, f (of X) = g (of X)) : f = g :=
   ExactK0.hom_ext h
 
 end HomExt
 
-/-- A homomorphism into abelian `K₀` whose range contains the class of every object is
+/-- A homomorphism into abelian $`K_0` whose range contains the class of every object is
 surjective. -/
 theorem surjective_of_forall_of_mem_range {G : Type*} [AddGroup G] {f : G →+ AbelianK0 C}
     (h : ∀ X : C, of X ∈ f.range) : Function.Surjective f :=
   ExactK0.surjective_of_forall_of_mem_range h
 
-/-- An additive map out of abelian `K₀` is additive on short exact sequences. -/
+/-- An additive map out of abelian $`K_0` is additive on short exact sequences. -/
 theorem map_of_shortExact {G : Type*} [AddZero G] (f : AbelianK0 C →+ G) {S : ShortComplex C}
     (hS : S.ShortExact) : f (of S.X₂) = f (of S.X₁) + f (of S.X₃) := by
   rw [of_shortExact hS, map_add]
@@ -178,34 +188,36 @@ section KernelCokernel
 
 variable {X Y Z : C}
 
-/-- A monomorphism `i : X ⟶ Y` gives `[Y] = [X] + [coker i]`. -/
+/-- A monomorphism $`i : X \longrightarrow Y` gives $`[Y] = [X] + [\operatorname{coker}(i)]`. -/
 theorem of_eq_add_of_cokernel (i : X ⟶ Y) [Mono i] :
     (of Y : AbelianK0 C) = of X + of (cokernel i) :=
   ExactK0.of_conflation (ExactStructure.abelian_conflation_of_mono i)
 
-/-- An epimorphism `p : Y ⟶ Z` gives `[Y] = [ker p] + [Z]`. -/
+/-- An epimorphism $`p : Y \longrightarrow Z` gives $`[Y] = [\ker p] + [Z]`. -/
 theorem of_eq_of_kernel_add (p : Y ⟶ Z) [Epi p] :
     (of Y : AbelianK0 C) = of (kernel p) + of Z :=
   ExactK0.of_conflation (ExactStructure.abelian_conflation_of_epi p)
 
-/-- The class of the coimage of a morphism: `[X] = [ker f] + [coim f]`, because `X` surjects onto
-its coimage with kernel `ker f`. -/
+/-- The class of the coimage of a morphism: $`[X] = [\ker f] + [\operatorname{coim}(f)]`, because
+{lean}`X` surjects onto its coimage with kernel $`\ker f`. -/
 theorem of_eq_of_kernel_add_of_coimage (f : X ⟶ Y) :
     (of X : AbelianK0 C) = of (kernel f) + of (Abelian.coimage f) :=
   of_eq_add_of_cokernel (kernel.ι f)
 
-/-- The class of the image of a morphism: `[Y] = [im f] + [coker f]`, because the image of `f` is
-the kernel of the cokernel projection of `f`. -/
+/-- The class of the image of a morphism:
+$`[Y] = [\operatorname{im} f] + [\operatorname{coker}(f)]`, because the image of {lean}`f` is the
+kernel of the cokernel projection of {lean}`f`. -/
 theorem of_eq_of_image_add_of_cokernel (f : X ⟶ Y) :
     (of Y : AbelianK0 C) = of (Abelian.image f) + of (cokernel f) :=
   of_eq_of_kernel_add (cokernel.π f)
 
-/-- **The kernel–cokernel identity in abelian `K₀`**: an arbitrary morphism `f : X ⟶ Y`, with no
-monomorphism or epimorphism hypothesis, satisfies `[X] - [Y] = [ker f] - [coker f]`.
+/-- *The kernel–cokernel identity in abelian $`K_0`*: an arbitrary morphism
+$`f : X \longrightarrow Y`, with no monomorphism or epimorphism hypothesis, satisfies
+$`[X] - [Y] = [\ker f] - [\operatorname{coker}(f)]`.
 
-The two sides measure the same defect: `X` and `Y` differ, in `K₀`, only through the kernel and
-cokernel of `f`, because `f` factors as an epimorphism onto its coimage followed by a
-monomorphism out of its image, and coimage and image agree in an abelian category. -/
+The two sides measure the same defect: {lean}`X` and {lean}`Y` differ, in $`K_0`, only through the
+kernel and cokernel of {lean}`f`, because {lean}`f` factors as an epimorphism onto its coimage
+followed by a monomorphism out of its image, and coimage and image agree in an abelian category. -/
 theorem of_sub_of_eq_of_kernel_sub_of_cokernel (f : X ⟶ Y) :
     (of X : AbelianK0 C) - of Y = of (kernel f) - of (cokernel f) := by
   rw [of_eq_of_kernel_add_of_coimage f, of_eq_of_image_add_of_cokernel f,
@@ -215,10 +227,10 @@ theorem of_sub_of_eq_of_kernel_sub_of_cokernel (f : X ⟶ Y) :
 end KernelCokernel
 
 variable (C) in
-/-- An additive invariant for abelian `K₀`: a function on objects of `C`, additive on short exact
-sequences. These are exactly the data that factor through `TauCeti.AbelianK0 C`; see
-`TauCeti.AbelianK0.lift`. It is then constant on isomorphism classes
-(`TauCeti.AbelianK0.AdditiveInvariant.map_iso`). -/
+/-- An additive invariant for abelian $`K_0`: a function on objects of {lean}`C`, additive on short
+exact sequences. These are exactly the data that factor through {forward}`TauCeti.AbelianK0` of
+$`C`; see {forward}`TauCeti.AbelianK0.lift`. It is then constant on isomorphism classes
+({forward}`TauCeti.AbelianK0.AdditiveInvariant.map_iso`). -/
 @[ext]
 structure AdditiveInvariant (G : Type*) [AddCommGroup G] where
   /-- The value of the invariant on an object. -/
@@ -245,20 +257,20 @@ theorem AdditiveInvariant.map_iso (a : AdditiveInvariant C G) ⦃X Y : C⦄ (e :
   a.toExact.map_iso e
 
 omit [EssentiallySmall.{w} C] in
-/-- An additive invariant for abelian `K₀` is additive on every object property `P` (in particular
-on `⊤`). -/
+/-- An additive invariant for abelian $`K_0` is additive on every object property {lean}`P` (in
+particular on {lean}`(⊤ : ObjectProperty C)`). -/
 lemma AdditiveInvariant.isAdditiveOn (a : AdditiveInvariant C G) (P : ObjectProperty C) :
     P.IsAdditiveOn a.obj :=
   (ObjectProperty.isAdditiveOn_iff P a.obj).2 fun _ hS _ _ _ ↦ a.map_shortExact hS
 
 omit [EssentiallySmall.{w} C] in
-/-- An additive invariant for abelian `K₀` vanishes on zero objects. -/
+/-- An additive invariant for abelian $`K_0` vanishes on zero objects. -/
 theorem AdditiveInvariant.obj_eq_zero_of_isZero (a : AdditiveInvariant C G) {X : C}
     (hX : IsZero X) : a.obj X = 0 :=
   (a.isAdditiveOn ⊤).eq_zero_of_isZero hX
 
-/-- **The universal property of abelian `K₀`**: invariants additive on short exact sequences with
-values in `G` correspond bijectively to additive homomorphisms `AbelianK0 C →+ G`. -/
+/-- *The universal property of abelian $`K_0`*: invariants additive on short exact sequences with
+values in {lean}`G` correspond bijectively to additive homomorphisms {lean}`AbelianK0 C →+ G`. -/
 noncomputable def lift : AdditiveInvariant C G ≃ (AbelianK0 C →+ G) where
   toFun a := ExactK0.lift a.toExact
   invFun f :=
@@ -285,7 +297,7 @@ section Functoriality
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [EssentiallySmall.{w'} D]
 variable (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
 
-/-- **Functoriality of abelian `K₀`**: an additive functor preserving finite limits and finite
+/-- *Functoriality of abelian $`K_0`*: an additive functor preserving finite limits and finite
 colimits — that is, an exact functor — induces a homomorphism of abelian Grothendieck groups.
 
 Exactness is the right hypothesis and cannot be weakened to additivity: an additive functor need
@@ -304,7 +316,7 @@ theorem map_unique (f : AbelianK0 C →+ AbelianK0 D)
   hom_ext fun X => by rw [hf, map_of]
 
 variable (C) in
-/-- The identity functor induces the identity of abelian `K₀`. -/
+/-- The identity functor induces the identity of abelian $`K_0`. -/
 @[simp]
 theorem map_id : map (𝟭 C) = AddMonoidHom.id (AbelianK0 C) :=
   hom_ext fun X => by rw [map_of, AddMonoidHom.id_apply, Functor.id_obj]
@@ -321,7 +333,7 @@ theorem map_congr {F' : C ⥤ D} [F'.Additive] [PreservesFiniteLimits F'] [Prese
     (e : F ≅ F') : map F = map F' :=
   hom_ext fun X => by rw [map_of, map_of, of_congr (e.app X)]
 
-/-- **Equivalence invariance of abelian `K₀`**: an additive equivalence of abelian categories
+/-- *Equivalence invariance of abelian $`K_0`*: an additive equivalence of abelian categories
 induces an isomorphism of abelian Grothendieck groups. No exactness hypothesis is needed, since an
 equivalence preserves all limits and colimits. -/
 noncomputable def mapEquiv (e : C ≌ D) [e.functor.Additive] : AbelianK0 C ≃+ AbelianK0 D :=
@@ -344,7 +356,7 @@ section Comparison
 
 variable (C)
 
-/-- **The canonical comparison from split `K₀` to abelian `K₀`.** It is induced by the class map,
+/-- *The canonical comparison from split $`K_0` to abelian $`K_0`.* It is induced by the class map,
 which respects the biproduct relations because the biproduct sequences are short exact. -/
 noncomputable def fromSplit : SplitK0 C →+ AbelianK0 C :=
   ExactK0.fromSplit (ExactStructure.abelian C)
@@ -353,20 +365,20 @@ noncomputable def fromSplit : SplitK0 C →+ AbelianK0 C :=
 lemma fromSplit_of (X : C) : fromSplit C (SplitK0.of X) = (of X : AbelianK0 C) :=
   ExactK0.fromSplit_of X
 
-/-- The canonical comparison out of split `K₀` is the unique homomorphism preserving the classes
+/-- The canonical comparison out of split $`K_0` is the unique homomorphism preserving the classes
 of objects. -/
 theorem fromSplit_unique (f : SplitK0 C →+ AbelianK0 C)
     (hf : ∀ X : C, f (SplitK0.of X) = (of X : AbelianK0 C)) : f = fromSplit C :=
   SplitK0.hom_ext fun X => by rw [hf, fromSplit_of]
 
-/-- The canonical comparison out of split `K₀` is surjective: abelian `K₀` is a quotient of split
-`K₀`, since imposing the short exact relations only adds relations. -/
+/-- The canonical comparison out of split $`K_0` is surjective: abelian $`K_0` is a quotient of
+split $`K_0`, since imposing the short exact relations only adds relations. -/
 theorem fromSplit_surjective : Function.Surjective (fromSplit C) :=
   ExactK0.fromSplit_surjective
 
 variable {C}
 
-/-- **Naturality of the comparison out of split `K₀`** in an exact functor. -/
+/-- *Naturality of the comparison out of split $`K_0`* in an exact functor. -/
 theorem map_comp_fromSplit {D : Type u'} [Category.{v'} D] [Abelian D] [EssentiallySmall.{w'} D]
     (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
     (map F).comp (fromSplit C) = (fromSplit D).comp (SplitK0.map F) :=

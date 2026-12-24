@@ -9,19 +9,23 @@ public import TauCeti.CategoryTheory.Monad.SimplicialResolution.Basic
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 
+set_option doc.verso true
+
 /-!
 # Augmented comonad resolutions
 
-The counit augments the simplicial resolution of any comonad to the original
-object. If the comonad comes from an adjunction, applying the right adjoint gives
-an extra degeneracy: the unit inserts an outermost layer. In particular, Mathlib's
-`SimplicialObject.Augmented.ExtraDegeneracy.homotopy` contracts the forgotten
-resolution onto its augmentation object.
+The counit augments the simplicial resolution of any comonad to the original object. If the comonad
+comes from an adjunction, applying the right adjoint gives an extra degeneracy: the unit inserts an
+outermost layer. In particular, Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopy)}`SimplicialObject.Augmented.ExtraDegeneracy.homotopy`
+contracts the forgotten resolution onto its augmentation object.
 
 ## References
 
 * The Stacks Project, Definition 92.3.1 (Tag 08PM), for the polynomial example.
-* Mathlib's `SimplicialObject.Augmented.ExtraDegeneracy` supplies the contraction API.
+* Mathlib's
+  {name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy)}`SimplicialObject.Augmented.ExtraDegeneracy`
+  supplies the contraction API.
 -/
 
 public noncomputable section

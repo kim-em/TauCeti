@@ -8,17 +8,20 @@ module
 public import TauCeti.CategoryTheory.Filtration.Basic
 public import TauCeti.CategoryTheory.Exact.ExactStructure
 import TauCeti.Data.List.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite flags with prescribed factors
 
-A flag of length `n` in `X` is a filtration indexed by `Fin (n + 1)` from zero to `X`.
-We use Mathlib’s `CategoryTheory.Filtration` for the underlying diagram and
-`CategoryTheory.Filtration.flagStep` for the successive inclusions.
-For a given exact structure, each inclusion comes with a conflation whose quotient
-satisfies the prescribed object property. Recording the quotients allows us to use
-exact categories without arbitrary cokernels and properties which distinguish
-isomorphic representatives. A repeated stage has a zero object as its quotient.
+A flag of length $`n` in $`X` is a filtration indexed by {forward_lean}`Fin (n + 1)` from zero to
+$`X`. We use Mathlib’s {name}`CategoryTheory.Filtration` for the underlying diagram and
+{name}`CategoryTheory.Filtration.flagStep` for the successive inclusions. For a given exact
+structure, each inclusion comes with a conflation whose quotient satisfies the prescribed object
+property. Recording the quotients allows us to use exact categories without arbitrary cokernels and
+properties which distinguish isomorphic representatives. A repeated stage has a zero object as its
+quotient.
 
 The ordered list of isomorphism classes of factors records more than the length. Induction
 along the flag keeps track of this list, adjoining the quotient at each conflation.
@@ -41,10 +44,10 @@ variable {C : Type*} [Category* C] {X Y : C} {n : ℕ}
 
 variable [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
 
-/-- A finite filtration of `X` with `n` successive factors satisfying `P`. -/
+/-- A finite filtration of {lean}`X` with {lean}`n` successive factors satisfying {lean}`P`. -/
 @[ext]
 structure FiniteFlag (E : ExactStructure C) (P : ObjectProperty C) (X : C) (n : ℕ) where
-  /-- The underlying filtration by monomorphisms into `X`. -/
+  /-- The underlying filtration by monomorphisms into {lean}`X`. -/
   filtration : Filtration X (Fin (n + 1))
   /-- The initial stage is zero. -/
   bottom : IsZero (filtration.obj 0)
@@ -67,8 +70,8 @@ namespace FiniteFlag
 
 variable {E : ExactStructure C} {P Q : ObjectProperty C}
 
-/-- The inclusion of stage `i + 1` followed by `d`, paired with its quotient map.
-Taking `d = 𝟙 X` records both arrows in the original ambient object. -/
+/-- The inclusion of stage $`i + 1` followed by {lean}`d`, paired with its quotient map.
+Taking {lean}`d` equal to {lean}`𝟙 X` records both arrows in the original ambient object. -/
 noncomputable def stepFan (F : FiniteFlag E P X n) (i : Fin n) {Y : C} (d : X ⟶ Y) :
     Σ B : C, BinaryFan Y B :=
   ⟨F.piece i, BinaryFan.mk (F.filtration.ι.app i.succ ≫ d) (F.π i)⟩
@@ -212,9 +215,9 @@ lemma factors_ofLE (F : FiniteFlag E P X n) (h : P ≤ Q) :
 @[simp]
 lemma stages_ofLE (F : FiniteFlag E P X n) (h : P ≤ Q) : (F.ofLE h).stages = F.stages := (rfl)
 
-/-- Transport a flag along an isomorphism of ambient objects. The stage objects, step maps
-and chosen quotients `piece` and `π` are unchanged. The stage inclusions are postcomposed with
-`e.hom`. -/
+/-- Transport a flag along an isomorphism of ambient objects. The stage objects, step maps and
+chosen quotients {name}`piece` and {name}`π` are unchanged. The stage inclusions are postcomposed
+with {lean}`e.hom`. -/
 def ofIso (F : FiniteFlag E P X n) (e : X ≅ Y) : FiniteFlag E P Y n := by
   let G : Filtration Y (Fin (n + 1)) := ⟨F.filtration.toMonoOver ⋙ MonoOver.map e.hom⟩
   have h (i : Fin n) : G.flagStep i = F.filtration.flagStep i :=

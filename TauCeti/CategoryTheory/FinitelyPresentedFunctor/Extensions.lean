@@ -9,37 +9,48 @@ public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 public import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
 public import TauCeti.CategoryTheory.FinitelyPresentedFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of finitely presented functors
 
-Let `C` be a preadditive category with finite biproducts, and let `0 ⟶ F' ⟶ F ⟶ F'' ⟶ 0` be a
-short exact sequence of functors `Cᵒᵖ ⥤ AddCommGrpCat`. If `F'` and `F''` are finitely presented,
-then so is `F` (`TauCeti.IsFinitelyPresentedFunctor.of_shortExact`). Similarly, if
-`F' ⟶ F ⟶ F'' ⟶ 0` is exact and `F'`, `F''` are finitely generated, then `F` is finitely generated
-(`TauCeti.IsFinitelyGeneratedFunctor.of_exact`). So the category `mod C` of finitely presented
-functors is closed under extensions in the category of all functors.
+Let $`C` be a preadditive category with finite biproducts, and let
+$`0 \longrightarrow F' \longrightarrow F \longrightarrow F'' \longrightarrow 0` be a short exact
+sequence of functors $`C^{\mathrm{op}} \longrightarrow \operatorname{AddCommGrpCat}`. If $`F'` and
+$`F''` are finitely presented, then so is $`F`
+({forward}`TauCeti.IsFinitelyPresentedFunctor.of_shortExact`). Similarly, if
+$`F' \longrightarrow F \longrightarrow F'' \longrightarrow 0` is exact and $`F'`, $`F''` are
+finitely generated, then $`F` is finitely generated
+({forward}`TauCeti.IsFinitelyGeneratedFunctor.of_exact`). So the category $`\operatorname{mod}(C)`
+of finitely presented functors is closed under extensions in the category of all functors.
 
-The proof is the horseshoe argument. The functor `F` is additive
-(`CategoryTheory.ShortComplex.Exact.additive_X₂`). If `F'` and `F''` are presented by `f' : X' ⟶ Y'`
-and `f'' : X'' ⟶ Y''`, lift the projection `(-, Y'') ⟶ F''` to `s : (-, Y'') ⟶ F`, which is possible
-because `F` is additive (`CategoryTheory.exists_comp_eq_preadditiveYoneda_obj_of_epi`). Then
-`(-, f'') ≫ s` factors through `F'`, hence through `(-, w)` for some `w : X'' ⟶ Y'`, and `F` is
-presented by `(-, Y' ⊞ Y'') ⟶ F` and the morphism `X' ⊞ X'' ⟶ Y' ⊞ Y''` with matrix
-`[[f', -w], [0, f'']]`.
+The proof is the horseshoe argument. The functor $`F` is additive
+({name}`CategoryTheory.ShortComplex.Exact.additive_X₂`). If $`F'` and $`F''` are presented by
+$`f' : X' \longrightarrow Y'` and $`f'' : X'' \longrightarrow Y''`, lift the projection
+$`(-, Y'') \longrightarrow F''` to $`s : (-, Y'') \longrightarrow F`, which is possible because $`F`
+is additive ({name}`CategoryTheory.exists_comp_eq_preadditiveYoneda_obj_of_epi`). Then
+$`(-, f'') \gg s` factors through $`F'`, hence through $`(-, w)` for some
+$`w : X'' \longrightarrow Y'`, and $`F` is presented by $`(-, Y' \boxplus Y'') \longrightarrow F`
+and the morphism $`X' \boxplus X'' \longrightarrow Y' \boxplus Y''` with matrix
+$`[[f', -w], [0, f'']]`.
 
 ## Main declarations
 
-* `TauCeti.epi_preadditiveYoneda_biprod`: the epimorphism `(-, Y' ⊞ Y'') ⟶ F` built from
-  epimorphisms onto the outer terms of an exact sequence.
-* `TauCeti.IsFinitelyGeneratedFunctor.of_exact`: an extension of finitely generated functors is
-  finitely generated.
-* `TauCeti.IsFinitelyPresentedFunctor.of_shortExact`: an extension of finitely presented functors
-  is finitely presented, which gives Mathlib's `ObjectProperty.IsClosedUnderExtensions` for `mod C`.
+* {forward}`TauCeti.epi_preadditiveYoneda_biprod`: the epimorphism
+  $`(-, Y' \boxplus Y'') \longrightarrow F` built from epimorphisms onto the outer terms of an exact
+  sequence.
+* {forward}`TauCeti.IsFinitelyGeneratedFunctor.of_exact`: an extension of finitely generated
+  functors is finitely generated.
+* {forward}`TauCeti.IsFinitelyPresentedFunctor.of_shortExact`: an extension of finitely presented
+  functors is finitely presented, which gives Mathlib's
+  {name (full := CategoryTheory.ObjectProperty.IsClosedUnderExtensions)}`ObjectProperty.IsClosedUnderExtensions`
+  for $`\operatorname{mod}(C)`.
 
 ## References
 
-* M. Auslander, *Coherent functors*, Proceedings of the Conference on Categorical Algebra
+* M. Auslander, _Coherent functors_, Proceedings of the Conference on Categorical Algebra
   (La Jolla, 1965), Springer, 1966, 189-231.
 -/
 
@@ -56,8 +67,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-/-- The morphism `(-, Y' ⊞ Y'') ⟶ F` restricting to `p ≫ f` and to `s` on the two summands sends
-`y` to `f (p (y ≫ fst)) + s (y ≫ snd)`. -/
+/-- The morphism $`(-, Y' \boxplus Y'') \longrightarrow F` restricting to $`p \gg f` and to
+{lean}`s` on the two summands sends {lean}`y` to
+$`f(p(y \gg \operatorname{fst})) + s(y \gg \operatorname{snd})`. -/
 private theorem biprod_comp_add_app_apply {Y' Y'' : C} {F' F : Cᵒᵖ ⥤ AddCommGrpCat.{v}}
     (p : preadditiveYoneda.obj Y' ⟶ F') (f : F' ⟶ F) (s : preadditiveYoneda.obj Y'' ⟶ F) (Z : Cᵒᵖ)
     (y : Z.unop ⟶ Y' ⊞ Y'') :
@@ -66,9 +78,10 @@ private theorem biprod_comp_add_app_apply {Y' Y'' : C} {F' F : Cᵒᵖ ⥤ AddCo
       f.app Z (p.app Z (y ≫ biprod.fst)) + s.app Z (y ≫ biprod.snd) :=
   rfl
 
-/-- In an exact sequence `F' ⟶ F ⟶ F''`, an epimorphism `p : (-, Y') ⟶ F'` together with a
-morphism `s : (-, Y'') ⟶ F` whose composite to `F''` is an epimorphism give an epimorphism
-`(-, Y' ⊞ Y'') ⟶ F`, restricting to `p ≫ f` and to `s` on the two summands. -/
+/-- In an exact sequence $`F' \longrightarrow F \longrightarrow F''`, an epimorphism
+$`p : (-, Y') \longrightarrow F'` together with a morphism $`s : (-, Y'') \longrightarrow F` whose
+composite to $`F''` is an epimorphism give an epimorphism $`(-, Y' \boxplus Y'') \longrightarrow F`,
+restricting to $`p \gg f` and to {lean}`s` on the two summands. -/
 theorem epi_preadditiveYoneda_biprod (hS : S.Exact) {Y' Y'' : C}
     (p : preadditiveYoneda.obj Y' ⟶ S.X₁) [Epi p] (s : preadditiveYoneda.obj Y'' ⟶ S.X₂)
     [Epi (s ≫ S.g)] :
@@ -91,8 +104,9 @@ theorem epi_preadditiveYoneda_biprod (hS : S.Exact) {Y' Y'' : C}
   rw [biprod.lift_fst, biprod.lift_snd]
   exact eq_sub_iff_add_eq.1 hy
 
-/-- The functor `F` in an exact sequence `F' ⟶ F ⟶ F'' ⟶ 0` with `F'` and `F''` finitely generated
-is finitely generated. -/
+/-- The functor $`F` in an exact sequence
+$`F' \longrightarrow F \longrightarrow F'' \longrightarrow 0` with $`F'` and $`F''` finitely
+generated is finitely generated. -/
 theorem IsFinitelyGeneratedFunctor.of_exact (hS : S.Exact) [Epi S.g]
     (h₁ : IsFinitelyGeneratedFunctor S.X₁) (h₃ : IsFinitelyGeneratedFunctor S.X₃) :
     IsFinitelyGeneratedFunctor S.X₂ := by
@@ -106,9 +120,10 @@ theorem IsFinitelyGeneratedFunctor.of_exact (hS : S.Exact) [Epi S.g]
   exact (isFinitelyGeneratedFunctor_iff_exists_single _).2
     ⟨Y' ⊞ Y'', _, epi_preadditiveYoneda_biprod hS p' s⟩
 
-/-- Exactness at `(-, Y' ⊞ Y'')` of the horseshoe presentation of `F`: given presentations of `F'`
-and `F''` by `f'` and `f''`, a lift `s` of `p''` to `F`, and `w` with `(-, w) ≫ p' ≫ S.f` equal to
-`(-, f'') ≫ s`, the morphism with matrix `[[f', -w], [0, f'']]` presents `F`. -/
+/-- Exactness at $`(-, Y' \boxplus Y'')` of the horseshoe presentation of $`F`: given presentations
+of $`F'` and $`F''` by {lean}`f'` and {lean}`f''`, a lift {lean}`s` of {lean}`p''` to $`F`, and
+{lean}`w` with {lean}`preadditiveYoneda.map w ≫ p' ≫ S.f` equal to $`(-, f'') \gg s`, the morphism
+with matrix $`[[f', -w], [0, f'']]` presents $`F`. -/
 private theorem exact_horseshoe [Mono S.f] {X' Y' X'' Y'' : C} {f' : X' ⟶ Y'} {f'' : X'' ⟶ Y''}
     {w : X'' ⟶ Y'} {p' : preadditiveYoneda.obj Y' ⟶ S.X₁} {p'' : preadditiveYoneda.obj Y'' ⟶ S.X₃}
     {s : preadditiveYoneda.obj Y'' ⟶ S.X₂} {hfp' : preadditiveYoneda.map f' ≫ p' = 0}
@@ -151,8 +166,9 @@ private theorem exact_horseshoe [Mono S.f] {X' Y' X'' Y'' : C} {f' : X' ⟶ Y'} 
   refine ⟨biprod.lift d c, biprod.hom_ext _ _ ?_ ?_⟩ <;>
     simp [Preadditive.comp_sub, hd, hc]
 
-/-- The functor `F` in a short exact sequence `0 ⟶ F' ⟶ F ⟶ F'' ⟶ 0` with `F'` and `F''` finitely
-presented is finitely presented. -/
+/-- The functor $`F` in a short exact sequence
+$`0 \longrightarrow F' \longrightarrow F \longrightarrow F'' \longrightarrow 0` with $`F'` and
+$`F''` finitely presented is finitely presented. -/
 theorem IsFinitelyPresentedFunctor.of_shortExact (hS : S.ShortExact)
     (h₁ : IsFinitelyPresentedFunctor S.X₁) (h₃ : IsFinitelyPresentedFunctor S.X₃) :
     IsFinitelyPresentedFunctor S.X₂ := by
@@ -190,7 +206,8 @@ theorem IsFinitelyPresentedFunctor.of_shortExact (hS : S.ShortExact)
   exact (isFinitelyPresentedFunctor_iff_exists_single _).2 ⟨X' ⊞ X'', Y' ⊞ Y'', g, P, hP,
     epi_preadditiveYoneda_biprod hS.exact p' s, exact_horseshoe hE' hE'' hs hwf hP⟩
 
-/-- `mod C` is closed under extensions in the category of all functors `Cᵒᵖ ⥤ AddCommGrpCat`. -/
+/-- $`\operatorname{mod}(C)` is closed under extensions in the category of all functors
+{lean}`Cᵒᵖ ⥤ AddCommGrpCat`. -/
 instance : (isFinitelyPresentedFunctor C).IsClosedUnderExtensions where
   prop_X₂_of_shortExact hS h₁ h₃ := IsFinitelyPresentedFunctor.of_shortExact hS h₁ h₃
 

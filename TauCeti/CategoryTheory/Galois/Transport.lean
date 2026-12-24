@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
 public import TauCeti.CategoryTheory.Galois.Connected
 
+set_option doc.verso true
+
 /-!
 # Transporting the Galois-category axioms along an equivalence
 
@@ -16,7 +18,7 @@ transfer along an equivalence. Mathlib states the axioms (SGA1's (G1)–(G3), an
 fibre functor) in terms of limits, colimits and monomorphisms, all of which are preserved and
 reflected by an equivalence, but it does not record the transfer. This file does.
 
-The point of the transfer is that a category one wants to *recognise* as Galois is usually not
+The point of the transfer is that a category one wants to _recognise_ as Galois is usually not
 presented as one. The finite covering spaces of a nice base, for instance, are only known to
 satisfy the axioms because they are equivalent to the finite `π₁`-sets, which Mathlib proves are
 a `GaloisCategory` in `Mathlib/CategoryTheory/Galois/Examples.lean`; transporting is much cheaper
@@ -46,7 +48,7 @@ preimage under `e.functor` of `e.counit.app Z ≫ u`; taking the preimage rather
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra, *Galois theory for schemes*, Definition 3.1.
+* H. W. Lenstra, _Galois theory for schemes_, Definition 3.1.
 -/
 
 public section
@@ -59,10 +61,11 @@ open CategoryTheory Limits Functor PreGaloisCategory
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
-/-- **A category equivalent to a pre-Galois category is a pre-Galois category.**
+/-- *A category equivalent to a pre-Galois category is a pre-Galois category.*
 
 The finite limits and colimits required by (G1) and (G2) transport along the equivalence, and a
-monomorphism is a direct summand in `C` exactly when its image is one in `D`, which is (G3). -/
+monomorphism is a direct summand in {lean}`C` exactly when its image is one in {lean}`D`, which is
+(G3). -/
 theorem preGaloisCategory_of_equivalence (e : C ≌ D) [PreGaloisCategory D] :
     PreGaloisCategory C where
   hasTerminal := Adjunction.hasLimitsOfShape_of_equivalence e.functor
@@ -79,10 +82,10 @@ theorem preGaloisCategory_of_equivalence (e : C ≌ D) [PreGaloisCategory D] :
     exact BinaryCofan.isColimitCompRightIso (BinaryCofan.mk (e.functor.map i) u)
       (e.counitIso.hom.app Z) hZ
 
-/-- **A fibre functor stays a fibre functor after composing with an equivalence.**
+/-- *A fibre functor stays a fibre functor after composing with an equivalence.*
 
 An equivalence preserves all limits and colimits and reflects isomorphisms, so each of (G4)–(G6)
-for `F` gives the same axiom for `e.functor ⋙ F`. -/
+for {lean}`F` gives the same axiom for {lean}`e.functor ⋙ F`. -/
 theorem fiberFunctor_comp_of_equivalence (e : C ≌ D) [PreGaloisCategory C] [PreGaloisCategory D]
     (F : D ⥤ FintypeCat.{w}) [FiberFunctor F] : FiberFunctor (e.functor ⋙ F) where
   preservesFiniteCoproducts := ⟨fun _ => inferInstance⟩
@@ -98,12 +101,13 @@ theorem _root_.CategoryTheory.PreGaloisCategory.FiberFunctor.of_iso [PreGaloisCa
   preservesQuotientsByFiniteGroups _ _ _ := preservesColimitsOfShape_of_natIso e
   reflectsIsos := reflectsIsomorphisms_of_iso e
 
-/-- **A category equivalent to a Galois category is a Galois category.**
+/-- *A category equivalent to a Galois category is a Galois category.*
 
-Unlike `preGaloisCategory_of_equivalence` and `fiberFunctor_comp_of_equivalence`, this fixes the
-morphism universe of `D` to that of `C`. Mathlib's `GaloisCategory D` asks for a fibre functor
-into `FintypeCat.{v₂}`, while `GaloisCategory C` asks for one into `FintypeCat.{v₁}`, and there
-is no universe-lowering functor between the two to bridge the gap. -/
+Unlike {name}`preGaloisCategory_of_equivalence` and {name}`fiberFunctor_comp_of_equivalence`, this
+fixes the morphism universe of {lean}`D` to that of {lean}`C`. Mathlib's {lean}`GaloisCategory D`
+asks for a fibre functor into {lean}`FintypeCat.{v₂}`, while {lean}`GaloisCategory C` asks for one
+into {lean}`FintypeCat.{v₁}`, and there is no universe-lowering functor between the two to bridge
+the gap. -/
 theorem galoisCategory_of_equivalence {D : Type u₂} [Category.{v₁} D] (e : C ≌ D)
     [GaloisCategory D] : GaloisCategory C where
   toPreGaloisCategory := preGaloisCategory_of_equivalence e
@@ -134,8 +138,8 @@ theorem _root_.CategoryTheory.Functor.isNaturalSMul_comp
     change F.map (K.map f) (g • x) = g • F.map (K.map f) x
     exact IsNaturalSMul.naturality g (K.map f) x
 
-/-- **A fundamental group of a fibre functor remains a fundamental group after transport along
-an equivalence of its source category.**
+/-- *A fundamental group of a fibre functor remains a fundamental group after transport along
+an equivalence of its source category.*
 
 The action on each transported fibre is the original action on the corresponding object. -/
 theorem _root_.CategoryTheory.Functor.isFundamentalGroup_comp [K.IsEquivalence]
@@ -183,8 +187,8 @@ namespace CategoryTheory.Iso
 
 open PreGaloisCategory
 
-/-- **A fundamental group of a fibre functor is a fundamental group of every naturally isomorphic
-functor**, for any action on the new fibres that the isomorphism intertwines with the original
+/-- *A fundamental group of a fibre functor is a fundamental group of every naturally isomorphic
+functor*, for any action on the new fibres that the isomorphism intertwines with the original
 one. -/
 theorem isFundamentalGroup {C : Type u₁} [Category.{v₁} C] [GaloisCategory C]
     {F F' : C ⥤ FintypeCat.{w}} {G : Type*} [Group G] [∀ X, MulAction G (F.obj X)]

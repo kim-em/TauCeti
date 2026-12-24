@@ -7,20 +7,25 @@ module
 
 public import TauCeti.CategoryTheory.Linear.DeligneProduct.Basic
 public import Mathlib.CategoryTheory.Preadditive.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Currying contravariant additive functors on a tensor category
 
-Restricting an additive functor on the opposite of `LinearTensor ℤ C D` to each
-variable gives an additive functor from `Cᵒᵖ` to additive functors on `Dᵒᵖ`.
-This restriction is an equivalence. In particular, it describes bimodules as
-additive functors valued in a category of modules. The inverse is the extension
-given by `LinearTensor.lift`, and `LinearTensor.naturality_of_tmul` extends natural
-transformations from the two slices.
+Restricting an additive functor on the opposite of
+{forward_lean (ns := TauCeti.LinearTensor)}`LinearTensor ℤ C D` to each variable gives an additive
+functor from $`C^{\mathrm{op}}` to additive functors on $`D^{\mathrm{op}}`. This restriction is an
+equivalence. In particular, it describes bimodules as additive functors valued in a category of
+modules. The inverse is the extension given by
+{name (full := TauCeti.LinearTensor.lift)}`LinearTensor.lift`, and
+{name (full := TauCeti.LinearTensor.naturality_of_tmul)}`LinearTensor.naturality_of_tmul` extends
+natural transformations from the two slices.
 
-See B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §2, pp. 13–14,
+See B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §2, pp. 13–14,
 for the covariant formulation of the additive currying isomorphism.
-<https://doi.org/10.1016/0001-8708(72)90002-3>
+{url}`https://doi.org/10.1016/0001-8708(72)90002-3`
 -/
 
 public section
@@ -113,7 +118,7 @@ private def fullyFaithfulCurryLeft : (curryLeft C D E).FullyFaithful where
     rfl
 
 /-- Reverse the arrows in both variables of a curried contravariant functor so
-that the linear tensor universal property can be applied with target `Eᵒᵖ`. -/
+that the linear tensor universal property can be applied with target $`E^{\mathrm{op}}`. -/
 private def rightOpBifunctor (F : Cᵒᵖ ⥤+ (Dᵒᵖ ⥤+ E)) : C ⥤ D ⥤ Eᵒᵖ where
   obj X := (F.obj.obj (op X)).obj.rightOp
   map f := (F.obj.map f.op).hom.rightOp
@@ -199,7 +204,7 @@ theorem uncurryLeft_obj_obj (F : Cᵒᵖ ⥤+ (Dᵒᵖ ⥤+ E)) (P : LinearTenso
   (rfl)
 
 /-- The uncurried action on a pure tensor composes the two slice actions in reverse
-order, with the endpoints identified by `uncurryLeft_obj_obj`. -/
+order, with the endpoints identified by {name}`uncurryLeft_obj_obj`. -/
 @[simp]
 theorem uncurryLeft_obj_map_tmul (F : Cᵒᵖ ⥤+ (Dᵒᵖ ⥤+ E))
     {X X' : C} {Y Y' : D} (f : X ⟶ X') (g : Y ⟶ Y') :

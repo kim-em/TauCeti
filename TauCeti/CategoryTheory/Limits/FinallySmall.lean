@@ -7,12 +7,16 @@ module
 
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Limits.FinallySmall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Initial smallness of categories of elements
 
-This file records that initial smallness of the category of elements `G.Elements` of a functor
-`G : C ⥤ Type w'` is invariant under natural isomorphism (`initiallySmall_elements_of_iso`).
+This file records that initial smallness of the category of elements $`\operatorname{Elements}(G)`
+of a functor $`G` from $`C` to $`\operatorname{Type}\ w'` is invariant under natural isomorphism
+({forward (full := CategoryTheory.initiallySmall_elements_of_iso)}`initiallySmall_elements_of_iso`).
 -/
 
 public section
@@ -21,8 +25,8 @@ universe w w'
 
 namespace CategoryTheory
 
-/-- If `G₁ ≅ G₂` is a natural isomorphism of functors to types, then `G₁.Elements` inherits
-`InitiallySmall` from `G₂.Elements`. -/
+/-- If $`G_1 \cong G_2` is a natural isomorphism of functors to types, then {lean}`G₁.Elements`
+inherits {name}`InitiallySmall` from {lean}`G₂.Elements`. -/
 lemma initiallySmall_elements_of_iso {C : Type*} [Category* C] {G₁ G₂ : C ⥤ Type w'}
     (e : G₁ ≅ G₂) [InitiallySmall.{w} G₂.Elements] :
     InitiallySmall.{w} G₁.Elements :=

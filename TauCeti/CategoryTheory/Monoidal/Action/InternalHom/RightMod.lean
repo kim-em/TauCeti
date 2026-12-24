@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.CategoryTheory.Monoidal.Opposite.Mon
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.End
 
+set_option doc.verso true
+
 /-!
 # The represented internal-Hom right-module functor
 
@@ -19,7 +21,7 @@ Public projection lemmas describe its underlying objects, morphisms and forgetfu
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §7.9, Exercise 7.9.9 and equation (7.31).
 -/
 

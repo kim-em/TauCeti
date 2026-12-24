@@ -13,61 +13,67 @@ public import TauCeti.Algebra.BigOperators.AlternatingSum
 public import TauCeti.CategoryTheory.GrothendieckGroup.Split
 public import Mathlib.Order.Interval.Finset.SuccPred
 public import Mathlib.Order.SuccPred.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler characteristic of a bounded complex in split `K₀`
+# The Euler characteristic of a bounded complex in split $`K_0`
 
-For a cochain complex `K` over a category `C` with zero morphisms and binary biproducts, and a
-biproduct-additive invariant `v`, the alternating sum
+For a cochain complex $`K` over a category $`C` with zero morphisms and binary biproducts, and a
+biproduct-additive invariant $`v`, the alternating sum
 
-```text
+```
 ∑ n ∈ s, (-1)ⁿ v(Kⁿ)
 ```
 
-over a finite set `s` of degrees is the **Euler characteristic** of `K` relative to `v`. When `v`
-is the class map of split `K₀`, this is `TauCeti.SplitK0.eulerChar K s`. As in the abelian case
-(`TauCeti.AbelianK0.eulerChar`), the summation range is data: no `finsum` is used, and what
-boundedness buys is that every range containing the support of `K` gives the same value.
+over a finite set $`s` of degrees is the *Euler characteristic* of $`K` relative to $`v`. When $`v`
+is the class map of split $`K_0`, this is {forward}`TauCeti.SplitK0.eulerChar` of $`K` over $`s`. As
+in the abelian case
+({name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.EulerCharacteristic")}`TauCeti.AbelianK0.eulerChar`),
+the summation range is data: no {name}`finsum` is used, and what boundedness buys is that every
+range containing the support of $`K` gives the same value.
 
-When `C` is additive, the main theorem is **homotopy invariance**: the Euler characteristic of a
+When $`C` is additive, the main theorem is *homotopy invariance*: the Euler characteristic of a
 bounded complex depends only on its homotopy type. Its heart is the vanishing on contractible
 complexes, which is the statement that the even and the odd parts of a contractible bounded
 complex are isomorphic
-(`Homotopy.biproductEvenIsoBiproductOdd`). Homotopy invariance follows from it through the
+({name}`Homotopy.biproductEvenIsoBiproductOdd`). Homotopy invariance follows from it through the
 mapping cone: the cone of a homotopy equivalence is contractible, and its terms are the biproducts
-`Kⁿ⁺¹ ⊞ Lⁿ`, so its Euler characteristic is `χ(L) - χ(K)`.
+$`K^{n+1} \boxplus L^n`, so its Euler characteristic is $`\chi(L) - \chi(K)`.
 
-These are the ingredients of the standard comparison between split `K₀` of an additive category
-and the triangulated `K₀` of its bounded homotopy category, which sends a bounded complex to the
+These are the ingredients of the standard comparison between split $`K_0` of an additive category
+and the triangulated $`K_0` of its bounded homotopy category, which sends a bounded complex to the
 alternating sum of the classes of its terms: homotopy invariance makes that assignment well
 defined on the objects of the homotopy category, and the mapping-cone formula makes it additive
 on distinguished triangles. The comparison itself is proved in
-`TauCeti.CategoryTheory.GrothendieckGroup.BoundedHomotopy.Basic`.
+{module -checked}`TauCeti.CategoryTheory.GrothendieckGroup.BoundedHomotopy.Basic`.
 
 ## Main definitions
 
-* `TauCeti.SplitK0.eulerChar`: the alternating class `∑ n ∈ s, (-1)ⁿ [Kⁿ]` in split `K₀` of the
-  terms of a cochain complex over a finite set of degrees.
+* {forward}`TauCeti.SplitK0.eulerChar`: the alternating class $`\sum_{n \in s} (-1)^n [K^n]` in
+  split $`K_0` of the terms of a cochain complex over a finite set of degrees.
 
 ## Main results
 
-* `TauCeti.SplitK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_zero_of_homotopy_id_zero` and
-  `TauCeti.SplitK0.eulerChar_eq_zero_of_homotopy_id_zero`: a contractible complex supported on
-  `s` has vanishing Euler characteristic over `s`.
-* `TauCeti.SplitK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_of_homotopyEquiv` and
-  `TauCeti.SplitK0.eulerChar_eq_of_homotopyEquiv`: **homotopy invariance** of the Euler
+* {forward}`TauCeti.SplitK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_zero_of_homotopy_id_zero` and
+  {forward}`TauCeti.SplitK0.eulerChar_eq_zero_of_homotopy_id_zero`: a contractible complex supported
+  on $`s` has vanishing Euler characteristic over $`s`.
+* {forward}`TauCeti.SplitK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_of_homotopyEquiv` and
+  {forward}`TauCeti.SplitK0.eulerChar_eq_of_homotopyEquiv`: *homotopy invariance* of the Euler
   characteristic of bounded complexes.
-* `TauCeti.SplitK0.eulerChar_mappingCone` and `TauCeti.SplitK0.eulerChar_shift`: the Euler
-  characteristic of a mapping cone is `χ(L) - χ(K)`, and shifting by `m` multiplies it by `(-1)ᵐ`.
-* `TauCeti.SplitK0.eulerChar_eq_eulerChar`: independence of the summation range for a bounded
-  complex.
-* `TauCeti.SplitK0.eulerChar_Icc_add_one`: splitting off the top term, through the brutal
+* {forward}`TauCeti.SplitK0.eulerChar_mappingCone` and {forward}`TauCeti.SplitK0.eulerChar_shift`:
+  the Euler characteristic of a mapping cone is $`\chi(L) - \chi(K)`, and shifting by $`m`
+  multiplies it by $`(-1)^m`.
+* {forward}`TauCeti.SplitK0.eulerChar_eq_eulerChar`: independence of the summation range for a
+  bounded complex.
+* {forward}`TauCeti.SplitK0.eulerChar_Icc_add_one`: splitting off the top term, through the brutal
   truncation below it.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Exercise 9.15, for the comparison of `K₀` of an additive category with `K₀` of its bounded
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Exercise 9.15, for the comparison of $`K_0` of an additive category with $`K_0` of its bounded
   homotopy category through the alternating sum of the terms.
 -/
 
@@ -105,8 +111,8 @@ end Range
 
 variable [Preadditive C] [HasBinaryBiproducts C] (v : SplitK0.AdditiveInvariant C G)
 
-/-- The Euler characteristic of the shift `K⟦m⟧` over `s` is `(-1)ᵐ` times the Euler
-characteristic of `K` over the translate `s + m`. -/
+/-- The Euler characteristic of the shift {lean}`K⟦m⟧` over {lean}`s` is $`(-1)^m` times the Euler
+characteristic of {lean}`K` over the translate $`s + m`. -/
 theorem sum_negOnePow_obj_X_shift (K : CochainComplex C ℤ) (m : ℤ) (s : Finset ℤ) :
     ∑ n ∈ s, ((n.negOnePow : ℤ)) • v.obj ((K⟦m⟧).X n) =
       (m.negOnePow : ℤ) •
@@ -125,9 +131,9 @@ section MappingCone
 
 variable {K L : CochainComplex C ℤ}
 
-/-- The Euler characteristic of a mapping cone: over any finite set `s` of degrees, it is the Euler
-characteristic of the target over `s` minus that of the source over the translate `s + 1`, the
-terms of the cone being the biproducts `Kⁿ⁺¹ ⊞ Lⁿ`. -/
+/-- The Euler characteristic of a mapping cone: over any finite set {lean}`s` of degrees, it is the
+Euler characteristic of the target over {lean}`s` minus that of the source over the translate
+$`s + 1`, the terms of the cone being the biproducts $`K^{n+1} \boxplus L^n`. -/
 theorem sum_negOnePow_obj_X_mappingCone (f : K ⟶ L) (s : Finset ℤ) :
     ∑ n ∈ s, ((n.negOnePow : ℤ)) • v.obj ((CochainComplex.mappingCone f).X n) =
       ∑ n ∈ s, ((n.negOnePow : ℤ)) • v.obj (L.X n) -
@@ -142,10 +148,10 @@ theorem sum_negOnePow_obj_X_mappingCone (f : K ⟶ L) (s : Finset ℤ) :
   rw [v.map_iso e, v.map_biprod]
   simp [Int.negOnePow_succ, smul_add, add_comm]
 
-/-- **A contractible complex has vanishing Euler characteristic.** If the identity of `K` is
-null-homotopic and the terms of `K` vanish outside the finite set `s` of degrees, then the
-alternating sum over `s` of the values of a biproduct-additive invariant on the terms of `K` is
-zero. -/
+/-- *A contractible complex has vanishing Euler characteristic.* If the identity of {lean}`K` is
+null-homotopic and the terms of {lean}`K` vanish outside the finite set {lean}`s` of degrees, then
+the alternating sum over {lean}`s` of the values of a biproduct-additive invariant on the terms of
+{lean}`K` is zero. -/
 theorem sum_negOnePow_obj_X_eq_zero_of_homotopy_id_zero (h : Homotopy (𝟙 K) 0) {s : Finset ℤ}
     (hs : ∀ n, n ∉ s → IsZero (K.X n)) :
     ∑ n ∈ s, ((n.negOnePow : ℤ)) • v.obj (K.X n) = 0 := by
@@ -168,7 +174,7 @@ theorem sum_negOnePow_obj_X_eq_zero_of_homotopy_id_zero (h : Homotopy (𝟙 K) 0
     rw [Int.negOnePow_odd n hodd, Units.val_neg, Units.val_one, neg_smul, one_smul]
   rw [← Finset.sum_filter_add_sum_filter_not s fun n => n % 2 = 0, h₁, h₂, key, add_neg_cancel]
 
-/-- **Homotopy invariance of the Euler characteristic.** Homotopy equivalent complexes supported
+/-- *Homotopy invariance of the Euler characteristic.* Homotopy equivalent complexes supported
 on finite sets of degrees have the same Euler characteristic relative to every biproduct-additive
 invariant. -/
 theorem sum_negOnePow_obj_X_eq_of_homotopyEquiv (e : HomotopyEquiv K L) {s t : Finset ℤ}
@@ -208,10 +214,11 @@ section Range
 variable [HasZeroMorphisms C] [HasBinaryBiproducts C] [EssentiallySmall.{w} C]
   (K : CochainComplex C ℤ)
 
-/-- The alternating class `∑ n ∈ s, (-1)ⁿ [Kⁿ]` in split `K₀` of the terms of a cochain complex
-over a finite set `s` of degrees. The set of degrees is data: the value is the truncation of the
-alternating sum to `s`, and `TauCeti.SplitK0.eulerChar_eq_eulerChar` shows that it stops depending
-on `s` once `s` contains the support of a bounded complex. -/
+/-- The alternating class $`\sum_{n \in s} (-1)^n [K^n]` in split $`K_0` of the terms of a cochain
+complex over a finite set {lean}`s` of degrees. The set of degrees is data: the value is the
+truncation of the alternating sum to {lean}`s`, and
+{forward}`TauCeti.SplitK0.eulerChar_eq_eulerChar` shows that it stops depending on {lean}`s` once
+{lean}`s` contains the support of a bounded complex. -/
 noncomputable def eulerChar (s : Finset ℤ) : SplitK0 C :=
   ∑ n ∈ s, ((n.negOnePow : ℤ)) • of (K.X n)
 
@@ -239,9 +246,9 @@ theorem eulerChar_eq_eulerChar (a b : ℤ) [K.IsStrictlyGE a] [K.IsStrictlyLE b]
   eulerChar_eq_eulerChar_of_isZero K (fun _ hn => K.isZero_X_of_notMem_Icc a b fun h => hn (hs h))
     fun _ hn => K.isZero_X_of_notMem_Icc a b fun h => hn (ht h)
 
-/-- **Splitting off the top term of an Euler characteristic**: over an interval `[a, b + 1]`, the
-Euler characteristic of `K` is the signed class of its term in degree `b + 1` plus the Euler
-characteristic over `[a, b]` of its brutal truncation in degrees `≤ b`. -/
+/-- *Splitting off the top term of an Euler characteristic*: over an interval $`[a, b + 1]`, the
+Euler characteristic of {lean}`K` is the signed class of its term in degree $`b + 1` plus the Euler
+characteristic over $`[a, b]` of its brutal truncation in degrees $`\le b`. -/
 theorem eulerChar_Icc_add_one [HasZeroObject C] {a b : ℤ} (hab : a ≤ b + 1) :
     eulerChar K (Finset.Icc a (b + 1)) = ((b + 1).negOnePow : ℤ) • of (K.X (b + 1)) +
       eulerChar (K.stupidTrunc (ComplexShape.embeddingUpIntLE b)) (Finset.Icc a b) := by
@@ -261,8 +268,8 @@ end Range
 variable [Preadditive C] [HasBinaryBiproducts C] [EssentiallySmall.{w} C]
   (K : CochainComplex C ℤ)
 
-/-- The Euler characteristic of the shift `K⟦m⟧` over `s` is `(-1)ᵐ` times the Euler
-characteristic of `K` over the translate `s + m`. -/
+/-- The Euler characteristic of the shift {lean}`K⟦m⟧` over {lean}`s` is $`(-1)^m` times the Euler
+characteristic of {lean}`K` over the translate $`s + m`. -/
 theorem eulerChar_shift (m : ℤ) (s : Finset ℤ) :
     eulerChar (K⟦m⟧) s =
       (m.negOnePow : ℤ) • eulerChar K (s.map (Equiv.addRight m).toEmbedding) := by
@@ -271,14 +278,15 @@ theorem eulerChar_shift (m : ℤ) (s : Finset ℤ) :
 variable {K} {L : CochainComplex C ℤ}
 
 /-- The Euler characteristic of a mapping cone is the Euler characteristic of the target minus that
-of the source over the translated range: `χ(cone f) = χ(L) - χ(K)`. -/
+of the source over the translated range: $`\chi(\operatorname{cone}(f)) = \chi(L) - \chi(K)`. -/
 theorem eulerChar_mappingCone (f : K ⟶ L) (s : Finset ℤ) :
     eulerChar (CochainComplex.mappingCone f) s =
       eulerChar L s - eulerChar K (s.map (Equiv.addRight (1 : ℤ)).toEmbedding) := by
   simpa [eulerChar] using (ofInvariant C).sum_negOnePow_obj_X_mappingCone f s
 
 /-- The Euler characteristic of a mapping cone, for complexes supported on finite sets of degrees:
-`χ(cone f) = χ(L) - χ(K)`, each summed over a finite set of degrees containing its support. -/
+$`\chi(\operatorname{cone}(f)) = \chi(L) - \chi(K)`, each summed over a finite set of degrees
+containing its support. -/
 theorem eulerChar_mappingCone_of_isZero (f : K ⟶ L) {s t u : Finset ℤ}
     (hs : ∀ n ∉ s, IsZero (K.X n)) (ht : ∀ n ∉ t, IsZero (L.X n))
     (hu : ∀ n ∉ u, IsZero ((CochainComplex.mappingCone f).X n)) :
@@ -294,27 +302,27 @@ theorem eulerChar_mappingCone_of_isZero (f : K ⟶ L) {s t u : Finset ℤ}
   rw [eulerChar_eq_eulerChar_of_isZero _ hu hcone, eulerChar_mappingCone,
     eulerChar_eq_eulerChar_of_isZero _ hL ht, eulerChar_eq_eulerChar_of_isZero _ hK hs]
 
-/-- **A contractible complex has vanishing Euler characteristic**, over any finite set of degrees
+/-- *A contractible complex has vanishing Euler characteristic*, over any finite set of degrees
 containing its support. -/
 theorem eulerChar_eq_zero_of_homotopy_id_zero_of_isZero (h : Homotopy (𝟙 K) 0) {s : Finset ℤ}
     (hs : ∀ n, n ∉ s → IsZero (K.X n)) : eulerChar K s = 0 := by
   simpa [eulerChar] using (ofInvariant C).sum_negOnePow_obj_X_eq_zero_of_homotopy_id_zero h hs
 
-/-- **A contractible bounded complex has vanishing Euler characteristic.** -/
+/-- *A contractible bounded complex has vanishing Euler characteristic.* -/
 theorem eulerChar_eq_zero_of_homotopy_id_zero (h : Homotopy (𝟙 K) 0) (a b : ℤ) [K.IsStrictlyGE a]
     [K.IsStrictlyLE b] {s : Finset ℤ} (hs : Finset.Icc a b ⊆ s) : eulerChar K s = 0 :=
   eulerChar_eq_zero_of_homotopy_id_zero_of_isZero h
     fun _ hn => K.isZero_X_of_notMem_Icc a b fun h => hn (hs h)
 
-/-- **Homotopy invariance of the Euler characteristic**, for complexes supported on finite sets of
+/-- *Homotopy invariance of the Euler characteristic*, for complexes supported on finite sets of
 degrees. -/
 theorem eulerChar_eq_of_homotopyEquiv_of_isZero (e : HomotopyEquiv K L) {s t : Finset ℤ}
     (hs : ∀ n, n ∉ s → IsZero (K.X n)) (ht : ∀ n, n ∉ t → IsZero (L.X n)) :
     eulerChar K s = eulerChar L t := by
   simpa [eulerChar] using (ofInvariant C).sum_negOnePow_obj_X_eq_of_homotopyEquiv e hs ht
 
-/-- **Homotopy invariance of the Euler characteristic of bounded complexes.** Homotopy equivalent
-bounded complexes have the same Euler characteristic in split `K₀`, over any finite ranges of
+/-- *Homotopy invariance of the Euler characteristic of bounded complexes.* Homotopy equivalent
+bounded complexes have the same Euler characteristic in split $`K_0`, over any finite ranges of
 degrees containing their respective bounding intervals. -/
 theorem eulerChar_eq_of_homotopyEquiv (e : HomotopyEquiv K L) (a b a' b' : ℤ) [K.IsStrictlyGE a]
     [K.IsStrictlyLE b] [L.IsStrictlyGE a'] [L.IsStrictlyLE b'] {s t : Finset ℤ}

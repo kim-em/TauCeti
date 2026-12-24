@@ -9,49 +9,56 @@ public import Mathlib.CategoryTheory.Galois.Decomposition
 public import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
 public import TauCeti.CategoryTheory.Galois.Connected
 public import TauCeti.CategoryTheory.Galois.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity and injectivity of homomorphisms of fundamental groups
 
-Let `C` and `D` be Galois categories, `F : C ⥤ FintypeCat` a fibre functor and `P : D ⥤ C` a
-functor such that `P ⋙ F` is again a fibre functor. Precomposition with `P` induces a continuous
-homomorphism of fundamental groups `Aut F →* Aut (P ⋙ F)`
-(`CategoryTheory.PreGaloisCategory.continuous_mapAut_whiskeringLeft`). This is how a morphism of
-schemes `T ⟶ S` acts on étale fundamental groups, with `P` the base change of finite étale covers
-along it.
-This file characterises surjectivity and injectivity of this homomorphism in terms of `P`:
+Let $`C` and $`D` be Galois categories, $`F : C \to \operatorname{FintypeCat}` a fibre functor and
+$`P : D \to C` a functor such that $`P \ggg F` is again a fibre functor. Precomposition with $`P`
+induces a continuous homomorphism of fundamental groups from $`\operatorname{Aut} F` to
+$`\operatorname{Aut}(P \ggg F)`
+({name}`CategoryTheory.PreGaloisCategory.continuous_mapAut_whiskeringLeft`). This is how a morphism
+of schemes $`T \longrightarrow S` acts on étale fundamental groups, with $`P` the base change of
+finite étale covers along it. This file characterises surjectivity and injectivity of this
+homomorphism in terms of $`P`:
 
-* it is surjective if and only if `P` carries connected objects to connected objects;
-* it is injective if and only if every connected object `A` of `C` is a quotient of a subobject of
-  `P.obj Y` for some `Y`, that is, there are a monomorphism `Z ⟶ P.obj Y` and an epimorphism
-  `Z ⟶ A`.
+* it is surjective if and only if $`P` carries connected objects to connected objects;
+* it is injective if and only if every connected object $`A` of $`C` is a quotient of a subobject of
+  $`P(Y)` for some $`Y`, that is, there are a monomorphism $`Z \longrightarrow P(Y)` and an
+  epimorphism $`Z \longrightarrow A`.
 
-Surjectivity uses Mathlib's criterion `toAut_surjective_of_isPretransitive`: a compact group
-acting naturally and continuously on the fibres of `P ⋙ F`, transitively on those of Galois
-objects, surjects onto `Aut (P ⋙ F)`. Here `Aut F` acts on `(P ⋙ F).obj Y = F.obj (P.obj Y)`,
-transitively when `P.obj Y` is connected. Conversely, if `Aut F` acts transitively on the
-nonempty fibre of an object, the object is connected
-(`CategoryTheory.PreGaloisCategory.FiberFunctor.isConnected_of_isPretransitive`).
+Surjectivity uses Mathlib's criterion
+{name (full := CategoryTheory.PreGaloisCategory.toAut_surjective_of_isPretransitive)}`toAut_surjective_of_isPretransitive`:
+a compact group acting naturally and continuously on the fibres of $`P \ggg F`, transitively on
+those of Galois objects, surjects onto $`\operatorname{Aut}(P \ggg F)`. Here $`\operatorname{Aut} F`
+acts on $`(P \ggg F)(Y) = F(P(Y))`, transitively when $`P(Y)` is connected. Conversely, if
+$`\operatorname{Aut} F` acts transitively on the nonempty fibre of an object, the object is
+connected ({name}`CategoryTheory.PreGaloisCategory.FiberFunctor.isConnected_of_isPretransitive`).
 
-For injectivity, a kernel element acts trivially on every fibre of `P ⋙ F`, hence on the fibres of
-subobjects and quotients of objects `P.obj Y`, hence on all fibres if these exhaust the connected
-objects. Conversely, if the homomorphism is injective, it is a closed embedding because `Aut F`
-is compact, so the stabiliser of a point `a` of the fibre of `A` contains the preimage of the
-stabiliser of a point `y` of the fibre of some `P.obj Y`. The connected component of
-`P.obj Y ⨯ A` through `(y, a)` then maps monomorphically to `P.obj Y` and epimorphically to `A`.
+For injectivity, a kernel element acts trivially on every fibre of $`P \ggg F`, hence on the fibres
+of subobjects and quotients of objects $`P(Y)`, hence on all fibres if these exhaust the connected
+objects. Conversely, if the homomorphism is injective, it is a closed embedding because
+$`\operatorname{Aut} F` is compact, so the stabiliser of a point $`a` of the fibre of $`A` contains
+the preimage of the stabiliser of a point $`y` of the fibre of some $`P(Y)`. The connected component
+of $`P(Y) \times A` through $`(y, a)` then maps monomorphically to $`P(Y)` and epimorphically to
+$`A`.
 
 ## Main results
 
-* `CategoryTheory.PreGaloisCategory.mapAut_whiskeringLeft_surjective_iff`: the homomorphism
-  `Aut F →* Aut (P ⋙ F)` is surjective if and only if `P` preserves connectedness.
-* `CategoryTheory.PreGaloisCategory.mapAut_whiskeringLeft_injective_iff`: the homomorphism
-  `Aut F →* Aut (P ⋙ F)` is injective if and only if every connected object of `C` is a quotient
-  of a subobject of an object in the image of `P`.
+* {forward}`CategoryTheory.PreGaloisCategory.mapAut_whiskeringLeft_surjective_iff`: the homomorphism
+  from $`\operatorname{Aut} F` to $`\operatorname{Aut}(P \ggg F)` is surjective if and only if $`P`
+  preserves connectedness.
+* {forward}`CategoryTheory.PreGaloisCategory.mapAut_whiskeringLeft_injective_iff`: the homomorphism
+  from $`\operatorname{Aut} F` to $`\operatorname{Aut}(P \ggg F)` is injective if and only if every
+  connected object of $`C` is a quotient of a subobject of an object in the image of $`P`.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé V, Propositions 6.9 and 6.11.
-* The Stacks Project, Lemma 0BN6 (Section 58.4, *Functors and homomorphisms*).
+* A. Grothendieck, _SGA 1_, Exposé V, Propositions 6.9 and 6.11.
+* The Stacks Project, Lemma 0BN6 (Section 58.4, _Functors and homomorphisms_).
 -/
 
 public section
@@ -69,9 +76,9 @@ variable {C : Type u₁} [Category.{u₂} C] {D : Type u₃} [Category.{u₄} D]
 variable [GaloisCategory C] [GaloisCategory D] (P : D ⥤ C) (F : C ⥤ FintypeCat.{w})
   [FiberFunctor F]
 
-/-- **Surjectivity criterion.** If `P ⋙ F` is a fibre functor, the homomorphism of fundamental
-groups `Aut F →* Aut (P ⋙ F)` induced by `P` is surjective if and only if `P` carries connected
-objects to connected objects. -/
+/-- *Surjectivity criterion.* If {lean}`P ⋙ F` is a fibre functor, the homomorphism of fundamental
+groups {lean}`Aut F →* Aut (P ⋙ F)` induced by {lean}`P` is surjective if and only if {lean}`P`
+carries connected objects to connected objects. -/
 theorem mapAut_whiskeringLeft_surjective_iff [FiberFunctor (P ⋙ F)] :
     Function.Surjective (((Functor.whiskeringLeft D C FintypeCat.{w}).obj P).mapAut F) ↔
       PreservesIsConnected P := by
@@ -101,8 +108,8 @@ theorem mapAut_whiskeringLeft_surjective_iff [FiberFunctor (P ⋙ F)] :
       rfl
     rwa [← heq]
 
-/-- If `Aut F →* Aut (P ⋙ F)` is injective, every connected object `A` of `C` receives an
-epimorphism from a subobject of some `P.obj Y`. -/
+/-- If {lean}`Aut F →* Aut (P ⋙ F)` is injective, every connected object {lean}`A` of {lean}`C`
+receives an epimorphism from a subobject of some $`P(Y)`. -/
 private theorem exists_mono_epi_of_mapAut_whiskeringLeft_injective [FiberFunctor (P ⋙ F)]
     (h : Function.Injective (((Functor.whiskeringLeft D C FintypeCat.{w}).obj P).mapAut F))
     (A : C) [IsConnected A] :
@@ -155,10 +162,10 @@ private theorem exists_mono_epi_of_mapAut_whiskeringLeft_injective [FiberFunctor
   simp only [← FintypeCat.comp_apply, ← F.map_comp, ← mulAction_naturality, hwy, hwa]
   exact Prod.ext hx hσa.symm
 
-/-- **Injectivity criterion.** If `P ⋙ F` is a fibre functor, the homomorphism of fundamental
-groups `Aut F →* Aut (P ⋙ F)` induced by `P` is injective if and only if every connected object
-`A` of `C` is a quotient of a subobject of `P.obj Y` for some `Y`: there are a monomorphism
-`i : Z ⟶ P.obj Y` and an epimorphism `p : Z ⟶ A`. -/
+/-- *Injectivity criterion.* If {lean}`P ⋙ F` is a fibre functor, the homomorphism of fundamental
+groups {lean}`Aut F →* Aut (P ⋙ F)` induced by {lean}`P` is injective if and only if every connected
+object $`A` of {lean}`C` is a quotient of a subobject of $`P(Y)` for some $`Y`: there are a
+monomorphism $`i : Z \longrightarrow P(Y)` and an epimorphism $`p : Z \longrightarrow A`. -/
 theorem mapAut_whiskeringLeft_injective_iff [FiberFunctor (P ⋙ F)] :
     Function.Injective (((Functor.whiskeringLeft D C FintypeCat.{w}).obj P).mapAut F) ↔
       ∀ (A : C) [IsConnected A], ∃ (Y : D) (Z : C) (i : Z ⟶ P.obj Y) (p : Z ⟶ A),

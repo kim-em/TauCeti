@@ -8,12 +8,18 @@ module
 public import Mathlib.CategoryTheory.Idempotents.FunctorExtension
 import TauCeti.CategoryTheory.Functor.Whiskering
 
+set_option doc.verso true
+
 /-!
 # Contravariant functors on the Karoubi envelope
 
-Restriction along `(toKaroubi C).op` gives an equivalence for contravariant functors into an
-idempotent-complete category `E`. By `Functor.leftOpRightOpEquiv`, this is the covariant
-universal property `Idempotents.karoubiUniversal` applied to `Eᵒᵖ`.
+Restriction along the {name (full := CategoryTheory.Functor.op)}`Functor.op` of
+{name (full := CategoryTheory.Idempotents.toKaroubi)}`toKaroubi` $`C` gives an equivalence for
+contravariant functors into an idempotent-complete category $`E`. By
+{name (full := CategoryTheory.Functor.leftOpRightOpEquiv)}`Functor.leftOpRightOpEquiv`, this is the
+covariant universal property
+{name (full := CategoryTheory.Idempotents.karoubiUniversal)}`Idempotents.karoubiUniversal` applied
+to $`E^{\mathrm{op}}`.
 -/
 
 public section

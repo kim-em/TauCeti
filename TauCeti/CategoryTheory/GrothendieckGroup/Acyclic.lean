@@ -7,14 +7,17 @@ module
 
 public import TauCeti.CategoryTheory.Exact.Acyclic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler cancellation in exact categories
 
 An acyclic complex in an exact category is spliced from conflations
-`Zⁿ ↣ Kⁿ ↠ Zⁿ⁺¹`. For every conflation-additive invariant, its alternating sum over a finite
-interval telescopes to the two endpoint cycle values. If the complex vanishes outside a finite
-set of degrees, both endpoint cycles vanish and the Euler sum is zero.
+$`Z^n \rightarrowtail K^n \twoheadrightarrow Z^{n+1}`. For every conflation-additive invariant, its
+alternating sum over a finite interval telescopes to the two endpoint cycle values. If the complex
+vanishes outside a finite set of degrees, both endpoint cycles vanish and the Euler sum is zero.
 
 This gives the finite-exact-sequence formula without requiring kernels or cokernels outside the
 chosen conflations, or an ambient abelian category. The finite support is explicit. In particular,
@@ -22,17 +25,17 @@ the result applies to exact Grothendieck classes and to invariants valued in Lau
 
 ## Main results
 
-* `TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_Icc_eq_endpoints`: the telescoping formula
-  for specified acyclicity data.
-* `TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_eq_zero_of_acyclic`: Euler cancellation over
-  any finite set containing the support of an acyclic complex.
-* `TauCeti.ExactK0.sum_negOnePow_of_X_eq_zero_of_acyclic`: the identity in exact `K₀`.
+* {forward}`TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_Icc_eq_endpoints`: the telescoping
+  formula for specified acyclicity data.
+* {forward}`TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_eq_zero_of_acyclic`: Euler cancellation
+  over any finite set containing the support of an acyclic complex.
+* {forward}`TauCeti.ExactK0.sum_negOnePow_of_X_eq_zero_of_acyclic`: the identity in exact $`K_0`.
 
 ## References
 
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69,
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69,
   Definition 10.1, for acyclic complexes spliced from conflations.
-* Charles A. Weibel, *The K-book*, Chapter II, Proposition 7.5, for the alternating-class
+* Charles A. Weibel, _The K-book_, Chapter II, Proposition 7.5, for the alternating-class
   argument in an exact category.
 -/
 
@@ -103,7 +106,7 @@ namespace ExactK0
 
 variable [EssentiallySmall.{w} C]
 
-/-- The alternating sum of the classes of a bounded acyclic complex is zero in exact `K₀`.
+/-- The alternating sum of the classes of a bounded acyclic complex is zero in exact $`K_0`.
 This applies to a finite exact sequence spliced from conflations of any exact structure. -/
 theorem sum_negOnePow_of_X_eq_zero_of_acyclic (hK : E.acyclic K) {s : Finset ℤ}
     (hs : ∀ n, n ∉ s → IsZero (K.X n)) :

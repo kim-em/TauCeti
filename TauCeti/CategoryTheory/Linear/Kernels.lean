@@ -7,12 +7,15 @@ module
 
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of scalar multiples of the identity
 
-In an `R`-linear category, the inclusion of any kernel fork of `m • 𝟙 X` is killed by `m`
-(`CategoryTheory.Limits.KernelFork.smul_ι_eq_zero`).
+In an $`R`-linear category, the inclusion of any kernel fork of $`m \cdot 𝟙 X` is killed by $`m`
+({forward}`CategoryTheory.Limits.KernelFork.smul_ι_eq_zero`).
 -/
 
 public section
@@ -22,7 +25,7 @@ namespace CategoryTheory.Limits.KernelFork
 variable {R : Type*} [Semiring R] {C : Type*} [Category C] [Preadditive C] [Linear R C] {X : C}
   {m : R}
 
-/-- The inclusion of a kernel fork of `m • 𝟙 X` is killed by `m`. -/
+/-- The inclusion of a kernel fork of $`m \cdot 𝟙 X` is killed by {lean}`m`. -/
 @[simp]
 theorem smul_ι_eq_zero (c : KernelFork (m • 𝟙 X)) : m • c.ι = 0 := by
   simpa using c.condition

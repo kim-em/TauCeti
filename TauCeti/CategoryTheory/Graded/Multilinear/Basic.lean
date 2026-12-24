@@ -7,27 +7,33 @@ module
 
 public import TauCeti.CategoryTheory.Graded.Basic
 public import TauCeti.Algebra.Module.GradedModule.Multilinear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear operations on composable graded morphisms
 
-For a string of objects `X : Fin (n + 1) → C`, inputs are ordered from left to right as
-`Hom(Xₙ₋₁,Xₙ), …, Hom(X₀,X₁)`, and the output lies in `Hom(X₀,Xₙ)`.
-Thus binary operations take `(g,f)` in the order used by `m₂(g,f) = g ∘ f`.
+For a string of objects {forward_lean (ns := TauCeti)}`(X : Fin (n + 1) → C)`, inputs are ordered
+from left to right as $`\operatorname{Hom}(X_{n-1},X_n), \ldots, \operatorname{Hom}(X_0,X_1)`, and
+the output lies in $`\operatorname{Hom}(X_0,X_n)`. Thus binary operations take $`(g,f)` in the order
+used by $`m_2(g,f) = g \circ f`.
 
-`GradedLinearQuiver.PathOperation` records an operation of degree `q` by its multilinear maps on
-each tuple of homogeneous pieces. `GradedLinearQuiver.pathOperationEquiv` identifies this with a
-homogeneous multilinear map on the total Hom modules: degreewise operations extend uniquely,
-and restricting the extension recovers every component. The representation accommodates the
-degree `2 - n` operations of an `A∞` category without assuming composition on the quiver.
+{forward (full := TauCeti.GradedLinearQuiver.PathOperation)}`GradedLinearQuiver.PathOperation`
+records an operation of degree $`q` by its multilinear maps on each tuple of homogeneous pieces.
+{forward (full := TauCeti.GradedLinearQuiver.pathOperationEquiv)}`GradedLinearQuiver.pathOperationEquiv`
+identifies this with a homogeneous multilinear map on the total Hom modules: degreewise operations
+extend uniquely, and restricting the extension recovers every component. The representation
+accommodates the degree $`2 - n` operations of an $`A_\infty` category without assuming composition
+on the quiver.
 
 Coordinate changes use linear equivalences of the input and output pieces, through Mathlib's
-`LinearEquiv.multilinearMapCongrLeft` and `LinearEquiv.multilinearMapCongrRight`. No equality cast
-of an operation is needed to change its homogeneous modules.
+{name}`LinearEquiv.multilinearMapCongrLeft` and {name}`LinearEquiv.multilinearMapCongrRight`. No
+equality cast of an operation is needed to change its homogeneous modules.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.1.
 -/
 
 public section
@@ -41,14 +47,14 @@ universe u v w
 variable (R : Type w) [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   {n : ℕ} (X : Fin (n + 1) → C)
 
-/-- A degree-`q` operation on a composable string, on the input degrees `d`.
-The `i`-th input runs from `X (n - 1 - i)` to `X (n - i)`, so binary inputs are `(g,f)`.
-The degrees `d` follow this input order. -/
+/-- A degree-{lean}`q` operation on a composable string, on the input degrees {lean}`d`.
+The $`i`-th input runs from $`X(n - 1 - i)` to $`X(n - i)`, so binary inputs are $`(g,f)`.
+The degrees {lean}`d` follow this input order. -/
 abbrev PathMultilinear (d : Fin n → ℤ) (q : ℤ) :=
   MultilinearMap (RingHom.id R) (fun i : Fin n ↦ grHom R (X i.rev.castSucc) (X i.rev.succ) (d i))
     (grHom R (X 0) (X (Fin.last n)) ((∑ i, d i) + q))
 
-/-- A degree-`q` operation on a composable string, specified on every tuple of input degrees.
+/-- A degree-{lean}`q` operation on a composable string, specified on every tuple of input degrees.
 All data are used: there is one component for each tuple and no choice of degree casts. -/
 abbrev PathOperation (q : ℤ) := ∀ d : Fin n → ℤ, PathMultilinear R X d q
 

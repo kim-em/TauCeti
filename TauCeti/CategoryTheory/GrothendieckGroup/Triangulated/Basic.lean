@@ -8,77 +8,90 @@ module
 public import TauCeti.CategoryTheory.GrothendieckGroup.Split
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
 public import TauCeti.CategoryTheory.Triangulated.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Triangulated `K₀` of a pretriangulated category
+# Triangulated $`K_0` of a pretriangulated category
 
-The triangulated Grothendieck group `TauCeti.TriangulatedK0 C` of an essentially small
-pretriangulated category `C` is the free abelian group on the isomorphism classes of objects
-modulo the relations `[Y] = [X] + [Z]`, one for each distinguished triangle
-`X ⟶ Y ⟶ Z ⟶ X⟦1⟧`. It is the universal recipient of an invariant which is constant on
+The triangulated Grothendieck group {forward}`TauCeti.TriangulatedK0` of an essentially small
+pretriangulated category $`C` is the free abelian group on the isomorphism classes of objects
+modulo the relations $`[Y] = [X] + [Z]`, one for each distinguished triangle
+$`X \to Y \to Z \to X[\![1]\!]`. It is the universal recipient of an invariant which is constant on
 isomorphism classes and additive on distinguished triangles.
 
 The construction is the presentation engine of
-`TauCeti/CategoryTheory/GrothendieckGroup/Presentation.lean` applied to the triangle relations,
+{module}`TauCeti.CategoryTheory.GrothendieckGroup.Presentation` applied to the triangle relations,
 so the skeleton and shrink choices are made once and for all there, and the whole public API
-below is phrased in terms of objects and distinguished triangles of `C`.
+below is phrased in terms of objects and distinguished triangles of $`C`.
 
-Unlike exact `K₀`, triangulated `K₀` sees the shift: the distinguished triangle
-`X ⟶ 0 ⟶ X⟦1⟧ ⟶ X⟦1⟧` forces `[X⟦1⟧] = -[X]`, hence `[X⟦n⟧] = (-1)ⁿ[X]` for every integer `n`.
-The sign is recorded by `Int.negOnePow`, so that one statement covers negative shifts as well.
-The biproduct triangles are distinguished, so the class map is additive on biproducts and
-`TauCeti.TriangulatedK0.fromSplit` compares split `K₀` with triangulated `K₀`.
+Unlike exact $`K_0`, triangulated $`K_0` sees the shift: the distinguished triangle
+$`X \to 0 \to X[\![1]\!] \to X[\![1]\!]` forces $`[X[\![1]\!]] = -[X]`, hence
+$`[X[\![n]\!]] = (-1)^n[X]` for every integer $`n`. The sign is recorded by {name}`Int.negOnePow`,
+so that one statement covers negative shifts as well. The biproduct triangles are distinguished, so
+the class map is additive on biproducts and {forward}`TauCeti.TriangulatedK0.fromSplit` compares
+split $`K_0` with triangulated $`K_0`.
 
 ## Main definitions
 
-* `TauCeti.triangleRelation T`: the relation `[T.obj₂] - [T.obj₁] - [T.obj₃]` attached to a
-  triangle, and `TauCeti.triangulatedRelations C` the family of those attached to the
+* {forward}`TauCeti.triangleRelation` of a triangle $`T`: the relation
+  $`[\operatorname{obj}_2(T)] - [\operatorname{obj}_1(T)] - [\operatorname{obj}_3(T)]` attached to a
+  triangle, and {name}`TauCeti.triangulatedRelations` of $`C` the family of those attached to the
   distinguished triangles.
-* `TauCeti.TriangulatedK0 C`: triangulated `K₀`, with class map `TauCeti.TriangulatedK0.of`.
-* `TauCeti.TriangulatedK0.AdditiveInvariant C G`: an isomorphism-invariant, triangle-additive
-  function on objects, and `TauCeti.TriangulatedK0.lift` the bijection between such invariants and
-  homomorphisms out of `K₀`.
-* `TauCeti.TriangulatedK0.map` and `TauCeti.TriangulatedK0.mapEquiv`: functoriality for
-  triangulated functors and invariance under triangulated equivalences.
-* `TauCeti.TriangulatedK0.BiadditiveInvariant C D G`: a function on pairs of objects which is
-  additive on distinguished triangles in each variable, and
-  `TauCeti.TriangulatedK0.BiadditiveInvariant.bilift` its descent to a biadditive map.
-* `TauCeti.TriangulatedK0.map₂`: the biadditive map induced by a bifunctor which is triangulated
-  in each variable.
-* `TauCeti.TriangulatedK0.fromSplit`: the canonical comparison from split `K₀`.
-* `TauCeti.triangulatedObjectRelations C`: the triangle relations as integral combinations of
-  objects, and `TauCeti.TriangulatedK0.isoClassModelEquiv m`: the canonical isomorphism from
-  `TriangulatedK0 C` to the group they present over a model `m` of the isomorphism classes of `C`
-  (`TauCeti.IsoClassModel`), such as a chosen skeleton.
+* {name}`TauCeti.TriangulatedK0` of $`C`: triangulated $`K_0`, with class map
+  {forward}`TauCeti.TriangulatedK0.of`.
+* {forward}`TauCeti.TriangulatedK0.AdditiveInvariant` for $`C` and $`G`: an isomorphism-invariant,
+  triangle-additive function on objects, and {forward}`TauCeti.TriangulatedK0.lift` the bijection
+  between such invariants and homomorphisms out of $`K_0`.
+* {forward}`TauCeti.TriangulatedK0.map` and {forward}`TauCeti.TriangulatedK0.mapEquiv`:
+  functoriality for triangulated functors and invariance under triangulated equivalences.
+* {forward}`TauCeti.TriangulatedK0.BiadditiveInvariant` for $`C`, $`D` and $`G`: a function on pairs
+  of objects which is additive on distinguished triangles in each variable, and
+  {forward}`TauCeti.TriangulatedK0.BiadditiveInvariant.bilift` its descent to a biadditive map.
+* {forward}`TauCeti.TriangulatedK0.map₂`: the biadditive map induced by a bifunctor which is
+  triangulated in each variable.
+* {forward}`TauCeti.TriangulatedK0.fromSplit`: the canonical comparison from split $`K_0`.
+* {forward}`TauCeti.triangulatedObjectRelations` of $`C`: the triangle relations as integral
+  combinations of objects, and {forward}`TauCeti.TriangulatedK0.isoClassModelEquiv` of $`m`: the
+  canonical isomorphism from {forward}`TauCeti.TriangulatedK0` of $`C` to the group they present
+  over a model $`m` of the isomorphism classes of $`C` ({name}`TauCeti.IsoClassModel`), such as a
+  chosen skeleton.
 
 ## Main results
 
-* `TauCeti.TriangulatedK0.of_distTriang`: the defining relation, with
-  `TauCeti.TriangulatedK0.of_biprod` and `TauCeti.TriangulatedK0.of_eq_zero_of_isZero` its
-  biproduct and zero-object consequences.
-* `TauCeti.TriangulatedK0.of_fullSubcategory_distTriang`: in a full triangulated subcategory, a
-  distinguished triangle of the ambient category with vertices in the subcategory gives the
-  defining relation.
-* `TauCeti.TriangulatedK0.of_shift_one` and `TauCeti.TriangulatedK0.of_shift`: the class of a
-  shift, `[X⟦1⟧] = -[X]` and `[X⟦n⟧] = (-1)ⁿ[X]`; `AddMonoidHom.map_map_triangulatedK0_of_shift`:
-  its image `Z(v[X⟦n⟧]) = (-1)ⁿ Z(v[X])` under additive maps `v : K₀ →+ Λ` and `Z : Λ →+ M`, for
-  any `Λ` with `[AddZero Λ]` and any `M` with `[SubtractionMonoid M]`.
-* `TauCeti.TriangulatedK0.of_surjective`: every element of triangulated `K₀` is the class of a
-  single object, with `TauCeti.TriangulatedK0.mem_range_map_iff` and
-  `TauCeti.TriangulatedK0.mem_range_map_ι_iff` characterizing the ranges of `map F` and `map P.ι`.
-* `TauCeti.TriangulatedK0.lift`: the universal property. Triangle-additive invariants with
-  values in `G` correspond bijectively to homomorphisms `TriangulatedK0 C →+ G`.
-* `TauCeti.TriangulatedK0.BiadditiveInvariant.bilift_of_of` and
-  `TauCeti.TriangulatedK0.BiadditiveInvariant.bilift_unique`: the two-variable universal property,
-  and `TauCeti.TriangulatedK0.map₂_of_of`: a bifunctor sends `([X], [Y])` to `[F(X, Y)]`.
-* `TauCeti.TriangulatedK0.fromSplit_surjective` and
-  `TauCeti.TriangulatedK0.map_comp_fromSplit`: triangulated `K₀` is a quotient of split `K₀`,
-  naturally in a triangulated functor.
+* {forward}`TauCeti.TriangulatedK0.of_distTriang`: the defining relation, with
+  {forward}`TauCeti.TriangulatedK0.of_biprod` and
+  {forward}`TauCeti.TriangulatedK0.of_eq_zero_of_isZero` its biproduct and zero-object consequences.
+* {forward}`TauCeti.TriangulatedK0.of_fullSubcategory_distTriang`: in a full triangulated
+  subcategory, a distinguished triangle of the ambient category with vertices in the subcategory
+  gives the defining relation.
+* {forward}`TauCeti.TriangulatedK0.of_shift_one` and {forward}`TauCeti.TriangulatedK0.of_shift`: the
+  class of a shift, $`[X[\![1]\!]] = -[X]` and $`[X[\![n]\!]] = (-1)^n[X]`;
+  {forward}`AddMonoidHom.map_map_triangulatedK0_of_shift`: its image
+  $`Z(v[X[\![n]\!]]) = (-1)^n Z(v[X])` under additive maps $`v` from $`K_0` to $`\Lambda` and $`Z`
+  from $`\Lambda` to $`M`, for any $`\Lambda` with {forward_lean}`[AddZero Λ]` and any $`M` with
+  {forward_lean}`[SubtractionMonoid M]`.
+* {forward}`TauCeti.TriangulatedK0.of_surjective`: every element of triangulated $`K_0` is the class
+  of a single object, with {forward}`TauCeti.TriangulatedK0.mem_range_map_iff` and
+  {forward}`TauCeti.TriangulatedK0.mem_range_map_ι_iff` characterizing the ranges of
+  {forward}`TauCeti.TriangulatedK0.map` of $`F` and {forward}`TauCeti.TriangulatedK0.map` of
+  {name}`CategoryTheory.ObjectProperty.ι` for $`P`.
+* {forward}`TauCeti.TriangulatedK0.lift`: the universal property. Triangle-additive invariants with
+  values in $`G` correspond bijectively to homomorphisms from {forward}`TauCeti.TriangulatedK0` of
+  $`C` to $`G`.
+* {forward}`TauCeti.TriangulatedK0.BiadditiveInvariant.bilift_of_of` and
+  {forward}`TauCeti.TriangulatedK0.BiadditiveInvariant.bilift_unique`: the two-variable universal
+  property, and {forward}`TauCeti.TriangulatedK0.map₂_of_of`: a bifunctor sends $`([X], [Y])` to
+  $`[F(X, Y)]`.
+* {forward}`TauCeti.TriangulatedK0.fromSplit_surjective` and
+  {forward}`TauCeti.TriangulatedK0.map_comp_fromSplit`: triangulated $`K_0` is a quotient of split
+  $`K_0`, naturally in a triangulated functor.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Exercise II.9.15, where `K₀` of a triangulated category is presented by the distinguished
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Exercise II.9.15, where $`K_0` of a triangulated category is presented by the distinguished
   triangles, and Section 6 for the presentation engine consumed here.
 -/
 
@@ -94,19 +107,20 @@ section Relations
 
 variable {C : Type u} [Category.{v} C] [HasShift C ℤ] [EssentiallySmall.{w} C]
 
-/-- The relation `[T.obj₂] - [T.obj₁] - [T.obj₃]` attached to a triangle. Triangulated `K₀`
-imposes it for every distinguished triangle. -/
+/-- The relation
+$`[\operatorname{obj}_2(T)] - [\operatorname{obj}_1(T)] - [\operatorname{obj}_3(T)]` attached to a
+triangle. Triangulated $`K_0` imposes it for every distinguished triangle. -/
 noncomputable def triangleRelation (T : Triangle C) : FreeAddCommGroup (ObjectCode C) :=
   freeOf T.obj₂ - freeOf T.obj₁ - freeOf T.obj₃
 
-/-- The defining equation of `TauCeti.triangleRelation`. -/
+/-- The defining equation of {name}`TauCeti.triangleRelation`. -/
 @[simp]
 lemma triangleRelation_def (T : Triangle C) :
     triangleRelation T = freeOf T.obj₂ - freeOf T.obj₁ - freeOf T.obj₃ := (rfl)
 
 /-- An additive homomorphism annihilates the relation of a triangle exactly when it is additive
 on that triangle. This evaluates a triangle relation once and for all, for both the quotient map
-presenting triangulated `K₀` and the free extension of an invariant. -/
+presenting triangulated $`K_0` and the free extension of an invariant. -/
 lemma map_triangleRelation_eq_zero_iff {G : Type*} [AddGroup G]
     (f : FreeAddCommGroup (ObjectCode C) →+ G) (T : Triangle C) :
     f (triangleRelation T) = 0 ↔ f (freeOf T.obj₂) = f (freeOf T.obj₁) + f (freeOf T.obj₃) := by
@@ -127,7 +141,7 @@ section TriangulatedRelations
 variable (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [EssentiallySmall.{w} C]
 
-/-- The family of triangle relations presenting the triangulated `K₀` of a pretriangulated
+/-- The family of triangle relations presenting the triangulated $`K_0` of a pretriangulated
 category. -/
 def triangulatedRelations : Set (FreeAddCommGroup (ObjectCode C)) :=
   {r | ∃ T : Triangle C, T ∈ distTriang C ∧ r = triangleRelation T}
@@ -151,8 +165,8 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasS
 
 variable (C) in
 /-- The Grothendieck group of an essentially small pretriangulated category: the free abelian
-group on the isomorphism classes of objects, modulo `[Y] = [X] + [Z]` for every distinguished
-triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧`. -/
+group on the isomorphism classes of objects, modulo $`[Y] = [X] + [Z]` for every distinguished
+triangle $`X \to Y \to Z \to X[\![1]\!]`. -/
 def TriangulatedK0 : Type w := PresentedK0 (triangulatedRelations C)
 
 instance : AddCommGroup (TriangulatedK0 C) :=
@@ -160,13 +174,13 @@ instance : AddCommGroup (TriangulatedK0 C) :=
 
 namespace TriangulatedK0
 
-/-- The class of an object in triangulated `K₀`. -/
+/-- The class of an object in triangulated $`K_0`. -/
 noncomputable def of (X : C) : TriangulatedK0 C := PresentedK0.of X
 
 lemma of_congr {X Y : C} (e : X ≅ Y) : (of X : TriangulatedK0 C) = of Y :=
   PresentedK0.of_congr e
 
-/-- **The defining relation of triangulated `K₀`**: the class of the middle term of a
+/-- *The defining relation of triangulated $`K_0`*: the class of the middle term of a
 distinguished triangle is the sum of the classes of its two outer terms. -/
 theorem of_distTriang {T : Triangle C} (hT : T ∈ distTriang C) :
     (of T.obj₂ : TriangulatedK0 C) = of T.obj₁ + of T.obj₃ := by
@@ -175,7 +189,7 @@ theorem of_distTriang {T : Triangle C} (hT : T ∈ distTriang C) :
     (PresentedK0.mk_eq_zero_of_mem (triangleRelation_mem_triangulatedRelations hT))
   rwa [PresentedK0.mk_freeOf, PresentedK0.mk_freeOf, PresentedK0.mk_freeOf] at h
 
-/-- The defining relation of triangulated `K₀`, stated for a triangle presented by its three
+/-- The defining relation of triangulated $`K_0`, stated for a triangle presented by its three
 maps. -/
 theorem of_eq_add_of_distTriang {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ X⟦(1 : ℤ)⟧}
     (hT : Triangle.mk f g h ∈ distTriang C) : (of Y : TriangulatedK0 C) = of X + of Z :=
@@ -205,14 +219,14 @@ distinguished. -/
 theorem of_biprod (X Y : C) : (of (X ⊞ Y) : TriangulatedK0 C) = of X + of Y :=
   of_distTriang (binaryBiproductTriangle_distinguished X Y)
 
-/-- **The class of a shift**: `[X⟦1⟧] = -[X]`, forced by the distinguished triangle
-`X ⟶ 0 ⟶ X⟦1⟧ ⟶ X⟦1⟧`. -/
+/-- *The class of a shift*: $`[X[\![1]\!]] = -[X]`, forced by the distinguished triangle
+$`X \to 0 \to X[\![1]\!] \to X[\![1]\!]`. -/
 theorem of_shift_one (X : C) : (of (X⟦(1 : ℤ)⟧) : TriangulatedK0 C) = -of X :=
   eq_neg_of_add_eq_zero_right
     ((of_eq_add_of_distTriang (contractible_distinguished₂ X)).symm.trans of_zero)
 
-/-- **The class of an iterated shift**: `[X⟦n⟧] = (-1)ⁿ[X]` for every integer `n`, the sign being
-`Int.negOnePow n`. -/
+/-- *The class of an iterated shift*: $`[X[\![n]\!]] = (-1)^n[X]` for every integer {lean}`n`, the
+sign being {lean}`Int.negOnePow n`. -/
 @[simp]
 theorem of_shift (n : ℤ) (X : C) :
     (of (X⟦n⟧) : TriangulatedK0 C) = (n.negOnePow : ℤ) • of X := by
@@ -229,20 +243,21 @@ theorem of_shift (n : ℤ) (X : C) :
         Functor.comp_obj, of_shift_one]
     rw [hpred, Units.val_neg, neg_zsmul, ← ih, h, neg_neg]
 
-/-- For additive maps `v : K₀ →+ Λ` and `Z : Λ →+ M`, a shift by `n` multiplies `Z(v[X])` by the
-sign `Int.negOnePow n`. `Λ` needs only `[AddZero Λ]`, a zero and an addition with no laws, and `M`
-needs `[SubtractionMonoid M]`. -/
+/-- For additive maps $`v` from $`K_0` to $`\Lambda` and {lean}`Z : Λ →+ M`, a shift by {lean}`n`
+multiplies $`Z(v[X])` by the sign {lean}`Int.negOnePow n`. {lean}`Λ` needs only {lean}`[AddZero Λ]`,
+a zero and an addition with no laws, and {lean}`M` needs {lean}`[SubtractionMonoid M]`. -/
 theorem _root_.AddMonoidHom.map_map_triangulatedK0_of_shift {Λ M : Type*} [AddZero Λ]
     [SubtractionMonoid M] (Z : Λ →+ M)
     (v : TriangulatedK0 C →+ Λ) (n : ℤ) (X : C) :
     Z (v (of (X⟦n⟧))) = (n.negOnePow : ℤ) • Z (v (of X)) := by
   rw [of_shift, ← AddMonoidHom.comp_apply Z v, map_zsmul, AddMonoidHom.comp_apply]
 
-/-- The image of the class map generates triangulated `K₀`. -/
+/-- The image of the class map generates triangulated $`K_0`. -/
 theorem closure_range_of : AddSubgroup.closure (Set.range (of : C → TriangulatedK0 C)) = ⊤ :=
   PresentedK0.closure_range_of
 
-/-- Induction on the classes of objects of `C`: no skeleton representative is ever mentioned. -/
+/-- Induction on the classes of objects of {lean}`C`: no skeleton representative is ever mentioned.
+-/
 @[elab_as_elim]
 theorem induction_on {motive : TriangulatedK0 C → Prop} (x : TriangulatedK0 C)
     (zero : motive 0) (of : ∀ X : C, motive (TriangulatedK0.of X))
@@ -250,8 +265,8 @@ theorem induction_on {motive : TriangulatedK0 C → Prop} (x : TriangulatedK0 C)
     (neg : ∀ a, motive a → motive (-a)) : motive x :=
   PresentedK0.induction_on x zero of add neg
 
-/-- **Every element of triangulated `K₀` is the class of a single object**: sums are realised by
-biproducts and negatives by shifts, since `[X⟦1⟧] = -[X]`. -/
+/-- *Every element of triangulated $`K_0` is the class of a single object*: sums are realised by
+biproducts and negatives by shifts, since $`[X[\![1]\!]] = -[X]`. -/
 theorem of_surjective : Function.Surjective (of : C → TriangulatedK0 C) := fun x => by
   induction x using induction_on with
   | zero => exact ⟨0, of_zero⟩
@@ -268,14 +283,14 @@ section HomExt
 
 variable {G : Type*} [AddMonoid G]
 
-/-- Two homomorphisms out of triangulated `K₀` agreeing on the classes of objects are equal. -/
+/-- Two homomorphisms out of triangulated $`K_0` agreeing on the classes of objects are equal. -/
 @[ext]
 theorem hom_ext {f g : TriangulatedK0 C →+ G} (h : ∀ X : C, f (of X) = g (of X)) : f = g :=
   PresentedK0.hom_ext h
 
 end HomExt
 
-/-- A homomorphism into triangulated `K₀` whose range contains the class of every object is
+/-- A homomorphism into triangulated $`K_0` whose range contains the class of every object is
 surjective. -/
 theorem surjective_of_forall_of_mem_range {G : Type*} [AddGroup G] {f : G →+ TriangulatedK0 C}
     (h : ∀ X : C, of X ∈ f.range) : Function.Surjective f :=
@@ -284,10 +299,11 @@ theorem surjective_of_forall_of_mem_range {G : Type*} [AddGroup G] {f : G →+ T
 variable {G : Type*} [AddCommGroup G]
 
 variable (C) in
-/-- An additive invariant for triangulated `K₀`: a function on objects of `C` additive on the
-distinguished triangles. It is then constant on isomorphism classes
-(`TauCeti.TriangulatedK0.AdditiveInvariant.map_iso`). These are exactly the data that factor
-through `TauCeti.TriangulatedK0 C`; see `TauCeti.TriangulatedK0.lift`. -/
+/-- An additive invariant for triangulated $`K_0`: a function on objects of {lean}`C` additive on
+the distinguished triangles. It is then constant on isomorphism classes
+({forward}`TauCeti.TriangulatedK0.AdditiveInvariant.map_iso`). These are exactly the data that
+factor through {name}`TauCeti.TriangulatedK0` of $`C`; see {forward}`TauCeti.TriangulatedK0.lift`.
+-/
 @[ext]
 structure AdditiveInvariant (G : Type*) [AddCommGroup G] where
   /-- The value of the invariant on an object. -/
@@ -296,9 +312,9 @@ structure AdditiveInvariant (G : Type*) [AddCommGroup G] where
   map_distTriang : ∀ ⦃T : Triangle C⦄, T ∈ distTriang C → obj T.obj₂ = obj T.obj₁ + obj T.obj₃
 
 omit [EssentiallySmall.{w} C] in
-/-- **An additive invariant takes equal values on isomorphic objects.** Additivity on distinguished
+/-- *An additive invariant takes equal values on isomorphic objects.* Additivity on distinguished
 triangles alone forces invariance under isomorphisms of objects, which is the invariance the
-presentation of triangulated `K₀` requires. -/
+presentation of triangulated $`K_0` requires. -/
 theorem AdditiveInvariant.map_iso (a : AdditiveInvariant C G) ⦃X Y : C⦄ (e : X ≅ Y) :
     a.obj X = a.obj Y := by
   have h0 : a.obj (0 : C) = 0 := by
@@ -317,8 +333,8 @@ private def AdditiveInvariant.toPresented (a : AdditiveInvariant C G) :
       freeLift_freeOf a.map_iso, freeLift_freeOf a.map_iso]
     exact a.map_distTriang hT
 
-/-- **The universal property of triangulated `K₀`**: triangle-additive invariants with values in
-`G` correspond bijectively to additive homomorphisms `TriangulatedK0 C →+ G`. -/
+/-- *The universal property of triangulated $`K_0`*: triangle-additive invariants with values in
+{lean}`G` correspond bijectively to additive homomorphisms {lean}`TriangulatedK0 C →+ G`. -/
 noncomputable def lift : AdditiveInvariant C G ≃ (TriangulatedK0 C →+ G) where
   toFun a := PresentedK0.lift a.toPresented
   invFun f :=
@@ -355,7 +371,7 @@ private theorem mapsTo_triangulatedRelations :
   exact AddSubgroup.subset_closure
     (triangleRelation_mem_triangulatedRelations (F.map_distinguished T hT))
 
-/-- **Functoriality of triangulated `K₀`**: a triangulated functor induces a homomorphism of
+/-- *Functoriality of triangulated $`K_0`*: a triangulated functor induces a homomorphism of
 triangulated Grothendieck groups. -/
 noncomputable def map : TriangulatedK0 C →+ TriangulatedK0 D :=
   PresentedK0.map F (mapsTo_triangulatedRelations F)
@@ -370,7 +386,7 @@ theorem map_unique (f : TriangulatedK0 C →+ TriangulatedK0 D)
   hom_ext fun X => by rw [hf, map_of]
 
 variable (C) in
-/-- The identity functor induces the identity of triangulated `K₀`. -/
+/-- The identity functor induces the identity of triangulated $`K_0`. -/
 @[simp]
 theorem map_id : map (𝟭 C) = AddMonoidHom.id (TriangulatedK0 C) :=
   PresentedK0.map_id _
@@ -388,8 +404,8 @@ theorem map_congr {F' : C ⥤ D} [F'.CommShift ℤ] [F'.IsTriangulated]
     (h : ∀ X : C, Nonempty (F.obj X ≅ F'.obj X)) : map F = map F' :=
   PresentedK0.map_congr h _ _
 
-/-- An element of `TriangulatedK0 D` lies in the range of `map F` if and only if it is the class
-of `F.obj X` for some object `X : C`. -/
+/-- An element of {lean}`TriangulatedK0 D` lies in the range of {lean}`map F` if and only if it is
+the class of {lean}`F.obj` applied to $`X` for some object $`X : C`. -/
 theorem mem_range_map_iff {y : TriangulatedK0 D} :
     y ∈ (map F).range ↔ ∃ X : C, (of (F.obj X) : TriangulatedK0 D) = y := by
   rw [AddMonoidHom.mem_range, of_surjective.exists]
@@ -401,10 +417,10 @@ section Equivalence
 
 variable (e : C ≌ D) [e.functor.CommShift ℤ] [e.functor.IsTriangulated]
 
-/-- **Equivalence invariance of triangulated `K₀`**: an equivalence whose functor is triangulated
+/-- *Equivalence invariance of triangulated $`K_0`*: an equivalence whose functor is triangulated
 induces an isomorphism of triangulated Grothendieck groups. The inverse functor inherits a
-compatible shift and is triangulated (`CategoryTheory.Equivalence.commShiftInverse`,
-`CategoryTheory.Equivalence.IsTriangulated.mk'`), so no data about it is needed. -/
+compatible shift and is triangulated ({name}`CategoryTheory.Equivalence.commShiftInverse`,
+{name}`CategoryTheory.Equivalence.IsTriangulated.mk'`), so no data about it is needed. -/
 noncomputable def mapEquiv : TriangulatedK0 C ≃+ TriangulatedK0 D :=
   letI := e.commShiftInverse ℤ
   letI : e.CommShift ℤ := e.commShift_of_functor ℤ
@@ -433,12 +449,12 @@ end Equivalence
 section Biadditive
 
 variable (C D) in
-/-- A biadditive invariant for triangulated `K₀`: a function on pairs of objects which, in each
+/-- A biadditive invariant for triangulated $`K_0`: a function on pairs of objects which, in each
 variable separately, is additive on distinguished triangles. It is then constant on isomorphism
-classes in each variable, by `TauCeti.TriangulatedK0.AdditiveInvariant.map_iso`. These are exactly
-the data that descend to a biadditive map `TriangulatedK0 C →+ TriangulatedK0 D →+ G`; see
-`TauCeti.TriangulatedK0.BiadditiveInvariant.bilift` and
-`TauCeti.TriangulatedK0.BiadditiveInvariant.bilift_unique`. -/
+classes in each variable, by {name}`TauCeti.TriangulatedK0.AdditiveInvariant.map_iso`. These are
+exactly the data that descend to a biadditive map from {name}`TauCeti.TriangulatedK0` of $`C` and of
+$`D` to $`G`; see {forward}`TauCeti.TriangulatedK0.BiadditiveInvariant.bilift` and
+{forward}`TauCeti.TriangulatedK0.BiadditiveInvariant.bilift_unique`. -/
 @[ext]
 structure BiadditiveInvariant (G : Type*) [AddCommGroup G] where
   /-- The value of the invariant on a pair of objects. -/
@@ -455,7 +471,7 @@ namespace BiadditiveInvariant
 variable (a : BiadditiveInvariant C D G)
 
 /-- Regard a triangle-additive invariant in two variables as an invariant for the two
-`triangulatedRelations` presentations. -/
+{name}`triangulatedRelations` presentations. -/
 private def toPresented :
     PresentedK0.BiadditiveInvariant (triangulatedRelations C) (triangulatedRelations D) G :=
   let left (Y : D) : AdditiveInvariant C G :=
@@ -494,16 +510,16 @@ variable {K : Type u''} [Category.{v''} K] [Preadditive K] [HasZeroObject K] [Ha
   (F : C ⥤ D ⥤ K) [∀ X, (F.obj X).CommShift ℤ] [∀ X, (F.obj X).IsTriangulated]
   [∀ Y, (F.flip.obj Y).CommShift ℤ] [∀ Y, (F.flip.obj Y).IsTriangulated]
 
-/-- The class `[F(X, Y)]` of a bifunctor which is triangulated in each variable, as a biadditive
+/-- The class $`[F(X, Y)]` of a bifunctor which is triangulated in each variable, as a biadditive
 invariant. -/
 private noncomputable def map₂Invariant : BiadditiveInvariant C D (TriangulatedK0 K) where
   obj X Y := of ((F.obj X).obj Y)
   map_distTriang₁ T hT Y := of_distTriang ((F.flip.obj Y).map_distinguished T hT)
   map_distTriang₂ X T hT := of_distTriang ((F.obj X).map_distinguished T hT)
 
-/-- **Biadditivity of triangulated `K₀`**: a bifunctor which is triangulated in each variable
+/-- *Biadditivity of triangulated $`K_0`*: a bifunctor which is triangulated in each variable
 separately induces a biadditive map of triangulated Grothendieck groups, sending the pair of
-classes `([X], [Y])` to `[F(X, Y)]`. No compatibility between the two commutations with the shift
+classes $`([X], [Y])` to $`[F(X, Y)]`. No compatibility between the two commutations with the shift
 is needed. -/
 noncomputable def map₂ : TriangulatedK0 C →+ TriangulatedK0 D →+ TriangulatedK0 K :=
   (map₂Invariant F).bilift
@@ -521,7 +537,7 @@ section FullSubcategory
 variable (P : ObjectProperty C) [P.IsTriangulated] [EssentiallySmall.{w'} P.FullSubcategory]
 
 omit [EssentiallySmall.{w} C] in
-/-- In triangulated `K₀` of a full triangulated subcategory, a distinguished triangle of the
+/-- In triangulated $`K_0` of a full triangulated subcategory, a distinguished triangle of the
 ambient category whose three vertices lie in the subcategory gives the defining relation. The
 triangle need not be one of the subcategory: its connecting morphism is only required to exist in
 the ambient category. -/
@@ -539,8 +555,8 @@ theorem of_fullSubcategory_distTriang {T : Triangle C} (hT : T ∈ distTriang C)
       (Triangle.π₃.mapIso e))]
   exact of_distTriang hT'
 
-/-- An element of `TriangulatedK0 C` lies in the range of `map P.ι` if and only if it is the
-class of an object satisfying `P`. -/
+/-- An element of {lean}`TriangulatedK0 C` lies in the range of {lean}`map P.ι` if and only if it is
+the class of an object satisfying {lean}`P`. -/
 theorem mem_range_map_ι_iff {x : TriangulatedK0 C} :
     x ∈ (map P.ι).range ↔ ∃ X : C, P X ∧ (of X : TriangulatedK0 C) = x := by
   rw [mem_range_map_iff]
@@ -552,7 +568,7 @@ end FullSubcategory
 section Comparison
 
 variable (C) in
-/-- **The canonical comparison from split `K₀` to triangulated `K₀`.** It is induced by the class
+/-- *The canonical comparison from split $`K_0` to triangulated $`K_0`.* It is induced by the class
 map, which respects the biproduct relations because the biproduct triangles are distinguished. -/
 noncomputable def fromSplit : SplitK0 C →+ TriangulatedK0 C :=
   SplitK0.lift
@@ -564,19 +580,19 @@ noncomputable def fromSplit : SplitK0 C →+ TriangulatedK0 C :=
 lemma fromSplit_of (X : C) : fromSplit C (SplitK0.of X) = (of X : TriangulatedK0 C) :=
   SplitK0.lift_of _ X
 
-/-- The canonical comparison out of split `K₀` is the unique homomorphism preserving the classes
+/-- The canonical comparison out of split $`K_0` is the unique homomorphism preserving the classes
 of objects. -/
 theorem fromSplit_unique (f : SplitK0 C →+ TriangulatedK0 C)
     (hf : ∀ X : C, f (SplitK0.of X) = (of X : TriangulatedK0 C)) : f = fromSplit C :=
   SplitK0.hom_ext fun X => by rw [hf, fromSplit_of]
 
-/-- The canonical comparison out of split `K₀` is surjective: the classes of objects generate
-triangulated `K₀`, so triangulated `K₀` is a quotient of split `K₀`. -/
+/-- The canonical comparison out of split $`K_0` is surjective: the classes of objects generate
+triangulated $`K_0`, so triangulated $`K_0` is a quotient of split $`K_0`. -/
 theorem fromSplit_surjective : Function.Surjective (fromSplit C) :=
   surjective_of_forall_of_mem_range fun X => ⟨SplitK0.of X, fromSplit_of X⟩
 
-/-- **Naturality of the comparison out of split `K₀`** in a triangulated functor, which is in
-particular additive and so also acts on split `K₀`. -/
+/-- *Naturality of the comparison out of split $`K_0`* in a triangulated functor, which is in
+particular additive and so also acts on split $`K_0`. -/
 theorem map_comp_fromSplit (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated] :
     (map F).comp (fromSplit C) = (fromSplit D).comp (SplitK0.map F) :=
   SplitK0.hom_ext fun X => by
@@ -593,10 +609,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
 
 variable (C) in
-/-- The triangle relations `[T.obj₂] - [T.obj₁] - [T.obj₃]` of the distinguished triangles of
-`C` as integral combinations of objects, before passing to isomorphism classes. Their codes are
-the relations `TauCeti.triangulatedRelations C`, so they present triangulated `K₀` over every
-model of the isomorphism classes of `C`. -/
+/-- The triangle relations
+$`[\operatorname{obj}_2(T)] - [\operatorname{obj}_1(T)] - [\operatorname{obj}_3(T)]` of the
+distinguished triangles of {lean}`C` as integral combinations of objects, before passing to
+isomorphism classes. Their codes are the relations {name}`TauCeti.triangulatedRelations` of $`C`, so
+they present triangulated $`K_0` over every model of the isomorphism classes of {lean}`C`. -/
 def triangulatedObjectRelations : Set (FreeAddCommGroup C) :=
   {r | ∃ T : Triangle C, T ∈ distTriang C ∧ r = .of T.obj₂ - .of T.obj₁ - .of T.obj₃}
 
@@ -610,7 +627,7 @@ lemma mem_triangulatedObjectRelations_iff {r : FreeAddCommGroup C} :
 variable [EssentiallySmall.{w} C]
 
 /-- The codes of the object-level triangle relations are the triangle relations presenting
-triangulated `K₀`. -/
+triangulated $`K_0`. -/
 lemma image_triangulatedObjectRelations :
     FreeAddCommGroup.map objectCode '' triangulatedObjectRelations C = triangulatedRelations C := by
   ext r
@@ -620,10 +637,10 @@ namespace TriangulatedK0
 
 variable {I J : Type*}
 
-/-- Triangulated `K₀` presented over a model `m` of the isomorphism classes of `C`: the canonical
-isomorphism from `TriangulatedK0 C` to the free abelian group on the index type of `m` modulo the
-codes of the triangle relations. It preserves the class of every object, so triangulated `K₀`
-does not depend on the skeleton used to build it. -/
+/-- Triangulated $`K_0` presented over a model {lean}`m` of the isomorphism classes of {lean}`C`:
+the canonical isomorphism from {lean}`TriangulatedK0 C` to the free abelian group on the index type
+of {lean}`m` modulo the codes of the triangle relations. It preserves the class of every object, so
+triangulated $`K_0` does not depend on the skeleton used to build it. -/
 noncomputable def isoClassModelEquiv (m : IsoClassModel C I) :
     TriangulatedK0 C ≃+ m.K0 (triangulatedObjectRelations C) :=
   IsoClassModel.K0.presentedK0Equiv m image_triangulatedObjectRelations
@@ -638,8 +655,8 @@ lemma isoClassModelEquiv_symm_of (m : IsoClassModel C I) (X : C) :
     (isoClassModelEquiv m).symm (IsoClassModel.K0.of X) = of X :=
   IsoClassModel.K0.presentedK0Equiv_symm_of _ X
 
-/-- The presentations of triangulated `K₀` over two models differ by the canonical isomorphism
-`TauCeti.IsoClassModel.K0.equiv` between them. -/
+/-- The presentations of triangulated $`K_0` over two models differ by the canonical isomorphism
+{name}`TauCeti.IsoClassModel.K0.equiv` between them. -/
 @[simp]
 lemma isoClassModelEquiv_trans_equiv (m : IsoClassModel C I) (m' : IsoClassModel C J) :
     (isoClassModelEquiv m).trans (IsoClassModel.K0.equiv m m' (triangulatedObjectRelations C)) =

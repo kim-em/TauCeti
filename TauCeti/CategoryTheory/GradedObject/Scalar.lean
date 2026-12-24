@@ -7,14 +7,18 @@ module
 
 public import Mathlib.CategoryTheory.GradedObject.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-dependent scalars on graded tensor products
 
-`CategoryTheory.GradedObject.Monoidal.scaleTensorObj` multiplies the summand of bidegree
-`(i, j)` by a prescribed scalar. Unit-valued scalars give an automorphism
-`scaleTensorIso`. These maps provide tensorators for changes of cocycle in graded categories.
-The construction uses Mathlib's `tensorObjDesc` and its coproduct inclusions.
+{forward}`CategoryTheory.GradedObject.Monoidal.scaleTensorObj` multiplies the summand of bidegree
+$`(i, j)` by a prescribed scalar. Unit-valued scalars give an automorphism
+{forward (full := CategoryTheory.GradedObject.Monoidal.scaleTensorIso)}`scaleTensorIso`. These maps
+provide tensorators for changes of cocycle in graded categories. The construction uses Mathlib's
+{name}`CategoryTheory.GradedObject.Monoidal.tensorObjDesc` and its coproduct inclusions.
 -/
 
 public section
@@ -32,7 +36,7 @@ section Binary
 
 variable (X Y : GradedObject I C) [HasTensor X Y]
 
-/-- Multiply the summand of bidegree `(i, j)` by `u i j`. -/
+/-- Multiply the summand of bidegree $`(i, j)` by $`u(i, j)`. -/
 def scaleTensorObj (u : I → I → R) : tensorObj X Y ⟶ tensorObj X Y := fun n ↦
   tensorObjDesc fun i j h ↦ u i j • ιTensorObj X Y i j n h
 
@@ -77,12 +81,12 @@ def scaleTensorIso (u : I → I → Rˣ) : tensorObj X Y ≅ tensorObj X Y where
   hom_inv_id := by rw [scaleTensorObj_comp]; simp
   inv_hom_id := by rw [scaleTensorObj_comp]; simp
 
-/-- The forward map of `scaleTensorIso`. -/
+/-- The forward map of {name}`scaleTensorIso`. -/
 @[simp]
 lemma scaleTensorIso_hom (u : I → I → Rˣ) :
     (scaleTensorIso X Y u).hom = scaleTensorObj X Y fun i j ↦ (u i j : R) := (rfl)
 
-/-- The inverse map of `scaleTensorIso`. -/
+/-- The inverse map of {name}`scaleTensorIso`. -/
 @[simp]
 lemma scaleTensorIso_inv (u : I → I → Rˣ) :
     (scaleTensorIso X Y u).inv = scaleTensorObj X Y fun i j ↦ (((u i j)⁻¹ : Rˣ) : R) := (rfl)
@@ -90,8 +94,8 @@ lemma scaleTensorIso_inv (u : I → I → Rˣ) :
 variable {S : Type*} [CommSemiring S] [Linear S C] [MonoidalPreadditive C]
   [MonoidalLinear S C] in
 /-- Degreewise scalar maps compare two tensor scalings whenever their scalars satisfy
-`u i j * t (i + j) = t i * t j * v i j`. This is the tensor compatibility equation for a
-scalar natural transformation. -/
+$`u(i, j) \cdot t(i + j) = t(i) \cdot t(j) \cdot v(i, j)`. This is the tensor compatibility equation
+for a scalar natural transformation. -/
 lemma scaleTensorObj_comp_smul_id (u v : I → I → S) (t : I → S)
     (h : ∀ i j, u i j * t (i + j) = t i * t j * v i j) :
     scaleTensorObj X Y u ≫ (fun n ↦ t n • 𝟙 (tensorObj X Y n)) =
@@ -114,7 +118,7 @@ end Binary
 
 section Triple
 
-/-- A scalar on the outer left-associated tensor product acts in bidegree `(i + j, k)`. -/
+/-- A scalar on the outer left-associated tensor product acts in bidegree $`(i + j, k)`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃'_scaleTensorObj (X Y Z : GradedObject I C)
     [HasTensor X Y] [HasTensor (tensorObj X Y) Z]
@@ -123,7 +127,7 @@ lemma ιTensorObj₃'_scaleTensorObj (X Y Z : GradedObject I C)
       u (i + j) k • ιTensorObj₃' X Y Z i j k n h := by
   simp [ιTensorObj₃', Linear.comp_smul]
 
-/-- A scalar on the outer right-associated tensor product acts in bidegree `(i, j + k)`. -/
+/-- A scalar on the outer right-associated tensor product acts in bidegree $`(i, j + k)`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃_scaleTensorObj (X Y Z : GradedObject I C)
     [HasTensor Y Z] [HasTensor X (tensorObj Y Z)]
@@ -134,7 +138,7 @@ lemma ιTensorObj₃_scaleTensorObj (X Y Z : GradedObject I C)
 
 variable [MonoidalPreadditive C] [MonoidalLinear R C]
 
-/-- Scaling the first two factors of a homogeneous triple acts in bidegree `(i, j)`. -/
+/-- Scaling the first two factors of a homogeneous triple acts in bidegree $`(i, j)`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃'_tensorHom_scaleTensorObj (X Y Z : GradedObject I C)
     [HasTensor X Y] [HasTensor (tensorObj X Y) Z]
@@ -144,7 +148,7 @@ lemma ιTensorObj₃'_tensorHom_scaleTensorObj (X Y Z : GradedObject I C)
   simp [ιTensorObj₃', tensorHom_id, ← MonoidalCategory.comp_whiskerRight_assoc,
     Linear.smul_comp]
 
-/-- Scaling the last two factors of a homogeneous triple acts in bidegree `(j, k)`. -/
+/-- Scaling the last two factors of a homogeneous triple acts in bidegree $`(j, k)`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃_tensorHom_scaleTensorObj (X Y Z : GradedObject I C)
     [HasTensor Y Z] [HasTensor X (tensorObj Y Z)]

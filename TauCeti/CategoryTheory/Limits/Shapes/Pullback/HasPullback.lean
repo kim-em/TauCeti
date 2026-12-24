@@ -7,22 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks along a first projection
 
-`CategoryTheory.Limits.hasPullback_fst_of_comp` gives the iterated pullback needed to
+{forward}`CategoryTheory.Limits.hasPullback_fst_of_comp` gives the iterated pullback needed to
 restrict a base change to a map into the original source. It generalizes the instance in
-`Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic` by replacing
-`HasPullbacksAlong g` with the existence of the two relevant pullbacks along `g`.
+{module}`Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic` by replacing
+{name}`CategoryTheory.Limits.HasPullbacksAlong` for $`g` with the existence of the two relevant
+pullbacks along $`g`.
 -/
 
 public section
 
 namespace CategoryTheory.Limits
 
-/-- If `f` and `e ≫ f` have pullbacks along `g`, then `e` has a pullback along the first
-projection of `pullback f g`. -/
+/-- If {lean}`f` and $`e \gg f` have pullbacks along {lean}`g`, then {lean}`e` has a pullback along
+the first projection of {lean}`pullback f g`. -/
 theorem hasPullback_fst_of_comp {C : Type*} [Category* C] {W X Y Z : C}
     (e : W ⟶ X) (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback (e ≫ f) g] :
     HasPullback e (pullback.fst f g) :=

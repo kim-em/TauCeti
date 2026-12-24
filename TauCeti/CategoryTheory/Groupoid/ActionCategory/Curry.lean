@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Action
 
+set_option doc.verso true
+
 /-!
 # Uncurrying a functor on the action groupoid
 
@@ -20,7 +22,8 @@ namespace CategoryTheory.ActionCategory
 
 variable {G X H : Type*} [Group G] [MulAction G X] [Group H]
 
-/-- Uncurrying `curry F` with the law `curry_apply_right` recovers the original functor `F`. -/
+/-- Uncurrying {lean}`curry F` with the law {name}`curry_apply_right` recovers the original functor
+{lean}`F`. -/
 @[simp]
 theorem uncurry_curry (F : ActionCategory G X ⥤ SingleObj H) :
     uncurry (curry F) (curry_apply_right _) = F := by

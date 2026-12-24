@@ -8,19 +8,21 @@ module
 public import TauCeti.CategoryTheory.Linear.UniversalConstruction.Reconstruction
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 
+set_option doc.verso true
+
 /-!
 # Coefficient change for resolved state spaces
 
 A finite resolution of an identity through a distinguished object makes coefficient change
-of universal-construction state spaces invertible. The comparison sends `s ⊗ [a]` to
-`s • [F(a)]`, where `F` is a coefficient-compatible linear functor. Its inverse uses the
+of universal-construction state spaces invertible. The comparison sends $`s \otimes [a]` to
+$`s \cdot [F(a)]`, where $`F` is a coefficient-compatible linear functor. Its inverse uses the
 outgoing tests in the resolution as coordinates. The target category may have additional
 fillings and tests: the transported resolution still reconstructs every target state.
 
 No flatness or freeness is assumed, and no general commutation of pairing radicals with
 scalar extension is asserted. This is the coefficient-change argument using explicit
 identity resolutions, as in H. Goertz, L. Marino and P. Wedrich,
-*Monoidal 2-categories from foam evaluation*, arXiv:2602.11120v1, Lemmas 3.24–3.26.
+_Monoidal 2-categories from foam evaluation_, arXiv:2602.11120v1, Lemmas 3.24–3.26.
 -/
 
 public section

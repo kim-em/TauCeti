@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Functor.KanExtension.Stage.Recovery.Diagram
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete.Stage
 
+set_option doc.verso true
+
 /-!
 # Presheaf recovery along a pseudofunctor
 

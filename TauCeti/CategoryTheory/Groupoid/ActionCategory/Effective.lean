@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Basic
 public import TauCeti.GroupTheory.GroupAction.Effective
 
+set_option doc.verso true
+
 /-!
 # The projection to the faithful action groupoid
 
@@ -20,7 +22,7 @@ on a nonempty space exactly when there was no kernel to remove.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section

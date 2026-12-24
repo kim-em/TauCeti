@@ -15,60 +15,64 @@ public import TauCeti.CategoryTheory.Triangulated.TStructure.Bounded
 public import TauCeti.Algebra.BigOperators.AlternatingSum
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian K₀ and the bounded derived category
 
-For an essentially small abelian category `A` whose bounded derived category is essentially small,
+For an essentially small abelian category $`A` whose bounded derived category is essentially small,
 this file proves that the canonical additive homomorphism
 
-```text
+```
 K₀(A) ⟶ K₀(Dᵇ(A)),
 ```
 
-sending `[X]` to the class of the complex with `X` in degree zero, is an isomorphism. A short exact
-sequence in `A` gives a distinguished triangle between the corresponding degree-zero complexes, so
-the map is well defined.
+sending $`[X]` to the class of the complex with $`X` in degree zero, is an isomorphism. A short
+exact sequence in $`A` gives a distinguished triangle between the corresponding degree-zero
+complexes, so the map is well defined.
 
-The inverse sends the class of a bounded complex `X` to the alternating sum `∑ n, (-1)ⁿ [Hⁿ X]` of
-its cohomology classes. Consequently, the comparison identifies a bounded complex in triangulated
-`K₀` with the alternating sum of its cohomology objects placed in degree zero.
+The inverse sends the class of a bounded complex $`X` to the alternating sum
+$`\sum_n (-1)^n [H^n(X)]` of its cohomology classes. Consequently, the comparison identifies a
+bounded complex in triangulated $`K_0` with the alternating sum of its cohomology objects placed in
+degree zero.
 
 ## Main definitions
 
-* `TauCeti.AbelianK0.toBoundedDerivedK0` is induced by the degree-zero embedding into the bounded
-  derived category.
-* `TauCeti.AbelianK0.boundedDerivedK0Equiv`: the isomorphism between abelian `K₀` and triangulated
-  `K₀` of the bounded derived category.
+* {forward}`TauCeti.AbelianK0.toBoundedDerivedK0` is induced by the degree-zero embedding into the
+  bounded derived category.
+* {forward}`TauCeti.AbelianK0.boundedDerivedK0Equiv`: the isomorphism between abelian $`K_0` and
+  triangulated $`K_0` of the bounded derived category.
 
 ## Main results
 
-* `TauCeti.TriangulatedK0.of_singleFunctor_shortExact` is the triangulated `K₀` relation between
-  the degree-zero objects of a short exact sequence.
-* `TauCeti.AbelianK0.sum_negOnePow_of_homology_of_distTriang`: the alternating class of the
+* {forward}`TauCeti.TriangulatedK0.of_singleFunctor_shortExact` is the triangulated $`K_0` relation
+  between the degree-zero objects of a short exact sequence.
+* {forward}`TauCeti.AbelianK0.sum_negOnePow_of_homology_of_distTriang`: the alternating class of the
   cohomology is additive on distinguished triangles of the derived category.
-* `TauCeti.AbelianK0.boundedDerivedK0Equiv_symm_of`: the inverse comparison is the alternating
-  class of the cohomology.
-* `TauCeti.TriangulatedK0.of_eq_sum_homology`: in triangulated `K₀` of the bounded derived
-  category, the class of a bounded complex is the alternating sum of the classes of its cohomology
-  objects placed in degree zero.
-* `TauCeti.AbelianK0.heartK0Equiv_symm_boundedDerivedK0Equiv_of`: the comparison agrees with
-  `CategoryTheory.Triangulated.TStructure.heartK0Equiv` for the heart of the t-structure of the
-  bounded derived category, under the inclusion of `A` into that heart in degree zero.
+* {forward}`TauCeti.AbelianK0.boundedDerivedK0Equiv_symm_of`: the inverse comparison is the
+  alternating class of the cohomology.
+* {forward}`TauCeti.TriangulatedK0.of_eq_sum_homology`: in triangulated $`K_0` of the bounded
+  derived category, the class of a bounded complex is the alternating sum of the classes of its
+  cohomology objects placed in degree zero.
+* {forward}`TauCeti.AbelianK0.heartK0Equiv_symm_boundedDerivedK0Equiv_of`: the comparison agrees
+  with {name}`CategoryTheory.Triangulated.TStructure.heartK0Equiv` for the heart of the t-structure
+  of the bounded derived category, under the inclusion of $`A` into that heart in degree zero.
 
 ## Mathlib infrastructure
 
-The degree-zero embedding `DerivedCategory.singleFunctor`, the distinguished triangle
-`ShortComplex.ShortExact.singleTriangle`, the homological functor `homologyFunctor A 0` with its
-shift sequence (`DerivedCategory.shift_homologyFunctor`) and the representation of bounded objects
-by bounded complexes `DerivedCategory.exists_iso_Q_obj_of_isGE_of_isLE` are from Mathlib's
-derived-category API. The
-latter is used through the essential surjectivity of the localization functor
-`TauCeti.DerivedCategory.Bounded.Qh` from the bounded homotopy category.
+The degree-zero embedding {name}`DerivedCategory.singleFunctor`, the distinguished triangle
+{name (full := CategoryTheory.ShortComplex.ShortExact.singleTriangle)}`ShortComplex.ShortExact.singleTriangle`,
+the homological functor $`\operatorname{homologyFunctor}(A, 0)` with its shift sequence
+({name}`DerivedCategory.shift_homologyFunctor`) and the representation of bounded objects by bounded
+complexes {name}`DerivedCategory.exists_iso_Q_obj_of_isGE_of_isLE` are from Mathlib's
+derived-category API. The latter is used through the essential surjectivity of the localization
+functor {name}`TauCeti.DerivedCategory.Bounded.Qh` from the bounded homotopy category.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Exercise 9.15, for the comparison between the Grothendieck group of an abelian category and that
   of its bounded derived category.
 -/
@@ -111,7 +115,7 @@ variable [EssentiallySmall.{w''} (DerivedCategory.Bounded A)]
 namespace TriangulatedK0
 
 /-- A short exact sequence gives a distinguished triangle in the bounded derived category, so
-its degree-zero objects satisfy the triangulated `K₀` relation. -/
+its degree-zero objects satisfy the triangulated $`K_0` relation. -/
 theorem of_singleFunctor_shortExact {S : ShortComplex A} (hS : S.ShortExact) :
     of ((DerivedCategory.Bounded.singleFunctor A 0).obj S.X₂) =
       of ((DerivedCategory.Bounded.singleFunctor A 0).obj S.X₁) +
@@ -134,12 +138,14 @@ namespace AbelianK0
 
 variable [HasDerivedCategory.{w'} A]
 
-/-- **The alternating class of the cohomology is additive on distinguished triangles.** For a
-distinguished triangle `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` in the derived category and finite sets `s₁`, `s₂`,
-`s₃` of degrees outside which the cohomology of `X`, `Y` and `Z` vanishes,
-`∑ n ∈ s₂, (-1)ⁿ [Hⁿ Y] = ∑ n ∈ s₁, (-1)ⁿ [Hⁿ X] + ∑ n ∈ s₃, (-1)ⁿ [Hⁿ Z]` in abelian `K₀`. This
-is `TauCeti.AbelianK0.sum_negOnePow_of_shift_obj_of_distTriang` for the homological functor
-`homologyFunctor A 0`, whose shift by `n` is `homologyFunctor A n`. -/
+/-- *The alternating class of the cohomology is additive on distinguished triangles.* For a
+distinguished triangle $`X \longrightarrow Y \longrightarrow Z \longrightarrow X[1]` in the derived
+category and finite sets {lean}`s₁`, {lean}`s₂`, {lean}`s₃` of degrees outside which the cohomology
+of $`X`, $`Y` and $`Z` vanishes,
+$`\sum_{n \in s_2} (-1)^n [H^n(Y)] = \sum_{n \in s_1} (-1)^n [H^n(X)] + \sum_{n \in s_3} (-1)^n [H^n(Z)]`
+in abelian $`K_0`. This is {name}`TauCeti.AbelianK0.sum_negOnePow_of_shift_obj_of_distTriang` for
+the homological functor {lean}`homologyFunctor A 0`, whose shift by $`n` is
+$`\operatorname{homologyFunctor}(A, n)`. -/
 theorem sum_negOnePow_of_homology_of_distTriang {T : Triangle (DerivedCategory A)}
     (hT : T ∈ distTriang _) {s₁ s₂ s₃ : Finset ℤ}
     (h₁ : ∀ n ∉ s₁, IsZero ((homologyFunctor A n).obj T.obj₁))
@@ -187,7 +193,7 @@ variable [EssentiallySmall.{w} A] [HasDerivedCategory.{w'} A]
 
 namespace AbelianK0
 
-/-- The canonical homomorphism from abelian `K₀` to the triangulated `K₀` of the bounded derived
+/-- The canonical homomorphism from abelian $`K_0` to the triangulated $`K_0` of the bounded derived
 category. It sends the class of an object to the class of the complex concentrated in degree
 zero. -/
 noncomputable def toBoundedDerivedK0 : AbelianK0 A →+ TriangulatedK0 (DerivedCategory.Bounded A) :=
@@ -195,15 +201,15 @@ noncomputable def toBoundedDerivedK0 : AbelianK0 A →+ TriangulatedK0 (DerivedC
     { obj := fun X ↦ TriangulatedK0.of ((DerivedCategory.Bounded.singleFunctor A 0).obj X)
       map_shortExact := fun _ hS ↦ TriangulatedK0.of_singleFunctor_shortExact hS }
 
-/-- The canonical map to derived `K₀` sends an object class to the class of its degree-zero
+/-- The canonical map to derived $`K_0` sends an object class to the class of its degree-zero
 complex. -/
 @[simp] theorem toBoundedDerivedK0_of (X : A) :
     toBoundedDerivedK0 (of X) =
       TriangulatedK0.of ((DerivedCategory.Bounded.singleFunctor A 0).obj X) :=
   lift_of _ X
 
-/-- The alternating class of the cohomology is a left inverse of `toBoundedDerivedK0`: an object
-placed in degree zero has its only cohomology in degree zero. -/
+/-- The alternating class of the cohomology is a left inverse of {name}`toBoundedDerivedK0`: an
+object placed in degree zero has its only cohomology in degree zero. -/
 private lemma lift_boundedDerivedHomologyEulerChar_comp_toBoundedDerivedK0 :
     (TriangulatedK0.lift boundedDerivedHomologyEulerChar).comp toBoundedDerivedK0 =
       AddMonoidHom.id (AbelianK0 A) :=
@@ -219,7 +225,7 @@ private lemma lift_boundedDerivedHomologyEulerChar_comp_toBoundedDerivedK0 :
       Units.val_one, one_smul, AddMonoidHom.id_apply]
     exact of_congr ((DerivedCategory.singleFunctorCompHomologyFunctorIso A 0).app X)
 
-/-- Every class in triangulated `K₀` of the bounded derived category comes from abelian `K₀`: it
+/-- Every class in triangulated $`K_0` of the bounded derived category comes from abelian $`K_0`: it
 is a class in the bounded homotopy category, where the class of a complex is the alternating sum of
 the classes of its terms. -/
 private lemma toBoundedDerivedK0_surjective :
@@ -240,7 +246,7 @@ private lemma toBoundedDerivedK0_surjective :
   exact TriangulatedK0.of_congr ((DerivedCategory.Bounded.Qh A).objObjPreimageIso Y)
 
 variable (A) in
-/-- **Abelian `K₀` is triangulated `K₀` of the bounded derived category.** The class of an object
+/-- *Abelian $`K_0` is triangulated $`K_0` of the bounded derived category.* The class of an object
 goes to the class of that object placed in degree zero, and in the inverse direction the class of a
 bounded complex goes to the alternating sum of the classes of its cohomology objects. -/
 noncomputable def boundedDerivedK0Equiv :
@@ -253,16 +259,16 @@ noncomputable def boundedDerivedK0Equiv :
         lift_boundedDerivedHomologyEulerChar_comp_toBoundedDerivedK0, AddMonoidHom.id_apply,
         AddMonoidHom.id_apply])
 
-/-- The forward map of `TauCeti.AbelianK0.boundedDerivedK0Equiv` is
-`TauCeti.AbelianK0.toBoundedDerivedK0`. -/
+/-- The forward map of {name}`TauCeti.AbelianK0.boundedDerivedK0Equiv` is
+{name}`TauCeti.AbelianK0.toBoundedDerivedK0`. -/
 @[simp]
 lemma boundedDerivedK0Equiv_toAddMonoidHom :
     ((boundedDerivedK0Equiv A : AbelianK0 A ≃+ TriangulatedK0 (DerivedCategory.Bounded A)) :
       AbelianK0 A →+ TriangulatedK0 (DerivedCategory.Bounded A)) = toBoundedDerivedK0 :=
   (rfl)
 
-/-- `TauCeti.AbelianK0.boundedDerivedK0Equiv` sends the class of an object to the class of that
-object placed in degree zero. -/
+/-- {name}`TauCeti.AbelianK0.boundedDerivedK0Equiv` sends the class of an object to the class of
+that object placed in degree zero. -/
 @[simp]
 lemma boundedDerivedK0Equiv_of (X : A) :
     boundedDerivedK0Equiv A (of X) =
@@ -272,7 +278,7 @@ lemma boundedDerivedK0Equiv_of (X : A) :
       DFunLike.congr_fun (boundedDerivedK0Equiv_toAddMonoidHom (A := A)) (of X)
     _ = _ := toBoundedDerivedK0_of X
 
-/-- The inverse comparison sends a degree-zero complex to its class in abelian `K₀`. -/
+/-- The inverse comparison sends a degree-zero complex to its class in abelian $`K_0`. -/
 @[simp]
 theorem boundedDerivedK0Equiv_symm_of_singleFunctor (X : A) :
     (boundedDerivedK0Equiv A).symm
@@ -280,9 +286,9 @@ theorem boundedDerivedK0Equiv_symm_of_singleFunctor (X : A) :
   simpa only [boundedDerivedK0Equiv_of] using
     (boundedDerivedK0Equiv A).symm_apply_apply (of X)
 
-/-- The inverse of `TauCeti.AbelianK0.boundedDerivedK0Equiv` sends the class of a bounded complex
-to the alternating sum of the classes of its cohomology objects, summed over any finite set of
-degrees outside which the cohomology vanishes. -/
+/-- The inverse of {name}`TauCeti.AbelianK0.boundedDerivedK0Equiv` sends the class of a bounded
+complex to the alternating sum of the classes of its cohomology objects, summed over any finite set
+of degrees outside which the cohomology vanishes. -/
 theorem boundedDerivedK0Equiv_symm_of (X : DerivedCategory.Bounded A) {s : Finset ℤ}
     (hs : ∀ n ∉ s, IsZero ((homologyFunctor A n).obj X.obj)) :
     (boundedDerivedK0Equiv A).symm (TriangulatedK0.of X) =
@@ -290,13 +296,14 @@ theorem boundedDerivedK0Equiv_symm_of (X : DerivedCategory.Bounded A) {s : Finse
   rw [boundedDerivedK0Equiv, AddMonoidHom.toAddEquiv_symm_apply, TriangulatedK0.lift_of,
     boundedDerivedHomologyEulerChar_obj _ hs]
 
-/-- **`boundedDerivedK0Equiv` is `heartK0Equiv` for the standard heart.** Triangulated `K₀` of the
-bounded derived category is identified with abelian `K₀` both through `A`
-(`TauCeti.AbelianK0.boundedDerivedK0Equiv`) and through the heart of the t-structure
-`t.onBounded` that the canonical t-structure induces on it
-(`CategoryTheory.Triangulated.TStructure.heartK0Equiv`). The two identifications agree under the
-inclusion of `A` into the heart in degree zero: the class of `X` corresponds to the class of `X`
-placed in degree zero. -/
+/-- *{name}`boundedDerivedK0Equiv` is
+{name (full := CategoryTheory.Triangulated.TStructure.heartK0Equiv)}`heartK0Equiv` for the standard
+heart.* Triangulated $`K_0` of the bounded derived category is identified with abelian $`K_0` both
+through {lean}`A` ({name}`TauCeti.AbelianK0.boundedDerivedK0Equiv`) and through the heart of the
+t-structure {name}`CategoryTheory.Triangulated.TStructure.onBounded` of $`t` that the canonical
+t-structure induces on it ({name}`CategoryTheory.Triangulated.TStructure.heartK0Equiv`). The two
+identifications agree under the inclusion of {lean}`A` into the heart in degree zero: the class of
+{lean}`X` corresponds to the class of {lean}`X` placed in degree zero. -/
 theorem heartK0Equiv_symm_boundedDerivedK0Equiv_of (X : A) :
     ((DerivedCategory.TStructure.t (C := A)).onBounded.heartK0Equiv
         (DerivedCategory.TStructure.t (C := A)).onBounded_bounded).symm
@@ -312,7 +319,7 @@ end AbelianK0
 
 namespace TriangulatedK0
 
-/-- **The class of a bounded complex** in triangulated `K₀` of the bounded derived category is the
+/-- *The class of a bounded complex* in triangulated $`K_0` of the bounded derived category is the
 alternating sum of the classes of its cohomology objects, each placed in degree zero. The sum runs
 over any finite set of degrees outside which the cohomology vanishes. -/
 theorem of_eq_sum_homology (X : DerivedCategory.Bounded A) {s : Finset ℤ}

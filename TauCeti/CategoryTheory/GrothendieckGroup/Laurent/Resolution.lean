@@ -8,55 +8,58 @@ module
 public import TauCeti.CategoryTheory.Exact.Graded.Resolution
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.FullSubcategory
 public import TauCeti.CategoryTheory.GrothendieckGroup.ProjectiveResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded resolution theorem
 
-Let `E` be a graded exact category and `P` a class of `E`-projectives containing a zero object,
-closed under binary biproducts, and stable under the grading shift `{1}`. The resolution theorem
-`TauCeti.ExactStructure.resolutionEquiv` identifies the exact `K₀` of `P` with the exact `K₀` of
-the objects of finite `P`-dimension, the inverse sending `[X]` to the alternating class of any
-finite `P`-resolution of `X`.
+Let $`E` be a graded exact category and $`P` a class of $`E`-projectives containing a zero object,
+closed under binary biproducts, and stable under the grading shift $`\{1\}`. The resolution theorem
+{name}`TauCeti.ExactStructure.resolutionEquiv` identifies the exact $`K_0` of $`P` with the exact
+$`K_0` of the objects of finite $`P`-dimension, the inverse sending $`[X]` to the alternating class
+of any finite $`P`-resolution of $`X`.
 
-Both full subcategories are shift-stable, so both carry induced graded exact structures and
-their Grothendieck groups are modules over `ℤ[q,q⁻¹]`, with `q` acting by the shift. This file
-proves that the resolution isomorphism is an isomorphism of `ℤ[q,q⁻¹]`-modules. The forward map
-is induced by the graded conflation-exact inclusion, hence `q`-linear; the content is that the
-inverse, the Euler class of a finite resolution, is `q`-linear as well: the alternating class of
-any finite resolution of `X{1}` is `q` times the alternating class of any finite resolution of
-`X`.
+Both full subcategories are shift-stable, so both carry induced graded exact structures and their
+Grothendieck groups are modules over $`\mathbb{Z}[q,q^{-1}]`, with $`q` acting by the shift. This
+file proves that the resolution isomorphism is an isomorphism of $`\mathbb{Z}[q,q^{-1}]`-modules.
+The forward map is induced by the graded conflation-exact inclusion, hence $`q`-linear; the content
+is that the inverse, the Euler class of a finite resolution, is $`q`-linear as well: the alternating
+class of any finite resolution of $`X\{1\}` is $`q` times the alternating class of any finite
+resolution of $`X`.
 
 ## Main definitions
 
-* `TauCeti.GradedExactStructure.laurentResolutionEquiv`: the resolution isomorphism between the
-  graded Grothendieck groups, as a `ℤ[q,q⁻¹]`-linear equivalence.
+* {forward}`TauCeti.GradedExactStructure.laurentResolutionEquiv`: the resolution isomorphism between
+  the graded Grothendieck groups, as a $`\mathbb{Z}[q,q^{-1}]`-linear equivalence.
 
 ## Main results
 
-* `TauCeti.GradedExactStructure.laurentResolutionEquiv_toLinearMap`: its forward map is the map
-  induced by the graded inclusion.
-* `TauCeti.GradedExactStructure.laurentResolutionEquiv_of` and
-  `TauCeti.GradedExactStructure.laurentResolutionEquiv_symm_of`: its values on classes; the
-  inverse sends `[X]` to the alternating sum of the graded classes of the terms of any finite
-  `P`-resolution of `X`.
-* `TauCeti.GradedExactStructure.foldAlternating_shift_eq_T_one_smul`: **the graded Euler class**:
-  the Euler class of `X{1}` is `q` times that of `X`.
+* {forward}`TauCeti.GradedExactStructure.laurentResolutionEquiv_toLinearMap`: its forward map is the
+  map induced by the graded inclusion.
+* {forward}`TauCeti.GradedExactStructure.laurentResolutionEquiv_of` and
+  {forward}`TauCeti.GradedExactStructure.laurentResolutionEquiv_symm_of`: its values on classes; the
+  inverse sends $`[X]` to the alternating sum of the graded classes of the terms of any finite
+  $`P`-resolution of $`X`.
+* {forward}`TauCeti.GradedExactStructure.foldAlternating_shift_eq_T_one_smul`: *the graded Euler
+  class*: the Euler class of $`X\{1\}` is $`q` times that of $`X`.
 
 ## Implementation notes
 
-The underlying exact structure of `TauCeti.GradedExactStructure.fullSubcategory` equals the
-ungraded induced structure `TauCeti.ExactStructure.fullSubcategory` only propositionally, by
-`TauCeti.GradedExactStructure.fullSubcategory_toExactStructure`. The two exact `K₀` groups are
-compared by the identity maps `TauCeti.ExactK0.ofLE` in both directions, and the ungraded
+The underlying exact structure of {name}`TauCeti.GradedExactStructure.fullSubcategory` equals the
+ungraded induced structure {name}`TauCeti.ExactStructure.fullSubcategory` only propositionally, by
+{name}`TauCeti.GradedExactStructure.fullSubcategory_toExactStructure`. The two exact $`K_0` groups
+are compared by the identity maps {name}`TauCeti.ExactK0.ofLE` in both directions, and the ungraded
 resolution theorem is transported along them.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Theorem 7.6:
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Theorem 7.6:
   the resolution theorem.
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for graded Grothendieck groups as
-  `ℤ[q,q⁻¹]`-modules with `[M{1}] = q[M]`.
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for graded Grothendieck groups as
+  $`\mathbb{Z}[q,q^{-1}]`-modules with $`[M\{1\}] = q[M]`.
 -/
 
 public section
@@ -88,7 +91,7 @@ local notation "hR" => E.isExtensionClosed_admitsFiniteResolution hproj
 local notation "hRshift" => E.admitsFiniteResolution_inverseImage_shift hshift
 
 /-- The resolution isomorphism between graded Grothendieck groups, as an additive equivalence:
-the ungraded one transported along `toUngraded`. -/
+the ungraded one transported along {name}`toUngraded`. -/
 private noncomputable def resolutionAddEquiv :
     LaurentK0 (E.fullSubcategory P hP hshift) ≃+
       LaurentK0 (E.fullSubcategory (E.admitsFiniteResolution P) hR hRshift) :=
@@ -115,11 +118,11 @@ private lemma resolutionAddEquiv_apply (x : LaurentK0 (E.fullSubcategory P hP hs
       exact congrArg _ (ObjectProperty.FullSubcategory.ext (ObjectProperty.ιOfLE_obj_obj _ X).symm)
   exact DFunLike.congr_fun key y
 
-/-- **The graded resolution theorem.** Let `P` be a class of `E`-projectives containing a zero
-object, closed under binary biproducts, and stable under the grading shift. Then the inclusion of
-`P` into the objects of finite `P`-dimension induces an isomorphism of graded Grothendieck groups
-as `ℤ[q,q⁻¹]`-modules. Its inverse sends the class of an object to its Euler class, by
-`TauCeti.GradedExactStructure.laurentResolutionEquiv_symm_of`. -/
+/-- *The graded resolution theorem.* Let {lean}`P` be a class of {lean}`E`-projectives containing a
+zero object, closed under binary biproducts, and stable under the grading shift. Then the inclusion
+of {lean}`P` into the objects of finite {lean}`P`-dimension induces an isomorphism of graded
+Grothendieck groups as $`\mathbb{Z}[q,q^{-1}]`-modules. Its inverse sends the class of an object to
+its Euler class, by {forward}`TauCeti.GradedExactStructure.laurentResolutionEquiv_symm_of`. -/
 noncomputable def laurentResolutionEquiv :
     LaurentK0 (E.fullSubcategory P hP hshift) ≃ₗ[LaurentPolynomial ℤ]
       LaurentK0 (E.fullSubcategory (E.admitsFiniteResolution P) hR hRshift) :=
@@ -127,7 +130,7 @@ noncomputable def laurentResolutionEquiv :
     simp only [resolutionAddEquiv_apply, map_smul]
 
 /-- The forward map of the graded resolution isomorphism is the map induced by the graded
-conflation-exact inclusion of `P` into the objects of finite `P`-dimension. -/
+conflation-exact inclusion of {lean}`P` into the objects of finite {lean}`P`-dimension. -/
 @[simp]
 theorem laurentResolutionEquiv_toLinearMap :
     (E.laurentResolutionEquiv hproj hshift).toLinearMap =
@@ -136,8 +139,8 @@ theorem laurentResolutionEquiv_toLinearMap :
   ext x
   simp [laurentResolutionEquiv, resolutionAddEquiv_apply]
 
-/-- The graded resolution isomorphism sends the class of a `P`-object to its class among the
-objects of finite `P`-dimension. -/
+/-- The graded resolution isomorphism sends the class of a {lean}`P`-object to its class among the
+objects of finite {lean}`P`-dimension. -/
 @[simp]
 theorem laurentResolutionEquiv_of (X : P.FullSubcategory) :
     E.laurentResolutionEquiv hproj hshift (LaurentK0.of _ X) =
@@ -146,9 +149,9 @@ theorem laurentResolutionEquiv_of (X : P.FullSubcategory) :
     LaurentK0.map_of]
   exact congrArg _ (ObjectProperty.FullSubcategory.ext (ObjectProperty.ιOfLE_obj_obj _ X))
 
-/-- **The inverse of the graded resolution isomorphism is the Euler class**: it sends the class
-of an object of finite `P`-dimension to the alternating sum `[Q₀] - [Q₁] + ⋯ + (-1)ⁿ [Kₙ]` of the
-graded classes of the terms of any of its finite `P`-resolutions. -/
+/-- *The inverse of the graded resolution isomorphism is the Euler class*: it sends the class of an
+object of finite {lean}`P`-dimension to the alternating sum $`[Q_0] - [Q_1] + \cdots + (-1)^n [K_n]`
+of the graded classes of the terms of any of its finite {lean}`P`-resolutions. -/
 theorem laurentResolutionEquiv_symm_of {X : C} (hX : E.admitsFiniteResolution P X)
     (r : E.toExactStructure.FiniteResolution P X) :
     (E.laurentResolutionEquiv hproj hshift).symm (LaurentK0.of _ ⟨X, hX⟩) =
@@ -159,9 +162,10 @@ theorem laurentResolutionEquiv_symm_of {X : C} (hX : E.admitsFiniteResolution P 
   simp only [resolutionAddEquiv, AddEquiv.trans_apply, AddEquiv.symm_apply_apply,
     AddEquiv.apply_symm_apply, toUngraded_symm_of, LaurentK0.ofExactK0_exactK0_of]
 
-/-- **The graded Euler class.** The alternating class of a finite `P`-resolution of `X{1}` is `q`
-times the alternating class of a finite `P`-resolution of `X`, in the graded Grothendieck group of
-`P`. The two resolutions are arbitrary: neither need be the shift of the other. -/
+/-- *The graded Euler class.* The alternating class of a finite {lean}`P`-resolution of $`X\{1\}` is
+$`q` times the alternating class of a finite {lean}`P`-resolution of {lean}`X`, in the graded
+Grothendieck group of {lean}`P`. The two resolutions are arbitrary: neither need be the shift of the
+other. -/
 theorem foldAlternating_shift_eq_T_one_smul {X : C} (r : E.toExactStructure.FiniteResolution P X)
     (s : E.toExactStructure.FiniteResolution P (E.shift.functor.obj X)) :
     (s.foldAlternating fun Z hZ => LaurentK0.of (E.fullSubcategory P hP hshift) ⟨Z, hZ⟩) =

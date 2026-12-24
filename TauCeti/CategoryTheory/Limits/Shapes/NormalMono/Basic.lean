@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal monomorphisms
 
-Every normal monomorphism `f : X ⟶ Y` having a cokernel is a kernel of its cokernel projection
-(`CategoryTheory.NormalMono.isLimitKernelForkCokernelπ`).
+Every normal monomorphism $`f : X \longrightarrow Y` having a cokernel is a kernel of its cokernel
+projection ({forward}`CategoryTheory.NormalMono.isLimitKernelForkCokernelπ`).
 -/
 
 public section

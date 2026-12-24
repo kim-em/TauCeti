@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Resolving.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the graded resolving-subcategory resolution theorem
@@ -23,24 +26,24 @@ models or requiring definitional equality between their presentations.
 
 ## Main results
 
-* `TauCeti.GradedExactStructure.IsResolving.map_comp_laurentResolutionEquiv` and
-  `TauCeti.GradedExactStructure.IsResolving.map_comp_laurentResolutionEquiv_symm`: naturality
-  of the forward and inverse resolution maps.
-* `TauCeti.GradedExactStructure.IsResolving.map_foldAlternating`: transport of a resolution's
-  alternating class, independently of the target resolution.
-* `TauCeti.GradedExactStructure.IsResolving.mapEquiv_comp_laurentResolutionEquiv` and
-  `TauCeti.GradedExactStructure.IsResolving.mapEquiv_comp_laurentResolutionEquiv_symm`:
+* {forward}`TauCeti.GradedExactStructure.IsResolving.map_comp_laurentResolutionEquiv` and
+  {forward}`TauCeti.GradedExactStructure.IsResolving.map_comp_laurentResolutionEquiv_symm`:
+  naturality of the forward and inverse resolution maps.
+* {forward}`TauCeti.GradedExactStructure.IsResolving.map_foldAlternating`: transport of a
+  resolution's alternating class, independently of the target resolution.
+* {forward}`TauCeti.GradedExactStructure.IsResolving.mapEquiv_comp_laurentResolutionEquiv` and
+  {forward}`TauCeti.GradedExactStructure.IsResolving.mapEquiv_comp_laurentResolutionEquiv_symm`:
   invariance under graded exact equivalences identifying the resolving properties.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter II, Theorem 7.6, for the resolution theorem.
-* Zsuzsanna Dancso and Anthony Licata, *Koszul algebras and flow lattices*, Section 2.2,
+* Charles A. Weibel, _The K-book_, Chapter II, Theorem 7.6, for the resolution theorem.
+* Zsuzsanna Dancso and Anthony Licata, _Koszul algebras and flow lattices_, Section 2.2,
   for the Laurent-module interpretation of graded Grothendieck groups.
 
 The construction uses the resolution equivalence from
-`TauCeti.GradedExactStructure.IsResolving.laurentResolutionEquiv` and Mathlib's
-`CategoryTheory.Equivalence.congrFullSubcategory` for the restricted equivalence.
+{name}`TauCeti.GradedExactStructure.IsResolving.laurentResolutionEquiv` and Mathlib's
+{name}`CategoryTheory.Equivalence.congrFullSubcategory` for the restricted equivalence.
 -/
 
 public section

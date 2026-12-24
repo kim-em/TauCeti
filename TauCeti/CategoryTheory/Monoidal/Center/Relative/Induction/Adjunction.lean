@@ -6,56 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Center.Relative.Induction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right adjunction for induction into the centre of a tensor functor
 
-Let `C` be a fusion category over an algebraically closed field `k`: a rigid, `k`-linear, finite
+Let $`C` be a fusion category over an algebraically closed field $`k`: a rigid, $`k`-linear, finite
 semisimple abelian monoidal category with simple unit, finitely many simple classes and
-finite-dimensional morphism spaces. Let `D` be a `k`-linear monoidal category with bilinear tensor
-product and finite biproducts, and `F : C ⥤ D` a strong monoidal, additive, `k`-linear functor. In
-`TauCeti.CategoryTheory.Monoidal.Center.Relative.Induction.Basic` the induction functor
-`Functor.RelativeCenter.induction k F : D ⥤ Z(F)` sends `V` to `⨁ S, F S ⊗ V ⊗ F Sᘁ` with a
-half-braiding built from dual bases of the spaces `S ⟶ U ⊗ T` of `C`. This file shows that it is
-right adjoint to the forgetful functor `Z(F) ⥤ D`:
-`Functor.RelativeCenter.forgetInductionAdjunction k F : forget F ⊣ induction k F`.
+finite-dimensional morphism spaces. Let $`D` be a $`k`-linear monoidal category with bilinear tensor
+product and finite biproducts, and $`F : C \to D` a strong monoidal, additive, $`k`-linear functor.
+In {module}`TauCeti.CategoryTheory.Monoidal.Center.Relative.Induction.Basic` the induction functor
+`Functor.RelativeCenter.induction k F : D ⥤ Z(F)` sends $`V` to
+$`\bigoplus_S F(S) \otimes V \otimes F(S^\vee)` with a half-braiding built from dual bases of the
+spaces $`S \longrightarrow U \otimes T` of $`C`. This file shows that it is right adjoint to the
+forgetful functor $`Z(F) \to D`:
+{forward}`CategoryTheory.Functor.RelativeCenter.forgetInductionAdjunction` $`k` $`F` :
+$`\operatorname{forget}(F) \dashv \operatorname{induction}(k, F)`.
 
-The unit at an object `X` of `Z(F)` with half-braiding `β` has `S`-component
+The unit at an object $`X` of $`Z(F)` with half-braiding $`\beta` has $`S`-component
 
-`X ⟶ X ⊗ F S ⊗ F Sᘁ ⟶ F S ⊗ X ⊗ F Sᘁ`,
+$`X \longrightarrow X \otimes F(S) \otimes F(S^\vee) \longrightarrow F(S) \otimes X \otimes F(S^\vee)`,
 
-which inserts the image of the coevaluation of `S` and moves `X` past `F S` with `β`. It commutes
-with the half-braidings because of the completeness relation `∑ bᵢ* ≫ bᵢ = 𝟙 (U ⊗ T)`, summed over
-the simple classes `S` and dual bases `bᵢ` of `S ⟶ U ⊗ T`: the summands of the half-braiding of
-the induced object contract, against the coevaluation of `S`, to the image of `bᵢ* ≫ bᵢ`.
+which inserts the image of the coevaluation of $`S` and moves $`X` past $`F(S)` with $`\beta`. It
+commutes with the half-braidings because of the completeness relation
+$`\sum b_i^* \gg b_i = \mathbb{1}_{U \otimes T}`, summed over the simple classes $`S` and dual bases
+$`b_i` of $`S \longrightarrow U \otimes T`: the summands of the half-braiding of the induced object
+contract, against the coevaluation of $`S`, to the image of $`b_i^* \gg b_i`.
 
-The counit at `V` is the projection onto the summand `F R ⊗ V ⊗ F Rᘁ` of the class `R` of the
-tensor unit, followed by the identifications `F R ≅ F (𝟙_ C) ≅ 𝟙_ D` and
-`F Rᘁ ⟶ F (𝟙_ C) ≅ 𝟙_ D` induced by an isomorphism `u : R ≅ 𝟙_ C`, the second through the right
-adjoint mate `(u.inv)ᘁ : Rᘁ ⟶ 𝟙_ C`. This uses that the tensor unit is simple. The triangle
-identity at induced objects reduces, summand by summand, to the zigzag identity of the image of
-the pairing of `S` and `Sᘁ`: the component of the half-braiding past `F S` from the summand of
-`S'` into that of `R` vanishes unless `S' = S`.
+The counit at $`V` is the projection onto the summand $`F(R) \otimes V \otimes F(R^\vee)` of the
+class $`R` of the tensor unit, followed by the identifications $`F R \cong F (𝟙_C) \cong 𝟙_D` and
+$`F(R^\vee) \longrightarrow F(\mathbb{1}_C) \cong \mathbb{1}_D` induced by an isomorphism
+$`u : R \cong 𝟙_C`, the second through the right adjoint mate
+$`(u^{-1})^\vee : R^\vee \longrightarrow \mathbb{1}_C`. This uses that the tensor unit is simple.
+The triangle identity at induced objects reduces, summand by summand, to the zigzag identity of the
+image of the pairing of $`S` and $`S^\vee`: the component of the half-braiding past $`F(S)` from the
+summand of $`S'` into that of $`R` vanishes unless $`S' = S`.
 
 No pivotal structure is used. The construction follows that of the right adjunction
-`CategoryTheory.Center.forgetInductionAdjunction` for the Drinfeld centre, the case of the identity
-functor, with `F` inserted; there the counit is defined through the universal end property of the
-induced object, which avoids the simplicity of the unit.
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Center.Induction.Adjunction")}`CategoryTheory.Center.forgetInductionAdjunction`
+for the Drinfeld centre, the case of the identity functor, with $`F` inserted; there the counit is
+defined through the universal end property of the induced object, which avoids the simplicity of the
+unit.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.RelativeCenter.forgetInductionAdjunction`: the adjunction
-  `forget F ⊣ induction k F`, so that `induction k F` is a right adjoint
-  (`CategoryTheory.Functor.RelativeCenter.instIsRightAdjointInduction`);
-* `CategoryTheory.Functor.RelativeCenter.forgetInductionAdjunction_unit_app_f_comp_π` and
-  `CategoryTheory.Functor.RelativeCenter.forgetInductionAdjunction_counit_app`: the components of
-  its unit and its counit.
+* {forward}`CategoryTheory.Functor.RelativeCenter.forgetInductionAdjunction`: the adjunction
+  $`\operatorname{forget}(F) \dashv \operatorname{induction}(k, F)`, so that {tactic}`induction k F`
+  is a right adjoint ({forward}`CategoryTheory.Functor.RelativeCenter.instIsRightAdjointInduction`);
+* {forward}`CategoryTheory.Functor.RelativeCenter.forgetInductionAdjunction_unit_app_f_comp_π` and
+  {forward}`CategoryTheory.Functor.RelativeCenter.forgetInductionAdjunction_counit_app`: the
+  components of its unit and its counit.
 
 ## References
 
 * A. M. Gainutdinov, J. Haferkamp, C. Schweigert, *Davydov–Yetter cohomology, comonads and
   Ocneanu rigidity*, Adv. Math. 414 (2023), arXiv:1910.06094, Section 3.2.
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§7.13, 9.3
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§7.13, 9.3
 -/
 
 public section
@@ -75,16 +83,18 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [RightRigidCat
 variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 variable {F : C ⥤ D} [F.Monoidal]
 
-/-- The `Y`-component `X ⟶ F Y ⊗ X ⊗ F Yᘁ` of the unit at an object with half-braiding `b`:
-insert the image of the coevaluation of `Y` and move `X` past `F Y`. -/
+/-- The {lean}`Y`-component {lean}`X ⟶ F.obj Y ⊗ X ⊗ F.obj Yᘁ` of the unit at an object with
+half-braiding {lean}`b`: insert the image of the coevaluation of {lean}`Y` and move {lean}`X` past
+{lean}`F.obj Y`. -/
 private def unitWedge {X : D} (b : F.RelativeHalfBraiding X) (Y : C) :
     X ⟶ F.obj Y ⊗ X ⊗ F.obj Yᘁ :=
   (ρ_ X).inv ≫ X ◁ (ε F ≫ F.map (η_ Y Yᘁ) ≫ δ F Y Yᘁ) ≫ (α_ _ _ _).inv ≫
     (b.β Y).hom ▷ F.obj Yᘁ ≫ (α_ _ _ _).hom
 
-/-- The morphism `X ⊗ F U ⟶ F U ⊗ F T ⊗ X ⊗ F Tᘁ` which inserts the image of the coevaluation of
-`T`, applies the image of `h : U ⊗ T ⟶ U ⊗ T` and moves `X` past it. For `h` the identity it is the
-half-braiding followed by the `T`-component of the unit (`unitTerm_id`). -/
+/-- The morphism {lean}`X ⊗ F.obj U ⟶ F.obj U ⊗ F.obj T ⊗ X ⊗ F.obj Tᘁ` which inserts the image of
+the coevaluation of {lean}`T`, applies the image of $`h : U \otimes T \longrightarrow U \otimes T`
+and moves {lean}`X` past it. For {lean}`h` the identity it is the half-braiding followed by the
+{lean}`T`-component of the unit ({forward}`CategoryTheory.Functor.RelativeCenter.unitTerm_id`). -/
 private def unitTerm {X : D} (b : F.RelativeHalfBraiding X) (U T : C) (h : U ⊗ T ⟶ U ⊗ T) :
     X ⊗ F.obj U ⟶ F.obj U ⊗ F.obj T ⊗ X ⊗ F.obj Tᘁ :=
   X ◁ ((ρ_ (F.obj U)).inv ≫ F.obj U ◁ (ε F ≫ F.map (η_ T Tᘁ) ≫ δ F T Tᘁ) ≫
@@ -110,8 +120,9 @@ private theorem unitTerm_id {X : D} (b : F.RelativeHalfBraiding X) (U T : C) :
       monoidal
 
 variable (F) in
-/-- The morphism `F R ⊗ V ⊗ F Rᘁ ⟶ V` induced by an isomorphism `u : R ≅ 𝟙_ C`: it removes `F R`
-through `u` and `F Rᘁ` through the right adjoint mate `(u.inv)ᘁ : Rᘁ ⟶ 𝟙_ C`. -/
+/-- The morphism {lean}`F.obj R ⊗ V ⊗ F.obj Rᘁ ⟶ V` induced by an isomorphism $`u : R \cong 𝟙_C`: it
+removes $`F(R)` through {lean}`u` and $`F(R^\vee)` through the right adjoint mate
+{lean}`(u.inv)ᘁ : Rᘁ ⟶ 𝟙_ C`. -/
 private def counitSummand {R : C} (u : R ≅ 𝟙_ C) (V : D) : F.obj R ⊗ V ⊗ F.obj Rᘁ ⟶ V :=
   (F.map u.hom ≫ η F) ▷ (V ⊗ F.obj Rᘁ) ≫ (λ_ _).hom ≫ V ◁ (F.map ((u.inv)ᘁ) ≫ η F) ≫
     (ρ_ V).hom
@@ -131,8 +142,8 @@ private theorem counitSummand_naturality {R : C} (u : R ≅ 𝟙_ C) {V V' : D} 
       rw [← whisker_exchange]; monoidal
     _ = _ := by rw [rightUnitor_naturality]; monoidal
 
-/-- The right adjoint mate `(u.inv)ᘁ`, after `u`, contracts the image of the coevaluation of `R` to
-the identity. -/
+/-- The right adjoint mate {lean}`(u.inv)ᘁ`, after {lean}`u`, contracts the image of the
+coevaluation of {lean}`R` to the identity. -/
 private theorem coevaluation_comp_rightAdjointMate_map {R : C} (u : R ≅ 𝟙_ C) :
     (ε F ≫ F.map (η_ R Rᘁ) ≫ δ F R Rᘁ) ≫ (F.map u.hom ≫ η F) ▷ F.obj Rᘁ ≫ (λ_ _).hom ≫
       F.map ((u.inv)ᘁ) ≫ η F = 𝟙 (𝟙_ D) := by
@@ -148,7 +159,7 @@ private theorem coevaluation_comp_rightAdjointMate_map {R : C} (u : R ≅ 𝟙_ 
   rw [← h]
   simp only [comp_whiskerRight, Category.assoc]
 
-/-- The unit followed by the counit, at the summand of an object `R ≅ 𝟙_ C`, is the identity. -/
+/-- The unit followed by the counit, at the summand of an object $`R \cong 𝟙_C`, is the identity. -/
 private theorem unitWedge_comp_counitSummand {R : C} (u : R ≅ 𝟙_ C) {X : D}
     (b : F.RelativeHalfBraiding X) : unitWedge b R ≫ counitSummand F u X = 𝟙 X := by
   have hβ : (b.β (𝟙_ C)).hom ≫ η F ▷ X = X ◁ η F ≫ (ρ_ _).hom ≫ (λ_ _).inv := by
@@ -179,8 +190,8 @@ variable {D : Type u₂} [Category.{v₂} D] [Preadditive D] [CategoryTheory.Lin
   [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear k D]
 variable {F : C ⥤ D} [F.Monoidal]
 
-/-- The mate of `A ◁ u.hom ≫ ρ : A ⊗ R ⟶ A`, followed by the right adjoint mate
-`(u.inv)ᘁ : Rᘁ ⟶ 𝟙_ C`, is the evaluation of `A`. -/
+/-- The mate of $`(A \triangleleft u) \gg \rho : A \otimes R \longrightarrow A`, followed by the
+right adjoint mate {lean}`(u.inv)ᘁ : Rᘁ ⟶ 𝟙_ C`, is the evaluation of {lean}`A`. -/
 private theorem inductionMate_comp_rightAdjointMate {A R : C} (u : R ≅ 𝟙_ C) :
     Center.inductionMate k A (A ◁ u.hom ≫ (ρ_ A).hom) ≫ (u.inv)ᘁ = ε_ A Aᘁ := by
   have hε : (u.inv)ᘁ = (ρ_ _).inv ≫ (Rᘁ : C) ◁ u.inv ≫ ε_ R Rᘁ := by
@@ -193,7 +204,8 @@ private theorem inductionMate_comp_rightAdjointMate {A R : C} (u : R ≅ 𝟙_ C
     _ = _ := by rw [Iso.inv_hom_id]; monoidal
 
 omit [Preadditive D] [CategoryTheory.Linear k D] [MonoidalPreadditive D] [MonoidalLinear k D] in
-/-- The image under `F` of `Center.coevaluation_whiskerRight_comp_whiskerLeft_inductionMate`. -/
+/-- The image under {lean}`F` of
+{name}`Center.coevaluation_whiskerRight_comp_whiskerLeft_inductionMate`. -/
 private theorem coevaluation_whiskerRight_comp_whiskerLeft_map_inductionMate {U A T : C}
     (g : U ⊗ T ⟶ A) :
     (ε F ≫ F.map (η_ A Aᘁ) ≫ δ F A Aᘁ) ▷ F.obj U ≫ (α_ _ _ _).hom ≫
@@ -216,8 +228,9 @@ private theorem coevaluation_whiskerRight_comp_whiskerLeft_map_inductionMate {U 
 
 variable [F.Additive] [F.Linear k]
 
-/-- The `A`-component of the unit, followed by the building block `inductionTerm k F X g f` of
-the half-braiding of the induced object, is `unitTerm b U T (g ≫ f)`. -/
+/-- The {lean}`A`-component of the unit, followed by the building block
+{lean}`inductionTerm k F X g f` of the half-braiding of the induced object, is
+{lean}`unitTerm b U T (g ≫ f)`. -/
 private theorem unitWedge_whiskerRight_comp_inductionTerm {X : D} (b : F.RelativeHalfBraiding X)
     {U A T : C} (g : U ⊗ T ⟶ A) (f : A ⟶ U ⊗ T) :
     unitWedge b A ▷ F.obj U ≫ inductionTerm k F X g f = unitTerm b U T (g ≫ f) := by
@@ -263,9 +276,9 @@ private theorem unitTerm_sum {X : D} (b : F.RelativeHalfBraiding X) (U T : C) {�
   simp only [unitTerm, Functor.map_sum, sum_whiskerRight, Preadditive.comp_sum, whiskerLeft_sum,
     Preadditive.sum_comp]
 
-/-- At an induced object, the unit followed by the counit on the summand of `S` is the identity:
-`inductionTerm` of `S ≅ S ⊗ R` and its inverse, contracted against the coevaluation of `S` and
-the identification of `R` with `𝟙_ C`, is a zigzag. -/
+/-- At an induced object, the unit followed by the counit on the summand of {lean}`S` is the
+identity: {name}`inductionTerm` of $`S \cong S \otimes R` and its inverse, contracted against the
+coevaluation of {lean}`S` and the identification of {lean}`R` with $`𝟙_C`, is a zigzag. -/
 private theorem coevaluation_comp_inductionTerm_comp_counitSummand {S R : C} (u : R ≅ 𝟙_ C)
     (V : D) :
     (ρ_ _).inv ≫ (F.obj S ⊗ V ⊗ F.obj Sᘁ) ◁ (ε F ≫ F.map (η_ S Sᘁ) ≫ δ F S Sᘁ) ≫
@@ -320,8 +333,8 @@ variable {D : Type u₂} [Category.{v₂} D] [Preadditive D] [CategoryTheory.Lin
   [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear k D] [HasFiniteBiproducts D]
 variable {F : C ⥤ D} [F.Monoidal] [F.Additive] [F.Linear k]
 
-/-- The underlying morphism `X ⟶ ⨁ S, F S ⊗ X ⊗ F Sᘁ` of the unit of `forgetInductionAdjunction`
-at an object with half-braiding `b`. -/
+/-- The underlying morphism $`X \longrightarrow \bigoplus_S F(S) \otimes X \otimes F(S^\vee)` of the
+unit of {forward}`forgetInductionAdjunction` at an object with half-braiding {lean}`b`. -/
 private def unitF {X : D} (b : F.RelativeHalfBraiding X) : X ⟶ inductionObj F X :=
   biproduct.lift fun S ↦ unitWedge b S.repr
 
@@ -372,8 +385,8 @@ private theorem unitF_naturality {X X' : D} {b : F.RelativeHalfBraiding X}
 
 variable [Simple (𝟙_ C)]
 
-/-- The counit of `forgetInductionAdjunction` at `V`: the projection onto the summand of the class
-of the unit, identified with `V`. -/
+/-- The counit of {forward}`forgetInductionAdjunction` at {lean}`V`: the projection onto the summand
+of the class of the unit, identified with {lean}`V`. -/
 private def counitF (V : D) : inductionObj F V ⟶ V :=
   biproduct.π (inductionSummand F V) (SimpleClasses.classOf (𝟙_ C)) ≫
     counitSummand F (SimpleClasses.classOfReprIso (𝟙_ C)) V
@@ -395,7 +408,7 @@ private theorem unitF_comp_counitF {X : D} (b : F.RelativeHalfBraiding X) :
   rw [counitF, unitF_comp_π_assoc, unitWedge_comp_counitSummand]
 
 omit [Fintype (SimpleClasses C)] [HasFiniteBiproducts D] in
-/-- Off the diagonal, the components of the half-braiding past `F S` into the summand of the class
+/-- Off the diagonal, the components of the half-braiding past $`F(S)` into the summand of the class
 of the unit vanish. -/
 private theorem inductionβComponent_classOf_tensorUnit_of_ne (V : D) {S S' : SimpleClasses C}
     (h : S' ≠ S) :
@@ -406,8 +419,8 @@ private theorem inductionβComponent_classOf_tensorUnit_of_ne (V : D) {S S' : Si
     (whiskerLeftIso S.repr (SimpleClasses.classOfReprIso (𝟙_ C)) ≪≫ ρ_ _) _
 
 omit [Fintype (SimpleClasses C)] [HasFiniteBiproducts D] in
-/-- On the diagonal, the component of the half-braiding past `F S` into the summand of the class
-of the unit is `inductionTerm` of `S ≅ S ⊗ R` and its inverse. -/
+/-- On the diagonal, the component of the half-braiding past $`F(S)` into the summand of the class
+of the unit is {name}`inductionTerm` of $`S \cong S \otimes R` and its inverse. -/
 private theorem inductionβComponent_classOf_tensorUnit_self (V : D) (S : SimpleClasses C) :
     inductionβComponent k F V S.repr S (SimpleClasses.classOf (𝟙_ C)) =
       inductionTerm k F V (S.repr ◁ (SimpleClasses.classOfReprIso (𝟙_ C)).hom ≫ (ρ_ _).hom)
@@ -464,10 +477,11 @@ private theorem unitF_inductionHalfBraiding_comp_inductionMap_counitF (V : D) :
 
 variable (F)
 
-/-- **The right adjunction for induction into the centre of a tensor functor**:
-`forget F ⊣ induction k F`, for a strong monoidal, additive, `k`-linear functor `F` from a fusion
-category over an algebraically closed field `k` into a `k`-linear monoidal category with bilinear
-tensor product and finite biproducts. No pivotal structure is assumed. -/
+/-- *The right adjunction for induction into the centre of a tensor functor*:
+{lean}`forget F ⊣ induction k F`, for a strong monoidal, additive, {lean}`k`-linear functor
+{lean}`F` from a fusion category over an algebraically closed field {lean}`k` into a
+{lean}`k`-linear monoidal category with bilinear tensor product and finite biproducts. No pivotal
+structure is assumed. -/
 def forgetInductionAdjunction : forget F ⊣ induction k F where
   unit :=
     { app Z :=
@@ -488,12 +502,13 @@ def forgetInductionAdjunction : forget F ⊣ induction k F where
     simp only [comp_f, id_f]
     exact unitF_inductionHalfBraiding_comp_inductionMap_counitF k V
 
-/-- The induction functor into the centre of `F` is a right adjoint. -/
+/-- The induction functor into the centre of {lean}`F` is a right adjoint. -/
 instance instIsRightAdjointInduction : (induction k F).IsRightAdjoint :=
   (forgetInductionAdjunction k F).isRightAdjoint
 
-/-- The component of the unit of `forgetInductionAdjunction` at `Z` on the summand of `S`: insert
-the image of the coevaluation of `S` and move `Z` past `F S` with its half-braiding. -/
+/-- The component of the unit of {name}`forgetInductionAdjunction` at {lean}`Z` on the summand of
+{lean}`S`: insert the image of the coevaluation of {lean}`S` and move {lean}`Z` past $`F(S)` with
+its half-braiding. -/
 @[reassoc (attr := simp)]
 theorem forgetInductionAdjunction_unit_app_f_comp_π (Z : F.RelativeCenter) (S : SimpleClasses C) :
     ((forgetInductionAdjunction k F).unit.app Z).f ≫ biproduct.π (inductionSummand F Z.obj) S =
@@ -501,9 +516,9 @@ theorem forgetInductionAdjunction_unit_app_f_comp_π (Z : F.RelativeCenter) (S :
         (α_ _ _ _).inv ≫ (Z.halfBraiding.β S.repr).hom ▷ F.obj S.reprᘁ ≫ (α_ _ _ _).hom :=
   unitF_comp_π _ _
 
-/-- The counit of `forgetInductionAdjunction` at `V` projects onto the summand of the class `R` of
-the unit and removes `F R` and `F Rᘁ` through the isomorphism `R ≅ 𝟙_ C` and the right adjoint
-mate of its inverse. -/
+/-- The counit of {name}`forgetInductionAdjunction` at {lean}`V` projects onto the summand of the
+class $`R` of the unit and removes $`F(R)` and $`F(R^\vee)` through the isomorphism $`R \cong 𝟙_C`
+and the right adjoint mate of its inverse. -/
 @[reassoc, simp]
 theorem forgetInductionAdjunction_counit_app (V : D) :
     (forgetInductionAdjunction k F).counit.app V =

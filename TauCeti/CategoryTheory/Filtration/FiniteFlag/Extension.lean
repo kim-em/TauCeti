@@ -11,6 +11,8 @@ public import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.CategoryTheory.Exact.BaseChange
 import TauCeti.Data.List.OfFn
 
+set_option doc.verso true
+
 /-!
 # Concatenating finite flags along a conflation
 
@@ -18,11 +20,11 @@ Filter the middle object first by the flag of the subobject, then by the inverse
 of the stages of the quotient flag. Pulling back the last inclusion in the quotient flag
 reduces the construction to a shorter flag followed by a single extension. Iterating
 concatenation refines a flag by prescribed flags on its individual quotients.
-The pullback argument uses `TauCeti.ExactStructure.conflation_baseChange` and
-`TauCeti.ExactStructure.conflation_comp_of_isPullback` for the chosen exact structure.
+The pullback argument uses {name}`TauCeti.ExactStructure.conflation_baseChange` and
+{name}`TauCeti.ExactStructure.conflation_comp_of_isPullback` for the chosen exact structure.
 Only pullbacks of deflations are needed. The construction preserves the chosen quotient
 objects, even for a property that distinguishes isomorphic objects. The formulas for
-isomorphism classes follow by applying `toSkeleton`.
+isomorphism classes follow by applying {name (full := CategoryTheory.toSkeleton)}`toSkeleton`.
 -/
 
 public section
@@ -223,7 +225,7 @@ lemma stepFan_append_left (F : FiniteFlag E P S.X₁ m) (hS : E.Conflation S)
   (exists_append hS F G).choose_spec.2.2.1 i f
 
 /-- On the quotient side, pull back the stage inclusion, then compose the map to
-that stage with its given projection. The same square works for every `f`. -/
+that stage with its given projection. The same square works for every $`f`. -/
 lemma exists_stepFan_append_right (F : FiniteFlag E P S.X₁ m) (hS : E.Conflation S)
     (G : FiniteFlag E P S.X₃ n) (i : Fin n) :
     ∃ (Z : C) (l : Z ⟶ S.X₂) (r : Z ⟶ G.filtration.obj i.succ),
@@ -304,7 +306,7 @@ lemma ofFn_piece_refinement :
     List.ofFn (F.refinement G).piece = (List.ofFn fun i ↦ List.ofFn (G i).piece).flatten :=
   (F.exists_refinement G).choose_spec.1
 
-/-- Position `j` of block `i` retains its original quotient object. -/
+/-- Position {lean}`j` of block {lean}`i` retains its original quotient object. -/
 @[simp]
 lemma piece_refinement (i : Fin n) (j : Fin (k i)) :
     (F.refinement G).piece (finSigmaFinEquiv ⟨i, j⟩) = (G i).piece j := by
@@ -324,7 +326,7 @@ lemma stages_refinement :
     (F.refinement G).stages = (List.ofFn fun i ↦ F.liftedStages i (G i)).flatten :=
   (F.exists_refinement G).choose_spec.2.1
 
-/-- In block `i`, the projection at position `j` is the pullback projection followed
+/-- In block {lean}`i`, the projection at position {lean}`j` is the pullback projection followed
 by the prescribed quotient map in the block. The stage inclusion factors through
 the upper endpoint of the block. The same pullback square works for every postcomposition. -/
 lemma exists_stepFan_refinement (i : Fin n) (j : Fin (k i)) :

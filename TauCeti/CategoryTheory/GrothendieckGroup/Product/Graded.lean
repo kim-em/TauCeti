@@ -8,24 +8,27 @@ module
 public import TauCeti.CategoryTheory.GrothendieckGroup.Product.Basic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Graded
 
+set_option doc.verso true
+
 /-!
 # Products and internal grading on triangulated Grothendieck groups
 
-For pretriangulated categories with chosen triangulated grading autoequivalences `e` and `e'`,
-the componentwise autoequivalence `e.prod e'` grades their product. The canonical product
-isomorphism on triangulated `K₀` intertwines its internal `ℤ`-action with the two component
-actions, in both directions. In particular the product decomposition is an isomorphism of
-graded additive invariants, not just an isomorphism of abelian groups.
+For pretriangulated categories with chosen triangulated grading autoequivalences $`e` and $`e'`, the
+componentwise autoequivalence {name}`CategoryTheory.Equivalence.prod` of $`e` and $`e'` grades their
+product. The canonical product isomorphism on triangulated $`K_0` intertwines its internal
+$`\mathbb{Z}`-action with the two component actions, in both directions. In particular the product
+decomposition is an isomorphism of graded additive invariants, not just an isomorphism of abelian
+groups.
 
 The internal grading shifts here need not be the triangulated suspensions. The suspension acts
-by a sign on `K₀`, whereas the internal grading is the action induced by the chosen
+by a sign on $`K_0`, whereas the internal grading is the action induced by the chosen
 autoequivalence. The proof uses the equivariance of the two triangulated projection functors;
 no choices of representatives or of zero objects fixed by the grading are needed.
 
 ## References
 
-* Charles A. Weibel, *The K-book*, Chapter II, Exercise 9.15, for triangulated `K₀`.
-* Zsuzsanna Dancso and Anthony Licata, *Koszul algebras and flow lattices*, Section 2.2,
+* Charles A. Weibel, _The K-book_, Chapter II, Exercise 9.15, for triangulated $`K_0`.
+* Zsuzsanna Dancso and Anthony Licata, _Koszul algebras and flow lattices_, Section 2.2,
   for the internal shift action on graded Grothendieck groups.
 -/
 
@@ -44,7 +47,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
   (e : C ≌ C) [e.functor.CommShift ℤ] [e.functor.IsTriangulated]
   (e' : D ≌ D) [e'.functor.CommShift ℤ] [e'.functor.IsTriangulated]
 
-/-- The product decomposition of triangulated `K₀` is equivariant for every internal degree.
+/-- The product decomposition of triangulated $`K_0` is equivariant for every internal degree.
 The action on the product category is induced by the componentwise grading autoequivalence. -/
 -- Not a simp lemma: `shiftZPow_apply` and `prodEquiv_apply` already normalize its left side.
 theorem prodEquiv_shiftZPow (n : ℤ) (x : TriangulatedK0 (C × D)) :

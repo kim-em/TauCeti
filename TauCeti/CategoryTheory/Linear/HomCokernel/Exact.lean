@@ -9,18 +9,20 @@ public import TauCeti.CategoryTheory.Linear.HomCokernel.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.Exact
 public import Mathlib.Algebra.Exact.Basic
 
+set_option doc.verso true
+
 /-!
 # The cocycle condition in a Hom cokernel
 
-For an exact sequence `L → X → K → 0` and a morphism `i : K → P`,
-precomposition embeds the cokernel of `Hom(P,Y) → Hom(K,Y)` in the cokernel of
-`Hom(P,Y) → Hom(X,Y)`. Its image is precisely the kernel of restriction to `L`.
-Thus passing from relations `X` to their image `K` imposes a cocycle condition on
-the Hom cokernel. This allows arbitrary projective presentations to compute Ext¹,
+For an exact sequence $`L \to X \to K \to 0` and a morphism $`i : K \to P`, precomposition embeds
+the cokernel of $`\operatorname{Hom}(P,Y) \to \operatorname{Hom}(K,Y)` in the cokernel of
+$`\operatorname{Hom}(P,Y) \to \operatorname{Hom}(X,Y)`. Its image is precisely the kernel of
+restriction to $`L`. Thus passing from relations $`X` to their image $`K` imposes a cocycle
+condition on the Hom cokernel. This allows arbitrary projective presentations to compute Ext¹,
 including presentations whose relation map is not a monomorphism.
 
-A morphism `X → Y` vanishing on `L` descends uniquely to `K`, as expressed by
-Mathlib's `ShortComplex.Exact.desc`.
+A morphism $`X \to Y` vanishing on $`L` descends uniquely to $`K`, as expressed by
+Mathlib's {name (full := CategoryTheory.ShortComplex.Exact.desc)}`ShortComplex.Exact.desc`.
 -/
 
 public section

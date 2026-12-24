@@ -6,28 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Linear.DeligneProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the linear tensor product
 
-Two `k`-linear functors `F : C ⥤ C'` and `G : D ⥤ D'` induce the `k`-linear functor
-`TauCeti.LinearTensor.map k F G : LinearTensor k C D ⥤ LinearTensor k C' D'`, sending a pair
-`(X, Y)` to `(F X, G Y)` and a pure tensor `f ⊗ g` to `F f ⊗ G g`. It is the extension
-`TauCeti.LinearTensor.lift` of the bifunctor `TauCeti.LinearTensor.mapBifunctor k F G`, the
-canonical bifunctor precomposed with `F` and `G`. The functor induced by identity functors is
-isomorphic to the identity (`TauCeti.LinearTensor.mapId`), and the functor induced by composites is
-isomorphic to the composite of the induced functors (`TauCeti.LinearTensor.mapComp`), both with
-identity components.
+Two $`k`-linear functors $`F : C \to C'` and $`G : D \to D'` induce the $`k`-linear functor
+$`\operatorname{map}(k, F, G) : \operatorname{LinearTensor}(k, C, D) \to \operatorname{LinearTensor}(k, C', D')`,
+sending a pair $`(X, Y)` to $`(F(X), G(Y))` and a pure tensor $`f \otimes g` to $`F f \otimes G g`.
+It is the extension {name}`TauCeti.LinearTensor.lift` of the bifunctor
+{forward}`TauCeti.LinearTensor.mapBifunctor` of $`k`, $`F` and $`G`, the canonical bifunctor
+precomposed with $`F` and $`G`. The functor induced by identity functors is isomorphic to the
+identity ({forward}`TauCeti.LinearTensor.mapId`), and the functor induced by composites is
+isomorphic to the composite of the induced functors ({forward}`TauCeti.LinearTensor.mapComp`), both
+with identity components.
 
-Two equivalences `e : C ≌ C'` and `e' : D ≌ D'` with `k`-linear functors induce the equivalence
-`TauCeti.LinearTensor.congr k e e' : LinearTensor k C D ≌ LinearTensor k C' D'`, whose functor and
-inverse are the induced functors and whose unit and counit are the pure tensors of the units and
-counits of `e` and `e'`. Its functor is again `k`-linear.
+Two equivalences $`e : C \simeq C'` and $`e' : D \simeq D'` with $`k`-linear functors induce the
+equivalence {forward}`TauCeti.LinearTensor.congr`
+$`\operatorname{congr}(k, e, e') : \operatorname{LinearTensor}(k, C, D) \simeq \operatorname{LinearTensor}(k, C', D')`,
+whose functor and inverse are the induced functors and whose unit and counit are the pure tensors
+of the units and counits of $`e` and $`e'`. Its functor is again $`k`-linear.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §2, pp. 14–15: additive
-  functors `Fᵢ : 𝒞ᵢ ⥤ 𝒟ᵢ` induce `⊗ Fᵢ : ⊗ 𝒞ᵢ ⥤ ⊗ 𝒟ᵢ`, acting on pure tensors factorwise.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §2, pp. 14–15: additive functors
+  $`F_i : \mathcal{C}_i \to \mathcal{D}_i` induce
+  $`\otimes F_i : \otimes \mathcal{C}_i \to \otimes \mathcal{D}_i`, acting on pure tensors
+  factorwise.
 -/
 
 public section
@@ -53,14 +60,16 @@ section Map
 -- `map`, and so `mapBifunctor`, is exposed: the statements of `map_map_tmul` and of the lemmas
 -- about `congr` typecheck only because `map k F G` sends `(X, Y)` to `(F X, G Y)` definitionally.
 variable (k) in
-/-- The bifunctor `C ⥤ D ⥤ LinearTensor k C' D'` sending `X` and `Y` to the pair `(F X, G Y)`: the
-canonical bifunctor `TauCeti.LinearTensor.bifunctor` precomposed with `F` in the first variable and
-with `G` in the second. Its extension to `LinearTensor k C D` is `TauCeti.LinearTensor.map`. -/
+/-- The bifunctor {lean}`C ⥤ D ⥤ LinearTensor k C' D'` sending $`X` and $`Y` to the pair
+$`(F(X), G(Y))`: the canonical bifunctor {name}`TauCeti.LinearTensor.bifunctor` precomposed with
+{lean}`F` in the first variable and with {lean}`G` in the second. Its extension to
+{lean}`LinearTensor k C D` is {forward}`TauCeti.LinearTensor.map`. -/
 @[expose] def mapBifunctor (F : C ⥤ C') (G : D ⥤ D') : C ⥤ D ⥤ LinearTensor k C' D' :=
   F ⋙ bifunctor k C' D' ⋙ (Functor.whiskeringLeft D D' (LinearTensor k C' D')).obj G
 
 omit [Preadditive C] [Linear k C] [Preadditive D] [Linear k D] in
-/-- The bifunctor sends `f : X ⟶ X'` at `Y` to the pure tensor `F f ⊗ 𝟙 (G Y)`. -/
+/-- The bifunctor sends $`f : X \longrightarrow X'` at {lean}`Y` to the pure tensor
+$`F f \otimes 𝟙 (G Y)`. -/
 @[simp]
 theorem mapBifunctor_map_app (F : C ⥤ C') (G : D ⥤ D') {X X' : C} (f : X ⟶ X') (Y : D) :
     ((mapBifunctor k F G).map f).app Y = tmul (F.map f) (𝟙 (G.obj Y)) :=
@@ -85,9 +94,9 @@ instance : (mapBifunctor k F G).Linear k where
     exact smul_tmul r (F.map f) (𝟙 (G.obj Y))
 
 variable (k) in
-/-- The `k`-linear functor `LinearTensor k C D ⥤ LinearTensor k C' D'` induced by `k`-linear
-functors `F : C ⥤ C'` and `G : D ⥤ D'`: it sends `(X, Y)` to `(F X, G Y)` and a pure tensor `f ⊗ g`
-to `F f ⊗ G g`. -/
+/-- The {lean}`k`-linear functor {lean}`LinearTensor k C D ⥤ LinearTensor k C' D'` induced by
+{lean}`k`-linear functors {lean}`F : C ⥤ C'` and {lean}`G : D ⥤ D'`: it sends $`(X, Y)` to
+$`(F(X), G(Y))` and a pure tensor $`f \otimes g` to $`F f \otimes G g`. -/
 @[expose] def map (F : C ⥤ C') [F.Additive] [F.Linear k] (G : D ⥤ D') [G.Additive] [G.Linear k] :
     LinearTensor k C D ⥤ LinearTensor k C' D' :=
   lift k (mapBifunctor k F G)
@@ -97,7 +106,7 @@ to `F f ⊗ G g`. -/
 theorem map_obj (P : LinearTensor k C D) : (map k F G).obj P = ⟨F.obj P.fst, G.obj P.snd⟩ :=
   rfl
 
-/-- The induced functor sends `f ⊗ g` to `F f ⊗ G g`. -/
+/-- The induced functor sends $`f \otimes g` to $`F f \otimes G g`. -/
 @[simp]
 theorem map_map_tmul {X X' : C} {Y Y' : D} (f : X ⟶ X') (g : Y ⟶ Y') :
     (map k F G).map (tmul f g) = tmul (F.map f) (G.map g) := by
@@ -119,12 +128,12 @@ def mapId : map k (𝟭 C) (𝟭 D) ≅ 𝟭 (LinearTensor k C D) :=
     naturality_of_tmul (G := map k (𝟭 C) (𝟭 D)) (G' := 𝟭 _) (fun P ↦ (Iso.refl P).hom)
       (fun _ _ ↦ by simp) (fun _ _ _ ↦ by simp) t
 
-/-- The components of `mapId` are identities. -/
+/-- The components of {name}`mapId` are identities. -/
 @[simp]
 theorem mapId_hom_app (P : LinearTensor k C D) : (mapId k C D).hom.app P = 𝟙 P :=
   (rfl)
 
-/-- The components of the inverse of `mapId` are identities. -/
+/-- The components of the inverse of {name}`mapId` are identities. -/
 @[simp]
 theorem mapId_inv_app (P : LinearTensor k C D) : (mapId k C D).inv.app P = 𝟙 P :=
   (rfl)
@@ -139,12 +148,12 @@ def mapComp : map k (F ⋙ F') (G ⋙ G') ≅ map k F G ⋙ map k F' G' :=
       (fun P ↦ (Iso.refl ((map k (F ⋙ F') (G ⋙ G')).obj P)).hom)
       (fun _ _ ↦ by simp) (fun _ _ _ ↦ by simp) t
 
-/-- The components of `mapComp` are identities. -/
+/-- The components of {name}`mapComp` are identities. -/
 @[simp]
 theorem mapComp_hom_app (P : LinearTensor k C D) : (mapComp F G F' G').hom.app P = 𝟙 _ :=
   (rfl)
 
-/-- The components of the inverse of `mapComp` are identities. -/
+/-- The components of the inverse of {name}`mapComp` are identities. -/
 @[simp]
 theorem mapComp_inv_app (P : LinearTensor k C D) : (mapComp F G F' G').inv.app P = 𝟙 _ :=
   (rfl)
@@ -154,9 +163,9 @@ end Map
 section Congr
 
 variable (k) in
-/-- Equivalences `e : C ≌ C'` and `e' : D ≌ D'` with `k`-linear functors induce an equivalence
-`LinearTensor k C D ≌ LinearTensor k C' D'`, acting componentwise on pairs and by
-`f ⊗ g ↦ e f ⊗ e' g` on pure tensors. -/
+/-- Equivalences {lean}`e : C ≌ C'` and {lean}`e' : D ≌ D'` with {lean}`k`-linear functors induce an
+equivalence {lean}`LinearTensor k C D ≌ LinearTensor k C' D'`, acting componentwise on pairs and by
+$`f \otimes g \mapsto e f \otimes e' g` on pure tensors. -/
 @[expose] def congr (e : C ≌ C') [e.functor.Additive] [e.functor.Linear k]
     (e' : D ≌ D') [e'.functor.Additive] [e'.functor.Linear k] :
     LinearTensor k C D ≌ LinearTensor k C' D' where
@@ -193,17 +202,20 @@ variable (k) in
 variable (e : C ≌ C') [e.functor.Additive] [e.functor.Linear k]
   (e' : D ≌ D') [e'.functor.Additive] [e'.functor.Linear k]
 
-/-- The functor of the induced equivalence is induced by the functors of `e` and `e'`. -/
+/-- The functor of the induced equivalence is induced by the functors of {lean}`e` and {lean}`e'`.
+-/
 @[simp]
 theorem congr_functor : (congr k e e').functor = map k e.functor e'.functor :=
   rfl
 
-/-- The inverse of the induced equivalence is induced by the inverses of `e` and `e'`. -/
+/-- The inverse of the induced equivalence is induced by the inverses of {lean}`e` and {lean}`e'`.
+-/
 @[simp]
 theorem congr_inverse : (congr k e e').inverse = map k e.inverse e'.inverse :=
   rfl
 
-/-- The unit of the induced equivalence is the pure tensor of the units of `e` and `e'`. -/
+/-- The unit of the induced equivalence is the pure tensor of the units of {lean}`e` and {lean}`e'`.
+-/
 @[simp]
 theorem congr_unitIso_hom_app (P : LinearTensor k C D) :
     (congr k e e').unitIso.hom.app P = tmul (e.unitIso.hom.app P.fst) (e'.unitIso.hom.app P.snd) :=
@@ -215,7 +227,8 @@ theorem congr_unitIso_inv_app (P : LinearTensor k C D) :
     (congr k e e').unitIso.inv.app P = tmul (e.unitIso.inv.app P.fst) (e'.unitIso.inv.app P.snd) :=
   rfl
 
-/-- The counit of the induced equivalence is the pure tensor of the counits of `e` and `e'`. -/
+/-- The counit of the induced equivalence is the pure tensor of the counits of {lean}`e` and
+{lean}`e'`. -/
 @[simp]
 theorem congr_counitIso_hom_app (P : LinearTensor k C' D') :
     (congr k e e').counitIso.hom.app P =

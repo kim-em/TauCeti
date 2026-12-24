@@ -8,16 +8,20 @@ module
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphism rings under fully faithful additive functors
 
-A fully faithful functor `F` gives Mathlib's monoid isomorphism
-`CategoryTheory.Functor.FullyFaithful.mulEquivEnd : End X ≃* End (F.obj X)`. When `F` is additive
-between preadditive categories, it is a ring isomorphism
-(`CategoryTheory.Functor.FullyFaithful.ringEquivEnd`). This transports ring-theoretic properties of
-endomorphism rings, such as being local or Artinian, along the inclusion of a full subcategory or
-along an equivalence.
+A fully faithful functor $`F` gives Mathlib's monoid isomorphism
+{name}`CategoryTheory.Functor.FullyFaithful.mulEquivEnd`, of type
+$`\operatorname{End}(X) \simeq_{*} \operatorname{End}(F(X))`. When $`F` is additive between
+preadditive categories, it is a ring isomorphism
+({forward}`CategoryTheory.Functor.FullyFaithful.ringEquivEnd`). This transports ring-theoretic
+properties of endomorphism rings, such as being local or Artinian, along the inclusion of a full
+subcategory or along an equivalence.
 -/
 
 public section
@@ -27,8 +31,9 @@ namespace CategoryTheory.Functor.FullyFaithful
 variable {C : Type*} {D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   {F : C ⥤ D} [F.Additive] (hF : F.FullyFaithful)
 
-/-- A fully faithful additive functor `F` induces a ring isomorphism `End X ≃+* End (F.obj X)`, the
-additive version of `CategoryTheory.Functor.FullyFaithful.mulEquivEnd`. -/
+/-- A fully faithful additive functor {lean}`F` induces a ring isomorphism
+{lean}`End X ≃+* End (F.obj X)`, the additive version of
+{name}`CategoryTheory.Functor.FullyFaithful.mulEquivEnd`. -/
 noncomputable def ringEquivEnd (X : C) : End X ≃+* End (F.obj X) :=
   { hF.mulEquivEnd X with map_add' := fun _ _ ↦ End.ext F.map_add }
 

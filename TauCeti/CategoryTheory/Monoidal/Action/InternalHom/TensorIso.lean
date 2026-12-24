@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Monoidal.Action.Pairing
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Adjunction.Unique
 
+set_option doc.verso true
+
 /-!
 # Tensor isomorphisms for represented internal Homs
 

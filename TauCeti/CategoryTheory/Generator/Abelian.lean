@@ -9,25 +9,31 @@ public import Mathlib.CategoryTheory.Generator.Basic
 public import TauCeti.CategoryTheory.Abelian.ImageSubobject
 
 import TauCeti.CategoryTheory.Subobject.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms out of coproducts of a separator
 
-Let `G` be a separator of an abelian category and let `r : Z ⟶ P` be an epimorphism. For every
-proper subobject `P'` of `P` there is a morphism `G ⟶ Z` whose composite with `r` does not
-factor through `P'`. Choosing one such morphism for each subobject of `P` gives a morphism
-`∐ G ⟶ Z` whose composite with `r` is still an epimorphism
-(`IsSeparator.exists_epi_sigmaDesc_comp`). Hence the subobject of `Z` it generates maps onto `P`,
-and its size is controlled by the subobjects of `P` alone, independently of `Z`.
+Let $`G` be a separator of an abelian category and let $`r : Z \longrightarrow P` be an epimorphism.
+For every proper subobject $`P'` of $`P` there is a morphism $`G \longrightarrow Z` whose composite
+with $`r` does not factor through $`P'`. Choosing one such morphism for each subobject of $`P` gives
+a morphism $`\coprod G \longrightarrow Z` whose composite with $`r` is still an epimorphism
+({forward (full := CategoryTheory.IsSeparator.exists_epi_sigmaDesc_comp)}`IsSeparator.exists_epi_sigmaDesc_comp`).
+Hence the subobject of $`Z` it generates maps onto $`P`, and its size is controlled by the
+subobjects of $`P` alone, independently of $`Z`.
 
-The variant `IsSeparator.exists_epi_sigmaDesc_comp_of_le_imageSubobject` allows the target to be
-a subobject of the image of a morphism `g : P ⟶ X`, still indexing the coproduct by subobjects
-of `P`. This is the form used to bound the sizes of acyclic subcomplexes in Grothendieck abelian
-categories.
+The variant
+{forward (full := CategoryTheory.IsSeparator.exists_epi_sigmaDesc_comp_of_le_imageSubobject)}`IsSeparator.exists_epi_sigmaDesc_comp_of_le_imageSubobject`
+allows the target to be a subobject of the image of a morphism $`g : P \longrightarrow X`, still
+indexing the coproduct by subobjects of $`P`. This is the form used to bound the sizes of acyclic
+subcomplexes in Grothendieck abelian categories.
 
-Applied to the base change of an epimorphism `π : M ⟶ Q` along a morphism `ι : N ⟶ Q`, this lifts
-every quotient `N` of an object `B` along `π` through a coproduct of copies of `G` indexed by the
-subobjects of `B` (`IsSeparator.exists_sigma_lift`).
+Applied to the base change of an epimorphism $`\pi : M \longrightarrow Q` along a morphism
+$`\iota : N \longrightarrow Q`, this lifts every quotient $`N` of an object $`B` along $`\pi`
+through a coproduct of copies of $`G` indexed by the subobjects of $`B`
+({forward (full := CategoryTheory.IsSeparator.exists_sigma_lift)}`IsSeparator.exists_sigma_lift`).
 
 ## References
 
@@ -44,8 +50,9 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {G : C}
 
-/-- If `G` is a separator and `r : Z ⟶ P` is an epimorphism, then every proper subobject of `P`
-misses the composite of `r` with some morphism `G ⟶ Z`. -/
+/-- If {lean}`G` is a separator and $`r : Z \longrightarrow P` is an epimorphism, then every proper
+subobject of {lean}`P` misses the composite of {lean}`r` with some morphism $`G \longrightarrow Z`.
+-/
 lemma IsSeparator.exists_not_factors_comp (hG : IsSeparator G) {Z P : C} (r : Z ⟶ P) [Epi r]
     {P' : Subobject P} (hP' : P' ≠ ⊤) : ∃ φ : G ⟶ Z, ¬ P'.Factors (φ ≫ r) := by
   by_contra! h
@@ -57,8 +64,10 @@ lemma IsSeparator.exists_not_factors_comp (hG : IsSeparator G) {Z P : C} (r : Z 
   rw [← Subobject.isIso_arrow_iff_eq_top]
   exact isIso_of_mono_of_epi _
 
-/-- Let `G` be a separator and `r : Z ⟶ P` an epimorphism. If `I` surjects onto the subobjects
-of `P`, there are morphisms `φ i : G ⟶ Z` such that `Sigma.desc φ ≫ r : ∐ G ⟶ P` is still an
+/-- Let {lean}`G` be a separator and $`r : Z \longrightarrow P` an epimorphism. If {lean}`I`
+surjects onto the subobjects of {lean}`P`, there are morphisms $`\varphi i : G \longrightarrow Z`
+such that
+$`r \circ \operatorname{Sigma.desc}(\varphi) : \coprod_{i \in I} G \longrightarrow P` is still an
 epimorphism. -/
 theorem IsSeparator.exists_epi_sigmaDesc_comp (hG : IsSeparator G) {Z P : C} (r : Z ⟶ P) [Epi r]
     {I : Type*} [HasCoproduct fun _ : I ↦ G] (e : I → Subobject P) (he : Function.Surjective e) :
@@ -78,9 +87,12 @@ theorem IsSeparator.exists_epi_sigmaDesc_comp (hG : IsSeparator G) {Z P : C} (r 
   rw [this]
   exact imageSubobject_factors_comp_self _ _
 
-/-- Let `G` be a separator, `g : P ⟶ X` a morphism and `Y` a subobject of the image of `g`. If `I`
-surjects onto the subobjects of `P`, then for every epimorphism `π : Z ⟶ Y` there are morphisms
-`φ i : G ⟶ Z` such that `Sigma.desc φ ≫ π : ∐ G ⟶ Y` is still an epimorphism. -/
+/-- Let {lean}`G` be a separator, $`g : P \longrightarrow X` a morphism and {lean}`Y` a subobject of
+the image of {lean}`g`. If {lean}`I` surjects onto the subobjects of {lean}`P`, then for every
+epimorphism $`\pi : Z \longrightarrow Y` there are morphisms $`\varphi i : G \longrightarrow Z` such
+that
+$`\pi \circ \operatorname{Sigma.desc}(\varphi) : \coprod_{i \in I} G \longrightarrow Y` is still an
+epimorphism. -/
 theorem IsSeparator.exists_epi_sigmaDesc_comp_of_le_imageSubobject (hG : IsSeparator G)
     {P X Z : C} (g : P ⟶ X) {Y : Subobject X} (hY : Y ≤ imageSubobject g) (π : Z ⟶ Y) [Epi π]
     {I : Type*} [HasCoproduct fun _ : I ↦ G] (e : I → Subobject P) (he : Function.Surjective e) :
@@ -99,10 +111,12 @@ theorem IsSeparator.exists_epi_sigmaDesc_comp_of_le_imageSubobject (hG : IsSepar
   rw [h]
   exact epi_comp _ _
 
-/-- Let `G` be a separator, `q : B ⟶ N` an epimorphism, `π : M ⟶ Q` an epimorphism and
-`ι : N ⟶ Q` a morphism. If `I` surjects onto the subobjects of `B`, there are morphisms
-`g : ∐ G ⟶ M` and an epimorphism `e : ∐ G ⟶ N` with `g ≫ π = e ≫ ι`: the quotient `N` of `B` is
-the image of a morphism from the coproduct which lifts along `π`. -/
+/-- Let {lean}`G` be a separator, $`q : B \longrightarrow N` an epimorphism,
+$`\pi : M \longrightarrow Q` an epimorphism and $`\iota : N \longrightarrow Q` a morphism. If
+{lean}`I` surjects onto the subobjects of {lean}`B`, there are morphisms
+$`g : \coprod G \longrightarrow M` and an epimorphism {lean}`e : ∐ G ⟶ N` with
+$`g \gg \pi = e \gg \iota`: the quotient {lean}`N` of {lean}`B` is the image of a morphism from the
+coproduct which lifts along {lean}`π`. -/
 theorem IsSeparator.exists_sigma_lift (hG : IsSeparator G) {B M N Q : C} (q : B ⟶ N) [Epi q]
     (π : M ⟶ Q) [Epi π] (ι : N ⟶ Q) {I : Type*} [HasCoproduct fun _ : I ↦ G]
     (e : I → Subobject B) (he : Function.Surjective e) :

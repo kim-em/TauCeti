@@ -8,22 +8,26 @@ module
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Cokernels of precomposition and postcomposition on Hom spaces
 
-For a morphism `f : X ⟶ P` in a linear category, `HomCokernel R f Y` is
-`Hom(X, Y)` modulo the maps extending across `f`. In a projective presentation
-`0 → X → P → M → 0`, this quotient computes `Ext¹(M, Y)`.
+For a morphism $`f : X \longrightarrow P` in a linear category,
+{forward}`CategoryTheory.HomCokernel` applied to $`R`, $`f` and $`Y` is $`\operatorname{Hom}(X, Y)`
+modulo the maps extending across $`f`. In a projective presentation $`0 \to X \to P \to M \to 0`,
+this quotient computes $`\operatorname{Ext}^1(M, Y)`.
 
 The quotient uses Mathlib's submodule quotient, so its quotient map, induction
-principle and universal property are those of `Submodule`. Postcomposition gives
-its covariant action on `Y`; precomposition acts contravariantly on the presenting
+principle and universal property are those of {name}`Submodule`. Postcomposition gives
+its covariant action on $`Y`; precomposition acts contravariantly on the presenting
 object. A morphism killed by the presenting map defines a restriction out of the
 quotient. These operations need no abelian or projectivity hypothesis.
 
-For `g : Y ⟶ Z`, `CovariantHomCokernel R g X` is `Hom(X, Z)` modulo the maps factoring
-through `g`. In an injective copresentation `0 → N → Y → Z → 0`, it computes `Ext¹(X, N)`.
-Precomposition gives its contravariant action on `X`.
+For $`g : Y \longrightarrow Z`, {forward}`CategoryTheory.CovariantHomCokernel` applied to $`R`, $`g`
+and $`X` is $`\operatorname{Hom}(X, Z)` modulo the maps factoring through $`g`. In an injective
+copresentation $`0 \to N \to Y \to Z \to 0`, it computes $`\operatorname{Ext}^1(X, N)`.
+Precomposition gives its contravariant action on $`X`.
 -/
 
 public section
@@ -37,26 +41,26 @@ universe u v t
 variable (R : Type t) [Ring R] {C : Type u} [Category.{v} C]
   [Preadditive C] [Linear R C] {X P Y Z W : C}
 
-/-- The cokernel of `Hom(P, Y) → Hom(X, Y)` given by precomposition with `f`.
-It is defined directly as a submodule quotient. -/
+/-- The cokernel of $`\operatorname{Hom}(P, Y) \to \operatorname{Hom}(X, Y)` given by precomposition
+with {lean}`f`. It is defined directly as a submodule quotient. -/
 abbrev HomCokernel (f : X ⟶ P) (Y : C) :=
   (X ⟶ Y) ⧸ (Linear.leftComp R Y f).range
 
 namespace HomCokernel
 
-/-- A map represents zero in the Hom cokernel exactly when it extends across `f`. -/
+/-- A map represents zero in the Hom cokernel exactly when it extends across {lean}`f`. -/
 theorem mk_eq_zero_iff (f : X ⟶ P) (g : X ⟶ Y) :
     (Submodule.Quotient.mk g : HomCokernel R f Y) = 0 ↔ ∃ h : P ⟶ Y, f ≫ h = g := by
   simp
 
-/-- Postcomposition on the cokernel of precomposition with `f`. -/
+/-- Postcomposition on the cokernel of precomposition with {lean}`f`. -/
 def map (f : X ⟶ P) (g : Y ⟶ Z) : HomCokernel R f Y →ₗ[R] HomCokernel R f Z :=
   (Linear.leftComp R Y f).range.mapQ (Linear.leftComp R Z f).range
     (Linear.rightComp R X g) (by
       rintro _ ⟨h, rfl⟩
       exact ⟨h ≫ g, (Category.assoc _ _ _).symm⟩)
 
-/-- Postcomposition sends the class of `h` to the class of `h ≫ g`. -/
+/-- Postcomposition sends the class of {lean}`h` to the class of $`h \gg g`. -/
 @[simp]
 theorem map_mk (f : X ⟶ P) (g : Y ⟶ Z) (h : X ⟶ Y) :
     map R f g (Submodule.Quotient.mk h) = Submodule.Quotient.mk (h ≫ g) := by
@@ -75,7 +79,7 @@ theorem map_comp (f : X ⟶ P) (g : Y ⟶ Z) (h : Z ⟶ W) :
   ext
   simp
 
-/-- Precomposition by `e` on the cokernel of precomposition with `f`. -/
+/-- Precomposition by {lean}`e` on the cokernel of precomposition with {lean}`f`. -/
 def precomp (f : X ⟶ P) (e : W ⟶ X) :
     HomCokernel R f Y →ₗ[R] HomCokernel R (e ≫ f) Y :=
   (Linear.leftComp R Y f).range.mapQ (Linear.leftComp R Y (e ≫ f)).range
@@ -83,7 +87,7 @@ def precomp (f : X ⟶ P) (e : W ⟶ X) :
       rintro _ ⟨h, rfl⟩
       exact ⟨h, Category.assoc _ _ _⟩)
 
-/-- Precomposition sends the class of `h` to the class of `e ≫ h`. -/
+/-- Precomposition sends the class of {lean}`h` to the class of $`e \gg h`. -/
 @[simp]
 theorem precomp_mk (f : X ⟶ P) (e : W ⟶ X) (h : X ⟶ Y) :
     precomp R f e (Submodule.Quotient.mk h) = Submodule.Quotient.mk (e ≫ h) := by
@@ -127,19 +131,20 @@ theorem precomp_injective (f : X ⟶ P) (e : W ⟶ X) [Epi e] :
 
 end HomCokernel
 
-/-- The cokernel of postcomposition with `g : Y ⟶ Z` on morphisms from `X`. -/
+/-- The cokernel of postcomposition with $`g : Y \longrightarrow Z` on morphisms from {lean}`X`. -/
 abbrev CovariantHomCokernel (g : Y ⟶ Z) (X : C) :=
   (X ⟶ Z) ⧸ (Linear.rightComp R X g).range
 
 namespace CovariantHomCokernel
 
-/-- A map represents zero in the covariant Hom cokernel exactly when it factors through `g`. -/
+/-- A map represents zero in the covariant Hom cokernel exactly when it factors through {lean}`g`.
+-/
 theorem mk_eq_zero_iff (g : Y ⟶ Z) (h : X ⟶ Z) :
     (Submodule.Quotient.mk h : CovariantHomCokernel R g X) = 0 ↔
       ∃ k : X ⟶ Y, k ≫ g = h := by
   simp
 
-/-- Precomposition on the cokernel of postcomposition with `g`. -/
+/-- Precomposition on the cokernel of postcomposition with {lean}`g`. -/
 def map (g : Y ⟶ Z) (f : W ⟶ X) :
     CovariantHomCokernel R g X →ₗ[R] CovariantHomCokernel R g W :=
   (Linear.rightComp R X g).range.mapQ (Linear.rightComp R W g).range
@@ -147,7 +152,7 @@ def map (g : Y ⟶ Z) (f : W ⟶ X) :
       rintro _ ⟨h, rfl⟩
       exact ⟨f ≫ h, Category.assoc _ _ _⟩)
 
-/-- Precomposition sends the class of `h` to the class of `f ≫ h`. -/
+/-- Precomposition sends the class of {lean}`h` to the class of $`f \gg h`. -/
 @[simp]
 theorem map_mk (g : Y ⟶ Z) (f : W ⟶ X) (h : X ⟶ Z) :
     map R g f (Submodule.Quotient.mk h) = Submodule.Quotient.mk (f ≫ h) := by

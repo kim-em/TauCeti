@@ -6,52 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Galois.Prorepresentability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Any two fibre functors of a pre-Galois category are isomorphic
 
-Let `C` be a pre-Galois category and `F`, `G : C ⥤ FintypeCat` two fibre functors. Having a
-fibre functor, `C` is a Galois category. This file shows that every natural transformation
-`F ⟶ G` is an isomorphism, and that such a natural transformation exists. Hence the fibre
-functors of `C` form a connected groupoid: in the language of étale fundamental groups, any two
-base points are joined by a path, and conjugation along a path (`CategoryTheory.Iso.conjAut`)
-identifies the fundamental groups `Aut F` and `Aut G`, non-canonically.
+Let $`C` be a pre-Galois category and $`F`, $`G` from $`C` to {name}`FintypeCat` two fibre functors.
+Having a fibre functor, $`C` is a Galois category. This file shows that every natural transformation
+$`F \longrightarrow G` is an isomorphism, and that such a natural transformation exists. Hence the
+fibre functors of $`C` form a connected groupoid: in the language of étale fundamental groups, any
+two base points are joined by a path, and conjugation along a path
+({name (scope := "Mathlib.CategoryTheory.Conj")}`CategoryTheory.Iso.conjAut`) identifies the
+fundamental groups $`\operatorname{Aut} F` and $`\operatorname{Aut} G`, non-canonically.
 
-Mathlib proves the special case of endomorphisms, `FibreFunctor.end_isIso`, for fibre functors
-valued in `FintypeCat` of the morphism universe of `C`. Here both statements hold for any
-fibre functors valued in `FintypeCat` of an arbitrary universe.
+Mathlib proves the special case of endomorphisms,
+{name (full := CategoryTheory.PreGaloisCategory.FibreFunctor.end_isIso)}`FibreFunctor.end_isIso`,
+for fibre functors valued in {name}`FintypeCat` of the morphism universe of $`C`. Here both
+statements hold for any fibre functors valued in {name}`FintypeCat` of an arbitrary universe.
 
-That `η : F ⟶ G` is bijective on the fibre of `X` is checked through Galois objects.
-Two points of `F.obj X` come from a single point `a` of a Galois object `A` along two maps
-`A ⟶ X`, and these maps agree because they agree on the point `η.app A a` of the connected
-object `A`. Any point of `G.obj X` comes from a point of a Galois object `A`, and `Aut A` acts
-transitively on `G.obj A`, so it is in the image of `η`.
+That $`\eta : F \longrightarrow G` is bijective on the fibre of $`X` is checked through Galois
+objects. Two points of $`F(X)` come from a single point $`a` of a Galois object $`A` along two maps
+$`A \longrightarrow X`, and these maps agree because they agree on the point $`\eta_A(a)` of the
+connected object $`A`. Any point of $`G(X)` comes from a point of a Galois object $`A`, and
+$`\operatorname{Aut} A` acts transitively on $`G(A)`, so it is in the image of $`\eta`.
 
-For existence, `F` is pro-represented by its pointed Galois objects
-(`PointedGaloisObject.isColimit`), so by the pro-Coyoneda lemma
-(`colimitCoyonedaHomIsoLimit'`) a natural transformation `F ⟶ G` is the same as a compatible
-family of points of `G` on these objects; Mathlib's `endEquivSectionsFibers` is the case
-`G = F`. The fibres of `G` on Galois objects are finite and nonempty and the pointed Galois
-objects form a cofiltered category, so such a family exists by
-`nonempty_sections_of_finite_cofiltered_system`. The general universe case reduces
-to the case of the morphism universe of `C` along the equivalence `FintypeCat.uSwitch`.
+For existence, $`F` is pro-represented by its pointed Galois objects
+({name (full := CategoryTheory.PreGaloisCategory.PointedGaloisObject.isColimit)}`PointedGaloisObject.isColimit`),
+so by the pro-Coyoneda lemma
+({name (full := CategoryTheory.Limits.colimitCoyonedaHomIsoLimit')}`colimitCoyonedaHomIsoLimit'`) a
+natural transformation $`F \longrightarrow G` is the same as a compatible family of points of $`G`
+on these objects; Mathlib's
+{name (full := CategoryTheory.PreGaloisCategory.endEquivSectionsFibers)}`endEquivSectionsFibers` is
+the case $`G = F`. The fibres of $`G` on Galois objects are finite and nonempty and the pointed
+Galois objects form a cofiltered category, so such a family exists by
+{name}`nonempty_sections_of_finite_cofiltered_system`. The general universe case reduces to the case
+of the morphism universe of $`C` along the equivalence {name}`FintypeCat.uSwitch`.
 
 ## Main results
 
-* `CategoryTheory.PreGaloisCategory.FiberFunctor.bijective_app`: a natural transformation
+* {forward}`CategoryTheory.PreGaloisCategory.FiberFunctor.bijective_app`: a natural transformation
   between fibre functors is bijective on every fibre.
-* `CategoryTheory.PreGaloisCategory.FiberFunctor.isIso`: every natural transformation between
-  fibre functors is an isomorphism.
-* `CategoryTheory.PreGaloisCategory.FiberFunctor.nonempty_hom`: there is a natural
+* {forward}`CategoryTheory.PreGaloisCategory.FiberFunctor.isIso`: every natural transformation
+  between fibre functors is an isomorphism.
+* {forward}`CategoryTheory.PreGaloisCategory.FiberFunctor.nonempty_hom`: there is a natural
   transformation between any two fibre functors.
-* `CategoryTheory.PreGaloisCategory.FiberFunctor.nonempty_iso`: any two fibre functors are
+* {forward}`CategoryTheory.PreGaloisCategory.FiberFunctor.nonempty_iso`: any two fibre functors are
   isomorphic, as an instance.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé V, §5.
-* H. W. Lenstra, *Galois theory for schemes*, Section 3.
-* The Stacks Project, Section 58.3, *Galois categories*.
+* A. Grothendieck, _SGA 1_, Exposé V, §5.
+* H. W. Lenstra, _Galois theory for schemes_, Section 3.
+* The Stacks Project, Section 58.3, _Galois categories_.
 -/
 
 public section
@@ -70,7 +78,7 @@ section Bijective
 
 variable {F G : C ⥤ FintypeCat.{w}} [FiberFunctor F] [FiberFunctor G]
 
-/-- **A natural transformation between fibre functors is bijective on every fibre.** -/
+/-- *A natural transformation between fibre functors is bijective on every fibre.* -/
 theorem bijective_app (η : F ⟶ G) (X : C) : Function.Bijective (η.app X) := by
   have : GaloisCategory C := ⟨⟨F ⋙ FintypeCat.uSwitch.{w, u₂}, inferInstance⟩⟩
   have nat {Y Z : C} (f : Y ⟶ Z) (y : F.obj Y) : η.app Z (F.map f y) = G.map f (η.app Y y) :=
@@ -94,7 +102,7 @@ theorem bijective_app (η : F ⟶ G) (X : C) : Function.Bijective (η.app X) := 
     refine ⟨F.map (σ.asIso.hom ≫ g) a, ?_⟩
     rw [nat, G.map_comp, FintypeCat.comp_apply, ← hg, ← hσ, smul_def]
 
-/-- **Every natural transformation between fibre functors is an isomorphism.** -/
+/-- *Every natural transformation between fibre functors is an isomorphism.* -/
 instance isIso (η : F ⟶ G) : IsIso η :=
   have (X : C) : IsIso (η.app X) :=
     (ConcreteCategory.isIso_iff_bijective (η.app X)).mpr (bijective_app η X)
@@ -104,8 +112,8 @@ end Bijective
 
 section Existence
 
-/-- The case of fibre functors valued in `FintypeCat` of the morphism universe of `C`, where `F`
-is pro-represented by its pointed Galois objects. -/
+/-- The case of fibre functors valued in {name}`FintypeCat` of the morphism universe of {lean}`C`,
+where {lean}`F` is pro-represented by its pointed Galois objects. -/
 private theorem nonempty_hom_aux (F G : C ⥤ FintypeCat.{u₂}) [FiberFunctor F] [FiberFunctor G] :
     Nonempty (F ⟶ G) := by
   have : GaloisCategory C := ⟨⟨F, inferInstance⟩⟩
@@ -128,14 +136,14 @@ end Existence
 
 variable (F G : C ⥤ FintypeCat.{w}) [FiberFunctor F] [FiberFunctor G]
 
-/-- **There is a natural transformation between any two fibre functors** of a pre-Galois
+/-- *There is a natural transformation between any two fibre functors* of a pre-Galois
 category. -/
 theorem nonempty_hom : Nonempty (F ⟶ G) := by
   obtain ⟨η⟩ := nonempty_hom_aux (F ⋙ FintypeCat.uSwitch.{w, u₂}) (G ⋙ FintypeCat.uSwitch)
   exact ⟨(Functor.FullyFaithful.whiskeringRight
     (Functor.FullyFaithful.ofFullyFaithful FintypeCat.uSwitch.{w, u₂}) C).preimage η⟩
 
-/-- **Any two fibre functors of a pre-Galois category are isomorphic.** -/
+/-- *Any two fibre functors of a pre-Galois category are isomorphic.* -/
 instance nonempty_iso : Nonempty (F ≅ G) :=
   (nonempty_hom F G).map fun η ↦ asIso η
 

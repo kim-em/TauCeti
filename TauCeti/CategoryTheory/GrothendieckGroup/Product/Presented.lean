@@ -8,15 +8,19 @@ module
 public import TauCeti.Algebra.Group.Prod
 public import TauCeti.CategoryTheory.GrothendieckGroup.Split
 public import TauCeti.CategoryTheory.Products.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of presented Grothendieck groups
 
-Using the biproduct relations of `SplitK0`, `PresentedK0.prodRelations` combines two
+Using the biproduct relations of {forward_lean (ns := TauCeti.PresentedK0)}`SplitK0`,
+{forward (full := TauCeti.PresentedK0.prodRelations)}`PresentedK0.prodRelations` combines two
 presentations by inserting a zero object in the other coordinate and imposing the biproduct
 relations of the product category. When the factor presentations already impose their biproduct
-relations, `PresentedK0.prodEquiv` identifies the resulting group with the product of the
-factor groups.
+relations, {forward (full := TauCeti.PresentedK0.prodEquiv)}`PresentedK0.prodEquiv` identifies the
+resulting group with the product of the factor groups.
 -/
 
 public section
@@ -32,7 +36,7 @@ variable {C : Type u} [Category.{v} C] [EssentiallySmall.{w} C]
   {D : Type u'} [Category.{v'} D] [EssentiallySmall.{w'} D]
   [HasZeroMorphisms D] [HasZeroObject D] [HasBinaryBiproducts D]
 
-/-- Applying a homomorphism from split `K₀` to a pair gives the sum of its values on the two
+/-- Applying a homomorphism from split $`K_0` to a pair gives the sum of its values on the two
 zero-padded components. -/
 lemma SplitK0.apply_of_eq_add_of_components {G : Type*} [AddZero G]
     (f : SplitK0 (C × D) →+ G) (X : C × D) :
@@ -44,8 +48,8 @@ namespace PresentedK0
 variable (R : Set (FreeAddCommGroup (ObjectCode.{w} C)))
   (S : Set (FreeAddCommGroup (ObjectCode.{w'} D)))
 
-/-- The biproduct relations of `C × D` together with the images of the factor relations under
-`X ↦ (X, 0)` and `Y ↦ (0, Y)`. -/
+/-- The biproduct relations of $`C \times D` together with the images of the factor relations under
+$`X \mapsto (X, 0)` and $`Y \mapsto (0, Y)`. -/
 noncomputable def prodRelations : Set (FreeAddCommGroup (ObjectCode.{max w w'} (C × D))) :=
   splitRelations (C × D) ∪
     (freeMap (CategoryTheory.Prod.sectL C (0 : D)) '' R ∪
@@ -127,7 +131,7 @@ lemma freeMap_snd_mem_closure (hS : splitRelations D ⊆ AddSubgroup.closure S)
     (fun _ => (of_zero_of_splitRelations_subset_closure hS).symm) (fun _ => rfl) hr
 
 /-- If both factor presentations impose their biproduct relations, the presentation
-`prodRelations R S` gives the product of their presented Grothendieck groups. -/
+{lean}`prodRelations R S` gives the product of their presented Grothendieck groups. -/
 noncomputable def prodEquiv (hR : splitRelations C ⊆ AddSubgroup.closure R)
     (hS : splitRelations D ⊆ AddSubgroup.closure S) :
     PresentedK0 (prodRelations R S) ≃+ PresentedK0 R × PresentedK0 S :=
@@ -144,7 +148,7 @@ noncomputable def prodEquiv (hR : splitRelations C ⊆ AddSubgroup.closure R)
     (fun X => by simp only [map_of, CategoryTheory.Prod.sectL_obj])
     (fun X => by simp only [map_of, CategoryTheory.Prod.sectR_obj])
 
-/-- The forward map of `prodEquiv` is induced by the two projections. -/
+/-- The forward map of {name}`prodEquiv` is induced by the two projections. -/
 @[simp]
 lemma prodEquiv_apply (hR : splitRelations C ⊆ AddSubgroup.closure R)
     (hS : splitRelations D ⊆ AddSubgroup.closure S) (x : PresentedK0 (prodRelations R S)) :
@@ -153,7 +157,7 @@ lemma prodEquiv_apply (hR : splitRelations C ⊆ AddSubgroup.closure R)
        map (CategoryTheory.Prod.snd C D) (fun _ => freeMap_snd_mem_closure hS) x) :=
   AddEquiv.ofProdCoprodOfGenerators_apply ..
 
-/-- The inverse of `prodEquiv` adds the two maps induced by the zero sections. -/
+/-- The inverse of {name}`prodEquiv` adds the two maps induced by the zero sections. -/
 @[simp]
 lemma prodEquiv_symm_apply (hR : splitRelations C ⊆ AddSubgroup.closure R)
     (hS : splitRelations D ⊆ AddSubgroup.closure S) (x : PresentedK0 R × PresentedK0 S) :

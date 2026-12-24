@@ -8,26 +8,31 @@ module
 public import Mathlib.CategoryTheory.FintypeCat
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite types form a cartesian monoidal category
 
-A limit of a diagram of finite types indexed by a category with finitely many objects is finite:
-it is a set of compatible families, a subset of the finite product of the objects of the diagram.
-So the finite types are closed under finite limits in `Type u`, and the full subcategory
-`FintypeCat` inherits the cartesian monoidal structure of `Type u`: the tensor product of two
-finite types is their product and the unit is `PUnit`. Monoid and group objects in `FintypeCat`,
-and in categories of actions on finite types, are taken with respect to this structure.
+A limit of a diagram of finite types indexed by a category with finitely many objects is finite: it
+is a set of compatible families, a subset of the finite product of the objects of the diagram. So
+the finite types are closed under finite limits in {forward_lean}`Type u`, and the full subcategory
+{name}`FintypeCat` inherits the cartesian monoidal structure of {forward_lean}`Type u`: the tensor
+product of two finite types is their product and the unit is {name}`PUnit`. Monoid and group objects
+in {name}`FintypeCat`, and in categories of actions on finite types, are taken with respect to this
+structure.
 
 ## Main results
 
-* `TauCeti.isClosedUnderLimitsOfShape_finite`: the finite types are closed under limits over any
-  category with finitely many objects, so in particular under finite limits
-  (`TauCeti.isClosedUnderFiniteLimits_finite`).
-* The instance `CartesianMonoidalCategory FintypeCat`, restricted from `Type u`, and the braiding
-  `BraidedCategory FintypeCat` it determines.
-* `FintypeCat.tensorHom_apply`, `FintypeCat.lift_apply` and their companions: the structure
-  morphisms act on pairs as in `Type u`.
+* {forward}`TauCeti.isClosedUnderLimitsOfShape_finite`: the finite types are closed under limits
+  over any category with finitely many objects, so in particular under finite limits
+  ({forward}`TauCeti.isClosedUnderFiniteLimits_finite`).
+* The instance {forward_lean}`CategoryTheory.CartesianMonoidalCategory FintypeCat`, restricted from
+  {forward_lean}`Type u`, and the braiding {forward_lean}`CategoryTheory.BraidedCategory FintypeCat`
+  it determines.
+* {forward}`FintypeCat.tensorHom_apply`, {forward}`FintypeCat.lift_apply` and their companions: the
+  structure morphisms act on pairs as in {forward_lean}`Type u`.
 -/
 
 public section
@@ -38,7 +43,7 @@ universe u
 
 namespace TauCeti
 
-/-- **Finite types are closed under limits over categories with finitely many objects.** The apex
+/-- *Finite types are closed under limits over categories with finitely many objects.* The apex
 of a limit cone over a diagram of finite types is in bijection with the compatible families, a
 subset of the product of the objects of the diagram, so it is finite as soon as the indexing
 category has finitely many objects; its morphisms need not be finite in number. -/
@@ -48,8 +53,8 @@ instance isClosedUnderLimitsOfShape_finite (J : Type*) [Category* J] [Finite J] 
     have := p.prop_diag_obj
     exact Finite.of_equiv _ (Types.isLimitEquivSections p.isLimit).symm
 
-/-- **Finite types are closed under finite limits.** This is the case of
-`TauCeti.isClosedUnderLimitsOfShape_finite` for a finite category. -/
+/-- *Finite types are closed under finite limits.* This is the case of
+{name}`TauCeti.isClosedUnderLimitsOfShape_finite` for a finite category. -/
 instance isClosedUnderFiniteLimits_finite :
     ObjectProperty.IsClosedUnderFiniteLimits (Finite : ObjectProperty (Type u)) where
 
@@ -65,7 +70,7 @@ noncomputable instance braidedCategory : BraidedCategory FintypeCat.{u} :=
 /-! ### The cartesian monoidal structure on elements
 
 The tensor product of finite types is their product, so the structure morphisms act on pairs
-exactly as in `Type u`. -/
+exactly as in {lean}`Type u`. -/
 
 @[simp]
 theorem tensorHom_apply {W X Y Z : FintypeCat.{u}} (f : W ⟶ X) (g : Y ⟶ Z) (p : W ⊗ Y) :

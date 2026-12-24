@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 
+set_option doc.verso true
+
 /-!
 # Changing the right leg of a categorical pullback
 
@@ -41,7 +43,7 @@ lemma mapRight_obj (x : CategoricalPullback F G') :
 -- Apply the projection rules before simp expands the projections of composed morphisms.
 
 /-- The first projection of the image arrow, after identifying the endpoints by
-`mapRight_obj`. -/
+{name}`mapRight_obj`. -/
 @[simp↓]
 lemma mapRight_map_fst {x y : CategoricalPullback F G'} (f : x ⟶ y) :
     (eqToHom (mapRight_obj F K e x).symm ≫ (mapRight F K e).map f ≫
@@ -52,7 +54,7 @@ lemma mapRight_map_fst {x y : CategoricalPullback F G'} (f : x ⟶ y) :
   rfl
 
 /-- The second projection of the image arrow, after identifying the endpoints by
-`mapRight_obj`. -/
+{name}`mapRight_obj`. -/
 @[simp↓]
 lemma mapRight_map_snd {x y : CategoricalPullback F G'} (f : x ⟶ y) :
     (eqToHom (mapRight_obj F K e x).symm ≫ (mapRight F K e).map f ≫

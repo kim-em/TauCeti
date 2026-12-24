@@ -9,19 +9,25 @@ public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 public import TauCeti.CategoryTheory.Monoidal.Action.FullSubcategory
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
 
+set_option doc.verso true
+
 /-!
 # Comparing successive restrictions of monoidal actions
 
-If a monoidal category acts on `D` preserving two object properties `P` and `Q`, it acts on
-both the successive restriction `(Q.inverseImage P.ι).FullSubcategory` and the intersection
-`(P ⊓ Q).FullSubcategory`. The canonical equivalence between these categories is equivariant:
-its lineators are the identity maps on underlying objects. Its unit and counit are also
-equivariant. Thus the comparison retains the unit and associator coherence, not just the
-objectwise action. This applies in particular to categorical group actions and successive
-restrictions of a module category by smoothness and a central-character condition.
+If a monoidal category acts on $`D` preserving two object properties $`P` and $`Q`, it acts on both
+the successive restriction {name}`CategoryTheory.ObjectProperty.FullSubcategory` of the inverse
+image ({name}`CategoryTheory.ObjectProperty.inverseImage`) of $`Q` along the inclusion
+{name}`CategoryTheory.ObjectProperty.ι` of $`P` and the intersection
+{name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P \sqcap Q`. The canonical equivalence
+between these categories is equivariant: its lineators are the identity maps on underlying objects.
+Its unit and counit are also equivariant. Thus the comparison retains the unit and associator
+coherence, not just the objectwise action. This applies in particular to categorical group actions
+and successive restrictions of a module category by smoothness and a central-character condition.
 
-We use `ObjectProperty.iteratedFullSubcategoryEquivalence` and the native
-`Functor.LeftLinear` interface; scalar linearity is inherited from the underlying comparison.
+We use
+{name (full := CategoryTheory.ObjectProperty.iteratedFullSubcategoryEquivalence)}`ObjectProperty.iteratedFullSubcategoryEquivalence`
+and the native {name (full := CategoryTheory.Functor.LeftLinear)}`Functor.LeftLinear` interface;
+scalar linearity is inherited from the underlying comparison.
 -/
 
 public section

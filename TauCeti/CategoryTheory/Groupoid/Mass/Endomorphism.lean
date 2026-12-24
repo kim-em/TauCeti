@@ -13,57 +13,66 @@ public import TauCeti.CategoryTheory.Groupoid.Mass.Basic
 import Mathlib.GroupTheory.GroupAction.SubMulAction
 import TauCeti.CategoryTheory.Aut.Basic
 import TauCeti.CategoryTheory.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Masses of objects with an endomorphism, and of nilpotent pairs
 
-An object of `Endofunctor.Algebra (𝟭 C)` is a pair `(x, θ)` of an object `x` of `C` and an
-endomorphism `θ : x ⟶ x`; a morphism `(x, θ) ⟶ (y, θ')` is an arrow `f : x ⟶ y` with
-`θ ≫ f = f ≫ θ'`. Two pairs on the same object `x` are isomorphic exactly when the endomorphisms
-are conjugate under `Aut x`, and the automorphisms of `(x, θ)` form the centralizer of `θ` in
-`Aut x`. By orbit–stabilizer, for a category `C` with finitely many isomorphism classes and finite
-endomorphism sets and a property `P` of pairs closed under isomorphism, the full subcategory of
-pairs satisfying `P` has mass
+An object of {name (full := CategoryTheory.Endofunctor.Algebra)}`Endofunctor.Algebra` for the
+identity functor {name (full := CategoryTheory.Functor.id)}`Functor.id` of $`C` is a pair
+$`(x, \theta)` of an object $`x` of $`C` and an endomorphism $`\theta : x \longrightarrow x`; a
+morphism $`(x, \theta) \longrightarrow (y, \theta')` is an arrow
+$`f : x \longrightarrow y` with $`\theta \gg f = f \gg \theta'`. Two pairs on the same object $`x`
+are isomorphic exactly when the endomorphisms are conjugate under $`\operatorname{Aut} x`, and the
+automorphisms of $`(x, \theta)` form the centralizer of $`\theta` in $`\operatorname{Aut} x`.
+By orbit–stabilizer, for a category $`C` with finitely many isomorphism
+classes and finite endomorphism sets and a property $`P` of pairs closed under isomorphism, the full
+subcategory of pairs satisfying $`P` has mass
 
-  `mass P = ∑_{[x]} #{θ : End x | P (x, θ)} / #Aut x`,
+  $`\operatorname{mass}(P) = \sum_{[x]} \#\{\theta : \operatorname{End} x \mid P(x, \theta)\} / \#\operatorname{Aut} x`,
 
-the sum running over the isomorphism classes of `C`
-(`TauCeti.groupoidMass_fullSubcategory_endofunctorAlgebra`). It is an action-groupoid mass: each
-endomorphism is counted with weight `1 / #Aut x`, not each conjugacy class with weight `1`.
+the sum running over the isomorphism classes of $`C`
+({forward}`TauCeti.groupoidMass_fullSubcategory_endofunctorAlgebra`). It is an action-groupoid mass:
+each endomorphism is counted with weight $`1 / \#\operatorname{Aut} x`, not each conjugacy class
+with weight $`1`.
 
-In a preadditive category the **nilpotent pairs** `(x, θ)`, those with `θ` nilpotent, form such a
-full subcategory `TauCeti.NilpotentPair C`, and under the same finiteness conditions its mass is
+In a preadditive category the *nilpotent pairs* $`(x, \theta)`, those with $`\theta` nilpotent, form
+such a full subcategory {forward}`TauCeti.NilpotentPair` $`C`, and under the same finiteness
+conditions its mass is
 
-  `mass (NilpotentPair C) = ∑_{[x]} #End_nil(x) / #Aut x`
+  $`\operatorname{mass}(\operatorname{NilpotentPair}(C)) = \sum_{[x]} \#\operatorname{End}_{\mathrm{nil}}(x) / \#\operatorname{Aut} x`
 
-(`TauCeti.groupoidMass_nilpotentPair`). For sheaves on a curve over a finite field, with `C` the
-category `Coh_α^{≥0}` of coherent sheaves of a fixed rank and degree whose Harder–Narasimhan slopes
-are all `≥ 0`, this is the weighted count of sheaves with a nilpotent endomorphism with which
-Schiffmann counts absolutely indecomposable vector bundles: the ratio `#End_nil(x) / #Aut x` is
-then evaluated summand by summand through the Krull–Schmidt decomposition and the Fine–Herstein
-count of nilpotent matrices over a finite field. The slope condition is needed, not optional: it
-makes the isomorphism classes finitely many, as the theorem assumes, whereas for rank at least `2`
-the coherent sheaves of a fixed rank and degree have infinitely many isomorphism classes, such as
-those of `O(n) ⊕ O(-n)` for `n ≥ 0`.
+({forward}`TauCeti.groupoidMass_nilpotentPair`). For sheaves on a curve over a finite field, with
+$`C` the category $`\operatorname{Coh}_\alpha^{\ge 0}` of coherent sheaves of a fixed rank and
+degree whose Harder–Narasimhan slopes are all $`\ge 0`, this is the weighted count of sheaves with a
+nilpotent endomorphism with which Schiffmann counts absolutely indecomposable vector bundles: the
+ratio $`\#\operatorname{End}_{\mathrm{nil}}(x) / \#\operatorname{Aut} x` is then evaluated summand
+by summand through the Krull–Schmidt decomposition and the Fine–Herstein count of nilpotent matrices
+over a finite field. The slope condition is needed, not optional: it makes the isomorphism classes
+finitely many, as the theorem assumes, whereas for rank at least $`2` the coherent sheaves of a
+fixed rank and degree have infinitely many isomorphism classes, such as those of
+$`O(n) \oplus O(-n)` for $`n \ge 0`.
 
-When every object of `C` is zero, as for the coherent sheaves of rank and degree zero, the only
-nilpotent pair is a zero object with its zero endomorphism, and the mass is `1`
-(`TauCeti.groupoidMass_nilpotentPair_of_isZero`); this is the constant term of the generating
-series of nilpotent-pair masses.
+When every object of $`C` is zero, as for the coherent sheaves of rank and degree zero, the only
+nilpotent pair is a zero object with its zero endomorphism, and the mass is $`1`
+({forward}`TauCeti.groupoidMass_nilpotentPair_of_isZero`); this is the constant term of the
+generating series of nilpotent-pair masses.
 
-For `C` the finite-dimensional vector spaces of a fixed dimension over a finite field, the mass is
+For $`C` the finite-dimensional vector spaces of a fixed dimension over a finite field, the mass is
 the orbit mass of the general linear group on nilpotent endomorphisms computed in
-`TauCeti.nilpotentMass_eq`.
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Nilpotent.Mass")}`TauCeti.nilpotentMass_eq`.
 
 ## Main results
 
-* `TauCeti.groupoidMass_fullSubcategory_endofunctorAlgebra`: with finitely many isomorphism
+* {forward}`TauCeti.groupoidMass_fullSubcategory_endofunctorAlgebra`: with finitely many isomorphism
   classes and finite endomorphism sets, the mass of an isomorphism-closed full subcategory of
-  pairs is `∑_{[x]} #{θ | P (x, θ)} / #Aut x`.
-* `TauCeti.groupoidMass_nilpotentPair`: the mass of the nilpotent pairs is
-  `∑_{[x]} #End_nil(x) / #Aut x`.
-* `TauCeti.groupoidMass_nilpotentPair_of_isZero`: if every object is zero, the nilpotent pairs
-  have mass `1`.
+  pairs is $`\sum_{[x]} \#\{\theta \mid P(x, \theta)\} / \#\operatorname{Aut} x`.
+* {forward}`TauCeti.groupoidMass_nilpotentPair`: the mass of the nilpotent pairs is
+  $`\sum_{[x]} \#\operatorname{End}_{\mathrm{nil}}(x) / \#\operatorname{Aut} x`.
+* {forward}`TauCeti.groupoidMass_nilpotentPair_of_isZero`: if every object is zero, the nilpotent
+  pairs have mass $`1`.
 
 ## References
 
@@ -89,8 +98,8 @@ attribute [local instance] Aut.conjMulAction
 
 variable (P : ObjectProperty (Endofunctor.Algebra (𝟭 C))) [P.IsClosedUnderIsomorphisms]
 
-/-- The endomorphisms `θ` of `x` for which the pair `(x, θ)` satisfies `P`, a set stable under
-conjugation by `Aut x`. -/
+/-- The endomorphisms $`\theta` of {lean}`x` for which the pair $`(x, \theta)` satisfies {lean}`P`,
+a set stable under conjugation by {lean}`Aut x`. -/
 private def propSubMulAction (x : C) : SubMulAction (Aut x) (End x) where
   carrier := {θ | P (ofEnd x θ)}
   smul_mem' e θ hθ := P.prop_of_iso (ofEndIsoMk e.asIso (Aut.conj_smul_def e θ).symm) hθ
@@ -99,8 +108,9 @@ private theorem mem_propSubMulAction {x : C} {θ : End x} :
     θ ∈ propSubMulAction P x ↔ P (ofEnd x θ) :=
   Iff.rfl
 
-/-- The pair on the chosen representative of an isomorphism class `c` of `C` whose endomorphism
-is the chosen representative of an orbit of `Aut c.out`. -/
+/-- The pair on the chosen representative of an isomorphism class $`c` of {lean}`C` whose
+endomorphism is the chosen representative of an orbit of
+$`\operatorname{Aut}(\operatorname{out}(c))`. -/
 private noncomputable def pairOfOrbit (i : Σ c : _root_.Quotient (isIsomorphicSetoid C),
     orbitRel.Quotient (Aut c.out) (propSubMulAction P c.out)) : P.FullSubcategory :=
   ⟨ofEnd i.fst.out i.snd.out.val, (mem_propSubMulAction P).mp i.snd.out.property⟩
@@ -110,8 +120,9 @@ private theorem pairOfOrbit_obj (i : Σ c : _root_.Quotient (isIsomorphicSetoid 
     (pairOfOrbit P i).obj = ofEnd i.fst.out i.snd.out.val :=
   rfl
 
-/-- Each isomorphism class of pairs lies over one class `c` of `C`, and the classes over `c` are
-the orbits of `Aut c.out` on the endomorphisms of `c.out` satisfying `P`. -/
+/-- Each isomorphism class of pairs lies over one class $`c` of {lean}`C`, and the classes over $`c`
+are the orbits of $`\operatorname{Aut}(\operatorname{out}(c))` on the endomorphisms of
+$`\operatorname{out}(c)` satisfying {lean}`P`. -/
 private theorem bijective_mk_pairOfOrbit : Bijective fun i =>
     (⟦pairOfOrbit P i⟧ : _root_.Quotient (isIsomorphicSetoid P.FullSubcategory)) := by
   refine ⟨fun ⟨c, ω⟩ ⟨c', ω'⟩ h => ?_, fun q => ?_⟩
@@ -148,12 +159,13 @@ private theorem bijective_mk_pairOfOrbit : Bijective fun i =>
       -- `ofEnd A.obj.a (End.of A.obj.str)` is `A.obj` by structure eta (`ofEnd_eta`).
       exact ⟨⟨c, ω⟩, _root_.Quotient.sound ⟨ObjectProperty.isoMk _ e⟩⟩
 
-/-- **The mass of pairs with a property.** For a category `C` with finitely many isomorphism
-classes and finite endomorphism sets, and a property `P` of pairs `(x, θ)` of an object of `C` and
-an endomorphism, closed under isomorphism, the full subcategory of pairs satisfying `P` has mass
-`∑_{[x]} #{θ : End x | P (x, θ)} / #Aut x`, the sum running over the isomorphism classes of `C`.
-Each isomorphism class `[x]` contributes the action-groupoid mass of `Aut x` acting by conjugation
-on these endomorphisms. -/
+/-- *The mass of pairs with a property.* For a category {lean}`C` with finitely many isomorphism
+classes and finite endomorphism sets, and a property {lean}`P` of pairs $`(x, \theta)` of an object
+of {lean}`C` and an endomorphism, closed under isomorphism, the full subcategory of pairs satisfying
+{lean}`P` has mass
+$`\sum_{[x]} \#\{\theta : \operatorname{End} x \mid P(x, \theta)\} / \#\operatorname{Aut} x`, the
+sum running over the isomorphism classes of {lean}`C`. Each isomorphism class $`[x]` contributes the
+action-groupoid mass of $`\operatorname{Aut} x` acting by conjugation on these endomorphisms. -/
 theorem groupoidMass_fullSubcategory_endofunctorAlgebra
     [Finite (_root_.Quotient (isIsomorphicSetoid C))] [∀ x : C, Finite (x ⟶ x)] :
     groupoidMass P.FullSubcategory =
@@ -173,9 +185,10 @@ section Nilpotent
 
 variable (C) [Preadditive C]
 
-/-- **The mass of nilpotent pairs.** For a category `C` with finitely many isomorphism classes and
-finite endomorphism sets, the nilpotent pairs have mass `∑_{[x]} #End_nil(x) / #Aut x`, the sum
-running over the isomorphism classes of `C`. -/
+/-- *The mass of nilpotent pairs.* For a category {lean}`C` with finitely many isomorphism classes
+and finite endomorphism sets, the nilpotent pairs have mass
+$`\sum_{[x]} \#\operatorname{End}_{\mathrm{nil}}(x) / \#\operatorname{Aut} x`, the sum running over
+the isomorphism classes of {lean}`C`. -/
 theorem groupoidMass_nilpotentPair [Finite (_root_.Quotient (isIsomorphicSetoid C))]
     [∀ x : C, Finite (x ⟶ x)] :
     groupoidMass (NilpotentPair C) =
@@ -183,9 +196,9 @@ theorem groupoidMass_nilpotentPair [Finite (_root_.Quotient (isIsomorphicSetoid 
         (Nat.card {θ : End c.out // IsNilpotent θ} : ℚ) / Nat.card (Aut c.out) := by
   simp [groupoidMass_fullSubcategory_endofunctorAlgebra]
 
-/-- **The unit pair.** If every object of the nonempty category `C` is zero, the only nilpotent
+/-- *The unit pair.* If every object of the nonempty category {lean}`C` is zero, the only nilpotent
 pair is a zero object with its zero endomorphism, up to isomorphism, and it has no nontrivial
-automorphisms: the nilpotent pairs have mass `1`. -/
+automorphisms: the nilpotent pairs have mass $`1`. -/
 theorem groupoidMass_nilpotentPair_of_isZero [Nonempty C] (h : ∀ x : C, Limits.IsZero x) :
     groupoidMass (NilpotentPair C) = 1 := by
   have : Subsingleton (_root_.Quotient (isIsomorphicSetoid C)) :=

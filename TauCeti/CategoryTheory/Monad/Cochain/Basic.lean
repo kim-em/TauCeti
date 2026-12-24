@@ -9,33 +9,42 @@ public import TauCeti.CategoryTheory.Monad.SimplicialResolution.Augmented
 public import Mathlib.CategoryTheory.Linear.Yoneda
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Module.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comonad cochains
 
-The functor `cochainCosimplicialAugmented` applies `linearYoneda` to the augmented
-simplicial resolution. Forgetting the augmentation gives `cochainCosimplicial`.
-Its alternating coface complex, `cochainComplex`, computes comonad cohomology
-of `X` with coefficients in `Y` and has `Hom(G^(n+1) X, Y)` in degree `n`.
-Faces are numbered from the outermost comonad factor, so the differential starts
-with a positive outermost counit. The degree-zero augmentation is precomposition
-with the counit, packaged in `cochainComplexAugmentation` as a cochain map from
-`Hom(X, Y)` concentrated in degree zero.
+The functor
+{forward (full := CategoryTheory.Comonad.cochainCosimplicialAugmented)}`cochainCosimplicialAugmented`
+applies {forward_lean (ns := CategoryTheory.Comonad)}`linearYoneda` to the augmented simplicial
+resolution. Forgetting the augmentation gives
+{forward (full := CategoryTheory.Comonad.cochainCosimplicial)}`cochainCosimplicial`. Its alternating
+coface complex, {forward (full := CategoryTheory.Comonad.cochainComplex)}`cochainComplex`, computes
+comonad cohomology of $`X` with coefficients in $`Y` and has $`\operatorname{Hom}(G^{n+1} X, Y)` in
+degree $`n`. Faces are numbered from the outermost comonad factor, so the differential starts with a
+positive outermost counit. The degree-zero augmentation is precomposition with the counit, packaged
+in {forward (full := CategoryTheory.Comonad.cochainComplexAugmentation)}`cochainComplexAugmentation`
+as a cochain map from $`\operatorname{Hom}(X, Y)` concentrated in degree zero.
 
-On elements, the differential of `cochainComplex` in degree `n` is
-`f ↦ ∑ i : Fin (n + 2), (-1) ^ i • (d_i ≫ f)`, with `d_i` the counit applied at position `i`
-(`cochainComplex_d_apply`). For the identity comonad every face is an identity, so the
-differential vanishes in even degrees and is the identity in odd degrees
-(`id_cochainComplex_d_apply`).
+On elements, the differential of
+{forward (full := CategoryTheory.Comonad.cochainComplex)}`cochainComplex` in degree $`n` is
+$`f \mapsto \sum_{i : \operatorname{Fin}(n + 2)} (-1)^i \cdot (d_i \gg f)`, with $`d_i` the counit
+applied at position $`i`
+({forward (full := CategoryTheory.Comonad.cochainComplex_d_apply)}`cochainComplex_d_apply`). For the
+identity comonad every face is an identity, so the differential vanishes in even degrees and is the
+identity in odd degrees
+({forward (full := CategoryTheory.Comonad.id_cochainComplex_d_apply)}`id_cochainComplex_d_apply`).
 
-The construction is contravariant in `X` and covariant in `Y`. No additivity
+The construction is contravariant in $`X` and covariant in $`Y`. No additivity
 or linearity of the comonad is needed: the module structure comes from the
 linear Hom spaces, and precomposition is linear for every morphism.
 
-The construction follows Barr–Beck, *Homology and standard constructions*,
-§§1, 4, and Gainutdinov–Haferkamp–Schweigert, *Davydov–Yetter cohomology,
-comonads and Ocneanu rigidity*, §2.2. We use Mathlib's `linearYoneda` and
-`AlgebraicTopology.alternatingCofaceMapComplex`.
+The construction follows Barr–Beck, _Homology and standard constructions_, §§1, 4, and
+Gainutdinov–Haferkamp–Schweigert, *Davydov–Yetter cohomology, comonads and Ocneanu rigidity*, §2.2.
+We use Mathlib's {forward_lean (ns := CategoryTheory.Comonad)}`linearYoneda` and
+{name}`AlgebraicTopology.alternatingCofaceMapComplex`.
 -/
 
 public noncomputable section
@@ -50,8 +59,8 @@ namespace CategoryTheory.Comonad
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable (G : Comonad C) (k : Type w) [Ring k] [Linear k C]
 
-/-- Apply the linear Hom functor to the augmented simplicial resolution of a comonad.
-The body is exposed so its terms compute to `Hom` modules in dependent statements. -/
+/-- Apply the linear Hom functor to the augmented simplicial resolution of a comonad. The body is
+exposed so its terms compute to $`\operatorname{Hom}` modules in dependent statements. -/
 @[expose] def cochainCosimplicialAugmented :
     Cᵒᵖ ⥤ C ⥤ CosimplicialObject.Augmented (ModuleCat.{v} k) :=
   G.augmentedSimplicialResolution.op ⋙ (simplicialCosimplicialAugmentedEquiv C).functor ⋙
@@ -63,9 +72,9 @@ lemma cochainCosimplicialAugmented_def : G.cochainCosimplicialAugmented k =
       (linearYoneda k C ⋙ CosimplicialObject.Augmented.whiskering Cᵒᵖ (ModuleCat.{v} k)).flip :=
   (rfl)
 
-/-- The cosimplicial module of comonad cochains, contravariant in the resolved
-object and covariant in the coefficient object.
-The body is exposed so its terms compute to `Hom` modules in dependent statements. -/
+/-- The cosimplicial module of comonad cochains, contravariant in the resolved object and covariant
+in the coefficient object. The body is exposed so its terms compute to $`\operatorname{Hom}` modules
+in dependent statements. -/
 @[expose] def cochainCosimplicial : Cᵒᵖ ⥤ C ⥤ CosimplicialObject (ModuleCat.{v} k) :=
   G.simplicialResolution.op ⋙ (simplicialCosimplicialEquiv C).functor ⋙
     (linearYoneda k C ⋙ CosimplicialObject.whiskering Cᵒᵖ (ModuleCat.{v} k)).flip
@@ -98,13 +107,13 @@ lemma cochainCosimplicialAugmented_comp_point :
       (Functor.whiskeringRight _ _ _).obj CosimplicialObject.Augmented.point =
       linearCoyoneda k C := (rfl)
 
-/-- The degree-`n` comonad cochains are maps out of `G^(n+1) X`. -/
+/-- The degree-{lean}`n` comonad cochains are maps out of $`G^{n+1} X`. -/
 def cochainCosimplicialObjIso (X Y : C) (n : ℕ) :
     (((G.cochainCosimplicial k).obj (op X)).obj Y).obj ⦋n⦌ ≅
       ModuleCat.of k ((G.resolutionStage (n + 1)).obj X ⟶ Y) :=
   Iso.refl _
 
-/-- The object in degree `n` is the linear Hom out of the corresponding resolution stage. -/
+/-- The object in degree {lean}`n` is the linear Hom out of the corresponding resolution stage. -/
 lemma cochainCosimplicial_obj_obj_obj (X Y : C) (n : ℕ) :
     (((G.cochainCosimplicial k).obj (op X)).obj Y).obj ⦋n⦌ =
       ModuleCat.of k ((G.resolutionStage (n + 1)).obj X ⟶ Y) := (rfl)
@@ -154,9 +163,9 @@ lemma cochainCosimplicial_obj_map_app (X : C) {Y Y' : C} (g : Y ⟶ Y') (n : ℕ
   ext h
   rfl
 
-/-- The comonad cochain complex, as a bifunctor. Its differentials are the
-alternating sums of precomposition with the outermost-first faces.
-The body is exposed so its terms compute to `Hom` modules in dependent statements. -/
+/-- The comonad cochain complex, as a bifunctor. Its differentials are the alternating sums of
+precomposition with the outermost-first faces. The body is exposed so its terms compute to
+$`\operatorname{Hom}` modules in dependent statements. -/
 @[expose] def cochainComplex : Cᵒᵖ ⥤ C ⥤ CochainComplex (ModuleCat.{v} k) ℕ :=
   G.cochainCosimplicial k ⋙
     (Functor.whiskeringRight _ _ _).obj (alternatingCofaceMapComplex (ModuleCat k))
@@ -172,7 +181,7 @@ lemma cochainComplex_obj_obj (X Y : C) :
       (alternatingCofaceMapComplex (ModuleCat k)).obj
         (((G.cochainCosimplicial k).obj (op X)).obj Y) := (rfl)
 
-/-- Identify degree `n` with the module `Hom(G^(n+1) X, Y)`. -/
+/-- Identify degree {lean}`n` with the module $`\operatorname{Hom}(G^{n+1} X, Y)`. -/
 def cochainComplexXIso (X Y : C) (n : ℕ) :
     (((G.cochainComplex k).obj (op X)).obj Y).X n ≅
       ModuleCat.of k ((G.resolutionStage (n + 1)).obj X ⟶ Y) :=
@@ -222,7 +231,7 @@ lemma cochainComplex_obj_map_f (X : C) {Y Y' : C} (g : Y ⟶ Y') (n : ℕ) :
         ModuleCat.ofHom (Linear.rightComp k _ g) :=
   G.cochainCosimplicial_obj_map_app k X g n
 
-/-- The counit sends a map `X ⟶ Y` to its degree-zero comonad cochain. -/
+/-- The counit sends a map $`X \longrightarrow Y` to its degree-zero comonad cochain. -/
 def cochainAugmentation (X Y : C) :
     ModuleCat.of k (X ⟶ Y) ⟶ (((G.cochainComplex k).obj (op X)).obj Y).X 0 :=
   (((G.cochainCosimplicialAugmented k).obj (op X)).obj Y).hom.app ⦋0⦌
@@ -264,7 +273,8 @@ lemma cochainAugmentation_comp_d (X Y : C) :
   simp [AlternatingCofaceMapComplex.objD, Fin.sum_univ_two, Preadditive.comp_add,
     Preadditive.comp_neg, h]
 
-/-- The augmentation as a cochain map from `Hom(X, Y)` concentrated in degree zero. -/
+/-- The augmentation as a cochain map from $`\operatorname{Hom}(X, Y)` concentrated in degree zero.
+-/
 def cochainComplexAugmentation (X Y : C) :
     (CochainComplex.single₀ (ModuleCat k)).obj (ModuleCat.of k (X ⟶ Y)) ⟶
       (((G.cochainComplex k).obj (op X)).obj Y) :=
@@ -318,7 +328,7 @@ lemma cochainComplexAugmentation_naturality_right (X : C) {Y Y' : C} (g : Y ⟶ 
   apply HomologicalComplex.from_single_hom_ext
   simpa using G.cochainAugmentation_naturality_right k X g
 
-/-! ### Evaluation on elements -/
+/-! ## Evaluation on elements -/
 
 section apply
 
@@ -328,7 +338,7 @@ variable (X Y : C)
     (((G.cochainCosimplicialAugmented k).obj (op X)).obj Y).left = ModuleCat.of k (X ⟶ Y) :=
   (rfl)
 
-/-- The augmentation in degree `n` precomposes with the collapse of all `n + 1` layers. -/
+/-- The augmentation in degree {lean}`n` precomposes with the collapse of all $`n + 1` layers. -/
 lemma cochainCosimplicialAugmented_hom_app_apply (n : ℕ) (f : X ⟶ Y) :
     ((((G.cochainCosimplicialAugmented k).obj (op X)).obj Y).hom.app ⦋n⦌).hom f =
       (G.resolutionCounit (n + 1)).app X ≫ f :=
@@ -336,14 +346,14 @@ lemma cochainCosimplicialAugmented_hom_app_apply (n : ℕ) (f : X ⟶ Y) :
   (rfl : _ = (G.simplicialResolutionAugmentation X).app (op ⦋n⦌) ≫ f).trans
     (congrArg (· ≫ f) (G.simplicialResolutionAugmentation_app X n))
 
-/-- The augmentation in degree `0` precomposes with the counit `G X ⟶ X`. -/
+/-- The augmentation in degree $`0` precomposes with the counit $`G X \longrightarrow X`. -/
 lemma cochainCosimplicialAugmented_hom_app_zero_apply (f : X ⟶ Y) :
     ((((G.cochainCosimplicialAugmented k).obj (op X)).obj Y).hom.app ⦋0⦌).hom f =
       G.ε.app X ≫ f :=
   (rfl : _ = (G.simplicialResolutionAugmentation X).app (op ⦋0⦌) ≫ f).trans
     (congrArg (· ≫ f) (G.simplicialResolutionAugmentation_app_zero X))
 
-/-- The `i`th coface precomposes with the counit applied at position `i`. -/
+/-- The {lean}`i`th coface precomposes with the counit applied at position {lean}`i`. -/
 @[simp] lemma cochainCosimplicial_δ_apply {n : ℕ} (i : Fin (n + 2))
     (f : (G.resolutionStage (n + 1)).obj X ⟶ Y) :
     ((((G.cochainCosimplicial k).obj (op X)).obj Y).δ i).hom f =
@@ -352,7 +362,8 @@ lemma cochainCosimplicialAugmented_hom_app_zero_apply (f : X ⟶ Y) :
   (rfl : _ = (G.simplicialResolution.obj X).δ i ≫ f).trans
     (congrArg (· ≫ f) (G.simplicialResolution_δ X i))
 
-/-- The `i`th codegeneracy precomposes with the comultiplication applied at position `i`. -/
+/-- The {lean}`i`th codegeneracy precomposes with the comultiplication applied at position
+{lean}`i`. -/
 @[simp] lemma cochainCosimplicial_σ_apply {n : ℕ} (i : Fin (n + 1))
     (f : (G.resolutionStage (n + 2)).obj X ⟶ Y) :
     ((((G.cochainCosimplicial k).obj (op X)).obj Y).σ i).hom f =
@@ -361,23 +372,23 @@ lemma cochainCosimplicialAugmented_hom_app_zero_apply (f : X ⟶ Y) :
   (rfl : _ = (G.simplicialResolution.obj X).σ i ≫ f).trans
     (congrArg (· ≫ f) (G.simplicialResolution_σ X i))
 
-/-- A morphism `Y ⟶ Y'` acts on the augmentation object by postcomposition. -/
+/-- A morphism $`Y \longrightarrow Y'` acts on the augmentation object by postcomposition. -/
 @[simp] lemma cochainCosimplicialAugmented_obj_map_left_apply {Y Y' : C} (g : Y ⟶ Y')
     (f : X ⟶ Y) :
     (((G.cochainCosimplicialAugmented k).obj (op X)).map g).left.hom f = f ≫ g := (rfl)
 
-/-- A morphism `Y ⟶ Y'` acts on cochains by postcomposition. -/
+/-- A morphism $`Y \longrightarrow Y'` acts on cochains by postcomposition. -/
 @[simp] lemma cochainCosimplicial_obj_map_app_apply {Y Y' : C} (g : Y ⟶ Y') (n : ℕ)
     (f : (G.resolutionStage (n + 1)).obj X ⟶ Y) :
     ((((G.cochainCosimplicial k).obj (op X)).map g).app ⦋n⦌).hom f = f ≫ g := (rfl)
 
-/-- A morphism `X' ⟶ X` acts on the augmentation object by precomposition. -/
+/-- A morphism $`X' \longrightarrow X` acts on the augmentation object by precomposition. -/
 @[simp] lemma cochainCosimplicialAugmented_map_app_left_apply {X' : C} (h : X' ⟶ X)
     (f : X ⟶ Y) :
     (((G.cochainCosimplicialAugmented k).map h.op).app Y).left.hom f = h ≫ f := (rfl)
 
-/-- A morphism `h : X' ⟶ X` acts on cochains of degree `n` by precomposition with
-`G^(n+1) h`. -/
+/-- A morphism $`h : X' \longrightarrow X` acts on cochains of degree {lean}`n` by precomposition
+with $`G^{n+1} h`. -/
 @[simp] lemma cochainCosimplicial_map_app_app_apply {X' : C} (h : X' ⟶ X) (n : ℕ)
     (f : (G.resolutionStage (n + 1)).obj X ⟶ Y) :
     ((((G.cochainCosimplicial k).map h.op).app Y).app ⦋n⦌).hom f =
@@ -404,13 +415,13 @@ lemma cochainComplex_d_apply (n : ℕ) (f : (G.resolutionStage (n + 1)).obj X �
   exact (hK f).trans (Finset.sum_congr rfl fun i _ ↦
     congrArg _ (G.cochainCosimplicial_δ_apply k X Y i f))
 
-/-- A morphism `Y ⟶ Y'` acts on cochains by postcomposition. -/
+/-- A morphism $`Y \longrightarrow Y'` acts on cochains by postcomposition. -/
 @[simp] lemma cochainComplex_obj_map_f_apply {Y Y' : C} (g : Y ⟶ Y') (n : ℕ)
     (f : (G.resolutionStage (n + 1)).obj X ⟶ Y) :
     ((((G.cochainComplex k).obj (op X)).map g).f n).hom f = f ≫ g := (rfl)
 
-/-- A morphism `h : X' ⟶ X` acts on cochains of degree `n` by precomposition with
-`G^(n+1) h`. -/
+/-- A morphism $`h : X' \longrightarrow X` acts on cochains of degree {lean}`n` by precomposition
+with $`G^{n+1} h`. -/
 @[simp] lemma cochainComplex_map_app_f_apply {X' : C} (h : X' ⟶ X) (n : ℕ)
     (f : (G.resolutionStage (n + 1)).obj X ⟶ Y) :
     ((((G.cochainComplex k).map h.op).app Y).f n).hom f =

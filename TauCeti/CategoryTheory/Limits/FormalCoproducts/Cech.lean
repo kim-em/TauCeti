@@ -6,23 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.FormalCoproducts.ExtraDegeneracy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Čech object of a formal coproduct
 
-Mathlib identifies the Čech object `U.cech` of a formal coproduct `U` with the Čech nerve of the
-morphism from `U` to a terminal object (`CategoryTheory.Limits.FormalCoproduct.cechIsoCechNerve`).
-This file records that the identification is natural in `U`: the map of Čech objects induced by a
-morphism `φ : X ⟶ Y` corresponds to the map of Čech nerves induced by the morphism of arrows with
-components `φ` and the identity of the terminal object. It also records how the map
-`FormalCoproduct.powerMap φ α` induced on powers interacts with the projections.
+Mathlib identifies the Čech object $`\operatorname{cech}(U)` of a formal coproduct $`U` with the
+Čech nerve of the morphism from $`U` to a terminal object
+({name}`CategoryTheory.Limits.FormalCoproduct.cechIsoCechNerve`). This file records that the
+identification is natural in $`U`: the map of Čech objects induced by a morphism
+$`\varphi : X \longrightarrow Y` corresponds to the map of Čech nerves induced by the morphism of
+arrows with components $`\varphi` and the identity of the terminal object. It also records how the
+map $`\operatorname{powerMap}(\varphi, \alpha)` induced on powers interacts with the projections.
 
 ## Main results
 
-* `CategoryTheory.Limits.FormalCoproduct.powerMap_π`: `powerMap φ α` followed by the `a`-th
-  projection is the `a`-th projection followed by `φ`.
-* `CategoryTheory.Limits.FormalCoproduct.cechFunctor_map_comp_cechIsoCechNerve_hom`: the
-  naturality of `cechIsoCechNerve`.
+* {forward}`CategoryTheory.Limits.FormalCoproduct.powerMap_π`:
+  $`\operatorname{powerMap}(\varphi, \alpha)` followed by the $`a`-th projection is the $`a`-th
+  projection followed by $`\varphi`.
+* {forward}`CategoryTheory.Limits.FormalCoproduct.cechFunctor_map_comp_cechIsoCechNerve_hom`: the
+  naturality of
+  {name (full := CategoryTheory.Limits.FormalCoproduct.cechIsoCechNerve)}`cechIsoCechNerve`.
 -/
 
 public section
@@ -33,9 +39,9 @@ namespace CategoryTheory.Limits.FormalCoproduct
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The map `powerMap φ α` induced by `φ : X ⟶ Y` on powers commutes with the projections: followed
-by the `a`-th projection of `Y.power α` it is the `a`-th projection of `X.power α` followed by
-`φ`. -/
+/-- The map {lean}`powerMap φ α` induced by $`\varphi : X \longrightarrow Y` on powers commutes with
+the projections: followed by the {lean}`a`-th projection of {lean}`Y.power α` it is the {lean}`a`-th
+projection of {lean}`X.power α` followed by {lean}`φ`. -/
 @[reassoc (attr := simp)]
 theorem powerMap_π {X Y : FormalCoproduct.{w} C} (φ : X ⟶ Y) (α : Type)
     [HasProductsOfShape α C] (a : α) :
@@ -46,10 +52,10 @@ theorem powerMap_π {X Y : FormalCoproduct.{w} C} (φ : X ⟶ Y) (α : Type)
 
 variable [HasFiniteProducts C] {T : C} (hT : IsTerminal T)
 
-/-- **Naturality of `cechIsoCechNerve`.** Under the identification of the Čech object of a formal
-coproduct with the Čech nerve of its morphism to the terminal object, the map induced by
-`φ : X ⟶ Y` on Čech objects is the map `Arrow.mapCechNerve` induced by the morphism of arrows
-with components `φ` and `𝟙 T`. -/
+/-- *Naturality of {name}`cechIsoCechNerve`.* Under the identification of the Čech object of a
+formal coproduct with the Čech nerve of its morphism to the terminal object, the map induced by
+$`\varphi : X \longrightarrow Y` on Čech objects is the map {name}`Arrow.mapCechNerve` induced by
+the morphism of arrows with components {lean}`φ` and {lean}`𝟙 T`. -/
 theorem cechFunctor_map_comp_cechIsoCechNerve_hom {X Y : FormalCoproduct.{w} C} (φ : X ⟶ Y) :
     cechFunctor.map φ ≫ (Y.cechIsoCechNerve hT).hom = (X.cechIsoCechNerve hT).hom ≫
       Arrow.mapCechNerve (Arrow.homMk' φ (𝟙 _)) := by

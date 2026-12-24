@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Tensor powers in cartesian monoidal categories
 
@@ -93,8 +95,8 @@ theorem lift_comp_π {T X : C} (n : ℕ) (x : Fin n → (T ⟶ X)) (i : Fin n) :
   | succ n ih =>
     refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp [ih]
 
-/-- Distinct projections from the product of two copies of `X` give distinct coordinates
-on every tensor power of `X`. -/
+/-- Distinct projections from the product of two copies of {lean}`X` give distinct coordinates
+on every tensor power of {lean}`X`. -/
 theorem π_injective {X : C} (h : fst X X ≠ snd X X) (n : ℕ) :
     Function.Injective (π X n) := by
   classical
@@ -116,8 +118,8 @@ theorem hom_ext {T X : C} (n : ℕ) (a b : T ⟶ tensorPow X n)
       intro i
       simpa only [π_succ, Category.assoc] using h i.succ
 
-/-- Permute a cartesian tensor power so that its new coordinate at `i` is the old
-coordinate at `σ i`. -/
+/-- Permute a cartesian tensor power so that its new coordinate at $`i` is the old
+coordinate at $`\sigma i`. -/
 def perm (X : C) {n : ℕ} (σ : Equiv.Perm (Fin n)) : tensorPow X n ⟶ tensorPow X n :=
   lift n fun i ↦ π X n (σ i)
 
@@ -149,7 +151,7 @@ theorem lift_comp_perm {T X : C} (n : ℕ) (x : Fin n → (T ⟶ X))
   simp only [Category.assoc, perm_comp_π, lift_comp_π, Function.comp_apply]
 
 /-- The action of coordinate permutations on a cartesian tensor power. The underlying morphism
-at `σ` sends the old coordinate at `i` to the new coordinate at `σ i`. -/
+at $`\sigma` sends the old coordinate at $`i` to the new coordinate at $`\sigma i`. -/
 def permAut (X : C) (n : ℕ) : Equiv.Perm (Fin n) →* Aut (tensorPow X n) where
   toFun σ := Aut.of
     { hom := perm X σ⁻¹

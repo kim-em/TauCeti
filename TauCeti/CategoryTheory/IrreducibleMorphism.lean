@@ -8,58 +8,66 @@ module
 public import Mathlib.CategoryTheory.Balanced
 public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible morphisms
 
-A morphism `f : X ⟶ Y` is **irreducible** when it is neither a split monomorphism nor a split
-epimorphism, and every factorization `f = g ≫ h` has `g` a split mono or `h` a split epi. So `f`
-admits no "genuine" intermediate object: any object `Z` it factors through contains `X` as a
-retract, split off by the first factor `g : X ⟶ Z`, or contains `Y` as a retract, split off by
-the second factor `h : Z ⟶ Y`.
+A morphism $`f : X \longrightarrow Y` is *irreducible* when it is neither a split monomorphism nor a
+split epimorphism, and every factorization $`f = g \gg h` has $`g` a split mono or $`h` a split epi.
+So $`f` admits no "genuine" intermediate object: any object $`Z` it factors through contains $`X` as
+a retract, split off by the first factor $`g : X \longrightarrow Z`, or contains $`Y` as a retract,
+split off by the second factor $`h : Z \longrightarrow Y`.
 
 Irreducible morphisms are what the arrows of the Auslander-Reiten quiver of a finite-dimensional
 algebra record. An arrow there is not an individual irreducible morphism: what governs the arrows
-from indecomposable finite-dimensional modules `[X]` to `[Y]` is the space of irreducible morphisms
-`X ⟶ Y`, the quotient `rad(X, Y) / rad²(X, Y)`. This is a bimodule over the division rings
-`End(Y) / rad End(Y)` and
-`End(X) / rad End(X)`. Over an algebraically closed field those division rings are the field
-itself, and then the arrows represent a basis, so their number is the dimension of that space;
-over a general field the quiver is a valued one, carrying the two one-sided dimensions of the
-bimodule instead. The components of the maps in an almost-split sequence, after decomposing
-the middle term into indecomposable summands, are irreducible morphisms. Nothing in the definition
-is special to modules, so this file develops the notion for an arbitrary category and specializes
-only where the statement forces it.
+from indecomposable finite-dimensional modules $`[X]` to $`[Y]` is the space of irreducible
+morphisms $`X \longrightarrow Y`, the quotient
+$`\operatorname{rad}(X, Y) / \operatorname{rad}^2(X, Y)`. This is a bimodule over the division rings
+$`\operatorname{End}(Y) / \operatorname{rad} \operatorname{End}(Y)` and
+$`\operatorname{End}(X) / \operatorname{rad} \operatorname{End}(X)`. Over an algebraically closed
+field those division rings are the field itself, and then the arrows represent a basis, so their
+number is the dimension of that space; over a general field the quiver is a valued one, carrying the
+two one-sided dimensions of the bimodule instead. The components of the maps in an almost-split
+sequence, after decomposing the middle term into indecomposable summands, are irreducible morphisms.
+Nothing in the definition is special to modules, so this file develops the notion for an arbitrary
+category and specializes only where the statement forces it.
 
 ## Main results
 
-* `TauCeti.IsIrreducibleMorphism`: the definition, with `TauCeti.isIrreducibleMorphism_iff`
-  spelling out its three clauses as the introduction and elimination rule.
-* `TauCeti.IsIrreducibleMorphism.not_isIso`: an irreducible morphism is not an isomorphism.
-* `TauCeti.IsIrreducibleMorphism.comp_iso` and `TauCeti.IsIrreducibleMorphism.iso_comp`,
-  with the `iff` forms `TauCeti.isIrreducibleMorphism_comp_iso_iff` and
-  `TauCeti.isIrreducibleMorphism_iso_comp_iff`: irreducibility only depends on the morphism up to
-  isomorphisms of its source and target, so it descends to the arrows of a skeleton.
-* `TauCeti.not_isIrreducibleMorphism_zero`: **a zero morphism is never irreducible**, and its
-  consequence `TauCeti.IsIrreducibleMorphism.ne_zero`.
-* `TauCeti.IsIrreducibleMorphism.mono_or_epi`: **an irreducible morphism with an image whose
-  factor map is epi is a monomorphism or an epimorphism**, and by
-  `TauCeti.IsIrreducibleMorphism.not_mono_and_epi` never both in a balanced category, so there,
-  as in an abelian category, `TauCeti.IsIrreducibleMorphism.mono_iff_not_epi` is a genuine
-  dichotomy.
+* {forward}`TauCeti.IsIrreducibleMorphism`: the definition, with
+  {forward}`TauCeti.isIrreducibleMorphism_iff` spelling out its three clauses as the introduction
+  and elimination rule.
+* {forward}`TauCeti.IsIrreducibleMorphism.not_isIso`: an irreducible morphism is not an isomorphism.
+* {forward}`TauCeti.IsIrreducibleMorphism.comp_iso` and
+  {forward}`TauCeti.IsIrreducibleMorphism.iso_comp`, with the biconditional forms
+  {forward}`TauCeti.isIrreducibleMorphism_comp_iso_iff` and
+  {forward}`TauCeti.isIrreducibleMorphism_iso_comp_iff`: irreducibility only depends on the morphism
+  up to isomorphisms of its source and target, so it descends to the arrows of a skeleton.
+* {forward}`TauCeti.not_isIrreducibleMorphism_zero`: *a zero morphism is never irreducible*, and its
+  consequence {forward}`TauCeti.IsIrreducibleMorphism.ne_zero`.
+* {forward}`TauCeti.IsIrreducibleMorphism.mono_or_epi`: *an irreducible morphism with an image whose
+  factor map is epi is a monomorphism or an epimorphism*, and by
+  {forward}`TauCeti.IsIrreducibleMorphism.not_mono_and_epi` never both in a balanced category, so
+  there, as in an abelian category, {forward}`TauCeti.IsIrreducibleMorphism.mono_iff_not_epi` is a
+  genuine dichotomy.
 
-The split-morphism cancellation lemmas include `TauCeti.isSplitMono_of_isSplitMono_comp` and
-`TauCeti.isSplitEpi_of_isSplitEpi_comp`, and their isomorphism-invariance forms
-`TauCeti.isSplitEpi_comp_iff_of_isIso` and `TauCeti.isSplitMono_comp_iff_of_isIso`.
+The split-morphism cancellation lemmas include {forward}`TauCeti.isSplitMono_of_isSplitMono_comp`
+and {forward}`TauCeti.isSplitEpi_of_isSplitEpi_comp`, and their isomorphism-invariance forms
+{forward}`TauCeti.isSplitEpi_comp_iff_of_isIso` and
+{forward}`TauCeti.isSplitMono_comp_iff_of_isIso`.
 
 ## Implementation notes
 
 The definition is a conjunction; the three components are available as
-`TauCeti.IsIrreducibleMorphism.not_isSplitMono`,
-`TauCeti.IsIrreducibleMorphism.not_isSplitEpi` and `TauCeti.IsIrreducibleMorphism.factors`, so
-that no proof has to project through `And` by hand. The body of the definition is not exposed
-outside this module, so `⟨_, _, _⟩` is not available to establish it downstream;
-`TauCeti.isIrreducibleMorphism_iff` is the introduction rule.
+{forward}`TauCeti.IsIrreducibleMorphism.not_isSplitMono`,
+{forward}`TauCeti.IsIrreducibleMorphism.not_isSplitEpi` and
+{forward}`TauCeti.IsIrreducibleMorphism.factors`, so that no proof has to project through
+{name}`And` by hand. The body of the definition is not exposed outside this module, so
+{syntax term}`⟨_, _, _⟩` is not available to establish it downstream;
+{forward}`TauCeti.isIrreducibleMorphism_iff` is the introduction rule.
 
 The factorization property quantifies over all objects of the ambient category. In applications
 to finite-dimensional representations, choose the category of finite-dimensional representations
@@ -67,13 +75,14 @@ as the ambient category. Irreducibility is inherited by a full subcategory conta
 and target, but irreducibility in that subcategory need not imply irreducibility in the larger
 category.
 
-The dichotomy `mono_or_epi` is proved by feeding the image factorization `f = e ≫ i` to the
-definition: when `e` is epi, as it is in a category with equalizers, if it splits it is an
-isomorphism and `f` is mono; `i` is mono, so if it splits it is an isomorphism and `f` is epi.
+The dichotomy {forward (full := TauCeti.IsIrreducibleMorphism.mono_or_epi)}`mono_or_epi` is proved
+by feeding the image factorization $`f = e \gg i` to the definition: when $`e` is epi, as it is in a
+category with equalizers, if it splits it is an isomorphism and $`f` is mono; $`i` is mono, so if it
+splits it is an isomorphism and $`f` is epi.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, CUP (1995), V.5.
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, CUP (1995), V.5.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, LMS Student Texts 65, CUP (2006), IV.1.
 -/
@@ -118,25 +127,27 @@ theorem isSplitMono_comp_iff_of_isIso {X Y Z : C} (g : X ⟶ Y) [IsIso g] (f : Y
 
 /-! ### Irreducible morphisms -/
 
-/-- **An irreducible morphism**: one that is neither a split monomorphism nor a split
+/-- *An irreducible morphism*: one that is neither a split monomorphism nor a split
 epimorphism, and admits only split factorizations: in every factorization
-`f = g ≫ h`, either `g` is a split mono or `h` is a split epi.
+$`f = g \gg h`, either $`g` is a split mono or $`h` is a split epi.
 
 The two negative clauses are what makes the notion nonvacuous: without them every isomorphism
 would qualify. With them, an irreducible morphism is in particular not an isomorphism
-(`TauCeti.IsIrreducibleMorphism.not_isIso`) and not zero
-(`TauCeti.IsIrreducibleMorphism.ne_zero`). -/
+({forward}`TauCeti.IsIrreducibleMorphism.not_isIso`) and not zero
+({forward}`TauCeti.IsIrreducibleMorphism.ne_zero`). -/
 def IsIrreducibleMorphism {X Y : C} (f : X ⟶ Y) : Prop :=
   ¬ IsSplitMono f ∧ ¬ IsSplitEpi f ∧
     ∀ (Z : C) (g : X ⟶ Z) (h : Z ⟶ Y), g ≫ h = f → IsSplitMono g ∨ IsSplitEpi h
 
 variable {X Y : C} {f : X ⟶ Y}
 
-/-- **The three clauses of irreducibility**, spelled out. This is both the introduction rule —
-the body of `TauCeti.IsIrreducibleMorphism` is not exposed outside this module, so `⟨_, _, _⟩`
-does not establish it there — and the elimination rule in a single statement; the individual
-components are also available as `TauCeti.IsIrreducibleMorphism.not_isSplitMono`,
-`TauCeti.IsIrreducibleMorphism.not_isSplitEpi` and `TauCeti.IsIrreducibleMorphism.factors`. -/
+/-- *The three clauses of irreducibility*, spelled out. This is both the introduction rule — the
+body of {name}`TauCeti.IsIrreducibleMorphism` is not exposed outside this module, so
+{syntax term}`⟨_, _, _⟩` does not establish it there — and the elimination rule in a single
+statement; the individual components are also available as
+{forward}`TauCeti.IsIrreducibleMorphism.not_isSplitMono`,
+{forward}`TauCeti.IsIrreducibleMorphism.not_isSplitEpi` and
+{forward}`TauCeti.IsIrreducibleMorphism.factors`. -/
 theorem isIrreducibleMorphism_iff :
     IsIrreducibleMorphism f ↔ ¬ IsSplitMono f ∧ ¬ IsSplitEpi f ∧
       ∀ (Z : C) (g : X ⟶ Z) (h : Z ⟶ Y), g ≫ h = f → IsSplitMono g ∨ IsSplitEpi h :=
@@ -150,7 +161,7 @@ theorem IsIrreducibleMorphism.not_isSplitMono (hf : IsIrreducibleMorphism f) :
 theorem IsIrreducibleMorphism.not_isSplitEpi (hf : IsIrreducibleMorphism f) :
     ¬ IsSplitEpi f := hf.2.1
 
-/-- **The factorization property.** In any factorization of an irreducible morphism, the first
+/-- *The factorization property.* In any factorization of an irreducible morphism, the first
 factor is a split mono or the second is a split epi. -/
 theorem IsIrreducibleMorphism.factors (hf : IsIrreducibleMorphism f) {Z : C} (g : X ⟶ Z)
     (h : Z ⟶ Y) (hgh : g ≫ h = f) : IsSplitMono g ∨ IsSplitEpi h := hf.2.2 Z g h hgh
@@ -178,14 +189,14 @@ theorem not_isIrreducibleMorphism_id (X : C) : ¬ IsIrreducibleMorphism (𝟙 X)
 
 /-! ### Invariance under isomorphisms of the source and the target -/
 
-/-- **Postcomposing an irreducible morphism with an isomorphism keeps it irreducible.** -/
+/-- *Postcomposing an irreducible morphism with an isomorphism keeps it irreducible.* -/
 theorem IsIrreducibleMorphism.comp_iso (hf : IsIrreducibleMorphism f) {Y' : C} (g : Y ⟶ Y')
     [IsIso g] : IsIrreducibleMorphism (f ≫ g) :=
   ⟨fun _ ↦ hf.not_isSplitMono (isSplitMono_of_isSplitMono_comp f g),
     by simpa using hf.not_isSplitEpi,
     fun Z a b hab ↦ by simpa using hf.factors a (b ≫ inv g) (by simp [reassoc_of% hab])⟩
 
-/-- **Precomposing an irreducible morphism with an isomorphism keeps it irreducible.** -/
+/-- *Precomposing an irreducible morphism with an isomorphism keeps it irreducible.* -/
 theorem IsIrreducibleMorphism.iso_comp (hf : IsIrreducibleMorphism f) {X' : C} (g : X' ⟶ X)
     [IsIso g] : IsIrreducibleMorphism (g ≫ f) :=
   ⟨by simpa using hf.not_isSplitMono, fun _ ↦ hf.not_isSplitEpi (isSplitEpi_of_isSplitEpi_comp g f),
@@ -203,8 +214,8 @@ theorem isIrreducibleMorphism_iso_comp_iff {X' : C} (g : X' ⟶ X) [IsIso g] :
     IsIrreducibleMorphism (g ≫ f) ↔ IsIrreducibleMorphism f :=
   ⟨fun hf ↦ by simpa using hf.iso_comp (inv g), fun hf ↦ hf.iso_comp g⟩
 
-/-- **A fully faithful functor reflects irreducible morphisms**: it preserves split monomorphisms
-and split epimorphisms, reflects them, and lifts every factorization of `F.map f`. -/
+/-- *A fully faithful functor reflects irreducible morphisms*: it preserves split monomorphisms
+and split epimorphisms, reflects them, and lifts every factorization of {lean}`F.map f`. -/
 theorem IsIrreducibleMorphism.of_map {D : Type*} [Category* D] (F : C ⥤ D) [F.Full] [F.Faithful]
     (hf : IsIrreducibleMorphism (F.map f)) : IsIrreducibleMorphism f :=
   isIrreducibleMorphism_iff.mpr ⟨fun _ ↦ hf.not_isSplitMono inferInstance,
@@ -235,8 +246,8 @@ end Zero
 
 /-! ### The monomorphism/epimorphism dichotomy -/
 
-/-- **An irreducible morphism of a balanced category is not both a monomorphism and an
-epimorphism**. -/
+/-- *An irreducible morphism of a balanced category is not both a monomorphism and an
+epimorphism*. -/
 theorem IsIrreducibleMorphism.not_mono_and_epi [Balanced C] (hf : IsIrreducibleMorphism f) :
     ¬ (Mono f ∧ Epi f) := fun ⟨_, _⟩ => hf.not_isIso (isIso_of_mono_of_epi f)
 

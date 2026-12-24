@@ -329,8 +329,8 @@ variable (F : 𝒳 ⥤ᵇ 𝒴) [F.IsCartesian]
 
 /-- The strong transformation between the pseudofunctors of cleavages of {lean}`𝒳` and {lean}`𝒴`
 induced by a cartesian functor {lean}`F`. Its component at $`S` is the functor
-{lean}`F.fiberFunctor` at $`S` between the fibres, and its naturality isomorphisms are the inverses of
-{lean}`F.fiberFunctorPullbackIso`. -/
+{lean}`F.fiberFunctor` at $`S` between the fibres, and its naturality isomorphisms are the
+inverses of {lean}`F.fiberFunctorPullbackIso`. -/
 -- The body is exposed so that the components and naturality isomorphisms can be stated.
 @[expose]
 noncomputable def pseudofunctorStrongTrans : L.pseudofunctor ⟶ L'.pseudofunctor where

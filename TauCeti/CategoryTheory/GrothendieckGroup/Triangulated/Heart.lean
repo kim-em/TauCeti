@@ -9,43 +9,49 @@ public import TauCeti.CategoryTheory.GrothendieckGroup.HomologicalFunctor
 public import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.Small
 public import TauCeti.CategoryTheory.Triangulated.TStructure.Homology.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K₀` of a bounded heart
+# $`K_0` of a bounded heart
 
-Let `t` be a t-structure on an essentially small triangulated category `C`, with heart `A`. A
-short exact sequence of the abelian category `A` is a distinguished triangle of `C`
-(`CategoryTheory.Triangulated.TStructure.shortExact_iff_exists_distTriang`), so the inclusion of
-the heart induces a homomorphism `TauCeti.AbelianK0 A →+ TauCeti.TriangulatedK0 C`.
+Let $`t` be a t-structure on an essentially small triangulated category $`C`, with heart $`A`. A
+short exact sequence of the abelian category $`A` is a distinguished triangle of $`C`
+({name}`CategoryTheory.Triangulated.TStructure.shortExact_iff_exists_distTriang`), so the inclusion
+of the heart induces an additive group homomorphism $`K_0(A) \to K_0(C)` from the abelian $`K_0`
+({name}`TauCeti.AbelianK0`) of $`A` to the triangulated $`K_0` ({name}`TauCeti.TriangulatedK0`)
+of $`C`.
 
-When `t` is bounded, this homomorphism is an isomorphism (Bridgeland, *Stability conditions on
-triangulated categories*, proof of Proposition 5.3). Its inverse sends the class of an object `E`
-to the alternating sum `∑ᵢ (-1)ⁱ [Hⁱ(E)]` of the classes of its heart-valued cohomology objects
-`Hⁱ(E) = (t.homologyZero.shift i).obj E`. For every bounded object `E`, whether or not `t` is
-bounded, the homomorphism sends that alternating sum to `[E]`; so in triangulated `K₀` the class of
-a bounded object is the alternating sum of the classes of its cohomology objects.
+When $`t` is bounded, this homomorphism is an isomorphism (Bridgeland, *Stability conditions on
+triangulated categories*, proof of Proposition 5.3). Its inverse sends the class of an object $`E`
+to the alternating sum $`\sum_i (-1)^i [H^i(E)]` of the classes of its heart-valued cohomology
+objects $`H^i(E) = \operatorname{shift}_i(\operatorname{homologyZero}_t)(E)`. For every bounded
+object $`E`, whether or not $`t` is bounded, the homomorphism sends that alternating sum to $`[E]`;
+so in triangulated $`K_0` the class of a bounded object is the alternating sum of the classes of its
+cohomology objects.
 
 ## Main definitions
 
-* `CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0`: the homomorphism
-  `AbelianK0 A →+ TriangulatedK0 C` induced by the inclusion of the heart.
-* `CategoryTheory.Triangulated.TStructure.heartK0Equiv`: for a bounded t-structure, the
-  isomorphism `AbelianK0 A ≃+ TriangulatedK0 C`.
+* {forward}`CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0`: the homomorphism
+  $`K_0(A) \to K_0(C)` (an additive group homomorphism) induced by the inclusion of the heart.
+* {forward}`CategoryTheory.Triangulated.TStructure.heartK0Equiv`: for a bounded t-structure, the
+  additive group isomorphism $`K_0(A) \simeq_{+} K_0(C)`.
 
 ## Main results
 
-* `CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0_sum_negOnePow`: the homomorphism
-  sends the alternating sum of the classes of the cohomology objects of a bounded object to its
-  class.
-* `CategoryTheory.Triangulated.TStructure.triangulatedK0_of_eq_sum_homologyZero_shift`: in
-  triangulated `K₀`, the class of a bounded object is the alternating sum of the classes of its
+* {forward}`CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0_sum_negOnePow`: the
+  homomorphism sends the alternating sum of the classes of the cohomology objects of a bounded
+  object to its class.
+* {forward}`CategoryTheory.Triangulated.TStructure.triangulatedK0_of_eq_sum_homologyZero_shift`: in
+  triangulated $`K_0`, the class of a bounded object is the alternating sum of the classes of its
   cohomology objects.
-* `CategoryTheory.Triangulated.TStructure.heartK0Equiv_symm_of`: the inverse isomorphism sends the
-  class of an object to the alternating sum of the classes of its cohomology objects.
+* {forward}`CategoryTheory.Triangulated.TStructure.heartK0Equiv_symm_of`: the inverse isomorphism
+  sends the class of an object to the alternating sum of the classes of its cohomology objects.
 
 ## References
 
-* Tom Bridgeland, *Stability conditions on triangulated categories*, Ann. of Math. 166 (2007),
+* Tom Bridgeland, _Stability conditions on triangulated categories_, Ann. of Math. 166 (2007),
   proof of Proposition 5.3.
 -/
 
@@ -61,8 +67,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] (t : TStructure C)
   [IsTriangulated C] [EssentiallySmall.{w} C]
 
-/-- In triangulated `K₀`, the class of the middle object of a short exact sequence of the heart is
-the sum of the classes of its outer objects, as for a distinguished triangle of `C`. -/
+/-- In triangulated $`K_0`, the class of the middle object of a short exact sequence of the heart is
+the sum of the classes of its outer objects, as for a distinguished triangle of {lean}`C`. -/
 lemma triangulatedK0_of_eq_add_of_shortExact {S : ShortComplex t.heart.FullSubcategory}
     (hS : S.ShortExact) :
     TriangulatedK0.of S.X₂.obj = TriangulatedK0.of S.X₁.obj + TriangulatedK0.of S.X₃.obj := by
@@ -70,21 +76,21 @@ lemma triangulatedK0_of_eq_add_of_shortExact {S : ShortComplex t.heart.FullSubca
   obtain ⟨δ, hT⟩ := (t.shortExact_iff_exists_distTriang S).1 hS
   exact TriangulatedK0.of_distTriang hT
 
-/-- The homomorphism from abelian `K₀` of the heart to triangulated `K₀`, induced by the inclusion
-of the heart. -/
+/-- The homomorphism from abelian $`K_0` of the heart to triangulated $`K_0`, induced by the
+inclusion of the heart. -/
 noncomputable def heartToTriangulatedK0 : AbelianK0 t.heart.FullSubcategory →+ TriangulatedK0 C :=
   AbelianK0.lift ⟨fun X ↦ TriangulatedK0.of X.obj, fun _ ↦ t.triangulatedK0_of_eq_add_of_shortExact⟩
 
-/-- `CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0` is the lift of the
-short-exact-additive class `X ↦ [X]` in triangulated `K₀`. -/
+/-- {name}`CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0` is the lift of the
+short-exact-additive class $`X \mapsto [X]` in triangulated $`K_0`. -/
 lemma heartToTriangulatedK0_def :
     t.heartToTriangulatedK0 =
       AbelianK0.lift
         ⟨fun X ↦ TriangulatedK0.of X.obj, fun _ ↦ t.triangulatedK0_of_eq_add_of_shortExact⟩ :=
   (rfl)
 
-/-- `CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0` sends the class of an
-object of the heart to its class in triangulated `K₀`. -/
+/-- {name}`CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0` sends the class of an
+object of the heart to its class in triangulated $`K_0`. -/
 @[simp]
 lemma heartToTriangulatedK0_of (X : t.heart.FullSubcategory) :
     t.heartToTriangulatedK0 (AbelianK0.of X) = TriangulatedK0.of X.obj := by
@@ -98,8 +104,8 @@ private lemma abelianK0_of_homologyZero_obj [Abelian t.heart.FullSubcategory]
   have e := AbelianK0.of_congr (t.heartιCompHomologyZeroIso.app X)
   rwa [Functor.comp_obj, ObjectProperty.ι_obj, Functor.id_obj] at e
 
-/-- For an object `X` which is both `≤ n` and `≥ n`, the inclusion of the heart sends the
-alternating class of its cohomology to `[X]`. -/
+/-- For an object {lean}`X` which is both $`\le n` and $`\ge n`, the inclusion of the heart sends
+the alternating class of its cohomology to $`[X]`. -/
 private lemma heartToTriangulatedK0_sum_negOnePow_of_isLE_of_isGE (X : C) (n : ℤ) [t.IsLE X n]
     [t.IsGE X n] {s : Finset ℤ} (hs : ∀ m ∉ s, IsZero ((t.homologyZero.shift m).obj X)) :
     t.heartToTriangulatedK0
@@ -115,10 +121,10 @@ private lemma heartToTriangulatedK0_sum_negOnePow_of_isLE_of_isGE (X : C) (n : �
     Finset.sum_singleton, h]
   simp [smul_smul, ← Units.val_mul]
 
-/-- **The alternating class of the cohomology of a bounded object.** For an object `X` with
-`t.bounded X`, the inclusion of the heart sends `∑ₙ (-1)ⁿ [Hⁿ(X)]`, summed over any finite set of
-degrees outside which the cohomology vanishes, to the class `[X]` in triangulated `K₀`. The
-t-structure need not be bounded. -/
+/-- *The alternating class of the cohomology of a bounded object.* For an object {lean}`X` with
+{lean}`t.bounded X`, the inclusion of the heart sends $`\sum_n (-1)^n [H^n(X)]`, summed over any
+finite set of degrees outside which the cohomology vanishes, to the class $`[X]` in triangulated
+$`K_0`. The t-structure need not be bounded. -/
 theorem heartToTriangulatedK0_sum_negOnePow (X : C) (hX : t.bounded X) {s : Finset ℤ}
     (hs : ∀ n ∉ s, IsZero ((t.homologyZero.shift n).obj X)) :
     t.heartToTriangulatedK0
@@ -146,7 +152,7 @@ theorem heartToTriangulatedK0_sum_negOnePow (X : C) (hX : t.bounded X) {s : Fins
     rw [hsum, map_add, ih _ (hXa := inferInstance) (hs := hsA) (hXk := inferInstance),
       t.heartToTriangulatedK0_sum_negOnePow_of_isLE_of_isGE _ (a + k + 1) hsB, hK]
 
-/-- **The class of a bounded object** in triangulated `K₀` is the alternating sum of the classes of
+/-- *The class of a bounded object* in triangulated $`K_0` is the alternating sum of the classes of
 its cohomology objects, summed over any finite set of degrees outside which the cohomology
 vanishes. The t-structure need not be bounded. -/
 theorem triangulatedK0_of_eq_sum_homologyZero_shift (X : C) (hX : t.bounded X) {s : Finset ℤ}
@@ -197,11 +203,11 @@ private lemma heartToTriangulatedK0_comp_lift_heartEulerChar (ht : ∀ X, t.boun
     rw [AddMonoidHom.comp_apply, TriangulatedK0.lift_of, heartEulerChar_obj t ht X hs,
       t.heartToTriangulatedK0_sum_negOnePow X (ht X) hs, AddMonoidHom.id_apply]
 
-/-- **`K₀` of a bounded heart** (Bridgeland, proof of Proposition 5.3). For a bounded t-structure
-`t` on an essentially small triangulated category `C`, the inclusion of the heart induces an
-isomorphism from abelian `K₀` of the heart to triangulated `K₀` of `C`. Its inverse sends the class
-of an object to the alternating sum of the classes of its cohomology objects
-(`CategoryTheory.Triangulated.TStructure.heartK0Equiv_symm_of`). -/
+/-- *$`K_0` of a bounded heart* (Bridgeland, proof of Proposition 5.3). For a bounded t-structure
+{lean}`t` on an essentially small triangulated category {lean}`C`, the inclusion of the heart
+induces an isomorphism from abelian $`K_0` of the heart to triangulated $`K_0` of {lean}`C`. Its
+inverse sends the class of an object to the alternating sum of the classes of its cohomology objects
+({forward}`CategoryTheory.Triangulated.TStructure.heartK0Equiv_symm_of`). -/
 noncomputable def heartK0Equiv (ht : ∀ X, t.bounded X) :
     AbelianK0 t.heart.FullSubcategory ≃+ TriangulatedK0 C where
   toFun := t.heartToTriangulatedK0
@@ -210,21 +216,21 @@ noncomputable def heartK0Equiv (ht : ∀ X, t.bounded X) :
   right_inv := DFunLike.congr_fun (t.heartToTriangulatedK0_comp_lift_heartEulerChar ht)
   map_add' := map_add _
 
-/-- The forward map of `CategoryTheory.Triangulated.TStructure.heartK0Equiv` is
-`CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0`. -/
+/-- The forward map of {name}`CategoryTheory.Triangulated.TStructure.heartK0Equiv` is
+{name}`CategoryTheory.Triangulated.TStructure.heartToTriangulatedK0`. -/
 @[simp]
 lemma heartK0Equiv_apply (ht : ∀ X, t.bounded X) (x : AbelianK0 t.heart.FullSubcategory) :
     t.heartK0Equiv ht x = t.heartToTriangulatedK0 x :=
   (rfl)
 
-/-- The inverse of `CategoryTheory.Triangulated.TStructure.heartK0Equiv` sends the class of an
-object of the heart to its class in abelian `K₀` of the heart. -/
+/-- The inverse of {name}`CategoryTheory.Triangulated.TStructure.heartK0Equiv` sends the class of an
+object of the heart to its class in abelian $`K_0` of the heart. -/
 @[simp]
 lemma heartK0Equiv_symm_of_obj (ht : ∀ X, t.bounded X) (X : t.heart.FullSubcategory) :
     (t.heartK0Equiv ht).symm (TriangulatedK0.of X.obj) = AbelianK0.of X :=
   (t.heartK0Equiv ht).injective (by simp)
 
-/-- The inverse of `CategoryTheory.Triangulated.TStructure.heartK0Equiv` sends the class of an
+/-- The inverse of {name}`CategoryTheory.Triangulated.TStructure.heartK0Equiv` sends the class of an
 object to the alternating sum of the classes of its cohomology objects, summed over any finite set
 of degrees outside which the cohomology vanishes. -/
 theorem heartK0Equiv_symm_of (ht : ∀ X, t.bounded X) (X : C) {s : Finset ℤ}

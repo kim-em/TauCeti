@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Limits.Shapes.Multispan.Subdivision.Basic
 public import Mathlib.CategoryTheory.Whiskering
 
+set_option doc.verso true
+
 /-!
 # Coefficient transformations on a subdivided incidence diagram
 
@@ -15,11 +17,14 @@ A coefficient transformation pulls back along the subdivision projection. The
 canonical diagram comparisons identify its components with the original face
 and chamber maps, including the chamber maps on inserted identity faces.
 
-Adapted from `Mei/CategoryTheory/Limits/Multispan/Subdivision/Morphism.lean` in
+Adapted from [Mei/CategoryTheory/Limits/Multispan/Subdivision/Morphism.lean][Morphism] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 The original source credits Codex and carries the notice
 Copyright (c) 2026 Mei contributors. All rights reserved.
+
+[Morphism]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Limits/Multispan/Subdivision/Morphism.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

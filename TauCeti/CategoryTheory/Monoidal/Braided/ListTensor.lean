@@ -10,55 +10,71 @@ public import TauCeti.CategoryTheory.Monoidal.Braided.Basic
 public import TauCeti.CategoryTheory.Monoidal.ListTensor
 public import TauCeti.Data.List.Sort
 import Mathlib.Order.Extension.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reordering ordered tensor products in a symmetric monoidal category
 
-Let `X : ι → C` be a family of objects of a symmetric monoidal category. For a permutation
-`h : l ~ l'` of lists of indices, `TauCeti.listTensorPermIso X h` is the canonical isomorphism
-`listTensor X l ≅ listTensor X l'` between the ordered tensor products over the two lists. It
-depends only on the two lists, it is functorial in the permutation (`listTensorPermIso_self`,
-`listTensorPermIso_trans`, `listTensorPermIso_symm`), it acts on the tail of a list by whiskering
-(`listTensorPermIso_cons`), and on two distinct neighbouring factors it is their braiding
-(`listTensorPermIso_swap`). These properties characterize it: any assignment of maps to the
-permutations of lists with them agrees with it (`eq_listTensorPermIso_hom`). This is uniqueness of
-the canonical reordering. Since a `List.Perm` records only the two lists, not which occurrences of
-a repeated label are exchanged, it does not express coherence for structural maps indexed by
-permutations of positions; that form of the coherence theorem is not formalized here.
+Let $`X : \iota \to C` be a family of objects of a symmetric monoidal category. For a permutation
+$`h : l \sim l'` of lists of indices, {forward}`TauCeti.listTensorPermIso` applied to $`X` and $`h`
+is the canonical isomorphism
+$`\operatorname{listTensor}(X, l) \cong \operatorname{listTensor}(X, l')` between the ordered tensor
+products over the two lists. It depends only on the two lists, it is functorial in the permutation
+({forward (full := TauCeti.listTensorPermIso_self)}`listTensorPermIso_self`,
+{forward (full := TauCeti.listTensorPermIso_trans)}`listTensorPermIso_trans`,
+{forward (full := TauCeti.listTensorPermIso_symm)}`listTensorPermIso_symm`), it acts on the tail of
+a list by whiskering ({forward (full := TauCeti.listTensorPermIso_cons)}`listTensorPermIso_cons`),
+and on two distinct neighbouring factors it is their braiding
+({forward (full := TauCeti.listTensorPermIso_swap)}`listTensorPermIso_swap`). These properties
+characterize it: any assignment of maps to the permutations of lists with them agrees with it
+({forward (full := TauCeti.eq_listTensorPermIso_hom)}`eq_listTensorPermIso_hom`). This is uniqueness
+of the canonical reordering. Since a {name}`List.Perm` records only the two lists, not which
+occurrences of a repeated label are exchanged, it does not express coherence for structural maps
+indexed by permutations of positions; that form of the coherence theorem is not formalized here.
 
-The isomorphism is constructed by sorting: for an auxiliary linear order on `ι`, which by the
+The isomorphism is constructed by sorting: for an auxiliary linear order on $`\iota`, which by the
 uniqueness theorem does not affect the result and does not appear in the statements, the tensor
-product over `l` is identified with the tensor product over the sorted list
-`l.insertionSort (· ≤ ·)` by inserting the factors one at a time into the sorted tail, braiding
-each past the smaller ones. Two lists
-which are permutations of each other have the same sorted list. Sorting is invariant under
-exchanging two neighbouring distinct factors; this uses the hexagon identities, through the
-Yang–Baxter equation, and the symmetry `β_ Y X ≫ β_ X Y = 𝟙`.
+product over $`l` is identified with the tensor product over the sorted list
+{name}`List.insertionSort` of $`l` with respect to $`\le` by inserting the factors one at a time
+into the sorted tail, braiding each past the smaller ones. Two lists which are permutations of each
+other have the same sorted list. Sorting is invariant under exchanging two neighbouring distinct
+factors; this uses the hexagon identities, through the Yang–Baxter equation, and the symmetry
+$`\beta_Y X \gg \beta_X Y = 𝟙`.
 
 The reorderings are compatible with the splitting and grouping isomorphisms of
-`TauCeti.CategoryTheory.Monoidal.ListTensor`: with concatenation (`listTensorPermIso_append_hom`),
-moving a factor or a block of factors past a block of factors distinct from it, which is the
-braiding with that block (`listTensorPermIso_perm_middle_hom`,
-`listTensorPermIso_perm_append_comm_assoc_hom`), and reordering the groups or the factors inside
-each group of a `flatMap` (`listTensorPermIso_flatMap_right_hom`,
-`listTensorPermIso_flatMap_left_hom`). These are the identities needed to compose maps in the
-category of operators of a symmetric monoidal category, whose maps over a map of finite pointed
-sets are maps out of the ordered tensor products over its fibers.
+{module}`TauCeti.CategoryTheory.Monoidal.ListTensor`: with concatenation
+({forward (full := TauCeti.listTensorPermIso_append_hom)}`listTensorPermIso_append_hom`), moving a
+factor or a block of factors past a block of factors distinct from it, which is the braiding with
+that block
+({forward (full := TauCeti.listTensorPermIso_perm_middle_hom)}`listTensorPermIso_perm_middle_hom`,
+{forward (full := TauCeti.listTensorPermIso_perm_append_comm_assoc_hom)}`listTensorPermIso_perm_append_comm_assoc_hom`),
+and reordering the groups or the factors inside each group of a {name}`List.flatMap`
+({forward (full := TauCeti.listTensorPermIso_flatMap_right_hom)}`listTensorPermIso_flatMap_right_hom`,
+{forward (full := TauCeti.listTensorPermIso_flatMap_left_hom)}`listTensorPermIso_flatMap_left_hom`).
+These are the identities needed to compose maps in the category of operators of a symmetric monoidal
+category, whose maps over a map of finite pointed sets are maps out of the ordered tensor products
+over its fibers.
 
-For a commutative monoid object `M`, the iterated multiplication `TauCeti.listTensorMul M` does not
-depend on the order of the factors (`listTensorPermIso_hom_listTensorMul`).
+For a commutative monoid object $`M`, the iterated multiplication {forward}`TauCeti.listTensorMul`
+of $`M` does not depend on the order of the factors
+({forward (full := TauCeti.listTensorPermIso_hom_listTensorMul)}`listTensorPermIso_hom_listTensorMul`).
 
-The distinctness hypotheses of `listTensorPermIso_swap` and of the lemmas identifying reorderings
-with braidings of factors or blocks (`listTensorPermIso_perm_middle_hom`,
-`listTensorPermIso_perm_append_comm_assoc_hom`, `listTensorPermIso_flatMap_right_hom`) cannot be
-dropped: two equal neighbouring labels `a :: a :: l` are a permutation of the list onto itself,
-whose reordering is the identity, while the braiding `β_ (X a) (X a)` of their factors need not
-be.
+The distinctness hypotheses of
+{forward (full := TauCeti.listTensorPermIso_swap)}`listTensorPermIso_swap` and of the lemmas
+identifying reorderings with braidings of factors or blocks
+({forward (full := TauCeti.listTensorPermIso_perm_middle_hom)}`listTensorPermIso_perm_middle_hom`,
+{forward (full := TauCeti.listTensorPermIso_perm_append_comm_assoc_hom)}`listTensorPermIso_perm_append_comm_assoc_hom`,
+{forward (full := TauCeti.listTensorPermIso_flatMap_right_hom)}`listTensorPermIso_flatMap_right_hom`)
+cannot be dropped: two equal neighbouring labels $`a :: a :: l` are a permutation of the list onto
+itself, whose reordering is the identity, while the braiding $`\beta_{X a} (X a)` of their factors
+need not be.
 
 ## References
 
-* S. Mac Lane, *Natural associativity and commutativity*, Rice Univ. Studies 49 (1963), §5.
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1.
+* S. Mac Lane, _Natural associativity and commutativity_, Rice Univ. Studies 49 (1963), §5.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1.
 -/
 
 public section
@@ -75,12 +91,12 @@ section Braided
 
 variable [BraidedCategory C] (X : ι → C)
 
-/-- The braiding of the first two factors of the ordered tensor product over `a :: b :: l`. -/
+/-- The braiding of the first two factors of the ordered tensor product over $`a :: b :: l`. -/
 def listTensorSwapIso (a b : ι) (l : List ι) :
     listTensor X (a :: b :: l) ≅ listTensor X (b :: a :: l) :=
   (α_ _ _ _).symm ≪≫ whiskerRightIso (β_ (X a) (X b)) _ ≪≫ α_ _ _ _
 
-/-- The exchange of the first two factors is the braiding `β_ (X a) (X b)`, reassociated. -/
+/-- The exchange of the first two factors is the braiding {lean}`β_ (X a) (X b)`, reassociated. -/
 lemma listTensorSwapIso_hom (a b : ι) (l : List ι) :
     (listTensorSwapIso X a b l).hom =
       (α_ _ _ _).inv ≫ (β_ (X a) (X b)).hom ▷ listTensor X l ≫ (α_ _ _ _).hom :=
@@ -140,7 +156,7 @@ section Sorting
 
 variable [LinearOrder ι]
 
-/-- Inserting the first factor of `a :: s` into its place in `s.orderedInsert (· ≤ ·) a`, by
+/-- Inserting the first factor of $`a :: s` into its place in {lean}`s.orderedInsert (· ≤ ·) a`, by
 braiding it past the factors smaller than it. -/
 private def insertIso (a : ι) :
     (s : List ι) → (listTensor X (a :: s) ≅ listTensor X (s.orderedInsert (· ≤ ·) a))
@@ -177,7 +193,7 @@ private lemma insertIso_hom_of_eq (a : ι) {s s' : List ι} (h : s = s') :
   subst h
   simp
 
-/-- **Inserting two distinct factors in either order agrees**, after exchanging them. This is
+/-- *Inserting two distinct factors in either order agrees*, after exchanging them. This is
 the step of the coherence theorem that uses the Yang–Baxter equation and the symmetry. -/
 @[reassoc]
 private lemma insertIso_insertIso {a b : ι} (hab : a ≠ b) (s : List ι) :
@@ -238,7 +254,7 @@ private lemma listTensorSwapIso_hom_sortIso_hom {a b : ι} (hab : a ≠ b) (l : 
     insertIso_insertIso_assoc X hab]
   simp
 
-/-- Reordering the factors by sorting both lists, for the linear order of `ι`. -/
+/-- Reordering the factors by sorting both lists, for the linear order of {lean}`ι`. -/
 private def sortPermIso {l l' : List ι} (h : l.Perm l') : listTensor X l ≅ listTensor X l' :=
   sortIso X l ≪≫ eqToIso (congrArg (listTensor X) h.insertionSort_eq) ≪≫ (sortIso X l').symm
 
@@ -282,18 +298,18 @@ end Sorting
 /-! ### The reordering isomorphisms -/
 
 variable (ι) in
-/-- An auxiliary linear order on `ι`, used only to construct `TauCeti.listTensorPermIso`: a linear
-extension of the discrete order. By `TauCeti.eq_listTensorPermIso_hom`, the choice is
-immaterial. -/
+/-- An auxiliary linear order on {lean}`ι`, used only to construct
+{forward}`TauCeti.listTensorPermIso`: a linear extension of the discrete order. By
+{forward}`TauCeti.eq_listTensorPermIso_hom`, the choice is immaterial. -/
 @[instance_reducible]
 private noncomputable def auxLinearOrder : LinearOrder ι :=
   letI : PartialOrder ι := PartialOrder.lift (fun i : ι ↦ ({i} : Set ι)) Set.singleton_injective
   inferInstanceAs (LinearOrder (LinearExtension ι))
 
-/-- **The canonical reordering of ordered tensor products.** The isomorphism between the ordered
+/-- *The canonical reordering of ordered tensor products.* The isomorphism between the ordered
 tensor products over two lists which are permutations of each other: both are sorted, for an
-auxiliary linear order of `ι`, by braiding factors past each other. It is characterized by its
-basic properties (`TauCeti.eq_listTensorPermIso_hom`), so the order used is immaterial. -/
+auxiliary linear order of {lean}`ι`, by braiding factors past each other. It is characterized by its
+basic properties ({forward}`TauCeti.eq_listTensorPermIso_hom`), so the order used is immaterial. -/
 noncomputable def listTensorPermIso {l l' : List ι} (h : l.Perm l') :
     listTensor X l ≅ listTensor X l' :=
   letI := auxLinearOrder ι
@@ -579,11 +595,11 @@ lemma listTensorPermIso_flatMap_left_hom {A B : κ → List ι} (h : ∀ j, (A j
       MonoidalCategory.whiskerLeft_comp, ← whisker_exchange_assoc, ← whisker_exchange]
     simp [tensorHom_def']
 
-/-- **Uniqueness of the reorderings.** An assignment of maps to the permutations of lists that is
-the identity on the empty list, acts on the tail of a list by whiskering, is the braiding on two
+/-- *Uniqueness of the reorderings.* An assignment of maps to the permutations of lists that is the
+identity on the empty list, acts on the tail of a list by whiskering, is the braiding on two
 distinct neighbouring factors, and is compatible with composition of permutations, agrees with
-`listTensorPermIso`. In particular the reorderings do not depend on the auxiliary linear order of
-`ι` used to construct them. -/
+{name}`listTensorPermIso`. In particular the reorderings do not depend on the auxiliary linear order
+of {lean}`ι` used to construct them. -/
 theorem eq_listTensorPermIso_hom
     (F : ∀ {l l' : List ι}, l.Perm l' → (listTensor X l ⟶ listTensor X l'))
     (nil : F List.Perm.nil = 𝟙 _)
@@ -618,7 +634,7 @@ open MonObj
 
 variable (M : C) [MonObj M] [IsCommMonObj M]
 
-/-- **The multiplication of a commutative monoid object is invariant under reordering.**
+/-- *The multiplication of a commutative monoid object is invariant under reordering.*
 Reordering the factors of an ordered tensor product of copies of a commutative monoid object and
 then multiplying them is multiplying them in the original order. -/
 @[reassoc (attr := simp)]

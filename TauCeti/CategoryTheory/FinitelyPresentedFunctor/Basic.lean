@@ -18,77 +18,85 @@ public import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Basic
 public import TauCeti.CategoryTheory.Preadditive.Yoneda
 
 import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented functors
 
-Let `C` be a preadditive category. A functor `F : Cᵒᵖ ⥤ AddCommGrpCat` is *finitely generated*
-if it is a quotient of a finite sum `(-, Y₁) ⊕ ⋯ ⊕ (-, Yₙ)` of representable functors
-`(-, Y) = preadditiveYoneda.obj Y`, and *finitely presented* if it is the cokernel of a morphism
-between two such finite sums. Following Auslander (*Coherent functors*, 1966), the finitely
-presented functors form the category `mod C`, the natural home of the functorial approach to
-Auslander-Reiten theory: almost-split sequences become minimal projective resolutions of simple
-functors.
+Let $`C` be a preadditive category. A functor
+$`F : C^{\mathrm{op}} \longrightarrow \mathrm{AddCommGrpCat}` is _finitely generated_ if it is a
+quotient of a finite sum $`(-, Y_1) \oplus \cdots \oplus (-, Y_n)` of representable functors
+$`(-, Y)`, the image of $`Y` under {name}`CategoryTheory.preadditiveYoneda`, and _finitely
+presented_ if it is the cokernel of a morphism between two such finite sums. Following Auslander
+(_Coherent functors_, 1966), the finitely presented functors form the category
+$`\operatorname{mod}(C)`, the natural home of the functorial approach to Auslander-Reiten theory:
+almost-split sequences become minimal projective resolutions of simple functors.
 
-When `C` has finite biproducts, a finite sum `(-, Y₁) ⊕ ⋯ ⊕ (-, Yₙ)` is the representable
-functor `(-, Y₁ ⊕ ⋯ ⊕ Yₙ)`, and by the Yoneda lemma a morphism between two finite sums comes from
-a morphism of `C`. So `F` is finitely generated exactly when it is a quotient of a single
-representable functor, and finitely presented exactly when there is an exact sequence
-`(-, X) ⟶ (-, Y) ⟶ F ⟶ 0` whose first map is `(-, f)` for a morphism `f : X ⟶ Y` of `C`
-(`TauCeti.isFinitelyGeneratedFunctor_iff_exists_single`,
-`TauCeti.isFinitelyPresentedFunctor_iff_exists_single`). Without finite biproducts the two forms
-differ: over the ring `ℤ`, seen as a preadditive category with one object, the free module `ℤ²` is
-a finite sum of representable functors but not a quotient of a single one. Finite sums make `mod C`
-well behaved for every preadditive `C`.
+When $`C` has finite biproducts, a finite sum $`(-, Y_1) \oplus \cdots \oplus (-, Y_n)` is the
+representable functor $`(-, Y_1 \oplus \cdots \oplus Y_n)`, and by the Yoneda lemma a morphism
+between two finite sums comes from a morphism of $`C`. So $`F` is finitely generated exactly when it
+is a quotient of a single representable functor, and finitely presented exactly when there is an
+exact sequence $`(-, X) \longrightarrow (-, Y) \longrightarrow F \longrightarrow 0` whose first map
+is $`(-, f)` for a morphism $`f : X \longrightarrow Y` of $`C`
+({forward}`TauCeti.isFinitelyGeneratedFunctor_iff_exists_single`,
+{forward}`TauCeti.isFinitelyPresentedFunctor_iff_exists_single`). Without finite biproducts the two
+forms differ: over the ring $`\mathbb{Z}`, seen as a preadditive category with one object, the free
+module $`\mathbb{Z}^2` is a finite sum of representable functors but not a quotient of a single one.
+Finite sums make $`\operatorname{mod}(C)` well behaved for every preadditive $`C`.
 
-This file sets up `mod C` as a property of objects of the abelian category of functors
-`Cᵒᵖ ⥤ AddCommGrpCat`. Finitely generated functors, hence finitely presented ones, are additive.
-Representable functors are finitely presented, so the Yoneda embedding factors through `mod C`
-(`TauCeti.modYoneda`), and with finite biproducts every object of `mod C` is a quotient of a
-representable functor. The zero functor is the empty sum. The cokernel of a morphism `φ : F ⟶ G`
-from a finitely generated functor to a finitely presented one is finitely presented: if `F` is a
-quotient of `U` and `G` is presented by `V₁ ⟶ V₀`, lift `U ⟶ F ⟶ G` to `V₀`; then the cokernel of
-`φ` is presented by `V₁ ⊕ U ⟶ V₀`, adding the lifted generators of `F` to the relations of `G`.
-Finitely presented functors are also closed under binary biproducts, combining presentations
-by block matrices, and under retracts, as the cokernel of `𝟙 - e` for an idempotent `e`. So `mod C`
-contains zero and is closed under isomorphisms, cokernels, retracts and finite products and
-coproducts in the functor category.
+This file sets up $`\operatorname{mod}(C)` as a property of objects of the abelian category of
+functors $`C^{\mathrm{op}} \longrightarrow \mathrm{AddCommGrpCat}`. Finitely generated functors,
+hence finitely presented ones, are additive. Representable functors are finitely presented, so the
+Yoneda embedding factors through $`\operatorname{mod}(C)` ({forward}`TauCeti.modYoneda`), and with
+finite biproducts every object of $`\operatorname{mod}(C)` is a quotient of a representable functor.
+The zero functor is the empty sum. The cokernel of a morphism $`\varphi : F \longrightarrow G` from
+a finitely generated functor to a finitely presented one is finitely presented: if $`F` is a
+quotient of $`U` and $`G` is presented by $`V_1 \longrightarrow V_0`, lift
+$`U \longrightarrow F \longrightarrow G` to $`V_0`; then the cokernel of $`\varphi` is presented by
+$`V_1 \oplus U \longrightarrow V_0`, adding the lifted generators of $`F` to the relations of $`G`.
+Finitely presented functors are also closed under binary biproducts, combining presentations by
+block matrices, and under retracts, as the cokernel of $`𝟙 - e` for an idempotent $`e`. So
+$`\operatorname{mod}(C)` contains zero and is closed under isomorphisms, cokernels, retracts and
+finite products and coproducts in the functor category.
 
-For a property `P` of objects of `C`, the restriction `(-, X)|_P` of a representable functor to the
-full subcategory of `P` is a quotient of a single representable functor exactly when `X` has a
-right `P`-approximation: a morphism `u : Y ⟶ X` from an object of `P` through which every morphism
-from an object of `P` to `X` factors. By the Yoneda lemma, an epimorphism `(-, Y) ⟶ (-, X)|_P` is
-postcomposition with such a `u`.
+For a property $`P` of objects of $`C`, the restriction $`(-, X)|_P` of a representable functor to
+the full subcategory of $`P` is a quotient of a single representable functor exactly when $`X` has a
+right $`P`-approximation: a morphism $`u : Y \longrightarrow X` from an object of $`P` through which
+every morphism from an object of $`P` to $`X` factors. By the Yoneda lemma, an epimorphism
+$`(-, Y) \longrightarrow (-, X)|_P` is postcomposition with such a $`u`.
 
 ## Main declarations
 
-* `TauCeti.IsFinitelyGeneratedFunctor`, `TauCeti.IsFinitelyPresentedFunctor`: the two finiteness
-  conditions, and `TauCeti.isFinitelyPresentedFunctor C`, the property of objects defining
-  `mod C`.
-* `TauCeti.isFinitelyGeneratedFunctor_iff_exists_single`,
-  `TauCeti.isFinitelyPresentedFunctor_iff_exists_single`: with finite biproducts, single
+* {forward}`TauCeti.IsFinitelyGeneratedFunctor`, {forward}`TauCeti.IsFinitelyPresentedFunctor`: the
+  two finiteness conditions, and {forward}`TauCeti.isFinitelyPresentedFunctor` applied to $`C`, the
+  property of objects defining $`\operatorname{mod}(C)`.
+* {forward}`TauCeti.isFinitelyGeneratedFunctor_iff_exists_single`,
+  {forward}`TauCeti.isFinitelyPresentedFunctor_iff_exists_single`: with finite biproducts, single
   representable functors suffice.
-* `TauCeti.isFinitelyPresentedFunctor_iff_exists_isColimit`: finitely presented functors are
-  the cokernels of morphisms between finite sums of representable functors.
-* `TauCeti.IsFinitelyGeneratedFunctor.additive`: finitely generated functors are additive.
-* `TauCeti.isFinitelyPresentedFunctor_preadditiveYoneda_obj`: representable functors are
+* {forward}`TauCeti.isFinitelyPresentedFunctor_iff_exists_isColimit`: finitely presented functors
+  are the cokernels of morphisms between finite sums of representable functors.
+* {forward}`TauCeti.IsFinitelyGeneratedFunctor.additive`: finitely generated functors are additive.
+* {forward}`TauCeti.isFinitelyPresentedFunctor_preadditiveYoneda_obj`: representable functors are
   finitely presented.
-* `TauCeti.modYoneda`: the Yoneda embedding of `C` into `mod C`, which preserves small limits.
-* `TauCeti.exists_epi_modYoneda_obj`: with finite biproducts, every object of `mod C` is a quotient
-  of a representable functor.
-* `TauCeti.IsFinitelyPresentedFunctor.cokernel` and
-  `TauCeti.IsFinitelyPresentedFunctor.of_isColimit_cokernelCofork`: closure under cokernels of
-  morphisms out of finitely generated functors.
-* `TauCeti.IsFinitelyPresentedFunctor.biprod`: closure under binary biproducts.
-* `CategoryTheory.ObjectProperty.isFinitelyGeneratedFunctor_restrictedPreadditiveYoneda_obj_iff`:
-  the restriction `(-, X)|_P` is finitely generated exactly when `X` has a right
-  `P`-approximation, when the full subcategory of `P` has finite biproducts.
+* {forward}`TauCeti.modYoneda`: the Yoneda embedding of $`C` into $`\operatorname{mod}(C)`, which
+  preserves small limits.
+* {forward}`TauCeti.exists_epi_modYoneda_obj`: with finite biproducts, every object of
+  $`\operatorname{mod}(C)` is a quotient of a representable functor.
+* {forward}`TauCeti.IsFinitelyPresentedFunctor.cokernel` and
+  {forward}`TauCeti.IsFinitelyPresentedFunctor.of_isColimit_cokernelCofork`: closure under cokernels
+  of morphisms out of finitely generated functors.
+* {forward}`TauCeti.IsFinitelyPresentedFunctor.biprod`: closure under binary biproducts.
+* {forward}`CategoryTheory.ObjectProperty.isFinitelyGeneratedFunctor_restrictedPreadditiveYoneda_obj_iff`:
+  the restriction $`(-, X)|_P` is finitely generated exactly when $`X` has a right
+  $`P`-approximation, when the full subcategory of $`P` has finite biproducts.
 
 ## References
 
-* M. Auslander, *Coherent functors*, Proceedings of the Conference on Categorical Algebra
+* M. Auslander, _Coherent functors_, Proceedings of the Conference on Categorical Algebra
   (La Jolla, 1965), Springer, 1966, 189-231.
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §§3 and 11.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §§3 and 11.
 -/
 
 public section
@@ -101,14 +109,15 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- A functor `F : Cᵒᵖ ⥤ AddCommGrpCat` is *finitely generated* if it is a quotient of a finite
-sum `(-, Y₁) ⊕ ⋯ ⊕ (-, Yₙ)` of representable functors. -/
+/-- A functor {lean}`F : Cᵒᵖ ⥤ AddCommGrpCat` is _finitely generated_ if it is a quotient of a
+finite sum $`(-, Y_1) \oplus \cdots \oplus (-, Y_n)` of representable functors. -/
 def IsFinitelyGeneratedFunctor (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) : Prop :=
   ∃ (n : ℕ) (Y : Fin n → C) (p : (∐ fun i ↦ preadditiveYoneda.obj (Y i)) ⟶ F), Epi p
 
-/-- A functor `F : Cᵒᵖ ⥤ AddCommGrpCat` is *finitely presented* if it is the cokernel of a
+/-- A functor {lean}`F : Cᵒᵖ ⥤ AddCommGrpCat` is _finitely presented_ if it is the cokernel of a
 morphism between finite sums of representable functors: there is an exact sequence
-`(-, X₁) ⊕ ⋯ ⊕ (-, Xₘ) ⟶ (-, Y₁) ⊕ ⋯ ⊕ (-, Yₙ) ⟶ F ⟶ 0`. -/
+$`(-, X_1) \oplus \cdots \oplus (-, X_m) \longrightarrow (-, Y_1) \oplus \cdots \oplus (-, Y_n) \longrightarrow F \longrightarrow 0`.
+-/
 def IsFinitelyPresentedFunctor (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) : Prop :=
   ∃ (m n : ℕ) (X : Fin m → C) (Y : Fin n → C)
     (f : (∐ fun j ↦ preadditiveYoneda.obj (X j)) ⟶ ∐ fun i ↦ preadditiveYoneda.obj (Y i))
@@ -116,8 +125,8 @@ def IsFinitelyPresentedFunctor (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) : Prop :=
     Epi p ∧ (ShortComplex.mk _ _ h).Exact
 
 variable (C) in
-/-- The finitely presented functors `Cᵒᵖ ⥤ AddCommGrpCat`, as a property of objects of the functor
-category; its full subcategory is `mod C`. -/
+/-- The finitely presented functors {lean}`Cᵒᵖ ⥤ AddCommGrpCat`, as a property of objects of the
+functor category; its full subcategory is $`\operatorname{mod}(C)`. -/
 abbrev isFinitelyPresentedFunctor : ObjectProperty (Cᵒᵖ ⥤ AddCommGrpCat.{v}) :=
   IsFinitelyPresentedFunctor
 
@@ -131,7 +140,8 @@ theorem isFinitelyGeneratedFunctor_def :
   Iff.rfl
 
 /-- A functor is finitely presented exactly when there is an exact sequence
-`(-, X₁) ⊕ ⋯ ⊕ (-, Xₘ) ⟶ (-, Y₁) ⊕ ⋯ ⊕ (-, Yₙ) ⟶ F ⟶ 0`. -/
+$`(-, X_1) \oplus \cdots \oplus (-, X_m) \longrightarrow (-, Y_1) \oplus \cdots \oplus (-, Y_n) \longrightarrow F \longrightarrow 0`.
+-/
 theorem isFinitelyPresentedFunctor_def :
     IsFinitelyPresentedFunctor F ↔ ∃ (m n : ℕ) (X : Fin m → C) (Y : Fin n → C)
       (f : (∐ fun j ↦ preadditiveYoneda.obj (X j)) ⟶ ∐ fun i ↦ preadditiveYoneda.obj (Y i))
@@ -177,7 +187,8 @@ theorem IsFinitelyPresentedFunctor.additive (hF : IsFinitelyPresentedFunctor F) 
   hF.isFinitelyGeneratedFunctor.additive
 
 variable (C) in
-/-- Finitely presented functors are additive: `mod C` is contained in the additive functors. -/
+/-- Finitely presented functors are additive: $`\operatorname{mod}(C)` is contained in the additive
+functors. -/
 theorem isFinitelyPresentedFunctor_le_additiveFunctor :
     isFinitelyPresentedFunctor C ≤ additiveFunctor Cᵒᵖ AddCommGrpCat.{v} :=
   fun _ hF ↦ hF.additive
@@ -189,7 +200,7 @@ def IsFiniteSumOfRepresentables (A : Cᵒᵖ ⥤ AddCommGrpCat.{v}) : Prop :=
   ∃ (n : ℕ) (Y : Fin n → C), Nonempty (A ≅ ∐ fun i ↦ preadditiveYoneda.obj (Y i))
 
 /-- A finite sum of representables admits a presentation by a coproduct indexed by some
-`Fin n`. -/
+{forward_lean}`Fin n`. -/
 theorem isFiniteSumOfRepresentables_def {A : Cᵒᵖ ⥤ AddCommGrpCat.{v}} :
     IsFiniteSumOfRepresentables A ↔
       ∃ (n : ℕ) (Y : Fin n → C), Nonempty (A ≅ ∐ fun i ↦ preadditiveYoneda.obj (Y i)) :=
@@ -258,8 +269,8 @@ theorem IsFinitelyPresentedFunctor.of_iso (e : F ≅ G) (hF : IsFinitelyPresente
 instance : (isFinitelyPresentedFunctor C).IsClosedUnderIsomorphisms where
   of_iso e hF := hF.of_iso e
 
-/-- A representable functor `(-, Y)` is finitely presented, as the cokernel of `(-, 0)` for the
-zero endomorphism of `Y`. -/
+/-- A representable functor $`(-, Y)` is finitely presented, as the cokernel of $`(-, 0)` for the
+zero endomorphism of {lean}`Y`. -/
 theorem isFinitelyPresentedFunctor_preadditiveYoneda_obj (Y : C) :
     IsFinitelyPresentedFunctor (preadditiveYoneda.obj Y) :=
   isFinitelyPresentedFunctor_of_isFiniteSum (preadditiveYoneda.map (0 : Y ⟶ Y)) (𝟙 _) (by simp)
@@ -267,18 +278,20 @@ theorem isFinitelyPresentedFunctor_preadditiveYoneda_obj (Y : C) :
     (isFiniteSumOfRepresentables_preadditiveYoneda_obj Y)
     (isFiniteSumOfRepresentables_preadditiveYoneda_obj Y)
 
-/-- A representable functor `(-, Y)` is finitely generated. -/
+/-- A representable functor $`(-, Y)` is finitely generated. -/
 theorem isFinitelyGeneratedFunctor_preadditiveYoneda_obj (Y : C) :
     IsFinitelyGeneratedFunctor (preadditiveYoneda.obj Y) :=
   (isFinitelyPresentedFunctor_preadditiveYoneda_obj Y).isFinitelyGeneratedFunctor
 
-/-- The Yoneda embedding of `C` into `mod C`, sending `X` to the representable functor `(-, X)`. -/
+/-- The Yoneda embedding of {lean}`C` into $`\operatorname{mod}(C)`, sending $`X` to the
+representable functor $`(-, X)`. -/
 abbrev modYoneda : C ⥤ (isFinitelyPresentedFunctor C).FullSubcategory :=
   (isFinitelyPresentedFunctor C).lift preadditiveYoneda
     isFinitelyPresentedFunctor_preadditiveYoneda_obj
 
-/-- The Yoneda embedding of `C` into `mod C` preserves small limits, since `preadditiveYoneda`
-does and the inclusion of `mod C` into the functor category reflects them. -/
+/-- The Yoneda embedding of {lean}`C` into $`\operatorname{mod}(C)` preserves small limits, since
+{name}`preadditiveYoneda` does and the inclusion of $`\operatorname{mod}(C)` into the functor
+category reflects them. -/
 instance (J : Type*) [Category* J] [Small.{v} J] :
     PreservesLimitsOfShape J (modYoneda : C ⥤ (isFinitelyPresentedFunctor C).FullSubcategory) :=
   have : PreservesLimitsOfShape J ((modYoneda : C ⥤ _) ⋙ (isFinitelyPresentedFunctor C).ι) :=
@@ -295,23 +308,24 @@ instance : (isFinitelyPresentedFunctor C).ContainsZero where
 
 /-! ### Single representable functors -/
 
-/-- With finite biproducts, the finite sum `(-, Y₁) ⊕ ⋯ ⊕ (-, Yₙ)` is the representable functor
-`(-, Y₁ ⊕ ⋯ ⊕ Yₙ)`. -/
+/-- With finite biproducts, the finite sum $`(-, Y_1) \oplus \cdots \oplus (-, Y_n)` is the
+representable functor $`(-, Y_1 \oplus \cdots \oplus Y_n)`. -/
 private noncomputable def preadditiveYonedaBiproductIso [HasFiniteBiproducts C] {n : ℕ}
     (Y : Fin n → C) : preadditiveYoneda.obj (⨁ Y) ≅ ∐ fun i ↦ preadditiveYoneda.obj (Y i) :=
   preadditiveYoneda.mapBiproduct Y ≪≫ biproduct.isoCoproduct _
 
 /-- With finite biproducts, a functor is finitely generated exactly when it is a quotient of a
-single representable functor `(-, Y)`. -/
+single representable functor $`(-, Y)`. -/
 theorem isFinitelyGeneratedFunctor_iff_exists_single [HasFiniteBiproducts C]
     (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) :
     IsFinitelyGeneratedFunctor F ↔ ∃ (Y : C) (p : preadditiveYoneda.obj Y ⟶ F), Epi p :=
   ⟨fun ⟨_, Y, p, _⟩ ↦ ⟨⨁ Y, (preadditiveYonedaBiproductIso Y).hom ≫ p, epi_comp _ _⟩,
     fun ⟨Y, p, _⟩ ↦ (isFinitelyGeneratedFunctor_preadditiveYoneda_obj Y).of_epi p⟩
 
-/-- With finite biproducts, finite presentation by finite sums of representable functors agrees
-with presentation by single ones: `F` is finitely presented exactly when there is an exact sequence
-`(-, X) ⟶ (-, Y) ⟶ F ⟶ 0` whose first map is `(-, f)` for a morphism `f : X ⟶ Y` of `C`. -/
+/-- With finite biproducts, finite presentation by finite sums of representable functors agrees with
+presentation by single ones: {lean}`F` is finitely presented exactly when there is an exact sequence
+$`(-, X) \longrightarrow (-, Y) \longrightarrow F \longrightarrow 0` whose first map is $`(-, f)`
+for a morphism $`f : X \longrightarrow Y` of {lean}`C`. -/
 theorem isFinitelyPresentedFunctor_iff_exists_single [HasFiniteBiproducts C]
     (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) :
     IsFinitelyPresentedFunctor F ↔
@@ -332,7 +346,8 @@ theorem isFinitelyPresentedFunctor_iff_exists_single [HasFiniteBiproducts C]
       (isFiniteSumOfRepresentables_preadditiveYoneda_obj X)
       (isFiniteSumOfRepresentables_preadditiveYoneda_obj Y)
 
-/-- With finite biproducts, every object of `mod C` is a quotient of a representable functor. -/
+/-- With finite biproducts, every object of $`\operatorname{mod}(C)` is a quotient of a
+representable functor. -/
 theorem exists_epi_modYoneda_obj [HasFiniteBiproducts C]
     (F : (isFinitelyPresentedFunctor C).FullSubcategory) :
     ∃ (Y : C) (p : modYoneda.obj Y ⟶ F), Epi p := by
@@ -342,9 +357,11 @@ theorem exists_epi_modYoneda_obj [HasFiniteBiproducts C]
 
 /-! ### Closure properties -/
 
-/-- The cokernel of a morphism from a finitely generated functor to a finitely presented functor
-is finitely presented: if `F` is a quotient of `U` and `G` is presented by `g : V₁ ⟶ V₀`, lift
-`U ⟶ F ⟶ G` to `ℓ : U ⟶ V₀`; then the cokernel is presented by `[g, ℓ] : V₁ ⊞ U ⟶ V₀`. -/
+/-- The cokernel of a morphism from a finitely generated functor to a finitely presented functor is
+finitely presented: if {lean}`F` is a quotient of $`U` and {lean}`G` is presented by
+$`g : V_1 \longrightarrow V_0`, lift $`U \longrightarrow F \longrightarrow G` to
+$`\mathcal{l} : U \longrightarrow V_0`; then the cokernel is presented by
+$`[g, \ell] : V_1 \boxplus U \longrightarrow V_0`. -/
 theorem IsFinitelyPresentedFunctor.of_isColimit_cokernelCofork {φ : F ⟶ G}
     {c : CokernelCofork φ} (hc : IsColimit c) (hF : IsFinitelyGeneratedFunctor F)
     (hG : IsFinitelyPresentedFunctor G) : IsFinitelyPresentedFunctor c.pt := by
@@ -369,8 +386,8 @@ theorem IsFinitelyPresentedFunctor.of_isColimit_cokernelCofork {φ : F ⟶ G}
     simpa using biprod.inr ≫= ht)
   exact ⟨t'', by rw [Category.assoc, ht'', ht']⟩
 
-/-- If `F` is finitely generated and `G` is finitely presented, the cokernel of `φ : F ⟶ G` is
-finitely presented. -/
+/-- If {lean}`F` is finitely generated and {lean}`G` is finitely presented, the cokernel of
+$`\varphi : F \longrightarrow G` is finitely presented. -/
 theorem IsFinitelyPresentedFunctor.cokernel {F G : Cᵒᵖ ⥤ AddCommGrpCat.{v}} (φ : F ⟶ G)
     (hF : IsFinitelyGeneratedFunctor F) (hG : IsFinitelyPresentedFunctor G) :
     IsFinitelyPresentedFunctor (Limits.cokernel φ) :=
@@ -391,8 +408,8 @@ instance : (isFinitelyPresentedFunctor C).IsClosedUnderCokernels where
     rintro _ ⟨_, k, hk, hF, hG⟩
     exact IsFinitelyPresentedFunctor.of_isColimit_cokernelCofork hk hF.isFinitelyGeneratedFunctor hG
 
-/-- A retract `F` of a finitely presented functor `G` is finitely presented, as the cokernel of
-`𝟙 - e` for the idempotent `e : G ⟶ F ⟶ G`. -/
+/-- A retract $`F` of a finitely presented functor $`G` is finitely presented, as the cokernel of
+$`𝟙 - e` for the idempotent $`e : G \longrightarrow F \longrightarrow G`. -/
 instance : (isFinitelyPresentedFunctor C).IsStableUnderRetracts where
   of_retract {F G} h hG := by
     have hr : (𝟙 G - h.r ≫ h.i) ≫ h.r = 0 := by simp
@@ -435,18 +452,18 @@ open TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] (P : ObjectProperty C)
 
-/-- The restriction `(-, X)|_P` of a representable functor to the full subcategory of `P` is
-finitely generated when `X` itself satisfies `P`, as it is then representable. -/
+/-- The restriction $`(-, X)|_P` of a representable functor to the full subcategory of {lean}`P` is
+finitely generated when {lean}`X` itself satisfies {lean}`P`, as it is then representable. -/
 theorem isFinitelyGeneratedFunctor_restrictedPreadditiveYoneda_obj {X : C} (hX : P X) :
     IsFinitelyGeneratedFunctor (P.restrictedPreadditiveYoneda.obj X) :=
   (isFinitelyGeneratedFunctor_preadditiveYoneda_obj (⟨X, hX⟩ : P.FullSubcategory)).of_epi
     (P.preadditiveYonedaIsoRestricted.hom.app ⟨X, hX⟩)
 
-/-- **Finite generation of a restricted representable functor.** For a property `P` of objects
-of `C` whose full subcategory has finite biproducts, the restriction `(-, X)|_P` of `(-, X)` to the
-full subcategory of `P` is finitely generated exactly when some morphism `u : Y ⟶ X` out of an
-object of `P` is a right `P`-approximation of `X`: every morphism to `X` from an object of `P`
-factors through `u`. -/
+/-- *Finite generation of a restricted representable functor.* For a property {lean}`P` of objects
+of {lean}`C` whose full subcategory has finite biproducts, the restriction $`(-, X)|_P` of $`(-, X)`
+to the full subcategory of {lean}`P` is finitely generated exactly when some morphism
+$`u : Y \longrightarrow X` out of an object of {lean}`P` is a right {lean}`P`-approximation of
+{lean}`X`: every morphism to {lean}`X` from an object of {lean}`P` factors through $`u`. -/
 theorem isFinitelyGeneratedFunctor_restrictedPreadditiveYoneda_obj_iff
     [HasFiniteBiproducts P.FullSubcategory] (X : C) :
     IsFinitelyGeneratedFunctor (P.restrictedPreadditiveYoneda.obj X) ↔

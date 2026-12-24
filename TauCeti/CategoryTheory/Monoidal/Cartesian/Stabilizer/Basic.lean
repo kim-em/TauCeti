@@ -11,50 +11,54 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Action
 import Mathlib.GroupTheory.GroupAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibers of orbit morphisms and stabilizers of global points
 
-Let a monoid object `G` act on `X` in a cartesian monoidal category, and let `x` be a global
-point of `X`. For a global point `y`, the fiber of the orbit morphism `G ⟶ X`, `g ↦ g • x`,
-over `y` is the pullback of the orbit morphism along `y`. A morphism `g : T ⟶ G` factors
-through it exactly when `g • x = y` as `T`-points, and the factorization is unique.
+Let a monoid object $`G` act on $`X` in a cartesian monoidal category, and let $`x` be a global
+point of $`X`. For a global point $`y`, the fiber of the orbit morphism $`G \longrightarrow X`,
+$`g \mapsto g \cdot x`, over $`y` is the pullback of the orbit morphism along $`y`. A morphism
+$`g : T \longrightarrow G` factors through it exactly when $`g \cdot x = y` as $`T`-points, and the
+factorization is unique.
 
-When `G` is a group object, the stabilizer of `x` is the fiber over `x` itself. Its `T`-points
-are the stabilizer, in the group `T ⟶ G`, of the point `x` restricted to `T`. These subgroups
-form a presheaf of groups
-represented by the stabilizer, so Mathlib's `GrpObj.ofRepresentableBy` makes the stabilizer
-a group object. Mathlib's `yonedaGrpObjIsoOfRepresentableBy` supplies its group equivalence
-on each test object; its inclusion into `G` is a monoid morphism. The stabilizer is also the
-equalizer of the orbit morphism and the constant morphism at `x`. The orbit morphism is
-`TauCeti.orbitMap`.
+When $`G` is a group object, the stabilizer of $`x` is the fiber over $`x` itself. Its $`T`-points
+are the stabilizer, in the group $`T \longrightarrow G`, of the point $`x` restricted to $`T`. These
+subgroups form a presheaf of groups represented by the stabilizer, so Mathlib's
+{name (full := CategoryTheory.GrpObj.ofRepresentableBy)}`GrpObj.ofRepresentableBy` makes the
+stabilizer a group object. Mathlib's {name}`CategoryTheory.yonedaGrpObjIsoOfRepresentableBy`
+supplies its group equivalence on each test object; its inclusion into $`G` is a monoid morphism.
+The stabilizer is also the equalizer of the orbit morphism and the constant morphism at $`x`. The
+orbit morphism is {name}`TauCeti.orbitMap`.
 
 The fibers over the points of the orbit are translates of the stabilizer: left translation by
-`h⁻¹` identifies the fiber over `h • x` with the stabilizer of `x`. Conjugation by `h`
-identifies the stabilizers of `h • x` and of `x`.
+$`h^{-1}` identifies the fiber over $`h \cdot x` with the stabilizer of $`x`. Conjugation by $`h`
+identifies the stabilizers of $`h \cdot x` and of $`x`.
 
-The stabilizer is characterized through all test objects `T`, not only through global points.
+The stabilizer is characterized through all test objects $`T`, not only through global points.
 For group schemes over a base it is therefore the scheme-theoretic stabilizer, which can be
 nonreduced, rather than a set of rational points.
 
 ## Main declarations
 
-* `TauCeti.stabilizerPoints`: the stabilizer of `x` in the group of `T`-points of `G`.
-* `TauCeti.orbitFiber`: the fiber of the orbit morphism of `x` over a global point `y`.
-* `TauCeti.stabilizer`: the stabilizer of `x`, the fiber of its orbit morphism over `x`.
-* `TauCeti.stabilizer.instGrpObj`: the group-object structure on the stabilizer.
-* `TauCeti.stabilizer.homMulEquiv`: `T`-points of the stabilizer are the stabilizing
-  `T`-points of `G`, as groups.
-* `TauCeti.stabilizer.isoEqualizer`: the stabilizer is the equalizer of the orbit morphism and
-  the constant morphism at `x`.
-* `TauCeti.stabilizer.fiberSmulIso`: the fiber over `h • x` is isomorphic to the stabilizer of
-  `x`, by left translation by `h⁻¹`.
-* `TauCeti.stabilizer.smulIso`: the stabilizers of `x` and of `h • x` are isomorphic as group
-  objects, by conjugation with `h`.
+* {forward}`TauCeti.stabilizerPoints`: the stabilizer of $`x` in the group of $`T`-points of $`G`.
+* {forward}`TauCeti.orbitFiber`: the fiber of the orbit morphism of $`x` over a global point $`y`.
+* {forward}`TauCeti.stabilizer`: the stabilizer of $`x`, the fiber of its orbit morphism over $`x`.
+* {forward}`TauCeti.stabilizer.instGrpObj`: the group-object structure on the stabilizer.
+* {forward}`TauCeti.stabilizer.homMulEquiv`: $`T`-points of the stabilizer are the stabilizing
+  $`T`-points of $`G`, as groups.
+* {forward}`TauCeti.stabilizer.isoEqualizer`: the stabilizer is the equalizer of the orbit morphism
+  and the constant morphism at $`x`.
+* {forward}`TauCeti.stabilizer.fiberSmulIso`: the fiber over $`h \cdot x` is isomorphic to the
+  stabilizer of $`x`, by left translation by $`h^{-1}`.
+* {forward}`TauCeti.stabilizer.smulIso`: the stabilizers of $`x` and of $`h \cdot x` are isomorphic
+  as group objects, by conjugation with $`h`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), for group schemes and their subgroups described
+* J. S. Milne, _Algebraic Groups_ (2017), for group schemes and their subgroups described
   through functors of points, the setting in which this stabilizer is defined.
 -/
 
@@ -75,13 +79,13 @@ section GroupPoints
 
 variable [GrpObj G] [ModObj G X] (x : 𝟙_ C ⟶ X)
 
-/-- The stabilizer of the global point `x`, restricted to `T`, in the group of `T`-points
-of `G`. -/
+/-- The stabilizer of the global point {lean}`x`, restricted to {lean}`T`, in the group of
+{lean}`T`-points of {lean}`G`. -/
 abbrev stabilizerPoints (T : C) : Subgroup (T ⟶ G) :=
   MulAction.stabilizer (T ⟶ G) (toUnit T ≫ x)
 
-/-- A `T`-point of `G` stabilizes `x` exactly when its composite with the orbit morphism is
-the constant `T`-point at `x`. -/
+/-- A {lean}`T`-point of {lean}`G` stabilizes {lean}`x` exactly when its composite with the orbit
+morphism is the constant {lean}`T`-point at {lean}`x`. -/
 theorem mem_stabilizerPoints_iff {T : C} (g : T ⟶ G) :
     g ∈ stabilizerPoints G x T ↔ g ≫ orbitMap G x = toUnit T ≫ x := by
   rw [MulAction.mem_stabilizer_iff, comp_orbitMap]
@@ -92,7 +96,8 @@ theorem comp_mem_stabilizerPoints {T T' : C} (f : T' ⟶ T) {g : T ⟶ G}
   rw [mem_stabilizerPoints_iff] at hg ⊢
   rw [Category.assoc, hg, ← Category.assoc, toUnit_unique (f ≫ toUnit T) (toUnit T')]
 
-/-- A `T`-point sending `x` to `h • x`, translated on the left by `h⁻¹`, stabilizes `x`. -/
+/-- A {lean}`T`-point sending {lean}`x` to $`h \cdot x`, translated on the left by $`h^{-1}`,
+stabilizes {lean}`x`. -/
 theorem inv_mul_mem_stabilizerPoints (h : 𝟙_ C ⟶ G) {T : C} {g : T ⟶ G}
     (hg : g ≫ orbitMap G x = toUnit T ≫ (h • x)) :
     (toUnit T ≫ h)⁻¹ * g ∈ stabilizerPoints G x T := by
@@ -100,30 +105,31 @@ theorem inv_mul_mem_stabilizerPoints (h : 𝟙_ C ⟶ G) {T : C} {g : T ⟶ G}
   simp only [MulAction.mem_stabilizer_iff, SemigroupAction.mul_smul, hg, inv_smul_smul]
 
 /-- Two test-object points have the same orbit image precisely when their quotient
-on the left stabilizes the base point. The stabilizer therefore gives left cosets `gH`,
-with the relation `QuotientGroup.leftRel`. -/
+on the left stabilizes the base point. The stabilizer therefore gives left cosets $`gH`,
+with the relation {name (scope := "Mathlib.GroupTheory.Coset.Defs")}`QuotientGroup.leftRel`. -/
 theorem inv_mul_mem_stabilizerPoints_iff {T : C} (g h : T ⟶ G) :
     g⁻¹ * h ∈ stabilizerPoints G x T ↔ g ≫ orbitMap G x = h ≫ orbitMap G x := by
   rw [MulAction.mem_stabilizer_iff, SemigroupAction.mul_smul, inv_smul_eq_iff,
     comp_orbitMap, comp_orbitMap, eq_comm]
 
-/-- A stabilizing `T`-point, translated on the left by `h`, sends `x` to `h • x`. -/
+/-- A stabilizing {lean}`T`-point, translated on the left by {lean}`h`, sends {lean}`x` to
+$`h \cdot x`. -/
 theorem mul_comp_orbitMap_of_mem (h : 𝟙_ C ⟶ G) {T : C} {g : T ⟶ G}
     (hg : g ∈ stabilizerPoints G x T) :
     ((toUnit T ≫ h) * g) ≫ orbitMap G x = toUnit T ≫ (h • x) := by
   rw [MulAction.mem_stabilizer_iff] at hg
   rw [comp_orbitMap, comp_smul, SemigroupAction.mul_smul, hg]
 
-/-- Conjugating by a translate: a `T`-point stabilizing `h • x` conjugates to one
-stabilizing `x`. -/
+/-- Conjugating by a translate: a {lean}`T`-point stabilizing $`h \cdot x` conjugates to one
+stabilizing {lean}`x`. -/
 theorem inv_conj_mem_stabilizerPoints_of_mem_smul (h : 𝟙_ C ⟶ G) {T : C} {g : T ⟶ G}
     (hg : g ∈ stabilizerPoints G (h • x) T) :
     (toUnit T ≫ h)⁻¹ * g * (toUnit T ≫ h) ∈ stabilizerPoints G x T := by
   simpa only [MulAction.stabilizerEquivStabilizer_symm_apply, MulAut.conj_apply, inv_inv] using
     ((MulAction.stabilizerEquivStabilizer (comp_smul (toUnit T) h x)).symm ⟨g, hg⟩).property
 
-/-- Conjugating the other way: a `T`-point stabilizing `x` conjugates to one stabilizing
-`h • x`. -/
+/-- Conjugating the other way: a {lean}`T`-point stabilizing {lean}`x` conjugates to one stabilizing
+$`h \cdot x`. -/
 theorem conj_mem_stabilizerPoints_smul (h : 𝟙_ C ⟶ G) {T : C} {g : T ⟶ G}
     (hg : g ∈ stabilizerPoints G x T) :
     (toUnit T ≫ h) * g * (toUnit T ≫ h)⁻¹ ∈ stabilizerPoints G (h • x) T := by
@@ -136,7 +142,7 @@ section Fibers
 
 variable [MonObj G] [ModObj G X] (x y : 𝟙_ C ⟶ X) [HasPullback (orbitMap G x) y]
 
-/-- The fiber of the orbit morphism of `x` over the global point `y`. -/
+/-- The fiber of the orbit morphism of {lean}`x` over the global point {lean}`y`. -/
 def orbitFiber : C :=
   pullback (orbitMap G x) y
 
@@ -146,7 +152,7 @@ namespace orbitFiber
 def incl : orbitFiber G x y ⟶ G :=
   pullback.fst (orbitMap G x) y
 
-/-- The fiber maps to `y` under the orbit morphism. -/
+/-- The fiber maps to {lean}`y` under the orbit morphism. -/
 @[reassoc]
 theorem incl_orbitMap : incl G x y ≫ orbitMap G x = toUnit (orbitFiber G x y) ≫ y :=
   (pullback.condition (f := orbitMap G x) (g := y)).trans <|
@@ -172,7 +178,8 @@ theorem hom_ext {T : C} {a b : T ⟶ orbitFiber G x y} (hab : a ≫ incl G x y =
 instance : Mono (incl G x y) :=
   ⟨fun _ _ ↦ hom_ext G x y⟩
 
-/-- Factorization through the fiber of a `T`-point of `G` sending `x` to `y`. -/
+/-- Factorization through the fiber of a {lean}`T`-point of {lean}`G` sending {lean}`x` to
+{lean}`y`. -/
 def lift {T : C} (g : T ⟶ G) (hg : g ≫ orbitMap G x = toUnit T ≫ y) :
     T ⟶ orbitFiber G x y :=
   pullback.lift g (toUnit T) hg
@@ -182,7 +189,8 @@ theorem lift_incl {T : C} (g : T ⟶ G) (hg : g ≫ orbitMap G x = toUnit T ≫ 
     orbitFiber.lift G x y g hg ≫ incl G x y = g :=
   pullback.lift_fst _ _ _
 
-/-- A `T`-point of `G` factors through the fiber over `y` exactly when it sends `x` to `y`. -/
+/-- A {lean}`T`-point of {lean}`G` factors through the fiber over {lean}`y` exactly when it sends
+{lean}`x` to {lean}`y`. -/
 theorem exists_lift_iff {T : C} (g : T ⟶ G) :
     (∃ s : T ⟶ orbitFiber G x y, s ≫ incl G x y = g) ↔
       g ≫ orbitMap G x = toUnit T ≫ y := by
@@ -209,11 +217,11 @@ namespace stabilizer
 abbrev incl : stabilizer G x ⟶ G :=
   orbitFiber.incl G x x
 
-/-- The inclusion of the stabilizer is a stabilizing point of `G`. -/
+/-- The inclusion of the stabilizer is a stabilizing point of {lean}`G`. -/
 theorem incl_mem : incl G x ∈ stabilizerPoints G x (stabilizer G x) :=
   (mem_stabilizerPoints_iff G x _).2 (orbitFiber.incl_orbitMap G x x)
 
-/-- Factorization of a stabilizing `T`-point of `G` through the stabilizer. -/
+/-- Factorization of a stabilizing {lean}`T`-point of {lean}`G` through the stabilizer. -/
 def lift {T : C} (g : T ⟶ G) (hg : g ∈ stabilizerPoints G x T) : T ⟶ stabilizer G x :=
   orbitFiber.lift G x x g ((mem_stabilizerPoints_iff G x g).1 hg)
 
@@ -222,12 +230,13 @@ theorem lift_incl {T : C} (g : T ⟶ G) (hg : g ∈ stabilizerPoints G x T) :
     stabilizer.lift G x g hg ≫ incl G x = g :=
   orbitFiber.lift_incl _ _ _ _ _
 
-/-- A `T`-point of `G` factors through the stabilizer exactly when it stabilizes `x`. -/
+/-- A {lean}`T`-point of {lean}`G` factors through the stabilizer exactly when it stabilizes
+{lean}`x`. -/
 theorem exists_lift_iff {T : C} (g : T ⟶ G) :
     (∃ s : T ⟶ stabilizer G x, s ≫ incl G x = g) ↔ g ∈ stabilizerPoints G x T :=
   (orbitFiber.exists_lift_iff G x x g).trans (mem_stabilizerPoints_iff G x g).symm
 
-/-- The presheaf of groups of stabilizing points of `G`. -/
+/-- The presheaf of groups of stabilizing points of {lean}`G`. -/
 def pointsPresheaf : Cᵒᵖ ⥤ GrpCat.{v} where
   obj T := GrpCat.of (stabilizerPoints G x T.unop)
   map f := GrpCat.ofHom
@@ -270,7 +279,8 @@ instance : IsMonHom (incl G x) where
     congr 1
     ext <;> simp
 
-/-- The `T`-points of the stabilizer are the stabilizing `T`-points of `G`, as groups. -/
+/-- The {lean}`T`-points of the stabilizer are the stabilizing {lean}`T`-points of {lean}`G`, as
+groups. -/
 def homMulEquiv (T : C) : (T ⟶ stabilizer G x) ≃* stabilizerPoints G x T :=
   ((yonedaGrpObjIsoOfRepresentableBy (stabilizer G x) (pointsPresheaf G x)
     (representableBy G x)).app (op T)).groupIsoToMulEquiv
@@ -310,8 +320,8 @@ section Translation
 
 variable (h : 𝟙_ C ⟶ G)
 
-/-- The fiber of the orbit morphism over `h • x` is the translate of the stabilizer by `h`:
-left translation by `h⁻¹` identifies it with the stabilizer of `x`. -/
+/-- The fiber of the orbit morphism over $`h \cdot x` is the translate of the stabilizer by
+{lean}`h`: left translation by $`h^{-1}` identifies it with the stabilizer of {lean}`x`. -/
 def fiberSmulIso [HasPullback (orbitMap G x) (h • x)] :
     orbitFiber G x (h • x) ≅ stabilizer G x where
   hom := stabilizer.lift G x _
@@ -370,8 +380,9 @@ private theorem conjugationInv_incl :
       (MulAut.conj (toUnit (stabilizer G x) ≫ h)) (incl G x) := by
   simpa using comp_conjugationInv_incl G x h (𝟙 _)
 
-/-- The stabilizers of `x` and of its translate `h • x` are isomorphic, by conjugation with
-`h`: a point `g` stabilizing `h • x` corresponds to `h⁻¹ * g * h`, which stabilizes `x`. -/
+/-- The stabilizers of {lean}`x` and of its translate $`h \cdot x` are isomorphic, by conjugation
+with {lean}`h`: a point $`g` stabilizing $`h \cdot x` corresponds to $`h^{-1} \cdot g \cdot h`,
+which stabilizes {lean}`x`. -/
 def smulIso : stabilizer G (h • x) ≅ stabilizer G x where
   hom := conjugationHom G x h
   inv := conjugationInv G x h
@@ -396,19 +407,19 @@ theorem smulIso_inv_incl :
       (toUnit _ ≫ h) * incl G x * (toUnit _ ≫ h)⁻¹ := by
   simpa only [smulIso, MulAut.conj_apply] using conjugationInv_incl G x h
 
-/-- On arbitrary test-object points, the forward map conjugates by the inverse of `h`. -/
+/-- On arbitrary test-object points, the forward map conjugates by the inverse of {lean}`h`. -/
 theorem comp_smulIso_hom_incl {T : C} (s : T ⟶ stabilizer G (h • x)) :
     s ≫ (smulIso G x h).hom ≫ incl G x =
       (toUnit T ≫ h)⁻¹ * (s ≫ incl G (h • x)) * (toUnit T ≫ h) := by
   simpa only [smulIso, MulAut.conj_symm_apply] using comp_conjugationHom_incl G x h s
 
-/-- On arbitrary test-object points, the inverse map conjugates by `h`. -/
+/-- On arbitrary test-object points, the inverse map conjugates by {lean}`h`. -/
 theorem comp_smulIso_inv_incl {T : C} (s : T ⟶ stabilizer G x) :
     s ≫ (smulIso G x h).inv ≫ incl G (h • x) =
       (toUnit T ≫ h) * (s ≫ incl G x) * (toUnit T ≫ h)⁻¹ := by
   simpa only [smulIso, MulAut.conj_apply] using comp_conjugationInv_incl G x h s
 
-/-- Composing with the conjugation isomorphism preserves products of `T`-points. -/
+/-- Composing with the conjugation isomorphism preserves products of {lean}`T`-points. -/
 theorem mul_comp_smulIso_hom {T : C} (s t : T ⟶ stabilizer G (h • x)) :
     (s * t) ≫ (smulIso G x h).hom = s ≫ (smulIso G x h).hom * t ≫ (smulIso G x h).hom := by
   apply (cancel_mono (incl G x)).1

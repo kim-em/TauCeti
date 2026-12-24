@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left tensoring as a monoidal functor
@@ -18,15 +21,18 @@ by tensoring with the associated bundles.
 
 ## Main results
 
-* `CategoryTheory.MonoidalCategory.tensoringLeftMonoidal`: Left tensoring is monoidal.
-* `CategoryTheory.MonoidalCategory.tensoringLeft_ε`: The unit map is the inverse left unitor.
-* `CategoryTheory.MonoidalCategory.tensoringLeft_η`: The inverse unit map is the left unitor.
-* `CategoryTheory.MonoidalCategory.tensoringLeft_μ`: The tensor map is given componentwise.
-* `CategoryTheory.MonoidalCategory.tensoringLeft_δ`: The inverse tensor map is given componentwise.
+* {forward}`CategoryTheory.MonoidalCategory.tensoringLeftMonoidal`: Left tensoring is monoidal.
+* {forward}`CategoryTheory.MonoidalCategory.tensoringLeft_ε`: The unit map is the inverse left
+  unitor.
+* {forward}`CategoryTheory.MonoidalCategory.tensoringLeft_η`: The inverse unit map is the left
+  unitor.
+* {forward}`CategoryTheory.MonoidalCategory.tensoringLeft_μ`: The tensor map is given componentwise.
+* {forward}`CategoryTheory.MonoidalCategory.tensoringLeft_δ`: The inverse tensor map is given
+  componentwise.
 
 ## References
 
-* Mathlib's `Mathlib.CategoryTheory.Monoidal.End` gives the right tensoring construction.
+* Mathlib's {module}`Mathlib.CategoryTheory.Monoidal.End` gives the right tensoring construction.
 -/
 
 public section

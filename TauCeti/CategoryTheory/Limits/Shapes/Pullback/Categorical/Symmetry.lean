@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
 
+set_option doc.verso true
+
 /-!
 # Symmetry of categorical pullbacks
 
@@ -34,7 +36,7 @@ theorem swap_obj (x : CategoricalPullback F G) :
   (rfl)
 
 /-- The swapped morphism exchanges its two components. The heterogeneous equality
-allows the endpoints to be identified by `swap_obj` while keeping `swap` opaque. -/
+allows the endpoints to be identified by {name}`swap_obj` while keeping {name}`swap` opaque. -/
 theorem swap_map_heq {x y : CategoricalPullback F G} (f : x ⟶ y) :
     HEq ((swap F G).map f)
       (show CategoricalPullback.Hom (F := G) (G := F)

@@ -9,12 +9,14 @@ public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Kleisli
 public import Mathlib.CategoryTheory.IsoCat
 
+set_option doc.verso true
+
 /-!
 # The Kleisli comparison of an adjunction
 
-For an adjunction `L ⊣ R`, the Kleisli category of its induced monad embeds fully
-faithfully in the target of `L`. Its objects are sent to `L.obj X`, and its maps
-are sent to their adjunction transposes. Thus, if `L` is bijective on objects,
+For an adjunction $`L \dashv R`, the Kleisli category of its induced monad embeds fully
+faithfully in the target of $`L`. Its objects are sent to $`L(X)`, and its maps
+are sent to their adjunction transposes. Thus, if $`L` is bijective on objects,
 the comparison is an isomorphism of categories. This describes categories whose
 objects are uniquely obtained by applying a left adjoint, without requiring that
 left adjoint itself be fully faithful.

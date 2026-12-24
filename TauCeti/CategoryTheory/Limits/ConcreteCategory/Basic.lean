@@ -9,34 +9,40 @@ public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits, filtered colimits and biproducts in concrete categories
 
-The `j`-th coordinate of the image of an element under the map `IsLimit.map c hd α` between limit
-cones in a concrete category is the image under `α j` of its `j`-th coordinate
-(`CategoryTheory.Limits.IsLimit.map_π_apply`).
+The $`j`-th coordinate of the image of an element under the map
+{name (full := CategoryTheory.Limits.IsLimit.map)}`IsLimit.map` applied to c, hd and α between limit
+cones in a concrete category is the image under $`\alpha j` of its $`j`-th coordinate
+({forward}`CategoryTheory.Limits.IsLimit.map_π_apply`).
 
 Every element of the point of a colimit cocone of a filtered diagram in a concrete category comes
-from some stage (Mathlib's `CategoryTheory.Limits.Concrete.isColimit_exists_rep`). Finitely many
-elements then come from a common stage, obtained by bounding their stages in the filtered
+from some stage (Mathlib's {name}`CategoryTheory.Limits.Concrete.isColimit_exists_rep`). Finitely
+many elements then come from a common stage, obtained by bounding their stages in the filtered
 category.
 
-When the forgetful functor reflects isomorphisms, as for modules, the biproduct `biprod.map f g`
-of two morphisms is bijective exactly when both morphisms are.
+When the forgetful functor reflects isomorphisms, as for modules, the biproduct
+{name (full := CategoryTheory.Limits.biprod.map)}`biprod.map` of two morphisms is bijective exactly
+when both morphisms are.
 
 ## Main results
 
-* `CategoryTheory.Limits.IsLimit.map_π_apply`: the elementwise form of
-  `CategoryTheory.Limits.IsLimit.map_π`.
-* `CategoryTheory.Limits.Concrete.bijective_fan_projections`: a limiting fan identifies its
+* {forward}`CategoryTheory.Limits.IsLimit.map_π_apply`: the elementwise form of
+  {name}`CategoryTheory.Limits.IsLimit.map_π`.
+* {forward}`CategoryTheory.Limits.Concrete.bijective_fan_projections`: a limiting fan identifies its
   elements with families of elements when the forgetful functor preserves the product.
-* `CategoryTheory.Limits.Concrete.isColimit_exists_rep_fin`: finitely many elements of the point
-  of a colimit cocone of a filtered diagram come from a common stage.
-* `CategoryTheory.Limits.Concrete.isColimit_exists_of_rep_eq_fin`: finitely many pairs of elements
-  at a stage that become equal in a filtered colimit already become equal at a later stage.
-* `CategoryTheory.Limits.Concrete.biprod_map_bijective_iff`: `biprod.map f g` is bijective if and
-  only if `f` and `g` are.
+* {forward}`CategoryTheory.Limits.Concrete.isColimit_exists_rep_fin`: finitely many elements of the
+  point of a colimit cocone of a filtered diagram come from a common stage.
+* {forward}`CategoryTheory.Limits.Concrete.isColimit_exists_of_rep_eq_fin`: finitely many pairs of
+  elements at a stage that become equal in a filtered colimit already become equal at a later stage.
+* {forward}`CategoryTheory.Limits.Concrete.biprod_map_bijective_iff`:
+  {name (full := CategoryTheory.Limits.biprod.map)}`biprod.map` of f and g is bijective if and only
+  if $`f` and $`g` are.
 -/
 
 public section
@@ -47,8 +53,9 @@ universe u
 
 namespace CategoryTheory.Limits.IsLimit
 
-/-- The `j`-th coordinate of the image of an element `x` under the map `hd.map c α` between limit
-cones in a concrete category is the image under `α j` of the `j`-th coordinate of `x`. -/
+/-- The {lean}`j`-th coordinate of the image of an element {lean}`x` under the map
+{lean}`hd.map c α` between limit cones in a concrete category is the image under $`\alpha j` of the
+{lean}`j`-th coordinate of {lean}`x`. -/
 @[simp]
 theorem map_π_apply {C : Type*} [Category C]
     {FC : C → C → Type*} {CC : C → Type*} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
@@ -95,8 +102,9 @@ theorem isColimit_exists_rep_fin {C : Type*} [Category C]
   refine ⟨IsFiltered.sup O ∅, fun i => F.map (IsFiltered.toSup O ∅ (hO i)) (y i), fun i => ?_⟩
   rw [← hy i, ← c.w (IsFiltered.toSup O ∅ (hO i)), ConcreteCategory.comp_apply]
 
-/-- Finitely many pairs of elements at a stage `j` of a filtered diagram in a concrete category
-that become equal in the colimit already become equal simultaneously at some later stage `i`. -/
+/-- Finitely many pairs of elements at a stage {lean}`j` of a filtered diagram in a concrete
+category that become equal in the colimit already become equal simultaneously at some later stage
+$`i`. -/
 theorem isColimit_exists_of_rep_eq_fin {C : Type*} [Category C]
     {FC : C → C → Type*} {CC : C → Type*} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]
     [ConcreteCategory C FC] {J : Type*} [Category J] [IsFiltered J] (F : J ⥤ C)
@@ -126,7 +134,7 @@ theorem isColimit_exists_of_rep_eq_fin {C : Type*} [Category C]
       rwa [← IsFiltered.coeq_condition u₂ v₂] at h1
     · simp [Functor.map_comp, hu₁ b hbs]
 
-/-- When the forgetful functor reflects isomorphisms, the biproduct `biprod.map f g` of two
+/-- When the forgetful functor reflects isomorphisms, the biproduct {lean}`biprod.map f g` of two
 morphisms is bijective if and only if both morphisms are. -/
 theorem biprod_map_bijective_iff {C : Type*} [Category C]
     {FC : C → C → Type*} {CC : C → Type*} [∀ X Y, FunLike (FC X Y) (CC X) (CC Y)]

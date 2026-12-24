@@ -12,15 +12,18 @@ public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import TauCeti.CategoryTheory.GradedObject
 public import TauCeti.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely supported graded objects
 
 The support of a graded object consists of its nonzero components, where zero means
-`Limits.IsZero`, so that support is invariant under isomorphism. Finite support is preserved
-by reindexing via coproducts and by convolution tensor products. In a category with finite
-coproducts, these coproducts exist for finitely supported objects even when the grading type
-and the fibres of its addition map are infinite.
+{name (full := CategoryTheory.Limits.IsZero)}`Limits.IsZero`, so that support is invariant under
+isomorphism. Finite support is preserved by reindexing via coproducts and by convolution tensor
+products. In a category with finite coproducts, these coproducts exist for finitely supported
+objects even when the grading type and the fibres of its addition map are infinite.
 
 These results allow convolution of finitely supported graded modules with finite (projective)
 components without requiring infinite coproducts in the category of such modules.
@@ -28,11 +31,13 @@ They depend only on the tensor product, not on the choice of associator, and thu
 when the associator is twisted by a cocycle.
 
 Finitely supported graded objects are closed under isomorphisms and, under the corresponding
-existence of zero objects, finite limits or finite colimits in `C`, contain a zero object and are
-closed under subobjects, quotients and finite products in `GradedObject I C`. When `C` is abelian
-they therefore form an abelian full subcategory of the pointwise abelian category, by Mathlib's
-`CategoryTheory.ObjectProperty` closure criterion: for a field `k`, the finitely supported
-`I`-graded finite-dimensional vector spaces are the abelian category `⊕_{i ∈ I} Vec_k`.
+existence of zero objects, finite limits or finite colimits in $`C`, contain a zero object and are
+closed under subobjects, quotients and finite products in
+{forward_lean (ns := CategoryTheory.GradedObject.HasFiniteSupport)}`GradedObject I C`. When $`C` is
+abelian they therefore form an abelian full subcategory of the pointwise abelian category, by
+Mathlib's {name}`CategoryTheory.ObjectProperty` closure criterion: for a field $`k`, the finitely
+supported $`I`-graded finite-dimensional vector spaces are the abelian category
+$`\bigoplus_{i \in I} \operatorname{Vec}_k`.
 -/
 
 public section
@@ -80,8 +85,8 @@ lemma hasFiniteSupport_iff_of_iso {X Y : GradedObject I C} (e : X ≅ Y) :
   unfold HasFiniteSupport
   rw [support_eq_of_iso e]
 
-/-- A graded object `Z` is finitely supported when `X` is and, along an injective map `f`, each
-`Z j` is a zero object as soon as `X (f j)` is. -/
+/-- A graded object {lean}`Z` is finitely supported when {lean}`X` is and, along an injective map
+{lean}`f`, each $`Z(j)` is a zero object as soon as $`X(f(j))` is. -/
 lemma HasFiniteSupport.of_injective {X : GradedObject I C} {Z : GradedObject J C}
     (hX : X.HasFiniteSupport) {f : J → I} (hf : Function.Injective f)
     (h : ∀ j, IsZero (X (f j)) → IsZero (Z j)) : Z.HasFiniteSupport :=

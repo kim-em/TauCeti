@@ -8,67 +8,78 @@ module
 public import TauCeti.Algebra.Polynomial.Laurent.AEval
 public import TauCeti.Algebra.Polynomial.Laurent.Specialization
 public import TauCeti.CategoryTheory.GrothendieckGroup.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laurent coefficient ring acting on graded triangulated `K₀`
+# The Laurent coefficient ring acting on graded triangulated $`K_0`
 
-A grading shift `{1}` of a pretriangulated category is a triangulated autoequivalence `e`.  It acts
-on triangulated `K₀` by the automorphism `TauCeti.TriangulatedK0.mapEquiv e`, and iterating it
-gives the `ℤ`-action `TauCeti.TriangulatedK0.shiftZPow e`.  Repackaging that action as a module
-structure over `ℤ[q,q⁻¹] = LaurentPolynomial ℤ`, with `q` acting by the shift, makes graded
-triangulated `K₀` a `ℤ[q,q⁻¹]`-module, as `TauCeti.LaurentK0` does for graded exact `K₀`.
+A grading shift $`\{1\}` of a pretriangulated category is a triangulated autoequivalence $`e`. It
+acts on triangulated $`K_0` by the automorphism {name}`TauCeti.TriangulatedK0.mapEquiv` $`e`, and
+iterating it gives the $`\mathbb{Z}`-action {name}`TauCeti.TriangulatedK0.shiftZPow` $`e`.
+Repackaging that action as a module structure over $`\mathbb{Z}[q,q^{-1}]` =
+{lean}`LaurentPolynomial ℤ`, with $`q` acting by the shift, makes graded triangulated $`K_0` a
+$`\mathbb{Z}[q,q^{-1}]`-module, as
+{name (scope := "TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Basic")}`TauCeti.LaurentK0` does
+for graded exact $`K_0`.
 
-`TauCeti.LaurentTriangulatedK0 C e` is triangulated `K₀` with this module structure, built as
-`TauCeti.LaurentAEval` of the shift automorphism: no new group is constructed and no relation is
-added.  The defining property is `TauCeti.LaurentTriangulatedK0.T_smul`, the normalization
-`[M{n}] = qⁿ [M]`.  The suspension still acts by a sign, `[M⟦n⟧] = (-1)ⁿ [M]`, so the internal and
-cohomological shifts enter as the Laurent variable and as a sign respectively.
+{forward}`TauCeti.LaurentTriangulatedK0` $`C` $`e` is triangulated $`K_0` with this module
+structure, built as {name}`TauCeti.LaurentAEval` of the shift automorphism: no new group is
+constructed and no relation is added. The defining property is
+{forward}`TauCeti.LaurentTriangulatedK0.T_smul`, the normalization $`[M\{n\}] = q^n [M]`. The
+suspension still acts by a sign, $`[M[n]] = (-1)^n [M]`, so the internal and cohomological shifts
+enter as the Laurent variable and as a sign respectively.
 
-The universal property `TauCeti.LaurentTriangulatedK0.lift` identifies the
-`ℤ[q,q⁻¹]`-linear maps out of graded triangulated `K₀` into a `ℤ[q,q⁻¹]`-module `N` with the
-triangle-additive invariants `a` satisfying `a(M{1}) = q · a(M)`, that is, the shift-compatible
-invariants `TauCeti.TriangulatedK0.ShiftInvariant` for multiplication by `q`.  A triangulated
-functor commuting with the grading shifts induces a `ℤ[q,q⁻¹]`-linear map, and a triangulated
+The universal property {forward}`TauCeti.LaurentTriangulatedK0.lift` identifies the
+$`\mathbb{Z}[q,q^{-1}]`-linear maps out of graded triangulated $`K_0` into a
+$`\mathbb{Z}[q,q^{-1}]`-module $`N` with the triangle-additive invariants $`a` satisfying
+$`a(M\{1\}) = q \cdot a(M)`, that is, the shift-compatible invariants
+{name}`TauCeti.TriangulatedK0.ShiftInvariant` for multiplication by $`q`. A triangulated functor
+commuting with the grading shifts induces a $`\mathbb{Z}[q,q^{-1}]`-linear map, and a triangulated
 equivalence commuting with them induces an isomorphism.
 
-After specializing at `q = ε` for a unit `ε : ℤˣ`, the class of `M{1}` is `ε` times the class of
-`M`.  Forgetting the grading along a triangulated functor `F` with `{1} ⋙ F ≅ F` factors through
-the specialization at `q = 1`: this is `TauCeti.LaurentTriangulatedK0.forgetGrading`.  When the
-grading shift is the suspension itself, `q` acts by `-1`.
+After specializing at $`q = \varepsilon` for a unit $`\varepsilon : \mathbb{Z}^x`, the class of
+$`M\{1\}` is $`\varepsilon` times the class of $`M`. Forgetting the grading along a triangulated
+functor $`F` with $`\{1\} \ggg F \cong F` factors through the specialization at $`q = 1`: this is
+{forward}`TauCeti.LaurentTriangulatedK0.forgetGrading`. When the grading shift is the suspension
+itself, $`q` acts by $`-1`.
 
 ## Main definitions
 
-* `TauCeti.LaurentTriangulatedK0`: graded triangulated `K₀` as a `ℤ[q,q⁻¹]`-module.
-* `TauCeti.LaurentTriangulatedK0.of`: the class `[M]` of an object.
-* `TauCeti.LaurentTriangulatedK0.map`: the `ℤ[q,q⁻¹]`-linear map induced by a triangulated functor
-  commuting with the grading shifts.
-* `TauCeti.LaurentTriangulatedK0.mapEquiv`: the isomorphism induced by such an equivalence.
-* `TauCeti.LaurentTriangulatedK0.forgetGrading`: forgetting the grading, as a map out of graded
-  triangulated `K₀` specialized at `q = 1`.
+* {forward}`TauCeti.LaurentTriangulatedK0`: graded triangulated $`K_0` as a
+  $`\mathbb{Z}[q,q^{-1}]`-module.
+* {forward}`TauCeti.LaurentTriangulatedK0.of`: the class $`[M]` of an object.
+* {forward}`TauCeti.LaurentTriangulatedK0.map`: the $`\mathbb{Z}[q,q^{-1}]`-linear map induced by a
+  triangulated functor commuting with the grading shifts.
+* {forward}`TauCeti.LaurentTriangulatedK0.mapEquiv`: the isomorphism induced by such an equivalence.
+* {forward}`TauCeti.LaurentTriangulatedK0.forgetGrading`: forgetting the grading, as a map out of
+  graded triangulated $`K_0` specialized at $`q = 1`.
 
 ## Main results
 
-* `TauCeti.LaurentTriangulatedK0.T_smul`: `qⁿ · [M] = [M{n}]`, with its generating cases
-  `TauCeti.LaurentTriangulatedK0.T_one_smul_of` and
-  `TauCeti.LaurentTriangulatedK0.T_neg_one_smul_of`.
-* `TauCeti.LaurentTriangulatedK0.of_distTriang` and `TauCeti.LaurentTriangulatedK0.of_shift`: the
-  triangle relation and the sign of the suspension.
-* `TauCeti.LaurentTriangulatedK0.lift`: the universal property over the Laurent coefficient
+* {forward}`TauCeti.LaurentTriangulatedK0.T_smul`: $`q^n \cdot [M] = [M\{n\}]`, with its generating
+  cases {forward}`TauCeti.LaurentTriangulatedK0.T_one_smul_of` and
+  {forward}`TauCeti.LaurentTriangulatedK0.T_neg_one_smul_of`.
+* {forward}`TauCeti.LaurentTriangulatedK0.of_distTriang` and
+  {forward}`TauCeti.LaurentTriangulatedK0.of_shift`: the triangle relation and the sign of the
+  suspension.
+* {forward}`TauCeti.LaurentTriangulatedK0.lift`: the universal property over the Laurent coefficient
   ring.
-* `TauCeti.LaurentTriangulatedK0.hom_ext`: a `ℤ[q,q⁻¹]`-linear map out of graded triangulated `K₀`
-  is determined by its values on object classes.
-* `TauCeti.LaurentTriangulatedK0.mk_of_shift_functor_obj`: after specializing at `q = ε`, the
-  class of `M{1}` is `ε` times the class of `M`.
-* `TauCeti.LaurentTriangulatedK0.T_one_smul_of_iso_shiftFunctor`: a grading shift isomorphic to
-  the suspension makes `q` act by `-1`.
+* {forward}`TauCeti.LaurentTriangulatedK0.hom_ext`: a $`\mathbb{Z}[q,q^{-1}]`-linear map out of
+  graded triangulated $`K_0` is determined by its values on object classes.
+* {forward}`TauCeti.LaurentTriangulatedK0.mk_of_shift_functor_obj`: after specializing at
+  $`q = \varepsilon`, the class of $`M\{1\}` is $`\varepsilon` times the class of $`M`.
+* {forward}`TauCeti.LaurentTriangulatedK0.T_one_smul_of_iso_shiftFunctor`: a grading shift
+  isomorphic to the suspension makes $`q` act by $`-1`.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* 185 (2022), Section 2.2, Definition 2.3, where graded `K₀` is a
-  `ℤ[q,q⁻¹]`-module with `[M{1}] = q[M]`.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Exercise II.9.15, for triangulated `K₀`.
+  Combinatorial Theory, Series A* 185 (2022), Section 2.2, Definition 2.3, where graded $`K_0` is a
+  $`\mathbb{Z}[q,q^{-1}]`-module with $`[M\{1\}] = q[M]`.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Exercise II.9.15, for triangulated $`K_0`.
 -/
 
 public section
@@ -84,10 +95,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [EssentiallySmall.{w} C]
 
 variable (C) in
-/-- **Graded triangulated `K₀` over the Laurent coefficient ring.**  The underlying group is the
-triangulated Grothendieck group of `C`, and the Laurent variable `q` acts by the automorphism
-`[M] ↦ [M{1}]` induced by the grading shift `e`.  Use
-`TauCeti.LaurentTriangulatedK0.ofTriangulatedK0` to move between the two views. -/
+/-- *Graded triangulated $`K_0` over the Laurent coefficient ring.*  The underlying group is the
+triangulated Grothendieck group of {lean}`C`, and the Laurent variable $`q` acts by the automorphism
+$`[M] \mapsto [M\{1\}]` induced by the grading shift {lean}`e`.  Use
+{forward}`TauCeti.LaurentTriangulatedK0.ofTriangulatedK0` to move between the two views. -/
 abbrev LaurentTriangulatedK0 (e : C ≌ C) [e.functor.CommShift ℤ] [e.functor.IsTriangulated] :=
   LaurentAEval (TriangulatedK0.mapEquiv e)
 
@@ -95,13 +106,13 @@ namespace LaurentTriangulatedK0
 
 variable (e : C ≌ C) [e.functor.CommShift ℤ] [e.functor.IsTriangulated]
 
-/-- **Graded triangulated `K₀` is triangulated `K₀`.**  Moving a class across this equivalence
+/-- *Graded triangulated $`K_0` is triangulated $`K_0`.*  Moving a class across this equivalence
 changes nothing but which module structure is in scope. -/
 noncomputable abbrev ofTriangulatedK0 : TriangulatedK0 C ≃+ LaurentTriangulatedK0 C e :=
   LaurentAEval.of (TriangulatedK0.mapEquiv e)
 
-/-- **`qⁿ · [M] = [M{n}]`**: the Laurent variable acts on graded triangulated `K₀` by the grading
-shift, and its `n`-th power by the `n`-fold shift. -/
+/-- *$`q^n \cdot [M] = [M\{n\}]`*: the Laurent variable acts on graded triangulated $`K_0` by the
+grading shift, and its {lean}`n`-th power by the {lean}`n`-fold shift. -/
 -- Not `@[simp]`: `TauCeti.LaurentAEval.T_smul_of` and `TauCeti.TriangulatedK0.shiftZPow_apply`
 -- already normalize both sides.
 theorem T_smul (n : ℤ) (x : TriangulatedK0 C) :
@@ -109,7 +120,7 @@ theorem T_smul (n : ℤ) (x : TriangulatedK0 C) :
       ofTriangulatedK0 e (TriangulatedK0.shiftZPow e n x) := by
   rw [LaurentAEval.T_smul_of, TriangulatedK0.shiftZPow_apply]
 
-/-- The class `[M]` of an object in graded triangulated `K₀`. -/
+/-- The class $`[M]` of an object in graded triangulated $`K_0`. -/
 noncomputable def of (X : C) : LaurentTriangulatedK0 C e :=
   ofTriangulatedK0 e (TriangulatedK0.of X)
 
@@ -121,7 +132,7 @@ lemma ofTriangulatedK0_of (X : C) : ofTriangulatedK0 e (TriangulatedK0.of X) = o
 theorem of_congr {X Y : C} (i : X ≅ Y) : of e X = of e Y := by
   rw [← ofTriangulatedK0_of, ← ofTriangulatedK0_of, TriangulatedK0.of_congr i]
 
-/-- **The defining relation of graded triangulated `K₀`**: the class of the middle term of a
+/-- *The defining relation of graded triangulated $`K_0`*: the class of the middle term of a
 distinguished triangle is the sum of the classes of its outer terms. -/
 theorem of_distTriang {T : Triangle C} (hT : T ∈ distTriang C) :
     of e T.obj₂ = of e T.obj₁ + of e T.obj₃ := by
@@ -144,27 +155,27 @@ theorem of_biprod (X Y : C) : of e (X ⊞ Y) = of e X + of e Y := by
   rw [← ofTriangulatedK0_of, TriangulatedK0.of_biprod, map_add, ofTriangulatedK0_of,
     ofTriangulatedK0_of]
 
-/-- **The suspension acts by a sign**, `[M⟦n⟧] = (-1)ⁿ [M]`, independently of the Laurent action of
+/-- *The suspension acts by a sign*, $`[M[n]] = (-1)^n [M]`, independently of the Laurent action of
 the grading shift. -/
 @[simp]
 theorem of_shift (n : ℤ) (X : C) : of e (X⟦n⟧) = (n.negOnePow : ℤ) • of e X := by
   rw [← ofTriangulatedK0_of, TriangulatedK0.of_shift, map_zsmul, ofTriangulatedK0_of]
 
-/-- **`q · [M] = [M{1}]`.** -/
+/-- *$`q \cdot [M] = [M\{1\}]`.* -/
 @[simp]
 theorem T_one_smul_of (X : C) :
     (T 1 : LaurentPolynomial ℤ) • of e X = of e (e.functor.obj X) := by
   rw [← ofTriangulatedK0_of, LaurentAEval.T_one_smul_of, TriangulatedK0.mapEquiv_of,
     ofTriangulatedK0_of]
 
-/-- **`q⁻¹ · [M] = [M{-1}]`.** -/
+/-- *$`q^{-1} \cdot [M] = [M\{-1\}]`.* -/
 @[simp]
 theorem T_neg_one_smul_of (X : C) :
     (T (-1) : LaurentPolynomial ℤ) • of e X = of e (e.inverse.obj X) := by
   rw [← ofTriangulatedK0_of, LaurentAEval.T_neg_one_smul_of, TriangulatedK0.mapEquiv_symm_of,
     ofTriangulatedK0_of]
 
-/-- **A grading shift isomorphic to the suspension makes `q` act by `-1`.** -/
+/-- *A grading shift isomorphic to the suspension makes $`q` act by $`-1`.* -/
 theorem T_one_smul_of_iso_shiftFunctor (h : e.functor ≅ shiftFunctor C (1 : ℤ))
     (x : LaurentTriangulatedK0 C e) : (T 1 : LaurentPolynomial ℤ) • x = -x := by
   obtain ⟨z, rfl⟩ := (ofTriangulatedK0 e).surjective x
@@ -173,8 +184,8 @@ theorem T_one_smul_of_iso_shiftFunctor (h : e.functor ≅ shiftFunctor C (1 : �
 variable {e}
 variable {N : Type*} [AddCommGroup N] [Module (LaurentPolynomial ℤ) N]
 
-/-- **A `ℤ[q,q⁻¹]`-linear map out of graded triangulated `K₀` is determined by its values on
-object classes.** -/
+/-- *A $`\mathbb{Z}[q,q^{-1}]`-linear map out of graded triangulated $`K_0` is determined by its
+values on object classes.* -/
 @[ext]
 theorem hom_ext {f g : LaurentTriangulatedK0 C e →ₗ[LaurentPolynomial ℤ] N}
     (h : ∀ X : C, f (of e X) = g (of e X)) : f = g :=
@@ -183,7 +194,8 @@ theorem hom_ext {f g : LaurentTriangulatedK0 C e →ₗ[LaurentPolynomial ℤ] N
 section UniversalProperty
 
 variable (e) in
-/-- The `ℤ[q,q⁻¹]`-linear map underlying `TauCeti.LaurentTriangulatedK0.lift`. -/
+/-- The $`\mathbb{Z}[q,q^{-1}]`-linear map underlying {forward}`TauCeti.LaurentTriangulatedK0.lift`.
+-/
 private noncomputable def liftAux (a : TriangulatedK0.ShiftInvariant C e (laurentTAut ℤ N)) :
     LaurentTriangulatedK0 C e →ₗ[LaurentPolynomial ℤ] N :=
   LaurentAEval.lift a.lift fun x => by simpa using a.lift_mapEquiv x
@@ -193,10 +205,10 @@ private noncomputable def liftAux (a : TriangulatedK0.ShiftInvariant C e (lauren
   (LaurentAEval.lift_of _ _ (TriangulatedK0.of X)).trans (a.lift_of X)
 
 variable (e) in
-/-- **The universal property of graded triangulated `K₀` over the Laurent coefficient ring.**  For
-a `ℤ[q,q⁻¹]`-module `N`, the `ℤ[q,q⁻¹]`-linear maps out of `LaurentTriangulatedK0 C e` correspond
-bijectively to the triangle-additive invariants whose value on `M{1}` is `q` times the value
-on `M`. -/
+/-- *The universal property of graded triangulated $`K_0` over the Laurent coefficient ring.* For a
+$`\mathbb{Z}[q,q^{-1}]`-module {lean}`N`, the $`\mathbb{Z}[q,q^{-1}]`-linear maps out of
+{lean}`LaurentTriangulatedK0 C e` correspond bijectively to the triangle-additive invariants whose
+value on $`M\{1\}` is $`q` times the value on $`M`. -/
 noncomputable def lift :
     TriangulatedK0.ShiftInvariant C e (laurentTAut ℤ N) ≃
       (LaurentTriangulatedK0 C e →ₗ[LaurentPolynomial ℤ] N) where
@@ -229,9 +241,10 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasS
   {e' : D ≌ D} [e'.functor.CommShift ℤ] [e'.functor.IsTriangulated]
   {F : C ⥤ D} [F.CommShift ℤ] [F.IsTriangulated]
 
-/-- **A triangulated functor commuting with the grading shifts induces a `ℤ[q,q⁻¹]`-linear map**
-of graded triangulated Grothendieck groups.  The underlying homomorphism is
-`TauCeti.TriangulatedK0.map F`; the commutation isomorphism is what makes it `q`-linear. -/
+/-- *A triangulated functor commuting with the grading shifts induces a
+$`\mathbb{Z}[q,q^{-1}]`-linear map* of graded triangulated Grothendieck groups. The underlying
+homomorphism is {lean}`TauCeti.TriangulatedK0.map F`; the commutation isomorphism is what makes it
+$`q`-linear. -/
 noncomputable def map (comm : e.functor ⋙ F ≅ F ⋙ e'.functor) :
     LaurentTriangulatedK0 C e →ₗ[LaurentPolynomial ℤ] LaurentTriangulatedK0 D e' :=
   LaurentAEval.lift ((ofTriangulatedK0 e').toAddMonoidHom.comp (TriangulatedK0.map F)) fun x => by
@@ -250,15 +263,16 @@ lemma map_of (comm : e.functor ⋙ F ≅ F ⋙ e'.functor) (X : C) :
   rw [← ofTriangulatedK0_of, map_ofTriangulatedK0, TriangulatedK0.map_of, ofTriangulatedK0_of]
 
 variable (e) in
-/-- **The identity functor induces the identity map** of graded triangulated Grothendieck
+/-- *The identity functor induces the identity map* of graded triangulated Grothendieck
 groups. -/
 @[simp]
 theorem map_id (comm : e.functor ⋙ 𝟭 C ≅ 𝟭 C ⋙ e.functor) : map comm = LinearMap.id :=
   hom_ext fun X => by simp
 
-/-- **`TauCeti.LaurentTriangulatedK0.map` is functorial**: a composite of triangulated functors
-commuting with the grading shifts induces the composite `ℤ[q,q⁻¹]`-linear map.  The induced map
-does not depend on the commutation isomorphism, so any one for the composite may be used. -/
+/-- *{name}`TauCeti.LaurentTriangulatedK0.map` is functorial*: a composite of triangulated functors
+commuting with the grading shifts induces the composite $`\mathbb{Z}[q,q^{-1}]`-linear map. The
+induced map does not depend on the commutation isomorphism, so any one for the composite may be
+used. -/
 theorem map_comp {K : Type u''} [Category.{v''} K] [Preadditive K] [HasZeroObject K]
     [HasShift K ℤ] [∀ n : ℤ, (shiftFunctor K n).Additive] [Pretriangulated K]
     [EssentiallySmall.{w''} K] {e'' : K ≌ K} [e''.functor.CommShift ℤ]
@@ -268,7 +282,7 @@ theorem map_comp {K : Type u''} [Category.{v''} K] [Preadditive K] [HasZeroObjec
     map comm'' = (map comm').comp (map comm) :=
   hom_ext fun X => by simp
 
-/-- **The induced map does not depend on the commutation isomorphism.** -/
+/-- *The induced map does not depend on the commutation isomorphism.* -/
 theorem map_congr (comm comm' : e.functor ⋙ F ≅ F ⋙ e'.functor) : map comm = map comm' :=
   hom_ext fun X => by simp
 
@@ -281,10 +295,10 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasS
   {e' : D ≌ D} [e'.functor.CommShift ℤ] [e'.functor.IsTriangulated]
   (E : C ≌ D) [E.functor.CommShift ℤ] [E.functor.IsTriangulated]
 
-/-- **A triangulated equivalence commuting with the grading shifts induces an isomorphism of
-`ℤ[q,q⁻¹]`-modules.**  Graded triangulated `K₀` over the Laurent coefficient ring is therefore an
-invariant of the graded triangulated category.  The underlying additive isomorphism is
-`TauCeti.TriangulatedK0.mapEquiv E`. -/
+/-- *A triangulated equivalence commuting with the grading shifts induces an isomorphism of
+$`\mathbb{Z}[q,q^{-1}]`-modules.* Graded triangulated $`K_0` over the Laurent coefficient ring is
+therefore an invariant of the graded triangulated category. The underlying additive isomorphism is
+{lean}`TauCeti.TriangulatedK0.mapEquiv E`. -/
 noncomputable def mapEquiv (comm : e.functor ⋙ E.functor ≅ E.functor ⋙ e'.functor) :
     LaurentTriangulatedK0 C e ≃ₗ[LaurentPolynomial ℤ] LaurentTriangulatedK0 D e' :=
   ((ofTriangulatedK0 e).symm.trans
@@ -316,9 +330,9 @@ section Specialization
 
 variable (ε : ℤˣ)
 
-/-- **The shift/sign formula of specialized graded triangulated `K₀`.**  After specializing at
-`q = ε`, the class of `M{1}` is `ε` times the class of `M`: at `q = -1` a shift changes the sign
-of a class, and at `q = 1` it does not change the class. -/
+/-- *The shift/sign formula of specialized graded triangulated $`K_0`.* After specializing at
+$`q = \varepsilon`, the class of $`M\{1\}` is {lean}`ε` times the class of $`M`: at $`q = -1` a
+shift changes the sign of a class, and at $`q = 1` it does not change the class. -/
 @[simp]
 theorem mk_of_shift_functor_obj (X : C) :
     LaurentSpecialization.mk ε (of e (e.functor.obj X)) =
@@ -333,10 +347,10 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasS
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [EssentiallySmall.{w'} D]
   {F : C ⥤ D} [F.CommShift ℤ] [F.IsTriangulated]
 
-/-- **Forgetting the grading, through the specialization at `q = 1`.**  A triangulated functor `F`
-into an ungraded pretriangulated category with `{1} ⋙ F ≅ F` induces a map from graded
-triangulated `K₀`, specialized at `q = 1`, to triangulated `K₀` of the target, sending the
-specialized class of `M` to the class of `F M`.  It is not an isomorphism in general. -/
+/-- *Forgetting the grading, through the specialization at $`q = 1`.* A triangulated functor
+{lean}`F` into an ungraded pretriangulated category with $`\{1\} \ggg F \cong F` induces a map from
+graded triangulated $`K_0`, specialized at $`q = 1`, to triangulated $`K_0` of the target, sending
+the specialized class of $`M` to the class of $`F(M)`. It is not an isomorphism in general. -/
 noncomputable def forgetGrading (comm : e.functor ⋙ F ≅ F) :
     LaurentSpecialization (1 : ℤˣ) (LaurentTriangulatedK0 C e) →ₗ[ℤ] TriangulatedK0 D :=
   LaurentSpecialization.lift 1
@@ -345,15 +359,15 @@ noncomputable def forgetGrading (comm : e.functor ⋙ F ≅ F) :
         obtain ⟨z, rfl⟩ := (ofTriangulatedK0 e).surjective x
         simp [TriangulatedK0.map_shiftEquiv_of_commShift comm]
 
-/-- **The forgetful map factors the map induced by `F` through the specialization at
-`q = 1`.** -/
+/-- *The forgetful map factors the map induced by {lean}`F` through the specialization at
+$`q = 1`.* -/
 @[simp]
 theorem forgetGrading_mk_ofTriangulatedK0 (comm : e.functor ⋙ F ≅ F) (x : TriangulatedK0 C) :
     forgetGrading comm (LaurentSpecialization.mk 1 (ofTriangulatedK0 e x)) =
       TriangulatedK0.map F x := by
   simp [forgetGrading]
 
-/-- Forgetting the grading sends the specialized class of `M` to the class of `F M`. -/
+/-- Forgetting the grading sends the specialized class of $`M` to the class of $`F(M)`. -/
 @[simp]
 theorem forgetGrading_mk_of (comm : e.functor ⋙ F ≅ F) (X : C) :
     forgetGrading comm (LaurentSpecialization.mk 1 (of e X)) = TriangulatedK0.of (F.obj X) := by

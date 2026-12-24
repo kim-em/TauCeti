@@ -8,27 +8,29 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Stabilizer.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+
 /-!
 # The relation defined by an orbit morphism
 
-For an internal group action and a global point `x`, let `H` be its scheme-theoretic
-stabilizer. The morphism `(g, h) ↦ (g, gh)` identifies `G × H` with `G ×_X G`, the
-kernel pair of the orbit morphism. Its inverse is `(g, g') ↦ (g, g⁻¹g')`.
-Thus the relation defined by the orbit morphism is right multiplication by the
-stabilizer, on arbitrary test objects, including nonreduced schemes.
+For an internal group action and a global point $`x`, let $`H` be its scheme-theoretic stabilizer.
+The morphism $`(g, h) \mapsto (g, gh)` identifies $`G \times H` with $`G \times_X G`, the kernel
+pair of the orbit morphism. Its inverse is $`(g, g') \mapsto (g, g^{-1}g')`. Thus the relation
+defined by the orbit morphism is right multiplication by the stabilizer, on arbitrary test objects,
+including nonreduced schemes.
 
 The result holds in any cartesian monoidal category with the stabilizer pullback.
 It does not require the orbit morphism to be an epimorphism or a quotient to exist.
 For scheme actions this provides the relation used in identifying a represented
-orbit with the homogeneous space of left stabilizer cosets `G ⧸ H`.
+orbit with the homogeneous space of left stabilizer cosets $`G / H`.
 
 The proof uses the same pullback-cone construction as
-`TauCeti.isPullback_mul_of_isPullback_one`, for group homomorphisms; here the
-orbit morphism need not be a group homomorphism.
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Grp.KernelPair")}`TauCeti.isPullback_mul_of_isPullback_one`,
+for group homomorphisms; here the orbit morphism need not be a group homomorphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 7, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 7, orbits and homogeneous spaces.
 -/
 
 public noncomputable section
@@ -46,7 +48,7 @@ namespace stabilizer
 
 variable [HasPullback (orbitMap G x) x]
 
-/-- Right multiplication of `G` by the stabilizer of `x`, as an internal morphism. -/
+/-- Right multiplication of {lean}`G` by the stabilizer of {lean}`x`, as an internal morphism. -/
 def rightMul : G ⊗ stabilizer G x ⟶ G :=
   fst _ _ * (snd _ _ ≫ incl G x)
 
@@ -71,7 +73,7 @@ theorem rightMul_orbitMap :
   rw [h, ← comp_orbitMap]
 
 /-- The kernel pair of an orbit morphism is the relation of right multiplication by
-the stabilizer: its projections are `(g,h) ↦ g` and `(g,h) ↦ gh`. -/
+the stabilizer: its projections are $`(g,h) \mapsto g` and $`(g,h) \mapsto gh`. -/
 theorem isPullback_rightMul :
     IsPullback (fst G (stabilizer G x)) (rightMul G x) (orbitMap G x) (orbitMap G x) := by
   refine IsPullback.of_isLimit' ⟨(rightMul_orbitMap G x).symm⟩ ?_
@@ -96,7 +98,7 @@ theorem isPullback_rightMul :
 variable [HasPullback (orbitMap G x) (orbitMap G x)]
 
 /-- The actual isomorphism from the product with the stabilizer to the fibre product
-of the orbit morphism with itself, sending `(g,h)` to `(g,gh)`. -/
+of the orbit morphism with itself, sending $`(g,h)` to $`(g,gh)`. -/
 def kernelPairIso :
     G ⊗ stabilizer G x ≅ pullback (orbitMap G x) (orbitMap G x) :=
   (isPullback_rightMul G x).isoPullback
@@ -116,7 +118,7 @@ theorem kernelPairIso_inv_fst :
     (kernelPairIso G x).inv ≫ fst G (stabilizer G x) = pullback.fst _ _ :=
   (isPullback_rightMul G x).isoPullback_inv_fst
 
-/-- The stabilizer coordinate of the inverse is the quotient `g⁻¹g'`, in that order. -/
+/-- The stabilizer coordinate of the inverse is the quotient $`g^{-1}g'`, in that order. -/
 @[reassoc (attr := simp)]
 theorem kernelPairIso_inv_snd_incl :
     (kernelPairIso G x).inv ≫ snd G (stabilizer G x) ≫ incl G x =

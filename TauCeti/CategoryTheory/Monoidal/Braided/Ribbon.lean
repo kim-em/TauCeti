@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Braided.Balanced.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
 
+set_option doc.verso true
+
 /-!
 # Ribbon categories
 
@@ -21,7 +23,7 @@ makes the associated pivotal structure spherical.
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937), §2.1
   and Appendix A.2
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.10
 -/
 
 public section
@@ -32,7 +34,7 @@ universe v u
 
 namespace TauCeti
 
-/-- A balanced rigid category is *ribbon* when the twist of the right dual is the right
+/-- A balanced rigid category is _ribbon_ when the twist of the right dual is the right
 adjoint mate of the twist. This property refers to the specified balanced structure. -/
 class RibbonCategory (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
     [RigidCategory C] [BalancedCategory C] : Prop where

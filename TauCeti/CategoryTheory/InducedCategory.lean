@@ -7,36 +7,40 @@ module
 
 public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.InducedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Retracting a category onto an induced category
 
-Let `F : S → C` be a map to the objects of a category `C`, and suppose that every object `x` of
-`C` comes with an isomorphism `e x : x ≅ F (r x)` to an object in the image of `F`. Conjugating
-by these isomorphisms defines the functor `TauCeti.InducedCategory.retraction F r e` from `C` to
-the induced category `InducedCategory C F`, sending `x` to `r x`. When the chosen isomorphisms
-are identities on the image of `F`, it is a strict retraction of the inclusion
-`inducedFunctor F`.
+Let $`F : S \to C` be a map to the objects of a category $`C`, and suppose that every object $`x` of
+$`C` comes with an isomorphism $`e(x) : x \cong F(r(x))` to an object in the image of $`F`.
+Conjugating by these isomorphisms defines the functor {forward}`TauCeti.InducedCategory.retraction`
+applied to $`F`, $`r` and $`e` from $`C` to the induced category
+{name (full := CategoryTheory.InducedCategory)}`InducedCategory` of $`C` along $`F`, sending $`x` to
+$`r(x)`. When the chosen isomorphisms are identities on the image of $`F`, it is a strict retraction
+of the inclusion $`\operatorname{inducedFunctor}(F)`.
 
-Under the same hypothesis the inclusion `inducedFunctor F` is an equivalence, but an inverse
-chosen by the equivalence machinery is not under control. Choosing the isomorphisms by hand
-allows retractions of several categories to commute strictly with given functors between them,
+Under the same hypothesis the inclusion $`\operatorname{inducedFunctor}(F)` is an equivalence, but
+an inverse chosen by the equivalence machinery is not under control. Choosing the isomorphisms by
+hand allows retractions of several categories to commute strictly with given functors between them,
 which is what strict colimit arguments in the category of groupoids require. This is how a
-fundamental groupoid is retracted onto its full subgroupoid on a set of basepoints,
-compatibly with the fundamental groupoids of subspaces.
+fundamental groupoid is retracted onto its full subgroupoid on a set of basepoints, compatibly with
+the fundamental groupoids of subspaces.
 
 ## Main declarations
 
-* `TauCeti.InducedCategory.comp_eqToHom_eq_eqToHom_comp_iff`: characterization of equality up to
-  object-equality transports in an induced category via underlying morphisms.
-* `TauCeti.InducedCategory.retraction`: the functor `C ⥤ InducedCategory C F` given by
-  conjugation by the chosen isomorphisms.
-* `TauCeti.InducedCategory.inducedFunctor_comp_retraction`: it is a retraction of the inclusion
-  when the chosen isomorphisms are identities on the image of `F`.
+* {forward}`TauCeti.InducedCategory.comp_eqToHom_eq_eqToHom_comp_iff`: characterization of equality
+  up to object-equality transports in an induced category via underlying morphisms.
+* {forward}`TauCeti.InducedCategory.retraction`: the functor from $`C` to
+  $`\operatorname{InducedCategory}(C, F)` given by conjugation by the chosen isomorphisms.
+* {forward}`TauCeti.InducedCategory.inducedFunctor_comp_retraction`: it is a retraction of the
+  inclusion when the chosen isomorphisms are identities on the image of $`F`.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7.
 -/
 
 public section
@@ -57,8 +61,9 @@ theorem comp_eqToHom_eq_eqToHom_comp_iff {C D : Type*} [Category* D] {G : C → 
 
 variable {C : Type*} [Category C] {S : Type*} (F : S → C) (r : C → S) (e : ∀ x, x ≅ F (r x))
 
-/-- Conjugation by chosen isomorphisms `e x : x ≅ F (r x)`, as a functor from `C` to the induced
-category on `F`: it sends `x` to `r x` and `f : x ⟶ y` to `(e x).inv ≫ f ≫ (e y).hom`. -/
+/-- Conjugation by chosen isomorphisms $`e(x) : x \cong F(r(x))`, as a functor from {lean}`C` to the
+induced category on {lean}`F`: it sends $`x` to $`r(x)` and $`f : x \longrightarrow y` to
+$`e(y) \circ f \circ e(x)^{-1}`. -/
 @[expose]
 def retraction : C ⥤ InducedCategory C F where
   obj := r
@@ -75,7 +80,7 @@ theorem retraction_map_hom {x y : C} (f : x ⟶ y) :
     ((retraction F r e).map f).hom = (e x).inv ≫ f ≫ (e y).hom :=
   (rfl)
 
-/-- If the chosen isomorphisms are identities on the image of `F`, the retraction restricts to
+/-- If the chosen isomorphisms are identities on the image of {lean}`F`, the retraction restricts to
 the identity of the induced category. -/
 theorem inducedFunctor_comp_retraction (hr : ∀ s, r (F s) = s)
     (he : ∀ s, (e (F s)).hom = eqToHom (congrArg F (hr s)).symm) :

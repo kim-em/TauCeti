@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Linear.UniversalConstruction.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Trace
 
+set_option doc.verso true
+
 /-!
 # Cyclic traces and negligible morphisms
 
@@ -21,8 +23,8 @@ allows closure operations to be used before a pivotal structure has been constru
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, §4.7.
-* H. Goertz, L. Marino and P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, §4.7.
+* H. Goertz, L. Marino and P. Wedrich, _Monoidal 2-categories from foam evaluation_,
   arXiv:2602.11120v1, Lemmas 3.18–3.19.
 -/
 

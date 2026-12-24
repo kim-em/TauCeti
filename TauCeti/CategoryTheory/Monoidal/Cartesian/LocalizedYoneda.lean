@@ -11,58 +11,68 @@ public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.Flat.Basic
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localized Yoneda presheaves of commutative group objects
 
-Let `C` be a braided cartesian monoidal category and `D` a commutative ring. For a commutative
-group object `G` of `C`, the `T`-valued points `T ⟶ G.X` form an abelian group under the pointwise
-group law, and precomposition makes them a presheaf of abelian groups on `C`. Tensoring with `D`
-over `ℤ` gives the *localized Yoneda presheaf*
-`T ↦ D ⊗[ℤ] (T ⟶ G.X)`, a presheaf of `D`-modules on `C`
-(`CategoryTheory.CommGrp.localizedYoneda`). No topology and no sheafification enter.
+Let $`C` be a braided cartesian monoidal category and $`D` a commutative ring. For a commutative
+group object $`G` of $`C`, the $`T`-valued points morphisms from $`T` to the underlying object of
+$`G` form an abelian group under the pointwise group law, and precomposition makes them a presheaf
+of abelian groups on $`C`. Tensoring with $`D` over $`\mathbb{Z}` gives the _localized Yoneda
+presheaf_ $`T \mapsto D \otimes_{\mathbb{Z}} \operatorname{Hom}(T, G)`, a presheaf of $`D`-modules
+on $`C` ({forward}`CategoryTheory.CommGrp.localizedYoneda`). No topology and no sheafification
+enter.
 
-A homomorphism `φ : G ⟶ H` acts on these presheaves by postcomposition, so every element of
-`D ⊗[ℤ] (G ⟶ H)` gives a `D`-linear natural transformation between the localized Yoneda presheaves
-(`CategoryTheory.CommGrp.yonedaComparison`). When `D` is flat over `ℤ`, for instance a localization
-`ℤ ⊆ D ⊆ ℚ` or `ℚ` itself, this comparison is bijective
-(`CategoryTheory.CommGrp.yonedaComparisonEquiv`): natural `D`-linear transformations are exactly
-the homomorphisms with coefficients in `D`. For `D = ℤ` this is the Yoneda description of
-homomorphisms of group objects (Mathlib's `CategoryTheory.yonedaGrpFullyFaithful`).
+A homomorphism $`\varphi : G \longrightarrow H` acts on these presheaves by postcomposition, so
+every element of $`D \otimes_{\mathbb{Z}} (G \longrightarrow H)` gives a $`D`-linear natural
+transformation between the localized Yoneda presheaves
+({forward}`CategoryTheory.CommGrp.yonedaComparison`). When $`D` is flat over $`\mathbb{Z}`, for
+instance a localization $`\mathbb{Z} \subseteq D \subseteq \mathbb{Q}` or $`\mathbb{Q}` itself, this
+comparison is bijective ({forward}`CategoryTheory.CommGrp.yonedaComparisonEquiv`): natural
+$`D`-linear transformations are exactly the homomorphisms with coefficients in $`D`. For
+$`D = \mathbb{Z}` this is the Yoneda description of homomorphisms of group objects (Mathlib's
+{name}`CategoryTheory.yonedaGrpFullyFaithful`).
 
-For commutative group schemes over a base `S`, that is `C = Over S`, and in particular for abelian
-schemes and abelian varieties, for flat `D` the comparison identifies `D ⊗[ℤ] Hom_S(A, B)` with
-the natural transformations between the presheaves `T ↦ D ⊗[ℤ] A(T)` on all `S`-schemes. When `D`
-is a localization of `ℤ` (such as `ℤ_(p)` or `ℚ`), `D ⊗[ℤ] Hom_S(A, B)` is the group of
-homomorphisms up to `D`-isogeny; for other flat `D` it is only the group of homomorphisms with
-coefficients in `D`. Over a field, Tau Ceti's
-`TauCeti.AlgebraicGeometry.AbelianVariety.CoefficientHom D A B` is this group of homomorphisms with
-coefficients.
+For commutative group schemes over a base $`S`, that is $`C = \operatorname{Over}(S)`, and in
+particular for abelian schemes and abelian varieties, for flat $`D` the comparison identifies
+$`D \otimes_{\mathbb{Z}} \operatorname{Hom}_S(A, B)` with the natural transformations between the
+presheaves $`T \mapsto D \otimes_{\mathbb{Z}} A(T)` on all $`S`-schemes. When $`D` is a localization
+of $`\mathbb{Z}` (such as $`\mathbb{Z}_p` or $`\mathbb{Q}`),
+$`D \otimes_{\mathbb{Z}} \operatorname{Hom}_S(A, B)` is the group of homomorphisms up to
+$`D`-isogeny; for other flat $`D` it is only the group of homomorphisms with coefficients in $`D`.
+Over a field, Tau Ceti's $`\operatorname{CoefficientHom}(D, A, B)` is this group of homomorphisms
+with coefficients.
 
 ## Implementation notes
 
-A natural transformation is determined by its value on the universal point `1 ⊗ 𝟙 G.X`. The
-underlying morphisms of homomorphisms are the kernel of an explicit additive map
-(`CategoryTheory.CommGrp.exact_homPoints_mulDefect`), and flatness of `D` preserves this
+A natural transformation is determined by its value on the universal point
+$`1 \otimes \mathrm{id}_{G.X}`.
+The underlying morphisms of homomorphisms are the kernel of an explicit additive map
+({forward}`CategoryTheory.CommGrp.exact_homPoints_mulDefect`), and flatness of $`D` preserves this
 description after tensoring.
 
 ## Main definitions
 
-* `CategoryTheory.CommGrp.localizedYoneda D`: the functor `G ↦ (T ↦ D ⊗[ℤ] (T ⟶ G.X))` from
-  commutative group objects of `C` to presheaves of `D`-modules on `C`.
-* `CategoryTheory.CommGrp.yonedaComparison D G H`: the `D`-linear map from
-  `D ⊗[ℤ] (G ⟶ H)` to natural transformations of localized Yoneda presheaves.
+* {forward}`CategoryTheory.CommGrp.localizedYoneda` applied to $`D`: the functor
+  $`G \mapsto (T \mapsto D \otimes_{\mathbb{Z}} \operatorname{Hom}(T, G))` from commutative group
+  objects of $`C` to presheaves of $`D`-modules on $`C`.
+* {forward}`CategoryTheory.CommGrp.yonedaComparison` applied to $`D`, $`G` and $`H`: the $`D`-linear
+  map from $`D \otimes_{\mathbb{Z}} (G \longrightarrow H)` to natural transformations of localized
+  Yoneda presheaves.
 
 ## Main results
 
-* `CategoryTheory.CommGrp.yonedaComparison_bijective`: for `D` flat over `ℤ` the comparison is
-  bijective, and `CategoryTheory.CommGrp.yonedaComparisonEquiv` is the resulting linear
-  equivalence.
+* {forward}`CategoryTheory.CommGrp.yonedaComparison_bijective`: for $`D` flat over $`\mathbb{Z}` the
+  comparison is bijective, and {forward}`CategoryTheory.CommGrp.yonedaComparisonEquiv` is the
+  resulting linear equivalence.
 
 ## References
 
-* M. Kisin and G. Pappas, *Integral models of Shimura varieties with parahoric level structure*,
-  Publ. Math. IHÉS 128 (2018), §4.4.5, for abelian schemes up to `ℤ_(p)`-isogeny and their
+* M. Kisin and G. Pappas, _Integral models of Shimura varieties with parahoric level structure_,
+  Publ. Math. IHÉS 128 (2018), §4.4.5, for abelian schemes up to $`\mathbb{Z}_p`-isogeny and their
   description on points.
 -/
 
@@ -81,8 +91,8 @@ section Points
 
 variable (G H : CommGrp C)
 
-/-- Precomposition with `t : T' ⟶ T`, as an additive map from the `T`-valued points of a
-commutative group object `G` to its `T'`-valued points. -/
+/-- Precomposition with $`t : T' \longrightarrow T`, as an additive map from the {lean}`T`-valued
+points of a commutative group object {lean}`G` to its {lean}`T'`-valued points. -/
 noncomputable def pointsPrecomp {T T' : C} (t : T' ⟶ T) :
     Additive (T ⟶ G.X) →+ Additive (T' ⟶ G.X) :=
   MonoidHom.toAdditive ((yonedaMonObj G.X).map t.op).hom
@@ -93,8 +103,8 @@ theorem pointsPrecomp_apply {T T' : C} (t : T' ⟶ T) (f : Additive (T ⟶ G.X))
   (rfl)
 
 variable {G H} in
-/-- Postcomposition with a homomorphism `φ : G ⟶ H`, as an additive map from the `T`-valued
-points of `G` to those of `H`. -/
+/-- Postcomposition with a homomorphism $`\varphi : G \longrightarrow H`, as an additive map from
+the {lean}`T`-valued points of {lean}`G` to those of {lean}`H`. -/
 noncomputable def pointsPostcomp (φ : G ⟶ H) (T : C) :
     Additive (T ⟶ G.X) →+ Additive (T ⟶ H.X) :=
   MonoidHom.toAdditive (IsMonHom.monoidHom φ.hom.hom.hom T)
@@ -104,8 +114,8 @@ theorem pointsPostcomp_apply {φ : G ⟶ H} {T : C} (f : Additive (T ⟶ G.X)) :
     pointsPostcomp φ T f = .ofMul (f.toMul ≫ φ.hom.hom.hom) :=
   (rfl)
 
-/-- The underlying morphism `G.X ⟶ H.X` of a homomorphism of commutative group objects, as an
-additive map into the `G.X`-valued points of `H`. -/
+/-- The underlying morphism {lean}`G.X ⟶ H.X` of a homomorphism of commutative group objects, as an
+additive map into the {lean}`G.X`-valued points of {lean}`H`. -/
 noncomputable def homPoints : (G ⟶ H) →+ Additive (G.X ⟶ H.X) where
   toFun φ := .ofMul φ.hom.hom.hom
   map_zero' := congrArg Additive.ofMul zero_hom_hom_hom
@@ -118,10 +128,10 @@ theorem homPoints_apply (φ : G ⟶ H) : homPoints G H φ = .ofMul φ.hom.hom.ho
 theorem homPoints_injective : Function.Injective (homPoints G H) :=
   fun _ _ h ↦ hom_ext _ _ (Additive.ofMul.injective h)
 
-/-- The defect `f ↦ μ ≫ f - fst ≫ f - snd ≫ f` of a morphism `f : G.X ⟶ H.X` from being
-compatible with the group laws, as an additive map into the `G.X ⊗ G.X`-valued points of `H`.
-It vanishes exactly on the underlying morphisms of homomorphisms
-(`CategoryTheory.CommGrp.exact_homPoints_mulDefect`). -/
+/-- The defect $`f \mapsto \mu \gg f - \operatorname{fst} \gg f - \operatorname{snd} \gg f` of a
+morphism $`f` of type {lean}`G.X ⟶ H.X` from being compatible with the group laws, as an additive
+map into the {lean}`G.X ⊗ G.X`-valued points of {lean}`H`. It vanishes exactly on the underlying
+morphisms of homomorphisms ({forward}`CategoryTheory.CommGrp.exact_homPoints_mulDefect`). -/
 noncomputable def mulDefect : Additive (G.X ⟶ H.X) →+ Additive (G.X ⊗ G.X ⟶ H.X) :=
   pointsPrecomp H μ[G.X] - pointsPrecomp H (fst G.X G.X) - pointsPrecomp H (snd G.X G.X)
 
@@ -131,8 +141,8 @@ theorem mulDefect_apply (f : Additive (G.X ⟶ H.X)) :
       .ofMul (snd G.X G.X ≫ f.toMul) :=
   (rfl)
 
-/-- The homomorphisms `G ⟶ H` are exactly the morphisms `G.X ⟶ H.X` whose defect
-`μ ≫ f - fst ≫ f - snd ≫ f` vanishes. -/
+/-- The homomorphisms $`G \longrightarrow H` are exactly the morphisms {lean}`G.X ⟶ H.X` whose
+defect $`\mu \gg f - \operatorname{fst} \gg f - \operatorname{snd} \gg f` vanishes. -/
 theorem exact_homPoints_mulDefect : Function.Exact (homPoints G H) (mulDefect G H) := by
   intro f
   have key : mulDefect G H f = 0 ↔ IsMonHom f.toMul := by
@@ -147,9 +157,9 @@ end Points
 
 variable (D : Type w) [CommRing D]
 
-/-- The localized Yoneda functor, sending a commutative group object `G` to the presheaf of
-`D`-modules `T ↦ D ⊗[ℤ] (T ⟶ G.X)`, whose restriction maps are precomposition, and a homomorphism
-to postcomposition. -/
+/-- The localized Yoneda functor, sending a commutative group object $`G` to the presheaf of
+{lean}`D`-modules $`T \mapsto D \otimes_{\mathbb{Z}} \operatorname{Hom}(T, G)`, whose restriction
+maps are precomposition, and a homomorphism to postcomposition. -/
 -- Reducible so that the `D`-module structure of each value is reducibly that of
 -- `D ⊗[ℤ] (T ⟶ G.X)`: with a plain definition, scalar multiplication of pure tensors elaborates
 -- with instances that are not reducibly equal, and rewriting with `smul_tmul'` fails.
@@ -185,7 +195,8 @@ noncomputable abbrev localizedYoneda : CommGrp C ⥤ Cᵒᵖ ⥤ ModuleCat.{max 
 
 variable {D}
 
-/-- The localized Yoneda presheaf of `G` takes `T` to `D ⊗[ℤ] (T ⟶ G.X)`. -/
+/-- The localized Yoneda presheaf of {lean}`G` takes {lean}`T` to
+{lean}`D ⊗[ℤ] Additive (T.unop ⟶ G.X)`. -/
 @[simp]
 theorem localizedYoneda_obj_obj (G : CommGrp C) (T : Cᵒᵖ) :
     ((localizedYoneda D).obj G).obj T = ModuleCat.of D (D ⊗[ℤ] Additive (T.unop ⟶ G.X)) :=
@@ -227,8 +238,9 @@ instance : (localizedYoneda.{w} (C := C) D).Additive where
 
 variable (D)
 
-/-- The comparison between homomorphisms with coefficients in `D` and natural transformations of
-localized Yoneda presheaves: `d ⊗ φ` acts as `d` times postcomposition with `φ`. -/
+/-- The comparison between homomorphisms with coefficients in {lean}`D` and natural transformations
+of localized Yoneda presheaves: $`d \otimes \varphi` acts as $`d` times postcomposition with
+$`\varphi`. -/
 noncomputable def yonedaComparison (G H : CommGrp C) :
     D ⊗[ℤ] (G ⟶ H) →ₗ[D] ((localizedYoneda D).obj G ⟶ (localizedYoneda D).obj H) :=
   (localizedYoneda D).mapAddHom.toIntLinearMap.liftBaseChange D
@@ -246,7 +258,7 @@ section Comparison
 variable {G H : CommGrp C}
 
 variable (G H) in
-/-- Evaluation of a natural transformation at the universal point `𝟙 G.X`. -/
+/-- Evaluation of a natural transformation at the universal point {lean}`𝟙 G.X`. -/
 private noncomputable def evalId :
     ((localizedYoneda D).obj G ⟶ (localizedYoneda D).obj H) →ₗ[D]
       D ⊗[ℤ] Additive (G.X ⟶ H.X) where
@@ -290,8 +302,8 @@ theorem yonedaComparison_injective [Module.Flat ℤ D] :
   rw [evalId_yonedaComparison, evalId_yonedaComparison] at h'
   exact Module.Flat.lTensor_preserves_injective_linearMap _ (homPoints_injective G H) h'
 
-/-- Precomposition with `t` on the localized points of `H` is evaluation of a natural
-transformation at the point `t`. -/
+/-- Precomposition with {lean}`t` on the localized points of {lean}`H` is evaluation of a natural
+transformation at the point {lean}`t`. -/
 private theorem lTensor_pointsPrecomp_evalId
     (α : (localizedYoneda D).obj G ⟶ (localizedYoneda D).obj H) {T : C} (t : T ⟶ G.X) :
     (pointsPrecomp H t).toIntLinearMap.lTensor D (evalId G H α) =
@@ -319,14 +331,14 @@ theorem yonedaComparison_surjective [Module.Flat ℤ D] :
   rw [evalId_yonedaComparison]
   exact hy
 
-/-- For coefficients flat over `ℤ`, the comparison map is bijective. -/
+/-- For coefficients flat over $`\mathbb{Z}`, the comparison map is bijective. -/
 theorem yonedaComparison_bijective [Module.Flat ℤ D] :
     Function.Bijective (yonedaComparison D G H) :=
   ⟨yonedaComparison_injective, yonedaComparison_surjective⟩
 
 variable (D G H) in
-/-- For coefficients flat over `ℤ`, homomorphisms with coefficients in `D` are the `D`-linear
-natural transformations between localized Yoneda presheaves. -/
+/-- For coefficients flat over $`\mathbb{Z}`, homomorphisms with coefficients in {lean}`D` are the
+{lean}`D`-linear natural transformations between localized Yoneda presheaves. -/
 noncomputable def yonedaComparisonEquiv [Module.Flat ℤ D] :
     D ⊗[ℤ] (G ⟶ H) ≃ₗ[D] ((localizedYoneda D).obj G ⟶ (localizedYoneda D).obj H) :=
   .ofBijective (yonedaComparison D G H) yonedaComparison_bijective
@@ -336,8 +348,10 @@ theorem yonedaComparisonEquiv_apply [Module.Flat ℤ D] (y : D ⊗[ℤ] (G ⟶ H
     yonedaComparisonEquiv D G H y = yonedaComparison D G H y :=
   LinearEquiv.ofBijective_apply _ y
 
-/-- The inverse comparison: the element of `D ⊗[ℤ] (G ⟶ H)` corresponding to a natural
-transformation `α` has underlying morphisms the value of `α` at the universal point `1 ⊗ 𝟙 G.X`. -/
+/-- The inverse comparison: the element of $`D \otimes_{\mathbb{Z}} (G \longrightarrow H)`
+corresponding to a natural transformation {lean}`α` has underlying morphisms the value of {lean}`α`
+at the universal point $`1 \otimes \mathbb{1}`, with $`\mathbb{1}` the identity of the underlying
+object of $`G`. -/
 theorem baseChange_homPoints_yonedaComparisonEquiv_symm [Module.Flat ℤ D]
     (α : (localizedYoneda D).obj G ⟶ (localizedYoneda D).obj H) :
     (homPoints G H).toIntLinearMap.baseChange D ((yonedaComparisonEquiv D G H).symm α) =

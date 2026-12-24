@@ -10,82 +10,98 @@ public import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.Small
 public import TauCeti.CategoryTheory.Triangulated.Dense
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dense triangulated subcategories are classified by triangulated `K₀`
+# Dense triangulated subcategories are classified by triangulated $`K_0`
 
-Let `C` be an essentially small pretriangulated category. A triangulated subcategory `A` of `C`,
-closed under isomorphisms, is *dense* if every object of `C` is a retract (equivalently, by
-`CategoryTheory.Retract.exists_iso_biprod`, a direct summand) of an object of `A`; in Mathlib's
-language, `A.retractClosure = ⊤`. Thomason's theorem says that such subcategories are exactly the
-subgroups of triangulated `K₀`:
+Let $`C` be an essentially small pretriangulated category. A triangulated subcategory $`A` of $`C`,
+closed under isomorphisms, is _dense_ if every object of $`C` is a retract (equivalently, by
+{name}`CategoryTheory.Retract.exists_iso_biprod`, a direct summand) of an object of $`A`; in
+Mathlib's language, $`\operatorname{retractClosure}(A) = \top`. Thomason's theorem says that such
+subcategories are exactly the subgroups of triangulated $`K_0`:
 
-* an object `X` lies in `A` exactly when its class lies in the image of `K₀(A) → K₀(C)`;
-* the map `K₀(A) → K₀(C)` induced by the inclusion is injective;
-* conversely, for every subgroup `H` of `K₀(C)`, the objects whose classes lie in `H` form a dense
-  triangulated subcategory, closed under isomorphisms, whose `K₀` has image exactly `H`.
+* an object $`X` lies in $`A` exactly when its class lies in the image of $`K_0(A) \to K_0(C)`;
+* the map $`K_0(A) \to K_0(C)` induced by the inclusion is injective;
+* conversely, for every subgroup $`H` of $`K_0(C)`, the objects whose classes lie in $`H` form a
+  dense triangulated subcategory, closed under isomorphisms, whose $`K_0` has image exactly $`H`.
 
-Furthermore, the stable classes `TauCeti.StableClasses A` form an abelian group canonically
-isomorphic to `TriangulatedK0 C ⧸ (TriangulatedK0.map A.ι).range`
-(`TauCeti.StableClasses.equivQuotientK0`).
+Furthermore, the stable classes {forward}`TauCeti.StableClasses` of $`A` form an abelian group
+canonically isomorphic to the quotient of {name}`TauCeti.TriangulatedK0` of $`C` by the range of
+{name}`TauCeti.TriangulatedK0.map` along the inclusion {name}`CategoryTheory.ObjectProperty.ι` of
+$`A` ({forward}`TauCeti.StableClasses.equivQuotientK0`).
 
-Density cannot be dropped: for instance, in the bounded derived category of a field `k`, the zero
-subcategory is triangulated but not dense, and the nonzero object `k ⊕ k[1]` has class zero.
+Density cannot be dropped: for instance, in the bounded derived category of a field $`k`, the zero
+subcategory is triangulated but not dense, and the nonzero object $`k \oplus k[1]` has class zero.
 
 ## Implementation notes
 
-An equality of classes in `K₀(C)` is not by itself an isomorphism of objects, so membership in `A`
-cannot be read off directly from `K₀(C)`. Thomason passes instead through *stable* classes: two
-objects are identified when they become isomorphic after adding objects of `A`. On the one hand,
-when `A` is dense, `TauCeti.StableClasses A` is an abelian group receiving
-`TauCeti.StableClasses.fromK0 : TriangulatedK0 C →+ StableClasses A` with kernel
-`(TriangulatedK0.map A.ι).range` (`TauCeti.StableClasses.ker_fromK0`), which gives membership
-(`TauCeti.DenseClasses.membership_iff`) and the quotient identification
-`TauCeti.StableClasses.equivQuotientK0`. On the other hand, for injectivity of `K₀(A) → K₀(C)`,
-we record the stable class of `X` together with a correction in `K₀(A)`, in the abelian group
-`(SplitK0 C × K₀(A)) / {([B], -[B]) : B ∈ split K₀(A)}`. In this group:
+An equality of classes in $`K_0(C)` is not by itself an isomorphism of objects, so membership in
+$`A` cannot be read off directly from $`K_0(C)`. Thomason passes instead through _stable_ classes:
+two objects are identified when they become isomorphic after adding objects of $`A`. On the one
+hand, when $`A` is dense, {forward}`TauCeti.StableClasses` of $`A` is an abelian group receiving
+{forward}`TauCeti.StableClasses.fromK0`, an additive group homomorphism from
+{name}`TauCeti.TriangulatedK0` of $`C` to {forward}`TauCeti.StableClasses` of $`A` with kernel the
+range of {name}`TauCeti.TriangulatedK0.map` along the inclusion
+{name}`CategoryTheory.ObjectProperty.ι` of $`A` ({forward}`TauCeti.StableClasses.ker_fromK0`), which
+gives membership ({forward}`TauCeti.DenseClasses.membership_iff`) and the quotient identification
+{forward}`TauCeti.StableClasses.equivQuotientK0`. On the other hand, for injectivity of
+$`K_0(A) \to K_0(C)`, we record the stable class of $`X` together with a correction in $`K_0(A)`, in
+the abelian group
+$`(\operatorname{SplitK0}(C) \times K_0(A)) / \{([B], -[B]) : B \in \operatorname{split} K_0(A)\}`.
+In this group:
 
-* every object `X` has an inverse, since density provides `X'` with `X ⊞ X'` in `A`;
-* an element `(0, a)` vanishes only when `a = 0`, because split `K₀` of `A` injects into split
-  `K₀` of `C` (`TauCeti.SplitK0.map_ι_injective_of_retractClosure_eq_top`);
-* the stable class `X ↦ ([X], 0)` is additive on distinguished triangles. When the third vertex
-  of the triangle lies in `A`, adding a complement of the middle vertex produces a triangle with
-  all vertices in `A`, whose relation holds in `K₀(A)`; the general case reduces to this one by
-  adding a complement of the third vertex.
+* every object $`X` has an inverse, since density provides $`X'` with $`X \boxplus X'` in $`A`;
+* an element $`(0, a)` vanishes only when $`a = 0`, because split $`K_0` of $`A` injects into split
+  $`K_0` of $`C` ({name}`TauCeti.SplitK0.map_ι_injective_of_retractClosure_eq_top`);
+* the stable class $`X \mapsto ([X], 0)` is additive on distinguished triangles. When the third
+  vertex of the triangle lies in $`A`, adding a complement of the middle vertex produces a triangle
+  with all vertices in $`A`, whose relation holds in $`K_0(A)`; the general case reduces to this one
+  by adding a complement of the third vertex.
 
-The induced homomorphism out of `K₀(C)` restricts on `K₀(A)` to the injective map `a ↦ (0, a)`,
-which gives injectivity (`TauCeti.DenseClasses.map_injective`).
+The induced homomorphism out of $`K_0(C)` restricts on $`K_0(A)` to the injective map
+$`a \mapsto (0, a)`, which gives injectivity ({forward}`TauCeti.DenseClasses.map_injective`).
 
 ## Main definitions
 
-* `TauCeti.TriangulatedK0.classSubcategory H`: the objects whose class lies in the subgroup `H` of
-  triangulated `K₀`. It is a dense triangulated subcategory closed under isomorphisms.
-* `TauCeti.TriangulatedK0.classSubcategoryOrderIso`: the order isomorphism between strictly full
-  dense triangulated subcategories of `C` and subgroups of `TriangulatedK0 C`.
-* `TauCeti.StableClasses.fromK0`: the canonical homomorphism `TriangulatedK0 C →+ StableClasses A`
-  for a dense strictly full triangulated subcategory `A`.
-* `TauCeti.StableClasses.equivQuotientK0`: the isomorphism
-  `StableClasses A ≃+ TriangulatedK0 C ⧸ (TriangulatedK0.map A.ι).range`.
+* {forward}`TauCeti.TriangulatedK0.classSubcategory` of $`H`: the objects whose class lies in the
+  subgroup $`H` of triangulated $`K_0`. It is a dense triangulated subcategory closed under
+  isomorphisms.
+* {forward}`TauCeti.TriangulatedK0.classSubcategoryOrderIso`: the order isomorphism between strictly
+  full dense triangulated subcategories of $`C` and subgroups of
+  $`\operatorname{TriangulatedK0}(C)`.
+* {forward}`TauCeti.StableClasses.fromK0`: the canonical additive group homomorphism from
+  {name}`TauCeti.TriangulatedK0` of $`C` to {forward}`TauCeti.StableClasses` of $`A`, for a dense
+  strictly full triangulated subcategory $`A`.
+* {forward}`TauCeti.StableClasses.equivQuotientK0`: the additive group isomorphism between
+  {forward}`TauCeti.StableClasses` of $`A` and the quotient of {name}`TauCeti.TriangulatedK0` of
+  $`C` by the range of {name}`TauCeti.TriangulatedK0.map` along the inclusion
+  {name}`CategoryTheory.ObjectProperty.ι` of $`A`.
 
 ## Main results
 
-* `TauCeti.DenseClasses.membership_iff`: for a dense triangulated subcategory `A` closed under
-  isomorphisms, `X` lies in `A` if and only if `[X]` lies in the image of `K₀(A)`.
-* `TauCeti.DenseClasses.map_injective`: for such `A`, the map `K₀(A) → K₀(C)` is injective.
-* `TauCeti.TriangulatedK0.retractClosure_classSubcategory_eq_top`: the subcategory attached to a
-  subgroup is dense.
-* `TauCeti.TriangulatedK0.classSubcategory_range_map_ι` and
-  `TauCeti.TriangulatedK0.range_map_ι_classSubcategory`: the two assignments `A ↦ im K₀(A)` and
-  `H ↦ classSubcategory H` are mutually inverse.
-* `TauCeti.DenseClasses.classification`: every subgroup of triangulated `K₀` determines a unique
-  dense triangulated subcategory, closed under isomorphisms, whose objects are those with class in
-  the subgroup.
-* `TauCeti.StableClasses.ker_fromK0`: `(fromK0 A hdense).ker = (TriangulatedK0.map A.ι).range`.
+* {forward}`TauCeti.DenseClasses.membership_iff`: for a dense triangulated subcategory $`A` closed
+  under isomorphisms, $`X` lies in $`A` if and only if $`[X]` lies in the image of $`K_0(A)`.
+* {forward}`TauCeti.DenseClasses.map_injective`: for such $`A`, the map $`K_0(A) \to K_0(C)` is
+  injective.
+* {forward}`TauCeti.TriangulatedK0.retractClosure_classSubcategory_eq_top`: the subcategory attached
+  to a subgroup is dense.
+* {forward}`TauCeti.TriangulatedK0.classSubcategory_range_map_ι` and
+  {forward}`TauCeti.TriangulatedK0.range_map_ι_classSubcategory`: the two assignments
+  $`A \mapsto im K_0(A)` and $`H \mapsto \operatorname{classSubcategory}(H)` are mutually inverse.
+* {forward}`TauCeti.DenseClasses.classification`: every subgroup of triangulated $`K_0` determines a
+  unique dense triangulated subcategory, closed under isomorphisms, whose objects are those with
+  class in the subgroup.
+* {forward}`TauCeti.StableClasses.ker_fromK0`: the kernel of
+  {forward}`TauCeti.StableClasses.fromK0` is the range of {name}`TauCeti.TriangulatedK0.map` along
+  the inclusion {name}`CategoryTheory.ObjectProperty.ι` of $`A`.
 
 ## References
 
-* R. W. Thomason, *The classification of triangulated subcategories*, Compositio Mathematica
-  **105** (1997), 1–27, Lemma 2.2, Theorem 2.1 and Corollary 2.3.
+* R. W. Thomason, _The classification of triangulated subcategories_, Compositio Mathematica
+  *105* (1997), 1–27, Lemma 2.2, Theorem 2.1 and Corollary 2.3.
 -/
 
 public section
@@ -103,9 +119,9 @@ namespace StableClasses
 
 variable [EssentiallySmall.{w} C]
 
-/-- **Comparison homomorphism from triangulated `K₀` to stable classes** (Thomason 1997,
-Lemma 2.2): when `A` is a strictly full dense triangulated subcategory of `C`, the stable class map
-`X ↦ mk A X` descends to a homomorphism `TriangulatedK0 C →+ StableClasses A`. -/
+/-- *Comparison homomorphism from triangulated $`K_0` to stable classes* (Thomason 1997, Lemma 2.2):
+when {lean}`A` is a strictly full dense triangulated subcategory of {lean}`C`, the stable class map
+$`X \mapsto mk A X` descends to a homomorphism {lean}`TriangulatedK0 C →+ StableClasses A`. -/
 noncomputable def fromK0 (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
     (hdense : A.retractClosure = ⊤) : TriangulatedK0 C →+ StableClasses A :=
   let _ : AddCommGroup (StableClasses A) := addCommGroup A hdense
@@ -114,7 +130,7 @@ noncomputable def fromK0 (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUn
       map_distTriang := fun _ hT =>
         mk_distTriang hT (by rw [hdense]; trivial) (by rw [hdense]; trivial) }
 
-/-- `TauCeti.StableClasses.fromK0` sends the `K₀`-class of an object to its stable class. -/
+/-- {name}`TauCeti.StableClasses.fromK0` sends the $`K_0`-class of an object to its stable class. -/
 @[simp]
 theorem fromK0_of (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
     (hdense : A.retractClosure = ⊤) (X : C) :
@@ -122,14 +138,14 @@ theorem fromK0_of (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsom
   let _ : AddCommGroup (StableClasses A) := addCommGroup A hdense
   TriangulatedK0.lift_of _ X
 
-/-- The comparison homomorphism `TauCeti.StableClasses.fromK0` is surjective. -/
+/-- The comparison homomorphism {name}`TauCeti.StableClasses.fromK0` is surjective. -/
 theorem fromK0_surjective (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
     (hdense : A.retractClosure = ⊤) : Function.Surjective (fromK0 A hdense) :=
   Function.Surjective.of_comp (g := TriangulatedK0.of) <| by
     simpa only [Function.comp_def, fromK0_of] using mk_surjective (A := A)
 
-/-- The comparison homomorphism `TauCeti.StableClasses.fromK0` vanishes on the image of
-`TriangulatedK0.map A.ι`. -/
+/-- The comparison homomorphism {name}`TauCeti.StableClasses.fromK0` vanishes on the image of
+{lean}`TriangulatedK0.map A.ι`. -/
 @[simp]
 theorem fromK0_comp_map_ι (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
     [EssentiallySmall.{w'} A.FullSubcategory] (hdense : A.retractClosure = ⊤) :
@@ -137,8 +153,8 @@ theorem fromK0_comp_map_ι (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosed
   ext X
   simp [X.property]
 
-/-- Evaluating `TauCeti.StableClasses.fromK0` on the image of `TriangulatedK0.map A.ι` gives
-`0`. -/
+/-- Evaluating {name}`TauCeti.StableClasses.fromK0` on the image of {lean}`TriangulatedK0.map A.ι`
+gives $`0`. -/
 @[simp]
 theorem fromK0_map_ι (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
     [EssentiallySmall.{w'} A.FullSubcategory] (hdense : A.retractClosure = ⊤)
@@ -146,9 +162,9 @@ theorem fromK0_map_ι (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnder
     fromK0 A hdense (TriangulatedK0.map A.ι x) = 0 :=
   DFunLike.congr_fun (fromK0_comp_map_ι A hdense) x
 
-/-- **Kernel of `TauCeti.StableClasses.fromK0`**: an element of `TriangulatedK0 C` has zero stable
-class modulo a strictly full dense triangulated subcategory `A` if and only if it lies in the range
-of `TriangulatedK0.map A.ι`. -/
+/-- *Kernel of {name}`TauCeti.StableClasses.fromK0`*: an element of {lean}`TriangulatedK0 C` has
+zero stable class modulo a strictly full dense triangulated subcategory {lean}`A` if and only if it
+lies in the range of {lean}`TriangulatedK0.map A.ι`. -/
 @[simp]
 theorem ker_fromK0 (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
     [EssentiallySmall.{w'} A.FullSubcategory] (hdense : A.retractClosure = ⊤) :
@@ -159,9 +175,10 @@ theorem ker_fromK0 (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIso
   have hX : A X := by simpa only [AddMonoidHom.mem_ker, fromK0_of, mk_eq_zero_iff] using hx
   exact (TriangulatedK0.mem_range_map_ι_iff A).2 ⟨X, hX, rfl⟩
 
-/-- **Quotient identification of stable classes** (Thomason 1997, Lemma 2.2): for a strictly full
-dense triangulated subcategory `A` of `C`, the group of stable classes `TauCeti.StableClasses A` is
-canonically isomorphic to `TriangulatedK0 C ⧸ (TriangulatedK0.map A.ι).range`. -/
+/-- *Quotient identification of stable classes* (Thomason 1997, Lemma 2.2): for a strictly full
+dense triangulated subcategory {lean}`A` of {lean}`C`, the group of stable classes
+{lean}`TauCeti.StableClasses A` is canonically isomorphic to
+{lean}`TriangulatedK0 C ⧸ (TriangulatedK0.map A.ι).range`. -/
 noncomputable def equivQuotientK0 (A : ObjectProperty C) [A.IsTriangulated]
     [A.IsClosedUnderIsomorphisms] [EssentiallySmall.{w'} A.FullSubcategory]
     (hdense : A.retractClosure = ⊤) :
@@ -171,8 +188,8 @@ noncomputable def equivQuotientK0 (A : ObjectProperty C) [A.IsTriangulated]
     (QuotientAddGroup.quotientKerEquivOfSurjective (fromK0 A hdense)
       (fromK0_surjective A hdense))).symm
 
-/-- The inverse of `TauCeti.StableClasses.equivQuotientK0` sends the coset of `x` to
-`fromK0 A hdense x`. -/
+/-- The inverse of {name}`TauCeti.StableClasses.equivQuotientK0` sends the coset of {lean}`x` to
+{lean}`fromK0 A hdense x`. -/
 @[simp]
 theorem equivQuotientK0_symm_mk (A : ObjectProperty C) [A.IsTriangulated]
     [A.IsClosedUnderIsomorphisms] [EssentiallySmall.{w'} A.FullSubcategory]
@@ -183,8 +200,8 @@ theorem equivQuotientK0_symm_mk (A : ObjectProperty C) [A.IsTriangulated]
     QuotientAddGroup.quotientAddEquivOfEq_mk,
     TauCeti.QuotientAddGroup.quotientKerEquivOfSurjective_apply_mk]
 
-/-- `TauCeti.StableClasses.equivQuotientK0` sends the stable class of `X` to the coset of
-`TriangulatedK0.of X`. -/
+/-- {name}`TauCeti.StableClasses.equivQuotientK0` sends the stable class of {lean}`X` to the coset
+of {lean}`TriangulatedK0.of X`. -/
 @[simp]
 theorem equivQuotientK0_mk (A : ObjectProperty C) [A.IsTriangulated] [A.IsClosedUnderIsomorphisms]
     [EssentiallySmall.{w'} A.FullSubcategory] (hdense : A.retractClosure = ⊤) (X : C) :
@@ -199,9 +216,9 @@ namespace DenseClasses
 
 variable [EssentiallySmall.{w} C]
 
-/-- **Thomason's membership criterion**: for a dense triangulated subcategory `A` closed under
-isomorphisms, an object `X` lies in `A` if and only if its class in triangulated `K₀` lies in the
-image of `K₀(A) → K₀(C)`. -/
+/-- *Thomason's membership criterion*: for a dense triangulated subcategory {lean}`A` closed under
+isomorphisms, an object {lean}`X` lies in {lean}`A` if and only if its class in triangulated $`K_0`
+lies in the image of $`K_0(A) \to K_0(C)`. -/
 theorem membership_iff (A : ObjectProperty C) [A.IsTriangulated]
     [A.IsClosedUnderIsomorphisms] [EssentiallySmall.{w'} A.FullSubcategory]
     (hdense : A.retractClosure = ⊤) (X : C) :
@@ -219,22 +236,22 @@ variable (A : ObjectProperty C) [A.IsClosedUnderIsomorphisms]
 
 variable [A.IsTriangulated] [EssentiallySmall.{w} C] [EssentiallySmall.{w'} A.FullSubcategory]
 
-/-- The relations of the stable group: a split class `s` of `A` is identified with its image in
-split `K₀` of `C`, corrected by its class in triangulated `K₀` of `A`. -/
+/-- The relations of the stable group: a split class $`s` of {lean}`A` is identified with its image
+in split $`K_0` of {lean}`C`, corrected by its class in triangulated $`K_0` of {lean}`A`. -/
 private noncomputable def stableRel :
     SplitK0 A.FullSubcategory →+ SplitK0 C × TriangulatedK0 A.FullSubcategory :=
   (SplitK0.map A.ι).prod (-fromSplit A.FullSubcategory)
 
-/-- The stable group of `C` relative to `A`: stable classes of objects of `C` together with a
-correction in triangulated `K₀` of `A`. -/
+/-- The stable group of {lean}`C` relative to {lean}`A`: stable classes of objects of {lean}`C`
+together with a correction in triangulated $`K_0` of {lean}`A`. -/
 private abbrev StableK0 :=
   (SplitK0 C × TriangulatedK0 A.FullSubcategory) ⧸ (stableRel A).range
 
-/-- The stable class of a split class of `C`. -/
+/-- The stable class of a split class of {lean}`C`. -/
 private noncomputable def toStable₁ : SplitK0 C →+ StableK0 A :=
   (QuotientAddGroup.mk' _).comp (AddMonoidHom.inl _ _)
 
-/-- The correction term attached to a class of triangulated `K₀` of `A`. -/
+/-- The correction term attached to a class of triangulated $`K_0` of {lean}`A`. -/
 private noncomputable def toStable₂ : TriangulatedK0 A.FullSubcategory →+ StableK0 A :=
   (QuotientAddGroup.mk' _).comp (AddMonoidHom.inr _ _)
 
@@ -255,13 +272,13 @@ private lemma toStable₁_map (s : SplitK0 A.FullSubcategory) :
   exact ⟨s, rfl⟩
 
 omit [A.IsClosedUnderIsomorphisms] in
-/-- On an object of `A`, the stable class is the correction term of its class in `K₀(A)`. -/
+/-- On an object of {lean}`A`, the stable class is the correction term of its class in $`K_0(A)`. -/
 private lemma toStable₁_of_prop {X : C} (hX : A X) :
     toStable₁ A (SplitK0.of X) = toStable₂ A (of (⟨X, hX⟩ : A.FullSubcategory)) := by
   rw [← fromSplit_of, ← toStable₁_map, SplitK0.map_of, ObjectProperty.ι_obj]
 
 /-- The correction term is injective: this is where density enters, through
-`SplitK0.map_ι_injective_of_retractClosure_eq_top`. -/
+{name}`SplitK0.map_ι_injective_of_retractClosure_eq_top`. -/
 private lemma toStable₂_injective (hA : A.retractClosure = ⊤) :
     Function.Injective (toStable₂ A) := by
   rw [injective_iff_map_eq_zero]
@@ -272,9 +289,9 @@ private lemma toStable₂_injective (hA : A.retractClosure = ⊤) :
     SplitK0.map_ι_injective_of_retractClosure_eq_top A hA (by rw [hs.1, map_zero])
   simpa using hs.2.symm
 
-/-- The stable class is additive on a distinguished triangle whose third vertex lies in `A`:
-adding a complement `Y'` of the middle vertex produces a distinguished triangle with all three
-vertices in `A`, whose relation holds in `K₀(A)`. -/
+/-- The stable class is additive on a distinguished triangle whose third vertex lies in {lean}`A`:
+adding a complement $`Y'` of the middle vertex produces a distinguished triangle with all three
+vertices in {lean}`A`, whose relation holds in $`K_0(A)`. -/
 private lemma toStable₁_of_distTriang_of_prop₃ (hA : A.retractClosure = ⊤) {T : Triangle C}
     (hT : T ∈ distTriang C) (h₃ : A T.obj₃) :
     toStable₁ A (SplitK0.of T.obj₂) =
@@ -293,8 +310,8 @@ private lemma toStable₁_of_distTriang_of_prop₃ (hA : A.retractClosure = ⊤)
   rw [add_right_comm] at h
   exact add_right_cancel h
 
-/-- **The stable class is additive on distinguished triangles**: adding a complement `Z'` of the
-third vertex reduces to `toStable₁_of_distTriang_of_prop₃`. -/
+/-- *The stable class is additive on distinguished triangles*: adding a complement $`Z'` of the
+third vertex reduces to {name}`toStable₁_of_distTriang_of_prop₃`. -/
 private lemma toStable₁_of_distTriang (hA : A.retractClosure = ⊤) {T : Triangle C}
     (hT : T ∈ distTriang C) :
     toStable₁ A (SplitK0.of T.obj₂) =
@@ -308,7 +325,7 @@ private lemma toStable₁_of_distTriang (hA : A.retractClosure = ⊤) {T : Trian
   rw [← add_assoc] at h
   exact add_right_cancel h
 
-/-- The homomorphism from triangulated `K₀` of `C` to the stable group induced by the stable
+/-- The homomorphism from triangulated $`K_0` of {lean}`C` to the stable group induced by the stable
 class. -/
 private noncomputable def toStable (hA : A.retractClosure = ⊤) :
     TriangulatedK0 C →+ StableK0 A :=
@@ -320,7 +337,7 @@ private lemma toStable_of (hA : A.retractClosure = ⊤) (X : C) :
     toStable A hA (of X) = toStable₁ A (SplitK0.of X) :=
   lift_of _ X
 
-/-- On `K₀(A)`, the homomorphism to the stable group is the correction term. -/
+/-- On $`K_0(A)`, the homomorphism to the stable group is the correction term. -/
 private lemma toStable_comp_map (hA : A.retractClosure = ⊤) :
     (toStable A hA).comp (map A.ι) = toStable₂ A :=
   hom_ext fun X => by
@@ -335,8 +352,8 @@ namespace DenseClasses
 
 variable [EssentiallySmall.{w} C]
 
-/-- **Thomason's injectivity theorem**: for a dense triangulated subcategory `A` closed under
-isomorphisms, the homomorphism `K₀(A) → K₀(C)` induced by the inclusion is injective. -/
+/-- *Thomason's injectivity theorem*: for a dense triangulated subcategory {lean}`A` closed under
+isomorphisms, the homomorphism $`K_0(A) \to K_0(C)` induced by the inclusion is injective. -/
 theorem map_injective (A : ObjectProperty C) [A.IsTriangulated]
     [A.IsClosedUnderIsomorphisms] [EssentiallySmall.{w'} A.FullSubcategory]
     (hdense : A.retractClosure = ⊤) :
@@ -353,9 +370,10 @@ section Classification
 
 variable [EssentiallySmall.{w} C]
 
-/-- The objects of `C` whose class in triangulated `K₀` lies in the subgroup `H`. This is a dense
-triangulated subcategory closed under isomorphisms (`retractClosure_classSubcategory_eq_top`),
-and every such subcategory arises in this way (`classSubcategory_range_map_ι`). -/
+/-- The objects of {lean}`C` whose class in triangulated $`K_0` lies in the subgroup {lean}`H`. This
+is a dense triangulated subcategory closed under isomorphisms
+({forward}`retractClosure_classSubcategory_eq_top`), and every such subcategory arises in this way
+({forward}`classSubcategory_range_map_ι`). -/
 def classSubcategory (H : AddSubgroup (TriangulatedK0 C)) : ObjectProperty C :=
   fun X => of X ∈ H
 
@@ -376,14 +394,14 @@ instance : (classSubcategory H).IsTriangulated where
     rw [prop_classSubcategory_iff, of_distTriang hT]
     exact add_mem h₁ h₃
 
-/-- **The subcategory attached to a subgroup is dense**: every object `X` is a retract of
-`X ⊞ X⟦1⟧`, whose class `[X] - [X]` vanishes. -/
+/-- *The subcategory attached to a subgroup is dense*: every object $`X` is a retract of
+$`X \boxplus X[1]`, whose class $`[X] - [X]` vanishes. -/
 @[simp]
 theorem retractClosure_classSubcategory_eq_top : (classSubcategory H).retractClosure = ⊤ :=
   eq_top_iff.2 fun X _ => ((classSubcategory H).prop_retractClosure_iff_exists_biprod X).2
     ⟨X⟦(1 : ℤ)⟧, by simp [zero_mem]⟩
 
-/-- The image of `K₀` of the subcategory attached to a subgroup `H` is `H` itself. -/
+/-- The image of $`K_0` of the subcategory attached to a subgroup {lean}`H` is {lean}`H` itself. -/
 @[simp]
 theorem range_map_ι_classSubcategory
     [EssentiallySmall.{w'} (classSubcategory H).FullSubcategory] :
@@ -397,16 +415,16 @@ theorem range_map_ι_classSubcategory
     obtain ⟨X, rfl⟩ := of_surjective x
     exact ⟨X, (prop_classSubcategory_iff H X).2 hx, rfl⟩
 
-/-- **Thomason's classification**, in the other direction: a dense triangulated subcategory
-closed under isomorphisms is the subcategory attached to the image of its `K₀`. -/
+/-- *Thomason's classification*, in the other direction: a dense triangulated subcategory
+closed under isomorphisms is the subcategory attached to the image of its $`K_0`. -/
 theorem classSubcategory_range_map_ι (A : ObjectProperty C) [A.IsTriangulated]
     [A.IsClosedUnderIsomorphisms] [EssentiallySmall.{w'} A.FullSubcategory]
     (hA : A.retractClosure = ⊤) : classSubcategory (map A.ι).range = A := by
   ext X
   exact (prop_classSubcategory_iff _ X).trans (DenseClasses.membership_iff A hA X).symm
 
-/-- For strictly full triangulated subcategories `A` and `B` with `B` dense and closed under
-isomorphisms, `(map A.ι).range ≤ (map B.ι).range` if and only if `A ≤ B`. -/
+/-- For strictly full triangulated subcategories {lean}`A` and {lean}`B` with {lean}`B` dense and
+closed under isomorphisms, {lean}`(map A.ι).range ≤ (map B.ι).range` if and only if $`A \le B`. -/
 theorem range_map_ι_le_iff {A B : ObjectProperty C} [A.IsTriangulated]
     [EssentiallySmall.{w'} A.FullSubcategory] [B.IsTriangulated]
     [B.IsClosedUnderIsomorphisms] [EssentiallySmall.{w''} B.FullSubcategory]
@@ -421,9 +439,9 @@ theorem range_map_ι_le_iff {A B : ObjectProperty C} [A.IsTriangulated]
     obtain ⟨X, hAX, rfl⟩ := hx
     exact ⟨X, h X hAX, rfl⟩
 
-/-- **Thomason's classification as an order isomorphism** (Thomason 1997, Theorem 2.1): strictly
-full dense triangulated subcategories of `C`, ordered by inclusion, correspond order-isomorphically
-to subgroups of `TriangulatedK0 C`. -/
+/-- *Thomason's classification as an order isomorphism* (Thomason 1997, Theorem 2.1): strictly full
+dense triangulated subcategories of {lean}`C`, ordered by inclusion, correspond order-isomorphically
+to subgroups of {lean}`TriangulatedK0 C`. -/
 noncomputable def classSubcategoryOrderIso :
     {A : ObjectProperty C // A.IsTriangulated ∧ A.IsClosedUnderIsomorphisms ∧
       A.retractClosure = ⊤} ≃o AddSubgroup (TriangulatedK0 C) where
@@ -442,17 +460,18 @@ noncomputable def classSubcategoryOrderIso :
     have _ := B.property.2.1
     exact range_map_ι_le_iff B.property.2.2
 
-/-- `TauCeti.TriangulatedK0.classSubcategoryOrderIso` sends a strictly full dense triangulated
-subcategory `A` to the range of `TriangulatedK0.map A.ι`. -/
+/-- {name}`TauCeti.TriangulatedK0.classSubcategoryOrderIso` sends a strictly full dense triangulated
+subcategory {lean}`A` to the range of {name}`TauCeti.TriangulatedK0.map` along the inclusion
+{lean}`A.val.ι`. -/
 theorem classSubcategoryOrderIso_apply
     (A : {A : ObjectProperty C // A.IsTriangulated ∧ A.IsClosedUnderIsomorphisms ∧
       A.retractClosure = ⊤}) :
     classSubcategoryOrderIso A = letI := A.property.1; (map A.val.ι).range :=
   (rfl)
 
-/-- An element of `TriangulatedK0 C` lies in the subgroup attached to `A` under
-`TauCeti.TriangulatedK0.classSubcategoryOrderIso` if and only if it is the class of an object in
-`A`. -/
+/-- An element of {lean}`TriangulatedK0 C` lies in the subgroup attached to {lean}`A` under
+{name}`TauCeti.TriangulatedK0.classSubcategoryOrderIso` if and only if it is the class of an object
+in {lean}`A`. -/
 @[simp]
 theorem mem_classSubcategoryOrderIso_iff
     (A : {A : ObjectProperty C // A.IsTriangulated ∧ A.IsClosedUnderIsomorphisms ∧
@@ -461,8 +480,8 @@ theorem mem_classSubcategoryOrderIso_iff
   have _ := A.property.1
   exact mem_range_map_ι_iff A.val
 
-/-- The inverse of `TauCeti.TriangulatedK0.classSubcategoryOrderIso` sends a subgroup `H` to
-`TauCeti.TriangulatedK0.classSubcategory H`. -/
+/-- The inverse of {name}`TauCeti.TriangulatedK0.classSubcategoryOrderIso` sends a subgroup
+{lean}`H` to {lean}`TauCeti.TriangulatedK0.classSubcategory H`. -/
 @[simp]
 theorem classSubcategoryOrderIso_symm_apply_coe (H : AddSubgroup (TriangulatedK0 C)) :
     ((classSubcategoryOrderIso (C := C)).symm H : ObjectProperty C) = classSubcategory H :=
@@ -476,9 +495,9 @@ namespace DenseClasses
 
 variable [EssentiallySmall.{w} C]
 
-/-- **Thomason's classification**: every subgroup `H` of triangulated `K₀` determines a unique
+/-- *Thomason's classification*: every subgroup {lean}`H` of triangulated $`K_0` determines a unique
 dense triangulated subcategory, closed under isomorphisms, whose objects are those with class in
-`H`. -/
+{lean}`H`. -/
 theorem classification (H : AddSubgroup (TriangulatedK0 C)) :
     ∃! A : ObjectProperty C, A.IsTriangulated ∧ A.IsClosedUnderIsomorphisms ∧
       A.retractClosure = ⊤ ∧ ∀ X : C, A X ↔ TriangulatedK0.of X ∈ H :=

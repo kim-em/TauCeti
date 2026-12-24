@@ -7,20 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels commute with products
 
-In a category with zero morphisms, let `f i : X i ⟶ Y i` be a family of morphisms with kernels
-`c i`, and let `g : ∏ X ⟶ ∏ Y` be the morphism between products induced by the `f i`. A kernel of
-`g` is then a product of the kernels `c i`, with projections induced by the product projections
-(`TauCeti.isLimitFanMkKernelFork`). No product or kernel is assumed to exist in the category: all
-the relevant fans and forks are given, and the products may be indexed by a type of any size.
+In a category with zero morphisms, let $`f i : X i \longrightarrow Y i` be a family of morphisms
+with kernels $`c(i)`, and let $`g : \prod X \longrightarrow \prod Y` be the morphism between
+products induced by the $`f(i)`. A kernel of $`g` is then a product of the kernels $`c(i)`, with
+projections induced by the product projections ({forward}`TauCeti.isLimitFanMkKernelFork`). No
+product or kernel is assumed to exist in the category: all the relevant fans and forks are given,
+and the products may be indexed by a type of any size.
 
 The relative cochains of a pair are the kernel of the restriction from the cochains of the ambient
-space to those of the subspace, so this is how additivity passes from absolute to relative
-cochains. It is dual to `TauCeti.isColimitCofanMkCokernelCofork`, by which cokernels commute with
-coproducts.
+space to those of the subspace, so this is how additivity passes from absolute to relative cochains.
+It is dual to
+{name (scope := "TauCeti.CategoryTheory.Limits.Shapes.Products")}`TauCeti.isColimitCofanMkCokernelCofork`,
+by which cokernels commute with coproducts.
 -/
 
 public section
@@ -43,10 +48,11 @@ private lemma fanLift_comp_eq_zero (s : Fan fun i ↦ (c i).pt) :
       comp_zero, zero_comp]
 
 include hX hg hφ in
-/-- **Kernels commute with products.**  Let `f i : X i ⟶ Y i` be a family of morphisms with
-kernels `c i`, and let `g : ∏ X ⟶ ∏ Y` be the morphism between products induced by the `f i`.
-Then a kernel `c'` of `g` is the product of the kernels `c i`, with projections the maps
-`φ i : c'.pt ⟶ (c i).pt` induced by the product projections `∏ X ⟶ X i`. -/
+/-- *Kernels commute with products.* Let $`f i : X i \longrightarrow Y i` be a family of morphisms
+with kernels $`c(i)`, and let $`g : \prod X \longrightarrow \prod Y` be the morphism between
+products induced by the $`f(i)`. Then a kernel {lean}`c'` of {lean}`g` is the product of the kernels
+$`c(i)`, with projections the maps {lean}`(φ : ∀ i, c'.pt ⟶ (c i).pt)` induced by the
+product projections $`\prod X \longrightarrow X(i)`. -/
 def isLimitFanMkKernelFork : IsLimit (Fan.mk c'.pt φ) :=
   Fan.IsLimit.mk _
     (fun s ↦ hc'.lift (KernelFork.ofι _ (fanLift_comp_eq_zero hX hY hg s)))

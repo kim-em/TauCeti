@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Braided.Balanced.Basic
 public import TauCeti.CategoryTheory.Monoidal.Braided.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced functors and their category
@@ -16,36 +19,38 @@ Preservation is stable under identity, composition, and natural isomorphism. In 
 no additional equation on a monoidal natural isomorphism is needed to compare balanced
 functors: ordinary naturality already intertwines the twists.
 
-Bundling twist-preserving strong braided functors gives the category `TauCeti.BalancedFunctor C D`
-with monoidal natural transformations as morphisms, and its maximal subgroupoid
-`Core (BalancedFunctor C D)` of twist-preserving strong braided functors and monoidal natural
-isomorphisms. Since `CategoryTheory.Functor.IsBalanced` is a property and morphisms require no
-extra twist compatibility, the forgetful functor `TauCeti.BalancedFunctor.forget` to
-`TauCeti.BraidedFunctor C D` (and its induced functor on cores) is fully faithful.
+Bundling twist-preserving strong braided functors gives the category
+{forward}`TauCeti.BalancedFunctor` from $`C` to $`D` with monoidal natural transformations as
+morphisms, and its maximal subgroupoid (its {name}`CategoryTheory.Core`) of twist-preserving
+strong braided functors and monoidal natural isomorphisms. Since
+{forward}`CategoryTheory.Functor.IsBalanced` is a property and morphisms require no extra twist
+compatibility, the forgetful functor {forward}`TauCeti.BalancedFunctor.forget` to the category
+{name}`TauCeti.BraidedFunctor` from $`C` to $`D` (and its induced functor on cores) is fully
+faithful.
 
-The convention for twists is that of `TauCeti.BalancedCategory`. These functors allow the
+The convention for twists is that of {name}`TauCeti.BalancedCategory`. These functors allow the
 correspondence between pivotal and balanced structures to be used on morphisms and functor
 groupoids as well.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.IsBalanced`: twist-preservation class on an unbundled strong braided
-  functor, stable under identity (`CategoryTheory.Functor.isBalanced_id`, with
-  `CategoryTheory.Functor.isBalanced_id_iff_eq` characterizing identity preservation between two
-  balanced structures), composition, and natural isomorphism;
-* `TauCeti.BalancedFunctor`: bundled twist-preserving strong braided functors, with category
-  structure induced from `TauCeti.BraidedFunctor C D` and extensionality
-  `TauCeti.BalancedFunctor.ext`;
-* `TauCeti.BalancedFunctor.forget`: the fully faithful forgetful functor to
-  `TauCeti.BraidedFunctor C D`;
-* `TauCeti.BalancedFunctor.id`, `TauCeti.BalancedFunctor.comp`,
-  `TauCeti.BalancedFunctor.whiskeringLeft`, and `TauCeti.BalancedFunctor.whiskeringRight`:
-  identity, composition, and whiskering of balanced functors, compatible with forgetting to
-  `TauCeti.BraidedFunctor`.
+* {forward}`CategoryTheory.Functor.IsBalanced`: twist-preservation class on an unbundled strong
+  braided functor, stable under identity ({forward}`CategoryTheory.Functor.isBalanced_id`, with
+  {forward}`CategoryTheory.Functor.isBalanced_id_iff_eq` characterizing identity preservation
+  between two balanced structures), composition, and natural isomorphism;
+* {forward}`TauCeti.BalancedFunctor`: bundled twist-preserving strong braided functors, with
+  category structure induced from {name}`TauCeti.BraidedFunctor` and extensionality
+  {forward}`TauCeti.BalancedFunctor.ext`;
+* {forward}`TauCeti.BalancedFunctor.forget`: the fully faithful forgetful functor to
+  {name}`TauCeti.BraidedFunctor`;
+* {forward}`TauCeti.BalancedFunctor.id`, {forward}`TauCeti.BalancedFunctor.comp`,
+  {forward}`TauCeti.BalancedFunctor.whiskeringLeft`, and
+  {forward}`TauCeti.BalancedFunctor.whiskeringRight`: identity, composition, and whiskering of
+  balanced functors, compatible with forgetting to {name}`TauCeti.BraidedFunctor`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.10
 -/
 
 public section
@@ -85,7 +90,8 @@ theorem map_twist_inv_app [F.IsBalanced] (X : C) :
 instance isBalanced_id : (𝟭 C).IsBalanced where
   map_twist_hom_app _ := rfl
 
-/-- The identity braided functor `𝟭 C` is balanced from `B₁` to `B₂` if and only if `B₁ = B₂`. -/
+/-- The identity braided functor {lean}`𝟭 C` is balanced from {lean}`B₁` to {lean}`B₂` if and only
+if $`B_1 = B_2`. -/
 @[simp]
 theorem isBalanced_id_iff_eq {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
     [BraidedCategory C] (B₁ B₂ : BalancedCategory C) :
@@ -124,8 +130,8 @@ namespace TauCeti
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-/-- Bundled twist-preserving strong braided monoidal functors from `C` to `D`. Morphisms are
-monoidal natural transformations, and `Core (BalancedFunctor C D)` is the groupoid of
+/-- Bundled twist-preserving strong braided monoidal functors from {lean}`C` to {lean}`D`. Morphisms
+are monoidal natural transformations, and {lean}`Core (BalancedFunctor C D)` is the groupoid of
 twist-preserving strong braided functors and monoidal natural isomorphisms. -/
 structure BalancedFunctor (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
     [BalancedCategory C]
@@ -145,7 +151,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCatego
   {E' : Type u₄} [Category.{v₄} E'] [MonoidalCategory E'] [BraidedCategory E']
   [BalancedCategory E']
 
-/-- Bundle an unbundled twist-preserving strong braided functor `F : C ⥤ D`. -/
+/-- Bundle an unbundled twist-preserving strong braided functor {lean}`F : C ⥤ D`. -/
 @[simps toBraidedFunctor]
 abbrev of (F : C ⥤ D) [F.Braided] [F.IsBalanced] : BalancedFunctor C D where
   toBraidedFunctor := BraidedFunctor.of F
@@ -171,13 +177,15 @@ theorem ext_of_toLaxMonoidalFunctor {F G : BalancedFunctor C D}
 instance : Category (BalancedFunctor C D) :=
   inferInstanceAs (Category (InducedCategory (BraidedFunctor C D) toBraidedFunctor))
 
-/-- The underlying morphism in `BraidedFunctor C D` of `𝟙 F` is `𝟙 F.toBraidedFunctor`. -/
+/-- The underlying morphism in {lean}`BraidedFunctor C D` of {lean}`𝟙 F` is
+{lean}`𝟙 F.toBraidedFunctor`. -/
 @[simp]
 theorem id_hom (F : BalancedFunctor C D) :
     InducedCategory.Hom.hom (𝟙 F) = 𝟙 F.toBraidedFunctor :=
   (rfl)
 
-/-- Composition of morphisms in `BalancedFunctor C D` is composition in `BraidedFunctor C D`. -/
+/-- Composition of morphisms in {lean}`BalancedFunctor C D` is composition in
+{lean}`BraidedFunctor C D`. -/
 @[reassoc, simp]
 theorem comp_hom {F G H : BalancedFunctor C D} (α : F ⟶ G) (β : G ⟶ H) :
     (α ≫ β).hom = α.hom ≫ β.hom :=
@@ -188,20 +196,20 @@ theorem comp_hom {F G H : BalancedFunctor C D} (α : F ⟶ G) (β : G ⟶ H) :
 theorem hom_ext {F G : BalancedFunctor C D} {α β : F ⟶ G} (h : α.hom.hom = β.hom.hom) : α = β :=
   InducedCategory.hom_ext (BraidedFunctor.hom_ext h)
 
-/-- Construct a morphism in `BalancedFunctor C D` from a monoidal natural transformation. -/
+/-- Construct a morphism in {lean}`BalancedFunctor C D` from a monoidal natural transformation. -/
 @[expose, simps! hom_hom]
 def homMk {F G : BalancedFunctor C D} (f : F.toFunctor ⟶ G.toFunctor) [NatTrans.IsMonoidal f] :
     F ⟶ G :=
   InducedCategory.homMk (BraidedFunctor.homMk f)
 
-/-- Construct an isomorphism in `BalancedFunctor C D` from a monoidal natural isomorphism. -/
+/-- Construct an isomorphism in {lean}`BalancedFunctor C D` from a monoidal natural isomorphism. -/
 @[expose, simps! hom_hom_hom inv_hom_hom]
 def isoMk {F G : BalancedFunctor C D} (e : F.toFunctor ≅ G.toFunctor)
     [NatTrans.IsMonoidal e.hom] : F ≅ G :=
   InducedCategory.isoMk (BraidedFunctor.isoMk e)
 
-/-- Construct an isomorphism in `BalancedFunctor C D` from objectwise isomorphisms compatible with
-morphisms, the unit comparison, and the tensor comparison. -/
+/-- Construct an isomorphism in {lean}`BalancedFunctor C D` from objectwise isomorphisms compatible
+with morphisms, the unit comparison, and the tensor comparison. -/
 @[expose, simps! hom_hom_hom_app inv_hom_hom_app]
 def isoOfComponents {F G : BalancedFunctor C D} (e : ∀ X, F.obj X ≅ G.obj X)
     (naturality : ∀ {X Y : C} (f : X ⟶ Y), F.map f ≫ (e Y).hom = (e X).hom ≫ G.map f := by
@@ -235,7 +243,7 @@ end Forget
 
 /-! ### Identity, composition, and whiskering -/
 
-/-- The identity balanced functor on `C`. -/
+/-- The identity balanced functor on {lean}`C`. -/
 abbrev id (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
     [BalancedCategory C] : BalancedFunctor C C :=
   of (𝟭 C)
@@ -250,7 +258,7 @@ def hcomp {F₁ F₂ : BalancedFunctor C D} {G₁ G₂ : BalancedFunctor D E}
     (α : F₁ ⟶ F₂) (β : G₁ ⟶ G₂) : F₁.comp G₁ ⟶ F₂.comp G₂ :=
   InducedCategory.homMk (BraidedFunctor.hcomp α.hom β.hom)
 
-/-- Precomposition with a balanced functor `F : BalancedFunctor C D`. -/
+/-- Precomposition with a balanced functor {lean}`F : BalancedFunctor C D`. -/
 @[expose, simps! obj map_hom]
 def whiskeringLeft (F : BalancedFunctor C D) (E : Type u₃) [Category.{v₃} E]
     [MonoidalCategory E] [BraidedCategory E] [BalancedCategory E] :
@@ -258,14 +266,14 @@ def whiskeringLeft (F : BalancedFunctor C D) (E : Type u₃) [Category.{v₃} E]
   obj G := F.comp G
   map β := InducedCategory.homMk ((BraidedFunctor.whiskeringLeft F.toBraidedFunctor E).map β.hom)
 
-/-- Precomposition commutes with forgetting to `BraidedFunctor`. -/
+/-- Precomposition commutes with forgetting to {name}`BraidedFunctor`. -/
 @[simp]
 theorem whiskeringLeft_comp_forget (F : BalancedFunctor C D) :
     whiskeringLeft F E ⋙ forget C E =
       forget D E ⋙ BraidedFunctor.whiskeringLeft F.toBraidedFunctor E :=
   Functor.hext (fun _ ↦ rfl) fun _ _ _ ↦ heq_of_eq rfl
 
-/-- Postcomposition with a balanced functor `G : BalancedFunctor D E`. -/
+/-- Postcomposition with a balanced functor {lean}`G : BalancedFunctor D E`. -/
 @[expose, simps! obj map_hom]
 def whiskeringRight (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
     [BalancedCategory C] (G : BalancedFunctor D E) :
@@ -273,24 +281,25 @@ def whiskeringRight (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [Br
   obj F := F.comp G
   map α := InducedCategory.homMk ((BraidedFunctor.whiskeringRight C G.toBraidedFunctor).map α.hom)
 
-/-- Postcomposition commutes with forgetting to `BraidedFunctor`. -/
+/-- Postcomposition commutes with forgetting to {name}`BraidedFunctor`. -/
 @[simp]
 theorem whiskeringRight_comp_forget (G : BalancedFunctor D E) :
     whiskeringRight C G ⋙ forget C E =
       forget C D ⋙ BraidedFunctor.whiskeringRight C G.toBraidedFunctor :=
   Functor.hext (fun _ ↦ rfl) fun _ _ _ ↦ heq_of_eq rfl
 
-/-- Left unitor isomorphism `(id C).comp F ≅ F` in `BalancedFunctor C D`. -/
+/-- Left unitor isomorphism {lean}`(id C).comp F ≅ F` in {lean}`BalancedFunctor C D`. -/
 @[expose, simps! hom_hom inv_hom]
 def leftUnitor (F : BalancedFunctor C D) : (id C).comp F ≅ F :=
   InducedCategory.isoMk (BraidedFunctor.leftUnitor F.toBraidedFunctor)
 
-/-- Right unitor isomorphism `F.comp (id D) ≅ F` in `BalancedFunctor C D`. -/
+/-- Right unitor isomorphism {lean}`F.comp (id D) ≅ F` in {lean}`BalancedFunctor C D`. -/
 @[expose, simps! hom_hom inv_hom]
 def rightUnitor (F : BalancedFunctor C D) : F.comp (id D) ≅ F :=
   InducedCategory.isoMk (BraidedFunctor.rightUnitor F.toBraidedFunctor)
 
-/-- Associator isomorphism `(F.comp G).comp H ≅ F.comp (G.comp H)` in `BalancedFunctor C E'`. -/
+/-- Associator isomorphism {lean}`(F.comp G).comp H ≅ F.comp (G.comp H)` in
+{lean}`BalancedFunctor C E'`. -/
 @[expose, simps! hom_hom inv_hom]
 def associator (F : BalancedFunctor C D) (G : BalancedFunctor D E) (H : BalancedFunctor E E') :
     (F.comp G).comp H ≅ F.comp (G.comp H) :=

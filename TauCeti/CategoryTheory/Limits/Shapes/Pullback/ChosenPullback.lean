@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.ChosenPullback
 
+set_option doc.verso true
+
 /-!
 # Constructors for chosen pullbacks
 
@@ -24,7 +26,7 @@ universe u v
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The chosen pullback supplied by a pullback square, with structure map `p ≫ x`. -/
+/-- The chosen pullback supplied by a pullback square, with structure map $`p \gg x`. -/
 @[expose, simps pullback p₁ p₂ p]
 noncomputable def IsPullback.chosenPullback {A B O P : C} {x : A ⟶ O} {y : B ⟶ O}
     {p : P ⟶ A} {q : P ⟶ B} (h : IsPullback p q x y) : ChosenPullback x y where

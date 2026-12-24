@@ -8,17 +8,21 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.TensorIso
 
+set_option doc.verso true
+
 /-!
 # Left-linearity of represented internal Homs
 
-The fixed-source action functor is oplax left-linear, with the action associator as lineator.
-The existing right-adjoint construction then equips a represented internal-Hom functor with
-its canonical lax left-linear structure. Under right rigidity its lineators are invertible,
-and the existing `LeftLinear.ofLaxLeftLinear` construction supplies left-linearity.
+The fixed-source action functor is oplax left-linear, with the action associator as lineator. The
+existing right-adjoint construction then equips a represented internal-Hom functor with its
+canonical lax left-linear structure. Under right rigidity its lineators are invertible, and the
+existing
+{name (full := CategoryTheory.Functor.LeftLinear.ofLaxLeftLinear)}`LeftLinear.ofLaxLeftLinear`
+construction supplies left-linearity.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §7.9, Lemma 7.9.4 and Exercise 7.9.9.
 -/
 

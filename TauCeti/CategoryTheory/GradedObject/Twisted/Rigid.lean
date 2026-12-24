@@ -9,45 +9,51 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Basic
 public import TauCeti.CategoryTheory.GradedObject.FiniteSupport
 public import TauCeti.CategoryTheory.GradedObject.MonObj
 public import TauCeti.CategoryTheory.GradedObject.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of cocycle-twisted graded objects
 
-Let `I` be an additive group and `c` a normalized `3`-cocycle on `I` with values in `Rˣ`. In the
-category `TwistedGradedObject c C` of `I`-graded objects of an `R`-linear monoidal category `C`,
-with associator twisted by `c`, a graded object `X` of finite support has a right dual `Y` as soon
-as every component `X i` has a right dual `Y (-i)` in `C`: the dual of the degree `i` component
-sits in degree `-i`.
+Let $`I` be an additive group and $`c` a normalized $`3`-cocycle on $`I` with values in $`R^x`. In
+the category $`\operatorname{TwistedGradedObject}(c, C)` of $`I`-graded objects of an $`R`-linear
+monoidal category $`C`, with associator twisted by $`c`, a graded object $`X` of finite support has
+a right dual $`Y` as soon as every component $`X(i)` has a right dual $`Y(-i)` in $`C`: the dual of
+the degree $`i` component sits in degree $`-i`.
 
-The evaluation `Y ⊗ X ⟶ 𝟙_` is the evaluation of `C` on each summand `Y (-i) ⊗ X i` of degree
-zero, and the coevaluation `𝟙_ ⟶ X ⊗ Y` is the sum over the support of `X` of the coevaluations
-`𝟙_ C ⟶ X i ⊗ Y (-i)`, each scaled by `(c.ω i (-i) i)⁻¹`. This scalar cancels the twisted
-associator in the zigzag identity on `X`, and in the zigzag identity on `Y` it cancels against
-`c.ω (-i) i (-i)`, by the cocycle identity
-(`TauCeti.GradedObject.TwistingCocycle.ω_mul_ω_neg_eq_one`). For the free rank-one objects
-`δ_g` of `Vec^ω_G` this is the standard duality: the dual of `δ_g` sits in degree `g⁻¹`, the
-evaluation is that of the underlying modules, and the coevaluation carries the scalar
-`ω(g, g⁻¹, g)⁻¹`.
+The evaluation $`Y \otimes X \longrightarrow \mathbb{1}` is the evaluation of $`C` on each summand
+$`Y (-i) \otimes X i` of degree zero, and the coevaluation $`\mathbb{1} \longrightarrow X \otimes Y`
+is the sum over the support of $`X` of the coevaluations $`𝟙_C \longrightarrow X i \otimes Y (-i)`,
+each scaled by $`\omega(i, -i, i)^{-1}`. This scalar cancels the twisted associator in the zigzag
+identity on $`X`, and in the zigzag identity on $`Y` it cancels against $`\omega(-i, i, -i)`, by the
+cocycle identity ({name}`TauCeti.GradedObject.TwistingCocycle.ω_mul_ω_neg_eq_one`). For the free
+rank-one objects $`\delta_g` of $`\mathrm{Vec}^{\omega}_G` this is the standard duality: the dual of
+$`\delta_g` sits in degree $`g^{-1}`, the evaluation is that of the underlying modules, and the
+coevaluation carries the scalar $`\omega(g, g^{-1}, g)^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.TwistedGradedObject.evaluation` and `TauCeti.TwistedGradedObject.coevaluation`: the
-  evaluation `Y ⊗ X ⟶ 𝟙_` and the coevaluation `𝟙_ ⟶ X ⊗ Y`.
-* `TauCeti.TwistedGradedObject.exactPairing`: the exact pairing of a finitely supported graded
-  object `X` with a graded object `Y` whose components `Y (-i)` are right duals of the `X i`.
+* {forward}`TauCeti.TwistedGradedObject.evaluation` and
+  {forward}`TauCeti.TwistedGradedObject.coevaluation`: the evaluation
+  $`Y \otimes X \longrightarrow \mathbb{1}` and the coevaluation
+  $`\mathbb{1} \longrightarrow X \otimes Y`.
+* {forward}`TauCeti.TwistedGradedObject.exactPairing`: the exact pairing of a finitely supported
+  graded object $`X` with a graded object $`Y` whose components $`Y(-i)` are right duals of the
+  $`X(i)`.
 
 ## Main statements
 
-* `TauCeti.TwistedGradedObject.ιTensorObj_evaluation_zero` and
-  `TauCeti.TwistedGradedObject.evaluation_of_ne_zero`: the evaluation on the summands of
-  `Y ⊗ X`.
-* `TauCeti.TwistedGradedObject.coevaluation_zero`: its coevaluation in degree zero, as a sum
-  over any finite set of degrees outside of which `X` vanishes.
+* {forward}`TauCeti.TwistedGradedObject.ιTensorObj_evaluation_zero` and
+  {forward}`TauCeti.TwistedGradedObject.evaluation_of_ne_zero`: the evaluation on the summands of
+  $`Y \otimes X`.
+* {forward}`TauCeti.TwistedGradedObject.coevaluation_zero`: its coevaluation in degree zero, as a
+  sum over any finite set of degrees outside of which $`X` vanishes.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], Example 2.3.8 and
-  §2.10.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], Example 2.3.8
+  and §2.10.
 -/
 
 public section
@@ -69,23 +75,24 @@ section ExactPairing
 
 variable (X Y : GradedObject I C) [∀ i, ExactPairing (X i) (Y (-i))]
 
-/-- The evaluation `Y ⊗ X ⟶ 𝟙_` of graded objects: on the summand `Y j ⊗ X i` of degree zero
-it is the evaluation of `C` for the pairing of `X i` with `Y (-i) = Y j`. -/
+/-- The evaluation $`Y \otimes X \longrightarrow \mathbb{1}` of graded objects: on the summand
+$`Y j \otimes X i` of degree zero it is the evaluation of {lean}`C` for the pairing of {lean}`X i`
+with $`Y(-i) = Y(j)`. -/
 def evaluation : Monoidal.tensorObj Y X ⟶ Monoidal.tensorUnit :=
   toTensorUnitOfDegreeZero (Monoidal.tensorObj Y X) <| tensorObjDesc fun _ i h ↦
     eqToHom (congrArg Y (eq_neg_of_add_eq_zero_left h)) ▷ X i ≫ ε_ (X i) (Y (-i))
 
 variable (c) {X} in
-/-- The coevaluation `𝟙_ ⟶ X ⊗ Y` of graded objects, for `X` of finite support: in degree zero it
-is the sum over the support of the coevaluations `𝟙_ C ⟶ X i ⊗ Y (-i)`, each scaled by
-`(c.ω i (-i) i)⁻¹`. -/
+/-- The coevaluation $`\mathbb{1} \longrightarrow X \otimes Y` of graded objects, for {lean}`X` of
+finite support: in degree zero it is the sum over the support of the coevaluations
+{lean}`𝟙_ C ⟶ X i ⊗ Y (-i)`, each scaled by {lean}`(c.ω i (-i) i)⁻¹`. -/
 def coevaluation (hX : X.HasFiniteSupport) : Monoidal.tensorUnit ⟶ Monoidal.tensorObj X Y :=
   oneOfDegreeZero (Monoidal.tensorObj X Y) <| ∑ i ∈ (X.hasFiniteSupport_iff_finite.mp hX).toFinset,
     (((c.ω i (-i) i)⁻¹ : Rˣ) : R) • (η_ (X i) (Y (-i)) ≫ ιTensorObj X Y i (-i) 0 (add_neg_cancel i))
 
 variable {X} in
-/-- The coevaluation in degree zero is the sum, over any finite set of degrees outside of which `X`
-vanishes, of the coevaluations of `C` scaled by `(c.ω i (-i) i)⁻¹`. -/
+/-- The coevaluation in degree zero is the sum, over any finite set of degrees outside of which
+{lean}`X` vanishes, of the coevaluations of {lean}`C` scaled by $`\omega(i, -i, i)^{-1}`. -/
 lemma coevaluation_zero (hX : X.HasFiniteSupport) (s : Finset I) (hs : ∀ i ∉ s, IsZero (X i)) :
     coevaluation c Y hX 0 = tensorUnit₀.hom ≫ ∑ i ∈ s,
       (((c.ω i (-i) i)⁻¹ : Rˣ) : R) •
@@ -97,7 +104,7 @@ lemma coevaluation_zero (hX : X.HasFiniteSupport) (s : Finset I) (hs : ∀ i ∉
     exact (by simpa using hi : ¬IsZero (X i)) (hs i h)
   · rw [coevaluation_eq_zero_of_isZero_left (by simpa using hi), zero_comp, smul_zero]
 
-/-- The evaluation on a summand `Y j ⊗ X i` of degree zero. -/
+/-- The evaluation on a summand {lean}`Y j ⊗ X i` of degree zero. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_evaluation_zero (j i : I) (h : j + i = 0) :
     ιTensorObj Y X j i 0 h ≫ evaluation X Y 0 =
@@ -112,8 +119,8 @@ lemma evaluation_of_ne_zero {n : I} (hn : n ≠ 0) : evaluation X Y n = 0 :=
 variable [∀ (X₁ X₂ X₃ : GradedObject I C), HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ (X₁ X₂ X₃ : GradedObject I C), HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-/-- The summand of the same degree in the zigzag identity on `X`: the twisted associator
-contributes `c.ω n (-n) n`. -/
+/-- The summand of the same degree in the zigzag identity on {lean}`X`: the twisted associator
+contributes {lean}`c.ω n (-n) n`. -/
 private lemma ι_whiskerRight_associator_whiskerLeft_evaluation_self (n : I) :
     ιTensorObj X Y n (-n) 0 (add_neg_cancel n) ▷ X n ≫
         ιTensorObj (Monoidal.tensorObj X Y) X 0 n n (zero_add n) ≫
@@ -128,9 +135,9 @@ private lemma ι_whiskerRight_associator_whiskerLeft_evaluation_self (n : I) :
   rw [← MonoidalCategory.whiskerLeft_comp_assoc, ιTensorObj_evaluation_zero]
   simp
 
-/-- The summand of opposite degree in the zigzag identity on `Y`: the scalars
-`(c.ω i (-i) i)⁻¹` of the coevaluation and `(c.ω (-i) i (-i))⁻¹` of the inverse twisted associator
-cancel, and what remains is the zigzag identity of `C`. -/
+/-- The summand of opposite degree in the zigzag identity on {lean}`Y`: the scalars
+{lean}`(c.ω i (-i) i)⁻¹` of the coevaluation and {lean}`(c.ω (-i) i (-i))⁻¹` of the inverse twisted
+associator cancel, and what remains is the zigzag identity of {lean}`C`. -/
 private lemma whiskerLeft_ι_associator_inv_whiskerRight_evaluation_of_eq {m i : I}
     (h : m + i = 0) :
     (((c.ω i (-i) i)⁻¹ : Rˣ) : R) • ((ρ_ (Y m)).inv ≫ Y m ◁ η_ (X i) (Y (-i)) ≫
@@ -151,7 +158,8 @@ private lemma whiskerLeft_ι_associator_inv_whiskerRight_evaluation_of_eq {m i :
 variable [MonoidalPreadditive C]
 
 /-- A summand of the coevaluation, followed by the twisted associator and the evaluation, in the
-zigzag identity on `X`: it vanishes unless its degree is that of the component of `X`. -/
+zigzag identity on {lean}`X`: it vanishes unless its degree is that of the component of {lean}`X`.
+-/
 private lemma ι_whiskerRight_associator_whiskerLeft_evaluation_of_ne {i n : I} (hin : i ≠ n) :
     ιTensorObj X Y i (-i) 0 (add_neg_cancel i) ▷ X n ≫
         ιTensorObj (Monoidal.tensorObj X Y) X 0 n n (zero_add n) ≫
@@ -162,9 +170,9 @@ private lemma ι_whiskerRight_associator_whiskerLeft_evaluation_of_ne {i n : I} 
   simp [Monoidal.ι_tensorHom, evaluation_of_ne_zero X Y
     (show -i + n ≠ 0 from fun h ↦ hin (neg_add_eq_zero.mp h))]
 
-/-- A summand of the coevaluation, followed by the inverse twisted associator and the evaluation,
-in the zigzag identity on `Y`: it vanishes unless its degree is opposite to that of the component
-of `Y`. -/
+/-- A summand of the coevaluation, followed by the inverse twisted associator and the evaluation, in
+the zigzag identity on {lean}`Y`: it vanishes unless its degree is opposite to that of the component
+of {lean}`Y`. -/
 private lemma whiskerLeft_ι_associator_inv_whiskerRight_evaluation_of_ne {m i : I}
     (h : m + i ≠ 0) :
     Y m ◁ ιTensorObj X Y i (-i) 0 (add_neg_cancel i) ≫
@@ -179,7 +187,7 @@ variable [MonoidalLinear R C]
   [∀ X₁, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X₁)]
   [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X₂)]
 
-/-- The zigzag identity on `X` for `TwistedGradedObject.exactPairing`. -/
+/-- The zigzag identity on {lean}`X` for {forward}`TwistedGradedObject.exactPairing`. -/
 private lemma whiskerRight_coevaluation_associator_whiskerLeft_evaluation
     (hX : X.HasFiniteSupport) :
     Monoidal.whiskerRight (coevaluation c Y hX) X ≫ (twistedAssociator c.ω X Y X).hom ≫
@@ -199,7 +207,7 @@ private lemma whiskerRight_coevaluation_associator_whiskerLeft_evaluation
     simp [ι_whiskerRight_associator_whiskerLeft_evaluation_of_ne X Y hin]]
   simp [ι_whiskerRight_associator_whiskerLeft_evaluation_self, smul_smul]
 
-/-- The zigzag identity on `Y` for `TwistedGradedObject.exactPairing`. -/
+/-- The zigzag identity on {lean}`Y` for {forward}`TwistedGradedObject.exactPairing`. -/
 private lemma whiskerLeft_coevaluation_associator_inv_whiskerRight_evaluation
     (hX : X.HasFiniteSupport) :
     Monoidal.whiskerLeft Y (coevaluation c Y hX) ≫ (twistedAssociator c.ω Y X Y).inv ≫
@@ -224,10 +232,10 @@ private lemma whiskerLeft_coevaluation_associator_inv_whiskerRight_evaluation
 variable [∀ (X₁ X₂ X₃ X₄ : GradedObject I C), HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
 variable {X} in
-/-- A graded object `X` of finite support is paired with a graded object `Y` whose components
-`Y (-i)` are right duals of the components `X i`: the evaluation is that of `C` on the summands
-`Y (-i) ⊗ X i` of degree zero, and the coevaluation is the sum of the coevaluations of `C`, scaled
-by `(c.ω i (-i) i)⁻¹`. -/
+/-- A graded object {lean}`X` of finite support is paired with a graded object {lean}`Y` whose
+components $`Y(-i)` are right duals of the components $`X(i)`: the evaluation is that of {lean}`C`
+on the summands $`Y (-i) \otimes X i` of degree zero, and the coevaluation is the sum of the
+coevaluations of {lean}`C`, scaled by $`\omega(i, -i, i)^{-1}`. -/
 @[instance_reducible]
 def exactPairing (hX : X.HasFiniteSupport) : ExactPairing (C := TwistedGradedObject c C) X Y where
   coevaluation' := coevaluation c Y hX
@@ -239,14 +247,15 @@ def exactPairing (hX : X.HasFiniteSupport) : ExactPairing (C := TwistedGradedObj
 
 variable {X} (hX : X.HasFiniteSupport)
 
-/-- The evaluation of `TwistedGradedObject.exactPairing` is `TwistedGradedObject.evaluation`. -/
+/-- The evaluation of {name}`TwistedGradedObject.exactPairing` is
+{name}`TwistedGradedObject.evaluation`. -/
 lemma exactPairing_evaluation :
     @ExactPairing.evaluation (TwistedGradedObject c C) _ _ X Y (exactPairing Y hX) =
       evaluation X Y :=
   (rfl)
 
-/-- The coevaluation of `TwistedGradedObject.exactPairing` is
-`TwistedGradedObject.coevaluation`. -/
+/-- The coevaluation of {name}`TwistedGradedObject.exactPairing` is
+{name}`TwistedGradedObject.coevaluation`. -/
 lemma exactPairing_coevaluation :
     @ExactPairing.coevaluation (TwistedGradedObject c C) _ _ X Y (exactPairing Y hX) =
       coevaluation c Y hX :=

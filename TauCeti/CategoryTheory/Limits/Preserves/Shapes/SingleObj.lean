@@ -7,38 +7,43 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear functors preserve invariants of finite groups of invertible order
 
-A functor `J : SingleObj G ⥤ C` is an object of `C` with an action of `G`, and a limit of `J` is
-the object of invariants of that action. Let `G` be a finite group whose order is a unit of a
-commutative ring `k`, and let `C` be a `k`-linear category. The averaging map
-`|G|⁻¹ • ∑_{g ∈ G} J.map g` is a cone over the action
-(`CategoryTheory.Limits.SingleObj.averageCone`), and its lift to a limit cone retracts the
-acted-on object onto the invariants. This retraction is described by equations between
-morphisms, which every additive `k`-linear functor preserves. So every such functor `F` sends a
-limit cone over an action of `G` to a limit cone
-(`CategoryTheory.Limits.SingleObj.isLimitMapConeOfIsUnit`): it preserves limits of shape
-`SingleObj G` (`CategoryTheory.Limits.SingleObj.preservesLimitsOfShape_of_isUnit`), that is,
-`F(V^G) ≅ F(V)^G`.
+A functor $`J` from {name}`CategoryTheory.SingleObj` $`G` to $`C` is an object of $`C` with an
+action of $`G`, and a limit of $`J` is the object of invariants of that action. Let $`G` be a finite
+group whose order is a unit of a commutative ring $`k`, and let $`C` be a $`k`-linear category. The
+averaging map $`|G|^{-1} \cdot \sum_{g \in G} J(g)` is a cone over the action
+({name}`CategoryTheory.Limits.SingleObj.averageCone`), and its lift to a limit cone retracts the
+acted-on object onto the invariants. This retraction is described by equations between morphisms,
+which every additive $`k`-linear functor preserves. So every such functor $`F` sends a limit cone
+over an action of $`G` to a limit cone
+({forward}`CategoryTheory.Limits.SingleObj.isLimitMapConeOfIsUnit`): it preserves limits of shape
+{forward_lean (ns := CategoryTheory.Limits.SingleObj)}`SingleObj G`
+({forward}`CategoryTheory.Limits.SingleObj.preservesLimitsOfShape_of_isUnit`), that is,
+$`F(V^G) \cong F(V)^G`.
 
-For instance, a cohomology theory that is a `k`-linear functor of its coefficients commutes with
+For instance, a cohomology theory that is a $`k`-linear functor of its coefficients commutes with
 invariants of finite groups of invertible order, which is how cohomology of a quotient by a finite
 group is computed from the cohomology of the total space. The hypothesis on the order is needed:
-over `ℤ`, the functor `- ⊗ ℤ/2` sends the invariants `0` of `ℤ/2` acting on `ℤ` by `-1` to `0`,
-while `ℤ/2` acts trivially on `ℤ ⊗ ℤ/2 = ℤ/2`, whose invariants are `ℤ/2`.
+over $`\mathbb{Z}`, the functor $`- \otimes \mathbb{Z}/2` sends the invariants $`0` of
+$`\mathbb{Z}/2` acting on $`\mathbb{Z}` by $`-1` to $`0`, while $`\mathbb{Z}/2` acts trivially on
+$`\mathbb{Z} \otimes \mathbb{Z}/2 = \mathbb{Z}/2`, whose invariants are $`\mathbb{Z}/2`.
 
 ## Main results
 
-* `CategoryTheory.Limits.SingleObj.isLimitMapConeOfIsUnit`: an additive `k`-linear functor sends a
-  limit cone over an action of a finite group whose order is a unit of `k` to a limit cone.
-* `CategoryTheory.Limits.SingleObj.preservesLimitsOfShape_of_isUnit`: such a functor preserves
-  limits of shape `SingleObj G`.
+* {forward}`CategoryTheory.Limits.SingleObj.isLimitMapConeOfIsUnit`: an additive $`k`-linear functor
+  sends a limit cone over an action of a finite group whose order is a unit of $`k` to a limit cone.
+* {forward}`CategoryTheory.Limits.SingleObj.preservesLimitsOfShape_of_isUnit`: such a functor
+  preserves limits of shape {forward_lean (ns := CategoryTheory.Limits.SingleObj)}`SingleObj G`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.G, Proposition 3G.1, for the averaging argument.
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
   pseudo-holomorphic curves*, arXiv:1309.2370v6, Appendix A, Lemma A.4.9, where Čech cohomology
@@ -53,11 +58,12 @@ variable {C : Type*} [Category* C] [Preadditive C] {D : Type*} [Category* D] [Pr
   {k : Type*} [CommRing k] [Linear k C] [Linear k D]
   {G : Type*} [Group G] [Fintype G] (hG : IsUnit (Fintype.card G : k))
 
-/-- **Linear functors preserve invariants.** Let `G` be a finite group whose order is a unit of `k`.
-An additive `k`-linear functor `F` sends a limit cone `c` over an action `J` of `G`, that is, the
-inclusion of the invariants, to a limit cone over `J ⋙ F`: `F` of the invariants of `J` are the
-invariants of `J ⋙ F`. A cone `s` over `J ⋙ F` factors through `F.mapCone c` by the image under
-`F` of the averaging retraction. -/
+/-- *Linear functors preserve invariants.* Let {lean}`G` be a finite group whose order is a unit of
+{lean}`k`. An additive {lean}`k`-linear functor {lean}`F` sends a limit cone {lean}`c` over an
+action {lean}`J` of {lean}`G`, that is, the inclusion of the invariants, to a limit cone over
+{lean}`J ⋙ F`: {lean}`F` of the invariants of {lean}`J` are the invariants of {lean}`J ⋙ F`. A cone
+$`s` over {lean}`J ⋙ F` factors through {lean}`F.mapCone c` by the image under {lean}`F` of the
+averaging retraction. -/
 noncomputable def isLimitMapConeOfIsUnit (F : C ⥤ D) [F.Additive] [F.Linear k]
     {J : SingleObj G ⥤ C} {c : Cone J} (hc : IsLimit c) : IsLimit (F.mapCone c) where
   lift s := s.π.app (SingleObj.star G) ≫ F.map (hc.lift (averageCone hG J))
@@ -71,9 +77,9 @@ noncomputable def isLimitMapConeOfIsUnit (F : C ⥤ D) [F.Additive] [F.Linear k]
     exact (Category.comp_id m).symm
 
 include hG in
-/-- **Linear functors commute with invariants.** For a finite group `G` whose order is a unit of
-`k`, every additive `k`-linear functor preserves limits of shape `SingleObj G`: it sends the
-invariants of an action of `G` to the invariants of the induced action. -/
+/-- *Linear functors commute with invariants.* For a finite group {lean}`G` whose order is a unit of
+{lean}`k`, every additive {lean}`k`-linear functor preserves limits of shape {lean}`SingleObj G`: it
+sends the invariants of an action of {lean}`G` to the invariants of the induced action. -/
 theorem preservesLimitsOfShape_of_isUnit (F : C ⥤ D) [F.Additive] [F.Linear k] :
     PreservesLimitsOfShape (SingleObj G) F :=
   ⟨⟨fun hc ↦ ⟨isLimitMapConeOfIsUnit hG F hc⟩⟩⟩

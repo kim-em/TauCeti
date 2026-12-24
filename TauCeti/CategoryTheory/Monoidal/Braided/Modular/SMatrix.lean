@@ -10,40 +10,50 @@ public import TauCeti.CategoryTheory.Monoidal.Pivotal.Braided
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Nondegenerate
 public import TauCeti.CategoryTheory.Preadditive.Schur
 public import TauCeti.CategoryTheory.Simple.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The S-matrix of a braided pivotal category
 
-For a braided pivotal category `C` over an algebraically closed field `k` with simple unit, the
-(unnormalized) S-matrix is indexed by the isomorphism classes of simple objects:
-`S_ij` is the left trace of the double braiding `β_(Sᵢ, Sⱼ) ≫ β_(Sⱼ, Sᵢ)` of the chosen
-representatives, read in `k` through `End (𝟙_ C) ≃ₐ[k] k`. We also define the dimensions `d_i` of
-the simple classes, the duality matrix `E` with `E_ij = 1` exactly when `Sᵢ ≅ Sⱼᘁ`, and the
-diagonal matrix `T` of inverse twists.
+For a braided pivotal category $`C` over an algebraically closed field $`k` with simple unit, the
+(unnormalized) S-matrix is indexed by the isomorphism classes of simple objects: $`S_{ij}` is the
+left trace of the double braiding $`\beta_{S_i, S_j} \gg \beta_{S_j, S_i}` of the chosen
+representatives, read in $`k` through $`\operatorname{End}(𝟙_C)` and $`k`, isomorphic as
+$`k`-algebras,. We also define the dimensions $`d_i` of the simple classes, the duality matrix $`E`
+with $`E_{ij} = 1` exactly when $`S_i \cong S_j^\vee`, and the diagonal matrix $`T` of inverse
+twists.
 
 The double braiding is natural, so the trace does not depend on the chosen representatives
-(`CategoryTheory.Iso.sMatrix_eq_of_iso`). Trace cyclicity makes `S` symmetric. The double braiding
-with the unit is the identity, so the unit row of `S` is the row of dimensions, `S_0i = d_i`. In
-a spherical category, the double braiding of `Xᘁ ⊗ Yᘁ` is the mate of that of `Y ⊗ X`, which gives
-`S_{i* j*} = S_ij`. In a finite semisimple category, the dimension `d_i` of every simple class is
-nonzero (`TauCeti.simpleDim_ne_zero`).
+({forward}`CategoryTheory.Iso.sMatrix_eq_of_iso`). Trace cyclicity makes $`S` symmetric. The double
+braiding with the unit is the identity, so the unit row of $`S` is the row of dimensions,
+$`S_{0i} = d_i`. In a spherical category, the double braiding of $`X^\vee \otimes Y^\vee` is the
+mate of that of $`Y \otimes X`, which gives $`S_{i^* j^*} = S_{ij}`. In a finite semisimple
+category, the dimension $`d_i` of every simple class is nonzero
+({forward}`TauCeti.simpleDim_ne_zero`).
 
 ## Main declarations
 
-* `TauCeti.sMatrix`, `TauCeti.dualMatrix`, `TauCeti.tMatrix`, `TauCeti.simpleDim`: the S-matrix,
-  the duality matrix, the T-matrix and the dimensions of the simple classes;
-* `TauCeti.simpleDim_classOf_unit`, `TauCeti.simpleDim_ne_zero`: the unit has dimension `1`, and
-  every simple class of a finite semisimple pivotal category has nonzero dimension;
-* `CategoryTheory.Iso.sMatrix_eq_of_iso`, `CategoryTheory.Iso.simpleDim_eq_of_iso`: independence of
-  the chosen simple representatives;
-* `TauCeti.sMatrix_comm`, `TauCeti.sMatrix_transpose`: the S-matrix is symmetric;
-* `CategoryTheory.Iso.sMatrix_eq_simpleDim_of_iso_unit`, `TauCeti.sMatrix_classOf_unit`,
-  `TauCeti.sMatrix_classOf_unit_right`: the unit row and column are the dimensions;
-* `CategoryTheory.Iso.sMatrix_eq_of_iso_rightDual`: in a spherical category, `S_{i* j*} = S_ij`.
+* {forward}`TauCeti.sMatrix`, {forward}`TauCeti.dualMatrix`, {forward}`TauCeti.tMatrix`,
+  {forward}`TauCeti.simpleDim`: the S-matrix, the duality matrix, the T-matrix and the dimensions of
+  the simple classes;
+* {forward}`TauCeti.simpleDim_classOf_unit`, {forward}`TauCeti.simpleDim_ne_zero`: the unit has
+  dimension $`1`, and every simple class of a finite semisimple pivotal category has nonzero
+  dimension;
+* {forward}`CategoryTheory.Iso.sMatrix_eq_of_iso`,
+  {forward}`CategoryTheory.Iso.simpleDim_eq_of_iso`: independence of the chosen simple
+  representatives;
+* {forward}`TauCeti.sMatrix_comm`, {forward}`TauCeti.sMatrix_transpose`: the S-matrix is symmetric;
+* {forward}`CategoryTheory.Iso.sMatrix_eq_simpleDim_of_iso_unit`,
+  {forward}`TauCeti.sMatrix_classOf_unit`, {forward}`TauCeti.sMatrix_classOf_unit_right`: the unit
+  row and column are the dimensions;
+* {forward}`CategoryTheory.Iso.sMatrix_eq_of_iso_rightDual`: in a spherical category,
+  $`S_{i^* j^*} = S_{ij}`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.13
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.13
 -/
 
 public section
@@ -60,7 +70,7 @@ variable (k : Type w) [Zero k] [One k]
 variable (C : Type u) [Category.{v} C] [Limits.HasZeroMorphisms C] [MonoidalCategory C]
   [RightRigidCategory C]
 
-/-- The duality matrix: `E_ij = 1` if `Sᵢ ≅ Sⱼᘁ` and `E_ij = 0` otherwise. -/
+/-- The duality matrix: $`E_{ij} = 1` if $`S_i \cong S_j^\vee` and $`E_{ij} = 0` otherwise. -/
 noncomputable def dualMatrix : Matrix (SimpleClasses C) (SimpleClasses C) k := by
   classical
   exact fun i j => if Nonempty (i.repr ≅ (j.repr)ᘁ) then 1 else 0
@@ -95,8 +105,8 @@ section Twist
 
 variable [BraidedCategory C] [∀ i : SimpleClasses C, FiniteDimensional k (i.repr ⟶ i.repr)]
 
-/-- The T-matrix: the diagonal matrix of the inverse twists `θ_i⁻¹` of the simple classes, for
-the twist of the braided pivotal structure. -/
+/-- The T-matrix: the diagonal matrix of the inverse twists $`\theta_i^{-1}` of the simple classes,
+for the twist of the braided pivotal structure. -/
 noncomputable def tMatrix : Matrix (SimpleClasses C) (SimpleClasses C) k := by
   classical
   exact Matrix.diagonal fun i => endAlgEquivOfSimple k i.repr
@@ -126,7 +136,8 @@ end Twist
 
 variable [Simple (𝟙_ C)] [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)]
 
-/-- The dimension `d_i` of a simple class: the left dimension of its representative, read in `k`. -/
+/-- The dimension $`d_i` of a simple class: the left dimension of its representative, read in
+{lean}`k`. -/
 noncomputable def simpleDim (i : SimpleClasses C) : k :=
   endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim i.repr))
 
@@ -134,7 +145,7 @@ section SimpleDim
 
 variable {k C}
 
-/-- The defining formula of `TauCeti.simpleDim`. -/
+/-- The defining formula of {name}`TauCeti.simpleDim`. -/
 theorem simpleDim_def (i : SimpleClasses C) :
     simpleDim k C i = endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim i.repr)) :=
   (rfl)
@@ -145,7 +156,7 @@ theorem _root_.CategoryTheory.Iso.simpleDim_eq_of_iso {i : SimpleClasses C} {X :
     simpleDim k C i = endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X)) := by
   rw [simpleDim_def, leftDim_congr e]
 
-/-- The dimension of the simple class of the tensor unit is `1`. -/
+/-- The dimension of the simple class of the tensor unit is $`1`. -/
 @[simp] theorem simpleDim_classOf_unit :
     simpleDim k C (SimpleClasses.classOf (𝟙_ C)) = 1 := by
   rw [(SimpleClasses.classOfReprIso (𝟙_ C)).simpleDim_eq_of_iso, leftDim_unit, End.of_id, map_one]
@@ -154,16 +165,16 @@ end SimpleDim
 
 variable [BraidedCategory C]
 
-/-- The unnormalized S-matrix: `S_ij` is the left trace of the double braiding
-`β_(Sᵢ, Sⱼ) ≫ β_(Sⱼ, Sᵢ)` of the chosen representatives of the simple classes `i` and `j`, read
-in `k`. -/
+/-- The unnormalized S-matrix: $`S_{ij}` is the left trace of the double braiding
+$`\beta_{S_i, S_j} \gg \beta_{S_j, S_i}` of the chosen representatives of the simple classes $`i`
+and $`j`, read in {lean}`k`. -/
 noncomputable def sMatrix : Matrix (SimpleClasses C) (SimpleClasses C) k := fun i j =>
   endAlgEquivOfSimple k (𝟙_ C)
     (End.of (leftTrace ((β_ i.repr j.repr).hom ≫ (β_ j.repr i.repr).hom)))
 
 variable {k C}
 
-/-- The defining formula of `TauCeti.sMatrix`. -/
+/-- The defining formula of {name}`TauCeti.sMatrix`. -/
 theorem sMatrix_apply (i j : SimpleClasses C) :
     sMatrix k C i j =
       endAlgEquivOfSimple k (𝟙_ C)
@@ -177,7 +188,7 @@ theorem _root_.CategoryTheory.Iso.sMatrix_eq_of_iso
       endAlgEquivOfSimple k (𝟙_ C) (End.of (leftTrace ((β_ X Y).hom ≫ (β_ Y X).hom))) := by
   rw [sMatrix, eX.leftTrace_braiding_comp_braiding_congr eY]
 
-/-- **Symmetry of the S-matrix**: `S_ij = S_ji`. -/
+/-- *Symmetry of the S-matrix*: $`S_{ij} = S_{ji}`. -/
 theorem sMatrix_comm (i j : SimpleClasses C) : sMatrix k C i j = sMatrix k C j i := by
   rw [sMatrix, sMatrix, leftTrace_comm]
 
@@ -185,26 +196,26 @@ theorem sMatrix_comm (i j : SimpleClasses C) : sMatrix k C i j = sMatrix k C j i
 @[simp] theorem sMatrix_transpose : (sMatrix k C).transpose = sMatrix k C :=
   Matrix.ext fun i j => sMatrix_comm j i
 
-/-- **The unit row of the S-matrix**: if `Sᵢ` is the unit object then `S_ij = d_j`. -/
+/-- *The unit row of the S-matrix*: if $`S_i` is the unit object then $`S_{ij} = d_j`. -/
 theorem _root_.CategoryTheory.Iso.sMatrix_eq_simpleDim_of_iso_unit
     {i : SimpleClasses C} (e : i.repr ≅ 𝟙_ C)
     (j : SimpleClasses C) : sMatrix k C i j = simpleDim k C j := by
   rw [e.sMatrix_eq_of_iso (Iso.refl _), leftTrace_braiding_unit_comp_braiding, simpleDim]
 
 /-- The row of the S-matrix at the class of the unit object is the row of dimensions:
-`S_0j = d_j`. -/
+$`S_{0j} = d_j`. -/
 @[simp] theorem sMatrix_classOf_unit (j : SimpleClasses C) :
     sMatrix k C (SimpleClasses.classOf (𝟙_ C)) j = simpleDim k C j :=
   (SimpleClasses.classOfReprIso _).sMatrix_eq_simpleDim_of_iso_unit j
 
 /-- The column of the S-matrix at the class of the unit object is the column of dimensions:
-`S_i0 = d_i`. -/
+$`S_{i0} = d_i`. -/
 @[simp] theorem sMatrix_classOf_unit_right (i : SimpleClasses C) :
     sMatrix k C i (SimpleClasses.classOf (𝟙_ C)) = simpleDim k C i := by
   rw [sMatrix_comm, sMatrix_classOf_unit]
 
-/-- **Duality of the S-matrix**: in a spherical category, if `Sᵢ'` and `Sⱼ'` are the duals of `Sᵢ`
-and `Sⱼ` then `S_i'j' = S_ij`. -/
+/-- *Duality of the S-matrix*: in a spherical category, if $`S_i'` and $`S_j'` are the duals of
+$`S_i` and $`S_j` then $`S_i'j' = S_{ij}`. -/
 theorem _root_.CategoryTheory.Iso.sMatrix_eq_of_iso_rightDual
     [SphericalCategory C] {i j i' j' : SimpleClasses C}
     (ei : i'.repr ≅ (i.repr)ᘁ) (ej : j'.repr ≅ (j.repr)ᘁ) :

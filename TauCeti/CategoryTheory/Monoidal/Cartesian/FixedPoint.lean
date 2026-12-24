@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed global points of internal actions
 
-Let a monoid object `G` act on `X` in a cartesian monoidal category. A global point `x` of `X` is
-fixed by `G` when its orbit morphism `G ⟶ X`, `g ↦ g • x`, is the constant morphism at `x`.
-Equivalently, every `T`-point of `G` fixes the restriction of `x` to `T`, for every test object
-`T`. Fixing only the global points of `G` is weaker: for group schemes over a field these are only
-the rational points.
+Let a monoid object $`G` act on $`X` in a cartesian monoidal category. A global point $`x` of $`X`
+is fixed by $`G` when its orbit morphism $`G \longrightarrow X`, $`g \mapsto g \cdot x`, is the
+constant morphism at $`x`. Equivalently, every $`T`-point of $`G` fixes the restriction of $`x` to
+$`T`, for every test object $`T`. Fixing only the global points of $`G` is weaker: for group schemes
+over a field these are only the rational points.
 
-Under the trivial action `ModObj.trivialAction` every global point is fixed, and equivariant
-morphisms carry fixed points to fixed points. For a group object, `x` is fixed exactly when its
-stabilizer is all of `G`: the stabilizing `T`-points are all of `T ⟶ G` for every `T`, or
-equivalently the inclusion of the stabilizer into `G` is an isomorphism. For group schemes this
-is the scheme-theoretic stabilizer, so a point can fail to be fixed even though every rational
-point of the group fixes it.
+Under the trivial action {name (full := CategoryTheory.ModObj.trivialAction)}`ModObj.trivialAction`
+every global point is fixed, and equivariant morphisms carry fixed points to fixed points. For a
+group object, $`x` is fixed exactly when its stabilizer is all of $`G`: the stabilizing $`T`-points
+are all of $`T \longrightarrow G` for every $`T`, or equivalently the inclusion of the stabilizer
+into $`G` is an isomorphism. For group schemes this is the scheme-theoretic stabilizer, so a point
+can fail to be fixed even though every rational point of the group fixes it.
 
 ## Main declarations
 
-* `TauCeti.IsFixedPoint`: the orbit morphism of `x` is constant.
-* `TauCeti.isFixedPoint_iff_forall_smul`: `x` is fixed by every test-object point of `G`.
-* `TauCeti.isFixedPoint_trivialAction`: every point is fixed under the trivial action.
-* `TauCeti.IsFixedPoint.comp`: equivariant morphisms preserve fixed points.
-* `TauCeti.isFixedPoint_iff_forall_stabilizerPoints_eq_top` and
-  `TauCeti.isFixedPoint_iff_isIso_stabilizer_incl`: a point is fixed exactly when its stabilizer
-  is the whole group.
+* {forward}`TauCeti.IsFixedPoint`: the orbit morphism of $`x` is constant.
+* {forward}`TauCeti.isFixedPoint_iff_forall_smul`: $`x` is fixed by every test-object point of $`G`.
+* {forward}`TauCeti.isFixedPoint_trivialAction`: every point is fixed under the trivial action.
+* {forward}`TauCeti.IsFixedPoint.comp`: equivariant morphisms preserve fixed points.
+* {forward}`TauCeti.isFixedPoint_iff_forall_stabilizerPoints_eq_top` and
+  {forward}`TauCeti.isFixedPoint_iff_isIso_stabilizer_incl`: a point is fixed exactly when its
+  stabilizer is the whole group.
 -/
 
 public section
@@ -49,8 +52,8 @@ section Monoid
 
 variable [MonObj G]
 
-/-- A global point `x` is fixed by `G` when its orbit morphism `g ↦ g • x` is the constant
-morphism at `x`. -/
+/-- A global point {lean}`x` is fixed by {lean}`G` when its orbit morphism $`g \mapsto g \cdot x` is
+the constant morphism at {lean}`x`. -/
 def IsFixedPoint [ModObj G X] (x : 𝟙_ C ⟶ X) : Prop :=
   orbitMap G x = toUnit G ≫ x
 
@@ -60,20 +63,21 @@ theorem isFixedPoint_iff [ModObj G X] {x : 𝟙_ C ⟶ X} :
     IsFixedPoint G x ↔ orbitMap G x = toUnit G ≫ x :=
   Iff.rfl
 
-/-- A global point is fixed exactly when every `T`-point of `G` fixes its restriction to `T`. -/
+/-- A global point is fixed exactly when every $`T`-point of {lean}`G` fixes its restriction to
+$`T`. -/
 theorem isFixedPoint_iff_forall_smul [ModObj G X] {x : 𝟙_ C ⟶ X} :
     IsFixedPoint G x ↔ ∀ ⦃T : C⦄ (g : T ⟶ G), g • (toUnit T ≫ x) = toUnit T ≫ x := by
   refine ⟨fun h T g ↦ ?_, fun h ↦ ?_⟩
   · rw [← comp_orbitMap, isFixedPoint_iff.mp h, ← Category.assoc, toUnit_unique (g ≫ toUnit G)]
   · rw [isFixedPoint_iff, ← Category.id_comp (orbitMap G x), comp_orbitMap, h]
 
-/-- A test-object point of `G` fixes the restriction of a fixed point. -/
+/-- A test-object point of {lean}`G` fixes the restriction of a fixed point. -/
 @[simp]
 theorem IsFixedPoint.smul_eq [ModObj G X] {x : 𝟙_ C ⟶ X} (hx : IsFixedPoint G x) {T : C}
     (g : T ⟶ G) : g • (toUnit T ≫ x) = toUnit T ≫ x :=
   isFixedPoint_iff_forall_smul.mp hx g
 
-/-- A global point of `G` fixes a fixed point. -/
+/-- A global point of {lean}`G` fixes a fixed point. -/
 @[simp]
 theorem IsFixedPoint.smul_eq_self [ModObj G X] {x : 𝟙_ C ⟶ X} (hx : IsFixedPoint G x)
     (g : 𝟙_ C ⟶ G) : g • x = x := by
@@ -98,7 +102,7 @@ section Group
 
 variable {G} [GrpObj G] [ModObj G X] {x : 𝟙_ C ⟶ X}
 
-/-- A global point is fixed exactly when, for every test object `T`, every `T`-point of `G`
+/-- A global point is fixed exactly when, for every test object $`T`, every $`T`-point of {lean}`G`
 stabilizes it. -/
 theorem isFixedPoint_iff_forall_stabilizerPoints_eq_top :
     IsFixedPoint G x ↔ ∀ T : C, stabilizerPoints G x T = ⊤ := by

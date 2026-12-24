@@ -15,28 +15,32 @@ import Mathlib.CategoryTheory.Adjunction.Opposites
 import Mathlib.CategoryTheory.Limits.Preserves.Opposites
 import Mathlib.CategoryTheory.Monad.Limits
 
+set_option doc.verso true
+
 /-!
 # Left Kan extensions along dense functors
 
-If `F : C ⥤ D` is dense and `G : D ⥤ E` preserves the left Kan extension of `F` along itself
-(for instance, when `G` preserves the canonical colimits computing the density of `F`), then `G`
-is the left Kan extension of `F ⋙ G` along `F` via `𝟙 (F ⋙ G)`.
+If $`F : C \to D` is dense and $`G : D \to E` preserves the left Kan extension of $`F` along itself
+(for instance, when $`G` preserves the canonical colimits computing the density of $`F`), then $`G`
+is the left Kan extension of $`F \ggg G` along $`F` via $`\mathbb{1}_{F \ggg G}`.
 
-If moreover `C` is small and `D` is locally small with small colimits, the restricted Yoneda
-functor `D ⥤ Cᵒᵖ ⥤ Type w` of `F` is fully faithful, and the left Kan extension of `F` along
-the Yoneda embedding is left adjoint to it. So `D` is a reflective subcategory of the presheaf
-category `Cᵒᵖ ⥤ Type w`, and is therefore complete. This is how one sees that a locally
-presentable category, which has a small dense subcategory of presentable objects, is complete.
+If moreover $`C` is small and $`D` is locally small with small colimits, the restricted Yoneda
+functor $`D \to (C^{\mathrm{op}} \to \operatorname{Type} w)` of $`F` is fully faithful, and the left
+Kan extension of $`F` along the Yoneda embedding is left adjoint to it. So $`D` is a reflective
+subcategory of the presheaf category $`C^{\mathrm{op}} \to \operatorname{Type} w`, and is therefore
+complete. This is how one sees that a locally presentable category, which has a small dense
+subcategory of presentable objects, is complete.
 
-In the same situation, every functor `G : D ⥤ E` to a locally small category that preserves
-small colimits is a left adjoint. For `Z : E`, the presheaf `X ↦ (G.obj (F.obj X) ⟶ Z)` on `C`
-is sent by the left Kan extension of `F` along the Yoneda embedding to an object `R` of `D`, and
-the induced morphism `G.obj R ⟶ Z` is a solution set for `Z`: every morphism `G.obj Y ⟶ Z`
-factors through it. The general adjoint functor theorem, applied to `G.op`, concludes.
+In the same situation, every functor $`G : D \to E` to a locally small category that preserves small
+colimits is a left adjoint. For $`Z : E`, the presheaf $`X \mapsto (G(F(X)) \to Z)` on $`C` is sent
+by the left Kan extension of $`F` along the Yoneda embedding to an object $`R` of $`D`, and the
+induced morphism $`G(R) \to Z` is a solution set for $`Z`: every morphism $`G(Y) \to Z` factors
+through it. The general adjoint functor theorem, applied to {name}`CategoryTheory.Functor.op` of
+$`G`, concludes.
 
 ## References
 
-* J. Adámek and J. Rosický, *Locally Presentable and Accessible Categories*, London Math. Soc.
+* J. Adámek and J. Rosický, _Locally Presentable and Accessible Categories_, London Math. Soc.
   Lecture Note Series 189, Cambridge Univ. Press (1994), Corollary 1.28 and Theorem 1.66.
 -/
 
@@ -53,9 +57,10 @@ section
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {E : Type u₃} [Category.{v₃} E]
 
-/-- If `F : C ⥤ D` is dense and `G : D ⥤ E` preserves the left Kan extension of `F` along itself
-(in particular, when `G` preserves colimits of the canonical density diagrams), then `G` is the
-left Kan extension of `F ⋙ G` along `F` via `𝟙 (F ⋙ G)`. -/
+/-- If {lean}`F : C ⥤ D` is dense and {lean}`G : D ⥤ E` preserves the left Kan extension of
+{lean}`F` along itself (in particular, when {lean}`G` preserves colimits of the canonical density
+diagrams), then {lean}`G` is the left Kan extension of {lean}`F ⋙ G` along {lean}`F` via
+{lean}`𝟙 (F ⋙ G)`. -/
 lemma isLeftKanExtension_id (F : C ⥤ D) [F.IsDense] (G : D ⥤ E)
     [G.PreservesLeftKanExtension F F] :
     G.IsLeftKanExtension (𝟙 (F ⋙ G)) := by
@@ -71,10 +76,10 @@ section Reflective
 variable {C : Type w} [SmallCategory C] {D : Type u₂} [Category.{v₂} D] [LocallySmall.{w} D]
   [HasColimitsOfSize.{w, w} D]
 
-/-- A dense functor `F : C ⥤ D` from a small category to a locally small category with small
-colimits exhibits `D` as a reflective subcategory of presheaves on `C`: the restricted Yoneda
-functor `D ⥤ Cᵒᵖ ⥤ Type w` is fully faithful, with left adjoint the left Kan extension of `F`
-along the Yoneda embedding. -/
+/-- A dense functor {lean}`F : C ⥤ D` from a small category to a locally small category with small
+colimits exhibits {lean}`D` as a reflective subcategory of presheaves on {lean}`C`: the restricted
+Yoneda functor {lean}`D ⥤ Cᵒᵖ ⥤ Type w` is fully faithful, with left adjoint the left Kan extension
+of {lean}`F` along the Yoneda embedding. -/
 noncomputable instance reflectiveRestrictedShrinkYoneda (F : C ⥤ D) [F.IsDense] :
     Reflective (Presheaf.restrictedShrinkYoneda.{w} F) where
   L := shrinkYoneda.{w}.leftKanExtension F
@@ -85,9 +90,9 @@ complete. -/
 theorem hasLimitsOfSize (F : C ⥤ D) [F.IsDense] : HasLimitsOfSize.{w, w} D :=
   hasLimits_of_reflective (Presheaf.restrictedShrinkYoneda.{w} F)
 
-/-- Left adjoint functor theorem: if a locally small category `D` with small colimits has a dense
-functor `F` from a small category, then every functor from `D` to a locally small category that
-preserves small colimits is a left adjoint. -/
+/-- Left adjoint functor theorem: if a locally small category {lean}`D` with small colimits has a
+dense functor {lean}`F` from a small category, then every functor from {lean}`D` to a locally small
+category that preserves small colimits is a left adjoint. -/
 theorem isLeftAdjoint_of_preservesColimits (F : C ⥤ D) [F.IsDense] {E : Type u₃}
     [Category.{v₃} E] [LocallySmall.{w} E]
     (G : D ⥤ E) [PreservesColimitsOfSize.{w, w} G] : G.IsLeftAdjoint := by

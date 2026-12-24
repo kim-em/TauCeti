@@ -9,16 +9,21 @@ public import TauCeti.CategoryTheory.Grothendieck.Basic
 public import TauCeti.CategoryTheory.Grothendieck.Section
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fiberwise transport data and compatible section automorphisms
 
-`TransportSection` is a presentation of a section by objects and arrows in the
-actual fibers. `sectionFunctor` sends these transport data to the section category
-in `CategoryTheory.Grothendieck.Section`; the underlying total functor factors
-through that existing category. This presentation retains the original fiber
-carriers, so its automorphisms can be identified with compatible families of
-fiber automorphisms, with transitions given by transport and conjugation.
+{forward (full := TauCeti.TransportSection)}`TransportSection` is a presentation of a section by
+objects and arrows in the actual fibers.
+{forward (full := TauCeti.TransportSection.sectionFunctor)}`sectionFunctor` sends these transport
+data to the section category in
+{name (full := TauCeti.CategoryTheory.Grothendieck.Section)}`CategoryTheory.Grothendieck.Section`;
+the underlying total functor factors through that existing category. This presentation retains the
+original fiber carriers, so its automorphisms can be identified with compatible families of fiber
+automorphisms, with transitions given by transport and conjugation.
 
 The completed-label isomorphisms below require only invertibility of the chosen
 label and limits at its specified endpoints. They use the existing section
@@ -26,12 +31,17 @@ coefficient diagrams, rather than a second construction of coefficient maps.
 Their projections are the represented fiber arrows; identity, composition and
 inversion agree with those of labels.
 
-The constructions use Mathlib's `Grothendieck.ι`, `Aut.autMulEquivOfIso`,
-`Functor.mapAut`, `GrpCat.sectionsSubgroup` and `HasLimit.isoOfNatIso`.
+The constructions use Mathlib's {name (full := CategoryTheory.Grothendieck.ι)}`Grothendieck.ι`,
+{name (full := CategoryTheory.Aut.autMulEquivOfIso)}`Aut.autMulEquivOfIso`,
+{name (full := CategoryTheory.Functor.mapAut)}`Functor.mapAut`, {name}`GrpCat.sectionsSubgroup` and
+{name (full := CategoryTheory.Limits.HasLimit.isoOfNatIso)}`HasLimit.isoOfNatIso`.
 
-Adapted from `Mei/CategoryTheory/Grothendieck/TransportSection.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/TransportSection.lean][TransportSection] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`bac6f02d25746bc1c2ec808601d4e9284911c475` (Apache 2.0).
+[bac6f02d25746bc1c2ec808601d4e9284911c475][Mei-bac6f02] (Apache 2.0).
+
+[TransportSection]: https://github.com/yuma-mizuno-lean/Mei/blob/bac6f02d25746bc1c2ec808601d4e9284911c475/Mei/CategoryTheory/Grothendieck/TransportSection.lean
+[Mei-bac6f02]: https://github.com/yuma-mizuno-lean/Mei/tree/bac6f02d25746bc1c2ec808601d4e9284911c475
 -/
 
 public section

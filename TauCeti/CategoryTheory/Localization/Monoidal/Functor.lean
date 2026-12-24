@@ -8,15 +8,19 @@ module
 public import Mathlib.CategoryTheory.Localization.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import TauCeti.CategoryTheory.Monoidal.Braided.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braided universal property of localized monoidal categories
 
-Let `L : C ⥤ D` be a braided monoidal localization functor for `W`, and let `F : D ⥤ E` lift a
-braided monoidal functor `G : C ⥤ E` along `L`. Mathlib's
-`CategoryTheory.Localization.Monoidal.functorMonoidalOfComp` equips `F` with a strong monoidal
-structure making the lifting isomorphism `L ⋙ F ≅ G` monoidal. This file upgrades that structure
-to a braided monoidal structure (`CategoryTheory.Localization.Monoidal.functorBraidedOfComp`).
+Let $`L : C \rightsquigarrow D` be a braided monoidal localization functor for $`W`, and let
+$`F : D \rightsquigarrow E` lift a braided monoidal functor $`G : C \rightsquigarrow E` along $`L`.
+Mathlib's {name}`CategoryTheory.Localization.Monoidal.functorMonoidalOfComp` equips $`F` with a
+strong monoidal structure making the lifting isomorphism $`L \ggg F \cong G` monoidal. This file
+upgrades that structure to a braided monoidal structure
+({forward}`CategoryTheory.Localization.Monoidal.functorBraidedOfComp`).
 -/
 
 public section
@@ -32,9 +36,9 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W] [L.Braided]
   (F : D ⥤ E) (G : C ⥤ E) [G.Braided] [W.ContainsIdentities] [Lifting L W G F]
 
-/-- When `L : C ⥤ D` is a braided monoidal localization functor and `F : D ⥤ E` lifts a braided
-monoidal functor `G : C ⥤ E` along `L`, the monoidal structure `functorMonoidalOfComp L W F G`
-on `F` respects the braiding. -/
+/-- When {lean}`L : C ⥤ D` is a braided monoidal localization functor and {lean}`F : D ⥤ E` lifts a
+braided monoidal functor {lean}`G : C ⥤ E` along {lean}`L`, the monoidal structure
+{lean}`functorMonoidalOfComp L W F G` on {lean}`F` respects the braiding. -/
 theorem curriedTensorPreIsoPost_braiding (M N : D) :
     ((curriedTensorPreIsoPost L W F G).hom.app M).app N ≫ F.map (β_ M N).hom =
       (β_ (F.obj M) (F.obj N)).hom ≫
@@ -56,17 +60,17 @@ theorem curriedTensorPreIsoPost_braiding (M N : D) :
 
 -- `@[expose]` is required so `(functorBraidedOfComp L W F G).toLaxBraided.toLaxMonoidal` unfolds to
 -- `(functorMonoidalOfComp L W F G).toLaxMonoidal` during downstream typeclass synthesis.
-/-- Braided monoidal structure on `F`, given that `F` lifts a braided monoidal functor `G` along a
-braided monoidal localization functor `L`. Its underlying monoidal structure is
-`functorMonoidalOfComp L W F G`. -/
+/-- Braided monoidal structure on {lean}`F`, given that {lean}`F` lifts a braided monoidal functor
+{lean}`G` along a braided monoidal localization functor {lean}`L`. Its underlying monoidal structure
+is {lean}`functorMonoidalOfComp L W F G`. -/
 @[expose, instance_reducible]
 noncomputable def functorBraidedOfComp : F.Braided :=
   letI : F.Monoidal := functorMonoidalOfComp L W F G
   { toMonoidal := functorMonoidalOfComp L W F G
     braided M N := curriedTensorPreIsoPost_braiding L W F G M N }
 
-/-- The underlying strong monoidal structure of `functorBraidedOfComp` is
-`functorMonoidalOfComp`. -/
+/-- The underlying strong monoidal structure of {name}`functorBraidedOfComp` is
+{name}`functorMonoidalOfComp`. -/
 @[simp]
 theorem functorBraidedOfComp_toMonoidal :
     (functorBraidedOfComp L W F G).toMonoidal = functorMonoidalOfComp L W F G :=

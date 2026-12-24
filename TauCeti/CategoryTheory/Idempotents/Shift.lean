@@ -10,68 +10,95 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Shift.Adjunction
 public import Mathlib.CategoryTheory.Shift.Induced
 public import TauCeti.CategoryTheory.Idempotents.FunctorExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shift on the idempotent completion
 
-A shift on a category `C` by an additive monoid `A` induces a shift on its idempotent completion
-`Karoubi C`: the shift by `a` sends an object `(X, e)` to `(X⟦a⟧, e⟦a⟧')` and a morphism `f` to
-`f⟦a⟧'`, that is, it is the extension `(functorExtension₂ C C).obj (shiftFunctor C a)` of the shift
-functor of `C`. The structure isomorphisms of the shift are determined by those of `C`, since the
-restriction of functors along `toKaroubi C` is fully faithful (`Karoubi C` is idempotent
-complete); this is Mathlib's `HasShift.induced`. With this shift the embedding `toKaroubi C`
-commutes with the shifts, and its comparison isomorphisms have identity underlying morphisms.
+A shift on a category $`C` by an additive monoid $`A` induces a shift on its idempotent completion
+{name}`CategoryTheory.Idempotents.Karoubi` $`C`: the shift by $`a` sends an object $`(X, e)` to
+$`(X[\![a]\!], e[\![a]\!]')` and a morphism $`f` to $`f[\![a]\!]'`, that is, it is the extension
+$`\operatorname{functorExtension_2}(C, C)(\operatorname{shiftFunctor}(C, a))` of the shift functor
+of $`C`. The structure isomorphisms of the shift are determined by those of $`C`, since the
+restriction of functors along $`\operatorname{toKaroubi}(C)` is fully faithful
+({name}`CategoryTheory.Idempotents.Karoubi` $`C` is idempotent complete); this is Mathlib's
+{name (full := CategoryTheory.HasShift.induced)}`HasShift.induced`. With this shift the embedding
+$`\operatorname{toKaroubi}(C)` commutes with the shifts, and its comparison isomorphisms have
+identity underlying morphisms.
 
-When `C` is preadditive and its shift functors are additive, so are the shift functors of
-`Karoubi C`. This is the shift used to make the idempotent completion of a pretriangulated
-category pretriangulated (`TauCeti/CategoryTheory/Triangulated/Karoubi/Basic.lean`).
+When $`C` is preadditive and its shift functors are additive, so are the shift functors of
+{name}`CategoryTheory.Idempotents.Karoubi` $`C`. This is the shift used to make the idempotent
+completion of a pretriangulated category pretriangulated
+({module -checked}`TauCeti.CategoryTheory.Triangulated.Karoubi.Basic`).
 
-A functor `F : C ⥤ D` commuting with the shifts extends to a functor `Karoubi C ⥤ Karoubi D`
-commuting with the shifts: its commutation isomorphism with the shift by `a` is the image of that
-of `F` under `functorExtension₂`, with underlying morphisms `F(e⟦a⟧) ≫ (F.commShiftIso a).hom`.
-The extension restricts to `F` along the embeddings, and it is compatible with identities,
-composites and natural transformations, all compatibly with the shifts. When `D` is idempotent
-complete, the inverse of the equivalence `toKaroubiEquivalence D` commutes with the shifts, and
-hence so does the extension `(functorExtension C D).obj F : Karoubi C ⥤ D`. These are the shift
-compatibilities behind the extension of triangulated functors to idempotent completions.
+A functor $`F : C \to D` commuting with the shifts extends to a functor
+$`\operatorname{Karoubi}(C) \to \operatorname{Karoubi}(D)` commuting with the shifts: its
+commutation isomorphism with the shift by $`a` is the image of that of $`F` under
+{forward_lean (ns := CategoryTheory.Idempotents.Karoubi)}`functorExtension₂`, with underlying
+morphisms $`F(e⟦a⟧) \gg (F.\operatorname{commShiftIso}(a)).\mathrm{hom}`. The extension restricts
+to $`F` along the embeddings, and it is compatible with identities, composites and natural
+transformations, all compatibly with the shifts. When $`D` is idempotent complete, the inverse
+of the equivalence $`\operatorname{toKaroubiEquivalence}(D)` commutes with the shifts, and
+hence so does the extension
+$`\operatorname{functorExtension}(C, D)(F) : \operatorname{Karoubi}(C) \to D`. These are the
+shift compatibilities behind the extension of triangulated functors to idempotent completions.
 
 ## Main definitions
 
-* The instance `HasShift (Karoubi C) A` induced by a shift on `C`.
-* The instance `(toKaroubi C).CommShift A`.
-* The instance `((functorExtension₂ C D).obj F).CommShift A` for a functor `F` commuting with the
-  shifts, and, when `D` is idempotent complete and `A` is a group, the instances
-  `(toKaroubiEquivalence D).inverse.CommShift A` and `((functorExtension C D).obj F).CommShift A`.
-* For a fully faithful functor `F` commuting with the shifts whose essential image is dense up to
-  retracts, `CommShift` instances for the functor and the inverse of the induced equivalence
-  `hF.karoubiEquivalence h : Karoubi C ≌ Karoubi D`, and the instance
-  `(hF.karoubiEquivalence h).CommShift A`.
+* The instance {name}`CategoryTheory.HasShift` on {name}`CategoryTheory.Idempotents.Karoubi` $`C` by
+  $`A` induced by a shift on $`C`.
+* The instance {name}`CategoryTheory.Functor.CommShift` $`A` for
+  {name}`CategoryTheory.Idempotents.toKaroubi` $`C`.
+* The instance $`\operatorname{CommShift}(\operatorname{functorExtension_2}(C, D)(F), A)` for a
+  functor $`F` commuting with the shifts, and, when $`D` is idempotent complete and $`A` is a group,
+  the instances {name}`CategoryTheory.Functor.CommShift` $`A` for the
+  {name}`CategoryTheory.Equivalence.inverse` of
+  {name}`CategoryTheory.Idempotents.toKaroubiEquivalence` $`D` and
+  $`\operatorname{CommShift}(\operatorname{functorExtension}(C, D)(F), A)`.
+* For a fully faithful functor $`F` commuting with the shifts whose essential image is dense up to
+  retracts, {name}`CategoryTheory.Functor.CommShift` instances for the functor and the inverse of
+  the induced equivalence
+  $`\operatorname{karoubiEquivalence}(hF, h) : \operatorname{Karoubi}(C) \simeq \operatorname{Karoubi}(D)`,
+  and the instance {name}`CategoryTheory.Equivalence.CommShift` $`A` for
+  $`\operatorname{karoubiEquivalence}(hF, h)`.
 
 ## Main results
 
-* `CategoryTheory.Idempotents.Karoubi.shiftFunctor_obj_X`, `shiftFunctor_obj_p` and
-  `shiftFunctor_map_f`: the shift acts on underlying objects, idempotents and morphisms by the
-  shift of `C`.
-* `CategoryTheory.Idempotents.Karoubi.shiftFunctorZero_hom_app_f` and
-  `shiftFunctorAdd_hom_app_f` (with their `inv` versions): the structure isomorphisms of the shift
-  are cut down from those of `C` by the idempotents.
-* The instances `((functorExtension₁ C D).obj F).Additive` and
-  `((functorExtension₂ C D).obj F).Additive` for an additive functor `F`, and hence additivity of
-  the shift functors of `Karoubi C`.
-* `CategoryTheory.Idempotents.functorExtension₂_commShiftIso_hom_app_f` and its `inv` version:
-  the commutation isomorphisms of the extension, on underlying morphisms.
-* `CategoryTheory.Idempotents.functorExtension_commShiftIso_hom_app` and its `inv` version: the
-  commutation isomorphisms of `(functorExtension C D).obj F`, as those of the composite of
-  `(functorExtension₂ C D).obj F` with the inverse of `toKaroubiEquivalence D`.
-* `NatTrans.CommShift` instances for the isomorphism by which `(functorExtension₂ C D).obj F`
-  restricts to `F`, for `functorExtension₂Id C` and `functorExtension₂Comp F G`, and for
-  the extension `(functorExtension₂ C D).map τ` of a natural transformation commuting with the
-  shifts. The instance `(toKaroubiEquivalence D).CommShift A` makes the unit and counit of this
+* {forward}`CategoryTheory.Idempotents.Karoubi.shiftFunctor_obj_X`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.shiftFunctor_obj_p)}`shiftFunctor_obj_p` and
+  {forward (full := CategoryTheory.Idempotents.Karoubi.shiftFunctor_map_f)}`shiftFunctor_map_f`: the
+  shift acts on underlying objects, idempotents and morphisms by the shift of $`C`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.shiftFunctorZero_hom_app_f` and
+  {forward (full := CategoryTheory.Idempotents.Karoubi.shiftFunctorAdd_hom_app_f)}`shiftFunctorAdd_hom_app_f`
+  (with {forward}`CategoryTheory.Idempotents.Karoubi.shiftFunctorZero_inv_app_f` and
+  {forward}`CategoryTheory.Idempotents.Karoubi.shiftFunctorAdd_inv_app_f`): the structure
+  isomorphisms of the shift are cut down from those of $`C` by the idempotents.
+* The {name}`CategoryTheory.Functor.Additive` instances for the images of an additive functor $`F`
+  under {name}`CategoryTheory.Idempotents.functorExtension₁` and
+  {name}`CategoryTheory.Idempotents.functorExtension₂`, and hence additivity of the shift
+  functors of {name}`CategoryTheory.Idempotents.Karoubi` $`C`.
+* {forward}`CategoryTheory.Idempotents.functorExtension₂_commShiftIso_hom_app_f` and
+  {forward}`CategoryTheory.Idempotents.functorExtension₂_commShiftIso_inv_app_f`: the commutation
+  isomorphisms of the extension, on underlying morphisms.
+* {forward}`CategoryTheory.Idempotents.functorExtension_commShiftIso_hom_app` and
+  {forward}`CategoryTheory.Idempotents.functorExtension_commShiftIso_inv_app`:
+  the commutation isomorphisms of $`\operatorname{functorExtension}(C, D)(F)`, as those of the
+  composite of $`\operatorname{functorExtension_2}(C, D)(F)` with the inverse of
+  $`\operatorname{toKaroubiEquivalence}(D)`.
+* {name (full := CategoryTheory.NatTrans.CommShift)}`NatTrans.CommShift` instances for the
+  isomorphism by which $`\operatorname{functorExtension_2}(C, D)(F)` restricts to $`F`, for
+  {name}`CategoryTheory.Idempotents.functorExtension₂Id` $`C` and
+  {name}`CategoryTheory.Idempotents.functorExtension₂Comp` $`F` $`G`, and for the extension
+  $`\operatorname{functorExtension_2}(C, D)(\tau)` of a natural transformation commuting with the
+  shifts. The instance {name}`CategoryTheory.Equivalence.CommShift` $`A` for
+  {name}`CategoryTheory.Idempotents.toKaroubiEquivalence` $`D` makes the unit and counit of this
   equivalence commute with the shifts.
 
 ## References
 
-* P. Balmer and M. Schlichting, *Idempotent completion of triangulated categories*, J. Algebra
+* P. Balmer and M. Schlichting, _Idempotent completion of triangulated categories_, J. Algebra
   236 (2001), Section 1.
 -/
 
@@ -89,7 +116,7 @@ section Additive
 
 variable [Preadditive C] [Preadditive D]
 
-/-- The extension to `Karoubi C` of an additive functor `C ⥤ Karoubi D` is additive. -/
+/-- The extension to {lean}`Karoubi C` of an additive functor {lean}`C ⥤ Karoubi D` is additive. -/
 instance (F : C ⥤ Karoubi D) [F.Additive] : ((functorExtension₁ C D).obj F).Additive where
   map_add {_ _ f g} := by
     ext
@@ -97,7 +124,7 @@ instance (F : C ⥤ Karoubi D) [F.Additive] : ((functorExtension₁ C D).obj F).
     -- `Karoubi C` are sums of underlying morphisms, both definitionally.
     exact (congr_arg Karoubi.Hom.f (F.map_add (f := f.f) (g := g.f)) :)
 
-/-- The extension to the idempotent completions of an additive functor `C ⥤ D` is additive. -/
+/-- The extension to the idempotent completions of an additive functor {lean}`C ⥤ D` is additive. -/
 instance (F : C ⥤ D) [F.Additive] : ((functorExtension₂ C D).obj F).Additive :=
   inferInstanceAs (((functorExtension₁ C D).obj (F ⋙ toKaroubi D)).Additive)
 
@@ -107,13 +134,13 @@ variable (C) (A : Type w) [AddMonoid A] [HasShift C A]
 
 namespace Karoubi
 
-/-- The shift on the idempotent completion induced by a shift on `C`: the shift by `a` is the
-extension of the shift functor `shiftFunctor C a` to `Karoubi C`. -/
+/-- The shift on the idempotent completion induced by a shift on {lean}`C`: the shift by $`a` is the
+extension of the shift functor $`\operatorname{shiftFunctor}(C, a)` to {lean}`Karoubi C`. -/
 noncomputable instance instHasShift : HasShift (Karoubi C) A :=
   HasShift.induced (toKaroubi C) A (fun a ↦ (functorExtension₂ C C).obj (shiftFunctor C a))
     (fun a ↦ (functorExtension₂CompWhiskeringLeftToKaroubiIso C C).app (shiftFunctor C a))
 
-/-- The embedding `toKaroubi C` commutes with the shifts. -/
+/-- The embedding {lean}`toKaroubi C` commutes with the shifts. -/
 noncomputable instance instCommShiftToKaroubi : (toKaroubi C).CommShift A :=
   Functor.CommShift.ofInduced (toKaroubi C) A _ _
 
@@ -134,7 +161,7 @@ theorem shiftFunctor_map_f {P Q : Karoubi C} (f : P ⟶ Q) (a : A) :
     ((shiftFunctor (Karoubi C) a).map f).f = (shiftFunctor C a).map f.f :=
   (rfl)
 
-/-- The shift functors of `Karoubi C` are additive when those of `C` are. -/
+/-- The shift functors of {lean}`Karoubi C` are additive when those of {lean}`C` are. -/
 instance [Preadditive C] (a : A) [(shiftFunctor C a).Additive] :
     (shiftFunctor (Karoubi C) a).Additive :=
   inferInstanceAs (((functorExtension₂ C C).obj (shiftFunctor C a)).Additive)
@@ -225,11 +252,12 @@ section FunctorExtension
 
 variable {C A} [HasShift D A] (F : C ⥤ D) [F.CommShift A]
 
-/-- The extension to the idempotent completions of a functor commuting with the shifts commutes
-with the induced shifts. Its commutation isomorphism with the shift by `a` is the image of
-`F.commShiftIso a` under `functorExtension₂`: the shift functors of `Karoubi C` and `Karoubi D` are
-the extensions of those of `C` and `D`, and the extension of a composite of functors is the
-composite of their extensions, both by definition. -/
+/-- The extension to the idempotent completions of a functor commuting with the shifts commutes with
+the induced shifts. Its commutation isomorphism with the shift by $`a` is the image of
+$`\operatorname{commShiftIso}(F, a)` under {name}`functorExtension₂`: the shift functors of
+{lean}`Karoubi C` and {lean}`Karoubi D` are the extensions of those of {lean}`C` and {lean}`D`, and
+the extension of a composite of functors is the composite of their extensions, both by definition.
+-/
 noncomputable instance instCommShiftFunctorExtension₂ :
     ((functorExtension₂ C D).obj F).CommShift A where
   commShiftIso a := (functorExtension₂ C D).mapIso (F.commShiftIso a)
@@ -265,7 +293,7 @@ theorem functorExtension₂_commShiftIso_inv_app_f (a : A) (P : Karoubi C) :
       (shiftFunctor D a).map (F.map P.p) ≫ (F.commShiftIso a).inv.app P.X :=
   (rfl)
 
-/-- The extension of `F` restricts to `F` compatibly with the shifts. -/
+/-- The extension of {lean}`F` restricts to {lean}`F` compatibly with the shifts. -/
 instance : NatTrans.CommShift (F₁ := toKaroubi C ⋙ (functorExtension₂ C D).obj F)
     (F₂ := F ⋙ toKaroubi D) ((functorExtension₂CompWhiskeringLeftToKaroubiIso C D).app F).hom
     A where
@@ -319,14 +347,14 @@ section IsIdempotentComplete
 
 variable {A' : Type*} [AddGroup A'] [HasShift D A'] [IsIdempotentComplete D]
 
-/-- When `D` is idempotent complete, the equivalence `toKaroubiEquivalence D` commutes with the
-shifts: its functor is `toKaroubi D`. -/
+/-- When {lean}`D` is idempotent complete, the equivalence {lean}`toKaroubiEquivalence D` commutes
+with the shifts: its functor is {lean}`toKaroubi D`. -/
 noncomputable instance instCommShiftToKaroubiEquivalenceFunctor :
     (toKaroubiEquivalence D).functor.CommShift A' :=
   inferInstanceAs ((toKaroubi D).CommShift A')
 
-/-- When `D` is idempotent complete, the inverse of `toKaroubiEquivalence D` carries the
-commutation isomorphisms with the shifts that are compatible with those of `toKaroubi D`. -/
+/-- When {lean}`D` is idempotent complete, the inverse of {lean}`toKaroubiEquivalence D` carries the
+commutation isomorphisms with the shifts that are compatible with those of {lean}`toKaroubi D`. -/
 noncomputable instance instCommShiftToKaroubiEquivalenceInverse :
     (toKaroubiEquivalence D).inverse.CommShift A' :=
   (toKaroubiEquivalence D).commShiftInverse A'
@@ -336,7 +364,7 @@ instance : (toKaroubiEquivalence D).CommShift A' :=
 
 variable [HasShift C A'] (F : C ⥤ D) [F.CommShift A']
 
-/-- The extension `Karoubi C ⥤ D` of a functor `F` commuting with the shifts to an
+/-- The extension {lean}`Karoubi C ⥤ D` of a functor {lean}`F` commuting with the shifts to an
 idempotent-complete category commutes with the shifts. -/
 noncomputable instance instCommShiftFunctorExtension :
     ((functorExtension C D).obj F).CommShift A' :=
@@ -370,15 +398,15 @@ section KaroubiEquivalence
 variable {A' : Type*} [AddGroup A'] [HasShift C A'] [HasShift D A'] {F : C ⥤ D}
   [F.CommShift A'] (hF : F.FullyFaithful) (h : F.essImage.retractClosure = ⊤)
 
-/-- The equivalence `hF.karoubiEquivalence h : Karoubi C ≌ Karoubi D` induced by a fully faithful
-functor `F` commuting with the shifts commutes with the shifts: its functor is the extension of
-`F`. -/
+/-- The equivalence {lean}`hF.karoubiEquivalence h : Karoubi C ≌ Karoubi D` induced by a fully
+faithful functor {lean}`F` commuting with the shifts commutes with the shifts: its functor is the
+extension of {lean}`F`. -/
 noncomputable instance instCommShiftKaroubiEquivalenceFunctor :
     (hF.karoubiEquivalence h).functor.CommShift A' :=
   inferInstanceAs (((functorExtension₂ C D).obj F).CommShift A')
 
-/-- The inverse of `hF.karoubiEquivalence h` carries the commutation isomorphisms with the shifts
-that are compatible with those of the extension of `F`. -/
+/-- The inverse of {lean}`hF.karoubiEquivalence h` carries the commutation isomorphisms with the
+shifts that are compatible with those of the extension of {lean}`F`. -/
 noncomputable instance instCommShiftKaroubiEquivalenceInverse :
     (hF.karoubiEquivalence h).inverse.CommShift A' :=
   (hF.karoubiEquivalence h).commShiftInverse A'

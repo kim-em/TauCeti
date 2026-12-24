@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Subobject.NoetherianObject
 public import Mathlib.CategoryTheory.Subobject.Limits
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right adjoints from finite generators
@@ -21,15 +24,18 @@ subobject killed by that morphism supplies the quotient through which evaluation
 The ascending chain condition makes this largest subobject exist. Additivity and preservation
 of epimorphisms ensure that the killed subobjects are closed under binary suprema.
 
-Evaluation on the quotient detects morphisms from every object. Finite generation supplies
-their existence by descending morphisms from finite sums through a generator presentation.
-The resulting Hom equivalences construct `finiteGeneratorRightAdjoint` and the actual
-adjunction `finiteGeneratorAdjunction`. This needs only finite-dimensional spaces of maps
-from the image of the generator to target objects, and Noetherian source objects.
+Evaluation on the quotient detects morphisms from every object. Finite generation supplies their
+existence by descending morphisms from finite sums through a generator presentation. The resulting
+Hom equivalences construct
+{forward (full := CategoryTheory.Functor.finiteGeneratorRightAdjoint)}`finiteGeneratorRightAdjoint`
+and the actual adjunction
+{forward (full := CategoryTheory.Functor.finiteGeneratorAdjunction)}`finiteGeneratorAdjunction`.
+This needs only finite-dimensional spaces of maps from the image of the generator to target objects,
+and Noetherian source objects.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §1.8.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §1.8.
 -/
 
 public section
@@ -102,7 +108,7 @@ lemma map_killedSubobject_arrow_comp (e : F.obj A ⟶ Y) :
     F.map (F.killedSubobject e).arrow ≫ e = 0 :=
   (F.exists_isGreatest_killedSubobject e).choose_spec.1
 
-/-- Every killed subobject is contained in `killedSubobject`. -/
+/-- Every killed subobject is contained in {name}`killedSubobject`. -/
 lemma le_killedSubobject (e : F.obj A ⟶ Y) (T : Subobject A)
     (hT : F.map T.arrow ≫ e = 0) : T ≤ F.killedSubobject e :=
   (F.exists_isGreatest_killedSubobject e).choose_spec.2 hT
@@ -178,7 +184,7 @@ variable {k : Type*} [Field k] [CategoryTheory.Linear k C] [CategoryTheory.Linea
 noncomputable abbrev evaluationSource : C :=
   ⨁ fun _ : Fin (Module.finrank k (F.obj G ⟶ Y)) ↦ G
 
-/-- Evaluation on the finite sum uses a basis of `F G ⟶ Y`. -/
+/-- Evaluation on the finite sum uses a basis of $`F G \longrightarrow Y`. -/
 noncomputable def generatorEvaluation : F.obj (F.evaluationSource (k := k) G Y) ⟶ Y :=
   ∑ i, F.map (biproduct.π _ i) ≫ Module.finBasis k (F.obj G ⟶ Y) i
 
@@ -195,7 +201,8 @@ lemma map_ι_generatorEvaluation (i : Fin (Module.finrank k (F.obj G ⟶ Y))) :
   · simp
 
 omit [F.PreservesEpimorphisms] [PreservesFiniteColimits F] in
-/-- Every morphism `F G ⟶ Y` is obtained by evaluating a morphism from the generator. -/
+/-- Every morphism $`F G \longrightarrow Y` is obtained by evaluating a morphism from the generator.
+-/
 lemma exists_map_comp_generatorEvaluation (f : F.obj G ⟶ Y) :
     ∃ g : G ⟶ F.evaluationSource (k := k) G Y,
       F.map g ≫ F.generatorEvaluation (k := k) G Y = f := by
@@ -207,7 +214,7 @@ lemma exists_map_comp_generatorEvaluation (f : F.obj G ⟶ Y) :
 
 omit [F.PreservesEpimorphisms] in
 /-- Finite generation makes the evaluation morphism weakly universal: every morphism
-`F X ⟶ Y` lifts after precomposition by a finite-generator epimorphism. -/
+$`F X \longrightarrow Y` lifts after precomposition by a finite-generator epimorphism. -/
 lemma exists_generatorEvaluation_lift (hgen : ∀ X : C,
     ∃ (n : ℕ) (p : (⨁ fun _ : Fin n ↦ G) ⟶ X), Epi p)
     (X : C) (f : F.obj X ⟶ Y) :
@@ -227,8 +234,8 @@ lemma exists_generatorEvaluation_lift (hgen : ∀ X : C,
 
 variable [IsNoetherianObject (F.evaluationSource (k := k) G Y)]
 
-/-- Every morphism `F X ⟶ Y` factors as `F.map g` followed by quotient evaluation of the
-finite-generator evaluation morphism. -/
+/-- Every morphism $`F X \longrightarrow Y` factors as {lean}`F.map` applied to a morphism $`g`
+followed by quotient evaluation of the finite-generator evaluation morphism. -/
 lemma map_comp_quotientEvaluation_generatorEvaluation_surjective (hgen : ∀ X : C,
     ∃ (n : ℕ) (p : (⨁ fun _ : Fin n ↦ G) ⟶ X), Epi p) (X : C) :
     Function.Surjective fun g : X ⟶ F.evaluationQuotient (F.generatorEvaluation (k := k) G Y) ↦
@@ -295,7 +302,7 @@ lemma finiteGeneratorHomEquiv_naturality_left {X' X : C} (Y : D)
     Category.assoc, map_finiteGeneratorHomEquiv_comp]
 
 /-- A right adjoint to a linear functor preserving finite colimits, with finite-dimensional
-spaces `F G ⟶ Y`, Noetherian source objects and finite generation by `G`. -/
+spaces $`F G \longrightarrow Y`, Noetherian source objects and finite generation by {lean}`G`. -/
 noncomputable def finiteGeneratorRightAdjoint : D ⥤ C :=
   Adjunction.rightAdjointOfEquiv (F.finiteGeneratorHomEquiv (k := k) G hgen)
     (fun _ _ Y f g ↦ F.finiteGeneratorHomEquiv_naturality_left (k := k) G hgen Y f g)

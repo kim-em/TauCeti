@@ -10,18 +10,23 @@ public import Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.Logic.Equiv.Option
 public import TauCeti.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms and limit preservation in indexed product categories
 
-Splitting off a coordinate `i : I` via `Equiv.optionSubtypeNe` and
-`CategoryTheory.Pi.optionEquivalence` identifies the evaluation functor
-`Pi.eval C i : (∀ j, C j) ⥤ C i` with the composite of equivalences and `Prod.fst`.
-Consequently, each `Pi.eval C i` preserves epimorphisms and limits of arbitrary size without
-universe restrictions on the index type or diagram category (complementing
-`Mathlib.CategoryTheory.Limits.Pi`), the evaluation functors are jointly faithful
-(`CategoryTheory.Pi.jointlyFaithful_eval`), and epimorphisms in `∀ i, C i` are characterized
-componentwise (`CategoryTheory.Pi.epi_iff`).
+Splitting off a coordinate $`i : I` via {name}`Equiv.optionSubtypeNe` and
+{name}`CategoryTheory.Pi.optionEquivalence` identifies the evaluation functor
+{name (full := CategoryTheory.Pi.eval)}`Pi.eval` applied to $`C` and $`i`, a functor from
+$`\forall j, C(j)` to $`C(i)`, with the composite of equivalences and {name}`Prod.fst`.
+Consequently, each {name (full := CategoryTheory.Pi.eval)}`Pi.eval` applied to $`C` and $`i`
+preserves epimorphisms and limits of arbitrary size without universe restrictions on the index type
+or diagram category (complementing {module -checked}`Mathlib.CategoryTheory.Limits.Pi`), the
+evaluation functors are jointly faithful ({forward}`CategoryTheory.Pi.jointlyFaithful_eval`), and
+epimorphisms in $`\forall i, C(i)` are characterized componentwise
+({forward}`CategoryTheory.Pi.epi_iff`).
 -/
 
 public section
@@ -41,8 +46,8 @@ variable (C) in
 theorem jointlyFaithful_eval : JointlyFaithful (Pi.eval C) :=
   ⟨fun h ↦ funext h⟩
 
-/-- Splitting off coordinate `i` identifies `Pi.eval C i` with a composite of equivalences and
-`Prod.fst`. -/
+/-- Splitting off coordinate {lean}`i` identifies {lean}`Pi.eval C i` with a composite of
+equivalences and {name}`Prod.fst`. -/
 private noncomputable def evalIso (i : I) :
     letI := Classical.decEq I
     ((Pi.equivalenceOfEquiv C (Equiv.optionSubtypeNe i)).inverse ⋙
@@ -61,7 +66,7 @@ private noncomputable def evalIso (i : I) :
   Functor.isoWhiskerRight (Functor.isoWhiskerLeft _ h₁ ≪≫ h₂) _ ≪≫
     Pi.evalCompEqToEquivalenceFunctor C (Equiv.optionSubtypeNe_none i)
 
-/-- Every evaluation functor `Pi.eval C i : (∀ i, C i) ⥤ C i` preserves epimorphisms. -/
+/-- Every evaluation functor {lean}`Pi.eval C i : (∀ i, C i) ⥤ C i` preserves epimorphisms. -/
 instance preservesEpimorphisms_eval (i : I) : (Pi.eval C i).PreservesEpimorphisms :=
   Functor.PreservesEpimorphisms.of_iso (evalIso i)
 
@@ -70,8 +75,8 @@ components is an epimorphism. -/
 theorem epi_iff {X Y : ∀ i, C i} (f : X ⟶ Y) : Epi f ↔ ∀ i, Epi (f i) :=
   (jointlyFaithful_eval C).jointlyReflectEpimorphisms.epi_iff f
 
-/-- Every evaluation functor `Pi.eval C i : (∀ i, C i) ⥤ C i` preserves limits of any size, with
-no assumption that limits exist in the other factors. -/
+/-- Every evaluation functor {lean}`Pi.eval C i : (∀ i, C i) ⥤ C i` preserves limits of any size,
+with no assumption that limits exist in the other factors. -/
 instance preservesLimitsOfSize_eval (i : I) : PreservesLimitsOfSize.{v', u'} (Pi.eval C i) :=
   preservesLimits_of_natIso (evalIso i)
 

@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.GrothendieckGroup.Derived.Basic
 public import TauCeti.CategoryTheory.GrothendieckGroup.Graded
 public import TauCeti.Algebra.Homology.DerivedCategory.Bounded.Functor
 
+set_option doc.verso true
+
 /-!
 # Grading-compatible bounded-derived K₀ comparison
 
@@ -17,13 +19,15 @@ exact functors. Applying this to an internal grading-shift autoequivalence ident
 integer grading actions, in both directions. The internal shift is the actual termwise derived
 action; it remains distinct from the cohomological suspension, whose K₀ action is the sign.
 
-The comparison is `AbelianK0.boundedDerivedK0Equiv`, and the actions are the existing
-`AbelianK0.shiftZPow` and `TriangulatedK0.shiftZPow`. This file equips that comparison with
-compatibility equations rather than introducing another Grothendieck group.
+The comparison is
+{name (full := TauCeti.AbelianK0.boundedDerivedK0Equiv)}`AbelianK0.boundedDerivedK0Equiv`, and the
+actions are the existing {name (full := TauCeti.AbelianK0.shiftZPow)}`AbelianK0.shiftZPow` and
+{name (full := TauCeti.TriangulatedK0.shiftZPow)}`TriangulatedK0.shiftZPow`. This file equips that
+comparison with compatibility equations rather than introducing another Grothendieck group.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Exercise 9.15, for the bounded-derived Grothendieck-group comparison.
 -/
 

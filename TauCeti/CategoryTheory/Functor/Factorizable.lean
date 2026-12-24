@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Category.Preorder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorizable sequences
 
-The predicate `CategoryTheory.Functor.IsFactorizable` records when a sequence has an
+The predicate {forward}`CategoryTheory.Functor.IsFactorizable` records when a sequence has an
 eventual factorization at each stage (Simson, *On pure global dimension of locally finitely
 presented Grothendieck categories*, Fund. Math. 96 (1977), Definition 3.1).
 -/

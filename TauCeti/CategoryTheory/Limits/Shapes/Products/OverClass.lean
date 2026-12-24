@@ -8,13 +8,15 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.OverClass
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Coproducts of objects over a base
 
-A coproduct of objects over `S` has a structure morphism obtained by descending those of its
-summands. Its coprojections and the descent of any family of morphisms over `S` are morphisms
-over `S`. This allows coproduct constructions to use the `OverClass` API without repackaging
-their commutative squares.
+A coproduct of objects over $`S` has a structure morphism obtained by descending those of its
+summands. Its coprojections and the descent of any family of morphisms over $`S` are morphisms over
+$`S`. This allows coproduct constructions to use the {name}`CategoryTheory.OverClass` API without
+repackaging their commutative squares.
 -/
 
 public section
@@ -35,8 +37,8 @@ noncomputable instance instOverSigma : OverClass (∐ X) S :=
 /-- The structure map of a coproduct is the descent of the summands' structure maps. -/
 theorem over_sigma : (∐ X) ↘ S = Sigma.desc fun i ↦ X i ↘ S := (rfl)
 
-/-- Coprojections are morphisms over the common base. The simp lemmas `comp_over` and
-`comp_over_assoc` compute their composites with the descended structure map. -/
+/-- Coprojections are morphisms over the common base. The simp lemmas {name}`comp_over` and
+{name}`comp_over_assoc` compute their composites with the descended structure map. -/
 instance instHomIsOverSigmaι (i : ι) : HomIsOver (Sigma.ι X i) S :=
   ⟨by rw [over_sigma, Sigma.ι_comp_desc]⟩
 

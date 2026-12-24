@@ -7,18 +7,23 @@ module
 
 public import Mathlib.CategoryTheory.Generator.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of the summands of a separator
 
-In a category with zero morphisms, every nonzero object receives a nonzero morphism from a member
-of a separating family (`CategoryTheory.ObjectProperty.IsSeparating.exists_hom_ne_zero`). So if a
-separator `G` is a coproduct of objects `P j`, then every nonzero object receives a nonzero
-morphism from one of the summands `P j`
-(`CategoryTheory.IsSeparator.exists_hom_ne_zero_of_isColimit_cofan`), in particular when `G` is a
-biproduct (`CategoryTheory.IsSeparator.exists_hom_ne_zero_of_iso_biproduct`). For the regular
-module (`ModuleCat.isSeparator`) of a left Artinian ring decomposed into indecomposables, these
-summands are the indecomposable projective modules.
+In a category with zero morphisms, every nonzero object receives a nonzero morphism from a member of
+a separating family ({forward}`CategoryTheory.ObjectProperty.IsSeparating.exists_hom_ne_zero`). So
+if a separator $`G` is a coproduct of objects $`P j`, then every nonzero object receives a nonzero
+morphism from one of the summands $`P j`
+({forward}`CategoryTheory.IsSeparator.exists_hom_ne_zero_of_isColimit_cofan`), in particular when
+$`G` is a biproduct ({forward}`CategoryTheory.IsSeparator.exists_hom_ne_zero_of_iso_biproduct`). For
+the regular module
+({name (scope := "Mathlib.Algebra.Category.ModuleCat.AB")}`ModuleCat.isSeparator`) of a left
+Artinian ring decomposed into indecomposables, these summands are the indecomposable projective
+modules.
 -/
 
 public section
@@ -29,7 +34,7 @@ open Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 
-/-- **Every nonzero object receives a nonzero morphism from a separating family.** -/
+/-- *Every nonzero object receives a nonzero morphism from a separating family.* -/
 theorem ObjectProperty.IsSeparating.exists_hom_ne_zero {P : ObjectProperty C}
     (hP : P.IsSeparating) {M : C} (hM : ¬ IsZero M) : ∃ (G : C) (_ : P G) (f : G ⟶ M), f ≠ 0 := by
   -- Otherwise `𝟙 M` and `0` agree after every morphism from the family.
@@ -39,9 +44,9 @@ theorem ObjectProperty.IsSeparating.exists_hom_ne_zero {P : ObjectProperty C}
 
 namespace IsSeparator
 
-/-- **Every nonzero object receives a nonzero morphism from a summand of a separator.** If a
-separator `G` is a coproduct of objects `P j`, then every nonzero object `M` admits a nonzero
-morphism `P j ⟶ M` for some `j`. -/
+/-- *Every nonzero object receives a nonzero morphism from a summand of a separator.* If a separator
+{lean}`G` is a coproduct of objects $`P j`, then every nonzero object {lean}`M` admits a nonzero
+morphism $`P j \longrightarrow M` for some $`j`. -/
 theorem exists_hom_ne_zero_of_isColimit_cofan {G : C} (hG : IsSeparator G) {J : Type*}
     {P : J → C} {c : Cofan P} (hc : IsColimit c) (e : G ≅ c.pt) {M : C} (hM : ¬ IsZero M) :
     ∃ (j : J) (f : P j ⟶ M), f ≠ 0 := by
@@ -52,9 +57,9 @@ theorem exists_hom_ne_zero_of_isColimit_cofan {G : C} (hG : IsSeparator G) {J : 
   obtain ⟨_, ⟨j⟩, f, hf⟩ := hP.exists_hom_ne_zero hM
   exact ⟨j, f, hf⟩
 
-/-- **Every nonzero object receives a nonzero morphism from a summand of a separator.** If a
-separator `G` is a biproduct of objects `P j`, then every nonzero object `M` admits a nonzero
-morphism `P j ⟶ M` for some `j`. -/
+/-- *Every nonzero object receives a nonzero morphism from a summand of a separator.* If a separator
+{lean}`G` is a biproduct of objects $`P j`, then every nonzero object {lean}`M` admits a nonzero
+morphism $`P j \longrightarrow M` for some $`j`. -/
 theorem exists_hom_ne_zero_of_iso_biproduct {G : C} (hG : IsSeparator G) {J : Type*}
     {P : J → C} [HasBiproduct P] (e : G ≅ ⨁ P) {M : C} (hM : ¬ IsZero M) :
     ∃ (j : J) (f : P j ⟶ M), f ≠ 0 :=

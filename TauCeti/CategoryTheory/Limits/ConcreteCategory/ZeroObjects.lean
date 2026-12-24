@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.CategoryTheory.Limits.Types.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero objects in concrete categories
@@ -18,8 +21,8 @@ the zero objects are exactly the objects whose underlying type is a subsingleton
 
 ## Main results
 
-* `CategoryTheory.ConcreteCategory.isZero_iff_subsingleton`: an object of such a concrete category
-  is zero exactly when its underlying type has at most one element.
+* {forward}`CategoryTheory.ConcreteCategory.isZero_iff_subsingleton`: an object of such a concrete
+  category is zero exactly when its underlying type has at most one element.
 -/
 
 public section

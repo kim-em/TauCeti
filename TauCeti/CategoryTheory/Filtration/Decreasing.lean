@@ -8,40 +8,46 @@ module
 public import TauCeti.CategoryTheory.Filtration.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Category.Preorder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded pieces of decreasing filtrations
 
-A decreasingly filtered object of `C` is a Mathlib `CategoryTheory.FilteredObject C ℤᵒᵖ`: its
-steps `F^p` decrease, `F^{p+1} ⊆ F^p`. This file defines its graded pieces
-`gr^p = F^p / F^{p+1}` and finite filtrations, and proves that the graded pieces detect
-isomorphisms between finitely filtered objects.
+A decreasingly filtered object of $`C` is a Mathlib {name}`CategoryTheory.FilteredObject` of $`C`
+indexed by $`\mathbb{Z}^{\mathrm{op}}`: its steps $`F^p` decrease, $`F^{p+1} \subseteq F^p`. This
+file defines its graded pieces $`gr^p = F^p / F^{p+1}` and finite filtrations, and proves that the
+graded pieces detect isomorphisms between finitely filtered objects.
 
 ## Main definitions
 
-* `CategoryTheory.FilteredObject.grShortComplex p`: the functor sending a filtered object to the
-  short complex `F^{p+1} ⟶ F^p ⟶ gr^p`, short exact in an abelian category
-  (`CategoryTheory.FilteredObject.shortExact_grShortComplex`).
-* `CategoryTheory.FilteredObject.gr p`: the graded piece `gr^p`, as a functor from decreasingly
-  filtered objects to `C`.
-* `CategoryTheory.FilteredObject.IsFinite`: the filtration is finite, `F^a = X` and `F^b = 0` for
-  some integers `a` and `b`.
+* {forward}`CategoryTheory.FilteredObject.grShortComplex` $`p`: the functor sending a filtered
+  object to the short complex $`F^{p+1} \longrightarrow F^p \longrightarrow gr^p`, short exact in an
+  abelian category ({forward}`CategoryTheory.FilteredObject.shortExact_grShortComplex`).
+* {forward}`CategoryTheory.FilteredObject.gr` $`p`: the graded piece $`gr^p`, as a functor from
+  decreasingly filtered objects to $`C`.
+* {forward}`CategoryTheory.FilteredObject.IsFinite`: the filtration is finite, $`F^a = X` and
+  $`F^b = 0` for some integers $`a` and $`b`.
 
 ## Main results
 
-* `CategoryTheory.FilteredObject.gr_map_zsmulHom`: multiplication by an integer `m`
-  (`CategoryTheory.FilteredObject.zsmulHom m`) induces multiplication by `m` on every graded piece.
-* `CategoryTheory.FilteredObject.IsFinite.isExhaustive`, `IsFinite.isSeparated` and
-  `IsFinite.isComplete`: a finite filtration is exhaustive, separated and complete.
-* `CategoryTheory.FilteredObject.isIso_natTrans_app_of_isIso_gr`: a morphism of filtered objects
-  that is an isomorphism on the graded pieces in degrees `p ≤ q < b`, between filtrations with
-  zero step `F^b`, is an isomorphism on the step `F^p`.
-* `CategoryTheory.FilteredObject.isIso_of_isIso_gr`: a morphism of finitely filtered objects that
-  is an isomorphism on every graded piece is an isomorphism of filtered objects.
+* {forward}`CategoryTheory.FilteredObject.gr_map_zsmulHom`: multiplication by an integer $`m`
+  ({forward}`CategoryTheory.FilteredObject.zsmulHom` $`m`) induces multiplication by $`m` on every
+  graded piece.
+* {forward}`CategoryTheory.FilteredObject.IsFinite.isExhaustive`,
+  {forward (full := CategoryTheory.FilteredObject.IsFinite.isSeparated)}`IsFinite.isSeparated` and
+  {forward (full := CategoryTheory.FilteredObject.IsFinite.isComplete)}`IsFinite.isComplete`: a
+  finite filtration is exhaustive, separated and complete.
+* {forward}`CategoryTheory.FilteredObject.isIso_natTrans_app_of_isIso_gr`: a morphism of filtered
+  objects that is an isomorphism on the graded pieces in degrees $`p \le q < b`, between filtrations
+  with zero step $`F^b`, is an isomorphism on the step $`F^p`.
+* {forward}`CategoryTheory.FilteredObject.isIso_of_isIso_gr`: a morphism of finitely filtered
+  objects that is an isomorphism on every graded piece is an isomorphism of filtered objects.
 
 ## References
 
-* [Stacks, Homological algebra, Definition 19.1, Tag 0121][stacks-project]
+* {cite "stacks"}[Stacks], Homological algebra, Definition 19.1, Tag 0121
 -/
 
 public section
@@ -71,9 +77,9 @@ section GradedPiece
 
 variable [HasZeroMorphisms C] [HasCokernels C]
 
-/-- The short complex `F^{p+1} ⟶ F^p ⟶ gr^p` of a decreasingly filtered object, whose first map
-is the inclusion of steps and whose second map is the projection onto its cokernel, the graded
-piece `gr^p`, as a functor of the filtered object. -/
+/-- The short complex $`F^{p+1} \longrightarrow F^p \longrightarrow gr^p` of a decreasingly filtered
+object, whose first map is the inclusion of steps and whose second map is the projection onto its
+cokernel, the graded piece $`gr^p`, as a functor of the filtered object. -/
 @[expose, simps]
 noncomputable def grShortComplex (p : ℤ) : FilteredObject C ℤᵒᵖ ⥤ ShortComplex C where
   obj F := ShortComplex.mk (F.stepMap (homOfLE (Int.le_add_one le_rfl)).op) (cokernel.π _)
@@ -84,7 +90,7 @@ noncomputable def grShortComplex (p : ℤ) : FilteredObject C ℤᵒᵖ ⥤ Shor
       τ₃ := cokernel.map _ _ _ _ (Hom.stepMap_natTrans_app φ _).symm
       comm₁₂ := (Hom.stepMap_natTrans_app φ _).symm }
 
-/-- The graded piece `gr^p = F^p / F^{p+1}` of a decreasingly filtered object, as a functor. -/
+/-- The graded piece $`gr^p = F^p / F^{p+1}` of a decreasingly filtered object, as a functor. -/
 @[expose, simps!]
 noncomputable def gr (p : ℤ) : FilteredObject C ℤᵒᵖ ⥤ C :=
   grShortComplex p ⋙ ShortComplex.π₃
@@ -95,7 +101,7 @@ section Preadditive
 
 variable [Preadditive C] [HasCokernels C]
 
-/-- Multiplication by `m` induces multiplication by `m` on every graded piece. -/
+/-- Multiplication by {lean}`m` induces multiplication by {lean}`m` on every graded piece. -/
 lemma gr_map_zsmulHom (m : ℤ) (F : FilteredObject C ℤᵒᵖ) (p : ℤ) :
     (gr p).map (zsmulHom m F) = m • 𝟙 ((gr p).obj F) := by
   rw [gr_map]
@@ -111,9 +117,9 @@ section Finite
 
 variable [HasZeroObject C] (F : FilteredObject C ℤᵒᵖ)
 
-/-- A decreasing filtration is *finite* when some step `F^a` is the whole object and some step
-`F^b` is zero. No order between `a` and `b` is imposed: if `b < a`, the object is zero, and then
-any pair, in particular one with `a ≤ b`, witnesses finiteness. -/
+/-- A decreasing filtration is _finite_ when some step $`F^a` is the whole object and some step
+$`F^b` is zero. No order between $`a` and $`b` is imposed: if $`b < a`, the object is zero, and then
+any pair, in particular one with $`a \le b`, witnesses finiteness. -/
 def IsFinite : Prop :=
   ∃ a b : ℤ, F.step (op a) = ⊤ ∧ F.step (op b) = ⊥
 
@@ -147,7 +153,9 @@ section Abelian
 
 variable [Abelian C]
 
-/-- The short complex `0 ⟶ F^{p+1} ⟶ F^p ⟶ gr^p ⟶ 0` is short exact. -/
+/-- The short complex
+$`0 \longrightarrow F^{p+1} \longrightarrow F^p \longrightarrow gr^p \longrightarrow 0` is short
+exact. -/
 lemma shortExact_grShortComplex (F : FilteredObject C ℤᵒᵖ) (p : ℤ) :
     ((grShortComplex p).obj F).ShortExact :=
   -- the first map of `grShortComplex p`, the inclusion `F^{p+1} ⟶ F^p`, verbatim
@@ -159,16 +167,16 @@ lemma shortExact_grShortComplex (F : FilteredObject C ℤᵒᵖ) (p : ℤ) :
 
 variable {F G : FilteredObject C ℤᵒᵖ} (φ : F ⟶ G)
 
-/-- **Five lemma for one step.** If a morphism of filtered objects is an isomorphism on the steps
-`F^{p+1}` and on the graded pieces `gr^p`, it is an isomorphism on the steps `F^p`. -/
+/-- *Five lemma for one step.* If a morphism of filtered objects is an isomorphism on the steps
+$`F^{p+1}` and on the graded pieces $`gr^p`, it is an isomorphism on the steps $`F^p`. -/
 lemma isIso_natTrans_app_of_isIso_succ (p : ℤ) [IsIso (φ.natTrans.app (op (p + 1)))]
     [IsIso ((gr p).map φ)] : IsIso (φ.natTrans.app (op p)) :=
   ShortComplex.isIso₂_of_shortExact_of_isIso₁₃' ((grShortComplex p).map φ)
     (F.shortExact_grShortComplex p) (G.shortExact_grShortComplex p) ‹_› ‹_›
 
-/-- **Five-lemma induction.** Let `F^b` and `G^b` be zero. A morphism of filtered objects that is
-an isomorphism on the graded pieces `gr^q` for `p ≤ q < b` is an isomorphism on the steps
-`F^p`. -/
+/-- *Five-lemma induction.* Let $`F^b` and $`G^b` be zero. A morphism of filtered objects that is
+an isomorphism on the graded pieces $`gr^q` for $`p \le q < b` is an isomorphism on the steps
+$`F^p`. -/
 lemma isIso_natTrans_app_of_isIso_gr {b : ℤ} (hF : F.step (op b) = ⊥) (hG : G.step (op b) = ⊥)
     {p : ℤ} (h : ∀ q, p ≤ q → q < b → IsIso ((gr q).map φ)) : IsIso (φ.natTrans.app (op p)) := by
   obtain hbp | hpb := le_or_gt b p
@@ -185,7 +193,7 @@ lemma isIso_natTrans_app_of_isIso_gr {b : ℤ} (hF : F.step (op b) = ⊥) (hG : 
     have : IsIso ((gr (q - 1)).map φ) := h _ le_rfl (by lia)
     exact isIso_natTrans_app_of_isIso_succ φ (q - 1)
 
-/-- **Graded pieces detect isomorphisms of finite filtrations.** A morphism of finitely filtered
+/-- *Graded pieces detect isomorphisms of finite filtrations.* A morphism of finitely filtered
 objects that is an isomorphism on every graded piece is an isomorphism of filtered objects: on the
 underlying objects and on every step. -/
 lemma isIso_of_isIso_gr (hF : F.IsFinite) (hG : G.IsFinite) (h : ∀ p, IsIso ((gr p).map φ)) :

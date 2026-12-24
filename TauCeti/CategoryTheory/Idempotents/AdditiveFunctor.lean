@@ -9,17 +9,22 @@ public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import TauCeti.CategoryTheory.Idempotents.Opposite
 public import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Restriction
 
+set_option doc.verso true
+
 /-!
 # Additive functors on the Karoubi envelope
 
-If `E` is idempotent complete, restriction along `toKaroubi C` induces an equivalence on
-additive functors with values in `E`. The same holds for contravariant additive functors.
-In particular, modules on a preadditive category and on its Karoubi envelope are equivalent by
-restriction, in any value universe. The equivalence is
-`((toKaroubi C).op.additiveWhiskeringLeft AddCommGrpCat).asEquivalence`.
+If $`E` is idempotent complete, restriction along $`\operatorname{toKaroubi}(C)` induces an
+equivalence on additive functors with values in $`E`. The same holds for contravariant additive
+functors. In particular, modules on a preadditive category and on its Karoubi envelope are
+equivalent by restriction, in any value universe. The equivalence is
+{name (full := CategoryTheory.Functor.asEquivalence)}`asEquivalence` of
+{name (full := CategoryTheory.Functor.additiveWhiskeringLeft)}`additiveWhiskeringLeft` along
+$`\operatorname{toKaroubi}(C)^{\mathrm{op}}`, with values in {name}`AddCommGrpCat`.
 
-This is the additive and contravariant form of Mathlib's `Idempotents.karoubiUniversal`.
-See B. Mitchell, *Rings with several objects*, §1, pp. 11–12.
+This is the additive and contravariant form of Mathlib's
+{name (full := CategoryTheory.Idempotents.karoubiUniversal)}`Idempotents.karoubiUniversal`. See B.
+Mitchell, _Rings with several objects_, §1, pp. 11–12.
 -/
 
 public section

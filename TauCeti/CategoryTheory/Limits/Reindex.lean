@@ -7,22 +7,28 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+
 /-!
 # Maps between limits of reindexed diagrams
 
-A natural transformation `α : u ⋙ F ⟶ G` induces `α.reindexLimitMap` from the limit
-of `F` to the limit of `G`. Only these two limits are needed; the restricted diagram
-need not have a chosen limit, and `u` need not be initial. The construction uses
-Mathlib's `IsLimit.map` on a whiskered limit cone.
+A natural transformation $`\alpha : u \ggg F \longrightarrow G` induces the map
+{forward (full := CategoryTheory.NatTrans.reindexLimitMap)}`reindexLimitMap` (applied to $`\alpha`)
+from the limit of $`F` to the limit of $`G`. Only these two limits are needed; the restricted
+diagram need not have a chosen limit, and $`u` need not be initial. The construction uses Mathlib's
+{name (full := CategoryTheory.Limits.IsLimit.map)}`IsLimit.map` on a whiskered limit cone.
 
 The projection formula characterizes the map. Identity and composition laws,
 invariance under common restrictions, and inverse comparisons allow one to compare
 inverse limits with different cutoff functions. In particular, enlarging a cutoff
 and precomposing the component map with the transition map leaves the map unchanged.
 
-Adapted from `Mei/CategoryTheory/Limits/Reindex.lean` in
+Adapted from [Mei/CategoryTheory/Limits/Reindex.lean][Reindex] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`97304cc1bd51a202db1a705709fb4763f61e190a` (Apache 2.0).
+[97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc] (Apache 2.0).
+
+[Reindex]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/CategoryTheory/Limits/Reindex.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public section
@@ -50,7 +56,7 @@ theorem reindexLimitMap_π (α : u ⋙ F ⟶ G) [HasLimit F] [HasLimit G] (k : K
     α.reindexLimitMap ≫ limit.π G k = limit.π F (u.obj k) ≫ α.app k :=
   IsLimit.map_π _ _ _ _
 
-/-- When the restricted limit exists, the map factors as restriction followed by `limMap`. -/
+/-- When the restricted limit exists, the map factors as restriction followed by {name}`limMap`. -/
 theorem reindexLimitMap_eq (α : u ⋙ F ⟶ G)
     [HasLimit F] [HasLimit G] [HasLimit (u ⋙ F)] :
     α.reindexLimitMap = limit.pre F u ≫ limMap α := by

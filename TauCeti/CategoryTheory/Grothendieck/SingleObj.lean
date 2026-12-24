@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Grothendieck.TransportSection
 public import Mathlib.CategoryTheory.SingleObj
 
+set_option doc.verso true
+
 /-!
 # Group diagrams as one-object label systems
 
@@ -15,18 +17,22 @@ A diagram of groups gives a diagram of one-object groupoids. Its distinguished
 section uses identity transport. Automorphisms of this section are exactly
 compatible group elements, with their multiplication and their components.
 
-The construction uses Mathlib's `MonCat.toCat`, `Units.toAut` and `toUnits`,
-and `TransportSection.autEquivSections` for compatible automorphisms.
-The representation specializes the formula of Mathlib's `Grothendieck.functorFrom`.
-Its restriction recovers the original coefficient diagram, and the induced section
-label action is the unique action on its limit with the given levelwise formula.
+The construction uses Mathlib's {name}`MonCat.toCat`, {name}`Units.toAut` and {name}`toUnits`, and
+{name (full := TauCeti.TransportSection.autEquivSections)}`TransportSection.autEquivSections` for
+compatible automorphisms. The representation specializes the formula of Mathlib's
+{name (full := CategoryTheory.Grothendieck.functorFrom)}`Grothendieck.functorFrom`. Its restriction
+recovers the original coefficient diagram, and the induced section label action is the unique action
+on its limit with the given levelwise formula.
 
 ## Attribution
 
-Adapted from `Mei/CategoryTheory/Grothendieck/SingleObj.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/SingleObj.lean][SingleObj] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original author credit is retained; the file uses the required Tau Ceti copyright header.
+
+[SingleObj]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Grothendieck/SingleObj.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -231,7 +237,7 @@ abbrev singleObjRepresentation :
     rw [← Category.assoc ((ρ b.base) (F.singleObjFiber f)).asIso.hom,
       hρ g.base (F.singleObjFiber f), Category.assoc]
 
-/-- The represented coefficient object at `a` is the original one over `a.base`. -/
+/-- The represented coefficient object at {lean}`a` is the original one over {lean}`a.base`. -/
 @[simp]
 theorem singleObjRepresentation_obj
     (a : Grothendieck (F ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat)) :

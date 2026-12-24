@@ -7,22 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smallness of categorical pullbacks
 
-For functors `F : A ⥤ B` and `G : C ⥤ B`, the categorical pullback `F ⊡ G` has as objects the
-triples `(a, c, F a ≅ G c)` and as morphisms the compatible pairs of morphisms. This file shows
-that it inherits local smallness from `A` and `C`, and essential smallness from essentially small
-`A` and `C` over a locally small `B`. Essential smallness is what a Grothendieck group presented
-by isomorphism classes of such triples needs to live in the universe of its inputs.
+For functors $`F : A \to B` and $`G : C \to B`, the categorical pullback $`F \boxdot G` has as
+objects the triples $`(a, c, F a \cong G c)` and as morphisms the compatible pairs of morphisms.
+This file shows that it inherits local smallness from $`A` and $`C`, and essential smallness from
+essentially small $`A` and $`C` over a locally small $`B`. Essential smallness is what a
+Grothendieck group presented by isomorphism classes of such triples needs to live in the universe of
+its inputs.
 
 ## Main declarations
 
-* `CategoryTheory.Limits.CategoricalPullback.locallySmall`: `F ⊡ G` is locally small when `A` and
-  `C` are.
-* `CategoryTheory.Limits.CategoricalPullback.essentiallySmall`: `F ⊡ G` is essentially small when
-  `A` and `C` are essentially small and `B` is locally small.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.locallySmall`: $`F \boxdot G` is locally small
+  when $`A` and $`C` are.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.essentiallySmall`: $`F \boxdot G` is
+  essentially small when $`A` and $`C` are essentially small and $`B` is locally small.
 -/
 
 public section
@@ -41,8 +45,9 @@ instance locallySmall [LocallySmall.{w} A] [LocallySmall.{w} C] : LocallySmall.{
     fun _ _ h ↦ hom_ext (Prod.ext_iff.1 h).1 (Prod.ext_iff.1 h).2
 
 /-- A categorical pullback of essentially small categories over a locally small category is
-essentially small: up to isomorphism, a triple `(a, c, F a ≅ G c)` has `a` and `c` in small models
-of `A` and `C`, and the isomorphisms between two objects of `B` form a small type. -/
+essentially small: up to isomorphism, a triple $`(a, c, F a \cong G c)` has $`a` and $`c` in small
+models of {lean}`A` and {lean}`C`, and the isomorphisms between two objects of {lean}`B` form a
+small type. -/
 instance essentiallySmall [EssentiallySmall.{w} A] [EssentiallySmall.{w} C]
     [LocallySmall.{w} B] : EssentiallySmall.{w} (F ⊡ G) := by
   refine (essentiallySmall_iff _).2 ⟨?_, inferInstance⟩

@@ -9,98 +9,110 @@ public import TauCeti.Algebra.BigOperators.AlternatingSum
 public import TauCeti.CategoryTheory.Exact.Equivalence
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 public import TauCeti.CategoryTheory.GrothendieckGroup.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exact `K₀` of a Quillen exact category
+# Exact $`K_0` of a Quillen exact category
 
-The exact Grothendieck group `TauCeti.ExactK0 E` of an essentially small additive category `C`
-equipped with a Quillen exact structure `E` is the free abelian group on the isomorphism classes
-of objects modulo the relations `[X₂] = [X₁] + [X₃]`, one for each `E`-conflation
-`X₁ ↪ X₂ ↠ X₃`. It is the universal recipient of an invariant which is constant on isomorphism
-classes and additive on conflations.
+The exact Grothendieck group {forward_lean}`TauCeti.ExactK0 E` of an essentially small additive
+category $`C` equipped with a Quillen exact structure $`E` is the free abelian group on the
+isomorphism classes of objects modulo the relations $`[X_2] = [X_1] + [X_3]`, one for each
+$`E`-conflation $`X_1 \hookrightarrow X_2 \twoheadrightarrow X_3`. It is the universal recipient of
+an invariant which is constant on isomorphism classes and additive on conflations.
 
 The construction is the presentation engine of
-`TauCeti/CategoryTheory/GrothendieckGroup/Presentation.lean` applied to the conflation relations,
+{module}`TauCeti.CategoryTheory.GrothendieckGroup.Presentation` applied to the conflation relations,
 so the skeleton and shrink choices are made once and for all there, and the whole public API
-below is phrased in terms of objects and conflations of `C`.
+below is phrased in terms of objects and conflations of $`C`.
 
-Exact `K₀` is monotone in the exact structure: an exact structure with more conflations imposes
-more relations, and `TauCeti.ExactK0.ofLE` is the resulting surjective comparison. The split
-exact structure is the smallest one (`TauCeti.ExactStructure.conflation_of_splitting`), so
-`TauCeti.ExactK0.fromSplit` compares `TauCeti.SplitK0 C` with the exact `K₀` of an arbitrary exact
-structure on the same category. The theorem
-`TauCeti.ExactK0.fromSplit_eq_ofLE_comp_fromSplitEquiv` identifies this comparison with
-`ofLE` after identifying split `K₀` with the exact `K₀` of the split structure. Both maps
-are characterized by their values on object classes and are natural in conflation-exact functors.
+Exact $`K_0` is monotone in the exact structure: an exact structure with more conflations imposes
+more relations, and {forward}`TauCeti.ExactK0.ofLE` is the resulting surjective comparison. The
+split exact structure is the smallest one ({name}`TauCeti.ExactStructure.conflation_of_splitting`),
+so {forward}`TauCeti.ExactK0.fromSplit` compares {name}`TauCeti.SplitK0` of $`C` with the exact
+$`K_0` of an arbitrary exact structure on the same category. The theorem
+{forward}`TauCeti.ExactK0.fromSplit_eq_ofLE_comp_fromSplitEquiv` identifies this comparison with
+{forward (full := TauCeti.ExactK0.ofLE)}`ofLE` after identifying split $`K_0` with the exact $`K_0`
+of the split structure. Both maps are characterized by their values on object classes and are
+natural in conflation-exact functors.
 
 For an exact-additive invariant, this file also provides finite Euler sums of explicitly supported
-`ℤ`-graded object families, together with support independence, reindexing, pointwise isomorphism,
-biproduct, and degreewise-conflation formulas.
+$`\mathbb{Z}`-graded object families, together with support independence, reindexing, pointwise
+isomorphism, biproduct, and degreewise-conflation formulas.
 
 ## Main definitions
 
-* `TauCeti.conflationRelation S`: the relation `[X₂] - [X₁] - [X₃]` attached to a short complex,
-  and `TauCeti.exactRelations E` the family of those attached to the conflations of `E`.
-* `TauCeti.ExactK0 E`: exact `K₀`, with class map `TauCeti.ExactK0.of`.
-* `TauCeti.ExactK0.AdditiveInvariant E G`: an isomorphism-invariant, conflation-additive function
-  on objects, and `TauCeti.ExactK0.lift` the bijection between such invariants and homomorphisms
-  out of `K₀`.
-* `TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum`: the finite Euler sum of the values of an
-  exact-additive invariant on a family of objects.
-* `TauCeti.ExactK0.RightAdditiveInvariant C E' G`: an object-level invariant additive on
-  conflations in its second variable, and `TauCeti.ExactK0.RightAdditiveInvariant.rightLift` its
-  one-sided descent.
-* `TauCeti.ExactK0.BiadditiveInvariant E E' G`: a right-additive invariant which is also additive
-  on conflations in its first variable, and `TauCeti.ExactK0.BiadditiveInvariant.bilift` its
-  descent to both exact Grothendieck groups.
-* `TauCeti.ExactK0.map` and `TauCeti.ExactK0.mapEquiv`: functoriality for conflation-exact
-  functors and invariance under exact equivalences, with `TauCeti.ExactK0.transportEquiv` the
-  instance of the latter for a transported exact structure.
-* `TauCeti.ExactK0.map₂`: the biadditive map induced by a bifunctor which is conflation-exact in
-  each variable, with `TauCeti.ExactK0.map₂_of_of` its value `[F(X, Y)]` on a pair of classes.
-* `TauCeti.ExactK0.ofLE` and `TauCeti.ExactK0.fromSplit`: the comparison induced by the identity
-  functor towards an exact structure with more conflations, and its instance out of the split
-  Grothendieck group; `TauCeti.ExactK0.ofLEEquiv` is the comparison isomorphism between exact
-  structures with the same conflations.
-* `TauCeti.exactObjectRelations E`: the conflation relations as integral combinations of objects,
-  and `TauCeti.ExactK0.isoClassModelEquiv m`: the canonical isomorphism from `ExactK0 E` to the
-  group they present over a model `m` of the isomorphism classes of `C`
-  (`TauCeti.IsoClassModel`), such as a chosen skeleton.
+* {forward}`TauCeti.conflationRelation` of $`S`: the relation $`[X_2] - [X_1] - [X_3]` attached to a
+  short complex, and {forward}`TauCeti.exactRelations` of $`E` the family of those attached to the
+  conflations of $`E`.
+* {forward_lean}`TauCeti.ExactK0 E`: exact $`K_0`, with class map {forward}`TauCeti.ExactK0.of`.
+* {forward}`TauCeti.ExactK0.AdditiveInvariant` of $`E` and $`G`: an isomorphism-invariant,
+  conflation-additive function on objects, and {forward}`TauCeti.ExactK0.lift` the bijection between
+  such invariants and homomorphisms out of $`K_0`.
+* {forward}`TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum`: the finite Euler sum of the values of
+  an exact-additive invariant on a family of objects.
+* {forward}`TauCeti.ExactK0.RightAdditiveInvariant` of $`C`, $`E'` and $`G`: an object-level
+  invariant additive on conflations in its second variable, and
+  {forward}`TauCeti.ExactK0.RightAdditiveInvariant.rightLift` its one-sided descent.
+* {forward}`TauCeti.ExactK0.BiadditiveInvariant` of $`E`, $`E'` and $`G`: a right-additive invariant
+  which is also additive on conflations in its first variable, and
+  {forward}`TauCeti.ExactK0.BiadditiveInvariant.bilift` its descent to both exact Grothendieck
+  groups.
+* {forward}`TauCeti.ExactK0.map` and {forward}`TauCeti.ExactK0.mapEquiv`: functoriality for
+  conflation-exact functors and invariance under exact equivalences, with
+  {forward}`TauCeti.ExactK0.transportEquiv` the instance of the latter for a transported exact
+  structure.
+* {forward}`TauCeti.ExactK0.map₂`: the biadditive map induced by a bifunctor which is
+  conflation-exact in each variable, with {forward}`TauCeti.ExactK0.map₂_of_of` its value
+  $`[F(X, Y)]` on a pair of classes.
+* {forward}`TauCeti.ExactK0.ofLE` and {forward}`TauCeti.ExactK0.fromSplit`: the comparison induced
+  by the identity functor towards an exact structure with more conflations, and its instance out of
+  the split Grothendieck group; {forward}`TauCeti.ExactK0.ofLEEquiv` is the comparison isomorphism
+  between exact structures with the same conflations.
+* {forward}`TauCeti.exactObjectRelations` of $`E`: the conflation relations as integral combinations
+  of objects, and {forward}`TauCeti.ExactK0.isoClassModelEquiv` of $`m`: the canonical isomorphism
+  from {forward (full := TauCeti.ExactK0)}`ExactK0` of $`E` to the group they present over a model
+  $`m` of the isomorphism classes of $`C` ({name}`TauCeti.IsoClassModel`), such as a chosen
+  skeleton.
 
 ## Main results
 
-* `TauCeti.ExactK0.of_conflation`: the defining relation, with `TauCeti.ExactK0.of_biprod` and
-  `TauCeti.ExactK0.of_eq_zero_of_isZero` its biproduct and zero-object consequences.
-* `TauCeti.ExactK0.lift`: the universal property. Conflation-additive invariants with values
-  in `G` correspond bijectively to homomorphisms `ExactK0 E →+ G`.
-* `TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_biprod` and
-  `TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_conflation`: additivity under pointwise
+* {forward}`TauCeti.ExactK0.of_conflation`: the defining relation, with
+  {forward}`TauCeti.ExactK0.of_biprod` and {forward}`TauCeti.ExactK0.of_eq_zero_of_isZero` its
+  biproduct and zero-object consequences.
+* {forward}`TauCeti.ExactK0.lift`: the universal property. Conflation-additive invariants with
+  values in $`G` correspond bijectively to homomorphisms
+  {forward_lean (ns := TauCeti)}`ExactK0 E →+ G`.
+* {forward}`TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_biprod` and
+  {forward}`TauCeti.ExactK0.AdditiveInvariant.finiteEulerSum_conflation`: additivity under pointwise
   biproducts and degreewise conflations.
-* `TauCeti.ExactK0.RightAdditiveInvariant.rightLift_of` and
-  `TauCeti.ExactK0.RightAdditiveInvariant.rightLift_unique`: evaluation and uniqueness of the
-  one-sided descent.
-* `TauCeti.ExactK0.BiadditiveInvariant.bilift_of_of` and
-  `TauCeti.ExactK0.BiadditiveInvariant.bilift_unique`: evaluation and uniqueness of the
+* {forward}`TauCeti.ExactK0.RightAdditiveInvariant.rightLift_of` and
+  {forward}`TauCeti.ExactK0.RightAdditiveInvariant.rightLift_unique`: evaluation and uniqueness of
+  the one-sided descent.
+* {forward}`TauCeti.ExactK0.BiadditiveInvariant.bilift_of_of` and
+  {forward}`TauCeti.ExactK0.BiadditiveInvariant.bilift_unique`: evaluation and uniqueness of the
   two-variable descent.
-* `TauCeti.ExactK0.ofLE_unique` and `TauCeti.ExactK0.ofLE_surjective`: the comparison map is the
-  unique homomorphism preserving object classes, and it is surjective, so exact `K₀` is a
-  quotient of the exact `K₀` of any smaller exact structure.
-* `TauCeti.ExactK0.fromSplitEquiv`: if every conflation splits, the canonical comparison from
-  split `K₀` is an equivalence.
-* `TauCeti.ExactK0.map_comp_ofLE`: naturality of the comparison in a conflation-exact functor.
-* `TauCeti.ExactK0.map_surjective`: an essentially surjective conflation-exact functor induces a
-  surjection of exact `K₀`; `TauCeti.ExactK0.map_lift_surjective` is the version for the
-  restriction to extension-closed full subcategories.
+* {forward}`TauCeti.ExactK0.ofLE_unique` and {forward}`TauCeti.ExactK0.ofLE_surjective`: the
+  comparison map is the unique homomorphism preserving object classes, and it is surjective, so
+  exact $`K_0` is a quotient of the exact $`K_0` of any smaller exact structure.
+* {forward}`TauCeti.ExactK0.fromSplitEquiv`: if every conflation splits, the canonical comparison
+  from split $`K_0` is an equivalence.
+* {forward}`TauCeti.ExactK0.map_comp_ofLE`: naturality of the comparison in a conflation-exact
+  functor.
+* {forward}`TauCeti.ExactK0.map_surjective`: an essentially surjective conflation-exact functor
+  induces a surjection of exact $`K_0`; {forward}`TauCeti.ExactK0.map_lift_surjective` is the
+  version for the restriction to extension-closed full subcategories.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 7,
-  where `K₀` of an exact category is presented by the conflation relations and its universal
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 7,
+  where $`K_0` of an exact category is presented by the conflation relations and its universal
   property for additive invariants is stated, and Section 6 for the presentation and the
   set-theoretic care taken in the engine consumed here.
-* Theo Bühler, *Exact categories*, Expositiones Mathematicae **28** (2010), 1–69, Section 13.1
+* Theo Bühler, _Exact categories_, Expositiones Mathematicae *28* (2010), 1–69, Section 13.1
   for the split exact structure, the smallest one, whose comparison map is
-  `TauCeti.ExactK0.fromSplit`.
+  {forward}`TauCeti.ExactK0.fromSplit`.
 -/
 
 public section
@@ -115,19 +127,19 @@ section Relations
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [EssentiallySmall.{w} C]
 
-/-- The relation `[X₂] - [X₁] - [X₃]` attached to a short complex. Exact `K₀` imposes it for every
-conflation. -/
+/-- The relation $`[X_2] - [X_1] - [X_3]` attached to a short complex. Exact $`K_0` imposes it for
+every conflation. -/
 noncomputable def conflationRelation (S : ShortComplex C) : FreeAddCommGroup (ObjectCode C) :=
   freeOf S.X₂ - freeOf S.X₁ - freeOf S.X₃
 
-/-- The defining equation of `TauCeti.conflationRelation`. -/
+/-- The defining equation of {name}`TauCeti.conflationRelation`. -/
 @[simp]
 lemma conflationRelation_def (S : ShortComplex C) :
     conflationRelation S = freeOf S.X₂ - freeOf S.X₁ - freeOf S.X₃ := (rfl)
 
 /-- An additive homomorphism annihilates the relation of a short complex exactly when it is
 additive on that complex. This evaluates a conflation relation once and for all, for both the
-quotient map presenting exact `K₀` and the free extension of an invariant. -/
+quotient map presenting exact $`K_0` and the free extension of an invariant. -/
 lemma map_conflationRelation_eq_zero_iff {G : Type*} [AddGroup G]
     (f : FreeAddCommGroup (ObjectCode C) →+ G) (S : ShortComplex C) :
     f (conflationRelation S) = 0 ↔ f (freeOf S.X₂) = f (freeOf S.X₁) + f (freeOf S.X₃) := by
@@ -149,7 +161,7 @@ section ExactRelations
 
 variable [EssentiallySmall.{w} C]
 
-/-- The family of conflation relations presenting the exact `K₀` of an exact structure. -/
+/-- The family of conflation relations presenting the exact $`K_0` of an exact structure. -/
 def exactRelations (E : ExactStructure C) : Set (FreeAddCommGroup (ObjectCode C)) :=
   {r | ∃ S : ShortComplex C, E.Conflation S ∧ r = conflationRelation S}
 
@@ -177,9 +189,10 @@ section ExactK0
 
 variable [EssentiallySmall.{w} C]
 
-/-- The Grothendieck group of a Quillen exact structure `E` on an essentially small additive
+/-- The Grothendieck group of a Quillen exact structure {lean}`E` on an essentially small additive
 category: the free abelian group on the isomorphism classes of objects, modulo
-`[X₂] = [X₁] + [X₃]` for every `E`-conflation `X₁ ↪ X₂ ↠ X₃`. -/
+$`[X_2] = [X_1] + [X_3]` for every {lean}`E`-conflation
+$`X_1 \hookrightarrow X_2 \twoheadrightarrow X_3`. -/
 def ExactK0 (E : ExactStructure C) : Type w := PresentedK0 (exactRelations E)
 
 instance (E : ExactStructure C) : AddCommGroup (ExactK0 E) :=
@@ -195,13 +208,13 @@ section Basic
 
 variable [EssentiallySmall.{w} C]
 
-/-- The class of an object in exact `K₀`. -/
+/-- The class of an object in exact $`K_0`. -/
 noncomputable def of (X : C) : ExactK0 E := PresentedK0.of X
 
 lemma of_congr {X Y : C} (e : X ≅ Y) : (of X : ExactK0 E) = of Y :=
   PresentedK0.of_congr e
 
-/-- **The defining relation of exact `K₀`**: the class of the middle term of a conflation is the
+/-- *The defining relation of exact $`K_0`*: the class of the middle term of a conflation is the
 sum of the classes of its outer terms. -/
 theorem of_conflation {S : ShortComplex C} (hS : E.Conflation S) :
     (of S.X₂ : ExactK0 E) = of S.X₁ + of S.X₃ := by
@@ -209,7 +222,7 @@ theorem of_conflation {S : ShortComplex C} (hS : E.Conflation S) :
     (PresentedK0.mk_eq_zero_of_mem (conflationRelation_mem_exactRelations hS))
   rwa [PresentedK0.mk_freeOf, PresentedK0.mk_freeOf, PresentedK0.mk_freeOf] at h
 
-/-- The defining relation of exact `K₀`, stated for a conflation presented by its two maps. -/
+/-- The defining relation of exact $`K_0`, stated for a conflation presented by its two maps. -/
 theorem of_eq_add_of_conflation {X Y Z : C} {i : X ⟶ Y} {p : Y ⟶ Z} (zero : i ≫ p = 0)
     (hS : E.Conflation (ShortComplex.mk i p zero)) : (of Y : ExactK0 E) = of X + of Z :=
   of_conflation hS
@@ -237,24 +250,26 @@ theorem of_eq_zero_of_isZero {X : C} (hX : IsZero X) : (of X : ExactK0 E) = 0 :=
 theorem of_zero : (of (0 : C) : ExactK0 E) = 0 :=
   of_eq_zero_of_isZero (isZero_zero C)
 
-/-- The image of the class map generates exact `K₀`. -/
+/-- The image of the class map generates exact $`K_0`. -/
 theorem closure_range_of : AddSubgroup.closure (Set.range (of : C → ExactK0 E)) = ⊤ :=
   PresentedK0.closure_range_of
 
-/-- Induction on the classes of objects of `C`: no skeleton representative is ever mentioned. -/
+/-- Induction on the classes of objects of {lean}`C`: no skeleton representative is ever mentioned.
+-/
 @[elab_as_elim]
 theorem induction_on {motive : ExactK0 E → Prop} (x : ExactK0 E) (zero : motive 0)
     (of : ∀ X : C, motive (ExactK0.of X)) (add : ∀ a b, motive a → motive b → motive (a + b))
     (neg : ∀ a, motive a → motive (-a)) : motive x :=
   PresentedK0.induction_on x zero of add neg
 
-/-- Two homomorphisms out of exact `K₀` agreeing on the classes of objects are equal. -/
+/-- Two homomorphisms out of exact $`K_0` agreeing on the classes of objects are equal. -/
 @[ext]
 theorem hom_ext {G : Type*} [AddMonoid G] {f g : ExactK0 E →+ G}
     (h : ∀ X : C, f (of X) = g (of X)) : f = g :=
   PresentedK0.hom_ext h
 
-/-- A homomorphism into exact `K₀` whose range contains the class of every object is surjective. -/
+/-- A homomorphism into exact $`K_0` whose range contains the class of every object is surjective.
+-/
 theorem surjective_of_forall_of_mem_range {G : Type*} [AddGroup G] {f : G →+ ExactK0 E}
     (h : ∀ X : C, of X ∈ f.range) : Function.Surjective f :=
   PresentedK0.surjective_of_forall_of_mem_range h
@@ -267,7 +282,7 @@ variable {P : ObjectProperty C} [EssentiallySmall.{w} P.FullSubcategory] [P.Cont
   [P.IsClosedUnderBinaryProducts] (hP : E.IsExtensionClosed P)
 
 /-- An ambient conflation whose outer terms satisfy an extension-closed property gives the
-defining relation in the exact `K₀` of the induced full subcategory. -/
+defining relation in the exact $`K_0` of the induced full subcategory. -/
 theorem of_conflation_fullSubcategory {S : ShortComplex C} (hS : E.Conflation S)
     (h₁ : P S.X₁) (h₃ : P S.X₃) :
     (of ⟨S.X₂, hP.prop_X₂ hS h₁ h₃⟩ : ExactK0 (E.fullSubcategory P hP)) =
@@ -281,7 +296,7 @@ theorem of_conflation_fullSubcategory {S : ShortComplex C} (hS : E.Conflation S)
   rw [ExactStructure.fullSubcategory_conflation_iff]
   exact hS
 
-/-- The class of an explicitly presented ambient biproduct in the exact `K₀` of an induced full
+/-- The class of an explicitly presented ambient biproduct in the exact $`K_0` of an induced full
 subcategory is the sum of the classes of its summands. The middle object is the one supplied by
 closure under binary products; by proof irrelevance the statement applies to any presentation of
 it. -/
@@ -296,10 +311,10 @@ end FullSubcategory
 variable {G : Type*} [AddCommGroup G]
 
 variable (E) in
-/-- An additive invariant for exact `K₀`: a function on objects of `C` additive on the conflations
-of `E`. It is then constant on isomorphism classes (`TauCeti.ExactK0.AdditiveInvariant.map_iso`).
-These are exactly the data that factor through `TauCeti.ExactK0 E`; see
-`TauCeti.ExactK0.lift`. -/
+/-- An additive invariant for exact $`K_0`: a function on objects of {lean}`C` additive on the
+conflations of {lean}`E`. It is then constant on isomorphism classes
+({forward}`TauCeti.ExactK0.AdditiveInvariant.map_iso`). These are exactly the data that factor
+through {forward}`TauCeti.ExactK0` of $`E`; see {forward}`TauCeti.ExactK0.lift`. -/
 @[ext]
 structure AdditiveInvariant (G : Type*) [AddCommGroup G] where
   /-- The value of the invariant on an object. -/
@@ -307,9 +322,9 @@ structure AdditiveInvariant (G : Type*) [AddCommGroup G] where
   /-- The value on the middle term of a conflation is the sum of the outer values. -/
   map_conflation : ∀ ⦃S : ShortComplex C⦄, E.Conflation S → obj S.X₂ = obj S.X₁ + obj S.X₃
 
-/-- **An additive invariant takes equal values on isomorphic objects.** Additivity on conflations
+/-- *An additive invariant takes equal values on isomorphic objects.* Additivity on conflations
 alone forces invariance under isomorphisms of objects, which is the invariance the presentation of
-exact `K₀` requires. -/
+exact $`K_0` requires. -/
 theorem AdditiveInvariant.map_iso (a : AdditiveInvariant E G) ⦃X Y : C⦄ (e : X ≅ Y) :
     a.obj X = a.obj Y := by
   have h0 : a.obj (0 : C) = 0 := by
@@ -339,8 +354,8 @@ private def AdditiveInvariant.toPresented (a : AdditiveInvariant E G) :
       freeLift_freeOf a.map_iso, freeLift_freeOf a.map_iso]
     exact a.map_conflation hS
 
-/-- **The universal property of exact `K₀`**: conflation-additive invariants with values in `G`
-correspond bijectively to additive homomorphisms `ExactK0 E →+ G`. -/
+/-- *The universal property of exact $`K_0`*: conflation-additive invariants with values in
+{lean}`G` correspond bijectively to additive homomorphisms {lean}`ExactK0 E →+ G`. -/
 noncomputable def lift : AdditiveInvariant E G ≃ (ExactK0 E →+ G) where
   toFun a := PresentedK0.lift a.toPresented
   invFun f :=
@@ -371,8 +386,8 @@ namespace AdditiveInvariant
 
 variable (a : ExactK0.AdditiveInvariant E G)
 
-/-- The Euler sum of an exact-additive invariant on a `ℤ`-indexed family of objects, over an
-explicit finite set of degrees. -/
+/-- The Euler sum of an exact-additive invariant on a $`\mathbb{Z}`-indexed family of objects, over
+an explicit finite set of degrees. -/
 def finiteEulerSum (X : ℤ → C) (s : Finset ℤ) : G :=
   TauCeti.finiteEulerSum (fun n ↦ a.obj (X n)) s
 
@@ -448,7 +463,7 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D]
 /-- An object-level invariant on an indexing category and an exact category which is invariant
 under isomorphisms in the first variable and additive on conflations in the second variable.
 Additivity already makes it invariant under isomorphisms in the second variable
-(`TauCeti.ExactK0.RightAdditiveInvariant.map_iso₂`). -/
+({forward}`TauCeti.ExactK0.RightAdditiveInvariant.map_iso₂`). -/
 @[ext]
 structure RightAdditiveInvariant (I : Type u) [Category.{v} I] (E' : ExactStructure D)
     (G : Type*) [AddCommGroup G] where
@@ -513,7 +528,7 @@ namespace BiadditiveInvariant
 variable [EssentiallySmall.{w} C] [EssentiallySmall.{w'} D] (a : BiadditiveInvariant E E' G)
 
 /-- Regard a conflation-additive invariant in two variables as an invariant for the two
-`exactRelations` presentations. -/
+{name}`exactRelations` presentations. -/
 private def toPresented :
     PresentedK0.BiadditiveInvariant (exactRelations E) (exactRelations E') G where
   obj := a.obj
@@ -565,7 +580,7 @@ private theorem mapsTo_exactRelations (hF : E.IsConflationExact E' F) :
   exact AddSubgroup.subset_closure
     (conflationRelation_mem_exactRelations (hF.map_conflation hS))
 
-/-- **Functoriality of exact `K₀`**: a conflation-exact functor induces a homomorphism of exact
+/-- *Functoriality of exact $`K_0`*: a conflation-exact functor induces a homomorphism of exact
 Grothendieck groups. -/
 noncomputable def map (hF : E.IsConflationExact E' F) : ExactK0 E →+ ExactK0 E' :=
   PresentedK0.map F (mapsTo_exactRelations F hF)
@@ -580,7 +595,7 @@ theorem map_unique (hF : E.IsConflationExact E' F) (f : ExactK0 E →+ ExactK0 E
     (hf : ∀ X : C, f (of X) = (of (F.obj X) : ExactK0 E')) : f = map F hF :=
   hom_ext fun X => by rw [hf, map_of]
 
-/-- An essentially surjective conflation-exact functor induces a surjection of exact `K₀`. -/
+/-- An essentially surjective conflation-exact functor induces a surjection of exact $`K_0`. -/
 theorem map_surjective [F.EssSurj] (hF : E.IsConflationExact E' F) :
     Function.Surjective (map F hF) :=
   surjective_of_forall_of_mem_range fun Y =>
@@ -588,7 +603,7 @@ theorem map_surjective [F.EssSurj] (hF : E.IsConflationExact E' F) :
 
 omit [EssentiallySmall.{w} C] [EssentiallySmall.{w'} D] in
 /-- The restriction of a conflation-exact functor to extension-closed full subcategories induces a
-surjection of exact `K₀` when every object of the target property is isomorphic to the image of an
+surjection of exact $`K_0` when every object of the target property is isomorphic to the image of an
 object of the source property. -/
 theorem map_lift_surjective {P : ObjectProperty C} [EssentiallySmall.{w} P.FullSubcategory]
     [P.ContainsZero] [P.IsClosedUnderBinaryProducts] (hP : E.IsExtensionClosed P)
@@ -602,7 +617,7 @@ theorem map_lift_surjective {P : ObjectProperty C} [EssentiallySmall.{w} P.FullS
   map_surjective _ _
 
 variable (E) in
-/-- The identity functor induces the identity of exact `K₀`. -/
+/-- The identity functor induces the identity of exact $`K_0`. -/
 @[simp]
 theorem map_id : map (𝟭 C) ExactStructure.IsConflationExact.id = AddMonoidHom.id (ExactK0 E) :=
   hom_ext fun X => by rw [map_of, AddMonoidHom.id_apply, Functor.id_obj]
@@ -619,7 +634,7 @@ theorem map_congr {F' : C ⥤ D} [F'.Additive] (h : ∀ X : C, Nonempty (F.obj X
     (hF : E.IsConflationExact E' F) (hF' : E.IsConflationExact E' F') : map F hF = map F' hF' :=
   PresentedK0.map_congr h (mapsTo_exactRelations F hF) (mapsTo_exactRelations F' hF')
 
-/-- **Equivalence invariance of exact `K₀`**: an exact equivalence, that is an equivalence whose
+/-- *Equivalence invariance of exact $`K_0`*: an exact equivalence, that is an equivalence whose
 two functors are conflation-exact, induces an isomorphism of exact Grothendieck groups. -/
 noncomputable def mapEquiv (e : C ≌ D) [e.functor.Additive]
     (hF : E.IsConflationExact E' e.functor) (hG : E'.IsConflationExact E e.inverse) :
@@ -639,7 +654,7 @@ lemma mapEquiv_symm_of (e : C ≌ D) [e.functor.Additive] (hF : E.IsConflationEx
   PresentedK0.mapEquiv_symm_of e _ _ Y
 
 /-- Transporting an exact structure along an additive equivalence does not change its exact
-`K₀`. -/
+$`K_0`. -/
 noncomputable def transportEquiv (E : ExactStructure C) (e : C ≌ D) [e.functor.Additive] :
     ExactK0 E ≃+ ExactK0 (E.transport e) :=
   mapEquiv e (E.isConflationExact_functor_transport e) (E.isConflationExact_inverse_transport e)
@@ -657,7 +672,7 @@ variable {K : Type u''} [Category.{v''} K] [Preadditive K] [HasZeroObject K]
   [HasBinaryBiproducts K] [EssentiallySmall.{w''} K] {E'' : ExactStructure K}
   (F : C ⥤ D ⥤ K) [∀ X, (F.obj X).Additive] [∀ Y, (F.flip.obj Y).Additive]
 
-/-- The class `[F(X, Y)]` of a bifunctor which is conflation-exact in each variable, as a
+/-- The class $`[F(X, Y)]` of a bifunctor which is conflation-exact in each variable, as a
 biadditive invariant. -/
 private noncomputable def map₂Invariant (h₁ : ∀ Y, E.IsConflationExact E'' (F.flip.obj Y))
     (h₂ : ∀ X, E'.IsConflationExact E'' (F.obj X)) : BiadditiveInvariant E E' (ExactK0 E'') where
@@ -666,9 +681,9 @@ private noncomputable def map₂Invariant (h₁ : ∀ Y, E.IsConflationExact E''
   map_conflation₂ X _ hS := of_conflation ((h₂ X).map_conflation hS)
   map_conflation₁ hS Y := of_conflation ((h₁ Y).map_conflation hS)
 
-/-- **Biadditivity of exact `K₀`**: a bifunctor which is conflation-exact in each variable
+/-- *Biadditivity of exact $`K_0`*: a bifunctor which is conflation-exact in each variable
 separately induces a biadditive map of exact Grothendieck groups, sending the pair of classes
-`([X], [Y])` to `[F(X, Y)]`. -/
+$`([X], [Y])` to $`[F(X, Y)]`. -/
 noncomputable def map₂ (h₁ : ∀ Y, E.IsConflationExact E'' (F.flip.obj Y))
     (h₂ : ∀ X, E'.IsConflationExact E'' (F.obj X)) : ExactK0 E →+ ExactK0 E' →+ ExactK0 E'' :=
   (map₂Invariant F h₁ h₂).bilift
@@ -687,7 +702,7 @@ section Comparison
 
 variable {E'' : ExactStructure C}
 
-/-- **The comparison map of two exact structures**: enlarging the class of conflations imposes
+/-- *The comparison map of two exact structures*: enlarging the class of conflations imposes
 more relations, and the identity functor induces a homomorphism of exact Grothendieck groups. -/
 noncomputable def ofLE (h : ∀ S : ShortComplex C, E.Conflation S → E''.Conflation S) :
     ExactK0 E →+ ExactK0 E'' :=
@@ -698,8 +713,8 @@ lemma ofLE_of (h : ∀ S : ShortComplex C, E.Conflation S → E''.Conflation S) 
     ofLE h (of X) = (of X : ExactK0 E'') :=
   PresentedK0.ofLE_of _ X
 
-/-- **The comparison isomorphism** between two exact structures with the same conflations: the
-comparison maps `TauCeti.ExactK0.ofLE` in both directions are mutually inverse. -/
+/-- *The comparison isomorphism* between two exact structures with the same conflations: the
+comparison maps {name}`TauCeti.ExactK0.ofLE` in both directions are mutually inverse. -/
 noncomputable def ofLEEquiv (h : ∀ S : ShortComplex C, E.Conflation S ↔ E''.Conflation S) :
     ExactK0 E ≃+ ExactK0 E'' :=
   AddMonoidHom.toAddEquiv (ofLE fun S => (h S).mp) (ofLE fun S => (h S).mpr)
@@ -715,14 +730,14 @@ lemma ofLEEquiv_symm_of (h : ∀ S : ShortComplex C, E.Conflation S ↔ E''.Conf
     (ofLEEquiv h).symm (of X) = (of X : ExactK0 E) :=
   ofLE_of _ X
 
-/-- **The universal characterization of the comparison map**: it is the unique homomorphism
+/-- *The universal characterization of the comparison map*: it is the unique homomorphism
 preserving the classes of objects. -/
 theorem ofLE_unique (h : ∀ S : ShortComplex C, E.Conflation S → E''.Conflation S)
     (f : ExactK0 E →+ ExactK0 E'') (hf : ∀ X : C, f (of X) = (of X : ExactK0 E'')) :
     f = ofLE h :=
   hom_ext fun X => by rw [hf, ofLE_of]
 
-/-- The comparison map is surjective: exact `K₀` is a quotient of the exact `K₀` of any exact
+/-- The comparison map is surjective: exact $`K_0` is a quotient of the exact $`K_0` of any exact
 structure with fewer conflations. -/
 theorem ofLE_surjective (h : ∀ S : ShortComplex C, E.Conflation S → E''.Conflation S) :
     Function.Surjective (ofLE h) :=
@@ -740,7 +755,7 @@ theorem ofLE_comp {E₃ : ExactStructure C}
     (ofLE h').comp (ofLE h) = ofLE fun S hS => h' S (h S hS) :=
   hom_ext fun X => by rw [AddMonoidHom.comp_apply, ofLE_of, ofLE_of, ofLE_of]
 
-/-- **Naturality of the comparison map** in a functor which is conflation-exact for both pairs of
+/-- *Naturality of the comparison map* in a functor which is conflation-exact for both pairs of
 exact structures. -/
 theorem map_comp_ofLE {E₁' E₂' : ExactStructure D}
     (h : ∀ S : ShortComplex C, E.Conflation S → E''.Conflation S)
@@ -751,7 +766,7 @@ theorem map_comp_ofLE {E₁' E₂' : ExactStructure D}
     rw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, ofLE_of, map_of, map_of, ofLE_of]
 
 variable (E) in
-/-- **The canonical comparison from split `K₀` to exact `K₀`.** It is induced by the class map,
+/-- *The canonical comparison from split $`K_0` to exact $`K_0`.* It is induced by the class map,
 which respects biproduct relations because every exact structure contains the biproduct
 conflations. -/
 noncomputable def fromSplit : SplitK0 C →+ ExactK0 E :=
@@ -764,7 +779,7 @@ noncomputable def fromSplit : SplitK0 C →+ ExactK0 E :=
 lemma fromSplit_of (X : C) : fromSplit E (SplitK0.of X) = (of X : ExactK0 E) :=
   SplitK0.lift_of _ X
 
-/-- The class of a finite biproduct in exact `K₀` is the sum of the classes of its summands. -/
+/-- The class of a finite biproduct in exact $`K_0` is the sum of the classes of its summands. -/
 @[simp]
 theorem of_biproduct {J : Type*} [Fintype J] (f : J → C) [HasBiproduct f] :
     (of (⨁ f) : ExactK0 E) = ∑ j, of (f j) := by
@@ -772,7 +787,7 @@ theorem of_biproduct {J : Type*} [Fintype J] (f : J → C) [HasBiproduct f] :
   simp_rw [fromSplit_of]
 
 omit [EssentiallySmall.{w} C] in
-/-- The class of an explicitly presented ambient finite biproduct in the exact `K₀` of an induced
+/-- The class of an explicitly presented ambient finite biproduct in the exact $`K_0` of an induced
 full subcategory is the sum of the classes of its summands. -/
 theorem of_biproduct_fullSubcategory {P : ObjectProperty C}
     [EssentiallySmall.{w} P.FullSubcategory] [P.ContainsZero] [P.IsClosedUnderBinaryProducts]
@@ -785,18 +800,18 @@ theorem of_biproduct_fullSubcategory {P : ObjectProperty C}
     P.fullyFaithfulι.preimageIso (P.ι.mapBiproduct g).symm
   rw [of_congr e, of_biproduct]
 
-/-- The canonical comparison out of split `K₀` is the unique homomorphism preserving the classes
+/-- The canonical comparison out of split $`K_0` is the unique homomorphism preserving the classes
 of objects. -/
 theorem fromSplit_unique (f : SplitK0 C →+ ExactK0 E)
     (hf : ∀ X : C, f (SplitK0.of X) = (of X : ExactK0 E)) : f = fromSplit E :=
   SplitK0.hom_ext fun X => by rw [hf, fromSplit_of]
 
-/-- The canonical comparison out of split `K₀` is surjective: the classes of objects generate
-exact `K₀`, so the exact `K₀` of any exact structure is a quotient of split `K₀`. -/
+/-- The canonical comparison out of split $`K_0` is surjective: the classes of objects generate
+exact $`K_0`, so the exact $`K_0` of any exact structure is a quotient of split $`K_0`. -/
 theorem fromSplit_surjective : Function.Surjective (fromSplit E) :=
   surjective_of_forall_of_mem_range fun X => ⟨SplitK0.of X, fromSplit_of (E := E) X⟩
 
-/-- The canonical comparison from split `K₀` to exact `K₀` is an equivalence when every
+/-- The canonical comparison from split $`K_0` to exact $`K_0` is an equivalence when every
 conflation splits. -/
 noncomputable def fromSplitEquiv
     (h : ∀ {S : ShortComplex C}, E.Conflation S → Nonempty S.Splitting) :
@@ -829,8 +844,8 @@ lemma fromSplitEquiv_symm_of
   simp
 
 variable (E) in
-/-- After identifying split `K₀` with the exact `K₀` of `ExactStructure.split C`, the canonical
-comparison `fromSplit E` is the map `ofLE` induced by the identity functor. -/
+/-- After identifying split $`K_0` with the exact $`K_0` of {lean}`ExactStructure.split C`, the
+canonical comparison {lean}`fromSplit E` is the map {name}`ofLE` induced by the identity functor. -/
 theorem fromSplit_eq_ofLE_comp_fromSplitEquiv :
     fromSplit E =
       (ofLE fun _ hS => E.conflation_of_split_conflation hS).comp
@@ -842,7 +857,7 @@ theorem fromSplit_eq_ofLE_comp_fromSplitEquiv :
   simp only [AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom, fromSplitEquiv_apply,
     fromSplit_of, ofLE_of]
 
-/-- The canonical comparison out of split `K₀` is natural in a conflation-exact functor: every
+/-- The canonical comparison out of split $`K_0` is natural in a conflation-exact functor: every
 additive functor is conflation-exact for the split exact structures. -/
 theorem map_comp_fromSplit (F : C ⥤ D) [F.Additive] (hF : E.IsConflationExact E' F) :
     (map F hF).comp (fromSplit E) =
@@ -859,10 +874,10 @@ section IsoClassModel
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C]
 
-/-- The conflation relations `[X₂] - [X₁] - [X₃]` of an exact structure `E` as integral
-combinations of objects of `C`, before passing to isomorphism classes. Their codes are the
-relations `TauCeti.exactRelations E`, so they present exact `K₀` over every model of the
-isomorphism classes of `C`. -/
+/-- The conflation relations $`[X_2] - [X_1] - [X_3]` of an exact structure {lean}`E` as integral
+combinations of objects of {lean}`C`, before passing to isomorphism classes. Their codes are the
+relations {forward}`TauCeti.exactRelations` of $`E`, so they present exact $`K_0` over every model
+of the isomorphism classes of {lean}`C`. -/
 def exactObjectRelations (E : ExactStructure C) : Set (FreeAddCommGroup C) :=
   {r | ∃ S : ShortComplex C, E.Conflation S ∧ r = .of S.X₂ - .of S.X₁ - .of S.X₃}
 
@@ -878,7 +893,7 @@ lemma mem_exactObjectRelations_iff {r : FreeAddCommGroup C} :
 variable [EssentiallySmall.{w} C]
 
 /-- The codes of the object-level conflation relations are the conflation relations presenting
-exact `K₀`. -/
+exact $`K_0`. -/
 lemma image_exactObjectRelations :
     FreeAddCommGroup.map objectCode '' exactObjectRelations E = exactRelations E := by
   ext r
@@ -888,10 +903,10 @@ namespace ExactK0
 
 variable {I J : Type*}
 
-/-- Exact `K₀` presented over a model `m` of the isomorphism classes of `C`: the canonical
-isomorphism from `ExactK0 E` to the free abelian group on the index type of `m` modulo the codes
-of the conflation relations. It preserves the class of every object, so exact `K₀` does not
-depend on the skeleton used to build it. -/
+/-- Exact $`K_0` presented over a model {lean}`m` of the isomorphism classes of {lean}`C`: the
+canonical isomorphism from {lean}`ExactK0 E` to the free abelian group on the index type of
+{lean}`m` modulo the codes of the conflation relations. It preserves the class of every object, so
+exact $`K_0` does not depend on the skeleton used to build it. -/
 noncomputable def isoClassModelEquiv (m : IsoClassModel C I) :
     ExactK0 E ≃+ m.K0 (exactObjectRelations E) :=
   IsoClassModel.K0.presentedK0Equiv m image_exactObjectRelations
@@ -906,8 +921,8 @@ lemma isoClassModelEquiv_symm_of (m : IsoClassModel C I) (X : C) :
     (isoClassModelEquiv m).symm (IsoClassModel.K0.of X) = (of X : ExactK0 E) :=
   IsoClassModel.K0.presentedK0Equiv_symm_of _ X
 
-/-- The presentations of exact `K₀` over two models differ by the canonical isomorphism
-`TauCeti.IsoClassModel.K0.equiv` between them. -/
+/-- The presentations of exact $`K_0` over two models differ by the canonical isomorphism
+{name}`TauCeti.IsoClassModel.K0.equiv` between them. -/
 @[simp]
 lemma isoClassModelEquiv_trans_equiv (m : IsoClassModel C I) (m' : IsoClassModel C J) :
     (isoClassModelEquiv (E := E) m).trans

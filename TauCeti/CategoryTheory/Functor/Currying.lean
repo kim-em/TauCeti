@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Functor.Currying
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uncurrying and composition
 
-For a bifunctor `H : B ⥤ C ⥤ D`, the uncurried functor `Functor.uncurry.obj H : B × C ⥤ D`
-restricted along a functor `J ⥤ B × C` whose first coordinate is constant at `b` is the
-restriction of `H.obj b` along the second coordinate
-(`CategoryTheory.Functor.const_obj_prod'_comp_uncurry_obj`). Uncurrying also commutes with
-postcomposition (`CategoryTheory.Functor.uncurryObjCompIso`), with identity components.
-`bifunctorCompIsoOfIsoId` transports any bifunctor through a functor isomorphic to the identity.
-The identity transport follows the whiskering construction in
-[Tau Ceti PR #47483](https://github.com/TauCetiProject/TauCeti/pull/47483).
+For a bifunctor $`H : B \to C \to D`, the uncurried functor
+$`\operatorname{uncurry}(H) : B \times C \to D` restricted along a functor $`J \to B \times C` whose
+first coordinate is constant at $`b` is the restriction of $`H(b)` along the second coordinate
+({forward}`CategoryTheory.Functor.const_obj_prod'_comp_uncurry_obj`). Uncurrying also commutes with
+postcomposition ({forward}`CategoryTheory.Functor.uncurryObjCompIso`), with identity components.
+{forward (full := CategoryTheory.Functor.bifunctorCompIsoOfIsoId)}`bifunctorCompIsoOfIsoId`
+transports any bifunctor through a functor isomorphic to the identity. The identity transport
+follows the whiskering construction in [Tau Ceti PR
+#47483](https://github.com/TauCetiProject/TauCeti/pull/47483).
 -/
 
 public section
@@ -26,8 +30,8 @@ namespace CategoryTheory.Functor
 
 variable {J B C D : Type*} [Category J] [Category B] [Category C] [Category D]
 
-/-- On a constant first coordinate `b`, the uncurried functor of `H : B ⥤ C ⥤ D` restricts to
-`H.obj b`. -/
+/-- On a constant first coordinate {lean}`b`, the uncurried functor of {lean}`H : B ⥤ C ⥤ D`
+restricts to {lean}`H.obj b`. -/
 lemma const_obj_prod'_comp_uncurry_obj (H : B ⥤ C ⥤ D) (b : B) (x : J ⥤ C) :
     ((Functor.const J).obj b).prod' x ⋙ Functor.uncurry.obj H = x ⋙ H.obj b :=
   Functor.ext (fun _ ↦ rfl) (fun _ _ _ ↦ by simp)

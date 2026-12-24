@@ -8,60 +8,74 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Braided.Prod
 public import TauCeti.CategoryTheory.Monoidal.Braided.TensorMu
 public import TauCeti.CategoryTheory.Monoidal.Action.ActionCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symmetric monoidal structure on Quillen's category `S⁻¹S`
+# The symmetric monoidal structure on Quillen's category $`S^{-1}S`
 
-Let `S` be a braided monoidal category. Quillen's category `S⁻¹S`
-(`TauCeti.MonoidalActionCategory.Loc S S`) has the pairs `(a, b)` of objects of `S` as objects, and
-a morphism `(a, b) ⟶ (a', b')` is represented by an object `t` of `S` with morphisms
-`t ⊗ a ⟶ a'` and `t ⊗ b ⟶ b'`, up to isomorphism of `t`. This file makes `S⁻¹S` a monoidal
-category under the componentwise tensor product `(a, b) ⊗ (a', b') = (a ⊗ a', b ⊗ b')`, and a
-symmetric monoidal category when `S` is symmetric. This tensor product is the one with respect to
-which Quillen's group completion compares `S` with `S⁻¹S`.
+Let $`S` be a braided monoidal category. Quillen's category $`S^{-1}S`
+({name}`TauCeti.MonoidalActionCategory.Loc` applied to $`S` and $`S`) has the pairs $`(a, b)` of
+objects of $`S` as objects, and a morphism $`(a, b) \longrightarrow (a', b')` is represented by an
+object $`t` of $`S` with morphisms $`t \otimes a \longrightarrow a'` and
+$`t \otimes b \longrightarrow b'`, up to isomorphism of $`t`. This file makes $`S^{-1}S` a monoidal
+category under the componentwise tensor product
+$`(a, b) \otimes (a', b') = (a \otimes a', b \otimes b')`, and a symmetric monoidal category when
+$`S` is symmetric. This tensor product is the one with respect to which Quillen's group completion
+compares $`S` with $`S^{-1}S`.
 
-* The tensor product of the morphisms represented by `(t, φ)` and `(t', ψ)` is represented by
-  `(t ⊗ t', locTensorμ t t' x y ≫ (φ ⊗ ψ))`, where `locTensorμ` moves `t'` past `x.1` and past
-  `x.2` by the braiding (`CategoryTheory.MonoidalCategory.tensorμ` in each factor). The
-  braiding makes this independent of the representatives and functorial; it is needed already
-  to define the tensor product.
-* The associator and unitors are the images of those of `S × S` under the inclusion
-  `S × S ⥤ S⁻¹S`, which is therefore a strict monoidal functor.
-* If `S` is symmetric, so is `S⁻¹S`, with the image of the componentwise symmetry of `S × S`
-  (`TauCeti.prodSymmetric`); the inclusion `S × S ⥤ S⁻¹S` is then a braided functor.
-  Its naturality uses that `tensorμ` commutes with the braiding, which needs the symmetry
-  (`TauCeti.tensorμ_comp_braiding`).
+* The tensor product of the morphisms represented by $`(t, \varphi)` and $`(t', \psi)` is
+  represented by
+  $`(t \otimes t', \operatorname{locTensor\mu}(t, t', x, y) \gg (\varphi \otimes \psi))`, where
+  {forward (full := TauCeti.MonoidalActionCategory.locTensorμ)}`locTensorμ` moves $`t'` past the
+  first component of $`x` and past the second component of $`x` by the braiding
+  ({name}`CategoryTheory.MonoidalCategory.tensorμ` in each factor). The braiding makes this
+  independent of the representatives and functorial; it is needed already to define the tensor
+  product.
+* The associator and unitors are the images of those of $`S \times S` under the inclusion
+  $`S \times S \longrightarrow S^{-1}S`, which is therefore a strict monoidal functor.
+* If $`S` is symmetric, so is $`S^{-1}S`, with the image of the componentwise symmetry of
+  $`S \times S` ({name}`TauCeti.prodSymmetric`); the inclusion $`S \times S \longrightarrow S^{-1}S`
+  is then a braided functor. Its naturality uses that
+  {name}`CategoryTheory.MonoidalCategory.tensorμ` commutes with the braiding, which needs the
+  symmetry ({name}`TauCeti.tensorμ_comp_braiding`).
 
 ## Main definitions
 
-* `TauCeti.MonoidalActionCategory.locTensorμ`: the interchange
-  `(t ⊗ t') ⊙ₗ (x ⊗ y) ⟶ (t ⊙ₗ x) ⊗ (t' ⊙ₗ y)` in `S × S`.
-* `TauCeti.MonoidalActionCategory.locTensorHom`: the tensor product of morphisms of `S⁻¹S`,
-  defined on representatives; it is the `⊗ₘ` of the monoidal structure.
-* The instances `MonoidalCategory (Loc S S)` for braided `S` and `SymmetricCategory (Loc S S)`
-  for symmetric `S`, and the instances making `inclusion S (S × S) : S × S ⥤ S⁻¹S` monoidal,
-  and braided for symmetric `S`.
+* {forward}`TauCeti.MonoidalActionCategory.locTensorμ`: the interchange
+  $`(t \otimes t') \odot_l (x \otimes y) \longrightarrow (t \odot_l x) \otimes (t' \odot_l y)` in
+  $`S \times S`.
+* {forward}`TauCeti.MonoidalActionCategory.locTensorHom`: the tensor product of morphisms of
+  $`S^{-1}S`, defined on representatives; it is the $`\otimes_m` of the monoidal structure.
+* The instances {name}`CategoryTheory.MonoidalCategory` on
+  {name}`TauCeti.MonoidalActionCategory.Loc` $`S` $`S` for braided $`S` and
+  {name}`CategoryTheory.SymmetricCategory` on {name}`TauCeti.MonoidalActionCategory.Loc` $`S` $`S`
+  for symmetric $`S`, and the instances making
+  $`\operatorname{inclusion}(S, S \times S) : S \times S \longrightarrow S^{-1}S` monoidal, and
+  braided for symmetric $`S`.
 
 ## Main results
 
-* `TauCeti.MonoidalActionCategory.loc_homMk_tensorHom_homMk`: the tensor product of represented
-  morphisms, and `TauCeti.MonoidalActionCategory.loc_whiskerLeft_homMk` and
-  `TauCeti.MonoidalActionCategory.loc_homMk_whiskerRight` for whiskering them.
-* `TauCeti.MonoidalActionCategory.inclusion_map_tensorHom_inclusion_map`: the inclusion
-  `S × S ⥤ S⁻¹S` preserves the tensor product of morphisms.
+* {forward}`TauCeti.MonoidalActionCategory.loc_homMk_tensorHom_homMk`: the tensor product of
+  represented morphisms, and {forward}`TauCeti.MonoidalActionCategory.loc_whiskerLeft_homMk` and
+  {forward}`TauCeti.MonoidalActionCategory.loc_homMk_whiskerRight` for whiskering them.
+* {forward}`TauCeti.MonoidalActionCategory.inclusion_map_tensorHom_inclusion_map`: the inclusion
+  $`S \times S \longrightarrow S^{-1}S` preserves the tensor product of morphisms.
 
 ## Implementation notes
 
-The structure morphisms of `S⁻¹S` are stated through the inclusion `S × S ⥤ S⁻¹S`, whose object
-map is `x ↦ ⟨x⟩`, so that the objects `⟨x.of⟩` and `x` of `S⁻¹S` agree by structure eta. The
-coherence of the tensor product reduces in each factor to the identities of
-`TauCeti.CategoryTheory.Monoidal.Braided.TensorMu`.
+The structure morphisms of $`S^{-1}S` are stated through the inclusion
+$`S \times S \longrightarrow S^{-1}S`, whose object map is $`x \mapsto \langle x\rangle`, so that
+the objects $`\langle \operatorname{of}(x) \rangle` and $`x` of $`S^{-1}S` agree by structure eta.
+The coherence of the tensor product reduces in each factor to the identities of
+{module}`TauCeti.CategoryTheory.Monoidal.Braided.TensorMu`.
 
 ## References
 
-* D. Grayson, *Higher algebraic K-theory II (after Daniel Quillen)*, in *Algebraic K-theory
+* D. Grayson, _Higher algebraic K-theory II (after Daniel Quillen)_, in *Algebraic K-theory
   (Evanston 1976)*, Lecture Notes in Math. 551, Springer, 1976, pp. 217–240.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Grad. Stud. Math. 145, AMS,
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Grad. Stud. Math. 145, AMS,
   2013, Chapter IV, Definition 4.2, p. IV.37.
 -/
 
@@ -75,19 +89,19 @@ namespace TauCeti.MonoidalActionCategory
 
 variable {S : Type u} [Category.{v} S] [MonoidalCategory S]
 
-/-- The interchange morphism `(t ⊗ t') ⊙ₗ (x ⊗ y) ⟶ (t ⊙ₗ x) ⊗ (t' ⊙ₗ y)` for the diagonal
-action of `S` on `S × S`, given by `tensorμ` in each factor. -/
+/-- The interchange morphism {lean}`(t ⊗ t') ⊙ₗ (x ⊗ y) ⟶ (t ⊙ₗ x) ⊗ (t' ⊙ₗ y)` for the diagonal
+action of {lean}`S` on $`S \times S`, given by {name}`tensorμ` in each factor. -/
 def locTensorμ [BraidedCategory S] (t t' : S) (x y : S × S) :
     (t ⊗ t') ⊙ₗ (x ⊗ y) ⟶ (t ⊙ₗ x) ⊗ (t' ⊙ₗ y) :=
   Prod.mkHom (tensorμ t t' x.1 y.1) (tensorμ t t' x.2 y.2)
 
-/-- The first factor of `locTensorμ t t' x y` is `tensorμ t t' x.1 y.1`. -/
+/-- The first factor of {lean}`locTensorμ t t' x y` is {lean}`tensorμ t t' x.1 y.1`. -/
 @[simp]
 lemma locTensorμ_fst [BraidedCategory S] (t t' : S) (x y : S × S) :
     (locTensorμ t t' x y).1 = tensorμ t t' x.1 y.1 :=
   (rfl)
 
-/-- The second factor of `locTensorμ t t' x y` is `tensorμ t t' x.2 y.2`. -/
+/-- The second factor of {lean}`locTensorμ t t' x y` is {lean}`tensorμ t t' x.2 y.2`. -/
 @[simp]
 lemma locTensorμ_snd [BraidedCategory S] (t t' : S) (x y : S × S) :
     (locTensorμ t t' x y).2 = tensorμ t t' x.2 y.2 :=
@@ -107,10 +121,11 @@ section Braided
 
 variable [BraidedCategory S]
 
-/-- The tensor product of morphisms of `S⁻¹S`: the morphisms represented by `(t, φ)` and
-`(t', ψ)` give the morphism represented by `(t ⊗ t', locTensorμ ≫ (φ ⊗ ψ))`. This is the tensor
-product `f ⊗ₘ g` of the monoidal structure on `S⁻¹S`, through which it should be used
-(`TauCeti.MonoidalActionCategory.loc_homMk_tensorHom_homMk`). -/
+/-- The tensor product of morphisms of $`S^{-1}S`: the morphisms represented by $`(t, \varphi)` and
+$`(t', \psi)` give the morphism represented by
+$`(t \otimes t', \operatorname{locTensor\mu} \gg (\varphi \otimes \psi))`. This is the tensor
+product $`f \otimes_m g` of the monoidal structure on $`S^{-1}S`, through which it should be used
+({forward}`TauCeti.MonoidalActionCategory.loc_homMk_tensorHom_homMk`). -/
 def locTensorHom {x x' y y' : Loc S S} :
     (x ⟶ x') → (y ⟶ y') → ((⟨x.of ⊗ y.of⟩ : Loc S S) ⟶ ⟨x'.of ⊗ y'.of⟩) :=
   homLift (fun t φ ↦ homLift (fun t' ψ ↦ homMk (x := ⟨x.of ⊗ y.of⟩) (y := ⟨x'.of ⊗ y'.of⟩)
@@ -124,8 +139,9 @@ def locTensorHom {x x' y y' : Loc S S} :
         by simpa using whiskerRight_tensorμ_comp_tensorHom e.hom (𝟙 t') _ ψ.1,
         by simpa using whiskerRight_tensorμ_comp_tensorHom e.hom (𝟙 t') _ ψ.2⟩
 
-/-- The componentwise tensor product on `S⁻¹S`: `(a, b) ⊗ (a', b') = (a ⊗ a', b ⊗ b')`. The
-structure isomorphisms are the images of those of `S × S`. -/
+/-- The componentwise tensor product on $`S^{-1}S`:
+$`(a, b) \otimes (a', b') = (a \otimes a', b \otimes b')`. The structure isomorphisms are the images
+of those of $`S \times S`. -/
 instance : MonoidalCategoryStruct (Loc S S) where
   tensorObj x y := ⟨x.of ⊗ y.of⟩
   tensorUnit := ⟨𝟙_ (S × S)⟩
@@ -136,18 +152,19 @@ instance : MonoidalCategoryStruct (Loc S S) where
   leftUnitor x := (inclusion S (S × S)).mapIso (λ_ x.of)
   rightUnitor x := (inclusion S (S × S)).mapIso (ρ_ x.of)
 
-/-- The tensor product of objects of `S⁻¹S` is componentwise. -/
+/-- The tensor product of objects of $`S^{-1}S` is componentwise. -/
 @[simp]
 lemma loc_tensorObj_of (x y : Loc S S) : (x ⊗ y).of = x.of ⊗ y.of :=
   (rfl)
 
-/-- The unit of `S⁻¹S` is `(𝟙_ S, 𝟙_ S)`. -/
+/-- The unit of $`S^{-1}S` is $`(𝟙_S, 𝟙_S)`. -/
 @[simp]
 lemma loc_tensorUnit_of : (𝟙_ (Loc S S)).of = 𝟙_ (S × S) :=
   (rfl)
 
-/-- The tensor product of the morphisms of `S⁻¹S` represented by `(t, φ)` and `(t', ψ)` is
-represented by `(t ⊗ t', locTensorμ t t' x y ≫ (φ ⊗ ψ))`. -/
+/-- The tensor product of the morphisms of $`S^{-1}S` represented by $`(t, \varphi)` and
+$`(t', \psi)` is represented by
+$`(t \otimes t', \operatorname{locTensor\mu}(t, t', x, y) \gg (\varphi \otimes \psi))`. -/
 @[simp]
 lemma loc_homMk_tensorHom_homMk {x x' y y' : Loc S S} (t : S) (φ : t ⊙ₗ x.of ⟶ x'.of) (t' : S)
     (ψ : t' ⊙ₗ y.of ⟶ y'.of) :
@@ -155,63 +172,70 @@ lemma loc_homMk_tensorHom_homMk {x x' y y' : Loc S S} (t : S) (φ : t ⊙ₗ x.o
       homMk (x := x ⊗ y) (y := x' ⊗ y') (t ⊗ t') (locTensorμ t t' x.of y.of ≫ (φ ⊗ₘ ψ)) := by
   simp only [tensorHom, locTensorHom, homLift_homMk]
 
-/-- Whiskering on the left in `S⁻¹S` is the tensor product with an identity. -/
+/-- Whiskering on the left in $`S^{-1}S` is the tensor product with an identity. -/
 lemma loc_whiskerLeft_def (x : Loc S S) {y y' : Loc S S} (g : y ⟶ y') : x ◁ g = 𝟙 x ⊗ₘ g :=
   (rfl)
 
-/-- Whiskering on the right in `S⁻¹S` is the tensor product with an identity. -/
+/-- Whiskering on the right in $`S^{-1}S` is the tensor product with an identity. -/
 lemma loc_whiskerRight_def {x x' : Loc S S} (f : x ⟶ x') (y : Loc S S) : f ▷ y = f ⊗ₘ 𝟙 y :=
   (rfl)
 
-/-- Whiskering on the left by `x` the morphism of `S⁻¹S` represented by `(t, ψ)` gives the morphism
-represented by `(𝟙_ S ⊗ t, locTensorμ (𝟙_ S) t x y ≫ (λ ⊗ ψ))`. -/
+/-- Whiskering on the left by {lean}`x` the morphism of $`S^{-1}S` represented by $`(t, \psi)` gives
+the morphism represented by
+$`(\mathbb{1}_S \otimes t, \operatorname{locTensor\mu}(\mathbb{1}_S, t, x, y) \gg (\lambda \otimes \psi))`.
+-/
 @[simp]
 lemma loc_whiskerLeft_homMk (x : Loc S S) {y y' : Loc S S} (t : S) (ψ : t ⊙ₗ y.of ⟶ y'.of) :
     x ◁ homMk t ψ = homMk (x := x ⊗ y) (y := x ⊗ y') (𝟙_ S ⊗ t)
       (locTensorμ (𝟙_ S) t x.of y.of ≫ ((λₗ x.of).hom ⊗ₘ ψ)) := by
   rw [loc_whiskerLeft_def, id_eq_homMk, loc_homMk_tensorHom_homMk]
 
-/-- Whiskering on the right by `y` the morphism of `S⁻¹S` represented by `(t, φ)` gives the
-morphism represented by `(t ⊗ 𝟙_ S, locTensorμ t (𝟙_ S) x y ≫ (φ ⊗ λ))`. -/
+/-- Whiskering on the right by {lean}`y` the morphism of $`S^{-1}S` represented by $`(t, \varphi)`
+gives the morphism represented by
+$`(t \otimes \mathbb{1}_S, \operatorname{locTensor\mu}(t, \mathbb{1}_S, x, y) \gg (\varphi \otimes \lambda))`.
+-/
 @[simp]
 lemma loc_homMk_whiskerRight {x x' : Loc S S} (t : S) (φ : t ⊙ₗ x.of ⟶ x'.of) (y : Loc S S) :
     homMk t φ ▷ y = homMk (x := x ⊗ y) (y := x' ⊗ y) (t ⊗ 𝟙_ S)
       (locTensorμ t (𝟙_ S) x.of y.of ≫ (φ ⊗ₘ (λₗ y.of).hom)) := by
   rw [loc_whiskerRight_def, id_eq_homMk, loc_homMk_tensorHom_homMk]
 
-/-- The associator of `S⁻¹S` is the image of the associator of `S × S`. -/
+/-- The associator of $`S^{-1}S` is the image of the associator of $`S \times S`. -/
 @[simp]
 lemma loc_associator_hom (x y z : Loc S S) :
     (α_ x y z).hom = (inclusion S (S × S)).map (α_ x.of y.of z.of).hom :=
   (rfl)
 
-/-- The inverse associator of `S⁻¹S` is the image of the inverse associator of `S × S`. -/
+/-- The inverse associator of $`S^{-1}S` is the image of the inverse associator of $`S \times S`. -/
 @[simp]
 lemma loc_associator_inv (x y z : Loc S S) :
     (α_ x y z).inv = (inclusion S (S × S)).map (α_ x.of y.of z.of).inv :=
   (rfl)
 
-/-- The left unitor of `S⁻¹S` is the image of the left unitor of `S × S`. -/
+/-- The left unitor of $`S^{-1}S` is the image of the left unitor of $`S \times S`. -/
 @[simp]
 lemma loc_leftUnitor_hom (x : Loc S S) : (λ_ x).hom = (inclusion S (S × S)).map (λ_ x.of).hom :=
   (rfl)
 
-/-- The inverse left unitor of `S⁻¹S` is the image of the inverse left unitor of `S × S`. -/
+/-- The inverse left unitor of $`S^{-1}S` is the image of the inverse left unitor of $`S \times S`.
+-/
 @[simp]
 lemma loc_leftUnitor_inv (x : Loc S S) : (λ_ x).inv = (inclusion S (S × S)).map (λ_ x.of).inv :=
   (rfl)
 
-/-- The right unitor of `S⁻¹S` is the image of the right unitor of `S × S`. -/
+/-- The right unitor of $`S^{-1}S` is the image of the right unitor of $`S \times S`. -/
 @[simp]
 lemma loc_rightUnitor_hom (x : Loc S S) : (ρ_ x).hom = (inclusion S (S × S)).map (ρ_ x.of).hom :=
   (rfl)
 
-/-- The inverse right unitor of `S⁻¹S` is the image of the inverse right unitor of `S × S`. -/
+/-- The inverse right unitor of $`S^{-1}S` is the image of the inverse right unitor of
+$`S \times S`. -/
 @[simp]
 lemma loc_rightUnitor_inv (x : Loc S S) : (ρ_ x).inv = (inclusion S (S × S)).map (ρ_ x.of).inv :=
   (rfl)
 
-/-- The inclusion `S × S ⥤ S⁻¹S` is compatible with the tensor product of morphisms. -/
+/-- The inclusion $`S \times S \longrightarrow S^{-1}S` is compatible with the tensor product of
+morphisms. -/
 @[simp]
 lemma inclusion_map_tensorHom_inclusion_map {x x' y y' : S × S} (f : x ⟶ x') (g : y ⟶ y') :
     (inclusion S (S × S)).map f ⊗ₘ (inclusion S (S × S)).map g =
@@ -220,7 +244,7 @@ lemma inclusion_map_tensorHom_inclusion_map {x x' y y' : S × S} (f : x ⟶ x') 
   refine (loc_homMk_eq_homMk_iff _ _).2 ⟨λ_ (𝟙_ S), ?_, ?_⟩ <;> simp_loc_factors <;>
   exact leftUnitor_whiskerRight_comp_leftUnitor_comp_tensorHom _ _
 
-/-- The componentwise tensor product makes `S⁻¹S` a monoidal category. -/
+/-- The componentwise tensor product makes $`S^{-1}S` a monoidal category. -/
 instance : MonoidalCategory (Loc S S) := .ofTensorHom
   (id_tensorHom_id := fun x y ↦ by
     rw [id_eq_inclusion_map x, id_eq_inclusion_map y, inclusion_map_tensorHom_inclusion_map,
@@ -270,7 +294,7 @@ instance : MonoidalCategory (Loc S S) := .ofTensorHom
     exact congrArg _ (by rw [tensorHom_id, id_tensorHom]; exact triangle _ _))
 
 variable (S) in
-/-- The inclusion `S × S ⥤ S⁻¹S` is a strict monoidal functor. -/
+/-- The inclusion $`S \times S \longrightarrow S^{-1}S` is a strict monoidal functor. -/
 instance : (inclusion S (S × S)).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
@@ -288,22 +312,24 @@ instance : (inclusion S (S × S)).Monoidal :=
         -- `((inclusion S (S × S)).obj z).of` is `z` by definition of the inclusion
         rfl }
 
-/-- The unit morphism of the inclusion `S × S ⥤ S⁻¹S` is the identity. -/
+/-- The unit morphism of the inclusion $`S \times S \longrightarrow S^{-1}S` is the identity. -/
 @[simp]
 lemma inclusion_ε : Functor.LaxMonoidal.ε (inclusion S (S × S)) = 𝟙 _ :=
   (rfl)
 
-/-- The tensorator of the inclusion `S × S ⥤ S⁻¹S` is the identity. -/
+/-- The tensorator of the inclusion $`S \times S \longrightarrow S^{-1}S` is the identity. -/
 @[simp]
 lemma inclusion_μ (x y : S × S) : Functor.LaxMonoidal.μ (inclusion S (S × S)) x y = 𝟙 _ :=
   (rfl)
 
-/-- The inverse unit morphism of the inclusion `S × S ⥤ S⁻¹S` is the identity. -/
+/-- The inverse unit morphism of the inclusion $`S \times S \longrightarrow S^{-1}S` is the
+identity. -/
 @[simp]
 lemma inclusion_η : Functor.OplaxMonoidal.η (inclusion S (S × S)) = 𝟙 _ :=
   (rfl)
 
-/-- The inverse tensorator of the inclusion `S × S ⥤ S⁻¹S` is the identity. -/
+/-- The inverse tensorator of the inclusion $`S \times S \longrightarrow S^{-1}S` is the identity.
+-/
 @[simp]
 lemma inclusion_δ (x y : S × S) : Functor.OplaxMonoidal.δ (inclusion S (S × S)) x y = 𝟙 _ :=
   (rfl)
@@ -314,9 +340,9 @@ section Symmetric
 
 variable [SymmetricCategory S]
 
-/-- The tensor product of morphisms of `S⁻¹S` commutes with the image of the componentwise
-symmetry of `S × S` under the inclusion. This is the naturality, in both variables at once, of the
-symmetry of `S⁻¹S` defined below. -/
+/-- The tensor product of morphisms of $`S^{-1}S` commutes with the image of the componentwise
+symmetry of $`S \times S` under the inclusion. This is the naturality, in both variables at once, of
+the symmetry of $`S^{-1}S` defined below. -/
 lemma loc_tensorHom_comp_inclusion_map_braiding {x x' y y' : Loc S S} (f : x ⟶ x')
     (g : y ⟶ y') :
     (f ⊗ₘ g) ≫ (inclusion S (S × S)).map (β_ x'.of y'.of).hom =
@@ -328,8 +354,9 @@ lemma loc_tensorHom_comp_inclusion_map_braiding {x x' y y' : Loc S S} (f : x ⟶
     simp only [prodBraided_braiding, Iso.prod_hom] <;>
   exact braiding_whiskerRight_comp_whiskerLeft_braiding_comp_tensorμ _ _
 
-/-- The symmetry of `S⁻¹S`: the image of the componentwise symmetry
-`(a, b) ⊗ (a', b') ≅ (a', b') ⊗ (a, b)` of `S × S` (`TauCeti.prodSymmetric`). -/
+/-- The symmetry of $`S^{-1}S`: the image of the componentwise symmetry
+$`(a, b) \otimes (a', b') \cong (a', b') \otimes (a, b)` of $`S \times S`
+({name}`TauCeti.prodSymmetric`). -/
 instance : SymmetricCategory (Loc S S) where
   braiding x y := (inclusion S (S × S)).mapIso (β_ x.of y.of)
   braiding_naturality_right x _ _ g := loc_tensorHom_comp_inclusion_map_braiding (𝟙 x) g
@@ -349,21 +376,21 @@ instance : SymmetricCategory (Loc S S) where
     -- `(x ⊗ y).of` is `x.of ⊗ y.of` by definition of `⊗`
     exact congrArg _ (SymmetricCategory.symmetry x.of y.of)
 
-/-- The symmetry of `S⁻¹S` is the image of the componentwise symmetry of `S × S`. -/
+/-- The symmetry of $`S^{-1}S` is the image of the componentwise symmetry of $`S \times S`. -/
 @[simp]
 lemma loc_braiding_hom (x y : Loc S S) :
     (β_ x y).hom = (inclusion S (S × S)).map (β_ x.of y.of).hom :=
   (rfl)
 
-/-- The inverse symmetry of `S⁻¹S` is the image of the componentwise inverse symmetry of
-`S × S`. -/
+/-- The inverse symmetry of $`S^{-1}S` is the image of the componentwise inverse symmetry of
+$`S \times S`. -/
 @[simp]
 lemma loc_braiding_inv (x y : Loc S S) :
     (β_ x y).inv = (inclusion S (S × S)).map (β_ x.of y.of).inv :=
   (rfl)
 
 variable (S) in
-/-- The inclusion `S × S ⥤ S⁻¹S` is a strict symmetric monoidal functor. -/
+/-- The inclusion $`S \times S \longrightarrow S^{-1}S` is a strict symmetric monoidal functor. -/
 instance : (inclusion S (S × S)).Braided where
   braided x y := by
     simp only [inclusion_μ, Category.id_comp, Category.comp_id, loc_braiding_hom]

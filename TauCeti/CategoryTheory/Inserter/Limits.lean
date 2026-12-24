@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
 import Mathlib.CategoryTheory.Limits.Preserves.Opposites
 import TauCeti.CategoryTheory.Limits.Preserves.NatTrans
 
+set_option doc.verso true
+
 /-!
 # Invertible structure maps in limits of inserters
 

@@ -8,11 +8,14 @@ module
 public import Mathlib.CategoryTheory.Localization.Bousfield
 
 import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization at a reflective object property
 
-`CategoryTheory.ObjectProperty.isLocalization_leftAdjoint_isLocal` identifies the reflector
+{forward}`CategoryTheory.ObjectProperty.isLocalization_leftAdjoint_isLocal` identifies the reflector
 to a full subcategory as the localization at maps inducing bijections into its objects.
 -/
 
@@ -20,8 +23,8 @@ public section
 
 namespace CategoryTheory.ObjectProperty
 
-/-- The reflector to `P.FullSubcategory` is a localization at the maps inducing bijections into
-the objects satisfying `P`. -/
+/-- The reflector to {lean}`P.FullSubcategory` is a localization at the maps inducing bijections
+into the objects satisfying {lean}`P`. -/
 instance isLocalization_leftAdjoint_isLocal {C : Type*} [Category* C] (P : ObjectProperty C)
     [P.ι.IsRightAdjoint] : P.ι.leftAdjoint.IsLocalization P.isLocal := by
   have hι : P.ι.obj = FullSubcategory.obj := funext fun _ ↦ P.ι_obj

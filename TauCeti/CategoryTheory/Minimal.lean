@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 public import Mathlib.CategoryTheory.Opposites
 import TauCeti.CategoryTheory.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Minimal morphisms
 
@@ -22,7 +24,7 @@ preserves left minimality.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Chapter I, Section 2, Proposition 2.1 and its dual (pp. 6–8).
 -/
 

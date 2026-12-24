@@ -6,23 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actions on representing objects
 
-Let `M` be a monoid object of a cartesian monoidal category `C` and `F` a presheaf of sets on `C`
-on which the monoids `T ⟶ M` act, naturally in `T`. If `F` is represented by an object `X`, the
-Yoneda lemma turns this action into an action of `M` on `X`
-(`TauCeti.ModObj.ofRepresentableBy`): the action morphism `M ⊗ X ⟶ X` corresponds to the
-element `fst • snd` of `F` over `M ⊗ X`. The representation is then equivariant, sending
-`m • x` to `m • α.homEquiv x` (`TauCeti.ModObj.homEquiv_smul_ofRepresentableBy`).
+Let $`M` be a monoid object of a cartesian monoidal category $`C` and $`F` a presheaf of sets on
+$`C` on which the monoids $`T \longrightarrow M` act, naturally in $`T`. If $`F` is represented by
+an object $`X`, the Yoneda lemma turns this action into an action of $`M` on $`X`
+({forward}`TauCeti.ModObj.ofRepresentableBy`): the action morphism $`M \otimes X \longrightarrow X`
+corresponds to the element {name}`CategoryTheory.CartesianMonoidalCategory.fst` •
+{name}`CategoryTheory.CartesianMonoidalCategory.snd` of $`F` over $`M \otimes X`. The representation
+is then equivariant, sending $`m \cdot x` to $`m` acting on the image of $`x` under
+{name}`CategoryTheory.Functor.RepresentableBy.homEquiv` of $`\alpha`
+({forward}`TauCeti.ModObj.homEquiv_smul_ofRepresentableBy`).
 
-This is the analogue for module objects of Mathlib's `CategoryTheory.MonObj.ofRepresentableBy`.
-It is used to equip a scheme representing a torsor sheaf under a group scheme with its action.
+This is the analogue for module objects of Mathlib's
+{name}`CategoryTheory.MonObj.ofRepresentableBy`. It is used to equip a scheme representing a torsor
+sheaf under a group scheme with its action.
 
-For the regular action of `M` on itself, morphisms into `M` act by multiplication
-(`TauCeti.ModObj.regular_smul_eq_mul`), and an equivariant morphism `q` out of `M` satisfies
-`g • q(1) = q(g)` (`TauCeti.ModObj.smul_toUnit_comp_one_comp`).
+For the regular action of $`M` on itself, morphisms into $`M` act by multiplication
+({forward}`TauCeti.ModObj.regular_smul_eq_mul`), and an equivariant morphism $`q` out of $`M`
+satisfies $`g \cdot q(1) = q(g)` ({forward}`TauCeti.ModObj.smul_toUnit_comp_one_comp`).
 -/
 
 public section
@@ -37,8 +44,11 @@ universe w v u
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] (M : C) [MonObj M]
   {F : Cᵒᵖ ⥤ Type w} [∀ T : C, MulAction (T ⟶ M) (F.obj (op T))] {X : C}
 
-/-- The candidate action morphism `M ⊗ X ⟶ X` on an object `X` representing `F`: it
-corresponds to the element `fst • snd` of `F` over `M ⊗ X`. -/
+/-- The candidate action morphism $`M \otimes X \longrightarrow X` on an object {lean}`X`
+representing {lean}`F`: it corresponds to the element
+{name}`CategoryTheory.CartesianMonoidalCategory.fst` •
+{name}`CategoryTheory.CartesianMonoidalCategory.snd` of {lean}`F` over $`M \otimes X`.
+-/
 private noncomputable def smulOfRepresentableBy (α : F.RepresentableBy X) : M ⊗ X ⟶ X :=
   α.homEquiv.symm (fst M X • α.homEquiv (snd M X))
 
@@ -53,10 +63,12 @@ private lemma homEquiv_lift_comp_smulOfRepresentableBy
     ← α.homEquiv_comp, lift_snd]
 
 variable (M) in
-/-- **Actions on a representing object.** If the monoids `T ⟶ M` act on the values of a presheaf
-`F`, naturally in `T`, and `F` is represented by `X`, then `M` acts on `X`: the action morphism
-`M ⊗ X ⟶ X` corresponds to the element `fst • snd` of `F` over `M ⊗ X`. The representation is
-then equivariant (`homEquiv_smul_ofRepresentableBy`). -/
+/-- *Actions on a representing object.* If the monoids $`T \longrightarrow M` act on the values of a
+presheaf {lean}`F`, naturally in $`T`, and {lean}`F` is represented by {lean}`X`, then {lean}`M`
+acts on {lean}`X`: the action morphism $`M \otimes X \longrightarrow X` corresponds to the element
+{name}`CategoryTheory.CartesianMonoidalCategory.fst` •
+{name}`CategoryTheory.CartesianMonoidalCategory.snd` of {lean}`F` over $`M \otimes X`. The
+representation is then equivariant ({forward}`homEquiv_smul_ofRepresentableBy`). -/
 @[instance_reducible]
 noncomputable def ofRepresentableBy
     (hF : ∀ ⦃T T' : C⦄ (f : T' ⟶ T) (m : T ⟶ M) (x : F.obj (op T)),
@@ -88,7 +100,8 @@ noncomputable def ofRepresentableBy
       homEquiv_lift_comp_smulOfRepresentableBy hF, homEquiv_lift_comp_smulOfRepresentableBy hF,
       h₃, mul_smul]
 
-/-- For the action `ofRepresentableBy`, the representation sends `m • x` to `m • α.homEquiv x`. -/
+/-- For the action {name}`ofRepresentableBy`, the representation sends $`m \cdot x` to
+{lean}`m • α.homEquiv x`. -/
 lemma homEquiv_smul_ofRepresentableBy
     (hF : ∀ ⦃T T' : C⦄ (f : T' ⟶ T) (m : T ⟶ M) (x : F.obj (op T)),
       F.map f.op (m • x) = (f ≫ m) • F.map f.op x)
@@ -101,13 +114,13 @@ section Regular
 
 attribute [local instance] ModObj.regular
 
-/-- For the regular action of a monoid object `M` on itself, morphisms into `M` act by
+/-- For the regular action of a monoid object {lean}`M` on itself, morphisms into {lean}`M` act by
 multiplication. -/
 lemma regular_smul_eq_mul {W : C} (a b : W ⟶ M) : a • b = a * b := by
   rw [Hom.smul_def, CategoryTheory.ModObj.smul_eq_mul, ← Hom.mul_def]
 
-/-- A morphism `q` out of a monoid object `M`, equivariant for the regular action, satisfies
-`g • q(1) = q(g)`. -/
+/-- A morphism {lean}`q` out of a monoid object {lean}`M`, equivariant for the regular action,
+satisfies $`g \cdot q(1) = q(g)`. -/
 lemma smul_toUnit_comp_one_comp {Y : C} [ModObj M Y] (q : M ⟶ Y) [IsModHom M q] {W : C}
     (g : W ⟶ M) : g • (toUnit W ≫ η[M] ≫ q) = g ≫ q := by
   rw [← Category.assoc, ← Hom.one_def, ← IsModHom.map_smul, regular_smul_eq_mul, _root_.mul_one]

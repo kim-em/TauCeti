@@ -11,66 +11,73 @@ public import TauCeti.CategoryTheory.Graded.InducedQuiver
 public import TauCeti.LinearAlgebra.Graded.Insertion
 public import TauCeti.LinearAlgebra.TensorCoalgebra.CoalgHom
 public import TauCeti.LinearAlgebra.TensorCoalgebra.GradedCoderivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composable words in the bar construction of a graded linear quiver
 
-The reduced bar construction of the total module of morphisms of a graded linear quiver `C` is
-spanned by words `z₀ ⋯ zₙ₋₁` of morphisms `zᵢ : aᵢ ⟶ bᵢ`.  Such a word is **composable** from `X`
-to `Y` when the source of each morphism is the target of the next one, `aₙ₋₁ = X` and `b₀ = Y`;
-this is the input order of the operations of an `A∞` category.  This file introduces the span
-`TauCeti.GradedLinearQuiver.composableWords R X Y` of the composable words from `X` to `Y` and the
-span `TauCeti.GradedLinearQuiver.nonComposableWords R C` of the words which are not composable.
-Together they span the whole bar construction.
+The reduced bar construction of the total module of morphisms of a graded linear quiver $`C` is
+spanned by words $`z_0 \cdots z_{n-1}` of morphisms $`z_i : a_i \longrightarrow b_i`. Such a word is
+*composable* from $`X` to $`Y` when the source of each morphism is the target of the next one,
+$`a_{n-1} = X` and $`b_0 = Y`; this is the input order of the operations of an $`A_\infty` category.
+This file introduces the span {forward}`TauCeti.GradedLinearQuiver.composableWords` applied to $`R`,
+$`X` and $`Y` of the composable words from $`X` to $`Y` and the span
+{forward}`TauCeti.GradedLinearQuiver.nonComposableWords` applied to $`R` and $`C` of the words which
+are not composable. Together they span the whole bar construction.
 
-The Taylor maps of `A∞` categories and of `A∞` functors send composable words to morphisms between
-the images of their endpoints, and other words to zero.  This is the word-level form
-`TauCeti.GradedLinearQuiver.IsWordPathCompatible` of path compatibility of their components
-(`TauCeti.GradedLinearQuiver.isWordPathCompatible_iff`).  Path compatibility propagates through
-the two constructions out of which bar differentials and bar maps are built: the graded Taylor
-expansion of a path-compatible endomorphism preserves both spans, and the coalgebra morphism with
-path-compatible Taylor components along an injective map of objects sends each span to the
-corresponding span.  Moreover, a relation between two Taylor maps which only holds on composable
+The Taylor maps of $`A_\infty` categories and of $`A_\infty` functors send composable words to
+morphisms between the images of their endpoints, and other words to zero. This is the word-level
+form {forward}`TauCeti.GradedLinearQuiver.IsWordPathCompatible` of path compatibility of their
+components ({forward}`TauCeti.GradedLinearQuiver.isWordPathCompatible_iff`). Path compatibility
+propagates through the two constructions out of which bar differentials and bar maps are built: the
+graded Taylor expansion of a path-compatible endomorphism preserves both spans, and the coalgebra
+morphism with path-compatible Taylor components along an injective map of objects sends each span to
+the corresponding span. Moreover, a relation between two Taylor maps which only holds on composable
 words is inherited by their graded Taylor expansions and by the coalgebra morphisms they generate.
-These statements are what is needed to compare `A∞` structures on categories induced along a
+These statements are what is needed to compare $`A_\infty` structures on categories induced along a
 non-injective map of objects, where strings which are not composable can become composable after
 applying the map.
 
 ## Main definitions
 
-* `TauCeti.GradedLinearQuiver.composableWords`: the span of the composable words from `X` to `Y`.
-* `TauCeti.GradedLinearQuiver.nonComposableWords`: the span of the words which are not composable.
-* `TauCeti.GradedLinearQuiver.IsWordPathCompatible`: a map from words to morphisms sending
+* {forward}`TauCeti.GradedLinearQuiver.composableWords`: the span of the composable words from $`X`
+  to $`Y`.
+* {forward}`TauCeti.GradedLinearQuiver.nonComposableWords`: the span of the words which are not
+  composable.
+* {forward}`TauCeti.GradedLinearQuiver.IsWordPathCompatible`: a map from words to morphisms sending
   composable words to morphisms between the images of their endpoints and other words to zero.
 
 ## Main results
 
-* `TauCeti.GradedLinearQuiver.iSup_composableWords_sup_nonComposableWords`: composable and
+* {forward}`TauCeti.GradedLinearQuiver.iSup_composableWords_sup_nonComposableWords`: composable and
   non-composable words span the bar construction, so linear maps agreeing on both are equal
-  (`TauCeti.GradedLinearQuiver.linearMap_ext_composableWords`).
-* `TauCeti.GradedLinearQuiver.isWordPathCompatible_iff`: word-level path compatibility is path
-  compatibility of the restrictions to words of each positive length.
-* `TauCeti.GradedLinearQuiver.IsWordPathCompatible.coalgHom_mem_composableWords` and
-  `TauCeti.GradedLinearQuiver.IsWordPathCompatible.coalgHom_mem_nonComposableWords`: the coalgebra
-  morphism with path-compatible Taylor components preserves composability.
-* `TauCeti.GradedLinearQuiver.IsWordPathCompatible.gradedCoderiv_mem_composableWords` and
-  `TauCeti.GradedLinearQuiver.IsWordPathCompatible.gradedCoderiv_mem_nonComposableWords`: so does
-  the graded Taylor expansion of a path-compatible map.
-* `TauCeti.GradedLinearQuiver.map_coalgHom_of_mem_composableWords` and
-  `TauCeti.GradedLinearQuiver.map_gradedCoderiv_of_mem_composableWords`: relations between Taylor
-  maps on composable words extend to their coalgebra morphisms and graded Taylor expansions.
-* `TauCeti.GradedLinearQuiver.IsWordPathCompatible.eq_of_totalHomMap_eq`: path-compatible maps
-  into a quiver induced along a map of objects are determined by their images on composable words.
-* `TauCeti.GradedLinearQuiver.IsPathCompatible.evalNat_mem_range_homInclusion_of_pos` and
-  `TauCeti.GradedLinearQuiver.IsPathCompatible.evalNat_eq_zero_of_not_isComposableString`: a
-  path-compatible operation of positive arity sends a natural-indexed string of morphisms to a
+  ({forward}`TauCeti.GradedLinearQuiver.linearMap_ext_composableWords`).
+* {forward}`TauCeti.GradedLinearQuiver.isWordPathCompatible_iff`: word-level path compatibility is
+  path compatibility of the restrictions to words of each positive length.
+* {forward}`TauCeti.GradedLinearQuiver.IsWordPathCompatible.coalgHom_mem_composableWords` and
+  {forward}`TauCeti.GradedLinearQuiver.IsWordPathCompatible.coalgHom_mem_nonComposableWords`: the
+  coalgebra morphism with path-compatible Taylor components preserves composability.
+* {forward}`TauCeti.GradedLinearQuiver.IsWordPathCompatible.gradedCoderiv_mem_composableWords` and
+  {forward}`TauCeti.GradedLinearQuiver.IsWordPathCompatible.gradedCoderiv_mem_nonComposableWords`:
+  so does the graded Taylor expansion of a path-compatible map.
+* {forward}`TauCeti.GradedLinearQuiver.map_coalgHom_of_mem_composableWords` and
+  {forward}`TauCeti.GradedLinearQuiver.map_gradedCoderiv_of_mem_composableWords`: relations between
+  Taylor maps on composable words extend to their coalgebra morphisms and graded Taylor expansions.
+* {forward}`TauCeti.GradedLinearQuiver.IsWordPathCompatible.eq_of_totalHomMap_eq`: path-compatible
+  maps into a quiver induced along a map of objects are determined by their images on composable
+  words.
+* {forward}`TauCeti.GradedLinearQuiver.IsPathCompatible.evalNat_mem_range_homInclusion_of_pos` and
+  {forward}`TauCeti.GradedLinearQuiver.IsPathCompatible.evalNat_eq_zero_of_not_isComposableString`:
+  a path-compatible operation of positive arity sends a natural-indexed string of morphisms to a
   morphism between the images of its endpoints, and a string which is not composable to zero.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.
-* V. Lyubashenko, *Category of A-infinity-categories*, Homology, Homotopy and Applications 5
-  (2003), for the bar construction of an `A∞` category over its set of objects.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.
+* V. Lyubashenko, _Category of A-infinity-categories_, Homology, Homotopy and Applications 5
+  (2003), for the bar construction of an $`A_\infty` category over its set of objects.
 -/
 
 public section
@@ -86,9 +93,10 @@ variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R 
 /-! ### Composable and non-composable words -/
 
 variable (R) in
-/-- The span of the **composable words from `X` to `Y`**: the words `z₀ ⋯ zₙ₋₁` of morphisms
-`zᵢ : aᵢ ⟶ bᵢ`, with `n` positive, in which the source of each morphism is the target of the next
-one, the source of the last is `X` and the target of the first is `Y`. -/
+/-- The span of the *composable words from {lean}`X` to {lean}`Y`*: the words $`z_0 \cdots z_{n-1}`
+of morphisms $`z_i : a_i \longrightarrow b_i`, with $`n` positive, in which the source of each
+morphism is the target of the next one, the source of the last is {lean}`X` and the target of the
+first is {lean}`Y`. -/
 noncomputable def composableWords (X Y : C) : Submodule R (ReducedTensorWords R (TotalHom R C)) :=
   Submodule.span R {w | ∃ (n : ℕ) (hn : 0 < n) (a b : ℕ → C) (z : ℕ → TotalHom R C),
     (∀ i < n, z i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i))) ∧
@@ -96,8 +104,9 @@ noncomputable def composableWords (X Y : C) : Submodule R (ReducedTensorWords R 
         w = of R _ ⟨n, hn⟩ (PiTensorProduct.tprod R fun i : Fin n ↦ z i)}
 
 variable (R C) in
-/-- The span of the **non-composable words**: the words `z₀ ⋯ zₙ₋₁` of morphisms `zᵢ : aᵢ ⟶ bᵢ`,
-with `n` positive, in which the source of some morphism is not the target of the next one. -/
+/-- The span of the *non-composable words*: the words $`z_0 \cdots z_{n-1}` of morphisms
+$`z_i : a_i \longrightarrow b_i`, with $`n` positive, in which the source of some morphism is not
+the target of the next one. -/
 noncomputable def nonComposableWords : Submodule R (ReducedTensorWords R (TotalHom R C)) :=
   Submodule.span R {w | ∃ (n : ℕ) (hn : 0 < n) (a b : ℕ → C) (z : ℕ → TotalHom R C),
     (∀ i < n, z i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i))) ∧
@@ -120,9 +129,9 @@ theorem of_tprod_mem_nonComposableWords {n : ℕ} (hn : 0 < n) {a b : ℕ → C}
     of R _ ⟨n, hn⟩ (PiTensorProduct.tprod R fun i : Fin n ↦ z i) ∈ nonComposableWords R C :=
   Submodule.subset_span ⟨n, hn, a, b, z, hz, hab, rfl⟩
 
-/-- **Induction on composable words**: a property of words closed under sums and scalar multiples
-and holding on the words along composable strings from `X` to `Y` holds on all composable words
-from `X` to `Y`. -/
+/-- *Induction on composable words*: a property of words closed under sums and scalar multiples and
+holding on the words along composable strings from {lean}`X` to {lean}`Y` holds on all composable
+words from {lean}`X` to {lean}`Y`. -/
 @[elab_as_elim]
 theorem composableWords_induction {X Y : C} {P : ReducedTensorWords R (TotalHom R C) → Prop}
     (word : ∀ (n : ℕ) (hn : 0 < n) (a b : ℕ → C) (z : ℕ → TotalHom R C),
@@ -142,7 +151,7 @@ theorem composableWords_induction {X Y : C} {P : ReducedTensorWords R (TotalHom 
   | add x y _ _ hx hy => exact add x y hx hy
   | smul r x _ hx => exact smul r x hx
 
-/-- **Induction on non-composable words**: a property of words closed under sums and scalar
+/-- *Induction on non-composable words*: a property of words closed under sums and scalar
 multiples and holding on the words along strings which are not composable holds on all
 non-composable words. -/
 @[elab_as_elim]
@@ -195,7 +204,7 @@ private theorem of_tprod_mem_sup {n : ℕ} (hn : 0 < n) (y : Fin n → TotalHom 
   rw [e, MultilinearMap.map_sum_finset, map_sum]
   exact Submodule.sum_mem _ fun p _ ↦ of_tprod_homInclusion_mem_sup hn p _
 
-/-- **Composable and non-composable words span the bar construction.** -/
+/-- *Composable and non-composable words span the bar construction.* -/
 theorem iSup_composableWords_sup_nonComposableWords :
     (⨆ X : C, ⨆ Y : C, composableWords R X Y) ⊔ nonComposableWords R C = ⊤ := by
   rw [eq_top_iff, ← iSup_range_of R (TotalHom R C)]
@@ -220,7 +229,7 @@ theorem linearMap_ext_composableWords {M : Type*} [AddCommMonoid M] [Module R M]
 
 /-! ### Building composable words -/
 
-/-- A single morphism `X ⟶ Y` is a composable word from `X` to `Y`. -/
+/-- A single morphism $`X \longrightarrow Y` is a composable word from {lean}`X` to {lean}`Y`. -/
 theorem ofLetter_mem_composableWords {X Y : C} {u : TotalHom R C}
     (hu : u ∈ LinearMap.range (homInclusion (R := R) X Y)) :
     ofLetter R _ u ∈ composableWords R X Y := by
@@ -273,9 +282,9 @@ theorem exists_subword_mem_composableWords {n : ℕ} {a b : ℕ → C} {z : ℕ 
       · exact subword_eq_zero_of_lt_add R _ (by omega)
     exact ⟨a 0, b 0, h0 ▸ zero_mem _⟩
 
-/-- Replacing a block of a string of morphisms `aᵢ ⟶ bᵢ` by a morphism from the source of the last
-morphism of the block to the target of its first gives a string of morphisms between the replaced
-objects. -/
+/-- Replacing a block of a string of morphisms $`a_i \longrightarrow b_i` by a morphism from the
+source of the last morphism of the block to the target of its first gives a string of morphisms
+between the replaced objects. -/
 theorem replaceBlock_mem_range_homInclusion {n p d : ℕ} {a b : ℕ → C} {y : ℕ → TotalHom R C}
     (hy : ∀ i < n, y i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i))) {e : TotalHom R C}
     (he : e ∈ LinearMap.range (homInclusion (R := R) (a (p + d - 1)) (b p))) (hpd : p + d ≤ n) :
@@ -290,8 +299,8 @@ theorem replaceBlock_mem_range_homInclusion {n p d : ℕ} {a b : ℕ → C} {y :
   · rw [replaceBlock_of_gt _ _ _ _ h, replaceBlock_of_gt _ _ _ _ h, replaceBlock_of_gt _ _ _ _ h]
     exact hy (i + d - 1) (by omega)
 
-/-- A nonempty string of elements `xᵢ` of single hom modules `sᵢ ⟶ tᵢ`, indexed by `Fin n`, extends
-to a string of elements of single hom modules indexed by the naturals. -/
+/-- A nonempty string of elements $`x_i` of single hom modules $`s_i \longrightarrow t_i`, indexed
+by {lean}`Fin n`, extends to a string of elements of single hom modules indexed by the naturals. -/
 theorem exists_natString {n : ℕ} (hn : 0 < n) (s t : Fin n → C) {x : Fin n → TotalHom R C}
     (hx : ∀ i, x i ∈ LinearMap.range (homInclusion (R := R) (s i) (t i))) :
     ∃ (a b : ℕ → C) (z : ℕ → TotalHom R C),
@@ -321,8 +330,8 @@ variable {D : Type u'} [GradedLinearQuiver.{u', v', w} R D] {φ : C → D} {k : 
   {f : MultilinearMap (RingHom.id R) (fun _ : Fin k ↦ TotalHom R C) (TotalHom R D)}
   {z : ℕ → TotalHom R C} {a b : ℕ → C}
 
-/-- A path-compatible operation sends a string of morphisms `aᵢ ⟶ bᵢ` which is not composable to
-zero. -/
+/-- A path-compatible operation sends a string of morphisms $`a_i \longrightarrow b_i` which is not
+composable to zero. -/
 theorem IsPathCompatible.evalNat_eq_zero_of_not_isComposableString (hf : IsPathCompatible φ f)
     (hz : ∀ i < k, z i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i)))
     (hab : ¬ IsComposableString a b k) : evalNat f z = 0 := by
@@ -333,9 +342,10 @@ theorem IsPathCompatible.evalNat_eq_zero_of_not_isComposableString (hf : IsPathC
   rw [evalNat_def, funext hg]
   exact hf.eq_zero_of_ne (fun i ↦ a i) (fun i ↦ b i) g ⟨i, by omega⟩ ⟨i + 1, hi⟩ rfl hne
 
-/-- A path-compatible operation of positive arity sends any string of morphisms `aᵢ ⟶ bᵢ` to a
-morphism from the image of `a (k - 1)` to the image of `b 0`: the image of a composable string is
-such a morphism, and any other string is sent to zero. -/
+/-- A path-compatible operation of positive arity sends any string of morphisms
+$`a_i \longrightarrow b_i` to a morphism from the image of {lean}`a (k - 1)` to the image of
+{lean}`b 0`: the image of a composable string is such a morphism, and any other string is sent to
+zero. -/
 theorem IsPathCompatible.evalNat_mem_range_homInclusion_of_pos (hf : IsPathCompatible φ f)
     (hk : 0 < k) (hz : ∀ i < k, z i ∈ LinearMap.range (homInclusion (R := R) (a i) (b i))) :
     evalNat f z ∈ LinearMap.range (homInclusion (R := R) (φ (a (k - 1))) (φ (b 0))) := by
@@ -366,8 +376,8 @@ private theorem not_isComposableString_cons {n : ℕ} {a b : ℕ → C}
     ¬ IsComposableString (Stream'.cons Y a) (Stream'.cons Z b) (n + 1) := fun h ↦
   hab ⟨fun i hi ↦ h.eq (i + 1) (by omega)⟩
 
-/-- Prepending a morphism `Y ⟶ Z` to a composable word from `X` to `Y` gives a composable word from
-`X` to `Z`. -/
+/-- Prepending a morphism $`Y \longrightarrow Z` to a composable word from {lean}`X` to {lean}`Y`
+gives a composable word from {lean}`X` to {lean}`Z`. -/
 theorem prepend_mem_composableWords {X Y Z : C} {u : TotalHom R C}
     (hu : u ∈ LinearMap.range (homInclusion (R := R) Y Z)) {w : ReducedTensorWords R (TotalHom R C)}
     (hw : w ∈ composableWords R X Y) : prepend R _ u w ∈ composableWords R X Z := by
@@ -408,8 +418,8 @@ theorem prepend_mem_nonComposableWords {u : TotalHom R C}
   | add x y _ _ hx hy => simpa using add_mem hx hy
   | smul r x _ hx => simpa using Submodule.smul_mem _ r hx
 
-/-- Prepending a morphism `Y ⟶ Z` to a composable word from `X` to `Y'`, where `Y' ≠ Y`, gives a
-non-composable word. -/
+/-- Prepending a morphism $`Y \longrightarrow Z` to a composable word from {lean}`X` to {lean}`Y'`,
+where $`Y' \ne Y`, gives a non-composable word. -/
 theorem prepend_mem_nonComposableWords_of_ne {X Y Y' Z : C} {u : TotalHom R C}
     (hu : u ∈ LinearMap.range (homInclusion (R := R) Y Z)) {w : ReducedTensorWords R (TotalHom R C)}
     (hw : w ∈ composableWords R X Y') (hne : Y' ≠ Y) :
@@ -424,8 +434,9 @@ theorem prepend_mem_nonComposableWords_of_ne {X Y Y' Z : C} {u : TotalHom R C}
   | add x y _ _ hx hy => simpa using add_mem hx hy
   | smul r x _ hx => simpa using Submodule.smul_mem _ r hx
 
-/-- A linear map of total modules sending morphisms `X ⟶ Y` to morphisms `φ X ⟶ φ Y`, applied to
-every letter, sends composable words from `X` to `Y` to composable words from `φ X` to `φ Y`. -/
+/-- A linear map of total modules sending morphisms $`X \longrightarrow Y` to morphisms
+$`\varphi X \longrightarrow \varphi Y`, applied to every letter, sends composable words from
+{lean}`X` to {lean}`Y` to composable words from {lean}`φ X` to {lean}`φ Y`. -/
 theorem map_mem_composableWords {D : Type u'} [GradedLinearQuiver.{u', v', w} R D] {φ : C → D}
     {Θ : TotalHom R C →ₗ[R] TotalHom R D}
     (hΘ : ∀ (X Y : C) (f : homModule (R := R) X Y),
@@ -445,9 +456,9 @@ theorem map_mem_composableWords {D : Type u'} [GradedLinearQuiver.{u', v', w} R 
   | add x y _ _ hx hy => simpa using add_mem hx hy
   | smul r x _ hx => simpa using Submodule.smul_mem _ r hx
 
-/-- A linear map of total modules sending morphisms `X ⟶ Y` to morphisms `φ X ⟶ φ Y`, along an
-injective map of objects `φ` and applied to every letter, sends non-composable words to
-non-composable words. -/
+/-- A linear map of total modules sending morphisms $`X \longrightarrow Y` to morphisms
+$`\varphi X \longrightarrow \varphi Y`, along an injective map of objects {lean}`φ` and applied to
+every letter, sends non-composable words to non-composable words. -/
 theorem map_mem_nonComposableWords {D : Type u'} [GradedLinearQuiver.{u', v', w} R D] {φ : C → D}
     {Θ : TotalHom R C →ₗ[R] TotalHom R D}
     (hΘ : ∀ (X Y : C) (f : homModule (R := R) X Y),
@@ -470,23 +481,25 @@ theorem map_mem_nonComposableWords {D : Type u'} [GradedLinearQuiver.{u', v', w}
 
 /-! ### Word-level path compatibility -/
 
-/-- A linear map `t` from the bar construction of `C` to the total module of morphisms of `D` is
-**path-compatible on words** along a map of objects `φ : C → D` when it sends composable words from
-`X` to `Y` to morphisms `φ X ⟶ φ Y` and non-composable words to zero.  The Taylor maps of `A∞`
-categories (along the identity) and of `A∞` functors (along their object maps) are of this kind;
-see `TauCeti.GradedLinearQuiver.isWordPathCompatible_iff` for the comparison with path
+/-- A linear map {lean}`t` from the bar construction of {lean}`C` to the total module of morphisms
+of {lean}`D` is *path-compatible on words* along a map of objects $`\varphi : C \to D` when it sends
+composable words from $`X` to $`Y` to morphisms $`\varphi X \longrightarrow \varphi Y` and
+non-composable words to zero. The Taylor maps of $`A_\infty` categories (along the identity) and of
+$`A_\infty` functors (along their object maps) are of this kind; see
+{forward}`TauCeti.GradedLinearQuiver.isWordPathCompatible_iff` for the comparison with path
 compatibility of their components. -/
 structure IsWordPathCompatible {D : Type u'} [GradedLinearQuiver.{u', v', w} R D] (φ : C → D)
     (t : ReducedTensorWords R (TotalHom R C) →ₗ[R] TotalHom R D) : Prop where
-  /-- A composable word from `X` to `Y` is sent to a morphism `φ X ⟶ φ Y`. -/
+  /-- A composable word from {lean}`X` to {lean}`Y` is sent to a morphism
+  $`\varphi X \longrightarrow \varphi Y`. -/
   mem_range_of_mem_composableWords {X Y : C} {w : ReducedTensorWords R (TotalHom R C)} :
     w ∈ composableWords R X Y → t w ∈ LinearMap.range (homInclusion (R := R) (φ X) (φ Y))
   /-- A non-composable word is sent to zero. -/
   eq_zero_of_mem_nonComposableWords {w : ReducedTensorWords R (TotalHom R C)} :
     w ∈ nonComposableWords R C → t w = 0
 
-/-- The forward direction of `isWordPathCompatible_iff`: a path-compatible map on words restricts to
-a path-compatible multilinear map on words of each positive length. -/
+/-- The forward direction of {forward}`isWordPathCompatible_iff`: a path-compatible map on words
+restricts to a path-compatible multilinear map on words of each positive length. -/
 private theorem isPathCompatible_of_isWordPathCompatible {D : Type u'}
     [GradedLinearQuiver.{u', v', w} R D] {φ : C → D}
     {t : ReducedTensorWords R (TotalHom R C) →ₗ[R] TotalHom R D}
@@ -527,8 +540,8 @@ private theorem isPathCompatible_of_isWordPathCompatible {D : Type u'}
     simpa only [LinearMap.compMultilinearMap_apply, LinearMap.comp_apply, hx] using
       ht.eq_zero_of_mem_nonComposableWords hw
 
-/-- The backward direction of `isWordPathCompatible_iff`: if the restrictions to words of each
-positive length are path-compatible, so is the map on words. -/
+/-- The backward direction of {forward}`isWordPathCompatible_iff`: if the restrictions to words of
+each positive length are path-compatible, so is the map on words. -/
 private theorem isWordPathCompatible_of_isPathCompatible {D : Type u'}
     [GradedLinearQuiver.{u', v', w} R D] {φ : C → D}
     {t : ReducedTensorWords R (TotalHom R C) →ₗ[R] TotalHom R D}
@@ -555,9 +568,9 @@ private theorem isWordPathCompatible_of_isPathCompatible {D : Type u'}
     | add x y _ _ hx hy => simp [hx, hy]
     | smul r x _ hx => simp [hx]
 
-/-- **Word-level path compatibility is path compatibility on words of each length.** A linear map
+/-- *Word-level path compatibility is path compatibility on words of each length.* A linear map
 from the bar construction is path-compatible on words exactly when its restriction to words of
-every positive length `n`, as a multilinear map of `n` morphisms, is path-compatible. -/
+every positive length $`n`, as a multilinear map of $`n` morphisms, is path-compatible. -/
 theorem isWordPathCompatible_iff {D : Type u'} [GradedLinearQuiver.{u', v', w} R D] {φ : C → D}
     {t : ReducedTensorWords R (TotalHom R C) →ₗ[R] TotalHom R D} :
     IsWordPathCompatible φ t ↔ ∀ (n : ℕ) (hn : 0 < n),
@@ -582,8 +595,8 @@ theorem IsWordPathCompatible.comp_map {D : Type u'} [GradedLinearQuiver.{u', v',
   eq_zero_of_mem_nonComposableWords hw :=
     ht.eq_zero_of_mem_nonComposableWords (map_mem_nonComposableWords hΘ hφ hw)
 
-/-- **Path-compatible maps into an induced quiver are determined by their images.** Two maps from
-words to the morphisms of the quiver induced along `G`, path-compatible along the same map of
+/-- *Path-compatible maps into an induced quiver are determined by their images.* Two maps from
+words to the morphisms of the quiver induced along {lean}`G`, path-compatible along the same map of
 objects, are equal as soon as their images under the map of total modules agree on composable
 words: on a composable word both values lie in a single hom module, on which the map of total
 modules is injective. -/
@@ -604,8 +617,8 @@ theorem IsWordPathCompatible.eq_of_totalHomMap_eq {D : Type u'}
     rw [← hf₁, ← hf₂, homInclusion_injective _ _ e]
   · rw [h₁.eq_zero_of_mem_nonComposableWords hw, h₂.eq_zero_of_mem_nonComposableWords hw]
 
-/-- The letter of a word is path-compatible on words: a single morphism `X ⟶ Y` is a composable
-word from `X` to `Y`, and every non-composable word has length at least two. -/
+/-- The letter of a word is path-compatible on words: a single morphism $`X \longrightarrow Y` is a
+composable word from $`X` to $`Y`, and every non-composable word has length at least two. -/
 theorem isWordPathCompatible_letter : IsWordPathCompatible id (letter R (TotalHom R C)) where
   mem_range_of_mem_composableWords {X Y} {w} hw := by
     refine composableWords_induction (fun n hn a b z hz hab ha hb ↦ ?_)
@@ -656,8 +669,9 @@ private theorem IsWordPathCompatible.coalgHom_subword_mem (ht : IsWordPathCompat
       exact prepend_mem_composableWords (ht.mem_range_of_mem_composableWords
         (subword_mem_composableWords hz (hab.block (by omega)))) hrest
 
-/-- **The coalgebra morphism with path-compatible Taylor components preserves composable words.**
-It sends composable words from `X` to `Y` to composable words from `φ X` to `φ Y`. -/
+/-- *The coalgebra morphism with path-compatible Taylor components preserves composable words.* It
+sends composable words from {lean}`X` to {lean}`Y` to composable words from {lean}`φ X` to
+{lean}`φ Y`. -/
 theorem IsWordPathCompatible.coalgHom_mem_composableWords (ht : IsWordPathCompatible φ t)
     {X Y : C} {w : ReducedTensorWords R (TotalHom R C)} (hw : w ∈ composableWords R X Y) :
     coalgHom R t w ∈ composableWords R (φ X) (φ Y) := by
@@ -731,8 +745,8 @@ private theorem IsWordPathCompatible.coalgHom_subword_mem_nonComposableWords
         (of_tprod_mem_nonComposableWords hd₀ (hzq p d (by omega)) h₁)]
       simp
 
-/-- **The coalgebra morphism with path-compatible Taylor components preserves non-composable
-words**, along an injective map of objects. -/
+/-- *The coalgebra morphism with path-compatible Taylor components preserves non-composable
+words*, along an injective map of objects. -/
 theorem IsWordPathCompatible.coalgHom_mem_nonComposableWords (ht : IsWordPathCompatible φ t)
     (hφ : Function.Injective φ) {w : ReducedTensorWords R (TotalHom R C)}
     (hw : w ∈ nonComposableWords R C) : coalgHom R t w ∈ nonComposableWords R D := by
@@ -756,9 +770,9 @@ theorem IsWordPathCompatible.comp_coalgHom {E : Type u''} [GradedLinearQuiver.{u
   eq_zero_of_mem_nonComposableWords hw :=
     hs.eq_zero_of_mem_nonComposableWords (ht.coalgHom_mem_nonComposableWords hφ hw)
 
-/-- **Relations on composable words extend to coalgebra morphisms.** If the Taylor maps `t` and
-`t₁` are related through letterwise maps `Θ` and `Θ'` on composable words, then so are the
-coalgebra morphisms they generate. -/
+/-- *Relations on composable words extend to coalgebra morphisms.* If the Taylor maps {lean}`t` and
+{lean}`t₁` are related through letterwise maps {lean}`Θ` and {lean}`Θ'` on composable words, then so
+are the coalgebra morphisms they generate. -/
 theorem map_coalgHom_of_mem_composableWords {M₁ N N₁ : Type*} [AddCommMonoid M₁] [Module R M₁]
     [AddCommMonoid N] [Module R N] [AddCommMonoid N₁] [Module R N₁] {Θ : TotalHom R C →ₗ[R] M₁}
     {Θ' : N →ₗ[R] N₁} {t : ReducedTensorWords R (TotalHom R C) →ₗ[R] N}
@@ -808,7 +822,7 @@ theorem koszulTwist_shift_mem_range (c q : ℤ) {X Y : C} {u : TotalHom R C}
   rw [InternalGrading.koszulTwist_shift, LinearMap.smul_apply]
   exact Submodule.smul_mem _ _ (koszulTwist_mem_range_homInclusion q hu)
 
-/-- The natural-indexed string with its first `p` morphisms Koszul-twisted. -/
+/-- The natural-indexed string with its first {lean}`p` morphisms Koszul-twisted. -/
 private noncomputable def twistNat (G : InternalGrading R (TotalHom R C) ℤ) (q : ℤ)
     (z : ℕ → TotalHom R C) (p : ℕ) : ℕ → TotalHom R C :=
   fun i ↦ if i < p then G.koszulTwist q (z i) else z i
@@ -830,9 +844,9 @@ private theorem twistNat_mem (c q : ℤ) {n : ℕ} {a b : ℕ → C} {z : ℕ �
 
 variable {t : ReducedTensorWords R (TotalHom R C) →ₗ[R] TotalHom R C}
 
-/-- **The graded Taylor expansion of a path-compatible map preserves composable words**: for a
-shift of the total grading, it sends composable words from `X` to `Y` to composable words from `X`
-to `Y`. -/
+/-- *The graded Taylor expansion of a path-compatible map preserves composable words*: for a shift
+of the total grading, it sends composable words from {lean}`X` to {lean}`Y` to composable words from
+{lean}`X` to {lean}`Y`. -/
 theorem IsWordPathCompatible.gradedCoderiv_mem_composableWords (ht : IsWordPathCompatible id t)
     (c q : ℤ) {X Y : C} {w : ReducedTensorWords R (TotalHom R C)}
     (hw : w ∈ composableWords R X Y) :
@@ -857,7 +871,7 @@ theorem IsWordPathCompatible.gradedCoderiv_mem_composableWords (ht : IsWordPathC
   | add x y _ _ hx hy => simpa using add_mem hx hy
   | smul r x _ hx => simpa using Submodule.smul_mem _ r hx
 
-/-- **The graded Taylor expansion of a path-compatible map preserves non-composable words**, for a
+/-- *The graded Taylor expansion of a path-compatible map preserves non-composable words*, for a
 shift of the total grading. -/
 theorem IsWordPathCompatible.gradedCoderiv_mem_nonComposableWords (ht : IsWordPathCompatible id t)
     (c q : ℤ) {w : ReducedTensorWords R (TotalHom R C)} (hw : w ∈ nonComposableWords R C) :
@@ -897,9 +911,9 @@ theorem IsWordPathCompatible.comp_gradedCoderiv {D : Type u'} [GradedLinearQuive
   eq_zero_of_mem_nonComposableWords hw :=
     hs.eq_zero_of_mem_nonComposableWords (ht.gradedCoderiv_mem_nonComposableWords c q hw)
 
-/-- **Relations on composable words extend to graded Taylor expansions.** If a degree-preserving
-letterwise map `Θ` relates the Taylor maps `t` and `t₁` on composable words, it relates their graded
-Taylor expansions on composable words. -/
+/-- *Relations on composable words extend to graded Taylor expansions.* If a degree-preserving
+letterwise map {lean}`Θ` relates the Taylor maps {lean}`t` and {lean}`t₁` on composable words, it
+relates their graded Taylor expansions on composable words. -/
 theorem map_gradedCoderiv_of_mem_composableWords {M₁ : Type*} [AddCommMonoid M₁] [Module R M₁]
     {G : InternalGrading R (TotalHom R C) ℤ} {G₁ : InternalGrading R M₁ ℤ}
     {Θ : TotalHom R C →ₗ[R] M₁} (hΘ : LinearMap.IsHomogeneous Θ G.piece G₁.piece 0)

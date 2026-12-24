@@ -9,11 +9,13 @@ public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.CategoryTheory.Conj
 public import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Conjugation of endomorphism algebras
 
 An isomorphism in a linear category identifies the endomorphism algebras of its
-source and target. This upgrades Mathlib's `CategoryTheory.Iso.conj` to an algebra
+source and target. This upgrades Mathlib's {name}`CategoryTheory.Iso.conj` to an algebra
 equivalence, so that changing an object preserves the full coefficient algebra.
 -/
 

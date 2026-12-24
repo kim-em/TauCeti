@@ -9,83 +9,112 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import TauCeti.CategoryTheory.EquivalenceRelation
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent data on objects over a base, relative to a morphism
 
-Let `p : S' ⟶ S` be a morphism in a category with pullbacks. A descent datum on an object
-`π : X ⟶ S'` over `S'` relative to `p` identifies the fibres of `X` over any two points of `S'`
-with the same image in `S`, compatibly with composition. This file records it in *action form*:
-a morphism
+Let $`p : S' \longrightarrow S` be a morphism in a category with pullbacks. A descent datum on an
+object $`\pi : X \longrightarrow S'` over $`S'` relative to $`p` identifies the fibres of $`X` over
+any two points of $`S'` with the same image in $`S`, compatibly with composition. This file records
+it in _action form_: a morphism
 
-`act : S' ×_S X ⟶ X`, written `(s, x) ↦ s · x`,
+$`\operatorname{act} : S' \times_S X \longrightarrow X`, written $`(s, x) \mapsto s \cdot x`,
 
-lying over the first projection (`π (s · x) = s`), with `π x · x = x` and the cocycle condition
-`s₁ · (s₂ · x) = s₁ · x`. In other words, `act` is an action of the groupoid
-`S' ×_S S' ⇉ S'` on `X`.
+lying over the first projection ($`\pi (s \cdot x) = s`), with $`\pi x \cdot x = x` and the cocycle
+condition $`s_1 \cdot (s_2 \cdot x) = s_1 \cdot x`. In other words,
+{forward (full := TauCeti.DescentDatum.act)}`act` is an action of the groupoid
+$`S' \times_S S' \rightrightarrows S'` on $`X`.
 
 Mathematically this is the classical notion of a descent datum, an isomorphism
-`φ : pr₁^* X ≅ pr₂^* X` over `S' ×_S S'` satisfying `φ₁₃ = φ₂₃ ∘ φ₁₂`: on points, `φ` sends
-`x` in the fibre over `s₁` to `s₂ · x` in the fibre over `s₂`, and the normalisation and the
-cocycle condition make `s₁ ·` inverse to `s₂ ·` on these fibres. The action form involves only
-the pullbacks `S' ×_S X` and `S' ×_S (S' ×_S X)`, so the cocycle condition is a single equation
-between two morphisms `S' ×_S (S' ×_S X) ⟶ X`, with no reassociation of iterated pullbacks. It
-is the geometric counterpart of the coaction form `TauCeti.Algebra.DescentDatum` of a descent
-datum on an algebra: for affine schemes, `act` is `Spec` of the coaction
-(`TauCeti.Algebra.DescentDatum.specEquiv`).
+$`\varphi : \operatorname{pr}_1^* X \cong \operatorname{pr}_2^* X` over $`S' \times_S S'` satisfying
+$`\varphi_{13} = \varphi_{23} \circ \varphi_{12}`: on points, $`\varphi` sends $`x` in the fibre
+over $`s_1` to $`s_2 \cdot x` in the fibre over $`s_2`, and the normalisation and the cocycle
+condition make $`s_1 \cdot` inverse to $`s_2 \cdot` on these fibres. The action form involves only
+the pullbacks $`S' \times_S X` and $`S' \times_S (S' \times_S X)`, so the cocycle condition is a
+single equation between two morphisms $`S' \times_S (S' \times_S X) \longrightarrow X`, with no
+reassociation of iterated pullbacks. It is the geometric counterpart of the coaction form
+{name (scope := "TauCeti.RingTheory.Flat.EffectiveDescent")}`TauCeti.Algebra.DescentDatum` of a
+descent datum on an algebra: for affine schemes, {forward (full := TauCeti.DescentDatum.act)}`act`
+is $`\operatorname{Spec}` of the coaction
+({name (scope := "TauCeti.AlgebraicGeometry.Descent.Affine")}`TauCeti.Algebra.DescentDatum.specEquiv`).
 
-Mathlib's `CategoryTheory.Pseudofunctor.DescentData` describes descent data for a pseudofunctor
-to `Cat`, relative to a family of morphisms. The structure here is the concrete special case of
-the pullback pseudofunctor `X ↦ Over X` and a single morphism `p`, which Mathlib does not
-construct.
+Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Sites.Descent.DescentData")}`CategoryTheory.Pseudofunctor.DescentData`
+describes descent data for a pseudofunctor to {name (full := CategoryTheory.Cat)}`Cat`, relative to
+a family of morphisms. The structure here is the concrete special case of the pullback pseudofunctor
+$`X \mapsto \operatorname{Over}(X)` and a single morphism $`p`, which Mathlib does not construct.
 
 ## Main definitions
 
-* `TauCeti.DescentDatum p X`: a descent datum on `X : Over S'` relative to `p : S' ⟶ S`.
-* `TauCeti.DescentDatum.isEquivalenceRelation`: the action and the second projection
-  `S' ×_S X ⟶ X` form an internal equivalence relation on `X`.
-* `TauCeti.DescentDatum.Hom`: a morphism over `S'` intertwining the actions, with `Hom.id`,
-  `Hom.comp`, and the inverse `Hom.inv` of a morphism which is an isomorphism over `S'`.
-* `TauCeti.DescentDatum.transport e E`: the descent datum transported from `E` along an
-  isomorphism `e : X ≅ Y` over `S'`, with the isomorphism `transportHom e E` to `E`.
-* `TauCeti.DescentDatum.pullbackAlong D q`: the descent datum obtained from `D` after an arbitrary
-  base change `q : T ⟶ S`, functorial on morphisms of descent data. Its carrier and its action
-  space are the base changes along `q` of `X` and of the action space `S' ×_S X`
-  (`isPullback_pullbackAlongObj`, `isPullback_pullbackAlongActionComparison`).
-* `TauCeti.DescentDatum.baseChange p X`: the canonical descent datum on the base change
-  `X ×_S S'` of an object `X` over `S`, acting by `s · (x, s₀) = (x, s)`, with the morphism
-  `baseChangeHom p f : Hom (baseChange p X) (baseChange p Y)` induced by `f : X ⟶ Y` over `S`, a
-  pullback of `f` (`isPullback_baseChangeHom`). A morphism of descent data from or to a canonical
-  descent datum interacts with the action as `Hom.lift_comp_act` and `Hom.lift_act_comp_fst`
-  describe.
-* `TauCeti.DescentDatum.Hom.ofPullbackAlong f`: a morphism `f` from a canonical descent datum to
-  `D.pullbackAlong q` gives a morphism from the canonical descent datum on `Y₀ ×_S S'` to `D`.
-  When `q` is the inclusion of an open of a scheme, this transports effectivity of the base change
-  of `D` over the open to effectivity of the restriction of `D` to the preimage of the open.
-* `TauCeti.DescentDatum.transportArrow e D`: the descent datum relative to `q` obtained from a
-  descent datum `D` relative to `p` along an isomorphism of arrows `e : Arrow.mk p ≅ Arrow.mk q`,
-  functorial on morphisms, inverse to transport along `e.symm` (`transportArrowSymmHom`), and
-  compatible with canonical descent data (`baseChangeTransportArrowHom`).
+* {forward}`TauCeti.DescentDatum` applied to $`p` and $`X`: a descent datum on
+  $`X : \operatorname{Over}(S')` relative to $`p : S' \longrightarrow S`.
+* {forward}`TauCeti.DescentDatum.isEquivalenceRelation`: the action and the second projection
+  $`S' \times_S X \longrightarrow X` form an internal equivalence relation on $`X`.
+* {forward}`TauCeti.DescentDatum.Hom`: a morphism over $`S'` intertwining the actions, with
+  {forward (full := TauCeti.DescentDatum.Hom.id)}`Hom.id`,
+  {forward (full := TauCeti.DescentDatum.Hom.comp)}`Hom.comp`, and the inverse
+  {forward (full := TauCeti.DescentDatum.Hom.inv)}`Hom.inv` of a morphism which is an isomorphism
+  over $`S'`.
+* {forward}`TauCeti.DescentDatum.transport` of $`e` and $`E`: the descent datum transported from
+  $`E` along an isomorphism $`e : X \cong Y` over $`S'`, with the isomorphism
+  {forward (full := TauCeti.DescentDatum.transportHom)}`transportHom` of $`e` and $`E` to $`E`.
+* {forward}`TauCeti.DescentDatum.pullbackAlong` of $`D` and $`q`: the descent datum obtained from
+  $`D` after an arbitrary base change $`q : T \longrightarrow S`, functorial on morphisms of descent
+  data. Its carrier and its action space are the base changes along $`q` of $`X` and of the action
+  space $`S' \times_S X`
+  ({forward (full := TauCeti.DescentDatum.isPullback_pullbackAlongObj)}`isPullback_pullbackAlongObj`,
+  {forward (full := TauCeti.DescentDatum.isPullback_pullbackAlongActionComparison)}`isPullback_pullbackAlongActionComparison`).
+* {forward}`TauCeti.DescentDatum.baseChange` of $`p` and $`X`: the canonical descent datum on the
+  base change $`X \times_S S'` of an object $`X` over $`S`, acting by $`s \cdot (x, s_0) = (x, s)`,
+  with the morphism {forward (full := TauCeti.DescentDatum.baseChangeHom)}`baseChangeHom` of $`p`
+  and $`f`, a {forward (full := TauCeti.DescentDatum.Hom)}`Hom` from
+  {forward (full := TauCeti.DescentDatum.baseChange)}`baseChange` of $`p` and $`X` to that of $`p`
+  and $`Y` induced by $`f : X \longrightarrow Y` over $`S`, a pullback of $`f`
+  ({forward (full := TauCeti.DescentDatum.isPullback_baseChangeHom)}`isPullback_baseChangeHom`). A
+  morphism of descent data from or to a canonical descent datum interacts with the action as
+  {forward (full := TauCeti.DescentDatum.Hom.lift_comp_act)}`Hom.lift_comp_act` and
+  {forward (full := TauCeti.DescentDatum.Hom.lift_act_comp_fst)}`Hom.lift_act_comp_fst` describe.
+* {forward}`TauCeti.DescentDatum.Hom.ofPullbackAlong` of $`f`: a morphism $`f` from a canonical
+  descent datum to {forward}`TauCeti.DescentDatum.pullbackAlong` of $`D` and $`q` gives a morphism
+  from the canonical descent datum on $`Y_0 \times_S S'` to $`D`. When $`q` is the inclusion of an
+  open of a scheme, this transports effectivity of the base change of $`D` over the open to
+  effectivity of the restriction of $`D` to the preimage of the open.
+* {forward}`TauCeti.DescentDatum.transportArrow` of $`e` and $`D`: the descent datum relative to
+  $`q` obtained from a descent datum $`D` relative to $`p` along an isomorphism of arrows
+  $`e : \operatorname{Arrow.mk}(p) \cong \operatorname{Arrow.mk}(q)`, functorial on morphisms,
+  inverse to transport along
+  {name}`CategoryTheory.Iso.symm` of $`e`
+  ({forward (full := TauCeti.DescentDatum.transportArrowSymmHom)}`transportArrowSymmHom`), and
+  compatible with canonical descent data
+  ({forward (full := TauCeti.DescentDatum.baseChangeTransportArrowHom)}`baseChangeTransportArrowHom`).
 
-* `TauCeti.DescentDatum.overBaseChange f`: for a morphism `f : Hom D (baseChange p X₀)` to a
-  canonical descent datum, the descent datum on `Z ⟶ X₀ ×_S S'` relative to the base change
-  `X₀ ×_S S' ⟶ X₀` of `p`, with `TauCeti.DescentDatum.Hom.ofOverBaseChange` translating effectivity
-  of it back to effectivity of `D`, compatibly with `f` (`Hom.comp_ofOverBaseChange`).
-* `TauCeti.DescentDatum.map L D`: transport of descent data and their morphisms along a
-  pullback-preserving functor `L`, with reflection of descent-datum morphisms along faithful
-  functors (`Hom.ofMap`) and compatibility with canonical base-change data (`baseChangeMapHom`).
+* {forward}`TauCeti.DescentDatum.overBaseChange` of $`f`: for a morphism
+  $`f : \operatorname{Hom}(D, \operatorname{baseChange}(p, X_0))` to a canonical descent datum, the
+  descent datum on $`Z \longrightarrow X_0 \times_S S'` relative to the base change
+  $`X_0 \times_S S' \longrightarrow X_0` of $`p`, with
+  {forward}`TauCeti.DescentDatum.Hom.ofOverBaseChange` translating effectivity of it back to
+  effectivity of $`D`, compatibly with $`f`
+  ({forward (full := TauCeti.DescentDatum.Hom.comp_ofOverBaseChange)}`Hom.comp_ofOverBaseChange`).
+* {forward}`TauCeti.DescentDatum.map` of $`L` and $`D`: transport of descent data and their
+  morphisms along a pullback-preserving functor $`L`, with reflection of descent-datum morphisms
+  along faithful functors ({forward (full := TauCeti.DescentDatum.Hom.ofMap)}`Hom.ofMap`) and
+  compatibility with canonical base-change data
+  ({forward (full := TauCeti.DescentDatum.baseChangeMapHom)}`baseChangeMapHom`).
 
-A descent datum `D` is *effective* when there are an object `X` over `S` and a morphism
-`baseChange p X ⟶ D` of descent data which is an isomorphism over `S'`.
-Effectivity is invariant under isomorphisms of arrows
-(`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_transportArrow`), so an effectivity theorem
-proved for a normal form of `p`, such as `Spec` of a ring map, applies to every arrow isomorphic
-to it.
+A descent datum $`D` is _effective_ when there are an object $`X` over $`S` and a morphism
+$`\operatorname{baseChange}(p, X) \longrightarrow D` of descent data which is an isomorphism over
+$`S'`. Effectivity is invariant under isomorphisms of arrows
+({forward}`TauCeti.DescentDatum.exists_baseChange_hom_isIso_of_transportArrow`), so an effectivity
+theorem proved for a normal form of $`p`, such as $`\operatorname{Spec}` of a ring map, applies to
+every arrow isomorphic to it.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
-* The Stacks Project, Chapter *Descent*, Section *Descent data for schemes over schemes*.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
+* The Stacks Project, Chapter _Descent_, Section _Descent data for schemes over schemes_.
 -/
 
 public section
@@ -98,18 +127,20 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] {S S' : C} (p : S' ⟶ S)
 
-/-- A descent datum on `X : Over S'` relative to `p : S' ⟶ S`, in action form: a morphism
-`act : S' ×_S X ⟶ X`, `(s, x) ↦ s · x`, with `π (s · x) = s`, `π x · x = x` and
-`s₁ · (s₂ · x) = s₁ · x`, where `π = X.hom`. -/
+/-- A descent datum on {lean}`X : Over S'` relative to $`p : S' \longrightarrow S`, in action form:
+a morphism $`\operatorname{act} : S' \times_S X \longrightarrow X`, $`(s, x) \mapsto s \cdot x`,
+with $`\pi (s \cdot x) = s`, $`\pi x \cdot x = x` and $`s_1 \cdot (s_2 \cdot x) = s_1 \cdot x`,
+where $`\pi` is {lean}`X.hom`. -/
 @[ext]
 structure DescentDatum (X : Over S') where
-  /-- The action `S' ×_S X ⟶ X`, `(s, x) ↦ s · x`. -/
+  /-- The action $`S' \times_S X \longrightarrow X`, $`(s, x) \mapsto s \cdot x`. -/
   act : pullback p (X.hom ≫ p) ⟶ X.left
-  /-- The action moves `x` into the fibre over `s`: `π (s · x) = s`. -/
+  /-- The action moves $`x` into the fibre over $`s`: $`\pi (s \cdot x) = s`. -/
   act_hom : act ≫ X.hom = pullback.fst p (X.hom ≫ p)
-  /-- Normalisation: `π x · x = x`. -/
+  /-- Normalisation: $`\pi x \cdot x = x`. -/
   lift_act : pullback.lift X.hom (𝟙 X.left) (by simp) ≫ act = 𝟙 X.left
-  /-- The cocycle condition: `s₁ · (s₂ · x) = s₁ · x` on `S' ×_S (S' ×_S X)`. -/
+  /-- The cocycle condition: $`s_1 \cdot (s_2 \cdot x) = s_1 \cdot x` on
+  $`S' \times_S (S' \times_S X)`. -/
   act_assoc :
     pullback.lift (pullback.fst p (pullback.fst p (X.hom ≫ p) ≫ p))
         (pullback.snd p (pullback.fst p (X.hom ≫ p) ≫ p) ≫ act)
@@ -126,15 +157,16 @@ attribute [reassoc (attr := simp)] act_hom lift_act
 
 variable {p}
 
-/-- The action of a descent datum lies over `S`: `π (s · x) = π x` for `π = X.hom ≫ p`. -/
+/-- The action of a descent datum lies over {lean}`S`: $`\pi (s \cdot x) = \pi x` for
+$`\pi` is {lean}`X.hom ≫ p`. -/
 @[reassoc]
 theorem act_comp_hom_comp {X : Over S'} (D : DescentDatum p X) :
     D.act ≫ X.hom ≫ p = pullback.snd p (X.hom ≫ p) ≫ X.hom ≫ p := by
   rw [D.act_hom_assoc, pullback.condition]
 
-/-- Acting by `π x` undoes the action by `s`: `π x · (s · x) = x`, where `π = X.hom`. So every
-point `x` of `X` is obtained by acting with `π x` on the point `s · x` in the fibre over any `s`
-with the same image in `S`. -/
+/-- Acting by $`\pi x` undoes the action by $`s`: $`\pi x \cdot (s \cdot x) = x`, where $`\pi` is
+{lean}`X.hom`. So every point $`x` of {lean}`X` is obtained by acting with $`\pi x` on the point
+$`s \cdot x` in the fibre over any $`s` with the same image in {lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem lift_act_comp_act {X : Over S'} (D : DescentDatum p X) :
     pullback.lift (pullback.snd p (X.hom ≫ p) ≫ X.hom) D.act
@@ -160,10 +192,11 @@ local notation "a" => D.act
 local notation "pr₂" => pullback.snd p (X.hom ≫ p)
 local notation "pr₁" => pullback.fst p (X.hom ≫ p)
 
-/-- The action and the second projection `S' ×_S X ⟶ X` form an internal equivalence relation on
-`X`, in which `(s, x)` relates `s · x` to `x`. Reflexivity is the normalisation `π x · x = x`,
-symmetry sends `(s, x)` to `(π x, s · x)` (`lift_act_comp_act`), and transitivity sends a pair of
-arrows `(s₁, s₂ · x)`, `(s₂, x)` to `(s₁, x)` by the cocycle condition. -/
+/-- The action and the second projection $`S' \times_S X \longrightarrow X` form an internal
+equivalence relation on {lean}`X`, in which $`(s, x)` relates $`s \cdot x` to $`x`. Reflexivity is
+the normalisation $`\pi x \cdot x = x`, symmetry sends $`(s, x)` to $`(\pi x, s \cdot x)`
+({name}`lift_act_comp_act`), and transitivity sends a pair of arrows $`(s_1, s_2 \cdot x)`,
+$`(s_2, x)` to $`(s_1, x)` by the cocycle condition. -/
 theorem isEquivalenceRelation : IsEquivalenceRelation a pr₂ := by
   have hc : pullback.fst pr₂ a ≫ pr₁ ≫ p = pullback.snd pr₂ a ≫ pr₁ ≫ p := by
     simp only [pullback.condition, pullback.condition_assoc, act_hom_assoc]
@@ -192,11 +225,11 @@ section Hom
 
 variable {X Y Z : Over S'}
 
-/-- A morphism of descent data: a morphism over `S'` which intertwines the actions,
-`f (s · x) = s · f x`. -/
+/-- A morphism of descent data: a morphism over {lean}`S'` which intertwines the actions,
+$`f (s \cdot x) = s \cdot f x`. -/
 @[ext]
 structure Hom (D : DescentDatum p X) (E : DescentDatum p Y) where
-  /-- The underlying morphism over `S'`. -/
+  /-- The underlying morphism over {lean}`S'`. -/
   hom : X ⟶ Y
   /-- The morphism intertwines the actions. -/
   map_act : pullback.map p (X.hom ≫ p) p (Y.hom ≫ p) (𝟙 S') hom.left (𝟙 S) (by simp)
@@ -263,7 +296,7 @@ section Inv
 
 variable {D} (f : Hom D E) [IsIso f.hom]
 
-/-- The inverse of a morphism of descent data whose underlying morphism over `S'` is an
+/-- The inverse of a morphism of descent data whose underlying morphism over {lean}`S'` is an
 isomorphism. -/
 noncomputable def Hom.inv : Hom E D where
   hom := CategoryTheory.inv f.hom
@@ -273,7 +306,8 @@ noncomputable def Hom.inv : Hom E D where
     convert Category.id_comp E.act using 2
     ext <;> simp [← Over.comp_left]
 
-/-- The underlying morphism of `Hom.inv f` is the inverse of the underlying morphism of `f`. -/
+/-- The underlying morphism of {lean}`Hom.inv f` is the inverse of the underlying morphism of
+{lean}`f`. -/
 @[simp]
 theorem Hom.inv_hom : f.inv.hom = CategoryTheory.inv f.hom :=
   (rfl)
@@ -307,8 +341,9 @@ theorem Hom.comp_inv_self_comp {W : Over S'} {G : DescentDatum p W} (g : Hom G E
 
 end Inv
 
-/-- The descent datum on `X` transported from a descent datum on `Y` along an isomorphism
-`e : X ≅ Y` over `S'`: a point `s` of `S'` acts by `s · x = e⁻¹ (s · e x)`. -/
+/-- The descent datum on {lean}`X` transported from a descent datum on {lean}`Y` along an
+isomorphism $`e : X \cong Y` over {lean}`S'`: a point $`s` of {lean}`S'` acts by
+$`s \cdot x = e^{-1}(s \cdot e(x))`. -/
 noncomputable def transport (e : X ≅ Y) (E : DescentDatum p Y) : DescentDatum p X where
   act := pullback.map p (X.hom ≫ p) p (Y.hom ≫ p) (𝟙 S') e.hom.left (𝟙 S) (by simp)
       (by simp) ≫ E.act ≫ e.inv.left
@@ -328,13 +363,13 @@ noncomputable def transport (e : X ≅ Y) (E : DescentDatum p Y) : DescentDatum 
     simp only [← Category.assoc] at key ⊢
     convert key using 2 <;> ext <;> simp
 
-/-- The isomorphism `e : X ≅ Y` over `S'` is a morphism from the transported descent datum
-`transport e E` to `E`. -/
+/-- The isomorphism $`e : X \cong Y` over {lean}`S'` is a morphism from the transported descent
+datum {lean}`transport e E` to {lean}`E`. -/
 noncomputable def transportHom (e : X ≅ Y) (E : DescentDatum p Y) : Hom (transport e E) E where
   hom := e.hom
   map_act := by simp [transport, ← Over.comp_left]
 
-/-- The underlying morphism of `transportHom e E` is `e.hom`. -/
+/-- The underlying morphism of {lean}`transportHom e E` is {lean}`e.hom`. -/
 @[simp]
 theorem transportHom_hom (e : X ≅ Y) (E : DescentDatum p Y) : (transportHom e E).hom = e.hom :=
   (rfl)
@@ -345,13 +380,14 @@ section Pullback
 
 variable {T : C} (q : T ⟶ S) {X Y Z : Over S'}
 
-/-- The object over `T ×_S S'` obtained by pulling an object over `S'` back along the second
-projection `T ×_S S' ⟶ S'`. This is the carrier on which a base-changed descent datum acts. -/
+/-- The object over $`T \times_S S'` obtained by pulling an object over {lean}`S'` back along the
+second projection $`T \times_S S' \longrightarrow S'`. This is the carrier on which a base-changed
+descent datum acts. -/
 noncomputable abbrev pullbackAlongObj (X : Over S') : Over (pullback q p) :=
   (Over.pullback (pullback.snd q p)).obj X
 
 /-- The comparison from the action space of the base-changed datum to the action space of the
-original datum. On points it sends `((t, s₁), (x, (t, s₂)))` to `(s₁, x)`. -/
+original datum. On points it sends $`((t, s_1), (x, (t, s_2)))` to $`(s_1, x)`. -/
 noncomputable def pullbackAlongActionComparison (X : Over S') :
     pullback (pullback.fst q p) ((pullbackAlongObj (p := p) q X).hom ≫ pullback.fst q p) ⟶
       pullback p (X.hom ≫ p) :=
@@ -367,14 +403,14 @@ noncomputable def pullbackAlongActionComparison (X : Over S') :
         (f := pullback.fst q p)
         (g := (pullbackAlongObj (p := p) q X).hom ≫ pullback.fst q p) q
 
-/-- The action-space comparison preserves the first `S'`-coordinate. -/
+/-- The action-space comparison preserves the first {lean}`S'`-coordinate. -/
 @[reassoc (attr := simp)]
 theorem pullbackAlongActionComparison_fst (X : Over S') :
     pullbackAlongActionComparison (p := p) q X ≫ pullback.fst p (X.hom ≫ p) =
       pullback.fst _ _ ≫ pullback.snd q p :=
   pullback.lift_fst _ _ _
 
-/-- The action-space comparison preserves the point of `X`. -/
+/-- The action-space comparison preserves the point of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem pullbackAlongActionComparison_snd (X : Over S') :
     pullbackAlongActionComparison (p := p) q X ≫ pullback.snd p (X.hom ≫ p) =
@@ -456,9 +492,10 @@ private theorem pullbackAlongActionComparison_naturality (f : X ⟶ Y) :
   apply pullback.hom_ext <;>
     simp [pullbackAlongActionComparison, pullbackAlongObj, Over.pullback_map_left]
 
-/-- Base change of a descent datum along an arbitrary morphism `q : T ⟶ S`. If `D` acts on
-`X ⟶ S'` relative to `p : S' ⟶ S`, then `D.pullbackAlong q` acts on
-`X ×_{S'} (T ×_S S') ⟶ T ×_S S'` relative to the base change of `p` to `T`. -/
+/-- Base change of a descent datum along an arbitrary morphism $`q : T \longrightarrow S`. If
+{lean}`D` acts on $`X \longrightarrow S'` relative to $`p : S' \longrightarrow S`, then
+{lean}`D.pullbackAlong q` acts on $`X \times_{S'} (T \times_S S') \longrightarrow T \times_S S'`
+relative to the base change of {lean}`p` to {lean}`T`. -/
 noncomputable def pullbackAlong (D : DescentDatum p X) :
     DescentDatum (pullback.fst q p) (pullbackAlongObj (p := p) q X) where
   act := pullback.lift (pullbackAlongActionComparison (p := p) q X ≫ D.act)
@@ -479,7 +516,7 @@ noncomputable def pullbackAlong (D : DescentDatum p X) :
         ← Category.assoc, ← pullbackAlongActionAssocComparison_snd, Category.assoc]
     · simp
 
-/-- The underlying map of the base-changed action, followed by the projection to `X`, is the
+/-- The underlying map of the base-changed action, followed by the projection to {lean}`X`, is the
 original action applied after forgetting the base-change coordinates. -/
 @[reassoc (attr := simp)]
 theorem pullbackAlong_act_fst (D : DescentDatum p X) :
@@ -488,14 +525,14 @@ theorem pullbackAlong_act_fst (D : DescentDatum p X) :
   pullback.lift_fst _ _ _
 
 /-- The base-changed action moves a point into the fibre over its first
-`T ×_S S'`-coordinate. -/
+$`T \times_S S'`-coordinate. -/
 @[reassoc (attr := simp)]
 theorem pullbackAlong_act_snd (D : DescentDatum p X) :
     (D.pullbackAlong q).act ≫ pullback.snd X.hom (pullback.snd q p) = pullback.fst _ _ :=
   pullback.lift_snd _ _ _
 
-/-- The carrier `X ×_{S'} (T ×_S S')` of the base-changed datum is the base change of `X` along
-`q : T ⟶ S`, through its projection to `X`. -/
+/-- The carrier $`X \times_{S'} (T \times_S S')` of the base-changed datum is the base change of
+{lean}`X` along $`q : T \longrightarrow S`, through its projection to {lean}`X`. -/
 theorem isPullback_pullbackAlongObj (X : Over S') :
     IsPullback (pullback.fst X.hom (pullback.snd q p))
       ((pullbackAlongObj (p := p) q X).hom ≫ pullback.fst q p) (X.hom ≫ p) q :=
@@ -503,7 +540,7 @@ theorem isPullback_pullbackAlongObj (X : Over S') :
     (IsPullback.of_hasPullback q p).flip
 
 /-- The action space of the base-changed datum is the base change of the action space
-`S' ×_S X` along `q : T ⟶ S`, through `pullbackAlongActionComparison`. -/
+$`S' \times_S X` along $`q : T \longrightarrow S`, through {name}`pullbackAlongActionComparison`. -/
 theorem isPullback_pullbackAlongActionComparison (X : Over S') :
     IsPullback (pullbackAlongActionComparison (p := p) q X)
       (pullback.snd _ _ ≫ (pullbackAlongObj (p := p) q X).hom ≫ pullback.fst q p)
@@ -540,7 +577,7 @@ noncomputable def Hom.pullbackAlong {D : DescentDatum p X} {E : DescentDatum p Y
       rw [hm, pullbackAlong_act_fst_assoc]
     · simp
 
-/-- The underlying morphism of the base-changed morphism is obtained by pullback in `Over`. -/
+/-- The underlying morphism of the base-changed morphism is obtained by pullback in {name}`Over`. -/
 @[simp]
 theorem Hom.pullbackAlong_hom {D : DescentDatum p X} {E : DescentDatum p Y} (f : Hom D E)
     (q : T ⟶ S) : (f.pullbackAlong q).hom = (Over.pullback (pullback.snd q p)).map f.hom :=
@@ -568,8 +605,8 @@ theorem Hom.pullbackAlong_comp {D : DescentDatum p X} {E : DescentDatum p Y}
 end Pullback
 
 variable (p) in
-/-- The canonical descent datum on the base change `X ×_S S'` of an object `X` over `S`: a point
-`s` of `S'` acts by `s · (x, s₀) = (x, s)`. -/
+/-- The canonical descent datum on the base change $`X \times_S S'` of an object {lean}`X` over
+{lean}`S`: a point $`s` of {lean}`S'` acts by $`s \cdot (x, s_0) = (x, s)`. -/
 noncomputable def baseChange (X : Over S) : DescentDatum p ((Over.pullback p).obj X) where
   act := pullback.lift (pullback.snd _ _ ≫ pullback.fst X.hom p) (pullback.fst _ _) <| by
     simp [pullback.condition]
@@ -578,7 +615,8 @@ noncomputable def baseChange (X : Over S) : DescentDatum p ((Over.pullback p).ob
   act_assoc := by refine pullback.hom_ext ?_ ?_ <;> simp
 
 variable (p) in
-/-- The canonical action keeps the point of `X`: `s · (x, s₀)` has first coordinate `x`. -/
+/-- The canonical action keeps the point of {lean}`X`: $`s \cdot (x, s_0)` has first coordinate
+$`x`. -/
 @[reassoc (attr := simp)]
 theorem baseChange_act_fst (X : Over S) :
     (baseChange p X).act ≫ pullback.fst X.hom p =
@@ -586,16 +624,16 @@ theorem baseChange_act_fst (X : Over S) :
   simp [baseChange]
 
 variable (p) in
-/-- The canonical action moves into the fibre over `s`: `s · (x, s₀)` has second coordinate
-`s`. -/
+/-- The canonical action moves into the fibre over $`s`: $`s \cdot (x, s_0)` has second coordinate
+$`s`. -/
 @[reassoc (attr := simp)]
 theorem baseChange_act_snd (X : Over S) :
     (baseChange p X).act ≫ pullback.snd X.hom p = pullback.fst _ _ := by
   simp [baseChange]
 
-/-- A morphism `f` of descent data from the canonical descent datum on `X₀ ×_S S'` intertwines
-the actions: for a point `y = (x, s₀)` of `X₀ ×_S S'` and a point `c` of `S'`,
-`c · f y = f (x, c)`. -/
+/-- A morphism {lean}`f` of descent data from the canonical descent datum on $`X_0 \times_S S'`
+intertwines the actions: for a point $`y = (x, s_0)` of $`X_0 \times_S S'` and a point {lean}`c` of
+{lean}`S'`, $`c \cdot f y = f (x, c)`. -/
 theorem Hom.lift_comp_act {X : Over S'} {X₀ : Over S} {D : DescentDatum p X}
     (f : Hom (baseChange p X₀) D) {Z : C} (c : Z ⟶ S') (y : Z ⟶ pullback X₀.hom p)
     (h : c ≫ p = (y ≫ f.hom.left) ≫ X.hom ≫ p) :
@@ -611,9 +649,9 @@ theorem Hom.lift_comp_act {X : Over S'} {X₀ : Over S} {D : DescentDatum p X}
   congr 1
   apply pullback.hom_ext <;> simp
 
-/-- A morphism `f` of descent data to the canonical descent datum on `X₀ ×_S S'`, followed by the
-projection to `X₀`, is invariant under the action: `f (c · y)` and `f y` have the same image
-in `X₀`. -/
+/-- A morphism {lean}`f` of descent data to the canonical descent datum on $`X_0 \times_S S'`,
+followed by the projection to {lean}`X₀`, is invariant under the action: $`f (c \cdot y)` and
+$`f(y)` have the same image in {lean}`X₀`. -/
 theorem Hom.lift_act_comp_fst {X : Over S'} {X₀ : Over S} {D : DescentDatum p X}
     (f : Hom D (baseChange p X₀)) {Z : C} (c : Z ⟶ S') (y : Z ⟶ X.left)
     (h : c ≫ p = y ≫ X.hom ≫ p) :
@@ -623,36 +661,37 @@ theorem Hom.lift_act_comp_fst {X : Over S'} {X₀ : Over S} {D : DescentDatum p 
   simp
 
 variable (p) in
-/-- The morphism of canonical descent data induced by a morphism `f : X ⟶ Y` over `S`: its
-underlying morphism over `S'` is the base change `(x, s) ↦ (f x, s)`. -/
+/-- The morphism of canonical descent data induced by a morphism $`f : X \longrightarrow Y` over
+{lean}`S`: its underlying morphism over {lean}`S'` is the base change $`(x, s) \mapsto (f x, s)`. -/
 noncomputable def baseChangeHom {X Y : Over S} (f : X ⟶ Y) :
     Hom (baseChange p X) (baseChange p Y) where
   hom := (Over.pullback p).map f
   map_act := by refine pullback.hom_ext ?_ ?_ <;> simp
 
 variable (p) in
-/-- The underlying morphism of `baseChangeHom p f` is the base change of `f`. -/
+/-- The underlying morphism of {lean}`baseChangeHom p f` is the base change of {lean}`f`. -/
 @[simp]
 theorem baseChangeHom_hom {X Y : Over S} (f : X ⟶ Y) :
     (baseChangeHom p f).hom = (Over.pullback p).map f :=
   (rfl)
 
 variable (p) in
-/-- `baseChangeHom` preserves identities. -/
+/-- {name}`baseChangeHom` preserves identities. -/
 @[simp]
 theorem baseChangeHom_id (X : Over S) : baseChangeHom p (𝟙 X) = Hom.id (baseChange p X) :=
   Hom.ext ((Over.pullback p).map_id X)
 
 variable (p) in
-/-- `baseChangeHom` preserves composition of morphisms. -/
+/-- {name}`baseChangeHom` preserves composition of morphisms. -/
 @[simp]
 theorem baseChangeHom_comp {X Y Z : Over S} (f : X ⟶ Y) (g : Y ⟶ Z) :
     baseChangeHom p (f ≫ g) = (baseChangeHom p g).comp (baseChangeHom p f) :=
   Hom.ext ((Over.pullback p).map_comp f g)
 
 variable (p) in
-/-- The base change `X ×_S S' ⟶ Y ×_S S'` of a morphism `f : X ⟶ Y` over `S` is the pullback of
-`f` along the projection `Y ×_S S' ⟶ Y`. -/
+/-- The base change $`X \times_S S' \longrightarrow Y \times_S S'` of a morphism
+$`f : X \longrightarrow Y` over {lean}`S` is the pullback of {lean}`f` along the projection
+$`Y \times_S S' \longrightarrow Y`. -/
 theorem isPullback_baseChangeHom {X Y : Over S} (f : X ⟶ Y) :
     IsPullback (baseChangeHom p f).hom.left (pullback.fst X.hom p) (pullback.fst Y.hom p)
       f.left :=
@@ -663,9 +702,9 @@ section OverMapActionComparison
 
 variable {T : C} (q : T ⟶ S) (W : Over T)
 
-/-- The comparison from the action space of `W ×_S S'`, for `W` over `T` viewed over `S` through
-`q`, to the action space of `W ×_T (T ×_S S')`. On points it sends `(s, (w, s₀))` to
-`((π w, s), (w, (π w, s₀)))`, where `π : W ⟶ T`. -/
+/-- The comparison from the action space of $`W \times_S S'`, for {lean}`W` over {lean}`T` viewed
+over {lean}`S` through {lean}`q`, to the action space of $`W \times_T (T \times_S S')`. On points it
+sends $`(s, (w, s_0))` to $`((\pi w, s), (w, (\pi w, s_0)))`, where $`\pi : W \longrightarrow T`. -/
 private noncomputable def overMapActionComparison :
     pullback p (((Over.pullback p).obj ((Over.map q).obj W)).hom ≫ p) ⟶
       pullback (pullback.fst q p)
@@ -678,8 +717,9 @@ private noncomputable def overMapActionComparison :
       exact pullback.condition.symm))
     (pullback.snd _ _ ≫ (pullbackRightPullbackFstIso q p W.hom).inv) (by simp)
 
-/-- The comparison `overMapActionComparison` intertwines the canonical actions on `W ×_S S'` and
-on `W ×_T (T ×_S S')`, through the identification of these two objects. -/
+/-- The comparison {name}`overMapActionComparison` intertwines the canonical actions on
+$`W \times_S S'` and on $`W \times_T (T \times_S S')`, through the identification of these two
+objects. -/
 private theorem overMapActionComparison_act :
     overMapActionComparison (p := p) q W ≫ (baseChange (pullback.fst q p) W).act =
       (baseChange p ((Over.map q).obj W)).act ≫ (pullbackRightPullbackFstIso q p W.hom).inv := by
@@ -692,11 +732,13 @@ section OfPullbackAlong
 
 variable {T : C} {q : T ⟶ S} {X : Over S'} {D : DescentDatum p X} {Y₀ : Over T}
 
-/-- A morphism of descent data after base change along `q : T ⟶ S` gives one before base change.
-If `f` is a morphism from the canonical descent datum on `Y₀ ×_T (T ×_S S')` to the base change
-`D.pullbackAlong q`, then `Y₀ ×_S S' ≅ Y₀ ×_T (T ×_S S')`, followed by `f` and the projection of
-`X ×_{S'} (T ×_S S')` to `X`, is a morphism of descent data relative to `p` from the canonical
-descent datum on `Y₀ ×_S S'`, with `Y₀` viewed over `S` through `q`, to `D`. -/
+/-- A morphism of descent data after base change along $`q : T \longrightarrow S` gives one before
+base change. If {lean}`f` is a morphism from the canonical descent datum on
+$`Y_0 \times_T (T \times_S S')` to the base change {lean}`D.pullbackAlong q`, then
+$`Y_0 \times_S S' \cong Y_0 \times_T (T \times_S S')`, followed by {lean}`f` and the projection of
+$`X \times_{S'} (T \times_S S')` to {lean}`X`, is a morphism of descent data relative to {lean}`p`
+from the canonical descent datum on $`Y_0 \times_S S'`, with {lean}`Y₀` viewed over {lean}`S`
+through {lean}`q`, to {lean}`D`. -/
 noncomputable def Hom.ofPullbackAlong
     (f : Hom (baseChange (pullback.fst q p) Y₀) (D.pullbackAlong q)) :
     Hom (baseChange p ((Over.map q).obj Y₀)) D where
@@ -720,7 +762,7 @@ noncomputable def Hom.ofPullbackAlong
       pullbackAlong_act_fst, ← key₂]
     simp only [Category.assoc]
 
-/-- The left component of the underlying morphism of `Hom.ofPullbackAlong f`. -/
+/-- The left component of the underlying morphism of {lean}`Hom.ofPullbackAlong f`. -/
 @[simp]
 theorem Hom.ofPullbackAlong_hom_left
     (f : Hom (baseChange (pullback.fst q p) Y₀) (D.pullbackAlong q)) :
@@ -735,21 +777,22 @@ section ArrowIso
 variable {T T' : C} {q : T' ⟶ T} (e : Arrow.mk p ≅ Arrow.mk q) {X Y : Over S'}
 
 /-- The comparison from the action space of a datum transported along
-`e : Arrow.mk p ≅ Arrow.mk q` to the original action space. On points it sends `(t, x)` to
-`(e⁻¹ t, x)`. -/
+{lean}`e : Arrow.mk p ≅ Arrow.mk q` to the original action space. On points it sends $`(t, x)` to
+$`(e^{-1} t, x)`. -/
 noncomputable def transportArrowActionComparison (X : Over S') :
     pullback q (((Over.map e.hom.left).obj X).hom ≫ q) ⟶ pullback p (X.hom ≫ p) :=
   pullback.map q (((Over.map e.hom.left).obj X).hom ≫ q) p (X.hom ≫ p) e.inv.left (𝟙 X.left)
     e.inv.right (Arrow.w_mk_right e.inv).symm (by simp)
 
-/-- The action-space comparison for transport moves the point of `T'` to `S'` along `e⁻¹`. -/
+/-- The action-space comparison for transport moves the point of {lean}`T'` to {lean}`S'` along
+$`e^{-1}`. -/
 @[reassoc (attr := simp)]
 theorem transportArrowActionComparison_fst (X : Over S') :
     transportArrowActionComparison e X ≫ pullback.fst p (X.hom ≫ p) =
       pullback.fst _ _ ≫ e.inv.left :=
   pullback.lift_fst _ _ _
 
-/-- The action-space comparison for transport preserves the point of `X`. -/
+/-- The action-space comparison for transport preserves the point of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem transportArrowActionComparison_snd (X : Over S') :
     transportArrowActionComparison e X ≫ pullback.snd p (X.hom ≫ p) = pullback.snd _ _ :=
@@ -765,9 +808,11 @@ instance isIso_transportArrowActionComparison (X : Over S') :
   unfold transportArrowActionComparison
   infer_instance
 
-/-- The transport of a descent datum along an isomorphism of arrows `e : Arrow.mk p ≅ Arrow.mk q`.
-If `D` acts on `X ⟶ S'` relative to `p : S' ⟶ S`, then `D.transportArrow e` acts on
-`X ⟶ S' ≅ T'` relative to `q : T' ⟶ T`, by `t · x = e⁻¹ t · x`. -/
+/-- The transport of a descent datum along an isomorphism of arrows
+{lean}`e : Arrow.mk p ≅ Arrow.mk q`. If {lean}`D` acts on $`X \longrightarrow S'` relative to
+$`p : S' \longrightarrow S`, then {lean}`D.transportArrow e` acts on
+$`X \longrightarrow S' \cong T'` relative to $`q : T' \longrightarrow T`, by
+$`t \cdot x = e^{-1} t \cdot x`. -/
 noncomputable def transportArrow (D : DescentDatum p X) :
     DescentDatum q ((Over.map e.hom.left).obj X) where
   act := transportArrowActionComparison e X ≫ D.act
@@ -787,8 +832,8 @@ noncomputable def transportArrow (D : DescentDatum p X) :
     simp only [← Category.assoc] at key ⊢
     convert key using 2 <;> refine pullback.hom_ext ?_ ?_ <;> simp
 
-/-- The transported action is the original action after moving the point of `T'` to `S'` along
-`e⁻¹`: `t · x = e⁻¹ t · x`. -/
+/-- The transported action is the original action after moving the point of {lean}`T'` to {lean}`S'`
+along $`e^{-1}`: $`t \cdot x = e^{-1} t \cdot x`. -/
 theorem transportArrow_act (D : DescentDatum p X) :
     (D.transportArrow e).act = transportArrowActionComparison e X ≫ D.act :=
   (rfl)
@@ -831,8 +876,8 @@ instance Hom.isIso_transportArrow_hom {D : DescentDatum p X} {E : DescentDatum p
   rw [Hom.transportArrow_hom]
   infer_instance
 
-/-- Transporting a descent datum along `e` and back along `e.symm` gives back the original datum:
-the identity of `X` is an isomorphism of descent data. -/
+/-- Transporting a descent datum along {lean}`e` and back along {lean}`e.symm` gives back the
+original datum: the identity of {lean}`X` is an isomorphism of descent data. -/
 noncomputable def transportArrowSymmHom (D : DescentDatum p X) :
     Hom ((D.transportArrow e).transportArrow e.symm) D where
   hom := (Over.isoMk (f := (Over.map e.symm.hom.left).obj ((Over.map e.hom.left).obj X)) (g := X)
@@ -844,21 +889,22 @@ noncomputable def transportArrowSymmHom (D : DescentDatum p X) :
     congr 1
     ext <;> simp [transportArrowActionComparison]
 
-/-- The left component of `transportArrowSymmHom` is the identity. -/
+/-- The left component of {name}`transportArrowSymmHom` is the identity. -/
 @[simp]
 theorem transportArrowSymmHom_hom_left (D : DescentDatum p X) :
     (transportArrowSymmHom e D).hom.left = 𝟙 X.left :=
   (rfl)
 
-/-- The round-trip comparison `transportArrowSymmHom` is an isomorphism of descent data. -/
+/-- The round-trip comparison {name}`transportArrowSymmHom` is an isomorphism of descent data. -/
 instance isIso_transportArrowSymmHom_hom (D : DescentDatum p X) :
     IsIso (transportArrowSymmHom e D).hom := by
   rw [transportArrowSymmHom]
   infer_instance
 
-/-- Transport along an isomorphism of arrows `e : Arrow.mk p ≅ Arrow.mk q` takes canonical descent
-data to canonical descent data: for `Y₀` over `S`, the base change of `Y₀ ⟶ S ≅ T` along `q` is
-isomorphic, as a descent datum, to the transport of the base change of `Y₀` along `p`. -/
+/-- Transport along an isomorphism of arrows {lean}`e : Arrow.mk p ≅ Arrow.mk q` takes canonical
+descent data to canonical descent data: for {lean}`Y₀` over {lean}`S`, the base change of
+$`Y_0 \longrightarrow S \cong T` along {lean}`q` is isomorphic, as a descent datum, to the transport
+of the base change of {lean}`Y₀` along {lean}`p`. -/
 noncomputable def baseChangeTransportArrowHom (Y₀ : Over S) :
     Hom (baseChange q ((Over.map e.hom.right).obj Y₀)) ((baseChange p Y₀).transportArrow e) where
   hom := (Over.isoMk (asIso (pullback.map (Y₀.hom ≫ e.hom.right) q Y₀.hom p (𝟙 Y₀.left)
@@ -867,7 +913,7 @@ noncomputable def baseChangeTransportArrowHom (Y₀ : Over S) :
     rw [transportArrow_act]
     refine pullback.hom_ext ?_ ?_ <;> simp [baseChange, transportArrowActionComparison]
 
-/-- The left component of `baseChangeTransportArrowHom` is the induced map of pullbacks. -/
+/-- The left component of {name}`baseChangeTransportArrowHom` is the induced map of pullbacks. -/
 @[simp]
 theorem baseChangeTransportArrowHom_hom_left (Y₀ : Over S) :
     (baseChangeTransportArrowHom e Y₀).hom.left =
@@ -875,16 +921,16 @@ theorem baseChangeTransportArrowHom_hom_left (Y₀ : Over S) :
         (by simp) (Arrow.w_mk_right e.inv).symm :=
   (rfl)
 
-/-- The comparison `baseChangeTransportArrowHom` is an isomorphism of descent data. -/
+/-- The comparison {name}`baseChangeTransportArrowHom` is an isomorphism of descent data. -/
 instance isIso_baseChangeTransportArrowHom_hom (Y₀ : Over S) :
     IsIso (baseChangeTransportArrowHom e Y₀).hom := by
   rw [baseChangeTransportArrowHom]
   infer_instance
 
-/-- **Effectivity is invariant under isomorphisms of arrows.** If the transport of `D` along
-`e : Arrow.mk p ≅ Arrow.mk q` is isomorphic to the canonical descent datum on the base change of
-`Y₀` along `q`, then `D` is isomorphic to the canonical descent datum on the base change of
-`Y₀ ⟶ T ≅ S` along `p`. -/
+/-- *Effectivity is invariant under isomorphisms of arrows.* If the transport of {lean}`D` along
+{lean}`e : Arrow.mk p ≅ Arrow.mk q` is isomorphic to the canonical descent datum on the base change
+of {lean}`Y₀` along {lean}`q`, then {lean}`D` is isomorphic to the canonical descent datum on the
+base change of $`Y_0 \longrightarrow T \cong S` along {lean}`p`. -/
 theorem exists_baseChange_hom_isIso_of_transportArrow (D : DescentDatum p X) {Y₀ : Over T}
     (f : Hom (baseChange q Y₀) (D.transportArrow e)) [IsIso f.hom] :
     ∃ g : Hom (baseChange p ((Over.map e.inv.right).obj Y₀)) D, IsIso g.hom :=
@@ -897,13 +943,14 @@ section OverBaseChange
 
 variable {X₀ : Over S} {Z : Over S'} {D : DescentDatum p Z} (f : Hom D (baseChange p X₀))
 
-/-- A morphism of descent data to a canonical descent datum lies over `S'`. -/
+/-- A morphism of descent data to a canonical descent datum lies over {lean}`S'`. -/
 @[reassoc (attr := simp)]
 theorem Hom.hom_left_snd : f.hom.left ≫ pullback.snd X₀.hom p = Z.hom :=
   Over.w f.hom
 
-/-- The comparison from the action space of `D.overBaseChange f` to the action space of `D`. On
-points it sends `((x₀, s), z)`, with `x₀` the image of `z` in `X₀`, to `(s, z)`. -/
+/-- The comparison from the action space of {lean}`D.overBaseChange f` to the action space of
+{lean}`D`. On points it sends $`((x_0, s), z)`, with $`x_0` the image of $`z` in {lean}`X₀`, to
+$`(s, z)`. -/
 noncomputable def overBaseChangeActionComparison :
     pullback (pullback.fst X₀.hom p) (f.hom.left ≫ pullback.fst X₀.hom p) ⟶
       pullback p (Z.hom ≫ p) :=
@@ -912,23 +959,25 @@ noncomputable def overBaseChangeActionComparison :
       ← f.hom_left_snd]
     simp [pullback.condition]
 
-/-- The comparison keeps the `S'`-coordinate of the point `(x₀, s)` of `X₀ ×_S S'`. -/
+/-- The comparison keeps the {lean}`S'`-coordinate of the point $`(x_0, s)` of $`X_0 \times_S S'`.
+-/
 @[reassoc (attr := simp)]
 theorem overBaseChangeActionComparison_fst :
     overBaseChangeActionComparison f ≫ pullback.fst p (Z.hom ≫ p) =
       pullback.fst _ _ ≫ pullback.snd X₀.hom p :=
   pullback.lift_fst _ _ _
 
-/-- The comparison keeps the point of `Z`. -/
+/-- The comparison keeps the point of {lean}`Z`. -/
 @[reassoc (attr := simp)]
 theorem overBaseChangeActionComparison_snd :
     overBaseChangeActionComparison f ≫ pullback.snd p (Z.hom ≫ p) = pullback.snd _ _ :=
   pullback.lift_snd _ _ _
 
-/-- A descent datum `D` relative to `p : S' ⟶ S`, together with a morphism `f` of descent data to
-the canonical descent datum on a base change `X₀ ×_S S'`, is a descent datum on `Z` over
-`X₀ ×_S S'` relative to the base change `X₀ ×_S S' ⟶ X₀` of `p`. A point `(x₀, s)` acts on a point
-`z` over `(x₀, s₀)` by `(x₀, s) · z = s · z`. -/
+/-- A descent datum {lean}`D` relative to $`p : S' \longrightarrow S`, together with a morphism
+{lean}`f` of descent data to the canonical descent datum on a base change $`X_0 \times_S S'`, is a
+descent datum on {lean}`Z` over $`X_0 \times_S S'` relative to the base change
+$`X_0 \times_S S' \longrightarrow X_0` of {lean}`p`. A point $`(x_0, s)` acts on a point $`z` over
+$`(x_0, s_0)` by $`(x_0, s) \cdot z = s \cdot z`. -/
 noncomputable def overBaseChange : DescentDatum (pullback.fst X₀.hom p) (Over.mk f.hom.left) where
   act := overBaseChangeActionComparison f ≫ D.act
   act_hom := by
@@ -959,17 +1008,18 @@ noncomputable def overBaseChange : DescentDatum (pullback.fst X₀.hom p) (Over.
     simp only [← Category.assoc] at key ⊢
     convert key using 2 <;> refine pullback.hom_ext ?_ ?_ <;> simp
 
-/-- The action of `D.overBaseChange f` is the action of `D` after forgetting the `X₀`-coordinate:
-`(x₀, s) · z = s · z`. -/
+/-- The action of {lean}`D.overBaseChange f` is the action of {lean}`D` after forgetting the
+{lean}`X₀`-coordinate: $`(x_0, s) \cdot z = s \cdot z`. -/
 theorem overBaseChange_act :
     (D.overBaseChange f).act = overBaseChangeActionComparison f ≫ D.act :=
   (rfl)
 
 variable {f}
 
-/-- A morphism of descent data from a canonical descent datum to `D.overBaseChange f`, relative to
-`X₀ ×_S S' ⟶ X₀`, gives a morphism of descent data from a canonical descent datum to `D`, relative
-to `p`: if `W` lies over `X₀`, then `W ×_{X₀} (X₀ ×_S S') = W ×_S S'`. -/
+/-- A morphism of descent data from a canonical descent datum to {lean}`D.overBaseChange f`,
+relative to $`X_0 \times_S S' \longrightarrow X_0`, gives a morphism of descent data from a
+canonical descent datum to {lean}`D`, relative to {lean}`p`: if {lean}`W` lies over {lean}`X₀`, then
+$`W \times_{X_0} (X_0 \times_S S') = W \times_S S'`. -/
 noncomputable def Hom.ofOverBaseChange {W : Over X₀.left}
     (h : Hom (baseChange (pullback.fst X₀.hom p) W) (D.overBaseChange f)) :
     Hom (baseChange p (Over.mk (W.hom ≫ X₀.hom))) D where
@@ -986,8 +1036,8 @@ noncomputable def Hom.ofOverBaseChange {W : Over X₀.left}
     congr 1
     refine pullback.hom_ext ?_ ?_ <;> simp [overMapActionComparison]
 
-/-- The underlying morphism of `Hom.ofOverBaseChange h` is that of `h`, through the identification
-`W ×_S S' = W ×_{X₀} (X₀ ×_S S')`. -/
+/-- The underlying morphism of {lean}`Hom.ofOverBaseChange h` is that of {lean}`h`, through the
+identification $`W \times_S S' = W \times_{X_0} (X_0 \times_S S')`. -/
 @[simp]
 theorem Hom.ofOverBaseChange_hom_left {W : Over X₀.left}
     (h : Hom (baseChange (pullback.fst X₀.hom p) W) (D.overBaseChange f)) :
@@ -995,7 +1045,7 @@ theorem Hom.ofOverBaseChange_hom_left {W : Over X₀.left}
       (pullbackRightPullbackFstIso X₀.hom p W.hom).inv ≫ h.hom.left :=
   (rfl)
 
-/-- `Hom.ofOverBaseChange` preserves isomorphisms of descent data. -/
+/-- {name}`Hom.ofOverBaseChange` preserves isomorphisms of descent data. -/
 instance Hom.isIso_ofOverBaseChange_hom {W : Over X₀.left}
     (h : Hom (baseChange (pullback.fst X₀.hom p) W) (D.overBaseChange f)) [IsIso h.hom] :
     IsIso (Hom.ofOverBaseChange h).hom := by
@@ -1004,8 +1054,8 @@ instance Hom.isIso_ofOverBaseChange_hom {W : Over X₀.left}
   rw [Over.forget_map, Hom.ofOverBaseChange_hom_left]
   infer_instance
 
-/-- The morphism `Hom.ofOverBaseChange h` lies over `X₀ ×_S S'`: followed by `f`, it is the base
-change of the structure morphism `W ⟶ X₀`. -/
+/-- The morphism {lean}`Hom.ofOverBaseChange h` lies over $`X_0 \times_S S'`: followed by {lean}`f`,
+it is the base change of the structure morphism $`W \longrightarrow X_0`. -/
 theorem Hom.comp_ofOverBaseChange {W : Over X₀.left}
     (h : Hom (baseChange (pullback.fst X₀.hom p) W) (D.overBaseChange f)) :
     f.comp (Hom.ofOverBaseChange h) =
@@ -1021,41 +1071,42 @@ section Map
 variable {D : Type*} [Category* D] [HasPullbacks D] (L : C ⥤ D)
   [PreservesLimitsOfShape WalkingCospan L] {X Y : Over S'}
 
-/-- Action-space comparison isomorphism for a pullback-preserving functor `L : C ⥤ D`. -/
+/-- Action-space comparison isomorphism for a pullback-preserving functor {lean}`L : C ⥤ D`. -/
 noncomputable def mapActionIso (p : S' ⟶ S) (X : Over S') :
     pullback (L.map p) (L.map X.hom ≫ L.map p) ≅ L.obj (pullback p (X.hom ≫ p)) :=
   (pullback.congrHom rfl (L.map_comp X.hom p)).symm ≪≫
     (PreservesPullback.iso L p (X.hom ≫ p)).symm
 
-/-- The action-space comparison for `L` commutes with the first projection. -/
+/-- The action-space comparison for {lean}`L` commutes with the first projection. -/
 @[reassoc (attr := simp)]
 theorem mapActionIso_hom_fst (p : S' ⟶ S) (X : Over S') :
     (mapActionIso L p X).hom ≫ L.map (pullback.fst p (X.hom ≫ p)) =
       pullback.fst (L.map p) (L.map X.hom ≫ L.map p) := by
   simp [mapActionIso]
 
-/-- The action-space comparison for `L` commutes with the second projection. -/
+/-- The action-space comparison for {lean}`L` commutes with the second projection. -/
 @[reassoc (attr := simp)]
 theorem mapActionIso_hom_snd (p : S' ⟶ S) (X : Over S') :
     (mapActionIso L p X).hom ≫ L.map (pullback.snd p (X.hom ≫ p)) =
       pullback.snd (L.map p) (L.map X.hom ≫ L.map p) := by
   simp [mapActionIso]
 
-/-- The inverse action-space comparison for `L` commutes with the first projection. -/
+/-- The inverse action-space comparison for {lean}`L` commutes with the first projection. -/
 @[reassoc (attr := simp)]
 theorem mapActionIso_inv_fst (p : S' ⟶ S) (X : Over S') :
     (mapActionIso L p X).inv ≫ pullback.fst (L.map p) (L.map X.hom ≫ L.map p) =
       L.map (pullback.fst p (X.hom ≫ p)) := by
   simp [mapActionIso]
 
-/-- The inverse action-space comparison for `L` commutes with the second projection. -/
+/-- The inverse action-space comparison for {lean}`L` commutes with the second projection. -/
 @[reassoc (attr := simp)]
 theorem mapActionIso_inv_snd (p : S' ⟶ S) (X : Over S') :
     (mapActionIso L p X).inv ≫ pullback.snd (L.map p) (L.map X.hom ≫ L.map p) =
       L.map (pullback.snd p (X.hom ≫ p)) := by
   simp [mapActionIso]
 
-/-- Naturality of `(mapActionIso L p _).inv` in morphisms `g : X ⟶ Y` over `S'`. -/
+/-- Naturality of {lean}`(mapActionIso L p _).inv` in morphisms $`g : X \longrightarrow Y` over
+{lean}`S'`. -/
 @[reassoc]
 theorem mapActionIso_inv_naturality (p : S' ⟶ S) (g : X ⟶ Y) :
     L.map (pullback.map p (X.hom ≫ p) p (Y.hom ≫ p) (𝟙 S') g.left (𝟙 S) (by simp) (by simp)) ≫
@@ -1068,7 +1119,8 @@ theorem mapActionIso_inv_naturality (p : S' ⟶ S) (g : X ⟶ Y) :
     · simp only [Category.assoc, mapActionIso_inv_fst, mapActionIso_inv_snd, ← L.map_comp]
       simp
 
-/-- Naturality of `(mapActionIso L p _).hom` in morphisms `g : X ⟶ Y` over `S'`. -/
+/-- Naturality of {lean}`(mapActionIso L p _).hom` in morphisms $`g : X \longrightarrow Y` over
+{lean}`S'`. -/
 @[reassoc]
 theorem mapActionIso_hom_naturality (p : S' ⟶ S) (g : X ⟶ Y) :
     pullback.map (L.map p) (L.map X.hom ≫ L.map p) (L.map p) (L.map Y.hom ≫ L.map p)
@@ -1081,7 +1133,7 @@ theorem mapActionIso_hom_naturality (p : S' ⟶ S) (g : X ⟶ Y) :
   rw [Category.assoc, Iso.hom_inv_id, Category.comp_id, Category.assoc, mapActionIso_inv_naturality,
     Iso.hom_inv_id_assoc]
 
-/-- Comparison isomorphism for the iterated pullback used in `DescentDatum.map`'s
+/-- Comparison isomorphism for the iterated pullback used in {forward}`DescentDatum.map`'s
 associativity check. -/
 private noncomputable def mapIteratedActionIso (p : S' ⟶ S) (X : Over S') :
     pullback (L.map p) (pullback.fst (L.map p) (L.map X.hom ≫ L.map p) ≫ L.map p) ≅
@@ -1142,7 +1194,7 @@ private lemma map_act_assoc_rhs (p : S' ⟶ S) (X : Over S') :
     · simp only [Category.assoc, mapActionIso_inv_fst, mapActionIso_inv_snd, ← L.map_comp]
       simp
 
-/-- Transport a descent datum along a pullback-preserving functor `L : C ⥤ D`. -/
+/-- Transport a descent datum along a pullback-preserving functor {lean}`L : C ⥤ D`. -/
 noncomputable def map (D₀ : DescentDatum p X) :
     DescentDatum (L.map p) (Over.mk (L.map X.hom)) where
   act := (mapActionIso L p X).hom ≫ L.map D₀.act
@@ -1164,13 +1216,13 @@ noncomputable def map (D₀ : DescentDatum p X) :
     simp only [Category.assoc, Iso.inv_hom_id_assoc, ← L.map_comp]
     exact congrArg ((mapIteratedActionIso L p X).hom ≫ L.map ·) D₀.act_assoc
 
-/-- The action of the transported descent datum `D₀.map L`. -/
+/-- The action of the transported descent datum {lean}`D₀.map L`. -/
 @[simp]
 theorem map_act (D₀ : DescentDatum p X) :
     (D₀.map L).act = (mapActionIso L p X).hom ≫ L.map D₀.act :=
   (rfl)
 
-/-- Transport a morphism of descent data along a pullback-preserving functor `L : C ⥤ D`. -/
+/-- Transport a morphism of descent data along a pullback-preserving functor {lean}`L : C ⥤ D`. -/
 noncomputable def Hom.map {D₀ : DescentDatum p X} {E₀ : DescentDatum p Y} (f : Hom D₀ E₀) :
     Hom (D₀.map L) (E₀.map L) where
   hom := Over.homMk (L.map f.hom.left) (by simp only [Over.mk_hom]; rw [← L.map_comp, Over.w])
@@ -1179,7 +1231,7 @@ noncomputable def Hom.map {D₀ : DescentDatum p X} {E₀ : DescentDatum p Y} (f
     rw [mapActionIso_hom_naturality_assoc, ← L.map_comp _ E₀.act, f.map_act,
       L.map_comp D₀.act f.hom.left, Category.assoc]
 
-/-- The underlying morphism of `f.map L` is `L.map f.hom.left`. -/
+/-- The underlying morphism of {lean}`f.map L` is {lean}`L.map f.hom.left`. -/
 @[simp]
 theorem Hom.map_hom_left {D₀ : DescentDatum p X} {E₀ : DescentDatum p Y} (f : Hom D₀ E₀) :
     (f.map L).hom.left = L.map f.hom.left :=
@@ -1199,7 +1251,7 @@ theorem Hom.map_comp {Z : Over S'} {D₀ : DescentDatum p X} {E₀ : DescentDatu
     (g.comp f).map L = (g.map L).comp (f.map L) :=
   Hom.ext (Over.OverMorphism.ext (by simp))
 
-/-- Reflect a morphism of descent data along a faithful pullback-preserving functor `L`. -/
+/-- Reflect a morphism of descent data along a faithful pullback-preserving functor {lean}`L`. -/
 def Hom.ofMap [L.Faithful] {D₀ : DescentDatum p X} {E₀ : DescentDatum p Y} (g : X ⟶ Y)
     (h : Hom (D₀.map L) (E₀.map L)) (hg : h.hom.left = L.map g.left) : Hom D₀ E₀ where
   hom := g
@@ -1211,14 +1263,14 @@ def Hom.ofMap [L.Faithful] {D₀ : DescentDatum p X} {E₀ : DescentDatum p Y} (
     rw [← L.map_comp, ← L.map_comp] at hact'
     exact hact'
 
-/-- The underlying morphism of `Hom.ofMap L g h hg` is `g`. -/
+/-- The underlying morphism of {lean}`Hom.ofMap L g h hg` is {lean}`g`. -/
 @[simp]
 theorem Hom.ofMap_hom [L.Faithful] {D₀ : DescentDatum p X} {E₀ : DescentDatum p Y} (g : X ⟶ Y)
     (h : Hom (D₀.map L) (E₀.map L)) (hg : h.hom.left = L.map g.left) :
     (Hom.ofMap L g h hg).hom = g :=
   (rfl)
 
-/-- Transporting a canonical base-change descent datum along a pullback-preserving functor `L`
+/-- Transporting a canonical base-change descent datum along a pullback-preserving functor {lean}`L`
 identifies with the canonical base-change descent datum of the image. -/
 noncomputable def baseChangeMapHom (p : S' ⟶ S) (X₀ : Over S) :
     Hom ((baseChange p X₀).map L) (baseChange (L.map p) (Over.mk (L.map X₀.hom))) where
@@ -1238,14 +1290,15 @@ noncomputable def baseChangeMapHom (p : S' ⟶ S) (X₀ : Over S) :
       simp only [Category.assoc, PreservesPullback.iso_hom_snd, pullback.lift_fst, Category.comp_id]
       rw [← L.map_comp (baseChange p X₀).act, baseChange_act_snd, mapActionIso_hom_fst]
 
-/-- The underlying morphism of `baseChangeMapHom L p X₀` is `PreservesPullback.iso L X₀.hom p`. -/
+/-- The underlying morphism of {lean}`baseChangeMapHom L p X₀` is
+{lean}`PreservesPullback.iso L X₀.hom p`. -/
 @[simp]
 theorem baseChangeMapHom_hom_left (p : S' ⟶ S) (X₀ : Over S) :
     (baseChangeMapHom L p X₀).hom.left = (PreservesPullback.iso L X₀.hom p).hom :=
   (rfl)
 
-/-- The canonical base-change comparison `baseChangeMapHom L p X₀` is an isomorphism of descent
-data. -/
+/-- The canonical base-change comparison {lean}`baseChangeMapHom L p X₀` is an isomorphism of
+descent data. -/
 instance isIso_baseChangeMapHom_hom (p : S' ⟶ S) (X₀ : Over S) :
     IsIso (baseChangeMapHom L p X₀).hom :=
   have : IsIso (baseChangeMapHom L p X₀).hom.left := by

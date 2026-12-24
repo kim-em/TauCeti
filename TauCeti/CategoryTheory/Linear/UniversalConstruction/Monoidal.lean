@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.CategoryTheory.Monoidal.Types.Coyoneda
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Tensor products of states
 
@@ -24,9 +26,9 @@ results and is not asserted here. No multiplicativity assumption on the evaluati
 needed for these maps or their coherence.
 
 The associativity comparison reuses Mathlib's lax monoidal structure on
-`CategoryTheory.coyoneda.obj (Opposite.op (𝟙_ C))`. The quotient construction follows the
+$`\operatorname{coyoneda}(\operatorname{op}(\mathbb{1}_C))`. The quotient construction follows the
 universal construction of Blanchet–Habegger–Masbaum–Vogel and its foam version in
-Goertz–Marino–Wedrich, *Monoidal 2-categories from foam evaluation*, Lemmas 3.18–3.19.
+Goertz–Marino–Wedrich, _Monoidal 2-categories from foam evaluation_, Lemmas 3.18–3.19.
 -/
 
 public section

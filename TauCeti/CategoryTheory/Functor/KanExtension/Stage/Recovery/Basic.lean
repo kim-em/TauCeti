@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.Basic
 public import TauCeti.CategoryTheory.NatTrans
 
+set_option doc.verso true
+
 /-!
 # Recovering a presheaf from restrictions to stages
 
@@ -15,7 +17,8 @@ When the stage functors present all objects and morphisms of a category, a presh
 is recovered by taking the colimit of the left Kan extensions of its restrictions.
 We express the stage comparisons by natural isomorphisms.
 
-This is the presheaf counterpart of [Stacks Project, Lemma 7.18.5](https://stacks.math.columbia.edu/tag/0EXJ).
+This is the presheaf counterpart of [Stacks Project, Lemma
+7.18.5](https://stacks.math.columbia.edu/tag/0EXJ).
 -/
 
 public noncomputable section

@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The componentwise braiding on a product of braided categories
 
-Mathlib's `CategoryTheory.MonoidalCategory.prodMonoidal` makes the product `C₁ × C₂` of monoidal
-categories monoidal componentwise. This file adds the componentwise braiding
-`β_ X Y = (β_ X.1 Y.1).prod (β_ X.2 Y.2)` when `C₁` and `C₂` are braided, and observes that it is
-a symmetry when `C₁` and `C₂` are symmetric. It also makes the section
-`CategoryTheory.Prod.sectL C₁ (𝟙_ C₂) : C₁ ⥤ C₁ × C₂`, `X ↦ (X, 𝟙_ C₂)`, a monoidal functor, which
-is braided when `C₁` and `C₂` are braided.
+Mathlib's {name}`CategoryTheory.MonoidalCategory.prodMonoidal` makes the product $`C_1 \times C_2`
+of monoidal categories monoidal componentwise. This file adds the componentwise braiding
+$`\beta_{X,Y} = \operatorname{prod}(\beta_{X_1,Y_1}, \beta_{X_2,Y_2})` when $`C_1` and $`C_2` are
+braided, and observes that it is a symmetry when $`C_1` and $`C_2` are symmetric. It also makes the
+section $`\operatorname{sectL}(C_1, \mathbb{1}_{C_2}) : C_1 \to C_1 \times C_2`,
+$`X \mapsto (X, \mathbb{1}_{C_2})`, a monoidal functor, which is braided when $`C_1` and $`C_2` are
+braided.
 
 ## Main definitions
 
-* `TauCeti.prodBraided`: the braided monoidal category `C₁ × C₂`.
-* `TauCeti.prodSymmetric`: the symmetric monoidal category `C₁ × C₂`.
-* `CategoryTheory.Prod.sectLMonoidal` and `CategoryTheory.Prod.sectLBraided`: the monoidal and
-  braided structures of the section `X ↦ (X, 𝟙_ C₂)`, whose tensorator is the left unitor of
-  `𝟙_ C₂` in the second factor.
+* {forward}`TauCeti.prodBraided`: the braided monoidal category $`C_1 \times C_2`.
+* {forward}`TauCeti.prodSymmetric`: the symmetric monoidal category $`C_1 \times C_2`.
+* {forward}`CategoryTheory.Prod.sectLMonoidal` and {forward}`CategoryTheory.Prod.sectLBraided`: the
+  monoidal and braided structures of the section $`X \mapsto (X, \mathbb{1}_{C_2})`, whose
+  tensorator is the left unitor of $`\mathbb{1}_{C_2}` in the second factor.
 -/
 
 public section
@@ -58,16 +62,17 @@ instance prodSymmetric [SymmetricCategory C₁] [SymmetricCategory C₂] :
 
 end TauCeti
 
-/-! ### The section `X ↦ (X, 𝟙_ C₂)` -/
+/-! ### The section $`X \mapsto (X, \mathbb{1}_{C_2})` -/
 
 namespace CategoryTheory.Prod
 
 variable (C₁ : Type u₁) [Category.{v₁} C₁] [MonoidalCategory C₁]
 variable (C₂ : Type u₂) [Category.{v₂} C₂] [MonoidalCategory C₂]
 
-/-- The section `C₁ ⥤ C₁ × C₂`, `X ↦ (X, 𝟙_ C₂)`, is a monoidal functor. Its unit morphism is the
-identity, and its tensorator `(X, 𝟙_ C₂) ⊗ (Y, 𝟙_ C₂) ⟶ (X ⊗ Y, 𝟙_ C₂)` is the identity in the
-first factor and the left unitor of `𝟙_ C₂` in the second. -/
+/-- The section {lean}`C₁ ⥤ C₁ × C₂`, $`X \mapsto (X, \mathbb{1}_{C_2})`, is a monoidal functor. Its
+unit morphism is the identity, and its tensorator
+$`(X, \mathbb{1}_{C_2}) \otimes (Y, \mathbb{1}_{C_2}) \to (X \otimes Y, \mathbb{1}_{C_2})` is the
+identity in the first factor and the left unitor of {lean}`𝟙_ C₂` in the second. -/
 instance sectLMonoidal : (Prod.sectL C₁ (𝟙_ C₂)).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
@@ -90,33 +95,33 @@ instance sectLMonoidal : (Prod.sectL C₁ (𝟙_ C₂)).Monoidal :=
             Category.id_comp]
           monoidal }
 
-/-- The unit morphism of the section `X ↦ (X, 𝟙_ C₂)` is the identity. -/
+/-- The unit morphism of the section $`X \mapsto (X, \mathbb{1}_{C_2})` is the identity. -/
 @[simp]
 lemma sectL_ε : ε (Prod.sectL C₁ (𝟙_ C₂)) = 𝟙 _ :=
   (rfl)
 
-/-- The tensorator of the section `X ↦ (X, 𝟙_ C₂)` is the identity in the first factor and the
-left unitor of `𝟙_ C₂` in the second. -/
+/-- The tensorator of the section $`X \mapsto (X, \mathbb{1}_{C_2})` is the identity in the first
+factor and the left unitor of {lean}`𝟙_ C₂` in the second. -/
 @[simp]
 lemma sectL_μ (X Y : C₁) :
     μ (Prod.sectL C₁ (𝟙_ C₂)) X Y = Prod.mkHom (𝟙 (X ⊗ Y)) (λ_ (𝟙_ C₂)).hom :=
   (rfl)
 
-/-- The inverse unit morphism of the section `X ↦ (X, 𝟙_ C₂)` is the identity. -/
+/-- The inverse unit morphism of the section $`X \mapsto (X, \mathbb{1}_{C_2})` is the identity. -/
 @[simp]
 lemma sectL_η : η (Prod.sectL C₁ (𝟙_ C₂)) = 𝟙 _ :=
   (rfl)
 
-/-- The inverse tensorator of the section `X ↦ (X, 𝟙_ C₂)` is the identity in the first factor
-and the inverse left unitor of `𝟙_ C₂` in the second. -/
+/-- The inverse tensorator of the section $`X \mapsto (X, \mathbb{1}_{C_2})` is the identity in the
+first factor and the inverse left unitor of {lean}`𝟙_ C₂` in the second. -/
 @[simp]
 lemma sectL_δ (X Y : C₁) :
     δ (Prod.sectL C₁ (𝟙_ C₂)) X Y = Prod.mkHom (𝟙 (X ⊗ Y)) (λ_ (𝟙_ C₂)).inv :=
   (rfl)
 
-/-- The section `C₁ ⥤ C₁ × C₂`, `X ↦ (X, 𝟙_ C₂)`, is a braided functor for the componentwise
-braiding (`TauCeti.prodBraided`): in the second factor this is the identity
-`β_ (𝟙_ C₂) (𝟙_ C₂) ≫ λ_ (𝟙_ C₂) = λ_ (𝟙_ C₂)`. -/
+/-- The section {lean}`C₁ ⥤ C₁ × C₂`, $`X \mapsto (X, \mathbb{1}_{C_2})`, is a braided functor for
+the componentwise braiding ({name}`TauCeti.prodBraided`): in the second factor this is the identity
+{lean}`(β_ (𝟙_ C₂) (𝟙_ C₂)).hom ≫ (λ_ (𝟙_ C₂)).hom = (λ_ (𝟙_ C₂)).hom`. -/
 instance sectLBraided [BraidedCategory C₁] [BraidedCategory C₂] :
     (Prod.sectL C₁ (𝟙_ C₂)).Braided where
   braided X Y := by

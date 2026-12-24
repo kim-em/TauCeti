@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Functor.KanExtension.Stage.Arrow.Weights
 public import TauCeti.CategoryTheory.Elements.CostructuredArrow
 
+set_option doc.verso true
+
 /-!
 # Comparing stage arrow weights to the limit
 

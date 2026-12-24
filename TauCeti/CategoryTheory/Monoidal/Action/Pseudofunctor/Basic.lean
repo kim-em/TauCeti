@@ -9,42 +9,56 @@ public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.SingleObj
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Monoidal.Action.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoid actions on categories as pseudofunctors
 
-A monoid `M` acts on a category `C` in the categorical sense when we are given a left action
-`MonoidalLeftAction (Discrete M) C` of the discrete monoidal category on `M`. Equivalently, such
-an action is a pseudofunctor `LocallyDiscrete (SingleObj M) ⥤ᵖ Cat` out of the one-object
-bicategory of `M` whose value at the unique object is `C`. This file constructs both directions
-of this comparison and shows that they are mutually inverse. It is the case of a discrete
+A monoid $`M` acts on a category $`C` in the categorical sense when we are given a left action
+$`\operatorname{MonoidalLeftAction}(\operatorname{Discrete}(M), C)` of the discrete monoidal
+category on $`M`. Equivalently, such an action is a pseudofunctor from
+$`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(M))` to $`\operatorname{Cat}` out of the
+one-object bicategory of $`M` whose value at the unique object is $`C`. This file constructs both
+directions of this comparison and shows that they are mutually inverse. It is the case of a discrete
 monoidal category of the comparison between actions and pseudofunctors listed as a TODO in
-`Mathlib.CategoryTheory.Monoidal.Action.Basic`.
+{module}`Mathlib.CategoryTheory.Monoidal.Action.Basic`.
 
-Composition order: in `SingleObj M` the composite `g ≫ h` is the product `h * g`, while a left
-action satisfies `T (h * g) ≅ T g ⋙ T h`. Thus the pseudofunctor sends `g` to the action
-functor `actionLeft C ⟨g⟩`, its unit comparison is `λₗ`, and its composition comparison at
-`g ≫ h` has components `αₗ ⟨h⟩ ⟨g⟩ X : (h * g) ⊙ₗ X ≅ h ⊙ₗ g ⊙ₗ X`. The coherence of the
-pseudofunctor is exactly the associativity and unit axioms of the action, and conversely.
+Composition order: in
+{forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`SingleObj M` the composite
+$`g \gg h` is the product $`h \cdot g`, while a left action satisfies
+$`T(h \cdot g) \cong T(g) \ggg T(h)`. Thus the pseudofunctor sends $`g` to the action functor
+{name}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionLeft` $`C` $`\langle g\rangle`, its
+unit comparison is $`\lambda_l`, and its composition comparison at $`g \gg h` has components
+$`\alpha_l \langle h\rangle \langle g\rangle X : (h \cdot g) \odot_l X \cong h \odot_l g \odot_l X`.
+The coherence of the pseudofunctor is exactly the associativity and unit axioms of the action, and
+conversely.
 
 ## Main declarations
 
-* `CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctor`: the pseudofunctor
-  `LocallyDiscrete (SingleObj M) ⥤ᵖ Cat` attached to an action of `Discrete M` on `C`;
-* `CategoryTheory.Pseudofunctor.monoidalLeftAction`: conversely, the action of `Discrete M` on
-  the value of a pseudofunctor `LocallyDiscrete (SingleObj M) ⥤ᵖ Cat` at the unique object,
-  whose associator and unitor are given by the composition and unit comparisons of the
-  pseudofunctor;
-* `CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalLeftAction_pseudofunctor`:
-  the action recovered from `pseudofunctor M C` is the original action, including its
-  associator and unitor;
-* `CategoryTheory.Pseudofunctor.pseudofunctor_monoidalLeftAction`: conversely, the pseudofunctor
-  recovered from `F.monoidalLeftAction` is `F`, including its unit and composition comparisons;
-* `CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctorEquiv`: the resulting
-  bijection between categories equipped with a left action of `Discrete M` and pseudofunctors
-  `LocallyDiscrete (SingleObj M) ⥤ᵖ Cat`;
-* `TauCeti.trivialAction M D`: the trivial action of `M` on a category `D`, as a pseudofunctor
-  with identity action functors and identity unit and composition comparisons.
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctor`: the pseudofunctor
+  from $`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(M))` to $`\operatorname{Cat}`
+  attached to an action of
+  {forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`Discrete M` on $`C`;
+* {forward}`CategoryTheory.Pseudofunctor.monoidalLeftAction`: conversely, the action of
+  {forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`Discrete M` on the value
+  of a pseudofunctor from $`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(M))` to
+  $`\operatorname{Cat}` at the unique object, whose associator and unitor are given by the
+  composition and unit comparisons of the pseudofunctor;
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalLeftAction_pseudofunctor`:
+  the action recovered from {name}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctor`
+  $`M` $`C` is the original action, including its associator and unitor;
+* {forward}`CategoryTheory.Pseudofunctor.pseudofunctor_monoidalLeftAction`: conversely, the
+  pseudofunctor recovered from {name}`CategoryTheory.Pseudofunctor.monoidalLeftAction` of $`F` is
+  $`F`, including its unit and composition comparisons;
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctorEquiv`: the resulting
+  bijection between categories equipped with a left action of
+  {forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`Discrete M` and
+  pseudofunctors from $`\operatorname{LocallyDiscrete}(\operatorname{SingleObj}(M))` to
+  $`\operatorname{Cat}`;
+* {forward}`TauCeti.trivialAction` $`M` $`D`: the trivial action of $`M` on a category $`D`, as a
+  pseudofunctor with identity action functors and identity unit and composition comparisons.
 -/
 
 @[expose] public section
@@ -61,10 +75,11 @@ section SingleObj
 
 variable (M : Type u) [Monoid M] (C : Type w) [Category.{v} C] [MonoidalLeftAction (Discrete M) C]
 
-/-- The pseudofunctor `LocallyDiscrete (SingleObj M) ⥤ᵖ Cat` attached to a left action of
-`Discrete M` on `C`. It sends the unique object to `C` and `g` to `actionLeft C ⟨g⟩`; its unit
-comparison is `λₗ` and its composition comparison at `g ≫ h` (that is, at `h * g`) has
-components `αₗ ⟨h⟩ ⟨g⟩`. -/
+/-- The pseudofunctor {lean}`LocallyDiscrete (SingleObj M) ⥤ᵖ Cat` attached to a left action of
+{lean}`Discrete M` on {lean}`C`. It sends the unique object to {lean}`C` and $`g` to
+{name}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionLeft` $`C` $`\langle g\rangle`; its
+unit comparison is $`\lambda_l` and its composition comparison at $`g \gg h` (that is, at
+$`h \cdot g`) has components $`\alpha_l \langle h\rangle \langle g\rangle`. -/
 @[simps! obj]
 def pseudofunctor : LocallyDiscrete (SingleObj M) ⥤ᵖ Cat.{v, w} :=
   LocallyDiscrete.mkPseudofunctor (fun _ ↦ Cat.of C)
@@ -151,10 +166,11 @@ namespace Pseudofunctor
 
 variable {M : Type u} [Monoid M] (F : LocallyDiscrete (SingleObj M) ⥤ᵖ Cat.{v, w})
 
-/-- The left action of `Discrete M` on the value of a pseudofunctor
-`F : LocallyDiscrete (SingleObj M) ⥤ᵖ Cat` at the unique object. The action functor of `c` is
-`F.map c`, the associator `αₗ c c'` has components those of `F.mapComp c' c`, and the unitor
-`λₗ` has components those of `F.mapId`. -/
+/-- The left action of {lean}`Discrete M` on the value of a pseudofunctor
+{lean}`F : LocallyDiscrete (SingleObj M) ⥤ᵖ Cat` at the unique object. The action functor of $`c` is
+{lean}`F.map` applied to $`c`, the associator $`\alpha_l c c'` has components those
+of {lean}`F.mapComp` applied to $`c'` and $`c`, and the unitor $`\lambda_l` has components
+those of {lean}`F.mapId`. -/
 @[simps!, instance_reducible]
 def monoidalLeftAction : MonoidalLeftAction (Discrete M) (F.obj ⟨SingleObj.star M⟩) where
   actionObj c X := (F.map (X := ⟨.star M⟩) (Y := ⟨.star M⟩) c).toFunctor.obj X
@@ -210,8 +226,8 @@ namespace MonoidalCategory.MonoidalLeftAction
 
 variable (M : Type u) [Monoid M] (C : Type w) [Category.{v} C]
 
-/-- The action of `Discrete M` recovered from the pseudofunctor `pseudofunctor M C` is the
-original action: the comparison transports the action functors, the associator and the unitor
+/-- The action of {lean}`Discrete M` recovered from the pseudofunctor {lean}`pseudofunctor M C` is
+the original action: the comparison transports the action functors, the associator and the unitor
 unchanged. -/
 theorem monoidalLeftAction_pseudofunctor [inst : MonoidalLeftAction (Discrete M) C] :
     (pseudofunctor M C).monoidalLeftAction = inst := by
@@ -238,8 +254,8 @@ namespace Pseudofunctor
 
 variable {M : Type u} [Monoid M]
 
-/-- The pseudofunctor recovered from the action `F.monoidalLeftAction` is `F` itself: the
-comparison transports the action functors, the unit comparison and the composition comparison
+/-- The pseudofunctor recovered from the action {lean}`F.monoidalLeftAction` is {lean}`F` itself:
+the comparison transports the action functors, the unit comparison and the composition comparison
 unchanged. -/
 theorem pseudofunctor_monoidalLeftAction (F : LocallyDiscrete (SingleObj M) ⥤ᵖ Cat.{v, w}) :
     letI := F.monoidalLeftAction
@@ -264,9 +280,11 @@ namespace MonoidalCategory.MonoidalLeftAction
 
 variable (M : Type u) [Monoid M]
 
-/-- Left actions of `Discrete M` on categories correspond bijectively to pseudofunctors
-`LocallyDiscrete (SingleObj M) ⥤ᵖ Cat`: an action on `C` is sent to `pseudofunctor M C`, and a
-pseudofunctor `F` to the action `F.monoidalLeftAction` on its value at the unique object. -/
+/-- Left actions of {lean}`Discrete M` on categories correspond bijectively to pseudofunctors
+{lean}`LocallyDiscrete (SingleObj M) ⥤ᵖ Cat`: an action on $`C` is sent to
+{name}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.pseudofunctor` $`M` $`C`, and a
+pseudofunctor $`F` to the action {name}`CategoryTheory.Pseudofunctor.monoidalLeftAction` of $`F` on
+its value at the unique object. -/
 @[simps]
 def pseudofunctorEquiv :
     (Σ C : Cat.{v, w}, MonoidalLeftAction (Discrete M) C) ≃
@@ -286,9 +304,9 @@ open CategoryTheory Bicategory
 
 variable (M : Type u) [Monoid M]
 
-/-- The trivial categorical action of a monoid `M` on a category `D`, as a pseudofunctor
-`LocallyDiscrete (SingleObj M) ⥤ᵖ Cat`: every element of `M` acts by the identity functor, and
-the unit and composition comparisons are identities. -/
+/-- The trivial categorical action of a monoid {lean}`M` on a category {lean}`D`, as a pseudofunctor
+{lean}`LocallyDiscrete (SingleObj M) ⥤ᵖ Cat`: every element of {lean}`M` acts by the identity
+functor, and the unit and composition comparisons are identities. -/
 -- This is reducible so that its value at the unique object is `D` at reducible transparency, for
 -- instance in the fibers of equivariant groupoid lifts of trivial actions, where `rw` and `simp`
 -- need the transport functors to be functors between the categories `D`, not only up to unfolding.

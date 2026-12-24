@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 public import Mathlib.CategoryTheory.Retract
 
+set_option doc.verso true
+
 /-!
 # Reflecting indecomposability through a functor
 
@@ -29,8 +31,8 @@ universe u v u' v'
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts C]
   {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D] [HasBinaryBiproducts D]
 
-/-- A functor preserving zero morphisms and binary biproducts reflects indecomposability at `X`
-if every retract of `X` whose image is zero is itself zero. -/
+/-- A functor preserving zero morphisms and binary biproducts reflects indecomposability at
+{lean}`X` if every retract of {lean}`X` whose image is zero is itself zero. -/
 theorem indecomposable_of_indecomposable_obj_of_reflects_isZero_retract (F : C ⥤ D)
     [PreservesZeroMorphisms F] [PreservesBinaryBiproducts F] {X : C}
     (hX : Indecomposable (F.obj X))

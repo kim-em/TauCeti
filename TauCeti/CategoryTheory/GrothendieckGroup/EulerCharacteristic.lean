@@ -13,91 +13,100 @@ public import TauCeti.CategoryTheory.GrothendieckGroup.Abelian
 import TauCeti.Algebra.Homology.EulerCharacteristic.ComplexShape
 import TauCeti.Algebra.Homology.ShortComplex.Abelian
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler characteristic of a bounded complex in abelian and exact `K₀`
+# The Euler characteristic of a bounded complex in abelian and exact $`K_0`
 
-For a cochain complex `K` over an abelian category `A` and an invariant `v` additive on short
+For a cochain complex $`K` over an abelian category $`A` and an invariant $`v` additive on short
 exact sequences, the alternating sum
 
-```text
+```
 ∑ n ∈ s, (-1)ⁿ v(Kⁿ)
 ```
 
-over a finite set `s` of degrees is the **Euler characteristic** of `K` relative to `v`. This file
-proves the **Euler–Poincaré theorem**: as soon as `K` is bounded and `s` contains every degree
-where `K` lives, this alternating sum equals the alternating sum formed from the cohomology
-objects of `K`. The argument is carried out for an arbitrary additive invariant, so it needs no
-smallness hypothesis on `A`; specializing it to the tautological invariant `X ↦ [X]` gives the
-statement in `TauCeti.AbelianK0 A`, which is the form the rest of the theory consumes.
+over a finite set $`s` of degrees is the *Euler characteristic* of $`K` relative to $`v`. This file
+proves the *Euler–Poincaré theorem*: as soon as $`K` is bounded and $`s` contains every degree where
+$`K` lives, this alternating sum equals the alternating sum formed from the cohomology objects of
+$`K`. The argument is carried out for an arbitrary additive invariant, so it needs no smallness
+hypothesis on $`A`; specializing it to the tautological invariant $`X \mapsto [X]` gives the
+statement in {name}`TauCeti.AbelianK0` $`A`, which is the form the rest of the theory consumes.
 
-The finiteness is carried by data, not inferred: the summation range is an explicit `Finset ℤ`.
-Nothing here is a `finsum`, so every value is a truncation to an explicitly given finite range of
-degrees, and what boundedness buys is that all large enough ranges give the same answer.
+The finiteness is carried by data, not inferred: the summation range is an explicit
+{lean}`Finset ℤ`. Nothing here is a {name}`finsum`, so every value is a truncation to an explicitly
+given finite range of degrees, and what boundedness buys is that all large enough ranges give the
+same answer.
 
-Which boundedness is needed depends on what is being summed. The alternating class of the *terms*,
+Which boundedness is needed depends on what is being summed. The alternating class of the _terms_,
 and with it Euler–Poincaré, needs the terms to vanish outside a finite range, which is Mathlib's
-`CochainComplex.IsStrictlyGE`/`CochainComplex.IsStrictlyLE`. The alternating class of the
-*cohomology* needs only the cohomology to vanish there, which is `IsGE`/`IsLE`; so a complex whose
-terms are nonzero in every degree, such as an unbounded resolution, still has a range-independent
-`homologyEulerChar`, while having no canonical `eulerChar`. A complex outside both regimes is
-assigned no canonical value rather than a junk one. The comparison with the totalized
-`HomologicalComplex.eulerChar` of Mathlib is left to the finite-dimensionality layer that gives it
-a `ℤ`-valued additive invariant.
+{name}`CochainComplex.IsStrictlyGE`/{name}`CochainComplex.IsStrictlyLE`. The alternating class of
+the _cohomology_ needs only the cohomology to vanish there, which is
+{name}`CochainComplex.IsGE`/{name}`CochainComplex.IsLE`; so a complex whose terms are nonzero in
+every degree, such as an unbounded resolution, still has a range-independent
+{forward (full := TauCeti.AbelianK0.homologyEulerChar)}`homologyEulerChar`, while having no
+canonical {forward (full := TauCeti.AbelianK0.eulerChar)}`eulerChar`. A complex outside both regimes
+is assigned no canonical value rather than a junk one. The comparison with the totalized
+{name}`HomologicalComplex.eulerChar` of Mathlib is left to the finite-dimensionality layer that
+gives it a $`\mathbb{Z}`-valued additive invariant.
 
-The same comparison holds in the exact `K₀` of an extension-closed full subcategory `P` of `A`,
+The same comparison holds in the exact $`K_0` of an extension-closed full subcategory $`P` of $`A`,
 with its induced exact structure, under explicit closure hypotheses on the complex: the boundaries
-`im dⁿ` and the cohomology objects of `K` must lie in `P`. The cocycles are then extensions of the
-cohomology by the boundaries, and the terms extensions of the boundaries by the cocycles, so both
-lie in `P` too, and every short exact sequence used by the argument is a conflation of the
-subcategory. The statement is at the level of the complex: no derived category of the
-subcategory is formed. The abelian Euler–Poincaré identity is obtained as a special case of the
-arbitrary-shape identity in `TauCeti.Algebra.Homology.EulerCharacteristic.ComplexShape`
-(`HomologicalComplex.sum_χ_smul_obj_X_eq_sum_χ_smul_obj_homology`), while the extension-closed
-(exact `K₀`) theorem runs on the telescoping engine
-`HomologicalComplex.sum_negOnePow_X_eq_sum_negOnePow_homology`, which needs of a function on
-objects only that it vanishes on zero objects and satisfies the degreewise homology relation.
+$`im d^n` and the cohomology objects of $`K` must lie in $`P`. The cocycles are then extensions of
+the cohomology by the boundaries, and the terms extensions of the boundaries by the cocycles, so
+both lie in $`P` too, and every short exact sequence used by the argument is a conflation of the
+subcategory. The statement is at the level of the complex: no derived category of the subcategory is
+formed. The abelian Euler–Poincaré identity is obtained as a special case of the arbitrary-shape
+identity in {module}`TauCeti.Algebra.Homology.EulerCharacteristic.ComplexShape`
+({name}`HomologicalComplex.sum_χ_smul_obj_X_eq_sum_χ_smul_obj_homology`), while the extension-closed
+(exact $`K_0`) theorem runs on the telescoping engine
+{forward}`HomologicalComplex.sum_negOnePow_X_eq_sum_negOnePow_homology`, which needs of a function
+on objects only that it vanishes on zero objects and satisfies the degreewise homology relation.
 
 ## Main definitions
 
-* `TauCeti.AbelianK0.eulerChar`: the alternating class `∑ n ∈ s, (-1)ⁿ [Kⁿ]` of the terms of a
-  cochain complex over a finite set of degrees.
-* `TauCeti.AbelianK0.homologyEulerChar`: the same alternating class formed from the cohomology
-  objects.
+* {forward}`TauCeti.AbelianK0.eulerChar`: the alternating class $`\sum_{n \in s} (-1)^n [K^n]` of
+  the terms of a cochain complex over a finite set of degrees.
+* {forward}`TauCeti.AbelianK0.homologyEulerChar`: the same alternating class formed from the
+  cohomology objects.
 
 ## Main results
 
-* `HomologicalComplex.sum_negOnePow_X_eq_sum_negOnePow_homology`: the telescoping argument for
-  any function on objects satisfying the degreewise homology relation, used for the extension-closed
-  (exact `K₀`) theorem.
-* `TauCeti.AbelianK0.AdditiveInvariant.obj_kernel_add_obj_kernel`: for a short complex `S` in an
-  abelian category, `v(ker S.g) + v(ker S.f) = v(S.homology) + v(S.X₁)`.
-* `TauCeti.AbelianK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_sum_negOnePow_obj_homology`:
-  **Euler–Poincaré**. A bounded complex has the same Euler characteristic computed from its terms
+* {forward}`HomologicalComplex.sum_negOnePow_X_eq_sum_negOnePow_homology`: the telescoping argument
+  for any function on objects satisfying the degreewise homology relation, used for the
+  extension-closed (exact $`K_0`) theorem.
+* {forward}`TauCeti.AbelianK0.AdditiveInvariant.obj_kernel_add_obj_kernel`: for a short complex $`S`
+  in an abelian category, $`v(\ker g) + v(\ker f) = v(\operatorname{homology}(S)) + v(X_1)`, where
+  $`f` and $`g` are the maps of $`S`.
+* {forward}`TauCeti.AbelianK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_sum_negOnePow_obj_homology`:
+  *Euler–Poincaré*. A bounded complex has the same Euler characteristic computed from its terms
   and from its cohomology, for every invariant additive on short exact sequences.
-* `TauCeti.AbelianK0.of_kernel_add_of_kernel` and
-  `TauCeti.AbelianK0.eulerChar_eq_homologyEulerChar`: the two statements above in abelian `K₀`.
-* `TauCeti.AbelianK0.of_kernel_add_of_kernel_of_exact`: for an exact sequence
-  `X₁ ⟶ X₂ ⟶ X₃`, `[ker S.g] + [ker S.f] = [X₁]` in abelian `K₀`.
-* `TauCeti.AbelianK0.homologyEulerChar_eq_homologyEulerChar`: the alternating class of the
+* {forward}`TauCeti.AbelianK0.of_kernel_add_of_kernel` and
+  {forward}`TauCeti.AbelianK0.eulerChar_eq_homologyEulerChar`: the two statements above in abelian
+  $`K_0`.
+* {forward}`TauCeti.AbelianK0.of_kernel_add_of_kernel_of_exact`: for an exact sequence
+  $`X_1 \longrightarrow X_2 \longrightarrow X_3`, $`[\ker g] + [\ker f] = [X_1]`, where $`f` and
+  $`g` are the maps of $`S` in abelian $`K_0`.
+* {forward}`TauCeti.AbelianK0.homologyEulerChar_eq_homologyEulerChar`: the alternating class of the
   cohomology does not depend on the summation range as soon as the cohomology is bounded; the
   terms of the complex need not be.
-* `TauCeti.AbelianK0.eulerChar_eq_of_quasiIso`: the Euler characteristic of a bounded complex
-  depends only on its image in the derived category.
-* `TauCeti.ExactStructure.IsExtensionClosed.prop_kernel_d` and
-  `TauCeti.ExactStructure.IsExtensionClosed.prop_X`: if the boundaries and the cohomology of a
-  complex lie in an extension-closed property, then so do its cocycles and its terms.
-* `TauCeti.ExactK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_sum_negOnePow_obj_homology` and
-  `TauCeti.ExactK0.sum_negOnePow_of_X_eq_sum_negOnePow_of_homology`: **Euler–Poincaré in an
-  extension-closed subcategory**, for an additive invariant of the subcategory and in its exact
-  `K₀`.
+* {forward}`TauCeti.AbelianK0.eulerChar_eq_of_quasiIso`: the Euler characteristic of a bounded
+  complex depends only on its image in the derived category.
+* {forward}`TauCeti.ExactStructure.IsExtensionClosed.prop_kernel_d` and
+  {forward}`TauCeti.ExactStructure.IsExtensionClosed.prop_X`: if the boundaries and the cohomology
+  of a complex lie in an extension-closed property, then so do its cocycles and its terms.
+* {forward}`TauCeti.ExactK0.AdditiveInvariant.sum_negOnePow_obj_X_eq_sum_negOnePow_obj_homology` and
+  {forward}`TauCeti.ExactK0.sum_negOnePow_of_X_eq_sum_negOnePow_of_homology`: *Euler–Poincaré in an
+  extension-closed subcategory*, for an additive invariant of the subcategory and in its exact
+  $`K_0`.
 
 ## References
 
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Sections 1.3 and 1.6, for the
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Sections 1.3 and 1.6, for the
   cycles/boundaries bookkeeping behind the Euler–Poincaré formula.
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Proposition 6.6, for the `K₀`-valued form of the alternating sum used here, and
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Proposition 6.6, for the $`K_0`-valued form of the alternating sum used here, and
   Proposition 7.5, for the Euler characteristic in an exact subcategory of an abelian category
   and its closure hypotheses.
 -/
@@ -118,9 +127,9 @@ namespace HomologicalComplex
 
 variable {G : Type*} [AddCommGroup G] (K : CochainComplex A ℤ) {w : A → G}
 
-/-- The running form of the Euler–Poincaré computation: over the degrees `a` to `b` of a complex
-that is strictly bounded below by `a`, the two alternating sums differ by the single correction
-term supplied by the cocycles in degree `b + 1`. -/
+/-- The running form of the Euler–Poincaré computation: over the degrees {lean}`a` to {lean}`b` of a
+complex that is strictly bounded below by {lean}`a`, the two alternating sums differ by the single
+correction term supplied by the cocycles in degree $`b + 1`. -/
 private theorem sum_negOnePow_Icc_aux (hzero : ∀ X : A, IsZero X → w X = 0)
     (hrel : ∀ i j k : ℤ, i + 1 = j → j + 1 = k →
       w (kernel (K.d j k)) + w (kernel (K.d i j)) = w (K.homology j) + w (K.X i))
@@ -161,16 +170,17 @@ private theorem sum_negOnePow_Icc_aux (hzero : ∀ X : A, IsZero X → w X = 0)
       simp only [smul_add, smul_sub, neg_smul]
       abel
 
-/-- **The Euler–Poincaré telescoping.** Let `w` be a function on the objects of an abelian
-category which vanishes on zero objects and satisfies, in every degree `j` of a cochain complex
-`K`, the homology relation `w(ker dʲ) + w(ker dⁱ) = w(Hʲ K) + w(Kⁱ)` for `i + 1 = j`. If `K` is
-strictly supported in degrees `a` to `b`, then over any finite range of degrees containing
-`[a, b]` the alternating sum of the values of `w` on the terms equals the alternating sum of its
-values on the cohomology objects.
+/-- *The Euler–Poincaré telescoping.* Let {lean}`w` be a function on the objects of an abelian
+category which vanishes on zero objects and satisfies, in every degree $`j` of a cochain complex
+{lean}`K`, the homology relation $`w(\ker d^j) + w(\ker d^i) = w(H^j K) + w(K^i)` for $`i + 1 = j`.
+If {lean}`K` is strictly supported in degrees {lean}`a` to {lean}`b`, then over any finite range of
+degrees containing $`[a, b]` the alternating sum of the values of {lean}`w` on the terms equals the
+alternating sum of its values on the cohomology objects.
 
-This engine drives the extension-closed Euler–Poincaré theorem below; the homology relation
-holds both for an invariant additive on all short exact sequences and for an invariant of an
-extension-closed subcategory when the boundaries and cohomology of `K` lie in that subcategory. -/
+This engine drives the extension-closed Euler–Poincaré theorem below; the homology relation holds
+both for an invariant additive on all short exact sequences and for an invariant of an
+extension-closed subcategory when the boundaries and cohomology of {lean}`K` lie in that
+subcategory. -/
 theorem sum_negOnePow_X_eq_sum_negOnePow_homology (hzero : ∀ X : A, IsZero X → w X = 0)
     (hrel : ∀ i j k : ℤ, i + 1 = j → j + 1 = k →
       w (kernel (K.d j k)) + w (kernel (K.d i j)) = w (K.homology j) + w (K.X i))
@@ -213,12 +223,15 @@ private theorem obj_eq_add_obj_cokernel {X Y : A} (i : X ⟶ Y) [Mono i] :
   v.map_shortExact ((ExactStructure.abelian_conflation _).mp
     (ExactStructure.abelian_conflation_of_mono i))
 
-/-- **The homology relation for an additive invariant.** For a short complex
-`S = (X₁ ⟶ X₂ ⟶ X₃)` in an abelian category and an invariant `v` additive on short exact
-sequences, `v(ker S.g) + v(ker S.f) = v(S.homology) + v(S.X₁)`.
+/-- *The homology relation for an additive invariant.* For a short complex
+$`S = (X_1 \longrightarrow X_2 \longrightarrow X_3)` in an abelian category and an invariant
+{lean}`v` additive on short exact sequences,
+$`v(\ker g) + v(\ker f) = v(\operatorname{homology}(S)) + v(X_1)`, where $`f` and $`g` are the maps
+of $`S`.
 
-Both sides count the boundaries `im S.f` once: the kernel of `S.g` is an extension of the homology
-by them, and `X₁` is an extension of them by the kernel of `S.f`. -/
+Both sides count the boundaries $`\operatorname{im} f` of $`S` once: the kernel of {lean}`S.g` is an
+extension of the homology by them, and $`X_1` is an extension of them by the kernel of {lean}`S.f`.
+-/
 theorem obj_kernel_add_obj_kernel (S : ShortComplex A) :
     v.obj (kernel S.g) + v.obj (kernel S.f) = v.obj S.homology + v.obj S.X₁ := by
   have h1 : v.obj (kernel S.g)
@@ -242,10 +255,10 @@ section CochainComplex
 
 variable (K : CochainComplex A ℤ)
 
-/-- **The degreewise homology relation for a cochain complex.** For consecutive degrees
-`i + 1 = j` and `j + 1 = k`, the values of an additive invariant on the two cocycle objects around
-degree `j` differ from its value on the cohomology at `j` by its value on the term in degree
-`i`. -/
+/-- *The degreewise homology relation for a cochain complex.* For consecutive degrees $`i + 1 = j`
+and $`j + 1 = k`, the values of an additive invariant on the two cocycle objects around degree
+{lean}`j` differ from its value on the cohomology at {lean}`j` by its value on the term in degree
+{lean}`i`. -/
 theorem obj_kernel_d_add_obj_kernel_d (i j k : ℤ) (hij : i + 1 = j) (hjk : j + 1 = k) :
     v.obj (kernel (K.d j k)) + v.obj (kernel (K.d i j))
       = v.obj (K.homology j) + v.obj (K.X i) := by
@@ -262,10 +275,10 @@ theorem obj_kernel_d_eq_obj_homology (a : ℤ) [K.IsStrictlyGE a] :
   rw [v.obj_eq_zero_of_isZero (isZero_kernel_of_isZero _ hX), v.obj_eq_zero_of_isZero hX] at h
   simpa using h
 
-/-- **The Euler–Poincaré theorem for an additive invariant.** For a cochain complex that is
-strictly supported in degrees `a` to `b`, any finite range of degrees containing `[a, b]`, and any
-invariant additive on short exact sequences, the alternating sum of the values on the terms equals
-the alternating sum of the values on the cohomology objects. -/
+/-- *The Euler–Poincaré theorem for an additive invariant.* For a cochain complex that is strictly
+supported in degrees {lean}`a` to {lean}`b`, any finite range of degrees containing $`[a, b]`, and
+any invariant additive on short exact sequences, the alternating sum of the values on the terms
+equals the alternating sum of the values on the cohomology objects. -/
 theorem sum_negOnePow_obj_X_eq_sum_negOnePow_obj_homology (a b : ℤ) [K.IsStrictlyGE a]
     [K.IsStrictlyLE b] {s : Finset ℤ} (hs : Finset.Icc a b ⊆ s) :
     ∑ n ∈ s, ((n.negOnePow : ℤ)) • v.obj (K.X n)
@@ -280,22 +293,24 @@ end AdditiveInvariant
 
 variable [EssentiallySmall.{w} A]
 
-/-- The tautological additive invariant `X ↦ [X]` with values in abelian `K₀`, along which the
-general Euler–Poincaré statements specialize to their `K₀` forms. -/
+/-- The tautological additive invariant $`X \mapsto [X]` with values in abelian $`K_0`, along which
+the general Euler–Poincaré statements specialize to their $`K_0` forms. -/
 private noncomputable def ofInvariant : AdditiveInvariant A (AbelianK0 A) :=
   lift.symm (AddMonoidHom.id (AbelianK0 A))
 
 @[simp] private lemma ofInvariant_obj (X : A) : (ofInvariant (A := A)).obj X = of X := by
   simp [ofInvariant]
 
-/-- **The homology relation in abelian `K₀`.** For a short complex `S = (X₁ ⟶ X₂ ⟶ X₃)` in an
-abelian category, `[ker S.g] + [ker S.f] = [S.homology] + [S.X₁]`. -/
+/-- *The homology relation in abelian $`K_0`.* For a short complex
+$`S = (X_1 \longrightarrow X_2 \longrightarrow X_3)` in an abelian category,
+$`[\ker g] + [\ker f] = [\operatorname{homology}(S)] + [X_1]`, where $`f` and $`g` are the maps of
+$`S`. -/
 theorem of_kernel_add_of_kernel (S : ShortComplex A) :
     (of (kernel S.g) : AbelianK0 A) + of (kernel S.f) = of S.homology + of S.X₁ := by
   simpa using AdditiveInvariant.obj_kernel_add_obj_kernel ofInvariant S
 
-/-- In an exact sequence `X₁ ⟶ X₂ ⟶ X₃`, the class of `X₁` is the sum of the classes of the two
-kernels. -/
+/-- In an exact sequence $`X_1 \longrightarrow X_2 \longrightarrow X_3`, the class of $`X_1` is the
+sum of the classes of the two kernels. -/
 theorem of_kernel_add_of_kernel_of_exact {S : ShortComplex A} (hS : S.Exact) :
     (of (kernel S.g) : AbelianK0 A) + of (kernel S.f) = of S.X₁ := by
   rw [of_kernel_add_of_kernel, of_eq_zero_of_isZero (S.exact_iff_isZero_homology.1 hS), zero_add]
@@ -304,15 +319,15 @@ section CochainComplex
 
 variable (K : CochainComplex A ℤ)
 
-/-- The alternating class `∑ n ∈ s, (-1)ⁿ [Kⁿ]` of the terms of a cochain complex over a finite
-set `s` of degrees. The set of degrees is data: the value is the truncation of the alternating sum
-to `s`, and `TauCeti.AbelianK0.eulerChar_eq_eulerChar` shows that it stops depending on `s` once
-`s` contains the support of a bounded complex. -/
+/-- The alternating class $`\sum_{n \in s} (-1)^n [K^n]` of the terms of a cochain complex over a
+finite set {lean}`s` of degrees. The set of degrees is data: the value is the truncation of the
+alternating sum to {lean}`s`, and {forward}`TauCeti.AbelianK0.eulerChar_eq_eulerChar` shows that it
+stops depending on {lean}`s` once {lean}`s` contains the support of a bounded complex. -/
 noncomputable def eulerChar (s : Finset ℤ) : AbelianK0 A :=
   ∑ n ∈ s, ((n.negOnePow : ℤ)) • of (K.X n)
 
-/-- The alternating class `∑ n ∈ s, (-1)ⁿ [Hⁿ K]` of the cohomology of a cochain complex over a
-finite set `s` of degrees. -/
+/-- The alternating class $`\sum_{n \in s} (-1)^n [H^n K]` of the cohomology of a cochain complex
+over a finite set {lean}`s` of degrees. -/
 noncomputable def homologyEulerChar (s : Finset ℤ) : AbelianK0 A :=
   ∑ n ∈ s, ((n.negOnePow : ℤ)) • of (K.homology n)
 
@@ -336,9 +351,9 @@ variable (a b : ℤ) [K.IsGE a] [K.IsLE b]
 /-- Enlarging the range of degrees beyond the support of the cohomology does not change the
 alternating class of that cohomology.
 
-Only the cohomology has to be bounded: `K.IsGE a` and `K.IsLE b` say that the cohomology of `K`
-vanishes outside `[a, b]`. The terms `K.X n` may be nonzero in every degree, as they are for an
-unbounded resolution. -/
+Only the cohomology has to be bounded: {lean}`K.IsGE a` and {lean}`K.IsLE b` say that the cohomology
+of {lean}`K` vanishes outside $`[a, b]`. The terms {lean}`K.X` $`n` may be nonzero in every degree,
+as they are for an unbounded resolution. -/
 theorem homologyEulerChar_eq_homologyEulerChar_Icc {s : Finset ℤ} (hs : Finset.Icc a b ⊆ s) :
     homologyEulerChar K s = homologyEulerChar K (Finset.Icc a b) :=
   (Finset.sum_subset hs fun x _ hx => by
@@ -372,8 +387,8 @@ theorem eulerChar_eq_eulerChar {s t : Finset ℤ} (hs : Finset.Icc a b ⊆ s)
     (ht : Finset.Icc a b ⊆ t) : eulerChar K s = eulerChar K t := by
   rw [eulerChar_eq_eulerChar_Icc K a b hs, eulerChar_eq_eulerChar_Icc K a b ht]
 
-/-- **The Euler–Poincaré theorem in abelian `K₀`.** For a cochain complex that is strictly
-supported in degrees `a` to `b`, and any finite range of degrees containing `[a, b]`, the
+/-- *The Euler–Poincaré theorem in abelian $`K_0`.* For a cochain complex that is strictly supported
+in degrees {lean}`a` to {lean}`b`, and any finite range of degrees containing $`[a, b]`, the
 alternating sum of the classes of the terms equals the alternating sum of the classes of the
 cohomology objects. -/
 theorem eulerChar_eq_homologyEulerChar {s : Finset ℤ} (hs : Finset.Icc a b ⊆ s) :
@@ -405,7 +420,7 @@ theorem homologyEulerChar_eq_of_quasiIso (s : Finset ℤ) :
     rw [of_congr (asIso (HomologicalComplex.homologyMap f n))]
 
 include f in
-/-- **The Euler characteristic is a quasi-isomorphism invariant.** Two bounded complexes joined by
+/-- *The Euler characteristic is a quasi-isomorphism invariant.* Two bounded complexes joined by
 a quasi-isomorphism have the same alternating class of terms, over any finite range of degrees
 containing both supports; this is what makes the Euler characteristic a function of the image of
 the complex in the derived category. -/
@@ -427,8 +442,8 @@ variable {P : ObjectProperty A} [P.ContainsZero]
   (hP : (ExactStructure.abelian A).IsExtensionClosed P) {K : CochainComplex A ℤ}
 
 include hP in
-/-- The cocycles are an extension of the cohomology by the boundaries, so they lie in `P` as soon
-as the boundaries and the cohomology do. -/
+/-- The cocycles are an extension of the cohomology by the boundaries, so they lie in {lean}`P` as
+soon as the boundaries and the cohomology do. -/
 private lemma prop_kernel_d_of_rel {i j k : ℤ} (hij : i + 1 = j) (hjk : j + 1 = k)
     (hB : P (Abelian.image (K.d i j))) (hH : P (K.homology j)) : P (kernel (K.d j k)) :=
   have := hP.isClosedUnderIsomorphisms
@@ -438,8 +453,8 @@ private lemma prop_kernel_d_of_rel {i j k : ℤ} (hij : i + 1 = j) (hjk : j + 1 
         ((ComplexShape.up ℤ).next_eq' hjk)).symm).symm hH)
 
 include hP in
-/-- If the boundaries `im dⁿ` and the cohomology objects of a cochain complex lie in an
-extension-closed property, then so do its cocycles `ker dⁿ`, which are extensions of the
+/-- If the boundaries $`im d^n` and the cohomology objects of a cochain complex lie in an
+extension-closed property, then so do its cocycles $`\ker d^n`, which are extensions of the
 cohomology by the boundaries. -/
 theorem prop_kernel_d (hB : ∀ n, P (Abelian.image (K.d n (n + 1))))
     (hH : ∀ n, P (K.homology n)) (n : ℤ) : P (kernel (K.d n (n + 1))) := by
@@ -448,9 +463,9 @@ theorem prop_kernel_d (hB : ∀ n, P (Abelian.image (K.d n (n + 1))))
   exact hP.prop_kernel_d_of_rel (by omega) rfl hB' (hH n)
 
 include hP in
-/-- If the boundaries `im dⁿ` and the cohomology objects of a cochain complex lie in an
-extension-closed property, then so do its terms: `Kⁿ` is an extension of the boundaries
-`im dⁿ` by the cocycles `ker dⁿ`. -/
+/-- If the boundaries $`im d^n` and the cohomology objects of a cochain complex lie in an
+extension-closed property, then so do its terms: $`K^n` is an extension of the boundaries
+$`im d^n` by the cocycles $`\ker d^n`. -/
 theorem prop_X (hB : ∀ n, P (Abelian.image (K.d n (n + 1))))
     (hH : ∀ n, P (K.homology n)) (n : ℤ) : P (K.X n) :=
   have := hP.isClosedUnderIsomorphisms
@@ -472,7 +487,7 @@ variable {G : Type*} [AddCommGroup G]
 
 open Classical in
 /-- The values of an additive invariant of the subcategory, extended by zero to the objects of
-`A` outside `P`. Only its values on objects of `P` are ever used. -/
+{lean}`A` outside {lean}`P`. Only its values on objects of {lean}`P` are ever used. -/
 private noncomputable def extend (X : A) : G :=
   if h : P X then v.obj ⟨X, h⟩ else 0
 
@@ -490,8 +505,8 @@ private lemma extend_congr {X Y : A} (e : X ≅ Y) (h : P X) : extend v X = exte
   rw [extend_of v h, extend_of v (P.prop_of_iso e h)]
   exact v.map_iso (P.isoMk e)
 
-/-- The extended invariant is additive on the short exact sequences of `A` whose outer terms lie
-in `P`; the middle term then lies in `P` by extension closure. -/
+/-- The extended invariant is additive on the short exact sequences of {lean}`A` whose outer terms
+lie in {lean}`P`; the middle term then lies in {lean}`P` by extension closure. -/
 private lemma extend_X₂ {S : ShortComplex A} (hS : S.ShortExact) (h₁ : P S.X₁) (h₃ : P S.X₃) :
     extend v S.X₂ = extend v S.X₁ + extend v S.X₃ := by
   have h₂ := hP.prop_X₂ ((ExactStructure.abelian_conflation S).mpr hS) h₁ h₃
@@ -507,9 +522,10 @@ private lemma extend_X₂ {S : ShortComplex A} (hS : S.ShortExact) (h₁ : P S.X
 
 variable {K : CochainComplex A ℤ}
 
-/-- The homology relation `[ker dʲ] + [ker dⁱ] = [Hʲ K] + [Kⁱ]` for an invariant of the
-subcategory, from the two short exact sequences `ker dⁱ ↪ Kⁱ ↠ im dⁱ` and
-`im dⁱ ↪ ker dʲ ↠ Hʲ K`, whose terms all lie in `P`. -/
+/-- The homology relation $`[\ker d^j] + [\ker d^i] = [H^j K] + [K^i]` for an invariant of the
+subcategory, from the two short exact sequences
+$`\ker d^i \hookrightarrow K^i \twoheadrightarrow im d^i` and
+$`im d^i \hookrightarrow \ker d^j \twoheadrightarrow H^j K`, whose terms all lie in {lean}`P`. -/
 private lemma extend_kernel_d_add_extend_kernel_d (hB : ∀ n, P (Abelian.image (K.d n (n + 1))))
     (hH : ∀ n, P (K.homology n)) (i j k : ℤ) (hij : i + 1 = j) (hjk : j + 1 = k) :
     extend v (kernel (K.d j k)) + extend v (kernel (K.d i j))
@@ -540,14 +556,14 @@ private lemma extend_kernel_d_add_extend_kernel_d (hB : ∀ n, P (Abelian.image 
     ← extend_congr v ((Abelian.kernelFactorThruImage (K.d i (i + 1))).symm) hZ]
   abel
 
-/-- **The Euler–Poincaré theorem in an extension-closed subcategory.** Let `P` be an
-extension-closed full subcategory of an abelian category `A` with its induced exact structure,
-and let `K` be a cochain complex strictly supported in degrees `a` to `b` whose boundaries
-`im dⁿ` and cohomology objects lie in `P`; its cocycles and terms then lie in `P` as well
-(`TauCeti.ExactStructure.IsExtensionClosed.prop_X`). For any invariant of the subcategory
-additive on its conflations and any finite range of degrees containing `[a, b]`, the alternating
-sum of the values on the terms equals the alternating sum of the values on the cohomology
-objects. -/
+/-- *The Euler–Poincaré theorem in an extension-closed subcategory.* Let {lean}`P` be an
+extension-closed full subcategory of an abelian category {lean}`A` with its induced exact structure,
+and let {lean}`K` be a cochain complex strictly supported in degrees {lean}`a` to {lean}`b` whose
+boundaries $`im d^n` and cohomology objects lie in {lean}`P`; its cocycles and terms then lie in
+{lean}`P` as well ({name}`TauCeti.ExactStructure.IsExtensionClosed.prop_X`). For any invariant of
+the subcategory additive on its conflations and any finite range of degrees containing $`[a, b]`,
+the alternating sum of the values on the terms equals the alternating sum of the values on the
+cohomology objects. -/
 theorem sum_negOnePow_obj_X_eq_sum_negOnePow_obj_homology
     (hB : ∀ n, P (Abelian.image (K.d n (n + 1)))) (hH : ∀ n, P (K.homology n))
     (a b : ℤ) [K.IsStrictlyGE a] [K.IsStrictlyLE b] {s : Finset ℤ} (hs : Finset.Icc a b ⊆ s) :
@@ -560,19 +576,19 @@ theorem sum_negOnePow_obj_X_eq_sum_negOnePow_obj_homology
 end AdditiveInvariant
 
 variable (hP) in
-/-- **The Euler–Poincaré theorem in exact `K₀` of an extension-closed subcategory.** Let `P` be
-an extension-closed full subcategory of an abelian category `A`, with its induced exact
-structure, and let `K` be a cochain complex strictly supported in degrees `a` to `b` whose
-boundaries `im dⁿ` and cohomology objects lie in `P`, so that its terms do too. Then over any
-finite range of degrees containing `[a, b]`,
+/-- *The Euler–Poincaré theorem in exact $`K_0` of an extension-closed subcategory.* Let {lean}`P`
+be an extension-closed full subcategory of an abelian category {lean}`A`, with its induced exact
+structure, and let {lean}`K` be a cochain complex strictly supported in degrees {lean}`a` to
+{lean}`b` whose boundaries $`im d^n` and cohomology objects lie in {lean}`P`, so that its terms do
+too. Then over any finite range of degrees containing $`[a, b]`,
 
-```text
+```
 ∑ n, (-1)ⁿ [Kⁿ] = ∑ n, (-1)ⁿ [Hⁿ K]
 ```
 
-in the exact `K₀` of the subcategory. This is the analogue of
-`TauCeti.AbelianK0.eulerChar_eq_homologyEulerChar` for the subcategory; the comparison stays at
-the level of the complex, and no derived category of the subcategory is involved. -/
+in the exact $`K_0` of the subcategory. This is the analogue of
+{name}`TauCeti.AbelianK0.eulerChar_eq_homologyEulerChar` for the subcategory; the comparison stays
+at the level of the complex, and no derived category of the subcategory is involved. -/
 theorem sum_negOnePow_of_X_eq_sum_negOnePow_of_homology [EssentiallySmall.{w} P.FullSubcategory]
     (K : CochainComplex A ℤ) (hB : ∀ n, P (Abelian.image (K.d n (n + 1))))
     (hH : ∀ n, P (K.homology n))

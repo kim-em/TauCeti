@@ -7,24 +7,35 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+
 /-!
 # Initiality of base change in a Grothendieck construction
 
-For `C : D ⥤ Cat` and `G : D' ⥤ D`, Mathlib's `Grothendieck.pre C G` compares the
-Grothendieck construction of `G ⋙ C` with that of `C`, and Mathlib proves that it is final
-whenever `G` is final (`Grothendieck.final_pre`). The Grothendieck construction is covariant
-in its fibers, so the initial counterpart needs a condition on the fibers as well: `pre C G` is
-initial when `G` is initial and every transition functor `C.map f` out of an object
-`G.obj d'` is initial.
+For $`C \colon D \to \mathbf{Cat}` and $`G \colon D' \to D`, Mathlib's
+{name (full := CategoryTheory.Grothendieck.pre)}`Grothendieck.pre` applied to $`C` and $`G` compares
+the Grothendieck construction of $`G \ggg C` with that of $`C`, and Mathlib proves that it is final
+whenever $`G` is final
+({name (full := CategoryTheory.Grothendieck.final_pre)}`Grothendieck.final_pre`). The Grothendieck
+construction is covariant in its fibers, so the initial counterpart needs a condition on the fibers
+as well: $`\operatorname{pre}(C, G)` is initial when $`G` is initial and every transition functor
+{name (full := CategoryTheory.Functor.map)}`map` of $`C` at $`f` (written C.map f) out of an object
+{name (full := CategoryTheory.Functor.obj)}`obj` of $`G` at $`d'` (written G.obj d') is initial.
 
-Restricting a diagram on the total category along `pre C G` is therefore an instance of
-Mathlib's `Functor.Initial.limitIso`. A costructured arrow from `pre C G` to `⟨d, x⟩` consists
-of a costructured arrow `f : G.obj d' ⟶ d` together with a costructured arrow to `x` for
-`C.map f`, and the connected fibers over `CostructuredArrow G d` are linked along its arrows.
+Restricting a diagram on the total category along $`\operatorname{pre}(C, G)` is therefore an
+instance of Mathlib's
+{name (full := CategoryTheory.Functor.Initial.limitIso)}`Functor.Initial.limitIso`. A costructured
+arrow from $`\operatorname{pre}(C, G)` to $`\langle d, x\rangle` consists of a costructured arrow
+$`f : G(d') \to d` together with a costructured arrow to $`x` for
+{name (full := CategoryTheory.Functor.map)}`map` of $`C` at $`f` (written C.map f), and the
+connected fibers over $`\operatorname{CostructuredArrow}(G, d)` are linked along its arrows.
 
-Adapted from `Mei/CategoryTheory/Limits/Final.lean` in
+Adapted from [Mei/CategoryTheory/Limits/Final.lean][Final] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`97304cc1bd51a202db1a705709fb4763f61e190a` (Apache 2.0).
+[97304cc1bd51a202db1a705709fb4763f61e190a][Mei-97304cc] (Apache 2.0).
+
+[Final]: https://github.com/yuma-mizuno-lean/Mei/blob/97304cc1bd51a202db1a705709fb4763f61e190a/Mei/CategoryTheory/Limits/Final.lean
+[Mei-97304cc]: https://github.com/yuma-mizuno-lean/Mei/tree/97304cc1bd51a202db1a705709fb4763f61e190a
 -/
 
 public section
@@ -40,7 +51,8 @@ section InitialPre
 
 variable {d : D} {x : C.obj d}
 
-/-- The costructured arrow to `⟨d, x⟩` with base component `a` and fiber component `b`. -/
+/-- The costructured arrow to $`\langle d, x\rangle` with base component {lean}`a` and fiber
+component {lean}`b`. -/
 private abbrev preArrow (a : CostructuredArrow G d)
     (b : CostructuredArrow (C.map a.hom).toFunctor x) :
     CostructuredArrow (pre C G) ⟨d, x⟩ :=
@@ -67,7 +79,7 @@ private lemma preArrow_hom_ext {a a' : CostructuredArrow G d}
     erw [eqToHom_trans_assoc]
     exact w
 
-/-- Fiber components over a fixed base component map to costructured arrows on `pre C G`. -/
+/-- Fiber components over a fixed base component map to costructured arrows on {lean}`pre C G`. -/
 private def preFiberPrefunctor (a : CostructuredArrow G d) :
     CostructuredArrow (C.map a.hom).toFunctor x ⥤q CostructuredArrow (pre C G) ⟨d, x⟩ where
   obj b := preArrow a b
@@ -94,7 +106,7 @@ end InitialPre
 
 /-- Base change along an initial functor is initial on Grothendieck constructions when every
 transition functor out of its image is initial. This is the initial counterpart of
-`Grothendieck.final_pre`, which needs no condition on the fibers. -/
+{name}`Grothendieck.final_pre`, which needs no condition on the fibers. -/
 instance initial_pre [G.Initial]
     [∀ {d' : D'} {d : D} (f : G.obj d' ⟶ d), (C.map f).toFunctor.Initial] :
     (pre C G).Initial where

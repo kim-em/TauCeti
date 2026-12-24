@@ -7,11 +7,13 @@ module
 
 public import TauCeti.CategoryTheory.Linear.ShiftClosure.Shift
 
+set_option doc.verso true
+
 /-!
 # Functoriality of formal internal shifts
 
-A functor preserving the degree of homogeneous morphisms extends to the formal shift closures
-by `X{a} ↦ (F X){a}`. It commutes with translation, preserves identities and composition of
+A functor preserving the degree of homogeneous morphisms extends to the formal shift closures by
+$`X\{a\} \mapsto (F(X))\{a\}`. It commutes with translation, preserves identities and composition of
 functors, and remains linear or faithful when the original functor is.
 -/
 

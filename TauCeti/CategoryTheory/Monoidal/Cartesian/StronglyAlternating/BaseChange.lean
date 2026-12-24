@@ -9,38 +9,45 @@ public import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.StronglyAlternating
 public import TauCeti.CategoryTheory.Sites.Over.Post
 import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of strongly alternating pairings
 
-Let `C` be a category with pullbacks and a Grothendieck topology `J`, and let `A` and `M` be group
-objects of `Over S`. For group schemes, `C` is the category of schemes, `J` is the fpqc or fppf
-topology, `A` is a commutative group scheme over `S` and `M` is the multiplicative group. A pairing
-`e : A ⊗ A ⟶ M` is strongly alternating for `J.over S`
-(`TauCeti.CategoryTheory.IsStronglyAlternating`) when, locally on `S`, it is the commutator
-pairing of an extension (`TauCeti.CategoryTheory.CommutatorExtension`): a sheaf of groups `E`
-with maps of presheaves of groups from the points of `M` and to the points of `A`, the first
+Let $`C` be a category with pullbacks and a Grothendieck topology $`J`, and let $`A` and $`M` be
+group objects of $`\operatorname{Over}(S)`. For group schemes, $`C` is the category of schemes, $`J`
+is the fpqc or fppf topology, $`A` is a commutative group scheme over $`S` and $`M` is the
+multiplicative group. A pairing $`e : A \otimes A \longrightarrow M` is strongly alternating for
+{name}`CategoryTheory.GrothendieckTopology.over` of $`J` at $`S`
+({name}`TauCeti.CategoryTheory.IsStronglyAlternating`) when, locally on $`S`, it is the commutator
+pairing of an extension ({name}`TauCeti.CategoryTheory.CommutatorExtension`): a sheaf of groups $`E`
+with maps of presheaves of groups from the points of $`M` and to the points of $`A`, the first
 injective with central image the kernel of the second, the second locally surjective. For an
-arbitrary `J` the presheaves of points of `A` and `M` need not be sheaves; when `J` is
-subcanonical, as the fpqc and fppf topologies are, they are, and the witness is a central
-extension `1 → M → E → A → 1` of sheaves of groups. This file shows that the property is stable
-under arbitrary base change `p : S' ⟶ S`
-(`TauCeti.CategoryTheory.IsStronglyAlternating.baseChange`), carrying the witnessing extensions
-along.
+arbitrary $`J` the presheaves of points of $`A` and $`M` need not be sheaves; when $`J` is
+subcanonical, as the fpqc and fppf topologies are, they are, and the witness is a central extension
+$`1 \to M \to E \to A \to 1` of sheaves of groups. This file shows that the property is stable under
+arbitrary base change $`p : S' \longrightarrow S`
+({forward}`TauCeti.CategoryTheory.IsStronglyAlternating.baseChange`), carrying the witnessing
+extensions along.
 
-Over `U` in `Over S`, the middle term of an extension is a sheaf of groups `E` on the slice over
-`U`. Its base change over `U ×_S S'` (`TauCeti.CategoryTheory.CommutatorExtension.baseChange`)
-has, over an object `V ⟶ U ×_S S'`, the sections of `E` over the composite `V ⟶ U`, with `V`
-regarded over `S` (`TauCeti.CategoryTheory.baseChangeSliceFunctor`). Points of the base change
-`X ×_S S'` of a group object over `V` are points of `X` over `V` by transposition along
-`Over.map p ⊣ Over.pullback p`, an isomorphism of groups natural in `V`
-(`TauCeti.CategoryTheory.baseChangePointsIso`), so the structure maps of `E` transport to the base
-change. The sheaf condition survives because the slice functor is continuous
-(`CategoryTheory.Over.isContinuous_post_map`), and local surjectivity because it is cocontinuous.
+Over $`U` in $`\operatorname{Over}(S)`, the middle term of an extension is a sheaf of groups $`E` on
+the slice over $`U`. Its base change over $`U \times_S S'`
+({forward}`TauCeti.CategoryTheory.CommutatorExtension.baseChange`) has, over an object
+$`V \longrightarrow U \times_S S'`, the sections of $`E` over the composite $`V \longrightarrow U`,
+with $`V` regarded over $`S` ({forward}`TauCeti.CategoryTheory.baseChangeSliceFunctor`). Points of
+the base change $`X \times_S S'` of a group object over $`V` are points of $`X` over $`V` by
+transposition along the adjunction {name}`CategoryTheory.Over.mapPullbackAdj` between
+{name}`CategoryTheory.Over.map` $`p` and {name}`CategoryTheory.Over.pullback` $`p`, an isomorphism
+of groups natural in $`V` ({forward}`TauCeti.CategoryTheory.baseChangePointsIso`), so the structure
+maps of $`E` transport to the base change. The sheaf condition survives because the slice functor is
+continuous ({name}`CategoryTheory.Over.isContinuous_post_map`), and local surjectivity because it is
+cocontinuous.
 
 ## References
 
-* G. Boxer, F. Calegari, T. Gee, V. Pilloni, *Modularity theorems for abelian surfaces*,
+* G. Boxer, F. Calegari, T. Gee, V. Pilloni, _Modularity theorems for abelian surfaces_,
   arXiv:2502.20645v1, Remark 10.3.2 and (10.3.3).
 -/
 
@@ -62,16 +69,17 @@ section Points
 
 variable (U : Over S)
 
-/-- The functor from the slice of `Over S'` over the base change `U ×_S S'` to the slice of
-`Over S` over `U`: a morphism `V ⟶ U ×_S S'` goes to its composite with the projection to `U`,
-with `V` regarded over `S` through `S'`. It is left adjoint to `Over.post (Over.pullback p)`
-(`Over.postAdjunctionRight`). -/
+/-- The functor from the slice of {lean}`Over S'` over the base change $`U \times_S S'` to the slice
+of {lean}`Over S` over {lean}`U`: a morphism $`V \longrightarrow U \times_S S'` goes to its
+composite with the projection to {lean}`U`, with $`V` regarded over {lean}`S` through {lean}`S'`. It
+is left adjoint to {lean}`Over.post (Over.pullback p)` ({name}`Over.postAdjunctionRight`). -/
 noncomputable abbrev baseChangeSliceFunctor : Over ((Over.pullback p).obj U) ⥤ Over U :=
   Over.post (Over.map p) ⋙ Over.map ((Over.mapPullbackAdj p).counit.app U)
 
-/-- The points of a base change `X ×_S S'` over `V`, for `V` in the slice over `U ×_S S'`, are
-the points of `X` over the image of `V` in the slice over `U`: transposition along
-`Over.map p ⊣ Over.pullback p` is an isomorphism of groups, natural in `V`. -/
+/-- The points of a base change $`X \times_S S'` over $`V`, for $`V` in the slice over
+$`U \times_S S'`, are the points of $`X` over the image of $`V` in the slice over {lean}`U`:
+transposition along {lean}`Over.map p ⊣ Over.pullback p` is an isomorphism of groups, natural in
+$`V`. -/
 noncomputable def baseChangePointsIso (G : Over S) [GrpObj G] :
     (Over.forget ((Over.pullback p).obj U)).op ⋙ yonedaGrpObj ((Over.pullback p).obj G) ≅
       (baseChangeSliceFunctor p U).op ⋙ (Over.forget U).op ⋙ yonedaGrpObj G :=
@@ -83,8 +91,8 @@ noncomputable def baseChangePointsIso (G : Over S) [GrpObj G] :
       ext x
       exact Adjunction.homEquiv_naturality_left_symm _ g.unop.left x)
 
-/-- The forward components of `baseChangePointsIso` are transposition along
-`Over.map p ⊣ Over.pullback p`. -/
+/-- The forward components of {name}`baseChangePointsIso` are transposition along
+{lean}`Over.map p ⊣ Over.pullback p`. -/
 lemma baseChangePointsIso_hom_app_apply (G : Over S) [GrpObj G]
     (V : (Over ((Over.pullback p).obj U))ᵒᵖ)
     (x : V.unop.left ⟶ (Over.pullback p).obj G) :
@@ -92,8 +100,8 @@ lemma baseChangePointsIso_hom_app_apply (G : Over S) [GrpObj G]
       ((Over.mapPullbackAdj p).homEquiv V.unop.left G).symm x :=
   (rfl)
 
-/-- The inverse components of `baseChangePointsIso` are transposition along
-`Over.map p ⊣ Over.pullback p`. -/
+/-- The inverse components of {name}`baseChangePointsIso` are transposition along
+{lean}`Over.map p ⊣ Over.pullback p`. -/
 lemma baseChangePointsIso_inv_app_apply (G : Over S) [GrpObj G]
     (V : (Over ((Over.pullback p).obj U))ᵒᵖ)
     (x : (Over.map p).obj V.unop.left ⟶ G) :
@@ -109,11 +117,12 @@ namespace CommutatorExtension
 
 variable {e : A ⊗ A ⟶ M} {U : Over S} (W : CommutatorExtension (J.over S) e U)
 
-/-- The base change along `p : S' ⟶ S` of an extension over `U` whose commutator pairing is `e`
-(a sheaf of groups with maps from the points of `M` and to the points of `A`, see
-`CommutatorExtension`): an extension over `U ×_S S'` whose commutator pairing is the base change
-of `e`. Its sections over `V ⟶ U ×_S S'` are the sections of the original extension over
-`V ⟶ U`. -/
+/-- The base change along $`p : S' \longrightarrow S` of an extension over {lean}`U` whose
+commutator pairing is {lean}`e` (a sheaf of groups with maps from the points of {lean}`M` and to the
+points of {lean}`A`, see {name}`CommutatorExtension`): an extension over $`U \times_S S'` whose
+commutator pairing is the base change of {lean}`e`. Its sections over
+$`V \longrightarrow U \times_S S'` are the sections of the original extension over
+$`V \longrightarrow U`. -/
 @[expose] noncomputable def baseChange :
     CommutatorExtension (J.over S')
       (Functor.LaxMonoidal.μ (Over.pullback p) A A ≫ (Over.pullback p).map e)
@@ -159,14 +168,14 @@ of `e`. Its sections over `V ⟶ U ×_S S'` are the sections of the original ext
     exact congrArg (W.inl.app _).hom
       (Over.mapPullbackAdj_homEquiv_symm_lift_comp_baseChange p e _ _).symm
 
-/-- The sections of the base-changed extension over `V ⟶ U ×_S S'` are the sections of the
-original extension over the composite `V ⟶ U`. -/
+/-- The sections of the base-changed extension over $`V \longrightarrow U \times_S S'` are the
+sections of the original extension over the composite $`V \longrightarrow U`. -/
 @[simp]
 lemma baseChange_middle : (W.baseChange p).middle = (baseChangeSliceFunctor p U).op ⋙ W.middle :=
   (rfl)
 
-/-- The inclusion of the base change of `M` into the base-changed extension is the inclusion of
-`M` applied to transposed points. -/
+/-- The inclusion of the base change of {lean}`M` into the base-changed extension is the inclusion
+of {lean}`M` applied to transposed points. -/
 lemma baseChange_inl_app_apply (V : (Over ((Over.pullback p).obj U))ᵒᵖ)
     (m : V.unop.left ⟶ (Over.pullback p).obj M) :
     ((W.baseChange p).inl.app V).hom m =
@@ -174,7 +183,7 @@ lemma baseChange_inl_app_apply (V : (Over ((Over.pullback p).obj U))ᵒᵖ)
         (((Over.mapPullbackAdj p).homEquiv V.unop.left M).symm m) :=
   (rfl)
 
-/-- The projection of the base-changed extension to the base change of `A` is the transpose of
+/-- The projection of the base-changed extension to the base change of {lean}`A` is the transpose of
 the projection of the original extension. -/
 lemma baseChange_rightHom_app_apply (V : (Over ((Over.pullback p).obj U))ᵒᵖ)
     (u : W.middle.obj (op ((baseChangeSliceFunctor p U).obj V.unop))) :
@@ -185,11 +194,11 @@ lemma baseChange_rightHom_app_apply (V : (Over ((Over.pullback p).obj U))ᵒᵖ)
 
 end CommutatorExtension
 
-/-- **Base change of strongly alternating pairings.** If `e : A ⊗ A ⟶ M` is strongly alternating
-over `S`, then its base change along any `p : S' ⟶ S` is strongly alternating over `S'`: the
-local extensions (`CommutatorExtension`) witnessing strong alternation over the members `U` of a
-covering family of `S` base change to witnesses over the members `U ×_S S'` of a covering family
-of `S'`. -/
+/-- *Base change of strongly alternating pairings.* If $`e : A \otimes A \longrightarrow M` is
+strongly alternating over {lean}`S`, then its base change along any $`p : S' \longrightarrow S` is
+strongly alternating over {lean}`S'`: the local extensions ({name}`CommutatorExtension`) witnessing
+strong alternation over the members $`U` of a covering family of {lean}`S` base change to witnesses
+over the members $`U \times_S S'` of a covering family of {lean}`S'`. -/
 theorem IsStronglyAlternating.baseChange {e : A ⊗ A ⟶ M}
     (he : IsStronglyAlternating (J.over S) e) :
     IsStronglyAlternating (J.over S')

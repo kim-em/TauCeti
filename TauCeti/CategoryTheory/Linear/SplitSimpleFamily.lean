@@ -13,81 +13,94 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.CategoryTheory.Linear.Biproduct
 public import TauCeti.CategoryTheory.Linear.Endomorphism
 public import TauCeti.LinearAlgebra.PerfectPairing.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split simple families and dual bases of morphisms over a commutative semiring
 
-Let `C` be a preadditive `R`-linear category over a commutative semiring `R`, and let `S` be an
-object with **scalar endomorphisms**: the structure map `algebraMap R (End S)`, `r ↦ r • 𝟙 S`, is
-bijective. Then for every object `X` composition defines an `R`-bilinear pairing
+Let $`C` be a preadditive $`R`-linear category over a commutative semiring $`R`, and let $`S` be an
+object with *scalar endomorphisms*: the structure map {name}`algebraMap` from $`R` to
+$`\operatorname{End}(S)`, $`r \mapsto r \cdot 𝟙 S`, is bijective. Then for every object $`X`
+composition defines an $`R`-bilinear pairing
 
-`TauCeti.homPairingOfBijective hS X : (S ⟶ X) × (X ⟶ S) → R`,  `f ≫ g = ⟨f, g⟩ • 𝟙 S`,
+{forward}`TauCeti.homPairingOfBijective` (applied to hS and $`X`)
+$`: (S \longrightarrow X) \times (X \longrightarrow S) \to R`,
+$`f \gg g = \langle f, g\rangle \cdot 𝟙 S`,
 
-compatible with composition on the `X` side. No abelian structure and no field is needed.
+compatible with composition on the $`X` side. No abelian structure and no field is needed.
 
-A family `S : ι → C` is a **split simple family** (`TauCeti.IsSplitSimpleFamily R S`) when every
-`S i` has scalar endomorphisms, the family is hom-orthogonal, and every object is isomorphic to a
-finite biproduct `⨁ k, S (f k)` of members. Under such an isomorphism a morphism `S i ⟶ X` is a
-column of scalars indexed by the summands `k` with `f k = i`, a morphism `X ⟶ S i` is a row of
-such scalars, and the composition pairing is their dot product. Hence:
+A family $`S : \iota \to C` is a *split simple family* ({forward}`TauCeti.IsSplitSimpleFamily` of
+$`R` and $`S`) when every $`S(i)` has scalar endomorphisms, the family is hom-orthogonal, and every
+object is isomorphic to a finite biproduct $`\bigoplus_k S(f(k))` of members. Under such an
+isomorphism a morphism $`S i \longrightarrow X` is a column of scalars indexed by the summands $`k`
+with $`f(k) = i`, a morphism $`X \longrightarrow S i` is a row of such scalars, and the composition
+pairing is their dot product. Hence:
 
-* the Hom modules `S i ⟶ X` and `X ⟶ S i` are free of finite rank, and have bases dual to each
-  other under the pairing;
-* the composition pairing is perfect, so every basis of `S i ⟶ X` has a dual basis of
-  `X ⟶ S i`;
-* the **completeness relation** holds: if `b i` is a basis of `S i ⟶ X` with dual family `c i`,
-  then `∑ i ∈ s, ∑ j, c i j ≫ b i j = 𝟙 X` for every finite set `s` of indices outside of which
-  `X` receives no nonzero morphism from the family;
-* for an additive `R`-linear functor `F : C ⥤ D` and objects `T : D` and `B : C`, composition
-  `g ⊗ h ↦ h ≫ F.map g` is an isomorphism
-  `⨁ i, (S i ⟶ B) ⊗[R] (T ⟶ F.obj (S i)) ≃ₗ[R] (T ⟶ F.obj B)`, whose inverse sends `t` to
-  `∑ i ∈ s, ∑ j, b i j ⊗ (t ≫ F.map (c i j))`. This is how morphisms into the image of an object
-  under a functor, such as a tensor product with a fixed object, are expanded in bases.
+* the Hom modules $`S i \longrightarrow X` and $`X \longrightarrow S i` are free of finite rank, and
+  have bases dual to each other under the pairing;
+* the composition pairing is perfect, so every basis of $`S i \longrightarrow X` has a dual basis of
+  $`X \longrightarrow S i`;
+* the *completeness relation* holds: if $`b(i)` is a basis of $`S i \longrightarrow X` with dual
+  family $`c(i)`, then $`\sum_{i \in s} \sum_j c(i, j) \gg b(i, j) = 𝟙 X` for every finite set $`s`
+  of indices outside of which $`X` receives no nonzero morphism from the family;
+* for an additive $`R`-linear functor $`F : C \to D` and objects $`T : D` and $`B : C`, composition
+  $`g \otimes h \mapsto h \gg F(g)` is an $`R`-linear isomorphism
+  $`\bigoplus_i (S(i) \longrightarrow B) \otimes_R (T \longrightarrow F(S(i))) \simeq_R
+  (T \longrightarrow F(B))`, whose inverse sends $`t` to
+  $`\sum_{i \in s} \sum_j b(i, j) \otimes (t \gg F(c(i, j)))`. This is how morphisms into the image
+  of an object under a functor, such as a tensor product with a fixed object, are expanded in bases.
 
-More generally, whenever the composition pairing of `S` and `X` is perfect, a family `c` dual to
-a basis `b` of `S ⟶ X` computes coordinates of morphisms `X ⟶ S`, and the canonical element
-`∑ k, c k ⊗ b k` of `(X ⟶ S) ⊗ (S ⟶ X)` is natural in `X` and independent of `b`. Both are stated
-through an arbitrary bilinear map rather than through the tensor product itself.
+More generally, whenever the composition pairing of $`S` and $`X` is perfect, a family $`c` dual to
+a basis $`b` of $`S \longrightarrow X` computes coordinates of morphisms $`X \longrightarrow S`, and
+the canonical element $`\sum_k c(k) \otimes b(k)` of
+$`(X \longrightarrow S) \otimes (S \longrightarrow X)` is natural in $`X` and independent of $`b`.
+Both are stated through an arbitrary bilinear map rather than through the tensor product itself.
 
-Over an algebraically closed field the representatives of the simple classes of a finite
-semisimple category whose simple objects have finite-dimensional endomorphism spaces form a split
-simple family; see `TauCeti.CategoryTheory.Semisimple.DualBasis`, which develops the field case.
-Over a general commutative ring the hypothesis also applies to categories which are not abelian,
-such as graded free modules of finite rank over `ℤ`, and it is
-the setting in which fusion multiplicities and structure constants of a monoidal category with
-finitely many split simple objects are read off as coordinates in bases of Hom modules.
+Over an algebraically closed field the representatives of the simple classes of a finite semisimple
+category whose simple objects have finite-dimensional endomorphism spaces form a split simple
+family; see {module -checked}`TauCeti.CategoryTheory.Semisimple.DualBasis`, which develops the field
+case. Over a general commutative ring the hypothesis also applies to categories which are not
+abelian, such as graded free modules of finite rank over $`\mathbb{Z}`, and it is the setting in
+which fusion multiplicities and structure constants of a monoidal category with finitely many split
+simple objects are read off as coordinates in bases of Hom modules.
 
 ## Main declarations
 
-* `TauCeti.homPairingOfBijective`: the composition pairing of an object with scalar
-  endomorphisms, characterized by `TauCeti.homPairingOfBijective_smul_id`;
-* `Module.Basis.comp_eq_repr_smul_id`: composing with a dual family extracts coordinates;
-* `Module.Basis.sum_homPairingOfBijective_smul_eq`: for a perfect pairing, a dual family spans;
-* `Module.Basis.sum_dual_comp` and `Module.Basis.sum_dual_eq`: naturality and basis independence
-  of the canonical element;
-* `TauCeti.IsSplitSimpleFamily`: the hypothesis on `S : ι → C`;
-* `TauCeti.IsSplitSimpleFamily.of_iso`: transport the family along pointwise isomorphisms,
+* {forward}`TauCeti.homPairingOfBijective`: the composition pairing of an object with scalar
+  endomorphisms, characterized by {forward}`TauCeti.homPairingOfBijective_smul_id`;
+* {forward}`Module.Basis.comp_eq_repr_smul_id`: composing with a dual family extracts coordinates;
+* {forward}`Module.Basis.sum_homPairingOfBijective_smul_eq`: for a perfect pairing, a dual family
+  spans;
+* {forward}`Module.Basis.sum_dual_comp` and {forward}`Module.Basis.sum_dual_eq`: naturality and
+  basis independence of the canonical element;
+* {forward}`TauCeti.IsSplitSimpleFamily`: the hypothesis on $`S : \iota \to C`;
+* {forward}`TauCeti.IsSplitSimpleFamily.of_iso`: transport the family along pointwise isomorphisms,
   with arbitrary label type and no additional categorical equivalence;
-* `TauCeti.IsSplitSimpleFamily.map`: a full, faithful, essentially surjective `R`-linear functor
-  transports the family to its image `fun i ↦ H.obj (S i)`;
-* `TauCeti.IsSplitSimpleFamily.exists_sum_comp_eq_id`: the identity of every object is a finite
-  sum of composites through members;
-* `TauCeti.IsSplitSimpleFamily.exists_dual_bases`, `TauCeti.IsSplitSimpleFamily.free_finite_hom`
-  and `TauCeti.IsSplitSimpleFamily.free_finite_homTo`: the Hom modules are free of finite rank, with
-  mutually dual bases;
-* `TauCeti.IsSplitSimpleFamily.isPerfPair_homPairingOfBijective`: the pairing is perfect, and
-  `TauCeti.IsSplitSimpleFamily.exists_homDual` gives the dual basis of any basis;
-* `TauCeti.IsSplitSimpleFamily.exists_finset_hom_eq_zero` and
-  `TauCeti.IsSplitSimpleFamily.sum_sum_comp_eq_id`: the completeness relation;
-* `TauCeti.IsSplitSimpleFamily.finrank_hom_self`, `TauCeti.IsSplitSimpleFamily.finrank_hom_of_ne`
-  and `TauCeti.IsSplitSimpleFamily.moduleFinite_hom`: the members have one-dimensional
+* {forward}`TauCeti.IsSplitSimpleFamily.map`: a full, faithful, essentially surjective $`R`-linear
+  functor transports the family to its image $`i \mapsto H(S(i))`;
+* {forward}`TauCeti.IsSplitSimpleFamily.exists_sum_comp_eq_id`: the identity of every object is a
+  finite sum of composites through members;
+* {forward}`TauCeti.IsSplitSimpleFamily.exists_dual_bases`,
+  {forward}`TauCeti.IsSplitSimpleFamily.free_finite_hom` and
+  {forward}`TauCeti.IsSplitSimpleFamily.free_finite_homTo`: the Hom modules are free of finite rank,
+  with mutually dual bases;
+* {forward}`TauCeti.IsSplitSimpleFamily.isPerfPair_homPairingOfBijective`: the pairing is perfect,
+  and {forward}`TauCeti.IsSplitSimpleFamily.exists_homDual` gives the dual basis of any basis;
+* {forward}`TauCeti.IsSplitSimpleFamily.exists_finset_hom_eq_zero` and
+  {forward}`TauCeti.IsSplitSimpleFamily.sum_sum_comp_eq_id`: the completeness relation;
+* {forward}`TauCeti.IsSplitSimpleFamily.finrank_hom_self`,
+  {forward}`TauCeti.IsSplitSimpleFamily.finrank_hom_of_ne` and
+  {forward}`TauCeti.IsSplitSimpleFamily.moduleFinite_hom`: the members have one-dimensional
   endomorphisms and no morphisms between each other, and every Hom module is finite;
-* `TauCeti.IsSplitSimpleFamily.directSumTensorEquiv`: morphisms into the image of an object under
-  a linear functor, with inverse `TauCeti.IsSplitSimpleFamily.directSumTensorEquiv_symm_apply`.
+* {forward}`TauCeti.IsSplitSimpleFamily.directSumTensorEquiv`: morphisms into the image of an object
+  under a linear functor, with inverse
+  {forward}`TauCeti.IsSplitSimpleFamily.directSumTensorEquiv_symm_apply`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §1.8, for the
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §1.8, for the
   pairing over a field
 -/
 
@@ -107,8 +120,9 @@ variable {R : Type w} [CommSemiring R]
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
 variable {S : C} (hS : Function.Bijective (algebraMap R (End S)))
 
-/-- The composition pairing between morphisms out of and into an object `S` with scalar
-endomorphisms: `homPairingOfBijective hS X f g` is the scalar `c` with `f ≫ g = c • 𝟙 S`. -/
+/-- The composition pairing between morphisms out of and into an object {lean}`S` with scalar
+endomorphisms: {lean}`homPairingOfBijective hS X` applied to $`f` and $`g` is the scalar $`c` with
+$`f \gg g = c \cdot 𝟙 S`. -/
 def homPairingOfBijective (X : C) : (S ⟶ X) →ₗ[R] (X ⟶ S) →ₗ[R] R :=
   LinearMap.mk₂ R
     (fun f g ↦ (AlgEquiv.ofBijective (Algebra.ofId R (End S)) hS).symm (End.of (f ≫ g)))
@@ -116,7 +130,7 @@ def homPairingOfBijective (X : C) : (S ⟶ X) →ₗ[R] (X ⟶ S) →ₗ[R] R :=
 
 variable {hS} {X : C}
 
-/-- The composite of a morphism out of `S` with a morphism back is the scalar given by the
+/-- The composite of a morphism out of {lean}`S` with a morphism back is the scalar given by the
 composition pairing. -/
 @[simp]
 theorem homPairingOfBijective_smul_id (f : S ⟶ X) (g : X ⟶ S) :
@@ -125,7 +139,8 @@ theorem homPairingOfBijective_smul_id (f : S ⟶ X) (g : X ⟶ S) :
     (AlgEquiv.ofBijective (Algebra.ofId R (End S)) hS).apply_symm_apply (End.of (f ≫ g))
   simpa using congrArg End.asHom h
 
-/-- The composition pairing takes the value `c` exactly when the composite is `c • 𝟙 S`. -/
+/-- The composition pairing takes the value {lean}`c` exactly when the composite is $`c \cdot 𝟙 S`.
+-/
 theorem homPairingOfBijective_eq_iff (f : S ⟶ X) (g : X ⟶ S) (c : R) :
     homPairingOfBijective hS X f g = c ↔ f ≫ g = c • 𝟙 S := by
   rw [← homPairingOfBijective_smul_id (hS := hS)]
@@ -150,7 +165,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
 variable {S X : C} {κ : Type*} [DecidableEq κ] (b : Basis κ R (S ⟶ X))
   {c : κ → (X ⟶ S)}
 
-/-- Composing with a family dual to a basis `b` of `S ⟶ X` extracts the coordinates in `b`. -/
+/-- Composing with a family dual to a basis {lean}`b` of $`S \longrightarrow X` extracts the
+coordinates in {lean}`b`. -/
 theorem comp_eq_repr_smul_id (hc : ∀ j k, b j ≫ c k = if j = k then 𝟙 S else 0) (f : S ⟶ X)
     (k : κ) : f ≫ c k = b.repr f k • 𝟙 S := by
   conv_lhs => rw [← b.linearCombination_repr f]
@@ -159,7 +175,8 @@ theorem comp_eq_repr_smul_id (hc : ∀ j k, b j ≫ c k = if j = k then 𝟙 S e
     Finsupp.mem_support_iff]
   split_ifs with h <;> simp_all
 
-/-- Pairing with a family dual to a basis `b` of `S ⟶ X` computes the coordinates in `b`. -/
+/-- Pairing with a family dual to a basis {lean}`b` of $`S \longrightarrow X` computes the
+coordinates in {lean}`b`. -/
 theorem homPairingOfBijective_eq_repr
     {hS : Function.Bijective (algebraMap R (CategoryTheory.End S))}
     (hc : ∀ j k, b j ≫ c k = if j = k then 𝟙 S else 0) (f : S ⟶ X) (k : κ) :
@@ -172,9 +189,10 @@ variable {hS : Function.Bijective (algebraMap R (CategoryTheory.End S))}
   (hp : (homPairingOfBijective hS X).IsPerfPair)
 include hp
 
-/-- **Coordinates in a dual family.** When the composition pairing of `S` and `X` is perfect and
-`c` is dual to a basis `b` of `S ⟶ X`, every morphism `g : X ⟶ S` is the combination of the
-`c k` with coefficients its pairings with the `b k`. -/
+/-- *Coordinates in a dual family.* When the composition pairing of {lean}`S` and {lean}`X` is
+perfect and {lean}`c` is dual to a basis {lean}`b` of $`S \longrightarrow X`, every morphism
+$`g : X \longrightarrow S` is the combination of the $`c(k)` with coefficients its pairings with the
+$`b(k)`. -/
 theorem sum_homPairingOfBijective_smul_eq [Fintype κ]
     (hc : ∀ j k, b j ≫ c k = if j = k then 𝟙 S else 0) (g : X ⟶ S) :
     ∑ k, homPairingOfBijective hS X (b k) g • c k = g := by
@@ -187,10 +205,12 @@ theorem sum_homPairingOfBijective_smul_eq [Fintype κ]
 
 variable {M : Type*} [AddCommMonoid M] [Module R M]
 
-/-- **Naturality of the canonical element.** Let the composition pairing of `S` and `X` be
-perfect, `c` be dual to a basis `b` of `S ⟶ X`, and `c'` be dual to a basis `b'` of `S ⟶ X'`.
-Then the element `∑ k, c k ⊗ b k` of `(X ⟶ S) ⊗ (S ⟶ X)` is natural in `X`: for `h : X ⟶ X'`
-and any bilinear map `β`, moving `h` from `b` onto `c'` does not change the sum. -/
+/-- *Naturality of the canonical element.* Let the composition pairing of {lean}`S` and {lean}`X` be
+perfect, {lean}`c` be dual to a basis {lean}`b` of $`S \longrightarrow X`, and {lean}`c'` be dual to
+a basis {lean}`b'` of $`S \longrightarrow X'`. Then the element $`\sum_k c(k) \otimes b(k)` of
+$`(X \longrightarrow S) \otimes (S \longrightarrow X)` is natural in {lean}`X`: for
+$`h : X \longrightarrow X'` and any bilinear map {lean}`β`, moving {lean}`h` from {lean}`b` onto
+{lean}`c'` does not change the sum. -/
 theorem sum_dual_comp [Fintype κ] (hc : ∀ j k, b j ≫ c k = if j = k then 𝟙 S else 0)
     {X' : C} {κ' : Type*} [Fintype κ'] [DecidableEq κ'] (b' : Basis κ' R (S ⟶ X'))
     {c' : κ' → (X' ⟶ S)} (hc' : ∀ j k, b' j ≫ c' k = if j = k then 𝟙 S else 0) (h : X ⟶ X')
@@ -204,9 +224,9 @@ theorem sum_dual_comp [Fintype κ] (hc : ∀ j k, b j ≫ c k = if j = k then �
     ← homPairingOfBijective_comp, b'.homPairingOfBijective_eq_repr hc']
   exact Finset.sum_comm
 
-/-- **The canonical element does not depend on the basis.** When the composition pairing of `S`
-and `X` is perfect, `∑ k, c k ⊗ b k` is the same for any basis `b` of `S ⟶ X` and family `c` dual
-to it, read through any bilinear map `β`. -/
+/-- *The canonical element does not depend on the basis.* When the composition pairing of {lean}`S`
+and {lean}`X` is perfect, $`\sum_k c(k) \otimes b(k)` is the same for any basis {lean}`b` of
+$`S \longrightarrow X` and family {lean}`c` dual to it, read through any bilinear map {lean}`β`. -/
 theorem sum_dual_eq [Fintype κ] (hc : ∀ j k, b j ≫ c k = if j = k then 𝟙 S else 0)
     {κ' : Type*} [Fintype κ'] [DecidableEq κ'] (b' : Basis κ' R (S ⟶ X)) {c' : κ' → (X ⟶ S)}
     (hc' : ∀ j k, b' j ≫ c' k = if j = k then 𝟙 S else 0)
@@ -220,12 +240,12 @@ end Module.Basis
 
 namespace TauCeti
 
-/-- A **split simple family** `S : ι → C` in an `R`-linear category with finite biproducts: each
-`S i` has scalar endomorphisms, the family is hom-orthogonal, and every object is isomorphic to a
-finite biproduct of members of the family. No finiteness of `ι` is assumed. -/
+/-- A *split simple family* $`S : \iota \to C` in an {lean}`R`-linear category with finite
+biproducts: each $`S(i)` has scalar endomorphisms, the family is hom-orthogonal, and every object is
+isomorphic to a finite biproduct of members of the family. No finiteness of {lean}`ι` is assumed. -/
 structure IsSplitSimpleFamily (R : Type w) [CommSemiring R] {C : Type u} [Category.{v} C]
     [Preadditive C] [Linear R C] [HasFiniteBiproducts C] {ι : Type*} (S : ι → C) : Prop where
-  /-- Each member of the family has endomorphisms the scalars `R`. -/
+  /-- Each member of the family has endomorphisms the scalars {lean}`R`. -/
   bijective_algebraMap (i : ι) : Function.Bijective (algebraMap R (End (S i)))
   /-- There are no nonzero morphisms between distinct members of the family. -/
   homOrthogonal : HomOrthogonal S
@@ -264,7 +284,7 @@ theorem of_iso {T : ι → C} (e : ∀ i, S i ≅ T i) : IsSplitSimpleFamily R T
 variable {D : Type*} [Category* D] [Preadditive D] [Linear R D] [HasFiniteBiproducts D]
 
 /-- The image of a split simple family under a full, faithful, essentially surjective
-`R`-linear functor is again a split simple family. -/
+{lean}`R`-linear functor is again a split simple family. -/
 theorem map (H : C ⥤ D) [H.Linear R] [H.Full] [H.Faithful] [H.EssSurj] :
     IsSplitSimpleFamily R (fun i ↦ H.obj (S i)) := by
   let : H.IsEquivalence := {}
@@ -293,7 +313,7 @@ theorem hom_ext {X Y : C} {g g' : X ⟶ Y} (h : ∀ i (f : S i ⟶ X), f ≫ g =
   exact biproduct.hom_ext' _ _ fun k ↦ by
     simpa using h (f k) (biproduct.ι (fun k ↦ S (f k)) k ≫ e.inv)
 
-/-- The identity of every object is a finite sum of composites `p k ≫ q k` factoring through
+/-- The identity of every object is a finite sum of composites $`p k \gg q k` factoring through
 members of the family. -/
 theorem exists_sum_comp_eq_id (X : C) :
     ∃ (K : Type) (_ : Fintype K) (f : K → ι) (p : ∀ k, X ⟶ S (f k)) (q : ∀ k, S (f k) ⟶ X),
@@ -307,14 +327,15 @@ theorem exists_sum_comp_eq_id (X : C) :
         simp only [Preadditive.comp_sum, Preadditive.sum_comp, Category.assoc]
     _ = 𝟙 X := by rw [biproduct.total, Category.id_comp, e.hom_inv_id]
 
-/-- Over a nontrivial semiring the members of the family are nonzero: the identity of `S i` is
-the image of `1` under the injective structure map. -/
+/-- Over a nontrivial semiring the members of the family are nonzero: the identity of {lean}`S i` is
+the image of $`1` under the injective structure map. -/
 theorem id_ne_zero [Nontrivial R] (i : ι) : 𝟙 (S i) ≠ 0 := fun h ↦
   one_ne_zero <| (hS.bijective_algebraMap i).1 <| End.ext <| by simp [h]
 
-/-- The summands isomorphic to `S i` in a decomposition of `X`: morphisms `u k : S i ⟶ X` and
-`v k : X ⟶ S i` with `u k ≫ v l = δ k l • 𝟙`, such that `∑ k, v k ≫ u k` acts as the identity on
-morphisms from `S i` and on morphisms to `S i`. -/
+/-- The summands isomorphic to {lean}`S i` in a decomposition of {lean}`X`: morphisms
+$`u k : S i \longrightarrow X` and $`v k : X \longrightarrow S i` with
+$`u k \gg v l = \delta k l \cdot 𝟙`, such that $`\sum_k v(k) \gg u(k)` acts as the identity on
+morphisms from {lean}`S i` and on morphisms to {lean}`S i`. -/
 private theorem exists_summands (i : ι) (X : C) :
     ∃ (K : Type) (_ : Fintype K) (_ : DecidableEq K) (u : K → (S i ⟶ X)) (v : K → (X ⟶ S i)),
       (∀ k l, u k ≫ v l = if k = l then 𝟙 (S i) else 0) ∧
@@ -362,8 +383,8 @@ private theorem exists_summands (i : ι) (X : C) :
     exact hk (by
       simp [T, hS.homOrthogonal.eq_zero hki (biproduct.ι (fun k ↦ S (f k)) k ≫ e.inv ≫ g)])
 
-/-- **Dual bases.** For a member `S i` and any object `X`, the modules `S i ⟶ X` and `X ⟶ S i`
-have bases indexed by the same finite type, dual to each other under composition. -/
+/-- *Dual bases.* For a member {lean}`S i` and any object {lean}`X`, the modules {lean}`S i ⟶ X` and
+{lean}`X ⟶ S i` have bases indexed by the same finite type, dual to each other under composition. -/
 theorem exists_dual_bases (i : ι) (X : C) :
     ∃ (K : Type) (_ : Fintype K) (_ : DecidableEq K) (u : Basis K R (S i ⟶ X))
       (v : Basis K R (X ⟶ S i)), ∀ k l, u k ≫ v l = if k = l then 𝟙 (S i) else 0 := by
@@ -394,19 +415,19 @@ theorem exists_dual_bases (i : ι) (X : C) :
         exact congrArg (fun x : R ↦ v k ≫ (x • 𝟙 (S i))) (h k) }
   exact ⟨K, inferInstance, inferInstance, hdu.basis, hdv.basis, by simpa using huv⟩
 
-/-- **The Hom modules out of a member are free of finite rank.** -/
+/-- *The Hom modules out of a member are free of finite rank.* -/
 theorem free_finite_hom (i : ι) (X : C) :
     Module.Free R (S i ⟶ X) ∧ Module.Finite R (S i ⟶ X) := by
   obtain ⟨K, _, _, u, -, -⟩ := hS.exists_dual_bases i X
   exact ⟨.of_basis u, .of_basis u⟩
 
-/-- **The Hom modules into a member are free of finite rank.** -/
+/-- *The Hom modules into a member are free of finite rank.* -/
 theorem free_finite_homTo (i : ι) (X : C) :
     Module.Free R (X ⟶ S i) ∧ Module.Finite R (X ⟶ S i) := by
   obtain ⟨K, _, _, -, v, -⟩ := hS.exists_dual_bases i X
   exact ⟨.of_basis v, .of_basis v⟩
 
-/-- **The composition pairing of a member of a split simple family is perfect.** -/
+/-- *The composition pairing of a member of a split simple family is perfect.* -/
 theorem isPerfPair_homPairingOfBijective (i : ι) (X : C) :
     (homPairingOfBijective (hS.bijective_algebraMap i) X).IsPerfPair := by
   obtain ⟨K, _, _, u, v, huv⟩ := hS.exists_dual_bases i X
@@ -414,7 +435,8 @@ theorem isPerfPair_homPairingOfBijective (i : ι) (X : C) :
   rw [homPairingOfBijective_eq_iff, huv, Equiv.refl_apply]
   split_ifs <;> simp_all
 
-/-- **Dual bases.** Every basis of `S i ⟶ X` has a dual basis of `X ⟶ S i` under composition. -/
+/-- *Dual bases.* Every basis of {lean}`S i ⟶ X` has a dual basis of {lean}`X ⟶ S i` under
+composition. -/
 theorem exists_homDual (i : ι) (X : C) {κ : Type*} [Finite κ] [DecidableEq κ]
     (b : Basis κ R (S i ⟶ X)) :
     ∃ c : Basis κ R (X ⟶ S i), ∀ j k, b j ≫ c k = if j = k then 𝟙 (S i) else 0 := by
@@ -425,8 +447,8 @@ theorem exists_homDual (i : ι) (X : C) {κ : Type*} [Finite κ] [DecidableEq κ
     LinearMap.apply_toPerfPair_flip, Basis.dualBasis_apply_self]
   split_ifs <;> simp_all
 
-/-- Morphisms into a member `S i` are determined by their composites with the morphisms from
-`S i`. -/
+/-- Morphisms into a member {lean}`S i` are determined by their composites with the morphisms from
+{lean}`S i`. -/
 theorem homTo_ext (i : ι) {X : C} {g g' : X ⟶ S i} (h : ∀ f : S i ⟶ X, f ≫ g = f ≫ g') :
     g = g' := by
   refine hS.hom_ext fun j f ↦ ?_
@@ -446,10 +468,10 @@ theorem exists_finset_hom_eq_zero (X : C) : ∃ s : Finset ι, ∀ j ∉ s, ∀ 
   rw [zero_comp, zero_comp, Category.assoc]
   exact hS.homOrthogonal.eq_zero (fun h ↦ hj (Finset.mem_image.2 ⟨k, Finset.mem_univ _, h.symm⟩)) _
 
-/-- **The completeness relation.** Let `s` be a finite set of indices outside of which `X`
-receives no nonzero morphism from the family. Choose for every `i` a basis `b i` of `S i ⟶ X` and
-a family `c i` dual to it. Then the identity of `X` is the sum over `i ∈ s` of the composites
-`c i j ≫ b i j`. -/
+/-- *The completeness relation.* Let {lean}`s` be a finite set of indices outside of which {lean}`X`
+receives no nonzero morphism from the family. Choose for every $`i` a basis $`b(i)` of
+$`S i \longrightarrow X` and a family $`c(i)` dual to it. Then the identity of {lean}`X` is the sum
+over $`i \in s` of the composites $`c i j \gg b i j`. -/
 theorem sum_sum_comp_eq_id (X : C) (s : Finset ι) (hs : ∀ j ∉ s, ∀ g : S j ⟶ X, g = 0)
     {κ : ι → Type*} [∀ i, Fintype (κ i)] [∀ i, DecidableEq (κ i)]
     (b : ∀ i, Basis (κ i) R (S i ⟶ X)) (c : ∀ i, κ i → (X ⟶ S i))
@@ -481,7 +503,7 @@ theorem finrank_hom_of_ne [Nontrivial R] {i j : ι} (hij : i ≠ j) :
   have : Subsingleton (S i ⟶ S j) := hS.homOrthogonal hij
   Module.finrank_zero_of_subsingleton
 
-/-- **The Hom modules are finite.** -/
+/-- *The Hom modules are finite.* -/
 theorem moduleFinite_hom (X Y : C) : Module.Finite R (X ⟶ Y) := by
   obtain ⟨κ, _, f, ⟨e⟩⟩ := hS.exists_iso_biproduct X
   have (a : κ) := (hS.free_finite_hom (f a) Y).2
@@ -496,7 +518,9 @@ variable (F : C ⥤ D) [F.Additive] [F.Linear R] (T : D) (B : C)
 
 omit hS [HasFiniteBiproducts C] in
 variable (R) in
-/-- The map `⨁ i, (S i ⟶ B) ⊗ (T ⟶ F.obj (S i)) → (T ⟶ F.obj B)`, `g ⊗ h ↦ h ≫ F.map g`. -/
+/-- The map
+$`\bigoplus_i (S(i) \longrightarrow B) \otimes (T \longrightarrow F(S(i))) \to (T \longrightarrow F(B))`,
+$`g \otimes h \mapsto h \gg F(g)`. -/
 private def directSumTensorToHom :
     (⨁ i, (S i ⟶ B) ⊗[R] (T ⟶ F.obj (S i))) →ₗ[R] (T ⟶ F.obj B) :=
   toModule R ι (T ⟶ F.obj B) fun i ↦ TensorProduct.lift <|
@@ -512,7 +536,7 @@ private theorem directSumTensorToHom_of (i : ι) (g : S i ⟶ B) (h : T ⟶ F.ob
 
 omit hS [HasFiniteBiproducts C] [F.Additive] [F.Linear R] in
 variable (R) in
-/-- The candidate inverse `t ↦ ∑ i ∈ s, ∑ j, b i j ⊗ (t ≫ F.map (c i j))`. -/
+/-- The candidate inverse $`t \mapsto \sum_{i \in s} \sum_j b(i, j) \otimes (t \gg F(c(i, j)))`. -/
 private def homToDirectSumTensor (s : Finset ι) {κ : ι → Type*} [∀ i, Fintype (κ i)]
     (b : ∀ i, κ i → (S i ⟶ B)) (c : ∀ i, κ i → (B ⟶ S i)) :
     (T ⟶ F.obj B) →ₗ[R] ⨁ i, (S i ⟶ B) ⊗[R] (T ⟶ F.obj (S i)) :=
@@ -526,8 +550,8 @@ private theorem homToDirectSumTensor_apply (s : Finset ι) {κ : ι → Type*} [
       ∑ i ∈ s, ∑ j, of _ i (b i j ⊗ₜ (t ≫ F.map (c i j))) := by
   simp [homToDirectSumTensor, LinearMap.sum_apply, lof_eq_of]
 
-/-- The completeness relation, read through `F`: every `t : T ⟶ F.obj B` is recovered from its
-components `t ≫ F.map (c i j)`. -/
+/-- The completeness relation, read through {lean}`F`: every {lean}`t : T ⟶ F.obj B` is recovered
+from its components $`t \gg F(c(i, j))`. -/
 private theorem directSumTensorToHom_homToDirectSumTensor (s : Finset ι)
     (hs : ∀ j ∉ s, ∀ g : S j ⟶ B, g = 0) {κ : ι → Type*} [∀ i, Fintype (κ i)]
     [∀ i, DecidableEq (κ i)] (b : ∀ i, Basis (κ i) R (S i ⟶ B)) (c : ∀ i, κ i → (B ⟶ S i))
@@ -537,7 +561,7 @@ private theorem directSumTensorToHom_homToDirectSumTensor (s : Finset ι)
     ← F.map_comp, ← Preadditive.comp_sum, ← F.map_sum, hS.sum_sum_comp_eq_id B s hs b c hc,
     F.map_id, Category.comp_id]
 
-/-- Decomposing `h ≫ F.map g` through the dual bases returns `g ⊗ h`. -/
+/-- Decomposing $`h \gg F(g)` through the dual bases returns $`g \otimes h`. -/
 private theorem homToDirectSumTensor_comp_directSumTensorToHom (s : Finset ι)
     (hs : ∀ j ∉ s, ∀ g : S j ⟶ B, g = 0) {κ : ι → Type*} [∀ i, Fintype (κ i)]
     [∀ i, DecidableEq (κ i)] (b : ∀ i, Basis (κ i) R (S i ⟶ B)) (c : ∀ i, κ i → (B ⟶ S i))
@@ -561,13 +585,14 @@ private theorem homToDirectSumTensor_comp_directSumTensorToHom (s : Finset ι)
   · rw [hs i hi g]
     simp
 
-/-- **Morphisms into the image of an object under a linear functor.** For a split simple family
-`S`, an additive `R`-linear functor `F : C ⥤ D` and objects `T : D` and `B : C`, the map
+/-- *Morphisms into the image of an object under a linear functor.* For a split simple family
+{lean}`S`, an additive {lean}`R`-linear functor {lean}`F : C ⥤ D` and objects $`T : D` and $`B : C`,
+the map
 
-`⨁ i, (S i ⟶ B) ⊗[R] (T ⟶ F.obj (S i)) → (T ⟶ F.obj B)`,  `g ⊗ h ↦ h ≫ F.map g`,
+{lean}`⨁ i, (S i ⟶ B) ⊗[R] (T ⟶ F.obj (S i)) → (T ⟶ F.obj B)`,  $`g \otimes h \mapsto h \gg F(g)`,
 
-is an `R`-linear isomorphism. Its inverse is computed from dual bases by
-`TauCeti.IsSplitSimpleFamily.directSumTensorEquiv_symm_apply`. -/
+is an {lean}`R`-linear isomorphism. Its inverse is computed from dual bases by
+{forward}`TauCeti.IsSplitSimpleFamily.directSumTensorEquiv_symm_apply`. -/
 def directSumTensorEquiv : (⨁ i, (S i ⟶ B) ⊗[R] (T ⟶ F.obj (S i))) ≃ₗ[R] (T ⟶ F.obj B) :=
   LinearEquiv.ofBijective (directSumTensorToHom R F T B) (by
     obtain ⟨s, hs⟩ := hS.exists_finset_hom_eq_zero B
@@ -583,10 +608,10 @@ theorem directSumTensorEquiv_apply_of (i : ι) (g : S i ⟶ B) (h : T ⟶ F.obj 
     hS.directSumTensorEquiv F T B (of _ i (g ⊗ₜ h)) = h ≫ F.map g :=
   directSumTensorToHom_of F T B i g h
 
-/-- **The inverse through dual bases.** Let `s` be a finite set of indices outside of which `B`
-receives no nonzero morphism from the family, `b i` a basis of `S i ⟶ B` and `c i` a family dual
-to it. Then the inverse of `directSumTensorEquiv` sends `t : T ⟶ F.obj B` to
-`∑ i ∈ s, ∑ j, b i j ⊗ (t ≫ F.map (c i j))`. -/
+/-- *The inverse through dual bases.* Let {lean}`s` be a finite set of indices outside of which
+{lean}`B` receives no nonzero morphism from the family, $`b(i)` a basis of $`S i \longrightarrow B`
+and $`c(i)` a family dual to it. Then the inverse of {name}`directSumTensorEquiv` sends
+{lean}`t : T ⟶ F.obj B` to $`\sum_{i \in s} \sum_j b(i, j) \otimes (t \gg F(c(i, j)))`. -/
 theorem directSumTensorEquiv_symm_apply (s : Finset ι) (hs : ∀ j ∉ s, ∀ g : S j ⟶ B, g = 0)
     {κ : ι → Type*} [∀ i, Fintype (κ i)] [∀ i, DecidableEq (κ i)]
     (b : ∀ i, Basis (κ i) R (S i ⟶ B)) (c : ∀ i, κ i → (B ⟶ S i))

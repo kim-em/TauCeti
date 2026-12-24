@@ -9,64 +9,70 @@ public import Mathlib.CategoryTheory.GradedObject.Braiding
 public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoid objects in graded objects from homogeneous data
 
-For a monoidal category `C` and an additive monoid `I`, the tensor product of graded objects
-`X ⊗ Y` has the coproduct of the `X i ⊗ Y j` with `i + j = n` in degree `n`, and the unit is
-`𝟙_ C` placed in degree `0`. A monoid object structure on a graded object `X` is therefore the
-same as a family of homogeneous multiplications `X i ⊗ X j ⟶ X (i + j)` together with a unit
-`𝟙_ C ⟶ X 0`, subject to the graded associativity and unit laws. This file proves the
-introduction direction of that description: it assembles such homogeneous data into a monoid
-object, a commutative monoid object when the homogeneous multiplications commute, and recognizes
-morphisms of monoid objects by their homogeneous components. In the other direction, it extracts
-the homogeneous unit and multiplications, together with their laws, from a monoid object in
-graded objects, and their graded commutativity from a commutative one. This is how graded
-algebras such as symmetric algebras, which are naturally described degree by degree, are given
-and used as monoid objects in graded objects.
+For a monoidal category $`C` and an additive monoid $`I`, the tensor product of graded objects
+$`X \otimes Y` has the coproduct of the $`X i \otimes Y j` with $`i + j = n` in degree $`n`, and the
+unit is $`𝟙_C` placed in degree $`0`. A monoid object structure on a graded object $`X` is therefore
+the same as a family of homogeneous multiplications $`X i \otimes X j \longrightarrow X (i + j)`
+together with a unit $`𝟙_C \longrightarrow X 0`, subject to the graded associativity and unit laws.
+This file proves the introduction direction of that description: it assembles such homogeneous data
+into a monoid object, a commutative monoid object when the homogeneous multiplications commute, and
+recognizes morphisms of monoid objects by their homogeneous components. In the other direction, it
+extracts the homogeneous unit and multiplications, together with their laws, from a monoid object in
+graded objects, and their graded commutativity from a commutative one. This is how graded algebras
+such as symmetric algebras, which are naturally described degree by degree, are given and used as
+monoid objects in graded objects.
 
-Homogeneous data can be transported along a lax monoidal functor `F : C ⥤ D`: given
-identifications `e n : Y n ≅ F.obj (X n)`, the multiplications
-`Y i ⊗ Y j ⟶ F.obj (X i) ⊗ F.obj (X j) ⟶ F.obj (X i ⊗ X j) ⟶ F.obj (X (i + j)) ⟶ Y (i + j)`
-and the unit `𝟙_ D ⟶ F.obj (𝟙_ C) ⟶ F.obj (X 0) ⟶ Y 0` satisfy the graded laws whenever the
-original data do, and the graded commutativity law too when `F` is lax braided. This is how a
-graded algebra described degree by degree on presheaves, such as a sectionwise symmetric algebra,
-passes to sheaves along sheafification.
+Homogeneous data can be transported along a lax monoidal functor $`F \colon C \to D`: given
+identifications $`e(n) : Y(n) \cong F(X(n))`, the multiplications
+$`Y(i) \otimes Y(j) \longrightarrow F(X(i)) \otimes F(X(j)) \longrightarrow F(X(i) \otimes X(j)) \longrightarrow F(X(i + j)) \longrightarrow Y(i + j)`
+and the unit
+$`\mathbb{1}_D \longrightarrow F(\mathbb{1}_C) \longrightarrow F(X(0)) \longrightarrow Y(0)` satisfy
+the graded laws whenever the original data do, and the graded commutativity law too when $`F` is lax
+braided. This is how a graded algebra described degree by degree on presheaves, such as a
+sectionwise symmetric algebra, passes to sheaves along sheafification.
 
 ## Main declarations
 
-* `CategoryTheory.GradedObject.Monoidal.mulOfHomogeneous`: the morphism `X ⊗ X ⟶ X` assembled
-  from homogeneous multiplications, characterized by
-  `CategoryTheory.GradedObject.Monoidal.ιTensorObj_mulOfHomogeneous`;
-* `CategoryTheory.GradedObject.Monoidal.oneOfDegreeZero`: the morphism `𝟙_ ⟶ X` determined by a
-  morphism `𝟙_ C ⟶ X 0`;
-* `CategoryTheory.GradedObject.Monoidal.toTensorUnitOfDegreeZero`: the morphism `X ⟶ 𝟙_`
-  determined by a morphism `X 0 ⟶ 𝟙_ C`, when `C` has zero morphisms;
-* `CategoryTheory.GradedObject.monObjOfHomogeneous`: the monoid object structure defined by
+* {forward}`CategoryTheory.GradedObject.Monoidal.mulOfHomogeneous`: the morphism
+  $`X \otimes X \longrightarrow X` assembled from homogeneous multiplications, characterized by
+  {forward}`CategoryTheory.GradedObject.Monoidal.ιTensorObj_mulOfHomogeneous`;
+* {forward}`CategoryTheory.GradedObject.Monoidal.oneOfDegreeZero`: the morphism
+  $`\mathbb{1} \longrightarrow X` determined by a morphism $`𝟙_C \longrightarrow X 0`;
+* {forward}`CategoryTheory.GradedObject.Monoidal.toTensorUnitOfDegreeZero`: the morphism
+  $`X \longrightarrow \mathbb{1}` determined by a morphism $`X 0 \longrightarrow 𝟙_C`, when $`C` has
+  zero morphisms;
+* {forward}`CategoryTheory.GradedObject.monObjOfHomogeneous`: the monoid object structure defined by
   homogeneous data satisfying the graded associativity and unit laws, whose homogeneous unit and
-  multiplications are the given ones (`CategoryTheory.Mon.one_mk_monObjOfHomogeneous`,
-  `CategoryTheory.Mon.mul_mk_monObjOfHomogeneous`);
-* `CategoryTheory.GradedObject.isCommMonObj_monObjOfHomogeneous`: commutativity of that monoid
-  object from graded commutativity of the homogeneous multiplications;
-* `CategoryTheory.GradedObject.isMonHom_of_homogeneous`: a morphism of graded objects between
-  monoid objects is a monoid morphism once it preserves the unit in degree zero and the
+  multiplications are the given ones ({forward}`CategoryTheory.Mon.one_mk_monObjOfHomogeneous`,
+  {forward}`CategoryTheory.Mon.mul_mk_monObjOfHomogeneous`);
+* {forward}`CategoryTheory.GradedObject.isCommMonObj_monObjOfHomogeneous`: commutativity of that
+  monoid object from graded commutativity of the homogeneous multiplications;
+* {forward}`CategoryTheory.GradedObject.isMonHom_of_homogeneous`: a morphism of graded objects
+  between monoid objects is a monoid morphism once it preserves the unit in degree zero and the
   multiplication of homogeneous components;
-* `CategoryTheory.Mon.mul` and `CategoryTheory.Mon.one`: the homogeneous multiplication
-  and degree-zero unit extracted from a monoid object in graded objects, together with their
-  associativity, unit, and functoriality laws and their compatibility with the transports
-  `eqToHom` identifying degrees; `CategoryTheory.CommMon.mul_comm` is their
-  graded commutativity for a commutative monoid object;
-* `CategoryTheory.Mon.hom_ext_of_epi_mul`: morphisms out of an `ℕ`-graded monoid object
-  generated in degree one, in the sense that its unit and the multiplications
-  `A.X n ⊗ A.X 1 ⟶ A.X (n + 1)` are epimorphisms, are determined by their degree-one components;
-* `CategoryTheory.GradedObject.mul_assoc_of_laxMonoidal`,
-  `CategoryTheory.GradedObject.one_mul_of_laxMonoidal`,
-  `CategoryTheory.GradedObject.mul_one_of_laxMonoidal` and
-  `CategoryTheory.GradedObject.mul_comm_of_laxBraided`: the graded laws of homogeneous data
+* {forward}`CategoryTheory.Mon.mul` and {forward}`CategoryTheory.Mon.one`: the homogeneous
+  multiplication and degree-zero unit extracted from a monoid object in graded objects, together
+  with their associativity, unit, and functoriality laws and their compatibility with the transports
+  {name}`CategoryTheory.eqToHom` identifying degrees; {forward}`CategoryTheory.CommMon.mul_comm` is
+  their graded commutativity for a commutative monoid object;
+* {forward}`CategoryTheory.Mon.hom_ext_of_epi_mul`: morphisms out of an $`\mathbb{N}`-graded monoid
+  object generated in degree one, in the sense that its unit and the multiplications
+  $`A_n \otimes A_1 \longrightarrow A_{n + 1}` are epimorphisms, are determined by their degree-one
+  components;
+* {forward}`CategoryTheory.GradedObject.mul_assoc_of_laxMonoidal`,
+  {forward}`CategoryTheory.GradedObject.one_mul_of_laxMonoidal`,
+  {forward}`CategoryTheory.GradedObject.mul_one_of_laxMonoidal` and
+  {forward}`CategoryTheory.GradedObject.mul_comm_of_laxBraided`: the graded laws of homogeneous data
   transported along a lax monoidal (resp. lax braided) functor;
-* `CategoryTheory.GradedObject.map_mul_of_laxMonoidal`: transported morphisms commute with the
-  transported homogeneous multiplications.
+* {forward}`CategoryTheory.GradedObject.map_mul_of_laxMonoidal`: transported morphisms commute with
+  the transported homogeneous multiplications.
 -/
 
 public section
@@ -89,13 +95,14 @@ section Mul
 
 variable (X : GradedObject I C) [HasTensor X X]
 
-/-- The morphism `X ⊗ X ⟶ X` of graded objects whose restriction to the summand `X i ⊗ X j` of
-degree `i + j` is the homogeneous multiplication `mul i j`. -/
+/-- The morphism $`X \otimes X \longrightarrow X` of graded objects whose restriction to the summand
+$`X i \otimes X j` of degree $`i + j` is the homogeneous multiplication {lean}`mul` applied to $`i`
+and $`j`. -/
 def mulOfHomogeneous (mul : ∀ i j, X i ⊗ X j ⟶ X (i + j)) : tensorObj X X ⟶ X :=
   fun _ ↦ tensorObjDesc fun i j h ↦ mul i j ≫ eqToHom (congrArg X h)
 
-/-- On the summand `X i ⊗ X j` of degree `n = i + j`, the assembled multiplication is the
-homogeneous multiplication followed by the transport along `i + j = n`. -/
+/-- On the summand {lean}`X i ⊗ X j` of degree $`n = i + j`, the assembled multiplication is the
+homogeneous multiplication followed by the transport along $`i + j = n`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_mulOfHomogeneous (mul : ∀ i j, X i ⊗ X j ⟶ X (i + j)) (i j n : I)
     (h : i + j = n) :
@@ -120,14 +127,14 @@ lemma tensorUnit_hom_ext {X : GradedObject I C} (f g : tensorUnit ⟶ X) (h : f 
 
 variable (X : GradedObject I C)
 
-/-- The morphism `𝟙_ ⟶ X` of graded objects given in degree zero by `one : 𝟙_ C ⟶ X 0`; in
-every other degree the tensor unit is initial. -/
+/-- The morphism $`\mathbb{1} \longrightarrow X` of graded objects given in degree zero by
+{lean}`one : 𝟙_ C ⟶ X 0`; in every other degree the tensor unit is initial. -/
 def oneOfDegreeZero (one : 𝟙_ C ⟶ X 0) : tensorUnit ⟶ X := fun i ↦
   if h : i = 0 then (singleObjApplyIsoOfEq 0 (𝟙_ C) i h).hom ≫ one ≫ eqToHom (congrArg X h.symm)
   else (isInitialTensorUnitApply i h).to (X i)
 
-/-- In degree zero, the unit determined by `one` is `one`, up to the identification of the
-degree-zero part of the tensor unit with `𝟙_ C`. -/
+/-- In degree zero, the unit determined by {name}`one` is {name}`one`, up to the identification of
+the degree-zero part of the tensor unit with $`𝟙_C`. -/
 @[simp]
 lemma oneOfDegreeZero_zero (one : 𝟙_ C ⟶ X 0) :
     oneOfDegreeZero X one 0 = tensorUnit₀.hom ≫ one := by
@@ -137,20 +144,20 @@ section ToTensorUnit
 
 variable [HasZeroMorphisms C]
 
-/-- The morphism `X ⟶ 𝟙_` of graded objects given in degree zero by `f : X 0 ⟶ 𝟙_ C`; in every
-other degree the tensor unit is a zero object. -/
+/-- The morphism $`X \longrightarrow \mathbb{1}` of graded objects given in degree zero by
+{lean}`f : X 0 ⟶ 𝟙_ C`; in every other degree the tensor unit is a zero object. -/
 def toTensorUnitOfDegreeZero (f : X 0 ⟶ 𝟙_ C) : X ⟶ tensorUnit := fun i ↦
   if h : i = 0 then eqToHom (congrArg X h) ≫ f ≫ (singleObjApplyIsoOfEq 0 (𝟙_ C) i h).inv
   else 0
 
-/-- In degree zero, the morphism determined by `f` is `f`, up to the identification of the
-degree-zero part of the tensor unit with `𝟙_ C`. -/
+/-- In degree zero, the morphism determined by {lean}`f` is {lean}`f`, up to the identification of
+the degree-zero part of the tensor unit with $`𝟙_C`. -/
 @[simp]
 lemma toTensorUnitOfDegreeZero_zero (f : X 0 ⟶ 𝟙_ C) :
     toTensorUnitOfDegreeZero X f 0 = f ≫ tensorUnit₀.inv := by
   simp [toTensorUnitOfDegreeZero, tensorUnit₀]
 
-/-- Away from degree zero, the morphism determined by `f` vanishes. -/
+/-- Away from degree zero, the morphism determined by {lean}`f` vanishes. -/
 lemma toTensorUnitOfDegreeZero_of_ne (f : X 0 ⟶ 𝟙_ C) {i : I} (hi : i ≠ 0) :
     toTensorUnitOfDegreeZero X f i = 0 := by
   simp [toTensorUnitOfDegreeZero, hi]
@@ -197,10 +204,10 @@ variable (X : GradedObject I C) (one : 𝟙_ C ⟶ X 0) (mul : ∀ i j, X i ⊗ 
     (α_ _ _ _).hom ≫ (X i ◁ mul j k) ≫ mul i (j + k) ≫
       eqToHom (congrArg X (add_assoc i j k).symm))
 
-/-- The monoid object structure on a graded object `X` given by a unit `one : 𝟙_ C ⟶ X 0` and
-homogeneous multiplications `mul i j : X i ⊗ X j ⟶ X (i + j)` satisfying the graded unit and
-associativity laws, in which the degrees are identified along `0 + n = n`, `n + 0 = n` and
-`i + (j + k) = i + j + k`. -/
+/-- The monoid object structure on a graded object {lean}`X` given by a unit
+{lean}`one : 𝟙_ C ⟶ X 0` and homogeneous multiplications {lean}`mul : ∀ i j, X i ⊗ X j ⟶ X (i + j)`
+satisfying the graded unit and associativity laws, in which the degrees are identified along
+$`0 + n = n`, $`n + 0 = n` and $`i + (j + k) = i + j + k`. -/
 abbrev monObjOfHomogeneous :
     MonObj X where
   one := Monoidal.oneOfDegreeZero X one
@@ -269,8 +276,8 @@ variable [AddCommMonoid I] [BraidedCategory C]
   [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X₂)]
   [∀ (X₁ X₂ X₃ X₄ : GradedObject I C), HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
-/-- On the summand `X i ⊗ Y j`, the braiding of graded objects is the braiding of `C` followed
-by the inclusion of the summand `Y j ⊗ X i`. -/
+/-- On the summand {lean}`X i ⊗ Y j`, the braiding of graded objects is the braiding of {lean}`C`
+followed by the inclusion of the summand {lean}`Y j ⊗ X i`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj_braiding_hom (X Y : GradedObject I C) (i j n : I) (h : i + j = n) :
     Monoidal.ιTensorObj X Y i j n h ≫ (β_ X Y).hom n =
@@ -287,7 +294,7 @@ variable (X : GradedObject I C) (one : 𝟙_ C ⟶ X 0) (mul : ∀ i j, X i ⊗ 
       eqToHom (congrArg X (add_assoc i j k).symm))
 
 /-- The monoid object defined by homogeneous data is commutative when the homogeneous
-multiplications commute up to the identification of the degrees `i + j` and `j + i`. -/
+multiplications commute up to the identification of the degrees $`i + j` and $`j + i`. -/
 lemma isCommMonObj_monObjOfHomogeneous
     (mul_comm : ∀ i j, (β_ (X i) (X j)).hom ≫ mul j i =
       mul i j ≫ eqToHom (congrArg X (add_comm i j))) :
@@ -316,9 +323,9 @@ variable {I : Type*} [AddSemigroup I] {X : GradedObject I C} {Y : GradedObject I
       (e (i + j)).inv)
 include hmul
 
-/-- Homogeneous multiplications transported along a lax monoidal functor `F` and identifications
-`e n : Y n ≅ F.obj (X n)` are associative, up to the identification of the degrees
-`i + (j + k)` and `i + j + k`, when the original ones are. -/
+/-- Homogeneous multiplications transported along a lax monoidal functor {lean}`F` and
+identifications $`e(n) : Y(n) \cong F(X(n))` are associative, up to the identification of the
+degrees $`i + (j + k)` and $`i + j + k`, when the original ones are. -/
 lemma mul_assoc_of_laxMonoidal
     (mul_assoc : ∀ i j k, (mul i j ▷ X k) ≫ mul (i + j) k =
       (α_ _ _ _).hom ≫ (X i ◁ mul j k) ≫ mul i (j + k) ≫
@@ -360,9 +367,9 @@ variable {I : Type*} [Add I] {X : GradedObject I C} {Y : GradedObject I D}
       (e (i + j)).inv)
 include hmul
 
-/-- Morphisms transported along a lax monoidal functor `F` and identifications
-`e n : Y n ≅ F.obj (X n)`, `e' n : Y' n ≅ F.obj (X' n)` commute with the transported homogeneous
-multiplications when the original morphisms commute with the original ones. -/
+/-- Morphisms transported along a lax monoidal functor {lean}`F` and identifications
+$`e(n) : Y(n) \cong F(X(n))`, {lean}`e' : ∀ n, Y' n ≅ F.obj (X' n)` commute with the transported
+homogeneous multiplications when the original morphisms commute with the original ones. -/
 lemma map_mul_of_laxMonoidal {X' : GradedObject I C} {Y' : GradedObject I D}
     {e' : ∀ n, Y' n ≅ F.obj (X' n)} (mulX' : ∀ i j, X' i ⊗ X' j ⟶ X' (i + j))
     (mulY' : ∀ i j, Y' i ⊗ Y' j ⟶ Y' (i + j))
@@ -395,9 +402,9 @@ variable (one : 𝟙_ C ⟶ X 0) (one' : 𝟙_ D ⟶ Y 0)
   (hone : one' = Functor.LaxMonoidal.ε F ≫ F.map one ≫ (e 0).inv)
 include hone
 
-/-- A unit and homogeneous multiplications transported along a lax monoidal functor `F` and
-identifications `e n : Y n ≅ F.obj (X n)` satisfy the left unit law, up to the identification of
-the degrees `0 + n` and `n`, when the original ones do. -/
+/-- A unit and homogeneous multiplications transported along a lax monoidal functor {lean}`F` and
+identifications {lean}`e n : Y n ≅ F.obj (X n)` satisfy the left unit law, up to the identification
+of the degrees $`0 + n` and {lean}`n`, when the original ones do. -/
 lemma one_mul_of_laxMonoidal
     (one_mul : ∀ n, (one ▷ X n) ≫ mul 0 n =
       (λ_ (X n)).hom ≫ eqToHom (congrArg X (zero_add n).symm)) (n : I) :
@@ -418,9 +425,9 @@ lemma one_mul_of_laxMonoidal
         rw [reassoc_of% core, leftUnitor_naturality_assoc,
           TauCeti.eqToHom_eq_iso_hom_map_eqToHom F e (zero_add n).symm]
 
-/-- A unit and homogeneous multiplications transported along a lax monoidal functor `F` and
-identifications `e n : Y n ≅ F.obj (X n)` satisfy the right unit law, up to the identification of
-the degrees `n + 0` and `n`, when the original ones do. -/
+/-- A unit and homogeneous multiplications transported along a lax monoidal functor {lean}`F` and
+identifications {lean}`e n : Y n ≅ F.obj (X n)` satisfy the right unit law, up to the identification
+of the degrees $`n + 0` and {lean}`n`, when the original ones do. -/
 lemma mul_one_of_laxMonoidal
     (mul_one : ∀ n, (X n ◁ one) ≫ mul n 0 =
       (ρ_ (X n)).hom ≫ eqToHom (congrArg X (add_zero n).symm)) (n : I) :
@@ -457,9 +464,9 @@ variable {I : Type*} [AddCommMagma I] {C D : Type*} [Category* C] [Category* D]
       (e (i + j)).inv)
 include hmul
 
-/-- Homogeneous multiplications transported along a lax braided functor `F` and identifications
-`e n : Y n ≅ F.obj (X n)` are commutative, up to the identification of the degrees `i + j` and
-`j + i`, when the original ones are. -/
+/-- Homogeneous multiplications transported along a lax braided functor {lean}`F` and
+identifications $`e(n) : Y(n) \cong F(X(n))` are commutative, up to the identification of the
+degrees $`i + j` and $`j + i`, when the original ones are. -/
 lemma mul_comm_of_laxBraided
     (mul_comm : ∀ i j, (β_ (X i) (X j)).hom ≫ mul j i =
       mul i j ≫ eqToHom (congrArg X (add_comm i j))) (i j : I) :
@@ -468,9 +475,9 @@ lemma mul_comm_of_laxBraided
     ← F.map_comp_assoc, mul_comm, TauCeti.eqToHom_eq_iso_hom_map_eqToHom F e (add_comm i j)]
   simp
 
-/-- Homogeneous multiplications satisfying commutativity with integer factors `s i j` retain
+/-- Homogeneous multiplications satisfying commutativity with integer factors {lean}`s i j` retain
 those factors when transported along an additive lax braided functor and identifications
-`e n : Y n ≅ F.obj (X n)`. In particular, this transports Koszul signs. -/
+$`e(n) : Y(n) \cong F(X(n))`. In particular, this transports Koszul signs. -/
 lemma mul_comm_zsmul_of_laxBraided [Preadditive C] [Preadditive D] [F.Additive]
     (s : I → I → ℤ)
     (mul_comm : ∀ i j, (β_ (X i) (X j)).hom ≫ mul j i =
@@ -509,8 +516,8 @@ theorem mul_eq (A : Mon (GradedObject I C)) (i j : I) :
     A.mul i j =
       GradedObject.Monoidal.ιTensorObj A.X A.X i j (i + j) rfl ≫ μ[A.X] (i + j) := (rfl)
 
-/-- Multiplication through the summand of degree `n = i + j` is homogeneous multiplication
-followed by the transport along `i + j = n`. -/
+/-- Multiplication through the summand of degree $`n = i + j` is homogeneous multiplication
+followed by the transport along $`i + j = n`. -/
 theorem ιTensorObj_mul (A : Mon (GradedObject I C)) {i j n : I} (h : i + j = n) :
     GradedObject.Monoidal.ιTensorObj A.X A.X i j n h ≫ μ[A.X] n =
       A.mul i j ≫ eqToHom (congrArg A.X h) := by
@@ -519,7 +526,7 @@ theorem ιTensorObj_mul (A : Mon (GradedObject I C)) {i j n : I} (h : i + j = n)
   rfl
 
 /-- Homogeneous multiplication is associative, up to the transport identifying the degrees
-`i + (j + k)` and `i + j + k`. -/
+$`i + (j + k)` and $`i + j + k`. -/
 @[reassoc]
 theorem mul_assoc (A : Mon (GradedObject I C)) (i j k : I) :
     (A.mul i j ▷ A.X k) ≫ A.mul (i + j) k =
@@ -597,7 +604,7 @@ theorem one_map {A B : Mon (GradedObject I C)} (f : A ⟶ B) :
   rw [Category.assoc, hone]
 
 /-- The unit is a left identity for homogeneous multiplication, up to the transport identifying
-the degrees `0 + n` and `n`. -/
+the degrees $`0 + n` and {lean}`n`. -/
 @[reassoc (attr := simp)]
 theorem one_mul (A : Mon (GradedObject I C)) (n : I) :
     (A.one ▷ A.X n) ≫ A.mul 0 n =
@@ -618,7 +625,7 @@ theorem one_mul (A : Mon (GradedObject I C)) (n : I) :
     Category.assoc, eqToHom_trans, eqToHom_refl] using h
 
 /-- The unit is a right identity for homogeneous multiplication, up to the transport identifying
-the degrees `n + 0` and `n`. -/
+the degrees $`n + 0` and {lean}`n`. -/
 @[reassoc (attr := simp)]
 theorem mul_one (A : Mon (GradedObject I C)) (n : I) :
     (A.X n ◁ A.one) ≫ A.mul n 0 =
@@ -679,9 +686,10 @@ variable {C : Type*} [Category* C] [MonoidalCategory C]
   [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X₂)]
   [∀ (X₁ X₂ X₃ X₄ : GradedObject ℕ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
-/-- Morphisms out of an `ℕ`-graded monoid object `A` generated in degree one are determined by
-their degree-one components. Here generation in degree one means that the unit `𝟙_ C ⟶ A.X 0`
-and the multiplications `A.X n ⊗ A.X 1 ⟶ A.X (n + 1)` are epimorphisms. -/
+/-- Morphisms out of an $`\mathbb{N}`-graded monoid object {lean}`A` generated in degree one are
+determined by their degree-one components. Here generation in degree one means that the unit
+{lean}`𝟙_ C ⟶ A.X 0` and the multiplications $`A_n \otimes A_1 \longrightarrow A_{n + 1}` are
+epimorphisms. -/
 theorem hom_ext_of_epi_mul {A B : Mon (GradedObject ℕ C)} [Epi A.one] [∀ n, Epi (A.mul n 1)]
     {f g : A ⟶ B} (h : f.hom 1 = g.hom 1) : f = g := by
   refine Hom.ext (GradedObject.hom_ext _ _ fun n ↦ ?_)
@@ -705,7 +713,7 @@ variable {I : Type*} [AddCommMonoid I] [DecidableEq I] {C : Type*} [Category* C]
     GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
 /-- Homogeneous multiplication of a commutative monoid object is commutative, stated for the
-underlying graded object, whose components are displayed without the `toMon` wrapper. -/
+underlying graded object, whose components are displayed without the {name}`toMon` wrapper. -/
 private theorem mul_comm_aux (X : GradedObject I C) [MonObj X] [IsCommMonObj X] (i j : I) :
     (β_ (X i) (X j)).hom ≫ (Mon.mk X).mul j i =
       (Mon.mk X).mul i j ≫ eqToHom (congrArg X (add_comm i j)) := by
@@ -721,7 +729,7 @@ private theorem mul_comm_aux (X : GradedObject I C) [MonObj X] [IsCommMonObj X] 
   simp
 
 /-- Homogeneous multiplication of a commutative monoid object in graded objects is commutative,
-up to the transport identifying the degrees `i + j` and `j + i`. -/
+up to the transport identifying the degrees $`i + j` and $`j + i`. -/
 @[reassoc]
 theorem mul_comm (A : CommMon (GradedObject I C)) (i j : I) :
     (β_ (A.toMon.X i) (A.toMon.X j)).hom ≫ A.toMon.mul j i =

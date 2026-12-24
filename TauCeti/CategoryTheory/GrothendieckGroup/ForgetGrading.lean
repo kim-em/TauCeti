@@ -6,39 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.GrothendieckGroup.Laurent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the grading on a Grothendieck group
 
-Let `E` be a graded exact category and let `F` be a conflation-exact functor from its underlying
-exact category to an ungraded exact category.  If `F` identifies the grading shift with itself,
-then the induced map on exact Grothendieck groups identifies `[M{1}]` with `[M]`.  Consequently it
-factors through the specialization of graded `K₀` at `q = 1`.
+Let $`E` be a graded exact category and let $`F` be a conflation-exact functor from its underlying
+exact category to an ungraded exact category. If $`F` identifies the grading shift with itself, then
+the induced map on exact Grothendieck groups identifies $`[M\{1\}]` with $`[M]`. Consequently it
+factors through the specialization of graded $`K_0` at $`q = 1`.
 
 This file constructs that factorization.  It also characterizes surjectivity in terms of the
-original map on exact `K₀`, and injectivity in terms of the relations introduced by forgetting the
+original map on exact $`K_0`, and injectivity in terms of the relations introduced by forgetting the
 grading.  Establishing independently checkable hypotheses that imply these conditions requires
 additional structure and is not attempted here; shift compatibility by itself is not sufficient.
 
 ## Main definitions
 
-* `TauCeti.LaurentK0.forgetGradingMap`: the map from graded `K₀` specialized at `q = 1` to the
-  exact `K₀` of an ungraded target.
+* {forward}`TauCeti.LaurentK0.forgetGradingMap`: the map from graded $`K_0` specialized at $`q = 1`
+  to the exact $`K_0` of an ungraded target.
 
 ## Main results
 
-* `TauCeti.LaurentK0.forgetGradingMap_mk_of`: forgetting the grading sends the specialized class
-  of `M` to the class of `F(M)`.
-* `TauCeti.LaurentK0.forgetGradingMap_surjective_iff`: the factor map is surjective exactly when
-  the map before specialization is.
-* `TauCeti.LaurentK0.forgetGradingMap_injective_iff`: the factor map is injective exactly when
-  forgetting introduces no relations beyond specialization at `q = 1`.
+* {forward}`TauCeti.LaurentK0.forgetGradingMap_mk_of`: forgetting the grading sends the specialized
+  class of $`M` to the class of $`F(M)`.
+* {forward}`TauCeti.LaurentK0.forgetGradingMap_surjective_iff`: the factor map is surjective exactly
+  when the map before specialization is.
+* {forward}`TauCeti.LaurentK0.forgetGradingMap_injective_iff`: the factor map is injective exactly
+  when forgetting introduces no relations beyond specialization at $`q = 1`.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
-  Combinatorial Theory, Series A* **185** (2022), Section 2.2, for graded Grothendieck groups and
-  specialization at `q = 1`.
+  Combinatorial Theory, Series A* *185* (2022), Section 2.2, for graded Grothendieck groups and
+  specialization at $`q = 1`.
 -/
 
 public section
@@ -58,8 +61,8 @@ variable {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D]
   [HasBinaryBiproducts D] [EssentiallySmall.{w'} D]
 variable {E : GradedExactStructure C} {E' : ExactStructure D} {F : C ⥤ D} [F.Additive]
 
-/-- The map on underlying exact Grothendieck groups, viewed as a `ℤ`-linear map whose source is
-graded `K₀`.  This is the map which factors through specialization at `q = 1`. -/
+/-- The map on underlying exact Grothendieck groups, viewed as a $`\mathbb{Z}`-linear map whose
+source is graded $`K_0`. This is the map which factors through specialization at $`q = 1`. -/
 noncomputable def forgetGradingUnderlyingMap
     (hF : E.toExactStructure.IsConflationExact E' F) :
     LaurentK0 E →ₗ[ℤ] ExactK0 E' :=
@@ -77,8 +80,8 @@ lemma forgetGradingUnderlyingMap_of
     forgetGradingUnderlyingMap hF (of E X) = ExactK0.of (F.obj X) := by
   rw [← ofExactK0_exactK0_of, forgetGradingUnderlyingMap_ofExactK0, ExactK0.map_of]
 
-/-- If the functor identifies the grading shift with itself, its map on `K₀` sends multiplication
-by `q` to the identity. -/
+/-- If the functor identifies the grading shift with itself, its map on $`K_0` sends multiplication
+by $`q` to the identity. -/
 theorem forgetGradingUnderlyingMap_T_one
     (hF : E.toExactStructure.IsConflationExact E' F) (comm : E.shift.functor ⋙ F ≅ F)
     (x : LaurentK0 E) :
@@ -90,9 +93,9 @@ theorem forgetGradingUnderlyingMap_T_one
     GradedExactStructure.map_shiftEquiv_of_commShift hF comm,
     forgetGradingUnderlyingMap_ofExactK0]
 
-/-- **The comparison after forgetting the grading.**  A conflation-exact functor which identifies
-its composite with the grading shift with itself induces a map from graded `K₀` specialized at
-`q = 1` to the exact Grothendieck group of its ungraded target. -/
+/-- *The comparison after forgetting the grading.*  A conflation-exact functor which identifies
+its composite with the grading shift with itself induces a map from graded $`K_0` specialized at
+$`q = 1` to the exact Grothendieck group of its ungraded target. -/
 noncomputable def forgetGradingMap
     (hF : E.toExactStructure.IsConflationExact E' F) (comm : E.shift.functor ⋙ F ≅ F) :
     LaurentSpecialization (1 : ℤˣ) (LaurentK0 E) →ₗ[ℤ] ExactK0 E' :=
@@ -149,7 +152,7 @@ theorem forgetGradingMap_surjective_iff
       rfl
 
 /-- The comparison after forgetting grading is injective exactly when the kernel of the original
-map consists of the relations imposed by specialization at `q = 1`. -/
+map consists of the relations imposed by specialization at $`q = 1`. -/
 theorem forgetGradingMap_injective_iff
     (hF : E.toExactStructure.IsConflationExact E' F) (comm : E.shift.functor ⋙ F ≅ F) :
     Function.Injective (forgetGradingMap hF comm) ↔

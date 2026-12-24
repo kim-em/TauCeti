@@ -9,35 +9,44 @@ public import TauCeti.CategoryTheory.Abelian.Tower.SixTerm
 public import TauCeti.CategoryTheory.Filtration.TowerLimOne.Basic
 import Mathlib.CategoryTheory.Filtered.Final
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Completeness of a filtration through `lim¹` of its steps
+# Completeness of a filtration through $`\lim^1` of its steps
 
-Let `F` be a decreasing filtration of an object `X` of an abelian category with countable products,
-indexed by `ℤᵒᵖ`, with step tower `n ↦ F^n X` (`n : ℕ`). A complete filtration is separated and has
-`lim¹_n F^n X = 0` (`CategoryTheory.FilteredObject.IsComplete.isZero_towerLimOne_stepTower`). We
-prove the converse when countable products are exact (`CountableAB4Star`): a separated filtration
-with `lim¹_n F^n X = 0` is complete.
+Let $`F` be a decreasing filtration of an object $`X` of an abelian category with countable
+products, indexed by $`\mathbb{Z}^{\mathrm{op}}`, with step tower $`n \mapsto F^n X`
+($`n : \mathbb{N}`). A complete filtration is separated and has $`\lim^1_n F^n X = 0`
+({name}`CategoryTheory.FilteredObject.IsComplete.isZero_towerLimOne_stepTower`). We prove the
+converse when countable products are exact
+({forward_lean (ns := CategoryTheory.FilteredObject.IsSeparated)}`CountableAB4Star`): a separated
+filtration with $`\lim^1_n F^n X = 0` is complete.
 
-The levelwise short exact sequences `0 ⟶ F^n X ⟶ X ⟶ X / F^n X ⟶ 0` form a short exact sequence of
-towers, with the constant tower on `X` in the middle, whose `lim` is `X`. Its six-term sequence
-(`CategoryTheory.ShortComplex.ShortExact.towerLim_sixTerm_exact`) begins
-`0 ⟶ lim_n F^n X ⟶ X ⟶ lim_n X / F^n X ⟶ lim¹_n F^n X`. The limit of the steps vanishes for a
-separated filtration, since a morphism into it factors through every step; so `X ⟶ lim_n X / F^n X`
-is a monomorphism, and an epimorphism when `lim¹_n F^n X = 0`. The indices `n ≥ 0` are cofinal in
-`ℤ`, so this makes `X` the limit of all the quotients `X / F^p X`.
+The levelwise short exact sequences
+$`0 \longrightarrow F^n X \longrightarrow X \longrightarrow X / F^n X \longrightarrow 0` form a
+short exact sequence of towers, with the constant tower on $`X` in the middle, whose $`\lim` is
+$`X`. Its six-term sequence ({name}`CategoryTheory.ShortComplex.ShortExact.towerLim_sixTerm_exact`)
+begins
+$`0 \longrightarrow \lim_n F^n X \longrightarrow X \longrightarrow \lim_n X / F^n X \longrightarrow \lim^1_n F^n X`.
+The limit of the steps vanishes for a separated filtration, since a morphism into it factors through
+every step; so $`X \longrightarrow \lim_n X / F^n X` is a monomorphism, and an epimorphism when
+$`\lim^1_n F^n X = 0`. The indices $`n \ge 0` are cofinal in $`\mathbb{Z}`, so this makes $`X` the
+limit of all the quotients $`X / F^p X`.
 
 ## Main declarations
 
-* `CategoryTheory.FilteredObject.stepTowerShortComplex`,
-  `CategoryTheory.FilteredObject.stepTowerShortComplex_shortExact`: the short exact sequence of
-  towers `0 ⟶ (n ↦ F^n X) ⟶ X ⟶ (n ↦ X / F^n X) ⟶ 0`.
-* `CategoryTheory.FilteredObject.IsSeparated.isZero_towerLim_stepTower`: a separated filtration has
-  `lim_n F^n X = 0`.
-* `CategoryTheory.FilteredObject.isComplete_of_isSeparated_of_isZero_towerLimOne`,
-  `CategoryTheory.FilteredObject.isComplete_iff_isSeparated_and_isZero_towerLimOne`: under
-  `CountableAB4Star`, a filtration is complete exactly when it is separated and
-  `lim¹_n F^n X = 0`.
+* {forward}`CategoryTheory.FilteredObject.stepTowerShortComplex`,
+  {forward}`CategoryTheory.FilteredObject.stepTowerShortComplex_shortExact`: the short exact
+  sequence of towers
+  $`0 \longrightarrow (n \mapsto F^n X) \longrightarrow X \longrightarrow (n \mapsto X / F^n X) \longrightarrow 0`.
+* {forward}`CategoryTheory.FilteredObject.IsSeparated.isZero_towerLim_stepTower`: a separated
+  filtration has $`\lim_n F^n X = 0`.
+* {forward}`CategoryTheory.FilteredObject.isComplete_of_isSeparated_of_isZero_towerLimOne`,
+  {forward}`CategoryTheory.FilteredObject.isComplete_iff_isSeparated_and_isZero_towerLimOne`: under
+  {forward_lean (ns := CategoryTheory.FilteredObject.IsSeparated)}`CountableAB4Star`, a filtration
+  is complete exactly when it is separated and $`\lim^1_n F^n X = 0`.
 
 ## References
 
@@ -55,7 +64,8 @@ open Limits Opposite
 
 variable {C : Type*} [Category* C] [Abelian C] (F : FilteredObject C ℤᵒᵖ)
 
-/-- The inclusions `F^n X ⟶ X`, as a morphism from the step tower to the constant tower. -/
+/-- The inclusions $`F^n X \longrightarrow X`, as a morphism from the step tower to the constant
+tower. -/
 @[expose, simps]
 def stepTowerConstι : F.stepTower ⟶ (Functor.const ℕᵒᵖ).obj F.X where
   app n := F.stepι (op (n.unop : ℤ))
@@ -63,14 +73,15 @@ def stepTowerConstι : F.stepTower ⟶ (Functor.const ℕᵒᵖ).obj F.X where
     rw [← stepTowerι_eq, ← stepTowerι_eq]
     exact (F.stepTower_map_stepTowerι (leOfHom f.unop)).trans (Category.comp_id _).symm
 
-/-- The projections `X ⟶ X / F^n X`, as a morphism from the constant tower to the quotient
-tower. -/
+/-- The projections $`X \longrightarrow X / F^n X`, as a morphism from the constant tower to the
+quotient tower. -/
 @[expose, simps]
 def constQuotientTowerπ : (Functor.const ℕᵒᵖ).obj F.X ⟶ F.quotientTower where
   app n := cokernel.π (F.stepι (op (n.unop : ℤ)))
   naturality _ _ f := (Category.id_comp _).trans (F.cokernel_π_quotientTower_map f).symm
 
-/-- The short complex of towers `(n ↦ F^n X) ⟶ X ⟶ (n ↦ X / F^n X)`. -/
+/-- The short complex of towers
+$`(n \mapsto F^n X) \longrightarrow X \longrightarrow (n \mapsto X / F^n X)`. -/
 @[expose, simps]
 def stepTowerShortComplex : ShortComplex (ℕᵒᵖ ⥤ C) where
   f := F.stepTowerConstι
@@ -79,7 +90,9 @@ def stepTowerShortComplex : ShortComplex (ℕᵒᵖ ⥤ C) where
     ext n
     exact cokernel.condition (F.stepι (op ((unop n : ℕ) : ℤ)))
 
-/-- The sequence of towers `0 ⟶ (n ↦ F^n X) ⟶ X ⟶ (n ↦ X / F^n X) ⟶ 0` is short exact. -/
+/-- The sequence of towers
+$`0 \longrightarrow (n \mapsto F^n X) \longrightarrow X \longrightarrow (n \mapsto X / F^n X) \longrightarrow 0`
+is short exact. -/
 theorem stepTowerShortComplex_shortExact : F.stepTowerShortComplex.ShortExact :=
   ShortComplex.shortExact_of_forall_evaluation _ fun n ↦
     ShortComplex.ShortExact.mk' (ShortComplex.exact_cokernel (F.stepι (op ((unop n : ℕ) : ℤ))))
@@ -87,8 +100,8 @@ theorem stepTowerShortComplex_shortExact : F.stepTowerShortComplex.ShortExact :=
 
 variable {F}
 
-/-- **The limit of the steps of a separated filtration vanishes.** A separated filtration has
-`lim_n F^n X = 0`; no exactness of products is needed. -/
+/-- *The limit of the steps of a separated filtration vanishes.* A separated filtration has
+$`\lim_n F^n X = 0`; no exactness of products is needed. -/
 theorem IsSeparated.isZero_towerLim_stepTower [HasCountableProducts C] (hF : F.IsSeparated) :
     IsZero F.stepTower.towerLim := by
   set k := kernel.ι F.stepTower.towerDifference
@@ -117,8 +130,8 @@ theorem IsSeparated.isZero_towerLim_stepTower [HasCountableProducts C] (hF : F.I
 
 variable [HasCountableProducts C] [CountableAB4Star C]
 
-/-- The projections `X ⟶ X / F^n X` identify `X` with `lim_n X / F^n X` when the filtration is
-separated and `lim¹_n F^n X = 0`. -/
+/-- The projections $`X \longrightarrow X / F^n X` identify {name}`X` with $`\lim_n X / F^n X` when
+the filtration is separated and $`\lim^1_n F^n X = 0`. -/
 private theorem isIso_towerLimMap_constQuotientTowerπ (hF : F.IsSeparated)
     (h : IsZero F.stepTower.towerLimOne) : IsIso (Functor.towerLimMap F.constQuotientTowerπ) := by
   have hS := F.stepTowerShortComplex_shortExact
@@ -128,7 +141,7 @@ private theorem isIso_towerLimMap_constQuotientTowerπ (hF : F.IsSeparated)
     hS.epi_towerLimMap_of_isZero_towerLimOne h
   exact isIso_of_mono_of_epi (Functor.towerLimMap F.stepTowerShortComplex.g)
 
-/-- **Separated filtrations with vanishing `lim¹` of their steps are complete**, when countable
+/-- *Separated filtrations with vanishing $`\lim^1` of their steps are complete*, when countable
 products are exact. -/
 theorem isComplete_of_isSeparated_of_isZero_towerLimOne (hF : F.IsSeparated)
     (h : IsZero F.stepTower.towerLimOne) : F.IsComplete := by
@@ -145,8 +158,9 @@ theorem isComplete_of_isSeparated_of_isZero_towerLimOne (hF : F.IsSeparated)
   exact .mk ((Functor.Initial.isLimitWhiskerEquiv _ _)
     (F.quotientTowerCone_eq_whisker ▸ (F.quotientTower.isLimitTowerLimCone).ofIsoLimit e.symm))
 
-/-- **Completeness through `lim¹`.** When countable products are exact, a decreasing filtration
-is complete exactly when it is separated and the steps `F^n X` (`n : ℕ`) have `lim¹ = 0`. -/
+/-- *Completeness through $`\lim^1`.* When countable products are exact, a decreasing filtration is
+complete exactly when it is separated and the steps $`F^n X` ($`n : \mathbb{N}`) have $`\lim^1 = 0`.
+-/
 theorem isComplete_iff_isSeparated_and_isZero_towerLimOne :
     F.IsComplete ↔ F.IsSeparated ∧ IsZero F.stepTower.towerLimOne :=
   ⟨fun hF ↦ ⟨hF.isSeparated, hF.isZero_towerLimOne_stepTower⟩,

@@ -7,33 +7,44 @@ module
 
 public import TauCeti.CategoryTheory.Limits.Reindex
 public import TauCeti.CategoryTheory.Grothendieck.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back sections of a Grothendieck construction
 
-A section can be restricted along any functor of base categories. The resulting
-section of the reindexed Grothendieck construction has the original objects and
-arrows after applying `Grothendieck.pre`. This is the section transport needed
-to compare represented coefficient diagrams over different bases.
+A section can be restricted along any functor of base categories. The resulting section of the
+reindexed Grothendieck construction has the original objects and arrows after applying
+{name (full := CategoryTheory.Grothendieck.pre)}`Grothendieck.pre`. This is the section transport
+needed to compare represented coefficient diagrams over different bases.
 
-The construction uses Mathlib's `Grothendieck.pre` and `Functor.Fiber`, retaining
-strict sections and vertical natural transformations on their existing carriers.
-`Section.pullbackFunctor` restricts sections and labels, and `Section.pullback_id`
-and `Section.pullback_comp` give its laws under changes of base.
+The construction uses Mathlib's {name (full := CategoryTheory.Grothendieck.pre)}`Grothendieck.pre`
+and {name (full := CategoryTheory.Functor.Fiber)}`Functor.Fiber`, retaining strict sections and
+vertical natural transformations on their existing carriers.
+{forward (full := TauCeti.CategoryTheory.Grothendieck.Section.pullbackFunctor)}`Section.pullbackFunctor`
+restricts sections and labels, and
+{forward (full := TauCeti.CategoryTheory.Grothendieck.Section.pullback_id)}`Section.pullback_id` and
+{forward (full := TauCeti.CategoryTheory.Grothendieck.Section.pullback_comp)}`Section.pullback_comp`
+give its laws under changes of base.
 
-For a represented coefficient diagram, `Section.coefficientRestriction` maps the
-old section limit to the new one. Its projection formula and label-equivariance
-law characterize restriction of matching families. It is invertible for an
-initial base functor. This uses `NatTrans.reindexLimitMap` from
-`TauCeti.CategoryTheory.Limits.Reindex`, without requiring limits along sections
-other than those being compared.
+For a represented coefficient diagram,
+{forward (full := TauCeti.CategoryTheory.Grothendieck.Section.coefficientRestriction)}`Section.coefficientRestriction`
+maps the old section limit to the new one. Its projection formula and label-equivariance law
+characterize restriction of matching families. It is invertible for an initial base functor. This
+uses {name (full := CategoryTheory.NatTrans.reindexLimitMap)}`NatTrans.reindexLimitMap` from
+{module}`TauCeti.CategoryTheory.Limits.Reindex`, without requiring limits along sections other than
+those being compared.
 
 ## Attribution
 
-Adapted from `Mei/CategoryTheory/Grothendieck/Pullback.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/Pullback.lean][Pullback] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original author credit is retained; the file uses the required Tau Ceti copyright header.
+
+[Pullback]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Grothendieck/Pullback.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -47,7 +58,7 @@ namespace CategoryTheory.Grothendieck
 variable {D : Type u} [Category.{v} D] {E : Type u'} [Category.{v'} E]
   {C : D ⥤ Cat.{w, z}} (G : E ⥤ D)
 
-/-- Reindex an object whose base is in the image of `G`. -/
+/-- Reindex an object whose base is in the image of {lean}`G`. -/
 abbrev liftObj (X : Grothendieck C) (e : E) (h : X.base = G.obj e) :
     Grothendieck (G ⋙ C) := ⟨e, cast (congrArg (fun d => ↥(C.obj d)) h) X.fiber⟩
 
@@ -103,7 +114,7 @@ theorem pre_map_liftHom {X Y : Grothendieck C} {e e' : E} (f : X ⟶ Y) (g : e �
     -- The reindexed and original fiber categories are definitionally the same.
     erw [eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
 
-/-- Base arrows together with their images under `pre` determine a morphism. -/
+/-- Base arrows together with their images under {name}`pre` determine a morphism. -/
 theorem hom_ext_of_pre {X Y : Grothendieck (G ⋙ C)} {f g : X ⟶ Y}
     (hb : f.base = g.base) (hf : (pre C G).map f = (pre C G).map g) : f = g := by
   apply Grothendieck.ext _ _ hb
@@ -138,7 +149,7 @@ theorem liftObj_map {C' : D ⥤ Cat.{w, z}} (h : C ⟶ C')
   rfl
 
 /-- Reindexing commutes with fiber functors on morphisms, with the endpoints
-identified by `liftObj_map`. -/
+identified by {name}`liftObj_map`. -/
 theorem liftHom_map {C' : D ⥤ Cat.{w, z}} (h : C ⟶ C') {X Y : Grothendieck C} {e e' : E}
     (f : X ⟶ Y) (g : e ⟶ e')
     (hx : X.base = G.obj e) (hy : Y.base = G.obj e')
@@ -162,12 +173,12 @@ theorem liftHom_map {C' : D ⥤ Cat.{w, z}} (h : C ⟶ C') {X Y : Grothendieck C
   erw [eqToHom_refl, Category.id_comp]
   erw [Category.id_comp, Category.id_comp]
 
-/-- The object of a functor over `G` lies over the corresponding object of `G`. -/
+/-- The object of a functor over {lean}`G` lies over the corresponding object of {lean}`G`. -/
 theorem base_eq_of_comp_forget {S : E ⥤ Grothendieck C}
     (hS : S ⋙ forget C = G) (e : E) : (S.obj e).base = G.obj e :=
   Functor.congr_obj hS e
 
-/-- Lift a functor over `G` to the reindexed Grothendieck construction. -/
+/-- Lift a functor over {lean}`G` to the reindexed Grothendieck construction. -/
 -- The object formula must compute to type liftFunctor_map and vertical base identities.
 @[expose]
 def liftFunctor (S : E ⥤ Grothendieck C) (hS : S ⋙ forget C = G) :
@@ -210,7 +221,7 @@ theorem liftFunctor_comp_forget (S : E ⥤ Grothendieck C) (hS : S ⋙ forget C 
   dsimp
   exact heq_of_eq (liftHom_base G _ _ _ _ _)
 
-/-- Composing a lift with `pre` gives the original functor. -/
+/-- Composing a lift with {name}`pre` gives the original functor. -/
 @[simp]
 theorem liftFunctor_comp_pre (S : E ⥤ Grothendieck C) (hS : S ⋙ forget C = G) :
     liftFunctor G S hS ⋙ pre C G = S := by
@@ -233,7 +244,7 @@ theorem liftFunctor_comp_map {C' : D ⥤ Cat.{w, z}} (h : C ⟶ C') (S : E ⥤ G
 
 variable {S T : E ⥤ Grothendieck C} (hS : S ⋙ forget C = G) (hT : T ⋙ forget C = G)
 
-/-- A vertical transformation of functors over `G` lifts to the reindexed construction. -/
+/-- A vertical transformation of functors over {lean}`G` lifts to the reindexed construction. -/
 def liftNatTrans (α : S ⟶ T)
     (hα : whiskerRight α (forget C) = eqToHom hS ≫ eqToHom hT.symm) :
     liftFunctor G S hS ⟶ liftFunctor G T hT where
@@ -347,7 +358,7 @@ def pullbackHom {s t : Section C} (α : s ⟶ t) : pullback G s ⟶ pullback G t
           eqToHom_app, eqToHom_app]))
     (liftNatTrans_over G _ _ _ _)
 
-/-- After applying `pre`, a restricted label is the original label at the reindexed object. -/
+/-- After applying {name}`pre`, a restricted label is the original label at the reindexed object. -/
 @[simp]
 theorem pre_map_hom_pullbackHom {s t : Section C} (α : s ⟶ t) (e : E) :
     (pre C G).map ((hom (pullbackHom G α)).app e) =

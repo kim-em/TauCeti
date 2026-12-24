@@ -8,26 +8,30 @@ module
 public import TauCeti.CategoryTheory.Graded.Multilinear.Basic
 public import TauCeti.Algebra.Module.GradedModule.Multilinear.Suspension
 public import Mathlib.Algebra.Module.Submodule.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension of operations on composable paths
 
-An arity-`n` operation of degree `2 - n` on a graded linear quiver corresponds to a degree-one
-operation on its suspended Hom modules. `GradedLinearQuiver.pathSuspensionEquiv` implements
-this correspondence for each composable string, including both round trips. Inputs retain
-Keller's order `(aₙ, …, a₁)`.
+An arity-$`n` operation of degree $`2 - n` on a graded linear quiver corresponds to a degree-one
+operation on its suspended Hom modules.
+{forward (full := TauCeti.GradedLinearQuiver.pathSuspensionEquiv)}`GradedLinearQuiver.pathSuspensionEquiv`
+implements this correspondence for each composable string, including both round trips. Inputs retain
+Keller's order $`(a_n, \ldots, a_1)`.
 
 Both sides are families of multilinear maps on homogeneous pieces. The construction extends
 these families to total Hom modules, applies the dependent suspension equivalence, and restricts
 back to pieces. No casts of multilinear maps along equalities of degrees are part of the API.
 The evaluation formula measures the sign in the original degrees, so an input of suspended
-degree `d` contributes `d + 1`. The unary and binary formulas pin the differential and
+degree $`d` contributes $`d + 1`. The unary and binary formulas pin the differential and
 composition conventions used for higher categories.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Sections 3.6 and 7.1.
-* E. Getzler and J. D. S. Jones, *A-infinity algebras and the cyclic bar complex*, Sections 1--2.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Sections 3.6 and 7.1.
+* E. Getzler and J. D. S. Jones, _A-infinity algebras and the cyclic bar complex_, Sections 1--2.
 -/
 
 public section
@@ -41,15 +45,15 @@ universe u v w
 variable (R : Type w) [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
   {n : ℕ} (X : Fin (n + 1) → C)
 
-/-- Degree-one path operations on suspended Hom modules. An input of suspended degree `d i`
-is an original morphism of degree `d i + 1`; the output has original degree `∑ i, d i + 2`. -/
+/-- Degree-one path operations on suspended Hom modules. An input of suspended degree $`d(i)`
+is an original morphism of degree $`d(i) + 1`; the output has original degree $`\sum_i d(i) + 2`. -/
 abbrev SuspendedPathOperation := ∀ d : Fin n → ℤ,
   MultilinearMap (RingHom.id R) (fun i : Fin n ↦ grHom R (X i.rev.castSucc) (X i.rev.succ) (d i +
       1))
     (grHom R (X 0) (X (Fin.last n)) (((∑ i, d i) + 1) + 1))
 
 /-- Suspension and unsuspension give mutually inverse linear correspondences between
-degree-`2 - n` path operations and degree-one operations on suspended Hom modules. -/
+degree-$`2 - n` path operations and degree-one operations on suspended Hom modules. -/
 noncomputable def pathSuspensionEquiv :
     PathOperation R X (2 - n) ≃ₗ[R] SuspendedPathOperation R X := by
   let G := fun i : Fin n ↦ grading (R := R) (X i.rev.castSucc) (X i.rev.succ)
@@ -107,7 +111,7 @@ theorem coe_pathSuspensionEquiv_apply_one (X : Fin 2 → C)
   rw [coe_pathSuspensionEquiv_apply]
   simp
 
-/-- Binary suspension has sign `(-1)^|g|` on inputs `(g,f)`, where `|g|` is the original
+/-- Binary suspension has sign $`(-1)^{|g|}` on inputs $`(g,f)`, where $`|g|` is the original
 degree of the first input. There is no change to the order of composable morphisms. -/
 theorem coe_pathSuspensionEquiv_apply_two (X : Fin 3 → C)
     (f : PathOperation R X 0) (d : Fin 2 → ℤ)

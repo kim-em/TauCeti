@@ -13,32 +13,36 @@ public import Mathlib.CategoryTheory.Abelian.Transfer
 public import Mathlib.CategoryTheory.GradedObject.Single
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive structures on graded objects
 
-This file equips Mathlib's canonical category `CategoryTheory.GradedObject β C` with the
-pointwise preadditive, linear, and abelian structures inherited from `C`, with morphisms added
-and scaled componentwise (`CategoryTheory.GradedObject.add_apply`,
-`CategoryTheory.GradedObject.smul_apply`).
-It also records that the canonical reindexing and shift functors are additive and linear, that
-evaluation in a single degree preserves finite limits and colimits, so that a short exact sequence
-of graded objects is short exact in every degree, and that totalizing a graded object,
-`X ↦ ∐ᵢ Xᵢ`, is left adjoint to the constant graded object
-(`TauCeti.gradedObjectTotalAdjunction`), and is the colimit functor of the corresponding discrete
-diagram (`TauCeti.gradedObjectTotalIso`). Totalizing is therefore additive and preserves all
-colimits; it also preserves finite limits when coproducts in `C` are exact, as for modules, so that
-it is an exact functor. The total object of an object placed in a single degree is that object
-(`TauCeti.gradedObjectTotalSingleIso`). A scalar `r` with `r • 𝟙 = 0` on each summand
-of a coproduct `X.mapObj p i` also kills the coproduct
-(`CategoryTheory.GradedObject.smul_id_mapObj_eq_zero`).
+This file equips Mathlib's canonical category {forward_lean}`CategoryTheory.GradedObject β C` with
+the pointwise preadditive, linear, and abelian structures inherited from $`C`, with morphisms added
+and scaled componentwise ({forward}`CategoryTheory.GradedObject.add_apply`,
+{forward}`CategoryTheory.GradedObject.smul_apply`). It also records that the canonical reindexing
+and shift functors are additive and linear, that evaluation in a single degree preserves finite
+limits and colimits, so that a short exact sequence of graded objects is short exact in every
+degree, and that totalizing a graded object, $`X \mapsto \coprod_i X_i`, is left adjoint to the
+constant graded object ({forward}`TauCeti.gradedObjectTotalAdjunction`), and is the colimit functor
+of the corresponding discrete diagram ({forward}`TauCeti.gradedObjectTotalIso`). Totalizing is
+therefore additive and preserves all colimits; it also preserves finite limits when coproducts in
+$`C` are exact, as for modules, so that it is an exact functor. The total object of an object placed
+in a single degree is that object ({forward}`TauCeti.gradedObjectTotalSingleIso`). A scalar $`r`
+with $`r \cdot 𝟙 = 0` on each summand of a coproduct {name}`CategoryTheory.GradedObject.mapObj` of
+$`X` along $`p` at $`i` (written X.mapObj p i) also kills the coproduct
+({forward}`CategoryTheory.GradedObject.smul_id_mapObj_eq_zero`).
 
-Mathlib provides the category of graded objects and its grading shift, but not these
-structures. They are what homological algebra needs: `Ext` groups, and hence the graded
-Ext-Euler form `χ_q(X, Y) = ∑ n, j, (-1)ⁿ q⁻ʲ dim Extⁿ(X, Y{j})`, are only defined in an abelian
-category, and the q-Euler form uses the grading shift as a linear autoequivalence. With these
-instances, categories of graded objects such as graded vector spaces
-`GradedObjectWithShift (-1) (ModuleCat k)` become examples of the graded Ext-Euler formalism.
+Mathlib provides the category of graded objects and its grading shift, but not these structures.
+They are what homological algebra needs: $`\operatorname{Ext}` groups, and hence the graded
+Ext-Euler form $`\chi_q(X, Y) = \sum_{n, j} (-1)^n q^{-j} \dim \operatorname{Ext}^n(X, Y\{j\})`, are
+only defined in an abelian category, and the q-Euler form uses the grading shift as a linear
+autoequivalence. With these instances, categories of graded objects such as graded vector spaces
+{name}`CategoryTheory.GradedObjectWithShift` with shift $`-1` over {name}`ModuleCat` of $`k`
+(GradedObjectWithShift (-1) (ModuleCat k)) become examples of the graded Ext-Euler formalism.
 -/
 
 public section
@@ -109,10 +113,10 @@ theorem mono_of_mono_apply {β : Type w} {X Y : GradedObject β C} (f : X ⟶ Y)
     (_ : ∀ i, Mono (f i)) : Mono f :=
   ⟨fun _ _ h => funext fun i => (cancel_mono (f i)).1 (congr_fun h i)⟩
 
-/-- A scalar `r` kills the coproduct `X.mapObj p i`, in the sense that
-`r • 𝟙 (X.mapObj p i) = 0`, if it kills every summand `X j` with `p j = i`. This applies to
-natural numbers and integers through `CategoryTheory.Linear.preadditiveNatLinear` and
-`CategoryTheory.Linear.preadditiveIntLinear`. -/
+/-- A scalar {lean}`r` kills the coproduct {lean}`X.mapObj p i`, in the sense that
+{lean}`r • 𝟙 (X.mapObj p i) = 0`, if it kills every summand $`X(j)` with $`p(j) = i`. This applies
+to natural numbers and integers through {name}`CategoryTheory.Linear.preadditiveNatLinear` and
+{name}`CategoryTheory.Linear.preadditiveIntLinear`. -/
 theorem smul_id_mapObj_eq_zero {β : Type w} {γ : Type*} {R : Type*} [Semiring R] [Preadditive C]
     [Linear R C] {X : GradedObject β C} {p : β → γ} [X.HasMap p] {i : γ} {r : R}
     (h : ∀ j, p j = i → r • 𝟙 (X j) = 0) : r • 𝟙 (X.mapObj p i) = 0 :=
@@ -146,16 +150,16 @@ instance gradedObjectShiftFunctorLinear {β : Type*} [AddCommGroup β] [Preaddit
     (shiftFunctor (GradedObjectWithShift s C) n).Linear R where
   map_smul _ _ := rfl
 
-/-- The functor of Mathlib's canonical shift autoequivalence on graded objects is additive.
-This is `gradedObjectShiftFunctorAdditive`, restated because `shiftEquiv'` is not reducible, so
-instance search does not see that its functor is `shiftFunctor`. -/
+/-- The functor of Mathlib's canonical shift autoequivalence on graded objects is additive. This is
+{name}`gradedObjectShiftFunctorAdditive`, restated because {name}`shiftEquiv'` is not reducible, so
+instance search does not see that its functor is {name}`shiftFunctor`. -/
 instance gradedObjectShiftEquivFunctorAdditive {β : Type*} [AddCommGroup β] [Preadditive C]
     (s : β) (n : ℤ) : (shiftEquiv (GradedObjectWithShift s C) n).functor.Additive :=
   gradedObjectShiftFunctorAdditive s n
 
-/-- The functor of Mathlib's canonical shift autoequivalence on graded objects is linear.
-This is `gradedObjectShiftFunctorLinear`, restated because `shiftEquiv'` is not reducible, so
-instance search does not see that its functor is `shiftFunctor`. -/
+/-- The functor of Mathlib's canonical shift autoequivalence on graded objects is linear. This is
+{name}`gradedObjectShiftFunctorLinear`, restated because {name}`shiftEquiv'` is not reducible, so
+instance search does not see that its functor is {name}`shiftFunctor`. -/
 instance gradedObjectShiftEquivFunctorLinear {β : Type*} [AddCommGroup β] [Preadditive C]
     (R : Type t) [Semiring R] [Linear R C] (s : β) (n : ℤ) :
     (shiftEquiv (GradedObjectWithShift s C) n).functor.Linear R :=
@@ -166,8 +170,9 @@ instance gradedObjectHasFiniteLimits (β : Type w) [HasFiniteLimits C] :
     HasFiniteLimits (GradedObject β C) :=
   ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence (piEquivalenceFunctorDiscrete β C).functor⟩
 
-/-- The projection `GradedObject.eval b` is evaluation at `⟨b⟩` under the equivalence of graded
-objects with functors out of the discrete category. -/
+/-- The projection {lean}`(GradedObject.eval b : GradedObject β C ⥤ C)` is evaluation at
+$`\langle b\rangle` under the equivalence of graded objects with functors out of the discrete
+category. -/
 private def gradedObjectEvalIso (β : Type w) (b : β) :
     (piEquivalenceFunctorDiscrete β C).functor ⋙ (evaluation _ C).obj ⟨b⟩ ≅
       GradedObject.eval b :=
@@ -190,8 +195,8 @@ noncomputable instance gradedObjectAbelian (β : Type w) [Abelian C] :
   let _ : Preadditive (β → C) := gradedObjectPreadditive β
   exact abelianOfEquivalence (piEquivalenceFunctorDiscrete β C).functor
 
-/-- **Totalizing a graded object is left adjoint to the constant graded object**: morphisms
-`∐ᵢ Xᵢ ⟶ Y` correspond to families of morphisms `Xᵢ ⟶ Y`. -/
+/-- *Totalizing a graded object is left adjoint to the constant graded object*: morphisms
+$`\coprod_i X_i \longrightarrow Y` correspond to families of morphisms $`X_i \longrightarrow Y`. -/
 noncomputable def gradedObjectTotalAdjunction (β : Type) (C : Type u) [Category.{v} C]
     [HasCoproducts.{0} C] : GradedObject.total β C ⊣ Functor.pi' fun _ : β ↦ 𝟭 C := by
   -- `GradedObject.total` is by definition `X ↦ ∐ᵢ Xᵢ`, the colimit of the diagram
@@ -200,8 +205,8 @@ noncomputable def gradedObjectTotalAdjunction (β : Type) (C : Type u) [Category
   exact ((piEquivalenceFunctorDiscrete β C).toAdjunction.comp colimConstAdj).ofNatIsoRight
     (Iso.refl _)
 
-/-- `GradedObject.total β C` is the colimit functor of the corresponding diagram
-`Discrete β ⥤ C`. -/
+/-- {lean}`GradedObject.total β C` is the colimit functor of the corresponding diagram
+{lean}`Discrete β ⥤ C`. -/
 noncomputable def gradedObjectTotalIso (β : Type) (C : Type u) [Category.{v} C]
     [HasCoproducts.{0} C] :
     (piEquivalenceFunctorDiscrete β C).functor ⋙ colim ≅ GradedObject.total β C :=
@@ -221,17 +226,18 @@ instance gradedObjectTotalPreservesColimitsOfSize (β : Type) (C : Type u) [Cate
     [HasCoproducts.{0} C] : PreservesColimitsOfSize.{w₁, w₂} (GradedObject.total β C) :=
   (gradedObjectTotalAdjunction β C).leftAdjoint_preservesColimits
 
-/-- **Totalizing a graded object preserves finite limits when coproducts indexed by the grading
-are exact**, as in a category of modules. Together with
-`TauCeti.gradedObjectTotalPreservesColimitsOfSize` this makes totalizing an exact functor. -/
+/-- *Totalizing a graded object preserves finite limits when coproducts indexed by the grading
+are exact*, as in a category of modules. Together with
+{name}`TauCeti.gradedObjectTotalPreservesColimitsOfSize` this makes totalizing an exact functor. -/
 instance gradedObjectTotalPreservesFiniteLimits (β : Type) (C : Type u) [Category.{v} C]
     [HasCoproducts.{0} C] [HasExactColimitsOfShape (Discrete β) C] :
     PreservesFiniteLimits (GradedObject.total β C) :=
   have := HasExactColimitsOfShape.preservesFiniteLimits (J := Discrete β) (C := C)
   preservesFiniteLimits_of_natIso (gradedObjectTotalIso β C)
 
-/-- **The total object of an object placed in a single degree is that object**: `∐ᵢ Xᵢ ≅ Y` for
-`X = (GradedObject.single j).obj Y`, since every other piece is initial. -/
+/-- *The total object of an object placed in a single degree is that object*:
+$`\coprod_i X_i \cong Y` for $`X` = {lean}`(GradedObject.single j).obj Y`, since every other piece
+is initial. -/
 noncomputable def gradedObjectTotalSingleIso {β : Type} (C : Type u) [Category.{v} C]
     [HasCoproducts.{0} C] [DecidableEq β] (j : β) (Y : C) :
     (GradedObject.total β C).obj ((GradedObject.single j).obj Y) ≅ Y :=
@@ -250,8 +256,9 @@ noncomputable def gradedObjectTotalSingleIso {β : Type} (C : Type u) [Category.
       · exact (GradedObject.isInitialSingleObjApply j Y i hi).hom_ext _ _
     inv_hom_id := by simp }
 
-/-- The inclusion of degree `j` into the total object of `(GradedObject.single j).obj Y`,
-followed by `TauCeti.gradedObjectTotalSingleIso`, is `GradedObject.singleObjApplyIso`. -/
+/-- The inclusion of degree {lean}`j` into the total object of
+{lean}`(GradedObject.single j).obj Y`, followed by {name}`TauCeti.gradedObjectTotalSingleIso`, is
+{name}`GradedObject.singleObjApplyIso`. -/
 @[simp, reassoc]
 theorem ι_gradedObjectTotalSingleIso_hom {β : Type} (C : Type u) [Category.{v} C]
     [HasCoproducts.{0} C] [DecidableEq β] (j : β) (Y : C) :
@@ -260,7 +267,8 @@ theorem ι_gradedObjectTotalSingleIso_hom {β : Type} (C : Type u) [Category.{v}
       (GradedObject.singleObjApplyIso j Y).hom := by
   simp [gradedObjectTotalSingleIso, GradedObject.singleObjApplyIso]
 
-/-- The inverse of `TauCeti.gradedObjectTotalSingleIso` is the inclusion of degree `j`. -/
+/-- The inverse of {name}`TauCeti.gradedObjectTotalSingleIso` is the inclusion of degree {lean}`j`.
+-/
 @[simp]
 theorem gradedObjectTotalSingleIso_inv {β : Type} (C : Type u) [Category.{v} C]
     [HasCoproducts.{0} C] [DecidableEq β] (j : β) (Y : C) :

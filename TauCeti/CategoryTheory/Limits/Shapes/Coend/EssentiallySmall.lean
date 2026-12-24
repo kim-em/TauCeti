@@ -7,14 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Limits.EssentiallySmall
 public import Mathlib.CategoryTheory.Limits.Shapes.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coends over essentially small categories
 
-A coend can be computed after restricting both arguments to a small model. This allows coends
-in a target category with small colimits even when the indexing category has a larger object
-universe. The comparison `CategoryTheory.Functor.coendWhiskerEquivalenceIso` identifies the coend
-of the restricted diagram with the coend of the original one.
+A coend can be computed after restricting both arguments to a small model. This allows coends in a
+target category with small colimits even when the indexing category has a larger object universe.
+The comparison {forward}`CategoryTheory.Functor.coendWhiskerEquivalenceIso` identifies the coend of
+the restricted diagram with the coend of the original one.
 -/
 
 public section
@@ -92,7 +95,8 @@ lemma ofWhiskerEquivalence_pt (c : Cowedge ((((Functor.whiskeringLeft₂ D).obj
     e.functor.op).obj e.functor).obj F)) : c.ofWhiskerEquivalence.pt = c.pt :=
   (rfl)
 
-/-- The extended leg at `j` is obtained by applying the counit to the two diagram variables. -/
+/-- The extended leg at {lean}`j` is obtained by applying the counit to the two diagram variables.
+-/
 lemma ofWhiskerEquivalence_π (c : Cowedge ((((Functor.whiskeringLeft₂ D).obj
     e.functor.op).obj e.functor).obj F)) (j : J) :
     c.ofWhiskerEquivalence.π j =
@@ -183,8 +187,8 @@ noncomputable def coendWhiskerEquivalenceIso (F : Jᵒᵖ ⥤ J ⥤ D) (e : K �
   (Cowedge.isColimitOfWhiskerEquivalence (e := e) _
     (colimit.isColimit _)).coconePointUniqueUpToIso (colimit.isColimit _)
 
-/-- The comparison of coends along an equivalence sends the leg at `k` to the leg at the image
-of `k`. -/
+/-- The comparison of coends along an equivalence sends the leg at {lean}`k` to the leg at the image
+of {lean}`k`. -/
 @[reassoc (attr := simp)]
 lemma ι_coendWhiskerEquivalenceIso_hom (F : Jᵒᵖ ⥤ J ⥤ D) (e : K ≌ J)
     [HasCoend ((((Functor.whiskeringLeft₂ D).obj e.functor.op).obj e.functor).obj F)]
@@ -197,8 +201,8 @@ lemma ι_coendWhiskerEquivalenceIso_hom (F : Jᵒᵖ ⥤ J ⥤ D) (e : K ≌ J)
     (colimit.isColimit _)).comp_coconePointUniqueUpToIso_hom (colimit.isColimit _)
       (.right (e.functor.obj k))
 
-/-- The inverse coend comparison sends the leg at the image of `k` to the restricted leg at
-`k`. -/
+/-- The inverse coend comparison sends the leg at the image of {lean}`k` to the restricted leg at
+{lean}`k`. -/
 @[reassoc (attr := simp)]
 lemma ι_coendWhiskerEquivalenceIso_inv (F : Jᵒᵖ ⥤ J ⥤ D) (e : K ≌ J)
     [HasCoend ((((Functor.whiskeringLeft₂ D).obj e.functor.op).obj e.functor).obj F)]

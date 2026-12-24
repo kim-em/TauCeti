@@ -12,14 +12,16 @@ public import Mathlib.CategoryTheory.Subobject.NoetherianObject
 public import Mathlib.RingTheory.Artinian.Defs
 public import Mathlib.RingTheory.Noetherian.Basic
 
+set_option doc.verso true
+
 /-!
 # Finiteness detected by a generator
 
-A detector `G` in a linear category with pullbacks detects the order on subobjects of `X`
-through the submodules of `G ⟶ X` consisting of maps factoring through each subobject.
-Thus chain conditions on this single module imply the corresponding chain conditions
-on `X`. In an abelian category every separator is a detector, so one can test finiteness
-using a single projective generator.
+A detector $`G` in a linear category with pullbacks detects the order on subobjects of $`X` through
+the submodules of $`G \longrightarrow X` consisting of maps factoring through each subobject. Thus
+chain conditions on this single module imply the corresponding chain conditions on $`X`. In an
+abelian category every separator is a detector, so one can test finiteness using a single projective
+generator.
 -/
 
 public section
@@ -30,8 +32,8 @@ namespace CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] {G : C}
 
-/-- If the modules of maps from a separator to `X` and `Y` are finite over a Noetherian
-base, then so is the module of maps from `X` to `Y`. -/
+/-- If the modules of maps from a separator to {lean}`X` and {lean}`Y` are finite over a Noetherian
+base, then so is the module of maps from {lean}`X` to {lean}`Y`. -/
 theorem IsSeparator.finite_hom (hG : IsSeparator G) (R : Type*) [CommRing R]
     [Linear R C] [IsNoetherianRing R] (X Y : C)
     [Module.Finite R (G ⟶ X)] [Module.Finite R (G ⟶ Y)] : Module.Finite R (X ⟶ Y) := by

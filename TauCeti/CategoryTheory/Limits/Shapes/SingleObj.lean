@@ -7,56 +7,65 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.SingleObj
 public import TauCeti.CategoryTheory.Linear.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Recognising colimits and limits of shape `SingleObj G`
+# Recognising colimits and limits of shape
+{forward_lean (ns := CategoryTheory.Limits.SingleObj.Types)}`SingleObj G`
 
-A functor `J : SingleObj G ⥤ C` is an object of `C` with an action of the monoid `G`, and its
-colimit, when it exists, is the object of coinvariants of that action, and its limit the object of
-invariants. This file gives two criteria for a given cocone to be that colimit, and, in the
-preadditive setting, the dual criterion for a given cone to be that limit.
+A functor $`J \colon \operatorname{SingleObj}(G) \to C` is an object of $`C` with an action of the
+monoid $`G`, and its colimit, when it exists, is the object of coinvariants of that action, and its
+limit the object of invariants. This file gives two criteria for a given cocone to be that colimit,
+and, in the preadditive setting, the dual criterion for a given cone to be that limit.
 
-In types, for a group `G`, Mathlib computes the colimit as the quotient by the action
-(`CategoryTheory.Limits.SingleObj.Types.colimitEquivQuotient`). Correspondingly, a cocone over
-`J : SingleObj G ⥤ Type u` is a colimit exactly when its leg is surjective and its fibres are the
-orbits of the action (`CategoryTheory.Limits.SingleObj.Types.nonempty_isColimit_iff`).
+In types, for a group $`G`, Mathlib computes the colimit as the quotient by the action
+({name}`CategoryTheory.Limits.SingleObj.Types.colimitEquivQuotient`). Correspondingly, a cocone over
+$`J \colon \operatorname{SingleObj}(G) \to \operatorname{Type}_u` is a colimit exactly when its leg
+is surjective and its fibres are the orbits of the action
+({forward}`CategoryTheory.Limits.SingleObj.Types.nonempty_isColimit_iff`).
 
-In a preadditive category, for a finite monoid `G`, suppose a cocone `π : J.obj * ⟶ c.pt` has a
-*transfer*: a morphism `t : c.pt ⟶ J.obj *` back, with `t ≫ π = |G| • 𝟙` and
-`π ≫ t = ∑_{g ∈ G} J.map g`. If multiplication by `|G|` is invertible on both objects, then `c` is
-a colimit (`CategoryTheory.Limits.SingleObj.isColimitOfTransfer`): the averaged transfer
-`|G|⁻¹ • t` is a section of `π` whose composite with `π` is the averaging idempotent. The
-hypotheses are equations between morphisms, so every additive functor preserves them and hence
-preserves this colimit (`CategoryTheory.Limits.SingleObj.isColimitMapCoconeOfTransfer`). This is
-the formal reason why, for a finite covering with deck group `G` and coefficients in which `|G|`
-is invertible, the homology of the base is the coinvariants of the homology of the total space.
+In a preadditive category, for a finite monoid $`G`, suppose a cocone $`\pi` from $`J(*)` to the
+point of $`c` has a _transfer_: a morphism $`t` from the point of $`c` to $`J(*)` back, with
+$`t \gg \pi = |G| \cdot 𝟙` and $`\pi \gg t = \sum_{g \in G} J(g)`. If multiplication by $`|G|` is
+invertible on both objects, then $`c` is a colimit
+({forward}`CategoryTheory.Limits.SingleObj.isColimitOfTransfer`): the averaged transfer
+$`|G|^{-1} \cdot t` is a section of $`\pi` whose composite with $`\pi` is the averaging idempotent.
+The hypotheses are equations between morphisms, so every additive functor preserves them and hence
+preserves this colimit ({forward}`CategoryTheory.Limits.SingleObj.isColimitMapCoconeOfTransfer`).
+This is the formal reason why, for a finite covering with deck group $`G` and coefficients in which
+$`|G|` is invertible, the homology of the base is the coinvariants of the homology of the total
+space.
 
-For the infinite cyclic group, the coinvariants are a cokernel: if `ℤ` acts on an object of a
-preadditive category with generator acting by `t`, a colimit cocone over the action is a cokernel
-of `𝟙 - t` (`CategoryTheory.Limits.SingleObj.isColimitCokernelCoforkOfIsColimit`).  For an
-infinite cyclic covering, this presents the chains of the base as a cokernel.
+For the infinite cyclic group, the coinvariants are a cokernel: if $`\mathbb{Z}` acts on an object
+of a preadditive category with generator acting by $`t`, a colimit cocone over the action is a
+cokernel of $`𝟙 - t`
+({forward}`CategoryTheory.Limits.SingleObj.isColimitCokernelCoforkOfIsColimit`). For an infinite
+cyclic covering, this presents the chains of the base as a cokernel.
 
-Dually, a cone over the action whose leg `t : c.pt ⟶ J.obj *` has a morphism `p : J.obj * ⟶ c.pt`
-back, with `t ≫ p = |G| • 𝟙` and `p ≫ t = ∑_{g ∈ G} J.map g`, is a limit cone when `|G|` is
-invertible on both objects (`CategoryTheory.Limits.SingleObj.isLimitOfTransfer`), and every
-additive functor preserves this limit (`CategoryTheory.Limits.SingleObj.isLimitMapConeOfTransfer`).
-This is why the transfer identifies the homology of the base with the invariants of the homology of
-the total space.
+Dually, a cone over the action whose leg $`t` from the point of $`c` to $`J(*)` has a morphism $`p`
+from $`J(*)` to the point of $`c` back, with $`t \gg p = |G| \cdot 𝟙` and
+$`p \gg t = \sum_{g \in G} J(g)`, is a limit cone when $`|G|` is invertible on both objects
+({forward}`CategoryTheory.Limits.SingleObj.isLimitOfTransfer`), and every additive functor preserves
+this limit ({forward}`CategoryTheory.Limits.SingleObj.isLimitMapConeOfTransfer`). This is why the
+transfer identifies the homology of the base with the invariants of the homology of the total space.
 
-In a `k`-linear category, for a finite group `G` whose order is a unit of `k`, the averaging map
-`|G|⁻¹ • ∑_{g ∈ G} J.map g` is a cone over the action
-(`CategoryTheory.Limits.SingleObj.averageCone`), and it retracts the acted-on object onto the
-invariants (`CategoryTheory.Limits.SingleObj.π_comp_lift_averageCone`), naturally in the
-action: the limit functor is a retract of the evaluation at the object of `SingleObj G`
-(`CategoryTheory.Limits.SingleObj.limRetract`). So every property of objects or morphisms that is
-stable under retracts passes from an action to its invariants.
-In particular, a `k`-linear functor that sends the action of every element of `G` to the identity
-sends the inclusion of the invariants to an isomorphism
-(`CategoryTheory.Limits.SingleObj.isIso_map_limit_π_of_map_eq_id`).
+In a $`k`-linear category, for a finite group $`G` whose order is a unit of $`k`, the averaging map
+$`|G|^{-1} \cdot \sum_{g \in G} J(g)` is a cone over the action
+({forward}`CategoryTheory.Limits.SingleObj.averageCone`), and it retracts the acted-on object onto
+the invariants ({forward}`CategoryTheory.Limits.SingleObj.π_comp_lift_averageCone`), naturally in
+the action: the limit functor is a retract of the evaluation at the object of
+{forward_lean (ns := CategoryTheory.Limits.SingleObj.Types)}`SingleObj G`
+({forward}`CategoryTheory.Limits.SingleObj.limRetract`). So every property of objects or morphisms
+that is stable under retracts passes from an action to its invariants. In particular, a $`k`-linear
+functor that sends the action of every element of $`G` to the identity sends the inclusion of the
+invariants to an isomorphism
+({forward}`CategoryTheory.Limits.SingleObj.isIso_map_limit_π_of_map_eq_id`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.G, Proposition 3G.1, for the averaging argument with the transfer.
 -/
 
@@ -70,8 +79,8 @@ namespace Types
 
 variable {G : Type v} [Group G] {J : SingleObj G ⥤ Type u} (c : Cocone J)
 
-/-- A cocone over `J : SingleObj G ⥤ Type u` is a colimit if and only if its leg is surjective
-and identifies two elements exactly when they lie in the same orbit of the action of `G`. -/
+/-- A cocone over {lean}`J : SingleObj G ⥤ Type u` is a colimit if and only if its leg is surjective
+and identifies two elements exactly when they lie in the same orbit of the action of {lean}`G`. -/
 theorem nonempty_isColimit_iff :
     Nonempty (IsColimit c) ↔ Function.Surjective (c.ι.app (SingleObj.star G)) ∧
       ∀ x y, c.ι.app (SingleObj.star G) x = c.ι.app (SingleObj.star G) y ↔
@@ -97,8 +106,8 @@ theorem nonempty_isColimit_iff :
   rw [and_comm, Setoid.ext_iff]
   simp only [Setoid.ker_def, MulAction.orbitRel_apply]
 
-/-- A cocone over `J : SingleObj G ⥤ Type u` whose leg is surjective, and identifies two elements
-only when they lie in the same orbit of the action of `G`, is a colimit. -/
+/-- A cocone over {lean}`J : SingleObj G ⥤ Type u` whose leg is surjective, and identifies two
+elements only when they lie in the same orbit of the action of {lean}`G`, is a colimit. -/
 noncomputable def isColimitOf (hsurj : Function.Surjective (c.ι.app (SingleObj.star G)))
     (hfib : ∀ x y, c.ι.app (SingleObj.star G) x = c.ι.app (SingleObj.star G) y →
       x ∈ MulAction.orbit G y) :
@@ -113,10 +122,11 @@ section Preadditive
 variable {C : Type*} [Category C] [Preadditive C] {G : Type*} [Monoid G] [Fintype G]
   {J : SingleObj G ⥤ C} (c : Cocone J) (t : c.pt ⟶ J.obj (SingleObj.star G))
 
-/-- Let `G` be a finite monoid acting on an object of a preadditive category, and let `c` be a
-cocone over the action whose leg `π` has a *transfer* `t`: `t ≫ π = |G| • 𝟙` and
-`π ≫ t = ∑_{g ∈ G} J.map g`. If multiplication by `|G|` is invertible on the acted-on object and on
-the cocone point, then `c` is a colimit cocone: the cocone point is the object of coinvariants. -/
+/-- Let {lean}`G` be a finite monoid acting on an object of a preadditive category, and let
+{lean}`c` be a cocone over the action whose leg $`\pi` has a _transfer_ {lean}`t`:
+$`t \gg \pi = |G| \cdot 𝟙` and $`\pi \gg t = \sum_{g \in G} J(g)`. If multiplication by $`|G|` is
+invertible on the acted-on object and on the cocone point, then {lean}`c` is a colimit cocone: the
+cocone point is the object of coinvariants. -/
 noncomputable def isColimitOfTransfer
     (ht : t ≫ c.ι.app (SingleObj.star G) = Fintype.card G • 𝟙 c.pt)
     (ht' : c.ι.app (SingleObj.star G) ≫ t = ∑ g : G, J.map g)
@@ -134,8 +144,8 @@ noncomputable def isColimitOfTransfer
     conv_rhs => rw [← hm (SingleObj.star G), reassoc_of% key, reassoc_of% ht,
       IsIso.hom_inv_id_assoc]
 
-/-- The colimit of `CategoryTheory.Limits.SingleObj.isColimitOfTransfer` is preserved by every
-additive functor: under the same hypotheses, every additive functor sends `c` to a colimit
+/-- The colimit of {name}`CategoryTheory.Limits.SingleObj.isColimitOfTransfer` is preserved by every
+additive functor: under the same hypotheses, every additive functor sends {lean}`c` to a colimit
 cocone. -/
 noncomputable def isColimitMapCoconeOfTransfer {D : Type*} [Category D] [Preadditive D]
     (F : C ⥤ D) [F.Additive]
@@ -159,8 +169,8 @@ section Int
 
 variable {C : Type*} [Category C] {J : SingleObj (Multiplicative ℤ) ⥤ C}
 
-/-- A morphism out of an object with an action of `ℤ` that is invariant under the generator is
-invariant under the whole action. -/
+/-- A morphism out of an object with an action of $`\mathbb{Z}` that is invariant under the
+generator is invariant under the whole action. -/
 lemma map_comp_eq_of_map_ofAdd_one_comp_eq {W : C} {g : J.obj (SingleObj.star _) ⟶ W}
     (hg : J.map (Multiplicative.ofAdd 1) ≫ g = g) (n : Multiplicative ℤ) : J.map n ≫ g = g := by
   -- In `SingleObj`, composition is multiplication in the opposite order.
@@ -178,8 +188,9 @@ lemma map_comp_eq_of_map_ofAdd_one_comp_eq {W : C} {g : J.obj (SingleObj.star _)
 
 variable [Preadditive C] (c : Cocone J)
 
-/-- **Coinvariants of an action of `ℤ` are a cokernel.**  For an action of `ℤ` on an object of a
-preadditive category, whose generator acts by `t`, a colimit cocone is a cokernel of `𝟙 - t`. -/
+/-- *Coinvariants of an action of $`\mathbb{Z}` are a cokernel.* For an action of $`\mathbb{Z}` on
+an object of a preadditive category, whose generator acts by {lean}`t`, a colimit cocone is a
+cokernel of $`𝟙 - t`. -/
 noncomputable def isColimitCokernelCoforkOfIsColimit (hc : IsColimit c)
     {t : J.obj (SingleObj.star _) ⟶ J.obj (SingleObj.star _)}
     (ht : J.map (Multiplicative.ofAdd 1) = t) :
@@ -206,10 +217,11 @@ section PreadditiveLimit
 variable {C : Type*} [Category C] [Preadditive C] {G : Type*} [Monoid G] [Fintype G]
   {J : SingleObj G ⥤ C} (c : Cone J) (p : J.obj (SingleObj.star G) ⟶ c.pt)
 
-/-- Let `G` be a finite monoid acting on an object of a preadditive category, and let `c` be a
-cone over the action whose leg `t` has a *projection* `p` back with `t ≫ p = |G| • 𝟙` and
-`p ≫ t = ∑_{g ∈ G} J.map g`. If multiplication by `|G|` is invertible on the acted-on object and on
-the cone point, then `c` is a limit cone: the cone point is the object of invariants. -/
+/-- Let {lean}`G` be a finite monoid acting on an object of a preadditive category, and let
+{lean}`c` be a cone over the action whose leg $`t` has a _projection_ {lean}`p` back with
+$`t \gg p = |G| \cdot 𝟙` and $`p \gg t = \sum_{g \in G} J(g)`. If multiplication by $`|G|` is
+invertible on the acted-on object and on the cone point, then {lean}`c` is a limit cone: the cone
+point is the object of invariants. -/
 noncomputable def isLimitOfTransfer
     (hp : c.π.app (SingleObj.star G) ≫ p = Fintype.card G • 𝟙 c.pt)
     (hp' : p ≫ c.π.app (SingleObj.star G) = ∑ g : G, J.map g)
@@ -225,10 +237,10 @@ noncomputable def isLimitOfTransfer
     rw [← hm (SingleObj.star G), Category.assoc, reassoc_of% hp, IsIso.hom_inv_id]
     exact (Category.comp_id m).symm
 
-/-- The limit of `CategoryTheory.Limits.SingleObj.isLimitOfTransfer` is preserved by every
-additive functor: if `c` and `p` satisfy its transfer identities, then every additive functor `F`
-for which multiplication by `|G|` is invertible on the images of the acted-on object and of the
-cone point sends `c` to a limit cone. -/
+/-- The limit of {name}`CategoryTheory.Limits.SingleObj.isLimitOfTransfer` is preserved by every
+additive functor: if {lean}`c` and {lean}`p` satisfy its transfer identities, then every additive
+functor {lean}`F` for which multiplication by $`|G|` is invertible on the images of the acted-on
+object and of the cone point sends {lean}`c` to a limit cone. -/
 noncomputable def isLimitMapConeOfTransfer {D : Type*} [Category D] [Preadditive D]
     (F : C ⥤ D) [F.Additive]
     (hp : c.π.app (SingleObj.star G) ≫ p = Fintype.card G • 𝟙 c.pt)
@@ -250,9 +262,9 @@ section Average
 variable {C : Type u} [Category.{v} C] [Preadditive C] {k : Type*} [CommRing k] [Linear k C]
   {G : Type*} [Group G] [Fintype G] (hG : IsUnit (Fintype.card G : k))
 
-/-- **The averaging cone** over an action `J : SingleObj G ⥤ C` of a finite group whose order is a
-unit of `k`: its point is the acted-on object and its leg is the averaging map
-`|G|⁻¹ • ∑_{g ∈ G} J.map g`, which is invariant under the action. -/
+/-- *The averaging cone* over an action {lean}`J : SingleObj G ⥤ C` of a finite group whose order is
+a unit of {lean}`k`: its point is the acted-on object and its leg is the averaging map
+$`|G|^{-1} \cdot \sum_{g \in G} J(g)`, which is invariant under the action. -/
 -- Reducible so that its point is reducibly the acted-on object, the source of its lift.
 @[expose, reducible]
 noncomputable def averageCone (J : SingleObj G ⥤ C) : Cone J where
@@ -266,7 +278,7 @@ noncomputable def averageCone (J : SingleObj G ⥤ C) : Cone J where
         simp_rw [← J.map_comp, SingleObj.comp_as_mul]
         exact (Fintype.sum_equiv (Equiv.mulLeft f) _ _ fun _ ↦ rfl).symm }
 
-/-- The leg of the averaging cone is the averaging map `|G|⁻¹ • ∑_{g ∈ G} J.map g`. -/
+/-- The leg of the averaging cone is the averaging map $`|G|^{-1} \cdot \sum_{g \in G} J(g)`. -/
 lemma averageCone_π_app (J : SingleObj G ⥤ C) (Y : SingleObj G) :
     (averageCone hG J).π.app Y = (↑hG.unit⁻¹ : k) • ∑ g : G, J.map g :=
   (rfl)
@@ -302,11 +314,12 @@ lemma app_comp_lift_averageCone {J J' : SingleObj G ⥤ C} (τ : J ⟶ J') :
     Preadditive.comp_sum, Preadditive.sum_comp]
   simp_rw [τ.naturality]
 
-/-- **Averaging retracts an action onto its invariants.** For a finite group `G` whose order is a
-unit of `k`, the limit functor on actions of `G` on objects of a `k`-linear category is a retract
-of the evaluation at the object of `SingleObj G`: the leg of the limit cone is the inclusion of the
-invariants, and the lift of the averaging cone (`CategoryTheory.Limits.SingleObj.averageCone`) is
-the retraction, both natural in the action. -/
+/-- *Averaging retracts an action onto its invariants.* For a finite group {lean}`G` whose order is
+a unit of {lean}`k`, the limit functor on actions of {lean}`G` on objects of a {lean}`k`-linear
+category is a retract of the evaluation at the object of {lean}`SingleObj G`: the leg of the limit
+cone is the inclusion of the invariants, and the lift of the averaging cone
+({name}`CategoryTheory.Limits.SingleObj.averageCone`) is the retraction, both natural in the action.
+-/
 noncomputable def limRetract :
     Retract (lim : (SingleObj G ⥤ C) ⥤ C) ((evaluation (SingleObj G) C).obj (SingleObj.star G))
     where
@@ -332,11 +345,12 @@ lemma limRetract_r_app (J : SingleObj G ⥤ C) :
 
 variable {D : Type*} [Category* D] [Preadditive D] [Linear k D] in
 include hG in
-/-- **Invariants under an action that a linear functor trivializes.** Let a finite group `G`, whose
-order is a unit of `k`, act on an object of a `k`-linear category. If a `k`-linear functor `F` sends
-the action of every element of `G` to the identity, then `F` sends the inclusion of the invariants
-to an isomorphism: its inverse is the image of the averaging retraction, since `F` sends the
-averaging map `|G|⁻¹ • ∑_{g ∈ G} J.map g` to the identity. -/
+/-- *Invariants under an action that a linear functor trivializes.* Let a finite group {lean}`G`,
+whose order is a unit of {lean}`k`, act on an object of a {lean}`k`-linear category. If a
+{lean}`k`-linear functor {lean}`F` sends the action of every element of {lean}`G` to the identity,
+then {lean}`F` sends the inclusion of the invariants to an isomorphism: its inverse is the image of
+the averaging retraction, since {lean}`F` sends the averaging map
+$`|G|^{-1} \cdot \sum_{g \in G} J(g)` to the identity. -/
 theorem isIso_map_limit_π_of_map_eq_id (F : C ⥤ D) [F.Additive] [F.Linear k]
     {J : SingleObj G ⥤ C}
     (hJ : ∀ g : G, F.map (J.map (X := SingleObj.star G) (Y := SingleObj.star G) g) = 𝟙 _) :

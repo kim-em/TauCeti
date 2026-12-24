@@ -8,32 +8,45 @@ module
 public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.CategoryTheory.Linear.Biproduct
 public import TauCeti.CategoryTheory.Preadditive.Mat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear structure on the matrix category
 
-Mathlib equips the additive envelope `Mat_ C` of a preadditive category `C`, whose objects are
-finite families of objects of `C` and whose morphisms are matrices of morphisms of `C`, with its
-preadditive structure only. This file shows that an `R`-linear structure on `C` also passes to
-`Mat_ C`, with scalars acting entrywise on matrices.
+Mathlib equips the additive envelope $`\operatorname{Mat}_C` of a preadditive category $`C`, whose
+objects are finite families of objects of $`C` and whose morphisms are matrices of morphisms of
+$`C`, with its preadditive structure only. This file shows that an $`R`-linear structure on $`C`
+also passes to $`\operatorname{Mat}_C`, with scalars acting entrywise on matrices.
 
-The embedding `Mat_.embedding C` is then `R`-linear, and so are the functor
-`F.mapMat_ : Mat_ C ⥤ Mat_ D` and, when `D` has finite biproducts, the extensions
-`Mat_.lift F : Mat_ C ⥤ D` and `F.liftToBiproducts : Mat_ C ⥤ D` of an `R`-linear functor
-`F : C ⥤ D`.
+The embedding {name}`CategoryTheory.Mat_.embedding` of $`C` is then $`R`-linear, and so are the
+functor {name}`CategoryTheory.Functor.mapMat_` $`F` from $`\operatorname{Mat}_C` to
+$`\operatorname{Mat}_D` and, when $`D` has finite biproducts, the extensions
+{name}`CategoryTheory.Mat_.lift` of $`F`, a functor from {name}`CategoryTheory.Mat_` $`C` to $`D`
+and {name}`CategoryTheory.Functor.liftToBiproducts` $`F`, a functor from
+$`\operatorname{Mat}_C` to $`D`, of an $`R`-linear functor $`F : C \to D`.
 
-Together with the linear structure on `Karoubi C` (`TauCeti/CategoryTheory/Linear/Karoubi.lean`),
-this makes the additive and idempotent envelope `Karoubi (Mat_ C)` of an `R`-linear category
-`R`-linear.
+Together with the linear structure on
+{name (scope := "Mathlib.CategoryTheory.Idempotents.Karoubi")}`CategoryTheory.Idempotents.Karoubi`
+$`C`
+({module -checked}`TauCeti.CategoryTheory.Linear.Karoubi`), this makes the additive and idempotent
+envelope
+{name (scope := "Mathlib.CategoryTheory.Idempotents.Karoubi")}`CategoryTheory.Idempotents.Karoubi`
+$`(\operatorname{Mat}_C)` of an $`R`-linear category $`R`-linear.
 
 ## Main results
 
-* `CategoryTheory.Mat_.smul_apply`: scalars act entrywise on matrices, and matrix units are
-  linear in their entry (`CategoryTheory.Mat_.single_smul`).
-* The instance `CategoryTheory.Linear R (Mat_ C)`.
-* The instance `Module.Finite R (M ⟶ N)` in `Mat_ C` when the Hom modules of `C` are finite.
-* The instances `(Mat_.embedding C).Linear R`, `F.mapMat_.Linear R`, `(Mat_.lift F).Linear R`
-  and `F.liftToBiproducts.Linear R` for an `R`-linear functor `F`.
+* {forward}`CategoryTheory.Mat_.smul_apply`: scalars act entrywise on matrices, and matrix units are
+  linear in their entry ({forward}`CategoryTheory.Mat_.single_smul`).
+* The instance {name}`CategoryTheory.Linear` $`R` on {name}`CategoryTheory.Mat_` $`C`.
+* The instance {name}`Module.Finite` $`R` $`(M \to N)` in $`\operatorname{Mat}_C` when the Hom
+  modules of $`C` are finite.
+* The instances {name}`CategoryTheory.Functor.Linear` $`R` for {name}`CategoryTheory.Mat_.embedding`
+  $`C`, {name}`CategoryTheory.Functor.Linear` $`R` for {name}`CategoryTheory.Functor.mapMat_` of
+  $`F`, {name}`CategoryTheory.Functor.Linear` $`R` for {name}`CategoryTheory.Mat_.lift` $`F` and
+  {name}`CategoryTheory.Functor.Linear` $`R` for {name}`CategoryTheory.Functor.liftToBiproducts`
+  $`F`, for an $`R`-linear functor $`F`.
 -/
 
 public section
@@ -49,13 +62,14 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C]
 
 namespace Mat_
 
-/-- The `R`-module of matrices of morphisms between two objects of `Mat_ C`, with scalars acting
-entrywise. -/
+/-- The {lean}`R`-module of matrices of morphisms between two objects of {lean}`Mat_ C`, with
+scalars acting entrywise. -/
 instance instModuleHom (M N : Mat_ C) : Module R (M ⟶ N) :=
   inferInstanceAs <| Module R (∀ i j, M.X i ⟶ N.X j)
 
-/-- Matrices of morphisms `M ⟶ N` in `Mat_ C` form a finitely generated `R`-module when their
-entry Hom modules do: by definition they are finite families of morphisms of `C`. -/
+/-- Matrices of morphisms $`M \longrightarrow N` in {lean}`Mat_ C` form a finitely generated
+{lean}`R`-module when their entry Hom modules do: by definition they are finite families of
+morphisms of {lean}`C`. -/
 instance (M N : Mat_ C) [∀ i j, Module.Finite R (M.X i ⟶ N.X j)] : Module.Finite R (M ⟶ N) :=
   inferInstanceAs <| Module.Finite R (∀ i j, M.X i ⟶ N.X j)
 
@@ -65,14 +79,14 @@ theorem smul_apply {M N : Mat_ C} (r : R) (f : M ⟶ N) (i : M.ι) (j : N.ι) :
     (r • f) i j = r • f i j :=
   (rfl)
 
-/-- Matrix units are `R`-linear in their entry. -/
+/-- Matrix units are {lean}`R`-linear in their entry. -/
 @[simp]
 theorem single_smul {M N : Mat_ C} [DecidableEq M.ι] [DecidableEq N.ι] (i : M.ι) (j : N.ι) (r : R)
     (f : M.X i ⟶ N.X j) : single i j (r • f) = r • single i j f :=
   (eq_single_iff.2 ⟨by simp, fun i' hi j' => by simp [single_apply_of_row_ne hi],
     fun i' j' hj => by simp [single_apply_of_col_ne _ hj]⟩).symm
 
-/-- The matrix category of an `R`-linear category is `R`-linear. -/
+/-- The matrix category of an {lean}`R`-linear category is {lean}`R`-linear. -/
 instance : Linear R (Mat_ C) where
   smul_comp _ _ _ r f g := by
     ext
@@ -81,12 +95,12 @@ instance : Linear R (Mat_ C) where
     ext
     simp [Finset.smul_sum]
 
-/-- The embedding of `C` into `Mat_ C` as one-by-one matrices is `R`-linear. -/
+/-- The embedding of {lean}`C` into {lean}`Mat_ C` as one-by-one matrices is {lean}`R`-linear. -/
 instance : (embedding C).Linear R where
 
 variable {D : Type u₂} [Category.{v₁} D] [Preadditive D] [Linear R D]
 
-/-- The functor induced on matrix categories by an `R`-linear functor is `R`-linear. -/
+/-- The functor induced on matrix categories by an {lean}`R`-linear functor is {lean}`R`-linear. -/
 instance (F : C ⥤ D) [F.Additive] [F.Linear R] : F.mapMat_.Linear R where
   map_smul f r := by
     ext i j
@@ -97,8 +111,8 @@ instance (F : C ⥤ D) [F.Additive] [F.Linear R] : F.mapMat_.Linear R where
 
 variable {E : Type u₁} [Category.{v₁} E] [Preadditive E] [Linear R E]
 
-/-- The extension `Mat_.lift F : Mat_ C ⥤ E` of an `R`-linear functor `F : C ⥤ E` is
-`R`-linear. -/
+/-- The extension {lean}`Mat_.lift F : Mat_ C ⥤ E` of an {lean}`R`-linear functor {lean}`F : C ⥤ E`
+is {lean}`R`-linear. -/
 instance lift_linear [HasFiniteBiproducts E] (F : C ⥤ E) [F.Additive] [F.Linear R] :
     (lift F).Linear R where
   map_smul f r := by
@@ -117,8 +131,9 @@ variable {C : Type*} [Category* C] [Preadditive C] {E : Type*} [Category* E] [Pr
   [HasFiniteBiproducts E] {R : Type*} [Semiring R] [CategoryTheory.Linear R C]
   [CategoryTheory.Linear R E]
 
-/-- The extension `F.liftToBiproducts : Mat_ C ⥤ E` of an `R`-linear functor `F : C ⥤ E`, which
-allows independent universes for `C` and `E`, is `R`-linear. -/
+/-- The extension {lean}`F.liftToBiproducts : Mat_ C ⥤ E` of an {lean}`R`-linear functor
+{lean}`F : C ⥤ E`, which allows independent universes for {lean}`C` and {lean}`E`, is
+{lean}`R`-linear. -/
 instance liftToBiproducts_linear (F : C ⥤ E) [F.Additive] [F.Linear R] :
     F.liftToBiproducts.Linear R where
   map_smul {X Y} f r := by

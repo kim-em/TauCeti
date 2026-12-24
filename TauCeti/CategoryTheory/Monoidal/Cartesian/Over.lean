@@ -11,48 +11,57 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.Comma.Over.Pullback
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and base-change factorizations in a slice category
 
-The pullback of two sections over the same base has equal projections to that base.
-Consequently a product chart followed by any morphism out of a product in `Over S`, such as
-multiplication in a monoid object, evaluates on the pairing of its two sections. This is useful
-for restricting group operations to a subscheme covered by sections.
+The pullback of two sections over the same base has equal projections to that base. Consequently a
+product chart followed by any morphism out of a product in $`\operatorname{Over}(S)`, such as
+multiplication in a monoid object, evaluates on the pairing of its two sections. This is useful for
+restricting group operations to a subscheme covered by sections.
 
 Multiplicative morphisms between slices over different bases preserve products of points; when
 the target is a group object they preserve identities, and between group objects they preserve
 inversion. These statements require only a category with pullbacks.
 The composition of a point with the power map is the underlying morphism of its integer power
-(`CategoryTheory.Over.Hom.left_comp_zpow_left`).
+({forward}`CategoryTheory.Over.Hom.left_comp_zpow_left`).
 
-Left whiskering in `Over S` is base change of the right factor along the second product
-projection, as expressed by `CategoryTheory.Over.isPullback_whiskerLeft`.
+Left whiskering in $`\operatorname{Over}(S)` is base change of the right factor along the second
+product projection, as expressed by {forward}`CategoryTheory.Over.isPullback_whiskerLeft`.
 
-This file also records `CategoryTheory.Over.exists_pullback_snd_comp_eq_of_pullback`: if
-the base change of `f : X ⊗ Y ⟶ Z` in `Over S` along `y ≫ Y.hom` factors through the second
-projection in `Over R`, then the restriction of `f.left` to the fibre of
-`pullback.snd X.hom Y.hom` over `y : R ⟶ Y.left` factors through the projection to `R`.
+This file also records {forward}`CategoryTheory.Over.exists_pullback_snd_comp_eq_of_pullback`: if
+the base change of $`f : X \otimes Y \longrightarrow Z` in $`\operatorname{Over}(S)` along $`y`
+composed with the structure morphism of $`Y` factors through the second projection in
+$`\operatorname{Over}(R)`, then the restriction of the underlying morphism $`f_{\mathrm{left}}` of
+$`f` to the fibre of the second projection $`X \times_S Y \longrightarrow Y`
+({name}`CategoryTheory.Limits.pullback.snd`) over $`y : R \longrightarrow Y` (a morphism into the
+underlying object of $`Y`) factors through the projection to $`R`.
 
-`CategoryTheory.Over.mapPullbackAdj_homEquiv_symm_lift_comp_μ` identifies the transpose of a
-pair of base-changed points, composed with the lax-monoidal comparison of base change, with the
+{forward}`CategoryTheory.Over.mapPullbackAdj_homEquiv_symm_lift_comp_μ` identifies the transpose of
+a pair of base-changed points, composed with the lax-monoidal comparison of base change, with the
 pair of their transposes. Consequently
-`CategoryTheory.Over.mapPullbackAdj_homEquiv_symm_lift_comp_baseChange` turns the base change
-`μ ≫ (Over.pullback p).map e` of a pairing `e : A ⊗ B ⟶ M`, evaluated on transposed points, into
-`e` evaluated on the original points, and
-`CategoryTheory.Over.mapPullbackAdj_homEquiv_symm_smul` identifies the transpose of an action
-on base-changed points with the action on their transposes. For monoid objects the transpose
+{forward}`CategoryTheory.Over.mapPullbackAdj_homEquiv_symm_lift_comp_baseChange` turns the base
+change $`p^*(e) \circ \mu` of a pairing $`e : A \otimes B \longrightarrow M`, evaluated on
+transposed points, into $`e` evaluated on the original points, and
+{forward}`CategoryTheory.Over.mapPullbackAdj_homEquiv_symm_smul` identifies the transpose of an
+action on base-changed points with the action on their transposes. For monoid objects the transpose
 preserves the product, unit and natural powers of points; for group objects it also preserves
 inverses and integer powers.
 
-`CategoryTheory.Over.Hom.left_comp_one_left`: the unit point of a monoid object of `Over S`
-restricts to the unit point along every morphism `q : X ⟶ Y` over `S`.
+{forward}`CategoryTheory.Over.Hom.left_comp_one_left`: the unit point of a monoid object of
+$`\operatorname{Over}(S)` restricts to the unit point along every morphism
+$`q : X \longrightarrow Y` over $`S`.
 
-Finally, `CategoryTheory.Over.mapGrpPullbackComp` lifts Mathlib's `Over.pullbackComp` to group
-objects: base change of group objects along `f ≫ g` is base change along `g` followed by base change
-along `f`. `CategoryTheory.Over.mapGrpPullbackCompOfEq` restates it for any `b` with `f ≫ g = b`.
-Consequently, by `CategoryTheory.Over.mapGrp_map_pullback_comp_eq`, homomorphisms of group objects
-that agree after base change along `g` and then along `f` agree after base change along `f ≫ g`.
+Finally, {forward}`CategoryTheory.Over.mapGrpPullbackComp` lifts Mathlib's
+{name (full := CategoryTheory.Over.pullbackComp)}`Over.pullbackComp` to group objects: base change
+of group objects along $`f \gg g` is base change along $`g` followed by base change along $`f`.
+{forward}`CategoryTheory.Over.mapGrpPullbackCompOfEq` restates it for any $`b` with $`f \gg g = b`.
+Consequently, by {forward}`CategoryTheory.Over.mapGrp_map_pullback_comp_eq`, homomorphisms of group
+objects that agree after base change along $`g` and then along $`f` agree after base change along
+$`f \gg g`.
 -/
 
 public section
@@ -73,8 +82,9 @@ theorem Hom.left_comp_zpow_left {G B : Over S} [GrpObj G] (x : B ⟶ G) (n : ℤ
     x.left ≫ (𝟙 G ^ n).left = (x ^ n).left := by
   rw [← Over.comp_left, GrpObj.comp_zpow, Category.comp_id]
 
-/-- The transpose along `Over.map p ⊣ Over.pullback p` of a pair of points of base changes,
-followed by the lax-monoidal comparison of `Over.pullback p`, is the pair of their transposes. -/
+/-- The transpose along {lean}`Over.map p ⊣ Over.pullback p` of a pair of points of base changes,
+followed by the lax-monoidal comparison of {lean}`Over.pullback p`, is the pair of their transposes.
+-/
 lemma mapPullbackAdj_homEquiv_symm_lift_comp_μ
     {S' : C} (p : S' ⟶ S) {X Y : Over S}
     {T : Over S'} (g : T ⟶ (Over.pullback p).obj X) (y : T ⟶ (Over.pullback p).obj Y) :
@@ -86,9 +96,10 @@ lemma mapPullbackAdj_homEquiv_symm_lift_comp_μ
     comp_lift, ← Adjunction.homEquiv_unit, ← Adjunction.homEquiv_unit, Equiv.apply_symm_apply,
     Equiv.apply_symm_apply]
 
-/-- Transposition along `Over.map p ⊣ Over.pullback p` turns the base change
-`μ ≫ (Over.pullback p).map e` of a pairing `e : A ⊗ B ⟶ M`, evaluated on the transposes of two
-points `a` and `b`, into `e` evaluated on `a` and `b`. -/
+/-- Transposition along {lean}`Over.map p ⊣ Over.pullback p` turns the base change
+{lean}`Functor.LaxMonoidal.μ (Over.pullback p) A B ≫ (Over.pullback p).map e` of a pairing
+$`e : A \otimes B \longrightarrow M`, evaluated on the transposes of two points {lean}`a` and
+{lean}`b`, into {lean}`e` evaluated on {lean}`a` and {lean}`b`. -/
 lemma mapPullbackAdj_homEquiv_symm_lift_comp_baseChange
     {S' : C} (p : S' ⟶ S) {T : Over S'} {A B M : Over S}
     (e : A ⊗ B ⟶ M) (a : (Over.map p).obj T ⟶ A) (b : (Over.map p).obj T ⟶ B) :
@@ -123,9 +134,10 @@ theorem isPullback_whiskerRight {X Y : Over S} (g : X ⟶ Y) (Z : Over S) :
   refine IsPullback.of_bot ?_ (Over.whiskerRight_left_fst g).symm (.of_hasPullback _ _)
   simpa only [Over.whiskerRight_left_snd, Over.w] using IsPullback.of_hasPullback X.hom Z.hom
 
-/-- The pullback of two sections `a` and `b` over the same base has equal projections to that base,
-so the map it induces to `pullback D.hom D'.hom` is the first projection followed by the pairing
-of `a` and `b`. Composing with any morphism out of `D ⊗ D'` evaluates it on this pairing. -/
+/-- The pullback of two sections {lean}`a` and {lean}`b` over the same base has equal projections to
+that base, so the map it induces to {lean}`Limits.pullback D.hom D'.hom` is the first projection
+followed by the pairing of {lean}`a` and {lean}`b`. Composing with any morphism out of
+$`D \otimes D'` evaluates it on this pairing. -/
 @[reassoc]
 theorem pullback_map_eq_fst_comp_lift_left {D D' : Over S} (a : 𝟙_ (Over S) ⟶ D)
     (b : 𝟙_ (Over S) ⟶ D') :
@@ -142,8 +154,9 @@ theorem pullback_map_eq_fst_comp_lift_left {D D' : Over S} (a : 𝟙_ (Over S) �
   · simp [pullback.map]
   · simp [pullback.map, hab]
 
-/-- The transpose along `Over.map p ⊣ Over.pullback p` of `g • y`, for points `g` and `y` of the
-base changes of `M` and `Y`, is the action of the transpose of `g` on the transpose of `y`. -/
+/-- The transpose along {lean}`Over.map p ⊣ Over.pullback p` of $`g \cdot y`, for points {lean}`g`
+and {lean}`y` of the base changes of {lean}`M` and {lean}`Y`, is the action of the transpose of
+{lean}`g` on the transpose of {lean}`y`. -/
 lemma mapPullbackAdj_homEquiv_symm_smul
     {S' : C} (p : S' ⟶ S) {M Y : Over S} [MonObj M] [ModObj M Y]
     {T : Over S'} (g : T ⟶ (Over.pullback p).obj M) (y : T ⟶ (Over.pullback p).obj Y) :
@@ -161,7 +174,7 @@ open scoped MonObj
 
 variable {S' : C} (s : S' ⟶ S) {G : Over S} [MonObj G] {T : Over S'}
 
-/-- The transpose along `Over.map s ⊣ Over.pullback s` preserves products of points. -/
+/-- The transpose along {lean}`Over.map s ⊣ Over.pullback s` preserves products of points. -/
 @[simp]
 lemma mapPullbackAdj_homEquiv_symm_mul (p q : T ⟶ (Over.pullback s).obj G) :
     ((Over.mapPullbackAdj s).homEquiv T G).symm (p * q) =
@@ -172,14 +185,15 @@ lemma mapPullbackAdj_homEquiv_symm_mul (p q : T ⟶ (Over.pullback s).obj G) :
   simpa only [Hom.smul_def, Hom.mul_def, Functor.modObjObj_smul, Functor.obj.μ_def,
     ModObj.smul_eq_mul] using mapPullbackAdj_homEquiv_symm_smul s p q
 
-/-- The transpose along `Over.map s ⊣ Over.pullback s` sends the unit point to the unit point. -/
+/-- The transpose along {lean}`Over.map s ⊣ Over.pullback s` sends the unit point to the unit point.
+-/
 @[simp]
 lemma mapPullbackAdj_homEquiv_symm_one :
     ((Over.mapPullbackAdj s).homEquiv T G).symm 1 = 1 := by
   apply ((Over.mapPullbackAdj s).homEquiv T G).symm_apply_eq.mpr
   simp only [Adjunction.homEquiv_unit, Functor.map_one, MonObj.comp_one]
 
-/-- The transpose along `Over.map s ⊣ Over.pullback s` preserves natural powers of points. -/
+/-- The transpose along {lean}`Over.map s ⊣ Over.pullback s` preserves natural powers of points. -/
 @[simp]
 lemma mapPullbackAdj_homEquiv_symm_pow (p : T ⟶ (Over.pullback s).obj G) (n : ℕ) :
     ((Over.mapPullbackAdj s).homEquiv T G).symm (p ^ n) =
@@ -195,14 +209,14 @@ open scoped MonObj
 
 variable {S' : C} (s : S' ⟶ S) {G : Over S} [GrpObj G] {T : Over S'}
 
-/-- The transpose along `Over.map s ⊣ Over.pullback s` preserves inverses of points. -/
+/-- The transpose along {lean}`Over.map s ⊣ Over.pullback s` preserves inverses of points. -/
 @[simp]
 lemma mapPullbackAdj_homEquiv_symm_inv (p : T ⟶ (Over.pullback s).obj G) :
     ((Over.mapPullbackAdj s).homEquiv T G).symm p⁻¹ =
       (((Over.mapPullbackAdj s).homEquiv T G).symm p)⁻¹ :=
   map_inv (MonoidHom.mk' _ (mapPullbackAdj_homEquiv_symm_mul s)) p
 
-/-- The transpose along `Over.map s ⊣ Over.pullback s` preserves integer powers of points. -/
+/-- The transpose along {lean}`Over.map s ⊣ Over.pullback s` preserves integer powers of points. -/
 @[simp]
 lemma mapPullbackAdj_homEquiv_symm_zpow (p : T ⟶ (Over.pullback s).obj G) (n : ℤ) :
     ((Over.mapPullbackAdj s).homEquiv T G).symm (p ^ n) =
@@ -211,7 +225,7 @@ lemma mapPullbackAdj_homEquiv_symm_zpow (p : T ⟶ (Over.pullback s).obj G) (n :
 
 end
 
-/-! ### Multiplicative morphisms between slices over different bases -/
+/-! ## Multiplicative morphisms between slices over different bases -/
 
 section MulLeftComp
 
@@ -220,10 +234,11 @@ open MonoidalCategory
 variable {S' : C} {f : S' ⟶ S} {G : Over S} {G' : Over S'} {g : G'.left ⟶ G.left}
   (w : g ≫ G.hom = G'.hom ≫ f)
 
-/-- **A multiplicative morphism of monoid objects preserves products of points.** If
-`g : G' ⟶ G` lies over `f : S' ⟶ S` and is compatible with multiplication, then it carries the
-product of two points of `G'` with values in an object `T` over `S'` to the product of their images,
-as points of `G` with values in `T` over `f`. -/
+/-- *A multiplicative morphism of monoid objects preserves products of points.* If
+$`g : G' \longrightarrow G` lies over $`f : S' \longrightarrow S` and is compatible with
+multiplication, then it carries the product of two points of {lean}`G'` with values in an object
+{lean}`T` over {lean}`S'` to the product of their images, as points of {lean}`G` with values in
+{lean}`T` over {lean}`f`. -/
 theorem mul_left_comp_of_mul_left_comp [MonObj G] [MonObj G']
     (hμ : μ[G'].left ≫ g = Limits.pullback.map _ _ _ _ g g f w.symm w.symm ≫ μ[G].left)
     {T : Over S'} (a b : T ⟶ G') :
@@ -233,10 +248,11 @@ theorem mul_left_comp_of_mul_left_comp [MonObj G] [MonObj G']
   congr 1
   apply Limits.pullback.hom_ext <;> simp
 
-/-- **A multiplicative morphism of monoid objects is multiplicative on points.** If
-`g : G' ⟶ G` lies over `f : S' ⟶ S` and is compatible with multiplication, then composing with
-`g` carries points of `G'` with values in an object `T` over `S'` to points of `G`
-with values in `T` over `f`, and this map preserves products. -/
+/-- *A multiplicative morphism of monoid objects is multiplicative on points.* If
+$`g : G' \longrightarrow G` lies over $`f : S' \longrightarrow S` and is compatible with
+multiplication, then composing with {lean}`g` carries points of {lean}`G'` with values in an object
+{lean}`T` over {lean}`S'` to points of {lean}`G` with values in {lean}`T` over {lean}`f`, and this
+map preserves products. -/
 theorem homMk_mul_left_comp_of_mul_left_comp [MonObj G] [MonObj G']
     (hμ : μ[G'].left ≫ g = Limits.pullback.map _ _ _ _ g g f w.symm w.symm ≫ μ[G].left)
     {T : Over S'} (a b : T ⟶ G') :
@@ -247,10 +263,11 @@ theorem homMk_mul_left_comp_of_mul_left_comp [MonObj G] [MonObj G']
   simp only [Over.homMk_left, Hom.mul_def, Over.comp_left, Over.lift_left]
   exact mul_left_comp_of_mul_left_comp w hμ a b
 
-/-- **A multiplicative morphism from a monoid object to a group object preserves the identity.**
-If `g : G' ⟶ G` lies over `f : S' ⟶ S`, where `G'` is a monoid object and `G` a group object, and
-`g` is compatible with multiplication, then it carries the identity section of `G'` to the base
-change along `f` of that of `G`. -/
+/-- *A multiplicative morphism from a monoid object to a group object preserves the identity.* If
+$`g : G' \longrightarrow G` lies over $`f : S' \longrightarrow S`, where {lean}`G'` is a monoid
+object and {lean}`G` a group object, and {lean}`g` is compatible with multiplication, then it
+carries the identity section of {lean}`G'` to the base change along {lean}`f` of that of {lean}`G`.
+-/
 theorem one_left_comp_of_mul_left_comp [GrpObj G] [MonObj G']
     (hμ : μ[G'].left ≫ g = Limits.pullback.map _ _ _ _ g g f w.symm w.symm ≫ μ[G].left) :
     η[G'].left ≫ g = f ≫ η[G].left := by
@@ -259,9 +276,9 @@ theorem one_left_comp_of_mul_left_comp [GrpObj G] [MonObj G']
   simp only [_root_.mul_one] at h
   simpa [Hom.one_def] using congr($(mul_eq_left.mp h.symm).left)
 
-/-- **A multiplicative morphism of group objects preserves inversion.** If `g : G' ⟶ G` lies over
-`f : S' ⟶ S` and is compatible with multiplication, then it intertwines the inversions of `G'` and
-`G`. -/
+/-- *A multiplicative morphism of group objects preserves inversion.* If $`g : G' \longrightarrow G`
+lies over $`f : S' \longrightarrow S` and is compatible with multiplication, then it intertwines the
+inversions of {lean}`G'` and {lean}`G`. -/
 theorem inv_left_comp_of_mul_left_comp [GrpObj G] [GrpObj G']
     (hμ : μ[G'].left ≫ g = Limits.pullback.map _ _ _ _ g g f w.symm w.symm ≫ μ[G].left) :
     ι[G'].left ≫ g = g ≫ ι[G].left := by
@@ -283,9 +300,10 @@ theorem baseChange_section_left_fst {S' : C} (f : S' ⟶ S) {G : Over S} (g : �
       pullback.fst G.hom f = f ≫ g.left := by
   simp
 
-/-- If the base change of `f : X ⊗ Y ⟶ Z` in `Over S` along `y ≫ Y.hom` factors through the second
-projection in `Over R`, then the restriction of `f.left` to the pullback of
-`pullback.snd X.hom Y.hom` along `y : R ⟶ Y.left` factors through the projection to `R`. -/
+/-- If the base change of $`f : X \otimes Y \longrightarrow Z` in {lean}`Over S` along
+{lean}`y ≫ Y.hom` factors through the second projection in {lean}`Over R`, then the restriction of
+{lean}`f.left` to the pullback of {lean}`pullback.snd X.hom Y.hom` along {lean}`y : R ⟶ Y.left`
+factors through the projection to {lean}`R`. -/
 theorem exists_pullback_snd_comp_eq_of_pullback {R : C} {X Y Z : Over S} (f : X ⊗ Y ⟶ Z)
     (y : R ⟶ Y.left)
     {gR : (Over.pullback (y ≫ Y.hom)).obj Y ⟶ (Over.pullback (y ≫ Y.hom)).obj Z}
@@ -320,14 +338,14 @@ theorem exists_pullback_snd_comp_eq_of_pullback {R : C} {X Y Z : Over S} (f : X 
       rw [hgR, Over.comp_left]
       simp [φ, F, s, Category.assoc]
 
-/-- Base change of group objects along a composite `f ≫ g` is base change along `g` followed by
-base change along `f`: the lift of `Over.pullbackComp` to group objects. -/
+/-- Base change of group objects along a composite $`f \gg g` is base change along {lean}`g`
+followed by base change along {lean}`f`: the lift of {name}`Over.pullbackComp` to group objects. -/
 noncomputable def mapGrpPullbackComp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (Over.pullback (f ≫ g)).mapGrp ≅ (Over.pullback g).mapGrp ⋙ (Over.pullback f).mapGrp :=
   Functor.mapGrpNatIso (Over.pullbackComp f g) ≪≫ Functor.mapGrpCompIso
 
-/-- The morphism in `Over X` underlying a component of `mapGrpPullbackComp` is the corresponding
-component of `Over.pullbackComp`. -/
+/-- The morphism in {lean}`Over X` underlying a component of {name}`mapGrpPullbackComp` is the
+corresponding component of {name}`Over.pullbackComp`. -/
 @[simp]
 theorem mapGrpPullbackComp_hom_app_hom_hom {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
     (G : Grp (Over Z)) :
@@ -337,8 +355,9 @@ theorem mapGrpPullbackComp_hom_app_hom_hom {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ 
     Functor.mapGrpNatIso_hom_app_hom_hom, Functor.mapGrpCompIso_hom_app_hom_hom]
   exact Category.comp_id _
 
-/-- The morphism in `Over X` underlying a component of the inverse of `mapGrpPullbackComp` is the
-corresponding component of the inverse of `Over.pullbackComp`. -/
+/-- The morphism in {lean}`Over X` underlying a component of the inverse of
+{name}`mapGrpPullbackComp` is the corresponding component of the inverse of
+{name}`Over.pullbackComp`. -/
 @[simp]
 theorem mapGrpPullbackComp_inv_app_hom_hom {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
     (G : Grp (Over Z)) :
@@ -348,8 +367,8 @@ theorem mapGrpPullbackComp_inv_app_hom_hom {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ 
     Functor.mapGrpCompIso_inv_app_hom_hom, Functor.mapGrpNatIso_inv_app_hom_hom]
   exact Category.id_comp _
 
-/-- Homomorphisms of group objects that agree after base change along `g` and then along `f`
-agree after base change along `f ≫ g`. -/
+/-- Homomorphisms of group objects that agree after base change along {lean}`g` and then along
+{lean}`f` agree after base change along $`f \gg g`. -/
 theorem mapGrp_map_pullback_comp_eq {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) {G H : Grp (Over Z)}
     {a b : G ⟶ H}
     (h : (Over.pullback f).mapGrp.map ((Over.pullback g).mapGrp.map a) =
@@ -358,17 +377,18 @@ theorem mapGrp_map_pullback_comp_eq {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) {G H
   rw [← NatIso.naturality_2 (mapGrpPullbackComp f g) a,
     ← NatIso.naturality_2 (mapGrpPullbackComp f g) b, Functor.comp_map, Functor.comp_map, h]
 
-/-- Base change of group objects along `a : Y ⟶ Z` followed by base change along `f : X ⟶ Y` is
-base change along any `b : X ⟶ Z` with `f ≫ a = b`. For instance, when `Z` is terminal, this
-compares base changes of group objects over `Z` along the unique maps to `Z`. -/
+/-- Base change of group objects along $`a : Y \longrightarrow Z` followed by base change along
+$`f : X \longrightarrow Y` is base change along any $`b : X \longrightarrow Z` with $`f \gg a = b`.
+For instance, when {lean}`Z` is terminal, this compares base changes of group objects over {lean}`Z`
+along the unique maps to {lean}`Z`. -/
 noncomputable def mapGrpPullbackCompOfEq {X Y Z : C} (f : X ⟶ Y) {a : Y ⟶ Z} {b : X ⟶ Z}
     (h : f ≫ a = b) :
     (Over.pullback a).mapGrp ⋙ (Over.pullback f).mapGrp ≅ (Over.pullback b).mapGrp :=
   (mapGrpPullbackComp f a).symm ≪≫ Functor.mapGrpNatIso (eqToIso (by congr 1))
 
-/-- The morphism in `Over X` underlying a component of `mapGrpPullbackCompOfEq` is the
-corresponding component of the inverse of `Over.pullbackComp`, followed by the identification of
-`Over.pullback (f ≫ a)` with `Over.pullback b`. -/
+/-- The morphism in {lean}`Over X` underlying a component of {name}`mapGrpPullbackCompOfEq` is the
+corresponding component of the inverse of {name}`Over.pullbackComp`, followed by the identification
+of {lean}`Over.pullback (f ≫ a)` with {lean}`Over.pullback b`. -/
 @[simp]
 theorem mapGrpPullbackCompOfEq_hom_app_hom_hom {X Y Z : C} (f : X ⟶ Y) {a : Y ⟶ Z} {b : X ⟶ Z}
     (h : f ≫ a = b) (G : Grp (Over Z)) :
@@ -384,9 +404,10 @@ theorem mapGrpPullbackCompOfEq_hom_app_hom_hom {X Y Z : C} (f : X ⟶ Y) {a : Y 
   -- `((Over.pullback (f ≫ a)).mapGrp.obj G).X` to `(Over.pullback (f ≫ a)).obj G.X`.
   rfl
 
-/-- The morphism in `Over X` underlying a component of the inverse of `mapGrpPullbackCompOfEq` is
-the identification of `Over.pullback b` with `Over.pullback (f ≫ a)`, followed by the
-corresponding component of `Over.pullbackComp`. -/
+/-- The morphism in {lean}`Over X` underlying a component of the inverse of
+{name}`mapGrpPullbackCompOfEq` is the identification of {lean}`Over.pullback b` with
+{lean}`Over.pullback (f ≫ a)`, followed by the corresponding component of {name}`Over.pullbackComp`.
+-/
 @[simp]
 theorem mapGrpPullbackCompOfEq_inv_app_hom_hom {X Y Z : C} (f : X ⟶ Y) {a : Y ⟶ Z} {b : X ⟶ Z}
     (h : f ≫ a = b) (G : Grp (Over Z)) :
@@ -402,16 +423,17 @@ theorem mapGrpPullbackCompOfEq_inv_app_hom_hom {X Y Z : C} (f : X ⟶ Y) {a : Y 
   -- `((Over.pullback (f ≫ a)).mapGrp.obj G).X` to `(Over.pullback (f ≫ a)).obj G.X`.
   rfl
 
-/-- The morphism in `Over X` underlying a component of `mapGrpPullbackCompOfEq` is the
-corresponding component of `Over.pullbackCompIsoOfEq`. -/
+/-- The morphism in {lean}`Over X` underlying a component of {name}`mapGrpPullbackCompOfEq` is the
+corresponding component of {name}`Over.pullbackCompIsoOfEq`. -/
 theorem mapGrpPullbackCompOfEq_hom_app_hom_hom_eq_pullbackCompIsoOfEq_hom_app
     {X Y Z : C} (f : X ⟶ Y) {a : Y ⟶ Z} {b : X ⟶ Z} (h : f ≫ a = b) (G : Grp (Over Z)) :
     ((mapGrpPullbackCompOfEq f h).hom.app G).hom.hom =
       (Over.pullbackCompIsoOfEq h).hom.app G.X := by
   rw [mapGrpPullbackCompOfEq_hom_app_hom_hom, Over.pullbackCompIsoOfEq_hom_app]
 
-/-- The morphism in `Over X` underlying a component of the inverse of `mapGrpPullbackCompOfEq` is
-the corresponding component of the inverse of `Over.pullbackCompIsoOfEq`. -/
+/-- The morphism in {lean}`Over X` underlying a component of the inverse of
+{name}`mapGrpPullbackCompOfEq` is the corresponding component of the inverse of
+{name}`Over.pullbackCompIsoOfEq`. -/
 theorem mapGrpPullbackCompOfEq_inv_app_hom_hom_eq_pullbackCompIsoOfEq_inv_app
     {X Y Z : C} (f : X ⟶ Y) {a : Y ⟶ Z} {b : X ⟶ Z} (h : f ≫ a = b) (G : Grp (Over Z)) :
     ((mapGrpPullbackCompOfEq f h).inv.app G).hom.hom =
@@ -420,8 +442,8 @@ theorem mapGrpPullbackCompOfEq_inv_app_hom_hom_eq_pullbackCompIsoOfEq_inv_app
 
 namespace Hom
 
-/-- The restriction of the unit point of a monoid object `G` of `Over S` along a morphism
-`q : X ⟶ Y` over `S` is the unit point. -/
+/-- The restriction of the unit point of a monoid object {lean}`G` of {lean}`Over S` along a
+morphism $`q : X \longrightarrow Y` over {lean}`S` is the unit point. -/
 @[reassoc (attr := simp)]
 theorem left_comp_one_left {G : Over S} [MonObj G] {X Y : Over S} (q : X ⟶ Y) :
     q.left ≫ (1 : Y ⟶ G).left = (1 : X ⟶ G).left :=

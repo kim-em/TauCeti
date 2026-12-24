@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Data.Finset.Sort
 
+set_option doc.verso true
+
 /-!
 # Finite ordered families of idempotents
 

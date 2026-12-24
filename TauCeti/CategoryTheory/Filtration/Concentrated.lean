@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Filtration.Decreasing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decreasing filtrations with concentrated graded pieces
 
-Let `F` be a decreasingly filtered object of an abelian category. If the graded piece `gr^p`
-vanishes, the steps `F^{p+1}` and `F^p` coincide
-(`CategoryTheory.FilteredObject.step_add_one_eq_of_isZero_gr`). Hence, if `F` is exhaustive and
-every `gr^p` with `p < a` vanishes, `F^a` is the whole object, and if `F` is separated and every
-`gr^p` with `p ≥ b` vanishes, `F^b` is zero; in particular an exhaustive and separated filtration
-whose graded pieces vanish outside `[a, b)` is finite.
+Let $`F` be a decreasingly filtered object of an abelian category. If the graded piece $`gr^p`
+vanishes, the steps $`F^{p+1}` and $`F^p` coincide
+({forward}`CategoryTheory.FilteredObject.step_add_one_eq_of_isZero_gr`). Hence, if $`F` is
+exhaustive and every $`gr^p` with $`p < a` vanishes, $`F^a` is the whole object, and if $`F` is
+separated and every $`gr^p` with $`p \ge b` vanishes, $`F^b` is zero; in particular an exhaustive
+and separated filtration whose graded pieces vanish outside $`[a, b)` is finite.
 
-At the ends of the filtration the graded pieces are steps and quotients: if `F^{p+1} = 0` then
-`gr^p ≅ F^p` (`CategoryTheory.FilteredObject.grIsoOfStepEqBot`), and if `F^p` is the whole object
-then `gr^p` is the cokernel of `F^{p+1} ⟶ X` (`CategoryTheory.FilteredObject.grIsoOfStepEqTop`).
-For a filtration with `F^a = X` and `F^{a+2} = 0` this gives the short exact sequence
-`0 ⟶ gr^{a+1} ⟶ X ⟶ gr^a ⟶ 0`, the abutment side of the two-column and two-row consequences of
-convergence of a spectral sequence.
+At the ends of the filtration the graded pieces are steps and quotients: if $`F^{p+1} = 0` then
+$`gr^p \cong F^p` ({forward}`CategoryTheory.FilteredObject.grIsoOfStepEqBot`), and if $`F^p` is the
+whole object then $`gr^p` is the cokernel of $`F^{p+1} \longrightarrow X`
+({forward}`CategoryTheory.FilteredObject.grIsoOfStepEqTop`). For a filtration with $`F^a = X` and
+$`F^{a+2} = 0` this gives the short exact sequence
+$`0 \longrightarrow gr^{a+1} \longrightarrow X \longrightarrow gr^a \longrightarrow 0`, the abutment
+side of the two-column and two-row consequences of convergence of a spectral sequence.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace CategoryTheory.FilteredObject
 
 variable {C : Type*} [Category* C] [Abelian C] (F : FilteredObject C ℤᵒᵖ)
 
-/-- If the graded piece `gr^p` vanishes, the steps `F^{p+1}` and `F^p` coincide. -/
+/-- If the graded piece $`gr^p` vanishes, the steps $`F^{p+1}` and $`F^p` coincide. -/
 lemma step_add_one_eq_of_isZero_gr (p : ℤ) (h : IsZero ((gr p).obj F)) :
     F.step (op (p + 1)) = F.step (op p) := by
   have : IsIso (F.stepMap (homOfLE (Int.le_add_one le_rfl)).op) :=
@@ -42,7 +46,7 @@ lemma step_add_one_eq_of_isZero_gr (p : ℤ) (h : IsZero ((gr p).obj F)) :
   exact Subobject.mk_eq_mk_of_comm _ _
     (asIso (F.stepMap (homOfLE (Int.le_add_one le_rfl)).op)) (F.stepMap_stepι _)
 
-/-- If the graded pieces `gr^r` vanish for `p ≤ r < q`, the steps `F^p` and `F^q` coincide. -/
+/-- If the graded pieces $`gr^r` vanish for $`p \le r < q`, the steps $`F^p` and $`F^q` coincide. -/
 lemma step_eq_of_forall_isZero_gr {p q : ℤ} (hpq : p ≤ q)
     (h : ∀ r, p ≤ r → r < q → IsZero ((gr r).obj F)) : F.step (op p) = F.step (op q) := by
   induction q, hpq using Int.leInduction with
@@ -53,8 +57,8 @@ lemma step_eq_of_forall_isZero_gr {p q : ℤ} (hpq : p ≤ q)
 
 variable {F}
 
-/-- In an exhaustive filtration whose graded pieces `gr^p` vanish for `p < a`, the step `F^a` is the
-whole object. -/
+/-- In an exhaustive filtration whose graded pieces $`gr^p` vanish for $`p < a`, the step $`F^a` is
+the whole object. -/
 lemma IsExhaustive.step_eq_top_of_forall_isZero_gr (hF : F.IsExhaustive) {a : ℤ}
     (h : ∀ p, p < a → IsZero ((gr p).obj F)) : F.step (op a) = ⊤ := by
   refine (isExhaustive_iff F).1 hF _ fun i ↦ ?_
@@ -62,7 +66,7 @@ lemma IsExhaustive.step_eq_top_of_forall_isZero_gr (hF : F.IsExhaustive) {a : �
   · exact (F.step_eq_of_forall_isZero_gr hia fun r _ hra ↦ h r hra).le
   · exact F.step_antitone hai
 
-/-- In a separated filtration whose graded pieces `gr^p` vanish for `p ≥ b`, the step `F^b` is
+/-- In a separated filtration whose graded pieces $`gr^p` vanish for $`p \ge b`, the step $`F^b` is
 zero. -/
 lemma IsSeparated.step_eq_bot_of_forall_isZero_gr (hF : F.IsSeparated) {b : ℤ}
     (h : ∀ p, b ≤ p → IsZero ((gr p).obj F)) : F.step (op b) = ⊥ := by
@@ -71,7 +75,7 @@ lemma IsSeparated.step_eq_bot_of_forall_isZero_gr (hF : F.IsSeparated) {b : ℤ}
   · exact F.step_antitone hib
   · exact (F.step_eq_of_forall_isZero_gr hbi fun r hbr _ ↦ h r hbr).le
 
-/-- An exhaustive and separated filtration whose graded pieces vanish outside `[a, b)` is
+/-- An exhaustive and separated filtration whose graded pieces vanish outside $`[a, b)` is
 finite. -/
 lemma isFinite_of_forall_isZero_gr (hE : F.IsExhaustive) (hS : F.IsSeparated) {a b : ℤ}
     (h : ∀ p, p < a ∨ b ≤ p → IsZero ((gr p).obj F)) : F.IsFinite :=
@@ -80,7 +84,7 @@ lemma isFinite_of_forall_isZero_gr (hE : F.IsExhaustive) (hS : F.IsSeparated) {a
 
 variable (F)
 
-/-- If the step `F^{p+1}` is zero, the graded piece `gr^p` is the step `F^p`. -/
+/-- If the step $`F^{p+1}` is zero, the graded piece $`gr^p` is the step $`F^p`. -/
 noncomputable def grIsoOfStepEqBot (p : ℤ) (h : F.step (op (p + 1)) = ⊥) :
     (gr p).obj F ≅ F.filtration.obj (op p) :=
   have : IsIso ((grShortComplex p).obj F).g :=
@@ -94,8 +98,8 @@ lemma grIsoOfStepEqBot_inv (p : ℤ) (h : F.step (op (p + 1)) = ⊥) :
     (F.grIsoOfStepEqBot p h).inv = cokernel.π _ :=
   (rfl)
 
-/-- If the step `F^p` is the whole object, the graded piece `gr^p` is the cokernel of the inclusion
-`F^{p+1} ⟶ X`. -/
+/-- If the step $`F^p` is the whole object, the graded piece $`gr^p` is the cokernel of the
+inclusion $`F^{p+1} \longrightarrow X`. -/
 noncomputable def grIsoOfStepEqTop (p : ℤ) (h : F.step (op p) = ⊤) :
     (gr p).obj F ≅ cokernel (F.stepι (op (p + 1))) :=
   have : IsIso (F.stepι (op p)) := (F.step_eq_top_iff _).1 h

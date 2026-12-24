@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
+set_option doc.verso true
+
 /-!
 # Coherence and triangle identities for monoidal left actions
 

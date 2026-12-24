@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.Retract
 
+set_option doc.verso true
+
 /-!
 # Preserving indecomposability by lifting retracts
 
@@ -28,8 +30,8 @@ variable {A B : Type*} [Category* A] [Category* B] [HasZeroMorphisms A] [HasZero
 
 attribute [local simp] BinaryBicone.retract_left BinaryBicone.retract_right
 
-/-- A functor injective on endomorphisms of `X` preserves its indecomposability if
-every split idempotent on `G.obj X` lifts to a split idempotent on `X`. -/
+/-- A functor injective on endomorphisms of {lean}`X` preserves its indecomposability if
+every split idempotent on {lean}`G.obj X` lifts to a split idempotent on {lean}`X`. -/
 theorem indecomposable_obj_of_lifts_retract (G : A ⥤ B) {X : A} (hX : Indecomposable X)
     (hinj : Function.Injective (G.map (X := X) (Y := X)))
     (hlift : ∀ {Y : B} (r : Retract Y (G.obj X)),

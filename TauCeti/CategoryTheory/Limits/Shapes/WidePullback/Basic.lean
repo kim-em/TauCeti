@@ -9,18 +9,27 @@ public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 import Mathlib.Data.Fintype.Card
 import Mathlib.Logic.Equiv.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinatewise maps, reindexing, and morphism properties for wide pullbacks
 
-Given morphisms `f : ∀ j : J, Y j ⟶ X` and `g : ∀ j : J, Z j ⟶ X`, a compatible family of
-morphisms `u : ∀ j : J, Y j ⟶ Z j` induces `widePullbackMap f g u hu` between their wide
-pullbacks over `X`. For a single family `f : ∀ j : J, Y j ⟶ X`, any map `g : J' → J` induces
-contravariant reindexing `widePullbackMapOfFun f g`, which becomes an isomorphism
-`widePullbackIsoOfEquiv f e` for an equivalence `e : J' ≃ J`. Splitting off one factor gives
-`widePullbackOptionIso`, and every multiplicative morphism property stable under base change
-passes from the factors of `f` outside the range of an injection `e : J' ↪ J` to
-`widePullbackMapOfFun f e` (`widePullbackMapOfFun_mem_of_injective`).
+Given morphisms $`f : \forall j : J,\ Y(j) \longrightarrow X` and
+$`g : \forall j : J,\ Z(j) \longrightarrow X`, a compatible family of morphisms
+$`u : \forall j : J,\ Y(j) \longrightarrow Z(j)` induces
+{forward}`TauCeti.CategoryTheory.Limits.widePullbackMap` applied to $`f`, $`g`, $`u` and the
+compatibility hypothesis hu between their wide pullbacks over $`X`. For a single family
+$`f : \forall j : J,\ Y(j) \longrightarrow X`, any map $`g : J' \to J` induces contravariant
+reindexing {forward}`TauCeti.CategoryTheory.Limits.widePullbackMapOfFun` applied to $`f` and $`g`,
+which becomes an isomorphism {forward}`TauCeti.CategoryTheory.Limits.widePullbackIsoOfEquiv` applied
+to $`f` and $`e` for an equivalence $`e : J' \simeq J`. Splitting off one factor gives
+{forward (full := TauCeti.CategoryTheory.Limits.widePullbackOptionIso)}`widePullbackOptionIso`, and
+every multiplicative morphism property stable under base change passes from the factors of $`f`
+outside the range of an injection $`e : J' \hookrightarrow J` to
+{forward}`TauCeti.CategoryTheory.Limits.widePullbackMapOfFun` applied to $`f` and $`e`
+({forward (full := TauCeti.CategoryTheory.Limits.widePullbackMapOfFun_mem_of_injective)}`widePullbackMapOfFun_mem_of_injective`).
 -/
 
 public section
@@ -39,8 +48,8 @@ variable {X : C} {J : Type w} {Y Z : J → C}
   (f : ∀ j : J, Y j ⟶ X) (g : ∀ j : J, Z j ⟶ X)
   [HasWidePullback X Y f] [HasWidePullback X Z g]
 
-/-- The morphism between wide pullbacks over `X` induced by a compatible family
-`u j : Y j ⟶ Z j`. -/
+/-- The morphism between wide pullbacks over {lean}`X` induced by a compatible family
+$`u j : Y j \longrightarrow Z j`. -/
 noncomputable def widePullbackMap (u : ∀ j : J, Y j ⟶ Z j) (hu : ∀ j : J, u j ≫ g j = f j) :
     widePullback X Y f ⟶ widePullback X Z g :=
   WidePullback.lift (WidePullback.base f) (fun j ↦ WidePullback.π f j ≫ u j)
@@ -63,7 +72,7 @@ section Reindex
 variable {X : C} {J : Type w} {J' : Type w'} {J'' : Type w''} {Y : J → C}
   (f : ∀ j : J, Y j ⟶ X)
 
-/-- Contravariant reindexing morphism on wide pullbacks induced by `g : J' → J`. -/
+/-- Contravariant reindexing morphism on wide pullbacks induced by $`g : J' \to J`. -/
 noncomputable def widePullbackMapOfFun (g : J' → J)
     [HasWidePullback X Y f] [HasWidePullback X (fun j' ↦ Y (g j')) (fun j' ↦ f (g j'))] :
     widePullback X Y f ⟶ widePullback X (fun j' ↦ Y (g j')) (fun j' ↦ f (g j')) :=
@@ -83,8 +92,8 @@ theorem widePullbackMapOfFun_π (g : J' → J)
     widePullbackMapOfFun f g ≫ WidePullback.π (fun j' ↦ f (g j')) j' = WidePullback.π f (g j') :=
   WidePullback.lift_π _ _ _ _ j'
 
-/-- The reindexing along `id` is the identity. The instance for the reindexed diagram is the
-one for `f`, passed explicitly because instance search does not unfold `id`. -/
+/-- The reindexing along {name}`id` is the identity. The instance for the reindexed diagram is the
+one for {lean}`f`, passed explicitly because instance search does not unfold {name}`id`. -/
 @[simp]
 theorem widePullbackMapOfFun_id [HasWidePullback X Y f] :
     @widePullbackMapOfFun _ _ X J J Y f id _ ‹HasWidePullback X Y f› =
@@ -95,8 +104,8 @@ theorem widePullbackMapOfFun_id [HasWidePullback X Y f] :
   · exact (widePullbackMapOfFun_base f id).trans (Category.id_comp _).symm
 
 /-- Reindexing is contravariantly functorial. The instance for the diagram reindexed along
-`g ∘ h` is the one along `fun j'' ↦ g (h j'')`, passed explicitly because instance search does
-not unfold `Function.comp`. -/
+$`g \circ h` is the one along {lean}`fun j'' ↦ g (h j'')`, passed explicitly because instance search
+does not unfold {name}`Function.comp`. -/
 @[reassoc (attr := simp)]
 theorem widePullbackMapOfFun_comp (g : J' → J) (h : J'' → J')
     [HasWidePullback X Y f]
@@ -114,14 +123,14 @@ theorem widePullbackMapOfFun_comp (g : J' → J) (h : J'' → J')
   · rw [Category.assoc, widePullbackMapOfFun_base, widePullbackMapOfFun_base]
     exact (widePullbackMapOfFun_base f (g ∘ h)).symm
 
-/-- The limit cone of the wide pullback of `f`, reindexed along `e : J' ≃ J`, is a limit cone
-for the reindexed family. -/
+/-- The limit cone of the wide pullback of {lean}`f`, reindexed along $`e : J' \simeq J`, is a limit
+cone for the reindexed family. -/
 private noncomputable def isLimitReindexCone (e : J' ≃ J) [HasWidePullback X Y f] :
     IsLimit (WidePullbackCone.reindex (limit.cone (WidePullbackShape.wideCospan X Y f)) e) :=
   (WidePullbackCone.reindexIsLimitEquiv
     (limit.cone (WidePullbackShape.wideCospan X Y f)) e).symm (limit.isLimit _)
 
-/-- Reindexing the factors of a wide pullback along an equivalence `e : J' ≃ J`. -/
+/-- Reindexing the factors of a wide pullback along an equivalence $`e : J' \simeq J`. -/
 noncomputable def widePullbackIsoOfEquiv (e : J' ≃ J)
     [HasWidePullback X Y f] [HasWidePullback X (fun j' ↦ Y (e j')) (fun j' ↦ f (e j'))] :
     widePullback X Y f ≅ widePullback X (fun j' ↦ Y (e j')) (fun j' ↦ f (e j')) :=
@@ -162,7 +171,7 @@ variable {X : C} {I : Type w} {Y : Option I → C} (f : ∀ o : Option I, Y o �
   [HasWidePullback X (fun i ↦ Y (some i)) (fun i ↦ f (some i))]
   [HasPullback (WidePullback.base (fun i : I ↦ f (some i))) (f none)]
 
-/-- Splitting off the `none` factor from a wide pullback indexed by `Option I`. -/
+/-- Splitting off the {name}`none` factor from a wide pullback indexed by {lean}`Option I`. -/
 noncomputable def widePullbackOptionIso :
     widePullback X Y f ≅ pullback (WidePullback.base (fun i : I ↦ f (some i))) (f none) where
   hom := pullback.lift (widePullbackMapOfFun f Option.some) (WidePullback.π f none) (by simp)
@@ -260,9 +269,9 @@ private theorem widePullbackMapOfFun_mem_aux [HasFiniteWidePullbacks C]
     rw [he, ← widePullbackMapOfFun_comp f Subtype.val e₁]
     exact P.comp_mem _ _ (widePullbackMapOfFun_subtype_ne P f j₀ (hf j₀ hj₀)) hP₁
 
-/-- Any multiplicative morphism property stable under base change passes from the forgotten
-factors `f j`, `j ∉ Set.range e`, of a family `f : ∀ j : J, Y j ⟶ X` to the forgetful map
-`widePullbackMapOfFun f e` along an injection `e : J' ↪ J`. -/
+/-- Any multiplicative morphism property stable under base change passes from the forgotten factors
+$`f(j)`, {forward_lean}`j ∉ Set.range e`, of a family {lean}`f : ∀ j : J, Y j ⟶ X` to the forgetful
+map {lean}`widePullbackMapOfFun f e` along an injection $`e : J' \hookrightarrow J`. -/
 theorem widePullbackMapOfFun_mem_of_injective [HasFiniteWidePullbacks C]
     (P : MorphismProperty C) [P.IsMultiplicative] [P.IsStableUnderBaseChange]
     {X : C} {J J' : Type} [Finite J] [Finite J'] {Y : J → C} (f : ∀ j : J, Y j ⟶ X)

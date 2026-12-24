@@ -10,22 +10,24 @@ public import TauCeti.CategoryTheory.Monoidal.PicardGroupoid
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+
 /-!
 # The Picard structure on the quotient groupoid of a two-term complex
 
-For a homomorphism `d : A →+ B` of abelian groups, addition of objects and arrow labels
-makes the quotient groupoid `[B/A]` a symmetric monoidal groupoid. Its associator, unitors
+For a homomorphism $`d : A \to B` of abelian groups, addition of objects and arrow labels
+makes the quotient groupoid $`[B/A]` a symmetric monoidal groupoid. Its associator, unitors
 and braiding have label zero. The self-braiding is the identity, so this is strictly
 commutative in Deligne's sense. Negation of an object supplies a tensor inverse.
 
-This is the sectionwise Picard structure underlying the stack `h¹/h⁰` of a two-term
+This is the sectionwise Picard structure underlying the stack $`h^1/h^0` of a two-term
 complex of abelian sheaves. Chain maps preserve this structure, and chain homotopies
 give monoidal natural isomorphisms.
 
 ## References
 
-* P. Deligne, *La formule de dualité globale*, SGA 4, Exposé XVIII, §1.4.
-* K. Behrend and B. Fantechi, *The intrinsic normal cone*, Invent. Math. 128 (1997), §2.
+* P. Deligne, _La formule de dualité globale_, SGA 4, Exposé XVIII, §1.4.
+* K. Behrend and B. Fantechi, _The intrinsic normal cone_, Invent. Math. 128 (1997), §2.
 -/
 
 public section
@@ -59,7 +61,7 @@ lemma objEquiv_symm_tensorObj (X Y : d.QuotientGroupoid) :
     (objEquiv d).symm (X ⊗ Y) = (objEquiv d).symm X + (objEquiv d).symm Y :=
   (objEquiv d).symm_apply_apply _
 
-/-- Tensoring objects represented by `x` and `y` represents `x + y`. -/
+/-- Tensoring objects represented by {lean}`x` and {lean}`y` represents $`x + y`. -/
 @[simp]
 lemma tensorObj_objEquiv (x y : B) : objEquiv d x ⊗ objEquiv d y = objEquiv d (x + y) := by
   simp [MonoidalCategory.tensorObj, MonoidalCategoryStruct.tensorObj]
@@ -162,7 +164,8 @@ lemma braiding_self (X : d.QuotientGroupoid) : (β_ X X).hom = 𝟙 (X ⊗ X) :=
 
 variable (d)
 
-/-- Every object has a tensor inverse, represented by the negative of its coordinate in `B`. -/
+/-- Every object has a tensor inverse, represented by the negative of its coordinate in {lean}`B`.
+-/
 instance picardGroupoid : TauCeti.PicardGroupoid d.QuotientGroupoid where
   exists_tensor_iso_unit X :=
     ⟨objEquiv d (- (objEquiv d).symm X), ⟨eqToIso (by
@@ -178,7 +181,7 @@ variable {A' B' : Type*} [AddCommGroup A'] [AddCommGroup B']
   (f₀ : A →+ A') (f₁ : B →+ B') (h : f₁.comp d = d'.comp f₀)
 
 /-- A chain map preserves addition on the quotient groupoids. The unit comparison and
-tensorator are the zero-labelled arrows expressing `f₁ 0 = 0` and additivity of `f₁`. -/
+tensorator are the zero-labelled arrows expressing {lean}`f₁ 0 = 0` and additivity of {lean}`f₁`. -/
 instance mapMonoidal : (map f₀ f₁ h).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := eqToIso ((objEquiv d').symm.injective (by simp))
@@ -218,7 +221,7 @@ instance mapBraided : (map f₀ f₁ h).Braided where
 variable {f₀ f₁} {g₀ : A →+ A'} {g₁ : B →+ B'}
 
 /-- The natural isomorphism induced by a chain homotopy is monoidal: its component
-at a sum has label `-s (x + y) = -s x + -s y`. -/
+at a sum has label {lean}`∀ x y : B, -s (x + y) = -s x + -s y`. -/
 instance mapIsoOfHomotopy_isMonoidal (hg : g₁.comp d = d'.comp g₀) (s : B →+ A')
     (h₀ : f₀ - g₀ = s.comp d) (h₁ : f₁ - g₁ = d'.comp s) :
     NatTrans.IsMonoidal (mapIsoOfHomotopy h hg s h₀ h₁).hom where
@@ -229,8 +232,8 @@ end Map
 
 variable (d : A →+ B)
 
-/-- The group of isomorphism classes of the Picard groupoid `[B/A]` is the cokernel
-`B ⧸ range d`, with tensor product corresponding to addition. -/
+/-- The group of isomorphism classes of the Picard groupoid $`[B/A]` is the cokernel
+{lean}`B ⧸ range d`, with tensor product corresponding to addition. -/
 noncomputable def pi0MulEquiv :
     TauCeti.PicardGroupoid.pi0 d.QuotientGroupoid ≃* Multiplicative (B ⧸ d.range) where
   toEquiv := (isomorphismClassesEquiv d).trans Multiplicative.ofAdd
@@ -247,7 +250,7 @@ lemma toEquiv_pi0MulEquiv :
     (pi0MulEquiv d).toEquiv = (isomorphismClassesEquiv d).trans Multiplicative.ofAdd := by
   rfl
 
-/-- The cokernel comparison sends the class of `x` to its residue class. -/
+/-- The cokernel comparison sends the class of {lean}`x` to its residue class. -/
 @[simp]
 lemma pi0MulEquiv_toSkeleton (x : B) :
     pi0MulEquiv d (toSkeleton (objEquiv d x)) = Multiplicative.ofAdd (x : B ⧸ d.range) := by

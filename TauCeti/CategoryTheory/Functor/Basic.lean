@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.NatIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas for functors
 
-This module provides `CategoryTheory.Functor.comp_square` for horizontally composing strictly
-commuting squares of functors, `CategoryTheory.Functor.map_id_comp_eq_comp_map_id` for
-composing with images of identities, and `CategoryTheory.Functor.map_eq_map_iff_of_iso`:
-naturally isomorphic functors identify the same pairs of parallel morphisms.
-`CategoryTheory.NatIso.naturality_conj_iff` transports a naturality square along isomorphisms.
+This module provides {forward}`CategoryTheory.Functor.comp_square` for horizontally composing
+strictly commuting squares of functors, {forward}`CategoryTheory.Functor.map_id_comp_eq_comp_map_id`
+for composing with images of identities, and
+{forward}`CategoryTheory.Functor.map_eq_map_iff_of_iso`: naturally isomorphic functors identify the
+same pairs of parallel morphisms. {forward}`CategoryTheory.NatIso.naturality_conj_iff` transports a
+naturality square along isomorphisms.
 -/
 
 public section

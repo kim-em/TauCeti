@@ -7,43 +7,57 @@ module
 
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfFunctorialResolutions
 import TauCeti.CategoryTheory.Localization.LocalizerMorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functorial left resolutions give left derivability structures
 
-Let `Φ : LocalizerMorphism W₁ W₂` be a morphism of localizers equipped with a left resolution
-functor `ρ : C₂ ⥤ C₁` and a natural transformation `π : ρ ⋙ Φ.functor ⟶ 𝟭 C₂` whose components
-belong to `W₂`. Then:
-* every morphism in `C₂` admits a left resolution in the arrow category;
-* when `Φ.functor` is full and `W₂` is multiplicative, the category `Φ.LeftResolution X₂` of left
-  resolutions of each `X₂ : C₂` is connected;
-* when `Φ.functor` is fully faithful, `W₁ = W₂.inverseImage Φ.functor`, and `W₂` satisfies the
-  two-out-of-three property, `Φ` induces an equivalence on localized categories;
-* under both sets of hypotheses (`Φ.functor` fully faithful, `W₁ = W₂.inverseImage Φ.functor`, and
-  `W₂` multiplicative with the two-out-of-three property), `Φ` is a left derivability structure.
+Let $`\Phi`, a {name}`CategoryTheory.LocalizerMorphism` from $`W_1` to $`W_2`, be a morphism of
+localizers equipped with a left resolution functor $`\rho : C_2 \to C_1` and a natural
+transformation $`\pi` from the composite of $`\rho` with
+{name}`CategoryTheory.LocalizerMorphism.functor` of $`\Phi` to the identity functor of $`C_2` whose
+components belong to $`W_2`. Then:
+* every morphism in $`C_2` admits a left resolution in the arrow category;
+* when the functor of $`\Phi` is full and $`W_2` is multiplicative, the category
+  $`\operatorname{LeftResolution}_{\Phi}(X_2)` of left resolutions of each $`X_2 : C_2` is
+  connected;
+* when the functor of $`\Phi` is fully faithful, $`W_1` equal to
+  {name}`CategoryTheory.MorphismProperty.inverseImage` of $`W_2` under
+  {name}`CategoryTheory.LocalizerMorphism.functor` of $`\Phi`, and $`W_2` satisfies the
+  two-out-of-three property, $`\Phi` induces an equivalence on localized categories;
+* under both sets of hypotheses (the functor of $`\Phi` fully faithful, $`W_1` equal to
+  {name}`CategoryTheory.MorphismProperty.inverseImage` of $`W_2` under
+  {name}`CategoryTheory.LocalizerMorphism.functor` of $`\Phi`, and $`W_2` multiplicative with the
+  two-out-of-three property), $`\Phi` is a left derivability structure.
 
 This provides the left-resolution counterpart to Joël Riou's right-resolution constructor in
-`Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfFunctorialResolutions`.
+{module}`Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfFunctorialResolutions`.
 
 ## Main results
 
-* `CategoryTheory.LocalizerMorphism.hasLeftResolutions_arrow_of_functorial_resolutions`: functorial
-  left resolutions supply left resolutions of arrows.
-* `CategoryTheory.LocalizerMorphism.isConnected_leftResolution_of_functorial_resolutions`: when
-  `Φ.functor` is full and `W₂` is multiplicative, each left-resolution category is connected.
-* `CategoryTheory.LocalizerMorphism.isLocalizedEquivalence_of_functorial_left_resolutions`: when
-  `W₂` satisfies the two-out-of-three property, a fully faithful localizer morphism with
-  `W₁ = W₂.inverseImage Φ.functor` admitting functorial left resolutions is a localized equivalence.
-* `CategoryTheory.LocalizerMorphism.isLeftDerivabilityStructure_of_functorial_resolutions`: when
-  `W₂` is multiplicative and satisfies the two-out-of-three property, a fully faithful localizer
-  morphism with `W₁ = W₂.inverseImage Φ.functor` admitting functorial left resolutions is a left
-  derivability structure.
+* {forward}`CategoryTheory.LocalizerMorphism.hasLeftResolutions_arrow_of_functorial_resolutions`:
+  functorial left resolutions supply left resolutions of arrows.
+* {forward}`CategoryTheory.LocalizerMorphism.isConnected_leftResolution_of_functorial_resolutions`:
+  when the functor of $`\Phi` is full and $`W_2` is multiplicative, each left-resolution category is
+  connected.
+* {forward}`CategoryTheory.LocalizerMorphism.isLocalizedEquivalence_of_functorial_left_resolutions`:
+  when $`W_2` satisfies the two-out-of-three property, a fully faithful localizer morphism with
+  $`W_1` equal to {name}`CategoryTheory.MorphismProperty.inverseImage` of $`W_2` under
+  {name}`CategoryTheory.LocalizerMorphism.functor` of $`\Phi` admitting functorial left resolutions
+  is a localized equivalence.
+* {forward}`CategoryTheory.LocalizerMorphism.isLeftDerivabilityStructure_of_functorial_resolutions`:
+  when $`W_2` is multiplicative and satisfies the two-out-of-three property, a fully faithful
+  localizer morphism with $`W_1` equal to {name}`CategoryTheory.MorphismProperty.inverseImage` of
+  $`W_2` under {name}`CategoryTheory.LocalizerMorphism.functor` of $`\Phi` admitting functorial left
+  resolutions is a left derivability structure.
 
 ## References
 
-* Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*, Adv. Math. 218 (2008),
+* Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_, Adv. Math. 218 (2008),
   1286–1318.
-* Joël Riou, *Formalization of derived categories in Lean/mathlib*, Ann. Formaliz. Math. 1 (2025),
+* Joël Riou, _Formalization of derived categories in Lean/mathlib_, Ann. Formaliz. Math. 1 (2025),
   1–42.
 -/
 
@@ -69,8 +83,8 @@ lemma hasLeftResolutions_arrow_of_functorial_resolutions :
          exact h)
        hw := ⟨hπ _, hπ _⟩ }⟩
 
-/-- Under functorial left resolutions with `Φ.functor` full and `W₂` multiplicative, the category
-`Φ.LeftResolution X₂` of left resolutions of every object `X₂` is connected. -/
+/-- Under functorial left resolutions with {lean}`Φ.functor` full and {lean}`W₂` multiplicative, the
+category {lean}`Φ.LeftResolution X₂` of left resolutions of every object {lean}`X₂` is connected. -/
 lemma isConnected_leftResolution_of_functorial_resolutions
     [Φ.functor.Full] [W₂.IsMultiplicative] (X₂ : C₂) :
     IsConnected (Φ.LeftResolution X₂) := by
@@ -99,9 +113,9 @@ variable (hW₁ : W₁ = W₂.inverseImage Φ.functor)
 
 include hW₁
 
-/-- If `W₂` satisfies the two-out-of-three property and `Φ` is a fully faithful localizer morphism
-with `W₁ = W₂.inverseImage Φ.functor` admitting functorial left resolutions, then `Φ` induces an
-equivalence on localized categories. -/
+/-- If {lean}`W₂` satisfies the two-out-of-three property and {lean}`Φ` is a fully faithful
+localizer morphism with {lean}`W₁ = W₂.inverseImage Φ.functor` admitting functorial left
+resolutions, then {lean}`Φ` induces an equivalence on localized categories. -/
 lemma isLocalizedEquivalence_of_functorial_left_resolutions :
     Φ.IsLocalizedEquivalence := by
   have hW₁' : W₁.op = W₂.op.inverseImage Φ.op.functor := by
@@ -111,9 +125,9 @@ lemma isLocalizedEquivalence_of_functorial_left_resolutions :
   exact Φ.op.isLocalizedEquivalence_of_functorial_right_resolutions (ρ := ρ.op) (NatTrans.op π)
     (fun X₂ ↦ hπ X₂.unop) hW₁'
 
-/-- If `W₂` is multiplicative and satisfies the two-out-of-three property, a fully faithful
-localizer morphism with `W₁ = W₂.inverseImage Φ.functor` admitting functorial left resolutions is a
-left derivability structure. -/
+/-- If {lean}`W₂` is multiplicative and satisfies the two-out-of-three property, a fully faithful
+localizer morphism with {lean}`W₁ = W₂.inverseImage Φ.functor` admitting functorial left resolutions
+is a left derivability structure. -/
 lemma isLeftDerivabilityStructure_of_functorial_resolutions [W₂.IsMultiplicative] :
     Φ.IsLeftDerivabilityStructure := by
   have hW₁' : W₁.op = W₂.op.inverseImage Φ.op.functor := by

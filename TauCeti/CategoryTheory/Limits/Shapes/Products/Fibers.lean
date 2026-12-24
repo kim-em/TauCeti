@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products regrouped along the fibres of a map
 
-Let `p : β → α` be a map of index types, and let `q b : f (p b) ⟶ g b` be morphisms. Mathlib's
-`CategoryTheory.Limits.Pi.map' p q : ∏ᶜ f ⟶ ∏ᶜ g` has factor `q b` at `b`, so it groups the
-factors of the target along the fibres of `p`. This file shows that it is an isomorphism as soon
-as, for every `a`, the map `f a ⟶ ∏_{p b = a} g b` with components `q b` is one
-(`CategoryTheory.Limits.Pi.isIso_map'_of_isIso_lift`).
+Let $`p : \beta \to \alpha` be a map of index types, and let $`q(b) : f(p(b)) \longrightarrow g(b)`
+be morphisms. Mathlib's {name}`CategoryTheory.Limits.Pi.map'`, applied to $`p` and $`q`, is a map
+$`\prod f \longrightarrow \prod g` with factor $`q(b)` at $`b`, so it groups the factors of the
+target along the fibres of $`p`. This file shows that it is an isomorphism as soon as, for every
+$`a`, the map $`f a \longrightarrow \prod_{p b = a} g b` with components $`q(b)` is one
+({forward}`CategoryTheory.Limits.Pi.isIso_map'_of_isIso_lift`).
 
 For a sheaf and a refinement of families of opens in which the members over each open are pairwise
 disjoint and cover it, the factors of the map of Čech complexes are of this form, with each
@@ -26,8 +30,9 @@ public section
 
 namespace CategoryTheory.Limits.Pi
 
-/-- **Products regrouped along the fibres of a map.** The map `Pi.map' p q : ∏ᶜ f ⟶ ∏ᶜ g` is an
-isomorphism if for every `a`, the map `f a ⟶ ∏_{p b = a} g b` with components `q b` is one. -/
+/-- *Products regrouped along the fibres of a map.* The map {lean}`Pi.map' p q : ∏ᶜ f ⟶ ∏ᶜ g` is an
+isomorphism if for every $`a`, the map $`f a \longrightarrow \prod_{p b = a} g b` with components
+$`q(b)` is one. -/
 theorem isIso_map'_of_isIso_lift {C : Type*} [Category* C] {α β : Type*} {f : α → C}
     {g : β → C} [HasProduct f] [HasProduct g] (p : β → α)
     [∀ a, HasProduct fun b : {b // p b = a} ↦ g b.val] (q : ∀ b, f (p b) ⟶ g b)

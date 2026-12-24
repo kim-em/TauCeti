@@ -9,15 +9,18 @@ public import Mathlib.CategoryTheory.Functor.Flat
 public import Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
+set_option doc.verso true
+
 /-!
 # Left exactness of left Kan extensions along representably flat functors
 
-For a representably flat functor `F`, the categories computing `Lan F.op` pointwise are filtered.
-If their colimit functors preserve finite limits, then so does `Lan F.op`. This version allows
-the source, target and coefficient categories to have different universe levels, as needed
-for presheaves on the étale and pro-étale sites of a scheme. The evaluation isomorphism and the
-finite-limit theorem generalize Mathlib's `CategoryTheory.lanEvaluationIsoColim` and
-`CategoryTheory.lan_preservesFiniteLimits_of_flat`, respectively.
+For a representably flat functor $`F`, the categories computing
+$`\operatorname{Lan}_{F^{\mathrm{op}}}` pointwise are filtered. If their colimit functors preserve
+finite limits, then so does $`\operatorname{Lan}_{F^{\mathrm{op}}}`. This version allows the source,
+target and coefficient categories to have different universe levels, as needed for presheaves on the
+étale and pro-étale sites of a scheme. The evaluation isomorphism and the finite-limit theorem
+generalize Mathlib's {name}`CategoryTheory.lanEvaluationIsoColim` and
+{name}`CategoryTheory.lan_preservesFiniteLimits_of_flat`, respectively.
 -/
 
 public section

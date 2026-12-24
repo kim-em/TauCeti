@@ -8,42 +8,55 @@ module
 public import Mathlib.CategoryTheory.Limits.Indization.Category
 public import Mathlib.CategoryTheory.Limits.Preserves.Ulift
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ind-objects along an equivalence that enlarges the universe of morphisms
 
-The ind-category `Ind C` of a category `C` with morphisms in `Type v` consists of the presheaves
-`Cᵒᵖ ⥤ Type v` that are colimits of representable presheaves indexed by small filtered
-categories in `Type v`. An equivalence `e : C ≌ C'` with a category `C'` whose morphisms lie in
-the larger universe `Type (max v w)` induces a functor `e.mapInd : Ind C ⥤ Ind C'`: a presheaf
-on `C` is precomposed with `e.inverse` and its values are lifted to `Type (max v w)`
-(`CategoryTheory.Equivalence.mapIndCompInclusionIso`). A presentation of an ind-object of `C`
-over a filtered category `I : Type v` becomes a presentation over `AsSmall I`, so the result is
-again an ind-object.
+The ind-category $`\operatorname{Ind} C` of a category $`C` with morphisms in {forward_lean}`Type v`
+consists of the presheaves $`C^{\mathrm{op}} \to \operatorname{Type} v` that are colimits of
+representable presheaves indexed by small filtered categories in {forward_lean}`Type v`. An
+equivalence $`e : C \simeq C'` with a category $`C'` whose morphisms lie in the larger universe
+{forward_lean}`Type (max v w)` induces a functor
+$`\operatorname{Ind} C \to \operatorname{Ind} C'`, {forward}`CategoryTheory.Equivalence.mapInd` of
+$`e`: a presheaf on $`C` is precomposed with {name}`CategoryTheory.Equivalence.inverse` of $`e`
+and its values are lifted to {forward_lean}`Type (max v w)`
+({forward}`CategoryTheory.Equivalence.mapIndCompInclusionIso`). A
+presentation of an ind-object of $`C` over a filtered category $`I` in {forward_lean}`Type v`
+becomes a presentation over {name}`CategoryTheory.AsSmall` of $`I`, so the result is again an
+ind-object.
 
 The main application is to the identity-on-objects equivalence
-`ULiftHom.{w} C ≌ ULiftHom.{max w w'} C`: ind-objects indexed in one universe embed among
-ind-objects indexed in a larger universe. The functor `e.mapInd` is fully faithful
-(`CategoryTheory.Equivalence.fullyFaithfulMapInd`), sends the ind-object represented by `X` to
-the one represented by `e.functor.obj X` (`CategoryTheory.Equivalence.yonedaCompMapIndIso`),
-and preserves colimits indexed by small filtered categories in `Type v`. It is not essentially
-surjective in general, since `Ind C'` also contains filtered colimits indexed in the larger
-universe.
+$`\operatorname{ULiftHom}_{w}(C) \simeq \operatorname{ULiftHom}_{\max(w, w')}(C)`: ind-objects
+indexed in one universe embed among ind-objects indexed in a larger universe. The functor
+{forward}`CategoryTheory.Equivalence.mapInd` of $`e` is fully faithful
+({forward}`CategoryTheory.Equivalence.fullyFaithfulMapInd`), sends the ind-object represented by
+$`X` to the one represented by the image of $`X` under the functor
+{name}`CategoryTheory.Equivalence.functor` of $`e`
+({forward}`CategoryTheory.Equivalence.yonedaCompMapIndIso`), and preserves colimits indexed by small
+filtered categories in {forward_lean}`Type v`. It is not essentially surjective in general, since
+$`\operatorname{Ind} C'` also contains filtered colimits indexed in the larger universe.
 
 ## Main definitions
 
-* `CategoryTheory.Equivalence.mapInd e`: the functor `Ind C ⥤ Ind C'` induced by `e : C ≌ C'`.
-* `CategoryTheory.Equivalence.mapIndCompInclusionIso e`: the underlying presheaf of
-  `e.mapInd.obj X`.
-* `CategoryTheory.Equivalence.yonedaCompCongrLeftULiftIso e` and
-  `CategoryTheory.Equivalence.isIndObject_congrLeft_ulift e`: precomposing with `e.inverse` and
-  lifting the values to `Type (max v w)` preserves representable presheaves and ind-objects.
-* `CategoryTheory.Equivalence.yonedaCompMapIndIso e`: compatibility with representable ind-objects.
-* `CategoryTheory.Equivalence.fullyFaithfulMapInd e`: `e.mapInd` is fully faithful.
+* {forward}`CategoryTheory.Equivalence.mapInd` $`e`: the functor
+  $`\operatorname{Ind} C \to \operatorname{Ind} C'` induced by $`e : C \simeq C'`.
+* {forward}`CategoryTheory.Equivalence.mapIndCompInclusionIso` $`e`: the underlying presheaf of
+  the image of an ind-object $`X` under {forward}`CategoryTheory.Equivalence.mapInd` of $`e`.
+* {forward}`CategoryTheory.Equivalence.yonedaCompCongrLeftULiftIso` $`e` and
+  {forward}`CategoryTheory.Equivalence.isIndObject_congrLeft_ulift` $`e`: precomposing with
+  {name}`CategoryTheory.Equivalence.inverse` of $`e` and lifting the values to
+  {forward_lean}`Type (max v w)` preserves representable presheaves and ind-objects.
+* {forward}`CategoryTheory.Equivalence.yonedaCompMapIndIso` $`e`: compatibility with representable
+  ind-objects.
+* {forward}`CategoryTheory.Equivalence.fullyFaithfulMapInd` $`e`:
+  {forward}`CategoryTheory.Equivalence.mapInd` of $`e` is fully faithful.
 
 ## References
 
-* M. Kashiwara and P. Schapira, *Categories and Sheaves*, §6.1.
+* M. Kashiwara and P. Schapira, _Categories and Sheaves_, §6.1.
 -/
 
 public section
@@ -58,17 +71,18 @@ namespace CategoryTheory.Equivalence
 
 variable {C : Type u} [Category.{v} C] {C' : Type u'} [Category.{max v w} C'] (e : C ≌ C')
 
-/-- The functor on presheaves underlying `e.mapInd`: precomposition with `e.inverse`, followed by
-lifting the values to the universe `max v w`. -/
+/-- The functor on presheaves underlying {lean}`e.mapInd`: precomposition with {lean}`e.inverse`,
+followed by lifting the values to the universe $`\max(v, w)`. -/
 private abbrev presheafMap : (Cᵒᵖ ⥤ Type v) ⥤ (C'ᵒᵖ ⥤ Type (max v w)) :=
   e.op.congrLeft.functor ⋙ (Functor.whiskeringRight _ _ _).obj uliftFunctor.{w}
 
 private def presheafMapFullyFaithful : (presheafMap e).FullyFaithful :=
   e.op.congrLeft.fullyFaithfulFunctor.comp (fullyFaithfulULiftFunctor.whiskeringRight _)
 
-/-- Precomposing with `e.inverse` and lifting the values to `Type (max v w)` sends the presheaf
-represented by `X` to the presheaf represented by `e.functor.obj X`, naturally in `X`, by the
-adjunction `e.inverse ⊣ e.functor`. -/
+/-- Precomposing with {lean}`e.inverse` and lifting the values to {lean}`Type (max v w)` sends the
+presheaf represented by $`X` to the presheaf represented by the image of $`X` under the functor
+{name}`CategoryTheory.Equivalence.functor` of $`e`, naturally in $`X`, by the adjunction
+{lean}`e.inverse ⊣ e.functor`. -/
 def yonedaCompCongrLeftULiftIso :
     yoneda ⋙ e.op.congrLeft.functor ⋙ (Functor.whiskeringRight _ _ _).obj uliftFunctor.{w} ≅
       e.functor ⋙ yoneda :=
@@ -82,9 +96,10 @@ def yonedaCompCongrLeftULiftIso :
       ext Y ⟨g⟩
       exact e.symm.toAdjunction.homEquiv_naturality_right g f)
 
-/-- An ind-object of `C` stays an ind-object of `C'` after precomposing with `e.inverse` and
-lifting the values to `Type (max v w)`: a presentation over a filtered category `I : Type v`
-becomes a presentation over `AsSmall I`. -/
+/-- An ind-object of {lean}`C` stays an ind-object of {lean}`C'` after precomposing with
+{lean}`e.inverse` and lifting the values to {lean}`Type (max v w)`: a presentation over a filtered
+category $`I` in {forward_lean}`Type v` becomes a presentation over {name}`CategoryTheory.AsSmall`
+of $`I`. -/
 theorem isIndObject_congrLeft_ulift {P : Cᵒᵖ ⥤ Type v} (hP : IsIndObject P) :
     IsIndObject ((e.op.congrLeft.functor ⋙
       (Functor.whiskeringRight _ _ _).obj uliftFunctor.{w}).obj P) := by
@@ -98,17 +113,18 @@ theorem isIndObject_congrLeft_ulift {P : Cᵒᵖ ⥤ Type v} (hP : IsIndObject P
     (AsSmall.equiv : Q.I ≌ AsSmall.{max v w} Q.I).symm
   exact ⟨⟨IndObjectPresentation.ofCocone (F := AsSmall.down ⋙ Q.F ⋙ e.functor) _ hc'⟩⟩
 
-/-- The functor `Ind C ⥤ Ind C'` induced by an equivalence `e : C ≌ C'`, where the morphisms of
-`C'` lie in the universe `max v w`. The underlying presheaf of `e.mapInd.obj X` is that of `X`
-precomposed with `e.inverse` and lifted to `Type (max v w)`
-(`CategoryTheory.Equivalence.mapIndCompInclusionIso`). -/
+/-- The functor {lean}`Ind C ⥤ Ind C'` induced by an equivalence {lean}`e : C ≌ C'`, where the
+morphisms of {lean}`C'` lie in the universe $`\max(v, w)`. The underlying presheaf of
+the image of an ind-object $`X` under this functor is that of $`X` precomposed with
+{lean}`e.inverse` and lifted to {lean}`Type (max v w)`
+({forward}`CategoryTheory.Equivalence.mapIndCompInclusionIso`). -/
 def mapInd : Ind C ⥤ Ind C' :=
   ObjectProperty.lift _ (Ind.inclusion C ⋙ presheafMap e)
       (fun X ↦ isIndObject_congrLeft_ulift e (Ind.isIndObject_inclusion_obj X)) ⋙
     (Ind.equivalence C').inverse
 
-/-- The underlying presheaf of `e.mapInd.obj X` is the presheaf of `X` precomposed with
-`e.inverse` and lifted to `Type (max v w)`. -/
+/-- The underlying presheaf of the image of an ind-object $`X` under {lean}`e.mapInd` is the
+presheaf of $`X` precomposed with {lean}`e.inverse` and lifted to {lean}`Type (max v w)`. -/
 def mapIndCompInclusionIso :
     e.mapInd ⋙ Ind.inclusion C' ≅
       Ind.inclusion C ⋙ e.op.congrLeft.functor ⋙
@@ -118,7 +134,7 @@ def mapIndCompInclusionIso :
       Functor.isoWhiskerRight (Ind.equivalence C').counitIso _ ≪≫ Functor.leftUnitor _) ≪≫
     ObjectProperty.liftCompιIso _ _ _
 
-/-- The functor `e.mapInd` is fully faithful. -/
+/-- The functor {lean}`e.mapInd` is fully faithful. -/
 def fullyFaithfulMapInd : e.mapInd.FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful (G := Ind.inclusion C')
     ((Ind.inclusion.fullyFaithful.comp (presheafMapFullyFaithful e)).ofIso
@@ -128,8 +144,9 @@ instance : e.mapInd.Full := (fullyFaithfulMapInd e).full
 
 instance : e.mapInd.Faithful := (fullyFaithfulMapInd e).faithful
 
-/-- The functor `e.mapInd` sends the ind-object represented by `X` to the ind-object represented
-by `e.functor.obj X`, naturally in `X`. -/
+/-- The functor {lean}`e.mapInd` sends the ind-object represented by $`X` to the ind-object
+represented by the image of $`X` under the functor {name}`CategoryTheory.Equivalence.functor` of
+$`e`, naturally in $`X`. -/
 def yonedaCompMapIndIso : Ind.yoneda ⋙ e.mapInd ≅ e.functor ⋙ Ind.yoneda :=
   (Ind.inclusion.fullyFaithful.whiskeringRight C).preimageIso
     (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft Ind.yoneda (mapIndCompInclusionIso e) ≪≫
@@ -139,7 +156,7 @@ def yonedaCompMapIndIso : Ind.yoneda ⋙ e.mapInd ≅ e.functor ⋙ Ind.yoneda :
       Functor.isoWhiskerLeft e.functor Ind.yonedaCompInclusion.symm ≪≫
       (Functor.associator _ _ _).symm)
 
-/-- The functor `e.mapInd` preserves colimits indexed by small filtered categories. -/
+/-- The functor {lean}`e.mapInd` preserves colimits indexed by small filtered categories. -/
 instance (J : Type v) [SmallCategory J] [IsFiltered J] : PreservesColimitsOfShape J e.mapInd := by
   have : PreservesColimitsOfShape J (e.mapInd ⋙ Ind.inclusion C') :=
     preservesColimitsOfShape_of_natIso (mapIndCompInclusionIso e).symm

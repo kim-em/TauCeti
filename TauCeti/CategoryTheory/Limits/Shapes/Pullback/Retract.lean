@@ -8,21 +8,26 @@ module
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Retracts of pushout and pullback squares
 
-Let the span `Q ← P → P'` be a retract of a span `B ← A → X`, compatibly with both maps. Then:
+Let the span $`Q \leftarrow P \to P'` be a retract of a span $`B \leftarrow A \to X`, compatibly
+with both maps. Then:
 
-* `CategoryTheory.IsPushout.retractArrowOfRetract`: the second leg of any pushout of the small
-  span is a retract, in the arrow category, of the second leg of any pushout of the big span;
-* `CategoryTheory.IsPushout.of_retract`: a retract of a pushout square is a pushout square;
-* `CategoryTheory.IsPushout.hasPushout_of_retract`: in an idempotent complete category, if the
-  big span has a pushout then so does the small one; it is the image of the idempotent induced on
-  the big pushout.
+* {forward}`CategoryTheory.IsPushout.retractArrowOfRetract`: the second leg of any pushout of the
+  small span is a retract, in the arrow category, of the second leg of any pushout of the big span;
+* {forward}`CategoryTheory.IsPushout.of_retract`: a retract of a pushout square is a pushout square;
+* {forward}`CategoryTheory.IsPushout.hasPushout_of_retract`: in an idempotent complete category, if
+  the big span has a pushout then so does the small one; it is the image of the idempotent induced
+  on the big pushout.
 
-`CategoryTheory.IsPullback.retractArrowOfRetract`, `CategoryTheory.IsPullback.of_retract`, and
-`CategoryTheory.IsPullback.hasPullback_of_retract` are the dual statements for cospans.
+{forward}`CategoryTheory.IsPullback.retractArrowOfRetract`,
+{forward}`CategoryTheory.IsPullback.of_retract`, and
+{forward}`CategoryTheory.IsPullback.hasPullback_of_retract` are the dual statements for cospans.
 -/
 
 public section
@@ -38,8 +43,9 @@ namespace IsPushout
 
 variable {i : P ⟶ Q} {h : P ⟶ P'} {a : A ⟶ B} {k : A ⟶ X} {k' : B ⟶ W} {a' : X ⟶ W}
 
-/-- Let the span `Q ← P → P'` be a retract of the span `B ← A → X`. Then the second leg of any
-pushout of the small span is a retract of the second leg of any pushout of the big span. -/
+/-- Let the span $`Q \leftarrow P \to P'` be a retract of the span $`B \leftarrow A \to X`. Then the
+second leg of any pushout of the small span is a retract of the second leg of any pushout of the big
+span. -/
 noncomputable def retractArrowOfRetract {Z : D} {h'' : Q ⟶ Z} {i'' : P' ⟶ Z}
     (sq : IsPushout i h h'' i'') (big : IsPushout a k k' a') (hQ : iQ ≫ rQ = 𝟙 Q)
     (hP' : iP' ≫ rP' = 𝟙 P') (wi : i ≫ iQ = iP ≫ a) (wr : a ≫ rQ = rP ≫ i)
@@ -113,9 +119,9 @@ theorem of_retract {Z : D} {h'' : Q ⟶ Z} {i'' : P' ⟶ Z} {iZ : Z ⟶ W} {rZ :
     (by rw [big.inl_desc, reassoc_of% wh''r, h₁])
     (by rw [big.inr_desc, reassoc_of% wi''r, h₂])
 
-/-- Let the span `Q ← P → P'` be a retract of the span `B ← A → X`, in an idempotent complete
-category. If the big span has a pushout, so does the small one: it is the image of the idempotent
-induced on the big pushout. -/
+/-- Let the span $`Q \leftarrow P \to P'` be a retract of the span $`B \leftarrow A \to X`, in an
+idempotent complete category. If the big span has a pushout, so does the small one: it is the image
+of the idempotent induced on the big pushout. -/
 theorem hasPushout_of_retract [IsIdempotentComplete D] (big : IsPushout a k k' a')
     (hQ : iQ ≫ rQ = 𝟙 Q) (hP' : iP' ≫ rP' = 𝟙 P') (wi : i ≫ iQ = iP ≫ a)
     (wr : a ≫ rQ = rP ≫ i) (wk : h ≫ iP' = iP ≫ k) (wk' : k ≫ rP' = rP ≫ h) :
@@ -140,8 +146,9 @@ namespace IsPullback
 
 variable {i : Q ⟶ P} {h : P' ⟶ P} {a : B ⟶ A} {k : X ⟶ A} {k' : W ⟶ B} {a' : W ⟶ X}
 
-/-- Let the cospan `Q → P ← P'` be a retract of the cospan `B → A ← X`. Then the second leg of any
-pullback of the small cospan is a retract of the second leg of any pullback of the big cospan. -/
+/-- Let the cospan $`Q \to P \leftarrow P'` be a retract of the cospan $`B \to A \leftarrow X`. Then
+the second leg of any pullback of the small cospan is a retract of the second leg of any pullback of
+the big cospan. -/
 noncomputable def retractArrowOfRetract {Z : D} {h'' : Z ⟶ Q} {i'' : Z ⟶ P'}
     (sq : IsPullback h'' i'' i h) (big : IsPullback k' a' a k) (hQ : iQ ≫ rQ = 𝟙 Q)
     (hP' : iP' ≫ rP' = 𝟙 P') (wi : iQ ≫ a = i ≫ iP) (wr : rQ ≫ i = a ≫ rP)
@@ -204,8 +211,8 @@ theorem of_retract {Z : D} {h'' : Z ⟶ Q} {i'' : Z ⟶ P'} {iZ : Z ⟶ W} {rZ :
     (by rw [← op_comp, ← op_comp, wh''r]) (by rw [← op_comp, ← op_comp, wh''])
     (by rw [← op_comp, ← op_comp, wi''r]) (by rw [← op_comp, ← op_comp, wi''])).flip
 
-/-- Let the cospan `Q → P ← P'` be a retract of the cospan `B → A ← X`, in an idempotent complete
-category. If the big cospan has a pullback, so does the small one. -/
+/-- Let the cospan $`Q \to P \leftarrow P'` be a retract of the cospan $`B \to A \leftarrow X`, in
+an idempotent complete category. If the big cospan has a pullback, so does the small one. -/
 theorem hasPullback_of_retract [IsIdempotentComplete D] (big : IsPullback k' a' a k)
     (hQ : iQ ≫ rQ = 𝟙 Q) (hP' : iP' ≫ rP' = 𝟙 P') (wi : iQ ≫ a = i ≫ iP)
     (wr : rQ ≫ i = a ≫ rP) (wk : iP' ≫ k = h ≫ iP) (wk' : rP' ≫ h = k ≫ rP) :

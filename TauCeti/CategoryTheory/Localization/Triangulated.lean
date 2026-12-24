@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Localization.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangulated localizations: equivalences and induced functors
 
-An equivalence of categories `F : C ⥤ D` is a localization functor for the class of
-isomorphisms of `C`. This class admits a left calculus of fractions, and, when `C` is
-pretriangulated, it is compatible with the triangulation. Consequently Mathlib's construction
-`CategoryTheory.Triangulated.Localization.pretriangulated` applies to `F`: if `D` is
-preadditive with a zero object and carries a shift by `ℤ` by additive functors, and `F` is
-additive and commutes with the shifts, then `D` is pretriangulated, with
-distinguished triangles the triangles isomorphic to images of distinguished triangles of `C`,
-`F` is a triangle functor, and `D` is triangulated as soon as `C` is
-(`CategoryTheory.Triangulated.Localization.isTriangulated`).
+An equivalence of categories $`F : C \to D` is a localization functor for the class of isomorphisms
+of $`C`. This class admits a left calculus of fractions, and, when $`C` is pretriangulated, it is
+compatible with the triangulation. Consequently Mathlib's construction
+{name}`CategoryTheory.Triangulated.Localization.pretriangulated` applies to $`F`: if $`D` is
+preadditive with a zero object and carries a shift by $`\mathbb{Z}` by additive functors, and $`F`
+is additive and commutes with the shifts, then $`D` is pretriangulated, with distinguished triangles
+the triangles isomorphic to images of distinguished triangles of $`C`, $`F` is a triangle functor,
+and $`D` is triangulated as soon as $`C` is
+({name}`CategoryTheory.Triangulated.Localization.isTriangulated`).
 
 This is the transport used for homotopy categories that are identified with the stable
 category of a Frobenius exact category: Happel's triangulation of the stable category is
@@ -31,16 +34,16 @@ functor. Comparison functors between Verdier quotients arise this way.
 
 ## Main results
 
-* `TauCeti.instHasLeftCalculusOfFractionsIsomorphisms`: the isomorphisms admit a left calculus
-  of fractions.
-* `TauCeti.instIsCompatibleWithShiftIsomorphisms`: the isomorphisms are compatible with every
-  shift by an additive group.
-* `TauCeti.instIsCompatibleWithTriangulationIsomorphisms`: in a pretriangulated category, the
-  isomorphisms are compatible with the triangulation.
-* `TauCeti.instIsLocalizationIsomorphisms`: an equivalence is a localization functor for the
-  isomorphisms of its source.
-* `CategoryTheory.LocalizerMorphism.isTriangulated_localizedFunctor`: the functor induced on
-  triangulated localizations by a localizer morphism whose underlying functor is a triangle
+* {forward}`TauCeti.instHasLeftCalculusOfFractionsIsomorphisms`: the isomorphisms admit a left
+  calculus of fractions.
+* {forward}`TauCeti.instIsCompatibleWithShiftIsomorphisms`: the isomorphisms are compatible with
+  every shift by an additive group.
+* {forward}`TauCeti.instIsCompatibleWithTriangulationIsomorphisms`: in a pretriangulated category,
+  the isomorphisms are compatible with the triangulation.
+* {forward}`TauCeti.instIsLocalizationIsomorphisms`: an equivalence is a localization functor for
+  the isomorphisms of its source.
+* {forward}`CategoryTheory.LocalizerMorphism.isTriangulated_localizedFunctor`: the functor induced
+  on triangulated localizations by a localizer morphism whose underlying functor is a triangle
   functor is a triangle functor.
 -/
 
@@ -53,7 +56,8 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 variable {C : Type*} [Category* C]
 
 /-- The isomorphisms of a category admit a left calculus of fractions: a right fraction
-`s⁻¹ ≫ f` with `s` an isomorphism is the left fraction `(inv s ≫ f) ≫ (𝟙)⁻¹`. -/
+$`s^{-1} \gg f` with $`s` an isomorphism is the left fraction
+$`(s^{-1} \gg f) \gg (\mathbb{1})^{-1}`. -/
 instance instHasLeftCalculusOfFractionsIsomorphisms :
     (MorphismProperty.isomorphisms C).HasLeftCalculusOfFractions where
   exists_leftFraction _ _ φ :=

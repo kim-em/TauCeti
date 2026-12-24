@@ -10,27 +10,33 @@ public import TauCeti.CategoryTheory.Equivalence.Trans
 public import TauCeti.CategoryTheory.Linear.DeligneProduct.Functoriality
 public import TauCeti.CategoryTheory.Linear.LinearFunctor
 public import TauCeti.CategoryTheory.Preadditive.SingleObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear tensor products of one-object categories
 
-Let `A` and `B` be rings with `R`-algebra structures over a commutative semiring `R`. The
-`R`-linear tensor product of the one-object categories of `A` and `B` is the one-object category of
-the tensor product algebra `A ⊗[R] B`. The equivalence acts on morphisms by the canonical
-identification of the tensor product of the two endomorphism modules with the underlying module
-of the tensor product algebra.
+Let $`A` and $`B` be rings with $`R`-algebra structures over a commutative semiring $`R`. The
+$`R`-linear tensor product of the one-object categories of $`A` and $`B` is the one-object category
+of the tensor product algebra $`A \otimes_{R} B`. The equivalence acts on morphisms by the canonical
+identification of the tensor product of the two endomorphism modules with the underlying module of
+the tensor product algebra.
 
-The composition formula is the one in B. Mitchell, *Rings with several objects*,
-Adv. Math. 8 (1972), §2, p. 13. In Mathlib's `SingleObj`, composition is `f ≫ g = g * f`
-in both factors and in the target.
+The composition formula is the one in B. Mitchell, _Rings with several objects_, Adv. Math. 8
+(1972), §2, p. 13. In Mathlib's {name}`CategoryTheory.SingleObj`, composition is
+$`f \gg g = g \cdot f` in both factors and in the target.
 
-For such rings, `SingleObj Aᵐᵒᵖ ⊗_R (SingleObj B)ᵒᵖ` is equivalent to the one-object category of
-`(A ⊗[R] B)ᵐᵒᵖ` (`TauCeti.LinearTensor.singleObjMulOppositeEquiv`); the pure tensor of `a : Aᵐᵒᵖ`
-and `b : op ∗ ⟶ op ∗` corresponds to `op (MulOpposite.unop a ⊗ₜ Quiver.Hom.unop b)`. At `Bᵐᵒᵖ` in
-place of `B`, the modules over the source are the `R`-central `(A, B)`-bimodules and those over the
-target are the left `A ⊗[R] Bᵐᵒᵖ`-modules. The equivalence is the composite of
-`TauCeti.LinearTensor.congr` along `CategoryTheory.SingleObj.mulOppositeEquiv`,
-`TauCeti.LinearTensor.singleObjEquiv` and Mathlib's `Algebra.TensorProduct.opAlgEquiv`.
+For such rings, $`\operatorname{SingleObj}(A^{mop}) \otimes_{R} \operatorname{SingleObj}(B)^{op}` is
+equivalent to the one-object category of $`(A \otimes_{R} B)^{mop}`
+({forward}`TauCeti.LinearTensor.singleObjMulOppositeEquiv`); the pure tensor of $`a : A^{mop}` and
+$`b : op * \longrightarrow op *` corresponds to
+$`\operatorname{op}(\operatorname{unop}(a) \otimes \operatorname{unop}(b))`. At $`B^{mop}` in place
+of $`B`, the modules over the source are the $`R`-central $`(A, B)`-bimodules and those over the
+target are the left $`A \otimes_{R} B^{mop}`-modules. The equivalence is the composite of
+{name}`TauCeti.LinearTensor.congr` along {name}`CategoryTheory.SingleObj.mulOppositeEquiv`,
+{forward}`TauCeti.LinearTensor.singleObjEquiv` and Mathlib's
+{name}`Algebra.TensorProduct.opAlgEquiv`.
 -/
 
 public section
@@ -83,8 +89,8 @@ private theorem singleObj_eq_star (P : LinearTensor R (SingleObj A) (SingleObj B
   congr
 
 variable (R A B) in
-/-- The `R`-linear equivalence between the tensor of the one-object categories of `A` and
-`B` and the one-object category of their tensor product algebra. -/
+/-- The {lean}`R`-linear equivalence between the tensor of the one-object categories of {lean}`A`
+and {lean}`B` and the one-object category of their tensor product algebra. -/
 noncomputable def singleObjEquiv :
     LinearTensor R (SingleObj A) (SingleObj B) ≌ SingleObj (A ⊗[R] B) where
   functor :=
@@ -173,20 +179,22 @@ instance singleObjEquiv_additive : (singleObjEquiv R A B).functor.Additive where
 instance singleObjEquiv_linear : (singleObjEquiv R A B).functor.Linear R where
   map_smul f r := (homEquiv _ _).map_smul r f
 
-/-! ### The one-object category underlying the bimodule comparison -/
+/-! ## The one-object category underlying the bimodule comparison -/
 
 section MulOpposite
 
 open Opposite
 
 variable (R A B) in
-/-- The `R`-linear equivalence between `SingleObj Aᵐᵒᵖ ⊗_R (SingleObj B)ᵒᵖ` and the one-object
-category of `(A ⊗[R] B)ᵐᵒᵖ`. At `Bᵐᵒᵖ` in place of `B`, the modules over the source are the
-`R`-central `(A, B)`-bimodules and those over the target are the left `A ⊗[R] Bᵐᵒᵖ`-modules. It
-adapts `TauCeti.LinearTensor.singleObjEquiv` to the opposite second factor: it replaces
-`(SingleObj B)ᵒᵖ` by `SingleObj Bᵐᵒᵖ` along `CategoryTheory.SingleObj.mulOppositeEquiv` (by
-`TauCeti.LinearTensor.congr`), applies `TauCeti.LinearTensor.singleObjEquiv`, and identifies
-`Aᵐᵒᵖ ⊗[R] Bᵐᵒᵖ` with `(A ⊗[R] B)ᵐᵒᵖ` by Mathlib's `Algebra.TensorProduct.opAlgEquiv`. -/
+/-- The {lean}`R`-linear equivalence between
+$`\operatorname{SingleObj}(A^{mop}) \otimes_{R} \operatorname{SingleObj}(B)^{op}` and the one-object
+category of $`(A \otimes_{R} B)^{mop}`. At $`B^{mop}` in place of {lean}`B`, the modules over the
+source are the {lean}`R`-central $`(A, B)`-bimodules and those over the target are the left
+$`A \otimes_{R} B^{mop}`-modules. It adapts {name}`TauCeti.LinearTensor.singleObjEquiv` to the
+opposite second factor: it replaces {lean}`(SingleObj B)ᵒᵖ` by {lean}`SingleObj Bᵐᵒᵖ` along
+{name}`CategoryTheory.SingleObj.mulOppositeEquiv` (by {name}`TauCeti.LinearTensor.congr`), applies
+{name}`TauCeti.LinearTensor.singleObjEquiv`, and identifies $`A^{mop} \otimes_{R} B^{mop}` with
+$`(A \otimes_{R} B)^{mop}` by Mathlib's {name}`Algebra.TensorProduct.opAlgEquiv`. -/
 noncomputable def singleObjMulOppositeEquiv :
     LinearTensor R (SingleObj Aᵐᵒᵖ) (SingleObj B)ᵒᵖ ≌ SingleObj (A ⊗[R] B)ᵐᵒᵖ :=
   (congr R (CategoryTheory.Equivalence.refl : SingleObj Aᵐᵒᵖ ≌ _)
@@ -209,8 +217,9 @@ theorem singleObjMulOppositeEquiv_inverse_obj (X : SingleObj (A ⊗[R] B)ᵐᵒ�
       ⟨SingleObj.star Aᵐᵒᵖ, op (SingleObj.star B)⟩ :=
   (rfl)
 
-/-- The forward comparison sends the pure tensor of `a : Aᵐᵒᵖ` and `b : op ∗ ⟶ op ∗` to
-`op (MulOpposite.unop a ⊗ₜ Quiver.Hom.unop b)`. -/
+/-- The forward comparison sends the pure tensor of $`a : A^{mop}` and
+$`b : op * \longrightarrow op *` to
+$`\operatorname{op}(\operatorname{unop}(a) \otimes \operatorname{unop}(b))`. -/
 @[simp]
 theorem singleObjMulOppositeEquiv_functor_map_tmul {X X' : SingleObj Aᵐᵒᵖ}
     {Y Y' : (SingleObj B)ᵒᵖ} (a : X ⟶ X') (b : Y ⟶ Y') :
@@ -221,8 +230,8 @@ theorem singleObjMulOppositeEquiv_functor_map_tmul {X X' : SingleObj Aᵐᵒᵖ}
   -- defining formula `opAlgEquiv_apply` is used instead.
   simp [singleObjMulOppositeEquiv, Algebra.TensorProduct.opAlgEquiv_apply]
 
-/-- The inverse comparison sends `op (a ⊗ₜ b)` to the pure tensor of `MulOpposite.op a` and
-`Quiver.Hom.op b`. -/
+/-- The inverse comparison sends {lean}`MulOpposite.op (a ⊗ₜ[R] b)` to the pure tensor of
+{lean}`MulOpposite.op a` and {name}`Quiver.Hom.op` of $`b`. -/
 @[simp]
 theorem singleObjMulOppositeEquiv_inverse_map_op_tmul {X Y : SingleObj (A ⊗[R] B)ᵐᵒᵖ}
     (a : A) (b : B) :

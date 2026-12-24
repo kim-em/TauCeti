@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.Free
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Right
 
+set_option doc.verso true
+
 /-!
 # The internal-End monad comparison
 
@@ -20,7 +22,7 @@ and its projection equations live with free modules.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   Theorem 7.10.1.
 -/
 public section

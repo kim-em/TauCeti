@@ -10,57 +10,70 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.CategoryTheory.Monoidal.Braided.Modular.SMatrix
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Character
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the Grothendieck ring from the S-matrix
 
-In a braided pivotal category `C`, taking the left partial trace over `X` of the double braiding
-`(β_ X Y).hom ≫ (β_ Y X).hom` defines an endomorphism of `Y` that is invariant under isomorphism
-in `X`, sends `𝟙_ C` to `𝟙 Y`, is additive on binary biproducts, and is multiplicative on tensor
-products (`TauCeti.leftPartialTrace_braiding_tensor_comp_braiding`). Hence for every object `Y`
-it descends to a ring homomorphism `TauCeti.SplitK0.doubleBraidingEndHom Y : SplitK0 C →+* End Y`.
+In a braided pivotal category $`C`, taking the left partial trace over $`X` of the double braiding
+$`\beta_{X,Y} \gg \beta_{Y,X}` defines an endomorphism of $`Y` that is invariant under isomorphism
+in $`X`, sends $`𝟙_C` to $`\mathbb{1}_Y`, is additive on binary biproducts, and is multiplicative on
+tensor products ({name}`TauCeti.leftPartialTrace_braiding_tensor_comp_braiding`). Hence for every
+object $`Y` it descends to a ring homomorphism {forward}`TauCeti.SplitK0.doubleBraidingEndHom`
+(applied to $`Y`) from $`\operatorname{SplitK0}(C)` to $`\operatorname{End}(Y)`.
 
-When `C` is `k`-linear over an algebraically closed field `k` and `Y` is simple with
-finite-dimensional endomorphisms, composing with Schur's isomorphism `End Y ≃ₐ[k] k` gives a
-ring homomorphism `TauCeti.SplitK0.doubleBraidingChar k Y : SplitK0 C →+* k`, depending only on
-the isomorphism class of `Y`. Tracing the scalar endomorphism shows that its value on `[X]` times
-the left dimension of `Y` equals the left trace of the double braiding of `X` and `Y`.
+When $`C` is $`k`-linear over an algebraically closed field $`k` and $`Y` is simple with
+finite-dimensional endomorphisms, composing with Schur's isomorphism of $`k`-algebras from
+$`\operatorname{End}(Y)` to $`k` gives a ring homomorphism
+{forward}`TauCeti.SplitK0.doubleBraidingChar` (applied to $`k` and $`Y`) from
+$`\operatorname{SplitK0}(C)` to $`k`, depending only on the isomorphism class of $`Y`. Tracing the
+scalar endomorphism shows that its value on $`[X]` times the left dimension of $`Y` equals the left
+trace of the double braiding of $`X` and $`Y`.
 
-For each simple class `j` in a finite semisimple braided pivotal category with simple tensor unit,
-the dimension `d_j = simpleDim k C j` is nonzero (`TauCeti.simpleDim_ne_zero`), so the character
-`TauCeti.SplitK0.sChar k C j : SplitK0 C →+* k` evaluates on the simple basis as
-`[Sᵢ] ↦ S_ij / d_j`, and extends linearly to a unital `k`-algebra character
-`TauCeti.SplitK0.sAlgHom k C j : (k ⊗[ℤ] SplitK0 C) →ₐ[k] k`. Expanding the product
-`[Sᵢ] * [Sⱼ]` in the fusion coefficients yields the pre-modular fusion-character identity
+For each simple class $`j` in a finite semisimple braided pivotal category with simple tensor unit,
+the dimension $`d_j = \operatorname{simpleDim}(k, C, j)` is nonzero
+({name}`TauCeti.simpleDim_ne_zero`), so the character {forward}`TauCeti.SplitK0.sChar` (applied to
+$`k`, $`C` and $`j`) from $`\operatorname{SplitK0}(C)` to $`k` evaluates on the simple basis as
+$`[S_i] \mapsto S_{ij} / d_j`, and extends linearly to a unital $`k`-algebra character
+{forward}`TauCeti.SplitK0.sAlgHom` (applied to $`k`, $`C` and $`j`), a $`k`-algebra homomorphism
+from $`k \otimes_{\mathbb{Z}} \operatorname{SplitK0}(C)` to $`k`. Expanding the product
+$`[S_i] \cdot [S_j]` in the fusion coefficients yields the pre-modular fusion-character identity
 (Etingof–Gelaki–Nikshych–Ostrik, (8.49) and Proposition 8.13.11(i)):
 
-`∑ a, N_{ij}^a * S_al = S_il * S_jl / d_l`.
+$`\sum_a N_{ij}^a S_{al} = S_{il} S_{jl} / d_l`.
 
-In particular, each column (and row) of the S-matrix is a common eigenvector of the fusion
-matrices `TauCeti.fusionMatrix k i`, with eigenvalue `S_il / d_l`. Neither modularity
-(invertibility of `S`), nor sphericality, nor characteristic zero is required for these
-identities. Over `ℂ`, under a spherical structure, the characters are `⋆`-characters and simple
-dimensions are real, giving `S_{i* j} = conj S_ij`.
+In particular, each column (and row) of the S-matrix is a common eigenvector of the fusion matrices
+{name}`TauCeti.fusionMatrix` (for $`k` and $`i`), with eigenvalue $`S_{il} / d_l`. Neither
+modularity (invertibility of $`S`), nor sphericality, nor characteristic zero is required for these
+identities. Over $`\mathbb{C}`, under a spherical structure, the characters are $`\star`-characters
+and simple dimensions are real, giving $`S_{i^* j} = \overline{S_{ij}}`.
 
 ## Main declarations
 
-* `TauCeti.SplitK0.doubleBraidingEndHom`: the ring homomorphism `SplitK0 C →+* End Y` induced by
-  the left partial trace of the double braiding;
-* `TauCeti.SplitK0.doubleBraidingChar` and `TauCeti.SplitK0.sChar`: the scalar-valued characters
-  `SplitK0 C →+* k` of a simple object or simple class, satisfying
-  `sChar k C j (simpleBasis C i) = sMatrix k C i j / simpleDim k C j`;
-* `TauCeti.SplitK0.sAlgHom`: the induced unital `k`-algebra character `(k ⊗[ℤ] SplitK0 C) →ₐ[k] k`;
-* `TauCeti.sMatrix_mul_sMatrix_eq_simpleDim_mul_sum_fusionCoeff`,
-  `TauCeti.sum_fusionCoeff_mul_sMatrix`, `TauCeti.sum_finrank_hom_mul_sMatrix`: the
-  fusion-character identity in division-free, fusion-coefficient, and Hom-dimension forms;
-* `TauCeti.fusionMatrix_map_mulVec_sMatrix_col`, `TauCeti.fusionMatrix_map_mulVec_sMatrix_row`:
-  the columns and rows of the S-matrix are eigenvectors of the fusion matrices;
-* `TauCeti.conj_simpleDim`, `TauCeti.sMatrix_dual_left`, `TauCeti.sMatrix_dual_right`: reality of
-  simple dimensions and complex conjugation of S-matrix entries under duality over `ℂ`.
+* {forward}`TauCeti.SplitK0.doubleBraidingEndHom`: the ring homomorphism from
+  $`\operatorname{SplitK0}(C)` to $`\operatorname{End}(Y)` induced by the left partial trace of the
+  double braiding;
+* {forward}`TauCeti.SplitK0.doubleBraidingChar` and {forward}`TauCeti.SplitK0.sChar`: the
+  scalar-valued characters from $`\operatorname{SplitK0}(C)` to $`k` of a simple object or simple
+  class, satisfying
+  $`\operatorname{sChar}(k, C, j)(\operatorname{simpleBasis}(C, i)) = \operatorname{sMatrix}(k, C, i, j) / \operatorname{simpleDim}(k, C, j)`;
+* {forward}`TauCeti.SplitK0.sAlgHom`: the induced unital $`k`-algebra character
+  from $`k \otimes_{\mathbb{Z}} \operatorname{SplitK0}(C)` to $`k`;
+* {forward}`TauCeti.sMatrix_mul_sMatrix_eq_simpleDim_mul_sum_fusionCoeff`,
+  {forward}`TauCeti.sum_fusionCoeff_mul_sMatrix`, {forward}`TauCeti.sum_finrank_hom_mul_sMatrix`:
+  the fusion-character identity in division-free, fusion-coefficient, and Hom-dimension forms;
+* {forward}`TauCeti.fusionMatrix_map_mulVec_sMatrix_col`,
+  {forward}`TauCeti.fusionMatrix_map_mulVec_sMatrix_row`: the columns and rows of the S-matrix are
+  eigenvectors of the fusion matrices;
+* {forward}`TauCeti.conj_simpleDim`, {forward}`TauCeti.sMatrix_dual_left`,
+  {forward}`TauCeti.sMatrix_dual_right`: reality of simple dimensions and complex conjugation of
+  S-matrix entries under duality over $`\mathbb{C}`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§8.13–8.14,
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§8.13–8.14,
   especially (8.49) and Proposition 8.13.11(i)
 -/
 
@@ -81,16 +94,16 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
   [PivotalCategory C] [Preadditive C] [MonoidalPreadditive C] [HasBinaryBiproducts C]
   [EssentiallySmall.{w} C]
 
-/-- The left partial trace of the double braiding over `X` at a fixed object `Y`, as a
-biproduct-additive invariant taking values in `End Y`. -/
+/-- The left partial trace of the double braiding over $`X` at a fixed object {lean}`Y`, as a
+biproduct-additive invariant taking values in {lean}`End Y`. -/
 private noncomputable def doubleBraidingEndInvariant (Y : C) : AdditiveInvariant C (End Y) where
   obj X := End.of (leftPartialTrace ((β_ X Y).hom ≫ (β_ Y X).hom))
   map_iso _ _ e := congrArg End.of (e.leftPartialTrace_braiding_comp_braiding_congr Y).symm
   map_biprod X₁ X₂ := by
     rw [leftPartialTrace_braiding_biprod_comp_braiding, End.of_add]
 
-/-- The ring homomorphism `SplitK0 C →+* End Y` sending `[X]` to the left partial trace over `X`
-of the double braiding `(β_ X Y).hom ≫ (β_ Y X).hom`. -/
+/-- The ring homomorphism {lean}`SplitK0 C →+* End Y` sending $`[X]` to the left partial trace over
+$`X` of the double braiding $`\beta_{X,Y} \gg \beta_{Y,X}`. -/
 noncomputable def doubleBraidingEndHom (Y : C) : SplitK0.{w} C →+* End Y :=
   liftRingHom (doubleBraidingEndInvariant Y)
     (by simp [doubleBraidingEndInvariant])
@@ -98,8 +111,8 @@ noncomputable def doubleBraidingEndHom (Y : C) : SplitK0.{w} C →+* End Y :=
       dsimp only [doubleBraidingEndInvariant]
       rw [leftPartialTrace_braiding_tensor_comp_braiding, End.of_comp])
 
-/-- On the class of `X`, `doubleBraidingEndHom Y` is the left partial trace over `X` of the
-double braiding with `Y`. -/
+/-- On the class of {lean}`X`, {lean}`doubleBraidingEndHom Y` is the left partial trace over
+{lean}`X` of the double braiding with {lean}`Y`. -/
 @[simp]
 theorem doubleBraidingEndHom_of (Y X : C) :
     doubleBraidingEndHom Y (of X) = End.of (leftPartialTrace ((β_ X Y).hom ≫ (β_ Y X).hom)) :=
@@ -114,21 +127,21 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
   [PivotalCategory C] [Preadditive C] [MonoidalPreadditive C] [HasKernels C]
   [HasBinaryBiproducts C] [Linear k C] [EssentiallySmall.{w} C]
 
-/-- The ring homomorphism `SplitK0 C →+* k` associated to a simple object `Y` with
-finite-dimensional endomorphisms, sending `[X]` to the scalar of the left partial trace over `X`
-of the double braiding with `Y`. -/
+/-- The ring homomorphism {lean}`SplitK0 C →+* k` associated to a simple object {lean}`Y` with
+finite-dimensional endomorphisms, sending $`[X]` to the scalar of the left partial trace over $`X`
+of the double braiding with {lean}`Y`. -/
 noncomputable def doubleBraidingChar (Y : C) [Simple Y] [FiniteDimensional k (Y ⟶ Y)] :
     SplitK0.{w} C →+* k :=
   (endAlgEquivOfSimple k Y).toRingHom.comp (doubleBraidingEndHom Y)
 
-/-- Evaluation of `doubleBraidingChar k Y` on the class of an object `X`. -/
+/-- Evaluation of {lean}`doubleBraidingChar k Y` on the class of an object {lean}`X`. -/
 @[simp]
 theorem doubleBraidingChar_of (Y : C) [Simple Y] [FiniteDimensional k (Y ⟶ Y)] (X : C) :
     doubleBraidingChar k Y (of X) =
       endAlgEquivOfSimple k Y (End.of (leftPartialTrace ((β_ X Y).hom ≫ (β_ Y X).hom))) := by
   simp [doubleBraidingChar]
 
-/-- Isomorphic simple objects determine the same double-braiding character of `SplitK0 C`. -/
+/-- Isomorphic simple objects determine the same double-braiding character of {lean}`SplitK0 C`. -/
 theorem _root_.CategoryTheory.Iso.doubleBraidingChar_eq {Y Y' : C} [Simple Y] [Simple Y']
     [FiniteDimensional k (Y ⟶ Y)] [FiniteDimensional k (Y' ⟶ Y')] (e : Y ≅ Y') :
     doubleBraidingChar k Y = doubleBraidingChar k Y' := by
@@ -142,8 +155,8 @@ section TraceRelation
 
 variable [MonoidalLinear k C]
 
-/-- Multiplying `leftDim Y` by `doubleBraidingChar k Y [X]` recovers the left trace of the double
-braiding of `X` and `Y`. -/
+/-- Multiplying {lean}`leftDim Y` by {lean}`doubleBraidingChar k Y (of X)` recovers the left trace
+of the double braiding of {lean}`X` and {lean}`Y`. -/
 theorem doubleBraidingChar_of_smul_leftDim (Y : C) [Simple Y] [FiniteDimensional k (Y ⟶ Y)]
     (X : C) :
     doubleBraidingChar k Y (of X) • leftDim Y = leftTrace ((β_ X Y).hom ≫ (β_ Y X).hom) := by
@@ -151,7 +164,8 @@ theorem doubleBraidingChar_of_smul_leftDim (Y : C) [Simple Y] [FiniteDimensional
 
 variable [Simple (𝟙_ C)] [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)]
 
-/-- Reading `doubleBraidingChar_of_smul_leftDim` in `k` through `End (𝟙_ C) ≃ₐ[k] k`. -/
+/-- Reading {name}`doubleBraidingChar_of_smul_leftDim` in {lean}`k` through
+{lean}`End (𝟙_ C) ≃ₐ[k] k`. -/
 theorem doubleBraidingChar_of_mul_endAlgEquivOfSimple_leftDim (Y : C) [Simple Y]
     [FiniteDimensional k (Y ⟶ Y)] (X : C) :
     doubleBraidingChar k Y (of X) * endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim Y)) =
@@ -164,22 +178,23 @@ section SimpleClass
 
 variable (C)
 
-/-- The S-matrix character of `SplitK0 C` associated to a simple class `j`: the ring homomorphism
-`SplitK0 C →+* k` induced by the left partial trace of the double braiding with `j.repr`. When
-`C` is finite semisimple, it sends `[Sᵢ]` to `S_ij / d_j` (`TauCeti.SplitK0.sChar_simpleBasis`). -/
+/-- The S-matrix character of {lean}`SplitK0 C` associated to a simple class {lean}`j`: the ring
+homomorphism {lean}`SplitK0 C →+* k` induced by the left partial trace of the double braiding with
+{lean}`j.repr`. When {lean}`C` is finite semisimple, it sends $`[S_i]` to $`S_{ij} / d_j`
+({forward}`TauCeti.SplitK0.sChar_simpleBasis`). -/
 noncomputable def sChar (j : SimpleClasses C) [FiniteDimensional k (j.repr ⟶ j.repr)] :
     SplitK0.{w} C →+* k :=
   doubleBraidingChar k j.repr
 
 variable {C}
 
-/-- The defining formula of `TauCeti.SplitK0.sChar`. -/
+/-- The defining formula of {name}`TauCeti.SplitK0.sChar`. -/
 theorem sChar_def (j : SimpleClasses C) [FiniteDimensional k (j.repr ⟶ j.repr)] :
     sChar k C j = doubleBraidingChar k j.repr :=
   (rfl)
 
-/-- On the class of `X`, `sChar k C j` evaluates to the scalar of the left partial trace of the
-double braiding with `j.repr`. -/
+/-- On the class of {lean}`X`, {lean}`sChar k C j` evaluates to the scalar of the left partial trace
+of the double braiding with {lean}`j.repr`. -/
 @[simp]
 theorem sChar_of (j : SimpleClasses C) [FiniteDimensional k (j.repr ⟶ j.repr)] (X : C) :
     sChar k C j (of X) =
@@ -191,8 +206,8 @@ section SimpleUnit
 
 variable [MonoidalLinear k C] [Simple (𝟙_ C)] [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)]
 
-/-- Multiplying `sChar k C j [X]` by `d_j` gives the trace of the double braiding of `X` and
-`j.repr`, read in `k`. -/
+/-- Multiplying {lean}`sChar k C j (of X)` by $`d_j` gives the trace of the double braiding of
+{lean}`X` and {lean}`j.repr`, read in {lean}`k`. -/
 theorem sChar_of_mul_simpleDim (j : SimpleClasses C) [FiniteDimensional k (j.repr ⟶ j.repr)]
     (X : C) :
     sChar k C j (of X) * simpleDim k C j =
@@ -201,7 +216,8 @@ theorem sChar_of_mul_simpleDim (j : SimpleClasses C) [FiniteDimensional k (j.rep
   rw [sChar_def, simpleDim_def]
   exact doubleBraidingChar_of_mul_endAlgEquivOfSimple_leftDim k j.repr X
 
-/-- On a simple representative `i.repr`, `sChar k C j [Sᵢ] * d_j = S_ij`. -/
+/-- On a simple representative {lean}`i.repr`,
+$`\operatorname{sChar}(k, C, j)([S_i]) \cdot d_j = S_{ij}`. -/
 theorem sChar_of_repr_mul_simpleDim (i j : SimpleClasses C)
     [FiniteDimensional k (j.repr ⟶ j.repr)] :
     sChar k C j (of i.repr) * simpleDim k C j = sMatrix k C i j := by
@@ -227,15 +243,15 @@ section AlgHom
 
 variable (C)
 
-/-- The unital `k`-algebra character `(k ⊗[ℤ] SplitK0 C) →ₐ[k] k` extending
-`TauCeti.SplitK0.sChar k C j` by `k`-linearity. -/
+/-- The unital {lean}`k`-algebra character {lean}`(k ⊗[ℤ] SplitK0 C) →ₐ[k] k` extending
+{lean}`TauCeti.SplitK0.sChar k C j` by {lean}`k`-linearity. -/
 noncomputable def sAlgHom (j : SimpleClasses C) [FiniteDimensional k (j.repr ⟶ j.repr)] :
     (k ⊗[ℤ] SplitK0.{w} C) →ₐ[k] k :=
   Algebra.TensorProduct.lift (Algebra.ofId k k) (sChar k C j).toIntAlgHom fun _ _ ↦ Commute.all _ _
 
 variable {C}
 
-/-- Evaluation of `sAlgHom k C j` on a pure tensor `r ⊗ₜ x`. -/
+/-- Evaluation of {lean}`sAlgHom k C j` on a pure tensor {lean}`r ⊗ₜ[ℤ] x`. -/
 @[simp]
 theorem sAlgHom_tmul (j : SimpleClasses C) [FiniteDimensional k (j.repr ⟶ j.repr)]
     (r : k) (x : SplitK0.{w} C) :
@@ -256,13 +272,13 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
   [IsFiniteSemisimpleCategory C] [Simple (𝟙_ C)] [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)]
   [EssentiallySmall.{w} C]
 
-/-- On the simple basis of `SplitK0 C`, `sChar k C j` evaluates to `S_ij / d_j`. -/
+/-- On the simple basis of {lean}`SplitK0 C`, {lean}`sChar k C j` evaluates to $`S_{ij} / d_j`. -/
 theorem sChar_simpleBasis (i j : SimpleClasses C) [FiniteDimensional k (j.repr ⟶ j.repr)] :
     sChar k C j (simpleBasis C i) = sMatrix k C i j / simpleDim k C j := by
   rw [eq_div_iff (simpleDim_ne_zero j), simpleBasis_apply, sChar_of_repr_mul_simpleDim]
 
-/-- On the base-changed simple basis of `k ⊗[ℤ] SplitK0 C`, `sAlgHom k C j` evaluates to
-`S_ij / d_j`. -/
+/-- On the base-changed simple basis of {lean}`k ⊗[ℤ] SplitK0 C`, {lean}`sAlgHom k C j` evaluates to
+$`S_{ij} / d_j`. -/
 theorem sAlgHom_baseChange_simpleBasis (i j : SimpleClasses C)
     [FiniteDimensional k (j.repr ⟶ j.repr)] :
     sAlgHom k C j ((simpleBasis C).baseChange k i) = sMatrix k C i j / simpleDim k C j := by
@@ -283,8 +299,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
   [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ C)]
   [Fintype (SimpleClasses C)]
 
-/-- Each column `j ↦ S_jl` of the S-matrix is an eigenvector of the fusion matrix `N_i`, with
-eigenvalue `S_il / d_l`. -/
+/-- Each column $`j \mapsto S_{jl}` of the S-matrix is an eigenvector of the fusion matrix $`N_i`,
+with eigenvalue $`S_{il} / d_l`. -/
 theorem fusionMatrix_map_mulVec_sMatrix_col (i l : SimpleClasses C) :
     (fusionMatrix k i).map (Nat.cast : ℕ → k) *ᵥ (fun j ↦ sMatrix k C j l) =
       (sMatrix k C i l / simpleDim k C l) • fun j ↦ sMatrix k C j l := by
@@ -296,8 +312,8 @@ theorem fusionMatrix_map_mulVec_sMatrix_col (i l : SimpleClasses C) :
   rw [hv, Matrix.mulVec_smul, SplitK0.fusionMatrix_map_mulVec_ringHom k (SplitK0.sChar k C l) i,
     smul_comm, SplitK0.sChar_simpleBasis]
 
-/-- Each row `j ↦ S_lj` of the S-matrix is an eigenvector of the fusion matrix `N_i`, with
-eigenvalue `S_il / d_l`. -/
+/-- Each row $`j \mapsto S_{lj}` of the S-matrix is an eigenvector of the fusion matrix $`N_i`, with
+eigenvalue $`S_{il} / d_l`. -/
 theorem fusionMatrix_map_mulVec_sMatrix_row (i l : SimpleClasses C) :
     (fusionMatrix k i).map (Nat.cast : ℕ → k) *ᵥ (sMatrix k C l) =
       (sMatrix k C i l / simpleDim k C l) • sMatrix k C l := by
@@ -305,9 +321,9 @@ theorem fusionMatrix_map_mulVec_sMatrix_row (i l : SimpleClasses C) :
   rw [hcol]
   exact fusionMatrix_map_mulVec_sMatrix_col i l
 
-/-- **Fusion-character identity** (Etingof–Gelaki–Nikshych–Ostrik, (8.49) and
+/-- *Fusion-character identity* (Etingof–Gelaki–Nikshych–Ostrik, (8.49) and
 Proposition 8.13.11(i)): in a braided pivotal fusion category over an algebraically closed field
-`k`, `∑ a, N_{ij}^a * S_al = S_il * S_jl / d_l`. -/
+{lean}`k`, $`\sum_a N_{ij}^a S_{al} = S_{il} S_{jl} / d_l`. -/
 theorem sum_fusionCoeff_mul_sMatrix (i j l : SimpleClasses C) :
     ∑ a : SimpleClasses C, (fusionCoeff k i j a : k) * sMatrix k C a l =
       sMatrix k C i l * sMatrix k C j l / simpleDim k C l := by
@@ -315,15 +331,16 @@ theorem sum_fusionCoeff_mul_sMatrix (i j l : SimpleClasses C) :
   simpa only [Matrix.mulVec, dotProduct, Matrix.map_apply, fusionMatrix_apply, Pi.smul_apply,
     smul_eq_mul, div_mul_eq_mul_div] using h
 
-/-- **Division-free fusion-character identity**: in a braided pivotal fusion category over an
-algebraically closed field `k`, `S_il * S_jl = d_l * ∑ a, N_{ij}^a * S_al`. -/
+/-- *Division-free fusion-character identity*: in a braided pivotal fusion category over an
+algebraically closed field {lean}`k`, $`S_{il} S_{jl} = d_l \sum_a N_{ij}^a S_{al}`. -/
 theorem sMatrix_mul_sMatrix_eq_simpleDim_mul_sum_fusionCoeff (i j l : SimpleClasses C) :
     sMatrix k C i l * sMatrix k C j l =
       simpleDim k C l * ∑ a : SimpleClasses C, (fusionCoeff k i j a : k) * sMatrix k C a l := by
   rw [sum_fusionCoeff_mul_sMatrix, mul_div_cancel₀ _ (simpleDim_ne_zero l)]
 
-/-- **Fusion-character identity in Hom-dimension form** (Etingof–Gelaki–Nikshych–Ostrik, (8.49)):
-`∑ a, finrank k (S_a ⟶ S_i ⊗ S_j) * S_al = S_il * S_jl / d_l`. -/
+/-- *Fusion-character identity in Hom-dimension form* (Etingof–Gelaki–Nikshych–Ostrik, (8.49)):
+$`\sum_a \operatorname{finrank}(k, S_a \longrightarrow S_i \otimes S_j) \cdot S_{al} = S_{il} S_{jl} / d_l`.
+-/
 theorem sum_finrank_hom_mul_sMatrix (i j l : SimpleClasses C) :
     ∑ a : SimpleClasses C, (Module.finrank k (a.repr ⟶ i.repr ⊗ j.repr) : k) * sMatrix k C a l =
       sMatrix k C i l * sMatrix k C j l / simpleDim k C l := by
@@ -355,7 +372,7 @@ theorem conj_simpleDim (i : SimpleClasses C) : conj (simpleDim ℂ C i) = simple
 variable [BraidedCategory C]
 
 /-- In a complex braided spherical fusion category, dualizing the first index conjugates the
-S-matrix entry: `S_{i* j} = conj S_ij`. -/
+S-matrix entry: $`S_{i^* j} = \overline{S_{ij}}`. -/
 @[simp]
 theorem sMatrix_dual_left (i j : SimpleClasses C) :
     sMatrix ℂ C i.dual j = conj (sMatrix ℂ C i j) := by
@@ -369,7 +386,7 @@ theorem sMatrix_dual_left (i j : SimpleClasses C) :
           rw [← map_mul, SplitK0.simpleBasis_apply, SplitK0.sChar_of_repr_mul_simpleDim]
 
 /-- In a complex braided spherical fusion category, dualizing the second index conjugates the
-S-matrix entry: `S_{i j*} = conj S_ij`. -/
+S-matrix entry: $`S_{i j^*} = \overline{S_{ij}}`. -/
 @[simp]
 theorem sMatrix_dual_right (i j : SimpleClasses C) :
     sMatrix ℂ C i j.dual = conj (sMatrix ℂ C i j) := by

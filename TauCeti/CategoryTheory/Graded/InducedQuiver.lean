@@ -6,52 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Graded.TotalHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded linear quivers induced along a map of objects
 
-For a graded linear quiver `C` and a map `F : D → C`, the **induced quiver** `InducedQuiver C F`
-has an object `X` for each object `X.obj` of `D`, and as morphisms `X ⟶ Y` the graded hom module
-of `C` from `F X.obj` to `F Y.obj`.  It is the graded-quiver analogue of Mathlib's
-`CategoryTheory.InducedCategory`, with the objects of `D` wrapped in a structure.  The full
-subquiver `TauCeti.GradedLinearQuiver.FullSubquiver P` on the objects satisfying a predicate `P`
-is the induced quiver along `Subtype.val`.  An `A∞` structure on `C` induces one on the induced
-quiver (`TauCeti.AInfinityCategory.induced`), operating on a composable string as `C` does on its
-image.
+For a graded linear quiver $`C` and a map $`F : D \to C`, the *induced quiver*
+{forward_lean (ns := TauCeti.GradedLinearQuiver.InducedQuiver)}`InducedQuiver C F` has an object
+$`X` for each object $`X.\mathrm{obj}` of $`D`, and as morphisms $`X \longrightarrow Y` the graded
+hom module of $`C` from the image under $`F` of the underlying object of $`X` to the image under
+$`F` of the underlying object of $`Y`. It is the graded-quiver analogue of Mathlib's
+{name}`CategoryTheory.InducedCategory`, with the objects of $`D` wrapped in a structure. The full
+subquiver {forward}`TauCeti.GradedLinearQuiver.FullSubquiver` $`P` on the objects satisfying a
+predicate $`P` is the induced quiver along {name}`Subtype.val`. An $`A_\infty` structure on $`C`
+induces one on the induced quiver
+({name (scope := "TauCeti.CategoryTheory.AInfinity.Induced")}`TauCeti.AInfinityCategory.induced`),
+operating on a composable string as $`C` does on its image.
 
 The quiver, its total-module constructions, and their Koszul-twist compatibility work over any
-ring. The higher `A∞` structure uses commutative scalars.
+ring. The higher $`A_\infty` structure uses commutative scalars.
 
-The total module of morphisms of the induced quiver maps to that of `C`
-(`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap`), sending a morphism `X ⟶ Y` to the same
-morphism `F X.obj ⟶ F Y.obj`.  The map preserves degrees and is injective on each hom module.
-When `F` is injective, the map is injective and detects degrees.  When `F` is not injective, the
-map need not be injective, since distinct pairs of objects can have the same image and hence the
-same hom module of `C`; and a string of morphisms that is not composable in the induced quiver can
-become composable in `C`.
+The total module of morphisms of the induced quiver maps to that of $`C`
+({forward}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap`), sending a morphism
+$`X \longrightarrow Y` to the same morphism $`F(X.\mathrm{obj}) \longrightarrow F(Y.\mathrm{obj})`.
+The map preserves degrees and is injective on each hom module. When $`F` is injective, the map is
+injective and detects degrees. When $`F` is not injective, the map need not be injective, since
+distinct pairs of objects can have the same image and hence the same hom module of $`C`; and a
+string of morphisms that is not composable in the induced quiver can become composable in $`C`.
 
 ## Main definitions
 
-* `TauCeti.GradedLinearQuiver.InducedQuiver`: the objects of `D`, with the graded hom modules of
-  `C` between their images under `F`.
-* `TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap`: the map of total modules of morphisms.
+* {forward}`TauCeti.GradedLinearQuiver.InducedQuiver`: the objects of $`D`, with the graded hom
+  modules of $`C` between their images under $`F`.
+* {forward}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap`: the map of total modules of
+  morphisms.
 
 ## Main results
 
-* `TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_homInclusion`: the map sends a morphism of
-  the induced quiver to the same morphism of `C`.
-* `TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_mem_totalGrading_piece`: the map preserves
-  degrees.
-* `TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_injective` and
-  `TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_mem_totalGrading_piece_iff`: along an
-  injective map of objects, the map is injective and detects degrees.
-* `TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_surjective`: along a surjective map of
-  objects, the map is surjective.
+* {forward}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_homInclusion`: the map sends a
+  morphism of the induced quiver to the same morphism of $`C`.
+* {forward}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_mem_totalGrading_piece`: the map
+  preserves degrees.
+* {forward}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_injective` and
+  {forward}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_mem_totalGrading_piece_iff`: along
+  an injective map of objects, the map is injective and detects degrees.
+* {forward}`TauCeti.GradedLinearQuiver.InducedQuiver.totalHomMap_surjective`: along a surjective map
+  of objects, the map is surjective.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7, for `A∞` categories
-  and functors.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7, for $`A_\infty`
+  categories and functors.
 -/
 
 public section
@@ -64,12 +71,13 @@ universe u u' v w
 
 variable {D : Type u'} (C : Type u)
 
-/-- The objects of the **quiver induced** along `F : D → C`: one object for each object of `D`.
-When `C` is a graded linear quiver, so is `InducedQuiver C F`, with the hom module of `C` from
-`F X.obj` to `F Y.obj` as its hom module from `X` to `Y`. -/
+/-- The objects of the *quiver induced* along $`F : D \to C`: one object for each object of
+{lean}`D`. When {lean}`C` is a graded linear quiver, so is {lean}`InducedQuiver C F`, with the hom
+module of {lean}`C` from the image under $`F` of the underlying object of $`X` to the image under
+$`F` of the underlying object of $`Y` as its hom module from $`X` to $`Y`. -/
 @[ext]
 structure InducedQuiver (F : D → C) where
-  /-- The underlying object of `D`. -/
+  /-- The underlying object of {lean}`D`. -/
   obj : D
 
 namespace InducedQuiver
@@ -79,30 +87,31 @@ section Ring
 variable {R : Type w} [Ring R] {C} [GradedLinearQuiver.{u, v, w} R C] {F : D → C}
 
 /-- The induced quiver of a graded linear quiver is a graded linear quiver, with the graded hom
-modules of `C` between the images of the objects. -/
+modules of {lean}`C` between the images of the objects. -/
 instance : GradedLinearQuiver.{u', v, w} R (InducedQuiver C F) where
   homModule X Y := homModule (R := R) (F X.obj) (F Y.obj)
   grading X Y := grading (R := R) (F X.obj) (F Y.obj)
 
-/-- The hom module between two objects of an induced quiver is the hom module of `C` between their
-images. -/
+/-- The hom module between two objects of an induced quiver is the hom module of {lean}`C` between
+their images. -/
 theorem homModule_eq (X Y : InducedQuiver C F) :
     homModule (R := R) X Y = homModule (R := R) (F X.obj) (F Y.obj) := (rfl)
 
-/-- The grading of the hom module between two objects of an induced quiver is the grading in `C`
-between their images. -/
+/-- The grading of the hom module between two objects of an induced quiver is the grading in
+{lean}`C` between their images. -/
 theorem grading_eq (X Y : InducedQuiver C F) :
     grading (R := R) X Y = grading (R := R) (F X.obj) (F Y.obj) := (rfl)
 
 variable (R F) in
-/-- The **map of total modules of morphisms** of the induced quiver to that of `C`: on the hom
-module of `X` and `Y` it is the inclusion of the hom module of `F X.obj` and `F Y.obj`. -/
+/-- The *map of total modules of morphisms* of the induced quiver to that of {lean}`C`: on the hom
+module of $`X` and $`Y` it is the inclusion of the hom module of $`F(X.\mathrm{obj})` and $`F`
+applied to {forward}`TauCeti.GradedLinearQuiver.InducedQuiver.obj` of $`Y`. -/
 noncomputable def totalHomMap : TotalHom R (InducedQuiver C F) →ₗ[R] TotalHom R C :=
   letI := Classical.decEq (InducedQuiver C F × InducedQuiver C F)
   DirectSum.toModule R _ _ fun p ↦ homInclusion (R := R) (F p.1.obj) (F p.2.obj)
 
-/-- The map of total modules sends a morphism `X ⟶ Y` of the induced quiver to the same morphism
-`F X.obj ⟶ F Y.obj` of `C`. -/
+/-- The map of total modules sends a morphism $`X \longrightarrow Y` of the induced quiver to the
+same morphism $`F(X.\mathrm{obj}) \longrightarrow F(Y.\mathrm{obj})` of {lean}`C`. -/
 @[simp]
 theorem totalHomMap_homInclusion (X Y : InducedQuiver C F) (f : homModule (R := R) X Y) :
     totalHomMap R F (homInclusion X Y f) = homInclusion (R := R) (F X.obj) (F Y.obj) f := by
@@ -131,8 +140,8 @@ theorem isHomogeneous_totalHomMap :
   rw [add_zero]
   exact totalHomMap_mem_totalGrading_piece hx
 
-/-- The component of the image of an element between two objects of `C` not both in the image of
-`F` vanishes. -/
+/-- The component of the image of an element between two objects of {lean}`C` not both in the image
+of {lean}`F` vanishes. -/
 theorem homProjection_totalHomMap_of_not {X Y : C} (h : ¬ (X ∈ Set.range F ∧ Y ∈ Set.range F))
     (x : TotalHom R (InducedQuiver C F)) :
     homProjection (R := R) X Y (totalHomMap R F x) = 0 := by
@@ -151,7 +160,7 @@ variable (hF : Function.Injective F)
 include hF
 
 /-- Along an injective map of objects, the component between the images of two objects of the
-image of an element in the total module of `C` is its component in the induced quiver. -/
+image of an element in the total module of {lean}`C` is its component in the induced quiver. -/
 @[simp]
 theorem homProjection_totalHomMap (X Y : InducedQuiver C F)
     (x : TotalHom R (InducedQuiver C F)) :
@@ -191,8 +200,8 @@ theorem totalHomMap_mem_totalGrading_piece_iff (n : ℤ) (x : TotalHom R (Induce
 end Injective
 
 /-- Along a surjective map of objects, the map of total modules of morphisms is surjective: a
-morphism `F X ⟶ F Y` of `C` is the image of the same morphism `⟨X⟩ ⟶ ⟨Y⟩` of the induced
-quiver. -/
+morphism $`F X \longrightarrow F Y` of {lean}`C` is the image of the same morphism
+$`\langle X\rangle \longrightarrow \langle Y\rangle` of the induced quiver. -/
 theorem totalHomMap_surjective (hF : Function.Surjective F) :
     Function.Surjective (totalHomMap R F) := by
   intro y

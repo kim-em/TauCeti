@@ -10,38 +10,44 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import Mathlib.CategoryTheory.Retract
 public import Mathlib.CategoryTheory.Shift.CommShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bijectivity of a functor on morphisms out of retracts and biproducts
 
-For a functor `F : C ⥤ D` and objects `X` and `Y` of `C`, consider the map
-`F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)`. Its bijectivity passes from an object to its retracts,
-and, for an additive functor, from the summands of a finite biproduct to the biproduct. Starting
-from a single object `M`, these two steps show that `F` is fully faithful on the direct summands
-of finite biproducts of copies of `M` as soon as it is bijective on morphisms out of `M`.
+For a functor $`F : C \to D` and objects $`X` and $`Y` of $`C`, consider the map
+$`F : (X \longrightarrow Y) \to (F(X) \longrightarrow F(Y))`. Its bijectivity passes from an object
+to its retracts, and, for an additive functor, from the summands of a finite biproduct to the
+biproduct. Starting from a single object $`M`, these two steps show that $`F` is fully faithful on
+the direct summands of finite biproducts of copies of $`M` as soon as it is bijective on morphisms
+out of $`M`.
 
-A contravariant functor `F : Cᵒᵖ ⥤ D` sees a morphism `Y ⟶ X` of `C` as a morphism
-`op X ⟶ op Y`, so the same argument runs through morphisms *into* a biproduct. A biproduct of `C`
-is not literally a biproduct of `Cᵒᵖ`, so this case gets its own statement.
+A contravariant functor $`F : C^{\mathrm{op}} \to D` sees a morphism $`Y \longrightarrow X` of $`C`
+as a morphism $`op X \longrightarrow op Y`, so the same argument runs through morphisms _into_ a
+biproduct. A biproduct of $`C` is not literally a biproduct of $`C^{\mathrm{op}}`, so this case gets
+its own statement.
 
-Bijectivity of `F` on `X ⟶ Y` also only depends on `X` and `Y` up to isomorphism, passes to
-retracts of the target, and, for a functor commuting with shifts, is unchanged by shifting both
-`X` and `Y`.
+Bijectivity of $`F` on $`X \longrightarrow Y` also only depends on $`X` and $`Y` up to isomorphism,
+passes to retracts of the target, and, for a functor commuting with shifts, is unchanged by shifting
+both $`X` and $`Y`.
 
 ## Main results
 
-* `CategoryTheory.Functor.map_bijective_iff_of_iso`: bijectivity on morphisms `X ⟶ Y` only
-  depends on `X` and `Y` up to isomorphism.
-* `CategoryTheory.Functor.map_bijective_of_retract`: bijectivity on morphisms out of `Z` implies
-  bijectivity on morphisms out of a retract of `Z`.
-* `CategoryTheory.Functor.map_bijective_of_retract_target`: bijectivity on morphisms into `Z`
-  implies bijectivity on morphisms into a retract of `Z`.
-* `CategoryTheory.Functor.map_bijective_shift_iff`: for a functor commuting with shifts by a
-  group, bijectivity on morphisms `X⟦a⟧ ⟶ Y⟦a⟧` is bijectivity on morphisms `X ⟶ Y`.
-* `CategoryTheory.Functor.map_bijective_biproduct`: for an additive functor, bijectivity on
+* {forward}`CategoryTheory.Functor.map_bijective_iff_of_iso`: bijectivity on morphisms
+  $`X \longrightarrow Y` only depends on $`X` and $`Y` up to isomorphism.
+* {forward}`CategoryTheory.Functor.map_bijective_of_retract`: bijectivity on morphisms out of $`Z`
+  implies bijectivity on morphisms out of a retract of $`Z`.
+* {forward}`CategoryTheory.Functor.map_bijective_of_retract_target`: bijectivity on morphisms into
+  $`Z` implies bijectivity on morphisms into a retract of $`Z`.
+* {forward}`CategoryTheory.Functor.map_bijective_shift_iff`: for a functor commuting with shifts by
+  a group, bijectivity on morphisms $`X[\![a]\!] \longrightarrow Y[\![a]\!]` is bijectivity on
+  morphisms $`X \longrightarrow Y`.
+* {forward}`CategoryTheory.Functor.map_bijective_biproduct`: for an additive functor, bijectivity on
   morphisms out of each summand implies bijectivity on morphisms out of a finite biproduct.
-* `CategoryTheory.Functor.map_bijective_op_biproduct`: the same for an additive functor out of
-  `Cᵒᵖ` and morphisms into a finite biproduct of `C`.
+* {forward}`CategoryTheory.Functor.map_bijective_op_biproduct`: the same for an additive functor out
+  of $`C^{\mathrm{op}}` and morphisms into a finite biproduct of $`C`.
 -/
 
 public section
@@ -52,8 +58,8 @@ open Limits Opposite
 
 variable {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D)
 
-/-- Bijectivity of a functor on morphisms `X ⟶ Y` only depends on `X` and `Y` up to
-isomorphism. -/
+/-- Bijectivity of a functor on morphisms $`X \longrightarrow Y` only depends on {lean}`X` and
+{lean}`Y` up to isomorphism. -/
 theorem map_bijective_iff_of_iso {X X' Y Y' : C} (α : X ≅ X') (β : Y ≅ Y') :
     Function.Bijective (F.map : (X' ⟶ Y') → (F.obj X' ⟶ F.obj Y')) ↔
       Function.Bijective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) := by
@@ -63,8 +69,8 @@ theorem map_bijective_iff_of_iso {X X' Y Y' : C} (α : X ≅ X') (β : Y ≅ Y')
   rw [← Function.Bijective.of_comp_iff _ (α.homCongr β).bijective, h,
     Function.Bijective.of_comp_iff' ((F.mapIso α).homCongr (F.mapIso β)).bijective]
 
-/-- If `F` is bijective on morphisms `Z ⟶ Y`, then it is bijective on morphisms `X ⟶ Y` for every
-retract `X` of `Z`. -/
+/-- If {lean}`F` is bijective on morphisms $`Z \longrightarrow Y`, then it is bijective on morphisms
+$`X \longrightarrow Y` for every retract {lean}`X` of {lean}`Z`. -/
 theorem map_bijective_of_retract {X Z Y : C} (h : Retract X Z)
     (hZ : Function.Bijective (F.map : (Z ⟶ Y) → (F.obj Z ⟶ F.obj Y))) :
     Function.Bijective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) := by
@@ -75,8 +81,8 @@ theorem map_bijective_of_retract {X Z Y : C} (h : Retract X Z)
     refine ⟨h.i ≫ k, ?_⟩
     rw [F.map_comp, hk, ← Category.assoc, ← F.map_comp, h.retract, F.map_id, Category.id_comp]
 
-/-- If `F` is bijective on morphisms `X ⟶ Z`, then it is bijective on morphisms `X ⟶ Y` for every
-retract `Y` of `Z`. -/
+/-- If {lean}`F` is bijective on morphisms $`X \longrightarrow Z`, then it is bijective on morphisms
+$`X \longrightarrow Y` for every retract {lean}`Y` of {lean}`Z`. -/
 theorem map_bijective_of_retract_target {X Y Z : C} (h : Retract Y Z)
     (hZ : Function.Bijective (F.map : (X ⟶ Z) → (F.obj X ⟶ F.obj Z))) :
     Function.Bijective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) := by
@@ -87,8 +93,8 @@ theorem map_bijective_of_retract_target {X Y Z : C} (h : Retract Y Z)
     refine ⟨k ≫ h.r, ?_⟩
     rw [F.map_comp, hk, Category.assoc, ← F.map_comp, h.retract, F.map_id, Category.comp_id]
 
-/-- A functor commuting with the shifts by a group is bijective on morphisms `X⟦a⟧ ⟶ Y⟦a⟧`
-exactly when it is bijective on morphisms `X ⟶ Y`. -/
+/-- A functor commuting with the shifts by a group is bijective on morphisms {lean}`X⟦a⟧ ⟶ Y⟦a⟧`
+exactly when it is bijective on morphisms $`X \longrightarrow Y`. -/
 theorem map_bijective_shift_iff {A : Type*} [AddGroup A] [HasShift C A] [HasShift D A]
     [F.CommShift A] (X Y : C) (a : A) :
     Function.Bijective (F.map : (X⟦a⟧ ⟶ Y⟦a⟧) → (F.obj (X⟦a⟧) ⟶ F.obj (Y⟦a⟧))) ↔
@@ -104,8 +110,9 @@ theorem map_bijective_shift_iff {A : Type*} [AddGroup A] [HasShift C A] [HasShif
     Function.Bijective.of_comp_iff'
       ((FullyFaithful.ofFullyFaithful (shiftFunctor D a)).map_bijective _ _)]
 
-/-- If an additive functor `F` is bijective on morphisms `f j ⟶ Y` for every summand `f j` of a
-finite biproduct, then it is bijective on morphisms `⨁ f ⟶ Y`. -/
+/-- If an additive functor {lean}`F` is bijective on morphisms $`f j \longrightarrow Y` for every
+summand $`f(j)` of a finite biproduct, then it is bijective on morphisms
+$`\bigoplus f \longrightarrow Y`. -/
 theorem map_bijective_biproduct [Preadditive C] [Preadditive D] [F.Additive] {J : Type*}
     [Finite J] (f : J → C) [HasBiproduct f] {Y : C}
     (h : ∀ j, Function.Bijective (F.map : (f j ⟶ Y) → (F.obj (f j) ⟶ F.obj Y))) :
@@ -122,9 +129,10 @@ theorem map_bijective_biproduct [Preadditive C] [Preadditive D] [F.Additive] {J 
       _ = φ := by
           rw [← Preadditive.sum_comp, ← F.map_sum, biproduct.total, F.map_id, Category.id_comp]
 
-/-- If an additive functor `F : Cᵒᵖ ⥤ D` is bijective on morphisms `op (f j) ⟶ op Y` for every
-summand `f j` of a finite biproduct of `C`, then it is bijective on morphisms `op (⨁ f) ⟶ op Y`,
-that is on the morphisms `Y ⟶ ⨁ f` into the biproduct. -/
+/-- If an additive functor {lean}`F : Cᵒᵖ ⥤ D` is bijective on morphisms
+$`op(f(j)) \longrightarrow op Y` for every summand $`f(j)` of a finite biproduct of {lean}`C`, then
+it is bijective on morphisms {lean}`op (⨁ f) ⟶ op Y`, that is on the morphisms
+$`Y \longrightarrow \bigoplus f` into the biproduct. -/
 theorem map_bijective_op_biproduct [Preadditive C] [Preadditive D] (F : Cᵒᵖ ⥤ D) [F.Additive]
     {J : Type*} [Finite J] (f : J → C) [HasBiproduct f] {Y : C}
     (h : ∀ j, Function.Bijective

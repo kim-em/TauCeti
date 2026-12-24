@@ -6,36 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic identities for half-braidings
 
-A half-braiding `b : HalfBraiding X` on an object `X` of a monoidal category `C` is a natural
-family of isomorphisms `b.β U : X ⊗ U ≅ U ⊗ X`, monoidal in `U`. This file records consequences of
-these axioms that Mathlib does not state: the component at the unit object is forced to be the
-composite of the unitors, the inverse components are again monoidal and natural in `U`, and
-contracting `U ⊗ X ⊗ V` against the unit does not depend on which way `X` is moved out.
+A half-braiding $`b` (a term of {name}`CategoryTheory.HalfBraiding` $`X`) on an object $`X` of a
+monoidal category $`C` is a natural family of isomorphisms {name}`CategoryTheory.HalfBraiding.β` of
+$`b` at $`U`, an isomorphism $`X \otimes U \cong U \otimes X`, monoidal in $`U`. This file records
+consequences of these axioms that Mathlib does not state: the component at the unit object is forced
+to be the composite of the unitors, the inverse components are again monoidal and natural in $`U`,
+and contracting $`U \otimes X \otimes V` against the unit does not depend on which way $`X` is moved
+out.
 
 ## Main declarations
 
-* `CategoryTheory.HalfBraiding.β_tensorUnit_hom`: a half-braiding at the unit is the composite of
-  the unitors;
-* `CategoryTheory.HalfBraiding.β_hom_comp_tensorHom_comp_leftUnitor_hom`: contracting both
+* {forward}`CategoryTheory.HalfBraiding.β_tensorUnit_hom`: a half-braiding at the unit is the
+  composite of the unitors;
+* {forward}`CategoryTheory.HalfBraiding.β_hom_comp_tensorHom_comp_leftUnitor_hom`: contracting both
   inputs of a half-braiding to the tensor unit removes the half-braiding;
-* `CategoryTheory.HalfBraiding.monoidal_inv`: the inverse of a half-braiding at a tensor product,
-  computed from the factors;
-* `CategoryTheory.HalfBraiding.naturality_inv`: naturality of the inverse of a half-braiding;
-* `CategoryTheory.HalfBraiding.inv_whiskerRight_comp_whiskerLeft`: for `g : U ⊗ V ⟶ 𝟙_ C`,
-  contracting `U ⊗ X ⊗ V` with `g` after moving `X` to the left of `U` agrees with doing so after
-  moving `X` to the right of `V`;
-* `CategoryTheory.Center.mkIso`: an isomorphism in the centre from an isomorphism of underlying
-  objects commuting with the half-braidings;
-* `CategoryTheory.Center.braiding_hom_f'` and `CategoryTheory.Center.braiding_inv_f'`: the
-  braiding of the centre is computed by the half-braiding of its first factor.
+* {forward}`CategoryTheory.HalfBraiding.monoidal_inv`: the inverse of a half-braiding at a tensor
+  product, computed from the factors;
+* {forward}`CategoryTheory.HalfBraiding.naturality_inv`: naturality of the inverse of a
+  half-braiding;
+* {forward}`CategoryTheory.HalfBraiding.inv_whiskerRight_comp_whiskerLeft`: for
+  $`g : U \otimes V \longrightarrow 𝟙_C`, contracting $`U \otimes X \otimes V` with $`g` after
+  moving $`X` to the left of $`U` agrees with doing so after moving $`X` to the right of $`V`;
+* {forward}`CategoryTheory.Center.mkIso`: an isomorphism in the centre from an isomorphism of
+  underlying objects commuting with the half-braidings;
+* {forward}`CategoryTheory.Center.braiding_hom_f'` and
+  {forward}`CategoryTheory.Center.braiding_inv_f'`: the braiding of the centre is computed by the
+  half-braiding of its first factor.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §7.13
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.13
 -/
 
 public section
@@ -100,9 +107,10 @@ theorem naturality_inv {U U' : C} (f : U ⟶ U') :
     f ▷ X ≫ (b.β U').inv = (b.β U).inv ≫ X ◁ f := by
   rw [Iso.comp_inv_eq, Category.assoc, b.naturality, Iso.inv_hom_id_assoc]
 
-/-- For `g : U ⊗ V ⟶ 𝟙_ C`, moving `X` from the right of `U` to its left with the inverse
-half-braiding and then contracting `U ⊗ V` with `g` is the same as moving `X` from the left of `V`
-to its right with the half-braiding and then contracting with `g`. -/
+/-- For $`g : U \otimes V \longrightarrow 𝟙_C`, moving {lean}`X` from the right of {lean}`U` to its
+left with the inverse half-braiding and then contracting $`U \otimes V` with {lean}`g` is the same
+as moving {lean}`X` from the left of {lean}`V` to its right with the half-braiding and then
+contracting with {lean}`g`. -/
 theorem inv_whiskerRight_comp_whiskerLeft {U V : C} (g : U ⊗ V ⟶ 𝟙_ C) :
     (b.β U).inv ▷ V ⊗≫ X ◁ g ⊗≫ 𝟙 X = 𝟙 _ ⊗≫ U ◁ (b.β V).hom ⊗≫ g ▷ X ⊗≫ 𝟙 X := by
   have h := b.naturality g
@@ -120,8 +128,9 @@ end HalfBraiding
 namespace Center
 
 /-- Construct an isomorphism in the Drinfeld centre from an isomorphism of underlying objects
-commuting with the half-braidings. Unlike `CategoryTheory.Center.isoMk`, whose inverse has
-underlying morphism `inv f.f`, the inverse here has underlying morphism `e.inv`. -/
+commuting with the half-braidings. Unlike {name}`CategoryTheory.Center.isoMk`, whose inverse has
+underlying morphism {name}`CategoryTheory.inv` applied to {name}`CategoryTheory.Center.Hom.f` of
+$`f`, the inverse here has underlying morphism {lean}`e.inv`. -/
 @[expose, simps]
 def mkIso {X Y : Center C} (e : X.1 ≅ Y.1)
     (comm : ∀ U, e.hom ▷ U ≫ (Y.2.β U).hom = (X.2.β U).hom ≫ U ◁ e.hom) : X ≅ Y where
@@ -132,9 +141,9 @@ def mkIso {X Y : Center C} (e : X.1 ≅ Y.1)
   inv_hom_id := by ext; exact e.inv_hom_id
 
 /-- The braiding of the centre has underlying morphism the half-braiding of its first factor.
-Mathlib's `CategoryTheory.Center.braiding_hom_f` states this for the auxiliary definition
-`CategoryTheory.Center.braiding`; this form is stated for the braiding `β_` of the braided
-category `Center C`, so that `simp` applies to it. -/
+Mathlib's {name}`CategoryTheory.Center.braiding_hom_f` states this for the auxiliary definition
+{name}`CategoryTheory.Center.braiding`; this form is stated for the braiding {lean}`β_ X Y` of the
+braided category {lean}`Center C`, so that {tactic}`simp` applies to it. -/
 @[simp]
 theorem braiding_hom_f' (X Y : Center C) : (β_ X Y).hom.f = (X.2.β Y.1).hom :=
   braiding_hom_f X Y

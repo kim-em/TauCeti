@@ -7,20 +7,31 @@ module
 
 public import Mathlib.CategoryTheory.Idempotents.Biproducts
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits, retracts and biproducts in the idempotent completion
 
-* The embedding `toKaroubi` preserves all limits and colimits.
-* `CategoryTheory.Idempotents.Karoubi.retractClosure_essImage_toKaroubi_eq_top`: every object of
-  `Karoubi C` is a retract of an object of `C`.
-* `CategoryTheory.Idempotents.Karoubi.retract_i_eq_decompId_i` and
-  `CategoryTheory.Idempotents.Karoubi.retract_r_eq_decompId_p` identify the maps exhibiting
-  `P` as a retract of `(toKaroubi C).obj P.X` with `P.decompId_i` and `P.decompId_p`.
-* `HasZeroObject (Karoubi C)` when `C` has a zero object or is nonempty with zero morphisms.
-* For preadditive `C`, a binary biproduct of `P.X` and `Q.X` gives one of `P` and `Q`.
-  Thus binary biproducts in `C` give binary biproducts in `Karoubi C`, and even finite
-  biproducts when `Karoubi C` has a zero object, in particular when `C` is nonempty.
+* The embedding {forward_lean (ns := CategoryTheory.Idempotents.Karoubi)}`toKaroubi` preserves all
+  limits and colimits.
+* {forward}`CategoryTheory.Idempotents.Karoubi.retractClosure_essImage_toKaroubi_eq_top`: every
+  object of {name}`CategoryTheory.Idempotents.Karoubi` $`C` is a retract of an object of $`C`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.retract_i_eq_decompId_i` and
+  {forward}`CategoryTheory.Idempotents.Karoubi.retract_r_eq_decompId_p` identify the maps exhibiting
+  $`P` as a retract of the image under {name}`CategoryTheory.Idempotents.toKaroubi` $`C` of
+  {name}`CategoryTheory.Idempotents.Karoubi.X` of $`P` with
+  {name}`CategoryTheory.Idempotents.Karoubi.decompId_i` of $`P` and
+  {name}`CategoryTheory.Idempotents.Karoubi.decompId_p` of $`P`.
+* {name}`CategoryTheory.Limits.HasZeroObject` for {name}`CategoryTheory.Idempotents.Karoubi` $`C`
+  when $`C` has a zero object or is nonempty with zero morphisms.
+* For preadditive $`C`, a binary biproduct of {name}`CategoryTheory.Idempotents.Karoubi.X` of
+  $`P` and {name}`CategoryTheory.Idempotents.Karoubi.X` of $`Q` gives one of $`P` and $`Q`.
+  Thus binary biproducts in $`C` give binary biproducts in
+  {name}`CategoryTheory.Idempotents.Karoubi` $`C`, and even finite biproducts when
+  {name}`CategoryTheory.Idempotents.Karoubi` $`C` has a zero object, in particular when $`C` is
+  nonempty.
 -/
 
 public section
@@ -37,7 +48,7 @@ namespace Idempotents
 
 section Limits
 
-/-- The embedding `toKaroubi` preserves all limits. -/
+/-- The embedding {name}`toKaroubi` preserves all limits. -/
 instance {J : Type*} [Category* J] (K : J ⥤ C) : PreservesLimit K (toKaroubi C) where
   preserves {c} hc := ⟨{
     lift s := ⟨hc.lift ⟨s.pt.X,
@@ -52,7 +63,7 @@ instance {J : Type*} [Category* J] (K : J ⥤ C) : PreservesLimit K (toKaroubi C
       ext
       exact hc.hom_ext fun j ↦ by simpa using congrArg Karoubi.Hom.f (hm j) }⟩
 
-/-- The embedding `toKaroubi` preserves all colimits. -/
+/-- The embedding {name}`toKaroubi` preserves all colimits. -/
 instance {J : Type*} [Category* J] (K : J ⥤ C) : PreservesColimit K (toKaroubi C) where
   preserves {c} hc := ⟨{
     desc s := ⟨hc.desc ⟨s.pt.X,
@@ -89,8 +100,8 @@ theorem retract_i_eq_decompId_i (P : Karoubi C) : P.retract.i = P.decompId_i :=
 theorem retract_r_eq_decompId_p (P : Karoubi C) : P.retract.r = P.decompId_p :=
   rfl
 
-/-- Every object of the idempotent completion is a retract of an object of `C`: the object
-`(X, p)` is a retract of `X`. -/
+/-- Every object of the idempotent completion is a retract of an object of {lean}`C`: the object
+$`(X, p)` is a retract of {name}`X`. -/
 theorem retractClosure_essImage_toKaroubi_eq_top :
     (toKaroubi C).essImage.retractClosure = ⊤ :=
   top_le_iff.1 fun P _ ↦ ⟨_, (toKaroubi C).obj_mem_essImage P.X, ⟨P.retract⟩⟩
@@ -110,7 +121,8 @@ instance [Nonempty C] [HasZeroMorphisms C] : HasZeroObject (Karoubi C) := by
     ext
     simpa using (comp_p f).symm
 
-/-- A zero object in `C` supplies both an object and zero morphisms for the construction above. -/
+/-- A zero object in {lean}`C` supplies both an object and zero morphisms for the construction
+above. -/
 instance [HasZeroObject C] : HasZeroObject (Karoubi C) := by
   obtain ⟨Z, hZ⟩ := ‹HasZeroObject C›
   have : Nonempty C := ⟨Z⟩
@@ -121,8 +133,8 @@ section Biproducts
 
 variable [Preadditive C]
 
-/-- Two objects of `Karoubi C` have a binary biproduct whenever their underlying objects in `C`
-do. -/
+/-- Two objects of {lean}`Karoubi C` have a binary biproduct whenever their underlying objects in
+{lean}`C` do. -/
 instance {P Q : Karoubi C} [HasBinaryBiproduct P.X Q.X] : HasBinaryBiproduct P Q :=
   hasBinaryBiproduct_of_total
     { pt := ⟨P.X ⊞ Q.X, biprod.map P.p Q.p, by ext <;> simp⟩
@@ -141,9 +153,9 @@ biproducts. -/
 instance [HasBinaryBiproducts C] : HasBinaryBiproducts (Karoubi C) where
   has_binary_biproduct _ _ := inferInstance
 
-/-- Binary biproducts in `C` give finite biproducts in `Karoubi C` once the completion has a
-zero object. Asking for the zero object in the completion lets instance search use either
-`Nonempty C` or `HasZeroObject C`. -/
+/-- Binary biproducts in {lean}`C` give finite biproducts in {lean}`Karoubi C` once the completion
+has a zero object. Asking for the zero object in the completion lets instance search use either
+{lean}`Nonempty C` or {lean}`HasZeroObject C`. -/
 instance (priority := 100) [HasBinaryBiproducts C] [HasZeroObject (Karoubi C)] :
     HasFiniteBiproducts (Karoubi C) :=
   TauCeti.hasFiniteBiproducts_of_hasBinaryBiproducts

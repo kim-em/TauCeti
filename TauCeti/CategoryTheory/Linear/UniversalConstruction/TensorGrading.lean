@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Linear.UniversalConstruction.Grading
 public import TauCeti.CategoryTheory.Linear.UniversalConstruction.StrongMonoidal
 
+set_option doc.verso true
+
 /-!
 # Graded tensor comparisons for state spaces
 
@@ -16,16 +18,16 @@ morphism degrees and the inverse unit comparison has degree zero. Placing two ho
 states side by side then adds their degrees. Consequently the canonical tensor comparison
 is a morphism of graded modules over the full graded coefficient ring.
 
-A finite identity resolution of the first factor makes this same comparison a graded
-isomorphism. The resolution need not itself be homogeneous: a bijective degree-preserving
-map between internally graded modules has a degree-preserving inverse. The graded unit
-comparison and unit isomorphism are defined in `UniversalConstruction.Grading`.
-These constructions use the unsigned tensor product over the coefficient ring.
+A finite identity resolution of the first factor makes this same comparison a graded isomorphism.
+The resolution need not itself be homogeneous: a bijective degree-preserving map between internally
+graded modules has a degree-preserving inverse. The graded unit comparison and unit isomorphism are
+defined in {module}`TauCeti.CategoryTheory.Linear.UniversalConstruction.Grading`. These
+constructions use the unsigned tensor product over the coefficient ring.
 
 The underlying universal construction and tensor comparison follow
 C. Blanchet, N. Habegger, G. Masbaum and P. Vogel, *Topological quantum field theories
 derived from the Kauffman bracket*, Topology 34 (1995), Proposition 1.1, and
-H. Goertz, L. Marino and P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+H. Goertz, L. Marino and P. Wedrich, _Monoidal 2-categories from foam evaluation_,
 arXiv:2602.11120v1, Lemmas 3.18–3.19 and 3.26(1).
 -/
 

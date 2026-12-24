@@ -12,56 +12,65 @@ public import TauCeti.CategoryTheory.Groupoid.Basic
 public import TauCeti.CategoryTheory.Groupoid.Mass.Basic
 
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Masses of homotopy fibres and the mass Fubini formula
 
-For a functor `F : C ⥤ D` and an object `d : D`, the category `CostructuredArrow F d` has as
-objects the pairs `(x, φ : F.obj x ⟶ d)`, and as morphisms `(x, φ) ⟶ (x', φ')` the arrows
-`a : x ⟶ x'` with `F.map a ≫ φ' = φ`. When `C` and `D` are groupoids every `φ` is an isomorphism,
-and this is the homotopy fibre of `F` over `d`; its projection to `C` forgetting `φ` is
-`CategoryTheory.CostructuredArrow.proj`. Mathlib already shows that it is invariant under
-equivalences of the source (`CategoryTheory.CostructuredArrow.isEquivalence_pre`), fully faithful
-functors on the target (`CategoryTheory.CostructuredArrow.isEquivalence_post`) and isomorphisms of
-the base point (`CategoryTheory.CostructuredArrow.mapIso`), so by
-`CategoryTheory.Equivalence.groupoidMass_eq` all of these preserve its mass.
+For a functor $`F : C \to D` and an object $`d : D`, the category
+$`\operatorname{CostructuredArrow}(F, d)` has as objects the pairs
+$`(x, \varphi : F(x) \longrightarrow d)`, and as morphisms
+$`(x, \varphi) \longrightarrow (x', \varphi')` the arrows $`a : x \longrightarrow x'` with
+$`\varphi' \circ F(a) = \varphi`. When $`C` and $`D` are groupoids every $`\varphi` is an
+isomorphism, and this is the homotopy fibre of $`F` over $`d`; its projection to $`C` forgetting
+$`\varphi` is {name}`CategoryTheory.CostructuredArrow.proj`. Mathlib already shows that it is
+invariant under equivalences of the source
+({name}`CategoryTheory.CostructuredArrow.isEquivalence_pre`), fully faithful functors on the target
+({name}`CategoryTheory.CostructuredArrow.isEquivalence_post`) and isomorphisms of the base point
+({name}`CategoryTheory.CostructuredArrow.mapIso`), so by
+{name}`CategoryTheory.Equivalence.groupoidMass_eq` all of these preserve its mass.
 
-Two pairs with the same first component `x` are isomorphic exactly when the arrows lie in one orbit
-of the automorphism group `Aut x` acting on `F.obj x ⟶ d` by precomposition, and the automorphisms
-of `(x, φ)` form the stabilizer of `φ`. Orbit–stabilizer then computes the mass of the fibre as
+Two pairs with the same first component $`x` are isomorphic exactly when the arrows lie in one orbit
+of the automorphism group $`\operatorname{Aut} x` acting on $`F(x) \longrightarrow d` by
+precomposition, and the automorphisms of $`(x, \varphi)` form the stabilizer of $`\varphi`.
+Orbit–stabilizer then computes the mass of the fibre as
 
-  `mass (CostructuredArrow F d) = ∑_{[x]} #(F.obj x ⟶ d) / #Aut x`
+  $`\operatorname{mass}(\operatorname{CostructuredArrow}(F, d)) = \sum_{[x]} \#(F(x) \longrightarrow d) / \#\operatorname{Aut}(x)`
 
-(`CategoryTheory.Functor.groupoidMass_costructuredArrow`). If `D` is a groupoid, `F.obj x ⟶ d`
-is empty unless `F.obj x ≅ d`, in which case it has `#Aut d` elements. Summing over the isomorphism
-classes of `D` gives the **mass Fubini formula**
-(`CategoryTheory.Functor.groupoidMass_eq_finsum_groupoidMass_costructuredArrow`)
+({forward}`CategoryTheory.Functor.groupoidMass_costructuredArrow`). If $`D` is a groupoid,
+$`F(x) \longrightarrow d` is empty unless $`F(x) \cong d`, in which case it has
+$`\#\operatorname{Aut}(d)` elements. Summing over the isomorphism classes of $`D` gives the *mass
+Fubini formula*
+({forward}`CategoryTheory.Functor.groupoidMass_eq_finsum_groupoidMass_costructuredArrow`)
 
-  `mass C = ∑_{[d]} mass (CostructuredArrow F d) / #Aut d`.
+  $`\operatorname{mass}(C) = \sum_{[d]} \operatorname{mass}(\operatorname{CostructuredArrow}(F, d)) / \#\operatorname{Aut}(d)`.
 
 Counting a groupoid of points by first counting the fibres of a map to another groupoid is how
 the masses of moduli groupoids are decomposed: for instance, sheaves with a nilpotent endomorphism
 are counted by summing the fibres of the functor forgetting the endomorphism, and flags of
 sheaves by summing the fibres of the functor taking the associated graded object.
 
-For a homomorphism `f : G →* H` into a finite group the objects of the homotopy fibre of the induced
-functor `SingleObj G ⥤ SingleObj H` are the elements of `H`, permuted by `G` through `f`, and its
-mass is `#H / #G` (`MonoidHom.groupoidMass_costructuredArrow_mapHom`).
+For a homomorphism $`f` from $`G` to $`H` into a finite group the objects of the homotopy fibre of
+the induced functor from $`\operatorname{SingleObj}(G)` to $`\operatorname{SingleObj}(H)` are the
+elements of $`H`, permuted by $`G` through $`f`, and its mass is $`\#H / \#G`
+({forward}`MonoidHom.groupoidMass_costructuredArrow_mapHom`).
 
 ## Main results
 
-* `CategoryTheory.Functor.groupoidMass_costructuredArrow`: the mass of a fibre is
-  `∑_{[x]} #(F.obj x ⟶ d) / #Aut x`.
-* `CategoryTheory.Functor.groupoidMass_eq_finsum_groupoidMass_costructuredArrow`: the mass
+* {forward}`CategoryTheory.Functor.groupoidMass_costructuredArrow`: the mass of a fibre is
+  $`\sum_{[x]} \#(F(x) \longrightarrow d) / \#\operatorname{Aut}(x)`.
+* {forward}`CategoryTheory.Functor.groupoidMass_eq_finsum_groupoidMass_costructuredArrow`: the mass
   Fubini formula for a functor into a groupoid.
-* `MonoidHom.groupoidMass_costructuredArrow_mapHom`: the homotopy fibre of a homomorphism
-  `G →* H` into a finite group has mass `#H / #G`.
+* {forward}`MonoidHom.groupoidMass_costructuredArrow_mapHom`: the homotopy fibre of a homomorphism
+  from $`G` to $`H` into a finite group has mass $`\#H / \#G`.
 
 ## References
 
 * O. Schiffmann, *Indecomposable vector bundles and stable Higgs bundles over smooth projective
   curves*, Ann. of Math. (2) 183 (2016), §§2.1–2.2 and §§3.2–3.3, for this use of fibre masses.
-* J. C. Baez, J. Dolan, *From finite sets to Feynman diagrams*, in Mathematics Unlimited — 2001
+* J. C. Baez, J. Dolan, _From finite sets to Feynman diagrams_, in Mathematics Unlimited — 2001
   and Beyond, Springer (2001), for groupoid cardinality.
 -/
 
@@ -77,9 +86,9 @@ section Fibre
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (F : C ⥤ D) (d : D)
 
-/-- The automorphisms of `x` act on the arrows `F.obj x ⟶ d` by precomposition with the image of
-the inverse. Two objects of `CostructuredArrow F d` over `x` are isomorphic exactly when their
-arrows lie in one orbit. -/
+/-- The automorphisms of {lean}`x` act on the arrows {lean}`F.obj x ⟶ d` by precomposition with the
+image of the inverse. Two objects of {lean}`CostructuredArrow F d` over {lean}`x` are isomorphic
+exactly when their arrows lie in one orbit. -/
 @[instance_reducible]
 private def precompMulAction (x : C) : MulAction (Aut x) (F.obj x ⟶ d) where
   smul a φ := F.map a.asIso.inv ≫ φ
@@ -93,8 +102,8 @@ attribute [local instance] precompMulAction
 private theorem precomp_smul_def {x : C} (a : Aut x) (φ : F.obj x ⟶ d) :
     a • φ = F.map a.asIso.inv ≫ φ := (rfl)
 
-/-- The automorphisms of `(x, φ)` in `CostructuredArrow F d` are the stabilizer of `φ` in
-`Aut x`. -/
+/-- The automorphisms of $`(x, \varphi)` in {lean}`CostructuredArrow F d` are the stabilizer of
+{lean}`φ` in {lean}`Aut x`. -/
 private def autMkEquivStabilizer {x : C} (φ : F.obj x ⟶ d) :
     Aut (CostructuredArrow.mk φ) ≃ stabilizer (Aut x) φ where
   toFun e := ⟨.of ((CostructuredArrow.proj F d).mapIso e.asIso.symm), by
@@ -111,15 +120,15 @@ private def autMkEquivStabilizer {x : C} (φ : F.obj x ⟶ d) :
 
 end Fibre
 
-/-- In a groupoid, an arrow `a ⟶ h.out` into the representative of an isomorphism class `h`
-forces `a` to lie in `h`, so there are no such arrows when it does not. -/
+/-- In a groupoid, an arrow {lean}`a ⟶ h.out` into the representative of an isomorphism class
+{lean}`h` forces {lean}`a` to lie in {lean}`h`, so there are no such arrows when it does not. -/
 private theorem isEmpty_hom_out {D : Type u₂} [Groupoid.{v₂} D] {a : D}
     {h : _root_.Quotient (isIsomorphicSetoid D)} (hh : h ≠ ⟦a⟧) : IsEmpty (a ⟶ h.out) :=
   ⟨fun f => hh (by rw [← h.out_eq]; exact Quotient.sound ⟨(asIso f).symm⟩)⟩
 
-/-- In a groupoid with finite automorphism groups, the arrows from `a` to the representatives of
-the isomorphism classes, each weighted by the inverse order of the automorphism group of its
-target, have total weight one: only the class of `a` contributes, and there the arrows form a
+/-- In a groupoid with finite automorphism groups, the arrows from {lean}`a` to the representatives
+of the isomorphism classes, each weighted by the inverse order of the automorphism group of its
+target, have total weight one: only the class of {lean}`a` contributes, and there the arrows form a
 torsor under the automorphisms of the target. -/
 private theorem finsum_natCard_hom_div_natCard_aut {D : Type u₂} [Groupoid.{v₂} D]
     [∀ y : D, Finite (Aut y)] (a : D) :
@@ -145,10 +154,11 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 attribute [local instance] precompMulAction
 
-/-- **The mass of a homotopy fibre.** For a functor `F : C ⥤ D` and `d : D`, the category of pairs
-`(x, φ : F.obj x ⟶ d)` has mass `∑_{[x]} #(F.obj x ⟶ d) / #Aut x`, the sum running over the
-isomorphism classes of `C`. An object `x` with infinitely many automorphisms contributes `0` to
-both sides. -/
+/-- *The mass of a homotopy fibre.* For a functor {lean}`F : C ⥤ D` and $`d : D`, the category of
+pairs $`(x, \varphi : F(x) \longrightarrow d)` has mass
+$`\sum_{[x]} \#(F(x) \longrightarrow d) / \#\operatorname{Aut}(x)`, the sum running over the
+isomorphism classes of {lean}`C`. An object $`x` with infinitely many automorphisms contributes $`0`
+to both sides. -/
 theorem groupoidMass_costructuredArrow [Finite (_root_.Quotient (isIsomorphicSetoid C))]
     [∀ x : C, Finite (F.obj x ⟶ d)] :
     groupoidMass (CostructuredArrow F d) =
@@ -194,13 +204,14 @@ section Groupoid
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Groupoid.{v₂} D]
 
-/-- **Mass Fubini.** For a functor `F` from a category `C` with finitely many isomorphism classes
-to a groupoid `D` with finite automorphism groups,
+/-- *Mass Fubini.* For a functor {lean}`F` from a category {lean}`C` with finitely many isomorphism
+classes to a groupoid {lean}`D` with finite automorphism groups,
 
-  `mass C = ∑_{[d]} mass (CostructuredArrow F d) / #Aut d`,
+  $`\operatorname{mass}(C) = \sum_{[d]} \operatorname{mass}(\operatorname{CostructuredArrow}(F, d)) / \#\operatorname{Aut}(d)`,
 
-the sum running over the isomorphism classes of `D`. Only the finitely many classes met by `F`
-contribute. An object of `C` with infinitely many automorphisms contributes `0` to both sides. -/
+the sum running over the isomorphism classes of {lean}`D`. Only the finitely many classes met by
+{lean}`F` contribute. An object of {lean}`C` with infinitely many automorphisms contributes $`0` to
+both sides. -/
 theorem groupoidMass_eq_finsum_groupoidMass_costructuredArrow (F : C ⥤ D)
     [Finite (_root_.Quotient (isIsomorphicSetoid C))] [∀ y : D, Finite (Aut y)] :
     groupoidMass C = ∑ᶠ h : _root_.Quotient (isIsomorphicSetoid D),
@@ -229,11 +240,11 @@ namespace MonoidHom
 
 open TauCeti
 
-/-- The homotopy fibre of the functor `SingleObj G ⥤ SingleObj H` induced by a homomorphism
-`f : G →* H` into a finite group has mass `#H / #G`: its objects are the elements of `H`, permuted
-by `G` through `f`. For instance the fibre of the identity of a finite group has mass one, the
-fibre of the inclusion of a subgroup has mass its index, and the fibre of a surjection with kernel
-`K` has mass `1 / #K`. -/
+/-- The homotopy fibre of the functor {lean}`SingleObj G ⥤ SingleObj H` induced by a homomorphism
+{lean}`f : G →* H` into a finite group has mass $`\#H / \#G`: its objects are the elements of
+{lean}`H`, permuted by {lean}`G` through {lean}`f`. For instance the fibre of the identity of a
+finite group has mass one, the fibre of the inclusion of a subgroup has mass its index, and the
+fibre of a surjection with kernel $`K` has mass $`1 / \#K`. -/
 theorem groupoidMass_costructuredArrow_mapHom {G : Type u₁} {H : Type u₂} [Group G] [Group H]
     [Finite H] (f : G →* H) :
     groupoidMass (CostructuredArrow (SingleObj.mapHom G H f) (SingleObj.star H)) =

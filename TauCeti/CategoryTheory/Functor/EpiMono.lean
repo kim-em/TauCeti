@@ -9,30 +9,35 @@ public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import TauCeti.CategoryTheory.Projective.Separator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors and monomorphisms, epimorphisms, and strong epimorphisms
 
-Let `T : A ⥤ D ⥤ E` be a bifunctor. The objects `M` of `A` for which `T.obj M` preserves
-monomorphisms are closed under coproducts preserved by `T`, provided coproducts of monomorphisms
-of that shape are monomorphisms in `E`, and under retracts. A projective object `P` is a retract
-of the coproduct of copies of a separator `G` indexed by `G ⟶ P`, when this coproduct exists. So
-if `T` preserves this coproduct and coproducts of monomorphisms of this shape are monomorphisms in
-`E`, it suffices to check the separator.
+Let $`T \colon A \to (D \to E)`, a functor from $`A` to functors from $`D` to $`E`, be a bifunctor.
+The objects $`M` of $`A` for which $`T(M)` preserves monomorphisms are closed under coproducts
+preserved by $`T`, provided coproducts of monomorphisms of that shape are monomorphisms in $`E`, and
+under retracts. A projective object $`P` is a retract of the coproduct of copies of a separator $`G`
+indexed by $`G \longrightarrow P`, when this coproduct exists. So if $`T` preserves this coproduct
+and coproducts of monomorphisms of this shape are monomorphisms in $`E`, it suffices to check the
+separator.
 
 Faithful functors reflect rigidity of endomorphisms, and equivalences transfer
-the `StrongEpiCategory` property.
+the {forward_lean (ns := CategoryTheory.Functor)}`StrongEpiCategory` property.
 
 ## Main results
 
-* `CategoryTheory.Functor.eq_id_of_isIso`, `CategoryTheory.Functor.eq_id_of_mono`, and
-  `CategoryTheory.Functor.eq_id_of_epi`: reflection of endomorphism rigidity.
-* `CategoryTheory.Functor.strongEpiCategory_imp_of_isEquivalence`: transfer of `StrongEpiCategory`.
-* `CategoryTheory.Functor.preservesMonomorphisms_obj_sigma`: closure under coproducts.
-* `CategoryTheory.Functor.preservesMonomorphisms_obj_of_projective`: if `T.obj G` preserves
-  monomorphisms for a separator `G`, then so does `T.obj P` for a projective `P`, provided the
-  coproduct of copies of `G` indexed by `G ⟶ P` exists and is preserved by `T`, and coproducts of
-  monomorphisms of this shape are monomorphisms in `E`.
+* {forward}`CategoryTheory.Functor.eq_id_of_isIso`, {forward}`CategoryTheory.Functor.eq_id_of_mono`,
+  and {forward}`CategoryTheory.Functor.eq_id_of_epi`: reflection of endomorphism rigidity.
+* {forward}`CategoryTheory.Functor.strongEpiCategory_imp_of_isEquivalence`: transfer of
+  {forward_lean (ns := CategoryTheory.Functor)}`StrongEpiCategory`.
+* {forward}`CategoryTheory.Functor.preservesMonomorphisms_obj_sigma`: closure under coproducts.
+* {forward}`CategoryTheory.Functor.preservesMonomorphisms_obj_of_projective`: if $`T(G)` preserves
+  monomorphisms for a separator $`G`, then so does $`T(P)` for a projective $`P`, provided the
+  coproduct of copies of $`G` indexed by $`G \longrightarrow P` exists and is preserved by $`T`, and
+  coproducts of monomorphisms of this shape are monomorphisms in $`E`.
 -/
 
 public section
@@ -43,8 +48,8 @@ namespace CategoryTheory.Functor
 
 variable {A D E : Type*} [Category* A] [Category* D] [Category* E]
 
-/-- A subobject of `F.obj X` whose domain belongs to the essential image lifts over
-`X` if `F` is full and reflects monomorphisms. -/
+/-- A subobject of {lean}`F.obj X` whose domain belongs to the essential image lifts over
+{lean}`X` if {lean}`F` is full and reflects monomorphisms. -/
 theorem exists_mono_of_mem_essImage (F : A ⥤ D) [F.Full] [F.ReflectsMonomorphisms]
     {X : A} {Y : D} (i : Y ⟶ F.obj X) [Mono i] (hY : F.essImage Y) :
     ∃ (Z : A) (j : Z ⟶ X) (_ : Mono j) (e : F.obj Z ≅ Y), e.hom ≫ i = F.map j := by
@@ -52,9 +57,9 @@ theorem exists_mono_of_mem_essImage (F : A ⥤ D) [F.Full] [F.ReflectsMonomorphi
   obtain ⟨j, hj⟩ := F.map_surjective (e.hom ≫ i)
   exact ⟨Z, j, F.mono_of_mono_map (by rw [hj]; infer_instance), e, hj.symm⟩
 
-/-- Let `T : A ⥤ D ⥤ E` preserve, in its first variable, the coproduct of a family `M`, and let
-coproducts of monomorphisms of this shape in `E` be monomorphisms. If each `T.obj (M i)` preserves
-monomorphisms, then so does `T.obj (∐ M)`. -/
+/-- Let {lean}`T : A ⥤ D ⥤ E` preserve, in its first variable, the coproduct of a family {lean}`M`,
+and let coproducts of monomorphisms of this shape in {lean}`E` be monomorphisms. If each
+{lean}`T.obj` applied to $`M(i)` preserves monomorphisms, then so does {lean}`T.obj (∐ M)`. -/
 theorem preservesMonomorphisms_obj_sigma (T : A ⥤ D ⥤ E) {ι : Type*} (M : ι → A)
     [HasCoproduct M] [(MorphismProperty.monomorphisms E).IsStableUnderCoproductsOfShape ι]
     [∀ X : D, PreservesColimit (Discrete.functor M) (T.flip.obj X)]
@@ -76,10 +81,10 @@ theorem preservesMonomorphisms_obj_sigma (T : A ⥤ D ⥤ E) {ι : Type*} (M : �
     rw [h]
     infer_instance
 
-/-- Let `G` be a separator of `A` and `P` a projective object. If `T.obj G` preserves
-monomorphisms, `T` preserves in its first variable the coproduct of copies of `G` indexed by
-`G ⟶ P`, and coproducts of monomorphisms of this shape in `E` are monomorphisms, then `T.obj P`
-preserves monomorphisms. -/
+/-- Let {lean}`G` be a separator of {lean}`A` and {lean}`P` a projective object. If {lean}`T.obj G`
+preserves monomorphisms, {lean}`T` preserves in its first variable the coproduct of copies of
+{lean}`G` indexed by $`G \longrightarrow P`, and coproducts of monomorphisms of this shape in
+{lean}`E` are monomorphisms, then {lean}`T.obj P` preserves monomorphisms. -/
 theorem preservesMonomorphisms_obj_of_projective (T : A ⥤ D ⥤ E) {G : A} (hG : IsSeparator G)
     (P : A) [Projective P] [HasCoproduct fun _ : G ⟶ P ↦ G]
     [(MorphismProperty.monomorphisms E).IsStableUnderCoproductsOfShape (G ⟶ P)]
@@ -111,7 +116,7 @@ theorem eq_id_of_epi {C D : Type*} [Category* C] [Category* D]
     {X : C} (f : X ⟶ X) [Epi f] : f = 𝟙 X :=
   F.map_injective ((hD (F.map f)).trans (F.map_id X).symm)
 
-/-- An equivalence of categories transfers `StrongEpiCategory`. -/
+/-- An equivalence of categories transfers {name}`StrongEpiCategory`. -/
 theorem strongEpiCategory_imp_of_isEquivalence {C D : Type*} [Category* C] [Category* D]
     (F : C ⥤ D) [F.IsEquivalence] [StrongEpiCategory C] : StrongEpiCategory D where
   strongEpi_of_epi {X Y} f _ := by

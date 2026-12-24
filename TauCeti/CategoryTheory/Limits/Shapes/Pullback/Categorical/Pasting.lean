@@ -6,21 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pasting categorical pullbacks
 
-For functors `F : A ⥤ B`, `G : C ⥤ B` and `F' : A' ⥤ A`, the categorical pullback of `F'` along
-the first projection `π₁ F G : F ⊡ G ⥤ A` is equivalent to the categorical pullback of the
-composite `F' ⋙ F` along `G`. An object of `F' ⊡ π₁ F G` is a triple `(a', (a, c, e), e')` with
-`e : F a ≅ G c` and `e' : F' a' ≅ a`; it corresponds to `(a', c, F e' ≪≫ e)`. This is the pasting
-law for pullbacks, in the (2,1)-category of categories: the analogue of Mathlib's
-`CategoryTheory.Limits.pullbackRightPullbackFstIso` for ordinary pullbacks.
+For functors $`F : A \to B`, $`G : C \to B` and $`F' : A' \to A`, the categorical pullback of $`F'`
+along the first projection $`\pi_1(F, G) : F \boxdot G \to A` is equivalent to the categorical
+pullback of the composite $`F' \ggg F` along $`G`. An object of $`F' \boxdot \pi_1(F, G)` is a
+triple $`(a', (a, c, e), e')` with $`e : F a \cong G c` and $`e' : F' a' \cong a`; it corresponds to
+$`(a', c, F e' \ll\gg e)`. This is the pasting law for pullbacks, in the (2,1)-category of
+categories: the analogue of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting")}`CategoryTheory.Limits.pullbackRightPullbackFstIso`
+for ordinary pullbacks.
 
 ## Main declarations
 
-* `CategoryTheory.Limits.CategoricalPullback.pullbackRightPullbackFstEquiv`: the equivalence
-  `F' ⊡ π₁ F G ≌ (F' ⋙ F) ⊡ G`.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.pullbackRightPullbackFstEquiv`: the
+  equivalence $`F' \boxdot \pi_1(F, G) \simeq (F' \ggg F) \boxdot G`.
 
 ## References
 
@@ -37,8 +42,9 @@ variable {A : Type u₁} {B : Type u₂} {C : Type u₃} {A' : Type u₄}
   [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} A']
   (F : A ⥤ B) (G : C ⥤ B) (F' : A' ⥤ A)
 
-/-- The pasting equivalence `F' ⊡ π₁ F G ≌ (F' ⋙ F) ⊡ G`. Its functor sends `(a', (a, c, e), e')`
-to `(a', c, F e' ≪≫ e)`, and its inverse sends `(a', c, e)` to `(a', (F' a', c, e), 𝟙)`. -/
+/-- The pasting equivalence $`F' \boxdot \pi_1(F, G) \simeq (F' \ggg F) \boxdot G`. Its functor
+sends $`(a', (a, c, e), e')` to $`(a', c, F e' \ll\gg e)`, and its inverse sends $`(a', c, e)` to
+$`(a', (F'(a'), c, e), \mathbb{1})`. -/
 -- The body is exposed: the structure isomorphism of an object in the image depends on its
 -- components, so stating its characteristic equation requires unfolding the functor.
 @[expose, simps! functor_obj_fst functor_obj_snd functor_obj_iso functor_map_fst functor_map_snd

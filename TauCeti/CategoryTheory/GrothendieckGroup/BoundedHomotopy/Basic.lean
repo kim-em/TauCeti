@@ -11,37 +11,40 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Generation
 public import TauCeti.CategoryTheory.GrothendieckGroup.BoundedComplex
 public import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 public import Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Split `K₀` and the bounded homotopy category
+# Split $`K_0` and the bounded homotopy category
 
-This file proves the standard comparison between split `K₀` of an additive category and the
-triangulated `K₀` of its bounded homotopy category. The Euler characteristic of a representing
-complex (`TauCeti.SplitK0.eulerChar`) is well defined on the objects of the homotopy category by
-homotopy invariance, and additive on distinguished triangles by the mapping-cone formula, so it
-induces a homomorphism out of triangulated `K₀`. It is inverse to the map placing an object in
+This file proves the standard comparison between split $`K_0` of an additive category and the
+triangulated $`K_0` of its bounded homotopy category. The Euler characteristic of a representing
+complex ({name}`TauCeti.SplitK0.eulerChar`) is well defined on the objects of the homotopy category
+by homotopy invariance, and additive on distinguished triangles by the mapping-cone formula, so it
+induces a homomorphism out of triangulated $`K_0`. It is inverse to the map placing an object in
 degree zero: splitting off the top term of a bounded complex is a degreewise split short exact
-sequence, hence a distinguished triangle, and induction on the length of the complex shows that
-the class of a bounded complex is the alternating sum of the classes of its terms.
+sequence, hence a distinguished triangle, and induction on the length of the complex shows that the
+class of a bounded complex is the alternating sum of the classes of its terms.
 
 ## Main definitions
 
-* `TauCeti.SplitK0.boundedHomotopyEquiv`: the isomorphism between split `K₀` of an additive
-  category and triangulated `K₀` of its bounded homotopy category.
+* {forward}`TauCeti.SplitK0.boundedHomotopyEquiv`: the isomorphism between split $`K_0` of an
+  additive category and triangulated $`K_0` of its bounded homotopy category.
 
 ## Main results
 
-* `TauCeti.TriangulatedK0.of_bounded_quotient_obj`: in triangulated `K₀` of the bounded homotopy
-  category, the class of a bounded complex is the alternating sum of the classes of its terms
-  placed in degree zero; `TauCeti.TriangulatedK0.of_boundedSingleFunctor_obj` computes the class
-  of an object placed in degree `n` as `(-1)ⁿ` times its class in degree zero.
-* `TauCeti.SplitK0.boundedHomotopyEquiv_symm_of_quotient_obj`: the inverse comparison is the Euler
-  characteristic.
+* {forward}`TauCeti.TriangulatedK0.of_bounded_quotient_obj`: in triangulated $`K_0` of the bounded
+  homotopy category, the class of a bounded complex is the alternating sum of the classes of its
+  terms placed in degree zero; {forward}`TauCeti.TriangulatedK0.of_boundedSingleFunctor_obj`
+  computes the class of an object placed in degree $`n` as $`(-1)^n` times its class in degree zero.
+* {forward}`TauCeti.SplitK0.boundedHomotopyEquiv_symm_of_quotient_obj`: the inverse comparison is
+  the Euler characteristic.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
-  Exercise 9.15, for the comparison of `K₀` of an additive category with `K₀` of its bounded
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
+  Exercise 9.15, for the comparison of $`K_0` of an additive category with $`K_0` of its bounded
   homotopy category through the alternating sum of the terms.
 -/
 
@@ -126,8 +129,8 @@ end SplitK0
 
 namespace TriangulatedK0
 
-/-- The object `X` placed in degree `n` in the bounded homotopy category is the class of the
-single complex on `X`. -/
+/-- The object {lean}`X` placed in degree {lean}`n` in the bounded homotopy category is the class of
+the single complex on {lean}`X`. -/
 private lemma of_boundedSingleFunctor_obj_eq_of_quotient_obj (n : ℤ) (X : C)
     (h : CochainComplex.bounded C ((single C (.up ℤ) n).obj X)) :
     (of ((HomotopyCategory.Bounded.singleFunctor C n).obj X) :
@@ -138,8 +141,8 @@ private lemma of_boundedSingleFunctor_obj_eq_of_quotient_obj (n : ℤ) (X : C)
       rw [ObjectProperty.ι_obj, HomotopyCategory.Bounded.quotient_obj_obj]
       exact (_root_.HomotopyCategory.quotient_obj_singleFunctors_obj C n X).symm)))
 
-/-- In triangulated `K₀` of the bounded homotopy category, an object placed in degree `n` has the
-class of the same object placed in degree zero, multiplied by the sign `(-1)ⁿ`. -/
+/-- In triangulated $`K_0` of the bounded homotopy category, an object placed in degree {lean}`n`
+has the class of the same object placed in degree zero, multiplied by the sign $`(-1)^n`. -/
 theorem of_boundedSingleFunctor_obj (n : ℤ) (X : C) :
     (of ((HomotopyCategory.Bounded.singleFunctor C n).obj X) :
       TriangulatedK0 (HomotopyCategory.Bounded C)) =
@@ -149,7 +152,7 @@ theorem of_boundedSingleFunctor_obj (n : ℤ) (X : C) :
   rw [Functor.comp_obj, of_shift] at h
   rw [← h, smul_smul, ← Units.val_mul, Int.units_mul_self, Units.val_one, one_smul]
 
-/-- The statement of `TauCeti.TriangulatedK0.of_bounded_quotient_obj` for the Euler
+/-- The statement of {forward}`TauCeti.TriangulatedK0.of_bounded_quotient_obj` for the Euler
 characteristic, proved by induction on bounded complexes: splitting off the top term expresses a
 complex as an extension of a shorter complex by a complex concentrated in a single degree. -/
 private lemma of_bounded_quotient_obj_aux (K : CochainComplex C ℤ)
@@ -207,7 +210,7 @@ private lemma of_bounded_quotient_obj_aux (K : CochainComplex C ℤ)
       _ = SplitK0.toBoundedHomotopy C (SplitK0.eulerChar K s) := by
             rw [hK₁, hX₃, SplitK0.eulerChar_Icc_add_one K (min_le_right _ _), map_add, map_zsmul]
 
-/-- **The class of a bounded complex** in triangulated `K₀` of the bounded homotopy category is
+/-- *The class of a bounded complex* in triangulated $`K_0` of the bounded homotopy category is
 the alternating sum of the classes of its terms, each placed in degree zero. The sum runs over any
 finite set of degrees outside which the complex vanishes. -/
 theorem of_bounded_quotient_obj (K : CochainComplex.Bounded C) {s : Finset ℤ}
@@ -224,7 +227,7 @@ end TriangulatedK0
 namespace SplitK0
 
 variable (C) in
-/-- **Split `K₀` of an additive category is triangulated `K₀` of its bounded homotopy category.**
+/-- *Split $`K_0` of an additive category is triangulated $`K_0` of its bounded homotopy category.*
 The class of an object goes to the class of that object placed in degree zero, and in the inverse
 direction the class of a bounded complex goes to its Euler characteristic, the alternating sum of
 the classes of its terms. -/
@@ -248,16 +251,16 @@ noncomputable def boundedHomotopyEquiv :
         TriangulatedK0.of_bounded_quotient_obj K hs]
       simp [eulerChar_def, toBoundedHomotopy_of])
 
-/-- `TauCeti.SplitK0.boundedHomotopyEquiv` sends the class of an object to the class of that object
-placed in degree zero. -/
+/-- {name}`TauCeti.SplitK0.boundedHomotopyEquiv` sends the class of an object to the class of that
+object placed in degree zero. -/
 @[simp]
 lemma boundedHomotopyEquiv_of (X : C) :
     boundedHomotopyEquiv C (of X) =
       TriangulatedK0.of ((HomotopyCategory.Bounded.singleFunctor C 0).obj X) :=
   toBoundedHomotopy_of X
 
-/-- The inverse of `TauCeti.SplitK0.boundedHomotopyEquiv` sends the class of a bounded complex to
-its Euler characteristic, summed over any finite set of degrees outside which it vanishes. -/
+/-- The inverse of {name}`TauCeti.SplitK0.boundedHomotopyEquiv` sends the class of a bounded complex
+to its Euler characteristic, summed over any finite set of degrees outside which it vanishes. -/
 theorem boundedHomotopyEquiv_symm_of_quotient_obj (K : CochainComplex.Bounded C) {s : Finset ℤ}
     (hs : ∀ n ∉ s, IsZero (K.obj.X n)) :
     (boundedHomotopyEquiv C).symm
@@ -266,8 +269,8 @@ theorem boundedHomotopyEquiv_symm_of_quotient_obj (K : CochainComplex.Bounded C)
   rw [boundedHomotopyEquiv, AddMonoidHom.toAddEquiv_symm_apply, TriangulatedK0.lift_of,
     boundedHomotopyEulerChar_obj_quotient _ hs]
 
-/-- The inverse of `TauCeti.SplitK0.boundedHomotopyEquiv` sends the class of an object placed in
-degree `n` to `(-1)ⁿ` times its class. -/
+/-- The inverse of {name}`TauCeti.SplitK0.boundedHomotopyEquiv` sends the class of an object placed
+in degree {lean}`n` to $`(-1)^n` times its class. -/
 @[simp]
 theorem boundedHomotopyEquiv_symm_of_singleFunctor_obj (n : ℤ) (X : C) :
     (boundedHomotopyEquiv C).symm

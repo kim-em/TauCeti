@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Functor.TwoSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertibility of whiskered two-squares
 
-Whiskering a two-square `w` at the top or at the bottom by an isomorphism changes it by
-composition with an isomorphism, so the whiskered square is invertible exactly when `w` is. This
+Whiskering a two-square $`w` at the top or at the bottom by an isomorphism changes it by
+composition with an isomorphism, so the whiskered square is invertible exactly when $`w` is. This
 lets invertibility of a two-square be read back through conjugation by an isomorphism.
 
 ## Main declarations
 
-* `CategoryTheory.TwoSquare.isIso_whiskerTop_iff`: a two-square whiskered at the top by an
+* {forward}`CategoryTheory.TwoSquare.isIso_whiskerTop_iff`: a two-square whiskered at the top by an
   isomorphism is invertible if and only if the square is.
-* `CategoryTheory.TwoSquare.isIso_whiskerBottom_iff`: the same at the bottom.
+* {forward}`CategoryTheory.TwoSquare.isIso_whiskerBottom_iff`: the same at the bottom.
 -/
 
 public section

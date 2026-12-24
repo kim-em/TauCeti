@@ -8,61 +8,71 @@ module
 public import Mathlib.CategoryTheory.Comma.Final
 public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 public import Mathlib.CategoryTheory.Limits.Types.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison maps between limits of diagrams of different shapes
 
-Let `F : J ⥤ 𝒱` and `F' : J' ⥤ 𝒱` be diagrams. A `TauCeti.DiagramComparison F F' A` is a span
-`J ← A → J'` of index functors `K` and `H`, with `H` initial, together with a natural
-transformation `β : K ⋙ F ⟶ H ⋙ F'`. It induces the map
-`limit F ⟶ limit (K ⋙ F) ⟶ limit (H ⋙ F') ≅ limit F'`, restricting along `K`, applying
-`limMap β` and inverting the restriction along `H`
-(`TauCeti.DiagramComparison.limitMap_eq`). Initiality of `H` is exactly what makes the last step
-possible: without it there need be no map at all.
+Let $`F : J \to \mathcal{V}` and $`F' : J' \to \mathcal{V}` be diagrams. A
+{name}`TauCeti.DiagramComparison` $`F`, $`F'`, $`A` is a span $`J \leftarrow A \to J'` of index
+functors $`K` and $`H`, with $`H` initial, together with a natural transformation
+$`\beta : K \ggg F \longrightarrow H \ggg F'`. It induces the map
+$`\operatorname{limit}(F) \to \operatorname{limit}(K \ggg F) \to \operatorname{limit}(H \ggg F') \cong \operatorname{limit}(F')`,
+restricting along $`K`, applying $`\operatorname{limMap}(\beta)` and inverting the restriction along
+$`H` ({forward}`TauCeti.DiagramComparison.limitMap_eq`). Initiality of $`H` is exactly what makes
+the last step possible: without it there need be no map at all.
 
 Such comparisons are used to relate limits of coefficient diagrams indexed by different
 categories, for instance a coefficient diagram and its restriction to a finer subdivision.
 Two comparisons compose through the comma category of the middle pair of legs, whose second
-projection is initial by `CategoryTheory.Comma.initial_snd`,
-and the induced maps compose accordingly (`TauCeti.DiagramComparison.comp_limitMap`).
+projection is initial by {name}`CategoryTheory.Comma.initial_snd`,
+and the induced maps compose accordingly ({forward}`TauCeti.DiagramComparison.comp_limitMap`).
 
-Adapted from `Mei/CategoryTheory/Limits/DiagramComparison.lean` in
+Adapted from [Mei/CategoryTheory/Limits/DiagramComparison.lean][DiagramComparison] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0).
 
 ## Main definitions
 
-* `TauCeti.DiagramComparison`: a span of index functors with initial target leg and a natural
-  transformation between the restricted diagrams.
-* `TauCeti.DiagramComparison.limitMap`: the induced map `limit F ⟶ limit F'`.
-* `TauCeti.DiagramComparison.id`, `TauCeti.DiagramComparison.comp`: identity comparisons
-  and composition through comma categories.
-* `TauCeti.DiagramComparison.ofNatTrans`, `TauCeti.DiagramComparison.restriction`: comparisons
-  from a natural transformation and restriction along an index functor.
-* `TauCeti.DiagramComparison.map`: postcomposition with a functor of value categories.
+* {forward}`TauCeti.DiagramComparison`: a span of index functors with initial target leg and a
+  natural transformation between the restricted diagrams.
+* {forward}`TauCeti.DiagramComparison.limitMap`: the induced map
+  $`\operatorname{limit}(F) \longrightarrow \operatorname{limit}(F')`.
+* {forward}`TauCeti.DiagramComparison.id`, {forward}`TauCeti.DiagramComparison.comp`: identity
+  comparisons and composition through comma categories.
+* {forward}`TauCeti.DiagramComparison.ofNatTrans`, {forward}`TauCeti.DiagramComparison.restriction`:
+  comparisons from a natural transformation and restriction along an index functor.
+* {forward}`TauCeti.DiagramComparison.map`: postcomposition with a functor of value categories.
 
 ## Main results
 
-* `TauCeti.DiagramComparison.limitMap_π`: the characterizing projection formula.
-* `TauCeti.DiagramComparison.id_limitMap`, `TauCeti.DiagramComparison.comp_limitMap`: identity and
-  composition laws.
-* `TauCeti.DiagramComparison.ofNatTrans_limitMap`, `TauCeti.DiagramComparison.restriction_limitMap`:
-  identity spans recover `CategoryTheory.Limits.limMap` and restriction recovers
-  `CategoryTheory.Limits.limit.pre`.
-* `TauCeti.DiagramComparison.isIso_limitMap` and
-  `TauCeti.DiagramComparison.isIso_limitMap_of_initial`: the map is an isomorphism when the
+* {forward}`TauCeti.DiagramComparison.limitMap_π`: the characterizing projection formula.
+* {forward}`TauCeti.DiagramComparison.id_limitMap`,
+  {forward}`TauCeti.DiagramComparison.comp_limitMap`: identity and composition laws.
+* {forward}`TauCeti.DiagramComparison.ofNatTrans_limitMap`,
+  {forward}`TauCeti.DiagramComparison.restriction_limitMap`: identity spans recover
+  {name}`CategoryTheory.Limits.limMap` and restriction recovers
+  {name}`CategoryTheory.Limits.limit.pre`.
+* {forward}`TauCeti.DiagramComparison.isIso_limitMap` and
+  {forward}`TauCeti.DiagramComparison.isIso_limitMap_of_initial`: the map is an isomorphism when the
   natural transformation and the restriction along the source leg are.
-* `TauCeti.DiagramComparison.map_limitMap`: compatibility with functors preserving the two limits.
-* `TauCeti.DiagramComparison.exists_not_initial_isEmpty_limit_hom`: without initiality of the target
-  leg there need be no map of limits at all.
+* {forward}`TauCeti.DiagramComparison.map_limitMap`: compatibility with functors preserving the two
+  limits.
+* {forward}`TauCeti.DiagramComparison.exists_not_initial_isEmpty_limit_hom`: without initiality of
+  the target leg there need be no map of limits at all.
 
 The span constructors expose their index functors so that the types of the dependent
 natural-transformation components compute. The induced limit map is kept unexposed.
 
-The construction uses Mathlib's `CategoryTheory.Limits.IsLimit.map` and
-`CategoryTheory.Functor.Initial.isLimitWhiskerEquiv`. Its factorization uses
-`CategoryTheory.Limits.limit.pre`, `CategoryTheory.Limits.limMap` and
-`CategoryTheory.Functor.Initial.limitIso`.
+The construction uses Mathlib's {name}`CategoryTheory.Limits.IsLimit.map` and
+{name}`CategoryTheory.Functor.Initial.isLimitWhiskerEquiv`. Its factorization uses
+{name}`CategoryTheory.Limits.limit.pre`, {name}`CategoryTheory.Limits.limMap` and
+{name}`CategoryTheory.Functor.Initial.limitIso`.
+
+[DiagramComparison]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/CategoryTheory/Limits/DiagramComparison.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -76,10 +86,10 @@ open CategoryTheory Functor Limits
 variable {J : Type u₁} [Category.{v₁} J] {J' : Type u₂} [Category.{v₂} J']
   {J'' : Type u₃} [Category.{v₃} J''] {𝒱 : Type u₄} [Category.{v₄} 𝒱]
 
-/-- A comparison from a diagram `F : J ⥤ 𝒱` to a diagram `F' : J' ⥤ 𝒱`: a span
-`J ← A → J'` of index functors whose target leg is initial, with a natural transformation
-from the restriction of `F` along the source leg to the restriction of `F'` along the target
-leg. -/
+/-- A comparison from a diagram {lean}`F : J ⥤ 𝒱` to a diagram {lean}`F' : J' ⥤ 𝒱`: a span
+$`J \leftarrow A \to J'` of index functors whose target leg is initial, with a natural
+transformation from the restriction of {lean}`F` along the source leg to the restriction of
+{lean}`F'` along the target leg. -/
 @[ext]
 structure DiagramComparison (F : J ⥤ 𝒱) (F' : J' ⥤ 𝒱) (A : Type u₅) [Category.{v₅} A] where
   /-- The leg of the span into the index category of the source diagram. -/
@@ -192,7 +202,7 @@ theorem ofNatTrans_target {G G' : J ⥤ 𝒱} (β : G ⟶ G') : (ofNatTrans β).
 theorem ofNatTrans_app {G G' : J ⥤ 𝒱} (β : G ⟶ G') :
     (ofNatTrans β).app = (Functor.leftUnitor G).hom ≫ β ≫ (Functor.leftUnitor G').inv := (rfl)
 
-/-- The comparison of a natural transformation along the identity span induces `limMap`. -/
+/-- The comparison of a natural transformation along the identity span induces {name}`limMap`. -/
 @[simp]
 theorem ofNatTrans_limitMap {G G' : J ⥤ 𝒱} (β : G ⟶ G') [HasLimit G] [HasLimit G'] :
     (ofNatTrans β).limitMap = limMap β :=
@@ -203,8 +213,8 @@ theorem ofNatTrans_limitMap {G G' : J ⥤ 𝒱} (β : G ⟶ G') [HasLimit G] [Ha
       (ofNatTrans β).limitMap_π j
 
 variable (F) in
-/-- The comparison of a diagram with its restriction along an index functor `u`, given by
-the span `J ← J' → J'` with legs `u` and the identity. -/
+/-- The comparison of a diagram with its restriction along an index functor {lean}`u`, given by
+the span $`J \leftarrow J' \to J'` with legs {lean}`u` and the identity. -/
 @[expose]
 def restriction (u : J' ⥤ J) : DiagramComparison F (u ⋙ F) J' where
   source := u
@@ -222,7 +232,7 @@ theorem restriction_target (u : J' ⥤ J) : (restriction F u).target = 𝟭 J' :
 theorem restriction_app (u : J' ⥤ J) :
     (restriction F u).app = (Functor.leftUnitor _).inv := (rfl)
 
-/-- Restriction along an index functor induces `limit.pre`. -/
+/-- Restriction along an index functor induces {name}`limit.pre`. -/
 @[simp]
 theorem restriction_limitMap (u : J' ⥤ J) [HasLimit F] [HasLimit (u ⋙ F)] :
     (restriction F u).limitMap = limit.pre F u :=
@@ -230,9 +240,10 @@ theorem restriction_limitMap (u : J' ⥤ J) [HasLimit F] [HasLimit (u ⋙ F)] :
     simpa only [restriction, Functor.comp_obj, Functor.id_obj, Functor.leftUnitor_inv_app,
       Category.comp_id, limit.pre_π] using (restriction F u).limitMap_π j
 
-/-- The composite of two comparisons, indexed by the comma category of the target leg of the
-first and the source leg of the second. Its natural transformation at `(a, b, f)` is the
-composite `F (K a) ⟶ F' (H a) ⟶ F' (K' b) ⟶ F'' (H' b)`, with middle map `F'.map f`. -/
+/-- The composite of two comparisons, indexed by the comma category of the target leg of the first
+and the source leg of the second. Its natural transformation at $`(a, b, f)` is the composite
+$`F(K(a)) \to F'(H(a)) \to F'(K'(b)) \to F''(H'(b))`, with middle map
+{name}`CategoryTheory.Functor.map` of $`F'` applied to $`f`. -/
 @[expose]
 def comp (S : DiagramComparison F F' A) (T : DiagramComparison F' F'' B) :
     DiagramComparison F F'' (Comma S.target T.source) where

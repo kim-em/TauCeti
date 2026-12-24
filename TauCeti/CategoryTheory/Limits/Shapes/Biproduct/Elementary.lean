@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary binary biproduct constructions
@@ -13,10 +16,12 @@ public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 This module collects basic constructions on binary biproducts that only depend on Mathlib's
 binary biproduct interface:
 
-* `TauCeti.biprodFourMiddleIso`: the middle-four interchange isomorphism
-  `(W ⊞ X) ⊞ (Y ⊞ Z) ≅ (W ⊞ Y) ⊞ (X ⊞ Z)` together with its projection lemmas.
-* `TauCeti.addCommMonoidOfBiprod`: constructing an `AddCommMonoid` structure from a surjective,
-  isomorphism-invariant object map sending binary biproducts to addition and the zero object to `0`.
+* {forward}`TauCeti.biprodFourMiddleIso`: the middle-four interchange isomorphism
+  $`(W \boxplus X) \boxplus (Y \boxplus Z) \cong (W \boxplus Y) \boxplus (X \boxplus Z)` together
+  with its projection lemmas.
+* {forward}`TauCeti.addCommMonoidOfBiprod`: constructing an {name}`AddCommMonoid` structure from a
+  surjective, isomorphism-invariant object map sending binary biproducts to addition and the zero
+  object to $`0`.
 -/
 
 public section
@@ -31,7 +36,7 @@ section FourMiddle
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
-/-- The middle-four interchange isomorphism `(W ⊞ X) ⊞ (Y ⊞ Z) ≅ (W ⊞ Y) ⊞ (X ⊞ Z)` for binary
+/-- The middle-four interchange isomorphism {lean}`(W ⊞ X) ⊞ (Y ⊞ Z) ≅ (W ⊞ Y) ⊞ (X ⊞ Z)` for binary
 biproducts. -/
 noncomputable def biprodFourMiddleIso (W X Y Z : C)
     [HasBinaryBiproduct W X] [HasBinaryBiproduct Y Z] [HasBinaryBiproduct (W ⊞ X) (Y ⊞ Z)]
@@ -117,9 +122,9 @@ open ZeroObject
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
   [HasBinaryBiproducts C]
 
-/-- Construct an `AddCommMonoid` structure on a type `M` already equipped with `Add` and `Zero`
-from a surjective, isomorphism-invariant object map `f : C → M` sending binary biproducts to
-addition and the zero object to `0`. -/
+/-- Construct an {name}`AddCommMonoid` structure on a type {lean}`M` already equipped with
+{name}`Add` and {name}`Zero` from a surjective, isomorphism-invariant object map $`f : C \to M`
+sending binary biproducts to addition and the zero object to $`0`. -/
 @[expose, instance_reducible]
 def addCommMonoidOfBiprod {M : Type w} [Add M] [Zero M] (f : C → M)
     (hsurj : Function.Surjective f) (hiso : ∀ ⦃X Y : C⦄, (X ≅ Y) → f X = f Y)

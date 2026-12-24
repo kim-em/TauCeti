@@ -9,26 +9,35 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 import Mathlib.CategoryTheory.Limits.Types.Products
 
-/-!
-# Binary products and bijectivity for functors into `Type`
+set_option doc.verso true
 
-If a functor `F : D ⥤ Type w₁` reflects the binary product of `Y` and `Z`, and two morphisms
-`f : X ⟶ Y` and `g : X ⟶ Z` induce a bijection `x ↦ (F.map f x, F.map g x)`, then
-`BinaryFan.mk f g` is a limit cone in `D`; consequently, any functor `U : D ⥤ Type w₂` preserving
-the binary product of `Y` and `Z` also makes `x ↦ (U.map f x, U.map g x)` bijective.
+/-!
+# Binary products and bijectivity for functors into {lean}`Type`
+
+If a functor $`F \colon D \to \operatorname{Type} w_1` reflects the binary product of $`Y` and
+$`Z`, and two morphisms $`f \colon X \to Y` and $`g \colon X \to Z` induce a bijection
+$`x \mapsto (F(f)(x), F(g)(x))`, then the binary fan
+{name (full := CategoryTheory.Limits.BinaryFan.mk)}`BinaryFan.mk` of $`f` and $`g` is a limit cone
+in $`D`; consequently, any functor $`U \colon D \to \operatorname{Type} w_2` preserving the binary
+product of $`Y` and $`Z` also makes $`x \mapsto (U(f)(x), U(g)(x))` bijective.
 
 ## Main results
 
-* `CategoryTheory.Functor.bijective_pi_prod_map_of_bijective`: bijectivity of
-  `x ↦ (F.map f x, F.map g x)` transfers from a binary-product-reflecting functor `F : D ⥤ Type*`
-  to any binary-product-preserving functor `U : D ⥤ Type*`.
+* {forward}`CategoryTheory.Functor.bijective_pi_prod_map_of_bijective`: bijectivity of
+  $`x \mapsto (F(f)(x), F(g)(x))` transfers from a binary-product-reflecting functor
+  $`F \colon D \to \operatorname{Type}` to any binary-product-preserving functor
+  $`U \colon D \to \operatorname{Type}`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, file
-  `src/Lib/PadicComparison/Primitive/TiltProducts.lean` (`Function.Bijective.map_prod`);
-  Apache 2.0, Copyright 2026 Anthropic, PBC.
+* ShortProof: [grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+  src/Lib/PadicComparison/Primitive/TiltProducts.lean
+  ([Function.Bijective.map\_prod][PeriodCoefficients-67]); Apache 2.0, Copyright 2026 Anthropic,
+  PBC.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodCoefficients-67]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean#L67
 -/
 
 public section
@@ -39,9 +48,10 @@ universe u v w₁ w₂
 
 namespace CategoryTheory
 
-/-- If `F : D ⥤ Type w₁` reflects the binary product of `Y` and `Z` and `x ↦ (F.map f x, F.map g x)`
-is bijective, then `x ↦ (U.map f x, U.map g x)` is bijective for every functor `U : D ⥤ Type w₂`
-that preserves the binary product of `Y` and `Z`. -/
+/-- If {lean}`F : D ⥤ Type w₁` reflects the binary product of {lean}`Y` and {lean}`Z` and
+{lean}`fun x : F.obj X ↦ (F.map f x, F.map g x)` is bijective, then
+{lean}`fun x : U.obj X ↦ (U.map f x, U.map g x)` is bijective for every functor
+{lean}`U : D ⥤ Type w₂` that preserves the binary product of {lean}`Y` and {lean}`Z`. -/
 theorem Functor.bijective_pi_prod_map_of_bijective {D : Type u} [Category.{v} D]
     {X Y Z : D} {f : X ⟶ Y} {g : X ⟶ Z}
     (U : D ⥤ Type w₂) [PreservesLimit (pair Y Z) U]

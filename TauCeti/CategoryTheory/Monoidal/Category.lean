@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the associator for tensor products of morphisms
@@ -15,10 +18,10 @@ morphisms on the middle factor then compose.
 
 ## Main declarations
 
-* `Quiver.Hom.whiskerLeft_tensorHom_associator_inv_tensorHom_whiskerRight`: the statement for the
-  inverse associator.
-* `Quiver.Hom.tensorHom_whiskerRight_associator_hom_whiskerLeft_tensorHom`: the statement for the
-  associator.
+* {forward}`Quiver.Hom.whiskerLeft_tensorHom_associator_inv_tensorHom_whiskerRight`: the statement
+  for the inverse associator.
+* {forward}`Quiver.Hom.tensorHom_whiskerRight_associator_hom_whiskerLeft_tensorHom`: the statement
+  for the associator.
 -/
 
 public section

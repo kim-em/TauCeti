@@ -7,11 +7,13 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic
 
+set_option doc.verso true
+
 /-!
 # Normal epimorphisms
 
-A normal epimorphism with a kernel is a cokernel of its kernel inclusion.
-This is dual to `CategoryTheory.NormalMono.isLimitKernelForkCokernelπ`.
+A normal epimorphism with a kernel is a cokernel of its kernel inclusion. This is dual to
+{name (scope := "TauCeti.CategoryTheory.Limits.Shapes.NormalMono.Basic")}`CategoryTheory.NormalMono.isLimitKernelForkCokernelπ`.
 -/
 
 public section

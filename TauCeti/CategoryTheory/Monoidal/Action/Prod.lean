@@ -7,28 +7,33 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Action.LinearFunctor
 public import Mathlib.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal action of a monoidal category on a product
 
-If a monoidal category `C` acts on the left on categories `D` and `D'`, then it acts on the
-product `D × D'` componentwise, `c ⊙ₗ (d, d') = (c ⊙ₗ d, c ⊙ₗ d')`, with the associator and unitor
-isomorphisms taken in each factor. No braiding on `C` is needed. The two projections out of
-`D × D'` are left-linear for this action, with identity lineators, and so is the swap
-`D × D' ⥤ D' × D` for the diagonal actions on both sides.
+If a monoidal category $`C` acts on the left on categories $`D` and $`D'`, then it acts on the
+product $`D \times D'` componentwise, $`c \odot_l (d, d') = (c \odot_l d, c \odot_l d')`, with the
+associator and unitor isomorphisms taken in each factor. No braiding on $`C` is needed. The two
+projections out of $`D \times D'` are left-linear for this action, with identity lineators, and so
+is the swap functor from $`D \times D'` to $`D' \times D` for the diagonal actions on both sides.
 
 ## Main definitions
 
-* `CategoryTheory.MonoidalCategory.MonoidalLeftAction.prod`: the diagonal left action of `C` on
-  `D × D'`.
-* `CategoryTheory.Prod.fst` and `CategoryTheory.Prod.snd` are left-linear for it (instances).
-* `CategoryTheory.Prod.swapLeftLinear`: the swap `D × D' ⥤ D' × D` is left-linear (instance),
-  as are its lax and oplax parts `CategoryTheory.Prod.swapLaxLeftLinear` and
-  `CategoryTheory.Prod.swapOplaxLeftLinear`.
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.prod`: the diagonal left action of
+  $`C` on $`D \times D'`.
+* {name}`CategoryTheory.Prod.fst` and {name}`CategoryTheory.Prod.snd` are left-linear for it
+  (instances).
+* {forward}`CategoryTheory.Prod.swapLeftLinear`: the swap functor from $`D \times D'` to
+  $`D' \times D` is left-linear (instance), as are its lax and oplax parts
+  {forward}`CategoryTheory.Prod.swapLaxLeftLinear` and
+  {forward}`CategoryTheory.Prod.swapOplaxLeftLinear`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Grad. Stud. Math. 145, AMS,
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Grad. Stud. Math. 145, AMS,
   2013, Chapter IV, Definition 4.7.1, p. IV.41.
 -/
 
@@ -41,9 +46,9 @@ open MonoidalLeftAction
 variable {C : Type*} [Category* C] [MonoidalCategory C] {D : Type*} [Category* D]
   {D' : Type*} [Category* D'] [MonoidalLeftAction C D] [MonoidalLeftAction C D']
 
-/-- The diagonal left action of a monoidal category `C` on a product `D × D'` of categories on
-which it acts: `c ⊙ₗ (d, d') = (c ⊙ₗ d, c ⊙ₗ d')`, with structure isomorphisms taken in each
-factor. -/
+/-- The diagonal left action of a monoidal category {lean}`C` on a product $`D \times D'` of
+categories on which it acts: $`c \odot_l (d, d') = (c \odot_l d, c \odot_l d')`, with structure
+isomorphisms taken in each factor. -/
 @[simps!]
 instance MonoidalLeftAction.prod : MonoidalLeftAction C (D × D') where
   actionObj c d := (c ⊙ₗ d.1, c ⊙ₗ d.2)
@@ -77,53 +82,54 @@ open MonoidalCategory MonoidalLeftAction
 variable (C : Type*) [Category* C] [MonoidalCategory C] (D : Type*) [Category* D]
   (D' : Type*) [Category* D'] [MonoidalLeftAction C D] [MonoidalLeftAction C D']
 
-/-- The first projection `D × D' ⥤ D` is lax left-linear for the diagonal action, with identity
-lineators. -/
+/-- The first projection {lean}`D × D' ⥤ D` is lax left-linear for the diagonal action, with
+identity lineators. -/
 @[simps]
 instance fstLaxLeftLinear : (Prod.fst D D').LaxLeftLinear C where
   μₗ _ _ := 𝟙 _
 
-/-- The first projection `D × D' ⥤ D` is oplax left-linear for the diagonal action, with identity
-lineators. -/
+/-- The first projection {lean}`D × D' ⥤ D` is oplax left-linear for the diagonal action, with
+identity lineators. -/
 @[simps]
 instance fstOplaxLeftLinear : (Prod.fst D D').OplaxLeftLinear C where
   δₗ _ _ := 𝟙 _
 
-/-- The first projection `D × D' ⥤ D` is left-linear for the diagonal action. -/
+/-- The first projection {lean}`D × D' ⥤ D` is left-linear for the diagonal action. -/
 instance fstLeftLinear : (Prod.fst D D').LeftLinear C where
   μₗ_comp_δₗ _ _ := Category.id_comp _
   δₗ_comp_μₗ _ _ := Category.id_comp _
 
-/-- The second projection `D × D' ⥤ D'` is lax left-linear for the diagonal action, with identity
-lineators. -/
+/-- The second projection {lean}`D × D' ⥤ D'` is lax left-linear for the diagonal action, with
+identity lineators. -/
 @[simps]
 instance sndLaxLeftLinear : (Prod.snd D D').LaxLeftLinear C where
   μₗ _ _ := 𝟙 _
 
-/-- The second projection `D × D' ⥤ D'` is oplax left-linear for the diagonal action, with
+/-- The second projection {lean}`D × D' ⥤ D'` is oplax left-linear for the diagonal action, with
 identity lineators. -/
 @[simps]
 instance sndOplaxLeftLinear : (Prod.snd D D').OplaxLeftLinear C where
   δₗ _ _ := 𝟙 _
 
-/-- The second projection `D × D' ⥤ D'` is left-linear for the diagonal action. -/
+/-- The second projection {lean}`D × D' ⥤ D'` is left-linear for the diagonal action. -/
 instance sndLeftLinear : (Prod.snd D D').LeftLinear C where
   μₗ_comp_δₗ _ _ := Category.id_comp _
   δₗ_comp_μₗ _ _ := Category.id_comp _
 
-/-- The swap `D × D' ⥤ D' × D` is lax left-linear for the diagonal actions, with identity
-lineators: `c ⊙ₗ (d', d) = (c ⊙ₗ d', c ⊙ₗ d)` is the swap of `c ⊙ₗ (d, d')`. -/
+/-- The swap {lean}`D × D' ⥤ D' × D` is lax left-linear for the diagonal actions, with identity
+lineators: $`c \odot_l (d', d) = (c \odot_l d', c \odot_l d)` is the swap of $`c \odot_l (d, d')`.
+-/
 @[simps]
 instance swapLaxLeftLinear : (Prod.swap D D').LaxLeftLinear C where
   μₗ _ _ := 𝟙 _
 
-/-- The swap `D × D' ⥤ D' × D` is oplax left-linear for the diagonal actions, with identity
+/-- The swap {lean}`D × D' ⥤ D' × D` is oplax left-linear for the diagonal actions, with identity
 lineators. -/
 @[simps]
 instance swapOplaxLeftLinear : (Prod.swap D D').OplaxLeftLinear C where
   δₗ _ _ := 𝟙 _
 
-/-- The swap `D × D' ⥤ D' × D` is left-linear for the diagonal actions. -/
+/-- The swap {lean}`D × D' ⥤ D' × D` is left-linear for the diagonal actions. -/
 instance swapLeftLinear : (Prod.swap D D').LeftLinear C where
   μₗ_comp_δₗ _ _ := Category.id_comp _
   δₗ_comp_μₗ _ _ := Category.id_comp _

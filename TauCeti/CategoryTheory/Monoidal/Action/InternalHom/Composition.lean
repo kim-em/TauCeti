@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.Basic
 public import TauCeti.CategoryTheory.Monoidal.Action.Coherence
 
+set_option doc.verso true
+
 /-!
 # Composition of represented internal-Hom objects
 
@@ -18,7 +20,7 @@ specializations. No braiding, rigidity or semisimplicity is required.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §7.9, Exercise 7.9.9.
 -/
 

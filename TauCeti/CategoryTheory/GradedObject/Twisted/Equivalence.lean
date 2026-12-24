@@ -7,22 +7,27 @@ module
 
 public import TauCeti.CategoryTheory.GradedObject.Twisted.Basic
 public import TauCeti.CategoryTheory.GradedObject.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the cocycle of a twisted graded category
 
 A normalized two-cochain relating two associator cocycles gives a strong monoidal equivalence
 between their twisted graded categories. The underlying functor is the identity on graded objects
-and morphisms; its tensorator multiplies the summand of bidegree `(i, j)` by the two-cochain.
+and morphisms; its tensorator multiplies the summand of bidegree $`(i, j)` by the two-cochain.
 Thus changing the cocycle by a coboundary changes the monoidal structure only up to equivalence.
 
-`TauCeti.GradedObject.TwistingCocycle.Gauge` records the scalar coherence equation, with its
-orientation fixed by the tensorator. `Gauge.equivalence` and its monoidal instance implement the
-change of cocycle without changing the objects or their supports.
+{forward}`TauCeti.GradedObject.TwistingCocycle.Gauge` records the scalar coherence equation, with
+its orientation fixed by the tensorator.
+{forward (full := TauCeti.GradedObject.TwistingCocycle.Gauge.equivalence)}`Gauge.equivalence` and
+its monoidal instance implement the change of cocycle without changing the objects or their
+supports.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.6
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.6
 -/
 
 public section
@@ -38,9 +43,9 @@ section Cochains
 
 variable {I R : Type*} [AddMonoid I] [CommMonoid R]
 
-/-- A normalized two-cochain whose scalar tensorator carries the associator `c` to `d`.
+/-- A normalized two-cochain whose scalar tensorator carries the associator {lean}`c` to {lean}`d`.
 The coherence equation is the multiplicative coboundary relation, oriented for a functor
-from the `c`-twisted category to the `d`-twisted category. -/
+from the {lean}`c`-twisted category to the {lean}`d`-twisted category. -/
 @[ext]
 structure Gauge (c d : TwistingCocycle I R) where
   /-- The scalar of the tensorator on a homogeneous tensor product. -/
@@ -86,7 +91,7 @@ lemma refl_u (c : TwistingCocycle I R) (i j : I) : (refl c).u i j = 1 := (rfl)
 lemma symm_u (g : Gauge c d) (i j : I) : g.symm.u i j = (g.u i j)⁻¹ := (rfl)
 
 /-- Normalize a two-cochain satisfying the scalar coherence relation by dividing by its
-value at `(0, 0)`. Normalization of the associator cocycles forces both unit edges of the
+value at $`(0, 0)`. Normalization of the associator cocycles forces both unit edges of the
 original two-cochain to have this same constant value. -/
 def ofCochain (c d : TwistingCocycle I R) (u : I → I → Rˣ)
     (h : ∀ i j k, u i j * u (i + j) k * c.ω i j k =
@@ -102,7 +107,7 @@ def ofCochain (c d : TwistingCocycle I R) (u : I → I → Rˣ)
     simpa [div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm] using
       congrArg (fun t ↦ t * (u 0 0)⁻¹ * (u 0 0)⁻¹) (h i j k)
 
-/-- The normalized two-cochain divides the original scalars by their value at `(0, 0)`. -/
+/-- The normalized two-cochain divides the original scalars by their value at $`(0, 0)`. -/
 @[simp]
 lemma ofCochain_u (c d : TwistingCocycle I R) (u : I → I → Rˣ)
     (h : ∀ i j k, u i j * u (i + j) k * c.ω i j k =
@@ -310,7 +315,8 @@ variable {R : Type*} [CommMonoid R]
 
 /-- Two normalized group cocycles admit a gauge tensorator exactly when their quotient is a
 three-coboundary for the trivial action on the coefficient units. In conjunction with
-`Gauge.equivalence`, this gives the monoidal equivalence associated to cohomologous cocycles. -/
+{name}`Gauge.equivalence`, this gives the monoidal equivalence associated to cohomologous cocycles.
+-/
 theorem nonempty_gauge_iff_isMulCoboundary₃ {G : Type*} [Monoid G] [SMul G Rˣ]
     (c d : TwistingCocycle (Additive G) R) (htriv : ∀ (a : G) (x : Rˣ), a • x = x) :
     Nonempty (Gauge c d) ↔ groupCohomology.IsMulCoboundary₃

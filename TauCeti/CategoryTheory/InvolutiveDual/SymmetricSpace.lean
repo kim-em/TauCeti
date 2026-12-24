@@ -10,54 +10,63 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import TauCeti.CategoryTheory.InvolutiveDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric spaces in a category with duality
 
-A *category with duality* is a category `C` with a contravariant functor `F : Cᵒᵖ ⥤ C` and a
-natural transformation `η : 𝟭 C ⟶ F.rightOp ⋙ F` to the double dual. A *symmetric space* for
-`(F, η)` is an object `X` with an isomorphism `φ : X ≅ F X`, the form, which is symmetric:
-`F(φ) ∘ η_X = φ`. For finitely generated projective modules over a commutative ring `R`, with
-`F = Hom_R(-, R)` and `η` the evaluation map, these are the modules with a nondegenerate
-symmetric bilinear form, and the coefficient `-η` gives the skew-symmetric forms instead.
-Symmetric spaces are the objects whose isometry classes generate the Grothendieck–Witt and Witt
-groups of a category with duality.
+A _category with duality_ is a category $`C` with a contravariant functor
+$`F : C^{\mathrm{op}} \to C` and a natural transformation
+$`\eta : \mathbb{1}_C \longrightarrow F \circ F^{\mathrm{op}}` to the double dual. A _symmetric
+space_ for $`(F, \eta)` is an object $`X` with an isomorphism $`\varphi : X \cong F X`, the form,
+which is symmetric: $`F(\varphi) \circ \eta_X = \varphi`. For finitely generated projective modules
+over a commutative ring $`R`, with $`F = \operatorname{Hom}_R(-, R)` and $`\eta` the evaluation map,
+these are the modules with a nondegenerate symmetric bilinear form, and the coefficient $`-\eta`
+gives the skew-symmetric forms instead. Symmetric spaces are the objects whose isometry classes
+generate the Grothendieck–Witt and Witt groups of a category with duality.
 
-A map `f : X ⟶ Y` of symmetric spaces preserves the forms when `φ_X = F(f) ∘ φ_Y ∘ f`. With these
-maps symmetric spaces form a category (`TauCeti.SymmetricSpace.instCategory`), and its
-isomorphisms are the isometries: by `TauCeti.SymmetricSpace.isoMk`, a form-preserving map whose
-underlying morphism is invertible has a form-preserving inverse, so the forgetful functor reflects
-isomorphisms. Isometry classes of symmetric spaces are the objects of
-`CategoryTheory.Skeleton (SymmetricSpace F η)`, and `CategoryTheory.toSkeleton_eq_toSkeleton_iff`
-says two spaces have the same class exactly when they are isometric.
+A map $`f : X \longrightarrow Y` of symmetric spaces preserves the forms when
+$`\varphi_X = F(f) \circ \varphi_Y \circ f`. With these maps symmetric spaces form a category
+({forward}`TauCeti.SymmetricSpace.instCategory`), and its isomorphisms are the isometries: by
+{forward}`TauCeti.SymmetricSpace.isoMk`, a form-preserving map whose underlying morphism is
+invertible has a form-preserving inverse, so the forgetful functor reflects isomorphisms. Isometry
+classes of symmetric spaces are the objects of
+{forward_lean (ns := TauCeti)}`CategoryTheory.Skeleton (SymmetricSpace F η)`, and
+{name}`CategoryTheory.toSkeleton_eq_toSkeleton_iff` says two spaces have the same class exactly when
+they are isometric.
 
-When `C` is preadditive and `F` is additive, a symmetric space has a negative `-(X, φ) = (X, -φ)`,
-and with binary biproducts two spaces have an orthogonal sum on `X ⊞ Y`, whose form is the
-diagonal sum of the two forms. The orthogonal sum is functorial in form-preserving maps,
-commutative and associative up to isometry, has the space on a zero object as a unit up to
-isometry, and commutes with negation. For a strong duality, where `η` is an isomorphism
-satisfying the triangle identity `CategoryTheory.Functor.IsInvolutiveDual`, every object `X` has a
-hyperbolic space on `X ⊞ F X`, whose form pairs `X` with `F X` by evaluation and on which both
-summands are totally isotropic.
+When $`C` is preadditive and $`F` is additive, a symmetric space has a negative
+$`-(X, \varphi) = (X, -\varphi)`, and with binary biproducts two spaces have an orthogonal sum on
+$`X \oplus Y`, whose form is the diagonal sum of the two forms. The orthogonal sum is functorial in
+form-preserving maps, commutative and associative up to isometry, has the space on a zero object as
+a unit up to isometry, and commutes with negation. For a strong duality, where $`\eta` is an
+isomorphism satisfying the triangle identity {name}`CategoryTheory.Functor.IsInvolutiveDual`, every
+object $`X` has a hyperbolic space on $`X \oplus F(X)`, whose form pairs $`X` with $`F(X)` by
+evaluation and on which both summands are totally isotropic.
 
 ## Main definitions
 
-* `TauCeti.SymmetricSpace`: an object with a symmetric isomorphism to its dual.
-* `TauCeti.SymmetricSpace.Hom`: form-preserving maps, the morphisms of the category
-  `TauCeti.SymmetricSpace.instCategory`; `TauCeti.SymmetricSpace.isoMk` builds isometries.
-* `TauCeti.SymmetricSpace.forget`: the underlying object, a faithful functor reflecting
+* {forward}`TauCeti.SymmetricSpace`: an object with a symmetric isomorphism to its dual.
+* {forward}`TauCeti.SymmetricSpace.Hom`: form-preserving maps, the morphisms of the category
+  {forward}`TauCeti.SymmetricSpace.instCategory`; {forward}`TauCeti.SymmetricSpace.isoMk` builds
+  isometries.
+* {forward}`TauCeti.SymmetricSpace.forget`: the underlying object, a faithful functor reflecting
   isomorphisms.
-* `TauCeti.SymmetricSpace.instNeg`: the negative of a symmetric space, an involution.
-* `TauCeti.SymmetricSpace.orthogonalSum`: the orthogonal sum, with the form-preserving inclusions
-  `TauCeti.SymmetricSpace.inl` and `TauCeti.SymmetricSpace.inr`, the functoriality
-  `TauCeti.SymmetricSpace.orthogonalSumMap` and the isometries
-  `TauCeti.SymmetricSpace.orthogonalSumComm`, `TauCeti.SymmetricSpace.orthogonalSumAssoc` and
-  `TauCeti.SymmetricSpace.zeroOrthogonalSum`.
-* `TauCeti.SymmetricSpace.hyperbolic`: the hyperbolic space of an object for a strong duality.
+* {forward}`TauCeti.SymmetricSpace.instNeg`: the negative of a symmetric space, an involution.
+* {forward}`TauCeti.SymmetricSpace.orthogonalSum`: the orthogonal sum, with the form-preserving
+  inclusions {forward}`TauCeti.SymmetricSpace.inl` and {forward}`TauCeti.SymmetricSpace.inr`, the
+  functoriality {forward}`TauCeti.SymmetricSpace.orthogonalSumMap` and the isometries
+  {forward}`TauCeti.SymmetricSpace.orthogonalSumComm`,
+  {forward}`TauCeti.SymmetricSpace.orthogonalSumAssoc` and
+  {forward}`TauCeti.SymmetricSpace.zeroOrthogonalSum`.
+* {forward}`TauCeti.SymmetricSpace.hyperbolic`: the hyperbolic space of an object for a strong
+  duality.
 
 ## References
 
-* M. Schlichting, *Hermitian K-theory of exact categories*, J. K-Theory 5 (2010), 105–165,
+* M. Schlichting, _Hermitian K-theory of exact categories_, J. K-Theory 5 (2010), 105–165,
   Definitions 2.1 and 2.4 and §2.2.
 -/
 
@@ -71,14 +80,15 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] (F : Cᵒᵖ ⥤ C) (η : 𝟭 C ⟶ F.rightOp ⋙ F)
 
-/-- A *symmetric space* for the duality `F` with double-dual map `η`: an object `X` with an
-isomorphism `φ : X ≅ F X`, the form, which is symmetric, `F(φ) ∘ η_X = φ`. -/
+/-- A _symmetric space_ for the duality {lean}`F` with double-dual map {lean}`η`: an object $`X`
+with an isomorphism $`\varphi : X \cong F X`, the form, which is symmetric,
+$`F(\varphi) \circ \eta_X = \varphi`. -/
 structure SymmetricSpace where
   /-- The underlying object. -/
   carrier : C
   /-- The form, an isomorphism from the underlying object to its dual. -/
   form : carrier ≅ F.obj (op carrier)
-  /-- The form is symmetric: `F(φ) ∘ η_X = φ`. -/
+  /-- The form is symmetric: $`F(\varphi) \circ \eta_X = \varphi`. -/
   app_comp_map_form : η.app carrier ≫ F.map form.hom.op = form.hom
 
 namespace SymmetricSpace
@@ -96,12 +106,13 @@ theorem mk_eq_mk_iff {X : C} {φ ψ : X ≅ F.obj (op X)} {hφ : η.app X ≫ F.
   · obtain rfl := Iso.ext h
     rfl
 
-/-- A *form-preserving map* `f : X ⟶ Y` of symmetric spaces: `φ_X = F(f) ∘ φ_Y ∘ f`. -/
+/-- A _form-preserving map_ $`f : X \longrightarrow Y` of symmetric spaces:
+$`\varphi_X = F(f) \circ \varphi_Y \circ f`. -/
 @[ext]
 structure Hom (V W : SymmetricSpace F η) where
   /-- The underlying morphism. -/
   hom : V.carrier ⟶ W.carrier
-  /-- The map preserves the forms: `φ_X = F(f) ∘ φ_Y ∘ f`. -/
+  /-- The map preserves the forms: $`\varphi_X = F(f) \circ \varphi_Y \circ f`. -/
   hom_comp_form_comp_map : hom ≫ W.form.hom ≫ F.map hom.op = V.form.hom
 
 attribute [reassoc (attr := simp)] Hom.hom_comp_form_comp_map
@@ -163,7 +174,7 @@ section Neg
 
 variable [Preadditive C] [F.Additive]
 
-/-- The negative `(X, -φ)` of a symmetric space `(X, φ)`. -/
+/-- The negative $`(X, -\varphi)` of a symmetric space $`(X, \varphi)`. -/
 instance instNeg : Neg (SymmetricSpace F η) where
   neg V :=
     { carrier := V.carrier
@@ -254,10 +265,10 @@ private theorem desc_comp_map_inr {X Y : C} (φ : X ⟶ F.obj (op X)) (ψ : Y �
       biprod.snd ≫ ψ := by
   ext <;> simp [← Functor.map_comp, ← op_comp]
 
-/-- The orthogonal sum of two symmetric spaces: the form on `X ⊞ Y` is the diagonal sum of the
-forms of `X` and `Y`.
+/-- The orthogonal sum of two symmetric spaces: the form on $`X \oplus Y` is the diagonal sum of the
+forms of $`X` and $`Y`.
 
-It is reducible so that its underlying object is `X ⊞ Y` when typing the biproduct maps. -/
+It is reducible so that its underlying object is $`X \oplus Y` when typing the biproduct maps. -/
 noncomputable abbrev orthogonalSum (V W : SymmetricSpace F η) : SymmetricSpace F η where
   carrier := V.carrier ⊞ W.carrier
   form :=
@@ -443,26 +454,26 @@ section Hyperbolic
 
 variable [Preadditive C] [HasBinaryBiproducts C] [F.Additive] {ε : 𝟭 C ≅ F.rightOp ⋙ F}
 
-/-- Restricted to `X` in the second variable, the hyperbolic form on `X ⊞ F X` is the projection
-to `F X`. -/
+/-- Restricted to {lean}`X` in the second variable, the hyperbolic form on $`X \oplus F(X)` is the
+projection to $`F(X)`. -/
 private theorem hyperbolic_desc_comp_map_inl (X : C) :
     biprod.desc (X := X) (Y := F.obj (op X)) (ε.hom.app X ≫ F.map biprod.snd.op)
       (F.map biprod.fst.op) ≫ F.map biprod.inl.op = biprod.snd := by
   ext <;> simp [← Functor.map_comp, ← op_comp]
 
-/-- Restricted to `F X` in the second variable, the hyperbolic form on `X ⊞ F X` is the
-projection to `X` followed by the double-dual map. -/
+/-- Restricted to $`F(X)` in the second variable, the hyperbolic form on $`X \oplus F(X)` is the
+projection to {lean}`X` followed by the double-dual map. -/
 private theorem hyperbolic_desc_comp_map_inr (X : C) :
     biprod.desc (X := X) (Y := F.obj (op X)) (ε.hom.app X ≫ F.map biprod.snd.op)
       (F.map biprod.fst.op) ≫ F.map biprod.inr.op = biprod.fst ≫ ε.hom.app X := by
   ext <;> simp [← Functor.map_comp, ← op_comp]
 
-/-- The hyperbolic space of an object `X` for a strong duality: the object `X ⊞ F X` with the
-form pairing `X` with `F X` by evaluation, `(x, ξ) ↦ ((x', ξ') ↦ ξ'(x) + ξ(x'))` for modules.
-Both `X` and `F X` are totally isotropic. Symmetry of the form is the triangle identity of the
-duality.
+/-- The hyperbolic space of an object {lean}`X` for a strong duality: the object $`X \oplus F(X)`
+with the form pairing {lean}`X` with $`F(X)` by evaluation,
+$`(x, \xi) \mapsto ((x', \xi') \mapsto \xi'(x) + \xi(x'))` for modules. Both {lean}`X` and $`F(X)`
+are totally isotropic. Symmetry of the form is the triangle identity of the duality.
 
-It is reducible so that its underlying object is `X ⊞ F X` when typing the biproduct maps. -/
+It is reducible so that its underlying object is $`X \oplus F(X)` when typing the biproduct maps. -/
 noncomputable abbrev hyperbolic (hε : F.IsInvolutiveDual ε) (X : C) : SymmetricSpace F ε.hom where
   carrier := X ⊞ F.obj (op X)
   form :=
@@ -485,34 +496,35 @@ variable (hε : F.IsInvolutiveDual ε) (X : C)
 theorem hyperbolic_carrier : (hyperbolic hε X).carrier = (X ⊞ F.obj (op X)) :=
   (rfl)
 
-/-- On `X`, the hyperbolic form is the double-dual map followed by restriction to `F X`. -/
+/-- On {lean}`X`, the hyperbolic form is the double-dual map followed by restriction to $`F(X)`. -/
 @[reassoc]
 theorem inl_hyperbolic_form_hom :
     biprod.inl ≫ (hyperbolic hε X).form.hom = ε.hom.app X ≫ F.map biprod.snd.op :=
   biprod.inl_desc _ _
 
-/-- On `F X`, the hyperbolic form is restriction to `X`. -/
+/-- On $`F(X)`, the hyperbolic form is restriction to {lean}`X`. -/
 @[reassoc]
 theorem inr_hyperbolic_form_hom :
     biprod.inr ≫ (hyperbolic hε X).form.hom = F.map biprod.fst.op :=
   biprod.inr_desc _ _
 
-/-- Pairing with `X` only sees the `F X` coordinate. In particular `X` is totally isotropic:
-the form vanishes on `X × X`. -/
+/-- Pairing with {lean}`X` only sees the $`F(X)` coordinate. In particular {lean}`X` is totally
+isotropic: the form vanishes on $`X \times X`. -/
 @[reassoc (attr := simp)]
 theorem hyperbolic_form_hom_map_inl :
     (hyperbolic hε X).form.hom ≫ F.map biprod.inl.op = biprod.snd :=
   hyperbolic_desc_comp_map_inl X
 
-/-- Pairing with `F X` only sees the `X` coordinate, through the double-dual map. In particular
-`F X` is totally isotropic. -/
+/-- Pairing with $`F(X)` only sees the {lean}`X` coordinate, through the double-dual map. In
+particular $`F(X)` is totally isotropic. -/
 @[reassoc (attr := simp)]
 theorem hyperbolic_form_hom_map_inr :
     (hyperbolic hε X).form.hom ≫ F.map biprod.inr.op = biprod.fst ≫ ε.hom.app X :=
   hyperbolic_desc_comp_map_inr X
 
 variable {X} in
-/-- An isomorphism `e : X ≅ Y` induces the isometry `e ⊞ F(e⁻¹)` of hyperbolic spaces. -/
+/-- An isomorphism $`e : X \cong Y` induces the isometry $`e \oplus F(e^{-1})` of hyperbolic spaces.
+-/
 noncomputable def hyperbolicIso {Y : C} (e : X ≅ Y) : hyperbolic hε X ≅ hyperbolic hε Y :=
   isoMk (biprod.mapIso e (F.mapIso e.symm.op)) (by
     -- On `X`, naturality of the double-dual map moves `e` past it, where it cancels against

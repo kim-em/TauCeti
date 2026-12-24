@@ -9,23 +9,32 @@ public import TauCeti.CategoryTheory.Monoidal.Center.Basic
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.CategoryTheory.Monoidal.CommMon_
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutative algebra of a right adjoint to the centre forgetful functor
 
-For any right adjoint `R` of `Center.forget C`, the lax monoidal structure
-supplied by the adjunction makes `R.obj (𝟙_ C)` a commutative monoid object.
-The multiplication is the adjunction transpose of the two counits followed by
-the left unitor. The commutativity theorem gives the bundled algebra
-`rightAdjointCommMon`; its `_X`, `_mon`, `_one` and `_mul` lemmas identify the carrier,
-monoid structure, unit and multiplication.
+For any right adjoint $`R` of the forgetful functor
+{name (full := CategoryTheory.Center.forget)}`Center.forget` from the centre of $`C`, the lax
+monoidal structure supplied by the adjunction makes $`R(\mathbb{1}_C)` a commutative monoid
+object. The multiplication is the adjunction transpose of the two counits followed by the left
+unitor. The commutativity theorem gives the bundled algebra
+{forward (full := CategoryTheory.Center.rightAdjointCommMon)}`rightAdjointCommMon`; the lemmas
+{forward (full := CategoryTheory.Center.rightAdjointCommMon_X)}`rightAdjointCommMon_X`,
+{forward (full := CategoryTheory.Center.rightAdjointCommMon_mon)}`rightAdjointCommMon_mon`,
+{forward (full := CategoryTheory.Center.rightAdjointCommMon_one)}`rightAdjointCommMon_one` and
+{forward (full := CategoryTheory.Center.rightAdjointCommMon_mul)}`rightAdjointCommMon_mul`
+identify the carrier, monoid structure, unit and multiplication.
 
-`rightAdjointCommMon_mon` makes `Functor.toRightModOfUnit` from
-`TauCeti/CategoryTheory/Monoidal/Functor/RightMod.lean` usable over this algebra.
+{forward (full := CategoryTheory.Center.rightAdjointCommMon_mon)}`rightAdjointCommMon_mon` makes
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Functor.RightMod")}`CategoryTheory.Functor.toRightModOfUnit`
+from {module -checked}`TauCeti.CategoryTheory.Monoidal.Functor.RightMod` usable over this algebra.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor Categories_,
   Mathematical Surveys and Monographs 205, American Mathematical Society, 2015.
   §8.8, Proposition 8.8.8: the right adjoint of a central functor sends the unit to a
   canonical commutative algebra. Its proof refers to Example 7.9.10 for the algebra structure.

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Linear.ShiftClosure.Functor
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous coefficients as shifted natural transformations
 
 Suppose the full morphism modules of a graded category are linear over a semiring
-`A` with homogeneous coefficient submodules. A homogeneous coefficient `a` of degree `d` gives
-a natural transformation from the identity of the formal shift closure to its native shift by `d`.
-Its component is the map `X → X{-d}` with underlying morphism `a • 𝟙 X`.
+$`A` with homogeneous coefficient submodules. A homogeneous coefficient $`a` of degree $`d` gives
+a natural transformation from the identity of the formal shift closure to its native shift by $`d`.
+Its component is the map $`X \to X\{-d\}` with underlying morphism $`a \cdot 𝟙 X`.
 
-`coefficientAction` is linear on each coefficient piece. Its components multiply by
-native shifted composition, commute with all homogeneous morphisms without signs,
-and commute with shifts and linear graded functors. Thus passage to degree-zero
-morphisms with formal shifts retains coefficients of nonzero degree.
+{forward (full := TauCeti.GradedShiftClosure.coefficientAction)}`coefficientAction` is linear on
+each coefficient piece. Its components multiply by native shifted composition, commute with all
+homogeneous morphisms without signs, and commute with shifts and linear graded functors. Thus
+passage to degree-zero morphisms with formal shifts retains coefficients of nonzero degree.
 
 This is the unsigned internal grading convention: the centrality formula has no
 Koszul sign, even for odd coefficients and odd morphisms.
@@ -39,8 +42,8 @@ variable {k : Type w} [CommRing k] {A : Type wA} [Semiring A] [Module k A]
   [∀ X Y : C, IsScalarTower k A (X ⟶ Y)]
   [∀ X Y : C, SetLike.GradedSMul 𝒜 (G.hom X Y).piece]
 
-/-- A homogeneous coefficient acts naturally as a map into the opposite internal shift.
-The degree-`d` piece acts by maps `X → X{-d}`, or `X → X⟦d⟧` in native notation. -/
+/-- A homogeneous coefficient acts naturally as a map into the opposite internal shift. The
+degree-{lean}`d` piece acts by maps $`X \to X\{-d\}`, or $`X \to X[\![d]\!]` in native notation. -/
 def coefficientAction (d : ℤ) :
     𝒜 d →ₗ[k] (𝟭 (GradedShiftClosure G) ⟶
       CategoryTheory.shiftFunctor (GradedShiftClosure G) d) where
@@ -120,7 +123,7 @@ variable [SetLike.GradedMonoid 𝒜]
   simp
 
 /-- Multiplication of homogeneous coefficients is native shifted composition.
-The comparison in `ShiftedHom.comp` accounts for addition of the shifts. -/
+The comparison in {name}`ShiftedHom.comp` accounts for addition of the shifts. -/
 theorem coefficientAction_mul_app {d e : ℤ} (a : 𝒜 d) (b : 𝒜 e)
     (X : GradedShiftClosure G) :
     (coefficientAction G 𝒜 (d + e)

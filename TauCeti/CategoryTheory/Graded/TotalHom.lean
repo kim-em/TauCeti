@@ -9,67 +9,76 @@ public import TauCeti.CategoryTheory.Graded.Basic
 public import TauCeti.Algebra.Module.GradedModule.DirectSum
 public import TauCeti.Algebra.Module.GradedModule.Multilinear.Basic
 public import Mathlib.LinearAlgebra.Multilinear.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total module of morphisms of a graded linear quiver
 
-The **total module** of a graded linear quiver is the external direct sum
-`⨁ (X, Y), Hom(X, Y)` of all of its hom modules, graded degreewise.  Operations on composable
-strings of morphisms are conveniently encoded as multilinear operations on the total module
-which respect the decomposition into hom modules: a string `aₙ, …, a₁` with
-`aᵢ : Xᵢ₋₁ ⟶ Xᵢ` is sent to a morphism `X₀ ⟶ Xₙ`, and a string that is not composable is sent
-to zero.  This is the predicate `TauCeti.GradedLinearQuiver.IsPathCompatible` along the identity
-of objects.  Along a map of objects `φ : C → C'`, the same predicate describes operations from the
-total module of `C` to that of `C'` sending a composable string to a morphism `φ X₀ ⟶ φ Xₙ`, such
-as the components of an `A∞` functor with object map `φ`.  It lets the
-structure on a many-object quiver be stated as structure on a single graded module, the
-many-object analogue of an algebra over the product of copies of the ground ring indexed by the
-objects.
+The *total module* of a graded linear quiver is the external direct sum
+$`\bigoplus (X, Y), \operatorname{Hom}(X, Y)` of all of its hom modules, graded degreewise.
+Operations on composable strings of morphisms are conveniently encoded as multilinear operations on
+the total module which respect the decomposition into hom modules: a string $`a_n, \ldots, a_1` with
+$`a_i : X_{i-1} \longrightarrow X_i` is sent to a morphism $`X_0 \longrightarrow X_n`, and a string
+that is not composable is sent to zero. This is the predicate
+{forward}`TauCeti.GradedLinearQuiver.IsPathCompatible` along the identity of objects. Along a map of
+objects $`\varphi : C \to C'`, the same predicate describes operations from the total module of $`C`
+to that of $`C'` sending a composable string to a morphism
+$`\varphi X_0 \longrightarrow \varphi X_n`, such as the components of an $`A_\infty` functor with
+object map $`\varphi`. It lets the structure on a many-object quiver be stated as structure on a
+single graded module, the many-object analogue of an algebra over the product of copies of the
+ground ring indexed by the objects.
 
 The total module, its grading, the inclusion and projection maps, and their Koszul-twist
 compatibilities work over any ring. The multilinear operations use commutative scalars.
 
-The inclusion and projection of a single hom module are `homInclusion` and `homProjection`.
-They are `DirectSum.lof` and `DirectSum.component`; `homInclusion` is defined with classical
+The inclusion and projection of a single hom module are
+{forward (full := TauCeti.GradedLinearQuiver.homInclusion)}`homInclusion` and
+{forward (full := TauCeti.GradedLinearQuiver.homProjection)}`homProjection`. They are
+{name}`DirectSum.lof` and {name}`DirectSum.component`;
+{forward (full := TauCeti.GradedLinearQuiver.homInclusion)}`homInclusion` is defined with classical
 decidable equality on objects, so that no decidability assumption on the objects enters the
 statements that use it.
 
 ## Main definitions
 
-* `TauCeti.GradedLinearQuiver.TotalHom`: the direct sum of all hom modules.
-* `TauCeti.GradedLinearQuiver.totalGrading`: its degreewise grading.
-* `TauCeti.GradedLinearQuiver.homInclusion` and `TauCeti.GradedLinearQuiver.homProjection`: the
-  inclusion and projection of the hom module of a pair of objects.
-* `TauCeti.GradedLinearQuiver.IsPathCompatible`: a multilinear operation between total modules
-  sending composable strings to the hom module between the images of their endpoints along a map
-  of objects, and other strings to zero.
+* {forward}`TauCeti.GradedLinearQuiver.TotalHom`: the direct sum of all hom modules.
+* {forward}`TauCeti.GradedLinearQuiver.totalGrading`: its degreewise grading.
+* {forward}`TauCeti.GradedLinearQuiver.homInclusion` and
+  {forward}`TauCeti.GradedLinearQuiver.homProjection`: the inclusion and projection of the hom
+  module of a pair of objects.
+* {forward}`TauCeti.GradedLinearQuiver.IsPathCompatible`: a multilinear operation between total
+  modules sending composable strings to the hom module between the images of their endpoints along a
+  map of objects, and other strings to zero.
 
 ## Main results
 
-* `TauCeti.GradedLinearQuiver.mem_totalGrading_piece_iff`: an element of the total module has
-  degree `n` exactly when each of its components has.
-* `TauCeti.GradedLinearQuiver.totalHom_induction`,
-  `TauCeti.GradedLinearQuiver.totalHom_induction_homProjection` and
-  `TauCeti.GradedLinearQuiver.totalGrading_piece_induction`: induction on the total module, on the
-  components of a single element, and on the elements of a given degree, from the hom modules.
-* `TauCeti.GradedLinearQuiver.totalHom_linearMap_ext`: linear maps out of the total module agree
-  when they agree on every hom module.
-* `TauCeti.GradedLinearQuiver.homInclusion_homProjection_of_mem_range`: an element of the image
-  of a hom module is recovered from its component there.
-* `TauCeti.GradedLinearQuiver.multilinearMap_apply_mem_of_mem_totalGrading_piece`: on elements of
-  given degrees, a multilinear map out of the total module takes values in a submodule when it
-  does so on morphisms of those degrees, each in a single hom module.
-* `TauCeti.GradedLinearQuiver.multilinearMap_apply_mem`: a multilinear map of positive arity out
-  of the total module takes values in a submodule when it does so on composable strings and
-  vanishes on the other strings.
-* `TauCeti.GradedLinearQuiver.IsPathCompatible.ext`: a path-compatible operation of positive arity
-  is determined by its values on composable strings.
-* `TauCeti.GradedLinearQuiver.isPathCompatible_of_homogeneous`: path compatibility can be tested
-  on homogeneous morphisms.
+* {forward}`TauCeti.GradedLinearQuiver.mem_totalGrading_piece_iff`: an element of the total module
+  has degree $`n` exactly when each of its components has.
+* {forward}`TauCeti.GradedLinearQuiver.totalHom_induction`,
+  {forward}`TauCeti.GradedLinearQuiver.totalHom_induction_homProjection` and
+  {forward}`TauCeti.GradedLinearQuiver.totalGrading_piece_induction`: induction on the total module,
+  on the components of a single element, and on the elements of a given degree, from the hom
+  modules.
+* {forward}`TauCeti.GradedLinearQuiver.totalHom_linearMap_ext`: linear maps out of the total module
+  agree when they agree on every hom module.
+* {forward}`TauCeti.GradedLinearQuiver.homInclusion_homProjection_of_mem_range`: an element of the
+  image of a hom module is recovered from its component there.
+* {forward}`TauCeti.GradedLinearQuiver.multilinearMap_apply_mem_of_mem_totalGrading_piece`: on
+  elements of given degrees, a multilinear map out of the total module takes values in a submodule
+  when it does so on morphisms of those degrees, each in a single hom module.
+* {forward}`TauCeti.GradedLinearQuiver.multilinearMap_apply_mem`: a multilinear map of positive
+  arity out of the total module takes values in a submodule when it does so on composable strings
+  and vanishes on the other strings.
+* {forward}`TauCeti.GradedLinearQuiver.IsPathCompatible.ext`: a path-compatible operation of
+  positive arity is determined by its values on composable strings.
+* {forward}`TauCeti.GradedLinearQuiver.isPathCompatible_of_homogeneous`: path compatibility can be
+  tested on homogeneous morphisms.
 
 ## References
 
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 7.1.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 7.1.
 -/
 
 public section
@@ -84,24 +93,24 @@ section Ring
 
 variable (R : Type w) [Ring R] (C : Type u) [GradedLinearQuiver.{u, v, w} R C]
 
-/-- The **total module of morphisms** of a graded linear quiver: the external direct sum of the
+/-- The *total module of morphisms* of a graded linear quiver: the external direct sum of the
 hom modules of all ordered pairs of objects. -/
 abbrev TotalHom : Type (max u v) :=
   ⨁ p : C × C, homModule (R := R) p.1 p.2
 
-/-- The grading of the total module of morphisms: an element has degree `n` when each of its
-components has degree `n`. -/
+/-- The grading of the total module of morphisms: an element has degree $`n` when each of its
+components has degree $`n`. -/
 noncomputable def totalGrading : InternalGrading R (TotalHom R C) ℤ :=
   InternalGrading.directSum fun p : C × C ↦ grading (R := R) p.1 p.2
 
 variable {R C}
 
-/-- The inclusion of the morphisms `X ⟶ Y` into the total module of morphisms. -/
+/-- The inclusion of the morphisms $`X \longrightarrow Y` into the total module of morphisms. -/
 noncomputable def homInclusion (X Y : C) : homModule (R := R) X Y →ₗ[R] TotalHom R C :=
   letI := Classical.decEq C
   DirectSum.lof R (C × C) (fun p ↦ homModule (R := R) p.1 p.2) (X, Y)
 
-/-- The projection of the total module of morphisms onto the morphisms `X ⟶ Y`. -/
+/-- The projection of the total module of morphisms onto the morphisms $`X \longrightarrow Y`. -/
 noncomputable def homProjection (X Y : C) : TotalHom R C →ₗ[R] homModule (R := R) X Y :=
   DirectSum.component R (C × C) (fun p ↦ homModule (R := R) p.1 p.2) (X, Y)
 
@@ -134,8 +143,8 @@ theorem homInclusion_injective (X Y : C) :
     Function.Injective (homInclusion (R := R) X Y) :=
   Function.LeftInverse.injective (homProjection_homInclusion X Y)
 
-/-- The projection onto the morphisms `X ⟶ Y` evaluates an element of the direct sum at
-`(X, Y)`. -/
+/-- The projection onto the morphisms $`X \longrightarrow Y` evaluates an element of the direct sum
+at $`(X, Y)`. -/
 theorem homProjection_apply (X Y : C) (x : TotalHom R C) : homProjection X Y x = x (X, Y) :=
   (rfl)
 
@@ -144,7 +153,7 @@ theorem totalHom_ext {x y : TotalHom R C}
     (h : ∀ X Y : C, homProjection X Y x = homProjection X Y y) : x = y :=
   DirectSum.ext_component R fun p ↦ h p.1 p.2
 
-/-- **Induction on the total module of morphisms**: a property closed under sums and holding on
+/-- *Induction on the total module of morphisms*: a property closed under sums and holding on
 every hom module holds everywhere. -/
 @[elab_as_elim]
 theorem totalHom_induction {P : TotalHom R C → Prop} (zero : P 0)
@@ -159,7 +168,7 @@ theorem totalHom_induction {P : TotalHom R C → Prop} (zero : P 0)
     have h := homInclusion a.1 a.2 f
     rwa [homInclusion_eq_lof, DirectSum.lof_eq_of] at h
 
-/-- **Componentwise induction on the total module of morphisms**: a property closed under sums
+/-- *Componentwise induction on the total module of morphisms*: a property closed under sums
 holds on an element once it holds on the inclusion of each of its components. -/
 theorem totalHom_induction_homProjection {P : TotalHom R C → Prop} (zero : P 0)
     (add : ∀ x y, P x → P y → P (x + y)) (x : TotalHom R C)
@@ -179,30 +188,31 @@ theorem totalHom_linearMap_ext {M : Type*} [AddCommMonoid M] [Module R M]
     f = g :=
   LinearMap.ext fun x ↦ totalHom_induction (by simp) (fun x y hx hy ↦ by simp [hx, hy]) h x
 
-/-- An element of the image of the morphisms `X ⟶ Y` is the inclusion of its component there. -/
+/-- An element of the image of the morphisms $`X \longrightarrow Y` is the inclusion of its
+component there. -/
 theorem homInclusion_homProjection_of_mem_range {X Y : C} {x : TotalHom R C}
     (hx : x ∈ LinearMap.range (homInclusion (R := R) X Y)) :
     homInclusion X Y (homProjection X Y x) = x := by
   obtain ⟨f, rfl⟩ := hx
   rw [homProjection_homInclusion]
 
-/-- An element of the total module of morphisms has degree `n` exactly when each of its
-components has degree `n`. -/
+/-- An element of the total module of morphisms has degree {lean}`n` exactly when each of its
+components has degree {lean}`n`. -/
 theorem mem_totalGrading_piece_iff (n : ℤ) (x : TotalHom R C) :
     x ∈ (totalGrading R C).piece n ↔
       ∀ X Y : C, homProjection X Y x ∈ (grading (R := R) X Y).piece n := by
   rw [totalGrading, InternalGrading.directSum_piece, InternalGrading.mem_directSumPiece_iff]
   exact ⟨fun h X Y ↦ h (X, Y), fun h p ↦ h p.1 p.2⟩
 
-/-- The component of an element of degree `n` of the total module has degree `n`. -/
+/-- The component of an element of degree {lean}`n` of the total module has degree {lean}`n`. -/
 theorem homProjection_mem_piece {n : ℤ} {x : TotalHom R C}
     (hx : x ∈ (totalGrading R C).piece n) (X Y : C) :
     homProjection X Y x ∈ (grading (R := R) X Y).piece n :=
   (mem_totalGrading_piece_iff n x).1 hx X Y
 
-/-- **Induction on the elements of degree `n` of the total module**: a property closed under sums
-and holding on the morphisms of degree `n` of every hom module holds on every element of degree
-`n`. -/
+/-- *Induction on the elements of degree {lean}`n` of the total module*: a property closed under
+sums and holding on the morphisms of degree {lean}`n` of every hom module holds on every element of
+degree {lean}`n`. -/
 theorem totalGrading_piece_induction {n : ℤ} {P : TotalHom R C → Prop} (zero : P 0)
     (add : ∀ x y, P x → P y → P (x + y))
     (homInclusion : ∀ X Y (f : homModule (R := R) X Y),
@@ -214,7 +224,8 @@ theorem totalGrading_piece_induction {n : ℤ} {P : TotalHom R C → Prop} (zero
   have h := homInclusion a.1 a.2 _ (homProjection_mem_piece hx a.1 a.2)
   rwa [homProjection_apply, homInclusion_eq_lof, DirectSum.lof_eq_of] at h
 
-/-- An included morphism has degree `n` in the total module exactly when it has degree `n`. -/
+/-- An included morphism has degree {lean}`n` in the total module exactly when it has degree
+{lean}`n`. -/
 @[simp]
 theorem homInclusion_mem_totalGrading_piece_iff {X Y : C} (n : ℤ) (f : homModule (R := R) X Y) :
     homInclusion X Y f ∈ (totalGrading R C).piece n ↔ f ∈ (grading (R := R) X Y).piece n := by
@@ -257,10 +268,10 @@ section CommRing
 
 variable {R : Type w} [CommRing R] {C : Type u} [GradedLinearQuiver.{u, v, w} R C]
 
-/-- **Multilinear maps on homogeneous elements are controlled by homogeneous morphisms.** A
-multilinear map out of the total module of morphisms sends every tuple of elements of degrees `d`
-into a submodule `S` as soon as it does so on every tuple of morphisms of degrees `d`, each lying
-in a single hom module. -/
+/-- *Multilinear maps on homogeneous elements are controlled by homogeneous morphisms.* A
+multilinear map out of the total module of morphisms sends every tuple of elements of degrees
+{lean}`d` into a submodule {lean}`S` as soon as it does so on every tuple of morphisms of degrees
+{lean}`d`, each lying in a single hom module. -/
 theorem multilinearMap_apply_mem_of_mem_totalGrading_piece {M : Type*} [AddCommMonoid M]
     [Module R M] {n : ℕ} {f : MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ TotalHom R C) M}
     {S : Submodule R M} {d : Fin n → ℤ}
@@ -277,20 +288,22 @@ theorem multilinearMap_apply_mem_of_mem_totalGrading_piece {M : Type*} [AddCommM
   exact Submodule.sum_mem _ fun p _ ↦
     h (fun i ↦ (p i).1) (fun i ↦ (p i).2) _ fun i ↦ homProjection_mem_piece (hy i) _ _
 
-/-- A multilinear operation from the total module of morphisms of `C` to that of `C'` is
-**path-compatible along** a map of objects `φ : C → C'` when it is an operation on composable
-strings of morphisms.  Inputs are ordered `aₙ, …, a₁` with `aᵢ : Xᵢ₋₁ ⟶ Xᵢ`, as for
-`TauCeti.GradedLinearQuiver.PathOperation`: the `i`-th input of a string `X : Fin (n + 1) → C`
-runs from `X (n - 1 - i)` to `X (n - i)`.  A path-compatible operation sends such a composable
-string to a morphism `φ X₀ ⟶ φ Xₙ`, and sends every string of morphisms which is not composable
-to zero.
+/-- A multilinear operation from the total module of morphisms of {lean}`C` to that of {lean}`C'` is
+*path-compatible along* a map of objects $`\varphi : C \to C'` when it is an operation on composable
+strings of morphisms. Inputs are ordered $`a_n, \ldots, a_1` with
+$`a_i : X_{i-1} \longrightarrow X_i`, as for
+{name (scope := "TauCeti.CategoryTheory.Graded.Multilinear.Basic")}`TauCeti.GradedLinearQuiver.PathOperation`:
+the $`i`-th input of a string $`X` of type {lean}`Fin (n + 1) → C` runs from $`X(n - 1 - i)` to
+$`X(n - i)`. A path-compatible operation sends such a composable string to a morphism
+$`\varphi X_0 \longrightarrow \varphi X_n`, and sends every string of morphisms which is not
+composable to zero.
 
-The operations of an `A∞` category on `C` are the path-compatible operations along `id`, and the
-components of an `A∞` functor are path-compatible along its object map.  Since a multilinear map on
-a direct sum is determined by its values on the summands, a path-compatible operation of positive
-arity is determined by its values on composable strings (`IsPathCompatible.ext`).  In arity zero
-there may be no composable string to constrain the operation: when `C` is empty, every nullary
-operation is path-compatible. -/
+The operations of an $`A_\infty` category on {lean}`C` are the path-compatible operations along
+{name}`id`, and the components of an $`A_\infty` functor are path-compatible along its object map.
+Since a multilinear map on a direct sum is determined by its values on the summands, a
+path-compatible operation of positive arity is determined by its values on composable strings
+({forward}`IsPathCompatible.ext`). In arity zero there may be no composable string to constrain the
+operation: when {lean}`C` is empty, every nullary operation is path-compatible. -/
 structure IsPathCompatible {C' : Type u'} [GradedLinearQuiver.{u', v', w} R C'] (φ : C → C')
     {n : ℕ} (f : MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ TotalHom R C) (TotalHom R
         C')) : Prop where
@@ -300,8 +313,8 @@ structure IsPathCompatible {C' : Type u'} [GradedLinearQuiver.{u', v', w} R C'] 
       (x : ∀ i : Fin n, homModule (R := R) (X i.rev.castSucc) (X i.rev.succ)) :
     f (fun i ↦ homInclusion _ _ (x i)) ∈
       LinearMap.range (homInclusion (R := R) (φ (X 0)) (φ (X (Fin.last n))))
-  /-- A string in which the target of the `j`-th morphism is not the source of the `i`-th, for
-  `j = i + 1`, is sent to zero. -/
+  /-- A string in which the target of the {lean}`j`-th morphism is not the source of the
+  {lean}`i`-th, for $`j = i + 1`, is sent to zero. -/
   eq_zero_of_ne (s t : Fin n → C) (x : ∀ i, homModule (R := R) (s i) (t i)) (i j : Fin n)
       (hij : (j : ℕ) = i + 1) (hne : t j ≠ s i) :
     f (fun k ↦ homInclusion (s k) (t k) (x k)) = 0
@@ -355,10 +368,10 @@ private theorem exists_eq_of_chain {n : ℕ} (s t : Fin (n + 1) → C)
   | zero => simp
   | succ j => simp [Fin.rev_succ, Fin.succ_castSucc, -Fin.castSucc_succ, hst]
 
-/-- **Multilinear maps on the total module are controlled by strings of morphisms.** A
-multilinear map of positive arity out of the total module of morphisms takes values in a
-submodule `S` as soon as it sends every composable string into `S` and every string which is not
-composable to zero. -/
+/-- *Multilinear maps on the total module are controlled by strings of morphisms.* A multilinear map
+of positive arity out of the total module of morphisms takes values in a submodule {lean}`S` as soon
+as it sends every composable string into {lean}`S` and every string which is not composable to zero.
+-/
 theorem multilinearMap_apply_mem {M : Type*} [AddCommGroup M] [Module R M] {n : ℕ}
     {f : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ TotalHom R C) M} {S : Submodule R M}
     (h : ∀ (X : Fin (n + 2) → C)
@@ -384,9 +397,9 @@ theorem multilinearMap_apply_mem {M : Type*} [AddCommGroup M] [Module R M] {n : 
     rw [h₀ s t x j.castSucc j.succ (by simp) hj]
     exact zero_mem S
 
-/-- **Path-compatible operations are determined by their values on composable strings.**  The
+/-- *Path-compatible operations are determined by their values on composable strings.*  The
 arity is positive: an operation of arity zero is a single element, which no composable string
-constrains when `C` has no objects. -/
+constrains when {lean}`C` has no objects. -/
 theorem IsPathCompatible.ext {C' : Type u'} [GradedLinearQuiver.{u', v', w} R C'] {φ : C → C'}
     {n : ℕ} {f g : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ TotalHom R C) (TotalHom R
         C')}
@@ -399,11 +412,11 @@ theorem IsPathCompatible.ext {C' : Type u'} [GradedLinearQuiver.{u', v', w} R C'
     multilinearMap_apply_mem (f := f - g) (fun X x ↦ by simp [h X x]) (fun s t x i j hij hne ↦ ?_) y
   simp [hf.eq_zero_of_ne s t x i j hij hne, hg.eq_zero_of_ne s t x i j hij hne]
 
-/-- A path-compatible operation along `φ` sends a string of morphisms in which the target of each
-morphism is the source of the one before it to a morphism from the image `φ a` of the source `a`
-of its last morphism to the image `φ b` of the target `b` of its first.  This is
-`IsPathCompatible.mem_range_homInclusion` for a string presented by the sources and targets of its
-morphisms rather than by its objects. -/
+/-- A path-compatible operation along {lean}`φ` sends a string of morphisms in which the target of
+each morphism is the source of the one before it to a morphism from the image {lean}`φ a` of the
+source {lean}`a` of its last morphism to the image {lean}`φ b` of the target {lean}`b` of its first.
+This is {name}`IsPathCompatible.mem_range_homInclusion` for a string presented by the sources and
+targets of its morphisms rather than by its objects. -/
 theorem IsPathCompatible.mem_range_homInclusion_of_chain {C' : Type u'}
     [GradedLinearQuiver.{u', v', w} R C'] {φ : C → C'} {n : ℕ}
     {f : MultilinearMap (RingHom.id R) (fun _ : Fin (n + 1) ↦ TotalHom R C) (TotalHom R C')}
@@ -418,7 +431,7 @@ theorem IsPathCompatible.mem_range_homInclusion_of_chain {C' : Type u'}
   rw [Fin.rev_last, Fin.castSucc_zero, Fin.rev_zero, Fin.succ_last]
   exact hf.mem_range_homInclusion X x
 
-/-- **Path compatibility can be tested on homogeneous morphisms.** -/
+/-- *Path compatibility can be tested on homogeneous morphisms.* -/
 theorem isPathCompatible_of_homogeneous {C' : Type u'} [GradedLinearQuiver.{u', v', w} R C']
     {φ : C → C'} {n : ℕ} {f : MultilinearMap (RingHom.id R) (fun _ : Fin n ↦ TotalHom R C)
         (TotalHom R C')}

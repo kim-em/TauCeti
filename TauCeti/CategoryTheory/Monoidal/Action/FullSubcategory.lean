@@ -8,41 +8,48 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Action.LinearFunctor
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a monoidal left action to a full subcategory
 
-Let a monoidal category `C` act on the left on a category `D`, and let `P : ObjectProperty D`
-be stable under the action: `P d` implies `P (c ⊙ₗ d)` for every `c : C`. Then the action
-restricts to the full subcategory `P.FullSubcategory`, with the same action on objects and
-morphisms and with structure isomorphisms lifted from `D`. For a group `G`, an action of
-`Discrete G` is a categorical group action, and this restricts it to any invariant full
-subcategory, for instance a full subcategory of modules cut out by a condition that the
-action preserves. Stable properties are closed under `⊓` and `isoClosure`, and the essential
-image of a left-linear functor is stable. If the action functors on a preadditive category `D`
-are additive or `R`-linear, so are the restricted ones.
+Let a monoidal category $`C` act on the left on a category $`D`, and let $`P` an
+{name}`CategoryTheory.ObjectProperty` of $`D` be stable under the action: $`P(d)` implies
+$`P(c \odot_l d)` for every $`c : C`. Then the action restricts to the full subcategory
+{name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P`, with the same action on objects and
+morphisms and with structure isomorphisms lifted from $`D`. For a group $`G`, an action of
+{forward_lean (ns := CategoryTheory.ObjectProperty.IsStableUnderLeftAction)}`Discrete G` is a
+categorical group action, and this restricts it to any invariant full subcategory, for instance a
+full subcategory of modules cut out by a condition that the action preserves. Stable properties are
+closed under $`\sqcap` and {name (full := CategoryTheory.ObjectProperty.isoClosure)}`isoClosure`,
+and the essential image of a left-linear functor is stable. If the action functors on a preadditive
+category $`D` are additive or $`R`-linear, so are the restricted ones.
 
 The comparison functors of full subcategories are then equivariant, in the sense of Mathlib's
-`Functor.LeftLinear`:
+{name (full := CategoryTheory.Functor.LeftLinear)}`Functor.LeftLinear`:
 
-* the inclusion `P.ι : P.FullSubcategory ⥤ D`, with identity lineators;
-* the inclusion `ObjectProperty.ιOfLE h : P.FullSubcategory ⥤ Q.FullSubcategory` for
-  `h : P ≤ Q`, with identity lineators; it compares restricting to `P` directly with
-  restricting first to `Q`;
-* the lift `P.lift F hF` of a (lax, oplax or strong) left-linear functor `F` whose values
-  satisfy `P`, with the lineators of `F` (which need not be identities). In particular the
-  corestriction `F.toEssImage` of a left-linear functor to its essential image is left-linear,
-  again with the lineators of `F`.
+* the inclusion {name}`CategoryTheory.ObjectProperty.ι` of $`P`, a functor from
+  {name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P` to $`D`, with identity lineators;
+* the inclusion {name}`CategoryTheory.ObjectProperty.ιOfLE` $`h`, a functor from
+  {name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P` to that of $`Q` for $`h : P \le Q`,
+  with identity lineators; it compares restricting to $`P` directly with restricting first to $`Q`;
+* the lift {name (full := CategoryTheory.ObjectProperty.lift)}`ObjectProperty.lift` of a (lax,
+  oplax or strong) left-linear functor $`F` whose values satisfy $`P`, with the lineators of $`F`
+  (which need not be identities). In particular the corestriction
+  {name (full := CategoryTheory.Functor.toEssImage)}`Functor.toEssImage` of a left-linear functor
+  $`F` to its essential image is left-linear, again with the lineators of $`F`.
 
 This follows Mathlib's construction of the monoidal structure on a full subcategory
-(`CategoryTheory.ObjectProperty.fullMonoidalSubcategory`).
+({name (scope := "Mathlib.CategoryTheory.Monoidal.Subcategory")}`CategoryTheory.ObjectProperty.fullMonoidalSubcategory`).
 
 ## Main declarations
 
-* `CategoryTheory.ObjectProperty.IsStableUnderLeftAction`: the property `P` is stable under
-  the left action of `C`;
-* `CategoryTheory.ObjectProperty.fullSubcategoryMonoidalLeftAction`: the restricted action of
-  `C` on `P.FullSubcategory`.
+* {forward}`CategoryTheory.ObjectProperty.IsStableUnderLeftAction`: the property $`P` is stable
+  under the left action of $`C`;
+* {forward}`CategoryTheory.ObjectProperty.fullSubcategoryMonoidalLeftAction`: the restricted action
+  of $`C` on {name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P`.
 -/
 
 public section
@@ -55,8 +62,8 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] {D : Type*} [Category* D
   [MonoidalLeftAction C D]
 
 variable (C) in
-/-- A property `P` of objects of `D` is stable under the left action of `C` on `D` if
-`P d` implies `P (c ⊙ₗ d)` for all `c : C` and `d : D`. -/
+/-- A property {lean}`P` of objects of {lean}`D` is stable under the left action of {lean}`C` on
+{lean}`D` if $`P(d)` implies $`P(c \odot_l d)` for all $`c : C` and $`d : D`. -/
 class IsStableUnderLeftAction (P : ObjectProperty D) : Prop where
   prop_actionObj (c : C) (d : D) (hd : P d) : P (c ⊙ₗ d)
 
@@ -87,8 +94,8 @@ instance {E : Type*} [Category* E] [MonoidalLeftAction C E] (F : E ⥤ D) [F.Lef
 
 variable (P : ObjectProperty D) [P.IsStableUnderLeftAction C]
 
-/-- The data of the left action of `C` on a full subcategory `P.FullSubcategory` of objects
-stable under the action, computed in `D`. -/
+/-- The data of the left action of {lean}`C` on a full subcategory {lean}`P.FullSubcategory` of
+objects stable under the action, computed in {lean}`D`. -/
 @[simps]
 instance fullSubcategoryMonoidalLeftActionStruct :
     MonoidalLeftActionStruct C P.FullSubcategory where
@@ -99,8 +106,8 @@ instance fullSubcategoryMonoidalLeftActionStruct :
   actionAssocIso c c' X := P.isoMk (αₗ c c' X.obj)
   actionUnitIso X := P.isoMk (λₗ X.obj)
 
-/-- A left action of `C` on `D` restricts to a left action on the full subcategory of objects
-satisfying a property `P` that is stable under the action. -/
+/-- A left action of {lean}`C` on {lean}`D` restricts to a left action on the full subcategory of
+objects satisfying a property {lean}`P` that is stable under the action. -/
 instance fullSubcategoryMonoidalLeftAction : MonoidalLeftAction C P.FullSubcategory where
   actionHom_def := by intros; ext; exact MonoidalLeftAction.actionHom_def _ _
   actionAssocIso_hom_naturality := by
@@ -126,11 +133,13 @@ section Linear
 
 variable [Preadditive D] (c : C)
 
-/-- If the action of `c` on `D` is additive, so is its restriction to `P.FullSubcategory`. -/
+/-- If the action of {lean}`c` on {lean}`D` is additive, so is its restriction to
+{lean}`P.FullSubcategory`. -/
 instance [(actionLeft D c).Additive] : (actionLeft P.FullSubcategory c).Additive where
   map_add := by intros; ext; exact (actionLeft D c).map_add
 
-/-- If the action of `c` on `D` is `R`-linear, so is its restriction to `P.FullSubcategory`. -/
+/-- If the action of {lean}`c` on {lean}`D` is {lean}`R`-linear, so is its restriction to
+{lean}`P.FullSubcategory`. -/
 instance (R : Type*) [Semiring R] [Linear R D] [(actionLeft D c).Linear R] :
     (actionLeft P.FullSubcategory c).Linear R where
   map_smul _ _ := by ext; exact (actionLeft D c).map_smul _ _
@@ -141,9 +150,9 @@ section ιOfLE
 
 variable {P} {Q : ObjectProperty D} [Q.IsStableUnderLeftAction C] (h : P ≤ Q)
 
-/-- For stable properties `P ≤ Q`, the inclusion `P.FullSubcategory ⥤ Q.FullSubcategory`
-is left-linear with identity lineators: restricting the action to `P` agrees with restricting
-it first to `Q` and then to `P`. -/
+/-- For stable properties $`P \le Q`, the inclusion {lean}`P.FullSubcategory ⥤ Q.FullSubcategory`
+is left-linear with identity lineators: restricting the action to {lean}`P` agrees with restricting
+it first to {lean}`Q` and then to {lean}`P`. -/
 instance leftLinearιOfLE : (ιOfLE h).LeftLinear C where
   μₗ _ _ := 𝟙 _
   δₗ _ _ := 𝟙 _
@@ -159,8 +168,8 @@ section lift
 
 variable {E : Type*} [Category* E] [MonoidalLeftAction C E] (F : E ⥤ D) (hF : ∀ X, P (F.obj X))
 
-/-- The lift through `P.FullSubcategory` of a lax left-linear functor is lax left-linear, with
-the lineators of `F`. -/
+/-- The lift through {lean}`P.FullSubcategory` of a lax left-linear functor is lax left-linear, with
+the lineators of {lean}`F`. -/
 instance laxLeftLinearLift [F.LaxLeftLinear C] : (P.lift F hF).LaxLeftLinear C where
   μₗ c X := homMk (μₗ F c X)
 
@@ -169,8 +178,8 @@ lemma lift_μₗ_hom [F.LaxLeftLinear C] (c : C) (X : E) :
     (μₗ (P.lift F hF) c X).hom = μₗ F c X :=
   rfl
 
-/-- The lift through `P.FullSubcategory` of an oplax left-linear functor is oplax left-linear,
-with the lineators of `F`. -/
+/-- The lift through {lean}`P.FullSubcategory` of an oplax left-linear functor is oplax left-linear,
+with the lineators of {lean}`F`. -/
 instance oplaxLeftLinearLift [F.OplaxLeftLinear C] : (P.lift F hF).OplaxLeftLinear C where
   δₗ c X := homMk (δₗ F c X)
 
@@ -179,8 +188,8 @@ lemma lift_δₗ_hom [F.OplaxLeftLinear C] (c : C) (X : E) :
     (δₗ (P.lift F hF) c X).hom = δₗ F c X :=
   rfl
 
-/-- The lift through `P.FullSubcategory` of a left-linear functor is left-linear, with the
-lineators of `F`. -/
+/-- The lift through {lean}`P.FullSubcategory` of a left-linear functor is left-linear, with the
+lineators of {lean}`F`. -/
 instance leftLinearLift [F.LeftLinear C] : (P.lift F hF).LeftLinear C where
   μₗ_comp_δₗ c X := by ext; exact Functor.LeftLinear.μₗ_comp_δₗ F c X
   δₗ_comp_μₗ c X := by ext; exact Functor.LeftLinear.δₗ_comp_μₗ F c X
@@ -196,8 +205,8 @@ open MonoidalCategory MonoidalLeftAction Functor.LaxLeftLinear Functor.OplaxLeft
 variable {C : Type*} [Category* C] [MonoidalCategory C] {D : Type*} [Category* D]
   [MonoidalLeftAction C D] {E : Type*} [Category* E] [MonoidalLeftAction C E]
 
-/-- The corestriction `F.toEssImage` of a left-linear functor to its essential image is
-left-linear, with the lineators of `F`. -/
+/-- The corestriction {lean}`F.toEssImage` of a left-linear functor to its essential image is
+left-linear, with the lineators of {lean}`F`. -/
 instance leftLinearToEssImage (F : E ⥤ D) [F.LeftLinear C] : F.toEssImage.LeftLinear C :=
   inferInstanceAs ((F.essImage.lift F F.obj_mem_essImage).LeftLinear C)
 

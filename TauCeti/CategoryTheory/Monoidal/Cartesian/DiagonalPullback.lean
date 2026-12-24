@@ -7,24 +7,27 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of the diagonal against doubled coordinates
 
-In a cartesian monoidal category, the triples `(a, a, b)` and `(c, d, d)` in `X ⊗ (X ⊗ X)`
-have a common point exactly when `a = b = c = d`. We express this as a pullback square whose
-apex is `X` and whose two maps out of the apex are the diagonal. This square and its flip
-(`CategoryTheory.IsPullback.flip`) compute the composites of the two zigzag spans built from the
-diagonal span `1 ← X → X ⊗ X` and its reverse.
+In a cartesian monoidal category, the triples $`(a, a, b)` and $`(c, d, d)` in
+$`X \otimes (X \otimes X)` have a common point exactly when $`a = b = c = d`. We express this as a
+pullback square whose apex is $`X` and whose two maps out of the apex are the diagonal. This square
+and its flip ({name}`CategoryTheory.IsPullback.flip`) compute the composites of the two zigzag spans
+built from the diagonal span $`1 \leftarrow X \to X \otimes X` and its reverse.
 
 ## Main results
 
-* `CategoryTheory.CartesianMonoidalCategory.isPullback_diag_diag_snake_left`: the diagonal
-  square for `(a, b) ↦ (a, (a, b))` against `(c, d) ↦ (c, (d, d))` is a pullback.
+* {forward}`CategoryTheory.CartesianMonoidalCategory.isPullback_diag_diag_snake_left`: the diagonal
+  square for $`(a, b) \mapsto (a, (a, b))` against $`(c, d) \mapsto (c, (d, d))` is a pullback.
 
 ## References
 
-* C. Heyer and L. Mann, *6-functor formalisms and smooth representations*,
+* C. Heyer and L. Mann, _6-functor formalisms and smooth representations_,
   arXiv:2410.13038 (2024), Proposition 2.4.1.
 -/
 
@@ -36,9 +39,9 @@ open MonoidalCategory
 
 variable {C : Type*} [Category* C] [CartesianMonoidalCategory C] (X : C)
 
-/-- The square with apex `X`, both maps out of `X` equal to the diagonal, and bottom maps
-`(a, b) ↦ (a, (a, b))` and `(c, d) ↦ (c, (d, d))` is a pullback: a pair of points of `X ⊗ X`
-with `(a, a, b) = (c, d, d)` is a diagonal point. -/
+/-- The square with apex {lean}`X`, both maps out of {lean}`X` equal to the diagonal, and bottom
+maps $`(a, b) \mapsto (a, (a, b))` and $`(c, d) \mapsto (c, (d, d))` is a pullback: a pair of points
+of $`X \otimes X` with $`(a, a, b) = (c, d, d)` is a diagonal point. -/
 theorem isPullback_diag_diag_snake_left :
     IsPullback (lift (𝟙 X) (𝟙 X)) (lift (𝟙 X) (𝟙 X))
       (lift (fst X X) (lift (fst X X) (snd X X)))

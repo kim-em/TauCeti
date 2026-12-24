@@ -7,36 +7,42 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pretransitive
 public import Mathlib.CategoryTheory.Galois.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected objects: invariance under equivalence and a fibre-functor criterion
 
-`CategoryTheory.PreGaloisCategory.IsConnected` is defined by conditions on initial objects,
+{name}`CategoryTheory.PreGaloisCategory.IsConnected` is defined by conditions on initial objects,
 monomorphisms and isomorphisms alone, and an equivalence of categories preserves and reflects all
 three. This file records the resulting transport statements: connectedness is invariant under
-isomorphism inside a category, and an equivalence `F : C ⥤ D` makes `F.obj A` connected exactly
-when `A` is.
+isomorphism inside a category, and an equivalence $`F : C \to D` makes $`F(A)` connected exactly
+when $`A` is.
 
-The equivalence statements need no Galois axioms. Mathlib states connectedness for an object of
-an arbitrary category and only later restricts to `PreGaloisCategory`, and that arbitrary
-generality is what is used there; in particular the statements apply to a category that is merely
-*equivalent* to a Galois category, which is how a connectedness criterion is transported to a
+The equivalence statements need no Galois axioms. Mathlib states connectedness for an object of an
+arbitrary category and only later restricts to
+{forward_lean (ns := CategoryTheory.PreGaloisCategory.FiberFunctor)}`PreGaloisCategory`, and that
+arbitrary generality is what is used there; in particular the statements apply to a category that is
+merely _equivalent_ to a Galois category, which is how a connectedness criterion is transported to a
 concrete category whose objects are not finite sets.
 
-The last statement does use the Galois axioms: for a fibre functor `F` on a pre-Galois category,
-an object whose fibre is nonempty and acted on transitively by `Aut F` is connected. This is the
-converse of Mathlib's `FiberFunctor.isPretransitive_of_isConnected`.
+The last statement does use the Galois axioms: for a fibre functor $`F` on a pre-Galois category, an
+object whose fibre is nonempty and acted on transitively by $`\operatorname{Aut} F` is connected.
+This is the converse of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Galois.Prorepresentability")}`CategoryTheory.PreGaloisCategory.FiberFunctor.isPretransitive_of_isConnected`.
 
 ## Main declarations
 
-* `CategoryTheory.PreGaloisCategory.IsConnected.of_iso`: an object isomorphic to a connected
-  object is connected.
-* `CategoryTheory.Functor.preservesIsConnected_of_isEquivalence`: an equivalence carries connected
-  objects to connected objects, as an instance of Mathlib's `PreservesIsConnected`.
-* `CategoryTheory.Functor.isConnected_obj_iff`: connectedness of `F.obj A` is equivalent to
-  connectedness of `A`.
-* `CategoryTheory.PreGaloisCategory.FiberFunctor.isConnected_of_isPretransitive`: an object whose
-  fibre is nonempty, with `Aut F` acting transitively on it, is connected.
+* {forward}`CategoryTheory.PreGaloisCategory.IsConnected.of_iso`: an object isomorphic to a
+  connected object is connected.
+* {forward}`CategoryTheory.Functor.preservesIsConnected_of_isEquivalence`: an equivalence carries
+  connected objects to connected objects, as an instance of Mathlib's
+  {name (full := CategoryTheory.PreGaloisCategory.PreservesIsConnected)}`PreservesIsConnected`.
+* {forward}`CategoryTheory.Functor.isConnected_obj_iff`: connectedness of $`F(A)` is equivalent to
+  connectedness of $`A`.
+* {forward}`CategoryTheory.PreGaloisCategory.FiberFunctor.isConnected_of_isPretransitive`: an object
+  whose fibre is nonempty, with $`\operatorname{Aut} F` acting transitively on it, is connected.
 -/
 
 public section
@@ -75,8 +81,8 @@ instance preservesIsConnected_of_isEquivalence : PreservesIsConnected F where
         have : IsIso (e.hom ≫ i) := by rw [← map_preimage F (e.hom ≫ i)]; infer_instance
         exact IsIso.of_isIso_comp_left e.hom i }
 
-/-- **Connectedness transports along an equivalence of categories**: for an equivalence
-`F : C ⥤ D`, an object `A` of `C` is connected exactly when `F.obj A` is. -/
+/-- *Connectedness transports along an equivalence of categories*: for an equivalence
+{lean}`F : C ⥤ D`, an object {lean}`A` of {lean}`C` is connected exactly when {lean}`F.obj A` is. -/
 @[simp]
 theorem isConnected_obj_iff (A : C) : IsConnected (F.obj A) ↔ IsConnected A := by
   refine ⟨fun _ => ?_, fun _ => PreservesIsConnected.preserves⟩
@@ -89,9 +95,10 @@ theorem isConnected_obj_iff (A : C) : IsConnected (F.obj A) ↔ IsConnected A :=
 
 end Functor
 
-/-- An object whose fibre under a fibre functor `F` is nonempty, and on which `Aut F` acts
-transitively, is connected. Mathlib's `FiberFunctor.isPretransitive_of_isConnected` is the
-converse. -/
+/-- An object whose fibre under a fibre functor {lean}`F` is nonempty, and on which {lean}`Aut F`
+acts transitively, is connected. Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Galois.Prorepresentability")}`CategoryTheory.PreGaloisCategory.FiberFunctor.isPretransitive_of_isConnected`
+is the converse. -/
 theorem PreGaloisCategory.FiberFunctor.isConnected_of_isPretransitive [PreGaloisCategory C]
     (F : C ⥤ FintypeCat.{w}) [FiberFunctor F] (X : C) [Nonempty (F.obj X)]
     [MulAction.IsPretransitive (Aut F) (F.obj X)] :

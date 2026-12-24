@@ -7,14 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced categories
 
-A *balanced category* is a braided monoidal category equipped with a *twist*: a natural
-automorphism `θ` of the identity functor whose component at a tensor product is the tensor
+A _balanced category_ is a braided monoidal category equipped with a _twist_: a natural
+automorphism $`\theta` of the identity functor whose component at a tensor product is the tensor
 product of the components followed by the double braiding,
-`θ_{X ⊗ Y} = (θ_X ⊗ θ_Y) ≫ β_{X,Y} ≫ β_{Y,X}`.
+$`\theta_{X \otimes Y} = (\theta_X \otimes \theta_Y) \gg \beta_{X,Y} \gg \beta_{Y,X}`.
 
 Balanced categories sit between braided categories and ribbon categories. A braided rigid
 category with a pivotal structure is balanced, and a ribbon category is a balanced rigid
@@ -22,20 +25,23 @@ category whose twist is compatible with duals.
 
 ## Main declarations
 
-* `TauCeti.BalancedCategory`: a twist on a braided monoidal category;
-* `TauCeti.BalancedCategory.twist_hom_app_unit`, `TauCeti.BalancedCategory.twist_inv_app_unit`:
-  the twist and its inverse are trivial on the unit object;
-* `TauCeti.BalancedCategory.twist_inv_tensor`: the balancing axiom for the inverse twist.
+* {forward}`TauCeti.BalancedCategory`: a twist on a braided monoidal category;
+* {forward}`TauCeti.BalancedCategory.twist_hom_app_unit`,
+  {forward}`TauCeti.BalancedCategory.twist_inv_app_unit`: the twist and its inverse are trivial on
+  the unit object;
+* {forward}`TauCeti.BalancedCategory.twist_inv_tensor`: the balancing axiom for the inverse twist.
 
-The class is named `BalancedCategory` rather than `Balanced` because Mathlib's
-`CategoryTheory.Balanced` is the unrelated notion of a category in which every morphism that is
-both a monomorphism and an epimorphism is an isomorphism.
+The class is named {forward (full := TauCeti.BalancedCategory)}`BalancedCategory` rather than
+reusing the short name of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Balanced")}`CategoryTheory.Balanced`, which is the unrelated
+notion of a category in which every morphism that is both a monomorphism and an epimorphism is an
+isomorphism.
 
 ## References
 
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937), §2.1
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.10
 -/
 
 public section
@@ -46,12 +52,12 @@ universe v u
 
 namespace TauCeti
 
-/-- A *balanced* structure on a braided monoidal category: a twist `θ : 𝟭 C ≅ 𝟭 C`, a natural
-automorphism of the identity functor, satisfying the balancing axiom
-`θ_{X ⊗ Y} = (θ_X ⊗ θ_Y) ≫ β_{X,Y} ≫ β_{Y,X}`. -/
+/-- A _balanced_ structure on a braided monoidal category: a twist $`\theta : 𝟭 C \cong 𝟭 C`, a
+natural automorphism of the identity functor, satisfying the balancing axiom
+$`\theta_{X \otimes Y} = (\theta_X \otimes \theta_Y) \gg \beta_{X,Y} \gg \beta_{Y,X}`. -/
 @[ext]
 class BalancedCategory (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] where
-  /-- The twist, with components `θ_X : X ≅ X`. -/
+  /-- The twist, with components $`\theta_X : X \cong X`. -/
   twist : 𝟭 C ≅ 𝟭 C
   /-- The balancing axiom: the twist of a tensor product is the tensor product of the twists,
   followed by the double braiding. -/

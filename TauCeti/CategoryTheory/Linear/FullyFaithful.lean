@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
+set_option doc.verso true
+
 /-!
 # Morphism spaces along a fully faithful linear functor
 
-A fully faithful `R`-linear functor identifies the morphism space `X ⟶ Y` with `F X ⟶ F Y` as
-`R`-modules. Mathlib supplies the `R`-linear map `CategoryTheory.Functor.mapLinearMap` and,
-separately, the inverse `CategoryTheory.Functor.preimage`; this file records the resulting
-`R`-linear isomorphism, which is what transports a dimension or a finiteness statement about a
-morphism space along the functor.
+A fully faithful $`R`-linear functor identifies the morphism space $`X \longrightarrow Y` with
+$`F X \longrightarrow F Y` as $`R`-modules. Mathlib supplies the $`R`-linear map
+{name}`CategoryTheory.Functor.mapLinearMap` and, separately, the inverse
+{name}`CategoryTheory.Functor.preimage`; this file records the resulting $`R`-linear isomorphism,
+which is what transports a dimension or a finiteness statement about a morphism space along the
+functor.
 -/
 
 public section
@@ -29,8 +32,8 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] [Preaddit
   [CategoryTheory.Linear R D] (F : C ⥤ D) [F.Additive]
   [F.Linear R] [F.Full] [F.Faithful]
 
-/-- **A fully faithful `R`-linear functor is an isomorphism on morphism spaces.** The forward
-map is `F.map` and the inverse is `F.preimage`. -/
+/-- *A fully faithful {lean}`R`-linear functor is an isomorphism on morphism spaces.* The forward
+map is {lean}`F.map` and the inverse is {lean}`F.preimage`. -/
 noncomputable def Functor.homLinearEquiv (X Y : C) : (X ⟶ Y) ≃ₗ[R] (F.obj X ⟶ F.obj Y) where
   toLinearMap := F.mapLinearMap R
   invFun := F.preimage

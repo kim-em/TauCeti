@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Limits.IsLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits along a natural epimorphism
 
-Let `s` be a colimit cocone over a functor `P : J ⥤ C` and `σ : P ⟶ G` a natural transformation
-whose components are epimorphisms. Suppose that each leg `s.ι.app j` factors through `σ.app j`, as
-`σ.app j ≫ f j`. Then the maps `f j` form a cocone over `G` with the same vertex, and this cocone
-is a colimit (`CategoryTheory.Limits.IsColimit.ofEpiFac`): the factorizations say that the
-kernel of each `σ.app j` dies in the colimit, so passing from `P` to its quotient `G` does not
-change the colimit.
+Let $`s` be a colimit cocone over a functor $`P : J \to C` and $`\sigma : P \longrightarrow G` a
+natural transformation whose components are epimorphisms. Suppose that each leg $`\iota^s_j` factors
+through $`\sigma_j`, as $`f_j \circ \sigma_j`. Then the maps $`f_j` form a cocone over $`G` with the
+same vertex, and this cocone is a colimit ({forward}`CategoryTheory.Limits.IsColimit.ofEpiFac`): the
+factorizations say that the kernel of each $`\sigma_j` dies in the colimit, so passing from $`P` to
+its quotient $`G` does not change the colimit.
 
 ## Main definitions
 
-* `CategoryTheory.Limits.Cocone.ofEpiFac`: the cocone over `G` formed by the factorizations.
-* `CategoryTheory.Limits.IsColimit.ofEpiFac`: it is a colimit.
+* {forward}`CategoryTheory.Limits.Cocone.ofEpiFac`: the cocone over $`G` formed by the
+  factorizations.
+* {forward}`CategoryTheory.Limits.IsColimit.ofEpiFac`: it is a colimit.
 -/
 
 public section
@@ -29,8 +33,9 @@ namespace CategoryTheory.Limits
 
 variable {J C : Type*} [Category* J] [Category* C] {P G : J ⥤ C} {s : Cocone P}
 
-/-- The cocone over `G` with the vertex of a cocone `s` over `P` and the legs `f j`, when
-`σ : P ⟶ G` has epimorphic components and `σ.app j ≫ f j` is the leg of `s` at `j`. -/
+/-- The cocone over {lean}`G` with the vertex of a cocone {lean}`s` over {lean}`P` and the legs
+$`f_j`, when $`\sigma : P \longrightarrow G` has epimorphic components and $`f_j \circ \sigma_j` is
+the leg of {lean}`s` at $`j`. -/
 @[expose, simps]
 def Cocone.ofEpiFac (σ : P ⟶ G) (hσ : ∀ j, Epi (σ.app j)) (f : ∀ j, G.obj j ⟶ s.pt)
     (hf : ∀ j, σ.app j ≫ f j = s.ι.app j) : Cocone G where
@@ -42,9 +47,9 @@ def Cocone.ofEpiFac (σ : P ⟶ G) (hσ : ∀ j, Epi (σ.app j)) (f : ∀ j, G.o
         rw [← cancel_epi (σ.app j), ← NatTrans.naturality_assoc, hf, hf, Cocone.w] }
   -- `hσ` is used through `cancel_epi`.
 
-/-- **A colimit along a natural epimorphism.** If `s` is a colimit cocone over `P`, `σ : P ⟶ G`
-has epimorphic components and each leg of `s` factors as `σ.app j ≫ f j`, then the cocone over
-`G` with legs `f j` is a colimit. -/
+/-- *A colimit along a natural epimorphism.* If {lean}`s` is a colimit cocone over {lean}`P`,
+$`\sigma : P \longrightarrow G` has epimorphic components and each leg of {lean}`s` factors as
+$`f_j \circ \sigma_j`, then the cocone over {lean}`G` with legs $`f_j` is a colimit. -/
 def IsColimit.ofEpiFac (σ : P ⟶ G) (hσ : ∀ j, Epi (σ.app j)) (f : ∀ j, G.obj j ⟶ s.pt)
     (hf : ∀ j, σ.app j ≫ f j = s.ι.app j) (hs : IsColimit s) :
     IsColimit (Cocone.ofEpiFac σ hσ f hf) where

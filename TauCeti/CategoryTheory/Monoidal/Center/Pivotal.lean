@@ -8,51 +8,61 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Center.Rigid
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Balanced
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Drinfeld centre of a pivotal category is pivotal
 
-Let `C` be a rigid monoidal category with a pivotal structure `φ_X : X ≅ Xᘁᘁ`. The Drinfeld
-centre `Center C` is rigid, with the right dual of `(X, β)` the right dual `Xᘁ` of `X` carrying the
-induced half-braiding, so the double right dual of `(X, β)` is `Xᘁᘁ` with the half-braiding induced
-twice. The components of `φ` lift to the centre: `φ_X` intertwines the half-braiding `β` of `X`
-with the twice-induced half-braiding of `Xᘁᘁ`. Since the forgetful functor `Center C ⥤ C` is
-faithful and carries the unit and tensor comparisons of the double right dual functor of the
-centre to those of `C`, the lifted components form a monoidal natural isomorphism from the
-identity functor of `Center C` to its double right dual functor, that is, a pivotal structure on
-the centre. Together with the braiding of the centre, this makes `Center C` a braided pivotal
-category. The forgetful functor `Center C ⥤ C` is then a pivotal functor, so traces and dimensions
-in the centre are computed in `C`, and the centre of a spherical category is spherical.
+Let $`C` be a rigid monoidal category with a pivotal structure $`\varphi_X : X \cong X^{\vee\vee}`.
+The Drinfeld centre $`\operatorname{Center}(C)` is rigid, with the right dual of $`(X, \beta)` the
+right dual $`X^{\vee}` of $`X` carrying the induced half-braiding, so the double right dual of
+$`(X, \beta)` is $`X^{\vee\vee}` with the half-braiding induced twice. The components of $`\varphi`
+lift to the centre: $`\varphi_X` intertwines the half-braiding $`\beta` of $`X` with the
+twice-induced half-braiding of $`X^{\vee\vee}`. Since the forgetful functor
+$`\operatorname{Center}(C) \to C` is faithful and carries the unit and tensor comparisons of the
+double right dual functor of the centre to those of $`C`, the lifted components form a monoidal
+natural isomorphism from the identity functor of $`\operatorname{Center}(C)` to its double right
+dual functor, that is, a pivotal structure on the centre. Together with the braiding of the centre,
+this makes $`\operatorname{Center}(C)` a braided pivotal category. The forgetful functor
+$`\operatorname{Center}(C) \to C` is then a pivotal functor, so traces and dimensions in the centre
+are computed in $`C`, and the centre of a spherical category is spherical.
 
-The intertwining property comes from naturality and monoidality of `φ`. Naturality at the
-half-braiding `β U : X ⊗ U ⟶ U ⊗ X` says that `β U` is conjugate under `φ` to its double mate,
-and monoidality writes `φ` at `X ⊗ U` and at `U ⊗ X` through `φ_X` and `φ_U`. On the other side,
-the half-braiding induced on `Xᘁ` is, at `Uᘁ`, the mate of `β U`
-(`CategoryTheory.HalfBraiding.rightDualβHom_rightDual`), so the twice-induced half-braiding of
-`Xᘁᘁ` is, at `Uᘁᘁ`, the double mate of `β U`; naturality in `U` moves it back along `φ_U`.
+The intertwining property comes from naturality and monoidality of $`\varphi`. Naturality at the
+half-braiding $`\beta U : X \otimes U \longrightarrow U \otimes X` says that $`\beta U` is conjugate
+under $`\varphi` to its double mate, and monoidality writes $`\varphi` at $`X \otimes U` and at
+$`U \otimes X` through $`\varphi_X` and $`\varphi_U`. On the other side, the half-braiding induced
+on $`X^{\vee}` is, at $`U^{\vee}`, the mate of $`\beta U`
+({name}`CategoryTheory.HalfBraiding.rightDualβHom_rightDual`), so the twice-induced half-braiding of
+$`X^{\vee\vee}` is, at $`U^{\vee\vee}`, the double mate of $`\beta U`; naturality in $`U` moves it
+back along $`\varphi_U`.
 
 ## Main declarations
 
-* `CategoryTheory.HalfBraiding.pivotalIsoApp_hom_whiskerRight_comp_rightDual_rightDual_β_hom`:
-  the component `φ_X` intertwines a half-braiding of `X` with the half-braiding it induces on
-  `Xᘁᘁ`;
-* `CategoryTheory.Center.pivotalCategory`: the pivotal structure on the centre of a pivotal
-  category, whose components are those of `C` (`CategoryTheory.Center.pivotalIsoApp_hom_f` and
-  `CategoryTheory.Center.pivotalIsoApp_inv_f`);
-* `CategoryTheory.Center.balancedOfBraidedPivotal_twist_inv_app_f`: the inverse of the twist
-  `TauCeti.balancedOfBraidedPivotal (Center C)` induced by the braiding and the pivotal structure
-  of the centre, computed in `C` from the half-braiding and the pivotal pairing;
-* `CategoryTheory.Center.isPivotal_forget`: the forgetful functor from the centre is pivotal, so
-  that `CategoryTheory.Center.leftTrace_f` and `CategoryTheory.Center.rightTrace_f` compute the
-  traces of the centre in `C`;
-* `CategoryTheory.Center.sphericalCategory`: the centre of a spherical category is spherical.
+* {forward}`CategoryTheory.HalfBraiding.pivotalIsoApp_hom_whiskerRight_comp_rightDual_rightDual_β_hom`:
+  the component $`\varphi_X` intertwines a half-braiding of $`X` with the half-braiding it induces
+  on $`X^{\vee\vee}`;
+* {forward}`CategoryTheory.Center.pivotalCategory`: the pivotal structure on the centre of a pivotal
+  category, whose components are those of $`C` ({forward}`CategoryTheory.Center.pivotalIsoApp_hom_f`
+  and {forward}`CategoryTheory.Center.pivotalIsoApp_inv_f`);
+* {forward}`CategoryTheory.Center.balancedOfBraidedPivotal_twist_inv_app_f`: the inverse of the
+  twist {name}`TauCeti.balancedOfBraidedPivotal` applied to $`\operatorname{Center}(C)` induced by
+  the braiding and the pivotal structure of the centre, computed in $`C` from the half-braiding and
+  the pivotal pairing;
+* {forward}`CategoryTheory.Center.isPivotal_forget`: the forgetful functor from the centre is
+  pivotal, so that {forward}`CategoryTheory.Center.leftTrace_f` and
+  {forward}`CategoryTheory.Center.rightTrace_f` compute the traces of the centre in $`C`;
+* {forward}`CategoryTheory.Center.sphericalCategory`: the centre of a spherical category is
+  spherical.
 
 ## References
 
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937),
   Proposition 2.3
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§7.13 and 8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§7.13 and
+  8.10
 -/
 
 public section
@@ -69,8 +79,9 @@ namespace HalfBraiding
 
 variable {X : C} (b : HalfBraiding X)
 
-/-- In a pivotal category, the component `φ_X : X ⟶ Xᘁᘁ` of the pivotal structure intertwines a
-half-braiding `b` of `X` with the half-braiding induced from it on the double right dual `Xᘁᘁ`. -/
+/-- In a pivotal category, the component $`\varphi_X : X \longrightarrow X^{\vee\vee}` of the
+pivotal structure intertwines a half-braiding {lean}`b` of {lean}`X` with the half-braiding induced
+from it on the double right dual $`X^{\vee\vee}`. -/
 theorem pivotalIsoApp_hom_whiskerRight_comp_rightDual_rightDual_β_hom (U : C) :
     (pivotalIsoApp X).hom ▷ U ≫ (((b.rightDual Xᘁ).rightDual ((Xᘁ : C)ᘁ : C)).β U).hom =
       (b.β U).hom ≫ U ◁ (pivotalIsoApp X).hom := by
@@ -111,9 +122,9 @@ namespace Center
 
 open Functor.LaxMonoidal
 
-/-- **The Drinfeld centre of a pivotal category is pivotal.** The component at `X : Center C` is
-the component `φ_{X.1} : X.1 ≅ X.1ᘁᘁ` of the pivotal structure of `C`, which is a morphism of the
-centre from `X` to its double right dual. -/
+/-- *The Drinfeld centre of a pivotal category is pivotal.* The component at $`X` of
+{lean}`Center C` is the component $`\varphi_{X_1} : X_1 \cong X_1^{\vee\vee}` of the pivotal
+structure of {lean}`C`, which is a morphism of the centre from $`X` to its double right dual. -/
 noncomputable instance pivotalCategory : PivotalCategory (Center C) where
   pivotalIso := NatIso.ofComponents
     (fun X => @isoMk _ _ _ _ _
@@ -138,24 +149,25 @@ noncomputable instance pivotalCategory : PivotalCategory (Center C) where
           Category.id_comp, tensor_f, doubleRightDualFunctor_μ_f]
         exact pivotalIsoApp_tensor_hom X.1 Y.1 }
 
-/-- The component of the pivotal structure of the centre at `X` is that of `C` at `X.1`. -/
+/-- The component of the pivotal structure of the centre at {lean}`X` is that of {lean}`C` at
+{lean}`X.1`. -/
 @[simp]
 theorem pivotalIsoApp_hom_f (X : Center C) : (pivotalIsoApp X).hom.f = (pivotalIsoApp X.1).hom := by
   rw [← pivotalIso_hom_app]
   -- The component of `pivotalCategory` at `X` is defined to be `pivotalIsoApp X.1`.
   exact rfl
 
-/-- The inverse of the component of the pivotal structure of the centre at `X` is that of `C` at
-`X.1`. -/
+/-- The inverse of the component of the pivotal structure of the centre at {lean}`X` is that of
+{lean}`C` at {lean}`X.1`. -/
 @[simp]
 theorem pivotalIsoApp_inv_f (X : Center C) : (pivotalIsoApp X).inv.f = (pivotalIsoApp X.1).inv := by
   have h := congrArg Hom.f (pivotalIsoApp X).inv_hom_id
   simp only [comp_f, id_f, pivotalIsoApp_hom_f] at h
   exact (Iso.comp_hom_eq_id _).1 h
 
-/-- The inverse twist of the centre of a pivotal category is computed in `C`: at `X` it inserts
-the coevaluation `𝟙_ C ⟶ X.1ᘁ ⊗ X.1` of the pivotal pairing, moves `X.1` past `X.1ᘁ` with the
-half-braiding of `X`, and contracts `X.1` against `X.1ᘁ`. -/
+/-- The inverse twist of the centre of a pivotal category is computed in {lean}`C`: at {lean}`X` it
+inserts the coevaluation {lean}`𝟙_ C ⟶ X.1ᘁ ⊗ X.1` of the pivotal pairing, moves {lean}`X.1` past
+{lean}`X.1ᘁ` with the half-braiding of {lean}`X`, and contracts {lean}`X.1` against {lean}`X.1ᘁ`. -/
 theorem balancedOfBraidedPivotal_twist_inv_app_f (X : Center C) :
     ((balancedOfBraidedPivotal (Center C)).twist.inv.app X).f =
       (ρ_ X.1).inv ≫ X.1 ◁ @ExactPairing.coevaluation C _ _ X.1ᘁ X.1 (pivotalExactPairing X.1) ≫
@@ -180,19 +192,20 @@ instance isPivotal_forget : (forget C).IsPivotal :=
     exact rightAdjointMate_id.symm
 
 omit [RigidCategory C] [PivotalCategory C] in
-/-- An endomorphism `a` of the unit of the centre has underlying endomorphism `b` as soon as `b` is
-the image of `a` under the forgetful functor, read through its unit comparisons. -/
+/-- An endomorphism {lean}`a` of the unit of the centre has underlying endomorphism {lean}`b` as
+soon as {lean}`b` is the image of {lean}`a` under the forgetful functor, read through its unit
+comparisons. -/
 private theorem f_eq_of_eq_forget_map {a : 𝟙_ (Center C) ⟶ 𝟙_ (Center C)} {b : 𝟙_ C ⟶ 𝟙_ C}
     (h : b = ε (forget C) ≫ (forget C).map a ≫ Functor.OplaxMonoidal.η (forget C)) : a.f = b := by
   simp only [forget_ε, forget_η, forget_map] at h
   exact (h.trans ((Category.id_comp _).trans (Category.comp_id _))).symm
 
-/-- The left trace of an endomorphism of the centre is its left trace in `C`. -/
+/-- The left trace of an endomorphism of the centre is its left trace in {lean}`C`. -/
 @[simp]
 theorem leftTrace_f {X : Center C} (f : X ⟶ X) : (leftTrace f).f = leftTrace f.f :=
   f_eq_of_eq_forget_map ((forget C).leftTrace_map f)
 
-/-- The right trace of an endomorphism of the centre is its right trace in `C`. -/
+/-- The right trace of an endomorphism of the centre is its right trace in {lean}`C`. -/
 @[simp]
 theorem rightTrace_f {X : Center C} (f : X ⟶ X) : (rightTrace f).f = rightTrace f.f :=
   f_eq_of_eq_forget_map ((forget C).rightTrace_map f)

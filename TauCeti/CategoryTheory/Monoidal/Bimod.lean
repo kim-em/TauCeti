@@ -7,53 +7,60 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import Mathlib.CategoryTheory.Bicategory.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of bimodules: universal property and monoidal structure
 
-Let `R`, `S` and `T` be monoid objects in a monoidal category `C` with coequalizers. Mathlib's
-tensor product `Bimod.tensorBimod P Q` of an `R`-`S`-bimodule `P` and an `S`-`T`-bimodule `Q` is
-the coequalizer `P ⊗_S Q` of the two actions of `S` on `P ⊗ S ⊗ Q`. This file records its
-universal property: when tensoring on either side preserves (universe-`0` small) colimits,
-morphisms of `R`-`T`-bimodules `P ⊗_S Q ⟶ W` correspond to `S`-balanced morphisms
-`P ⊗ Q ⟶ W` that are compatible with the outer actions of `R` and `T`. The correspondence is
-natural in `P`, `Q` and `W`.
+Let $`R`, $`S` and $`T` be monoid objects in a monoidal category $`C` with coequalizers. Mathlib's
+tensor product {name}`Bimod.tensorBimod` $`P` $`Q` of an $`R`-$`S`-bimodule $`P` and an
+$`S`-$`T`-bimodule $`Q` is the coequalizer $`P \otimes_S Q` of the two actions of $`S` on
+$`P \otimes S \otimes Q`. This file records its universal property: when tensoring on either side
+preserves (universe-$`0` small) colimits, morphisms of $`R`-$`T`-bimodules
+$`P \otimes_S Q \longrightarrow W` correspond to $`S`-balanced morphisms
+$`P \otimes Q \longrightarrow W` that are compatible with the outer actions
+of $`R` and $`T`. The correspondence is natural in $`P`, $`Q` and $`W`.
 
-When `R = S = T`, Mathlib's bicategory `Bimod.monBicategory` of monoids and bimodules makes the
-category `Bimod R R` of endomorphisms of `R` a monoidal category, under `Bimod.tensorBimod`. This
-file records that instance and describes its structure maps on representatives in the tensor
-products of the underlying objects.
+When $`R = S = T`, Mathlib's bicategory {name}`Bimod.monBicategory` of monoids and bimodules makes
+the category {name}`Bimod` $`R` $`R` of endomorphisms of $`R` a monoidal category, under
+{name}`Bimod.tensorBimod`. This file records that instance and describes its structure maps on
+representatives in the tensor products of the underlying objects.
 
 ## Main definitions
 
-* `Bimod.tensorπ P Q : P.X ⊗ Q.X ⟶ (P.tensorBimod Q).X`: the quotient map onto `P ⊗_S Q`, and
-  `Bimod.tensorDesc`, the factorization of a balanced morphism through it.
-* `Bimod.BalancedHom P Q W`: the `S`-balanced morphisms `P ⊗ Q ⟶ W` compatible with the left
-  action of `R` and the right action of `T`.
-* `Bimod.tensorBimodHomEquiv`: the universal property
-  `(P.tensorBimod Q ⟶ W) ≃ Bimod.BalancedHom P Q W`, with inverse `Bimod.tensorBimodDesc`.
-* `Bimod.monoidalCategory`: the monoidal category of `R`-`R`-bimodules under the tensor product of
-  bimodules.
+* {forward}`Bimod.tensorπ` $`P` $`Q` $`: P.X \otimes Q.X \longrightarrow (P \otimes_S Q).X`: the
+  quotient map onto $`P \otimes_S Q`, and
+  {forward}`Bimod.tensorDesc`, the factorization of a balanced morphism through it.
+* {forward}`Bimod.BalancedHom` $`P` $`Q` $`W`: the $`S`-balanced morphisms
+  $`P \otimes Q \longrightarrow W` compatible with the left action of $`R` and the right action of
+  $`T`.
+* {forward}`Bimod.tensorBimodHomEquiv`: the universal property an equivalence between morphisms of
+  bimodules $`P \otimes_S Q \longrightarrow W` and {forward}`Bimod.BalancedHom` $`P` $`Q` $`W`, with
+  inverse {forward}`Bimod.tensorBimodDesc`.
+* {forward}`Bimod.monoidalCategory`: the monoidal category of $`R`-$`R`-bimodules under the tensor
+  product of bimodules.
 
 ## Main statements
 
-* `Bimod.tensorBimodHomEquiv_comp`, `Bimod.tensorBimodHomEquiv_whiskerLeft_comp` and
-  `Bimod.tensorBimodHomEquiv_whiskerRight_comp`: naturality of the universal property.
-* `Bimod.tensorπ_whiskerLeft_hom`, `Bimod.tensorπ_whiskerRight_hom`,
-  `Bimod.tensorπ_associatorBimod_hom_hom`, `Bimod.tensorπ_leftUnitorBimod_hom_hom` and
-  `Bimod.tensorπ_rightUnitorBimod_hom_hom`: whiskering, the associator and the unitors on
-  representatives, for bimodules over mixed monoids.
-* `Bimod.whiskerLeft_def` and `Bimod.whiskerRight_def`: the monoidal whiskerings of bimodules are
-  `Bimod.whiskerLeft` and `Bimod.whiskerRight`.
-* `Bimod.tensorπ_associator_hom_hom`, `Bimod.tensorπ_leftUnitor_hom_hom` and
-  `Bimod.tensorπ_rightUnitor_hom_hom`: the same descriptions of the associator and unitors,
-  stated in the monoidal category of `R`-`R`-bimodules.
-* `Bimod.tensorBimod_actRight_eq`: in a braided category, the tensor product of bimodules whose
-  right actions are their left actions moved through the braiding again has this property.
+* {forward}`Bimod.tensorBimodHomEquiv_comp`, {forward}`Bimod.tensorBimodHomEquiv_whiskerLeft_comp`
+  and {forward}`Bimod.tensorBimodHomEquiv_whiskerRight_comp`: naturality of the universal property.
+* {forward}`Bimod.tensorπ_whiskerLeft_hom`, {forward}`Bimod.tensorπ_whiskerRight_hom`,
+  {forward}`Bimod.tensorπ_associatorBimod_hom_hom`, {forward}`Bimod.tensorπ_leftUnitorBimod_hom_hom`
+  and {forward}`Bimod.tensorπ_rightUnitorBimod_hom_hom`: whiskering, the associator and the unitors
+  on representatives, for bimodules over mixed monoids.
+* {forward}`Bimod.whiskerLeft_def` and {forward}`Bimod.whiskerRight_def`: the monoidal whiskerings
+  of bimodules are {name}`Bimod.whiskerLeft` and {name}`Bimod.whiskerRight`.
+* {forward}`Bimod.tensorπ_associator_hom_hom`, {forward}`Bimod.tensorπ_leftUnitor_hom_hom` and
+  {forward}`Bimod.tensorπ_rightUnitor_hom_hom`: the same descriptions of the associator and unitors,
+  stated in the monoidal category of $`R`-$`R`-bimodules.
+* {forward}`Bimod.tensorBimod_actRight_eq`: in a braided category, the tensor product of bimodules
+  whose right actions are their left actions moved through the braiding again has this property.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys
   and Monographs 205, American Mathematical Society, 2015, Sections 7.8 and 7.11.
 -/
 
@@ -71,20 +78,24 @@ section UniversalProperty
 
 variable {R S T : Mon C}
 
-/-- An `S`-balanced morphism `P ⊗ Q ⟶ W` from an `R`-`S`-bimodule and an `S`-`T`-bimodule to an
-`R`-`T`-bimodule: it identifies the right action of `S` on `P` with its left action on `Q`, and it
-is compatible with the left action of `R` and the right action of `T`. These are the morphisms
-that factor through the tensor product `P ⊗_S Q` as morphisms of bimodules
-(`Bimod.tensorBimodHomEquiv`). -/
+/-- An {lean}`S`-balanced morphism $`P \otimes Q \longrightarrow W` from an
+{lean}`R`-{lean}`S`-bimodule and an {lean}`S`-{lean}`T`-bimodule to an {lean}`R`-{lean}`T`-bimodule:
+it identifies the right action of {lean}`S` on {lean}`P` with its left action on {lean}`Q`, and it
+is compatible with the left action of {lean}`R` and the right action of {lean}`T`. These are the
+morphisms that factor through the tensor product $`P \otimes_S Q` as morphisms of bimodules
+({forward}`Bimod.tensorBimodHomEquiv`). -/
 @[ext]
 structure BalancedHom (P : Bimod R S) (Q : Bimod S T) (W : Bimod R T) where
-  /-- The underlying morphism `P ⊗ Q ⟶ W`. -/
+  /-- The underlying morphism $`P \otimes Q \longrightarrow W`. -/
   hom : P.X ⊗ Q.X ⟶ W.X
-  /-- The right action of `S` on `P` and its left action on `Q` have the same effect. -/
+  /-- The right action of {lean}`S` on {lean}`P` and its left action on {lean}`Q` have the same
+  effect. -/
   balanced : P.actRight ▷ Q.X ≫ hom = (α_ P.X S.X Q.X).hom ≫ P.X ◁ Q.actLeft ≫ hom
-  /-- The morphism is compatible with the left actions of `R` on `P` and on `W`. -/
+  /-- The morphism is compatible with the left actions of {lean}`R` on {lean}`P` and on {lean}`W`.
+-/
   left_act_hom : (α_ R.X P.X Q.X).inv ≫ P.actLeft ▷ Q.X ≫ hom = R.X ◁ hom ≫ W.actLeft
-  /-- The morphism is compatible with the right actions of `T` on `Q` and on `W`. -/
+  /-- The morphism is compatible with the right actions of {lean}`T` on {lean}`Q` and on {lean}`W`.
+-/
   right_act_hom : (α_ P.X Q.X T.X).hom ≫ P.X ◁ Q.actRight ≫ hom = hom ▷ T.X ≫ W.actRight
 
 attribute [reassoc] BalancedHom.balanced BalancedHom.left_act_hom BalancedHom.right_act_hom
@@ -145,12 +156,13 @@ end BalancedHom
 
 variable [HasCoequalizers C]
 
-/-- The quotient map `P ⊗ Q ⟶ P ⊗_S Q` onto the tensor product of bimodules. -/
+/-- The quotient map $`P \otimes Q \longrightarrow P \otimes_S Q` onto the tensor product of
+bimodules. -/
 noncomputable def tensorπ (P : Bimod R S) (Q : Bimod S T) : P.X ⊗ Q.X ⟶ TensorBimod.X P Q :=
   coequalizer.π _ _
 
-/-- The quotient map onto `P ⊗_S Q` identifies the right action of `S` on `P` with its left
-action on `Q`. -/
+/-- The quotient map onto $`P \otimes_S Q` identifies the right action of {lean}`S` on {lean}`P`
+with its left action on {lean}`Q`. -/
 @[reassoc]
 theorem tensorπ_condition (P : Bimod R S) (Q : Bimod S T) :
     P.actRight ▷ Q.X ≫ tensorπ P Q = (α_ P.X S.X Q.X).hom ≫ P.X ◁ Q.actLeft ≫ tensorπ P Q :=
@@ -159,27 +171,28 @@ theorem tensorπ_condition (P : Bimod R S) (Q : Bimod S T) :
 instance (P : Bimod R S) (Q : Bimod S T) : Epi (tensorπ P Q) :=
   inferInstanceAs (Epi (coequalizer.π _ _))
 
-/-- Morphisms out of `P ⊗_S Q` are determined by their composites with the quotient map. -/
+/-- Morphisms out of $`P \otimes_S Q` are determined by their composites with the quotient map. -/
 @[ext]
 theorem tensor_hom_ext {P : Bimod R S} {Q : Bimod S T} {Z : C} {f g : TensorBimod.X P Q ⟶ Z}
     (h : tensorπ P Q ≫ f = tensorπ P Q ≫ g) : f = g :=
   (cancel_epi _).1 h
 
-/-- A morphism out of `P ⊗ Q` identifying the right action of `S` on `P` with its left action on
-`Q` factors through `P ⊗_S Q`. -/
+/-- A morphism out of $`P \otimes Q` identifying the right action of {lean}`S` on {lean}`P` with its
+left action on {lean}`Q` factors through $`P \otimes_S Q`. -/
 noncomputable def tensorDesc {P : Bimod R S} {Q : Bimod S T} {Z : C} (f : P.X ⊗ Q.X ⟶ Z)
     (hf : P.actRight ▷ Q.X ≫ f = (α_ P.X S.X Q.X).hom ≫ P.X ◁ Q.actLeft ≫ f) :
     TensorBimod.X P Q ⟶ Z :=
   coequalizer.desc f (hf.trans (Category.assoc _ _ _).symm)
 
-/-- The factorization through `P ⊗_S Q` restricts to the given morphism. -/
+/-- The factorization through $`P \otimes_S Q` restricts to the given morphism. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_tensorDesc {P : Bimod R S} {Q : Bimod S T} {Z : C} (f : P.X ⊗ Q.X ⟶ Z)
     (hf : P.actRight ▷ Q.X ≫ f = (α_ P.X S.X Q.X).hom ≫ P.X ◁ Q.actLeft ≫ f) :
     tensorπ P Q ≫ tensorDesc f hf = f :=
   coequalizer.π_desc _ _
 
-/-- Whiskering on the left acts on representatives in `P.X ⊗ Q.X` by whiskering on the left. -/
+/-- Whiskering on the left acts on representatives in {lean}`P.X ⊗ Q.X` by whiskering on the left.
+-/
 @[reassoc]
 theorem tensorπ_whiskerLeft_hom [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
@@ -187,7 +200,8 @@ theorem tensorπ_whiskerLeft_hom [∀ X : C, PreservesColimitsOfSize.{0, 0} (ten
     tensorπ P Q ≫ (whiskerLeft P g).hom = P.X ◁ g.hom ≫ tensorπ P Q' :=
   ι_colimMap _ _
 
-/-- Whiskering on the right acts on representatives in `P.X ⊗ Q.X` by whiskering on the right. -/
+/-- Whiskering on the right acts on representatives in {lean}`P.X ⊗ Q.X` by whiskering on the right.
+-/
 @[reassoc]
 theorem tensorπ_whiskerRight_hom [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
@@ -199,12 +213,12 @@ section TensorLeft
 
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 
-/-- Tensoring on the left preserves the coequalizer defining `P ⊗_S Q`, so the whiskered quotient
-map is still an epimorphism. -/
+/-- Tensoring on the left preserves the coequalizer defining $`P \otimes_S Q`, so the whiskered
+quotient map is still an epimorphism. -/
 instance (P : Bimod R S) (Q : Bimod S T) (X : C) : Epi (X ◁ tensorπ P Q) :=
   inferInstanceAs (Epi ((tensorLeft X).map (coequalizer.π _ _)))
 
-/-- The monoid `R` acts on `P ⊗_S Q` through its action on `P`. -/
+/-- The monoid {lean}`R` acts on $`P \otimes_S Q` through its action on {lean}`P`. -/
 @[reassoc (attr := simp)]
 theorem whiskerLeft_tensorπ_actLeft (P : Bimod R S) (Q : Bimod S T) :
     R.X ◁ tensorπ P Q ≫ TensorBimod.actLeft P Q =
@@ -217,12 +231,12 @@ section TensorRight
 
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-/-- Tensoring on the right preserves the coequalizer defining `P ⊗_S Q`, so the whiskered quotient
-map is still an epimorphism. -/
+/-- Tensoring on the right preserves the coequalizer defining $`P \otimes_S Q`, so the whiskered
+quotient map is still an epimorphism. -/
 instance (P : Bimod R S) (Q : Bimod S T) (X : C) : Epi (tensorπ P Q ▷ X) :=
   inferInstanceAs (Epi ((tensorRight X).map (coequalizer.π _ _)))
 
-/-- The monoid `T` acts on `P ⊗_S Q` through its action on `Q`. -/
+/-- The monoid {lean}`T` acts on $`P \otimes_S Q` through its action on {lean}`Q`. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_whiskerRight_actRight (P : Bimod R S) (Q : Bimod S T) :
     tensorπ P Q ▷ T.X ≫ TensorBimod.actRight P Q =
@@ -235,7 +249,8 @@ variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
   {P P' : Bimod R S} {Q Q' : Bimod S T} {W W' : Bimod R T}
 
-/-- The morphism of bimodules `P ⊗_S Q ⟶ W` induced by a balanced morphism `P ⊗ Q ⟶ W`. -/
+/-- The morphism of bimodules $`P \otimes_S Q \longrightarrow W` induced by a balanced morphism
+$`P \otimes Q \longrightarrow W`. -/
 noncomputable def tensorBimodDesc (f : BalancedHom P Q W) : P.tensorBimod Q ⟶ W where
   hom := tensorDesc f.hom f.balanced
   left_act_hom := (cancel_epi (R.X ◁ tensorπ P Q)).1 <| by
@@ -251,15 +266,16 @@ theorem tensorπ_tensorBimodDesc_hom (f : BalancedHom P Q W) :
     tensorπ P Q ≫ (tensorBimodDesc f).hom = f.hom :=
   tensorπ_tensorDesc f.hom f.balanced
 
-/-- Morphisms of bimodules out of `P ⊗_S Q` are determined by their composites with the quotient
-map. -/
+/-- Morphisms of bimodules out of $`P \otimes_S Q` are determined by their composites with the
+quotient map. -/
 theorem tensorBimod_hom_ext {f g : P.tensorBimod Q ⟶ W}
     (h : tensorπ P Q ≫ f.hom = tensorπ P Q ≫ g.hom) : f = g :=
   Bimod.hom_ext _ _ (tensor_hom_ext h)
 
 /-- The universal property of the tensor product of bimodules: morphisms of bimodules
-`P ⊗_S Q ⟶ W` correspond to `S`-balanced morphisms `P ⊗ Q ⟶ W` compatible with the outer
-actions, by composing with the quotient map `P ⊗ Q ⟶ P ⊗_S Q`. -/
+$`P \otimes_S Q \longrightarrow W` correspond to {lean}`S`-balanced morphisms
+$`P \otimes Q \longrightarrow W` compatible with the outer actions, by composing with the quotient
+map $`P \otimes Q \longrightarrow P \otimes_S Q`. -/
 noncomputable def tensorBimodHomEquiv : (P.tensorBimod Q ⟶ W) ≃ BalancedHom P Q W where
   toFun g :=
     { hom := tensorπ P Q ≫ g.hom
@@ -307,8 +323,8 @@ section Coherence
 variable [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {R S T U : Mon C}
 
-/-- The associator of bimodules on representatives in `P.X ⊗ Q.X ⊗ L.X` is the associator of the
-underlying objects. -/
+/-- The associator of bimodules on representatives in {lean}`P.X ⊗ Q.X ⊗ L.X` is the associator of
+the underlying objects. -/
 @[reassoc]
 theorem tensorπ_associatorBimod_hom_hom (P : Bimod R S) (Q : Bimod S T) (L : Bimod T U) :
     tensorπ P Q ▷ L.X ≫ tensorπ (P.tensorBimod Q) L ≫ (associatorBimod P Q L).hom.hom =
@@ -338,26 +354,27 @@ section Monoidal
 variable [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {R : Mon C}
 
-/-- Bimodules over a monoid object `R` form a monoidal category under the tensor product of
-bimodules, with unit the regular bimodule: the category of endomorphisms of `R` in Mathlib's
-bicategory `Bimod.monBicategory`. -/
+/-- Bimodules over a monoid object {lean}`R` form a monoidal category under the tensor product of
+bimodules, with unit the regular bimodule: the category of endomorphisms of {lean}`R` in Mathlib's
+bicategory {name}`Bimod.monBicategory`. -/
 noncomputable instance monoidalCategory (R : Mon C) : MonoidalCategory (Bimod R R) :=
   @instMonoidalCategoryHom _ monBicategory R
 
-/-- Whiskering on the left in the monoidal category of bimodules is `Bimod.whiskerLeft`. -/
+/-- Whiskering on the left in the monoidal category of bimodules is {name}`Bimod.whiskerLeft`. -/
 @[simp]
 theorem whiskerLeft_def (P : Bimod R R) {Q Q' : Bimod R R} (g : Q ⟶ Q') :
     P ◁ g = whiskerLeft P g :=
   (rfl)
 
-/-- Whiskering on the right in the monoidal category of bimodules is `Bimod.whiskerRight`. -/
+/-- Whiskering on the right in the monoidal category of bimodules is {name}`Bimod.whiskerRight`. -/
 @[simp]
 theorem whiskerRight_def {P P' : Bimod R R} (f : P ⟶ P') (Q : Bimod R R) :
     f ▷ Q = whiskerRight f Q :=
   (rfl)
 
-/-- The associator of bimodules on representatives in `P.X ⊗ Q.X ⊗ L.X` is the associator of the
-underlying objects. This is `Bimod.tensorπ_associatorBimod_hom_hom`, stated with `⊗` and `α_`. -/
+/-- The associator of bimodules on representatives in {lean}`P.X ⊗ Q.X ⊗ L.X` is the associator of
+the underlying objects. This is {name}`Bimod.tensorπ_associatorBimod_hom_hom`, stated with
+{lean}`(· ⊗ · : Bimod R R → Bimod R R → Bimod R R)` and {lean}`α_ P Q L`. -/
 @[reassoc]
 theorem tensorπ_associator_hom_hom (P Q L : Bimod R R) :
     tensorπ P Q ▷ L.X ≫ tensorπ (P ⊗ Q) L ≫ (α_ P Q L).hom.hom =
@@ -365,22 +382,22 @@ theorem tensorπ_associator_hom_hom (P Q L : Bimod R R) :
   tensorπ_associatorBimod_hom_hom P Q L
 
 /-- The left unitor of bimodules is induced by the left action. This is
-`Bimod.tensorπ_leftUnitorBimod_hom_hom`, stated with `λ_`. -/
+{name}`Bimod.tensorπ_leftUnitorBimod_hom_hom`, stated with {lean}`λ_ P`. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_leftUnitor_hom_hom (P : Bimod R R) :
     tensorπ (regular R) P ≫ (λ_ P).hom.hom = P.actLeft :=
   tensorπ_leftUnitorBimod_hom_hom P
 
 /-- The right unitor of bimodules is induced by the right action. This is
-`Bimod.tensorπ_rightUnitorBimod_hom_hom`, stated with `ρ_`. -/
+{name}`Bimod.tensorπ_rightUnitorBimod_hom_hom`, stated with {lean}`ρ_ P`. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_rightUnitor_hom_hom (P : Bimod R R) :
     tensorπ P (regular R) ≫ (ρ_ P).hom.hom = P.actRight :=
   tensorπ_rightUnitorBimod_hom_hom P
 
 variable [BraidedCategory C] in
-/-- If the right actions of two `R`-`R`-bimodules are their left actions precomposed with the
-inverse braiding, then so is the right action of their tensor product. -/
+/-- If the right actions of two {lean}`R`-{lean}`R`-bimodules are their left actions precomposed
+with the inverse braiding, then so is the right action of their tensor product. -/
 theorem tensorBimod_actRight_eq (P Q : Bimod R R)
     (hP : P.actRight = (β_ R.X P.X).inv ≫ P.actLeft)
     (hQ : Q.actRight = (β_ R.X Q.X).inv ≫ Q.actLeft) :

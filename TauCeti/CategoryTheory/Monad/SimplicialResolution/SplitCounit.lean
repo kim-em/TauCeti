@@ -7,31 +7,40 @@ module
 
 public import TauCeti.CategoryTheory.Monad.SimplicialResolution.Augmented
 public import TauCeti.AlgebraicTopology.SimplicialObject.Op
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extra degeneracies of comonad resolutions from sections of the counit
 
-Let `G` be a comonad. If the counit `G X ⟶ X` has a section `a`, then the augmented simplicial
-resolution of `X` is contractible. Inserting `a` as the innermost layer, the maps
-`G^(n+1) a : G^(n+1) X ⟶ G^(n+2) X` together with `a` form an extra degeneracy that splits the
-*last* face, the counit at the innermost position. Reversing the simplicial part along
-`SimplexCategory.rev` with `SimplicialObject.Augmented.opFunctor` turns it into Mathlib's
-`SimplicialObject.Augmented.ExtraDegeneracy`, which splits the zeroth face:
-`Comonad.opResolutionExtraDegeneracy`.
+Let $`G` be a comonad. If the counit $`G X \longrightarrow X` has a section $`a`, then the augmented
+simplicial resolution of $`X` is contractible. Inserting $`a` as the innermost layer, the maps
+$`G^{n+1} a : G^{n+1} X \longrightarrow G^{n+2} X` together with $`a` form an extra degeneracy that
+splits the _last_ face, the counit at the innermost position. Reversing the simplicial part along
+{name}`SimplexCategory.rev` with
+{name (full := CategoryTheory.SimplicialObject.Augmented.opFunctor)}`SimplicialObject.Augmented.opFunctor`
+turns it into Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy)}`SimplicialObject.Augmented.ExtraDegeneracy`,
+which splits the zeroth face:
+{forward (full := CategoryTheory.Comonad.opResolutionExtraDegeneracy)}`Comonad.opResolutionExtraDegeneracy`.
 
-The main case is a free object `G W`, where the comultiplication `G W ⟶ G (G W)` is a section of
-the counit (`Comonad.isSplitEpi_ε_app_obj`): `Comonad.freeOpResolutionExtraDegeneracy`. This
-expresses the projectivity of free objects relative to the comonad, the input for the vanishing of
-comonad cohomology whose first argument is such an object.
+The main case is a free object $`G W`, where the comultiplication $`G W \longrightarrow G (G W)` is
+a section of the counit
+({forward (full := CategoryTheory.Comonad.isSplitEpi_ε_app_obj)}`Comonad.isSplitEpi_ε_app_obj`):
+{forward (full := CategoryTheory.Comonad.freeOpResolutionExtraDegeneracy)}`Comonad.freeOpResolutionExtraDegeneracy`.
+This expresses the projectivity of free objects relative to the comonad, the input for the vanishing
+of comonad cohomology whose first argument is such an object.
 
-To compare the innermost layer with the outermost one, `Comonad.resolutionStageSuccObjIso` from
-`SimplicialResolution.Basic` identifies `G^n (G X)` with `G^(n+1) X`. Through it, the last face
-is the counit at the innermost position, and the remaining faces and degeneracies are those of the
-resolution of `G X`.
+To compare the innermost layer with the outermost one,
+{name (full := CategoryTheory.Comonad.resolutionStageSuccObjIso)}`Comonad.resolutionStageSuccObjIso`
+from {module}`TauCeti.CategoryTheory.Monad.SimplicialResolution.Basic` identifies $`G^n (G X)` with
+$`G^{n+1} X`. Through it, the last face is the counit at the innermost position, and the remaining
+faces and degeneracies are those of the resolution of $`G X`.
 
 ## References
 
-* M. Barr and J. Beck, *Homology and standard constructions*, in *Seminar on Triples and
+* M. Barr and J. Beck, _Homology and standard constructions_, in *Seminar on Triples and
   Categorical Homology Theory*, Lecture Notes in Math. 80, Springer, 1969, §1.
 * A. M. Gainutdinov, J. Haferkamp and C. Schweigert, *Davydov–Yetter cohomology, comonads and
   Ocneanu rigidity*, Adv. Math. 414 (2023), arXiv:1910.06094, Lemma 2.5.
@@ -68,14 +77,15 @@ lemma opFunctor_augmentedSimplicialResolution_obj_left_σ (X : C) {n : ℕ}
 
 variable {G} {X : C}
 
-/-- Inserting `f` as the innermost layer, then applying the last face, applies `f ≫ ε`. -/
+/-- Inserting {lean}`f` as the innermost layer, then applying the last face, applies
+$`f \gg \varepsilon`. -/
 private lemma map_comp_hom_comp_resolutionFace_last {Y : C} (f : Y ⟶ G.obj X) (n : ℕ) :
     ((G.resolutionStage n).map f ≫ (G.resolutionStageSuccObjIso n X).hom) ≫
         (G.resolutionFace n (Fin.last n)).app X =
       (G.resolutionStage n).map (f ≫ G.ε.app X) := by
   rw [Category.assoc, resolutionStageSuccObjIso_hom_comp_resolutionFace_last, Functor.map_comp]
 
-/-- Inserting `f` as the innermost layer commutes with every face but the last. -/
+/-- Inserting {lean}`f` as the innermost layer commutes with every face but the last. -/
 private lemma map_comp_hom_comp_resolutionFace_castSucc {Y : C} (f : Y ⟶ G.obj X) (n : ℕ)
     (j : Fin (n + 1)) :
     ((G.resolutionStage (n + 1)).map f ≫ (G.resolutionStageSuccObjIso (n + 1) X).hom) ≫
@@ -85,7 +95,7 @@ private lemma map_comp_hom_comp_resolutionFace_castSucc {Y : C} (f : Y ⟶ G.obj
   rw [Category.assoc, resolutionStageSuccObjIso_hom_comp_resolutionFace_castSucc,
     NatTrans.naturality_assoc]
 
-/-- Inserting `f` as the innermost layer commutes with every degeneracy but the last. -/
+/-- Inserting {lean}`f` as the innermost layer commutes with every degeneracy but the last. -/
 private lemma map_comp_hom_comp_resolutionDegeneracy_castSucc {Y : C} (f : Y ⟶ G.obj X)
     (n : ℕ) (j : Fin (n + 1)) :
     ((G.resolutionStage (n + 1)).map f ≫ (G.resolutionStageSuccObjIso (n + 1) X).hom) ≫
@@ -95,9 +105,10 @@ private lemma map_comp_hom_comp_resolutionDegeneracy_castSucc {Y : C} (f : Y ⟶
   rw [Category.assoc, resolutionStageSuccObjIso_hom_comp_resolutionDegeneracy_castSucc,
     NatTrans.naturality_assoc]
 
-/-- A section `a` of the counit `G X ⟶ X` gives an extra degeneracy of the augmented resolution
-of `X`, reversed along `SimplexCategory.rev`. It inserts `a` as the innermost layer: the section of
-the augmentation is `a`, and the degree `n` map is `G^(n+1) a`. -/
+/-- A section {lean}`a` of the counit $`G X \longrightarrow X` gives an extra degeneracy of the
+augmented resolution of {lean}`X`, reversed along {name}`SimplexCategory.rev`. It inserts {lean}`a`
+as the innermost layer: the section of the augmentation is {lean}`a`, and the degree $`n` map is
+$`G^{n+1} a`. -/
 def opResolutionExtraDegeneracy (a : SplitEpi (G.ε.app X)) :
     SimplicialObject.Augmented.ExtraDegeneracy
       (SimplicialObject.Augmented.opFunctor.obj (G.augmentedSimplicialResolution.obj X)) where
@@ -135,7 +146,7 @@ def opResolutionExtraDegeneracy (a : SplitEpi (G.ε.app X)) :
 lemma opResolutionExtraDegeneracy_s' (a : SplitEpi (G.ε.app X)) :
     (opResolutionExtraDegeneracy a).s' = a.section_ := (rfl)
 
-/-- In degree `n`, the extra degeneracy applies `G^(n+1)` to the section of the counit. -/
+/-- In degree {lean}`n`, the extra degeneracy applies $`G^{n+1}` to the section of the counit. -/
 lemma opResolutionExtraDegeneracy_s (a : SplitEpi (G.ε.app X)) (n : ℕ) :
     (opResolutionExtraDegeneracy a).s n =
       (G.resolutionStage (n + 1)).map a.section_ ≫
@@ -143,12 +154,12 @@ lemma opResolutionExtraDegeneracy_s (a : SplitEpi (G.ε.app X)) (n : ℕ) :
 
 variable (G)
 
-/-- At a free object `G W`, the counit is split by the comultiplication. -/
+/-- At a free object $`G W`, the counit is split by the comultiplication. -/
 instance isSplitEpi_ε_app_obj (W : C) : IsSplitEpi (G.ε.app (G.obj W)) :=
   IsSplitEpi.mk' ⟨G.δ.app W, G.left_counit W⟩
 
-/-- At a free object `G W`, the comultiplication `G W ⟶ G (G W)` is a section of the counit, and
-gives an extra degeneracy of the reversed augmented resolution of `G W`. -/
+/-- At a free object $`G W`, the comultiplication $`G W \longrightarrow G (G W)` is a section of the
+counit, and gives an extra degeneracy of the reversed augmented resolution of $`G W`. -/
 def freeOpResolutionExtraDegeneracy (W : C) :
     SimplicialObject.Augmented.ExtraDegeneracy
       (SimplicialObject.Augmented.opFunctor.obj
@@ -159,7 +170,7 @@ def freeOpResolutionExtraDegeneracy (W : C) :
 lemma freeOpResolutionExtraDegeneracy_s' (W : C) :
     (G.freeOpResolutionExtraDegeneracy W).s' = G.δ.app W := (rfl)
 
-/-- At a free object, the extra degeneracy in degree `n` applies `G^(n+1)` to the
+/-- At a free object, the extra degeneracy in degree {lean}`n` applies $`G^{n+1}` to the
 comultiplication. -/
 lemma freeOpResolutionExtraDegeneracy_s (W : C) (n : ℕ) :
     (G.freeOpResolutionExtraDegeneracy W).s n =

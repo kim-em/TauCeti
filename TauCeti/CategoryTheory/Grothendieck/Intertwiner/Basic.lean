@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Grothendieck.Pushforward
 
+set_option doc.verso true
+
 /-!
 # Intertwiners of represented actions over different bases
 
@@ -17,16 +19,19 @@ between the original and transported section limits, without requiring a limit
 of the intermediate restricted diagram. Vertical labels commute with this map.
 
 The construction uses the existing strict sections, their pullback and pushforward,
-and `CategoryTheory.NatTrans.reindexLimitMap`. Naturality of the pullback
+and {name}`CategoryTheory.NatTrans.reindexLimitMap`. Naturality of the pullback
 identification and of coefficient pushforward gives label-equivariance before
 and after taking limits.
 
 ## Attribution
 
-Adapted from `Mei/CategoryTheory/Grothendieck/Intertwiner/Basic.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/Intertwiner/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original author credit is retained; the file uses the required Tau Ceti copyright header.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Grothendieck/Intertwiner/Basic.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section

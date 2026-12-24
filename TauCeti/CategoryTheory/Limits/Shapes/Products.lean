@@ -12,121 +12,147 @@ public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Data.Int.Interval
 public import Mathlib.Order.SuccPred.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split maps between (co)products, and cokernels of maps between coproducts
 
 ## Products of split epimorphisms are split
 
-A product `Limits.Pi.map p : ∏ᶜ f ⟶ ∏ᶜ g` of split epimorphisms `p b : f b ⟶ g b`, indexed by a
-type of any size, is a split epimorphism, with section the product of the sections
-(`TauCeti.isSplitEpi_piMap`). Unlike `CategoryTheory.Limits.Pi.map_epi`, this needs no finiteness
-and no biproducts; it is how products of skyscraper presheaves are shown to be flasque.
+A product $`\operatorname{Pi.map}(p) : \prod f \longrightarrow \prod g`
+({name}`CategoryTheory.Limits.Pi.map`) of split epimorphisms $`p b : f b \longrightarrow g b`,
+indexed by a type of any size, is a split epimorphism, with section the product of the sections
+({forward}`TauCeti.isSplitEpi_piMap`). Unlike {name}`CategoryTheory.Limits.Pi.map_epi`, this needs
+no finiteness and no biproducts; it is how products of skyscraper presheaves are shown to be
+flasque.
 
 ## Naturality of the coproduct comparison
 
-For a functor `G`, the comparison map `sigmaComparison G f : ∐ (G ∘ f) ⟶ G (∐ f)` is natural with
-respect to maps of families: it commutes with `Sigma.map p` on both sides
-(`TauCeti.sigmaComparison_map_sigmaMap`). Mathlib states the analogous fact for `Sigma.desc`.
+For a functor $`G`, the comparison map
+$`\operatorname{sigmaComparison}(G, f) : \coprod (G \circ f) \longrightarrow G(\coprod f)` is
+natural with respect to maps of families: it commutes with {forward_lean}`Sigma.map p` on both sides
+({forward}`TauCeti.sigmaComparison_map_sigmaMap`). Mathlib states the analogous fact for
+{name (full := CategoryTheory.Limits.Sigma.desc)}`Sigma.desc`.
 
 ## Reindexing a coproduct along an injection is split
 
-Let `X : I → C` be a family of objects of a category with zero morphisms, and let `f : J → I` be
-injective.  When both coproducts exist, reindexing along `f` gives a map
-`∐ (fun j ↦ X (f j)) ⟶ ∐ X`, and this file shows that it is a split monomorphism
-(`TauCeti.isSplitMono_sigmaMap'`): the retraction sends the summand indexed by `f j` back to the
-one indexed by `j`, and kills the summands indexed outside the range of `f`.  The index types may
-live in any universes, and no other coproducts are needed.
+Let $`X : I \to C` be a family of objects of a category with zero morphisms, and let $`f : J \to I`
+be injective. When both coproducts exist, reindexing along $`f` gives a map
+$`\coprod_j X(f(j)) \longrightarrow \coprod X`, and this file shows that it is a split monomorphism
+({forward}`TauCeti.isSplitMono_sigmaMap'`): the retraction sends the summand indexed by $`f(j)` back
+to the one indexed by $`j`, and kills the summands indexed outside the range of $`f`. The index
+types may live in any universes, and no other coproducts are needed.
 
-Mathlib's `CategoryTheory.Limits.MonoCoprod.mono_map'_of_injective` proves the same map is a
-monomorphism in a category satisfying `MonoCoprod`; the splitting below needs zero morphisms
-instead, and is the stronger statement in the situations where both apply.
+Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Limits.MonoCoprod")}`CategoryTheory.Limits.MonoCoprod.mono_map'_of_injective`
+proves the same map is a monomorphism in a category satisfying
+{name (scope := "Mathlib.CategoryTheory.Limits.MonoCoprod")}`CategoryTheory.Limits.MonoCoprod`; the
+splitting below needs zero morphisms instead, and is the stronger statement in the situations where
+both apply.
 
-Dually, reindexing a product `∏ X ⟶ ∏ (fun j ↦ X (f j))` along an injective `f` is a split
-epimorphism (`TauCeti.isSplitEpi_piMap'`): the section extends by zero on the factors indexed
-outside the range of `f`.
+Dually, reindexing a product $`\prod X \longrightarrow \prod_j X(f(j))` along an injective $`f` is a
+split epimorphism ({forward}`TauCeti.isSplitEpi_piMap'`): the section extends by zero on the factors
+indexed outside the range of $`f`.
 
 Chain complexes built as coproducts over a set of simplices, singular or simplicial, get their
 degreewise splittings this way: for a pair of spaces the singular simplices of the subspace form a
 subset of those of the ambient space, so the short exact sequence of chains of the pair is split in
-each degree, and therefore stays exact after applying a contravariant `Hom(-, M)`.
+each degree, and therefore stays exact after applying a contravariant $`\operatorname{Hom}(-, M)`.
 
 ## The kernel of the codiagonal
 
-Let `R` be an object of a preadditive category, and let `ι` be a type with a
-distinguished element `i₀`.  The codiagonal `Sigma.desc (fun _ ↦ 𝟙 R) : ∐ (fun _ : ι ↦ R) ⟶ R`,
-the identity on every summand, is a split epimorphism with section the inclusion of the summand
-`i₀`, and its kernel is the coproduct of the summands indexed by `i ≠ i₀`, embedded through the
-differences `ι_i - ι_{i₀}` of coproduct inclusions (`TauCeti.sigmaιSubι`).  The short complex
-`∐_{i ≠ i₀} R ⟶ ∐_ι R ⟶ R` is split (`TauCeti.sigmaDescIdSplitting`), which identifies the kernel
-of the codiagonal with `∐_{i ≠ i₀} R` (`TauCeti.kernelSigmaDescIdIso`).
+Let $`R` be an object of a preadditive category, and let $`\iota` be a type with a distinguished
+element $`i_0`. The codiagonal
+$`\operatorname{Sigma.desc}(i \mapsto \mathrm{id}_R) : \coprod_{\iota} R \longrightarrow R`
+({name}`CategoryTheory.Limits.Sigma.desc`), the identity on every summand, is a split
+epimorphism with section the inclusion of the summand $`i_0`, and its kernel
+is the coproduct of the summands indexed by $`i \ne i_0`, embedded through the differences
+$`\iota_i - \iota_{i_0}` of coproduct inclusions ({forward}`TauCeti.sigmaιSubι`). The short complex
+$`\coprod_{i \ne i_0} R \longrightarrow \coprod_{\iota} R \longrightarrow R` is split
+({forward}`TauCeti.sigmaDescIdSplitting`), which identifies the kernel of the codiagonal with
+$`\coprod_{i \ne i_0} R` ({forward}`TauCeti.kernelSigmaDescIdIso`).
 
 Reduced homology in degree zero is the kernel of an augmentation of this form, so this identifies
 it with a coproduct indexed by the path components other than that of a chosen basepoint.
 
 ## Cokernels commute with coproducts
 
-In a category with zero morphisms, let `f i : X i ⟶ Y i` be a family of morphisms with cokernels
-`c i`, and let `g : ∐ X ⟶ ∐ Y` be the morphism between coproducts induced by the `f i`.  A cokernel
-of `g` is then a coproduct of the cokernels `c i`, with legs induced by the coproduct inclusions
-(`TauCeti.isColimitCofanMkCokernelCofork`).  The relative chains of a pair are the cokernel of the
-map from the chains of the subspace to those of the ambient space, so this is how additivity
-passes from absolute to relative chains.
+In a category with zero morphisms, let $`f i : X i \longrightarrow Y i` be a family of morphisms
+with cokernels $`c(i)`, and let $`g : \coprod X \longrightarrow \coprod Y` be the morphism between
+coproducts induced by the $`f(i)`. A cokernel of $`g` is then a coproduct of the cokernels $`c(i)`,
+with legs induced by the coproduct inclusions ({forward}`TauCeti.isColimitCofanMkCokernelCofork`).
+The relative chains of a pair are the cokernel of the map from the chains of the subspace to those
+of the ambient space, so this is how additivity passes from absolute to relative chains.
 
-## `𝟙 - τ` on a coproduct over a free `ℤ`-set is split
+## $`𝟙 - \tau` on a coproduct over a free $`\mathbb{Z}`-set is split
 
-Let `e` be a permutation of a type `S`, and suppose some height `h : S → ℤ` satisfies
-`h (e s) = h s + 1`, so that `e` generates a free action of `ℤ` on `S`.  On a coproduct
-`⨁_S R` of copies of one object of a preadditive category, let `t` send the summand of `s` to the
-summand of `e s`.  Then `𝟙 - t` is a split monomorphism (`TauCeti.isSplitMono_id_sub`).  The
-retraction `TauCeti.shiftRetraction` telescopes along each orbit, from height `0` to the summand
-at hand.  This is why the chains of an infinite cyclic cover inject into themselves under
-`𝟙 - τ_*`, for the deck transformation `τ`.
+Let $`e` be a permutation of a type $`S`, and suppose some height $`h : S \to \mathbb{Z}` satisfies
+$`h(e(s)) = h(s) + 1`, so that $`e` generates a free action of $`\mathbb{Z}` on $`S`. On a coproduct
+$`\bigoplus_S R` of copies of one object of a preadditive category, let $`t` send the summand of
+$`s` to the summand of $`e(s)`. Then $`𝟙 - t` is a split monomorphism
+({forward}`TauCeti.isSplitMono_id_sub`). The retraction {forward}`TauCeti.shiftRetraction`
+telescopes along each orbit, from height $`0` to the summand at hand. This is why the chains of an
+infinite cyclic cover inject into themselves under $`\mathbb{1} - \tau_*`, for the deck
+transformation $`\tau`.
 
 ## Coproducts of families with finite support
 
-In a category with zero morphisms and finite coproducts, a family of objects indexed by an
-arbitrary type has a coproduct as soon as only finitely many of its objects are nonzero
-(`TauCeti.hasCoproduct_of_finite_setOf_not_isZero`): the coproduct of the nonzero objects is a
-coproduct of the whole family. This is how a bounded complex has coproducts over the infinitely
+In a category with zero morphisms and finite coproducts, a family of objects indexed by an arbitrary
+type has a coproduct as soon as only finitely many of its objects are nonzero
+({forward}`TauCeti.hasCoproduct_of_finite_setOf_not_isZero`): the coproduct of the nonzero objects
+is a coproduct of the whole family. This is how a bounded complex has coproducts over the infinitely
 many degrees in a residue class, as used by its periodic compression.
 
 ## Coproducts with a single non-initial summand, reindexing, and iterated decompositions
 
-If every summand of a coproduct other than the one indexed by `i` is an initial object, the
-inclusion of the summand `i` is an isomorphism (`Cofan.IsColimit.isIso_inj_of_isInitial`). This
-computes a Day convolution of symmetric sequences with a symmetric sequence concentrated in level
-zero, whose wedge decomposition has a single summand that is not the point.
+If every summand of a coproduct other than the one indexed by $`i` is an initial object, the
+inclusion of the summand $`i` is an isomorphism
+({forward (full := CategoryTheory.Limits.Cofan.IsColimit.isIso_inj_of_isInitial)}`Cofan.IsColimit.isIso_inj_of_isInitial`).
+This computes a Day convolution of symmetric sequences with a symmetric sequence concentrated in
+level zero, whose wedge decomposition has a single summand that is not the point.
 
 Reindexing a colimit cofan along an equivalence of index types and summand isomorphisms yields a
-colimit cofan (`Cofan.isColimitOfEquiv`), and a cofan whose summands each decompose as coproducts
-is a colimit whenever the resulting sigma-indexed cofan is a colimit
-(`Cofan.isColimitOfIsColimitSigma`, converse to `Cofan.isColimitTrans`). Dually, a limit fan
-reindexed along an equivalence and factor isomorphisms is a limit fan (`Fan.isLimitOfEquiv`), and a
-fan whose factors each decompose as products is a limit whenever the resulting sigma-indexed fan is
-a limit (`Fan.isLimitOfIsLimitSigma`).
+colimit cofan
+({forward (full := CategoryTheory.Limits.Cofan.isColimitOfEquiv)}`Cofan.isColimitOfEquiv`), and a
+cofan whose summands each decompose as coproducts is a colimit whenever the resulting sigma-indexed
+cofan is a colimit
+({forward (full := CategoryTheory.Limits.Cofan.isColimitOfIsColimitSigma)}`Cofan.isColimitOfIsColimitSigma`,
+converse to {name (full := CategoryTheory.Limits.Cofan.isColimitTrans)}`Cofan.isColimitTrans`).
+Dually, a limit fan reindexed along an equivalence and factor isomorphisms is a limit fan
+({forward (full := CategoryTheory.Limits.Fan.isLimitOfEquiv)}`Fan.isLimitOfEquiv`), and a fan whose
+factors each decompose as products is a limit whenever the resulting sigma-indexed fan is a limit
+({forward (full := CategoryTheory.Limits.Fan.isLimitOfIsLimitSigma)}`Fan.isLimitOfIsLimitSigma`).
 Zero summands can be dropped from a coproduct: restricting a colimit cofan to a set of indices
 outside of which every summand is a zero object gives a colimit cofan
-(`Cofan.isColimitRestrictOfIsZero`).
+({forward (full := CategoryTheory.Limits.Cofan.isColimitRestrictOfIsZero)}`Cofan.isColimitRestrictOfIsZero`).
 
-A morphism `Sigma.desc F` out of a coproduct is an isomorphism exactly when the morphism out of
-the coproduct of the family reindexed along an equivalence of index types is
-(`Sigma.isIso_desc_comp_equiv_iff`), since the two differ by the isomorphism `Sigma.reindex`.
+A morphism {name (full := CategoryTheory.Limits.Sigma.desc)}`Sigma.desc` $`F` out of a coproduct is
+an isomorphism exactly when the morphism out of the coproduct of the family reindexed along an
+equivalence of index types is
+({forward (full := CategoryTheory.Limits.Sigma.isIso_desc_comp_equiv_iff)}`Sigma.isIso_desc_comp_equiv_iff`),
+since the two differ by the isomorphism
+{name (full := CategoryTheory.Limits.Sigma.reindex)}`Sigma.reindex`.
 
 ## Finite partial sums of projections onto summands
 
-In a preadditive category, the endomorphism `∑ j ∈ t, Sigma.π g j ≫ Sigma.ι g j` of a coproduct
-`∐ g` is the identity on each summand indexed by `t` (`Sigma.ι_comp_sum_π_comp_ι`). Since a vector
-of a coproduct of modules or representations lies in finitely many summands, this computes it as the
-finite sum of its components.
+In a preadditive category, the endomorphism $`\sum_{j \in t} \pi_j \gg \iota_j` of a coproduct
+$`\coprod g` is the identity on each summand indexed by $`t`
+({forward (full := CategoryTheory.Limits.Sigma.ι_comp_sum_π_comp_ι)}`Sigma.ι_comp_sum_π_comp_ι`).
+Since a vector of a coproduct of modules or representations lies in finitely many summands, this
+computes it as the finite sum of its components.
 
 ## Reindexing the map out of a coproduct
 
-For an equivalence `e : β ≃ α` and a family `π a : X a ⟶ B`, the map out of `∐ (X ∘ e)` induced
-by `fun b ↦ π (e b)` is Mathlib's reindexing isomorphism `Sigma.reindex e X` followed by
-`Sigma.desc π` (`Sigma.reindex_hom_comp_desc`). In particular one of these maps out of a coproduct
-is an epimorphism if and only if the other is (`Sigma.epi_desc_reindex_iff`), which transports joint
-epimorphy of a finite family to a family indexed by `Fin n`.
+For an equivalence $`e : \beta \simeq \alpha` and a family $`\pi a : X a \longrightarrow B`, the map
+out of $`\coprod (X \circ e)` induced by $`b \mapsto \pi(e(b))` is Mathlib's reindexing isomorphism
+{name (full := CategoryTheory.Limits.Sigma.reindex)}`Sigma.reindex` applied to $`e` and $`X`
+followed by {name (full := CategoryTheory.Limits.Sigma.desc)}`Sigma.desc` applied to $`\pi`
+({forward (full := CategoryTheory.Limits.Sigma.reindex_hom_comp_desc)}`Sigma.reindex_hom_comp_desc`).
+In particular one of these maps out of a coproduct is an epimorphism if and only if the other is
+({forward (full := CategoryTheory.Limits.Sigma.epi_desc_reindex_iff)}`Sigma.epi_desc_reindex_iff`),
+which transports joint epimorphy of a finite family to a family indexed by {forward_lean}`Fin n`.
 -/
 
 public section
@@ -153,7 +179,8 @@ variable {C D : Type*} [Category* C] [Category* D] (G : C ⥤ D) {β : Type*} {f
   [HasCoproduct f] [HasCoproduct g] [HasCoproduct fun b ↦ G.obj (f b)]
   [HasCoproduct fun b ↦ G.obj (g b)]
 
-/-- The comparison map `∐ (G ∘ f) ⟶ G (∐ f)` is natural with respect to maps of families. -/
+/-- The comparison map $`\coprod (G \circ f) \longrightarrow G(\coprod f)` is natural with respect
+to maps of families. -/
 @[reassoc]
 theorem sigmaComparison_map_sigmaMap (p : ∀ b, f b ⟶ g b) :
     sigmaComparison G f ≫ G.map (Limits.Sigma.map p) =
@@ -211,9 +238,9 @@ noncomputable section Codiagonal
 variable {C : Type*} [Category* C] [Preadditive C] (R : C) {ι : Type*} (i₀ : ι)
   [HasCoproduct fun _ : ι ↦ R] [HasCoproduct fun _ : {i // i ≠ i₀} ↦ R]
 
-/-- The morphism `∐_{i ≠ i₀} R ⟶ ∐_ι R` whose component at `i` is the difference `ι_i - ι_{i₀}`
-of coproduct inclusions.  It is a kernel of the codiagonal `∐_ι R ⟶ R`
-(`TauCeti.isKernelSigmaιSubι`). -/
+/-- The morphism $`\coprod_{i \ne i_0} R \longrightarrow \coprod_{\iota} R` whose component at $`i`
+is the difference $`\iota_i - \iota_{i_0}` of coproduct inclusions. It is a kernel of the codiagonal
+$`\coprod_{\iota} R \longrightarrow R` ({forward}`TauCeti.isKernelSigmaιSubι`). -/
 def sigmaιSubι : (∐ fun _ : {i // i ≠ i₀} ↦ R) ⟶ ∐ fun _ : ι ↦ R :=
   Sigma.desc fun i ↦ Sigma.ι (fun _ : ι ↦ R) i.val - Sigma.ι (fun _ : ι ↦ R) i₀
 
@@ -230,8 +257,8 @@ lemma sigmaιSubι_desc_id : sigmaιSubι R i₀ ≫ Sigma.desc (fun _ ↦ 𝟙 
   simp [Preadditive.sub_comp]
 
 open scoped Classical in
-/-- The retraction of `TauCeti.sigmaιSubι`: the identity on the summands indexed by `i ≠ i₀` and
-zero on the summand indexed by `i₀`. -/
+/-- The retraction of {name}`TauCeti.sigmaιSubι`: the identity on the summands indexed by
+$`i \ne i_0` and zero on the summand indexed by {lean}`i₀`. -/
 def sigmaιSubιRetraction : (∐ fun _ : ι ↦ R) ⟶ ∐ fun _ : {i // i ≠ i₀} ↦ R :=
   Sigma.desc fun i ↦ if h : i = i₀ then 0 else Sigma.ι (fun _ : {i // i ≠ i₀} ↦ R) ⟨i, h⟩
 
@@ -246,13 +273,14 @@ lemma ι_sigmaιSubιRetraction_self :
     Sigma.ι (fun _ : ι ↦ R) i₀ ≫ sigmaιSubιRetraction R i₀ = 0 := by
   simp [sigmaιSubιRetraction]
 
-/-- The short complex `∐_{i ≠ i₀} R ⟶ ∐_ι R ⟶ R` formed by the differences of coproduct
-inclusions and the codiagonal. -/
+/-- The short complex $`\coprod_{i \ne i_0} R \longrightarrow \coprod_{\iota} R \longrightarrow R`
+formed by the differences of coproduct inclusions and the codiagonal. -/
 abbrev sigmaDescIdShortComplex : ShortComplex C :=
   ShortComplex.mk (sigmaιSubι R i₀) (Sigma.desc fun _ ↦ 𝟙 R) (sigmaιSubι_desc_id R i₀)
 
-/-- The short complex `∐_{i ≠ i₀} R ⟶ ∐_ι R ⟶ R` is split: the inclusion of the summand `i₀`
-sections the codiagonal, and `TauCeti.sigmaιSubιRetraction` retracts the differences. -/
+/-- The short complex $`\coprod_{i \ne i_0} R \longrightarrow \coprod_{\iota} R \longrightarrow R`
+is split: the inclusion of the summand {lean}`i₀` sections the codiagonal, and
+{name}`TauCeti.sigmaιSubιRetraction` retracts the differences. -/
 def sigmaDescIdSplitting : (sigmaDescIdShortComplex R i₀).Splitting where
   r := sigmaιSubιRetraction R i₀
   s := Sigma.ι (fun _ : ι ↦ R) i₀
@@ -268,8 +296,8 @@ def sigmaDescIdSplitting : (sigmaDescIdShortComplex R i₀).Splitting where
     · simp [Preadditive.comp_add, h]
 
 /-- The differences of coproduct inclusions form a kernel of the codiagonal: a morphism killed by
-the codiagonal lifts through the retraction `TauCeti.sigmaιSubιRetraction`.  Unlike
-`CategoryTheory.ShortComplex.Splitting.fIsKernel`, this needs no zero object. -/
+the codiagonal lifts through the retraction {name}`TauCeti.sigmaιSubιRetraction`.  Unlike
+{name}`CategoryTheory.ShortComplex.Splitting.fIsKernel`, this needs no zero object. -/
 def isKernelSigmaιSubι :
     IsLimit (KernelFork.ofι (sigmaιSubι R i₀) (sigmaιSubι_desc_id R i₀)) :=
   KernelFork.IsLimit.ofι _ _ (fun x _ ↦ x ≫ (sigmaDescIdSplitting R i₀).r)
@@ -280,8 +308,8 @@ def isKernelSigmaιSubι :
       -- `f ≫ r = 𝟙`, so `m = m ≫ f ≫ r = x ≫ r`.
       simpa [← hm] using m ≫= (sigmaDescIdSplitting R i₀).f_r.symm)
 
-/-- The kernel of the codiagonal `∐_ι R ⟶ R` is the coproduct of the copies of `R` indexed by
-`i ≠ i₀`. -/
+/-- The kernel of the codiagonal $`\coprod_{\iota} R \longrightarrow R` is the coproduct of the
+copies of {lean}`R` indexed by $`i \ne i_0`. -/
 def kernelSigmaDescIdIso [HasKernel (Sigma.desc fun _ : ι ↦ 𝟙 R)] :
     kernel (Sigma.desc fun _ : ι ↦ 𝟙 R) ≅ ∐ fun _ : {i // i ≠ i₀} ↦ R :=
   IsLimit.conePointUniqueUpToIso (kernelIsKernel _) (isKernelSigmaιSubι R i₀)
@@ -310,10 +338,11 @@ private lemma comp_cofanDesc_eq_zero (s : Cofan fun i ↦ (c i).pt) :
       comp_zero]
 
 include hX hg hφ in
-/-- **Cokernels commute with coproducts.**  Let `f i : X i ⟶ Y i` be a family of morphisms with
-cokernels `c i`, and let `g : ∐ X ⟶ ∐ Y` be the morphism between coproducts induced by the `f i`.
-Then a cokernel `c'` of `g` is the coproduct of the cokernels `c i`, with legs the maps
-`φ i : (c i).pt ⟶ c'.pt` induced by the coproduct inclusions `Y i ⟶ ∐ Y`. -/
+/-- *Cokernels commute with coproducts.* Let $`f i : X i \longrightarrow Y i` be a family of
+morphisms with cokernels $`c(i)`, and let $`g : \coprod X \longrightarrow \coprod Y` be the morphism
+between coproducts induced by the $`f(i)`. Then a cokernel {lean}`c'` of {lean}`g` is the coproduct
+of the cokernels $`c(i)`, with legs the maps $`\varphi(i)` from the point of $`c(i)` to the point of
+$`c'` induced by the coproduct inclusions $`Y(i) \longrightarrow \coprod Y`. -/
 def isColimitCofanMkCokernelCofork : IsColimit (Cofan.mk c'.pt φ) :=
   Cofan.IsColimit.mk _
     (fun s ↦ hc'.desc (CokernelCofork.ofπ _ (comp_cofanDesc_eq_zero hX hY hg s)))
@@ -331,17 +360,19 @@ noncomputable section Shift
 variable {C : Type*} [Category* C] [Preadditive C] {S : Type*} {R : C}
   {c : Cofan fun _ : S ↦ R} (hc : IsColimit c) (e : Equiv.Perm S) (h : S → ℤ)
 
-/-- The telescoping retraction of `𝟙 - e_*` on a coproduct `⨁_S R`, for a permutation `e` of `S`
-raising a height `h : S → ℤ` by one.  On the summand of `s`, at height `m = h s`, it is
-`∑_{m ≤ k < 0} ι_{e^(k - m) s} - ∑_{0 ≤ k < m} ι_{e^(k - m) s}`: for `m < 0` the sum of the summands
-at heights `m, …, -1` of the `e`-orbit of `s`, and for `m ≥ 0` minus the sum of those at heights
-`0, …, m - 1` (see `TauCeti.id_sub_comp_shiftRetraction`). -/
+/-- The telescoping retraction of $`\mathbb{1} - e_*` on a coproduct $`\bigoplus_S R`, for a
+permutation {lean}`e` of {lean}`S` raising a height $`h : S \to \mathbb{Z}` by one. On the summand
+of $`s`, at height $`m = h(s)`, it is
+$`\sum_{m \le k < 0} \iota_{e^{k - m} s} - \sum_{0 \le k < m} \iota_{e^{k - m} s}`: for $`m < 0` the
+sum of the summands at heights $`m, \ldots, -1` of the {lean}`e`-orbit of $`s`, and for $`m \ge 0`
+minus the sum of those at heights $`0, \ldots, m - 1` (see
+{forward}`TauCeti.id_sub_comp_shiftRetraction`). -/
 def shiftRetraction : c.pt ⟶ c.pt :=
   Cofan.IsColimit.desc hc fun s ↦
     ∑ k ∈ Finset.Ico (h s) 0, c.inj ((e ^ (k - h s)) s) -
       ∑ k ∈ Finset.Ico 0 (h s), c.inj ((e ^ (k - h s)) s)
 
-/-- The telescoping retraction on the summand of `s`. -/
+/-- The telescoping retraction on the summand of {lean}`s`. -/
 @[reassoc (attr := simp)]
 lemma inj_shiftRetraction (s : S) :
     c.inj s ≫ shiftRetraction hc e h =
@@ -351,8 +382,8 @@ lemma inj_shiftRetraction (s : S) :
 
 variable {e h}
 
-/-- The telescoping retraction is a left inverse of `𝟙 - t`, where `t` moves the summand of `s` to
-the summand of `e s`, as soon as `e` raises the height `h` by one. -/
+/-- The telescoping retraction is a left inverse of $`𝟙 - t`, where {lean}`t` moves the summand of
+$`s` to the summand of $`e(s)`, as soon as {lean}`e` raises the height {lean}`h` by one. -/
 @[reassoc]
 theorem id_sub_comp_shiftRetraction (hh : ∀ s, h (e s) = h s + 1) {t : c.pt ⟶ c.pt}
     (ht : ∀ s, c.inj s ≫ t = c.inj (e s)) :
@@ -376,9 +407,10 @@ theorem id_sub_comp_shiftRetraction (hh : ∀ s, h (e s) = h s + 1) {t : c.pt �
     simp
 
 include hc in
-/-- On a coproduct `⨁_S R`, the endomorphism `𝟙 - t`, where `t` moves the summand of `s` to the
-summand of `e s`, is a split monomorphism as soon as some height `h : S → ℤ` is raised by one
-by `e`.  Such a height exists exactly when `e` generates a free action of `ℤ` on `S`. -/
+/-- On a coproduct $`\bigoplus_S R`, the endomorphism $`𝟙 - t`, where {lean}`t` moves the summand of
+$`s` to the summand of $`e(s)`, is a split monomorphism as soon as some height
+$`h : S \to \mathbb{Z}` is raised by one by {lean}`e`. Such a height exists exactly when {lean}`e`
+generates a free action of $`\mathbb{Z}` on {lean}`S`. -/
 theorem isSplitMono_id_sub (hh : ∀ s, h (e s) = h s + 1) {t : c.pt ⟶ c.pt}
     (ht : ∀ s, c.inj s ≫ t = c.inj (e s)) :
     IsSplitMono (𝟙 c.pt - t) :=
@@ -425,9 +457,9 @@ def isColimitOfEquiv {C : Type*} [Category* C] {S J : Type*} {Q : S → C} {P : 
       ((Cofan.isColimitEquivOfEquiv e c) hc))
     (Cofan.ext (Iso.refl _) fun _ ↦ Category.comp_id _)
 
-/-- **Zero summands can be dropped from a coproduct.** If `c` is a colimit cofan of a family
-`X : ι → C` and `X i` is a zero object for every `i ∉ S`, then the legs of `c` indexed by `S` still
-exhibit its point as a coproduct. -/
+/-- *Zero summands can be dropped from a coproduct.* If {lean}`c` is a colimit cofan of a family
+$`X : \iota \to C` and $`X(i)` is a zero object for every $`i \notin S`, then the legs of {lean}`c`
+indexed by {lean}`S` still exhibit its point as a coproduct. -/
 noncomputable def isColimitRestrictOfIsZero {C : Type*} [Category* C] {ι : Type*} {X : ι → C}
     (c : Cofan X) (hc : IsColimit c) (S : Set ι) (hS : ∀ i ∉ S, IsZero (X i)) :
     IsColimit (Cofan.mk (f := fun i : S ↦ X i) c.pt fun i ↦ c.inj i) := by
@@ -442,9 +474,9 @@ noncomputable def isColimitRestrictOfIsZero {C : Type*} [Category* C] {ι : Type
     exact hm ⟨i, h⟩
   · exact (hS i h).eq_of_src _ _
 
-/-- Converse to `Cofan.isColimitTrans`: if each `X a` is a coproduct of `Y a` via `π a` and the
-composite family `p ↦ π p.1 p.2 ≫ c.inj p.1` exhibits `c.pt` as a coproduct over `Σ a, β a`, then
-`c` is a colimit cofan. -/
+/-- Converse to {name}`Cofan.isColimitTrans`: if each $`X(a)` is a coproduct of $`Y(a)` via $`\pi a`
+and the composite family {lean}`fun p : Σ a, β a ↦ π p.1 p.2 ≫ c.inj p.1` exhibits {lean}`c.pt` as a
+coproduct over {lean}`Σ a, β a`, then {lean}`c` is a colimit cofan. -/
 def isColimitOfIsColimitSigma {C : Type*} [Category* C] {α : Type*} {β : α → Type*} {X : α → C}
     (c : Cofan X) {Y : ∀ a, β a → C} (π : ∀ a b, Y a b ⟶ X a)
     (hs : ∀ a, IsColimit (Cofan.mk (X a) (π a)))
@@ -461,8 +493,8 @@ def isColimitOfIsColimitSigma {C : Type*} [Category* C] {α : Type*} {β : α �
 
 namespace IsColimit
 
-/-- If every summand of a coproduct other than the one indexed by `i` is initial, then the
-inclusion of the summand `i` is an isomorphism. -/
+/-- If every summand of a coproduct other than the one indexed by {lean}`i` is initial, then the
+inclusion of the summand {lean}`i` is an isomorphism. -/
 lemma isIso_inj_of_isInitial {C : Type*} [Category* C] {ι : Type*} {X : ι → C} {c : Cofan X}
     (hc : IsColimit c) (i : ι) (h : ∀ j, j ≠ i → IsInitial (X j)) : IsIso (c.inj i) := by
   classical
@@ -480,7 +512,7 @@ end CategoryTheory.Limits.Cofan
 namespace CategoryTheory.Limits.Fan
 
 /-- Reindexing a limit fan along an equivalence of index types and factor isomorphisms yields a
-limit fan. This is the dual of `CategoryTheory.Limits.Cofan.isColimitOfEquiv`. -/
+limit fan. This is the dual of {name}`CategoryTheory.Limits.Cofan.isColimitOfEquiv`. -/
 def isLimitOfEquiv {C : Type*} [Category* C] {S J : Type*} {Q : S → C} {P : J → C}
     (c : Fan P) (hc : IsLimit c) (e : S ≃ J) (iso : ∀ s, Q s ≅ P (e s)) :
     IsLimit (Fan.mk c.pt fun s ↦ c.proj (e s) ≫ (iso s).inv) :=
@@ -489,10 +521,11 @@ def isLimitOfEquiv {C : Type*} [Category* C] {S J : Type*} {Q : S → C} {P : J 
       ((Fan.isLimitEquivOfEquiv e c) hc))
     (Fan.ext (Iso.refl _) fun _ ↦ (Category.id_comp _).symm)
 
-/-- Converse to `CategoryTheory.Limits.Fan.IsLimit.prod` over a sigma type: if each `X a` is a
-product of `Y a` via `π a` and the composite family `p ↦ c.proj p.1 ≫ π p.1 p.2` exhibits `c.pt` as
-a product over `Σ a, β a`, then `c` is a limit fan. This is the dual of
-`CategoryTheory.Limits.Cofan.isColimitOfIsColimitSigma`. -/
+/-- Converse to {name}`CategoryTheory.Limits.Fan.IsLimit.prod` over a sigma type: if each $`X(a)` is
+a product of $`Y(a)` via $`\pi a` and the composite family
+{lean}`fun p : Σ a, β a ↦ c.proj p.1 ≫ π p.1 p.2` exhibits {lean}`c.pt` as a product over
+{lean}`Σ a, β a`, then {lean}`c` is a limit fan. This is the dual of
+{name}`CategoryTheory.Limits.Cofan.isColimitOfIsColimitSigma`. -/
 def isLimitOfIsLimitSigma {C : Type*} [Category* C] {α : Type*} {β : α → Type*} {X : α → C}
     (c : Fan X) {Y : ∀ a, β a → C} (π : ∀ a b, X a ⟶ Y a b)
     (hs : ∀ a, IsLimit (Fan.mk (X a) (π a)))
@@ -511,8 +544,8 @@ end CategoryTheory.Limits.Fan
 
 namespace CategoryTheory.Limits.Sigma
 
-/-- On the summands indexed by `t`, the endomorphism `∑ j ∈ t, π_j ≫ ι_j` of a coproduct in a
-preadditive category is the identity. -/
+/-- On the summands indexed by {lean}`t`, the endomorphism $`\sum_{j \in t} \pi_j \gg \iota_j` of a
+coproduct in a preadditive category is the identity. -/
 @[reassoc]
 theorem ι_comp_sum_π_comp_ι {C : Type*} [Category* C] [Preadditive C] {β : Type*}
     [DecidableEq β] (g : β → C) [HasCoproduct g] {t : Finset β} {i : β} (hi : i ∈ t) :
@@ -527,8 +560,8 @@ section Reindex
 variable {C : Type*} [Category* C] {α β : Type*} (e : β ≃ α) {B : C} {X : α → C}
   (π : (a : α) → X a ⟶ B) [HasCoproduct X] [HasCoproduct (X ∘ e)]
 
-/-- Reindexing a coproduct along an equivalence and then mapping out of it by `Sigma.desc π` is
-the map out of the reindexed coproduct induced by the reindexed family. -/
+/-- Reindexing a coproduct along an equivalence and then mapping out of it by {lean}`Sigma.desc π`
+is the map out of the reindexed coproduct induced by the reindexed family. -/
 @[reassoc (attr := simp)]
 theorem reindex_hom_comp_desc :
     (Sigma.reindex e X).hom ≫ Sigma.desc π = Sigma.desc (f := X ∘ e) fun b ↦ π (e b) := by
@@ -536,7 +569,7 @@ theorem reindex_hom_comp_desc :
   simp only [Sigma.ι_reindex_hom_assoc, Sigma.ι_comp_desc]
 
 /-- The map out of a coproduct induced by a family reindexed along an equivalence is an
-epimorphism if and only if the map induced by the original family `π` is. -/
+epimorphism if and only if the map induced by the original family {name}`π` is. -/
 theorem epi_desc_reindex_iff :
     Epi (Sigma.desc (f := X ∘ e) fun b ↦ π (e b)) ↔ Epi (Sigma.desc π) := by
   rw [← reindex_hom_comp_desc, epi_comp_iff_of_epi]

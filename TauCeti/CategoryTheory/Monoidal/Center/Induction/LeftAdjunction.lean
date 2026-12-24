@@ -8,59 +8,75 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Center.Induction.Adjunction
 public import TauCeti.CategoryTheory.Monoidal.Center.Induction.Faithful
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.SquaredNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left adjunction for induction into the Drinfeld centre
 
-Let `C` be a fusion category over an algebraically closed field `k`: a rigid `k`-linear finite
+Let $`C` be a fusion category over an algebraically closed field $`k`: a rigid $`k`-linear finite
 semisimple abelian monoidal category with simple unit, finitely many simple classes and
-finite-dimensional morphism spaces. In `TauCeti.CategoryTheory.Monoidal.Center.Induction.Adjunction`
-the induction functor `Center.induction k C : C ⥤ Center C`, `X ↦ ⨁ S, S ⊗ X ⊗ Sᘁ`, is right adjoint
-to the forgetful functor. This file shows that it is also left adjoint to it, with no pivotal
-structure assumed: `Center.inductionForgetAdjunction k C : Center.induction k C ⊣ Center.forget C`.
+finite-dimensional morphism spaces. In
+{module}`TauCeti.CategoryTheory.Monoidal.Center.Induction.Adjunction` the induction functor
+{lean}`(CategoryTheory.Center.induction k C : C ⥤ CategoryTheory.Center C)`,
+$`X \mapsto \bigoplus_S S \otimes X \otimes S^\vee`, is right adjoint to the forgetful functor. This
+file shows that it is also left adjoint to it, with no
+pivotal structure assumed: {forward}`CategoryTheory.Center.inductionForgetAdjunction` $`k` $`C`, an
+adjunction {name}`CategoryTheory.Center.induction` $`k` $`C` ⊣ {name}`CategoryTheory.Center.forget`
+$`C`.
 
-The unit `X ⟶ ⨁ S, S ⊗ X ⊗ Sᘁ` includes `X` into the summand of the class `R` of the unit object,
-identified with `X` by `CategoryTheory.Center.inductionUnitSummandIso`.
-The counit at an object `⟨A, b⟩` of the centre moves `A` out of each summand `S ⊗ A ⊗ Sᘁ` to the
-right of `Sᘁ` with `b`, and contracts `S ⊗ Sᘁ` with an evaluation `S ⊗ Sᘁ ⟶ 𝟙_ C`. Without a
-pivotal structure such an evaluation is only determined up to a scalar, and the counit commutes
-with the half-braidings only for one choice of these scalars: the evaluation of
-`TauCeti.normalizedExactPairing k S`, which exhibits `S` as a right dual of `Sᘁ` with closed loop
-`η ≫ ε_ S Sᘁ = 𝟙 (𝟙_ C)`. For any isomorphism `a : S ≅ Sᘁᘁ`, it is the evaluation transported along
-`a`, multiplied by `doubleDualTrace a.invᘁ`.
+The unit $`X \longrightarrow \bigoplus_S S \otimes X \otimes S^\vee` includes $`X` into the summand
+of the class $`R` of the unit object, identified with $`X` by
+{name}`CategoryTheory.Center.inductionUnitSummandIso`. The counit at an object
+$`\langle A, b\rangle` of the centre moves $`A` out of each summand $`S \otimes A \otimes S^\vee` to
+the right of $`S^\vee` with $`b`, and contracts $`S \otimes S^\vee` with an evaluation
+$`S \otimes S^\vee \longrightarrow 𝟙_C`. Without a pivotal structure such an evaluation is only
+determined up to a scalar, and the counit commutes with the half-braidings only for one choice of
+these scalars: the evaluation of {name}`TauCeti.normalizedExactPairing` applied to $`k` and $`S`,
+which exhibits $`S` as a right dual of $`S^\vee` with closed loop
+$`\eta \gg \varepsilon_{S, S^\vee} = 𝟙(𝟙_C)`. For any isomorphism $`a : S \cong S^{\vee\vee}`, it is
+the evaluation transported along $`a`, multiplied by
+$`\operatorname{doubleDualTrace}((a^{-1})^\vee)`.
 
 The compatibility with the half-braidings reduces, through the dual bases that define the
-half-braiding of the induced object, to an identity of canonical elements: for simple `S` and `T`
-and any `U`, the canonical element of `S ⟶ U ⊗ T`, moved by Frobenius reciprocity to
-`Tᘁ ⟶ Sᘁ ⊗ U`, is the canonical element there. The two composition pairings agree exactly because
-both pairings are normalized, by a string computation closing up both sides; summing over `T`
-with the completeness relation for the right duals of the simple objects gives the compatibility.
-The triangle identities are zigzag identities. The one at induced objects is checked on the unit
-summand, which determines morphisms of the centre into an induced object by the right adjunction.
+half-braiding of the induced object, to an identity of canonical elements: for simple $`S` and $`T`
+and any $`U`, the canonical element of $`S \longrightarrow U \otimes T`, moved by Frobenius
+reciprocity to $`T^\vee \longrightarrow S^\vee \otimes U`, is the canonical element there. The two
+composition pairings agree exactly because both pairings are normalized, by a string computation
+closing up both sides; summing over $`T` with the completeness relation for the right duals of the
+simple objects gives the compatibility. The triangle identities are zigzag identities. The one at
+induced objects is checked on the unit summand, which determines morphisms of the centre into an
+induced object by the right adjunction.
 
 Composing the unit of the right adjunction with the counit of the left adjunction gives the
-**averaging identity**: at `⟨A, b⟩` the composite `A ⟶ ⨁ S, S ⊗ A ⊗ Sᘁ ⟶ A` is multiplication by
-the global dimension `TauCeti.normGlobalDim C a = ∑ S, squaredNorm (a S)`, the summand of `S`
-contributing its squared norm. When the global dimension is nonzero (for instance in
-characteristic zero when `C` admits a pivotal structure, by `TauCeti.normGlobalDim_eq_globalDim`
-and `TauCeti.globalDim_ne_zero`), this splits the unit of the right adjunction, as needed by the
-semisimplicity criterion `TauCeti.IsFiniteSemisimpleCategory.of_natTrans` for the centre.
+*averaging identity*: at $`\langle A, b\rangle` the composite
+$`A \longrightarrow \bigoplus_S S \otimes A \otimes S^\vee \longrightarrow A` is multiplication by
+the global dimension {name}`TauCeti.normGlobalDim` $`C` $`a`, that is
+$`\sum_S \operatorname{squaredNorm}(a(S))`, the summand of $`S` contributing its squared norm. When
+the global dimension is nonzero (for instance in characteristic zero when $`C` admits a pivotal
+structure, by {name}`TauCeti.normGlobalDim_eq_globalDim` and
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Pivotal.Character")}`TauCeti.globalDim_ne_zero`),
+this splits the unit of the right adjunction, as needed by the semisimplicity criterion
+{name (scope := "TauCeti.CategoryTheory.Semisimple.Split")}`TauCeti.IsFiniteSemisimpleCategory.of_natTrans`
+for the centre.
 
 ## Main declarations
 
-* `CategoryTheory.Center.inductionForgetAdjunction`: the adjunction
-  `Center.induction k C ⊣ Center.forget C`, so that `Center.induction k C` is a left adjoint
-  (`CategoryTheory.Center.instIsLeftAdjointInduction`);
-* `CategoryTheory.Center.inductionForgetAdjunction_unit_app` and
-  `CategoryTheory.Center.ι_inductionForgetAdjunction_counit_app_f`: its unit and the components of
-  its counit;
-* `Center.forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app_f`:
+* {forward}`CategoryTheory.Center.inductionForgetAdjunction`: the adjunction
+  {name}`CategoryTheory.Center.induction` $`k` $`C` ⊣ {name}`CategoryTheory.Center.forget` $`C`, so
+  that {name}`CategoryTheory.Center.induction` $`k` $`C` is a left adjoint
+  ({forward}`CategoryTheory.Center.instIsLeftAdjointInduction`);
+* {forward}`CategoryTheory.Center.inductionForgetAdjunction_unit_app` and
+  {forward}`CategoryTheory.Center.ι_inductionForgetAdjunction_counit_app_f`: its unit and the
+  components of its counit;
+* {forward (full := CategoryTheory.Center.forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app_f)}`Center.forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app_f`:
   the averaging identity.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005), §§2, 5
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§7.13, 9.3
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005), §§2, 5
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§7.13, 9.3
 -/
 
 public section
@@ -81,9 +97,10 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory 
 variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditive C]
   [MonoidalLinear k C]
 
-/-- **The string identity behind the normalization of the counit.** Closing up the composite of
-the Frobenius reciprocity `(S ⟶ U ⊗ T) → (Tᘁ ⟶ Sᘁ ⊗ U)` of `b` with the mate of `g` by the
-pairing of `Tᘁ` and `T` is closing up `b ≫ g` by the pairing of `Sᘁ` and `S`. -/
+/-- *The string identity behind the normalization of the counit.* Closing up the composite of the
+Frobenius reciprocity {lean}`(S ⟶ U ⊗ T) → (Tᘁ ⟶ Sᘁ ⊗ U)` of {lean}`b` with the mate of {lean}`g` by
+the pairing of {lean}`Tᘁ` and {lean}`T` is closing up $`b \gg g` by the pairing of {lean}`Sᘁ` and
+{lean}`S`. -/
 private theorem coevaluation_comp_whiskerRight_evaluation {S T U : C} [ExactPairing Sᘁ S]
     [ExactPairing Tᘁ T] (b : S ⟶ U ⊗ T) (g : U ⊗ T ⟶ S) :
     η_ (Tᘁ : C) T ≫ (tensorLeftHomEquiv Tᘁ Sᘁ S U ((tensorRightHomEquiv S Tᘁ T U).symm b) ≫
@@ -99,14 +116,15 @@ section Counit
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory C]
 
-/-- The common prefix of the two sides of the compatibility of the counit with half-braidings:
-move `A` out of `S ⊗ A ⊗ Sᘁ` to the right of `Sᘁ`, then past `U`, with the half-braiding `b`. -/
+/-- The common prefix of the two sides of the compatibility of the counit with half-braidings: move
+{lean}`A` out of {lean}`S ⊗ A ⊗ Sᘁ` to the right of {lean}`Sᘁ`, then past {lean}`U`, with the
+half-braiding {lean}`b`. -/
 private def counitPrefix {A : C} (b : HalfBraiding A) (S U : C) :
     (S ⊗ A ⊗ Sᘁ) ⊗ U ⟶ (S ⊗ Sᘁ ⊗ U) ⊗ A :=
   𝟙 _ ⊗≫ S ◁ (b.β Sᘁ).hom ▷ U ⊗≫ S ◁ (Sᘁ : C) ◁ (b.β U).hom ⊗≫ 𝟙 _
 
-/-- The contraction of `S` with `Sᘁ`, followed by the half-braiding at `U`, factors through
-`counitPrefix`. -/
+/-- The contraction of {lean}`S` with {lean}`Sᘁ`, followed by the half-braiding at {lean}`U`,
+factors through {name}`counitPrefix`. -/
 private theorem contract_whiskerRight_comp {A : C} (b : HalfBraiding A) {S : C}
     [P : ExactPairing Sᘁ S] (U : C) :
     (S ◁ (b.β Sᘁ).hom ≫ (α_ _ _ _).inv ≫ ε_ (Sᘁ : C) S ▷ A ≫ (λ_ A).hom) ▷ U ≫ (b.β U).hom =
@@ -121,8 +139,8 @@ private theorem contract_whiskerRight_comp {A : C} (b : HalfBraiding A) {S : C}
       simp only [counitPrefix, comp_whiskerRight]
       monoidal
 
-/-- A morphism `p` applied after the contraction of `S` with `Sᘁ` past `β` can be applied before
-the contraction instead, on the strand of `A` after `β`. -/
+/-- A morphism {lean}`p` applied after the contraction of {lean}`S` with {lean}`Sᘁ` past {lean}`β`
+can be applied before the contraction instead, on the strand of {lean}`A` after {lean}`β`. -/
 private theorem contract_comp {A A' S : C} [P : ExactPairing Sᘁ S] (β : A ⊗ Sᘁ ⟶ Sᘁ ⊗ A)
     (p : A ⟶ A') :
     S ◁ β ≫ (α_ _ _ _).inv ≫ ε_ (Sᘁ : C) S ▷ A ≫ (λ_ A).hom ≫ p =
@@ -139,9 +157,11 @@ section UnitSummand
 
 variable {R : C} [P : ExactPairing Rᘁ R] (φ : R ≅ 𝟙_ C)
 
-/-- The inclusion `X ⟶ R ⊗ X ⊗ Rᘁ` through `φ⁻¹ : 𝟙_ C ⟶ R` and `φ.homᘁ : 𝟙_ C ⟶ Rᘁ` (the inverse
-of `Center.inductionUnitSummandIso` when `R` represents the class of the unit), followed by the
-contraction of `R ⊗ Rᘁ` past a half-braiding through a normalized pairing, is the identity. -/
+/-- The inclusion $`X \longrightarrow R \otimes X \otimes R^\vee` through
+$`\varphi^{-1} : 𝟙_C \longrightarrow R` and {lean}`φ.homᘁ : 𝟙_ C ⟶ Rᘁ` (the inverse of
+{name}`Center.inductionUnitSummandIso` when {lean}`R` represents the class of the unit), followed by
+the contraction of {lean}`R ⊗ Rᘁ` past a half-braiding through a normalized pairing, is the
+identity. -/
 private theorem rightAdjointMate_comp_contract (hP : η_ (Rᘁ : C) R ≫ ε_ R Rᘁ = 𝟙 (𝟙_ C))
     {A : C} (b : HalfBraiding A) :
     (ρ_ A).inv ≫ (λ_ (A ⊗ 𝟙_ C)).inv ≫ 𝟙_ C ◁ A ◁ φ.homᘁ ≫ φ.inv ▷ (A ⊗ Rᘁ) ≫
@@ -169,12 +189,13 @@ private theorem rightAdjointMate_comp_contract (hP : η_ (Rᘁ : C) R ≫ ε_ R 
       rw [Iso.inv_hom_id]
       monoidal
 
-/-- The contraction behind the left triangle identity at the summand `R ⊗ X ⊗ Rᘁ`: insert
-`m' : Rᘁ ⟶ 𝟙_ C` after the inclusion `ι₀` through `φ⁻¹` and `m : 𝟙_ C ⟶ Rᘁ`, then contract `R`
-with `m` through the pairing. When `m'` is a left inverse of `m` and contracting `R` with `m` is
-`φ`, the result is the identity. The mates of `φ` are such `m` and `m'`, whose source and target
-`(𝟙_ C)ᘁ` the coherence tactic does not identify with `𝟙_ C`; this lemma is stated for morphisms
-out of `𝟙_ C` itself. -/
+/-- The contraction behind the left triangle identity at the summand {lean}`R ⊗ X ⊗ Rᘁ`: insert
+{lean}`m' : Rᘁ ⟶ 𝟙_ C` after the inclusion {lean}`ι₀` through $`\varphi^{-1}` and
+{lean}`m : 𝟙_ C ⟶ Rᘁ`, then contract {lean}`R` with {lean}`m` through the pairing. When {lean}`m'`
+is a left inverse of {lean}`m` and contracting {lean}`R` with {lean}`m` is {lean}`φ`, the result is
+the identity. The mates of {lean}`φ` are such {lean}`m` and {lean}`m'`, whose source and target
+{lean}`(𝟙_ C)ᘁ` the coherence tactic does not identify with $`𝟙_C`; this lemma is stated for
+morphisms out of $`𝟙_C` itself. -/
 private theorem whiskerLeft_comp_contract_eq_id {X : C} {m : 𝟙_ C ⟶ Rᘁ} {m' : Rᘁ ⟶ 𝟙_ C}
     (hmm : m' ≫ m = 𝟙 _) (hm : R ◁ m ≫ ε_ (Rᘁ : C) R = (ρ_ R).hom ≫ φ.hom)
     {ι₀ : X ⟶ R ⊗ X ⊗ Rᘁ}
@@ -212,8 +233,8 @@ end UnitSummand
 variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditive C]
   [MonoidalLinear k C]
 
-/-- A term of the half-braiding of the induced object, followed by the contraction of `T` with
-`Tᘁ` through a pairing of `Tᘁ` and `T`, factors through `counitPrefix`. -/
+/-- A term of the half-braiding of the induced object, followed by the contraction of {lean}`T` with
+{lean}`Tᘁ` through a pairing of {lean}`Tᘁ` and {lean}`T`, factors through {name}`counitPrefix`. -/
 private theorem inductionTerm_comp_whiskerLeft_contract {A : C} (b : HalfBraiding A) {S T U : C}
     [P : ExactPairing Tᘁ T] (g : U ⊗ T ⟶ S) (f : S ⟶ U ⊗ T) :
     inductionTerm k A g f ≫
@@ -253,11 +274,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear k C] [MonoidalCategor
   [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C] [IsFiniteSemisimpleCategory C]
   [Simple (𝟙_ C)] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
 
-/-- **Comparison of canonical elements.** For simple `S` and `T` with normalized pairings, the
-canonical element of `S ⟶ U ⊗ T`, transported to `(Sᘁ ⊗ U ⟶ Tᘁ) × (S ⊗ Tᘁ ⟶ U)` by the mate and
-by Frobenius reciprocity, is the canonical element of `Tᘁ ⟶ Sᘁ ⊗ U` contracted with the evaluation
-of `S`. The normalizations make the two pairings agree, by the string identity
-`coevaluation_comp_whiskerRight_evaluation`. -/
+/-- *Comparison of canonical elements.* For simple {lean}`S` and {lean}`T` with normalized pairings,
+the canonical element of $`S \longrightarrow U \otimes T`, transported to
+{lean}`(Sᘁ ⊗ U ⟶ Tᘁ) × (S ⊗ Tᘁ ⟶ U)` by the mate and by Frobenius reciprocity, is the canonical
+element of {lean}`Tᘁ ⟶ Sᘁ ⊗ U` contracted with the evaluation of {lean}`S`. The normalizations make
+the two pairings agree, by the string identity {name}`coevaluation_comp_whiskerRight_evaluation`. -/
 private theorem sum_whiskerLeft_inductionMate_comp {S T U : C} [Simple S] [Simple T]
     [PS : ExactPairing Sᘁ S] [PT : ExactPairing Tᘁ T] (hS : η_ (Sᘁ : C) S ≫ ε_ S Sᘁ = 𝟙 (𝟙_ C))
     (hT : η_ (Tᘁ : C) T ≫ ε_ T Tᘁ = 𝟙 (𝟙_ C))
@@ -310,22 +331,25 @@ private theorem sum_whiskerLeft_inductionMate_comp {S T U : C} [Simple S] [Simpl
 
 variable [Fintype (SimpleClasses C)]
 
-/-- The component on the summand `S ⊗ A ⊗ Sᘁ` of the counit `inductionObj A ⟶ A` at an object
-`⟨A, b⟩` of the centre: move `A` to the right of `Sᘁ` with `b`, then contract `S ⊗ Sᘁ` with the
-evaluation of the normalized pairing `TauCeti.normalizedExactPairing k S`. -/
+/-- The component on the summand $`S \otimes A \otimes S^\vee` of the counit
+$`\operatorname{inductionObj}(A) \longrightarrow A` at an object $`\langle A, b\rangle` of the
+centre: move {lean}`A` to the right of $`S^\vee` with {lean}`b`, then contract $`S \otimes S^\vee`
+with the evaluation of the normalized pairing {name}`TauCeti.normalizedExactPairing` applied to $`k`
+and $`S`. -/
 private def counitSummand {A : C} (b : HalfBraiding A) (S : SimpleClasses C) :
     inductionSummand A S ⟶ A :=
   S.repr ◁ (b.β S.reprᘁ).hom ≫ (α_ _ _ _).inv ≫
     @ExactPairing.evaluation C _ _ S.reprᘁ S.repr (normalizedExactPairing k S.repr) ▷ A ≫
       (λ_ A).hom
 
-/-- The underlying morphism `⨁ S, S ⊗ A ⊗ Sᘁ ⟶ A` of the counit at `⟨A, b⟩`. -/
+/-- The underlying morphism $`\bigoplus_S S \otimes A \otimes S^\vee \longrightarrow A` of the
+counit at $`\langle A, b\rangle`. -/
 private def counitF {A : C} (b : HalfBraiding A) : inductionObj A ⟶ A :=
   biproduct.desc (counitSummand k b)
 
-/-- **The counit commutes with the half-braidings.** For `⟨A, b⟩` in the centre, the morphism
-`⨁ S, S ⊗ A ⊗ Sᘁ ⟶ A` contracting each summand with the normalized evaluation intertwines the
-half-braiding of the induced object with `b`. -/
+/-- *The counit commutes with the half-braidings.* For $`\langle A, b\rangle` in the centre, the
+morphism $`\bigoplus_S S \otimes A \otimes S^\vee \longrightarrow A` contracting each summand with
+the normalized evaluation intertwines the half-braiding of the induced object with {lean}`b`. -/
 private theorem counitF_comm {A : C} (b : HalfBraiding A) (U : C) :
     counitF k b ▷ U ≫ (b.β U).hom = inductionβHom k A U ≫ U ◁ counitF k b := by
   refine biproduct.hom_ext_whiskerRight fun S ↦ ?_
@@ -400,14 +424,15 @@ private theorem counitF_naturality {A A' : C} {b : HalfBraiding A} {b' : HalfBra
       monoidal
 
 variable (C) in
-/-- The normalized pairing of `Rᘁ` and the representative `R` of the class of the unit, whose
-evaluation contracts the summand of `R` in the counit. -/
+/-- The normalized pairing of $`R^\vee` and the representative $`R` of the class of the unit, whose
+evaluation contracts the summand of $`R` in the counit. -/
 private abbrev unitClassPairing :
     ExactPairing (SimpleClasses.classOf (𝟙_ C)).reprᘁ (SimpleClasses.classOf (𝟙_ C)).repr :=
   normalizedExactPairing k _
 
-/-- The unit `X ⟶ ⨁ S, S ⊗ X ⊗ Sᘁ`: the inclusion of the summand of the class of the unit object,
-identified with `X` by `Center.inductionUnitSummandIso`. -/
+/-- The unit $`X \longrightarrow \bigoplus_S S \otimes X \otimes S^\vee`: the inclusion of the
+summand of the class of the unit object, identified with {lean}`X` by
+{name}`Center.inductionUnitSummandIso`. -/
 private def unitF (X : C) : X ⟶ inductionObj X :=
   (inductionUnitSummandIso X).inv ≫ biproduct.ι (inductionSummand X) (SimpleClasses.classOf (𝟙_ C))
 
@@ -419,7 +444,7 @@ private theorem unitF_naturality {X Y : C} (f : X ⟶ Y) :
 
 omit [Fintype (SimpleClasses C)] in
 /-- The half-braiding of the induced object at the right dual of the representative of a simple
-class `S` other than that of the unit has no component from the unit summand to itself. -/
+class {lean}`S` other than that of the unit has no component from the unit summand to itself. -/
 private theorem inductionβComponent_rightDual_of_ne (X : C) {S : SimpleClasses C}
     (hS : S ≠ SimpleClasses.classOf (𝟙_ C)) :
     inductionβComponent k X (S.reprᘁ) (SimpleClasses.classOf (𝟙_ C))
@@ -439,9 +464,9 @@ private theorem inductionβComponent_rightDual_of_ne (X : C) {S : SimpleClasses 
   exact Finset.sum_eq_zero fun i _ ↦ by rw [hzero (Module.finBasis k _ i), map_zero]
 
 omit [Fintype (SimpleClasses C)] in
-/-- The component of the half-braiding of the induced object at the right dual `Rᘁ` of the
-representative `R` of the class of the unit, from the summand of `R` to itself, computed through
-the right adjoint mates of `R ≅ 𝟙_ C`. -/
+/-- The component of the half-braiding of the induced object at the right dual $`R^\vee` of the
+representative $`R` of the class of the unit, from the summand of $`R` to itself, computed through
+the right adjoint mates of $`R \cong 𝟙_C`. -/
 private theorem inductionβComponent_rightDual_unitClass (X : C) :
     inductionβComponent k X ((SimpleClasses.classOf (𝟙_ C)).reprᘁ)
         (SimpleClasses.classOf (𝟙_ C)) (SimpleClasses.classOf (𝟙_ C)) =
@@ -453,7 +478,7 @@ private theorem inductionβComponent_rightDual_unitClass (X : C) :
     ← whiskerLeft_comp_inductionβComponent, ← whiskerLeft_comp_assoc, ← comp_rightAdjointMate,
     Iso.hom_inv_id, rightAdjointMate_id, whiskerLeft_id, Category.id_comp]
 
-/-- **Left triangle identity**, after the projection onto the summand of the class of the unit. -/
+/-- *Left triangle identity*, after the projection onto the summand of the class of the unit. -/
 private theorem inductionMap_unitF_comp_counitF_comp_π (X : C) :
     inductionMap (unitF X) ≫ counitF k (inductionHalfBraiding k X) ≫
         biproduct.π (inductionSummand X) (SimpleClasses.classOf (𝟙_ C)) =
@@ -479,7 +504,7 @@ private theorem inductionMap_unitF_comp_counitF_comp_π (X : C) :
   · rw [inductionβComponent_rightDual_of_ne k X hS, comp_zero,
       MonoidalPreadditive.whiskerLeft_zero, zero_comp, biproduct.ι_π_ne _ hS]
 
-/-- **Right triangle identity**: the unit followed by the counit is the identity. -/
+/-- *Right triangle identity*: the unit followed by the counit is the identity. -/
 private theorem unitF_comp_counitF {A : C} (b : HalfBraiding A) :
     unitF A ≫ counitF k b = 𝟙 A := by
   rw [unitF, Category.assoc, counitF, biproduct.ι_desc, counitSummand,
@@ -493,14 +518,15 @@ private theorem unitF_comp_counitF {A : C} (b : HalfBraiding A) :
 
 variable (C)
 
-/-- **Left adjunction for centre induction**: `Center.induction k C ⊣ Center.forget C`, for a
-fusion category `C` over an algebraically closed field: a rigid `k`-linear finite semisimple
-abelian monoidal category with simple unit, finitely many simple classes and finite-dimensional
-morphism spaces. No pivotal structure is assumed. The unit includes `X` into the summand of the
-class `R` of the unit object of `⨁ S, S ⊗ X ⊗ Sᘁ`, and the counit at `⟨A, b⟩` contracts each summand
-`S ⊗ A ⊗ Sᘁ` with the evaluation of `TauCeti.normalizedExactPairing k S` after moving `A` to the
-right of `Sᘁ` with `b`. That the counit commutes with the half-braidings is where the normalization
-`η ≫ ε_ S Sᘁ = 𝟙` enters. -/
+/-- *Left adjunction for centre induction*: {lean}`Center.induction k C ⊣ Center.forget C`, for a
+fusion category {lean}`C` over an algebraically closed field: a rigid {lean}`k`-linear finite
+semisimple abelian monoidal category with simple unit, finitely many simple classes and
+finite-dimensional morphism spaces. No pivotal structure is assumed. The unit includes $`X` into the
+summand of the class $`R` of the unit object of $`\bigoplus_S S \otimes X \otimes S^\vee`, and the
+counit at $`\langle A, b\rangle` contracts each summand $`S \otimes A \otimes S^\vee` with the
+evaluation of {name}`TauCeti.normalizedExactPairing` applied to $`k` and $`S` after moving $`A` to
+the right of $`S^\vee` with $`b`. That the counit commutes with the half-braidings is where the
+normalization $`\eta \gg \varepsilon_{S, S^\vee} = 𝟙` enters. -/
 def inductionForgetAdjunction : induction k C ⊣ forget C :=
   -- The objects of the morphisms below are projections out of `Center C`, where `rw` and `simp`
   -- cannot rewrite (the abstracted motive is not type correct), so the steps that rewrite the
@@ -528,15 +554,16 @@ def inductionForgetAdjunction : induction k C ⊣ forget C :=
         exact (congrArg (unitF Z.1 ≫ ·) (Category.id_comp (counitF k Z.2))).trans
           (unitF_comp_counitF k Z.2) }
 
-/-- `Center.induction k C` is a left adjoint (in particular, it preserves all colimits that exist
-in `C`). -/
+/-- {lean}`Center.induction k C` is a left adjoint (in particular, it preserves all colimits that
+exist in {lean}`C`). -/
 instance instIsLeftAdjointInduction : (induction k C).IsLeftAdjoint :=
   (inductionForgetAdjunction k C).isLeftAdjoint
 
 variable {C}
 
-/-- The unit of `inductionForgetAdjunction` at `X` includes `X` into the summand of the class of the
-unit object, identified with `X` by `Center.inductionUnitSummandIso`. -/
+/-- The unit of {name}`inductionForgetAdjunction` at {lean}`X` includes {lean}`X` into the summand
+of the class of the unit object, identified with {lean}`X` by
+{name}`Center.inductionUnitSummandIso`. -/
 @[simp]
 theorem inductionForgetAdjunction_unit_app (X : C) :
     (inductionForgetAdjunction k C).unit.app X =
@@ -548,9 +575,10 @@ theorem inductionForgetAdjunction_unit_app (X : C) :
   -- the right; `simp` does not rewrite these objects.
   rfl
 
-/-- The counit of `inductionForgetAdjunction` at `⟨A, b⟩`, on the summand `S ⊗ A ⊗ Sᘁ`: move `A`
-to the right of `Sᘁ` with `b`, then contract `S ⊗ Sᘁ` with the evaluation of the normalized pairing
-`TauCeti.normalizedExactPairing k S`. -/
+/-- The counit of {name}`inductionForgetAdjunction` at $`\langle A, b\rangle`, on the summand
+$`S \otimes A \otimes S^\vee`: move $`A` to the right of $`S^\vee` with $`b`, then contract
+$`S \otimes S^\vee` with the evaluation of the normalized pairing
+{name}`TauCeti.normalizedExactPairing` applied to $`k` and $`S`. -/
 @[reassoc, simp]
 theorem ι_inductionForgetAdjunction_counit_app_f (Z : Center C) (S : SimpleClasses C) :
     biproduct.ι (inductionSummand Z.1) S ≫ ((inductionForgetAdjunction k C).counit.app Z).f =
@@ -561,7 +589,7 @@ theorem ι_inductionForgetAdjunction_counit_app_f (Z : Center C) (S : SimpleClas
 
 omit [IsAlgClosed k] [MonoidalPreadditive C] [IsFiniteSemisimpleCategory C] [Simple (𝟙_ C)]
   [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] in
-/-- A composite through `inductionObj A` is the sum of its composites through the summands. -/
+/-- A composite through {lean}`inductionObj A` is the sum of its composites through the summands. -/
 private theorem comp_eq_sum_π_comp_ι {W V A : C} (f : W ⟶ inductionObj A)
     (g : inductionObj A ⟶ V) :
     f ≫ g = ∑ S, (f ≫ biproduct.π (inductionSummand A) S) ≫
@@ -570,11 +598,11 @@ private theorem comp_eq_sum_π_comp_ι {W V A : C} (f : W ⟶ inductionObj A)
     Preadditive.comp_sum]
   simp only [Category.assoc]
 
-/-- **The averaging identity.** For an object `⟨A, b⟩` of the centre, the unit
-`A ⟶ ⨁ S, S ⊗ A ⊗ Sᘁ` of `forgetInductionAdjunction` followed by the counit of
-`inductionForgetAdjunction` is multiplication by the global dimension
-`TauCeti.normGlobalDim C a = ∑ S, squaredNorm (a S)`, for any isomorphisms `a S : S ≅ Sᘁᘁ`. The
-summand of `S` contributes the squared norm of `S`. -/
+/-- *The averaging identity.* For an object $`\langle A, b\rangle` of the centre, the unit
+$`A \longrightarrow \bigoplus_S S \otimes A \otimes S^\vee` of {name}`forgetInductionAdjunction`
+followed by the counit of {name}`inductionForgetAdjunction` is multiplication by the global
+dimension {lean}`TauCeti.normGlobalDim C a = ∑ S, squaredNorm (a S)`, for any isomorphisms
+$`a(S) : S \cong S^{\vee\vee}`. The summand of $`S` contributes the squared norm of $`S`. -/
 theorem forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app_f
     (Z : Center C) (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) :
     ((forgetInductionAdjunction k C).unit.app Z ≫ (inductionForgetAdjunction k C).counit.app Z).f =

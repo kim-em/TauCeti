@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 import Mathlib.CategoryTheory.Presentable.Directed
 
+set_option doc.verso true
+
 /-!
 # Testing preservation of filtered colimits on directed orders
 

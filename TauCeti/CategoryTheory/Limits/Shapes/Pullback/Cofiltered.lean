@@ -10,34 +10,50 @@ public import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 public import Mathlib.CategoryTheory.Limits.Preserves.Over
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of a cofiltered limit
 
-Let `D : I ⥤ C` be a diagram in a category with pullbacks, `i : I`, and `r : Z ⟶ Dᵢ`. The members
-`Dⱼ` over `i` base change along `r` to the diagram `D.pullbackOver r : Over i ⥤ C`,
-`j ↦ Dⱼ ×_{Dᵢ} Z`, and a cone `c` over `D` base changes to the cone `c.pullbackOver r` with point
-`c.pt ×_{Dᵢ} Z`. When `I` is cofiltered, the base change of a limit cone is a limit cone
-(`CategoryTheory.Limits.IsLimit.pullbackOver`).
+Let $`D : I \to C` be a diagram in a category with pullbacks, $`i : I`, and
+$`r : Z \longrightarrow D_i`. The members $`D_j` over $`i` base change along $`r` to the diagram
+$`\operatorname{pullbackOver}(D, r) : \operatorname{Over}(i) \to C`,
+$`j \mapsto D_j \times_{D_i} Z`, and a cone $`c` over $`D` base changes to the cone
+{forward}`CategoryTheory.Limits.Cone.pullbackOver` of $`c` and $`r` with point
+$`\operatorname{pt}(c) \times_{D_i} Z`. When $`I` is cofiltered, the base change of a limit cone is
+a limit cone ({forward}`CategoryTheory.Limits.IsLimit.pullbackOver`).
 
-Objectwise, `D.pullbackOver r` is the composite `Over.post D ⋙ Over.pullback r ⋙ Over.forget Z`,
-and the limit statement is transported from that composite. It is stated with the objects
-`pullback (D.map j.hom) r` and the transition maps `pullback.map` so that the pullback projections
-apply to its members directly, with the lemmas `Functor.pullbackOver_map_fst` and
-`Functor.pullbackOver_map_snd` describing the transition maps.
+Objectwise, {forward}`CategoryTheory.Functor.pullbackOver` of $`D` and $`r` is the composite
+{name (full := CategoryTheory.Over.post)}`Over.post` of $`D`, then
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback` of $`r`, then
+{name (full := CategoryTheory.Over.forget)}`Over.forget` of $`Z`, and the limit statement is
+transported from that composite. It is stated with the objects
+$`\operatorname{pullback}(D(j \to i), r)` and the transition maps
+{name (full := CategoryTheory.Limits.pullback.map)}`pullback.map` so that the pullback projections
+apply to its members directly, with the lemmas
+{forward (full := CategoryTheory.Functor.pullbackOver_map_fst)}`Functor.pullbackOver_map_fst` and
+{forward (full := CategoryTheory.Functor.pullbackOver_map_snd)}`Functor.pullbackOver_map_snd`
+describing the transition maps.
 
-For a cone `c` over `D` with point `S`, a morphism `b : X ×_{Dᵢ} Dⱼ ⟶ Y ×_{Dᵢ} Dⱼ` over `Dⱼ` that is
-compatible with a morphism `a : X ×_{Dᵢ} S ⟶ Y ×_{Dᵢ} S` over `S` base changes along `S ⟶ Dⱼ` to `a`
-up to the canonical isomorphisms, so it shares every property of morphisms respecting isomorphisms
-with `a` (`CategoryTheory.MorphismProperty.pullbackMap_iff_of_pullbackMap_comp_eq`).
-The comparison is `Cone.pullbackOverIso`, with the underlying identity recorded in
-`Cone.pullbackMap_eq_of_pullbackMap_comp_eq`. The same comparison with the factors of each
-pullback swapped, `(Z ×_{Dᵢ} Dⱼ) ×_{Dⱼ} S ≅ Z ×_{Dᵢ} S`, is `Cone.pullbackSndOverIso`.
+For a cone $`c` over $`D` with point $`S`, a morphism
+$`b : X \times_{D_i} D_j \longrightarrow Y \times_{D_i} D_j` over $`D_j` that is compatible with a
+morphism $`a : X \times_{D_i} S \longrightarrow Y \times_{D_i} S` over $`S` base changes along
+$`S \longrightarrow D_j` to $`a` up to the canonical isomorphisms, so it shares every property of
+morphisms respecting isomorphisms with $`a`
+({forward}`CategoryTheory.MorphismProperty.pullbackMap_iff_of_pullbackMap_comp_eq`). The comparison
+is {forward (full := CategoryTheory.Limits.Cone.pullbackOverIso)}`Cone.pullbackOverIso`, with the
+underlying identity recorded in
+{forward (full := CategoryTheory.Limits.Cone.pullbackMap_eq_of_pullbackMap_comp_eq)}`Cone.pullbackMap_eq_of_pullbackMap_comp_eq`.
+The same comparison with the factors of each pullback swapped,
+$`(Z \times_{D_i} D_j) \times_{D_j} S \cong Z \times_{D_i} S`, is
+{forward (full := CategoryTheory.Limits.Cone.pullbackSndOverIso)}`Cone.pullbackSndOverIso`.
 
 Inheritance of a morphism property can be reduced to the diagram base changed along the target
-(`CategoryTheory.MorphismProperty.exists_pullbackMap_of_pullbackOver`). This transport requires
-only pullbacks and invariance under precomposition with isomorphisms; the cone need not be limiting
-and the diagram need not be cofiltered.
+({forward}`CategoryTheory.MorphismProperty.exists_pullbackMap_of_pullbackOver`). This transport
+requires only pullbacks and invariance under precomposition with isomorphisms; the cone need not be
+limiting and the diagram need not be cofiltered.
 -/
 
 public section
@@ -49,7 +65,8 @@ namespace CategoryTheory.Limits
 variable {C : Type*} [Category* C] [HasPullbacks C] {I : Type*} [Category* I] (D : I ⥤ C) {i : I}
   {Z : C} (r : Z ⟶ D.obj i)
 
-/-- The base change `j ↦ Dⱼ ×_{Dᵢ} Z` of the members of `D` over `i` along `r : Z ⟶ Dᵢ`. -/
+/-- The base change $`j \mapsto D_j \times_{D_i} Z` of the members of {lean}`D` over {lean}`i` along
+$`r : Z \longrightarrow D_i`. -/
 noncomputable abbrev _root_.CategoryTheory.Functor.pullbackOver : Over i ⥤ C where
   obj j := pullback (D.map j.hom) r
   map {j k} f := pullback.map _ _ _ _ (D.map f.left) (𝟙 Z) (𝟙 _)
@@ -69,7 +86,8 @@ lemma _root_.CategoryTheory.Functor.pullbackOver_map_snd {j k : Over i} (f : j �
 
 variable {D}
 
-/-- The base change `c.pt ×_{Dᵢ} Z` of a cone `c` over `D` along `r : Z ⟶ Dᵢ`. -/
+/-- The base change $`\operatorname{pt}(c) \times_{D_i} Z` of a cone {lean}`c` over {lean}`D` along
+$`r : Z \longrightarrow D_i`. -/
 noncomputable abbrev Cone.pullbackOver (c : Cone D) : Cone (D.pullbackOver r) where
   pt := pullback (c.π.app i) r
   π :=
@@ -156,15 +174,15 @@ lemma Cone.pullbackOverIso_inv_snd_snd (c : Cone D) {i j : I} (hji : j ⟶ i)
     (c.pullbackOverIso hji s).inv ≫ pullback.snd _ _ ≫ pullback.snd _ _ = pullback.snd _ _ := by
   simp [Cone.pullbackOverIso]
 
-/-- The comparison `Cone.pullbackOverIso` with the factors of each pullback swapped: base change
-of `s : Z ⟶ Dᵢ` along `D.map hji` and then along the cone projection to `Dⱼ` agrees with base
-change along the cone projection to `Dᵢ`. -/
+/-- The comparison {name}`Cone.pullbackOverIso` with the factors of each pullback swapped: base
+change of $`s : Z \longrightarrow D_i` along {lean}`D.map hji` and then along the cone projection to
+$`D_j` agrees with base change along the cone projection to $`D_i`. -/
 noncomputable def Cone.pullbackSndOverIso (c : Cone D) {i j : I} (hji : j ⟶ i)
     {Z : C} (s : Z ⟶ D.obj i) :
     pullback (pullback.snd s (D.map hji)) (c.π.app j) ≅ pullback s (c.π.app i) :=
   pullbackLeftPullbackSndIso s (D.map hji) (c.π.app j) ≪≫ pullback.congrHom rfl (c.w hji)
 
-/-- The swapped cone base-change comparison preserves the projection to `Z`. -/
+/-- The swapped cone base-change comparison preserves the projection to {lean}`Z`. -/
 @[reassoc (attr := simp)]
 lemma Cone.pullbackSndOverIso_hom_fst (c : Cone D) {i j : I} (hji : j ⟶ i)
     {Z : C} (s : Z ⟶ D.obj i) :
@@ -178,14 +196,14 @@ lemma Cone.pullbackSndOverIso_hom_snd (c : Cone D) {i j : I} (hji : j ⟶ i)
     (c.pullbackSndOverIso hji s).hom ≫ pullback.snd _ _ = pullback.snd _ _ := by
   simp [Cone.pullbackSndOverIso]
 
-/-- The inverse swapped cone base-change comparison followed by the projections to `Z`. -/
+/-- The inverse swapped cone base-change comparison followed by the projections to {lean}`Z`. -/
 @[reassoc (attr := simp)]
 lemma Cone.pullbackSndOverIso_inv_fst_fst (c : Cone D) {i j : I} (hji : j ⟶ i)
     {Z : C} (s : Z ⟶ D.obj i) :
     (c.pullbackSndOverIso hji s).inv ≫ pullback.fst _ _ ≫ pullback.fst _ _ = pullback.fst _ _ := by
   simp [Cone.pullbackSndOverIso]
 
-/-- The inverse swapped cone base-change comparison followed by projection to the stage `Dⱼ` is
+/-- The inverse swapped cone base-change comparison followed by projection to the stage $`D_j` is
 the cone projection. -/
 @[reassoc (attr := simp)]
 lemma Cone.pullbackSndOverIso_inv_fst_snd (c : Cone D) {i j : I} (hji : j ⟶ i)
@@ -234,10 +252,11 @@ variable {C : Type*} [Category* C] [HasPullbacks C] {I : Type*} [Category* I] {D
 /-- Transport inheritance of a morphism property from the diagram base changed along the
 morphism's target. The property need only be stable under precomposition with isomorphisms.
 
-For `g : X ⟶ Y` over `D.obj i`, suppose the property descends for the second projection in
-`D.pullbackOver q`, after identifying its identity stage with `Y`. If the base change of `g` to
-the cone point has the property, then so does its base change at some stage of `D`.
-The cone need not be limiting, and the indexing category need not be cofiltered. -/
+For $`g : X \longrightarrow Y` over {lean}`D.obj i`, suppose the property descends for the second
+projection in {lean}`D.pullbackOver q`, after identifying its identity stage with {lean}`Y`. If the
+base change of {lean}`g` to the cone point has the property, then so does its base change at some
+stage of {lean}`D`. The cone need not be limiting, and the indexing category need not be cofiltered.
+-/
 theorem exists_pullbackMap_of_pullbackOver (P : MorphismProperty C)
     [P.RespectsLeft (isomorphisms C)] (c : Cone D)
     {i : I} {X Y : C} {p : X ⟶ D.obj i} {q : Y ⟶ D.obj i}
@@ -278,10 +297,11 @@ theorem exists_pullbackMap_of_pullbackOver (P : MorphismProperty C)
     exact RespectsLeft.precomp (Q := isomorphisms C) _ inferInstance _ ha
   exact ⟨j.left, j.hom, hfinal⟩
 
-/-- Let `c` be a cone over `D` with point `S`, and let `b : X ×_{Dᵢ} Dⱼ ⟶ Y ×_{Dᵢ} Dⱼ` over `Dⱼ`
-be compatible with a morphism `a : X ×_{Dᵢ} S ⟶ Y ×_{Dᵢ} S` over `S`. Then the base change of `b`
-to `S` is `a` up to the canonical isomorphisms, so it has every property of morphisms respecting
-isomorphisms that `a` has. -/
+/-- Let {lean}`c` be a cone over {lean}`D` with point $`S`, and let
+$`b : X \times_{D_i} D_j \longrightarrow Y \times_{D_i} D_j` over $`D_j` be compatible with a
+morphism $`a : X \times_{D_i} S \longrightarrow Y \times_{D_i} S` over $`S`. Then the base change of
+{lean}`b` to $`S` is {lean}`a` up to the canonical isomorphisms, so it has every property of
+morphisms respecting isomorphisms that {lean}`a` has. -/
 theorem pullbackMap_iff_of_pullbackMap_comp_eq (P : MorphismProperty C) [P.RespectsIso]
     {i j : I} (hji : j ⟶ i) {X Y : C} {p : X ⟶ D.obj i} {q : Y ⟶ D.obj i}
     {a : pullback (c.π.app i) p ⟶ pullback (c.π.app i) q}

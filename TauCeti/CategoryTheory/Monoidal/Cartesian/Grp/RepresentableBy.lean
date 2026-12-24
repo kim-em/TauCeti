@@ -8,32 +8,39 @@ module
 public import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import TauCeti.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points of a group object built from a representing presheaf
 
-Let `D` be a cartesian monoidal category, `F` a presheaf of groups on `D` and `Y` an object of `D`
-that represents the underlying presheaf of sets of `F`. Mathlib's `GrpObj.ofRepresentableBy` makes
-`Y` a group object. This file shows that the representing bijection `(T ⟶ Y) ≃ F.obj (op T)` is
-then an isomorphism of groups, for `F` with values in groups of any universe. Mathlib's
-`yonedaGrpObjIsoOfRepresentableBy` gives the same isomorphism only when the groups of `F` lie in
-the universe of the morphisms of `D`. A representing object for an additive
-commutative group presheaf also represents the same presheaf in multiplicative notation.
+Let $`D` be a cartesian monoidal category, $`F` a presheaf of groups on $`D` and $`Y` an object of
+$`D` that represents the underlying presheaf of sets of $`F`. Mathlib's
+{name (full := CategoryTheory.GrpObj.ofRepresentableBy)}`GrpObj.ofRepresentableBy` makes $`Y` a
+group object. This file shows that the representing bijection
+$`(T \longrightarrow Y) \simeq F(\operatorname{op}(T))` is then an isomorphism of groups, for $`F`
+with values in groups of any universe. Mathlib's
+{name (full := CategoryTheory.yonedaGrpObjIsoOfRepresentableBy)}`yonedaGrpObjIsoOfRepresentableBy`
+gives the same isomorphism only when the groups of $`F` lie in the universe of the morphisms of
+$`D`. A representing object for an additive commutative group presheaf also represents the same
+presheaf in multiplicative notation.
 
-Dually, let `C` be a category whose opposite is cartesian monoidal, `F` a functor from `C` to
-groups and `T` an object of `C` that corepresents the underlying functor to sets of `F`. Then
-`op T` is a group object of `Cᵒᵖ` (`CategoryTheory.Functor.grpObjOfCorepresentableBy`): the
-corepresentation is a representation of a presheaf of groups on `Cᵒᵖ`, to which
-`GrpObj.ofRepresentableBy` applies.
+Dually, let $`C` be a category whose opposite is cartesian monoidal, $`F` a functor from $`C` to
+groups and $`T` an object of $`C` that corepresents the underlying functor to sets of $`F`. Then
+$`\operatorname{op} T` is a group object of $`C^{\mathrm{op}}`
+({forward}`CategoryTheory.Functor.grpObjOfCorepresentableBy`): the corepresentation is a
+representation of a presheaf of groups on $`C^{\mathrm{op}}`, to which
+{name (full := CategoryTheory.GrpObj.ofRepresentableBy)}`GrpObj.ofRepresentableBy` applies.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.RepresentableBy.homMulEquiv`: the representing bijection as an
+* {forward}`CategoryTheory.Functor.RepresentableBy.homMulEquiv`: the representing bijection as an
   isomorphism of groups.
-* `CategoryTheory.Functor.RepresentableBy.toMultiplicative`: the representing bijection with
-  values written multiplicatively.
-* `CategoryTheory.Functor.grpObjOfCorepresentableBy`: the group object structure on the opposite
-  of an object corepresenting a functor to groups.
+* {forward}`CategoryTheory.Functor.RepresentableBy.toMultiplicative`: the representing bijection
+  with values written multiplicatively.
+* {forward}`CategoryTheory.Functor.grpObjOfCorepresentableBy`: the group object structure on the
+  opposite of an object corepresenting a functor to groups.
 -/
 
 public section
@@ -66,10 +73,12 @@ end Additive
 variable {D : Type u} [Category.{v} D] [CartesianMonoidalCategory D] {Y : D}
   {F : Dᵒᵖ ⥤ GrpCat.{w}} (α : (F ⋙ forget _).RepresentableBy Y)
 
-/-- If `Y` represents the underlying presheaf of sets of a presheaf of groups `F`, then for the
-group structure `GrpObj.ofRepresentableBy Y F α` the representing bijection `α.homEquiv'` is an
-isomorphism of groups `(T ⟶ Y) ≃* F.obj (op T)`. Unlike Mathlib's
-`yonedaGrpObjIsoOfRepresentableBy`, `F` may take values in groups of any universe `w`. -/
+/-- If {lean}`Y` represents the underlying presheaf of sets of a presheaf of groups {lean}`F`, then
+for the group structure {lean}`GrpObj.ofRepresentableBy Y F α` the representing bijection
+{lean}`α.homEquiv'` is an isomorphism of groups
+{lean}`letI := GrpObj.ofRepresentableBy Y F α; (T ⟶ Y) ≃* F.obj (op T)`. Unlike Mathlib's
+{name}`yonedaGrpObjIsoOfRepresentableBy`, {lean}`F` may take values in groups of any universe $`w`.
+-/
 noncomputable def homMulEquiv (T : D) :
     letI := GrpObj.ofRepresentableBy Y F α
     (T ⟶ Y) ≃* F.obj (op T) :=
@@ -87,7 +96,8 @@ noncomputable def homMulEquiv (T : D) :
       exact congrArg₂ (· * ·) ((hc _).symm.trans (congrArg _ (lift_fst x y)))
         ((hc _).symm.trans (congrArg _ (lift_snd x y))) }
 
-/-- `Functor.RepresentableBy.homMulEquiv` is the representing bijection `α.homEquiv'`. -/
+/-- {name}`Functor.RepresentableBy.homMulEquiv` is the representing bijection {lean}`α.homEquiv'`.
+-/
 @[simp]
 theorem homMulEquiv_apply {T : D} (x : T ⟶ Y) :
     letI := GrpObj.ofRepresentableBy Y F α
@@ -101,11 +111,13 @@ namespace CategoryTheory.Functor
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory Cᵒᵖ] (F : C ⥤ GrpCat.{w})
   {T : C} (e : (F ⋙ forget GrpCat.{w}).CorepresentableBy T)
 
-/-- If `T` corepresents the underlying functor to sets of a functor `F` from `C` to groups, and
-the opposite category `Cᵒᵖ` is cartesian monoidal, then `op T` is a group object of `Cᵒᵖ`: the
-structure `GrpObj.ofRepresentableBy` of the presheaf of groups `unopUnop C ⋙ F` on `Cᵒᵖ`, which
-`op T` represents (`CategoryTheory.Functor.CorepresentableBy.unopUnop`). Its group of morphisms
-from `op A` is `F.obj A`, through `CategoryTheory.Functor.RepresentableBy.homMulEquiv`. -/
+/-- If {lean}`T` corepresents the underlying functor to sets of a functor {lean}`F` from {lean}`C`
+to groups, and the opposite category $`C^{\mathrm{op}}` is cartesian monoidal, then {lean}`op T` is
+a group object of $`C^{\mathrm{op}}`: the structure {name}`GrpObj.ofRepresentableBy` of the presheaf
+of groups {lean}`unopUnop C ⋙ F` on $`C^{\mathrm{op}}`, which {lean}`op T` represents
+({name}`CategoryTheory.Functor.CorepresentableBy.unopUnop`). Its group of morphisms from
+$`\operatorname{op} A` is $`F(A)`, through
+{name}`CategoryTheory.Functor.RepresentableBy.homMulEquiv`. -/
 @[expose, instance_reducible]
 noncomputable def grpObjOfCorepresentableBy : GrpObj (op T) :=
   GrpObj.ofRepresentableBy (op T) (unopUnop C ⋙ F) e.unopUnop

@@ -6,44 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Groupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors on a groupoid with a weakly initial object
 
-Let `C` be a groupoid and `x₀ : C` an object which admits a morphism to every object. Restricting
-functors `F G : C ⥤ D` to `x₀` produces objects of `D` with actions of the vertex group
-`End x₀`. This file proves that a morphism `F.obj x₀ ⟶ G.obj x₀` commuting with these actions
-extends uniquely to a natural transformation `F ⟶ G` with the given morphism as its component at
-`x₀`, and likewise for isomorphisms.
+Let $`C` be a groupoid and $`x_0 : C` an object which admits a morphism to every object. Restricting
+functors $`F, G : C \longrightarrow D` to $`x_0` produces objects of $`D` with actions of the vertex
+group $`\operatorname{End} x_0`. This file proves that a morphism $`F(x_0) \longrightarrow G(x_0)`
+commuting with these actions extends uniquely to a natural transformation $`F \longrightarrow G`
+with the given morphism as its component at $`x_0`, and likewise for isomorphisms.
 
-The construction is the usual transport of structure. Choosing a morphism `γ x : x₀ ⟶ x` for
-every object, the component at `x` is `F.map (γ x)⁻¹ ≫ φ ≫ G.map (γ x)`; naturality at
-`f : x ⟶ y` holds because the discrepancy `γ x ≫ f ≫ (γ y)⁻¹` between the two chosen morphisms
-is an endomorphism of `x₀`, so equivariance applies to it. Nothing depends on the choice, since
-the resulting natural transformation is determined by its component at `x₀`, and that component
-is `φ` whatever `γ x₀` is.
+The construction is the usual transport of structure. Choosing a morphism
+$`\gamma x : x_0 \longrightarrow x` for every object, the component at $`x` is
+$`F((\gamma x)^{-1}) \gg \varphi \gg G(\gamma x)`; naturality at $`f : x \longrightarrow y` holds
+because the discrepancy $`\gamma x \gg f \gg (\gamma y)^{-1}` between the two chosen morphisms is an
+endomorphism of $`x_0`, so equivariance applies to it. Nothing depends on the choice, since the
+resulting natural transformation is determined by its component at $`x_0`, and that component is
+$`\varphi` whatever $`\gamma x_0` is.
 
-The hypothesis is exactly connectedness of the groupoid when `C` is nonempty, but is stated as
-the family of nonemptiness assertions `∀ x, Nonempty (x₀ ⟶ x)` rather than through
-`CategoryTheory.IsConnected`: the intended source of that data is a path-connected topological
-space, whose fundamental groupoid comes with paths from a chosen basepoint, and the equivalence
-of the two formulations is not needed.
+The hypothesis is exactly connectedness of the groupoid when $`C` is nonempty, but is stated as the
+family of nonemptiness assertions $`\forall x, \operatorname{Nonempty}(x_0 \longrightarrow x)`
+rather than through
+{name (scope := "Mathlib.CategoryTheory.IsConnected")}`CategoryTheory.IsConnected`: the intended
+source of that data is a path-connected topological space, whose fundamental groupoid comes with
+paths from a chosen basepoint, and the equivalence of the two formulations is not needed.
 
-Only the property that every morphism of `C` is an isomorphism is used, so `C` is a category with
-`[IsGroupoid C]` rather than a bundled `CategoryTheory.Groupoid`; no chosen inverse is involved.
+Only the property that every morphism of $`C` is an isomorphism is used, so $`C` is a category with
+a {name}`CategoryTheory.IsGroupoid` instance on $`C` rather than a bundled
+{name}`CategoryTheory.Groupoid`; no chosen inverse is involved.
 
 ## Main declarations
 
-* `TauCeti.Groupoid.natTrans_ext`: a natural transformation is determined by its component at the
-  weakly initial object.
-* `TauCeti.Groupoid.natTransOfEnd`: an equivariant morphism of the values at a weakly initial
-  object of a groupoid extends to a natural transformation.
-* `TauCeti.Groupoid.natTransOfEnd_app_self`: the extension restricts to the given morphism.
-* `TauCeti.Groupoid.eq_natTransOfEnd`: the extension is the only natural transformation doing so.
-* `TauCeti.Groupoid.natIsoOfEnd`: an equivariant isomorphism of the values at a weakly initial
-  object of a groupoid extends to a natural isomorphism.
-* `TauCeti.Groupoid.natIsoOfEnd_app_self`: the extension restricts to the given isomorphism.
-* `TauCeti.Groupoid.eq_natIsoOfEnd`: the extension is the only natural isomorphism doing so.
+* {forward}`TauCeti.Groupoid.natTrans_ext`: a natural transformation is determined by its component
+  at the weakly initial object.
+* {forward}`TauCeti.Groupoid.natTransOfEnd`: an equivariant morphism of the values at a weakly
+  initial object of a groupoid extends to a natural transformation.
+* {forward}`TauCeti.Groupoid.natTransOfEnd_app_self`: the extension restricts to the given morphism.
+* {forward}`TauCeti.Groupoid.eq_natTransOfEnd`: the extension is the only natural transformation
+  doing so.
+* {forward}`TauCeti.Groupoid.natIsoOfEnd`: an equivariant isomorphism of the values at a weakly
+  initial object of a groupoid extends to a natural isomorphism.
+* {forward}`TauCeti.Groupoid.natIsoOfEnd_app_self`: the extension restricts to the given
+  isomorphism.
+* {forward}`TauCeti.Groupoid.eq_natIsoOfEnd`: the extension is the only natural isomorphism doing
+  so.
 -/
 
 public section
@@ -72,14 +81,14 @@ a weakly initial object. -/
 theorem natIso_ext {α β : F ≅ G} (h : α.app x₀ = β.app x₀) : α = β :=
   Iso.ext (natTrans_ext hconn (by simpa only [Iso.app_hom] using congrArg Iso.hom h))
 
-/-- A chosen isomorphism from the weakly initial object `x₀` to an arbitrary object. -/
+/-- A chosen isomorphism from the weakly initial object {lean}`x₀` to an arbitrary object. -/
 private def chosenIso (x : C) : x₀ ≅ x :=
   asIso (hconn x).some
 
-/-- An `End x₀`-equivariant morphism between the values of two functors at a weakly initial
-object of a groupoid extends to a natural transformation.
+/-- An $`\operatorname{End} x_0`-equivariant morphism between the values of two functors at a weakly
+initial object of a groupoid extends to a natural transformation.
 
-Its component at `x₀` is the given morphism, by `natTransOfEnd_app_self`. -/
+Its component at {lean}`x₀` is the given morphism, by {forward}`natTransOfEnd_app_self`. -/
 def natTransOfEnd (φ : F.obj x₀ ⟶ G.obj x₀)
     (hφ : ∀ g : x₀ ⟶ x₀, F.map g ≫ φ = φ ≫ G.map g) : F ⟶ G where
   app x := F.map (chosenIso hconn x).inv ≫ φ ≫ G.map (chosenIso hconn x).hom
@@ -111,10 +120,10 @@ theorem eq_natTransOfEnd (φ : F.obj x₀ ⟶ G.obj x₀)
     α = natTransOfEnd hconn φ hφ :=
   natTrans_ext hconn (by rw [hα, natTransOfEnd_app_self])
 
-/-- An `End x₀`-equivariant isomorphism between the values of two functors at a
+/-- An $`\operatorname{End} x_0`-equivariant isomorphism between the values of two functors at a
 weakly initial object of a groupoid extends to a natural isomorphism.
 
-Its component at `x₀` is the given isomorphism, by `natIsoOfEnd_app_self`. -/
+Its component at {lean}`x₀` is the given isomorphism, by {forward}`natIsoOfEnd_app_self`. -/
 def natIsoOfEnd (e : F.obj x₀ ≅ G.obj x₀)
     (he : ∀ g : x₀ ⟶ x₀, F.map g ≫ e.hom = e.hom ≫ G.map g) :
     F ≅ G where

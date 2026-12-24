@@ -8,16 +8,21 @@ module
 public import TauCeti.CategoryTheory.Linear.ShiftClosure.Basic
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 
+set_option doc.verso true
+
 /-!
 # Shifting formal shifts
 
-Translation by `a` sends `X{r}` to `X{r+a}` and acts as the identity on underlying
-morphisms. Zero, addition and inverse comparisons give coherent shifts. The native
-`HasShift` convention is `X⟦n⟧ = X{-n}`: thus `ShiftedHom X Y d` is the degree-`d` piece
-of the full morphism module, and its composition is the original, unsigned composition.
+Translation by $`a` sends $`X\{r\}` to $`X\{r+a\}` and acts as the identity on underlying morphisms.
+Zero, addition and inverse comparisons give coherent shifts. The native
+{name (full := CategoryTheory.HasShift)}`HasShift` convention is $`X⟦n⟧ = X\{-n\}`: thus
+{name (full := CategoryTheory.ShiftedHom)}`ShiftedHom` $`X`, $`Y`, $`d` is the degree-$`d` piece of
+the full morphism module, and its composition is the original, unsigned composition.
 
-The coherent shift action uses Mathlib's `ShiftMkCore` and `hasShiftMk`; homogeneous
-composition uses its `ShiftedHom.comp`. The full-module regrading is `InternalGrading.shift`.
+The coherent shift action uses Mathlib's {name (full := CategoryTheory.ShiftMkCore)}`ShiftMkCore`
+and {name (full := CategoryTheory.hasShiftMk)}`hasShiftMk`; homogeneous composition uses its
+{name (full := CategoryTheory.ShiftedHom.comp)}`ShiftedHom.comp`. The full-module regrading is
+{name (full := TauCeti.InternalGrading.shift)}`InternalGrading.shift`.
 -/
 
 public section
@@ -95,7 +100,7 @@ def shiftFunctorAddIso (a b : ℤ) :
     ((shiftFunctorAddIso G a b).inv.app X).val = 𝟙 X.obj := by
   simp only [shiftFunctorAddIso, NatIso.ofComponents_inv_app, isoMk_inv_val, Iso.refl_inv]
 
-/-- The coherent internal shifts, expressed in Mathlib's convention `X⟦n⟧ = X{-n}`. -/
+/-- The coherent internal shifts, expressed in Mathlib's convention $`X⟦n⟧ = X\{-n\}`. -/
 -- Its data must compute when elaborating the object types of native shifted morphisms.
 @[expose, implicit_reducible]
 def shiftMkCore : ShiftMkCore (GradedShiftClosure G) ℤ where
@@ -144,7 +149,7 @@ instance instHasShift : HasShift (GradedShiftClosure G) ℤ := hasShiftMk _ _ (s
     ((CategoryTheory.shiftFunctor (GradedShiftClosure G) d).map f).val = f.val := (rfl)
 
 /-- Native shifted morphisms are precisely the full homogeneous pieces of the shifted
-morphism modules. This identifies degree `d` with maps into the internal shift by `-d`. -/
+morphism modules. This identifies degree {lean}`d` with maps into the internal shift by $`-d`. -/
 def shiftedHomEquiv (X Y : GradedShiftClosure G) (d : ℤ) :
     ShiftedHom X Y d ≃ₗ[k] (homGrading G X Y).piece d :=
   LinearEquiv.ofEq _ _ (by

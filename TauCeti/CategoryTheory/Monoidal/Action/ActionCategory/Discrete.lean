@@ -8,48 +8,64 @@ module
 public import Mathlib.CategoryTheory.Action
 public import Mathlib.CategoryTheory.Monoidal.Discrete
 public import TauCeti.CategoryTheory.Monoidal.Action.ActionCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action categories of discrete monoidal categories
 
-Let the discrete monoidal category `Discrete M` of a monoid `M` act on the left on a discrete
-category `Discrete α`. A morphism of the action category `⟨Discrete M, Discrete α⟩` is determined
-by the object of `Discrete M` translating its source
-(`TauCeti.MonoidalActionCategory.homMk_eq_homMk_iff_of_discrete`). If `M` acts on `α` by the
-action that `⊙ₗ` induces on objects, `⟨m⟩ ⊙ₗ ⟨a⟩ = ⟨m • a⟩`, then `⟨Discrete M, Discrete α⟩` is
-isomorphic to Mathlib's action category `ActionCategory M α`, in which a morphism `a ⟶ b` is an
-element `m` with `m • a = b` (`TauCeti.MonoidalActionCategory.actionCategoryEquivalence`, an
-equivalence whose unit and counit are identities). A translation arrow `⟨m⟩ ⊙ₗ ⟨a⟩ ⟶ ⟨b⟩`
-corresponds to the element `m`, and on both sides the composite of `m` followed by `n` is `n * m`.
+Let the discrete monoidal category {forward_lean (ns := CategoryTheory)}`Discrete M` of a monoid
+$`M` act on the left on a discrete category {forward_lean (ns := CategoryTheory)}`Discrete α`. A
+morphism of the action category
+$`\langle \operatorname{Discrete}(M), \operatorname{Discrete}(\alpha) \rangle` is determined by the
+object of {forward_lean (ns := CategoryTheory)}`Discrete M` translating its source
+({forward}`TauCeti.MonoidalActionCategory.homMk_eq_homMk_iff_of_discrete`). If $`M` acts on
+$`\alpha` by the action that $`\odot_l` induces on objects,
+$`\langle m\rangle \odot_l \langle a\rangle = \langle m \cdot a\rangle`, then
+$`\langle \operatorname{Discrete}(M), \operatorname{Discrete}(\alpha) \rangle` is isomorphic to
+Mathlib's action category $`\operatorname{ActionCategory}(M, \alpha)`, in which a morphism
+$`a \longrightarrow b` is an element $`m` with $`m \cdot a = b`
+({forward}`TauCeti.MonoidalActionCategory.actionCategoryEquivalence`, an equivalence whose unit and
+counit are identities). A translation arrow
+$`\langle m\rangle \odot_l \langle a\rangle \longrightarrow \langle b\rangle` corresponds to the
+element $`m`, and on both sides the composite of $`m` followed by $`n` is $`n \cdot m`.
 
-For the trivial monoidal category `Discrete PUnit` acting on any category `X`, the inclusion
-`X ⥤ ⟨Discrete PUnit, X⟩` is an equivalence.
+For the trivial monoidal category {forward_lean (ns := CategoryTheory)}`Discrete PUnit` acting on
+any category $`X`, the inclusion
+$`X \longrightarrow \langle \operatorname{Discrete}(\operatorname{PUnit}), X \rangle` is an
+equivalence.
 
-If `M` is right cancellative, then the action category of `Discrete M` acting on itself by
-tensoring is thin. For the monoid `ℕ` under addition, written as `Discrete (Multiplicative ℕ)`,
-it is the poset `ℕ` (`TauCeti.MonoidalActionCategory.multiplicativeNatEquivalence`): there is a
-morphism `m ⟶ n` exactly when `m ≤ n`, so it is not the discrete category `ℕ`. Its classifying
-space is contractible since `Discrete (Multiplicative ℕ)` is a groupoid, so that `0` is initial
-(`TauCeti.MonoidalActionCategory.isInitialUnit`).
+If $`M` is right cancellative, then the action category of
+{forward_lean (ns := CategoryTheory)}`Discrete M` acting on itself by tensoring is thin. For the
+monoid $`\mathbb{N}` under addition, written as
+{forward_lean (ns := CategoryTheory)}`Discrete (Multiplicative ℕ)`, it is the poset $`\mathbb{N}`
+({forward}`TauCeti.MonoidalActionCategory.multiplicativeNatEquivalence`): there is a morphism
+$`m \longrightarrow n` exactly when $`m \le n`, so it is not the discrete category $`\mathbb{N}`.
+Its classifying space is contractible since
+{forward_lean (ns := CategoryTheory)}`Discrete (Multiplicative ℕ)` is a groupoid, so that $`0` is
+initial ({name}`TauCeti.MonoidalActionCategory.isInitialUnit`).
 
 ## Main definitions
 
-* `TauCeti.MonoidalActionCategory.actionCategoryEquivalence`: the isomorphism of categories
-  `⟨Discrete M, Discrete α⟩ ≌ ActionCategory M α`, as an equivalence with identity unit and
-  counit.
-* `TauCeti.MonoidalActionCategory.multiplicativeNatEquivalence`: the isomorphism of the action
-  category of `ℕ` acting on itself by addition with the poset `ℕ`.
+* {forward}`TauCeti.MonoidalActionCategory.actionCategoryEquivalence`: the isomorphism of categories
+  $`\langle \operatorname{Discrete}(M), \operatorname{Discrete}(\alpha) \rangle \simeq \operatorname{ActionCategory}(M, \alpha)`,
+  as an equivalence with identity unit and counit.
+* {forward}`TauCeti.MonoidalActionCategory.multiplicativeNatEquivalence`: the isomorphism of the
+  action category of $`\mathbb{N}` acting on itself by addition with the poset $`\mathbb{N}`.
 
 ## Main results
 
-* `TauCeti.MonoidalActionCategory.homMk_eq_homMk_iff_of_discrete`: a morphism of
-  `⟨Discrete M, Discrete α⟩` is determined by the translating object.
-* `TauCeti.MonoidalActionCategory.nonempty_hom_multiplicativeNat_iff`: in the action category of
-  `ℕ` acting on itself by addition, there is a morphism `m ⟶ n` exactly when `m ≤ n`.
+* {forward}`TauCeti.MonoidalActionCategory.homMk_eq_homMk_iff_of_discrete`: a morphism of
+  $`\langle \operatorname{Discrete}(M), \operatorname{Discrete}(\alpha) \rangle` is determined by
+  the translating object.
+* {forward}`TauCeti.MonoidalActionCategory.nonempty_hom_multiplicativeNat_iff`: in the action
+  category of $`\mathbb{N}` acting on itself by addition, there is a morphism $`m \longrightarrow n`
+  exactly when $`m \le n`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Grad. Stud. Math. 145, AMS,
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Grad. Stud. Math. 145, AMS,
   2013, Chapter IV, Definition 4.7, p. IV.41.
 -/
 
@@ -67,8 +83,8 @@ section Discrete
 
 variable {α : Type v} [MonoidalLeftAction (Discrete M) (Discrete α)]
 
-/-- In the action category of `Discrete M` acting on a discrete category, two translation arrows
-represent the same morphism exactly when they translate by the same object. -/
+/-- In the action category of {lean}`Discrete M` acting on a discrete category, two translation
+arrows represent the same morphism exactly when they translate by the same object. -/
 lemma homMk_eq_homMk_iff_of_discrete {x y : MonoidalActionCategory (Discrete M) (Discrete α)}
     {s t : Discrete M} (φ : s ⊙ₗ x.of ⟶ y.of) (ψ : t ⊙ₗ x.of ⟶ y.of) :
     homMk s φ = homMk t ψ ↔ s = t :=
@@ -81,11 +97,13 @@ section ActionCategory
 variable [MulAction M α]
   (h : ∀ (m : M) (a : α), ((⟨m⟩ : Discrete M) ⊙ₗ (⟨a⟩ : Discrete α)).as = m • a)
 
-/-- The action category of `Discrete M` acting on `Discrete α` is isomorphic to Mathlib's action
-category `ActionCategory M α`. The functor sends the object `⟨a⟩` to `a` and the morphism
-represented by a translation arrow `⟨m⟩ ⊙ₗ ⟨a⟩ ⟶ ⟨b⟩` to `m`; its inverse sends a morphism
-`m : a ⟶ b`, where `m • a = b`, to the morphism represented by `⟨m⟩ ⊙ₗ ⟨a⟩ ⟶ ⟨b⟩`. The unit and
-counit are identities. -/
+/-- The action category of {lean}`Discrete M` acting on {lean}`Discrete α` is isomorphic to
+Mathlib's action category {lean}`ActionCategory M α`. The functor sends the object
+$`\langle a\rangle` to $`a` and the morphism represented by a translation arrow
+$`\langle m\rangle \odot_l \langle a\rangle \longrightarrow \langle b\rangle` to $`m`; its inverse
+sends a morphism $`m : a \longrightarrow b`, where $`m \cdot a = b`, to the morphism represented by
+$`\langle m\rangle \odot_l \langle a\rangle \longrightarrow \langle b\rangle`. The unit and counit
+are identities. -/
 def actionCategoryEquivalence :
     MonoidalActionCategory (Discrete M) (Discrete α) ≌ ActionCategory M α where
   functor :=
@@ -113,15 +131,17 @@ def actionCategoryEquivalence :
   counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _) fun _ ↦ Functor.Elements.Hom.ext (by simp)
   functor_unitIso_comp _ := Functor.Elements.Hom.ext (by simp [id_eq_homMk])
 
-/-- The equivalence `actionCategoryEquivalence` sends the object `⟨a⟩` to the element `a`. -/
+/-- The equivalence {name}`actionCategoryEquivalence` sends the object $`\langle a\rangle` to the
+element $`a`. -/
 @[simp]
 lemma actionCategoryEquivalence_functor_obj
     (x : MonoidalActionCategory (Discrete M) (Discrete α)) :
     (actionCategoryEquivalence h).functor.obj x = (x.of.as : ActionCategory M α) :=
   (rfl)
 
-/-- The equivalence `actionCategoryEquivalence` sends the morphism represented by a translation
-arrow `⟨m⟩ ⊙ₗ ⟨a⟩ ⟶ ⟨b⟩` to `m`. -/
+/-- The equivalence {name}`actionCategoryEquivalence` sends the morphism represented by a
+translation arrow $`\langle m\rangle \odot_l \langle a\rangle \longrightarrow \langle b\rangle` to
+$`m`. -/
 @[simp]
 lemma actionCategoryEquivalence_functor_map_homMk
     {x y : MonoidalActionCategory (Discrete M) (Discrete α)} (s : Discrete M)
@@ -129,14 +149,16 @@ lemma actionCategoryEquivalence_functor_map_homMk
     ((actionCategoryEquivalence h).functor.map (homMk s φ)).hom = s.as :=
   congrArg Functor.Elements.Hom.hom (homLift_homMk _ _ s φ)
 
-/-- The inverse of `actionCategoryEquivalence` sends an element `a` to the object `⟨a⟩`. -/
+/-- The inverse of {name}`actionCategoryEquivalence` sends an element $`a` to the object
+$`\langle a\rangle`. -/
 @[simp]
 lemma actionCategoryEquivalence_inverse_obj (x : ActionCategory M α) :
     (actionCategoryEquivalence h).inverse.obj x = ⟨⟨x.val⟩⟩ :=
   (rfl)
 
-/-- The inverse of `actionCategoryEquivalence` sends a morphism `m : a ⟶ b` to the morphism
-represented by the translation arrow `⟨m⟩ ⊙ₗ ⟨a⟩ ⟶ ⟨b⟩`. -/
+/-- The inverse of {name}`actionCategoryEquivalence` sends a morphism $`m : a \longrightarrow b` to
+the morphism represented by the translation arrow
+$`\langle m\rangle \odot_l \langle a\rangle \longrightarrow \langle b\rangle`. -/
 @[simp]
 lemma actionCategoryEquivalence_inverse_map {x y : ActionCategory M α} (f : x ⟶ y) :
     (actionCategoryEquivalence h).inverse.map f = homMk ⟨f.hom⟩ (eqToHom (by
@@ -148,7 +170,8 @@ end ActionCategory
 
 end Discrete
 
-/-- The trivial monoidal category acting on `X`: the inclusion `X ⥤ ⟨Discrete PUnit, X⟩` is an
+/-- The trivial monoidal category acting on {lean}`X`: the inclusion
+$`X \longrightarrow \langle \operatorname{Discrete}(\operatorname{PUnit}), X \rangle` is an
 equivalence of categories. -/
 instance {X : Type*} [Category* X] [MonoidalLeftAction (Discrete PUnit) X] :
     (inclusion (Discrete PUnit) X).IsEquivalence :=
@@ -156,9 +179,10 @@ instance {X : Type*} [Category* X] [MonoidalLeftAction (Discrete PUnit) X] :
 
 section SelfAction
 
-/-- If the monoid `M` is right cancellative, then the action category of `Discrete M` acting on
-itself by tensoring is thin: a translation arrow `⟨m⟩ ⊗ ⟨a⟩ ⟶ ⟨b⟩` forces `m * a = b`, which
-determines `m`. -/
+/-- If the monoid {lean}`M` is right cancellative, then the action category of {lean}`Discrete M`
+acting on itself by tensoring is thin: a translation arrow
+$`\langle m\rangle \otimes \langle a\rangle \longrightarrow \langle b\rangle` forces
+$`m \cdot a = b`, which determines $`m`. -/
 instance [IsRightCancelMul M] :
     Quiver.IsThin (MonoidalActionCategory (Discrete M) (Discrete M)) :=
   fun _ _ ↦ ⟨fun f g ↦ by
@@ -170,8 +194,8 @@ instance [IsRightCancelMul M] :
     simp only [selfLeftAction_actionObj, Discrete.monoidal_tensorObj_as] at hs ht
     exact mul_right_cancel (hs.trans ht.symm)⟩
 
-/-- In the action category of the monoid `ℕ` under addition acting on itself, a morphism `x ⟶ y`
-shows `x ≤ y`. -/
+/-- In the action category of the monoid $`\mathbb{N}` under addition acting on itself, a morphism
+$`x \longrightarrow y` shows $`x \le y`. -/
 private lemma toAdd_le_toAdd_of_hom {x y : MonoidalActionCategory (Discrete (Multiplicative ℕ))
     (Discrete (Multiplicative ℕ))} (f : x ⟶ y) : x.of.as.toAdd ≤ y.of.as.toAdd := by
   induction f using hom_induction with
@@ -180,9 +204,10 @@ private lemma toAdd_le_toAdd_of_hom {x y : MonoidalActionCategory (Discrete (Mul
     simp only [selfLeftAction_actionObj, Discrete.monoidal_tensorObj_as, toAdd_mul] at this
     omega
 
-/-- The action category of the monoid `ℕ` under addition acting on itself is isomorphic to the
-poset `ℕ`: the equivalence sends the object `n` to `n`, and its unit and counit are identities.
-A morphism `m ⟶ n` with `m ≤ n` is represented by translation by `n - m`. -/
+/-- The action category of the monoid $`\mathbb{N}` under addition acting on itself is isomorphic to
+the poset $`\mathbb{N}`: the equivalence sends the object $`n` to $`n`, and its unit and counit are
+identities. A morphism $`m \longrightarrow n` with $`m \le n` is represented by translation by
+$`n - m`. -/
 def multiplicativeNatEquivalence :
     MonoidalActionCategory (Discrete (Multiplicative ℕ)) (Discrete (Multiplicative ℕ)) ≌ ℕ where
   functor :=
@@ -198,21 +223,21 @@ def multiplicativeNatEquivalence :
   counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
   functor_unitIso_comp _ := Subsingleton.elim _ _
 
-/-- The equivalence `multiplicativeNatEquivalence` sends the object `n` to `n`. -/
+/-- The equivalence {name}`multiplicativeNatEquivalence` sends the object $`n` to $`n`. -/
 @[simp]
 lemma multiplicativeNatEquivalence_functor_obj
     (x : MonoidalActionCategory (Discrete (Multiplicative ℕ)) (Discrete (Multiplicative ℕ))) :
     multiplicativeNatEquivalence.functor.obj x = x.of.as.toAdd :=
   (rfl)
 
-/-- The inverse of `multiplicativeNatEquivalence` sends `n` to the object `n`. -/
+/-- The inverse of {name}`multiplicativeNatEquivalence` sends {lean}`n` to the object {lean}`n`. -/
 @[simp]
 lemma multiplicativeNatEquivalence_inverse_obj (n : ℕ) :
     multiplicativeNatEquivalence.inverse.obj n = ⟨⟨.ofAdd n⟩⟩ :=
   (rfl)
 
-/-- The inverse of `multiplicativeNatEquivalence` sends the morphism `m ⟶ n` of the poset `ℕ` to
-the morphism represented by translation by `n - m`. -/
+/-- The inverse of {name}`multiplicativeNatEquivalence` sends the morphism $`m \longrightarrow n` of
+the poset $`\mathbb{N}` to the morphism represented by translation by $`n - m`. -/
 @[simp]
 lemma multiplicativeNatEquivalence_inverse_map {m n : ℕ} (f : m ⟶ n) :
     multiplicativeNatEquivalence.inverse.map f = homMk ⟨.ofAdd (n - m)⟩ (eqToHom (by
@@ -220,8 +245,9 @@ lemma multiplicativeNatEquivalence_inverse_map {m n : ℕ} (f : m ⟶ n) :
       exact Discrete.ext (congrArg Multiplicative.ofAdd (Nat.sub_add_cancel (leOfHom f))))) :=
   (rfl)
 
-/-- In the action category of the monoid `ℕ` under addition acting on itself, there is a
-morphism `m ⟶ n` exactly when `m ≤ n`; so it is not the discrete category `ℕ`. -/
+/-- In the action category of the monoid $`\mathbb{N}` under addition acting on itself, there is a
+morphism $`m \longrightarrow n` exactly when $`m \le n`; so it is not the discrete category
+$`\mathbb{N}`. -/
 theorem nonempty_hom_multiplicativeNat_iff (m n : ℕ) :
     Nonempty ((⟨⟨.ofAdd m⟩⟩ : MonoidalActionCategory (Discrete (Multiplicative ℕ))
       (Discrete (Multiplicative ℕ))) ⟶ ⟨⟨.ofAdd n⟩⟩) ↔ m ≤ n :=

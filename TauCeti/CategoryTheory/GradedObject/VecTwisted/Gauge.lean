@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.GradedObject.VecTwisted
 public import TauCeti.CategoryTheory.GradedObject.Twisted.Equivalence
 import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge equivalences of pointed graded categories
@@ -16,17 +19,18 @@ A normalized two-cochain relating two associator cocycles induces a strong monoi
 between their categories of finitely supported graded modules with finite projective components.
 Both directions are linear over the coefficient ring.
 The underlying graded modules and maps are unchanged; the tensorator acts on the summand of
-bidegree `(i, j)` by the gauge scalar. Thus this construction applies over any commutative ring,
+bidegree $`(i, j)` by the gauge scalar. Thus this construction applies over any commutative ring,
 without finiteness of the grading monoid.
 
-The construction restricts `TwistingCocycle.Gauge.equivalence` from unrestricted graded objects.
-One-cochains relating the tensorators give monoidal natural isomorphisms of gauge functors.
-In particular it retains the explicit tensorator, rather than only asserting existence of an
-abstract monoidal equivalence.
+The construction restricts
+{name (full := TauCeti.GradedObject.TwistingCocycle.Gauge.equivalence)}`TwistingCocycle.Gauge.equivalence`
+from unrestricted graded objects. One-cochains relating the tensorators give monoidal natural
+isomorphisms of gauge functors. In particular it retains the explicit tensorator, rather than only
+asserting existence of an abstract monoidal equivalence.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.6.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.6.
 -/
 
 public section
@@ -145,7 +149,7 @@ private theorem gaugeComponent_hom (g h : GradedObject.TwistingCocycle.Gauge c d
     (gaugeComponent g h t X).hom.hom n = (t n : R) • 𝟙 (X.obj n) := (rfl)
 
 /-- A one-cochain acts degreewise as a natural isomorphism between gauge functors. A coboundary
-comparison makes it monoidal, as proved in `gaugeNatIso_isMonoidal`. -/
+comparison makes it monoidal, as proved in {forward}`gaugeNatIso_isMonoidal`. -/
 def gaugeNatIso (g h : GradedObject.TwistingCocycle.Gauge c d) (t : Additive G → Rˣ) :
     gaugeFunctor g ≅ gaugeFunctor h :=
   NatIso.ofComponents (gaugeComponent g h t) fun {X Y} f ↦ by
@@ -156,7 +160,7 @@ def gaugeNatIso (g h : GradedObject.TwistingCocycle.Gauge c d) (t : Additive G �
     -- The endpoints of the compositions are gauge images, definitionally the original modules.
     erw [Linear.comp_smul, Linear.smul_comp, Category.comp_id]
 
-/-- The natural gauge comparison multiplies the degree `n` component by the one-cochain. -/
+/-- The natural gauge comparison multiplies the degree {lean}`n` component by the one-cochain. -/
 @[simp]
 theorem gaugeNatIso_hom_app_hom (g h : GradedObject.TwistingCocycle.Gauge c d)
     (t : Additive G → Rˣ) (X : VecTwisted R G c) (n : Additive G) :
@@ -277,9 +281,9 @@ instance gaugeEquivalenceIsMonoidal (g : GradedObject.TwistingCocycle.Gauge c d)
     erw [Category.id_comp, CategoryTheory.GradedObject.Monoidal.id_tensorHom_id X.obj Y.obj]
     exact (Category.comp_id _).symm
 
-/-- A one-cochain relating the two tensorators gives a monoidal natural
-isomorphism. The equation is `g(i,j) t(i+j) = t(i) t(j) h(i,j)`, fixing the coboundary
-orientation independently of conventions for group cohomology. -/
+/-- A one-cochain relating the two tensorators gives a monoidal natural isomorphism. The equation is
+{lean}`∀ i j, g.u i j * t (i + j) = t i * t j * h.u i j`, fixing the coboundary orientation
+independently of conventions for group cohomology. -/
 theorem gaugeNatIso_isMonoidal (g h : GradedObject.TwistingCocycle.Gauge c d)
     (t : Additive G → Rˣ)
     (ht : ∀ i j, g.u i j * t (i + j) = t i * t j * h.u i j) :

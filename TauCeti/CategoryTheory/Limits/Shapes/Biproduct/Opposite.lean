@@ -9,12 +9,14 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso true
+
 /-!
 # Finite biproducts in the opposite category
 
 The opposite of a preadditive category with finite biproducts has finite biproducts: a finite
-product in `C` is a finite coproduct in `Cᵒᵖ`, and in a preadditive category a finite coproduct is
-a biproduct. This is the finite analogue of Mathlib's instance for binary biproducts.
+product in $`C` is a finite coproduct in $`C^{\mathrm{op}}`, and in a preadditive category a finite
+coproduct is a biproduct. This is the finite analogue of Mathlib's instance for binary biproducts.
 -/
 
 public section

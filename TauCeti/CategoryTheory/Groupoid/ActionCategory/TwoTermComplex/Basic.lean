@@ -12,65 +12,75 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.Algebra.Group.Subgroup.Ker
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient groupoid of a two-term complex of abelian groups
 
-A homomorphism `d : A →+ B` of abelian groups is a two-term complex `A → B`, placed in degrees
-`0` and `1`. Its *quotient groupoid* `[B/A]` has the elements of `B` as objects, and an arrow
-`x ⟶ y` is an element `a : A` with `d a + x = y`, its *label*; composition adds labels. It is
-the action groupoid of `A` acting on `B` by translation through `d`, and it is built here as
-Mathlib's `CategoryTheory.ActionCategory` of that action, so that the action-groupoid API of
-`TauCeti.CategoryTheory.Groupoid.ActionCategory` applies to it.
+A homomorphism $`d : A \to B` of abelian groups is a two-term complex $`A \to B`, placed in degrees
+$`0` and $`1`. Its _quotient groupoid_ $`[B/A]` has the elements of $`B` as objects, and an arrow
+$`x \longrightarrow y` is an element $`a : A` with $`d(a) + x = y`, its _label_; composition adds
+labels. It is the action groupoid of $`A` acting on $`B` by translation through $`d`, and it is
+built here as Mathlib's {name}`CategoryTheory.ActionCategory` of that action, so that the
+action-groupoid API that TauCeti develops for it applies here.
 
-This is Deligne's construction `h¹/h⁰` of the strictly commutative Picard category attached to a
+This is Deligne's construction $`h^1/h^0` of the strictly commutative Picard category attached to a
 two-term complex, evaluated on a single group of sections: for a two-term complex of abelian
 sheaves, the quotient groupoids of its groups of sections form the prestack whose associated
-stack is the Picard stack `h¹/h⁰`. The groupoid sees exactly the cohomology of the complex.
+stack is the Picard stack $`h^1/h^0`. The groupoid sees exactly the cohomology of the complex.
 
-* Its isomorphism classes are the cokernel `H¹ = B ⧸ range d`
-  (`AddMonoidHom.QuotientGroupoid.isomorphismClassesEquiv`).
-* The automorphism group of every object is the kernel `H⁰ = ker d`
-  (`AddMonoidHom.QuotientGroupoid.autMulEquiv`).
-* In particular the groupoid is equivalent to the point exactly when `d` is bijective
-  (`AddMonoidHom.QuotientGroupoid.nonempty_equivalence_punit_iff`).
-* A commutative square from `d` to `d' : A' →+ B'`, that is a chain map, induces a functor
-  (`AddMonoidHom.QuotientGroupoid.map`), functorially in the square; together these form a
-  functor from arrows of `AddCommGrpCat` to groupoids (`AddMonoidHom.QuotientGroupoid.functor`).
+* Its isomorphism classes are the cokernel $`H^1 = B / \operatorname{range} d`
+  ({forward}`AddMonoidHom.QuotientGroupoid.isomorphismClassesEquiv`).
+* The automorphism group of every object is the kernel $`H^0 = \ker d`
+  ({forward}`AddMonoidHom.QuotientGroupoid.autMulEquiv`).
+* In particular the groupoid is equivalent to the point exactly when $`d` is bijective
+  ({forward}`AddMonoidHom.QuotientGroupoid.nonempty_equivalence_punit_iff`).
+* A commutative square from $`d` to $`d' : A' \to B'`, that is a chain map, induces a functor
+  ({forward}`AddMonoidHom.QuotientGroupoid.map`), functorially in the square; together these form a
+  functor from arrows of {name}`AddCommGrpCat` to groupoids
+  ({forward}`AddMonoidHom.QuotientGroupoid.functor`).
 * A chain homotopy between two chain maps induces a natural isomorphism between the induced
-  functors (`AddMonoidHom.QuotientGroupoid.mapIsoOfHomotopy`).
-* The functor induced by a chain map is faithful exactly when the map is injective on `H⁰`,
-  essentially surjective exactly when it is surjective on `H¹`, and full exactly when it is
-  surjective on `H⁰` and injective on `H¹`. Hence it is an equivalence exactly when the chain map
-  is a quasi-isomorphism (`AddMonoidHom.QuotientGroupoid.isEquivalence_map_iff`).
+  functors ({forward}`AddMonoidHom.QuotientGroupoid.mapIsoOfHomotopy`).
+* The functor induced by a chain map is faithful exactly when the map is injective on $`H^0`,
+  essentially surjective exactly when it is surjective on $`H^1`, and full exactly when it is
+  surjective on $`H^0` and injective on $`H^1`. Hence it is an equivalence exactly when the chain
+  map is a quasi-isomorphism ({forward}`AddMonoidHom.QuotientGroupoid.isEquivalence_map_iff`).
 
 ## Main declarations
 
-* `AddMonoidHom.TranslationSpace d`: the type `B` with `A` acting by translation through `d`.
-* `AddMonoidHom.TranslationSpace.orbitRel_of_iff`,
-  `AddMonoidHom.TranslationSpace.stabilizerMulEquiv`: its orbits are the cosets of `range d` and
-  its stabilizers are `ker d`. Through the orbit and stabilizer dictionary of the action groupoid,
-  these give the cohomology of the quotient groupoid.
-* `AddMonoidHom.QuotientGroupoid d`: the quotient groupoid `[B/A]` of `d : A →+ B`.
-* `AddMonoidHom.QuotientGroupoid.objEquiv`, `AddMonoidHom.QuotientGroupoid.label`,
-  `AddMonoidHom.QuotientGroupoid.homMk`: objects are elements of `B`, arrows are labelled by `A`.
-* `AddMonoidHom.QuotientGroupoid.isomorphismClassesEquiv`: isomorphism classes are `B ⧸ range d`.
-* `AddMonoidHom.QuotientGroupoid.autMulEquiv`: automorphisms are `ker d`.
-* `AddMonoidHom.QuotientGroupoid.nonempty_equivalence_punit_iff`: the groupoid is contractible
-  exactly when `d` is bijective.
-* `AddMonoidHom.QuotientGroupoid.map`, `AddMonoidHom.QuotientGroupoid.mapIsoOfHomotopy`: chain maps
-  give functors and chain homotopies give natural isomorphisms.
-* `AddMonoidHom.QuotientGroupoid.functor`: the quotient groupoid as a functor
-  `Arrow AddCommGrpCat ⥤ Grpd`.
-* `AddMonoidHom.QuotientGroupoid.faithful_map_iff`, `AddMonoidHom.QuotientGroupoid.full_map_iff`,
-  `AddMonoidHom.QuotientGroupoid.essSurj_map_iff`,
-  `AddMonoidHom.QuotientGroupoid.isEquivalence_map_iff`: the functor of a chain map is an
+* {forward}`AddMonoidHom.TranslationSpace` of $`d`: the type $`B` with $`A` acting by translation
+  through $`d`.
+* {forward}`AddMonoidHom.TranslationSpace.orbitRel_of_iff`,
+  {forward}`AddMonoidHom.TranslationSpace.stabilizerMulEquiv`: its orbits are the cosets of
+  $`\operatorname{range} d` and its stabilizers are $`\ker d`. Through the orbit and stabilizer
+  dictionary of the action groupoid, these give the cohomology of the quotient groupoid.
+* {forward}`AddMonoidHom.QuotientGroupoid` of $`d`: the quotient groupoid $`[B/A]` of
+  $`d : A \to B`.
+* {forward}`AddMonoidHom.QuotientGroupoid.objEquiv`, {forward}`AddMonoidHom.QuotientGroupoid.label`,
+  {forward}`AddMonoidHom.QuotientGroupoid.homMk`: objects are elements of $`B`, arrows are labelled
+  by $`A`.
+* {forward}`AddMonoidHom.QuotientGroupoid.isomorphismClassesEquiv`: isomorphism classes are
+  $`B / \operatorname{range} d`.
+* {forward}`AddMonoidHom.QuotientGroupoid.autMulEquiv`: automorphisms are $`\ker d`.
+* {forward}`AddMonoidHom.QuotientGroupoid.nonempty_equivalence_punit_iff`: the groupoid is
+  contractible exactly when $`d` is bijective.
+* {forward}`AddMonoidHom.QuotientGroupoid.map`,
+  {forward}`AddMonoidHom.QuotientGroupoid.mapIsoOfHomotopy`: chain maps give functors and chain
+  homotopies give natural isomorphisms.
+* {forward}`AddMonoidHom.QuotientGroupoid.functor`: the quotient groupoid as a functor
+  {lean}`CategoryTheory.Functor (CategoryTheory.Arrow AddCommGrpCat) CategoryTheory.Grpd`.
+* {forward}`AddMonoidHom.QuotientGroupoid.faithful_map_iff`,
+  {forward}`AddMonoidHom.QuotientGroupoid.full_map_iff`,
+  {forward}`AddMonoidHom.QuotientGroupoid.essSurj_map_iff`,
+  {forward}`AddMonoidHom.QuotientGroupoid.isEquivalence_map_iff`: the functor of a chain map is an
   equivalence exactly when the chain map is a quasi-isomorphism.
 
 ## References
 
-* P. Deligne, *La formule de dualité globale*, SGA 4, Exposé XVIII, §1.4.
-* K. Behrend and B. Fantechi, *The intrinsic normal cone*, Invent. Math. 128 (1997), §2 and
+* P. Deligne, _La formule de dualité globale_, SGA 4, Exposé XVIII, §1.4.
+* K. Behrend and B. Fantechi, _The intrinsic normal cone_, Invent. Math. 128 (1997), §2 and
   Proposition 2.1.
 -/
 
@@ -85,8 +95,10 @@ namespace AddMonoidHom
 variable {A B A' B' A'' B'' : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup A']
   [AddCommGroup B'] [AddCommGroup A''] [AddCommGroup B'']
 
-/-- The type `B`, on which `A` acts through `d : A →+ B` by translation: `a +ᵥ x = d a + x`. It is
-a type synonym so that this action is not an instance on `B` itself. -/
+/-- The type {lean}`B`, on which {lean}`A` acts through $`d : A \to B` by translation:
+$`a +_{v} x = d(a) + x`. It is a type synonym so that this action is not an instance on {lean}`B`
+itself.
+-/
 @[expose]
 def TranslationSpace (_d : A →+ B) : Type _ := B
 
@@ -96,10 +108,10 @@ variable (d : A →+ B)
 
 instance : AddAction A d.TranslationSpace := AddAction.compHom B d
 
-/-- The identification of `B` with `d.TranslationSpace`. -/
+/-- The identification of {lean}`B` with {lean}`d.TranslationSpace`. -/
 def of : B ≃ d.TranslationSpace := Equiv.refl B
 
-/-- `A` acts on `d.TranslationSpace` by translation through `d`. -/
+/-- {lean}`A` acts on {lean}`d.TranslationSpace` by translation through {lean}`d`. -/
 @[simp]
 theorem vadd_of (a : A) (x : B) : a +ᵥ of d x = of d (d a + x) := (rfl)
 
@@ -109,15 +121,15 @@ theorem ofAdd_smul_of (a : A) (x : B) : Multiplicative.ofAdd a • of d x = of d
 variable {d}
 
 /-- Two points of the translation space lie in the same orbit exactly when they differ by an
-element of the range of `d`. -/
+element of the range of {lean}`d`. -/
 theorem orbitRel_of_iff {x y : B} :
     MulAction.orbitRel (Multiplicative A) d.TranslationSpace (of d x) (of d y) ↔
       x - y ∈ d.range := by
   rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff, Multiplicative.ofAdd.surjective.exists]
   simp only [ofAdd_smul_of, (of d).injective.eq_iff, mem_range, eq_sub_iff_add_eq]
 
-/-- An element of `A` stabilizes a point of the translation space exactly when it lies in the
-kernel of `d`. -/
+/-- An element of {lean}`A` stabilizes a point of the translation space exactly when it lies in the
+kernel of {lean}`d`. -/
 theorem mem_stabilizer_iff {a : Multiplicative A} {x : d.TranslationSpace} :
     a ∈ MulAction.stabilizer (Multiplicative A) x ↔ Multiplicative.toAdd a ∈ d.ker := by
   obtain ⟨y, rfl⟩ := (of d).surjective x
@@ -126,9 +138,9 @@ theorem mem_stabilizer_iff {a : Multiplicative A} {x : d.TranslationSpace} :
 
 variable (d)
 
-/-- The stabilizer of every point of the translation space is the kernel of `d`. Both sides are
-subtypes of `A`, read through `Multiplicative`, so each element keeps its underlying element of
-`A`. -/
+/-- The stabilizer of every point of the translation space is the kernel of {lean}`d`. Both sides
+are subtypes of {lean}`A`, read through {name}`Multiplicative`, so each element keeps its underlying
+element of {lean}`A`. -/
 def stabilizerMulEquiv (x : d.TranslationSpace) :
     MulAction.stabilizer (Multiplicative A) x ≃* Multiplicative d.ker where
   toFun a := Multiplicative.ofAdd ⟨Multiplicative.toAdd (a : Multiplicative A),
@@ -152,11 +164,11 @@ theorem coe_stabilizerMulEquiv_symm_apply (x : d.TranslationSpace) (k : Multipli
 
 end TranslationSpace
 
-/-- The quotient groupoid `[B/A]` of the two-term complex `d : A →+ B`: Deligne's `h¹/h⁰` of the
-complex, evaluated on a single group. Its objects are the elements of `B`
-(`AddMonoidHom.QuotientGroupoid.objEquiv`), and an arrow `x ⟶ y` is an element `a : A` with
-`d a + x = y` (`AddMonoidHom.QuotientGroupoid.label`). It is the action groupoid of `A` acting on
-`B` by translation through `d`. -/
+/-- The quotient groupoid $`[B/A]` of the two-term complex {lean}`d : A →+ B`: Deligne's $`h^1/h^0`
+of the complex, evaluated on a single group. Its objects are the elements of {lean}`B`
+({forward}`AddMonoidHom.QuotientGroupoid.objEquiv`), and an arrow $`x \longrightarrow y` is an
+element $`a : A` with $`d(a) + x = y` ({forward}`AddMonoidHom.QuotientGroupoid.label`). It is the
+action groupoid of {lean}`A` acting on {lean}`B` by translation through {lean}`d`. -/
 abbrev QuotientGroupoid (d : A →+ B) : Type _ :=
   ActionCategory (Multiplicative A) d.TranslationSpace
 
@@ -166,24 +178,24 @@ section Basic
 
 variable (d : A →+ B)
 
-/-- The objects of the quotient groupoid of `d : A →+ B` are the elements of `B`. -/
+/-- The objects of the quotient groupoid of {lean}`d : A →+ B` are the elements of {lean}`B`. -/
 def objEquiv : B ≃ d.QuotientGroupoid :=
   (TranslationSpace.of d).trans (ActionCategory.objEquiv _ _)
 
-/-- The object `x` of the quotient groupoid is the object of the action groupoid at the point `x`
-of the translation space. -/
+/-- The object {lean}`x` of the quotient groupoid is the object of the action groupoid at the point
+{lean}`x` of the translation space. -/
 theorem objEquiv_apply (x : B) :
     objEquiv d x = ActionCategory.objEquiv _ _ (TranslationSpace.of d x) := (rfl)
 
 variable {d}
 
-/-- The label `a : A` of an arrow `x ⟶ y` of the quotient groupoid; it satisfies
-`d a + x = y` (`AddMonoidHom.QuotientGroupoid.apply_label_add`). -/
+/-- The label $`a : A` of an arrow $`x \longrightarrow y` of the quotient groupoid; it satisfies
+$`d(a) + x = y` ({forward}`AddMonoidHom.QuotientGroupoid.apply_label_add`). -/
 def label {X Y : d.QuotientGroupoid} (f : X ⟶ Y) : A :=
   Multiplicative.toAdd f.hom
 
-/-- The label of an arrow is the element of `Multiplicative A` underlying the arrow of the action
-groupoid, read additively. -/
+/-- The label of an arrow is the element of {lean}`Multiplicative A` underlying the arrow of the
+action groupoid, read additively. -/
 @[simp]
 theorem ofAdd_label {X Y : d.QuotientGroupoid} (f : X ⟶ Y) :
     Multiplicative.ofAdd (label f) = f.hom := (rfl)
@@ -198,7 +210,7 @@ theorem apply_label_add {X Y : d.QuotientGroupoid} (f : X ⟶ Y) :
   rw [← ofAdd_toAdd f.hom, TranslationSpace.ofAdd_smul_of] at this
   simpa [label] using (TranslationSpace.of d).injective this
 
-/-- The arrow `x ⟶ y` labelled by `a`, for `a : A` with `d a + x = y`. -/
+/-- The arrow $`x \longrightarrow y` labelled by {lean}`a`, for $`a : A` with $`d(a) + x = y`. -/
 def homMk {X Y : d.QuotientGroupoid} (a : A)
     (h : d a + (objEquiv d).symm X = (objEquiv d).symm Y) : X ⟶ Y :=
   Functor.Elements.homMk (Multiplicative.ofAdd a) <|
@@ -237,7 +249,8 @@ theorem label_inv {X Y : d.QuotientGroupoid} (f : X ⟶ Y) : label (inv f) = -la
   apply Multiplicative.ofAdd.injective
   simp
 
-/-- The arrows `x ⟶ y` of the quotient groupoid are the elements `a : A` with `d a + x = y`. -/
+/-- The arrows $`x \longrightarrow y` of the quotient groupoid are the elements $`a : A` with
+$`d(a) + x = y`. -/
 def homEquiv (x y : B) :
     (objEquiv d x ⟶ objEquiv d y) ≃ {a : A // d a + x = y} where
   toFun f := ⟨label f, apply_label_add f⟩
@@ -260,15 +273,15 @@ section Cohomology
 variable {d : A →+ B}
 
 /-- Two objects of the quotient groupoid are isomorphic exactly when they differ by an element of
-the range of `d`. -/
+the range of {lean}`d`. -/
 theorem isIsomorphic_objEquiv_iff {x y : B} :
     IsIsomorphic (objEquiv d x) (objEquiv d y) ↔ y - x ∈ d.range := by
   simp [objEquiv_apply, ActionCategory.isIsomorphic_iff_orbitRel, TranslationSpace.orbitRel_of_iff,
     sub_mem_comm_iff]
 
 variable (d) in
-/-- The isomorphism classes of the quotient groupoid of `d : A →+ B` are the cokernel
-`H¹ = B ⧸ range d` of `d`. -/
+/-- The isomorphism classes of the quotient groupoid of {lean}`d : A →+ B` are the cokernel
+$`H^1 = B / \operatorname{range} d` of {lean}`d`. -/
 def isomorphismClassesEquiv :
     _root_.Quotient (isIsomorphicSetoid d.QuotientGroupoid) ≃ B ⧸ d.range :=
   ((Quotient.congr (TranslationSpace.of d) fun x y => by
@@ -282,9 +295,9 @@ theorem isomorphismClassesEquiv_mk (x : B) :
   simp [objEquiv_apply]
 
 variable (d) in
-/-- The automorphisms of any object of the quotient groupoid of `d : A →+ B` are the kernel
-`H⁰ = ker d` of `d`: an automorphism is its label. The group law of `Aut` is composition, which
-adds labels. -/
+/-- The automorphisms of any object of the quotient groupoid of {lean}`d : A →+ B` are the kernel
+$`H^0 = \ker d` of {lean}`d`: an automorphism is its label. The group law of {name}`Aut` is
+composition, which adds labels. -/
 def autMulEquiv (X : d.QuotientGroupoid) : Aut X ≃* Multiplicative d.ker :=
   (Aut.autMulEquivOfIso (eqToIso ((ActionCategory.objEquiv _ _).apply_symm_apply X).symm)).trans <|
     (ActionCategory.stabilizerMulEquivAut _ _).symm.trans (TranslationSpace.stabilizerMulEquiv d _)
@@ -303,8 +316,8 @@ theorem label_autMulEquiv_symm_apply_asIso_hom (X : d.QuotientGroupoid)
   simp [autMulEquiv]
 
 variable (d) in
-/-- The quotient groupoid of `d : A →+ B` is equivalent to the point exactly when `d` is
-bijective, that is when both `H⁰ = ker d` and `H¹ = B ⧸ range d` vanish. -/
+/-- The quotient groupoid of {lean}`d : A →+ B` is equivalent to the point exactly when {lean}`d` is
+bijective, that is when both $`H^0 = \ker d` and $`H^1 = B / \operatorname{range} d` vanish. -/
 theorem nonempty_equivalence_punit_iff :
     Nonempty (d.QuotientGroupoid ≌ Discrete PUnit.{w + 1}) ↔ Function.Bijective d := by
   rw [equiv_punit_iff_unique]
@@ -329,8 +342,8 @@ section Map
 
 variable {d : A →+ B} {d' : A' →+ B'} {d'' : A'' →+ B''}
 
-/-- The map `f₁ : B →+ B'` of a commutative square, as a map of translation spaces equivariant
-along `f₀`. -/
+/-- The map {lean}`f₁ : B →+ B'` of a commutative square, as a map of translation spaces equivariant
+along {lean}`f₀`. -/
 private def translationSpaceMap (f₀ : A →+ A') (f₁ : B →+ B') (h : f₁.comp d = d'.comp f₀) :
     d.TranslationSpace →ₑ[toMultiplicative f₀] d'.TranslationSpace where
   toFun x := TranslationSpace.of d' (f₁ ((TranslationSpace.of d).symm x))
@@ -345,9 +358,10 @@ private theorem translationSpaceMap_of (f₀ : A →+ A') (f₁ : B →+ B') (h 
     translationSpaceMap f₀ f₁ h (TranslationSpace.of d x) = TranslationSpace.of d' (f₁ x) :=
   congrArg (TranslationSpace.of d' ∘ f₁) ((TranslationSpace.of d).symm_apply_apply x)
 
-/-- The functor between quotient groupoids induced by a chain map `(f₀, f₁)` from `d : A →+ B` to
-`d' : A' →+ B'`, that is a commutative square `f₁ ∘ d = d' ∘ f₀`. It sends `x` to `f₁ x` and
-the arrow labelled `a` to the arrow labelled `f₀ a`. -/
+/-- The functor between quotient groupoids induced by a chain map $`(f_0, f_1)` from
+{lean}`d : A →+ B` to {lean}`d' : A' →+ B'`, that is a commutative square
+$`f_1 \circ d = d' \circ f_0`. It sends $`x` to $`f_1 x` and the arrow labelled $`a` to the arrow
+labelled $`f_0 a`. -/
 def map (f₀ : A →+ A') (f₁ : B →+ B') (h : f₁.comp d = d'.comp f₀) :
     d.QuotientGroupoid ⥤ d'.QuotientGroupoid :=
   ActionCategory.map (toMultiplicative f₀) (translationSpaceMap f₀ f₁ h)
@@ -386,9 +400,9 @@ theorem map_comp (g₀ : A' →+ A'') (g₁ : B' →+ B'') (h' : g₁.comp d' = 
     fun _ _ _ => hom_ext (by simp)
 
 /-- The quotient groupoid as a functor on two-term complexes of abelian groups: a two-term complex
-is an arrow `d : A ⟶ B` of `AddCommGrpCat`, and a chain map is a morphism of arrows, that is a
-commutative square. Composing a presheaf of two-term complexes with this functor gives the
-prestack of quotient groupoids, whose associated stack is the Picard stack `h¹/h⁰`. -/
+is an arrow $`d : A \longrightarrow B` of {name}`AddCommGrpCat`, and a chain map is a morphism of
+arrows, that is a commutative square. Composing a presheaf of two-term complexes with this functor
+gives the prestack of quotient groupoids, whose associated stack is the Picard stack $`h^1/h^0`. -/
 -- The body is exposed: the arrow `functor.map φ` is a functor between the quotient groupoids, and
 -- stating this requires `functor.obj X` to unfold to the quotient groupoid of `X`.
 @[expose]
@@ -406,9 +420,10 @@ theorem functor_obj (X : Arrow AddCommGrpCat.{u}) :
 theorem functor_map {X Y : Arrow AddCommGrpCat.{u}} (φ : X ⟶ Y) :
     functor.map φ = map φ.left.hom φ.right.hom (congrArg AddCommGrpCat.Hom.hom φ.w).symm := (rfl)
 
-/-- A chain homotopy `s : B →+ A'` between two chain maps `(f₀, f₁)` and `(g₀, g₁)` from `d` to
-`d'`, that is `f₀ - g₀ = s ∘ d` and `f₁ - g₁ = d' ∘ s`, induces a natural isomorphism between the
-induced functors. Its component at `x` is the arrow `f₁ x ⟶ g₁ x` labelled `-s x`. -/
+/-- A chain homotopy {lean}`s : B →+ A'` between two chain maps $`(f_0, f_1)` and $`(g_0, g_1)` from
+{lean}`d` to {lean}`d'`, that is $`f_0 - g_0 = s \circ d` and $`f_1 - g_1 = d' \circ s`, induces a
+natural isomorphism between the induced functors. Its component at $`x` is the arrow
+$`f_1 x \longrightarrow g_1 x` labelled $`-s(x)`. -/
 def mapIsoOfHomotopy {f₀ g₀ : A →+ A'} {f₁ g₁ : B →+ B'} (hf : f₁.comp d = d'.comp f₀)
     (hg : g₁.comp d = d'.comp g₀) (s : B →+ A') (h₀ : f₀ - g₀ = s.comp d)
     (h₁ : f₁ - g₁ = d'.comp s) : map f₀ f₁ hf ≅ map g₀ g₁ hg :=
@@ -437,7 +452,7 @@ section Equivalence
 variable {d : A →+ B} {d' : A' →+ B'} (f₀ : A →+ A') (f₁ : B →+ B') (h : f₁.comp d = d'.comp f₀)
 
 /-- The functor induced by a chain map is faithful exactly when the chain map is injective on
-`H⁰ = ker d`. -/
+$`H^0 = \ker d`. -/
 theorem faithful_map_iff : (map f₀ f₁ h).Faithful ↔ Set.InjOn f₀ d.ker := by
   rw [map, ActionCategory.faithful_map_iff, (TranslationSpace.of d).surjective.forall]
   simp only [Multiplicative.ofAdd.surjective.forall, TranslationSpace.ofAdd_smul_of,
@@ -451,9 +466,9 @@ theorem faithful_map_iff : (map f₀ f₁ h).Faithful ↔ Set.InjOn f₀ d.ker :
       simp [hab, hf]
 
 /-- The functor induced by a chain map is full exactly when the chain map is surjective on
-`H⁰ = ker d` and injective on `H¹ = B ⧸ range d`; the latter says that an element of `B` whose
-image lies in the range of `d'` lies in the range of `d` (compare
-`QuotientAddGroup.map_injective_iff`). -/
+$`H^0 = \ker d` and injective on $`H^1 = B / \operatorname{range} d`; the latter says that an
+element of {lean}`B` whose image lies in the range of {lean}`d'` lies in the range of {lean}`d`
+(compare {name}`QuotientAddGroup.map_injective_iff`). -/
 theorem full_map_iff :
     (map f₀ f₁ h).Full ↔ Set.SurjOn f₀ d.ker d'.ker ∧ d'.range.comap f₁ ≤ d.range := by
   have h' (a : A) : f₁ (d a) = d' (f₀ a) := DFunLike.congr_fun h a
@@ -477,7 +492,7 @@ theorem full_map_iff :
     exact ⟨a₀ + k, by simp [hfk], by simp [mem_ker.mp hk, ha₀]⟩
 
 /-- The functor induced by a chain map is essentially surjective exactly when the chain map is
-surjective on `H¹ = B ⧸ range d`. -/
+surjective on $`H^1 = B / \operatorname{range} d`. -/
 theorem essSurj_map_iff :
     (map f₀ f₁ h).EssSurj ↔
       Function.Surjective (QuotientAddGroup.map _ _ f₁ (range_le_comap_range_of_comp_eq h)) := by
@@ -487,10 +502,11 @@ theorem essSurj_map_iff :
     TranslationSpace.orbitRel_of_iff, (QuotientAddGroup.mk_surjective (s := d.range)).exists,
     QuotientAddGroup.map_mk, QuotientAddGroup.eq, neg_add_eq_sub, sub_mem_comm_iff]
 
-/-- **Quasi-isomorphism invariance of the quotient groupoid.** The functor induced by a chain map
-`(f₀, f₁)` from `d` to `d'` is an equivalence exactly when the chain map is a quasi-isomorphism:
-`f₀` restricts to a bijection `H⁰ = ker d → ker d' = H⁰` and `f₁` induces a bijection
-`H¹ = B ⧸ range d → B' ⧸ range d' = H¹`. -/
+/-- *Quasi-isomorphism invariance of the quotient groupoid.* The functor induced by a chain map
+$`(f_0, f_1)` from {lean}`d` to {lean}`d'` is an equivalence exactly when the chain map is a
+quasi-isomorphism: {lean}`f₀` restricts to a bijection $`H^0 = \ker d \to \ker d' = H^0` and
+{lean}`f₁` induces a bijection
+$`H^1 = B / \operatorname{range} d \to B' / \operatorname{range} d' = H^1`. -/
 theorem isEquivalence_map_iff :
     (map f₀ f₁ h).IsEquivalence ↔
       Set.BijOn f₀ d.ker d'.ker ∧

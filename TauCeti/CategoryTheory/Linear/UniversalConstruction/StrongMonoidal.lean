@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Linear.UniversalConstruction.Monoidal
 
+set_option doc.verso true
+
 /-!
 # Strong tensor comparisons from finite identity resolutions
 

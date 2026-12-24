@@ -6,28 +6,37 @@ Authors: Codex
 module
 
 public import TauCeti.CategoryTheory.Grothendieck.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing sections forward along fiber functors
 
-A natural transformation between category-valued diagrams sends sections and
-vertical labels to sections and vertical labels. Together with restriction of
-sections, this transports labels between systems over different bases.
-`pullback_pushforward` identifies the two orders of these operations.
+A natural transformation between category-valued diagrams sends sections and vertical labels to
+sections and vertical labels. Together with restriction of sections, this transports labels between
+systems over different bases.
+{forward (full := TauCeti.CategoryTheory.Grothendieck.Section.pullback_pushforward)}`pullback_pushforward`
+identifies the two orders of these operations.
 
 A natural transformation between represented coefficient diagrams induces a map
 on the coefficient limits along a section. This map is equivariant for vertical
 labels; an invertible coefficient transformation gives an isomorphism.
 
-The constructions use Mathlib's `Grothendieck.map`, `Functor.Fiber`, whiskering
-and `Limits.limMap`, retaining the existing strict-section carrier.
+The constructions use Mathlib's {name (full := CategoryTheory.Grothendieck.map)}`Grothendieck.map`,
+{name (full := CategoryTheory.Functor.Fiber)}`Functor.Fiber`, whiskering and
+{name (full := CategoryTheory.Limits.limMap)}`Limits.limMap`, retaining the existing strict-section
+carrier.
 
 ## Attribution
 
-Adapted from `Mei/CategoryTheory/Grothendieck/Pushforward.lean` in
+Adapted from [Mei/CategoryTheory/Grothendieck/Pushforward.lean][Pushforward] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
 Original author credit is retained; the file uses the required Tau Ceti copyright header.
+
+[Pushforward]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/CategoryTheory/Grothendieck/Pushforward.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -158,7 +167,7 @@ noncomputable def coefficientPushforwardLimit (h : C ⟶ C')
     limit (s.toFunctor ⋙ A) ⟶ limit ((pushforward h s).toFunctor ⋙ A') :=
   limMap (coefficientPushforward h η s)
 
-/-- The comparison is computed on each matching-family component by `η`. -/
+/-- The comparison is computed on each matching-family component by {lean}`η`. -/
 @[reassoc (attr := simp)]
 theorem coefficientPushforwardLimit_π (h : C ⟶ C')
     (η : A ⟶ Grothendieck.map h ⋙ A') (s : Section C)

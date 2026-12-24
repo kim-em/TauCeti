@@ -7,14 +7,18 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 
+set_option doc.verso true
+
 /-!
 # The cartesian monoidal structure on type-valued functors, elementwise
 
-For functors `F G : J ⥤ Type v`, the product functor `F ⊗ G` takes the value `F.obj j × G.obj j`
-at `j`. This file records how its action on morphisms, the whiskering `F ◁ g` and the projections
-`fst F G` and `snd F G` act on elements, together with the pointwise braiding and associator.
-Mathlib's `Functor.Monoidal.tensorObj_map` and `tensor_apply` do not compose to give the
-elementwise map equation, as the types of the two sides of the former differ syntactically.
+For functors $`F, G \colon J \to \operatorname{Type}\ v`, the product functor $`F \otimes G` takes
+the value $`F(j) \times G(j)` at $`j`. This file records how its action on morphisms, the whiskering
+$`F \triangleleft g` and the projections $`\operatorname{fst}(F, G)` and $`\operatorname{snd}(F, G)`
+act on elements, together with the pointwise braiding and associator. Mathlib's
+{name (full := CategoryTheory.Functor.Monoidal.tensorObj_map)}`Functor.Monoidal.tensorObj_map` and
+{name (full := CategoryTheory.tensor_apply)}`tensor_apply` do not compose to give the elementwise
+map equation, as the types of the two sides of the former differ syntactically.
 -/
 
 public section

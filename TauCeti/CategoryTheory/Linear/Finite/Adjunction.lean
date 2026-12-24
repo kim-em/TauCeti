@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Linear.Finite.Basic
 public import TauCeti.CategoryTheory.Linear.Finite.Adjoint
 import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Right adjoints between finite linear categories
 
@@ -18,7 +20,7 @@ the finite-dimensional Hom spaces in the target supply their finite evaluation m
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §1.8.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §1.8.
 -/
 
 public section

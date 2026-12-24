@@ -7,34 +7,38 @@ module
 
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal of a functor into its categorical self-pullback
 
-For a functor `F : A ⥤ B`, the diagonal `CategoricalPullback.diag F : A ⥤ F ⊡ F` sends `a` to
-`(a, a, 𝟙 (F a))` and a morphism `f` to `(f, f)`. It detects how far `F` is from being fully
-faithful:
+For a functor $`F : A \to B`, the diagonal {forward}`CategoryTheory.Limits.CategoricalPullback.diag`
+$`F : A \to F \boxdot F` sends $`a` to $`(a, a, \mathbb{1}_{F(a)})` and a morphism $`f` to
+$`(f, f)`. It detects how far $`F` is from being fully faithful:
 
 * it is always faithful;
-* it is full exactly when `F` is faithful: two morphisms `f g : a ⟶ a'` with `F f = F g` form a
-  morphism `(f, g)` between diagonal objects;
-* it is essentially surjective exactly when every isomorphism `F a ≅ F a'` is the image of an
-  isomorphism `a ≅ a'`.
+* it is full exactly when $`F` is faithful: two morphisms $`f g : a \longrightarrow a'` with
+  $`F(f) = F(g)` form a morphism $`(f, g)` between diagonal objects;
+* it is essentially surjective exactly when every isomorphism $`F a \cong F a'` is the image of an
+  isomorphism $`a \cong a'`.
 
-Hence, when `B` is a groupoid, the diagonal is an equivalence exactly when `F` is fully faithful.
+Hence, when $`B` is a groupoid, the diagonal is an equivalence exactly when $`F` is fully faithful.
 Applied fibrewise to a morphism of stacks in groupoids, this is the statement that a morphism is
 fully faithful exactly when its relative diagonal is an equivalence (Stacks, Lemma 100.8.4).
 
 ## Main declarations
 
-* `CategoryTheory.Limits.CategoricalPullback.diag`: the diagonal functor `A ⥤ F ⊡ F`.
-* `CategoryTheory.Limits.CategoricalPullback.full_diag_iff`,
-  `CategoryTheory.Limits.CategoricalPullback.essSurj_diag_iff`: fullness and essential
+* {forward}`CategoryTheory.Limits.CategoricalPullback.diag`: the diagonal functor
+  $`A \to F \boxdot F`.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.full_diag_iff`,
+  {forward}`CategoryTheory.Limits.CategoricalPullback.essSurj_diag_iff`: fullness and essential
   surjectivity of the diagonal.
-* `CategoryTheory.Limits.CategoricalPullback.isEquivalence_diag_iff`: the diagonal is an
-  equivalence exactly when `F` is faithful and surjective on isomorphisms.
-* `CategoryTheory.Limits.CategoricalPullback.isEquivalence_diag_iff_of_isGroupoid`: over a
-  groupoid, the diagonal is an equivalence exactly when `F` is fully faithful.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.isEquivalence_diag_iff`: the diagonal is an
+  equivalence exactly when $`F` is faithful and surjective on isomorphisms.
+* {forward}`CategoryTheory.Limits.CategoricalPullback.isEquivalence_diag_iff_of_isGroupoid`: over a
+  groupoid, the diagonal is an equivalence exactly when $`F` is fully faithful.
 
 ## References
 
@@ -49,8 +53,8 @@ universe v₁ v₂ u₁ u₂
 
 variable {A : Type u₁} {B : Type u₂} [Category.{v₁} A] [Category.{v₂} B] (F : A ⥤ B)
 
-/-- The diagonal functor `A ⥤ F ⊡ F` of a functor `F : A ⥤ B`: an object `a` goes to
-`(a, a, 𝟙 (F a))` and a morphism `f` to `(f, f)`. -/
+/-- The diagonal functor {lean}`A ⥤ F ⊡ F` of a functor {lean}`F : A ⥤ B`: an object $`a` goes to
+$`(a, a, \mathbb{1}_{F(a)})` and a morphism $`f` to $`(f, f)`. -/
 -- This is reducible so that the components of the image of an object, such as
 -- `((diag F).obj a).fst`, are reducibly `a`: morphisms between diagonal objects are then built and
 -- rewritten directly from morphisms of `A` and their images under `F`.
@@ -59,11 +63,11 @@ abbrev diag : A ⥤ F ⊡ F where
   obj a := ⟨a, a, Iso.refl _⟩
   map f := ⟨f, f, by simp⟩
 
-/-- The diagonal is faithful: a morphism `(f, f)` determines `f`. -/
+/-- The diagonal is faithful: a morphism $`(f, f)` determines $`f`. -/
 instance faithful_diag : (diag F).Faithful where
   map_injective h := congrArg Hom.fst h
 
-/-- The diagonal is full exactly when `F` is faithful. -/
+/-- The diagonal is full exactly when {lean}`F` is faithful. -/
 theorem full_diag_iff : (diag F).Full ↔ F.Faithful := by
   refine ⟨fun _ ↦ ⟨fun {a a'} f g h ↦ ?_⟩, fun _ ↦ ⟨fun {a a'} m ↦ ?_⟩⟩
   · -- Two morphisms with the same image form a morphism between diagonal objects.
@@ -72,8 +76,8 @@ theorem full_diag_iff : (diag F).Full ↔ F.Faithful := by
   · have hw : F.map m.fst = F.map m.snd := by simpa using m.w
     exact ⟨m.fst, Hom.ext rfl (F.map_injective hw)⟩
 
-/-- The diagonal is essentially surjective exactly when every isomorphism `F a ≅ F a'` is the
-image under `F` of an isomorphism `a ≅ a'`. -/
+/-- The diagonal is essentially surjective exactly when every isomorphism $`F a \cong F a'` is the
+image under {lean}`F` of an isomorphism $`a \cong a'`. -/
 theorem essSurj_diag_iff :
     (diag F).EssSurj ↔
       ∀ a a' : A, Function.Surjective (fun b : a ≅ a' ↦ F.mapIso b) := by
@@ -89,16 +93,16 @@ theorem essSurj_diag_iff :
   · obtain ⟨b, hb⟩ := h x.fst x.snd x.iso
     exact ⟨x.fst, ⟨mkIso (Iso.refl _) b (by rw [← hb]; simp)⟩⟩
 
-/-- The diagonal is an equivalence exactly when `F` is faithful and every isomorphism
-`F a ≅ F a'` is the image under `F` of an isomorphism `a ≅ a'`. -/
+/-- The diagonal is an equivalence exactly when {lean}`F` is faithful and every isomorphism
+$`F a \cong F a'` is the image under {lean}`F` of an isomorphism $`a \cong a'`. -/
 theorem isEquivalence_diag_iff :
     (diag F).IsEquivalence ↔
       F.Faithful ∧ ∀ a a' : A, Function.Surjective (fun b : a ≅ a' ↦ F.mapIso b) := by
   rw [← full_diag_iff, ← essSurj_diag_iff]
   exact ⟨fun h ↦ ⟨h.full, h.essSurj⟩, fun ⟨_, _⟩ ↦ { }⟩
 
-/-- When `B` is a groupoid, the diagonal `A ⥤ F ⊡ F` is an equivalence exactly when `F` is fully
-faithful. -/
+/-- When {lean}`B` is a groupoid, the diagonal {lean}`A ⥤ F ⊡ F` is an equivalence exactly when
+{lean}`F` is fully faithful. -/
 theorem isEquivalence_diag_iff_of_isGroupoid [IsGroupoid B] :
     (diag F).IsEquivalence ↔ F.Full ∧ F.Faithful := by
   rw [isEquivalence_diag_iff]

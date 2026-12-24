@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Localization.Monoidal.Basic
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso true
+
 /-!
 # Local equivalences and internal Hom
 
@@ -26,7 +28,7 @@ namespace CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] [MonoidalCategory C]
 
-/-- Local equivalences are stable under left whiskering by `X` if `ihom X` preserves
+/-- Local equivalences are stable under left whiskering by {lean}`X` if {lean}`ihom X` preserves
 the object property. -/
 theorem isLocal_whiskerLeft_of_ihom (P : ObjectProperty C) (X : C) [Closed X]
     (hP : ∀ ⦃M : C⦄, P M → P ((ihom X).obj M))

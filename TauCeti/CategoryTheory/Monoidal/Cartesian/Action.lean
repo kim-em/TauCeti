@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit morphisms and translations for internal actions
@@ -18,22 +21,25 @@ by a global group point is an automorphism. The orbit morphism intertwines left
 translation on the group with translation on the acted-on object. Moving its base
 point corresponds instead to right multiplication on the group.
 
-A morphism is equivariant exactly when it commutes with the action on points with values in
-every object (`TauCeti.isModHom_iff_map_smul`). A point `x : Z ⟶ X` of a pseudo-torsor, an
-action for which `(g, x) ↦ (g • x, x)` is an isomorphism, trivialises it over `Z`
-(`TauCeti.isIso_lift_smul_snd_of_isIso_leftSMul`).
+A morphism is equivariant exactly when it commutes with the action on points with values in every
+object ({forward}`TauCeti.isModHom_iff_map_smul`). A point $`x : Z \longrightarrow X` of a
+pseudo-torsor, an action for which $`(g, x) \mapsto (g \cdot x, x)` is an isomorphism, trivialises
+it over $`Z` ({forward}`TauCeti.isIso_lift_smul_snd_of_isIso_leftSMul`).
 
-A pseudo-torsor `X` under `G` has a **difference morphism** `TauCeti.ModObj.diff G X : X ⊗ X ⟶ G`,
-sending `(x, y)` to the unique `g` with `g • x = y` (`TauCeti.ModObj.lift_diff_smul`,
-`TauCeti.ModObj.eq_lift_diff_iff`). It needs no point of `X`; a point `β` of `X` over `T`
-identifies the points of `X` over `T` with those of `G` (`TauCeti.ModObj.diffEquiv`).
-A global point `x` of a pseudo-torsor trivialises it: the orbit morphism `g ↦ g • x` is an
-isomorphism `G ≅ X` (`TauCeti.isIso_orbitMap`), equivariant for the action of `G` on itself by
-multiplication (`TauCeti.isModHom_orbitMap`).
+A pseudo-torsor $`X` under $`G` has a *difference morphism*
+$`\operatorname{diff}(G, X) : X \otimes X \longrightarrow G`, sending $`(x, y)` to the unique $`g`
+with $`g \cdot x = y` ({forward}`TauCeti.ModObj.lift_diff_smul`,
+{forward}`TauCeti.ModObj.eq_lift_diff_iff`). It needs no point of $`X`; a point $`\beta` of $`X`
+over $`T` identifies the points of $`X` over $`T` with those of $`G`
+({forward}`TauCeti.ModObj.diffEquiv`). A global point $`x` of a pseudo-torsor trivialises it: the
+orbit morphism $`g \mapsto g \cdot x` is an isomorphism $`G \cong X`
+({forward}`TauCeti.isIso_orbitMap`), equivariant for the action of $`G` on itself by multiplication
+({forward}`TauCeti.isModHom_orbitMap`).
 
-These constructions apply in particular to group schemes acting on schemes over a
-base. All identities are identities of morphisms, rather than only of global points.
-They use Mathlib's `Hom.mulAction` and the existing group-object `TauCeti.leftTranslation`.
+These constructions apply in particular to group schemes acting on schemes over a base. All
+identities are identities of morphisms, rather than only of global points. They use Mathlib's
+{name (full := CategoryTheory.Hom.mulAction)}`Hom.mulAction` and the existing group-object
+{name}`TauCeti.leftTranslation`.
 -/
 
 public section
@@ -50,7 +56,7 @@ section Monoid
 
 variable (G : C) [MonObj G] {X Y : C} [ModObj G X] [ModObj G Y]
 
-/-- The orbit morphism of a global point, sending `g` to `g • x`. -/
+/-- The orbit morphism of a global point, sending $`g` to $`g \cdot x`. -/
 def orbitMap (x : 𝟙_ C ⟶ X) : G ⟶ X :=
   (𝟙 G) • (toUnit G ≫ x)
 
@@ -89,9 +95,9 @@ theorem isModHom_iff_map_smul (f : X ⟶ Y) :
   exact this
 
 variable {G} in
-/-- A point `x : Z ⟶ X` of a pseudo-torsor trivialises it over `Z`: when
-`(g, x) ↦ (g • x, x)` is an isomorphism `G ⊗ X ≅ X ⊗ X`, the morphism `(g, z) ↦ (g • x z, z)`
-is an isomorphism `G ⊗ Z ≅ X ⊗ Z`. -/
+/-- A point $`x : Z \longrightarrow X` of a pseudo-torsor trivialises it over {lean}`Z`: when
+$`(g, x) \mapsto (g \cdot x, x)` is an isomorphism $`G \otimes X \cong X \otimes X`, the morphism
+$`(g, z) \mapsto (g \cdot x z, z)` is an isomorphism $`G \otimes Z \cong X \otimes Z`. -/
 theorem isIso_lift_smul_snd_of_isIso_leftSMul [IsIso (ModObj.leftSMul G X)] {Z : C}
     (x : Z ⟶ X) : IsIso (lift (fst G Z • (snd G Z ≫ x)) (snd G Z)) := by
   have H := (ModObj.isIso_leftSMul_iff (M := G) (X := X)).1 ‹_›
@@ -117,52 +123,54 @@ namespace ModObj
 
 variable [IsIso (leftSMul G X)]
 
-/-- The inverse of `(g, x) ↦ (g • x, x)` keeps the second component. -/
+/-- The inverse of $`(g, x) \mapsto (g \cdot x, x)` keeps the second component. -/
 @[reassoc (attr := simp)]
 theorem inv_leftSMul_snd : inv (leftSMul G X) ≫ snd G X = snd X X := by
   rw [IsIso.inv_comp_eq, leftSMul_snd]
 
 variable (X) in
-/-- The **difference morphism** of a pseudo-torsor `X` under `G`, an action for which
-`(g, x) ↦ (g • x, x)` is an isomorphism: it sends `(x, y)` to the unique `g` with `g • x = y`
-(`TauCeti.ModObj.eq_lift_diff_iff`). It is defined without a point of `X`, which need not
-exist. -/
+/-- The *difference morphism* of a pseudo-torsor {lean}`X` under {lean}`G`, an action for which
+$`(g, x) \mapsto (g \cdot x, x)` is an isomorphism: it sends $`(x, y)` to the unique $`g` with
+$`g \cdot x = y` ({forward}`TauCeti.ModObj.eq_lift_diff_iff`). It is defined without a point of
+{lean}`X`, which need not exist. -/
 noncomputable def diff : X ⊗ X ⟶ G :=
   lift (snd X X) (fst X X) ≫ inv (leftSMul G X) ≫ fst G X
 
-/-- The inverse of `(g, x) ↦ (g • x, x)` sends `(y, x)` to `(diff (x, y), x)`. -/
+/-- The inverse of $`(g, x) \mapsto (g \cdot x, x)` sends $`(y, x)` to
+$`(\operatorname{diff}(x, y), x)`. -/
 theorem lift_comp_inv_leftSMul {T : C} (x y : T ⟶ X) :
     lift y x ≫ inv (leftSMul G X) = lift (lift x y ≫ diff G X) x := by
   ext
   · simp only [diff, comp_lift_assoc, lift_snd, lift_fst, Category.assoc]
   · simp
 
-/-- **The difference acts as a translation**: `diff (x, y) • x = y`. -/
+/-- *The difference acts as a translation*: $`\operatorname{diff}(x, y) \cdot x = y`. -/
 @[simp]
 theorem lift_diff_smul {T : C} (x y : T ⟶ X) : (lift x y ≫ diff G X) • x = y := by
   rw [← lift_leftSMul_eq_lift_iff, ← lift_comp_inv_leftSMul, Category.assoc, IsIso.inv_hom_id,
     Category.comp_id]
 
-/-- The difference `diff (x, y)` is the unique `m` with `m • x = y`. -/
+/-- The difference $`\operatorname{diff}(x, y)` is the unique {lean}`m` with $`m \cdot x = y`. -/
 theorem eq_lift_diff_iff {T : C} (x y : T ⟶ X) (m : T ⟶ G) :
     m = lift x y ≫ diff G X ↔ m • x = y :=
   ⟨fun h ↦ h ▸ lift_diff_smul G x y, fun h ↦
     ((isIso_leftSMul_iff (M := G) (X := X)).1 ‹_› T x y).unique h (lift_diff_smul G x y)⟩
 
-/-- The difference of a translate: `diff (x, m • x) = m`. -/
+/-- The difference of a translate: $`\operatorname{diff}(x, m \cdot x) = m`. -/
 @[simp]
 theorem lift_smul_diff {T : C} (x : T ⟶ X) (m : T ⟶ G) : lift x (m • x) ≫ diff G X = m :=
   ((eq_lift_diff_iff G x _ m).2 rfl).symm
 
-/-- The difference of a point with itself is the unit: `diff (x, x) = 1`. -/
+/-- The difference of a point with itself is the unit: $`\operatorname{diff}(x, x) = 1`. -/
 @[simp]
 theorem lift_self_diff {T : C} (x : T ⟶ X) : lift x x ≫ diff G X = 1 :=
   ((eq_lift_diff_iff G x x 1).2 (one_smul _ x)).symm
 
-/-- **A change of origin is a translation.** A point `β : T ⟶ X` of a pseudo-torsor identifies
-the points of `X` over `T` with those of `G`, by `x ↦ diff (β, x)`, with inverse `m ↦ m • β`.
-These bijections are compatible with base change along `g : T' ⟶ T` when `β` is replaced by
-`g ≫ β` (`TauCeti.ModObj.diffEquiv_comp`). -/
+/-- *A change of origin is a translation.* A point $`\beta : T \longrightarrow X` of a pseudo-torsor
+identifies the points of {lean}`X` over {lean}`T` with those of {lean}`G`, by
+$`x \mapsto \operatorname{diff}(\beta, x)`, with inverse $`m \mapsto m \cdot \beta`. These
+bijections are compatible with base change along $`g : T' \longrightarrow T` when {lean}`β` is
+replaced by $`g \gg \beta` ({forward}`TauCeti.ModObj.diffEquiv_comp`). -/
 @[expose, simps]
 noncomputable def diffEquiv {T : C} (β : T ⟶ X) : (T ⟶ X) ≃ (T ⟶ G) where
   toFun x := lift β x ≫ diff G X
@@ -170,18 +178,18 @@ noncomputable def diffEquiv {T : C} (β : T ⟶ X) : (T ⟶ X) ≃ (T ⟶ G) whe
   left_inv x := lift_diff_smul G β x
   right_inv m := lift_smul_diff G β m
 
-/-- The change of origin commutes with base change: `diffEquiv (g ≫ β) (g ≫ x)` is the base
-change `g ≫ diffEquiv β x`. -/
+/-- The change of origin commutes with base change: {lean}`diffEquiv G (g ≫ β) (g ≫ x)` is the base
+change $`g \gg \operatorname{diffEquiv}(\beta, x)`. -/
 theorem diffEquiv_comp {T T' : C} (g : T' ⟶ T) (β x : T ⟶ X) :
     diffEquiv G (g ≫ β) (g ≫ x) = g ≫ diffEquiv G β x := by
   rw [diffEquiv_apply, diffEquiv_apply, comp_lift_assoc]
 
 end ModObj
 
-/-- **A global point trivialises a pseudo-torsor**: for an action of `G` on `X` for which
-`(g, x) ↦ (g • x, x)` is an isomorphism, the orbit morphism `g ↦ g • x` of a global point `x` is
-an isomorphism `G ≅ X`. On points it is the inverse of the change of origin
-`TauCeti.ModObj.diffEquiv`. -/
+/-- *A global point trivialises a pseudo-torsor*: for an action of {lean}`G` on {lean}`X` for which
+$`(g, x) \mapsto (g \cdot x, x)` is an isomorphism, the orbit morphism $`g \mapsto g \cdot x` of a
+global point {lean}`x` is an isomorphism $`G \cong X`. On points it is the inverse of the change of
+origin {name}`TauCeti.ModObj.diffEquiv`. -/
 instance isIso_orbitMap [IsIso (ModObj.leftSMul G X)] (x : 𝟙_ C ⟶ X) :
     IsIso (orbitMap G x) := by
   rw [isIso_iff_yoneda_map_bijective]
@@ -191,8 +199,8 @@ instance isIso_orbitMap [IsIso (ModObj.leftSMul G X)] (x : 𝟙_ C ⟶ X) :
   exact comp_orbitMap G g x
 
 /-- For a monoid acting on itself by multiplication, the orbit morphism of a global point of an
-acted-on object is equivariant. The self-action is any `ModObj G G` whose action morphism is the
-multiplication, such as `ModObj.regular G`. -/
+acted-on object is equivariant. The self-action is any {lean}`ModObj G G` whose action morphism is
+the multiplication, such as {lean}`ModObj.regular G`. -/
 theorem isModHom_orbitMap [ModObj G G] (h : γ[G,G] = μ[G]) (x : 𝟙_ C ⟶ X) :
     IsModHom G (orbitMap G x) where
   smul_hom := by rw [h, mul_orbitMap, selfLeftAction_actionHomRight]
@@ -203,7 +211,8 @@ variable {G X Y : C} [GrpObj G] [ModObj G X] [ModObj G Y]
 
 namespace ModObj
 
-/-- The difference is antisymmetric: `diff (x, y)⁻¹ = diff (y, x)`. -/
+/-- The difference is antisymmetric: $`\operatorname{diff}(x, y)^{-1} = \operatorname{diff}(y, x)`.
+-/
 theorem inv_lift_diff [IsIso (leftSMul G X)] {T : C} (x y : T ⟶ X) :
     (lift x y ≫ diff G X)⁻¹ = lift y x ≫ diff G X := by
   refine (eq_lift_diff_iff G y x _).2 ?_
@@ -212,9 +221,9 @@ theorem inv_lift_diff [IsIso (leftSMul G X)] {T : C} (x y : T ⟶ X) :
         rw [h]
     _ = x := inv_smul_smul _ _
 
-/-- For a group acting on itself by left multiplication, the difference of `x` and `y` is
-`y * x⁻¹`. The action is any `ModObj G G` whose action morphism is the multiplication, such as
-`ModObj.regular G`. -/
+/-- For a group acting on itself by left multiplication, the difference of {lean}`x` and {lean}`y`
+is $`y \cdot x^{-1}`. The action is any {lean}`ModObj G G` whose action morphism is the
+multiplication, such as {lean}`ModObj.regular G`. -/
 theorem lift_diff_eq_mul_inv [ModObj G G] [IsIso (leftSMul G G)] (h : γ[G,G] = μ[G]) {T : C}
     (x y : T ⟶ G) : lift x y ≫ diff G G = y * x⁻¹ :=
   ((eq_lift_diff_iff G x y _).2 (by rw [Hom.smul_def, h, ← Hom.mul_def, inv_mul_cancel_right])).symm

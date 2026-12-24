@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Filtration.Basic
 import Mathlib.CategoryTheory.Limits.IsLimit
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of filtered objects
 

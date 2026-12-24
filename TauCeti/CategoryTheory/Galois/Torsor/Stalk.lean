@@ -8,40 +8,47 @@ module
 public import TauCeti.CategoryTheory.Galois.GroupStalk
 public import TauCeti.CategoryTheory.Sites.Point.TorsorStalk
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stalks of torsors on finite continuous `G`-sets and continuous nonabelian `H¹`
+# Stalks of torsors on finite continuous $`G`-sets and continuous nonabelian $`H^1`
 
-Let `G` be a topological group and `𝒢` a sheaf of groups on the finite continuous `G`-sets
-`ContAction FintypeCat G` with the jointly surjective topology. The stalk of `𝒢` at the point
-`ContAction.point G` is a group with a smooth action of `G` by group automorphisms
-(`ContAction.instMulDistribMulActionGrpStalk`, `ContAction.isOpen_stabilizer_grpStalk`). The stalk
-of a `𝒢`-torsor `P` is a torsor under it
-(`CategoryTheory.GrothendieckTopology.Point.instTorsorTorsorStalk`), and `G` acts on it by
-translating the point, as on the stalk of any presheaf of sets (`ContAction.stalk`). On germs both
-actions are explicit, `[a]_s • [p]_s = [a • p]_s` and `g • [p]_s = [p]_{g • s}`, so they satisfy
-`g • (a • x) = (g • a) • (g • x)`, and the stabilizers of `G` are open. The stalk of `P` is
-therefore a smooth torsor (`ContAction.torsorStalkSmoothTorsor`).
+Let $`G` be a topological group and $`\mathcal{G}` a sheaf of groups on the finite continuous
+$`G`-sets $`\operatorname{ContAction}(\operatorname{FintypeCat}, G)` with the jointly surjective
+topology. The stalk of $`\mathcal{G}` at the point {name}`ContAction.point` of $`G` is a group with
+a smooth action of $`G` by group automorphisms ({name}`ContAction.instMulDistribMulActionGrpStalk`,
+{name}`ContAction.isOpen_stabilizer_grpStalk`). The stalk of a $`\mathcal{G}`-torsor $`P` is a
+torsor under it ({name}`CategoryTheory.GrothendieckTopology.Point.instTorsorTorsorStalk`), and $`G`
+acts on it by translating the point, as on the stalk of any presheaf of sets
+({name}`ContAction.stalk`). On germs both actions are explicit, $`[a]_s \cdot [p]_s = [a \cdot p]_s`
+and $`g \cdot [p]_s = [p]_{g \cdot s}`, so they satisfy
+$`g \cdot (a \cdot x) = (g \cdot a) \cdot (g \cdot x)`, and the stabilizers of $`G` are open. The
+stalk of $`P` is therefore a smooth torsor ({forward}`ContAction.torsorStalkSmoothTorsor`).
 
-A morphism of `𝒢`-torsors induces a map of stalks commuting with both actions, so isomorphic
-torsors have smooth torsor stalks with the same class in continuous nonabelian `H¹`. This gives the
-map `ContAction.nonabelianH1ToStalk` from the classes of `𝒢`-torsors to `H¹(G, 𝒢_x)`, sending
-the trivial torsor to the base point (`ContAction.nonabelianH1ToStalk_one`). Any topology on the
-stalk can be used: the cocycle of a smooth torsor is locally constant.
+A morphism of $`\mathcal{G}`-torsors induces a map of stalks commuting with both actions, so
+isomorphic torsors have smooth torsor stalks with the same class in continuous nonabelian $`H^1`.
+This gives the map {forward}`ContAction.nonabelianH1ToStalk` from the classes of
+$`\mathcal{G}`-torsors to $`H^1(G, \mathcal{G}_x)`, sending the trivial torsor to the base point
+({forward}`ContAction.nonabelianH1ToStalk_one`). Any topology on the stalk can be used: the cocycle
+of a smooth torsor is locally constant.
 
 ## Main definitions
 
-* `ContAction.torsorStalkSmoothTorsor P`: the stalk of a `𝒢`-torsor `P`, a smooth torsor under
-  the stalk of `𝒢`.
-* `ContAction.nonabelianH1ToStalk`: the map `Sheaf.NonabelianH1 𝒢 → H¹(G, 𝒢_x)` sending the class
-  of a torsor to the class of its stalk.
+* {forward}`ContAction.torsorStalkSmoothTorsor` of $`P`: the stalk of a $`\mathcal{G}`-torsor $`P`,
+  a smooth torsor under the stalk of $`\mathcal{G}`.
+* {forward}`ContAction.nonabelianH1ToStalk`: the map from
+  {name (full := CategoryTheory.Sheaf.NonabelianH1)}`Sheaf.NonabelianH1` of $`\mathcal{G}` to
+  $`H^1(G, \mathcal{G}_x)` sending the class of a torsor to the class of its stalk.
 
 ## Main results
 
-* `ContAction.smul_torsorStalk_smul`: the actions of `G` and of the stalk of `𝒢` on the stalk of a
-  torsor are compatible.
-* `ContAction.nonabelianH1ToStalk_mk`: the class of a torsor goes to the class of its stalk.
-* `ContAction.nonabelianH1ToStalk_one`: the map sends the base point to the base point.
+* {forward}`ContAction.smul_torsorStalk_smul`: the actions of $`G` and of the stalk of
+  $`\mathcal{G}` on the stalk of a torsor are compatible.
+* {forward}`ContAction.nonabelianH1ToStalk_mk`: the class of a torsor goes to the class of its
+  stalk.
+* {forward}`ContAction.nonabelianH1ToStalk_one`: the map sends the base point to the base point.
 -/
 
 public section
@@ -55,12 +62,12 @@ namespace ContAction
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {𝒢 : Sheaf (jointlySurjectiveTopology G) GrpCat.{u}} (P : Sheaf.Torsor 𝒢)
 
-/-- `G` acts on the stalk of a torsor as on the stalk of its underlying sheaf of sets, by
+/-- {lean}`G` acts on the stalk of a torsor as on the stalk of its underlying sheaf of sets, by
 translating the point. -/
 noncomputable instance instMulActionTorsorStalk : MulAction G ((point G).TorsorStalk P) :=
   inferInstanceAs (MulAction G ((stalk G).obj P.sheaf.obj).V)
 
-/-- `G` acts on germs of a torsor by translating the point. -/
+/-- {lean}`G` acts on germs of a torsor by translating the point. -/
 @[simp]
 theorem smul_toPresheafFiber_torsorStalk (g : G) (S : ContAction FintypeCat.{u} G)
     (s : (fiberFunctor G).obj S) (p : P.sheaf.obj.obj (op S)) :
@@ -68,8 +75,9 @@ theorem smul_toPresheafFiber_torsorStalk (g : G) (S : ContAction FintypeCat.{u} 
       (point G).toPresheafFiber S (g • s) P.sheaf.obj p :=
   smul_germ P.sheaf.obj S s p g
 
-/-- **The actions on the stalk of a torsor are compatible**: `g • (a • x) = (g • a) • (g • x)`
-for `g : G`, `a` in the stalk of `𝒢` and `x` in the stalk of the torsor. -/
+/-- *The actions on the stalk of a torsor are compatible*:
+$`g \cdot (a \cdot x) = (g \cdot a) \cdot (g \cdot x)` for $`g : G`, {lean}`a` in the stalk of
+{lean}`𝒢` and {lean}`x` in the stalk of the torsor. -/
 theorem smul_torsorStalk_smul (g : G) (a : (point G).GrpStalk 𝒢.obj)
     (x : (point G).TorsorStalk P) : g • a • x = (g • a) • g • x := by
   obtain ⟨X, s, b, c, rfl, rfl⟩ := (point G).exists_grpGerm_eq_toPresheafFiber_eq P a x
@@ -77,13 +85,13 @@ theorem smul_torsorStalk_smul (g : G) (a : (point G).GrpStalk 𝒢.obj)
     smul_grpGerm, smul_toPresheafFiber_torsorStalk,
     GrothendieckTopology.Point.grpGerm_smul_toPresheafFiber]
 
-/-- The stabilizers of the action of `G` on the stalk of a torsor are open. -/
+/-- The stabilizers of the action of {lean}`G` on the stalk of a torsor are open. -/
 theorem isOpen_stabilizer_torsorStalk (x : (point G).TorsorStalk P) :
     IsOpen (MulAction.stabilizer G x : Set G) :=
   (Action.isSmooth_iff _).1 (isSmooth_stalk P.sheaf.obj) x
 
-/-- **The stalk of a torsor is a smooth torsor** under the stalk of `𝒢`, with `G` acting by
-translating the point. -/
+/-- *The stalk of a torsor is a smooth torsor* under the stalk of {lean}`𝒢`, with {lean}`G` acting
+by translating the point. -/
 @[expose, simps! carrier]
 noncomputable def torsorStalkSmoothTorsor :
     TauCeti.NonabelianH1.SmoothTorsor.{u, u, u} G ((point G).GrpStalk 𝒢.obj) where
@@ -94,8 +102,9 @@ noncomputable def torsorStalkSmoothTorsor :
 variable [TopologicalSpace ((point G).GrpStalk 𝒢.obj)]
 
 variable (𝒢) in
-/-- The map from the classes of `𝒢`-torsors to the continuous nonabelian `H¹` of `G` with
-coefficients in the stalk of `𝒢`, sending the class of a torsor to the class of its stalk. -/
+/-- The map from the classes of {lean}`𝒢`-torsors to the continuous nonabelian $`H^1` of {lean}`G`
+with coefficients in the stalk of {lean}`𝒢`, sending the class of a torsor to the class of its
+stalk. -/
 noncomputable def nonabelianH1ToStalk :
     Sheaf.NonabelianH1 𝒢 → TauCeti.NonabelianH1 G ((point G).GrpStalk 𝒢.obj) :=
   Sheaf.NonabelianH1.lift (fun P ↦ (torsorStalkSmoothTorsor P).cls) fun _ _ f ↦

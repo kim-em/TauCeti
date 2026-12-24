@@ -7,11 +7,13 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Types.End
 
+set_option doc.verso true
+
 /-!
 # Pointwise evaluation of chosen coend maps in types
 
 This evaluation rule supports computations on coend generators after the functorial maps have
-been rewritten to `chosenCoend.map`.
+been rewritten to {name (full := CategoryTheory.Limits.chosenCoend.map)}`chosenCoend.map`.
 -/
 
 public section

@@ -9,11 +9,14 @@ public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 public import Mathlib.CategoryTheory.Products.Basic
 public import TauCeti.CategoryTheory.Sums.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functors on isomorphism classes
 
-Mathlib's `CategoryTheory.isomorphismClasses` already supplies the action of functors on
+Mathlib's {name}`CategoryTheory.isomorphismClasses` already supplies the action of functors on
 isomorphism classes. Here we record its representative formula, invariance under natural
 isomorphism, injectivity for full functors reflecting isomorphisms, such as fully faithful
 functors or full functors out of groupoids, and surjectivity for essentially surjective
@@ -21,10 +24,10 @@ functors. These facts allow comparisons of presentations to descend to their spa
 to isomorphism.
 
 For categories in arbitrary universes we also identify the isomorphism classes of a product
-`C × D` with pairs of classes (`CategoryTheory.Prod.isomorphismClassesEquiv`), those of a
-disjoint union `C ⊕ D` with the disjoint union of the classes
-(`CategoryTheory.Sum.isomorphismClassesEquiv`), and those of equivalent categories
-(`CategoryTheory.Equivalence.isomorphismClassesEquiv`).
+$`C \times D` with pairs of classes ({forward}`CategoryTheory.Prod.isomorphismClassesEquiv`), those
+of a disjoint union $`C \oplus D` with the disjoint union of the classes
+({forward}`CategoryTheory.Sum.isomorphismClassesEquiv`), and those of equivalent categories
+({forward}`CategoryTheory.Equivalence.isomorphismClassesEquiv`).
 -/
 
 public section
@@ -170,7 +173,7 @@ end CategoryTheory.Sum
 namespace CategoryTheory.Equivalence
 
 /-- An equivalence of categories induces an equivalence of their isomorphism classes, sending the
-class of `x` to the class of `e.functor.obj x`. -/
+class of an object $`x` to the class of its image under {lean}`e.functor`. -/
 def isomorphismClassesEquiv (e : C ≌ D) :
     Quotient (isIsomorphicSetoid C) ≃ Quotient (isIsomorphicSetoid D) where
   toFun := Quotient.map' e.functor.obj fun _ _ ⟨i⟩ => ⟨e.functor.mapIso i⟩

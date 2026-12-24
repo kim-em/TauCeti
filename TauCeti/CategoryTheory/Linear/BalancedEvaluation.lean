@@ -9,13 +9,15 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
+set_option doc.verso true
+
 /-!
 # Balanced evaluation for linear functors
 
-For a linear functor `F` to modules, evaluation sends `f ⊗ x` to `F.map f x`.
+For a linear functor $`F` to modules, evaluation sends $`f \otimes x` to $`F(f)(x)`.
 It is balanced over the actual categorical endomorphism ring of the source object:
 the right action on morphisms is precomposition, and the left action on vectors is
-the image under `F`. Evaluation is an isomorphism whenever the target is a retract
+the image under $`F`. Evaluation is an isomorphism whenever the target is a retract
 of a finite direct sum of copies of the source. The inverse uses the inclusions
 and projections of that retraction, while evaluation itself is independent of them.
 
@@ -23,8 +25,8 @@ This is the reconstruction map for multiplicity spaces over nonscalar commutants
 
 ## References
 
-* C. W. Curtis and I. Reiner, *Methods of Representation Theory*, Vol. I.
-* Mathlib's `CategoryTheory.moduleEndLeft` supplies the right endomorphism action.
+* C. W. Curtis and I. Reiner, _Methods of Representation Theory_, Vol. I.
+* Mathlib's {name}`CategoryTheory.moduleEndLeft` supplies the right endomorphism action.
 -/
 
 public section

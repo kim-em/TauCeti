@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Filtration.Decreasing
 import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 
+set_option doc.verso true
+
 /-!
 # Object properties detected by a finite filtration
 

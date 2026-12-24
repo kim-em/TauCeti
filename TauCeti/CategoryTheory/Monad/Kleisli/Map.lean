@@ -7,21 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.Monad.Kleisli
 public import Mathlib.CategoryTheory.IsoCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting Kleisli categories along functors
 
-A functor `F : C ⥤ D` with a natural comparison `T ⋙ F ⟶ F ⋙ S` that respects
-monad units and multiplications induces a functor `Kleisli T ⥤ Kleisli S`.
-It sends a Kleisli arrow `a ⟶ T b` to its image under `F`, followed by the
-comparison at `b`. The induced functor commutes strictly with the free Kleisli functors,
-and compares with the forgetful Kleisli functors via a natural transformation
-`fromKleisliCompHom` (which is a natural isomorphism when the comparison components are
-isomorphisms, and yields strict commutation when they are equality transports).
+A functor $`F : C \to D` with a natural comparison $`T \ggg F \longrightarrow F \ggg S` that
+respects monad units and multiplications induces a functor
+$`\operatorname{Kleisli}(T) \to \operatorname{Kleisli}(S)`. It sends a Kleisli arrow
+$`a \longrightarrow T b` to its image under $`F`, followed by the comparison at $`b`. The induced
+functor commutes strictly with the free Kleisli functors, and compares with the forgetful Kleisli
+functors via a natural transformation
+{forward (full := CategoryTheory.Functor.fromKleisliCompHom)}`fromKleisliCompHom` (which is a
+natural isomorphism when the comparison components are isomorphisms, and yields strict commutation
+when they are equality transports).
 
-Faithfulness passes from `F` when the comparison components are monomorphisms;
+Faithfulness passes from $`F` when the comparison components are monomorphisms;
 fullness passes when they are split epimorphisms. With invertible comparison,
-an isomorphism of categories `F` induces an isomorphism, with strict two-sided
+an isomorphism of categories $`F` induces an isomorphism, with strict two-sided
 inverse laws. This allows a comparison of monads on different categories to
 identify their Kleisli presentations.
 
@@ -88,13 +93,13 @@ def fromKleisliCompHom :
     rw [F.map_comp, Category.assoc, hμ, reassoc_of% (τ.naturality α.of),
       S.map_comp, Category.assoc]
 
-/-- The component of `fromKleisliCompHom` at a Kleisli object is the monad
+/-- The component of {name}`fromKleisliCompHom` at a Kleisli object is the monad
 comparison at the underlying object. -/
 @[simp]
 theorem fromKleisliCompHom_app (X : Kleisli T) :
     (F.fromKleisliCompHom T S τ hη hμ).app X = τ.app X.of := (rfl)
 
-/-- When the monad comparison components are isomorphisms, `fromKleisliCompHom`
+/-- When the monad comparison components are isomorphisms, {name}`fromKleisliCompHom`
 is a natural isomorphism. -/
 instance [∀ X, IsIso (τ.app X)] : IsIso (F.fromKleisliCompHom T S τ hη hμ) := by
   have (X : Kleisli T) : IsIso ((F.fromKleisliCompHom T S τ hη hμ).app X) :=

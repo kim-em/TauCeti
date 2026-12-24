@@ -9,48 +9,57 @@ public import Mathlib.CategoryTheory.GradedObject.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.GradedObject
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.DegreeThree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded objects with a cocycle-twisted associator
 
-Let `C` be an `R`-linear monoidal category and `I` an additive monoid. Mathlib makes
-`GradedObject I C` a monoidal category, with `(X ⊗ Y) n = ∐_{i + j = n} X i ⊗ Y j`, and the
-associator acting on the summand `(X₁ i₁ ⊗ X₂ i₂) ⊗ X₃ i₃` by the associator of `C`.
+Let $`C` be an $`R`-linear monoidal category and $`I` an additive monoid. Mathlib makes
+{forward_lean (ns := CategoryTheory.GradedObject.Monoidal)}`GradedObject I C` a monoidal category,
+with $`(X \otimes Y)(n) = \coprod_{i + j = n} X(i) \otimes Y(j)`, and the associator acting on the
+summand $`(X_1 i_1 \otimes X_2 i_2) \otimes X_3 i_3` by the associator of $`C`.
 
-Given a normalized `3`-cocycle `ω : I → I → I → Rˣ`, that is a function satisfying
-`ω (i₁ + i₂) i₃ i₄ * ω i₁ i₂ (i₃ + i₄) = ω i₂ i₃ i₄ * ω i₁ (i₂ + i₃) i₄ * ω i₁ i₂ i₃` and
-`ω i₁ 0 i₃ = 1`, the associator may be twisted by multiplying it by `ω i₁ i₂ i₃` on that summand.
-The cocycle identity is exactly what the pentagon axiom requires, and the normalization is what the
-triangle axiom requires, so the result is again a monoidal category, with the same tensor product
-and unitors. The intended example is `I = Additive G` and `C = ModuleCat R` for a commutative
-ring `R`: the category of `G`-graded `R`-modules with associator twisted by `ω`, where on the free
-objects of rank one `δ_g` concentrated in a single degree the associator is multiplication by
-`ω g h j`, and whose finitely supported objects with finite projective components form the
-pointed category `Vec^ω_G`.
+Given a normalized $`3`-cocycle $`\omega : I \to I \to I \to R^x`, that is a function satisfying
+$`\omega(i_1 + i_2, i_3, i_4) \cdot \omega(i_1, i_2, i_3 + i_4) = \omega(i_2, i_3, i_4) \cdot \omega(i_1, i_2 + i_3, i_4) \cdot \omega(i_1, i_2, i_3)`
+and $`\omega i_1 0 i_3 = 1`, the associator may be twisted by multiplying it by
+$`\omega i_1 i_2 i_3` on that summand. The cocycle identity is exactly what the pentagon axiom
+requires, and the normalization is what the triangle axiom requires, so the result is again a
+monoidal category, with the same tensor product and unitors. The intended example is
+{forward_lean}`I = Additive G` and $`C` = {name}`ModuleCat` $`R` for a commutative ring $`R`: the
+category of $`G`-graded $`R`-modules with associator twisted by
+{forward (full := TauCeti.GradedObject.TwistingCocycle.ω)}`ω`, where on the free objects of rank one
+$`\delta_g` concentrated in a single degree the associator is multiplication by $`\omega g h j`, and
+whose finitely supported objects with finite projective components form the pointed category
+$`\operatorname{Vec}^{\omega}_G`.
 
 ## Main definitions
 
-* `TauCeti.GradedObject.TwistingCocycle I R`: a normalized `3`-cocycle on `I` with values in `Rˣ`
-  for the trivial action, bundled.
-* `CategoryTheory.GradedObject.Monoidal.scaleTensorObj₃`: the endomorphism of
-  `X₁ ⊗ (X₂ ⊗ X₃)` acting on the summand `X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` by a scalar `u i₁ i₂ i₃`.
-* `TauCeti.TwistedGradedObject c C`: a type synonym for `GradedObject I C`, carrying the monoidal
-  structure whose associator is twisted by the cocycle `c`, and the componentwise preadditive and
-  linear structures of graded objects.
+* {forward}`TauCeti.GradedObject.TwistingCocycle` $`I` $`R`: a normalized $`3`-cocycle on $`I` with
+  values in $`R^x` for the trivial action, bundled.
+* {forward}`CategoryTheory.GradedObject.Monoidal.scaleTensorObj₃`: the endomorphism of
+  $`X_1 \otimes (X_2 \otimes X_3)` acting on the summand $`X_1 i_1 \otimes X_2 i_2 \otimes X_3 i_3`
+  by a scalar $`u i_1 i_2 i_3`.
+* {forward}`TauCeti.TwistedGradedObject` $`c` $`C`: a type synonym for
+  {forward_lean (ns := CategoryTheory.GradedObject.Monoidal)}`GradedObject I C`, carrying the
+  monoidal structure whose associator is twisted by the cocycle $`c`, and the componentwise
+  preadditive and linear structures of graded objects.
 
 ## Main statements
 
-* `TauCeti.TwistedGradedObject.instMonoidalCategory`: the twisted associator, together with
+* {forward}`TauCeti.TwistedGradedObject.instMonoidalCategory`: the twisted associator, together with
   Mathlib's tensor product and unitors of graded objects, forms a monoidal category.
-* `TauCeti.TwistedGradedObject.ιTensorObj₃'_associator_hom`: the twisted associator acts on the
-  summand `(X₁ i₁ ⊗ X₂ i₂) ⊗ X₃ i₃` as `ω i₁ i₂ i₃` times the associator of `C`.
+* {forward}`TauCeti.TwistedGradedObject.ιTensorObj₃'_associator_hom`: the twisted associator acts on
+  the summand $`(X_1 i_1 \otimes X_2 i_2) \otimes X_3 i_3` as $`\omega i_1 i_2 i_3` times the
+  associator of $`C`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.3
-* `Mathlib/CategoryTheory/GradedObject/Monoidal.lean` (Joël Riou, Kim Morrison), whose
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.3
+* {module}`Mathlib.CategoryTheory.GradedObject.Monoidal` (Joël Riou, Kim Morrison), whose
   construction of the associator and proof of the pentagon axiom are followed here, with scalars
-  pulled out through `MonoidalLinear`.
+  pulled out through {forward_lean (ns := CategoryTheory.GradedObject.Monoidal)}`MonoidalLinear`.
 -/
 
 public section
@@ -61,21 +70,21 @@ open CategoryTheory Limits MonoidalCategory Category
 
 namespace TauCeti.GradedObject
 
-/-- A normalized `3`-cocycle on an additive monoid `I` with values in the units of `R`, for the
-trivial action: the datum twisting the associator of `I`-graded objects. The cocycle identity is the
-pentagon axiom for the twisted associator, and normalization in the middle variable is the triangle
-axiom. The other two normalizations follow (`TwistingCocycle.ω_zero_left` and
-`TwistingCocycle.ω_zero_right`).
+/-- A normalized $`3`-cocycle on an additive monoid {lean}`I` with values in the units of {lean}`R`,
+for the trivial action: the datum twisting the associator of {lean}`I`-graded objects. The cocycle
+identity is the pentagon axiom for the twisted associator, and normalization in the middle variable
+is the triangle axiom. The other two normalizations follow ({forward}`TwistingCocycle.ω_zero_left`
+and {forward}`TwistingCocycle.ω_zero_right`).
 
-The `3`-cocycles of a group in the sense of `TauCeti.groupCohomology.IsMulCocycle₃` are indexed
-multiplicatively and need an action on the coefficients; this structure is indexed additively, as
-Mathlib's monoidal graded objects are, with the trivial action built in, and
-`TwistingCocycle.ofIsMulCocycle₃` converts. -/
+The $`3`-cocycles of a group in the sense of {name}`TauCeti.groupCohomology.IsMulCocycle₃` are
+indexed multiplicatively and need an action on the coefficients; this structure is indexed
+additively, as Mathlib's monoidal graded objects are, with the trivial action built in, and
+{forward}`TwistingCocycle.ofIsMulCocycle₃` converts. -/
 @[ext]
 structure TwistingCocycle (I : Type*) [AddMonoid I] (R : Type*) [Monoid R] where
   /-- The underlying function. -/
   ω : I → I → I → Rˣ
-  /-- The `3`-cocycle identity, for the trivial action. -/
+  /-- The $`3`-cocycle identity, for the trivial action. -/
   cocycle (i₁ i₂ i₃ i₄ : I) :
     ω (i₁ + i₂) i₃ i₄ * ω i₁ i₂ (i₃ + i₄) = ω i₂ i₃ i₄ * ω i₁ (i₂ + i₃) i₄ * ω i₁ i₂ i₃
   /-- Normalization in the middle variable. -/
@@ -103,13 +112,13 @@ namespace TwistingCocycle
 
 variable {I : Type*} [AddGroup I] {R : Type*} [Monoid R] (c : TwistingCocycle I R)
 
-/-- The values of a twisting cocycle on a group at `(i, -i, i)` and `(-i, i, -i)` are mutually
-inverse: this is the cocycle identity at `(-i, i, -i, i)`, using the normalization. -/
+/-- The values of a twisting cocycle on a group at $`(i, -i, i)` and $`(-i, i, -i)` are mutually
+inverse: this is the cocycle identity at $`(-i, i, -i, i)`, using the normalization. -/
 lemma ω_mul_ω_neg_eq_one (i : I) : c.ω i (-i) i * c.ω (-i) i (-i) = 1 := by
   simpa using (c.cocycle (-i) i (-i) i).symm
 
-/-- The inverses of the values of a twisting cocycle on a group at `(i, -i, i)` and `(-i, i, -i)`
-multiply to `1` in `R`. -/
+/-- The inverses of the values of a twisting cocycle on a group at $`(i, -i, i)` and $`(-i, i, -i)`
+multiply to $`1` in {lean}`R`. -/
 lemma inv_ω_mul_inv_ω_neg (i : I) :
     (((c.ω i (-i) i)⁻¹ : Rˣ) : R) * ((c.ω (-i) i (-i))⁻¹ : Rˣ) = 1 := by
   rw [← Units.val_mul, ← mul_inv_rev, mul_eq_one_comm.1 (c.ω_mul_ω_neg_eq_one i), inv_one,
@@ -117,10 +126,11 @@ lemma inv_ω_mul_inv_ω_neg (i : I) :
 
 end TwistingCocycle
 
-/-- A multiplicative `3`-cocycle `f` of a monoid `G` acting trivially on `Rˣ`, in the sense of
-`TauCeti.groupCohomology.IsMulCocycle₃`, which is normalized in the middle variable, as a twisting
-cocycle on `Additive G`. By `TauCeti.groupCohomology.exists_normalized_of_isMulCocycle₃`, every
-`3`-cocycle of a group is cohomologous to one satisfying the normalization. -/
+/-- A multiplicative $`3`-cocycle {lean}`f` of a monoid {lean}`G` acting trivially on $`R^x`, in the
+sense of {name}`TauCeti.groupCohomology.IsMulCocycle₃`, which is normalized in the middle variable,
+as a twisting cocycle on {lean}`Additive G`. By
+{name}`TauCeti.groupCohomology.exists_normalized_of_isMulCocycle₃`, every $`3`-cocycle of a group is
+cohomologous to one satisfying the normalization. -/
 def TwistingCocycle.ofIsMulCocycle₃ {R G : Type*} [CommMonoid R] [Monoid G] [SMul G Rˣ]
     (f : G × G × G → Rˣ) (hf : groupCohomology.IsMulCocycle₃ f)
     (htriv : ∀ (g : G) (x : Rˣ), g • x = x)
@@ -131,7 +141,8 @@ def TwistingCocycle.ofIsMulCocycle₃ {R G : Type*} [CommMonoid R] [Monoid G] [S
       (groupCohomology.isMulCocycle₃_iff f).1 hf i₁.toMul i₂.toMul i₃.toMul i₄.toMul
   ω_zero i₁ i₃ := hf₁ _ _
 
-/-- The twisting cocycle `TwistingCocycle.ofIsMulCocycle₃ f` is `f` read in `Additive G`. -/
+/-- The twisting cocycle {lean}`TwistingCocycle.ofIsMulCocycle₃ f` is {lean}`f` read in
+{lean}`Additive G`. -/
 @[simp]
 lemma TwistingCocycle.ofIsMulCocycle₃_ω {R G : Type*} [CommMonoid R] [Monoid G] [SMul G Rˣ]
     (f : G × G × G → Rˣ) (hf : groupCohomology.IsMulCocycle₃ f)
@@ -151,14 +162,15 @@ section Scale
 variable {R : Type*} [Semiring R] [Linear R C] (X₁ X₂ X₃ : GradedObject I C) [HasTensor X₂ X₃]
   [HasTensor X₁ (tensorObj X₂ X₃)] [HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-/-- The endomorphism of `X₁ ⊗ (X₂ ⊗ X₃)` acting on the summand `X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` as
-multiplication by `u i₁ i₂ i₃`. -/
+/-- The endomorphism of $`X_1 \otimes (X_2 \otimes X_3)` acting on the summand
+$`X_1 i_1 \otimes X_2 i_2 \otimes X_3 i_3` as multiplication by $`u i_1 i_2 i_3`. -/
 def scaleTensorObj₃ (u : I → I → I → R) :
     tensorObj X₁ (tensorObj X₂ X₃) ⟶ tensorObj X₁ (tensorObj X₂ X₃) := fun j =>
   mapBifunctorBifunctor₂₃Desc (ρ₂₃ := ρ₂₃)
     (fun i₁ i₂ i₃ h => u i₁ i₂ i₃ • ιTensorObj₃ X₁ X₂ X₃ i₁ i₂ i₃ j h)
 
-/-- `scaleTensorObj₃ X₁ X₂ X₃ u` acts on the summand `X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` as `u i₁ i₂ i₃`. -/
+/-- {lean}`scaleTensorObj₃ X₁ X₂ X₃ u` acts on the summand {lean}`X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` as
+{lean}`u i₁ i₂ i₃`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃_scaleTensorObj₃ (u : I → I → I → R) (i₁ i₂ i₃ j : I)
     (h : i₁ + i₂ + i₃ = j) :
@@ -168,14 +180,15 @@ lemma ιTensorObj₃_scaleTensorObj₃ (u : I → I → I → R) (i₁ i₂ i₃
   exact ι_mapBifunctorBifunctor₂₃Desc (F := curriedTensor C) (G₂₃ := curriedTensor C)
     (ρ₂₃ := ρ₂₃) (X₁ := X₁) (X₂ := X₂) (X₃ := X₃) _ i₁ i₂ i₃ h
 
-/-- The constant scalar `1` acts as the identity. -/
+/-- The constant scalar $`1` acts as the identity. -/
 @[simp]
 lemma scaleTensorObj₃_one :
     scaleTensorObj₃ X₁ X₂ X₃ (fun _ _ _ => (1 : R)) = 𝟙 _ := by
   ext j i₁ i₂ i₃ h
   simp
 
-/-- Composing the endomorphisms given by scalars `u` and `v` gives the one given by `u * v`. -/
+/-- Composing the endomorphisms given by scalars {lean}`u` and {lean}`v` gives the one given by
+$`u \cdot v`. -/
 @[reassoc]
 lemma scaleTensorObj₃_comp (u v : I → I → I → R) :
     scaleTensorObj₃ X₁ X₂ X₃ u ≫ scaleTensorObj₃ X₁ X₂ X₃ v =
@@ -183,7 +196,7 @@ lemma scaleTensorObj₃_comp (u v : I → I → I → R) :
   ext j i₁ i₂ i₃ h
   simp [smul_smul]
 
-/-- The endomorphisms `scaleTensorObj₃` are natural. -/
+/-- The endomorphisms {name}`scaleTensorObj₃` are natural. -/
 @[reassoc]
 lemma tensorHom_tensorHom_scaleTensorObj₃ {Y₁ Y₂ Y₃ : GradedObject I C} [HasTensor Y₂ Y₃]
     [HasTensor Y₁ (tensorObj Y₂ Y₃)] [HasGoodTensorTensor₂₃ Y₁ Y₂ Y₃]
@@ -202,8 +215,9 @@ variable {R : Type*} [Semiring R] [Linear R C] (ω : I → I → I → Rˣ)
   [HasTensor X₂ X₃] [HasTensor X₁ (tensorObj X₂ X₃)]
   [HasGoodTensor₁₂Tensor X₁ X₂ X₃] [HasGoodTensorTensor₂₃ X₁ X₂ X₃]
 
-/-- The associator of graded objects twisted by `ω`: on the summand `(X₁ i₁ ⊗ X₂ i₂) ⊗ X₃ i₃` it
-is `ω i₁ i₂ i₃` times the associator of `C`. -/
+/-- The associator of graded objects twisted by {lean}`ω`: on the summand
+$`(X_1 i_1 \otimes X_2 i_2) \otimes X_3 i_3` it is $`\omega i_1 i_2 i_3` times the associator of
+{lean}`C`. -/
 def twistedAssociator :
     tensorObj (tensorObj X₁ X₂) X₃ ≅ tensorObj X₁ (tensorObj X₂ X₃) where
   hom := (associator X₁ X₂ X₃).hom ≫ scaleTensorObj₃ X₁ X₂ X₃ fun i₁ i₂ i₃ => (ω i₁ i₂ i₃ : R)
@@ -216,37 +230,37 @@ def twistedAssociator :
     rw [assoc, Iso.inv_hom_id_assoc, scaleTensorObj₃_comp]
     simp
 
-/-- The twisted associator is Mathlib's associator followed by the scalars `ω`. -/
+/-- The twisted associator is Mathlib's associator followed by the scalars {lean}`ω`. -/
 lemma twistedAssociator_hom :
     (twistedAssociator ω X₁ X₂ X₃).hom =
       (associator X₁ X₂ X₃).hom ≫ scaleTensorObj₃ X₁ X₂ X₃ fun i₁ i₂ i₃ => (ω i₁ i₂ i₃ : R) :=
   (rfl)
 
-/-- The inverse of the twisted associator is the scalars `ω⁻¹` followed by the inverse of Mathlib's
-associator. -/
+/-- The inverse of the twisted associator is the scalars $`\omega^{-1}` followed by the inverse of
+Mathlib's associator. -/
 lemma twistedAssociator_inv :
     (twistedAssociator ω X₁ X₂ X₃).inv =
       scaleTensorObj₃ X₁ X₂ X₃ (fun i₁ i₂ i₃ => (((ω i₁ i₂ i₃)⁻¹ : Rˣ) : R)) ≫
         (associator X₁ X₂ X₃).inv :=
   (rfl)
 
-/-- The twisted associator acts on the summand `(X₁ i₁ ⊗ X₂ i₂) ⊗ X₃ i₃` as `ω i₁ i₂ i₃` times the
-associator of `C`. -/
+/-- The twisted associator acts on the summand {lean}`(X₁ i₁ ⊗ X₂ i₂) ⊗ X₃ i₃` as {lean}`ω i₁ i₂ i₃`
+times the associator of {lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃'_twistedAssociator_hom (i₁ i₂ i₃ j : I) (h : i₁ + i₂ + i₃ = j) :
     ιTensorObj₃' X₁ X₂ X₃ i₁ i₂ i₃ j h ≫ (twistedAssociator ω X₁ X₂ X₃).hom j =
       (ω i₁ i₂ i₃ : R) • ((α_ _ _ _).hom ≫ ιTensorObj₃ X₁ X₂ X₃ i₁ i₂ i₃ j h) := by
   simp [twistedAssociator_hom]
 
-/-- The inverse twisted associator acts on the summand `X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` as
-`(ω i₁ i₂ i₃)⁻¹` times the inverse associator of `C`. -/
+/-- The inverse twisted associator acts on the summand {lean}`X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` as
+{lean}`(ω i₁ i₂ i₃)⁻¹` times the inverse associator of {lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃_twistedAssociator_inv (i₁ i₂ i₃ j : I) (h : i₁ + i₂ + i₃ = j) :
     ιTensorObj₃ X₁ X₂ X₃ i₁ i₂ i₃ j h ≫ (twistedAssociator ω X₁ X₂ X₃).inv j =
       (((ω i₁ i₂ i₃)⁻¹ : Rˣ) : R) • ((α_ _ _ _).inv ≫ ιTensorObj₃' X₁ X₂ X₃ i₁ i₂ i₃ j h) := by
   simp [twistedAssociator_inv]
 
-/-- Twisting by the constant cocycle `1` recovers Mathlib's associator of graded objects. -/
+/-- Twisting by the constant cocycle $`1` recovers Mathlib's associator of graded objects. -/
 @[simp]
 lemma twistedAssociator_one :
     twistedAssociator (fun _ _ _ => (1 : Rˣ)) X₁ X₂ X₃ = associator X₁ X₂ X₃ := by
@@ -293,8 +307,8 @@ variable {R : Type*} [CommSemiring R] [Linear R C] [MonoidalPreadditive C] [Mono
   [HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
 include hω in
-/-- The pentagon axiom for the twisted associator, in terms of inverses, for `ω` satisfying the
-cocycle identity. -/
+/-- The pentagon axiom for the twisted associator, in terms of inverses, for {lean}`ω` satisfying
+the cocycle identity. -/
 @[reassoc]
 lemma twistedAssociator_pentagon_inv :
     tensorHom (𝟙 X₁) (twistedAssociator ω X₂ X₃ X₄).inv ≫
@@ -381,7 +395,7 @@ omit [HasTensor X₁ X₃] [HasTensor (tensorObj X₁ tensorUnit) X₃]
   [HasGoodTensor₁₂Tensor X₁ tensorUnit X₃] in
 include hω in
 /-- A scalar function normalized in the middle variable acts trivially on
-`X₁ ⊗ (𝟙 ⊗ X₃)`, whose summands with a nonzero middle index are initial. -/
+$`X_1 \otimes (𝟙 \otimes X_3)`, whose summands with a nonzero middle index are initial. -/
 lemma scaleTensorObj₃_tensorUnit :
     scaleTensorObj₃ X₁ tensorUnit X₃ (fun i₁ i₂ i₃ => (ω i₁ i₂ i₃ : R)) = 𝟙 _ := by
   ext j i₁ i₂ i₃ h
@@ -409,10 +423,10 @@ open CategoryTheory.GradedObject CategoryTheory.GradedObject.Monoidal
 
 variable {I : Type*} [AddMonoid I] {R : Type*} [CommSemiring R]
 
-/-- The category of `I`-graded objects of `C`, with the monoidal structure whose associator is
-twisted by the normalized `3`-cocycle `c`. The intended example is `I = Additive G` and
-`C = ModuleCat R` for a commutative ring `R`, the category of `G`-graded `R`-modules with
-associator twisted by `c`. -/
+/-- The category of {lean}`I`-graded objects of {lean}`C`, with the monoidal structure whose
+associator is twisted by the normalized $`3`-cocycle $`c`. The intended example is
+{forward_lean}`I = Additive G` and $`C` = {name}`ModuleCat` $`R` for a commutative ring {lean}`R`,
+the category of $`G`-graded {lean}`R`-modules with associator twisted by $`c`. -/
 @[expose]
 def TwistedGradedObject (_c : GradedObject.TwistingCocycle I R) (C : Type*) : Type _ :=
   GradedObject I C
@@ -424,12 +438,12 @@ variable (c : GradedObject.TwistingCocycle I R) (C : Type*) [Category* C]
 instance : Category (TwistedGradedObject c C) := inferInstanceAs (Category (GradedObject I C))
 
 /-- Morphisms of cocycle-twisted graded objects are added componentwise, as for graded objects
-(`TauCeti.gradedObjectPreadditive`): the cocycle only affects the associator. -/
+({name}`TauCeti.gradedObjectPreadditive`): the cocycle only affects the associator. -/
 instance instPreadditive [Preadditive C] : Preadditive (TwistedGradedObject c C) :=
   inferInstanceAs (Preadditive (GradedObject I C))
 
 /-- Morphisms of cocycle-twisted graded objects are scaled componentwise, as for graded objects
-(`TauCeti.gradedObjectLinear`). -/
+({name}`TauCeti.gradedObjectLinear`). -/
 instance instLinear (S : Type*) [Semiring S] [Preadditive C] [Linear S C] :
     Linear S (TwistedGradedObject c C) :=
   inferInstanceAs (Linear S (GradedObject I C))
@@ -486,9 +500,9 @@ variable [MonoidalCategory C] [Preadditive C] [Linear R C] [MonoidalPreadditive 
   [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X₂)]
   [∀ (X₁ X₂ X₃ X₄ : GradedObject I C), HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
-/-- The monoidal structure on graded objects with associator twisted by a normalized `3`-cocycle:
+/-- The monoidal structure on graded objects with associator twisted by a normalized $`3`-cocycle:
 Mathlib's tensor product and unitors of graded objects, with the associator
-`CategoryTheory.GradedObject.Monoidal.twistedAssociator`. -/
+{name}`CategoryTheory.GradedObject.Monoidal.twistedAssociator`. -/
 instance instMonoidalCategory : MonoidalCategory (TwistedGradedObject c C) where
   tensorObj (X Y : GradedObject I C) := Monoidal.tensorObj X Y
   tensorHom {X₁ Y₁ X₂ Y₂ : GradedObject I C} f g := Monoidal.tensorHom (X₁ := X₁) (X₂ := Y₁)
@@ -522,53 +536,55 @@ instance instMonoidalCategory : MonoidalCategory (TwistedGradedObject c C) where
 
 variable {c C}
 
-/-- The tensor product of `TwistedGradedObject c C` is Mathlib's tensor product of graded
+/-- The tensor product of {lean}`TwistedGradedObject c C` is Mathlib's tensor product of graded
 objects. -/
 lemma tensorObj_eq (X Y : GradedObject I C) :
     MonoidalCategoryStruct.tensorObj (C := TwistedGradedObject c C) X Y = Monoidal.tensorObj X Y :=
   rfl
 
-/-- The tensor product of morphisms of `TwistedGradedObject c C` is Mathlib's one for graded
+/-- The tensor product of morphisms of {lean}`TwistedGradedObject c C` is Mathlib's one for graded
 objects. -/
 lemma tensorHom_eq {X₁ X₂ Y₁ Y₂ : GradedObject I C} (f : X₁ ⟶ X₂) (g : Y₁ ⟶ Y₂) :
     MonoidalCategoryStruct.tensorHom (C := TwistedGradedObject c C) f g = Monoidal.tensorHom f g :=
   rfl
 
-/-- Left whiskering in `TwistedGradedObject c C` is Mathlib's one for graded objects. -/
+/-- Left whiskering in {lean}`TwistedGradedObject c C` is Mathlib's one for graded objects. -/
 lemma whiskerLeft_eq (X : GradedObject I C) {Y₁ Y₂ : GradedObject I C} (f : Y₁ ⟶ Y₂) :
     MonoidalCategoryStruct.whiskerLeft (C := TwistedGradedObject c C) X f =
       Monoidal.whiskerLeft X f :=
   rfl
 
-/-- Right whiskering in `TwistedGradedObject c C` is Mathlib's one for graded objects. -/
+/-- Right whiskering in {lean}`TwistedGradedObject c C` is Mathlib's one for graded objects. -/
 lemma whiskerRight_eq {X₁ X₂ : GradedObject I C} (f : X₁ ⟶ X₂) (Y : GradedObject I C) :
     MonoidalCategoryStruct.whiskerRight (C := TwistedGradedObject c C) f Y =
       Monoidal.whiskerRight f Y :=
   rfl
 
-/-- The unit object of `TwistedGradedObject c C` is Mathlib's unit of graded objects. -/
+/-- The unit object of {lean}`TwistedGradedObject c C` is Mathlib's unit of graded objects. -/
 lemma tensorUnit_eq : 𝟙_ (TwistedGradedObject c C) = (Monoidal.tensorUnit : GradedObject I C) :=
   rfl
 
-/-- The left unitor of `TwistedGradedObject c C` is Mathlib's left unitor of graded objects. -/
+/-- The left unitor of {lean}`TwistedGradedObject c C` is Mathlib's left unitor of graded objects.
+-/
 lemma leftUnitor_eq (X : GradedObject I C) :
     MonoidalCategoryStruct.leftUnitor (C := TwistedGradedObject c C) X = Monoidal.leftUnitor X :=
   rfl
 
-/-- The right unitor of `TwistedGradedObject c C` is Mathlib's right unitor of graded objects. -/
+/-- The right unitor of {lean}`TwistedGradedObject c C` is Mathlib's right unitor of graded objects.
+-/
 lemma rightUnitor_eq (X : GradedObject I C) :
     MonoidalCategoryStruct.rightUnitor (C := TwistedGradedObject c C) X = Monoidal.rightUnitor X :=
   rfl
 
-/-- The associator of `TwistedGradedObject c C` is the associator of graded objects twisted by
-`c`. -/
+/-- The associator of {lean}`TwistedGradedObject c C` is the associator of graded objects twisted by
+{lean}`c`. -/
 lemma associator_eq (X₁ X₂ X₃ : GradedObject I C) :
     MonoidalCategoryStruct.associator (C := TwistedGradedObject c C) X₁ X₂ X₃ =
       twistedAssociator c.ω X₁ X₂ X₃ :=
   rfl
 
-/-- The twisted associator acts on the summand `(X₁ i₁ ⊗ X₂ i₂) ⊗ X₃ i₃` of `(X₁ ⊗ X₂) ⊗ X₃` as
-`c.ω i₁ i₂ i₃` times the associator of `C`. -/
+/-- The twisted associator acts on the summand {lean}`(X₁ i₁ ⊗ X₂ i₂) ⊗ X₃ i₃` of
+$`(X_1 \otimes X_2) \otimes X_3` as {lean}`c.ω i₁ i₂ i₃` times the associator of {lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃'_associator_hom {X₁ X₂ X₃ : GradedObject I C} (i₁ i₂ i₃ j : I)
     (h : i₁ + i₂ + i₃ = j) :
@@ -577,8 +593,9 @@ lemma ιTensorObj₃'_associator_hom {X₁ X₂ X₃ : GradedObject I C} (i₁ i
       (c.ω i₁ i₂ i₃ : R) • ((α_ _ _ _).hom ≫ ιTensorObj₃ X₁ X₂ X₃ i₁ i₂ i₃ j h) :=
   ιTensorObj₃'_twistedAssociator_hom c.ω X₁ X₂ X₃ i₁ i₂ i₃ j h
 
-/-- The inverse of the twisted associator acts on the summand `X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` of
-`X₁ ⊗ (X₂ ⊗ X₃)` as `(c.ω i₁ i₂ i₃)⁻¹` times the inverse associator of `C`. -/
+/-- The inverse of the twisted associator acts on the summand {lean}`X₁ i₁ ⊗ X₂ i₂ ⊗ X₃ i₃` of
+$`X_1 \otimes (X_2 \otimes X_3)` as {lean}`(c.ω i₁ i₂ i₃)⁻¹` times the inverse associator of
+{lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma ιTensorObj₃_associator_inv {X₁ X₂ X₃ : GradedObject I C} (i₁ i₂ i₃ j : I)
     (h : i₁ + i₂ + i₃ = j) :

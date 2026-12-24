@@ -8,25 +8,26 @@ module
 public import Mathlib.CategoryTheory.EpiMono
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of split epimorphisms
 
 This file proves that a chosen section pulls back along an arbitrary morphism. If
-`s : S ⟶ X` is a section of `f : X ⟶ S` and `g : T ⟶ S`, its base change is the
-canonical morphism
+$`s : S \longrightarrow X` is a section of $`f : X \longrightarrow S` and
+$`g : T \longrightarrow S`, its base change is the canonical morphism
 
-```
-T ⟶ X ×[S] T
-```
+$$`T \longrightarrow X \times_S T`
 
-whose projections are `g ≫ s` and `𝟙 T`, that is, the section `pullbackSection` induced by the
-lift `g ≫ s` of `g` through `f`. The construction is packaged as
-`CategoryTheory.SplitEpi.pullback`; its projection formulas characterize it uniquely, and
-together with the original section it forms a pullback square
-(`CategoryTheory.SplitEpi.isPullback_pullback_section`). The file also records naturality in
-both the split epimorphism and the base-change morphism, and supplies the corresponding
-low-priority `IsSplitEpi` instance.
+whose projections are $`g \gg s` and $`\mathbb{1}_T`, that is, the section
+{name}`CategoryTheory.Limits.pullbackSection` induced by the lift $`g \gg s` of $`g` through $`f`.
+The construction is packaged as {forward}`CategoryTheory.SplitEpi.pullback`; its projection formulas
+characterize it uniquely, and together with the original section it forms a pullback square
+({forward}`CategoryTheory.SplitEpi.isPullback_pullback_section`). The file also records naturality
+in both the split epimorphism and the base-change morphism, and supplies the corresponding
+low-priority {name}`CategoryTheory.IsSplitEpi` instance.
 
 For a scheme over a field, a rational point is precisely such a chosen section of the
 structure morphism, so this construction is base change of rational points.
@@ -46,17 +47,17 @@ namespace SplitEpi
 
 variable {X S : C} {f : X ⟶ S}
 
-/-- Pull a chosen section of `f : X ⟶ S` back along `g : T ⟶ S`.
+/-- Pull a chosen section of $`f : X \longrightarrow S` back along $`g : T \longrightarrow S`.
 
-The resulting section of `pullback.snd f g` has first projection `g ≫ h.section_`
-and second projection the identity of `T`. -/
+The resulting section of {lean}`pullback.snd f g` has first projection {lean}`g ≫ h.section_`
+and second projection the identity of {lean}`T`. -/
 noncomputable def pullback (h : SplitEpi f) {T : C} (g : T ⟶ S) [HasPullback f g] :
     SplitEpi (Limits.pullback.snd f g) where
   section_ := pullbackSection f g (g ≫ h.section_) (by simp)
   id := pullbackSection_snd _ _ _ _
 
-/-- The section underlying `SplitEpi.pullback` is the section of `pullback.snd f g` induced by
-the lift `g ≫ h.section_` of `g` through `f`. -/
+/-- The section underlying {name}`SplitEpi.pullback` is the section of {lean}`pullback.snd f g`
+induced by the lift {lean}`g ≫ h.section_` of {lean}`g` through {lean}`f`. -/
 lemma pullback_section_def (h : SplitEpi f) {T : C} (g : T ⟶ S) [HasPullback f g] :
     (h.pullback g).section_ = pullbackSection f g (g ≫ h.section_) (by simp) :=
   (rfl)
@@ -69,7 +70,8 @@ lemma pullback_section_fst (h : SplitEpi f) {T : C} (g : T ⟶ S) [HasPullback f
   rw [pullback_section_def, pullbackSection_fst]
 
 /-- A pulled-back section is the base change of the original section: the square formed by
-`(h.pullback g).section_`, `g`, the first projection and `h.section_` is a pullback square. -/
+{lean}`(h.pullback g).section_`, {lean}`g`, the first projection and {lean}`h.section_` is a
+pullback square. -/
 lemma isPullback_pullback_section (h : SplitEpi f) {T : C} (g : T ⟶ S) [HasPullback f g] :
     IsPullback (h.pullback g).section_ g (Limits.pullback.fst f g) h.section_ :=
   -- Paste with the pullback square of `f` and `g`; both horizontal composites are identities.
@@ -85,9 +87,9 @@ lemma eq_pullback_section (h : SplitEpi f) {T : C} (g : T ⟶ S) [HasPullback f 
 
 /-- Pullback of chosen sections is natural in morphisms of split epimorphisms.
 
-Here `i : X ⟶ Y` lies over `S`, and `h.section_ ≫ i = h'.section_` says that it
-preserves the chosen sections. The induced map of pullbacks then preserves their
-pulled-back sections. -/
+Here $`i : X \longrightarrow Y` lies over {lean}`S`, and {lean}`h.section_ ≫ i = h'.section_` says
+that it preserves the chosen sections. The induced map of pullbacks then preserves their pulled-back
+sections. -/
 @[reassoc]
 lemma pullback_section_naturality {Y : C} {f' : Y ⟶ S} (h : SplitEpi f)
     (h' : SplitEpi f') (i : X ⟶ Y) (hi : f = i ≫ f')
@@ -99,8 +101,8 @@ lemma pullback_section_naturality {Y : C} {f' : Y ⟶ S} (h : SplitEpi f)
 
 /-- Pullback of a chosen section is natural in the base-change morphism.
 
-For `k : T' ⟶ T` over `S`, base change of the second factor along `k` carries the section over
-`T'` to the section over `T` precomposed with `k`. -/
+For $`k : T' \longrightarrow T` over {lean}`S`, base change of the second factor along {lean}`k`
+carries the section over {lean}`T'` to the section over {lean}`T` precomposed with {lean}`k`. -/
 @[reassoc]
 lemma pullback_section_comp_mapSnd (h : SplitEpi f) {T T' : C} (g : T ⟶ S) (g' : T' ⟶ S)
     (k : T' ⟶ T) (hk : k ≫ g = g') [HasPullback f g] [HasPullback f g'] :
@@ -115,7 +117,7 @@ end SplitEpi
 /-- A pullback of a split epimorphism is a split epimorphism.
 
 The low priority leaves more specialized instances, such as the diagonal pullback,
-in control when they apply. Use `SplitEpi.pullback` when the particular chosen
+in control when they apply. Use {name}`SplitEpi.pullback` when the particular chosen
 section matters. -/
 noncomputable instance (priority := 100) Limits.pullback.snd_isSplitEpi
     {X S T : C} (f : X ⟶ S) (g : T ⟶ S) [HasPullback f g] [IsSplitEpi f] :

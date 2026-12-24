@@ -6,60 +6,74 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.GrothendieckGroup.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Choice independence of the small presentation of `K₀`
+# Choice independence of the small presentation of $`K_0`
 
 A categorical Grothendieck group is a quotient of a free abelian group whose generators index the
-isomorphism classes of objects. `TauCeti.PresentedK0` takes those generators to be
-`TauCeti.ObjectCode C = Shrink (Skeleton C)`, but this is only one small type in bijection with
-the isomorphism classes: the skeleton of Mathlib's chosen small model `SmallModel C`, or the
-codes `ObjectCode C` formed in another universe, serve as well. This file shows that the choice
-does not matter, canonically.
+isomorphism classes of objects. {name}`TauCeti.PresentedK0` takes those generators to be
+{name}`TauCeti.ObjectCode` $`C` $`=` {name}`Shrink` ({name}`CategoryTheory.Skeleton` $`C`), but this
+is only one small type in bijection with the isomorphism classes: the skeleton of Mathlib's chosen
+small model {name}`CategoryTheory.SmallModel` $`C`, or the codes {name}`TauCeti.ObjectCode` $`C`
+formed in another universe, serve as well. This file shows that the choice does not matter,
+canonically.
 
-A *model* `m : TauCeti.IsoClassModel C I` of the isomorphism classes of `C` is a surjective map
-`m.code : C → I` under which two objects have the same code exactly when they are isomorphic.
-Relations are given at the level of objects, as a set `ρ` of integral combinations of objects,
-so that they make sense over every model at once, and `m.K0 ρ` is the free abelian group on `I`
-modulo the codes of the relations. Over two models `m` and `m'` the groups `m.K0 ρ` and
-`m'.K0 ρ` are related by a canonical isomorphism `TauCeti.IsoClassModel.K0.equiv m m' ρ`, the
-unique homomorphism sending the class of each object to its class. These isomorphisms satisfy
-the cocycle laws, and they commute with the maps induced by functors. The public group
-`TauCeti.PresentedK0` of the codes of `ρ` is identified with `m.K0 ρ` for every model `m` by
-`TauCeti.IsoClassModel.K0.presentedK0Equiv`, compatibly with these isomorphisms.
+A _model_ $`m` of type {forward}`TauCeti.IsoClassModel` $`C` $`I` of the isomorphism classes of $`C`
+is a surjective map {forward}`TauCeti.IsoClassModel.code` $`m : C \to I` under which two objects
+have the same code exactly when they are isomorphic. Relations are given at the level of objects, as
+a set $`\rho` of integral combinations of objects, so that they make sense over every model at once,
+and {forward}`TauCeti.IsoClassModel.K0` $`m` $`\rho` is the free abelian group on $`I` modulo the
+codes of the relations. Over two models $`m` and $`m'` the groups
+{forward}`TauCeti.IsoClassModel.K0` $`m` $`\rho` and {forward}`TauCeti.IsoClassModel.K0` $`m'`
+$`\rho` are related by a canonical isomorphism {forward}`TauCeti.IsoClassModel.K0.equiv` $`m` $`m'`
+$`\rho`, the unique homomorphism sending the class of each object to its class. These isomorphisms
+satisfy the cocycle laws, and they commute with the maps induced by functors. The public group
+{name}`TauCeti.PresentedK0` of the codes of $`\rho` is identified with
+{forward}`TauCeti.IsoClassModel.K0` $`m` $`\rho` for every model $`m` by
+{forward}`TauCeti.IsoClassModel.K0.presentedK0Equiv`, compatibly with these isomorphisms.
 
 ## Main definitions
 
-* `TauCeti.IsoClassModel C I`: a model of the isomorphism classes of objects of `C` in `I`, with
-  the instances `TauCeti.IsoClassModel.objectCode`, `TauCeti.IsoClassModel.skeleton` and
-  `TauCeti.IsoClassModel.smallModel`, and the transports `TauCeti.IsoClassModel.ofEquiv` and
-  `TauCeti.IsoClassModel.ofEquivalence`.
-* `TauCeti.IsoClassModel.equiv m m'`: the bijection between the index types of two models which
-  sends the code of an object to its code.
-* `TauCeti.IsoClassModel.K0 m ρ`: the Grothendieck group presented by the object-level relations
-  `ρ` over the model `m`, with its class map `TauCeti.IsoClassModel.K0.of`, its universal property
-  `TauCeti.IsoClassModel.K0.lift` and its functoriality `TauCeti.IsoClassModel.K0.map`.
-* `TauCeti.IsoClassModel.K0.equiv m m' ρ`: the canonical isomorphism `m.K0 ρ ≃+ m'.K0 ρ`.
-* `TauCeti.IsoClassModel.K0.presentedK0Equiv m h`: the canonical isomorphism from the public
-  presentation `TauCeti.PresentedK0 rels` to `m.K0 ρ`, given `h` saying that `rels` is the set of
-  codes of `ρ`. The split, exact and triangulated Grothendieck groups use it to present themselves
-  over every model.
+* {forward}`TauCeti.IsoClassModel` $`C` $`I`: a model of the isomorphism classes of objects of $`C`
+  in $`I`, with the instances {forward}`TauCeti.IsoClassModel.objectCode`,
+  {forward}`TauCeti.IsoClassModel.skeleton` and {forward}`TauCeti.IsoClassModel.smallModel`, and the
+  transports {forward}`TauCeti.IsoClassModel.ofEquiv` and
+  {forward}`TauCeti.IsoClassModel.ofEquivalence`.
+* {forward}`TauCeti.IsoClassModel.equiv` $`m` $`m'`: the bijection between the index types of two
+  models which sends the code of an object to its code.
+* {forward}`TauCeti.IsoClassModel.K0` $`m` $`\rho`: the Grothendieck group presented by the
+  object-level relations $`\rho` over the model $`m`, with its class map
+  {forward}`TauCeti.IsoClassModel.K0.of`, its universal property
+  {forward}`TauCeti.IsoClassModel.K0.lift` and its functoriality
+  {forward}`TauCeti.IsoClassModel.K0.map`.
+* {forward}`TauCeti.IsoClassModel.K0.equiv` $`m` $`m'` $`\rho`: the canonical additive group
+  isomorphism from {forward}`TauCeti.IsoClassModel.K0` $`m` $`\rho` to
+  {forward}`TauCeti.IsoClassModel.K0` $`m'` $`\rho`.
+* {forward}`TauCeti.IsoClassModel.K0.presentedK0Equiv` $`m` $`h`: the canonical isomorphism from the
+  public presentation {name}`TauCeti.PresentedK0` $`\mathrm{rels}` to
+  {forward}`TauCeti.IsoClassModel.K0` $`m` $`\rho`, given $`h` saying that $`\mathrm{rels}` is the
+  set of codes of $`\rho`. The split, exact and triangulated Grothendieck groups use it to present
+  themselves over every model.
 
 ## Main results
 
-* `TauCeti.IsoClassModel.K0.equiv_of` and `TauCeti.IsoClassModel.K0.equiv_unique`: the canonical
-  isomorphism preserves the class of every object, and is the only homomorphism doing so.
-* `TauCeti.IsoClassModel.K0.equiv_refl`, `TauCeti.IsoClassModel.K0.equiv_symm` and
-  `TauCeti.IsoClassModel.K0.equiv_trans`: the cocycle laws.
-* `TauCeti.IsoClassModel.K0.equiv_map`: naturality of the canonical isomorphisms with respect to
-  the maps induced by functors.
-* `TauCeti.IsoClassModel.K0.presentedK0Equiv_trans_equiv`: the identification with the public
-  presentation is compatible with the canonical isomorphisms.
+* {forward}`TauCeti.IsoClassModel.K0.equiv_of` and {forward}`TauCeti.IsoClassModel.K0.equiv_unique`:
+  the canonical isomorphism preserves the class of every object, and is the only homomorphism doing
+  so.
+* {forward}`TauCeti.IsoClassModel.K0.equiv_refl`, {forward}`TauCeti.IsoClassModel.K0.equiv_symm` and
+  {forward}`TauCeti.IsoClassModel.K0.equiv_trans`: the cocycle laws.
+* {forward}`TauCeti.IsoClassModel.K0.equiv_map`: naturality of the canonical isomorphisms with
+  respect to the maps induced by functors.
+* {forward}`TauCeti.IsoClassModel.K0.presentedK0Equiv_trans_equiv`: the identification with the
+  public presentation is compatible with the canonical isomorphisms.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 6,
-  where `K₀` of an essentially small category is presented on a set of representatives of the
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 6,
+  where $`K_0` of an essentially small category is presented on a set of representatives of the
   isomorphism classes, and the universal property of an additive invariant removes the
   dependence on that set.
 -/
@@ -72,14 +86,14 @@ open CategoryTheory
 
 universe w w' w'' v v' v'' u u' u''
 
-/-- A model of the isomorphism classes of objects of `C` in a type `I`: a surjective map from the
-objects of `C` to `I` under which two objects have the same image exactly when they are
-isomorphic. -/
+/-- A model of the isomorphism classes of objects of {lean}`C` in a type {lean}`I`: a surjective map
+from the objects of {lean}`C` to {lean}`I` under which two objects have the same image exactly when
+they are isomorphic. -/
 @[ext]
 structure IsoClassModel (C : Type u) [Category.{v} C] (I : Type w) where
-  /-- The element of `I` coding the isomorphism class of an object. -/
+  /-- The element of {lean}`I` coding the isomorphism class of an object. -/
   code : C → I
-  /-- Every element of `I` codes some object. -/
+  /-- Every element of {lean}`I` codes some object. -/
   code_surjective : Function.Surjective code
   /-- Two objects have the same code exactly when they are isomorphic. -/
   code_eq_code_iff {X Y : C} : code X = code Y ↔ Nonempty (X ≅ Y)
@@ -94,14 +108,14 @@ lemma code_congr (m : IsoClassModel C I) {X Y : C} (e : X ≅ Y) : m.code X = m.
 section Instances
 
 variable (C) in
-/-- The isomorphism classes of `C` modelled by the objects of its skeleton. -/
+/-- The isomorphism classes of {lean}`C` modelled by the objects of its skeleton. -/
 def skeleton : IsoClassModel C (Skeleton C) where
   code := toSkeleton
   code_surjective x := ⟨(fromSkeleton C).obj x, toSkeleton_fromSkeleton_obj x⟩
   code_eq_code_iff := toSkeleton_eq_toSkeleton_iff
 
 variable (C) in
-/-- The model underlying `TauCeti.PresentedK0`: the codes `TauCeti.ObjectCode C`. -/
+/-- The model underlying {name}`TauCeti.PresentedK0`: the codes {lean}`TauCeti.ObjectCode C`. -/
 noncomputable def objectCode [EssentiallySmall.{w} C] : IsoClassModel C (ObjectCode.{w} C) where
   code := TauCeti.objectCode
   code_surjective := objectCode_surjective
@@ -113,7 +127,8 @@ def ofEquiv (m : IsoClassModel C I) (e : I ≃ J) : IsoClassModel C J where
   code_surjective := e.surjective.comp m.code_surjective
   code_eq_code_iff := e.apply_eq_iff_eq.trans m.code_eq_code_iff
 
-/-- A model of the isomorphism classes of `D` pulled back along an equivalence `C ≌ D`. -/
+/-- A model of the isomorphism classes of {lean}`D` pulled back along an equivalence {lean}`C ≌ D`.
+-/
 def ofEquivalence {D : Type u'} [Category.{v'} D] (m : IsoClassModel D I) (e : C ≌ D) :
     IsoClassModel C I where
   code X := m.code (e.functor.obj X)
@@ -124,8 +139,8 @@ def ofEquivalence {D : Type u'} [Category.{v'} D] (m : IsoClassModel D I) (e : C
     ⟨fun ⟨f⟩ => ⟨e.functor.preimageIso f⟩, fun ⟨f⟩ => ⟨e.functor.mapIso f⟩⟩
 
 variable (C) in
-/-- The isomorphism classes of `C` modelled by the skeleton of Mathlib's chosen small model
-`SmallModel C`. -/
+/-- The isomorphism classes of {lean}`C` modelled by the skeleton of Mathlib's chosen small model
+{lean}`SmallModel C`. -/
 noncomputable def smallModel [EssentiallySmall.{w} C] :
     IsoClassModel C (Skeleton (SmallModel.{w} C)) :=
   (skeleton (SmallModel.{w} C)).ofEquivalence (equivSmallModel C)
@@ -154,8 +169,8 @@ private lemma code_surjInv_code (X : C) :
     m'.code (Function.surjInv m.code_surjective (m.code X)) = m'.code X :=
   m'.code_eq_code_iff.2 (m.code_eq_code_iff.1 (Function.surjInv_eq m.code_surjective _))
 
-/-- The bijection between the index types of two models of the isomorphism classes of `C` which
-sends the code of an object in the first model to its code in the second. -/
+/-- The bijection between the index types of two models of the isomorphism classes of {lean}`C`
+which sends the code of an object in the first model to its code in the second. -/
 noncomputable def equiv : I ≃ J where
   toFun i := m'.code (Function.surjInv m.code_surjective i)
   invFun j := m.code (Function.surjInv m'.code_surjective j)
@@ -194,8 +209,9 @@ section K0
 
 variable (m : IsoClassModel C I)
 
-/-- The Grothendieck group presented by the object-level relations `ρ` over the model `m`: the
-free abelian group on `I` modulo the subgroup generated by the codes of the relations. -/
+/-- The Grothendieck group presented by the object-level relations {lean}`ρ` over the model
+{lean}`m`: the free abelian group on {lean}`I` modulo the subgroup generated by the codes of the
+relations. -/
 def K0 (ρ : Set (FreeAddCommGroup C)) : Type w :=
   FreeAddCommGroup I ⧸ AddSubgroup.closure (FreeAddCommGroup.map m.code '' ρ)
 
@@ -207,7 +223,7 @@ namespace K0
 
 variable {m} {ρ : Set (FreeAddCommGroup C)}
 
-/-- The quotient map presenting `TauCeti.IsoClassModel.K0 m ρ`. -/
+/-- The quotient map presenting {lean}`TauCeti.IsoClassModel.K0 m ρ`. -/
 def mk : FreeAddCommGroup I →+ m.K0 ρ :=
   QuotientAddGroup.mk' _
 
@@ -218,7 +234,7 @@ lemma mk_eq_zero_iff (r : FreeAddCommGroup I) :
     (mk r : m.K0 ρ) = 0 ↔ r ∈ AddSubgroup.closure (FreeAddCommGroup.map m.code '' ρ) :=
   QuotientAddGroup.eq_zero_iff r
 
-/-- The class of an object of `C`. -/
+/-- The class of an object of {lean}`C`. -/
 noncomputable def of (X : C) : m.K0 ρ :=
   mk (FreeAddCommGroup.of (m.code X))
 
@@ -235,7 +251,7 @@ lemma mk_map_code (r : FreeAddCommGroup C) :
   rw [← AddMonoidHom.comp_apply]
   exact DFunLike.congr_fun (FreeAddCommGroup.lift_ext _ _ fun X => by simp) r
 
-/-- The class map satisfies every relation in the subgroup generated by `ρ`. -/
+/-- The class map satisfies every relation in the subgroup generated by {lean}`ρ`. -/
 lemma lift_of_eq_zero {r : FreeAddCommGroup C} (hr : r ∈ AddSubgroup.closure ρ) :
     FreeAddCommGroup.lift (of : C → m.K0 ρ) r = 0 := by
   rw [← mk_map_code, mk_eq_zero_iff, ← AddMonoidHom.map_closure]
@@ -254,7 +270,7 @@ theorem closure_range_of : AddSubgroup.closure (Set.range (of : C → m.K0 ρ)) 
   | neg a ha => rw [map_neg]; exact neg_mem ha
   | add a b ha hb => rw [map_add]; exact add_mem ha hb
 
-/-- Two homomorphisms out of `m.K0 ρ` agreeing on the classes of objects are equal. -/
+/-- Two homomorphisms out of {lean}`m.K0 ρ` agreeing on the classes of objects are equal. -/
 @[ext]
 theorem hom_ext {G : Type*} [AddMonoid G] {f g : m.K0 ρ →+ G}
     (h : ∀ X : C, f (of X) = g (of X)) : f = g :=
@@ -265,7 +281,7 @@ section Lift
 variable {G : Type*} [AddCommGroup G]
 
 /-- The universal property: an isomorphism-invariant function on objects whose additive
-extension annihilates every relation induces a homomorphism out of `m.K0 ρ`. -/
+extension annihilates every relation induces a homomorphism out of {lean}`m.K0 ρ`. -/
 noncomputable def lift (f : C → G) (hf : ∀ ⦃X Y : C⦄, (X ≅ Y) → f X = f Y)
     (hρ : ∀ r ∈ ρ, FreeAddCommGroup.lift f r = 0) : m.K0 ρ →+ G :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift (f ∘ Function.surjInv m.code_surjective)) (by
@@ -301,8 +317,8 @@ variable {D : Type u'} [Category.{v'} D] {E : Type u''} [Category.{v''} E]
   {σ : Set (FreeAddCommGroup D)} {τ : Set (FreeAddCommGroup E)}
 
 variable (m) in
-/-- Functoriality: a functor carrying every relation of `ρ` into the subgroup generated by `σ`
-induces a homomorphism between the presented Grothendieck groups, over any two models. -/
+/-- Functoriality: a functor carrying every relation of {lean}`ρ` into the subgroup generated by
+{lean}`σ` induces a homomorphism between the presented Grothendieck groups, over any two models. -/
 noncomputable def map (n : IsoClassModel D J) (F : C ⥤ D)
     (h : ∀ r ∈ ρ, FreeAddCommGroup.map F.obj r ∈ AddSubgroup.closure σ) :
     m.K0 ρ →+ n.K0 σ :=
@@ -316,8 +332,8 @@ lemma map_of (n : IsoClassModel D J) (F : C ⥤ D)
     map m n F h (of X) = of (F.obj X) :=
   lift_of _ _ _ X
 
-/-- A composite functor carries `ρ` into the subgroup generated by `τ` when each of its factors
-carries its relations into the next generated subgroup. -/
+/-- A composite functor carries {lean}`ρ` into the subgroup generated by {lean}`τ` when each of its
+factors carries its relations into the next generated subgroup. -/
 lemma map_comp_mem_closure (F : C ⥤ D) (G : D ⥤ E)
     (hF : ∀ r ∈ ρ, FreeAddCommGroup.map F.obj r ∈ AddSubgroup.closure σ)
     (hG : ∀ r ∈ σ, FreeAddCommGroup.map G.obj r ∈ AddSubgroup.closure τ) :
@@ -344,9 +360,10 @@ private lemma map_id_mem_closure :
     ∀ r ∈ ρ, FreeAddCommGroup.map (𝟭 C).obj r ∈ AddSubgroup.closure ρ := fun r hr =>
   (FreeAddCommGroup.map_id_apply r).symm ▸ AddSubgroup.subset_closure hr
 
-/-- The canonical isomorphism between the Grothendieck groups presented by the same relations
-over two models of the isomorphism classes of `C`. It sends the class of every object to its
-class; see `TauCeti.IsoClassModel.K0.equiv_of` and `TauCeti.IsoClassModel.K0.equiv_unique`. -/
+/-- The canonical isomorphism between the Grothendieck groups presented by the same relations over
+two models of the isomorphism classes of {lean}`C`. It sends the class of every object to its class;
+see {forward}`TauCeti.IsoClassModel.K0.equiv_of` and
+{forward}`TauCeti.IsoClassModel.K0.equiv_unique`. -/
 noncomputable def equiv (m : IsoClassModel C I) (m' : IsoClassModel C J)
     (ρ : Set (FreeAddCommGroup C)) : m.K0 ρ ≃+ m'.K0 ρ :=
   (map m m' (𝟭 C) map_id_mem_closure).toAddEquiv (map m' m (𝟭 C) map_id_mem_closure)
@@ -413,9 +430,9 @@ private lemma lift_presentedK0Of (r : FreeAddCommGroup C) :
       PresentedK0.mk_freeOf, FreeAddCommGroup.lift_apply_of]) r
 
 variable (m) in
-/-- The public presentation `TauCeti.PresentedK0 rels` is canonically isomorphic to the
-presentation of the object-level relations `ρ` over any model `m`, when `rels` consists of the
-codes of `ρ`. The isomorphism preserves the class of every object. -/
+/-- The public presentation {lean}`TauCeti.PresentedK0 rels` is canonically isomorphic to the
+presentation of the object-level relations {lean}`ρ` over any model {lean}`m`, when {lean}`rels`
+consists of the codes of {lean}`ρ`. The isomorphism preserves the class of every object. -/
 noncomputable def presentedK0Equiv (h : FreeAddCommGroup.map TauCeti.objectCode '' ρ = rels) :
     PresentedK0 rels ≃+ m.K0 ρ :=
   AddMonoidHom.toAddEquiv

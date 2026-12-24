@@ -10,18 +10,20 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
 
+set_option doc.verso true
+
 /-!
 # State spaces from outgoing tests
 
-Fix an object `U` of an `R`-linear category and a linear evaluation of its endomorphisms.
-A filling of `X` is a morphism `U ⟶ X`; an outgoing test is a morphism `X ⟶ U`.
-The state space is the quotient of fillings by those whose composite with every test
-has evaluation zero. Postcomposition induces a linear functor to modules.
+Fix an object $`U` of an $`R`-linear category and a linear evaluation of its endomorphisms. A
+filling of $`X` is a morphism $`U \longrightarrow X`; an outgoing test is a morphism
+$`X \longrightarrow U`. The state space is the quotient of fillings by those whose composite with
+every test has evaluation zero. Postcomposition induces a linear functor to modules.
 
 The descended pairing separates states, but need not be perfect. No finiteness,
 nondegeneracy or scalar-extension assumption is used. The morphisms acting as zero on
 states form a two-sided ideal, characterized by tests before and after the morphism.
-If evaluation is multiplicative and normalized, the state space of `U` is `R`.
+If evaluation is multiplicative and normalized, the state space of $`U` is $`R`.
 The distinguished object can in particular be the tensor unit of a linear monoidal category;
 the construction here only uses its ordinary linear category.
 
@@ -30,7 +32,7 @@ the construction here only uses its ordinary linear category.
 * C. Blanchet, N. Habegger, G. Masbaum and P. Vogel, *Topological quantum field theories
   derived from the Kauffman bracket*, Topology 34 (1995), 883–927, Proposition 1.1
   and the universal construction, p. 886.
-* H. Goertz, L. Marino and P. Wedrich, *Monoidal 2-categories from foam evaluation*,
+* H. Goertz, L. Marino and P. Wedrich, _Monoidal 2-categories from foam evaluation_,
   arXiv:2602.11120v1, Lemmas 3.18–3.19.
 -/
 
@@ -195,7 +197,7 @@ variable (hmul : ∀ a b : U ⟶ U, ev (a ≫ b) = ev a * ev b) (hone : ev (𝟙
 
 include hmul
 
-/-- For a multiplicative evaluation, the radical at `U` is its kernel. -/
+/-- For a multiplicative evaluation, the radical at {lean}`U` is its kernel. -/
 theorem radical_unit : radical U ev U = LinearMap.ker ev := by
   ext a
   rw [mem_radical_iff, LinearMap.mem_ker]

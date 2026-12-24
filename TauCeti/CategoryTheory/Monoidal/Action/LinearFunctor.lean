@@ -7,35 +7,51 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Monoidal.Action.LinearFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition, natural transformations and equivalences of left-linear functors
 
-Let a monoidal category `C` act on the left on categories `D`, `D'`, `D''`. Mathlib's
-`Functor.LaxLeftLinear`, `Functor.OplaxLeftLinear` and `Functor.LeftLinear` equip a functor with
-lineators `μₗ F c d : c ⊙ₗ F.obj d ⟶ F.obj (c ⊙ₗ d)` and `δₗ F c d` in the other direction. For a
-group `G`, a left-linear functor between categories with an action of `Discrete G` is a
-`G`-equivariant functor, with commutation isomorphisms satisfying the unit and product
-diagrams. This file develops the structure these functors form:
+Let a monoidal category $`C` act on the left on categories $`D`, $`D'`, $`D''`. Mathlib's
+{name (full := CategoryTheory.Functor.LaxLeftLinear)}`Functor.LaxLeftLinear`,
+{name (full := CategoryTheory.Functor.OplaxLeftLinear)}`Functor.OplaxLeftLinear` and
+{name (full := CategoryTheory.Functor.LeftLinear)}`Functor.LeftLinear` equip a functor with
+lineators $`\mu_l(F, c, d) : c \odot_l F(d) \longrightarrow F(c \odot_l d)` and $`\delta_l F c d` in
+the other direction. For a group $`G`, a left-linear functor between categories with an action of
+{forward_lean (ns := CategoryTheory.Functor.OplaxLeftLinear)}`Discrete G` is a $`G`-equivariant
+functor, with commutation isomorphisms satisfying the unit and product diagrams. This file develops
+the structure these functors form:
 
-* the identity functor is (lax, oplax) left-linear with identity lineators, and composites of
-  (lax, oplax) left-linear functors are (lax, oplax) left-linear (`Functor.LaxLeftLinear.comp`,
-  `Functor.OplaxLeftLinear.comp`, `Functor.LeftLinear.comp`);
-* `Functor.LeftLinear.ofLaxLeftLinear`: a lax left-linear functor with invertible lineators is
-  left-linear;
-* `NatTrans.IsLeftLinear`: a natural transformation between lax left-linear functors is
-  left-linear (equivariant) when it commutes with the lineators. These are closed under
-  identities, vertical and horizontal composition, whiskering and inverses, and the unitors and
-  associators of functor composition are left-linear. Between left-linear functors, it is
-  equivalent to commute with the oplax lineators (`app_comp_δₗ`, `of_app_comp_δₗ`);
-* `Adjunction.rightAdjointLaxLeftLinear`: the right adjoint of an oplax left-linear functor is lax
-  left-linear; when the left adjoint is left-linear, the unit and counit are left-linear;
-* `Equivalence.inverseLeftLinear`: the inverse of a left-linear equivalence is left-linear, and
-  the unit and counit of the equivalence are then left-linear, so that an equivalence whose
-  functor is equivariant is an equivalence of categories with an action.
+* the identity functor is (lax, oplax) left-linear with identity lineators, and composites of (lax,
+  oplax) left-linear functors are (lax, oplax) left-linear
+  ({forward (full := CategoryTheory.Functor.LaxLeftLinear.comp)}`Functor.LaxLeftLinear.comp`,
+  {forward (full := CategoryTheory.Functor.OplaxLeftLinear.comp)}`Functor.OplaxLeftLinear.comp`,
+  {forward (full := CategoryTheory.Functor.LeftLinear.comp)}`Functor.LeftLinear.comp`);
+* {forward (full := CategoryTheory.Functor.LeftLinear.ofLaxLeftLinear)}`Functor.LeftLinear.ofLaxLeftLinear`:
+  a lax left-linear functor with invertible lineators is left-linear;
+* {forward (full := CategoryTheory.NatTrans.IsLeftLinear)}`NatTrans.IsLeftLinear`: a natural
+  transformation between lax left-linear functors is left-linear (equivariant) when it commutes with
+  the lineators. These are closed under identities, vertical and horizontal composition, whiskering
+  and inverses, and the unitors and associators of functor composition are left-linear. Between
+  left-linear functors, it is equivalent to commute with the oplax lineators
+  ({forward (full := CategoryTheory.NatTrans.IsLeftLinear.app_comp_δₗ)}`app_comp_δₗ`,
+  {forward (full := CategoryTheory.NatTrans.IsLeftLinear.of_app_comp_δₗ)}`of_app_comp_δₗ`);
+* {forward (full := CategoryTheory.Adjunction.rightAdjointLaxLeftLinear)}`Adjunction.rightAdjointLaxLeftLinear`:
+  the right adjoint of an oplax left-linear functor is lax left-linear; when the left adjoint is
+  left-linear, the unit and counit are left-linear;
+* {forward (full := CategoryTheory.Equivalence.inverseLeftLinear)}`Equivalence.inverseLeftLinear`:
+  the inverse of a left-linear equivalence is left-linear, and the unit and counit of the
+  equivalence are then left-linear, so that an equivalence whose functor is equivariant is an
+  equivalence of categories with an action.
 
-The constructions follow their monoidal counterparts in Mathlib: `Functor.LaxMonoidal.comp`,
-`NatTrans.IsMonoidal`, `Adjunction.rightAdjointLaxMonoidal` and `Equivalence.inverseMonoidal`.
+The constructions follow their monoidal counterparts in Mathlib:
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Functor")}`CategoryTheory.Functor.LaxMonoidal.comp`,
+{name (scope := "Mathlib.CategoryTheory.Monoidal.NaturalTransformation")}`CategoryTheory.NatTrans.IsMonoidal`,
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Functor")}`CategoryTheory.Adjunction.rightAdjointLaxMonoidal`
+and
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Functor")}`CategoryTheory.Equivalence.inverseMonoidal`.
 -/
 
 public section
@@ -59,8 +75,8 @@ instance id : (𝟭 D).LaxLeftLinear C where
 
 variable (F : D ⥤ D') (G : D' ⥤ D'') [F.LaxLeftLinear C] [G.LaxLeftLinear C]
 
-/-- The composite of lax left-linear functors is lax left-linear: the lineator of `F ⋙ G` at
-`c` and `d` is `μₗ G c (F.obj d) ≫ G.map (μₗ F c d)`. -/
+/-- The composite of lax left-linear functors is lax left-linear: the lineator of {lean}`F ⋙ G` at
+$`c` and $`d` is {lean}`fun (c : C) (d : D) => μₗ G c (F.obj d) ≫ G.map (μₗ F c d)`. -/
 @[simps]
 instance comp : (F ⋙ G).LaxLeftLinear C where
   μₗ c d := μₗ G c (F.obj d) ≫ G.map (μₗ F c d)
@@ -81,8 +97,8 @@ instance id : (𝟭 D).OplaxLeftLinear C where
 
 variable (F : D ⥤ D') (G : D' ⥤ D'') [F.OplaxLeftLinear C] [G.OplaxLeftLinear C]
 
-/-- The composite of oplax left-linear functors is oplax left-linear: the lineator of `F ⋙ G`
-at `c` and `d` is `G.map (δₗ F c d) ≫ δₗ G c (F.obj d)`. -/
+/-- The composite of oplax left-linear functors is oplax left-linear: the lineator of {lean}`F ⋙ G`
+at $`c` and $`d` is {lean}`fun (c : C) (d : D) => G.map (δₗ F c d) ≫ δₗ G c (F.obj d)`. -/
 @[simps]
 instance comp : (F ⋙ G).OplaxLeftLinear C where
   δₗ c d := G.map (δₗ F c d) ≫ δₗ G c (F.obj d)
@@ -104,7 +120,7 @@ instance id : (𝟭 D).LeftLinear C where
   μₗ_comp_δₗ _ _ := Category.id_comp _
   δₗ_comp_μₗ _ _ := Category.id_comp _
 
-/-- A lax left-linear functor whose lineators `μₗ F c d` are isomorphisms is left-linear, with
+/-- A lax left-linear functor whose lineators $`\mu_l F c d` are isomorphisms is left-linear, with
 oplax lineators their inverses. -/
 @[instance_reducible]
 noncomputable def ofLaxLeftLinear (F : D ⥤ D') [F.LaxLeftLinear C]
@@ -128,7 +144,8 @@ lemma ofLaxLeftLinear_μₗ (F : D ⥤ D') [F.LaxLeftLinear C]
     @LaxLeftLinear.μₗ _ _ _ _ F C _ _ _ _
       (ofLaxLeftLinear (C := C) F).toLaxLeftLinear c d = μₗ F c d := by rfl
 
-/-- The oplax lineators of `LeftLinear.ofLaxLeftLinear F` are the inverses of the lax ones. -/
+/-- The oplax lineators of {lean}`LeftLinear.ofLaxLeftLinear (C := C) F` are the inverses of the lax
+ones. -/
 lemma ofLaxLeftLinear_δₗ (F : D ⥤ D') [F.LaxLeftLinear C] [∀ (c : C) (d : D), IsIso (μₗ F c d)]
     (c : C) (d : D) :
     letI := ofLaxLeftLinear (C := C) F
@@ -140,7 +157,7 @@ section comp
 variable (F : D ⥤ D') (G : D' ⥤ D'') [F.LeftLinear C] [G.LeftLinear C]
 
 /-- The composite of left-linear functors is left-linear, with the lineators of
-`LaxLeftLinear.comp` and `OplaxLeftLinear.comp`. -/
+{name}`LaxLeftLinear.comp` and {name}`OplaxLeftLinear.comp`. -/
 instance comp : (F ⋙ G).LeftLinear C where
   μₗ_comp_δₗ c d := by simp [← G.map_comp_assoc]
   δₗ_comp_μₗ c d := by simp [← G.map_comp]
@@ -157,9 +174,9 @@ open MonoidalCategory MonoidalLeftAction Functor.LaxLeftLinear Functor.OplaxLeft
 
 variable {D : Type*} [Category* D] {D' : Type*} [Category* D']
 
-/-- A natural transformation `τ : F₁ ⟶ F₂` between lax left-linear functors is left-linear
-(equivariant) if it commutes with the lineators:
-`μₗ F₁ c d ≫ τ.app (c ⊙ₗ d) = c ⊴ₗ τ.app d ≫ μₗ F₂ c d`. -/
+/-- A natural transformation $`\tau : F_1 \longrightarrow F_2` between lax left-linear functors is
+left-linear (equivariant) if it commutes with the lineators:
+{lean}`∀ (c : C) (d : D), μₗ F₁ c d ≫ τ.app (c ⊙ₗ d) = c ⊴ₗ τ.app d ≫ μₗ F₂ c d`. -/
 class IsLeftLinear {F₁ F₂ : D ⥤ D'} (τ : F₁ ⟶ F₂) (C : Type*) [Category* C]
     [MonoidalCategory C] [MonoidalLeftAction C D] [MonoidalLeftAction C D']
     [F₁.LaxLeftLinear C] [F₂.LaxLeftLinear C] : Prop where
@@ -184,7 +201,7 @@ instance comp (τ' : F₂ ⟶ F₃) [IsLeftLinear τ C] [IsLeftLinear τ' C] :
   μₗ_comp_app c d := by simp
 
 /-- The horizontal composite of left-linear natural transformations is left-linear, for the
-left-linear structures of `Functor.LaxLeftLinear.comp`. -/
+left-linear structures of {name}`Functor.LaxLeftLinear.comp`. -/
 instance hcomp {G₁ G₂ : D' ⥤ D''} [G₁.LaxLeftLinear C] [G₂.LaxLeftLinear C] (τ' : G₁ ⟶ G₂)
     [IsLeftLinear τ C] [IsLeftLinear τ' C] : IsLeftLinear (τ ◫ τ') C where
   μₗ_comp_app c d := by simp [← Functor.map_comp]
@@ -208,7 +225,7 @@ instance {D''' : Type*} [Category* D'''] [MonoidalLeftAction C D'''] (F : D ⥤ 
     IsLeftLinear (Functor.associator F G H).hom C where
 
 /-- For left-linear functors, a left-linear natural transformation also commutes with the oplax
-lineators `δₗ`. -/
+lineators {name}`δₗ`. -/
 @[reassoc]
 lemma app_comp_δₗ {F₁ F₂ : D ⥤ D'} [F₁.LeftLinear C] [F₂.LeftLinear C] (τ : F₁ ⟶ F₂)
     [IsLeftLinear τ C] (c : C) (d : D) :
@@ -217,7 +234,7 @@ lemma app_comp_δₗ {F₁ F₂ : D ⥤ D'} [F₁.LeftLinear C] [F₂.LeftLinear
   simp
 
 /-- For left-linear functors, a natural transformation that commutes with the oplax lineators
-`δₗ` is left-linear. -/
+{name}`δₗ` is left-linear. -/
 lemma of_app_comp_δₗ {F₁ F₂ : D ⥤ D'} [F₁.LeftLinear C] [F₂.LeftLinear C] (τ : F₁ ⟶ F₂)
     (h : ∀ (c : C) (d : D), τ.app (c ⊙ₗ d) ≫ δₗ F₂ c d = δₗ F₁ c d ≫ c ⊴ₗ τ.app d) :
     IsLeftLinear τ C where
@@ -258,8 +275,9 @@ variable {C : Type*} [Category* C] [MonoidalCategory C]
 
 variable (C) in
 /-- The right adjoint of an oplax left-linear functor is lax left-linear: the lineator
-`μₗ G c d : c ⊙ₗ G.obj d ⟶ G.obj (c ⊙ₗ d)` is the adjoint of
-`δₗ F c (G.obj d) ≫ c ⊴ₗ adj.counit.app d : F.obj (c ⊙ₗ G.obj d) ⟶ c ⊙ₗ d`. -/
+$`\mu_l(G, c, d) : c \odot_l G(d) \longrightarrow G(c \odot_l d)` is the adjoint of
+{lean}`fun (c : C) (d : D') => (δₗ F c (G.obj d) ≫ c ⊴ₗ adj.counit.app d : F.obj (c ⊙ₗ G.obj d) ⟶ c ⊙ₗ d)`.
+-/
 @[instance_reducible]
 def rightAdjointLaxLeftLinear [F.OplaxLeftLinear C] : G.LaxLeftLinear C where
   μₗ c d := adj.homEquiv _ _ (δₗ F c (G.obj d) ≫ c ⊴ₗ adj.counit.app d)
@@ -272,7 +290,7 @@ def rightAdjointLaxLeftLinear [F.OplaxLeftLinear C] : G.LaxLeftLinear C where
   μₗ_unitality d := (adj.homEquiv _ _).symm.injective (by
     simp [homEquiv_unit, homEquiv_counit])
 
-/-- The lax lineators of `adj.rightAdjointLaxLeftLinear C`. -/
+/-- The lax lineators of {lean}`adj.rightAdjointLaxLeftLinear C`. -/
 lemma rightAdjointLaxLeftLinear_μₗ [F.OplaxLeftLinear C] (c : C) (d : D') :
     letI := adj.rightAdjointLaxLeftLinear C
     μₗ G c d = adj.homEquiv _ _ (δₗ F c (G.obj d) ≫ c ⊴ₗ adj.counit.app d) := by
@@ -280,8 +298,9 @@ lemma rightAdjointLaxLeftLinear_μₗ [F.OplaxLeftLinear C] (c : C) (d : D') :
 
 variable (C)
 
-/-- If `F` is left-linear and `G` carries the lax left-linear structure of
-`adj.rightAdjointLaxLeftLinear C`, the unit `𝟭 D ⟶ F ⋙ G` of the adjunction is left-linear. -/
+/-- If {lean}`F` is left-linear and {lean}`G` carries the lax left-linear structure of
+{lean}`adj.rightAdjointLaxLeftLinear C`, the unit {lean}`𝟭 D ⟶ F ⋙ G` of the adjunction is
+left-linear. -/
 theorem isLeftLinear_unit [F.LeftLinear C] :
     letI := adj.rightAdjointLaxLeftLinear C
     NatTrans.IsLeftLinear adj.unit C := by
@@ -290,8 +309,8 @@ theorem isLeftLinear_unit [F.LeftLinear C] :
   simp [rightAdjointLaxLeftLinear_μₗ, homEquiv_unit, homEquiv_counit,
     ← actionHomRight_comp_assoc, -actionHomRight_comp]
 
-/-- If `F` is left-linear and `G` carries the lax left-linear structure of
-`adj.rightAdjointLaxLeftLinear C`, the counit `G ⋙ F ⟶ 𝟭 D'` of the adjunction is
+/-- If {lean}`F` is left-linear and {lean}`G` carries the lax left-linear structure of
+{lean}`adj.rightAdjointLaxLeftLinear C`, the counit {lean}`G ⋙ F ⟶ 𝟭 D'` of the adjunction is
 left-linear. -/
 theorem isLeftLinear_counit [F.LeftLinear C] :
     letI := adj.rightAdjointLaxLeftLinear C
@@ -310,8 +329,8 @@ variable {C : Type*} [Category* C] [MonoidalCategory C]
   {D' : Type*} [Category* D'] [MonoidalLeftAction C D']
 
 variable (C) in
-/-- If the functor of an equivalence `e` is left-linear, so is its inverse, with lax lineators
-those of `e.toAdjunction.rightAdjointLaxLeftLinear C`. -/
+/-- If the functor of an equivalence {lean}`e` is left-linear, so is its inverse, with lax lineators
+those of {lean}`e.toAdjunction.rightAdjointLaxLeftLinear C`. -/
 @[instance_reducible]
 noncomputable def inverseLeftLinear (e : D ≌ D') [e.functor.LeftLinear C] :
     e.inverse.LeftLinear C :=
@@ -324,15 +343,16 @@ noncomputable def inverseLeftLinear (e : D ≌ D') [e.functor.LeftLinear C] :
 
 variable (e : D ≌ D') [e.functor.LeftLinear C]
 
-/-- The lax lineators of `e.inverseLeftLinear C`: `μₗ e.inverse c d` is the adjoint of
-`δₗ e.functor c (e.inverse.obj d) ≫ c ⊴ₗ e.counit.app d`. -/
+/-- The lax lineators of {lean}`e.inverseLeftLinear C`:
+{lean}`letI := e.inverseLeftLinear C; μₗ e.inverse c d` is the adjoint of
+{lean}`δₗ e.functor c (e.inverse.obj d) ≫ c ⊴ₗ e.counit.app d`. -/
 lemma inverseLeftLinear_μₗ (c : C) (d : D') :
     letI := e.inverseLeftLinear C
     μₗ e.inverse c d = e.unit.app (c ⊙ₗ e.inverse.obj d) ≫
       e.inverse.map (δₗ e.functor c (e.inverse.obj d) ≫ c ⊴ₗ e.counit.app d) := by
   rfl
 
-/-- The oplax lineators of `e.inverseLeftLinear C` are the inverses of its lax lineators. -/
+/-- The oplax lineators of {lean}`e.inverseLeftLinear C` are the inverses of its lax lineators. -/
 lemma inverseLeftLinear_δₗ (c : C) (d : D') :
     letI := e.inverseLeftLinear C
     δₗ e.inverse c d = CategoryTheory.inv (μₗ e.inverse c d) := by
@@ -340,15 +360,15 @@ lemma inverseLeftLinear_δₗ (c : C) (d : D') :
 
 variable (C)
 
-/-- For the left-linear structure `e.inverseLeftLinear C` on the inverse, the unit
-`𝟭 D ⟶ e.functor ⋙ e.inverse` of the equivalence is left-linear. -/
+/-- For the left-linear structure {lean}`e.inverseLeftLinear C` on the inverse, the unit
+{lean}`𝟭 D ⟶ e.functor ⋙ e.inverse` of the equivalence is left-linear. -/
 theorem isLeftLinear_unit :
     letI := e.inverseLeftLinear C
     NatTrans.IsLeftLinear e.unit C :=
   e.toAdjunction.isLeftLinear_unit C
 
-/-- For the left-linear structure `e.inverseLeftLinear C` on the inverse, the counit
-`e.inverse ⋙ e.functor ⟶ 𝟭 D'` of the equivalence is left-linear. -/
+/-- For the left-linear structure {lean}`e.inverseLeftLinear C` on the inverse, the counit
+{lean}`e.inverse ⋙ e.functor ⟶ 𝟭 D'` of the equivalence is left-linear. -/
 theorem isLeftLinear_counit :
     letI := e.inverseLeftLinear C
     NatTrans.IsLeftLinear e.counit C :=

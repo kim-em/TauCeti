@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Opposites
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whiskering and opposite categories
 
 We transfer equivalences given by precomposition to opposite functor categories using
-`Functor.leftOpRightOpEquiv`.
+{name (full := CategoryTheory.Functor.leftOpRightOpEquiv)}`Functor.leftOpRightOpEquiv`.
 
 We also record that whiskering on the right commutes with whiskering on the left on the nose
-(`CategoryTheory.Functor.whiskerRight_left'`): Mathlib's `CategoryTheory.Functor.whiskerRight_left`
-states this up to the associators of functor composition, whose components are identities.
+({forward}`CategoryTheory.Functor.whiskerRight_left'`): Mathlib's
+{name}`CategoryTheory.Functor.whiskerRight_left` states this up to the associators of functor
+composition, whose components are identities.
 -/
 
 public section
@@ -26,8 +30,8 @@ open Opposite
 
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 
-/-- If precomposition with `J` is an equivalence for functors valued in `Eᵒᵖ`,
-then precomposition with `J.op` is an equivalence for functors valued in `E`. -/
+/-- If precomposition with {lean}`J` is an equivalence for functors valued in $`E^{\mathrm{op}}`,
+then precomposition with {lean}`J.op` is an equivalence for functors valued in {lean}`E`. -/
 theorem isEquivalence_whiskeringLeft_op (J : C ⥤ D)
     [((whiskeringLeft C D Eᵒᵖ).obj J).IsEquivalence] :
     ((whiskeringLeft Cᵒᵖ Dᵒᵖ E).obj J.op).IsEquivalence := by
@@ -49,9 +53,9 @@ theorem isEquivalence_whiskeringLeft_op (J : C ⥤ D)
   exact restrictOp.op.asEquivalence.unop.isEquivalence_functor
 
 /-- Whiskering on the right commutes with whiskering on the left:
-`whiskerRight (F.whiskerLeft α) K` is `F.whiskerLeft (whiskerRight α K)`. This is Mathlib's
-`CategoryTheory.Functor.whiskerRight_left` with its associators `(F ⋙ G) ⋙ K ≅ F ⋙ G ⋙ K`
-cancelled: their components are identities. -/
+{lean}`whiskerRight (F.whiskerLeft α) K` is {lean}`F.whiskerLeft (whiskerRight α K)`. This is
+Mathlib's {name}`CategoryTheory.Functor.whiskerRight_left` with its associators
+{lean}`(F ⋙ G) ⋙ K ≅ F ⋙ G ⋙ K` cancelled: their components are identities. -/
 theorem whiskerRight_left' {B : Type*} [Category* B] (F : B ⥤ C) {G H : C ⥤ D} (α : G ⟶ H)
     (K : D ⥤ E) : whiskerRight (whiskerLeft F α) K = whiskerLeft F (whiskerRight α K) := by
   rw [whiskerRight_left]

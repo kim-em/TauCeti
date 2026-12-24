@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Action.InternalHom.End
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
 
+set_option doc.verso true
+
 /-!
 # The action tensor comparison for represented internal Homs
 
@@ -18,7 +20,7 @@ the internal endomorphism right actions.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   §7.9, Lemma 7.9.4 and Exercise 7.9.9.
 -/
 

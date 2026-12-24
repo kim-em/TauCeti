@@ -10,44 +10,63 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.CategoryTheory.Subobject.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhaustive, separated and complete filtrations
 
-For a filtered object `F` of `C` indexed by a category `I` (Mathlib's
-`CategoryTheory.FilteredObject C I`), this file records the steps of the filtration as subobjects
-of the underlying object `X`, and the three conditions under which a filtration determines its
-object from its steps:
+For a filtered object $`F` of $`C` indexed by a category $`I` (Mathlib's
+{name}`CategoryTheory.FilteredObject` of $`C` and $`I`), this file records the steps of the
+filtration as subobjects of the underlying object $`X`, and the three conditions under which a
+filtration determines its object from its steps:
 
-* `CategoryTheory.FilteredObject.step F i`: the step `F_i`, as a subobject of `X`;
-* `CategoryTheory.FilteredObject.IsExhaustive F`: `⊤` is the least upper bound of the steps;
-* `CategoryTheory.FilteredObject.IsSeparated F`: `⊥` is the greatest lower bound of the steps;
-* `CategoryTheory.FilteredObject.IsComplete F`: `X` is the limit of the quotients `X / F_i`,
-  through the cone `CategoryTheory.FilteredObject.quotientCone F` of the projections.
+* {forward}`CategoryTheory.FilteredObject.step` of $`F` and $`i`: the step $`F_i`, as a subobject of
+  $`X`;
+* {forward}`CategoryTheory.FilteredObject.IsExhaustive` of $`F`: $`\top` is the least upper bound
+  of the steps;
+* {forward}`CategoryTheory.FilteredObject.IsSeparated` of $`F`: $`\bot` is the greatest lower bound
+  of the steps;
+* {forward}`CategoryTheory.FilteredObject.IsComplete` of $`F`: $`X` is the limit of the quotients
+  $`X / F_i`, through {forward}`CategoryTheory.FilteredObject.quotientCone` of $`F`, the cone of
+  the projections.
 
-For a filtration indexed by `Fin (n + 1)`, `CategoryTheory.Filtration.flagStep` is the inclusion
-between consecutive stages, used to define finite flags. The lemmas `flagStep_mk` and `flagStep_map`
-specialize `FilteredObject.stepMap_mk` and `FilteredObject.stepMap_map` to compute this inclusion
-from a `MonoOver` diagram and show that postcomposition with a monomorphism leaves it unchanged.
-By `flagStep_ι_app`, composing it with the upper stage inclusion gives the lower stage inclusion.
+For a filtration indexed by {forward_lean}`Fin (n + 1)`,
+{forward}`CategoryTheory.Filtration.flagStep` is the inclusion between consecutive stages, used to
+define finite flags. The lemmas
+{forward (full := CategoryTheory.Filtration.flagStep_mk)}`flagStep_mk` and
+{forward (full := CategoryTheory.Filtration.flagStep_map)}`flagStep_map` specialize
+{forward (full := CategoryTheory.FilteredObject.stepMap_mk)}`FilteredObject.stepMap_mk` and
+{forward (full := CategoryTheory.FilteredObject.stepMap_map)}`FilteredObject.stepMap_map` to compute
+this inclusion from a {name}`CategoryTheory.MonoOver` diagram and show that postcomposition with a
+monomorphism leaves it unchanged. By
+{forward (full := CategoryTheory.Filtration.flagStep_ι_app)}`flagStep_ι_app`, composing it with the
+upper stage inclusion gives the lower stage inclusion.
 
-For a decreasing filtration indexed by `ℤᵒᵖ` the quotients `X / F^p` form an inverse system as
-`p → ∞`, and completeness is the usual completeness of the filtration topology. Completeness
-implies separatedness (`CategoryTheory.FilteredObject.IsComplete.isSeparated`), and a filtration
-whose underlying object is the colimit of its steps is exhaustive
-(`CategoryTheory.FilteredObject.isExhaustive_of_isColimit`). A morphism of
-filtered objects is an isomorphism exactly when it is one on the underlying objects and on every
-step (`CategoryTheory.FilteredObject.isIso_iff`). In a preadditive category, multiplication by an
-integer `m` is a filtered endomorphism `CategoryTheory.FilteredObject.zsmulHom m F`.
+For a decreasing filtration indexed by $`\mathbb{Z}^{\mathrm{op}}` the quotients $`X / F^p` form an
+inverse system as $`p \to \infty`, and completeness is the usual completeness of the filtration
+topology. Completeness implies separatedness
+({forward}`CategoryTheory.FilteredObject.IsComplete.isSeparated`), and a filtration whose underlying
+object is the colimit of its steps is exhaustive
+({forward}`CategoryTheory.FilteredObject.isExhaustive_of_isColimit`). A morphism of filtered objects
+is an isomorphism exactly when it is one on the underlying objects and on every step
+({forward}`CategoryTheory.FilteredObject.isIso_iff`). In a preadditive category, multiplication by
+an integer $`m` is a filtered endomorphism {forward}`CategoryTheory.FilteredObject.zsmulHom` of $`m`
+and $`F`.
 
 ## References
 
 * [Stacks, Homological algebra, Definition 19.1, Tag 0121][stacks-project]
 * G. O. Helle and J. Rognes, *Boardman's whole-plane obstruction group for Cartan–Eilenberg
   systems*, Documenta Math. 24 (2019), Definition 2.5. Their exhaustive filtrations are the
-  exhaustive ones here, but their *Hausdorff* (the limit of the steps is zero) and *complete* (the
+  exhaustive ones here, but their _Hausdorff_ (the limit of the steps is zero) and _complete_ (the
   derived limit of the steps is zero) are stated through limits of the steps, whereas
-  `IsSeparated` and `IsComplete` here use the lattice of subobjects and the quotients `X / F_i`.
+  {forward (full := CategoryTheory.FilteredObject.IsSeparated)}`IsSeparated` and
+  {forward (full := CategoryTheory.FilteredObject.IsComplete)}`IsComplete` here use the lattice of
+  subobjects and the quotients $`X / F_i`.
+
+[stacks-project]: https://stacks.math.columbia.edu/tag/0121
 -/
 
 public section
@@ -74,7 +93,7 @@ section Preadditive
 
 variable [Preadditive C]
 
-/-- Multiplication by an integer `m`, as a filtered endomorphism. -/
+/-- Multiplication by an integer {lean}`m`, as a filtered endomorphism. -/
 noncomputable def zsmulHom (m : ℤ) (F : FilteredObject C I) : F ⟶ F :=
   homMk (m • 𝟙 F.X) (fun _ ↦ m • 𝟙 _) fun _ ↦ by
     simp [Preadditive.zsmul_comp, Preadditive.comp_zsmul]
@@ -92,26 +111,27 @@ end Preadditive
 
 variable (F : FilteredObject C I)
 
-/-- The inclusion `F_i ⟶ X` of the step `F_i` of a filtration into the underlying object. -/
+/-- The inclusion $`F_i \longrightarrow X` of the step $`F_i` of a filtration into the underlying
+object. -/
 noncomputable def stepι (i : I) : F.filtration.obj i ⟶ F.X :=
   F.filtration.ι.app i
 
-/-- `CategoryTheory.FilteredObject.stepι` is Mathlib's inclusion `F.filtration.ι.app i`, with
-codomain `F.X` rather than `((Functor.const I).obj F.X).obj i`. -/
+/-- {name}`CategoryTheory.FilteredObject.stepι` is Mathlib's inclusion {lean}`F.filtration.ι.app i`,
+with codomain {lean}`F.X` rather than {lean}`((Functor.const I).obj F.X).obj i`. -/
 @[simp]
 lemma filtration_ι_app (i : I) : F.filtration.ι.app i = F.stepι i := (rfl)
 
 instance (i : I) : Mono (F.stepι i) :=
   inferInstanceAs (Mono (F.filtration.ι.app i))
 
-/-- The inclusion `F_i ⟶ F_j` of steps of a filtration given by a morphism `i ⟶ j` of the index
-category. -/
+/-- The inclusion $`F_i \longrightarrow F_j` of steps of a filtration given by a morphism
+$`i \longrightarrow j` of the index category. -/
 noncomputable def stepMap {i j : I} (f : i ⟶ j) : F.filtration.obj i ⟶ F.filtration.obj j :=
   F.filtrationDiagram.map f
 
-/-- `CategoryTheory.FilteredObject.stepMap` is the map of Mathlib's filtration diagram. This is
-not a simp lemma: `CategoryTheory.FilteredObject.filtrationDiagram` is reducible, and simp unfolds
-the left-hand side through `CategoryTheory.Functor.comp_map` first. -/
+/-- {name}`CategoryTheory.FilteredObject.stepMap` is the map of Mathlib's filtration diagram. This
+is not a simp lemma: {name}`CategoryTheory.FilteredObject.filtrationDiagram` is reducible, and simp
+unfolds the left-hand side through {name}`CategoryTheory.Functor.comp_map` first. -/
 lemma filtrationDiagram_map {i j : I} (f : i ⟶ j) : F.filtrationDiagram.map f = F.stepMap f :=
   (rfl)
 
@@ -151,24 +171,25 @@ lemma Hom.stepMap_natTrans_app {F G : FilteredObject C I} (φ : F ⟶ G) {i j : 
     F.stepMap f ≫ φ.natTrans.app j = φ.natTrans.app i ≫ G.stepMap f :=
   φ.natTrans.naturality f
 
-/-- The step `F_i` of a filtration, as a subobject of the underlying object. -/
+/-- The step $`F_i` of a filtration, as a subobject of the underlying object. -/
 noncomputable def step (i : I) : Subobject F.X :=
   Subobject.mk (F.stepι i)
 
 /-- The subobject generated by the inclusion of a step is that step. -/
 lemma mk_stepι (i : I) : Subobject.mk (F.stepι i) = F.step i := (rfl)
 
-/-- The underlying object of the subobject `F.step i` is isomorphic to the step `F_i`. -/
+/-- The underlying object of the subobject {lean}`F.step i` is isomorphic to the step $`F_i`. -/
 noncomputable def stepIso (i : I) : (F.step i : C) ≅ F.filtration.obj i :=
   Subobject.underlyingIso (F.stepι i)
 
-/-- The isomorphism `CategoryTheory.FilteredObject.stepIso` identifies the arrow of the subobject
-`F.step i` with the inclusion `F.stepι i`. -/
+/-- The isomorphism {name}`CategoryTheory.FilteredObject.stepIso` identifies the arrow of the
+subobject {lean}`F.step i` with the inclusion {lean}`F.stepι i`. -/
 @[reassoc (attr := simp)]
 lemma stepIso_hom_stepι (i : I) : (F.stepIso i).hom ≫ F.stepι i = (F.step i).arrow :=
   Subobject.underlyingIso_hom_comp_eq_mk (F.stepι i)
 
-/-- A morphism `i ⟶ j` of the index category includes the step `F_i` in the step `F_j`. -/
+/-- A morphism $`i \longrightarrow j` of the index category includes the step $`F_i` in the step
+$`F_j`. -/
 lemma step_le_step_of_hom {i j : I} (f : i ⟶ j) : F.step i ≤ F.step j :=
   Subobject.mk_le_mk_of_comm (F.stepMap f) (F.stepMap_stepι f)
 
@@ -198,7 +219,7 @@ lemma isIso_natTrans_app_of_step_eq_bot [HasZeroMorphisms C] [HasZeroObject C]
   isIso_of_source_target_iso_zero _ ((F.step_eq_bot_iff i).1 hF).isoZero
     ((G.step_eq_bot_iff i).1 hG).isoZero
 
-/-- A filtration is *exhaustive* when the whole object is the least upper bound of its steps. -/
+/-- A filtration is _exhaustive_ when the whole object is the least upper bound of its steps. -/
 def IsExhaustive : Prop :=
   IsLUB (Set.range F.step) ⊤
 
@@ -208,7 +229,7 @@ lemma isExhaustive_iff : F.IsExhaustive ↔ ∀ S : Subobject F.X, (∀ i, F.ste
   simp [IsExhaustive, IsLUB, IsLeast, upperBounds, lowerBounds, top_le_iff]
 
 /-- A filtration is exhaustive if its underlying object is the colimit of its steps, through the
-inclusions `F_i ⟶ X`. -/
+inclusions $`F_i \longrightarrow X`. -/
 theorem isExhaustive_of_isColimit (h : IsColimit (Cocone.mk F.X F.filtration.ι)) :
     F.IsExhaustive := by
   refine F.isExhaustive_iff.2 fun S hS ↦ ?_
@@ -225,7 +246,7 @@ theorem isExhaustive_of_isColimit (h : IsColimit (Cocone.mk F.X F.filtration.ι)
   have := isIso_of_mono_of_isSplitEpi S.arrow
   exact (Subobject.isIso_arrow_iff_eq_top S).1 this
 
-/-- A filtration is *separated* when the zero subobject is the greatest lower bound of its
+/-- A filtration is _separated_ when the zero subobject is the greatest lower bound of its
 steps. -/
 def IsSeparated [HasZeroObject C] : Prop :=
   IsGLB (Set.range F.step) ⊥
@@ -249,7 +270,7 @@ section Complete
 
 variable [HasZeroMorphisms C] [HasCokernels C]
 
-/-- The system of quotients `X / F_i` of the underlying object `X` by the steps of the
+/-- The system of quotients $`X / F_i` of the underlying object {name}`X` by the steps of the
 filtration, with the maps induced by the inclusions of steps. -/
 @[expose, simps]
 noncomputable def quotientDiagram : I ⥤ C where
@@ -263,7 +284,7 @@ lemma cokernel_π_quotientDiagram_map {i j : I} (f : i ⟶ j) :
     cokernel.π (F.stepι i) ≫ F.quotientDiagram.map f = cokernel.π (F.stepι j) := by
   simp [quotientDiagram]
 
-/-- The cone of the projections `X ⟶ X / F_i` over the system of quotients. -/
+/-- The cone of the projections $`X \longrightarrow X / F_i` over the system of quotients. -/
 @[expose, simps]
 noncomputable def quotientCone : Cone F.quotientDiagram where
   pt := F.X
@@ -271,7 +292,7 @@ noncomputable def quotientCone : Cone F.quotientDiagram where
     { app i := cokernel.π _
       naturality _ _ f := by simp [quotientDiagram] }
 
-/-- A filtration is *complete* when the underlying object is the limit of its quotients by the
+/-- A filtration is _complete_ when the underlying object is the limit of its quotients by the
 steps, through the projections. -/
 def IsComplete : Prop :=
   Nonempty (IsLimit F.quotientCone)
@@ -294,7 +315,7 @@ lemma IsComplete.hom_ext {F : FilteredObject C I} (hF : F.IsComplete) {W : C} {g
     (h : ∀ i, g ≫ cokernel.π (F.stepι i) = g' ≫ cokernel.π (F.stepι i)) : g = g' :=
   hF.isLimit.hom_ext h
 
-/-- The arrow of a subobject contained in a step `F_i` vanishes in the quotient `X / F_i`. -/
+/-- The arrow of a subobject contained in a step $`F_i` vanishes in the quotient $`X / F_i`. -/
 lemma arrow_comp_cokernel_π_eq_zero {S : Subobject F.X} {i : I} (h : S ≤ F.step i) :
     S.arrow ≫ cokernel.π (F.stepι i) = 0 := by
   rw [← Subobject.ofLEMk_comp (f := F.stepι i) h, Category.assoc, cokernel.condition, comp_zero]

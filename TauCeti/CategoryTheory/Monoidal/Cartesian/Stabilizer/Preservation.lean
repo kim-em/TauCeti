@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Stabilizer.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Preservation of orbit fibres and stabilizers
 
@@ -20,7 +22,7 @@ sets of rational points.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 7, scheme-theoretic stabilizers.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 7, scheme-theoretic stabilizers.
 -/
 
 public noncomputable section

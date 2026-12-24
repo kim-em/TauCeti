@@ -8,13 +8,17 @@ module
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Bicategory.InducedBicategory
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categories with pullbacks
 
-`PullbackCat` bundles categories admitting pullbacks. Mathlib's `InducedBicategory`
-applied to its projection to `Cat` gives the full sub-2-category with all functors and
-natural transformations. This is the domain of the oplax span construction; functors
+{forward (full := TauCeti.PullbackCat)}`PullbackCat` bundles categories admitting pullbacks.
+Mathlib's {name (full := CategoryTheory.Bicategory.InducedBicategory)}`InducedBicategory` applied to
+its projection to {name (full := CategoryTheory.Cat)}`Cat` gives the full sub-2-category with all
+functors and natural transformations. This is the domain of the oplax span construction; functors
 need not preserve pullbacks.
 -/
 
@@ -47,7 +51,7 @@ attribute [instance] hasPullbacks
 instance inducedHasPullbacks (C : InducedBicategory Cat.{v, u} PullbackCat.toCat) :
     HasPullbacks C := C.hasPullbacks
 
-/-- Bundle a category with pullbacks as an object of `PullbackCat`. -/
+/-- Bundle a category with pullbacks as an object of {name}`PullbackCat`. -/
 @[implicit_reducible]
 def of (C : Type u) [Category.{v} C] [HasPullbacks C] : PullbackCat.{v, u} :=
   { toCat := Cat.of C, hasPullbacks := ‹HasPullbacks C› }

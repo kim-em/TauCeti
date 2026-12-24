@@ -11,6 +11,9 @@ public import TauCeti.CategoryTheory.Preadditive.Endomorphism
 public import TauCeti.CategoryTheory.Preadditive.Indecomposable
 import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive functors on objects with local endomorphism rings
@@ -25,11 +28,11 @@ No splitting of idempotents in the quotient is required: locality of its endomor
 already rules out nontrivial biproduct decompositions.
 
 A full additive functor preserves local endomorphism rings of objects it does not send to zero
-(`CategoryTheory.Functor.isLocalRing_end_obj`), and a fully faithful one both preserves and
-reflects them (`CategoryTheory.Functor.isLocalRing_end_obj_iff`).
+({forward}`CategoryTheory.Functor.isLocalRing_end_obj`), and a fully faithful one both preserves and
+reflects them ({forward}`CategoryTheory.Functor.isLocalRing_end_obj_iff`).
 Having a local endomorphism ring is invariant under isomorphism, and an additive equivalence
 restricts to the full subcategories of such objects
-(`CategoryTheory.Equivalence.congrLocalEndFullSubcategory`).
+({forward}`CategoryTheory.Equivalence.congrLocalEndFullSubcategory`).
 -/
 
 public section
@@ -66,7 +69,7 @@ theorem isLocalRing_end_obj_of_map_surjective [IsLocalRing (End X)]
   exact IsLocalRing.of_surjective' (F.mapEndRingHom X)
     (by simpa only [coe_mapEndRingHom] using (F.mapEnd_surjective_iff X).2 hF)
 
-/-- **A full additive functor preserves local endomorphism rings**, unless it sends the object
+/-- *A full additive functor preserves local endomorphism rings*, unless it sends the object
 to zero. -/
 theorem isLocalRing_end_obj [F.Full] [IsLocalRing (End X)] (hX : ¬ IsZero (F.obj X)) :
     IsLocalRing (End (F.obj X)) :=
@@ -81,9 +84,9 @@ theorem indecomposable_obj_of_map_surjective_of_isLocalRing_end [HasBinaryBiprod
   have := F.isLocalRing_end_obj_of_map_surjective hX hF
   TauCeti.indecomposable_of_isLocalRing_end
 
-/-- An additive functor surjective on morphisms from `Y` to `X` reflects invertibility
-of a morphism from `X` to `Y` when their endomorphism rings are local and the source image
-is nonzero. -/
+/-- An additive functor surjective on morphisms from {lean}`Y` to {lean}`X` reflects invertibility
+of a morphism from {lean}`X` to {lean}`Y` when their endomorphism rings are local and the source
+image is nonzero. -/
 theorem isIso_of_map_isIso_of_isLocalRing_end [IsLocalRing (End X)] [IsLocalRing (End Y)]
     (hX : ¬ IsZero (F.obj X))
     (hF : Function.Surjective (F.map : (Y ⟶ X) → (F.obj Y ⟶ F.obj X)))
@@ -113,8 +116,8 @@ theorem nonempty_iso_obj_iff_of_isLocalRing_end [IsLocalRing (End X)] [IsLocalRi
     exact ⟨asIso f⟩
   · exact fun ⟨e⟩ ↦ ⟨F.mapIso e⟩
 
-/-- **A fully faithful additive functor preserves and reflects local endomorphism rings**: it
-identifies the ring `End X` with `End (F.obj X)`. -/
+/-- *A fully faithful additive functor preserves and reflects local endomorphism rings*: it
+identifies the ring {lean}`End X` with {lean}`End (F.obj X)`. -/
 theorem isLocalRing_end_obj_iff [F.Full] [F.Faithful] (X : C) :
     IsLocalRing (End (F.obj X)) ↔ IsLocalRing (End X) :=
   let e := (FullyFaithful.ofFullyFaithful F).ringEquivEnd X

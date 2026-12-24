@@ -10,6 +10,9 @@ public import TauCeti.CategoryTheory.Exact.Product
 public import TauCeti.CategoryTheory.GrothendieckGroup.Exact
 public import TauCeti.CategoryTheory.GrothendieckGroup.Triangulated.Basic
 public import TauCeti.CategoryTheory.Triangulated.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grothendieck groups of product categories
@@ -23,23 +26,25 @@ classes and are natural in the relevant functors.
 
 ## Main definitions
 
-* `TauCeti.SplitK0.prodEquiv`: the canonical equivalence
-  `SplitK0 (C × D) ≃+ SplitK0 C × SplitK0 D`.
-* `TauCeti.ExactK0.prodEquiv`: the canonical equivalence
-  `ExactK0 (E.prod E') ≃+ ExactK0 E × ExactK0 E'`.
-* `TauCeti.TriangulatedK0.prodEquiv`: the canonical equivalence
-  `TriangulatedK0 (C × D) ≃+ TriangulatedK0 C × TriangulatedK0 D`.
+* {forward}`TauCeti.SplitK0.prodEquiv`: the canonical equivalence
+  $`\operatorname{SplitK0}(C \times D) \simeq_{+} \operatorname{SplitK0}(C) \times \operatorname{SplitK0}(D)`.
+* {forward}`TauCeti.ExactK0.prodEquiv`: the canonical equivalence
+  $`\operatorname{ExactK0}(\operatorname{prod}(E, E')) \simeq_{+} \operatorname{ExactK0}(E) \times \operatorname{ExactK0}(E')`.
+* {forward}`TauCeti.TriangulatedK0.prodEquiv`: the canonical equivalence
+  $`\operatorname{TriangulatedK0}(C \times D) \simeq_{+} \operatorname{TriangulatedK0}(C) \times \operatorname{TriangulatedK0}(D)`.
 
 ## Main results
 
-* `TauCeti.SplitK0.prodEquiv_apply`: the forward map is induced by the two projections.
-* `TauCeti.SplitK0.prodEquiv_symm_apply`: the inverse is the sum of the two zero-section maps.
-* `TauCeti.SplitK0.prodEquiv_of`: the equivalence sends `[(X, Y)]` to `([X], [Y])`.
-* `TauCeti.SplitK0.prodEquiv_naturality`: the equivalence is natural in additive functors.
-* `TauCeti.ExactK0.prodEquiv_naturality`: the exact equivalence is natural in
+* {forward}`TauCeti.SplitK0.prodEquiv_apply`: the forward map is induced by the two projections.
+* {forward}`TauCeti.SplitK0.prodEquiv_symm_apply`: the inverse is the sum of the two zero-section
+  maps.
+* {forward}`TauCeti.SplitK0.prodEquiv_of`: the equivalence sends $`[(X, Y)]` to $`([X], [Y])`.
+* {forward}`TauCeti.SplitK0.prodEquiv_naturality`: the equivalence is natural in additive functors.
+* {forward}`TauCeti.ExactK0.prodEquiv_naturality`: the exact equivalence is natural in
   conflation-exact functors.
-* `TauCeti.TriangulatedK0.prodEquiv_of` and `TauCeti.TriangulatedK0.prodEquiv_naturality`: the
-  triangulated equivalence sends `[X]` to `([X₁], [X₂])` and is natural in triangulated functors.
+* {forward}`TauCeti.TriangulatedK0.prodEquiv_of` and
+  {forward}`TauCeti.TriangulatedK0.prodEquiv_naturality`: the triangulated equivalence sends $`[X]`
+  to $`([X_1], [X_2])` and is natural in triangulated functors.
 -/
 
 public section
@@ -59,7 +64,7 @@ variable {C : Type u} [Category.{v} C] [EssentiallySmall.{w} C]
   {D : Type u'} [Category.{v'} D] [EssentiallySmall.{w'} D]
   [HasZeroMorphisms D] [HasZeroObject D] [HasBinaryBiproducts D]
 
-/-- Split `K₀` takes products of categories with binary biproducts to products of groups. -/
+/-- Split $`K_0` takes products of categories with binary biproducts to products of groups. -/
 noncomputable def prodEquiv : SplitK0 (C × D) ≃+ SplitK0 C × SplitK0 D :=
   (ofLEEquiv PresentedK0.splitRelations_subset_closure_prodRelations
     PresentedK0.prodRelations_splitRelations_subset_closure).trans
@@ -124,7 +129,7 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Preadditive C₁] [HasZeroOb
   {D₂ : Type u'} [Category.{v'} D₂] [Preadditive D₂] [HasZeroObject D₂]
   [HasBinaryBiproducts D₂] [EssentiallySmall.{w'} D₂]
 
-/-- The split-`K₀` product equivalence is natural in additive functors in both variables. -/
+/-- The split-$`K_0` product equivalence is natural in additive functors in both variables. -/
 theorem prodEquiv_naturality (F : C₁ ⥤ C₂) (G : D₁ ⥤ D₂) [F.Additive] [G.Additive] :
     (prodEquiv (C := C₂) (D := D₂) : SplitK0 (C₂ × D₂) →+ _).comp (map (F.prod G)) =
       ((map F).prodMap (map G)).comp
@@ -147,7 +152,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
   [HasBinaryBiproducts D] [EssentiallySmall.{w'} D]
   (E : ExactStructure C) (E' : ExactStructure D)
 
-/-- Exact `K₀` takes a componentwise product of exact categories to the product of their exact
+/-- Exact $`K_0` takes a componentwise product of exact categories to the product of their exact
 Grothendieck groups. -/
 noncomputable def prodEquiv : ExactK0 (E.prod E') ≃+ ExactK0 E × ExactK0 E' :=
   AddEquiv.ofProdCoprodOfGenerators closure_range_of closure_range_of closure_range_of
@@ -164,7 +169,7 @@ noncomputable def prodEquiv : ExactK0 (E.prod E') ≃+ ExactK0 E × ExactK0 E' :
     (fun _ => map_of ..)
     (fun _ => map_of ..)
 
-/-- The forward exact-`K₀` product equivalence is induced by the two projection functors. -/
+/-- The forward exact-$`K_0` product equivalence is induced by the two projection functors. -/
 @[simp]
 lemma prodEquiv_apply (x : ExactK0 (E.prod E')) :
     prodEquiv E E' x =
@@ -172,7 +177,7 @@ lemma prodEquiv_apply (x : ExactK0 (E.prod E')) :
         map (CategoryTheory.Prod.snd C D) (ExactStructure.isConflationExact_snd_prod E E') x) :=
   AddEquiv.ofProdCoprodOfGenerators_apply ..
 
-/-- The inverse exact-`K₀` product equivalence is the sum of the maps induced by the two zero
+/-- The inverse exact-$`K_0` product equivalence is the sum of the maps induced by the two zero
 sections. -/
 lemma prodEquiv_symm_apply (x : ExactK0 E × ExactK0 E') :
     (prodEquiv E E').symm x =
@@ -182,12 +187,12 @@ lemma prodEquiv_symm_apply (x : ExactK0 E × ExactK0 E') :
           (ExactStructure.isConflationExact_sectR_prod E E') x.2 :=
   AddEquiv.ofProdCoprodOfGenerators_symm_apply ..
 
-/-- The exact-`K₀` product equivalence sends an object class to the pair of its component
+/-- The exact-$`K_0` product equivalence sends an object class to the pair of its component
 classes. -/
 lemma prodEquiv_of (X : C × D) : prodEquiv E E' (of X) = (of X.1, of X.2) := by
   simp
 
-/-- The inverse exact-`K₀` product equivalence sends a pair of object classes to the class of
+/-- The inverse exact-$`K_0` product equivalence sends a pair of object classes to the class of
 the paired object. -/
 @[simp]
 lemma prodEquiv_symm_of (X : C) (Y : D) :
@@ -210,7 +215,7 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Preadditive C₁] [HasZeroOb
   {E₁ : ExactStructure C₁} {E₂ : ExactStructure C₂}
   {E₁' : ExactStructure D₁} {E₂' : ExactStructure D₂}
 
-/-- The exact-`K₀` product equivalence is natural in conflation-exact functors in both
+/-- The exact-$`K_0` product equivalence is natural in conflation-exact functors in both
 variables. -/
 theorem prodEquiv_naturality (F : C₁ ⥤ C₂) (G : D₁ ⥤ D₂) [F.Additive] [G.Additive]
     (hF : E₁.IsConflationExact E₂ F) (hG : E₁'.IsConflationExact E₂' G) :
@@ -237,7 +242,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShi
   {D : Type u'} [Category.{v'} D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [EssentiallySmall.{w'} D]
 
-/-- Triangulated `K₀` takes a product of pretriangulated categories to the product of their
+/-- Triangulated $`K_0` takes a product of pretriangulated categories to the product of their
 triangulated Grothendieck groups. -/
 noncomputable def prodEquiv : TriangulatedK0 (C × D) ≃+ TriangulatedK0 C × TriangulatedK0 D :=
   AddEquiv.ofProdCoprodOfGenerators closure_range_of closure_range_of closure_range_of
@@ -250,7 +255,7 @@ noncomputable def prodEquiv : TriangulatedK0 (C × D) ≃+ TriangulatedK0 C × T
     (fun _ => map_of ..)
     (fun _ => map_of ..)
 
-/-- The forward triangulated-`K₀` product equivalence is induced by the two projection
+/-- The forward triangulated-$`K_0` product equivalence is induced by the two projection
 functors. -/
 @[simp]
 lemma prodEquiv_apply (x : TriangulatedK0 (C × D)) :
@@ -258,7 +263,7 @@ lemma prodEquiv_apply (x : TriangulatedK0 (C × D)) :
       (map (CategoryTheory.Prod.fst C D) x, map (CategoryTheory.Prod.snd C D) x) :=
   AddEquiv.ofProdCoprodOfGenerators_apply ..
 
-/-- The inverse triangulated-`K₀` product equivalence is the sum of the maps induced by the two
+/-- The inverse triangulated-$`K_0` product equivalence is the sum of the maps induced by the two
 zero sections. -/
 lemma prodEquiv_symm_apply (x : TriangulatedK0 C × TriangulatedK0 D) :
     (prodEquiv (C := C) (D := D)).symm x =
@@ -266,12 +271,12 @@ lemma prodEquiv_symm_apply (x : TriangulatedK0 C × TriangulatedK0 D) :
         map (CategoryTheory.Prod.sectR (0 : C) D) x.2 :=
   AddEquiv.ofProdCoprodOfGenerators_symm_apply ..
 
-/-- The triangulated-`K₀` product equivalence sends an object class to the pair of its component
+/-- The triangulated-$`K_0` product equivalence sends an object class to the pair of its component
 classes. -/
 lemma prodEquiv_of (X : C × D) : prodEquiv (of X) = (of X.1, of X.2) := by
   simp
 
-/-- The inverse triangulated-`K₀` product equivalence sends a pair of object classes to the class
+/-- The inverse triangulated-$`K_0` product equivalence sends a pair of object classes to the class
 of the paired object. -/
 @[simp]
 lemma prodEquiv_symm_of (X : C) (Y : D) :
@@ -292,7 +297,7 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Preadditive C₁] [HasZeroOb
   {D₂ : Type u'} [Category.{v'} D₂] [Preadditive D₂] [HasZeroObject D₂] [HasShift D₂ ℤ]
   [∀ n : ℤ, (shiftFunctor D₂ n).Additive] [Pretriangulated D₂] [EssentiallySmall.{w'} D₂]
 
-/-- The triangulated-`K₀` product equivalence is natural in triangulated functors in both
+/-- The triangulated-$`K_0` product equivalence is natural in triangulated functors in both
 variables. -/
 theorem prodEquiv_naturality (F : C₁ ⥤ C₂) (G : D₁ ⥤ D₂) [F.CommShift ℤ] [G.CommShift ℤ]
     [F.IsTriangulated] [G.IsTriangulated] :

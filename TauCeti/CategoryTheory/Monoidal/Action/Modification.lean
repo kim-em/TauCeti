@@ -8,37 +8,52 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
 public import TauCeti.CategoryTheory.Monoidal.Action.LinearFunctor
 public import TauCeti.CategoryTheory.Monoidal.Action.StrongTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant natural transformations as modifications
 
-Let a monoid `M` act on categories `C` and `D`, and let `F₁ F₂ : C ⥤ D` be equivariant functors
-(left-linear for the actions of `Discrete M`). They correspond to the strong transformations
-`strongTrans M F₁` and `strongTrans M F₂` between the pseudofunctors `pseudofunctor M C` and
-`pseudofunctor M D`. This file shows that the equivariant natural transformations `F₁ ⟶ F₂`
-(those satisfying `NatTrans.IsLeftLinear`) are exactly the modifications between these strong
-transformations.
+Let a monoid $`M` act on categories $`C` and $`D`, and let $`F_1, F_2 : C \to D` be equivariant
+functors (left-linear for the actions of
+{forward_lean (ns := CategoryTheory.MonoidalCategory.MonoidalLeftAction)}`Discrete M`). They
+correspond to the strong transformations $`\operatorname{strongTrans}(M, F_1)` and
+$`\operatorname{strongTrans}(M, F_2)` between the pseudofunctors
+$`\operatorname{pseudofunctor}(M, C)` and $`\operatorname{pseudofunctor}(M, D)`. This file shows
+that the equivariant natural transformations $`F_1 \longrightarrow F_2` (those satisfying
+{name (full := CategoryTheory.NatTrans.IsLeftLinear)}`NatTrans.IsLeftLinear`) are exactly the
+modifications between these strong transformations.
 
-* `MonoidalLeftAction.modification M τ` is the modification whose component at the unique object
-  is `τ`. Its naturality condition at `g` is the commutation of `τ` with the oplax lineators
-  `δₗ F₁ ⟨g⟩` and `δₗ F₂ ⟨g⟩`.
-* Conversely `MonoidalLeftAction.natTransOfModification Γ` is the component of a modification `Γ`
-  at the unique object; it is equivariant.
-* `MonoidalLeftAction.modificationEquiv M F₁ F₂` packages these as an equivalence between the
-  equivariant natural transformations `F₁ ⟶ F₂` and the modifications. It sends identities to
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.modification` applied to $`M`
+  and $`\tau` is the modification whose component at the unique object is $`\tau`. Its
+  naturality condition at $`g` is the commutation of $`\tau` with the oplax lineators
+  $`\delta_l F_1 \langle g\rangle` and $`\delta_l F_2 \langle g\rangle`.
+* Conversely
+  {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.natTransOfModification` applied
+  to $`\Gamma` is the component of a modification $`\Gamma` at the unique object; it is
+  equivariant.
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.modificationEquiv` applied to
+  $`M`, $`F_1` and $`F_2` packages these as an equivalence between the equivariant natural
+  transformations $`F_1 \longrightarrow F_2` and the modifications. It sends identities to
   identities and vertical composites to vertical composites.
-* `MonoidalLeftAction.strongTransIso M e` is the invertible modification attached to a natural
-  isomorphism `e : F₁ ≅ F₂` with equivariant forward map.
-* `MonoidalLeftAction.strongTransIdIso M` and `MonoidalLeftAction.strongTransCompIso M F G`
-  compare the strong transformations of the identity functor and of a composite `F ⋙ G`, with
-  the left-linear structures of `Functor.LeftLinear.id` and `Functor.LeftLinear.comp`, with the
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.strongTransIso` applied to $`M` and
+  $`e` is the invertible modification attached to a natural isomorphism $`e : F_1 \cong F_2` with
+  equivariant forward map.
+* {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.strongTransIdIso` applied to $`M` and
+  {forward}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.strongTransCompIso` applied to
+  $`M`, $`F` and $`G` compare the strong transformations of the identity functor and of a
+  composite $`F \ggg G`, with the left-linear structures of
+  {name (full := CategoryTheory.Functor.LeftLinear.id)}`Functor.LeftLinear.id` and
+  {name (full := CategoryTheory.Functor.LeftLinear.comp)}`Functor.LeftLinear.comp`, with the
   identity strong transformation and with the vertical composite
-  `strongTrans M F ≫ strongTrans M G`. Both are invertible modifications with identity
-  components.
+  $`\operatorname{strongTrans}(M, F) \gg \operatorname{strongTrans}(M, G)`. Both are invertible
+  modifications with identity components.
 
-Since every strong transformation `pseudofunctor M C ⟶ pseudofunctor M D` is definitionally
-`strongTrans M (functorOfStrongTrans η)`, these statements describe the modifications between
-arbitrary such strong transformations.
+Since every strong transformation
+$`\operatorname{pseudofunctor}(M, C) \longrightarrow \operatorname{pseudofunctor}(M, D)` is
+definitionally $`\operatorname{strongTrans}(M, \operatorname{functorOfStrongTrans}(\eta))`, these
+statements describe the modifications between arbitrary such strong transformations.
 -/
 
 public section
@@ -55,9 +70,11 @@ variable (M : Type u) [Monoid M] {C D : Type w} [Category.{v} C] [Category.{v} D
   {F₁ F₂ F₃ : C ⥤ D} [F₁.LeftLinear (Discrete M)] [F₂.LeftLinear (Discrete M)]
   [F₃.LeftLinear (Discrete M)]
 
-/-- An equivariant natural transformation `τ : F₁ ⟶ F₂` between equivariant functors is a
-modification `strongTrans M F₁ ⟶ strongTrans M F₂` with component `τ` at the unique object. Its
-naturality condition at `g` is `τ.app (g ⊙ₗ X) ≫ δₗ F₂ g X = δₗ F₁ g X ≫ g ⊴ₗ τ.app X`. -/
+/-- An equivariant natural transformation $`\tau : F_1 \longrightarrow F_2` between equivariant
+functors is a modification
+$`\operatorname{strongTrans}(M, F_1) \longrightarrow \operatorname{strongTrans}(M, F_2)` with
+component {lean}`τ` at the unique object. Its naturality condition at $`g` is
+{lean}`∀ (g : Discrete M) (X : C), τ.app (g ⊙ₗ X) ≫ δₗ F₂ g X = δₗ F₁ g X ≫ g ⊴ₗ τ.app X`. -/
 def modification (τ : F₁ ⟶ F₂) [NatTrans.IsLeftLinear τ (Discrete M)] :
     Pseudofunctor.StrongTrans.Modification (strongTrans M F₁) (strongTrans M F₂) where
   app _ := τ.toCatHom₂
@@ -74,7 +91,7 @@ def modification (τ : F₁ ⟶ F₂) [NatTrans.IsLeftLinear τ (Discrete M)] :
     ext X
     exact h X
 
-/-- The component of `modification M τ` at every object is `τ`. -/
+/-- The component of {lean}`modification M τ` at every object is {lean}`τ`. -/
 @[simp]
 lemma modification_app_toNatTrans (τ : F₁ ⟶ F₂) [NatTrans.IsLeftLinear τ (Discrete M)]
     (a : LocallyDiscrete (SingleObj M)) :
@@ -83,8 +100,9 @@ lemma modification_app_toNatTrans (τ : F₁ ⟶ F₂) [NatTrans.IsLeftLinear τ
 
 variable {M}
 
-/-- The natural transformation `F₁ ⟶ F₂` underlying a modification
-`Γ : strongTrans M F₁ ⟶ strongTrans M F₂`: its component at the unique object. -/
+/-- The natural transformation $`F_1 \longrightarrow F_2` underlying a modification
+$`\Gamma : \operatorname{strongTrans}(M, F_1) \longrightarrow \operatorname{strongTrans}(M, F_2)`:
+its component at the unique object. -/
 def natTransOfModification
     (Γ : Pseudofunctor.StrongTrans.Modification (strongTrans M F₁) (strongTrans M F₂)) :
     F₁ ⟶ F₂ :=
@@ -97,8 +115,9 @@ lemma natTransOfModification_app
   (rfl)
 
 /-- The natural transformation underlying a modification between the strong transformations of
-equivariant functors is equivariant: the naturality condition of the modification at `g` is the
-commutation with the oplax lineators `δₗ F₁ ⟨g⟩` and `δₗ F₂ ⟨g⟩`. -/
+equivariant functors is equivariant: the naturality condition of the modification at $`g` is the
+commutation with the oplax lineators $`\delta_l F_1 \langle g\rangle` and
+$`\delta_l F_2 \langle g\rangle`. -/
 instance isLeftLinear_natTransOfModification
     (Γ : Pseudofunctor.StrongTrans.Modification (strongTrans M F₁) (strongTrans M F₂)) :
     NatTrans.IsLeftLinear (natTransOfModification Γ) (Discrete M) :=
@@ -117,14 +136,15 @@ instance isLeftLinear_natTransOfModification
     rwa [strongTrans_naturality_hom_toNatTrans_app,
       strongTrans_naturality_hom_toNatTrans_app] at h
 
-/-- The natural transformation underlying `modification M τ` is `τ`. -/
+/-- The natural transformation underlying {lean}`modification M τ` is {lean}`τ`. -/
 @[simp]
 lemma natTransOfModification_modification (τ : F₁ ⟶ F₂) [NatTrans.IsLeftLinear τ (Discrete M)] :
     natTransOfModification (modification M τ) = τ :=
   (rfl)
 
-/-- Every modification `strongTrans M F₁ ⟶ strongTrans M F₂` is the modification of its
-underlying natural transformation. -/
+/-- Every modification
+$`\operatorname{strongTrans}(M, F_1) \longrightarrow \operatorname{strongTrans}(M, F_2)` is the
+modification of its underlying natural transformation. -/
 @[simp]
 lemma modification_natTransOfModification
     (Γ : Pseudofunctor.StrongTrans.Modification (strongTrans M F₁) (strongTrans M F₂)) :
@@ -166,8 +186,8 @@ lemma natTransOfModification_vcomp
   (rfl)
 
 variable (M F₁ F₂) in
-/-- Equivariant natural transformations `F₁ ⟶ F₂` correspond to modifications
-`strongTrans M F₁ ⟶ strongTrans M F₂`. -/
+/-- Equivariant natural transformations $`F_1 \longrightarrow F_2` correspond to modifications
+$`\operatorname{strongTrans}(M, F_1) \longrightarrow \operatorname{strongTrans}(M, F_2)`. -/
 def modificationEquiv : {τ : F₁ ⟶ F₂ // NatTrans.IsLeftLinear τ (Discrete M)} ≃
     Pseudofunctor.StrongTrans.Modification (strongTrans M F₁) (strongTrans M F₂) where
   toFun τ := letI := τ.property; modification M τ.val
@@ -175,13 +195,13 @@ def modificationEquiv : {τ : F₁ ⟶ F₂ // NatTrans.IsLeftLinear τ (Discret
   left_inv _ := rfl
   right_inv := modification_natTransOfModification
 
-/-- `modificationEquiv` sends an equivariant natural transformation to its modification. -/
+/-- {name}`modificationEquiv` sends an equivariant natural transformation to its modification. -/
 @[simp]
 lemma modificationEquiv_apply (τ : {τ : F₁ ⟶ F₂ // NatTrans.IsLeftLinear τ (Discrete M)}) :
     modificationEquiv M F₁ F₂ τ = letI := τ.property; modification M τ.val :=
   (rfl)
 
-/-- The inverse of `modificationEquiv` sends a modification to its underlying natural
+/-- The inverse of {name}`modificationEquiv` sends a modification to its underlying natural
 transformation. -/
 @[simp]
 lemma modificationEquiv_symm_apply_coe
@@ -190,20 +210,21 @@ lemma modificationEquiv_symm_apply_coe
   (rfl)
 
 variable (M) in
-/-- A natural isomorphism `e : F₁ ≅ F₂` between equivariant functors whose forward map is
-equivariant gives an invertible modification `strongTrans M F₁ ≅ strongTrans M F₂`, with
-components `e.hom` and `e.inv` at the unique object. -/
+/-- A natural isomorphism $`e : F_1 \cong F_2` between equivariant functors whose forward map is
+equivariant gives an invertible modification
+$`\operatorname{strongTrans}(M, F_1) \cong \operatorname{strongTrans}(M, F_2)`, with components
+{lean}`e.hom` and {lean}`e.inv` at the unique object. -/
 def strongTransIso (e : F₁ ≅ F₂) [NatTrans.IsLeftLinear e.hom (Discrete M)] :
     Iso (C := pseudofunctor M C ⟶ pseudofunctor M D) (strongTrans M F₁) (strongTrans M F₂) :=
   Pseudofunctor.StrongTrans.isoMk (fun _ ↦ Cat.Hom.isoMk e) (modification M e.hom).naturality
 
-/-- The forward modification of `strongTransIso M e` is the modification of `e.hom`. -/
+/-- The forward modification of {lean}`strongTransIso M e` is the modification of {lean}`e.hom`. -/
 @[simp]
 lemma strongTransIso_hom_as (e : F₁ ≅ F₂) [NatTrans.IsLeftLinear e.hom (Discrete M)] :
     (strongTransIso M e).hom.as = modification M e.hom :=
   (rfl)
 
-/-- The inverse modification of `strongTransIso M e` is the modification of `e.inv`. -/
+/-- The inverse modification of {lean}`strongTransIso M e` is the modification of {lean}`e.inv`. -/
 @[simp]
 lemma strongTransIso_inv_as (e : F₁ ≅ F₂) [NatTrans.IsLeftLinear e.hom (Discrete M)] :
     (strongTransIso M e).inv.as = modification M e.inv :=
@@ -211,8 +232,8 @@ lemma strongTransIso_inv_as (e : F₁ ≅ F₂) [NatTrans.IsLeftLinear e.hom (Di
 
 variable (M) in
 /-- The strong transformation attached to the identity functor, with its identity lineators, is
-isomorphic to the identity strong transformation of `pseudofunctor M C`, through the invertible
-modification whose component at the unique object is the identity. -/
+isomorphic to the identity strong transformation of {lean}`pseudofunctor M C`, through the
+invertible modification whose component at the unique object is the identity. -/
 def strongTransIdIso :
     Iso (C := pseudofunctor M C ⟶ pseudofunctor M C) (strongTrans M (𝟭 C))
       (𝟙 (pseudofunctor M C)) :=
@@ -235,13 +256,15 @@ def strongTransIdIso :
     ext X
     exact h X)
 
-/-- The components of the forward modification of `strongTransIdIso M` are identities. -/
+/-- The components of the forward modification of {lean}`strongTransIdIso M (C := C)` are
+identities. -/
 @[simp]
 lemma strongTransIdIso_hom_as_app_toNatTrans (a : LocallyDiscrete (SingleObj M)) :
     ((strongTransIdIso M (C := C)).hom.as.app a).toNatTrans = 𝟙 (𝟭 C) :=
   (rfl)
 
-/-- The components of the inverse modification of `strongTransIdIso M` are identities. -/
+/-- The components of the inverse modification of {lean}`strongTransIdIso M (C := C)` are
+identities. -/
 @[simp]
 lemma strongTransIdIso_inv_as_app_toNatTrans (a : LocallyDiscrete (SingleObj M)) :
     ((strongTransIdIso M (C := C)).inv.as.app a).toNatTrans = 𝟙 (𝟭 C) :=
@@ -252,10 +275,10 @@ section comp
 variable {E : Type w} [Category.{v} E] [MonoidalLeftAction (Discrete M) E]
 
 variable (M) in
-/-- The strong transformation attached to a composite `F ⋙ G` of equivariant functors, with the
-lineators of `Functor.LeftLinear.comp`, is isomorphic to the vertical composite of the strong
-transformations of `F` and `G`, through the invertible modification whose component at the
-unique object is the identity. -/
+/-- The strong transformation attached to a composite {lean}`F ⋙ G` of equivariant functors, with
+the lineators of {name}`Functor.LeftLinear.comp`, is isomorphic to the vertical composite of the
+strong transformations of {lean}`F` and {lean}`G`, through the invertible modification whose
+component at the unique object is the identity. -/
 def strongTransCompIso (F : C ⥤ D) (G : D ⥤ E) [F.LeftLinear (Discrete M)]
     [G.LeftLinear (Discrete M)] :
     Iso (C := pseudofunctor M C ⟶ pseudofunctor M E) (strongTrans M (F ⋙ G))
@@ -287,14 +310,16 @@ def strongTransCompIso (F : C ⥤ D) (G : D ⥤ E) [F.LeftLinear (Discrete M)]
     ext X
     exact h X)
 
-/-- The components of the forward modification of `strongTransCompIso M F G` are identities. -/
+/-- The components of the forward modification of {lean}`strongTransCompIso M F G` are identities.
+-/
 @[simp]
 lemma strongTransCompIso_hom_as_app_toNatTrans (F : C ⥤ D) (G : D ⥤ E)
     [F.LeftLinear (Discrete M)] [G.LeftLinear (Discrete M)] (a : LocallyDiscrete (SingleObj M)) :
     ((strongTransCompIso M F G).hom.as.app a).toNatTrans = 𝟙 (F ⋙ G) :=
   (rfl)
 
-/-- The components of the inverse modification of `strongTransCompIso M F G` are identities. -/
+/-- The components of the inverse modification of {lean}`strongTransCompIso M F G` are identities.
+-/
 @[simp]
 lemma strongTransCompIso_inv_as_app_toNatTrans (F : C ⥤ D) (G : D ⥤ E)
     [F.LeftLinear (Discrete M)] [G.LeftLinear (Discrete M)] (a : LocallyDiscrete (SingleObj M)) :

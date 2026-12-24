@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.ObjectProperty.Presented
 import TauCeti.CategoryTheory.Subobject.Image
 import TauCeti.CategoryTheory.Subobject.Limits
 
+set_option doc.verso true
+
 /-!
 # Finite presentations over a separator
 
@@ -19,8 +21,8 @@ after finitely many summands. In a length category this is induction on the rema
 length of the quotient. Applying the result also to the kernel gives a presentation by
 finite sums, suitable for comparison with modules over the endomorphism ring.
 
-See Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories*, §1.8, and Douglas,
-Schommer-Pries and Snyder, *The balanced tensor product of module categories*, Prop. 1.4.
+See Etingof, Gelaki, Nikshych and Ostrik, _Tensor Categories_, §1.8, and Douglas,
+Schommer-Pries and Snyder, _The balanced tensor product of module categories_, Prop. 1.4.
 -/
 
 public section

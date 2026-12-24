@@ -11,35 +11,42 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Equalizers
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits commute with cokernels
 
-Let `α : F ⟶ G` and `π : G ⟶ H` be natural transformations of diagrams `J ⥤ D` such that each
-component `π j` is a cokernel of `α j`.  If `F` and `G` have colimit cocones, then a cocone on `H`
-whose apex is the cokernel of the map induced by `α` on the colimits is itself a colimit cocone
-(`TauCeti.isColimitOfIsColimitCokernelCofork`).  No existence of colimits or cokernels in `D` is
-assumed: all the relevant cocones and coforks are given.  This is the special case of
-`TauCeti.isColimitOfIsColimitCofork` for coequalizers with the zero morphism.
+Let $`\alpha : F \longrightarrow G` and $`\pi : G \longrightarrow H` be natural transformations of
+diagrams $`J \to D` such that each component $`\pi j` is a cokernel of $`\alpha j`. If $`F` and $`G`
+have colimit cocones, then a cocone on $`H` whose apex is the cokernel of the map induced by
+$`\alpha` on the colimits is itself a colimit cocone
+({forward}`TauCeti.isColimitOfIsColimitCokernelCofork`). No existence of colimits or cokernels in
+$`D` is assumed: all the relevant cocones and coforks are given. This is the special case of
+{name}`TauCeti.isColimitOfIsColimitCofork` for coequalizers with the zero morphism.
 
 This is how a quotient construction, such as relative chains as the quotient of the chains of a
 space by those of a subspace, inherits a colimit description from the two objects it is formed
 from.
 
-Applying `Hom(W, -)` to a kernel or `Hom(-, W)` to a cokernel gives an exact pair of functions.
+Applying $`\operatorname{Hom}(W, -)` to a kernel or $`\operatorname{Hom}(-, W)` to a cokernel gives
+an exact pair of functions.
 
-A functor preserves the kernel of `g` as soon as it preserves the kernel of `f` and a commutative
-square from `f` to `g` induces isomorphisms on kernels before and after applying the functor
-(`CategoryTheory.Limits.isIso_kernelComparison_of_isIso_kernel_map`); the two kernel comparison
-maps are then isomorphic as arrows (`CategoryTheory.Limits.kernelComparisonArrowIso`).
+A functor preserves the kernel of $`g` as soon as it preserves the kernel of $`f` and a commutative
+square from $`f` to $`g` induces isomorphisms on kernels before and after applying the functor
+({forward}`CategoryTheory.Limits.isIso_kernelComparison_of_isIso_kernel_map`); the two kernel
+comparison maps are then isomorphic as arrows
+({forward}`CategoryTheory.Limits.kernelComparisonArrowIso`).
 
 In a preadditive category, a morphism of arrows that is a homotopy equivalence induces isomorphisms
-of kernels and of cokernels (`CategoryTheory.Limits.kernel.mapIsoOfHomotopy`,
-`CategoryTheory.Limits.cokernel.mapIsoOfHomotopy`).
+of kernels and of cokernels ({forward}`CategoryTheory.Limits.kernel.mapIsoOfHomotopy`,
+{forward}`CategoryTheory.Limits.cokernel.mapIsoOfHomotopy`).
 
 The file also records that the square of a cokernel against a zero object is a pushout
-(`CategoryTheory.IsPushout.of_isColimit_cokernelCofork`), and that so is the square comparing the
-cokernels of `i` and of `i ≫ j` (`CategoryTheory.IsPushout.of_isColimit_cokernelCofork_comp`).
+({forward}`CategoryTheory.IsPushout.of_isColimit_cokernelCofork`), and that so is the square
+comparing the cokernels of $`i` and of $`i \gg j`
+({forward}`CategoryTheory.IsPushout.of_isColimit_cokernelCofork_comp`).
 -/
 
 public section
@@ -55,9 +62,10 @@ variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D]
   {cF : Cocone F} {cG : Cocone G} {cH : Cocone H} {f : cF.pt ⟶ cG.pt} {p : cG.pt ⟶ cH.pt}
   {wp : f ≫ p = 0}
 
-/-- **Colimits commute with cokernels.**  Let `π j` be a cokernel of `α j` for every `j`, let `cF`
-and `cG` be colimit cocones, and let `f` and `p` be maps of apexes compatible with `α` and `π`.
-If `p` is a cokernel of `f`, then `cH` is a colimit cocone. -/
+/-- *Colimits commute with cokernels.* Let $`\pi j` be a cokernel of $`\alpha j` for every $`j`, let
+{lean}`cF` and {lean}`cG` be colimit cocones, and let {lean}`f` and {lean}`p` be maps of apexes
+compatible with {lean}`α` and {lean}`π`. If {lean}`p` is a cokernel of {lean}`f`, then {lean}`cH` is
+a colimit cocone. -/
 def isColimitOfIsColimitCokernelCofork (hπ : ∀ j, IsColimit (CokernelCofork.ofπ _ (w j)))
     (hF : IsColimit cF) (hG : IsColimit cG)
     (hf : ∀ j, cF.ι.app j ≫ f = α.app j ≫ cG.ι.app j)
@@ -71,7 +79,8 @@ namespace CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 
-/-- Applying `Hom(W, -)` to a limiting kernel fork and its defining map gives an exact pair. -/
+/-- Applying $`\operatorname{Hom}(W, -)` to a limiting kernel fork and its defining map gives an
+exact pair. -/
 theorem IsLimit.exact_postcomp {Y Z : C} {g : Y ⟶ Z} {s : KernelFork g}
     (h : IsLimit s) (W : C) :
     Function.Exact (fun a : W ⟶ s.pt ↦ a ≫ s.ι) (fun b : W ⟶ Y ↦ b ≫ g) := by
@@ -80,7 +89,7 @@ theorem IsLimit.exact_postcomp {Y Z : C} {g : Y ⟶ Z} {s : KernelFork g}
   · obtain ⟨a, ha⟩ := KernelFork.IsLimit.lift' h b hb
     exact ⟨a, ha⟩
 
-/-- Applying `Hom(-, W)` to a colimiting cokernel cofork and its defining map gives
+/-- Applying $`\operatorname{Hom}(-, W)` to a colimiting cokernel cofork and its defining map gives
 an exact pair. -/
 theorem IsColimit.exact_precomp {X Y : C} {f : X ⟶ Y} {s : CokernelCofork f}
     (h : IsColimit s) (W : C) :
@@ -99,10 +108,10 @@ variable {D : Type*} [Category* D] [HasZeroMorphisms D] (G : C ⥤ D) [G.Preserv
   [IsIso (kernel.map (G.map f) (G.map g) (G.map p) (G.map q)
     ((G.map_comp f q).symm.trans ((congrArg G.map hpq).trans (G.map_comp p g))))]
 
-/-- A commutative square from `f` to `g` whose induced maps on kernels, before and after applying
-`G`, are isomorphisms identifies the kernel comparison maps of `f` and of `g` as arrows. So `G`
-preserves the kernel of `f` up to an epimorphism, or a monomorphism, exactly when it does so for
-`g`. -/
+/-- A commutative square from {lean}`f` to {lean}`g` whose induced maps on kernels, before and after
+applying {lean}`G`, are isomorphisms identifies the kernel comparison maps of {lean}`f` and of
+{lean}`g` as arrows. So {lean}`G` preserves the kernel of {lean}`f` up to an epimorphism, or a
+monomorphism, exactly when it does so for {lean}`g`. -/
 noncomputable def kernelComparisonArrowIso :
     Arrow.mk (kernelComparison f G) ≅ Arrow.mk (kernelComparison g G) :=
   Arrow.isoMk (G.mapIso (asIso (kernel.map f g p q hpq)))
@@ -150,9 +159,9 @@ namespace CategoryTheory.Limits
 variable {C : Type*} [Category* C] [Preadditive C] {A B A' B' : C} {f : A ⟶ B} {g : A' ⟶ B'}
   {p : A ⟶ A'} {q : B ⟶ B'} {p' : A' ⟶ A} {q' : B' ⟶ B}
 
-/-- A morphism `(p, q)` from an arrow `f` to an arrow `g` that has a morphism `(p', q')` back
-such that `p ≫ p'` and `p' ≫ p` are homotopic to the identities induces an isomorphism of
-kernels. -/
+/-- A morphism $`(p, q)` from an arrow {lean}`f` to an arrow {lean}`g` that has a morphism
+$`(p', q')` back such that $`p \gg p'` and $`p' \gg p` are homotopic to the identities induces an
+isomorphism of kernels. -/
 @[expose, simps]
 noncomputable def kernel.mapIsoOfHomotopy [HasKernel f] [HasKernel g] (w : f ≫ q = p ≫ g)
     (w' : g ≫ q' = p' ≫ f) (h : B ⟶ A) (hh : f ≫ h = 𝟙 A - p ≫ p') (h' : B' ⟶ A')
@@ -166,9 +175,9 @@ noncomputable def kernel.mapIsoOfHomotopy [HasKernel f] [HasKernel g] (w : f ≫
     ext
     simp [show p' ≫ p = 𝟙 A' - g ≫ h' by rw [hh']; abel, Preadditive.comp_sub]
 
-/-- A morphism `(p, q)` from an arrow `f` to an arrow `g` that has a morphism `(p', q')` back
-such that `q ≫ q'` and `q' ≫ q` are homotopic to the identities induces an isomorphism of
-cokernels. -/
+/-- A morphism $`(p, q)` from an arrow {lean}`f` to an arrow {lean}`g` that has a morphism
+$`(p', q')` back such that $`q \gg q'` and $`q' \gg q` are homotopic to the identities induces an
+isomorphism of cokernels. -/
 @[expose, simps]
 noncomputable def cokernel.mapIsoOfHomotopy [HasCokernel f] [HasCokernel g] (w : p ≫ g = f ≫ q)
     (w' : p' ≫ f = g ≫ q') (h : B ⟶ A) (hh : h ≫ f = 𝟙 B - q ≫ q') (h' : B' ⟶ A')
@@ -192,9 +201,9 @@ namespace CategoryTheory.IsPushout
 
 open Limits
 
-/-- **The square of a cokernel against a zero object is a pushout**: if `g : X₂ ⟶ X₃` is a
-cokernel of `f : X₁ ⟶ X₂` and `Y` is a zero object, the square with `X₁ ⟶ Y ⟶ X₃` is a pushout
-square. -/
+/-- *The square of a cokernel against a zero object is a pushout*: if $`g : X_2 \longrightarrow X_3`
+is a cokernel of $`f : X_1 \longrightarrow X_2` and {lean}`Y` is a zero object, the square with
+$`X_1 \longrightarrow Y \longrightarrow X_3` is a pushout square. -/
 theorem of_isColimit_cokernelCofork {C : Type*} [Category* C] [HasZeroMorphisms C]
     {X₁ X₂ X₃ Y : C} {f : X₁ ⟶ X₂} {g : X₂ ⟶ X₃} {w : f ≫ g = 0}
     (hg : IsColimit (CokernelCofork.ofπ g w)) (hY : IsZero Y) :
@@ -205,10 +214,10 @@ theorem of_isColimit_cokernelCofork {C : Type*} [Category* C] [HasZeroMorphisms 
     (fun _ _ hm _ ↦ Cofork.IsColimit.hom_ext hg
       (hm.trans (CokernelCofork.IsColimit.desc' hg _ _).property.symm)))
 
-/-- **The cokernel square of a composite.** If `p : Y ⟶ Z` is a cokernel of `i : X ⟶ Y` and
-`c : W ⟶ Q` is a cokernel of `i ≫ j`, then the square formed by `j`, `p`, `c` and a map
-`α : Z ⟶ Q` with `j ≫ c = p ≫ α` (necessarily the map induced between the cokernels) is a
-pushout. -/
+/-- *The cokernel square of a composite.* If $`p : Y \longrightarrow Z` is a cokernel of
+$`i : X \longrightarrow Y` and $`c : W \longrightarrow Q` is a cokernel of $`i \gg j`, then the
+square formed by {lean}`j`, {lean}`p`, {lean}`c` and a map $`\alpha : Z \longrightarrow Q` with
+$`j \gg c = p \gg \alpha` (necessarily the map induced between the cokernels) is a pushout. -/
 theorem of_isColimit_cokernelCofork_comp {C : Type*} [Category* C] [HasZeroMorphisms C]
     {X Y Z W Q : C} {i : X ⟶ Y} {p : Y ⟶ Z} {hip : i ≫ p = 0}
     (hp : IsColimit (CokernelCofork.ofπ p hip)) {j : Y ⟶ W} {c : W ⟶ Q} {hc : (i ≫ j) ≫ c = 0}

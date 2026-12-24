@@ -7,14 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant
 public import Mathlib.Order.SuccPred.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eventually constant functors from their successor maps
 
-A functor `F : J ⥤ C` on a succ-archimedean order is eventually constant from `m` as soon as
-`F.map (j ⟶ Order.succ j)` is an isomorphism for every `j ≥ m`
-(`CategoryTheory.Functor.isEventuallyConstantFrom_of_isIso_map_succ`): every map `j ⟶ j'` with
-`m ≤ j` is a composite of such successor maps.
+A functor $`F : J \to C` on a succ-archimedean order is eventually constant from $`m` as soon as
+$`F(j \longrightarrow \operatorname{succ}(j))` is an isomorphism for every $`j \ge m`
+({forward}`CategoryTheory.Functor.isEventuallyConstantFrom_of_isIso_map_succ`): every map
+$`j \longrightarrow j'` with $`m \le j` is a composite of such successor maps.
 -/
 
 public section
@@ -23,8 +26,8 @@ namespace CategoryTheory.Functor
 
 variable {J C : Type*} [Preorder J] [SuccOrder J] [IsSuccArchimedean J] [Category* C]
 
-/-- A functor on a succ-archimedean order whose successor maps are isomorphisms from `m` on is
-eventually constant from `m`. -/
+/-- A functor on a succ-archimedean order whose successor maps are isomorphisms from {lean}`m` on is
+eventually constant from {lean}`m`. -/
 theorem isEventuallyConstantFrom_of_isIso_map_succ {F : J ⥤ C} {m : J}
     (h : ∀ j, m ≤ j → IsIso (F.map (homOfLE (Order.le_succ j)))) :
     F.IsEventuallyConstantFrom m := by
@@ -40,7 +43,7 @@ theorem isEventuallyConstantFrom_of_isIso_map_succ {F : J ⥤ C} {m : J}
     infer_instance
 
 /-- A tower on a succ-archimedean order whose successor transitions are isomorphisms from
-`m` on is eventually constant to `op m`. -/
+{lean}`m` on is eventually constant to $`\operatorname{op} m`. -/
 theorem isEventuallyConstantTo_of_isIso_map_succ {F : Jᵒᵖ ⥤ C} {m : J}
     (h : ∀ j, m ≤ j → IsIso (F.map (homOfLE (Order.le_succ j)).op)) :
     F.IsEventuallyConstantTo (Opposite.op m) := by

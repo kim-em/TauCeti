@@ -8,19 +8,23 @@ module
 public import Mathlib.CategoryTheory.Monad.Basic
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import TauCeti.AlgebraicTopology.SimplexCategory.GeneratorsRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial resolution of a comonad
 
-A comonad `G` gives a simplicial object with terms `G^(n+1) X`. Faces apply the
+A comonad $`G` gives a simplicial object with terms $`G^{n+1} X`. Faces apply the
 counit and degeneracies apply the comultiplication at the indicated position.
 The simplicial identities are precisely naturality and the comonad axioms.
 This construction supplies the simplicial object underlying the standard
 polynomial resolution when applied to the free-polynomial comonad.
 
-`Comonad.resolutionStageSuccObjIso` identifies `G^n (G X)` with `G^(n+1) X`, moving the
-innermost layer to the outside. Through it, the last face is the counit at the innermost position,
-and the remaining faces and degeneracies are those of the resolution of `G X`.
+{forward (full := CategoryTheory.Comonad.resolutionStageSuccObjIso)}`Comonad.resolutionStageSuccObjIso`
+identifies $`G^n (G X)` with $`G^{n+1} X`, moving the innermost layer to the outside. Through it,
+the last face is the counit at the innermost position, and the remaining faces and degeneracies are
+those of the resolution of $`G X`.
 
 ## References
 
@@ -28,7 +32,7 @@ and the remaining faces and degeneracies are those of the resolution of `G X`.
 
 The assembly lifts the faces and degeneracies through Mathlib's simplex-category
 presentation by Robin Carlier, then precomposes with its inverse
-`SimplexCategoryGenRel.fromSimplexCategory`, using Tau Ceti's proof that the
+{name}`SimplexCategoryGenRel.fromSimplexCategory`, using Tau Ceti's proof that the
 comparison with the simplex category is an equivalence.
 -/
 
@@ -41,7 +45,7 @@ namespace CategoryTheory.Comonad
 universe v u
 variable {C : Type u} [Category.{v} C] (G : Comonad C)
 
-/-- The `n`-fold iterate of a comonad, including the identity in degree zero.
+/-- The $`n`-fold iterate of a comonad, including the identity in degree zero.
 Exposed so the source and target types of the recursive operators compute. -/
 @[expose] def resolutionStage : ℕ → C ⥤ C
   | 0 => 𝟭 C
@@ -51,14 +55,14 @@ Exposed so the source and target types of the recursive operators compute. -/
 @[simp] lemma resolutionStage_succ (n : ℕ) :
     G.resolutionStage (n + 1) = G.resolutionStage n ⋙ (G : C ⥤ C) := (rfl)
 
-/-- Apply the counit at position `i` in an iterated comonad. Degree zero is the
-augmentation `G X → X`. -/
+/-- Apply the counit at position $`i` in an iterated comonad. Degree zero is the
+augmentation $`G X \to X`. -/
 def resolutionFace : ∀ n, Fin (n + 1) → (G.resolutionStage (n + 1) ⟶ G.resolutionStage n)
   | 0, _ => G.ε
   | n + 1, i => Fin.cases (whiskerLeft (G.resolutionStage (n + 1)) G.ε)
       (fun j ↦ whiskerRight (resolutionFace n j) (G : C ⥤ C)) i
 
-/-- Apply the comultiplication at position `i` in an iterated comonad. -/
+/-- Apply the comultiplication at position $`i` in an iterated comonad. -/
 def resolutionDegeneracy : ∀ n, Fin (n + 1) →
     (G.resolutionStage (n + 1) ⟶ G.resolutionStage (n + 2))
   | 0, _ => G.δ
@@ -302,9 +306,9 @@ lemma resolutionDegeneracy_comp_resolutionFace_succ_app
       (G.resolutionDegeneracy n i).app X ≫ (G.resolutionDegeneracy (n + 1) j.succ).app X :=
   congr_app (G.resolutionDegeneracy_comp_resolutionDegeneracy n i j h) X
 
-/-- Moving the innermost layer of an iterated comonad to the outside: `G^n (G X) ≅ G^(n+1) X`.
-For each fixed `n` it is the identity of `G^(n+1) X`; it records this identification of the two
-iterates, which holds only up to computation for variable `n`. -/
+/-- Moving the innermost layer of an iterated comonad to the outside: $`G^n (G X) \cong G^{n+1} X`.
+For each fixed {lean}`n` it is the identity of $`G^{n+1} X`; it records this identification of the
+two iterates, which holds only up to computation for variable {lean}`n`. -/
 def resolutionStageSuccObjIso : ∀ (n : ℕ) (X : C),
     (G.resolutionStage n).obj (G.obj X) ≅ (G.resolutionStage (n + 1)).obj X
   | 0, X => Iso.refl (G.obj X)
@@ -333,7 +337,7 @@ lemma resolutionStageSuccObjIso_succ_hom (n : ℕ) (X : C) :
     rw [← Fin.succ_last, resolutionFace_succ_app, resolutionStageSuccObjIso_succ_hom]
     exact (G.map_comp _ _).symm.trans (congrArg G.map ih)
 
-/-- Every face but the last is a face of the resolution of `G X`. -/
+/-- Every face but the last is a face of the resolution of $`G X`. -/
 @[reassoc] lemma resolutionStageSuccObjIso_hom_comp_resolutionFace_castSucc (n : ℕ)
     (j : Fin (n + 1)) (X : C) :
     (G.resolutionStageSuccObjIso (n + 1) X).hom ≫ (G.resolutionFace (n + 1) j.castSucc).app X =
@@ -355,7 +359,7 @@ lemma resolutionStageSuccObjIso_succ_hom (n : ℕ) (X : C) :
         resolutionStageSuccObjIso_succ_hom, resolutionStageSuccObjIso_succ_hom]
       exact (G.map_comp _ _).symm.trans ((congrArg G.map (ih j)).trans (G.map_comp _ _))
 
-/-- Every degeneracy but the last is a degeneracy of the resolution of `G X`. -/
+/-- Every degeneracy but the last is a degeneracy of the resolution of $`G X`. -/
 @[reassoc] lemma resolutionStageSuccObjIso_hom_comp_resolutionDegeneracy_castSucc (n : ℕ)
     (j : Fin (n + 1)) (X : C) :
     (G.resolutionStageSuccObjIso (n + 1) X).hom ≫
@@ -421,7 +425,7 @@ private lemma resolutionPresentation_map {a b : FreeSimplexQuiver} (f : a ⟶ b)
   rw [Quotient.lift_map_functor_map]
   exact G.resolutionPaths_map f
 
-/-- The simplicial resolution, functorial in its input object. Its `n`th term is `G^(n+1)`.
+/-- The simplicial resolution, functorial in its input object. Its $`n`th term is $`G^{n+1}`.
 The body is exposed so these term types compute in dependent statements. -/
 @[expose] noncomputable def simplicialResolution : C ⥤ SimplicialObject C :=
   (SimplexCategoryGenRel.fromSimplexCategory ⋙ G.resolutionPresentation).leftOp.flip

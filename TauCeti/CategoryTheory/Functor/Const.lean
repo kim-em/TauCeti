@@ -8,16 +8,20 @@ module
 public import Mathlib.CategoryTheory.Functor.Const
 public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.CategoryTheory.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whiskering with constant functors
 
-This file supplements `Mathlib.CategoryTheory.Functor.Const` with:
-* `CategoryTheory.Functor.whiskerRight_const`: right-whiskering any natural transformation by a
-  constant functor equals the identity.
-* `CategoryTheory.Functor.whiskeringRightCompEvaluationConstIso`: natural isomorphism bundling
-  `Functor.constComp J X F` in `F : C ⥤ D`.
-* `CategoryTheory.Functor.prod'_const`: pairing a functor with a constant functor factors
+This file supplements {module}`Mathlib.CategoryTheory.Functor.Const` with:
+* {forward}`CategoryTheory.Functor.whiskerRight_const`: right-whiskering any natural transformation
+  by a constant functor equals the identity.
+* {forward}`CategoryTheory.Functor.whiskeringRightCompEvaluationConstIso`: natural isomorphism
+  bundling {name (full := CategoryTheory.Functor.constComp)}`Functor.constComp` applied to $`J`,
+  $`X` and $`F` in $`F : C \to D`.
+* {forward}`CategoryTheory.Functor.prod'_const`: pairing a functor with a constant functor factors
   through the functor.
 -/
 
@@ -27,15 +31,17 @@ namespace CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-/-- Right-whiskering any natural transformation `f : X ⟶ Y` by a constant functor
-`(const C).obj B` is the identity natural transformation. -/
+/-- Right-whiskering any natural transformation $`f : X \longrightarrow Y` by a constant functor
+{lean}`(const C).obj B` is the identity natural transformation. -/
 @[simp] lemma whiskerRight_const {J : Type u₁} [Category.{v₁} J] {C : Type u₂} [Category.{v₂} C]
     {D : Type u₃} [Category.{v₃} D] {X Y : J ⥤ C} (f : X ⟶ Y) (B : D) :
     whiskerRight f ((const C).obj B) = 𝟙 _ := by ext j; rfl
 
-/-- Natural isomorphism bundling `Functor.constComp J X F` in `F : C ⥤ D`: evaluating
-`whiskeringRight J C D` at `(const J).obj X` agrees naturally with evaluation at `X` followed by
-`const J`. -/
+/-- Natural isomorphism bundling
+{name (full := CategoryTheory.Functor.constComp)}`Functor.constComp` applied to $`J`, $`X` and $`F`
+in $`F : C \to D`: evaluating {lean}`whiskeringRight J C D` at {lean}`(const J).obj X` agrees
+naturally with evaluation at {lean}`X` followed by
+{name (full := CategoryTheory.Functor.const)}`const` applied to $`J`. -/
 def whiskeringRightCompEvaluationConstIso (J : Type u₁) [Category.{v₁} J]
     {C : Type u₂} [Category.{v₂} C] (D : Type u₃) [Category.{v₃} D] (X : C) :
     whiskeringRight J C D ⋙ (evaluation (J ⥤ C) (J ⥤ D)).obj ((const J).obj X) ≅
@@ -52,8 +58,8 @@ def whiskeringRightCompEvaluationConstIso (J : Type u₁) [Category.{v₁} J]
     (whiskeringRightCompEvaluationConstIso J D X).inv.app F = (constComp J X F).inv := by
   simp [whiskeringRightCompEvaluationConstIso]
 
-/-- Pairing a functor `F : C ⥤ D` with a constant functor factors through `F` followed by
-pairing the identity on `D` with the same constant functor. -/
+/-- Pairing a functor {lean}`F : C ⥤ D` with a constant functor factors through {lean}`F` followed
+by pairing the identity on {lean}`D` with the same constant functor. -/
 lemma prod'_const {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
     {E : Type u₃} [Category.{v₃} E] (F : C ⥤ D) (e : E) :
     F.prod' ((const C).obj e) = F ⋙ (𝟭 D).prod' ((const D).obj e) := by
