@@ -8,16 +8,19 @@ module
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart readings of pulled-back sections
 
-Let `Ψ : N → M` be a diffeomorphism of manifolds modelled on `ℝⁿ` and `E → M` a smooth complex
-vector bundle with finite-dimensional fibres. Chart and frame data of `E` transport along `Ψ` to
-data of the pullback bundle `Ψ^* E`: the charts `Ψ ≫ eᵢ`, the same cutoffs `ψᵢ`, the pulled-back
-trivializations and the functions `ρᵢ ∘ Ψ`. The chart readings (`TauCeti.sectionChartReading`) of
-the pullback `u ∘ Ψ` of a section in the transported data are those of `u`
-(`Diffeomorph.sectionChartReading_pullback`).
+Let $`\Psi : N \to M` be a diffeomorphism of manifolds modelled on $`\mathbb{R}^n` and $`E \to M` a
+smooth complex vector bundle with finite-dimensional fibres. Chart and frame data of $`E` transport
+along $`\Psi` to data of the pullback bundle $`\Psi^* E`: the charts $`\Psi \gg e_i`, the same
+cutoffs $`\psi_i`, the pulled-back trivializations and the functions $`\rho_i \circ \Psi`. The chart
+readings ({name}`TauCeti.sectionChartReading`) of the pullback $`u \circ \Psi` of a section in the
+transported data are those of $`u` ({forward}`Diffeomorph.sectionChartReading_pullback`).
 -/
 
 public section
@@ -44,11 +47,12 @@ variable {n : ℕ} {M N : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateS
   (ρ : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet)
   (b : Module.Basis κ ℂ V)
 
-/-- **Chart readings of a pulled-back section.** Transport chart and frame data of `E` along a
-diffeomorphism `Ψ : N → M`: the charts `Ψ ≫ eᵢ` of `N`, which have the same targets as the `eᵢ`,
-the same cutoffs `ψᵢ`, the pulled-back trivializations `Ψ^* tᵢ` of `Ψ^* E` and the functions
-`ρᵢ ∘ Ψ`. The chart readings of the pullback `u ∘ Ψ` of a smooth section `u` of `E` in these data
-are the chart readings of `u` in the original data. -/
+/-- *Chart readings of a pulled-back section.* Transport chart and frame data of {lean}`E` along a
+diffeomorphism $`\Psi : N \to M`: the charts $`\Psi \gg e_i` of {lean}`N`, which have the same
+targets as the $`e_i`, the same cutoffs $`\psi_i`, the pulled-back trivializations $`\Psi^* t_i` of
+$`\Psi^* E` and the functions $`\rho_i \circ \Psi`. The chart readings of the pullback
+$`u \circ \Psi` of a smooth section {lean}`u` of {lean}`E` in these data are the chart readings of
+{lean}`u` in the original data. -/
 theorem sectionChartReading_pullback (s : ℝ) (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     sectionChartReading (fun i ↦ Ψ.transOpenPartialHomeomorph_mem_maximalAtlas le_rfl (he i)) ψ
         (fun i ↦ (t i).pullback (ContinuousMap.ofClass Ψ.toContMDiffMap))

@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Geometry.Manifold.Sobolev.BesselPotential
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chart readings of sections in `H^{σ,p}` and the `L²` Sobolev space of a bundle
+# Chart readings of sections in $`H^{\sigma,p}` and the $`L^2` Sobolev space of a bundle
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E` a smooth complex vector bundle over `M` with
-finite-dimensional model fibre `V`. A smooth section `u` of `E` is read through finitely many
-cutoffs `ψᵢ` in charts `eᵢ`, trivializations `tᵢ` with cutoffs `ρᵢ` and a basis `(b_k)` of `V`, as
-the Schwartz functions `ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)` on `ℝⁿ`
-(`Bundle.Trivialization.cutoffFrameCoeff`). Its `H^{σ,p}` norms
-`∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖_{H^{σ,p}}`, for `1 < p < ∞`, and its norm in the `L²` Sobolev
-space `H^σ(M; E)` of these readings (`TauCeti.toSectionChartSobolevSpace`) control each other at a
-loss of orders.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E` a smooth complex vector bundle over $`M`
+with finite-dimensional model fibre $`V`. A smooth section $`u` of $`E` is read through finitely
+many cutoffs $`\psi_i` in charts $`e_i`, trivializations $`t_i` with cutoffs $`\rho_i` and a basis
+$`(b_k)` of $`V`, as the Schwartz functions
+$`\psi_i \cdot (\rho_i(b_k)\cdot(t_i(u)) \circ e_i^{-1})` on $`\mathbb{R}^n`
+({name}`Bundle.Trivialization.cutoffFrameCoeff`). Its $`H^{\sigma,p}` norms
+$`\sum_i \sum_k \|\psi_i \cdot (\rho_i(b_k)\cdot(t_i(u)) \circ e_i^{-1})\|_{H^{\sigma,p}}`, for
+$`1 < p < \infty`, and its norm in the $`L^2` Sobolev space $`H^\sigma(M; E)` of these readings
+({name}`TauCeti.toSectionChartSobolevSpace`) control each other at a loss of orders.
 
-The readings are supported in the fixed compact supports of the cutoffs `ψᵢ`, and for such Schwartz
-functions the `H^{σ,p}` norm controls the `H^{τ,q}` norm whenever `τ ≤ σ` and
-`τ + n (1 / p - 1 / q) ≤ σ`
-(`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_le`). Taking `q = 2` or
-`p = 2` compares the two scales. This is the bundle form of
-`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toChartSobolevSpace` and
-`TauCeti.exists_norm_toChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`, for functions.
+The readings are supported in the fixed compact supports of the cutoffs $`\psi_i`, and for such
+Schwartz functions the $`H^{\sigma,p}` norm controls the $`H^{\tau,q}` norm whenever
+$`\tau \le \sigma` and $`\tau + n (1 / p - 1 / q) \le \sigma`
+({name}`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_le`). Taking
+$`q = 2` or $`p = 2` compares the two scales. This is the bundle form of
+{name}`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toChartSobolevSpace` and
+{name}`TauCeti.exists_norm_toChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`, for
+functions.
 
 ## Main results
 
-* `TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toSectionChartSobolevSpace`:
-  the `L²` Sobolev norm of order `s` controls the `H^{τ,p}` norms of the readings when
-  `τ + n (1 / 2 - 1 / p) ≤ s`.
-* `TauCeti.exists_norm_toSectionChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`:
-  the `H^{σ,p}` norms of the readings control the `L²` Sobolev norm of order `τ` when
-  `τ + n (1 / p - 1 / 2) ≤ σ`.
+* {forward}`TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toSectionChartSobolevSpace`:
+  the $`L^2` Sobolev norm of order $`s` controls the $`H^{\tau,p}` norms of the readings when
+  $`\tau + n (1 / 2 - 1 / p) \le s`.
+* {forward}`TauCeti.exists_norm_toSectionChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`:
+  the $`H^{\sigma,p}` norms of the readings control the $`L^2` Sobolev norm of order $`\tau` when
+  $`\tau + n (1 / p - 1 / 2) \le \sigma`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.7.1 (embeddings of the spaces
-  `H^{s,p}`) and §3.3.2 (spaces of distributions with compact support on `ℝⁿ`).
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.7.1 (embeddings of the spaces
+  $`H^{s,p}`) and §3.3.2 (spaces of distributions with compact support on $`\mathbb{R}^n`).
 -/
 
 public section
@@ -64,9 +69,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (ρ : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet)
   (b : Module.Basis κ ℂ V)
 
-/-- **From the `L²` Sobolev scale of a bundle to `H^{τ,p}`.** For `1 < p < ∞`, `τ ≤ s` and
-`τ + n (1 / 2 - 1 / p) ≤ s`, the norm of a smooth section `u` in the `L²` Sobolev space `H^s(M; E)`
-of the chart and frame readings controls `∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖_{H^{τ,p}}`. -/
+/-- *From the $`L^2` Sobolev scale of a bundle to $`H^{\tau,p}`.* For $`1 < p < \infty`,
+$`\tau \le s` and $`\tau + n (1 / 2 - 1 / p) \le s`, the norm of a smooth section $`u` in the $`L^2`
+Sobolev space $`H^s(M; E)` of the chart and frame readings controls
+$`\sum_i \sum_k \|\psi_i \cdot (\rho_i(b_k)\cdot(t_i(u)) \circ e_i^{-1})\|_{H^{\tau,p}}`. -/
 theorem exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toSectionChartSobolevSpace
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {s τ : ℝ} (hτs : τ ≤ s)
     (hδ : τ + n * ((2 : ℝ≥0∞).toReal⁻¹ - p.toReal⁻¹) ≤ s) :
@@ -86,10 +92,10 @@ theorem exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_toSectionChartSobolevS
   rw [sectionChartReading_apply] at hik
   exact mul_le_mul (le_abs_self _) hik (norm_nonneg _) (abs_nonneg _)
 
-/-- **From `H^{σ,p}` to the `L²` Sobolev scale of a bundle.** For `1 < p < ∞`, `τ ≤ σ` and
-`τ + n (1 / p - 1 / 2) ≤ σ`, the norm of a smooth section `u` in the `L²` Sobolev space `H^τ(M; E)`
-of the chart and frame readings is controlled by
-`∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖_{H^{σ,p}}`. -/
+/-- *From $`H^{\sigma,p}` to the $`L^2` Sobolev scale of a bundle.* For $`1 < p < \infty`,
+$`\tau \le \sigma` and $`\tau + n (1 / p - 1 / 2) \le \sigma`, the norm of a smooth section $`u` in
+the $`L^2` Sobolev space $`H^\tau(M; E)` of the chart and frame readings is controlled by
+$`\sum_i \sum_k \|\psi_i \cdot (\rho_i(b_k)\cdot(t_i(u)) \circ e_i^{-1})\|_{H^{\sigma,p}}`. -/
 theorem exists_norm_toSectionChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) {σ τ : ℝ} (hτσ : τ ≤ σ)
     (hδ : τ + n * (p.toReal⁻¹ - (2 : ℝ≥0∞).toReal⁻¹) ≤ σ) :

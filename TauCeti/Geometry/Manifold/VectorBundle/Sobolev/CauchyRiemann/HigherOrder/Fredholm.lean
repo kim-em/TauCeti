@@ -12,67 +12,74 @@ import TauCeti.Analysis.Fredholm.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Exponent
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order realizations of real Cauchy–Riemann operators are Fredholm
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V` and `1 < p < ∞`. This
-file proves McDuff–Salamon, Theorem C.1.10 (i), at every order, for closed surfaces: the
-realization `D_k : W^{k+1,p}(M, V) → W^{k,p}(M, Λ^{0,1} ⊗ V)`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL`) is Fredholm
-(`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevSuccL`), its kernel is that of the
-realization from `W^{1,p}` (`TauCeti.IsRealCauchyRiemannOperator.kerSobolevSuccLEquiv`), and its
-index depends neither on `k` nor on `p`
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_eq`). For a zeroth-order term `α` of class
-`W^{k+1,r}`, `r > 2`, the realization of `D + α` from `W^{k+2,q}`, `1 < q ≤ r`, is Fredholm with the
-same index (`TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevSuccL`,
-`TauCeti.IsRealCauchyRiemannOperator.index_perturbedSobolevSuccL`). Below the top order, for a
-zeroth-order term of class `W^{k+2,p}`, `p ≥ 2`, the realization of `D + α` from `W^{k+2,q}` is
-Fredholm with the same index at every `q > 1`
-(`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevSuccL`,
-`TauCeti.IsRealCauchyRiemannOperator.index_sobolevCoeffPerturbedSobolevSuccL`); the order-one case
-is `TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevL`.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V` and
+$`1 < p < \infty`. This file proves McDuff–Salamon, Theorem C.1.10 (i), at every order, for closed
+surfaces: the realization $`D_k : W^{k+1,p}(M, V) \to W^{k,p}(M, \Lambda^{0,1} \otimes V)`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL`) is Fredholm
+({forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevSuccL`), its kernel is that of the
+realization from $`W^{1,p}` ({forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevSuccLEquiv`),
+and its index depends neither on $`k` nor on $`p`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_eq`). For a zeroth-order term
+$`\alpha` of class $`W^{k+1,r}`, $`r > 2`, the realization of $`D + \alpha` from $`W^{k+2,q}`,
+$`1 < q \le r`, is Fredholm with the same index
+({forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevSuccL`,
+{forward}`TauCeti.IsRealCauchyRiemannOperator.index_perturbedSobolevSuccL`). Below the top order,
+for a zeroth-order term of class $`W^{k+2,p}`, $`p \ge 2`, the realization of $`D + \alpha` from
+$`W^{k+2,q}` is Fredholm with the same index at every $`q > 1`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevSuccL`,
+{forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevCoeffPerturbedSobolevSuccL`); the
+order-one case is
+{name}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevL`.
 
 ## The argument
 
-The realizations at consecutive orders form a commutative square with the inclusions `i`
-forgetting the highest weak derivative of a section and `j` forgetting that of a `(0,1)`-form
-(`TauCeti.IsRealCauchyRiemannOperator.zeroOneLowerOrdersL_sobolevSuccL`). Both are injective, and
-`j` has dense range (`TauCeti.denseRange_zeroOneLowerOrdersL`). The square has the regularity
-property: a section `ξ ∈ W^{k+1,p}` with `D ξ ∈ W^{k+1,p}` is in `W^{k+2,p}`, by the order-raising
-regularity `TauCeti.IsRealCauchyRiemannOperator.exists_chartValuesL_eq_of_chartValuesL_sobolevL_eq`.
-So the general comparison `ContinuousLinearMap.IsFredholm.of_regularity` passes the Fredholm
-property and the index from order `k + 1` to order `k + 2`
-(`ContinuousLinearMap.IsFredholm.index_eq_of_regularity`), and `LinearMap.kerEquivOfRegularity`
-identifies the kernels. The case `k = 0` is
-`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`, and the index at order one does not
-depend on `p` (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent`). The
+The realizations at consecutive orders form a commutative square with the inclusions $`i` forgetting
+the highest weak derivative of a section and $`j` forgetting that of a $`(0,1)`-form
+({name}`TauCeti.IsRealCauchyRiemannOperator.zeroOneLowerOrdersL_sobolevSuccL`). Both are injective,
+and $`j` has dense range ({name}`TauCeti.denseRange_zeroOneLowerOrdersL`). The square has the
+regularity property: a section $`\xi \in W^{k+1,p}` with $`D \xi \in W^{k+1,p}` is in $`W^{k+2,p}`,
+by the order-raising regularity
+{name}`TauCeti.IsRealCauchyRiemannOperator.exists_chartValuesL_eq_of_chartValuesL_sobolevL_eq`. So
+the general comparison {name}`ContinuousLinearMap.IsFredholm.of_regularity` passes the Fredholm
+property and the index from order $`k + 1` to order $`k + 2`
+({name}`ContinuousLinearMap.IsFredholm.index_eq_of_regularity`), and
+{name}`LinearMap.kerEquivOfRegularity` identifies the kernels. The case $`k = 0` is
+{name}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`, and the index at order one does not
+depend on $`p` ({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent`). The
 zeroth-order term is a compact perturbation
-(`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevSuccL_sub`,
-`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_sobolevCoeffPerturbedSobolevSuccL_sub`).
+({name}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevSuccL_sub`,
+{name}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_sobolevCoeffPerturbedSobolevSuccL_sub`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevSuccL`: the realization from `W^{k+1,p}`
-  is Fredholm.
-* `TauCeti.IsRealCauchyRiemannOperator.kerSobolevSuccLEquiv`: its kernel is linearly equivalent to
-  that of the realization from `W^{1,p}`, keeping the chart data
-  (`TauCeti.IsRealCauchyRiemannOperator.chartValuesL_kerSobolevSuccLEquiv`).
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL`,
-  `TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_eq`: its index is that of the realization
-  from `W^{1,p}`, and does not depend on the order or on the exponent.
-* `TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevSuccL`,
-  `TauCeti.IsRealCauchyRiemannOperator.index_perturbedSobolevSuccL`: `D + α` with `α ∈ W^{k+1,r}`
-  is Fredholm on `W^{k+2,q}` with the index of `D`.
-* `TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevSuccL`,
-  `TauCeti.IsRealCauchyRiemannOperator.index_sobolevCoeffPerturbedSobolevSuccL`: `D + α` with
-  `α ∈ W^{k+2,p}`, `p ≥ 2`, is Fredholm on `W^{k+2,q}` with the index of `D`, for every `q > 1`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevSuccL`: the realization from
+  $`W^{k+1,p}` is Fredholm.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevSuccLEquiv`: its kernel is linearly
+  equivalent to that of the realization from $`W^{1,p}`, keeping the chart data
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValuesL_kerSobolevSuccLEquiv`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_eq`: its index is that of the
+  realization from $`W^{1,p}`, and does not depend on the order or on the exponent.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevSuccL`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_perturbedSobolevSuccL`: $`D + \alpha` with
+  $`\alpha \in W^{k+1,r}` is Fredholm on $`W^{k+2,q}` with the index of $`D`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevSuccL`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevCoeffPerturbedSobolevSuccL`:
+  $`D + \alpha` with $`\alpha \in W^{k+2,p}`, $`p \ge 2`, is Fredholm on $`W^{k+2,q}` with the index
+  of $`D`, for every $`q > 1`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i), Lemma C.2.2 and Theorem C.2.3.
 -/
 
@@ -110,8 +117,9 @@ section Smooth
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 include hD hDs in
-/-- **Regularity across consecutive orders.** For `1 < p < ∞`, a section `x ∈ W^{k+1,p}` whose
-image under the realization of `D` is a `(0,1)`-form `y` of order `k + 1` lies in `W^{k+2,p}`. -/
+/-- *Regularity across consecutive orders.* For $`1 < p < \infty`, a section $`x \in W^{k+1,p}`
+whose image under the realization of {lean}`D` is a $`(0,1)`-form {lean}`y` of order $`k + 1` lies
+in $`W^{k+2,p}`. -/
 private theorem exists_lowerOrderL_eq_of_sobolevSuccL_eq (hp : 1 < p) (hp_top : p ≠ ⊤) {k : ℕ}
     {x : SobolevSection A volume p (k + 1)} {y : zeroOneSobolevSections A volume p (k + 1)}
     (h : hD.sobolevSuccL A hDs volume p k x = zeroOneLowerOrdersL A volume p k 1 y) :
@@ -133,9 +141,9 @@ private theorem exists_lowerOrderL_eq_of_sobolevSuccL_eq (hp : 1 < p) (hp_top : 
   rw [SectionChartData.chartValuesL_lowerOrderL, hζ, hξ]
 
 include hD hDs in
-/-- The inputs of the regularity comparison between the realizations at orders `k + 2` and
-`k + 1`, with `i` forgetting the highest weak derivative of a section and `j` that of a
-`(0,1)`-form: the square commutes, `i` and `j` are injective, and the square has the regularity
+/-- The inputs of the regularity comparison between the realizations at orders $`k + 2` and
+$`k + 1`, with $`i` forgetting the highest weak derivative of a section and $`j` that of a
+$`(0,1)`-form: the square commutes, $`i` and $`j` are injective, and the square has the regularity
 property. -/
 private theorem regularity_sobolevSuccL (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     (∀ x : SobolevSection A volume p (k + 1 + 1),
@@ -152,8 +160,8 @@ private theorem regularity_sobolevSuccL (hp : 1 < p) (hp_top : p ≠ ⊤) (k : �
   exact A.sectionChartData.lowerOrdersL_injective volume p (k + 1) 1
 
 include hD hDs in
-/-- The realization from `W^{k+1,p}` is Fredholm with the index of the realization from
-`W^{1,p}`, by induction on `k`. -/
+/-- The realization from $`W^{k+1,p}` is Fredholm with the index of the realization from
+$`W^{1,p}`, by induction on {lean}`k`. -/
 private theorem isFredholm_sobolevSuccL_and_index_eq (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     (hD.sobolevSuccL A hDs volume p k).IsFredholm ∧
       (hD.sobolevSuccL A hDs volume p k).index = (hD.sobolevL A hDs volume p).index := by
@@ -169,35 +177,36 @@ private theorem isFredholm_sobolevSuccL_and_index_eq (hp : 1 < p) (hp_top : p �
       (hT.index_eq_of_regularity hcomm hi hj hjd hreg).trans hidx⟩
 
 include hD hDs in
-/-- **Smooth real Cauchy–Riemann operators are Fredholm at every order** (McDuff–Salamon,
-Theorem C.1.10 (i), for smooth operators on closed surfaces). On a closed surface, the realization
-`W^{k+1,p}(M, V) → W^{k,p}(M, Λ^{0,1} ⊗ V)` of a smooth real Cauchy–Riemann operator `D`,
-`1 < p < ∞`, is a Fredholm operator. -/
+/-- *Smooth real Cauchy–Riemann operators are Fredholm at every order* (McDuff–Salamon, Theorem
+C.1.10 (i), for smooth operators on closed surfaces). On a closed surface, the realization
+$`W^{k+1,p}(M, V) \to W^{k,p}(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator
+{lean}`D`, $`1 < p < \infty`, is a Fredholm operator. -/
 theorem isFredholm_sobolevSuccL (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     (hD.sobolevSuccL A hDs volume p k).IsFredholm :=
   (isFredholm_sobolevSuccL_and_index_eq A hD hDs hp hp_top k).1
 
 include hD hDs in
-/-- **The index does not depend on the order.** The realization
-`W^{k+1,p}(M, V) → W^{k,p}(M, Λ^{0,1} ⊗ V)` of a smooth real Cauchy–Riemann operator, `1 < p < ∞`,
-has the index of its realization `W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`. -/
+/-- *The index does not depend on the order.* The realization
+$`W^{k+1,p}(M, V) \to W^{k,p}(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator,
+$`1 < p < \infty`, has the index of its realization
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`. -/
 theorem index_sobolevSuccL (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     (hD.sobolevSuccL A hDs volume p k).index = (hD.sobolevL A hDs volume p).index :=
   (isFredholm_sobolevSuccL_and_index_eq A hD hDs hp hp_top k).2
 
 include hD hDs in
-/-- **The index depends neither on the order nor on the exponent** (McDuff–Salamon, Theorem C.1.10
-(i), for smooth operators on closed surfaces). For `1 < p, p' < ∞` and orders `k, k'`, the
-realizations `W^{k+1,p}(M, V) → W^{k,p}(M, Λ^{0,1} ⊗ V)` and
-`W^{k'+1,p'}(M, V) → W^{k',p'}(M, Λ^{0,1} ⊗ V)` of a smooth real Cauchy–Riemann operator have the
-same index. -/
+/-- *The index depends neither on the order nor on the exponent* (McDuff–Salamon, Theorem C.1.10
+(i), for smooth operators on closed surfaces). For $`1 < p, p' < \infty` and orders $`k, k'`, the
+realizations $`W^{k+1,p}(M, V) \to W^{k,p}(M, \Lambda^{0,1} \otimes V)` and
+$`W^{k'+1,p'}(M, V) \to W^{k',p'}(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann
+operator have the same index. -/
 theorem index_sobolevSuccL_eq {p' : ℝ≥0∞} [Fact (1 ≤ p')] (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hp' : 1 < p') (hp'_top : p' ≠ ⊤) (k k' : ℕ) :
     (hD.sobolevSuccL A hDs volume p k).index = (hD.sobolevSuccL A hDs volume p' k').index := by
   rw [index_sobolevSuccL A hD hDs hp hp_top, index_sobolevSuccL A hD hDs hp' hp'_top,
     index_sobolevL_eq_of_exponent A hD hDs hp hp_top hp' hp'_top]
 
-/-- The kernels of the realizations at orders `k + 2` and `k + 1`, identified by forgetting the
+/-- The kernels of the realizations at orders $`k + 2` and $`k + 1`, identified by forgetting the
 highest weak derivative. -/
 private def kerSobolevSuccLEquivSucc (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     (hD.sobolevSuccL A hDs volume p (k + 1)).ker ≃ₗ[ℝ] (hD.sobolevSuccL A hDs volume p k).ker :=
@@ -206,12 +215,12 @@ private def kerSobolevSuccLEquivSucc (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ)
     (regularity_sobolevSuccL A hD hDs hp hp_top k).2.2.1
     (regularity_sobolevSuccL A hD hDs hp hp_top k).2.2.2
 
-/-- **The kernel does not depend on the order** (McDuff–Salamon, Theorem C.1.10 (i), for smooth
-operators on closed surfaces). For `1 < p < ∞`, the kernel of the realization
-`W^{k+1,p}(M, V) → W^{k,p}(M, Λ^{0,1} ⊗ V)` of a smooth real Cauchy–Riemann operator is linearly
-equivalent to the kernel of its realization `W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`, by an
-equivalence keeping the chart data
-(`TauCeti.IsRealCauchyRiemannOperator.chartValuesL_kerSobolevSuccLEquiv`). -/
+/-- *The kernel does not depend on the order* (McDuff–Salamon, Theorem C.1.10 (i), for smooth
+operators on closed surfaces). For $`1 < p < \infty`, the kernel of the realization
+$`W^{k+1,p}(M, V) \to W^{k,p}(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator
+is linearly equivalent to the kernel of its realization
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`, by an equivalence keeping the chart data
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValuesL_kerSobolevSuccLEquiv`). -/
 def kerSobolevSuccLEquiv (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     (hD.sobolevSuccL A hDs volume p k).ker ≃ₗ[ℝ] (hD.sobolevL A hDs volume p).ker :=
   -- Recursion through `Nat.rec`: the equation compiler is very slow on these types.
@@ -252,7 +261,7 @@ theorem chartValuesL_kerSobolevSuccLEquiv (hp : 1 < p) (hp_top : p ≠ ⊤) (k :
       SectionChartData.chartValuesL_lowerOrderL]
 
 include hD hDs in
-/-- **The dimension of the kernel does not depend on the order.** -/
+/-- *The dimension of the kernel does not depend on the order.* -/
 theorem finrank_ker_sobolevSuccL (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     Module.finrank ℝ (hD.sobolevSuccL A hDs volume p k).ker =
       Module.finrank ℝ (hD.sobolevL A hDs volume p).ker :=
@@ -260,15 +269,15 @@ theorem finrank_ker_sobolevSuccL (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
 
 end Smooth
 
-/-! ### Zeroth-order terms of class `W^{k+1,r}` -/
+/-! ### Zeroth-order terms of class $`W^{k+1,r}` -/
 
 section Perturbed
 
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))] (k : ℕ)
 
 include hD hDs in
-/-- An operator `W^{k+2,q} → W^{k+1,q}`, `q > 1`, differing from the realization of `D` by a compact
-operator is Fredholm with the index of the realization of `D` from `W^{1,q}`. -/
+/-- An operator $`W^{k+2,q} \to W^{k+1,q}`, $`q > 1`, differing from the realization of {lean}`D` by
+a compact operator is Fredholm with the index of the realization of {lean}`D` from $`W^{1,q}`. -/
 private theorem isFredholm_and_index_eq_of_isCompactOperator_sub (hq : 1 < q)
     {S : SobolevSection A volume q (k + 1 + 1) →L[ℝ] zeroOneSobolevSections A volume q (k + 1)}
     (hC : IsCompactOperator fun ξ ↦ S ξ - hD.sobolevSuccL A hDs volume q (k + 1) ξ) :
@@ -287,10 +296,10 @@ private theorem isFredholm_and_index_eq_of_isCompactOperator_sub (hq : 1 < q)
 variable {r : ℝ≥0} [Fact (1 ≤ (r : ℝ≥0∞))]
 
 include hD hDs in
-/-- **Real Cauchy–Riemann operators of class `W^{k+1,r}` are Fredholm** (McDuff–Salamon, Theorem
-C.1.10 (i), at the top order, on closed surfaces). For a smooth real Cauchy–Riemann operator `D`,
-`r > 2`, `1 < q ≤ r` and a `W^{k+1,r}` zeroth-order term `α`, the realization
-`D + α : W^{k+2,q}(M, V) → W^{k+1,q}(M, Λ^{0,1} ⊗ V)` is a Fredholm operator. -/
+/-- *Real Cauchy–Riemann operators of class $`W^{k+1,r}` are Fredholm* (McDuff–Salamon, Theorem
+C.1.10 (i), at the top order, on closed surfaces). For a smooth real Cauchy–Riemann operator
+{lean}`D`, $`r > 2`, $`1 < q \le r` and a $`W^{k+1,r}` zeroth-order term {lean}`α`, the realization
+$`D + \alpha : W^{k+2,q}(M, V) \to W^{k+1,q}(M, \Lambda^{0,1} \otimes V)` is a Fredholm operator. -/
 theorem isFredholm_perturbedSobolevSuccL (hr : 2 < r) (hq : 1 < q) (hqr : q ≤ r)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume r
       (k + 1)) :
@@ -299,10 +308,10 @@ theorem isFredholm_perturbedSobolevSuccL (hr : 2 < r) (hq : 1 < q) (hqr : q ≤ 
     (isCompactOperator_perturbedSobolevSuccL_sub A hD hDs k hr hq hqr α)).1
 
 include hD hDs in
-/-- **A `W^{k+1,r}` zeroth-order term does not change the index** (McDuff–Salamon, Theorem
-C.1.10 (i), at the top order, on closed surfaces). For a smooth real Cauchy–Riemann operator `D`,
-`r > 2`, `1 < q ≤ r` and a `W^{k+1,r}` zeroth-order term `α`, the realization of `D + α` from
-`W^{k+2,q}` has the index of the realization of `D` from `W^{1,q}`. -/
+/-- *A $`W^{k+1,r}` zeroth-order term does not change the index* (McDuff–Salamon, Theorem C.1.10
+(i), at the top order, on closed surfaces). For a smooth real Cauchy–Riemann operator {lean}`D`,
+$`r > 2`, $`1 < q \le r` and a $`W^{k+1,r}` zeroth-order term {lean}`α`, the realization of
+$`D + \alpha` from $`W^{k+2,q}` has the index of the realization of {lean}`D` from $`W^{1,q}`. -/
 theorem index_perturbedSobolevSuccL (hr : 2 < r) (hq : 1 < q) (hqr : q ≤ r)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume r
       (k + 1)) :
@@ -312,17 +321,18 @@ theorem index_perturbedSobolevSuccL (hr : 2 < r) (hq : 1 < q) (hqr : q ≤ r)
 
 end Perturbed
 
-/-! ### Zeroth-order terms of class `W^{k+2,p}` below the top order -/
+/-! ### Zeroth-order terms of class $`W^{k+2,p}` below the top order -/
 
 section SobolevCoeff
 
 variable {p q : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] [Fact (1 ≤ (q : ℝ≥0∞))] (k : ℕ)
 
 include hD hDs in
-/-- **Real Cauchy–Riemann operators below the top order are Fredholm** (McDuff–Salamon, Theorem
-C.1.10 (i), at the orders `2 ≤ m < ℓ`, on closed surfaces). For a smooth real Cauchy–Riemann
-operator `D`, `p ≥ 2`, every finite `q > 1` and a `W^{k+2,p}` zeroth-order term `α`, the
-realization `D + α : W^{k+2,q}(M, V) → W^{k+1,q}(M, Λ^{0,1} ⊗ V)` is a Fredholm operator. -/
+/-- *Real Cauchy–Riemann operators below the top order are Fredholm* (McDuff–Salamon, Theorem C.1.10
+(i), at the orders $`2 \le m < \mathcal{l}`, on closed surfaces). For a smooth real Cauchy–Riemann
+operator {lean}`D`, $`p \ge 2`, every finite $`q > 1` and a $`W^{k+2,p}` zeroth-order term
+{lean}`α`, the realization $`D + \alpha : W^{k+2,q}(M, V) \to W^{k+1,q}(M, \Lambda^{0,1} \otimes V)`
+is a Fredholm operator. -/
 theorem isFredholm_sobolevCoeffPerturbedSobolevSuccL (hp : 2 ≤ p) (hq : 1 < q)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1 + 1)) :
@@ -331,12 +341,13 @@ theorem isFredholm_sobolevCoeffPerturbedSobolevSuccL (hp : 2 ≤ p) (hq : 1 < q)
     (isCompactOperator_sobolevCoeffPerturbedSobolevSuccL_sub A hD hDs k hp hq α)).1
 
 include hD hDs in
-/-- **A zeroth-order term below the top order does not change the index** (McDuff–Salamon,
-Theorem C.1.10 (i), at the orders `2 ≤ m < ℓ`, on closed surfaces). For a smooth real
-Cauchy–Riemann operator `D`, `p ≥ 2`, every finite `q > 1` and a `W^{k+2,p}` zeroth-order term
-`α`, the realization of `D + α` from `W^{k+2,q}` has the index of the realization of `D` from
-`W^{1,q}`. By `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent` this index does
-not depend on `q`. -/
+/-- *A zeroth-order term below the top order does not change the index* (McDuff–Salamon, Theorem
+C.1.10 (i), at the orders $`2 \le m < \mathcal{l}`, on closed surfaces). For a smooth real
+Cauchy–Riemann operator {lean}`D`, $`p \ge 2`, every finite $`q > 1` and a $`W^{k+2,p}` zeroth-order
+term {lean}`α`, the realization of $`D + \alpha` from $`W^{k+2,q}` has the index of the realization
+of {lean}`D` from $`W^{1,q}`. By
+{name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent` this index does not depend
+on {lean}`q`. -/
 theorem index_sobolevCoeffPerturbedSobolevSuccL (hp : 2 ≤ p) (hq : 1 < q)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1 + 1)) :

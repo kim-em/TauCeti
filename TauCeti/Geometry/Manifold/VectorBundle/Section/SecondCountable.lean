@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Second countability of spaces of `C^n` bundle sections
+# Second countability of spaces of $`C^n` bundle sections
 
-The compact derivative topology `ContMDiffSection.frameTopology` on the `C^n` sections of a
+The compact derivative topology {name}`ContMDiffSection.frameTopology` on the $`C^n` sections of a
 vector bundle is induced by the tuple of weak Whitney frame coefficients
-(`ContMDiffSection.isInducing_sectionFrameCoordinates`). When there are countably many frame
+({name}`ContMDiffSection.isInducing_sectionFrameCoordinates`). When there are countably many frame
 domains, each sigma-compact, the base field is complete, the model space is locally compact, and
 the model fibre is second countable, each coefficient space is second countable
-(`ContMDiffMap.secondCountableTopology_manifoldWeakWhitney_of_sigmaCompact`), and so is the
+({name}`ContMDiffMap.secondCountableTopology_manifoldWeakWhitney_of_sigmaCompact`), and so is the
 section space. In particular it is separable. No covering condition is needed.
 
-This covers the spaces of `C^k` symmetric tensor fields, such as Riemannian metrics, on which
+This covers the spaces of $`C^k` symmetric tensor fields, such as Riemannian metrics, on which
 genericity arguments vary the metric.
 
 ## Main results
 
-* `ContMDiffSection.secondCountableTopology_frameTopology_of_sigmaCompactDomains`: the frame
-  topology is second countable.
+* {forward}`ContMDiffSection.secondCountableTopology_frameTopology_of_sigmaCompactDomains`: the
+  frame topology is second countable.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1.
 -/
 
 public section
@@ -55,7 +58,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
 /-- For countably many sigma-compact frame domains, on a manifold with locally compact model over a
-complete field and with second-countable model fibre, the compact derivative topology on `C^n`
+complete field and with second-countable model fibre, the compact derivative topology on $`C^n`
 sections is second countable, hence separable. -/
 theorem secondCountableTopology_frameTopology_of_sigmaCompactDomains [Countable ι]
     [CompleteSpace 𝕜] [LocallyCompactSpace E] [SecondCountableTopology F]

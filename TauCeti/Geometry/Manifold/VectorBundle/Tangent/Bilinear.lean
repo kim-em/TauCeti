@@ -10,6 +10,8 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 
+set_option doc.verso true
+
 /-!
 # Bilinear tangent fields on a model space
 

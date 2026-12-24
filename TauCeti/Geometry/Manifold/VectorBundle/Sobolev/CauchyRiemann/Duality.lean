@@ -21,87 +21,99 @@ import TauCeti.Analysis.Normed.Module.Dual.Adjoint
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Cokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for smooth real Cauchy–Riemann operators on closed surfaces
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact), smooth metrics on `TM` and `V`, and the Riemannian volume `dV`. Let `D` be a
-smooth real Cauchy–Riemann operator on `V`, realized as
-`D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` (`TauCeti.IsRealCauchyRiemannOperator.sobolevL`),
-`1 ≤ p < ∞`, and `D*` its formal adjoint on smooth `(0,1)`-forms, for compatible metrics and a
-smooth metric connection.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact), smooth metrics on $`TM` and $`V`, and the Riemannian volume $`dV`. Let $`D` be
+a smooth real Cauchy–Riemann operator on $`V`, realized as
+$`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`), $`1 \le p < \infty`, and $`D^*` its formal
+adjoint on smooth $`(0,1)`-forms, for compatible metrics and a smooth metric connection.
 
-* *Annihilators of the range.* Every continuous functional `Λ` on the `Lᵖ` `(0,1)`-forms that
-  vanishes on the range of `D` is the `L²` pairing `w ↦ ∫ ⟪η, w⟫ dV`
-  (`TauCeti.zeroOneHilbertSchmidtL`) with a smooth `(0,1)`-form `η` satisfying `D* η = 0`
-  (`TauCeti.IsRealCauchyRiemannOperator.exists_zeroOneHilbertSchmidtL_eq_of_annihilator`).
-  Conversely, by Green's formula, such pairings vanish on the range of `D`
-  (`TauCeti.IsRealCauchyRiemannOperator.annihilator_iff_exists_zeroOneHilbertSchmidtL_eq`).
-* *The duality (C.1.3).* For `1 < p`, a `(0,1)`-form is in the range of `D` exactly when it is
-  `L²`-orthogonal to every smooth `(0,1)`-form `η` with `D* η = 0`
-  (`TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_iff`): the range is closed, so it is
-  cut out by the functionals vanishing on it.
-* *Adding forms to the range.* For `1 < p`, the range of `D` and a set `T` of `(0,1)`-forms span
-  all `(0,1)`-forms as soon as no nonzero smooth `η` with `D* η = 0` is `L²`-orthogonal to `T`
-  (`TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_sup_span_eq_top`), the closing step of the
-  surjectivity of universal operators in transversality arguments.
-* *The cokernel.* The pairing identifies the smooth `(0,1)`-forms `η` with `D* η = 0`
-  (`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`) with the annihilator of the range, the
-  kernel of the transpose of `D`
-  (`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivKerPrecomp`): it is onto by the first
-  item, and one-to-one because `∫ ⟪η, η⟫ dV = 0` forces `η = 0`. For `1 < p`,
-  `dim coker D = dim ker D*` and `index D = dim ker D - dim ker D*`. Since no nonzero `η` with
-  `D* η = 0` is in the range of `D`, sending `η` to its class is a linear equivalence
-  `ker D* ≃ coker D`
-  (`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange`).
+* _Annihilators of the range._ Every continuous functional $`\Lambda` on the $`L^p` $`(0,1)`-forms
+  that vanishes on the range of $`D` is the $`L^2` pairing
+  $`w \mapsto \int \langle \eta, w \rangle \, dV` ({name}`TauCeti.zeroOneHilbertSchmidtL`) with a
+  smooth $`(0,1)`-form $`\eta` satisfying $`D^* \eta = 0`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_zeroOneHilbertSchmidtL_eq_of_annihilator`).
+  Conversely, by Green's formula, such pairings vanish on the range of $`D`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.annihilator_iff_exists_zeroOneHilbertSchmidtL_eq`).
+* _The duality (C.1.3)._ For $`1 < p`, a $`(0,1)`-form is in the range of $`D` exactly when it is
+  $`L^2`-orthogonal to every smooth $`(0,1)`-form $`\eta` with $`D^* \eta = 0`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_iff`): the range is closed, so
+  it is cut out by the functionals vanishing on it.
+* _Adding forms to the range._ For $`1 < p`, the range of $`D` and a set $`T` of $`(0,1)`-forms span
+  all $`(0,1)`-forms as soon as no nonzero smooth $`\eta` with $`D^* \eta = 0` is $`L^2`-orthogonal
+  to $`T` ({forward}`TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_sup_span_eq_top`), the
+  closing step of the surjectivity of universal operators in transversality arguments.
+* _The cokernel._ The pairing identifies the smooth $`(0,1)`-forms $`\eta` with $`D^* \eta = 0`
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`) with the annihilator of the range,
+  the kernel of the transpose of $`D`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivKerPrecomp`): it is onto by
+  the first item, and one-to-one because $`\int \langle \eta, \eta \rangle \, dV = 0` forces
+  $`\eta = 0`. For $`1 < p`, $`\dim \operatorname{coker} D = \dim \ker D^*` and
+  $`\operatorname{index} D = \dim \ker D - \dim \ker D^*`. Since no nonzero $`\eta` with
+  $`D^* \eta = 0` is in the range of $`D`, sending $`\eta` to its class is a linear equivalence
+  $`\ker D^* \simeq \operatorname{coker}(D)`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange`).
 
 ## The argument
 
-The annihilator calculation covers `p = 1` because local regularity allows conjugate exponent
-`q = ∞`. Only the passage to the closed range and the finite-dimensional cokernel needs `1 < p`.
+The annihilator calculation covers $`p = 1` because local regularity allows conjugate exponent
+$`q = \infty`. Only the passage to the closed range and the finite-dimensional cokernel needs
+$`1 < p`.
 
-Take a smooth partition of unity `χᵢ` subordinate to the charts. In each chart, choose an open
-set `Q` containing the chart reading of the support of `χᵢ`, with closure in the chart image
-(`TauCeti.FiniteBundleAtlas.exists_nested_chart_sets`). Over `Q`, `Λ` is integration
-`w ↦ ∫ g (wᵢ(1)) dz` against a smooth covector field `g`
-(`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_forall_eq_setIntegral_of_annihilator`). In
-chart `i` the Riemannian volume is `ρ dz` for the smooth positive chart density `ρ`
-(`TauCeti.chartHaarDensity`), and inverting the chart Gram form of the metrics
-(`TauCeti.FiniteBundleAtlas.exists_contDiffOn_hilbertSchmidtInner_eq`) gives a smooth
-`(0,1)`-form `ηᵢ` over `Q` with `ρ ⟪ηᵢ, w⟫ = g (wᵢ(1))`. Then `η = ∑ χᵢ ηᵢ` is smooth and
-represents `Λ = ∑ Λ (χᵢ ·)`. Finally `∫ ⟪D* η, ξ⟫ dV = ∫ ⟪η, D ξ⟫ dV = Λ (D ξ) = 0` for every
-smooth section `ξ`, so `D* η = 0`
-(`TauCeti.IsRealCauchyRiemannOperator.eq_formalAdjoint_of_forall_integral_inner_eq`).
+Take a smooth partition of unity $`\chi_i` subordinate to the charts. In each chart, choose an open
+set $`Q` containing the chart reading of the support of $`\chi_i`, with closure in the chart image
+({name}`TauCeti.FiniteBundleAtlas.exists_nested_chart_sets`). Over $`Q`, $`\Lambda` is integration
+$`w \mapsto \int g(w_i(1)) \, dz` against a smooth covector field $`g`
+({name}`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_forall_eq_setIntegral_of_annihilator`).
+In chart $`i` the Riemannian volume is $`\rho dz` for the smooth positive chart density $`\rho`
+({name}`TauCeti.chartHaarDensity`), and inverting the chart Gram form of the metrics
+({name}`TauCeti.FiniteBundleAtlas.exists_contDiffOn_hilbertSchmidtInner_eq`) gives a smooth
+$`(0,1)`-form $`\eta_i` over $`Q` with $`\rho \langle \eta_i, w \rangle = g(w_i(1))`. Then
+$`\eta = \sum \chi_i \eta_i` is smooth and represents $`\Lambda = \sum \Lambda(\chi_i \cdot)`.
+Finally
+$`\int \langle D^* \eta, \xi \rangle \, dV = \int \langle \eta, D \xi \rangle \, dV = \Lambda(D \xi) = 0`
+for every smooth section $`\xi`, so $`D^* \eta = 0`
+({name}`TauCeti.IsRealCauchyRiemannOperator.eq_formalAdjoint_of_forall_integral_inner_eq`).
 
 ## Main definitions
 
-* `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointToZeroOne`: a smooth solution of `D* η = 0`
-  as an `Lᵖ` `(0,1)`-form (`TauCeti.IsRealCauchyRiemannOperator.coe_kerFormalAdjointToZeroOne`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointToZeroOne`: a smooth solution of
+  $`D^* \eta = 0` as an $`L^p` $`(0,1)`-form
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.coe_kerFormalAdjointToZeroOne`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.exists_zeroOneHilbertSchmidtL_eq_of_annihilator`: an
-  annihilator of the range is the `L²` pairing with a smooth solution of `D* η = 0`.
-* `TauCeti.IsRealCauchyRiemannOperator.annihilator_iff_exists_zeroOneHilbertSchmidtL_eq`: the
-  annihilators of the range are exactly these pairings.
-* `TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_iff`: McDuff–Salamon's duality (C.1.3).
-* `TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_sup_span_eq_top`: the range and a set of
-  forms span everything if no nonzero smooth solution of `D* η = 0` is orthogonal to the set.
-* `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivKerPrecomp`: the kernel of `D*` is the
-  kernel of the transpose of `D`.
-* `TauCeti.IsRealCauchyRiemannOperator.finrank_quotient_range_sobolevL_eq_finrank_kerFormalAdjoint`,
-  `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_finrank_sub`:
-  `dim coker D = dim ker D*` and `index D = dim ker D - dim ker D*`.
-* `TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_kerFormalAdjoint`: `ker D*` is
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_zeroOneHilbertSchmidtL_eq_of_annihilator`: an
+  annihilator of the range is the $`L^2` pairing with a smooth solution of $`D^* \eta = 0`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.annihilator_iff_exists_zeroOneHilbertSchmidtL_eq`:
+  the annihilators of the range are exactly these pairings.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_iff`: McDuff–Salamon's duality
+  (C.1.3).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_sup_span_eq_top`: the range and a set
+  of forms span everything if no nonzero smooth solution of $`D^* \eta = 0` is orthogonal to the
+  set.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivKerPrecomp`: the kernel of
+  $`D^*` is the kernel of the transpose of $`D`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_quotient_range_sobolevL_eq_finrank_kerFormalAdjoint`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_finrank_sub`:
+  $`\dim \operatorname{coker} D = \dim \ker D^*` and
+  $`\operatorname{index} D = \dim \ker D - \dim \ker D^*`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_kerFormalAdjoint`: $`\ker D^*` is
   finite-dimensional.
-* `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange`: `ker D* ≃ coker D`,
-  sending `η` to its class.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange`:
+  $`\ker D^* \simeq \operatorname{coker}(D)`, sending $`\eta` to its class.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, the duality (C.1.3), and Theorem C.2.3; Section 3.2, the proof of
   Proposition 3.2.1.
 -/
@@ -133,8 +145,8 @@ variable [RiemannianBundle V] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘
 
 /-! ### Representing an annihilator in one chart -/
 
-/-- Convert the pointwise Gram identity at `z` to the density-weighted pairing with a section
-whose chart reading at `z` is antilinear. -/
+/-- Convert the pointwise Gram identity at {lean}`z` to the density-weighted pairing with a section
+whose chart reading at {lean}`z` is antilinear. -/
 private theorem chartHaarDensity_mul_hilbertSchmidtInner_chartSection {i : Fin A.n}
     {z : ℂ} (hz : z ∈ A.image i) {g : F →L[ℝ] ℝ} {R : ℂ → F}
     (hRg : ∀ a : ℂ →L[ℝ] F, (∀ w, a (Complex.I • w) = -(Complex.I • a w)) →
@@ -180,8 +192,10 @@ section Representation
 variable [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) ∞ F V]
   [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
 
-/-- If `Λ` is represented on the chart subset `Q` by a smooth field `g`,
-a cutoff `χ` supported there gives a smooth `(0,1)`-form `ζ` representing `w ↦ Λ (χ w)` globally. -/
+/-- If {lean}`Λ` is represented on the chart subset {lean}`Q` by a smooth field {lean}`g`, a cutoff
+{lean}`χ` supported there gives a smooth $`(0,1)`-form $`\zeta` representing
+$`w \mapsto \Lambda(\chi w)` globally.
+-/
 private theorem exists_zeroOneForm_chart {i : Fin A.n} {Q : Opens ℂ}
     (hQ : (Q : Set ℂ) ⊆ A.image i)
     {χ : M → ℝ} (hχs : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ χ) (hχ : tsupport χ ⊆ (A.chart i).symm '' Q)
@@ -250,7 +264,7 @@ private theorem exists_zeroOneForm_chart {i : Fin A.n} {Q : Opens ℂ}
 
 variable [T2Space M]
 
-/-- An annihilator of the range of `D` is the `L²` pairing with a smooth `(0,1)`-form. -/
+/-- An annihilator of the range of {lean}`D` is the $`L^2` pairing with a smooth $`(0,1)`-form. -/
 private theorem exists_eq_zeroOneHilbertSchmidtL (hp_top : p ≠ ⊤)
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ)
     (hΛ : ∀ w, Λ (hD.sobolevL A hDs volume p w) = 0) :
@@ -298,9 +312,10 @@ end Representation
 variable (cov : _root_.CovariantDerivative 𝓘(ℝ, ℂ) F V) [∀ x, ContinuousSMul ℂ (V x)]
 
 variable (p) in
-/-- **Smooth solutions of `D* η = 0` as `Lᵖ` `(0,1)`-forms.** The linear map sending a smooth
-`(0,1)`-form `η` with `D* η = 0` (`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`) to the
-element of `Lᵖ(M, Λ^{0,1} ⊗ V)` it defines. -/
+/-- *Smooth solutions of $`D^* \eta = 0` as $`L^p` $`(0,1)`-forms.* The linear map sending a smooth
+$`(0,1)`-form $`\eta` with $`D^* \eta = 0`
+({name}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjoint`) to the element of
+$`L^p(M, \Lambda^{0,1} \otimes V)` it defines. -/
 def kerFormalAdjointToZeroOne :
     hD.kerFormalAdjoint cov →ₗ[ℝ] zeroOneSobolevSections A volume p 0 :=
   ((SobolevSection.ofContMDiffSection A.tangentHom volume p 0).comp
@@ -312,8 +327,8 @@ def kerFormalAdjointToZeroOne :
     _ fun η ↦
     ofContMDiffSection_mem_zeroOneSobolevSections ((hD.mem_kerFormalAdjoint cov).1 η.property).2.1
 
-/-- `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointToZeroOne` sends `η` to the Sobolev form of
-the continuous section `η`. -/
+/-- {name}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointToZeroOne` sends {lean}`η` to the
+Sobolev form of the continuous section {lean}`η`. -/
 @[simp]
 theorem coe_kerFormalAdjointToZeroOne (η : hD.kerFormalAdjoint cov) :
     (hD.kerFormalAdjointToZeroOne A p cov η : SobolevSection A.tangentHom volume p 0) =
@@ -327,8 +342,8 @@ section Pairing
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) 0 F V]
 
-/-- The `L²` pairing of a continuous one-form `η` with the `Lᵖ` form of `η'` in the kernel of
-`D*` is `∫ ⟪η, η'⟫ dV`. -/
+/-- The $`L^2` pairing of a continuous one-form {lean}`η` with the $`L^p` form of {lean}`η'` in the
+kernel of $`D^*` is $`\int \langle \eta, \eta' \rangle \, dV`. -/
 theorem zeroOneHilbertSchmidtL_kerFormalAdjointToZeroOne
     {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : Continuous fun x ↦ TotalSpace.mk' (ℂ →L[ℝ] F)
@@ -369,8 +384,8 @@ private theorem eq_zero_of_zeroOneHilbertSchmidtL_kerFormalAdjointToZeroOne
     (HasCompactSupport.of_compactSpace f) hf0 hfx).ne' h
 
 variable (p) in
-/-- The pairing of a smooth solution of `D* η = 0` with `Lᵖ` `(0,1)`-forms, as a linear map into the
-continuous functionals. -/
+/-- The pairing of a smooth solution of $`D^* \eta = 0` with $`L^p` $`(0,1)`-forms, as a linear map
+into the continuous functionals. -/
 private def kerFormalAdjointToDual :
     hD.kerFormalAdjoint cov →ₗ[ℝ] StrongDual ℝ (zeroOneSobolevSections A volume p 0) where
   toFun η := zeroOneHilbertSchmidtL A volume p 0 isPositiveDensityMeasure_riemannianVolume η
@@ -408,12 +423,13 @@ section Annihilator
 
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
 
-/-- **Annihilators of the range are pairings with solutions of the adjoint equation**
-(McDuff–Salamon, (C.1.3) and the proof of Theorem C.2.3, on a closed surface). For compatible
-metrics, a smooth metric connection, the Riemannian volume and `1 ≤ p < ∞`, every continuous
-functional `Λ` on the `Lᵖ` `(0,1)`-forms vanishing on the range of
-`D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` is the `L²` pairing `w ↦ ∫ ⟪η, w⟫ dV`
-(`TauCeti.zeroOneHilbertSchmidtL`) with a smooth `(0,1)`-form `η` satisfying `D* η = 0`. -/
+/-- *Annihilators of the range are pairings with solutions of the adjoint equation* (McDuff–Salamon,
+(C.1.3) and the proof of Theorem C.2.3, on a closed surface). For compatible metrics, a smooth
+metric connection, the Riemannian volume and $`1 \le p < \infty`, every continuous functional
+{lean}`Λ` on the $`L^p` $`(0,1)`-forms vanishing on the range of
+$`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` is the $`L^2` pairing
+$`w \mapsto \int \langle \eta, w \rangle \, dV` ({name}`TauCeti.zeroOneHilbertSchmidtL`) with a
+smooth $`(0,1)`-form $`\eta` satisfying $`D^* \eta = 0`. -/
 theorem exists_zeroOneHilbertSchmidtL_eq_of_annihilator
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ)
     (hΛ : ∀ w, Λ (hD.sobolevL A hDs volume p w) = 0) :
@@ -436,10 +452,11 @@ theorem exists_zeroOneHilbertSchmidtL_eq_of_annihilator
       simpa [ξ₁] using h.symm
   exact (congrFun h0 x).symm
 
-/-- **The annihilator of the range of `D`.** For compatible metrics, a smooth metric connection,
-the Riemannian volume and `1 ≤ p < ∞`, a continuous functional on the `Lᵖ` `(0,1)`-forms vanishes on
-the range of `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` exactly when it is the `L²` pairing
-(`TauCeti.zeroOneHilbertSchmidtL`) with a smooth `(0,1)`-form `η` satisfying `D* η = 0`. -/
+/-- *The annihilator of the range of {lean}`D`.* For compatible metrics, a smooth metric connection,
+the Riemannian volume and $`1 \le p < \infty`, a continuous functional on the $`L^p` $`(0,1)`-forms
+vanishes on the range of $`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` exactly when it is
+the $`L^2` pairing ({name}`TauCeti.zeroOneHilbertSchmidtL`) with a smooth $`(0,1)`-form $`\eta`
+satisfying $`D^* \eta = 0`. -/
 theorem annihilator_iff_exists_zeroOneHilbertSchmidtL_eq
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) :
     (∀ w, Λ (hD.sobolevL A hDs volume p w) = 0) ↔
@@ -458,7 +475,8 @@ theorem annihilator_iff_exists_zeroOneHilbertSchmidtL_eq
 
 /-! ### The kernel of the transpose -/
 
-/-- The `L²` pairing with a smooth solution of `D* η = 0` vanishes on the range of `D`. -/
+/-- The $`L^2` pairing with a smooth solution of $`D^* \eta = 0` vanishes on the range of {lean}`D`.
+-/
 private theorem kerFormalAdjointToDual_mem_ker_precomp
     (η : hD.kerFormalAdjoint cov) :
     kerFormalAdjointToDual A p hD cov η ∈
@@ -470,9 +488,9 @@ private theorem kerFormalAdjointToDual_mem_ker_precomp
   exact (annihilator_iff_exists_zeroOneHilbertSchmidtL_eq A hD hDs cov hp_top hcov hJ hV _).2
     ⟨η, hη, hη01, hDη, rfl⟩
 
-/-- The `L²` pairing is a bijection from smooth solutions of `D* η = 0` onto the annihilator of the
-range of `D`: one-to-one by `∫ ⟪η, η⟫ dV`, onto by
-`TauCeti.IsRealCauchyRiemannOperator.exists_zeroOneHilbertSchmidtL_eq_of_annihilator`. -/
+/-- The $`L^2` pairing is a bijection from smooth solutions of $`D^* \eta = 0` onto the annihilator
+of the range of {lean}`D`: one-to-one by $`\int \langle \eta, \eta \rangle \, dV`, onto by
+{name}`TauCeti.IsRealCauchyRiemannOperator.exists_zeroOneHilbertSchmidtL_eq_of_annihilator`. -/
 private theorem bijective_codRestrict_kerFormalAdjointToDual :
     Function.Bijective ((kerFormalAdjointToDual A p hD cov).codRestrict _
       (kerFormalAdjointToDual_mem_ker_precomp A hD hDs cov hp_top hcov hJ hV)) :=
@@ -491,11 +509,12 @@ private theorem bijective_codRestrict_kerFormalAdjointToDual :
 
 end Annihilator
 
-/-- **The kernel of `D*` is the kernel of the transpose of `D`** (McDuff–Salamon, (C.1.3) and the
-proof of Theorem C.2.3, on a closed surface). For compatible metrics, a smooth metric connection,
-the Riemannian volume and `1 ≤ p < ∞`, the `L²` pairing `η ↦ (w ↦ ∫ ⟪η, w⟫ dV)` identifies the
-smooth `(0,1)`-forms `η` with `D* η = 0` with the continuous functionals on the `Lᵖ` `(0,1)`-forms
-vanishing on the range of `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`. -/
+/-- *The kernel of $`D^*` is the kernel of the transpose of {lean}`D`* (McDuff–Salamon, (C.1.3) and
+the proof of Theorem C.2.3, on a closed surface). For compatible metrics, a smooth metric
+connection, the Riemannian volume and $`1 \le p < \infty`, the $`L^2` pairing
+$`\eta \mapsto (w \mapsto \int \langle \eta, w \rangle \, dV)` identifies the smooth $`(0,1)`-forms
+$`\eta` with $`D^* \eta = 0` with the continuous functionals on the $`L^p` $`(0,1)`-forms vanishing
+on the range of $`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`. -/
 def kerFormalAdjointEquivKerPrecomp :
     hD.kerFormalAdjoint cov ≃ₗ[ℝ]
       (ContinuousLinearMap.precomp ℝ (hD.sobolevL A hDs volume p) :
@@ -510,8 +529,8 @@ def kerFormalAdjointEquivKerPrecomp :
     (bijective_codRestrict_kerFormalAdjointToDual A hD hDs cov hp_top hcov hJ hV)
 
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-/-- `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivKerPrecomp` sends `η` to the `L²`
-pairing `w ↦ ∫ ⟪η, w⟫ dV`. -/
+/-- {name}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivKerPrecomp` sends {lean}`η` to
+the $`L^2` pairing $`w \mapsto \int \langle \eta, w \rangle \, dV`. -/
 @[simp]
 theorem coe_kerFormalAdjointEquivKerPrecomp_apply
     (η : hD.kerFormalAdjoint cov) :
@@ -526,8 +545,8 @@ theorem coe_kerFormalAdjointEquivKerPrecomp_apply
     (hf := bijective_codRestrict_kerFormalAdjointToDual A hD hDs cov hp_top hcov hJ hV) _
       η)).trans (kerFormalAdjointToDual_apply A hD cov η)
 
-/-- No nonzero smooth solution of `D* η = 0` is in the range of `D`: its `L²` pairing with itself
-would vanish by Green's formula. -/
+/-- No nonzero smooth solution of $`D^* \eta = 0` is in the range of {lean}`D`: its $`L^2` pairing
+with itself would vanish by Green's formula. -/
 private theorem injective_mkQ_comp_kerFormalAdjointToZeroOne :
     Function.Injective
       ((hD.sobolevL A hDs volume p).range.mkQ ∘ₗ hD.kerFormalAdjointToZeroOne A p cov) := by
@@ -543,9 +562,9 @@ private theorem injective_mkQ_comp_kerFormalAdjointToZeroOne :
 end FiniteExponent
 
 include hDs in
-/-- **The kernel of `D*` is finite-dimensional.** On a closed surface, for compatible metrics and a
-smooth metric connection, the smooth `(0,1)`-forms `η` with `D* η = 0` form a finite-dimensional
-space. -/
+/-- *The kernel of $`D^*` is finite-dimensional.* On a closed surface, for compatible metrics and a
+smooth metric connection, the smooth $`(0,1)`-forms $`\eta` with $`D^* \eta = 0` form a
+finite-dimensional space. -/
 theorem finiteDimensional_kerFormalAdjoint [CompactSpace M] (hcov : cov.IsMetricCompatible)
     (hJ : ∀ x (u v : TangentSpace 𝓘(ℝ, ℂ) x),
       ⟪ofComplexManifold ℂ M x u, ofComplexManifold ℂ M x v⟫ = ⟪u, v⟫)
@@ -569,10 +588,11 @@ variable (hp : 1 < p) (hp_top : p ≠ ⊤) (hcov : cov.IsMetricCompatible)
 include hp hp_top hcov hJ hV
 
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-/-- **McDuff–Salamon's duality (C.1.3)** on a closed surface. For compatible metrics, a smooth
-metric connection, the Riemannian volume and `1 < p < ∞`, an `Lᵖ` `(0,1)`-form `y` is in the range
-of `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` exactly when it is `L²`-orthogonal,
-`∫ ⟪η, y⟫ dV = 0`, to every smooth `(0,1)`-form `η` with `D* η = 0`. -/
+/-- *McDuff–Salamon's duality (C.1.3)* on a closed surface. For compatible metrics, a smooth metric
+connection, the Riemannian volume and $`1 < p < \infty`, an $`L^p` $`(0,1)`-form {lean}`y` is in the
+range of $`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` exactly when it is
+$`L^2`-orthogonal, $`\int \langle \eta, y \rangle \, dV = 0`, to every smooth $`(0,1)`-form $`\eta`
+with $`D^* \eta = 0`. -/
 theorem mem_range_sobolevL_iff
     (y : zeroOneSobolevSections A volume p 0) :
     y ∈ (hD.sobolevL A hDs volume p).range ↔
@@ -595,11 +615,12 @@ theorem mem_range_sobolevL_iff
   exact h η hη hη01 hDη
 
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-/-- **Adding forms to the range of `D`.** For compatible metrics, a smooth metric connection, the
-Riemannian volume and `1 < p < ∞`, the range of `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` and a set
-`T` of `Lᵖ` `(0,1)`-forms span all `Lᵖ` `(0,1)`-forms as soon as the only smooth `(0,1)`-form `η`
-with `D* η = 0` that is `L²`-orthogonal to every element of `T` is `η = 0`. This is the closing step
-of McDuff–Salamon's proof of Proposition 3.2.1. -/
+/-- *Adding forms to the range of {lean}`D`.* For compatible metrics, a smooth metric connection,
+the Riemannian volume and $`1 < p < \infty`, the range of
+$`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` and a set {lean}`T` of $`L^p`
+$`(0,1)`-forms span all $`L^p` $`(0,1)`-forms as soon as the only smooth $`(0,1)`-form $`\eta` with
+$`D^* \eta = 0` that is $`L^2`-orthogonal to every element of {lean}`T` is $`\eta = 0`. This is the
+closing step of McDuff–Salamon's proof of Proposition 3.2.1. -/
 theorem range_sobolevL_sup_span_eq_top {T : Set (zeroOneSobolevSections A volume p 0)}
     (h : ∀ (η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x)
       (hη : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ →L[ℝ] F)) ∞ fun x ↦
@@ -628,10 +649,10 @@ theorem range_sobolevL_sup_span_eq_top {T : Set (zeroOneSobolevSections A volume
   rw [zeroOneHilbertSchmidtL_apply _ _ fun i ↦ (ae_image_tangentHom_iff A volume i).1 (hθ i)]
   simp
 
-/-- **`dim coker D = dim ker D*`** (McDuff–Salamon, (C.1.3), on a closed surface). For compatible
-metrics, a smooth metric connection, the Riemannian volume and `1 < p < ∞`, the cokernel of
-`D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` has the dimension of the space of smooth `(0,1)`-forms `η`
-with `D* η = 0`. -/
+/-- *$`\dim \operatorname{coker} D = \dim \ker D^*`* (McDuff–Salamon, (C.1.3), on a closed surface).
+For compatible metrics, a smooth metric connection, the Riemannian volume and $`1 < p < \infty`, the
+cokernel of $`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` has the dimension of the space
+of smooth $`(0,1)`-forms $`\eta` with $`D^* \eta = 0`. -/
 theorem finrank_quotient_range_sobolevL_eq_finrank_kerFormalAdjoint :
     finrank ℝ (zeroOneSobolevSections A volume p 0 ⧸ (hD.sobolevL A hDs volume p).range) =
       finrank ℝ (hD.kerFormalAdjoint cov) := by
@@ -640,10 +661,11 @@ theorem finrank_quotient_range_sobolevL_eq_finrank_kerFormalAdjoint :
     ContinuousLinearMap.finrank_ker_precomp_eq_finrank_quotient_range
       (hD.sobolevL A hDs volume p) (isClosed_range_sobolevL A hD hDs hp hp_top)]
 
-/-- **The cokernel of `D` is the kernel of `D*`** (McDuff–Salamon, (C.1.3), on a closed surface).
-For compatible metrics, a smooth metric connection, the Riemannian volume and `1 < p < ∞`, every
-class in the cokernel of `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` contains exactly one smooth
-`(0,1)`-form `η` with `D* η = 0`: the map sending `η` to its class is a linear equivalence. -/
+/-- *The cokernel of {lean}`D` is the kernel of $`D^*`* (McDuff–Salamon, (C.1.3), on a closed
+surface). For compatible metrics, a smooth metric connection, the Riemannian volume and
+$`1 < p < \infty`, every class in the cokernel of
+$`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` contains exactly one smooth $`(0,1)`-form
+$`\eta` with $`D^* \eta = 0`: the map sending $`\eta` to its class is a linear equivalence. -/
 def kerFormalAdjointEquivQuotientRange :
     hD.kerFormalAdjoint cov ≃ₗ[ℝ]
       zeroOneSobolevSections A volume p 0 ⧸ (hD.sobolevL A hDs volume p).range :=
@@ -653,8 +675,8 @@ def kerFormalAdjointEquivQuotientRange :
     hcov hJ hV
   LinearEquiv.ofInjectiveOfFinrankEq _ hinj hdim.symm
 
-/-- `TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange` sends `η` to the
-class of its `Lᵖ` form. -/
+/-- {name}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange` sends {lean}`η`
+to the class of its $`L^p` form. -/
 @[simp]
 theorem kerFormalAdjointEquivQuotientRange_apply
     (η : hD.kerFormalAdjoint cov) :
@@ -664,17 +686,18 @@ theorem kerFormalAdjointEquivQuotientRange_apply
   rw [kerFormalAdjointEquivQuotientRange, ← LinearEquiv.coe_toLinearMap,
     LinearEquiv.coe_ofInjectiveOfFinrankEq, LinearMap.comp_apply, Submodule.mkQ_apply]
 
-/-- **The index is `dim ker D - dim ker D*`** (McDuff–Salamon, Theorem C.1.10 (i), on a closed
+/-- *The index is $`\dim \ker D - \dim \ker D^*`* (McDuff–Salamon, Theorem C.1.10 (i), on a closed
 surface). For compatible metrics, a smooth metric connection, the Riemannian volume and
-`1 < p < ∞`, the index of `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` is the dimension of its kernel
-minus the dimension of the space of smooth `(0,1)`-forms `η` with `D* η = 0`. -/
+$`1 < p < \infty`, the index of $`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` is the
+dimension of its kernel minus the dimension of the space of smooth $`(0,1)`-forms $`\eta` with
+$`D^* \eta = 0`. -/
 theorem index_sobolevL_eq_finrank_sub :
     (hD.sobolevL A hDs volume p).index =
       finrank ℝ (hD.sobolevL A hDs volume p).ker - finrank ℝ (hD.kerFormalAdjoint cov) := by
   rw [ContinuousLinearMap.index_eq_finrank_sub,
     ← finrank_quotient_range_sobolevL_eq_finrank_kerFormalAdjoint A hD hDs cov hp hp_top hcov hJ hV]
 
-/-- If the zeroth-order term of `D` vanishes, a submodule described by the connection's
+/-- If the zeroth-order term of {lean}`D` vanishes, a submodule described by the connection's
 formal adjoint equation computes the Sobolev cokernel dimension. -/
 theorem finrank_quotient_range_sobolevL_eq_finrank_of_difference_eq_zero
     (hzero : ∀ x, hD.difference (IsCovariantDerivativeOn.isRealCauchyRiemannOperator_zeroOnePart

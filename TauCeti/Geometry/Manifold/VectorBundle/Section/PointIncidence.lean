@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.EulerNumber.Complex
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.PointIncidence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point insertion as a signed count of transverse incidence zeros
 
-Let `D` be a complex line bundle over `X × Y`, such as a universal line over a space `X` times a
-moduli space `Y` of solutions of an equation on `X`, with a continuous section `α`, and let
-`x₀, …, x_r` be points of `X` in the path component of a point `x`. The point class of `Y` is
-`μ = c₁(D_x)`, the first Chern class of the restriction of `D` to the slice `{x} × Y`, and the
-point insertion of `r + 1` points into a moduli space of real dimension `2r + 2` is the evaluation
-`⟨μ^(r + 1), [Y]⟩` of its cup power on the fundamental class. The parameters `y` whose section
-`α(·, y)` passes through all the points are the zeros of the incidence section
-`y ↦ (α(x₀, y), …, α(x_r, y))` of `D_{x₀} ⊕ ⋯ ⊕ D_{x_r}`, whose Euler class is `μ^(r + 1)`
-(`TauCeti.complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear`), so on a compact
-moduli space the point insertion is the sum of the local indices of the incidence section
-(`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sectionIndex`).
+Let $`D` be a complex line bundle over $`X \times Y`, such as a universal line over a space $`X`
+times a moduli space $`Y` of solutions of an equation on $`X`, with a continuous section $`\alpha`,
+and let $`x_0, \ldots, x_r` be points of $`X` in the path component of a point $`x`. The point class
+of $`Y` is $`\mu = c_1(D_x)`, the first Chern class of the restriction of $`D` to the slice
+$`\{x\} \times Y`, and the point insertion of $`r + 1` points into a moduli space of real dimension
+$`2r + 2` is the evaluation $`\langle\mu^{r + 1}, [Y]\rangle` of its cup power on the fundamental
+class. The parameters $`y` whose section $`\alpha(\cdot, y)` passes through all the points are the
+zeros of the incidence section $`y \mapsto (\alpha(x_0, y), \ldots, \alpha(x_r, y))` of
+$`D_{x_0} \oplus \cdots \oplus D_{x_r}`, whose Euler class is $`\mu^{r + 1}`
+({name}`TauCeti.complexEulerClass_pi_pullback_prodMk_const_eq_degreeTwoCupMultilinear`), so on a
+compact moduli space the point insertion is the sum of the local indices of the incidence section
+({name}`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sectionIndex`).
 
 This file reads that sum through the linearization of the incidence section, the variation of the
-values `α(xⱼ, y)` of the section at the points as the parameter `y` moves. On a smooth oriented
-compact moduli space, if the incidence section is transverse to the zero section at each of its
-finitely many zeros, its linearization `T_y Y → ⊕ⱼ D_{(xⱼ, y)}` is an isomorphism there, and
+values $`\alpha(x_j, y)` of the section at the points as the parameter $`y` moves. On a smooth
+oriented compact moduli space, if the incidence section is transverse to the zero section at each of
+its finitely many zeros, its linearization $`T_y Y \to \bigoplus_j D_{(x_j, y)}` is an isomorphism
+there, and
 
-* the point insertion is the number of zeros at which the linearization carries the orientation
-  of `Y` to the complex orientation of `⊕ⱼ D_{(xⱼ, y)}`, minus the number at which it reverses
-  them (`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sign`);
-* if `Y` is a complex manifold with its complex orientation and the linearization is complex
+* the point insertion is the number of zeros at which the linearization carries the orientation of
+  $`Y` to the complex orientation of $`\bigoplus_j D_{(x_j, y)}`, minus the number at which it
+  reverses them
+  ({forward}`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sign`);
+* if $`Y` is a complex manifold with its complex orientation and the linearization is complex
   linear at every zero, as for a holomorphic family of sections over a complex moduli space, every
-  zero counts `+1` (`TauCeti.evalFundamentalClass_complexEulerClass_eq_card`), and the point
+  zero counts $`+1` ({name}`TauCeti.evalFundamentalClass_complexEulerClass_eq_card`), and the point
   insertion is the number of parameters whose section passes through all the points
-  (`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_card`).
+  ({forward}`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_card`).
 
 Transversality of the incidence section is a hypothesis here: regularity of the moduli space alone
 does not make evaluation at fixed points transverse.
 
 ## Main results
 
-* `TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sign`: the point
-  insertion is the signed count of the transverse zeros of the incidence section.
-* `TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_card`: on a complex
-  moduli space, with complex-linear transverse linearizations, it is the number of zeros.
+* {forward}`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sign`: the
+  point insertion is the signed count of the transverse zeros of the incidence section.
+* {forward}`TauCeti.evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_card`: on a
+  complex moduli space, with complex-linear transverse linearizations, it is the number of zeros.
 
 ## References
 
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609 (the point constraints and the count of the constrained moduli space).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §§11, 14 (the Euler class through the zeros of a section, and the canonical
   orientation of a complex vector bundle).
 -/
@@ -84,15 +90,16 @@ variable {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDime
   [ChartedSpace G Y] [T2Space Y] [IsManifold 𝓘(ℝ, G) 1 Y]
 
 open Classical in
-/-- **The point insertion is the signed count of transverse incidence zeros.** Let `Y` be a compact
-boundaryless manifold of dimension `2r + 2` oriented by `oY`, `D` a complex line bundle over `X × Y`
-with a continuous section `α`, and `x₀, …, x_r` points of `X` in the path component of a point `x`.
-Suppose that only finitely many parameters `y` have `α(xⱼ, y) = 0` for every `j`, and that at each
-of them the incidence section `y ↦ (α(x₀, y), …, α(x_r, y))` of `D_{x₀} ⊕ ⋯ ⊕ D_{x_r}` is
-differentiable with surjective linearization. Then `⟨μ^(r + 1), [Y]⟩`, for the point class
-`μ = c₁(D_x)`, is the number of these zeros at which the linearization carries the orientation of
-`T_y Y` to the complex orientation of `⊕ⱼ D_{(xⱼ, y)}`, minus the number at which it reverses
-them. -/
+/-- *The point insertion is the signed count of transverse incidence zeros.* Let {lean}`Y` be a
+compact boundaryless manifold of dimension $`2r + 2` oriented by {lean}`oY`, {lean}`D` a complex
+line bundle over $`X \times Y` with a continuous section {lean}`α`, and $`x_0, \ldots, x_r` points
+of {lean}`X` in the path component of a point {lean}`x`. Suppose that only finitely many parameters
+$`y` have $`\alpha(x_j, y) = 0` for every $`j`, and that at each of them the incidence section
+$`y \mapsto (\alpha(x_0, y), \ldots, \alpha(x_r, y))` of $`D_{x_0} \oplus \cdots \oplus D_{x_r}` is
+differentiable with surjective linearization. Then $`\langle\mu^{r + 1}, [Y]\rangle`, for the point
+class $`\mu = c_1(D_x)`, is the number of these zeros at which the linearization carries the
+orientation of $`T_y Y` to the complex orientation of $`\bigoplus_j D_{(x_j, y)}`, minus the number
+at which it reverses them. -/
 theorem evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_sum_sign
     [CompactSpace Y] (oY : Manifold.Orientation 𝓘(ℝ, G) Y (Fin (2 * r + 2)))
     (hG : finrank ℝ G = 2 * r + 2) (hF : finrank ℂ F = 1) {x : X} (hxs : ∀ j, Joined (xs j) x)
@@ -143,14 +150,15 @@ attribute [local instance] InnerProductSpace.complexToReal
 variable {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [FiniteDimensional ℂ G]
   [ChartedSpace G Y] [T2Space Y] [IsManifold 𝓘(ℂ, G) 1 Y]
 
-/-- **On a complex moduli space the point insertion counts the incidence zeros.** Let `Y` be a
-compact complex manifold of complex dimension `r + 1`, with its complex orientation, `D` a complex
-line bundle over `X × Y` with a continuous section `α`, and `x₀, …, x_r` points of `X` in the path
-component of a point `x`. Suppose that only finitely many parameters `y` have `α(xⱼ, y) = 0` for
-every `j`, and that at each of them the incidence section `y ↦ (α(x₀, y), …, α(x_r, y))` is
-differentiable with surjective and complex-linear linearization `T_y Y → ⊕ⱼ D_{(xⱼ, y)}`. Then
-`⟨μ^(r + 1), [Y]⟩`, for the point class `μ = c₁(D_x)`, is the number of these zeros: every
-parameter whose section passes through all the points counts `+1`. -/
+/-- *On a complex moduli space the point insertion counts the incidence zeros.* Let {lean}`Y` be a
+compact complex manifold of complex dimension $`r + 1`, with its complex orientation, {lean}`D` a
+complex line bundle over $`X \times Y` with a continuous section {lean}`α`, and $`x_0, \ldots, x_r`
+points of {lean}`X` in the path component of a point {lean}`x`. Suppose that only finitely many
+parameters $`y` have $`\alpha(x_j, y) = 0` for every $`j`, and that at each of them the incidence
+section $`y \mapsto (\alpha(x_0, y), \ldots, \alpha(x_r, y))` is differentiable with surjective and
+complex-linear linearization $`T_y Y \to \bigoplus_j D_{(x_j, y)}`. Then
+$`\langle\mu^{r + 1}, [Y]\rangle`, for the point class $`\mu = c_1(D_x)`, is the number of these
+zeros: every parameter whose section passes through all the points counts $`+1`. -/
 theorem evalFundamentalClass_degreeTwoCupMultilinear_firstChernClass_eq_card [CompactSpace Y]
     (hG : finrank ℂ G = r + 1) (hF : finrank ℂ F = 1) {x : X} (hxs : ∀ j, Joined (xs j) x)
     {α : ∀ p, D p} (hα : Continuous fun p ↦ TotalSpace.mk' F p (α p))

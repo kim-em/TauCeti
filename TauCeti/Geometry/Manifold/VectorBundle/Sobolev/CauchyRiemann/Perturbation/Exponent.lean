@@ -11,49 +11,53 @@ import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Interior
 import TauCeti.Analysis.Fredholm.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Exponent
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kernel regularity for real Cauchy–Riemann operators with an `Lᵖ` zeroth-order term
+# Kernel regularity for real Cauchy–Riemann operators with an $`L^p` zeroth-order term
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V`, `p > 2` and `α` an
-`Lᵖ` zeroth-order term. For `1 ≤ q ≤ p` the realization
-`P_q : W^{1,q}(M, V) → L^q(M, Λ^{0,1} ⊗ V)` of `D + α`
-(`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`) commutes with lowering the exponent
-(`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL_ofExponentLEL`). This file proves the
-regularity of this square: for `1 < q ≤ q' ≤ p`, a `W^{1,q}` section `ξ` with `P_q ξ ∈ L^{q'}` is a
-`W^{1,q'}` section
-(`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_perturbedSobolevL_eq`). In
-particular the kernel of `P_q` lies in `W^{1,p}`. So lowering the exponent identifies the kernels
-(`TauCeti.IsRealCauchyRiemannOperator.kerPerturbedSobolevLEquiv`) and the cokernels
-(`TauCeti.IsRealCauchyRiemannOperator.cokerPerturbedSobolevLEquiv`) of `P_q` and `P_{q'}`. This is
-McDuff–Salamon, Theorem C.1.10 (i), regularity of the kernel and the cokernel, for operators of
-class `W^{0,p}` at the order `ℓ = k = 1` on closed surfaces.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V`, $`p > 2` and
+$`\alpha` an $`L^p` zeroth-order term. For $`1 \le q \le p` the realization
+$`P_q : W^{1,q}(M, V) \to L^q(M, \Lambda^{0,1} \otimes V)` of $`D + \alpha`
+({name}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`) commutes with lowering the exponent
+({forward}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL_ofExponentLEL`). This file proves
+the regularity of this square: for $`1 < q \le q' \le p`, a $`W^{1,q}` section $`\xi` with
+$`P_q \xi \in L^{q'}` is a $`W^{1,q'}` section
+({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_perturbedSobolevL_eq`). In
+particular the kernel of $`P_q` lies in $`W^{1,p}`. So lowering the exponent identifies the kernels
+({forward}`TauCeti.IsRealCauchyRiemannOperator.kerPerturbedSobolevLEquiv`) and the cokernels
+({forward}`TauCeti.IsRealCauchyRiemannOperator.cokerPerturbedSobolevLEquiv`) of $`P_q` and
+$`P_{q'}`. This is McDuff–Salamon, Theorem C.1.10 (i), regularity of the kernel and the cokernel,
+for operators of class $`W^{0,p}` at the order $`\mathcal{l} = k = 1` on closed surfaces.
 
 ## The argument
 
-In chart `i` the chart data `u` of `ξ` satisfy `∂ₛu + i ∂ₜu + S u = η` almost everywhere, with
-`S = 2 (Zᵢ + αᵢ^{0,1})(·)(1)` locally `Lᵖ` (the smooth zeroth-order term `Zᵢ` of `D` plus the
-chart data of `α`) and `η = 2 g(1)` locally `L^{q'}`, for the chart data `g` of `P_q ξ`. The planar
-regularity theorem `TauCeti.memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq` puts `u` in
-`W^{1,q'}_loc`, and the chart images cover `M`
-(`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_memWkpLoc_coord`).
+In chart $`i` the chart data $`u` of $`\xi` satisfy $`\partial_s u + i \partial_t u + S u = \eta`
+almost everywhere, with $`S = 2 (Z_i + \alpha_i^{0,1})(\cdot)(1)` locally $`L^p` (the smooth
+zeroth-order term $`Z_i` of $`D` plus the chart data of $`\alpha`) and $`\eta = 2 g(1)` locally
+$`L^{q'}`, for the chart data $`g` of $`P_q \xi`. The planar regularity theorem
+{name}`TauCeti.memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq` puts $`u` in $`W^{1,q'}_{\mathrm{loc}}`,
+and the chart images cover $`M`
+({name}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_memWkpLoc_coord`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL_ofExponentLEL`: the realizations commute
-  with lowering the exponent.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_perturbedSobolevL_eq`: the
-  regularity across exponents.
-* `TauCeti.IsRealCauchyRiemannOperator.kerPerturbedSobolevLEquiv`,
-  `TauCeti.IsRealCauchyRiemannOperator.finrank_ker_perturbedSobolevL_eq`: the kernels at `q` and
-  `q'` are linearly equivalent.
-* `TauCeti.IsRealCauchyRiemannOperator.cokerPerturbedSobolevLEquiv`: so are the cokernels.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL_ofExponentLEL`: the realizations
+  commute with lowering the exponent.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_perturbedSobolevL_eq`:
+  the regularity across exponents.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerPerturbedSobolevLEquiv`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_perturbedSobolevL_eq`: the kernels at
+  $`q` and $`q'` are linearly equivalent.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.cokerPerturbedSobolevLEquiv`: so are the cokernels.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i), Theorem C.2.3 and Proposition B.4.9.
 -/
 
@@ -89,10 +93,10 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 
 namespace IsRealCauchyRiemannOperator
 
-/-- **The zeroth-order term commutes with lowering the exponent.** For `q ≤ q' ≤ p` and any
-additive Haar measure `μ` on the charts, the zeroth-order term at exponent `q` of the `W^{1,q}`
-copy of a `W^{1,q'}` section `w` is the `L^q` copy of the zeroth-order term at exponent `q'`
-of `w`. -/
+/-- *The zeroth-order term commutes with lowering the exponent.* For $`q \le q' \le p` and any
+additive Haar measure {lean}`μ` on the charts, the zeroth-order term at exponent {lean}`q` of the
+$`W^{1,q}` copy of a $`W^{1,q'}` section {lean}`w` is the $`L^q` copy of the zeroth-order term at
+exponent {lean}`q'` of {lean}`w`. -/
 theorem perturbationL_ofExponentLEL (μ : Measure ℂ) [μ.IsAddHaarMeasure] (hp : 2 < p)
     (hqq' : q ≤ q') (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0)
@@ -114,9 +118,9 @@ theorem perturbationL_ofExponentLEL (μ : Measure ℂ) [μ.IsAddHaarMeasure] (hp
     chartValueL_perturbationL_ae A μ hp hq'p α w i] with y h₁ h₂
   rw [h₁, h₂, hw]
 
-/-- **The realizations commute with lowering the exponent.** For `q ≤ q' ≤ p`, the realization
-of `D + α` at exponent `q` of the `W^{1,q}` copy of a `W^{1,q'}` section `w` is the `L^q` copy of
-the realization at exponent `q'` of `w`. -/
+/-- *The realizations commute with lowering the exponent.* For $`q \le q' \le p`, the realization of
+$`D + \alpha` at exponent {lean}`q` of the $`W^{1,q}` copy of a $`W^{1,q'}` section {lean}`w` is the
+$`L^q` copy of the realization at exponent {lean}`q'` of {lean}`w`. -/
 theorem perturbedSobolevL_ofExponentLEL (μ : Measure ℂ) [μ.IsAddHaarMeasure] (hp : 2 < p)
     (hqq' : q ≤ q') (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0)
@@ -129,10 +133,11 @@ theorem perturbedSobolevL_ofExponentLEL (μ : Measure ℂ) [μ.IsAddHaarMeasure]
     perturbationL_ofExponentLEL A μ hp hqq' hq'p]
 
 include hD hDs in
-/-- **Regularity in a chart.** For `p > 2`, `1 < q ≤ q' ≤ p` and an `Lᵖ` zeroth-order term `α`,
-let `ξ ∈ W^{1,q}(M, V)` have the chart data of the section `s`, and let the realization of `D + α`
-send `ξ` to the `L^q` copy of an `L^{q'}` `(0,1)`-form `y`. Then in every chart `i` the chart
-expression `A.coord i s` lies in `W^{1,q'}_loc` on the chart image. -/
+/-- *Regularity in a chart.* For $`p > 2`, $`1 < q \le q' \le p` and an $`L^p` zeroth-order term
+{lean}`α`, let $`\xi \in W^{1,q}(M, V)` have the chart data of the section {lean}`s`, and let the
+realization of $`D + \alpha` send {lean}`ξ` to the $`L^q` copy of an $`L^{q'}` $`(0,1)`-form
+{lean}`y`. Then in every chart {lean}`i` the chart expression {lean}`A.coord i s` lies in
+$`W^{1,q'}_{\mathrm{loc}}` on the chart image. -/
 theorem memWkpLoc_coord_of_perturbedSobolevL_eq (hp : 2 < p) (hq : 1 < q) (hqq' : q ≤ q')
     (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0)
@@ -188,11 +193,11 @@ theorem memWkpLoc_coord_of_perturbedSobolevL_eq (hp : 2 < p) (hq : 1 < q) (hqq' 
   linear_combination (norm := module) (-2 : ℝ) • h1
 
 include hD hDs in
-/-- **Regularity across exponents** (McDuff–Salamon, Theorem C.1.10 (i), regularity of kernel and
-cokernel, for operators of class `W^{0,p}` on closed surfaces). For `p > 2`, `1 < q ≤ q' ≤ p` and
-an `Lᵖ` zeroth-order term `α`, a `W^{1,q}` section `ξ` whose image under the realization of
-`D + α` is the `L^q` copy of an `L^{q'}` `(0,1)`-form is the `W^{1,q}` copy of a `W^{1,q'}`
-section. -/
+/-- *Regularity across exponents* (McDuff–Salamon, Theorem C.1.10 (i), regularity of kernel and
+cokernel, for operators of class $`W^{0,p}` on closed surfaces). For $`p > 2`, $`1 < q \le q' \le p`
+and an $`L^p` zeroth-order term {lean}`α`, a $`W^{1,q}` section {lean}`ξ` whose image under the
+realization of $`D + \alpha` is the $`L^q` copy of an $`L^{q'}` $`(0,1)`-form is the $`W^{1,q}` copy
+of a $`W^{1,q'}` section. -/
 theorem exists_ofExponentLEL_eq_of_perturbedSobolevL_eq (hp : 2 < p) (hq : 1 < q)
     (hqq' : q ≤ q') (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0)
@@ -212,11 +217,12 @@ theorem exists_ofExponentLEL_eq_of_perturbedSobolevL_eq (hp : 2 < p) (hq : 1 < q
   exact (hζ i).trans (hs i).symm
 
 include hD hDs in
-/-- **The kernel does not depend on the exponent** (McDuff–Salamon, Theorem C.1.10 (i), for
-operators of class `W^{0,p}` on closed surfaces). For `p > 2`, `1 < q ≤ q' ≤ p` and an `Lᵖ`
-zeroth-order term `α`, lowering the exponent is a linear equivalence from the kernel of the
-realization `W^{1,q'}(M, V) → L^{q'}(M, Λ^{0,1} ⊗ V)` of `D + α` to the kernel of its realization
-`W^{1,q}(M, V) → L^q(M, Λ^{0,1} ⊗ V)`. Taking `q' = p`, every kernel element lies in `W^{1,p}`. -/
+/-- *The kernel does not depend on the exponent* (McDuff–Salamon, Theorem C.1.10 (i), for operators
+of class $`W^{0,p}` on closed surfaces). For $`p > 2`, $`1 < q \le q' \le p` and an $`L^p`
+zeroth-order term {lean}`α`, lowering the exponent is a linear equivalence from the kernel of the
+realization $`W^{1,q'}(M, V) \to L^{q'}(M, \Lambda^{0,1} \otimes V)` of $`D + \alpha` to the kernel
+of its realization $`W^{1,q}(M, V) \to L^q(M, \Lambda^{0,1} \otimes V)`. Taking $`q' = p`, every
+kernel element lies in $`W^{1,p}`. -/
 def kerPerturbedSobolevLEquiv (hp : 2 < p) (hq : 1 < q) (hqq' : q ≤ q') (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0) :
     (hD.perturbedSobolevL A hDs volume hp hq'p α).ker ≃ₗ[ℝ]
@@ -236,7 +242,7 @@ theorem coe_kerPerturbedSobolevLEquiv_apply (hp : 2 < p) (hq : 1 < q) (hqq' : q 
   LinearMap.coe_kerEquivOfRegularity_apply _ _ _ _ x
 
 include hD hDs in
-/-- **The dimension of the kernel does not depend on the exponent.** -/
+/-- *The dimension of the kernel does not depend on the exponent.* -/
 theorem finrank_ker_perturbedSobolevL_eq (hp : 2 < p) (hq : 1 < q) (hqq' : q ≤ q')
     (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0) :
@@ -245,10 +251,10 @@ theorem finrank_ker_perturbedSobolevL_eq (hp : 2 < p) (hq : 1 < q) (hqq' : q ≤
   (kerPerturbedSobolevLEquiv A hD hDs hp hq hqq' hq'p α).finrank_eq
 
 include hD hDs in
-/-- **The cokernel does not depend on the exponent** (McDuff–Salamon, Theorem C.1.10 (i), for
-operators of class `W^{0,p}` on closed surfaces). For `p > 2`, `1 < q ≤ q' ≤ p` and an `Lᵖ`
-zeroth-order term `α`, lowering the exponent induces a linear equivalence from the cokernel of the
-realization of `D + α` at `q'` to its cokernel at `q`. -/
+/-- *The cokernel does not depend on the exponent* (McDuff–Salamon, Theorem C.1.10 (i), for
+operators of class $`W^{0,p}` on closed surfaces). For $`p > 2`, $`1 < q \le q' \le p` and an $`L^p`
+zeroth-order term {lean}`α`, lowering the exponent induces a linear equivalence from the cokernel of
+the realization of $`D + \alpha` at {lean}`q'` to its cokernel at {lean}`q`. -/
 def cokerPerturbedSobolevLEquiv (hp : 2 < p) (hq : 1 < q) (hqq' : q ≤ q') (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0) :
     (zeroOneSobolevSections A volume q' 0 ⧸ (hD.perturbedSobolevL A hDs volume hp hq'p α).range)
@@ -260,7 +266,7 @@ def cokerPerturbedSobolevLEquiv (hp : 2 < p) (hq : 1 < q) (hqq' : q ≤ q') (hq'
     ((isFredholm_perturbedSobolevL A hD hDs hp hq (hqq'.trans hq'p) α).range_sup_range_eq_top
       (denseRange_zeroOneOfExponentLEL A volume 0 _))
 
-/-- The equivalence of cokernels sends the class of `w` to the class of its `L^q` copy. -/
+/-- The equivalence of cokernels sends the class of {lean}`w` to the class of its $`L^q` copy. -/
 @[simp]
 theorem cokerPerturbedSobolevLEquiv_mk (hp : 2 < p) (hq : 1 < q) (hqq' : q ≤ q') (hq'p : q' ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0)

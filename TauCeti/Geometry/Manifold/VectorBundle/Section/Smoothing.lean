@@ -10,63 +10,70 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Smoothing
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth sections are dense in the `C^N` sections of a vector bundle
+# Smooth sections are dense in the $`C^N` sections of a vector bundle
 
-Let `V` be a smooth vector bundle with Banach model fibre `F` over a σ-compact Hausdorff manifold
-`M` without boundary, modelled on a finite-dimensional real space. For every specified family of
-smooth frames on open frame domains, the smooth (`C^∞`) sections are dense in the `C^N` sections
-for the compact derivative topology `ContMDiffSection.frameTopology` of these frames
-(`ContMDiffSection.dense_setOf_contMDiff`): every `C^N` section is a limit of smooth sections,
-with all chart derivatives of order at most `N` of its frame coefficients converging uniformly on
-compact sets. For a covering frame system this topology does not depend on the frames
-(`ContMDiffSection.frameTopology_eq_of_covers`). For a covering frame system and finite `N = k`
-on a compact manifold it is the topology of the finite-atlas `C^k` norm
-(`ContMDiffSection.withSeminorms_finiteAtlasSeminorm_of_cover`), so the smooth sections are dense
-in the Banach space of `C^k` sections. Examples are the `C^k` vector fields, the sections of the
-tangent bundle, and the `C^k` symmetric two-tensors, among which, on a compact manifold, the
-Riemannian metrics form an open set
-(`TauCeti.Manifold.isOpen_positiveDefiniteSymmetricSections_frameTopology`).
+Let $`V` be a smooth vector bundle with Banach model fibre $`F` over a σ-compact Hausdorff manifold
+$`M` without boundary, modelled on a finite-dimensional real space. For every specified family of
+smooth frames on open frame domains, the smooth ($`C^{\infty}`) sections are dense in the $`C^N`
+sections for the compact derivative topology {name}`ContMDiffSection.frameTopology` of these frames
+({forward}`ContMDiffSection.dense_setOf_contMDiff`): every $`C^N` section is a limit of smooth
+sections, with all chart derivatives of order at most $`N` of its frame coefficients converging
+uniformly on compact sets. For a covering frame system this topology does not depend on the frames
+({name}`ContMDiffSection.frameTopology_eq_of_covers`). For a covering frame system and finite
+$`N = k` on a compact manifold it is the topology of the finite-atlas $`C^k` norm
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.FiniteAtlas")}`ContMDiffSection.withSeminorms_finiteAtlasSeminorm_of_cover`),
+so the smooth sections are dense in the Banach space of $`C^k` sections. Examples are the $`C^k`
+vector fields, the sections of the tangent bundle, and the $`C^k` symmetric two-tensors, among
+which, on a compact manifold, the Riemannian metrics form an open set
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Cone")}`TauCeti.Manifold.isOpen_positiveDefiniteSymmetricSections_frameTopology`).
 
 This is the bundle version of the density of smooth maps,
-`ContMDiffMap.dense_setOf_contMDiff`, to which the proof reduces.
+{name}`ContMDiffMap.dense_setOf_contMDiff`, to which the proof reduces.
 
-* **In one frame.** Let `t` be a smooth trivialization and `ψ` a `C^N` function with
-  support in its base set. Choose a smooth cutoff `χ` equal to one on the support of `ψ`, with
-  support in the base set. The operator sending a `C^N` map `g : M → F` to the section
-  `x ↦ t.symm x (χ x • g x)` is continuous into the frame topology: in each frame `e i` its
-  coefficients are the restriction of `g` multiplied by the smooth field of linear maps
-  `x ↦ χ x • t.coordChangeL (e i) x`. It sends smooth maps to smooth sections, and it sends the
-  `C^N` map `x ↦ ψ x • (t (s x)).2` to `ψ • s`. So `ψ • s` is a limit of smooth sections.
-* **Compact supports.** For a compactly supported `C^N` function `ψ`, a partition of unity
-  subordinate to the base sets of the trivializations `trivializationAt F V x` writes `ψ • s` as a
-  finite sum of sections of the previous kind (`ContMDiffSection.smul_mem_closure_setOf_contMDiff`).
-* **Density.** Along a compact exhaustion of `M`, smooth cutoffs `ψₙ` equal to one on larger and
-  larger compact sets give sections `ψₙ • s` whose frame coefficients agree with those of `s` near
-  any given compact set for large `n`, so they converge to `s`.
+* *In one frame.* Let $`t` be a smooth trivialization and $`\psi` a $`C^N` function with support in
+  its base set. Choose a smooth cutoff $`\chi` equal to one on the support of $`\psi`, with support
+  in the base set. The operator sending a $`C^N` map $`g : M \to F` to the section
+  $`x \mapsto t_x^{-1}(\chi(x) \cdot g(x))` is continuous into the frame topology: in each frame
+  $`e(i)` its coefficients are the restriction of $`g` multiplied by the smooth field of linear maps
+  $`x \mapsto \chi(x) \cdot \operatorname{coordChangeL}(t, e(i), x)`. It sends smooth maps to smooth
+  sections, and it sends the $`C^N` map $`x \mapsto \psi(x) \cdot \operatorname{pr}_2(t(s(x)))` to
+  $`\psi \cdot s`. So $`\psi \cdot s` is a limit of smooth sections.
+* *Compact supports.* For a compactly supported $`C^N` function $`\psi`, a partition of unity
+  subordinate to the base sets of the trivializations $`\operatorname{trivializationAt}(F, V, x)`
+  writes $`\psi \cdot s` as a finite sum of sections of the previous kind
+  ({forward}`ContMDiffSection.smul_mem_closure_setOf_contMDiff`).
+* *Density.* Along a compact exhaustion of $`M`, smooth cutoffs $`\psi_n` equal to one on larger and
+  larger compact sets give sections $`\psi_n \cdot s` whose frame coefficients agree with those of
+  $`s` near any given compact set for large $`n`, so they converge to $`s`.
 
-The approximation can be made relative to a closed set `S` near which the section is already
-smooth: such a section is a limit of smooth sections equal to it near `S`
-(`ContMDiffSection.mem_closure_setOf_contMDiff_and_eventually_eq`). For a smooth cutoff `χ` equal
-to one near `S` and supported where `s` is smooth, the map `t ↦ χ • s + (1 - χ) • t` is continuous,
-fixes `s`, sends smooth sections to smooth sections, and makes every section equal to `s` near `S`;
-it carries the smooth approximations of `s` to relative ones. Perturbation arguments that must keep
-a structure fixed near a prescribed region, such as the choice of almost complex structures with a
-prescribed germ, use this form.
+The approximation can be made relative to a closed set $`S` near which the section is already
+smooth: such a section is a limit of smooth sections equal to it near $`S`
+({forward}`ContMDiffSection.mem_closure_setOf_contMDiff_and_eventually_eq`). For a smooth cutoff
+$`\chi` equal to one near $`S` and supported where $`s` is smooth, the map
+$`t \mapsto \chi \cdot s + (1 - \chi) \cdot t` is continuous, fixes $`s`, sends smooth sections to
+smooth sections, and makes every section equal to $`s` near $`S`; it carries the smooth
+approximations of $`s` to relative ones. Perturbation arguments that must keep a structure fixed
+near a prescribed region, such as the choice of almost complex structures with a prescribed germ,
+use this form.
 
 ## Main results
 
-* `ContMDiffSection.smul_mem_closure_setOf_contMDiff`: the product of a `C^N` section with a
-  compactly supported `C^N` function is a limit of smooth sections.
-* `ContMDiffSection.dense_setOf_contMDiff`: the smooth sections are dense in the `C^N` sections.
-* `ContMDiffSection.mem_closure_setOf_contMDiff_and_eventually_eq`: a `C^N` section smooth near a
-  closed set is a limit of smooth sections equal to it near that set.
+* {forward}`ContMDiffSection.smul_mem_closure_setOf_contMDiff`: the product of a $`C^N` section with
+  a compactly supported $`C^N` function is a limit of smooth sections.
+* {forward}`ContMDiffSection.dense_setOf_contMDiff`: the smooth sections are dense in the $`C^N`
+  sections.
+* {forward}`ContMDiffSection.mem_closure_setOf_contMDiff_and_eventually_eq`: a $`C^N` section smooth
+  near a closed set is a limit of smooth sections equal to it near that set.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Springer, 1976, Chapter 2, Theorem 2.6 (smooth maps
-  are dense in the `C^r` maps), whose convolution and partition of unity argument applies to the
+* M. Hirsch, _Differential Topology_, GTM 33, Springer, 1976, Chapter 2, Theorem 2.6 (smooth maps
+  are dense in the $`C^r` maps), whose convolution and partition of unity argument applies to the
   coefficients of sections in local trivializations.
 -/
 
@@ -92,8 +99,8 @@ section Frame
 
 variable (t : Trivialization F (π F V)) [MemTrivializationAtlas t]
 
-/-- The section `x ↦ t.symm x (χ x • g x)` built from a `C^N` map `g : M → F` and a smooth cutoff
-`χ` with support in the base set of `t`. -/
+/-- The section $`x \mapsto t_x^{-1}(\chi(x) \cdot g(x))` built from a $`C^N` map $`g : M \to F` and
+a smooth cutoff {lean}`χ` with support in the base set of {lean}`t`. -/
 private def cutoffSection {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ) ∞ χ)
     (hχt : _root_.tsupport χ ⊆ t.baseSet) (g : C^N⟮I, M; 𝓘(ℝ, F), F⟯) : Cₛ^N⟮I; F, V⟯ :=
   ⟨fun x ↦ t.symmL ℝ x (χ x • g x),
@@ -110,10 +117,10 @@ variable [LocallyCompactSpace E] {ι : Type*} (e : ι → Trivialization F (π F
   [∀ i, MemTrivializationAtlas (e i)] (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
 omit [FiniteDimensional ℝ E] in
-/-- The section built from a `C^N` map by `ContMDiffSection.cutoffSection` depends continuously
-on the map, for the weak Whitney topology on maps and any frame topology on sections. In the
-frame `e i` its coefficients are the restriction of the map multiplied by the smooth field of
-linear maps `x ↦ χ x • t.coordChangeL (e i) x`. -/
+/-- The section built from a $`C^N` map by {name}`ContMDiffSection.cutoffSection` depends
+continuously on the map, for the weak Whitney topology on maps and any frame topology on sections.
+In the frame $`e(i)` its coefficients are the restriction of the map multiplied by the smooth field
+of linear maps $`x \mapsto \chi(x) \cdot \operatorname{coordChangeL}(t, e(i), x)`. -/
 private theorem continuous_cutoffSection {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ) ∞ χ)
     (hχt : _root_.tsupport χ ⊆ t.baseSet) :
     let _ := frameTopology (I := I) (n := N) e U hU
@@ -142,9 +149,9 @@ private theorem continuous_cutoffSection {χ : M → ℝ} (hχ : ContMDiff I �
       ← t.symmL_apply (R := ℝ) hx,
       ← (e i).continuousLinearMapAt_apply_of_mem ℝ (hU i x.property)]
 
-/-- **Smoothing in one frame.** The product `ψ • s` of a `C^N` section `s` with a `C^N` function
-`ψ` supported in the base set of a smooth trivialization is a limit of smooth sections, in every
-frame topology. -/
+/-- *Smoothing in one frame.* The product $`\psi \cdot s` of a $`C^N` section {lean}`s` with a
+$`C^N` function {lean}`ψ` supported in the base set of a smooth trivialization is a limit of smooth
+sections, in every frame topology. -/
 private theorem smul_mem_closure_setOf_contMDiff_of_subset_baseSet [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [CompleteSpace F] (s : Cₛ^N⟮I; F, V⟯) {ψ : C^N⟮I, M; ℝ⟯}
     (hψt : _root_.tsupport ψ ⊆ t.baseSet) :
@@ -181,9 +188,9 @@ variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompleteSpace F]
   {ι : Type*} (e : ι → Trivialization F (π F V)) [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- **Smoothing a compactly supported localization.** The product `ψ • s` of a `C^N` section `s`
-with a compactly supported `C^N` function `ψ` is a limit of smooth sections, for the frame
-topology of any specified family of smooth frames. -/
+/-- *Smoothing a compactly supported localization.* The product $`\psi \cdot s` of a $`C^N` section
+{lean}`s` with a compactly supported $`C^N` function {lean}`ψ` is a limit of smooth sections, for
+the frame topology of any specified family of smooth frames. -/
 theorem smul_mem_closure_setOf_contMDiff (s : Cₛ^N⟮I; F, V⟯) {ψ : C^N⟮I, M; ℝ⟯}
     (hψc : HasCompactSupport ψ) :
     let _ := frameTopology (I := I) (n := N) e U hU
@@ -221,12 +228,13 @@ theorem smul_mem_closure_setOf_contMDiff (s : Cₛ^N⟮I; F, V⟯) {ψ : C^N⟮I
         ((tsupport_mul_subset_left).trans (hρ j))
   rwa [← SetLike.mem_coe, AddSubmonoid.coe_topologicalClosure] at hmem
 
-/-- **Smooth sections are dense in the `C^N` sections** of a smooth vector bundle over a
-σ-compact boundaryless manifold modelled on a finite-dimensional real space, for the frame
-topology of any specified family of smooth frames: every `C^N` section is a limit of smooth
-sections. For a covering frame system this topology does not depend on the frames, and for a
-covering frame system and finite `N = k` on a compact manifold it is the topology of the
-finite-atlas `C^k` norm (`ContMDiffSection.withSeminorms_finiteAtlasSeminorm_of_cover`). -/
+/-- *Smooth sections are dense in the $`C^N` sections* of a smooth vector bundle over a σ-compact
+boundaryless manifold modelled on a finite-dimensional real space, for the frame topology of any
+specified family of smooth frames: every $`C^N` section is a limit of smooth sections. For a
+covering frame system this topology does not depend on the frames, and for a covering frame system
+and finite $`N = k` on a compact manifold it is the topology of the finite-atlas $`C^k` norm
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.FiniteAtlas")}`ContMDiffSection.withSeminorms_finiteAtlasSeminorm_of_cover`).
+-/
 theorem dense_setOf_contMDiff :
     let _ := frameTopology (I := I) (n := N) e U hU
     Dense {s : Cₛ^N⟮I; F, V⟯ |
@@ -258,9 +266,9 @@ theorem dense_setOf_contMDiff :
     with x hx
   simp [hψ', (hψ1 n).self_of_nhdsSet _ (interior_subset hx)]
 
-/-- **Relative smoothing.** A `C^N` section `s` that is smooth near a closed set `S` is a limit of
-smooth sections equal to `s` near `S`, for the frame topology of any specified family of smooth
-frames. -/
+/-- *Relative smoothing.* A $`C^N` section {lean}`s` that is smooth near a closed set {lean}`S` is a
+limit of smooth sections equal to {lean}`s` near {lean}`S`, for the frame topology of any specified
+family of smooth frames. -/
 theorem mem_closure_setOf_contMDiff_and_eventually_eq (s : Cₛ^N⟮I; F, V⟯) {S : Set M}
     (hS : IsClosed S)
     (hs : ∀ᶠ x in 𝓝ˢ S, ContMDiffAt I (I.prod 𝓘(ℝ, F)) ∞ (fun y ↦ TotalSpace.mk' F y (s y)) x) :

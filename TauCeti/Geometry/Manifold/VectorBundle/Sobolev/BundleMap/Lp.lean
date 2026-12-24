@@ -8,66 +8,74 @@ module
 public import TauCeti.Analysis.Normed.Operator.Banach
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev.BundleMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth bundle maps acting on the bundle Bessel-potential spaces
 
-Let `1 < p < ∞`, and let `Φ x : V x → W x` be a smooth section of the hom bundle `Hom(V, W)`
-between smooth real vector bundles over a boundaryless manifold. It acts on the distributional
-sections of `V` (`TauCeti.BundleDistribution.mapCLM`), and this file shows that it maps the
-Bessel-potential space `H^{s,p}(V)` continuously into `H^{s,p}(W)` for every real `s`
-(`TauCeti.SquareChartPartition.besselPotentialMapCLM`). Here `H^{s,p}` is the space
-`TauCeti.SquareChartPartition.besselPotentialSpace` of a square chart partition of the dual
-density bundle, which does not depend on the partition up to isomorphism. The integer-order
-action on the finite-atlas Sobolev spaces `W^{k,p}` is `TauCeti.SobolevSection.bundleMapL`, in
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap`.
+Let $`1 < p < \infty`, and let $`\Phi x : V x \to W x` be a smooth section of the hom bundle
+$`\operatorname{Hom}(V, W)` between smooth real vector bundles over a boundaryless manifold. It acts
+on the distributional sections of $`V` ({name}`TauCeti.BundleDistribution.mapCLM`), and this file
+shows that it maps the Bessel-potential space $`H^{s,p}(V)` continuously into $`H^{s,p}(W)` for
+every real $`s` ({forward}`TauCeti.SquareChartPartition.besselPotentialMapCLM`). Here $`H^{s,p}` is
+the space {name}`TauCeti.SquareChartPartition.besselPotentialSpace` of a square chart partition of
+the dual density bundle, which does not depend on the partition up to isomorphism. The integer-order
+action on the finite-atlas Sobolev spaces $`W^{k,p}` is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap")}`TauCeti.SobolevSection.bundleMapL`,
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap`.
 
-This is the case of dual density tests of a more general statement. A smooth bundle map `ϕ` from
-`V₁` to `V₂` acts on bundle tests (`TauCeti.BundleTest.mapCLM`), and its transpose `T ↦ T ∘ ϕ`
-sends functionals on the tests of `V₂` to functionals on the tests of `V₁`. It maps the
-Bessel-potential space `H^{s,p}` of a square chart partition of `V₂` continuously into that of a
-square chart partition of `V₁` (`TauCeti.SquareChartPartition.besselPotentialMapDual`), and if
-`ϕ` is a smooth bundle isomorphism this is an isomorphism of Banach spaces
-(`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`). The action of `Φ` on distributional
-sections is the transpose of precomposition `τ ↦ τ ∘ Φ` of dual density tests
-(`TauCeti.BundleDistribution.mapCLM_eq_localOperatorDualCLM`).
+This is the case of dual density tests of a more general statement. A smooth bundle map $`\phi` from
+$`V_1` to $`V_2` acts on bundle tests ({name}`TauCeti.BundleTest.mapCLM`), and its transpose
+$`T \mapsto T \circ \phi` sends functionals on the tests of $`V_2` to functionals on the tests of
+$`V_1`. It maps the Bessel-potential space $`H^{s,p}` of a square chart partition of $`V_2`
+continuously into that of a square chart partition of $`V_1`
+({forward}`TauCeti.SquareChartPartition.besselPotentialMapDual`), and if $`\phi` is a smooth bundle
+isomorphism this is an isomorphism of Banach spaces
+({forward}`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`). The action of $`\Phi` on
+distributional sections is the transpose of precomposition $`\tau \mapsto \tau \circ \Phi` of dual
+density tests ({name}`TauCeti.BundleDistribution.mapCLM_eq_localOperatorDualCLM`).
 
-The argument is local. The transpose `T ∘ ϕ` is `H^{s,p}` near every point where `T` is
-(`TauCeti.BundleTest.IsLocallyMemSobolevAt.localOperatorDualCLM_mapLinearMap`, in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev.BundleMap`): in a chart and two
-frames its components are finite sums of smooth multiples of the components of `T`
-(`TauCeti.BundleTest.IsLocallyAt.localOperatorDualCLM_mapLinearMap`). Being `H^{s,p}` with
-respect to a square chart partition is being `H^{s,p}` near every point
-(`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`), so the
+The argument is local. The transpose $`T \circ \phi` is $`H^{s,p}` near every point where $`T` is
+({name}`TauCeti.BundleTest.IsLocallyMemSobolevAt.localOperatorDualCLM_mapLinearMap`, in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev.BundleMap`): in a chart and two
+frames its components are finite sums of smooth multiples of the components of $`T`
+({name}`TauCeti.BundleTest.IsLocallyAt.localOperatorDualCLM_mapLinearMap`). Being $`H^{s,p}` with
+respect to a square chart partition is being $`H^{s,p}` near every point
+({name}`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`), so the
 transpose preserves it for any two partitions
-(`TauCeti.SquareChartPartition.MemBesselPotential.localOperatorDualCLM_mapLinearMap`).
+({forward}`TauCeti.SquareChartPartition.MemBesselPotential.localOperatorDualCLM_mapLinearMap`).
 
 Continuity needs no Sobolev estimate. The induced linear map between the two Banach spaces has a
 closed graph, since the functional represented by an element depends continuously on it, test by
-test (`TauCeti.SquareChartPartition.continuous_besselPotentialToDistribution_apply`), so the closed
-graph theorem applies (`LinearMap.continuous_of_injective_comp_eq`), as for the identification of
-the spaces of two partitions (`TauCeti.SquareChartPartition.besselPotentialSpaceCongr`).
+test ({name}`TauCeti.SquareChartPartition.continuous_besselPotentialToDistribution_apply`), so the
+closed graph theorem applies ({name}`LinearMap.continuous_of_injective_comp_eq`), as for the
+identification of the spaces of two partitions
+({name}`TauCeti.SquareChartPartition.besselPotentialSpaceCongr`).
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.MemBesselPotential.localOperatorDualCLM_mapLinearMap` and
-  `TauCeti.SquareChartPartition.memBesselPotential_localOperatorDualCLM_mapLinearMap_iff`:
-  transposes by smooth bundle maps preserve `H^{s,p}` with respect to square chart partitions, and
+* {forward}`TauCeti.SquareChartPartition.MemBesselPotential.localOperatorDualCLM_mapLinearMap` and
+  {forward}`TauCeti.SquareChartPartition.memBesselPotential_localOperatorDualCLM_mapLinearMap_iff`:
+  transposes by smooth bundle maps preserve $`H^{s,p}` with respect to square chart partitions, and
   do not change it for bundle maps with a smooth right inverse.
-* `TauCeti.SquareChartPartition.besselPotentialMapDual`: the transpose of a smooth bundle map as a
-  continuous linear map between Bessel-potential spaces, and
-  `TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`, the isomorphism induced by a smooth
-  bundle isomorphism.
-* `TauCeti.SquareChartPartition.MemBesselPotential.mapCLM`: a smooth section of `Hom(V, W)` maps
-  `H^{s,p}` distributional sections of `V` to `H^{s,p}` distributional sections of `W`.
-* `TauCeti.SquareChartPartition.besselPotentialMapCLM`: its action `H^{s,p}(V) →L[ℝ] H^{s,p}(W)`,
-  with `TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapCLM`.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialMapDual`: the transpose of a smooth bundle
+  map as a continuous linear map between Bessel-potential spaces, and
+  {forward}`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`, the isomorphism induced by a
+  smooth bundle isomorphism.
+* {forward}`TauCeti.SquareChartPartition.MemBesselPotential.mapCLM`: a smooth section of
+  $`\operatorname{Hom}(V, W)` maps $`H^{s,p}` distributional sections of $`V` to $`H^{s,p}`
+  distributional sections of $`W`.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialMapCLM`: its action
+  a continuous $`\mathbb{R}`-linear map from $`H^{s,p}(V)` to $`H^{s,p}(W)`, with
+  {forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapCLM`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions with values in vector bundles, and their multiplication by
   smooth bundle maps).
 -/
@@ -117,9 +125,10 @@ open BundleTest
 
 variable {A} in
 include hϕ in
-/-- Let `1 < p < ∞`. If a functional `T` on the bundle tests of `V₂` is `H^{s,p}` with respect to a
-square chart partition of `V₂`, its transpose `T ∘ ϕ` by a smooth bundle map `ϕ` is `H^{s,p}` with
-respect to every square chart partition `B` of `V₁`. -/
+/-- Let $`1 < p < \infty`. If a functional {lean}`T` on the bundle tests of {lean}`V₂` is $`H^{s,p}`
+with respect to a square chart partition of {lean}`V₂`, its transpose $`T \circ \phi` by a smooth
+bundle map {lean}`ϕ` is $`H^{s,p}` with respect to every square chart partition {lean}`B` of
+{lean}`V₁`. -/
 theorem MemBesselPotential.localOperatorDualCLM_mapLinearMap (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (hT : A.MemBesselPotential s p T) :
     B.MemBesselPotential s p (localOperatorDualCLM (ContMDiffSection.mapLinearMap ϕ hϕ)
@@ -129,9 +138,10 @@ theorem MemBesselPotential.localOperatorDualCLM_mapLinearMap (hp : 1 < p)
       ).localOperatorDualCLM_mapLinearMap hϕ hp hp_top
 
 include hψ hϕψ in
-/-- Let `1 < p < ∞`. If the smooth bundle map `ϕ` has a smooth fibrewise right inverse, the
-transpose `T ∘ ϕ` is `H^{s,p}` with respect to a square chart partition `B` of `V₁` exactly when
-`T` is `H^{s,p}` with respect to a square chart partition `A` of `V₂`. -/
+/-- Let $`1 < p < \infty`. If the smooth bundle map {lean}`ϕ` has a smooth fibrewise right inverse,
+the transpose $`T \circ \phi` is $`H^{s,p}` with respect to a square chart partition {lean}`B` of
+{lean}`V₁` exactly when {lean}`T` is $`H^{s,p}` with respect to a square chart partition {lean}`A`
+of {lean}`V₂`. -/
 theorem memBesselPotential_localOperatorDualCLM_mapLinearMap_iff (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     B.MemBesselPotential s p (localOperatorDualCLM (ContMDiffSection.mapLinearMap ϕ hϕ)
@@ -141,7 +151,7 @@ theorem memBesselPotential_localOperatorDualCLM_mapLinearMap_iff (hp : 1 < p)
     A.memBesselPotential_iff_forall_isLocallyMemSobolevAt hp hp_top,
     BundleTest.isLocallyMemSobolevAt_localOperatorDualCLM_mapLinearMap_iff hϕ hψ hϕψ hp hp_top]
 
-/-- The transpose by `ϕ` on the Bessel-potential spaces, as a linear map. -/
+/-- The transpose by {lean}`ϕ` on the Bessel-potential spaces, as a linear map. -/
 private def besselPotentialMapDualLinearMap (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     A.besselPotentialSpace s p →ₗ[ℝ] B.besselPotentialSpace s p :=
   (B.besselPotentialSpaceEquiv s p).symm.toLinearMap ∘ₗ
@@ -160,13 +170,14 @@ private theorem besselPotentialToDistribution_besselPotentialMapDualLinearMap (h
           (A.besselPotentialToDistribution s p u) := by
   simp [besselPotentialMapDualLinearMap]
 
-/-- **The transpose of a smooth bundle map on the Bessel-potential spaces.** Let `1 < p < ∞`. A
-smooth bundle map `ϕ` from `V₁` to `V₂` acts on bundle tests, and its transpose `T ↦ T ∘ ϕ` sends
-functionals on the tests of `V₂` to functionals on the tests of `V₁`. It is a continuous linear map
-`H^{s,p} → H^{s,p}` from the Bessel-potential space of a square chart partition `A` of `V₂` to that
-of a square chart partition `B` of `V₁`: an element goes to the element representing the transpose
-of the functional it represents
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapDual`). -/
+/-- *The transpose of a smooth bundle map on the Bessel-potential spaces.* Let $`1 < p < \infty`. A
+smooth bundle map {lean}`ϕ` from {lean}`V₁` to {lean}`V₂` acts on bundle tests, and its transpose
+$`T \mapsto T \circ \phi` sends functionals on the tests of {lean}`V₂` to functionals on the tests
+of {lean}`V₁`. It is a continuous linear map $`H^{s,p} \to H^{s,p}` from the Bessel-potential space
+of a square chart partition {lean}`A` of {lean}`V₂` to that of a square chart partition {lean}`B` of
+{lean}`V₁`: an element goes to the element representing the transpose of the functional it
+represents
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapDual`). -/
 def besselPotentialMapDual (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     A.besselPotentialSpace s p →L[ℝ] B.besselPotentialSpace s p :=
   ⟨A.besselPotentialMapDualLinearMap B hϕ s hp hp_top,
@@ -179,7 +190,8 @@ def besselPotentialMapDual (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0
           rw [besselPotentialToDistribution_besselPotentialMapDualLinearMap,
             localOperatorDualCLM_apply, BundleTest.mapCLM_eq_localOperatorCLM]⟩
 
-/-- The transpose by `ϕ` on the Bessel-potential spaces represents the transpose of functionals. -/
+/-- The transpose by {lean}`ϕ` on the Bessel-potential spaces represents the transpose of
+functionals. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialMapDual (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (u : A.besselPotentialSpace s p) :
@@ -189,8 +201,9 @@ theorem besselPotentialToDistribution_besselPotentialMapDual (hp : 1 < p)
           (A.besselPotentialToDistribution s p u) :=
   A.besselPotentialToDistribution_besselPotentialMapDualLinearMap B hϕ hp hp_top u
 
-/-- The transpose by `ϕ` sends the tuple of localizations of a functional `T` which is `H^{s,p}`
-with respect to `A` to the tuple of localizations of `T ∘ ϕ` with respect to `B`. -/
+/-- The transpose by {lean}`ϕ` sends the tuple of localizations of a functional {lean}`T` which is
+$`H^{s,p}` with respect to {lean}`A` to the tuple of localizations of $`T \circ \phi` with respect
+to {lean}`B`. -/
 @[simp]
 theorem besselPotentialMapDual_ofMemBesselPotential (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hT : A.MemBesselPotential s p T) :
@@ -199,12 +212,14 @@ theorem besselPotentialMapDual_ofMemBesselPotential (hp : 1 < p) (hp_top : p ≠
   B.besselPotentialToDistribution_injective (by simp)
 
 include hϕψ in
-/-- **The transpose of a smooth bundle isomorphism on the Bessel-potential spaces.** Let
-`1 < p < ∞`, and let `ψ` be a smooth fibrewise inverse of the smooth bundle map `ϕ` from `V₁` to
-`V₂`. The transpose by `ϕ` is an isomorphism of Banach spaces from the Bessel-potential space
-`H^{s,p}` of a square chart partition `A` of `V₂` to that of a square chart partition `B` of `V₁`
-(`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv_apply`), with inverse the transpose
-by `ψ` (`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv_symm_apply`). -/
+/-- *The transpose of a smooth bundle isomorphism on the Bessel-potential spaces.* Let
+$`1 < p < \infty`, and let {lean}`ψ` be a smooth fibrewise inverse of the smooth bundle map
+{lean}`ϕ` from {lean}`V₁` to {lean}`V₂`. The transpose by {lean}`ϕ` is an isomorphism of Banach
+spaces from the Bessel-potential space $`H^{s,p}` of a square chart partition {lean}`A` of
+{lean}`V₂` to that of a square chart partition {lean}`B` of {lean}`V₁`
+({forward}`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv_apply`), with inverse the
+transpose by {lean}`ψ`
+({forward}`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv_symm_apply`). -/
 def besselPotentialMapDualEquiv (hψϕ : ∀ x v, ψ x (ϕ x v) = v) (s : ℝ) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     A.besselPotentialSpace s p ≃L[ℝ] B.besselPotentialSpace s p where
@@ -259,31 +274,31 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 variable {A} in
 include hΦ in
-/-- **Smooth bundle maps preserve `H^{s,p}`.** Let `1 < p < ∞`. A smooth section `Φ` of the hom
-bundle `Hom(V, W)` sends a distributional section of `V` which is `H^{s,p}` with respect to a
-square chart partition `A` of the dual density bundle of `V` to a distributional section of `W`
-which is `H^{s,p}` with respect to every square chart partition `B` of the dual density bundle of
-`W`. -/
+/-- *Smooth bundle maps preserve $`H^{s,p}`.* Let $`1 < p < \infty`. A smooth section {lean}`Φ` of
+the hom bundle $`\operatorname{Hom}(V, W)` sends a distributional section of {lean}`V` which is
+$`H^{s,p}` with respect to a square chart partition {lean}`A` of the dual density bundle of
+{lean}`V` to a distributional section of {lean}`W` which is $`H^{s,p}` with respect to every square
+chart partition {lean}`B` of the dual density bundle of {lean}`W`. -/
 theorem MemBesselPotential.mapCLM (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     {T : BundleDistribution I M F V} (hT : A.MemBesselPotential s p T) :
     B.MemBesselPotential s p (BundleDistribution.mapCLM hΦ T) := by
   rw [BundleDistribution.mapCLM_eq_localOperatorDualCLM]
   exact hT.localOperatorDualCLM_mapLinearMap B (contMDiff_precompLinearMap hΦ) hp hp_top
 
-/-- **A smooth bundle map acting on the Bessel-potential spaces.** Let `1 < p < ∞`. A smooth
-section `Φ` of the hom bundle `Hom(V, W)` acts on distributional sections
-(`TauCeti.BundleDistribution.mapCLM`) as a continuous linear map `H^{s,p}(V) → H^{s,p}(W)`
-between the Bessel-potential spaces of square chart partitions `A` and `B` of the dual density
-bundles of `V` and `W`: an element of `H^{s,p}(V)` goes to the element of `H^{s,p}(W)` representing
-the image of the distributional section it represents
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapCLM`). It is the
-transpose of precomposition of dual density tests with `Φ`
-(`TauCeti.SquareChartPartition.besselPotentialMapDual`). -/
+/-- *A smooth bundle map acting on the Bessel-potential spaces.* Let $`1 < p < \infty`. A smooth
+section {lean}`Φ` of the hom bundle $`\operatorname{Hom}(V, W)` acts on distributional sections
+({name}`TauCeti.BundleDistribution.mapCLM`) as a continuous linear map $`H^{s,p}(V) \to H^{s,p}(W)`
+between the Bessel-potential spaces of square chart partitions {lean}`A` and {lean}`B` of the dual
+density bundles of {lean}`V` and {lean}`W`: an element of $`H^{s,p}(V)` goes to the element of
+$`H^{s,p}(W)` representing the image of the distributional section it represents
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapCLM`). It is
+the transpose of precomposition of dual density tests with {lean}`Φ`
+({name}`TauCeti.SquareChartPartition.besselPotentialMapDual`). -/
 def besselPotentialMapCLM (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     A.besselPotentialSpace s p →L[ℝ] B.besselPotentialSpace s p :=
   A.besselPotentialMapDual B (contMDiff_precompLinearMap hΦ) s hp hp_top
 
-/-- The action of `Φ` on the Bessel-potential spaces represents the action of `Φ` on
+/-- The action of {lean}`Φ` on the Bessel-potential spaces represents the action of {lean}`Φ` on
 distributional sections. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialMapCLM (hp : 1 < p)
@@ -293,8 +308,8 @@ theorem besselPotentialToDistribution_besselPotentialMapCLM (hp : 1 < p)
   rw [besselPotentialMapCLM, besselPotentialToDistribution_besselPotentialMapDual,
     BundleDistribution.mapCLM_eq_localOperatorDualCLM]
 
-/-- The action of `Φ` sends the tuple of localizations of an `H^{s,p}` distributional section `T`
-of `V` to the tuple of localizations of `Φ T`. -/
+/-- The action of {lean}`Φ` sends the tuple of localizations of an $`H^{s,p}` distributional section
+{lean}`T` of {lean}`V` to the tuple of localizations of $`\Phi T`. -/
 @[simp]
 theorem besselPotentialMapCLM_ofMemBesselPotential (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     {T : BundleDistribution I M F V} (hT : A.MemBesselPotential s p T) :

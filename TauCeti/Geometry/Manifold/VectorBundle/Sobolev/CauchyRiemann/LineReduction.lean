@@ -8,23 +8,26 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.LineSplitting.FirstChernClass
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Splitting
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Riemann index on a closed surface reduces to complex lines
 
-For a smooth complex bundle of rank `n + 1` over a closed Riemann surface, the smooth orthogonal
-splitting produces a line subbundle `L` with the same first Chern class. The index of a smooth
-real Cauchy–Riemann operator on the bundle is the index of an operator on `L` plus `n` times
-the index of `∂bar` on complex functions. The formula holds on arbitrary finite bundle atlases.
+For a smooth complex bundle of rank $`n + 1` over a closed Riemann surface, the smooth orthogonal
+splitting produces a line subbundle $`L` with the same first Chern class. The index of a smooth real
+Cauchy–Riemann operator on the bundle is the index of an operator on $`L` plus $`n` times the index
+of $`\bar{\partial}` on complex functions. The formula holds on arbitrary finite bundle atlases.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.exists_lineSubbundle_index_sobolevL`: reduction of the
-  index and first Chern class to a smooth line subbundle.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_lineSubbundle_index_sobolevL`: reduction of
+  the index and first Chern class to a smooth line subbundle.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (ii), p. 583, and its proof.
 -/
 
@@ -59,10 +62,11 @@ local instance instFiniteDimensionalComplexLineReduction : FiniteDimensional ℂ
 
 variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- On a closed Riemann surface, a smooth complex bundle of rank `n + 1` admits a smooth line
-subbundle `L` with the same first Chern class and a smooth real Cauchy–Riemann operator on `L`.
-For `1 < p < ∞` and arbitrary finite atlases, the index on the original bundle is `n` times the
-index of `∂bar` on functions plus the index of the constructed operator on `L`. -/
+/-- On a closed Riemann surface, a smooth complex bundle of rank $`n + 1` admits a smooth line
+subbundle $`L` with the same first Chern class and a smooth real Cauchy–Riemann operator on $`L`.
+For $`1 < p < \infty` and arbitrary finite atlases, the index on the original bundle is {lean}`n`
+times the index of $`\bar{\partial}` on functions plus the index of the constructed operator on
+$`L`. -/
 theorem exists_lineSubbundle_index_sobolevL {n : ℕ} (hn : finrank ℂ F = n + 1)
     (A : FiniteBundleAtlas ℂ M F V)
     {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}

@@ -21,9 +21,10 @@ set_option doc.verso true
 # Continuity of smooth fibrewise operations on sections
 
 A family of fibre maps $`\phi x : V x \to W x` over the identity of the base, smooth as a map of
-total spaces, acts on smooth sections by `s ↦ (x ↦ ϕ x (s x))` ({name}`ContMDiffSection.map`). The
-fibre maps need not be linear: pointwise polynomial operations on sections of endomorphism
-bundles, such as $`J \mapsto J \circ J` or $`J \mapsto J \circ J_0 \circ J`, are of this form.
+total spaces, acts on smooth sections by $`s \mapsto (x \mapsto \phi(x)(s(x)))`
+({name}`ContMDiffSection.map`). The fibre maps need not be linear: pointwise polynomial operations
+on sections of endomorphism bundles, such as $`J \mapsto J \circ J` or
+$`J \mapsto J \circ J_0 \circ J`, are of this form.
 
 This action is continuous for the compact derivative topologies on sections
 ({forward}`ContMDiffSection.continuous_map_frameTopology`), for any covering frame system of the

@@ -13,30 +13,36 @@ import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Sobolev.Pairing
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of the `L²` pairings with smooth sections in `H^{s,p}`
+# Density of the $`L^2` pairings with smooth sections in $`H^{s,p}`
 
-Let `V → M` be a smooth real vector bundle with a smooth fibre metric over a compact manifold `M`
-modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`), and `A` a square chart partition of `V`. Through `μ` and the
-fibre metric a smooth section `f` of `V` is the functional `φ ↦ ∫ ⟪f, φ⟫ dμ` on the tests of `V`
-(`TauCeti.BundleTest.integralInnerL`). This file shows that these functionals are dense in every
-Bessel-potential space `H^{s,p}` of `A`, `1 < p < ∞`
-(`TauCeti.SquareChartPartition.dense_setOf_besselPotentialToDistribution_eq_integralInnerL`).
+Let $`V \to M` be a smooth real vector bundle with a smooth fibre metric over a compact manifold
+$`M` modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`), and $`A` a square chart partition of $`V`. Through
+$`\mu` and the fibre metric a smooth section $`f` of $`V` is the functional
+$`\varphi \mapsto \int \langle f, \varphi \rangle \, d\mu` on the tests of $`V`
+({name}`TauCeti.BundleTest.integralInnerL`). This file shows that these functionals are dense in
+every Bessel-potential space $`H^{s,p}` of $`A`, $`1 < p < \infty`
+({forward}`TauCeti.SquareChartPartition.dense_setOf_besselPotentialToDistribution_eq_integralInnerL`).
 
-The functionals reconstructed from tuples of Schwartz functions are dense in `H^{s,p}`
-(`TauCeti.SquareChartPartition.denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM`),
-and each of them is such an `L²` pairing
-(`TauCeti.SquareChartPartition.exists_reconstruction_eq_integralInnerL`). The reconstruction from a
-Schwartz function `z` in the slot `(i, j)` is `φ ↦ Re ∫ z(y) χᵢ(cᵢ⁻¹ y) bⱼ*(tᵢ φ(cᵢ⁻¹ y)) dy`, the
-pairing of `z` with the localization of `φ` in the `i`-th chart. Changing variables in the chart,
-`μ` having a smooth positive density there, it is `φ ↦ ∫ Re w(x) χᵢ(x) bⱼ*(tᵢ φ(x)) dμ(x)` for a
-smooth function `w` on `M`
-(`TauCeti.exists_integral_inner_eq_integral_inner_cutoffPushforwardSchwartz`).
-The fibrewise functional `v ↦ Re w(x) χᵢ(x) bⱼ*(tᵢ v)` is the inner product with
-`∑ₗ Re w(x) χᵢ(x) bⱼ*(tᵢ σₗ(x)) σₗ(x)` for a finite Parseval frame `(σₗ)` of `V`
-(`IsCompact.exists_sum_inner_smul_apply_eq`), a smooth section.
+The functionals reconstructed from tuples of Schwartz functions are dense in $`H^{s,p}`
+({name}`TauCeti.SquareChartPartition.denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM`),
+and each of them is such an $`L^2` pairing
+({forward}`TauCeti.SquareChartPartition.exists_reconstruction_eq_integralInnerL`). The
+reconstruction from a Schwartz function $`z` in the slot $`(i, j)` is
+$`\varphi \mapsto \operatorname{Re} \int z(y) \chi_i(c_i^{-1} y) b_j^*(t_i \varphi(c_i^{-1} y)) \, dy`,
+the pairing of $`z` with the localization of $`\varphi` in the $`i`-th chart. Changing variables in
+the chart, $`\mu` having a smooth positive density there, it is
+$`\varphi \mapsto \int \operatorname{Re} w(x) \chi_i(x) b_j^*(t_i \varphi(x)) \, d\mu(x)` for a
+smooth function $`w` on $`M`
+({name}`TauCeti.exists_integral_inner_eq_integral_inner_cutoffPushforwardSchwartz`). The fibrewise
+functional $`v \mapsto \operatorname{Re} w(x) \chi_i(x) b_j^*(t_i v)` is the inner product with
+$`\sum_l \operatorname{Re} w(x) \chi_i(x) b_j^*(t_i \sigma_l(x)) \sigma_l(x)` for a finite Parseval
+frame $`(\sigma_l)` of $`V` ({name}`IsCompact.exists_sum_inner_smul_apply_eq`), a smooth section.
 -/
 
 public section
@@ -61,9 +67,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 variable [T2Space M]
 
-/-- The localization `χᵢ bⱼ*(tᵢ φ)` of a test `φ` in the slot `(i, j)`, read on `M`, is a smooth
-function `u` whose reading `Φ · (u ∘ cᵢ⁻¹)` in the `i`-th chart is the localization again, for a
-cutoff `Φ` in the chart equal to `1` over the support of `χᵢ`. -/
+/-- The localization $`\chi_i(b_j)\cdot(t_i(\varphi))` of a test $`\varphi` in the slot $`(i, j)`,
+read on {lean}`M`, is a smooth function $`u` whose reading $`\Phi \cdot (u \circ c_i^{-1})` in the
+{lean}`i`-th chart is the localization again, for a cutoff $`\Phi` in the chart equal to $`1` over
+the support of $`\chi_i`. -/
 private theorem exists_forall_exists_cutoffPushforwardSchwartz_eq_testLocalization (i : ι)
     (j : Fin (Module.finrank ℝ F))
     (hc : (A.chartData i).chart ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M) :
@@ -114,8 +121,9 @@ private theorem exists_forall_exists_cutoffPushforwardSchwartz_eq_testLocalizati
 variable [CompactSpace M] [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ F V]
   [MeasurableSpace M] [BorelSpace M] {μ : Measure M} [IsFiniteMeasure μ]
 
-/-- The reconstruction from a single Schwartz function `z` in the slot `(i, j)`,
-`φ ↦ Re ∫ z(y) χᵢ(cᵢ⁻¹ y) bⱼ*(tᵢ φ(cᵢ⁻¹ y)) dy`, is the `L²` pairing with a smooth section. -/
+/-- The reconstruction from a single Schwartz function {lean}`z` in the slot $`(i, j)`,
+$`\varphi \mapsto \operatorname{Re} \int z(y) \chi_i(c_i^{-1} y) b_j^*(t_i \varphi(c_i^{-1} y)) \, dy`,
+is the $`L^2` pairing with a smooth section. -/
 private theorem exists_re_apply_testLocalization_eq_integral_inner
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) (i : ι) (j : Fin (Module.finrank ℝ F))
     (z : 𝓢(CoordinateSpace n, ℂ)) :
@@ -159,10 +167,11 @@ private theorem exists_re_apply_testLocalization_eq_integral_inner
           Finset.sum_mul]
         exact Finset.sum_congr rfl fun l _ ↦ by ring
 
-/-- **Reconstructions of Schwartz tuples are `L²` pairings with smooth sections.** On a compact
-manifold, with a finite measure `μ` having a smooth positive density, the functional
-`φ ↦ ∑ᵢⱼ Re ∫ zᵢⱼ φᵢⱼ` reconstructed along a square chart partition from Schwartz functions `zᵢⱼ`
-is `φ ↦ ∫ ⟪f, φ⟫ dμ` for a smooth section `f`. -/
+/-- *Reconstructions of Schwartz tuples are $`L^2` pairings with smooth sections.* On a compact
+manifold, with a finite measure {lean}`μ` having a smooth positive density, the functional
+$`\varphi \mapsto \sum_{ij} \operatorname{Re} \int z_{ij} \varphi_{ij}` reconstructed along a square
+chart partition from Schwartz functions $`z_{ij}` is
+$`\varphi \mapsto \int \langle f, \varphi \rangle \, d\mu` for a smooth section $`f`. -/
 theorem exists_reconstruction_eq_integralInnerL
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (z : ι × Fin (Module.finrank ℝ F) → 𝓢(CoordinateSpace n, ℂ)) :
@@ -183,11 +192,11 @@ theorem exists_reconstruction_eq_integralInnerL
   simp only [hf, ContMDiffSection.coe_sum, Finset.sum_apply, sum_inner]
   exact (integral_finsetSum _ hint).symm
 
-/-- **The `L²` pairings with smooth sections are dense in `H^{s,p}`.** On a compact manifold, with
-a finite measure `μ` having a smooth positive density and a smooth fibre metric on `V`, the
-elements of the Bessel-potential space `H^{s,p}` of a square chart partition of `V` representing a
-functional `φ ↦ ∫ ⟪f, φ⟫ dμ` for a smooth section `f` are dense, for every real `s` and
-`1 < p < ∞`. -/
+/-- *The $`L^2` pairings with smooth sections are dense in $`H^{s,p}`.* On a compact manifold, with
+a finite measure {lean}`μ` having a smooth positive density and a smooth fibre metric on {lean}`V`,
+the elements of the Bessel-potential space $`H^{s,p}` of a square chart partition of {lean}`V`
+representing a functional $`\varphi \mapsto \int \langle f, \varphi \rangle \, d\mu` for a smooth
+section $`f` are dense, for every real {lean}`s` and $`1 < p < \infty`. -/
 theorem dense_setOf_besselPotentialToDistribution_eq_integralInnerL
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) (s : ℝ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :

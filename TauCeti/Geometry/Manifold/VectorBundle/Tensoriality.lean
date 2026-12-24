@@ -14,35 +14,41 @@ import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensoriality of globally `C^n` operations
+# Tensoriality of globally $`C^n` operations
 
 This file complements Mathlib's pointwise tensoriality API with a criterion for operations whose
-additivity and `C^n`-function linearity laws are available for globally `C^n` sections.
-The criterion applies to finite-rank `C^n` real vector bundles (`n ≤ ∞`) over
-finite-dimensional Hausdorff `C^n` manifolds; on a trivial bundle the constant sections form a
+additivity and $`C^n`-function linearity laws are available for globally $`C^n` sections.
+The criterion applies to finite-rank $`C^n` real vector bundles ($`n \le \infty`) over
+finite-dimensional Hausdorff $`C^n` manifolds; on a trivial bundle the constant sections form a
 global frame, and no hypothesis on the base is needed. The target only needs addition and scalar
 multiplication; no algebraic laws on these operations are required beyond the stated laws for the
 section operation.
 
 ## Main results
 
-* `TauCeti.Manifold.eq_of_contMDiff_smul_of_eventuallyEq`: `C^n`-function linearity (`n ≤ ∞`)
-  implies locality.
-* `TauCeti.Manifold.eq_of_contMDiff_tensorial`: an operation satisfying these laws for `n ≤ ∞`
-  has equal values on globally `C^n` sections which agree at the point of evaluation.
-* `TauCeti.Manifold.eq_zero_of_contMDiff_tensorial_of_const`: on the trivial bundle with
+* {forward}`TauCeti.Manifold.eq_of_contMDiff_smul_of_eventuallyEq`: $`C^n`-function linearity
+  ($`n \le \infty`) implies locality.
+* {forward}`TauCeti.Manifold.eq_of_contMDiff_tensorial`: an operation satisfying these laws for
+  $`n \le \infty` has equal values on globally $`C^n` sections which agree at the point of
+  evaluation.
+* {forward}`TauCeti.Manifold.eq_zero_of_contMDiff_tensorial_of_const`: on the trivial bundle with
   finite-dimensional fibre, an operation satisfying these laws and vanishing on constant sections
   vanishes, over any base.
 
-It also extends Mathlib's two-argument criterion `TensorialAt.mkHom₂` to operations on families
-of sections indexed by a finite type `ι`, as needed for tensors with several arguments:
+It also extends Mathlib's two-argument criterion {name}`TensorialAt.mkHom₂` to operations on
+families of sections indexed by a finite type $`\iota`, as needed for tensors with several
+arguments:
 
-* `TensorialAt.pointwise_pi`: an operation which is tensorial at `x` in each argument, while the
-  other arguments are differentiable at `x`, depends only on the values of the arguments at `x`.
-* `TensorialAt.mkMultilinear`: such an operation is a continuous multilinear map on the fibre at
-  `x`, with evaluation rule `TensorialAt.mkMultilinear_apply`.
+* {forward}`TensorialAt.pointwise_pi`: an operation which is tensorial at $`x` in each argument,
+  while the other arguments are differentiable at $`x`, depends only on the values of the arguments
+  at $`x`.
+* {forward}`TensorialAt.mkMultilinear`: such an operation is a continuous multilinear map on the
+  fibre at $`x`, with evaluation rule {forward}`TensorialAt.mkMultilinear_apply`.
 -/
 
 public section
@@ -54,8 +60,8 @@ noncomputable section
 
 namespace TauCeti.Manifold
 
-/-- An operation on sections which is additive on globally `C^n` sections takes equal values on
-two finite sums of globally `C^n` sections whenever it takes equal values on the summands.  The
+/-- An operation on sections which is additive on globally $`C^n` sections takes equal values on
+two finite sums of globally $`C^n` sections whenever it takes equal values on the summands.  The
 target needs only an addition, without any algebraic laws. -/
 theorem map_sum_eq_of_contMDiff_additive
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
@@ -85,11 +91,11 @@ theorem map_sum_eq_of_contMDiff_additive
       simp only [Finset.sum_insert hi]
       rw [hadd hu.1 (hsum hu.2), hadd hv.1 (hsum hv.2), huv.1, ih hu.2 hv.2 huv.2]
 
-/-- An operation on smooth `F`-valued functions on `M` which is additive and linear over smooth
-functions vanishes on every smooth function as soon as it vanishes on the constant functions: the
-constant functions given by a basis of `F` form a global frame of the trivial bundle `M × F`.
-Unlike `TauCeti.Manifold.eq_of_contMDiff_tensorial`, this needs no Hausdorff or
-finite-dimensionality hypothesis on `M`. -/
+/-- An operation on smooth {lean}`F`-valued functions on {lean}`M` which is additive and linear over
+smooth functions vanishes on every smooth function as soon as it vanishes on the constant functions:
+the constant functions given by a basis of {lean}`F` form a global frame of the trivial bundle
+$`M \times F`. Unlike {forward}`TauCeti.Manifold.eq_of_contMDiff_tensorial`, this needs no Hausdorff
+or finite-dimensionality hypothesis on {lean}`M`. -/
 theorem eq_zero_of_contMDiff_tensorial_of_const
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {n : ℕ∞ω}
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -133,11 +139,11 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
   {n : ℕ∞ω} [ENat.LEInfty n] [IsManifold I n M]
 
-/-- An operation on sections which respects multiplication by globally `C^n` functions (`n ≤ ∞`)
-at two sections takes equal values on them whenever they agree near the evaluation point. The
-sections need not be `C^n`, and neither additivity nor any laws for scalar multiplication on the
-target are required. This is the bump-function version of `TensorialAt.local`, whose cutoff need
-only be differentiable at the evaluation point. -/
+/-- An operation on sections which respects multiplication by globally $`C^n` functions
+($`n \le \infty`) at two sections takes equal values on them whenever they agree near the evaluation
+point. The sections need not be $`C^n`, and neither additivity nor any laws for scalar
+multiplication on the target are required. This is the bump-function version of
+{name}`TensorialAt.local`, whose cutoff need only be differentiable at the evaluation point. -/
 theorem eq_of_contMDiff_smul_of_eventuallyEq
     {W : M → Type*} [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)]
     {A : Type*} [SMul ℝ A] (Φ : (Π x : M, W x) → A) (x : M) {s s' : Π x : M, W x}
@@ -159,10 +165,10 @@ theorem eq_of_contMDiff_smul_of_eventuallyEq
     simpa only [Pi.smul_def', one_smul] using (hu (f := fun _ ↦ 1) contMDiff_const).symm
   rw [← hρΦ hsmul, ← hρΦ hsmul', hcut]
 
-/-- On a finite-rank `C^n` real vector bundle over a finite-dimensional Hausdorff `C^n` manifold
-(`n ≤ ∞`), an operation which is additive and linear over globally `C^n` functions on globally
-`C^n` sections depends only on the value of such a section at the point of evaluation.
-The target need only carry addition and scalar multiplication, without any algebraic laws. -/
+/-- On a finite-rank $`C^n` real vector bundle over a finite-dimensional Hausdorff $`C^n` manifold
+($`n \le \infty`), an operation which is additive and linear over globally $`C^n` functions on
+globally $`C^n` sections depends only on the value of such a section at the point of evaluation. The
+target need only carry addition and scalar multiplication, without any algebraic laws. -/
 theorem eq_of_contMDiff_tensorial
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     {W : M → Type*} [TopologicalSpace (TotalSpace G W)]
@@ -242,10 +248,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {A : Type*} [AddCommGroup A] [Module 𝕜 A]
   {ι : Type*} [hdec : DecidableEq ι]
 
-/-- If an operation `Φ` on families of sections of a vector bundle `V`, indexed by a finite type
-`ι`, is tensorial at `x` in each argument whenever the other arguments are differentiable at `x`,
-then it depends only on the values of the sections at `x`. For two arguments this is
-`TensorialAt.pointwise₂`. -/
+/-- If an operation {lean}`Φ` on families of sections of a vector bundle {lean}`V`, indexed by a
+finite type {lean}`ι`, is tensorial at {lean}`x` in each argument whenever the other arguments are
+differentiable at {lean}`x`, then it depends only on the values of the sections at {lean}`x`. For
+two arguments this is {name}`TensorialAt.pointwise₂`. -/
 theorem pointwise_pi [Finite ι] {Φ : (ι → Π x : M, V x) → A} {x : M}
     (hΦ : ∀ σ : ι → Π x : M, V x, (∀ i, MDiffAt (T% (σ i)) x) →
       ∀ i, TensorialAt I F (fun τ ↦ Φ (Function.update σ i τ)) x)
@@ -273,11 +279,12 @@ theorem pointwise_pi [Finite ι] {Φ : (ι → Π x : M, V x) → A} {x : M}
 variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
   [TopologicalSpace A] [ContinuousAdd A] [ContinuousSMul 𝕜 A]
 
-/-- Given an `A`-valued operation `Φ` on families of sections of a vector bundle `V`, indexed by
-a finite type `ι`, which is tensorial at `x` in each argument whenever the other arguments are
-differentiable at `x`, the construction `TensorialAt.mkMultilinear` provides the associated
-continuous multilinear map on the fibre `V x`. Its value on vectors `vᵢ` is the value of `Φ` on
-any differentiable sections through them (`TensorialAt.mkMultilinear_apply`). -/
+/-- Given an {lean}`A`-valued operation {lean}`Φ` on families of sections of a vector bundle
+{lean}`V`, indexed by a finite type {lean}`ι`, which is tensorial at {lean}`x` in each argument
+whenever the other arguments are differentiable at {lean}`x`, the construction
+{name}`TensorialAt.mkMultilinear` provides the associated continuous multilinear map on the fibre
+{lean}`V x`. Its value on vectors $`v_i` is the value of {lean}`Φ` on any differentiable sections
+through them ({forward}`TensorialAt.mkMultilinear_apply`). -/
 noncomputable def mkMultilinear [Finite ι]
     -- `Φ` and `x` explicit to make it easier to generate the side condition at point of use
     (Φ : (ι → Π x : M, V x) → A) (x : M)
@@ -315,7 +322,7 @@ noncomputable def mkMultilinear [Finite ι]
   ⟨f, f.continuous_of_finiteDimensional⟩
 
 /-- The multilinear map of a tensorial operation evaluates the operation on the local extensions
-`FiberBundle.extend` of the vectors. -/
+{name}`FiberBundle.extend` of the vectors. -/
 theorem mkMultilinear_apply_eq_extend [Finite ι] {Φ : (ι → Π x : M, V x) → A} {x : M}
     (hΦ : ∀ σ : ι → Π x : M, V x, (∀ i, MDiffAt (T% (σ i)) x) →
       ∀ i, TensorialAt I F (fun τ ↦ Φ (Function.update σ i τ)) x)
@@ -323,8 +330,8 @@ theorem mkMultilinear_apply_eq_extend [Finite ι] {Φ : (ι → Π x : M, V x) �
     mkMultilinear Φ x hΦ u = Φ (fun i ↦ extend F (u i)) :=
   (rfl)
 
-/-- The multilinear map of a tensorial operation, evaluated on the values at `x` of sections
-differentiable at `x`, is the value of the operation on those sections. -/
+/-- The multilinear map of a tensorial operation, evaluated on the values at {lean}`x` of sections
+differentiable at {lean}`x`, is the value of the operation on those sections. -/
 theorem mkMultilinear_apply [Finite ι] {Φ : (ι → Π x : M, V x) → A} {x : M}
     (hΦ : ∀ σ : ι → Π x : M, V x, (∀ i, MDiffAt (T% (σ i)) x) →
       ∀ i, TensorialAt I F (fun τ ↦ Φ (Function.update σ i τ)) x)

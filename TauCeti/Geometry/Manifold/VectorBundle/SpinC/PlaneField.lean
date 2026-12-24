@@ -8,56 +8,64 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Inclusion
 public import TauCeti.Topology.VectorBundle.SpinStructure.PlaneField.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The canonical `Spinᶜ` structure of a product with a line
+# The canonical $`\operatorname{Spin}^c` structure of a product with a line
 
-Let `N` be an oriented Riemannian three-manifold with a continuous unit vector field `R`, whose
-orthogonal complement `ξ = R^⊥` is an oriented plane field, and let `M` be a Riemannian manifold of
-dimension one with a continuous unit vector field `∂ₛ`, such as a circle `ℝ / pℤ` with a metric in
-which its coordinate field has length one. Give `M × N` the product metric. An almost complex
-structure `J` on `M × N`, orthogonal for the product metric, with
+Let $`N` be an oriented Riemannian three-manifold with a continuous unit vector field $`R`, whose
+orthogonal complement $`\xi = R^\perp` is an oriented plane field, and let $`M` be a Riemannian
+manifold of dimension one with a continuous unit vector field $`\partial_s`, such as a circle
+$`\mathbb{R} / p\mathbb{Z}` with a metric in which its coordinate field has length one. Give
+$`M \times N` the product metric. An almost complex structure $`J` on $`M \times N`, orthogonal for
+the product metric, with
 
-* `J ∂ₛ = R`, and
-* `J f₁ = f₂` for every positively oriented orthonormal frame `(R, f₁, f₂)` of `TN`,
+* $`J \partial_s = R`, and
+* $`J f_1 = f_2` for every positively oriented orthonormal frame $`(R, f_1, f_2)` of $`TN`,
 
-has a canonical `Spinᶜ` structure (`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`).
-This file shows that it is the `Spinᶜ` structure of the plane field of `N`
-(`TauCeti.OrthonormalFrameBundle.planeFieldSpinCStructure`), pulled back along the projection
-`pr₂ : M × N → N` and stabilized by the line `ℝ ∂ₛ`
-(`TauCeti.OrthonormalFrameBundle.stabilizedPullbackSndPlaneFieldSpinCStructureEquiv`). Equality of
-the determinant lines alone would not identify the two `Spinᶜ` structures.
+has a canonical $`\operatorname{Spin}^c` structure
+({name}`TauCeti.OrthonormalFrameBundle.canonicalSpinCStructure`). This file shows that it is the
+$`\operatorname{Spin}^c` structure of the plane field of $`N`
+({name}`TauCeti.OrthonormalFrameBundle.planeFieldSpinCStructure`), pulled back along the projection
+$`pr_2 : M \times N \to N` and stabilized by the line $`\mathbb{R} \partial_s`
+({forward}`TauCeti.OrthonormalFrameBundle.stabilizedPullbackSndPlaneFieldSpinCStructureEquiv`).
+Equality of the determinant lines alone would not identify the two $`\operatorname{Spin}^c`
+structures.
 
 The comparison of the stabilized plane-field structure with the canonical one is
-`TauCeti.OrthonormalFrameBundle.stabilizedPullbackPlaneFieldSpinCStructureEquiv`, for an abstract
-rank-four bundle containing the pulled-back rank-three bundle orthogonally to a unit section. Here
-the rank-four bundle is the tangent bundle of `M × N`, the unit section is `(∂ₛ, 0)` and the
-pulled-back bundle `pr₂^* TN` sits in it as the vectors `(0, w)`, a continuous isometric inclusion
-orthogonal to `(∂ₛ, 0)` (`TauCeti.Manifold.tangentSpaceProdInr`,
-`TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_zero_mk`).
+{name}`TauCeti.OrthonormalFrameBundle.stabilizedPullbackPlaneFieldSpinCStructureEquiv`, for an
+abstract rank-four bundle containing the pulled-back rank-three bundle orthogonally to a unit
+section. Here the rank-four bundle is the tangent bundle of $`M \times N`, the unit section is
+$`(\partial_s, 0)` and the pulled-back bundle $`\operatorname{pr}_2^* TN` sits in it as the vectors
+$`(0, w)`, a continuous isometric inclusion orthogonal to $`(\partial_s, 0)`
+({name}`TauCeti.Manifold.tangentSpaceProdInr`,
+{name}`TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_zero_mk`).
 
-For `M = S¹` and `N = Y` a closed oriented three-manifold this identifies the canonical `Spinᶜ`
-structure of an almost complex structure on `S¹ × Y` with `J ∂ₛ = R` with the stabilized pullback
-of a `Spinᶜ` structure on `Y`: the `Spinᶜ` structures of `S¹ × Y` relative to which the labels of
-the Seiberg–Witten equations are pulled back from `Y`.
+For $`M = S^1` and $`N = Y` a closed oriented three-manifold this identifies the canonical
+$`\operatorname{Spin}^c` structure of an almost complex structure on $`S^1 \times Y` with
+$`J \partial_s = R` with the stabilized pullback of a $`\operatorname{Spin}^c` structure on $`Y`:
+the $`\operatorname{Spin}^c` structures of $`S^1 \times Y` relative to which the labels of the
+Seiberg–Witten equations are pulled back from $`Y`.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.stabilizedPullbackSndPlaneFieldSpinCStructureEquiv`: the
-  equivalence of the stabilized pullback of the plane-field `Spinᶜ` structure of `N` with the
-  canonical `Spinᶜ` structure of `J` on `M × N`.
+* {forward}`TauCeti.OrthonormalFrameBundle.stabilizedPullbackSndPlaneFieldSpinCStructureEquiv`: the
+  equivalence of the stabilized pullback of the plane-field $`\operatorname{Spin}^c` structure of
+  $`N` with the canonical $`\operatorname{Spin}^c` structure of $`J` on $`M \times N`.
 
 ## Main results
 
-* `TauCeti.OrthonormalFrameBundle.stabilizedPullbackSndPlaneFieldSpinCStructureEquiv_toEquiv_inl`:
-  the equivalence sends the point over an adapted frame `(R, f₁, f₂)` of `TN` to the point over the
-  unitary frame `((∂ₛ, 0), (0, R), (0, f₁), (0, f₂))` of `M × N`.
+* {forward}`TauCeti.OrthonormalFrameBundle.stabilizedPullbackSndPlaneFieldSpinCStructureEquiv_toEquiv_inl`:
+  the equivalence sends the point over an adapted frame $`(R, f_1, f_2)` of $`TN` to the point over
+  the unitary frame $`((\partial_s, 0), (0, R), (0, f_1), (0, f_2))` of $`M \times N`.
 
 ## References
 
-* P. B. Kronheimer and T. S. Mrowka, *Monopoles and contact structures*, Inventiones
-  Mathematicae 130 (1997), 209–255 (the canonical `Spinᶜ` structure of an oriented plane field and
-  of an almost complex structure).
+* P. B. Kronheimer and T. S. Mrowka, _Monopoles and contact structures_, Inventiones Mathematicae
+  130 (1997), 209–255 (the canonical $`\operatorname{Spin}^c` structure of an oriented plane field
+  and of an almost complex structure).
 -/
 
 public section
@@ -112,16 +120,18 @@ variable
       J p (tangentSpaceProdInr p (φ (EuclideanSpace.single 1 1))) =
         tangentSpaceProdInr p (φ (EuclideanSpace.single 2 1)))
 
-/-- **The canonical `Spinᶜ` structure of `M × N` is the stabilized pullback of the `Spinᶜ`
-structure of a plane field of `N`.** Let `N` be a Riemannian three-manifold with an orientation `s`
-of its tangent bundle and a continuous unit vector field `R`, and `M` a Riemannian manifold of
-dimension one with a continuous unit vector field `T`. Let `J` be a continuous orthogonal almost
-complex structure on `M × N`, for the product metric, with `J (T, 0) = (0, R)` and
-`J (0, f₁) = (0, f₂)` for every orthonormal frame `(R, f₁, f₂)` of `TN` positively oriented for `s`.
-Then the canonical `Spinᶜ` structure of `J`, for the model complex structure `J₀` with
-`J₀ e₀ = e₁` and `J₀ e₂ = e₃`, is equivalent to the pullback along `pr₂ : M × N → N` of the
-`Spinᶜ` structure of the oriented plane field `R^⊥`, stabilized by the line through `(T, 0)` with
-`pr₂^* TN` included as the vectors `(0, w)`. -/
+/-- *The canonical $`\operatorname{Spin}^c` structure of $`M \times N` is the stabilized pullback of
+the $`\operatorname{Spin}^c` structure of a plane field of {lean}`N`.* Let {lean}`N` be a Riemannian
+three-manifold with an orientation {lean}`s` of its tangent bundle and a continuous unit vector
+field {lean}`R`, and {lean}`M` a Riemannian manifold of dimension one with a continuous unit vector
+field {lean}`T`. Let {lean}`J` be a continuous orthogonal almost complex structure on $`M \times N`,
+for the product metric, with $`J(T, 0) = (0, R)` and $`J (0, f_1) = (0, f_2)` for every orthonormal
+frame $`(R, f_1, f_2)` of $`TN` positively oriented for {lean}`s`. Then the canonical
+$`\operatorname{Spin}^c` structure of {lean}`J`, for the model complex structure {lean}`J₀` with
+$`J_0 e_0 = e_1` and $`J_0 e_2 = e_3`, is equivalent to the pullback along
+$`pr_2 : M \times N \to N` of the $`\operatorname{Spin}^c` structure of the oriented plane field
+$`R^\perp`, stabilized by the line through $`(T, 0)` with $`\operatorname{pr}_2^* TN` included as
+the vectors $`(0, w)`. -/
 def stabilizedPullbackSndPlaneFieldSpinCStructureEquiv :
     (SpinCStructure.stabilize (E := ⇑(ContinuousMap.snd : C(M × N, N)) *ᵖ (TangentSpace K))
         (T := fun p : M × N ↦ tangentSpaceProdInl p (T p.1))
@@ -147,10 +157,11 @@ def stabilizedPullbackSndPlaneFieldSpinCStructureEquiv :
     (fun p ↦ hR₁ p.2) (fun _ ↦ rfl) hJ hJ₂ hJ₀ hEF h₀ h₂ _ _ _ _ hJT
     (fun p φ h₀ hs ↦ hJι p φ h₀ (by rwa [VectorBundleOrientation.pullback_apply] at hs))
 
-/-- The equivalence `stabilizedPullbackSndPlaneFieldSpinCStructureEquiv` sends the point
-`[[q, 1], 1]`, for an adapted frame `q = (R, f₁, f₂)` of `TN` at `p.2` read as an adapted frame of
-`pr₂^* TN` at `p`, to the point `[q', 1]` of the canonical `Spinᶜ` structure over the stabilized
-unitary frame `q' = ((T, 0), (0, R), (0, f₁), (0, f₂))`. -/
+/-- The equivalence {name}`stabilizedPullbackSndPlaneFieldSpinCStructureEquiv` sends the point
+$`[[q, 1], 1]`, for an adapted frame $`q = (R, f_1, f_2)` of $`TN` at {lean}`p.2` read as an adapted
+frame of $`\operatorname{pr}_2^* TN` at {lean}`p`, to the point $`[q', 1]` of the canonical
+$`\operatorname{Spin}^c` structure over the stabilized unitary frame
+$`q' = ((T, 0), (0, R), (0, f_1), (0, f_2))`. -/
 -- Not `@[simp]`, as for `stabilizedPullbackPlaneFieldSpinCStructureEquiv_toEquiv_inl`.
 theorem stabilizedPullbackSndPlaneFieldSpinCStructureEquiv_toEquiv_inl (p : M × N)
     (q : (planeFieldFrameLift (s.pullback ContinuousMap.snd) o

@@ -10,52 +10,60 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Produc
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.TensorProduct.Cone
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of distributions on a manifold as a pullback along the diagonal
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, and let `S` and `T` be scalar distributions on `M` with no opposite covectors: if
-`(x, ξ) ∈ WF(S)` then `(x, -ξ) ∉ WF(T)`. Their product `S T`
-(`TauCeti.BundleDistribution.product`) is the pullback of their tensor product `S ⊗ T`
-(`TauCeti.BundleDistribution.tensorProduct`), a scalar distribution on `M × M`, along the diagonal
-`Δ : x ↦ (x, x)` (`TauCeti.diagonalWithLp`):
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, and let $`S` and $`T` be scalar distributions on $`M` with no opposite covectors: if
+$`(x, \xi) \in \operatorname{WF}(S)` then $`(x, -\xi) \notin \operatorname{WF}(T)`. Their product
+$`S T` ({name}`TauCeti.BundleDistribution.product`) is the pullback of their tensor product
+$`S \otimes T` ({name}`TauCeti.BundleDistribution.tensorProduct`), a scalar distribution on
+$`M \times M`, along the diagonal $`\Delta : x \mapsto (x, x)` ({name}`TauCeti.diagonalWithLp`):
 
-`S T = Δ^* (S ⊗ T)`
+$`S T = \Delta^* (S \otimes T)`
 
-(`TauCeti.BundleDistribution.pullback_diagonalWithLp_tensorProduct_eq_product`). This is how
-Hörmander defines the product of distributions (Hörmander I, Theorem 8.2.10), here on a manifold.
-The product `S T` was defined chart by chart from Euclidean products of readings, so the theorem
-says that this definition agrees with Hörmander's.
+({forward}`TauCeti.BundleDistribution.pullback_diagonalWithLp_tensorProduct_eq_product`). This is
+how Hörmander defines the product of distributions (Hörmander I, Theorem 8.2.10), here on a
+manifold. The product $`S T` was defined chart by chart from Euclidean products of readings, so the
+theorem says that this definition agrees with Hörmander's.
 
-The pullback exists because `S ⊗ T` satisfies Hörmander's pullback condition along `Δ`
-(`TauCeti.BundleDistribution.NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero`): no covector
-`ζ` of `WF(S ⊗ T)` at `(x, x)` satisfies `ζ ∘ D Δ(x) = 0`. Indeed `WF(S ⊗ T)` lies in the tensor
-cone `WF(S) ⊠ WF(T)` (`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`),
-and the tensor cone of two sets with no opposite covectors misses the normal set of the diagonal
-(`TauCeti.BundleDistribution.comp_mfderiv_diagonalWithLp_ne_zero_of_mem_tensorCone`).
+The pullback exists because $`S \otimes T` satisfies Hörmander's pullback condition along $`\Delta`
+({forward}`TauCeti.BundleDistribution.NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero`): no
+covector $`\zeta` of $`\operatorname{WF}(S \otimes T)` at $`(x, x)` satisfies
+$`\zeta \circ D \Delta(x) = 0`. Indeed $`\operatorname{WF}(S \otimes T)` lies in the tensor cone
+$`\operatorname{WF}(S) \boxtimes \operatorname{WF}(T)`
+({name}`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`), and the tensor
+cone of two sets with no opposite covectors misses the normal set of the diagonal
+({name}`TauCeti.BundleDistribution.comp_mfderiv_diagonalWithLp_ne_zero_of_mem_tensorCone`).
 
-The identity itself is read in the preferred chart `c_x` at each `x`. The reading of `Δ^* (S ⊗ T)`
-is the Euclidean pullback, along the diagonal of `E`, of the reading of `S ⊗ T` at `(x, x)`, scaled
-by `c_E / c_W` (`TauCeti.BundleDistribution.restrictCLM_chartReading_pullback_of_le`), where
-`μ_X = c_X • volume` for the Haar measure `μ_X` of `Module.finBasis ℝ X` and
-`W = WithLp 2 (E × E)`. The reading of `S ⊗ T` is the Euclidean tensor product `S_x ⊗ T_x` of the
-readings scaled by `c_W / c_E²` (`TauCeti.BundleDistribution.chartReading_tensorProduct`), and the
-Euclidean pullback of `S_x ⊗ T_x` along the diagonal is `S_x T_x`
-(`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`). This gives
-`c_E⁻¹ S_x T_x`, the reading of `S T` (`TauCeti.BundleDistribution.chartReading_product`).
+The identity itself is read in the preferred chart $`c_x` at each $`x`. The reading of
+$`\Delta^* (S \otimes T)` is the Euclidean pullback, along the diagonal of $`E`, of the reading of
+$`S \otimes T` at $`(x, x)`, scaled by $`c_E / c_W`
+({name}`TauCeti.BundleDistribution.restrictCLM_chartReading_pullback_of_le`), where
+$`\mu_X = c_X \cdot \operatorname{volume}` for the Haar measure $`\mu_X` of the basis
+{name}`Module.finBasis` of $`X` and {forward_lean}`W = WithLp 2 (E × E)`. The reading of
+$`S \otimes T` is the Euclidean tensor product $`S_x \otimes T_x` of the readings scaled by
+$`c_W / c_E^2` ({name}`TauCeti.BundleDistribution.chartReading_tensorProduct`), and the Euclidean
+pullback of $`S_x \otimes T_x` along the diagonal is $`S_x T_x`
+({name}`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`). This gives
+$`c_E^{-1} S_x T_x`, the reading of $`S T`
+({name}`TauCeti.BundleDistribution.chartReading_product`).
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero`: the
+* {forward}`TauCeti.BundleDistribution.NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero`: the
   tensor product of distributions with no opposite covectors can be pulled back along the
   diagonal.
-* `TauCeti.BundleDistribution.pullback_diagonalWithLp_tensorProduct_eq_product`: the product is the
-  pullback of the tensor product along the diagonal.
+* {forward}`TauCeti.BundleDistribution.pullback_diagonalWithLp_tensorProduct_eq_product`: the
+  product is the pullback of the tensor product along the diagonal.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.10 (the product of distributions as a pullback of their tensor
   product) and §8.2 after Theorem 8.2.4 (wave front sets and operations on manifolds).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -82,8 +90,8 @@ variable [I.Boundaryless] [T2Space M] [MeasurableSpace E] [BorelSpace E]
   {S T : BundleDistribution I M ℝ (Trivial M ℝ)}
 
 omit [T2Space M] [MeasurableSpace E] [BorelSpace E] in
-/-- The coordinate expression `c_{(x, x)} ∘ Δ ∘ c_x⁻¹` of the diagonal in the preferred charts is
-the diagonal `y ↦ (y, y)` of the model on the target of `c_x`. -/
+/-- The coordinate expression $`c_{(x, x)} \circ \Delta \circ c_x^{-1}` of the diagonal in the
+preferred charts is the diagonal $`y \mapsto (y, y)` of the model on the target of $`c_x`. -/
 private theorem eqOn_scalarDensityChart_comp_diagonalWithLp (x : M) :
     EqOn (scalarDensityChart (I.prodWithLp I) (x, x) ∘ diagonalWithLp I M ∘
       (scalarDensityChart I x).symm) (fun y : E ↦ toLp 2 (y, y))
@@ -92,9 +100,9 @@ private theorem eqOn_scalarDensityChart_comp_diagonalWithLp (x : M) :
     (scalarDensityChart I x).right_inv hy]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The Euclidean diagonal criterion for the tensor product of the readings of `S` and `T` at `x`:
-no covector of its wave front set over a diagonal point `(y, y)` is killed by the transposed
-derivative of the diagonal of the model. -/
+/-- The Euclidean diagonal criterion for the tensor product of the readings of {lean}`S` and
+{lean}`T` at {lean}`x`: no covector of its wave front set over a diagonal point $`(y, y)` is killed
+by the transposed derivative of the diagonal of the model. -/
 private theorem adjoint_fderiv_diagonal_apply_ne_zero_chartReading (h : NoOppositeCovectors S T)
     (x : M) :
     ∀ y ∈ (⟨(scalarDensityChart I x).target, (scalarDensityChart I x).open_target⟩ : Opens E),
@@ -111,10 +119,10 @@ private theorem adjoint_fderiv_diagonal_apply_ne_zero_chartReading (h : NoOpposi
     (mapsTo_scalarDensityChart_prodWithLp_target (x, x))
     (fun z ↦ noOppositeCovectorsOn_chartReading h x z)
 
-/-- **The tensor product can be pulled back along the diagonal.** If `S` and `T` have no opposite
-covectors, then no covector `ζ` of the wave front set of `S ⊗ T` at a point `(x, x)` of the diagonal
-satisfies `ζ ∘ D Δ(x) = 0`: the wave front set of `S ⊗ T` misses the normal set of the diagonal
-`Δ`. -/
+/-- *The tensor product can be pulled back along the diagonal.* If {lean}`S` and {lean}`T` have no
+opposite covectors, then no covector $`\zeta` of the wave front set of $`S \otimes T` at a point
+$`(x, x)` of the diagonal satisfies $`\zeta \circ D \Delta(x) = 0`: the wave front set of
+$`S \otimes T` misses the normal set of the diagonal $`\Delta`. -/
 theorem NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero (h : NoOppositeCovectors S T) :
     ∀ p ∈ BundleTest.waveFrontSet (I.prodWithLp I) (S.tensorProduct T), ∀ x,
       diagonalWithLp I M x = p.proj →
@@ -122,12 +130,12 @@ theorem NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero (h : NoOppositeC
   fun p hp ↦ comp_mfderiv_diagonalWithLp_ne_zero_of_mem_tensorCone (noOppositeCovectors_iff.1 h) p
     (waveFrontSet_tensorProduct_subset_tensorCone subset_rfl subset_rfl hp)
 
-/-- **The product is the pullback of the tensor product along the diagonal** (Hörmander I,
-Theorem 8.2.10). If the scalar distributions `S` and `T` on `M` have no opposite covectors, then
-`S ⊗ T` has a pullback along the diagonal `Δ : M → M × M`
-(`TauCeti.BundleDistribution.NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero`), and
+/-- *The product is the pullback of the tensor product along the diagonal* (Hörmander I, Theorem
+8.2.10). If the scalar distributions {lean}`S` and {lean}`T` on {lean}`M` have no opposite
+covectors, then $`S \otimes T` has a pullback along the diagonal $`\Delta : M \to M \times M`
+({name}`TauCeti.BundleDistribution.NoOppositeCovectors.comp_mfderiv_diagonalWithLp_ne_zero`), and
 
-`Δ^* (S ⊗ T) = S T`. -/
+$`\Delta^* (S \otimes T) = S T`. -/
 theorem pullback_diagonalWithLp_tensorProduct_eq_product (h : NoOppositeCovectors S T) :
     (S.tensorProduct T).pullback (diagonalWithLp I M)
         h.comp_mfderiv_diagonalWithLp_ne_zero = S.product T h := by

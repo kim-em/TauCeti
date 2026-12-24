@@ -15,60 +15,70 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Lp
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.Analysis.Sobolev.Wkp.SmoothMultiplication
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{k,p}` norm of smooth sections through cut-off chart readings
+# The $`W^{k,p}` norm of smooth sections through cut-off chart readings
 
-Let `M` be a smooth manifold modelled on `ℝⁿ`, `E → M` a smooth complex vector bundle with
-finite-dimensional model fibre `V`, regarded as a real vector bundle, and `A` a finite bundle
-atlas, so that `M` is compact. Sections of `E` have two kinds of Sobolev norms.
+Let $`M` be a smooth manifold modelled on $`\mathbb{R}^n`, $`E \to M` a smooth complex vector bundle
+with finite-dimensional model fibre $`V`, regarded as a real vector bundle, and $`A` a finite bundle
+atlas, so that $`M` is compact. Sections of $`E` have two kinds of Sobolev norms.
 
-* The Sobolev space `W^{k,p}(E)` of `TauCeti.SobolevSection A volume p k` measures a section
-  through the weak derivatives of its real coordinates `A.coord i s` on the chart images
-  `A.image i`.
-* The Sobolev estimates for pseudodifferential operators between bundles read a smooth section `s`
-  through cutoffs `ψ` in charts `e`, trivializations `t` with cutoffs `ρ` and complex-linear
-  functionals `ℓ` on `V`, as the complex Schwartz functions `ψ · (ρ ℓ(t s) ∘ e⁻¹)`
-  (`OpenPartialHomeomorph.cutoffPushforwardSchwartz` of `Bundle.Trivialization.cutoffFrameCoeff`),
-  and measure them in Mathlib's Bessel-potential spaces `H^{k,p}(ℝⁿ, ℂ)`.
+* The Sobolev space $`W^{k,p}(E)` of {name}`TauCeti.SobolevSection` applied to $`A`,
+  $`\operatorname{volume}`, $`p` and $`k` measures a section through the weak derivatives of its
+  real coordinates {name}`TauCeti.SectionChartData.coord` of $`A` at $`i` and $`s` on the chart
+  images {name}`TauCeti.SectionChartData.image` of $`A` at $`i`.
+* The Sobolev estimates for pseudodifferential operators between bundles read a smooth section $`s`
+  through cutoffs $`\psi` in charts $`e`, trivializations $`t` with cutoffs $`\rho` and
+  complex-linear functionals $`\mathcal{l}` on $`V`, as the complex Schwartz functions
+  $`\psi \cdot (\rho \mathcal{l}(t s) \circ e^{-1})`
+  ({name}`OpenPartialHomeomorph.cutoffPushforwardSchwartz` of
+  {name}`Bundle.Trivialization.cutoffFrameCoeff`), and measure them in Mathlib's Bessel-potential
+  spaces $`H^{k,p}(\mathbb{R}^n, \mathbb{C})`.
 
-For `1 < p < ∞` these agree on smooth sections when the readings use the charts and
-trivializations of `A`:
+For $`1 < p < \infty` these agree on smooth sections when the readings use the charts and
+trivializations of $`A`:
 
-* `TauCeti.SobolevSection.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_ofContMDiffSection`:
-  readings through cutoffs `ψᵢ` supported in the chart images `A.image i` are bounded by the
-  `W^{k,p}` norm, `∑ᵢⱼ ‖ψᵢ · (ρᵢ ℓⱼ(tᵢ s) ∘ eᵢ⁻¹)‖_{H^{k,p}} ≤ C ‖s‖_{W^{k,p}}`;
-* `TauCeti.SobolevSection.exists_norm_ofContMDiffSection_le_sum_norm_toBesselPotentialSpaceCLM`:
-  conversely, readings through cutoffs `φᵢ` equal to `1` on the chart images, with `χᵢ = 1` on the
-  chart domains and the coordinates `b_j*` of a complex basis, bound the `W^{k,p}` norm,
-  `‖s‖_{W^{k,p}} ≤ C ∑ᵢⱼ ‖φᵢ · (χᵢ b_j*(tᵢ s) ∘ eᵢ⁻¹)‖_{H^{k,p}}`.
+* {forward}`TauCeti.SobolevSection.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_ofContMDiffSection`:
+  readings through cutoffs $`\psi_i` supported in the chart images
+  {name}`TauCeti.SectionChartData.image` of $`A` at $`i` are bounded by the $`W^{k,p}` norm,
+  $`\sum_{i,j} \|\psi_i \cdot (\rho_i \mathcal{l}_j(t_i s) \circ e_i^{-1})\|_{H^{k,p}} \le C \|s\|_{W^{k,p}}`;
+* {forward}`TauCeti.SobolevSection.exists_norm_ofContMDiffSection_le_sum_norm_toBesselPotentialSpaceCLM`:
+  conversely, readings through cutoffs $`\varphi_i` equal to $`1` on the chart images, with
+  $`\chi_i = 1` on the chart domains and the coordinates $`b_j^*` of a complex basis, bound the
+  $`W^{k,p}` norm,
+  $`\|s\|_{W^{k,p}} \le C \sum_{i,j} \|\varphi_i \cdot (\chi_i b_j^*(t_i s) \circ e_i^{-1})\|_{H^{k,p}}`.
 
-These are the estimates through which an operator bounded in the chart readings, such as a
-classical pseudodifferential operator, extends to the spaces `W^{k,p}(E)`. Cutoffs of both kinds
-exist for every finite bundle atlas of a fibre bundle over a Hausdorff manifold modelled on a
-finite-dimensional space (`TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Cutoff`):
-`TauCeti.FiniteBundleAtlas.exists_cutoffs` gives cutoffs `ψᵢ` supported in the chart images whose
-readings on the manifold add up to `1`, with functions `ρᵢ` equal to `1` on the chart domains, hence
-over the supports of the `ψᵢ`, and `TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one` gives in each
-chart a cutoff `φᵢ` equal to `1` on the chart image, with a function `χᵢ` equal to `1` on the chart
-domain.
+These are the estimates through which an operator bounded in the chart readings, such as a classical
+pseudodifferential operator, extends to the spaces $`W^{k,p}(E)`. Cutoffs of both kinds exist for
+every finite bundle atlas of a fibre bundle over a Hausdorff manifold modelled on a
+finite-dimensional space
+({module}`TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Cutoff`):
+{name}`TauCeti.FiniteBundleAtlas.exists_cutoffs` gives cutoffs $`\psi_i` supported in the chart
+images whose readings on the manifold add up to $`1`, with functions $`\rho_i` equal to $`1` on the
+chart domains, hence over the supports of the $`\psi_i`, and
+{name}`TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one` gives in each chart a cutoff $`\varphi_i`
+equal to $`1` on the chart image, with a function $`\chi_i` equal to $`1` on the chart domain.
 
-On the chart image `A.image i` a reading is `ψᵢ` times `ℓⱼ` of the chart coordinates. For the first
-estimate, the real and imaginary parts of this product are the values of the elements of
-`W^{k,p}(A.image i)` obtained from the scalar readings of the section
-(`TauCeti.SectionChartData.chartFunctionalL`) by multiplication with the smooth function `ψᵢ`
-(`TauCeti.Wkp.contDiffOnSMulL`), and they vanish off the support of `ψᵢ`, so their derivatives
-are bounded in `Lᵖ` by the `W^{k,p}` norm of the section. The Euclidean comparison
-`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_sum_lpNorm_iteratedFDeriv_re_add_im` turns
-these `Lᵖ` bounds into the `H^{k,p}` bound. For the second, every real coordinate of `V` is a
-sum of real-linear functions of the complex coordinates `b_j*`, so on the chart image the real
-coordinates of the section agree with a real-linear combination of the readings, whose derivatives
-are bounded in `Lᵖ` by the `H^{k,p}` norms of the readings
-(`SchwartzMap.exists_lpNorm_iteratedFDeriv_le_norm_toBesselPotentialSpaceCLM`).
+On the chart image {name}`TauCeti.SectionChartData.image` of $`A` at $`i` a reading is $`\psi_i`
+times $`\mathcal{l}_j` of the chart coordinates. For the first estimate, the real and imaginary
+parts of this product are the values of the elements of $`W^{k,p}(\operatorname{image}_A(i))`
+obtained from the scalar readings of the section ({name}`TauCeti.SectionChartData.chartFunctionalL`)
+by multiplication with the smooth function $`\psi_i` ({name}`TauCeti.Wkp.contDiffOnSMulL`), and they
+vanish off the support of $`\psi_i`, so their derivatives are bounded in $`L^p` by the $`W^{k,p}`
+norm of the section. The Euclidean comparison
+{name}`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_sum_lpNorm_iteratedFDeriv_re_add_im`
+turns these $`L^p` bounds into the $`H^{k,p}` bound. For the second, every real coordinate of $`V`
+is a sum of real-linear functions of the complex coordinates $`b_j^*`, so on the chart image the
+real coordinates of the section agree with a real-linear combination of the readings, whose
+derivatives are bounded in $`L^p` by the $`H^{k,p}` norms of the readings
+({name}`SchwartzMap.exists_lpNorm_iteratedFDeriv_le_norm_toBesselPotentialSpaceCLM`).
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, §7.2 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, §7.2 (function spaces on
   manifolds, defined through charts and a partition of unity).
 -/
 
@@ -92,11 +102,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 namespace SobolevSection
 
 omit [∀ x, Module ℂ (E x)] [VectorBundle ℂ V E] in
-/-- **A cut-off scalar reading is bounded by the `W^{k,p}` norm.** For a cutoff `ψ` supported in
-the chart image `A.image i` and a real functional `λ` on the model fibre, the derivatives through
-order `k` of `y ↦ ψ y λ(A.coord i u y)` are bounded in `Lᵖ(ℝⁿ)` by the `W^{k,p}` norm of the
-smooth section `u`. This function is the value of the element `ψ λ(w)` of `W^{k,p}(A.image i)`,
-for `w` the Sobolev section of `u`, and it vanishes off the support of `ψ`. -/
+/-- *A cut-off scalar reading is bounded by the $`W^{k,p}` norm.* For a cutoff {lean}`ψ` supported
+in the chart image {lean}`A.image i` and a real functional $`\lambda` on the model fibre, the
+derivatives through order {lean}`k` of $`y \mapsto \psi(y) \lambda(\operatorname{coord}_A(i, u)(y))`
+are bounded in $`L^p(\mathbb{R}^n)` by the $`W^{k,p}` norm of the smooth section $`u`. This function
+is the value of the element $`\psi \lambda(w)` of $`W^{k,p}(\operatorname{image}_A(i))`, for $`w`
+the Sobolev section of $`u`, and it vanishes off the support of {lean}`ψ`. -/
 private theorem exists_lpNorm_iteratedFDeriv_mul_le (k : ℕ) (i : Fin A.n)
     (ψ : 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ)) (hψ : tsupport ψ ⊆ A.image i)
     (L : V →L[ℝ] ℝ) :
@@ -143,9 +154,10 @@ private theorem exists_lpNorm_iteratedFDeriv_mul_le (k : ℕ) (i : Fin A.n)
         exact (S.le_opNorm _).trans (mul_le_mul_of_nonneg_left (F.le_opNorm w) (norm_nonneg _))
 
 omit [FiniteDimensional ℂ V] in
-/-- The reading `ψ · (ρ ℓ(t s) ∘ e⁻¹)` of a section `s` in chart `i` of `A`, for a cutoff `ρ` equal
-to `1` over the support of `ψ`, is `ψ` times `ℓ` of the chart coordinates of `s`, read through any
-real-linear map `L : ℂ → ℝ`, such as the real and imaginary parts. -/
+/-- The reading $`\psi \cdot (\rho \mathcal{l}(t s) \circ e^{-1})` of a section $`s` in chart
+{lean}`i` of {lean}`A`, for a cutoff {lean}`ρ` equal to $`1` over the support of {lean}`ψ`, is
+{lean}`ψ` times {lean}`ℓ` of the chart coordinates of $`s`, read through any real-linear map
+$`L : \mathbb{C} \to \mathbb{R}`, such as the real and imaginary parts. -/
 private theorem comp_cutoffPushforwardSchwartz_cutoffFrameCoeff (i : Fin A.n)
     (ψ : 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ))
     {ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯} (hρ : tsupport ρ ⊆ (A.triv i).baseSet)
@@ -164,12 +176,15 @@ private theorem comp_cutoffPushforwardSchwartz_cutoffFrameCoeff (i : Fin A.n)
 variable (hp : 1 < p) (hp_top : p ≠ ⊤)
 include hp hp_top
 
-/-- **Cut-off chart readings are bounded by the `W^{k,p}` norm.** Let `1 < p < ∞` and let `ψᵢ` be
-cutoffs supported in the chart images `A.image i`, `ρᵢ` smooth functions supported in the base sets
-of the trivializations of `A` and equal to `1` over the supports of the `ψᵢ`, and `ℓⱼ` finitely
-many complex-linear functionals on the model fibre. There is a constant `C` such that the readings
-`ψᵢ · (ρᵢ ℓⱼ(tᵢ u) ∘ eᵢ⁻¹)` of every smooth section `u` in the charts `eᵢ` and trivializations
-`tᵢ` of `A` satisfy `∑ᵢⱼ ‖ψᵢ · (ρᵢ ℓⱼ(tᵢ u) ∘ eᵢ⁻¹)‖_{H^{k,p}} ≤ C ‖u‖_{W^{k,p}}`. -/
+/-- *Cut-off chart readings are bounded by the $`W^{k,p}` norm.* Let $`1 < p < \infty` and let
+$`\psi_i` be cutoffs supported in the chart images {name}`TauCeti.SectionChartData.image` of $`A` at
+$`i`, $`\rho_i` smooth functions supported in the base sets of the trivializations of {lean}`A` and
+equal to $`1` over the supports of the $`\psi_i`, and $`\mathcal{l}_j` finitely many complex-linear
+functionals on the model fibre. There is a constant $`C` such that the readings
+$`\psi_i \cdot (\rho_i \mathcal{l}_j(t_i u) \circ e_i^{-1})` of every smooth section $`u` in the
+charts $`e_i` and trivializations $`t_i` of {lean}`A` satisfy
+$`\sum_{i,j} \|\psi_i \cdot (\rho_i \mathcal{l}_j(t_i u) \circ e_i^{-1})\|_{H^{k,p}} \le C \|u\|_{W^{k,p}}`.
+-/
 theorem exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_ofContMDiffSection (k : ℕ)
     (ψ : ∀ i, 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ))
     (hψ : ∀ i, tsupport (ψ i) ⊆ A.image i) (ρ : Fin A.n → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
@@ -221,12 +236,14 @@ theorem exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_ofContMDiffSection (k 
         push_cast
         ring
 
-/-- **The `W^{k,p}` norm is bounded by cut-off chart readings.** Let `1 < p < ∞`, let `φᵢ` be
-cutoffs in the charts of `A` equal to `1` on the chart images `A.image i`, `χᵢ` smooth functions
-supported in the base sets of the trivializations of `A` and equal to `1` on the chart domains,
-and `(b_j)` a basis of the model fibre over `ℂ`. There is a constant `C` such that every smooth
-section `u` satisfies `‖u‖_{W^{k,p}} ≤ C ∑ᵢⱼ ‖φᵢ · (χᵢ b_j*(tᵢ u) ∘ eᵢ⁻¹)‖_{H^{k,p}}`, for the
-charts `eᵢ` and trivializations `tᵢ` of `A`. -/
+/-- *The $`W^{k,p}` norm is bounded by cut-off chart readings.* Let $`1 < p < \infty`, let
+$`\varphi_i` be cutoffs in the charts of {lean}`A` equal to $`1` on the chart images
+{name}`TauCeti.SectionChartData.image` of $`A` at $`i`, $`\chi_i` smooth functions supported in the
+base sets of the trivializations of {lean}`A` and equal to $`1` on the chart domains, and $`(b_j)` a
+basis of the model fibre over $`\mathbb{C}`. There is a constant $`C` such that every smooth section
+$`u` satisfies
+$`\|u\|_{W^{k,p}} \le C \sum_{i,j} \|\varphi_i \cdot (\chi_i b_j^*(t_i u) \circ e_i^{-1})\|_{H^{k,p}}`,
+for the charts $`e_i` and trivializations $`t_i` of {lean}`A`. -/
 theorem exists_norm_ofContMDiffSection_le_sum_norm_toBesselPotentialSpaceCLM (k : ℕ)
     (φ : ∀ i, 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ))
     (hφ : ∀ i, ∀ y ∈ A.image i, φ i y = 1) (χ : Fin A.n → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)

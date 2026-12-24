@@ -8,52 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Assembly
 public import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak derivative of the chart data of a Sobolev tuple
 
-Let `C : TauCeti.SectionChartData E F S` be chart data reading sections as `F`-valued functions
-on open subsets of a finite-dimensional real inner product space `E`. The chart data in chart `i`
-of a tuple `w` of scalar Sobolev functions of order `k + 1` are weakly differentiable, and their
-weak derivative is an `E →L[ℝ] F`-valued function whose components, in the basis
-`Module.finBasis ℝ (E →L[ℝ] F)`, are Sobolev functions of order `k`
-(`TauCeti.SectionChartData.chartDerivDataL`). They are combinations, with constant coefficients,
-of the weak directional derivatives `TauCeti.Wkp.lineDerivL` of the components of `w` along the
-vectors of `Module.finBasis ℝ E`.
+Let $`C`, a term of {name}`TauCeti.SectionChartData` over $`E`, $`F` and $`S`, be chart data reading
+sections as $`F`-valued functions on open subsets of a finite-dimensional real inner product space
+$`E`. The chart data in chart $`i` of a tuple $`w` of scalar Sobolev functions of order $`k + 1` are
+weakly differentiable, and their weak derivative is an (continuous $`\mathbb{R}`-linear maps from
+$`E` to $`F`)-valued function whose components, in the basis {name}`Module.finBasis` of that
+space, are Sobolev functions of order $`k` ({forward}`TauCeti.SectionChartData.chartDerivDataL`).
+They are combinations, with constant coefficients, of the weak directional derivatives
+{name}`TauCeti.Wkp.lineDerivL` of the components of $`w` along the vectors of the basis
+{name}`Module.finBasis` of $`E`.
 
-At order one, the weak derivative is `TauCeti.SectionChartData.chartDerivL`, an `Lᵖ` function
-assembled from the weak gradients of the components
-(`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL`); the components constructed at order
-`k + 1` record that it has `k` further weak derivatives
-(`TauCeti.SectionChartData.sum_value_chartDerivDataL_zero_ae_eq_chartDerivL`).
+At order one, the weak derivative is {forward}`TauCeti.SectionChartData.chartDerivL`, an $`L^p`
+function assembled from the weak gradients of the components
+({forward}`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL`); the components constructed at
+order $`k + 1` record that it has $`k` further weak derivatives
+({forward}`TauCeti.SectionChartData.sum_value_chartDerivDataL_zero_ae_eq_chartDerivL`).
 
 ## Main definitions
 
-* `TauCeti.SectionChartData.chartDerivL`: the weak derivative of the chart data in chart `i` of a
-  tuple of order one, as an `Lᵖ` function.
-* `TauCeti.SectionChartData.chartDerivDataL`: the components of the weak derivative of the chart
-  data in chart `i` of a tuple of order `k + 1`, as Sobolev functions of order `k`.
+* {forward}`TauCeti.SectionChartData.chartDerivL`: the weak derivative of the chart data in chart
+  $`i` of a tuple of order one, as an $`L^p` function.
+* {forward}`TauCeti.SectionChartData.chartDerivDataL`: the components of the weak derivative of the
+  chart data in chart $`i` of a tuple of order $`k + 1`, as Sobolev functions of order $`k`.
 
 ## Main results
 
-* `TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL`: `chartDerivL` is a weak derivative of
-  the chart data of an order-one tuple.
-* `TauCeti.SectionChartData.norm_le_mul_norm_chartValueL_add_norm_chartDerivL`: the `W^{1,p}` norm
-  of a chart component of an order-one tuple is controlled by the chart data and their weak
-  derivative.
-* `TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL_chartDerivDataL`: the function assembled
-  from these components is a weak derivative of the chart data, and
-  `TauCeti.SectionChartData.eq_chartDerivDataL_of_hasWeakFDerivOn`: any order-`k` components
-  assembling to a weak derivative of the chart data are these.
-* `TauCeti.SectionChartData.sum_value_chartDerivDataL_zero_ae_eq_chartDerivL`: at order one the
-  assembled function is `chartDerivL`.
-* `TauCeti.SectionChartData.lowerOrderL_chartDerivDataL`: the components commute with forgetting
-  the highest weak derivative.
-* `TauCeti.SectionChartData.lineDerivL_eq_sum_chartDerivDataL`: the weak directional derivatives of
-  the components of the tuple are constant combinations of these components.
-* `TauCeti.SectionChartData.exists_norm_le_norm_lowerOrder_add_sum_norm_chartDerivDataL`: the
-  `W^{k+1,p}` norm of a chart component of a tuple is controlled by its `W^{k,p}` norm and the
-  `W^{k,p}` norms of these components.
+* {forward}`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL`:
+  {forward (full := TauCeti.SectionChartData.chartDerivL)}`chartDerivL` is a weak derivative of the
+  chart data of an order-one tuple.
+* {forward}`TauCeti.SectionChartData.norm_le_mul_norm_chartValueL_add_norm_chartDerivL`: the
+  $`W^{1,p}` norm of a chart component of an order-one tuple is controlled by the chart data and
+  their weak derivative.
+* {forward}`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL_chartDerivDataL`: the function
+  assembled from these components is a weak derivative of the chart data, and
+  {forward}`TauCeti.SectionChartData.eq_chartDerivDataL_of_hasWeakFDerivOn`: any order-$`k`
+  components assembling to a weak derivative of the chart data are these.
+* {forward}`TauCeti.SectionChartData.sum_value_chartDerivDataL_zero_ae_eq_chartDerivL`: at order one
+  the assembled function is {forward (full := TauCeti.SectionChartData.chartDerivL)}`chartDerivL`.
+* {forward}`TauCeti.SectionChartData.lowerOrderL_chartDerivDataL`: the components commute with
+  forgetting the highest weak derivative.
+* {forward}`TauCeti.SectionChartData.lineDerivL_eq_sum_chartDerivDataL`: the weak directional
+  derivatives of the components of the tuple are constant combinations of these components.
+* {forward}`TauCeti.SectionChartData.exists_norm_le_norm_lowerOrder_add_sum_norm_chartDerivDataL`:
+  the $`W^{k+1,p}` norm of a chart component of a tuple is controlled by its $`W^{k,p}` norm and the
+  $`W^{k,p}` norms of these components.
 -/
 
 public section
@@ -78,10 +83,11 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   [FiniteDimensional ℝ F] {S : Type*} [AddCommGroup S] [Module ℝ S] (C : SectionChartData E F S)
   (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The weak derivative of the chart data in chart `i` of a tuple of order-one Sobolev functions:
-the `Lᵖ` field `y ↦ ∑ j, ⟪∇ (w i j) y, ·⟫ • bⱼ` assembled from the weak gradients of the chart-`i`
-components of `w`, where `b` is the basis `Module.finBasis ℝ F`
-(`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL`). -/
+/-- The weak derivative of the chart data in chart {lean}`i` of a tuple of order-one Sobolev
+functions: the $`L^p` field
+$`y \mapsto \sum_j \langle \nabla(w(i, j))(y), \cdot \rangle \bullet b_j` assembled from the weak
+gradients of the chart-{lean}`i` components of $`w`, where $`b` is the basis
+{lean}`Module.finBasis ℝ F` ({forward}`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL`). -/
 def chartDerivL (i : Fin C.n) :
     C.SobolevData μ p 1 →L[ℝ] Lp (E →L[ℝ] F) p (μ.restrict (C.image i)) :=
   ∑ j, ((((StrongDual.smulRightL ℝ E F).flip (finBasis ℝ F j)).comp
@@ -91,8 +97,9 @@ def chartDerivL (i : Fin C.n) :
       (ContinuousLinearMap.proj (R := ℝ)
         (φ := fun i : Fin C.n ↦ ∀ _ : Fin (finrank ℝ F), Wkp μ (C.image i) p 1) i)))
 
-/-- Almost everywhere on the image of chart `i`, `chartDerivL` is the sum over the basis vectors
-`bⱼ` of `F` of the weak gradients of the chart-`i` components, paired with `bⱼ`. -/
+/-- Almost everywhere on the image of chart {lean}`i`, {name}`chartDerivL` is the sum over the basis
+vectors $`b_j` of {lean}`F` of the weak gradients of the chart-{lean}`i` components, paired with
+$`b_j`. -/
 theorem chartDerivL_apply_ae (i : Fin C.n) (w : C.SobolevData μ p 1) :
     ∀ᵐ y ∂μ.restrict (C.image i), C.chartDerivL μ p i w y =
       ∑ j, (innerSL ℝ (W1p.gradient (w i j) y)).smulRight (finBasis ℝ F j) := by
@@ -114,8 +121,9 @@ theorem chartDerivL_apply_ae (i : Fin C.n) (w : C.SobolevData μ p 1) :
   ext v
   simp [L]
 
-/-- **Weak differentiability of the chart data.** The chart data in chart `i` of a tuple of
-order-one Sobolev functions have weak derivative `chartDerivL` on the image of chart `i`. -/
+/-- *Weak differentiability of the chart data.* The chart data in chart {lean}`i` of a tuple of
+order-one Sobolev functions have weak derivative {name}`chartDerivL` on the image of chart
+{lean}`i`. -/
 theorem hasWeakFDerivOn_chartValueL (i : Fin C.n) (w : C.SobolevData μ p 1) :
     HasWeakFDerivOn μ (C.image i) (C.chartValueL μ p 1 i w) (C.chartDerivL μ p i w) := by
   have hsum := HasWeakFDerivOn.sum Finset.univ fun j _ ↦
@@ -130,10 +138,10 @@ theorem hasWeakFDerivOn_chartValueL (i : Fin C.n) (w : C.SobolevData μ p 1) :
     ext v
     simp
 
-/-- **The components are controlled by the chart data and their derivative.** The `W^{1,p}` norm of
-the `j`-th chart-`i` component of an order-one tuple is at most the norm of the `j`-th coordinate
-functional of `Module.finBasis ℝ F` times the sum of the `Lᵖ` norms of the chart data and of their
-weak derivative. -/
+/-- *The components are controlled by the chart data and their derivative.* The $`W^{1,p}` norm of
+the {lean}`j`-th chart-{lean}`i` component of an order-one tuple is at most the norm of the
+{lean}`j`-th coordinate functional of {lean}`Module.finBasis ℝ F` times the sum of the $`L^p` norms
+of the chart data and of their weak derivative. -/
 theorem norm_le_mul_norm_chartValueL_add_norm_chartDerivL (i : Fin C.n)
     (w : C.SobolevData μ p 1) (j : Fin (finrank ℝ F)) :
     ‖w i j‖ ≤ ‖LinearMap.toContinuousLinearMap ((finBasis ℝ F).coord j)‖ *
@@ -171,19 +179,20 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   [FiniteDimensional ℝ F] {S : Type*} [AddCommGroup S] [Module ℝ S] (C : SectionChartData E F S)
   (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
 
-/-- The operator `v ↦ eₘ*(v) • bⱼ`, for the `m`th coordinate functional `eₘ*` of the basis
-`Module.finBasis ℝ E` and the `j`th vector `bⱼ` of the basis `Module.finBasis ℝ F`: the vector
-`(j, m)` of Mathlib's basis `Basis.linearMap` of `E →ₗ[ℝ] F`. -/
+/-- The operator $`v \mapsto e_m\cdot(v) \cdot b_j`, for the {lean}`m`th coordinate functional
+$`e_m^*` of the basis {lean}`Module.finBasis ℝ E` and the {lean}`j`th vector $`b_j` of the basis
+{lean}`Module.finBasis ℝ F`: the vector $`(j, m)` of Mathlib's basis {name}`Basis.linearMap` of
+{lean}`E →ₗ[ℝ] F`. -/
 private def coordSMulRight (m : Fin (finrank ℝ E)) (j : Fin (finrank ℝ F)) : E →L[ℝ] F :=
   LinearMap.toContinuousLinearMap ((finBasis ℝ E).linearMap (finBasis ℝ F) (j, m))
 
-/-- The components of the weak derivative of the chart data in chart `i` of a tuple `w` of
-Sobolev functions of order `k + 1`, in the basis `Module.finBasis ℝ (E →L[ℝ] F)`, as Sobolev
-functions of order `k`. Almost everywhere, the derivative at `y` sends a direction `v` to
-`∑ₘ ∑ⱼ (∂ₘ(w i j)(y) * eₘ*(v)) • bⱼ`, where `∂ₘ` is the weak directional derivative along the `m`th
-vector of `Module.finBasis ℝ E`, `eₘ*` the corresponding coordinate functional and `bⱼ` the `j`th
-vector of `Module.finBasis ℝ F`
-(`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL_chartDerivDataL`). -/
+/-- The components of the weak derivative of the chart data in chart {lean}`i` of a tuple $`w` of
+Sobolev functions of order $`k + 1`, in the basis {name}`Module.finBasis` of that space, as Sobolev
+functions of order {lean}`k`. Almost everywhere, the derivative at $`y` sends a direction $`v` to
+$`\sum_m \sum_j (\partial_m(w(i, j))(y) \cdot e_m^*(v)) \bullet b_j`, where $`\partial_m` is the
+weak directional derivative along the $`m`th vector of {lean}`Module.finBasis ℝ E`, $`e_m^*` the
+corresponding coordinate functional and $`b_j` the $`j`th vector of {lean}`Module.finBasis ℝ F`
+({forward}`TauCeti.SectionChartData.hasWeakFDerivOn_chartValueL_chartDerivDataL`). -/
 def chartDerivDataL (i : Fin C.n) :
     C.SobolevData μ p (k + 1) →L[ℝ] (Fin (finrank ℝ (E →L[ℝ] F)) → Wkp μ (C.image i) p k) :=
   ContinuousLinearMap.pi fun a ↦ ∑ m, ∑ j,
@@ -193,8 +202,9 @@ def chartDerivDataL (i : Fin C.n) :
         (ContinuousLinearMap.proj (R := ℝ)
           (φ := fun i : Fin C.n ↦ ∀ _ : Fin (finrank ℝ F), Wkp μ (C.image i) p (k + 1)) i))
 
-/-- Almost everywhere on the image of chart `i`, the function assembled from the components
-`chartDerivDataL` sends `v` at `y` to `∑ₘ ∑ⱼ (∂ₘ(w i j)(y) * eₘ*(v)) • bⱼ`. -/
+/-- Almost everywhere on the image of chart {lean}`i`, the function assembled from the components
+{name}`chartDerivDataL` sends $`v` at $`y` to
+$`\sum_m \sum_j (\partial_m(w(i, j))(y) \cdot e_m^*(v)) \bullet b_j`. -/
 private theorem sum_value_chartDerivDataL_ae (i : Fin C.n) (w : C.SobolevData μ p (k + 1)) :
     ∀ᵐ y ∂μ.restrict (C.image i),
       ∑ a, Wkp.value k (C.chartDerivDataL μ p k i w a) y • finBasis ℝ (E →L[ℝ] F) a =
@@ -231,10 +241,11 @@ private theorem sum_value_chartDerivDataL_ae (i : Fin C.n) (w : C.SobolevData μ
     ← Finset.smul_sum]
   exact congrArg _ ((finBasis ℝ (E →L[ℝ] F)).sum_repr (coordSMulRight m j))
 
-/-- **The weak derivative of the chart data of a higher-order tuple.** The chart data in chart `i`
-of a tuple `w` of Sobolev functions of order `k + 1` have, as a weak derivative on the image of
-chart `i`, the function whose components in the basis `Module.finBasis ℝ (E →L[ℝ] F)` are the
-values of the order-`k` Sobolev functions `chartDerivDataL`. -/
+/-- *The weak derivative of the chart data of a higher-order tuple.* The chart data in chart
+{lean}`i` of a tuple {lean}`w` of Sobolev functions of order $`k + 1` have, as a weak derivative on
+the image of chart {lean}`i`, the function whose components in the basis
+{lean}`Module.finBasis ℝ (E →L[ℝ] F)` are the values of the order-{lean}`k` Sobolev functions
+{name}`chartDerivDataL`. -/
 theorem hasWeakFDerivOn_chartValueL_chartDerivDataL (i : Fin C.n)
     (w : C.SobolevData μ p (k + 1)) :
     HasWeakFDerivOn μ (C.image i) (C.chartValueL μ p (k + 1) i w) fun y ↦
@@ -258,9 +269,9 @@ theorem hasWeakFDerivOn_chartValueL_chartDerivDataL (i : Fin C.n)
     rw [Finset.sum_comm]
     simp
 
-/-- **Uniqueness of the components of the weak derivative.** Sobolev functions of order `k` whose
-assembled function is a weak derivative of the chart data in chart `i` are the components
-`chartDerivDataL`, since weak derivatives are unique almost everywhere. -/
+/-- *Uniqueness of the components of the weak derivative.* Sobolev functions of order {lean}`k`
+whose assembled function is a weak derivative of the chart data in chart {lean}`i` are the
+components {name}`chartDerivDataL`, since weak derivatives are unique almost everywhere. -/
 theorem eq_chartDerivDataL_of_hasWeakFDerivOn (i : Fin C.n) (w : C.SobolevData μ p (k + 1))
     (v : Fin (finrank ℝ (E →L[ℝ] F)) → Wkp μ (C.image i) p k)
     (hv : HasWeakFDerivOn μ (C.image i) (C.chartValueL μ p (k + 1) i w) fun y ↦
@@ -271,9 +282,9 @@ theorem eq_chartDerivDataL_of_hasWeakFDerivOn (i : Fin C.n) (w : C.SobolevData �
   filter_upwards [hv.ae_eq (C.hasWeakFDerivOn_chartValueL_chartDerivDataL μ p k i w)] with y hy
   simpa [Finsupp.single_apply] using congrArg (fun L ↦ (finBasis ℝ (E →L[ℝ] F)).repr L a) hy
 
-/-- **Agreement at order one.** Almost everywhere on the image of chart `i`, the function
-assembled from the order-zero components `chartDerivDataL` of an order-one tuple is the order-one
-weak derivative `chartDerivL`. -/
+/-- *Agreement at order one.* Almost everywhere on the image of chart {lean}`i`, the function
+assembled from the order-zero components {name}`chartDerivDataL` of an order-one tuple is the
+order-one weak derivative {name}`chartDerivL`. -/
 theorem sum_value_chartDerivDataL_zero_ae_eq_chartDerivL (i : Fin C.n)
     (w : C.SobolevData μ p 1) :
     (fun y ↦ ∑ a, Wkp.value 0 (C.chartDerivDataL μ p 0 i w a) y • finBasis ℝ (E →L[ℝ] F) a)
@@ -281,9 +292,9 @@ theorem sum_value_chartDerivDataL_zero_ae_eq_chartDerivL (i : Fin C.n)
   (C.hasWeakFDerivOn_chartValueL_chartDerivDataL μ p 0 i w).ae_eq
     (C.hasWeakFDerivOn_chartValueL μ p i w)
 
-/-- **Compatibility with the order.** Forgetting the highest weak derivative of the components
-`chartDerivDataL` of a tuple of order `k + 2` gives the components of the tuple regarded as one of
-order `k + 1`. -/
+/-- *Compatibility with the order.* Forgetting the highest weak derivative of the components
+{name}`chartDerivDataL` of a tuple of order $`k + 2` gives the components of the tuple regarded as
+one of order $`k + 1`. -/
 theorem lowerOrderL_chartDerivDataL (i : Fin C.n) (w : C.SobolevData μ p (k + 1 + 1))
     (a : Fin (finrank ℝ (E →L[ℝ] F))) :
     Wkp.lowerOrderL k (C.chartDerivDataL μ p (k + 1) i w a) =
@@ -295,10 +306,11 @@ theorem lowerOrderL_chartDerivDataL (i : Fin C.n) (w : C.SobolevData μ p (k + 1
   convert C.hasWeakFDerivOn_chartValueL_chartDerivDataL μ p (k + 1) i w using 3 with y
   rw [Wkp.lowerOrderL_apply, ← Wkp.value_succ]
 
-/-- **Directional derivatives of the components.** The weak derivative along `v` of the `j`th
-chart-`i` component of a tuple `w` of Sobolev functions of order `k + 1` is the combination of the
-components `chartDerivDataL` whose coefficients are the `j`th coordinates, in the basis
-`Module.finBasis ℝ F`, of the vectors of `Module.finBasis ℝ (E →L[ℝ] F)` applied to `v`. -/
+/-- *Directional derivatives of the components.* The weak derivative along {lean}`v` of the
+{lean}`j`th chart-{lean}`i` component of a tuple {lean}`w` of Sobolev functions of order $`k + 1` is
+the combination of the components {name}`chartDerivDataL` whose coefficients are the {lean}`j`th
+coordinates, in the basis {lean}`Module.finBasis ℝ F`, of the vectors of
+{lean}`Module.finBasis ℝ (E →L[ℝ] F)` applied to {lean}`v`. -/
 theorem lineDerivL_eq_sum_chartDerivDataL (i : Fin C.n) (w : C.SobolevData μ p (k + 1))
     (j : Fin (finrank ℝ F)) (v : E) :
     Wkp.lineDerivL v k (w i j) =
@@ -315,11 +327,11 @@ theorem lineDerivL_eq_sum_chartDerivDataL (i : Fin C.n) (w : C.SobolevData μ p 
     rw [h₁, Finset.sum_congr rfl fun a _ ↦ h₂ a]
     simp [c, mul_comm]
 
-/-- **The components are controlled by one order less and the derivative components.** There is
-`K` such that the `W^{k+1,p}` norm of every chart component `w i j` of a tuple of order `k + 1` is
-at most its norm in `W^{k,p}` plus `K` times the sum of the `W^{k,p}` norms of the components
-`chartDerivDataL` of the weak derivative of its chart data. This is the higher-order form of
-`TauCeti.SectionChartData.norm_le_mul_norm_chartValueL_add_norm_chartDerivL`. -/
+/-- *The components are controlled by one order less and the derivative components.* There is $`K`
+such that the $`W^{k+1,p}` norm of every chart component $`w(i, j)` of a tuple of order $`k + 1` is
+at most its norm in $`W^{k,p}` plus $`K` times the sum of the $`W^{k,p}` norms of the components
+{name}`chartDerivDataL` of the weak derivative of its chart data. This is the higher-order form of
+{name}`TauCeti.SectionChartData.norm_le_mul_norm_chartValueL_add_norm_chartDerivL`. -/
 theorem exists_norm_le_norm_lowerOrder_add_sum_norm_chartDerivDataL :
     ∃ K, ∀ (i : Fin C.n) (w : C.SobolevData μ p (k + 1)) (j : Fin (finrank ℝ F)),
       ‖w i j‖ ≤ ‖Wkp.lowerOrder k (w i j)‖ + K * ∑ a, ‖C.chartDerivDataL μ p k i w a‖ := by

@@ -8,25 +8,29 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 public import TauCeti.Topology.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of sections of pullback bundles
 
-A section of the pullback bundle `f *ᵖ B` is a section of `B` along `f`. The preferred
-trivialization of the pullback bundle at `x` is the pullback of the preferred trivialization of
-`B` at `f x`, so the coordinate reading of the total-space section agrees near `x` with the
-coordinate reading `sectionCoord` in the trivialization of `B` at `f x`. Hence a section of
-`f *ᵖ B` differentiable into the total space has a differentiable coordinate reading
-(`TauCeti.Manifold.mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback`). Conversely, a
-section of `B` along a map `g`, differentiable into the total space of `B`, is differentiable as a
-section of `g *ᵖ B`
-(`TauCeti.Manifold.mdifferentiableAt_pullback_of_mdifferentiableAt`). On a
-boundaryless source, a section of `g *ᵖ B` along a `C^n` map `g`, `C^n` into the total space, read
-in any trivialization of `B` containing the image point through an inverse chart of the source, is
-`C^n` in the ordinary sense
-(`TauCeti.Manifold.contDiffAt_sectionCoord_comp_extChartAt_symm_of_contMDiffAt_pullback`), and
-likewise for differentiability
-(`differentiableAt_sectionCoord_comp_extChartAt_symm_of_mdifferentiableAt_pullback`).
+A section of the pullback bundle {forward_lean}`f *ᵖ B` is a section of $`B` along $`f`. The
+preferred trivialization of the pullback bundle at $`x` is the pullback of the preferred
+trivialization of $`B` at $`f(x)`, so the coordinate reading of the total-space section agrees near
+$`x` with the coordinate reading {forward_lean (ns := TauCeti.Manifold)}`sectionCoord` in the
+trivialization of $`B` at $`f(x)`. Hence a section of {forward_lean}`f *ᵖ B` differentiable into the
+total space has a differentiable coordinate reading
+({forward}`TauCeti.Manifold.mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback`).
+Conversely, a section of $`B` along a map $`g`, differentiable into the total space of $`B`, is
+differentiable as a section of {forward_lean}`g *ᵖ B`
+({forward}`TauCeti.Manifold.mdifferentiableAt_pullback_of_mdifferentiableAt`). On a boundaryless
+source, a section of {forward_lean}`g *ᵖ B` along a $`C^n` map $`g`, $`C^n` into the total space,
+read in any trivialization of $`B` containing the image point through an inverse chart of the
+source, is $`C^n` in the ordinary sense
+({forward}`TauCeti.Manifold.contDiffAt_sectionCoord_comp_extChartAt_symm_of_contMDiffAt_pullback`),
+and likewise for differentiability
+({forward (full := TauCeti.Manifold.differentiableAt_sectionCoord_comp_extChartAt_symm_of_mdifferentiableAt_pullback)}`differentiableAt_sectionCoord_comp_extChartAt_symm_of_mdifferentiableAt_pullback`).
 -/
 
 public section
@@ -45,9 +49,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F G N : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace G]
   {J : ModelWithCorners 𝕜 F G} [TopologicalSpace N] [ChartedSpace G N] (f : C(N, M))
 
-/-- A section of the pullback bundle `f *ᵖ B` that is differentiable into the total space at `x`
-has a differentiable coordinate reading, as a section of `B` along `f`, in the preferred
-trivialization of `B` at `f x`. -/
+/-- A section of the pullback bundle {lean}`f *ᵖ B` that is differentiable into the total space at
+{lean}`x` has a differentiable coordinate reading, as a section of {lean}`B` along {lean}`f`, in the
+preferred trivialization of {lean}`B` at {lean}`f x`. -/
 theorem mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback
     {σ : ∀ x, ((f : N → M) *ᵖ B) x} {x : N}
     (hσ : MDifferentiableAt J (J.prod 𝓘(𝕜, F₀))
@@ -73,10 +77,11 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] [Topologi
   {I : ModelWithCorners 𝕜 EM HM} [ChartedSpace HM M]
   {K : Type*} [FunLike K N M] [ContinuousMapClass K N M]
 
-/-- On a boundaryless source, a section of the pullback bundle `g *ᵖ B` that is `C^n` into the
-total space at the point over `z`, with `g` also `C^n` there, has a `C^n` coordinate reading at
-`z` when parametrized by the inverse chart at `p`, in any trivialization of `B` whose base set
-contains the image point. The section is read in `B` by composing it with `Pullback.lift g`. -/
+/-- On a boundaryless source, a section of the pullback bundle {lean}`g *ᵖ B` that is $`C^n` into
+the total space at the point over {lean}`z`, with {lean}`g` also $`C^n` there, has a $`C^n`
+coordinate reading at {lean}`z` when parametrized by the inverse chart at {lean}`p`, in any
+trivialization of {lean}`B` whose base set contains the image point. The section is read in
+{lean}`B` by composing it with {lean}`Pullback.lift g`. -/
 theorem contDiffAt_sectionCoord_comp_extChartAt_symm_of_contMDiffAt_pullback {n : ℕ∞ω}
     [ContMDiffVectorBundle n F₀ B I] [IsManifold J n N] [J.Boundaryless] (g : K)
     {σ : ∀ y, ((g : N → M) *ᵖ B) y} {p : N} {q : M} {z : F}
@@ -94,11 +99,11 @@ theorem contDiffAt_sectionCoord_comp_extChartAt_symm_of_contMDiffAt_pullback {n 
     simpa only [Function.comp_def, Bundle.Pullback.lift] using h
   exact contDiffAt_sectionCoord_comp_extChartAt_symm (F := F₀) g σ hz hlift hq
 
-/-- On a boundaryless source, a section of the pullback bundle `g *ᵖ B` that is differentiable into
-the total space at the point over `z`, with `g` also differentiable there, has a differentiable
-coordinate reading at `z` when parametrized by the inverse chart at `p`, in any trivialization of
-`B` whose base set contains the image point. The section is read in `B` by composing it with
-`Pullback.lift g`. -/
+/-- On a boundaryless source, a section of the pullback bundle {lean}`g *ᵖ B` that is differentiable
+into the total space at the point over {lean}`z`, with {lean}`g` also differentiable there, has a
+differentiable coordinate reading at {lean}`z` when parametrized by the inverse chart at {lean}`p`,
+in any trivialization of {lean}`B` whose base set contains the image point. The section is read in
+{lean}`B` by composing it with {lean}`Pullback.lift g`. -/
 theorem differentiableAt_sectionCoord_comp_extChartAt_symm_of_mdifferentiableAt_pullback
     [ContMDiffVectorBundle 1 F₀ B I] [IsManifold J 1 N] [J.Boundaryless] (g : K)
     {σ : ∀ y, ((g : N → M) *ᵖ B) y} {p : N} {q : M} {z : F}
@@ -116,8 +121,9 @@ theorem differentiableAt_sectionCoord_comp_extChartAt_symm_of_mdifferentiableAt_
   exact differentiableAt_sectionCoord_comp_extChartAt_symm (F := F₀) g σ hz hlift hq
 
 omit [∀ x, Module 𝕜 (B x)] [VectorBundle 𝕜 F₀ B] in
-/-- A section of `B` along a map `g` which is differentiable at `x` into the total space of `B` is
-differentiable at `x` as a section of the pullback bundle `g *ᵖ B`. -/
+/-- A section of {lean}`B` along a map {lean}`g` which is differentiable at {lean}`x` into the total
+space of {lean}`B` is differentiable at {lean}`x` as a section of the pullback bundle
+{lean}`g *ᵖ B`. -/
 theorem mdifferentiableAt_pullback_of_mdifferentiableAt (g : K) {σ : ∀ y, ((g : N → M) *ᵖ B) y}
     {x : N}
     (hσ : MDifferentiableAt J (I.prod 𝓘(𝕜, F₀))

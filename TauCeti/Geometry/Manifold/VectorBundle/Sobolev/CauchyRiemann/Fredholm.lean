@@ -10,67 +10,75 @@ public import TauCeti.Analysis.Fredholm.CompactPerturbation
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Cokernel
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Perturbation.SobolevCoeff
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Cauchy–Riemann operators on closed surfaces are Fredholm
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F` and a finite bundle atlas `A` (so `M` is compact). This file
-proves McDuff–Salamon, Theorem C.1.10 (i), at the exponents `ℓ = k = 1`, for closed surfaces:
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F` and a finite bundle atlas $`A` (so $`M` is compact). This file
+proves McDuff–Salamon, Theorem C.1.10 (i), at the exponents $`\mathcal{l} = k = 1`, for closed
+surfaces:
 
-* a smooth real Cauchy–Riemann operator `D`, realized as
-  `TauCeti.IsRealCauchyRiemannOperator.sobolevL : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`,
-  is Fredholm for every `1 < p < ∞`;
-* an operator `D₀ + α` with smooth `D₀` and a rough zeroth-order term `α ∈ Lᵖ`, `p > 2`, realized
-  as `TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL : W^{1,q} → L^q`, is Fredholm for every
-  `1 < q ≤ p`, with the index of `D₀` on `W^{1,q}`;
-* the same holds for a zeroth-order term `α ∈ W^{1,p}`, `p ≥ 2`, realized as
-  `TauCeti.IsRealCauchyRiemannOperator.sobolevCoeffPerturbedSobolevL`, at every exponent `q > 1`;
+* a smooth real Cauchy–Riemann operator $`D`, realized as
+  {name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`
+  $`: W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`,
+  is Fredholm for every $`1 < p < \infty`;
+* an operator $`D_0 + \alpha` with smooth $`D_0` and a rough zeroth-order term $`\alpha \in L^p`,
+  $`p > 2`, realized as {name}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`
+  $`: W^{1,q} \to L^q`, is Fredholm for every $`1 < q \le p`, with the index of $`D_0` on
+  $`W^{1,q}`;
+* the same holds for a zeroth-order term $`\alpha \in W^{1,p}`, $`p \ge 2`, realized as
+  {name}`TauCeti.IsRealCauchyRiemannOperator.sobolevCoeffPerturbedSobolevL`, at every exponent
+  $`q > 1`;
 * the index does not depend on the smooth operator: two smooth real Cauchy–Riemann operators on the
   same bundle have realizations of equal index
-  (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`).
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`).
 
-For smooth `D`, the kernel and the cokernel are finite-dimensional
-(`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_ker_sobolevL`,
-`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_quotient_range_sobolevL`), and between
-Banach spaces this is the Fredholm property (`ContinuousLinearMap.IsFredholm.of_finite_ker_coker`).
-The rough term is a compact operator
-(`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbationL`, McDuff–Salamon,
-Lemma C.2.2), and a compact perturbation of a Fredholm operator is Fredholm with the same index
-(`ContinuousLinearMap.IsFredholm.add_of_isCompactOperator`,
-`ContinuousLinearMap.index_add_of_isCompactOperator`).
+For smooth $`D`, the kernel and the cokernel are finite-dimensional
+({name}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_ker_sobolevL`,
+{name}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_quotient_range_sobolevL`), and between
+Banach spaces this is the Fredholm property
+({name}`ContinuousLinearMap.IsFredholm.of_finite_ker_coker`). The rough term is a compact operator
+({name}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbationL`, McDuff–Salamon, Lemma
+C.2.2), and a compact perturbation of a Fredholm operator is Fredholm with the same index
+({name}`ContinuousLinearMap.IsFredholm.add_of_isCompactOperator`,
+{name}`ContinuousLinearMap.index_add_of_isCompactOperator`).
 
-Since the index of `D₀ + α` does not depend on `α` at all, it is in particular constant along any
-family of zeroth-order terms, continuous or not.
+Since the index of $`D_0 + \alpha` does not depend on $`\alpha` at all, it is in particular constant
+along any family of zeroth-order terms, continuous or not.
 
-Two smooth real Cauchy–Riemann operators `D` and `D'` differ by a smooth zeroth-order term
-`D' - D` (`TauCeti.IsRealCauchyRiemannOperator.difference`), a section of the hom bundle
-`x ↦ V x →L[ℝ] (T_x M →L[ℝ] V x)` with values in `(0,1)`-forms. As a continuous section it lies in
-`L^r` for every `r`, and the realization of `D'` is the realization of `D` perturbed by it, read
-chart by chart (`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_sub_ae`). Choosing
-`r > 2` with `p ≤ r`, the perturbation is compact, so the two indices agree.
+Two smooth real Cauchy–Riemann operators $`D` and $`D'` differ by a smooth zeroth-order term
+$`D' - D` ({name}`TauCeti.IsRealCauchyRiemannOperator.difference`), a section of the hom bundle
+whose fiber at $`x` is the space of continuous real-linear maps from $`V_x` to the continuous
+real-linear maps from $`T_x M` to $`V_x` with values in $`(0,1)`-forms. As a continuous section it
+lies in $`L^r` for every $`r`, and the realization of $`D'` is the realization of $`D` perturbed by
+it, read chart by chart ({name}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_sub_ae`).
+Choosing $`r > 2` with $`p \le r`, the perturbation is compact, so the two indices agree.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`: a smooth real Cauchy–Riemann
-  operator is Fredholm on `W^{1,p}`.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`: its index does not depend on the
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`: a smooth real Cauchy–Riemann
+  operator is Fredholm on $`W^{1,p}`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`: its index does not depend on the
   operator.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`: the realization depends
-  Lipschitz continuously on the zeroth-order terms of the operator in the charts.
-* `TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL`: so a family of operators whose
-  zeroth-order terms in the charts depend continuously on the parameter, uniformly over the chart
-  images, has continuous realizations.
-* `TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevL`,
-  `TauCeti.IsRealCauchyRiemannOperator.index_perturbedSobolevL`: `D₀ + α` with `α ∈ Lᵖ` is
-  Fredholm on `W^{1,q}` with the index of `D₀`.
-* `TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevL`,
-  `TauCeti.IsRealCauchyRiemannOperator.index_sobolevCoeffPerturbedSobolevL`: the same for
-  `α ∈ W^{1,p}`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`: the realization
+  depends Lipschitz continuously on the zeroth-order terms of the operator in the charts.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL`: so a family of operators
+  whose zeroth-order terms in the charts depend continuously on the parameter, uniformly over the
+  chart images, has continuous realizations.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_perturbedSobolevL`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_perturbedSobolevL`: $`D_0 + \alpha` with
+  $`\alpha \in L^p` is Fredholm on $`W^{1,q}` with the index of $`D_0`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevCoeffPerturbedSobolevL`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevCoeffPerturbedSobolevL`: the same for
+  $`\alpha \in W^{1,p}`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i) and its proof, Lemma C.2.2 and Theorem C.2.3.
 -/
 
@@ -105,10 +113,10 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 namespace IsRealCauchyRiemannOperator
 
 include hD hDs in
-/-- **Smooth real Cauchy–Riemann operators are Fredholm** (McDuff–Salamon, Theorem C.1.10 (i),
-for smooth operators on closed surfaces). On a closed surface, the realization
-`W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` of a smooth real Cauchy–Riemann operator `D`, `1 < p < ∞`, is
-a Fredholm operator. -/
+/-- *Smooth real Cauchy–Riemann operators are Fredholm* (McDuff–Salamon, Theorem C.1.10 (i), for
+smooth operators on closed surfaces). On a closed surface, the realization
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator
+{lean}`D`, $`1 < p < \infty`, is a Fredholm operator. -/
 theorem isFredholm_sobolevL {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) :
     (hD.sobolevL A hDs volume p).IsFredholm :=
   .of_finite_ker_coker _ (finiteDimensional_ker_sobolevL A hD hDs hp hp_top)
@@ -117,8 +125,8 @@ theorem isFredholm_sobolevL {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_t
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
 include hD hDs in
-/-- An operator which is the realization of `D₀` on `W^{1,q}`, `q > 1`, plus a compact operator is
-Fredholm with the index of `D₀`. -/
+/-- An operator which is the realization of $`D_0` on $`W^{1,q}`, $`q > 1`, plus a compact operator
+is Fredholm with the index of $`D_0`. -/
 private theorem isFredholm_and_index_eq_of_eq_add (hq : 1 < q)
     {S C : SobolevSection A volume q 1 →L[ℝ] zeroOneSobolevSections A volume q 0}
     (hS : ∀ ξ, S ξ = hD.sobolevL A hDs volume q ξ + C ξ) (hC : IsCompactOperator C) :
@@ -131,10 +139,10 @@ private theorem isFredholm_and_index_eq_of_eq_add (hq : 1 < q)
 variable {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
 include hD hDs in
-/-- **Real Cauchy–Riemann operators with an `Lᵖ` zeroth-order term are Fredholm**
-(McDuff–Salamon, Theorem C.1.10 (i), at `ℓ = k = 1`, on closed surfaces). For a smooth real
-Cauchy–Riemann operator `D₀`, `p > 2`, `1 < q ≤ p` and an `Lᵖ` zeroth-order term `α`, the
-realization `D₀ + α : W^{1,q}(M, V) → L^q(M, Λ^{0,1} ⊗ V)` is a Fredholm operator. -/
+/-- *Real Cauchy–Riemann operators with an $`L^p` zeroth-order term are Fredholm* (McDuff–Salamon,
+Theorem C.1.10 (i), at $`\mathcal{l} = k = 1`, on closed surfaces). For a smooth real Cauchy–Riemann
+operator $`D_0`, $`p > 2`, $`1 < q \le p` and an $`L^p` zeroth-order term {lean}`α`, the realization
+$`D_0 + \alpha : W^{1,q}(M, V) \to L^q(M, \Lambda^{0,1} \otimes V)` is a Fredholm operator. -/
 theorem isFredholm_perturbedSobolevL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0) :
     (hD.perturbedSobolevL A hDs volume hp hqp α).IsFredholm :=
@@ -142,10 +150,10 @@ theorem isFredholm_perturbedSobolevL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (isCompactOperator_perturbationL A volume hp hqp α)).1
 
 include hD hDs in
-/-- **A rough zeroth-order term does not change the index** (McDuff–Salamon, Theorem C.1.10 (i),
-at `ℓ = k = 1`, on closed surfaces). For a smooth real Cauchy–Riemann operator `D₀`, `p > 2`,
-`1 < q ≤ p` and an `Lᵖ` zeroth-order term `α`, the realization of `D₀ + α` on `W^{1,q}` has the
-index of the realization of `D₀` on `W^{1,q}`. -/
+/-- *A rough zeroth-order term does not change the index* (McDuff–Salamon, Theorem C.1.10 (i), at
+$`\mathcal{l} = k = 1`, on closed surfaces). For a smooth real Cauchy–Riemann operator $`D_0`,
+$`p > 2`, $`1 < q \le p` and an $`L^p` zeroth-order term {lean}`α`, the realization of
+$`D_0 + \alpha` on $`W^{1,q}` has the index of the realization of $`D_0` on $`W^{1,q}`. -/
 theorem index_perturbedSobolevL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0) :
     (hD.perturbedSobolevL A hDs volume hp hqp α).index = (hD.sobolevL A hDs volume q).index :=
@@ -153,10 +161,11 @@ theorem index_perturbedSobolevL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (isCompactOperator_perturbationL A volume hp hqp α)).2
 
 include hD hDs in
-/-- **Real Cauchy–Riemann operators with a `W^{1,p}` zeroth-order term are Fredholm**
-(McDuff–Salamon, Theorem C.1.10 (i), at `ℓ = 2`, `k = 1`, on closed surfaces). For a smooth real
-Cauchy–Riemann operator `D₀`, `p ≥ 2`, `q > 1` and a `W^{1,p}` zeroth-order term `α`, the
-realization `D₀ + α : W^{1,q}(M, V) → L^q(M, Λ^{0,1} ⊗ V)` is a Fredholm operator. -/
+/-- *Real Cauchy–Riemann operators with a $`W^{1,p}` zeroth-order term are Fredholm*
+(McDuff–Salamon, Theorem C.1.10 (i), at $`\mathcal{l} = 2`, $`k = 1`, on closed surfaces). For a
+smooth real Cauchy–Riemann operator $`D_0`, $`p \ge 2`, $`q > 1` and a $`W^{1,p}` zeroth-order term
+{lean}`α`, the realization $`D_0 + \alpha : W^{1,q}(M, V) \to L^q(M, \Lambda^{0,1} \otimes V)` is a
+Fredholm operator. -/
 theorem isFredholm_sobolevCoeffPerturbedSobolevL (hp : 2 ≤ p) (hq : 1 < q)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 1) :
     (hD.sobolevCoeffPerturbedSobolevL A hDs volume (q := q) hp α).IsFredholm :=
@@ -165,10 +174,10 @@ theorem isFredholm_sobolevCoeffPerturbedSobolevL (hp : 2 ≤ p) (hq : 1 < q)
     (isCompactOperator_sobolevCoeffPerturbationL A volume hp α)).1
 
 include hD hDs in
-/-- **A `W^{1,p}` zeroth-order term does not change the index** (McDuff–Salamon, Theorem C.1.10
-(i), at `ℓ = 2`, `k = 1`, on closed surfaces). For a smooth real Cauchy–Riemann operator `D₀`,
-`p ≥ 2`, `q > 1` and a `W^{1,p}` zeroth-order term `α`, the realization of `D₀ + α` on `W^{1,q}`
-has the index of the realization of `D₀` on `W^{1,q}`. -/
+/-- *A $`W^{1,p}` zeroth-order term does not change the index* (McDuff–Salamon, Theorem C.1.10 (i),
+at $`\mathcal{l} = 2`, $`k = 1`, on closed surfaces). For a smooth real Cauchy–Riemann operator
+$`D_0`, $`p \ge 2`, $`q > 1` and a $`W^{1,p}` zeroth-order term {lean}`α`, the realization of
+$`D_0 + \alpha` on $`W^{1,q}` has the index of the realization of $`D_0` on $`W^{1,q}`. -/
 theorem index_sobolevCoeffPerturbedSobolevL (hp : 2 ≤ p) (hq : 1 < q)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 1) :
     (hD.sobolevCoeffPerturbedSobolevL A hDs volume (q := q) hp α).index =
@@ -186,16 +195,17 @@ variable {D' : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[
   (hD's : ContMDiffCovariantDerivativeOn F ∞ D' univ) (μ : Measure ℂ) [μ.IsAddHaarMeasure]
 
 include hD hDs hD' hD's in
-/-- The difference `D' - D` of two smooth real Cauchy–Riemann operators, as a continuous section
-of the hom bundle `x ↦ V x →L[ℝ] (T_x M →L[ℝ] V x)`. -/
+/-- The difference $`D' - D` of two smooth real Cauchy–Riemann operators, as a continuous section of
+the hom bundle whose fiber at $`x` is the space of continuous real-linear maps from $`V_x` to the
+continuous real-linear maps from $`T_x M` to $`V_x`. -/
 private def differenceSection :
     Cₛ^0⟮𝓘(ℝ, ℂ); F →L[ℝ] ℂ →L[ℝ] F,
       fun x ↦ V x →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯ :=
   ⟨fun x ↦ hD'.difference hD x,
     (contMDiffOn_univ.1 (hD'.contMDiffOn_difference hD le_rfl hD's hDs)).of_le (by simp)⟩
 
-/-- In chart `i`, the difference section reads as the difference of the zeroth-order terms of the
-two operators. -/
+/-- In chart {lean}`i`, the difference section reads as the difference of the zeroth-order terms of
+the two operators. -/
 private theorem coord_differenceSection {i : Fin A.n} {y : ℂ} (hy : y ∈ A.image i) :
     (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet).coord i
         (differenceSection hD hDs hD' hD's) y =
@@ -217,10 +227,10 @@ private theorem coord_differenceSection {i : Fin A.n} {y : ℂ} (hy : y ∈ A.im
   exact A.coord_hom_apply A.tangentHom.closure_dom_subset_baseSet i _ σ hy
 
 include hD' hD's in
-/-- **The realization of `D'` is that of `D` perturbed by `D' - D`.** For finite exponents
-`1 ≤ q ≤ r` with `r > 2`, the realization of `D'` on `W^{1,q}` is that of `D` plus the
-zeroth-order term `TauCeti.IsRealCauchyRiemannOperator.perturbationL` of the difference section,
-read as an `L^r` coefficient. -/
+/-- *The realization of {lean}`D'` is that of {lean}`D` perturbed by $`D' - D`.* For finite
+exponents $`1 \le q \le r` with $`r > 2`, the realization of {lean}`D'` on $`W^{1,q}` is that of
+{lean}`D` plus the zeroth-order term {name}`TauCeti.IsRealCauchyRiemannOperator.perturbationL` of
+the difference section, read as an $`L^r` coefficient. -/
 private theorem sobolevL_apply_eq_add_perturbationL {q r : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
     [Fact (1 ≤ (r : ℝ≥0∞))] (hr : 2 < r) (hqr : q ≤ r) (ξ : SobolevSection A μ q 1) :
     hD'.sobolevL A hD's μ q ξ = hD.sobolevL A hDs μ q ξ +
@@ -245,8 +255,8 @@ private theorem sobolevL_apply_eq_add_perturbationL {q r : ℝ≥0} [Fact (1 ≤
     smul_sub, neg_sub_neg, neg_sub]
 
 include hD hDs hD' hD's in
-/-- The realizations of `D'` and `D` on `W^{1,q}` differ by the zeroth-order term of the difference
-section, read as an `L^r` coefficient. -/
+/-- The realizations of {lean}`D'` and {lean}`D` on $`W^{1,q}` differ by the zeroth-order term of
+the difference section, read as an $`L^r` coefficient. -/
 private theorem sobolevL_sub_sobolevL_eq_perturbationL {q r : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
     [Fact (1 ≤ (r : ℝ≥0∞))] (hr : 2 < r) (hqr : q ≤ r) :
     hD'.sobolevL A hD's μ q - hD.sobolevL A hDs μ q =
@@ -258,11 +268,12 @@ private theorem sobolevL_sub_sobolevL_eq_perturbationL {q r : ℝ≥0} [Fact (1 
     -- The `AddCommGroup` structure of the `(0,1)`-forms is only found once the type is given.
     exact add_sub_cancel_left (G := zeroOneSobolevSections A μ q 0) _ _
 
-/-- **The realization depends Lipschitz continuously on the zeroth-order term.** For every finite
-exponent `p ≥ 1` there is a constant `C`, depending only on the atlas, the measure and `p`, such
-that the realizations on `W^{1,p}` of two smooth real Cauchy–Riemann operators `D₁` and `D₂` on `V`
-differ in norm by at most `C δ` whenever their zeroth-order terms in the charts of the atlas
-(`TauCeti.FiniteBundleAtlas.chartZeroOrder`) differ by at most `δ` on the chart images. -/
+/-- *The realization depends Lipschitz continuously on the zeroth-order term.* For every finite
+exponent $`p \ge 1` there is a constant $`C`, depending only on the atlas, the measure and
+{lean}`p`, such that the realizations on $`W^{1,p}` of two smooth real Cauchy–Riemann operators
+$`D_1` and $`D_2` on {lean}`V` differ in norm by at most $`C \delta` whenever their zeroth-order
+terms in the charts of the atlas ({name}`TauCeti.FiniteBundleAtlas.chartZeroOrder`) differ by at
+most $`\delta` on the chart images. -/
 theorem exists_forall_norm_sobolevL_sub_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp_top : p ≠ ⊤) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {D₁ D₂ : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
@@ -289,13 +300,13 @@ theorem exists_forall_norm_sobolevL_sub_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp
     (𝕜 := ℝ) i] at hy
   exact (congrArg (‖·‖) (coord_differenceSection A hD₁ hD₁s hD₂ hD₂s hy)).trans_le (hδ i y hy)
 
-/-- **Families whose zeroth-order terms vary continuously, uniformly over the chart images, have
-continuous realizations.** Let
-`L a` be smooth real Cauchy–Riemann operators on `V`, indexed by a topological space, and suppose
-that at every point `a` of `s` their zeroth-order terms in the charts of the atlas
-(`TauCeti.FiniteBundleAtlas.chartZeroOrder`) converge to those of `L a` uniformly on the chart
-images as the parameter tends to `a` within `s`. Then for every finite exponent `p ≥ 1` the
-realizations `W^{1,p} → Lᵖ` of the `L a` depend continuously on `a ∈ s`. -/
+/-- *Families whose zeroth-order terms vary continuously, uniformly over the chart images, have
+continuous realizations.* Let $`L(a)` be smooth real Cauchy–Riemann operators on {lean}`V`, indexed
+by a topological space, and suppose that at every point $`a` of {lean}`s` their zeroth-order terms
+in the charts of the atlas ({name}`TauCeti.FiniteBundleAtlas.chartZeroOrder`) converge to those of
+$`L(a)` uniformly on the chart images as the parameter tends to $`a` within {lean}`s`. Then for
+every finite exponent $`p \ge 1` the realizations $`W^{1,p} \to L^p` of the $`L(a)` depend
+continuously on $`a \in s`. -/
 theorem continuousOn_sobolevL {α : Type*} [TopologicalSpace α] {s : Set α}
     {L : α → (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hL : ∀ a, IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) (L a))
@@ -317,8 +328,9 @@ theorem continuousOn_sobolevL {α : Type*} [TopologicalSpace α] {s : Set α}
   nlinarith
 
 include hD hDs hD' hD's in
-/-- For every finite exponent `p ≥ 1`, the realization of `D'` on `W^{1,p}` is that of `D` plus a
-compact operator: the zeroth-order term of `D' - D`, read as an `L^{p+2}` coefficient. -/
+/-- For every finite exponent $`p \ge 1`, the realization of {lean}`D'` on $`W^{1,p}` is that of
+{lean}`D` plus a compact operator: the zeroth-order term of $`D' - D`, read as an $`L^{p+2}`
+coefficient. -/
 private theorem exists_isCompactOperator_sobolevL_apply_eq_add {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp_top : p ≠ ⊤) :
     ∃ K : SobolevSection A μ p 1 →L[ℝ] zeroOneSobolevSections A μ p 0,
@@ -333,9 +345,9 @@ private theorem exists_isCompactOperator_sobolevL_apply_eq_add {p : ℝ≥0∞} 
     sobolevL_apply_eq_add_perturbationL A hD hDs hD' hD's μ hr le_self_add⟩
 
 include hD hDs hD' hD's in
-/-- **Two smooth real Cauchy–Riemann operators differ by a compact operator.** On a closed
-surface, the realizations on `W^{1,p}` of two smooth real Cauchy–Riemann operators on the same
-bundle differ by a compact operator, for every finite `p ≥ 1`. -/
+/-- *Two smooth real Cauchy–Riemann operators differ by a compact operator.* On a closed
+surface, the realizations on $`W^{1,p}` of two smooth real Cauchy–Riemann operators on the same
+bundle differ by a compact operator, for every finite $`p \ge 1`. -/
 theorem isCompactOperator_sobolevL_sub {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp_top : p ≠ ⊤) :
     IsCompactOperator fun ξ : SobolevSection A μ p 1 ↦
       hD'.sobolevL A hD's μ p ξ - hD.sobolevL A hDs μ p ξ := by
@@ -348,9 +360,9 @@ theorem isCompactOperator_sobolevL_sub {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp_top
   exact add_sub_cancel_left (G := zeroOneSobolevSections A μ p 0) _ _
 
 include hD hDs hD' hD's in
-/-- **The index does not depend on the operator.** On a closed surface, the realizations
-`W^{1,p}(Σ, V) → L^p(Σ, Λ^{0,1} ⊗ V)` of two smooth real Cauchy–Riemann operators on the same
-bundle have the same index, `1 < p < ∞`. -/
+/-- *The index does not depend on the operator.* On a closed surface, the realizations
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)` of two smooth real Cauchy–Riemann
+operators on the same bundle have the same index, $`1 < p < \infty`. -/
 theorem index_sobolevL_eq {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ ⊤) :
     (hD'.sobolevL A hD's volume p).index = (hD.sobolevL A hDs volume p).index := by
   lift p to ℝ≥0 using hp_top

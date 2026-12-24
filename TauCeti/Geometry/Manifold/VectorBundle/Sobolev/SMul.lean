@@ -9,74 +9,86 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import TauCeti.Analysis.Sobolev.Wkp.SmoothMultiplication
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by a smooth function on Sobolev sections
 
-Let `M` be a smooth manifold without boundary modelled on a finite-dimensional real inner product
-space `E`, let `V → M` be a real vector bundle with finite-dimensional model fibre `F`, and let `A`
-be a finite bundle atlas. For a smooth function `φ : M → ℝ`, multiplication by `φ` is a continuous
-linear endomorphism of the Sobolev space `W^{k,p}(V)` of `TauCeti.SobolevSection`, for every order
-`k` and every `1 ≤ p ≤ ∞` (`TauCeti.SobolevSection.contMDiffSMulL`).
+Let $`M` be a smooth manifold without boundary modelled on a finite-dimensional real inner product
+space $`E`, let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F`, and let
+$`A` be a finite bundle atlas. For a smooth function $`\varphi : M \to \mathbb{R}`, multiplication
+by $`\varphi` is a continuous linear endomorphism of the Sobolev space $`W^{k,p}(V)` of
+{name}`TauCeti.SobolevSection`, for every order $`k` and every $`1 \le p \le \infty`
+({forward}`TauCeti.SobolevSection.contMDiffSMulL`).
 
-The construction is carried out for general chart data `C : TauCeti.SectionChartData E F S`
-(`TauCeti.SectionChartData.contDiffOnSMulL`): if the closure of the image of chart `i` is compact
-and contained in a set `U i` of unique differentiability on which `ψ i` is smooth, each component
-of a tuple in chart `i` is multiplied by `ψ i` using `TauCeti.Wkp.contDiffOnSMulL`, and the product
-tuple consists of the components of a section as soon as multiplying the readings of sections by
-`ψ` gives the readings of a section. The same construction serves bases with boundary.
+The construction is carried out for general chart data $`C` of type {name}`TauCeti.SectionChartData`
+$`E\ F\ S` ({forward}`TauCeti.SectionChartData.contDiffOnSMulL`): if the closure of the image of
+chart $`i` is compact and contained in a set $`U i` of unique differentiability on which $`\psi i`
+is smooth, each component of a tuple in chart $`i` is multiplied by $`\psi i` using
+{name}`TauCeti.Wkp.contDiffOnSMulL`, and the product tuple consists of the components of a section
+as soon as multiplying the readings of sections by $`\psi` gives the readings of a section. The same
+construction serves bases with boundary.
 
-For a finite bundle atlas, `φ` is read in chart `i` as `φ ∘ (chart i).symm`, which is smooth on the
-chart target. This open set contains the compact closure of the chart image `A.image i`. Since the
-bundle charts are fibrewise linear, multiplying the components of a section `s` gives the
-components of the section `x ↦ φ x • s x`
-(`TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae_coord`).
+For a finite bundle atlas, $`\varphi` is read in chart $`i` as
+$`\varphi \circ (\operatorname{chart} i)^{-1}`, which is smooth on the chart target. This open set
+contains the compact closure of the chart image $`\operatorname{image}_A(i)`. Since the bundle
+charts are fibrewise linear, multiplying the components of a section $`s` gives the components of
+the section $`x \mapsto \varphi x \cdot s x`
+({forward}`TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae_coord`).
 
 ## Main definitions
 
-* `TauCeti.SectionChartData.contDiffOnSMulL`: chartwise multiplication by smooth functions on the
-  Sobolev sections of chart data.
-* `TauCeti.SobolevSection.contMDiffSMulL`: multiplication by a smooth function as an element of
-  `W^{k,p}(V) →L[ℝ] W^{k,p}(V)`.
+* {forward}`TauCeti.SectionChartData.contDiffOnSMulL`: chartwise multiplication by smooth functions
+  on the Sobolev sections of chart data.
+* {forward}`TauCeti.SobolevSection.contMDiffSMulL`: multiplication by a smooth function as a
+  continuous $`\mathbb{R}`-linear map $`W^{k,p}(V) \to W^{k,p}(V)`.
 
 ## Main results
 
-* `TauCeti.SectionChartData.contDiffOnSMulL_apply`,
-  `TauCeti.SectionChartData.eq_contDiffOnSMulL_iff`,
-  `TauCeti.SectionChartData.chartValueL_contDiffOnSMulL_ae`: the components and chart data of a
-  chartwise product, and its characterization by its components.
-* `TauCeti.SectionChartData.contDiffOnSMulL_const`, `TauCeti.SectionChartData.contDiffOnSMulL_add`,
-  `TauCeti.SectionChartData.contDiffOnSMulL_mul`,
-  `TauCeti.SectionChartData.lowerOrderL_contDiffOnSMulL`: constants, additivity and
+* {forward}`TauCeti.SectionChartData.contDiffOnSMulL_apply`,
+  {forward}`TauCeti.SectionChartData.eq_contDiffOnSMulL_iff`,
+  {forward}`TauCeti.SectionChartData.chartValueL_contDiffOnSMulL_ae`: the components and chart data
+  of a chartwise product, and its characterization by its components.
+* {forward}`TauCeti.SectionChartData.contDiffOnSMulL_const`,
+  {forward}`TauCeti.SectionChartData.contDiffOnSMulL_add`,
+  {forward}`TauCeti.SectionChartData.contDiffOnSMulL_mul`,
+  {forward}`TauCeti.SectionChartData.lowerOrderL_contDiffOnSMulL`: constants, additivity and
   multiplicativity in the multiplier, and compatibility with lowering the order.
-* `TauCeti.SectionChartData.contDiffOnSMulL_finsetSum`,
-  `TauCeti.SectionChartData.sum_contDiffOnSMulL_eq_self_of_sum_eq_one`: additivity over finite
-  sums of multipliers; multipliers summing to `1` decompose every Sobolev section.
-* `TauCeti.SobolevSection.contMDiffSMulL_apply`: in chart `i`, each component of `φ • w` is the
-  corresponding component of `w` multiplied by `φ ∘ (chart i).symm` using
-  `TauCeti.Wkp.contDiffOnSMulL`.
-* `TauCeti.SobolevSection.value_contMDiffSMulL_ae`,
-  `TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae`: the components and the chart data of
-  `φ • w` are those of `w` multiplied by `φ` read in the chart.
-* `TauCeti.SobolevSection.eq_contMDiffSMulL_iff`: `φ • w` is characterized by its components.
-* `TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae_coord`: if `w` consists of the components
-  of a section `s`, then `φ • w` consists of the components of `x ↦ φ x • s x`.
-* `TauCeti.SobolevSection.contMDiffSMulL_const`, `TauCeti.SobolevSection.contMDiffSMulL_add`,
-  `TauCeti.SobolevSection.contMDiffSMulL_mul`: multiplication by constants, additivity and
+* {forward}`TauCeti.SectionChartData.contDiffOnSMulL_finsetSum`,
+  {forward}`TauCeti.SectionChartData.sum_contDiffOnSMulL_eq_self_of_sum_eq_one`: additivity over
+  finite sums of multipliers; multipliers summing to $`1` decompose every Sobolev section.
+* {forward}`TauCeti.SobolevSection.contMDiffSMulL_apply`: in chart $`i`, each component of
+  $`\varphi \cdot w` is the corresponding component of $`w` multiplied by
+  $`\varphi \circ (\operatorname{chart} i)^{-1}` using {name}`TauCeti.Wkp.contDiffOnSMulL`.
+* {forward}`TauCeti.SobolevSection.value_contMDiffSMulL_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae`: the components and the chart data
+  of $`\varphi \cdot w` are those of $`w` multiplied by $`\varphi` read in the chart.
+* {forward}`TauCeti.SobolevSection.eq_contMDiffSMulL_iff`: $`\varphi \cdot w` is characterized by
+  its components.
+* {forward}`TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae_coord`: if $`w` consists of the
+  components of a section $`s`, then $`\varphi \cdot w` consists of the components of
+  $`x \mapsto \varphi x \cdot s x`.
+* {forward}`TauCeti.SobolevSection.contMDiffSMulL_const`,
+  {forward}`TauCeti.SobolevSection.contMDiffSMulL_add`,
+  {forward}`TauCeti.SobolevSection.contMDiffSMulL_mul`: multiplication by constants, additivity and
   multiplicativity in the multiplier.
-* `TauCeti.SobolevSection.contMDiffSMulL_contMDiffSMulL_of_eqOn`: a multiplier equal to `1` on
-  the support of `φ` fixes `φ • w`.
-* `TauCeti.SobolevSection.contMDiffSMulL_finsetSum`,
-  `TauCeti.SobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`: additivity over finite sums
-  of multipliers; multipliers summing to `1`, such as a smooth partition of unity, decompose `w`.
-* `TauCeti.SobolevSection.lowerOrderL_contMDiffSMulL`: multiplication commutes with the inclusion
-  `W^{k+1,p}(V) → W^{k,p}(V)`.
-* `TauCeti.SobolevSection.contMDiffSMulL_ofContMDiffSection`: multiplying the Sobolev section of a
-  `Cᵏ` section `s` by `φ` gives the Sobolev section of `x ↦ φ x • s x`.
+* {forward}`TauCeti.SobolevSection.contMDiffSMulL_contMDiffSMulL_of_eqOn`: a multiplier equal to
+  $`1` on the support of $`\varphi` fixes $`\varphi \cdot w`.
+* {forward}`TauCeti.SobolevSection.contMDiffSMulL_finsetSum`,
+  {forward}`TauCeti.SobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`: additivity over finite
+  sums of multipliers; multipliers summing to $`1`, such as a smooth partition of unity, decompose
+  $`w`.
+* {forward}`TauCeti.SobolevSection.lowerOrderL_contMDiffSMulL`: multiplication commutes with the
+  inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.contMDiffSMulL_ofContMDiffSection`: multiplying the Sobolev
+  section of a $`C^k` section $`s` by $`\varphi` gives the Sobolev section of
+  $`x \mapsto \varphi x \cdot s x`.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -104,11 +116,11 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (hsec : ∀ s, ∃ t, ∀ i, ∀ y ∈ C.image i, C.coord i t y = ψ i y • C.coord i s y)
 
 include hsec in
-/-- **Chartwise smooth multiplication on the Sobolev sections.** Let the closure of the image of
-chart `i` be compact and contained in a set `U i` of unique differentiability, on which `ψ i` is
-smooth, and suppose that multiplying the readings of every section by `ψ` gives the readings of a
-section. Then multiplying each chart-`i` component by `ψ i` using `TauCeti.Wkp.contDiffOnSMulL` is
-a continuous linear endomorphism of the Sobolev sections. -/
+/-- *Chartwise smooth multiplication on the Sobolev sections.* Let the closure of the image of chart
+$`i` be compact and contained in a set $`U i` of unique differentiability, on which $`\psi i` is
+smooth, and suppose that multiplying the readings of every section by {lean}`ψ` gives the readings
+of a section. Then multiplying each chart-$`i` component by $`\psi i` using
+{name}`TauCeti.Wkp.contDiffOnSMulL` is a continuous linear endomorphism of the Sobolev sections. -/
 def contDiffOnSMulL : C.sobolevSections μ p k →L[ℝ] C.sobolevSections μ p k :=
   ((SobolevData.mapL fun i ↦ Wkp.contDiffOnSMulL (hU i) (hK i) (hKU i) k (hψ i)).comp
     (C.sobolevSections μ p k).subtypeL).codRestrict (C.sobolevSections μ p k) fun w ↦ by
@@ -122,8 +134,8 @@ def contDiffOnSMulL : C.sobolevSections μ p k →L[ℝ] C.sobolevSections μ p 
       · filter_upwards [hs i, ae_restrict_mem (C.image i).isOpen.measurableSet] with y hsy hy
         rw [hsy, ht i y hy]
 
-/-- Each chart-`i` component of `ψ • w` is the corresponding component of `w` multiplied by `ψ i`
-using `TauCeti.Wkp.contDiffOnSMulL`. -/
+/-- Each chart-{lean}`i` component of $`\psi \cdot w` is the corresponding component of {lean}`w`
+multiplied by {lean}`ψ i` using {name}`TauCeti.Wkp.contDiffOnSMulL`. -/
 @[simp]
 theorem contDiffOnSMulL_apply (w : C.sobolevSections μ p k) (i : Fin C.n)
     (j : Fin (finrank ℝ F)) :
@@ -132,8 +144,8 @@ theorem contDiffOnSMulL_apply (w : C.sobolevSections μ p k) (i : Fin C.n)
   rw [contDiffOnSMulL, ContinuousLinearMap.coe_codRestrict_apply, ContinuousLinearMap.comp_apply,
     Submodule.subtypeL_apply, SobolevData.mapL_apply]
 
-/-- The chart-`i` components of `ψ • w` are those of `w` multiplied by `ψ i`, almost everywhere
-on the image of the chart. -/
+/-- The chart-{lean}`i` components of $`\psi \cdot w` are those of {lean}`w` multiplied by
+{lean}`ψ i`, almost everywhere on the image of the chart. -/
 theorem value_contDiffOnSMulL_ae (w : C.sobolevSections μ p k) (i : Fin C.n)
     (j : Fin (finrank ℝ F)) :
     (Wkp.value k ((C.contDiffOnSMulL μ p k hU hK hKU hψ hsec w : C.SobolevData μ p k) i j) :
@@ -142,9 +154,9 @@ theorem value_contDiffOnSMulL_ae (w : C.sobolevSections μ p k) (i : Fin C.n)
   rw [contDiffOnSMulL_apply]
   exact Wkp.value_contDiffOnSMulL_ae _ _ _ k _ _
 
-/-- **Characterization.** An element of the Sobolev sections equals `ψ • w` exactly when each of
-its chart-`i` components is the corresponding component of `w` multiplied by `ψ i`, almost
-everywhere on the image of the chart. -/
+/-- *Characterization.* An element of the Sobolev sections equals $`\psi \cdot w` exactly when each
+of its chart-$`i` components is the corresponding component of {lean}`w` multiplied by $`\psi i`,
+almost everywhere on the image of the chart. -/
 theorem eq_contDiffOnSMulL_iff {w w' : C.sobolevSections μ p k} :
     w' = C.contDiffOnSMulL μ p k hU hK hKU hψ hsec w ↔ ∀ i j,
       (Wkp.value k ((w' : C.SobolevData μ p k) i j) : E → ℝ) =ᵐ[μ.restrict (C.image i)]
@@ -154,8 +166,8 @@ theorem eq_contDiffOnSMulL_iff {w w' : C.sobolevSections μ p k} :
       rw [contDiffOnSMulL_apply]
       exact (Wkp.eq_contDiffOnSMulL_iff _ _ _ k _).2 (h i j)⟩
 
-/-- The chart data in chart `i` of `ψ • w` are those of `w` multiplied by `ψ i`, almost everywhere
-on the image of the chart. -/
+/-- The chart data in chart {lean}`i` of $`\psi \cdot w` are those of {lean}`w` multiplied by
+{lean}`ψ i`, almost everywhere on the image of the chart. -/
 theorem chartValueL_contDiffOnSMulL_ae (w : C.sobolevSections μ p k) (i : Fin C.n) :
     C.chartValueL μ p k i (C.contDiffOnSMulL μ p k hU hK hKU hψ hsec w)
       =ᵐ[μ.restrict (C.image i)] fun y ↦ ψ i y • C.chartValueL μ p k i w y :=
@@ -171,8 +183,8 @@ theorem exists_coord_eq_const_smul (c : ℝ) (s : S) :
 include hsec in
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ F] in
-/-- If multiplying the readings of sections by `ψ` and by `φ` gives the readings of sections,
-then so does multiplying them by `ψ + φ`. -/
+/-- If multiplying the readings of sections by {lean}`ψ` and by {lean}`φ` gives the readings of
+sections, then so does multiplying them by $`\psi + \varphi`. -/
 theorem exists_coord_eq_add_smul
     (hsecφ : ∀ s, ∃ t, ∀ i, ∀ y ∈ C.image i, C.coord i t y = φ i y • C.coord i s y) (s : S) :
     ∃ t, ∀ i, ∀ y ∈ C.image i, C.coord i t y = (ψ i y + φ i y) • C.coord i s y := by
@@ -183,8 +195,8 @@ theorem exists_coord_eq_add_smul
 include hsec in
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   [FiniteDimensional ℝ F] in
-/-- If multiplying the readings of sections by `ψ` and by `φ` gives the readings of sections,
-then so does multiplying them by `ψ * φ`. -/
+/-- If multiplying the readings of sections by {lean}`ψ` and by {lean}`φ` gives the readings of
+sections, then so does multiplying them by $`\psi \cdot \varphi`. -/
 theorem exists_coord_eq_mul_smul
     (hsecφ : ∀ s, ∃ t, ∀ i, ∀ y ∈ C.image i, C.coord i t y = φ i y • C.coord i s y) (s : S) :
     ∃ t, ∀ i, ∀ y ∈ C.image i, C.coord i t y = (ψ i y * φ i y) • C.coord i s y := by
@@ -203,7 +215,8 @@ theorem contDiffOnSMulL_const (c : ℝ) :
     Submodule.coe_smul, Pi.smul_apply, Pi.smul_apply]
   exact Wkp.contDiffOnSMulL_const _ _ _ k c _
 
-/-- Chartwise smooth multiplication is additive in the multiplier: `(ψ + φ) • w = ψ • w + φ • w`. -/
+/-- Chartwise smooth multiplication is additive in the multiplier:
+$`(\psi + \varphi) \cdot w = \psi \cdot w + \varphi \cdot w`. -/
 theorem contDiffOnSMulL_add (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) (U i))
     (hsecφ : ∀ s, ∃ t, ∀ i, ∀ y ∈ C.image i, C.coord i t y = φ i y • C.coord i s y) :
     C.contDiffOnSMulL μ p k hU hK hKU (fun i ↦ (hψ i).add (hφ i))
@@ -216,7 +229,7 @@ theorem contDiffOnSMulL_add (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) (U i))
   exact DFunLike.congr_fun (Wkp.contDiffOnSMulL_add (mu := μ) (p := p) _ _ _ k _ _) _
 
 /-- Chartwise smooth multiplication is multiplicative in the multiplier:
-`(ψ φ) • w = ψ • (φ • w)`. -/
+$`(\psi \varphi) \cdot w = \psi \cdot (\varphi \cdot w)`. -/
 theorem contDiffOnSMulL_mul (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) (U i))
     (hsecφ : ∀ s, ∃ t, ∀ i, ∀ y ∈ C.image i, C.coord i t y = φ i y • C.coord i s y) :
     C.contDiffOnSMulL μ p k hU hK hKU (fun i ↦ (hψ i).mul (hφ i))
@@ -272,7 +285,7 @@ theorem contDiffOnSMulL_finsetSum {ι : Type*} (I : Finset ι) {ψs : ι → Fin
     exact C.contDiffOnSMulL_congr μ p k hU hK hKU _ _ _ _
       (funext₂ fun _ _ ↦ Finset.sum_cons ..)
 
-/-- **Partition of unity.** If finitely many multipliers sum to one, then every Sobolev section is
+/-- *Partition of unity.* If finitely many multipliers sum to one, then every Sobolev section is
 the sum of its products with them. -/
 theorem sum_contDiffOnSMulL_eq_self_of_sum_eq_one {ι : Type*} [Fintype ι]
     {ψs : ι → Fin C.n → E → ℝ} (hψs : ∀ a i, ContDiffOn ℝ ∞ (ψs a i) (U i))
@@ -287,7 +300,7 @@ theorem sum_contDiffOnSMulL_eq_self_of_sum_eq_one {ι : Type*} [Fintype ι]
     contDiffOnSMulL_const, one_smul, ContinuousLinearMap.id_apply]
 
 /-- Chartwise smooth multiplication commutes with the inclusion of the Sobolev sections of order
-`k + 1` into those of order `k`. -/
+$`k + 1` into those of order {lean}`k`. -/
 theorem lowerOrderL_contDiffOnSMulL (w : C.sobolevSections μ p (k + 1)) :
     C.lowerOrderL μ p k (C.contDiffOnSMulL μ p (k + 1) hU hK hKU hψ hsec w) =
       C.contDiffOnSMulL μ p k hU hK hKU hψ hsec (C.lowerOrderL μ p k w) := by
@@ -314,11 +327,12 @@ namespace SobolevSection
 variable {A μ p k} [IsManifold 𝓘(ℝ, E) ∞ M] {φ ψ : M → ℝ}
 
 variable (A μ p k) in
-/-- **Smooth multiplication on `W^{k,p}(V)`.** For a smooth function `φ : M → ℝ`, multiplication
-by `φ` is a continuous linear endomorphism of the Sobolev space of sections: in chart `i` each
-component is multiplied by `φ ∘ (chart i).symm`. If `w` consists of the components of a section
-`s`, then `contMDiffSMulL A μ p k hφ w` consists of the components of `x ↦ φ x • s x`
-(`TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae_coord`). -/
+/-- *Smooth multiplication on $`W^{k,p}(V)`.* For a smooth function $`\varphi : M \to \mathbb{R}`,
+multiplication by {lean}`φ` is a continuous linear endomorphism of the Sobolev space of sections: in
+chart $`i` each component is multiplied by $`\varphi \circ (\operatorname{chart} i)^{-1}`. If $`w`
+consists of the components of a section $`s`, then $`\varphi \cdot w` consists of the components of
+$`x \mapsto \varphi x \cdot s x`
+({forward}`TauCeti.SobolevSection.chartValueL_contMDiffSMulL_ae_coord`). -/
 def contMDiffSMulL (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) :
     SobolevSection A μ p k →L[ℝ] SobolevSection A μ p k :=
   A.sectionChartData.contDiffOnSMulL μ p k (fun i ↦ (A.chart i).open_target.uniqueDiffOn)
@@ -327,8 +341,8 @@ def contMDiffSMulL (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) :
       rw [A.sectionChartData_coord_of_mem _ hy, A.sectionChartData_coord_of_mem _ hy,
         A.coord_fun_smul i φ s hy]⟩
 
-/-- The components in chart `i` of `φ • w` are those of `w` multiplied by `φ` read in chart `i`,
-using `TauCeti.Wkp.contDiffOnSMulL`. -/
+/-- The components in chart {lean}`i` of $`\varphi \cdot w` are those of {lean}`w` multiplied by
+{lean}`φ` read in chart {lean}`i`, using {name}`TauCeti.Wkp.contDiffOnSMulL`. -/
 @[simp]
 theorem contMDiffSMulL_apply (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) (w : SobolevSection A μ p k)
     (i : Fin A.n) (j : Fin (finrank ℝ F)) :
@@ -338,8 +352,8 @@ theorem contMDiffSMulL_apply (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) (w 
         ((w : A.sectionChartData.SobolevData μ p k) i j) :=
   A.sectionChartData.contDiffOnSMulL_apply μ p k _ _ _ _ _ w i j
 
-/-- The components in chart `i` of `φ • w` are those of `w` multiplied by `φ ∘ (chart i).symm`,
-almost everywhere on the image of the chart. -/
+/-- The components in chart {lean}`i` of $`\varphi \cdot w` are those of {lean}`w` multiplied by
+$`\varphi \circ (\operatorname{chart} i)^{-1}`, almost everywhere on the image of the chart. -/
 theorem value_contMDiffSMulL_ae (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) (w : SobolevSection A μ p k)
     (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     (Wkp.value k
@@ -348,9 +362,9 @@ theorem value_contMDiffSMulL_ae (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) 
         Wkp.value k ((w : A.sectionChartData.SobolevData μ p k) i j) y :=
   A.sectionChartData.value_contDiffOnSMulL_ae μ p k _ _ _ _ _ w i j
 
-/-- **Characterization.** An element of `W^{k,p}(V)` equals `φ • w` exactly when each of its
-components in chart `i` is the corresponding component of `w` multiplied by
-`φ ∘ (chart i).symm`, almost everywhere on the image of the chart. -/
+/-- *Characterization.* An element of $`W^{k,p}(V)` equals $`\varphi \cdot w` exactly when each of
+its components in chart $`i` is the corresponding component of {lean}`w` multiplied by
+$`\varphi \circ (\operatorname{chart} i)^{-1}`, almost everywhere on the image of the chart. -/
 theorem eq_contMDiffSMulL_iff (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
     {w w' : SobolevSection A μ p k} :
     w' = contMDiffSMulL A μ p k hφ w ↔ ∀ i j,
@@ -359,16 +373,17 @@ theorem eq_contMDiffSMulL_iff (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
           Wkp.value k ((w : A.sectionChartData.SobolevData μ p k) i j) y :=
   A.sectionChartData.eq_contDiffOnSMulL_iff μ p k _ _ _ _ _
 
-/-- The chart data in chart `i` of `φ • w` are those of `w` multiplied by `φ ∘ (chart i).symm`,
-almost everywhere on the image of the chart. -/
+/-- The chart data in chart {lean}`i` of $`\varphi \cdot w` are those of {lean}`w` multiplied by
+$`\varphi \circ (\operatorname{chart} i)^{-1}`, almost everywhere on the image of the chart. -/
 theorem chartValueL_contMDiffSMulL_ae (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
     (w : SobolevSection A μ p k) (i : Fin A.n) :
     A.sectionChartData.chartValueL μ p k i (contMDiffSMulL A μ p k hφ w) =ᵐ[μ.restrict (A.image i)]
       fun y ↦ φ ((A.chart i).symm y) • A.sectionChartData.chartValueL μ p k i w y :=
   A.sectionChartData.chartValueL_contDiffOnSMulL_ae μ p k _ _ _ _ _ w i
 
-/-- **Sections.** If `w` consists of the chartwise components of a section `s`, then `φ • w`
-consists of the chartwise components of the section `x ↦ φ x • s x`. -/
+/-- *Sections.* If {lean}`w` consists of the chartwise components of a section {lean}`s`, then
+$`\varphi \cdot w` consists of the chartwise components of the section
+$`x \mapsto \varphi x \cdot s x`. -/
 theorem chartValueL_contMDiffSMulL_ae_coord (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
     {w : SobolevSection A μ p k} {s : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s)
@@ -385,7 +400,8 @@ theorem contMDiffSMulL_const (c : ℝ) :
     contMDiffSMulL A μ p k (contMDiff_const (c := c)) = c • ContinuousLinearMap.id ℝ _ :=
   A.sectionChartData.contDiffOnSMulL_const μ p k _ _ _ c
 
-/-- Smooth multiplication is additive in the multiplier: `(φ + ψ) • w = φ • w + ψ • w`. -/
+/-- Smooth multiplication is additive in the multiplier:
+$`(\varphi + \psi) \cdot w = \varphi \cdot w + \psi \cdot w`. -/
 theorem contMDiffSMulL_add (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
     (hψ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ψ) :
     contMDiffSMulL A μ p k (hφ.add hψ) = contMDiffSMulL A μ p k hφ + contMDiffSMulL A μ p k hψ :=
@@ -405,8 +421,8 @@ theorem contMDiffSMulL_finsetSum {ι : Type*} (s : Finset ι) {φ : ι → M →
       ∑ i ∈ s, contMDiffSMulL A μ p k (hφ i) :=
   A.sectionChartData.contDiffOnSMulL_finsetSum μ p k _ _ _ s _ _
 
-/-- **Partition of unity.** If smooth functions `φ i`, finitely many, sum to one at every point,
-then every element of `W^{k,p}(V)` is the sum of its products with the `φ i`. -/
+/-- *Partition of unity.* If smooth functions $`\varphi i`, finitely many, sum to one at every
+point, then every element of $`W^{k,p}(V)` is the sum of its products with the $`\varphi i`. -/
 theorem sum_contMDiffSMulL_eq_self_of_sum_eq_one {ι : Type*} [Fintype ι] {φ : ι → M → ℝ}
     (hφ : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (φ i)) (h1 : ∀ x, ∑ i, φ i x = 1)
     (w : SobolevSection A μ p k) :
@@ -414,14 +430,16 @@ theorem sum_contMDiffSMulL_eq_self_of_sum_eq_one {ι : Type*} [Fintype ι] {φ :
   A.sectionChartData.sum_contDiffOnSMulL_eq_self_of_sum_eq_one μ p k _ _ _ _ _
     (fun _ _ ↦ h1 _) w
 
-/-- Smooth multiplication is multiplicative in the multiplier: `(φ ψ) • w = φ • (ψ • w)`. -/
+/-- Smooth multiplication is multiplicative in the multiplier:
+$`(\varphi \psi) \cdot w = \varphi \cdot (\psi \cdot w)`. -/
 theorem contMDiffSMulL_mul (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
     (hψ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ψ) :
     contMDiffSMulL A μ p k (hφ.mul hψ) =
       (contMDiffSMulL A μ p k hφ).comp (contMDiffSMulL A μ p k hψ) :=
   A.sectionChartData.contDiffOnSMulL_mul μ p k _ _ _ _ _ _ _
 
-/-- If `ψ = 1` on the support of `φ`, then `ψ • (φ • w) = φ • w`. -/
+/-- If $`\psi = 1` on the support of {lean}`φ`, then
+$`\psi \cdot (\varphi \cdot w) = \varphi \cdot w`. -/
 theorem contMDiffSMulL_contMDiffSMulL_of_eqOn (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
     (hψ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ψ) (h : EqOn ψ 1 (tsupport φ)) (w : SobolevSection A μ p k) :
     contMDiffSMulL A μ p k hψ (contMDiffSMulL A μ p k hφ w) = contMDiffSMulL A μ p k hφ w := by
@@ -431,7 +449,7 @@ theorem contMDiffSMulL_contMDiffSMulL_of_eqOn (hφ : ContMDiff 𝓘(ℝ, E) 𝓘
   · simp [h hx]
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- Smooth multiplication commutes with the inclusion `W^{k+1,p}(V) → W^{k,p}(V)`. -/
+/-- Smooth multiplication commutes with the inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)`. -/
 theorem lowerOrderL_contMDiffSMulL (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ)
     (w : SobolevSection A μ p (k + 1)) :
     A.sectionChartData.lowerOrderL μ p k (contMDiffSMulL A μ p (k + 1) hφ w) =
@@ -439,8 +457,8 @@ theorem lowerOrderL_contMDiffSMulL (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ �
   A.sectionChartData.lowerOrderL_contDiffOnSMulL μ p k _ _ _ _ _ w
 
 variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- Multiplying the Sobolev section of a `Cᵏ` section `s` by a smooth function `χ` gives the
-Sobolev section of the `Cᵏ` section `x ↦ χ x • s x`. -/
+/-- Multiplying the Sobolev section of a $`C^k` section {lean}`s` by a smooth function {lean}`χ`
+gives the Sobolev section of the $`C^k` section $`x \mapsto \chi x \cdot s x`. -/
 @[simp]
 theorem contMDiffSMulL_ofContMDiffSection {χ : M → ℝ} (hχ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ χ)
     (s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) :

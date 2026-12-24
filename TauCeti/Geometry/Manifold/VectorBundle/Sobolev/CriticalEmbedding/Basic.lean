@@ -11,58 +11,64 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Morrey
 import TauCeti.Analysis.Sobolev.Wkp.ContDiffRepresentative
 import TauCeti.Analysis.Sobolev.Wkp.CriticalEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical Sobolev embedding for Sobolev sections of a vector bundle
 
-Let `M` be a manifold without boundary modelled on a real inner product space `E` of finite
-dimension `n`, let `V → M` be a real vector bundle with finite-dimensional model fibre `F`, and let
-`A` be a finite bundle atlas. This file proves the critical case `p = 1` of the embedding of the
-Sobolev sections `W^{k,p}(V)` (`TauCeti.SobolevSection`) into continuous sections: for `k ≥ n`
-every element `w` of `W^{k,1}(V)` has a unique continuous representative, a continuous section of
-`V` whose chart expressions agree almost everywhere with the chart data of `w`
-(`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_le`, with uniqueness from
-`TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord`). For
-`w ∈ W^{n+j,1}(V)` the chart expressions of this representative are moreover `Cʲ` on the chart
-images (`TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_finrank_le`).
+Let $`M` be a manifold without boundary modelled on a real inner product space $`E` of finite
+dimension $`n`, let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F`, and
+let $`A` be a finite bundle atlas. This file proves the critical case $`p = 1` of the embedding of
+the Sobolev sections $`W^{k,p}(V)` ({name}`TauCeti.SobolevSection`) into continuous sections: for
+$`k \ge n` every element $`w` of $`W^{k,1}(V)` has a unique continuous representative, a continuous
+section of $`V` whose chart expressions agree almost everywhere with the chart data of $`w`
+({forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_le`, with uniqueness from
+{name}`TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord`). For $`w \in W^{n+j,1}(V)` the
+chart expressions of this representative are moreover $`C^j` on the chart images
+({forward}`TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_finrank_le`).
 
-Both statements are instances of general ones for any finite exponent `p`: if every element of the
-whole-space space `W^{k,p}(E)` has a continuous representative vanishing at infinity, then every
-element of `W^{k+j,p}(V)` has a continuous representative with `Cʲ` chart expressions
-(`TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_forall_zeroAtInfty`), and it is
-unique (`TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord_of_forall_zeroAtInfty`). The
-critical case uses the whole-space embedding `TauCeti.Wkp.toZeroAtInftyOne` (`p = 1`, `k ≥ n`).
+Both statements are instances of general ones for any finite exponent $`p`: if every element of the
+whole-space space $`W^{k,p}(E)` has a continuous representative vanishing at infinity, then every
+element of $`W^{k+j,p}(V)` has a continuous representative with $`C^j` chart expressions
+({forward}`TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_forall_zeroAtInfty`),
+and it is unique
+({forward}`TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord_of_forall_zeroAtInfty`). The
+critical case uses the whole-space embedding {name}`TauCeti.Wkp.toZeroAtInftyOne` ($`p = 1`,
+$`k \ge n`).
 
-The proof is local in each chart. The chart-`i` data of `w` are scalar Sobolev functions in
-`W^{k+j,p}(A.image i)`, which have representatives that are `Cʲ` on the open chart image by the
-interior localization principle (`TauCeti.Wkp.exists_contDiffOn_ae_eq_of_forall_zeroAtInfty`).
-Since chart transitions preserve null sets, these representatives satisfy the cocycle relation of
-the chart expressions of a section almost everywhere, hence everywhere, and they glue to a
-continuous section (`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`). Uniqueness
-holds because two continuous sections whose chart expressions agree almost everywhere are equal
-(`TauCeti.FiniteBundleAtlas.eq_of_continuous_of_coord_ae_eq`).
+The proof is local in each chart. The chart-$`i` data of $`w` are scalar Sobolev functions in
+$`W^{k+j,p}` on the chart image {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, which have
+representatives that are $`C^j` on the open chart image by the interior localization principle
+({name}`TauCeti.Wkp.exists_contDiffOn_ae_eq_of_forall_zeroAtInfty`). Since chart transitions
+preserve null sets, these representatives satisfy the cocycle relation of the chart expressions of a
+section almost everywhere, hence everywhere, and they glue to a continuous section
+({name}`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`). Uniqueness holds because
+two continuous sections whose chart expressions agree almost everywhere are equal
+({name}`TauCeti.FiniteBundleAtlas.eq_of_continuous_of_coord_ae_eq`).
 
 ## Main results
 
-* `TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_forall_zeroAtInfty`,
-  `TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord_of_forall_zeroAtInfty`: the general
-  statements for a finite exponent `p` under a whole-space embedding hypothesis.
-* `TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_finrank_le`: for `k ≥ n`,
-  an element of `W^{k+j,1}(V)` is represented by a continuous section whose chart expressions are
-  `Cʲ`.
-* `TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_le`: for `k ≥ n`, every
-  element of `W^{k,1}(V)` has a continuous representative, unique by
-  `TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord`; it is the value of
-  `TauCeti.SobolevSection.toSection`.
-* `TauCeti.SobolevSection.contDiffOn_coord_toSection_of_finrank_le`: for `k ≥ n`, the chart
-  expressions of the continuous representative `TauCeti.SobolevSection.toSection` of an element of
-  `W^{k+j,1}(V)` are `Cʲ`.
+* {forward}`TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_forall_zeroAtInfty`,
+  {forward}`TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord_of_forall_zeroAtInfty`: the
+  general statements for a finite exponent $`p` under a whole-space embedding hypothesis.
+* {forward}`TauCeti.SobolevSection.exists_continuous_contDiffOn_coord_ae_eq_of_finrank_le`: for
+  $`k \ge n`, an element of $`W^{k+j,1}(V)` is represented by a continuous section whose chart
+  expressions are $`C^j`.
+* {forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_le`: for $`k \ge n`,
+  every element of $`W^{k,1}(V)` has a continuous representative, unique by
+  {name}`TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord`; it is the value of
+  {name}`TauCeti.SobolevSection.toSection`.
+* {forward}`TauCeti.SobolevSection.contDiffOn_coord_toSection_of_finrank_le`: for $`k \ge n`, the
+  chart expressions of the continuous representative {name}`TauCeti.SobolevSection.toSection` of an
+  element of $`W^{k+j,1}(V)` are $`C^j`.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003),
-  Theorem 4.12, Part I, Case A, for `p = 1` and `m = n`.
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Theorem 2.21
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003),
+  Theorem 4.12, Part I, Case A, for $`p = 1` and $`m = n`.
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Theorem 2.21
   (the Sobolev embeddings on compact manifolds).
 -/
 
@@ -82,12 +88,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace SobolevSection
 
-/-- **Sobolev sections with `Cʲ` representatives from a whole-space embedding.** Let `p < ∞`. If
-every element of the whole-space space `W^{k,p}(E)` agrees almost everywhere with a continuous
-function vanishing at infinity, then every element `w` of `W^{k+j,p}(V)` is
-represented by a continuous section `s` of `V` whose chart expression `A.coord i s` is `Cʲ` on the
-chart image `A.image i` and agrees almost everywhere there with the chart-`i` data of `w`, for every
-chart `i`. -/
+/-- *Sobolev sections with $`C^j` representatives from a whole-space embedding.* Let $`p < \infty`.
+If every element of the whole-space space $`W^{k,p}(E)` agrees almost everywhere with a continuous
+function vanishing at infinity, then every element {lean}`w` of $`W^{k+j,p}(V)` is represented by a
+continuous section $`s` of {lean}`V` whose chart expression {lean}`A.coord` applied to $`i` and $`s`
+is $`C^j` on the chart image {lean}`A.image` at $`i` and agrees almost everywhere there with the
+chart-$`i` data of {lean}`w`, for every chart $`i`. -/
 theorem exists_continuous_contDiffOn_coord_ae_eq_of_forall_zeroAtInfty {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ⊤)
     (h : ∀ w : Wkp (volume : Measure E) ⊤ p k, ∃ g : C₀(E, ℝ), Wkp.value k w =ᵐ[volume] g)
@@ -119,12 +125,12 @@ theorem exists_continuous_contDiffOn_coord_ae_eq_of_forall_zeroAtInfty {p : ℝ�
   filter_upwards [ae_restrict_mem (A.image i).isOpen.measurableSet] with y hy
   exact (hte i hy).symm
 
-/-- **Unique continuous representatives of Sobolev sections from a whole-space embedding.** Let
-`p < ∞`. If every element of the whole-space space `W^{k,p}(E)` agrees almost everywhere with a
-continuous function vanishing at infinity, then every element `w` of `W^{k,p}(V)` has exactly one
-continuous representative: there is a unique continuous section `s` of `V` whose chart expression
-`A.coord i s` agrees, for every chart `i`, almost everywhere on `A.image i` with the chart-`i` data
-of `w`. -/
+/-- *Unique continuous representatives of Sobolev sections from a whole-space embedding.* Let
+$`p < \infty`. If every element of the whole-space space $`W^{k,p}(E)` agrees almost everywhere with
+a continuous function vanishing at infinity, then every element {lean}`w` of $`W^{k,p}(V)` has
+exactly one continuous representative: there is a unique continuous section $`s` of {lean}`V` whose
+chart expression {lean}`A.coord` applied to $`i` and $`s` agrees, for every chart $`i`, almost
+everywhere on {lean}`A.image` at $`i` with the chart-$`i` data of {lean}`w`. -/
 theorem existsUnique_continuous_ae_eq_coord_of_forall_zeroAtInfty {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ⊤)
     (h : ∀ w : Wkp (volume : Measure E) ⊤ p k, ∃ g : C₀(E, ℝ), Wkp.value k w =ᵐ[volume] g)
@@ -136,10 +142,11 @@ theorem existsUnique_continuous_ae_eq_coord_of_forall_zeroAtInfty {p : ℝ≥0�
   exact ⟨s, ⟨hs, fun i ↦ (hsw i).2⟩, fun t ht ↦ A.eq_of_continuous_of_coord_ae_eq
     (μ := volume) ht.1 hs fun i ↦ (ht.2 i).symm.trans (hsw i).2⟩
 
-/-- **The critical Sobolev embedding for Sobolev sections, with derivatives.** Let `M` have
-dimension `n ≤ k`. Every element `w` of `W^{k+j,1}(V)` is represented by a continuous section `s`
-of `V` whose chart expression `A.coord i s` is `Cʲ` on the chart image `A.image i` and agrees almost
-everywhere there with the chart-`i` data of `w`, for every chart `i`. -/
+/-- *The critical Sobolev embedding for Sobolev sections, with derivatives.* Let {lean}`M` have
+dimension $`n \le k`. Every element {lean}`w` of $`W^{k+j,1}(V)` is represented by a continuous
+section $`s` of {lean}`V` whose chart expression {lean}`A.coord` applied to $`i` and $`s` is $`C^j`
+on the chart image {lean}`A.image` at $`i` and agrees almost everywhere there with the chart-$`i`
+data of {lean}`w`, for every chart $`i`. -/
 theorem exists_continuous_contDiffOn_coord_ae_eq_of_finrank_le (hk : finrank ℝ E ≤ k) (j : ℕ)
     (w : SobolevSection A volume 1 (k + j)) :
     ∃ s : ∀ x, V x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) ∧
@@ -149,19 +156,19 @@ theorem exists_continuous_contDiffOn_coord_ae_eq_of_finrank_le (hk : finrank ℝ
   exists_continuous_contDiffOn_coord_ae_eq_of_forall_zeroAtInfty ENNReal.one_ne_top
     (fun w ↦ ⟨Wkp.toZeroAtInftyOne hk w, Wkp.value_ae_eq_toZeroAtInftyOne hk w⟩) j w
 
-/-- **Continuous representatives at the critical exponent.** If `M` has dimension `n ≤ k`, every
-element of `W^{k,1}(V)` has a continuous representative, so that
-`TauCeti.SobolevSection.toSection` is the continuous linear map of continuous representatives
-(`TauCeti.SobolevSection.toSectionL`). -/
+/-- *Continuous representatives at the critical exponent.* If {lean}`M` has dimension $`n \le k`,
+every element of $`W^{k,1}(V)` has a continuous representative, so that
+{name}`TauCeti.SobolevSection.toSection` is the continuous linear map of continuous representatives
+({name}`TauCeti.SobolevSection.toSectionL`). -/
 theorem HasContinuousRepresentatives.of_finrank_le (hk : finrank ℝ E ≤ k) :
     HasContinuousRepresentatives A volume 1 k :=
   hasContinuousRepresentatives_iff.2 fun w ↦
     (existsUnique_continuous_ae_eq_coord_of_forall_zeroAtInfty ENNReal.one_ne_top
       (fun w ↦ ⟨Wkp.toZeroAtInftyOne hk w, Wkp.value_ae_eq_toZeroAtInftyOne hk w⟩) w).exists
 
-/-- **The chart expressions of the critical continuous representative.** If `M` has dimension
-`n ≤ k`, the chart expressions of the continuous representative of an element of `W^{k+j,1}(V)`
-are `Cʲ` on the chart images. -/
+/-- *The chart expressions of the critical continuous representative.* If {lean}`M` has dimension
+$`n \le k`, the chart expressions of the continuous representative of an element of $`W^{k+j,1}(V)`
+are $`C^j` on the chart images. -/
 theorem contDiffOn_coord_toSection_of_finrank_le (hk : finrank ℝ E ≤ k) (j : ℕ)
     (w : SobolevSection A volume 1 (k + j)) (i : Fin A.n) :
     ContDiffOn ℝ j (A.coord i (toSection w)) (A.image i) := by

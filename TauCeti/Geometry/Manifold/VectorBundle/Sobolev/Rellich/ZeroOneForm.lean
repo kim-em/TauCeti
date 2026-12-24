@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rellich compactness for native Sobolev `(0,1)`-forms
+# Rellich compactness for native Sobolev $`(0,1)`-forms
 
 On a compact Hausdorff complex curve without boundary, the canonical inclusion
-`zeroOneLowerOrdersL A μ p k (d + 1)` from order `k + d + 1` to order `k` is compact for
-`1 ≤ p < ∞`. It is the restriction of the canonical Sobolev order inclusion to the closed native
-subspaces `zeroOneSobolevSections`; the complex bundle is smooth as a real vector bundle.
+$`\operatorname{zeroOneLowerOrdersL}(A, \mu, p, k, d + 1)` from order $`k + d + 1` to order $`k` is
+compact for $`1 \le p < \infty`. It is the restriction of the canonical Sobolev order inclusion to
+the closed native subspaces {name}`TauCeti.zeroOneSobolevSections`; the complex bundle is smooth as
+a real vector bundle.
 
 ## Main results
 
-* `TauCeti.isCompactOperator_zeroOneLowerOrdersL`: compactness for every positive loss of order.
+* {forward}`TauCeti.isCompactOperator_zeroOneLowerOrdersL`: compactness for every positive loss of
+  order.
 -/
 
 public section
@@ -47,8 +52,8 @@ variable [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)]
 
 variable (A μ p k)
 
-/-- The native inclusion of `(0,1)`-forms with any positive loss of order is compact for every
-exponent `p`. -/
+/-- The native inclusion of $`(0,1)`-forms with any positive loss of order is compact for every
+exponent {lean}`p`. -/
 theorem isCompactOperator_zeroOneLowerOrdersL (d : ℕ) :
     IsCompactOperator (zeroOneLowerOrdersL A μ p k (d + 1)) := by
   rw [coeFn_zeroOneLowerOrdersL_eq_codRestrict]

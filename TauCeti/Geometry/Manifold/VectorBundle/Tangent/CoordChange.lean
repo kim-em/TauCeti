@@ -10,25 +10,30 @@ public import Mathlib.Topology.Algebra.Module.Determinant
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent vectors with constant coordinates in a chart
 
-Fix a point `x₀` of a manifold `M` and a vector `u` of the model space `E`. Near `x₀`, the tangent
-vector at `x` whose coordinates in the chart at `x₀` are `u` is `tangentCoordChange I x₀ x x u`,
-read in the chart at `x`. These tangent vectors converge to `u` at `x₀` in the tangent bundle
-(`TangentBundle.tendsto_mk_tangentCoordChange`): in the canonical trivialization at `x₀` their
-fibre coordinates are eventually constant, equal to `u`.
+Fix a point $`x_0` of a manifold $`M` and a vector $`u` of the model space $`E`. Near $`x_0`, the
+tangent vector at $`x` whose coordinates in the chart at $`x_0` are $`u` is
+$`\operatorname{tangentCoordChange}(I, x_0, x, x, u)`, read in the chart at $`x`. These tangent
+vectors converge to $`u` at $`x_0` in the tangent bundle
+({forward}`TangentBundle.tendsto_mk_tangentCoordChange`): in the canonical trivialization at $`x_0`
+their fibre coordinates are eventually constant, equal to $`u`.
 
 The tangent coordinate changes in the two directions between two charts are inverse to each other,
-so their product is the identity (`TauCeti.tangentCoordChange_mul_tangentCoordChange`) and
+so their product is the identity ({forward}`TauCeti.tangentCoordChange_mul_tangentCoordChange`) and
 their determinants have product one
-(`TauCeti.det_tangentCoordChange_mul_det_tangentCoordChange`).
-If `c` and `c'` agree with the preferred charts at `α` and at `α'` on their sources, the derivative
-of the change of charts `κ = c ∘ c'⁻¹` at `y` is the tangent coordinate change from the chart at
-`α'` to the chart at `α` at `c'⁻¹ y` (`TauCeti.fderiv_symm_trans_eq_tangentCoordChange`). Hence
-the Jacobian `|det Dκ|` cancels the determinant of the tangent coordinate change in the opposite
-direction (`TauCeti.abs_det_fderiv_mul_abs_det_tangentCoordChange`).
+({forward}`TauCeti.det_tangentCoordChange_mul_det_tangentCoordChange`). If $`c` and $`c'` agree with
+the preferred charts at $`\alpha` and at $`\alpha'` on their sources, the derivative of the change
+of charts $`\kappa = c \circ c'^{-1}` at $`y` is the tangent coordinate change from the chart at
+$`\alpha'` to the chart at $`\alpha` at $`c'^{-1} y`
+({forward}`TauCeti.fderiv_symm_trans_eq_tangentCoordChange`). Hence the Jacobian $`|\det D\kappa|`
+cancels the determinant of the tangent coordinate change in the opposite direction
+({forward}`TauCeti.abs_det_fderiv_mul_abs_det_tangentCoordChange`).
 -/
 
 public section
@@ -43,9 +48,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- **Tangent vectors with constant coordinates in the chart at `x₀`** converge in the tangent
-bundle: `(x, B x u) → (x₀, u)` as `x → x₀`, where `B x` is the tangent coordinate change from the
-chart at `x₀` to the chart at `x`. -/
+/-- *Tangent vectors with constant coordinates in the chart at {lean}`x₀`* converge in the tangent
+bundle: $`(x, B x u) \to (x_0, u)` as $`x \to x_0`, where $`B x` is the tangent coordinate change
+from the chart at {lean}`x₀` to the chart at $`x`. -/
 theorem tendsto_mk_tangentCoordChange (x₀ : M) (u : E) :
     Tendsto (fun x ↦ (⟨x, tangentCoordChange I x₀ x x u⟩ : TangentBundle I M)) (𝓝 x₀)
       (𝓝 ⟨x₀, u⟩) := by
@@ -83,7 +88,7 @@ end TangentBundle
 
 namespace TauCeti
 
-/-! ### Products of tangent coordinate changes -/
+/-! ## Products of tangent coordinate changes -/
 
 section CoordChange
 
@@ -92,8 +97,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The tangent coordinate change from the chart at `y` to the chart at `x`, at a point `z` of
-both chart sources, inverts the change in the opposite direction. -/
+/-- The tangent coordinate change from the chart at {lean}`y` to the chart at {lean}`x`, at a point
+{lean}`z` of both chart sources, inverts the change in the opposite direction. -/
 theorem tangentCoordChange_mul_tangentCoordChange {x y z : M} (hx : z ∈ (extChartAt I x).source)
     (hy : z ∈ (extChartAt I y).source) :
     tangentCoordChange I y x z * tangentCoordChange I x y z = 1 :=
@@ -107,8 +112,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The tangent coordinate changes in the two directions between the charts at `α` and at `α'`
-are inverse to each other, so their determinants have product one. -/
+/-- The tangent coordinate changes in the two directions between the charts at {lean}`α` and at
+{lean}`α'` are inverse to each other, so their determinants have product one. -/
 theorem det_tangentCoordChange_mul_det_tangentCoordChange {α α' x : M}
     (hx : x ∈ (extChartAt I α).source ∩ (extChartAt I α').source) :
     (tangentCoordChange I α α' x).det * (tangentCoordChange I α' α x).det = 1 := by
@@ -119,9 +124,10 @@ theorem det_tangentCoordChange_mul_det_tangentCoordChange {α α' x : M}
   rw [ContinuousLinearMap.det, ContinuousLinearMap.det, ← LinearMap.det_comp,
     ← ContinuousLinearMap.toLinearMap_comp, hcomp, ContinuousLinearMap.coe_id, LinearMap.det_id]
 
-/-- Let `c` and `c'` agree with the preferred charts at `α` and at `α'` on their sources. The
-derivative of the change of charts `κ = c ∘ c'⁻¹` at a point `y` of its source is the tangent
-coordinate change from the chart at `α'` to the chart at `α` at the point `c'⁻¹ y`. -/
+/-- Let {lean}`c` and {lean}`c'` agree with the preferred charts at {lean}`α` and at {lean}`α'` on
+their sources. The derivative of the change of charts $`\kappa = c \circ c'^{-1}` at a point
+{lean}`y` of its source is the tangent coordinate change from the chart at {lean}`α'` to the chart
+at {lean}`α` at the point $`c'^{-1} y`. -/
 theorem fderiv_symm_trans_eq_tangentCoordChange {α α' : M}
     {c c' : OpenPartialHomeomorph M E} (hcs' : c'.source ⊆ (extChartAt I α').source)
     (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)
@@ -150,10 +156,11 @@ theorem fderiv_symm_trans_eq_tangentCoordChange {α α' : M}
     rw [← hcα' _ (c'.map_target hyt), c'.right_inv hyt]
   rw [heq.fderiv_eq, tangentCoordChange_def, hext, fderivWithin_of_mem_nhds hrange]
 
-/-- Let `c` and `c'` agree with the preferred charts at `α` and at `α'` on their sources. The
-Jacobian of the change of charts `κ = c ∘ c'⁻¹` at `y` cancels the determinant of the tangent
-coordinate change from the chart at `α` to the chart at `α'` at the point `c'⁻¹ y`: the latter is
-the derivative of `κ⁻¹` at `κ y`. -/
+/-- Let {lean}`c` and {lean}`c'` agree with the preferred charts at {lean}`α` and at {lean}`α'` on
+their sources. The Jacobian of the change of charts $`\kappa = c \circ c'^{-1}` at {lean}`y` cancels
+the determinant of the tangent coordinate change from the chart at {lean}`α` to the chart at
+{lean}`α'` at the point $`c'^{-1} y`: the latter is the derivative of $`\kappa^{-1}` at $`\kappa y`.
+-/
 theorem abs_det_fderiv_mul_abs_det_tangentCoordChange {α α' : M}
     {c c' : OpenPartialHomeomorph M E} (hcs : c.source ⊆ (extChartAt I α).source)
     (hcs' : c'.source ⊆ (extChartAt I α').source) (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)

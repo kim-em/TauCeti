@@ -9,30 +9,37 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Topology.VectorBundle.TensorProduct.Operations
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth tensor products of finite-rank vector bundles
 
-For `C^n` vector bundles `E₁` and `E₂` over a manifold `B` with finite-dimensional model fibres
-`F₁` and `F₂` over a complete nontrivially normed field `𝕜`, the topological tensor-product vector
-bundle `fun x ↦ E₁ x ⊗[𝕜] E₂ x` is a `C^n` vector bundle (`ContMDiffVectorBundle.tensorProduct`).
-This file also establishes chart and coordinate smoothness criteria, `C^n` regularity and
-differentiability of pure tensors (`ContMDiffWithinAt.tmul_section`,
-`MDifferentiableWithinAt.tmul_section`, `ContMDiffSection.tmul`), the `C^n` universal property
-(`TauCeti.contMDiff_bundleTensorLift_iff`), functoriality, symmetry, and associativity
-diffeomorphisms (`TauCeti.bundleTensorCongrDiffeomorph`, `TauCeti.bundleTensorCommDiffeomorph`,
-`TauCeti.bundleTensorAssocDiffeomorph`), and the dual-tensor-Hom diffeomorphism
-(`TauCeti.bundleDualTensorHomDiffeomorph`) together with the induced `𝕜`-linear equivalence
-`ContMDiffSection.dualTensorHomEquiv` on bundled `C^n` sections.
-For real bundles, smooth covector fields `ε` of `E₁` and `φ` of `E₂` have a smooth tensor product
-`ε ⊗ φ : v ⊗ w ↦ ε v * φ w`, a covector field of `E₁ ⊗ E₂` (`TauCeti.bundleTensorCovector`,
-`TauCeti.contMDiff_bundleTensorCovector`).
+For $`C^n` vector bundles $`E_1` and $`E_2` over a manifold $`B` with finite-dimensional model
+fibres $`F_1` and $`F_2` over a complete nontrivially normed field $`\mathbb{k}`, the topological
+tensor-product vector bundle $`x \mapsto E_1(x) \otimes_{\mathbb{k}} E_2(x)` is a $`C^n` vector
+bundle ({forward}`ContMDiffVectorBundle.tensorProduct`). This file also establishes chart and
+coordinate smoothness criteria, $`C^n` regularity and differentiability of pure tensors
+({forward}`ContMDiffWithinAt.tmul_section`, {forward}`MDifferentiableWithinAt.tmul_section`,
+{forward}`ContMDiffSection.tmul`), the $`C^n` universal property
+({forward}`TauCeti.contMDiff_bundleTensorLift_iff`), functoriality, symmetry, and associativity
+diffeomorphisms ({forward}`TauCeti.bundleTensorCongrDiffeomorph`,
+{forward}`TauCeti.bundleTensorCommDiffeomorph`, {forward}`TauCeti.bundleTensorAssocDiffeomorph`),
+and the dual-tensor-Hom diffeomorphism ({forward}`TauCeti.bundleDualTensorHomDiffeomorph`) together
+with the induced $`\mathbb{k}`-linear equivalence {forward}`ContMDiffSection.dualTensorHomEquiv` on
+bundled $`C^n` sections. For real bundles, smooth covector fields $`\varepsilon` of $`E_1` and
+$`\varphi` of $`E_2` have a smooth tensor product
+$`\varepsilon \otimes \varphi : v \otimes w \mapsto \varepsilon(v) \cdot \varphi(w)`, a covector
+field of $`E_1 \otimes E_2` ({forward}`TauCeti.bundleTensorCovector`,
+{forward}`TauCeti.contMDiff_bundleTensorCovector`).
 
-The coordinate-change smoothness proof and `IsContMDiff` construction follow Mathlib's
-`Mathlib.Geometry.Manifold.VectorBundle.Hom` by Floris van Doorn and Heather Macbeth.
+The coordinate-change smoothness proof and {name}`VectorPrebundle.IsContMDiff` construction follow
+Mathlib's {module}`Mathlib.Geometry.Manifold.VectorBundle.Hom` by Floris van Doorn and Heather
+Macbeth.
 
 ## References
-* J. M. Lee, *Introduction to Smooth Manifolds* (2nd ed.), Chapters 10 and 12.
+* J. M. Lee, _Introduction to Smooth Manifolds_ (2nd ed.), Chapters 10 and 12.
 -/
 
 public section
@@ -59,8 +66,9 @@ namespace TauCeti
 section SmoothPrebundle
 variable {e₁ e₁' : Trivialization F₁ (π F₁ E₁)} {e₂ e₂' : Trivialization F₂ (π F₂ E₂)}
 
-/-- For `C^n` vector bundles `E₁` and `E₂`, the tensor-product transition operator
-`tensorProductCoordChange` is `C^n` on the common base set of the four factor trivializations. -/
+/-- For $`C^n` vector bundles {lean}`E₁` and {lean}`E₂`, the tensor-product transition operator
+{name}`tensorProductCoordChange` is $`C^n` on the common base set of the four factor
+trivializations. -/
 theorem contMDiffOn_tensorProductCoordChange
     [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
     [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
@@ -76,8 +84,8 @@ theorem contMDiffOn_tensorProductCoordChange
     ((ProjectiveTensor.mapLBilinear 𝕜 F₁ F₁ F₂ F₂).contDiff.comp_contMDiffWithinAt
       (h₁ b hb)).clm_apply (h₂ b hb)) fun _ _ ↦ by simp [tensorProductCoordChange_eq]
 
-/-- For `C^1` vector bundles `E₁` and `E₂`, the tensor-product transition operator
-`tensorProductCoordChange` is differentiable on the common base set of the four factor
+/-- For $`C^1` vector bundles {lean}`E₁` and {lean}`E₂`, the tensor-product transition operator
+{name}`tensorProductCoordChange` is differentiable on the common base set of the four factor
 trivializations. -/
 theorem mdifferentiableOn_tensorProductCoordChange
     [ContMDiffVectorBundle 1 F₁ E₁ IB] [ContMDiffVectorBundle 1 F₂ E₂ IB]
@@ -95,8 +103,8 @@ variable [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTop
 
 namespace TauCeti
 
-/-- Manifold chart of the total space of `E₁ ⊗ E₂` at `y₀`, given in the fibre component by
-`TensorProduct.inCoordinates`. -/
+/-- Manifold chart of the total space of $`E_1 \otimes E_2` at {lean}`y₀`, given in the fibre
+component by {name}`TensorProduct.inCoordinates`. -/
 @[simp] theorem chartAt_tensorProduct (y₀ y : TotalSpace PF₁F₂ TE₁E₂) :
     chartAt (ModelProd HB PF₁F₂) y₀ y =
       (chartAt HB y₀.proj y.proj, TensorProduct.inCoordinates F₁ E₁ F₂ E₂ y₀.proj y.proj y₀.proj
@@ -105,9 +113,9 @@ namespace TauCeti
     Trivialization.coe_coe, OpenPartialHomeomorph.refl_apply, Function.id_def,
     tensorProduct_trivializationAt_apply]
 
-/-- A map into the total space of `E₁ ⊗ E₂` is `C^n` within `s` at `x₀` if and only if its base
-projection and its coordinate expression `TensorProduct.inCoordinates` are `C^n` within `s` at
-`x₀`. -/
+/-- A map into the total space of $`E_1 \otimes E_2` is $`C^n` within {lean}`s` at {lean}`x₀` if and
+only if its base projection and its coordinate expression {name}`TensorProduct.inCoordinates` are
+$`C^n` within {lean}`s` at {lean}`x₀`. -/
 theorem contMDiffWithinAt_tensorProduct_bundle (f : M → TotalSpace PF₁F₂ TE₁E₂) {s : Set M}
     {x₀ : M} : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, PF₁F₂)) n f s x₀ ↔
       ContMDiffWithinAt IM IB n (fun x ↦ (f x).proj) s x₀ ∧ ContMDiffWithinAt IM 𝓘(𝕜, PF₁F₂) n
@@ -118,8 +126,9 @@ theorem contMDiffWithinAt_tensorProduct_bundle (f : M → TotalSpace PF₁F₂ T
     contMDiffWithinAt_totalSpace_iff (IB := IB) (IM := IM) (n := n) (F := PF₁F₂) (E := TE₁E₂)
       (f := f) (s := s) (x₀ := x₀)
 
-/-- A map into the total space of `E₁ ⊗ E₂` is `C^n` at `x₀` if and only if its base projection
-and its coordinate expression `TensorProduct.inCoordinates` are `C^n` at `x₀`. -/
+/-- A map into the total space of $`E_1 \otimes E_2` is $`C^n` at {lean}`x₀` if and only if its base
+projection and its coordinate expression {name}`TensorProduct.inCoordinates` are $`C^n` at
+{lean}`x₀`. -/
 theorem contMDiffAt_tensorProduct_bundle (f : M → TotalSpace PF₁F₂ TE₁E₂) {x₀ : M} :
     ContMDiffAt IM (IB.prod 𝓘(𝕜, PF₁F₂)) n f x₀ ↔
       ContMDiffAt IM IB n (fun x ↦ (f x).proj) x₀ ∧ ContMDiffAt IM 𝓘(𝕜, PF₁F₂) n
@@ -129,9 +138,9 @@ theorem contMDiffAt_tensorProduct_bundle (f : M → TotalSpace PF₁F₂ TE₁E�
   simpa only [← contMDiffWithinAt_univ] using
     contMDiffWithinAt_tensorProduct_bundle (IB := IB) (IM := IM) (n := n) f (s := univ) (x₀ := x₀)
 
-/-- A map into the total space of `E₁ ⊗ E₂` is differentiable within `s` at `x₀` if and only if its
-base projection and its coordinate expression `TensorProduct.inCoordinates` are differentiable
-within `s` at `x₀`. -/
+/-- A map into the total space of $`E_1 \otimes E_2` is differentiable within {lean}`s` at
+{lean}`x₀` if and only if its base projection and its coordinate expression
+{name}`TensorProduct.inCoordinates` are differentiable within {lean}`s` at {lean}`x₀`. -/
 theorem mdifferentiableWithinAt_tensorProduct_bundle (f : M → TotalSpace PF₁F₂ TE₁E₂) {s : Set M}
     {x₀ : M} : MDifferentiableWithinAt IM (IB.prod 𝓘(𝕜, PF₁F₂)) f s x₀ ↔
       MDifferentiableWithinAt IM IB (fun x ↦ (f x).proj) s x₀ ∧ MDifferentiableWithinAt IM 𝓘(𝕜,
@@ -143,9 +152,9 @@ theorem mdifferentiableWithinAt_tensorProduct_bundle (f : M → TotalSpace PF₁
     mdifferentiableWithinAt_totalSpace_iff IB (IM := IM) (F := PF₁F₂) (E := TE₁E₂) f (s := s)
       (x₀ := x₀)
 
-/-- A map into the total space of `E₁ ⊗ E₂` is differentiable at `x₀` if and only if its base
-projection and its coordinate expression `TensorProduct.inCoordinates` are differentiable at
-`x₀`. -/
+/-- A map into the total space of $`E_1 \otimes E_2` is differentiable at {lean}`x₀` if and only if
+its base projection and its coordinate expression {name}`TensorProduct.inCoordinates` are
+differentiable at {lean}`x₀`. -/
 theorem mdifferentiableAt_tensorProduct_bundle (f : M → TotalSpace PF₁F₂ TE₁E₂) {x₀ : M} :
     MDifferentiableAt IM (IB.prod 𝓘(𝕜, PF₁F₂)) f x₀ ↔
       MDifferentiableAt IM IB (fun x ↦ (f x).proj) x₀ ∧ MDifferentiableAt IM 𝓘(𝕜, PF₁F₂)
@@ -160,8 +169,8 @@ end TauCeti
 section IsContMDiff
 variable [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
 
-/-- For finite-rank `C^n` vector bundles `E₁` and `E₂`, the tensor-product prebundle
-`Bundle.TensorProduct.vectorPrebundle` has `C^n` coordinate changes. -/
+/-- For finite-rank $`C^n` vector bundles {lean}`E₁` and {lean}`E₂`, the tensor-product prebundle
+{name}`Bundle.TensorProduct.vectorPrebundle` has $`C^n` coordinate changes. -/
 instance Bundle.TensorProduct.vectorPrebundle.isContMDiff :
     (Bundle.TensorProduct.vectorPrebundle 𝕜 F₁ E₁ F₂ E₂).IsContMDiff IB n where
   exists_contMDiffCoordChange := by
@@ -177,9 +186,9 @@ instance Bundle.TensorProduct.vectorPrebundle.isContMDiff :
       by simpa only [Pretrivialization.tensorProduct_baseSet] using
         tensorProductCoordChange_apply 𝕜 e₁ e₁' e₂ e₂'⟩
 
-/-- `ContMDiffVectorBundle` structure on `fun x ↦ E₁ x ⊗[𝕜] E₂ x` modelled on
-`ProjectiveTensor 𝕜 F₁ F₂` for finite-rank `C^n` vector bundles `E₁` and `E₂` whose tensor fibres
-carry the `𝕜`-module topology. -/
+/-- {name}`ContMDiffVectorBundle` structure on {lean}`fun x ↦ E₁ x ⊗[𝕜] E₂ x` modelled on
+{lean}`TauCeti.ProjectiveTensor 𝕜 F₁ F₂` for finite-rank $`C^n` vector bundles {lean}`E₁` and
+{lean}`E₂` whose tensor fibres carry the {lean}`𝕜`-module topology. -/
 instance ContMDiffVectorBundle.tensorProduct : ContMDiffVectorBundle n PF₁F₂ TE₁E₂ IB :=
   (Bundle.TensorProduct.vectorPrebundle 𝕜 F₁ E₁ F₂ E₂).contMDiffVectorBundle IB
 end IsContMDiff
@@ -190,8 +199,8 @@ variable [∀ x, IsTopologicalAddGroup (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E�
   [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
 
-/-- The fibrewise pure-tensor map `bundleTmul` forms a `C^n` section of the iterated Hom bundle
-`E₁ →L E₂ →L (E₁ ⊗ E₂)`. -/
+/-- The fibrewise pure-tensor map {forward_lean (ns := TauCeti)}`bundleTmul` forms a $`C^n` section
+of the iterated Hom bundle $`E_1 \to L E_2 \to L (E_1 \otimes E_2)`. -/
 theorem TauCeti.contMDiff_bundleTmul :
     ContMDiff IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂ →L[𝕜] PF₁F₂)) n
       (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂ →L[𝕜] PF₁F₂)
@@ -203,8 +212,8 @@ theorem TauCeti.contMDiff_bundleTmul :
 
 variable {b : M → B} {v : ∀ m, E₁ (b m)} {w : ∀ m, E₂ (b m)} {s : Set M} {x : M}
 
-/-- The pointwise pure tensor of two sections along `b` that are `C^n` within `s` at `x` is `C^n`
-within `s` at `x`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are $`C^n` within {lean}`s` at
+{lean}`x` is $`C^n` within {lean}`s` at {lean}`x`. -/
 theorem ContMDiffWithinAt.tmul_section
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s x)
     (hw : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) s x) :
@@ -216,7 +225,8 @@ theorem ContMDiffWithinAt.tmul_section
   simpa only [TauCeti.bundleTmul_apply] using htmul.clm_bundle_apply₂ (F₁ := F₁) (F₂ := F₂)
     (F₃ := PF₁F₂) (E₁ := E₁) (E₂ := E₂) (E₃ := TE₁E₂) hv hw
 
-/-- The pointwise pure tensor of two sections along `b` that are `C^n` at `x` is `C^n` at `x`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are $`C^n` at {lean}`x` is $`C^n`
+at {lean}`x`. -/
 theorem ContMDiffAt.tmul_section
     (hv : ContMDiffAt IM (IB.prod 𝓘(𝕜, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) x)
     (hw : ContMDiffAt IM (IB.prod 𝓘(𝕜, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) x) :
@@ -224,7 +234,8 @@ theorem ContMDiffAt.tmul_section
       (fun m ↦ TotalSpace.mk' PF₁F₂ (E := TE₁E₂) (b m) (v m ⊗ₜ[𝕜] w m)) x := by
   rw [← contMDiffWithinAt_univ] at hv hw ⊢; exact hv.tmul_section hw
 
-/-- The pointwise pure tensor of two sections along `b` that are `C^n` on `s` is `C^n` on `s`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are $`C^n` on {lean}`s` is $`C^n`
+on {lean}`s`. -/
 theorem ContMDiffOn.tmul_section
     (hv : ContMDiffOn IM (IB.prod 𝓘(𝕜, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s)
     (hw : ContMDiffOn IM (IB.prod 𝓘(𝕜, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) s) :
@@ -232,7 +243,7 @@ theorem ContMDiffOn.tmul_section
       (fun m ↦ TotalSpace.mk' PF₁F₂ (E := TE₁E₂) (b m) (v m ⊗ₜ[𝕜] w m)) s :=
   fun m hm ↦ (hv m hm).tmul_section (hw m hm)
 
-/-- The pointwise pure tensor of two `C^n` sections along `b` is `C^n`. -/
+/-- The pointwise pure tensor of two $`C^n` sections along {lean}`b` is $`C^n`. -/
 theorem ContMDiff.tmul_section
     (hv : ContMDiff IM (IB.prod 𝓘(𝕜, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)))
     (hw : ContMDiff IM (IB.prod 𝓘(𝕜, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m))) :
@@ -240,8 +251,8 @@ theorem ContMDiff.tmul_section
       (fun m ↦ TotalSpace.mk' PF₁F₂ (E := TE₁E₂) (b m) (v m ⊗ₜ[𝕜] w m)) :=
   fun m ↦ (hv m).tmul_section (hw m)
 
-/-- The pointwise pure tensor of two sections along `b` that are differentiable within `s` at `x`
-is differentiable within `s` at `x`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are differentiable within
+{lean}`s` at {lean}`x` is differentiable within {lean}`s` at {lean}`x`. -/
 theorem MDifferentiableWithinAt.tmul_section
     (hv : MDifferentiableWithinAt IM (IB.prod 𝓘(𝕜, F₁))
       (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s x)
@@ -256,8 +267,8 @@ theorem MDifferentiableWithinAt.tmul_section
   simpa only [TauCeti.bundleTmul_apply] using htmul.clm_bundle_apply₂ (F₁ := F₁) (F₂ := F₂)
     (F₃ := PF₁F₂) (E₁ := E₁) (E₂ := E₂) (E₃ := TE₁E₂) hv hw
 
-/-- The pointwise pure tensor of two sections along `b` that are differentiable at `x` is
-differentiable at `x`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are differentiable at {lean}`x`
+is differentiable at {lean}`x`. -/
 theorem MDifferentiableAt.tmul_section
     (hv : MDifferentiableAt IM (IB.prod 𝓘(𝕜, F₁)) (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) x)
     (hw : MDifferentiableAt IM (IB.prod 𝓘(𝕜, F₂)) (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) x) :
@@ -265,8 +276,8 @@ theorem MDifferentiableAt.tmul_section
       (fun m ↦ TotalSpace.mk' PF₁F₂ (E := TE₁E₂) (b m) (v m ⊗ₜ[𝕜] w m)) x := by
   rw [← mdifferentiableWithinAt_univ] at hv hw ⊢; exact hv.tmul_section hw
 
-/-- The pointwise pure tensor of two sections along `b` that are differentiable on `s` is
-differentiable on `s`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` that are differentiable on {lean}`s`
+is differentiable on {lean}`s`. -/
 theorem MDifferentiableOn.tmul_section
     (hv : MDifferentiableOn IM (IB.prod 𝓘(𝕜, F₁)) (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s)
     (hw : MDifferentiableOn IM (IB.prod 𝓘(𝕜, F₂)) (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) s) :
@@ -274,7 +285,7 @@ theorem MDifferentiableOn.tmul_section
       (fun m ↦ TotalSpace.mk' PF₁F₂ (E := TE₁E₂) (b m) (v m ⊗ₜ[𝕜] w m)) s :=
   fun m hm ↦ (hv m hm).tmul_section (hw m hm)
 
-/-- The pointwise pure tensor of two differentiable sections along `b` is differentiable. -/
+/-- The pointwise pure tensor of two differentiable sections along {lean}`b` is differentiable. -/
 theorem MDifferentiable.tmul_section
     (hv : MDifferentiable IM (IB.prod 𝓘(𝕜, F₁)) (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)))
     (hw : MDifferentiable IM (IB.prod 𝓘(𝕜, F₂)) (fun m ↦ TotalSpace.mk' F₂ (b m) (w m))) :
@@ -292,9 +303,10 @@ variable {F₃ : Type*} [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃] {E₃ 
   [TopologicalSpace (TotalSpace F₃ E₃)] [FiberBundle F₃ E₃] [VectorBundle 𝕜 F₃ E₃]
   [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
 
-/-- Pointwise `C^n` universal property of the tensor-product bundle into any normed-fibre (not
-necessarily finite-rank) target bundle `E₃`: `bundleTensorLift Φ` is `C^n` at `a` as a Hom-bundle
-section if and only if `Φ` is `C^n` at `a` as a section of `E₁ →L E₂ →L E₃`. -/
+/-- Pointwise $`C^n` universal property of the tensor-product bundle into any normed-fibre (not
+necessarily finite-rank) target bundle {lean}`E₃`: {lean}`bundleTensorLift Φ` is $`C^n` at {lean}`a`
+as a Hom-bundle section if and only if {lean}`Φ` is $`C^n` at {lean}`a` as a section of
+$`E_1 \to L E_2 \to L E_3`. -/
 theorem contMDiffAt_bundleTensorLift_iff (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x) (a : B) :
     ContMDiffAt IB (IB.prod 𝓘(𝕜, PF₁F₂ →L[𝕜] F₃)) n (fun x ↦ TotalSpace.mk' (PF₁F₂ →L[𝕜] F₃)
         (E := fun y ↦ TE₁E₂ y →L[𝕜] E₃ y) x (bundleTensorLift Φ x)) a ↔
@@ -311,9 +323,9 @@ theorem contMDiffAt_bundleTensorLift_iff (Φ : ∀ x, E₁ x →L[𝕜] E₂ x �
       (Filter.Eventually.of_forall fun _ ↦ (L.symm_apply_apply _).symm),
     fun h ↦ (L.contDiff.comp_contMDiffAt h).congr_of_eventuallyEq hev⟩
 
-/-- `C^n` universal property of the tensor-product bundle on Hom-bundle sections into any
-normed-fibre (not necessarily finite-rank) target bundle `E₃`: `bundleTensorLift Φ` is `C^n` if and
-only if `Φ` is `C^n`. -/
+/-- $`C^n` universal property of the tensor-product bundle on Hom-bundle sections into any
+normed-fibre (not necessarily finite-rank) target bundle {lean}`E₃`: {lean}`bundleTensorLift Φ` is
+$`C^n` if and only if {lean}`Φ` is $`C^n`. -/
 theorem contMDiff_bundleTensorLift_iff (Φ : ∀ x, E₁ x →L[𝕜] E₂ x →L[𝕜] E₃ x) :
     ContMDiff IB (IB.prod 𝓘(𝕜, PF₁F₂ →L[𝕜] F₃)) n (fun x ↦ TotalSpace.mk' (PF₁F₂ →L[𝕜] F₃)
         (E := fun y ↦ TE₁E₂ y →L[𝕜] E₃ y) x (bundleTensorLift Φ x)) ↔
@@ -338,8 +350,8 @@ local notation "TE₁'E₂'" => fun x : B ↦ E₁' x ⊗[𝕜] E₂' x
 local notation "LE₁" => fun y : B ↦ E₁ y →L[𝕜] E₁' y
 local notation "LE₂" => fun y : B ↦ E₂ y →L[𝕜] E₂' y
 
-/-- If two Hom-bundle sections `f` and `g` along `b` are `C^n` within `s` at `x₀`, so is their
-fibrewise tensor product `bundleTensorMap f g`. -/
+/-- If two Hom-bundle sections {lean}`f` and {lean}`g` along {lean}`b` are $`C^n` within {lean}`s`
+at {lean}`x₀`, so is their fibrewise tensor product {lean}`bundleTensorMap f g`. -/
 theorem contMDiffWithinAt_bundleTensorMap {b : M → B}
     {f : ∀ x, E₁ x →L[𝕜] E₁' x} {g : ∀ x, E₂ x →L[𝕜] E₂' x} {s : Set M} {x₀ : M}
     (hf : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₁')) n
@@ -362,8 +374,8 @@ theorem contMDiffWithinAt_bundleTensorMap {b : M → B}
     (hev.filter_mono (nhdsWithin_mono _ (subset_insert _ _)))
     (hev.self_of_nhdsWithin (mem_insert x₀ s))⟩
 
-/-- The fibrewise tensor product `bundleTensorMap f g` of two `C^n` Hom-bundle sections is a `C^n`
-Hom-bundle section. -/
+/-- The fibrewise tensor product {lean}`bundleTensorMap f g` of two $`C^n` Hom-bundle sections is a
+$`C^n` Hom-bundle section. -/
 theorem contMDiff_bundleTensorMap {f : ∀ x, E₁ x →L[𝕜] E₁' x} {g : ∀ x, E₂ x →L[𝕜] E₂' x}
     (hf : ContMDiff IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₁')) n
       (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₁') (E := LE₁) x (f x)))
@@ -381,7 +393,7 @@ variable (e₁ : ∀ x, E₁ x ≃L[𝕜] E₁' x) (e₂ : ∀ x, E₂ x ≃L[�
   (he₂ : ContMDiff (IB.prod 𝓘(𝕜, F₂)) (IB.prod 𝓘(𝕜, F₂')) n
     (fun p : TotalSpace F₂ E₂ ↦ TotalSpace.mk' F₂' p.proj (e₂ p.proj p.snd)))
 
-/-- `C^n` diffeomorphism of tensor-product total spaces induced by two `C^n` families of fibrewise
+/-- $`C^n` diffeomorphism of tensor-product total spaces induced by two $`C^n` families of fibrewise
 linear equivalences. -/
 def bundleTensorCongrDiffeomorph :
     TotalSpace PF₁F₂ TE₁E₂ ≃ₘ^n⟮IB.prod 𝓘(𝕜, PF₁F₂), IB.prod 𝓘(𝕜, PF₁'F₂')⟯
@@ -413,8 +425,8 @@ variable [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTop
 local notation "PF₂F₁" => ProjectiveTensor 𝕜 F₂ F₁
 local notation "TE₂E₁" => fun x : B ↦ E₂ x ⊗[𝕜] E₁ x
 
-/-- The fibrewise symmetry equivalence `bundleTensorCommEquiv` forms a `C^n` section of the Hom
-bundle `(E₁ ⊗ E₂) →L (E₂ ⊗ E₁)`. -/
+/-- The fibrewise symmetry equivalence {name}`bundleTensorCommEquiv` forms a $`C^n` section of the
+Hom bundle $`(E_1 \otimes E_2) \to L (E_2 \otimes E_1)`. -/
 theorem contMDiff_bundleTensorCommEquiv :
     ContMDiff IB (IB.prod 𝓘(𝕜, PF₁F₂ →L[𝕜] PF₂F₁)) n
       (fun x ↦ TotalSpace.mk' (PF₁F₂ →L[𝕜] PF₂F₁) (E := fun y ↦ TE₁E₂ y →L[𝕜] TE₂E₁ y)
@@ -426,7 +438,8 @@ theorem contMDiff_bundleTensorCommEquiv :
       exact bundleTensorCommEquiv_inCoordinates a x hx₁₂.1 hx₁₂.2
 
 variable (IB n F₁ E₁ F₂ E₂) in
-/-- Canonical symmetry `C^n` diffeomorphism between the total spaces of `E₁ ⊗ E₂` and `E₂ ⊗ E₁`. -/
+/-- Canonical symmetry $`C^n` diffeomorphism between the total spaces of $`E_1 \otimes E_2` and
+$`E_2 \otimes E_1`. -/
 def bundleTensorCommDiffeomorph :
     TotalSpace PF₁F₂ TE₁E₂ ≃ₘ^n⟮IB.prod 𝓘(𝕜, PF₁F₂), IB.prod 𝓘(𝕜, PF₂F₁)⟯ TotalSpace PF₂F₁ TE₂E₁ :=
   bundleDiffeomorphOfHom (IB := IB) bundleTensorCommEquiv contMDiff_bundleTensorCommEquiv
@@ -461,8 +474,8 @@ local notation "PAssocR" => ProjectiveTensor 𝕜 F₁ (ProjectiveTensor 𝕜 F�
 local notation "TAssocL" => fun x : B ↦ (E₁ x ⊗[𝕜] E₂ x) ⊗[𝕜] E₃ x
 local notation "TAssocR" => fun x : B ↦ E₁ x ⊗[𝕜] (E₂ x ⊗[𝕜] E₃ x)
 
-/-- The fibrewise associativity equivalence `bundleTensorAssocEquiv` forms a `C^n` section of the
-Hom bundle `((E₁ ⊗ E₂) ⊗ E₃) →L (E₁ ⊗ (E₂ ⊗ E₃))`. -/
+/-- The fibrewise associativity equivalence {name}`bundleTensorAssocEquiv` forms a $`C^n` section of
+the Hom bundle $`((E_1 \otimes E_2) \otimes E_3) \to L (E_1 \otimes (E_2 \otimes E_3))`. -/
 theorem contMDiff_bundleTensorAssocEquiv :
     ContMDiff IB (IB.prod 𝓘(𝕜, PAssocL →L[𝕜] PAssocR)) n
       (fun x ↦ TotalSpace.mk' (PAssocL →L[𝕜] PAssocR) (E := fun y ↦ TAssocL y →L[𝕜] TAssocR y)
@@ -474,8 +487,8 @@ theorem contMDiff_bundleTensorAssocEquiv :
       exact bundleTensorAssocEquiv_inCoordinates a x hx_l.1.1 hx_l.1.2 hx_l.2
 
 variable (IB n F₁ E₁ F₂ E₂ F₃ E₃) in
-/-- Canonical associativity `C^n` diffeomorphism between the total spaces of `(E₁ ⊗ E₂) ⊗ E₃` and
-`E₁ ⊗ (E₂ ⊗ E₃)`. -/
+/-- Canonical associativity $`C^n` diffeomorphism between the total spaces of
+$`(E_1 \otimes E_2) \otimes E_3` and $`E_1 \otimes (E_2 \otimes E_3)`. -/
 def bundleTensorAssocDiffeomorph :
     TotalSpace PAssocL TAssocL ≃ₘ^n⟮IB.prod 𝓘(𝕜, PAssocL), IB.prod 𝓘(𝕜, PAssocR)⟯
       TotalSpace PAssocR TAssocR :=
@@ -504,8 +517,8 @@ local notation "PDual" => ProjectiveTensor 𝕜 (StrongDual 𝕜 F₁) F₂
 local notation "TDual" => fun x : B ↦ StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x
 local notation "LE₁E₂" => fun x : B ↦ E₁ x →L[𝕜] E₂ x
 
-/-- The total-space map from `StrongDual 𝕜 E₁ ⊗ E₂` to `E₁ →L E₂` induced by `bundleDualTensorHom`
-is `C^n`. -/
+/-- The total-space map from $`\operatorname{StrongDual}(\mathbb{k}, E_1) \otimes E_2` to
+$`E_1 \to L E_2` induced by {name}`bundleDualTensorHom` is $`C^n`. -/
 theorem contMDiff_bundleDualTensorHom :
     ContMDiff (IB.prod 𝓘(𝕜, PDual)) (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun p : TotalSpace PDual TDual ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := LE₁E₂)
@@ -519,8 +532,9 @@ theorem contMDiff_bundleDualTensorHom :
       exact bundleDualTensorHom_inCoordinates a x hx_hom.1 hx_hom.2
 
 variable (IB n F₁ E₁ F₂ E₂) in
-/-- Canonical `C^n` diffeomorphism between the total space of `StrongDual 𝕜 E₁ ⊗ E₂` and the total
-space of the Hom bundle `E₁ →L E₂`. -/
+/-- Canonical $`C^n` diffeomorphism between the total space of
+$`\operatorname{StrongDual}(\mathbb{k}, E_1) \otimes E_2` and the total space of the Hom bundle
+$`E_1 \to L E_2`. -/
 def bundleDualTensorHomDiffeomorph :
     TotalSpace PDual TDual ≃ₘ^n⟮IB.prod 𝓘(𝕜, PDual), IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)⟯
       TotalSpace (F₁ →L[𝕜] F₂) LE₁E₂ :=
@@ -566,7 +580,8 @@ section Tmul
 variable [∀ x, IsTopologicalAddGroup (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E₁ x)]
   [∀ x, TopologicalSpace (E₁ x ⊗[𝕜] E₂ x)] [∀ x, IsModuleTopology 𝕜 (E₁ x ⊗[𝕜] E₂ x)]
 
-/-- The `𝕜`-bilinear pure-tensor map on bundled `C^n` sections of finite-rank vector bundles. -/
+/-- The {lean}`𝕜`-bilinear pure-tensor map on bundled $`C^n` sections of finite-rank vector bundles.
+-/
 def tmul :
     Cₛ^n⟮IB; F₁, E₁⟯ →ₗ[𝕜] Cₛ^n⟮IB; F₂, E₂⟯ →ₗ[𝕜]
       Cₛ^n⟮IB; TauCeti.ProjectiveTensor 𝕜 F₁ F₂, fun x ↦ E₁ x ⊗[𝕜] E₂ x⟯ where
@@ -588,8 +603,9 @@ local notation "PDual" => TauCeti.ProjectiveTensor 𝕜 (StrongDual 𝕜 F₁) F
 local notation "TDual" => fun x : B ↦ StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x
 
 variable (IB n F₁ E₁ F₂ E₂) in
-/-- Canonical `𝕜`-linear equivalence between bundled `C^n` sections of `StrongDual 𝕜 E₁ ⊗ E₂` and
-bundled `C^n` sections of the Hom bundle `E₁ →L E₂` for finite-rank vector bundles. -/
+/-- Canonical {lean}`𝕜`-linear equivalence between bundled $`C^n` sections of
+$`\operatorname{StrongDual}(\mathbb{k}, E_1) \otimes E_2` and bundled $`C^n` sections of the Hom
+bundle $`E_1 \to L E_2` for finite-rank vector bundles. -/
 def dualTensorHomEquiv :
     Cₛ^n⟮IB; TauCeti.ProjectiveTensor 𝕜 (StrongDual 𝕜 F₁) F₂,
       fun x ↦ StrongDual 𝕜 (E₁ x) ⊗[𝕜] E₂ x⟯ ≃ₗ[𝕜]
@@ -636,8 +652,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [FiberBundle F' W] [VectorBundle ℝ F' W]
   [∀ x, TopologicalSpace (V x ⊗[ℝ] W x)] [∀ x, IsModuleTopology ℝ (V x ⊗[ℝ] W x)]
 
-/-- The **tensor product of covector fields** `ε` of `V` and `φ` of `W`: the covector field of
-`V ⊗ W` sending `v ⊗ w` to `ε v * φ w`. -/
+/-- The *tensor product of covector fields* {lean}`ε` of {lean}`V` and {lean}`φ` of {lean}`W`: the
+covector field of $`V \otimes W` sending $`v \otimes w` to $`\varepsilon(v) \cdot \varphi(w)`. -/
 def bundleTensorCovector (ε : ∀ x, V x →L[ℝ] Trivial M ℝ x) (φ : ∀ x, W x →L[ℝ] Trivial M ℝ x)
     (x : M) : V x ⊗[ℝ] W x →L[ℝ] Trivial M ℝ x :=
   bundleTensorLift (fun x ↦ (ε x : V x →L[ℝ] ℝ).smulRight (φ x)) x
@@ -649,7 +665,7 @@ theorem bundleTensorCovector_tmul (ε : ∀ x, V x →L[ℝ] Trivial M ℝ x)
     bundleTensorCovector ε φ x (v ⊗ₜ w) = ε x v * φ x w := by
   simp [bundleTensorCovector]
 
-/-- The tensor product of smooth covector fields is a smooth covector field of `V ⊗ W`. -/
+/-- The tensor product of smooth covector fields is a smooth covector field of $`V \otimes W`. -/
 theorem contMDiff_bundleTensorCovector [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
     [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' W I]
     {ε : ∀ x, V x →L[ℝ] Trivial M ℝ x} {φ : ∀ x, W x →L[ℝ] Trivial M ℝ x}
@@ -666,8 +682,9 @@ theorem contMDiff_bundleTensorCovector [FiniteDimensional ℝ E] [IsManifold I �
     (Bundle.Trivial.contMDiff_mk_iff.1 (hε.clm_bundle_apply hs)).2
   exact (hεs.smul_section hφ).congr fun x ↦ by simp
 
-/-- Right tensoring with a smooth section `u` of `W`, the bundle map `v ↦ v ⊗ u x`
-(`TauCeti.bundleTmulRight`), is a smooth section of the Hom bundle from `V` to `V ⊗ W`. -/
+/-- Right tensoring with a smooth section {lean}`u` of {lean}`W`, the bundle map
+$`v \mapsto v \otimes u x` ({name}`TauCeti.bundleTmulRight`), is a smooth section of the Hom bundle
+from {lean}`V` to $`V \otimes W`. -/
 theorem contMDiff_bundleTmulRight [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
     [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
     [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)]

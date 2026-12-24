@@ -23,14 +23,15 @@ bundle tests ({forward}`TauCeti.BundleTest.mapCLE`). The frames and domains are 
 comparison with native bundle tests needs a covering family and a locally compact base model. No
 completeness or finite-dimensionality of the fibre models is required.
 
-More generally, let $`g : X \to M` be a smooth map and `ϕ x : V (g x) → V' x` fibre maps forming a
-smooth map from the pullback bundle $`g\cdot V` to a bundle $`V'` over $`X`. A linear map of bundle
-tests given by `s ↦ (x ↦ ϕ x (s (g x)))` is continuous as soon as it sends the tests supported in
-each compact set to tests supported in a fixed compact set
+More generally, let $`g : X \to M` be a smooth map and $`\phi(x) : V(g(x)) \to V'(x)` fibre maps
+forming a smooth map from the pullback bundle $`g\cdot V` to a bundle $`V'` over $`X`. A linear map
+of bundle tests given by $`s \mapsto (x \mapsto \phi(x)(s(g(x))))` is continuous as soon as it sends
+the tests supported in each compact set to tests supported in a fixed compact set
 ({forward}`TauCeti.BundleTest.continuous_of_apply_eq_pullback`): on sections it is the pullback
 along $`g` followed by the fibre maps, both continuous for the compact derivative topologies. In
 particular a smooth family of fibrewise linear maps $`\phi x : V x \to W x` acts on bundle tests as
-the continuous linear map `s ↦ (x ↦ ϕ x (s x))` ({forward}`TauCeti.BundleTest.mapCLM`).
+the continuous linear map $`s \mapsto (x \mapsto \phi(x)(s(x)))`
+({forward}`TauCeti.BundleTest.mapCLM`).
 -/
 
 public noncomputable section
@@ -262,10 +263,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyComp
   [VectorBundle ℝ F' V'] [ContMDiffVectorBundle ∞ F' V' IX]
 
 /-- *Continuity of pointwise operations along a smooth map.* Let $`g : X \to M` be a smooth map and
-`ϕ x : V (g x) → V' x` fibre maps which form a smooth map from the pullback bundle $`g\cdot V` to
-{lean}`V'`. A linear map {lean}`T` from the bundle tests of {lean}`V` to those of {lean}`V'` given
-by `(T s)(x) = ϕ x (s (g x))` is continuous for the test topologies, provided it sends the tests
-supported in each compact set to tests supported in a fixed compact set. -/
+$`\phi(x) : V(g(x)) \to V'(x)` fibre maps which form a smooth map from the pullback bundle
+$`g\cdot V` to {lean}`V'`. A linear map {lean}`T` from the bundle tests of {lean}`V` to those of
+{lean}`V'` given by {lean}`∀ s x, T s x = ϕ x (s (g x))` is continuous for the test topologies,
+provided it sends the tests supported in each compact set to tests supported in a fixed compact set.
+-/
 theorem continuous_of_apply_eq_pullback (g : C^∞⟮IX, X; I, M⟯)
     (ϕ : ∀ x, ((ContinuousMap.ofClass g) *ᵖ V) x → V' x)
     (hϕ : ContMDiff (IX.prod 𝓘(ℝ, F)) (IX.prod 𝓘(ℝ, F')) ∞
@@ -344,9 +346,9 @@ private theorem mapLinearMap_apply (s : BundleTest I F V) (x : M) :
     (ContMDiffSection.mapLinearMap_apply _ _ _ _)
 
 /-- A *smooth bundle map acting on bundle tests*: a smooth family of fibrewise linear maps
-$`\phi x : V x \to W x` sends a test $`s` of {lean}`V` to the test `x ↦ ϕ x (s x)` of {lean}`W`. It
-is a continuous linear map for the test topologies, as the case $`g = \operatorname{id}` of
-{name}`TauCeti.BundleTest.continuous_of_apply_eq_pullback`. -/
+$`\phi x : V x \to W x` sends a test $`s` of {lean}`V` to the test $`x \mapsto \phi(x)(s(x))` of
+{lean}`W`. It is a continuous linear map for the test topologies, as the case
+$`g = \operatorname{id}` of {name}`TauCeti.BundleTest.continuous_of_apply_eq_pullback`. -/
 def mapCLM : BundleTest I F V →L[ℝ] BundleTest I G W where
   toLinearMap := mapLinearMap ϕ hϕ
   cont := by

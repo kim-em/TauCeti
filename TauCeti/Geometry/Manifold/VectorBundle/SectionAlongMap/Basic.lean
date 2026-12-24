@@ -10,6 +10,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of vector-bundle sections along maps
@@ -18,22 +21,21 @@ Reading a dependent section in a fixed bundle trivialization gives a model-fibre
 on the parameter domain. This permits manifold differentiation, in particular for covariant
 differentiation of tangent fields along maps in submanifold geometry.
 
-The coordinate reading and its algebra laws require only a vector bundle over a topological
-space. A section continuous into the total space has a continuous coordinate reading in any
-trivialization containing the image point. For a differentiable base map, differentiability of
-the total-space section at a point is equivalent to differentiability of its coordinate reading
-in any trivialization containing the image point; for instance the tautological section of `V`
-along the bundle projection has a differentiable coordinate reading
-(`TauCeti.Manifold.mdifferentiableAt_sectionCoord_snd`). The corresponding equivalences within a set
-hold both for differentiability and for higher manifold regularity. On a boundaryless source, a
-`C^n` section read through an inverse chart is `C^n` in the ordinary sense
-(`TauCeti.Manifold.contDiffAt_sectionCoord_comp_extChartAt_symm`), and a differentiable one is
-differentiable
-(`TauCeti.Manifold.differentiableAt_sectionCoord_comp_extChartAt_symm`). A differentiable coordinate
-reading has differentiable coordinates in any basis of the model fibre
-(`TauCeti.Manifold.mdifferentiableAt_repr_sectionCoord`). On the base set, a section
-expands in the local frame of a model-fibre basis with coefficients read from its coordinate
-reading (`TauCeti.Manifold.eq_sum_repr_sectionCoord_smul_localFrame`).
+The coordinate reading and its algebra laws require only a vector bundle over a topological space. A
+section continuous into the total space has a continuous coordinate reading in any trivialization
+containing the image point. For a differentiable base map, differentiability of the total-space
+section at a point is equivalent to differentiability of its coordinate reading in any
+trivialization containing the image point; for instance the tautological section of $`V` along the
+bundle projection has a differentiable coordinate reading
+({forward}`TauCeti.Manifold.mdifferentiableAt_sectionCoord_snd`). The corresponding equivalences
+within a set hold both for differentiability and for higher manifold regularity. On a boundaryless
+source, a $`C^n` section read through an inverse chart is $`C^n` in the ordinary sense
+({forward}`TauCeti.Manifold.contDiffAt_sectionCoord_comp_extChartAt_symm`), and a differentiable one
+is differentiable ({forward}`TauCeti.Manifold.differentiableAt_sectionCoord_comp_extChartAt_symm`).
+A differentiable coordinate reading has differentiable coordinates in any basis of the model fibre
+({forward}`TauCeti.Manifold.mdifferentiableAt_repr_sectionCoord`). On the base set, a section
+expands in the local frame of a model-fibre basis with coefficients read from its coordinate reading
+({forward}`TauCeti.Manifold.eq_sum_repr_sectionCoord_smul_localFrame`).
 -/
 
 public section
@@ -56,10 +58,12 @@ variable
 variable {N : Type*} (γ : N → M) (W : ∀ t, V (γ t))
 
 variable (𝕜) in
-/-- The model-fibre reading of sections along `γ`: `sectionCoord 𝕜 γ W x t` reads `W t` in the
-vector-bundle trivialization centred at `x`. The reading is defined everywhere, carrying
-Mathlib's junk value `0` at parameters with `γ t` outside `(trivializationAt F V x).baseSet`, and
-is `𝕜`-linear in the section `W`. -/
+/-- The model-fibre reading of sections along {lean}`γ`:
+{forward_lean}`sectionCoord 𝕜 (F := F) γ (W : ∀ t, V (γ t)) x t` reads
+{forward_lean}`(W : ∀ t, V (γ t)) t` in the vector-bundle trivialization centred at $`x`. The
+reading is defined everywhere, carrying Mathlib's junk value $`0` at parameters with $`\gamma t`
+outside {forward_lean}`(trivializationAt F V x).baseSet`, and is {lean}`𝕜`-linear in the section
+$`W`. -/
 def sectionCoord : (∀ t, V (γ t)) →ₗ[𝕜] M → N → F :=
   LinearMap.pi fun x ↦ LinearMap.piMap fun t ↦
     ((trivializationAt F V x).continuousLinearMapAt 𝕜 (γ t)).toLinearMap
@@ -146,10 +150,11 @@ theorem sectionCoord_injective : Function.Injective (sectionCoord 𝕜 (F := F) 
   rw [← symmL_sectionCoord_self (𝕜 := 𝕜) (F := F) γ W t,
     ← symmL_sectionCoord_self (𝕜 := 𝕜) (F := F) γ W' t, h]
 
-/-! ### Local-frame expansion -/
+/-! ## Local-frame expansion -/
 
-/-- At a parameter where `γ t` lies in the trivialization base set at `x`, `W t` expands in the
-local frame of a finite model-fibre basis `b` with coefficients read from `sectionCoord γ W x t`. -/
+/-- At a parameter where {lean}`γ t` lies in the trivialization base set at {lean}`x`, {lean}`W t`
+expands in the local frame of a finite model-fibre basis {lean}`b` with coefficients read from
+{lean}`sectionCoord 𝕜 (F := F) γ W x t`. -/
 theorem eq_sum_repr_sectionCoord_smul_localFrame {ι : Type*} [Fintype ι]
     (b : Module.Basis ι 𝕜 F) {x : M} {t : N}
     (hx : γ t ∈ (trivializationAt F V x).baseSet) :
@@ -158,9 +163,9 @@ theorem eq_sum_repr_sectionCoord_smul_localFrame {ι : Type*} [Fintype ι]
   simpa only [sectionCoord_apply] using
     b.eq_sum_repr_continuousLinearMapAt_smul_localFrame (𝕜 := 𝕜) hx (W t)
 
-/-- Along a filter `l` where `γ` tends to a point `y` in the trivialization base set at `x`, `W`
-eventually expands in the local frame of a finite model-fibre basis `b` with coefficients read from
-`sectionCoord γ W x`. -/
+/-- Along a filter {lean}`l` where {lean}`γ` tends to a point {lean}`y` in the trivialization base
+set at {lean}`x`, {lean}`W` eventually expands in the local frame of a finite model-fibre basis
+{lean}`b` with coefficients read from {lean}`sectionCoord 𝕜 (F := F) γ W x`. -/
 theorem eventually_eq_sum_repr_sectionCoord_smul_localFrame {ι : Type*} [Fintype ι]
     (b : Module.Basis ι 𝕜 F) {x y : M} {l : Filter N}
     (hγ : Tendsto γ l (𝓝 y)) (hy : y ∈ (trivializationAt F V x).baseSet) :
@@ -228,8 +233,8 @@ theorem mdifferentiableAt_sectionCoord {x : M} {t : N}
   rw [← mdifferentiableWithinAt_univ]
   exact mdifferentiableWithinAt_sectionCoord γ W h.mdifferentiableWithinAt hx
 
-/-- The coordinate reading of the tautological section `w ↦ w` of `V`, a section along the bundle
-projection, is differentiable: in the original total space it is the identity map. -/
+/-- The coordinate reading of the tautological section $`w \mapsto w` of {lean}`V`, a section along
+the bundle projection, is differentiable: in the original total space it is the identity map. -/
 theorem mdifferentiableAt_sectionCoord_snd (w : TotalSpace F V) :
     MDifferentiableAt (I.prod 𝓘(𝕜, F)) 𝓘(𝕜, F)
       (sectionCoord 𝕜 (F := F) (TotalSpace.proj : TotalSpace F V → M) (fun w ↦ w.snd) w.proj)
@@ -267,8 +272,9 @@ theorem mdifferentiableAt_sectionCoord_iff {x : M} {t : N}
   exact mdifferentiableWithinAt_sectionCoord_iff γ W (s := Set.univ)
     hγ.mdifferentiableWithinAt hx
 
-/-- If the coordinate reading `sectionCoord γ W x` is differentiable at `t`, then each coordinate
-function in a model-fibre basis `b` is differentiable at `t`. -/
+/-- If the coordinate reading {lean}`sectionCoord 𝕜 (F := F) γ W x` is differentiable at
+{lean}`t`, then each coordinate function in a model-fibre basis {lean}`b` is differentiable at
+{lean}`t`. -/
 theorem mdifferentiableAt_repr_sectionCoord [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     {ι : Type*} (b : Module.Basis ι 𝕜 F) {x : M} {t : N}
     (hW : MDifferentiableAt J 𝓘(𝕜, F) (sectionCoord 𝕜 (F := F) γ W x) t) (i : ι) :
@@ -276,8 +282,8 @@ theorem mdifferentiableAt_repr_sectionCoord [CompleteSpace 𝕜] [FiniteDimensio
   (b.coord i).toContinuousLinearMap.differentiableAt.comp_mdifferentiableAt hW
 
 omit [ContMDiffVectorBundle 1 F V I] in
-/-- For a base map of class `C^n` within a set, the coordinate reading characterizes
-`C^n` regularity of the total-space section within that set. -/
+/-- For a base map of class $`C^n` within a set, the coordinate reading characterizes
+$`C^n` regularity of the total-space section within that set. -/
 theorem contMDiffWithinAt_sectionCoord_iff {n : ℕ∞ω} {s : Set N} {x : M} {t : N}
     [ContMDiffVectorBundle n F V I]
     (hγ : ContMDiffWithinAt J I n γ s t)
@@ -303,8 +309,8 @@ theorem contMDiffWithinAt_sectionCoord_iff {n : ℕ∞ω} {s : Set N} {x : M} {t
     fun h ↦ h.2.congr_of_eventuallyEq heq heq₀⟩
 
 omit [ContMDiffVectorBundle 1 F V I] in
-/-- A section of class `C^n` at `t` into the total space has a coordinate reading of class `C^n`
-at `t` whenever the image point belongs to the trivialization base set. -/
+/-- A section of class $`C^n` at {lean}`t` into the total space has a coordinate reading of class
+$`C^n` at {lean}`t` whenever the image point belongs to the trivialization base set. -/
 theorem contMDiffAt_sectionCoord {n : ℕ∞ω} {x : M} {t : N} [ContMDiffVectorBundle n F V I]
     (h : ContMDiffAt J (I.prod 𝓘(𝕜, F)) n (fun r ↦ TotalSpace.mk' F (γ r) (W r)) t)
     (hx : γ t ∈ (trivializationAt F V x).baseSet) :
@@ -314,9 +320,9 @@ theorem contMDiffAt_sectionCoord {n : ℕ∞ω} {x : M} {t : N} [ContMDiffVector
     ((Bundle.contMDiffAt_proj V).comp_contMDiffWithinAt t h) hx).2 h
 
 omit [ContMDiffVectorBundle 1 F V I] in
-/-- On a boundaryless source, a section along `γ` that is `C^n` into the total space at the
-point over `z` has a `C^n` coordinate reading at `z` when parametrized by the inverse chart at
-`p`, in any trivialization whose base set contains the image point. -/
+/-- On a boundaryless source, a section along {lean}`γ` that is $`C^n` into the total space at the
+point over {lean}`z` has a $`C^n` coordinate reading at {lean}`z` when parametrized by the inverse
+chart at {lean}`p`, in any trivialization whose base set contains the image point. -/
 theorem contDiffAt_sectionCoord_comp_extChartAt_symm {n : ℕ∞ω} [ContMDiffVectorBundle n F V I]
     [IsManifold J n N] [J.Boundaryless] {x : M} {p : N} {z : E'}
     (hz : z ∈ (extChartAt J p).target)
@@ -326,9 +332,9 @@ theorem contDiffAt_sectionCoord_comp_extChartAt_symm {n : ℕ∞ω} [ContMDiffVe
     ContDiffAt 𝕜 n (sectionCoord 𝕜 (F := F) γ W x ∘ (extChartAt J p).symm) z :=
   (contMDiffAt_sectionCoord γ W hW hx).contDiffAt_comp_extChartAt_symm_of_mem_target hz
 
-/-- On a boundaryless source, a section along `γ` that is differentiable into the total space at
-the point over `z` has a differentiable coordinate reading at `z` when parametrized by the inverse
-chart at `p`, in any trivialization whose base set contains the image point. -/
+/-- On a boundaryless source, a section along {lean}`γ` that is differentiable into the total space
+at the point over {lean}`z` has a differentiable coordinate reading at {lean}`z` when parametrized
+by the inverse chart at {lean}`p`, in any trivialization whose base set contains the image point. -/
 theorem differentiableAt_sectionCoord_comp_extChartAt_symm [IsManifold J 1 N] [J.Boundaryless]
     {x : M} {p : N} {z : E'} (hz : z ∈ (extChartAt J p).target)
     (hW : MDifferentiableAt J (I.prod 𝓘(𝕜, F))

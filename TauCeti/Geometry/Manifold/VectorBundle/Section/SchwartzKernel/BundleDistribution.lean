@@ -9,75 +9,90 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Density.DualExternalTensor
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.CompactSupport
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel theorem for distributional sections
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models, and let `V → M` and `W → N` be finite-rank smooth real vector bundles. The distributional
-sections of `V` (`TauCeti.BundleDistribution`) are the functionals on the tests of the dual
-densities `Hom(V, |Λ|_M)`. **The Schwartz kernel theorem** in the form of Hörmander, §6.3, says
-that every continuous linear operator `A` from the tests of `W` to the distributional sections of
-`V` has a unique kernel, a distributional section `K` of the bundle
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models, and let $`V \to M` and $`W \to N` be finite-rank smooth real vector
+bundles. The distributional sections of $`V` ({name}`TauCeti.BundleDistribution`) are the
+functionals on the tests of the dual densities $`\operatorname{Hom}(V, |\Lambda|_M)`. *The Schwartz
+kernel theorem* in the form of Hörmander, §6.3, says that every continuous linear operator $`A` from
+the tests of $`W` to the distributional sections of $`V` has a unique kernel, a distributional
+section $`K` of the bundle
 
-`V ⊠ Hom(W, |Λ|_N) = V ⊠ (W* ⊗ |Λ|_N)`
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N) = V \boxtimes (W^* \otimes |\Lambda|_N)`
 
-over `M × N` (`TauCeti.DensityBundle.KernelCoeff`), such that
+over $`M \times N` ({name}`TauCeti.DensityBundle.KernelCoeff`), such that
 
-`K (φ ⊗ s) = A s φ`
+$`K (\varphi \otimes s) = A s \varphi`
 
-for all dual-density tests `φ` of `V` and tests `s` of `W`
-(`ContinuousLinearMap.existsUnique_schwartzKernel_dualDensityProd`). Here `φ ⊗ s` is the test
-`(x, y) ↦ (v ⊗ ℓ ↦ φ x v ⊗ ℓ (s y))` of the `V ⊠ Hom(W, |Λ|_N)`-dual densities
-(`TauCeti.BundleTest.dualDensityProd`), whose value at `v ⊗ ℓ` is the product of the density
-`φ x v` on `M` and the density `ℓ (s y)` on `N`, a density on `M × N`
-(`TauCeti.BundleTest.dualDensityProd_apply_tmul`). The only density line in the coefficient
-bundle of the kernel is `|Λ|_N`, of the source manifold: `Hom(W, |Λ|_N)` turns a value of a section
-of `W` into a density on `N`, which can be integrated over `N`. The factor `V` carries no density
-line, since a distributional section of `V` already pairs with the `V`-dual densities on `M`.
+for all dual-density tests $`\varphi` of $`V` and tests $`s` of $`W`
+({forward}`ContinuousLinearMap.existsUnique_schwartzKernel_dualDensityProd`). Here
+$`\varphi \otimes s` is the test
+$`(x, y) \mapsto (v \otimes \ell \mapsto \varphi(x)(v) \otimes \ell(s(y)))` of the
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`-dual densities
+({forward}`TauCeti.BundleTest.dualDensityProd`), whose value at $`v \otimes \mathcal{l}` is the
+product of the density $`\varphi x v` on $`M` and the density $`\ell(s(y))` on $`N`, a density on
+$`M \times N` ({forward}`TauCeti.BundleTest.dualDensityProd_apply_tmul`). The only density line in
+the coefficient bundle of the kernel is $`|\Lambda|_N`, of the source manifold:
+$`\operatorname{Hom}(W, |\Lambda|_N)` turns a value of a section of $`W` into a density on $`N`,
+which can be integrated over $`N`. The factor $`V` carries no density line, since a distributional
+section of $`V` already pairs with the $`V`-dual densities on $`M`.
 
 The theorem is the kernel theorem with coefficients in vector bundles
-(`ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`), whose kernel is a functional
-on the tests of `Hom(V, |Λ|_M) ⊠ W`, transported along the isomorphism of topological vector
-spaces between these tests and those of `Hom(V ⊠ Hom(W, |Λ|_N), |Λ|_{M × N})`
-(`TauCeti.BundleTest.dualDensityExternalTensorEquiv`). That isomorphism is the native transport
-of bundle tests (`TauCeti.BundleTest.mapCLE`) along the smooth bundle isomorphism
-`TauCeti.DensityBundle.dualExternalTensorEquiv`, which is constant in the preferred frames.
+({name}`ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`), whose kernel is a
+functional on the tests of $`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W`, transported along the
+isomorphism of topological vector spaces between these tests and those of
+$`\operatorname{Hom}(V \boxtimes \operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_{M \times N})`
+({forward}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`). That isomorphism is the native
+transport of bundle tests ({name}`TauCeti.BundleTest.mapCLE`) along the smooth bundle isomorphism
+{name}`TauCeti.DensityBundle.dualExternalTensorEquiv`, which is constant in the preferred frames.
 
-A continuous linear map `A` from the tests of `W` to the tests of `V` sends each test to a
-distributional section of `V`, so it has a kernel of this kind: the distributional section
-`K_A` of `V ⊠ Hom(W, |Λ|_N)` with `K_A (φ ⊗ t) = ∫ φ (A t)`
-(`ContinuousLinearMap.sectionSchwartzKernelDistribution`). It is the Schwartz kernel
-`ContinuousLinearMap.sectionSchwartzKernel` of `A` on the tests of `Hom(V, |Λ|_M) ⊠ W`, read
-through `TauCeti.BundleTest.dualDensityExternalTensorEquiv`. That isomorphism of test spaces acts
+A continuous linear map $`A` from the tests of $`W` to the tests of $`V` sends each test to a
+distributional section of $`V`, so it has a kernel of this kind: the distributional section $`K_A`
+of $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` with
+$`K_A(\varphi \otimes t) = \int \varphi(A(t))`
+({forward}`ContinuousLinearMap.sectionSchwartzKernelDistribution`). It is the Schwartz kernel
+{name}`ContinuousLinearMap.sectionSchwartzKernel` of $`A` on the tests of
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W`, read through
+{forward}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`. That isomorphism of test spaces acts
 fibrewise by linear equivalences, so it preserves supports
-(`TauCeti.BundleTest.tsupport_dualDensityExternalTensorEquiv_symm`), and the two kernels have the
-same support (`ContinuousLinearMap.dsupport_sectionSchwartzKernelDistribution`).
+({forward}`TauCeti.BundleTest.tsupport_dualDensityExternalTensorEquiv_symm`), and the two kernels
+have the same support ({forward}`ContinuousLinearMap.dsupport_sectionSchwartzKernelDistribution`).
 
 ## Main declarations
 
-* `TauCeti.BundleTest.dualDensityExternalTensorEquiv`: the tests of `Hom(V, |Λ|_M) ⊠ W` and of
-  `Hom(V ⊠ Hom(W, |Λ|_N), |Λ|_{M × N})` are isomorphic topological vector spaces.
-* `TauCeti.BundleTest.dualDensityProd`: the product `φ ⊗ s` of a dual-density test of `V` and a
-  test of `W`, bilinear (`TauCeti.BundleTest.dualDensityProdₗ`).
-* `TauCeti.BundleTest.dualDensityProdRightCLM`, `TauCeti.BundleTest.dualDensityProdLeftCLM`: the
-  product is continuous in each factor, and `TauCeti.BundleTest.tsupport_dualDensityProd_subset`:
-  it is supported in the product of the supports. Multiplying it by `(x, y) ↦ f x * g y`
-  multiplies `φ` by `f` and `s` by `g` (`TauCeti.BundleTest.smulLeftCLM_mulProd_dualDensityProd`).
-* `TauCeti.BundleTest.ext_dualDensityProd`: distributional sections of `V ⊠ Hom(W, |Λ|_N)` are
-  determined by their values on these products.
-* `LinearMap.existsUnique_schwartzKernel_dualDensityProd_of_continuous`,
-  `ContinuousLinearMap.existsUnique_schwartzKernel_dualDensityProd`: the Schwartz kernel
-  theorem for operators from tests of `W` to distributional sections of `V`.
-* `ContinuousLinearMap.sectionSchwartzKernelDistribution`: the kernel of an operator between bundle
-  tests as a distributional section of `V ⊠ Hom(W, |Λ|_N)`, with its values
-  `ContinuousLinearMap.sectionSchwartzKernelDistribution_dualDensityProd` on products, which
-  determine it (`ContinuousLinearMap.eq_sectionSchwartzKernelDistribution_iff`), and its support
-  `ContinuousLinearMap.dsupport_sectionSchwartzKernelDistribution`.
+* {forward}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`: the tests of
+  $`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W` and of
+  $`\operatorname{Hom}(V \boxtimes \operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_{M \times N})` are
+  isomorphic topological vector spaces.
+* {forward}`TauCeti.BundleTest.dualDensityProd`: the product $`\varphi \otimes s` of a dual-density
+  test of $`V` and a test of $`W`, bilinear ({forward}`TauCeti.BundleTest.dualDensityProdₗ`).
+* {forward}`TauCeti.BundleTest.dualDensityProdRightCLM`,
+  {forward}`TauCeti.BundleTest.dualDensityProdLeftCLM`: the product is continuous in each factor,
+  and {forward}`TauCeti.BundleTest.tsupport_dualDensityProd_subset`: it is supported in the product
+  of the supports. Multiplying it by $`(x, y) \mapsto f(x) g(y)` multiplies $`\varphi` by $`f` and
+  $`s` by $`g` ({forward}`TauCeti.BundleTest.smulLeftCLM_mulProd_dualDensityProd`).
+* {forward}`TauCeti.BundleTest.ext_dualDensityProd`: distributional sections of
+  $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` are determined by their values on these
+  products.
+* {forward}`LinearMap.existsUnique_schwartzKernel_dualDensityProd_of_continuous`,
+  {forward}`ContinuousLinearMap.existsUnique_schwartzKernel_dualDensityProd`: the Schwartz kernel
+  theorem for operators from tests of $`W` to distributional sections of $`V`.
+* {forward}`ContinuousLinearMap.sectionSchwartzKernelDistribution`: the kernel of an operator
+  between bundle tests as a distributional section of
+  $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`, with its values
+  {forward}`ContinuousLinearMap.sectionSchwartzKernelDistribution_dualDensityProd` on products,
+  which determine it ({forward}`ContinuousLinearMap.eq_sectionSchwartzKernelDistribution_iff`), and
+  its support {forward}`ContinuousLinearMap.dsupport_sectionSchwartzKernelDistribution`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.2.1 (the Schwartz kernel theorem) and §6.3 (distributions with values
   in vector bundles, and the kernels of operators between their sections).
 -/
@@ -115,11 +130,13 @@ local notation "TgtB" =>
   fun q : M × N ↦ KernelCoeff J V W q →L[ℝ] DensityBundle (I.prod J) (M × N) q
 
 variable (I J F V G W) in
-/-- **Kernel tests.** The tests of `Hom(V, |Λ|_M) ⊠ W` over `M × N`, on which the kernels of
-operators from the tests of `W` to the distributional sections of `V` act, are the tests of the
-`V ⊠ Hom(W, |Λ|_N)`-dual densities, as topological vector spaces: a test `s` goes to
-`p ↦ dualExternalTensorEquiv p (s p)`, which sends `φ ⊗ w` to `v ⊗ ℓ ↦ φ v ⊗ ℓ w`. In the preferred
-frames this is a constant map, so the transport of tests along it is continuous in both
+/-- *Kernel tests.* The tests of $`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W` over
+$`M \times N`, on which the kernels of operators from the tests of {lean}`W` to the distributional
+sections of {lean}`V` act, are the tests of the
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`-dual densities, as topological vector spaces: a
+test $`s` goes to $`p \mapsto \operatorname{dualExternalTensorEquiv}(p, s(p))`, which sends
+$`\varphi \otimes w` to $`v \otimes \mathcal{l} \mapsto \varphi v \otimes \mathcal{l} w`. In the
+preferred frames this is a constant map, so the transport of tests along it is continuous in both
 directions. -/
 def dualDensityExternalTensorEquiv :
     BundleTest (I.prod J) PS SrcB ≃L[ℝ] DualDensityTest (I.prod J) (M × N) PK (KernelCoeff J V W) :=
@@ -151,7 +168,8 @@ theorem dualDensityExternalTensorEquiv_apply (s : BundleTest (I.prod J) PS SrcB)
     dualDensityExternalTensorEquiv I J F V G W s p = dualExternalTensorEquiv I J F V G W p (s p) :=
   BundleTest.mapCLE_apply ..
 
-/-- A dual-density test of `V ⊠ Hom(W, |Λ|_N)` goes back to the kernel test of its values. -/
+/-- A dual-density test of $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` goes back to the kernel
+test of its values. -/
 @[simp]
 theorem dualDensityExternalTensorEquiv_symm_apply
     (s : DualDensityTest (I.prod J) (M × N) PK (KernelCoeff J V W)) (p : M × N) :
@@ -171,17 +189,19 @@ theorem tsupport_dualDensityExternalTensorEquiv_symm
 
 variable [∀ y, IsTopologicalAddGroup (W y)] [∀ y, ContinuousSMul ℝ (W y)]
 
-/-- The **product** `φ ⊗ s` of a dual-density test `φ` of `V` and a test `s` of `W`: the test
-`(x, y) ↦ (v ⊗ ℓ ↦ φ x v ⊗ ℓ (s y))` of the `V ⊠ Hom(W, |Λ|_N)`-dual densities over `M × N`, where
-`φ x v ⊗ ℓ (s y)` is the product of the densities `φ x v` on `M` and `ℓ (s y)` on `N`. It is the
-image of the external tensor product `φ ⊠ s` under
-`TauCeti.BundleTest.dualDensityExternalTensorEquiv`. -/
+/-- The *product* $`\varphi \otimes s` of a dual-density test {lean}`φ` of {lean}`V` and a test
+{lean}`s` of {lean}`W`: the test
+$`(x, y) \mapsto (v \otimes \ell \mapsto \varphi(x)(v) \otimes \ell(s(y)))` of the
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`-dual densities over $`M \times N`, where
+$`\varphi(x)(v) \otimes \ell(s(y))` is the product of the densities $`\varphi x v` on {lean}`M` and
+$`\ell(s(y))` on {lean}`N`. It is the image of the external tensor product $`\varphi \boxtimes s`
+under {name}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`. -/
 def dualDensityProd (φ : DualDensityTest I M F V) (s : BundleTest J G W) :
     DualDensityTest (I.prod J) (M × N) PK (KernelCoeff J V W) :=
   dualDensityExternalTensorEquiv I J F V G W (φ.externalTensor s)
 
-/-- The product `φ ⊗ s` sends `v ⊗ ℓ` at `p` to the product of the densities `φ p.1 v` and
-`ℓ (s p.2)`. -/
+/-- The product $`\varphi \otimes s` sends $`v \otimes \mathcal{l}` at {lean}`p` to the product of
+the densities {lean}`φ p.1 v` and {lean}`ℓ (s p.2)`. -/
 @[simp]
 theorem dualDensityProd_apply_tmul (φ : DualDensityTest I M F V) (s : BundleTest J G W)
     (p : M × N) (v : V p.1) (ℓ : W p.2 →L[ℝ] DensityBundle J N p.2) :
@@ -190,14 +210,16 @@ theorem dualDensityProd_apply_tmul (φ : DualDensityTest I M F V) (s : BundleTes
   rw [dualDensityProd, dualDensityExternalTensorEquiv_apply, externalTensor_apply,
     dualExternalTensorEquiv_tmul_tmul]
 
-/-- The identification of kernel tests sends `φ ⊠ s` to the product `φ ⊗ s`. -/
+/-- The identification of kernel tests sends $`\varphi \boxtimes s` to the product
+$`\varphi \otimes s`. -/
 @[simp]
 theorem dualDensityExternalTensorEquiv_externalTensor (φ : DualDensityTest I M F V)
     (s : BundleTest J G W) :
     dualDensityExternalTensorEquiv I J F V G W (φ.externalTensor s) = φ.dualDensityProd s :=
   (rfl)
 
-/-- The inverse identification of kernel tests sends the product `φ ⊗ s` to `φ ⊠ s`. -/
+/-- The inverse identification of kernel tests sends the product $`\varphi \otimes s` to
+$`\varphi \boxtimes s`. -/
 @[simp]
 theorem dualDensityExternalTensorEquiv_symm_dualDensityProd (φ : DualDensityTest I M F V)
     (s : BundleTest J G W) :
@@ -207,8 +229,8 @@ theorem dualDensityExternalTensorEquiv_symm_dualDensityProd (φ : DualDensityTes
 
 variable (I J F V G W) in
 /-- The product of a dual-density test and a test, as a bilinear map: the bilinear external tensor
-product `TauCeti.BundleTest.externalTensorₗ` followed by
-`TauCeti.BundleTest.dualDensityExternalTensorEquiv`. -/
+product {name}`TauCeti.BundleTest.externalTensorₗ` followed by
+{name}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`. -/
 def dualDensityProdₗ :
     DualDensityTest I M F V →ₗ[ℝ] BundleTest J G W →ₗ[ℝ]
       DualDensityTest (I.prod J) (M × N) PK (KernelCoeff J V W) :=
@@ -232,28 +254,29 @@ theorem dualDensityProd_zero (φ : DualDensityTest I M F V) :
     φ.dualDensityProd (0 : BundleTest J G W) = 0 := by
   rw [← dualDensityProdₗ_apply, map_zero]
 
-/-- The product `φ ⊗ s` is additive in `φ`. -/
+/-- The product $`\varphi \otimes s` is additive in {lean}`φ`. -/
 theorem add_dualDensityProd (φ φ' : DualDensityTest I M F V) (s : BundleTest J G W) :
     (φ + φ').dualDensityProd s = φ.dualDensityProd s + φ'.dualDensityProd s := by
   simp only [← dualDensityProdₗ_apply, LinearMap.map_add₂]
 
-/-- The product `φ ⊗ s` is additive in `s`. -/
+/-- The product $`\varphi \otimes s` is additive in {lean}`s`. -/
 theorem dualDensityProd_add (φ : DualDensityTest I M F V) (s s' : BundleTest J G W) :
     φ.dualDensityProd (s + s') = φ.dualDensityProd s + φ.dualDensityProd s' := by
   simp only [← dualDensityProdₗ_apply, map_add]
 
-/-- The product `φ ⊗ s` is homogeneous in `φ`. -/
+/-- The product $`\varphi \otimes s` is homogeneous in {lean}`φ`. -/
 theorem smul_dualDensityProd (a : ℝ) (φ : DualDensityTest I M F V) (s : BundleTest J G W) :
     (a • φ).dualDensityProd s = a • φ.dualDensityProd s := by
   simp only [← dualDensityProdₗ_apply, LinearMap.map_smul₂]
 
-/-- The product `φ ⊗ s` is homogeneous in `s`. -/
+/-- The product $`\varphi \otimes s` is homogeneous in {lean}`s`. -/
 theorem dualDensityProd_smul (a : ℝ) (φ : DualDensityTest I M F V) (s : BundleTest J G W) :
     φ.dualDensityProd (a • s) = a • φ.dualDensityProd s := by
   simp only [← dualDensityProdₗ_apply, map_smul]
 
-/-- The product `φ ⊗ s` of a dual-density test `φ` of `V` and a fixed test `s` of `W`
-(`TauCeti.BundleTest.dualDensityProd`), as a continuous linear map in `φ`. -/
+/-- The product $`\varphi \otimes s` of a dual-density test $`\varphi` of {lean}`V` and a fixed test
+{lean}`s` of {lean}`W` ({name}`TauCeti.BundleTest.dualDensityProd`), as a continuous linear map in
+$`\varphi`. -/
 def dualDensityProdRightCLM (s : BundleTest J G W) :
     DualDensityTest I M F V →L[ℝ] DualDensityTest (I.prod J) (M × N) PK (KernelCoeff J V W) :=
   (dualDensityExternalTensorEquiv I J F V G W).toContinuousLinearMap ∘L externalTensorRightCLM s
@@ -263,8 +286,9 @@ theorem dualDensityProdRightCLM_apply (s : BundleTest J G W) (φ : DualDensityTe
     dualDensityProdRightCLM s φ = φ.dualDensityProd s := by
   simp [dualDensityProdRightCLM, externalTensorRightCLM_apply]
 
-/-- The product `φ ⊗ s` of a fixed dual-density test `φ` of `V` and a test `s` of `W`
-(`TauCeti.BundleTest.dualDensityProd`), as a continuous linear map in `s`. -/
+/-- The product $`\varphi \otimes s` of a fixed dual-density test {lean}`φ` of {lean}`V` and a test
+$`s` of {lean}`W` ({name}`TauCeti.BundleTest.dualDensityProd`), as a continuous linear map in $`s`.
+-/
 def dualDensityProdLeftCLM (φ : DualDensityTest I M F V) :
     BundleTest J G W →L[ℝ] DualDensityTest (I.prod J) (M × N) PK (KernelCoeff J V W) :=
   (dualDensityExternalTensorEquiv I J F V G W).toContinuousLinearMap ∘L externalTensorLeftCLM φ
@@ -274,7 +298,8 @@ theorem dualDensityProdLeftCLM_apply (φ : DualDensityTest I M F V) (s : BundleT
     dualDensityProdLeftCLM φ s = φ.dualDensityProd s := by
   simp [dualDensityProdLeftCLM, externalTensorLeftCLM_apply]
 
-/-- The product `φ ⊗ s` is supported in the product of the supports of `φ` and `s`. -/
+/-- The product $`\varphi \otimes s` is supported in the product of the supports of {lean}`φ` and
+{lean}`s`. -/
 theorem tsupport_dualDensityProd_subset (φ : DualDensityTest I M F V) (s : BundleTest J G W) :
     closure {p | φ.dualDensityProd s p ≠ 0} ⊆
       closure {x | φ x ≠ 0} ×ˢ closure {y | s y ≠ 0} := by
@@ -282,8 +307,9 @@ theorem tsupport_dualDensityProd_subset (φ : DualDensityTest I M F V) (s : Bund
     dualDensityExternalTensorEquiv_symm_dualDensityProd]
   exact tsupport_externalTensor_subset φ s
 
-/-- Multiplying the product `φ ⊗ s` of a dual-density test of `V` and a test of `W` by
-`(x, y) ↦ f x * g y` multiplies `φ` by `f` and `s` by `g`. -/
+/-- Multiplying the product $`\varphi \otimes s` of a dual-density test of {lean}`V` and a test of
+{lean}`W` by $`(x, y) \mapsto f(x) g(y)` multiplies {lean}`φ` by {lean}`f` and {lean}`s` by
+{lean}`g`. -/
 theorem smulLeftCLM_mulProd_dualDensityProd (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯)
     (φ : DualDensityTest I M F V) (s : BundleTest J G W) :
     smulLeftCLM (f.mulProd g) (φ.dualDensityProd s) =
@@ -297,9 +323,11 @@ theorem smulLeftCLM_mulProd_dualDensityProd (f : C^∞⟮I, M; ℝ⟯) (g : C^�
 variable [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [J.Boundaryless]
   [SigmaCompactSpace N] [T2Space N]
 
-/-- **Distributional sections of `V ⊠ Hom(W, |Λ|_N)` are determined by their values on products.**
-Two continuous linear maps on the tests of the `V ⊠ Hom(W, |Λ|_N)`-dual densities agree once they
-agree on every product `φ ⊗ s` of a dual-density test `φ` of `V` and a test `s` of `W`. -/
+/-- *Distributional sections of $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` are determined by
+their values on products.* Two continuous linear maps on the tests of the
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`-dual densities agree once they agree on every
+product $`\varphi \otimes s` of a dual-density test $`\varphi` of {lean}`V` and a test $`s` of
+{lean}`W`. -/
 theorem ext_dualDensityProd {A : Type*} [AddCommGroup A] [Module ℝ A] [TopologicalSpace A]
     [T2Space A] {K K' : DualDensityTest (I.prod J) (M × N) PK (KernelCoeff J V W) →L[ℝ] A}
     (h : ∀ (φ : DualDensityTest I M F V) (s : BundleTest J G W),
@@ -333,11 +361,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ContMDiffVectorBundle ∞ G W J]
   {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
 
-/-- **The Schwartz kernel theorem for distributional sections, bilinear form.** Let `B` be a real
-bilinear map on the dual-density tests of `V` and the tests of `W`, with values in a real Banach
-space `A`, which is continuous in each variable. Then there is a unique continuous linear map `K`
-on the tests of the `V ⊠ Hom(W, |Λ|_N)`-dual densities over `M × N`, the kernel of `B`, with
-`K (φ ⊗ s) = B φ s` for all dual-density tests `φ` of `V` and tests `s` of `W`. -/
+/-- *The Schwartz kernel theorem for distributional sections, bilinear form.* Let {lean}`B` be a
+real bilinear map on the dual-density tests of {lean}`V` and the tests of {lean}`W`, with values in
+a real Banach space {lean}`A`, which is continuous in each variable. Then there is a unique
+continuous linear map $`K` on the tests of the
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`-dual densities over $`M \times N`, the kernel of
+{lean}`B`, with $`K (\varphi \otimes s) = B \varphi s` for all dual-density tests $`\varphi` of
+{lean}`V` and tests $`s` of {lean}`W`. -/
 theorem LinearMap.existsUnique_schwartzKernel_dualDensityProd_of_continuous
     (B : DualDensityTest I M F V →ₗ[ℝ] BundleTest J G W →ₗ[ℝ] A)
     (h₁ : ∀ s, Continuous fun φ ↦ B φ s) (h₂ : ∀ φ, Continuous (B φ)) :
@@ -352,10 +382,12 @@ theorem LinearMap.existsUnique_schwartzKernel_dualDensityProd_of_continuous
   · simp [hK]
   · simp [hK]
 
-/-- **The Schwartz kernel theorem for distributional sections.** Every continuous linear operator
-`A` from the tests of `W` to the distributional sections of `V`, with the topology of compact
-convergence, has a unique kernel: a distributional section `K` of `V ⊠ Hom(W, |Λ|_N)` over
-`M × N` with `K (φ ⊗ s) = A s φ` for all dual-density tests `φ` of `V` and tests `s` of `W`. -/
+/-- *The Schwartz kernel theorem for distributional sections.* Every continuous linear operator
+{lean}`A` from the tests of {lean}`W` to the distributional sections of {lean}`V`, with the topology
+of compact convergence, has a unique kernel: a distributional section $`K` of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N` with
+$`K (\varphi \otimes s) = A s \varphi` for all dual-density tests $`\varphi` of {lean}`V` and tests
+$`s` of {lean}`W`. -/
 theorem ContinuousLinearMap.existsUnique_schwartzKernel_dualDensityProd
     (A : BundleTest J G W →L[ℝ] BundleDistribution I M F V) :
     ∃! K : BundleDistribution (I.prod J) (M × N) (ProjectiveTensor ℝ F (G →L[ℝ] ℝ))
@@ -376,20 +408,23 @@ namespace ContinuousLinearMap
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The **Schwartz kernel** of a continuous linear map `A` from the bundle tests of `W` over `N` to
-the bundle tests of `V` over `M`, as a distributional section of `V ⊠ Hom(W, |Λ|_N)` over `M × N`:
-the distributional section taking the value `∫ φ (A t)` on every product `φ ⊗ t`
-(`ContinuousLinearMap.sectionSchwartzKernelDistribution_dualDensityProd`). It is the Schwartz
-kernel `ContinuousLinearMap.sectionSchwartzKernel` of `A`, a functional on the tests of
-`Hom(V, |Λ|_M) ⊠ W`, read on the isomorphic tests of the `V ⊠ Hom(W, |Λ|_N)`-dual densities
-(`TauCeti.BundleTest.dualDensityExternalTensorEquiv`). -/
+/-- The *Schwartz kernel* of a continuous linear map {lean}`A` from the bundle tests of {lean}`W`
+over {lean}`N` to the bundle tests of {lean}`V` over {lean}`M`, as a distributional section of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N`: the distributional section
+taking the value $`\int \varphi(A(t))` on every product $`\varphi \otimes t`
+({forward}`ContinuousLinearMap.sectionSchwartzKernelDistribution_dualDensityProd`). It is the
+Schwartz kernel {name}`ContinuousLinearMap.sectionSchwartzKernel` of {lean}`A`, a functional on the
+tests of $`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W`, read on the isomorphic tests of the
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`-dual densities
+({name}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`). -/
 def sectionSchwartzKernelDistribution (A : BundleTest J G W →L[ℝ] BundleTest I F V) :
     BundleDistribution (I.prod J) (M × N) (ProjectiveTensor ℝ F (G →L[ℝ] ℝ)) (KernelCoeff J V W) :=
   toUniformConvergenceCLM _ ℝ _ <| A.sectionSchwartzKernel.comp
     (dualDensityExternalTensorEquiv I J F V G W).symm.toContinuousLinearMap
 
-/-- The kernel of `A` as a distributional section is its Schwartz kernel on the tests of
-`Hom(V, |Λ|_M) ⊠ W`, read through `TauCeti.BundleTest.dualDensityExternalTensorEquiv`. -/
+/-- The kernel of {lean}`A` as a distributional section is its Schwartz kernel on the tests of
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W`, read through
+{name}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`. -/
 theorem sectionSchwartzKernelDistribution_apply (A : BundleTest J G W →L[ℝ] BundleTest I F V)
     (s : DualDensityTest (I.prod J) (M × N) (ProjectiveTensor ℝ F (G →L[ℝ] ℝ))
       (KernelCoeff J V W)) :
@@ -397,8 +432,8 @@ theorem sectionSchwartzKernelDistribution_apply (A : BundleTest J G W →L[ℝ] 
       A.sectionSchwartzKernel ((dualDensityExternalTensorEquiv I J F V G W).symm s) :=
   (rfl)
 
-/-- The defining property of the kernel of `A` as a distributional section: on the product
-`φ ⊗ t` it is the distributional section `A t` evaluated on `φ`. -/
+/-- The defining property of the kernel of {lean}`A` as a distributional section: on the product
+$`\varphi \otimes t` it is the distributional section {lean}`A t` evaluated on {lean}`φ`. -/
 @[simp]
 theorem sectionSchwartzKernelDistribution_dualDensityProd
     (A : BundleTest J G W →L[ℝ] BundleTest I F V) (φ : DualDensityTest I M F V)
@@ -408,8 +443,9 @@ theorem sectionSchwartzKernelDistribution_dualDensityProd
   rw [sectionSchwartzKernelDistribution_apply, dualDensityExternalTensorEquiv_symm_dualDensityProd,
     sectionSchwartzKernel_externalTensor]
 
-/-- A distributional section of `V ⊠ Hom(W, |Λ|_N)` is the kernel of `A` exactly when it takes the
-value `∫ φ (A t)` on every product `φ ⊗ t`. -/
+/-- A distributional section of $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` is the kernel of
+{lean}`A` exactly when it takes the value $`\int \varphi(A(t))` on every product
+$`\varphi \otimes t`. -/
 theorem eq_sectionSchwartzKernelDistribution_iff {A : BundleTest J G W →L[ℝ] BundleTest I F V}
     {K : BundleDistribution (I.prod J) (M × N) (ProjectiveTensor ℝ F (G →L[ℝ] ℝ))
       (KernelCoeff J V W)} :
@@ -437,9 +473,9 @@ theorem sectionSchwartzKernelDistribution_zero :
     (0 : BundleTest J G W →L[ℝ] BundleTest I F V).sectionSchwartzKernelDistribution = 0 := by
   simpa using sectionSchwartzKernelDistribution_smul 0 (0 : BundleTest J G W →L[ℝ] BundleTest I F V)
 
-/-- The support of the kernel of `A` as a distributional section is the support of its Schwartz
-kernel on the tests of `Hom(V, |Λ|_M) ⊠ W`: the identification of the two spaces of kernel tests
-preserves supports. -/
+/-- The support of the kernel of {lean}`A` as a distributional section is the support of its
+Schwartz kernel on the tests of $`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W`: the
+identification of the two spaces of kernel tests preserves supports. -/
 @[simp]
 theorem dsupport_sectionSchwartzKernelDistribution
     (A : BundleTest J G W →L[ℝ] BundleTest I F V) :

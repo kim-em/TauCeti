@@ -10,47 +10,52 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.AEZeroOff
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Analysis.Sobolev.Wkp.HalfPlaneDensity
 import TauCeti.Analysis.Sobolev.Wkp.Local.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections smooth up to the boundary are dense in bordered Sobolev spaces
 
-Let `M` be a Hausdorff smooth manifold modelled on the closed upper half-plane, for instance a
-compact surface with boundary, let `V → M` be a smooth real vector bundle with finite-dimensional
-model fibre `F`, and let `A` be a finite bundle atlas (so `M` is compact). This file shows that for
-`1 ≤ p < ∞` and every order `k` the sections smooth up to the boundary are dense in the Sobolev
-space `W^{k,p}(V)` of `TauCeti.BorderedSobolevSection A p k`
-(`TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection_comp_ofLE`), and hence so are the
-`Cᵏ` sections (`TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection`). The exponent must
-be finite: smooth functions are not dense in `W^{1,∞}`, as `|x|` on an interval shows.
+Let $`M` be a Hausdorff smooth manifold modelled on the closed upper half-plane, for instance a
+compact surface with boundary, let $`V \to M` be a smooth real vector bundle with finite-dimensional
+model fibre $`F`, and let $`A` be a finite bundle atlas (so $`M` is compact). This file shows that
+for $`1 \le p < \infty` and every order $`k` the sections smooth up to the boundary are dense in the
+Sobolev space $`W^{k,p}(V)`, the type {name}`TauCeti.BorderedSobolevSection` for $`A`, $`p` and
+$`k` ({forward}`TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection_comp_ofLE`), and hence
+so are the $`C^k` sections
+({forward}`TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection`). The exponent must be
+finite: smooth functions are not dense in $`W^{1,\infty}`, as $`|x|` on an interval shows.
 
-The argument localizes with a smooth partition of unity `χ` subordinate to the chart domains of
-`A`: every `w` is the finite sum of the products `χ i • w`
-(`TauCeti.BorderedSobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`), and `χ i • w`
-vanishes off the closed subset `tsupport (χ i)` of the domain of chart `i`. Such an element is the
-extension by zero of its chart-`i` components, and extension by zero is continuous
-(`TauCeti.BorderedSobolevSection.extendByZeroL`). The chart-`i` components vanish off a compact
-subset of the chart image, which may meet the real axis, so they are limits of restrictions of test
-functions on the whole plane
-(`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`). Multiplied by a smooth
-cutoff `ψ` equal to one on `tsupport (χ i)` and supported in the chart domain, these are the chart
-readings of sections smooth up to the boundary
-(`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection_coe`).
+The argument localizes with a smooth partition of unity $`\chi` subordinate to the chart domains of
+$`A`: every $`w` is the finite sum of the products $`\chi i \cdot w`
+({name}`TauCeti.BorderedSobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`), and
+$`\chi i \cdot w` vanishes off the closed subset $`\operatorname{tsupport}(\chi(i))` of the domain
+of chart $`i`. Such an element is the extension by zero of its chart-$`i` components, and extension
+by zero is continuous ({name}`TauCeti.BorderedSobolevSection.extendByZeroL`). The chart-$`i`
+components vanish off a compact subset of the chart image, which may meet the real axis, so they are
+limits of restrictions of test functions on the whole plane
+({name}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`). Multiplied by a
+smooth cutoff $`\psi` equal to one on $`\operatorname{tsupport}(\chi(i))` and supported in the chart
+domain, these are the chart readings of sections smooth up to the boundary
+({name}`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection_coe`).
 
 This is the analogue for bases with boundary of
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density`, following the proof of
-`TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`.
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density`, following the proof of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density")}`TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`.
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection_comp_ofLE`: the sections smooth up
-  to the boundary are dense in `W^{k,p}(V)` for `1 ≤ p < ∞`.
-* `TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection`: the `Cᵏ` sections are dense.
+* {forward}`TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection_comp_ofLE`: the sections
+  smooth up to the boundary are dense in $`W^{k,p}(V)` for $`1 \le p < \infty`.
+* {forward}`TauCeti.BorderedSobolevSection.denseRange_ofContMDiffSection`: the $`C^k` sections are
+  dense.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix B.1.
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix B.1.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -74,10 +79,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
   [IsManifold closedUpperHalfPlaneModel ∞ M]
   [ContMDiffVectorBundle ∞ F V closedUpperHalfPlaneModel]
 
-/-- An element of `W^{k,p}` of the upper half `U` of an open planar set `Ω`, vanishing off a
-compact subset of `Ω`, is a limit of restrictions of test functions on the whole plane. This is
-`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf` for an open set `U` equal
-to the upper half of `Ω`. -/
+/-- An element of $`W^{k,p}` of the upper half {lean}`U` of an open planar set {lean}`Ω`, vanishing
+off a compact subset of {lean}`Ω`, is a limit of restrictions of test functions on the whole plane.
+This is {name}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf` for an open
+set {lean}`U` equal to the upper half of {lean}`Ω`. -/
 private theorem mem_closure_range_restrictL_of_upperHalf_eq {Ω U : Opens ℂ}
     (hU : Ω.upperHalf = U) (hp : p ≠ ⊤) {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (u : Wkp volume U p k)
@@ -87,11 +92,12 @@ private theorem mem_closure_range_restrictL_of_upperHalf_eq {Ω U : Opens ℂ}
   subst hU
   exact Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf hp hK hKΩ k u hu
 
-/-- **A smooth section built from test functions in one chart.** Let `ψ` be smooth with
-`tsupport ψ` inside the domain of chart `i`, and let `φ j` be test functions on the plane. Then `ψ`
-times the section with chart-`i` coordinates `∑ j, φ j • finBasis ℝ F j` is a section smooth up to
-the boundary; its element of `W^{k,p}(V)` vanishes off `tsupport ψ`, and its chart-`i` components
-are the products of the `φ j` with `ψ` read in chart `i`. -/
+/-- *A smooth section built from test functions in one chart.* Let {lean}`ψ` be smooth with
+{lean}`tsupport ψ` inside the domain of chart {lean}`i`, and let $`\varphi j` be test functions on
+the plane. Then {lean}`ψ` times the section with chart-{lean}`i` coordinates
+$`\sum_j \varphi j \cdot \operatorname{finBasis}(\mathbb{R}, F, j)` is a section smooth up to the
+boundary; its element of $`W^{k,p}(V)` vanishes off {lean}`tsupport ψ`, and its chart-{lean}`i`
+components are the products of the $`\varphi j` with {lean}`ψ` read in chart {lean}`i`. -/
 private theorem exists_mem_range_value_ae {i : Fin A.n} {ψ : M → ℝ}
     (hψ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ ψ) (hψi : tsupport ψ ⊆ A.dom i)
     (φ : Fin (finrank ℝ F) → 𝓓((⊤ : Opens ℂ), ℝ)) :
@@ -122,8 +128,8 @@ private theorem exists_mem_range_value_ae {i : Fin A.n} {ψ : M → ℝ}
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, AddCommGroup (V x)]
   [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] [IsManifold closedUpperHalfPlaneModel ∞ M]
   [ContMDiffVectorBundle ∞ F V closedUpperHalfPlaneModel] in
-/-- A function on `A.halfImage i` vanishing almost everywhere at the points lying over the
-complement of `L` vanishes almost everywhere off the image of `L` in `ℂ`. -/
+/-- A function on {lean}`A.halfImage i` vanishing almost everywhere at the points lying over the
+complement of {lean}`L` vanishes almost everywhere off the image of {lean}`L` in $`\mathbb{C}`. -/
 private theorem ae_eq_zero_of_notMem_image {i : Fin A.n} {L : Set M} {g : ℂ → ℝ}
     (hg : ∀ᵐ z ∂volume.restrict (A.halfImage i : Set ℂ),
       (A.chart i).symm (closedUpperHalfPlaneModel.symm z) ∉ L → g z = 0) :
@@ -139,8 +145,8 @@ private theorem ae_eq_zero_of_notMem_image {i : Fin A.n} {L : Set M} {g : ℂ �
 
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V closedUpperHalfPlaneModel] in
-/-- Multiplication by the chart-`i` reading of a smooth function `ψ` equal to one on `L` fixes the
-chart-`i` functions vanishing off `L`. -/
+/-- Multiplication by the chart-{lean}`i` reading of a smooth function {lean}`ψ` equal to one on
+{lean}`L` fixes the chart-{lean}`i` functions vanishing off {lean}`L`. -/
 private theorem contDiffOnSMulL_eq_self {i : Fin A.n} {ψ : M → ℝ}
     (hψ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ ψ) {L : Set M} (hψL : ∀ x ∈ L, ψ x = 1)
     {g : Wkp volume (A.halfImage i) p k}
@@ -160,9 +166,10 @@ private theorem contDiffOnSMulL_eq_self {i : Fin A.n} {ψ : M → ℝ}
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [VectorBundle ℝ F V] [IsManifold closedUpperHalfPlaneModel ∞ M]
   [ContMDiffVectorBundle ∞ F V closedUpperHalfPlaneModel] in
-/-- A chart-`i` function vanishing almost everywhere at the points lying over the complement of a
-closed subset `L` of the domain of chart `i` is a limit of restrictions of test functions on the
-whole plane: it vanishes off the image of `L` in `ℂ`, a compact subset of `A.halfOpen i`. -/
+/-- A chart-{lean}`i` function vanishing almost everywhere at the points lying over the complement
+of a closed subset {lean}`L` of the domain of chart {lean}`i` is a limit of restrictions of test
+functions on the whole plane: it vanishes off the image of {lean}`L` in $`\mathbb{C}`, a compact
+subset of {lean}`A.halfOpen i`. -/
 private theorem mem_closure_range_restrictL_of_ae_eq_zero (hp : p ≠ ⊤) {i : Fin A.n} {L : Set M}
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) {g : Wkp volume (A.halfImage i) p k}
     (hg : ∀ᵐ z ∂volume.restrict (A.halfImage i : Set ℂ),
@@ -182,11 +189,12 @@ private theorem mem_closure_range_restrictL_of_ae_eq_zero (hp : p ≠ ⊤) {i : 
   exact mem_closure_range_restrictL_of_upperHalf_eq (A.upperHalf_halfOpen i) hp hK hKi g
     (ae_eq_zero_of_notMem_image hg)
 
-/-- **The localized density step.** An element vanishing off a closed subset `L` of the domain of
-chart `i` is a limit of elements given by sections smooth up to the boundary. Take a smooth cutoff
-`ψ` equal to one on `L` with support in the chart domain, approximate the chart-`i` components by
-test functions on the plane, and multiply them by `ψ`: these are the chart readings of smooth
-sections vanishing off `tsupport ψ`, and extension by zero is continuous. -/
+/-- *The localized density step.* An element vanishing off a closed subset {lean}`L` of the domain
+of chart {lean}`i` is a limit of elements given by sections smooth up to the boundary. Take a smooth
+cutoff $`\psi` equal to one on {lean}`L` with support in the chart domain, approximate the
+chart-{lean}`i` components by test functions on the plane, and multiply them by $`\psi`: these are
+the chart readings of smooth sections vanishing off $`\operatorname{tsupport}(\psi)`, and extension
+by zero is continuous. -/
 private theorem mem_closure_range_of_mem_aeZeroOff [T2Space M] (hp : p ≠ ⊤) {i : Fin A.n}
     {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i) {u : BorderedSobolevSection A p k}
     (hu : u ∈ aeZeroOff A p k L) :
@@ -242,8 +250,8 @@ private theorem mem_closure_range_of_mem_aeZeroOff [T2Space M] (hp : p ≠ ⊤) 
     (Eventually.of_forall fun m ↦ Submodule.le_topologicalClosure _ (ha m))
 
 variable (A p k) in
-/-- **Density of sections smooth up to the boundary.** For `1 ≤ p < ∞`, the elements of the
-bordered Sobolev space `W^{k,p}(V)` given by sections smooth up to the boundary are dense. -/
+/-- *Density of sections smooth up to the boundary.* For $`1 \le p < \infty`, the elements of the
+bordered Sobolev space $`W^{k,p}(V)` given by sections smooth up to the boundary are dense. -/
 theorem denseRange_ofContMDiffSection_comp_ofLE [T2Space M] (hp : p ≠ ⊤) :
     DenseRange ((ofContMDiffSection A p k).comp
       (ContMDiffSection.ofLE (I := closedUpperHalfPlaneModel) (F := F) (V := V)
@@ -259,8 +267,8 @@ theorem denseRange_ofContMDiffSection_comp_ofLE [T2Space M] (hp : p ≠ ⊤) :
     (isClosed_tsupport _) (hχ i) (contMDiffSMulL_mem_aeZeroOff _ w)
 
 variable (A p k) in
-/-- **Density of `Cᵏ` sections.** For `1 ≤ p < ∞`, the elements of the bordered Sobolev space
-`W^{k,p}(V)` given by `Cᵏ` sections are dense. -/
+/-- *Density of $`C^k` sections.* For $`1 \le p < \infty`, the elements of the bordered Sobolev
+space $`W^{k,p}(V)` given by $`C^k` sections are dense. -/
 theorem denseRange_ofContMDiffSection [T2Space M] (hp : p ≠ ⊤) :
     DenseRange (ofContMDiffSection A p k) :=
   (denseRange_ofContMDiffSection_comp_ofLE A p k hp).mono <| by

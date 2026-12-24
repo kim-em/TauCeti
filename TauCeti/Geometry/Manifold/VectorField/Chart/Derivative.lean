@@ -12,54 +12,58 @@ import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.CoordChange
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of a vector field in a chart
 
-Let `V` be a vector field on a manifold `M` modelled on `E`. Read in the extended chart `φ` at
-`x`, it becomes the coordinate field `mpullback 𝓘(𝕜, E) I φ.symm V : E → E`, which on a
-boundaryless manifold sends `φ p` to the image `dφ_p (V p)` of `V p` under the derivative of the
-chart (`VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`). The *chart derivative* of `V` at
-`x` (`TauCeti.vectorFieldChartDerivative`) is the Fréchet derivative of this coordinate field at
-`φ x`, an endomorphism of `E`.
+Let $`V` be a vector field on a manifold $`M` modelled on $`E`. Read in the extended chart
+$`\varphi` at $`x`, it becomes the coordinate field `mpullback 𝓘(𝕜, E) I φ.symm V : E → E`, which on
+a boundaryless manifold sends $`\varphi p` to the image `dφ_p (V p)` of `V p` under the derivative
+of the chart ({name}`VectorField.mpullback_extChartAt_symm_apply_eq_mfderiv`). The _chart
+derivative_ of $`V` at $`x` ({forward}`TauCeti.vectorFieldChartDerivative`) is the Fréchet
+derivative of this coordinate field at $`\varphi x`, an endomorphism of $`E`.
 
-The coordinate fields `U` and `W` of `V` in two charts `φ` and `ψ` are related by
-`W (ψ p) = T p (U (φ p))`, where `T p` is the derivative at `φ p` of the transition map
-`ψ ∘ φ.symm` (`TauCeti.mpullback_extChartAt_symm_apply_eq_tangentCoordChange`). Away from the zeros
-of `V` the derivatives of `U` and `W` are not conjugate, because the derivative of the right side
-also involves the variation of `T` applied to `U (φ p)`. At a zero of `V` that term vanishes, so
-the derivatives of `U` and `W` at the zero are conjugate by `T`
-(`TauCeti.fderiv_mpullback_extChartAt_symm_of_eq_zero`); only the continuity of `T`, that is `C¹`
-transition maps, is needed. In particular the determinant of the chart derivative at a zero, and
-hence over `ℝ` its sign, the local index of a nondegenerate zero in the Poincaré–Hopf theorem, does
-not depend on the chart (`TauCeti.det_fderiv_mpullback_extChartAt_symm_of_eq_zero`). These results
-assume the manifold boundaryless, so that coordinate fields are differentiable on a neighbourhood
-of the zero rather than only within the range of the model.
+The coordinate fields $`U` and $`W` of $`V` in two charts $`\varphi` and $`\psi` are related by
+`W (ψ p) = T p (U (φ p))`, where `T p` is the derivative at $`\varphi p` of the transition map
+`ψ ∘ φ.symm` ({forward}`TauCeti.mpullback_extChartAt_symm_apply_eq_tangentCoordChange`). Away from
+the zeros of $`V` the derivatives of $`U` and $`W` are not conjugate, because the derivative of the
+right side also involves the variation of $`T` applied to `U (φ p)`. At a zero of $`V` that term
+vanishes, so the derivatives of $`U` and $`W` at the zero are conjugate by $`T`
+({forward}`TauCeti.fderiv_mpullback_extChartAt_symm_of_eq_zero`); only the continuity of $`T`, that
+is $`C^1` transition maps, is needed. In particular the determinant of the chart derivative at a
+zero, and hence over $`\mathbb{R}` its sign, the local index of a nondegenerate zero in the
+Poincaré–Hopf theorem, does not depend on the chart
+({forward}`TauCeti.det_fderiv_mpullback_extChartAt_symm_of_eq_zero`). These results assume the
+manifold boundaryless, so that coordinate fields are differentiable on a neighbourhood of the zero
+rather than only within the range of the model.
 
 On a model space, with its trivial chart, the chart derivative is the Fréchet derivative of the
-field (`TauCeti.vectorFieldChartDerivative_modelSpace`). For instance, on `ℝ` the fields `x ↦ x`
-and `x ↦ -x` have chart derivatives `1` and `-1` at their zero, while `x ↦ x²` has chart
-derivative `0`, so its isolated zero is degenerate.
+field ({forward}`TauCeti.vectorFieldChartDerivative_modelSpace`). For instance, on $`\mathbb{R}` the
+fields $`x \mapsto x` and $`x \mapsto -x` have chart derivatives $`1` and $`-1` at their zero, while
+$`x \mapsto x^2` has chart derivative $`0`, so its isolated zero is degenerate.
 
 ## Main definitions
 
-* `TauCeti.vectorFieldChartDerivative I V x`: the derivative at the chart image of `x` of the
-  coordinate field of `V` in the extended chart at `x`.
+* `TauCeti.vectorFieldChartDerivative I V x`: the derivative at the chart image of $`x` of the
+  coordinate field of $`V` in the extended chart at $`x`.
 
 ## Main results
 
-* `TauCeti.mpullback_extChartAt_symm_apply_eq_tangentCoordChange`: the coordinate fields in two
-  charts are related by the derivative of the transition map.
-* `TauCeti.hasFDerivAt_mpullback_extChartAt_symm_of_eq_zero`,
-  `TauCeti.fderiv_mpullback_extChartAt_symm_of_eq_zero`: at a zero of `V`, the derivative of the
-  coordinate field in another chart is the chart derivative conjugated by the derivative of the
-  transition map.
-* `TauCeti.det_fderiv_mpullback_extChartAt_symm_of_eq_zero`: at a zero of `V`, the determinant of
-  the derivative of the coordinate field does not depend on the chart.
+* {forward}`TauCeti.mpullback_extChartAt_symm_apply_eq_tangentCoordChange`: the coordinate fields in
+  two charts are related by the derivative of the transition map.
+* {forward}`TauCeti.hasFDerivAt_mpullback_extChartAt_symm_of_eq_zero`,
+  {forward}`TauCeti.fderiv_mpullback_extChartAt_symm_of_eq_zero`: at a zero of $`V`, the derivative
+  of the coordinate field in another chart is the chart derivative conjugated by the derivative of
+  the transition map.
+* {forward}`TauCeti.det_fderiv_mpullback_extChartAt_symm_of_eq_zero`: at a zero of $`V`, the
+  determinant of the derivative of the coordinate field does not depend on the chart.
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the index of a zero of a vector field and its independence of the chart).
 -/
 
@@ -74,16 +78,16 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (I) in
-/-- The **chart derivative** of a vector field `V` at `x`: the Fréchet derivative, at the chart
-image of `x`, of the coordinate field of `V` in the extended chart at `x`. At a zero of a field
-differentiable there, on a boundaryless `C¹` manifold, its determinant does not depend on the
-chart (`TauCeti.det_fderiv_mpullback_extChartAt_symm_of_eq_zero`). -/
+/-- The *chart derivative* of a vector field {lean}`V` at {lean}`x`: the Fréchet derivative, at the
+chart image of {lean}`x`, of the coordinate field of {lean}`V` in the extended chart at {lean}`x`.
+At a zero of a field differentiable there, on a boundaryless $`C^1` manifold, its determinant does
+not depend on the chart ({forward}`TauCeti.det_fderiv_mpullback_extChartAt_symm_of_eq_zero`). -/
 noncomputable def vectorFieldChartDerivative (V : (x : M) → TangentSpace I x) (x : M) :
     E →ₗ[𝕜] E :=
   (fderiv 𝕜 (mpullback 𝓘(𝕜, E) I (extChartAt I x).symm V) (extChartAt I x x)).toLinearMap
 
-/-- The chart derivative of `V` at `x` is the derivative of its coordinate field in the extended
-chart at `x`. -/
+/-- The chart derivative of {lean}`V` at {lean}`x` is the derivative of its coordinate field in the
+extended chart at {lean}`x`. -/
 theorem vectorFieldChartDerivative_def (V : (x : M) → TangentSpace I x) (x : M) :
     vectorFieldChartDerivative I V x =
       (fderiv 𝕜 (mpullback 𝓘(𝕜, E) I (extChartAt I x).symm V) (extChartAt I x x)).toLinearMap :=
@@ -101,9 +105,9 @@ section Boundaryless
 
 variable [IsManifold I 1 M] [I.Boundaryless]
 
-/-- **The transformation law of coordinate fields.** On the overlap of the extended charts at `x₁`
-and `x₂`, the coordinate field of `V` in the chart at `x₂` is the coordinate field in the chart at
-`x₁` transported by the derivative of the transition map. -/
+/-- *The transformation law of coordinate fields.* On the overlap of the extended charts at
+{lean}`x₁` and {lean}`x₂`, the coordinate field of {lean}`V` in the chart at {lean}`x₂` is the
+coordinate field in the chart at {lean}`x₁` transported by the derivative of the transition map. -/
 theorem mpullback_extChartAt_symm_apply_eq_tangentCoordChange (V : (x : M) → TangentSpace I x)
     {x₁ x₂ p : M} (h₁ : p ∈ (extChartAt I x₁).source) (h₂ : p ∈ (extChartAt I x₂).source) :
     mpullback 𝓘(𝕜, E) I (extChartAt I x₂).symm V (extChartAt I x₂ p) =
@@ -119,10 +123,10 @@ theorem mpullback_extChartAt_symm_apply_eq_tangentCoordChange (V : (x : M) → T
 
 variable {V : (x : M) → TangentSpace I x} {x x' : M}
 
-/-- **Chart change at a zero of a vector field.** Let `V` be differentiable at a zero `x`, and let
-`ψ` be the extended chart at `x'`, whose source contains `x`. Then the coordinate field of `V` in
-`ψ` has, at `ψ x`, the derivative of the coordinate field in the chart at `x` conjugated by the
-derivative of the transition map. -/
+/-- *Chart change at a zero of a vector field.* Let {lean}`V` be differentiable at a zero {lean}`x`,
+and let $`\psi` be the extended chart at {lean}`x'`, whose source contains {lean}`x`. Then the
+coordinate field of {lean}`V` in $`\psi` has, at $`\psi x`, the derivative of the coordinate field
+in the chart at {lean}`x` conjugated by the derivative of the transition map. -/
 theorem hasFDerivAt_mpullback_extChartAt_symm_of_eq_zero
     (hV : MDifferentiableAt I I.tangent (fun y ↦ (V y : TangentBundle I M)) x) (hV₀ : V x = 0)
     (hx : x ∈ (extChartAt I x').source) :
@@ -178,10 +182,10 @@ theorem hasFDerivAt_mpullback_extChartAt_symm_of_eq_zero
     mpullback_extChartAt_symm_apply_eq_tangentCoordChange V hp hp']
   simp only [fderiv_extChartAt_comp_extChartAt_symm x x' p]
 
-/-- **Chart change at a zero of a vector field.** At a zero `x` of a vector field `V`
-differentiable at `x`, the derivative of the coordinate field of `V` in the extended chart at `x'`
-is the derivative of the coordinate field in the chart at `x` conjugated by the derivative of the
-transition map. -/
+/-- *Chart change at a zero of a vector field.* At a zero {lean}`x` of a vector field {lean}`V`
+differentiable at {lean}`x`, the derivative of the coordinate field of {lean}`V` in the extended
+chart at {lean}`x'` is the derivative of the coordinate field in the chart at {lean}`x` conjugated
+by the derivative of the transition map. -/
 theorem fderiv_mpullback_extChartAt_symm_of_eq_zero
     (hV : MDifferentiableAt I I.tangent (fun y ↦ (V y : TangentBundle I M)) x) (hV₀ : V x = 0)
     (hx : x ∈ (extChartAt I x').source) :
@@ -191,10 +195,11 @@ theorem fderiv_mpullback_extChartAt_symm_of_eq_zero
           tangentCoordChange I x' x x :=
   (hasFDerivAt_mpullback_extChartAt_symm_of_eq_zero hV hV₀ hx).fderiv
 
-/-- **The determinant of the chart derivative at a zero is intrinsic.** At a zero `x` of a vector
-field `V` differentiable at `x`, the derivative of the coordinate field of `V` in any extended chart
-whose source contains `x` has the same determinant as the chart derivative of `V` at `x`. Over `ℝ`,
-the sign of this determinant is the index of a nondegenerate zero. -/
+/-- *The determinant of the chart derivative at a zero is intrinsic.* At a zero {lean}`x` of a
+vector field {lean}`V` differentiable at {lean}`x`, the derivative of the coordinate field of
+{lean}`V` in any extended chart whose source contains {lean}`x` has the same determinant as the
+chart derivative of {lean}`V` at {lean}`x`. Over $`\mathbb{R}`, the sign of this determinant is the
+index of a nondegenerate zero. -/
 theorem det_fderiv_mpullback_extChartAt_symm_of_eq_zero
     (hV : MDifferentiableAt I I.tangent (fun y ↦ (V y : TangentBundle I M)) x) (hV₀ : V x = 0)
     (hx : x ∈ (extChartAt I x').source) :

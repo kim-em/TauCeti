@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact frame seminorms generate the frame topology
 
-For a frame system `e` with open frame domains `U`, `ContMDiffSection.frameSeminormFamily` is
-the family of all compact chart derivative seminorms of the frame coefficients of a section,
-indexed by a frame, a chart centre in its domain, an admissible derivative order and a compact
-coordinate set. It generates `ContMDiffSection.frameTopology`
-(`ContMDiffSection.withSeminorms_frameSeminormFamily`), with no countability or local
-compactness assumption, so Mathlib's `WithSeminorms` API applies to the frame topology.
+For a frame system $`e` with open frame domains $`U`,
+{forward}`ContMDiffSection.frameSeminormFamily` is the family of all compact chart derivative
+seminorms of the frame coefficients of a section, indexed by a frame, a chart centre in its domain,
+an admissible derivative order and a compact coordinate set. It generates
+{name}`ContMDiffSection.frameTopology`
+({forward}`ContMDiffSection.withSeminorms_frameSeminormFamily`), with no countability or local
+compactness assumption, so Mathlib's {name}`WithSeminorms` API applies to the frame topology.
 -/
 
 public section

@@ -16,95 +16,108 @@ import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Complex
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Sobolev.Pairing
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing Sobolev sections of a bundle on a compact manifold with smooth sections
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `E → M` a smooth complex vector bundle of finite
-rank, whose fibres carry smooth real inner products. Read sections of `E` through finitely many
-cutoffs `ψᵢ` in charts `eᵢ` whose readings `ψᵢ ∘ eᵢ` on `M` add up to `1`, trivializations `tᵢ`
-of `E`, smooth functions `ρᵢ` supported in their base sets and equal to `1` on `eᵢ⁻¹(supp ψᵢ)`,
-and a basis `(b_k)` of the model fibre, and let `H^s(M; E)` be the Sobolev space of real order `s`
-of these data (`TauCeti.sectionChartSobolevSpace`), the closure of the chart readings of the smooth
-sections. Let `μ` be a finite measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`E \to M` a smooth complex vector
+bundle of finite rank, whose fibres carry smooth real inner products. Read sections of $`E` through
+finitely many cutoffs $`\psi_i` in charts $`e_i` whose readings $`\psi_i \circ e_i` on $`M` add up
+to $`1`, trivializations $`t_i` of $`E`, smooth functions $`\rho_i` supported in their base sets and
+equal to $`1` on $`e_i^{-1}(\operatorname{supp}(\psi_i))`, and a basis $`(b_k)` of the model fibre,
+and let $`H^s(M; E)` be the Sobolev space of real order $`s` of these data
+({name}`TauCeti.sectionChartSobolevSpace`), the closure of the chart readings of the smooth
+sections. Let $`\mu` be a finite measure on $`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume.
 
-For a smooth section `v` of `E`, the `L²` pairing `u ↦ ∫ ⟪v, u⟫_ℂ dμ` on smooth sections, for the
-complex pairing `⟪v, u⟫_ℂ = ⟪v, u⟫ - i ⟪v, i u⟫` of the fibres
-(`ContMDiffSection.complexInnerSection`), is bounded in the norm of `H^s(M; E)` **for every real
-order `s`**, negative orders included
-(`TauCeti.exists_norm_integral_complexInnerSection_le_norm_sectionChartReading`). So it extends to a
-continuous linear functional on `H^s(M; E)` (`TauCeti.sectionChartSobolevPairing`). Indeed,
-`u = ∑ᵢ (ψᵢ ∘ eᵢ) u`, and over the support of `ψᵢ ∘ eᵢ`, where `ρᵢ = 1`, the section `u` is
-`∑ₖ ρᵢ b_k*(tᵢ u) · ρᵢ tᵢ⁻¹ b_k`
-(`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`). So `∫ ⟪v, u⟫_ℂ dμ`
-is a finite sum of the scalar pairings of the smooth functions `⟪v, ρᵢ tᵢ⁻¹ b_k⟫_ℂ` with
-`(ψᵢ ∘ eᵢ) ρᵢ b_k*(tᵢ u)`, and in the chart `eᵢ` such a pairing is bounded by the `H^s(ℝⁿ)` norm
-of the reading `ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)`
-(`TauCeti.exists_norm_integral_inner_mul_cutoffPullback_le`), which is a component of the chart
-readings of `u`.
+For a smooth section $`v` of $`E`, the $`L^2` pairing
+$`u \mapsto \int \langle v, u\rangle_{\mathbb{C}} \, d\mu` on smooth sections, for the complex
+pairing $`\langle v, u\rangle_{\mathbb{C}} = \langle v, u\rangle - i \langle v, i u\rangle` of the
+fibres ({name}`ContMDiffSection.complexInnerSection`), is bounded in the norm of $`H^s(M; E)` *for
+every real order $`s`*, negative orders included
+({forward}`TauCeti.exists_norm_integral_complexInnerSection_le_norm_sectionChartReading`). So it
+extends to a continuous linear functional on $`H^s(M; E)`
+({forward}`TauCeti.sectionChartSobolevPairing`). Indeed, $`u = \sum_i (\psi_i \circ e_i) u`, and
+over the support of $`\psi_i \circ e_i`, where $`\rho_i = 1`, the section $`u` is
+$`\sum_k \rho_i b_k^*(t_i(u)) \cdot \rho_i t_i^{-1}(b_k)`
+({name}`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`). So
+$`\int \langle v, u\rangle_{\mathbb{C}} \, d\mu` is a finite sum of the scalar pairings of the
+smooth functions $`\langle v, \rho_i t_i^{-1}(b_k)\rangle_{\mathbb{C}}` with
+$`(\psi_i \circ e_i)(\rho_i, b_k)\cdot(t_i(u))`, and in the chart $`e_i` such a pairing is bounded
+by the $`H^s(\mathbb{R}^n)` norm of the reading
+$`\psi_i \cdot (\rho_i(b_k)\cdot(t_i(u)) \circ e_i^{-1})`
+({name}`TauCeti.exists_norm_integral_inner_mul_cutoffPullback_le`), which is a component of the
+chart readings of $`u`.
 
-These functionals are the compatibility conditions of an equation `P u = f` between bundles on the
-whole Sobolev scale. If `Q : Γ(F) → Γ(E)` is a formal adjoint of an operator `P : Γ(E) → Γ(F)`
-(`LinearMap.IsFormalAdjoint`) and `L : H^s(M; E) → H^t(M; F)` is a continuous extension of `P`, then
-pairing with `w` after `L` is pairing with `Q w`
-(`TauCeti.sectionChartSobolevPairing_comp_of_isFormalAdjoint`). In particular every `f` in the
-range of `L` satisfies `⟨w, f⟩ = 0` for each smooth solution `w` of `Q w = 0`
-(`TauCeti.sectionChartSobolevPairing_apply_eq_zero_of_mem_range`), also when `t` is negative and
-`f` is not a section.
+These functionals are the compatibility conditions of an equation $`P(u) = f` between bundles on the
+whole Sobolev scale. If $`Q : \Gamma(F) \to \Gamma(E)` is a formal adjoint of an operator
+$`P : \Gamma(E) \to \Gamma(F)` ({name}`LinearMap.IsFormalAdjoint`) and
+$`L : H^s(M; E) \to H^t(M; F)` is a continuous extension of $`P`, then pairing with $`w` after $`L`
+is pairing with $`Q(w)` ({forward}`TauCeti.sectionChartSobolevPairing_comp_of_isFormalAdjoint`). In
+particular every $`f` in the range of $`L` satisfies $`\langle w, f\rangle = 0` for each smooth
+solution $`w` of $`Q(w) = 0`
+({forward}`TauCeti.sectionChartSobolevPairing_apply_eq_zero_of_mem_range`), also when $`t` is
+negative and $`f` is not a section.
 
-The pairings with smooth sections determine the elements of `H^s(M; E)`
-(`TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`). For the component of index `(i, k)` of
-`x ∈ H^s(M; E)` and a Schwartz function `c`, the `L²` pairing of `c` with that component is, on
-smooth sections, `∫ ⟪g, ρᵢ b_k*(tᵢ u)⟫ dμ` for a smooth function `g` on `M`
-(`TauCeti.exists_integral_inner_eq_integral_inner_cutoffPushforwardSchwartz`). The complex-linear
-functional `y ↦ conj (g x) ρᵢ(x) b_k*(tᵢ y)` on the fibre `E_x` is determined by its real part,
-which is a real inner product `⟪w x, y⟫` for the smooth section `w = ∑ₗ aₗ sₗ` built from a finite
-Parseval frame `(sₗ)` of `E` (`IsCompact.exists_sum_inner_smul_apply_eq`). So it is the pairing of
-`x` with `w`, and these `L²` pairings with Schwartz functions separate the points of `H^s(ℝⁿ)`
-(`BesselPotentialSpace.eq_zero_of_forall_inner_toLp_eq_zero`). This needs no compatibility of the
-inner products with multiplication by `i`; that compatibility, which makes `⟪v, u⟫_ℂ` a Hermitian
-metric, is only used for the conjugate-linearity of the pairing in `v`
-(`TauCeti.sectionChartSobolevPairing_smul`).
+The pairings with smooth sections determine the elements of $`H^s(M; E)`
+({forward}`TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`). For the component of index
+$`(i, k)` of $`x \in H^s(M; E)` and a Schwartz function $`c`, the $`L^2` pairing of $`c` with that
+component is, on smooth sections, $`\int \langle g, \rho_i b_k^*(t_i(u))\rangle \, d\mu` for a
+smooth function $`g` on $`M`
+({name}`TauCeti.exists_integral_inner_eq_integral_inner_cutoffPushforwardSchwartz`). The
+complex-linear functional $`y \mapsto \overline{g(x)} \, \rho_i(x) \, b_k^*(t_i(y))` on the fibre
+$`E_x` is determined by its real part, which is a real inner product $`\langle w(x), y\rangle` for
+the smooth section $`w = \sum_l a_l s_l` built from a finite Parseval frame $`(s_l)` of $`E`
+({name}`IsCompact.exists_sum_inner_smul_apply_eq`). So it is the pairing of $`x` with $`w`, and
+these $`L^2` pairings with Schwartz functions separate the points of $`H^s(\mathbb{R}^n)`
+({name}`BesselPotentialSpace.eq_zero_of_forall_inner_toLp_eq_zero`). This needs no compatibility of
+the inner products with multiplication by $`i`; that compatibility, which makes
+$`\langle v, u\rangle_{\mathbb{C}}` a Hermitian metric, is only used for the conjugate-linearity of
+the pairing in $`v` ({forward}`TauCeti.sectionChartSobolevPairing_smul`).
 
-This is the bundle form of the pairing `TauCeti.chartSobolevPairing` of the Sobolev spaces of
+This is the bundle form of the pairing {name}`TauCeti.chartSobolevPairing` of the Sobolev spaces of
 functions.
 
 ## Main definitions
 
-* `TauCeti.sectionChartSobolevPairing μ he ψ t ρ hρ b v s`: the continuous linear functional on
-  `H^s(M; E)` extending `u ↦ ∫ ⟪v, u⟫_ℂ dμ`.
-* `TauCeti.sectionChartSobolevPairingₛₗ`: the pairing `v ↦ ⟨v, ·⟩`, bundled as a conjugate-linear
-  map into the continuous linear functionals on `H^s(M; E)`, for Hermitian fibres.
+* {forward}`TauCeti.sectionChartSobolevPairing` μ he ψ t ρ hρ b v s: the continuous linear
+  functional on $`H^s(M; E)` extending $`u \mapsto \int \langle v, u\rangle_{\mathbb{C}} \, d\mu`.
+* {forward}`TauCeti.sectionChartSobolevPairingₛₗ`: the pairing $`v \mapsto \langle v, \cdot\rangle`,
+  bundled as a conjugate-linear map into the continuous linear functionals on $`H^s(M; E)`, for
+  Hermitian fibres.
 
 ## Main results
 
-* `TauCeti.exists_norm_integral_complexInnerSection_le_norm_sectionChartReading`:
-  `|∫ ⟪v, u⟫_ℂ dμ| ≤ C ‖u‖_{H^s(M; E)}`.
-* `TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace`: on smooth sections the pairing is
-  `∫ ⟪v, u⟫_ℂ dμ`.
-* `TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace_eq_integral_inner`: for Hermitian
-  fibres, this is the integral `∫ ⟪v, u⟫_ℂ dμ` of the Hermitian inner products.
-* `TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace_self_eq_zero_iff`: the pairing of
-  a smooth section with itself vanishes only for the zero section.
-* `TauCeti.sectionChartSobolevPairing_comp_sectionChartSobolevInclusion`: the pairings of the
-  different orders agree along the inclusions `H^s(M; E) ⊆ H^r(M; E)`.
-* `TauCeti.sectionChartSobolevPairing_apply_eq_inner_sectionChartSobolevSpaceZeroEquivLpSection`:
-  for Hermitian fibres, the pairing of order `0` is the `L²(E, μ)` inner product, through
-  `H⁰(M; E) ≃ L²(E, μ)`.
-* `TauCeti.sectionChartSobolevPairing_comp_of_isFormalAdjoint`: transposition of an operator with a
-  formal adjoint.
-* `TauCeti.sectionChartSobolevPairing_apply_eq_zero_of_mem_range`: the range of an extension of `P`
-  is annihilated by the pairings with the kernel of the formal adjoint.
-* `TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`: an element of `H^s(M; E)` is determined by
-  its pairings with smooth sections.
+* {forward}`TauCeti.exists_norm_integral_complexInnerSection_le_norm_sectionChartReading`:
+  $`\left|\int \langle v, u\rangle_{\mathbb{C}} \, d\mu\right| \le C \|u\|_{H^s(M; E)}`.
+* {forward}`TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace`: on smooth sections the
+  pairing is $`\int \langle v, u\rangle_{\mathbb{C}} \, d\mu`.
+* {forward}`TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace_eq_integral_inner`: for
+  Hermitian fibres, this is the integral $`\int \langle v, u\rangle_{\mathbb{C}} \, d\mu` of the
+  Hermitian inner products.
+* {forward}`TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace_self_eq_zero_iff`: the
+  pairing of a smooth section with itself vanishes only for the zero section.
+* {forward}`TauCeti.sectionChartSobolevPairing_comp_sectionChartSobolevInclusion`: the pairings of
+  the different orders agree along the inclusions $`H^s(M; E) \subseteq H^r(M; E)`.
+* {forward}`TauCeti.sectionChartSobolevPairing_apply_eq_inner_sectionChartSobolevSpaceZeroEquivLpSection`:
+  for Hermitian fibres, the pairing of order $`0` is the $`L^2(E, \mu)` inner product, through
+  $`H^0(M; E) \simeq L^2(E, \mu)`.
+* {forward}`TauCeti.sectionChartSobolevPairing_comp_of_isFormalAdjoint`: transposition of an
+  operator with a formal adjoint.
+* {forward}`TauCeti.sectionChartSobolevPairing_apply_eq_zero_of_mem_range`: the range of an
+  extension of $`P` is annihilated by the pairings with the kernel of the formal adjoint.
+* {forward}`TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`: an element of $`H^s(M; E)` is
+  determined by its pairings with smooth sections.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
-  (Sobolev spaces of sections of vector bundles on compact manifolds and the pairing of `H^s` with
-  `H^{-s}`).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
+  (Sobolev spaces of sections of vector bundles on compact manifolds and the pairing of $`H^s` with
+  $`H^{-s}`).
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §6, pp. 517–519 (the cokernel of an elliptic operator through its formal adjoint).
 -/
 
@@ -141,9 +154,11 @@ section Bound
 variable [BorelSpace M] [IsFiniteMeasure μ]
 
 omit [MeasurableSpace M] [BorelSpace M] in
-/-- **The complex pairing in charts and frames.** If the readings `Ψᵢ = ψᵢ ∘ eᵢ` of the cutoffs add
-up to `1` and `ρᵢ = 1` on the support of `Ψᵢ`, then `⟪v, u⟫_ℂ` is the sum over `i` and `k` of
-`⟪v, ρᵢ tᵢ⁻¹ b_k⟫_ℂ Ψᵢ ρᵢ b_k*(tᵢ u)`, written as scalar pairings. -/
+/-- *The complex pairing in charts and frames.* If the readings $`\Psi_i = \psi_i \circ e_i` of the
+cutoffs add up to $`1` and $`\rho_i = 1` on the support of $`\Psi_i`, then
+$`\langle v, u\rangle_{\mathbb{C}}` is the sum over $`i` and $`k` of
+$`\langle v, \rho_i t_i^{-1}(b_k)\rangle_{\mathbb{C}} \, \Psi_i \, \rho_i \, b_k^*(t_i(u))`, written
+as scalar pairings. -/
 private theorem complexInnerSection_apply_eq_sum
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
@@ -176,12 +191,14 @@ private theorem complexInnerSection_apply_eq_sum
   simp only [LinearMap.mulLeft_apply, ContMDiffMap.coe_mul, Pi.mul_apply,
     ContMDiffMap.ofReal_apply, RCLike.star_def, Complex.conj_conj]
 
-/-- **The `L²` pairing is bounded in every Sobolev norm.** On a compact manifold read through
-cutoffs `ψᵢ` in charts `eᵢ` whose readings on `M` add up to `1`, with trivializations `tᵢ` of `E`
-and functions `ρᵢ` supported in their base sets and equal to `1` on `eᵢ⁻¹(supp ψᵢ)`, let `μ` be a
-finite measure with a smooth positive density, and `v` a smooth section of `E`. For every real `s`,
-negative orders included, `|∫ ⟪v, u⟫_ℂ dμ| ≤ C ‖u‖_{H^s(M; E)}` for all smooth sections `u`, the
-norm being that of the chart readings of `u` in `⨁ᵢₖ H^s(ℝⁿ)`. -/
+/-- *The $`L^2` pairing is bounded in every Sobolev norm.* On a compact manifold read through
+cutoffs $`\psi_i` in charts $`e_i` whose readings on {lean}`M` add up to $`1`, with trivializations
+$`t_i` of {lean}`E` and functions $`\rho_i` supported in their base sets and equal to $`1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))`, let {lean}`μ` be a finite measure with a smooth positive
+density, and {lean}`v` a smooth section of {lean}`E`. For every real {lean}`s`, negative orders
+included, $`\left|\int \langle v, u\rangle_{\mathbb{C}} \, d\mu\right| \le C \|u\|_{H^s(M; E)}` for
+all smooth sections $`u`, the norm being that of the chart readings of $`u` in
+$`\bigoplus_{i,k} H^s(\mathbb{R}^n)`. -/
 theorem exists_norm_integral_complexInnerSection_le_norm_sectionChartReading
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -215,11 +232,14 @@ end Bound
 /-! ### Complex-linear functionals on the fibres -/
 
 omit [T2Space M] [MeasurableSpace M] [Fintype ι] [Fintype κ] in
-/-- **Complex-linear functionals on the fibres as pairings.** Let `g` be a smooth function on `M`
-and `(σₗ)` real Parseval frame sections of `E`, with `y = ∑ₗ ⟪σₗ x, y⟫ σₗ x` on every fibre. The
-complex pairing with the smooth section `w = ∑ₗ Re (conj g · ρᵢ b_k*(tᵢ σₗ)) σₗ` is the
-complex-linear functional `y ↦ conj (g x) ρᵢ(x) b_k*(tᵢ y)` on every fibre: its real part
-`⟪w x, ·⟫` is the real part of that functional, which determines it. -/
+/-- *Complex-linear functionals on the fibres as pairings.* Let {lean}`g` be a smooth function on
+{lean}`M` and $`(\sigma_l)` real Parseval frame sections of {lean}`E`, with
+$`y = \sum_l \langle \sigma_l(x), y\rangle \sigma_l(x)` on every fibre. The complex pairing with the
+smooth section
+$`w = \sum_l \operatorname{Re}(\overline{g} \cdot \rho_i b_k^*(t_i(\sigma_l))) \sigma_l` is the
+complex-linear functional $`y \mapsto \overline{g(x)} \, \rho_i(x) \, b_k^*(t_i(y))` on every fibre:
+its real part $`\langle w(x), \cdot\rangle` is the real part of that functional, which determines
+it. -/
 private theorem exists_complexInnerSection_eq (i : ι) (k : κ) {N : ℕ}
     {σ : Fin N → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hσ : ∀ x (y : E x), ∑ l, ⟪σ l x, y⟫ • σ l x = y)
@@ -255,8 +275,8 @@ private theorem exists_complexInnerSection_eq (i : ι) (k : κ) {N : ℕ}
 variable [BorelSpace M] [CompactSpace M] [IsFiniteMeasure μ]
 
 variable (μ) in
-/-- The `L²` pairing `u ↦ ∫ ⟪v, u⟫_ℂ dμ` with a smooth section `v`, on the smooth sections of a
-bundle over a compact manifold. -/
+/-- The $`L^2` pairing $`u \mapsto \int \langle v, u\rangle_{\mathbb{C}} \, d\mu` with a smooth
+section {lean}`v`, on the smooth sections of a bundle over a compact manifold. -/
 private def integralComplexInner (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] ℂ where
   toFun u := ∫ x, complexInnerSection v u x ∂μ
@@ -274,13 +294,15 @@ private theorem integralComplexInner_apply (v u : Cₛ^∞⟮𝓘(ℝ, Coordinat
   rfl
 
 variable (μ) in
-/-- **The pairing of `H^s(M; E)` with a smooth section.** The continuous linear functional on the
-Sobolev space `H^s(M; E)` of the charts `eᵢ`, cutoffs `ψᵢ`, trivializations `tᵢ`, functions `ρᵢ`
-and basis `(b_k)` extending the `L²` pairing `u ↦ ∫ ⟪v, u⟫_ℂ dμ` with the smooth section `v`, by
-continuity from the dense smooth sections (`LinearMap.extendOfNorm`). It extends the pairing when
-the readings `ψᵢ ∘ eᵢ` add up to `1`, each `ρᵢ` is `1` on `eᵢ⁻¹(supp ψᵢ)` and `μ` has a smooth
-positive density (`TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace`), for every real
-order `s`. -/
+/-- *The pairing of $`H^s(M; E)` with a smooth section.* The continuous linear functional on the
+Sobolev space $`H^s(M; E)` of the charts $`e_i`, cutoffs $`\psi_i`, trivializations $`t_i`,
+functions $`\rho_i` and basis $`(b_k)` extending the $`L^2` pairing
+$`u \mapsto \int \langle v, u\rangle_{\mathbb{C}} \, d\mu` with the smooth section {lean}`v`, by
+continuity from the dense smooth sections ({name}`LinearMap.extendOfNorm`). It extends the pairing
+when the readings $`\psi_i \circ e_i` add up to $`1`, each $`\rho_i` is $`1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))` and {lean}`μ` has a smooth positive density
+({forward}`TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace`), for every real order
+{lean}`s`. -/
 def sectionChartSobolevPairing (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (s : ℝ) :
     sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℂ] ℂ :=
   (integralComplexInner μ v).extendOfNorm (toSectionChartSobolevSpace he ψ t ρ hρ b s)
@@ -304,8 +326,8 @@ variable (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
 
 include hμ hψ hρψ
 
-/-- On a smooth section `u`, the pairing of `H^s(M; E)` with the smooth section `v` is the `L²`
-pairing `∫ ⟪v, u⟫_ℂ dμ`. -/
+/-- On a smooth section {lean}`u`, the pairing of $`H^s(M; E)` with the smooth section {lean}`v` is
+the $`L^2` pairing $`\int \langle v, u\rangle_{\mathbb{C}} \, d\mu`. -/
 @[simp]
 theorem sectionChartSobolevPairing_toSectionChartSobolevSpace
     (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (s : ℝ) (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -319,8 +341,9 @@ theorem sectionChartSobolevPairing_toSectionChartSobolevSpace
         rw [integralComplexInner_apply, LinearMap.norm_toRangeClosure]
         exact hC u⟩) u
 
-/-- **Uniqueness of the pairing.** A continuous linear functional on `H^s(M; E)` that is the `L²`
-pairing `∫ ⟪v, u⟫_ℂ dμ` on smooth sections `u` is the pairing with `v`. -/
+/-- *Uniqueness of the pairing.* A continuous linear functional on $`H^s(M; E)` that is the $`L^2`
+pairing $`\int \langle v, u\rangle_{\mathbb{C}} \, d\mu` on smooth sections $`u` is the pairing with
+{lean}`v`. -/
 theorem sectionChartSobolevPairing_eq {v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯} {s : ℝ}
     (L : sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℂ] ℂ)
     (hL : ∀ u, L (toSectionChartSobolevSpace he ψ t ρ hρ b s u) =
@@ -347,8 +370,8 @@ theorem sectionChartSobolevPairing_add (v w : Cₛ^∞⟮𝓘(ℝ, CoordinateSpa
     push_cast
     ring
 
-/-- **The pairings of different orders agree.** For `r ≤ s`, pairing an element of `H^s(M; E)` with
-a smooth section is pairing its image under the inclusion `H^s(M; E) ⊆ H^r(M; E)`. -/
+/-- *The pairings of different orders agree.* For $`r \le s`, pairing an element of $`H^s(M; E)`
+with a smooth section is pairing its image under the inclusion $`H^s(M; E) \subseteq H^r(M; E)`. -/
 theorem sectionChartSobolevPairing_comp_sectionChartSobolevInclusion
     (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) {r s : ℝ} (h : r ≤ s) :
     (sectionChartSobolevPairing μ he ψ t ρ hρ b v r).comp
@@ -358,9 +381,9 @@ theorem sectionChartSobolevPairing_comp_sectionChartSobolevInclusion
     rw [ContinuousLinearMap.comp_apply, LinearMap.rangeClosureMap_toRangeClosure,
       sectionChartSobolevPairing_toSectionChartSobolevSpace hμ hψ hρψ]).symm
 
-/-- **Positivity of the pairing.** The pairing of order `s` of a smooth section `v` with its own
-element of `H^s(M; E)` vanishes only for `v = 0`: its real part is `∫ ‖v‖² dμ`, and `μ` is positive
-on nonempty open sets. -/
+/-- *Positivity of the pairing.* The pairing of order {lean}`s` of a smooth section {lean}`v` with
+its own element of $`H^s(M; E)` vanishes only for $`v = 0`: its real part is
+$`\int \|v\|^2 \, d\mu`, and {lean}`μ` is positive on nonempty open sets. -/
 theorem sectionChartSobolevPairing_toSectionChartSobolevSpace_self_eq_zero_iff
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {s : ℝ} {v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯} :
     sectionChartSobolevPairing μ he ψ t ρ hρ b v s (toSectionChartSobolevSpace he ψ t ρ hρ b s v) =
@@ -385,7 +408,7 @@ variable (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v,
 
 include hE
 
-/-- For Hermitian fibres, where multiplication by `i` preserves the inner products, the pairing is
+/-- For Hermitian fibres, where multiplication by $`i` preserves the inner products, the pairing is
 conjugate-linear in the smooth section. -/
 theorem sectionChartSobolevPairing_smul (c : ℂ) (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
     (s : ℝ) :
@@ -396,9 +419,10 @@ theorem sectionChartSobolevPairing_smul (c : ℂ) (v : Cₛ^∞⟮𝓘(ℝ, Coor
       sectionChartSobolevPairing_toSectionChartSobolevSpace hμ hψ hρψ, smul_eq_mul,
       ContMDiffSection.complexInnerSection_smul_left hE, integral_const_mul]
 
-/-- The pairing `v ↦ ⟨v, ·⟩` with the smooth sections, bundled as a conjugate-linear map into the
-continuous linear functionals on `H^s(M; E)` (`TauCeti.sectionChartSobolevPairing_add`,
-`TauCeti.sectionChartSobolevPairing_smul`), for Hermitian fibres. -/
+/-- The pairing $`v \mapsto \langle v, \cdot\rangle` with the smooth sections, bundled as a
+conjugate-linear map into the continuous linear functionals on $`H^s(M; E)`
+({name}`TauCeti.sectionChartSobolevPairing_add`, {name}`TauCeti.sectionChartSobolevPairing_smul`),
+for Hermitian fibres. -/
 def sectionChartSobolevPairingₛₗ (s : ℝ) :
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ⋆[ℂ]
       (sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℂ] ℂ) where
@@ -416,8 +440,8 @@ end Hermitian
 
 /-! ### The pairings determine the elements -/
 
-/-- The `L²` pairing of a Schwartz function `c` with the component of index `(i, k)` of an element
-`x` of `H^s(M; E)` is the pairing of `x` with a smooth section of `E`. -/
+/-- The $`L^2` pairing of a Schwartz function {lean}`c` with the component of index $`(i, k)` of an
+element $`x` of $`H^s(M; E)` is the pairing of $`x` with a smooth section of {lean}`E`. -/
 private theorem exists_sectionChartSobolevPairing_eq_inner [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     (s : ℝ) (ik : ι × κ) (c : 𝓢(CoordinateSpace n, ℂ)) :
     ∃ w, ∀ x : sectionChartSobolevSpace he ψ t ρ hρ b s,
@@ -447,11 +471,11 @@ private theorem exists_sectionChartSobolevPairing_eq_inner [IsManifold 𝓘(ℝ,
   rw [hL]
   simp [L]
 
-/-- **The pairings determine the elements of `H^s(M; E)`.** On a compact manifold read through
-charts, trivializations and cutoffs whose readings add up to `1`, with a finite measure `μ` having a
-smooth positive density, two elements of `H^s(M; E)` with the same pairings with every smooth
-section are equal, for every real order `s`. So an element `x` of `H^s(M; E)` is determined by the
-functional `v ↦ ⟨v, x⟩` on smooth sections. -/
+/-- *The pairings determine the elements of $`H^s(M; E)`.* On a compact manifold read through
+charts, trivializations and cutoffs whose readings add up to $`1`, with a finite measure {lean}`μ`
+having a smooth positive density, two elements of $`H^s(M; E)` with the same pairings with every
+smooth section are equal, for every real order {lean}`s`. So an element {lean}`x` of $`H^s(M; E)` is
+determined by the functional $`v \mapsto \langle v, x\rangle` on smooth sections. -/
 theorem eq_of_forall_sectionChartSobolevPairing_eq [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {s : ℝ}
     {x y : sectionChartSobolevSpace he ψ t ρ hρ b s}
     (h : ∀ v, sectionChartSobolevPairing μ he ψ t ρ hρ b v s x =
@@ -486,10 +510,11 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
   {s r : ℝ}
   {L : sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℂ] sectionChartSobolevSpace he' φ t' χ hχ b' r}
 
-/-- **Transposition.** Let `Q : Γ(F) → Γ(E)` be a formal adjoint of an operator `P : Γ(E) → Γ(F)`
-(`LinearMap.IsFormalAdjoint`, for the real inner products of the fibres), and
-`L : H^s(M; E) → H^r(M; F)` a continuous extension of `P`. Then pairing `L x` with a smooth section
-`w` of `F` is pairing `x` with `Q w`, for all real orders `s` and `r`. -/
+/-- *Transposition.* Let $`Q : \Gamma(F) \to \Gamma(E)` be a formal adjoint of an operator
+$`P : \Gamma(E) \to \Gamma(F)` ({name}`LinearMap.IsFormalAdjoint`, for the real inner products of
+the fibres), and $`L : H^s(M; E) \to H^r(M; F)` a continuous extension of {lean}`P`. Then pairing
+$`L(x)` with a smooth section {lean}`w` of {lean}`F` is pairing $`x` with {lean}`Q w`, for all real
+orders {lean}`s` and {lean}`r`. -/
 theorem sectionChartSobolevPairing_comp_of_isFormalAdjoint
     (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
     (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1)
@@ -506,10 +531,10 @@ theorem sectionChartSobolevPairing_comp_of_isFormalAdjoint
       (ContMDiffSection.isClosed_tsupport w).isCompact
       (ContMDiffSection.isClosed_tsupport u).isCompact).symm).symm
 
-/-- **Compatibility conditions.** Let `Q : Γ(F) → Γ(E)` be a formal adjoint of an operator
-`P : Γ(E) → Γ(F)` and `L : H^s(M; E) → H^r(M; F)` a continuous extension of `P`. Every `f` in the
-range of `L` satisfies `⟨w, f⟩ = 0` for each smooth solution `w` of `Q w = 0`, for all real orders
-`s` and `r`. -/
+/-- *Compatibility conditions.* Let $`Q : \Gamma(F) \to \Gamma(E)` be a formal adjoint of an
+operator $`P : \Gamma(E) \to \Gamma(F)` and $`L : H^s(M; E) \to H^r(M; F)` a continuous extension of
+{lean}`P`. Every {lean}`f` in the range of {lean}`L` satisfies $`\langle w, f\rangle = 0` for each
+smooth solution {lean}`w` of {lean}`Q w = 0`, for all real orders {lean}`s` and {lean}`r`. -/
 theorem sectionChartSobolevPairing_apply_eq_zero_of_mem_range
     (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
     (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1)
@@ -552,9 +577,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [SecondCountableTopology M]
   [ContinuousFiberNorm V E] in
 include hμ hψ hρψ in
-/-- For Hermitian fibres whose real parts `Re ⟪·, ·⟫_ℂ` form a smooth Riemannian metric, the pairing
-of order `s` of a smooth section `v` with a smooth section `u` is `∫ ⟪v, u⟫_ℂ dμ`, for the
-Hermitian inner products. -/
+/-- For Hermitian fibres whose real parts
+$`\operatorname{Re} \langle \cdot, \cdot\rangle_{\mathbb{C}}` form a smooth Riemannian metric, the
+pairing of order {lean}`s` of a smooth section {lean}`v` with a smooth section {lean}`u` is
+$`\int \langle v, u\rangle_{\mathbb{C}} \, d\mu`, for the Hermitian inner products. -/
 theorem sectionChartSobolevPairing_toSectionChartSobolevSpace_eq_integral_inner
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -568,11 +594,13 @@ theorem sectionChartSobolevPairing_toSectionChartSobolevSpace_eq_integral_inner
   simp only [ContMDiffSection.complexInnerSection_apply, extendRCLike_innerₗ_eq_inner]
 
 include hμ hψ hρψ in
-/-- **The pairing of order `0` is the `L²` inner product.** For Hermitian fibres whose real parts
-`Re ⟪·, ·⟫_ℂ` form a smooth Riemannian metric, pairing an element `x` of `H⁰(M; E)` with a smooth
-section `v` is taking the `L²(E, μ)` inner product of `v` with `x`, read through the isomorphism
-`H⁰(M; E) ≃ L²(E, μ)` (`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection`). This is the bundle
-form of `TauCeti.chartSobolevPairing_apply_eq_inner_chartSobolevSpaceZeroEquivLp`. -/
+/-- *The pairing of order $`0` is the $`L^2` inner product.* For Hermitian fibres whose real parts
+$`\operatorname{Re} \langle \cdot, \cdot\rangle_{\mathbb{C}}` form a smooth Riemannian metric,
+pairing an element {lean}`x` of $`H^0(M; E)` with a smooth section {lean}`v` is taking the
+$`L^2(E, \mu)` inner product of {lean}`v` with {lean}`x`, read through the isomorphism
+$`H^0(M; E) \simeq L^2(E, \mu)` ({name}`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection`). This
+is the bundle form of
+{name}`TauCeti.chartSobolevPairing_apply_eq_inner_chartSobolevSpaceZeroEquivLp`. -/
 theorem sectionChartSobolevPairing_apply_eq_inner_sectionChartSobolevSpaceZeroEquivLpSection
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)

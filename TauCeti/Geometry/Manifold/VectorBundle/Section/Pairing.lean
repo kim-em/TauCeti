@@ -11,46 +11,53 @@ import TauCeti.Geometry.Manifold.ContMDiff.LeftInverse
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise bilinear pairings of sections
 
-Let `E` and `E'` be complex vector bundles over a real manifold `M`, and let
-`β x : E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ` be a complex-bilinear pairing of their fibres, smooth in the sense
-that `x ↦ β x (s x) (s' x)` is a smooth complex-valued function for all smooth sections `s` of `E`
-and `s'` of `E'`. A typical example is the evaluation pairing of a bundle with its dual. Such
-pairings are how transposes of operators between bundles are defined: `Q : Γ(F') → Γ(E')` is a
-transpose of `P : Γ(E) → Γ(F)`, for pairings `βE` of `E` with `E'` and `βF` of `F` with `F'`, when
-`∫ βF (P u) v = ∫ βE u (Q v)`.
+Let $`E` and $`E'` be complex vector bundles over a real manifold $`M`, and let $`\beta x`, a
+complex-linear map from $`E(x)` to the complex-linear maps from $`E'(x)` to $`\mathbb{C}`, be a
+complex-bilinear pairing of their fibres, smooth in the sense that
+$`x \mapsto \beta(x, s(x), s'(x))` is a smooth complex-valued function for all smooth sections $`s`
+of $`E` and $`s'` of $`E'`. A typical example is the evaluation pairing of a bundle with its dual.
+Such pairings are how transposes of operators between bundles are defined:
+$`Q : \Gamma(F') \to \Gamma(E')` is a transpose of $`P : \Gamma(E) \to \Gamma(F)`, for pairings
+$`\beta_E` of $`E` with $`E'` and $`\beta_F` of $`F` with $`F'`, when
+$`\int \beta_F(P(u), v) = \int \beta_E(u, Q(v))`.
 
 This file records four facts about such pairings.
 
-* Pairing with a fixed smooth section `s'` of `E'` is a complex-linear map
-  `TauCeti.sectionPairing β hβ s'` from the smooth sections of `E` to the smooth complex-valued
-  functions, `s ↦ (x ↦ β x (s x) (s' x))`, linear over the smooth functions
-  (`TauCeti.sectionPairing_smul_function`). The pairing of two sections has compact support as
-  soon as one of them does (`TauCeti.hasCompactSupport_pairing`,
-  `TauCeti.hasCompactSupport_sectionPairing`).
-* If the pairing is nondegenerate, in the sense that `β x` is a bijection of `E x` onto the
-  algebraic dual of `E' x` at every `x`, then every smooth field of functionals on `E'` is
-  represented by a smooth section of `E`: if `x ↦ φ x (s' x)` is smooth for every smooth section
-  `s'`, there is a smooth section `s` of `E` with `β x (s x) = φ x` for every `x`
-  (`TauCeti.exists_section_forall_pairing_eq`). Near a point the coordinates of `s` in a
-  trivialization solve a linear system whose matrix is that of `β` in trivializations of `E` and
-  `E'`; this matrix is injective and depends smoothly on the point, so the solution is smooth
-  (`ContMDiffAt.of_clm_apply`). In particular every cut-off frame coefficient of the sections of
-  `E'` is the pairing with one smooth section of `E`
-  (`TauCeti.exists_section_forall_cutoffFrameCoeff_eq`).
-* A nondegenerate pairing has dual frames over every compact set `K`: there are finitely many
-  smooth sections `r k` of `E` and `e k` of `E'` such that, at every `x ∈ K`, every `y' ∈ E' x` and
-  every `y ∈ E x` expand as `y' = ∑ₖ β x (r k x) y' • e k x` and `y = ∑ₖ β x y (e k x) • r k x`
-  (`IsCompact.exists_sum_pairing_smul_eq`).
-* The real part `(v, w) ↦ Re β(w, v)` of the pairing is, at each point, a continuous real bilinear
-  form pairing `E'` with `E` (`TauCeti.rePairingCLM`), and these forms make up a smooth field of
-  bilinear forms (`TauCeti.contMDiff_rePairingCLM`): a section of the bundle of bilinear forms is
-  smooth as soon as it pairs smooth sections to smooth functions
-  (`TauCeti.Manifold.contMDiff_hom_iff`). This is how a section of `E'` is read as a real
-  dual-density test of `E` (`TauCeti.BundleTest.pairingDensityCLM`).
+* Pairing with a fixed smooth section $`s'` of $`E'` is a complex-linear map
+  $`\operatorname{sectionPairing}(\beta, h_\beta, s')` from the smooth sections of $`E` to the
+  smooth complex-valued functions, $`s \mapsto (x \mapsto \beta(x, s(x), s'(x)))`, linear over the
+  smooth functions ({forward}`TauCeti.sectionPairing_smul_function`). The pairing of two sections
+  has compact support as soon as one of them does ({forward}`TauCeti.hasCompactSupport_pairing`,
+  {forward}`TauCeti.hasCompactSupport_sectionPairing`).
+* If the pairing is nondegenerate, in the sense that $`\beta x` is a bijection of $`E(x)` onto the
+  algebraic dual of $`E'(x)` at every $`x`, then every smooth field of functionals on $`E'` is
+  represented by a smooth section of $`E`: if $`x \mapsto \varphi x (s' x)` is smooth for every
+  smooth section $`s'`, there is a smooth section $`s` of $`E` with $`\beta(x, s(x)) = \varphi(x)`
+  for every $`x` ({forward}`TauCeti.exists_section_forall_pairing_eq`). Near a point the coordinates
+  of $`s` in a trivialization solve a linear system whose matrix is that of $`\beta` in
+  trivializations of $`E` and $`E'`; this matrix is injective and depends smoothly on the point, so
+  the solution is smooth ({name}`ContMDiffAt.of_clm_apply`). In particular every cut-off frame
+  coefficient of the sections of $`E'` is the pairing with one smooth section of $`E`
+  ({forward}`TauCeti.exists_section_forall_cutoffFrameCoeff_eq`).
+* A nondegenerate pairing has dual frames over every compact set $`K`: there are finitely many
+  smooth sections $`r(k)` of $`E` and $`e(k)` of $`E'` such that, at every $`x \in K`, every
+  $`y' \in E' x` and every $`y \in E x` expand as $`y' = \sum_k \beta(x, r(k, x), y') \cdot e(k, x)`
+  and $`y = \sum_k \beta(x, y, e(k, x)) \cdot r(k, x)`
+  ({forward}`IsCompact.exists_sum_pairing_smul_eq`).
+* The real part $`(v, w) \mapsto \operatorname{Re} \beta(w, v)` of the pairing is, at each point, a
+  continuous real bilinear form pairing $`E'` with $`E` ({forward}`TauCeti.rePairingCLM`), and these
+  forms make up a smooth field of bilinear forms ({forward}`TauCeti.contMDiff_rePairingCLM`): a
+  section of the bundle of bilinear forms is smooth as soon as it pairs smooth sections to smooth
+  functions ({name}`TauCeti.Manifold.contMDiff_hom_iff`). This is how a section of $`E'` is read as
+  a real dual-density test of $`E`
+  ({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.PairingDensity")}`TauCeti.BundleTest.pairingDensityCLM`).
 -/
 
 public section
@@ -66,13 +73,14 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} 
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   {V' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V']
 
-/-! ### Matrices of pairings of model spaces -/
+/-! ## Matrices of pairings of model spaces -/
 
 section Matrix
 
 variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ V']
 
-/-- The pairing of `V` with `V'` with a given matrix in the bases `Module.finBasis`. -/
+/-- The pairing of {lean}`V` with {lean}`V'` with a given matrix in the bases
+{name}`Module.finBasis`. -/
 private def bilinOfMatrix (c : Fin (Module.finrank ℂ V) → Fin (Module.finrank ℂ V') → ℂ) :
     V →L[ℂ] (V' →L[ℂ] ℂ) :=
   ∑ k, ∑ a, c k a • ((Module.finBasis ℂ V).coord k).toContinuousLinearMap.smulRight
@@ -89,7 +97,7 @@ private theorem contDiff_bilinOfMatrix : ContDiff ℝ ∞ (bilinOfMatrix (V := V
     (ContinuousLinearMap.smulRight (1 : ℂ →L[ℝ] ℂ) _).contDiff.comp
       (contDiff_apply_apply (𝕜 := ℝ) (E := ℂ) k a)
 
-/-- The functional on `V'` with given coordinates in the basis `Module.finBasis`. -/
+/-- The functional on {lean}`V'` with given coordinates in the basis {name}`Module.finBasis`. -/
 private def dualOfVector (d : Fin (Module.finrank ℂ V') → ℂ) : V' →L[ℂ] ℂ :=
   ∑ a, d a • ((Module.finBasis ℂ V').coord a).toContinuousLinearMap
 
@@ -102,9 +110,9 @@ private theorem contDiff_dualOfVector : ContDiff ℝ ∞ (dualOfVector (V' := V'
     (ContinuousLinearMap.smulRight (1 : ℂ →L[ℝ] ℂ) _).contDiff.comp
       (contDiff_apply (𝕜 := ℝ) (F' := fun _ ↦ ℂ) a)
 
-/-- If the matrices `c x` of a family of pairings of `V` with `V'` are smooth at `x₀` and injective
-near `x₀`, then the solution `u x` of `c x (u x) = d x` is smooth at `x₀` for smooth `d`
-(`ContMDiffAt.of_clm_apply`). -/
+/-- If the matrices $`c(x)` of a family of pairings of {lean}`V` with {lean}`V'` are smooth at
+{lean}`x₀` and injective near {lean}`x₀`, then the solution $`u(x)` of $`c(x)(u(x)) = d(x)` is
+smooth at {lean}`x₀` for smooth {lean}`d` ({name}`ContMDiffAt.of_clm_apply`). -/
 private theorem contMDiffAt_of_bilinOfMatrix_apply_eq {x₀ : M}
     {c : M → Fin (Module.finrank ℂ V) → Fin (Module.finrank ℂ V') → ℂ}
     {d : M → Fin (Module.finrank ℂ V') → ℂ}
@@ -138,7 +146,7 @@ theorem hasCompactSupport_pairing {β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] 
   · exact .intro' h s.isClosed_tsupport fun x hx ↦ by simp [s.eq_zero_of_notMem_tsupport hx]
   · exact .intro' h s'.isClosed_tsupport fun x hx ↦ by simp [s'.eq_zero_of_notMem_tsupport hx]
 
-/-- The function `x ↦ β x (s x) (s' x)` as a smooth complex-valued function. -/
+/-- The function $`x \mapsto \beta(x, s(x), s'(x))` as a smooth complex-valued function. -/
 private def sectionPairingFun (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ)
     (hβ : ∀ (s : Cₛ^∞⟮I; V, E⟯) (s' : Cₛ^∞⟮I; V', E'⟯),
       ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x ↦ β x (s x) (s' x))
@@ -154,9 +162,10 @@ private theorem sectionPairingFun_apply (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ
 
 variable [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [VectorBundle ℂ V E]
 
-/-- The **pairing with a section** `s'` of `E'`: for a fibrewise complex-bilinear pairing `β` of
-`E` with `E'` that is smooth on smooth sections, the complex-linear map sending a smooth section
-`s` of `E` to the smooth function `x ↦ β x (s x) (s' x)`. -/
+/-- The *pairing with a section* {lean}`s'` of {lean}`E'`: for a fibrewise complex-bilinear pairing
+{lean}`β` of {lean}`E` with {lean}`E'` that is smooth on smooth sections, the complex-linear map
+sending a smooth section $`s` of {lean}`E` to the smooth function
+$`x \mapsto \beta(x, s(x), s'(x))`. -/
 def sectionPairing (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ)
     (hβ : ∀ (s : Cₛ^∞⟮I; V, E⟯) (s' : Cₛ^∞⟮I; V', E'⟯),
       ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x ↦ β x (s x) (s' x))
@@ -179,14 +188,14 @@ theorem sectionPairing_apply (s' : Cₛ^∞⟮I; V', E'⟯) (s : Cₛ^∞⟮I; V
   (rfl)
 
 /-- Pairing with a section is linear over the smooth complex-valued functions:
-`β (f s) s' = f β s s'`. -/
+$`\beta(f s, s') = f \beta(s, s')`. -/
 theorem sectionPairing_smul_function (s' : Cₛ^∞⟮I; V', E'⟯) (f : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯)
     (s : Cₛ^∞⟮I; V, E⟯) : sectionPairing β hβ s' (f • s) = f * sectionPairing β hβ s' s := by
   ext x
   simp [ContMDiffSection.smul_apply_of_normedAlgebra]
 
-/-- The pairing `sectionPairing β hβ s' s` of two sections, one of which has compact support, has
-compact support. -/
+/-- The pairing {lean}`sectionPairing β hβ s' s` of two sections, one of which has compact support,
+has compact support. -/
 theorem hasCompactSupport_sectionPairing {s : Cₛ^∞⟮I; V, E⟯} {s' : Cₛ^∞⟮I; V', E'⟯}
     (h : IsCompact s.tsupport ∨ IsCompact s'.tsupport) :
     HasCompactSupport (sectionPairing β hβ s' s) :=
@@ -204,10 +213,11 @@ variable [FiniteDimensional ℝ EM] [T2Space M] [IsManifold I ∞ M] [FiniteDime
 
 variable (hβ) in
 include hβ in
-/-- A field `s` of vectors of `E` whose pairings `β x (s x)` form a smooth field `φ` of functionals
-on `E'` is a smooth section near every point. Near `x₀`, in trivializations `t` of `E` and `t'` of
-`E'`, the coordinates of `s x` solve `B x (t s x) = Λ x`, where `B x` is the matrix of `β x` and
-`Λ x` that of `φ x`; both are smooth since their entries are pairings of cut-off frame sections. -/
+/-- A field {lean}`s` of vectors of {lean}`E` whose pairings $`\beta(x, s(x))` form a smooth field
+{lean}`φ` of functionals on {lean}`E'` is a smooth section near every point. Near {lean}`x₀`, in
+trivializations $`t` of {lean}`E` and $`t'` of {lean}`E'`, the coordinates of $`s(x)` solve
+$`B(x)(t(s(x))) = \Lambda(x)`, where $`B(x)` is the matrix of $`\beta x` and $`\Lambda x` that of
+$`\varphi x`; both are smooth since their entries are pairings of cut-off frame sections. -/
 private theorem contMDiffAt_of_forall_apply_eq (hβb : ∀ x, Function.Bijective (β x))
     {φ : ∀ x, E' x →ₗ[ℂ] ℂ}
     (hφ : ∀ s' : Cₛ^∞⟮I; V', E'⟯, ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x ↦ φ x (s' x))
@@ -263,11 +273,13 @@ private theorem contMDiffAt_of_forall_apply_eq (hβb : ∀ x, Function.Bijective
 
 variable (hβ) in
 include hβ in
-/-- **Representing smooth fields of functionals by sections.** Let `β` be a fibrewise
-complex-bilinear pairing of `E` with `E'`, smooth on smooth sections, and nondegenerate in the
-sense that every `β x` is a bijection of `E x` onto the functionals on `E' x`. If `φ` is a field of
-functionals on the fibres of `E'` that is smooth on smooth sections, then there is a smooth section
-`s` of `E` representing it: `β x (s x) = φ x` for every `x`. -/
+/-- *Representing smooth fields of functionals by sections.* Let {lean}`β` be a fibrewise
+complex-bilinear pairing of {lean}`E` with {lean}`E'`, smooth on smooth sections, and nondegenerate
+in the sense that every $`\beta x` is a bijection of $`E(x)` onto the functionals on $`E'(x)`. If
+{lean}`φ` is a field of functionals on the fibres of {lean}`E'` that is smooth on smooth sections,
+then there is a smooth section $`s` of {lean}`E` representing it: $`\beta(x, s(x)) = \varphi(x)` for
+every $`x`.
+-/
 theorem exists_section_forall_pairing_eq (hβb : ∀ x, Function.Bijective (β x))
     (φ : ∀ x, E' x →ₗ[ℂ] ℂ)
     (hφ : ∀ s' : Cₛ^∞⟮I; V', E'⟯, ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x ↦ φ x (s' x)) :
@@ -278,10 +290,11 @@ theorem exists_section_forall_pairing_eq (hβb : ∀ x, Function.Bijective (β x
 
 variable (hβ) in
 include hβ in
-/-- **Cut-off frame coefficients are pairings with sections.** For a nondegenerate pairing `β` of
-`E` with `E'`, smooth on smooth sections, every cut-off frame coefficient `x ↦ ρ(x) ℓ(tₓ (h x))` of
-the sections `h` of `E'` (`Bundle.Trivialization.cutoffFrameCoeff`) is the pairing
-`x ↦ β x (r x) (h x)` with one smooth section `r` of `E`, the same for every `h`. -/
+/-- *Cut-off frame coefficients are pairings with sections.* For a nondegenerate pairing {lean}`β`
+of {lean}`E` with {lean}`E'`, smooth on smooth sections, every cut-off frame coefficient
+$`x \mapsto \rho(x) \ell(t_x(h(x)))` of the sections $`h` of {lean}`E'`
+({name}`Bundle.Trivialization.cutoffFrameCoeff`) is the pairing $`x \mapsto \beta(x, r(x), h(x))`
+with one smooth section $`r` of {lean}`E`, the same for every $`h`. -/
 theorem exists_section_forall_cutoffFrameCoeff_eq (hβb : ∀ x, Function.Bijective (β x))
     (t : Trivialization V' (π V' E')) [MemTrivializationAtlas t] (ρ : C^∞⟮I, M; ℝ⟯)
     (hρ : tsupport ρ ⊆ t.baseSet) (ℓ : V' →L[ℂ] ℂ) :
@@ -297,13 +310,14 @@ theorem exists_section_forall_cutoffFrameCoeff_eq (hβb : ∀ x, Function.Biject
 
 variable (hβ) in
 include hβ in
-/-- **Dual frames of a nondegenerate pairing over a compact set.** Let `β` be a fibrewise
-complex-bilinear pairing of `E` with `E'`, smooth on smooth sections, with every `β x` a bijection
-of `E x` onto the functionals on `E' x`. Over a compact set `K` there are finitely many smooth
-sections `r k` of `E` and `e k` of `E'` such that, at every `x ∈ K`, every `y' ∈ E' x` and every
-`y ∈ E x` expand as
+/-- *Dual frames of a nondegenerate pairing over a compact set.* Let {lean}`β` be a fibrewise
+complex-bilinear pairing of {lean}`E` with {lean}`E'`, smooth on smooth sections, with every
+$`\beta x` a bijection of $`E(x)` onto the functionals on $`E'(x)`. Over a compact set {lean}`K`
+there are finitely many smooth sections $`r(k)` of {lean}`E` and $`e(k)` of {lean}`E'` such that, at
+every $`x \in K`, every $`y' \in E' x` and every $`y \in E x` expand as
 
-`y' = ∑ₖ β x (r k x) y' • e k x` and `y = ∑ₖ β x y (e k x) • r k x`. -/
+$`y' = \sum_k \beta(x, r(k, x), y') \cdot e(k, x)` and
+$`y = \sum_k \beta(x, y, e(k, x)) \cdot r(k, x)`. -/
 theorem _root_.IsCompact.exists_sum_pairing_smul_eq (hβb : ∀ x, Function.Bijective (β x))
     {K : Set M} (hK : IsCompact K) :
     ∃ (N : ℕ) (r : Fin N → Cₛ^∞⟮I; V, E⟯) (e : Fin N → Cₛ^∞⟮I; V', E'⟯),
@@ -348,7 +362,7 @@ variable [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsTopologicalAddGroup (E x
   [∀ x, IsTopologicalAddGroup (E' x)] [∀ x, ContinuousSMul ℝ (E' x)] [VectorBundle ℝ V' E']
   [FiniteDimensional ℂ V']
 
-/-- The linear map underlying `TauCeti.rePairingCLM`. -/
+/-- The linear map underlying {forward}`TauCeti.rePairingCLM`. -/
 private def rePairingLinearMap (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ) (x : M) :
     E' x →ₗ[ℝ] E x →L[ℝ] ℝ :=
   have : FiniteDimensional ℝ V := .complexToReal V
@@ -360,10 +374,11 @@ private def rePairingLinearMap (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ
       simp [← algebraMap_smul ℂ c v, Algebra.algebraMap_eq_smul_one] }
 
 variable (V V') in
-/-- **The real part of a pairing.** A complex-bilinear pairing `β` of `E` with `E'` gives, at each
-point, the continuous real bilinear form `(v, w) ↦ Re β(w, v)` pairing `E'` with `E`. Its
-continuity comes from the finite dimension of the fibres, through the model fibres `V` of `E` and
-`V'` of `E'`, which are explicit arguments since `β` does not determine them. -/
+/-- *The real part of a pairing.* A complex-bilinear pairing {lean}`β` of {lean}`E` with {lean}`E'`
+gives, at each point, the continuous real bilinear form
+$`(v, w) \mapsto \operatorname{Re} \beta(w, v)` pairing {lean}`E'` with {lean}`E`. Its continuity
+comes from the finite dimension of the fibres, through the model fibres {lean}`V` of {lean}`E` and
+{lean}`V'` of {lean}`E'`, which are explicit arguments since {lean}`β` does not determine them. -/
 def rePairingCLM (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ) (x : M) : E' x →L[ℝ] E x →L[ℝ] ℝ :=
   have : FiniteDimensional ℝ V' := .complexToReal V'
   have := VectorBundle.finiteDimensional ℝ V' E' x

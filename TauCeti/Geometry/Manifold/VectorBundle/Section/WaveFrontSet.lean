@@ -16,129 +16,139 @@ import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a functional on bundle tests
 
-Let `V → M` be a smooth real vector bundle over a smooth manifold modelled on a
-finite-dimensional real inner product space `E`, and let `T` be a real continuous linear functional
-on the bundle tests `TauCeti.BundleTest I F V`, for instance a distributional section of a bundle
-(`TauCeti.BundleDistribution`). In a smooth chart `c` with smooth inverse and a bundle frame `t`
-over its source, `T` has a local representative on the chart target
-(`Bundle.Trivialization.chartDistributionCLM`). Its **component along** `v : F`
-(`Bundle.Trivialization.chartComponent`, in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.ChartComponent`) is the complex distribution
-`φ ↦ T (φ • v)` on the chart target, the test function `φ • v` being extended to a bundle test
-through the chart and the frame.
-As for vector-valued distributions (`Distribution.vectorWaveFrontSet`), `T` is microlocally smooth
-in the chart at `(y, η)` when all these components are.
+Let $`V \to M` be a smooth real vector bundle over a smooth manifold modelled on a
+finite-dimensional real inner product space $`E`, and let $`T` be a real continuous linear
+functional on the bundle tests {name}`TauCeti.BundleTest` of $`I`, $`F` and $`V`, for instance a
+distributional section of a bundle ({name}`TauCeti.BundleDistribution`). In a smooth chart $`c` with
+smooth inverse and a bundle frame $`t` over its source, $`T` has a local representative on the chart
+target ({name}`Bundle.Trivialization.chartDistributionCLM`). Its *component along* $`v : F`
+({name}`Bundle.Trivialization.chartComponent`, in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.ChartComponent`) is the complex distribution
+$`\varphi \mapsto T (\varphi \cdot v)` on the chart target, the test function $`\varphi \cdot v`
+being extended to a bundle test through the chart and the frame. As for vector-valued distributions
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.VectorValued")}`Distribution.vectorWaveFrontSet`),
+$`T` is microlocally smooth in the chart at $`(y, \eta)` when all these components are.
 
 Microlocal smoothness is an invariant notion of microlocal regularity
-(`Distribution.isInvariantMicrolocalRegularity_isMicrolocallySmoothAt`), so this notion does not
-depend on the chart or the frame: for two charts `c`, `c'` with frames `t`, `t'`, and a point
-`y = c' x` with `x` in both chart sources,
+({name}`Distribution.isInvariantMicrolocalRegularity_isMicrolocallySmoothAt`), so this notion does
+not depend on the chart or the frame: for two charts $`c`, $`c'` with frames $`t`, $`t'`, and a
+point $`y = c'(x)` with $`x` in both chart sources,
 
-`S'_v` is microlocally smooth at `(y, Dκ(y)ᵀ η)` for all `v` if and only if
-`S_v` is microlocally smooth at `(κ y, η)` for all `v`,
+$`S'_v` is microlocally smooth at $`(y, D\kappa(y)^{T} \eta)` for all $`v` if and only if
+$`S_v` is microlocally smooth at $`(\kappa y, \eta)` for all $`v`,
 
-where `S_v` and `S'_v` are the components in `(t, c)` and in `(t', c')`, and `κ = c ∘ c'⁻¹` is the
-chart transition (`Bundle.Trivialization.forall_chartComponent_microlocal_iff`).
+where $`S_v` and $`S'_v` are the components in $`(t, c)` and in $`(t', c')`, and
+$`\kappa = c \circ c'^{-1}` is the chart transition
+({name}`Bundle.Trivialization.forall_chartComponent_microlocal_iff`).
 
 So covectors transform by the transpose of the derivative of the transition, and on a manifold
-without boundary microlocal smoothness of `T` at a covector `ξ ∈ T*ₓM` is well defined: it is
-microlocal smoothness of the components in any chart `c` at `x`, at `c x` in the direction of the
-covector `ξ ∘ D(c⁻¹)(c x)` read in the chart (`TauCeti.BundleTest.IsMicrolocallySmoothAt`,
-`TauCeti.BundleTest.isMicrolocallySmoothAt_iff`). The **wave front set** of `T`
-(`TauCeti.BundleTest.waveFrontSet`) is the set of nonzero covectors of the cotangent bundle
-`TauCeti.CotangentBundle I M` at which `T` is not microlocally smooth.
+without boundary microlocal smoothness of $`T` at a covector $`\xi \in T^*_x M` is well defined: it
+is microlocal smoothness of the components in any chart $`c` at $`x`, at $`c(x)` in the direction of
+the covector $`\xi \circ D(c^{-1})(c x)` read in the chart
+({forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt`,
+{forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_iff`). The *wave front set* of $`T`
+({forward}`TauCeti.BundleTest.waveFrontSet`) is the set of nonzero covectors of the cotangent bundle
+{name}`TauCeti.CotangentBundle` of $`I` and $`M` at which $`T` is not microlocally smooth.
 
-Multiplying `T` by a smooth function `f` multiplies its local representatives by `f` read in the
-chart, so the Euclidean behaviour of the wave front set under smooth multiplication carries over:
-on a manifold without boundary `WF(f T)` lies in `WF(T)` over the support of `f`, and in general
-it agrees with `WF(T)` where `f ≠ 0`.
+Multiplying $`T` by a smooth function $`f` multiplies its local representatives by $`f` read in the
+chart, so the Euclidean behaviour of the wave front set under smooth multiplication carries over: on
+a manifold without boundary $`\operatorname{WF}(f T)` lies in $`\operatorname{WF}(T)` over the
+support of $`f`, and in general it agrees with $`\operatorname{WF}(T)` where $`f \ne 0`.
 
 ## The argument
 
-Microlocal smoothness of `T` is `TauCeti.BundleTest.IsMicrolocallyAt` for
-`Distribution.IsMicrolocallySmoothAt`, and its wave front set is the singular set
-`TauCeti.BundleTest.microlocalSingularSet` for it. Their chart and frame independence, conicity,
-linearity, openness and behaviour under smooth multiplication are the general facts about invariant
-notions of microlocal regularity on bundles (`TauCeti.BundleTest.isMicrolocallyAt_iff`,
-`TauCeti.BundleTest.isOpen_diff_microlocalSingularSet`,
-`TauCeti.BundleTest.microlocalSingularSet_smulLeftDualCLM_subset`).
+Microlocal smoothness of $`T` is {name}`TauCeti.BundleTest.IsMicrolocallyAt` for
+{name}`Distribution.IsMicrolocallySmoothAt`, and its wave front set is the singular set
+{name}`TauCeti.BundleTest.microlocalSingularSet` for it. Their chart and frame independence,
+conicity, linearity, openness and behaviour under smooth multiplication are the general facts about
+invariant notions of microlocal regularity on bundles
+({name}`TauCeti.BundleTest.isMicrolocallyAt_iff`,
+{name}`TauCeti.BundleTest.isOpen_diff_microlocalSingularSet`,
+{name}`TauCeti.BundleTest.microlocalSingularSet_smulLeftDualCLM_subset`).
 
 ## Main declarations
 
-* `TauCeti.BundleTest.IsMicrolocallySmoothAt`: microlocal smoothness of `T` at a covector of `M`,
-  with its defining property `TauCeti.BundleTest.isMicrolocallySmoothAt_def`, and
-  `TauCeti.BundleTest.isMicrolocallySmoothAt_iff`, its characterization in every chart and frame.
-* `TauCeti.BundleTest.IsMicrolocallyAt.cutoffCLM_chartComponent`: a component of `T` in a chart
-  whose inverse agrees with that of `c` near `c x`, cut off and extended by zero, satisfies an
-  invariant notion of microlocal regularity at `c x` in the direction of every covector at `x`
-  where `T` does.
-* `TauCeti.BundleTest.waveFrontSet`: the wave front set of `T`, a subset of the cotangent bundle,
-  with its defining property `TauCeti.BundleTest.waveFrontSet_eq_microlocalSingularSet`, empty
-  for `T = 0` on a manifold without boundary (`TauCeti.BundleTest.waveFrontSet_zero`).
-* `TauCeti.BundleTest.mem_waveFrontSet_or_of_mem_chartComponent`: a covector read in a chart as a
-  wave front covector of a component of `T`, or as a zero covector over its support, is a wave
-  front covector of `T` or a zero covector over the support of `T`.
-* `TauCeti.BundleTest.mk_smul_mem_waveFrontSet_iff`: the wave front set is conic.
-* `TauCeti.BundleTest.isMicrolocallySmoothAt_neg_iff`,
-  `TauCeti.BundleTest.mk_neg_mem_waveFrontSet_iff`: the wave front set of a real functional is
-  symmetric under `ξ ↦ -ξ`, since its components are real distributions and complex conjugation
-  reflects the wave front set of a distribution (`Distribution.waveFrontSet_conj`).
-* `TauCeti.BundleTest.waveFrontSet_add_subset`, `TauCeti.BundleTest.waveFrontSet_smul`: the wave
-  front set of a sum lies in the union, and nonzero real multiples do not change it.
-* `TauCeti.BundleTest.isMicrolocallySmoothAt_of_notMem_dsupport`,
-  `TauCeti.BundleTest.waveFrontSet_subset_dsupport`: on a manifold without boundary, `T` is
-  microlocally smooth over every point outside its support, so the wave front set lies over the
-  support of `T`.
-* `TauCeti.BundleTest.waveFrontSet_subset_of_isMicrolocallySmoothAt`: a pointwise transfer of
-  microlocal smoothness along linear maps `A x : T_x M → T_{f x} N`, such as `D f(x)`, bounds the
-  wave front set by `{(x, η ∘ A x) | (f x, η) ∈ WF(T)}`; pullbacks of distributions use it.
-* `TauCeti.BundleTest.singularSupport`: the singular support of `T`, the points near which `T` is
-  not smooth, read in a chart and a frame; on a manifold with boundary it contains every boundary
-  point. It does not depend on the chart and the frame
-  (`TauCeti.BundleTest.notMem_singularSupport_iff`), and it is closed
-  (`TauCeti.BundleTest.isClosed_singularSupport`).
-* `TauCeti.BundleTest.proj_image_waveFrontSet`: on a manifold without boundary, the projection of
-  the wave front set to `M` is the singular support, which lies in the support
-  (`TauCeti.BundleTest.singularSupport_subset_dsupport`).
-* `TauCeti.BundleTest.waveFrontSet_delta`: the point mass `δ_x ℓ` with `ℓ ≠ 0` has wave front set
-  the nonzero covectors at `x`, so its singular support is `{x}` in positive dimension
-  (`TauCeti.BundleTest.singularSupport_delta`).
-* `TauCeti.BundleTest.isOpen_setOf_isMicrolocallySmoothAt`: microlocal smoothness is an open
-  condition on the cotangent bundle, so the wave front set is closed in the complement of the
-  zero section (`TauCeti.BundleTest.isOpen_diff_waveFrontSet`).
-* `TauCeti.BundleTest.waveFrontSet_smulLeftDualCLM_subset`,
-  `TauCeti.BundleTest.mem_waveFrontSet_smulLeftDualCLM_iff`: the wave front set of a smooth
-  multiple `f T` (`TauCeti.BundleTest.smulLeftDualCLM`) lies in that of `T` over the support of
-  `f` on a manifold without boundary, with equality over the points where `f` does not vanish.
-* `Bundle.Trivialization.forall_isMicrolocallySmoothAt_chartComponent_iff`: for a bundle with
-  fibre `ℂ`, every component of `T` is microlocally smooth at `(y, η)` exactly when the complex
-  component `S₁ - i Sᵢ` (`Bundle.Trivialization.complexChartComponent`) is microlocally smooth at
-  `(y, η)` and at `(y, -η)`.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt`: microlocal smoothness of $`T` at a covector
+  of $`M`, with its defining property {forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_def`, and
+  {forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_iff`, its characterization in every chart and
+  frame.
+* {forward}`TauCeti.BundleTest.IsMicrolocallyAt.cutoffCLM_chartComponent`: a component of $`T` in a
+  chart whose inverse agrees with that of $`c` near $`c(x)`, cut off and extended by zero, satisfies
+  an invariant notion of microlocal regularity at $`c(x)` in the direction of every covector at $`x`
+  where $`T` does.
+* {forward}`TauCeti.BundleTest.waveFrontSet`: the wave front set of $`T`, a subset of the cotangent
+  bundle, with its defining property
+  {forward}`TauCeti.BundleTest.waveFrontSet_eq_microlocalSingularSet`, empty for $`T = 0` on a
+  manifold without boundary ({forward}`TauCeti.BundleTest.waveFrontSet_zero`).
+* {forward}`TauCeti.BundleTest.mem_waveFrontSet_or_of_mem_chartComponent`: a covector read in a
+  chart as a wave front covector of a component of $`T`, or as a zero covector over its support, is
+  a wave front covector of $`T` or a zero covector over the support of $`T`.
+* {forward}`TauCeti.BundleTest.mk_smul_mem_waveFrontSet_iff`: the wave front set is conic.
+* {forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_neg_iff`,
+  {forward}`TauCeti.BundleTest.mk_neg_mem_waveFrontSet_iff`: the wave front set of a real functional
+  is symmetric under $`\xi \mapsto -\xi`, since its components are real distributions and complex
+  conjugation reflects the wave front set of a distribution
+  ({name}`Distribution.waveFrontSet_conj`).
+* {forward}`TauCeti.BundleTest.waveFrontSet_add_subset`,
+  {forward}`TauCeti.BundleTest.waveFrontSet_smul`: the wave front set of a sum lies in the union,
+  and nonzero real multiples do not change it.
+* {forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_of_notMem_dsupport`,
+  {forward}`TauCeti.BundleTest.waveFrontSet_subset_dsupport`: on a manifold without boundary, $`T`
+  is microlocally smooth over every point outside its support, so the wave front set lies over the
+  support of $`T`.
+* {forward}`TauCeti.BundleTest.waveFrontSet_subset_of_isMicrolocallySmoothAt`: a pointwise transfer
+  of microlocal smoothness along linear maps $`A x : T_x M \to T_{f x} N`, such as $`D f(x)`, bounds
+  the wave front set by $`\{(x, \eta \circ A(x)) \mid (f(x), \eta) \in \operatorname{WF}(T)\}`;
+  pullbacks of distributions use it.
+* {forward}`TauCeti.BundleTest.singularSupport`: the singular support of $`T`, the points near which
+  $`T` is not smooth, read in a chart and a frame; on a manifold with boundary it contains every
+  boundary point. It does not depend on the chart and the frame
+  ({forward}`TauCeti.BundleTest.notMem_singularSupport_iff`), and it is closed
+  ({forward}`TauCeti.BundleTest.isClosed_singularSupport`).
+* {forward}`TauCeti.BundleTest.proj_image_waveFrontSet`: on a manifold without boundary, the
+  projection of the wave front set to $`M` is the singular support, which lies in the support
+  ({forward}`TauCeti.BundleTest.singularSupport_subset_dsupport`).
+* {forward}`TauCeti.BundleTest.waveFrontSet_delta`: the point mass $`\delta_x \mathcal{l}` with
+  $`\mathcal{l} \ne 0` has wave front set the nonzero covectors at $`x`, so its singular support is
+  $`\{x\}` in positive dimension ({forward}`TauCeti.BundleTest.singularSupport_delta`).
+* {forward}`TauCeti.BundleTest.isOpen_setOf_isMicrolocallySmoothAt`: microlocal smoothness is an
+  open condition on the cotangent bundle, so the wave front set is closed in the complement of the
+  zero section ({forward}`TauCeti.BundleTest.isOpen_diff_waveFrontSet`).
+* {forward}`TauCeti.BundleTest.waveFrontSet_smulLeftDualCLM_subset`,
+  {forward}`TauCeti.BundleTest.mem_waveFrontSet_smulLeftDualCLM_iff`: the wave front set of a smooth
+  multiple $`f T` ({name}`TauCeti.BundleTest.smulLeftDualCLM`) lies in that of $`T` over the support
+  of $`f` on a manifold without boundary, with equality over the points where $`f` does not vanish.
+* {forward}`Bundle.Trivialization.forall_isMicrolocallySmoothAt_chartComponent_iff`: for a bundle
+  with fibre $`\mathbb{C}`, every component of $`T` is microlocally smooth at $`(y, \eta)` exactly
+  when the complex component $`S_1 - i S_i` ({name}`Bundle.Trivialization.complexChartComponent`) is
+  microlocally smooth at $`(y, \eta)` and at $`(y, -\eta)`.
 
 ## Singular support
 
-`T` is smooth near `x` when, in a chart `c` at `x` and a frame, all components of its local
-representative are smooth functions near `c x` (`Distribution.singularSupport`). As for the wave
-front set, this is meant for a manifold without boundary: at a boundary point there is no chart
-into `E`, so every boundary point lies in the singular support. The Euclidean
-theorem that a distribution is smooth near a point exactly when it is microlocally smooth at that
-point in every nonzero direction
-(`Distribution.notMem_singularSupport_iff_forall_isMicrolocallySmoothAt`) turns this into
-microlocal smoothness of `T` at every nonzero covector at `x`, since the differential of the
-inverse chart identifies the covectors at `x` with the vectors of `E`. The latter condition does
-not mention the chart, which gives the independence of the chart and the frame, and the
-projection theorem.
+$`T` is smooth near $`x` when, in a chart $`c` at $`x` and a frame, all components of its local
+representative are smooth functions near $`c(x)` ({name}`Distribution.singularSupport`). As for the
+wave front set, this is meant for a manifold without boundary: at a boundary point there is no chart
+into $`E`, so every boundary point lies in the singular support. The Euclidean theorem that a
+distribution is smooth near a point exactly when it is microlocally smooth at that point in every
+nonzero direction ({name}`Distribution.notMem_singularSupport_iff_forall_isMicrolocallySmoothAt`)
+turns this into microlocal smoothness of $`T` at every nonzero covector at $`x`, since the
+differential of the inverse chart identifies the covectors at $`x` with the vectors of $`E`. The
+latter condition does not mention the chart, which gives the independence of the chart and the
+frame, and the projection theorem.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.2 (the wave front set on a manifold, after Theorem 8.2.4) and §8.1 (the
   wave front set of a vector-valued distribution).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, Lecture I, §7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, Lecture I, §7.
 -/
 
 public section
@@ -163,31 +173,32 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I] [IsManifold I ∞ M]
 
-/-- A real functional `T` on bundle tests is **microlocally smooth** at a covector `ξ` at `x` if,
-in some smooth chart `c` at `x` with smooth inverse and some frame `t` over its source, every
-component of the local representative of `T` is microlocally smooth at `c x` in the direction of
-the covector `ξ ∘ D(c⁻¹)(c x)` read in the chart, identified with a vector of `E` through the inner
-product. The chart and the frame do not matter (`TauCeti.BundleTest.isMicrolocallySmoothAt_iff`).
+/-- A real functional {lean}`T` on bundle tests is *microlocally smooth* at a covector {lean}`ξ` at
+{lean}`x` if, in some smooth chart $`c` at {lean}`x` with smooth inverse and some frame $`t` over
+its source, every component of the local representative of {lean}`T` is microlocally smooth at
+$`c(x)` in the direction of the covector $`\xi \circ D(c^{-1})(c x)` read in the chart, identified
+with a vector of {lean}`E` through the inner product. The chart and the frame do not matter
+({forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_iff`).
 
-The notion is meant for a boundaryless model `I`, where such charts exist at every point. At a
-boundary point of a manifold with boundary there is no chart into `E`, and `T` is never
+The notion is meant for a boundaryless model {name}`I`, where such charts exist at every point. At a
+boundary point of a manifold with boundary there is no chart into {lean}`E`, and {lean}`T` is never
 microlocally smooth there. -/
 def IsMicrolocallySmoothAt (T : BundleTest I F V →L_c[ℝ] ℝ) (x : M)
     (ξ : TangentSpace I x →L[ℝ] ℝ) : Prop :=
   IsMicrolocallyAt (fun _ S y η ↦ S.IsMicrolocallySmoothAt y η) T x ξ
 
-/-- Microlocal smoothness is `TauCeti.BundleTest.IsMicrolocallyAt` for
-`Distribution.IsMicrolocallySmoothAt`. -/
+/-- Microlocal smoothness is {name}`TauCeti.BundleTest.IsMicrolocallyAt` for
+{name}`Distribution.IsMicrolocallySmoothAt`. -/
 theorem isMicrolocallySmoothAt_def {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace I x →L[ℝ] ℝ} :
     IsMicrolocallySmoothAt T x ξ ↔
       IsMicrolocallyAt (fun _ S y η ↦ S.IsMicrolocallySmoothAt y η) T x ξ :=
   Iff.rfl
 
-/-- **Microlocal smoothness in any chart and frame.** For a smooth chart `c` at `x` with smooth
-inverse and a frame `t` over its source, `T` is microlocally smooth at the covector `ξ` at `x`
-exactly when every component of its local representative in `(t, c)` is microlocally smooth at
-`c x` in the direction of `ξ` read in the chart. -/
+/-- *Microlocal smoothness in any chart and frame.* For a smooth chart {lean}`c` at {lean}`x` with
+smooth inverse and a frame {lean}`t` over its source, {lean}`T` is microlocally smooth at the
+covector {lean}`ξ` at {lean}`x` exactly when every component of its local representative in
+$`(t, c)` is microlocally smooth at {lean}`c x` in the direction of {lean}`ξ` read in the chart. -/
 theorem isMicrolocallySmoothAt_iff (T : BundleTest I F V →L_c[ℝ] ℝ)
     {t : Trivialization F (π F V)} [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
     (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target)
@@ -197,13 +208,14 @@ theorem isMicrolocallySmoothAt_iff (T : BundleTest I F V →L_c[ℝ] ℝ)
         ((toDual ℝ E).symm (ξ ∘L mfderiv 𝓘(ℝ, E) I c.symm (c x))) :=
   isMicrolocallyAt_iff isInvariantMicrolocalRegularity_isMicrolocallySmoothAt T hc hcs hct hx ξ
 
-/-- **A cut-off chart component near a regular covector.** Let `P` be an invariant notion of
-microlocal regularity, `e` a smooth chart with smooth inverse over which `V` is trivialized by `t`,
-whose inverse agrees with that of a chart `c` near `c x`, and `θ` a cutoff supported in the target
-of `e`. If `T` satisfies `P` at the covector `ξ` at `x`, then the component of `T` along `w` in `e`
-and `t`, cut off by `θ` and extended by zero to `E`, satisfies `P` at `c x` in the direction of `ξ`
-read in the chart `c`. If `c x` is not in the target of `e`, it is not in the support of the cut-off
-component. -/
+/-- *A cut-off chart component near a regular covector.* Let {lean}`P` be an invariant notion of
+microlocal regularity, {lean}`e` a smooth chart with smooth inverse over which {lean}`V` is
+trivialized by {lean}`t`, whose inverse agrees with that of a chart {lean}`c` near {lean}`c x`, and
+{lean}`θ` a cutoff supported in the target of {lean}`e`. If {lean}`T` satisfies {lean}`P` at the
+covector {lean}`ξ` at {lean}`x`, then the component of {lean}`T` along {lean}`w` in {lean}`e` and
+{lean}`t`, cut off by {lean}`θ` and extended by zero to {lean}`E`, satisfies {lean}`P` at
+{lean}`c x` in the direction of {lean}`ξ` read in the chart {lean}`c`. If {lean}`c x` is not in the
+target of {lean}`e`, it is not in the support of the cut-off component. -/
 theorem IsMicrolocallyAt.cutoffCLM_chartComponent
     {P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → E → Prop} (hP : IsInvariantMicrolocalRegularity P)
     {T : BundleTest I F V →L_c[ℝ] ℝ}
@@ -243,14 +255,15 @@ theorem IsMicrolocallyAt.cutoffCLM_chartComponent
     exact hθs ⟨(Distribution.dsupport_cutoffCLM_subset_inter hθ hθs S hd).1, trivial⟩
 
 variable (I) in
-/-- The **wave front set** of a real functional `T` on bundle tests, for instance a distributional
-section of a bundle: the nonzero covectors of `M` at which `T` is not microlocally smooth. -/
+/-- The *wave front set* of a real functional {lean}`T` on bundle tests, for instance a
+distributional section of a bundle: the nonzero covectors of {lean}`M` at which {lean}`T` is not
+microlocally smooth. -/
 def waveFrontSet (T : BundleTest I F V →L_c[ℝ] ℝ) : Set (CotangentBundle I M) :=
   microlocalSingularSet I (fun _ S y η ↦ S.IsMicrolocallySmoothAt y η) T
 
 variable (I) in
-/-- The wave front set is `TauCeti.BundleTest.microlocalSingularSet` for
-`Distribution.IsMicrolocallySmoothAt`. -/
+/-- The wave front set is {name}`TauCeti.BundleTest.microlocalSingularSet` for
+{name}`Distribution.IsMicrolocallySmoothAt`. -/
 theorem waveFrontSet_eq_microlocalSingularSet (T : BundleTest I F V →L_c[ℝ] ℝ) :
     waveFrontSet I T = microlocalSingularSet I (fun _ S y η ↦ S.IsMicrolocallySmoothAt y η) T :=
   (rfl)
@@ -277,11 +290,11 @@ theorem comp_mfderiv_ne_zero_of_surjective
 theorem waveFrontSet_zero [I.Boundaryless] : waveFrontSet I (0 : BundleTest I F V →L_c[ℝ] ℝ) = ∅ :=
   microlocalSingularSet_zero isInvariantMicrolocalRegularity_isMicrolocallySmoothAt
 
-/-- **Wave front covectors of the chart components.** Let `c` be a smooth chart with smooth inverse
-and `t` a frame over its source. If a covector `ξ` at a point `x` of the chart source, read in the
-chart, is a wave front covector of the component of `T` along some `v`, or a zero covector over the
-support of that component, then `ξ` is a wave front covector of `T`, or `ξ = 0` and `x` lies in the
-support of `T`. -/
+/-- *Wave front covectors of the chart components.* Let {lean}`c` be a smooth chart with smooth
+inverse and {lean}`t` a frame over its source. If a covector {lean}`ξ` at a point {lean}`x` of the
+chart source, read in the chart, is a wave front covector of the component of {lean}`T` along some
+{lean}`v`, or a zero covector over the support of that component, then {lean}`ξ` is a wave front
+covector of {lean}`T`, or $`\xi = 0` and {lean}`x` lies in the support of {lean}`T`. -/
 theorem mem_waveFrontSet_or_of_mem_chartComponent {T : BundleTest I F V →L_c[ℝ] ℝ}
     {t : Trivialization F (π F V)} [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
     (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target)
@@ -313,18 +326,18 @@ theorem mk_smul_mem_waveFrontSet_iff {T : BundleTest I F V →L_c[ℝ] ℝ} {x :
     TotalSpace.mk x (r • ξ) ∈ waveFrontSet I T ↔ TotalSpace.mk x ξ ∈ waveFrontSet I T :=
   mk_smul_mem_microlocalSingularSet_iff isInvariantMicrolocalRegularity_isMicrolocallySmoothAt hr
 
-/-- A real functional is microlocally smooth at `-ξ` exactly when it is microlocally smooth at `ξ`:
-its components are real distributions, and conjugation reflects microlocal smoothness in the
-frequency variable (`Distribution.isMicrolocallySmoothAt_conj_iff`). -/
+/-- A real functional is microlocally smooth at $`-\xi` exactly when it is microlocally smooth at
+{lean}`ξ`: its components are real distributions, and conjugation reflects microlocal smoothness in
+the frequency variable ({name}`Distribution.isMicrolocallySmoothAt_conj_iff`). -/
 @[simp]
 theorem isMicrolocallySmoothAt_neg_iff {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace I x →L[ℝ] ℝ} :
     IsMicrolocallySmoothAt T x (-ξ) ↔ IsMicrolocallySmoothAt T x ξ :=
   isMicrolocallyAt_neg_iff fun _ _ _ _ ↦ Distribution.isMicrolocallySmoothAt_conj_iff
 
-/-- **The wave front set is symmetric**: it contains `-ξ` exactly when it contains `ξ`. With
-`TauCeti.BundleTest.mk_smul_mem_waveFrontSet_iff`, it is invariant under every nonzero real scaling
-of the covectors. -/
+/-- *The wave front set is symmetric*: it contains $`-\xi` exactly when it contains {lean}`ξ`. With
+{name}`TauCeti.BundleTest.mk_smul_mem_waveFrontSet_iff`, it is invariant under every nonzero real
+scaling of the covectors. -/
 theorem mk_neg_mem_waveFrontSet_iff {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace I x →L[ℝ] ℝ} :
     TotalSpace.mk x (-ξ) ∈ waveFrontSet I T ↔ TotalSpace.mk x ξ ∈ waveFrontSet I T :=
@@ -374,18 +387,18 @@ theorem waveFrontSet_add_subset (S T : BundleTest I F V →L_c[ℝ] ℝ) :
     waveFrontSet I (S + T) ⊆ waveFrontSet I S ∪ waveFrontSet I T :=
   microlocalSingularSet_add_subset isInvariantMicrolocalRegularity_isMicrolocallySmoothAt S T
 
-/-- A real multiple of `T` has wave front set contained in that of `T`. -/
+/-- A real multiple of {lean}`T` has wave front set contained in that of {lean}`T`. -/
 theorem waveFrontSet_smul_subset (a : ℝ) (T : BundleTest I F V →L_c[ℝ] ℝ) :
     waveFrontSet I (a • T) ⊆ waveFrontSet I T :=
   microlocalSingularSet_smul_subset isInvariantMicrolocalRegularity_isMicrolocallySmoothAt a T
 
-/-- A nonzero real multiple of `T` has the same wave front set as `T`. -/
+/-- A nonzero real multiple of {lean}`T` has the same wave front set as {lean}`T`. -/
 @[simp]
 theorem waveFrontSet_smul {a : ℝ} (ha : a ≠ 0) (T : BundleTest I F V →L_c[ℝ] ℝ) :
     waveFrontSet I (a • T) = waveFrontSet I T :=
   microlocalSingularSet_smul isInvariantMicrolocalRegularity_isMicrolocallySmoothAt ha T
 
-/-- The negative of `T` has the same wave front set as `T`. -/
+/-- The negative of {lean}`T` has the same wave front set as {lean}`T`. -/
 @[simp]
 theorem waveFrontSet_neg (T : BundleTest I F V →L_c[ℝ] ℝ) :
     waveFrontSet I (-T) = waveFrontSet I T :=
@@ -424,11 +437,11 @@ variable {E' H' N F' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
   [FiberBundle F' W] [VectorBundle ℝ F' W]
   [ContMDiffVectorBundle ∞ F' W J] [IsManifold J ∞ N]
 
-/-- **Wave front sets of pullbacks.** Let `f : M → N` come with linear maps
-`A x : T_x M → T_{f x} N`, for instance `D f(x)`. If `S` is microlocally smooth at every nonzero
-covector `ξ` at `x` such that `T` is microlocally smooth at `f x` at every `η` with
-`η ∘ A x = ξ`, then every covector of the wave front set of `S` at `x` is `η ∘ A x` for some
-`(f x, η)` in the wave front set of `T`. -/
+/-- *Wave front sets of pullbacks.* Let $`f : M \to N` come with linear maps
+$`A x : T_x M \to T_{f x} N`, for instance $`D f(x)`. If {lean}`S` is microlocally smooth at every
+nonzero covector $`\xi` at $`x` such that {lean}`T` is microlocally smooth at $`f(x)` at every
+$`\eta` with $`\eta \circ A x = \xi`, then every covector of the wave front set of {lean}`S` at $`x`
+is $`\eta \circ A x` for some $`(f x, \eta)` in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_subset_of_isMicrolocallySmoothAt {S : BundleTest I F V →L_c[ℝ] ℝ}
     {T : BundleTest J F' W →L_c[ℝ] ℝ} {f : M → N}
     {A : ∀ x, TangentSpace I x →L[ℝ] TangentSpace J (f x)}
@@ -447,7 +460,7 @@ theorem waveFrontSet_subset_of_isMicrolocallySmoothAt {S : BundleTest I F V →L
 
 end Pullback
 
-/-- **Microlocal smoothness is an open condition.** The covectors at which a real functional on
+/-- *Microlocal smoothness is an open condition.* The covectors at which a real functional on
 bundle tests is microlocally smooth form an open subset of the cotangent bundle. -/
 theorem isOpen_setOf_isMicrolocallySmoothAt (T : BundleTest I F V →L_c[ℝ] ℝ) :
     IsOpen {p : CotangentBundle I M | IsMicrolocallySmoothAt T p.proj p.snd} :=
@@ -460,16 +473,17 @@ section SingularSupport
 variable [MeasurableSpace E] [BorelSpace E]
 
 variable (I) in
-/-- The **singular support** of a real functional `T` on bundle tests: the points `x` near which
-`T` is not smooth, that is, such that in no smooth chart `c` at `x` with smooth inverse and frame
-`t` over its source are all the components of the local representative of `T` smooth functions
-near `c x`. The chart and the frame do not matter (`TauCeti.BundleTest.notMem_singularSupport_iff`),
-and on a manifold without boundary the singular support is the projection of the wave front set
-(`TauCeti.BundleTest.proj_image_waveFrontSet`).
+/-- The *singular support* of a real functional {lean}`T` on bundle tests: the points $`x` near
+which {lean}`T` is not smooth, that is, such that in no smooth chart $`c` at $`x` with smooth
+inverse and frame $`t` over its source are all the components of the local representative of
+{lean}`T` smooth functions near $`c(x)`. The chart and the frame do not matter
+({forward}`TauCeti.BundleTest.notMem_singularSupport_iff`), and on a manifold without boundary the
+singular support is the projection of the wave front set
+({forward}`TauCeti.BundleTest.proj_image_waveFrontSet`).
 
-The notion is meant for a boundaryless model `I`, where such charts exist at every point. At a
-boundary point of a manifold with boundary there is no chart into `E`, so every boundary point lies
-in the singular support, even for `T = 0`. -/
+The notion is meant for a boundaryless model {name}`I`, where such charts exist at every point. At a
+boundary point of a manifold with boundary there is no chart into {lean}`E`, so every boundary point
+lies in the singular support, even for $`T = 0`. -/
 def singularSupport (T : BundleTest I F V →L_c[ℝ] ℝ) : Set M :=
   {x | ¬ ∃ (t : Trivialization F (π F V)) (_ : MemTrivializationAtlas t)
     (c : OpenPartialHomeomorph M E) (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
@@ -483,9 +497,9 @@ theorem mem_singularSupport_iff {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M} :
       x ∈ c.source ∧ ∀ v, c x ∉ Distribution.singularSupport (t.chartComponent c hc hct T v) :=
   Iff.rfl
 
-/-- In a smooth chart `c` at `x` with smooth inverse and a frame `t` over its source, all
-components of the local representative of `T` are smooth near `c x` exactly when `T` is
-microlocally smooth at every nonzero covector at `x`. -/
+/-- In a smooth chart {lean}`c` at {lean}`x` with smooth inverse and a frame {lean}`t` over its
+source, all components of the local representative of {lean}`T` are smooth near {lean}`c x` exactly
+when {lean}`T` is microlocally smooth at every nonzero covector at {lean}`x`. -/
 private theorem forall_notMem_singularSupport_chartComponent_iff
     (T : BundleTest I F V →L_c[ℝ] ℝ) {t : Trivialization F (π F V)} [MemTrivializationAtlas t]
     {c : OpenPartialHomeomorph M E} (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
@@ -499,9 +513,10 @@ private theorem forall_notMem_singularSupport_chartComponent_iff
       (forall_chartComponent_iff_forall_isMicrolocallyAt
         isInvariantMicrolocalRegularity_isMicrolocallySmoothAt T hc hcs hct hx)
 
-/-- **The singular support in any chart and frame.** For a smooth chart `c` at `x` with smooth
-inverse and a frame `t` over its source, `x` lies outside the singular support of `T` exactly when
-every component of the local representative of `T` in `(t, c)` is a smooth function near `c x`. -/
+/-- *The singular support in any chart and frame.* For a smooth chart {lean}`c` at {lean}`x` with
+smooth inverse and a frame {lean}`t` over its source, {lean}`x` lies outside the singular support of
+{lean}`T` exactly when every component of the local representative of {lean}`T` in $`(t, c)` is a
+smooth function near {lean}`c x`. -/
 theorem notMem_singularSupport_iff (T : BundleTest I F V →L_c[ℝ] ℝ)
     {t : Trivialization F (π F V)} [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
     (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target)
@@ -538,8 +553,8 @@ theorem isMicrolocallySmoothAt_zero_iff_notMem_singularSupport
     obtain ⟨U, hU, hxU, u, hu, hTu⟩ := (Distribution.notMem_singularSupport_iff hcx).1 (hv v)
     exact Distribution.isMicrolocallySmoothAt_of_apply_eq_integral hU hu hTu hxU hcx _
 
-/-- On a manifold without boundary, `T` is smooth near `x` exactly when it is microlocally smooth
-at every nonzero covector at `x`. -/
+/-- On a manifold without boundary, {lean}`T` is smooth near {lean}`x` exactly when it is
+microlocally smooth at every nonzero covector at {lean}`x`. -/
 theorem notMem_singularSupport_iff_forall_isMicrolocallySmoothAt [I.Boundaryless]
     {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M} :
     x ∉ singularSupport I T ↔
@@ -548,7 +563,7 @@ theorem notMem_singularSupport_iff_forall_isMicrolocallySmoothAt [I.Boundaryless
   rw [notMem_singularSupport_iff T hc hcs hct hx]
   exact forall_notMem_singularSupport_chartComponent_iff T hc hcs hct hx
 
-/-- **The projection of the wave front set is the singular support** (Hörmander I, §8.2). -/
+/-- *The projection of the wave front set is the singular support* (Hörmander I, §8.2). -/
 theorem proj_image_waveFrontSet [I.Boundaryless] (T : BundleTest I F V →L_c[ℝ] ℝ) :
     TotalSpace.proj '' waveFrontSet I T = singularSupport I T :=
   proj_image_microlocalSingularSet fun _ ↦ notMem_singularSupport_iff_forall_isMicrolocallySmoothAt
@@ -601,7 +616,7 @@ theorem singularSupport_add_subset (S T : BundleTest I F V →L_c[ℝ] ℝ) :
   rw [chartComponent_add] at hv
   exact (Distribution.singularSupport_add_subset _ _ hv).elim (hS v) (hT v)
 
-/-- A real multiple of `T` has singular support contained in that of `T`. -/
+/-- A real multiple of {lean}`T` has singular support contained in that of {lean}`T`. -/
 theorem singularSupport_smul_subset (a : ℝ) (T : BundleTest I F V →L_c[ℝ] ℝ) :
     singularSupport I (a • T) ⊆ singularSupport I T := by
   refine fun x hx ↦ by_contra fun h ↦ ?_
@@ -610,14 +625,14 @@ theorem singularSupport_smul_subset (a : ℝ) (T : BundleTest I F V →L_c[ℝ] 
   rw [chartComponent_smul] at hv
   exact hT v (Distribution.singularSupport_smul_subset _ _ hv)
 
-/-- A nonzero real multiple of `T` has the same singular support as `T`. -/
+/-- A nonzero real multiple of {lean}`T` has the same singular support as {lean}`T`. -/
 @[simp]
 theorem singularSupport_smul {a : ℝ} (ha : a ≠ 0) (T : BundleTest I F V →L_c[ℝ] ℝ) :
     singularSupport I (a • T) = singularSupport I T := by
   refine (singularSupport_smul_subset a T).antisymm ?_
   simpa [smul_smul, inv_mul_cancel₀ ha] using singularSupport_smul_subset a⁻¹ (a • T)
 
-/-- The negative of `T` has the same singular support as `T`. -/
+/-- The negative of {lean}`T` has the same singular support as {lean}`T`. -/
 @[simp]
 theorem singularSupport_neg (T : BundleTest I F V →L_c[ℝ] ℝ) :
     singularSupport I (-T) = singularSupport I T := by
@@ -632,9 +647,9 @@ end SingularSupport
 
 /-! ### Point masses -/
 
-/-- **The wave front set of a point mass.** On a manifold without boundary, the point mass
-`δ_x ℓ : s ↦ ℓ (s x)` with a nonzero covector `ℓ` on the fibre `V x` has wave front set the
-nonzero covectors of `M` at `x`. -/
+/-- *The wave front set of a point mass.* On a manifold without boundary, the point mass
+$`\delta_x \ell : s \mapsto \ell(s(x))` with a nonzero covector {lean}`ℓ` on the fibre {lean}`V x`
+has wave front set the nonzero covectors of {lean}`M` at {lean}`x`. -/
 theorem waveFrontSet_delta [I.Boundaryless] {x : M} {ℓ : V x →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) :
     waveFrontSet I (delta (I := I) (F := F) x ℓ) = {p | p.proj = x ∧ p.snd ≠ 0} := by
   ext ⟨y, ξ⟩
@@ -673,8 +688,8 @@ theorem waveFrontSet_delta [I.Boundaryless] {x : M} {ℓ : V x →L[ℝ] ℝ} (h
       exact ⟨rfl, hne hξ⟩
     exact (Distribution.mem_waveFrontSet_iff.1 hmem).2.2 hv
 
-/-- On a manifold without boundary of positive dimension, the point mass `δ_x ℓ` with a nonzero
-covector `ℓ` on the fibre `V x` has singular support `{x}`. -/
+/-- On a manifold without boundary of positive dimension, the point mass $`\delta_x \mathcal{l}`
+with a nonzero covector {lean}`ℓ` on the fibre {lean}`V x` has singular support $`\{x\}`. -/
 theorem singularSupport_delta [MeasurableSpace E] [BorelSpace E] [I.Boundaryless] [Nontrivial E]
     {x : M} {ℓ : V x →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) :
     singularSupport I (delta (I := I) (F := F) x ℓ) = {x} := by
@@ -686,7 +701,7 @@ theorem singularSupport_delta [MeasurableSpace E] [BorelSpace E] [I.Boundaryless
 
 /-! ### Closedness of the wave front set -/
 
-/-- **The wave front set is closed** in the complement of the zero section of the cotangent
+/-- *The wave front set is closed* in the complement of the zero section of the cotangent
 bundle. -/
 theorem isOpen_diff_waveFrontSet (T : BundleTest I F V →L_c[ℝ] ℝ) :
     IsOpen (zeroSectionCompl (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) \
@@ -697,22 +712,22 @@ theorem isOpen_diff_waveFrontSet (T : BundleTest I F V →L_c[ℝ] ℝ) :
 
 section SmulLeft
 
-/-- A smooth multiple `f T` of a functional microlocally smooth at a covector `ξ` is microlocally
-smooth at `ξ`. -/
+/-- A smooth multiple $`f T` of a functional microlocally smooth at a covector {lean}`ξ` is
+microlocally smooth at {lean}`ξ`. -/
 theorem IsMicrolocallySmoothAt.smulLeftDualCLM {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace I x →L[ℝ] ℝ} (h : IsMicrolocallySmoothAt T x ξ) (f : C^∞⟮I, M; ℝ⟯) :
     IsMicrolocallySmoothAt (smulLeftDualCLM f T) x ξ :=
   IsMicrolocallyAt.smulLeftDualCLM isInvariantMicrolocalRegularity_isMicrolocallySmoothAt h f
 
-/-- Where `f` does not vanish, a smooth multiple `f T` is microlocally smooth exactly where `T`
-is. -/
+/-- Where {lean}`f` does not vanish, a smooth multiple $`f T` is microlocally smooth exactly where
+{lean}`T` is. -/
 theorem isMicrolocallySmoothAt_smulLeftDualCLM_iff {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace I x →L[ℝ] ℝ} {f : C^∞⟮I, M; ℝ⟯} (hfx : f x ≠ 0) :
     IsMicrolocallySmoothAt (smulLeftDualCLM f T) x ξ ↔ IsMicrolocallySmoothAt T x ξ :=
   isMicrolocallyAt_smulLeftDualCLM_iff isInvariantMicrolocalRegularity_isMicrolocallySmoothAt hfx
 
-/-- On a manifold without boundary, a smooth multiple `f T` is microlocally smooth at every
-covector at a point outside the support of `f`. -/
+/-- On a manifold without boundary, a smooth multiple $`f T` is microlocally smooth at every
+covector at a point outside the support of {lean}`f`. -/
 theorem isMicrolocallySmoothAt_smulLeftDualCLM_of_notMem_tsupport [I.Boundaryless]
     (T : BundleTest I F V →L_c[ℝ] ℝ) {f : C^∞⟮I, M; ℝ⟯} {x : M} (hx : x ∉ tsupport f)
     (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -720,17 +735,17 @@ theorem isMicrolocallySmoothAt_smulLeftDualCLM_of_notMem_tsupport [I.Boundaryles
   isMicrolocallyAt_smulLeftDualCLM_of_notMem_tsupport _
     isInvariantMicrolocalRegularity_isMicrolocallySmoothAt T hx ξ
 
-/-- **Smooth multiplication** (Hörmander I, §8.1 and §8.2). On a manifold without boundary, the
-wave front set of a smooth multiple `f T` lies in the wave front set of `T`, over the support of
-`f`. -/
+/-- *Smooth multiplication* (Hörmander I, §8.1 and §8.2). On a manifold without boundary, the wave
+front set of a smooth multiple $`f T` lies in the wave front set of {lean}`T`, over the support of
+{lean}`f`. -/
 theorem waveFrontSet_smulLeftDualCLM_subset [I.Boundaryless] (f : C^∞⟮I, M; ℝ⟯)
     (T : BundleTest I F V →L_c[ℝ] ℝ) :
     waveFrontSet I (smulLeftDualCLM f T) ⊆ waveFrontSet I T ∩ {p | p.proj ∈ tsupport f} :=
   microlocalSingularSet_smulLeftDualCLM_subset
     isInvariantMicrolocalRegularity_isMicrolocallySmoothAt f T
 
-/-- Over the points where `f` does not vanish, a smooth multiple `f T` has the same wave front set
-as `T`. -/
+/-- Over the points where {lean}`f` does not vanish, a smooth multiple $`f T` has the same wave
+front set as {lean}`T`. -/
 theorem mem_waveFrontSet_smulLeftDualCLM_iff {T : BundleTest I F V →L_c[ℝ] ℝ}
     {f : C^∞⟮I, M; ℝ⟯} {p : CotangentBundle I M} (hf : f p.proj ≠ 0) :
     p ∈ waveFrontSet I (smulLeftDualCLM f T) ↔ p ∈ waveFrontSet I T :=
@@ -756,7 +771,7 @@ end SmulLeft
 
 end TauCeti.BundleTest
 
-/-! ### Components of a functional on a bundle with fibre `ℂ` -/
+/-! ### Components of a functional on a bundle with fibre $`\mathbb{C}` -/
 
 namespace Bundle.Trivialization
 
@@ -772,10 +787,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   {t : Trivialization ℂ (π ℂ V)} [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
   {hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source} {hct : c.source ⊆ t.baseSet}
 
-/-- Every component of a real functional `T` in a chart and a frame of a bundle with fibre `ℂ` is
-microlocally smooth at `(y, η)` exactly when its complex component `S₁ - i Sᵢ` is microlocally
-smooth at `(y, η)` and at `(y, -η)`: the components are real, and complex conjugation reflects
-covectors. -/
+/-- Every component of a real functional {lean}`T` in a chart and a frame of a bundle with fibre
+$`\mathbb{C}` is microlocally smooth at $`(y, \eta)` exactly when its complex component
+$`S_1 - i S_i` is microlocally smooth at $`(y, \eta)` and at $`(y, -\eta)`: the components are real,
+and complex conjugation reflects covectors. -/
 theorem forall_isMicrolocallySmoothAt_chartComponent_iff {T : BundleTest I ℂ V →L_c[ℝ] ℝ}
     {y η : E} :
     (∀ v, (t.chartComponent c hc hct T v).IsMicrolocallySmoothAt y η) ↔

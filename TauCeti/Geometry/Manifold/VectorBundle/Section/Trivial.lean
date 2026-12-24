@@ -16,35 +16,44 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of trivial vector bundles
 
-A `C^n` section of `Bundle.Trivial M F` with normed fibre `F` is a `C^n` map `M → F`
-(`ContMDiffSection.trivialEquiv`), with constant sections (`ContMDiffSection.trivialConst`),
-pullbacks along `C^n` maps (`ContMDiffSection.trivialPullback`, supported in the preimage of the
-support, `ContMDiffSection.tsupport_trivialPullback_subset`) and basis coordinate expansions
-(`ContMDiffSection.trivialCoord`, `ContMDiffSection.eq_sum_trivialCoord_smul_trivialConst`).
+A $`C^n` section of {forward_lean}`Bundle.Trivial M F` with normed fibre $`F` is a $`C^n` map
+$`M \to F` ({forward}`ContMDiffSection.trivialEquiv`), with constant sections
+({forward}`ContMDiffSection.trivialConst`), pullbacks along $`C^n` maps
+({forward}`ContMDiffSection.trivialPullback`, supported in the preimage of the support,
+{forward}`ContMDiffSection.tsupport_trivialPullback_subset`) and basis coordinate expansions
+({forward}`ContMDiffSection.trivialCoord`,
+{forward}`ContMDiffSection.eq_sum_trivialCoord_smul_trivialConst`).
 
 In differential geometry—for instance for trivial Lie algebra bundles and transformation Lie
-algebroids—the fibre `W` is often a finite-dimensional Hausdorff topological module over a
-complete nontrivially normed field `𝕜` with no canonical norm (such as a topological Lie
-algebra `𝔤`). Using the coordinate model fibre `TauCeti.TrivialModel 𝕜 W`, this file provides a
-norm-free `C^n` section calculus on `Bundle.Trivial M W`:
+algebroids—the fibre $`W` is often a finite-dimensional Hausdorff topological module over a complete
+nontrivially normed field $`\mathbb{k}` with no canonical norm (such as a topological Lie algebra
+$`\mathfrak{g}`). Using the coordinate model fibre {forward_lean}`TauCeti.TrivialModel 𝕜 W`, this
+file provides a norm-free $`C^n` section calculus on {forward_lean}`Bundle.Trivial M W`:
 
-* `ContMDiffSection.modelEquiv`: `C^n⟮I, M; 𝕜⟯`-linear equivalence between `C^n` sections of
-  `Bundle.Trivial M W` and `C^n` maps `M → TauCeti.TrivialModel 𝕜 W`.
-* `ContMDiffSection.modelConst`: constant `C^n` sections of `Bundle.Trivial M W`.
-* `ContMDiffSection.modelCoord`: coordinates of a `C^n` section in a basis of `W`, yielding finite
-  basis expansions (`ContMDiffSection.eq_sum_modelCoord_smul_modelConst`).
-* `ContMDiffSection.modelMap`: pushforward of `C^n` sections along a `𝕜`-linear map `W →ₗ[𝕜] W'`.
-* `ContMDiffSection.modelPullback`: pullback of `C^n` sections along a `C^n` map `φ : N → M`.
-* `ContMDiffSection.modelDeriv`: norm-independent directional derivative of a `C^n` section,
-  agreeing with `mvfderiv` on any finite-dimensional normed fibre
-  (`ContMDiffSection.modelDeriv_eq_mvfderiv`).
-* `ContMDiffSection.modelLieDeriv`: directional derivative of a `C^n` section along a `C^m` vector
-  field (`m + 1 ≤ n`), intertwining `VectorField.mlieBracket` with the commutator of derivatives
-  (`ContMDiffSection.modelDeriv_mlieBracket`).
+* {forward}`ContMDiffSection.modelEquiv`: $`C^n\langle I, M; \mathbb{k}\rangle`-linear equivalence
+  between $`C^n` sections of {forward_lean}`Bundle.Trivial M W` and $`C^n` maps
+  {forward_lean}`M → TauCeti.TrivialModel 𝕜 W`.
+* {forward}`ContMDiffSection.modelConst`: constant $`C^n` sections of
+  {forward_lean}`Bundle.Trivial M W`.
+* {forward}`ContMDiffSection.modelCoord`: coordinates of a $`C^n` section in a basis of $`W`,
+  yielding finite basis expansions ({forward}`ContMDiffSection.eq_sum_modelCoord_smul_modelConst`).
+* {forward}`ContMDiffSection.modelMap`: pushforward of $`C^n` sections along a $`\mathbb{k}`-linear
+  map from $`W` to $`W'`.
+* {forward}`ContMDiffSection.modelPullback`: pullback of $`C^n` sections along a $`C^n` map
+  $`\varphi : N \to M`.
+* {forward}`ContMDiffSection.modelDeriv`: norm-independent directional derivative of a $`C^n`
+  section, agreeing with {name}`mvfderiv` on any finite-dimensional normed fibre
+  ({forward}`ContMDiffSection.modelDeriv_eq_mvfderiv`).
+* {forward}`ContMDiffSection.modelLieDeriv`: directional derivative of a $`C^n` section along a
+  $`C^m` vector field ($`m + 1 \le n`), intertwining {name}`VectorField.mlieBracket` with the
+  commutator of derivatives ({forward}`ContMDiffSection.modelDeriv_mlieBracket`).
 -/
 public section
 noncomputable section
@@ -58,8 +67,8 @@ variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω}
 
-/-- The `C^n⟮I, M; 𝕜⟯`-linear equivalence between `C^n` sections of `Bundle.Trivial M F` and `C^n`
-maps `M → F`. -/
+/-- The {lean}`C^n⟮I, M; 𝕜⟯`-linear equivalence between $`C^n` sections of
+{lean}`Bundle.Trivial M F` and $`C^n` maps $`M \to F`. -/
 def trivialEquiv : Cₛ^n⟮I; F, Bundle.Trivial M F⟯ ≃ₗ[C^n⟮I, M; 𝕜⟯] C^n⟮I, M; 𝓘(𝕜, F), F⟯ :=
   ⟨⟨⟨fun s ↦ ⟨fun x ↦ s x, (Bundle.Trivial.contMDiff_mk_iff.1 s.contMDiff).2⟩,
     fun _ _ ↦ by ext x; rfl⟩,
@@ -80,7 +89,8 @@ def trivialEquiv : Cₛ^n⟮I; F, Bundle.Trivial M F⟯ ≃ₗ[C^n⟮I, M; 𝕜�
     ⇑(trivialEquiv.symm f : Cₛ^n⟮I; F, Bundle.Trivial M F⟯) = ⇑f := (rfl)
 
 variable (I M n) in
-/-- Constant `C^n` sections of `Bundle.Trivial M F`, as a `𝕜`-linear map from `F`. -/
+/-- Constant $`C^n` sections of {lean}`Bundle.Trivial M F`, as a {lean}`𝕜`-linear map from
+{lean}`F`. -/
 def trivialConst : F →ₗ[𝕜] Cₛ^n⟮I; F, Bundle.Trivial M F⟯ :=
   ⟨⟨fun v ↦ trivialEquiv.symm (ContMDiffMap.const v), fun _ _ ↦ by ext x; rfl⟩,
     fun _ _ ↦ by ext x; rfl⟩
@@ -102,8 +112,8 @@ variable {E' H' N E'' H'' P : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E
   [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [TopologicalSpace H'']
   {K : ModelWithCorners 𝕜 E'' H''} [TopologicalSpace P] [ChartedSpace H'' P]
 
-/-- Pullback of `C^n` sections of `Bundle.Trivial N F` along a `C^n` map `φ : M → N`: the section
-`x ↦ s (φ x)`. -/
+/-- Pullback of $`C^n` sections of {lean}`Bundle.Trivial N F` along a $`C^n` map
+$`\varphi : M \to N`: the section $`x \mapsto s(\varphi(x))`. -/
 def trivialPullback (φ : C^n⟮I, M; J, N⟯) :
     Cₛ^n⟮J; F, Bundle.Trivial N F⟯ →ₗ[𝕜] Cₛ^n⟮I; F, Bundle.Trivial M F⟯ :=
   ⟨⟨fun s ↦ trivialEquiv.symm ((trivialEquiv (𝕜 := 𝕜) s).comp φ), fun _ _ ↦ by ext x; simp⟩,
@@ -125,8 +135,8 @@ theorem trivialPullback_comp (φ : C^n⟮J, N; K, P⟯) (ψ : C^n⟮I, M; J, N�
     trivialPullback (F := F) (φ.comp ψ) = (trivialPullback ψ).comp (trivialPullback φ) := by
   ext s x; simp
 
-/-- The pullback `x ↦ s (φ x)` of a section of a trivial bundle along a `C^n` map `φ` is
-supported in the preimage under `φ` of the support of `s`. -/
+/-- The pullback $`x \mapsto s(\varphi(x))` of a section of a trivial bundle along a $`C^n` map
+{lean}`φ` is supported in the preimage under {lean}`φ` of the support of {lean}`s`. -/
 theorem tsupport_trivialPullback_subset (φ : C^n⟮I, M; J, N⟯)
     (s : Cₛ^n⟮J; F, Bundle.Trivial N F⟯) :
     (trivialPullback φ s).tsupport ⊆ φ ⁻¹' s.tsupport := by
@@ -140,7 +150,8 @@ end TrivialPullback
 section Basis
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] {ι : Type*} (b : Module.Basis ι 𝕜 F)
 
-/-- The `i`-th coordinate of a `C^n` section of `Bundle.Trivial M F` in a basis `b` of `F`. -/
+/-- The {lean}`i`-th coordinate of a $`C^n` section of {lean}`Bundle.Trivial M F` in a basis
+{lean}`b` of {lean}`F`. -/
 def trivialCoord (i : ι) : Cₛ^n⟮I; F, Bundle.Trivial M F⟯ →ₗ[C^n⟮I, M; 𝕜⟯] C^n⟮I, M; 𝕜⟯ :=
   ⟨⟨fun s ↦ ⟨fun x ↦ b.coord i (s x),
       (LinearMap.toContinuousLinearMap (b.coord i)).contMDiff.comp (trivialEquiv s).contMDiff⟩,
@@ -155,7 +166,8 @@ def trivialCoord (i : ι) : Cₛ^n⟮I; F, Bundle.Trivial M F⟯ →ₗ[C^n⟮I,
     trivialCoord b i (trivialConst I M n (b j)) = (if i = j then 1 else 0 : C^n⟮I, M; 𝕜⟯) := by
   ext x; by_cases h : i = j <;> simp [h, Module.Basis.coord_apply]
 
-/-- Every `C^n` section of `Bundle.Trivial M F` expands in a finite basis of constant sections. -/
+/-- Every $`C^n` section of {lean}`Bundle.Trivial M F` expands in a finite basis of constant
+sections. -/
 theorem eq_sum_trivialCoord_smul_trivialConst [Fintype ι] (s : Cₛ^n⟮I; F, Bundle.Trivial M F⟯) :
     s = ∑ i, trivialCoord b i s • trivialConst I M n (b i) := by
   ext x; conv_rhs => rw [← evalLinearMap_apply, map_sum]
@@ -170,8 +182,8 @@ variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] 
   [TopologicalSpace W] [IsTopologicalAddGroup W] [ContinuousSMul 𝕜 W] [T2Space W]
   [FiniteDimensional 𝕜 W] {n : ℕ∞ω}
 
-/-- The `C^n⟮I, M; 𝕜⟯`-linear equivalence between `C^n` sections of `Bundle.Trivial M W` and `C^n`
-maps `M → TauCeti.TrivialModel 𝕜 W`. -/
+/-- The {lean}`C^n⟮I, M; 𝕜⟯`-linear equivalence between $`C^n` sections of
+{lean}`Bundle.Trivial M W` and $`C^n` maps {lean}`M → TauCeti.TrivialModel 𝕜 W`. -/
 def modelEquiv : Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯ ≃ₗ[C^n⟮I, M; 𝕜⟯]
     C^n⟮I, M; 𝓘(𝕜, TrivialModel 𝕜 W), TrivialModel 𝕜 W⟯ :=
   ⟨⟨⟨fun s ↦ ⟨fun x ↦ TrivialModel.equiv 𝕜 W (s x),
@@ -191,7 +203,8 @@ def modelEquiv : Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯ ≃ₗ[C
     modelEquiv.symm f x = (TrivialModel.equiv 𝕜 W).symm (f x) := (rfl)
 
 variable (I M n) in
-/-- Constant `C^n` sections of `Bundle.Trivial M W`, as a `𝕜`-linear map from `W`. -/
+/-- Constant $`C^n` sections of {lean}`Bundle.Trivial M W`, as a {lean}`𝕜`-linear map from
+{lean}`W`. -/
 def modelConst : W →ₗ[𝕜] Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯ :=
   ⟨⟨fun w ↦ ⟨fun _ ↦ w, TrivialModel.contMDiff_mk_iff.2 ⟨contMDiff_id, contMDiff_const⟩⟩,
     fun _ _ ↦ by ext x; rfl⟩, fun _ _ ↦ by ext x; rfl⟩
@@ -217,7 +230,8 @@ variable {E' H' N E'' H'' P W' W'' : Type*} [NormedAddCommGroup E'] [NormedSpace
   [AddCommGroup W''] [Module 𝕜 W''] [TopologicalSpace W''] [IsTopologicalAddGroup W'']
   [ContinuousSMul 𝕜 W''] [T2Space W''] [FiniteDimensional 𝕜 W'']
 
-/-- Pullback of `C^n` sections of `Bundle.Trivial M W` along a `C^n` map `φ : N → M`. -/
+/-- Pullback of $`C^n` sections of {lean}`Bundle.Trivial M W` along a $`C^n` map
+$`\varphi : N \to M`. -/
 def modelPullback (φ : C^n⟮J, N; I, M⟯) :
     Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯ →ₗ[𝕜]
       Cₛ^n⟮J; TrivialModel 𝕜 W, Bundle.Trivial N W⟯ :=
@@ -243,7 +257,7 @@ def modelPullback (φ : C^n⟮J, N; I, M⟯) :
 theorem modelPullback_comp (φ : C^n⟮J, N; I, M⟯) (ψ : C^n⟮K, P; J, N⟯) :
     modelPullback (W := W) (φ.comp ψ) = (modelPullback ψ).comp (modelPullback φ) := by ext s z; simp
 
-/-- Pushforward of `C^n` sections of `Bundle.Trivial M W` along `L : W →ₗ[𝕜] W'`. -/
+/-- Pushforward of $`C^n` sections of {lean}`Bundle.Trivial M W` along {lean}`L : W →ₗ[𝕜] W'`. -/
 def modelMap (L : W →ₗ[𝕜] W') :
     Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯ →ₗ[C^n⟮I, M; 𝕜⟯]
       Cₛ^n⟮I; TrivialModel 𝕜 W', Bundle.Trivial M W'⟯ :=
@@ -272,7 +286,8 @@ theorem modelMap_comp (L₂ : W' →ₗ[𝕜] W'') (L₁ : W →ₗ[𝕜] W') :
 
 end PullbackMap
 
-/-- The `i`-th coordinate of a `C^n` section of `Bundle.Trivial M W` in a basis `b` of `W`. -/
+/-- The {lean}`i`-th coordinate of a $`C^n` section of {lean}`Bundle.Trivial M W` in a basis
+{lean}`b` of {lean}`W`. -/
 def modelCoord {ι : Type*} (b : Module.Basis ι 𝕜 W) (i : ι) :
     Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯ →ₗ[C^n⟮I, M; 𝕜⟯] C^n⟮I, M; 𝕜⟯ :=
   ⟨⟨fun s ↦ ⟨fun x ↦ b.coord i (s x), (LinearMap.toContinuousLinearMap
@@ -291,14 +306,16 @@ def modelCoord {ι : Type*} (b : Module.Basis ι 𝕜 W) (i : ι) :
     modelCoord b i (modelConst I M n (b j)) = (if i = j then 1 else 0 : C^n⟮I, M; 𝕜⟯) := by
   ext x; by_cases h : i = j <;> simp [h, Module.Basis.coord_apply]
 
-/-- Every `C^n` section of `Bundle.Trivial M W` expands in a finite basis of constant sections. -/
+/-- Every $`C^n` section of {lean}`Bundle.Trivial M W` expands in a finite basis of constant
+sections. -/
 theorem eq_sum_modelCoord_smul_modelConst {ι : Type*} [Fintype ι] (b : Module.Basis ι 𝕜 W)
     (s : Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯) :
     s = ∑ i, modelCoord b i s • modelConst I M n (b i) := by
   ext x; conv_rhs => rw [← evalLinearMap_apply, map_sum]
   simp [evalLinearMap_apply, Module.Basis.coord_apply]
 
-/-- Norm-independent directional derivative of a `C^n` section `s` of `Bundle.Trivial M W`. -/
+/-- Norm-independent directional derivative of a $`C^n` section {lean}`s` of
+{lean}`Bundle.Trivial M W`. -/
 def modelDeriv (s : Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯) (x : M) :
     TangentSpace I x →L[𝕜] W :=
   (TrivialModel.equiv 𝕜 W).symm.toContinuousLinearMap ∘L mvfderiv I (modelEquiv s) x
@@ -350,7 +367,8 @@ theorem modelEquiv_modelDeriv_apply (s : Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle
       ((modelEquiv s).contMDiff.mdifferentiableAt hn)]
   simp only [_root_.add_apply, _root_.smul_apply, ContinuousLinearMap.smulRight_apply]
 
-/-- Directional derivative of a `C^n` section `s` along a `C^m` vector field `X` (`m + 1 ≤ n`). -/
+/-- Directional derivative of a $`C^n` section {lean}`s` along a $`C^m` vector field {lean}`X`
+($`m + 1 \le n`). -/
 def modelLieDeriv [IsManifold I 1 M] {m : ℕ∞ω} (X : Cₛ^m⟮I; E, (TangentSpace I : M → Type _)⟯)
     (s : Cₛ^n⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯) (hmn : m + 1 ≤ n := by simp) :
     Cₛ^m⟮I; TrivialModel 𝕜 W, Bundle.Trivial M W⟯ :=
@@ -369,9 +387,9 @@ theorem modelEquiv_modelLieDeriv_apply [IsManifold I 1 M] {m : ℕ∞ω}
     modelEquiv (modelLieDeriv X s hmn) x = mvfderiv I (modelEquiv s) x (X x) :=
   DFunLike.congr_fun (modelEquiv.apply_symm_apply _) x
 
-/-- `modelDeriv` sends the manifold Lie bracket of two `C^m` vector fields to the commutator of
-their directional derivatives on `C^n` sections, provided `m ≠ 0`, `m + 1 ≤ n`, and
-`minSmoothness 𝕜 2 ≤ n`. -/
+/-- {name}`modelDeriv` sends the manifold Lie bracket of two $`C^m` vector fields to the commutator
+of their directional derivatives on $`C^n` sections, provided $`m \ne 0`, $`m + 1 \le n`, and
+{lean}`minSmoothness 𝕜 2 ≤ n`. -/
 theorem modelDeriv_mlieBracket [CompleteSpace E] [IsManifold I 1 M]
     [IsManifold I (minSmoothness 𝕜 2) M] {m : ℕ∞ω}
     (X Y : Cₛ^m⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -411,8 +429,8 @@ theorem modelDeriv_mlieBracket [CompleteSpace E] [IsManifold I 1 M]
     L_mod.mvfderiv_comp_apply ((modelEquiv s).contMDiff.mdifferentiableAt hn) v]
   exact (congrArg L_mod (modelEquiv_modelDeriv_apply s x v)).symm.trans (by simp [L_mod])
 
-/-- On a finite-dimensional normed fibre `F` with `n ≠ 0`, `modelDeriv s x` coincides with
-`mvfderiv I s x`. -/
+/-- On a finite-dimensional normed fibre {lean}`F` with $`n \ne 0`, {lean}`modelDeriv s x` coincides
+with {lean}`mvfderiv I s x`. -/
 theorem modelDeriv_eq_mvfderiv {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [FiniteDimensional 𝕜 F] (s : Cₛ^n⟮I; TrivialModel 𝕜 F, Bundle.Trivial M F⟯) (x : M)
     (hn : n ≠ 0 := by simp) : modelDeriv s x = mvfderiv I s x := by

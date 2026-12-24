@@ -8,14 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of tangent fields along maps by a differential
 
-For a map `f : M → N` and a tangent field `V` along a map `γ : P → M`, the differential of `f`
-gives the tangent field `p ↦ df_{γ p} (V p)` along `f ∘ γ`. When `f` is `C^n` at `γ t`, with
-`2 ≤ n`, this transport preserves differentiability at `t`, both as a map into the tangent bundle
-and in local coordinates.
+For a map $`f : M \to N` and a tangent field $`V` along a map $`\gamma : P \to M`, the differential
+of $`f` gives the tangent field $`p \mapsto df_{\gamma p} (V p)` along $`f \circ \gamma`. When $`f`
+is $`C^n` at $`\gamma t`, with $`2 \le n`, this transport preserves differentiability at $`t`, both
+as a map into the tangent bundle and in local coordinates.
 
 The coordinate readings of a tangent field along a map in the preferred tangent-bundle
 trivializations at two points differ by the tangent coordinate change between the two charts,
@@ -23,18 +26,18 @@ wherever the map lies in both base sets.
 
 ## Main results
 
-* `TauCeti.Manifold.sectionCoord_coordChange`: two chart readings of a tangent field along a map
-  differ by the tangent coordinate change.
-* `TauCeti.Manifold.sectionCoord_eventuallyEq_coordChange`: the same relation near a parameter
-  whose image lies in both base sets.
-* `ContMDiffAt.mdifferentiableWithinAt_totalSpace_mfderiv`: the transported field is
+* {forward}`TauCeti.Manifold.sectionCoord_coordChange`: two chart readings of a tangent field along
+  a map differ by the tangent coordinate change.
+* {forward}`TauCeti.Manifold.sectionCoord_eventuallyEq_coordChange`: the same relation near a
+  parameter whose image lies in both base sets.
+* {forward}`ContMDiffAt.mdifferentiableWithinAt_totalSpace_mfderiv`: the transported field is
   differentiable within a set as a map into the tangent bundle.
-* `ContMDiffAt.mdifferentiableAt_totalSpace_mfderiv`: the unrestricted form.
-* `ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv`: the transported field has a
+* {forward}`ContMDiffAt.mdifferentiableAt_totalSpace_mfderiv`: the unrestricted form.
+* {forward}`ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv`: the transported field has a
   differentiable coordinate reading.
-* `ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv_of_mdifferentiableAt`: the field
-  `y ↦ df_y (Y y)` along `f`, for a vector field `Y` on `M` differentiable at `x`, has a
-  differentiable coordinate reading at `x`.
+* {forward}`ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv_of_mdifferentiableAt`: the field
+  $`y \mapsto df_y(Y(y))` along $`f`, for a vector field $`Y` on $`M` differentiable at $`x`, has a
+  differentiable coordinate reading at $`x`.
 -/
 
 public section
@@ -64,7 +67,7 @@ section CoordChange
 variable [IsManifold I 1 M] {X : Type*} (γ : X → M) (V : Π t, TangentSpace I (γ t))
 
 /-- The coordinate readings of a tangent field along a map in the trivializations at two points
-whose base sets contain `γ r` differ by the tangent coordinate change between them. -/
+whose base sets contain {lean}`γ r` differ by the tangent coordinate change between them. -/
 theorem sectionCoord_coordChange {x y : M} {r : X}
     (hx : γ r ∈ (trivializationAt E (TangentSpace I) x).baseSet)
     (hy : γ r ∈ (trivializationAt E (TangentSpace I) y).baseSet) :
@@ -94,9 +97,9 @@ section
 
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- The differential of a map `f` which is `C^n` at `γ t`, with `2 ≤ n`, carries a tangent field
-along `γ` which is differentiable within `s` at `t` as a map into the tangent bundle to a tangent
-field along `f ∘ γ` with the same property. -/
+/-- The differential of a map {lean}`f` which is $`C^n` at {lean}`γ t`, with $`2 \le n`, carries a
+tangent field along {lean}`γ` which is differentiable within {lean}`s` at {lean}`t` as a map into
+the tangent bundle to a tangent field along $`f \circ \gamma` with the same property. -/
 theorem _root_.ContMDiffAt.mdifferentiableWithinAt_totalSpace_mfderiv {s : Set P} {t : P}
     (hf : ContMDiffAt I J n f (γ t)) (hn : 2 ≤ n)
     (hV : MDifferentiableWithinAt K I.tangent (fun p ↦ TotalSpace.mk' E (γ p) (V p)) s t) :
@@ -112,7 +115,7 @@ theorem _root_.ContMDiffAt.mdifferentiableWithinAt_totalSpace_mfderiv {s : Set P
     exact TotalSpace.ext tangentMap_proj (heq_of_eq tangentMap_snd)
   simpa only [hmap] using htangent.comp_mdifferentiableWithinAt t hV
 
-/-- The unrestricted form of `ContMDiffAt.mdifferentiableWithinAt_totalSpace_mfderiv`. -/
+/-- The unrestricted form of {name}`ContMDiffAt.mdifferentiableWithinAt_totalSpace_mfderiv`. -/
 theorem _root_.ContMDiffAt.mdifferentiableAt_totalSpace_mfderiv {t : P}
     (hf : ContMDiffAt I J n f (γ t)) (hn : 2 ≤ n)
     (hV : MDifferentiableAt K I.tangent (fun p ↦ TotalSpace.mk' E (γ p) (V p)) t) :
@@ -123,9 +126,9 @@ theorem _root_.ContMDiffAt.mdifferentiableAt_totalSpace_mfderiv {t : P}
 
 end
 
-/-- The differential of a map `f` which is `C^n` at `γ t`, with `2 ≤ n`, carries a tangent field
-along `γ` whose coordinate reading is differentiable at `t` to a tangent field along `f ∘ γ` whose
-coordinate reading is differentiable at `t`. -/
+/-- The differential of a map {lean}`f` which is $`C^n` at {lean}`γ t`, with $`2 \le n`, carries a
+tangent field along {lean}`γ` whose coordinate reading is differentiable at {lean}`t` to a tangent
+field along $`f \circ \gamma` whose coordinate reading is differentiable at {lean}`t`. -/
 theorem _root_.ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv
     [IsManifold I 2 M] [IsManifold J 2 N] {t : P}
     (hf : ContMDiffAt I J n f (γ t)) (hn : 2 ≤ n) (hγ : MDifferentiableAt K I γ t)
@@ -138,9 +141,9 @@ theorem _root_.ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv
         (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t))).1 hV))
     (FiberBundle.mem_baseSet_trivializationAt F (TangentSpace J) (f (γ t)))
 
-/-- For a map `f` which is `C^n` at `x`, with `2 ≤ n`, and a vector field `Y` on `M`
-differentiable at `x`, the field `y ↦ df_y (Y y)` along `f` has a coordinate reading which is
-differentiable at `x`. -/
+/-- For a map {lean}`f` which is $`C^n` at {lean}`x`, with $`2 \le n`, and a vector field {lean}`Y`
+on {lean}`M` differentiable at {lean}`x`, the field $`y \mapsto df_y(Y(y))` along {lean}`f` has a
+coordinate reading which is differentiable at {lean}`x`. -/
 theorem _root_.ContMDiffAt.mdifferentiableAt_sectionCoord_mfderiv_of_mdifferentiableAt
     [IsManifold I 1 M] [IsManifold J 2 N] {x : M}
     (hf : ContMDiffAt I J n f x) (hn : 2 ≤ n) {Y : Π y : M, TangentSpace I y}

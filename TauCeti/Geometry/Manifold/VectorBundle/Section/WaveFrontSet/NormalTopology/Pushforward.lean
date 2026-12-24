@@ -9,62 +9,68 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.SmoothMa
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology.Density
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Pushforward
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the pushforward of distribution densities in the normal topology
 
-Let `f : X → Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
-inner product spaces, let `χ` be a compactly supported smooth function on `X`, and let `Γ` be a cone
-of nonzero covectors of `X`, closed in the complement of the zero section. A distribution density
-`T` on `X` is pushed forward along `f` with the cutoff `χ` as `f_* (χ T) : s ↦ T (χ (s ∘ f))`
-(`TauCeti.BundleTest.cutoffPushforwardCLM`). If the wave front set of `T` lies in `Γ`, that of
-`f_* (χ T)` lies in the fixed cone
+Let $`f : X \to Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
+inner product spaces, let $`\chi` be a compactly supported smooth function on $`X`, and let
+$`\Gamma` be a cone of nonzero covectors of $`X`, closed in the complement of the zero section. A
+distribution density $`T` on $`X` is pushed forward along $`f` with the cutoff $`\chi` as
+$`f_*(\chi T) : s \mapsto T(\chi (s \circ f))` ({name}`TauCeti.BundleTest.cutoffPushforwardCLM`). If
+the wave front set of $`T` lies in $`\Gamma`, that of $`f_*(\chi T)` lies in the fixed cone
 
-`f_* (Γ, supp χ) = {(f x, η) | x ∈ supp χ, (x, η ∘ D f(x)) ∈ Γ, or η ≠ 0 and η ∘ D f(x) = 0}`
+$`f_*(\Gamma, \operatorname{supp} \chi) = \{(f(x), \eta) \mid x \in \operatorname{supp} \chi, (x, \eta \circ D f(x)) \in \Gamma, \text{ or } \eta \neq 0 \text{ and } \eta \circ D f(x) = 0\}`
 
-(`ContMDiffMap.covectorPushforward`,
-`TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`, from
-`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Pushforward`), which depends on `Γ`
-and `supp χ` but not on `T`. The covectors `η ≠ 0` with `η ∘ D f(x) = 0` lie over critical
-points of `f` and cannot be omitted. This file proves that the pushforward is continuous for the
-normal topologies of Hörmander's spaces of distribution densities on the manifolds
-(`TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM`):
+({name}`ContMDiffMap.covectorPushforward`,
+{name}`TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`, from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Pushforward`), which depends on
+$`\Gamma` and $`\operatorname{supp}(\chi)` but not on $`T`. The covectors $`\eta \ne 0` with
+$`\eta \circ D f(x) = 0` lie over critical points of $`f` and cannot be omitted. This file proves
+that the pushforward is continuous for the normal topologies of Hörmander's spaces of distribution
+densities on the manifolds
+({forward}`TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM`):
 
-`f_* (χ ·) : 𝓓'_Γ(X) →L[ℝ] 𝓓'_{f_* (Γ, supp χ)}(Y)`.
+$`f_*(\chi \cdot)`, a continuous $`\mathbb{R}`-linear map from $`\mathcal{D}'_{\Gamma}(X)` to
+$`\mathcal{D}'_{f_*(\Gamma, \operatorname{supp} \chi)}(Y)`.
 
-This is the manifold version of the continuity of the pushforward in the normal topology
-(Brouder, Dang and Hélein, §6; `TauCeti.WaveFrontSpace.cutoffPushforwardCLM` on open subsets of
+This is the manifold version of the continuity of the pushforward in the normal topology (Brouder,
+Dang and Hélein, §6; {name}`TauCeti.WaveFrontSpace.cutoffPushforwardCLM` on open subsets of
 Euclidean spaces).
 
 ## The argument
 
-Continuity into `𝓓'_{f_* (Γ, supp χ)}(Y)` is checked near each point `z` of each preferred chart
-target `c'(dom c')`
-(`TauCeti.BundleTest.ChartWaveFrontSpace.continuous_of_forall_exists_restrictCLM`). Let
-`y = c'⁻¹ z`. The points of `supp χ` over `y` form a compact set, which a finite smooth partition of
-unity `ρ` splits among preferred charts `c_i` of `X` whose sources `f` maps into the source of `c'`.
-The remaining piece `(1 - ∑ ρ) χ` of the cutoff vanishes near these points, so `f` maps its
-support to a compact set missing `y`, and the pushforward with that cutoff vanishes on a
-neighbourhood `B` of `z` read in `c'`, whatever `T` is. On `B` the reading of `f_* (χ T)` is thus
-the sum of the readings of the pushforwards `f_* (ρ_i χ T)`, and each of them is the Euclidean
-pushforward of the reading of `T` in `c_i` along `c' ∘ f ∘ c_i⁻¹`, with the cutoff
-`(ρ_i χ) ∘ c_i⁻¹` (`TauCeti.BundleTest.chartComponent_cutoffPushforwardCLM_eq`). The Euclidean
-pushforward is continuous for the normal topologies
-(`TauCeti.WaveFrontSpace.cutoffPushforwardCLM`) and lands in the reading of
-`f_* (Γ, supp χ)` by the chain rule
-(`TauCeti.BundleTest.covectorPushforward_chartCone_subset_chartCone_covectorPushforward`).
+Continuity into $`\mathcal{D}'_{f_*(\Gamma, \operatorname{supp} \chi)}(Y)` is checked near each
+point $`z` of each preferred chart target $`c'(\operatorname{dom}(c'))`
+({name}`TauCeti.BundleTest.ChartWaveFrontSpace.continuous_of_forall_exists_restrictCLM`). Let
+$`y = c'^{-1} z`. The points of $`\operatorname{supp}(\chi)` over $`y` form a compact set, which a
+finite smooth partition of unity $`\rho` splits among preferred charts $`c_i` of $`X` whose sources
+$`f` maps into the source of $`c'`. The remaining piece $`(1 - \sum \rho) \chi` of the cutoff
+vanishes near these points, so $`f` maps its support to a compact set missing $`y`, and the
+pushforward with that cutoff vanishes on a neighbourhood $`B` of $`z` read in $`c'`, whatever $`T`
+is. On $`B` the reading of $`f_*(\chi T)` is thus the sum of the readings of the pushforwards
+$`f_*(\rho_i \chi T)`, and each of them is the Euclidean pushforward of the reading of $`T` in
+$`c_i` along $`c' \circ f \circ c_i^{-1}`, with the cutoff $`(\rho_i \chi) \circ c_i^{-1}`
+({name}`TauCeti.BundleTest.chartComponent_cutoffPushforwardCLM_eq`). The Euclidean pushforward is
+continuous for the normal topologies ({name}`TauCeti.WaveFrontSpace.cutoffPushforwardCLM`) and lands
+in the reading of $`f_*(\Gamma, \operatorname{supp} \chi)` by the chain rule
+({forward}`TauCeti.BundleTest.covectorPushforward_chartCone_subset_chartCone_covectorPushforward`).
 
 ## Main declarations
 
-* `TauCeti.BundleTest.covectorPushforward_chartCone_subset_chartCone_covectorPushforward`: the
-  pushed-forward cone, read in charts.
-* `TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM`: the pushforward
-  `𝓓'_Γ(X) →L[ℝ] 𝓓'_{f_* (Γ, supp χ)}(Y)`, with
-  `TauCeti.BundleTest.DensityWaveFrontSpace.toFunctional_cutoffPushforwardCLM`.
+* {forward}`TauCeti.BundleTest.covectorPushforward_chartCone_subset_chartCone_covectorPushforward`:
+  the pushed-forward cone, read in charts.
+* {forward}`TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM`: the pushforward
+  $`f_*(\chi \cdot)` as a continuous $`\mathbb{R}`-linear map from $`\mathcal{D}'_{\Gamma}(X)` to
+  $`\mathcal{D}'_{f_*(\Gamma, \operatorname{supp} \chi)}(Y)`, with
+  {forward}`TauCeti.BundleTest.DensityWaveFrontSpace.toFunctional_cutoffPushforwardCLM`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.13 (the wave front set of a pushforward) and §8.2 (the wave front set
   on a manifold, after Theorem 8.2.4).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -94,10 +100,11 @@ open BundleDistribution
 variable {f : C^∞⟮I, X; J, Y⟯}
 
 omit [T2Space X] [T2Space Y] in
-/-- **The pushed-forward cone in charts.** Let `A` be a set of points of the domain of the
-coordinate expression `Φ = c_α ∘ f ∘ c_β⁻¹` of `f` in the preferred charts `c_β` of `X` and `c_α`
-of `Y`, read by `c_β⁻¹` in a set `K`. Then the Euclidean pushforward over `A` along `Φ` of the
-reading of `Γ` in `c_β` lies in the reading of `f_* (Γ, K)` in `c_α`. -/
+/-- *The pushed-forward cone in charts.* Let {lean}`A` be a set of points of the domain of the
+coordinate expression $`\Phi = c_{\alpha} \circ f \circ c_{\beta}^{-1}` of {lean}`f` in the
+preferred charts $`c_{\beta}` of {lean}`X` and $`c_{\alpha}` of {lean}`Y`, read by $`c_{\beta}^{-1}`
+in a set {lean}`K`. Then the Euclidean pushforward over {lean}`A` along $`\Phi` of the reading of
+{lean}`Γ` in $`c_{\beta}` lies in the reading of $`f_*(\Gamma, K)` in $`c_{\alpha}`. -/
 theorem covectorPushforward_chartCone_subset_chartCone_covectorPushforward
     {Γ : Set (CotangentBundle I X)} {K : Set X} (β : X) (α : Y) {A : Set E}
     (hA : ∀ z ∈ A, z ∈ f.chartPreimage (scalarDensityChart I β) (scalarDensityChart J α) ∧
@@ -138,8 +145,8 @@ theorem covectorPushforward_chartCone_subset_chartCone_covectorPushforward
 namespace DensityWaveFrontSpace
 
 omit [I.Boundaryless] [T2Space X] [J.Boundaryless] [T2Space Y] in
-/-- Splitting the cutoff `χ` as `∑ ρ i χ + (1 - ∑ ρ i) χ` splits the pushforward `f_* (χ T)`
-accordingly. -/
+/-- Splitting the cutoff {lean}`χ` as $`\sum \rho(i) \chi + (1 - \sum \rho(i)) \chi` splits the
+pushforward $`f_*(\chi T)` accordingly. -/
 private theorem cutoffPushforwardCLM_eq_sum_add {ι : Type*} [Fintype ι] (ρ : ι → C^∞⟮I, X; ℝ⟯)
     {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ) (T : BundleTest I ℝ (Trivial X ℝ) →L_c[ℝ] ℝ) :
     cutoffPushforwardCLM χ hχ f T = ∑ i, cutoffPushforwardCLM (ρ i * χ) hχ.mul_left f T +
@@ -148,8 +155,9 @@ private theorem cutoffPushforwardCLM_eq_sum_add {ι : Type*} [Fintype ι] (ρ : 
   simp only [add_sub_cancel, one_mul]
 
 omit [I.Boundaryless] in
-/-- If `f` maps the support of `ψ` away from the points read in `B` by the preferred chart `c_α`,
-then the reading of `f_* (ψ T)` in `c_α` vanishes on `B`, for every `T`. -/
+/-- If {lean}`f` maps the support of {lean}`ψ` away from the points read in {lean}`B` by the
+preferred chart $`c_{\alpha}`, then the reading of $`f_*(\psi T)` in $`c_{\alpha}` vanishes on
+{lean}`B`, for every {lean}`T`. -/
 private theorem restrictCLM_densityReading_cutoffPushforwardCLM_eq_zero {ψ : C^∞⟮I, X; ℝ⟯}
     (hψ : HasCompactSupport ψ) (α : Y) {B : Opens E'}
     (hB : ∀ w ∈ B, w ∈ (scalarDensityChart J α).target ∧
@@ -167,11 +175,12 @@ variable {Γ : Set (CotangentBundle I X)}
   (hΓ0 : ∀ p ∈ Γ, p.snd ≠ 0)
 
 include hΓ hcone hΓ0 in
-/-- **One piece of the pushforward, in charts.** For a cutoff `ψ` supported in the source of the
-preferred chart `c_β` of `X`, over the source of the preferred chart `c_α` of `Y`, and in the
-support of `χ`, the restriction to `B` of the reading in `c_α` of `f_* (ψ u)` depends continuously
-on `u ∈ 𝓓'_Γ(X)`, with values in the reading of `f_* (Γ, supp χ)`. It is the Euclidean pushforward
-of the reading of `u` in `c_β`. -/
+/-- *One piece of the pushforward, in charts.* For a cutoff {lean}`ψ` supported in the source of the
+preferred chart $`c_{\beta}` of {lean}`X`, over the source of the preferred chart $`c_{\alpha}` of
+{lean}`Y`, and in the support of {lean}`χ`, the restriction to {lean}`B` of the reading in
+$`c_{\alpha}` of $`f_*(\psi u)` depends continuously on $`u \in \mathcal{D}'_{\Gamma}(X)`, with
+values in the reading of $`f_*(\Gamma, \operatorname{supp} \chi)`. It is the Euclidean pushforward
+of the reading of $`u` in $`c_{\beta}`. -/
 private theorem exists_restrictCLM_densityReading_cutoffPushforwardCLM {χ ψ : C^∞⟮I, X; ℝ⟯}
     (hψ : HasCompactSupport ψ) (hψχ : tsupport ψ ⊆ tsupport χ) (β : X) (α : Y)
     (hψc : tsupport ψ ⊆ (scalarDensityChart I β).source ∩ f ⁻¹' (scalarDensityChart J α).source)
@@ -222,10 +231,11 @@ private theorem exists_restrictCLM_densityReading_cutoffPushforwardCLM {χ ψ : 
     (contMDiffOn_baseSetChart _ α) f (by simp) (by simp) hψ hψc hψ' u.toFunctional 1]
 
 include hΓ hcone hΓ0 in
-/-- **The pushforward, near a point of a chart.** Near each point `z` of the target of the
-preferred chart `c_α` of `Y`, the restriction of the reading in `c_α` of `f_* (χ u)` depends
-continuously on `u ∈ 𝓓'_Γ(X)`: on a neighbourhood of `z` it is a finite sum of Euclidean
-pushforwards of readings of `u` in preferred charts of `X`. -/
+/-- *The pushforward, near a point of a chart.* Near each point {lean}`z` of the target of the
+preferred chart $`c_{\alpha}` of {lean}`Y`, the restriction of the reading in $`c_{\alpha}` of
+$`f_*(\chi u)` depends continuously on $`u \in \mathcal{D}'_{\Gamma}(X)`: on a neighbourhood of
+{lean}`z` it is a finite sum of Euclidean pushforwards of readings of $`u` in preferred charts of
+{lean}`X`. -/
 private theorem exists_continuous_restrictCLM_densityReading_cutoffPushforwardCLM
     {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ) (α : Y) {z : E'}
     (hz : z ∈ (scalarDensityChart J α).target) :
@@ -265,12 +275,14 @@ private theorem exists_continuous_restrictCLM_densityReading_cutoffPushforwardCL
   simp [hP]
 
 include hΓ hcone hΓ0 in
-/-- **Continuity of the pushforward in the normal topology.** Let `χ` be a compactly supported
-smooth function on `X` and `Γ` a cone of nonzero covectors of `X`, closed in the complement of the
-zero section. Then the pushforward `T ↦ f_* (χ T)` (`TauCeti.BundleTest.cutoffPushforwardCLM`) is
-a continuous linear map from `𝓓'_Γ(X)` to `𝓓'_{f_* (Γ, supp χ)}(Y)`, for the normal topologies,
-where `f_* (Γ, supp χ)` is the fixed cone `ContMDiffMap.covectorPushforward`, which contains the
-wave front set of every such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). -/
+/-- *Continuity of the pushforward in the normal topology.* Let {lean}`χ` be a compactly supported
+smooth function on {lean}`X` and {lean}`Γ` a cone of nonzero covectors of {lean}`X`, closed in the
+complement of the zero section. Then the pushforward $`T \mapsto f_*(\chi T)`
+({name}`TauCeti.BundleTest.cutoffPushforwardCLM`) is a continuous linear map from
+$`\mathcal{D}'_{\Gamma}(X)` to $`\mathcal{D}'_{f_*(\Gamma, \operatorname{supp} \chi)}(Y)`, for the
+normal topologies, where $`f_*(\Gamma, \operatorname{supp} \chi)` is the fixed cone
+{name}`ContMDiffMap.covectorPushforward`, which contains the wave front set of every such
+pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). -/
 def cutoffPushforwardCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯) :
     DensityWaveFrontSpace Γ →L[ℝ] DensityWaveFrontSpace (f.covectorPushforward (tsupport χ) Γ) :=
   let A : DensityWaveFrontSpace Γ →ₗ[ℝ]

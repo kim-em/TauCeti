@@ -13,32 +13,37 @@ import TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Higher
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bilinear
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.HomMultiplication
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Rellich
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact multiplication at higher Sobolev orders on bordered surfaces
 
-Let `k ≥ 2`, `ℓ ≥ k`, `2 < p < ∞` and `1 < q < ∞`. Under the admissibility condition
-`k - 2/q ≤ ℓ - 2/p`, a bundle homomorphism of class `W^{ℓ-1,p}` acts compactly from
-`W^{k,q}` to `W^{k-1,q}` on a compact surface with boundary.
+Let $`k \ge 2`, $`\mathcal{l} \ge k`, $`2 < p < \infty` and $`1 < q < \infty`. Under the
+admissibility condition $`k - 2/q \le \mathcal{l} - 2/p`, a bundle homomorphism of class
+$`W^{\mathcal{l}-1,p}` acts compactly from $`W^{k,q}` to $`W^{k-1,q}` on a compact surface with
+boundary.
 
-The multiplication already acts boundedly on inputs of order `k-1`. If `q ≤ p`, this follows
-from the same-order local half-plane product at order `k-1 ≥ 1`. If `q > p`, admissibility
-implies `ℓ ≥ k+1`. Half-plane Morrey gives a `C^{k-1}` coefficient near the upper half-plane,
-so the smooth-coefficient local product applies at exponent `q`. The chart products give a
-bounded bilinear map, and the original operator factors through the bordered Rellich inclusion.
+The multiplication already acts boundedly on inputs of order $`k-1`. If $`q \le p`, this follows
+from the same-order local half-plane product at order $`k-1 \ge 1`. If $`q > p`, admissibility
+implies $`\mathcal{l} \ge k+1`. Half-plane Morrey gives a $`C^{k-1}` coefficient near the upper
+half-plane, so the smooth-coefficient local product applies at exponent $`q`. The chart products
+give a bounded bilinear map, and the original operator factors through the bordered Rellich
+inclusion.
 
 ## Main declarations
 
-* `TauCeti.BorderedSobolevSection.higherHomMulL`: the bounded bilinear multiplication.
-* `TauCeti.BorderedSobolevSection.chartValueL_higherHomMulL_ae`,
-  `TauCeti.BorderedSobolevSection.chartValueL_higherHomMulL_ae_halfCoord`: in every chart the
-  product is the pointwise application of the chart data, and of section representatives.
-* `TauCeti.BorderedSobolevSection.isCompactOperator_higherHomMulL`: compactness for a fixed
+* {forward}`TauCeti.BorderedSobolevSection.higherHomMulL`: the bounded bilinear multiplication.
+* {forward}`TauCeti.BorderedSobolevSection.chartValueL_higherHomMulL_ae`,
+  {forward}`TauCeti.BorderedSobolevSection.chartValueL_higherHomMulL_ae_halfCoord`: in every chart
+  the product is the pointwise application of the chart data, and of section representatives.
+* {forward}`TauCeti.BorderedSobolevSection.isCompactOperator_higherHomMulL`: compactness for a fixed
   coefficient.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 and Lemma C.2.2.
 -/
 
@@ -84,8 +89,8 @@ private def homMulAtLowerOrderL (hℓn : ℓ - 1 ≤ n) (hrn : r + 1 ≤ n)
     (hasAeProducts_hom_of_halfPlane A h (by omega) hℓn hrn fun hf hg ↦
       hf.clm_apply_succ_halfPlane_of_admissible hp hq hrℓ had hg)
 
-/-- A `W^{ℓ-1,p}` homomorphism acts boundedly on a `W^{r+2,q}` section with values in
-`W^{r+1,q}` in the admissible exponent range. -/
+/-- A $`W^{\mathcal{l}-1,p}` homomorphism acts boundedly on a $`W^{r+2,q}` section with values in
+$`W^{r+1,q}` in the admissible exponent range. -/
 def higherHomMulL (hℓn : ℓ - 1 ≤ n) (hrn : r + 1 ≤ n)
     (hp : 2 < p) (hq : 1 < q) (hrℓ : r + 2 ≤ ℓ)
     (had : ((r : ℝ) + 2) - 2 / (q : ℝ) ≤ (ℓ : ℝ) - 2 / (p : ℝ)) :
@@ -137,8 +142,9 @@ theorem chartValueL_higherHomMulL_ae (hℓn : ℓ - 1 ≤ n) (hrn : r + 1 ≤ n)
   exact congrArg (fun (f : Lp F₁ q (volume.restrict (A.halfSectionChartData.image j : Set ℂ))) ↦
     f z) hξ
 
-/-- **Sections.** If the chart data of `α` and `ξ` are the readings of sections `φ` and `s`, those
-of `higherHomMulL α ξ` are the readings of `x ↦ φ x (s x)`. -/
+/-- *Sections.* If the chart data of {lean}`α` and {lean}`ξ` are the readings of sections {lean}`φ`
+and {lean}`s`, those of {name}`higherHomMulL` applied to {lean}`α` and {lean}`ξ` are the readings of
+{lean}`fun x => φ x (s x)`. -/
 theorem chartValueL_higherHomMulL_ae_halfCoord (hℓn : ℓ - 1 ≤ n) (hrn : r + 1 ≤ n)
     (hp : 2 < p) (hq : 1 < q) (hrℓ : r + 2 ≤ ℓ)
     (had : ((r : ℝ) + 2) - 2 / (q : ℝ) ≤ (ℓ : ℝ) - 2 / (p : ℝ))
@@ -158,7 +164,7 @@ theorem chartValueL_higherHomMulL_ae_halfCoord (hℓn : ℓ - 1 ≤ n) (hrn : r 
   rw [hz, hφz, hsz, A.halfCoord_hom_apply h j φ s (A.mem_halfImage.1 hzj).1]
 
 /-- The action of a rough coefficient at higher order is compact, by the bordered Rellich
-inclusion from order `r+2` to order `r+1`. -/
+inclusion from order $`r+2` to order $`r+1`. -/
 theorem isCompactOperator_higherHomMulL [T2Space M] (hℓn : ℓ - 1 ≤ n) (hrn : r + 2 ≤ n)
     (hp : 2 < p) (hq : 1 < q) (hrℓ : r + 2 ≤ ℓ)
     (had : ((r : ℝ) + 2) - 2 / (q : ℝ) ≤ (ℓ : ℝ) - 2 / (p : ℝ))

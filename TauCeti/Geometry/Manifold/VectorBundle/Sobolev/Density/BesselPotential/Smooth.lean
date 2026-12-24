@@ -10,14 +10,17 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSect
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection.ChartComponent
 import TauCeti.Geometry.Manifold.VectorBundle.Section.SobolevWaveFrontSet.SingularSupport
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.OfSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of smooth sections in the distributional Sobolev spaces
 
-A square chart partition of the dual-density bundle defines the Sobolev spaces `H^s` of
+A square chart partition of the dual-density bundle defines the Sobolev spaces $`H^s` of
 distributional sections of a finite-rank real vector bundle on a compact manifold without
 boundary. A smooth section determines an element of each of these spaces, and the resulting
-real-linear map has dense range for every real order `s`.
+real-linear map has dense range for every real order $`s`.
 
 Reconstructions of tuples of Schwartz functions lie in every Sobolev order, so their singular
 supports are empty. A locally finite smooth partition of unity, subordinate to the
@@ -27,13 +30,13 @@ of the Schwartz reconstructions gives density of the smooth sections.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.forall_memSobolev_iff_singularSupport_eq_empty`: a distributional
-  section lies in every Sobolev order exactly when its singular support is empty.
-* `TauCeti.SquareChartPartition.exists_contMDiffSection_reconstruction_schwartzMap`:
+* {forward}`TauCeti.SquareChartPartition.forall_memSobolev_iff_singularSupport_eq_empty`: a
+  distributional section lies in every Sobolev order exactly when its singular support is empty.
+* {forward}`TauCeti.SquareChartPartition.exists_contMDiffSection_reconstruction_schwartzMap`:
   a Schwartz reconstruction is the distributional section of a smooth section.
-* `TauCeti.SquareChartPartition.ofContMDiffSection`: the canonical linear map of smooth sections
-  into the distributional Sobolev space.
-* `TauCeti.SquareChartPartition.denseRange_ofContMDiffSection`: that map has dense range.
+* {forward}`TauCeti.SquareChartPartition.ofContMDiffSection`: the canonical linear map of smooth
+  sections into the distributional Sobolev space.
+* {forward}`TauCeti.SquareChartPartition.denseRange_ofContMDiffSection`: that map has dense range.
 -/
 
 public section

@@ -11,6 +11,9 @@ public import TauCeti.Topology.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting tangent fields to open submanifolds
@@ -18,24 +21,24 @@ import Mathlib.Geometry.Manifold.VectorBundle.Hom
 The canonical tangent-space identifications of open submanifolds preserve regularity, at every
 order. Near every point, the tangent-bundle trivialization of an open submanifold reads tangent
 vectors as the ambient one does
-(`TauCeti.Manifold.eventually_trivializationAt_tangentSpace_opens_eq`). So a map into the tangent
-bundle of an open submanifold is `C^n` exactly when it is as a map into the ambient tangent
-bundle (`TauCeti.Manifold.contMDiffAt_tangentBundle_opens_iff`), and the same holds for native Hom
-sections restricted to open products and for restricted vector fields
-(`TauCeti.Manifold.contMDiffAt_restrictOpen_vectorField`,
-`TauCeti.Manifold.contMDiff_restrictOpen_vectorField`). Likewise a field of linear maps between
-tangent spaces along two maps, regular on the tangent bundle pulled back along the first, stays
-regular when both maps are read as maps into open submanifolds
-(`TauCeti.Manifold.contMDiff_pullback_codRestrict`) or restricted to an open subset of their source
-(`TauCeti.Manifold.contMDiff_pullback_comp_subtypeVal`), and its tangent coordinates along the
-restricted maps are those along the original maps
-(`TauCeti.Manifold.inTangentCoordinates_eq_inCoordinates_of_comp_subtypeVal`). The coordinate
-comparison uses the inherited tangent charts and applies to arbitrary normed models, without
-completeness or finite-dimensionality assumptions.
+({forward}`TauCeti.Manifold.eventually_trivializationAt_tangentSpace_opens_eq`). So a map into the
+tangent bundle of an open submanifold is $`C^n` exactly when it is as a map into the ambient tangent
+bundle ({forward}`TauCeti.Manifold.contMDiffAt_tangentBundle_opens_iff`), and the same holds for
+native Hom sections restricted to open products and for restricted vector fields
+({forward}`TauCeti.Manifold.contMDiffAt_restrictOpen_vectorField`,
+{forward}`TauCeti.Manifold.contMDiff_restrictOpen_vectorField`). Likewise a field of linear maps
+between tangent spaces along two maps, regular on the tangent bundle pulled back along the first,
+stays regular when both maps are read as maps into open submanifolds
+({forward}`TauCeti.Manifold.contMDiff_pullback_codRestrict`) or restricted to an open subset of
+their source ({forward}`TauCeti.Manifold.contMDiff_pullback_comp_subtypeVal`), and its tangent
+coordinates along the restricted maps are those along the original maps
+({forward}`TauCeti.Manifold.inTangentCoordinates_eq_inCoordinates_of_comp_subtypeVal`). The
+coordinate comparison uses the inherited tangent charts and applies to arbitrary normed models,
+without completeness or finite-dimensionality assumptions.
 
 The differential of the restriction of a map to open subsets, as a point of the ambient tangent
 bundle, is the differential of the map
-(`TauCeti.Manifold.totalSpaceMk_mfderiv_of_subtype_val_comp_eq`).
+({forward}`TauCeti.Manifold.totalSpaceMk_mfderiv_of_subtype_val_comp_eq`).
 -/
 
 public noncomputable section
@@ -54,10 +57,11 @@ variable {𝕜 E H M F H' N : Type*} [NontriviallyNormedField 𝕜]
 
 section RestrictOpenSection
 
-/-! ### Sections of the tangent bundle over open submanifolds -/
+/-! ## Sections of the tangent bundle over open submanifolds -/
 
-/-- Near a point `x` of an open submanifold `U`, the tangent-bundle trivialization of `U` at `x`
-reads every tangent vector as the ambient trivialization of `M` at `x` does. -/
+/-- Near a point {lean}`x` of an open submanifold {lean}`U`, the tangent-bundle trivialization of
+{lean}`U` at {lean}`x` reads every tangent vector as the ambient trivialization of {lean}`M` at
+{lean}`x` does. -/
 theorem eventually_trivializationAt_tangentSpace_opens_eq {U : Opens M} (x : U) :
     ∀ᶠ y in 𝓝 x, ∀ v : E,
       (trivializationAt E (TangentSpace I : U → Type _) x ⟨y, v⟩).2 =
@@ -87,10 +91,10 @@ theorem eventually_trivializationAt_tangentSpace_opens_eq {U : Opens M} (x : U) 
     _ = (trivializationAt E (TangentSpace I : M → Type _) (x : M) ⟨(y : M), v⟩).2 := by
         rw [← h']
 
-/-- **Regularity of restrictions to open submanifolds.** A map `q ↦ (g q, V q)` into the tangent
-bundle of an open submanifold `U` is `C^n` at a point exactly when the same map into the tangent
-bundle of the ambient manifold is: the tangent spaces of `U` and `M` are the same, and so are
-their trivializations near every point. -/
+/-- *Regularity of restrictions to open submanifolds.* A map $`q \mapsto (g q, V q)` into the
+tangent bundle of an open submanifold {lean}`U` is $`C^n` at a point exactly when the same map into
+the tangent bundle of the ambient manifold is: the tangent spaces of {lean}`U` and {lean}`M` are the
+same, and so are their trivializations near every point. -/
 theorem contMDiffAt_tangentBundle_opens_iff {G N' : Type*} [TopologicalSpace G]
     {J : ModelWithCorners 𝕜 F G} [TopologicalSpace N'] [ChartedSpace G N'] {n : ℕ∞ω}
     {U : Opens M} {g : N' → U} {V : N' → E} {q : N'} :
@@ -105,9 +109,9 @@ theorem contMDiffAt_tangentBundle_opens_iff {G N' : Type*} [TopologicalSpace G]
     (eventually_trivializationAt_tangentSpace_opens_eq (I := I) (g q))] with y hy
   exact hy (V y)
 
-/-- A field of linear maps `C q : T_(i q) M → T_(j q) N`, `C^n` on the tangent bundle pulled back
-along `i`, stays `C^n` when `i` and `j` are read as maps `i'` and `j'` into open submanifolds `W`
-and `W'`. -/
+/-- A field of linear maps $`C q : T_{i q} M \to T_{j q} N`, $`C^n` on the tangent bundle pulled
+back along {lean}`i`, stays $`C^n` when {lean}`i` and {lean}`j` are read as maps {lean}`i'` and
+{lean}`j'` into open submanifolds {lean}`W` and {lean}`W'`. -/
 theorem contMDiff_pullback_codRestrict {EQ HQ Q K K' : Type*} [NormedAddCommGroup EQ]
     [NormedSpace 𝕜 EQ] [TopologicalSpace HQ] {J : ModelWithCorners 𝕜 EQ HQ} [TopologicalSpace Q]
     [ChartedSpace HQ Q] {n : ℕ∞ω} {W : Opens M} {W' : Opens N}
@@ -145,8 +149,9 @@ theorem contMDiff_pullback_codRestrict {EQ HQ Q K K' : Type*} [NormedAddCommGrou
   rw [he]
   exact (hC.comp hid) p
 
-/-- A field of linear maps `C q : T_(i q) M → T_(j q) N`, `C^n` on the tangent bundle pulled back
-along `i`, stays `C^n` when `i` and `j` are restricted to an open subset `U` of their source. -/
+/-- A field of linear maps $`C q : T_{i q} M \to T_{j q} N`, $`C^n` on the tangent bundle pulled
+back along {lean}`i`, stays $`C^n` when {lean}`i` and {lean}`j` are restricted to an open subset
+{lean}`U` of their source. -/
 theorem contMDiff_pullback_comp_subtypeVal {EQ HQ Q K K' : Type*} [NormedAddCommGroup EQ]
     [NormedSpace 𝕜 EQ] [TopologicalSpace HQ] {J : ModelWithCorners 𝕜 EQ HQ} [TopologicalSpace Q]
     [ChartedSpace HQ Q] {n : ℕ∞ω} {U : Opens Q}
@@ -181,8 +186,9 @@ theorem contMDiff_pullback_comp_subtypeVal {EQ HQ Q K K' : Type*} [NormedAddComm
   rw [he]
   exact hC.comp hid
 
-/-- Tangent coordinates of a field of linear maps along the restrictions `f'` and `g'` of two maps
-`f` and `g` to an open subset `U` of their source are its coordinates along `f` and `g`. -/
+/-- Tangent coordinates of a field of linear maps along the restrictions {lean}`f'` and {lean}`g'`
+of two maps {lean}`f` and {lean}`g` to an open subset {lean}`U` of their source are its coordinates
+along {lean}`f` and {lean}`g`. -/
 theorem inTangentCoordinates_eq_inCoordinates_of_comp_subtypeVal {Q : Type*}
     [TopologicalSpace Q] {U : Opens Q} {f : Q → M} {g : Q → N} {f' : U → M} {g' : U → N}
     (hf : f' = f ∘ Subtype.val) (hg : g' = g ∘ Subtype.val)
@@ -196,9 +202,10 @@ theorem inTangentCoordinates_eq_inCoordinates_of_comp_subtypeVal {Q : Type*}
 end RestrictOpenSection
 
 omit [IsManifold I 1 M] [IsManifold I' 1 N] in
-/-- If a map `Ψ` between open subsets `U` and `U'` is the restriction of a map `Φ : M → N`,
-then its differential `dΨ_x v`, as a point of the tangent bundle of `N`, is `dΦ_x v`: the base
-points `Ψ x` and `Φ x` agree, and so do the differentials on the common model space. -/
+/-- If a map {lean}`Ψ` between open subsets {lean}`U` and {lean}`U'` is the restriction of a map
+$`\Phi : M \to N`, then its differential $`d\Psi_x v`, as a point of the tangent bundle of
+{lean}`N`, is $`d\Phi_x v`: the base points {lean}`Ψ x` and {lean}`Φ x` agree, and so do the
+differentials on the common model space. -/
 theorem totalSpaceMk_mfderiv_of_subtype_val_comp_eq {U : Opens M} {U' : Opens N} {Φ : M → N}
     {Ψ : U → U'} (hΨ : Subtype.val ∘ Ψ = Φ ∘ Subtype.val) (x : U) (v : TangentSpace I x) :
     (⟨(Ψ x : N), mfderiv I I' Ψ x v⟩ : TotalSpace F (TangentSpace I' : N → Type _)) =
@@ -390,7 +397,7 @@ end Endomorphism
 section VectorField
 
 /-- Restricting a vector field to an open submanifold, through the canonical tangent-space
-identification, preserves `C^n` regularity at a point. -/
+identification, preserves $`C^n` regularity at a point. -/
 theorem contMDiffAt_restrictOpen_vectorField {n : ℕ∞ω} {X : Π x : M, TangentSpace I x}
     {U : Opens M} {x : U} (hX : ContMDiffAt I I.tangent n (T% X) (x : M)) :
     ContMDiffAt I I.tangent n
@@ -417,8 +424,8 @@ theorem contMDiffAt_restrictOpen_vectorField {n : ℕ∞ω} {X : Π x : M, Tange
     ← congrFun (Trivialization.coe_linearMapAt_of_mem (R := 𝕜) _ hyM)]
   exact Trivialization.continuousLinearMapAt_symmL _ hyU _
 
-/-- Restricting a `C^n` vector field to an open submanifold, through the canonical tangent-space
-identification, gives a `C^n` vector field. -/
+/-- Restricting a $`C^n` vector field to an open submanifold, through the canonical tangent-space
+identification, gives a $`C^n` vector field. -/
 theorem contMDiff_restrictOpen_vectorField {n : ℕ∞ω} {X : Π x : M, TangentSpace I x}
     (hX : ContMDiff I I.tangent n (T% X)) (U : Opens M) :
     ContMDiff I I.tangent n (T% fun y : U ↦ (tangentSpaceOpenEquiv (I := I) y).symm (X y)) :=

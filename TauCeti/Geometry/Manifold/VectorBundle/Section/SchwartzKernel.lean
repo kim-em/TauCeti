@@ -13,111 +13,127 @@ import TauCeti.Analysis.Distribution.TestFunction.TensorDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartCutoffs
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Topology.FiberBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel theorem on manifolds
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models. The *scalar tests* on `M` are the bundle tests of the trivial line `Bundle.Trivial M ℝ`, the
-compactly supported smooth real functions on `M` with their test topology. The tensor product of a
-scalar test `φ` on `M` and a scalar test `ψ` on `N` is the scalar test
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models. The _scalar tests_ on $`M` are the bundle tests of the trivial line
+{forward_lean}`Bundle.Trivial M ℝ`, the compactly supported smooth real functions on $`M` with their
+test topology. The tensor product of a scalar test $`\varphi` on $`M` and a scalar test $`\psi` on
+$`N` is the scalar test
 
-`(φ ⊗ ψ)(x, y) = φ x * ψ y`
+$`(\varphi \otimes \psi)(x, y) = \varphi(x) \cdot \psi(y)`
 
-on `M × N` (`TauCeti.BundleTest.tensor`). The **Schwartz kernel theorem** says that every real
-bilinear map `B` on the scalar tests on `M` and `N`, with values in a real Banach space `G`, which
-is continuous in each variable is given by a unique *kernel*: a continuous linear map `K` on the
-scalar tests on `M × N` with
+on $`M \times N` ({name}`TauCeti.BundleTest.tensor`). The *Schwartz kernel theorem* says that every
+real bilinear map $`B` on the scalar tests on $`M` and $`N`, with values in a real Banach space
+$`G`, which is continuous in each variable is given by a unique _kernel_: a continuous linear map
+$`K` on the scalar tests on $`M \times N` with
 
-`K (φ ⊗ ψ) = B φ ψ`
+$`K (\varphi \otimes \psi) = B \varphi \psi`
 
-for all `φ` and `ψ` (`LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`). In operator
-form, every continuous linear map `A` from the scalar tests on `N` to the `G`-valued continuous
-linear functionals on the scalar tests on `M` has a unique kernel `K` with `K (φ ⊗ ψ) = A ψ φ`
-(`ContinuousLinearMap.existsUnique_schwartzKernel_tensor`). In particular kernels are determined
-by their values on tensor products (`TauCeti.BundleTest.ext_tensor`).
+for all $`\varphi` and $`\psi`
+({forward}`LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`). In operator form, every
+continuous linear map $`A` from the scalar tests on $`N` to the $`G`-valued continuous linear
+functionals on the scalar tests on $`M` has a unique kernel $`K` with
+$`K (\varphi \otimes \psi) = A \psi \varphi`
+({forward}`ContinuousLinearMap.existsUnique_schwartzKernel_tensor`). In particular kernels are
+determined by their values on tensor products ({forward}`TauCeti.BundleTest.ext_tensor`).
 
-The same holds with coefficients in vector bundles. Let `V → M` and `W → N` be finite-rank smooth
-real vector bundles, with external tensor product `V ⊠ W` over `M × N`, whose fibre over `(x, y)` is
-`V x ⊗ W y` (`TauCeti.ExternalTensor`). Every real bilinear map `B` on the bundle tests of `V` and
-of `W` which is continuous in each variable has a unique kernel: a continuous linear map `K` on the
-bundle tests of `V ⊠ W` with
+The same holds with coefficients in vector bundles. Let $`V \to M` and $`W \to N` be finite-rank
+smooth real vector bundles, with external tensor product $`V \boxtimes W` over $`M \times N`, whose
+fibre over $`(x, y)` is $`V x \otimes W y` ({name}`TauCeti.ExternalTensor`). Every real bilinear map
+$`B` on the bundle tests of $`V` and of $`W` which is continuous in each variable has a unique
+kernel: a continuous linear map $`K` on the bundle tests of $`V \boxtimes W` with
 
-`K (s ⊠ t) = B s t`
+$`K (s \boxtimes t) = B s t`
 
-for all bundle tests `s` of `V` and `t` of `W`, where `(s ⊠ t)(x, y) = s x ⊗ t y`
-(`TauCeti.BundleTest.externalTensor`,
-`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`, and the operator form
-`ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`). Densities enter through the
-choice of bundles: an operator from the sections of `W` to the distributional sections of a bundle
-`E` over `M` (`TauCeti.BundleDistribution`) is a map into the functionals on the tests of the bundle
-`Hom(E, |Λ|)` of `E`-dual densities, and its kernel is a functional on the tests of
-`Hom(E, |Λ|) ⊠ W`. Through `|Λ_{M×N}| ≅ |Λ_M| ⊠ |Λ_N|` this corresponds to the kernel with
-coefficients in `E ⊠ (W* ⊗ |Λ_N|)` of Hörmander, §6.3, a distributional section of
-`E ⊠ Hom(W, |Λ_N|)` (`ContinuousLinearMap.existsUnique_schwartzKernel_dualDensityProd`, through the
-bundle isomorphism `TauCeti.DensityBundle.dualExternalTensorEquiv`, in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.BundleDistribution`).
-For operators from densities on `N` to distributions on `M`, the smooth isomorphism
-`|Λ_M| ⊠ |Λ_N| ≅ |Λ_{M×N}|` carries the kernel to a distribution on `M × N`
-(`LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous` in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.Density`).
+for all bundle tests $`s` of $`V` and $`t` of $`W`, where $`(s \boxtimes t)(x, y) = s x \otimes t y`
+({name}`TauCeti.BundleTest.externalTensor`,
+{forward}`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`, and the operator form
+{forward}`ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`). Densities enter through
+the choice of bundles: an operator from the sections of $`W` to the distributional sections of a
+bundle $`E` over $`M` ({name}`TauCeti.BundleDistribution`) is a map into the functionals on the
+tests of the bundle $`\operatorname{Hom}(E, |\Lambda|)` of $`E`-dual densities, and its kernel is a
+functional on the tests of $`\operatorname{Hom}(E, |\Lambda|) \boxtimes W`. Through
+$`|\Lambda_{M\times N}| \cong |\Lambda_M| \boxtimes |\Lambda_N|` this corresponds to the kernel with
+coefficients in $`E \boxtimes (W^* \otimes |\Lambda_N|)` of Hörmander, §6.3, a distributional
+section of $`E \boxtimes \operatorname{Hom}(W, |\Lambda_N|)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.BundleDistribution")}`ContinuousLinearMap.existsUnique_schwartzKernel_dualDensityProd`,
+through the bundle isomorphism
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Density.DualExternalTensor")}`TauCeti.DensityBundle.dualExternalTensorEquiv`,
+in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.BundleDistribution`).
+For operators from densities on $`N` to distributions on $`M`, the smooth isomorphism
+$`|\Lambda_M| \boxtimes |\Lambda_N| \cong |\Lambda_{M\times N}|` carries the kernel to a
+distribution on $`M \times N`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.Density")}`LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous`
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.Density`).
 
 ## Proof
 
-Cover `M` and `N` by smooth charts carrying smooth partitions of unity `(ρᵢ)` and `(σⱼ)` whose
-functions have compact supports in the chart sources (`TauCeti.ChartCutoffs`). The products
-`ρᵢ ⊗ σⱼ` form a partition of unity on `M × N` subordinate to the product charts
-(`TauCeti.ChartCutoffs.prod`), and each scalar test `Φ` on `M × N` is the finite sum of the pieces
-`(ρᵢ ⊗ σⱼ) Φ` (`TauCeti.ChartCutoffs.sum_smulLeftCLM`), each the extension through a product chart
-of its localization, a test function on the chart target, a product of open subsets of the two model
-spaces (`TauCeti.ChartCutoffs.chartTestCLM_localize`).
+Cover $`M` and $`N` by smooth charts carrying smooth partitions of unity $`(\rho_i)` and
+$`(\sigma_j)` whose functions have compact supports in the chart sources
+({name}`TauCeti.ChartCutoffs`). The products $`\rho_i \otimes \sigma_j` form a partition of unity on
+$`M \times N` subordinate to the product charts ({name}`TauCeti.ChartCutoffs.prod`), and each scalar
+test $`\Phi` on $`M \times N` is the finite sum of the pieces $`(\rho_i \otimes \sigma_j) \Phi`
+({name}`TauCeti.ChartCutoffs.sum_smulLeftCLM`), each the extension through a product chart of its
+localization, a test function on the chart target, a product of open subsets of the two model spaces
+({name}`TauCeti.ChartCutoffs.chartTestCLM_localize`).
 
-* **Uniqueness.** Read through a product chart, a kernel of `B` is a distribution on a product of
+* *Uniqueness.* Read through a product chart, a kernel of $`B` is a distribution on a product of
   open sets of the model spaces, determined by its values on tensor products of test functions
-  (`TestFunction.ext_prodSMulCLM`). Summing over the pieces of `Φ` determines its value on `Φ`.
-* **Existence.** Read through the two charts, `B` becomes a separately continuous bilinear map on
-  test functions on open subsets of the model spaces, which has a Euclidean kernel `κᵢⱼ`
-  (`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`). The kernel of `B` is
-  `K Φ = ∑ᵢⱼ κᵢⱼ ((ρᵢ ⊗ σⱼ) Φ)`, a locally finite sum. On `φ ⊗ ψ` the term `(i, j)` is
-  `B (ρᵢ φ) (σⱼ ψ)`, and summing gives `B φ ψ`.
+  ({name}`TestFunction.ext_prodSMulCLM`). Summing over the pieces of $`\Phi` determines its value on
+  $`\Phi`.
+* *Existence.* Read through the two charts, $`B` becomes a separately continuous bilinear map on
+  test functions on open subsets of the model spaces, which has a Euclidean kernel $`\kappa_{ij}`
+  ({name}`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`). The kernel of $`B` is
+  $`K(\Phi) = \sum_{ij} \kappa_{ij}((\rho_i \otimes \sigma_j) \Phi)`, a locally finite sum. On
+  $`\varphi \otimes \psi` the term $`(i, j)` is $`B(\rho_i \varphi)(\sigma_j \psi)`, and summing
+  gives $`B \varphi \psi`.
 
-With coefficients in bundles, the charts are chosen inside base sets of trivializations of `V` and
-of `W` (`TauCeti.ChartCutoffs.exists_source_subset_baseSet`), so that a test of `V ⊠ W` localized to
-a product chart is a test function with values in the tensor product `F ⊗ F'` of the model fibres.
-Its coordinates in a basis `fₐ ⊗ g_b` are scalar test functions, and the term of the kernel at a
-product chart is the sum over `(a, b)` of the Euclidean kernels of `(φ, ψ) ↦ B (φ • fₐ) (ψ • g_b)`,
-the functions `φ • fₐ` and `ψ • g_b` being extended to bundle tests through the charts and the
-trivializations. Extending `(u, u') ↦ ψ u' φ u • (fₐ ⊗ g_b)` through a product chart gives
-`(φ • fₐ) ⊠ (ψ • g_b)` (`Bundle.Trivialization.chartTestCLM_externalTensor_prodSMulCLM`), which is
-how both the uniqueness and the existence arguments reduce to the scalar Euclidean theorem.
+With coefficients in bundles, the charts are chosen inside base sets of trivializations of $`V` and
+of $`W` ({name}`TauCeti.ChartCutoffs.exists_source_subset_baseSet`), so that a test of
+$`V \boxtimes W` localized to a product chart is a test function with values in the tensor product
+$`F \otimes F'` of the model fibres. Its coordinates in a basis $`f_a \otimes g_b` are scalar test
+functions, and the term of the kernel at a product chart is the sum over $`(a, b)` of the Euclidean
+kernels of $`(\varphi, \psi) \mapsto B (\varphi \cdot f_a) (\psi \cdot g_b)`, the functions
+$`\varphi \cdot f_a` and $`\psi \cdot g_b` being extended to bundle tests through the charts and the
+trivializations. Extending $`(u, u') \mapsto \psi u' \varphi u \cdot (f_a \otimes g_b)` through a
+product chart gives $`(\varphi \cdot f_a) \boxtimes (\psi \cdot g_b)`
+({name}`Bundle.Trivialization.chartTestCLM_externalTensor_prodSMulCLM`), which is how both the
+uniqueness and the existence arguments reduce to the scalar Euclidean theorem.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.ext_tensor`: continuous linear maps on the scalar tests on `M × N` that agree
-  on tensor products are equal.
-* `LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`: **the Schwartz kernel theorem** for
-  separately continuous bilinear maps on scalar tests.
-* `ContinuousLinearMap.existsUnique_schwartzKernel_tensor`: its operator form.
-* `TauCeti.BundleTest.ext_externalTensor`: continuous linear maps on the bundle tests of `V ⊠ W`
-  that agree on external tensor products are equal.
-* `TauCeti.BundleTest.apply_eq_apply_externalTensorRTensorCLE`: a kernel on the tests of `V₁ ⊠ W`
-  is a kernel on the tests of `V ⊠ W` read through `φ ⊗ id`, once they agree on external tensor
-  products.
-* `LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`,
-  `ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`: **the Schwartz kernel theorem
-  with coefficients in vector bundles**.
-* `ContinuousLinearMap.continuous_comp_externalTensorRightCLM`: conversely, the operator
-  `t ↦ (s ↦ K (s ⊠ t))` of a kernel `K` is continuous, since the bundle tests form a barrelled
-  space, on which separately continuous bilinear maps are hypocontinuous.
-* `ContinuousLinearMap.externalTensorKernelOperator`: this operator as a continuous linear map into
-  the functionals with the topology of compact convergence, with
-  `ContinuousLinearMap.externalTensorKernelOperator_injective` and
-  `ContinuousLinearMap.existsUnique_externalTensorKernelOperator_eq`: kernels and continuous
-  operators correspond one to one.
+* {forward}`TauCeti.BundleTest.ext_tensor`: continuous linear maps on the scalar tests on
+  $`M \times N` that agree on tensor products are equal.
+* {forward}`LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`: *the Schwartz kernel
+  theorem* for separately continuous bilinear maps on scalar tests.
+* {forward}`ContinuousLinearMap.existsUnique_schwartzKernel_tensor`: its operator form.
+* {forward}`TauCeti.BundleTest.ext_externalTensor`: continuous linear maps on the bundle tests of
+  $`V \boxtimes W` that agree on external tensor products are equal.
+* {forward}`TauCeti.BundleTest.apply_eq_apply_externalTensorRTensorCLE`: a kernel on the tests of
+  $`V_1 \boxtimes W` is a kernel on the tests of $`V \boxtimes W` read through
+  $`\varphi \otimes id`, once they agree on external tensor products.
+* {forward}`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`,
+  {forward}`ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`: *the Schwartz kernel
+  theorem with coefficients in vector bundles*.
+* {forward}`ContinuousLinearMap.continuous_comp_externalTensorRightCLM`: conversely, the operator
+  $`t \mapsto (s \mapsto K (s \boxtimes t))` of a kernel $`K` is continuous, since the bundle tests
+  form a barrelled space, on which separately continuous bilinear maps are hypocontinuous.
+* {forward}`ContinuousLinearMap.externalTensorKernelOperator`: this operator as a continuous linear
+  map into the functionals with the topology of compact convergence, with
+  {forward}`ContinuousLinearMap.externalTensorKernelOperator_injective` and
+  {forward}`ContinuousLinearMap.existsUnique_externalTensorKernelOperator_eq`: kernels and
+  continuous operators correspond one to one.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.2.1 (the Schwartz kernel theorem) and §6.3 (distributions on
   manifolds through partitions of unity subordinate to charts).
 -/
@@ -165,14 +181,14 @@ private theorem chartTest_injective (c : OpenPartialHomeomorph P E)
     (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) : Injective (chartTest c hc) :=
   Bundle.Trivialization.chartTestCLM_injective _ c hc _
 
-/-- The localization `Φ ↦ (ρᵢ Φ) ∘ cᵢ⁻¹` of scalar tests along chart cutoffs, read in the
-trivialization of the trivial line. -/
+/-- The localization $`\Phi \mapsto (\rho_i \Phi) \circ c_i^{-1}` of scalar tests along chart
+cutoffs, read in the trivialization of the trivial line. -/
 private def scalarLocalize {ι : Type*} (A : ChartCutoffs I P ⊤ ι) (i : ι) :
     BundleTest I ℝ (Bundle.Trivial P ℝ) →L[ℝ] 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ) :=
   A.localize (fun _ ↦ Trivial.trivialization P ℝ) (fun _ ↦ subset_baseSet_trivial _) i
 
-/-- Extending the localization of `Φ` along chart cutoffs back through the chart gives
-`ρᵢ Φ`. -/
+/-- Extending the localization of {lean}`Φ` along chart cutoffs back through the chart gives
+$`\rho_i \Phi`. -/
 private theorem chartTest_scalarLocalize {ι : Type*} (A : ChartCutoffs I P ⊤ ι) (i : ι)
     (Φ : BundleTest I ℝ (Bundle.Trivial P ℝ)) :
     chartTest (A.chart i) (A.contMDiffOn_chart i) (scalarLocalize A i Φ) =
@@ -180,8 +196,8 @@ private theorem chartTest_scalarLocalize {ι : Type*} (A : ChartCutoffs I P ⊤ 
   A.chartTestCLM_localize (fun _ ↦ Trivial.trivialization P ℝ)
     (fun _ ↦ subset_baseSet_trivial _) i Φ
 
-/-- A localization to a chart whose cutoff does not meet a compact set `K` vanishes on the scalar
-tests supported in `K`. -/
+/-- A localization to a chart whose cutoff does not meet a compact set {lean}`K` vanishes on the
+scalar tests supported in {lean}`K`. -/
 private theorem scalarLocalize_eq_zero {ι : Type*} (A : ChartCutoffs I P ⊤ ι) {K : Set P}
     {hK : IsCompact K} {i : ι} (hi : i ∉ A.meeting K hK)
     {Φ : BundleTest I ℝ (Bundle.Trivial P ℝ)} (hΦ : closure {x | Φ x ≠ 0} ⊆ K) :
@@ -209,14 +225,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
     ∀ {Φ : BundleTest I F V}, closure {x | Φ x ≠ 0} ⊆ L → κ i Φ = 0)
 
 include hκ in
-/-- Only the indices whose cutoffs meet a compact set `L` contribute to `∑ᶠ i, κ i Φ` for a bundle
-test `Φ` supported in `L`. -/
+/-- Only the indices whose cutoffs meet a compact set {lean}`L` contribute to {lean}`∑ᶠ i, κ i Φ`
+for a bundle test {lean}`Φ` supported in {lean}`L`. -/
 private theorem finsum_eq_sum_meeting {L : Set P} (hL : IsCompact L) {Φ : BundleTest I F V}
     (hΦ : closure {x | Φ x ≠ 0} ⊆ L) : ∑ᶠ i, κ i Φ = ∑ i ∈ C.meeting L hL, κ i Φ :=
   finsum_eq_sum_of_support_subset _ fun _ hi ↦ by_contra fun h ↦ hi (hκ h hΦ)
 
-/-- The locally finite sum `Φ ↦ ∑ᶠ i, κ i Φ` of continuous linear maps `κ i` on bundle tests, each
-vanishing on the tests supported away from its cutoff, as a linear map. -/
+/-- The locally finite sum $`\Phi \mapsto \sum^f_i \kappa(i, \Phi)` of continuous linear maps
+$`\kappa i` on bundle tests, each vanishing on the tests supported away from its cutoff, as a linear
+map. -/
 private def finsumₗ : BundleTest I F V →ₗ[ℝ] G where
   toFun Φ := ∑ᶠ i, κ i Φ
   map_add' Φ Ψ := by
@@ -230,8 +247,9 @@ private def finsumₗ : BundleTest I F V →ₗ[ℝ] G where
       finsum_eq_sum_meeting C κ hκ Φ.isCompact_tsupport subset_rfl, Finset.smul_sum]
     simp only [map_smul, RingHom.id_apply]
 
-/-- The locally finite sum `Φ ↦ ∑ᶠ i, κ i Φ` of continuous linear maps `κ i` on bundle tests, each
-vanishing on the tests supported away from its cutoff, as a continuous linear map. -/
+/-- The locally finite sum $`\Phi \mapsto \sum^f_i \kappa(i, \Phi)` of continuous linear maps
+$`\kappa i` on bundle tests, each vanishing on the tests supported away from its cutoff, as a
+continuous linear map. -/
 private def finsumCLM : BundleTest I F V →L[ℝ] G where
   toLinearMap := finsumₗ C κ hκ
   cont := by
@@ -267,8 +285,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [ContMDiffVectorBundle ∞ F' W J]
   {G : Type*} [AddCommGroup G] [Module ℝ G]
 
-/-- Summing a bilinear map `B` on bundle tests over the products of the cutoffs `ρᵢ` and `σⱼ` of
-two families of chart cutoffs recovers it: `∑ᶠ (i, j), B (ρᵢ s) (σⱼ t) = B s t`. -/
+/-- Summing a bilinear map {lean}`B` on bundle tests over the products of the cutoffs $`\rho_i` and
+$`\sigma_j` of two families of chart cutoffs recovers it:
+$`\sum^f_{(i, j)} B(\rho_i s)(\sigma_j t) = B(s)(t)`. -/
 private theorem finsum_smulLeftCLM_smulLeftCLM {ι κ : Type*} (A : ChartCutoffs I M ⊤ ι)
     (A' : ChartCutoffs J N ⊤ κ) (B : BundleTest I F V →ₗ[ℝ] BundleTest J F' W →ₗ[ℝ] G)
     (s : BundleTest I F V) (t : BundleTest J F' W) :
@@ -350,8 +369,8 @@ section Existence
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- The Euclidean kernel of a separately continuous bilinear map `B` on scalar tests, read through
-the product chart `p` of chart cutoffs `A` and `A'`. -/
+/-- The Euclidean kernel of a separately continuous bilinear map {lean}`B` on scalar tests, read
+through the product chart {lean}`p` of chart cutoffs {lean}`A` and {lean}`A'`. -/
 private def localKernel (A : ChartCutoffs I M ⊤ M) (A' : ChartCutoffs J N ⊤ N)
     (B : BundleTest I ℝ (Bundle.Trivial M ℝ) →ₗ[ℝ] BundleTest J ℝ (Bundle.Trivial N ℝ) →ₗ[ℝ] G)
     (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ) (h₂ : ∀ φ, Continuous (B φ)) (p : M × N) :
@@ -363,8 +382,8 @@ private def localKernel (A : ChartCutoffs I M ⊤ M) (A' : ChartCutoffs J N ⊤ 
     (fun _ ↦ (h₂ _).comp (chartTest _ _).continuous)
     (A.prod_chart_target A' p)).exists.choose
 
-/-- On `φ' ⊗ ψ'` the local kernel of `B` at the product chart `c × d` takes the value of `B` on the
-extensions of `φ'` and `ψ'` through `c` and `d`. -/
+/-- On $`\varphi' \otimes \psi'` the local kernel of {lean}`B` at the product chart $`c \times d`
+takes the value of {lean}`B` on the extensions of $`\varphi'` and $`\psi'` through $`c` and $`d`. -/
 private theorem localKernel_prodSMulCLM (A : ChartCutoffs I M ⊤ M) (A' : ChartCutoffs J N ⊤ N)
     (B : BundleTest I ℝ (Bundle.Trivial M ℝ) →ₗ[ℝ] BundleTest J ℝ (Bundle.Trivial N ℝ) →ₗ[ℝ] G)
     (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ) (h₂ : ∀ φ, Continuous (B φ)) (p : M × N)
@@ -379,8 +398,8 @@ private theorem localKernel_prodSMulCLM (A : ChartCutoffs I M ⊤ M) (A' : Chart
     (fun _ ↦ (h₂ _).comp (chartTest _ _).continuous)
     (A.prod_chart_target A' p)).exists.choose_spec φ ψ
 
-/-- The kernel `Φ ↦ ∑ₚ κ_p ((ρ ⊗ σ)_p Φ)` of `B`, a locally finite sum of the local kernels, as a
-continuous linear map. -/
+/-- The kernel $`\Phi \mapsto \sum_p \kappa_p(((\rho \otimes \sigma)_p \Phi))` of {lean}`B`, a
+locally finite sum of the local kernels, as a continuous linear map. -/
 private def kernel (A : ChartCutoffs I M ⊤ M) (A' : ChartCutoffs J N ⊤ N)
     (B : BundleTest I ℝ (Bundle.Trivial M ℝ) →ₗ[ℝ] BundleTest J ℝ (Bundle.Trivial N ℝ) →ₗ[ℝ] G)
     (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ) (h₂ : ∀ φ, Continuous (B φ)) :
@@ -399,8 +418,8 @@ private theorem kernel_apply (A : ChartCutoffs I M ⊤ M) (A' : ChartCutoffs J N
       ∑ᶠ p, localKernel A A' B h₁ h₂ p (scalarLocalize (A.prod A') p Φ) :=
   rfl
 
-/-- On `φ ⊗ ψ` the term of the product chart `p` of the kernel is `B (ρ φ) (σ ψ)`, for the cutoffs
-`ρ` and `σ` of the two charts. -/
+/-- On $`\varphi \otimes \psi` the term of the product chart {lean}`p` of the kernel is
+$`B(\rho \varphi)(\sigma \psi)`, for the cutoffs $`\rho` and $`\sigma` of the two charts. -/
 private theorem localKernel_localize_tensor (A : ChartCutoffs I M ⊤ M) (A' : ChartCutoffs J N ⊤ N)
     (B : BundleTest I ℝ (Bundle.Trivial M ℝ) →ₗ[ℝ] BundleTest J ℝ (Bundle.Trivial N ℝ) →ₗ[ℝ] G)
     (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ) (h₂ : ∀ φ, Continuous (B φ)) (p : M × N)
@@ -422,9 +441,9 @@ end Existence
 
 variable [I.Boundaryless] [SigmaCompactSpace M] [J.Boundaryless] [SigmaCompactSpace N]
 
-/-- **Kernels are determined by their values on tensor products.** Two continuous linear maps on
-the scalar tests on `M × N` agree once they agree on every tensor product `φ ⊗ ψ` of scalar tests
-on `M` and `N`. -/
+/-- *Kernels are determined by their values on tensor products.* Two continuous linear maps on the
+scalar tests on $`M \times N` agree once they agree on every tensor product $`\varphi \otimes \psi`
+of scalar tests on {lean}`M` and {lean}`N`. -/
 theorem ext_tensor {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G] [T2Space G]
     {K₁ K₂ : BundleTest (I.prod J) ℝ (Bundle.Trivial (M × N) ℝ) →L[ℝ] G}
     (h : ∀ φ ψ, K₁ (tensor φ ψ) = K₂ (tensor φ ψ)) : K₁ = K₂ := by
@@ -471,15 +490,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! #### Frames in charts -/
 
-/-- The extension of test functions on the target of the chart `A.chart x` to bundle tests of `V`,
-through the preferred trivialization of `V` at `x`. -/
+/-- The extension of test functions on the target of the chart {lean}`A.chart x` to bundle tests of
+{lean}`V`, through the preferred trivialization of {lean}`V` at {lean}`x`. -/
 private def frameTest (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (x : M) :
     𝓓(⟨(A.chart x).target, (A.chart x).open_target⟩, F) →L[ℝ] BundleTest I F V :=
   (trivializationAt F V x).chartTestCLM (A.chart x) (A.contMDiffOn_chart x) (hA x)
 
-/-- The localization `s ↦ (ρₓ s) ∘ cₓ⁻¹` of bundle tests of `V`, read in the preferred
-trivialization of `V` at `x`. -/
+/-- The localization $`s \mapsto (\rho_x s) \circ c_x^{-1}` of bundle tests of {lean}`V`, read in
+the preferred trivialization of {lean}`V` at {lean}`x`. -/
 private def frameLocalize (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (x : M) :
     BundleTest I F V →L[ℝ] 𝓓(⟨(A.chart x).target, (A.chart x).open_target⟩, F) :=
@@ -493,8 +512,8 @@ private theorem frameTest_frameLocalize (A : ChartCutoffs I M ⊤ M)
   A.chartTestCLM_localize _ hA x s
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-/-- Extending the coordinates of the localization of `s` along the basis `Module.finBasis` of `F`
-and summing gives back `ρₓ s`. -/
+/-- Extending the coordinates of the localization of {lean}`s` along the basis
+{name}`Module.finBasis` of {lean}`F` and summing gives back $`\rho_x s`. -/
 private theorem sum_frameTest_coord_frameLocalize (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (x : M)
     (s : BundleTest I F V) :
@@ -508,8 +527,8 @@ omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimension
   [IsManifold J ∞ N] [T2Space N] [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [ContMDiffVectorBundle ∞ F V I] [∀ y, IsTopologicalAddGroup (W y)]
   [∀ y, ContinuousSMul ℝ (W y)] [ContMDiffVectorBundle ∞ F' W J] in
-/-- The product charts of chart cutoffs subordinate to trivializations of `V` and of `W` lie in
-the base sets of the induced trivializations of `V ⊠ W`. -/
+/-- The product charts of chart cutoffs subordinate to trivializations of {lean}`V` and of {lean}`W`
+lie in the base sets of the induced trivializations of $`V \boxtimes W`. -/
 private theorem source_subset_baseSet_externalTensor (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet) (p : M × N) :
@@ -519,8 +538,8 @@ private theorem source_subset_baseSet_externalTensor (A : ChartCutoffs I M ⊤ M
     Bundle.Trivialization.baseSet_externalTensor]
   exact prod_mono (hA p.1) (hA' p.2)
 
-/-- The extension of test functions on the target of the product chart `p` to bundle tests of
-`V ⊠ W`, through the induced trivialization of `V ⊠ W`. -/
+/-- The extension of test functions on the target of the product chart {lean}`p` to bundle tests of
+$`V \boxtimes W`, through the induced trivialization of $`V \boxtimes W`. -/
 private def productTest (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet) (p : M × N) :
@@ -531,8 +550,8 @@ private def productTest (A : ChartCutoffs I M ⊤ M)
     ((A.prod A').chart p) ((A.prod A').contMDiffOn_chart p)
     (source_subset_baseSet_externalTensor A hA A' hA' p)
 
-/-- The localization of bundle tests of `V ⊠ W` to the target of the product chart `p`, read in
-the induced trivialization of `V ⊠ W`. -/
+/-- The localization of bundle tests of $`V \boxtimes W` to the target of the product chart
+{lean}`p`, read in the induced trivialization of $`V \boxtimes W`. -/
 private def productLocalize (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet) (p : M × N) :
@@ -556,8 +575,8 @@ private theorem productTest_productLocalize (A : ChartCutoffs I M ⊤ M)
 /-! #### Coordinates in the tensor product of the model fibres -/
 
 variable (F F') in
-/-- The basis `(fₐ ⊗ g_b)` of the tensor product of the model fibres, for the bases
-`Module.finBasis` of `F` and `F'`. -/
+/-- The basis $`(f_a \otimes g_b)` of the tensor product of the model fibres, for the bases
+{name}`Module.finBasis` of {lean}`F` and {lean}`F'`. -/
 private def tensorBasis :
     Module.Basis (Fin (Module.finrank ℝ F) × Fin (Module.finrank ℝ F')) ℝ
       (ProjectiveTensor ℝ F F') :=
@@ -568,7 +587,7 @@ private theorem tensorBasis_apply (k : Fin (Module.finrank ℝ F) × Fin (Module
       ProjectiveTensor.mk (Module.finBasis ℝ F k.1 ⊗ₜ[ℝ] Module.finBasis ℝ F' k.2) :=
   ProjectiveTensor.basis_apply _ _ k
 
-/-- The coordinate functional of `tensorBasis` at `k`. -/
+/-- The coordinate functional of {name}`tensorBasis` at {lean}`k`. -/
 private def tensorCoord (k : Fin (Module.finrank ℝ F) × Fin (Module.finrank ℝ F')) :
     ProjectiveTensor ℝ F F' →L[ℝ] ℝ :=
   ((tensorBasis F F').coord k).toContinuousLinearMap
@@ -578,8 +597,9 @@ private theorem tensorCoord_tensorBasis
     tensorCoord k (tensorBasis F F' k') = if k' = k then 1 else 0 := by
   simp [tensorCoord, Finsupp.single_apply, eq_comm]
 
-/-- Extending `(u, u') ↦ ψ u' φ u • (fₐ ⊗ g_b)` through the product chart `p` gives the external
-tensor product of the extensions of `φ • fₐ` and `ψ • g_b`. -/
+/-- Extending $`(u, u') \mapsto \psi u' \varphi u \cdot (f_a \otimes g_b)` through the product chart
+{lean}`p` gives the external tensor product of the extensions of $`\varphi \cdot f_a` and
+$`\psi \cdot g_b`. -/
 private theorem productTest_postcompCLM_prodSMulCLM (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet) (p : M × N)
@@ -597,8 +617,9 @@ private theorem productTest_postcompCLM_prodSMulCLM (A : ChartCutoffs I M ⊤ M)
     (A.contMDiffOn_chart p.1) (hA p.1) (A'.contMDiffOn_chart p.2) (hA' p.2) (A.prod_chart A' p)
     _ _ _ φ ψ _ _
 
-/-- The localization of `s ⊠ t` to the product chart `p`, in the basis `tensorBasis`: its
-coordinates are the tensor products of the coordinates of the localizations of `s` and `t`. -/
+/-- The localization of $`s \boxtimes t` to the product chart {lean}`p`, in the basis
+{name}`tensorBasis`: its coordinates are the tensor products of the coordinates of the localizations
+of {lean}`s` and {lean}`t`. -/
 private theorem productLocalize_externalTensor (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet) (p : M × N)
@@ -619,8 +640,9 @@ private theorem productLocalize_externalTensor (A : ChartCutoffs I M ⊤ M)
     ← map_sum (externalTensorₗ _), ← LinearMap.sum_apply, ← map_sum externalTensorₗ,
     sum_frameTest_coord_frameLocalize]
 
-/-- The coordinate `k` of the localization of `s ⊠ t` to the product chart `p` is the tensor
-product of the coordinates `k.1` of the localization of `s` and `k.2` of that of `t`. -/
+/-- The coordinate {lean}`k` of the localization of $`s \boxtimes t` to the product chart {lean}`p`
+is the tensor product of the coordinates {lean}`k.1` of the localization of {lean}`s` and
+{lean}`k.2` of that of {lean}`t`. -/
 private theorem postcompCLM_tensorCoord_productLocalize_externalTensor (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet) (p : M × N)
@@ -641,8 +663,10 @@ section Existence
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- The Euclidean kernel of the scalar bilinear map `(φ, ψ) ↦ B (φ • fₐ) (ψ • g_b)` read through the
-product chart `p`, for the basis vectors `fₐ` of `F` and `g_b` of `F'` indexed by `k = (a, b)`. -/
+/-- The Euclidean kernel of the scalar bilinear map
+$`(\varphi, \psi) \mapsto B (\varphi \cdot f_a) (\psi \cdot g_b)` read through the product chart
+{lean}`p`, for the basis vectors $`f_a` of {lean}`F` and $`g_b` of {lean}`F'` indexed by
+$`k = (a, b)`. -/
 private def frameKernel (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet)
@@ -678,8 +702,8 @@ private theorem frameKernel_prodSMulCLM (A : ChartCutoffs I M ⊤ M)
     (fun _ ↦ (h₂ _).comp (ContinuousLinearMap.continuous _))
     (A.prod_chart_target A' p)).exists.choose_spec φ ψ
 
-/-- The term of the product chart `p` in the kernel: the local kernels applied to the
-coordinates of the localization of a test of `V ⊠ W`. -/
+/-- The term of the product chart {lean}`p` in the kernel: the local kernels applied to the
+coordinates of the localization of a test of $`V \boxtimes W`. -/
 private def chartKernel (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet)
@@ -690,8 +714,8 @@ private def chartKernel (A : ChartCutoffs I M ⊤ M)
       (frameKernel A hA A' hA' B h₁ h₂ p k) ∘L
     postcompCLM (tensorCoord k) ∘L productLocalize A hA A' hA' p
 
-/-- On `s ⊠ t` the term of the product chart `p` is `B (ρ s) (σ t)`, for the cutoffs `ρ` and `σ` of
-the two charts. -/
+/-- On $`s \boxtimes t` the term of the product chart {lean}`p` is $`B(\rho s)(\sigma t)`, for the
+cutoffs $`\rho` and $`\sigma` of the two charts. -/
 private theorem chartKernel_externalTensor (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet)
@@ -708,8 +732,8 @@ private theorem chartKernel_externalTensor (A : ChartCutoffs I M ⊤ M)
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [∀ y, IsTopologicalAddGroup (W y)] [∀ y, ContinuousSMul ℝ (W y)] in
-/-- A product chart whose cutoff does not meet a compact set `L` contributes nothing to the kernel
-on the tests supported in `L`. -/
+/-- A product chart whose cutoff does not meet a compact set {lean}`L` contributes nothing to the
+kernel on the tests supported in {lean}`L`. -/
 private theorem chartKernel_eq_zero (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet)
@@ -721,8 +745,8 @@ private theorem chartKernel_eq_zero (A : ChartCutoffs I M ⊤ M)
   simp only [chartKernel, _root_.sum_apply, ContinuousLinearMap.comp_apply,
     productLocalize, (A.prod A').localize_eq_zero _ _ hp hΦ, map_zero, Finset.sum_const_zero]
 
-/-- The kernel `Φ ↦ ∑ₚ κ_p Φ` of `B`, a locally finite sum over the product charts, as a
-continuous linear map. -/
+/-- The kernel $`\Phi \mapsto \sum_p \kappa_p(\Phi)` of {lean}`B`, a locally finite sum over the
+product charts, as a continuous linear map. -/
 private def bundleKernel (A : ChartCutoffs I M ⊤ M)
     (hA : ∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) (A' : ChartCutoffs J N ⊤ N)
     (hA' : ∀ y, (A'.chart y).source ⊆ (trivializationAt F' W y).baseSet)
@@ -750,8 +774,8 @@ omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, AddCommGroup (V x)] [
   [ContMDiffVectorBundle ∞ F V I] [NormedSpace ℝ F'] [FiniteDimensional ℝ F']
   [∀ y, AddCommGroup (W y)] [∀ y, Module ℝ (W y)] [∀ y, IsTopologicalAddGroup (W y)]
   [∀ y, ContinuousSMul ℝ (W y)] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W J] in
-/-- Chart cutoffs on `M` and on `N` whose charts lie in the base sets of the trivializations of `V`
-and of `W` at their indices. -/
+/-- Chart cutoffs on {lean}`M` and on {lean}`N` whose charts lie in the base sets of the
+trivializations of {lean}`V` and of {lean}`W` at their indices. -/
 private theorem exists_chartCutoffs_baseSet :
     ∃ (A : ChartCutoffs I M ⊤ M) (A' : ChartCutoffs J N ⊤ N),
       (∀ x, (A.chart x).source ⊆ (trivializationAt F V x).baseSet) ∧
@@ -760,10 +784,10 @@ private theorem exists_chartCutoffs_baseSet :
   obtain ⟨A', hA'⟩ := ChartCutoffs.exists_source_subset_baseSet F' J W (n := ⊤)
   exact ⟨A, A', hA, hA'⟩
 
-/-- **Kernels with coefficients in vector bundles are determined by their values on external
-tensor products.** Two continuous linear maps on the bundle tests of `V ⊠ W` over `M × N` agree
-once they agree on every external tensor product `s ⊠ t` of a bundle test `s` of `V` and a bundle
-test `t` of `W`. -/
+/-- *Kernels with coefficients in vector bundles are determined by their values on external tensor
+products.* Two continuous linear maps on the bundle tests of $`V \boxtimes W` over $`M \times N`
+agree once they agree on every external tensor product $`s \boxtimes t` of a bundle test $`s` of
+{lean}`V` and a bundle test $`t` of {lean}`W`. -/
 theorem ext_externalTensor {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
     [T2Space G]
     {K₁ K₂ : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G}
@@ -810,12 +834,13 @@ variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [Finite
   [∀ x, ContinuousSMul ℝ (V₁ x)] [TopologicalSpace (TotalSpace F₁ V₁)] [FiberBundle F₁ V₁]
   [VectorBundle ℝ F₁ V₁] [ContMDiffVectorBundle ∞ F₁ V₁ I]
 
-/-- **Kernels transported along the first factor.** Let `φ x : V₁ x ≃ V x` be fibrewise linear
-equivalences which read as smooth families of continuous linear maps in the preferred frames, in
-both directions. A continuous linear map `K` on the bundle tests of `V₁ ⊠ W` is `K'` read through
-`φ ⊗ id` (`TauCeti.BundleTest.externalTensorRTensorCLE`) as soon as `K (s ⊠ t) = K' (φ s ⊠ t)` for
-all tests `s` of `V₁` and `t` of `W`: external tensor products determine kernels
-(`TauCeti.BundleTest.ext_externalTensor`). -/
+/-- *Kernels transported along the first factor.* Let $`\varphi x : V_1 x \simeq V x` be fibrewise
+linear equivalences which read as smooth families of continuous linear maps in the preferred frames,
+in both directions. A continuous linear map {lean}`K` on the bundle tests of $`V_1 \boxtimes W` is
+{lean}`K'` read through $`\varphi \otimes id` ({name}`TauCeti.BundleTest.externalTensorRTensorCLE`)
+as soon as $`K(s \boxtimes t) = K'(\varphi s \boxtimes t)` for all tests $`s` of {lean}`V₁` and $`t`
+of {lean}`W`: external tensor products determine kernels
+({name}`TauCeti.BundleTest.ext_externalTensor`). -/
 theorem apply_eq_apply_externalTensorRTensorCLE (φ : ∀ x, V₁ x ≃ₗ[ℝ] V x)
     (hφ : ∀ a, ∃ Ψ : M → F₁ →L[ℝ] F, ContMDiffOn I 𝓘(ℝ, F₁ →L[ℝ] F) ∞ Ψ
         ((trivializationAt F₁ V₁ a).baseSet ∩ (trivializationAt F V a).baseSet) ∧
@@ -856,11 +881,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [SigmaCompactSpace N]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **The Schwartz kernel theorem on manifolds.** Let `B` be a real bilinear map on the scalar tests
-on `M` and `N`, the compactly supported smooth real functions with their test topologies, with
-values in a real Banach space `G`, which is continuous in each variable. Then there is a unique
-continuous linear map `K` on the scalar tests on `M × N`, the kernel of `B`, with
-`K (φ ⊗ ψ) = B φ ψ` for all scalar tests `φ` on `M` and `ψ` on `N`. -/
+/-- *The Schwartz kernel theorem on manifolds.* Let {lean}`B` be a real bilinear map on the scalar
+tests on {lean}`M` and {lean}`N`, the compactly supported smooth real functions with their test
+topologies, with values in a real Banach space {lean}`G`, which is continuous in each variable. Then
+there is a unique continuous linear map $`K` on the scalar tests on $`M \times N`, the kernel of
+{lean}`B`, with $`K (\varphi \otimes \psi) = B \varphi \psi` for all scalar tests $`\varphi` on
+{lean}`M` and $`\psi` on {lean}`N`. -/
 theorem LinearMap.existsUnique_schwartzKernel_tensor_of_continuous
     (B : BundleTest I ℝ (Bundle.Trivial M ℝ) →ₗ[ℝ] BundleTest J ℝ (Bundle.Trivial N ℝ) →ₗ[ℝ] G)
     (h₁ : ∀ ψ, Continuous fun φ ↦ B φ ψ) (h₂ : ∀ φ, Continuous (B φ)) :
@@ -871,11 +897,12 @@ theorem LinearMap.existsUnique_schwartzKernel_tensor_of_continuous
   exact ⟨kernel A A' B h₁ h₂, kernel_tensor A A' B h₁ h₂, fun K hK ↦ ext_tensor fun φ ψ ↦
     (hK φ ψ).trans (kernel_tensor A A' B h₁ h₂ φ ψ).symm⟩
 
-/-- **The Schwartz kernel theorem on manifolds, operator form.** Every continuous linear map `A`
-from the scalar tests on `N` to the `G`-valued continuous linear functionals on the scalar tests on
-`M`, with the topology of compact convergence, has a unique kernel: a continuous linear map `K` on
-the scalar tests on `M × N` with `K (φ ⊗ ψ) = A ψ φ` for all scalar tests `φ` on `M` and `ψ` on
-`N`. -/
+/-- *The Schwartz kernel theorem on manifolds, operator form.* Every continuous linear map {lean}`A`
+from the scalar tests on {lean}`N` to the {lean}`G`-valued continuous linear functionals on the
+scalar tests on {lean}`M`, with the topology of compact convergence, has a unique kernel: a
+continuous linear map $`K` on the scalar tests on $`M \times N` with
+$`K (\varphi \otimes \psi) = A \psi \varphi` for all scalar tests $`\varphi` on {lean}`M` and
+$`\psi` on {lean}`N`. -/
 theorem ContinuousLinearMap.existsUnique_schwartzKernel_tensor
     (A : BundleTest J ℝ (Bundle.Trivial N ℝ) →L[ℝ]
       (BundleTest I ℝ (Bundle.Trivial M ℝ) →L_c[ℝ] G)) :
@@ -887,12 +914,13 @@ theorem ContinuousLinearMap.existsUnique_schwartzKernel_tensor
     (fun ψ ↦ map_continuous (A ψ))
     (fun φ ↦ (ContinuousEvalConst.continuous_eval_const φ).comp A.continuous)
 
-/-- **The Schwartz kernel theorem on manifolds, with coefficients in vector bundles.** Let `V → M`
-and `W → N` be finite-rank smooth real vector bundles, and let `B` be a real bilinear map on the
-bundle tests of `V` and of `W`, with values in a real Banach space `G`, which is continuous in each
-variable. Then there is a unique continuous linear map `K` on the bundle tests of the external
-tensor product `V ⊠ W` over `M × N`, the kernel of `B`, with `K (s ⊠ t) = B s t` for all bundle
-tests `s` of `V` and `t` of `W`. -/
+/-- *The Schwartz kernel theorem on manifolds, with coefficients in vector bundles.* Let $`V \to M`
+and $`W \to N` be finite-rank smooth real vector bundles, and let {lean}`B` be a real bilinear map
+on the bundle tests of {lean}`V` and of {lean}`W`, with values in a real Banach space {lean}`G`,
+which is continuous in each variable. Then there is a unique continuous linear map $`K` on the
+bundle tests of the external tensor product $`V \boxtimes W` over $`M \times N`, the kernel of
+{lean}`B`, with $`K (s \boxtimes t) = B s t` for all bundle tests $`s` of {lean}`V` and $`t` of
+{lean}`W`. -/
 theorem LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
@@ -911,13 +939,15 @@ theorem LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous
   obtain ⟨K, hK⟩ := exists_bundleKernel B h₁ h₂
   exact ⟨K, hK, fun K' hK' ↦ ext_externalTensor fun s t ↦ (hK' s t).trans (hK s t).symm⟩
 
-/-- **The Schwartz kernel theorem on manifolds with coefficients in vector bundles, operator
-form.** Every continuous linear map `A` from the bundle tests of `W` over `N` to the `G`-valued
-continuous linear functionals on the bundle tests of `V` over `M`, with the topology of compact
-convergence, has a unique kernel: a continuous linear map `K` on the bundle tests of `V ⊠ W` over
-`M × N` with `K (s ⊠ t) = A t s`. For `V` the bundle `Hom(E, |Λ|)` of `E`-dual densities on `M`
-and `G = ℝ`, the functionals are the distributional sections of `E` (`TauCeti.BundleDistribution`),
-so `A` is an operator from sections of `W` to distributional sections of `E`. -/
+/-- *The Schwartz kernel theorem on manifolds with coefficients in vector bundles, operator form.*
+Every continuous linear map {lean}`A` from the bundle tests of {lean}`W` over {lean}`N` to the
+{lean}`G`-valued continuous linear functionals on the bundle tests of {lean}`V` over {lean}`M`, with
+the topology of compact convergence, has a unique kernel: a continuous linear map $`K` on the bundle
+tests of $`V \boxtimes W` over $`M \times N` with $`K (s \boxtimes t) = A t s`. For {lean}`V` the
+bundle $`\operatorname{Hom}(E, |\Lambda|)` of {lean}`E`-dual densities on {lean}`M` and
+$`G = \mathbb{R}`, the functionals are the distributional sections of {lean}`E`
+({name}`TauCeti.BundleDistribution`), so {lean}`A` is an operator from sections of {lean}`W` to
+distributional sections of {lean}`E`. -/
 theorem ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
@@ -939,16 +969,17 @@ theorem ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor
     (fun s ↦ (ContinuousEvalConst.continuous_eval_const s).comp A.continuous)
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [J.Boundaryless] in
-/-- **The operator with a kernel on vector bundles is continuous.** Let `V → M` and `W → N` be
-finite-rank smooth real vector bundles, and let `K` be a continuous linear map on the bundle tests
-of `V ⊠ W` over `M × N`, with values in a locally convex real space `G'`. Its operator
-`t ↦ (s ↦ K (s ⊠ t))`, from the bundle tests of `W` to the `G'`-valued continuous linear functionals
-on the bundle tests of `V`, is continuous for the topology of uniform convergence on bounded sets
-of tests, and hence for the coarser topology of compact convergence
-(`ContinuousLinearMap.toUniformConvergenceCLM_continuous`). The operator form of the Schwartz
-kernel theorem (`ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`) gives every
-continuous operator a unique kernel; conversely, every kernel is the kernel of a continuous
-operator (`ContinuousLinearMap.externalTensorKernelOperator`). -/
+/-- *The operator with a kernel on vector bundles is continuous.* Let $`V \to M` and $`W \to N` be
+finite-rank smooth real vector bundles, and let {lean}`K` be a continuous linear map on the bundle
+tests of $`V \boxtimes W` over $`M \times N`, with values in a locally convex real space {lean}`G'`.
+Its operator $`t \mapsto (s \mapsto K (s \boxtimes t))`, from the bundle tests of {lean}`W` to the
+{lean}`G'`-valued continuous linear functionals on the bundle tests of {lean}`V`, is continuous for
+the topology of uniform convergence on bounded sets of tests, and hence for the coarser topology of
+compact convergence ({name}`ContinuousLinearMap.toUniformConvergenceCLM_continuous`). The operator
+form of the Schwartz kernel theorem
+({name}`ContinuousLinearMap.existsUnique_schwartzKernel_externalTensor`) gives every continuous
+operator a unique kernel; conversely, every kernel is the kernel of a continuous operator
+({forward}`ContinuousLinearMap.externalTensorKernelOperator`). -/
 theorem ContinuousLinearMap.continuous_comp_externalTensorRightCLM
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
@@ -990,13 +1021,14 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [PolynormableSpace ℝ G']
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [J.Boundaryless] [CompleteSpace G] in
-/-- **The operator with kernel `K` on vector bundles.** A continuous linear map `K` on the bundle
-tests of `V ⊠ W` over `M × N`, with values in a locally convex real space `G'`, defines the
-continuous linear map `t ↦ (s ↦ K (s ⊠ t))` from the bundle tests of `W` to the `G'`-valued
-continuous linear functionals on the bundle tests of `V`, with the topology of compact convergence
-(`ContinuousLinearMap.continuous_comp_externalTensorRightCLM`). This is the type of operator in
-the operator form of the Schwartz kernel theorem
-(`ContinuousLinearMap.existsUnique_externalTensorKernelOperator_eq`). -/
+/-- *The operator with kernel {lean}`K` on vector bundles.* A continuous linear map {lean}`K` on the
+bundle tests of $`V \boxtimes W` over $`M \times N`, with values in a locally convex real space
+{lean}`G'`, defines the continuous linear map $`t \mapsto (s \mapsto K (s \boxtimes t))` from the
+bundle tests of {lean}`W` to the {lean}`G'`-valued continuous linear functionals on the bundle tests
+of {lean}`V`, with the topology of compact convergence
+({name}`ContinuousLinearMap.continuous_comp_externalTensorRightCLM`). This is the type of operator
+in the operator form of the Schwartz kernel theorem
+({forward}`ContinuousLinearMap.existsUnique_externalTensorKernelOperator_eq`). -/
 def ContinuousLinearMap.externalTensorKernelOperator
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G') :
     BundleTest J F' W →L[ℝ] (BundleTest I F V →L_c[ℝ] G') where
@@ -1007,7 +1039,7 @@ def ContinuousLinearMap.externalTensorKernelOperator
     fun _ hS ↦ IsCompact.isVonNBounded ℝ hS).comp K.continuous_comp_externalTensorRightCLM
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [J.Boundaryless] [CompleteSpace G] in
-/-- The operator with kernel `K` pairs `t` with `s` to `K (s ⊠ t)`. -/
+/-- The operator with kernel {lean}`K` pairs {lean}`t` with {lean}`s` to $`K (s \boxtimes t)`. -/
 @[simp]
 theorem ContinuousLinearMap.externalTensorKernelOperator_apply
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G')
@@ -1023,10 +1055,11 @@ theorem ContinuousLinearMap.externalTensorKernelOperator_injective [T2Space G'] 
   fun K K' h ↦ ext_externalTensor fun s t ↦ by
     simpa using DFunLike.congr_fun (DFunLike.congr_fun h t) s
 
-/-- **The Schwartz kernel theorem on manifolds with coefficients in vector bundles, as a
-correspondence.** Every continuous linear map `A` from the bundle tests of `W` over `N` to the
-`G`-valued continuous linear functionals on the bundle tests of `V` over `M`, with the topology of
-compact convergence, is the operator of a unique kernel `K` on the bundle tests of `V ⊠ W`. -/
+/-- *The Schwartz kernel theorem on manifolds with coefficients in vector bundles, as a
+correspondence.* Every continuous linear map {lean}`A` from the bundle tests of {lean}`W` over
+{lean}`N` to the {lean}`G`-valued continuous linear functionals on the bundle tests of {lean}`V`
+over {lean}`M`, with the topology of compact convergence, is the operator of a unique kernel $`K` on
+the bundle tests of $`V \boxtimes W`. -/
 theorem ContinuousLinearMap.existsUnique_externalTensorKernelOperator_eq
     (A : BundleTest J F' W →L[ℝ] (BundleTest I F V →L_c[ℝ] G)) :
     ∃! K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G,

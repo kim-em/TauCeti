@@ -8,65 +8,74 @@ module
 public import TauCeti.Analysis.Sobolev.BesselPotential.RealInterpolation
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Besov
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real interpolation of the Bessel-potential spaces of a vector bundle
 
-Let `A` be a square chart partition of a smooth real vector bundle `V → M`
-(`TauCeti.SquareChartPartition`): finitely many charts `cᵢ` with frames `tᵢ` over their sources and
-cutoffs `χᵢ` with `∑ᵢ χᵢ² = 1`. A real functional `T` on the bundle tests of `V`, for instance a
-distributional section of a bundle whose dual density bundle is `V`, has localizations `χᵢ Tᵢⱼ`
-(`TauCeti.SquareChartPartition.localization`), tempered distributions on the model space `E`. The
-Bessel-potential space `H^{s,p}` of `A` (`TauCeti.SquareChartPartition.besselPotentialSpace`) and
-its Besov space `B^s_{p,q}` (`TauCeti.SquareChartPartition.besovSpace`) consist of the tuples of
-localizations lying in `H^{s,p}(E, ℂ)`, respectively `B^s_{p,q}(E, ℂ)`.
+Let $`A` be a square chart partition of a smooth real vector bundle $`V \to M`
+({name}`TauCeti.SquareChartPartition`): finitely many charts $`c_i` with frames $`t_i` over their
+sources and cutoffs $`\chi_i` with $`\sum_i \chi_i^2 = 1`. A real functional $`T` on the bundle
+tests of $`V`, for instance a distributional section of a bundle whose dual density bundle is $`V`,
+has localizations $`\chi_i T_{ij}` ({name}`TauCeti.SquareChartPartition.localization`), tempered
+distributions on the model space $`E`. The Bessel-potential space $`H^{s,p}` of $`A`
+({name}`TauCeti.SquareChartPartition.besselPotentialSpace`) and its Besov space $`B^s_{p,q}`
+({name}`TauCeti.SquareChartPartition.besovSpace`) consist of the tuples of localizations lying in
+$`H^{s,p}(E, \mathbb{C})`, respectively $`B^s_{p,q}(E, \mathbb{C})`.
 
-For real orders `s₀`, `s₁` and `1 ≤ p ≤ ∞`, the spaces `H^{s₀,p}` and `H^{s₁,p}` of `A` form a
-compatible couple of real Banach spaces (`TauCeti.SquareChartPartition.besselPotentialCouple`),
-both embedded in the tuples of tempered distributions on `E` by their localizations. This file
-computes its real interpolation spaces, for `1 < p < ∞`, `1 ≤ q ≤ ∞`, `s₀ ≠ s₁` and `0 < θ < 1`:
+For real orders $`s_0`, $`s_1` and $`1 \le p \le \infty`, the spaces $`H^{s_0,p}` and $`H^{s_1,p}`
+of $`A` form a compatible couple of real Banach spaces
+({forward}`TauCeti.SquareChartPartition.besselPotentialCouple`), both embedded in the tuples of
+tempered distributions on $`E` by their localizations. This file computes its real interpolation
+spaces, for $`1 < p < \infty`, $`1 \le q \le \infty`, $`s_0 \ne s_1` and $`0 < \theta < 1`:
 
-`(H^{s₀,p}, H^{s₁,p})_{θ,q} = B^{s_θ}_{p,q}`, `s_θ = (1 - θ) s₀ + θ s₁`,
+$`(H^{s_0,p}, H^{s_1,p})_{\theta,q} = B^{s_{\theta}}_{p,q}`,
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`,
 
-with equivalent norms (`TauCeti.SquareChartPartition.besselPotentialCoupleKMethodEquiv`). In
-membership form: an element of `H^{s₀,p} + H^{s₁,p}` lies in `(H^{s₀,p}, H^{s₁,p})_{θ,q}` exactly
-when the functional it represents is `B^{s_θ}_{p,q}` with respect to `A`
-(`TauCeti.SquareChartPartition.mem_kMethod_besselPotentialCouple_iff`). For `p = 2` and `q = 2`
-the Besov space `B^{s_θ}_{2,2}` of `A` is its Sobolev space `H^{s_θ}`
-(`TauCeti.SquareChartPartition.besovSpaceEquivSobolevSpace`).
+with equivalent norms ({forward}`TauCeti.SquareChartPartition.besselPotentialCoupleKMethodEquiv`).
+In membership form: an element of $`H^{s_0,p} + H^{s_1,p}` lies in
+$`(H^{s_0,p}, H^{s_1,p})_{\theta,q}` exactly when the functional it represents is
+$`B^{s_{\theta}}_{p,q}` with respect to $`A`
+({forward}`TauCeti.SquareChartPartition.mem_kMethod_besselPotentialCouple_iff`). For $`p = 2` and
+$`q = 2` the Besov space $`B^{s_{\theta}}_{2,2}` of $`A` is its Sobolev space $`H^{s_{\theta}}`
+({name}`TauCeti.SquareChartPartition.besovSpaceEquivSobolevSpace`).
 
 ## The argument
 
-This is the Euclidean identity
-`TauCeti.CompatibleCouple.besselPotentialSpaceKMethodEquiv` (Bergh–Löfström, Theorem 6.4.5(4))
-transported along the localizations, as in Triebel's construction of function spaces on manifolds.
-Taking the `k`-th localization is a morphism from the bundle couple to the Euclidean couple
-`(H^{s₀,p}(E, ℂ), H^{s₁,p}(E, ℂ))`, so the localizations of an element of the interpolation space
-lie in the Euclidean interpolation space `B^{s_θ}_{p,q}(E, ℂ)`. Conversely, for `1 < p < ∞` the
-reconstruction of an arbitrary tuple of `H^{s,p}(E, ℂ)` distributions is `H^{s,p}` with respect to
-`A` (`TauCeti.SquareChartPartition.besselPotentialReconstruction`). Reconstructing the `k`-th
+This is the Euclidean identity {name}`TauCeti.CompatibleCouple.besselPotentialSpaceKMethodEquiv`
+(Bergh–Löfström, Theorem 6.4.5(4)) transported along the localizations, as in Triebel's construction
+of function spaces on manifolds. Taking the $`k`-th localization is a morphism from the bundle
+couple to the Euclidean couple $`(H^{s_0,p}(E, \mathbb{C}), H^{s_1,p}(E, \mathbb{C}))`, so the
+localizations of an element of the interpolation space lie in the Euclidean interpolation space
+$`B^{s_{\theta}}_{p,q}(E, \mathbb{C})`. Conversely, for $`1 < p < \infty` the reconstruction of an
+arbitrary tuple of $`H^{s,p}(E, \mathbb{C})` distributions is $`H^{s,p}` with respect to $`A`
+({name}`TauCeti.SquareChartPartition.besselPotentialReconstruction`). Reconstructing the $`k`-th
 localization alone, then localizing again, is therefore a morphism of couples in the other
-direction, and an element of the sum space is the sum over `k` of these reconstructions of its
-localizations, since a functional is the reconstruction of its localizations. The real method is
-an exact interpolation functor for such additive morphisms between couples over `ℝ` and over `ℂ`
-(`TauCeti.CompatibleCouple.kMethodENorm_map_le`), which gives both inclusions.
+direction, and an element of the sum space is the sum over $`k` of these reconstructions of its
+localizations, since a functional is the reconstruction of its localizations. The real method is an
+exact interpolation functor for such additive morphisms between couples over $`\mathbb{R}` and over
+$`\mathbb{C}` ({name}`TauCeti.CompatibleCouple.kMethodENorm_map_le`), which gives both inclusions.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.besselPotentialCouple`: the couple `(H^{s₀,p}, H^{s₁,p})` of `A`.
-* `TauCeti.SquareChartPartition.localization_reconstruction_sumSpaceEmbed_besselPotentialCouple`:
+* {forward}`TauCeti.SquareChartPartition.besselPotentialCouple`: the couple
+  $`(H^{s_0,p}, H^{s_1,p})` of $`A`.
+* {forward}`TauCeti.SquareChartPartition.localization_reconstruction_sumSpaceEmbed_besselPotentialCouple`:
   the elements of its sum space are tuples of localizations of functionals on bundle tests.
-* `TauCeti.SquareChartPartition.mem_kMethod_besselPotentialCouple_iff`: membership in
-  `(H^{s₀,p}, H^{s₁,p})_{θ,q}` is `B^{s_θ}_{p,q}` regularity with respect to `A`.
-* `TauCeti.SquareChartPartition.besselPotentialCoupleKMethodEquiv`: the isomorphism
-  `(H^{s₀,p}, H^{s₁,p})_{θ,q} ≃L[ℝ] B^{s_θ}_{p,q}`, which does not change the represented
-  functional (`TauCeti.SquareChartPartition.besovToDistribution_besselPotentialCoupleKMethodEquiv`).
+* {forward}`TauCeti.SquareChartPartition.mem_kMethod_besselPotentialCouple_iff`: membership in
+  $`(H^{s_0,p}, H^{s_1,p})_{\theta,q}` is $`B^{s_{\theta}}_{p,q}` regularity with respect to $`A`.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialCoupleKMethodEquiv`: the isomorphism between
+  $`(H^{s_0,p}, H^{s_1,p})_{\theta,q}` and $`B^{s_{\theta}}_{p,q}`, a continuous
+  $`\mathbb{R}`-linear equivalence, which does not change the represented functional
+  ({forward}`TauCeti.SquareChartPartition.besovToDistribution_besselPotentialCoupleKMethodEquiv`).
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
   1976, Theorem 6.4.2 (interpolation of retracts) and Theorem 6.4.5(4).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts, and their interpolation).
 -/
 
@@ -96,13 +105,13 @@ variable {ι : Type*} [Fintype ι]
 
 variable (A : SquareChartPartition ι I F V)
 
-/-! ### The couple `(H^{s₀,p}, H^{s₁,p})` -/
+/-! ### The couple $`(H^{s_0,p}, H^{s_1,p})` -/
 
 section Couple
 
 variable (s₀ s₁ : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The embedding of the Bessel-potential space `H^{s,p}` of `A` in the tuples of tempered
+/-- The embedding of the Bessel-potential space $`H^{s,p}` of {lean}`A` in the tuples of tempered
 distributions on the model space, by the localizations of the represented functional. -/
 private def besselPotentialEmbed (s : ℝ) :
     A.besselPotentialSpace s p →L[ℝ] (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) :=
@@ -118,10 +127,11 @@ private theorem besselPotentialEmbed_injective (s : ℝ) :
     Function.Injective (A.besselPotentialEmbed p s) := fun _ _ h ↦
   Subtype.ext <| BesselPotentialSpace.toDistrPiCLM_injective h
 
-/-- The **compatible couple `(H^{s₀,p}, H^{s₁,p})`** of the Bessel-potential spaces of the square
-chart partition `A`, as real Banach spaces, both embedded in the tuples of tempered distributions
-on the model space: an element is sent to its components, the localizations of the functional it
-represents (`TauCeti.SquareChartPartition.besselPotentialCouple_embed₀_apply`). -/
+/-- The *compatible couple $`(H^{s_0,p}, H^{s_1,p})`* of the Bessel-potential spaces of the square
+chart partition {lean}`A`, as real Banach spaces, both embedded in the tuples of tempered
+distributions on the model space: an element is sent to its components, the localizations of the
+functional it represents
+({forward}`TauCeti.SquareChartPartition.besselPotentialCouple_embed₀_apply`). -/
 def besselPotentialCouple :
     CompatibleCouple ℝ (A.besselPotentialSpace s₀ p) (A.besselPotentialSpace s₁ p)
       (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) where
@@ -144,8 +154,9 @@ theorem besselPotentialCouple_embed₁_apply (u : A.besselPotentialSpace s₁ p)
     (A.besselPotentialCouple s₀ s₁ p).embed₁ u k = (u.val k).toDistr :=
   A.besselPotentialEmbed_apply p s₁ u k
 
-/-- The elements of the sum space `H^{s₀,p} + H^{s₁,p}` of `A` are tuples of localizations: the
-tuple of tempered distributions of `u` is the tuple of localizations of its reconstruction. -/
+/-- The elements of the sum space $`H^{s_0,p} + H^{s_1,p}` of {lean}`A` are tuples of localizations:
+the tuple of tempered distributions of {lean}`u` is the tuple of localizations of its
+reconstruction. -/
 theorem localization_reconstruction_sumSpaceEmbed_besselPotentialCouple
     (u : (A.besselPotentialCouple s₀ s₁ p).SumSpace) (k : ι × Fin (Module.finrank ℝ F)) :
     A.localization k.1 k.2 (A.reconstruction ((A.besselPotentialCouple s₀ s₁ p).sumSpaceEmbed u)) =
@@ -169,8 +180,9 @@ variable {s₀ s₁ : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 local notation "𝓗" => CompatibleCouple.besselPotentialSpace E ℂ s₀ p s₁ p
 
-/-- The `k`-th localization, from the sum space of the couple `(H^{s₀,p}, H^{s₁,p})` of `A` to the
-sum space of the Euclidean couple `(H^{s₀,p}(E, ℂ), H^{s₁,p}(E, ℂ))`. -/
+/-- The {lean}`k`-th localization, from the sum space of the couple $`(H^{s_0,p}, H^{s_1,p})` of
+{lean}`A` to the sum space of the Euclidean couple
+$`(H^{s_0,p}(E, \mathbb{C}), H^{s_1,p}(E, \mathbb{C}))`. -/
 private def sumLocalization (k : ι × Fin (Module.finrank ℝ F)) :
     (A.besselPotentialCouple s₀ s₁ p).SumSpace →L[ℝ] (𝓗).SumSpace :=
   (A.besselPotentialCouple s₀ s₁ p).sumLift
@@ -200,7 +212,7 @@ private theorem sumSpaceEmbed_sumLocalization (k : ι × Fin (Module.finrank ℝ
   obtain ⟨x₀, x₁, rfl⟩ := (A.besselPotentialCouple s₀ s₁ p).exists_fstToSum_add_sndToSum_eq u
   simp [sumLocalization_fstToSum, sumLocalization_sndToSum]
 
-/-- The `k`-th localization does not increase the `K`-method norm. -/
+/-- The {lean}`k`-th localization does not increase the $`K`-method norm. -/
 private theorem kMethodENorm_sumLocalization_le (θ : ℝ) (q : ℝ≥0∞)
     (k : ι × Fin (Module.finrank ℝ F)) (u : (A.besselPotentialCouple s₀ s₁ p).SumSpace) :
     (𝓗).kMethodENorm θ q (A.sumLocalization k u) ≤
@@ -215,7 +227,7 @@ private theorem kMethodENorm_sumLocalization_le (θ : ℝ) (q : ℝ≥0∞)
 variable (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
 
 /-- The tuple of localizations of the functional reconstructed from a single tempered distribution
-`w` in the slot `k`. -/
+$`w` in the slot {lean}`k`. -/
 private def singleReconstruction [DecidableEq ι] (k : ι × Fin (Module.finrank ℝ F)) :
     𝓢'(E, ℂ) →ₗ[ℝ] (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) :=
   (LinearMap.pi fun l : ι × Fin (Module.finrank ℝ F) ↦ A.localization l.1 l.2) ∘ₗ
@@ -228,9 +240,9 @@ private theorem singleReconstruction_apply [DecidableEq ι] (k : ι × Fin (Modu
   (rfl)
 
 include hp hp_top in
-/-- The components of the element of `H^{s,p}` of `A` reconstructed from a single component
-`x ∈ H^{s,p}(E, ℂ)` in the slot `k` are the localizations of the functional reconstructed from
-`x` in that slot. -/
+/-- The components of the element of $`H^{s,p}` of {lean}`A` reconstructed from a single component
+$`x \in H^{s,p}(E, \mathbb{C})` in the slot {lean}`k` are the localizations of the functional
+reconstructed from {lean}`x` in that slot. -/
 private theorem embed_besselPotentialReconstruction_single [DecidableEq ι] (s : ℝ)
     (k : ι × Fin (Module.finrank ℝ F)) (x : H^{s, p}(E, ℂ)) :
     A.besselPotentialEmbed p s (A.besselPotentialReconstruction s hp hp_top (Pi.single k x)) =
@@ -246,8 +258,9 @@ private theorem embed_besselPotentialReconstruction_single [DecidableEq ι] (s :
   · simp [hm]
 
 include hp hp_top in
-/-- Every element `w` of the Euclidean sum space `H^{s₀,p}(E, ℂ) + H^{s₁,p}(E, ℂ)` has a
-reconstruction in the sum space of `A` from the slot `k`, of norm at most `c ‖w‖`. -/
+/-- Every element {lean}`w` of the Euclidean sum space
+$`H^{s_0,p}(E, \mathbb{C}) + H^{s_1,p}(E, \mathbb{C})` has a reconstruction in the sum space of
+{lean}`A` from the slot {lean}`k`, of norm at most $`c \|w\|`. -/
 private theorem exists_sumSpaceEmbed_eq_singleReconstruction [DecidableEq ι]
     (k : ι × Fin (Module.finrank ℝ F)) (w : (𝓗).SumSpace) :
     ∃ u, (A.besselPotentialCouple s₀ s₁ p).sumSpaceEmbed u =
@@ -283,9 +296,9 @@ private theorem exists_sumSpaceEmbed_eq_singleReconstruction [DecidableEq ι]
       _ ≤ (‖P₀‖ + ‖P₁‖) * (2 * ‖(𝓗).fstToSum a + (𝓗).sndToSum b‖) := by gcongr
       _ = _ := by ring
 
-/-- The reconstruction from the slot `k`, from the Euclidean sum space
-`H^{s₀,p}(E, ℂ) + H^{s₁,p}(E, ℂ)` to the sum space of `A`: localizing the functional reconstructed
-from a single tempered distribution in the slot `k`. -/
+/-- The reconstruction from the slot {lean}`k`, from the Euclidean sum space
+$`H^{s_0,p}(E, \mathbb{C}) + H^{s_1,p}(E, \mathbb{C})` to the sum space of {lean}`A`: localizing the
+functional reconstructed from a single tempered distribution in the slot {lean}`k`. -/
 private def sumReconstruction [DecidableEq ι] (k : ι × Fin (Module.finrank ℝ F)) :
     (𝓗).SumSpace →L[ℝ] (A.besselPotentialCouple s₀ s₁ p).SumSpace :=
   (A.besselPotentialCouple s₀ s₁ p).toSum
@@ -318,7 +331,8 @@ private theorem sumReconstruction_sndToSum [DecidableEq ι] (k : ι × Fin (Modu
       CompatibleCouple.sumSpaceEmbed_sndToSum, CompatibleCouple.besselPotentialSpace_embed₁_apply]
     exact (A.embed_besselPotentialReconstruction_single hp hp_top s₁ k x).symm
 
-/-- The reconstruction from the slot `k` multiplies the `K`-method norm by a bounded factor. -/
+/-- The reconstruction from the slot {lean}`k` multiplies the $`K`-method norm by a bounded factor.
+-/
 private theorem exists_kMethodENorm_sumReconstruction_le [DecidableEq ι] (θ : ℝ) (q : ℝ≥0∞)
     (k : ι × Fin (Module.finrank ℝ F)) :
     ∃ c : ℝ, ∀ w, (A.besselPotentialCouple s₀ s₁ p).kMethodENorm θ q
@@ -334,8 +348,9 @@ private theorem exists_kMethodENorm_sumReconstruction_le [DecidableEq ι] (θ : 
   · exact (P₀.le_opNorm _).trans (by rw [Pi.norm_single]; gcongr; linarith)
   · exact (P₁.le_opNorm _).trans (by rw [Pi.norm_single]; gcongr; linarith)
 
-/-- The sum over `k` of the reconstructions from the slots `k` of a tuple `w` of elements of the
-Euclidean sum space is the tuple of localizations of the functional reconstructed from `w`. -/
+/-- The sum over $`k` of the reconstructions from the slots $`k` of a tuple {lean}`w` of elements of
+the Euclidean sum space is the tuple of localizations of the functional reconstructed from
+{lean}`w`. -/
 private theorem sumSpaceEmbed_sum_sumReconstruction [DecidableEq ι]
     (w : ι × Fin (Module.finrank ℝ F) → (𝓗).SumSpace) :
     (A.besselPotentialCouple s₀ s₁ p).sumSpaceEmbed (∑ k, A.sumReconstruction hp hp_top k (w k)) =
@@ -344,7 +359,8 @@ private theorem sumSpaceEmbed_sum_sumReconstruction [DecidableEq ι]
   simp only [map_sum, sumSpaceEmbed_sumReconstruction, Finset.sum_apply, singleReconstruction_apply]
   rw [← map_sum, ← map_sum, Finset.univ_sum_single]
 
-/-- An element of the sum space of `A` is the sum of the reconstructions of its localizations. -/
+/-- An element of the sum space of {lean}`A` is the sum of the reconstructions of its localizations.
+-/
 private theorem sum_sumReconstruction_sumLocalization [DecidableEq ι]
     (u : (A.besselPotentialCouple s₀ s₁ p).SumSpace) :
     ∑ k, A.sumReconstruction hp hp_top k (A.sumLocalization k u) = u :=
@@ -360,11 +376,12 @@ section Interpolation
 
 variable (φ : ContDiffBump (0 : E)) {s₀ s₁ θ : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Real interpolation of the Bessel-potential spaces of a vector bundle**, membership form.
-Let `1 < p < ∞`, `1 ≤ q ≤ ∞`, `s₀ ≠ s₁` and `0 < θ < 1`. An element `u` of the sum space
-`H^{s₀,p} + H^{s₁,p}` of the square chart partition `A` lies in the real interpolation space
-`(H^{s₀,p}, H^{s₁,p})_{θ,q}` exactly when the functional it represents is `B^{s_θ}_{p,q}` with
-respect to `A`, where `s_θ = (1 - θ) s₀ + θ s₁`. -/
+/-- *Real interpolation of the Bessel-potential spaces of a vector bundle*, membership form. Let
+$`1 < p < \infty`, $`1 \le q \le \infty`, $`s_0 \ne s_1` and $`0 < \theta < 1`. An element {lean}`u`
+of the sum space $`H^{s_0,p} + H^{s_1,p}` of the square chart partition {lean}`A` lies in the real
+interpolation space $`(H^{s_0,p}, H^{s_1,p})_{\theta,q}` exactly when the functional it represents
+is $`B^{s_{\theta}}_{p,q}` with respect to {lean}`A`, where
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`. -/
 theorem mem_kMethod_besselPotentialCouple_iff (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (hq : 1 ≤ q)
     {u : (A.besselPotentialCouple s₀ s₁ p).SumSpace} :
@@ -392,8 +409,9 @@ theorem mem_kMethod_besselPotentialCouple_iff (hp : 1 < p) (hp_top : p ≠ (∞ 
 
 variable [Fact (1 ≤ q)]
 
-/-- The `k`-th localization of the real interpolation space `(H^{s₀,p}, H^{s₁,p})_{θ,q}` of `A`,
-with values in the Euclidean real interpolation space, as a contraction. -/
+/-- The {lean}`k`-th localization of the real interpolation space
+$`(H^{s_0,p}, H^{s_1,p})_{\theta,q}` of {lean}`A`, with values in the Euclidean real interpolation
+space, as a contraction. -/
 private def kMethodLocalization (k : ι × Fin (Module.finrank ℝ F)) :
     (A.besselPotentialCouple s₀ s₁ p).KMethodSpace θ q →L[ℝ]
       (CompatibleCouple.besselPotentialSpace E ℂ s₀ p s₁ p).KMethodSpace θ q :=
@@ -420,8 +438,8 @@ private theorem toDistr_besselPotentialSpaceKMethodEquiv_kMethodLocalization (hs
         (CompatibleCouple.KMethodSpace.toSumₗ u) k := by
   simp [kMethodLocalization, sumSpaceEmbed_sumLocalization]
 
-/-- The localizations of an element of `(H^{s₀,p}, H^{s₁,p})_{θ,q}`, as an element of the Besov
-space `B^{s_θ}_{p,q}` of `A`. -/
+/-- The localizations of an element of $`(H^{s_0,p}, H^{s_1,p})_{\theta,q}`, as an element of the
+Besov space $`B^{s_{\theta}}_{p,q}` of {lean}`A`. -/
 private def kMethodToBesovSpace (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     (A.besselPotentialCouple s₀ s₁ p).KMethodSpace θ q →L[ℝ]
       A.besovSpace φ ((1 - θ) * s₀ + θ * s₁) p q :=
@@ -469,12 +487,12 @@ private theorem kMethodToBesovSpace_surjective (hp : 1 < p) (hp_top : p ≠ (∞
     BesovSpace.ext ?_⟩
   rw [toDistr_kMethodToBesovSpace_apply, CompatibleCouple.KMethodSpace.toSumₗ_mk, hu]
 
-/-- **Real interpolation of the Bessel-potential spaces of a vector bundle.** Let `1 < p < ∞`,
-`1 ≤ q ≤ ∞`, `s₀ ≠ s₁` and `0 < θ < 1`. The real interpolation space `(H^{s₀,p}, H^{s₁,p})_{θ,q}`
-of the Bessel-potential spaces of the square chart partition `A` is its Besov space
-`B^{s_θ}_{p,q}`, `s_θ = (1 - θ) s₀ + θ s₁`, with equivalent norms. The isomorphism does not change
-the represented functional
-(`TauCeti.SquareChartPartition.besovToDistribution_besselPotentialCoupleKMethodEquiv`). -/
+/-- *Real interpolation of the Bessel-potential spaces of a vector bundle.* Let $`1 < p < \infty`,
+$`1 \le q \le \infty`, $`s_0 \ne s_1` and $`0 < \theta < 1`. The real interpolation space
+$`(H^{s_0,p}, H^{s_1,p})_{\theta,q}` of the Bessel-potential spaces of the square chart partition
+{lean}`A` is its Besov space $`B^{s_{\theta}}_{p,q}`, $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`,
+with equivalent norms. The isomorphism does not change the represented functional
+({forward}`TauCeti.SquareChartPartition.besovToDistribution_besselPotentialCoupleKMethodEquiv`). -/
 def besselPotentialCoupleKMethodEquiv (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) :
     (A.besselPotentialCouple s₀ s₁ p).KMethodSpace θ q ≃L[ℝ]
@@ -483,8 +501,8 @@ def besselPotentialCoupleKMethodEquiv (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥
     (LinearMap.ker_eq_bot.2 (A.kMethodToBesovSpace_injective φ hs hθ))
     (LinearMap.range_eq_top.2 (A.kMethodToBesovSpace_surjective φ hp hp_top hs hθ))
 
-/-- The components of the image of `u` under `besselPotentialCoupleKMethodEquiv` are the
-components of `u` in the tuples of tempered distributions. -/
+/-- The components of the image of {lean}`u` under {name}`besselPotentialCoupleKMethodEquiv` are the
+components of {lean}`u` in the tuples of tempered distributions. -/
 @[simp]
 theorem toDistr_besselPotentialCoupleKMethodEquiv_apply (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1) (u : (A.besselPotentialCouple s₀ s₁ p).KMethodSpace θ q)
@@ -495,9 +513,9 @@ theorem toDistr_besselPotentialCoupleKMethodEquiv_apply (hp : 1 < p) (hp_top : p
   rw [besselPotentialCoupleKMethodEquiv, ContinuousLinearEquiv.coeFn_ofBijective]
   exact A.toDistr_kMethodToBesovSpace_apply φ hs hθ u k
 
-/-- The element of `(H^{s₀,p}, H^{s₁,p})_{θ,q}` corresponding to `v ∈ B^{s_θ}_{p,q}` under
-`besselPotentialCoupleKMethodEquiv` has the components of `v` in the tuples of tempered
-distributions. -/
+/-- The element of $`(H^{s_0,p}, H^{s_1,p})_{\theta,q}` corresponding to
+$`v \in B^{s_{\theta}}_{p,q}` under {name}`besselPotentialCoupleKMethodEquiv` has the components of
+{lean}`v` in the tuples of tempered distributions. -/
 @[simp]
 theorem sumSpaceEmbed_toSumₗ_besselPotentialCoupleKMethodEquiv_symm_apply (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (hs : s₀ ≠ s₁) (hθ : θ ∈ Ioo 0 1)
@@ -510,7 +528,7 @@ theorem sumSpaceEmbed_toSumₗ_besselPotentialCoupleKMethodEquiv_symm_apply (hp 
   rw [← A.toDistr_besselPotentialCoupleKMethodEquiv_apply φ hp hp_top hs hθ,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The isomorphism `besselPotentialCoupleKMethodEquiv` does not change the represented
+/-- The isomorphism {name}`besselPotentialCoupleKMethodEquiv` does not change the represented
 functional. -/
 @[simp]
 theorem besovToDistribution_besselPotentialCoupleKMethodEquiv (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))

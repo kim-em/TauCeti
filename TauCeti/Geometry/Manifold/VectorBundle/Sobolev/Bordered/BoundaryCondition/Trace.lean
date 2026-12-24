@@ -7,39 +7,42 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.Trace.FlatSegment
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace boundary conditions on bordered Sobolev sections
 
-For a section in `W^{1,p}` over a surface with boundary, a chart reading can be restricted
+For a section in $`W^{1,p}` over a surface with boundary, a chart reading can be restricted
 to a half-disc around a boundary point and transported to the model half-disc. Applying
 a real linear functional of the model fibre and taking the flat boundary trace gives
-a continuous linear map to `L^p` of the flat segment, for every finite `p ≥ 1`.
+a continuous linear map to $`L^p` of the flat segment, for every finite $`p \ge 1`.
 
 An atlas whose bundle frames describe the boundary conditions by fixed real subspaces
-`L i` has a closed domain of sections with trace in those subspaces. In each chart,
-the trace maps of all real functionals annihilating `L i` vanish on every admissible
-half-disc. This is the planar condition `TauCeti.HasRealAxisTraceIn` applied
+$`L(i)` has a closed domain of sections with trace in those subspaces. In each chart,
+the trace maps of all real functionals annihilating $`L(i)` vanish on every admissible
+half-disc. This is the planar condition {name}`TauCeti.HasRealAxisTraceIn` applied
 to the chart readings. For continuous representatives it is exactly the pointwise
 boundary condition in each chart.
 
 ## Main definitions
 
-* `TauCeti.BorderedSobolevSection.halfDiscChartTraceL`: the bounded scalar chart trace.
-* `TauCeti.BorderedSobolevSection.withBoundaryTraceIn`: the closed real trace domain.
+* {forward}`TauCeti.BorderedSobolevSection.halfDiscChartTraceL`: the bounded scalar chart trace.
+* {forward}`TauCeti.BorderedSobolevSection.withBoundaryTraceIn`: the closed real trace domain.
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.mem_withBoundaryTraceIn_iff_hasRealAxisTraceIn`: equivalence
-  with the planar trace condition.
-* `TauCeti.BorderedSobolevSection.mem_withBoundaryTraceIn_iff_of_continuousRepresentative`:
+* {forward}`TauCeti.BorderedSobolevSection.mem_withBoundaryTraceIn_iff_hasRealAxisTraceIn`:
+  equivalence with the planar trace condition.
+* {forward}`TauCeti.BorderedSobolevSection.mem_withBoundaryTraceIn_iff_of_continuousRepresentative`:
   agreement with pointwise boundary values of continuous representatives.
-* `TauCeti.BorderedSobolevSection.withBoundaryTraceIn_eq_withBoundaryIn`: agreement with the
-  pointwise Sobolev domain for a boundary-adapted atlas and finite `p > 2`.
+* {forward}`TauCeti.BorderedSobolevSection.withBoundaryTraceIn_eq_withBoundaryIn`: agreement with
+  the pointwise Sobolev domain for a boundary-adapted atlas and finite $`p > 2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 and Appendix C.1.
 -/
 
@@ -231,7 +234,7 @@ theorem halfDiscChartTraceL_ae_eq_of_continuousRepresentative
     ((value_halfDiscChartFunctionalL_ae A i hx hxr ℓ w).trans
       (ae_eq_comp_halfDiscChart_symm hx (upperHalfDisc_le_halfImage A i hxr) (hw.fun_comp ℓ)))
 
-/-- A `C¹` section satisfies the atlas-local trace condition exactly when it satisfies the
+/-- A $`C^1` section satisfies the atlas-local trace condition exactly when it satisfies the
 pointwise condition in the chosen chart frames. -/
 theorem ofContMDiffSection_mem_withBoundaryTraceIn_iff
     [IsManifold closedUpperHalfPlaneModel (1 : ℕ) M]
@@ -278,7 +281,7 @@ theorem mem_withBoundaryTraceIn_iff_of_boundaryFrame (hp : p ≠ ⊤)
     rw [A.halfCoord_coe_chart s hx]
     exact (hL i x hx ((hboundary i x hx).1 hz0) (s x)).2 (h x ((hboundary i x hx).1 hz0))
 
-/-- For finite `p > 2`, the trace domain in a boundary-adapted atlas is the existing
+/-- For finite $`p > 2`, the trace domain in a boundary-adapted atlas is the existing
 pointwise boundary subspace defined by the Morrey representative. -/
 theorem withBoundaryTraceIn_eq_withBoundaryIn (hp : p ≠ ⊤) (hp₂ : 2 < p)
     (L : Fin A.n → ClosedSubmodule ℝ F) (K : ∀ x, Submodule ℝ (V x))

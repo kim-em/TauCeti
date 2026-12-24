@@ -9,66 +9,79 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SMul
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.FiberMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev sections of a fibrewise product bundle
 
-Let `A` be a finite bundle atlas of a real vector bundle `V → M` whose chart domains have closures
-inside the base sets of the preferred trivializations of a second real vector bundle `V'`, so that
-the same charts form an atlas `A.ofBaseSet h` of `V'` and an atlas `A.prod h` of the fibrewise
-product `V ×ᵇ V'`. This file shows that the Sobolev space `W^{k,p}(V ×ᵇ V')` of
-`TauCeti.SobolevSection` is isomorphic, as a Banach space, to `W^{k,p}(V) × W^{k,p}(V')`
-(`TauCeti.SobolevSection.prodEquiv`), for every order `k` and every `1 ≤ p ≤ ∞`.
+Let $`A` be a finite bundle atlas of a real vector bundle $`V \to M` whose chart domains have
+closures inside the base sets of the preferred trivializations of a second real vector bundle $`V'`,
+so that the same charts form an atlas $`\operatorname{ofBaseSet}(A, h)` of $`V'` and an atlas
+$`\operatorname{prod}(A, h)` of the fibrewise product $`V \times^{b} V'`. This file shows that the
+Sobolev space $`W^{k,p}(V \times^{b} V')` of {name}`TauCeti.SobolevSection` is isomorphic, as a
+Banach space, to $`W^{k,p}(V) \times W^{k,p}(V')` ({forward}`TauCeti.SobolevSection.prodEquiv`), for
+every order $`k` and every $`1 \le p \le \infty`.
 
-A section of `V ×ᵇ V'` is read in each chart as the pair of the readings of its components
-(`TauCeti.FiniteBundleAtlas.coord_prod`). The components of an element of `W^{k,p}(V ×ᵇ V')` are
-taken in the basis `Module.finBasis ℝ (F × F')` of the model fibre, which is unrelated to the bases
-`Module.finBasis ℝ F` and `Module.finBasis ℝ F'` of the factors; but the coordinates of the
-projections and inclusions of `F × F'` in these bases are constant, so the isomorphism acts on
-components by constant linear combinations of scalar Sobolev functions. Its chart data are the
-pair of projections of the chart data (`TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae`,
-`TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae`), so it sends the components of a section `s`
-to the components of its two projections. It commutes with the inclusions of order `k + 1` into
-order `k`, with multiplication by smooth functions, and with the inclusions of `Cᵏ` sections.
+A section of $`V \times^{b} V'` is read in each chart as the pair of the readings of its components
+({name}`TauCeti.FiniteBundleAtlas.coord_prod`). The components of an element of
+$`W^{k,p}(V \times^{b} V')` are taken in the basis {name}`Module.finBasis` of the model fibre
+$`F \times F'`, which is unrelated to the bases {name}`Module.finBasis` of $`F` and of $`F'`; but
+the coordinates of the projections and inclusions of $`F \times F'` in these bases are constant, so
+the isomorphism acts on components by constant linear combinations of scalar Sobolev functions. Its
+chart data are the pair of projections of the chart data
+({forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae`,
+{forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae`), so it sends the components of a
+section $`s` to the components of its two projections. It commutes with the inclusions of order
+$`k + 1` into order $`k`, with multiplication by smooth functions, and with the inclusions of $`C^k`
+sections.
 
 Both this isomorphism and its analogue for one-forms are instances of one construction
-(`TauCeti.SobolevSection.prodEquivOfCoord`): for bundles `W`, `W₁`, `W₂` read on the charts of
-`A`, an isomorphism `e : G ≃L[ℝ] G₁ × G₂` of model fibres which carries the readings of sections
-of `W` to the readings of pairs of sections of `W₁` and `W₂`, and back, induces
-`W^{k,p}(W) ≃ W^{k,p}(W₁) × W^{k,p}(W₂)`. For one-forms, a one-form with values in `V ×ᵇ V'` is read
-in the charts of `(A.prod h).tangentHom` as the `prod` of the readings of its two components
-(`TauCeti.FiniteBundleAtlas.coord_tangentHom_prod`), so `W^{k,p}` of `V ×ᵇ V'`-valued one-forms is
-isomorphic to the product of `W^{k,p}` of `V`-valued and of `V'`-valued one-forms
-(`TauCeti.SobolevSection.tangentHomProdEquiv`).
+({forward}`TauCeti.SobolevSection.prodEquivOfCoord`): for bundles $`W`, $`W_1`, $`W_2` read on the
+charts of $`A`, an isomorphism $`e`, a continuous $`\mathbb{R}`-linear equivalence from $`G` to
+$`G_1 \times G_2`, of model fibres which carries the readings of sections of $`W` to the readings of
+pairs of sections of $`W_1` and $`W_2`, and back, induces
+$`W^{k,p}(W) \simeq W^{k,p}(W_1) \times W^{k,p}(W_2)`. For one-forms, a one-form with values in
+$`V \times^{b} V'` is read in the charts of $`\operatorname{tangentHom}(\operatorname{prod}(A, h))`
+as the {name}`ContinuousLinearMap.prod` of the readings of its two components
+({name}`TauCeti.FiniteBundleAtlas.coord_tangentHom_prod`), so $`W^{k,p}` of
+$`V \times^{b} V'`-valued one-forms is isomorphic to the product of $`W^{k,p}` of $`V`-valued and of
+$`V'`-valued one-forms ({forward}`TauCeti.SobolevSection.tangentHomProdEquiv`).
 
 ## Main definitions
 
-* `TauCeti.SobolevSection.prodEquivOfCoord`: the isomorphism induced by a fibre isomorphism
-  `G ≃L[ℝ] G₁ × G₂` compatible with chart readings.
-* `TauCeti.SobolevSection.prodEquiv`: the isomorphism
-  `W^{k,p}(V ×ᵇ V') ≃L[ℝ] W^{k,p}(V) × W^{k,p}(V')`.
-* `TauCeti.SobolevSection.tangentHomProdEquiv`: the same isomorphism for one-forms.
+* {forward}`TauCeti.SobolevSection.prodEquivOfCoord`: the isomorphism induced by a fibre isomorphism
+  continuous $`\mathbb{R}`-linear equivalence from $`G` to $`G_1 \times G_2` compatible with chart
+  readings.
+* {forward}`TauCeti.SobolevSection.prodEquiv`: the isomorphism continuous $`\mathbb{R}`-linear
+  equivalence from $`W^{k,p}(V \times^{b} V')` to $`W^{k,p}(V) \times W^{k,p}(V')`.
+* {forward}`TauCeti.SobolevSection.tangentHomProdEquiv`: the same isomorphism for one-forms.
 
 ## Main results
 
-* `TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_fst_ae`,
-  `TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_snd_ae`,
-  `TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_symm_ae`: its chart data.
-* `TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae`,
-  `TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae`,
-  `TauCeti.SobolevSection.chartValueL_prodEquiv_symm_ae`: the chart data of the isomorphism and of
-  its inverse.
-* `TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae_coord`,
-  `TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae_coord`,
-  `TauCeti.SobolevSection.chartValueL_prodEquiv_symm_ae_coord`: the isomorphism and its inverse on
-  the components of sections.
-* `TauCeti.SobolevSection.prodEquiv_lowerOrderL`, `TauCeti.SobolevSection.prodEquiv_contMDiffSMulL`,
-  `TauCeti.SobolevSection.prodEquiv_ofContMDiffSection`: compatibility with the inclusion of order
-  `k + 1` into order `k`, with smooth multiplication and with `Cᵏ` sections; the `_symm_` forms
-  state the same for the inverse.
-* `TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_fst_ae`,
-  `TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_snd_ae`,
-  `TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_symm_ae`: the chart data of the
+* {forward}`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_fst_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_snd_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_symm_ae`: its chart data.
+* {forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_symm_ae`: the chart data of the isomorphism
+  and of its inverse.
+* {forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae_coord`,
+  {forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae_coord`,
+  {forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_symm_ae_coord`: the isomorphism and its
+  inverse on the components of sections.
+* {forward}`TauCeti.SobolevSection.prodEquiv_lowerOrderL`,
+  {forward}`TauCeti.SobolevSection.prodEquiv_contMDiffSMulL`,
+  {forward}`TauCeti.SobolevSection.prodEquiv_ofContMDiffSection`: compatibility with the inclusion
+  of order $`k + 1` into order $`k`, with smooth multiplication and with $`C^k` sections;
+  {forward}`TauCeti.SobolevSection.prodEquiv_symm_lowerOrderL`,
+  {forward}`TauCeti.SobolevSection.prodEquiv_symm_contMDiffSMulL` and
+  {forward}`TauCeti.SobolevSection.prodEquiv_symm_ofContMDiffSection` state the same for the
+  inverse.
+* {forward}`TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_fst_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_snd_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_symm_ae`: the chart data of the
   isomorphism of one-forms and of its inverse.
 -/
 
@@ -120,8 +133,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimension
   {hW₂ : ∀ i, closure (A.dom i) ⊆ (trivializationAt G₂ W₂ (A.center i)).baseSet}
 
 variable (hW hW₁ μ p k) in
-/-- The constant fibre map `L : G →L[ℝ] G₁` applied to the components of a tuple on the charts of
-`A.ofBaseSet hW`, giving a tuple on the same charts of `A.ofBaseSet hW₁`. -/
+/-- The constant fibre map {lean}`L : G →L[ℝ] G₁` applied to the components of a tuple on the charts
+of {lean}`A.ofBaseSet hW`, giving a tuple on the same charts of {lean}`A.ofBaseSet hW₁`. -/
 private def ofBaseSetMapData (L : G →L[ℝ] G₁) :
     (A.ofBaseSet hW).sectionChartData.SobolevData μ p k →L[ℝ]
       (A.ofBaseSet hW₁).sectionChartData.SobolevData μ p k :=
@@ -144,8 +157,8 @@ private theorem chartValueL_ofBaseSetMapData_ae (L : G →L[ℝ] G₁)
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ G]
   [FiniteDimensional ℝ G₁] [μ.IsAddHaarMeasure] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] [∀ x, AddCommGroup (V x)] in
-/-- If the readings of sections `s` of `W` and `s₁` of `W₁` are related by `L` on the image of
-chart `i`, so are their section chart data, almost everywhere. -/
+/-- If the readings of sections {lean}`s` of {lean}`W` and {lean}`s₁` of {lean}`W₁` are related by
+{lean}`L` on the image of chart {lean}`i`, so are their section chart data, almost everywhere. -/
 private theorem ae_sectionChartData_coord_ofBaseSet (L : G →L[ℝ] G₁) {s : ∀ x, W x}
     {s₁ : ∀ x, W₁ x} {i : Fin A.n}
     (hs : ∀ y ∈ A.image i, L ((A.ofBaseSet hW).coord i s y) = (A.ofBaseSet hW₁).coord i s₁ y) :
@@ -156,8 +169,9 @@ private theorem ae_sectionChartData_coord_ofBaseSet (L : G →L[ℝ] G₁) {s : 
     (A.ofBaseSet hW₁).sectionChartData_coord_of_mem _ ((image_ofBaseSet i).ge hy), hs y hy]
 
 variable (hW hW₁ μ p k) in
-/-- A constant fibre map `L : G →L[ℝ] G₁` which carries the readings of every section of `W` to
-the readings of a section of `W₁` induces `W^{k,p}(W) →L[ℝ] W^{k,p}(W₁)` on the same charts. -/
+/-- A constant fibre map {lean}`L : G →L[ℝ] G₁` which carries the readings of every section of
+{lean}`W` to the readings of a section of {lean}`W₁` induces a continuous $`\mathbb{R}`-linear map
+from $`W^{k,p}(W)` to $`W^{k,p}(W_1)` on the same charts. -/
 private def ofBaseSetMapL (L : G →L[ℝ] G₁)
     (hL : ∀ s : ∀ x, W x, ∃ s₁ : ∀ x, W₁ x, ∀ i, ∀ y ∈ A.image i,
       L ((A.ofBaseSet hW).coord i s y) = (A.ofBaseSet hW₁).coord i s₁ y) :
@@ -187,8 +201,9 @@ variable (e : G ≃L[ℝ] G₁ × G₂)
 
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [∀ x, AddCommGroup (V x)] in
-/-- The chart data of the tuple on the charts of `A.ofBaseSet hW` assembled by `e.symm` from tuples
-`u`, `v` on the charts of `A.ofBaseSet hW₁`, `A.ofBaseSet hW₂`. -/
+/-- The chart data of the tuple on the charts of {lean}`A.ofBaseSet hW` assembled by {lean}`e.symm`
+from tuples {lean}`u`, {lean}`v` on the charts of {lean}`A.ofBaseSet hW₁`, {lean}`A.ofBaseSet hW₂`.
+-/
 private theorem chartValueL_ofCoordPairData_ae
     (u : (A.ofBaseSet hW₁).sectionChartData.SobolevData μ p k)
     (v : (A.ofBaseSet hW₂).sectionChartData.SobolevData μ p k) (i : Fin A.n) :
@@ -211,7 +226,7 @@ private theorem chartValueL_ofCoordPairData_ae
   simp [← map_add]
 
 variable (hW hW₁ hW₂ μ p k) in
-/-- The inverse of `TauCeti.SobolevSection.prodEquivOfCoord`. -/
+/-- The inverse of {forward}`TauCeti.SobolevSection.prodEquivOfCoord`. -/
 private def ofCoordPairL
     (hg : ∀ (s₁ : ∀ x, W₁ x) (s₂ : ∀ x, W₂ x), ∃ s : ∀ x, W x, ∀ i, ∀ y ∈ A.image i,
       e ((A.ofBaseSet hW).coord i s y) =
@@ -260,14 +275,15 @@ private theorem chartValueL_ofCoordPairL_ae {hg} (u : SobolevSection (A.ofBaseSe
     (v : (A.ofBaseSet hW₂).sectionChartData.SobolevData μ p k) i
 
 variable (A μ p k hW hW₁ hW₂) in
-/-- **Sobolev sections on the same charts split along a fibre isomorphism.** Let `W`, `W₁`, `W₂`
-be vector bundles read on the charts of `A`, and `e : G ≃L[ℝ] G₁ × G₂` an isomorphism of their
-model fibres which, on the chart images, carries the readings of every section of `W` to the
-readings of a pair of sections of `W₁` and `W₂` (`hf`), and conversely (`hg`). Then
-`W^{k,p}(W) ≃ W^{k,p}(W₁) × W^{k,p}(W₂)`, acting on the chart data by `e`
-(`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_fst_ae`,
-`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_snd_ae`,
-`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_symm_ae`). -/
+/-- *Sobolev sections on the same charts split along a fibre isomorphism.* Let {lean}`W`,
+{lean}`W₁`, {lean}`W₂` be vector bundles read on the charts of {lean}`A`, and
+{lean}`e : G ≃L[ℝ] G₁ × G₂` an isomorphism of their model fibres which, on the chart images, carries
+the readings of every section of {lean}`W` to the readings of a pair of sections of {lean}`W₁` and
+{lean}`W₂` ({lean}`hf`), and conversely ({lean}`hg`). Then
+$`W^{k,p}(W) \simeq W^{k,p}(W_1) \times W^{k,p}(W_2)`, acting on the chart data by {lean}`e`
+({forward}`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_fst_ae`,
+{forward}`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_snd_ae`,
+{forward}`TauCeti.SobolevSection.chartValueL_prodEquivOfCoord_symm_ae`). -/
 def prodEquivOfCoord
     (hf : ∀ s : ∀ x, W x, ∃ (s₁ : ∀ x, W₁ x) (s₂ : ∀ x, W₂ x), ∀ i, ∀ y ∈ A.image i,
       e ((A.ofBaseSet hW).coord i s y) =
@@ -327,8 +343,8 @@ variable {hf : ∀ s : ∀ x, W x, ∃ (s₁ : ∀ x, W₁ x) (s₂ : ∀ x, W�
 
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [∀ x, AddCommGroup (V x)] in
-/-- The chart data of the first component of `prodEquivOfCoord` are the first components of `e`
-applied to the chart data. -/
+/-- The chart data of the first component of {name}`prodEquivOfCoord` are the first components of
+{lean}`e` applied to the chart data. -/
 theorem chartValueL_prodEquivOfCoord_fst_ae (w : SobolevSection (A.ofBaseSet hW) μ p k)
     (i : Fin A.n) :
     (A.ofBaseSet hW₁).sectionChartData.chartValueL μ p k i
@@ -342,8 +358,8 @@ theorem chartValueL_prodEquivOfCoord_fst_ae (w : SobolevSection (A.ofBaseSet hW)
 
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [∀ x, AddCommGroup (V x)] in
-/-- The chart data of the second component of `prodEquivOfCoord` are the second components of `e`
-applied to the chart data. -/
+/-- The chart data of the second component of {name}`prodEquivOfCoord` are the second components of
+{lean}`e` applied to the chart data. -/
 theorem chartValueL_prodEquivOfCoord_snd_ae (w : SobolevSection (A.ofBaseSet hW) μ p k)
     (i : Fin A.n) :
     (A.ofBaseSet hW₂).sectionChartData.chartValueL μ p k i
@@ -357,8 +373,8 @@ theorem chartValueL_prodEquivOfCoord_snd_ae (w : SobolevSection (A.ofBaseSet hW)
 
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [∀ x, AddCommGroup (V x)] in
-/-- The chart data of the inverse of `prodEquivOfCoord` are `e.symm` applied to the pairs of the
-chart data. -/
+/-- The chart data of the inverse of {name}`prodEquivOfCoord` are {lean}`e.symm` applied to the
+pairs of the chart data. -/
 theorem chartValueL_prodEquivOfCoord_symm_ae (u : SobolevSection (A.ofBaseSet hW₁) μ p k)
     (v : SobolevSection (A.ofBaseSet hW₂) μ p k) (i : Fin A.n) :
     (A.ofBaseSet hW).sectionChartData.chartValueL μ p k i
@@ -375,11 +391,12 @@ end ProdOfCoord
 /-! ### Sections of a product bundle -/
 
 variable (A h μ p k) in
-/-- **Sobolev sections of a product bundle.** The Sobolev space `W^{k,p}(V ×ᵇ V')` on the charts
-of `A.prod h` is isomorphic to the product of the Sobolev spaces `W^{k,p}(V)` on the charts of `A`
-and `W^{k,p}(V')` on the charts of `A.ofBaseSet h`. Its chart data are the pair of projections of
-the chart data (`TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae`,
-`TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae`). -/
+/-- *Sobolev sections of a product bundle.* The Sobolev space $`W^{k,p}(V \times^{b} V')` on the
+charts of {lean}`A.prod h` is isomorphic to the product of the Sobolev spaces $`W^{k,p}(V)` on the
+charts of {lean}`A` and $`W^{k,p}(V')` on the charts of {lean}`A.ofBaseSet h`. Its chart data are
+the pair of projections of the chart data
+({forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_fst_ae`,
+{forward}`TauCeti.SobolevSection.chartValueL_prodEquiv_snd_ae`). -/
 def prodEquiv :
     SobolevSection (A.prod h) μ p k ≃L[ℝ]
       SobolevSection A μ p k × SobolevSection (A.ofBaseSet h) μ p k :=
@@ -388,23 +405,23 @@ def prodEquiv :
     (fun s ↦ ⟨fun x ↦ (s x).1, fun x ↦ (s x).2, fun i y _ ↦ coord_prod A h i s y⟩)
     (fun s t ↦ ⟨fun x ↦ ((s x, t x) : (V ×ᵇ V') x), fun i y _ ↦ coord_prod A h i _ y⟩)
 
-/-- The chart data of the first component of `prodEquiv A h μ p k w` are the first projections of
-the chart data of `w`. -/
+/-- The chart data of the first component of {lean}`prodEquiv A h μ p k w` are the first projections
+of the chart data of {lean}`w`. -/
 theorem chartValueL_prodEquiv_fst_ae (w : SobolevSection (A.prod h) μ p k) (i : Fin A.n) :
     A.sectionChartData.chartValueL μ p k i (prodEquiv A h μ p k w).1 =ᵐ[μ.restrict (A.image i)]
       fun y ↦ ((A.prod h).sectionChartData.chartValueL μ p k i w y).1 :=
   chartValueL_prodEquivOfCoord_fst_ae (.refl ℝ (F × F')) w i
 
-/-- The chart data of the second component of `prodEquiv A h μ p k w` are the second projections
-of the chart data of `w`. -/
+/-- The chart data of the second component of {lean}`prodEquiv A h μ p k w` are the second
+projections of the chart data of {lean}`w`. -/
 theorem chartValueL_prodEquiv_snd_ae (w : SobolevSection (A.prod h) μ p k) (i : Fin A.n) :
     (A.ofBaseSet h).sectionChartData.chartValueL μ p k i (prodEquiv A h μ p k w).2
       =ᵐ[μ.restrict (A.image i)]
       fun y ↦ ((A.prod h).sectionChartData.chartValueL μ p k i w y).2 :=
   chartValueL_prodEquivOfCoord_snd_ae (.refl ℝ (F × F')) w i
 
-/-- The chart data of `(prodEquiv A h μ p k).symm (u, v)` are the pairs of the chart data of `u`
-and of `v`. -/
+/-- The chart data of {lean}`(prodEquiv A h μ p k).symm (u, v)` are the pairs of the chart data of
+{lean}`u` and of {lean}`v`. -/
 theorem chartValueL_prodEquiv_symm_ae (u : SobolevSection A μ p k)
     (v : SobolevSection (A.ofBaseSet h) μ p k) (i : Fin A.n) :
     (A.prod h).sectionChartData.chartValueL μ p k i ((prodEquiv A h μ p k).symm (u, v))
@@ -412,9 +429,9 @@ theorem chartValueL_prodEquiv_symm_ae (u : SobolevSection A μ p k)
         (A.ofBaseSet h).sectionChartData.chartValueL μ p k i v y) :=
   chartValueL_prodEquivOfCoord_symm_ae (.refl ℝ (F × F')) u v i
 
-/-- **Components of sections.** If the chart data of `w` are the readings of a section `s` of
-`V ×ᵇ V'`, then the chart data of the first component of `prodEquiv A h μ p k w` are the readings
-of the first projection of `s`. -/
+/-- *Components of sections.* If the chart data of {lean}`w` are the readings of a section {lean}`s`
+of {lean}`V ×ᵇ V'`, then the chart data of the first component of {lean}`prodEquiv A h μ p k w` are
+the readings of the first projection of {lean}`s`. -/
 theorem chartValueL_prodEquiv_fst_ae_coord {w : SobolevSection (A.prod h) μ p k}
     {s : ∀ x, (V ×ᵇ V') x} {i : Fin A.n}
     (hs : (A.prod h).sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)]
@@ -424,9 +441,9 @@ theorem chartValueL_prodEquiv_fst_ae_coord {w : SobolevSection (A.prod h) μ p k
   filter_upwards [chartValueL_prodEquiv_fst_ae w i, hs] with y h₁ h₂
   exact h₁.trans (congrArg Prod.fst (h₂.trans (coord_prod A h i s y)))
 
-/-- **Components of sections.** If the chart data of `w` are the readings of a section `s` of
-`V ×ᵇ V'`, then the chart data of the second component of `prodEquiv A h μ p k w` are the readings
-of the second projection of `s`. -/
+/-- *Components of sections.* If the chart data of {lean}`w` are the readings of a section {lean}`s`
+of {lean}`V ×ᵇ V'`, then the chart data of the second component of {lean}`prodEquiv A h μ p k w` are
+the readings of the second projection of {lean}`s`. -/
 theorem chartValueL_prodEquiv_snd_ae_coord {w : SobolevSection (A.prod h) μ p k}
     {s : ∀ x, (V ×ᵇ V') x} {i : Fin A.n}
     (hs : (A.prod h).sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)]
@@ -436,9 +453,10 @@ theorem chartValueL_prodEquiv_snd_ae_coord {w : SobolevSection (A.prod h) μ p k
   filter_upwards [chartValueL_prodEquiv_snd_ae w i, hs] with y h₁ h₂
   exact h₁.trans (congrArg Prod.snd (h₂.trans (coord_prod A h i s y)))
 
-/-- **Components of sections.** If the chart data of `u` and `v` are the readings of sections `s`
-of `V` and `t` of `V'`, then the chart data of `(prodEquiv A h μ p k).symm (u, v)` are the
-readings of the section `x ↦ (s x, t x)` of `V ×ᵇ V'`. -/
+/-- *Components of sections.* If the chart data of {lean}`u` and {lean}`v` are the readings of
+sections {lean}`s` of {lean}`V` and {lean}`t` of {lean}`V'`, then the chart data of
+{lean}`(prodEquiv A h μ p k).symm (u, v)` are the readings of the section $`x \mapsto (s x, t x)` of
+{lean}`V ×ᵇ V'`. -/
 theorem chartValueL_prodEquiv_symm_ae_coord {u : SobolevSection A μ p k}
     {v : SobolevSection (A.ofBaseSet h) μ p k} {s : ∀ x, V x} {t : ∀ x, V' x} {i : Fin A.n}
     (hs : A.sectionChartData.chartValueL μ p k i u =ᵐ[μ.restrict (A.image i)] A.coord i s)
@@ -449,8 +467,8 @@ theorem chartValueL_prodEquiv_symm_ae_coord {u : SobolevSection A μ p k}
   filter_upwards [chartValueL_prodEquiv_symm_ae u v i, hs, ht] with y h₁ h₂ h₃
   exact h₁.trans ((Prod.ext h₂ h₃).trans (coord_prod A h i _ y).symm)
 
-/-- `TauCeti.SobolevSection.prodEquiv` commutes with the inclusions of order `k + 1` into order
-`k`. -/
+/-- {name}`TauCeti.SobolevSection.prodEquiv` commutes with the inclusions of order $`k + 1` into
+order {lean}`k`. -/
 theorem prodEquiv_lowerOrderL (w : SobolevSection (A.prod h) μ p (k + 1)) :
     prodEquiv A h μ p k ((A.prod h).sectionChartData.lowerOrderL μ p k w) =
       (A.sectionChartData.lowerOrderL μ p k (prodEquiv A h μ p (k + 1) w).1,
@@ -468,8 +486,8 @@ theorem prodEquiv_lowerOrderL (w : SobolevSection (A.prod h) μ p (k + 1)) :
       (A.ofBaseSet h).sectionChartData.chartValueL_coe_lowerOrderL μ p k
         (prodEquiv A h μ p (k + 1) w).2 i, h₂]
 
-/-- The inverse of `TauCeti.SobolevSection.prodEquiv` commutes with the inclusions of order `k + 1`
-into order `k`. -/
+/-- The inverse of {name}`TauCeti.SobolevSection.prodEquiv` commutes with the inclusions of order
+$`k + 1` into order {lean}`k`. -/
 theorem prodEquiv_symm_lowerOrderL (u : SobolevSection A μ p (k + 1))
     (v : SobolevSection (A.ofBaseSet h) μ p (k + 1)) :
     (prodEquiv A h μ p k).symm (A.sectionChartData.lowerOrderL μ p k u,
@@ -478,7 +496,7 @@ theorem prodEquiv_symm_lowerOrderL (u : SobolevSection A μ p (k + 1))
   rw [ContinuousLinearEquiv.symm_apply_eq, prodEquiv_lowerOrderL,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- `TauCeti.SobolevSection.prodEquiv` commutes with multiplication by a smooth function. -/
+/-- {name}`TauCeti.SobolevSection.prodEquiv` commutes with multiplication by a smooth function. -/
 theorem prodEquiv_contMDiffSMulL [IsManifold 𝓘(ℝ, E) ∞ M] {φ : M → ℝ}
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) (w : SobolevSection (A.prod h) μ p k) :
     prodEquiv A h μ p k (contMDiffSMulL (A.prod h) μ p k hφ w) =
@@ -502,7 +520,7 @@ theorem prodEquiv_contMDiffSMulL [IsManifold 𝓘(ℝ, E) ∞ M] {φ : M → ℝ
     exact congrArg (fun e : OpenPartialHomeomorph M E ↦ φ (e.symm y) • _)
       ((chart_prod (h := h) i).trans (chart_ofBaseSet (h := h) i).symm)
 
-/-- The inverse of `TauCeti.SobolevSection.prodEquiv` commutes with multiplication by a smooth
+/-- The inverse of {name}`TauCeti.SobolevSection.prodEquiv` commutes with multiplication by a smooth
 function. -/
 theorem prodEquiv_symm_contMDiffSMulL [IsManifold 𝓘(ℝ, E) ∞ M] {φ : M → ℝ}
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) (u : SobolevSection A μ p k)
@@ -513,8 +531,9 @@ theorem prodEquiv_symm_contMDiffSMulL [IsManifold 𝓘(ℝ, E) ∞ M] {φ : M �
   rw [ContinuousLinearEquiv.symm_apply_eq, prodEquiv_contMDiffSMulL,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- `TauCeti.SobolevSection.prodEquiv` sends the Sobolev section of a `Cᵏ` section
-`σ = (s, t)` of `V ×ᵇ V'` to the pair of the Sobolev sections of `s` and `t`. -/
+/-- {name}`TauCeti.SobolevSection.prodEquiv` sends the Sobolev section of a $`C^k` section
+$`\sigma = (s, t)` of {lean}`V ×ᵇ V'` to the pair of the Sobolev sections of {lean}`s` and
+{lean}`t`. -/
 theorem prodEquiv_ofContMDiffSection [IsManifold 𝓘(ℝ, E) k M]
     [ContMDiffVectorBundle k F V 𝓘(ℝ, E)] [ContMDiffVectorBundle k F' V' 𝓘(ℝ, E)]
     {σ : Cₛ^k⟮𝓘(ℝ, E); F × F', V ×ᵇ V'⟯} {s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯} {t : Cₛ^k⟮𝓘(ℝ, E); F', V'⟯}
@@ -536,8 +555,8 @@ theorem prodEquiv_ofContMDiffSection [IsManifold 𝓘(ℝ, E) k M]
     exact (A.ae_image_ofBaseSet_iff μ h i).2
       (chartValueL_prodEquiv_snd_ae_coord (hσ' i))
 
-/-- The inverse of `TauCeti.SobolevSection.prodEquiv` sends the pair of the Sobolev sections of
-`Cᵏ` sections `s` and `t` to the Sobolev section of `σ = (s, t)`. -/
+/-- The inverse of {name}`TauCeti.SobolevSection.prodEquiv` sends the pair of the Sobolev sections
+of $`C^k` sections {lean}`s` and {lean}`t` to the Sobolev section of $`\sigma = (s, t)`. -/
 theorem prodEquiv_symm_ofContMDiffSection [IsManifold 𝓘(ℝ, E) k M]
     [ContMDiffVectorBundle k F V 𝓘(ℝ, E)] [ContMDiffVectorBundle k F' V' 𝓘(ℝ, E)]
     {σ : Cₛ^k⟮𝓘(ℝ, E); F × F', V ×ᵇ V'⟯} {s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯} {t : Cₛ^k⟮𝓘(ℝ, E); F', V'⟯}
@@ -557,8 +576,8 @@ variable [IsManifold 𝓘(ℝ, E) 1 M] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul ℝ (V' x)]
 
 variable (E F F') in
-/-- The model fibres of one-forms with values in `V ×ᵇ V'`, in `V` and in `V'`:
-`(E →L[ℝ] F × F') ≃L[ℝ] (E →L[ℝ] F) × (E →L[ℝ] F')`. -/
+/-- The model fibres of one-forms with values in $`V \times^{b} V'`, in $`V` and in $`V'`:
+{lean}`(E →L[ℝ] F × F') ≃L[ℝ] (E →L[ℝ] F) × (E →L[ℝ] F')`. -/
 private noncomputable abbrev tangentHomFiberEquiv :
     (E →L[ℝ] F × F') ≃L[ℝ] (E →L[ℝ] F) × (E →L[ℝ] F') :=
   (ContinuousLinearMap.prodₗᵢ ℝ).toContinuousLinearEquiv.symm
@@ -585,8 +604,8 @@ private theorem tangentHomFiberEquiv_apply (X : E →L[ℝ] F × F') :
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F]
   [FiniteDimensional ℝ F'] in
-/-- On the image of a chart, `tangentHomFiberEquiv` sends the reading of a one-form with values in
-`V ×ᵇ V'` to the readings of its components. -/
+/-- On the image of a chart, {name}`tangentHomFiberEquiv` sends the reading of a one-form with
+values in {lean}`V ×ᵇ V'` to the readings of its components. -/
 private theorem tangentHomFiberEquiv_coord (i : Fin A.n)
     (θ : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] (V ×ᵇ V') x) {y : E} (hy : y ∈ A.image i) :
     tangentHomFiberEquiv E F F' ((A.prod h).tangentHom.coord i θ y) =
@@ -597,8 +616,8 @@ private theorem tangentHomFiberEquiv_coord (i : Fin A.n)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F]
   [FiniteDimensional ℝ F'] in
-/-- On the image of a chart, `tangentHomFiberEquiv` sends the reading of the `prod` of two
-one-forms to their readings. -/
+/-- On the image of a chart, {name}`tangentHomFiberEquiv` sends the reading of the {lean}`prod` of
+two one-forms to their readings. -/
 private theorem tangentHomFiberEquiv_coord_prod (i : Fin A.n)
     (s : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) (t : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V' x)
     {y : E} (hy : y ∈ A.image i) :
@@ -610,8 +629,8 @@ private theorem tangentHomFiberEquiv_coord_prod (i : Fin A.n)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F]
   [FiniteDimensional ℝ F'] in
-/-- The fibre map hypothesis of `prodEquivOfCoord` for one-forms: `tangentHomFiberEquiv` sends the
-readings of a one-form with values in `V ×ᵇ V'` to those of its components. -/
+/-- The fibre map hypothesis of {name}`prodEquivOfCoord` for one-forms: {name}`tangentHomFiberEquiv`
+sends the readings of a one-form with values in {lean}`V ×ᵇ V'` to those of its components. -/
 private theorem exists_tangentHomFiberEquiv_coord
     (θ : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] (V ×ᵇ V') x) :
     ∃ (s : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) (t : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V' x),
@@ -621,7 +640,7 @@ private theorem exists_tangentHomFiberEquiv_coord
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F]
   [FiniteDimensional ℝ F'] in
-/-- The converse fibre map hypothesis of `prodEquivOfCoord` for one-forms. -/
+/-- The converse fibre map hypothesis of {name}`prodEquivOfCoord` for one-forms. -/
 private theorem exists_tangentHomFiberEquiv_coord_prod
     (s : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) (t : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V' x) :
     ∃ θ : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] (V ×ᵇ V') x, ∀ i, ∀ y ∈ A.image i,
@@ -630,13 +649,13 @@ private theorem exists_tangentHomFiberEquiv_coord_prod
   ⟨_, fun i _ hy ↦ tangentHomFiberEquiv_coord_prod i s t hy⟩
 
 variable (A h μ p k) in
-/-- **One-forms with values in a product bundle.** The Sobolev space `W^{k,p}` of one-forms with
-values in `V ×ᵇ V'`, on the charts of `(A.prod h).tangentHom`, is isomorphic to the product of the
-Sobolev spaces of `V`-valued one-forms on the charts of `A.tangentHom` and of `V'`-valued
-one-forms on the charts of `(A.ofBaseSet h).tangentHom`. Its chart data are the compositions of
-the chart data with the two projections of `F × F'`
-(`TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_fst_ae`,
-`TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_snd_ae`). -/
+/-- *One-forms with values in a product bundle.* The Sobolev space $`W^{k,p}` of one-forms with
+values in {lean}`V ×ᵇ V'`, on the charts of {lean}`(A.prod h).tangentHom`, is isomorphic to the
+product of the Sobolev spaces of {lean}`V`-valued one-forms on the charts of {lean}`A.tangentHom`
+and of {lean}`V'`-valued one-forms on the charts of {lean}`(A.ofBaseSet h).tangentHom`. Its chart
+data are the compositions of the chart data with the two projections of $`F \times F'`
+({forward}`TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_fst_ae`,
+{forward}`TauCeti.SobolevSection.chartValueL_tangentHomProdEquiv_snd_ae`). -/
 def tangentHomProdEquiv :
     SobolevSection (A.prod h).tangentHom μ p k ≃L[ℝ]
       SobolevSection A.tangentHom μ p k × SobolevSection (A.ofBaseSet h).tangentHom μ p k :=
@@ -646,8 +665,8 @@ def tangentHomProdEquiv :
     (tangentHomFiberEquiv E F F') (exists_tangentHomFiberEquiv_coord (h := h))
     (exists_tangentHomFiberEquiv_coord_prod (h := h))
 
-/-- The chart data of the first component of `tangentHomProdEquiv A h μ p k w` are the chart data
-of `w` followed by the first projection. -/
+/-- The chart data of the first component of {lean}`tangentHomProdEquiv A h μ p k w` are the chart
+data of {lean}`w` followed by the first projection. -/
 theorem chartValueL_tangentHomProdEquiv_fst_ae (w : SobolevSection (A.prod h).tangentHom μ p k)
     (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p k i (tangentHomProdEquiv A h μ p k w).1
@@ -659,8 +678,8 @@ theorem chartValueL_tangentHomProdEquiv_fst_ae (w : SobolevSection (A.prod h).ta
     _ w i).mono fun _ hy ↦
     hy.trans (congrArg Prod.fst (tangentHomFiberEquiv_apply _))
 
-/-- The chart data of the second component of `tangentHomProdEquiv A h μ p k w` are the chart
-data of `w` followed by the second projection. -/
+/-- The chart data of the second component of {lean}`tangentHomProdEquiv A h μ p k w` are the chart
+data of {lean}`w` followed by the second projection. -/
 theorem chartValueL_tangentHomProdEquiv_snd_ae (w : SobolevSection (A.prod h).tangentHom μ p k)
     (i : Fin A.n) :
     (A.ofBaseSet h).tangentHom.sectionChartData.chartValueL μ p k i
@@ -673,8 +692,8 @@ theorem chartValueL_tangentHomProdEquiv_snd_ae (w : SobolevSection (A.prod h).ta
     _ w i).mono fun _ hy ↦
     hy.trans (congrArg Prod.snd (tangentHomFiberEquiv_apply _))
 
-/-- The chart data of `(tangentHomProdEquiv A h μ p k).symm (u, v)` are the `prod` of the chart
-data of `u` and of `v`. -/
+/-- The chart data of {lean}`(tangentHomProdEquiv A h μ p k).symm (u, v)` are the {lean}`prod` of
+the chart data of {lean}`u` and of {lean}`v`. -/
 theorem chartValueL_tangentHomProdEquiv_symm_ae (u : SobolevSection A.tangentHom μ p k)
     (v : SobolevSection (A.ofBaseSet h).tangentHom μ p k) (i : Fin A.n) :
     (A.prod h).tangentHom.sectionChartData.chartValueL μ p k i

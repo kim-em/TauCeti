@@ -13,61 +13,69 @@ import TauCeti.Analysis.Sobolev.Local.Norm.ContDiff
 import TauCeti.Analysis.Sobolev.Wkp.Classical
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Cᵏ` sections are Sobolev sections
+# $`C^k` sections are Sobolev sections
 
-Let `M` be a `Cᵏ` manifold without boundary modelled on a finite-dimensional real inner product
-space `E`, let `V → M` be a `Cᵏ` real vector bundle with finite-dimensional model fibre `F`, and let
-`A` be a finite bundle atlas. This file shows that every `Cᵏ` section of `V` defines an element of
-the Sobolev space `W^{k,p}(V)` of `TauCeti.SobolevSection`, for every `1 ≤ p ≤ ∞`, and that the
-resulting linear map `TauCeti.SobolevSection.ofContMDiffSection` is injective, with norm bounded
-by the `Lᵖ` norms of the classical derivatives of the chart components. These are the smooth
-elements of the Sobolev scale of sections.
+Let $`M` be a $`C^k` manifold without boundary modelled on a finite-dimensional real inner product
+space $`E`, let $`V \to M` be a $`C^k` real vector bundle with finite-dimensional model fibre $`F`,
+and let $`A` be a finite bundle atlas. This file shows that every $`C^k` section of $`V` defines an
+element of the Sobolev space $`W^{k,p}(V)` of {name}`TauCeti.SobolevSection`, for every
+$`1 \le p \le \infty`, and that the resulting linear map
+{forward}`TauCeti.SobolevSection.ofContMDiffSection` is injective, with norm bounded by the $`L^p`
+norms of the classical derivatives of the chart components. These are the smooth elements of the
+Sobolev scale of sections.
 
-In chart `i` a `Cᵏ` section `s` is read as the `F`-valued function `A.coord i s`, which is `Cᵏ` on
-the open set of points whose preimage lies in the base set of the bundle chart
-(`TauCeti.FiniteBundleAtlas.contDiffOn_coord`). This open set contains the compact set
-`chart i '' closure (dom i)`, so the derivatives of the components of `A.coord i s` through order
-`k` are bounded on `A.image i`, and the components lie in `W^{k,p}(A.image i)`
-(`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact`). The resulting tuple consists of
-the components of `s` (`TauCeti.SectionChartData.ofComponents`).
+In chart $`i` a $`C^k` section $`s` is read as the $`F`-valued function
+{name}`TauCeti.FiniteBundleAtlas.coord` of $`A` at $`i` and $`s`, which is $`C^k` on the open set of
+points whose preimage lies in the base set of the bundle chart
+({name}`TauCeti.FiniteBundleAtlas.contDiffOn_coord`). This open set contains the compact set
+$`\operatorname{chart}(i) '' \operatorname{closure}(\operatorname{dom}(i))`, so the derivatives of
+the components of $`\operatorname{coord}_A(i, s)` through order $`k` are bounded on
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, and the components lie in
+$`W^{k,p}(\operatorname{image}_A(i))`
+({name}`TauCeti.Wkp.exists_value_ae_eq_of_contDiffOn_of_isCompact`). The resulting tuple consists of
+the components of $`s` ({name}`TauCeti.SectionChartData.ofComponents`).
 
-Conversely, when `M` and `V` are smooth, a Sobolev section whose chart data agree almost everywhere
-with smooth functions is the Sobolev class of a smooth section
-(`TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`). This is the gluing step
-of the regularity theorems for Cauchy–Riemann operators.
+Conversely, when $`M` and $`V` are smooth, a Sobolev section whose chart data agree almost
+everywhere with smooth functions is the Sobolev class of a smooth section
+({forward}`TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`). This is the gluing
+step of the regularity theorems for Cauchy–Riemann operators.
 
 ## Main definitions
 
-* `TauCeti.SobolevSection.ofContMDiffSection`: the linear map from `Cᵏ` sections of `V` to
-  `W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.ofContMDiffSection`: the linear map from $`C^k` sections of $`V`
+  to $`W^{k,p}(V)`.
 
 ## Main results
 
-* `TauCeti.SobolevSection.lowerOrdersL_ofContMDiffSection`: lowering the order preserves
+* {forward}`TauCeti.SobolevSection.lowerOrdersL_ofContMDiffSection`: lowering the order preserves
   the underlying smooth section.
-* `TauCeti.SobolevSection.chartValueL_ofContMDiffSection_ae`: the chart data are the chart
+* {forward}`TauCeti.SobolevSection.chartValueL_ofContMDiffSection_ae`: the chart data are the chart
   coordinates of the section.
-* `TauCeti.SobolevSection.norm_ofContMDiffSection_le`: the Sobolev norm is bounded by the `Lᵖ`
-  norms of the classical derivatives of the chart components.
-* `TauCeti.SobolevSection.ofContMDiffSection_injective`: distinct `Cᵏ` sections give distinct
-  Sobolev sections.
-* `TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`: for smooth `M` and `V`,
-  a Sobolev section whose chart data agree almost everywhere with smooth functions is the Sobolev
-  class of a smooth section.
-* `TauCeti.SectionChartData.exists_eLpNormWkp_le_of_chartValueL_ae_eq`,
-  `TauCeti.SectionChartData.exists_ofReal_norm_le_eLpNormWkp_of_chartValueL_ae_eq`: for planar
-  charts, the norm of the chart-`i` components of a tuple whose chart data agree with a `Cᵏ`
-  function `f` is comparable with the `W^{k,p}` norm of `f`.
-* `TauCeti.SectionChartData.norm_iteratedFDeriv_le_of_chartValueL_ae_eq`: in every chart, the
-  derivatives through order `k` of a `Cᵏ` function agreeing with the chart data of an element `w`
-  of `W^{k,∞}` are bounded at each point of the chart image by a constant multiple of `‖w‖`.
+* {forward}`TauCeti.SobolevSection.norm_ofContMDiffSection_le`: the Sobolev norm is bounded by the
+  $`L^p` norms of the classical derivatives of the chart components.
+* {forward}`TauCeti.SobolevSection.ofContMDiffSection_injective`: distinct $`C^k` sections give
+  distinct Sobolev sections.
+* {forward}`TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`: for smooth $`M`
+  and $`V`, a Sobolev section whose chart data agree almost everywhere with smooth functions is the
+  Sobolev class of a smooth section.
+* {forward}`TauCeti.SectionChartData.exists_eLpNormWkp_le_of_chartValueL_ae_eq`,
+  {forward}`TauCeti.SectionChartData.exists_ofReal_norm_le_eLpNormWkp_of_chartValueL_ae_eq`: for
+  planar charts, the norm of the chart-$`i` components of a tuple whose chart data agree with a
+  $`C^k` function $`f` is comparable with the $`W^{k,p}` norm of $`f`.
+* {forward}`TauCeti.SectionChartData.norm_iteratedFDeriv_le_of_chartValueL_ae_eq`: in every chart,
+  the derivatives through order $`k` of a $`C^k` function agreeing with the chart data of an element
+  $`w` of $`W^{k,\infty}` are bounded at each point of the chart image by a constant multiple of
+  $`\|w\|`.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton (1989), Chapter III, §2.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton (1989), Chapter III, §2.
 -/
 
 public section
@@ -97,8 +105,8 @@ section FixedOrder
 
 variable [IsManifold 𝓘(ℝ, E) k M] [ContMDiffVectorBundle k F V 𝓘(ℝ, E)]
 
-/-- The component of the chart coordinates of a `Cᵏ` section along the `j`th vector of the basis
-`Module.finBasis ℝ F` is a `W^{k,p}` function on the image of chart `i`. -/
+/-- The component of the chart coordinates of a $`C^k` section along the {lean}`j`th vector of the
+basis {lean}`Module.finBasis ℝ F` is a $`W^{k,p}` function on the image of chart {lean}`i`. -/
 private theorem exists_value_ae_eq_coord (s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) (i : Fin A.n)
     (j : Fin (finrank ℝ F)) :
     ∃ w : Wkp μ (A.image i) p k, (Wkp.value k w : E → ℝ) =ᵐ[μ.restrict (A.image i)]
@@ -111,26 +119,27 @@ private theorem exists_value_ae_eq_coord (s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) (i
     (A.chart_image_closure_dom_subset i) (mu := μ) (p := p)
   exact ⟨w, hw.trans ((A.sectionChartData_coord_ae_eq μ i s).fun_comp _).symm⟩
 
-/-- **`Cᵏ` sections are Sobolev sections.** The linear map sending a `Cᵏ` section `s` of `V` to the
-element of `W^{k,p}(V)` whose components in chart `i` are the components of `A.coord i s` in the
-basis `Module.finBasis ℝ F`. -/
+/-- *$`C^k` sections are Sobolev sections.* The linear map sending a $`C^k` section $`s` of
+{lean}`V` to the element of $`W^{k,p}(V)` whose components in chart $`i` are the components of
+$`\operatorname{coord}_A(i, s)` in the basis {lean}`Module.finBasis ℝ F`. -/
 def ofContMDiffSection : Cₛ^k⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] SobolevSection A μ p k :=
   A.sectionChartData.ofComponents μ p k
     { toFun := fun s ↦ s, map_add' := ContMDiffSection.coe_add,
       map_smul' := ContMDiffSection.coe_smul }
     (exists_value_ae_eq_coord A μ p k)
 
-/-- The chart data in chart `i` of the Sobolev section of a `Cᵏ` section `s` are the chart
-coordinates `A.coord i s`, almost everywhere on the image of the chart. -/
+/-- The chart data in chart {lean}`i` of the Sobolev section of a $`C^k` section {lean}`s` are the
+chart coordinates {lean}`A.coord i s`, almost everywhere on the image of the chart. -/
 theorem chartValueL_ofContMDiffSection_ae (s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) (i : Fin A.n) :
     A.sectionChartData.chartValueL μ p k i (ofContMDiffSection A μ p k s)
       =ᵐ[μ.restrict (A.image i)] A.coord i s :=
   (A.sectionChartData.chartValueL_ofComponents_ae μ p k _ _ s i).trans
     (A.sectionChartData_coord_ae_eq μ i s)
 
-/-- **Norm bound.** The norm of the Sobolev section of a `Cᵏ` section `s` is at most the sum, over
-all charts `i` and basis vectors `j`, of the `Lᵖ` norms on `A.image i` of the classical derivatives
-of orders `0` through `k` of the components of `A.coord i s`. -/
+/-- *Norm bound.* The norm of the Sobolev section of a $`C^k` section {lean}`s` is at most the sum,
+over all charts $`i` and basis vectors $`j`, of the $`L^p` norms on $`\operatorname{image}_A(i)` of
+the classical derivatives of orders $`0` through {lean}`k` of the components of
+$`\operatorname{coord}_A(i, s)`. -/
 theorem norm_ofContMDiffSection_le (s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) :
     ‖ofContMDiffSection A μ p k s‖ ≤ ∑ i, ∑ j, ∑ l ∈ Finset.range (k + 1),
       lpNorm (iteratedFDeriv ℝ l fun y ↦ (finBasis ℝ F).coord j (A.coord i s y)) p
@@ -143,7 +152,7 @@ theorem norm_ofContMDiffSection_le (s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) :
       ((A.sectionChartData.value_ofComponents_ae μ p k _ _ s i j).trans
         ((A.sectionChartData_coord_ae_eq μ i s).fun_comp _))
 
-/-- **Injectivity.** A `Cᵏ` section whose Sobolev section vanishes is zero: its chart coordinates
+/-- *Injectivity.* A $`C^k` section whose Sobolev section vanishes is zero: its chart coordinates
 are continuous and vanish almost everywhere on the open chart images, hence everywhere there. -/
 theorem ofContMDiffSection_injective : Function.Injective (ofContMDiffSection A μ p k) := by
   refine (injective_iff_map_eq_zero _).2 fun s hs ↦ ContMDiffSection.ext fun x ↦ ?_
@@ -179,9 +188,9 @@ theorem lowerOrdersL_ofContMDiffSection (d : ℕ)
 
 end FixedOrder
 
-/-- **Uniform bound at order zero.** There is a constant `C`, depending only on the atlas, the
-measure and the exponent, such that the `Lᵖ` norm of a continuous section whose chart coordinates
-are bounded by `δ` on the chart images is at most `C δ`. -/
+/-- *Uniform bound at order zero.* There is a constant $`C`, depending only on the atlas, the
+measure and the exponent, such that the $`L^p` norm of a continuous section whose chart coordinates
+are bounded by $`\delta` on the chart images is at most $`C \delta`. -/
 theorem exists_forall_norm_ofContMDiffSection_zero_le [IsManifold 𝓘(ℝ, E) (0 : ℕ) M]
     [ContMDiffVectorBundle (0 : ℕ) F V 𝓘(ℝ, E)] :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (s : Cₛ^(0 : ℕ)⟮𝓘(ℝ, E); F, V⟯) {δ : ℝ}, 0 ≤ δ →
@@ -239,7 +248,7 @@ theorem exists_contMDiffSection_of_ae_eq_chartValueL {w : SobolevSection A μ p 
 
 end SobolevSection
 
-/-! ### Chart data of `Cᵏ` readings on planar charts -/
+/-! ### Chart data of $`C^k` readings on planar charts -/
 
 namespace SectionChartData
 
@@ -247,13 +256,13 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {S : Type*} [AddCommGroup S] [Module ℝ S] (C : SectionChartData ℂ F S)
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- The `j`th coordinate of `Module.finBasis ℝ F`, as a continuous linear map. -/
+/-- The {lean}`j`th coordinate of {lean}`Module.finBasis ℝ F`, as a continuous linear map. -/
 private def coordL (j : Fin (finrank ℝ F)) : F →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap ((finBasis ℝ F).coord j)
 
-/-- **`W^{k,p}` size of a `Cᵏ` reading.** If the chart data in chart `i` of a tuple agree almost
-everywhere with a function `f` that is `Cᵏ` on the image of the chart, the `W^{k,p}` norm of `f`
-on the image is bounded by a constant multiple of the norm of the chart-`i` components. -/
+/-- *$`W^{k,p}` size of a $`C^k` reading.* If the chart data in chart $`i` of a tuple agree almost
+everywhere with a function $`f` that is $`C^k` on the image of the chart, the $`W^{k,p}` norm of
+$`f` on the image is bounded by a constant multiple of the norm of the chart-$`i` components. -/
 theorem exists_eLpNormWkp_le_of_chartValueL_ae_eq (k : ℕ) :
     ∃ c : ℝ≥0, ∀ {w : C.SobolevData volume p k} {i : Fin C.n} {f : ℂ → F},
       ContDiffOn ℝ k f (C.image i) →
@@ -291,9 +300,9 @@ theorem exists_eLpNormWkp_le_of_chartValueL_ae_eq (k : ℕ) :
         push_cast
         ring
 
-/-- **Components from a `Cᵏ` reading.** If the chart data in chart `i` of a tuple agree almost
-everywhere with a function `f` that is `Cᵏ` on the image of the chart, the norm of the chart-`i`
-components is bounded by a constant multiple of the `W^{k,p}` norm of `f` on the image. -/
+/-- *Components from a $`C^k` reading.* If the chart data in chart $`i` of a tuple agree almost
+everywhere with a function $`f` that is $`C^k` on the image of the chart, the norm of the chart-$`i`
+components is bounded by a constant multiple of the $`W^{k,p}` norm of $`f` on the image. -/
 theorem exists_ofReal_norm_le_eLpNormWkp_of_chartValueL_ae_eq (k : ℕ) :
     ∃ c : ℝ≥0, ∀ {w : C.SobolevData volume p k} {i : Fin C.n} {f : ℂ → F},
       ContDiffOn ℝ k f (C.image i) →
@@ -325,17 +334,18 @@ theorem exists_ofReal_norm_le_eLpNormWkp_of_chartValueL_ae_eq (k : ℕ) :
 
 end SectionChartData
 
-/-! ### Pointwise bounds of `Cᵏ` chart data by the `W^{k,∞}` norm -/
+/-! ### Pointwise bounds of $`C^k` chart data by the $`W^{k,\infty}` norm -/
 
 namespace SectionChartData
 
 variable {S : Type*} [AddCommGroup S] [Module ℝ S] {C : SectionChartData E F S} {k}
 
-/-- **The `W^{k,∞}` norm controls `Cᵏ` chart data.** If the chart data in chart `i` of an element
-`w` of the Sobolev sections of order `k` and exponent `∞` agree almost everywhere with a function
-`h` that is `Cᵏ` on the image of the chart, then at every point of the image each derivative of `h`
-of order at most `k` has norm at most `(∑ⱼ ‖bⱼ‖) ‖w‖`, where `bⱼ` runs through the basis
-`Module.finBasis ℝ F`. -/
+/-- *The $`W^{k,\infty}` norm controls $`C^k` chart data.* If the chart data in chart {lean}`i` of
+an element {lean}`w` of the Sobolev sections of order {lean}`k` and exponent $`\infty` agree almost
+everywhere with a function {lean}`h` that is $`C^k` on the image of the chart, then at every point
+of the image each derivative of {lean}`h` of order at most {lean}`k` has norm at most
+$`\left(\sum_j \|b_j\|\right) \|w\|`, where $`b_j` runs through the basis
+{lean}`Module.finBasis ℝ F`. -/
 theorem norm_iteratedFDeriv_le_of_chartValueL_ae_eq {w : C.sobolevSections μ ∞ k} {i : Fin C.n}
     {h : E → F} (hh : ContDiffOn ℝ k h (C.image i))
     (hw : C.chartValueL μ ∞ k i w =ᵐ[μ.restrict (C.image i)] h) {m : ℕ} (hm : m ≤ k) {y : E}

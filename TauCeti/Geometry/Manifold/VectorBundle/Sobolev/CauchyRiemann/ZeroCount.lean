@@ -10,71 +10,79 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Pertu
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Morrey
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.WeakCauchyRiemann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zero count for the kernel of a real Cauchy–Riemann operator with an `Lᵖ` zeroth-order term
+# The zero count for the kernel of a real Cauchy–Riemann operator with an $`L^p` zeroth-order term
 
-Let `M` be a closed complex curve and `V → M` a complex vector bundle with a finite bundle atlas
-`A`. Let `D₀` be a smooth real Cauchy–Riemann operator on `V` and `α` a zeroth-order term of class
-`Lᵖ`, `p > 2`, and let `ξ ∈ W^{1,q}(M, V)`, `2 < q ≤ p`, lie in the kernel of the realization of
-`D₀ + α` (`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`). By Morrey's embedding `ξ` has a
-continuous representative `s` (`TauCeti.SobolevSection.toSection`), which is in general not `C¹`,
-since `α` is only `Lᵖ`.
+Let $`M` be a closed complex curve and $`V \to M` a complex vector bundle with a finite bundle atlas
+$`A`. Let $`D_0` be a smooth real Cauchy–Riemann operator on $`V` and $`\alpha` a zeroth-order term
+of class $`L^p`, $`p > 2`, and let $`\xi \in W^{1,q}(M, V)`, $`2 < q \le p`, lie in the kernel of
+the realization of $`D_0 + \alpha` ({name}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`).
+By Morrey's embedding $`\xi` has a continuous representative $`s`
+({name}`TauCeti.SobolevSection.toSection`), which is in general not $`C^1`, since $`\alpha` is only
+$`L^p`.
 
-**The inequality in a chart.** In chart `i` the realization reads
-`\bar∂ uᵢ + Zᵢ uᵢ + (αᵢ uᵢ)^{0,1}` for the weak derivative of the chart data `uᵢ`
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae`), where the zeroth-order
-term `Zᵢ` of `D₀` is bounded on the chart image by some `C`
-(`TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le`) and the chart data `αᵢ` of `α`
-are `Lᵖ`. So the reading `sᵢ` of `s` has a weak derivative whose complex antilinear part satisfies
-`‖\bar∂ sᵢ‖ ≤ (C + c ‖αᵢ‖) ‖sᵢ‖` almost everywhere on the chart image, where `c` is the norm of
-the projection to the complex antilinear part, and `C + c ‖αᵢ‖` is locally `Lᵖ`
-(`exists_hasWeakFDerivOn_coord_toSection_of_perturbedSobolevL_eq_zero` in the namespace
-`TauCeti.IsRealCauchyRiemannOperator`).
-On a line bundle, the value on `1` of this complex antilinear part is the weak conjugate Wirtinger
-derivative of `sᵢ`.
+*The inequality in a chart.* In chart $`i` the realization reads
+$`\bar\partial u_i + Z_i u_i + (\alpha_i u_i)^{0,1}` for the weak derivative of the chart data
+$`u_i` ({name}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae`), where the
+zeroth-order term $`Z_i` of $`D_0` is bounded on the chart image by some $`C`
+({name}`TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le`) and the chart data
+$`\alpha_i` of $`\alpha` are $`L^p`. So the reading $`s_i` of $`s` has a weak derivative whose
+complex antilinear part satisfies $`\|\bar\partial s_i\| \le (C + c \|\alpha_i\|) \|s_i\|` almost
+everywhere on the chart image, where $`c` is the norm of the projection to the complex antilinear
+part, and $`C + c \|\alpha_i\|` is locally $`L^p`
+({forward (full := TauCeti.IsRealCauchyRiemannOperator.exists_hasWeakFDerivOn_coord_toSection_of_perturbedSobolevL_eq_zero)}`exists_hasWeakFDerivOn_coord_toSection_of_perturbedSobolevL_eq_zero`
+in the namespace {name}`TauCeti.IsRealCauchyRiemannOperator`). On a line bundle, the value on $`1`
+of this complex antilinear part is the weak conjugate Wirtinger derivative of $`s_i`.
 
-**The zero count.** On a line bundle `L` over a compact Riemann surface `X` this is the hypothesis
+*The zero count.* On a line bundle $`L` over a compact Riemann surface $`X` this is the hypothesis
 of the zero count for sections solving a weak Cauchy–Riemann inequality
-(`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.WeakCauchyRiemann`), read in the charts of
-`A`, which are preferred charts of `X` and preferred trivializations of `L`. As in the zero count
-for `C¹` kernel elements of operators with continuous coefficients
-(`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`), the
-holomorphic charts and the complex-linear trivializations carry the complex orientations of `X`
-and `L` to that of `ℂ`. For a nonzero `s` on a connected `X` the zeros are finite, and the analytic
-orders of the local similarity factors add up to `c₁(L)[X]`. A section with finitely many zeros
-has at most `c₁(L)[X]` of them. If `X` is connected and `c₁(L)[X] < 0`, the kernel is zero.
+({module}`TauCeti.Topology.VectorBundle.Orientation.SectionIndex.WeakCauchyRiemann`), read in the
+charts of $`A`, which are preferred charts of $`X` and preferred trivializations of $`L`. As in the
+zero count for $`C^1` kernel elements of operators with continuous coefficients
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroCount")}`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`),
+the holomorphic charts and the complex-linear trivializations carry the complex orientations of $`X`
+and $`L` to that of $`\mathbb{C}`. For a nonzero $`s` on a connected $`X` the zeros are finite, and
+the analytic orders of the local similarity factors add up to $`c_1(L)[X]`. A section with finitely
+many zeros has at most $`c_1(L)[X]` of them. If $`X` is connected and $`c_1(L)[X] < 0`, the kernel
+is zero.
 
 Kernel elements of the realization of a smooth operator are smooth
-(`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`), so for `α = 0` the
-`C¹` zero count already applies; this file is about rough `α`.
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Regularity")}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`),
+so for $`\alpha = 0` the $`C^1` zero count already applies; this file is about rough $`\alpha`.
 
 ## Main results
 
-In the namespace `TauCeti.IsRealCauchyRiemannOperator`:
+In the namespace {name}`TauCeti.IsRealCauchyRiemannOperator`:
 
-* `exists_hasWeakFDerivOn_coord_toSection_of_perturbedSobolevL_eq_zero`: in every chart, a kernel
-  element solves a weak Cauchy–Riemann inequality with an `Lᵖ_loc` bound.
-* `finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero`: on a connected `X`, a nonzero
-  kernel element on a line bundle has finitely many zeros.
-* `exists_sum_analyticOrderNatAt_eq_evalFundamentalClass_of_perturbedSobolevL_eq_zero`: for a
-  kernel element with finitely many zeros, each zero has a positive order, its section index, which
-  is the analytic order of a local factorization of the reading in each covering chart, and these
-  orders sum to `c₁(L)[X]`.
-* `sectionIndex_eq_analyticOrderNatAt_of_coord_eventually_eq_mul`: for any continuous section,
-  every such local factorization of its chart reading has the section index as its analytic order.
-* `toSection_ne_zero_of_evalFundamentalClass_nonpos_of_perturbedSobolevL_eq_zero`: if
-  `c₁(L)[X] ≤ 0`, a kernel element with finitely many zeros vanishes nowhere.
-* `ncard_le_evalFundamentalClass_complexEulerClass_of_perturbedSobolevL_eq_zero`: a kernel
-  element with finitely many zeros has at most `c₁(L)[X]` of them.
-* `eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard_of_perturbedSobolevL_eq_zero` and
-  `eq_zero_of_evalFundamentalClass_complexEulerClass_neg_of_perturbedSobolevL_eq_zero`: a kernel
-  element vanishing at more than `c₁(L)[X]` points is zero, and the kernel is zero if
-  `c₁(L)[X] < 0`.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.exists_hasWeakFDerivOn_coord_toSection_of_perturbedSobolevL_eq_zero)}`exists_hasWeakFDerivOn_coord_toSection_of_perturbedSobolevL_eq_zero`:
+  in every chart, a kernel element solves a weak Cauchy–Riemann inequality with an
+  $`L^p_{\mathrm{loc}}` bound.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero)}`finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero`:
+  on a connected $`X`, a nonzero kernel element on a line bundle has finitely many zeros.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.exists_sum_analyticOrderNatAt_eq_evalFundamentalClass_of_perturbedSobolevL_eq_zero)}`exists_sum_analyticOrderNatAt_eq_evalFundamentalClass_of_perturbedSobolevL_eq_zero`:
+  for a kernel element with finitely many zeros, each zero has a positive order, its section index,
+  which is the analytic order of a local factorization of the reading in each covering chart, and
+  these orders sum to $`c_1(L)[X]`.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.sectionIndex_eq_analyticOrderNatAt_of_coord_eventually_eq_mul)}`sectionIndex_eq_analyticOrderNatAt_of_coord_eventually_eq_mul`:
+  for any continuous section, every such local factorization of its chart reading has the section
+  index as its analytic order.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.toSection_ne_zero_of_evalFundamentalClass_nonpos_of_perturbedSobolevL_eq_zero)}`toSection_ne_zero_of_evalFundamentalClass_nonpos_of_perturbedSobolevL_eq_zero`:
+  if $`c_1(L)[X] \le 0`, a kernel element with finitely many zeros vanishes nowhere.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass_of_perturbedSobolevL_eq_zero)}`ncard_le_evalFundamentalClass_complexEulerClass_of_perturbedSobolevL_eq_zero`:
+  a kernel element with finitely many zeros has at most $`c_1(L)[X]` of them.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard_of_perturbedSobolevL_eq_zero)}`eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard_of_perturbedSobolevL_eq_zero`
+  and
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg_of_perturbedSobolevL_eq_zero)}`eq_zero_of_evalFundamentalClass_complexEulerClass_neg_of_perturbedSobolevL_eq_zero`:
+  a kernel element vanishing at more than $`c_1(L)[X]` points is zero, and the kernel is zero if
+  $`c_1(L)[X] < 0`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Definition C.1.5, Theorem C.1.10 (iii) and its proof
   (p. 603).
 -/
@@ -114,19 +122,20 @@ variable (A : FiniteBundleAtlas ℂ M F V) [ContMDiffVectorBundle ∞ F V 𝓘(�
 
 omit [T2Space M] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul ℝ (V x)] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- For `q > 2`, the elements of `W^{1,q}` have continuous representatives. -/
+/-- For $`q > 2`, the elements of $`W^{1,q}` have continuous representatives. -/
 private theorem hasContinuousRepresentatives (hq : 2 < q) :
     SobolevSection.HasContinuousRepresentatives A volume q 1 :=
   .of_two_lt_mul (by rw [Nat.cast_one, one_mul]; exact_mod_cast hq)
 
 include hD hDs in
-/-- **A kernel element solves a weak Cauchy–Riemann inequality in every chart.** Let `D₀` be a
-smooth real Cauchy–Riemann operator, `α` an `Lᵖ` zeroth-order term, `p > 2`, and `ξ ∈ W^{1,q}`,
-`2 < q ≤ p`, with `(D₀ + α) ξ = 0`. In chart `i`, the reading `sᵢ` of the continuous
-representative of `ξ` has a weak derivative `Du` on the chart image whose complex antilinear part
-satisfies `‖\bar∂ sᵢ‖ ≤ g ‖sᵢ‖` almost everywhere there, for some `g ∈ Lᵖ_loc` of the chart image:
-`g = C + c ‖αᵢ‖`, where `C` bounds the zeroth-order term `Zᵢ` of `D₀` on the chart image, `αᵢ` are
-the chart data of `α` and `c` is the norm of the projection to the complex antilinear part. -/
+/-- *A kernel element solves a weak Cauchy–Riemann inequality in every chart.* Let $`D_0` be a
+smooth real Cauchy–Riemann operator, {lean}`α` an $`L^p` zeroth-order term, $`p > 2`, and
+$`\xi \in W^{1,q}`, $`2 < q \le p`, with $`(D_0 + \alpha) \xi = 0`. In chart {lean}`i`, the reading
+$`s_i` of the continuous representative of {lean}`ξ` has a weak derivative $`Du` on the chart image
+whose complex antilinear part satisfies $`\|\bar\partial s_i\| \le g \|s_i\|` almost everywhere
+there, for some $`g \in L^p_{\mathrm{loc}}` of the chart image: $`g = C + c \|\alpha_i\|`, where
+$`C` bounds the zeroth-order term $`Z_i` of $`D_0` on the chart image, $`\alpha_i` are the chart
+data of {lean}`α` and $`c` is the norm of the projection to the complex antilinear part. -/
 theorem exists_hasWeakFDerivOn_coord_toSection_of_perturbedSobolevL_eq_zero
     (hp : 2 < p) (hq : 2 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p 0)
@@ -192,8 +201,9 @@ variable (A : FiniteBundleAtlas ℂ X ℂ L) [ContMDiffVectorBundle ∞ ℂ L �
   {ξ : SobolevSection A volume q 1}
 
 include hD hDs hq in
-/-- In every chart of `A`, the reading of the continuous representative of a kernel element is
-continuous, with a weak conjugate Wirtinger derivative bounded by an `Lᵖ_loc` multiple of it. -/
+/-- In every chart of {lean}`A`, the reading of the continuous representative of a kernel element is
+continuous, with a weak conjugate Wirtinger derivative bounded by an $`L^p_{\mathrm{loc}}` multiple
+of it. -/
 private theorem exists_weakChartData (hξ : hD.perturbedSobolevL A hDs volume hp hqp α ξ = 0) :
     ∃ (g : Fin A.n → ℂ → ℝ) (G : Fin A.n → ℂ → ℂ), ∀ j,
       ContinuousOn (preferredChartReading ℂ ℂ ξ.toSection (A.center j)) (A.image j) ∧
@@ -219,11 +229,11 @@ private theorem exists_weakChartData (hξ : hD.perturbedSobolevL A hDs volume hp
   simpa using (complexAntilinearPartL (Du j y)).le_opNorm 1
 
 include hD hDs hq in
-/-- **The zeros of a nonzero kernel element are finite in number.** On a connected compact Riemann
-surface `X`, let `ξ ∈ W^{1,q}(X, L)`, `2 < q ≤ p`, be a nonzero element of the kernel of the
-realization of `D₀ + α`, for a smooth real Cauchy–Riemann operator `D₀` on a complex line bundle
-`L` and an `Lᵖ` zeroth-order term `α`, `p > 2`. Then the continuous representative of `ξ` has
-finitely many zeros. -/
+/-- *The zeros of a nonzero kernel element are finite in number.* On a connected compact Riemann
+surface {lean}`X`, let $`\xi \in W^{1,q}(X, L)`, $`2 < q \le p`, be a nonzero element of the kernel
+of the realization of $`D_0 + \alpha`, for a smooth real Cauchy–Riemann operator $`D_0` on a complex
+line bundle {lean}`L` and an $`L^p` zeroth-order term {lean}`α`, $`p > 2`. Then the continuous
+representative of {lean}`ξ` has finitely many zeros. -/
 theorem finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero [ConnectedSpace X]
     (hξ : hD.perturbedSobolevL A hDs volume hp hqp α ξ = 0) (hne : ξ ≠ 0) :
     {x | SobolevSection.toSection ξ x = 0}.Finite := by
@@ -241,8 +251,8 @@ theorem finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero [ConnectedSp
 
 omit [∀ x, IsTopologicalAddGroup (L x)] [∀ x, ContinuousSMul ℝ (L x)]
   [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)] in
-/-- On the domain of a chart of `A`, the trivialization and the chart at its centre carry the
-canonical orientations of `L` and of `X` to that of `ℂ`. -/
+/-- On the domain of a chart of {lean}`A`, the trivialization and the chart at its centre carry the
+canonical orientations of {lean}`L` and of {lean}`X` to that of $`\mathbb{C}`. -/
 private theorem orientation_compatible (i : Fin A.n) {z : X} (hz : z ∈ A.dom i) :
     (∀ᶠ x in 𝓝 z, ∀ hx : x ∈ (trivializationAt ℂ L (A.center i)).baseSet,
       (trivializationAt ℂ L (A.center i)).mapOrientation (Fin 2) hx
@@ -269,9 +279,9 @@ private theorem orientation_compatible (i : Fin A.n) {z : X} (hz : z ∈ A.dom i
 
 omit [∀ x, IsTopologicalAddGroup (L x)] [∀ x, ContinuousSMul ℝ (L x)]
   [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)] in
-/-- At a zero in the domain of a chart of `A`, the section index of a continuous section `s` for the
-canonical orientations is the analytic order of the analytic factor of any local factorization
-`v * σ` of its chart reading with `v` continuous and nonvanishing. -/
+/-- At a zero in the domain of a chart of {lean}`A`, the section index of a continuous section
+{lean}`s` for the canonical orientations is the analytic order of the analytic factor of any local
+factorization $`v \cdot \sigma` of its chart reading with {lean}`v` continuous and nonvanishing. -/
 theorem sectionIndex_eq_analyticOrderNatAt_of_coord_eventually_eq_mul {s : (x : X) → L x}
     (hs : Continuous fun x ↦ TotalSpace.mk' ℂ x (s x)) (i : Fin A.n)
     {z : X} (hz : z ∈ A.dom i) {v σ : ℂ → ℂ}
@@ -289,15 +299,16 @@ theorem sectionIndex_eq_analyticOrderNatAt_of_coord_eventually_eq_mul {s : (x : 
     (orientation_compatible A i hz).1 (orientation_compatible A i hz).2 hv hv₀ hσ hfac
 
 include hD hDs hq in
-/-- **The first Chern number is the sum of the orders of the zeros.** Let `ξ` be an element of the
-kernel of the realization of `D₀ + α` on a complex line bundle over a compact Riemann surface whose
-continuous representative has finitely many zeros (for instance a nonzero `ξ` on a connected
-surface, `finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero`). Each zero has a positive
-order, which is its section index for the canonical orientations. In each covering chart the chart
-reading has a local factorization `v * σ`, with `v` continuous and nonvanishing and `σ` analytic,
-whose analytic factor has this order; by
-`sectionIndex_eq_analyticOrderNatAt_of_coord_eventually_eq_mul` every such factorization does. The
-sum of these orders is the evaluation of the first Chern class `c₁(L)` on the fundamental class. -/
+/-- *The first Chern number is the sum of the orders of the zeros.* Let {lean}`ξ` be an element of
+the kernel of the realization of $`D_0 + \alpha` on a complex line bundle over a compact Riemann
+surface whose continuous representative has finitely many zeros (for instance a nonzero {lean}`ξ` on
+a connected surface, {name}`finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero`). Each zero
+has a positive order, which is its section index for the canonical orientations. In each covering
+chart the chart reading has a local factorization $`v \cdot \sigma`, with $`v` continuous and
+nonvanishing and $`\sigma` analytic, whose analytic factor has this order; by
+{name}`sectionIndex_eq_analyticOrderNatAt_of_coord_eventually_eq_mul` every such factorization does.
+The sum of these orders is the evaluation of the first Chern class $`c_1(L)` on the fundamental
+class. -/
 theorem exists_sum_analyticOrderNatAt_eq_evalFundamentalClass_of_perturbedSobolevL_eq_zero
     [CompactSpace X] (hξ : hD.perturbedSobolevL A hDs volume hp hqp α ξ = 0)
     (hZ : {z | ξ.toSection z = 0}.Finite) :
@@ -353,11 +364,12 @@ theorem exists_sum_analyticOrderNatAt_eq_evalFundamentalClass_of_perturbedSobole
 
 open VectorBundleOrientation in
 include hD hDs hq in
-/-- **The zero count.** On a compact Riemann surface `X`, let `ξ ∈ W^{1,q}(X, L)`, `2 < q ≤ p`,
-lie in the kernel of the realization of `D₀ + α`, for a smooth real Cauchy–Riemann operator `D₀`
-on a complex line bundle `L` and an `Lᵖ` zeroth-order term `α`, `p > 2`. If the continuous
-representative of `ξ` has finitely many zeros, it has at most `c₁(L)[X]` of them: the Euler class
-of `L` with its complex orientation, evaluated on the fundamental class of `X`. -/
+/-- *The zero count.* On a compact Riemann surface {lean}`X`, let $`\xi \in W^{1,q}(X, L)`,
+$`2 < q \le p`, lie in the kernel of the realization of $`D_0 + \alpha`, for a smooth real
+Cauchy–Riemann operator $`D_0` on a complex line bundle {lean}`L` and an $`L^p` zeroth-order term
+{lean}`α`, $`p > 2`. If the continuous representative of {lean}`ξ` has finitely many zeros, it has
+at most $`c_1(L)[X]` of them: the Euler class of {lean}`L` with its complex orientation, evaluated
+on the fundamental class of {lean}`X`. -/
 theorem ncard_le_evalFundamentalClass_complexEulerClass_of_perturbedSobolevL_eq_zero
     [CompactSpace X] (hξ : hD.perturbedSobolevL A hDs volume hp hqp α ξ = 0)
     (hZ : {x | SobolevSection.toSection ξ x = 0}.Finite) :
@@ -381,12 +393,13 @@ theorem ncard_le_evalFundamentalClass_complexEulerClass_of_perturbedSobolevL_eq_
     (fun z _ ↦ (h (i z)).1) (fun z _ ↦ (h (i z)).2.2.1) (fun z _ ↦ (h (i z)).2.2.2)
 
 include hD hDs hq in
-/-- **A kernel element vanishing at more than `c₁(L)[X]` points is zero.** On a connected compact
-Riemann surface `X`, let `ξ ∈ W^{1,q}(X, L)`, `2 < q ≤ p`, lie in the kernel of the realization of
-`D₀ + α`, for a smooth real Cauchy–Riemann operator `D₀` on a complex line bundle `L` and an `Lᵖ`
-zeroth-order term `α`, `p > 2`. If the continuous representative of `ξ` vanishes on a set `S`
-with more than `c₁(L)[X]` points, then `ξ = 0`. The condition is `c₁(L)[X] < S.ncard`, and
-`Set.ncard` is `0` for an infinite set. -/
+/-- *A kernel element vanishing at more than $`c_1(L)[X]` points is zero.* On a connected compact
+Riemann surface {lean}`X`, let $`\xi \in W^{1,q}(X, L)`, $`2 < q \le p`, lie in the kernel of the
+realization of $`D_0 + \alpha`, for a smooth real Cauchy–Riemann operator $`D_0` on a complex line
+bundle {lean}`L` and an $`L^p` zeroth-order term {lean}`α`, $`p > 2`. If the continuous
+representative of {lean}`ξ` vanishes on a set {lean}`S` with more than $`c_1(L)[X]` points, then
+$`\xi = 0`. The condition is $`c_1(L)[X]` < {lean}`S.ncard`, and {name}`Set.ncard` is $`0` for an
+infinite set. -/
 theorem eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard_of_perturbedSobolevL_eq_zero
     [CompactSpace X] [ConnectedSpace X] (hξ : hD.perturbedSobolevL A hDs volume hp hqp α ξ = 0)
     {S : Set X}
@@ -407,10 +420,11 @@ theorem eq_zero_of_evalFundamentalClass_complexEulerClass_lt_ncard_of_perturbedS
   omega
 
 include hD hDs hq in
-/-- **Vanishing of the kernel in negative degree.** On a connected compact Riemann surface `X`, if
-the first Chern number `c₁(L)[X]` of a complex line bundle `L` is negative, every element `ξ` of
-`W^{1,q}(X, L)`, `2 < q ≤ p`, in the kernel of the realization of `D₀ + α` is zero, for every
-smooth real Cauchy–Riemann operator `D₀` on `L` and every `Lᵖ` zeroth-order term `α`, `p > 2`. -/
+/-- *Vanishing of the kernel in negative degree.* On a connected compact Riemann surface {lean}`X`,
+if the first Chern number $`c_1(L)[X]` of a complex line bundle {lean}`L` is negative, every element
+{lean}`ξ` of $`W^{1,q}(X, L)`, $`2 < q \le p`, in the kernel of the realization of $`D_0 + \alpha`
+is zero, for every smooth real Cauchy–Riemann operator $`D_0` on {lean}`L` and every $`L^p`
+zeroth-order term {lean}`α`, $`p > 2`. -/
 theorem eq_zero_of_evalFundamentalClass_complexEulerClass_neg_of_perturbedSobolevL_eq_zero
     [CompactSpace X] [ConnectedSpace X]
     (hneg : ((complexHomologicalOrientation X).evalFundamentalClass Complex.finrank_real_complex
@@ -421,12 +435,12 @@ theorem eq_zero_of_evalFundamentalClass_complexEulerClass_neg_of_perturbedSobole
     hp hq hqp α hξ (S := ∅) (fun _ h ↦ h.elim) (by simp at hneg ⊢; omega)
 
 include hD hDs hq in
-/-- **Kernel elements vanish nowhere in nonpositive degree.** On a compact Riemann surface `X`, if
-`c₁(L)[X] ≤ 0`, an element `ξ` of `W^{1,q}(X, L)`, `2 < q ≤ p`, in the kernel of the realization of
-`D₀ + α` whose continuous representative has finitely many zeros has none, for every smooth real
-Cauchy–Riemann operator `D₀` on `L` and every `Lᵖ` zeroth-order term `α`, `p > 2`. On a connected
-`X` this applies to every nonzero `ξ`
-(`finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero`). -/
+/-- *Kernel elements vanish nowhere in nonpositive degree.* On a compact Riemann surface {lean}`X`,
+if $`c_1(L)[X] \le 0`, an element {lean}`ξ` of $`W^{1,q}(X, L)`, $`2 < q \le p`, in the kernel of
+the realization of $`D_0 + \alpha` whose continuous representative has finitely many zeros has none,
+for every smooth real Cauchy–Riemann operator $`D_0` on {lean}`L` and every $`L^p` zeroth-order term
+{lean}`α`, $`p > 2`. On a connected {lean}`X` this applies to every nonzero {lean}`ξ`
+({name}`finite_setOf_toSection_eq_zero_of_perturbedSobolevL_eq_zero`). -/
 theorem toSection_ne_zero_of_evalFundamentalClass_nonpos_of_perturbedSobolevL_eq_zero
     [CompactSpace X]
     (hle : ((complexHomologicalOrientation X).evalFundamentalClass Complex.finrank_real_complex

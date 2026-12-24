@@ -19,187 +19,197 @@ import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap.ContinuousRepres
 import TauCeti.LinearAlgebra.Complex.Finrank
 import TauCeti.LinearAlgebra.Pi
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point constraints on a real Cauchy–Riemann operator
 
-Let `D` be a smooth real Cauchy–Riemann operator on a complex vector bundle `V` of complex rank `n`
-over a closed Riemann surface `M`, realized as `D_p : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`. For
-`p > 2` the elements of `W^{1,p}(M, V)` are continuous sections, so they can be evaluated at
-points. Asking that a section take prescribed values at finitely many points `x : ι → M` is the
-linearization of asking that a pseudoholomorphic curve pass through these points, when `V` is its
-normal bundle. The linearized problem with these point constraints is the **incidence operator**
+Let $`D` be a smooth real Cauchy–Riemann operator on a complex vector bundle $`V` of complex rank
+$`n` over a closed Riemann surface $`M`, realized as
+$`D_p : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`. For $`p > 2` the elements of
+$`W^{1,p}(M, V)` are continuous sections, so they can be evaluated at points. Asking that a section
+take prescribed values at finitely many points $`x : \iota \to M` is the linearization of asking
+that a pseudoholomorphic curve pass through these points, when $`V` is its normal bundle. The
+linearized problem with these point constraints is the *incidence operator*
 
-`D_p^x = (D_p, ev_x) : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V) × Π i, V (x i)`,
-`w ↦ (D_p w, (w (x i))ᵢ)`
+$`D_p^x = (D_p, \operatorname{ev}_x) : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V) \times \prod_i V(x_i)`,
+$`w \mapsto (D_p w, (w(x_i))_i)`
 
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence`). This file develops it from the general
-theory of operators extended by finitely many constraints
-(`TauCeti.Analysis.Fredholm.Constraint`):
+({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence`). This file develops it from the
+general theory of operators extended by finitely many constraints
+({module}`TauCeti.Analysis.Fredholm.Constraint`):
 
-* **Fredholm theory.** `D_p^x` is Fredholm for `2 < p < ∞`
-  (`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevLIncidence`), and each point lowers the
-  index by `2 n`, the real dimension of a fibre
-  (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevLIncidence`).
-* **Regularity.** On the kernel of `D_p` the evaluation `ev_x` is the evaluation of smooth
-  sections `TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval`
-  (`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_eq_domRestrict`). So `D_p^x` is onto
-  exactly when `D_p` is onto and every family of values at the points is taken by a smooth
-  solution of `D ξ = 0` (`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_iff`),
-  and it is injective exactly when no nonzero smooth solution vanishes at all the points
-  (`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_injective_iff`). Surjectivity of `D_p^x`
-  is the linearized transversality of the point constraints, which these criteria reduce to the
-  values of the smooth solutions of `D ξ = 0` at the points.
-* **Line bundles.** For a line bundle `L` of degree `d = c₁(L)[M]` with
-  `2 (d + 1) ≤ ind D_p`, the index given by the Riemann–Roch theorem on the sphere, the incidence
-  operator at `k ≤ d + 1` distinct points is onto
-  (`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_of_le_index`), and its kernel
-  has real dimension `2 (d + 1 - k)`
-  (`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevLIncidence_eq_of_le_index`): each point
-  constraint removes two real dimensions. At exactly `d + 1` distinct points it is bijective
-  (`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_bijective_of_le_index`).
-* **The incidence orientation map.** When `D_p^x` is bijective, the determinant line of `D_p` is
-  identified with the determinant line of `Π i, V (x i)`
-  (`TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi`), by sending an exterior product
-  of kernel elements to the exterior product of their values at the points
-  (`TauCeti.IsRealCauchyRiemannOperator.coe_sobolevLDetLineEquivPi_tmul`). Comparing an
-  orientation of `det D_p` with the complex orientation of the fibres through it is the sign with
-  which a curve through the points is counted. Relabelling the points by a bijection transports
-  the map along the reindexing of the fibres
-  (`TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi_comp_equiv`), which is complex
-  linear, so this sign does not depend on the labelling of the points
-  (`TauCeti.IsRealCauchyRiemannOperator.isComplexPositive_sobolevLDetLineEquivPi_comp_equiv_iff`).
-* **The incidence sign.** The determinant line of `D_p` carries its canonical orientation, the
-  complex orientation of the complex-linear part of `D` transported along the segment to `D`
-  (`TauCeti.IsRealCauchyRiemannOperator.canonicalDetLineOrientation`). The **incidence sign**
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign`), the complex sign of an orientation
-  relative to finitely many conditions (`Module.Ray.complexAugmentationSign`) for the evaluation
-  at the points, compares its image under the incidence orientation map with the complex
-  orientation of the fibres at the points: it is `1` when they agree, `-1` when they do not, and
-  `0` when the incidence operator is not bijective
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_zero_iff`). It can be read off any vector
-  of the canonical orientation (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_one_iff`,
-  `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_neg_one_iff`), and it does not depend on
-  the labelling of the points (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_comp_equiv`).
-  Nor does it depend on the choices made to realize `D`: the exponent `p`
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_exponent`) and the bundle atlas
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_atlas`). Changing either identifies the
-  kernels and the cokernels of the two realizations, carries one canonical orientation to the
-  other, and keeps the continuous representatives, hence the evaluation at the points; and the
-  complex sign is invariant under such identifications
-  (`Module.Ray.complexAugmentationSign_map_detLineCongrKerCoker`). So the incidence sign is an
-  invariant of the smooth operator `D` and the points. It does not depend on the bundle on which
-  `D` is read either: the transport of `D` along a smooth complex bundle isomorphism `Φ : V ≃ W`
-  has the same incidence sign
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_sectionTransport`), since `Φ` carries
-  the canonical orientations to each other and turns the evaluation at the points into the
-  evaluation followed by the complex-linear isomorphism `Π i, Φ (x i)` of the fibres. It only
-  sees `D` on `C¹` sections: operators agreeing there have the same incidence sign
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`).
-  When `D` commutes with multiplication by `i`, the incidence orientation map, built from the
-  evaluation of sections, which commutes with `i`, respects complex orientations
-  (`TauCeti.IsRealCauchyRiemannOperator.`
-  `isComplexPositive_sobolevLDetLineEquivPi_of_isComplexLinearOperator`), and the canonical
-  orientation is the complex one, so the incidence sign is `1`
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator`). On a line
-  bundle of degree `d`, with index at least `2 (d + 1)`, this applies at every `d + 1` distinct
-  points (`TauCeti.IsRealCauchyRiemannOperator.`
-  `incidenceSign_of_isComplexLinearOperator_of_le_index`). For a line of the complex projective
-  plane through two points, whose normal bundle has degree `1`, this is the sign `1` with which the
-  line is counted (`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`).
-* **Families.** Along a path of operators whose realizations depend continuously on the parameter
-  and whose incidence operators at the points stay bijective, the incidence sign is constant
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`): orientation
+* *Fredholm theory.* $`D_p^x` is Fredholm for $`2 < p < \infty`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevLIncidence`), and each point
+  lowers the index by $`2 n`, the real dimension of a fibre
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevLIncidence`).
+* *Regularity.* On the kernel of $`D_p` the evaluation $`ev_x` is the evaluation of smooth sections
+  {name}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_eq_domRestrict`). So $`D_p^x` is
+  onto exactly when $`D_p` is onto and every family of values at the points is taken by a smooth
+  solution of $`D \xi = 0`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_iff`), and it is
+  injective exactly when no nonzero smooth solution vanishes at all the points
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_injective_iff`). Surjectivity of
+  $`D_p^x` is the linearized transversality of the point constraints, which these criteria reduce to
+  the values of the smooth solutions of $`D \xi = 0` at the points.
+* *Line bundles.* For a line bundle $`L` of degree $`d = c_1(L)[M]` with
+  $`2 (d + 1) \le \operatorname{ind}(D_p)`, the index given by the Riemann–Roch theorem on the
+  sphere, the incidence operator at $`k \le d + 1` distinct points is onto
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_of_le_index`), and its
+  kernel has real dimension $`2 (d + 1 - k)`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevLIncidence_eq_of_le_index`):
+  each point constraint removes two real dimensions. At exactly $`d + 1` distinct points it is
+  bijective
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_bijective_of_le_index`).
+* *The incidence orientation map.* When $`D_p^x` is bijective, the determinant line of $`D_p` is
+  identified with the determinant line of $`\prod_i V(x_i)`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi`), by sending an exterior
+  product of kernel elements to the exterior product of their values at the points
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.coe_sobolevLDetLineEquivPi_tmul`). Comparing an
+  orientation of $`\det D_p` with the complex orientation of the fibres through it is the sign with
+  which a curve through the points is counted. Relabelling the points by a bijection transports the
+  map along the reindexing of the fibres
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi_comp_equiv`), which is
+  complex linear, so this sign does not depend on the labelling of the points
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.isComplexPositive_sobolevLDetLineEquivPi_comp_equiv_iff`).
+* *The incidence sign.* The determinant line of $`D_p` carries its canonical orientation, the
+  complex orientation of the complex-linear part of $`D` transported along the segment to $`D`
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.canonicalDetLineOrientation`). The *incidence sign*
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign`), the complex sign of an orientation
+  relative to finitely many conditions ({name}`Module.Ray.complexAugmentationSign`) for the
+  evaluation at the points, compares its image under the incidence orientation map with the complex
+  orientation of the fibres at the points: it is $`1` when they agree, $`-1` when they do not, and
+  $`0` when the incidence operator is not bijective
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_zero_iff`). It can be read off any
+  vector of the canonical orientation
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_one_iff`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_neg_one_iff`), and it does not
+  depend on the labelling of the points
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_comp_equiv`). Nor does it depend on
+  the choices made to realize $`D`: the exponent $`p`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_exponent`) and the bundle atlas
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_atlas`). Changing either
+  identifies the kernels and the cokernels of the two realizations, carries one canonical
+  orientation to the other, and keeps the continuous representatives, hence the evaluation at the
+  points; and the complex sign is invariant under such identifications
+  ({name}`Module.Ray.complexAugmentationSign_map_detLineCongrKerCoker`). So the incidence sign is an
+  invariant of the smooth operator $`D` and the points. It does not depend on the bundle on which
+  $`D` is read either: the transport of $`D` along a smooth complex bundle isomorphism
+  $`\Phi : V \simeq W` has the same incidence sign
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_sectionTransport`), since $`\Phi`
+  carries the canonical orientations to each other and turns the evaluation at the points into the
+  evaluation followed by the complex-linear isomorphism $`\prod_i \Phi(x_i)` of the fibres. It only
+  sees $`D` on $`C^1` sections: operators agreeing there have the same incidence sign
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`). When $`D` commutes with
+  multiplication by $`i`, the incidence orientation map, built from the evaluation of sections,
+  which commutes with $`i`, respects complex orientations
+  ({name}`TauCeti.IsRealCauchyRiemannOperator`
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.isComplexPositive_sobolevLDetLineEquivPi_of_isComplexLinearOperator)}`isComplexPositive_sobolevLDetLineEquivPi_of_isComplexLinearOperator`),
+  and the canonical orientation is the complex one, so the incidence sign is $`1`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator`). On a
+  line bundle of degree $`d`, with index at least $`2 (d + 1)`, this applies at every $`d + 1`
+  distinct points ({name}`TauCeti.IsRealCauchyRiemannOperator`
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator_of_le_index)}`incidenceSign_of_isComplexLinearOperator_of_le_index`).
+  For a line of the complex projective plane through two points, whose normal bundle has degree
+  $`1`, this is the sign $`1` with which the line is counted
+  ({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ProjectiveLine")}`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`).
+* *Families.* Along a path of operators whose realizations depend continuously on the parameter and
+  whose incidence operators at the points stay bijective, the incidence sign is constant
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`): orientation
   transport carries the canonical orientation of one end to that of the other, and keeps the sign
   relative to the evaluation at the points
-  (`TauCeti.complexAugmentationSign_detLineOrientationTransport`).
-  In particular, by
-  `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator_of_forall_bijective`
-  it is `1` along such a path starting at a complex-linear operator.
-  Where the incidence operators degenerate at a single parameter and cross regularly there, the
-  incidence sign changes by `(-1) ^ k`, with `k` the dimension of the kernel at the crossing
-  (`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_neg_one_pow_mul_of_crossing`), from the
-  same law for complex signs along augmented Fredholm paths
-  (`TauCeti.complexAugmentationSign_detLineOrientationTransport_eq_neg_one_pow_mul`).
-  Once the normal operators of a curve along a path of almost complex structures are realized as
-  such a differentiable family on a fixed bundle, the sign of the curve through the points can
-  only change where its incidence operator degenerates, and changes at a regular crossing with a
-  one-dimensional kernel. Continuity of the realizations follows when the zeroth-order terms in
-  the charts depend continuously on the parameter, uniformly over the chart images
-  (`TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL`).
-* **Local constancy.** A nonzero incidence sign does not change under small perturbations of the
-  operator: if the incidence operator of `D` is bijective, every smooth real Cauchy–Riemann
-  operator whose zeroth-order terms in the charts are close enough to those of `D` has the same
-  incidence sign (`TauCeti.IsRealCauchyRiemannOperator.exists_pos_forall_incidenceSign_eq`). The
-  incidence operator is `D_p` extended by the fixed evaluation at the points, and bijectivity of
-  such an extension is an open condition on `D_p`
-  (`ContinuousLinearMap.eventually_nhds_bijective_prod`); `D_p` depends Lipschitz continuously on
-  the zeroth-order terms (`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`),
-  so the whole segment from `D` to the perturbed operator has bijective incidence operators, and
-  the sign is constant along it.
-* **Configurations of two components.** For operators `D` on `V → M` and `D₂` on `V₂ → M₂` with
-  points `x` and `x₂`, the direct sum of the realizations, augmented by the evaluation at all the
-  points, has as complex sign of its canonical orientation the product of the incidence signs of
-  `D` at `x` and of `D₂` at `x₂`
-  (`TauCeti.IsRealCauchyRiemannOperator.`
-  `complexAugmentationSign_canonicalDetLineOrientation_prodMap`).
-  This is meant for configurations of two disjoint curves through points: once the normal
-  operator of such a configuration is identified with the direct sum of the normal operators of
-  its components, it says that the sign of the configuration is the product of the signs of the
+  ({name}`TauCeti.complexAugmentationSign_detLineOrientationTransport`). In particular, by
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator_of_forall_bijective`
+  it is $`1` along such a path starting at a complex-linear operator. Where the incidence operators
+  degenerate at a single parameter and cross regularly there, the incidence sign changes by
+  $`(-1)^k`, with $`k` the dimension of the kernel at the crossing
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_neg_one_pow_mul_of_crossing`),
+  from the same law for complex signs along augmented Fredholm paths
+  ({name}`TauCeti.complexAugmentationSign_detLineOrientationTransport_eq_neg_one_pow_mul`). Once the
+  normal operators of a curve along a path of almost complex structures are realized as such a
+  differentiable family on a fixed bundle, the sign of the curve through the points can only change
+  where its incidence operator degenerates, and changes at a regular crossing with a one-dimensional
+  kernel. Continuity of the realizations follows when the zeroth-order terms in the charts depend
+  continuously on the parameter, uniformly over the chart images
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL`).
+* *Local constancy.* A nonzero incidence sign does not change under small perturbations of the
+  operator: if the incidence operator of $`D` is bijective, every smooth real Cauchy–Riemann
+  operator whose zeroth-order terms in the charts are close enough to those of $`D` has the same
+  incidence sign
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_pos_forall_incidenceSign_eq`). The incidence
+  operator is $`D_p` extended by the fixed evaluation at the points, and bijectivity of such an
+  extension is an open condition on $`D_p`
+  ({name}`ContinuousLinearMap.eventually_nhds_bijective_prod`); $`D_p` depends Lipschitz
+  continuously on the zeroth-order terms
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`), so the whole
+  segment from $`D` to the perturbed operator has bijective incidence operators, and the sign is
+  constant along it.
+* *Configurations of two components.* For operators $`D` on $`V \to M` and $`D_2` on $`V_2 \to M_2`
+  with points $`x` and $`x_2`, the direct sum of the realizations, augmented by the evaluation at
+  all the points, has as complex sign of its canonical orientation the product of the incidence
+  signs of $`D` at $`x` and of $`D_2` at $`x_2` ({name}`TauCeti.IsRealCauchyRiemannOperator`
+  {forward (full := TauCeti.IsRealCauchyRiemannOperator.complexAugmentationSign_canonicalDetLineOrientation_prodMap)}`complexAugmentationSign_canonicalDetLineOrientation_prodMap`).
+  This is meant for configurations of two disjoint curves through points: once the normal operator
+  of such a configuration is identified with the direct sum of the normal operators of its
+  components, it says that the sign of the configuration is the product of the signs of the
   components. That identification is not made here.
-* **Configurations of finitely many components.** The same holds for a finite family of operators
-  `D j` on `V j → M j` with points `x j`: the complex sign of the canonical orientation of the
+* *Configurations of finitely many components.* The same holds for a finite family of operators
+  $`D_j` on $`V j \to M j` with points $`x_j`: the complex sign of the canonical orientation of the
   direct sum of the realizations, relative to the evaluation at all the points, is the product of
-  the incidence signs of the `D j` at the `x j`, and `1` for the empty family
-  (`TauCeti.IsRealCauchyRiemannOperator.complexAugmentationSign_canonicalDetLineOrientation_piMap`).
+  the incidence signs of the $`D_j` at the $`x_j`, and $`1` for the empty family
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.complexAugmentationSign_canonicalDetLineOrientation_piMap`).
 
 ## Main definitions
 
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence`: the incidence operator `(D_p, ev_x)`.
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi`: for a bijective incidence
-  operator, the isomorphism `det D_p ≃ det (Π i, V (x i))`.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign`: the sign comparing the canonical
-  orientation of `D_p` with the complex orientation of the fibres at the points.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence`: the incidence operator
+  $`(D_p, ev_x)`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi`: for a bijective incidence
+  operator, the isomorphism $`\det D_p \simeq \det(\Pi(i), V(x(i)))`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign`: the sign comparing the canonical
+  orientation of $`D_p` with the complex orientation of the fibres at the points.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevLIncidence`:
-  `ind D_p^x = ind D_p - 2 n · #ι`.
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_iff`: regularity of the
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevLIncidence`:
+  $`\operatorname{ind} D_p^x = \operatorname{ind} D_p - 2 n \cdot \#\iota`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_iff`: regularity of the
   constrained problem through the evaluation of smooth kernel elements.
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_bijective_of_le_index`: on a line bundle
-  of degree `d` with `2 (d + 1) ≤ ind D_p`, the incidence operator at `d + 1` distinct points is
-  bijective.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_comp_equiv`: the incidence sign does not
-  depend on the labelling of the points.
-* `TauCeti.IsRealCauchyRiemannOperator.complexAugmentationSign_canonicalDetLineOrientation_prodMap`:
-  the complex sign of the canonical orientation of a direct sum of two realizations, relative to
-  the evaluation at all the points, is the product of the incidence signs.
-* `TauCeti.IsRealCauchyRiemannOperator.complexAugmentationSign_canonicalDetLineOrientation_piMap`:
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_bijective_of_le_index`: on a line
+  bundle of degree $`d` with $`2 (d + 1) \le \operatorname{ind}(D_p)`, the incidence operator at
+  $`d + 1` distinct points is bijective.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_comp_equiv`: the incidence sign does
+  not depend on the labelling of the points.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.complexAugmentationSign_canonicalDetLineOrientation_prodMap`:
+  the complex sign of the canonical orientation of a direct sum of two realizations, relative to the
+  evaluation at all the points, is the product of the incidence signs.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.complexAugmentationSign_canonicalDetLineOrientation_piMap`:
   the same for the direct sum of a finite family of realizations.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_exponent`,
-  `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_atlas`: the incidence sign depends
-  neither on the exponent nor on the bundle atlas.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_sectionTransport`: the incidence sign is
-  invariant under transport along smooth complex bundle isomorphisms.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`: operators agreeing on `C¹` sections
-  have the same incidence sign.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator`: a
-  complex-linear operator has incidence sign `1` wherever its incidence operator is bijective.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`: the incidence sign
-  is constant along continuous families whose incidence operators stay bijective.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_neg_one_pow_mul_of_crossing`: across a
-  regular crossing of the incidence operators with a kernel of dimension `k`, the incidence sign
-  changes by `(-1) ^ k`.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_pos_forall_incidenceSign_eq`: a nonzero incidence
-  sign is locally constant in the zeroth-order terms of the operator.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_exponent`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_atlas`: the incidence sign
+  depends neither on the exponent nor on the bundle atlas.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_sectionTransport`: the incidence sign
+  is invariant under transport along smooth complex bundle isomorphisms.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_congr`: operators agreeing on $`C^1`
+  sections have the same incidence sign.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator`: a
+  complex-linear operator has incidence sign $`1` wherever its incidence operator is bijective.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`: the incidence
+  sign is constant along continuous families whose incidence operators stay bijective.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_neg_one_pow_mul_of_crossing`:
+  across a regular crossing of the incidence operators with a kernel of dimension $`k`, the
+  incidence sign changes by $`(-1)^k`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_pos_forall_incidenceSign_eq`: a nonzero
+  incidence sign is locally constant in the zeroth-order terms of the operator.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Section 3.4 (evaluation maps) and Appendix A.2
   (determinant lines).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (curves through fixed points and their signs).
 -/
 
@@ -235,19 +245,19 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The incidence operator.** When the elements of `W^{1,p}(M, V)` have continuous
-representatives, as they do for `p > 2`
-(`TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`), this is the realization
-`W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` of `D` extended by the evaluation of the continuous
-representative at points `x : ι → M`: `w ↦ (D_p w, (w (x i))ᵢ)`. It is the linearization of the
-Cauchy–Riemann equation with the constraint of passing through the points. -/
+/-- *The incidence operator.* When the elements of $`W^{1,p}(M, V)` have continuous representatives,
+as they do for $`p > 2` ({name}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`),
+this is the realization $`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` of {lean}`D` extended
+by the evaluation of the continuous representative at points $`x : \iota \to M`:
+$`w \mapsto (D_p w, (w(x_i))_i)`. It is the linearization of the Cauchy–Riemann equation with the
+constraint of passing through the points. -/
 def sobolevLIncidence (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*}
     (x : ι → M) :
     SobolevSection A volume p 1 →L[ℝ] zeroOneSobolevSections A volume p 0 × Π i, V (x i) :=
   (hD.sobolevL A hDs volume p).prod (ContinuousLinearMap.pi fun i ↦ SobolevSection.evalL hc (x i))
 
-/-- The incidence operator is `D_p` augmented by the point evaluation, as an instance of the
-general constraint theory of `ContinuousLinearMap.prod`. -/
+/-- The incidence operator is $`D_p` augmented by the point evaluation, as an instance of the
+general constraint theory of {name}`ContinuousLinearMap.prod`. -/
 theorem sobolevLIncidence_def (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     {ι : Type*} (x : ι → M) :
     sobolevLIncidence A hD hDs hc x =
@@ -262,8 +272,9 @@ theorem sobolevLIncidence_apply (hc : SobolevSection.HasContinuousRepresentative
       (hD.sobolevL A hDs volume p w, fun i ↦ SobolevSection.toSection w (x i)) := by
   simp [sobolevLIncidence_def]
 
-/-- As a linear map, the incidence operator is the `LinearMap.prod` of `D_p` and the point
-evaluation, the form taken by the determinant line API (`LinearMap.detLineEquivOfBijectiveProd`). -/
+/-- As a linear map, the incidence operator is the {name}`LinearMap.prod` of $`D_p` and the point
+evaluation, the form taken by the determinant line API
+({name}`LinearMap.detLineEquivOfBijectiveProd`). -/
 theorem coe_sobolevLIncidence (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     {ι : Type*} (x : ι → M) :
     (sobolevLIncidence A hD hDs hc x :
@@ -274,7 +285,7 @@ theorem coe_sobolevLIncidence (hc : SobolevSection.HasContinuousRepresentatives 
           SobolevSection A volume p 1 →ₗ[ℝ] Π i, V (x i)) := by
   rw [sobolevLIncidence_def, ContinuousLinearMap.coe_prod]
 
-/-- The kernel of the incidence operator consists of the solutions of `D_p w = 0` vanishing at all
+/-- The kernel of the incidence operator consists of the solutions of $`D_p w = 0` vanishing at all
 the points. -/
 theorem mem_ker_sobolevLIncidence_iff
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} (x : ι → M)
@@ -297,9 +308,9 @@ theorem kerSobolevLEval_apply_eq_toSection (hp : 1 < p) {ι : Type*} (x : ι →
   rw [kerSobolevLEval_apply_eq_kerSobolevLEquivComap_symm, hw,
     SobolevSection.toSection_ofContMDiffSection]
 
-/-- **The constraint map on the kernel is the evaluation of smooth kernel elements.** The
-restriction of the point evaluation of `W^{1,p}(M, V)` to the kernel of `D_p` is
-`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval`. -/
+/-- *The constraint map on the kernel is the evaluation of smooth kernel elements.* The
+restriction of the point evaluation of $`W^{1,p}(M, V)` to the kernel of $`D_p` is
+{name}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval`. -/
 theorem kerSobolevLEval_eq_domRestrict (hp : 1 < p)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} (x : ι → M) :
     kerSobolevLEval A hD hDs hp x =
@@ -309,9 +320,10 @@ theorem kerSobolevLEval_eq_domRestrict (hp : 1 < p)
   ext w i
   simp [kerSobolevLEval_apply_eq_toSection]
 
-/-- As a function, `TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval` is the restriction to the
-kernel of `D_p` of the continuous point evaluation, the form taken by the constraint criteria
-`ContinuousLinearMap.surjective_prod_iff` and `ContinuousLinearMap.injective_prod_iff`. -/
+/-- As a function, {name}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval` is the restriction to
+the kernel of $`D_p` of the continuous point evaluation, the form taken by the constraint criteria
+{name}`ContinuousLinearMap.surjective_prod_iff` and {name}`ContinuousLinearMap.injective_prod_iff`.
+-/
 theorem coe_kerSobolevLEval_eq_domRestrict (hp : 1 < p)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} (x : ι → M) :
     ⇑(kerSobolevLEval A hD hDs hp x) =
@@ -320,9 +332,9 @@ theorem coe_kerSobolevLEval_eq_domRestrict (hp : 1 < p)
   rw [kerSobolevLEval_eq_domRestrict A hD hDs hp hc,
     ← ContinuousLinearMap.toLinearMap_domRestrict, ContinuousLinearMap.coe_coe]
 
-/-- **Regularity of the constrained problem.** The incidence operator is onto exactly when `D_p` is
+/-- *Regularity of the constrained problem.* The incidence operator is onto exactly when $`D_p` is
 onto and every family of values at the points is the family of values of a smooth solution of
-`D ξ = 0`. -/
+$`D \xi = 0`. -/
 theorem sobolevLIncidence_surjective_iff (hp : 1 < p)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} (x : ι → M) :
     Surjective (sobolevLIncidence A hD hDs hc x) ↔
@@ -330,16 +342,16 @@ theorem sobolevLIncidence_surjective_iff (hp : 1 < p)
   rw [sobolevLIncidence_def, ContinuousLinearMap.surjective_prod_iff,
     coe_kerSobolevLEval_eq_domRestrict A hD hDs hp hc]
 
-/-- The incidence operator is injective exactly when no nonzero element of the kernel of `D_p`, a
-smooth solution of `D ξ = 0`, vanishes at all the points. -/
+/-- The incidence operator is injective exactly when no nonzero element of the kernel of $`D_p`, a
+smooth solution of $`D \xi = 0`, vanishes at all the points. -/
 theorem sobolevLIncidence_injective_iff (hp : 1 < p)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} (x : ι → M) :
     Injective (sobolevLIncidence A hD hDs hc x) ↔ Injective (kerSobolevLEval A hD hDs hp x) := by
   rw [sobolevLIncidence_def, ContinuousLinearMap.injective_prod_iff,
     coe_kerSobolevLEval_eq_domRestrict A hD hDs hp hc]
 
-/-- **The incidence operator is Fredholm.** For `1 < p < ∞` and finitely many points, the
-incidence operator differs from `D_p` by the finite-rank evaluation, so it is Fredholm. -/
+/-- *The incidence operator is Fredholm.* For $`1 < p < \infty` and finitely many points, the
+incidence operator differs from $`D_p` by the finite-rank evaluation, so it is Fredholm. -/
 theorem isFredholm_sobolevLIncidence (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     (x : ι → M) :
@@ -348,9 +360,9 @@ theorem isFredholm_sobolevLIncidence (hp : 1 < p) (hp_top : p ≠ ⊤)
   have (i : ι) : T2Space (V (x i)) := FiberBundle.t2Space F V (x i)
   exact ContinuousLinearMap.isFredholm_prod_iff.2 (isFredholm_sobolevL A hD hDs hp hp_top)
 
-/-- **Each point constraint lowers the index by the real rank.** For `1 < p < ∞` and finitely many
-points, the index of the incidence operator is `ind D_p - 2 n · #ι`, where `n` is the complex rank
-of `V`. -/
+/-- *Each point constraint lowers the index by the real rank.* For $`1 < p < \infty` and finitely
+many points, the index of the incidence operator is $`\operatorname{ind} D_p - 2 n \cdot \#\iota`,
+where $`n` is the complex rank of {lean}`V`. -/
 theorem index_sobolevLIncidence (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     (x : ι → M) :
@@ -365,7 +377,7 @@ theorem index_sobolevLIncidence (hp : 1 < p) (hp_top : p ≠ ⊤)
     ring
   rw [sobolevLIncidence_def, ContinuousLinearMap.index_prod, VectorBundle.finrank_pi ℝ F V, hfin]
 
-/-- **Relabelling the points does not change bijectivity of the incidence operator.** -/
+/-- *Relabelling the points does not change bijectivity of the incidence operator.* -/
 theorem sobolevLIncidence_comp_equiv_bijective_iff
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι ι' : Type*} (x : ι → M)
     (σ : ι' ≃ ι) :
@@ -401,7 +413,7 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The incidence operator, as a real-linear map, is `D_p` augmented by the evaluation at the
+/-- The incidence operator, as a real-linear map, is $`D_p` augmented by the evaluation at the
 points, so it is bijective exactly when that augmented map is. -/
 private theorem prod_evalL_bijective_iff
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} (x : ι → M) :
@@ -412,12 +424,12 @@ private theorem prod_evalL_bijective_iff
       Bijective (sobolevLIncidence A hD hDs hc x) := by
   rw [← coe_sobolevLIncidence, ContinuousLinearMap.coe_coe]
 
-/-- **The incidence orientation map.** For finitely many points at which the incidence
-operator is bijective, the isomorphism `det D_p ≃ det (Π i, V (x i))` between the determinant line
-of the realization of `D` and the determinant line of the fibres at the points
-(`LinearMap.detLineEquivOfBijectiveProd`). It sends an exterior product of kernel elements to the
-exterior product of their values at the points
-(`TauCeti.IsRealCauchyRiemannOperator.coe_sobolevLDetLineEquivPi_tmul`). -/
+/-- *The incidence orientation map.* For finitely many points at which the incidence operator is
+bijective, the isomorphism $`\det D_p \simeq \det(\Pi(i), V(x(i)))` between the determinant line of
+the realization of {lean}`D` and the determinant line of the fibres at the points
+({name}`LinearMap.detLineEquivOfBijectiveProd`). It sends an exterior product of kernel elements to
+the exterior product of their values at the points
+({forward}`TauCeti.IsRealCauchyRiemannOperator.coe_sobolevLDetLineEquivPi_tmul`). -/
 def sobolevLDetLineEquivPi (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     {ι : Type*} [Finite ι] (x : ι → M) (h : Bijective (sobolevLIncidence A hD hDs hc x)) :
     (hD.sobolevL A hDs volume p :
@@ -429,9 +441,9 @@ def sobolevLDetLineEquivPi (hc : SobolevSection.HasContinuousRepresentatives A v
       SobolevSection A volume p 1 →ₗ[ℝ] Π i, V (x i))
     (by rwa [← coe_sobolevLIncidence, ContinuousLinearMap.coe_coe])
 
-/-- The incidence orientation map, unfolded: it is the identification of determinant lines of
-`D_p` augmented by the evaluation at the points (`LinearMap.detLineEquivOfBijectiveProd`), for
-any proof that this augmented map is bijective. -/
+/-- The incidence orientation map, unfolded: it is the identification of determinant lines of $`D_p`
+augmented by the evaluation at the points ({name}`LinearMap.detLineEquivOfBijectiveProd`), for any
+proof that this augmented map is bijective. -/
 theorem sobolevLDetLineEquivPi_eq (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     {ι : Type*} [Finite ι] (x : ι → M) (h : Bijective (sobolevLIncidence A hD hDs hc x))
     [FiniteDimensional ℝ (Π i, V (x i))]
@@ -445,12 +457,13 @@ theorem sobolevLDetLineEquivPi_eq (hc : SobolevSection.HasContinuousRepresentati
           SobolevSection A volume p 1 →ₗ[ℝ] Π i, V (x i)) h' := by
   rw [sobolevLDetLineEquivPi]
 
-/-- **The value of the incidence orientation map.** For a family `u` of `dim (ker D_p)` kernel
-elements, the exterior product of `u` tensored with `φ` goes to the exterior product of the values
-`kerSobolevLEval x ∘ u` of the smooth kernel sections at the points, multiplied by the value of `φ`
-on the empty exterior product `e` of the zero cokernel. So an orientation of `det D_p` agrees with
-an orientation of `Π i, V (x i)` exactly when, for a basis `u` of the kernel positive for the
-first, the values of `u` at the points are positive for the second. -/
+/-- *The value of the incidence orientation map.* For a family {lean}`u` of $`\dim(\ker D_p)` kernel
+elements, the exterior product of {lean}`u` tensored with {lean}`φ` goes to the exterior product of
+the values $`\operatorname{kerSobolevLEval}(x) \circ u` of the smooth kernel sections at the points,
+multiplied by the value of {lean}`φ` on the empty exterior product {lean}`e` of the zero cokernel.
+So an orientation of $`\det D_p` agrees with an orientation of {lean}`Π i, V (x i)` exactly when,
+for a basis {lean}`u` of the kernel positive for the first, the values of {lean}`u` at the points
+are positive for the second. -/
 theorem coe_sobolevLDetLineEquivPi_tmul (hp : 1 < p)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     (x : ι → M) (h : Bijective (sobolevLIncidence A hD hDs hc x))
@@ -472,9 +485,10 @@ theorem coe_sobolevLDetLineEquivPi_tmul (hp : 1 < p)
   rw [sobolevLDetLineEquivPi, kerSobolevLEval_eq_domRestrict A hD hDs hp hc]
   exact LinearMap.coe_detLineEquivOfBijectiveProd_tmul _ _ _ u φ e
 
-/-- **Relabelling the points.** For a bijection `σ : ι' ≃ ι`, the incidence orientation map at the
-relabelled points `x ∘ σ` is the incidence orientation map at `x` followed by the isomorphism of
-determinant lines induced by the reindexing `Π i, V (x i) ≃ Π i', V (x (σ i'))`. -/
+/-- *Relabelling the points.* For a bijection $`\sigma : \iota' \simeq \iota`, the incidence
+orientation map at the relabelled points $`x \circ \sigma` is the incidence orientation map at
+{lean}`x` followed by the isomorphism of determinant lines induced by the reindexing
+{lean}`Π i, V (x i) ≃ Π i', V (x (σ i'))`. -/
 theorem sobolevLDetLineEquivPi_comp_equiv
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι ι' : Type*} [Finite ι]
     [Finite ι'] (x : ι → M) (σ : ι' ≃ ι) (h : Bijective (sobolevLIncidence A hD hDs hc x))
@@ -490,12 +504,13 @@ theorem sobolevLDetLineEquivPi_comp_equiv
   exact LinearMap.detLineEquivOfBijectiveProd_eq_trans_detLineCongr _ _ _
     (fun w ↦ by ext i'; simp [LinearEquiv.piCongrLeft_symm_apply]) _ _
 
-/-- **The incidence sign does not depend on the order of the points.** For a bijection
-`σ : ι' ≃ ι`, the incidence orientation map at the relabelled points `x ∘ σ` sends an element of
-`det D_p` to a complex positive element of `det (Π i', V (x (σ i')))` exactly when the incidence
-orientation map at `x` sends it to a complex positive element of `det (Π i, V (x i))`. So the sign
-with which a curve through the points is counted, read against the complex orientation of the
-fibres at the points, does not depend on how the points are labelled. -/
+/-- *The incidence sign does not depend on the order of the points.* For a bijection
+$`\sigma : \iota' \simeq \iota`, the incidence orientation map at the relabelled points
+$`x \circ \sigma` sends an element of $`\det D_p` to a complex positive element of
+$`\det(\Pi(i'), V(x(\sigma(i'))))` exactly when the incidence orientation map at {lean}`x` sends it
+to a complex positive element of $`\det(\Pi(i), V(x(i)))`. So the sign with which a curve through
+the points is counted, read against the complex orientation of the fibres at the points, does not
+depend on how the points are labelled. -/
 theorem isComplexPositive_sobolevLDetLineEquivPi_comp_equiv_iff
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι ι' : Type*} [Finite ι]
     [Finite ι'] (x : ι → M) (σ : ι' ≃ ι) (h : Bijective (sobolevLIncidence A hD hDs hc x))
@@ -534,11 +549,11 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The incidence orientation map of a complex-linear operator respects complex orientations.**
-If `D` commutes with multiplication by `i`, its realization is complex linear
-(`TauCeti.IsRealCauchyRiemannOperator.isComplexLinearMap_sobolevL`), and so is the evaluation at
-the points. Then the incidence orientation map sends complex positive elements of `det D_p` to
-complex positive elements of `det (Π i, V (x i))`. -/
+/-- *The incidence orientation map of a complex-linear operator respects complex orientations.* If
+{lean}`D` commutes with multiplication by $`i`, its realization is complex linear
+({name}`TauCeti.IsRealCauchyRiemannOperator.isComplexLinearMap_sobolevL`), and so is the evaluation
+at the points. Then the incidence orientation map sends complex positive elements of $`\det D_p` to
+complex positive elements of $`\det(\Pi(i), V(x(i)))`. -/
 theorem isComplexPositive_sobolevLDetLineEquivPi_of_isComplexLinearOperator
     (hDc : IsComplexLinearOperator F D)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
@@ -553,16 +568,17 @@ theorem isComplexPositive_sobolevLDetLineEquivPi_of_isComplexLinearOperator
   refine hz.isComplexPositive_detLineEquivOfBijectiveProd (fun w ↦ funext fun i ↦ ?_) hb
   simp [SobolevSection.toSection_complexStructureL hc]
 
-/-- The **incidence sign** of a smooth real Cauchy–Riemann operator `D` at finitely many points
-`x`, `1 < p < ∞`: the complex sign (`Module.Ray.complexAugmentationSign`) of the canonical
-orientation of `D_p` (`TauCeti.IsRealCauchyRiemannOperator.canonicalDetLineOrientation`) relative
-to the evaluation at the points. When the incidence operator `D_p^x` is bijective, the incidence
-orientation map `det D_p ≃ det (Π i, V (x i))`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi`) carries the canonical orientation
-to an orientation of the sum of the fibres at the points, and the incidence sign is `1` if this is
-the complex orientation of the fibres and `-1` otherwise. When `D_p^x` is not bijective it is `0`.
-This is the sign with which a regular embedded curve through the points is counted, when `D` is
-its normal operator. -/
+/-- The *incidence sign* of a smooth real Cauchy–Riemann operator {lean}`D` at finitely many points
+{lean}`x`, $`1 < p < \infty`: the complex sign ({name}`Module.Ray.complexAugmentationSign`) of the
+canonical orientation of $`D_p`
+({name}`TauCeti.IsRealCauchyRiemannOperator.canonicalDetLineOrientation`) relative to the evaluation
+at the points. When the incidence operator $`D_p^x` is bijective, the incidence orientation map
+$`\det D_p \simeq \det(\Pi(i), V(x(i)))`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevLDetLineEquivPi`) carries the canonical
+orientation to an orientation of the sum of the fibres at the points, and the incidence sign is $`1`
+if this is the complex orientation of the fibres and $`-1` otherwise. When $`D_p^x` is not bijective
+it is $`0`. This is the sign with which a regular embedded curve through the points is counted, when
+{lean}`D` is its normal operator. -/
 def incidenceSign (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     (x : ι → M) : SignType :=
@@ -581,7 +597,7 @@ theorem incidenceSign_def (hp : 1 < p) (hp_top : p ≠ ⊤)
           SobolevSection A volume p 1 →ₗ[ℝ] Π i, V (x i)) :=
   (rfl)
 
-/-- The incidence sign at points where the incidence operator is not bijective is `0`. -/
+/-- The incidence sign at points where the incidence operator is not bijective is $`0`. -/
 theorem incidenceSign_of_not_bijective (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     {x : ι → M} (h : ¬ Bijective (sobolevLIncidence A hD hDs hc x)) :
@@ -591,7 +607,7 @@ theorem incidenceSign_of_not_bijective (hp : 1 < p) (hp_top : p ≠ ⊤)
   exact Module.Ray.complexAugmentationSign_of_not_bijective
     (by rwa [prod_evalL_bijective_iff A hD hDs hc x]) _
 
-/-- At points where the incidence operator is bijective, the incidence sign is `1` or `-1`
+/-- At points where the incidence operator is bijective, the incidence sign is $`1` or $`-1`
 according to whether the chosen vector of the canonical orientation is sent to a complex positive
 element. -/
 theorem incidenceSign_of_bijective (hp : 1 < p) (hp_top : p ≠ ⊤)
@@ -606,7 +622,7 @@ theorem incidenceSign_of_bijective (hp : 1 < p) (hp_top : p ≠ ⊤)
   rw [incidenceSign_def, sobolevLDetLineEquivPi_eq A hD hDs hc x h hb]
   exact Module.Ray.complexAugmentationSign_of_bijective hb _
 
-/-- At points where the incidence operator is bijective, the incidence sign is `1` or `-1`. -/
+/-- At points where the incidence operator is bijective, the incidence sign is $`1` or $`-1`. -/
 theorem incidenceSign_eq_one_or_eq_neg_one (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     {x : ι → M} (h : Bijective (sobolevLIncidence A hD hDs hc x)) :
@@ -616,10 +632,10 @@ theorem incidenceSign_eq_one_or_eq_neg_one (hp : 1 < p) (hp_top : p ≠ ⊤)
   exact Module.Ray.complexAugmentationSign_eq_one_or_eq_neg_one
     ((prod_evalL_bijective_iff A hD hDs hc x).2 h) _
 
-/-- **The incidence sign is read off any vector of the canonical orientation.** Let the incidence
-operator be bijective and let `z` be a nonzero element of `det D_p` in the canonical orientation.
-Then the incidence sign is `1` exactly when the incidence orientation map sends `z` to a complex
-positive element of `det (Π i, V (x i))`. -/
+/-- *The incidence sign is read off any vector of the canonical orientation.* Let the incidence
+operator be bijective and let {lean}`z` be a nonzero element of $`\det D_p` in the canonical
+orientation. Then the incidence sign is $`1` exactly when the incidence orientation map sends
+{lean}`z` to a complex positive element of $`\det(\Pi(i), V(x(i)))`. -/
 theorem incidenceSign_eq_one_iff (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     {x : ι → M} (h : Bijective (sobolevLIncidence A hD hDs hc x))
@@ -633,9 +649,9 @@ theorem incidenceSign_eq_one_iff (hp : 1 < p) (hp_top : p ≠ ⊤)
   rw [incidenceSign_def, ← hzo, sobolevLDetLineEquivPi_eq A hD hDs hc x h hb]
   exact Module.Ray.complexAugmentationSign_rayOfNeZero_eq_one_iff hb hz
 
-/-- At a bijective incidence operator, the incidence sign is `-1` exactly when the incidence
-orientation map sends a nonzero element `z` of the canonical orientation of `det D_p` to the
-negative of a complex positive element of `det (Π i, V (x i))`. -/
+/-- At a bijective incidence operator, the incidence sign is $`-1` exactly when the incidence
+orientation map sends a nonzero element {lean}`z` of the canonical orientation of $`\det D_p` to the
+negative of a complex positive element of $`\det(\Pi(i), V(x(i)))`. -/
 theorem incidenceSign_eq_neg_one_iff (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     {x : ι → M} (h : Bijective (sobolevLIncidence A hD hDs hc x))
@@ -649,7 +665,7 @@ theorem incidenceSign_eq_neg_one_iff (hp : 1 < p) (hp_top : p ≠ ⊤)
   rw [incidenceSign_def, ← hzo, sobolevLDetLineEquivPi_eq A hD hDs hc x h hb]
   exact Module.Ray.complexAugmentationSign_rayOfNeZero_eq_neg_one_iff hb hz
 
-/-- **The incidence sign vanishes exactly at degenerate points**: it is `0` if and only if the
+/-- *The incidence sign vanishes exactly at degenerate points*: it is $`0` if and only if the
 incidence operator is not bijective. -/
 theorem incidenceSign_eq_zero_iff (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
@@ -659,7 +675,7 @@ theorem incidenceSign_eq_zero_iff (hp : 1 < p) (hp_top : p ≠ ⊤)
   rw [incidenceSign_def, Module.Ray.complexAugmentationSign_eq_zero_iff,
     prod_evalL_bijective_iff A hD hDs hc x]
 
-/-- **The incidence sign does not depend on the labelling of the points.** -/
+/-- *The incidence sign does not depend on the labelling of the points.* -/
 @[simp]
 theorem incidenceSign_comp_equiv (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι ι' : Type*} [Finite ι]
@@ -674,12 +690,12 @@ theorem incidenceSign_comp_equiv (hp : 1 < p) (hp_top : p ≠ ⊤)
       hD.incidenceSign_of_not_bijective A hDs hp hp_top hc
         (mt (hD.sobolevLIncidence_comp_equiv_bijective_iff A hDs hc x σ).1 h)]
 
-/-- **The incidence sign does not depend on the exponent.** Let `1 < p, p' < ∞` be exponents at
-which the elements of `W^{1,p}(M, V)` and of `W^{1,p'}(M, V)` have continuous representatives.
-Then the incidence signs of `D` at the points, read from the realizations `D_p` and `D_{p'}`,
-agree. Lowering the exponent identifies the kernels and the cokernels of the two realizations and
-carries the canonical orientation at the larger exponent to that at the smaller one
-(`TauCeti.IsRealCauchyRiemannOperator.map_detLineEquivOfRegularity_canonicalDetLineOrientation`),
+/-- *The incidence sign does not depend on the exponent.* Let $`1 < p, p' < \infty` be exponents at
+which the elements of $`W^{1,p}(M, V)` and of $`W^{1,p'}(M, V)` have continuous representatives.
+Then the incidence signs of {lean}`D` at the points, read from the realizations $`D_p` and
+$`D_{p'}`, agree. Lowering the exponent identifies the kernels and the cokernels of the two
+realizations and carries the canonical orientation at the larger exponent to that at the smaller one
+({name}`TauCeti.IsRealCauchyRiemannOperator.map_detLineEquivOfRegularity_canonicalDetLineOrientation`),
 and it keeps the continuous representatives, so it commutes with the evaluation at the points. -/
 theorem incidenceSign_eq_of_exponent {p' : ℝ≥0∞} [Fact (1 ≤ p')] (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hp' : 1 < p') (hp'_top : p' ≠ ⊤)
@@ -699,11 +715,12 @@ theorem incidenceSign_eq_of_exponent {p' : ℝ≥0∞} [Fact (1 ≤ p')] (hp : 1
   ext i
   simp [SobolevSection.toSection_ofExponentLEL hpp' hc']
 
-/-- **The incidence sign does not depend on the atlas.** For two finite bundle atlases `A` and `A'`
-of `V`, for which the elements of `W^{1,p}(M, V)` have continuous representatives, the incidence
-signs of `D` at the points, read from the realizations of `D` on the two atlases, agree. The
-change of atlas conjugates the realizations and carries one canonical orientation to the other
-(`TauCeti.IsRealCauchyRiemannOperator.map_detLineCongr_canonicalDetLineOrientation_atlasEquiv`),
+/-- *The incidence sign does not depend on the atlas.* For two finite bundle atlases {lean}`A` and
+{lean}`A'` of {lean}`V`, for which the elements of $`W^{1,p}(M, V)` have continuous representatives,
+the incidence signs of {lean}`D` at the points, read from the realizations of {lean}`D` on the two
+atlases, agree. The change of atlas conjugates the realizations and carries one canonical
+orientation to the other
+({name}`TauCeti.IsRealCauchyRiemannOperator.map_detLineCongr_canonicalDetLineOrientation_atlasEquiv`),
 and it keeps the continuous representatives, so it commutes with the evaluation at the points. -/
 theorem incidenceSign_eq_of_atlas (A' : FiniteBundleAtlas ℂ M F V) (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
@@ -721,11 +738,11 @@ theorem incidenceSign_eq_of_atlas (A' : FiniteBundleAtlas ℂ M F V) (hp : 1 < p
   ext i
   simp [SobolevSection.toSection_changeAtlas hc]
 
-/-- **The incidence sign only sees `C^1` sections.** If two smooth real Cauchy–Riemann operators
-`D'` and `D` on `V` agree on every `C^1` section, their incidence signs at any points agree,
-`1 < p < ∞`. Their realizations are equal, and the identification of their determinant lines
-carries one canonical orientation to the other
-(`TauCeti.IsRealCauchyRiemannOperator.map_detLineCongrOfEq_canonicalDetLineOrientation_of_eq`)
+/-- *The incidence sign only sees $`C^1` sections.* If two smooth real Cauchy–Riemann operators
+{lean}`D'` and {lean}`D` on {lean}`V` agree on every $`C^1` section, their incidence signs at any
+points agree, $`1 < p < \infty`. Their realizations are equal, and the identification of their
+determinant lines carries one canonical orientation to the other
+({name}`TauCeti.IsRealCauchyRiemannOperator.map_detLineCongrOfEq_canonicalDetLineOrientation_of_eq`)
 while keeping the evaluation at the points. -/
 theorem incidenceSign_congr
     {D' : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
@@ -741,10 +758,10 @@ theorem incidenceSign_congr
     LinearMap.detLineCongrOfEq_eq_detLineCongr]
   exact Module.Ray.complexAugmentationSign_map_detLineCongr _ _ _ (fun _ ↦ rfl) _
 
-/-- **A complex-linear operator has incidence sign `1`.** If `D` commutes with multiplication by
-`i` and the incidence operator at the points is bijective, the incidence sign is `1`: the
-canonical orientation of `D_p` is its complex orientation
-(`TauCeti.IsRealCauchyRiemannOperator.canonicalDetLineOrientation_of_isComplexLinearOperator`),
+/-- *A complex-linear operator has incidence sign $`1`.* If {lean}`D` commutes with multiplication
+by $`i` and the incidence operator at the points is bijective, the incidence sign is $`1`: the
+canonical orientation of $`D_p` is its complex orientation
+({name}`TauCeti.IsRealCauchyRiemannOperator.canonicalDetLineOrientation_of_isComplexLinearOperator`),
 which the incidence orientation map carries to the complex orientation of the fibres. -/
 theorem incidenceSign_of_isComplexLinearOperator (hDc : IsComplexLinearOperator F D)
     (hp : 1 < p) (hp_top : p ≠ ⊤)
@@ -767,10 +784,11 @@ variable {L : ℝ → (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) 
   (hL : ∀ t, IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) (L t))
   (hLs : ∀ t, ContMDiffCovariantDerivativeOn F ∞ (L t) univ) {a b : ℝ}
 
-/-- **The incidence sign is constant along nondegenerate families.** Let `L t` be smooth real
-Cauchy–Riemann operators on `V` whose realizations `W^{1,p} → Lᵖ`, `1 < p < ∞`, depend
-continuously on `t` between `a` and `b`, and whose incidence operators at the points `x` are
-bijective for every such `t`. Then `L a` and `L b` have the same incidence sign at `x`. -/
+/-- *The incidence sign is constant along nondegenerate families.* Let $`L_t` be smooth real
+Cauchy–Riemann operators on {lean}`V` whose realizations $`W^{1,p} \to L^p`, $`1 < p < \infty`,
+depend continuously on $`t` between {lean}`a` and {lean}`b`, and whose incidence operators at the
+points {lean}`x` are bijective for every such $`t`. Then {lean}`L a` and {lean}`L b` have the same
+incidence sign at {lean}`x`. -/
 theorem incidenceSign_eq_of_forall_bijective
     (hcont : ContinuousOn (fun t ↦ (hL t).sobolevL A (hLs t) volume p) (uIcc a b))
     (hp : 1 < p) (hp_top : p ≠ ⊤)
@@ -787,10 +805,11 @@ theorem incidenceSign_eq_of_forall_bijective
   exact (complexAugmentationSign_detLineOrientationTransport hcont _
     (fun t ht ↦ (prod_evalL_bijective_iff A (hL t) (hLs t) hc x).2 (hb t ht)) _).symm
 
-/-- **The incidence sign along a nondegenerate family from a complex-linear operator is `1`.**
-Under the hypotheses of `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`,
-if `L a` commutes with multiplication by `i`, the incidence sign of `L b` is `1`. The case `a = b`
-is `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator`. -/
+/-- *The incidence sign along a nondegenerate family from a complex-linear operator is $`1`.* Under
+the hypotheses of {name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`,
+if {lean}`L a` commutes with multiplication by $`i`, the incidence sign of {lean}`L b` is $`1`. The
+case $`a = b` is
+{name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_of_isComplexLinearOperator`. -/
 theorem incidenceSign_of_isComplexLinearOperator_of_forall_bijective
     (hLc : IsComplexLinearOperator F (L a))
     (hcont : ContinuousOn (fun t ↦ (hL t).sobolevL A (hLs t) volume p) (uIcc a b))
@@ -802,14 +821,15 @@ theorem incidenceSign_of_isComplexLinearOperator_of_forall_bijective
   exact (hL a).incidenceSign_of_isComplexLinearOperator A (hLs a) hLc hp hp_top hc
     (hb a left_mem_uIcc)
 
-/-- **The incidence sign across a regular crossing.** Let `L t` be smooth real Cauchy–Riemann
-operators on `V` whose realizations `D_t : W^{1,p} → Lᵖ`, `1 < p < ∞`, depend continuously on `t`
-between `a < t₀ < b` and have derivative `D'` at `t₀`. Suppose that the incidence operators at the
-points `x` are bijective for every `t ≠ t₀` between `a` and `b`, and that they cross regularly at
-`t₀`: the map `v ↦ [(D' v, 0)]` from the kernel of the incidence operator of `L t₀` to its cokernel
-is bijective. Then the incidence signs of `L b` and `L a` differ by `(-1) ^ k`, where `k` is the
-dimension of that kernel. In particular a crossing with a one-dimensional kernel reverses the
-incidence sign. -/
+/-- *The incidence sign across a regular crossing.* Let $`L_t` be smooth real Cauchy–Riemann
+operators on {lean}`V` whose realizations $`D_t : W^{1,p} \to L^p`, $`1 < p < \infty`, depend
+continuously on $`t` between $`a < t_0 < b` and have derivative {lean}`D'` at {lean}`t₀`. Suppose
+that the incidence operators at the points {lean}`x` are bijective for every $`t \ne t_0` between
+{lean}`a` and {lean}`b`, and that they cross regularly at {lean}`t₀`: the map
+$`v \mapsto [(D' v, 0)]` from the kernel of the incidence operator of {lean}`L t₀` to its cokernel
+is bijective. Then the incidence signs of {lean}`L b` and {lean}`L a` differ by $`(-1)^k`, where
+$`k` is the dimension of that kernel. In particular a crossing with a one-dimensional kernel
+reverses the incidence sign. -/
 theorem incidenceSign_eq_neg_one_pow_mul_of_crossing {t₀ : ℝ} (hat : a < t₀) (htb : t₀ < b)
     (hcont : ContinuousOn (fun t ↦ (hL t).sobolevL A (hLs t) volume p) (uIcc a b))
     {D' : SobolevSection A volume p 1 →L[ℝ] zeroOneSobolevSections A volume p 0}
@@ -840,12 +860,14 @@ theorem incidenceSign_eq_neg_one_pow_mul_of_crossing {t₀ : ℝ} (hat : a < t�
 
 end Family
 
-/-- **The incidence sign along a segment of operators.** If the incidence operators of every
-operator `D_p + t (D'_p - D_p)`, `0 ≤ t ≤ 1`, of the segment between the realizations of two smooth
-real Cauchy–Riemann operators `D` and `D'` are bijective, then `D` and `D'` have the same incidence
-sign at `x`, `1 < p < ∞`. The segment is the realization of the operators `(1 - t) D + t D'`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL_eq_add_smul_sub`), to which
-`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective` applies. -/
+/-- *The incidence sign along a segment of operators.* If the incidence operators of every operator
+$`D_p + t (D'_p - D_p)`, $`0 \le t \le 1`, of the segment between the realizations of two smooth
+real Cauchy–Riemann operators {lean}`D` and {lean}`D'` are bijective, then {lean}`D` and {lean}`D'`
+have the same incidence sign at {lean}`x`, $`1 < p < \infty`. The segment is the realization of the
+operators $`(1 - t) D + t D'`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_eq_add_smul_sub`), to which
+{name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective` applies.
+-/
 theorem incidenceSign_eq_of_forall_bijective_add_smul_sub
     {D' : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hD' : IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) D')
@@ -886,12 +908,13 @@ theorem incidenceSign_eq_of_forall_bijective_add_smul_sub
   exact h₁.trans
     ((incidenceSign_eq_of_forall_bijective A hL hLs hcont hp hp_top hc x hbt).symm.trans h₀.symm)
 
-/-- **A nonzero incidence sign is locally constant in the operator.** If the incidence operator of
-`D` at the points `x` is bijective, there is `ε > 0` such that every smooth real Cauchy–Riemann
-operator `D'` on `V` whose zeroth-order terms in the charts of the atlas
-(`TauCeti.FiniteBundleAtlas.chartZeroOrder`) are within `ε` of those of `D` has the same incidence
-sign at `x`, `1 < p < ∞`. So the operators along which a curve through the points is counted with a
-nonzero sign form an open set, on which the sign is locally constant. -/
+/-- *A nonzero incidence sign is locally constant in the operator.* If the incidence operator of
+{lean}`D` at the points {lean}`x` is bijective, there is $`\varepsilon > 0` such that every smooth
+real Cauchy–Riemann operator $`D'` on {lean}`V` whose zeroth-order terms in the charts of the atlas
+({name}`TauCeti.FiniteBundleAtlas.chartZeroOrder`) are within $`\varepsilon` of those of {lean}`D`
+has the same incidence sign at {lean}`x`, $`1 < p < \infty`. So the operators along which a curve
+through the points is counted with a nonzero sign form an open set, on which the sign is locally
+constant. -/
 theorem exists_pos_forall_incidenceSign_eq (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} [Finite ι]
     (x : ι → M) (h : hD.incidenceSign A hDs hp hp_top hc x ≠ 0) :
@@ -942,12 +965,13 @@ variable [ContMDiffVectorBundle ∞ G W 𝓘(ℝ, ℂ)] {Φ : ∀ x, V x ≃L[�
       ((Φ x).restrictScalars' ℝ : V x →L[ℝ] W x))
 
 include hΦ in
-/-- **The incidence sign is invariant under bundle isomorphisms.** Let `Φ : V ≃ W` be a smooth
-complex bundle isomorphism and `σ ↦ Φ ∘ D (Φ⁻¹ σ)` the transport of `D` along it
-(`TauCeti.sectionTransport`), realized on any finite bundle atlas `B` of `W`, `1 < p < ∞`. Then
-the incidence signs of `D` and of its transport at any points agree. So the sign with which a
-curve through the points is counted does not depend on the bundle on which its normal operator is
-read: a trivialization, or another model of the normal bundle, gives the same sign. -/
+/-- *The incidence sign is invariant under bundle isomorphisms.* Let $`\Phi : V \simeq W` be a
+smooth complex bundle isomorphism and $`\sigma \mapsto \Phi \circ D(\Phi^{-1} \sigma)` the transport
+of {lean}`D` along it ({name}`TauCeti.sectionTransport`), realized on any finite bundle atlas
+{lean}`B` of {lean}`W`, $`1 < p < \infty`. Then the incidence signs of {lean}`D` and of its
+transport at any points agree. So the sign with which a curve through the points is counted does not
+depend on the bundle on which its normal operator is read: a trivialization, or another model of the
+normal bundle, gives the same sign. -/
 theorem incidenceSign_sectionTransport (B : FiniteBundleAtlas ℂ M G W) (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     (hcB : SobolevSection.HasContinuousRepresentatives B volume p 1) {ι : Type*} [Finite ι]
@@ -1007,17 +1031,19 @@ variable [ContMDiffVectorBundle ∞ F₂ V₂ 𝓘(ℝ, ℂ)] (A₂ : FiniteBund
   (hD₂ : IsRealCauchyRiemannOperator F₂ (ofComplexManifold ℂ M₂) D₂)
   (hD₂s : ContMDiffCovariantDerivativeOn F₂ ∞ D₂ univ)
 
-/-- **Incidence signs multiply over direct sums.** Let `D` and `D₂` be smooth real
-Cauchy–Riemann operators on complex vector bundles over closed Riemann surfaces `M` and `M₂`, with
-points `x` on `M` and `x₂` on `M₂`, `1 < p < ∞`. Consider the direct sum of their realizations
-`D_p ⊕ D₂_p : W^{1,p}(M, V) × W^{1,p}(M₂, V₂) → Lᵖ × Lᵖ`, which stands in for the operator of the
-disjoint union of the two pieces of data, augmented by the direct sum of the evaluations at `x`
-and at `x₂`. The complex sign of its canonical orientation, built from the direct sum of the
-realizations of the complex-linear parts, relative to that evaluation, is the product of the
-incidence signs of `D` at `x` and of `D₂` at `x₂`. If the normal operator of a configuration of
-two disjoint embedded pseudoholomorphic curves through points is identified with the direct sum
-of the normal operators of the two curves, this splits the sign of the configuration as the
-product of the signs of the two curves; that identification is not made here. -/
+/-- *Incidence signs multiply over direct sums.* Let {lean}`D` and {lean}`D₂` be smooth real
+Cauchy–Riemann operators on complex vector bundles over closed Riemann surfaces {lean}`M` and
+{lean}`M₂`, with points {lean}`x` on {lean}`M` and {lean}`x₂` on {lean}`M₂`, $`1 < p < \infty`.
+Consider the direct sum of their realizations
+$`D_p \oplus {D_2}_p : W^{1,p}(M, V) \times W^{1,p}(M_2, V_2) \to L^p \times L^p`, which stands in
+for the operator of the disjoint union of the two pieces of data, augmented by the direct sum of the
+evaluations at {lean}`x` and at {lean}`x₂`. The complex sign of its canonical orientation, built
+from the direct sum of the realizations of the complex-linear parts, relative to that evaluation, is
+the product of the incidence signs of {lean}`D` at {lean}`x` and of {lean}`D₂` at {lean}`x₂`. If the
+normal operator of a configuration of two disjoint embedded pseudoholomorphic curves through points
+is identified with the direct sum of the normal operators of the two curves, this splits the sign of
+the configuration as the product of the signs of the two curves; that identification is not made
+here. -/
 theorem complexAugmentationSign_canonicalDetLineOrientation_prodMap (hp : 1 < p)
     (hp_top : p ≠ ⊤) (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     (hc₂ : SobolevSection.HasContinuousRepresentatives A₂ volume p 1) {ι ι₂ : Type*} [Finite ι]
@@ -1069,22 +1095,23 @@ variable [∀ j, ContMDiffVectorBundle ∞ (F j) (V j) 𝓘(ℝ, ℂ)]
   (hD : ∀ j, IsRealCauchyRiemannOperator (F j) (ofComplexManifold ℂ (M j)) (D j))
   (hDs : ∀ j, ContMDiffCovariantDerivativeOn (F j) ∞ (D j) univ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The additive group of `Lᵖ(M j, Λ^{0,1} ⊗ V j)`, the instance `Submodule.addCommGroup`,
-declared for each `j` so that the direct sums below find the family
-`∀ j, AddCommGroup (zeroOneSobolevSections (A j) volume p 0)` directly: searched for through
-`Submodule.addCommGroup` under the binder `j`, that family exceeds the default instance budget. -/
+/-- The additive group of $`L^p(M j, \Lambda^{0,1} \otimes V j)`, the instance
+{name}`Submodule.addCommGroup`, declared for each {lean}`j` so that the direct sums below find the
+family {lean}`∀ j, AddCommGroup (zeroOneSobolevSections (A j) volume p 0)` directly: searched for
+through {name}`Submodule.addCommGroup` under the binder {lean}`j`, that family exceeds the default
+instance budget. -/
 local instance instAddCommGroupZeroOneSobolevSectionsPi (j : κ) :
     AddCommGroup (zeroOneSobolevSections (A j) volume p 0) :=
   inferInstance
 
-/-- **Incidence signs multiply over finite direct sums.** Let `D j` be a finite family of smooth
-real Cauchy–Riemann operators on complex vector bundles `V j` over closed Riemann surfaces `M j`,
-each with finitely many points `x j` on `M j`, `1 < p < ∞`. Consider the direct sum of their
-realizations `⨁ⱼ D_p j : Πⱼ W^{1,p}(M j, V j) → Πⱼ Lᵖ`, which stands in for the operator of the
-disjoint union of the pieces of data, augmented by the evaluation at all the points. The complex
-sign of its canonical orientation, built from the direct sum of the realizations of the
-complex-linear parts, relative to that evaluation, is the product of the incidence signs of the
-`D j` at the `x j`. For the empty family both sides are `1`. If the normal operator of a
+/-- *Incidence signs multiply over finite direct sums.* Let $`D_j` be a finite family of smooth real
+Cauchy–Riemann operators on complex vector bundles $`V_j` over closed Riemann surfaces $`M_j`, each
+with finitely many points $`x_j` on $`M_j`, $`1 < p < \infty`. Consider the direct sum of their
+realizations $`\bigoplus_j D_{p,j} : \prod_j W^{1,p}(M_j, V_j) \to \prod_j L^p`, which stands in for
+the operator of the disjoint union of the pieces of data, augmented by the evaluation at all the
+points. The complex sign of its canonical orientation, built from the direct sum of the realizations
+of the complex-linear parts, relative to that evaluation, is the product of the incidence signs of
+the $`D_j` at the $`x_j`. For the empty family both sides are $`1`. If the normal operator of a
 configuration of disjoint embedded pseudoholomorphic curves through points is identified with the
 direct sum of the normal operators of its components, this splits the sign of the configuration as
 the product of the signs of its components; that identification is not made here. -/
@@ -1134,10 +1161,10 @@ variable [CompactSpace M] [ConnectedSpace M] {d : ℤ}
     (complexEulerClass ℂ L (r := 0) (finrank_self ℂ))).down = d)
 
 include hd in
-/-- On a compact connected Riemann surface, the incidence operator of a smooth real
-Cauchy–Riemann operator on a complex line bundle `L` of degree `d = c₁(L)[M]`, at more than `d`
-distinct points, is injective: a smooth solution of `D ξ = 0` vanishing at more than `d` points is
-zero. -/
+/-- On a compact connected Riemann surface, the incidence operator of a smooth real Cauchy–Riemann
+operator on a complex line bundle {lean}`L` of degree $`d = c_1(L)[M]`, at more than {lean}`d`
+distinct points, is injective: a smooth solution of $`D \xi = 0` vanishing at more than {lean}`d`
+points is zero. -/
 theorem sobolevLIncidence_injective (hp : 1 < p)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1) {ι : Type*} {x : ι → M}
     (hx : Injective x) (hlt : d < Nat.card ι) :
@@ -1146,11 +1173,11 @@ theorem sobolevLIncidence_injective (hp : 1 < p)
     (kerSobolevLEval_injective A hD hDs hp hx (by rwa [hd]))
 
 include hd in
-/-- **Automatic regularity of point constraints.** On a compact connected Riemann surface, let `D`
-be a smooth real Cauchy–Riemann operator on a complex line bundle `L` of degree
-`d = c₁(L)[M]`, whose realization `W^{1,p}(M, L) → Lᵖ(M, Λ^{0,1} ⊗ L)`, `1 < p < ∞`, has
-index at least `2 (d + 1)`. Then the incidence operator at at most `d + 1` distinct points is
-onto. -/
+/-- *Automatic regularity of point constraints.* On a compact connected Riemann surface, let
+{lean}`D` be a smooth real Cauchy–Riemann operator on a complex line bundle {lean}`L` of degree
+$`d = c_1(L)[M]`, whose realization $`W^{1,p}(M, L) \to L^p(M, \Lambda^{0,1} \otimes L)`,
+$`1 < p < \infty`, has index at least $`2 (d + 1)`. Then the incidence operator at at most $`d + 1`
+distinct points is onto. -/
 theorem sobolevLIncidence_surjective_of_le_index (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     {ι : Type*} [Finite ι] {x : ι → M} (hx : Injective x) (hcard : Nat.card ι ≤ d + 1)
@@ -1161,10 +1188,10 @@ theorem sobolevLIncidence_surjective_of_le_index (hp : 1 < p) (hp_top : p ≠ �
       kerSobolevLEval_surjective_of_le_index A hD hDs hd hp hx hcard hind⟩
 
 include hd in
-/-- **Each point constraint removes two real dimensions.** Under the hypotheses of
-`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_of_le_index`, the kernel of the
-incidence operator at `k ≤ d + 1` distinct points, the space of smooth solutions of `D ξ = 0`
-vanishing at the points, has real dimension `2 (d + 1 - k)`. -/
+/-- *Each point constraint removes two real dimensions.* Under the hypotheses of
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_of_le_index`, the kernel of
+the incidence operator at $`k \le d + 1` distinct points, the space of smooth solutions of
+$`D \xi = 0` vanishing at the points, has real dimension $`2 (d + 1 - k)`. -/
 theorem finrank_ker_sobolevLIncidence_eq_of_le_index (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     {ι : Type*} [Finite ι] {x : ι → M} (hx : Injective x) (hcard : Nat.card ι ≤ d + 1)
@@ -1181,9 +1208,9 @@ theorem finrank_ker_sobolevLIncidence_eq_of_le_index (hp : 1 < p) (hp_top : p �
   omega
 
 include hd in
-/-- **The incidence operator at `d + 1` points is an isomorphism.** Under the hypotheses of
-`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_of_le_index`, the incidence
-operator at exactly `d + 1` distinct points is bijective. -/
+/-- *The incidence operator at $`d + 1` points is an isomorphism.* Under the hypotheses of
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevLIncidence_surjective_of_le_index`, the incidence
+operator at exactly $`d + 1` distinct points is bijective. -/
 theorem sobolevLIncidence_bijective_of_le_index (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)
     {ι : Type*} [Finite ι] {x : ι → M} (hx : Injective x) (hcard : Nat.card ι = d + 1)
@@ -1193,12 +1220,13 @@ theorem sobolevLIncidence_bijective_of_le_index (hp : 1 < p) (hp_top : p ≠ ⊤
     sobolevLIncidence_surjective_of_le_index A hD hDs hd hp hp_top hc hx hcard.le hind⟩
 
 include hd in
-/-- **The incidence sign of a complex-linear operator on a line bundle.** On a compact connected
-Riemann surface, let `D` be a smooth real Cauchy–Riemann operator on a complex line bundle `L` of
-degree `d = c₁(L)[M]`, commuting with multiplication by `i`, whose realization has index at least
-`2 (d + 1)`. Then at `d + 1` distinct points the incidence sign is `1`. For a line of the complex
-projective plane through two points, whose normal bundle has degree `1`, this gives
-`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`. -/
+/-- *The incidence sign of a complex-linear operator on a line bundle.* On a compact connected
+Riemann surface, let {lean}`D` be a smooth real Cauchy–Riemann operator on a complex line bundle
+{lean}`L` of degree $`d = c_1(L)[M]`, commuting with multiplication by $`i`, whose realization has
+index at least $`2 (d + 1)`. Then at $`d + 1` distinct points the incidence sign is $`1`. For a line
+of the complex projective plane through two points, whose normal bundle has degree $`1`, this gives
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.ProjectiveLine")}`TauCeti.ComplexProjectiveSpace.normalIncidenceSign_lineEmbedding_eq_one`.
+-/
 theorem incidenceSign_of_isComplexLinearOperator_of_le_index (hDc : IsComplexLinearOperator ℂ D)
     (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hc : SobolevSection.HasContinuousRepresentatives A volume p 1)

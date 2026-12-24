@@ -13,65 +13,71 @@ import TauCeti.Geometry.Manifold.VectorBundle.Holder.Atlas
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Concentration
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The critical Sobolev embedding of sections into `Cˡ` sections
+# The critical Sobolev embedding of sections into $`C^l` sections
 
-Let `M` be a compact smooth manifold without boundary, given by a finite bundle atlas `A` of a
-manifold modelled on a real inner product space `E` of finite dimension `n`, and let `V → M` be a
-smooth real vector bundle with finite-dimensional model fibre `F`. In the critical case `p = 1`,
-`k = n + l` of the Sobolev embedding, every element of `W^{n+l,1}(V)` has a continuous
-representative whose chart expressions are `Cˡ`
-(`TauCeti.SobolevSection.contDiffOn_coord_toSection_of_finrank_le`). This file turns this into a
-bounded operator into `Cˡ` sections, and shows that it is compact above the critical order but not
-at it (Adams–Fournier, Theorem 4.12, Part I, Case A, and Theorem 6.3).
+Let $`M` be a compact smooth manifold without boundary, given by a finite bundle atlas $`A` of a
+manifold modelled on a real inner product space $`E` of finite dimension $`n`, and let $`V \to M` be
+a smooth real vector bundle with finite-dimensional model fibre $`F`. In the critical case $`p = 1`,
+$`k = n + l` of the Sobolev embedding, every element of $`W^{n+l,1}(V)` has a continuous
+representative whose chart expressions are $`C^l`
+({name}`TauCeti.SobolevSection.contDiffOn_coord_toSection_of_finrank_le`). This file turns this into
+a bounded operator into $`C^l` sections, and shows that it is compact above the critical order but
+not at it (Adams–Fournier, Theorem 4.12, Part I, Case A, and Theorem 6.3).
 
-The space of `Cˡ` sections is the Hölder space `C^{l,0}(V)` of `TauCeti.HolderSection B l 0`, for
-any finite bundle atlas `B`: its elements are the sections whose readings in the charts of `B` have
-bounded derivatives through order `l` on the chart images, and its norm, the sum of the supremum
-norms of these derivatives and of the oscillation of the `l`-th one, is equivalent to the `Cˡ`
-norm, since the oscillation is at most twice the supremum norm.
+The space of $`C^l` sections is the Hölder space $`C^{l,0}(V)` of {name}`TauCeti.HolderSection`
+applied to $`B`, $`l` and $`0`, for any finite bundle atlas $`B`: its elements are the sections
+whose readings in the charts of $`B` have bounded derivatives through order $`l` on the chart
+images, and its norm, the sum of the supremum norms of these derivatives and of the oscillation of
+the $`l`-th one, is equivalent to the $`C^l` norm, since the oscillation is at most twice the
+supremum norm.
 
-* **Boundedness.** If `n ≤ k`, the continuous representative of every element of `W^{k+l,1}(V)` is
-  of class `C^{l,0}` in the charts of every finite bundle atlas `B`
-  (`TauCeti.SobolevSection.memHolderSection_toSection_of_finrank_le`). With
-  `TauCeti.SobolevSection.toHolderSectionL` this is a bounded operator
-  `W^{k+l,1}(V) → C^{l,0}(V)`; for `l = 0` it is the critical embedding `W^{n,1}(V) → C⁰(V)`.
-* **Compactness above the critical order.** If `n + l < k`, the operator
-  `W^{k,1}(V) → C^{l,0}(V)` is compact
-  (`TauCeti.SobolevSection.isCompactOperator_toHolderSectionL_of_finrank_add_lt`): it factors
-  through the compact Rellich inclusion `W^{k,1}(V) → W^{n+l,1}(V)`
-  (`TauCeti.SobolevSection.isCompactOperator_lowerOrdersL`) followed by the bounded critical
-  operator of order `n + l`.
-* **Failure of compactness at the critical order.** The operator `W^{n+l,1}(V) → C^{l,0}(V)` is not
+* *Boundedness.* If $`n \le k`, the continuous representative of every element of $`W^{k+l,1}(V)` is
+  of class $`C^{l,0}` in the charts of every finite bundle atlas $`B`
+  ({forward}`TauCeti.SobolevSection.memHolderSection_toSection_of_finrank_le`). With
+  {name}`TauCeti.SobolevSection.toHolderSectionL` this is a bounded operator
+  $`W^{k+l,1}(V) \to C^{l,0}(V)`; for $`l = 0` it is the critical embedding
+  $`W^{n,1}(V) \to C^0(V)`.
+* *Compactness above the critical order.* If $`n + l < k`, the operator $`W^{k,1}(V) \to C^{l,0}(V)`
+  is compact
+  ({forward}`TauCeti.SobolevSection.isCompactOperator_toHolderSectionL_of_finrank_add_lt`): it
+  factors through the compact Rellich inclusion $`W^{k,1}(V) \to W^{n+l,1}(V)`
+  ({name}`TauCeti.SobolevSection.isCompactOperator_lowerOrdersL`) followed by the bounded critical
+  operator of order $`n + l`.
+* *Failure of compactness at the critical order.* The operator $`W^{n+l,1}(V) \to C^{l,0}(V)` is not
   compact for a nonempty manifold of positive dimension and a nonzero fibre, assuming extension by
-  zero from one chart at order `n + l`
-  (`TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL_of_hasExtensionByZero`). This
-  holds for smooth bundles over compact Hausdorff manifolds in every dimension
-  (`TauCeti.SobolevSection.hasExtensionByZero`), so the operator is never compact there
-  (`TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL`). The concentrating bumps of
-  `TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`
-  form a bounded sequence in `W^{n+l,1}(V)` whose chart readings have pairwise uniformly separated
-  `l`-th derivatives, and the `C^{l,0}` norm in the charts of `A` controls these derivatives; the
-  norms of two atlases are equivalent (`TauCeti.HolderSection.atlasEquiv`).
+  zero from one chart at order $`n + l`
+  ({forward}`TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL_of_hasExtensionByZero`).
+  This holds for smooth bundles over compact Hausdorff manifolds in every dimension
+  ({name}`TauCeti.SobolevSection.hasExtensionByZero`), so the operator is never compact there
+  ({forward}`TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL`). The concentrating
+  bumps of
+  {name}`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`
+  form a bounded sequence in $`W^{n+l,1}(V)` whose chart readings have pairwise uniformly separated
+  $`l`-th derivatives, and the $`C^{l,0}` norm in the charts of $`A` controls these derivatives; the
+  norms of two atlases are equivalent ({name}`TauCeti.HolderSection.atlasEquiv`).
 
 ## Main results
 
-* `TauCeti.SobolevSection.memHolderSection_toSection_of_finrank_le`: continuous representatives
-  in `W^{k+l,1}(V)`, `n ≤ k`, are of class `C^{l,0}`.
-* `TauCeti.SobolevSection.isCompactOperator_toHolderSectionL_of_finrank_add_lt`: the operator
-  `W^{k,1}(V) → C^{l,0}(V)` is compact for `n + l < k`.
-* `TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL_of_hasExtensionByZero` and
-  `TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL`: the critical
-  operator `W^{n+l,1}(V) → C^{l,0}(V)` is not compact, under extension by zero and over every
+* {forward}`TauCeti.SobolevSection.memHolderSection_toSection_of_finrank_le`: continuous
+  representatives in $`W^{k+l,1}(V)`, $`n \le k`, are of class $`C^{l,0}`.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_toHolderSectionL_of_finrank_add_lt`: the
+  operator $`W^{k,1}(V) \to C^{l,0}(V)` is compact for $`n + l < k`.
+* {forward}`TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL_of_hasExtensionByZero` and
+  {forward}`TauCeti.SobolevSection.not_isCompactOperator_toHolderSectionL`: the critical
+  operator $`W^{n+l,1}(V) \to C^{l,0}(V)` is not compact, under extension by zero and over every
   compact Hausdorff base of positive dimension.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003),
-  Theorem 4.12, Part I, Case A (the critical embedding `W^{m,1} → C_B` for `m = n`), and
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003),
+  Theorem 4.12, Part I, Case A (the critical embedding $`W^{m,1} \to C_B` for $`m = n`), and
   Theorem 6.3 together with the remarks following it (compactness requires a strict margin).
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Theorem 2.21
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Theorem 2.21
   (the Sobolev embeddings on compact manifolds).
 -/
 
@@ -95,19 +101,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace SobolevSection
 
-/-- **The critical Sobolev embedding into `Cˡ` sections.** If `M` has dimension `n ≤ k`, the
-continuous representative of every element of `W^{k+l,1}(V)` is of class `C^{l,0}` in the charts of
-every finite bundle atlas `B`: its readings and their derivatives through order `l` are bounded on
-the chart images. With `TauCeti.SobolevSection.toHolderSectionL` this is a bounded operator
-`W^{k+l,1}(V) → C^{l,0}(V)`. -/
+/-- *The critical Sobolev embedding into $`C^l` sections.* If {lean}`M` has dimension $`n \le k`,
+the continuous representative of every element of $`W^{k+l,1}(V)` is of class $`C^{l,0}` in the
+charts of every finite bundle atlas {lean}`B`: its readings and their derivatives through order
+{lean}`l` are bounded on the chart images. With {name}`TauCeti.SobolevSection.toHolderSectionL` this
+is a bounded operator $`W^{k+l,1}(V) \to C^{l,0}(V)`. -/
 theorem memHolderSection_toSection_of_finrank_le (hk : finrank ℝ E ≤ k) (l : ℕ)
     (w : SobolevSection A volume 1 (k + l)) : B.MemHolderSection l 0 (toSection w) :=
   A.memHolderSection_of_forall_contDiffOn (n := ∞) B (mod_cast le_top)
     (contDiffOn_coord_toSection_of_finrank_le hk l w)
 
-/-- **Compactness of the Sobolev embedding into `Cˡ` sections above the critical order.** On a
-compact manifold without boundary of dimension `n`, given by a finite bundle atlas of a Hausdorff
-manifold, if `n + l < k`, then the operator `W^{k,1}(V) → C^{l,0}(V)` taking continuous
+/-- *Compactness of the Sobolev embedding into $`C^l` sections above the critical order.* On a
+compact manifold without boundary of dimension $`n`, given by a finite bundle atlas of a Hausdorff
+manifold, if $`n + l < k`, then the operator $`W^{k,1}(V) \to C^{l,0}(V)` taking continuous
 representatives is compact. -/
 theorem isCompactOperator_toHolderSectionL_of_finrank_add_lt [T2Space M]
     (hk : finrank ℝ E + l < k) (h : HasContinuousRepresentatives A volume 1 k)
@@ -128,10 +134,10 @@ theorem isCompactOperator_toHolderSectionL_of_finrank_add_lt [T2Space M]
 
 variable [Nonempty M] [Nontrivial E] [Nontrivial F]
 
-/-- **The critical Sobolev embedding into `Cˡ` sections is not compact.** Let `M` be nonempty of
-dimension `n ≥ 1`, let `V` have a nonzero model fibre, and assume extension by zero from one chart
-of `A` at order `n + l`. Then the operator `W^{n+l,1}(V) → C^{l,0}(V)` taking continuous
-representatives is not compact. -/
+/-- *The critical Sobolev embedding into $`C^l` sections is not compact.* Let {lean}`M` be nonempty
+of dimension $`n \ge 1`, let {lean}`V` have a nonzero model fibre, and assume extension by zero from
+one chart of {lean}`A` at order $`n + l`. Then the operator $`W^{n+l,1}(V) \to C^{l,0}(V)` taking
+continuous representatives is not compact. -/
 theorem not_isCompactOperator_toHolderSectionL_of_hasExtensionByZero
     (hext : HasExtensionByZero A volume 1 (finrank ℝ E + l))
     (h : HasContinuousRepresentatives A volume 1 (finrank ℝ E + l))
@@ -175,10 +181,10 @@ theorem not_isCompactOperator_toHolderSectionL_of_hasExtensionByZero
     exact HolderSection.norm_component_le (T (w j) - T (w j')) i
   exact (hle.trans (hbound.trans hnorm)).not_gt hlt
 
-/-- **The critical Sobolev embedding into `Cˡ` sections is not compact.** On a nonempty compact
-manifold without boundary of dimension `n ≥ 1`, given by a finite bundle atlas of a Hausdorff
-manifold, and for a nonzero model fibre, the operator `W^{n+l,1}(V) → C^{l,0}(V)` taking continuous
-representatives is not compact. -/
+/-- *The critical Sobolev embedding into $`C^l` sections is not compact.* On a nonempty compact
+manifold without boundary of dimension $`n \ge 1`, given by a finite bundle atlas of a Hausdorff
+manifold, and for a nonzero model fibre, the operator $`W^{n+l,1}(V) \to C^{l,0}(V)` taking
+continuous representatives is not compact. -/
 theorem not_isCompactOperator_toHolderSectionL [T2Space M]
     (h : HasContinuousRepresentatives A volume 1 (finrank ℝ E + l))
     (hs : ∀ w : SobolevSection A volume 1 (finrank ℝ E + l),
@@ -201,7 +207,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(
 
 namespace SobolevSection
 
-/-- **Check.** Over a compact surface the critical embedding `W^{2,1}(V) → C⁰(V)` is a bounded
+/-- *Check.* Over a compact surface the critical embedding `W^{2,1}(V) → C⁰(V)` is a bounded
 operator that is not compact, while `W^{3,1}(V) → C⁰(V)` is compact. -/
 example [T2Space M] : (∃ T : SobolevSection A volume 1 2 →L[ℝ] HolderSection B 0 0,
       ¬ IsCompactOperator T ∧ ∀ w, HolderSection.toSection (T w) = toSection w) ∧

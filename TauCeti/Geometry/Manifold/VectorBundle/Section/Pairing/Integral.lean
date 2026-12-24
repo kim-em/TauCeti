@@ -10,21 +10,25 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Geometry.Manifold.ContMDiffMap.FundamentalLemma
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of fibrewise pairings of sections
 
-Let `β x : E x × E' x → ℂ` be a fibrewise complex-bilinear pairing of complex vector bundles
-over a real manifold `M`. Let `μ` be a locally finite Borel measure positive on every nonempty
-open set. We assume the scalar pairings `x ↦ β x (u x) (w x)` are continuous for smooth test
-sections `u`. The sections `w` may have any regularity.
+Let $`\beta x : E x \times E' x \to \mathbb{C}` be a fibrewise complex-bilinear pairing of complex
+vector bundles over a real manifold $`M`. Let $`\mu` be a locally finite Borel measure positive on
+every nonempty open set. We assume the scalar pairings $`x \mapsto \beta(x)(u(x), w(x))` are
+continuous for smooth test sections $`u`. The sections $`w` may have any regularity.
 
-**The fundamental lemma for pairings.** If `β` is nondegenerate in its second argument, the
-integrals `∫ β u w dμ` over compactly supported smooth sections `u` determine `w`
-(`TauCeti.eq_of_forall_integral_pairing_eq`). In particular, if they all vanish, then `w = 0`
-(`TauCeti.eq_zero_of_forall_integral_pairing_eq_zero`). Testing with `u = g • s` determines
-`β s w` by the scalar fundamental lemma `TauCeti.eq_of_forall_integral_contMDiffMap_mul_eq`.
-Every vector in a fibre of `E` is the value of such a smooth section `s`.
+*The fundamental lemma for pairings.* If $`\beta` is nondegenerate in its second argument, the
+integrals $`\int \beta(u, w) \, d\mu` over compactly supported smooth sections $`u` determine $`w`
+({forward}`TauCeti.eq_of_forall_integral_pairing_eq`). In particular, if they all vanish, then
+$`w = 0` ({forward}`TauCeti.eq_zero_of_forall_integral_pairing_eq_zero`). Testing with
+$`u = g \cdot s` determines $`\beta s w` by the scalar fundamental lemma
+{name}`TauCeti.eq_of_forall_integral_contMDiffMap_mul_eq`. Every vector in a fibre of $`E` is the
+value of such a smooth section $`s`.
 -/
 
 public section
@@ -50,9 +54,9 @@ variable [FiniteDimensional ℝ EM] [IsManifold I ∞ M] [T2Space M] [SigmaCompa
   [μ.IsOpenPosMeasure] {n : ℕ∞ω}
   [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [VectorBundle ℂ V E] [ContMDiffVectorBundle ∞ V E I]
 
-/-- **The fundamental lemma for pairings.** Let `μ` be a locally finite Borel measure positive on
-every nonempty open set, and let `β` be nondegenerate in its second argument. Two sections with
-continuous pairings against smooth sections agree if their integrals against all compactly
+/-- *The fundamental lemma for pairings.* Let {lean}`μ` be a locally finite Borel measure positive
+on every nonempty open set, and let {lean}`β` be nondegenerate in its second argument. Two sections
+with continuous pairings against smooth sections agree if their integrals against all compactly
 supported smooth sections agree. -/
 theorem eq_of_forall_integral_pairing_eq (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ)
     {w₁ w₂ : Cₛ^n⟮I; V', E'⟯}
@@ -71,9 +75,10 @@ theorem eq_of_forall_integral_pairing_eq (β : ∀ x, E x →ₗ[ℂ] E' x →�
           hg s)
   simpa only [ContMDiffSection.evalLinearMap_apply, LinearMap.flip_apply] using congrFun heq x
 
-/-- Let `μ` be a locally finite Borel measure positive on every nonempty open set, and let `β` be
-nondegenerate in its second argument. A section whose pairings with smooth sections are continuous
-vanishes if all its pairings with compactly supported smooth sections have integral zero. -/
+/-- Let {lean}`μ` be a locally finite Borel measure positive on every nonempty open set, and let
+{lean}`β` be nondegenerate in its second argument. A section whose pairings with smooth sections are
+continuous vanishes if all its pairings with compactly supported smooth sections have integral zero.
+-/
 theorem eq_zero_of_forall_integral_pairing_eq_zero [∀ x, Module ℝ (E' x)] [VectorBundle ℝ V' E']
     (β : ∀ x, E x →ₗ[ℂ] E' x →ₗ[ℂ] ℂ) {w : Cₛ^n⟮I; V', E'⟯}
     (hβ : ∀ s : Cₛ^∞⟮I; V, E⟯, Continuous fun x ↦ β x (s x) (w x))

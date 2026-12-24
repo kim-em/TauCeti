@@ -12,55 +12,67 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
 
 import TauCeti.Algebra.Module.LinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a direct-sum bundle
 
-A section of the direct sum `E₁ ×ᵇ E₂` of two vector bundles is a pair of sections, one of each
-summand, and it is smooth exactly when both components are
-(`Bundle.contMDiffAt_section_prod_iff`). This file packages the two projections and the two
+A section of the direct sum $`E_1 \times^b E_2` of two vector bundles is a pair of sections, one of
+each summand, and it is smooth exactly when both components are
+({name}`Bundle.contMDiffAt_section_prod_iff`). This file packages the two projections and the two
 inclusions of sections,
 
-`fst, snd : Γ(E₁ ×ᵇ E₂) → Γ(E₁), Γ(E₂)` and `inl, inr : Γ(E₁), Γ(E₂) → Γ(E₁ ×ᵇ E₂)`,
+$`\operatorname{fst}, \operatorname{snd} : \Gamma(E_1 \times^b E_2) \to \Gamma(E_1), \Gamma(E_2)`
+and
+$`\operatorname{inl}, \operatorname{inr} : \Gamma(E_1), \Gamma(E_2) \to \Gamma(E_1 \times^b E_2)`,
 
-as linear maps (`ContMDiffSection.fstLinearMap`, `ContMDiffSection.sndLinearMap`,
-`ContMDiffSection.inlLinearMap`, `ContMDiffSection.inrLinearMap`). The bundles are vector bundles
-over a field `𝕜'` above the field `𝕜` of the base, such as complex bundles over a real manifold, and
-the maps are `𝕜'`-linear. They are induced by fibrewise linear bundle maps, so they commute with
-multiplication by `𝕜'`-valued functions (`ContMDiffSection.fstLinearMap_smul_function` and its
-analogues); for `𝕜' = 𝕜` they are differential operators of order `0`
-(`ContMDiffSection.fstLinearMap_mem_differentialOperators_zero` and its analogues). They
-satisfy the identities of the biproduct: `fst (inl s) = s`, `snd (inl s) = 0`, `fst (inr s) = 0`,
-`snd (inr s) = s` and `inl ∘ fst + inr ∘ snd = 1`. A section of `E₁ ×ᵇ E₂` is determined by its
-two components (`ContMDiffSection.prod_ext`), so the sections of `E₁ ×ᵇ E₂` are the pairs of
-sections of `E₁` and `E₂` (`ContMDiffSection.prodLinearEquiv`).
+as linear maps ({forward}`ContMDiffSection.fstLinearMap`, {forward}`ContMDiffSection.sndLinearMap`,
+{forward}`ContMDiffSection.inlLinearMap`, {forward}`ContMDiffSection.inrLinearMap`). The bundles are
+vector bundles over a field $`\mathbb{k}'` above the field $`\mathbb{k}` of the base, such as
+complex bundles over a real manifold, and the maps are $`\mathbb{k}'`-linear. They are induced by
+fibrewise linear bundle maps, so they commute with multiplication by $`\mathbb{k}'`-valued functions
+({forward}`ContMDiffSection.fstLinearMap_smul_function` and its analogues); for
+$`\mathbb{k}' = \mathbb{k}` they are differential operators of order $`0`
+({forward}`ContMDiffSection.fstLinearMap_mem_differentialOperators_zero` and its analogues). They
+satisfy the identities of the biproduct: $`\operatorname{fst}(\operatorname{inl}(s)) = s`,
+$`\operatorname{snd}(\operatorname{inl}(s)) = 0`, $`\operatorname{fst}(\operatorname{inr}(s)) = 0`,
+$`\operatorname{snd}(\operatorname{inr}(s)) = s` and
+$`\operatorname{inl} \circ \operatorname{fst} + \operatorname{inr} \circ \operatorname{snd} = 1`. A
+section of $`E_1 \times^b E_2` is determined by its two components
+({forward}`ContMDiffSection.prod_ext`), so the sections of $`E_1 \times^b E_2` are the pairs of
+sections of $`E_1` and $`E_2` ({forward}`ContMDiffSection.prodLinearEquiv`).
 
-An operator `P : Γ(E₁ ×ᵇ E₂) → Γ(F₁ ×ᵇ F₂)` between direct sums is therefore a `2 × 2` matrix of
-operators `Pᵢⱼ : Γ(Eⱼ) → Γ(Fᵢ)`. The operator with matrix `Pᵢⱼ` is
-`ContMDiffSection.blockLinearMap P₁₁ P₁₂ P₂₁ P₂₂`, sending `(s₁, s₂)` to
-`(P₁₁ s₁ + P₁₂ s₂, P₂₁ s₁ + P₂₂ s₂)`. Its entries are recovered by the projections and inclusions
-(`ContMDiffSection.fstLinearMap_comp_blockLinearMap_comp_inlLinearMap` and its analogues), and
-every operator is the block operator of its entries
-(`ContMDiffSection.blockLinearMap_entries`). Block operators add entrywise and compose by matrix
-multiplication (`ContMDiffSection.blockLinearMap_add`,
-`ContMDiffSection.blockLinearMap_comp_blockLinearMap`), and a diagonal block operator is the product
-of its diagonal entries (`ContMDiffSection.blockLinearMap_zero₁₂_zero₂₁_eq_prodMap`), so its index
-is the sum of the indices of its diagonal entries
-(`ContMDiffSection.index_blockLinearMap_zero₁₂_zero₂₁`). Operators of this form are the folded
-operators of index theory: the operator `[[0, P*], [P, 0]]` on `E₀ ⊕ E₁` built from an operator
-`P : Γ(E₀) → Γ(E₁)`, and the operator `d + d*` from the even to the odd terms of an elliptic
-complex with two even and two odd terms (longer complexes need iterated block decompositions).
+An operator $`P : \Gamma(E_1 \times^b E_2) \to \Gamma(F_1 \times^b F_2)` between direct sums is
+therefore a $`2 \times 2` matrix of operators $`P_{ij} : \Gamma(E_j) \to \Gamma(F_i)`. The operator
+with matrix $`P_{ij}` is
+{forward_lean}`ContMDiffSection.blockLinearMap P₁₁ P₁₂ P₂₁ P₂₂`, sending $`(s_1, s_2)` to
+$`(P_{11} s_1 + P_{12} s_2, P_{21} s_1 + P_{22} s_2)`. Its entries are recovered by the projections
+and inclusions ({forward}`ContMDiffSection.fstLinearMap_comp_blockLinearMap_comp_inlLinearMap` and
+its analogues), and every operator is the block operator of its entries
+({forward}`ContMDiffSection.blockLinearMap_entries`). Block operators add entrywise and compose by
+matrix multiplication ({forward}`ContMDiffSection.blockLinearMap_add`,
+{forward}`ContMDiffSection.blockLinearMap_comp_blockLinearMap`), and a diagonal block operator is
+the product of its diagonal entries
+({forward}`ContMDiffSection.blockLinearMap_zero₁₂_zero₂₁_eq_prodMap`), so its index is the sum of
+the indices of its diagonal entries
+({forward}`ContMDiffSection.index_blockLinearMap_zero₁₂_zero₂₁`). Operators of this form are the
+folded operators of index theory: the operator $`[[0, P^*], [P, 0]]` on $`E_0 \oplus E_1` built from
+an operator $`P : \Gamma(E_0) \to \Gamma(E_1)`, and the operator $`d + d^*` from the even to the odd
+terms of an elliptic complex with two even and two odd terms (longer complexes need iterated block
+decompositions).
 
 ## Main definitions
 
-* `ContMDiffSection.fstLinearMap`, `ContMDiffSection.sndLinearMap`: the components of a section of
-  a direct-sum bundle.
-* `ContMDiffSection.inlLinearMap`, `ContMDiffSection.inrLinearMap`: the sections `(s, 0)` and
-  `(0, s)`.
-* `ContMDiffSection.prodLinearEquiv`: the sections of `E₁ ×ᵇ E₂` as pairs of sections of `E₁` and
-  `E₂`.
-* `ContMDiffSection.blockLinearMap`: the operator between direct sums with a given matrix of
-  operators.
+* {forward}`ContMDiffSection.fstLinearMap`, {forward}`ContMDiffSection.sndLinearMap`: the components
+  of a section of a direct-sum bundle.
+* {forward}`ContMDiffSection.inlLinearMap`, {forward}`ContMDiffSection.inrLinearMap`: the sections
+  $`(s, 0)` and $`(0, s)`.
+* {forward}`ContMDiffSection.prodLinearEquiv`: the sections of $`E_1 \times^b E_2` as pairs of
+  sections of $`E_1` and $`E_2`.
+* {forward}`ContMDiffSection.blockLinearMap`: the operator between direct sums with a given matrix
+  of operators.
 -/
 
 public section
@@ -90,32 +102,32 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
 /-! ### Projections and inclusions -/
 
 variable (I F₁ F₂ E₁ E₂ n 𝕜') in
-/-- The first component `x ↦ (s x).1` of a section `s` of the direct-sum bundle `E₁ ×ᵇ E₂`, as a
-linear map. -/
+/-- The first component $`x \mapsto s(x)_1` of a section $`s` of the direct-sum bundle
+{lean}`E₁ ×ᵇ E₂`, as a linear map. -/
 def fstLinearMap : Cₛ^n⟮I; F₁ × F₂, E₁ ×ᵇ E₂⟯ →ₗ[𝕜'] Cₛ^n⟮I; F₁, E₁⟯ where
   toFun s := ⟨fun x ↦ (s x).1, Bundle.Prod.contMDiff_fst.comp s.contMDiff⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 variable (I F₁ F₂ E₁ E₂ n 𝕜') in
-/-- The second component `x ↦ (s x).2` of a section `s` of the direct-sum bundle `E₁ ×ᵇ E₂`, as a
-linear map. -/
+/-- The second component $`x \mapsto s(x)_2` of a section $`s` of the direct-sum bundle
+{lean}`E₁ ×ᵇ E₂`, as a linear map. -/
 def sndLinearMap : Cₛ^n⟮I; F₁ × F₂, E₁ ×ᵇ E₂⟯ →ₗ[𝕜'] Cₛ^n⟮I; F₂, E₂⟯ where
   toFun s := ⟨fun x ↦ (s x).2, Bundle.Prod.contMDiff_snd.comp s.contMDiff⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 variable (I F₁ F₂ E₁ E₂ n 𝕜') in
-/-- The section `x ↦ (s x, 0)` of the direct-sum bundle `E₁ ×ᵇ E₂`, for a section `s` of `E₁`, as
-a linear map. -/
+/-- The section $`x \mapsto (s x, 0)` of the direct-sum bundle {lean}`E₁ ×ᵇ E₂`, for a section $`s`
+of {lean}`E₁`, as a linear map. -/
 def inlLinearMap : Cₛ^n⟮I; F₁, E₁⟯ →ₗ[𝕜'] Cₛ^n⟮I; F₁ × F₂, E₁ ×ᵇ E₂⟯ where
   toFun s := ⟨fun x ↦ (s x, 0), Bundle.Prod.contMDiff_inl.comp s.contMDiff⟩
   map_add' s t := by ext x <;> simp
   map_smul' c s := by ext x <;> simp
 
 variable (I F₁ F₂ E₁ E₂ n 𝕜') in
-/-- The section `x ↦ (0, s x)` of the direct-sum bundle `E₁ ×ᵇ E₂`, for a section `s` of `E₂`, as
-a linear map. -/
+/-- The section $`x \mapsto (0, s x)` of the direct-sum bundle {lean}`E₁ ×ᵇ E₂`, for a section $`s`
+of {lean}`E₂`, as a linear map. -/
 def inrLinearMap : Cₛ^n⟮I; F₂, E₂⟯ →ₗ[𝕜'] Cₛ^n⟮I; F₁ × F₂, E₁ ×ᵇ E₂⟯ where
   toFun s := ⟨fun x ↦ (0, s x), Bundle.Prod.contMDiff_inr.comp s.contMDiff⟩
   map_add' s t := by ext x <;> simp
@@ -200,8 +212,9 @@ theorem inlLinearMap_comp_fstLinearMap_add_inrLinearMap_comp_sndLinearMap :
   ext s x <;> simp
 
 variable (I F₁ F₂ E₁ E₂ n 𝕜') in
-/-- The sections of the direct-sum bundle `E₁ ×ᵇ E₂` are the pairs of sections of `E₁` and `E₂`:
-the linear equivalence `s ↦ (fst s, snd s)`, with inverse `(s₁, s₂) ↦ inl s₁ + inr s₂`. -/
+/-- The sections of the direct-sum bundle {lean}`E₁ ×ᵇ E₂` are the pairs of sections of {lean}`E₁`
+and {lean}`E₂`: the linear equivalence $`s \mapsto (\operatorname{fst}(s), \operatorname{snd}(s))`,
+with inverse $`(s_1, s_2) \mapsto \operatorname{inl}(s_1) + \operatorname{inr}(s_2)`. -/
 def prodLinearEquiv : Cₛ^n⟮I; F₁ × F₂, E₁ ×ᵇ E₂⟯ ≃ₗ[𝕜'] Cₛ^n⟮I; F₁, E₁⟯ × Cₛ^n⟮I; F₂, E₂⟯ :=
   .ofLinearMap ((fstLinearMap 𝕜' I F₁ F₂ n E₁ E₂).prod (sndLinearMap 𝕜' I F₁ F₂ n E₁ E₂))
     ((inlLinearMap 𝕜' I F₁ F₂ n E₁ E₂).coprod (inrLinearMap 𝕜' I F₁ F₂ n E₁ E₂))
@@ -251,26 +264,26 @@ end SMulFunction
 
 /-! ### Operators of order zero -/
 
-/-- The projection `Γ(E₁ ×ᵇ E₂) → Γ(E₁)` is linear over the smooth functions: it is a differential
-operator of order `0`. -/
+/-- The projection $`\Gamma(E_1 \times^b E_2) \to \Gamma(E_1)` is linear over the smooth functions:
+it is a differential operator of order $`0`. -/
 theorem fstLinearMap_mem_differentialOperators_zero :
     fstLinearMap 𝕜 I F₁ F₂ n E₁ E₂ ∈ TauCeti.differentialOperators 𝕜 C^n⟮I, B; 𝕜⟯ _ _ 0 :=
   TauCeti.mem_differentialOperators_zero_iff.2 fun f s ↦ by ext x; simp
 
-/-- The projection `Γ(E₁ ×ᵇ E₂) → Γ(E₂)` is linear over the smooth functions: it is a differential
-operator of order `0`. -/
+/-- The projection $`\Gamma(E_1 \times^b E_2) \to \Gamma(E_2)` is linear over the smooth functions:
+it is a differential operator of order $`0`. -/
 theorem sndLinearMap_mem_differentialOperators_zero :
     sndLinearMap 𝕜 I F₁ F₂ n E₁ E₂ ∈ TauCeti.differentialOperators 𝕜 C^n⟮I, B; 𝕜⟯ _ _ 0 :=
   TauCeti.mem_differentialOperators_zero_iff.2 fun f s ↦ by ext x; simp
 
-/-- The inclusion `Γ(E₁) → Γ(E₁ ×ᵇ E₂)` is linear over the smooth functions: it is a differential
-operator of order `0`. -/
+/-- The inclusion $`\Gamma(E_1) \to \Gamma(E_1 \times^b E_2)` is linear over the smooth functions:
+it is a differential operator of order $`0`. -/
 theorem inlLinearMap_mem_differentialOperators_zero :
     inlLinearMap 𝕜 I F₁ F₂ n E₁ E₂ ∈ TauCeti.differentialOperators 𝕜 C^n⟮I, B; 𝕜⟯ _ _ 0 :=
   TauCeti.mem_differentialOperators_zero_iff.2 fun f s ↦ by ext x <;> simp
 
-/-- The inclusion `Γ(E₂) → Γ(E₁ ×ᵇ E₂)` is linear over the smooth functions: it is a differential
-operator of order `0`. -/
+/-- The inclusion $`\Gamma(E_2) \to \Gamma(E_1 \times^b E_2)` is linear over the smooth functions:
+it is a differential operator of order $`0`. -/
 theorem inrLinearMap_mem_differentialOperators_zero :
     inrLinearMap 𝕜 I F₁ F₂ n E₁ E₂ ∈ TauCeti.differentialOperators 𝕜 C^n⟮I, B; 𝕜⟯ _ _ 0 :=
   TauCeti.mem_differentialOperators_zero_iff.2 fun f s ↦ by ext x <;> simp
@@ -290,9 +303,9 @@ variable {G₁ : Type*} [NormedAddCommGroup G₁] [NormedSpace 𝕜 G₁] [Norme
   [FiberBundle G₁ Z₁] [FiberBundle G₂ Z₂] [VectorBundle 𝕜 G₁ Z₁] [VectorBundle 𝕜 G₂ Z₂]
   [VectorBundle 𝕜' G₁ Z₁] [VectorBundle 𝕜' G₂ Z₂]
 
-/-- The operator `Γ(E₁ ×ᵇ E₂) → Γ(Z₁ ×ᵇ Z₂)` with matrix `[[P₁₁, P₁₂], [P₂₁, P₂₂]]`, sending a
-section with components `s₁`, `s₂` to the section with components `P₁₁ s₁ + P₁₂ s₂` and
-`P₂₁ s₁ + P₂₂ s₂`. -/
+/-- The operator $`\Gamma(E_1 \times^b E_2) \to \Gamma(Z_1 \times^b Z_2)` with matrix
+$`[[P_{11}, P_{12}], [P_{21}, P_{22}]]`, sending a section with components $`s_1`, $`s_2` to the
+section with components $`P_{11} s_1 + P_{12} s_2` and $`P_{21} s_1 + P_{22} s_2`. -/
 def blockLinearMap (P₁₁ : Cₛ^n⟮I; F₁, E₁⟯ →ₗ[𝕜'] Cₛ^n⟮I; G₁, Z₁⟯)
     (P₁₂ : Cₛ^n⟮I; F₂, E₂⟯ →ₗ[𝕜'] Cₛ^n⟮I; G₁, Z₁⟯)
     (P₂₁ : Cₛ^n⟮I; F₁, E₁⟯ →ₗ[𝕜'] Cₛ^n⟮I; G₂, Z₂⟯)
@@ -308,7 +321,9 @@ variable (P₁₁ : Cₛ^n⟮I; F₁, E₁⟯ →ₗ[𝕜'] Cₛ^n⟮I; G₁, Z�
   (P₂₁ : Cₛ^n⟮I; F₁, E₁⟯ →ₗ[𝕜'] Cₛ^n⟮I; G₂, Z₂⟯)
   (P₂₂ : Cₛ^n⟮I; F₂, E₂⟯ →ₗ[𝕜'] Cₛ^n⟮I; G₂, Z₂⟯)
 
-/-- The block operator is `inl ∘ (P₁₁ ∘ fst + P₁₂ ∘ snd) + inr ∘ (P₂₁ ∘ fst + P₂₂ ∘ snd)`. -/
+/-- The block operator is
+$`\operatorname{inl} \circ (P_{11} \circ \operatorname{fst} + P_{12} \circ \operatorname{snd}) + \operatorname{inr} \circ (P_{21} \circ \operatorname{fst} + P_{22} \circ \operatorname{snd})`.
+-/
 theorem blockLinearMap_def :
     blockLinearMap P₁₁ P₁₂ P₂₁ P₂₂ =
       inlLinearMap 𝕜' I G₁ G₂ n Z₁ Z₂ ∘ₗ
@@ -383,17 +398,17 @@ theorem blockLinearMap_add (Q₁₁ : Cₛ^n⟮I; F₁, E₁⟯ →ₗ[𝕜'] C�
       blockLinearMap P₁₁ P₁₂ P₂₁ P₂₂ + blockLinearMap Q₁₁ Q₁₂ Q₂₁ Q₂₂ := by
   ext s x <;> simp <;> abel
 
-/-- **Diagonal operators.** Through `ContMDiffSection.prodLinearEquiv` on both sides, the diagonal
-block operator `[[P₁₁, 0], [0, P₂₂]]` is the product map `P₁₁ × P₂₂`. -/
+/-- *Diagonal operators.* Through {name}`ContMDiffSection.prodLinearEquiv` on both sides, the
+diagonal block operator $`[[P_{11}, 0], [0, P_{22}]]` is the product map $`P_{11} \times P_{22}`. -/
 theorem blockLinearMap_zero₁₂_zero₂₁_eq_prodMap :
     blockLinearMap P₁₁ 0 0 P₂₂ =
       ((prodLinearEquiv 𝕜' I G₁ G₂ n Z₁ Z₂).symm : _ →ₗ[𝕜'] _) ∘ₗ P₁₁.prodMap P₂₂ ∘ₗ
         (prodLinearEquiv 𝕜' I F₁ F₂ n E₁ E₂ : _ →ₗ[𝕜'] _) := by
   ext s x <;> simp
 
-/-- **The index of a diagonal operator.** When the diagonal entries `P₁₁` and `P₂₂` have
+/-- *The index of a diagonal operator.* When the diagonal entries {lean}`P₁₁` and {lean}`P₂₂` have
 finite-dimensional kernels and cokernels, the index of the diagonal block operator
-`[[P₁₁, 0], [0, P₂₂]]` is the sum of their indices. -/
+$`[[P_{11}, 0], [0, P_{22}]]` is the sum of their indices. -/
 theorem index_blockLinearMap_zero₁₂_zero₂₁ [FiniteDimensional 𝕜' (LinearMap.ker P₁₁)]
     [FiniteDimensional 𝕜' (LinearMap.ker P₂₂)]
     [FiniteDimensional 𝕜' (Cₛ^n⟮I; G₁, Z₁⟯ ⧸ LinearMap.range P₁₁)]

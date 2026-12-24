@@ -10,31 +10,35 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import Mathlib.RingTheory.SimpleModule.Rank
 import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nowhere-vanishing sections of a line bundle and of its dual
 
-Let `V` be a vector bundle of rank one over a manifold `B`, and let `V* = Hom(V, B × 𝕜)` be its
-dual line bundle, with fibres `V x →L[𝕜] 𝕜`. A nowhere-vanishing `C^n` section of either bundle
-gives one of the other, normalized against it:
+Let $`V` be a vector bundle of rank one over a manifold $`B`, and let
+$`V^* = \operatorname{Hom}(V, B \times \mathbb{k})` be its dual line bundle, with fibres the
+continuous $`\mathbb{k}`-linear maps from $`V(x)` to $`\mathbb{k}`. A nowhere-vanishing $`C^n`
+section of either bundle gives one of the other, normalized against it:
 
-* a `C^n` section `f` of `V*` vanishing nowhere has a `C^n` dual section `s` of `V`, with
-  `f x (s x) = 1` at every point (`TauCeti.exists_contMDiff_section_apply_eq_one`): each `f x` is
-  an isomorphism of the line `V x` onto `𝕜`, these isomorphisms form a `C^n` family, so their
-  inverses do too, and `s` is the inverse image of the constant section `1`;
-* a `C^n` section `s` of `V` vanishing nowhere has a `C^n` dual section `f` of `V*`, with
-  `f x (s x) = 1` (`TauCeti.exists_contMDiff_dual_section_apply_eq_one`): read `s` as a section of
-  the double dual `V**` (`TauCeti.bundleLineDoubleDualDiffeomorph`) and apply the first statement
-  to the line bundle `V*`.
+* a $`C^n` section $`f` of $`V^*` vanishing nowhere has a $`C^n` dual section $`s` of $`V`, with
+  $`f(x)(s(x)) = 1` at every point ({forward}`TauCeti.exists_contMDiff_section_apply_eq_one`): each
+  $`f(x)` is an isomorphism of the line $`V(x)` onto $`\mathbb{k}`, these isomorphisms form a $`C^n`
+  family, so their inverses do too, and $`s` is the inverse image of the constant section $`1`;
+* a $`C^n` section $`s` of $`V` vanishing nowhere has a $`C^n` dual section $`f` of $`V^*`, with
+  $`f(x)(s(x)) = 1` ({forward}`TauCeti.exists_contMDiff_dual_section_apply_eq_one`): read $`s` as a
+  section of the double dual $`V\cdot\cdot` ({name}`TauCeti.bundleLineDoubleDualDiffeomorph`) and
+  apply the first statement to the line bundle $`V^*`.
 
-So `V` has a nowhere-vanishing `C^n` section exactly when `V*` has one
-(`TauCeti.exists_contMDiff_section_ne_zero_iff_dual`). Since a `C^n` line bundle is trivial exactly
-when it has a nowhere-vanishing `C^n` section
-(`ContMDiffVectorBundle.exists_trivialization_baseSet_eq_univ_iff_exists_ne_zero`), a `C^n` line
-bundle is `C^n`-trivial exactly when its dual is
-(`TauCeti.exists_trivialization_baseSet_eq_univ_iff_dual`). For the contact line `L` of a contact
-structure `ξ`, whose dual is the annihilator line `ξ⁰`, this is the step from the triviality of
-`ξ⁰`, that is the existence of a global contact form, to the triviality of `L`.
+So $`V` has a nowhere-vanishing $`C^n` section exactly when $`V^*` has one
+({forward}`TauCeti.exists_contMDiff_section_ne_zero_iff_dual`). Since a $`C^n` line bundle is
+trivial exactly when it has a nowhere-vanishing $`C^n` section
+({name}`ContMDiffVectorBundle.exists_trivialization_baseSet_eq_univ_iff_exists_ne_zero`), a $`C^n`
+line bundle is $`C^n`-trivial exactly when its dual is
+({forward}`TauCeti.exists_trivialization_baseSet_eq_univ_iff_dual`). For the contact line $`L` of a
+contact structure $`\xi`, whose dual is the annihilator line $`\xi^0`, this is the step from the
+triviality of $`\xi^0`, that is the existence of a global contact form, to the triviality of $`L`.
 -/
 
 public section
@@ -56,9 +60,9 @@ variable {𝕜 B F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 attribute [local instance] Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace
   Bundle.ContinuousLinearMap.fiberBundle Bundle.ContinuousLinearMap.vectorBundle
 
-/-- **A nowhere-vanishing section of the dual of a line bundle has a dual section.** For a vector
-bundle `V` of rank one and a `C^n` section `f` of its dual `V*` vanishing nowhere, there is a
-`C^n` section `s` of `V` with `f x (s x) = 1` at every point. -/
+/-- *A nowhere-vanishing section of the dual of a line bundle has a dual section.* For a vector
+bundle {lean}`V` of rank one and a $`C^n` section {lean}`f` of its dual $`V^*` vanishing nowhere,
+there is a $`C^n` section $`s` of {lean}`V` with $`f(x)(s(x)) = 1` at every point. -/
 theorem exists_contMDiff_section_apply_eq_one (hF : finrank 𝕜 F = 1) {f : Π x, V x →L[𝕜] 𝕜}
     (hf : ContMDiff IB (IB.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) n
       (fun x ↦ TotalSpace.mk' (F →L[𝕜] 𝕜) (E := fun x ↦ V x →L[𝕜] Trivial B 𝕜 x) x (f x)))
@@ -88,9 +92,9 @@ theorem exists_contMDiff_section_apply_eq_one (hF : finrank 𝕜 F = 1) {f : Π 
   rw [← he x]
   exact (e x).apply_symm_apply 1
 
-/-- **A nowhere-vanishing section of a line bundle has a dual section.** For a vector bundle `V` of
-rank one and a `C^n` section `s` of `V` vanishing nowhere, there is a `C^n` section `f` of the dual
-line bundle `V*` with `f x (s x) = 1` at every point. -/
+/-- *A nowhere-vanishing section of a line bundle has a dual section.* For a vector bundle {lean}`V`
+of rank one and a $`C^n` section {lean}`s` of {lean}`V` vanishing nowhere, there is a $`C^n` section
+$`f` of the dual line bundle $`V^*` with $`f(x)(s(x)) = 1` at every point. -/
 theorem exists_contMDiff_dual_section_apply_eq_one (hF : finrank 𝕜 F = 1) {s : Π x, V x}
     (hs : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)))
     (hs₀ : ∀ x, s x ≠ 0) :
@@ -108,9 +112,9 @@ theorem exists_contMDiff_dual_section_apply_eq_one (hF : finrank 𝕜 F = 1) {s 
     (by simpa [Function.comp_def] using ht) fun x ↦ by simpa using hs₀ x
   exact ⟨f, hf, fun x ↦ by simpa using hfs x⟩
 
-/-- **A line bundle has a nowhere-vanishing section exactly when its dual does.** For a vector
-bundle `V` of rank one, `V` has a `C^n` section vanishing nowhere exactly when its dual line
-bundle `V*` has one. -/
+/-- *A line bundle has a nowhere-vanishing section exactly when its dual does.* For a vector bundle
+{lean}`V` of rank one, {lean}`V` has a $`C^n` section vanishing nowhere exactly when its dual line
+bundle $`V^*` has one. -/
 theorem exists_contMDiff_section_ne_zero_iff_dual (hF : finrank 𝕜 F = 1) :
     (∃ s : Π x, V x, ContMDiff IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) ∧
       ∀ x, s x ≠ 0) ↔
@@ -125,9 +129,9 @@ theorem exists_contMDiff_section_ne_zero_iff_dual (hF : finrank 𝕜 F = 1) :
     obtain ⟨s, hs, hfs⟩ := exists_contMDiff_section_apply_eq_one hF hf hf₀
     exact ⟨s, hs, fun x h ↦ by simpa [h] using hfs x⟩
 
-/-- **A line bundle is trivial exactly when its dual is.** A `C^n` vector bundle `V` of rank one
-has a `C^n` linear trivialization over all of `B` exactly when its dual line bundle `V*` has
-one. -/
+/-- *A line bundle is trivial exactly when its dual is.* A $`C^n` vector bundle {lean}`V` of rank
+one has a $`C^n` linear trivialization over all of {lean}`B` exactly when its dual line bundle
+$`V^*` has one. -/
 theorem exists_trivialization_baseSet_eq_univ_iff_dual [ContMDiffVectorBundle n F V IB]
     (hF : finrank 𝕜 F = 1) :
     (∃ (e : Trivialization F (π F V)) (_ : e.IsLinear 𝕜),

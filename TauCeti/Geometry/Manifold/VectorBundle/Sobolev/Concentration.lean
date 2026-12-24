@@ -12,61 +12,63 @@ import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Sobolev.Wkp.Concentration
 import TauCeti.Analysis.Sobolev.Wkp.Extension
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentrating bumps in Sobolev sections and the critical embedding
 
-Let `M` be a manifold without boundary modelled on a real inner product space `E` of dimension
-`n ≥ 1`, let `V → M` be a real vector bundle with nonzero finite-dimensional model fibre `F`, and
-let `A` be a finite bundle atlas, so that `M` is compact. In the critical case `k = n`, `p = 1` of
-the Sobolev embedding, every element of `W^{n,1}(V)` has a continuous representative
-(`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_le`), while for `k > n`
-the embedding of `W^{k,1}(V)` into continuous sections is compact by the Rellich–Kondrachov
-theorem (Adams–Fournier, Theorem 6.3). This file shows that
-compactness fails in the critical case: the unit ball of `W^{n,1}(V)` is not relatively compact for
-the uniform norm, already for elements concentrated in an arbitrarily small open set read in one
-chart.
+Let $`M` be a manifold without boundary modelled on a real inner product space $`E` of dimension
+$`n \ge 1`, let $`V \to M` be a real vector bundle with nonzero finite-dimensional model fibre $`F`,
+and let $`A` be a finite bundle atlas, so that $`M` is compact. In the critical case $`k = n`,
+$`p = 1` of the Sobolev embedding, every element of $`W^{n,1}(V)` has a continuous representative
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CriticalEmbedding.Basic")}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_le`),
+while for $`k > n` the embedding of $`W^{k,1}(V)` into continuous sections is compact by the
+Rellich–Kondrachov theorem (Adams–Fournier, Theorem 6.3). This file shows that compactness fails in
+the critical case: the unit ball of $`W^{n,1}(V)` is not relatively compact for the uniform norm,
+already for elements concentrated in an arbitrarily small open set read in one chart.
 
 The example is the Euclidean concentrating bump
-(`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub`): test functions
-`u_j` in the unit ball of `W^{n+l,1}` of a small ball, whose `l`-th derivatives are pairwise
-uniformly separated. Read in chart `i` and multiplied by a unit vector `b` of the model fibre, they
-are the chart data of elements `w_j` of `W^{n+l,1}(V)` vanishing off a fixed closed subset of the
-domain of chart `i`. Extension by zero from that chart is a continuous linear map
-(`TauCeti.SobolevSection.extendByZeroL`, applied through
-`TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq`), so the `w_j` are bounded in
-`W^{n+l,1}(V)`, while the `l`-th derivatives of their chart readings `u_j b` stay uniformly
-separated
-(`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`).
-At `l = 0`, no continuous linear map from `W^{n,1}(V)` to bounded continuous functions that reads
-the chart data of chart `i` on an open set is a compact operator
-(`TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL_of_hasExtensionByZero`).
+({name}`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_le_norm_iteratedFDeriv_sub`): test
+functions $`u_j` in the unit ball of $`W^{n+l,1}` of a small ball, whose $`l`-th derivatives are
+pairwise uniformly separated. Read in chart $`i` and multiplied by a unit vector $`b` of the model
+fibre, they are the chart data of elements $`w_j` of $`W^{n+l,1}(V)` vanishing off a fixed closed
+subset of the domain of chart $`i`. Extension by zero from that chart is a continuous linear map
+({name}`TauCeti.SobolevSection.extendByZeroL`, applied through
+{name}`TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq`), so the $`w_j` are
+bounded in $`W^{n+l,1}(V)`, while the $`l`-th derivatives of their chart readings $`u_j b` stay
+uniformly separated
+({forward}`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`).
+At $`l = 0`, no continuous linear map from $`W^{n,1}(V)` to bounded continuous functions that reads
+the chart data of chart $`i` on an open set is a compact operator
+({forward}`TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL_of_hasExtensionByZero`).
 
 Both statements assume that extension by zero from one chart is available at the order in question
-(`TauCeti.SobolevSection.HasExtensionByZero`). For smooth bundles over Hausdorff smooth manifolds
-it is, in every dimension (`TauCeti.SobolevSection.hasExtensionByZero`), and supplying it
-discharges this hypothesis of both statements for smooth bundles over compact Hausdorff smooth
-manifolds with finite bundle atlases. Over surfaces it is also available for bundles and
-manifolds of class `C^{2+l}` (`TauCeti.SobolevSection.hasExtensionByZero_of_le`), so on a compact
-`C²` surface the critical embedding `W^{2,1}(V) → C⁰` is not compact
-(`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub`,
-`TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL`).
+({name}`TauCeti.SobolevSection.HasExtensionByZero`). For smooth bundles over Hausdorff smooth
+manifolds it is, in every dimension ({name}`TauCeti.SobolevSection.hasExtensionByZero`), and
+supplying it discharges this hypothesis of both statements for smooth bundles over compact Hausdorff
+smooth manifolds with finite bundle atlases. Over surfaces it is also available for bundles and
+manifolds of class $`C^{2+l}` ({name}`TauCeti.SobolevSection.hasExtensionByZero_of_le`), so on a
+compact $`C^2` surface the critical embedding $`W^{2,1}(V) \to C^0` is not compact
+({forward}`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub`,
+{forward}`TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL`).
 
 ## Main results
 
-* `TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`:
-  a bounded sequence in `W^{n+l,1}(V)` whose chart readings are smooth and have pairwise uniformly
-  separated `l`-th derivatives on a given open set.
-* `TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL_of_hasExtensionByZero`: the
-  critical map `W^{n,1}(V) → C⁰`, read in a chart, is not compact.
-* `TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub`,
-  `TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL`: the same over surfaces,
-  without the extension-by-zero assumption.
+* {forward}`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`:
+  a bounded sequence in $`W^{n+l,1}(V)` whose chart readings are smooth and have pairwise uniformly
+  separated $`l`-th derivatives on a given open set.
+* {forward}`TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL_of_hasExtensionByZero`:
+  the critical map $`W^{n,1}(V) \to C^0`, read in a chart, is not compact.
+* {forward}`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub`,
+  {forward}`TauCeti.SobolevSection.not_isCompactOperator_of_ae_eq_chartValueL`: the same over
+  surfaces, without the extension-by-zero assumption.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press, 2003,
-  Theorem 4.12 (the critical embedding `W^{n,1} → C⁰`) and Theorem 6.3 together with the remarks
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press, 2003,
+  Theorem 4.12 (the critical embedding $`W^{n,1} \to C^0`) and Theorem 6.3 together with the remarks
   following it (compactness requires a strict margin).
 -/
 
@@ -97,10 +99,10 @@ variable [IsManifold 𝓘(ℝ, E) 1 M]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F]
   [IsManifold 𝓘(ℝ, E) 1 M] in
-/-- The separation of the Euclidean concentrating bumps, read in a chart: if the `l`-th
-derivatives of two functions supported in a set `K` are a distance at least `c > 0` apart at some
-point, then that point lies in `K`, and the `l`-th derivatives of their products with a unit
-vector `b` are a distance at least `c` apart there. -/
+/-- The separation of the Euclidean concentrating bumps, read in a chart: if the {lean}`l`-th
+derivatives of two functions supported in a set {lean}`K` are a distance at least $`c > 0` apart at
+some point, then that point lies in {lean}`K`, and the {lean}`l`-th derivatives of their products
+with a unit vector {lean}`b` are a distance at least {lean}`c` apart there. -/
 private theorem mem_and_le_norm_iteratedFDeriv_smul_sub {l : ℕ} {u u' : E → ℝ}
     (hu : ContDiff ℝ l u) (hu' : ContDiff ℝ l u') {K : Set E} (huK : tsupport u ⊆ K)
     (huK' : tsupport u' ⊆ K) {c : ℝ} (hc : 0 < c) {b : F} (hb : ‖b‖ = 1) {x : E}
@@ -122,13 +124,14 @@ private theorem mem_and_le_norm_iteratedFDeriv_smul_sub {l : ℕ} {u u' : E → 
       (hu.sub hu').contDiffAt.norm_iteratedFDeriv_smul_const (f := u - u'), hb, mul_one,
       iteratedFDeriv_sub_apply hu.contDiffAt hu'.contDiffAt]
 
-/-- **Concentrating bumps in Sobolev sections.** Let `M` have dimension `n ≥ 1` and `V` a nonzero
-model fibre, let `l` be an order of differentiation, and assume extension by zero from one chart at
-order `n + l`. For every nonempty open set `U` inside the image of a chart `i` there are a bounded
-sequence `w_j` in `W^{n+l,1}(V)` and a constant `c > 0` such that the chart-`i` readings of the
-`w_j` are smooth functions `g_j`, the `l`-th derivatives of any two of which are at distance at
-least `c` at some point of `U`. So the critical embedding of `W^{n+l,1}(V)` into `C^l` sections
-maps a bounded set to a set that is not relatively compact. -/
+/-- *Concentrating bumps in Sobolev sections.* Let {lean}`M` have dimension $`n \ge 1` and {lean}`V`
+a nonzero model fibre, let {lean}`l` be an order of differentiation, and assume extension by zero
+from one chart at order $`n + l`. For every nonempty open set {lean}`U` inside the image of a chart
+{lean}`i` there are a bounded sequence $`w_j` in $`W^{n+l,1}(V)` and a constant $`c > 0` such that
+the chart-{lean}`i` readings of the $`w_j` are smooth functions $`g_j`, the {lean}`l`-th derivatives
+of any two of which are at distance at least $`c` at some point of {lean}`U`. So the critical
+embedding of $`W^{n+l,1}(V)` into $`C^l` sections maps a bounded set to a set that is not relatively
+compact. -/
 theorem exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero [Nontrivial E]
     [Nontrivial F] (l : ℕ) (h : HasExtensionByZero A μ 1 (finrank ℝ E + l)) (i : Fin A.n)
     {U : Set E} (hU : IsOpen U) (hUi : U ⊆ A.image i) (hUne : U.Nonempty) :
@@ -168,11 +171,11 @@ theorem exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero 
       (hsuppK (u j)) (hsuppK (u j')) hc hb hx
     exact ⟨x, hKU hxK, hxc⟩
 
-/-- **The critical embedding `W^{n,1}(V) → C⁰` is not compact.** Let `M` have dimension `n ≥ 1`
-and `V` a nonzero model fibre, and assume extension by zero from one chart at order `n`. For a
-nonempty open set `U` inside the image of a chart `i`, no continuous linear map from `W^{n,1}(V)`
-to bounded continuous functions that agrees on `U` with the chart-`i` data of every element is a
-compact operator. -/
+/-- *The critical embedding $`W^{n,1}(V) \to C^0` is not compact.* Let {lean}`M` have dimension
+$`n \ge 1` and {lean}`V` a nonzero model fibre, and assume extension by zero from one chart at order
+$`n`. For a nonempty open set {lean}`U` inside the image of a chart {lean}`i`, no continuous linear
+map from $`W^{n,1}(V)` to bounded continuous functions that agrees on {lean}`U` with the
+chart-{lean}`i` data of every element is a compact operator. -/
 theorem not_isCompactOperator_of_ae_eq_chartValueL_of_hasExtensionByZero [Nontrivial E]
     [Nontrivial F] (h : HasExtensionByZero A μ 1 (finrank ℝ E)) {i : Fin A.n} {U : Set E}
     (hU : IsOpen U) (hUi : U ⊆ A.image i) (hUne : U.Nonempty)
@@ -207,17 +210,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M]
   {A : FiniteBundleAtlas ℂ M F V} {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, ℂ) n M]
   [ContMDiffVectorBundle n F V 𝓘(ℝ, ℂ)]
 
-/-- Over a `C^{2+l}` surface, extension by zero from one chart holds at the order `2 + l`. -/
+/-- Over a $`C^{2+l}` surface, extension by zero from one chart holds at the order $`2 + l`. -/
 private theorem hasExtensionByZero_finrank_add {l : ℕ} (hn : 2 + (l : WithTop ℕ∞) ≤ n) :
     HasExtensionByZero A volume 1 (finrank ℝ ℂ + l) :=
   hasExtensionByZero_of_le (zero_lt_two.trans_le (le_self_add.trans hn)).ne'
     (by rw [Complex.finrank_real_complex]; exact_mod_cast hn)
 
-/-- **Concentrating bumps in Sobolev sections over a surface.** For a `C^{2+l}` bundle with nonzero
-model fibre over a compact `C^{2+l}` surface, and a nonempty open set `U` inside the image of a
-chart `i`, there are a bounded sequence `w_j` in `W^{2+l,1}(V)` and a constant `c > 0` such that
-the chart-`i` readings of the `w_j` are smooth functions, the `l`-th derivatives of any two of which
-are at distance at least `c` at some point of `U`. -/
+/-- *Concentrating bumps in Sobolev sections over a surface.* For a $`C^{2+l}` bundle with nonzero
+model fibre over a compact $`C^{2+l}` surface, and a nonempty open set {lean}`U` inside the image of
+a chart {lean}`i`, there are a bounded sequence $`w_j` in $`W^{2+l,1}(V)` and a constant $`c > 0`
+such that the chart-{lean}`i` readings of the $`w_j` are smooth functions, the {lean}`l`-th
+derivatives of any two of which are at distance at least $`c` at some point of {lean}`U`. -/
 theorem exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub [Nontrivial F] (l : ℕ)
     (hn : 2 + (l : WithTop ℕ∞) ≤ n) (i : Fin A.n) {U : Set ℂ} (hU : IsOpen U)
     (hUi : U ⊆ A.image i) (hUne : U.Nonempty) :
@@ -230,10 +233,11 @@ theorem exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub [Nontrivial F] (l : �
   exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero l
     (hasExtensionByZero_finrank_add hn) i hU hUi hUne
 
-/-- **The critical embedding `W^{2,1}(V) → C⁰` over a surface is not compact.** For a `C²` bundle
-with nonzero model fibre over a compact `C²` surface, and a nonempty open set `U` inside the image
-of a chart `i`, no continuous linear map from `W^{2,1}(V)` to bounded continuous functions that
-agrees on `U` with the chart-`i` data of every element is a compact operator. -/
+/-- *The critical embedding $`W^{2,1}(V) \to C^0` over a surface is not compact.* For a $`C^2`
+bundle with nonzero model fibre over a compact $`C^2` surface, and a nonempty open set {lean}`U`
+inside the image of a chart {lean}`i`, no continuous linear map from $`W^{2,1}(V)` to bounded
+continuous functions that agrees on {lean}`U` with the chart-{lean}`i` data of every element is a
+compact operator. -/
 theorem not_isCompactOperator_of_ae_eq_chartValueL [Nontrivial F] (hn : 2 ≤ n)
     {i : Fin A.n} {U : Set ℂ} (hU : IsOpen U) (hUi : U ⊆ A.image i) (hUne : U.Nonempty)
     (T : SobolevSection A volume 1 (finrank ℝ ℂ) →L[ℝ] ℂ →ᵇ F)

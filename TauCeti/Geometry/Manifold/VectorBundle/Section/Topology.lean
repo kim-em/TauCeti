@@ -11,42 +11,47 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CLMApply
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily
 public import Mathlib.Topology.ContinuousMap.LocallyConvex
 public import Mathlib.Topology.UniformSpace.CompactConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact derivative topology on bundle sections
 
-Fix open frame domains in a smooth vector bundle. `ContMDiffSection.frameTopology` is the
+Fix open frame domains in a smooth vector bundle. {forward}`ContMDiffSection.frameTopology` is the
 topology of uniform convergence on compact coordinate sets of every available derivative of
 the frame coefficients. It is a topological vector space, locally convex over the reals.
-The convergence criterion `ContMDiffSection.tendsto_frameTopology_iff` uses the existing
-`Bundle.Trivialization.chartDerivativeSeminorm`, applied to differences of sections.
+The convergence criterion {forward}`ContMDiffSection.tendsto_frameTopology_iff` uses the existing
+{name}`Bundle.Trivialization.chartDerivativeSeminorm`, applied to differences of sections.
 
-For a cover, the coefficient map `TauCeti.Manifold.sectionFrameCoordinates` is a closed
-embedding into the product of weak Whitney coefficient spaces. Its image consists exactly
-of tuples satisfying the actual bundle transition law, as proved in `Section.Gluing`.
-Thus this topology retains the gluing equations when taking coefficient limits.
-Point evaluation is continuous, and the section space is Hausdorff. When the source model is
-locally compact, evaluation is jointly continuous in the section and base point.
+For a cover, the coefficient map {name}`TauCeti.Manifold.sectionFrameCoordinates` is a closed
+embedding into the product of weak Whitney coefficient spaces. Its image consists exactly of tuples
+satisfying the actual bundle transition law, as proved in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.Gluing`. Thus this topology retains the
+gluing equations when taking coefficient limits. Point evaluation is continuous, and the section
+space is Hausdorff. When the source model is locally compact, evaluation is jointly continuous in
+the section and base point.
 
-A family of sections indexed by a manifold `P` which is jointly `C^n` on `P × M`, as a map into
-the total space, is continuous into this topology
-(`ContMDiffSection.continuous_frameTopology_of_contMDiff`): its frame coefficients form a jointly
-`C^n` family of vector-valued maps on each frame domain, and such families are continuous for the
-weak Whitney topology (`ContMDiff.continuous_manifoldWeakWhitney`). This is how the sections built
-by smooth constructions with parameters, such as cutoff interpolations, become continuous paths and
-homotopies of sections.
+A family of sections indexed by a manifold $`P` which is jointly $`C^n` on $`P \times M`, as a map
+into the total space, is continuous into this topology
+({forward}`ContMDiffSection.continuous_frameTopology_of_contMDiff`): its frame coefficients form a
+jointly $`C^n` family of vector-valued maps on each frame domain, and such families are continuous
+for the weak Whitney topology ({name}`ContMDiff.continuous_manifoldWeakWhitney`). This is how the
+sections built by smooth constructions with parameters, such as cutoff interpolations, become
+continuous paths and homotopies of sections.
 
-The topology is supplied explicitly, rather than installed globally, since the frame domains
-are parameters. The results here concern a specified family of frame domains. Cover comparison
-and continuity of open restriction are proved in `Section.FrameCover`; completeness is separate.
-Neither compactness nor finite dimensionality is needed, and chart derivatives allow corners.
+The topology is supplied explicitly, rather than installed globally, since the frame domains are
+parameters. The results here concern a specified family of frame domains. Cover comparison and
+continuity of open restriction are proved in the companion file on frame covers; completeness is
+separate. Neither compactness nor finite dimensionality is needed, and chart derivatives allow
+corners.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for compact derivative topologies.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for compact derivative topologies.
 
 The construction uses the native chart jets and frame coordinates, and the closed-image
-gluing theorem `TauCeti.Manifold.isClosed_range_sectionFrameCoordinates`.
+gluing theorem {name}`TauCeti.Manifold.isClosed_range_sectionFrameCoordinates`.
 -/
 
 public section
@@ -286,7 +291,7 @@ theorem isInducing_sectionFrameCoordinates :
 
 /-- For a frame cover, sections form a closed subspace of the product of weak Whitney
 coefficient spaces. The image is characterized by the bundle transition equations in
-`TauCeti.Manifold.mem_range_sectionFrameCoordinates_iff`. -/
+{name}`TauCeti.Manifold.mem_range_sectionFrameCoordinates_iff`. -/
 theorem isClosedEmbedding_sectionFrameCoordinates (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology (I := I) (n := n) e U hU
     IsClosedEmbedding (TauCeti.Manifold.sectionFrameCoordinates (I := I) (n := n) e U hU) := by
@@ -362,11 +367,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
   {P : Type*} [TopologicalSpace P] [ChartedSpace H' P] [IsManifold I' n P]
 
-/-- **Jointly `C^n` families of sections are continuous.** A family `s p` of `C^n` sections,
-indexed by a `C^n` manifold `P`, such that `(p, x) ↦ s p x` is `C^n` on `P × M` as a map into the
-total space, depends continuously on `p` for the compact derivative topology of any frame system.
-No covering assumption on the frame domains, and no compactness or boundarylessness of `P` or `M`,
-is required. -/
+/-- *Jointly $`C^n` families of sections are continuous.* A family $`s(p)` of $`C^n` sections,
+indexed by a $`C^n` manifold {lean}`P`, such that $`(p, x) \mapsto s p x` is $`C^n` on $`P \times M`
+as a map into the total space, depends continuously on $`p` for the compact derivative topology of
+any frame system. No covering assumption on the frame domains, and no compactness or
+boundarylessness of {lean}`P` or {lean}`M`, is required. -/
 theorem continuous_frameTopology_of_contMDiff {s : P → Cₛ^n⟮I; F, V⟯}
     (hs : ContMDiff (I'.prod I) (I.prod 𝓘(𝕜, F)) n
       fun z : P × M ↦ TotalSpace.mk' F z.2 (s z.1 z.2)) :
@@ -448,7 +453,7 @@ theorem isOpen_ball_chartDerivativeSeminorm (i : ι) (x : U i)
   exact isOpen_lt ((continuous_chartDerivativeSeminorm e U hU i x K m hm).comp
     (continuous_id.sub continuous_const)) continuous_const
 
-/-- Compact frame `C^k` tolerance balls are open in the section topology. -/
+/-- Compact frame $`C^k` tolerance balls are open in the section topology. -/
 theorem isOpen_ball_chartCkSeminorm (i : ι) (x : U i)
     (K : Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
     (s : Cₛ^n⟮I; F, V⟯) (r : ℝ) :
@@ -468,7 +473,7 @@ theorem isOpen_ball_chartCkSeminorm (i : ι) (x : U i)
   · rw [Seminorm.ball_eq_emptyset _ (le_of_not_gt hr)]
     exact isOpen_empty
 
-/-- Every positive compact frame `C^k` tolerance gives a section neighborhood. -/
+/-- Every positive compact frame $`C^k` tolerance gives a section neighborhood. -/
 theorem ball_chartCkSeminorm_mem_nhds (i : ι) (x : U i)
     (K : Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n)
     (s : Cₛ^n⟮I; F, V⟯) {r : ℝ} (hr : 0 < r) :
@@ -477,7 +482,7 @@ theorem ball_chartCkSeminorm_mem_nhds (i : ι) (x : U i)
   let _ := frameTopology (I := I) (n := n) e U hU
   exact (isOpen_ball_chartCkSeminorm e U hU i x K k hk s r).mem_nhds (by simpa using hr)
 
-/-- A compact frame `C^k` seminorm is continuous in the section topology. -/
+/-- A compact frame $`C^k` seminorm is continuous in the section topology. -/
 theorem continuous_chartCkSeminorm (i : ι) (x : U i)
     (K : Compacts (extChartAt I x).target) (k : ℕ) (hk : k ≤ n) :
     let _ := frameTopology (I := I) (n := n) e U hU

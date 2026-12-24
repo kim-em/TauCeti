@@ -13,96 +13,109 @@ import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.OfSection
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Pullback
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of scalar distributions on a manifold
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, and let `S` and `T` be scalar distributions on `M`
-(`TauCeti.BundleDistribution I M ℝ (Bundle.Trivial M ℝ)`). Suppose that **no covector of the
-wave front set of `S` is opposite to a covector of the wave front set of `T` at the same point**:
-if `(x, ξ) ∈ WF(S)` then `(x, -ξ) ∉ WF(T)`. Then `S` and `T` have a product `S T`, a scalar
-distribution on `M` (`TauCeti.BundleDistribution.product`). This is Hörmander's product of
-distributions on a manifold (Hörmander I, Theorem 8.2.10 and §8.2 after Theorem 8.2.4).
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, and let $`S` and $`T` be scalar distributions on $`M` ({name}`TauCeti.BundleDistribution` with
+model $`I`, base $`M`, fibre ℝ and bundle {name}`Bundle.Trivial` $`M` ℝ). Suppose that *no covector
+of the wave front set of $`S` is opposite to a covector of the wave front set of $`T` at the same
+point*: if $`(x, \xi) \in \operatorname{WF}(S)` then $`(x, -\xi) \notin \operatorname{WF}(T)`. Then
+$`S` and $`T` have a product $`S T`, a scalar distribution on $`M`
+({forward}`TauCeti.BundleDistribution.product`). This is Hörmander's product of distributions on a
+manifold (Hörmander I, Theorem 8.2.10 and §8.2 after Theorem 8.2.4).
 
 The product is defined chart by chart. Scalar distributions are compatible families of chart
-distributions (`TauCeti.BundleDistribution.ofChartReadings`), whose readings
-(`TauCeti.BundleDistribution.chartReading`) transform like functions under the chart transitions.
-The reading of `S T` in the preferred chart `c_α` at `α` is the Euclidean product
-`S_α T_α` (`Distribution.product`) of the readings of `S` and `T`, divided by a constant `c_E`
-(`TauCeti.BundleDistribution.chartReading_product`). The readings pair with functions through the
-Haar measure `μ_E` of the basis `Module.finBasis ℝ E`
-(`TauCeti.BundleDistribution.chartReading_ofSection`), while the Euclidean product extends the
-product of functions for the volume of `E` (`Distribution.ofFun_product`). With
-`μ_E = c_E • volume`, the reading of a function `f` is `c_E` times the function `f` read in the
-chart, and the factor `c_E⁻¹` makes the product extend multiplication by smooth functions
-(`TauCeti.BundleDistribution.ofSection_product`). Three facts make these a compatible family of real
-distributions.
+distributions ({name}`TauCeti.BundleDistribution.ofChartReadings`), whose readings
+({name}`TauCeti.BundleDistribution.chartReading`) transform like functions under the chart
+transitions. The reading of $`S T` in the preferred chart $`c_{\alpha}` at $`\alpha` is the
+Euclidean product $`S_{\alpha} T_{\alpha}` ({name}`Distribution.product`) of the readings of $`S`
+and $`T`, divided by a constant $`c_E` ({forward}`TauCeti.BundleDistribution.chartReading_product`).
+The readings pair with functions through the Haar measure $`\mu_E` of the basis
+{name}`Module.finBasis` ℝ $`E` ({name}`TauCeti.BundleDistribution.chartReading_ofSection`), while
+the Euclidean product extends the product of functions for the volume of $`E`
+({name}`Distribution.ofFun_product`). With $`\mu_E = c_E \cdot \operatorname{volume}`, the reading
+of a function $`f` is $`c_E` times the function $`f` read in the chart, and the factor $`c_E^{-1}`
+makes the product extend multiplication by smooth functions
+({forward}`TauCeti.BundleDistribution.ofSection_product`). Three facts make these a compatible
+family of real distributions.
 
 * The wave front condition on the manifold gives the Euclidean one for the readings
-  (`TauCeti.BundleDistribution.noOppositeCovectorsOn_chartReading`): a covector `(c_α y, η)` of the
-  wave front set of the reading of `S` is the reading of the covector `η ∘ D c_α(y)` of the wave
-  front set of `S`, and reading covectors is linear.
-* The Euclidean product is local (`Distribution.restrictCLM_product`) and does not depend on the
-  coordinates (`Distribution.compCLMOfOpenPartialHomeomorph_product`), so on the overlap of two
-  charts, with transition `κ`, `S_β T_β = (κ^* S_α) (κ^* T_α) = κ^* (S_α T_α)`.
+  ({forward}`TauCeti.BundleDistribution.noOppositeCovectorsOn_chartReading`): a covector
+  $`(c_{\alpha} y, \eta)` of the wave front set of the reading of $`S` is the reading of the
+  covector $`\eta \circ D c_{\alpha}(y)` of the wave front set of $`S`, and reading covectors is
+  linear.
+* The Euclidean product is local ({name}`Distribution.restrictCLM_product`) and does not depend on
+  the coordinates ({name}`Distribution.compCLMOfOpenPartialHomeomorph_product`), so on the overlap
+  of two charts, with transition $`\kappa`,
+  $`S_{\beta} T_{\beta} = (\kappa^* S_{\alpha}) (\kappa^* T_{\alpha}) = \kappa^* (S_{\alpha} T_{\alpha})`.
 * The readings are real, and the product of real distributions is real
-  (`Distribution.mapCLM_conj_product`).
+  ({name}`Distribution.mapCLM_conj_product`).
 
 The product is bilinear and commutative, and its wave front set obeys Hörmander's pointwise bound
 
-`WF(S T) ⊆ {(x, ξ + η) | ξ ∈ Σ_x(S) ∪ {0}, η ∈ Σ_x(T) ∪ {0}}`,
+$`\operatorname{WF}(S T) \subseteq \{(x, \xi + \eta) \mid \xi \in \Sigma_x(S) \cup \{0\}, \eta \in \Sigma_x(T) \cup \{0\}\}`,
 
-where `Σ_x(S)` is the set of covectors `ξ` at `x` with `(x, ξ) ∈ WF(S)`
-(`TauCeti.BundleDistribution.waveFrontSet_product_subset`). It is read in the preferred chart at
-`x` from the Euclidean bound `Distribution.waveFrontSet_product_subset`, since reading covectors at
-`x` in a chart is a linear injection. In particular `S T` is smooth wherever `S` and `T` are
-(`TauCeti.BundleDistribution.singularSupport_product_subset`).
+where $`\Sigma_x(S)` is the set of covectors $`\xi` at $`x` with
+$`(x, \xi) \in \operatorname{WF}(S)`
+({forward}`TauCeti.BundleDistribution.waveFrontSet_product_subset`). It is read in the preferred
+chart at $`x` from the Euclidean bound {name}`Distribution.waveFrontSet_product_subset`, since
+reading covectors at $`x` in a chart is a linear injection. In particular $`S T` is smooth wherever
+$`S` and $`T` are ({forward}`TauCeti.BundleDistribution.singularSupport_product_subset`).
 
-The product extends multiplication by smooth functions. A smooth function `f` has empty wave
-front set, so it has no opposite covectors with any `T`
-(`TauCeti.BundleDistribution.noOppositeCovectors_ofSection_left`), and its product with `T` is the
-multiple `f T : s ↦ T (f s)` (`TauCeti.BundleTest.smulLeftDualCLM`) of `T`
-(`TauCeti.BundleDistribution.ofSection_product`). In the chart at `α` the reading of `f T` is
-`f ∘ c_α⁻¹` times the reading of `T` (`TauCeti.BundleDistribution.chartReading_smulLeftDualCLM`),
-which is the Euclidean product of the function `f ∘ c_α⁻¹` with the reading of `T`.
+The product extends multiplication by smooth functions. A smooth function $`f` has empty wave front
+set, so it has no opposite covectors with any $`T`
+({forward}`TauCeti.BundleDistribution.noOppositeCovectors_ofSection_left`), and its product with
+$`T` is the multiple $`f T : s \mapsto T(f s)` ({name}`TauCeti.BundleTest.smulLeftDualCLM`) of $`T`
+({forward}`TauCeti.BundleDistribution.ofSection_product`). In the chart at $`\alpha` the reading of
+$`f T` is $`f \circ c_{\alpha}^{-1}` times the reading of $`T`
+({name}`TauCeti.BundleDistribution.chartReading_smulLeftDualCLM`), which is the Euclidean product of
+the function $`f \circ c_{\alpha}^{-1}` with the reading of $`T`.
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.NoOppositeCovectors`: Hörmander's condition on `S` and `T`, stated
-  for distributional sections of any two bundles, stable under swapping the factors, under
+* {forward}`TauCeti.BundleDistribution.NoOppositeCovectors`: Hörmander's condition on $`S` and $`T`,
+  stated for distributional sections of any two bundles, stable under swapping the factors, under
   shrinking the wave front sets and under sums and real multiples of either factor.
-* `TauCeti.BundleDistribution.noOppositeCovectorsOn_chartReading`: Hörmander's condition, read in
-  the preferred charts.
-* `TauCeti.BundleDistribution.product`: the product `S T`.
-* `TauCeti.BundleDistribution.chartReading_product`,
-  `TauCeti.BundleDistribution.eq_product_iff`: `S T` is the scalar distribution whose readings are
-  the Euclidean products of the readings of `S` and `T`, divided by the constant `c_E` with
-  `μ_E = c_E • volume`.
-* `TauCeti.BundleDistribution.product_add_left`, `TauCeti.BundleDistribution.product_add_right`,
-  `TauCeti.BundleDistribution.product_smul_left`, `TauCeti.BundleDistribution.product_smul_right`:
-  bilinearity.
-* `TauCeti.BundleDistribution.product_comm`: commutativity.
-* `TauCeti.BundleDistribution.product_congr`, `TauCeti.BundleDistribution.product_zero_left`,
-  `TauCeti.BundleDistribution.product_sum_left` and their mirrors: the product depends only on the
-  factors, and is additive over finite sums.
-* `TauCeti.BundleDistribution.smulLeftDualCLM_product`,
-  `TauCeti.BundleDistribution.product_smulLeftDualCLM`: multiplying either factor by a smooth
-  function `g` multiplies the product by `g`. In the chart readings this is
-  `Distribution.smulLeftCLMOfContDiffOn_product`.
-* `TauCeti.BundleDistribution.noOppositeCovectors_of_waveFrontSet_eq_empty_left`,
-  `TauCeti.BundleDistribution.noOppositeCovectors_ofSection_left` and their mirrors: a distribution
-  with empty wave front set, such as a smooth function, can be multiplied with every distribution.
-* `TauCeti.BundleDistribution.ofSection_product`, `TauCeti.BundleDistribution.product_ofSection`:
-  the product with a smooth function `f` is the multiple `f T`.
-* `TauCeti.BundleDistribution.waveFrontSet_product_subset`: Hörmander's bound for the wave front
-  set of the product.
-* `TauCeti.BundleDistribution.singularSupport_product_subset`: the singular support of `S T` lies
-  in the union of those of `S` and `T`.
+* {forward}`TauCeti.BundleDistribution.noOppositeCovectorsOn_chartReading`: Hörmander's condition,
+  read in the preferred charts.
+* {forward}`TauCeti.BundleDistribution.product`: the product $`S T`.
+* {forward}`TauCeti.BundleDistribution.chartReading_product`,
+  {forward}`TauCeti.BundleDistribution.eq_product_iff`: $`S T` is the scalar distribution whose
+  readings are the Euclidean products of the readings of $`S` and $`T`, divided by the constant
+  $`c_E` with $`\mu_E = c_E \cdot \operatorname{volume}`.
+* {forward}`TauCeti.BundleDistribution.product_add_left`,
+  {forward}`TauCeti.BundleDistribution.product_add_right`,
+  {forward}`TauCeti.BundleDistribution.product_smul_left`,
+  {forward}`TauCeti.BundleDistribution.product_smul_right`: bilinearity.
+* {forward}`TauCeti.BundleDistribution.product_comm`: commutativity.
+* {forward}`TauCeti.BundleDistribution.product_congr`,
+  {forward}`TauCeti.BundleDistribution.product_zero_left`,
+  {forward}`TauCeti.BundleDistribution.product_sum_left` and their mirrors: the product depends only
+  on the factors, and is additive over finite sums.
+* {forward}`TauCeti.BundleDistribution.smulLeftDualCLM_product`,
+  {forward}`TauCeti.BundleDistribution.product_smulLeftDualCLM`: multiplying either factor by a
+  smooth function $`g` multiplies the product by $`g`. In the chart readings this is
+  {name}`Distribution.smulLeftCLMOfContDiffOn_product`.
+* {forward}`TauCeti.BundleDistribution.noOppositeCovectors_of_waveFrontSet_eq_empty_left`,
+  {forward}`TauCeti.BundleDistribution.noOppositeCovectors_ofSection_left` and their mirrors: a
+  distribution with empty wave front set, such as a smooth function, can be multiplied with every
+  distribution.
+* {forward}`TauCeti.BundleDistribution.ofSection_product`,
+  {forward}`TauCeti.BundleDistribution.product_ofSection`: the product with a smooth function $`f`
+  is the multiple $`f T`.
+* {forward}`TauCeti.BundleDistribution.waveFrontSet_product_subset`: Hörmander's bound for the wave
+  front set of the product.
+* {forward}`TauCeti.BundleDistribution.singularSupport_product_subset`: the singular support of
+  $`S T` lies in the union of those of $`S` and $`T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.10 (the product of distributions and its wave front set), §8.2 after
   Theorem 8.2.4 (wave front sets and operations on manifolds) and §6.3 (distributions on manifolds
   as compatible families of chart distributions).
@@ -138,16 +151,16 @@ variable {F F' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimens
   [ContMDiffVectorBundle ∞ F' W I]
   {S S' : BundleDistribution I M F V} {T T' : BundleDistribution I M F' W}
 
-/-- The distributional sections `S` and `T`, of possibly different bundles, have **no opposite
-covectors** if no covector `(x, ξ)` of the wave front set of `S` has its opposite `(x, -ξ)` in the
-wave front set of `T`. This is Hörmander's condition for the product `S T`, the manifold analogue
-of `Distribution.NoOppositeCovectorsOn` over single points. -/
+/-- The distributional sections {lean}`S` and {lean}`T`, of possibly different bundles, have *no
+opposite covectors* if no covector $`(x, \xi)` of the wave front set of {lean}`S` has its opposite
+$`(x, -\xi)` in the wave front set of {lean}`T`. This is Hörmander's condition for the product
+$`S T`, the manifold analogue of {name}`Distribution.NoOppositeCovectorsOn` over single points. -/
 def NoOppositeCovectors (S : BundleDistribution I M F V) (T : BundleDistribution I M F' W) :
     Prop :=
   ∀ x (ξ : TangentSpace I x →L[ℝ] ℝ), TotalSpace.mk x ξ ∈ BundleTest.waveFrontSet I S →
     TotalSpace.mk x (-ξ) ∉ BundleTest.waveFrontSet I T
 
-/-- Unfolding `TauCeti.BundleDistribution.NoOppositeCovectors`. -/
+/-- Unfolding {name}`TauCeti.BundleDistribution.NoOppositeCovectors`. -/
 theorem noOppositeCovectors_iff : NoOppositeCovectors S T ↔
     ∀ x (ξ : TangentSpace I x →L[ℝ] ℝ), TotalSpace.mk x ξ ∈ BundleTest.waveFrontSet I S →
       TotalSpace.mk x (-ξ) ∉ BundleTest.waveFrontSet I T :=
@@ -210,7 +223,7 @@ theorem NoOppositeCovectors.sum_right {ι : Type*} (s : Finset ι)
   (NoOppositeCovectors.sum_left s fun i ↦ (h i).symm).symm
 
 /-- Multiplying the first factor by a smooth function keeps Hörmander's condition, since
-`WF(g S) ⊆ WF(S)`. -/
+$`\operatorname{WF}(g S) \subseteq \operatorname{WF}(S)`. -/
 theorem NoOppositeCovectors.smulLeftDualCLM_left (h : NoOppositeCovectors S T)
     (g : C^∞⟮I, M; ℝ⟯) : NoOppositeCovectors (BundleTest.smulLeftDualCLM g S) T :=
   h.mono (fun _ hp ↦ (BundleTest.waveFrontSet_smulLeftDualCLM_subset g S hp).1) subset_rfl
@@ -226,8 +239,9 @@ variable {S S' T T' : BundleDistribution I M ℝ (Trivial M ℝ)}
 
 variable [I.Boundaryless]
 
-/-- **Hörmander's condition in charts.** If `S` and `T` have no opposite covectors, then at every
-point the readings of `S` and `T` in the preferred chart at `α` have no opposite covectors. -/
+/-- *Hörmander's condition in charts.* If {lean}`S` and {lean}`T` have no opposite covectors, then
+at every point the readings of {lean}`S` and {lean}`T` in the preferred chart at {lean}`α` have no
+opposite covectors. -/
 theorem noOppositeCovectorsOn_chartReading (h : NoOppositeCovectors S T) (α : M) (z : E) :
     NoOppositeCovectorsOn (S.chartReading α) (T.chartReading α) {z} := by
   rw [noOppositeCovectorsOn_singleton_iff]
@@ -246,9 +260,9 @@ theorem noOppositeCovectorsOn_chartReading (h : NoOppositeCovectors S T) (α : M
   exact h y _ (BundleTest.mk_mem_waveFrontSet_of_mem_waveFrontSet_chartReading hy hS)
     (hneg ▸ BundleTest.mk_mem_waveFrontSet_of_mem_waveFrontSet_chartReading hy hT)
 
-/-- A frequency which is zero or a covector of the wave front set of the reading of `T` at `c_x x`
-in the preferred chart `c_x` at `x` is the reading of a covector at `x` which is zero or lies in
-the wave front set of `T`. -/
+/-- A frequency which is zero or a covector of the wave front set of the reading of {lean}`T` at
+$`c_x x` in the preferred chart $`c_x` at {lean}`x` is the reading of a covector at {lean}`x` which
+is zero or lies in the wave front set of {lean}`T`. -/
 private theorem toDual_comp_mfderiv_mem_insert_zero {x : M} {u : E}
     (hu : u ∈ insert 0 {v | (scalarDensityChart I x x, v) ∈ (T.chartReading x).waveFrontSet}) :
     toDual ℝ E u ∘L mfderiv I 𝓘(ℝ, E) (scalarDensityChart I x) x ∈
@@ -266,15 +280,18 @@ section Product
 variable [MeasurableSpace E] [BorelSpace E] (h : NoOppositeCovectors S T)
 
 include h in
-/-- The Euclidean product of the readings of `S` and `T` in the preferred chart at `α`, divided by
-the constant `c_E` with `μ_E = c_E • volume` for the Haar measure `μ_E` of `Module.finBasis ℝ E`. -/
+/-- The Euclidean product of the readings of {lean}`S` and {lean}`T` in the preferred chart at
+{lean}`α`, divided by the constant $`c_E` with $`\mu_E = c_E \cdot \operatorname{volume}` for the
+Haar measure $`\mu_E` of {lean}`Module.finBasis ℝ E`. -/
 private def productReading (α : M) :
     𝓓'(⟨(scalarDensityChart I α).target, (scalarDensityChart I α).open_target⟩, ℂ) :=
   (Measure.addHaarScalarFactor (Module.finBasis ℝ E).addHaar volume : ℝ)⁻¹ •
     (S.chartReading α).product (T.chartReading α) (noOppositeCovectorsOn_chartReading h α)
 
-/-- The Euclidean products of the readings of `S` and `T` form a compatible family: with the chart
-transition `κ = c_α ∘ c_β⁻¹`, `S_β T_β = (κ^* S_α) (κ^* T_α) = κ^* (S_α T_α)`. -/
+/-- The Euclidean products of the readings of {lean}`S` and {lean}`T` form a compatible family: with
+the chart transition $`\kappa = c_{\alpha} \circ c_{\beta}^{-1}`,
+$`S_{\beta} T_{\beta} = (\kappa^* S_{\alpha}) (\kappa^* T_{\alpha}) = \kappa^* (S_{\alpha} T_{\alpha})`.
+-/
 private theorem isCompatibleChartFamily_productReading :
     IsCompatibleChartFamily I
       (fun α ↦ ⟨(scalarDensityChart I α).target, (scalarDensityChart I α).open_target⟩)
@@ -284,30 +301,31 @@ private theorem isCompatibleChartFamily_productReading :
     compCLMOfOpenPartialHomeomorph_product]
   congr 2 <;> exact restrictCLM_chartReading_eq_compCLMOfOpenPartialHomeomorph _ α β hB
 
-/-- The Euclidean products of the readings of `S` and `T` are real distributions. -/
+/-- The Euclidean products of the readings of {lean}`S` and {lean}`T` are real distributions. -/
 private theorem mapCLM_conj_productReading (α : M) :
     mapCLM Complex.conjCLE.toContinuousLinearMap (productReading h α) = productReading h α := by
   rw [productReading, map_smul, mapCLM_conj_product]
   congr 2 <;> exact mapCLM_conj_chartReading _ α
 
 variable (S T) in
-/-- **The product of scalar distributions on a manifold** (Hörmander I, Theorem 8.2.10). Let `S`
-and `T` be scalar distributions such that no covector `(x, ξ)` of the wave front set of `S` has its
-opposite `(x, -ξ)` in the wave front set of `T`. Then `S T` is the scalar distribution whose
-reading in the preferred chart at each point `α` is the Euclidean product `S_α T_α` of the readings
-of `S` and `T`, divided by the constant `c_E` relating the Haar measure in which the readings pair
-with functions to the volume (`TauCeti.BundleDistribution.chartReading_product`). It extends
-multiplication by smooth functions (`TauCeti.BundleDistribution.ofSection_product`). -/
+/-- *The product of scalar distributions on a manifold* (Hörmander I, Theorem 8.2.10). Let {lean}`S`
+and {lean}`T` be scalar distributions such that no covector $`(x, \xi)` of the wave front set of
+{lean}`S` has its opposite $`(x, -\xi)` in the wave front set of {lean}`T`. Then $`S T` is the
+scalar distribution whose reading in the preferred chart at each point $`\alpha` is the Euclidean
+product $`S_{\alpha} T_{\alpha}` of the readings of {lean}`S` and {lean}`T`, divided by the constant
+$`c_E` relating the Haar measure in which the readings pair with functions to the volume
+({forward}`TauCeti.BundleDistribution.chartReading_product`). It extends multiplication by smooth
+functions ({forward}`TauCeti.BundleDistribution.ofSection_product`). -/
 def product : BundleDistribution I M ℝ (Trivial M ℝ) :=
   ofChartReadings (fun _ ↦ le_rfl) extChartAt_mem_scalarDensityChart_target
     (mapCLM_conj_productReading h) (isCompatibleChartFamily_productReading h)
 
-/-- **The product in charts.** The reading of `S T` in the preferred chart at `α` is the Euclidean
-product of the readings of `S` and `T`, divided by the constant `c_E` with `μ_E = c_E • volume`.
-This compares the Haar measure `μ_E` of the basis `Module.finBasis ℝ E`, in which the readings of
-functions are regular distributions (`TauCeti.BundleDistribution.chartReading_ofSection`), with the
-volume of `E`, for which the Euclidean product extends the product of functions
-(`Distribution.ofFun_product`). -/
+/-- *The product in charts.* The reading of $`S T` in the preferred chart at {lean}`α` is the
+Euclidean product of the readings of {lean}`S` and {lean}`T`, divided by the constant $`c_E` with
+$`\mu_E = c_E \cdot \operatorname{volume}`. This compares the Haar measure $`\mu_E` of the basis
+{lean}`Module.finBasis ℝ E`, in which the readings of functions are regular distributions
+({name}`TauCeti.BundleDistribution.chartReading_ofSection`), with the volume of {lean}`E`, for which
+the Euclidean product extends the product of functions ({name}`Distribution.ofFun_product`). -/
 @[simp]
 theorem chartReading_product (α : M) :
     (S.product T h).chartReading α =
@@ -318,9 +336,10 @@ theorem chartReading_product (α : M) :
     (isCompatibleChartFamily_productReading h) α
   rwa [restrictCLM_self] at hα
 
-/-- **Characterization of the product.** A scalar distribution on `M` is `S T` exactly when its
-reading in every preferred chart is the Euclidean product of the readings of `S` and `T`, divided
-by the constant `c_E` of `TauCeti.BundleDistribution.chartReading_product`. -/
+/-- *Characterization of the product.* A scalar distribution on {lean}`M` is $`S T` exactly when its
+reading in every preferred chart is the Euclidean product of the readings of {lean}`S` and
+{lean}`T`, divided by the constant $`c_E` of
+{name}`TauCeti.BundleDistribution.chartReading_product`. -/
 theorem eq_product_iff {P : BundleDistribution I M ℝ (Trivial M ℝ)} :
     P = S.product T h ↔ ∀ α, P.chartReading α =
       (Measure.addHaarScalarFactor (Module.finBasis ℝ E).addHaar volume : ℝ)⁻¹ •
@@ -424,13 +443,13 @@ theorem product_sum_right {ι : Type*} (s : Finset ι)
     simp only [Finset.sum_insert ha]
     rw [product_add_right (h a) (NoOppositeCovectors.sum_right s h), ih]
 
-/-- **The product is commutative.** -/
+/-- *The product is commutative.* -/
 theorem product_comm (h : NoOppositeCovectors S T) : T.product S h.symm = S.product T h := by
   refine (eq_product_iff _).2 fun α ↦ ?_
   rw [chartReading_product, Distribution.product_comm]
 
-/-- **The product with a smooth multiple, on the left.** Multiplying the first factor by a smooth
-function `g` multiplies the product by `g`: `(g S) T = g (S T)`. -/
+/-- *The product with a smooth multiple, on the left.* Multiplying the first factor by a smooth
+function {lean}`g` multiplies the product by {lean}`g`: $`(g S) T = g (S T)`. -/
 theorem smulLeftDualCLM_product (g : C^∞⟮I, M; ℝ⟯) (h : NoOppositeCovectors S T) :
     product (BundleTest.smulLeftDualCLM g S) T (h.smulLeftDualCLM_left g) =
       BundleTest.smulLeftDualCLM g (S.product T h) := by
@@ -440,8 +459,8 @@ theorem smulLeftDualCLM_product (g : C^∞⟮I, M; ℝ⟯) (h : NoOppositeCovect
   congr 2
   exact (chartReading_smulLeftDualCLM g S α).symm
 
-/-- **The product with a smooth multiple, on the right.** Multiplying the second factor by a smooth
-function `g` multiplies the product by `g`: `S (g T) = g (S T)`. -/
+/-- *The product with a smooth multiple, on the right.* Multiplying the second factor by a smooth
+function {lean}`g` multiplies the product by {lean}`g`: $`S (g T) = g (S T)`. -/
 theorem product_smulLeftDualCLM (g : C^∞⟮I, M; ℝ⟯) (h : NoOppositeCovectors S T) :
     S.product (BundleTest.smulLeftDualCLM g T) (h.smulLeftDualCLM_right g) =
       BundleTest.smulLeftDualCLM g (S.product T h) := by
@@ -471,9 +490,9 @@ theorem noOppositeCovectors_ofSection_right (f : C^∞⟮I, M; ℝ⟯)
     NoOppositeCovectors S (ofSection I ℝ (W := Trivial M ℝ) f) :=
   (noOppositeCovectors_ofSection_left f S).symm
 
-/-- **The product with a smooth function, on the left.** The product of a smooth function `f`,
-viewed as a scalar distribution, with a scalar distribution `T` is the multiple `f T` of `T`
-(`TauCeti.BundleTest.smulLeftDualCLM`). -/
+/-- *The product with a smooth function, on the left.* The product of a smooth function {lean}`f`,
+viewed as a scalar distribution, with a scalar distribution {lean}`T` is the multiple $`f T` of
+{lean}`T` ({name}`TauCeti.BundleTest.smulLeftDualCLM`). -/
 @[simp]
 theorem ofSection_product (f : C^∞⟮I, M; ℝ⟯)
     (h : NoOppositeCovectors (ofSection I ℝ (W := Trivial M ℝ) f) T) :
@@ -502,8 +521,9 @@ theorem ofSection_product (f : C^∞⟮I, M; ℝ⟯)
   rw [chartReading_smulLeftDualCLM, hprod, ofFun_product hg, Complex.coe_smul (E := 𝓓'(_, ℂ)),
     inv_smul_smul₀ hk]
 
-/-- **The product with a smooth function, on the right.** The product of a scalar distribution `T`
-with a smooth function `f`, viewed as a scalar distribution, is the multiple `f T` of `T`. -/
+/-- *The product with a smooth function, on the right.* The product of a scalar distribution
+{lean}`T` with a smooth function {lean}`f`, viewed as a scalar distribution, is the multiple $`f T`
+of {lean}`T`. -/
 @[simp]
 theorem product_ofSection (f : C^∞⟮I, M; ℝ⟯)
     (h : NoOppositeCovectors T (ofSection I ℝ (W := Trivial M ℝ) f)) :
@@ -518,10 +538,11 @@ section WaveFrontSet
 
 variable [MeasurableSpace E] [BorelSpace E] (h : NoOppositeCovectors S T)
 
-/-- **The wave front set of a product** (Hörmander I, Theorem 8.2.10). If no covector `(x, ξ)` of
-the wave front set of `S` has its opposite `(x, -ξ)` in the wave front set of `T`, then every
-covector `(x, ζ)` of the wave front set of `S T` is a sum `ζ = ξ + η`, where `ξ` is `0` or a
-covector of `WF(S)` at `x`, and `η` is `0` or a covector of `WF(T)` at `x`. -/
+/-- *The wave front set of a product* (Hörmander I, Theorem 8.2.10). If no covector $`(x, \xi)` of
+the wave front set of {lean}`S` has its opposite $`(x, -\xi)` in the wave front set of {lean}`T`,
+then every covector $`(x, \zeta)` of the wave front set of $`S T` is a sum $`\zeta = \xi + \eta`,
+where $`\xi` is $`0` or a covector of $`\operatorname{WF}(S)` at $`x`, and $`\eta` is $`0` or a
+covector of $`\operatorname{WF}(T)` at $`x`. -/
 theorem waveFrontSet_product_subset :
     BundleTest.waveFrontSet I (S.product T h) ⊆
       {p | p.snd ∈ insert 0 {ξ | TotalSpace.mk p.proj ξ ∈ BundleTest.waveFrontSet I S} +
@@ -556,8 +577,8 @@ theorem waveFrontSet_product_subset :
   -- `c x` rather than in `E`; both sides are `⟪a, D c(x) v⟫ + ⟪b, D c(x) v⟫` at every `v`.
   rfl
 
-/-- **The singular support of a product.** The product `S T` is smooth wherever both `S` and `T`
-are: its singular support lies in the union of theirs. -/
+/-- *The singular support of a product.* The product $`S T` is smooth wherever both {lean}`S` and
+{lean}`T` are: its singular support lies in the union of theirs. -/
 theorem singularSupport_product_subset :
     BundleTest.singularSupport I (S.product T h) ⊆
       BundleTest.singularSupport I S ∪ BundleTest.singularSupport I T := by

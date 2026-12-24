@@ -13,39 +13,45 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Basic
 import TauCeti.Analysis.Complex.Wirtinger.IteratedFDeriv
 import TauCeti.Analysis.Sobolev.Wkp.SmoothCoefficients
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev realization of the formal adjoint of a real Cauchy–Riemann operator
 
 On a compact complex curve with a smooth conformal metric, fix a finite atlas of a complex vector
-bundle with a smooth real metric. Let `D` be a smooth real Cauchy–Riemann operator and `cov`
-an auxiliary smooth connection on the bundle. The operator `hD.formalAdjoint cov` extends to a
-bounded real-linear map from `W^{1,q}` forms of type `(0,1)` to `L^q` sections for `1 ≤ q < ∞`.
-The type of the forms uses the complex structure of the atlas. The operator `D` can use any
-smooth almost complex structure on the base. When this is the structure of the atlas, the fibre
-metric is Hermitian and `cov` preserves it, `hD.formalAdjoint cov` is the formal adjoint of `D`
-on smooth `(0,1)`-forms
-(`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint`) and does not depend on `cov`
-(`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_eq_of_isMetricCompatible`).
-In each chart of a finite bundle atlas the operator is given by the classical chart formula,
-with the weak derivative replacing the classical derivative. The coefficients are smooth near
-the compact closure of the chart image. `C¹` forms have compatible images in these charts,
-so density and closedness of the space of compatible tuples give a global realization.
+bundle with a smooth real metric. Let $`D` be a smooth real Cauchy–Riemann operator and
+$`\operatorname{cov}` an auxiliary smooth connection on the bundle. The operator
+{name}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint` of $`hD` and $`\operatorname{cov}` extends
+to a bounded real-linear map from $`W^{1,q}` forms of type $`(0,1)` to $`L^q` sections for
+$`1 \le q < \infty`. The type of the forms uses the complex structure of the atlas. The operator
+$`D` can use any smooth almost complex structure on the base. When this is the structure of the
+atlas, the fibre metric is Hermitian and $`\operatorname{cov}` preserves it,
+{name}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint` of $`hD` and $`\operatorname{cov}` is the
+formal adjoint of $`D` on smooth $`(0,1)`-forms
+({name}`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint`) and does not depend on
+$`\operatorname{cov}`
+({name}`TauCeti.IsRealCauchyRiemannOperator.formalAdjoint_eq_of_isMetricCompatible`). In each chart
+of a finite bundle atlas the operator is given by the classical chart formula, with the weak
+derivative replacing the classical derivative. The coefficients are smooth near the compact closure
+of the chart image. $`C^1` forms have compatible images in these charts, so density and closedness
+of the space of compatible tuples give a global realization.
 
 ## Main definitions
 
-* `TauCeti.IsRealCauchyRiemannOperator.formalAdjointSobolevL`: the bounded realization.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjointSobolevL`: the bounded realization.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.chartValueL_formalAdjointSobolevL_ae`:
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_formalAdjointSobolevL_ae`:
   the weak chart formula.
-* `TauCeti.IsRealCauchyRiemannOperator.formalAdjointSobolevL_ofContMDiffSection`: agreement with the
-  classical operator on `C¹` forms.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.formalAdjointSobolevL_ofContMDiffSection`: agreement
+  with the classical operator on $`C^1` forms.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, the formal adjoint after Lemma C.1.9.
 -/
 
@@ -85,8 +91,8 @@ variable [RiemannianBundle V] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘
     ⟪ofComplexManifold ℂ M x u, ofComplexManifold ℂ M x v⟫ = ⟪u, v⟫)
   (μ : Measure ℂ) [μ.IsAddHaarMeasure] (q : ℝ≥0∞) [Fact (1 ≤ q)]
 
-/-- Twice the complex-linear part of the derivative of the evaluation of a one-form at `1`,
-read at the vector `1`. -/
+/-- Twice the complex-linear part of the derivative of the evaluation of a one-form at $`1`,
+read at the vector $`1`. -/
 private def derivativeAtOneL : (ℂ →L[ℝ] ℂ →L[ℝ] F) →L[ℝ] F :=
   (2 : ℝ) • wirtingerOne.comp
     ((compL ℝ ℂ (ℂ →L[ℝ] F) F) (apply ℝ F (1 : ℂ)))
@@ -100,12 +106,12 @@ private theorem derivativeAtOneL_apply (X : ℂ →L[ℝ] ℂ →L[ℝ] F) :
   rw [← algebraMap_smul ℂ (2 : ℝ), smul_smul]
   norm_num
 
-/-- The operator-norm group on `ℂ →L[ℝ] ℂ →L[ℝ] F`, supplied once here because synthesizing it
+/-- The operator-norm group on {lean}`ℂ →L[ℝ] ℂ →L[ℝ] F`, supplied once here because synthesizing it
 exceeds the default instance budget. -/
 local instance instNormedAddCommGroupCLMCLMAdjoint : NormedAddCommGroup (ℂ →L[ℝ] ℂ →L[ℝ] F) :=
   ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
 
-/-- The `j`th coordinate of `derivativeAtOneL`. -/
+/-- The {lean}`j`th coordinate of {name}`derivativeAtOneL`. -/
 private def derivCoordAtOneL (j : Fin (finrank ℝ F)) : (ℂ →L[ℝ] ℂ →L[ℝ] F) →L[ℝ] ℝ :=
   ((finBasis ℝ F).coord j).toContinuousLinearMap.comp derivativeAtOneL
 
@@ -130,7 +136,7 @@ private theorem contDiffOn_inv_chartConformalFactor (i : Fin A.n) :
     ContDiffOn ℝ ∞ (fun y ↦ (A.chartConformalFactor i y)⁻¹) (A.chart i).target :=
   (A.contDiffOn_chartConformalFactor i).inv fun _ hy ↦ (A.chartConformalFactor_pos i hy).ne'
 
-/-- Multiplication by the zeroth-order coefficient, composed with evaluation at `1`. -/
+/-- Multiplication by the zeroth-order coefficient, composed with evaluation at $`1`. -/
 private def adjointZerothMultiplierL (i : Fin A.n) :
     (Fin (finrank ℝ (ℂ →L[ℝ] F)) → Wkp μ (A.tangentHom.sectionChartData.image i) q 0) →L[ℝ]
       (Fin (finrank ℝ F) → Wkp μ (A.tangentHom.sectionChartData.image i) q 0) :=
@@ -150,14 +156,14 @@ private def adjointZerothOrderL (i : Fin A.n) :
       ∀ _ : Fin (finrank ℝ (ℂ →L[ℝ] F)), Wkp μ (A.tangentHom.sectionChartData.image j) q 0) i).comp
       (SectionChartData.SobolevData.mapL fun _ ↦ Wkp.lowerOrderL 0))
 
-/-- The `j`th coordinate of the first-order part of the adjoint before multiplication by the
+/-- The {lean}`j`th coordinate of the first-order part of the adjoint before multiplication by the
 inverse conformal factor. -/
 private def adjointDerivCoordL (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     A.tangentHom.sectionChartData.SobolevData μ q 1 →L[ℝ]
       Lp ℝ q (μ.restrict (A.tangentHom.sectionChartData.image i)) :=
   ((derivCoordAtOneL j).compLpL q _).comp (A.tangentHom.sectionChartData.chartDerivL μ q i)
 
-/-- The `j`th component of the first-order term, including the inverse conformal factor. -/
+/-- The {lean}`j`th component of the first-order term, including the inverse conformal factor. -/
 private def adjointFirstOrderL (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     A.tangentHom.sectionChartData.SobolevData μ q 1 →L[ℝ]
       Wkp μ (A.tangentHom.sectionChartData.image i) q 0 :=
@@ -167,7 +173,8 @@ private def adjointFirstOrderL (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     ((A.tangentHom.closure_image_subset_target_inter_preimage_baseSet i).trans inter_subset_left)
     0 (contDiffOn_inv_chartConformalFactor A i)).comp (adjointDerivCoordL A μ q i j)
 
-/-- The `j`th component of the chart formula of the adjoint, on the chart image for one-forms. -/
+/-- The {lean}`j`th component of the chart formula of the adjoint, on the chart image for one-forms.
+-/
 private def adjointChartL (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     A.tangentHom.sectionChartData.SobolevData μ q 1 →L[ℝ]
       Wkp μ (A.tangentHom.sectionChartData.image i) q 0 :=
@@ -258,7 +265,7 @@ private theorem value_adjointChartL_ae (i : Fin A.n) (j : Fin (finrank ℝ F))
     value_adjointFirstOrderL_ae A μ q i j w] with y hz hd
   simp only [Pi.sub_apply, hz, hd, map_sub, sub_apply]
 
-/-- The adjoint of a Sobolev `(0,1)`-form, as a tuple of chart data. -/
+/-- The adjoint of a Sobolev $`(0,1)`-form, as a tuple of chart data. -/
 private def adjointDataL : zeroOneSobolevSections A μ q 1 →L[ℝ]
     A.sectionChartData.SobolevData μ q 0 :=
   (ContinuousLinearMap.pi fun i ↦ ContinuousLinearMap.pi fun j ↦
@@ -267,8 +274,8 @@ private def adjointDataL : zeroOneSobolevSections A μ q 1 →L[ℝ]
     ((A.tangentHom.sectionChartData.sobolevSections μ q 1).subtypeL.comp
       (zeroOneSobolevSections A μ q 1).subtypeL)
 
-/-- The `(i, j)` component of `adjointDataL` is the restriction of `adjointChartL` to the chart
-image. -/
+/-- The $`(i, j)` component of {name}`adjointDataL` is the restriction of {name}`adjointChartL` to
+the chart image. -/
 private theorem adjointDataL_apply (w : zeroOneSobolevSections A μ q 1) (i : Fin A.n)
     (j : Fin (finrank ℝ F)) :
     adjointDataL A hD cov hDs μ q w i j =
@@ -329,10 +336,12 @@ private theorem chartValueL_adjointDataL_ofContMDiffSection_ae
     (Filter.Eventually.of_forall hη) hr.differentiableAt, hr.fderiv]
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply]
 
-/-- The bounded Sobolev realization of `hD.formalAdjoint cov` for an auxiliary smooth connection
-`cov`, from order-one `(0,1)`-forms to order-zero sections, for every finite exponent `q ≥ 1`.
-This realizes the formal adjoint of `D` when `D` uses the complex structure of the atlas,
-the fibre metric is Hermitian and the connection preserves it. -/
+/-- The bounded Sobolev realization of the formal adjoint
+{name (full := TauCeti.IsRealCauchyRiemannOperator.formalAdjoint)}`formalAdjoint` of {lean}`hD`
+for an auxiliary smooth connection {lean}`cov`, from order-one $`(0,1)`-forms to order-zero
+sections, for every finite exponent $`q \ge 1`. This realizes the formal adjoint of {lean}`D` when
+{lean}`D` uses the complex structure of the atlas, the fibre metric is Hermitian and the connection
+preserves it. -/
 def formalAdjointSobolevL (hq : q ≠ ⊤) :
     zeroOneSobolevSections A μ q 1 →L[ℝ] SobolevSection A μ q 0 :=
   (adjointDataL A hD cov hDs μ q).codRestrict
@@ -353,7 +362,7 @@ def formalAdjointSobolevL (hq : q ≠ ⊤) :
           (chartValueL_adjointDataL_ofContMDiffSection_ae A hD cov hDs hJ μ q η₁ hη₁ u hu i).trans
             (A.sectionChartData_coord_ae_eq μ i _).symm⟩
 
-/-- **The weak chart formula.** The chart reading of the Sobolev adjoint is given almost everywhere
+/-- *The weak chart formula.* The chart reading of the Sobolev adjoint is given almost everywhere
 by the classical formula with the weak derivative of the one-form reading. -/
 theorem chartValueL_formalAdjointSobolevL_ae (hq : q ≠ ⊤) (i : Fin A.n)
     (w : zeroOneSobolevSections A μ q 1) :
@@ -368,7 +377,7 @@ theorem chartValueL_formalAdjointSobolevL_ae (hq : q ≠ ⊤) (i : Fin A.n)
   rw [formalAdjointSobolevL, ContinuousLinearMap.coe_codRestrict_apply]
   exact chartValueL_adjointDataL_ae A hD cov hDs μ q i w
 
-/-- **Agreement on `C¹` forms.** The Sobolev adjoint applied to a `C¹` `(0,1)`-form gives
+/-- *Agreement on $`C^1` forms.* The Sobolev adjoint applied to a $`C^1` $`(0,1)`-form gives
 the order-zero Sobolev section of its classical formal adjoint. -/
 theorem formalAdjointSobolevL_ofContMDiffSection (hq : q ≠ ⊤)
     (η : Cₛ^1⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F, fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯)

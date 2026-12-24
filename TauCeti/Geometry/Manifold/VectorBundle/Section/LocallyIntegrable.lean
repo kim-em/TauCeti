@@ -21,9 +21,9 @@ set_option doc.verso true
 # Local integrability of sections in preferred charts
 
 A section is *locally integrable* ({forward}`TauCeti.LocallyIntegrableSection`) when its local
-representatives {name}`TauCeti.FirstJetBundle.localRep` applied to $`I`, $`G`, $`u` and α in the preferred chart and trivialization
-at every point $`\alpha` are locally integrable where they are defined, for the Haar measure of the
-fixed basis of the model.
+representatives {name}`TauCeti.FirstJetBundle.localRep` applied to $`I`, $`G`, $`u` and α in the
+preferred chart and trivialization at every point $`\alpha` are locally integrable where they are
+defined, for the Haar measure of the fixed basis of the model.
 
 For a real vector bundle with normed model fibre over a $`C^1` manifold, even with boundary or
 corners, it suffices to check local integrability on any open cover subordinate to preferred charts
@@ -263,7 +263,7 @@ theorem _root_.IsCompact.integrableOn_localRep_of_locallyIntegrableOn {μ : Meas
 variable (I G) in
 /-- For a real vector bundle with normed model fibre on a $`C^1` manifold, a section is locally
 integrable if and only if its representatives on an open cover are locally integrable for one
-additive Haar measure on the model. Each {lean}`D j` must lie in the common domain of the chart and
+additive Haar measure on the model. Each $`D(j)` must lie in the common domain of the chart and
 trivialization at $`\beta j`. The frame changes on overlaps are continuous linear maps. -/
 theorem locallyIntegrableSection_iff_of_iUnion_eq_univ {ι : Type*} (β : ι → M) (D : ι → Set M)
     (hD : ∀ j, IsOpen (D j)) (hDβ : ∀ j, D j ⊆ FirstJetBundle.baseSet (H := H) G W (β j))

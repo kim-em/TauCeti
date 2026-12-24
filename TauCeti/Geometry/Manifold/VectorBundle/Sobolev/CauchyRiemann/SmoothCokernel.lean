@@ -12,25 +12,29 @@ import TauCeti.Algebra.Module.LinearMap.Index
 import TauCeti.Analysis.Fredholm.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Fredholm
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth and Sobolev cokernels of a real Cauchy–Riemann operator
 
-The map from a smooth `(0,1)`-form to its Sobolev class identifies the two cokernels.
+The map from a smooth $`(0,1)`-form to its Sobolev class identifies the two cokernels.
 Smooth range regularity proves injectivity. Density of smooth forms and the Fredholm property
 of the Sobolev realization prove surjectivity for finite exponents.
 
 ## Main results
 
-* `TauCeti.smoothZeroOneSectionsToSobolev`: smooth `(0,1)`-forms as Sobolev forms, injective
-  (`TauCeti.smoothZeroOneSectionsToSobolev_injective`) with dense range for `p ≠ ∞`
-  (`TauCeti.denseRange_smoothZeroOneSectionsToSobolev`).
-* `TauCeti.IsRealCauchyRiemannOperator.cokerSmoothLEquivSobolevL`: for `1 < p < ∞` the smooth and
-  Sobolev cokernels are linearly equivalent, as an instance of `LinearMap.cokerEquivOfRegularity`.
+* {forward}`TauCeti.smoothZeroOneSectionsToSobolev`: smooth $`(0,1)`-forms as Sobolev forms,
+  injective ({forward}`TauCeti.smoothZeroOneSectionsToSobolev_injective`) with dense range for
+  $`p \ne \infty` ({forward}`TauCeti.denseRange_smoothZeroOneSectionsToSobolev`).
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.cokerSmoothLEquivSobolevL`: for $`1 < p < \infty`
+  the smooth and Sobolev cokernels are linearly equivalent, as an instance of
+  {name}`LinearMap.cokerEquivOfRegularity`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i) (regularity of the cokernel).
 -/
 
@@ -62,7 +66,7 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (p) in
-/-- A smooth `(0,1)`-form as a Sobolev section of order zero. -/
+/-- A smooth $`(0,1)`-form as a Sobolev section of order zero. -/
 def smoothZeroOneSectionsToSobolev :
     smoothZeroOneSections F V →ₗ[ℝ] zeroOneSobolevSections A volume p 0 :=
   ((SobolevSection.ofContMDiffSection A.tangentHom volume p 0).comp
@@ -80,7 +84,7 @@ theorem coe_smoothZeroOneSectionsToSobolev (η : smoothZeroOneSections F V) :
     Submodule.subtype_apply, ContMDiffSection.ofLE_eq_mk]
 
 variable (p) in
-/-- The map from smooth `(0,1)`-forms to their Sobolev sections is injective. -/
+/-- The map from smooth $`(0,1)`-forms to their Sobolev sections is injective. -/
 theorem smoothZeroOneSectionsToSobolev_injective :
     Function.Injective (smoothZeroOneSectionsToSobolev A p) := fun η η' h ↦ by
   have h' := congrArg Subtype.val h
@@ -89,7 +93,8 @@ theorem smoothZeroOneSectionsToSobolev_injective :
   exact Subtype.ext (ContMDiffSection.ext fun x ↦ congrArg (· x) h'')
 
 variable [T2Space M] in
-/-- For `p ≠ ∞`, smooth `(0,1)`-forms are dense in the Sobolev `(0,1)`-forms of order zero. -/
+/-- For $`p \ne \infty`, smooth $`(0,1)`-forms are dense in the Sobolev $`(0,1)`-forms of order
+zero. -/
 theorem denseRange_smoothZeroOneSectionsToSobolev (hp_top : p ≠ ⊤) :
     DenseRange (smoothZeroOneSectionsToSobolev A p) :=
   (dense_ofContMDiffSection_zeroOneSobolevSections A volume 0 hp_top).mono <| by
@@ -113,7 +118,7 @@ theorem sobolevL_ofContMDiffSection (s : Cₛ^∞⟮𝓘(ℝ, ℂ); F, V⟯) :
       (coe_smoothZeroOneSectionsToSobolev A _).symm)
 
 include hD hDs in
-/-- `sobolevL_ofContMDiffSection` as a commuting square of linear maps. -/
+/-- {name}`sobolevL_ofContMDiffSection` as a commuting square of linear maps. -/
 private theorem sobolevL_ofContMDiffSection_ofLE (s : Cₛ^∞⟮𝓘(ℝ, ℂ); F, V⟯) :
     hD.sobolevL A hDs volume p
       ((SobolevSection.ofContMDiffSection A volume p 1 ∘ₗ ContMDiffSection.ofLE (by simp)) s) =
@@ -122,9 +127,9 @@ private theorem sobolevL_ofContMDiffSection_ofLE (s : Cₛ^∞⟮𝓘(ℝ, ℂ);
   exact sobolevL_ofContMDiffSection A hD hDs s
 
 include hD hDs in
-/-- **Regularity of Sobolev preimages of smooth forms**, in the form used by
-`LinearMap.cokerEquivOfRegularity`: a Sobolev preimage of a smooth form is the Sobolev class of a
-smooth section. -/
+/-- *Regularity of Sobolev preimages of smooth forms*, in the form used by
+{name}`LinearMap.cokerEquivOfRegularity`: a Sobolev preimage of a smooth form is the Sobolev class
+of a smooth section. -/
 private theorem exists_eq_ofContMDiffSection_of_sobolevL_eq (hp : 1 < p)
     (w : SobolevSection A volume p 1) (η : smoothZeroOneSections F V)
     (h : hD.sobolevL A hDs volume p w = smoothZeroOneSectionsToSobolev A p η) :
@@ -137,8 +142,8 @@ private theorem exists_eq_ofContMDiffSection_of_sobolevL_eq (hp : 1 < p)
   exact ⟨s, by rw [LinearMap.comp_apply, ContMDiffSection.ofLE_eq_mk, hws]⟩
 
 include hD hDs in
-/-- A smooth `(0,1)`-form is in the smooth image of `D` exactly when its Sobolev section is in
-the Sobolev image. This holds for every `1 < p ≤ ∞`. -/
+/-- A smooth $`(0,1)`-form is in the smooth image of {lean}`D` exactly when its Sobolev section is
+in the Sobolev image. This holds for every $`1 < p \le \infty`. -/
 theorem smoothZeroOneSectionsToSobolev_mem_range_sobolevL_iff (hp : 1 < p)
     (η : smoothZeroOneSections F V) :
     smoothZeroOneSectionsToSobolev A p η ∈ (hD.sobolevL A hDs volume p).range ↔
@@ -149,9 +154,9 @@ theorem smoothZeroOneSectionsToSobolev_mem_range_sobolevL_iff (hp : 1 < p)
     (exists_eq_ofContMDiffSection_of_sobolevL_eq A hD hDs hp)]
 
 include hD hDs in
-/-- **Cokernel regularity** (McDuff–Salamon, Theorem C.1.10 (i)). On a closed Riemann surface the
+/-- *Cokernel regularity* (McDuff–Salamon, Theorem C.1.10 (i)). On a closed Riemann surface the
 natural map identifies the smooth and Sobolev cokernels of a real Cauchy–Riemann operator for
-`1 < p < ∞`. -/
+$`1 < p < \infty`. -/
 noncomputable def cokerSmoothLEquivSobolevL (hp : 1 < p) (hp_top : p ≠ ⊤) :
     (smoothZeroOneSections F V ⧸ (hD.smoothL hDs).range) ≃ₗ[ℝ]
       zeroOneSobolevSections A volume p 0 ⧸ (hD.sobolevL A hDs volume p).range :=

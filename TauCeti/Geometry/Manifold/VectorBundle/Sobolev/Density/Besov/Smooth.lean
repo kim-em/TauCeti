@@ -9,55 +9,62 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.BesselPoten
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.LittleBesov
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection.ChartComponent
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.OfSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of smooth sections in the Besov spaces of a compact manifold
 
-A square chart partition `A` of the dual-density bundle `W* ⊗ |Λ|` of a smooth real vector bundle
-`W` over a manifold without boundary defines the Besov spaces `B^s_{p,q}` of distributional
-sections of `W` (`TauCeti.SquareChartPartition.besovSpace`); the partition has finitely many
-charts, so the manifold is compact. A smooth section of `W` has empty singular support, so its
-distributional section is `B^s_{p,q}` for every real `s` and all `1 ≤ p, q ≤ ∞`, and even lies in
-the little Besov space `b^s_{p,∞}` (`TauCeti.SquareChartPartition.littleBesovSpace`). This gives a
-real-linear injection `TauCeti.SquareChartPartition.besovOfContMDiffSection` of the smooth sections
-into each Besov space, compatible with the inclusions between Besov spaces and with the
-identification `B^s_{2,2} = H^s`.
+A square chart partition $`A` of the dual-density bundle $`W^* \otimes |\Lambda|` of a smooth real
+vector bundle $`W` over a manifold without boundary defines the Besov spaces $`B^s_{p,q}` of
+distributional sections of $`W` ({name}`TauCeti.SquareChartPartition.besovSpace`); the partition has
+finitely many charts, so the manifold is compact. A smooth section of $`W` has empty singular
+support, so its distributional section is $`B^s_{p,q}` for every real $`s` and all
+$`1 \le p, q \le \infty`, and even lies in the little Besov space $`b^s_{p,\infty}`
+({name}`TauCeti.SquareChartPartition.littleBesovSpace`). This gives a real-linear injection
+{forward}`TauCeti.SquareChartPartition.besovOfContMDiffSection` of the smooth sections into each
+Besov space, compatible with the inclusions between Besov spaces and with the identification
+$`B^s_{2,2} = H^s`.
 
 Conversely, the reconstruction of a tuple of Schwartz functions on the charts is the distributional
 section of a smooth section
-(`TauCeti.SquareChartPartition.exists_contMDiffSection_reconstruction_schwartzMap`). The density
-of these reconstructions then transfers to the smooth sections:
+({name}`TauCeti.SquareChartPartition.exists_contMDiffSection_reconstruction_schwartzMap`). The
+density of these reconstructions then transfers to the smooth sections:
 
-* for `p, q < ∞` the smooth sections are dense in `B^s_{p,q}`
-  (`TauCeti.SquareChartPartition.denseRange_besovOfContMDiffSection`);
-* for every `1 ≤ p ≤ ∞` their closure in `B^s_{p,∞}` is the little Besov space `b^s_{p,∞}`
-  (`TauCeti.SquareChartPartition.closure_range_besovOfContMDiffSection`), so they are not dense in
-  `B^s_{p,∞}` whenever `b^s_{p,∞}` is a proper subspace. At `p = q = ∞` this says that the closure
-  of the smooth sections in the Hölder–Zygmund space `𝒞^s` is the little Hölder–Zygmund space.
+* for $`p, q < \infty` the smooth sections are dense in $`B^s_{p,q}`
+  ({forward}`TauCeti.SquareChartPartition.denseRange_besovOfContMDiffSection`);
+* for every $`1 \le p \le \infty` their closure in $`B^s_{p,\infty}` is the little Besov space
+  $`b^s_{p,\infty}` ({forward}`TauCeti.SquareChartPartition.closure_range_besovOfContMDiffSection`),
+  so they are not dense in $`B^s_{p,\infty}` whenever $`b^s_{p,\infty}` is a proper subspace. At
+  $`p = q = \infty` this says that the closure of the smooth sections in the Hölder–Zygmund space
+  $`\mathcal{C}^s` is the little Hölder–Zygmund space.
 
 Since the Besov spaces and the little Besov spaces of two partitions are isomorphic through maps
-that do not change the represented distribution (`TauCeti.SquareChartPartition.besovSpaceCongr`,
-`TauCeti.SquareChartPartition.littleBesovSpaceCongr`), these statements do not depend on the
+that do not change the represented distribution
+({name}`TauCeti.SquareChartPartition.besovSpaceCongr`,
+{name}`TauCeti.SquareChartPartition.littleBesovSpaceCongr`), these statements do not depend on the
 partition.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.memBesov_ofSection`,
-  `TauCeti.SquareChartPartition.memLittleBesov_ofSection`: smooth sections are `B^s_{p,q}` and
-  `b^s_{p,∞}` of every order.
-* `TauCeti.SquareChartPartition.besovOfContMDiffSection`: the inclusion of smooth sections into
-  the Besov space.
-* `TauCeti.SquareChartPartition.denseRange_besovOfContMDiffSection`: density for `p, q < ∞`.
-* `TauCeti.SquareChartPartition.closure_range_besovOfContMDiffSection`: the closure of the smooth
-  sections in `B^s_{p,∞}` is `b^s_{p,∞}`.
+* {forward}`TauCeti.SquareChartPartition.memBesov_ofSection`,
+  {forward}`TauCeti.SquareChartPartition.memLittleBesov_ofSection`: smooth sections are $`B^s_{p,q}`
+  and $`b^s_{p,\infty}` of every order.
+* {forward}`TauCeti.SquareChartPartition.besovOfContMDiffSection`: the inclusion of smooth sections
+  into the Besov space.
+* {forward}`TauCeti.SquareChartPartition.denseRange_besovOfContMDiffSection`: density for
+  $`p, q < \infty`.
+* {forward}`TauCeti.SquareChartPartition.closure_range_besovOfContMDiffSection`: the closure of the
+  smooth sections in $`B^s_{p,\infty}` is $`b^s_{p,\infty}`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976,
-  Theorem 3.4.2(b, c) (density of the Schwartz functions in `B^s_{p,q}` for `p, q < ∞`, and their
-  closure for `q = ∞`).
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, Theorem
+  3.4.2(b, c) (density of the Schwartz functions in $`B^s_{p,q}` for $`p, q < \infty`, and their
+  closure for $`q = \infty`).
 -/
 
 public section
@@ -88,23 +95,24 @@ section MemBesov
 
 variable (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Smooth sections are Besov of every order.** The distributional section of a smooth section is
-`B^s_{p,q}` with respect to `A` for every real `s` and all `1 ≤ p, q ≤ ∞`. -/
+/-- *Smooth sections are Besov of every order.* The distributional section of a smooth section is
+$`B^s_{p,q}` with respect to {lean}`A` for every real {lean}`s` and all $`1 \le p, q \le \infty`. -/
 theorem memBesov_ofSection (u : Cₛ^∞⟮I; G, W⟯) :
     A.MemBesov φ s p q (BundleDistribution.ofSection I G u) :=
   A.memBesov_of_singularSupport_eq_empty φ
     (BundleDistribution.singularSupport_ofSection_eq_empty u.contMDiff)
 
-/-- **Smooth sections are little Besov of every order.** The distributional section of a smooth
-section is `b^s_{p,∞}` with respect to `A` for every real `s` and every `1 ≤ p ≤ ∞`. -/
+/-- *Smooth sections are little Besov of every order.* The distributional section of a smooth
+section is $`b^s_{p,\infty}` with respect to {lean}`A` for every real {lean}`s` and every
+$`1 \le p \le \infty`. -/
 theorem memLittleBesov_ofSection (u : Cₛ^∞⟮I; G, W⟯) :
     A.MemLittleBesov φ s p (BundleDistribution.ofSection I G u) :=
   A.memLittleBesov_of_singularSupport_eq_empty φ
     (BundleDistribution.singularSupport_ofSection_eq_empty u.contMDiff)
 
-/-- The canonical real-linear map from smooth sections to the Besov space `B^s_{p,q}` of `A`,
+/-- The canonical real-linear map from smooth sections to the Besov space $`B^s_{p,q}` of {lean}`A`,
 sending a smooth section to the element representing its distributional section
-(`TauCeti.SquareChartPartition.besovToDistribution_besovOfContMDiffSection`). -/
+({forward}`TauCeti.SquareChartPartition.besovToDistribution_besovOfContMDiffSection`). -/
 def besovOfContMDiffSection : Cₛ^∞⟮I; G, W⟯ →ₗ[ℝ] A.besovSpace φ s p q where
   toFun u := A.ofMemBesov φ (A.memBesov_ofSection φ s p q u)
   map_add' u v := by
@@ -137,7 +145,8 @@ theorem besovOfContMDiffSection_injective :
     u.contMDiff.continuous v.contMDiff.continuous heq) x
 
 variable {s q} in
-/-- The inclusion `B^s_{p,q} ⊆ B^{s'}_{p,q'}` commutes with the smooth-section inclusions. -/
+/-- The inclusion $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` commutes with the smooth-section inclusions.
+-/
 @[simp]
 theorem besovInclusion_besovOfContMDiffSection {s' : ℝ} {q' : ℝ≥0∞} [Fact (1 ≤ q')]
     (hs : s' ≤ s) (hq : q ≤ q') (u : Cₛ^∞⟮I; G, W⟯) :
@@ -164,7 +173,7 @@ theorem besovBumpEquiv_besovOfContMDiffSection (φ' : ContDiffBump (0 : E))
       A.besovOfContMDiffSection φ' s p q u :=
   A.besovToDistribution_injective φ' (by simp)
 
-/-- The identification `B^s_{2,2} = H^s` sends a smooth section of the Besov space to the same
+/-- The identification $`B^s_{2,2} = H^s` sends a smooth section of the Besov space to the same
 smooth section of the Sobolev space. -/
 @[simp]
 theorem besovSpaceEquivSobolevSpace_besovOfContMDiffSection (u : Cₛ^∞⟮I; G, W⟯) :
@@ -172,7 +181,7 @@ theorem besovSpaceEquivSobolevSpace_besovOfContMDiffSection (u : Cₛ^∞⟮I; G
       A.ofContMDiffSection s u :=
   A.toDistribution_injective s (by simp)
 
-/-- **Reconstructions of Schwartz tuples are smooth sections.** Every element of the Besov space
+/-- *Reconstructions of Schwartz tuples are smooth sections.* Every element of the Besov space
 reconstructed from a tuple of Schwartz functions on the charts is the image of a smooth section. -/
 theorem range_besovReconstruction_toBesovSpaceCLM_subset :
     (range fun f : ι × Fin (Module.finrank ℝ (G →L[ℝ] ℝ)) → 𝓢(E, ℂ) ↦
@@ -185,7 +194,7 @@ theorem range_besovReconstruction_toBesovSpaceCLM_subset :
   rw [besovToDistribution_besovOfContMDiffSection, besovReconstruction_toBesovSpaceCLM,
     besovToDistribution_ofMemBesov, hu]
 
-/-- **Smooth sections are dense in `B^s_{p,q}` for `p, q < ∞`.** -/
+/-- *Smooth sections are dense in $`B^s_{p,q}` for $`p, q < \infty`.* -/
 theorem denseRange_besovOfContMDiffSection (hp : p ≠ ⊤) (hq : q ≠ ⊤) :
     DenseRange (A.besovOfContMDiffSection φ s p q) :=
   (A.denseRange_besovReconstruction_toBesovSpaceCLM φ s p q hp hq).mono
@@ -193,21 +202,22 @@ theorem denseRange_besovOfContMDiffSection (hp : p ≠ ⊤) (hq : q ≠ ⊤) :
 
 end MemBesov
 
-/-! ### The closure of the smooth sections in `B^s_{p,∞}` -/
+/-! ### The closure of the smooth sections in $`B^s_{p,\infty}` -/
 
 section LittleBesov
 
 variable (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- A smooth section in the Besov space `B^s_{p,∞}` lies in the little Besov space `b^s_{p,∞}`. -/
+/-- A smooth section in the Besov space $`B^s_{p,\infty}` lies in the little Besov space
+$`b^s_{p,\infty}`. -/
 theorem besovOfContMDiffSection_mem_littleBesovSpace (u : Cₛ^∞⟮I; G, W⟯) :
     A.besovOfContMDiffSection φ s p ∞ u ∈ A.littleBesovSpace φ s p := by
   rw [mem_littleBesovSpace_iff_memLittleBesov, besovToDistribution_besovOfContMDiffSection]
   exact A.memLittleBesov_ofSection φ s p u
 
-/-- **The little Besov space is the closure of the smooth sections.** For every real `s` and every
-`1 ≤ p ≤ ∞`, the closure of the smooth sections in the Besov space `B^s_{p,∞}` of `A` is the little
-Besov space `b^s_{p,∞}`. -/
+/-- *The little Besov space is the closure of the smooth sections.* For every real {lean}`s` and
+every $`1 \le p \le \infty`, the closure of the smooth sections in the Besov space $`B^s_{p,\infty}`
+of {lean}`A` is the little Besov space $`b^s_{p,\infty}`. -/
 theorem closure_range_besovOfContMDiffSection :
     closure (range (A.besovOfContMDiffSection φ s p ∞)) = A.littleBesovSpace φ s p := by
   refine subset_antisymm ((A.isClosed_littleBesovSpace φ s p).closure_subset_iff.2 ?_) ?_

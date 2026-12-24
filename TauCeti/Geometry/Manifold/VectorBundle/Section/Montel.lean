@@ -8,36 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Montel
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth sections of a vector bundle form a Montel space
 
-Let `V` be a smooth vector bundle with finite-dimensional real model fibre over a boundaryless
-manifold modelled on a finite-dimensional real normed space. Its smooth sections carry the
-compact derivative topology `ContMDiffSection.frameTopology` of uniform convergence on compact
+Let $`V` be a smooth vector bundle with finite-dimensional real model fibre over a boundaryless
+manifold modelled on a finite-dimensional real normed space. Its smooth sections carry the compact
+derivative topology {name}`ContMDiffSection.frameTopology` of uniform convergence on compact
 coordinate sets of every derivative of the frame coefficients, for a covering family of smooth
 frames. This file proves that with this topology the smooth sections form a Montel space: every
 closed von Neumann bounded set of sections is compact
-(`ContMDiffSection.montelSpace_frameTopology`). When `V` is also a complex vector bundle, or more
-generally a vector bundle over a normed field extension of `ℝ` acting compatibly, the sections form
-a Montel space over that field as well
-(`ContMDiffSection.montelSpace_frameTopology_of_isScalarTower`).
+({forward}`ContMDiffSection.montelSpace_frameTopology`). When $`V` is also a complex vector bundle,
+or more generally a vector bundle over a normed field extension of $`\mathbb{R}` acting compatibly,
+the sections form a Montel space over that field as well
+({forward}`ContMDiffSection.montelSpace_frameTopology_of_isScalarTower`).
 
-By Mathlib's `ContinuousLinearEquiv.toCompactConvergenceCLM`, the strong topology on the space of
-continuous linear maps out of the smooth sections, in particular on their continuous dual, is
+By Mathlib's {name}`ContinuousLinearEquiv.toCompactConvergenceCLM`, the strong topology on the space
+of continuous linear maps out of the smooth sections, in particular on their continuous dual, is
 therefore the topology of uniform convergence on compact sets of sections.
 
-The frame coefficients of a section are smooth maps on the frame domains, and the coefficient map
-is a closed linear embedding of the sections into the product of these weak Whitney coefficient
-spaces (`ContMDiffSection.isClosedEmbedding_sectionFrameCoordinates`), whose image is cut out by
-the transition equations of the bundle. Each coefficient space is a Montel space
-(`ContMDiffMap.montelSpace_manifoldWeakWhitney`), hence so is their product, and so is the closed
-subspace of sections (`MontelSpace.of_isClosedEmbedding`).
+The frame coefficients of a section are smooth maps on the frame domains, and the coefficient map is
+a closed linear embedding of the sections into the product of these weak Whitney coefficient spaces
+({name}`ContMDiffSection.isClosedEmbedding_sectionFrameCoordinates`), whose image is cut out by the
+transition equations of the bundle. Each coefficient space is a Montel space
+({name}`ContMDiffMap.montelSpace_manifoldWeakWhitney`), hence so is their product, and so is the
+closed subspace of sections ({name}`MontelSpace.of_isClosedEmbedding`).
 
 ## References
 
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Chapter 34.
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for compact derivative topologies.
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Chapter 34.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for compact derivative topologies.
 -/
 
 public section
@@ -70,9 +73,9 @@ theorem montelSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     ⟨TauCeti.Manifold.sectionFrameCoordinates (I := I) (n := ∞) e U hU, hJ.continuous⟩ hJ
 
 /-- For a covering family of smooth frames, the smooth sections of a vector bundle over a normed
-field extension `𝕜'` of `ℝ`, such as a complex vector bundle, with finite-dimensional real fibre
-over a boundaryless manifold modelled on a finite-dimensional real space, form a Montel space
-over `𝕜'` in the compact derivative topology of the frames. -/
+field extension {lean}`𝕜'` of $`\mathbb{R}`, such as a complex vector bundle, with
+finite-dimensional real fibre over a boundaryless manifold modelled on a finite-dimensional real
+space, form a Montel space over {lean}`𝕜'` in the compact derivative topology of the frames. -/
 theorem montelSpace_frameTopology_of_isScalarTower (𝕜' : Type*) [NontriviallyNormedField 𝕜']
     [NormedAlgebra ℝ 𝕜'] [NormedSpace 𝕜' F] [∀ x, Module 𝕜' (V x)]
     [∀ x, IsScalarTower ℝ 𝕜' (V x)] [VectorBundle 𝕜' F V] (hcover : ∀ x, ∃ i, x ∈ U i) :

@@ -8,58 +8,68 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Higher
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Cauchy–Riemann operators with higher-order Sobolev zeroth-order terms
 
-Let `M` be a closed complex curve and `V → M` a complex vector bundle with a finite bundle atlas
-`A`. A real Cauchy–Riemann operator of class `W^{ℓ-1,p}` is `D = D₀ + α`, where `D₀` is a smooth
-real Cauchy–Riemann operator and `α` is a zeroth-order term of class `W^{ℓ-1,p}`, `p > 2`, with
-values in `(0,1)`-forms (McDuff–Salamon, Definition C.1.5). This file realizes such operators for
-`ℓ ≥ 2` at the top Sobolev order `m = ℓ` of McDuff–Salamon Theorem C.1.10, as bounded operators
+Let $`M` be a closed complex curve and $`V \to M` a complex vector bundle with a finite bundle atlas
+$`A`. A real Cauchy–Riemann operator of class $`W^{\mathcal{l}-1,p}` is $`D = D_0 + \alpha`, where
+$`D_0` is a smooth real Cauchy–Riemann operator and $`\alpha` is a zeroth-order term of class
+$`W^{\mathcal{l}-1,p}`, $`p > 2`, with values in $`(0,1)`-forms (McDuff–Salamon, Definition C.1.5).
+This file realizes such operators for $`\mathcal{l} \ge 2` at the top Sobolev order
+$`m = \mathcal{l}` of McDuff–Salamon Theorem C.1.10, as bounded operators
 
-`W^{ℓ,q}(Σ, V) → W^{ℓ-1,q}(Σ, Λ^{0,1} ⊗ V)`
+$`W^{\mathcal{l},q}(\Sigma, V) \to W^{\mathcal{l}-1,q}(\Sigma, \Lambda^{0,1} \otimes V)`
 
-for every `1 < q ≤ p`, and shows that `D - D₀` is compact (McDuff–Salamon Lemma C.2.2). At the
-top order `m = ℓ`, the admissibility condition `m - 2/q ≤ ℓ - 2/p` of Theorem C.1.10 is `q ≤ p`.
-In the declarations `ℓ = k + 2`: the coefficient is in `W^{k+1,p}` and the realization goes from
-`W^{k+2,q}` to `W^{k+1,q}`. The case `ℓ = 1` is
-`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`.
+for every $`1 < q \le p`, and shows that $`D - D_0` is compact (McDuff–Salamon Lemma C.2.2). At the
+top order $`m = \mathcal{l}`, the admissibility condition $`m - 2/q \le \mathcal{l} - 2/p` of
+Theorem C.1.10 is $`q \le p`. In the declarations $`\mathcal{l} = k + 2`: the coefficient is in
+$`W^{k+1,p}` and the realization goes from $`W^{k+2,q}` to $`W^{k+1,q}`. The case $`\mathcal{l} = 1`
+is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Perturbation.Basic")}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`.
 
-The Sobolev spaces are those of the Lebesgue measure `volume` on the charts, in which the local
-Sobolev classes behind multiplication by `W^{k+1,p}` coefficients are stated.
+The Sobolev spaces are those of the Lebesgue measure
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` on the charts, in which the local Sobolev
+classes behind multiplication by $`W^{k+1,p}` coefficients are stated.
 
 ## The argument
 
-Since `k + 1 ≥ 1` and `p > 2`, a `W^{k+1,p}` coefficient multiplies `W^{k+1,q}` into itself
-(`TauCeti.SobolevSection.homMulSuccL`). The perturbation `ξ ↦ (α ξ)^{0,1}` is this multiplication
-after the inclusion `W^{k+2,q} → W^{k+1,q}`, which is compact by Rellich's theorem
-(`TauCeti.SobolevSection.isCompactOperator_lowerOrderL`). So the perturbation is compact, with no
-need to approximate the coefficient.
+Since $`k + 1 \ge 1` and $`p > 2`, a $`W^{k+1,p}` coefficient multiplies $`W^{k+1,q}` into itself
+({name}`TauCeti.SobolevSection.homMulSuccL`). The perturbation $`\xi \mapsto (\alpha \xi)^{0,1}` is
+this multiplication after the inclusion $`W^{k+2,q} \to W^{k+1,q}`, which is compact by Rellich's
+theorem ({name}`TauCeti.SobolevSection.isCompactOperator_lowerOrderL`). So the perturbation is
+compact, with no need to approximate the coefficient.
 
 ## Main definitions
 
-* `TauCeti.IsRealCauchyRiemannOperator.perturbationSuccL`: for a fixed `W^{k+1,p}` coefficient `α`,
-  the compact operator `ξ ↦ (α ξ)^{0,1}` from `W^{k+2,q}` sections to `W^{k+1,q}` `(0,1)`-forms.
-* `TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL`: the realization of `D₀ + α` as a
-  bounded operator `W^{k+2,q}(Σ, V) → W^{k+1,q}(Σ, Λ^{0,1} ⊗ V)`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.perturbationSuccL`: for a fixed $`W^{k+1,p}`
+  coefficient $`\alpha`, the compact operator $`\xi \mapsto (\alpha \xi)^{0,1}` from $`W^{k+2,q}`
+  sections to $`W^{k+1,q}` $`(0,1)`-forms.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL`: the realization of
+  $`D_0 + \alpha` as a bounded operator
+  $`W^{k+2,q}(\Sigma, V) \to W^{k+1,q}(\Sigma, \Lambda^{0,1} \otimes V)`.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbationSuccL`: the perturbation is
-  compact.
-* `TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevSuccL_sub`: the
-  realizations of `D₀ + α` and of `D₀` differ by a compact operator.
-* `TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevSuccL_ae`,
-  `TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevSuccL_ae_of_zeroOne`: in chart
-  `i`, the realization is `∂bar uᵢ + Zᵢ uᵢ + (αᵢ uᵢ)^{0,1}`, and `∂bar uᵢ + Zᵢ uᵢ + αᵢ uᵢ` for a
-  coefficient with values in `(0,1)`-forms.
-* `TauCeti.IsRealCauchyRiemannOperator.zeroOneLowerOrdersL_perturbedSobolevSuccL`: the
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbationSuccL`: the
+  perturbation is compact.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevSuccL_sub`: the
+  realizations of $`D_0 + \alpha` and of $`D_0` differ by a compact operator.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevSuccL_ae`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevSuccL_ae_of_zeroOne`: in
+  chart $`i`, the realization is
+  $`\partial\operatorname{bar}(u_i) + Z_i(u_i) + (\alpha_i(u_i))^{0,1}`, and
+  $`\partial\operatorname{bar}(u_i) + Z_i(u_i) + \alpha_i(u_i)` for a coefficient with values in
+  $`(0,1)`-forms.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.zeroOneLowerOrdersL_perturbedSobolevSuccL`: the
   realizations at consecutive orders commute with forgetting the highest weak derivative.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Definition C.1.5, Theorem C.1.10 and Lemma C.2.2.
 -/
 
@@ -96,8 +106,8 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)]
 
 namespace IsRealCauchyRiemannOperator
 
-/-- Multiplication by a `W^{k+1,p}` section of the real hom bundle from `V` to the `V`-valued
-one-forms, on `W^{k+1,q}` sections of `V`. -/
+/-- Multiplication by a $`W^{k+1,p}` section of the real hom bundle from {lean}`V` to the
+{lean}`V`-valued one-forms, on $`W^{k+1,q}` sections of {lean}`V`. -/
 private def homMulTangentSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1)) :
@@ -105,12 +115,14 @@ private def homMulTangentSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
   SobolevSection.homMulSuccL A A.tangentHom.closure_dom_subset_baseSet ENat.LEInfty.out hp hq hqp
     α
 
-/-- **The zeroth-order term of class `W^{k+1,p}`.** For `p > 2`, `1 < q ≤ p` and a `W^{k+1,p}`
-section `α` of the real hom bundle `x ↦ V x →L[ℝ] (T_x M →L[ℝ] V x)`, the bounded operator sending
-a `W^{k+2,q}` section `ξ` of `V` to the `(0,1)`-part of the one-form `α ξ`, a `W^{k+1,q}`
-`(0,1)`-form (`TauCeti.IsRealCauchyRiemannOperator.perturbationSuccL_apply`). In chart `i` it is
-the complex antilinear part of `αᵢ uᵢ`
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbationSuccL_ae`). -/
+/-- *The zeroth-order term of class $`W^{k+1,p}`.* For $`p > 2`, $`1 < q \le p` and a $`W^{k+1,p}`
+section {lean}`α` of the real hom bundle $`x \mapsto` (continuous $`\mathbb{R}`-linear maps from
+$`V(x)` to continuous $`\mathbb{R}`-linear maps from $`T_x M` to $`V(x)`), the bounded operator
+sending a $`W^{k+2,q}` section $`\xi` of {lean}`V` to the $`(0,1)`-part of the one-form
+$`\alpha \xi`, a $`W^{k+1,q}` $`(0,1)`-form
+({forward}`TauCeti.IsRealCauchyRiemannOperator.perturbationSuccL_apply`). In chart $`i` it is the
+complex antilinear part of $`\alpha_i u_i`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbationSuccL_ae`). -/
 def perturbationSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1)) :
@@ -129,10 +141,10 @@ theorem perturbationSuccL_apply (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
         hqp α (A.sectionChartData.lowerOrderL volume q (k + 1) ξ)) :=
   (rfl)
 
-/-- **Compact perturbation** (McDuff–Salamon, Lemma C.2.2, at the top order `ℓ = k + 2 ≥ 2`).
-For a fixed `W^{k+1,p}` coefficient with `p > 2`, the zeroth-order term is compact from
-`W^{k+2,q}` to `W^{k+1,q}`, for every `1 < q ≤ p`: it factors through the compact inclusion
-`W^{k+2,q} → W^{k+1,q}`. -/
+/-- *Compact perturbation* (McDuff–Salamon, Lemma C.2.2, at the top order
+$`\mathcal{l} = k + 2 \ge 2`). For a fixed $`W^{k+1,p}` coefficient with $`p > 2`, the zeroth-order
+term is compact from $`W^{k+2,q}` to $`W^{k+1,q}`, for every $`1 < q \le p`: it factors through the
+compact inclusion $`W^{k+2,q} \to W^{k+1,q}`. -/
 theorem isCompactOperator_perturbationSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1)) :
@@ -141,8 +153,9 @@ theorem isCompactOperator_perturbationSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q �
     ((zeroOnePartSobolevL A volume q (k + 1)).comp (homMulTangentSuccL A k hp hq hqp α))
 
 omit [T2Space M] in
-/-- In chart `i`, the zeroth-order term is the complex antilinear part of the pointwise application
-of the chart data `αᵢ` of the coefficient to the chart data `uᵢ` of the section. -/
+/-- In chart {lean}`i`, the zeroth-order term is the complex antilinear part of the pointwise
+application of the chart data $`\alpha_i` of the coefficient to the chart data $`u_i` of the
+section. -/
 theorem chartValueL_perturbationSuccL_ae (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1))
@@ -164,9 +177,9 @@ theorem chartValueL_perturbationSuccL_ae (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ 
   rw [A.sectionChartData.chartValueL_coe_lowerOrderL volume q (k + 1) ξ i]
 
 omit [T2Space M] in
-/-- **Compatibility with the order.** Forgetting the highest weak derivative of the zeroth-order
-term of a `W^{k+2,p}` coefficient on a `W^{k+3,q}` section gives the zeroth-order term at order
-`k + 2`, of the coefficient and the section regarded as one order rougher. -/
+/-- *Compatibility with the order.* Forgetting the highest weak derivative of the zeroth-order
+term of a $`W^{k+2,p}` coefficient on a $`W^{k+3,q}` section gives the zeroth-order term at order
+$`k + 2`, of the coefficient and the section regarded as one order rougher. -/
 theorem zeroOneLowerOrdersL_perturbationSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1 + 1))
@@ -187,12 +200,13 @@ theorem zeroOneLowerOrdersL_perturbationSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q
           ENat.LEInfty.out hp hq hqp α _)))
 
 include hD in
-/-- **The realization of `D₀ + α` at order `k + 2`.** For a smooth real Cauchy–Riemann operator
-`D₀`, `p > 2`, `1 < q ≤ p` and a `W^{k+1,p}` zeroth-order term `α`, the bounded operator
-`W^{k+2,q}(Σ, V) → W^{k+1,q}(Σ, Λ^{0,1} ⊗ V)` sending `ξ` to `D₀ ξ + (α ξ)^{0,1}`
-(`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL_apply`). For a coefficient with values
-in `(0,1)`-forms it is `D₀ + α` in every chart
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevSuccL_ae_of_zeroOne`). -/
+/-- *The realization of $`D_0 + \alpha` at order $`k + 2`.* For a smooth real Cauchy–Riemann
+operator $`D_0`, $`p > 2`, $`1 < q \le p` and a $`W^{k+1,p}` zeroth-order term {lean}`α`, the
+bounded operator $`W^{k+2,q}(\Sigma, V) \to W^{k+1,q}(\Sigma, \Lambda^{0,1} \otimes V)` sending
+$`\xi` to $`D_0 \xi + (\alpha \xi)^{0,1}`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL_apply`). For a coefficient with
+values in $`(0,1)`-forms it is $`D_0 + \alpha` in every chart
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevSuccL_ae_of_zeroOne`). -/
 def perturbedSobolevSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1)) :
@@ -211,8 +225,8 @@ theorem perturbedSobolevSuccL_apply (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
       hD.sobolevSuccL A hDs volume q (k + 1) ξ + perturbationSuccL A k hp hq hqp α ξ :=
   (rfl)
 
-/-- The realizations of `D₀ + α` and of `D₀` at order `k + 2` differ by a compact operator, the
-zeroth-order term. -/
+/-- The realizations of $`D_0 + \alpha` and of $`D_0` at order $`k + 2` differ by a compact
+operator, the zeroth-order term. -/
 theorem isCompactOperator_perturbedSobolevSuccL_sub (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1)) :
@@ -225,9 +239,10 @@ theorem isCompactOperator_perturbedSobolevSuccL_sub (hp : 2 < p) (hq : 1 < q) (h
   -- The `AddCommGroup` structure of the `(0,1)`-forms is only found once the type is given.
   exact add_sub_cancel_left (G := zeroOneSobolevSections A volume q (k + 1)) _ _
 
-/-- **Compatibility with the order.** Forgetting the highest weak derivative of the realization of
-`D₀ + α` at order `k + 3`, for a `W^{k+2,p}` coefficient `α`, gives the realization at order `k + 2`
-of `D₀ + α`, with `α` and the section regarded as one order rougher. -/
+/-- *Compatibility with the order.* Forgetting the highest weak derivative of the realization of
+$`D_0 + \alpha` at order $`k + 3`, for a $`W^{k+2,p}` coefficient {lean}`α`, gives the realization
+at order $`k + 2` of $`D_0 + \alpha`, with {lean}`α` and the section regarded as one order rougher.
+-/
 theorem zeroOneLowerOrdersL_perturbedSobolevSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1 + 1))
@@ -241,10 +256,11 @@ theorem zeroOneLowerOrdersL_perturbedSobolevSuccL (hp : 2 < p) (hq : 1 < q) (hqp
   rw [perturbedSobolevSuccL_apply, perturbedSobolevSuccL_apply, map_add,
     zeroOneLowerOrdersL_sobolevSuccL, zeroOneLowerOrdersL_perturbationSuccL]
 
-/-- **The chart formula.** In chart `i`, the realization of `D₀ + α` at order `k + 2` sends a
-section with chart data `uᵢ` to `∂bar uᵢ + Zᵢ uᵢ + (αᵢ uᵢ)^{0,1}`, where `∂bar uᵢ` is the complex
-antilinear part of any weak derivative `Du` of `uᵢ` and `Zᵢ` is the zeroth-order term of `D₀` in
-chart `i`. -/
+/-- *The chart formula.* In chart {lean}`i`, the realization of $`D_0 + \alpha` at order $`k + 2`
+sends a section with chart data $`u_i` to
+$`\partial\operatorname{bar}(u_i) + Z_i(u_i) + (\alpha_i(u_i))^{0,1}`, where
+$`\partial\operatorname{bar}(u_i)` is the complex antilinear part of any weak derivative {lean}`Du`
+of $`u_i` and $`Z_i` is the zeroth-order term of $`D_0` in chart {lean}`i`. -/
 theorem chartValueL_perturbedSobolevSuccL_ae (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1))
@@ -273,10 +289,11 @@ theorem chartValueL_perturbedSobolevSuccL_ae (hp : 2 < p) (hq : 1 < q) (hqp : q 
   rw [perturbedSobolevSuccL_apply, Submodule.coe_add, Submodule.coe_add, map_add, h₃,
     Pi.add_apply, h₁, h₂]
 
-/-- **The chart formula for a `(0,1)`-valued coefficient.** If the chart data of `α` take values in
-complex antilinear maps almost everywhere, that is `α` is a zeroth-order term in
-`Λ^{0,1} ⊗ End_ℝ V`, then in chart `i` the realization of `D₀ + α` at order `k + 2` is
-`∂bar uᵢ + Zᵢ uᵢ + αᵢ uᵢ`. -/
+/-- *The chart formula for a $`(0,1)`-valued coefficient.* If the chart data of {lean}`α` take
+values in complex antilinear maps almost everywhere, that is {lean}`α` is a zeroth-order term in
+$`\Lambda^{0,1} \otimes \operatorname{End}_{\mathbb{R}} V`, then in chart {lean}`i` the realization
+of $`D_0 + \alpha` at order $`k + 2` is
+$`\partial\operatorname{bar}(u_i) + Z_i(u_i) + \alpha_i(u_i)`. -/
 theorem chartValueL_perturbedSobolevSuccL_ae_of_zeroOne (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1))

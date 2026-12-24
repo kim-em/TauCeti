@@ -9,70 +9,80 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.SpinC
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative.Curvature
 public import TauCeti.Geometry.Manifold.VectorBundle.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The curvature of a `Spinᶜ` connection on spinors
+# The curvature of a $`\operatorname{Spin}^c` connection on spinors
 
-Let `R` be a smooth principal `Spinᶜ(n)`-bundle over `B` with a smooth map `f : R → P ×_B Q` into
-the fibre product of a principal `SO(n)`-bundle `P` and a principal circle bundle `Q`, as for a
-`Spinᶜ` structure, where `P` is the oriented orthonormal frame bundle and `Q` the circle bundle of
-the determinant line `L`. Connection forms `A` on `P` and `A'` on `Q` lift to the `Spinᶜ`
-connection form `ω = e⁻¹ ∘ f^* (A, A')` on `R`
-(`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm`), through the isomorphism
-`e : spinᶜ(n) ≃ so(n) × u(1)` of Lie algebras, the differential at the identity of
-`[s, z] ↦ (π(s), z²)`. This file computes the curvature of the connections `ω` induces on
-associated bundles, in particular the curvature `R^W` of the connection on the spinor bundle
-`W^ε = R ×_{Spinᶜ(4)} W^ε` of a four-manifold (`Orientation.spinorBundle`):
+Let $`R` be a smooth principal $`\operatorname{Spin}^c(n)`-bundle over $`B` with a smooth map
+$`f \colon R \to P \times_B Q` into the fibre product of a principal $`\operatorname{SO}(n)`-bundle
+$`P` and a principal circle bundle $`Q`, as for a $`\operatorname{Spin}^c` structure, where $`P` is
+the oriented orthonormal frame bundle and $`Q` the circle bundle of the determinant line $`L`.
+Connection forms $`A` on $`P` and $`A'` on $`Q` lift to the $`\operatorname{Spin}^c` connection form
+$`\omega = e^{-1} \circ f^* (A, A')` on $`R`
+({name}`TauCeti.PrincipalBundle.FiberProd.spinCConnectionForm`), through the isomorphism
+$`e \colon \operatorname{spin}^c(n) \simeq \operatorname{so}(n) \times u(1)` of Lie algebras, the
+differential at the identity of $`[s, z] \mapsto (\pi(s), z^2)`. This file computes the curvature of
+the connections $`\omega` induces on associated bundles, in particular the curvature $`R^W` of the
+connection on the spinor bundle
+$`W^{\varepsilon} = R \times_{\operatorname{Spin}^c(4)} W^{\varepsilon}` of a four-manifold
+({name}`Orientation.spinorBundle`):
 
-`R^W = ρ_*(R_A) + (F_A' / 2) Id`.
+$`R^W = \rho_*(R_A) + (F_A' / 2) \operatorname{Id}`.
 
-Here `R_A` is the curvature of the `SO(n)`-connection `A`, acting on spinors through the spin Lie
-algebra, `ρ_*(ξ) = ρ(e⁻¹(ξ, 0))`, and `F_A'` is the curvature of the circle connection `A'`, read
-as an imaginary number. For the `Spinᶜ` connection of a Riemannian manifold, `A` is the
-Levi-Civita connection, whose connection form on the frame bundle is not constructed here, and
-`R_A` is the Riemann curvature.
+Here $`R_A` is the curvature of the $`\operatorname{SO}(n)`-connection $`A`, acting on spinors
+through the spin Lie algebra, $`\rho_*(\xi) = \rho(e^{-1}(\xi, 0))`, and $`F_A'` is the curvature of
+the circle connection $`A'`, read as an imaginary number. For the $`\operatorname{Spin}^c`
+connection of a Riemannian manifold, $`A` is the Levi-Civita connection, whose connection form on
+the frame bundle is not constructed here, and $`R_A` is the Riemann curvature.
 
-**Splitting the curvature.** The curvature `F_ω` of the lift has, under `e`, the components
-`f^* pr₁^* R_A` and `f^* pr₂^* F_A'`
-(`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm` and
-`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm`), because
-both components of `e` are differentials of homomorphisms and so preserve brackets. The curvature
-of the connection induced on an associated bundle is `F_ω` acting through the infinitesimal action
-(`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`), and
-`F_ω = e⁻¹(f^* pr₁^* R_A, 0) + e⁻¹(0, f^* pr₂^* F_A')`.
+*Splitting the curvature.* The curvature $`F_{\omega}` of the lift has, under $`e`, the components
+$`f^* \operatorname{pr}_1^* R_A` and $`f^* \operatorname{pr}_2^* F_A'`
+({name}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_fst_comp_gaugeCurvature_spinCConnectionForm` and
+{name}`TauCeti.PrincipalBundle.FiberProd.mapCoeff_snd_comp_gaugeCurvature_spinCConnectionForm`),
+because both components of $`e` are differentials of homomorphisms and so preserve brackets. The
+curvature of the connection induced on an associated bundle is $`F_{\omega}` acting through the
+infinitesimal action
+({name}`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`), and
+$`F_{\omega} = e^{-1}(f^* \operatorname{pr}_1^* R_A, 0) + e^{-1}(0, f^* \operatorname{pr}_2^* F_A')`.
 
-**The factor `1 / 2`.** The inverse of `e` sends `(0, γ)` to the central direction `ι_*(γ / 2)`,
-with `ι z = [1, z]` the central circle, since `[s, z] ↦ (π(s), z²)` doubles it. On a representation
-on which the central circle acts with weight `k`, `ι_*(γ / 2)` acts by `k γ / 2`, with `γ` read as
-an imaginary number through the inclusion `Circle → ℂ`
-(`fundamentalLinearMap_realToSpecialOrthogonalProdDetGroupLieAlgebraEquiv_symm_zero_prod`, in
-`TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.Projection`).
-So on the bundle associated with a representation of central weight `k`, in any dimension `n`,
-the curvature is `ρ_*(R_A) + (k F_A' / 2) Id`
-(`CliffordAlgebra.spinCGroup.curvatureOperator_covariantDerivative_spinCConnectionForm`).
-Half-spinors have weight one, so the determinant part of the curvature acts on them by
-`F_A' / 2`, while on the determinant line, of weight two, it acts by `F_A'`.
+*The factor $`1 / 2`.* The inverse of $`e` sends $`(0, \gamma)` to the central direction
+{forward_lean}`ι_*(γ / 2)`, with $`\iota z = [1, z]` the central circle, since
+$`[s, z] \mapsto (\pi(s), z^2)` doubles it. On a representation on which the central circle acts
+with weight $`k`, {forward_lean}`ι_*(γ / 2)` acts by $`k \gamma / 2`, with $`\gamma` read as an
+imaginary number through the inclusion {lean}`Circle → ℂ`
+({name (full := CliffordAlgebra.spinCGroup.fundamentalLinearMap_realToSpecialOrthogonalProdDetGroupLieAlgebraEquiv_symm_zero_prod)}`fundamentalLinearMap_realToSpecialOrthogonalProdDetGroupLieAlgebraEquiv_symm_zero_prod`,
+in {module}`TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.Projection`). So on the bundle associated
+with a representation of central weight $`k`, in any dimension $`n`, the curvature is
+$`\rho_*(R_A) + (k F_A' / 2) \operatorname{Id}`
+({forward}`CliffordAlgebra.spinCGroup.curvatureOperator_covariantDerivative_spinCConnectionForm`).
+Half-spinors have weight one, so the determinant part of the curvature acts on them by $`F_A' / 2`,
+while on the determinant line, of weight two, it acts by $`F_A'`.
 
 ## Main results
 
-* `CliffordAlgebra.spinCGroup.curvatureOperator_covariantDerivative_spinCConnectionForm`: the
-  curvature of a `Spinᶜ(n)` connection on a representation of central weight `k` is
-  `ρ_*(R_A) + (k F_A' / 2) Id`, along every `C²` local section of the principal bundle.
-* `Orientation.curvatureOperator_covariantDerivative_spinCConnectionForm`: the curvature of the
-  `Spinᶜ` connection on spinors is `ρ_*(R_A) + (F_A' / 2) Id`.
-* `CliffordAlgebra.spinCGroup.`
-  `curvatureOperator_covariantDerivative_add_mpullback_proj_realDetLiftForm`: translating a
-  connection form by the central lift of a real one-form `a`
-  (`CliffordAlgebra.spinCGroup.realDetLiftForm`) adds `i da` to the curvature of the determinant
-  line.
+* {forward}`CliffordAlgebra.spinCGroup.curvatureOperator_covariantDerivative_spinCConnectionForm`:
+  the curvature of a $`\operatorname{Spin}^c(n)` connection on a representation of central weight
+  $`k` is $`\rho_*(R_A) + (k F_A' / 2) \operatorname{Id}`, along every $`C^2` local section of the
+  principal bundle.
+* {forward}`Orientation.curvatureOperator_covariantDerivative_spinCConnectionForm`: the curvature of
+  the $`\operatorname{Spin}^c` connection on spinors is
+  $`\rho_*(R_A) + (F_A' / 2) \operatorname{Id}`.
+* {name}`CliffordAlgebra.spinCGroup`.
+  {forward (full := CliffordAlgebra.spinCGroup.curvatureOperator_covariantDerivative_add_mpullback_proj_realDetLiftForm)}`curvatureOperator_covariantDerivative_add_mpullback_proj_realDetLiftForm`:
+  translating a connection form by the central lift of a real one-form $`a`
+  ({name}`CliffordAlgebra.spinCGroup.realDetLiftForm`) adds $`i \, da` to the curvature of the
+  determinant line.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
-  Appendix D (the curvature of a `Spinᶜ` connection).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
+  Appendix D (the curvature of a $`\operatorname{Spin}^c` connection).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §4.1 (the
-  decomposition of the curvature of the `Spinᶜ` connection).
+  decomposition of the curvature of the $`\operatorname{Spin}^c` connection).
 -/
 
 public section
@@ -97,19 +107,22 @@ local notation "SpecialOrthogonalLieModel(" n ")" =>
 namespace CliffordAlgebra.spinCGroup
 
 open FiberProd in
-/-- **The curvature of a `Spinᶜ` connection on a representation of central weight `k`.** Let `ω`
-be the `Spinᶜ` connection form of a connection form `A` on the principal `SO(n)`-bundle `P` and a
-connection form `A'` on the circle bundle `Q`, along `f : R → P ×_B Q`, and suppose `ω` is a
-connection form. Let the central circle act on the representation `V` with weight `k`. If a section
-`σ` of `R ×_{Spinᶜ(n)} V` is `[s, u]` near `x`, for a local section `s` of `R` and a map `u` into
-`V`, both `C²` at `x`, then for vector fields `X` and `Y` differentiable at `x`
+/-- *The curvature of a $`\operatorname{Spin}^c` connection on a representation of central weight
+{lean}`k`.* Let $`\omega` be the $`\operatorname{Spin}^c` connection form of a connection form
+{lean}`A` on the principal $`\operatorname{SO}(n)`-bundle {lean}`P` and a connection form {lean}`A'`
+on the circle bundle {lean}`Q`, along $`f \colon R \to P \times_B Q`, and suppose $`\omega` is a
+connection form. Let the central circle act on the representation {lean}`V` with weight {lean}`k`.
+If a section {lean}`σ` of $`R \times_{\operatorname{Spin}^c(n)} V` is $`[s, u]` near {lean}`x`, for
+a local section {lean}`s` of {lean}`R` and a map {lean}`u` into {lean}`V`, both $`C^2` at {lean}`x`,
+then for vector fields {lean}`X` and {lean}`Y` differentiable at {lean}`x`
 
-`R^ω(X, Y) σ x = [s x, ρ(e⁻¹(R_A(X, Y), 0)) (u x) + (k F_A'(X, Y) / 2) u x]`,
+$`R^{\omega}(X, Y) \sigma x = [s x, \rho(e^{-1}(R_A(X, Y), 0)) (u x) + (k F_A'(X, Y) / 2) u x]`,
 
-where `R_A(X, Y)` and `F_A'(X, Y)` are the curvatures of `A` and `A'` pulled back to `B` along
-`s` and `f`, and `F_A'(X, Y)` is read as an imaginary number through the differential of
-`Circle → ℂ` at `1`. Here `βK`, `β` and `β'` are the brackets of `spinᶜ(n)`, `so(n)` and `u(1)`,
-read on the model spaces. -/
+where $`R_A(X, Y)` and $`F_A'(X, Y)` are the curvatures of {lean}`A` and {lean}`A'` pulled back to
+{lean}`B` along {lean}`s` and {lean}`f`, and $`F_A'(X, Y)` is read as an imaginary number through
+the differential of {lean}`Circle → ℂ` at $`1`. Here {lean}`βK`, {lean}`β` and {lean}`β'` are the
+brackets of $`\operatorname{spin}^c(n)`, $`\operatorname{so}(n)` and $`u(1)`, read on the model
+spaces. -/
 theorem curvatureOperator_covariantDerivative_spinCConnectionForm
     {n : ℕ} {hQ : realCliffordForm n 0 ≠ 0}
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [CompleteSpace EB]
@@ -235,14 +248,15 @@ variable {n : ℕ} {hQ : realCliffordForm n 0 ≠ 0}
     (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))]
 
 open CovariantDerivative in
-/-- **The curvature of the determinant line changes by `i da`.** Translating a connection form `A`
-on a principal `Spinᶜ(n)`-bundle by the central lift of a real one-form `a` adds `i da` to the
-curvature of the connection induced on the determinant line:
+/-- *The curvature of the determinant line changes by $`i \, da`.* Translating a connection form
+{lean}`A` on a principal $`\operatorname{Spin}^c(n)`-bundle by the central lift of a real one-form
+{lean}`a` adds $`i \, da` to the curvature of the connection induced on the determinant line:
 
-`R^(A + π^* ã)(X, Y) λ = R^A(X, Y) λ + da(X, Y) i λ`
+$`R^{A + \pi^* \tilde{a}}(X, Y) \lambda = R^A(X, Y) \lambda + da(X, Y) i \lambda`
 
-at `x`, for a section `λ` differentiable at `x`. The other hypotheses are the differentiability at
-`x` of the vector fields and of the sections `∇^A_X λ`, `∇^A_Y λ`. -/
+at {lean}`x`, for a section $`\lambda` differentiable at {lean}`x`. The other hypotheses are the
+differentiability at {lean}`x` of the vector fields and of the sections $`\nabla^A_X \lambda`,
+$`\nabla^A_Y \lambda`. -/
 theorem curvatureOperator_covariantDerivative_add_mpullback_proj_realDetLiftForm
     (A : SmoothForm (IB.prod (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1)))
       (ManifoldTotalSpace (spinCGroup (realCliffordForm n 0) hQ) P)
@@ -289,19 +303,23 @@ local notation "hpos" => QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realC
 local notation "SpinC" => spinCGroup (realCliffordForm 4 0) hpos
 local notation "I" => ModelWithCorners.prod 𝓘(ℝ, realSpinLieModel 4) (𝓡 1)
 
-/-- **The curvature of a `Spinᶜ` connection on spinors is `ρ_*(R_A) + (F_A' / 2) Id`.** Let `ω`
-be the `Spinᶜ` connection form of a connection form `A` on the principal `SO(4)`-bundle `P` and a
-connection form `A'` on the circle bundle `Q'`, along `f : R → P ×_B Q'`, and suppose `ω` is a
-connection form. If a spinor field `σ` is `[s, u]` near `x`, for a local section `s` of `R` and a
-map `u` into the half-spinors, both `C²` at `x`, then for vector fields `X` and `Y` differentiable
-at `x` the curvature of the induced connection on the spinor bundle is
+/-- *The curvature of a $`\operatorname{Spin}^c` connection on spinors is
+$`\rho_*(R_A) + (F_A' / 2) \operatorname{Id}`.* Let $`\omega` be the $`\operatorname{Spin}^c`
+connection form of a connection form {lean}`A` on the principal $`\operatorname{SO}(4)`-bundle
+{lean}`P` and a connection form {lean}`A'` on the circle bundle {lean}`Q'`, along
+$`f \colon R \to P \times_B Q'`, and suppose $`\omega` is a connection form. If a spinor field
+{lean}`σ` is $`[s, u]` near {lean}`x`, for a local section {lean}`s` of {lean}`R` and a map
+{lean}`u` into the half-spinors, both $`C^2` at {lean}`x`, then for vector fields {lean}`X` and
+{lean}`Y` differentiable at {lean}`x` the curvature of the induced connection on the spinor bundle
+is
 
-`R^W(X, Y) σ x = [s x, ρ(e⁻¹(R_A(X, Y), 0)) (u x) + (F_A'(X, Y) / 2) u x]`,
+$`R^W(X, Y) \sigma x = [s x, \rho(e^{-1}(R_A(X, Y), 0)) (u x) + (F_A'(X, Y) / 2) u x]`,
 
-where `R_A(X, Y)` and `F_A'(X, Y)` are the curvatures of `A` and `A'` pulled back to `B` along
-`s` and `f`, and `F_A'(X, Y)` is read as an imaginary number through the differential of
-`Circle → ℂ` at `1`. Here `βK`, `β` and `β'` are the brackets of `spinᶜ(4)`, `so(4)` and `u(1)`,
-read on the model spaces. -/
+where $`R_A(X, Y)` and $`F_A'(X, Y)` are the curvatures of {lean}`A` and {lean}`A'` pulled back to
+{lean}`B` along {lean}`s` and {lean}`f`, and $`F_A'(X, Y)` is read as an imaginary number through
+the differential of {lean}`Circle → ℂ` at $`1`. Here {lean}`βK`, {lean}`β` and {lean}`β'` are the
+brackets of $`\operatorname{spin}^c(4)`, $`\operatorname{so}(4)` and $`u(1)`, read on the model
+spaces. -/
 theorem curvatureOperator_covariantDerivative_spinCConnectionForm
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [Fact (Module.finrank ℝ V = 4)] {Q : QuadraticForm ℝ V}

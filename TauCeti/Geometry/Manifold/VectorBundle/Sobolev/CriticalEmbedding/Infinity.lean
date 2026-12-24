@@ -12,59 +12,66 @@ import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Concentration
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The critical Sobolev embedding of sections into `W^{l,∞}` sections
+# The critical Sobolev embedding of sections into $`W^{l,\infty}` sections
 
-Let `M` be a compact smooth manifold without boundary, given by a finite bundle atlas `A` of a
-manifold modelled on a real inner product space `E` of finite dimension `n`, and let `V → M` be a
-smooth real vector bundle with finite-dimensional model fibre `F`. In the critical case `p = 1`,
-`k = n + l` of the Sobolev embedding, `W^{n+l,1}(V)` embeds into the space `C^{l,0}(V)` of `Cˡ`
-sections (`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CriticalEmbedding.Holder`), hence into
-`W^{l,∞}(V)` (Adams–Fournier, Theorem 4.12, Part I, Case A). This file proves the `W^{l,∞}` form of
-the critical embedding: it is bounded, compact above the critical order and not compact at it.
+Let $`M` be a compact smooth manifold without boundary, given by a finite bundle atlas $`A` of a
+manifold modelled on a real inner product space $`E` of finite dimension $`n`, and let $`V \to M` be
+a smooth real vector bundle with finite-dimensional model fibre $`F`. In the critical case $`p = 1`,
+$`k = n + l` of the Sobolev embedding, $`W^{n+l,1}(V)` embeds into the space $`C^{l,0}(V)` of $`C^l`
+sections ({module}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CriticalEmbedding.Holder`), hence
+into $`W^{l,\infty}(V)` (Adams–Fournier, Theorem 4.12, Part I, Case A). This file proves the
+$`W^{l,\infty}` form of the critical embedding: it is bounded, compact above the critical order and
+not compact at it.
 
-* **Boundedness.** If `n ≤ k`, there is a bounded operator `W^{k+l,1}(V) → W^{l,∞}(V)` that keeps
-  the chart data (`TauCeti.SobolevSection.exists_continuousLinearMap_top_of_finrank_le`): the
-  critical operator into `C^{l,0}(V)` followed by the bounded inclusion
-  `C^{l,0}(V) → W^{l,∞}(V)` of `TauCeti.HolderSection.toSobolevSectionL`. For `l = 0` this is the
-  embedding `W^{n,1}(V) → L^∞(V)`. Between exponent inclusions it gives, for `1 ≤ q ≤ p`, a
-  bounded operator `W^{l+k,q}(V) → W^{l,p}(V)` that forgets `k` derivatives
-  (`TauCeti.SobolevSection.exists_continuousLinearMap_ofExponentLEL_eq_lowerOrdersL_of_finrank_le`).
-* **Compactness above the critical order.** If `n + l < k`, the operator
-  `W^{k,1}(V) → W^{l,∞}(V)` is compact
-  (`TauCeti.SobolevSection.exists_isCompactOperator_top_of_finrank_add_lt`), as the compact
-  operator into `C^{l,0}(V)` followed by the bounded inclusion.
-* **Failure of compactness at the critical order.** No operator `W^{n+l,1}(V) → W^{l,∞}(V)`
+* *Boundedness.* If $`n \le k`, there is a bounded operator $`W^{k+l,1}(V) \to W^{l,\infty}(V)` that
+  keeps the chart data
+  ({forward}`TauCeti.SobolevSection.exists_continuousLinearMap_top_of_finrank_le`): the critical
+  operator into $`C^{l,0}(V)` followed by the bounded inclusion $`C^{l,0}(V) \to W^{l,\infty}(V)` of
+  {name}`TauCeti.HolderSection.toSobolevSectionL`. For $`l = 0` this is the embedding
+  $`W^{n,1}(V) \to L^{\infty}(V)`. Between exponent inclusions it gives, for $`1 \le q \le p`, a
+  bounded operator $`W^{l+k,q}(V) \to W^{l,p}(V)` that forgets $`k` derivatives
+  ({forward}`TauCeti.SobolevSection.exists_continuousLinearMap_ofExponentLEL_eq_lowerOrdersL_of_finrank_le`).
+* *Compactness above the critical order.* If $`n + l < k`, the operator
+  $`W^{k,1}(V) \to W^{l,\infty}(V)` is compact
+  ({forward}`TauCeti.SobolevSection.exists_isCompactOperator_top_of_finrank_add_lt`), as the compact
+  operator into $`C^{l,0}(V)` followed by the bounded inclusion.
+* *Failure of compactness at the critical order.* No operator $`W^{n+l,1}(V) \to W^{l,\infty}(V)`
   keeping the chart data is compact, for a nonempty manifold of positive dimension and a nonzero
-  fibre, assuming extension by zero from one chart at order `n + l`
-  (`TauCeti.SobolevSection.not_isCompactOperator_top_of_hasExtensionByZero`). This holds for
-  smooth bundles over compact Hausdorff manifolds in every dimension
-  (`TauCeti.SobolevSection.hasExtensionByZero`), so no such operator is compact there
-  (`TauCeti.SobolevSection.not_isCompactOperator_top`). The concentrating bumps of
-  `TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`
-  form a bounded sequence in `W^{n+l,1}(V)` whose smooth chart readings have pairwise uniformly
-  separated `l`-th derivatives, and the `W^{l,∞}` norm bounds these derivatives at every point of
-  the chart image (`TauCeti.SectionChartData.norm_iteratedFDeriv_le_of_chartValueL_ae_eq`).
+  fibre, assuming extension by zero from one chart at order $`n + l`
+  ({forward}`TauCeti.SobolevSection.not_isCompactOperator_top_of_hasExtensionByZero`). This holds
+  for smooth bundles over compact Hausdorff manifolds in every dimension
+  ({name}`TauCeti.SobolevSection.hasExtensionByZero`), so no such operator is compact there
+  ({forward}`TauCeti.SobolevSection.not_isCompactOperator_top`). The concentrating bumps of
+  {name}`TauCeti.SobolevSection.exists_seq_norm_le_and_le_norm_iteratedFDeriv_sub_of_hasExtensionByZero`
+  form a bounded sequence in $`W^{n+l,1}(V)` whose smooth chart readings have pairwise uniformly
+  separated $`l`-th derivatives, and the $`W^{l,\infty}` norm bounds these derivatives at every
+  point of the chart image
+  ({name}`TauCeti.SectionChartData.norm_iteratedFDeriv_le_of_chartValueL_ae_eq`).
 
 ## Main results
 
-* `TauCeti.SobolevSection.exists_continuousLinearMap_top_of_finrank_le`: the bounded critical
-  operator `W^{n+l,1}(V) → W^{l,∞}(V)`.
-* `TauCeti.SobolevSection.exists_continuousLinearMap_ofExponentLEL_eq_lowerOrdersL_of_finrank_le`:
-  the bounded operator `W^{l+n,q}(V) → W^{l,p}(V)` forgetting `n` derivatives, for `1 ≤ q ≤ p`.
-* `TauCeti.SobolevSection.exists_isCompactOperator_top_of_finrank_add_lt`: the operator
-  `W^{k,1}(V) → W^{l,∞}(V)` is compact for `n + l < k`.
-* `TauCeti.SobolevSection.not_isCompactOperator_top_of_hasExtensionByZero` and
-  `TauCeti.SobolevSection.not_isCompactOperator_top`: the critical operator
-  `W^{n+l,1}(V) → W^{l,∞}(V)` is not compact, under extension by zero and over every compact
+* {forward}`TauCeti.SobolevSection.exists_continuousLinearMap_top_of_finrank_le`: the bounded
+  critical operator $`W^{n+l,1}(V) \to W^{l,\infty}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_continuousLinearMap_ofExponentLEL_eq_lowerOrdersL_of_finrank_le`:
+  the bounded operator $`W^{l+n,q}(V) \to W^{l,p}(V)` forgetting $`n` derivatives, for
+  $`1 \le q \le p`.
+* {forward}`TauCeti.SobolevSection.exists_isCompactOperator_top_of_finrank_add_lt`: the operator
+  $`W^{k,1}(V) \to W^{l,\infty}(V)` is compact for $`n + l < k`.
+* {forward}`TauCeti.SobolevSection.not_isCompactOperator_top_of_hasExtensionByZero` and
+  {forward}`TauCeti.SobolevSection.not_isCompactOperator_top`: the critical operator
+  $`W^{n+l,1}(V) \to W^{l,\infty}(V)` is not compact, under extension by zero and over every compact
   Hausdorff base of positive dimension.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003),
-  Theorem 4.12, Part I, Case A (the critical embedding `W^{m,1} → C_B` for `m = n`, and into
-  `W^{j,∞}`), and Theorem 6.3 together with the remarks following it (compactness requires a
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003),
+  Theorem 4.12, Part I, Case A (the critical embedding $`W^{m,1} \to C_B` for $`m = n`, and into
+  $`W^{j,\infty}`), and Theorem 6.3 together with the remarks following it (compactness requires a
   strict margin).
 -/
 
@@ -91,8 +98,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 namespace SobolevSection
 
 omit [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- The operator into `C^{l,0}(V)` taking continuous representatives, followed by the inclusion
-`C^{l,0}(V) → W^{l,∞}(V)`, keeps the chart data. -/
+/-- The operator into $`C^{l,0}(V)` taking continuous representatives, followed by the inclusion
+$`C^{l,0}(V) \to W^{l,\infty}(V)`, keeps the chart data. -/
 private theorem chartValueL_toSobolevSectionL_toHolderSectionL
     (h : HasContinuousRepresentatives A volume 1 k)
     (hs : ∀ w : SobolevSection A volume 1 k, A.MemHolderSection l 0 (toSection w))
@@ -104,9 +111,10 @@ private theorem chartValueL_toSobolevSectionL_toHolderSectionL
   rw [toSection_toHolderSectionL]
   exact (chartValueL_ae_eq_coord_toSection h w i).symm
 
-/-- **The critical Sobolev embedding into `W^{l,∞}` sections.** If `M` has dimension `n ≤ k`, there
-is a bounded operator `W^{k+l,1}(V) → W^{l,∞}(V)` keeping the chart data: every element of
-`W^{k+l,1}(V)` lies in `W^{l,∞}(V)`, with norm controlled by its `W^{k+l,1}` norm. -/
+/-- *The critical Sobolev embedding into $`W^{l,\infty}` sections.* If {lean}`M` has dimension
+$`n \le k`, there is a bounded operator $`W^{k+l,1}(V) \to W^{l,\infty}(V)` keeping the chart data:
+every element of $`W^{k+l,1}(V)` lies in $`W^{l,\infty}(V)`, with norm controlled by its
+$`W^{k+l,1}` norm. -/
 theorem exists_continuousLinearMap_top_of_finrank_le (hk : finrank ℝ E ≤ k) (l : ℕ) :
     ∃ T : SobolevSection A volume 1 (k + l) →L[ℝ] SobolevSection A volume ∞ l,
       ∀ w i, A.sectionChartData.chartValueL volume ∞ l i (T w) =ᵐ[volume.restrict (A.image i)]
@@ -116,11 +124,12 @@ theorem exists_continuousLinearMap_top_of_finrank_le (hk : finrank ℝ E ≤ k) 
       (toHolderSectionL A h (memHolderSection_toSection_of_finrank_le A hk l)),
     chartValueL_toSobolevSectionL_toHolderSectionL h _⟩
 
-/-- **Sobolev sections of `k ≥ n` more orders lie in `W^{l,p}` for every larger exponent.** If `M`
-has dimension `n ≤ k`, then for `1 ≤ q ≤ p` there is a bounded operator `W^{l+k,q}(V) → W^{l,p}(V)`
-whose output, read in `W^{l,q}(V)`, is its input with the `k` highest derivatives forgotten. It is
-the critical embedding `W^{k+l,1}(V) → W^{l,∞}(V)` between the inclusions
-`W^{l+k,q}(V) ⊆ W^{k+l,1}(V)` and `W^{l,∞}(V) ⊆ W^{l,p}(V)`. -/
+/-- *Sobolev sections of $`k \ge n` more orders lie in $`W^{l,p}` for every larger exponent.* If
+{lean}`M` has dimension $`n \le k`, then for $`1 \le q \le p` there is a bounded operator
+$`W^{l+k,q}(V) \to W^{l,p}(V)` whose output, read in $`W^{l,q}(V)`, is its input with the {lean}`k`
+highest derivatives forgotten. It is the critical embedding $`W^{k+l,1}(V) \to W^{l,\infty}(V)`
+between the inclusions $`W^{l+k,q}(V) \subseteq W^{k+l,1}(V)` and
+$`W^{l,\infty}(V) \subseteq W^{l,p}(V)`. -/
 theorem exists_continuousLinearMap_ofExponentLEL_eq_lowerOrdersL_of_finrank_le
     (hk : finrank ℝ E ≤ k) (l : ℕ) {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hqp : q ≤ p) :
     ∃ S : SobolevSection A volume q (l + k) →L[ℝ] SobolevSection A volume p l,
@@ -138,10 +147,10 @@ theorem exists_continuousLinearMap_ofExponentLEL_eq_lowerOrdersL_of_finrank_le
     ← SectionChartData.coeFn_chartValueL_ofExponentLEL (Fact.out : 1 ≤ q)]
   exact hT _ i
 
-/-- **Compactness of the Sobolev embedding into `W^{l,∞}` sections above the critical order.** On a
-compact manifold without boundary of dimension `n`, given by a finite bundle atlas of a Hausdorff
-manifold, if `n + l < k`, then there is a compact operator `W^{k,1}(V) → W^{l,∞}(V)` keeping the
-chart data. -/
+/-- *Compactness of the Sobolev embedding into $`W^{l,\infty}` sections above the critical order.*
+On a compact manifold without boundary of dimension $`n`, given by a finite bundle atlas of a
+Hausdorff manifold, if $`n + l < k`, then there is a compact operator
+$`W^{k,1}(V) \to W^{l,\infty}(V)` keeping the chart data. -/
 theorem exists_isCompactOperator_top_of_finrank_add_lt [T2Space M]
     (hk : finrank ℝ E + l < k) :
     ∃ T : SobolevSection A volume 1 k →L[ℝ] SobolevSection A volume ∞ l, IsCompactOperator T ∧
@@ -159,10 +168,11 @@ theorem exists_isCompactOperator_top_of_finrank_add_lt [T2Space M]
 variable [Nonempty M] [Nontrivial E] [Nontrivial F]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- **The critical Sobolev embedding into `W^{l,∞}` sections is not compact.** Let `M` be a nonempty
-`C¹` manifold of dimension `n ≥ 1`, let `V` have a nonzero model fibre, let `μ` be a Haar measure on
-`E`, and assume extension by zero from one chart of `A` at order `n + l`. Then no operator
-`W^{n+l,1}(V) → W^{l,∞}(V)` keeping the chart data is compact. -/
+/-- *The critical Sobolev embedding into $`W^{l,\infty}` sections is not compact.* Let {lean}`M` be
+a nonempty $`C^1` manifold of dimension $`n \ge 1`, let {lean}`V` have a nonzero model fibre, let
+{lean}`μ` be a Haar measure on {lean}`E`, and assume extension by zero from one chart of {lean}`A`
+at order $`n + l`. Then no operator $`W^{n+l,1}(V) \to W^{l,\infty}(V)` keeping the chart data is
+compact. -/
 theorem not_isCompactOperator_top_of_hasExtensionByZero [IsManifold 𝓘(ℝ, E) 1 M]
     {μ : Measure E} [μ.IsAddHaarMeasure] (hext : HasExtensionByZero A μ 1 (finrank ℝ E + l))
     {T : SobolevSection A μ 1 (finrank ℝ E + l) →L[ℝ] SobolevSection A μ ∞ l}
@@ -202,10 +212,10 @@ theorem not_isCompactOperator_top_of_hasExtensionByZero [IsManifold 𝓘(ℝ, E)
     nlinarith
   linarith
 
-/-- **The critical Sobolev embedding into `W^{l,∞}` sections is not compact.** On a nonempty compact
-manifold without boundary of dimension `n ≥ 1`, given by a finite bundle atlas of a Hausdorff
-manifold, for a nonzero model fibre and a Haar measure `μ` on `E`, no operator
-`W^{n+l,1}(V) → W^{l,∞}(V)` keeping the chart data is compact. -/
+/-- *The critical Sobolev embedding into $`W^{l,\infty}` sections is not compact.* On a nonempty
+compact manifold without boundary of dimension $`n \ge 1`, given by a finite bundle atlas of a
+Hausdorff manifold, for a nonzero model fibre and a Haar measure {lean}`μ` on {lean}`E`, no operator
+$`W^{n+l,1}(V) \to W^{l,\infty}(V)` keeping the chart data is compact. -/
 theorem not_isCompactOperator_top [T2Space M] {μ : Measure E} [μ.IsAddHaarMeasure]
     {T : SobolevSection A μ 1 (finrank ℝ E + l) →L[ℝ] SobolevSection A μ ∞ l}
     (hT : ∀ w i, A.sectionChartData.chartValueL μ ∞ l i (T w)
@@ -231,7 +241,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(
 
 namespace SobolevSection
 
-/-- **Check.** Over a compact surface the critical embedding `W^{2,1}(V) → W^{0,∞}(V) = L^∞(V)`
+/-- *Check.* Over a compact surface the critical embedding `W^{2,1}(V) → W^{0,∞}(V) = L^∞(V)`
 is a bounded operator that is not compact, while `W^{3,1}(V) → L^∞(V)` is compact. -/
 example [T2Space M] :
     (∃ T : SobolevSection A volume 1 2 →L[ℝ] SobolevSection A volume ∞ 0,

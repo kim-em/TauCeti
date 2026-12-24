@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Analysis.Distribution.TestFunction.Banach
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.TestFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart extensions of a Banach space of compactly supported maps
 
-Let `c` be a chart of `M` whose source lies in the base set of a trivialization `e` of a vector
-bundle `V`, and `L` a compact subset of the chart target. Every `C^ℓ` map `f : E → F` supported in
-`L` extends through the chart and the frame, by zero outside the chart source, to a `C^ℓ` section
-of `V` (`Bundle.Trivialization.chartTestSection`). This file proves that these sections, indexed
-by the Banach space `TauCeti.NormedContDiffMapSupportedIn E F ℓ L` of such maps, form a jointly
-`C^ℓ` family on the product of that space with `M`
-(`Bundle.Trivialization.contMDiff_chartTestSection_ofSupportedIn`).
+Let $`c` be a chart of $`M` whose source lies in the base set of a trivialization $`e` of a vector
+bundle $`V`, and $`L` a compact subset of the chart target. Every $`C^{\mathcal{l}}` map
+$`f : E \to F` supported in $`L` extends through the chart and the frame, by zero outside the chart
+source, to a $`C^{\mathcal{l}}` section of $`V` ({name}`Bundle.Trivialization.chartTestSection`).
+This file proves that these sections, indexed by the Banach space
+$`\operatorname{NormedContDiffMapSupportedIn}(E, F, \ell, L)` of such maps, form a jointly
+$`C^{\mathcal{l}}` family on the product of that space with $`M`
+({forward}`Bundle.Trivialization.contMDiff_chartTestSection_ofSupportedIn`).
 
-Read in the trivialization `e` on the chart source, the family is `(f, x) ↦ f (c x)`, which is
-jointly `C^ℓ` because evaluation is
-(`TauCeti.NormedContDiffMapSupportedIn.contDiff_eval`); outside the compact set `c.symm '' L` every
-member of the family vanishes. Such families are the Banach-parametrized perturbations, supported
-in a fixed compact set, to which parametric transversality and persistence results for families
-indexed by Banach manifolds apply.
+Read in the trivialization $`e` on the chart source, the family is $`(f, x) \mapsto f(c(x))`, which
+is jointly $`C^{\mathcal{l}}` because evaluation is
+({name}`TauCeti.NormedContDiffMapSupportedIn.contDiff_eval`); outside the compact set $`c^{-1}(L)`
+every member of the family vanishes. Such families are the Banach-parametrized perturbations,
+supported in a fixed compact set, to which parametric transversality and persistence results for
+families indexed by Banach manifolds apply.
 -/
 
 public noncomputable section
@@ -48,11 +52,12 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : Compacts E} (hL : (L : Set E) ⊆ c.target)
 
 open TauCeti.NormedContDiffMapSupportedIn in
-/-- **Chart extensions form a jointly `C^ℓ` family.** Let `c` be a `C^ℓ` chart whose source lies in
-the base set of the trivialization `e`, and `L` a compact subset of the chart target. The sections
-obtained by extending the `C^ℓ` maps `f` supported in `L` through the chart and the frame, by zero
-outside the chart source, form a jointly `C^ℓ` family indexed by the Banach space
-`TauCeti.NormedContDiffMapSupportedIn E F ℓ L`. -/
+/-- *Chart extensions form a jointly $`C^{\mathcal{l}}` family.* Let {lean}`c` be a
+$`C^{\mathcal{l}}` chart whose source lies in the base set of the trivialization {lean}`e`, and
+{lean}`L` a compact subset of the chart target. The sections obtained by extending the
+$`C^{\mathcal{l}}` maps $`f` supported in {lean}`L` through the chart and the frame, by zero outside
+the chart source, form a jointly $`C^{\mathcal{l}}` family indexed by the Banach space
+{lean}`TauCeti.NormedContDiffMapSupportedIn E F ℓ L`. -/
 theorem contMDiff_chartTestSection_ofSupportedIn :
     ContMDiff (𝓘(ℝ, TauCeti.NormedContDiffMapSupportedIn E F ℓ L).prod I) (I.prod 𝓘(ℝ, F))
       (ℓ : ℕ∞) fun z : TauCeti.NormedContDiffMapSupportedIn E F ℓ L × M ↦ TotalSpace.mk' F z.2

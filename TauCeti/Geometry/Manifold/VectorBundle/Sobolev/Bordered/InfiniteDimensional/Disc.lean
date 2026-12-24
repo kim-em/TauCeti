@@ -10,25 +10,30 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.InfiniteDi
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{k,p}` on the closed disc is infinite-dimensional
+# $`W^{k,p}` on the closed disc is infinite-dimensional
 
-On the closed unit disc `Complex.UnitClosedDisc` with the trivial bundle of a nonzero fibre `F`, the
-sections `z ↦ P(re z) v`, for real polynomials `P` and a fixed `v ≠ 0`, are linearly independent:
-a polynomial vanishing on `[-1, 1]` is zero. So the `Cᵏ` sections are infinite-dimensional
-(`TauCeti.not_finiteDimensional_contMDiffSection_unitClosedDisc`), and so is the bordered Sobolev
-space `W^{k,p}` for every finite bundle atlas, every order `k` and `1 ≤ p ≤ ∞`
-(`TauCeti.BorderedSobolevSection.not_finiteDimensional_unitClosedDisc`). Its identity is not a
-compact operator (`TauCeti.BorderedSobolevSection.not_isCompactOperator_id_unitClosedDisc`).
+On the closed unit disc {name}`Complex.UnitClosedDisc` with the trivial bundle of a nonzero fibre
+$`F`, the sections $`z \mapsto P(re z) v`, for real polynomials $`P` and a fixed $`v \ne 0`, are
+linearly independent: a polynomial vanishing on $`[-1, 1]` is zero. So the $`C^k` sections are
+infinite-dimensional ({forward}`TauCeti.not_finiteDimensional_contMDiffSection_unitClosedDisc`), and
+so is the bordered Sobolev space $`W^{k,p}` for every finite bundle atlas, every order $`k` and
+$`1 \le p \le \infty`
+({forward}`TauCeti.BorderedSobolevSection.not_finiteDimensional_unitClosedDisc`). Its identity is
+not a compact operator
+({forward}`TauCeti.BorderedSobolevSection.not_isCompactOperator_id_unitClosedDisc`).
 
 ## Main results
 
-* `TauCeti.not_finiteDimensional_contMDiffSection_unitClosedDisc`: the `Cᵏ` sections of the trivial
-  bundle over the closed disc are infinite-dimensional.
-* `TauCeti.BorderedSobolevSection.not_finiteDimensional_unitClosedDisc`,
-  `TauCeti.BorderedSobolevSection.not_isCompactOperator_id_unitClosedDisc`: `W^{k,p}` on the
-  closed disc is infinite-dimensional, and its identity is not compact.
+* {forward}`TauCeti.not_finiteDimensional_contMDiffSection_unitClosedDisc`: the $`C^k` sections of
+  the trivial bundle over the closed disc are infinite-dimensional.
+* {forward}`TauCeti.BorderedSobolevSection.not_finiteDimensional_unitClosedDisc`,
+  {forward}`TauCeti.BorderedSobolevSection.not_isCompactOperator_id_unitClosedDisc`: $`W^{k,p}` on
+  the closed disc is infinite-dimensional, and its identity is not compact.
 -/
 
 public section
@@ -42,8 +47,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The section `z ↦ P(re z) v` of the trivial bundle over the closed disc, for a real polynomial
-`P`. -/
+/-- The section $`z \mapsto P(re z) v` of the trivial bundle over the closed disc, for a real
+polynomial {lean}`P`. -/
 private def polySection (k : ℕ) (v : F) (P : Polynomial ℝ) :
     Cₛ^k⟮closedUpperHalfPlaneModel; F, Bundle.Trivial 𝕔𝔻 F⟯ :=
   ⟨fun z ↦ P.eval (z : ℂ).re • v, fun x ↦ (contMDiffAt_section_iff x).2 (by
@@ -57,9 +62,9 @@ private theorem polySection_apply (k : ℕ) (v : F) (P : Polynomial ℝ) (z : �
     polySection k v P z = P.eval (z : ℂ).re • v :=
   rfl
 
-/-- **The `Cᵏ` sections over the closed disc are infinite-dimensional.** For a nonzero fibre `F`,
-the sections `z ↦ P(re z) v` for real polynomials `P` and a fixed `v ≠ 0` are linearly
-independent. -/
+/-- *The $`C^k` sections over the closed disc are infinite-dimensional.* For a nonzero fibre
+{lean}`F`, the sections $`z \mapsto P(re z) v` for real polynomials $`P` and a fixed $`v \ne 0` are
+linearly independent. -/
 theorem not_finiteDimensional_contMDiffSection_unitClosedDisc [Nontrivial F] (k : ℕ) :
     ¬ FiniteDimensional ℝ Cₛ^k⟮closedUpperHalfPlaneModel; F, Bundle.Trivial 𝕔𝔻 F⟯ := by
   obtain ⟨v, hv⟩ := exists_ne (0 : F)
@@ -87,7 +92,7 @@ namespace BorderedSobolevSection
 
 variable [Nontrivial F] [FiniteDimensional ℝ F] {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- **`W^{k,p}` on the closed disc is infinite-dimensional.** For the trivial bundle over the
+/-- *$`W^{k,p}` on the closed disc is infinite-dimensional.* For the trivial bundle over the
 closed unit disc with a nonzero finite-dimensional fibre and every finite bundle atlas, the Sobolev
 space of sections is infinite-dimensional. -/
 theorem not_finiteDimensional_unitClosedDisc
@@ -95,9 +100,10 @@ theorem not_finiteDimensional_unitClosedDisc
     ¬ FiniteDimensional ℝ (BorderedSobolevSection A p k) :=
   not_finiteDimensional A (not_finiteDimensional_contMDiffSection_unitClosedDisc k)
 
-/-- **`W^{k,p} → W^{k,p}` is not compact on the closed disc.** For the trivial bundle over the
-closed unit disc with a nonzero finite-dimensional fibre, every finite bundle atlas, every order `k`
-and `1 ≤ p ≤ ∞`, the identity of the Sobolev space of sections is not a compact operator. -/
+/-- *$`W^{k,p} \to W^{k,p}` is not compact on the closed disc.* For the trivial bundle over the
+closed unit disc with a nonzero finite-dimensional fibre, every finite bundle atlas, every order
+{lean}`k` and $`1 \le p \le \infty`, the identity of the Sobolev space of sections is not a compact
+operator. -/
 theorem not_isCompactOperator_id_unitClosedDisc
     (A : FiniteBundleAtlas ClosedUpperHalfPlane 𝕔𝔻 F (Bundle.Trivial 𝕔𝔻 F)) :
     ¬ IsCompactOperator (id : BorderedSobolevSection A p k → BorderedSobolevSection A p k) :=

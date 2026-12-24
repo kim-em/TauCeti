@@ -11,75 +11,81 @@ public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Algebra.BigOperators.Option
 import TauCeti.Analysis.Sobolev.Wkp.Algebra.Bounded
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moser product estimate for bounded Sobolev sections
 
-Let `M` be a compact smooth manifold without boundary, given by a finite bundle atlas `A` of a
-Hausdorff manifold modelled on a real inner product space `E`, let `V₁` and `V₂` be real vector
-bundles over `M` with finite-dimensional model fibres, `V₂` smooth, and suppose that the closures
-of the chart domains of `A` lie in the base sets of the preferred trivializations of `V₂`. For
-`1 < p < ∞` and every order `k`, this file proves the **Moser product estimate** for the action
-`x ↦ α x (ξ x)` of a section `α` of the hom bundle `x ↦ V₁ x →L[ℝ] V₂ x` on a section `ξ` of
-`V₁`, both in `W^{k,p}` and essentially bounded: there is a constant `C` such that if the readings
-of `α` and `ξ` in the charts of `A` are bounded by `R` and `S` almost everywhere, then
-`x ↦ α x (ξ x)` is a `W^{k,p}` section of `V₂` with
+Let $`M` be a compact smooth manifold without boundary, given by a finite bundle atlas $`A` of a
+Hausdorff manifold modelled on a real inner product space $`E`, let $`V_1` and $`V_2` be real vector
+bundles over $`M` with finite-dimensional model fibres, $`V_2` smooth, and suppose that the closures
+of the chart domains of $`A` lie in the base sets of the preferred trivializations of $`V_2`. For
+$`1 < p < \infty` and every order $`k`, this file proves the *Moser product estimate* for the action
+$`x \mapsto \alpha(x)(\xi(x))` of a section $`\alpha` of the hom bundle $`x \mapsto` the space of
+continuous $`\mathbb{R}`-linear maps from $`V_1(x)` to $`V_2(x)` on a section $`\xi` of $`V_1`, both
+in $`W^{k,p}` and essentially bounded: there is a constant $`C` such that if the readings of
+$`\alpha` and $`\xi` in the charts of $`A` are bounded by $`R` and $`S` almost everywhere, then
+$`x \mapsto \alpha(x)(\xi(x))` is a $`W^{k,p}` section of $`V_2` with
 
-`‖α ξ‖_{W^{k,p}} ≤ C (R ‖ξ‖_{W^{k,p}} + ‖α‖_{W^{k,p}} S)`
+$`\|\alpha \xi\|_{W^{k,p}} \le C (R \|\xi\|_{W^{k,p}} + \|\alpha\|_{W^{k,p}} S)`
 
-(`TauCeti.SobolevSection.exists_represents_apply_and_norm_le_of_ae_bound`). No relation between
-`k`, `p` and the dimension is assumed: in contrast with the algebra property for `k p > n`
-(`TauCeti.SobolevSection.homMulOfFinrankLtL`), the factors are not bounded by their Sobolev
-norms, so their `L^∞` bounds enter the estimate. Each term involves the Sobolev norm of only one
-factor, which is what makes the estimate the basic tool for bootstrapping nonlinear equations on
-compact manifolds. For trivial line bundles, identifying `ℝ →L[ℝ] ℝ` with `ℝ`, it is the estimate
-for products of functions.
+({forward}`TauCeti.SobolevSection.exists_represents_apply_and_norm_le_of_ae_bound`). No relation
+between $`k`, $`p` and the dimension is assumed: in contrast with the algebra property for
+$`k p > n`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Algebra")}`TauCeti.SobolevSection.homMulOfFinrankLtL`),
+the factors are not bounded by their Sobolev norms, so their $`L^{\infty}` bounds enter the
+estimate. Each term involves the Sobolev norm of only one factor, which is what makes the estimate
+the basic tool for bootstrapping nonlinear equations on compact manifolds. For trivial line bundles,
+identifying {lean}`ℝ →L[ℝ] ℝ` with $`\mathbb{R}`, it is the estimate for products of functions.
 
-The same holds for multilinear coefficient maps. For a finite index type `ι`, a section `α` of the
-bundle `x ↦ ContinuousMultilinearMap ℝ (fun _ : ι ↦ V₁ x) (V₂ x)` and sections `ξ l` of `V₁`, all
-in `W^{k,p}` with chart readings bounded almost everywhere by `R` and `S l`, the section
-`x ↦ α x (fun l ↦ ξ l x)` is a `W^{k,p}` section of `V₂` with
+The same holds for multilinear coefficient maps. For a finite index type $`\iota`, a section
+$`\alpha` of the bundle $`x \mapsto` the space of continuous $`\mathbb{R}`-multilinear maps from
+$`\iota \to V_1(x)` to $`V_2(x)` and sections $`\xi l` of $`V_1`, all in $`W^{k,p}` with chart
+readings bounded almost everywhere by $`R` and $`S(l)`, the section
+$`x \mapsto \alpha(x)(l \mapsto \xi(l)(x))` is a $`W^{k,p}` section of $`V_2` with
 
-`‖α (ξ ·)‖_{W^{k,p}} ≤ C (R ∑ₗ ‖ξ l‖_{W^{k,p}} ∏_{l' ≠ l} S l' + ‖α‖_{W^{k,p}} ∏ₗ S l)`
+$`\|\alpha(\xi(\cdot))\|_{W^{k,p}} \le C \left(R \sum_l \|\xi(l)\|_{W^{k,p}} \prod_{l' \ne l} S(l') + \|\alpha\|_{W^{k,p}} \prod_l S(l)\right)`
 
-(`TauCeti.SobolevSection.exists_represents_multilinear_apply_and_norm_le_of_ae_bound`). Again each
-term involves the Sobolev norm of only one factor. This covers nonlinearities of polynomial type
-in a section, such as `x ↦ α x (fun _ ↦ ξ x)`.
+({forward}`TauCeti.SobolevSection.exists_represents_multilinear_apply_and_norm_le_of_ae_bound`).
+Again each term involves the Sobolev norm of only one factor. This covers nonlinearities of
+polynomial type in a section, such as $`x \mapsto \alpha(x)(l \mapsto \xi(x))`.
 
 ## The argument
 
-The analytic input is the interior Moser estimate on open subsets of `E`
-(`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_isCompact_closure_of_ae_bound`). In a chart,
-the coordinates of the reading of `x ↦ α x (ξ x)` are finite sums of products of coordinates of
-the readings of `α` and `ξ` with constant coefficients
-(`TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_hom_apply_and_norm_le`). So on a
-fixed open set `Q i` with compact closure in the image of chart `i`, these coordinates lie in
-`W^{k,p}(Q i)` with the Moser bound. Transferring between charts and gluing over a finite cover
-turns this interior bound into a bound on the norm in `W^{k,p}(V₂)`
-(`TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`).
+The analytic input is the interior Moser estimate on open subsets of $`E`
+({name}`TauCeti.Wkp.exists_value_ae_eq_mul_and_norm_le_of_isCompact_closure_of_ae_bound`). In a
+chart, the coordinates of the reading of $`x \mapsto \alpha(x)(\xi(x))` are finite sums of products
+of coordinates of the readings of $`\alpha` and $`\xi` with constant coefficients
+({name}`TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_hom_apply_and_norm_le`). So on a
+fixed open set $`Q(i)` with compact closure in the image of chart $`i`, these coordinates lie in
+$`W^{k,p}(Q i)` with the Moser bound. Transferring between charts and gluing over a finite cover
+turns this interior bound into a bound on the norm in $`W^{k,p}(V_2)`
+({name}`TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`).
 
-For multilinear coefficients the coordinates of the reading of `x ↦ α x (fun l ↦ ξ l x)` are
-finite sums of products of one coordinate of the reading of `α` with one coordinate of the reading
-of each `ξ l`, read in the charts of the atlas
-`TauCeti.FiniteBundleAtlas.continuousMultilinearMap`
-(`TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_multilinear_apply_and_norm_le`),
-and the interior Moser estimate for finite
-products (`TauCeti.Wkp.exists_value_ae_eq_prod_and_norm_le_of_isCompact_closure_of_ae_bound`)
-bounds them.
+For multilinear coefficients the coordinates of the reading of
+$`x \mapsto \alpha(x)(l \mapsto \xi(l)(x))` are finite sums of products of one coordinate of the
+reading of $`\alpha` with one coordinate of the reading of each $`\xi l`, read in the charts of the
+atlas {name}`TauCeti.FiniteBundleAtlas.continuousMultilinearMap`
+({name}`TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_multilinear_apply_and_norm_le`),
+and the interior Moser estimate for finite products
+({name}`TauCeti.Wkp.exists_value_ae_eq_prod_and_norm_le_of_isCompact_closure_of_ae_bound`) bounds
+them.
 
 ## Main results
 
-* `TauCeti.SobolevSection.exists_represents_apply_and_norm_le_of_ae_bound`: the Moser product
-  estimate for the action of bounded `W^{k,p}` hom sections on bounded `W^{k,p}` sections.
-* `TauCeti.SobolevSection.exists_represents_multilinear_apply_and_norm_le_of_ae_bound`: the Moser
-  estimate for bounded `W^{k,p}` sections of the bundle of continuous multilinear maps applied to
-  bounded `W^{k,p}` sections.
+* {forward}`TauCeti.SobolevSection.exists_represents_apply_and_norm_le_of_ae_bound`: the Moser
+  product estimate for the action of bounded $`W^{k,p}` hom sections on bounded $`W^{k,p}` sections.
+* {forward}`TauCeti.SobolevSection.exists_represents_multilinear_apply_and_norm_le_of_ae_bound`: the
+  Moser estimate for bounded $`W^{k,p}` sections of the bundle of continuous multilinear maps
+  applied to bounded $`W^{k,p}` sections.
 
 ## References
 
 * J. Moser, *A rapidly convergent iteration method and non-linear partial differential
   equations I*, Ann. Scuola Norm. Sup. Pisa (3) 20 (1966), 265–315.
-* M. E. Taylor, *Partial Differential Equations III*, 2nd ed., Springer, 2011, Chapter 13, §3.
+* M. E. Taylor, _Partial Differential Equations III_, 2nd ed., Springer, 2011, Chapter 13, §3.
 -/
 
 public section
@@ -114,11 +120,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet)
 
 open Module in
-/-- **A bounded coordinate of a reading.** If `φ` represents a `W^{k,p}` section `σ` of a bundle
-with finite bundle atlas `B`, and the reading of `φ` in chart `i` is bounded by `R` almost
-everywhere on an open set `U` inside the chart image, then coordinate `j` of that reading is almost
-everywhere on `U` the value of an element of `W^{k,p}(U)` of norm at most `‖σ‖`, bounded almost
-everywhere by `R` times the norm of the coordinate map `(finBasis ℝ F).equivFunL`. -/
+/-- *A bounded coordinate of a reading.* If {lean}`φ` represents a $`W^{k,p}` section {lean}`σ` of a
+bundle with finite bundle atlas {lean}`B`, and the reading of {lean}`φ` in chart {lean}`i` is
+bounded by {lean}`R` almost everywhere on an open set {lean}`U` inside the chart image, then
+coordinate {lean}`j` of that reading is almost everywhere on {lean}`U` the value of an element of
+$`W^{k,p}(U)` of norm at most $`\|\sigma\|`, bounded almost everywhere by {lean}`R` times the norm
+of the coordinate map {lean}`(finBasis ℝ F).equivFunL`. -/
 private theorem exists_value_ae_eq_repr_coord_and_ae_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
     [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
@@ -142,11 +149,11 @@ private theorem exists_value_ae_eq_repr_coord_and_ae_le {F : Type*} [NormedAddCo
   exact (norm_le_pi_norm _ j).trans ((((finBasis ℝ F).equivFunL :
     F →L[ℝ] Fin (finrank ℝ F) → ℝ).le_opNorm _).trans (by gcongr))
 
-/-- **The Moser estimate in one chart.** In chart `i`, on an open set `Q` with compact closure in
-the chart image, each product of a coordinate of the reading of `φ` with a coordinate of the
-reading of `s` is the value of an element of `W^{k,p}(Q)` of norm at most
-`C (R ‖ξ‖ + ‖α‖ S)`, when `φ` and `s` represent `W^{k,p}` sections `α` and `ξ` whose readings in
-chart `i` are bounded by `R ≥ 0` and `S ≥ 0`. -/
+/-- *The Moser estimate in one chart.* In chart {lean}`i`, on an open set {lean}`Q` with compact
+closure in the chart image, each product of a coordinate of the reading of $`\varphi` with a
+coordinate of the reading of $`s` is the value of an element of $`W^{k,p}(Q)` of norm at most
+$`C (R \|\xi\| + \|\alpha\| S)`, when $`\varphi` and $`s` represent $`W^{k,p}` sections $`\alpha`
+and $`\xi` whose readings in chart {lean}`i` are bounded by $`R \ge 0` and $`S \ge 0`. -/
 private theorem exists_value_ae_eq_mul_repr_coord_and_norm_le (hp : 1 < p) (hp' : p ≠ ⊤)
     (i : Fin A.n) {Q : Opens E} (hQc : IsCompact (closure (Q : Set E)))
     (hQ : closure (Q : Set E) ⊆ A.image i) :
@@ -201,7 +208,8 @@ private theorem norm_eq_zero_of_forall_image_eq_empty {F : Type*} [NormedAddComm
 
 omit [NormedSpace ℝ F₁] [FiniteDimensional ℝ F₁] [∀ x, AddCommGroup (V₁ x)] [∀ x, Module ℝ (V₁ x)]
   [VectorBundle ℝ F₁ V₁] [∀ x, IsTopologicalAddGroup (V₂ x)] [∀ x, ContinuousSMul ℝ (V₂ x)] in
-/-- If the chart images of `A` are empty, the zero section of `V₂` represents every section. -/
+/-- If the chart images of {lean}`A` are empty, the zero section of {lean}`V₂` represents every
+section. -/
 private theorem represents_zero_of_forall_image_eq_empty (hempty : ∀ i, (A.image i : Set E) = ∅)
     (s : ∀ x, V₂ x) : (0 : SobolevSection (A.ofBaseSet h) μ p k).Represents s := fun i ↦
   Filter.Eventually.filter_mono (ae_eq_bot.2 (Measure.restrict_eq_zero.2
@@ -211,8 +219,8 @@ private theorem represents_zero_of_forall_image_eq_empty (hempty : ∀ i, (A.ima
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [NormedSpace ℝ F₁]
   [FiniteDimensional ℝ F₁] [∀ x, AddCommGroup (V₁ x)] [∀ x, Module ℝ (V₁ x)]
   [VectorBundle ℝ F₁ V₁] in
-/-- If nonnegative functions `g i` are bounded almost everywhere on the chart images of `A` by a
-negative constant, the chart images are empty. -/
+/-- If nonnegative functions {lean}`g i` are bounded almost everywhere on the chart images of
+{lean}`A` by a negative constant, the chart images are empty. -/
 private theorem image_eq_empty_of_ae_le_of_neg {g : Fin A.n → E → ℝ} {T : ℝ} (hT : T < 0)
     (hg : ∀ i z, 0 ≤ g i z) (hgT : ∀ i, ∀ᵐ z ∂μ.restrict (A.image i), g i z ≤ T) (i : Fin A.n) :
     (A.image i : Set E) = ∅ := by
@@ -221,8 +229,8 @@ private theorem image_eq_empty_of_ae_le_of_neg {g : Fin A.n → E → ℝ} {T : 
   rwa [Filter.eventually_false_iff_eq_bot, ae_eq_bot, Measure.restrict_eq_zero,
     (A.image i).isOpen.measure_eq_zero_iff μ] at this
 
-/-- If the chart images of `A` are empty, every Sobolev section vanishes, so the zero section of
-`V₂` satisfies the conclusion of the Moser estimate for every constant and every bound. -/
+/-- If the chart images of {lean}`A` are empty, every Sobolev section vanishes, so the zero section
+of {lean}`V₂` satisfies the conclusion of the Moser estimate for every constant and every bound. -/
 private theorem exists_represents_apply_and_norm_le_of_image_eq_empty
     (hempty : ∀ i, (A.image i : Set E) = ∅) (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p k)
     (ξ : SobolevSection A μ p k) (φ : ∀ x, V₁ x →L[ℝ] V₂ x) (s : ∀ x, V₁ x) (C R S : ℝ) :
@@ -236,16 +244,16 @@ private theorem exists_represents_apply_and_norm_le_of_image_eq_empty
 
 omit [NormedSpace ℝ F₁] [FiniteDimensional ℝ F₁] [∀ x, AddCommGroup (V₁ x)] [∀ x, Module ℝ (V₁ x)]
   [VectorBundle ℝ F₁ V₁] [∀ x, IsTopologicalAddGroup (V₂ x)] [∀ x, ContinuousSMul ℝ (V₂ x)] in
-/-- **Gluing the chartwise bounds.** Let `Q i` be open sets with closure inside the chart images
-of `A`, and `C₀` a constant such that a section of `V₂` whose coordinates on every `Q i` are values
-of elements of `W^{k,p}(Q i)` of norm at most `B` represents a `W^{k,p}` section of norm at most
-`C₀ B` (as provided by
-`TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`). Suppose that on every open
-set `U` inside chart image `i`, the coordinates of the reading of `g` are values of elements of
-`W^{k,p}(U)` of norm at most `K ∑ al, ‖u al‖` once the functions `f i al` are the values of
-`u al ∈ W^{k,p}(U)`, and that on `Q i` each `f i al` is the value of an element of norm at most
-`C i X`. Then `g` represents a `W^{k,p}` section of `V₂` of norm at most
-`C₀ (K (card κ ∑ i, C i)) X`. -/
+/-- *Gluing the chartwise bounds.* Let $`Q(i)` be open sets with closure inside the chart images of
+{lean}`A`, and {lean}`C₀` a constant such that a section of {lean}`V₂` whose coordinates on every
+$`Q(i)` are values of elements of $`W^{k,p}(Q i)` of norm at most $`B` represents a $`W^{k,p}`
+section of norm at most $`C_0 B` (as provided by
+{name}`TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`). Suppose that on every
+open set $`U` inside chart image $`i`, the coordinates of the reading of {lean}`g` are values of
+elements of $`W^{k,p}(U)` of norm at most $`K \sum_{al} \|u(al)\|` once the functions $`f(i, al)`
+are the values of $`u al \in W^{k,p}(U)`, and that on $`Q(i)` each $`f(i, al)` is the value of an
+element of norm at most $`C(i) X`. Then {lean}`g` represents a $`W^{k,p}` section of {lean}`V₂` of
+norm at most $`C_0 \left(K \left(\operatorname{card}(\kappa) \sum_i C(i)\right)\right) X`. -/
 private theorem exists_represents_and_norm_le_of_forall_coord {κ : Type*} [Fintype κ]
     {Q : Fin A.n → Opens E} (hQi : ∀ i, closure (Q i : Set E) ⊆ A.image i) {C₀ : ℝ}
     (hC₀ : ∀ (s : ∀ x, V₂ x) (B : ℝ), (∀ (i : Fin A.n) (m : Fin (finrank ℝ F₂)),
@@ -277,14 +285,15 @@ private theorem exists_represents_and_norm_le_of_forall_coord {κ : Type*} [Fint
 variable [IsManifold 𝓘(ℝ, E) ∞ M] [ContMDiffVectorBundle ∞ F₂ V₂ 𝓘(ℝ, E)]
 
 variable (μ k) in
-/-- **The Moser product estimate for sections.** On a compact manifold without boundary, given by
-a finite bundle atlas of a Hausdorff manifold, let `1 < p < ∞`. There is a constant `C ≥ 0` such
-that for every `W^{k,p}` section `α` of the hom bundle `x ↦ V₁ x →L[ℝ] V₂ x`, represented by `φ`,
-and every `W^{k,p}` section `ξ` of `V₁`, represented by `s`, whose readings in the charts are
-bounded almost everywhere by `R` and `S`, the section `x ↦ φ x (s x)` represents a `W^{k,p}`
-section `w` of `V₂` with
+/-- *The Moser product estimate for sections.* On a compact manifold without boundary, given by a
+finite bundle atlas of a Hausdorff manifold, let $`1 < p < \infty`. There is a constant $`C \ge 0`
+such that for every $`W^{k,p}` section $`\alpha` of the hom bundle $`x \mapsto` the space of
+continuous $`\mathbb{R}`-linear maps from $`V_1(x)` to $`V_2(x)`, represented by $`\varphi`, and
+every $`W^{k,p}` section $`\xi` of {lean}`V₁`, represented by $`s`, whose readings in the charts are
+bounded almost everywhere by $`R` and $`S`, the section $`x \mapsto \varphi(x)(s(x))` represents a
+$`W^{k,p}` section $`w` of {lean}`V₂` with
 
-`‖w‖ ≤ C (R ‖ξ‖ + ‖α‖ S)`. -/
+$`\|w\| \le C (R \|\xi\| + \|\alpha\| S)`. -/
 theorem exists_represents_apply_and_norm_le_of_ae_bound [T2Space M] (hp : 1 < p) (hp' : p ≠ ⊤) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p k)
       (ξ : SobolevSection A μ p k) {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} {R S : ℝ},
@@ -326,9 +335,10 @@ section Multilinear
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The bound of the multilinear Moser estimate in one chart, after rescaling every bound by a
-factor `c ≥ 1` coming from the coordinates: if `x ≤ y` and `z l ≤ w l`, then
-`x ∏ₗ c S l + c R ∑ₗ z l ∏_{l' ≠ l} c S l'` is at most
-`c ^ (card ι + 1) (R ∑ₗ w l ∏_{l' ≠ l} S l' + y ∏ₗ S l)`. -/
+factor $`c \ge 1` coming from the coordinates: if $`x \le y` and $`z l \le w l`, then
+$`x \prod_l c S(l) + c R \sum_l z(l) \prod_{l' \ne l} c S(l')` is at most
+$`c^{\operatorname{card}(\iota) + 1} \left(R \sum_l w(l) \prod_{l' \ne l} S(l') + y \prod_l S(l)\right)`.
+-/
 private theorem add_mul_prod_add_mul_sum_le {c R x y : ℝ} {S z w : ι → ℝ} (hc1 : 1 ≤ c)
     (hR : 0 ≤ R) (hS : ∀ l, 0 ≤ S l) (hx : 0 ≤ x) (hxy : x ≤ y) (hz : ∀ l, 0 ≤ z l)
     (hzw : ∀ l, z l ≤ w l) :
@@ -363,11 +373,12 @@ private theorem add_mul_prod_add_mul_sum_le {c R x y : ℝ} {S z w : ι → ℝ}
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [ContMDiffVectorBundle ∞ F₂ V₂ 𝓘(ℝ, E)] in
 open Module in
-/-- **The multilinear Moser estimate in one chart.** In chart `i`, on an open set `Q` with compact
-closure in the chart image, each product of a coordinate of the reading of `φ` with one coordinate
-of the reading of each `s l` is the value of an element of `W^{k,p}(Q)` of norm at most
-`C (R ∑ₗ ‖ξ l‖ ∏_{l' ≠ l} S l' + ‖α‖ ∏ₗ S l)`, when `φ` and the `s l` represent `W^{k,p}` sections
-`α` and `ξ l` whose readings in chart `i` are bounded by `R ≥ 0` and `S l ≥ 0`. -/
+/-- *The multilinear Moser estimate in one chart.* In chart {lean}`i`, on an open set {lean}`Q` with
+compact closure in the chart image, each product of a coordinate of the reading of $`\varphi` with
+one coordinate of the reading of each $`s(l)` is the value of an element of $`W^{k,p}(Q)` of norm at
+most $`C \left(R \sum_l \|\xi(l)\| \prod_{l' \ne l} S(l') + \|\alpha\| \prod_l S(l)\right)`, when
+$`\varphi` and the $`s(l)` represent $`W^{k,p}` sections $`\alpha` and $`\xi l` whose readings in
+chart {lean}`i` are bounded by $`R \ge 0` and $`S l \ge 0`. -/
 private theorem exists_value_ae_eq_mul_prod_repr_coord_and_norm_le (hp : 1 < p) (hp' : p ≠ ⊤)
     (i : Fin A.n) {Q : Opens E} (hQc : IsCompact (closure (Q : Set E)))
     (hQ : closure (Q : Set E) ⊆ A.image i) :
@@ -424,15 +435,16 @@ private theorem exists_value_ae_eq_mul_prod_repr_coord_and_norm_le (hp : 1 < p) 
 
 open Module in
 variable (μ k) in
-/-- **The Moser estimate for multilinear coefficient maps.** On a compact manifold without
-boundary, given by a finite bundle atlas of a Hausdorff manifold, let `1 < p < ∞` and let `ι` be a
-finite index type. There is a constant `C ≥ 0` such that for every `W^{k,p}` section `α` of the
-bundle `x ↦ ContinuousMultilinearMap ℝ (fun _ : ι ↦ V₁ x) (V₂ x)`, represented by `φ`, and every
-family of `W^{k,p}` sections `ξ l` of `V₁`, represented by `s l`, whose readings in the charts are
-bounded almost everywhere by `R` and `S l`, the section `x ↦ φ x (fun l ↦ s l x)` represents a
-`W^{k,p}` section `w` of `V₂` with
+/-- *The Moser estimate for multilinear coefficient maps.* On a compact manifold without boundary,
+given by a finite bundle atlas of a Hausdorff manifold, let $`1 < p < \infty` and let {lean}`ι` be a
+finite index type. There is a constant $`C \ge 0` such that for every $`W^{k,p}` section $`\alpha`
+of the bundle $`x \mapsto` the space of continuous $`\mathbb{R}`-multilinear maps from
+$`\iota \to V_1(x)` to $`V_2(x)`, represented by $`\varphi`, and every family of $`W^{k,p}` sections
+$`\xi l` of {lean}`V₁`, represented by $`s(l)`, whose readings in the charts are bounded almost
+everywhere by $`R` and $`S(l)`, the section $`x \mapsto \varphi(x)(l \mapsto s(l)(x))` represents a
+$`W^{k,p}` section $`w` of {lean}`V₂` with
 
-`‖w‖ ≤ C (R ∑ₗ ‖ξ l‖ ∏_{l' ≠ l} S l' + ‖α‖ ∏ₗ S l)`.
+$`\|w\| \le C \left(R \sum_l \|\xi(l)\| \prod_{l' \ne l} S(l') + \|\alpha\| \prod_l S(l)\right)`.
 
 Each term involves the Sobolev norm of only one factor. -/
 theorem exists_represents_multilinear_apply_and_norm_le_of_ae_bound [T2Space M] (hp : 1 < p)

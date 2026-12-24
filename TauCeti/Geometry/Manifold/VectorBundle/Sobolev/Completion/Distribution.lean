@@ -12,68 +12,75 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.DualDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev sections of the chart scale are distributional sections
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `E → M` a smooth complex vector bundle of finite
-rank. The Sobolev space `H^s(M; E)` of chart readings (`TauCeti.sectionChartSobolevSpace`), for
-charts `eᵢ` with cutoffs `ψᵢ` whose readings on `M` add up to `1`, trivializations `tᵢ` with
-functions `ρᵢ` equal to `1` on `eᵢ⁻¹(supp ψᵢ)` and a basis `(b_k)` of the model fibre, is defined
-as the closure of the chart readings of the smooth sections in the Hilbert sum `⨁ᵢₖ H^s(ℝⁿ)`, for
-every real order `s`. Its elements are therefore not a priori sections or distributions. This file
-shows that they are distributional sections of `E` (`TauCeti.BundleDistribution`), the continuous
-linear functionals on the dual-density tests `Γ_c(Hom(E, |Λ|))`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`E \to M` a smooth complex vector
+bundle of finite rank. The Sobolev space $`H^s(M; E)` of chart readings
+({name}`TauCeti.sectionChartSobolevSpace`), for charts $`e_i` with cutoffs $`\psi_i` whose readings
+on $`M` add up to $`1`, trivializations $`t_i` with functions $`\rho_i` equal to $`1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))` and a basis $`(b_k)` of the model fibre, is defined as the
+closure of the chart readings of the smooth sections in the Hilbert sum
+$`\bigoplus_{i,k} H^s(\mathbb{R}^n)`, for every real order $`s`. Its elements are therefore not a
+priori sections or distributions. This file shows that they are distributional sections of $`E`
+({name}`TauCeti.BundleDistribution`), the continuous linear functionals on the dual-density tests
+$`\Gamma_c(\operatorname{Hom}(E, |\Lambda|))`.
 
-* **The pairing with a test.** For a dual-density test `φ`, the pairing `u ↦ ∫ φ (u)` of smooth
-  sections is bounded in the norm of `H^s(M; E)`, so it extends continuously to `H^s(M; E)`.
-  Reading `φ` as `⟪w, ·⟫ ρ` through a smooth fibre metric and a Riemannian density `ρ`
-  (`TauCeti.BundleTest.dualDensityCLE`), `∫ φ (u)` is the real part of the `L²` pairing
-  `∫ ⟪w, u⟫_ℂ dV`, which is bounded in every Sobolev norm
-  (`TauCeti.exists_norm_integral_complexInnerSection_le_norm_sectionChartReading`). The metric and
-  the density enter only the proofs.
-* **Continuity in the test.** For a fixed `x ∈ H^s(M; E)`, choose smooth sections `uₖ` tending to
-  `x`. The extended pairings `φ ↦ ⟨x, φ⟩` are the pointwise limit of the distributional sections of
-  the `uₖ`, so they form a distributional section by the Banach–Steinhaus theorem for bundle tests
-  (`TauCeti.BundleTest.continuous_of_tendsto`). This is
-  `TauCeti.sectionChartSobolevToBundleDistribution`. On smooth sections it is
-  `TauCeti.BundleDistribution.ofSection`
-  (`TauCeti.sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace`), its value on a
-  test depends continuously on `x`
-  (`TauCeti.continuous_sectionChartSobolevToBundleDistribution_apply`), and it commutes with the
-  inclusions `H^s(M; E) ⊆ H^r(M; E)`
-  (`TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevInclusion`).
-* **Injectivity.** Choose a smooth fibre metric invariant under multiplication by `i`. The pairings
-  of `x` with the tests `⟪v, ·⟫ ρ` and `⟪i v, ·⟫ ρ` are the real and imaginary parts of the pairing
-  `⟨v, x⟩` of `H^s(M; E)` with the smooth section `v` (`TauCeti.sectionChartSobolevPairing`), and
-  these pairings determine `x` (`TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`). So the map
-  is injective (`TauCeti.sectionChartSobolevToBundleDistribution_injective`).
+* *The pairing with a test.* For a dual-density test $`\varphi`, the pairing
+  $`u \mapsto \int \varphi(u)` of smooth sections is bounded in the norm of $`H^s(M; E)`, so it
+  extends continuously to $`H^s(M; E)`. Reading $`\varphi` as $`\langle w, \cdot\rangle \rho`
+  through a smooth fibre metric and a Riemannian density $`\rho`
+  ({name}`TauCeti.BundleTest.dualDensityCLE`), $`\int \varphi(u)` is the real part of the $`L^2`
+  pairing $`\int \langle w, u\rangle_{\mathbb{C}} \, dV`, which is bounded in every Sobolev norm
+  ({name}`TauCeti.exists_norm_integral_complexInnerSection_le_norm_sectionChartReading`). The metric
+  and the density enter only the proofs.
+* *Continuity in the test.* For a fixed $`x \in H^s(M; E)`, choose smooth sections $`u_k` tending to
+  $`x`. The extended pairings $`\varphi \mapsto \langle x, \varphi\rangle` are the pointwise limit
+  of the distributional sections of the $`u_k`, so they form a distributional section by the
+  Banach–Steinhaus theorem for bundle tests ({name}`TauCeti.BundleTest.continuous_of_tendsto`). This
+  is {forward}`TauCeti.sectionChartSobolevToBundleDistribution`. On smooth sections it is
+  {name}`TauCeti.BundleDistribution.ofSection`
+  ({forward}`TauCeti.sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace`), its value
+  on a test depends continuously on $`x`
+  ({forward}`TauCeti.continuous_sectionChartSobolevToBundleDistribution_apply`), and it commutes
+  with the inclusions $`H^s(M; E) \subseteq H^r(M; E)`
+  ({forward}`TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevInclusion`).
+* *Injectivity.* Choose a smooth fibre metric invariant under multiplication by $`i`. The pairings
+  of $`x` with the tests $`\langle v, \cdot\rangle \rho` and $`\langle i v, \cdot\rangle \rho` are
+  the real and imaginary parts of the pairing $`\langle v, x\rangle` of $`H^s(M; E)` with the smooth
+  section $`v` ({name}`TauCeti.sectionChartSobolevPairing`), and these pairings determine $`x`
+  ({name}`TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`). So the map is injective
+  ({forward}`TauCeti.sectionChartSobolevToBundleDistribution_injective`).
 
 Thus the operators of the Sobolev scale, such as the extensions of pseudodifferential operators
-(`TauCeti.sectionChartSobolevExtension`), act between spaces of distributional sections, and can be
-compared with their actions on distributions.
+({name}`TauCeti.sectionChartSobolevExtension`), act between spaces of distributional sections, and
+can be compared with their actions on distributions.
 
 ## Main definitions
 
-* `TauCeti.sectionChartSobolevToBundleDistribution`: the distributional section of an element of
-  `H^s(M; E)`.
+* {forward}`TauCeti.sectionChartSobolevToBundleDistribution`: the distributional section of an
+  element of $`H^s(M; E)`.
 
 ## Main results
 
-* `TauCeti.sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace`: it extends the
-  distributional sections of smooth sections.
-* `TauCeti.continuous_sectionChartSobolevToBundleDistribution_apply`: its value on each test is
-  continuous on `H^s(M; E)`.
-* `TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevInclusion`: it does not depend
-  on the order.
-* `TauCeti.sectionChartSobolevToBundleDistribution_injective`: it is injective.
+* {forward}`TauCeti.sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace`: it extends
+  the distributional sections of smooth sections.
+* {forward}`TauCeti.continuous_sectionChartSobolevToBundleDistribution_apply`: its value on each
+  test is continuous on $`H^s(M; E)`.
+* {forward}`TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevInclusion`: it does
+  not depend on the order.
+* {forward}`TauCeti.sectionChartSobolevToBundleDistribution_injective`: it is injective.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles on compact manifolds as spaces of distributional
   sections).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distribution densities and distributional sections on manifolds).
 -/
 
@@ -119,11 +126,12 @@ variable {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, NormedAdd
   {ρ : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯} {hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet}
   {b : Module.Basis κ ℂ V}
 
-/-- **Dual-density tests through a fibre metric.** For a smooth fibre metric `g` given by the fibre
-inner products and the Riemannian density `ρ` of a metric on `M`, a smooth section `u` pairs with
-the dual-density test `⟪w, ·⟫ ρ` of a test `w` as the real part of `∫ ⟪w, u⟫_ℂ dV`. This is
-`TauCeti.BundleTest.integralDensity_dualDensityCLE_riemannianDensitySection`, read through the
-distributional section of `u` and the complex pairing used by the Sobolev bounds. -/
+/-- *Dual-density tests through a fibre metric.* For a smooth fibre metric {lean}`g` given by the
+fibre inner products and the Riemannian density $`\rho` of a metric on {lean}`M`, a smooth section
+{lean}`u` pairs with the dual-density test $`\langle w, \cdot\rangle \rho` of a test {lean}`w` as
+the real part of $`\int \langle w, u\rangle_{\mathbb{C}} \, dV`. This is
+{name}`TauCeti.BundleTest.integralDensity_dualDensityCLE_riemannianDensitySection`, read through the
+distributional section of {lean}`u` and the complex pairing used by the Sobolev bounds. -/
 private theorem ofSection_dualDensityCLE_apply
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (hg : ∀ x (v w : E x), g.inner x v w = ⟪v, w⟫)
@@ -144,10 +152,11 @@ private theorem ofSection_dualDensityCLE_apply
     BundleTest.integralDensity_dualDensityCLE_riemannianDensitySection g hg,
     ContMDiffSection.re_integral_complexInnerSection (.inl hw')]
 
-/-- **The pairing with a dual-density test is bounded in every Sobolev norm.** Through a fibre
-metric `g` given by the fibre inner products, a dual-density test is `⟪w, ·⟫ ρ` for a test `w`, and
-the pairing of a smooth section `u` with it is the real part of the `L²` pairing `∫ ⟪w, u⟫_ℂ dV`,
-which is bounded by the chart norms of `u` of every real order. -/
+/-- *The pairing with a dual-density test is bounded in every Sobolev norm.* Through a fibre metric
+{lean}`g` given by the fibre inner products, a dual-density test is $`\langle w, \cdot\rangle \rho`
+for a test $`w`, and the pairing of a smooth section $`u` with it is the real part of the $`L^2`
+pairing $`\int \langle w, u\rangle_{\mathbb{C}} \, dV`, which is bounded by the chart norms of $`u`
+of every real order. -/
 private theorem exists_norm_ofSection_apply_le_of_metric
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (hg : ∀ x (v w : E x), g.inner x v w = ⟪v, w⟫)
@@ -167,7 +176,7 @@ private theorem exists_norm_ofSection_apply_le_of_metric
 
 end Metric
 
-/-! ### The distributional section of an element of `H^s(M; E)` -/
+/-! ### The distributional section of an element of $`H^s(M; E)` -/
 
 section Distribution
 
@@ -183,9 +192,9 @@ variable {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, AddCommGr
   (ρ : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet)
   (b : Module.Basis κ ℂ V)
 
-/-- **Reduction to a Hermitian fibre metric.** A statement holds as soon as it holds whenever the
-fibre inner products are those of a smooth fibre metric `g` invariant under multiplication by `i`,
-`M` carries a smooth Riemannian metric, and `M` carries its Borel σ-algebra. -/
+/-- *Reduction to a Hermitian fibre metric.* A statement holds as soon as it holds whenever the
+fibre inner products are those of a smooth fibre metric $`g` invariant under multiplication by $`i`,
+{lean}`M` carries a smooth Riemannian metric, and {lean}`M` carries its Borel σ-algebra. -/
 private theorem of_forall_hermitianMetric {p : Prop}
     (h : ∀ [RiemannianBundle E] [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E]
       [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
@@ -208,8 +217,8 @@ private theorem of_forall_hermitianMetric {p : Prop}
   -- The fibre inner products are those of the metric `g` just installed.
   exact h g (fun _ _ _ ↦ rfl) hgI
 
-/-- The pairing `u ↦ ∫ φ (u)` of the smooth sections of `E` with a dual-density test `φ`, as a real
-linear functional. -/
+/-- The pairing $`u \mapsto \int \varphi(u)` of the smooth sections of {lean}`E` with a dual-density
+test {lean}`φ`, as a real linear functional. -/
 private def ofSectionApplyₗ (φ : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M V E) :
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℝ] ℝ where
   toFun u := BundleDistribution.ofSection _ V (⇑u) φ
@@ -226,10 +235,10 @@ variable (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
 include hψ hρψ in
-/-- **The pairing with a dual-density test is bounded in every Sobolev norm**: for every
-dual-density test `φ` and real order `s`, `|∫ φ (u)| ≤ C ‖u‖_{H^s(M; E)}` for all smooth sections
-`u`. The proof reads `φ` through a smooth fibre metric and a Riemannian density, which do not
-appear in the statement. -/
+/-- *The pairing with a dual-density test is bounded in every Sobolev norm*: for every dual-density
+test {lean}`φ` and real order {lean}`s`, $`|\int \varphi(u)| \le C \|u\|_{H^s(M; E)}` for all smooth
+sections $`u`. The proof reads {lean}`φ` through a smooth fibre metric and a Riemannian density,
+which do not appear in the statement. -/
 private theorem exists_norm_ofSectionApplyₗ_le (s : ℝ)
     (φ : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M V E) :
     ∃ C, ∀ u, ‖ofSectionApplyₗ φ u‖ ≤
@@ -244,8 +253,8 @@ private theorem exists_norm_ofSectionApplyₗ_le (s : ℝ)
     exists_norm_ofSection_apply_le_of_metric (t := t) (hρ := hρ) (b := b) g hg hψ hρψ s φ
 
 variable (he ψ t ρ hρ b) in
-/-- The continuous extension to `H^s(M; E)` of the pairing `u ↦ ∫ φ (u)` with a dual-density
-test `φ`. -/
+/-- The continuous extension to $`H^s(M; E)` of the pairing $`u \mapsto \int \varphi(u)` with a
+dual-density test {lean}`φ`. -/
 private def dualDensityPairing (φ : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M V E) (s : ℝ) :
     sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℝ] ℝ :=
   (ofSectionApplyₗ φ).extendOfNorm ((toSectionChartSobolevSpace he ψ t ρ hρ b s).restrictScalars ℝ)
@@ -262,7 +271,8 @@ private theorem dualDensityPairing_toSectionChartSobolevSpace
     (exists_norm_ofSectionApplyₗ_le hψ hρψ s φ) u
 
 variable (he ψ t ρ hρ b) in
-/-- The pairing of an element of `H^s(M; E)` with the dual-density tests, as a linear functional. -/
+/-- The pairing of an element of $`H^s(M; E)` with the dual-density tests, as a linear functional.
+-/
 private def dualDensityPairingₗ {s : ℝ} (x : sectionChartSobolevSpace he ψ t ρ hρ b s) :
     DualDensityTest 𝓘(ℝ, CoordinateSpace n) M V E →ₗ[ℝ] ℝ where
   toFun φ := dualDensityPairing he ψ t ρ hρ b φ s x
@@ -282,9 +292,9 @@ private def dualDensityPairingₗ {s : ℝ} (x : sectionChartSobolevSpace he ψ 
       map_smul]
 
 include hψ hρψ in
-/-- The pairing of an element `x` of `H^s(M; E)` with the dual-density tests is continuous: it is
-the pointwise limit of the distributional sections of smooth sections `uₖ` tending to `x`, so the
-Banach–Steinhaus theorem applies. -/
+/-- The pairing of an element {lean}`x` of $`H^s(M; E)` with the dual-density tests is continuous:
+it is the pointwise limit of the distributional sections of smooth sections $`u_k` tending to
+{lean}`x`, so the Banach–Steinhaus theorem applies. -/
 private theorem continuous_dualDensityPairingₗ {s : ℝ}
     (x : sectionChartSobolevSpace he ψ t ρ hρ b s) :
     Continuous (dualDensityPairingₗ he ψ t ρ hρ b hψ hρψ x) := by
@@ -300,14 +310,15 @@ private theorem continuous_dualDensityPairingₗ {s : ℝ}
   exact dualDensityPairing_toSectionChartSobolevSpace hψ hρψ φ s (u k)
 
 variable (he ψ t ρ hρ b) in
-/-- **The distributional section of an element of `H^s(M; E)`**, for chart data whose cutoffs read
-on `M` add up to `1` with each `ρᵢ = 1` on `eᵢ⁻¹(supp ψᵢ)`. An element `x` of the Sobolev space
-`H^s(M; E)` of chart readings, of any real order `s`, acts on a dual-density test `φ` by the
-continuous extension to `H^s(M; E)` of the pairing `u ↦ ∫ φ (u)` of smooth sections. So it extends
-`BundleDistribution.ofSection` from smooth sections
-(`TauCeti.sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace`), and its value on
-each test depends continuously on `x`
-(`TauCeti.continuous_sectionChartSobolevToBundleDistribution_apply`). -/
+/-- *The distributional section of an element of $`H^s(M; E)`*, for chart data whose cutoffs read on
+{lean}`M` add up to $`1` with each $`\rho_i = 1` on $`e_i^{-1}(\operatorname{supp}(\psi_i))`. An
+element $`x` of the Sobolev space $`H^s(M; E)` of chart readings, of any real order {lean}`s`, acts
+on a dual-density test $`\varphi` by the continuous extension to $`H^s(M; E)` of the pairing
+$`u \mapsto \int \varphi(u)` of smooth sections. So it extends {name}`BundleDistribution.ofSection`
+from smooth sections
+({forward}`TauCeti.sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace`), and its
+value on each test depends continuously on $`x`
+({forward}`TauCeti.continuous_sectionChartSobolevToBundleDistribution_apply`). -/
 def sectionChartSobolevToBundleDistribution (s : ℝ) :
     sectionChartSobolevSpace he ψ t ρ hρ b s →ₗ[ℝ]
       BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E where
@@ -321,9 +332,9 @@ def sectionChartSobolevToBundleDistribution (s : ℝ) :
     ext φ
     exact map_smul (dualDensityPairing he ψ t ρ hρ b φ s) c x
 
-/-- **Smooth sections are distributional sections.** The distributional section of the element of
-`H^s(M; E)` given by a smooth section `u` is the distributional section of `u`, the functional
-`φ ↦ ∫ φ (u)`. -/
+/-- *Smooth sections are distributional sections.* The distributional section of the element of
+$`H^s(M; E)` given by a smooth section {lean}`u` is the distributional section of {lean}`u`, the
+functional $`\varphi \mapsto \int \varphi(u)`. -/
 @[simp]
 theorem sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace (s : ℝ)
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -333,16 +344,16 @@ theorem sectionChartSobolevToBundleDistribution_toSectionChartSobolevSpace (s : 
   ext φ
   exact dualDensityPairing_toSectionChartSobolevSpace hψ hρψ φ s u
 
-/-- The value of the distributional section of `x ∈ H^s(M; E)` on a dual-density test depends
-continuously on `x`. -/
+/-- The value of the distributional section of $`x \in H^s(M; E)` on a dual-density test depends
+continuously on $`x`. -/
 theorem continuous_sectionChartSobolevToBundleDistribution_apply (s : ℝ)
     (φ : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M V E) :
     Continuous fun x ↦ sectionChartSobolevToBundleDistribution he ψ t ρ hρ b hψ hρψ s x φ :=
   (dualDensityPairing he ψ t ρ hρ b φ s).continuous
 
-/-- **The distributional sections do not depend on the order.** For `r ≤ s`, an element of
-`H^s(M; E)` and its image under the inclusion `H^s(M; E) ⊆ H^r(M; E)` have the same distributional
-section. -/
+/-- *The distributional sections do not depend on the order.* For $`r \le s`, an element of
+$`H^s(M; E)` and its image under the inclusion $`H^s(M; E) \subseteq H^r(M; E)` have the same
+distributional section. -/
 @[simp]
 theorem sectionChartSobolevToBundleDistribution_sectionChartSobolevInclusion {r s : ℝ}
     (h : r ≤ s) (x : sectionChartSobolevSpace he ψ t ρ hρ b s) :
@@ -383,10 +394,10 @@ variable {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, NormedAdd
   (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
-/-- Through a fibre metric `g` given by the fibre inner products and the Riemannian density `ρ`,
-the distributional section of `x ∈ H^s(M; E)` pairs with the dual-density test `⟪v, ·⟫ ρ` of a
-smooth section `v` as the real part of the pairing `⟨v, x⟩` of `H^s(M; E)` with `v` for the
-Riemannian volume. -/
+/-- Through a fibre metric {lean}`g` given by the fibre inner products and the Riemannian density
+{lean}`ρ`, the distributional section of $`x \in H^s(M; E)` pairs with the dual-density test
+$`\langle v, \cdot\rangle \rho` of a smooth section {lean}`v` as the real part of the pairing
+$`\langle v, x\rangle` of $`H^s(M; E)` with {lean}`v` for the Riemannian volume. -/
 private theorem sectionChartSobolevToBundleDistribution_dualDensityCLE_apply
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (hg : ∀ x (v w : E x), g.inner x v w = ⟪v, w⟫) (s : ℝ)
@@ -406,11 +417,11 @@ private theorem sectionChartSobolevToBundleDistribution_dualDensityCLE_apply
       hψ hρψ, ofSection_dualDensityCLE_apply g hg,
     BundleTest.coe_ofCompactlySupported_symm_ofCompactSpace]
 
-/-- **Injectivity, through a Hermitian fibre metric.** If the fibre inner products are those of a
-smooth fibre metric invariant under multiplication by `i`, an element of `H^s(M; E)` whose
+/-- *Injectivity, through a Hermitian fibre metric.* If the fibre inner products are those of a
+smooth fibre metric invariant under multiplication by $`i`, an element of $`H^s(M; E)` whose
 distributional section vanishes is zero: the real parts of its pairings with all smooth sections
-vanish, and the imaginary part of the pairing with `v` is the real part of the pairing with
-`i v`. -/
+vanish, and the imaginary part of the pairing with $`v` is the real part of the pairing with
+$`i v`. -/
 private theorem sectionChartSobolevToBundleDistribution_injective_of_metric
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (hg : ∀ x (v w : E x), g.inner x v w = ⟪v, w⟫)
@@ -450,10 +461,11 @@ variable {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, AddCommGr
   (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
-/-- **Sobolev sections are determined by their distributional sections.** For chart data whose
-cutoffs read on `M` add up to `1` with each `ρᵢ = 1` on `eᵢ⁻¹(supp ψᵢ)`, the map sending an element
-of `H^s(M; E)` to its distributional section is injective, for every real order `s`. So `H^s(M; E)`
-is a space of distributional sections of `E`. -/
+/-- *Sobolev sections are determined by their distributional sections.* For chart data whose cutoffs
+read on {lean}`M` add up to $`1` with each $`\rho_i = 1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))`, the map sending an element of $`H^s(M; E)` to its
+distributional section is injective, for every real order {lean}`s`. So $`H^s(M; E)` is a space of
+distributional sections of {lean}`E`. -/
 theorem sectionChartSobolevToBundleDistribution_injective (s : ℝ) :
     Function.Injective (sectionChartSobolevToBundleDistribution he ψ t ρ hρ b hψ hρψ s) :=
   of_forall_hermitianMetric (V := V) (E := E) fun g hg hgI ↦

@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.IntegralInner
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `H^{s,p}` pairing on `L²` pairings with smooth sections
+# The $`H^{s,p}` pairing on $`L^2` pairings with smooth sections
 
-Let `V → M` be a smooth real vector bundle with a smooth fibre metric over a compact manifold `M`,
-`μ` a measure on `M`, finite on compact sets, and `A` a square chart partition of `V`. Through `μ`
-and the fibre metric a smooth section `f` of `V` is the functional `φ ↦ ∫ ⟪f, φ⟫ dμ` on the tests
-of `V` (`TauCeti.BundleTest.integralInnerL`). On an element of `H^{s,p}(A)` representing this
-functional, the pairing with a smooth section `v`
-(`TauCeti.SquareChartPartition.besselPotentialPairing`) is the `L²` pairing `∫ ⟪f, v⟫ dμ`
-(`TauCeti.SquareChartPartition.besselPotentialPairing_of_eq_integralInnerL`).
+Let $`V \to M` be a smooth real vector bundle with a smooth fibre metric over a compact manifold
+$`M`, $`\mu` a measure on $`M`, finite on compact sets, and $`A` a square chart partition of $`V`.
+Through $`\mu` and the fibre metric a smooth section $`f` of $`V` is the functional
+$`\varphi \mapsto \int \langle f, \varphi \rangle \, d\mu` on the tests of $`V`
+({name}`TauCeti.BundleTest.integralInnerL`). On an element of $`H^{s,p}(A)` representing this
+functional, the pairing with a smooth section $`v`
+({name}`TauCeti.SquareChartPartition.besselPotentialPairing`) is the $`L^2` pairing
+$`\int \langle f, v \rangle \, d\mu`
+({forward}`TauCeti.SquareChartPartition.besselPotentialPairing_of_eq_integralInnerL`).
 -/
 
 public section
@@ -39,8 +44,8 @@ variable {ι : Type*} [Fintype ι]
   [MeasurableSpace M] [BorelSpace M] {μ : Measure M} [IsLocallyFiniteMeasure μ]
   (A : SquareChartPartition ι I F V) {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- On the element of `H^{s,p}(A)` representing the `L²` pairing with a smooth section `f`, the
-pairing with a smooth section `v` is `∫ ⟪f, v⟫ dμ`. -/
+/-- On the element of $`H^{s,p}(A)` representing the $`L^2` pairing with a smooth section {lean}`f`,
+the pairing with a smooth section {lean}`v` is $`\int \langle f, v \rangle \, d\mu`. -/
 theorem besselPotentialPairing_of_eq_integralInnerL {f : Cₛ^∞⟮I; F, V⟯}
     {u : A.besselPotentialSpace s p}
     (hu : A.besselPotentialToDistribution s p u = BundleTest.integralInnerL μ f)

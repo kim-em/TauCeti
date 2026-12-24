@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of sections over an open set
 
-A section `s : (x : U) → V x` of a fibre bundle `V` over an open set `U` of a manifold `M` is
-`C^n` at a point of `U` exactly when any section `σ` of `V` over all of `M` that agrees with `s` on
-`U` is `C^n` there (`TauCeti.contMDiffAt_mk_subtype_iff`), since `U` is an open submanifold. This
-reads regularity of sections over open sets, for instance the sections of a sheaf, from lemmas
-about sections over the whole base, applied to an extension of `s` such as its extension by zero
-`TauCeti.extendSectionByZero s`, for which the agreement is automatic
-(`TauCeti.contMDiffAt_mk_subtype_iff_extendSectionByZero`).
+A section $`s : (x : U) \to V x` of a fibre bundle $`V` over an open set $`U` of a manifold $`M` is
+$`C^n` at a point of $`U` exactly when any section $`\sigma` of $`V` over all of $`M` that agrees
+with $`s` on $`U` is $`C^n` there ({forward}`TauCeti.contMDiffAt_mk_subtype_iff`), since $`U` is an
+open submanifold. This reads regularity of sections over open sets, for instance the sections of a
+sheaf, from lemmas about sections over the whole base, applied to an extension of $`s` such as its
+extension by zero {forward}`TauCeti.extendSectionByZero` applied to $`s`, for which the agreement is
+automatic ({forward}`TauCeti.contMDiffAt_mk_subtype_iff_extendSectionByZero`).
 -/
 
 public section
@@ -32,23 +35,23 @@ section ExtendByZero
 
 variable [∀ x, Zero (V x)]
 
-/-- The extension by zero of a section over an open set `U` to a section over the whole base,
-equal to `s` on `U` and to `0` off `U`. -/
+/-- The extension by zero of a section over an open set {lean}`U` to a section over the whole base,
+equal to {lean}`s` on {lean}`U` and to $`0` off {lean}`U`. -/
 noncomputable def extendSectionByZero {U : Opens M} (s : (x : U) → V x) (x : M) : V x :=
   open Classical in if h : x ∈ U then s ⟨x, h⟩ else 0
 
-/-- The extension by zero of `s` takes the value of `s` at a point of `U`. -/
+/-- The extension by zero of {lean}`s` takes the value of {lean}`s` at a point of {lean}`U`. -/
 theorem extendSectionByZero_of_mem {U : Opens M} (s : (x : U) → V x) {x : M} (hx : x ∈ U) :
     extendSectionByZero s x = s ⟨x, hx⟩ :=
   dite_eq_left hx
 
-/-- The extension by zero of `s` agrees with `s` on `U`. -/
+/-- The extension by zero of {lean}`s` agrees with {lean}`s` on {lean}`U`. -/
 @[simp]
 theorem extendSectionByZero_apply_coe {U : Opens M} (s : (x : U) → V x) (x : U) :
     extendSectionByZero s x = s x :=
   extendSectionByZero_of_mem s x.property
 
-/-- The extension by zero of `s` vanishes off `U`. -/
+/-- The extension by zero of {lean}`s` vanishes off {lean}`U`. -/
 theorem extendSectionByZero_of_notMem {U : Opens M} (s : (x : U) → V x) {x : M} (hx : x ∉ U) :
     extendSectionByZero s x = 0 :=
   dite_eq_right hx
@@ -61,8 +64,8 @@ variable {𝕜 E H : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω}
   [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
 
-/-- A section over an open set is `C^n` at a point exactly when any section of the whole bundle
-that agrees with it on the open set is `C^n` there. -/
+/-- A section over an open set is $`C^n` at a point exactly when any section of the whole bundle
+that agrees with it on the open set is $`C^n` there. -/
 theorem contMDiffAt_mk_subtype_iff {U : Opens M} (s : (x : U) → V x) (σ : ∀ x, V x)
     (hσ : ∀ x : U, σ x = s x) (x : U) :
     ContMDiffAt I (I.prod 𝓘(𝕜, F)) n (fun y : U ↦ TotalSpace.mk' F (y : M) (s y)) x ↔
@@ -73,7 +76,7 @@ theorem contMDiffAt_mk_subtype_iff {U : Opens M} (s : (x : U) → V x) (σ : ∀
   rw [this]
   exact contMDiffAt_subtype_iff (f := fun y ↦ TotalSpace.mk' F y (σ y))
 
-/-- A section over an open set is `C^n` at a point exactly when its extension by zero is. -/
+/-- A section over an open set is $`C^n` at a point exactly when its extension by zero is. -/
 theorem contMDiffAt_mk_subtype_iff_extendSectionByZero [∀ x, Zero (V x)] {U : Opens M}
     (s : (x : U) → V x) (x : U) :
     ContMDiffAt I (I.prod 𝓘(𝕜, F)) n (fun y : U ↦ TotalSpace.mk' F (y : M) (s y)) x ↔

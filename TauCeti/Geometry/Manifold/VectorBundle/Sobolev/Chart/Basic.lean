@@ -11,61 +11,67 @@ import TauCeti.Geometry.Manifold.Sobolev.ChartTransition
 import TauCeti.Analysis.Sobolev.Local.Examples
 import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Analysis.Sobolev.Local.SmoothCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of Sobolev sections in arbitrary charts and trivializations
 
-Let `M` be a `Cⁿ` manifold without boundary modelled on `ℂ`, `n ≠ 0`, let `V → M` be a `Cⁿ` real
-vector bundle with finite-dimensional model fibre `F`, and let `A` be a finite bundle atlas. An
-element of the Sobolev space `W^{k,p}(V)` of `TauCeti.SobolevSection A volume p k` is read in the
-charts and trivializations of `A`, on the chart images `A.image i`, as maps in the local Sobolev
-classes `TauCeti.MemWkpLoc` (`TauCeti.SobolevSection.memWkpLoc_coord`). This file shows, for orders
-`k ≤ n`, that the same holds in every chart `φ` of the maximal `Cⁿ` atlas of `M` and every
-trivialization `e` of the bundle's trivialization atlas: the expression
-`y ↦ (e ⟨φ.symm y, s (φ.symm y)⟩).2` of the section `s` lies in
-`MemWkpLoc p (φ.target ∩ φ.symm ⁻¹' e.baseSet) k`. Conversely, a section whose expressions in a
-family of such charts and trivializations are in the local classes on open sets covering `M`
-defines an element of `W^{k,p}(V)`. Isothermal charts of a Riemann surface, being holomorphic
-charts, are a special case. For `Cⁿ` sections the localization holds at every order `n`
-(`TauCeti.memWkpLoc_trivialization_comp_chart_symm_of_contMDiff`).
+Let $`M` be a $`C^n` manifold without boundary modelled on $`\mathbb{C}`, $`n \ne 0`, let $`V \to M`
+be a $`C^n` real vector bundle with finite-dimensional model fibre $`F`, and let $`A` be a finite
+bundle atlas. An element of the Sobolev space $`W^{k,p}(V)` of {name}`TauCeti.SobolevSection` for
+$`A`, the measure volume, $`p` and $`k` is read in the charts and trivializations of $`A`, on the
+chart images {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, as maps in the local Sobolev
+classes {name}`TauCeti.MemWkpLoc` ({name}`TauCeti.SobolevSection.memWkpLoc_coord`). This file shows,
+for orders $`k \le n`, that the same holds in every chart $`\varphi` of the maximal $`C^n` atlas of
+$`M` and every trivialization $`e` of the bundle's trivialization atlas: the expression
+$`y \mapsto \operatorname{pr}_2(e(\varphi^{-1}(y), s(\varphi^{-1}(y))))` of the section $`s` lies in
+$`\operatorname{MemWkpLoc}(p, \operatorname{target}(\varphi) \cap (\varphi^{-1})^{-1}(\operatorname{baseSet}(e)), k)`.
+Conversely, a section whose expressions in a family of such charts and trivializations are in the
+local classes on open sets covering $`M` defines an element of $`W^{k,p}(V)`. Isothermal charts of a
+Riemann surface, being holomorphic charts, are a special case. For $`C^n` sections the localization
+holds at every order $`n` ({name}`TauCeti.memWkpLoc_trivialization_comp_chart_symm_of_contMDiff`).
 
-On the part of `φ.target` lying over the domain of chart `i` of `A`, the expression of `s` in
-`(φ, e)` is the coordinate change `(A.triv i).coordChangeL ℝ e` of the bundle applied to
-`A.coord i s` composed with the chart transition `A.chart i ∘ φ.symm`. The chart transition is a
-`Cⁿ` map with invertible derivative between open planar sets, so it preserves the local classes of
-order `k` (`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas_of_le`), and the coordinate
-change is a `Cⁿ` field of linear maps, which preserves them as well
-(`TauCeti.MemWkpLoc.contDiffOn_clm_apply`). The pieces
-are glued over the charts of `A` by the locality of the local classes
-(`TauCeti.memWkpLoc_iff_forall_inter`). The charts of `A` lie in the maximal `Cⁿ` atlas since `M`
-is a `Cⁿ` manifold, so they are among the admissible charts.
+On the part of $`\operatorname{target}(\varphi)` lying over the domain of chart $`i` of $`A`, the
+expression of $`s` in $`(\varphi, e)` is the coordinate change
+$`\operatorname{coordChangeL}_{\mathbb{R}}(\operatorname{triv}_A(i), e)` of the bundle applied to
+$`\operatorname{coord}_A(i, s)` composed with the chart transition
+$`\operatorname{chart}_A(i) \circ \varphi^{-1}`. The chart transition is a $`C^n` map with
+invertible derivative between open planar sets, so it preserves the local classes of order $`k`
+({name}`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas_of_le`), and the coordinate change is
+a $`C^n` field of linear maps, which preserves them as well
+({name}`TauCeti.MemWkpLoc.contDiffOn_clm_apply`). The pieces are glued over the charts of $`A` by
+the locality of the local classes ({name}`TauCeti.memWkpLoc_iff_forall_inter`). The charts of $`A`
+lie in the maximal $`C^n` atlas since $`M` is a $`C^n` manifold, so they are among the admissible
+charts.
 
 ## Main results
 
-* `TauCeti.MemWkpLoc.trivialization_comp_chart_symm`: changes of chart and trivialization
+* {forward}`TauCeti.MemWkpLoc.trivialization_comp_chart_symm`: changes of chart and trivialization
   preserve the local classes of the expressions of a section.
-* `TauCeti.memWkpLoc_trivialization_comp_chart_symm_of_cover`: the expression of a section in a
-  chart and trivialization is in the local class if its expressions in a covering family are.
-* `TauCeti.SobolevSection.memWkpLoc_trivialization_comp_chart_symm`: the expressions of an element
-  of `W^{k,p}(V)` in arbitrary charts and trivializations are in the local classes.
-* `TauCeti.SobolevSection.exists_ae_eq_coord_of_memWkpLoc_trivialization_comp_chart_symm`: a
-  section whose expressions in a covering family of charts and trivializations are in the local
-  classes defines an element of `W^{k,p}(V)`.
-* `TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_memWkpLoc_coord`: in particular, a section
-  whose chart expressions in a finite bundle atlas are in the local classes on the chart images
-  defines one.
+* {forward}`TauCeti.memWkpLoc_trivialization_comp_chart_symm_of_cover`: the expression of a section
+  in a chart and trivialization is in the local class if its expressions in a covering family are.
+* {forward}`TauCeti.SobolevSection.memWkpLoc_trivialization_comp_chart_symm`: the expressions of an
+  element of $`W^{k,p}(V)` in arbitrary charts and trivializations are in the local classes.
+* {forward}`TauCeti.SobolevSection.exists_ae_eq_coord_of_memWkpLoc_trivialization_comp_chart_symm`:
+  a section whose expressions in a covering family of charts and trivializations are in the local
+  classes defines an element of $`W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_memWkpLoc_coord`: in particular, a
+  section whose chart expressions in a finite bundle atlas are in the local classes on the chart
+  images defines one.
 
 ## Checks
 
-* `TauCeti.SobolevSection.not_ae_eq_indicator_re_pos`: no component of an element of `W^{1,p}(V)`,
-  read in any chart and trivialization, is almost everywhere equal to the indicator of the right
-  half-plane on a domain meeting the imaginary axis.
+* {forward}`TauCeti.SobolevSection.not_ae_eq_indicator_re_pos`: no component of an element of
+  $`W^{1,p}(V)`, read in any chart and trivialization, is almost everywhere equal to the indicator
+  of the right half-plane on a domain meeting the imaginary axis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Sobolev spaces of sections).
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -87,12 +93,13 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M]
 
 variable [ContMDiffVectorBundle n F V 𝓘(ℝ, ℂ)]
 
-/-- **Changes of chart and trivialization preserve the local classes.** Let `n ≠ 0` and `k ≤ n`,
-and let either `k ≤ 1` or `1 ≤ p`. Let `φ`, `ψ` be charts of the maximal `Cⁿ` atlas of `M` and
-`e`, `e'` trivializations of the bundle's trivialization atlas. If the expression
-`z ↦ (e' ⟨ψ.symm z, s (ψ.symm z)⟩).2` of a section `s` in `(ψ, e')` lies in `MemWkpLoc p U k` on an
-open set `U`, then its expression in `(φ, e)` lies in the local class on the open set of points of
-`φ.target` lying over `e.baseSet ∩ e'.baseSet ∩ (ψ.source ∩ ψ ⁻¹' U)`. -/
+/-- *Changes of chart and trivialization preserve the local classes.* Let $`n \ne 0` and $`k \le n`,
+and let either $`k \le 1` or $`1 \le p`. Let {lean}`φ`, {lean}`ψ` be charts of the maximal $`C^n`
+atlas of {lean}`M` and {lean}`e`, {lean}`e'` trivializations of the bundle's trivialization atlas.
+If the expression {lean}`fun z ↦ (e' ⟨ψ.symm z, s (ψ.symm z)⟩).2` of a section {lean}`s` in
+$`(\psi, e')` lies in {name}`TauCeti.MemWkpLoc` for $`p`, $`U` and $`k` on an open set {lean}`U`,
+then its expression in $`(\varphi, e)` lies in the local class on the open set of points of
+{lean}`φ.target` lying over {lean}`e.baseSet ∩ e'.baseSet ∩ (ψ.source ∩ ψ ⁻¹' U)`. -/
 theorem MemWkpLoc.trivialization_comp_chart_symm
     {φ ψ : OpenPartialHomeomorph M ℂ} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) n M)
     (hψ : ψ ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) n M) (e e' : Trivialization F (π F V))
@@ -121,13 +128,16 @@ theorem MemWkpLoc.trivialization_comp_chart_symm
   rw [ψ.left_inv hy.2.2.1]
   simp [Trivialization.coordChangeL_apply, hy.2.1.1, hy.2.1.2]
 
-/-- **Gluing localizations over a cover.** Let `n ≠ 0` and `k ≤ n`, and let either `k ≤ 1` or
-`1 ≤ p`. Let `φ` be a chart of the maximal `Cⁿ` atlas of `M` and `e` a trivialization of the
-bundle's trivialization atlas. Let `(ψ j, e' j)` be a family of such charts and trivializations and
-`U j` open sets such that every point `x` of `φ.source ∩ e.baseSet` lies in the source of some
-`ψ j` and the base set of `e' j` with `ψ j x ∈ U j`. If the expression of a section `s` in
-`(ψ j, e' j)` lies in `MemWkpLoc p (U j) k` for every `j`, then its expression in `(φ, e)` lies in
-`MemWkpLoc p (φ.target ∩ φ.symm ⁻¹' e.baseSet) k`. -/
+/-- *Gluing localizations over a cover.* Let $`n \ne 0` and $`k \le n`, and let either $`k \le 1` or
+$`1 \le p`. Let {lean}`φ` be a chart of the maximal $`C^n` atlas of {lean}`M` and {lean}`e` a
+trivialization of the bundle's trivialization atlas. Let $`(\psi j, e' j)` be a family of such
+charts and trivializations and $`U(j)` open sets such that every point $`x` of
+{lean}`φ.source ∩ e.baseSet` lies in the source of some $`\psi j` and the base set of $`e'(j)` with
+$`\psi j x \in U j`. If the expression of a section {lean}`s` in $`(\psi j, e' j)` lies in
+$`\operatorname{MemWkpLoc}(p, U(j), k)` for every $`j`, then its expression in $`(\varphi, e)` lies
+in
+$`\operatorname{MemWkpLoc}(p, \operatorname{target}(\varphi) \cap (\varphi^{-1})^{-1}(\operatorname{baseSet}(e)), k)`.
+-/
 theorem memWkpLoc_trivialization_comp_chart_symm_of_cover
     {φ : OpenPartialHomeomorph M ℂ} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) n M)
     (e : Trivialization F (π F V)) [MemTrivializationAtlas e] {ι : Type*}
@@ -154,13 +164,18 @@ namespace SobolevSection
 
 variable [IsManifold 𝓘(ℝ, ℂ) n M] {A : FiniteBundleAtlas ℂ M F V} [Fact (1 ≤ p)]
 
-/-- **Localization in arbitrary charts and trivializations.** Let `n ≠ 0` and `k ≤ n`. Let `w` be
-an element of `W^{k,p}(V)` whose chart data are the coordinates of the section `s`. For every chart
-`φ` of the maximal `Cⁿ` atlas of `M` and every trivialization `e` of the bundle's trivialization
-atlas, the expression `y ↦ (e ⟨φ.symm y, s (φ.symm y)⟩).2` of `s` lies in the local Sobolev class
-`MemWkpLoc p (φ.target ∩ φ.symm ⁻¹' e.baseSet) k`. For the charts and trivializations of `A`,
-`TauCeti.SobolevSection.memWkpLoc_coord` gives this on the smaller chart images `A.image i`; gluing
-over `A` extends it to `(A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.triv i).baseSet`. -/
+/-- *Localization in arbitrary charts and trivializations.* Let $`n \ne 0` and $`k \le n`. Let
+{lean}`w` be an element of $`W^{k,p}(V)` whose chart data are the coordinates of the section
+{lean}`s`. For every chart {lean}`φ` of the maximal $`C^n` atlas of {lean}`M` and every
+trivialization {lean}`e` of the bundle's trivialization atlas, the expression
+$`y \mapsto \operatorname{pr}_2(e(\varphi^{-1}(y), s(\varphi^{-1}(y))))` of {lean}`s` lies in the
+local Sobolev class
+$`\operatorname{MemWkpLoc}(p, \operatorname{target}(\varphi) \cap (\varphi^{-1})^{-1}(\operatorname{baseSet}(e)), k)`.
+For the charts and trivializations of {lean}`A`, {name}`TauCeti.SobolevSection.memWkpLoc_coord`
+gives this on the smaller chart images {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`;
+gluing over {lean}`A` extends it to
+$`\operatorname{target}(\operatorname{chart}_A(i)) \cap (\operatorname{chart}_A(i)^{-1})^{-1}(\operatorname{baseSet}(\operatorname{triv}_A(i)))`.
+-/
 theorem memWkpLoc_trivialization_comp_chart_symm (w : SobolevSection A volume p k)
     {s : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL volume p k i w
@@ -177,13 +192,14 @@ theorem memWkpLoc_trivialization_comp_chart_symm (w : SobolevSection A volume p 
     (fun i ↦ by simpa only [funext (A.coord_def i s)] using memWkpLoc_coord w hs i)
     (.inr Fact.out) hn hkn
 
-/-- **Sobolev sections from localizations in arbitrary charts.** Let `n ≠ 0` and `k ≤ n`. Let
-`(φ j, e j)` be a family of charts of the maximal `Cⁿ` atlas of `M` and trivializations of the
-bundle's trivialization atlas, and let `U j` be open sets such that every point `x` of `M` lies in
-the source of some `φ j` and the base set of `e j` with `φ j x ∈ U j`. If the expression of a
-section `s` in `(φ j, e j)` lies in `MemWkpLoc p (U j) k` for every `j`, then `s` defines an
-element of `W^{k,p}(V)`: there is an element whose chart data are the coordinates of `s`. It is
-unique by `TauCeti.SobolevSection.eq_of_ae_eq_coord`. -/
+/-- *Sobolev sections from localizations in arbitrary charts.* Let $`n \ne 0` and $`k \le n`. Let
+$`(\varphi j, e j)` be a family of charts of the maximal $`C^n` atlas of {lean}`M` and
+trivializations of the bundle's trivialization atlas, and let $`U(j)` be open sets such that every
+point $`x` of {lean}`M` lies in the source of some $`\varphi j` and the base set of $`e(j)` with
+$`\varphi j x \in U j`. If the expression of a section {lean}`s` in $`(\varphi j, e j)` lies in
+$`\operatorname{MemWkpLoc}(p, U(j), k)` for every $`j`, then {lean}`s` defines an element of
+$`W^{k,p}(V)`: there is an element whose chart data are the coordinates of {lean}`s`. It is unique
+by {name}`TauCeti.SobolevSection.eq_of_ae_eq_coord`. -/
 theorem exists_ae_eq_coord_of_memWkpLoc_trivialization_comp_chart_symm {ι : Type*}
     (φ : ι → OpenPartialHomeomorph M ℂ) (hφ : ∀ j, φ j ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) n M)
     (e : ι → Trivialization F (π F V)) [∀ j, MemTrivializationAtlas (e j)] (U : ι → Set ℂ)
@@ -200,14 +216,15 @@ theorem exists_ae_eq_coord_of_memWkpLoc_trivialization_comp_chart_symm {ι : Typ
   exact memWkpLoc_trivialization_comp_chart_symm_of_cover (IsManifold.chart_mem_maximalAtlas _)
     (A.triv i) φ hφ e U hU (fun x _ ↦ hcover x) hs (.inr Fact.out) hn hkn
 
-/-- **Sobolev sections from local classes on chart images.** Let `n ≠ 0` and `k ≤ n`, and let `B`
-be a finite bundle atlas. A section `s` whose chart expressions `B.coord i s` lie in the local
-Sobolev class `MemWkpLoc p (B.image i) k` for every chart `i` of `B` defines an element of
-`W^{k,p}(V)` for the atlas `A`: there is an element whose chart data are the coordinates of `s`. For
-`B = A` this is the converse of `TauCeti.SobolevSection.memWkpLoc_coord`. No control near the
-boundary of the chart images is needed, unlike in
-`TauCeti.SobolevSection.exists_ae_eq_coord_of_memWkpLoc`, since the open chart images of `B`
-already cover `M`. -/
+/-- *Sobolev sections from local classes on chart images.* Let $`n \ne 0` and $`k \le n`, and let
+{lean}`B` be a finite bundle atlas. A section {lean}`s` whose chart expressions
+{name}`TauCeti.FiniteBundleAtlas.coord` of {lean}`B` at $`i` applied to {lean}`s` lie in the local
+Sobolev class $`\operatorname{MemWkpLoc}(p, \operatorname{image}_B(i), k)` for every chart $`i` of
+{lean}`B` defines an element of $`W^{k,p}(V)` for the atlas {lean}`A`: there is an element whose
+chart data are the coordinates of {lean}`s`. For $`B = A` this is the converse of
+{name}`TauCeti.SobolevSection.memWkpLoc_coord`. No control near the boundary of the chart images is
+needed, unlike in {name}`TauCeti.SobolevSection.exists_ae_eq_coord_of_memWkpLoc`, since the open
+chart images of {lean}`B` already cover {lean}`M`. -/
 theorem exists_ae_eq_coord_of_forall_memWkpLoc_coord (hn : n ≠ 0) (hkn : (k : WithTop ℕ∞) ≤ n)
     {B : FiniteBundleAtlas ℂ M F V} {s : ∀ x, V x}
     (hs : ∀ i, MemWkpLoc p (B.image i) k (B.coord i s)) :
@@ -221,11 +238,12 @@ theorem exists_ae_eq_coord_of_forall_memWkpLoc_coord (hn : n ≠ 0) (hkn : (k : 
       ⟨i, B.dom_subset_chart_source i hi, B.dom_subset_baseSet i hi, B.mem_image.2 ⟨_, hi, rfl⟩⟩)
     (fun i ↦ by simpa only [funext (B.coord_def i s)] using hs i) hn hkn
 
-/-- **Not the half-plane indicator.** Let `w` be an element of `W^{1,p}(V)` whose chart data are the
-coordinates of the section `s`, and let `n ≠ 0`. In no chart `φ` of the maximal `Cⁿ` atlas of `M`
-and trivialization `e` of the bundle's trivialization atlas is a component `ℓ` of the expression of
-`s` almost everywhere equal to the indicator of the right half-plane, provided the domain of the
-expression meets the imaginary axis, across which that indicator jumps. -/
+/-- *Not the half-plane indicator.* Let {lean}`w` be an element of $`W^{1,p}(V)` whose chart data
+are the coordinates of the section {lean}`s`, and let $`n \ne 0`. In no chart {lean}`φ` of the
+maximal $`C^n` atlas of {lean}`M` and trivialization {lean}`e` of the bundle's trivialization atlas
+is a component {lean}`ℓ` of the expression of {lean}`s` almost everywhere equal to the indicator of
+the right half-plane, provided the domain of the expression meets the imaginary axis, across which
+that indicator jumps. -/
 theorem not_ae_eq_indicator_re_pos (w : SobolevSection A volume p 1) {s : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL volume p 1 i w
       =ᵐ[volume.restrict (A.image i)] A.coord i s)

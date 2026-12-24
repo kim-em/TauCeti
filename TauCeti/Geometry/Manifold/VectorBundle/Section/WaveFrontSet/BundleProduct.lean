@@ -15,92 +15,106 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundleMap.Cut
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Gluing
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.ReproducingFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of distributional sections of two vector bundles
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space,
-and let `V` and `W` be smooth real vector bundles of finite rank over `M`. Let `S` and `T` be
-distributional sections of `V` and `W` (`TauCeti.BundleDistribution`) such that **no covector of
-the wave front set of `S` is opposite to a covector of the wave front set of `T` at the same
-point** (`TauCeti.BundleDistribution.NoOppositeCovectors`). Then they have a product `S T`
-(`TauCeti.BundleDistribution.bundleProduct`), a distributional section of the tensor product bundle
-`V ⊗ W`, whose fibre at `x` is `V x ⊗ W x`. This is Hörmander's product of distributions
-(Hörmander I, Theorem 8.2.10) for distributional sections of vector bundles. The scalar case is
-`TauCeti.BundleDistribution.product`.
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space,
+and let $`V` and $`W` be smooth real vector bundles of finite rank over $`M`. Let $`S` and $`T` be
+distributional sections of $`V` and $`W` ({name}`TauCeti.BundleDistribution`) such that *no covector
+of the wave front set of $`S` is opposite to a covector of the wave front set of $`T` at the same
+point* ({name}`TauCeti.BundleDistribution.NoOppositeCovectors`). Then they have a product $`S T`
+({forward}`TauCeti.BundleDistribution.bundleProduct`), a distributional section of the tensor
+product bundle $`V \otimes W`, whose fibre at $`x` is $`V x \otimes W x`. This is Hörmander's
+product of distributions (Hörmander I, Theorem 8.2.10) for distributional sections of vector
+bundles. The scalar case is {name}`TauCeti.BundleDistribution.product`.
 
-The product is characterized by contraction with tensor products of covector fields. Smooth
-sections `α` of `V* = Hom(V, ℝ)` and `β` of `W*` give the covector field `α ⊗ β` of `V ⊗ W`,
-`v ⊗ w ↦ α v * β w` (`TauCeti.bundleTensorCovector`, smooth by
-`TauCeti.contMDiff_bundleTensorCovector`), which contracts the pure tensor `e ⊗ f` of two smooth
-sections to the product of the contractions (`TauCeti.contractSection_tmul`). They contract `S` and
-`T` to scalar distributions `⟨S, α⟩` and `⟨T, β⟩` (`TauCeti.BundleDistribution.mapCLM`) which again
-have no opposite covectors (`TauCeti.BundleDistribution.NoOppositeCovectors.mapCLM_mapCLM`). Then
+The product is characterized by contraction with tensor products of covector fields. Smooth sections
+$`\alpha` of $`V^* = \operatorname{Hom}(V, \mathbb{R})` and $`\beta` of $`W^*` give the covector
+field $`\alpha \otimes \beta` of $`V \otimes W`, $`v \otimes w \mapsto \alpha(v) \cdot \beta(w)`
+({name}`TauCeti.bundleTensorCovector`, smooth by {name}`TauCeti.contMDiff_bundleTensorCovector`),
+which contracts the pure tensor $`e \otimes f` of two smooth sections to the product of the
+contractions ({forward}`TauCeti.contractSection_tmul`). They contract $`S` and $`T` to scalar
+distributions $`\langle S, \alpha\rangle` and $`\langle T, \beta\rangle`
+({name}`TauCeti.BundleDistribution.mapCLM`) which again have no opposite covectors
+({forward}`TauCeti.BundleDistribution.NoOppositeCovectors.mapCLM_mapCLM`). Then
 
-`⟨S T, α ⊗ β⟩ = ⟨S, α⟩ ⟨T, β⟩`
+$`\langle S T, \alpha \otimes \beta\rangle = \langle S, \alpha\rangle \langle T, \beta\rangle`
 
-for all such `α` and `β`
-(`TauCeti.BundleDistribution.mapCLM_bundleTensorCovector_bundleProduct`), and this determines
-`S T` (`TauCeti.BundleDistribution.eq_bundleProduct_iff`). The product is bilinear
-(`TauCeti.BundleDistribution.bundleProduct_add_left`,
-`TauCeti.BundleDistribution.bundleProduct_smul_left`,
-`TauCeti.BundleDistribution.bundleProduct_zero_left`,
-`TauCeti.BundleDistribution.bundleProduct_sum_left` and their mirrors). Its product with a smooth
-section `u` of `V` is `u ⊗ T` (`TauCeti.BundleDistribution.ofSection_bundleProduct`), and with a
-smooth section `u` of `W` it is `S ⊗ u` (`TauCeti.BundleDistribution.bundleProduct_ofSection`). Its
-wave front set obeys Hörmander's pointwise bound
+for all such $`\alpha` and $`\beta`
+({forward}`TauCeti.BundleDistribution.mapCLM_bundleTensorCovector_bundleProduct`), and this
+determines $`S T` ({forward}`TauCeti.BundleDistribution.eq_bundleProduct_iff`). The product is
+bilinear ({forward}`TauCeti.BundleDistribution.bundleProduct_add_left`,
+{forward}`TauCeti.BundleDistribution.bundleProduct_smul_left`,
+{forward}`TauCeti.BundleDistribution.bundleProduct_zero_left`,
+{forward}`TauCeti.BundleDistribution.bundleProduct_sum_left` and their mirrors). Its product with a
+smooth section $`u` of $`V` is $`u \otimes T`
+({forward}`TauCeti.BundleDistribution.ofSection_bundleProduct`), and with a smooth section $`u` of
+$`W` it is $`S \otimes u` ({forward}`TauCeti.BundleDistribution.bundleProduct_ofSection`). Its wave
+front set obeys Hörmander's pointwise bound
 
-`WF(S T) ⊆ {(x, ξ + η) | ξ ∈ Σ_x(S) ∪ {0}, η ∈ Σ_x(T) ∪ {0}}`,
+$`\operatorname{WF}(S T) \subseteq \{(x, \xi + \eta) \mid \xi \in \Sigma_x(S) \cup \{0\}, \eta \in \Sigma_x(T) \cup \{0\}\}`,
 
-where `Σ_x(S)` is the set of covectors `ξ` at `x` with `(x, ξ) ∈ WF(S)`
-(`TauCeti.BundleDistribution.waveFrontSet_bundleProduct_subset`). In particular `S T` is smooth
-wherever `S` and `T` are (`TauCeti.BundleDistribution.singularSupport_bundleProduct_subset`).
+where $`\Sigma_x(S)` is the set of covectors $`\xi` at $`x` with
+$`(x, \xi) \in \operatorname{WF}(S)`
+({forward}`TauCeti.BundleDistribution.waveFrontSet_bundleProduct_subset`). In particular $`S T` is
+smooth wherever $`S` and $`T` are
+({forward}`TauCeti.BundleDistribution.singularSupport_bundleProduct_subset`).
 
 ## The construction
 
-Near a point, take the preferred trivializations of `V` and `W` there and smooth cutoffs `ψ` and
-`ψ'` supported in their base sets, and bases `(bᵢ)` and `(cⱼ)` of the model fibres. The cut-off
-frames `eᵢ = ψ t⁻¹ bᵢ` of `V` and `fⱼ` of `W` and the cut-off dual frames `εⁱ = ψ bᵢ* ∘ t` and
-`φʲ` (`Bundle.Trivialization.cutoffFrameSection`, `Bundle.Trivialization.cutoffDualFrame`)
-satisfy `∑ᵢⱼ (εⁱ ⊗ φʲ)(u) eᵢ ⊗ fⱼ = ψ² ψ'² u` for `u ∈ V x ⊗ W x`. Over the open set where
-`ψ = ψ' = 1` the product is
+Near a point, take the preferred trivializations of $`V` and $`W` there and smooth cutoffs $`\psi`
+and $`\psi'` supported in their base sets, and bases $`(b_i)` and $`(c_j)` of the model fibres. The
+cut-off frames $`e_i = \psi t^{-1} b_i` of $`V` and $`f_j` of $`W` and the cut-off dual frames
+$`\varepsilon^i = \psi b_i^* \circ t` and $`\varphi^j`
+({name}`Bundle.Trivialization.cutoffFrameSection`, {name}`Bundle.Trivialization.cutoffDualFrame`)
+satisfy $`\sum_{i,j} (\varepsilon^i \otimes \varphi^j)(u)\, e_i \otimes f_j = \psi^2 \psi'^2 u` for
+$`u \in V x \otimes W x`. Over the open set where $`\psi = \psi' = 1` the product is
 
-`∑ᵢⱼ (⟨S, εⁱ⟩ ⟨T, φʲ⟩) eᵢ ⊗ fⱼ`,
+$`\sum_{i,j} (\langle S, \varepsilon^i\rangle \langle T, \varphi^j\rangle)\, e_i \otimes f_j`,
 
-the scalar products of the contractions spread along the frame `eᵢ ⊗ fⱼ` of `V ⊗ W`. Contracted
-with `α ⊗ β`, this local product is `∑ᵢⱼ (α(eᵢ) ⟨S, εⁱ⟩) (β(fⱼ) ⟨T, φʲ⟩)`, since the scalar
-product commutes with multiplication by smooth functions
-(`TauCeti.BundleDistribution.smulLeftDualCLM_product`) and is bilinear; and
-`∑ᵢ α(eᵢ) ⟨S, εⁱ⟩ = ψ² ⟨S, α⟩`
-(`TauCeti.FrameCutoff.sum_smulLeftDualCLM_mapCLM_dualFrame`), so it is
-`ψ² ψ'² ⟨S, α⟩ ⟨T, β⟩`, which is `⟨S, α⟩ ⟨T, β⟩` where `ψ = ψ' = 1`. Expanding a test in the frame
-of a second pair of cutoffs then shows that the local products of two pairs agree on their
-overlap, so they glue (`TauCeti.BundleTest.glue`) to `S T`. Near each point the wave front set of
-`S T` is that of a finite sum of scalar products `⟨S, εⁱ⟩ ⟨T, φʲ⟩` spread along smooth sections,
-which is bounded by the scalar bound `TauCeti.BundleDistribution.waveFrontSet_product_subset`,
-since contractions do not enlarge wave front sets.
+the scalar products of the contractions spread along the frame $`e_i \otimes f_j` of $`V \otimes W`.
+Contracted with $`\alpha \otimes \beta`, this local product is
+$`\sum_{i,j} (\alpha(e_i) \langle S, \varepsilon^i\rangle) (\beta(f_j) \langle T, \varphi^j\rangle)`,
+since the scalar product commutes with multiplication by smooth functions
+({name}`TauCeti.BundleDistribution.smulLeftDualCLM_product`) and is bilinear; and
+$`\sum_i \alpha(e_i) \langle S, \varepsilon^i\rangle = \psi^2 \langle S, \alpha\rangle`
+({name}`TauCeti.FrameCutoff.sum_smulLeftDualCLM_mapCLM_dualFrame`), so it is
+$`\psi^2 \psi'^2 \langle S, \alpha\rangle \langle T, \beta\rangle`, which is
+$`\langle S, \alpha\rangle \langle T, \beta\rangle` where $`\psi = \psi' = 1`. Expanding a test in
+the frame of a second pair of cutoffs then shows that the local products of two pairs agree on their
+overlap, so they glue ({name}`TauCeti.BundleTest.glue`) to $`S T`. Near each point the wave front
+set of $`S T` is that of a finite sum of scalar products
+$`\langle S, \varepsilon^i\rangle \langle T, \varphi^j\rangle` spread along smooth sections, which
+is bounded by the scalar bound {name}`TauCeti.BundleDistribution.waveFrontSet_product_subset`, since
+contractions do not enlarge wave front sets.
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.bundleProduct`: the product `S T`, a distributional section of
-  `V ⊗ W`.
-* `TauCeti.BundleDistribution.mapCLM_bundleTensorCovector_bundleProduct`,
-  `TauCeti.BundleDistribution.eq_bundleProduct_iff`: `⟨S T, α ⊗ β⟩ = ⟨S, α⟩ ⟨T, β⟩`, and this
-  characterizes `S T`.
-* `TauCeti.BundleDistribution.waveFrontSet_bundleProduct_subset`: Hörmander's bound for the wave
-  front set of the product.
-* `TauCeti.BundleDistribution.waveFrontSet_bundleProduct_subset_productCone`: the wave front set
-  of `S T` lies in the fixed cone `Γ₁ + Γ₂` (`TauCeti.BundleDistribution.productCone`) when those
-  of `S` and `T` lie in `Γ₁` and `Γ₂`.
-* `TauCeti.BundleDistribution.smulLeftDualCLM_mapCLM_bundleProduct`: the contraction of `S T` with
-  a covector field `γ` of `V ⊗ W`, expanded in a pair of cut-off frames.
-* `TauCeti.BundleDistribution.ofSection_bundleProduct`,
-  `TauCeti.BundleDistribution.bundleProduct_ofSection`: the products with a smooth section `u` are
-  `u ⊗ T` and `S ⊗ u`.
+* {forward}`TauCeti.BundleDistribution.bundleProduct`: the product $`S T`, a distributional section
+  of $`V \otimes W`.
+* {forward}`TauCeti.BundleDistribution.mapCLM_bundleTensorCovector_bundleProduct`,
+  {forward}`TauCeti.BundleDistribution.eq_bundleProduct_iff`:
+  $`\langle S T, \alpha \otimes \beta\rangle = \langle S, \alpha\rangle \langle T, \beta\rangle`,
+  and this characterizes $`S T`.
+* {forward}`TauCeti.BundleDistribution.waveFrontSet_bundleProduct_subset`: Hörmander's bound for the
+  wave front set of the product.
+* {forward}`TauCeti.BundleDistribution.waveFrontSet_bundleProduct_subset_productCone`: the wave
+  front set of $`S T` lies in the fixed cone $`\Gamma_1 + \Gamma_2`
+  ({name}`TauCeti.BundleDistribution.productCone`) when those of $`S` and $`T` lie in $`\Gamma_1`
+  and $`\Gamma_2`.
+* {forward}`TauCeti.BundleDistribution.smulLeftDualCLM_mapCLM_bundleProduct`: the contraction of
+  $`S T` with a covector field $`\gamma` of $`V \otimes W`, expanded in a pair of cut-off frames.
+* {forward}`TauCeti.BundleDistribution.ofSection_bundleProduct`,
+  {forward}`TauCeti.BundleDistribution.bundleProduct_ofSection`: the products with a smooth section
+  $`u` are $`u \otimes T` and $`S \otimes u`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions on manifolds, with values in vector bundles) and
   Theorem 8.2.10 (the product of distributions and its wave front set).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -135,8 +149,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [FiberBundle F' W] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W I]
   [∀ x, TopologicalSpace (V x ⊗[ℝ] W x)] [∀ x, IsModuleTopology ℝ (V x ⊗[ℝ] W x)]
 
-/-- The contraction of the pure tensor `e ⊗ f` of two sections with `ε ⊗ φ` is the product of the
-contractions. -/
+/-- The contraction of the pure tensor $`e \otimes f` of two sections with
+$`\varepsilon \otimes \varphi` is the product of the contractions. -/
 @[simp]
 theorem contractSection_tmul
     {ε : ∀ x, V x →L[ℝ] Trivial M ℝ x} {φ : ∀ x, W x →L[ℝ] Trivial M ℝ x}
@@ -195,8 +209,9 @@ theorem NoOppositeCovectors.mapCLM_mapCLM (h : NoOppositeCovectors S T)
 
 variable [MeasurableSpace E] [BorelSpace E] (h : NoOppositeCovectors S T)
 
-/-- The product over the domain of a pair `(d, d')` of cut-off frames of `V` and `W`:
-`∑ᵢⱼ (⟨S, εⁱ⟩ ⟨T, φʲ⟩) eᵢ ⊗ fⱼ`, for the cut-off frames `eᵢ`, `fⱼ` and dual frames `εⁱ`, `φʲ`. -/
+/-- The product over the domain of a pair $`(d, d')` of cut-off frames of {lean}`V` and {lean}`W`:
+$`\sum_{i,j} (\langle S, \varepsilon^i\rangle \langle T, \varphi^j\rangle)\, e_i \otimes f_j`, for
+the cut-off frames $`e_i`, $`f_j` and dual frames $`\varepsilon^i`, $`\varphi^j`. -/
 private def localProduct (d : FrameCutoff I F V × FrameCutoff I F' W) :
     BundleDistribution I M (ProjectiveTensor ℝ F F') (fun x ↦ V x ⊗[ℝ] W x) :=
   ∑ i, ∑ j, mapCLM (contMDiff_toSpanSingletonSection
@@ -208,9 +223,9 @@ omit [LindelofSpace M] [MeasurableSpace E] [BorelSpace E] [I.Boundaryless] [T2Sp
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul ℝ (V x)] [∀ x, IsTopologicalAddGroup (W x)]
   [∀ x, ContinuousSMul ℝ (W x)] in
-/-- **Expansion in a pair of cut-off frames.** The frames `eᵢ ⊗ fⱼ` and the dual frames
-`εⁱ ⊗ φʲ` of a pair of cutoffs `ψ`, `ψ'` reproduce a vector of `V ⊗ W` up to the factor
-`ψ² ψ'²`. -/
+/-- *Expansion in a pair of cut-off frames.* The frames $`e_i \otimes f_j` and the dual frames
+$`\varepsilon^i \otimes \varphi^j` of a pair of cutoffs $`\psi`, $`\psi'` reproduce a vector of
+$`V \otimes W` up to the factor $`\psi^2 \psi'^2`. -/
 private theorem sum_sum_bundleTensorCovector_smul_tmul (d : FrameCutoff I F V × FrameCutoff I F' W)
     (x : M) (u : V x ⊗[ℝ] W x) :
     ∑ i, ∑ j, bundleTensorCovector (d.1.dualFrame i) (d.2.dualFrame j) x u •
@@ -236,9 +251,9 @@ private theorem sum_sum_bundleTensorCovector_smul_tmul (d : FrameCutoff I F V ×
     simp only [map_add, add_smul, smul_add, Finset.sum_add_distrib, hu, hu']
 
 include h in
-/-- **The local product on contracted tests.** Over the set where the cutoffs of a pair of cut-off
-frames are both `1`, the local product contracted with `α ⊗ β` is the product of the contractions
-of `S` with `α` and of `T` with `β`. -/
+/-- *The local product on contracted tests.* Over the set where the cutoffs of a pair of cut-off
+frames are both $`1`, the local product contracted with $`\alpha \otimes \beta` is the product of
+the contractions of {lean}`S` with {lean}`α` and of {lean}`T` with {lean}`β`. -/
 private theorem localProduct_precompCLM (d : FrameCutoff I F V × FrameCutoff I F' W)
     {α : ∀ x, V x →L[ℝ] Trivial M ℝ x} {β : ∀ x, W x →L[ℝ] Trivial M ℝ x}
     (hα : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞
@@ -293,9 +308,9 @@ private theorem localProduct_precompCLM (d : FrameCutoff I F V × FrameCutoff I 
         · simp [(hφ x hx).1, (hφ x hx).2]
 
 omit [MeasurableSpace E] [BorelSpace E] [I.Boundaryless] [LindelofSpace M] in
-/-- **Expansion in a pair of cut-off frames.** Where the cutoffs of a pair of cut-off frames are
-both `1`, a dual-density test of `V ⊗ W` is the sum over the frames of its contractions with
-`eᵢ ⊗ fⱼ`, spread back along `εⁱ ⊗ φʲ`. -/
+/-- *Expansion in a pair of cut-off frames.* Where the cutoffs of a pair of cut-off frames are
+both $`1`, a dual-density test of $`V \otimes W` is the sum over the frames of its contractions with
+$`e_i \otimes f_j`, spread back along $`\varepsilon^i \otimes \varphi^j`. -/
 private theorem sum_sum_precompCLM_bundleTensorCovector (d : FrameCutoff I F V × FrameCutoff I F' W)
     (τ : DualDensityTest I M (ProjectiveTensor ℝ F F') (fun x ↦ V x ⊗[ℝ] W x))
     (hτ : ∀ x, τ x ≠ 0 → d.1.cutoff x = 1 ∧ d.2.cutoff x = 1) :
@@ -317,8 +332,8 @@ private theorem sum_sum_precompCLM_bundleTensorCovector (d : FrameCutoff I F V �
         · rw [(hτ x hx).1, (hτ x hx).2, one_pow, one_mul, one_smul]
 
 include h in
-/-- **Compatibility of local products.** On the tests supported where the cutoffs of two pairs of
-cut-off frames are all `1`, their local products agree. -/
+/-- *Compatibility of local products.* On the tests supported where the cutoffs of two pairs of
+cut-off frames are all $`1`, their local products agree. -/
 private theorem localProduct_eq_localProduct (d d' : FrameCutoff I F V × FrameCutoff I F' W)
     (τ : DualDensityTest I M (ProjectiveTensor ℝ F F') (fun x ↦ V x ⊗[ℝ] W x))
     (hτ : ∀ x, τ x ≠ 0 →
@@ -339,7 +354,7 @@ omit [MeasurableSpace E] [BorelSpace E] [∀ x, TopologicalSpace (V x ⊗[ℝ] W
   [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I] [FiniteDimensional ℝ F']
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)] [VectorBundle ℝ F' W]
   [ContMDiffVectorBundle ∞ F' W I] in
-/-- The open set where the cutoffs of a pair of cut-off frames are both `1`. -/
+/-- The open set where the cutoffs of a pair of cut-off frames are both $`1`. -/
 private def frameSet (d : FrameCutoff I F V × FrameCutoff I F' W) : Opens M :=
   ⟨interior {x | d.1.cutoff x = 1} ∩ interior {x | d.2.cutoff x = 1},
     isOpen_interior.inter isOpen_interior⟩
@@ -353,7 +368,7 @@ omit [MeasurableSpace E] [BorelSpace E] [∀ x, TopologicalSpace (V x ⊗[ℝ] W
   [∀ x, AddCommGroup (V x)] [∀ x, AddCommGroup (W x)]
   [NormedSpace ℝ F] [NormedSpace ℝ F'] in
 variable (I F V F' W) in
-/-- The sets of the pairs of cut-off frames cover `M`. -/
+/-- The sets of the pairs of cut-off frames cover {lean}`M`. -/
 private theorem iSup_frameSet :
     ⨆ d : FrameCutoff I F V × FrameCutoff I F' W, frameSet d = ⊤ := by
   refine top_le_iff.1 fun x _ ↦ ?_
@@ -370,7 +385,7 @@ omit [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] [I.Boundaryles
   [∀ x, Module ℝ (W x)] [∀ x, AddCommGroup (V x)] [∀ x, AddCommGroup (W x)] [T2Space M]
   [IsManifold I ∞ M]
   [NormedSpace ℝ F] [NormedSpace ℝ F'] in
-/-- A test supported in the set of a pair of cut-off frames sits where both cutoffs are `1`. -/
+/-- A test supported in the set of a pair of cut-off frames sits where both cutoffs are $`1`. -/
 private theorem eq_one_of_tsupport_subset {d : FrameCutoff I F V × FrameCutoff I F' W}
     {U : M → Type*} [∀ x, Zero (U x)] {τ : (x : M) → U x}
     (hτ : closure {x | τ x ≠ 0} ⊆ frameSet d) {x : M} (hx : τ x ≠ 0) :
@@ -391,23 +406,26 @@ private theorem localProduct_compatible (d d' : FrameCutoff I F V × FrameCutoff
 /-! ### The product -/
 
 variable (S T) in
-/-- **The product of distributional sections of two bundles** (Hörmander I, Theorem 8.2.10, for
-distributional sections of vector bundles). Let `S` and `T` be distributional sections of vector
-bundles `V` and `W` such that no covector `(x, ξ)` of the wave front set of `S` has its opposite
-`(x, -ξ)` in the wave front set of `T`. Then `S T` is the distributional section of `V ⊗ W` whose
-contraction with the tensor product `ε ⊗ φ` of smooth covector fields of `V` and `W` is the product
-`⟨S, ε⟩ ⟨T, φ⟩` of the scalar contractions
-(`TauCeti.BundleDistribution.mapCLM_bundleTensorCovector_bundleProduct`,
-`TauCeti.BundleDistribution.eq_bundleProduct_iff`). Near each point it is
-`∑ᵢⱼ (⟨S, εⁱ⟩ ⟨T, φʲ⟩) eᵢ ⊗ fⱼ` for local frames `eᵢ` of `V` and `fⱼ` of `W` with dual frames
-`εⁱ` and `φʲ`. -/
+/-- *The product of distributional sections of two bundles* (Hörmander I, Theorem 8.2.10, for
+distributional sections of vector bundles). Let {lean}`S` and {lean}`T` be distributional sections
+of vector bundles {lean}`V` and {lean}`W` such that no covector $`(x, \xi)` of the wave front set of
+{lean}`S` has its opposite $`(x, -\xi)` in the wave front set of {lean}`T`. Then $`S T` is the
+distributional section of $`V \otimes W` whose contraction with the tensor product
+$`\varepsilon \otimes \varphi` of smooth covector fields of {lean}`V` and {lean}`W` is the product
+$`\langle S, \varepsilon\rangle \langle T, \varphi\rangle` of the scalar contractions
+({forward}`TauCeti.BundleDistribution.mapCLM_bundleTensorCovector_bundleProduct`,
+{forward}`TauCeti.BundleDistribution.eq_bundleProduct_iff`). Near each point it is
+$`\sum_{i,j} (\langle S, \varepsilon^i\rangle \langle T, \varphi^j\rangle)\, e_i \otimes f_j` for
+local frames $`e_i` of {lean}`V` and $`f_j` of {lean}`W` with dual frames $`\varepsilon^i` and
+$`\varphi^j`. -/
 def bundleProduct :
     BundleDistribution I M (ProjectiveTensor ℝ F F') (fun x ↦ V x ⊗[ℝ] W x) :=
   BundleTest.glue (iSup_frameSet I F V F' W) (localProduct_compatible h)
 
-/-- **The product contracted with a tensor product of covector fields.** For smooth covector fields
-`α` of `V` and `β` of `W`, the contraction of `S T` with `α ⊗ β` is the product of the
-contractions `⟨S, α⟩` and `⟨T, β⟩`. -/
+/-- *The product contracted with a tensor product of covector fields.* For smooth covector fields
+{lean}`α` of {lean}`V` and {lean}`β` of {lean}`W`, the contraction of $`S T` with
+$`\alpha \otimes \beta` is the product of the contractions $`\langle S, \alpha\rangle` and
+$`\langle T, \beta\rangle`. -/
 @[simp]
 theorem mapCLM_bundleTensorCovector_bundleProduct {α : ∀ x, V x →L[ℝ] Trivial M ℝ x}
     {β : ∀ x, W x →L[ℝ] Trivial M ℝ x}
@@ -424,9 +442,10 @@ theorem mapCLM_bundleTensorCovector_bundleProduct {α : ∀ x, V x →L[ℝ] Tri
   -- A contraction of `φ` vanishes where `φ` does.
   exact fun h0 ↦ hx (precompCLM_apply_eq_zero _ h0)
 
-/-- **Characterization of the product.** A distributional section `R` of `V ⊗ W` is `S T` exactly
-when, for all smooth covector fields `α` of `V` and `β` of `W`, its contraction with `α ⊗ β` is the
-product of the contractions `⟨S, α⟩` and `⟨T, β⟩`. -/
+/-- *Characterization of the product.* A distributional section {lean}`R` of $`V \otimes W` is
+$`S T` exactly when, for all smooth covector fields $`\alpha` of {lean}`V` and $`\beta` of
+{lean}`W`, its contraction with $`\alpha \otimes \beta` is the product of the contractions
+$`\langle S, \alpha\rangle` and $`\langle T, \beta\rangle`. -/
 theorem eq_bundleProduct_iff
     {R : BundleDistribution I M (ProjectiveTensor ℝ F F') (fun x ↦ V x ⊗[ℝ] W x)} :
     R = S.bundleProduct T h ↔ ∀ (α : ∀ x, V x →L[ℝ] Trivial M ℝ x)
@@ -449,13 +468,14 @@ theorem eq_bundleProduct_iff
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [← mapCLM_apply, hR, mapCLM_apply]
 
-/-! ### Contraction with a covector field of `V ⊗ W` -/
+/-! ### Contraction with a covector field of $`V \otimes W` -/
 
 omit [MeasurableSpace E] [BorelSpace E] [I.Boundaryless] [LindelofSpace M]
   [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
-/-- **A covector field of `V ⊗ W` in a pair of cut-off frames.** Where the cutoffs of a pair of
-cut-off frames `eᵢ` of `V` and `fⱼ` of `W` are both `1`, a covector field `γ` of `V ⊗ W` is
-`∑ᵢⱼ γ(eᵢ ⊗ fⱼ) εⁱ ⊗ φʲ`, for the dual frames `εⁱ` and `φʲ`. -/
+/-- *A covector field of $`V \otimes W` in a pair of cut-off frames.* Where the cutoffs of a pair of
+cut-off frames $`e_i` of {lean}`V` and $`f_j` of {lean}`W` are both $`1`, a covector field {lean}`γ`
+of $`V \otimes W` is $`\sum_{i,j} \gamma(e_i \otimes f_j)\, \varepsilon^i \otimes \varphi^j`, for
+the dual frames $`\varepsilon^i` and $`\varphi^j`. -/
 private theorem sum_contractSection_smul_bundleTensorCovector
     (d : FrameCutoff I F V × FrameCutoff I F' W)
     {γ : ∀ x, V x ⊗[ℝ] W x →L[ℝ] Trivial M ℝ x}
@@ -475,10 +495,12 @@ private theorem sum_contractSection_smul_bundleTensorCovector
   rw [Fintype.sum_prod_type, sum_sum_bundleTensorCovector_smul_tmul d x u, hx.1, hx.2, one_pow,
     one_mul, one_smul]
 
-/-- **The contraction of a product in a pair of cut-off frames.** Let `eᵢ` and `fⱼ` be cut-off
-frames of `V` and `W`, with dual frames `εⁱ` and `φʲ`, and `ρ` a smooth function supported where
-both cutoffs are `1`. For every smooth section `γ` of `(V ⊗ W)*`,
-`ρ ⟨S T, γ⟩ = ∑ᵢⱼ ρ γ(eᵢ ⊗ fⱼ) ⟨S, εⁱ⟩ ⟨T, φʲ⟩`. -/
+/-- *The contraction of a product in a pair of cut-off frames.* Let $`e_i` and $`f_j` be cut-off
+frames of {lean}`V` and {lean}`W`, with dual frames $`\varepsilon^i` and $`\varphi^j`, and {lean}`ρ`
+a smooth function supported where both cutoffs are $`1`. For every smooth section {lean}`γ` of
+$`(V \otimes W)^*`,
+$`\rho \langle S T, \gamma\rangle = \sum_{i,j} \rho\, \gamma(e_i \otimes f_j) \langle S, \varepsilon^i\rangle \langle T, \varphi^j\rangle`.
+-/
 theorem smulLeftDualCLM_mapCLM_bundleProduct (d : FrameCutoff I F V × FrameCutoff I F' W)
     {ρ : C^∞⟮I, M; ℝ⟯}
     (hρ : ∀ x, ρ x ≠ 0 → d.1.cutoff x = 1 ∧ d.2.cutoff x = 1)
@@ -587,11 +609,12 @@ theorem bundleProduct_sum_right {ι : Type*} (s : Finset ι) (T : ι → BundleD
 
 /-! ### The wave front set of the product -/
 
-/-- **The wave front set of a product** (Hörmander I, Theorem 8.2.10, for distributional sections
-of vector bundles). If no covector `(x, ξ)` of the wave front set of `S` has its opposite
-`(x, -ξ)` in the wave front set of `T`, then every covector `(x, ζ)` of the wave front set of
-`S T` is a sum `ζ = ξ + η`, where `ξ` is `0` or a covector of `WF(S)` at `x`, and `η` is `0` or a
-covector of `WF(T)` at `x`. -/
+/-- *The wave front set of a product* (Hörmander I, Theorem 8.2.10, for distributional sections of
+vector bundles). If no covector $`(x, \xi)` of the wave front set of {lean}`S` has its opposite
+$`(x, -\xi)` in the wave front set of {lean}`T`, then every covector $`(x, \zeta)` of the wave front
+set of $`S T` is a sum $`\zeta = \xi + \eta`, where $`\xi` is $`0` or a covector of
+$`\operatorname{WF}(S)` at $`x`, and $`\eta` is $`0` or a covector of $`\operatorname{WF}(T)` at
+$`x`. -/
 theorem waveFrontSet_bundleProduct_subset :
     BundleTest.waveFrontSet I (S.bundleProduct T h) ⊆
       {p | p.snd ∈ insert 0 {ξ | TotalSpace.mk p.proj ξ ∈ BundleTest.waveFrontSet I S} +
@@ -617,8 +640,8 @@ theorem waveFrontSet_bundleProduct_subset :
   · exact ha.imp_right fun ha ↦ waveFrontSet_mapCLM_subset _ S ha
   · exact hb.imp_right fun hb ↦ waveFrontSet_mapCLM_subset _ T hb
 
-/-- **The singular support of a product.** The product `S T` is smooth wherever both `S` and `T`
-are: its singular support lies in the union of theirs. -/
+/-- *The singular support of a product.* The product $`S T` is smooth wherever both {lean}`S` and
+{lean}`T` are: its singular support lies in the union of theirs. -/
 theorem singularSupport_bundleProduct_subset :
     BundleTest.singularSupport I (S.bundleProduct T h) ⊆
       BundleTest.singularSupport I S ∪ BundleTest.singularSupport I T := by
@@ -633,9 +656,10 @@ theorem singularSupport_bundleProduct_subset :
     · exact Or.inr ⟨_, hb, rfl⟩
   · exact Or.inl ⟨_, ha, rfl⟩
 
-/-- **The wave front set of a product in a fixed cone.** If `WF(S) ⊆ Γ₁` and `WF(T) ⊆ Γ₂`, then
-the wave front set of the product `S T` of distributional sections lies in the cone
-`productCone Γ₁ Γ₂`, which does not depend on `S` and `T`. -/
+/-- *The wave front set of a product in a fixed cone.* If $`\operatorname{WF}(S) \subseteq \Gamma_1`
+and $`\operatorname{WF}(T) \subseteq \Gamma_2`, then the wave front set of the product $`S T` of
+distributional sections lies in the cone {lean}`productCone Γ₁ Γ₂`, which does not depend on
+{lean}`S` and {lean}`T`. -/
 theorem waveFrontSet_bundleProduct_subset_productCone {Γ₁ Γ₂ : Set (CotangentBundle I M)}
     (hS : BundleTest.waveFrontSet I S ⊆ Γ₁) (hT : BundleTest.waveFrontSet I T ⊆ Γ₂) :
     BundleTest.waveFrontSet I (S.bundleProduct T h) ⊆ productCone Γ₁ Γ₂ := by
@@ -651,9 +675,9 @@ section OfSection
 
 variable [SigmaCompactSpace M]
 
-/-- **The product with a smooth section.** The product of a smooth section `u` of `V`, viewed as a
-distributional section, with a distributional section `T` of `W` is `u ⊗ T`, the image of `T`
-under the bundle map `w ↦ u x ⊗ w`. -/
+/-- *The product with a smooth section.* The product of a smooth section {lean}`u` of {lean}`V`,
+viewed as a distributional section, with a distributional section {lean}`T` of {lean}`W` is
+$`u \otimes T`, the image of {lean}`T` under the bundle map $`w \mapsto u x \otimes w`. -/
 @[simp]
 theorem ofSection_bundleProduct (u : Cₛ^∞⟮I; F, V⟯) (T : BundleDistribution I M F' W)
     (h : NoOppositeCovectors (ofSection I F u) T) :
@@ -671,9 +695,10 @@ theorem ofSection_bundleProduct (u : Cₛ^∞⟮I; F, V⟯) (T : BundleDistribut
   · refine ContinuousLinearMap.ext fun w ↦ ?_
     simp [bundleTmul_apply]
 
-/-- **The product with a smooth section, on the right.** The product of a distributional section
-`S` of `V` with a smooth section `u` of `W`, viewed as a distributional section, is `S ⊗ u`, the
-image of `S` under the bundle map `v ↦ v ⊗ u x`. -/
+/-- *The product with a smooth section, on the right.* The product of a distributional section
+{lean}`S` of {lean}`V` with a smooth section {lean}`u` of {lean}`W`, viewed as a distributional
+section, is $`S \otimes u`, the image of {lean}`S` under the bundle map $`v \mapsto v \otimes u x`.
+-/
 @[simp]
 theorem bundleProduct_ofSection (S : BundleDistribution I M F V) (u : Cₛ^∞⟮I; F', W⟯)
     (h : NoOppositeCovectors S (ofSection I F' u)) :

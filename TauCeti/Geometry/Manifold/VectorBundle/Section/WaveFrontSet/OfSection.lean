@@ -10,72 +10,78 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth sections and the singular support of distributional sections
 
-Let `W → M` be a smooth real vector bundle with finite-dimensional model fibre `G` over a manifold
-without boundary modelled on a finite-dimensional real inner product space `E`. The singular
-support of a distributional section `T` of `W` (`TauCeti.BundleTest.singularSupport`) is defined
-by reading `T` in a chart and a frame: `x` lies outside it when the components of the local
-representative of `T` are smooth functions near the chart image of `x`. This file shows that this
-is the intrinsic notion: `x` lies outside the singular support of `T` exactly when, near `x`, `T`
-is the distributional section of a smooth section of `W`
-(`TauCeti.BundleDistribution.notMem_singularSupport_iff_exists_notMem_dsupport_sub_ofSection`),
-that is, when `T - ofSection u` vanishes near `x` for a smooth section `u`. On a σ-compact base,
-gluing these local smooth representatives with a smooth partition of unity shows that `T` has empty
-singular support exactly when `T = ofSection u` for a smooth section `u`
-(`TauCeti.BundleDistribution.singularSupport_eq_empty_iff_exists_contMDiffSection`).
+Let $`W \to M` be a smooth real vector bundle with finite-dimensional model fibre $`G` over a
+manifold without boundary modelled on a finite-dimensional real inner product space $`E`. The
+singular support of a distributional section $`T` of $`W`
+({name}`TauCeti.BundleTest.singularSupport`) is defined by reading $`T` in a chart and a frame: $`x`
+lies outside it when the components of the local representative of $`T` are smooth functions near
+the chart image of $`x`. This file shows that this is the intrinsic notion: $`x` lies outside the
+singular support of $`T` exactly when, near $`x`, $`T` is the distributional section of a smooth
+section of $`W`
+({forward}`TauCeti.BundleDistribution.notMem_singularSupport_iff_exists_notMem_dsupport_sub_ofSection`),
+that is, when $`T - \operatorname{ofSection}(u)` vanishes near $`x` for a smooth section $`u`. On a
+σ-compact base, gluing these local smooth representatives with a smooth partition of unity shows
+that $`T` has empty singular support exactly when $`T = \operatorname{ofSection}(u)` for a smooth
+section $`u`
+({forward}`TauCeti.BundleDistribution.singularSupport_eq_empty_iff_exists_contMDiffSection`).
 
-In particular a smooth section `u` has empty singular support and empty wave front set
-(`TauCeti.BundleDistribution.singularSupport_ofSection_eq_empty`,
-`TauCeti.BundleDistribution.waveFrontSet_ofSection_eq_empty`). More precisely, a locally
-integrable section that is smooth on a neighbourhood of `x` is smooth near `x` as a distributional
-section (`TauCeti.BundleDistribution.notMem_singularSupport_ofSection`).
+In particular a smooth section $`u` has empty singular support and empty wave front set
+({forward}`TauCeti.BundleDistribution.singularSupport_ofSection_eq_empty`,
+{forward}`TauCeti.BundleDistribution.waveFrontSet_ofSection_eq_empty`). More precisely, a locally
+integrable section that is smooth on a neighbourhood of $`x` is smooth near $`x` as a distributional
+section ({forward}`TauCeti.BundleDistribution.notMem_singularSupport_ofSection`).
 
 ## The argument
 
-Work in the preferred chart at `x`, restricted to the base set of the preferred frame of the
-dual-density bundle (`TauCeti.baseSetChart`), and in that frame. There the local representative of
-the distributional section of a locally integrable section `u` pairs a test function `φ` and a
-covector `v` as `∫ φ (v ∘ s)` for the reading `s` of `u`
-(`TauCeti.chartDistributionCLM_ofSection_apply_apply`), so its components are smooth wherever `u`
-is.
+Work in the preferred chart at $`x`, restricted to the base set of the preferred frame of the
+dual-density bundle ({name}`TauCeti.baseSetChart`), and in that frame. There the local
+representative of the distributional section of a locally integrable section $`u` pairs a test
+function $`\varphi` and a covector $`v` as $`\int \varphi \, (v \circ s)` for the reading $`s` of
+$`u` ({name}`TauCeti.chartDistributionCLM_ofSection_apply_apply`), so its components are smooth
+wherever $`u` is.
 
-Conversely, suppose that the components of the local representative of `T` along a basis `(bᵢ)` of
-the model fibre `G →L[ℝ] ℝ` of the dual-density bundle are smooth functions `fᵢ` near the chart
-image of `x`. These components are complex distributions with real values on real tests, so they
-are also given by the real parts of the `fᵢ`, and near the chart image of `x` the local
-representative of `T` is integration against the smooth function `g = ∑ᵢ (re fᵢ) bᵢ*` with values
-in the double dual of `G`. Identified with a `G`-valued function through the finite-dimensional
-double-dual equivalence (`TauCeti.inclusionInDoubleDualEquiv`), and up to the constant relating
-the two Haar measures of `E` involved, `g` is the reading of a smooth section `u` of `W`, cut off
-away from `x` by a smooth function equal to `1` near `x`. The local representatives of `T` and of
-the distributional section of `u` then agree on the test functions supported near the chart image
-of `x`, so `T - ofSection u` vanishes near `x`.
-This last step uses that a functional on bundle tests vanishes over the part of a chart where its
-local representative vanishes
-(`Bundle.Trivialization.isVanishingOn_of_isVanishingOn_chartDistributionCLM`), the converse of
-`Bundle.Trivialization.isVanishingOn_chartComponent`: a bundle test supported there is the chart
-extension of its chart localization along a cutoff equal to `1` on its support.
+Conversely, suppose that the components of the local representative of $`T` along a basis $`(b_i)`
+of the model fibre $`G \to_{L[\mathbb{R}]} \mathbb{R}` of continuous linear functionals on $`G` of
+the dual-density bundle are smooth functions $`f_i` near the chart image of $`x`. These components
+are complex distributions with real values on real tests, so they are also given by the real parts
+of the $`f_i`, and near the chart image of $`x` the local representative of $`T` is integration
+against the smooth function $`g = \sum_i \operatorname{re}(f_i) \, b_i^*` with values in the double
+dual of $`G`. Identified with a $`G`-valued function through the finite-dimensional double-dual
+equivalence ({name}`TauCeti.inclusionInDoubleDualEquiv`), and up to the constant relating the two
+Haar measures of $`E` involved, $`g` is the reading of a smooth section $`u` of $`W`, cut off away
+from $`x` by a smooth function equal to $`1` near $`x`. The local representatives of $`T` and of the
+distributional section of $`u` then agree on the test functions supported near the chart image of
+$`x`, so $`T - \operatorname{ofSection}(u)` vanishes near $`x`. This last step uses that a
+functional on bundle tests vanishes over the part of a chart where its local representative vanishes
+({name}`Bundle.Trivialization.isVanishingOn_of_isVanishingOn_chartDistributionCLM`), the converse of
+{name}`Bundle.Trivialization.isVanishingOn_chartComponent`: a bundle test supported there is the
+chart extension of its chart localization along a cutoff equal to $`1` on its support.
 
 ## Main results
 
-* `TauCeti.BundleDistribution.notMem_singularSupport_ofSection`: a locally integrable section that
-  is smooth near `x` has `x` outside its singular support.
-* `TauCeti.BundleDistribution.singularSupport_ofSection_eq_empty`,
-  `TauCeti.BundleDistribution.waveFrontSet_ofSection_eq_empty`: a smooth section has empty
+* {forward}`TauCeti.BundleDistribution.notMem_singularSupport_ofSection`: a locally integrable
+  section that is smooth near $`x` has $`x` outside its singular support.
+* {forward}`TauCeti.BundleDistribution.singularSupport_ofSection_eq_empty`,
+  {forward}`TauCeti.BundleDistribution.waveFrontSet_ofSection_eq_empty`: a smooth section has empty
   singular support and empty wave front set.
-* `TauCeti.BundleDistribution.notMem_singularSupport_iff_exists_notMem_dsupport_sub_ofSection`:
-  `x` lies outside the singular support of `T` exactly when `T` agrees near `x` with the
+* {forward}`TauCeti.BundleDistribution.notMem_singularSupport_iff_exists_notMem_dsupport_sub_ofSection`:
+  $`x` lies outside the singular support of $`T` exactly when $`T` agrees near $`x` with the
   distributional section of a smooth section.
-* `TauCeti.BundleDistribution.singularSupport_eq_empty_iff_exists_contMDiffSection`: on a
-  σ-compact base, `T` has empty singular support exactly when `T = ofSection u` for a smooth
-  section `u`, obtained by gluing local representatives with a smooth partition of unity.
+* {forward}`TauCeti.BundleDistribution.singularSupport_eq_empty_iff_exists_contMDiffSection`: on a
+  σ-compact base, $`T` has empty singular support exactly when $`T = \operatorname{ofSection}(u)`
+  for a smooth section $`u`, obtained by gluing local representatives with a smooth partition of
+  unity.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §2.2 (the singular support) and §6.3 (distributions on manifolds).
 -/
 
@@ -101,8 +107,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [∀ x, TopologicalSpace (W x)] [TopologicalSpace (TotalSpace G W)]
   [FiberBundle G W] [VectorBundle ℝ G W] [ContMDiffVectorBundle ∞ G W I]
 
-/-- The two Haar measures on `E` met here, the one of the fixed basis used to read sections and
-the volume used for the singular support of distributions on `E`, differ by a positive factor. -/
+/-- The two Haar measures on {lean}`E` met here, the one of the fixed basis used to read sections
+and the volume used for the singular support of distributions on {lean}`E`, differ by a positive
+factor. -/
 private theorem exists_pos_integral_finBasis_addHaar_eq :
     ∃ r : ℝ, 0 < r ∧
       ∀ f : E → ℝ, ∫ z, f z ∂(Module.finBasis ℝ E).addHaar = r * ∫ z, f z := by
@@ -111,9 +118,9 @@ private theorem exists_pos_integral_finBasis_addHaar_eq :
   conv_lhs => rw [Measure.isAddLeftInvariant_eq_smul (Module.finBasis ℝ E).addHaar volume]
   rw [integral_smul_nnreal_measure, NNReal.smul_def, smul_eq_mul]
 
-/-- **A section smooth near a point is smooth there as a distributional section.** If a locally
-integrable section `u` of `W` is smooth on a neighbourhood `U` of `x`, then `x` lies outside the
-singular support of its distributional section. -/
+/-- *A section smooth near a point is smooth there as a distributional section.* If a locally
+integrable section {lean}`u` of {lean}`W` is smooth on a neighbourhood {lean}`U` of {lean}`x`, then
+{lean}`x` lies outside the singular support of its distributional section. -/
 theorem notMem_singularSupport_ofSection {u : (x : M) → W x} (hu : LocallyIntegrableSection I G u)
     {U : Set M} (hU : IsOpen U) {x : M} (hxU : x ∈ U)
     (hus : ContMDiffOn I (I.prod 𝓘(ℝ, G)) ∞ (fun y ↦ TotalSpace.mk' G y (u y)) U) :
@@ -145,7 +152,7 @@ theorem notMem_singularSupport_ofSection {u : (x : M) → W x} (hu : LocallyInte
     simp only [Complex.real_smul, Complex.ofReal_mul]
     ring
 
-/-- A smooth section of `W` has empty singular support as a distributional section. -/
+/-- A smooth section of {lean}`W` has empty singular support as a distributional section. -/
 @[simp]
 theorem singularSupport_ofSection_eq_empty {u : (x : M) → W x}
     (hu : ContMDiff I (I.prod 𝓘(ℝ, G)) ∞ fun y ↦ TotalSpace.mk' G y (u y)) :
@@ -153,7 +160,7 @@ theorem singularSupport_ofSection_eq_empty {u : (x : M) → W x}
   eq_empty_iff_forall_notMem.2 fun x ↦ notMem_singularSupport_ofSection
     (hu.continuous.locallyIntegrableSection I) isOpen_univ (mem_univ x) hu.contMDiffOn
 
-/-- **A smooth section has empty wave front set** as a distributional section. -/
+/-- *A smooth section has empty wave front set* as a distributional section. -/
 @[simp]
 theorem waveFrontSet_ofSection_eq_empty {u : (x : M) → W x}
     (hu : ContMDiff I (I.prod 𝓘(ℝ, G)) ∞ fun y ↦ TotalSpace.mk' G y (u y)) :
@@ -163,10 +170,10 @@ theorem waveFrontSet_ofSection_eq_empty {u : (x : M) → W x}
 /-! ### The singular support is where a distributional section is not a smooth section -/
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-/-- **Smooth components give a smooth reading.** If the components of the local representative of
-a distributional section `T` in a chart and a frame are smooth near `z₀`, then near `z₀` the local
-representative is integration against a smooth function `g` with values in the covectors of the
-model fibre `G →L[ℝ] ℝ` of the dual-density bundle. -/
+/-- *Smooth components give a smooth reading.* If the components of the local representative of a
+distributional section {lean}`T` in a chart and a frame are smooth near {lean}`z₀`, then near
+{lean}`z₀` the local representative is integration against a smooth function $`g` with values in the
+covectors of the model fibre {lean}`G →L[ℝ] ℝ` of the dual-density bundle. -/
 private theorem exists_contDiffOn_chartDistributionCLM_eq_integral
     {t : Trivialization (G →L[ℝ] ℝ) (π (G →L[ℝ] ℝ) (fun x ↦ W x →L[ℝ] DensityBundle I M x))}
     [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
@@ -204,7 +211,7 @@ private theorem exists_contDiffOn_chartDistributionCLM_eq_integral
 
 /-- The reading of a distributional section near a point outside its singular support, divided by
 the factor between the two Haar measures, is the reading of a smooth section cut off away from the
-point. So `T` agrees near such a point with the distributional section of a smooth section. -/
+point. So {lean}`T` agrees near such a point with the distributional section of a smooth section. -/
 private theorem exists_contMDiff_notMem_dsupport_sub_ofSection {T : BundleDistribution I M G W}
     {x : M} (hx : x ∉ singularSupport I T) :
     ∃ u : (y : M) → W y, ContMDiff I (I.prod 𝓘(ℝ, G)) ∞ (fun y ↦ TotalSpace.mk' G y (u y)) ∧
@@ -259,10 +266,10 @@ private theorem exists_contMDiff_notMem_dsupport_sub_ofSection {T : BundleDistri
   rw [hk', map_smul, apply_inclusionInDoubleDualEquiv_symm, smul_eq_mul]
   field_simp
 
-/-- **The singular support of a distributional section.** On a manifold without boundary, a point
-`x` lies outside the singular support of a distributional section `T` of `W` exactly when, near
-`x`, `T` is the distributional section of a smooth section `u` of `W`: `T - ofSection u` vanishes
-on a neighbourhood of `x`. -/
+/-- *The singular support of a distributional section.* On a manifold without boundary, a point
+{lean}`x` lies outside the singular support of a distributional section {lean}`T` of {lean}`W`
+exactly when, near {lean}`x`, {lean}`T` is the distributional section of a smooth section $`u` of
+{lean}`W`: $`T - \operatorname{ofSection}(u)` vanishes on a neighbourhood of {lean}`x`. -/
 theorem notMem_singularSupport_iff_exists_notMem_dsupport_sub_ofSection
     {T : BundleDistribution I M G W} {x : M} :
     x ∉ singularSupport I T ↔ ∃ u : (y : M) → W y,

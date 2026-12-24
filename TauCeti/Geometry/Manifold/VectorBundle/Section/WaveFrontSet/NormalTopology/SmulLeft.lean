@@ -9,47 +9,53 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Normal
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Distribution.Restriction
 import TauCeti.Analysis.Distribution.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth multiples in `𝓓'_Γ(M)`, and locality of continuity on the manifold
+# Smooth multiples in $`\mathcal{D}'_{\Gamma}(M)`, and locality of continuity on the manifold
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space,
-and `Γ` a set of covectors of `M`. Multiplying a scalar distribution by a smooth function `g` does
-not enlarge its wave front set, so it acts on Hörmander's space `𝓓'_Γ(M)`
-(`TauCeti.BundleDistribution.ScalarWaveFrontSpace`); this action is continuous for the normal
-topology (`TauCeti.BundleDistribution.ScalarWaveFrontSpace.smulLeftCLM`). In a chart, the reading of
-`g T` is the reading of `T` multiplied by `g` read in the chart, which near any point of the chart
-target agrees with a smooth function on the whole model space, so continuity follows from that of
-the Euclidean multiplication (`TauCeti.WaveFrontSpace.smulLeftCLM`).
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space,
+and $`\Gamma` a set of covectors of $`M`. Multiplying a scalar distribution by a smooth function
+$`g` does not enlarge its wave front set, so it acts on Hörmander's space
+$`\mathcal{D}'_{\Gamma}(M)` ({name}`TauCeti.BundleDistribution.ScalarWaveFrontSpace`); this action
+is continuous for the normal topology
+({forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.smulLeftCLM`). In a chart, the reading of
+$`g T` is the reading of $`T` multiplied by $`g` read in the chart, which near any point of the
+chart target agrees with a smooth function on the whole model space, so continuity follows from that
+of the Euclidean multiplication ({name}`TauCeti.WaveFrontSpace.smulLeftCLM`).
 
-With it, continuity into `𝓓'_Γ(M)` is a local property on `M`
-(`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_of_forall_continuous_smulLeftCLM`): a
-map `f` into `𝓓'_Γ(M)` is continuous as soon as every point of `M` has a smooth function `ρ`, equal
-to `1` near it, for which `a ↦ ρ f(a)` is continuous. This is how operations on distributions that
-are only described locally, for instance in local frames of a vector bundle, are shown to be
-continuous for the normal topology. Equivalently, if `ρ x` is a smooth function equal to `1` near
-`x`, for every `x`, the normal topology is the coarsest one making all the multiplications by the
-`ρ x` continuous (`TauCeti.BundleDistribution.ScalarWaveFrontSpace.isInducing_smulLeftCLM`). So
-continuity of continuous linear maps into `𝓓'_Γ(M)`, for the topology of uniform convergence on
-bounded sets, is local on `M` as well
-(`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_clm_of_forall_continuous_smulLeftCLM`);
+With it, continuity into $`\mathcal{D}'_{\Gamma}(M)` is a local property on $`M`
+({forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_of_forall_continuous_smulLeftCLM`):
+a map $`f` into $`\mathcal{D}'_{\Gamma}(M)` is continuous as soon as every point of $`M` has a
+smooth function $`\rho`, equal to $`1` near it, for which $`a \mapsto \rho f(a)` is continuous. This
+is how operations on distributions that are only described locally, for instance in local frames of
+a vector bundle, are shown to be continuous for the normal topology. Equivalently, if $`\rho x` is a
+smooth function equal to $`1` near $`x`, for every $`x`, the normal topology is the coarsest one
+making all the multiplications by the $`\rho x` continuous
+({forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.isInducing_smulLeftCLM`). So continuity
+of continuous linear maps into $`\mathcal{D}'_{\Gamma}(M)`, for the topology of uniform convergence
+on bounded sets, is local on $`M` as well
+({forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_clm_of_forall_continuous_smulLeftCLM`);
 this is how hypocontinuity of locally described bilinear operations is proved.
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.ScalarWaveFrontSpace.smulLeftCLM`: multiplication by a smooth
-  function, a continuous linear map `𝓓'_Γ(M) → 𝓓'_Γ(M)`.
-* `TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_of_forall_continuous_smulLeftCLM`:
-  continuity into `𝓓'_Γ(M)` is local on `M`.
-* `TauCeti.BundleDistribution.ScalarWaveFrontSpace.isInducing_smulLeftCLM`: the normal topology is
-  induced by multiplications by smooth functions equal to `1` near the points of `M`.
-* `TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_clm_of_forall_continuous_smulLeftCLM`:
-  continuity into continuous linear maps with values in `𝓓'_Γ(M)` is local on `M`.
+* {forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.smulLeftCLM`: multiplication by a smooth
+  function, a continuous linear map $`\mathcal{D}'_{\Gamma}(M) \to \mathcal{D}'_{\Gamma}(M)`.
+* {forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_of_forall_continuous_smulLeftCLM`:
+  continuity into $`\mathcal{D}'_{\Gamma}(M)` is local on $`M`.
+* {forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.isInducing_smulLeftCLM`: the normal
+  topology is induced by multiplications by smooth functions equal to $`1` near the points of $`M`.
+* {forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_clm_of_forall_continuous_smulLeftCLM`:
+  continuity into continuous linear maps with values in $`\mathcal{D}'_{\Gamma}(M)` is local on
+  $`M`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, §8.2 (the space `𝓓'_Γ` and its definition on a manifold through local
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition, Springer,
+  1990, §8.2 (the space $`\mathcal{D}'_{\Gamma}` and its definition on a manifold through local
   coordinates).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
@@ -70,9 +76,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   {Γ : Set (CotangentBundle I M)}
 
-/-- Near each point `z` of the target of the preferred chart at `α`, the reading of a smooth
-multiple `g T` is the reading of `T` multiplied by one smooth function `g'` on the whole model
-space, the same for every `T`. -/
+/-- Near each point {lean}`z` of the target of the preferred chart at {lean}`α`, the reading of a
+smooth multiple $`g T` is the reading of $`T` multiplied by one smooth function $`g'` on the whole
+model space, the same for every $`T`. -/
 private theorem exists_restrictCLM_chartReading_smulLeftDualCLM (g : C^∞⟮I, M; ℝ⟯) (α : M)
     {z : E} (hz : z ∈ (scalarDensityChart I α).target) :
     ∃ (B : Opens E) (_ : z ∈ B) (_ : (B : Set E) ⊆ (scalarDensityChart I α).target)
@@ -95,7 +101,7 @@ private theorem exists_restrictCLM_chartReading_smulLeftDualCLM (g : C^∞⟮I, 
     Distribution.smulLeftCLMOfContDiffOn_congr (Ω := B) _ hg'.contDiffOn
       fun y (hy : y ∈ (B : Set E)) ↦ (ht y hy.1).symm]
 
-/-- Multiplication by a smooth function on `𝓓'_Γ(M)`, as a linear map. -/
+/-- Multiplication by a smooth function on $`\mathcal{D}'_{\Gamma}(M)`, as a linear map. -/
 private def smulLeftₗ (g : C^∞⟮I, M; ℝ⟯) :
     ScalarWaveFrontSpace Γ →ₗ[ℝ] ScalarWaveFrontSpace Γ where
   toFun u := BundleTest.ChartWaveFrontSpace.mk (BundleTest.smulLeftDualCLM g u.toFunctional)
@@ -104,9 +110,10 @@ private def smulLeftₗ (g : C^∞⟮I, M; ℝ⟯) :
   map_add' u v := BundleTest.ChartWaveFrontSpace.ext (by simp)
   map_smul' a u := BundleTest.ChartWaveFrontSpace.ext (by simp)
 
-/-- **Multiplication by a smooth function** `g` on Hörmander's space `𝓓'_Γ(M)`, a continuous linear
-map for the normal topology: `WF(g T) ⊆ WF(T)`, and in each chart the reading of `g T` is, near
-each point, the reading of `T` multiplied by a smooth function. -/
+/-- *Multiplication by a smooth function* {lean}`g` on Hörmander's space
+$`\mathcal{D}'_{\Gamma}(M)`, a continuous linear map for the normal topology:
+$`\operatorname{WF}(g T) \subseteq \operatorname{WF}(T)`, and in each chart the reading of $`g T`
+is, near each point, the reading of $`T` multiplied by a smooth function. -/
 def smulLeftCLM (g : C^∞⟮I, M; ℝ⟯) : ScalarWaveFrontSpace Γ →L[ℝ] ScalarWaveFrontSpace Γ :=
   ⟨smulLeftₗ g, BundleTest.ChartWaveFrontSpace.continuous_of_forall_exists_restrictCLM
     fun α z hz ↦ by
@@ -129,9 +136,9 @@ theorem toFunctional_smulLeftCLM (g : C^∞⟮I, M; ℝ⟯) (u : ScalarWaveFront
     (smulLeftCLM g u).toFunctional = BundleTest.smulLeftDualCLM g u.toFunctional :=
   (rfl)
 
-/-- **Continuity into `𝓓'_Γ(M)` is local on `M`.** A map `f` into `𝓓'_Γ(M)` is continuous when
-every point of `M` has a smooth function `ρ`, equal to `1` near it, such that `a ↦ ρ f(a)` is
-continuous. -/
+/-- *Continuity into $`\mathcal{D}'_{\Gamma}(M)` is local on {lean}`M`.* A map {lean}`f` into
+$`\mathcal{D}'_{\Gamma}(M)` is continuous when every point of {lean}`M` has a smooth function
+$`\rho`, equal to $`1` near it, such that $`a \mapsto \rho f(a)` is continuous. -/
 theorem continuous_of_forall_continuous_smulLeftCLM {X : Type*} [tX : TopologicalSpace X]
     {f : X → ScalarWaveFrontSpace Γ}
     (h : ∀ x : M, ∃ ρ : C^∞⟮I, M; ℝ⟯, ρ =ᶠ[𝓝 x] 1 ∧ Continuous fun a ↦ smulLeftCLM ρ (f a)) :
@@ -160,9 +167,10 @@ theorem continuous_of_forall_continuous_smulLeftCLM {X : Type*} [tX : Topologica
     Distribution.smulLeftCLMOfContDiffOn_eq_smulLeftCLM contDiff_const,
     Distribution.smulLeftCLM_const, one_smul]
 
-/-- **The normal topology of `𝓓'_Γ(M)` is local on `M`.** If `ρ x` is a smooth function equal to `1`
-near `x`, for every point `x` of `M`, then the normal topology of `𝓓'_Γ(M)` is the coarsest topology
-for which all the multiplications by the `ρ x` are continuous. -/
+/-- *The normal topology of $`\mathcal{D}'_{\Gamma}(M)` is local on {lean}`M`.* If $`\rho x` is a
+smooth function equal to $`1` near $`x`, for every point $`x` of {lean}`M`, then the normal topology
+of $`\mathcal{D}'_{\Gamma}(M)` is the coarsest topology for which all the multiplications by the
+$`\rho x` are continuous. -/
 theorem isInducing_smulLeftCLM {ρ : M → C^∞⟮I, M; ℝ⟯} (hρ : ∀ x, ρ x =ᶠ[𝓝 x] 1) :
     IsInducing fun (u : ScalarWaveFrontSpace Γ) x ↦ smulLeftCLM (ρ x) u := by
   refine ⟨le_antisymm (continuous_iff_le_induced.1
@@ -176,10 +184,11 @@ theorem isInducing_smulLeftCLM {ρ : M → C^∞⟮I, M; ℝ⟯} (hρ : ∀ x, �
       continuous_iff_le_induced.2 (induced_compose (f := Φ) (g := fun p ↦ p x) ▸
         induced_mono (continuous_apply x).le_induced)⟩)
 
-/-- **Continuity into continuous linear maps with values in `𝓓'_Γ(M)` is local on `M`.** A family
-`Φ` of continuous linear maps into `𝓓'_Γ(M)` is continuous, for the topology of uniform convergence
-on bounded sets, as soon as every point of `M` has a smooth function `ρ`, equal to `1` near it, for
-which `a ↦ ρ Φ(a)` is continuous. -/
+/-- *Continuity into continuous linear maps with values in $`\mathcal{D}'_{\Gamma}(M)` is local on
+{lean}`M`.* A family {lean}`Φ` of continuous linear maps into $`\mathcal{D}'_{\Gamma}(M)` is
+continuous, for the topology of uniform convergence on bounded sets, as soon as every point of
+{lean}`M` has a smooth function $`\rho`, equal to $`1` near it, for which $`a \mapsto \rho \Phi(a)`
+is continuous. -/
 theorem continuous_clm_of_forall_continuous_smulLeftCLM {D X : Type*} [AddCommGroup D]
     [Module ℝ D] [TopologicalSpace D] [TopologicalSpace X]
     {Φ : X → D →L[ℝ] ScalarWaveFrontSpace Γ}

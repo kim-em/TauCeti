@@ -8,30 +8,36 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent bundles of open subsets of a normed space
 
-On a normed space, and on an open subset of it, all charts are restrictions of the identity, so
-the tangent-bundle trivializations are the identity; the homothety `v ↦ t • v` of an open set
-star-shaped about `0` has differential `t • id`, and the straight-line contraction
-`(p, t) ↦ a + t • (p - a)` of an open set star-shaped about `a` is a smooth homotopy
-`U × [0, 1] → U` from the constant map at `a` to the identity.
+On a normed space, and on an open subset of it, all charts are restrictions of the identity, so the
+tangent-bundle trivializations are the identity; the homothety $`v \mapsto t \cdot v` of an open set
+star-shaped about $`0` has differential $`t \cdot id`, and the straight-line contraction
+$`(p, t) \mapsto a + t \cdot (p - a)` of an open set star-shaped about $`a` is a smooth homotopy
+$`U \times [0, 1] \to U` from the constant map at $`a` to the identity.
 
 ## Main results
 
-* `TauCeti.Manifold.trivializationAt_opens_model_space_symmL`: the tangent-bundle
+* {forward}`TauCeti.Manifold.trivializationAt_opens_model_space_symmL`: the tangent-bundle
   trivializations of an open subset of a normed space are the identity, and
-  `TauCeti.Manifold.contMDiffAt_section_opens_model_space_iff`: so a field of bilinear maps there
-  is a `C^n` section exactly when it is `C^n` as a map into the bilinear maps on the normed space.
-* `TauCeti.Manifold.trivializationAt_model_space_symmL` and
-  `TauCeti.Manifold.contMDiff_section_model_space_iff`: the same for the whole normed space.
-* `StarConvex.opensHomothety`: the homothety `v ↦ t • v`, `t ∈ [0, 1]`, of an open set that is
-  star-shaped about `0`, with differential `t • id` (`StarConvex.mfderiv_opensHomothety`).
-* `StarConvex.opensContraction`: the straight-line contraction of an open set star-shaped about
-  `a`, with its smoothness (`StarConvex.contMDiff_opensContraction`) and its derivative
-  (`StarConvex.mfderiv_opensContraction_apply`, which sends the time vector to `p - a` by
-  `StarConvex.mfderiv_opensContraction_apply_time`).
+  {forward}`TauCeti.Manifold.contMDiffAt_section_opens_model_space_iff`: so a field of bilinear maps
+  there is a $`C^n` section exactly when it is $`C^n` as a map into the bilinear maps on the normed
+  space.
+* {forward}`TauCeti.Manifold.trivializationAt_model_space_symmL` and
+  {forward}`TauCeti.Manifold.contMDiff_section_model_space_iff`: the same for the whole normed
+  space.
+* {forward}`StarConvex.opensHomothety`: the homothety $`v \mapsto t \cdot v`, $`t \in [0, 1]`, of an
+  open set that is star-shaped about $`0`, with differential $`t \cdot id`
+  ({forward}`StarConvex.mfderiv_opensHomothety`).
+* {forward}`StarConvex.opensContraction`: the straight-line contraction of an open set star-shaped
+  about $`a`, with its smoothness ({forward}`StarConvex.contMDiff_opensContraction`) and its
+  derivative ({forward}`StarConvex.mfderiv_opensContraction_apply`, which sends the time vector to
+  $`p - a` by {forward}`StarConvex.mfderiv_opensContraction_apply_time`).
 -/
 
 public section
@@ -64,7 +70,7 @@ theorem trivializationAt_opens_model_space_symmL (x y : U) (u : E) :
   exact (tangentBundleCore 𝓘(𝕜, E) U).coordChange_self _ _ (mem_achart_source E y) u
 
 /-- On an open subset of a normed space, a field of bilinear maps on the tangent spaces is a
-`C^n` section exactly when it is `C^n` as a map into the bilinear maps on the normed space. -/
+$`C^n` section exactly when it is $`C^n` as a map into the bilinear maps on the normed space. -/
 theorem contMDiffAt_section_opens_model_space_iff {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {n : ℕ∞ω}
     {b : ∀ x : U, TangentSpace 𝓘(𝕜, E) x →L[𝕜] TangentSpace 𝓘(𝕜, E) x →L[𝕜] F} {x₀ : U} :
@@ -88,16 +94,16 @@ theorem contMDiffAt_section_opens_model_space_iff {F : Type*} [NormedAddCommGrou
   rfl
 
 /-- The tangent-bundle trivializations of a normed space are the identity:
-`TangentBundle.symmL_model_space`, applied to a vector. Not a simp lemma: `simp` already rewrites
-its left-hand side by `TangentBundle.symmL_model_space`. -/
+{name}`TangentBundle.symmL_model_space`, applied to a vector. Not a simp lemma: {tactic}`simp`
+already rewrites its left-hand side by {name}`TangentBundle.symmL_model_space`. -/
 theorem trivializationAt_model_space_symmL (x y u : E) :
     (trivializationAt E (TangentSpace 𝓘(𝕜, E)) x).symmL 𝕜 y u = u := by
   rw [TangentBundle.symmL_model_space]
   -- `ContinuousLinearMap.id 𝕜 E u` is `u`, read in `E` and in `TangentSpace 𝓘(𝕜, E) y = E`.
   rfl
 
-/-- On a normed space, a field of bilinear maps on the tangent spaces is a `C^n` section at a
-point exactly when it is `C^n` there as a map into the bilinear maps on the space. -/
+/-- On a normed space, a field of bilinear maps on the tangent spaces is a $`C^n` section at a
+point exactly when it is $`C^n` there as a map into the bilinear maps on the space. -/
 theorem contMDiffAt_section_model_space_iff {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {n : ℕ∞ω}
     {b : ∀ x : E, TangentSpace 𝓘(𝕜, E) x →L[𝕜] TangentSpace 𝓘(𝕜, E) x →L[𝕜] F} {x₀ : E} :
@@ -120,8 +126,8 @@ theorem contMDiffAt_section_model_space_iff {F : Type*} [NormedAddCommGroup F]
   -- Both sides are `b y v w`, read in `E` and in the tangent space `TangentSpace 𝓘(𝕜, E) y = E`.
   rfl
 
-/-- On a normed space, a field of bilinear maps on the tangent spaces is a `C^n` section exactly
-when it is `C^n` as a map into the bilinear maps on the space. -/
+/-- On a normed space, a field of bilinear maps on the tangent spaces is a $`C^n` section exactly
+when it is $`C^n` as a map into the bilinear maps on the space. -/
 theorem contMDiff_section_model_space_iff {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {n : ℕ∞ω}
     {b : ∀ x : E, TangentSpace 𝓘(𝕜, E) x →L[𝕜] TangentSpace 𝓘(𝕜, E) x →L[𝕜] F} :
@@ -142,8 +148,8 @@ namespace StarConvex
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {U : Opens V}
   (hU : StarConvex ℝ 0 (U : Set V))
 
-/-- The homothety `v ↦ t • v` with centre `0` and ratio `t ∈ [0, 1]`, as a self-map of an open set
-that is star-shaped about `0`. -/
+/-- The homothety $`v \mapsto t \cdot v` with centre $`0` and ratio $`t \in [0, 1]`, as a self-map
+of an open set that is star-shaped about $`0`. -/
 def opensHomothety (t : Icc (0 : ℝ) 1) (v : U) : U :=
   ⟨(t : ℝ) • (v : V), starConvex_zero_iff.1 hU v.property t.property.1 t.property.2⟩
 
@@ -152,13 +158,13 @@ theorem coe_opensHomothety (t : Icc (0 : ℝ) 1) (v : U) :
     (hU.opensHomothety t v : V) = (t : ℝ) • (v : V) :=
   (rfl)
 
-/-- The homothety of ratio `0` is the constant map to the origin. -/
+/-- The homothety of ratio $`0` is the constant map to the origin. -/
 @[simp]
 theorem opensHomothety_zero (v : U) :
     hU.opensHomothety 0 v = ⟨0, hU.mem (Set.nonempty_of_mem v.property)⟩ :=
   Subtype.ext ((hU.coe_opensHomothety 0 v).trans (_root_.zero_smul ℝ (v : V)))
 
-/-- The homothety of ratio `1` is the identity. -/
+/-- The homothety of ratio $`1` is the identity. -/
 @[simp]
 theorem opensHomothety_one : hU.opensHomothety 1 = id :=
   funext fun v ↦ Subtype.ext ((hU.coe_opensHomothety 1 v).trans (one_smul ℝ (v : V)))
@@ -171,7 +177,7 @@ theorem contMDiff_opensHomothety {n : ℕ∞ω} (t : Icc (0 : ℝ) 1) :
   rw [h]
   exact (contDiff_const_smul (t : ℝ)).contMDiff.comp contMDiff_subtypeVal
 
-/-- The differential of the homothety of ratio `t` is multiplication by `t`. -/
+/-- The differential of the homothety of ratio {lean}`t` is multiplication by {lean}`t`. -/
 @[simp]
 theorem mfderiv_opensHomothety (t : Icc (0 : ℝ) 1) (v : U) :
     mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) (hU.opensHomothety t) v = (t : ℝ) • ContinuousLinearMap.id ℝ V := by
@@ -201,30 +207,31 @@ namespace StarConvex
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {U : Opens V} {a : V}
   (hU : StarConvex ℝ a (U : Set V))
 
-/-- The **straight-line contraction** `(p, t) ↦ a + t • (p - a)` of an open set `U` star-shaped
-about `a`, a homotopy `U × [0, 1] → U` from the constant map at `a` to the identity. -/
+/-- The *straight-line contraction* $`(p, t) \mapsto a + t \cdot (p - a)` of an open set {lean}`U`
+star-shaped about {lean}`a`, a homotopy $`U \times [0, 1] \to U` from the constant map at {lean}`a`
+to the identity. -/
 def opensContraction (q : U × Icc (0 : ℝ) 1) : U :=
   ⟨a + (q.2 : ℝ) • ((q.1 : V) - a),
     hU.add_smul_sub_mem q.1.property q.2.property.1 q.2.property.2⟩
 
-/-- The straight-line contraction, read in `V`. -/
+/-- The straight-line contraction, read in {lean}`V`. -/
 @[simp]
 theorem coe_opensContraction (q : U × Icc (0 : ℝ) 1) :
     (hU.opensContraction q : V) = a + (q.2 : ℝ) • ((q.1 : V) - a) :=
   (rfl)
 
-/-- The straight-line contraction, read in `V`, is the affine path from `a` to `p` at time `t`,
-in the convention of `AffineMap.lineMap`. -/
+/-- The straight-line contraction, read in {lean}`V`, is the affine path from {lean}`a` to $`p` at
+time $`t`, in the convention of {name}`AffineMap.lineMap`. -/
 theorem coe_opensContraction_eq_lineMap (q : U × Icc (0 : ℝ) 1) :
     (hU.opensContraction q : V) = AffineMap.lineMap a (q.1 : V) (q.2 : ℝ) := by
   rw [coe_opensContraction, AffineMap.lineMap_apply_module', add_comm]
 
-/-- At time `1` the straight-line contraction is the identity. -/
+/-- At time $`1` the straight-line contraction is the identity. -/
 @[simp]
 theorem opensContraction_one (p : U) : hU.opensContraction (p, 1) = p :=
   Subtype.ext (by simp)
 
-/-- At time `0` the straight-line contraction is the constant map at the centre. -/
+/-- At time $`0` the straight-line contraction is the constant map at the centre. -/
 theorem opensContraction_zero (ha : a ∈ U) (p : U) : hU.opensContraction (p, 0) = ⟨a, ha⟩ :=
   Subtype.ext (by simp)
 
@@ -245,9 +252,9 @@ theorem contMDiff_opensContraction {n : WithTop ℕ∞} :
   exact contMDiff_const.add (((contMDiff_subtypeVal_Icc).comp contMDiff_snd).smul
     ((contMDiff_subtypeVal.comp contMDiff_fst).sub contMDiff_const))
 
-/-- **The derivative of the straight-line contraction.** At `(p, t)` it sends a tangent vector
-`(u, w)` of `U × [0, 1]` to `t • u + s • (p - a)`, where `s` is the real number that the
-derivative of the inclusion `[0, 1] → ℝ` assigns to `w`. -/
+/-- *The derivative of the straight-line contraction.* At $`(p, t)` it sends a tangent vector
+$`(u, w)` of $`U \times [0, 1]` to $`t \cdot u + s \cdot (p - a)`, where $`s` is the real number
+that the derivative of the inclusion $`[0, 1] \to \mathbb{R}` assigns to $`w`. -/
 theorem mfderiv_opensContraction_apply (q : U × Icc (0 : ℝ) 1)
     (v : TangentSpace (𝓘(ℝ, V).prod (𝓡∂ 1)) q) :
     mfderiv (𝓘(ℝ, V).prod (𝓡∂ 1)) 𝓘(ℝ, V) hU.opensContraction q v =
@@ -284,8 +291,8 @@ theorem mfderiv_opensContraction_apply (q : U × Icc (0 : ℝ) 1)
   -- product with `V × EuclideanSpace ℝ (Fin 1)`.
   exact congrArg₂ (· + ·) (hspace v.1) (htime v.2)
 
-/-- The derivative of the straight-line contraction sends the unit time vector `∂ₜ = (0, 1)` to
-`p - a`, at every time, including both ends. -/
+/-- The derivative of the straight-line contraction sends the unit time vector
+$`\partial_t = (0, 1)` to $`p - a`, at every time, including both ends. -/
 theorem mfderiv_opensContraction_apply_time (q : U × Icc (0 : ℝ) 1) :
     mfderiv (𝓘(ℝ, V).prod (𝓡∂ 1)) 𝓘(ℝ, V) hU.opensContraction q
       ((0 : V), (1 : TangentSpace (𝓡∂ 1) q.2)) = (q.1 : V) - a := by

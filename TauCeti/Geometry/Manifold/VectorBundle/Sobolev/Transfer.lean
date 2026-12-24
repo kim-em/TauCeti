@@ -12,60 +12,66 @@ public import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Transfer
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Chart.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer of chart data of Sobolev sections between charts
 
-Let `M` be a smooth manifold without boundary modelled on a finite-dimensional real inner product
-space `E`, let `V → M` be a smooth real vector bundle with finite-dimensional model fibre `F`, and
-let `A` be a finite bundle atlas. This file compares the chart data of an element of `W^{k,p}(V)`,
-for `1 ≤ p ≤ ∞`, in two charts.
+Let $`M` be a smooth manifold without boundary modelled on a finite-dimensional real inner product
+space $`E`, let $`V \to M` be a smooth real vector bundle with finite-dimensional model fibre $`F`,
+and let $`A` be a finite bundle atlas. This file compares the chart data of an element of
+$`W^{k,p}(V)`, for $`1 \le p \le \infty`, in two charts.
 
-On an open set `P` of chart-`j` coordinates with compact closure inside the open set
-`A.transferDomain i j`, where chart `i` and both bundle charts are defined, the chart coordinate
-change `(A.chart j).symm ≫ₕ A.chart i` is a change of variables of order `k` in the sense of
-`TauCeti.Wkp.IsChangeOfVariables` as soon as `M` is `C^(max k 1)`, and the coordinate change of
-the bundle is a smooth operator-valued coefficient. The continuous linear map
-`TauCeti.FiniteBundleAtlas.transferL` sends chart-`i` data on an open set `Q` containing the image
-of `P` under the chart coordinate change to chart-`j` data on `P`: it precomposes with the chart
-coordinate change and then multiplies by the coordinate change of the bundle
-(`TauCeti.Wkp.contDiffOnCLMApplyL`). If `P` lies in the overlap of the two chart domains and
-`Q ⊆ A.image i`, the chart-`j` data of an element of `W^{k,p}(V)` restricted to `P` are the
-transfer of its chart-`i` data restricted to `Q`
-(`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`).
+On an open set $`P` of chart-$`j` coordinates with compact closure inside the open set
+{name}`TauCeti.FiniteBundleAtlas.transferDomain` of $`A` at $`i` and $`j`, where chart $`i` and both
+bundle charts are defined, the chart coordinate change the composition of the inverse of chart $`j`
+of $`A` with chart $`i` ({name}`OpenPartialHomeomorph.trans`) is a change of variables of order $`k`
+in the sense of {name}`TauCeti.Wkp.IsChangeOfVariables` as soon as $`M` is $`C^{\max k 1}`, and the
+coordinate change of the bundle is a smooth operator-valued coefficient. The continuous linear map
+{forward}`TauCeti.FiniteBundleAtlas.transferL` sends chart-$`i` data on an open set $`Q` containing
+the image of $`P` under the chart coordinate change to chart-$`j` data on $`P`: it precomposes with
+the chart coordinate change and then multiplies by the coordinate change of the bundle
+({name}`TauCeti.Wkp.contDiffOnCLMApplyL`). If $`P` lies in the overlap of the two chart domains and
+$`Q` lies in the image of chart $`i` ({name}`TauCeti.FiniteBundleAtlas.image`), the chart-$`j` data
+of an element of $`W^{k,p}(V)` restricted to $`P` are the transfer of its chart-$`i` data
+restricted to $`Q` ({forward}`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`).
 
-For order-one weak derivatives, `TauCeti.FiniteBundleAtlas.chartDerivL_ae_overlap` gives the
-chain and operator Leibniz formula under only the original `C¹` manifold and vector-bundle
-structure, for arbitrary finite-dimensional real inner-product models and `1 ≤ p ≤ ∞`.
+For order-one weak derivatives, {forward}`TauCeti.FiniteBundleAtlas.chartDerivL_ae_overlap` gives
+the chain and operator Leibniz formula under only the original $`C^1` manifold and vector-bundle
+structure, for arbitrary finite-dimensional real inner-product models and $`1 \le p \le \infty`.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.transferL`: the transfer of chart-`i` data to chart-`j` data.
+* {forward}`TauCeti.FiniteBundleAtlas.transferL`: the transfer of chart-$`i` data to chart-$`j`
+  data.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.chartDerivL_ae_overlap`: native weak chart derivatives obey the
-  chain and Leibniz rules on overlaps for arbitrary real finite-dimensional model spaces.
+* {forward}`TauCeti.FiniteBundleAtlas.chartDerivL_ae_overlap`: native weak chart derivatives obey
+  the chain and Leibniz rules on overlaps for arbitrary real finite-dimensional model spaces.
 
-* `TauCeti.FiniteBundleAtlas.value_transferL_ae_of_coord`: transfer preserves the readings of
-  an actual section, without requiring global Sobolev membership.
+* {forward}`TauCeti.FiniteBundleAtlas.value_transferL_ae_of_coord`: transfer preserves the readings
+  of an actual section, without requiring global Sobolev membership.
 
-* `TauCeti.Wkp.IsChangeOfVariables.exists_symm_trans_of_mem_maximalAtlas`: transitions between
-  charts of the maximal atlas are changes of variables on relatively compact subsets of their
-  sources.
-* `TauCeti.FiniteBundleAtlas.exists_isChangeOfVariables_chart_symm_trans`: chart coordinate
+* {forward}`TauCeti.Wkp.IsChangeOfVariables.exists_symm_trans_of_mem_maximalAtlas`: transitions
+  between charts of the maximal atlas are changes of variables on relatively compact subsets of
+  their sources.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_isChangeOfVariables_chart_symm_trans`: chart coordinate
   changes are changes of variables of every order on relatively compact subsets of the transfer
   domain.
-* `TauCeti.FiniteBundleAtlas.ae_comp_chart_symm_trans`: almost-everywhere statements pull back
-  along chart coordinate changes.
-* `TauCeti.FiniteBundleAtlas.value_transferL_ae`, `TauCeti.FiniteBundleAtlas.eq_transferL_iff`:
-  the components of a transfer are those of the bundle coordinate change applied to the
-  precomposed input values, and this characterizes the transfer.
-* `TauCeti.FiniteBundleAtlas.value_transferL_ae_congr`: the values of a transfer only depend on
-  the values of the input, whatever the order and the exponent.
-* `TauCeti.FiniteBundleAtlas.lowerOrder_transferL`: transfer commutes with forgetting the highest
-  weak derivative.
-* `TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`: chart data of a Sobolev section are
+* {forward}`TauCeti.FiniteBundleAtlas.ae_comp_chart_symm_trans`: almost-everywhere statements pull
+  back along chart coordinate changes.
+* {forward}`TauCeti.FiniteBundleAtlas.value_transferL_ae`,
+  {forward}`TauCeti.FiniteBundleAtlas.eq_transferL_iff`: the components of a transfer are those of
+  the bundle coordinate change applied to the precomposed input values, and this characterizes the
+  transfer.
+* {forward}`TauCeti.FiniteBundleAtlas.value_transferL_ae_congr`: the values of a transfer only
+  depend on the values of the input, whatever the order and the exponent.
+* {forward}`TauCeti.FiniteBundleAtlas.lowerOrder_transferL`: transfer commutes with forgetting the
+  highest weak derivative.
+* {forward}`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`: chart data of a Sobolev section are
   transferred between charts.
 -/
 
@@ -96,8 +102,9 @@ variable (A : FiniteBundleAtlas E M F V) (μ : Measure E) [μ.IsAddHaarMeasure] 
 variable [FiniteDimensional ℝ F]
 
 variable [IsManifold 𝓘(ℝ, E) 1 M] [ContMDiffVectorBundle 1 F V 𝓘(ℝ, E)] in
-/-- On the overlap of charts `i` and `i'`, the weak derivative of the chart data in chart `i'` of an
-order-one Sobolev section is that of `y ↦ g y (uᵢ (τ y))`, by the weak chain and Leibniz rules. -/
+/-- On the overlap of charts {lean}`i` and {lean}`i'`, the weak derivative of the chart data in
+chart {lean}`i'` of an order-one Sobolev section is that of $`y \mapsto g(y)(u_i(\tau(y)))`, by the
+weak chain and Leibniz rules. -/
 theorem FiniteBundleAtlas.chartDerivL_ae_overlap (w : A.sectionChartData.sobolevSections μ p 1)
     (i i' : Fin A.n) :
     ∀ᵐ y ∂μ.restrict (A.overlap i i'),
@@ -144,10 +151,11 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {M : Type
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] (A : FiniteBundleAtlas E M F V)
 
-/-- **Transitions of the maximal atlas are changes of variables.** For two charts `e` and `e'` of
-the `C^n` maximal atlas of `M`, with `k ≤ n` and `1 ≤ n`, on an open set `P` with compact closure
-inside the source of the transition `e.symm ≫ₕ e'`, that transition is a change of variables of
-order `k` from `P` into any open set containing its image. -/
+/-- *Transitions of the maximal atlas are changes of variables.* For two charts {lean}`e` and
+{lean}`e'` of the $`C^n` maximal atlas of {lean}`M`, with $`k \le n` and $`1 \le n`, on an open set
+{lean}`P` with compact closure inside the source of the transition {lean}`e.symm ≫ₕ e'`, that
+transition is a change of variables of order {lean}`k` from {lean}`P` into any open set containing
+its image. -/
 theorem Wkp.IsChangeOfVariables.exists_symm_trans_of_mem_maximalAtlas {n : WithTop ℕ∞} {k : ℕ}
     (hk : k ≤ n) (hn : 1 ≤ n) {e e' : OpenPartialHomeomorph M E}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M)
@@ -162,9 +170,10 @@ theorem Wkp.IsChangeOfVariables.exists_symm_trans_of_mem_maximalAtlas {n : WithT
 
 namespace FiniteBundleAtlas
 
-/-- **Chart coordinate changes are changes of variables.** On a `C^(max k 1)` manifold, on an open
-set `P` with compact closure inside the transfer domain, the coordinate change from chart `j` to
-chart `i` is a change of variables of order `k` from `P` into any open set containing its image. -/
+/-- *Chart coordinate changes are changes of variables.* On a $`C^{\max k 1}` manifold, on an open
+set {lean}`P` with compact closure inside the transfer domain, the coordinate change from chart
+{lean}`j` to chart {lean}`i` is a change of variables of order {lean}`k` from {lean}`P` into any
+open set containing its image. -/
 theorem exists_isChangeOfVariables_chart_symm_trans (k : ℕ)
     [IsManifold 𝓘(ℝ, E) (max k 1 : ℕ) M]
     {i j : Fin A.n} {P Q : Opens E}
@@ -177,10 +186,11 @@ theorem exists_isChangeOfVariables_chart_symm_trans (k : ℕ)
     (IsManifold.chart_mem_maximalAtlas (A.center i))
     hPc (hPD.trans (transferDomain_subset_source A i j)) hPQ
 
-/-- **Almost-everywhere statements pull back along chart coordinate changes.** On a `C^1`
-manifold, on an open set `P` with compact closure inside the transfer domain, a property holding
-almost everywhere on an open set `Q` containing the image of `P` under the coordinate change
-`(A.chart j).symm ≫ₕ A.chart i` holds almost everywhere on `P` after composing with it. -/
+/-- *Almost-everywhere statements pull back along chart coordinate changes.* On a $`C^1` manifold,
+on an open set {lean}`P` with compact closure inside the transfer domain, a property holding almost
+everywhere on an open set {lean}`Q` containing the image of {lean}`P` under the coordinate change
+{lean}`(A.chart j).symm ≫ₕ A.chart i` holds almost everywhere on {lean}`P` after composing with it.
+-/
 theorem ae_comp_chart_symm_trans [IsManifold 𝓘(ℝ, E) 1 M] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
     {i j : Fin A.n} {P Q : Opens E}
@@ -213,13 +223,14 @@ variable (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)
 
 namespace FiniteBundleAtlas
 
-/-- **Transfer of chart data.** For `1 ≤ p ≤ ∞`, an open set `P` of chart-`j` coordinates with
-compact closure in the transfer domain, and an open set `Q` containing the image of `P` under the
-chart coordinate change `(A.chart j).symm ≫ₕ A.chart i`, the continuous linear map sending
-chart-`i` components `u` on `Q` to the chart-`j` components on `P` of
-`y ↦ g y (u (A.chart i ((A.chart j).symm y)))`, where `g` is the coordinate change from bundle
-chart `i` to bundle chart `j`. The chart data of a
-Sobolev section are related by this map (`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`). -/
+/-- *Transfer of chart data.* For $`1 \le p \le \infty`, an open set {lean}`P` of chart-{lean}`j`
+coordinates with compact closure in the transfer domain, and an open set {lean}`Q` containing the
+image of {lean}`P` under the chart coordinate change {lean}`(A.chart j).symm ≫ₕ A.chart i`, the
+continuous linear map sending chart-{lean}`i` components $`u` on {lean}`Q` to the chart-{lean}`j`
+components on {lean}`P` of
+$`y \mapsto g(y)(u(\operatorname{chart}_i(\operatorname{chart}_j^{-1}(y))))`, where $`g` is the
+coordinate change from bundle chart {lean}`i` to bundle chart {lean}`j`. The chart data of a Sobolev
+section are related by this map ({forward}`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`). -/
 def transferL (i j : Fin A.n) {P Q : Opens E}
     (hPc : IsCompact (closure (P : Set E))) (hPD : closure (P : Set E) ⊆ A.transferDomain i j)
     (hPQ : MapsTo ((A.chart j).symm ≫ₕ A.chart i) P Q) :
@@ -229,9 +240,10 @@ def transferL (i j : Fin A.n) {P Q : Opens E}
     (ContinuousLinearMap.piMap fun _ ↦ Wkp.compL
       (A.exists_isChangeOfVariables_chart_symm_trans k hPc hPD hPQ).choose_spec.choose_spec)
 
-/-- The chart-`j` components of a transfer are, almost everywhere on `P`, the components of the
-coordinate change from bundle chart `i` to bundle chart `j` applied to the vector whose components
-are the values of the input at the image of the point under the chart coordinate change. -/
+/-- The chart-{lean}`j` components of a transfer are, almost everywhere on {lean}`P`, the components
+of the coordinate change from bundle chart {lean}`i` to bundle chart {lean}`j` applied to the vector
+whose components are the values of the input at the image of the point under the chart coordinate
+change. -/
 theorem value_transferL_ae (i j : Fin A.n) {P Q : Opens E}
     (hPc : IsCompact (closure (P : Set E))) (hPD : closure (P : Set E) ⊆ A.transferDomain i j)
     (hPQ : MapsTo ((A.chart j).symm ≫ₕ A.chart i) P Q) (u : Fin (finrank ℝ F) → Wkp μ Q p k)
@@ -274,9 +286,9 @@ theorem value_transferL_ae_of_coord {i j : Fin A.n} {P Q : Opens E}
       (A.chart j).left_inv (A.dom_subset_chart_source j hx.2)]
   rw [A.coord_eq_coordChange s (hP hyP), htr]
 
-/-- A transfer is characterized by its components: `v` is the transfer of `u` exactly when the
-components of `v` are, almost everywhere on `P`, those described in
-`TauCeti.FiniteBundleAtlas.value_transferL_ae`. -/
+/-- A transfer is characterized by its components: {lean}`v` is the transfer of {lean}`u` exactly
+when the components of {lean}`v` are, almost everywhere on {lean}`P`, those described in
+{name}`TauCeti.FiniteBundleAtlas.value_transferL_ae`. -/
 theorem eq_transferL_iff (i j : Fin A.n) {P Q : Opens E}
     (hPc : IsCompact (closure (P : Set E))) (hPD : closure (P : Set E) ⊆ A.transferDomain i j)
     (hPQ : MapsTo ((A.chart j).symm ≫ₕ A.chart i) P Q) (u : Fin (finrank ℝ F) → Wkp μ Q p k)
@@ -290,8 +302,8 @@ theorem eq_transferL_iff (i j : Fin A.n) {P Q : Opens E}
   exact Wkp.ext k (Lp.ext ((hv m).trans (A.value_transferL_ae μ p k i j hPc hPD hPQ u m).symm))
 
 variable {μ k} in
-/-- The values of the transfer of a family of Sobolev functions on `Q` only depend on the values of
-the family almost everywhere on `Q`, whatever the order and the exponent. -/
+/-- The values of the transfer of a family of Sobolev functions on {lean}`Q` only depend on the
+values of the family almost everywhere on {lean}`Q`, whatever the order and the exponent. -/
 theorem value_transferL_ae_congr {i j : Fin A.n} {P Q : Opens E}
     (hPc : IsCompact (closure (P : Set E))) (hPD : closure (P : Set E) ⊆ A.transferDomain i j)
     (hPQ : MapsTo ((A.chart j).symm ≫ₕ A.chart i) P Q) {q r : ℝ≥0∞} [Fact (1 ≤ q)] [Fact (1 ≤ r)]
@@ -320,11 +332,13 @@ theorem lowerOrder_transferL (i j : Fin A.n) {P Q : Opens E}
   simp only [← Wkp.value_succ]
   exact A.value_transferL_ae μ p (k + 1) i j hPc hPD hPQ u m
 
-/-- **Chart data of Sobolev sections are transferred between charts.** Let `1 ≤ p ≤ ∞`. If `P`
-lies in the overlap of the domains of charts `i` and `j` (read in chart `j`) and has compact
-closure in the transfer domain, and `Q ⊆ A.image i` contains the image of `P` under the chart
-coordinate change `(A.chart j).symm ≫ₕ A.chart i`, then the chart-`j` components of an element of
-`W^{k,p}(V)` restricted to `P` are the transfer of its chart-`i` components restricted to `Q`. -/
+/-- *Chart data of Sobolev sections are transferred between charts.* Let $`1 \le p \le \infty`. If
+{lean}`P` lies in the overlap of the domains of charts {lean}`i` and {lean}`j` (read in chart
+{lean}`j`) and has compact closure in the transfer domain, and
+{lean}`(Q : Set E) ⊆ (A.image i : Set E)` contains the image of {lean}`P` under the chart coordinate
+change {lean}`(A.chart j).symm ≫ₕ A.chart i`, then the chart-{lean}`j` components of an element of
+$`W^{k,p}(V)` restricted to {lean}`P` are the transfer of its chart-{lean}`i` components restricted
+to {lean}`Q`. -/
 theorem restrictL_eq_transferL {w : A.sectionChartData.SobolevData μ p k}
     (hw : w ∈ A.sectionChartData.sobolevSections μ p k) {i j : Fin A.n} {P Q : Opens E}
     (hP : (P : Set E) ⊆ A.overlap i j) (hPc : IsCompact (closure (P : Set E)))

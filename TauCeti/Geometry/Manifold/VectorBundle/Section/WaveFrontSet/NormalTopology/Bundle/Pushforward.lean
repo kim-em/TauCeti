@@ -8,64 +8,75 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward.Contraction
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology.Bundle.Density
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology.ProperPushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the pushforward of bundle-valued distribution densities in the normal topology
 
-Let `f : X → Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
-inner product spaces, and let `V → Y` be a smooth real vector bundle of finite rank. A functional
-`T` on the tests of the pullback bundle `f*V` over `X` is pushed forward to a functional on the
-tests of `V`, as `f_* (χ T) : s ↦ T (χ f^*s)` with a compactly supported smooth cutoff `χ`
-(`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`), and, when `f` is proper on the support of
-`T`, as `TauCeti.BundleTest.Pullback.pushforward`. For `V = B*` these push the distribution
-densities on `X` with values in `f*B` forward to distribution densities on `Y` with values in `B`.
-If the wave front set of `T` lies in a cone `Γ`, that of `f_* (χ T)` lies in the fixed cone
-`f_* (Γ, supp χ)` (`ContMDiffMap.covectorPushforward`), and that of `f_* T`, for `T` supported in a
-set `C` on which `f` is proper, lies in `f_* (Γ, C)`. This file proves that both pushforwards are
+Let $`f : X \to Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
+inner product spaces, and let $`V \to Y` be a smooth real vector bundle of finite rank. A functional
+$`T` on the tests of the pullback bundle $`f\cdot V` over $`X` is pushed forward to a functional on
+the tests of $`V`, as $`f_*(\chi T) : s \mapsto T(\chi f^*s)` with a compactly supported smooth
+cutoff $`\chi` ({name}`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`), and, when $`f` is proper
+on the support of $`T`, as {name}`TauCeti.BundleTest.Pullback.pushforward`. For $`V = B^*` these
+push the distribution densities on $`X` with values in $`f\cdot B` forward to distribution densities
+on $`Y` with values in $`B`. If the wave front set of $`T` lies in a cone $`\Gamma`, that of
+$`f_*(\chi T)` lies in the fixed cone $`f_*(\Gamma, \operatorname{supp} \chi)`
+({name}`ContMDiffMap.covectorPushforward`), and that of $`f_* T`, for $`T` supported in a set $`C`
+on which $`f` is proper, lies in $`f_*(\Gamma, C)`. This file proves that both pushforwards are
 continuous for the normal topologies of Hörmander's spaces of bundle-valued distribution densities
-(`TauCeti.BundleTest.BundleDensityWaveFrontSpace`):
+({name}`TauCeti.BundleTest.BundleDensityWaveFrontSpace`):
 
-`f_* (χ ·) : 𝓓'_Γ(X; f*V) →L[ℝ] 𝓓'_{f_* (Γ, supp χ)}(Y; V)`
+$`f_*(\chi \, \cdot)`, a continuous $`\mathbb{R}`-linear map from $`\mathcal{D}'_\Gamma(X; f^*V)` to
+$`\mathcal{D}'_{f_*(\Gamma, \operatorname{supp} \chi)}(Y; V)`
 
-(`TauCeti.BundleTest.BundleDensityWaveFrontSpace.cutoffPushforwardCLM`) and
+({forward}`TauCeti.BundleTest.BundleDensityWaveFrontSpace.cutoffPushforwardCLM`) and
 
-`f_* : {u ∈ 𝓓'_Γ(X; f*V) | supp u ⊆ C} →L[ℝ] 𝓓'_{f_* (Γ, C)}(Y; V)`
+$`f_*`, a continuous $`\mathbb{R}`-linear map from
+$`\{u \in \mathcal{D}'_\Gamma(X; f^*V) \mid \operatorname{supp} u \subseteq C\}` to
+$`\mathcal{D}'_{f_*(\Gamma, C)}(Y; V)`
 
-(`TauCeti.BundleTest.BundleDensityWaveFrontSpace.pushforwardCLM`), where `𝓓'_Γ(X; f*V)` denotes the
-functionals on the tests of `f*V` with wave front set in `Γ`. The target cones are fixed in
-advance; they do not vary with the distribution density. These are the bundle versions of the
-scalar statements `TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM` and
-`TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM` (Brouder, Dang and Hélein, §6, on open
-subsets of Euclidean spaces).
+({forward}`TauCeti.BundleTest.BundleDensityWaveFrontSpace.pushforwardCLM`), where
+$`\mathcal{D}'_\Gamma(X; f^*V)` denotes the functionals on the tests of $`f\cdot V` with wave front
+set in $`\Gamma`. The target cones are fixed in advance; they do not vary with the distribution
+density. These are the bundle versions of the scalar statements
+{name}`TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM` and
+{name}`TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM` (Brouder, Dang and Hélein, §6, on
+open subsets of Euclidean spaces).
 
 ## The argument
 
-The topology of the target is defined by the contractions `⟨S, s⟩ : φ ↦ S (φ s)` with the smooth
-sections `s` of `V`. The pushforward commutes with contraction: pulling back the test `φ s` along
-`f` gives `(φ ∘ f) f^*s`, so
+The topology of the target is defined by the contractions
+$`\langle S, s \rangle : \varphi \mapsto S(\varphi s)` with the smooth sections $`s` of $`V`. The
+pushforward commutes with contraction: pulling back the test $`\varphi s` along $`f` gives
+$`(\varphi \circ f) f^*s`, so
 
-`⟨f_* (χ T), s⟩ = f_* (χ ⟨T, f^*s⟩)` and `⟨f_* T, s⟩ = f_* ⟨T, f^*s⟩`
+$`\langle f_*(\chi T), s \rangle = f_*(\chi \langle T, f^*s \rangle)` and
+$`\langle f_* T, s \rangle = f_* \langle T, f^*s \rangle`
 
-(`TauCeti.BundleTest.Pullback.smulSectionDualCLM_cutoffPushforwardCLM`,
-`TauCeti.BundleTest.Pullback.smulSectionDualCLM_pushforward`, in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward.Contraction`),
-where the right-hand sides are the scalar pushforwards of the contraction of `T` with the
-pulled-back section `f^*s` of `f*V`. The contraction is continuous on `𝓓'_Γ(X; f*V)` by
-definition of its topology, it does not enlarge supports, and the scalar pushforwards are
-continuous. So every contraction of the pushforward is continuous, which is continuity into
-`𝓓'_{f_* (Γ, ·)}(Y; V)`.
+({name}`TauCeti.BundleTest.Pullback.smulSectionDualCLM_cutoffPushforwardCLM`,
+{name}`TauCeti.BundleTest.Pullback.smulSectionDualCLM_pushforward`, in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward.Contraction`),
+where the right-hand sides are the scalar pushforwards of the contraction of $`T` with the
+pulled-back section $`f^*s` of $`f\cdot V`. The contraction is continuous on
+$`\mathcal{D}'_\Gamma(X; f^*V)` by definition of its topology, it does not enlarge supports, and the
+scalar pushforwards are continuous. So every contraction of the pushforward is continuous, which is
+continuity into $`\mathcal{D}'_{f_*(\Gamma, \cdot)}(Y; V)`.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.BundleDensityWaveFrontSpace.cutoffPushforwardCLM`: the pushforward with a
-  cutoff, `𝓓'_Γ(X; f*V) →L[ℝ] 𝓓'_{f_* (Γ, supp χ)}(Y; V)`.
-* `TauCeti.BundleTest.BundleDensityWaveFrontSpace.pushforwardCLM`: the pushforward along a map
-  proper on a fixed support `C`, from the members of `𝓓'_Γ(X; f*V)` supported in `C` to
-  `𝓓'_{f_* (Γ, C)}(Y; V)`.
+* {forward}`TauCeti.BundleTest.BundleDensityWaveFrontSpace.cutoffPushforwardCLM`: the pushforward
+  with a cutoff, a continuous $`\mathbb{R}`-linear map from $`\mathcal{D}'_\Gamma(X; f^*V)` to
+  $`\mathcal{D}'_{f_*(\Gamma, \operatorname{supp} \chi)}(Y; V)`.
+* {forward}`TauCeti.BundleTest.BundleDensityWaveFrontSpace.pushforwardCLM`: the pushforward along a
+  map proper on a fixed support $`C`, from the members of $`\mathcal{D}'_\Gamma(X; f^*V)` supported
+  in $`C` to $`\mathcal{D}'_{f_*(\Gamma, C)}(Y; V)`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.13 (the wave front set of a pushforward) and §8.2 (the wave front set
   on a manifold and for vector bundles).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -104,14 +115,16 @@ variable [LindelofSpace X] [LindelofSpace Y] {Γ : Set (CotangentBundle I X)}
   (hΓ0 : ∀ p ∈ Γ, p.snd ≠ 0)
 
 include hΓ hcone hΓ0 in
-/-- **Continuity of the pushforward of bundle-valued densities in the normal topology.** Let `χ` be
-a compactly supported smooth function on `X` and `Γ` a cone of nonzero covectors of `X`, closed in
-the complement of the zero section. Then the pushforward `T ↦ f_* (χ T)`
-(`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`) is a continuous linear map from the functionals
-on the tests of `f*V` with wave front set in `Γ` to the functionals on the tests of `V` with wave
-front set in `f_* (Γ, supp χ)`, for the normal topologies, where `f_* (Γ, supp χ)` is the fixed cone
-`ContMDiffMap.covectorPushforward`, which contains the wave front set of every such pushforward by
-Hörmander's bound (Hörmander, Theorem 8.2.13). -/
+/-- *Continuity of the pushforward of bundle-valued densities in the normal topology.* Let {lean}`χ`
+be a compactly supported smooth function on {lean}`X` and {lean}`Γ` a cone of nonzero covectors of
+{lean}`X`, closed in the complement of the zero section. Then the pushforward
+$`T \mapsto f_*(\chi T)` ({name}`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`) is a continuous
+linear map from the functionals on the tests of $`f\cdot V` with wave front set in {lean}`Γ` to the
+functionals on the tests of {lean}`V` with wave front set in
+$`f_*(\Gamma, \operatorname{supp} \chi)`, for the normal topologies, where
+$`f_*(\Gamma, \operatorname{supp} \chi)` is the fixed cone {name}`ContMDiffMap.covectorPushforward`,
+which contains the wave front set of every such pushforward by Hörmander's bound (Hörmander, Theorem
+8.2.13). -/
 def cutoffPushforwardCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯) :
     BundleDensityWaveFrontSpace F ((ContinuousMap.ofClass f) *ᵖ V) Γ →L[ℝ]
       BundleDensityWaveFrontSpace F V (f.covectorPushforward (tsupport χ) Γ) :=
@@ -133,8 +146,8 @@ def cutoffPushforwardCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ
 include hΓ hcone hΓ0 in
 -- Not `@[simp]`: `ContinuousMap.coe_ofClass` rewrites the pullback bundle `ofClass f *ᵖ V` in
 -- the type of the left-hand side, so tagging this theorem is a `simpNF` violation.
-/-- The pushforward `TauCeti.BundleTest.BundleDensityWaveFrontSpace.cutoffPushforwardCLM` is
-`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`. -/
+/-- The pushforward {name}`TauCeti.BundleTest.BundleDensityWaveFrontSpace.cutoffPushforwardCLM` is
+{name}`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`. -/
 theorem toFunctional_cutoffPushforwardCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) (u : BundleDensityWaveFrontSpace F ((ContinuousMap.ofClass f) *ᵖ V) Γ) :
     (cutoffPushforwardCLM hΓ hcone hΓ0 χ hχ f u).toFunctional =
@@ -143,8 +156,9 @@ theorem toFunctional_cutoffPushforwardCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : Has
 
 variable {C : Set X}
 
-/-- The contraction with the pulled-back section `f^*s` sends the members of `𝓓'_Γ(X; f*V)`
-supported in `C` to scalar distribution densities supported in `C`. -/
+/-- The contraction with the pulled-back section $`f^*s` sends the members of
+$`\mathcal{D}'_\Gamma(X; f^*V)` supported in {lean}`C` to scalar distribution densities supported in
+{lean}`C`. -/
 private def contractSupportedInCLM (f : C^∞⟮I, X; J, Y⟯) (s : Cₛ^∞⟮J; F, V⟯) :
     supportedIn F ((ContinuousMap.ofClass f) *ᵖ V) Γ C →L[ℝ]
       ChartWaveFrontSpace.supportedIn (densityChartReadings I) Γ C :=
@@ -155,16 +169,17 @@ private def contractSupportedInCLM (f : C^∞⟮I, X; J, Y⟯) (s : Cₛ^∞⟮J
         (dsupport_smulSectionDualCLM_subset _ _).trans (mem_supportedIn.1 u.property)
 
 include hΓ hcone hΓ0 in
-/-- **Continuity of the pushforward of bundle-valued densities along a map proper on a fixed
-support.** Let `f` be proper on `C`: the part `C ∩ f⁻¹(K)` of `C` over every compact `K ⊆ Y` is
-compact. Let `Γ` be a cone of nonzero covectors of `X`, closed in the complement of the zero
-section, whose base points lie in `C`. Then the pushforward `T ↦ f_* T`
-(`TauCeti.BundleTest.Pullback.pushforward`) is a continuous linear map from the functionals on the
-tests of `f*V` with wave front set in `Γ` and supported in `C` to the functionals on the tests of
-`V` with wave front set in `f_* (Γ, C)`, for the normal topologies, where `f_* (Γ, C)` is the fixed
-cone `ContMDiffMap.covectorPushforward` of the covectors `(f x, η)`, `x ∈ C`, with
-`(x, η ∘ D f(x)) ∈ Γ`, or `η ≠ 0` and `η ∘ D f(x) = 0`, which contains the wave front set of every
-such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). -/
+/-- *Continuity of the pushforward of bundle-valued densities along a map proper on a fixed
+support.* Let {lean}`f` be proper on {lean}`C`: the part $`C \cap f^{-1}(K)` of {lean}`C` over every
+compact $`K \subseteq Y` is compact. Let {lean}`Γ` be a cone of nonzero covectors of {lean}`X`,
+closed in the complement of the zero section, whose base points lie in {lean}`C`. Then the
+pushforward $`T \mapsto f_* T` ({name}`TauCeti.BundleTest.Pullback.pushforward`) is a continuous
+linear map from the functionals on the tests of $`f\cdot V` with wave front set in {lean}`Γ` and
+supported in {lean}`C` to the functionals on the tests of {lean}`V` with wave front set in
+$`f_*(\Gamma, C)`, for the normal topologies, where $`f_*(\Gamma, C)` is the fixed cone
+{name}`ContMDiffMap.covectorPushforward` of the covectors $`(f x, \eta)`, $`x \in C`, with
+$`(x, \eta \circ D f(x)) \in \Gamma`, or $`\eta \ne 0` and $`\eta \circ D f(x) = 0`, which contains
+the wave front set of every such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). -/
 def pushforwardCLM (f : C^∞⟮I, X; J, Y⟯)
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K)) (hΓC : ∀ p ∈ Γ, p.proj ∈ C) :
     supportedIn F ((ContinuousMap.ofClass f) *ᵖ V) Γ C →L[ℝ]
@@ -197,8 +212,8 @@ def pushforwardCLM (f : C^∞⟮I, X; J, Y⟯)
 include hΓ hcone hΓ0 in
 -- Not `@[simp]`: `ContinuousMap.coe_ofClass` rewrites the pullback bundle `ofClass f *ᵖ V` in
 -- the type of the left-hand side, so tagging this theorem is a `simpNF` violation.
-/-- The pushforward `TauCeti.BundleTest.BundleDensityWaveFrontSpace.pushforwardCLM` is
-`TauCeti.BundleTest.Pullback.pushforward`. -/
+/-- The pushforward {name}`TauCeti.BundleTest.BundleDensityWaveFrontSpace.pushforwardCLM` is
+{name}`TauCeti.BundleTest.Pullback.pushforward`. -/
 theorem toFunctional_pushforwardCLM (f : C^∞⟮I, X; J, Y⟯)
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K)) (hΓC : ∀ p ∈ Γ, p.proj ∈ C)
     (u : supportedIn F ((ContinuousMap.ofClass f) *ᵖ V) Γ C) :

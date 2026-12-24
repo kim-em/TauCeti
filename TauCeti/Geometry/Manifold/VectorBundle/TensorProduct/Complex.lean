@@ -9,49 +9,53 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth complex tensor products over a real base
 
-Let `E₁` and `E₂` be finite-rank complex vector bundles over a real manifold `B` whose underlying
-real bundles are `C^n`. Their complex tensor product `x ↦ E₁ x ⊗[ℂ] E₂ x`, with its real structure
-obtained by restricting scalars, is a `C^n` vector bundle in its usual tensor-product atlas
-(`ContMDiffVectorBundle.tensorProduct_restrictScalars`), and the pointwise pure tensor of two `C^n`
-sections is a `C^n` section of it (`ContMDiffWithinAt.tmul_section_complex` and its variants).
+Let $`E_1` and $`E_2` be finite-rank complex vector bundles over a real manifold $`B` whose
+underlying real bundles are $`C^n`. Their complex tensor product
+$`x \mapsto E_1 x \otimes_{\mathbb{C}} E_2 x`, with its real structure obtained by restricting
+scalars, is a $`C^n` vector bundle in its usual tensor-product atlas
+({forward}`ContMDiffVectorBundle.tensorProduct_restrictScalars`), and the pointwise pure tensor of
+two $`C^n` sections is a $`C^n` section of it ({forward}`ContMDiffWithinAt.tmul_section_complex` and
+its variants).
 
-The `C^n` tensor-product bundle `ContMDiffVectorBundle.tensorProduct` requires the fibres to be
-vector spaces over the field of the base model, so over a real base it only covers real tensor
+The $`C^n` tensor-product bundle {name}`ContMDiffVectorBundle.tensorProduct` requires the fibres to
+be vector spaces over the field of the base model, so over a real base it only covers real tensor
 products. A complex vector bundle over a real manifold, such as a Hermitian bundle on which a
-complex elliptic operator acts, is instead read as a real `C^n` bundle whose fibres also carry a
+complex elliptic operator acts, is instead read as a real $`C^n` bundle whose fibres also carry a
 complex structure with complex-linear transitions, as for the complex Hom bundle
-(`ContMDiffVectorBundle.continuousLinearMap_restrictScalars`). This file supplies the tensor
-products of such bundles.
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Hom.Complex")}`ContMDiffVectorBundle.continuousLinearMap_restrictScalars`).
+This file supplies the tensor products of such bundles.
 
-The complex coordinate changes of such a bundle are `C^n` as maps into the complex-linear
-operators of the model fibre (`contMDiffOn_coordChangeL_complex`). The coordinate changes of
-the tensor product are the projective tensor products of these
-(`Bundle.Pretrivialization.tensorProductCoordChange`), a bounded complex-bilinear and hence real
-analytic operation on pairs of operators
-(`ContinuousLinearMap.bilinearRestrictScalars`), so they are `C^n` as well
-(`TauCeti.contMDiffOn_tensorProductCoordChange_complex`). Pure tensors of sections are read
-in the same way in the tensor-product charts, so their regularity needs no real structure on the
-two bundles.
+The complex coordinate changes of such a bundle are $`C^n` as maps into the complex-linear operators
+of the model fibre ({name}`contMDiffOn_coordChangeL_complex`). The coordinate changes of the tensor
+product are the projective tensor products of these
+({name}`Bundle.Pretrivialization.tensorProductCoordChange`), a bounded complex-bilinear and hence
+real analytic operation on pairs of operators ({name}`ContinuousLinearMap.bilinearRestrictScalars`),
+so they are $`C^n` as well ({forward}`TauCeti.contMDiffOn_tensorProductCoordChange_complex`). Pure
+tensors of sections are read in the same way in the tensor-product charts, so their regularity needs
+no real structure on the two bundles.
 
 ## Main results
 
-* `TauCeti.contMDiffOn_tensorProductCoordChange_complex`: the complex tensor-product coordinate
-  changes of two `C^n` complex bundles over a real base are `C^n`.
-* `ContMDiffVectorBundle.tensorProduct_restrictScalars`: the complex tensor product of two `C^n`
-  complex bundles over a real base is a `C^n` vector bundle.
-* `ContMDiffWithinAt.tmul_section_complex`, `ContMDiffAt.tmul_section_complex`,
-  `ContMDiffOn.tmul_section_complex`, `ContMDiff.tmul_section_complex`: pure tensors of `C^n`
-  sections are `C^n`.
+* {forward}`TauCeti.contMDiffOn_tensorProductCoordChange_complex`: the complex tensor-product
+  coordinate changes of two $`C^n` complex bundles over a real base are $`C^n`.
+* {forward}`ContMDiffVectorBundle.tensorProduct_restrictScalars`: the complex tensor product of two
+  $`C^n` complex bundles over a real base is a $`C^n` vector bundle.
+* {forward}`ContMDiffWithinAt.tmul_section_complex`, {forward}`ContMDiffAt.tmul_section_complex`,
+  {forward}`ContMDiffOn.tmul_section_complex`, {forward}`ContMDiff.tmul_section_complex`: pure
+  tensors of $`C^n` sections are $`C^n`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds* (2nd ed.), Chapter 10 (tensor products of vector
+* J. M. Lee, _Introduction to Smooth Manifolds_ (2nd ed.), Chapter 10 (tensor products of vector
   bundles).
-* R. O. Wells, *Differential Analysis on Complex Manifolds* (3rd ed.), Chapter I, §2 (complex
+* R. O. Wells, _Differential Analysis on Complex Manifolds_ (3rd ed.), Chapter I, §2 (complex
   vector bundles over real manifolds).
 -/
 
@@ -87,10 +91,10 @@ variable [∀ x, Module ℝ (E₂ x)] [VectorBundle ℝ F₂ E₂] [FiniteDimens
 
 namespace TauCeti
 
-/-- For complex bundles over a real base whose underlying real bundles are `C^n`, the complex
-tensor-product transition operator `Bundle.Pretrivialization.tensorProductCoordChange` is `C^n`, as
-a map into the complex-linear operators of the model fibre, on the common base set of the four
-factor trivializations. -/
+/-- For complex bundles over a real base whose underlying real bundles are $`C^n`, the complex
+tensor-product transition operator {name}`Bundle.Pretrivialization.tensorProductCoordChange` is
+$`C^n`, as a map into the complex-linear operators of the model fibre, on the common base set of the
+four factor trivializations. -/
 theorem contMDiffOn_tensorProductCoordChange_complex
     [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
     {e₁ e₁' : Trivialization F₁ (π F₁ E₁)} {e₂ e₂' : Trivialization F₂ (π F₂ E₂)}
@@ -126,10 +130,11 @@ variable [FiniteDimensional ℂ F₂]
 
 namespace ContMDiffVectorBundle
 
-/-- **The complex tensor product of `C^n` complex bundles over a real base is `C^n`.** For two
-finite-rank complex vector bundles over a real manifold whose underlying real bundles are `C^n`,
-the complex tensor-product bundle `x ↦ E₁ x ⊗[ℂ] E₂ x`, with its real structure obtained by
-restricting scalars, is a `C^n` vector bundle in its usual tensor-product atlas. -/
+/-- *The complex tensor product of $`C^n` complex bundles over a real base is $`C^n`.* For two
+finite-rank complex vector bundles over a real manifold whose underlying real bundles are $`C^n`,
+the complex tensor-product bundle $`x \mapsto E_1 x \otimes_{\mathbb{C}} E_2 x`, with its real
+structure obtained by restricting scalars, is a $`C^n` vector bundle in its usual tensor-product
+atlas. -/
 theorem tensorProduct_restrictScalars [ContMDiffVectorBundle n F₁ E₁ IB]
     [ContMDiffVectorBundle n F₂ E₂ IB] :
     let : VectorBundle ℝ PF TE := VectorBundle.restrictScalars ℝ ℂ PF TE
@@ -165,9 +170,9 @@ variable [FiniteDimensional ℂ F₁] [FiniteDimensional ℂ F₂]
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {b : M → B} {v : ∀ m, E₁ (b m)} {w : ∀ m, E₂ (b m)} {s : Set M} {x : M}
 
-/-- The pointwise pure tensor of two sections along `b` of complex bundles over a real base that
-are `C^n` within `s` at `x` is `C^n` within `s` at `x`, as a section of their complex tensor
-product. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` of complex bundles over a real base
+that are $`C^n` within {lean}`s` at {lean}`x` is $`C^n` within {lean}`s` at {lean}`x`, as a section
+of their complex tensor product. -/
 theorem ContMDiffWithinAt.tmul_section_complex
     (hv : ContMDiffWithinAt IM (IB.prod 𝓘(ℝ, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s x)
     (hw : ContMDiffWithinAt IM (IB.prod 𝓘(ℝ, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) s x) :
@@ -195,8 +200,8 @@ theorem ContMDiffWithinAt.tmul_section_complex
   · simp [TauCeti.tensorProduct_trivializationAt_apply, TensorProduct.inCoordinates_tmul_of_mem
       (mem_baseSet_trivializationAt F₁ E₁ (b x)) (mem_baseSet_trivializationAt F₂ E₂ (b x))]
 
-/-- The pointwise pure tensor of two sections along `b` of complex bundles over a real base that
-are `C^n` at `x` is `C^n` at `x`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` of complex bundles over a real base
+that are $`C^n` at {lean}`x` is $`C^n` at {lean}`x`. -/
 theorem ContMDiffAt.tmul_section_complex
     (hv : ContMDiffAt IM (IB.prod 𝓘(ℝ, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) x)
     (hw : ContMDiffAt IM (IB.prod 𝓘(ℝ, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) x) :
@@ -204,8 +209,8 @@ theorem ContMDiffAt.tmul_section_complex
       (fun m ↦ TotalSpace.mk' PF (E := TE) (b m) (v m ⊗ₜ[ℂ] w m)) x :=
   ContMDiffWithinAt.tmul_section_complex hv hw
 
-/-- The pointwise pure tensor of two sections along `b` of complex bundles over a real base that
-are `C^n` on `s` is `C^n` on `s`. -/
+/-- The pointwise pure tensor of two sections along {lean}`b` of complex bundles over a real base
+that are $`C^n` on {lean}`s` is $`C^n` on {lean}`s`. -/
 theorem ContMDiffOn.tmul_section_complex
     (hv : ContMDiffOn IM (IB.prod 𝓘(ℝ, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) s)
     (hw : ContMDiffOn IM (IB.prod 𝓘(ℝ, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m)) s) :
@@ -213,8 +218,8 @@ theorem ContMDiffOn.tmul_section_complex
       (fun m ↦ TotalSpace.mk' PF (E := TE) (b m) (v m ⊗ₜ[ℂ] w m)) s :=
   fun m hm ↦ (hv m hm).tmul_section_complex (hw m hm)
 
-/-- The pointwise pure tensor of two `C^n` sections along `b` of complex bundles over a real base
-is `C^n`. -/
+/-- The pointwise pure tensor of two $`C^n` sections along {lean}`b` of complex bundles over a real
+base is $`C^n`. -/
 theorem ContMDiff.tmul_section_complex
     (hv : ContMDiff IM (IB.prod 𝓘(ℝ, F₁)) n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)))
     (hw : ContMDiff IM (IB.prod 𝓘(ℝ, F₂)) n (fun m ↦ TotalSpace.mk' F₂ (b m) (w m))) :

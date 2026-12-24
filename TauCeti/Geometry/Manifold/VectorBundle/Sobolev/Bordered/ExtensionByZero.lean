@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Atlas.Transfer
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero from one chart over a surface with boundary
 
-Let `M` be a `Cⁿ` manifold modelled on the closed upper half-plane, for instance a surface with
-boundary, let `V → M` be a `Cⁿ` real vector bundle with finite-dimensional model fibre `F`, and
-let `A` be a finite bundle atlas. This file supplies the chart-level steps towards the density of
-sections smooth up to the boundary in `W^{k,p}(V)` (`TauCeti.BorderedSobolevSection`).
+Let $`M` be a $`C^n` manifold modelled on the closed upper half-plane, for instance a surface with
+boundary, let $`V \to M` be a $`C^n` real vector bundle with finite-dimensional model fibre $`F`,
+and let $`A` be a finite bundle atlas. This file supplies the chart-level steps towards the density
+of sections smooth up to the boundary in $`W^{k,p}(V)` ({name}`TauCeti.BorderedSobolevSection`).
 
-* **Extension by zero.** A section vanishing off a closed set `L` inside the domain of chart `i`,
-  whose components in chart `i` are `W^{k,p}` functions on the interior `A.halfImage i` of the chart
-  image, has `W^{k,p}` components in every chart of `A`
-  (`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord_of_eq_zero`), for orders
-  `k ≤ n`. In the atlas `A.focus i hL hLi`, which removes `L` from the domains of the other charts,
-  the section has `W^{k,p}` components in every chart, being zero in all charts but `i`; sections
-  then transfer to `A` (`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`).
-* **Smooth sections from one chart.** The approximating sections are the sections equal in one
-  chart to `ψ • G`, for a cutoff `ψ` and a function `G` smooth up to the real axis
-  (`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection_coe` and
-  `TauCeti.FiniteBundleAtlas.halfCoord_smul_chartSection_coe`, in
-  `TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.HalfPlane`), with `G` given by
-  `TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`.
+* *Extension by zero.* A section vanishing off a closed set $`L` inside the domain of chart $`i`,
+  whose components in chart $`i` are $`W^{k,p}` functions on the interior
+  $`\operatorname{halfImage}(A, i)` of the chart image, has $`W^{k,p}` components in every chart of
+  $`A` ({forward}`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord_of_eq_zero`),
+  for orders $`k \le n`. In the atlas {name}`TauCeti.FiniteBundleAtlas.focus` of $`A` at $`i` (with
+  hypotheses hL and hLi), which removes $`L` from the domains of the other charts, the section has
+  $`W^{k,p}` components in every chart, being zero in all charts but $`i`; sections then transfer to
+  $`A` ({name}`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`).
+* *Smooth sections from one chart.* The approximating sections are the sections equal in one chart
+  to $`\psi \cdot G`, for a cutoff $`\psi` and a function $`G` smooth up to the real axis
+  ({name}`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection_coe` and
+  {name}`TauCeti.FiniteBundleAtlas.halfCoord_smul_chartSection_coe`, in
+  {module}`TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.HalfPlane`), with $`G` given by
+  {name (scope := "TauCeti.Analysis.Sobolev.Wkp.HalfPlaneDensity")}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_upperHalf`.
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord_of_eq_zero`: extension by
-  zero from one chart.
+* {forward}`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord_of_eq_zero`: extension
+  by zero from one chart.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -64,10 +68,11 @@ variable [FiniteDimensional ℝ F] {n : ℕ} [IsManifold closedUpperHalfPlaneMod
   [ContMDiffVectorBundle n F V closedUpperHalfPlaneModel] {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
   {A : FiniteBundleAtlas ClosedUpperHalfPlane M F V}
 
-/-- **Extension by zero from one chart.** Let `L` be a closed subset of the domain of chart `i` and
-`k ≤ n`, `1 ≤ n`. A section vanishing off `L` whose components in chart `i` are `W^{k,p}`
-functions on the interior `A.halfImage i` of the chart image has `W^{k,p}` components in every
-chart: some element of `W^{k,p}(V)` has chart data equal to its readings. -/
+/-- *Extension by zero from one chart.* Let {lean}`L` be a closed subset of the domain of chart
+{lean}`i` and $`k \le n`, $`1 \le n`. A section vanishing off {lean}`L` whose components in chart
+{lean}`i` are $`W^{k,p}` functions on the interior {lean}`A.halfImage i` of the chart image has
+$`W^{k,p}` components in every chart: some element of $`W^{k,p}(V)` has chart data equal to its
+readings. -/
 theorem exists_chartValueL_ae_eq_halfCoord_of_eq_zero (hn : 1 ≤ n) (hkn : k ≤ n) {i : Fin A.n}
     {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i) {s : ∀ x, V x} (hs : ∀ x ∉ L, s x = 0)
     (hv : ∀ m : Fin (finrank ℝ F), ∃ v : Wkp volume (A.halfImage i) p k,

@@ -8,36 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.AEZeroOff
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Transfer
 import TauCeti.MeasureTheory.Function.Lp.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functionals on `Lᵖ` sections localized to one chart
+# Functionals on $`L^p` sections localized to one chart
 
-Let `A` be a finite bundle atlas of a smooth vector bundle `V → M` with finite-dimensional model
-fibre `F`, over a manifold modelled on a finite-dimensional inner product space `E`, and let
-`1 ≤ p < ∞` with conjugate exponent `q`. A continuous functional `Λ` on the chart data of `Lᵖ`
-sections is, over an open `Q` with closure in the image of chart `i`, integration of the chart-`i`
-components against an `L^q` field: `Λ w = ∑_c ∫_Q H_c wᵢ_c` for every `Lᵖ` section `w` vanishing
-off the points read in chart `i` inside `Q`
-(`TauCeti.SobolevSection.exists_memLp_forall_apply_eq_sum_setIntegral`).
+Let $`A` be a finite bundle atlas of a smooth vector bundle $`V \to M` with finite-dimensional model
+fibre $`F`, over a manifold modelled on a finite-dimensional inner product space $`E`, and let
+$`1 \le p < \infty` with conjugate exponent $`q`. A continuous functional $`\Lambda` on the chart
+data of $`L^p` sections is, over an open $`Q` with closure in the image of chart $`i`, integration
+of the chart-$`i` components against an $`L^q` field: $`\Lambda w = \sum_c \int_Q H_c {w_i}_c` for
+every $`L^p` section $`w` vanishing off the points read in chart $`i` inside $`Q`
+({forward}`TauCeti.SobolevSection.exists_memLp_forall_apply_eq_sum_setIntegral`).
 
-The block of every chart `j` of `Λ` is represented by `L^q` coefficients (the duality
-`MeasureTheory.Lp.exists_memLp_forall_dual_pi_apply_eq`). A section vanishing off the points of
-`Q` has chart-`j` data vanishing off the localized image `A.localizedImage i j Q`
-(`TauCeti.SobolevSection.value_eq_zero_ae_of_mem_aeZeroOff`), where they are the transfer of its
-chart-`i` data (`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`). So `Λ` restricted to such
-sections is a continuous functional of the chart-`i` data over `Q`, again represented by `L^q`
-coefficients.
+The block of every chart $`j` of $`\Lambda` is represented by $`L^q` coefficients (the duality
+{name}`MeasureTheory.Lp.exists_memLp_forall_dual_pi_apply_eq`). A section vanishing off the points
+of $`Q` has chart-$`j` data vanishing off the localized image
+{name}`TauCeti.FiniteBundleAtlas.localizedImage` of $`A` at $`i`, $`j`, $`Q`
+({forward}`TauCeti.SobolevSection.value_eq_zero_ae_of_mem_aeZeroOff`), where they are the transfer
+of its chart-$`i` data ({name}`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`). So $`\Lambda`
+restricted to such sections is a continuous functional of the chart-$`i` data over $`Q`, again
+represented by $`L^q` coefficients.
 
 ## Main results
 
-* `TauCeti.SobolevSection.value_eq_zero_ae_of_mem_aeZeroOff`: the chart data of a section vanishing
-  off the points of `Q` vanish almost everywhere off the localized images.
-* `TauCeti.SobolevSection.exists_memLp_forall_apply_eq_sum_setIntegral`: the local representation
-  of a functional on `Lᵖ` sections.
+* {forward}`TauCeti.SobolevSection.value_eq_zero_ae_of_mem_aeZeroOff`: the chart data of a section
+  vanishing off the points of $`Q` vanish almost everywhere off the localized images.
+* {forward}`TauCeti.SobolevSection.exists_memLp_forall_apply_eq_sum_setIntegral`: the local
+  representation of a functional on $`L^p` sections.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.2.3 (the cokernel step).
 -/
 
@@ -63,8 +67,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (A : FiniteBundleAtlas E M F V) {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- The chart data of a section vanishing off the points read in chart `i` inside `Q` vanish almost
-everywhere, in every chart `j`, off the localized image. -/
+/-- The chart data of a section vanishing off the points read in chart {lean}`i` inside {lean}`Q`
+vanish almost everywhere, in every chart {lean}`j`, off the localized image. -/
 theorem value_eq_zero_ae_of_mem_aeZeroOff {i : Fin A.n} {Q : Opens E}
     (hQi : (Q : Set E) ⊆ A.image i) {w : SobolevSection A μ p 0}
     (hw : w ∈ aeZeroOff A μ p 0 ((A.chart i).symm '' Q))
@@ -92,9 +96,9 @@ private theorem apply_eq_sum_single
 variable {q : ℝ≥0∞} [hq₁ : Fact (1 ≤ q)] [hpq : p.HolderConjugate q]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- **Chartwise representation.** For `1 ≤ p < ∞`, the restriction of a continuous functional on
-the chart data of sections to the block of chart `j` is integration against an `L^q` field of
-coefficients, one for each component. -/
+/-- *Chartwise representation.* For $`1 \le p < \infty`, the restriction of a continuous functional
+on the chart data of sections to the block of chart {lean}`j` is integration against an $`L^q` field
+of coefficients, one for each component. -/
 private theorem exists_memLp_apply_single_eq (hp_top : p ≠ ⊤)
     (Λ' : A.sectionChartData.SobolevData μ p 0 →L[ℝ] ℝ)
     (j : Fin A.sectionChartData.n) :
@@ -113,10 +117,11 @@ private theorem exists_memLp_apply_single_eq (hp_top : p ≠ ⊤)
   exact ⟨H, hH, fun g ↦ by simpa [EuclideanSpace.inner_single_right] using hΛ g⟩
 
 include hq₁ hpq in
-/-- **Localizing a functional to one chart.** Let `Q` be open with closure in the image of chart
-`i`, and `1 ≤ p < ∞`. For a continuous functional `Λ'` on the chart data of sections, there is a
-continuous functional `ℓ` on chart-`i` data over `Q` with `Λ' w = ℓ (w_i|_Q)` for every `Lᵖ`
-section `w` whose chart-`j` data vanish off the localized image, for every chart `j`. -/
+/-- *Localizing a functional to one chart.* Let {lean}`Q` be open with closure in the image of chart
+{lean}`i`, and $`1 \le p < \infty`. For a continuous functional {lean}`Λ'` on the chart data of
+sections, there is a continuous functional $`\mathcal{l}` on chart-{lean}`i` data over {lean}`Q`
+with $`\Lambda' w = \mathcal{l} (w_i|_Q)` for every $`L^p` section $`w` whose chart-$`j` data vanish
+off the localized image, for every chart $`j`. -/
 private theorem exists_localization [T2Space M] (hp_top : p ≠ ⊤)
     (Λ' : A.sectionChartData.SobolevData μ p 0 →L[ℝ] ℝ)
     (i : Fin A.sectionChartData.n) {Q : Opens E}
@@ -177,11 +182,12 @@ private theorem exists_localization [T2Space M] (hp_top : p ≠ ⊤)
     rw [← Wkp.value_zero (w j c), hy hyd.1 hyd.2, mul_zero]
 
 include hq₁ hpq in
-/-- **Local representation of functionals on `Lᵖ` sections.** Let `1 ≤ p < ∞`, `q` the conjugate
-exponent, `Λ` a continuous functional on the chart data of `Lᵖ` sections, and `Q` open with closure
-in the image of chart `i`. There is an `L^q` field `H` of coefficients on `Q`, one for each
-component, with `Λ w = ∑_c ∫_Q H_c wᵢ_c` for every `Lᵖ` section `w` vanishing almost everywhere
-off the points read in chart `i` inside `Q`. -/
+/-- *Local representation of functionals on $`L^p` sections.* Let $`1 \le p < \infty`, {lean}`q` the
+conjugate exponent, {lean}`Λ` a continuous functional on the chart data of $`L^p` sections, and
+{lean}`Q` open with closure in the image of chart {lean}`i`. There is an $`L^q` field $`H` of
+coefficients on {lean}`Q`, one for each component, with $`\Lambda w = \sum_c \int_Q H_c {w_i}_c` for
+every $`L^p` section $`w` vanishing almost everywhere off the points read in chart {lean}`i` inside
+{lean}`Q`. -/
 theorem exists_memLp_forall_apply_eq_sum_setIntegral [T2Space M] (hp_top : p ≠ ⊤)
     (Λ : A.sectionChartData.SobolevData μ p 0 →L[ℝ] ℝ) (i : Fin A.n) {Q : Opens E}
     (hQi : closure (Q : Set E) ⊆ A.image i) :

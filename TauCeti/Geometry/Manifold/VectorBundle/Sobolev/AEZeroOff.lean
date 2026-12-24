@@ -9,77 +9,86 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import TauCeti.Analysis.Sobolev.Wkp.Zero
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SMul
 import TauCeti.MeasureTheory.Function.Lp.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev sections vanishing off a set, and extension by zero from one chart
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, let `V → M` be a real vector bundle with finite-dimensional model fibre `F`, and let `A` be a
-finite bundle atlas. For a set `L ⊆ M`, `TauCeti.SobolevSection.aeZeroOff A μ p k L` is the closed
-subspace of `W^{k,p}(V)` of the elements whose chart data vanish almost everywhere over the
-complement of `L`. When `L` is closed these are the elements supported in `L`; for a set `L` that
-is not closed the condition is weaker (for instance it holds for every element when `Lᶜ` is a
-point).
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F`, and let $`A`
+be a finite bundle atlas. For a set $`L \subseteq M`, {forward}`TauCeti.SobolevSection.aeZeroOff` A
+μ p k L is the closed subspace of $`W^{k,p}(V)` of the elements whose chart data vanish almost
+everywhere over the complement of $`L`. When $`L` is closed these are the elements supported in
+$`L`; for a set $`L` that is not closed the condition is weaker (for instance it holds for every
+element when $`L^c` is a point).
 
-For `L` inside the domain of chart `i`, an element of `aeZeroOff A μ p k L` is determined by its
-chart-`i` components (`TauCeti.SobolevSection.chartRestrictL_injective`), which lie in the closed
-subspace `TauCeti.SobolevSection.chartAeZeroOff A μ p k i L` of chart-`i` tuples vanishing almost
-everywhere off `L`. When, for closed `L`, every such tuple arises in this way (the property
-`TauCeti.SobolevSection.HasExtensionByZero A μ p k`), the chart-`i` components form a linear
-equivalence (`TauCeti.SobolevSection.chartRestrictEquiv`). Its inverse followed by the inclusion is
-the extension by zero `TauCeti.SobolevSection.extendByZeroL` from chart-`i` tuples to `W^{k,p}(V)`,
-which is continuous by the closed graph theorem.
+For $`L` inside the domain of chart $`i`, an element of {forward}`TauCeti.SobolevSection.aeZeroOff`
+A μ p k L is determined by its chart-$`i` components
+({forward}`TauCeti.SobolevSection.chartRestrictL_injective`), which lie in the closed subspace
+{forward}`TauCeti.SobolevSection.chartAeZeroOff` A μ p k i L of chart-$`i` tuples vanishing almost
+everywhere off $`L`. When, for closed $`L`, every such tuple arises in this way (the property
+{forward}`TauCeti.SobolevSection.HasExtensionByZero` A μ p k), the chart-$`i` components form a
+linear equivalence ({forward}`TauCeti.SobolevSection.chartRestrictEquiv`). Its inverse followed by
+the inclusion is the extension by zero {forward}`TauCeti.SobolevSection.extendByZeroL` from
+chart-$`i` tuples to $`W^{k,p}(V)`, which is continuous by the closed graph theorem.
 
-The construction is carried out for general chart data `C : TauCeti.SectionChartData E F S` and
-sets `Z i ⊆ E`, one per chart, on which the chart data are to vanish
-(`TauCeti.SectionChartData.aeZeroOn`, `TauCeti.SectionChartData.chartRestrictL`,
-`TauCeti.SectionChartData.extendByZeroL`), so that it serves bases with boundary as well.
+The construction is carried out for general chart data $`C` of type
+{forward}`TauCeti.SectionChartData` E F S and sets $`Z i \subseteq E`, one per chart, on which the
+chart data are to vanish ({forward}`TauCeti.SectionChartData.aeZeroOn`,
+{forward}`TauCeti.SectionChartData.chartRestrictL`,
+{forward}`TauCeti.SectionChartData.extendByZeroL`), so that it serves bases with boundary as well.
 
 ## Main definitions
 
-* `TauCeti.SectionChartData.aeZeroOn`, `TauCeti.SectionChartData.chartAeZeroOn`: the Sobolev
-  sections of chart data, and the chart-`i` tuples, vanishing on given sets.
-* `TauCeti.SectionChartData.chartRestrictL`, `TauCeti.SectionChartData.extendByZeroL`: the
-  chart-`i` components, and their inverse when they are bijective.
+* {forward}`TauCeti.SectionChartData.aeZeroOn`, {forward}`TauCeti.SectionChartData.chartAeZeroOn`:
+  the Sobolev sections of chart data, and the chart-$`i` tuples, vanishing on given sets.
+* {forward}`TauCeti.SectionChartData.chartRestrictL`,
+  {forward}`TauCeti.SectionChartData.extendByZeroL`: the chart-$`i` components, and their inverse
+  when they are bijective.
 
-* `TauCeti.SobolevSection.aeZeroOff`: the elements of `W^{k,p}(V)` vanishing almost everywhere
-  off a set `L ⊆ M`.
-* `TauCeti.SobolevSection.chartAeZeroOff`: the tuples of chart-`i` Sobolev functions vanishing
-  almost everywhere off `L`.
-* `TauCeti.SobolevSection.chartRestrictL`: the chart-`i` components of an element vanishing off
-  `L`.
-* `TauCeti.SobolevSection.HasExtensionByZero`: for closed `L` inside the domain of chart `i`,
-  every chart-`i` tuple vanishing off `L` consists of the chart-`i` components of an element of
-  `W^{k,p}(V)`.
-* `TauCeti.SobolevSection.chartRestrictEquiv`, `TauCeti.SobolevSection.extendByZeroL`: the
-  resulting isomorphism, and extension by zero.
+* {forward}`TauCeti.SobolevSection.aeZeroOff`: the elements of $`W^{k,p}(V)` vanishing almost
+  everywhere off a set $`L \subseteq M`.
+* {forward}`TauCeti.SobolevSection.chartAeZeroOff`: the tuples of chart-$`i` Sobolev functions
+  vanishing almost everywhere off $`L`.
+* {forward}`TauCeti.SobolevSection.chartRestrictL`: the chart-$`i` components of an element
+  vanishing off $`L`.
+* {forward}`TauCeti.SobolevSection.HasExtensionByZero`: for closed $`L` inside the domain of chart
+  $`i`, every chart-$`i` tuple vanishing off $`L` consists of the chart-$`i` components of an
+  element of $`W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.chartRestrictEquiv`,
+  {forward}`TauCeti.SobolevSection.extendByZeroL`: the resulting isomorphism, and extension by zero.
 
 ## Main results
 
-* `TauCeti.SectionChartData.chartRestrictL_injective`: a Sobolev section vanishing on the sets
-  `Z i` is determined by its chart-`i` components when every point of a chart image outside `Z`
-  lies in the overlap with chart `i`.
-* `TauCeti.SobolevSection.isClosed_aeZeroOff`, `TauCeti.SobolevSection.isClosed_chartAeZeroOff`:
-  both subspaces are closed, hence complete.
-* `TauCeti.SobolevSection.mem_aeZeroOff_of_ae_eq_coord`: an element given by a section vanishing
-  off `L` vanishes off `L`.
-* `TauCeti.SobolevSection.exists_ae_eq_coord_eq_zero_off`: an element vanishing almost everywhere
-  off `L` has a representative that vanishes pointwise off `L`.
-* `TauCeti.SobolevSection.contMDiffSMulL_mem_aeZeroOff`: `φ • w` vanishes off `tsupport φ`.
-* `TauCeti.SobolevSection.chartRestrictL_injective`: an element vanishing off a subset of the
-  domain of chart `i` is determined by its chart-`i` components.
-* `TauCeti.SobolevSection.chartRestrictL_extendByZeroL`,
-  `TauCeti.SobolevSection.extendByZeroL_chartRestrictL`: extension by zero and the chart
+* {forward}`TauCeti.SectionChartData.chartRestrictL_injective`: a Sobolev section vanishing on the
+  sets $`Z i` is determined by its chart-$`i` components when every point of a chart image outside
+  $`Z` lies in the overlap with chart $`i`.
+* {forward}`TauCeti.SobolevSection.isClosed_aeZeroOff`,
+  {forward}`TauCeti.SobolevSection.isClosed_chartAeZeroOff`: both subspaces are closed, hence
+  complete.
+* {forward}`TauCeti.SobolevSection.mem_aeZeroOff_of_ae_eq_coord`: an element given by a section
+  vanishing off $`L` vanishes off $`L`.
+* {forward}`TauCeti.SobolevSection.exists_ae_eq_coord_eq_zero_off`: an element vanishing almost
+  everywhere off $`L` has a representative that vanishes pointwise off $`L`.
+* {forward}`TauCeti.SobolevSection.contMDiffSMulL_mem_aeZeroOff`: $`\varphi \cdot w` vanishes off
+  $`\operatorname{tsupport}(\varphi)`.
+* {forward}`TauCeti.SobolevSection.chartRestrictL_injective`: an element vanishing off a subset of
+  the domain of chart $`i` is determined by its chart-$`i` components.
+* {forward}`TauCeti.SobolevSection.chartRestrictL_extendByZeroL`,
+  {forward}`TauCeti.SobolevSection.extendByZeroL_chartRestrictL`: extension by zero and the chart
   components are inverse to each other.
-* `TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq_value`: under extension by
-  zero, a Sobolev function `g` on a chart image vanishing off a closed subset of it, times a vector
-  `b` of the model fibre, is the chart reading of an element of `W^{k,p}(V)` of norm
-  `O(‖g‖_{W^{k,p}})`; `TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq` is the
-  case of a test function.
+* {forward}`TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq_value`: under
+  extension by zero, a Sobolev function $`g` on a chart image vanishing off a closed subset of it,
+  times a vector $`b` of the model fibre, is the chart reading of an element of $`W^{k,p}(V)` of
+  norm $`O(\lVert g \rVert_{W^{k,p}})`;
+  {forward}`TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq` is the case of a
+  test function.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -104,9 +113,9 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (C : SectionChartData E F S) (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)]
   (k : ℕ)
 
-/-- The Sobolev sections whose chart data vanish almost everywhere on given sets `Z i ⊆ E`, one
-for each chart `i`. When `Z i` consists of the points of the image of chart `i` lying over the
-complement of a set `L` in the base, these are the sections vanishing off `L`. -/
+/-- The Sobolev sections whose chart data vanish almost everywhere on given sets $`Z i \subseteq E`,
+one for each chart $`i`. When $`Z i` consists of the points of the image of chart $`i` lying over
+the complement of a set $`L` in the base, these are the sections vanishing off $`L`. -/
 def aeZeroOn (Z : Fin C.n → Set E) : Submodule ℝ (C.sobolevSections μ p k) where
   carrier := {w | ∀ i, ∀ᵐ y ∂μ.restrict (C.image i), y ∈ Z i → C.chartValueL μ p k i w y = 0}
   add_mem' {w w'} hw hw' i := by
@@ -132,7 +141,7 @@ theorem aeZeroOn_mono {Z Z' : Fin C.n → Set E} (h : ∀ i, Z' i ⊆ Z i) :
     C.aeZeroOn μ p k Z ≤ C.aeZeroOn μ p k Z' := fun _ hw i ↦ by
   filter_upwards [hw i] with y hy hZ using hy (h i hZ)
 
-/-- The Sobolev sections vanishing on the sets `Z i` form a closed subspace. -/
+/-- The Sobolev sections vanishing on the sets $`Z i` form a closed subspace. -/
 theorem isClosed_aeZeroOn (Z : Fin C.n → Set E) :
     IsClosed (C.aeZeroOn μ p k Z : Set (C.sobolevSections μ p k)) := by
   have : (C.aeZeroOn μ p k Z : Set (C.sobolevSections μ p k)) = ⋂ i : Fin C.n,
@@ -149,8 +158,8 @@ instance aeZeroOn.instCompleteSpace [CompleteSpace (C.sobolevSections μ p k)]
   (C.isClosed_aeZeroOn μ p k Z).completeSpace_coe
 
 omit [FiniteDimensional ℝ F] in
-/-- The tuples of chart-`i` Sobolev functions, one for each vector of the basis
-`Module.finBasis ℝ F`, vanishing almost everywhere on a set `Z ⊆ E`. -/
+/-- The tuples of chart-{lean}`i` Sobolev functions, one for each vector of the basis
+{name}`Module.finBasis` of $`F` over ℝ, vanishing almost everywhere on a set $`Z \subseteq E`. -/
 def chartAeZeroOn (i : Fin C.n) (Z : Set E) :
     Submodule ℝ (Fin (finrank ℝ F) → Wkp μ (C.image i) p k) where
   carrier := {g | ∀ j, ∀ᵐ y ∂μ.restrict (C.image i), y ∈ Z → Wkp.value k (g j) y = 0}
@@ -174,7 +183,7 @@ theorem mem_chartAeZeroOn {i : Fin C.n} {Z : Set E}
   Iff.rfl
 
 omit [FiniteDimensional ℝ F] in
-/-- The chart-`i` tuples vanishing on `Z` form a closed subspace. -/
+/-- The chart-{lean}`i` tuples vanishing on {lean}`Z` form a closed subspace. -/
 theorem isClosed_chartAeZeroOn (i : Fin C.n) (Z : Set E) :
     IsClosed (C.chartAeZeroOn μ p k i Z : Set (Fin (finrank ℝ F) → Wkp μ (C.image i) p k)) := by
   have : (C.chartAeZeroOn μ p k i Z : Set (Fin (finrank ℝ F) → Wkp μ (C.image i) p k)) =
@@ -193,7 +202,8 @@ instance chartAeZeroOn.instCompleteSpace (i : Fin C.n) (Z : Set E) :
   (C.isClosed_chartAeZeroOn μ p k i Z).completeSpace_coe
 
 variable {C μ p k} in
-/-- The chart-`i` components of a Sobolev section vanishing on the sets `Z i` vanish on `Z i`. -/
+/-- The chart-{lean}`i` components of a Sobolev section vanishing on the sets {lean}`Z i` vanish on
+{lean}`Z i`. -/
 theorem mem_chartAeZeroOn_of_mem_aeZeroOn {Z : Fin C.n → Set E}
     {w : C.sobolevSections μ p k} (hw : w ∈ C.aeZeroOn μ p k Z) (i : Fin C.n) :
     (w : C.SobolevData μ p k) i ∈ C.chartAeZeroOn μ p k i (Z i) := fun j ↦ by
@@ -201,8 +211,8 @@ theorem mem_chartAeZeroOn_of_mem_aeZeroOn {Z : Fin C.n → Set E}
   have h := congrArg (fun v ↦ (finBasis ℝ F).repr v j) ((happ.symm.trans (hy hZ)))
   rwa [(finBasis ℝ F).repr_sum_self, map_zero, FunLike.coe_zero, Pi.zero_apply] at h
 
-/-- The chart-`i` components of the Sobolev sections vanishing on the sets `Z i`, as a continuous
-linear map into the chart-`i` tuples vanishing on `Z i`. -/
+/-- The chart-{lean}`i` components of the Sobolev sections vanishing on the sets {lean}`Z i`, as a
+continuous linear map into the chart-{lean}`i` tuples vanishing on {lean}`Z i`. -/
 def chartRestrictL (Z : Fin C.n → Set E) (i : Fin C.n) :
     C.aeZeroOn μ p k Z →L[ℝ] C.chartAeZeroOn μ p k i (Z i) :=
   ((C.componentsL μ p k i).comp (C.aeZeroOn μ p k Z).subtypeL).codRestrict _ fun w ↦ by
@@ -219,9 +229,10 @@ theorem coe_chartRestrictL_apply (Z : Fin C.n → Set E) (i : Fin C.n)
 
 variable {C μ p k}
 
-/-- A Sobolev section vanishing on the sets `Z i` is determined by its chart-`i` components, as
-soon as every point of the image of a chart `i'` outside `Z i'` lies in the overlap of charts `i`
-and `i'`: there its chart-`i'` data are a coordinate change of its chart-`i` data. -/
+/-- A Sobolev section vanishing on the sets {lean}`Z i` is determined by its chart-{lean}`i`
+components, as soon as every point of the image of a chart $`i'` outside $`Z i'` lies in the overlap
+of charts {lean}`i` and $`i'`: there its chart-$`i'` data are a coordinate change of its
+chart-{lean}`i` data. -/
 theorem chartRestrictL_injective (hC : C.AETransition μ) {Z : Fin C.n → Set E}
     {i : Fin C.n} (hZ : ∀ i', ∀ y ∈ C.image i', y ∉ Z i' → y ∈ C.overlap i i') :
     Function.Injective (C.chartRestrictL μ p k Z i) := by
@@ -261,8 +272,9 @@ section Extension
 variable [CompleteSpace (C.sobolevSections μ p k)] {Z : Fin C.n → Set E} {i : Fin C.n}
 
 variable (C μ p k) in
-/-- When the chart-`i` components of the Sobolev sections vanishing on the sets `Z i` are a
-bijection onto the chart-`i` tuples vanishing on `Z i`, they form a linear equivalence. -/
+/-- When the chart-{lean}`i` components of the Sobolev sections vanishing on the sets {lean}`Z i`
+are a bijection onto the chart-{lean}`i` tuples vanishing on {lean}`Z i`, they form a linear
+equivalence. -/
 def chartRestrictEquiv (hinj : Function.Injective (C.chartRestrictL μ p k Z i))
     (hsurj : Function.Surjective (C.chartRestrictL μ p k Z i)) :
     C.aeZeroOn μ p k Z ≃ₗ[ℝ] C.chartAeZeroOn μ p k i (Z i) :=
@@ -276,10 +288,10 @@ theorem chartRestrictEquiv_apply (hinj : Function.Injective (C.chartRestrictL μ
   LinearEquiv.ofBijective_apply _ w
 
 variable (C μ p k) in
-/-- **Extension by zero.** When the chart-`i` components of the Sobolev sections vanishing on the
-sets `Z i` are a bijection onto the chart-`i` tuples vanishing on `Z i`, the inverse followed by
-the inclusion is a continuous linear map from these tuples to the Sobolev sections, by the closed
-graph theorem. -/
+/-- *Extension by zero.* When the chart-{lean}`i` components of the Sobolev sections vanishing on
+the sets {lean}`Z i` are a bijection onto the chart-{lean}`i` tuples vanishing on {lean}`Z i`, the
+inverse followed by the inclusion is a continuous linear map from these tuples to the Sobolev
+sections, by the closed graph theorem. -/
 def extendByZeroL (hinj : Function.Injective (C.chartRestrictL μ p k Z i))
     (hsurj : Function.Surjective (C.chartRestrictL μ p k Z i)) :
     C.chartAeZeroOn μ p k i (Z i) →L[ℝ] C.sobolevSections μ p k :=
@@ -315,7 +327,7 @@ theorem extendByZeroL_mem_aeZeroOn (hinj : Function.Injective (C.chartRestrictL 
   rw [extendByZeroL_apply]
   exact ((C.chartRestrictEquiv μ p k hinj hsurj).symm g).property
 
-/-- The chart-`i` components of the extension by zero are the given tuple. -/
+/-- The chart-{lean}`i` components of the extension by zero are the given tuple. -/
 @[simp]
 theorem chartRestrictL_extendByZeroL (hinj : Function.Injective (C.chartRestrictL μ p k Z i))
     (hsurj : Function.Surjective (C.chartRestrictL μ p k Z i))
@@ -324,7 +336,7 @@ theorem chartRestrictL_extendByZeroL (hinj : Function.Injective (C.chartRestrict
   simp_rw [extendByZeroL_apply, Subtype.coe_eta, ← chartRestrictEquiv_apply hinj hsurj,
     LinearEquiv.apply_symm_apply]
 
-/-- The chart-`i` components of the extension by zero are the given functions. -/
+/-- The chart-{lean}`i` components of the extension by zero are the given functions. -/
 @[simp]
 theorem extendByZeroL_apply_self (hinj : Function.Injective (C.chartRestrictL μ p k Z i))
     (hsurj : Function.Surjective (C.chartRestrictL μ p k Z i))
@@ -334,16 +346,17 @@ theorem extendByZeroL_apply_self (hinj : Function.Injective (C.chartRestrictL μ
   rw [← coe_chartRestrictL_apply C μ p k Z i ⟨_, C.extendByZeroL_mem_aeZeroOn hinj hsurj g⟩,
     chartRestrictL_extendByZeroL]
 
-/-- A Sobolev section vanishing on the sets `Z i` is the extension by zero of its chart-`i`
-components. -/
+/-- A Sobolev section vanishing on the sets {lean}`Z i` is the extension by zero of its
+chart-{lean}`i` components. -/
 @[simp]
 theorem extendByZeroL_chartRestrictL (hinj : Function.Injective (C.chartRestrictL μ p k Z i))
     (hsurj : Function.Surjective (C.chartRestrictL μ p k Z i)) (w : C.aeZeroOn μ p k Z) :
     C.extendByZeroL μ p k hinj hsurj (C.chartRestrictL μ p k Z i w) = w := by
   rw [extendByZeroL_apply, ← chartRestrictEquiv_apply hinj hsurj, LinearEquiv.symm_apply_apply]
 
-/-- Sobolev sections vanishing on the sets `Z i` converge as soon as their chart-`i` components
-converge, when the chart-`i` components are bijective: extension by zero is continuous. -/
+/-- Sobolev sections vanishing on the sets {lean}`Z i` converge as soon as their chart-{lean}`i`
+components converge, when the chart-{lean}`i` components are bijective: extension by zero is
+continuous. -/
 theorem tendsto_of_tendsto_chartRestrictL (hinj : Function.Injective (C.chartRestrictL μ p k Z i))
     (hsurj : Function.Surjective (C.chartRestrictL μ p k Z i)) {ι : Type*} {l : Filter ι}
     {a : ι → C.aeZeroOn μ p k Z} {u : C.aeZeroOn μ p k Z}
@@ -368,9 +381,10 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (A : FiniteBundleAtlas E M F V) (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)]
   (k : ℕ)
 
-/-- The elements of `W^{k,p}(V)` vanishing almost everywhere off a set `L ⊆ M`: in every chart
-`i` the chart data vanish almost everywhere at the points of `A.image i` lying over the complement
-of `L`. For closed `L` these are the elements supported in `L`. -/
+/-- The elements of $`W^{k,p}(V)` vanishing almost everywhere off a set $`L \subseteq M`: in every
+chart $`i` the chart data vanish almost everywhere at the points of {lean}`A.image` applied to $`i`
+lying over the complement of {lean}`L`. For closed {lean}`L` these are the elements supported in
+{lean}`L`. -/
 abbrev aeZeroOff (L : Set M) : Submodule ℝ (SobolevSection A μ p k) :=
   A.sectionChartData.aeZeroOn μ p k fun i ↦ {y | (A.chart i).symm y ∉ L}
 
@@ -385,14 +399,14 @@ theorem aeZeroOff_mono {L L' : Set M} (h : L ⊆ L') :
     aeZeroOff A μ p k L ≤ aeZeroOff A μ p k L' :=
   SectionChartData.aeZeroOn_mono fun _ _ hy h' ↦ hy (h h')
 
-/-- The elements of `W^{k,p}(V)` vanishing off `L` form a closed subspace. -/
+/-- The elements of $`W^{k,p}(V)` vanishing off {lean}`L` form a closed subspace. -/
 theorem isClosed_aeZeroOff (L : Set M) :
     IsClosed (aeZeroOff A μ p k L : Set (SobolevSection A μ p k)) :=
   A.sectionChartData.isClosed_aeZeroOn μ p k _
 
-/-- The tuples of chart-`i` Sobolev functions, one for each vector of the basis
-`Module.finBasis ℝ F`, vanishing almost everywhere at the points of `A.image i` lying over the
-complement of `L ⊆ M`. -/
+/-- The tuples of chart-{lean}`i` Sobolev functions, one for each vector of the basis
+{name}`Module.finBasis` of $`F` over ℝ, vanishing almost everywhere at the points of
+{lean}`A.image i` lying over the complement of $`L \subseteq M`. -/
 abbrev chartAeZeroOff (i : Fin A.n) (L : Set M) :
     Submodule ℝ (Fin (finrank ℝ F) → Wkp μ (A.image i) p k) :=
   A.sectionChartData.chartAeZeroOn μ p k i {y | (A.chart i).symm y ∉ L}
@@ -406,20 +420,20 @@ theorem mem_chartAeZeroOff {i : Fin A.n} {L : Set M}
   Iff.rfl
 
 omit [FiniteDimensional ℝ F] in
-/-- The chart-`i` tuples vanishing off `L` form a closed subspace. -/
+/-- The chart-{lean}`i` tuples vanishing off {lean}`L` form a closed subspace. -/
 theorem isClosed_chartAeZeroOff (i : Fin A.n) (L : Set M) :
     IsClosed (chartAeZeroOff A μ p k i L : Set (Fin (finrank ℝ F) → Wkp μ (A.image i) p k)) :=
   A.sectionChartData.isClosed_chartAeZeroOn μ p k i _
 
 variable {A μ p k} in
-/-- The chart-`i` components of an element vanishing off `L` vanish off `L`. -/
+/-- The chart-{lean}`i` components of an element vanishing off {lean}`L` vanish off {lean}`L`. -/
 theorem mem_chartAeZeroOff_of_mem_aeZeroOff {L : Set M} {w : SobolevSection A μ p k}
     (hw : w ∈ aeZeroOff A μ p k L) (i : Fin A.n) :
     (w : A.sectionChartData.SobolevData μ p k) i ∈ chartAeZeroOff A μ p k i L :=
   SectionChartData.mem_chartAeZeroOn_of_mem_aeZeroOn hw i
 
-/-- The chart-`i` components of the elements of `W^{k,p}(V)` vanishing off `L`, as a continuous
-linear map into the chart-`i` tuples vanishing off `L`. -/
+/-- The chart-{lean}`i` components of the elements of $`W^{k,p}(V)` vanishing off {lean}`L`, as a
+continuous linear map into the chart-{lean}`i` tuples vanishing off {lean}`L`. -/
 def chartRestrictL (i : Fin A.n) (L : Set M) :
     aeZeroOff A μ p k L →L[ℝ] chartAeZeroOff A μ p k i L :=
   A.sectionChartData.chartRestrictL μ p k _ i
@@ -431,8 +445,9 @@ theorem coe_chartRestrictL_apply (i : Fin A.n) (L : Set M) (w : aeZeroOff A μ p
   A.sectionChartData.coe_chartRestrictL_apply μ p k _ i w
 
 variable {A μ p k}
-/-- If the chart data of `w` are the coordinates of a section `s`, then the chart-`i` components
-of `w` are the coordinates of `A.coord i s` in the basis `Module.finBasis ℝ F`. -/
+/-- If the chart data of {lean}`w` are the coordinates of a section {lean}`s`, then the
+chart-{lean}`i` components of {lean}`w` are the coordinates of {lean}`A.coord i s` in the basis
+{lean}`Module.finBasis ℝ F`. -/
 theorem value_ae_eq_repr_coord {w : SobolevSection A μ p k} {s : ∀ x, V x} {i : Fin A.n}
     (hs : A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s)
     (j : Fin (finrank ℝ F)) :
@@ -443,8 +458,8 @@ theorem value_ae_eq_repr_coord {w : SobolevSection A μ p k} {s : ∀ x, V x} {i
     ae_restrict_mem (A.image i).isOpen.measurableSet] with y h hy
   rw [h, A.sectionChartData_coord_of_mem _ hy]
 
-/-- An element whose chart data are the coordinates of a section vanishing off `L` vanishes
-almost everywhere off `L`. -/
+/-- An element whose chart data are the coordinates of a section vanishing off {lean}`L` vanishes
+almost everywhere off {lean}`L`. -/
 theorem mem_aeZeroOff_of_ae_eq_coord {L : Set M} {w : SobolevSection A μ p k} {s : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s)
     (hsL : ∀ x ∉ L, s x = 0) : w ∈ aeZeroOff A μ p k L := fun i ↦ by
@@ -452,8 +467,8 @@ theorem mem_aeZeroOff_of_ae_eq_coord {L : Set M} {w : SobolevSection A μ p k} {
   rw [hy]
   exact A.coord_eq_zero hyi (hsL _ hL)
 
-/-- A Sobolev section vanishing almost everywhere off `L` has a representative that is zero
-pointwise off `L`. Its chart values still agree almost everywhere with the Sobolev section. -/
+/-- A Sobolev section vanishing almost everywhere off {lean}`L` has a representative that is zero
+pointwise off {lean}`L`. Its chart values still agree almost everywhere with the Sobolev section. -/
 theorem exists_ae_eq_coord_eq_zero_off {L : Set M} {w : SobolevSection A μ p k}
     (hw : w ∈ aeZeroOff A μ p k L) :
     ∃ s : ∀ x, V x,
@@ -472,8 +487,8 @@ theorem exists_ae_eq_coord_eq_zero_off {L : Set M} {w : SobolevSection A μ p k}
     rw [ite_eq_left h]
   · exact (hzero h).trans (A.coord_eq_zero hyi (ite_eq_right h)).symm
 
-/-- The chart-`i` data of an element vanishing off the points read in chart `i` inside a subset `Q`
-of the chart image vanish almost everywhere on the chart image off `Q`. -/
+/-- The chart-{lean}`i` data of an element vanishing off the points read in chart {lean}`i` inside a
+subset {lean}`Q` of the chart image vanish almost everywhere on the chart image off {lean}`Q`. -/
 theorem chartValueL_eq_zero_ae_of_mem_aeZeroOff_image {i : Fin A.n} {Q : Set E}
     (hQ : Q ⊆ A.image i) {w : SobolevSection A μ p k}
     (hw : w ∈ aeZeroOff A μ p k ((A.chart i).symm '' Q)) :
@@ -486,17 +501,17 @@ theorem chartValueL_eq_zero_ae_of_mem_aeZeroOff_image {i : Fin A.n} {Q : Set E}
     (A.chart i).right_inv (A.image_subset_target_inter_preimage_baseSet i hx).1
   rwa [← h y hyi, ← hzy, h z (hQ hz)]
 
-/-- Multiplication by a smooth function `φ` takes values in the elements vanishing off
-`tsupport φ`. -/
+/-- Multiplication by a smooth function {lean}`φ` takes values in the elements vanishing off
+{lean}`tsupport φ`. -/
 theorem contMDiffSMulL_mem_aeZeroOff [IsManifold 𝓘(ℝ, E) ∞ M] {φ : M → ℝ}
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ φ) (w : SobolevSection A μ p k) :
     contMDiffSMulL A μ p k hφ w ∈ aeZeroOff A μ p k (tsupport φ) := fun i ↦ by
   filter_upwards [chartValueL_contMDiffSMulL_ae hφ w i] with y hy hL
   rw [hy, image_eq_zero_of_notMem_tsupport hL, zero_smul]
 
-/-- An element vanishing off a subset `L` of the domain of chart `i` is determined by its
-chart-`i` components: over `L` its components in every other chart are coordinate changes of its
-chart-`i` components. -/
+/-- An element vanishing off a subset {lean}`L` of the domain of chart {lean}`i` is determined by
+its chart-{lean}`i` components: over {lean}`L` its components in every other chart are coordinate
+changes of its chart-{lean}`i` components. -/
 theorem chartRestrictL_injective [IsManifold 𝓘(ℝ, E) 1 M] {i : Fin A.n} {L : Set M}
     (hLi : L ⊆ A.dom i) : Function.Injective (chartRestrictL A μ p k i L) :=
   SectionChartData.chartRestrictL_injective (A.aeTransition_sectionChartData μ)
@@ -506,13 +521,14 @@ theorem chartRestrictL_injective [IsManifold 𝓘(ℝ, E) 1 M] {i : Fin A.n} {L 
       exact A.chart_mem_overlap (hLi hL) hx
 
 variable (A μ p k) in
-/-- **Extension by zero at order `k`.** For every closed subset `L` of the domain of a chart `i`,
-every tuple of chart-`i` Sobolev functions vanishing almost everywhere off `L` consists of the
-chart-`i` components of an element of `W^{k,p}(V)` vanishing off `L`. This holds for smooth
+/-- *Extension by zero at order {lean}`k`.* For every closed subset $`L` of the domain of a chart
+$`i`, every tuple of chart-$`i` Sobolev functions vanishing almost everywhere off $`L` consists of
+the chart-$`i` components of an element of $`W^{k,p}(V)` vanishing off $`L`. This holds for smooth
 bundles over Hausdorff smooth manifolds, with an additive Haar measure, at every order
-(`TauCeti.SobolevSection.hasExtensionByZero`), and over surfaces for `Cⁿ` bundles at orders
-`k ≤ n` (`TauCeti.SobolevSection.hasExtensionByZero_of_le`), both in
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density`. -/
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density")}`TauCeti.SobolevSection.hasExtensionByZero`),
+and over surfaces for $`C^n` bundles at orders $`k \le n`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density")}`TauCeti.SobolevSection.hasExtensionByZero_of_le`),
+both in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density`. -/
 def HasExtensionByZero : Prop :=
   ∀ ⦃i : Fin A.n⦄ ⦃L : Set M⦄, IsClosed L → L ⊆ A.dom i →
     Function.Surjective (chartRestrictL A μ p k i L)
@@ -522,10 +538,10 @@ theorem hasExtensionByZero_iff : HasExtensionByZero A μ p k ↔
       Function.Surjective (chartRestrictL A μ p k i L) :=
   Iff.rfl
 
-/-- **Extension by zero from sections.** `W^{k,p}(V)` admits extension by zero from one chart as
-soon as every section `s` vanishing off a closed subset `L` of the domain of a chart `i`, whose
-chart-`i` reading has components `u l ∈ W^{k,p}(A.image i)`, defines an element of `W^{k,p}(V)`
-whose chart data are the readings of `s`. -/
+/-- *Extension by zero from sections.* $`W^{k,p}(V)` admits extension by zero from one chart as soon
+as every section $`s` vanishing off a closed subset {lean}`L` of the domain of a chart {lean}`i`,
+whose chart-{lean}`i` reading has components $`u(l)` in $`W^{k,p}` of {lean}`A.image i`, defines an
+element of $`W^{k,p}(V)` whose chart data are the readings of $`s`. -/
 theorem hasExtensionByZero_of_forall_exists_ae_eq_coord
     (h : ∀ ⦃i : Fin A.n⦄ ⦃L : Set M⦄, IsClosed L → L ⊆ A.dom i → ∀ ⦃s : ∀ x, V x⦄,
       (∀ x ∉ L, s x = 0) → ∀ u : Fin (finrank ℝ F) → Wkp μ (A.image i) p k,
@@ -569,9 +585,9 @@ section Extension
 variable [IsManifold 𝓘(ℝ, E) 1 M]
 
 variable (A μ p k) in
-/-- Under `TauCeti.SobolevSection.HasExtensionByZero`, the chart-`i` components of the elements
-vanishing off a closed subset `L` of the domain of chart `i` form an isomorphism onto the chart-`i`
-tuples vanishing off `L`. -/
+/-- Under {name}`TauCeti.SobolevSection.HasExtensionByZero`, the chart-{lean}`i` components of the
+elements vanishing off a closed subset {lean}`L` of the domain of chart {lean}`i` form an
+isomorphism onto the chart-{lean}`i` tuples vanishing off {lean}`L`. -/
 def chartRestrictEquiv (h : HasExtensionByZero A μ p k) {i : Fin A.n} {L : Set M}
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) :
     aeZeroOff A μ p k L ≃ₗ[ℝ] chartAeZeroOff A μ p k i L :=
@@ -583,12 +599,12 @@ theorem chartRestrictEquiv_apply (h : HasExtensionByZero A μ p k) {i : Fin A.n}
     chartRestrictEquiv A μ p k h hL hLi w = chartRestrictL A μ p k i L w :=
   SectionChartData.chartRestrictEquiv_apply (chartRestrictL_injective hLi) (h hL hLi) w
 
-/-- **Extension by zero.** Let `L` be a closed subset of the domain of chart `i`. Under
-`TauCeti.SobolevSection.HasExtensionByZero`, a tuple of chart-`i` Sobolev functions vanishing
-almost everywhere off `L` defines an element of `W^{k,p}(V)`, vanishing off `L`, whose chart-`i`
-components are the given functions. This is a continuous linear map from the closed subspace
-`TauCeti.SobolevSection.chartAeZeroOff A μ p k i L` into `W^{k,p}(V)`
-(`TauCeti.SectionChartData.extendByZeroL`). -/
+/-- *Extension by zero.* Let {lean}`L` be a closed subset of the domain of chart {lean}`i`. Under
+{name}`TauCeti.SobolevSection.HasExtensionByZero`, a tuple of chart-{lean}`i` Sobolev functions
+vanishing almost everywhere off {lean}`L` defines an element of $`W^{k,p}(V)`, vanishing off
+{lean}`L`, whose chart-{lean}`i` components are the given functions. This is a continuous linear map
+from the closed subspace {lean}`TauCeti.SobolevSection.chartAeZeroOff A μ p k i L` into
+$`W^{k,p}(V)` ({name}`TauCeti.SectionChartData.extendByZeroL`). -/
 def extendByZeroL (h : HasExtensionByZero A μ p k) {i : Fin A.n} {L : Set M} (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) : chartAeZeroOff A μ p k i L →L[ℝ] SobolevSection A μ p k :=
   A.sectionChartData.extendByZeroL μ p k (chartRestrictL_injective hLi) (h hL hLi)
@@ -603,14 +619,14 @@ theorem extendByZeroL_mem_aeZeroOff (h : HasExtensionByZero A μ p k) {i : Fin A
     extendByZeroL h hL hLi g ∈ aeZeroOff A μ p k L :=
   SectionChartData.extendByZeroL_mem_aeZeroOn (chartRestrictL_injective hLi) (h hL hLi) g
 
-/-- The chart-`i` components of the extension by zero are the given tuple. -/
+/-- The chart-{lean}`i` components of the extension by zero are the given tuple. -/
 @[simp]
 theorem chartRestrictL_extendByZeroL (h : HasExtensionByZero A μ p k) {i : Fin A.n} {L : Set M}
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) (g : chartAeZeroOff A μ p k i L) :
     chartRestrictL A μ p k i L ⟨_, extendByZeroL_mem_aeZeroOff h hL hLi g⟩ = g :=
   SectionChartData.chartRestrictL_extendByZeroL (chartRestrictL_injective hLi) (h hL hLi) g
 
-/-- The chart-`i` components of the extension by zero are the given functions. -/
+/-- The chart-{lean}`i` components of the extension by zero are the given functions. -/
 @[simp]
 theorem extendByZeroL_apply_self (h : HasExtensionByZero A μ p k) {i : Fin A.n} {L : Set M}
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) (g : chartAeZeroOff A μ p k i L) :
@@ -619,15 +635,16 @@ theorem extendByZeroL_apply_self (h : HasExtensionByZero A μ p k) {i : Fin A.n}
       (g : Fin (finrank ℝ F) → Wkp μ (A.image i) p k) :=
   SectionChartData.extendByZeroL_apply_self (chartRestrictL_injective hLi) (h hL hLi) g
 
-/-- An element vanishing off `L` is the extension by zero of its chart-`i` components. -/
+/-- An element vanishing off {lean}`L` is the extension by zero of its chart-{lean}`i` components.
+-/
 @[simp]
 theorem extendByZeroL_chartRestrictL (h : HasExtensionByZero A μ p k) {i : Fin A.n} {L : Set M}
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) (w : aeZeroOff A μ p k L) :
     extendByZeroL h hL hLi (chartRestrictL A μ p k i L w) = w :=
   SectionChartData.extendByZeroL_chartRestrictL (chartRestrictL_injective hLi) (h hL hLi) w
 
-/-- Elements vanishing off `L` converge as soon as their chart-`i` components converge, since
-extension by zero is continuous. -/
+/-- Elements vanishing off {lean}`L` converge as soon as their chart-{lean}`i` components converge,
+since extension by zero is continuous. -/
 theorem tendsto_of_tendsto_chartRestrictL (h : HasExtensionByZero A μ p k) {i : Fin A.n}
     {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i) {ι : Type*} {l : Filter ι}
     {a : ι → aeZeroOff A μ p k L} {u : aeZeroOff A μ p k L}
@@ -645,15 +662,16 @@ section ChartReading
 open scoped Distributions
 
 variable (μ p k) in
-/-- The chart-`i` tuple of the reading `y ↦ g y • b` of a Sobolev function `g` on the chart image
-times a vector `b` of the model fibre: its components are the functions `bₘ g`, for the
-coordinates `bₘ` of `b` in the basis `Module.finBasis ℝ F`. -/
+/-- The chart-{lean}`i` tuple of the reading $`y \mapsto g y \cdot b` of a Sobolev function
+{lean}`g` on the chart image times a vector {lean}`b` of the model fibre: its components are the
+functions $`b_m g`, for the coordinates $`b_m` of {lean}`b` in the basis
+{lean}`Module.finBasis ℝ F`. -/
 private def chartTuple (i : Fin A.n) (b : F) (g : Wkp μ (A.image i) p k) :
     Fin (finrank ℝ F) → Wkp μ (A.image i) p k :=
   fun m ↦ (finBasis ℝ F).repr b m • g
 
 omit [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
-/-- The `m`-th component of the tuple of `g • b` has value `bₘ g`. -/
+/-- The {lean}`m`-th component of the tuple of $`g \cdot b` has value $`b_m g`. -/
 private theorem value_chartTuple_ae (i : Fin A.n) (b : F) (g : Wkp μ (A.image i) p k)
     (m : Fin (finrank ℝ F)) :
     Wkp.value k (chartTuple μ p k i b g m) =ᵐ[μ.restrict (A.image i)]
@@ -661,8 +679,8 @@ private theorem value_chartTuple_ae (i : Fin A.n) (b : F) (g : Wkp μ (A.image i
   filter_upwards [Wkp.value_smul_ae k ((finBasis ℝ F).repr b m) g] with y hy
   simpa only [chartTuple, Pi.smul_apply, smul_eq_mul] using hy
 
-/-- The tuple of `g • b` vanishes off the points read in a closed set `K ⊆ A.image i` off which
-`g` vanishes. -/
+/-- The tuple of $`g \cdot b` vanishes off the points read in a closed set {lean}`K ⊆ A.image i` off
+which {lean}`g` vanishes. -/
 private theorem chartTuple_mem_chartAeZeroOff {i : Fin A.n} {K : Set E} (hKi : K ⊆ A.image i)
     (b : F) {g : Wkp μ (A.image i) p k}
     (hgK : ∀ᵐ y ∂μ.restrict (A.image i), y ∉ K → Wkp.value k g y = 0) :
@@ -672,7 +690,7 @@ private theorem chartTuple_mem_chartAeZeroOff {i : Fin A.n} {K : Set E} (hKi : K
     rw [hy, hgy fun hyK ↦ hyL (A.symm_mem_closure_dom_inter_preimage hKi hyK), mul_zero]
 
 omit [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
-/-- The tuple of `g • b` has norm at most `∑ₘ |bₘ| ‖g‖_{W^{k,p}}`. -/
+/-- The tuple of $`g \cdot b` has norm at most $`\sum_m |b_m| \, \lVert g \rVert_{W^{k,p}}`. -/
 private theorem norm_chartTuple_le (i : Fin A.n) (b : F) (g : Wkp μ (A.image i) p k) :
     ‖chartTuple μ p k i b g‖ ≤ (∑ m, ‖(finBasis ℝ F).repr b m‖) * ‖g‖ := by
   refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun m ↦ ?_
@@ -681,8 +699,8 @@ private theorem norm_chartTuple_le (i : Fin A.n) (b : F) (g : Wkp μ (A.image i)
     (Finset.single_le_sum (f := fun m ↦ ‖(finBasis ℝ F).repr b m‖) (fun _ _ ↦ norm_nonneg _)
       (Finset.mem_univ m)) (norm_nonneg _)
 
-/-- The chart data of an element whose chart-`i` components are the tuple of `g • b` are
-`y ↦ g y • b`. -/
+/-- The chart data of an element whose chart-{lean}`i` components are the tuple of $`g \cdot b` are
+$`y \mapsto g y \cdot b`. -/
 private theorem chartValueL_ae_eq_of_eq_chartTuple {i : Fin A.n} (b : F)
     (g : Wkp μ (A.image i) p k) {w : SobolevSection A μ p k}
     (hw : (w : A.sectionChartData.SobolevData μ p k) i = chartTuple μ p k i b g) :
@@ -703,11 +721,11 @@ private theorem chartValueL_ae_eq_of_eq_chartTuple {i : Fin A.n} (b : F)
 
 variable [IsManifold 𝓘(ℝ, E) 1 M]
 
-/-- **Extension by zero of a reading in one chart.** Under extension by zero at order `k`, for
-every closed set `K` inside the image of chart `i` and every vector `b` of the model fibre there is
-a constant `C ≥ 0` such that every Sobolev function `g ∈ W^{k,p}` of the chart image vanishing
-almost everywhere off `K` is, times `b`, the chart-`i` reading of an element of `W^{k,p}(V)` of
-norm at most `C ‖g‖_{W^{k,p}}`. -/
+/-- *Extension by zero of a reading in one chart.* Under extension by zero at order {lean}`k`, for
+every closed set {lean}`K` inside the image of chart {lean}`i` and every vector {lean}`b` of the
+model fibre there is a constant $`C \ge 0` such that every Sobolev function $`g \in W^{k,p}` of the
+chart image vanishing almost everywhere off {lean}`K` is, times {lean}`b`, the chart-{lean}`i`
+reading of an element of $`W^{k,p}(V)` of norm at most $`C \lVert g \rVert_{W^{k,p}}`. -/
 theorem exists_forall_norm_le_and_chartValueL_ae_eq_value (h : HasExtensionByZero A μ p k)
     {i : Fin A.n} {K : Set E} (hK : IsClosed K) (hKi : K ⊆ A.image i) (b : F) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ g : Wkp μ (A.image i) p k,
@@ -724,11 +742,11 @@ theorem exists_forall_norm_le_and_chartValueL_ae_eq_value (h : HasExtensionByZer
   exact (T.le_opNorm _).trans (mul_le_mul_of_nonneg_left (norm_chartTuple_le i b g)
     (norm_nonneg T))
 
-/-- **Extension by zero of a test function read in one chart.** Under extension by zero at order
-`k`, for every closed set `K` inside the image of chart `i` and every vector `b` of the model fibre
-there is a constant `C ≥ 0` such that every test function `ψ` on the chart image supported in `K`
-is, times `b`, the chart-`i` reading of an element of `W^{k,p}(V)` of norm at most
-`C ‖ψ‖_{W^{k,p}}`. -/
+/-- *Extension by zero of a test function read in one chart.* Under extension by zero at order
+{lean}`k`, for every closed set {lean}`K` inside the image of chart {lean}`i` and every vector
+{lean}`b` of the model fibre there is a constant $`C \ge 0` such that every test function $`\psi` on
+the chart image supported in {lean}`K` is, times {lean}`b`, the chart-{lean}`i` reading of an
+element of $`W^{k,p}(V)` of norm at most $`C \lVert \psi \rVert_{W^{k,p}}`. -/
 theorem exists_forall_norm_le_and_chartValueL_ae_eq (h : HasExtensionByZero A μ p k)
     {i : Fin A.n} {K : Set E} (hK : IsClosed K) (hKi : K ⊆ A.image i) (b : F) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ ψ : 𝓓(A.image i, ℝ), tsupport ψ ⊆ K →

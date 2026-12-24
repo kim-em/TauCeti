@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of maps into a fibre bundle by comparison of fibre coordinates
 
-A map `g` into the total space of a fibre bundle is `C^n` at a point if its base map is `C^n`
+A map $`g` into the total space of a fibre bundle is $`C^n` at a point if its base map is $`C^n`
 there and, near that point, its fibre coordinates in the preferred trivialization agree with the
-fibre coordinates of a `C^n` map `h` into another bundle with the same model fibre, possibly over
-a different base (`Bundle.contMDiffAt_totalSpace_of_eventuallyEq`). This is how fibrewise
+fibre coordinates of a $`C^n` map $`h` into another bundle with the same model fibre, possibly over
+a different base ({forward}`Bundle.contMDiffAt_totalSpace_of_eventuallyEq`). This is how fibrewise
 identifications of two bundles that agree in local frames are shown to be smooth.
 -/
 
@@ -37,8 +40,8 @@ variable {n : WithTop ℕ∞} {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E₂ : B₂ → Type*} [TopologicalSpace (TotalSpace G E₂)] [∀ x, TopologicalSpace (E₂ x)]
   [FiberBundle G E₂]
 
-/-- A map into a fibre bundle is `C^n` at a point if its base map is `C^n` there and, near that
-point, its fibre coordinates agree with those of a map into another bundle that is `C^n` there. -/
+/-- A map into a fibre bundle is $`C^n` at a point if its base map is $`C^n` there and, near that
+point, its fibre coordinates agree with those of a map into another bundle that is $`C^n` there. -/
 theorem contMDiffAt_totalSpace_of_eventuallyEq {g : X → TotalSpace G E₂}
     {h : X → TotalSpace G E₁} {p : X} (hg : ContMDiffAt IX IB₂ n (fun x ↦ (g x).proj) p)
     (hh : ContMDiffAt IX (IB₁.prod 𝓘(𝕜, G)) n h p)
@@ -48,8 +51,8 @@ theorem contMDiffAt_totalSpace_of_eventuallyEq {g : X → TotalSpace G E₂}
   rw [Bundle.contMDiffAt_totalSpace_iff]
   exact ⟨hg, (Bundle.contMDiffAt_totalSpace_iff.mp hh).2.congr_of_eventuallyEq hco⟩
 
-/-- A map into a fibre bundle is `C^n` if its base map is `C^n` and, near each point, its fibre
-coordinates agree with those of a `C^n` map into another bundle. -/
+/-- A map into a fibre bundle is $`C^n` if its base map is $`C^n` and, near each point, its fibre
+coordinates agree with those of a $`C^n` map into another bundle. -/
 theorem contMDiff_totalSpace_of_eventuallyEq {g : X → TotalSpace G E₂}
     {h : X → TotalSpace G E₁} (hg : ContMDiff IX IB₂ n fun x ↦ (g x).proj)
     (hh : ContMDiff IX (IB₁.prod 𝓘(𝕜, G)) n h)

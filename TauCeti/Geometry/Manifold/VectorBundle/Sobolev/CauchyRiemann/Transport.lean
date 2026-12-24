@@ -13,68 +13,75 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Highe
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Complex
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Complex
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the index under bundle isomorphisms
 
-Let `M` be a complex curve without boundary and let `Φ x : V x ≃L[ℂ] W x` be an isomorphism of
-complex vector bundles over `M`, smooth as a section of the real hom bundle. A real Cauchy–Riemann
-operator `D` on `V` is transported to the operator `σ ↦ Φ ∘ D (Φ⁻¹ σ)` on `W`
-(`TauCeti.sectionTransport`), which is again a real Cauchy–Riemann operator, smooth when `D` is
-(`TauCeti.contMDiffCovariantDerivativeOn_sectionTransport`).
-This file proves that on a closed surface the realizations of `D` and of its transport,
-`W^{k+1,p} → W^{k,p}` for every finite order `k` and finite exponent `p ≥ 1`, have the same
-index (McDuff–Salamon, proof of Theorem C.1.10, step 1).
+Let $`M` be a complex curve without boundary and let a continuous $`\mathbb{C}`-linear equivalence
+$`\Phi(x)` from $`V(x)` to $`W(x)` be an isomorphism of complex vector bundles over $`M`, smooth as
+a section of the real hom bundle. A real Cauchy–Riemann operator $`D` on $`V` is transported to the
+operator $`\sigma \mapsto \Phi \circ D(\Phi^{-1}(\sigma))` on $`W`
+({name}`TauCeti.sectionTransport`), which is again a real Cauchy–Riemann operator, smooth when $`D`
+is ({name}`TauCeti.contMDiffCovariantDerivativeOn_sectionTransport`). This file proves that on a
+closed surface the realizations of $`D` and of its transport, $`W^{k+1,p} \to W^{k,p}` for every
+finite order $`k` and finite exponent $`p \ge 1`, have the same index (McDuff–Salamon, proof of
+Theorem C.1.10, step 1).
 
-The Sobolev spaces of `W` use the charts of the finite bundle atlas `A` of `V`, via
-`A.ofBaseSet h`. The isomorphism `Φ` induces `TauCeti.SobolevSection.bundleEquivL` at order
-`k + 1` on sections and `TauCeti.zeroOneTransportEquivL` at order `k` on `(0,1)`-forms.
-Complex linearity ensures that the latter sends `(0,1)`-forms to `(0,1)`-forms. These
-isomorphisms intertwine the two realizations by
-`TauCeti.IsRealCauchyRiemannOperator.zeroOneTransportEquivL_comp_sobolevSuccL`. They
-intertwine on smooth sections by the smooth operator identity, and smooth sections are dense
-in `W^{k+1,p}` (`TauCeti.SobolevSection.denseRange_ofContMDiffSection`). Conjugation by
-isomorphisms preserves Fredholmness and the index. The `W^{1,p} → L^p` results are the case
-`k = 0`.
+The Sobolev spaces of $`W` use the charts of the finite bundle atlas $`A` of $`V`, via
+{name}`TauCeti.FiniteBundleAtlas.ofBaseSet` of $`A` and $`h`. The isomorphism $`\Phi` induces
+{name}`TauCeti.SobolevSection.bundleEquivL` at order $`k + 1` on sections and
+{forward}`TauCeti.zeroOneTransportEquivL` at order $`k` on $`(0,1)`-forms. Complex linearity ensures
+that the latter sends $`(0,1)`-forms to $`(0,1)`-forms. These isomorphisms intertwine the two
+realizations by
+{forward}`TauCeti.IsRealCauchyRiemannOperator.zeroOneTransportEquivL_comp_sobolevSuccL`. They
+intertwine on smooth sections by the smooth operator identity, and smooth sections are dense in
+$`W^{k+1,p}` ({name}`TauCeti.SobolevSection.denseRange_ofContMDiffSection`). Conjugation by
+isomorphisms preserves Fredholmness and the index. The $`W^{1,p} \to L^p` results are the case
+$`k = 0`.
 
-Two smooth real Cauchy–Riemann operators on the same bundle that agree on `C¹` sections have the
+Two smooth real Cauchy–Riemann operators on the same bundle that agree on $`C^1` sections have the
 same order-one realization for finite exponents. In particular, a transported operator may be
-replaced by any operator with the same action on `C¹` sections
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL_congr`).
+replaced by any operator with the same action on $`C^1` sections
+({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_congr`).
 
-Since `Φ` is complex linear, both isomorphisms commute with multiplication by `i`
-(`TauCeti.SobolevSection.bundleEquivL_almostComplexStructure`,
-`TauCeti.zeroOneTransportEquivL_almostComplexStructure`).
+Since $`\Phi` is complex linear, both isomorphisms commute with multiplication by $`i`
+({forward}`TauCeti.SobolevSection.bundleEquivL_almostComplexStructure`,
+{forward}`TauCeti.zeroOneTransportEquivL_almostComplexStructure`).
 
 ## Main definitions
 
-* `TauCeti.zeroOneTransportEquivL`: the isomorphism of Sobolev `(0,1)`-forms induced by `Φ`.
+* {forward}`TauCeti.zeroOneTransportEquivL`: the isomorphism of Sobolev $`(0,1)`-forms induced by
+  $`\Phi`.
 
 ## Main results
 
-* `TauCeti.SobolevSection.bundleEquivL_almostComplexStructure`,
-  `TauCeti.zeroOneTransportEquivL_almostComplexStructure`: the isomorphisms induced by `Φ` commute
-  with multiplication by `i`.
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevL_congr`: operators agreeing on `C¹` sections have
-  the same realization.
-* `TauCeti.chartValueL_zeroOneTransportEquivL_symm_ae_coord`: the inverse isomorphism of
-  `(0,1)`-forms sends `θ` to `Φ⁻¹ ∘ θ`.
-* `TauCeti.IsRealCauchyRiemannOperator.zeroOneTransportEquivL_comp_sobolevL`: the induced
-  isomorphisms intertwine the realizations of `D` and of its transport.
-* `TauCeti.IsRealCauchyRiemannOperator.zeroOneTransportEquivL_comp_sobolevSuccL` and
-  `TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_sectionTransport`: the corresponding
-  intertwining and index equality at every finite Sobolev order.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport`: the realization of the
-  transport has the index of the realization of `D`; it is Fredholm for `1 < p < ∞` by
-  `TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL` applied to
-  `TauCeti.IsRealCauchyRiemannOperator.transport_of_contMDiff`.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport_of_atlas`: the same with the
-  realization of the transport built on any finite bundle atlas of `W`, since the index does not
-  depend on the atlas (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_atlas`).
+* {forward}`TauCeti.SobolevSection.bundleEquivL_almostComplexStructure`,
+  {forward}`TauCeti.zeroOneTransportEquivL_almostComplexStructure`: the isomorphisms induced by
+  $`\Phi` commute with multiplication by $`i`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_congr`: operators agreeing on $`C^1`
+  sections have the same realization.
+* {forward}`TauCeti.chartValueL_zeroOneTransportEquivL_symm_ae_coord`: the inverse isomorphism of
+  $`(0,1)`-forms sends $`\theta` to $`\Phi^{-1} \circ \theta`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.zeroOneTransportEquivL_comp_sobolevL`: the induced
+  isomorphisms intertwine the realizations of $`D` and of its transport.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.zeroOneTransportEquivL_comp_sobolevSuccL` and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevSuccL_sectionTransport`: the
+  corresponding intertwining and index equality at every finite Sobolev order.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport`: the realization of
+  the transport has the index of the realization of $`D`; it is Fredholm for $`1 < p < \infty` by
+  {name}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL` applied to
+  {name}`TauCeti.IsRealCauchyRiemannOperator.transport_of_contMDiff`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport_of_atlas`: the same
+  with the realization of the transport built on any finite bundle atlas of $`W`, since the index
+  does not depend on the atlas
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_atlas`).
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, proof of Theorem C.1.10, step 1.
 -/
 
@@ -109,15 +116,15 @@ local instance instVectorBundleRealTransportV : VectorBundle ℝ F V :=
 local instance instVectorBundleRealTransportW : VectorBundle ℝ G W :=
   VectorBundle.restrictScalars ℝ ℂ G W
 
-/-! ### Sobolev `(0,1)`-forms -/
+/-! ### Sobolev $`(0,1)`-forms -/
 
 variable (μ : Measure ℂ) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-/-- **Complex linear maps preserve Sobolev `(0,1)`-forms.** An element of `W^{k,p}` of `W`-valued
-one-forms whose chart data are the readings of `L ∘ θ`, for fibrewise complex linear maps `L` and a
-one-form `θ` which is a `(0,1)`-form almost everywhere in every chart, is a Sobolev
-`(0,1)`-form. -/
+/-- *Complex linear maps preserve Sobolev $`(0,1)`-forms.* An element of $`W^{k,p}` of
+{lean}`W`-valued one-forms whose chart data are the readings of $`L \circ \theta`, for fibrewise
+complex linear maps {lean}`L` and a one-form {lean}`θ` which is a $`(0,1)`-form almost everywhere in
+every chart, is a Sobolev $`(0,1)`-form. -/
 theorem mem_zeroOneSobolevSections_of_comp {B : FiniteBundleAtlas ℂ M G W}
     {w : SobolevSection B.tangentHom μ p k} (L : ∀ x, V x →L[ℂ] W x)
     {θ : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
@@ -139,7 +146,7 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] [ContMDiffVectorBundle �
   (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt G W (A.center i)).baseSet)
 
 include hΦ in
-/-- A complex linear smooth bundle isomorphism sends Sobolev `(0,1)`-forms to `(0,1)`-forms. -/
+/-- A complex linear smooth bundle isomorphism sends Sobolev $`(0,1)`-forms to $`(0,1)`-forms. -/
 theorem tangentHomEquivL_mem_zeroOneSobolevSections {w : SobolevSection A.tangentHom μ p k}
     (hw : w ∈ zeroOneSobolevSections A μ p k) :
     SobolevSection.tangentHomEquivL A h μ p k hΦ w ∈
@@ -155,8 +162,8 @@ theorem tangentHomEquivL_mem_zeroOneSobolevSections {w : SobolevSection A.tangen
     rwa [← image_ofBaseSet (h := h)] at this
 
 include hΦ in
-/-- The inverse of a complex linear smooth bundle isomorphism sends Sobolev `(0,1)`-forms to
-`(0,1)`-forms. -/
+/-- The inverse of a complex linear smooth bundle isomorphism sends Sobolev $`(0,1)`-forms to
+$`(0,1)`-forms. -/
 theorem tangentHomEquivL_symm_mem_zeroOneSobolevSections
     {w : SobolevSection (A.ofBaseSet h).tangentHom μ p k}
     (hw : w ∈ zeroOneSobolevSections (A.ofBaseSet h) μ p k) :
@@ -171,10 +178,10 @@ theorem tangentHomEquivL_symm_mem_zeroOneSobolevSections
   · have := (ae_image_tangentHom_iff (A.ofBaseSet h) μ i).1 (h01 i)
     rwa [image_ofBaseSet] at this
 
-/-- **Bundle isomorphisms act on Sobolev `(0,1)`-forms.** The isomorphism of Banach spaces
-`W^{k,p}(Λ^{0,1} ⊗ V) ≃ W^{k,p}(Λ^{0,1} ⊗ W)` induced by a smooth complex bundle isomorphism `Φ`,
-sending a `(0,1)`-form `θ` to `Φ ∘ θ`. It is the restriction of
-`TauCeti.SobolevSection.tangentHomEquivL`. -/
+/-- *Bundle isomorphisms act on Sobolev $`(0,1)`-forms.* The isomorphism of Banach spaces
+$`W^{k,p}(\Lambda^{0,1} \otimes V) \simeq W^{k,p}(\Lambda^{0,1} \otimes W)` induced by a smooth
+complex bundle isomorphism {lean}`Φ`, sending a $`(0,1)`-form $`\theta` to $`\Phi \circ \theta`. It
+is the restriction of {name}`TauCeti.SobolevSection.tangentHomEquivL`. -/
 def zeroOneTransportEquivL :
     zeroOneSobolevSections A μ p k ≃L[ℝ] zeroOneSobolevSections (A.ofBaseSet h) μ p k :=
   .ofContinuousLinearMap
@@ -193,15 +200,15 @@ def zeroOneTransportEquivL :
     (ContinuousLinearMap.ext fun _ ↦ Subtype.ext <|
       (SobolevSection.tangentHomEquivL A h μ p k hΦ).symm_apply_apply _)
 
-/-- The underlying one-form of the image of a `(0,1)`-form under `zeroOneTransportEquivL`. -/
+/-- The underlying one-form of the image of a $`(0,1)`-form under {name}`zeroOneTransportEquivL`. -/
 @[simp]
 theorem coe_zeroOneTransportEquivL_apply (w : zeroOneSobolevSections A μ p k) :
     (zeroOneTransportEquivL μ p k hΦ A h w : SobolevSection (A.ofBaseSet h).tangentHom μ p k) =
       SobolevSection.tangentHomEquivL A h μ p k hΦ w :=
   (rfl)
 
-/-- The underlying one-form of the image of a `(0,1)`-form under the inverse of
-`zeroOneTransportEquivL`. -/
+/-- The underlying one-form of the image of a $`(0,1)`-form under the inverse of
+{name}`zeroOneTransportEquivL`. -/
 @[simp]
 theorem coe_zeroOneTransportEquivL_symm_apply
     (w : zeroOneSobolevSections (A.ofBaseSet h) μ p k) :
@@ -210,8 +217,8 @@ theorem coe_zeroOneTransportEquivL_symm_apply
   (rfl)
 
 variable {μ p k hΦ A h} in
-/-- The image under the inverse of `zeroOneTransportEquivL` of a `(0,1)`-form with one-form `θ`
-has one-form `Φ⁻¹ ∘ θ`. -/
+/-- The image under the inverse of {name}`zeroOneTransportEquivL` of a $`(0,1)`-form with one-form
+{lean}`θ` has one-form $`\Phi^{-1} \circ \theta`. -/
 theorem chartValueL_zeroOneTransportEquivL_symm_ae_coord
     {w : zeroOneSobolevSections (A.ofBaseSet h) μ p k}
     {θ : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] W x}
@@ -231,9 +238,9 @@ theorem chartValueL_zeroOneTransportEquivL_symm_ae_coord
 
 /-! ### Complex linearity -/
 
-/-- **Complex bundle isomorphisms are complex linear on Sobolev sections.** The isomorphism
-`W^{k,p}(V) ≃ W^{k,p}(W)` induced by a smooth complex bundle isomorphism `Φ`
-(`TauCeti.SobolevSection.bundleEquivL`) commutes with multiplication by `i`. -/
+/-- *Complex bundle isomorphisms are complex linear on Sobolev sections.* The isomorphism
+$`W^{k,p}(V) \simeq W^{k,p}(W)` induced by a smooth complex bundle isomorphism {lean}`Φ`
+({name}`TauCeti.SobolevSection.bundleEquivL`) commutes with multiplication by $`i`. -/
 theorem SobolevSection.bundleEquivL_almostComplexStructure (w : SobolevSection A μ p k) :
     bundleEquivL A h μ p k hΦ (almostComplexStructure A μ p k w) =
       almostComplexStructure (A.ofBaseSet h) μ p k (bundleEquivL A h μ p k hΦ w) := by
@@ -247,9 +254,10 @@ theorem SobolevSection.bundleEquivL_almostComplexStructure (w : SobolevSection A
       (chartValueL_bundleMapL_ae_coord (h := h) (hΦ := hΦ) hs i)
 
 variable [∀ x, ContinuousSMul ℂ (V x)] [∀ x, ContinuousSMul ℂ (W x)] in
-/-- **Complex bundle isomorphisms are complex linear on Sobolev `(0,1)`-forms.** The isomorphism
-`W^{k,p}(Λ^{0,1} ⊗ V) ≃ W^{k,p}(Λ^{0,1} ⊗ W)` induced by a smooth complex bundle isomorphism `Φ`
-(`TauCeti.zeroOneTransportEquivL`) commutes with multiplication by `i`. -/
+/-- *Complex bundle isomorphisms are complex linear on Sobolev $`(0,1)`-forms.* The isomorphism
+$`W^{k,p}(\Lambda^{0,1} \otimes V) \simeq W^{k,p}(\Lambda^{0,1} \otimes W)` induced by a smooth
+complex bundle isomorphism {lean}`Φ` ({name}`TauCeti.zeroOneTransportEquivL`) commutes with
+multiplication by $`i`. -/
 theorem zeroOneTransportEquivL_almostComplexStructure (w : zeroOneSobolevSections A μ p k) :
     zeroOneTransportEquivL μ p k hΦ A h
         (zeroOneSobolevSections.almostComplexStructure A μ p k w) =
@@ -280,9 +288,10 @@ variable [T2Space M] {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, �
   (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
 
 omit [ContMDiffVectorBundle ∞ G W 𝓘(ℝ, ℂ)] in
-/-- **The realization only sees `C¹` sections.** Two smooth real Cauchy–Riemann operators on `V`
-which agree on `C¹` sections have the same realization `W^{1,p} → L^p`, for `1 ≤ p < ∞`: `C¹`
-sections are dense in `W^{1,p}`, and on them the realization is the operator. -/
+/-- *The realization only sees $`C^1` sections.* Two smooth real Cauchy–Riemann operators on
+{lean}`V` which agree on $`C^1` sections have the same realization $`W^{1,p} \to L^p`, for
+$`1 \le p < \infty`: $`C^1` sections are dense in $`W^{1,p}`, and on them the realization is the
+operator. -/
 theorem sobolevL_congr {D' : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hD' : IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) D')
     (hD's : ContMDiffCovariantDerivativeOn F ∞ D' univ)
@@ -305,7 +314,7 @@ theorem sobolevL_congr {D' : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ
     exact key
 
 /-- A smooth bundle isomorphism intertwines the realizations of a real Cauchy–Riemann
-operator and of its transport on `W^{k+1,p}` sections and `W^{k,p}` forms, for finite `p ≥ 1`.
+operator and of its transport on $`W^{k+1,p}` sections and $`W^{k,p}` forms, for finite $`p \ge 1`.
 The source and target atlases use the same base charts. -/
 theorem zeroOneTransportEquivL_comp_sobolevSuccL (hp : p ≠ ⊤) :
     (zeroOneTransportEquivL μ p k hΦ A h :
@@ -348,7 +357,7 @@ theorem zeroOneTransportEquivL_comp_sobolevSuccL (hp : p ≠ ⊤) :
     simp only [hμ, ContMDiffSection.coeFn_mk, hDs'] at key
     exact key
 
-/-- At every finite Sobolev order over the same base charts and for finite `p ≥ 1`, the
+/-- At every finite Sobolev order over the same base charts and for finite $`p \ge 1`, the
 realizations of a smooth operator and its transport along a smooth bundle isomorphism have the
 same index. -/
 theorem index_sobolevSuccL_sectionTransport (hp : p ≠ ⊤) :
@@ -360,10 +369,11 @@ theorem index_sobolevSuccL_sectionTransport (hp : p ≠ ⊤) :
   rw [ContinuousLinearMap.index_equiv_comp, ContinuousLinearMap.index_comp_equiv] at hindex
   exact hindex.symm
 
-/-- **The isomorphisms induced by `Φ` intertwine the realizations.** For `1 ≤ p < ∞`, the
-realization `W^{1,p}(W) → L^p(Λ^{0,1} ⊗ W)` of the transport of `D` along `Φ`, composed with the
-isomorphism `W^{1,p}(V) ≃ W^{1,p}(W)`, is the realization of `D` followed by the isomorphism
-`L^p(Λ^{0,1} ⊗ V) ≃ L^p(Λ^{0,1} ⊗ W)`. -/
+/-- *The isomorphisms induced by {lean}`Φ` intertwine the realizations.* For $`1 \le p < \infty`,
+the realization $`W^{1,p}(W) \to L^p(\Lambda^{0,1} \otimes W)` of the transport of {lean}`D` along
+{lean}`Φ`, composed with the isomorphism $`W^{1,p}(V) \simeq W^{1,p}(W)`, is the realization of
+{lean}`D` followed by the isomorphism
+$`L^p(\Lambda^{0,1} \otimes V) \simeq L^p(\Lambda^{0,1} \otimes W)`. -/
 theorem zeroOneTransportEquivL_comp_sobolevL (hp : p ≠ ⊤) :
     (zeroOneTransportEquivL μ p 0 hΦ A h :
         zeroOneSobolevSections A μ p 0 →L[ℝ] zeroOneSobolevSections (A.ofBaseSet h) μ p 0).comp
@@ -376,10 +386,12 @@ theorem zeroOneTransportEquivL_comp_sobolevL (hp : p ≠ ⊤) :
   simpa only [sobolevSuccL_zero] using
     zeroOneTransportEquivL_comp_sobolevSuccL μ p 0 hΦ A h hD hDs hp
 
-/-- **The index is invariant under bundle isomorphisms** (McDuff–Salamon, proof of Theorem C.1.10,
-step 1). On a closed surface, the realizations `W^{1,p} → L^p` of a smooth real Cauchy–Riemann
-operator `D` on `V` and of its transport `σ ↦ Φ ∘ D (Φ⁻¹ σ)` along a smooth bundle isomorphism
-`Φ : V ≃ W` have the same index, for every finite `p ≥ 1` (they are Fredholm for `p > 1`). -/
+/-- *The index is invariant under bundle isomorphisms* (McDuff–Salamon, proof of Theorem C.1.10,
+step 1). On a closed surface, the realizations $`W^{1,p} \to L^p` of a smooth real Cauchy–Riemann
+operator {lean}`D` on {lean}`V` and of its transport
+$`\sigma \mapsto \Phi \circ D(\Phi^{-1}(\sigma))` along a smooth bundle isomorphism
+$`\Phi : V \simeq W` have the same index, for every finite $`p \ge 1` (they are Fredholm for
+$`p > 1`). -/
 theorem index_sobolevL_sectionTransport (hp_top : p ≠ ⊤) :
     ((hD.transport_of_contMDiff hΦ).sobolevL
       (A.ofBaseSet h) (hDs.sectionTransport_of_contMDiff hΦ)
@@ -387,10 +399,11 @@ theorem index_sobolevL_sectionTransport (hp_top : p ≠ ⊤) :
   simpa only [sobolevSuccL_zero] using
     index_sobolevSuccL_sectionTransport μ p 0 hΦ A h hD hDs hp_top
 
-/-- **The index is invariant under bundle isomorphisms, for any atlases.** On a closed surface, the
-realization `W^{1,p} → L^p` of a smooth real Cauchy–Riemann operator `D` on `V`, built on a finite
-bundle atlas `A` of `V`, and that of its transport along a smooth bundle isomorphism `Φ : V ≃ W`,
-built on any finite bundle atlas `B` of `W`, have the same index, for every finite `p ≥ 1`. -/
+/-- *The index is invariant under bundle isomorphisms, for any atlases.* On a closed surface, the
+realization $`W^{1,p} \to L^p` of a smooth real Cauchy–Riemann operator {lean}`D` on {lean}`V`,
+built on a finite bundle atlas {lean}`A` of {lean}`V`, and that of its transport along a smooth
+bundle isomorphism $`\Phi : V \simeq W`, built on any finite bundle atlas {lean}`B` of {lean}`W`,
+have the same index, for every finite $`p \ge 1`. -/
 theorem index_sobolevL_sectionTransport_of_atlas (B : FiniteBundleAtlas ℂ M G W)
     (hp_top : p ≠ ⊤) :
     ((hD.transport_of_contMDiff hΦ).sobolevL B (hDs.sectionTransport_of_contMDiff hΦ)

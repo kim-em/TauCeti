@@ -8,14 +8,17 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Analysis.ODE.Caratheodory
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear equations along a family of tangent spaces
 
-Let `i : Q → M` be a map into a manifold and let `L u q` be endomorphisms of the tangent spaces
-`T_{i q} M`, jointly continuous in `(u, q) ∈ ℝ × Q` in tangent coordinates. For each `q`, the
-linear equation `A' = L(u, q) A` for endomorphisms `A u` of `T_{i q} M` has at most one solution
-with a given value at a given time.
+Let $`i : Q \to M` be a map into a manifold and let $`L(u, q)` be endomorphisms of the tangent
+spaces $`T_{i q} M`, jointly continuous in $`(u, q) \in \mathbb{R} \times Q` in tangent coordinates.
+For each $`q`, the linear equation $`A' = L(u, q) A` for endomorphisms $`A(u)` of $`T_{i q} M` has
+at most one solution with a given value at a given time.
 
 This is the uniqueness step identifying the differentials of a time-dependent flow with the
 solution of a prescribed variational equation, as in the contact flows with a prescribed
@@ -23,8 +26,8 @@ linearization along a submanifold.
 
 ## Main results
 
-* `TauCeti.Manifold.eq_of_hasDerivAt_comp_of_continuousAt_inTangentCoordinates`: solutions of
-  `A' = L(u, q) A` agreeing at one time agree everywhere, for `L` continuous in tangent
+* {forward}`TauCeti.Manifold.eq_of_hasDerivAt_comp_of_continuousAt_inTangentCoordinates`: solutions
+  of $`A' = L(u, q) A` agreeing at one time agree everywhere, for $`L` continuous in tangent
   coordinates.
 -/
 
@@ -39,9 +42,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Q : Type*} [TopologicalSpace Q] {i : Q → M}
   {L : ℝ → (q : Q) → TangentSpace I (i q) →L[ℝ] TangentSpace I (i q)}
 
-/-- **Uniqueness for the linear equation `A' = L(u, q) A`.** If the endomorphisms `L u q` of
-`T_{i q} M` are jointly continuous in `(u, q)` in tangent coordinates, then two solutions of
-`A' = L(u, q) A` which agree at one time `s` agree at every time `t`. -/
+/-- *Uniqueness for the linear equation $`A' = L(u, q) A`.* If the endomorphisms $`L(u, q)` of
+$`T_{i q} M` are jointly continuous in $`(u, q)` in tangent coordinates, then two solutions of
+$`A' = L(u, q) A` which agree at one time {lean}`s` agree at every time {lean}`t`. -/
 theorem eq_of_hasDerivAt_comp_of_continuousAt_inTangentCoordinates
     (hL : ∀ p₀ : ℝ × Q, ContinuousAt
       (inTangentCoordinates I I (fun p : ℝ × Q ↦ i p.2) (fun p ↦ i p.2)

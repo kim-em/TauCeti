@@ -12,65 +12,72 @@ import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Annihilator.Basi
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.SmoothRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the kernel and cokernel of smooth real Cauchy–Riemann operators
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V`. In chart `i` it
-reads `∂bar uᵢ + Zᵢ uᵢ`, where `Zᵢ` is the smooth zeroth-order term
-`TauCeti.FiniteBundleAtlas.chartZeroOrder`
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`).
-A `(0,1)`-form is complex antilinear, so it is determined by its value on `1`, and the equation
-`∂bar u + Z u = 0` is the real Cauchy–Riemann equation `∂ₛu + i ∂ₜu + 2 Z(u)(1) = 0` of the
-planar theory.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V`. In chart $`i` it
+reads $`\partial\operatorname{bar}(u_i) + Z_i(u_i)`, where $`Z_i` is the smooth zeroth-order term
+{name}`TauCeti.FiniteBundleAtlas.chartZeroOrder`
+({name}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`). A $`(0,1)`-form is complex
+antilinear, so it is determined by its value on $`1`, and the equation
+$`\partial\operatorname{bar}(u) + Z(u) = 0` is the real Cauchy–Riemann equation
+$`\partial_s u + i \partial_t u + 2 Z(u)(1) = 0` of the planar theory.
 
-* **Kernel.** For `1 < p ≤ ∞`, an element `w` of `W^{1,p}(Σ, V)` with `D w = 0`
-  (`TauCeti.IsRealCauchyRiemannOperator.sobolevL`) is a smooth section `s` with `D s = 0`
-  (`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`). This is the case
-  of the zero form in the smooth range regularity of `CauchyRiemann/SmoothRange.lean`
-  (`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiffSection_of_sobolevL_eq_ofContMDiffSection`):
-  in chart `i`, the chart data `u` of `w` and their weak derivative solve
-  `∂ₛu + i ∂ₜu + 2 Zᵢ(u)(1) = 0` almost everywhere, so `u` agrees almost everywhere with a smooth
-  function. The planar theorem behind this works by duality and needs no exponent above `2`. The
-  smooth chart functions glue to a smooth section
-  (`TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`).
-* **Independence of the exponent.** Conversely, the Sobolev section of a `C¹` section `s` with
-  `D s = 0` is in the kernel at every exponent
-  (`TauCeti.IsRealCauchyRiemannOperator.ofContMDiffSection_mem_ker_sobolevL_iff`). So for
-  `1 < p, p' ≤ ∞` the kernels at `p` and `p'` are linearly equivalent through the smooth sections
-  they consist of (`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv`), and have the same
-  dimension.
-* **The adjoint equation, in a chart.** A locally `L^q` covector field `ηᵢ : ℂ → (F →L[ℝ] ℝ)`,
-  `q > 1`, that annihilates the value on `1` of `∂bar φ + Zᵢ φ` for every test function `φ` on an
-  open subset of the image of chart `i` agrees almost everywhere there with a smooth field
-  (`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_ae_eq_of_forall_integral_eq_zero`). This
-  is the planar statement
-  `TauCeti.exists_contDiffOn_ae_eq_of_forall_integral_apply_cauchyRiemann_eq_zero` for `J = i` and
-  `S = 2 Zᵢ(·)(1)`. The fields representing an annihilator of the range of the realization of `D`
-  in a chart solve this equation (`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`).
+* *Kernel.* For $`1 < p \le \infty`, an element $`w` of $`W^{1,p}(\Sigma, V)` with $`D(w) = 0`
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`) is a smooth section $`s` with $`D(s) = 0`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`). This is the
+  case of the zero form in the smooth range regularity of
+  {module}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.SmoothRange`
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiffSection_of_sobolevL_eq_ofContMDiffSection`):
+  in chart $`i`, the chart data $`u` of $`w` and their weak derivative solve
+  $`\partial_s u + i \partial_t u + 2 Z_i(u)(1) = 0` almost everywhere, so $`u` agrees almost
+  everywhere with a smooth function. The planar theorem behind this works by duality and needs no
+  exponent above $`2`. The smooth chart functions glue to a smooth section
+  ({name}`TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`).
+* *Independence of the exponent.* Conversely, the Sobolev section of a $`C^1` section $`s` with
+  $`D(s) = 0` is in the kernel at every exponent
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.ofContMDiffSection_mem_ker_sobolevL_iff`). So for
+  $`1 < p, p' \le \infty` the kernels at $`p` and $`p'` are linearly equivalent through the smooth
+  sections they consist of ({forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv`), and
+  have the same dimension.
+* *The adjoint equation, in a chart.* A locally $`L^q` covector field $`\eta_i`, a function from
+  $`\mathbb{C}` to the continuous $`\mathbb{R}`-linear maps from $`F` to $`\mathbb{R}`,, $`q > 1`,
+  that annihilates the value on $`1` of $`\partial\operatorname{bar}(\varphi) + Z_i(\varphi)` for
+  every test function $`\varphi` on an open subset of the image of chart $`i` agrees almost
+  everywhere there with a smooth field
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_ae_eq_of_forall_integral_eq_zero`).
+  This is the planar statement
+  {name}`TauCeti.exists_contDiffOn_ae_eq_of_forall_integral_apply_cauchyRiemann_eq_zero` for
+  $`J = i` and $`S = 2 Z_i(\cdot)(1)`. The fields representing an annihilator of the range of the
+  realization of $`D` in a chart solve this equation
+  ({name}`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`: a kernel element of
-  the `W^{1,p} → Lᵖ` realization, `p > 1`, is the Sobolev section of a smooth section in the
-  kernel of `D`.
-* `TauCeti.IsRealCauchyRiemannOperator.ofContMDiffSection_mem_ker_sobolevL_iff`: the Sobolev
-  section of a `C¹` section `s` is in the kernel exactly when `D s = 0`.
-* `TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquivComap`: the kernel, for `p > 1`, is
-  linearly equivalent to the space of `C¹` sections whose Sobolev sections lie in it.
-* `TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv`,
-  `TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_eq`: the kernels at two
-  exponents `p, p' > 1` are linearly equivalent, so they have the same dimension.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_ae_eq_of_forall_integral_eq_zero`:
-  a weak solution of the adjoint equation of `D` in a chart is smooth.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_forall_eq_setIntegral_of_annihilator`:
-  a smooth covector field represents each annihilator locally for every `1 ≤ p < ∞`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`: a kernel
+  element of the $`W^{1,p} \to L^p` realization, $`p > 1`, is the Sobolev section of a smooth
+  section in the kernel of $`D`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.ofContMDiffSection_mem_ker_sobolevL_iff`: the
+  Sobolev section of a $`C^1` section $`s` is in the kernel exactly when $`D(s) = 0`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquivComap`: the kernel, for $`p > 1`, is
+  linearly equivalent to the space of $`C^1` sections whose Sobolev sections lie in it.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_eq`: the kernels at two
+  exponents $`p, p' > 1` are linearly equivalent, so they have the same dimension.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_ae_eq_of_forall_integral_eq_zero`:
+  a weak solution of the adjoint equation of $`D` in a chart is smooth.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_forall_eq_setIntegral_of_annihilator`:
+  a smooth covector field represents each annihilator locally for every $`1 \le p < \infty`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i) and its proof, Theorem C.2.3, and Appendix B.4.
 -/
 
@@ -109,8 +116,9 @@ namespace IsRealCauchyRiemannOperator
 /-! ### The kernel -/
 
 include hD hDs in
-/-- **Smooth kernel elements.** A `C¹` section `s` with `D s = 0` has its Sobolev section in the
-kernel of the realization `W^{1,p}(Σ, V) → Lᵖ(Σ, Λ^{0,1} ⊗ V)`, for every `1 ≤ p ≤ ∞`. -/
+/-- *Smooth kernel elements.* A $`C^1` section {lean}`s` with {lean}`D s = 0` has its Sobolev
+section in the kernel of the realization
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)`, for every $`1 \le p \le \infty`. -/
 theorem sobolevL_ofContMDiffSection_eq_zero {s : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯} (hs : ∀ x, D s x = 0) :
     hD.sobolevL A hDs volume p (SobolevSection.ofContMDiffSection A volume p 1 s) = 0 := by
   refine Subtype.ext ((coe_sobolevL_ofContMDiffSection A hD hDs volume p (η := 0)
@@ -118,9 +126,9 @@ theorem sobolevL_ofContMDiffSection_eq_zero {s : Cₛ^1⟮𝓘(ℝ, ℂ); F, V�
   rw [map_zero, ZeroMemClass.coe_zero]
 
 include hD hDs in
-/-- **The kernel equation for smooth sections.** If the Sobolev section of a `C¹` section `s` that
-is smooth is in the kernel of the realization of `D`, then `D s = 0` everywhere: `D s` is
-continuous and its chart readings vanish almost everywhere. -/
+/-- *The kernel equation for smooth sections.* If the Sobolev section of a $`C^1` section {lean}`s`
+that is smooth is in the kernel of the realization of {lean}`D`, then {lean}`D s = 0` everywhere:
+{lean}`D s` is continuous and its chart readings vanish almost everywhere. -/
 theorem apply_eq_zero_of_sobolevL_ofContMDiffSection_eq_zero {s : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ (T% (⇑s)))
     (h : hD.sobolevL A hDs volume p (SobolevSection.ofContMDiffSection A volume p 1 s) = 0)
@@ -133,10 +141,11 @@ theorem apply_eq_zero_of_sobolevL_ofContMDiffSection_eq_zero {s : Cₛ^1⟮𝓘(
   simpa using congrFun h₀ x
 
 include hD hDs in
-/-- **Kernel regularity on closed surfaces** (McDuff–Salamon, Theorem C.1.10 (i), proved as
-Theorem C.2.3, for smooth operators). For `1 < p ≤ ∞`, an element `w` of the kernel of the
-realization `W^{1,p}(Σ, V) → Lᵖ(Σ, Λ^{0,1} ⊗ V)` of a smooth real Cauchy–Riemann operator `D` is
-the Sobolev section of a smooth section `s` with `D s = 0`. -/
+/-- *Kernel regularity on closed surfaces* (McDuff–Salamon, Theorem C.1.10 (i), proved as Theorem
+C.2.3, for smooth operators). For $`1 < p \le \infty`, an element {lean}`w` of the kernel of the
+realization $`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)` of a smooth real
+Cauchy–Riemann operator {lean}`D` is the Sobolev section of a smooth section $`s` with $`D(s) = 0`.
+-/
 theorem exists_contMDiff_of_sobolevL_eq_zero (hp : 1 < p) {w : SobolevSection A volume p 1}
     (hw : hD.sobolevL A hDs volume p w = 0) :
     ∃ (s : Π x : M, V x) (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ (T% s)),
@@ -157,9 +166,10 @@ theorem exists_contMDiff_of_sobolevL_eq_zero (hp : 1 < p) {w : SobolevSection A 
 /-! ### Independence of the exponent -/
 
 include hD hDs in
-/-- **The kernel is the space of `C¹` solutions.** For `1 < p ≤ ∞`, the Sobolev section of a `C¹`
-section `s` is in the kernel of the realization `W^{1,p}(Σ, V) → Lᵖ(Σ, Λ^{0,1} ⊗ V)` exactly when
-`D s = 0`. The condition does not involve `p`. -/
+/-- *The kernel is the space of $`C^1` solutions.* For $`1 < p \le \infty`, the Sobolev section of a
+$`C^1` section {lean}`s` is in the kernel of the realization
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)` exactly when {lean}`D s = 0`. The
+condition does not involve {lean}`p`. -/
 theorem ofContMDiffSection_mem_ker_sobolevL_iff (hp : 1 < p)
     (s : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); F, V⟯) :
     SobolevSection.ofContMDiffSection A volume p 1 s ∈ (hD.sobolevL A hDs volume p).ker ↔
@@ -170,8 +180,8 @@ theorem ofContMDiffSection_mem_ker_sobolevL_iff (hp : 1 < p)
   exact hDt
 
 include hD hDs in
-/-- For `1 < p ≤ ∞`, every element of the kernel of the realization of `D` at exponent `p` is the
-Sobolev section of a `C¹` section whose Sobolev section is in that kernel. -/
+/-- For $`1 < p \le \infty`, every element of the kernel of the realization of {lean}`D` at exponent
+{lean}`p` is the Sobolev section of a $`C^1` section whose Sobolev section is in that kernel. -/
 private theorem map_comap_ker_sobolevL (hp : 1 < p) :
     (((hD.sobolevL A hDs volume p).ker).comap
         (SobolevSection.ofContMDiffSection A volume p 1)).map
@@ -181,9 +191,9 @@ private theorem map_comap_ker_sobolevL (hp : 1 < p) :
   obtain ⟨s, hs, rfl, -⟩ := exists_contMDiff_of_sobolevL_eq_zero A hD hDs hp hw
   exact ⟨_, hw, rfl⟩
 
-/-- The kernel of the realization of `D` at exponent `p`, as the space of `C¹` sections whose
-Sobolev sections lie in it: every kernel element is the Sobolev section of exactly one such
-section. -/
+/-- The kernel of the realization of {lean}`D` at exponent {lean}`p`, as the space of $`C^1`
+sections whose Sobolev sections lie in it: every kernel element is the Sobolev section of exactly
+one such section. -/
 def kerSobolevLEquivComap (hp : 1 < p) :
     ((hD.sobolevL A hDs volume p).ker).comap
         (SobolevSection.ofContMDiffSection A volume p 1) ≃ₗ[ℝ]
@@ -191,7 +201,7 @@ def kerSobolevLEquivComap (hp : 1 < p) :
   (Submodule.equivMapOfInjective _ (SobolevSection.ofContMDiffSection_injective A volume p 1)
     _).trans (LinearEquiv.ofEq _ _ (map_comap_ker_sobolevL A hD hDs hp))
 
-/-- `kerSobolevLEquivComap` sends a `C¹` section to its Sobolev section. -/
+/-- {name}`kerSobolevLEquivComap` sends a $`C^1` section to its Sobolev section. -/
 @[simp]
 theorem coe_kerSobolevLEquivComap_apply (hp : 1 < p)
     (t : (hD.sobolevL A hDs volume p).ker.comap (SobolevSection.ofContMDiffSection A volume p 1)) :
@@ -199,8 +209,8 @@ theorem coe_kerSobolevLEquivComap_apply (hp : 1 < p)
       SobolevSection.ofContMDiffSection A volume p 1 t := by
   simp [kerSobolevLEquivComap, Submodule.coe_equivMapOfInjective_apply, LinearEquiv.coe_ofEq_apply]
 
-/-- The inverse of `kerSobolevLEquivComap` sends the Sobolev section of a `C¹` section `s` in the
-kernel back to `s`. -/
+/-- The inverse of {name}`kerSobolevLEquivComap` sends the Sobolev section of a $`C^1` section
+{lean}`s` in the kernel back to {lean}`s`. -/
 @[simp]
 theorem kerSobolevLEquivComap_symm_ofContMDiffSection (hp : 1 < p)
     {s : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); F, V⟯}
@@ -212,12 +222,13 @@ theorem kerSobolevLEquivComap_symm_ofContMDiffSection (hp : 1 < p)
 
 variable {p' : ℝ≥0∞} [Fact (1 ≤ p')]
 
-/-- **The kernel does not depend on the exponent** (McDuff–Salamon, Theorem C.1.10 (i), proved as
-Theorem C.2.3, for smooth operators). For `1 < p, p' ≤ ∞`, the kernels of the realizations
-`W^{1,p}(Σ, V) → Lᵖ(Σ, Λ^{0,1} ⊗ V)` and `W^{1,p'}(Σ, V) → L^{p'}(Σ, Λ^{0,1} ⊗ V)` of a smooth
-real Cauchy–Riemann operator are linearly equivalent: both consist of the Sobolev sections of the
-smooth sections `s` with `D s = 0`, and the equivalence keeps `s`
-(`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv_apply_ofContMDiffSection`). -/
+/-- *The kernel does not depend on the exponent* (McDuff–Salamon, Theorem C.1.10 (i), proved as
+Theorem C.2.3, for smooth operators). For $`1 < p, p' \le \infty`, the kernels of the realizations
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)` and
+$`W^{1,p'}(\Sigma, V) \to L^{p'}(\Sigma, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann
+operator are linearly equivalent: both consist of the Sobolev sections of the smooth sections $`s`
+with $`D(s) = 0`, and the equivalence keeps $`s`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv_apply_ofContMDiffSection`). -/
 def kerSobolevLEquiv (hp : 1 < p) (hp' : 1 < p') :
     (hD.sobolevL A hDs volume p).ker ≃ₗ[ℝ]
       (hD.sobolevL A hDs volume p').ker :=
@@ -227,8 +238,8 @@ def kerSobolevLEquiv (hp : 1 < p) (hp' : 1 < p') :
         (ofContMDiffSection_mem_ker_sobolevL_iff A hD hDs hp' s).symm)).trans
       (kerSobolevLEquivComap A hD hDs hp')
 
-/-- The equivalence of kernels at two exponents sends the Sobolev section of a `C¹` solution `s`
-of `D s = 0` at one exponent to its Sobolev section at the other. -/
+/-- The equivalence of kernels at two exponents sends the Sobolev section of a $`C^1` solution
+{lean}`s` of {lean}`D s = 0` at one exponent to its Sobolev section at the other. -/
 @[simp]
 theorem kerSobolevLEquiv_apply_ofContMDiffSection (hp : 1 < p) (hp' : 1 < p')
     {s : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); F, V⟯}
@@ -238,7 +249,7 @@ theorem kerSobolevLEquiv_apply_ofContMDiffSection (hp : 1 < p) (hp' : 1 < p')
       SobolevSection.ofContMDiffSection A volume p' 1 s := by
   simp [kerSobolevLEquiv]
 
-/-- **The dimension of the kernel does not depend on the exponent.** -/
+/-- *The dimension of the kernel does not depend on the exponent.* -/
 theorem finrank_ker_sobolevL_eq (hp : 1 < p) (hp' : 1 < p') :
     finrank ℝ ((hD.sobolevL A hDs volume p).ker) =
       finrank ℝ ((hD.sobolevL A hDs volume p').ker) :=
@@ -247,12 +258,13 @@ theorem finrank_ker_sobolevL_eq (hp : 1 < p) (hp' : 1 < p') :
 /-! ### The cokernel, in a chart -/
 
 include hD hDs in
-/-- **Weak solutions of the adjoint equation are smooth in a chart.** Let `Ω` be an open subset of
-the image of chart `i` and `η` a locally `L^q` covector field on `Ω`, `q > 1`, such that
-`∫ η (∂bar φ + Zᵢ φ)(1) = 0` for every test function `φ` on `Ω`, where `Zᵢ` is the zeroth-order
-term of `D` in chart `i`. Then `η` agrees almost everywhere on `Ω` with a smooth covector field.
-The fields representing an annihilator of the range of the realization of `D` satisfy this
-equation (`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`). -/
+/-- *Weak solutions of the adjoint equation are smooth in a chart.* Let {lean}`Ω` be an open subset
+of the image of chart {lean}`i` and {lean}`η` a locally $`L^q` covector field on {lean}`Ω`,
+$`q > 1`, such that $`\int \eta(\partial\operatorname{bar}(\varphi) + Z_i(\varphi))(1) = 0` for
+every test function $`\varphi` on {lean}`Ω`, where $`Z_i` is the zeroth-order term of {lean}`D` in
+chart {lean}`i`. Then {lean}`η` agrees almost everywhere on {lean}`Ω` with a smooth covector field.
+The fields representing an annihilator of the range of the realization of {lean}`D` satisfy this
+equation ({name}`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`). -/
 theorem exists_contDiffOn_ae_eq_of_forall_integral_eq_zero {i : Fin A.n} {Ω : Opens ℂ}
     (hΩ : (Ω : Set ℂ) ⊆ A.image i) {η : ℂ → F →L[ℝ] ℝ} {q : ℝ≥0∞} (hq : 1 < q)
     (hη : MemLpLoc q Ω η)
@@ -268,10 +280,10 @@ theorem exists_contDiffOn_ae_eq_of_forall_integral_eq_zero {i : Fin A.n} {Ω : O
     (fun _ _ ↦ lsmul_I_mul_lsmul_I) hq hη fun φ ↦
       integral_apply_cauchyRiemann_eq_zero_of_integral_eq_zero (h φ)
 
-/-- **Smooth chart representatives of annihilators.** For `1 ≤ p < ∞`, let `Λ` vanish on the range
-of the Sobolev realization of `D`. On any open set `Q` with closure in the image of chart `i`, a
-smooth covector field `g` represents `Λ` by integration against the value at `1` of the chart
-reading of each form supported there up to a null set. -/
+/-- *Smooth chart representatives of annihilators.* For $`1 \le p < \infty`, let {lean}`Λ` vanish on
+the range of the Sobolev realization of {lean}`D`. On any open set {lean}`Q` with closure in the
+image of chart {lean}`i`, a smooth covector field $`g` represents {lean}`Λ` by integration against
+the value at $`1` of the chart reading of each form supported there up to a null set. -/
 theorem exists_contDiffOn_forall_eq_setIntegral_of_annihilator (hp_top : p ≠ ⊤)
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ)
     (hΛ : ∀ w, Λ (hD.sobolevL A hDs volume p w) = 0) {i : Fin A.n} {Q : Opens ℂ}

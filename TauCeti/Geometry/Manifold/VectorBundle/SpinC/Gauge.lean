@@ -9,87 +9,97 @@ public import TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.MaurerCartan
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.SpinC
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative.Gauge
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Circle-valued gauge transformations of `Spinᶜ` connections
+# Circle-valued gauge transformations of $`\operatorname{Spin}^c` connections
 
-Let `P` be a smooth principal `Spinᶜ(n)`-bundle over `B`. A smooth map `u : B → U(1)` acts on `P`
-through the central circle `z ↦ [1, z]` of `Spinᶜ(n)`, by the gauge transformation
-`p ↦ p · [1, u(π p)]` (`CliffordAlgebra.spinCGroup.centralGauge`, defined in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.SpinC`), a group homomorphism from the
-smooth circle-valued maps into the gauge group, compatible with products and inverses.
+Let $`P` be a smooth principal $`\operatorname{Spin}^c(n)`-bundle over $`B`. A smooth map
+$`u : B \to U(1)` acts on $`P` through the central circle $`z \mapsto [1, z]` of
+$`\operatorname{Spin}^c(n)`, by the gauge transformation $`p \mapsto p \cdot [1, u(\pi p)]`
+({name}`CliffordAlgebra.spinCGroup.centralGauge`, defined in
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.SpinC`), a group homomorphism from
+the smooth circle-valued maps into the gauge group, compatible with products and inverses.
 
-**Action on connection forms.** The gauge transformation `Φ_u` changes a connection form `A` by
-`Φ_u^* A = Ad(u⁻¹) A + u^* θ`. The adjoint action of a central element is trivial, and the pullback
-of the Maurer–Cartan form of `Spinᶜ(n)` along `[1, u ∘ π]` is the logarithmic derivative
-`u⁻¹ du = i λ_u` carried into the central direction
-(`CliffordAlgebra.spinCGroup.leftMaurerCartanForm_apply_mfderiv_ofCircle`), where
-`λ_u = ContMDiffMap.circleLogDeriv u`. In terms of the central lift `ã = ζ_(a / 2)` of a real
-one-form `a` (`CliffordAlgebra.spinCGroup.realDetLiftForm`), whose action on the determinant line
-is multiplication by `i a`, this reads
+*Action on connection forms.* The gauge transformation $`\Phi_u` changes a connection form $`A` by
+$`\Phi_u^* A = \operatorname{Ad}(u^{-1}) A + u^* \theta`. The adjoint action of a central element is
+trivial, and the pullback of the Maurer–Cartan form of $`\operatorname{Spin}^c(n)` along
+$`[1, u \circ \pi]` is the logarithmic derivative $`u^{-1} du = i \lambda_u` carried into the
+central direction ({name}`CliffordAlgebra.spinCGroup.leftMaurerCartanForm_apply_mfderiv_ofCircle`),
+where $`\lambda_u` is {name}`ContMDiffMap.circleLogDeriv` applied to $`u`. In terms of the central
+lift $`\tilde{a} = \zeta_{a / 2}` of a real one-form $`a`
+({name}`CliffordAlgebra.spinCGroup.realDetLiftForm`), whose action on the determinant line is
+multiplication by $`i a`, this reads
 
-`Φ_u^* A = A + π^* (central lift of 2 λ_u)`
+$`\Phi_u^* A = A + \pi^* (\text{central lift of } 2 \lambda_u)`
 
-(`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap_centralGauge`). So the connection
-that `u` transports `A` to, `Φ_{u⁻¹}^* A = A + π^* (central lift of -2 λ_u)`, induces on the
-determinant line `L` the connection `A_L - 2 u⁻¹ du`: the weight-two action of the central circle
-on `L` doubles the logarithmic derivative.
+({forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap_centralGauge`). So the
+connection that $`u` transports $`A` to,
+$`\Phi_{u^{-1}}^* A = A + \pi^* (\text{central lift of } -2 \lambda_u)`, induces on the determinant
+line $`L` the connection $`A_L - 2 u^{-1} du`: the weight-two action of the central circle on $`L`
+doubles the logarithmic derivative.
 
-**Covariance.** On a representation on which the central circle acts with weight `k`, the gauge
-transformation acts on sections of the associated bundle by `σ ↦ u^k σ`
-(`CliffordAlgebra.spinCGroup.gaugeAction_centralGauge`). By the gauge covariance of induced
+*Covariance.* On a representation on which the central circle acts with weight $`k`, the gauge
+transformation acts on sections of the associated bundle by $`\sigma \mapsto u^k \sigma`
+({forward}`CliffordAlgebra.spinCGroup.gaugeAction_centralGauge`). By the gauge covariance of induced
 covariant derivatives
-(`TauCeti.AssociatedBundle.covariantDerivative_mpullback_gaugeMap_inv_gaugeAction`),
-`∇_(A - 2 u⁻¹ du) (u^k σ) = u^k ∇_A σ`
-(`spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zpow_smul`).
-The central circle acts on half-spinors with weight one and on `L` with weight two, so
+({name}`TauCeti.AssociatedBundle.covariantDerivative_mpullback_gaugeMap_inv_gaugeAction`),
+$`\nabla_{A - 2 u^{-1} du} (u^k \sigma) = u^k \nabla_A \sigma`
+({forward (full := CliffordAlgebra.spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zpow_smul)}`spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zpow_smul`).
+The central circle acts on half-spinors with weight one and on $`L` with weight two, so
 
-`∇_(A - 2 u⁻¹ du) (u ψ) = u ∇_A ψ`
+$`\nabla_{A - 2 u^{-1} du} (u \psi) = u \nabla_A \psi`
 
 on spinors
-(`Orientation.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_smul`) and
-`∇_(A - 2 u⁻¹ du) (u² λ) = u² ∇_A λ` on the determinant line
-(`spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq_smul`),
-where the `Spinᶜ` connections are indexed by the connections they induce on `L`.
+({forward}`Orientation.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_smul`)
+and $`\nabla_{A - 2 u^{-1} du} (u^2 \lambda) = u^2 \nabla_A \lambda` on the determinant line
+({forward (full := CliffordAlgebra.spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq_smul)}`spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq_smul`),
+where the $`\operatorname{Spin}^c` connections are indexed by the connections they induce on $`L`.
 
-**Curvature and pullback.** A gauge transformation changes the curvature of a connection form by
-the adjoint action of its values, which is trivial for the central values `[1, u(π p)]`, so
-`F_{Φ_u^* A} = F_A` (`TauCeti.PrincipalBundle.IsConnectionForm.`
-`gaugeCurvature_mpullback_gaugeMap_centralGauge`, in
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.SpinC`). Hence the connection
-`A - 2 u⁻¹ du` to which `u` transports `A` has the curvature of `A`, `F_{A - 2 u⁻¹ du} = F_A`
-(`TauCeti.PrincipalBundle.IsConnectionForm.`
-`gaugeCurvature_add_mpullback_proj_realDetLiftForm_circleLogDeriv`). Since the real logarithmic
-derivative is natural, `λ_{u ∘ f} = f^* λ_u` (`ContMDiffMap.circleLogDeriv_comp`), this transport is
-compatible with pullback: along a smooth map `F` of total spaces of principal `Spinᶜ(n)`-bundles
-covering `f`, `F^* (A - 2 u⁻¹ du) = F^* A - 2 (u ∘ f)⁻¹ d(u ∘ f)`
-(`spinCGroup.mpullback_add_mpullback_proj_realDetLiftForm_smul_circleLogDeriv`). Its compatibility
-with products and inverses of gauge transformations is `ContMDiffMap.circleLogDeriv_mul` and
-`ContMDiffMap.circleLogDeriv_inv`.
+*Curvature and pullback.* A gauge transformation changes the curvature of a connection form by the
+adjoint action of its values, which is trivial for the central values $`[1, u(\pi p)]`, so
+$`F_{\Phi_u^* A} = F_A` ({name}`TauCeti.PrincipalBundle.IsConnectionForm`
+{name (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_mpullback_gaugeMap_centralGauge)}`gaugeCurvature_mpullback_gaugeMap_centralGauge`,
+in {module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.SpinC`). Hence the connection
+$`A - 2 u^{-1} du` to which $`u` transports $`A` has the curvature of $`A`,
+$`F_{A - 2 u^{-1} du} = F_A` ({name}`TauCeti.PrincipalBundle.IsConnectionForm`
+{forward (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_add_mpullback_proj_realDetLiftForm_circleLogDeriv)}`gaugeCurvature_add_mpullback_proj_realDetLiftForm_circleLogDeriv`).
+Since the real logarithmic derivative is natural, $`\lambda_{u \circ f} = f^* \lambda_u`
+({name}`ContMDiffMap.circleLogDeriv_comp`), this transport is compatible with pullback: along a
+smooth map $`F` of total spaces of principal $`\operatorname{Spin}^c(n)`-bundles covering $`f`,
+$`F^* (A - 2 u^{-1} du) = F^* A - 2 (u \circ f)^{-1} d(u \circ f)`
+({forward (full := CliffordAlgebra.spinCGroup.mpullback_add_mpullback_proj_realDetLiftForm_smul_circleLogDeriv)}`spinCGroup.mpullback_add_mpullback_proj_realDetLiftForm_smul_circleLogDeriv`).
+Its compatibility with products and inverses of gauge transformations is
+{name}`ContMDiffMap.circleLogDeriv_mul` and {name}`ContMDiffMap.circleLogDeriv_inv`.
 
 ## Main results
 
-* `TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap_centralGauge`:
-  `Φ_u^* A = A + π^* (central lift of 2 λ_u)`.
-* `CliffordAlgebra.spinCGroup.gaugeAction_centralGauge`: on a representation on which the central
-  circle acts with weight `k`, the gauge transformation acts by `u^k`.
-* `spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zpow_smul`:
-  `∇_(A - 2 u⁻¹ du) (u^k σ) = u^k ∇_A σ` on a representation of central weight `k`.
-* `Orientation.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_smul`:
-  `∇_(A - 2 u⁻¹ du) (u ψ) = u ∇_A ψ` on spinors.
-* `spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq_smul`:
-  `∇_(A - 2 u⁻¹ du) (u² λ) = u² ∇_A λ` on the determinant line.
-* `TauCeti.PrincipalBundle.IsConnectionForm.`
-  `gaugeCurvature_add_mpullback_proj_realDetLiftForm_circleLogDeriv`: `F_{A - 2 u⁻¹ du} = F_A`.
-* `spinCGroup.mpullback_add_mpullback_proj_realDetLiftForm_smul_circleLogDeriv`: pulling back the
-  translate of `A` by the central lift of `c λ_u` along a bundle map covering `f` gives the
-  translate of the pullback by the central lift of `c λ_{u ∘ f}`.
+* {forward}`TauCeti.PrincipalBundle.IsConnectionForm.mpullback_gaugeMap_centralGauge`:
+  $`\Phi_u^* A = A + \pi^* (\text{central lift of } 2 \lambda_u)`.
+* {forward}`CliffordAlgebra.spinCGroup.gaugeAction_centralGauge`: on a representation on which the
+  central circle acts with weight $`k`, the gauge transformation acts by $`u^k`.
+* {forward (full := CliffordAlgebra.spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zpow_smul)}`spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zpow_smul`:
+  $`\nabla_{A - 2 u^{-1} du} (u^k \sigma) = u^k \nabla_A \sigma` on a representation of central
+  weight $`k`.
+* {forward}`Orientation.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_smul`:
+  $`\nabla_{A - 2 u^{-1} du} (u \psi) = u \nabla_A \psi` on spinors.
+* {forward (full := CliffordAlgebra.spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq_smul)}`spinCGroup.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq_smul`:
+  $`\nabla_{A - 2 u^{-1} du} (u^2 \lambda) = u^2 \nabla_A \lambda` on the determinant line.
+* {name}`TauCeti.PrincipalBundle.IsConnectionForm`
+  {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.gaugeCurvature_add_mpullback_proj_realDetLiftForm_circleLogDeriv)}`gaugeCurvature_add_mpullback_proj_realDetLiftForm_circleLogDeriv`:
+  $`F_{A - 2 u^{-1} du} = F_A`.
+* {forward (full := CliffordAlgebra.spinCGroup.mpullback_add_mpullback_proj_realDetLiftForm_smul_circleLogDeriv)}`spinCGroup.mpullback_add_mpullback_proj_realDetLiftForm_smul_circleLogDeriv`:
+  pulling back the translate of $`A` by the central lift of $`c \lambda_u` along a bundle map
+  covering $`f` gives the translate of the pullback by the central lift of $`c \lambda_{u \circ f}`.
 
 ## References
 
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, p. 4
-  (the gauge group `Map(X, S¹)` of a `Spinᶜ` structure and its action on connections and spinors).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, p. 4
+  (the gauge group $`\operatorname{Map}(X, S^1)` of a $`\operatorname{Spin}^c` structure and its
+  action on connections and spinors).
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.14 and §11.8 (the gauge group, and connections induced on associated bundles).
 -/
 
@@ -122,10 +132,12 @@ variable {n : ℕ} {hQ : realCliffordForm n 0 ≠ 0}
   [ContMDiffFiberBundle ∞ (spinCGroup (realCliffordForm n 0) hQ) P IB
     (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))]
 
-/-- **A circle-valued gauge transformation of a `Spinᶜ` connection form.** For a smooth map
-`u : B → U(1)`, the central gauge transformation `Φ_u : p ↦ p · [1, u(π p)]` pulls a connection form
-`A` back to `A + π^* ã`, where `ã` is the central lift of `2 λ_u`, with `u⁻¹ du = i λ_u`: on the
-determinant line the induced connection changes by `2 u⁻¹ du`. -/
+/-- *A circle-valued gauge transformation of a $`\operatorname{Spin}^c` connection form.* For a
+smooth map $`u : B \to U(1)`, the central gauge transformation
+$`\Phi_u : p \mapsto p \cdot [1, u(\pi p)]` pulls a connection form {lean}`A` back to
+$`A + \pi^* \tilde{a}`, where {forward_lean}`ã` is the central lift of $`2 \lambda_u`, with
+$`u^{-1} du = i \lambda_u`: on the determinant line the induced connection changes by
+$`2 u^{-1} du`. -/
 theorem mpullback_gaugeMap_centralGauge
     {A : SmoothForm (IB.prod (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1)))
       (ManifoldTotalSpace (spinCGroup (realCliffordForm n 0) hQ) P)
@@ -189,10 +201,11 @@ end TauCeti.PrincipalBundle.IsConnectionForm
 
 namespace TauCeti.PrincipalBundle.IsConnectionForm
 
-/-- **The curvature is gauge invariant.** For a smooth map `u : B → U(1)` with `u⁻¹ du = i λ_u`,
-the connection form `A + π^* ã` with `ã` the central lift of `-2 λ_u`, to which `u` transports `A`
-and which induces on the determinant line the connection `A - 2 u⁻¹ du`, has the curvature of `A`:
-`F_{A - 2 u⁻¹ du} = F_A`. -/
+/-- *The curvature is gauge invariant.* For a smooth map $`u : B \to U(1)` with
+$`u^{-1} du = i \lambda_u`, the connection form $`A + \pi^* \tilde{a}` with {forward_lean}`ã` the
+central lift of $`-2 \lambda_u`, to which {lean}`u` transports {lean}`A` and which induces on the
+determinant line the connection $`A - 2 u^{-1} du`, has the curvature of {lean}`A`:
+$`F_{A - 2 u^{-1} du} = F_A`. -/
 theorem gaugeCurvature_add_mpullback_proj_realDetLiftForm_circleLogDeriv
     {n : ℕ} {hQ : realCliffordForm n 0 ≠ 0}
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
@@ -242,10 +255,11 @@ variable {n : ℕ} {hQ : realCliffordForm n 0 ≠ 0}
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ (spinCGroup (realCliffordForm n 0) hQ) P IB
   (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))] in
-/-- **The central gauge transformations act with the weight of a representation.** If the central
-circle acts on a complex representation `V` of `Spinᶜ(n)` with weight `k`,
-`[1, z] • w = z ^ k • w`, then the central gauge transformation of `u : B → U(1)` acts on the fibre
-of `P ×_{Spinᶜ(n)} V` over `b` by multiplication by `u(b) ^ k`. -/
+/-- *The central gauge transformations act with the weight of a representation.* If the central
+circle acts on a complex representation {lean}`V` of $`\operatorname{Spin}^c(n)` with weight
+{lean}`k`, $`[1, z] \cdot w = z^k \cdot w`, then the central gauge transformation of
+$`u : B \to U(1)` acts on the fibre of $`P \times_{\operatorname{Spin}^c(n)} V` over {lean}`b` by
+multiplication by $`u(b)^k`. -/
 theorem gaugeAction_centralGauge {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [DistribMulAction (spinCGroup (realCliffordForm n 0) hQ) V]
     [SMulCommClass (spinCGroup (realCliffordForm n 0) hQ) ℝ V]
@@ -259,12 +273,15 @@ theorem gaugeAction_centralGauge {V : Type*} [NormedAddCommGroup V] [NormedSpace
   rw [AssociatedBundle.gaugeAction_mk, centralGauge_apply, ManifoldTotalSpace.proj_homeomorph, hk,
     AssociatedBundle.mk_smul_scalar]
 
-/-- **Gauge covariance of the induced connections, with central weight `k`.** Let the central
-circle act on a complex representation `V` of `Spinᶜ(n)` with weight `k`, `[1, z] • w = z ^ k • w`.
-For a smooth map `u : B → U(1)`, with `u⁻¹ du = i λ_u`, translating a `Spinᶜ` connection form `A`
-by the central lift of `-2 λ_u`, which changes the connection it induces on the determinant line by
-`-2 u⁻¹ du`, intertwines multiplication by `u ^ k` on sections of `P ×_{Spinᶜ(n)} V`:
-`∇^(A + π^* ã)_v (u ^ k σ) = u(x) ^ k ∇^A_v σ` for a section `σ` differentiable at `x`. -/
+/-- *Gauge covariance of the induced connections, with central weight {lean}`k`.* Let the central
+circle act on a complex representation {lean}`V` of $`\operatorname{Spin}^c(n)` with weight
+{lean}`k`, $`[1, z] \cdot w = z^k \cdot w`. For a smooth map $`u : B \to U(1)`, with
+$`u^{-1} du = i \lambda_u`, translating a $`\operatorname{Spin}^c` connection form {lean}`A` by the
+central lift of $`-2 \lambda_u`, which changes the connection it induces on the determinant line by
+$`-2 u^{-1} du`, intertwines multiplication by $`u^k` on sections of
+$`P \times_{\operatorname{Spin}^c(n)} V`:
+$`\nabla^{A + \pi^* \tilde{a}}_v (u^k \sigma) = u(x)^k \nabla^A_v \sigma` for a section {lean}`σ`
+differentiable at {lean}`x`. -/
 theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zpow_smul
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℝ V]
     [DistribMulAction (spinCGroup (realCliffordForm n 0) hQ) V]
@@ -293,11 +310,12 @@ theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_zp
     ← neg_smul] at key
   simpa only [gaugeAction_centralGauge k hk] using key
 
-/-- **Gauge covariance of the connection on the determinant line.** For a smooth map
-`u : B → U(1)`, with `u⁻¹ du = i λ_u`, translating a `Spinᶜ` connection form `A` by the central lift
-of `-2 λ_u`, which changes the connection it induces on the determinant line `L` by `-2 u⁻¹ du`,
-intertwines multiplication by `u²` on sections of `L`:
-`∇^(A + π^* ã)_v (u² λ) = u(x)² ∇^A_v λ` for a section `λ` differentiable at `x`. -/
+/-- *Gauge covariance of the connection on the determinant line.* For a smooth map
+$`u : B \to U(1)`, with $`u^{-1} du = i \lambda_u`, translating a $`\operatorname{Spin}^c`
+connection form {lean}`A` by the central lift of $`-2 \lambda_u`, which changes the connection it
+induces on the determinant line $`L` by $`-2 u^{-1} du`, intertwines multiplication by $`u^2` on
+sections of $`L`: $`\nabla^{A + \pi^* \tilde{a}}_v (u^2 \lambda) = u(x)^2 \nabla^A_v \lambda` for a
+section $`\lambda` differentiable at {lean}`x`. -/
 theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq_smul
     {A : SmoothForm (IB.prod (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1)))
       (ManifoldTotalSpace (spinCGroup (realCliffordForm n 0) hQ) P)
@@ -319,13 +337,15 @@ theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_sq
 
 omit [∀ x, MulAction (spinCGroup (realCliffordForm n 0) hQ)ᵐᵒᵖ (P x)]
   [PrincipalBundle (spinCGroup (realCliffordForm n 0) hQ) P] in
-/-- **The transported connections are compatible with pullback.** Let `F` be a smooth map from the
-total space of a principal `Spinᶜ(n)`-bundle `P'` over `B'` to that of `P`, covering a smooth map
-`f : B' → B`, such as the canonical map from the pullback bundle `f *ᵖ P`. For a smooth map
-`u : B → U(1)` with `u⁻¹ du = i λ_u` and any real `c`, pulling back along `F` the translate of a
-connection form `A` by the central lift of `c λ_u` gives the translate of `F^* A` by the central
-lift of `c λ_{u ∘ f}`. For `c = -2` this says that the gauge action of `u` on connections pulls
-back to that of `u ∘ f`: `F^* (A - 2 u⁻¹ du) = F^* A - 2 (u ∘ f)⁻¹ d(u ∘ f)`. -/
+/-- *The transported connections are compatible with pullback.* Let {lean}`F` be a smooth map from
+the total space of a principal $`\operatorname{Spin}^c(n)`-bundle {lean}`P'` over {lean}`B'` to that
+of {lean}`P`, covering a smooth map $`f : B' \to B`, such as the canonical map from the pullback
+bundle {lean}`f *ᵖ P`. For a smooth map $`u : B \to U(1)` with $`u^{-1} du = i \lambda_u` and any
+real {lean}`c`, pulling back along {lean}`F` the translate of a connection form {lean}`A` by the
+central lift of $`c \lambda_u` gives the translate of $`F^* A` by the central lift of
+$`c \lambda_{u \circ f}`. For $`c = -2` this says that the gauge action of {lean}`u` on connections
+pulls back to that of $`u \circ f`:
+$`F^* (A - 2 u^{-1} du) = F^* A - 2 (u \circ f)^{-1} d(u \circ f)`. -/
 theorem mpullback_add_mpullback_proj_realDetLiftForm_smul_circleLogDeriv
     {EB' : Type*} [NormedAddCommGroup EB'] [NormedSpace ℝ EB']
     {HB' : Type*} [TopologicalSpace HB'] {IB' : ModelWithCorners ℝ EB' HB'}
@@ -372,13 +392,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiberBundle SpinC P] [∀ x, MulAction SpinCᵐᵒᵖ (P x)] [PrincipalBundle SpinC P]
   [ContMDiffFiberBundle ∞ SpinC P IB I]
 
-/-- **Gauge covariance of the `Spinᶜ` connection on spinors.** For a smooth map `u : B → U(1)`,
-with `u⁻¹ du = i λ_u`, translating a connection form `A` on a principal `Spinᶜ(4)`-bundle by the
-central lift of `-2 λ_u`, which changes the connection on the determinant line by `-2 u⁻¹ du`,
-intertwines multiplication by `u` on sections of the spinor bundle `W^ε`:
-`∇^(A + π^* ã)_v (u ψ) = u(x) ∇^A_v ψ` for a section `ψ` differentiable at `x`. In the notation in
-which `Spinᶜ` connections are indexed by the connections they induce on the determinant line, this
-is `∇_(A - 2 u⁻¹ du) (u ψ) = u ∇_A ψ`. -/
+/-- *Gauge covariance of the $`\operatorname{Spin}^c` connection on spinors.* For a smooth map
+$`u : B \to U(1)`, with $`u^{-1} du = i \lambda_u`, translating a connection form {lean}`A` on a
+principal $`\operatorname{Spin}^c(4)`-bundle by the central lift of $`-2 \lambda_u`, which changes
+the connection on the determinant line by $`-2 u^{-1} du`, intertwines multiplication by {lean}`u`
+on sections of the spinor bundle $`W^{\varepsilon}`:
+$`\nabla^{A + \pi^* \tilde{a}}_v (u \psi) = u(x) \nabla^A_v \psi` for a section {lean}`ψ`
+differentiable at {lean}`x`. In the notation in which $`\operatorname{Spin}^c` connections are
+indexed by the connections they induce on the determinant line, this is
+$`\nabla_{A - 2 u^{-1} du} (u \psi) = u \nabla_A \psi`. -/
 theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_smul
     {A : SmoothForm (IB.prod I) (ManifoldTotalSpace SpinC P)
       (realSpinLieModel 4 × EuclideanSpace ℝ (Fin 1)) 1}

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of vector-bundle sections along curves
 
-This file specializes `TauCeti.Manifold.sectionCoord` from
-`VectorBundle/SectionAlongMap/Basic.lean` to curves, relating manifold differentiability of the
-total-space section to `DifferentiableWithinAt` and `ContDiffWithinAt` regularity of its reading.
+This file specializes {name}`TauCeti.Manifold.sectionCoord` from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic` to curves, relating manifold
+differentiability of the total-space section to {name}`DifferentiableWithinAt` and
+{name}`ContDiffWithinAt` regularity of its reading.
 
 ## Main results
 
-* `TauCeti.Manifold.differentiableWithinAt_sectionCoord`: a differentiability entry point for
-  `sectionCoord` within a parameter set.
-* `TauCeti.Manifold.differentiableWithinAt_repr_sectionCoord`,
-  `TauCeti.Manifold.differentiableAt_repr_sectionCoord`: differentiability of basis coordinates of
-  `sectionCoord`.
-* `TauCeti.Manifold.differentiableWithinAt_sectionCoord_sum`: finite sums of sections with
+* {forward}`TauCeti.Manifold.differentiableWithinAt_sectionCoord`: a differentiability entry point
+  for {forward_lean (ns := TauCeti.Manifold)}`sectionCoord` within a parameter set.
+* {forward}`TauCeti.Manifold.differentiableWithinAt_repr_sectionCoord`,
+  {forward}`TauCeti.Manifold.differentiableAt_repr_sectionCoord`: differentiability of basis
+  coordinates of {forward_lean (ns := TauCeti.Manifold)}`sectionCoord`.
+* {forward}`TauCeti.Manifold.differentiableWithinAt_sectionCoord_sum`: finite sums of sections with
   differentiable readings have differentiable readings.
-* `TauCeti.Manifold.contDiffWithinAt_sectionCoord_iff`: the `C^n` coordinate characterization
-  for a section along a `C^n` base curve.
+* {forward}`TauCeti.Manifold.contDiffWithinAt_sectionCoord_iff`: the $`C^n` coordinate
+  characterization for a section along a $`C^n` base curve.
 -/
 
 public section
@@ -50,16 +54,18 @@ variable (γ : 𝕜 → M) (W : ∀ t, V (γ t))
 
 /-! ### Differentiability of the coordinate reading -/
 
-/-- If the coordinate reading `sectionCoord γ W x` is differentiable within `s` at `t`, then each
-coordinate function in a model-fibre basis `b` is differentiable within `s` at `t`. -/
+/-- If the coordinate reading $`\operatorname{sectionCoord}(\gamma, W, x)` is differentiable within
+{lean}`s` at {lean}`t`, then each coordinate function in a model-fibre basis {lean}`b` is
+differentiable within {lean}`s` at {lean}`t`. -/
 theorem differentiableWithinAt_repr_sectionCoord [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     {ι : Type*} (b : Module.Basis ι 𝕜 F) {x : M} {s : Set 𝕜} {t : 𝕜}
     (hW : DifferentiableWithinAt 𝕜 (sectionCoord 𝕜 (F := F) γ W x) s t) (i : ι) :
     DifferentiableWithinAt 𝕜 (fun r ↦ b.repr (sectionCoord 𝕜 (F := F) γ W x r) i) s t :=
   (b.coord i).toContinuousLinearMap.differentiableAt.comp_differentiableWithinAt t hW
 
-/-- If the coordinate reading `sectionCoord γ W x` is differentiable at `t`, then each coordinate
-function in a model-fibre basis `b` is differentiable at `t`. -/
+/-- If the coordinate reading $`\operatorname{sectionCoord}(\gamma, W, x)` is differentiable at
+{lean}`t`, then each coordinate function in a model-fibre basis {lean}`b` is differentiable at
+{lean}`t`. -/
 theorem differentiableAt_repr_sectionCoord [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     {ι : Type*} (b : Module.Basis ι 𝕜 F) {x : M} {t : 𝕜}
     (hW : DifferentiableAt 𝕜 (sectionCoord 𝕜 (F := F) γ W x) t) (i : ι) :
@@ -67,7 +73,8 @@ theorem differentiableAt_repr_sectionCoord [CompleteSpace 𝕜] [FiniteDimension
   (b.coord i).toContinuousLinearMap.differentiableAt.comp t hW
 
 /-- A finite sum of sections along a curve whose coordinate readings are differentiable within
-`s` at `t` again has a coordinate reading differentiable within `s` at `t`. -/
+{lean}`s` at {lean}`t` again has a coordinate reading differentiable within {lean}`s` at {lean}`t`.
+-/
 theorem differentiableWithinAt_sectionCoord_sum {ι : Type*} {A : Finset ι}
     {U : ι → ∀ t, V (γ t)} {x : M} {s : Set 𝕜} {t : 𝕜}
     (hU : ∀ i ∈ A, DifferentiableWithinAt 𝕜 (sectionCoord 𝕜 (F := F) γ (U i) x) s t) :
@@ -75,8 +82,8 @@ theorem differentiableWithinAt_sectionCoord_sum {ι : Type*} {A : Finset ι}
   rw [sectionCoord_fun_sum]
   exact DifferentiableWithinAt.fun_sum hU
 
-/-- Given a `C^n` base curve, a section along it is `C^n` as a map into the total space if
-and only if its coordinate reading in any trivialization containing the base point is `C^n`.
+/-- Given a $`C^n` base curve, a section along it is $`C^n` as a map into the total space if
+and only if its coordinate reading in any trivialization containing the base point is $`C^n`.
 This statement uses the section's original fibre carriers. -/
 theorem contDiffWithinAt_sectionCoord_iff {n : ℕ∞ω} {s : Set 𝕜} {x : M} {t : 𝕜}
     [ContMDiffVectorBundle n F V I]
@@ -88,9 +95,9 @@ theorem contDiffWithinAt_sectionCoord_iff {n : ℕ∞ω} {s : Set 𝕜} {x : M} 
   rw [← contMDiffWithinAt_iff_contDiffWithinAt]
   exact contMDiffWithinAt_sectionCoord_iff γ W hγ hx
 
-/-- A section along a curve which is differentiable within `s` at `t` as a map into the total
-space has a differentiable coordinate reading in the canonical trivialization at any point `x`
-whose base set contains `γ t`. -/
+/-- A section along a curve which is differentiable within {lean}`s` at {lean}`t` as a map into the
+total space has a differentiable coordinate reading in the canonical trivialization at any point
+{lean}`x` whose base set contains {lean}`γ t`. -/
 theorem differentiableWithinAt_sectionCoord {s : Set 𝕜} {x : M} {t : 𝕜}
     [ContMDiffVectorBundle 1 F V I]
     (h : MDifferentiableWithinAt 𝓘(𝕜, 𝕜) (I.prod 𝓘(𝕜, F))
@@ -99,9 +106,9 @@ theorem differentiableWithinAt_sectionCoord {s : Set 𝕜} {x : M} {t : 𝕜}
     DifferentiableWithinAt 𝕜 (sectionCoord 𝕜 (F := F) γ W x) s t :=
   (mdifferentiableWithinAt_sectionCoord γ W h hx).differentiableWithinAt
 
-/-- A section along a curve which is differentiable at `t` as a map into the total space has a
-differentiable coordinate reading in the canonical trivialization at any point `x` whose base set
-contains `γ t`. -/
+/-- A section along a curve which is differentiable at {lean}`t` as a map into the total space has a
+differentiable coordinate reading in the canonical trivialization at any point {lean}`x` whose base
+set contains {lean}`γ t`. -/
 theorem differentiableAt_sectionCoord {x : M} {t : 𝕜} [ContMDiffVectorBundle 1 F V I]
     (h : MDifferentiableAt 𝓘(𝕜, 𝕜) (I.prod 𝓘(𝕜, F))
       (fun r ↦ TotalSpace.mk' F (γ r) (W r)) t)

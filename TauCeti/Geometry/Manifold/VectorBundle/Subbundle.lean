@@ -23,78 +23,94 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.FiberwiseLinear
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Extension.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subbundles spanned by smooth local frames, and subbundle inclusions
 
-Let `𝕜 → 𝕜'` be a normed field extension, and let `E` be a `C^n` bundle over a `𝕜`-manifold
-`B`, with compatible `𝕜`- and `𝕜'`-vector bundle structures on the same atlas and model fibre
-`F`. Let `V` assign to every point `x` a `𝕜'`-subspace `V x` of the fibre `E x`. A continuous
-local frame `X` of `V` on an open
-set `U` gives the local trivialization `TauCeti.IsSubbundleFrameOn.trivialization` of `V`, which
-sends a vector of `V y` to its coordinates in the basis `X · y`; with the subspace topology, these
-trivializations make `V` a topological vector bundle. This file shows that when the sections
-`X i` are `C^n`, the coordinate changes between such trivializations are `C^n`. This is the
-compatibility condition for the trivializations of `C^n` local frames to form a `C^n` vector
-bundle structure on `V`, a `C^n` subbundle of `E`. When `V` has `C^n` local frames of a fixed
-finite size near every point (`TauCeti.HasLocalContMDiffSubbundleFrames`), the atlas of all their
-trivializations is such a structure
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). The distributions of a
-manifold (`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`) and conormal bundles
-(`TauCeti.CotangentBundle.conormalContMDiffVectorBundle`) are instances.
+Let $`\mathbb{k} \to \mathbb{k}'` be a normed field extension, and let $`E` be a $`C^n` bundle over
+a $`\mathbb{k}`-manifold $`B`, with compatible $`\mathbb{k}`- and $`\mathbb{k}'`-vector bundle
+structures on the same atlas and model fibre $`F`. Let $`V` assign to every point $`x` a
+$`\mathbb{k}'`-subspace $`V(x)` of the fibre $`E(x)`. A continuous local frame $`X` of $`V` on an
+open set $`U` gives the local trivialization {name}`TauCeti.IsSubbundleFrameOn.trivialization` of
+$`V`, which sends a vector of $`V(y)` to its coordinates in the basis $`X \cdot y`; with the
+subspace topology, these trivializations make $`V` a topological vector bundle. This file shows that
+when the sections $`X(i)` are $`C^n`, the coordinate changes between such trivializations are
+$`C^n`. This is the compatibility condition for the trivializations of $`C^n` local frames to form a
+$`C^n` vector bundle structure on $`V`, a $`C^n` subbundle of $`E`. When $`V` has $`C^n` local
+frames of a fixed finite size near every point
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames`), the atlas of all their trivializations is
+such a structure ({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). The
+distributions of a manifold
+({name (scope := "TauCeti.Geometry.Manifold.Distribution.VectorBundle")}`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle`)
+and conormal bundles
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Conormal.Subbundle")}`TauCeti.CotangentBundle.conormalContMDiffVectorBundle`)
+are instances.
 
-Read in a trivialization of `E` near a point `y₀`, a `C^n` frame `X` becomes a `C^n` family of
-injective operators `A_X y : (𝕜')ᵏ →L[𝕜'] F`, namely `c ↦ ∑ i, c i • X i y`
-(`TauCeti.IsSubbundleFrameOn.contMDiffAt_trivOperator`). Such a family has `C^n` left inverses
-near `y₀` (`ContMDiffAt.exists_contMDiffAt_leftInverse`), and the coordinate change from the frame
-`X` to a second frame `Y` is `L_Y y ∘ A_X y` for a `𝕜'`-linear left inverse `L_Y y` of
-`A_Y y`. All smoothness is over the ground field `𝕜`. The finite-frame coordinate argument uses
-`IsRCLikeNormedField 𝕜'` for Hahn–Banach splitting; it requires no finite rank of the ambient
-fibre. In particular it applies to complex subbundles of real-smooth complex vector bundles
-without assuming an ambient global trivialization. The native subspace topology, frame
-trivializations and coordinate changes are unchanged.
+Read in a trivialization of $`E` near a point $`y_0`, a $`C^n` frame $`X` becomes a $`C^n` family of
+injective operators $`A_X(y)`, continuous $`\mathbb{k}'`-linear maps from $`(\mathbb{k}')^k` to
+$`F`, namely $`c \mapsto \sum_i c(i) \cdot X(i, y)`
+({forward}`TauCeti.IsSubbundleFrameOn.contMDiffAt_trivOperator`). Such a family has $`C^n` left
+inverses near $`y_0` ({name}`ContMDiffAt.exists_contMDiffAt_leftInverse`), and the coordinate change
+from the frame $`X` to a second frame $`Y` is $`L_Y y \circ A_X y` for a $`\mathbb{k}'`-linear left
+inverse $`L_Y y` of $`A_Y y`. All smoothness is over the ground field $`\mathbb{k}`. The
+finite-frame coordinate argument uses the hypothesis {name}`IsRCLikeNormedField` on $`\mathbb{k}'`
+for Hahn–Banach splitting; it requires no finite rank of the ambient fibre. In particular it applies
+to complex subbundles of real-smooth complex vector bundles without assuming an ambient global
+trivialization. The native subspace topology, frame trivializations and coordinate changes are
+unchanged.
 
-Conversely, whenever a family of subspaces `V x ⊆ E (f x)` along `f : B' → B` carries a `C^n`
-vector bundle structure with finite-dimensional model fibre `F'` inside a finite-dimensional model
-fibre `F` and its canonical inclusion into `TotalSpace F E` is `C^n`, that inclusion has the
-immersion normal form: over the same base `B` with no boundarylessness hypothesis
-(`TauCeti.isImmersion_totalSpace_subbundle`, `TauCeti.isSmoothEmbedding_totalSpace_subbundle`), and
-along an embedding `f : B' → B` of a boundaryless manifold `B'` into an arbitrary manifold `B`
-(`TauCeti.isImmersion_lift_totalSpace_subbundle`,
-`TauCeti.isSmoothEmbedding_lift_totalSpace_subbundle`). In bundle trivializations the fibrewise
-inclusion is a `C^n` family of split injections `A x : F' →L[𝕜] F`; adjoining a fixed complement
-`Q` produces a local `C^n` trivialization diffeomorphism straightening `V` to `F' × {0}`.
+Conversely, whenever a family of subspaces $`V(x) \subseteq E(f(x))` along $`f : B' \to B` carries a
+$`C^n` vector bundle structure with finite-dimensional model fibre $`F'` inside a finite-dimensional
+model fibre $`F` and its canonical inclusion into
+{forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E` is $`C^n`, that inclusion has the
+immersion normal form: over the same base $`B` with no boundarylessness hypothesis
+({forward}`TauCeti.isImmersion_totalSpace_subbundle`,
+{forward}`TauCeti.isSmoothEmbedding_totalSpace_subbundle`), and along an embedding $`f : B' \to B`
+of a boundaryless manifold $`B'` into an arbitrary manifold $`B`
+({forward}`TauCeti.isImmersion_lift_totalSpace_subbundle`,
+{forward}`TauCeti.isSmoothEmbedding_lift_totalSpace_subbundle`). In bundle trivializations the
+fibrewise inclusion is a $`C^n` family of split injections $`A(x)`, continuous $`\mathbb{k}`-linear
+maps from $`F'` to $`F`; adjoining a fixed complement $`Q` produces a local $`C^n` trivialization
+diffeomorphism straightening $`V` to $`F' \times \{0\}`.
 
 ## Main results
 
-* `TauCeti.IsSubbundleFrameOn.contMDiffAt_trivOperator`: `C^n` sections of `E`, read in a
-  trivialization of `E`, form a `C^n` family of operators.
-* `TauCeti.IsSubbundleFrameOn.contMDiffOn_coordChangeL`: the coordinate changes between the
-  trivializations of two `C^n` local frames of `V` are `C^n` on the intersection of their domains.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`: **smooth local frame
-  criterion**: a family of subspaces with `C^n` local frames of a fixed finite size near every
-  point is a `C^n` subbundle of `E`.
-* `TauCeti.exists_isSubbundleFrameOn_map_synthesisMap`: a `C^n` family of orthogonal projections
-  of a coefficient space, synthesized against `C^n` linearly independent sections, gives `C^n`
-  local frames of the image subspaces.
-* `Bundle.Trivialization.exists_isSubbundleFrameOn_map_symmₗ`: the ranges of a `C^n` family of
-  operators of constant rank on the model fibre, read through a trivialization, have `C^n` local
-  frames.
-* `TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`: the ranges of a `C^n`
-  fibrewise linear map of constant rank from a `C^n` vector bundle to a vector bundle of finite
-  rank have `C^n` local frames.
-* `TauCeti.IsSubbundleFrameOn.contMDiffAt_totalSpace_subbundle`: the canonical inclusion of a
-  frame-trivialized `C^n` subbundle into `TotalSpace F E` is `C^n`.
-* `TauCeti.isImmersion_totalSpace_subbundle`, `TauCeti.isSmoothEmbedding_totalSpace_subbundle`:
-  a `C^n` vector subbundle over `B` whose canonical inclusion into `TotalSpace F E` is `C^n` is
-  immersed (and, with the subspace topology, `C^n`-embedded) in `TotalSpace F E`.
-* `TauCeti.isImmersion_lift_totalSpace_subbundle`,
-  `TauCeti.isSmoothEmbedding_lift_totalSpace_subbundle`: the same for a `C^n` subbundle of `f *ᵖ E`
-  lifted into `TotalSpace F E` along an embedding `f : B' → B` of a boundaryless manifold `B'`.
+* {forward}`TauCeti.IsSubbundleFrameOn.contMDiffAt_trivOperator`: $`C^n` sections of $`E`, read in a
+  trivialization of $`E`, form a $`C^n` family of operators.
+* {forward}`TauCeti.IsSubbundleFrameOn.contMDiffOn_coordChangeL`: the coordinate changes between the
+  trivializations of two $`C^n` local frames of $`V` are $`C^n` on the intersection of their
+  domains.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`: *smooth local frame
+  criterion*: a family of subspaces with $`C^n` local frames of a fixed finite size near every
+  point is a $`C^n` subbundle of $`E`.
+* {forward}`TauCeti.exists_isSubbundleFrameOn_map_synthesisMap`: a $`C^n` family of orthogonal
+  projections of a coefficient space, synthesized against $`C^n` linearly independent sections,
+  gives $`C^n` local frames of the image subspaces.
+* {forward}`Bundle.Trivialization.exists_isSubbundleFrameOn_map_symmₗ`: the ranges of a $`C^n`
+  family of operators of constant rank on the model fibre, read through a trivialization, have
+  $`C^n` local frames.
+* {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`: the ranges of a
+  $`C^n` fibrewise linear map of constant rank from a $`C^n` vector bundle to a vector bundle of
+  finite rank have $`C^n` local frames.
+* {forward}`TauCeti.IsSubbundleFrameOn.contMDiffAt_totalSpace_subbundle`: the canonical inclusion of
+  a frame-trivialized $`C^n` subbundle into
+  {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E` is $`C^n`.
+* {forward}`TauCeti.isImmersion_totalSpace_subbundle`,
+  {forward}`TauCeti.isSmoothEmbedding_totalSpace_subbundle`: a $`C^n` vector subbundle over $`B`
+  whose canonical inclusion into {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E` is
+  $`C^n` is immersed (and, with the subspace topology, $`C^n`-embedded) in
+  {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E`.
+* {forward}`TauCeti.isImmersion_lift_totalSpace_subbundle`,
+  {forward}`TauCeti.isSmoothEmbedding_lift_totalSpace_subbundle`: the same for a $`C^n` subbundle of
+  {forward_lean}`f *ᵖ E` lifted into {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E`
+  along an embedding $`f : B' \to B` of a boundaryless manifold $`B'`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Lemma 10.32
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Lemma 10.32
   and Proposition 10.34.
 -/
 
@@ -120,9 +136,10 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
   {n : ℕ∞ω} [ContMDiffVectorBundle n F E IB]
   {ι : Type*} [Fintype ι]
 
-/-- A family of sections `X i` of `E` that are `C^n` at `y`, read in the trivialization of `E` at
-any point `y₀` whose base set contains `y`, is an operator `c ↦ ∑ i, c i • X i` depending `C^n`
-over `𝕜` on the base point at `y`, retaining its `𝕜'`-linear coefficients. -/
+/-- A family of sections $`X(i)` of {lean}`E` that are $`C^n` at {lean}`y`, read in the
+trivialization of {lean}`E` at any point {lean}`y₀` whose base set contains {lean}`y`, is an
+operator $`c \mapsto \sum_i c(i) \cdot X(i)` depending $`C^n` over {lean}`𝕜` on the base point at
+{lean}`y`, retaining its {lean}`𝕜'`-linear coefficients. -/
 theorem contMDiffAt_trivOperator {X : ι → Π x, E x} {y₀ y : B}
     (hX : ∀ i, CMDiffAt n (T% (X i)) y) (hy : y ∈ (trivializationAt F E y₀).baseSet) :
     ContMDiffAt IB 𝓘(𝕜, (ι → 𝕜') →L[𝕜'] F) n (trivOperator 𝕜' F X y₀) y := by
@@ -134,11 +151,11 @@ theorem contMDiffAt_trivOperator {X : ι → Π x, E x} {y₀ y : B}
 variable [∀ x, Module 𝕜' (E x)] [VectorBundle 𝕜' F E]
   {V : Π x, Submodule 𝕜' (E x)} [IsRCLikeNormedField 𝕜']
 
-/-- **Coordinate changes between `C^n` local frames are `C^n`.** If `X` and `Y` are local frames
-of `V` on open sets `U` and `U'` whose sections are `C^n`, then the coordinate change from the
-trivialization of `X` to that of `Y` is a `C^n` family of `𝕜'`-linear operators over the ground
-field `𝕜` on `U ∩ U'`. The finite frame may span a subspace of an infinite-dimensional ambient
-fibre. -/
+/-- *Coordinate changes between $`C^n` local frames are $`C^n`.* If {lean}`X` and {lean}`Y` are
+local frames of {lean}`V` on open sets {lean}`U` and {lean}`U'` whose sections are $`C^n`, then the
+coordinate change from the trivialization of {lean}`X` to that of {lean}`Y` is a $`C^n` family of
+{lean}`𝕜'`-linear operators over the ground field {lean}`𝕜` on $`U \cap U'`. The finite frame may
+span a subspace of an infinite-dimensional ambient fibre. -/
 theorem contMDiffOn_coordChangeL {X Y : ι → Π x, E x} {U U' : Set B}
     (hX : IsSubbundleFrameOn F V X U) (hU : IsOpen U) (hXn : ∀ i, CMDiff[U] n (T% (X i)))
     (hY : IsSubbundleFrameOn F V Y U') (hU' : IsOpen U') (hYn : ∀ i, CMDiff[U'] n (T% (Y i))) :
@@ -184,10 +201,11 @@ theorem contMDiffOn_coordChangeL {X Y : ι → Π x, E x} {U U' : Set B}
 
 variable [∀ x, IsScalarTower 𝕜 𝕜' (E x)]
 
-/-- **The canonical inclusion of a frame-trivialized subbundle is `C^n`.** At any point `p` in the
-domain `U` of a `C^n` local frame `X` whose trivialization belongs to the bundle atlas of `V`, the
-canonical inclusion `(x, v) ↦ (x, ↑v)` from `TotalSpace (ι → 𝕜') (fun x ↦ V x)` into
-`TotalSpace F E` is `C^n` over the ground field `𝕜`, with its original scalar structures. -/
+/-- *The canonical inclusion of a frame-trivialized subbundle is $`C^n`.* At any point {lean}`p` in
+the domain {lean}`U` of a $`C^n` local frame {lean}`X` whose trivialization belongs to the bundle
+atlas of {lean}`V`, the canonical inclusion $`(x, v) \mapsto (x, \uparrow v)` from
+{lean}`TotalSpace (ι → 𝕜') (fun x ↦ V x)` into {lean}`TotalSpace F E` is $`C^n` over the ground
+field {lean}`𝕜`, with its original scalar structures. -/
 theorem contMDiffAt_totalSpace_subbundle {X : ι → Π x, E x} {U : Set B}
     (hX : IsSubbundleFrameOn F V X U) (hU : IsOpen U) (hXn : ∀ i, CMDiff[U] n (T% (X i)))
     [letI := subbundleTopology F (F' := ι → 𝕜') V; FiberBundle (ι → 𝕜') (fun x ↦ V x)]
@@ -242,18 +260,20 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
 
 variable (IB n F ι) in
 /-- Every point of the base has an open neighbourhood carrying a local frame of the family of
-`𝕜'`-subspaces `V`, indexed by `ι`, whose members are `C^n` sections of `E` over the ground field
-`𝕜`. Over `ℝ` or `ℂ`, when `ι` is finite and `E` is a `C^n` vector bundle, such a family, with the
-subspace topology, is a `C^n` vector bundle with model fibre `ι → 𝕜'`, a `C^n` subbundle of `E`
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). With `𝕜' = ℂ` and `𝕜 = ℝ`
-this covers complex subbundles of real-smooth complex vector bundles. -/
+{lean}`𝕜'`-subspaces {lean}`V`, indexed by {lean}`ι`, whose members are $`C^n` sections of {lean}`E`
+over the ground field {lean}`𝕜`. Over $`\mathbb{R}` or $`\mathbb{C}`, when {lean}`ι` is finite and
+{lean}`E` is a $`C^n` vector bundle, such a family, with the subspace topology, is a $`C^n` vector
+bundle with model fibre $`\iota \to \mathbb{k}'`, a $`C^n` subbundle of {lean}`E`
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). With
+$`\mathbb{k}' = \mathbb{C}` and $`\mathbb{k} = \mathbb{R}` this covers complex subbundles of
+real-smooth complex vector bundles. -/
 def HasLocalContMDiffSubbundleFrames (V : Π x, Submodule 𝕜' (E x)) : Prop :=
   ∀ x, ∃ U : Set B, IsOpen U ∧ x ∈ U ∧
     ∃ X : ι → Π x, E x, IsSubbundleFrameOn F V X U ∧ ∀ i, CMDiff[U] n (T% (X i))
 
 variable {V : Π x, Submodule 𝕜' (E x)}
 
-/-- Unfolding `TauCeti.HasLocalContMDiffSubbundleFrames`. -/
+/-- Unfolding {name}`TauCeti.HasLocalContMDiffSubbundleFrames`. -/
 theorem hasLocalContMDiffSubbundleFrames_iff :
     HasLocalContMDiffSubbundleFrames IB n F ι V ↔
       ∀ x, ∃ U : Set B, IsOpen U ∧ x ∈ U ∧
@@ -262,14 +282,14 @@ theorem hasLocalContMDiffSubbundleFrames_iff :
 
 namespace HasLocalContMDiffSubbundleFrames
 
-/-- `C^n` local frames are in particular continuous local frames. -/
+/-- $`C^n` local frames are in particular continuous local frames. -/
 theorem hasLocalSubbundleFrames (hV : HasLocalContMDiffSubbundleFrames IB n F ι V) :
     HasLocalSubbundleFrames F ι V :=
   hasLocalSubbundleFrames_iff.mpr fun x ↦ by
     obtain ⟨U, hU, hx, X, hX, -⟩ := hV x
     exact ⟨U, hU, hx, X, hX⟩
 
-/-- `C^n` local frames are `C^m` local frames for every `m ≤ n`. -/
+/-- $`C^n` local frames are $`C^m` local frames for every $`m \le n`. -/
 theorem of_le {m : ℕ∞ω} (hV : HasLocalContMDiffSubbundleFrames IB n F ι V) (hmn : m ≤ n) :
     HasLocalContMDiffSubbundleFrames IB m F ι V := fun x ↦ by
   obtain ⟨U, hU, hx, X, hX, hXn⟩ := hV x
@@ -277,11 +297,11 @@ theorem of_le {m : ℕ∞ω} (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
 
 variable [NormedSpace 𝕜' F] [VectorBundle 𝕜' F E] [IsRCLikeNormedField 𝕜']
 
-/-- A family of subspaces with `C^n` local frames indexed by a finite type `ι` near every point is
-a fibre bundle with fibre `ι → 𝕜'`, the topology of its total space being that of a subspace of
-the total space of `E`. Its trivializations are those of all `C^n` local frames of `V` on open sets
-(`TauCeti.IsSubbundleFrameOn.trivialization`). Use this definition as a local instance; it chooses
-a local frame near every point. -/
+/-- A family of subspaces with $`C^n` local frames indexed by a finite type {lean}`ι` near every
+point is a fibre bundle with fibre $`\iota \to \mathbb{k}'`, the topology of its total space being
+that of a subspace of the total space of {lean}`E`. Its trivializations are those of all $`C^n`
+local frames of {lean}`V` on open sets ({name}`TauCeti.IsSubbundleFrameOn.trivialization`). Use this
+definition as a local instance; it chooses a local frame near every point. -/
 @[instance_reducible]
 def fiberBundle [Finite ι] (hV : HasLocalContMDiffSubbundleFrames IB n F ι V) :
     letI := subbundleTopology F (F' := ι → 𝕜') V
@@ -301,8 +321,8 @@ def fiberBundle [Finite ι] (hV : HasLocalContMDiffSubbundleFrames IB n F ι V) 
       exact (hU x).2.1
     trivialization_mem_atlas' := fun x ↦ ⟨U x, (hU x).1, X x, (hX x).1, (hX x).2, rfl⟩ }
 
-/-- The trivializations of `hV.fiberBundle` are the trivializations of the `C^n` local frames of
-`V` on open sets. -/
+/-- The trivializations of {lean}`hV.fiberBundle` are the trivializations of the $`C^n` local frames
+of {lean}`V` on open sets. -/
 theorem mem_trivializationAtlas_fiberBundle_iff [Finite ι]
     (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
     (e : letI := subbundleTopology F (F' := ι → 𝕜') V
@@ -314,9 +334,10 @@ theorem mem_trivializationAtlas_fiberBundle_iff [Finite ι]
         (∀ i, CMDiff[U] n (T% (Y i))) ∧ hY.trivialization hU = e :=
   Iff.rfl
 
-/-- A family of subspaces with `C^n` local frames indexed by a finite type `ι` near every point,
-with the subspace topology of the total space of `E` and the atlas of `hV.fiberBundle`, is a
-topological vector bundle over `𝕜'` with model fibre `ι → 𝕜'`. -/
+/-- A family of subspaces with $`C^n` local frames indexed by a finite type {lean}`ι` near every
+point, with the subspace topology of the total space of {lean}`E` and the atlas of
+{lean}`hV.fiberBundle`, is a topological vector bundle over {lean}`𝕜'` with model fibre
+$`\iota \to \mathbb{k}'`. -/
 theorem vectorBundle [Fintype ι] (hV : HasLocalContMDiffSubbundleFrames IB n F ι V) :
     letI := subbundleTopology F (F' := ι → 𝕜') V
     letI := hV.fiberBundle
@@ -328,11 +349,12 @@ theorem vectorBundle [Fintype ι] (hV : HasLocalContMDiffSubbundleFrames IB n F 
 variable [NormedAlgebra 𝕜 𝕜'] [∀ x, Module 𝕜 (E x)] [∀ x, IsScalarTower 𝕜 𝕜' (E x)]
   [IsScalarTower 𝕜 𝕜' F] [VectorBundle 𝕜 F E]
 
-/-- **Smooth local frame criterion for subbundles.** If `E` is a `C^n` vector bundle over the
-ground field `𝕜` and the family of `𝕜'`-subspaces `V` has `C^n` local frames indexed by a finite
-type `ι` near every point, then `V`, with the subspace topology of the total space of `E` and the
-atlas of `hV.fiberBundle`, is a `C^n` vector bundle with model fibre `ι → 𝕜'`: a `C^n` subbundle
-of `E`. Its `𝕜`-vector bundle structure is the restriction of scalars of `hV.vectorBundle`. -/
+/-- *Smooth local frame criterion for subbundles.* If {lean}`E` is a $`C^n` vector bundle over the
+ground field {lean}`𝕜` and the family of {lean}`𝕜'`-subspaces {lean}`V` has $`C^n` local frames
+indexed by a finite type {lean}`ι` near every point, then {lean}`V`, with the subspace topology of
+the total space of {lean}`E` and the atlas of {lean}`hV.fiberBundle`, is a $`C^n` vector bundle with
+model fibre $`\iota \to \mathbb{k}'`: a $`C^n` subbundle of {lean}`E`. Its {lean}`𝕜`-vector bundle
+structure is the restriction of scalars of {lean}`hV.vectorBundle`. -/
 theorem contMDiffVectorBundle [Fintype ι] [ContMDiffVectorBundle n F E IB]
     (hV : HasLocalContMDiffSubbundleFrames IB n F ι V) :
     letI := subbundleTopology F (F' := ι → 𝕜') V
@@ -356,8 +378,8 @@ theorem contMDiffVectorBundle [Fintype ι] [ContMDiffVectorBundle n F E IB]
   simpa only [IsSubbundleFrameOn.trivialization_baseSet] using
     hr.congr fun y _ ↦ (Bundle.Trivialization.restrictScalars_coordChangeL 𝕜 𝕜' _ _).symm
 
-/-- The canonical inclusion `(x, v) ↦ (x, ↑v)` of a subbundle given by `C^n` local frames into
-the total space of `E` is `C^n` over the ground field. -/
+/-- The canonical inclusion $`(x, v) \mapsto (x, \uparrow v)` of a subbundle given by $`C^n` local
+frames into the total space of {lean}`E` is $`C^n` over the ground field. -/
 theorem contMDiff_totalSpace_inclusion [Fintype ι] [ContMDiffVectorBundle n F E IB]
     (hV : HasLocalContMDiffSubbundleFrames IB n F ι V) :
     letI := subbundleTopology F (F' := ι → 𝕜') V
@@ -377,9 +399,10 @@ theorem contMDiff_totalSpace_inclusion [Fintype ι] [ContMDiffVectorBundle n F E
     ⟨(mem_trivializationAtlas_fiberBundle_iff hV _).mpr ⟨U, hU, Y, hY, hYn, rfl⟩⟩
   exact hY.contMDiffAt_totalSpace_subbundle hU hYn hp
 
-/-- A map into the total space of `E` with values in a subbundle given by `C^n` local frames,
-which is `C^k` within `s` at `m₀` for some `k ≤ n`, is `C^k` within `s` at `m₀` as a map into the
-subbundle, with the structures `hV.fiberBundle` and `hV.vectorBundle` installed by `letI`. -/
+/-- A map into the total space of {lean}`E` with values in a subbundle given by $`C^n` local frames,
+which is $`C^k` within {lean}`s` at {lean}`m₀` for some $`k \le n`, is $`C^k` within {lean}`s` at
+{lean}`m₀` as a map into the subbundle, with the structures {lean}`hV.fiberBundle` and
+{lean}`hV.vectorBundle` installed by {tactic}`letI`. -/
 theorem contMDiffWithinAt_totalSpace_mk [Fintype ι] [ContMDiffVectorBundle n F E IB]
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
     {HM : Type*} [TopologicalSpace HM] {J : ModelWithCorners 𝕜 EM HM}
@@ -440,9 +463,10 @@ theorem contMDiffWithinAt_totalSpace_mk [Fintype ι] [ContMDiffVectorBundle n F 
     with m hmL hmU hmE
   exact key m hmL hmU hmE
 
-/-- A map into the total space of `E` with values in a subbundle given by `C^n` local frames,
-which is `C^k` at `m₀` for some `k ≤ n`, is `C^k` at `m₀` as a map into the subbundle, with the
-structures `hV.fiberBundle` and `hV.vectorBundle` installed by `letI`. -/
+/-- A map into the total space of {lean}`E` with values in a subbundle given by $`C^n` local frames,
+which is $`C^k` at {lean}`m₀` for some $`k \le n`, is $`C^k` at {lean}`m₀` as a map into the
+subbundle, with the structures {lean}`hV.fiberBundle` and {lean}`hV.vectorBundle` installed by
+{tactic}`letI`. -/
 theorem contMDiffAt_totalSpace_mk [Fintype ι] [ContMDiffVectorBundle n F E IB]
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
     {HM : Type*} [TopologicalSpace HM] {J : ModelWithCorners 𝕜 EM HM}
@@ -459,9 +483,10 @@ theorem contMDiffAt_totalSpace_mk [Fintype ι] [ContMDiffVectorBundle n F E IB]
       (fun m ↦ (⟨b m, ⟨w m, hmem m⟩⟩ : TotalSpace (ι → 𝕜') fun x ↦ V x)) m₀ :=
   hV.contMDiffWithinAt_totalSpace_mk hk hw hmem
 
-/-- A map into the total space of `E` with values in a subbundle given by `C^n` local frames,
-which is `C^k` on `s` for some `k ≤ n`, is `C^k` on `s` as a map into the subbundle, with the
-structures `hV.fiberBundle` and `hV.vectorBundle` installed by `letI`. -/
+/-- A map into the total space of {lean}`E` with values in a subbundle given by $`C^n` local frames,
+which is $`C^k` on {lean}`s` for some $`k \le n`, is $`C^k` on {lean}`s` as a map into the
+subbundle, with the structures {lean}`hV.fiberBundle` and {lean}`hV.vectorBundle` installed by
+{tactic}`letI`. -/
 theorem contMDiffOn_totalSpace_mk [Fintype ι] [ContMDiffVectorBundle n F E IB]
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
     {HM : Type*} [TopologicalSpace HM] {J : ModelWithCorners 𝕜 EM HM}
@@ -478,9 +503,9 @@ theorem contMDiffOn_totalSpace_mk [Fintype ι] [ContMDiffVectorBundle n F E IB]
       (fun m ↦ (⟨b m, ⟨w m, hmem m⟩⟩ : TotalSpace (ι → 𝕜') fun x ↦ V x)) s :=
   fun m₀ hm₀ ↦ hV.contMDiffWithinAt_totalSpace_mk hk (hw m₀ hm₀) hmem
 
-/-- A `C^k` map into the total space of `E` with values in a subbundle given by `C^n` local
-frames, for some `k ≤ n`, is `C^k` as a map into the subbundle, with the structures
-`hV.fiberBundle` and `hV.vectorBundle` installed by `letI`. -/
+/-- A $`C^k` map into the total space of {lean}`E` with values in a subbundle given by $`C^n` local
+frames, for some $`k \le n`, is $`C^k` as a map into the subbundle, with the structures
+{lean}`hV.fiberBundle` and {lean}`hV.vectorBundle` installed by {tactic}`letI`. -/
 theorem contMDiff_totalSpace_mk [Fintype ι] [ContMDiffVectorBundle n F E IB]
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
     {HM : Type*} [TopologicalSpace HM] {J : ModelWithCorners 𝕜 EM HM}
@@ -510,12 +535,13 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAddCommGroup (E x)]
   [∀ x, InnerProductSpace ℝ (E x)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **Local frames from smooth orthogonal projections.** Let `ε` be a `C^n` family of sections of
-`E`, linearly independent at every point of an open set `U₀`, and let `W y` be subspaces of the
-coefficient space `ℝ^d` whose orthogonal projections are `C^n` on `U₀`. Near a point `x₀ ∈ U₀`
-where `W x₀` has dimension `r`, the images of the `W y` under the synthesis maps
-`c ↦ ∑ i, c i • ε i y` have a `C^n` local frame of size `r`: project a basis of `W x₀` onto the
-nearby `W y` and synthesize. -/
+/-- *Local frames from smooth orthogonal projections.* Let {lean}`ε` be a $`C^n` family of sections
+of {lean}`E`, linearly independent at every point of an open set {lean}`U₀`, and let $`W(y)` be
+subspaces of the coefficient space $`\mathbb{R}^d` whose orthogonal projections are $`C^n` on
+{lean}`U₀`. Near a point $`x_0 \in U_0` where {lean}`W x₀` has dimension {lean}`r`, the images of
+the $`W(y)` under the synthesis maps $`c \mapsto \sum_i c(i) \cdot \varepsilon(i, y)` have a $`C^n`
+local frame of size {lean}`r`: project a basis of {lean}`W x₀` onto the nearby $`W(y)` and
+synthesize. -/
 theorem exists_isSubbundleFrameOn_map_synthesisMap {d r : ℕ} {ε : Fin d → Π x, E x}
     {U₀ : Set B} (hU₀ : IsOpen U₀) (hε : ∀ i, CMDiff[U₀] n (T% (ε i)))
     (hli : ∀ y ∈ U₀, LinearIndependent ℝ (ε · y))
@@ -579,11 +605,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [∀ x, TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
   [ContMDiffVectorBundle n F E IB]
 
-/-- **Local frames from a smooth family of operators of constant rank.** Let `e` be a
-trivialization of `E` in its atlas and let `A y` be operators on the model fibre `F`, depending
-`C^n` on `y` in an open subset `U₀` of the base set of `e`, all of rank `r`. Read through `e`, their
-ranges are subspaces of the fibres `E y`; near every point of `U₀` these have a `C^n` local frame
-of size `r`. -/
+/-- *Local frames from a smooth family of operators of constant rank.* Let {lean}`e` be a
+trivialization of {lean}`E` in its atlas and let $`A(y)` be operators on the model fibre {lean}`F`,
+depending $`C^n` on $`y` in an open subset {lean}`U₀` of the base set of {lean}`e`, all of rank
+{lean}`r`. Read through {lean}`e`, their ranges are subspaces of the fibres $`E(y)`; near every
+point of {lean}`U₀` these have a $`C^n` local frame of size {lean}`r`. -/
 theorem _root_.Bundle.Trivialization.exists_isSubbundleFrameOn_map_symmₗ {r : ℕ}
     (e : Trivialization F (π F E)) [MemTrivializationAtlas e] {U₀ : Set B} (hU₀ : IsOpen U₀)
     (hU₀e : U₀ ⊆ e.baseSet)
@@ -632,12 +658,13 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
   [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
   [VectorBundle 𝕜' F₂ E₂]
 
-/-- **Local frames from a smooth fibrewise linear map of constant rank.** Let `P x` be
-`𝕜'`-linear maps from the fibres `E₁ x` of a `C^n` vector bundle to the fibres `E₂ x` of a
-vector bundle over `𝕜'` with finite-dimensional model fibre `F₂`, whose ranges `V x` all have
-dimension `r`, and such that `p ↦ ⟨p.proj, P p.proj p.2⟩` is a `C^n` map of total spaces. Then
-`V` has `C^n` local frames of size `r`. Typical examples of `P` are fibrewise orthogonal
-projections. -/
+/-- *Local frames from a smooth fibrewise linear map of constant rank.* Let {lean}`P x` be
+{lean}`𝕜'`-linear maps from the fibres {lean}`E₁ x` of a $`C^n` vector bundle to the fibres
+{lean}`E₂ x` of a vector bundle over {lean}`𝕜'` with finite-dimensional model fibre {lean}`F₂`,
+whose ranges {lean}`V x` all have dimension {lean}`r`, and such that
+{lean}`fun p : TotalSpace F₁ E₁ ↦ (⟨p.proj, P p.proj p.2⟩ : TotalSpace F₂ E₂)` is a $`C^n` map of
+total spaces. Then {lean}`V` has $`C^n` local frames of size {lean}`r`. Typical examples of
+{lean}`P` are fibrewise orthogonal projections. -/
 theorem hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range {r : ℕ}
     {V : Π x, Submodule 𝕜' (E₂ x)} (P : Π x, E₁ x →ₗ[𝕜'] E₂ x)
     (hP : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂)) n
@@ -712,8 +739,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {n : ℕ∞ω} [ContMDiffVectorBundle n F E IB]
 
 omit [CompleteSpace 𝕜] in
-/-- For a fixed vector `w : F'`, reading `x ↦ (f x, eV.symm x w)` in the ambient trivialization `eE`
-at `f x₀` gives a `C^n` map on `eV.baseSet ∩ f ⁻¹' eE.baseSet`. -/
+/-- For a fixed vector $`w : F'`, reading $`x \mapsto (f(x), e_V^{-1}(x, w))` in the ambient
+trivialization $`e_E` at {lean}`f x₀` gives a $`C^n` map on the intersection of the base set of
+$`e_V` with the preimage under $`f` of the base set of $`e_E`. -/
 private theorem contMDiffOn_subbundleCoord_apply
     {f : B' → B} {V : Π x : B', Submodule 𝕜 (E (f x))}
     [TopologicalSpace (TotalSpace F' (fun x ↦ V x))] [FiberBundle F' (fun x ↦ V x)]
@@ -743,9 +771,9 @@ private theorem contMDiffOn_subbundleCoord_apply
   exact (((eE.contMDiffOn (IB := IB) (n := n)).contMDiffAt
     (eE.open_source.mem_nhds hxE) |>.comp x hincAt).snd).contMDiffWithinAt
 
-/-- Expressing a `C^n` fibrewise subspace inclusion `V x ⊆ E (f x)` in the preferred bundle
-trivializations at `x₀` and `f x₀` yields a `C^n` family of continuous linear maps `F' →L[𝕜] F` on
-the overlap of their base sets, injective at `x₀`. -/
+/-- Expressing a $`C^n` fibrewise subspace inclusion $`V(x) \subseteq E(f(x))` in the preferred
+bundle trivializations at {lean}`x₀` and {lean}`f x₀` yields a $`C^n` family of continuous linear
+maps {lean}`F' →L[𝕜] F` on the overlap of their base sets, injective at {lean}`x₀`. -/
 private theorem exists_contMDiffOn_subbundleCoord [FiniteDimensional 𝕜 F']
     {f : B' → B} {V : Π x : B', Submodule 𝕜 (E (f x))}
     [TopologicalSpace (TotalSpace F' (fun x ↦ V x))] [FiberBundle F' (fun x ↦ V x)]
@@ -784,9 +812,10 @@ private theorem exists_contMDiffOn_subbundleCoord [FiniteDimensional 𝕜 F']
 
 omit [CompleteSpace 𝕜] [ChartedSpace HB' B'] [VectorBundle 𝕜 F E]
   [ContMDiffVectorBundle n F E IB] in
-/-- Over `eV.source ∩ proj ⁻¹' (f ⁻¹' W)`, composing `eV`, `Prod.map f inl₀`,
-`fiberwiseLinearPartialDiffeomorph L hW hL hL_inv`, and `eE.symm` recovers the canonical lift
-`q ↦ (f q.proj, ↑q.2)` whenever `L y (inl₀ w) = A (r y) w` on `W`. -/
+/-- Over $`e_V.\mathrm{source} \cap \pi^{-1}(f^{-1}(W))`, composing $`e_V`, {lean}`Prod.map f inl₀`,
+{lean}`fiberwiseLinearPartialDiffeomorph L hW hL hL_inv`, and the inverse $`e_E^{-1}` recovers the
+canonical lift $`q \mapsto (f(\pi(q)), \uparrow q_2)` whenever
+$`L(y)(\operatorname{inl}_0(w)) = A(r(y))(w)` on {lean}`W`. -/
 private theorem symm_fiberwiseLinearPartialDiffeomorph_subbundle_eventuallyEq [CompleteSpace F]
     {f : B' → B} {V : Π x : B', Submodule 𝕜 (E (f x))}
     [TopologicalSpace (TotalSpace F' (fun x ↦ V x))] [∀ x, TopologicalSpace (V x)]
@@ -828,8 +857,8 @@ private theorem symm_fiberwiseLinearPartialDiffeomorph_subbundle_eventuallyEq [C
   rw [show (f q.proj, (eE zE).2) = eE zE from Prod.ext (eE.coe_fst' (x := zE) hfq_base).symm rfl]
   exact eE.toOpenPartialHomeomorph.left_inv (eE.mem_source.mpr hfq_base)
 
-/-- Core normal-form construction for a `C^n` subbundle inclusion along a map `f : B' → B` admitting
-a local `C^n` retraction near `f p.proj`. -/
+/-- Core normal-form construction for a $`C^n` subbundle inclusion along a map $`f : B' \to B`
+admitting a local $`C^n` retraction near {lean}`f p.proj`. -/
 private theorem exists_isImmersionAtOfComplement_subbundle_of_retraction
     [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 F'] [IsManifold IB n B] [IsManifold IB' n B']
     {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
@@ -923,9 +952,9 @@ variable [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 F'] [IsManifold IB n
   [TopologicalSpace (TotalSpace F' (fun x ↦ V x))] [FiberBundle F' (fun x ↦ V x)]
   [VectorBundle 𝕜 F' (fun x ↦ V x)] [ContMDiffVectorBundle n F' (fun x ↦ V x) IB]
 
-/-- If `V` is a `C^n` vector subbundle of `E` over `B` whose canonical inclusion into
-`TotalSpace F E` is `C^n`, that inclusion is a `C^n` immersion at every point. Neither `B` nor its
-model need be boundaryless or finite-dimensional. -/
+/-- If {lean}`V` is a $`C^n` vector subbundle of {lean}`E` over {lean}`B` whose canonical inclusion
+into {lean}`TotalSpace F E` is $`C^n`, that inclusion is a $`C^n` immersion at every point. Neither
+{lean}`B` nor its model need be boundaryless or finite-dimensional. -/
 theorem isImmersionAt_totalSpace_subbundle
     (hinc : ContMDiff (IB.prod 𝓘(𝕜, F')) (IB.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace F' (fun x ↦ V x) ↦ (⟨p.proj, p.snd⟩ : TotalSpace F E)))
@@ -937,9 +966,9 @@ theorem isImmersionAt_totalSpace_subbundle
     isOpen_univ (mem_univ _) contMDiffOn_id (fun _ _ ↦ rfl) hinc
   exact h.isImmersionAt
 
-/-- If `V` is a `C^n` vector subbundle of `E` over `B` whose canonical inclusion into
-`TotalSpace F E` is `C^n`, that inclusion is a `C^n` immersion. Neither `B` nor its model need be
-boundaryless or finite-dimensional. -/
+/-- If {lean}`V` is a $`C^n` vector subbundle of {lean}`E` over {lean}`B` whose canonical inclusion
+into {lean}`TotalSpace F E` is $`C^n`, that inclusion is a $`C^n` immersion. Neither {lean}`B` nor
+its model need be boundaryless or finite-dimensional. -/
 theorem isImmersion_totalSpace_subbundle
     (hinc : ContMDiff (IB.prod 𝓘(𝕜, F')) (IB.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace F' (fun x ↦ V x) ↦ (⟨p.proj, p.snd⟩ : TotalSpace F E))) :
@@ -951,9 +980,9 @@ theorem isImmersion_totalSpace_subbundle
 
 end SameBase
 
-/-- With the subspace topology `subbundleTopology`, a `C^n` vector subbundle `V` of `E` over `B`
-whose canonical inclusion into `TotalSpace F E` is `C^n` is `C^n`-smoothly embedded in
-`TotalSpace F E`. -/
+/-- With the subspace topology {name}`subbundleTopology`, a $`C^n` vector subbundle {lean}`V` of
+{lean}`E` over {lean}`B` whose canonical inclusion into {lean}`TotalSpace F E` is $`C^n` is
+$`C^n`-smoothly embedded in {lean}`TotalSpace F E`. -/
 theorem isSmoothEmbedding_totalSpace_subbundle [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 F']
     [IsManifold IB n B] {V : Π x : B, Submodule 𝕜 (E x)}
     [letI := subbundleTopology F (F' := F') V; FiberBundle F' (fun x ↦ V x)]
@@ -974,10 +1003,10 @@ section AlongEmbedding
 variable [FiniteDimensional 𝕜 F] [FiniteDimensional 𝕜 F'] [IsManifold IB n B]
   [IsManifold IB' n B'] [IB'.Boundaryless]
 
-/-- Along a topological embedding `f : B' → B` of a boundaryless manifold `B'` that is a `C^n`
-immersion at `p.proj`, a `C^n` vector subbundle `V` of `f *ᵖ E` whose canonical inclusion into
-`TotalSpace F E` is `C^n` is a `C^n` immersion at `p`. The ambient manifold `B` need not be
-boundaryless. -/
+/-- Along a topological embedding $`f : B' \to B` of a boundaryless manifold {lean}`B'` that is a
+$`C^n` immersion at {lean}`p.proj`, a $`C^n` vector subbundle {lean}`V` of {lean}`f *ᵖ E` whose
+canonical inclusion into {lean}`TotalSpace F E` is $`C^n` is a $`C^n` immersion at {lean}`p`. The
+ambient manifold {lean}`B` need not be boundaryless. -/
 theorem isImmersionAt_lift_totalSpace_subbundle {f : B' → B}
     {V : Π x : B', Submodule 𝕜 (E (f x))}
     [TopologicalSpace (TotalSpace F' (fun x ↦ V x))] [FiberBundle F' (fun x ↦ V x)]
@@ -993,9 +1022,10 @@ theorem isImmersionAt_lift_totalSpace_subbundle {f : B' → B}
     hf_imm.isImmersionAtOfComplement_complement hf_emb.continuous hVr hfp hr hr_inv hinc
   exact h.isImmersionAt
 
-/-- Along a `C^n` smooth embedding `f : B' → B` of a boundaryless manifold `B'`, a `C^n` vector
-subbundle `V` of `f *ᵖ E` whose canonical inclusion into `TotalSpace F E` is `C^n` is a `C^n`
-immersion into `TotalSpace F E`. The ambient manifold `B` need not be boundaryless. -/
+/-- Along a $`C^n` smooth embedding $`f : B' \to B` of a boundaryless manifold {lean}`B'`, a $`C^n`
+vector subbundle {lean}`V` of {lean}`f *ᵖ E` whose canonical inclusion into {lean}`TotalSpace F E`
+is $`C^n` is a $`C^n` immersion into {lean}`TotalSpace F E`. The ambient manifold {lean}`B` need not
+be boundaryless. -/
 theorem isImmersion_lift_totalSpace_subbundle {f : B' → B}
     {V : Π x : B', Submodule 𝕜 (E (f x))}
     [TopologicalSpace (TotalSpace F' (fun x ↦ V x))] [FiberBundle F' (fun x ↦ V x)]
@@ -1013,9 +1043,10 @@ theorem isImmersion_lift_totalSpace_subbundle {f : B' → B}
       exact exists_isImmersionAtOfComplement_subbundle_of_retraction hfc
         hf.isEmbedding.continuous hVr hfp hr hr_inv hinc
 
-/-- Along a `C^n` smooth embedding `f : B' → B` of a boundaryless manifold `B'`, a `C^n` vector
-subbundle `V` over `B'` whose canonical inclusion `(x, v) ↦ (f x, v)` into `TotalSpace F E` is
-`C^n` and a topological embedding is `C^n`-smoothly embedded in `TotalSpace F E`. -/
+/-- Along a $`C^n` smooth embedding $`f : B' \to B` of a boundaryless manifold {lean}`B'`, a $`C^n`
+vector subbundle {lean}`V` over {lean}`B'` whose canonical inclusion $`(x, v) \mapsto (f x, v)` into
+{lean}`TotalSpace F E` is $`C^n` and a topological embedding is $`C^n`-smoothly embedded in
+{lean}`TotalSpace F E`. -/
 theorem isSmoothEmbedding_lift_totalSpace_subbundle {f : B' → B}
     {V : Π x : B', Submodule 𝕜 (E (f x))}
     [TopologicalSpace (TotalSpace F' (fun x ↦ V x))] [FiberBundle F' (fun x ↦ V x)]

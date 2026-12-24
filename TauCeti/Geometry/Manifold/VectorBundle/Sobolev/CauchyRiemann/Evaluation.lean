@@ -12,68 +12,78 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Regul
 import Mathlib.SetTheory.Cardinal.Embedding
 import TauCeti.Geometry.Manifold.Connected
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating the kernel of a real Cauchy–Riemann operator at points
 
-Let `D` be a smooth real Cauchy–Riemann operator on a complex vector bundle `V` over a closed
-Riemann surface `M`, realized as `D_p : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`. For `p > 1`, the
-elements of the kernel of `D_p` are smooth sections, so they can be evaluated at points: for a
-family of points `x : ι → M`, this file defines the evaluation map
-`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval : ker D_p → Π i, V (x i)`.
+Let $`D` be a smooth real Cauchy–Riemann operator on a complex vector bundle $`V` over a closed
+Riemann surface $`M`, realized as $`D_p : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`. For
+$`p > 1`, the elements of the kernel of $`D_p` are smooth sections, so they can be evaluated at
+points: for a family of points $`x : \iota \to M`, this file defines the evaluation map
+{forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval`,
+$`\ker D_p \to \prod_i V(x_i)`.
 
-When `V = L` is a line bundle over a connected `M`, with first Chern number `d = c₁(L)[M]`, the
-zero count of `TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`
-makes the evaluation at any `d + 1` distinct points injective
-(`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_injective`). So the kernel has real
-dimension at most `2 (d + 1)` (`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_le`),
-and the Fredholm index of `D_p`, which is at most this dimension, is at most `2 (d + 1)`
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_le`).
+When $`V = L` is a line bundle over a connected $`M`, with first Chern number $`d = c_1(L)[M]`, the
+zero count of
+{name}`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass` makes
+the evaluation at any $`d + 1` distinct points injective
+({forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_injective`). So the kernel has real
+dimension at most $`2 (d + 1)`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_le`), and the Fredholm index of
+$`D_p`, which is at most this dimension, is at most $`2 (d + 1)`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_le`).
 
-This is the automatic regularity of line operators of degree `d ≥ -1` used for embedded spheres in
-four-manifolds: there the Riemann–Roch theorem gives `ind D_p = χ(S²) + 2 d = 2 (d + 1)`. Under the
-hypothesis `2 (d + 1) ≤ ind D_p`, for `1 < p < ∞` and `d ≥ -1`:
+This is the automatic regularity of line operators of degree $`d \ge -1` used for embedded spheres
+in four-manifolds: there the Riemann–Roch theorem gives
+$`\operatorname{ind}(D_p) = \chi(S^2) + 2 d = 2 (d + 1)`. Under the hypothesis
+$`2 (d + 1) \le \operatorname{ind}(D_p)`, for $`1 < p < \infty` and $`d \ge -1`:
 
-* `D_p` is onto (`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`) and its
-  kernel has real dimension exactly `2 (d + 1)`
-  (`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_eq_of_le_index`);
-* the evaluation at at most `d + 1` distinct points is onto
-  (`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_surjective_of_le_index`), and at exactly
-  `d + 1` distinct points it is bijective
-  (`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_bijective_of_le_index`);
-* in particular, if `d ≥ 0`, every value at every point is taken by a smooth section in the kernel
-  of `D` (`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_apply_eq_of_le_index`), so a
-  smooth solution of `D ξ = η` can be corrected by an element of the kernel to vanish at a given
-  point.
+* $`D_p` is onto ({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`)
+  and its kernel has real dimension exactly $`2 (d + 1)`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_eq_of_le_index`);
+* the evaluation at at most $`d + 1` distinct points is onto
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_surjective_of_le_index`), and at
+  exactly $`d + 1` distinct points it is bijective
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_bijective_of_le_index`);
+* in particular, if $`d \ge 0`, every value at every point is taken by a smooth section in the
+  kernel of $`D`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_apply_eq_of_le_index`), so a
+  smooth solution of $`D \xi = \eta` can be corrected by an element of the kernel to vanish at a
+  given point.
 
-For `d = -1` the kernel is zero and the hypothesis is `0 ≤ ind D_p`, so `D_p` is an isomorphism.
+For $`d = -1` the kernel is zero and the hypothesis is $`0 \le \operatorname{ind}(D_p)`, so $`D_p`
+is an isomorphism.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval`: evaluation of the kernel at points.
-* `TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_injective`: on a line bundle, evaluation at
-  more than `c₁(L)[M]` distinct points is injective.
-* `TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_le`: the kernel has real dimension at
-  most `2 (c₁(L)[M] + 1)`.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_le`: the index is at most
-  `2 (c₁(L)[M] + 1)`.
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`: automatic surjectivity
-  in degree `≥ -1` when the index is `2 (c₁(L)[M] + 1)`.
-* `TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_bijective_of_le_index`: the kernel is then
-  identified with the fibres at `c₁(L)[M] + 1` distinct points.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval`: evaluation of the kernel at
+  points.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_injective`: on a line bundle,
+  evaluation at more than $`c_1(L)[M]` distinct points is injective.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_ker_sobolevL_le`: the kernel has real
+  dimension at most $`2 (c_1(L)[M] + 1)`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_le`: the index is at most
+  $`2 (c_1(L)[M] + 1)`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`: automatic
+  surjectivity in degree $`\ge -1` when the index is $`2 (c_1(L)[M] + 1)`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEval_bijective_of_le_index`: the kernel
+  is then identified with the fibres at $`c_1(L)[M] + 1` distinct points.
 
 ## Implementation notes
 
-The first Chern number `c₁(L)[M]` is written, as in
-`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`, as the
-complex Euler class of `L` evaluated on the fundamental class of `M`; the results after the
-injectivity theorem name it `d` through a hypothesis `hd`. Stating it needs `[CompactSpace M]`,
-which also follows from the finite bundle atlas. The Riemann–Roch theorem is not proved here, so
-the index enters as the hypothesis `2 (d + 1) ≤ ind D_p`.
+The first Chern number $`c_1(L)[M]` is written, as in
+{name}`TauCeti.IsRealCauchyRiemannOperator.ncard_le_evalFundamentalClass_complexEulerClass`, as the
+complex Euler class of $`L` evaluated on the fundamental class of $`M`; the results after the
+injectivity theorem name it $`d` through a hypothesis hd. Stating it needs {name}`CompactSpace` on
+$`M`, which also follows from the finite bundle atlas. The Riemann–Roch theorem is not proved here,
+so the index enters as the hypothesis $`2 (d + 1) \le \operatorname{ind}(D_p)`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Theorem C.1.10 (iii) and its proof (p. 603).
 -/
 
@@ -109,16 +119,16 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Evaluation of the kernel at points.** For `p > 1`, every element of the kernel of the
-realization `W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` of `D` is the Sobolev section of a unique `C¹`
-section (`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquivComap`); this is the real-linear map
-evaluating that section at the points `x i`. -/
+/-- *Evaluation of the kernel at points.* For $`p > 1`, every element of the kernel of the
+realization $`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` of {lean}`D` is the Sobolev section
+of a unique $`C^1` section ({name}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquivComap`); this
+is the real-linear map evaluating that section at the points $`x(i)`. -/
 def kerSobolevLEval (hp : 1 < p) {ι : Type*} (x : ι → M) :
     (hD.sobolevL A hDs volume p).ker →ₗ[ℝ] Π i, V (x i) :=
   (LinearMap.pi fun i ↦ (ContMDiffSection.evalLinearMap 𝓘(ℝ, ℂ) F _ V (x i)).comp
     (Submodule.subtype _)) ∘ₗ (kerSobolevLEquivComap A hD hDs hp).symm.toLinearMap
 
-/-- The evaluation of a kernel element is the evaluation of the `C¹` section it comes from. -/
+/-- The evaluation of a kernel element is the evaluation of the $`C^1` section it comes from. -/
 theorem kerSobolevLEval_apply_eq_kerSobolevLEquivComap_symm (hp : 1 < p) {ι : Type*} (x : ι → M)
     (w : (hD.sobolevL A hDs volume p).ker) (i : ι) :
     kerSobolevLEval A hD hDs hp x w i =
@@ -126,8 +136,8 @@ theorem kerSobolevLEval_apply_eq_kerSobolevLEquivComap_symm (hp : 1 < p) {ι : T
         (x i) := by
   simp [kerSobolevLEval]
 
-/-- The evaluation of the Sobolev section of a `C¹` section `s` in the kernel is the evaluation of
-`s`. -/
+/-- The evaluation of the Sobolev section of a $`C^1` section {lean}`s` in the kernel is the
+evaluation of {lean}`s`. -/
 @[simp]
 theorem kerSobolevLEval_apply (hp : 1 < p) {ι : Type*} (x : ι → M)
     {s : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); F, V⟯}
@@ -136,8 +146,8 @@ theorem kerSobolevLEval_apply (hp : 1 < p) {ι : Type*} (x : ι → M)
     kerSobolevLEval A hD hDs hp x ⟨_, hs⟩ i = s (x i) := by
   simp [kerSobolevLEval]
 
-/-- The evaluation of a kernel element which is the Sobolev section of a `C¹` section `s` is the
-evaluation of `s`. -/
+/-- The evaluation of a kernel element which is the Sobolev section of a $`C^1` section {lean}`s` is
+the evaluation of {lean}`s`. -/
 theorem kerSobolevLEval_apply_of_eq (hp : 1 < p) {ι : Type*} (x : ι → M)
     {w : (hD.sobolevL A hDs volume p).ker} {s : Cₛ^((1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); F, V⟯}
     (hws : (w : SobolevSection A volume p 1) = SobolevSection.ofContMDiffSection A volume p 1 s)
@@ -172,11 +182,11 @@ variable [CompactSpace M] [ConnectedSpace M] {d : ℤ}
     (complexEulerClass ℂ L (r := 0) (finrank_self ℂ))).down = d)
 
 include hD hDs in
-/-- **The kernel is detected at more than `c₁(L)[M]` points.** On a compact connected Riemann
-surface, the evaluation of the kernel of the realization `W^{1,p}(M, L) → Lᵖ(M, Λ^{0,1} ⊗ L)`,
-`p > 1`, of a smooth real Cauchy–Riemann operator on a complex line bundle `L` at a family of
-distinct points is injective as soon as there are more than `c₁(L)[M]` of them (`Nat.card ι` is `0`
-for an infinite family). -/
+/-- *The kernel is detected at more than $`c_1(L)[M]` points.* On a compact connected Riemann
+surface, the evaluation of the kernel of the realization
+$`W^{1,p}(M, L) \to L^p(M, \Lambda^{0,1} \otimes L)`, $`p > 1`, of a smooth real Cauchy–Riemann
+operator on a complex line bundle {lean}`L` at a family of distinct points is injective as soon as
+there are more than $`c_1(L)[M]` of them ({lean}`Nat.card ι` is $`0` for an infinite family). -/
 theorem kerSobolevLEval_injective (hp : 1 < p) {ι : Type*} {x : ι → M}
     (hx : Injective x)
     (hlt : ((complexHomologicalOrientation M).evalFundamentalClass Complex.finrank_real_complex
@@ -198,10 +208,11 @@ theorem kerSobolevLEval_injective (hp : 1 < p) {ι : Type*} {x : ι → M}
   rw [hw', show t = 0 from Subtype.ext (ContMDiffSection.coe_injective hzero), map_zero]
 
 include hD hDs hd in
-/-- **The dimension of the kernel.** On a compact connected Riemann surface, the kernel of the
-realization `W^{1,p}(M, L) → Lᵖ(M, Λ^{0,1} ⊗ L)`, `p > 1`, of a smooth real Cauchy–Riemann
-operator on a complex line bundle `L` of degree `d = c₁(L)[M]` has real dimension at most
-`2 (d + 1)`, and is zero if `d < 0`: evaluation at `d + 1` distinct points is injective. -/
+/-- *The dimension of the kernel.* On a compact connected Riemann surface, the kernel of the
+realization $`W^{1,p}(M, L) \to L^p(M, \Lambda^{0,1} \otimes L)`, $`p > 1`, of a smooth real
+Cauchy–Riemann operator on a complex line bundle {lean}`L` of degree $`d = c_1(L)[M]` has real
+dimension at most $`2 (d + 1)`, and is zero if $`d < 0`: evaluation at $`d + 1` distinct points is
+injective. -/
 theorem finrank_ker_sobolevL_le (hp : 1 < p) :
     finrank ℝ (hD.sobolevL A hDs volume p).ker ≤ 2 * (d + 1).toNat := by
   have : Infinite M := infinite_of_nontrivial_model (E := ℂ)
@@ -215,10 +226,10 @@ theorem finrank_ker_sobolevL_le (hp : 1 < p) :
   omega
 
 include hD hDs hd in
-/-- **An upper bound for the index.** On a compact connected Riemann surface, the index of the
-realization `W^{1,p}(M, L) → Lᵖ(M, Λ^{0,1} ⊗ L)`, `p > 1`, of a smooth real Cauchy–Riemann operator
-on a complex line bundle `L` of degree `d = c₁(L)[M]` is at most `2 (d + 1)`, and at most `0` if
-`d < 0`, since it is at most the dimension of the kernel. -/
+/-- *An upper bound for the index.* On a compact connected Riemann surface, the index of the
+realization $`W^{1,p}(M, L) \to L^p(M, \Lambda^{0,1} \otimes L)`, $`p > 1`, of a smooth real
+Cauchy–Riemann operator on a complex line bundle {lean}`L` of degree $`d = c_1(L)[M]` is at most
+$`2 (d + 1)`, and at most $`0` if $`d < 0`, since it is at most the dimension of the kernel. -/
 theorem index_sobolevL_le (hp : 1 < p) :
     (hD.sobolevL A hDs volume p).index ≤ 2 * (d + 1).toNat := by
   have hk := finrank_ker_sobolevL_le A hD hDs hd hp
@@ -226,11 +237,12 @@ theorem index_sobolevL_le (hp : 1 < p) :
   omega
 
 include hD hDs hd in
-/-- **Automatic surjectivity** (McDuff–Salamon, Theorem C.1.10 (iii), on the sphere). On a compact
-connected Riemann surface, let `D` be a smooth real Cauchy–Riemann operator on a complex line
-bundle `L` of degree `d = c₁(L)[M] ≥ -1`, whose realization
-`W^{1,p}(M, L) → Lᵖ(M, Λ^{0,1} ⊗ L)`, `1 < p < ∞`, has index at least `2 (d + 1)`; on the sphere
-this is the index given by the Riemann–Roch theorem. Then the realization is onto. -/
+/-- *Automatic surjectivity* (McDuff–Salamon, Theorem C.1.10 (iii), on the sphere). On a compact
+connected Riemann surface, let {lean}`D` be a smooth real Cauchy–Riemann operator on a complex line
+bundle {lean}`L` of degree $`d = c_1(L)[M] \ge -1`, whose realization
+$`W^{1,p}(M, L) \to L^p(M, \Lambda^{0,1} \otimes L)`, $`1 < p < \infty`, has index at least
+$`2 (d + 1)`; on the sphere this is the index given by the Riemann–Roch theorem. Then the
+realization is onto. -/
 theorem sobolevL_surjective_of_le_index (hp : 1 < p) (hp_top : p ≠ ⊤) (hd₁ : -1 ≤ d)
     (hind : 2 * (d + 1) ≤ (hD.sobolevL A hDs volume p).index) :
     Surjective (hD.sobolevL A hDs volume p) := by
@@ -247,8 +259,8 @@ theorem sobolevL_surjective_of_le_index (hp : 1 < p) (hp_top : p ≠ ⊤) (hd₁
 
 include hD hDs hd in
 /-- Under the hypotheses of
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`, the kernel of the
-realization has real dimension exactly `2 (d + 1)`, where `d = c₁(L)[M]`. -/
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`, the kernel of the
+realization has real dimension exactly $`2 (d + 1)`, where $`d = c_1(L)[M]`. -/
 theorem finrank_ker_sobolevL_eq_of_le_index (hp : 1 < p) (hd₁ : -1 ≤ d)
     (hind : 2 * (d + 1) ≤ (hD.sobolevL A hDs volume p).index) :
     (finrank ℝ (hD.sobolevL A hDs volume p).ker : ℤ) = 2 * (d + 1) := by
@@ -257,9 +269,9 @@ theorem finrank_ker_sobolevL_eq_of_le_index (hp : 1 < p) (hd₁ : -1 ≤ d)
   omega
 
 include hD hDs hd in
-/-- **The kernel takes all values at few points.** Under the hypotheses of
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`, the evaluation of the
-kernel at at most `d + 1` distinct points is onto, where `d = c₁(L)[M]`. -/
+/-- *The kernel takes all values at few points.* Under the hypotheses of
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`, the evaluation of the
+kernel at at most $`d + 1` distinct points is onto, where $`d = c_1(L)[M]`. -/
 theorem kerSobolevLEval_surjective_of_le_index (hp : 1 < p) {ι : Type*} [Finite ι] {x : ι → M}
     (hx : Injective x) (hcard : Nat.card ι ≤ d + 1)
     (hind : 2 * (d + 1) ≤ (hD.sobolevL A hDs volume p).index) :
@@ -297,9 +309,9 @@ theorem kerSobolevLEval_surjective_of_le_index (hp : 1 < p) {ι : Type*} [Finite
   rwa [kerSobolevLEval_apply_eq_kerSobolevLEquivComap_symm]
 
 include hD hDs hd in
-/-- **The kernel is the space of values at `d + 1` points.** Under the hypotheses of
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`, the evaluation of the
-kernel at `d + 1` distinct points is bijective, where `d = c₁(L)[M]`. -/
+/-- *The kernel is the space of values at $`d + 1` points.* Under the hypotheses of
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index`, the evaluation of the
+kernel at $`d + 1` distinct points is bijective, where $`d = c_1(L)[M]`. -/
 theorem kerSobolevLEval_bijective_of_le_index (hp : 1 < p) {ι : Type*} [Finite ι] {x : ι → M}
     (hx : Injective x) (hcard : Nat.card ι = d + 1)
     (hind : 2 * (d + 1) ≤ (hD.sobolevL A hDs volume p).index) :
@@ -308,10 +320,11 @@ theorem kerSobolevLEval_bijective_of_le_index (hp : 1 < p) {ι : Type*} [Finite 
     kerSobolevLEval_surjective_of_le_index A hD hDs hd hp hx hcard.le hind⟩
 
 include hD hDs hd in
-/-- **Prescribing the value at a point.** Under the hypotheses of
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index` with `d = c₁(L)[M] ≥ 0`,
-every vector `v` in a fibre `L y` is the value at `y` of a smooth section in the kernel of `D`. So a
-smooth solution of `D ξ = η` can be corrected by an element of the kernel to vanish at `y`. -/
+/-- *Prescribing the value at a point.* Under the hypotheses of
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_le_index` with
+$`d = c_1(L)[M] \ge 0`, every vector {lean}`v` in a fibre {lean}`L y` is the value at {lean}`y` of a
+smooth section in the kernel of {lean}`D`. So a smooth solution of $`D \xi = \eta` can be corrected
+by an element of the kernel to vanish at {lean}`y`. -/
 theorem exists_contMDiff_apply_eq_of_le_index (hp : 1 < p) (hd₀ : 0 ≤ d)
     (hind : 2 * (d + 1) ≤ (hD.sobolevL A hDs volume p).index) (y : M) (v : L y) :
     ∃ s : Π x, L x, ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ (T% s) ∧ (∀ x, D s x = 0) ∧

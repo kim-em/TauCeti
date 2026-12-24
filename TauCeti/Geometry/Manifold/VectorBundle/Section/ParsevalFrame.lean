@@ -10,42 +10,48 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Square
 import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Parseval frames of sections
 
-Let `V` be a `C^n` Riemannian vector bundle of finite rank over a finite-dimensional Hausdorff
-manifold `M`, and `K` a compact subset of `M`. This file shows that there are finitely many
-compactly supported `C^n` sections `sᵢ` of `V` forming a **Parseval frame** of every fibre over
-`K`: `y = ∑ᵢ ⟪sᵢ(x), y⟫ sᵢ(x)` for all `x ∈ K` and `y ∈ V x`
-(`IsCompact.exists_sum_inner_smul_apply_eq`).
+Let $`V` be a $`C^n` Riemannian vector bundle of finite rank over a finite-dimensional Hausdorff
+manifold $`M`, and $`K` a compact subset of $`M`. This file shows that there are finitely many
+compactly supported $`C^n` sections $`s_i` of $`V` forming a *Parseval frame* of every fibre over
+$`K`: $`y = \sum_i \langle s_i(x), y\rangle\, s_i(x)` for all $`x \in K` and $`y \in V x`
+({forward}`IsCompact.exists_sum_inner_smul_apply_eq`).
 
-The sections are `gⱼ eⱼₐ`, where the `eⱼₐ` are orthonormal frames near points `cⱼ`
-(`TauCeti.exists_nhds_orthonormal_sections`) and the `gⱼ` are smooth functions with compact
-supports in their domains such that `∑ⱼ gⱼ² = 1` on `K` (`IsCompact.exists_sum_sq_eq_one`). Then
-`∑ⱼ ∑ₐ ⟪gⱼ eⱼₐ, y⟫ gⱼ eⱼₐ = ∑ⱼ gⱼ² y = y`.
+The sections are $`g_j e_{ja}`, where the $`e_{ja}` are orthonormal frames near points $`c_j`
+({name}`TauCeti.exists_nhds_orthonormal_sections`) and the $`g_j` are smooth functions with compact
+supports in their domains such that $`\sum_j g_j^2 = 1` on $`K`
+({name}`IsCompact.exists_sum_sq_eq_one`). Then
+$`\sum_j \sum_a \langle g_j e_{ja}, y\rangle\, g_j e_{ja} = \sum_j g_j^2 y = y`.
 
 Such a frame turns operators between sections of bundles into finite matrices of scalar operators:
-every section `u` is the finite sum `∑ᵢ ⟪sᵢ, u⟫ sᵢ` over `K`. Unlike frames read off
-trivializations, its coefficients are the pairings with the frame sections themselves, which is
-what makes it compatible with adjoints.
+every section $`u` is the finite sum $`\sum_i \langle s_i, u\rangle\, s_i` over $`K`. Unlike frames
+read off trivializations, its coefficients are the pairings with the frame sections themselves,
+which is what makes it compatible with adjoints.
 
 A bundle whose fibres are complex vector spaces with real inner products then has, over a compact
-set `K`, a finite Parseval frame for the complex pairings: finitely many compactly supported `C^n`
-sections `s k` with `y = ∑ₖ ⟪s k x, y⟫_ℂ • s k x` for every vector `y` of every fibre over `K`,
-where `⟪v, y⟫_ℂ = ⟪v, y⟫ - i ⟪v, i y⟫` is the complex-linear extension of `⟪v, ·⟫`. These are the
-sections `2^{-1/2} sᵢ`, by `TauCeti.sum_extendRCLike_innerₗ_smul_eq`. Every section `u` supported
-in `K` is then the finite sum `∑ₖ ⟪s k, u⟫_ℂ • s k` of the frame sections with `C^n` coefficients
-(`ContMDiffSection.sum_complexInnerSection_smul_eq_of_tsupport_subset`); over a compact manifold,
-taking `K` to be the whole manifold, this reduces operators between bundles to finitely many
-operators on complex-valued functions.
+set $`K`, a finite Parseval frame for the complex pairings: finitely many compactly supported $`C^n`
+sections $`s_k` with $`y = \sum_k \langle s_k(x), y\rangle_{\mathbb{C}} \cdot s_k(x)` for every
+vector $`y` of every fibre over $`K`, where
+$`\langle v, y\rangle_{\mathbb{C}} = \langle v, y\rangle - i \langle v, i y\rangle` is the
+complex-linear extension of $`\langle v, \cdot\rangle`. These are the sections $`2^{-1/2} s_i`, by
+{name}`TauCeti.sum_extendRCLike_innerₗ_smul_eq`. Every section $`u` supported in $`K` is then the
+finite sum $`\sum_k \langle s_k, u\rangle_{\mathbb{C}} \cdot s_k` of the frame sections with $`C^n`
+coefficients ({name}`ContMDiffSection.sum_complexInnerSection_smul_eq_of_tsupport_subset`); over a
+compact manifold, taking $`K` to be the whole manifold, this reduces operators between bundles to
+finitely many operators on complex-valued functions.
 
 ## Main results
 
-* `IsCompact.exists_sum_inner_smul_apply_eq`: finite Parseval frames of sections over a compact
-  set.
-* `IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`: finite Parseval frames for the complex
-  pairings over a compact set.
+* {forward}`IsCompact.exists_sum_inner_smul_apply_eq`: finite Parseval frames of sections over a
+  compact set.
+* {forward}`IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`: finite Parseval frames for the
+  complex pairings over a compact set.
 -/
 
 public section
@@ -66,10 +72,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V]
   {n : ℕ∞ω} [ENat.LEInfty n] [ContMDiffVectorBundle n F V I] [IsContMDiffRiemannianBundle I n F V]
 
-/-- **Finite Parseval frames of sections.** Let `V` be a `C^n` Riemannian vector bundle of finite
-rank over a finite-dimensional Hausdorff manifold, and `K` a compact subset of the base. There are
-finitely many compactly supported `C^n` sections `sᵢ` of `V` such that
-`y = ∑ᵢ ⟪sᵢ(x), y⟫ sᵢ(x)` for every `x ∈ K` and every `y ∈ V x`. -/
+/-- *Finite Parseval frames of sections.* Let {lean}`V` be a $`C^n` Riemannian vector bundle of
+finite rank over a finite-dimensional Hausdorff manifold, and {lean}`K` a compact subset of the
+base. There are finitely many compactly supported $`C^n` sections $`s_i` of {lean}`V` such that
+$`y = \sum_i \langle s_i(x), y\rangle\, s_i(x)` for every $`x \in K` and every $`y \in V x`. -/
 theorem IsCompact.exists_sum_inner_smul_apply_eq {K : Set M} (hK : IsCompact K) :
     ∃ (N : ℕ) (s : Fin N → Cₛ^n⟮I; F, V⟯), (∀ i, IsCompact (s i).tsupport) ∧
       ∀ x ∈ K, ∀ y : V x, ∑ i, ⟪s i x, y⟫ • s i x = y := by
@@ -115,15 +121,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, IsScalarTower ℝ ℂ (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   {n : ℕ∞ω} [ENat.LEInfty n] [ContMDiffVectorBundle n F V I] [IsContMDiffRiemannianBundle I n F V]
 
-/-- **Finite Parseval frames for the complex pairings over a compact set.** Let `V` be a `C^n`
-vector bundle of finite rank over a finite-dimensional Hausdorff manifold `M`, whose fibres are
-complex vector spaces and carry real inner products forming a `C^n` Riemannian bundle, and let `K`
-be a compact subset of `M`. There are finitely many compactly supported `C^n` sections `s k` of `V`
-such that every vector `y` of every fibre `V x` over `K` is
+/-- *Finite Parseval frames for the complex pairings over a compact set.* Let {lean}`V` be a $`C^n`
+vector bundle of finite rank over a finite-dimensional Hausdorff manifold {lean}`M`, whose fibres
+are complex vector spaces and carry real inner products forming a $`C^n` Riemannian bundle, and let
+{lean}`K` be a compact subset of {lean}`M`. There are finitely many compactly supported $`C^n`
+sections $`s_k` of {lean}`V` such that every vector $`y` of every fibre $`V x` over {lean}`K` is
 
-`y = ∑ₖ ⟪s k x, y⟫_ℂ • s k x`,
+$`y = \sum_k \langle s_k(x), y\rangle_{\mathbb{C}} \cdot s_k(x)`,
 
-for the complex-linear extensions `⟪v, y⟫_ℂ = ⟪v, y⟫ - i ⟪v, i y⟫` of `⟪v, ·⟫`. -/
+for the complex-linear extensions
+$`\langle v, y\rangle_{\mathbb{C}} = \langle v, y\rangle - i \langle v, i y\rangle` of
+$`\langle v, \cdot\rangle`. -/
 theorem IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq {K : Set M} (hK : IsCompact K) :
     ∃ (N : ℕ) (s : Fin N → Cₛ^n⟮I; F, V⟯), (∀ k, IsCompact (s k).tsupport) ∧
       ∀ x ∈ K, ∀ y : V x,

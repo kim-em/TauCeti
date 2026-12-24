@@ -10,80 +10,87 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivat
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Form
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Gauge
 public import TauCeti.Topology.VectorBundle.SpinStructure.Spinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Changing the determinant connection of a `Spinᶜ` structure
+# Changing the determinant connection of a $`\mathrm{Spin}^c` structure
 
-Let `s` be a smooth `Spinᶜ` structure on a Riemannian vector bundle `E → B` of rank `n`, with
-principal `Spinᶜ(n)`-bundle `P` and determinant circle bundle `Q`. A connection form `A` on the
-orthonormal frames of `E` and a connection form `A'` on `Q` give the `Spinᶜ` connection form
-`ω(A, A')` on `P` (`TauCeti.SpinCStructure.connectionForm`), and with it a covariant derivative
-`∇^(A')` on every bundle `P ×_{Spinᶜ(n)} V` associated with a representation `V`
-(`TauCeti.AssociatedBundle.covariantDerivative`); this is how the `Spinᶜ` connection of a
-connection on the determinant line acts on spinors. This file computes how `∇^(A')` changes when
-the circle connection `A'` is translated by a one-form `a` on `B` with values in the Lie algebra
-`u(1)` of the circle, pulled back to `Q`.
+Let $`s` be a smooth $`\mathrm{Spin}^c` structure on a Riemannian vector bundle $`E \to B` of rank
+$`n`, with principal $`\mathrm{Spin}^c(n)`-bundle $`P` and determinant circle bundle $`Q`. A
+connection form $`A` on the orthonormal frames of $`E` and a connection form $`A'` on $`Q` give the
+$`\mathrm{Spin}^c` connection form $`\omega(A, A')` on $`P`
+({name}`TauCeti.SpinCStructure.connectionForm`), and with it a covariant derivative $`\nabla^{A'}`
+on every bundle $`P \times_{\mathrm{Spin}^c(n)} V` associated with a representation $`V`
+({name}`TauCeti.AssociatedBundle.covariantDerivative`); this is how the $`\mathrm{Spin}^c`
+connection of a connection on the determinant line acts on spinors. This file computes how
+$`\nabla^{A'}` changes when the circle connection $`A'` is translated by a one-form $`a` on $`B`
+with values in the Lie algebra $`u(1)` of the circle, pulled back to $`Q`.
 
-**The weight formula.** Write `z_a(v) ∈ i ℝ` for the complex number the tangent vector `a(v)` of the
-circle at `1` represents, its image under the differential of `Circle → ℂ`. If the central circle
-`z ↦ [1, z]` of `Spinᶜ(n)` acts on `V` with weight `k`, then
+*The weight formula.* Write $`z_a(v) \in i \mathbb{R}` for the complex number the tangent vector
+$`a(v)` of the circle at $`1` represents, its image under the differential of {lean}`Circle → ℂ`. If
+the central circle $`z \mapsto [1, z]` of $`\mathrm{Spin}^c(n)` acts on $`V` with weight $`k`, then
 
-`∇^(A' + a)_v σ = ∇^(A')_v σ + (k z_a(v) / 2) σ(x)`
+$`\nabla^{A' + a}_v \sigma = \nabla^{A'}_v \sigma + (k z_a(v) / 2) \sigma(x)`
 
-(`TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply`). The factor
-`1 / 2` comes from the `Spinᶜ` connection form, which changes by half of `a` in the central
-direction because the determinant `[g, z] ↦ z²` doubles the central circle
-(`TauCeti.SpinCStructure.connectionForm_add_mpullback_proj`). It is not put in by hand.
+({forward}`TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply`). The
+factor $`1 / 2` comes from the $`\mathrm{Spin}^c` connection form, which changes by half of $`a` in
+the central direction because the determinant $`[g, z] \mapsto z^2` doubles the central circle
+({name}`TauCeti.SpinCStructure.connectionForm_add_mpullback_proj`). It is not put in by hand.
 
-**Half-spinors and the determinant line.** The central circle acts on the half-spinors with weight
-one and on the determinant model with weight two. So translating the circle connection by `a`
-changes the `Spinᶜ` connection on the half-spinor bundles `W^ε` by `z_a / 2`, by
-`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBundle`
-and the connection it induces on the determinant line `L` of `s` by `z_a` itself, by
-`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine`.
-This is the law `∇_(A + a) = ∇_A + (a / 2) Id` of the `Spinᶜ` connection on spinors, for the
-translate `a` of the connection that the `Spinᶜ` connection induces on `L`.
+*Half-spinors and the determinant line.* The central circle acts on the half-spinors with weight one
+and on the determinant model with weight two. So translating the circle connection by $`a` changes
+the $`\mathrm{Spin}^c` connection on the half-spinor bundles $`W^{\varepsilon}` by $`z_a / 2`, by
+{forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBundle)}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBundle`
+and the connection it induces on the determinant line $`L` of $`s` by $`z_a` itself, by
+{forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine)}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine`.
+This is the law $`\nabla_{A + a} = \nabla_A + (a / 2) \operatorname{Id}` of the $`\mathrm{Spin}^c`
+connection on spinors, for the translate $`a` of the connection that the $`\mathrm{Spin}^c`
+connection induces on $`L`.
 
-**Real one-forms and gauge covariance.** For a real one-form `θ` on `B`, write `i θ` for the
-`u(1)`-valued one-form `θ ξ`, where `ξ` is the generator of `t ↦ exp (i t)`. Translating the circle
-connection by `i θ` changes the `Spinᶜ` connection on the half-spinor bundles by `i θ / 2`
-(`covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle`),
-as translating the `Spinᶜ` connection form by the central lift of `θ` does. For a smooth
-`u : B → U(1)` with `u⁻¹ du = i λ_u`, the central gauge covariance of
-`TauCeti.Geometry.Manifold.VectorBundle.SpinC.Gauge` therefore holds for the circle connection:
-translating `A'` by `-2 u⁻¹ du = i (-2 λ_u)` intertwines multiplication by `u` on half-spinors,
+*Real one-forms and gauge covariance.* For a real one-form $`\theta` on $`B`, write $`i \theta` for
+the $`u(1)`-valued one-form $`\theta \xi`, where $`\xi` is the generator of $`t \mapsto \exp(i t)`.
+Translating the circle connection by $`i \theta` changes the $`\mathrm{Spin}^c` connection on the
+half-spinor bundles by $`i \theta / 2`
+({forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle)}`covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle`),
+as translating the $`\mathrm{Spin}^c` connection form by the central lift of $`\theta` does. For a
+smooth $`u : B \to U(1)` with $`u^{-1} du = i \lambda_u`, the central gauge covariance of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.SpinC.Gauge` therefore holds for the circle
+connection: translating $`A'` by $`-2 u^{-1} du = i (-2 \lambda_u)` intertwines multiplication by
+$`u` on half-spinors,
 
-`∇^(A' - 2 u⁻¹ du)_v (u ψ) = u(x) ∇^(A')_v ψ`
+$`\nabla^{A' - 2 u^{-1} du}_v (u \psi) = u(x) \nabla^{A'}_v \psi`
 
-(`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul`).
+({forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul)}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul`).
 
-**Hermitian.** The half-spin representation is unitary, so the `Spinᶜ` connection on the
+*Hermitian.* The half-spin representation is unitary, so the $`\mathrm{Spin}^c` connection on the
 half-spinor bundles is compatible with their Hermitian metric,
-`d⟪ψ, φ⟫ v = ⟪∇_v ψ, φ⟫ + ⟪ψ, ∇_v φ⟫`
-(`TauCeti.SpinCStructure.mvfderiv_inner_eq_halfSpinorBundle`).
+$`d\langle \psi, \varphi \rangle(v) = \langle \nabla_v \psi, \varphi \rangle + \langle \psi, \nabla_v \varphi \rangle`
+({forward}`TauCeti.SpinCStructure.mvfderiv_inner_eq_halfSpinorBundle`).
 
 ## Main results
 
-* `TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply`: on a
-  representation of central weight `k`, translating the circle connection by `a` changes the
-  induced covariant derivative by `k z_a / 2`.
-* `SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBundle`:
-  the `Spinᶜ` connection on the half-spinors changes by `z_a / 2`.
-* `SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine`:
-  the connection induced on the determinant line changes by `z_a`.
-* `covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle`:
-  translating the circle connection by `i θ` changes the `Spinᶜ` connection on the half-spinors by
-  `i θ / 2`.
-* `SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul`: gauge
-  covariance `∇^(A' - 2 u⁻¹ du) (u ψ) = u ∇^(A') ψ` on the half-spinors.
-* `TauCeti.SpinCStructure.mvfderiv_inner_eq_halfSpinorBundle`: the `Spinᶜ` connection on the
-  half-spinor bundles is Hermitian.
+* {forward}`TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply`: on
+  a representation of central weight $`k`, translating the circle connection by $`a` changes the
+  induced covariant derivative by $`k z_a / 2`.
+* {forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBundle)}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBundle`:
+  the $`\mathrm{Spin}^c` connection on the half-spinors changes by $`z_a / 2`.
+* {forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine)}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine`:
+  the connection induced on the determinant line changes by $`z_a`.
+* {forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle)}`covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle`:
+  translating the circle connection by $`i \theta` changes the $`\mathrm{Spin}^c` connection on the
+  half-spinors by $`i \theta / 2`.
+* {forward (full := TauCeti.SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul)}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul`:
+  gauge covariance $`\nabla^{A' - 2 u^{-1} du} (u \psi) = u \nabla^{A'} \psi` on the half-spinors.
+* {forward}`TauCeti.SpinCStructure.mvfderiv_inner_eq_halfSpinorBundle`: the $`\mathrm{Spin}^c`
+  connection on the half-spinor bundles is Hermitian.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §4.1.
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants and the Van de Ven conjecture*, 1995, §1.
+* C. Okonek and A. Teleman, _Seiberg–Witten invariants and the Van de Ven conjecture_, 1995, §1.
 -/
 
 public section
@@ -124,7 +131,7 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F E] [VectorBundle ℝ F E] [ContMDiffVectorBundle ∞ F E IB]
   [IsContMDiffRiemannianBundle IB ∞ F E] [ContinuousFiberNorm F E]
 
-/-! ### Representations of central weight `k` -/
+/-! ### Representations of central weight $`k` -/
 
 section Weight
 
@@ -141,13 +148,14 @@ variable {n : ℕ} [NeZero n]
   (A' : SmoothForm (IB.prod (𝓡 1))
     (ManifoldTotalSpace Circle (spinCDetCircleBundle n hpos(n) s.P)) (EuclideanSpace ℝ (Fin 1)) 1)
 
-/-- **Changing the circle connection on a representation of central weight `k`.** Let the central
-circle of `Spinᶜ(n)` act on `V` with weight `k`, `[1, z] • w = z ^ k • w`. Translating the
-connection form `A'` on the determinant circle bundle by the pullback of a `u(1)`-valued one-form
-`a` changes the covariant derivative induced on `P ×_{Spinᶜ(n)} V` by the `Spinᶜ` connection form by
-`k / 2` times the imaginary number `z_a(v)` that `a(v)` represents in `ℂ`:
+/-- *Changing the circle connection on a representation of central weight {lean}`k`.* Let the
+central circle of $`\mathrm{Spin}^c(n)` act on {lean}`V` with weight {lean}`k`,
+$`[1, z] \cdot w = z^k \cdot w`. Translating the connection form {lean}`A'` on the determinant
+circle bundle by the pullback of a $`u(1)`-valued one-form {lean}`a` changes the covariant
+derivative induced on $`P \times_{\mathrm{Spin}^c(n)} V` by the $`\mathrm{Spin}^c` connection form
+by $`k / 2` times the imaginary number $`z_a(v)` that $`a(v)` represents in $`\mathbb{C}`:
 
-`∇^(A' + a)_v σ = ∇^(A')_v σ + (k z_a(v) / 2) σ(x)`. -/
+$`\nabla^{A' + a}_v \sigma = \nabla^{A'}_v \sigma + (k z_a(v) / 2) \sigma(x)`. -/
 theorem covariantDerivative_connectionForm_add_mpullback_proj_apply {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V]
     [FiniteDimensional ℝ V] [DistribMulAction (spinCGroup (realCliffordForm n 0) hpos(n)) V]
@@ -212,11 +220,13 @@ variable {n : ℕ} [NeZero n]
   (A' : SmoothForm (IB.prod (𝓡 1))
     (ManifoldTotalSpace Circle (spinCDetCircleBundle n hpos(n) s.P)) (EuclideanSpace ℝ (Fin 1)) 1)
 
-/-- **The connection on the determinant line changes by `a`.** Translating the circle connection
-`A'` by the pullback of a `u(1)`-valued one-form `a` changes the covariant derivative that the
-`Spinᶜ` connection form induces on the determinant line `L` of `s` by the imaginary number `z_a(v)`
-that `a(v)` represents: `∇^(A' + a)_v λ = ∇^(A')_v λ + z_a(v) λ(x)`. The central circle acts on `L`
-with weight two, which cancels the factor `1 / 2` of the `Spinᶜ` connection form. -/
+/-- *The connection on the determinant line changes by {lean}`a`.* Translating the circle connection
+{lean}`A'` by the pullback of a $`u(1)`-valued one-form {lean}`a` changes the covariant derivative
+that the $`\mathrm{Spin}^c` connection form induces on the determinant line $`L` of {lean}`s` by the
+imaginary number $`z_a(v)` that $`a(v)` represents:
+$`\nabla^{A' + a}_v \lambda = \nabla^{A'}_v \lambda + z_a(v) \lambda(x)`. The central circle acts on
+$`L` with weight two, which cancels the factor $`1 / 2` of the $`\mathrm{Spin}^c` connection form.
+-/
 theorem covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine
     (a : SmoothForm IB B (EuclideanSpace ℝ (Fin 1)) 1) (σ : ∀ y, s.determinantLine y) {x : B}
     (v : TangentSpace IB x) :
@@ -253,13 +263,14 @@ variable [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = Module.finrank
   (A' : SmoothForm (IB.prod (𝓡 1))
     (ManifoldTotalSpace Circle (spinCDetCircleBundle 4 hpos(4) s.P)) (EuclideanSpace ℝ (Fin 1)) 1)
 
-/-- **The `Spinᶜ` connection on the half-spinors changes by half.** Translating the circle
-connection `A'` by the pullback of a `u(1)`-valued one-form `a`, which changes the connection on the
-determinant line by `z_a`, as in
-`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine`
-changes the `Spinᶜ` connection on the half-spinor bundle `W^ε` by half of it:
+/-- *The $`\mathrm{Spin}^c` connection on the half-spinors changes by half.* Translating the circle
+connection {lean}`A'` by the pullback of a $`u(1)`-valued one-form {lean}`a`, which changes the
+connection on the determinant line by $`z_a`, as in
+{name}`SpinCStructure.covariantDerivative_connectionForm_add_mpullback_proj_apply_determinantLine`
+changes the $`\mathrm{Spin}^c` connection on the half-spinor bundle $`W^{\varepsilon}` by half of
+it:
 
-`∇^(A' + a)_v ψ = ∇^(A')_v ψ + (z_a(v) / 2) ψ(x)`. -/
+$`\nabla^{A' + a}_v \psi = \nabla^{A'}_v \psi + (z_a(v) / 2) \psi(x)`. -/
 theorem covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBundle
     (a : SmoothForm IB B (EuclideanSpace ℝ (Fin 1)) 1)
     (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y) {x : B} (v : TangentSpace IB x) :
@@ -272,12 +283,13 @@ theorem covariantDerivative_connectionForm_add_mpullback_proj_apply_halfSpinorBu
     (fun z w ↦ by rw [Orientation.HalfSpinModel.ofCircle_smul, zpow_one]) a ψ v, Int.cast_one,
     one_div_mul_eq_div]
 
-/-- **The `Spinᶜ` connection on the half-spinors is Hermitian.** For connection forms `A` on the
-orthonormal frames of `E` and `A'` on the determinant circle bundle, the `Spinᶜ` connection on the
-half-spinor bundle `W^ε` is compatible with its Hermitian metric: for sections `ψ` and `φ`
-differentiable at `x`,
+/-- *The $`\mathrm{Spin}^c` connection on the half-spinors is Hermitian.* For connection forms
+{lean}`A` on the orthonormal frames of {lean}`E` and {lean}`A'` on the determinant circle bundle,
+the $`\mathrm{Spin}^c` connection on the half-spinor bundle $`W^{\varepsilon}` is compatible with
+its Hermitian metric: for sections {lean}`ψ` and {lean}`φ` differentiable at {lean}`x`,
 
-`d⟪ψ, φ⟫ v = ⟪∇_v ψ, φ⟫ + ⟪ψ, ∇_v φ⟫`. -/
+$`d\langle \psi, \varphi \rangle(v) = \langle \nabla_v \psi, \varphi \rangle + \langle \psi, \nabla_v \varphi \rangle`.
+-/
 theorem mvfderiv_inner_eq_halfSpinorBundle (hA : IsConnectionForm A) (hA' : IsConnectionForm A')
     {ψ φ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y} {x : B}
     (hψ : MDifferentiableAt IB (IB.prod 𝓘(ℝ, o.HalfSpinModel hQ b ρ hρ ε))
@@ -290,11 +302,12 @@ theorem mvfderiv_inner_eq_halfSpinorBundle (hA : IsConnectionForm A) (hA' : IsCo
         ⟪ψ x, AssociatedBundle.covariantDerivative (s.connectionForm hs A A') φ x v⟫_ℂ :=
   AssociatedBundle.mvfderiv_inner_eq (s.isConnectionForm_connectionForm hs A A' hA hA') hψ hφ v
 
-/-- **The `Spinᶜ` connection on the half-spinors changes by `i θ / 2`.** For a real one-form `θ`
-on `B`, translating the circle connection `A'` by the pullback of the `u(1)`-valued one-form
-`i θ = θ ξ`, `ξ` the generator of `t ↦ exp (i t)`, which changes the connection on the determinant
-line by `i θ`, changes the `Spinᶜ` connection on the half-spinor bundle `W^ε` by half of it:
-`∇^(A' + i θ)_v ψ = ∇^(A')_v ψ + (i θ(v) / 2) ψ(x)`. -/
+/-- *The $`\mathrm{Spin}^c` connection on the half-spinors changes by $`i \theta / 2`.* For a real
+one-form {lean}`θ` on {lean}`B`, translating the circle connection {lean}`A'` by the pullback of the
+$`u(1)`-valued one-form $`i \theta = \theta \xi`, $`\xi` the generator of $`t \mapsto \exp(i t)`,
+which changes the connection on the determinant line by $`i \theta`, changes the $`\mathrm{Spin}^c`
+connection on the half-spinor bundle $`W^{\varepsilon}` by half of it:
+$`\nabla^{A' + i \theta}_v \psi = \nabla^{A'}_v \psi + (i \theta(v) / 2) \psi(x)`. -/
 theorem covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_halfSpinorBundle
     (θ : SmoothForm IB B ℝ 1) (ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y) {x : B}
     (v : TangentSpace IB x) :
@@ -309,11 +322,12 @@ theorem covariantDerivative_connectionForm_add_mpullback_proj_mapCoeff_apply_hal
   rw [SmoothForm.coe_mapCoeff, RoughForm.mapCoeff_apply, mvfderiv_coe_realToCircleLieAlgebra]
   ring
 
-/-- **Gauge covariance of the `Spinᶜ` connection on the half-spinors.** For a smooth map
-`u : B → U(1)`, with `u⁻¹ du = i λ_u`, translating the circle connection `A'` by the pullback of
-`-2 u⁻¹ du = i (-2 λ_u)`, which changes the connection on the determinant line by `-2 u⁻¹ du`,
-intertwines multiplication by `u` on sections of the half-spinor bundle `W^ε`:
-`∇^(A' - 2 u⁻¹ du)_v (u ψ) = u(x) ∇^(A')_v ψ` for a section `ψ` differentiable at `x`. -/
+/-- *Gauge covariance of the $`\mathrm{Spin}^c` connection on the half-spinors.* For a smooth map
+$`u : B \to U(1)`, with $`u^{-1} du = i \lambda_u`, translating the circle connection {lean}`A'` by
+the pullback of $`-2 u^{-1} du = i (-2 \lambda_u)`, which changes the connection on the determinant
+line by $`-2 u^{-1} du`, intertwines multiplication by {lean}`u` on sections of the half-spinor
+bundle $`W^{\varepsilon}`: $`\nabla^{A' - 2 u^{-1} du}_v (u \psi) = u(x) \nabla^{A'}_v \psi` for a
+section {lean}`ψ` differentiable at {lean}`x`. -/
 theorem covariantDerivative_connectionForm_add_mpullback_proj_circleLogDeriv_smul
     (hA : IsConnectionForm A) (hA' : IsConnectionForm A') (u : C^∞⟮IB, B; 𝓡 1, Circle⟯)
     {ψ : ∀ y, s.halfSpinorBundle o hQ b ρ hρ ε y} {x : B}

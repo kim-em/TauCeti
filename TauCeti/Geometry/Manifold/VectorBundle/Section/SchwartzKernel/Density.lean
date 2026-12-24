@@ -9,56 +9,64 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Density.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.CompactSupport
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel theorem for densities
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models, with density lines `|Λ|_M`, `|Λ|_N` and `|Λ|_{M × N}` (`TauCeti.DensityBundle`). The
-*density tests* on `M` are the bundle tests of `|Λ|_M`, the compactly supported smooth densities;
-their continuous linear functionals are the distributions on `M`, with no choice of measure.
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models, with density lines $`|\Lambda|_M`, $`|\Lambda|_N` and
+$`|\Lambda|_{M \times N}` ({name}`TauCeti.DensityBundle`). The _density tests_ on $`M` are the
+bundle tests of $`|\Lambda|_M`, the compactly supported smooth densities; their continuous linear
+functionals are the distributions on $`M`, with no choice of measure.
 
-Two density tests `μ` on `M` and `ν` on `N` have a product, the density test
-`(μ ⊗ ν)(x, y) = μ x ⊗ ν y` on `M × N` (`TauCeti.BundleTest.densityProd`), whose value at
-`(x, y)` is the product of densities `TauCeti.DensityBundle.prod`. It is the image of the external
-tensor product `μ ⊠ ν`, a bundle test of `|Λ|_M ⊠ |Λ|_N`, under the identification of the density
-tests of `|Λ|_M ⊠ |Λ|_N` with those of `|Λ|_{M × N}`
-(`TauCeti.BundleTest.densityExternalTensorEquiv`). This identification is an isomorphism of
-topological vector spaces: it is the native transport of bundle tests (`TauCeti.BundleTest.mapCLE`)
-along the product of densities `|Λ|_M ⊠ |Λ|_N ≅ |Λ|_{M × N}`
-(`TauCeti.DensityBundle.externalTensorEquiv`), which is a constant multiple of `a ⊗ b ↦ a b` in the
-preferred frames (`TauCeti.DensityBundle.externalTensorEquiv_inFrame`).
+Two density tests $`\mu` on $`M` and $`\nu` on $`N` have a product, the density test
+$`(\mu \otimes \nu)(x, y) = \mu x \otimes \nu y` on $`M \times N`
+({forward}`TauCeti.BundleTest.densityProd`), whose value at $`(x, y)` is the product of densities
+{name}`TauCeti.DensityBundle.prod`. It is the image of the external tensor product
+$`\mu \boxtimes \nu`, a bundle test of $`|\Lambda|_M \boxtimes |\Lambda|_N`, under the
+identification of the density tests of $`|\Lambda|_M \boxtimes |\Lambda|_N` with those of
+$`|\Lambda|_{M \times N}` ({forward}`TauCeti.BundleTest.densityExternalTensorEquiv`). This
+identification is an isomorphism of topological vector spaces: it is the native transport of bundle
+tests ({name}`TauCeti.BundleTest.mapCLE`) along the product of densities
+$`|\Lambda|_M \boxtimes |\Lambda|_N \cong |\Lambda|_{M \times N}`
+({name}`TauCeti.DensityBundle.externalTensorEquiv`), which is a constant multiple of
+$`a \otimes b \mapsto a b` in the preferred frames
+({name}`TauCeti.DensityBundle.externalTensorEquiv_inFrame`).
 
 Transported along it, the Schwartz kernel theorem with coefficients in vector bundles
-(`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`) becomes **the Schwartz
-kernel theorem for densities**: every real bilinear map `B` on the density tests on `M` and `N`,
-with values in a real Banach space `G`, which is continuous in each variable has a unique kernel, a
-continuous linear map `K` on the density tests on `M × N` with
+({name}`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`) becomes *the Schwartz
+kernel theorem for densities*: every real bilinear map $`B` on the density tests on $`M` and $`N`,
+with values in a real Banach space $`G`, which is continuous in each variable has a unique kernel, a
+continuous linear map $`K` on the density tests on $`M \times N` with
 
-`K (μ ⊗ ν) = B μ ν`
+$`K (\mu \otimes \nu) = B \mu \nu`
 
-(`LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous`). In operator form, every
-continuous linear map `A` from the density tests on `N` to the distributions on `M` is given by a
-unique distribution `K` on `M × N` with `K (μ ⊗ ν) = A ν μ`
-(`ContinuousLinearMap.existsUnique_schwartzKernel_densityProd`). This is the form of the kernel
-theorem that needs no measure on either factor: the kernel of an operator between densities is a
-distribution on the product.
+({forward}`LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous`). In operator form,
+every continuous linear map $`A` from the density tests on $`N` to the distributions on $`M` is
+given by a unique distribution $`K` on $`M \times N` with $`K (\mu \otimes \nu) = A \nu \mu`
+({forward}`ContinuousLinearMap.existsUnique_schwartzKernel_densityProd`). This is the form of the
+kernel theorem that needs no measure on either factor: the kernel of an operator between densities
+is a distribution on the product.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.densityExternalTensorEquiv`: the density tests of `|Λ|_M ⊠ |Λ|_N` and of
-  `|Λ|_{M × N}` are isomorphic topological vector spaces, through the product of densities.
-* `TauCeti.BundleTest.densityProd`: the product `μ ⊗ ν` of density tests, bilinear
-  (`TauCeti.BundleTest.densityProdₗ`).
-* `TauCeti.BundleTest.ext_densityProd`: continuous linear maps on the density tests on `M × N` that
-  agree on products of density tests are equal.
-* `LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous`,
-  `ContinuousLinearMap.existsUnique_schwartzKernel_densityProd`: the Schwartz kernel theorem for
-  densities.
+* {forward}`TauCeti.BundleTest.densityExternalTensorEquiv`: the density tests of
+  $`|\Lambda|_M \boxtimes |\Lambda|_N` and of $`|\Lambda|_{M \times N}` are isomorphic topological
+  vector spaces, through the product of densities.
+* {forward}`TauCeti.BundleTest.densityProd`: the product $`\mu \otimes \nu` of density tests,
+  bilinear ({forward}`TauCeti.BundleTest.densityProdₗ`).
+* {forward}`TauCeti.BundleTest.ext_densityProd`: continuous linear maps on the density tests on
+  $`M \times N` that agree on products of density tests are equal.
+* {forward}`LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous`,
+  {forward}`ContinuousLinearMap.existsUnique_schwartzKernel_densityProd`: the Schwartz kernel
+  theorem for densities.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.2.1 (the Schwartz kernel theorem) and §6.3 (density bundles and
   distributions on manifolds).
 -/
@@ -81,11 +89,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J ∞ N]
 
-/-- **Density tests on a product.** The bundle tests of the external tensor product
-`|Λ|_M ⊠ |Λ|_N` of the density lines of `M` and `N` are the density tests on `M × N`, as topological
-vector spaces: a test `s` goes to the density test `p ↦ externalTensorEquiv p (s p)`, through the
-product of densities `TauCeti.DensityBundle.externalTensorEquiv`. In the preferred frames at each
-point, the product of densities is a fixed multiple of `a ⊗ b ↦ a b`, so the transport of bundle
+/-- *Density tests on a product.* The bundle tests of the external tensor product
+$`|\Lambda|_M \boxtimes |\Lambda|_N` of the density lines of {lean}`M` and {lean}`N` are the density
+tests on $`M \times N`, as topological vector spaces: a test $`s` goes to the density test
+$`p \mapsto \operatorname{externalTensorEquiv}(p, s(p))`, through the product of densities
+{name}`TauCeti.DensityBundle.externalTensorEquiv`. In the preferred frames at each point, the
+product of densities is a fixed multiple of $`a \otimes b \mapsto a b`, so the transport of bundle
 tests along it is continuous in both directions. -/
 def densityExternalTensorEquiv :
     BundleTest (I.prod J) (ProjectiveTensor ℝ ℝ ℝ)
@@ -114,7 +123,8 @@ def densityExternalTensorEquiv :
         ContMDiffSection.mapEquiv_apply]
       exact (externalTensorEquiv_symm_inFrame x.property _).trans (by simp))
 
-/-- A bundle test of `|Λ|_M ⊠ |Λ|_N` goes to the product of densities of its values. -/
+/-- A bundle test of $`|\Lambda|_M \boxtimes |\Lambda|_N` goes to the product of densities of its
+values. -/
 @[simp]
 theorem densityExternalTensorEquiv_apply
     (s : BundleTest (I.prod J) (ProjectiveTensor ℝ ℝ ℝ)
@@ -122,16 +132,17 @@ theorem densityExternalTensorEquiv_apply
     densityExternalTensorEquiv s p = externalTensorEquiv p (s p) :=
   BundleTest.mapCLE_apply ..
 
-/-- A density test on `M × N` goes to the splitting of its values as tensors of densities. -/
+/-- A density test on $`M \times N` goes to the splitting of its values as tensors of densities. -/
 @[simp]
 theorem densityExternalTensorEquiv_symm_apply
     (s : BundleTest (I.prod J) ℝ (DensityBundle (I.prod J) (M × N))) (p : M × N) :
     densityExternalTensorEquiv.symm s p = (externalTensorEquiv p).symm (s p) :=
   BundleTest.mapCLE_symm_apply ..
 
-/-- The **product** `(μ ⊗ ν)(x, y) = μ x ⊗ ν y` of a density test `μ` on `M` and a density test `ν`
-on `N`, a density test on `M × N`. It is the image of the external tensor product `μ ⊠ ν` under
-`TauCeti.BundleTest.densityExternalTensorEquiv`. -/
+/-- The *product* $`(\mu \otimes \nu)(x, y) = \mu x \otimes \nu y` of a density test {lean}`μ` on
+{lean}`M` and a density test {lean}`ν` on {lean}`N`, a density test on $`M \times N`. It is the
+image of the external tensor product $`\mu \boxtimes \nu` under
+{name}`TauCeti.BundleTest.densityExternalTensorEquiv`. -/
 def densityProd (μ : BundleTest I ℝ (DensityBundle I M)) (ν : BundleTest J ℝ (DensityBundle J N)) :
     BundleTest (I.prod J) ℝ (DensityBundle (I.prod J) (M × N)) :=
   densityExternalTensorEquiv (μ.externalTensor ν)
@@ -144,14 +155,16 @@ theorem densityProd_apply (μ : BundleTest I ℝ (DensityBundle I M))
   rw [densityProd, densityExternalTensorEquiv_apply, externalTensor_apply]
   exact externalTensorEquiv_tmul p (μ p.1) (ν p.2)
 
-/-- The identification of density tests sends `μ ⊠ ν` to the product `μ ⊗ ν`. -/
+/-- The identification of density tests sends $`\mu \boxtimes \nu` to the product
+$`\mu \otimes \nu`. -/
 @[simp]
 theorem densityExternalTensorEquiv_externalTensor (μ : BundleTest I ℝ (DensityBundle I M))
     (ν : BundleTest J ℝ (DensityBundle J N)) :
     densityExternalTensorEquiv (μ.externalTensor ν) = μ.densityProd ν :=
   (rfl)
 
-/-- The inverse identification of density tests sends the product `μ ⊗ ν` to `μ ⊠ ν`. -/
+/-- The inverse identification of density tests sends the product $`\mu \otimes \nu` to
+$`\mu \boxtimes \nu`. -/
 @[simp]
 theorem densityExternalTensorEquiv_symm_densityProd (μ : BundleTest I ℝ (DensityBundle I M))
     (ν : BundleTest J ℝ (DensityBundle J N)) :
@@ -159,7 +172,8 @@ theorem densityExternalTensorEquiv_symm_densityProd (μ : BundleTest I ℝ (Dens
   rw [ContinuousLinearEquiv.symm_apply_eq, densityExternalTensorEquiv_externalTensor]
 
 /-- The product of density tests, as a bilinear map: the bilinear external tensor product
-`TauCeti.BundleTest.externalTensorₗ` followed by `TauCeti.BundleTest.densityExternalTensorEquiv`. -/
+{name}`TauCeti.BundleTest.externalTensorₗ` followed by
+{name}`TauCeti.BundleTest.densityExternalTensorEquiv`. -/
 def densityProdₗ :
     BundleTest I ℝ (DensityBundle I M) →ₗ[ℝ] BundleTest J ℝ (DensityBundle J N) →ₗ[ℝ]
       BundleTest (I.prod J) ℝ (DensityBundle (I.prod J) (M × N)) :=
@@ -211,9 +225,9 @@ theorem densityProd_smul (a : ℝ) (μ : BundleTest I ℝ (DensityBundle I M))
 variable [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [J.Boundaryless]
   [SigmaCompactSpace N] [T2Space N]
 
-/-- **Distributions on a product are determined by their values on products of densities.** Two
-continuous linear maps on the density tests on `M × N` agree once they agree on every product
-`μ ⊗ ν` of a density test `μ` on `M` and a density test `ν` on `N`. -/
+/-- *Distributions on a product are determined by their values on products of densities.* Two
+continuous linear maps on the density tests on $`M \times N` agree once they agree on every product
+$`\mu \otimes \nu` of a density test $`\mu` on {lean}`M` and a density test $`\nu` on {lean}`N`. -/
 theorem ext_densityProd {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G] [T2Space G]
     {K K' : BundleTest (I.prod J) ℝ (DensityBundle (I.prod J) (M × N)) →L[ℝ] G}
     (h : ∀ (μ : BundleTest I ℝ (DensityBundle I M)) (ν : BundleTest J ℝ (DensityBundle J N)),
@@ -238,11 +252,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [SigmaCompactSpace N]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **The Schwartz kernel theorem for densities.** Let `B` be a real bilinear map on the density
-tests on `M` and `N`, the compactly supported smooth densities with their test topologies, with
-values in a real Banach space `G`, which is continuous in each variable. Then there is a unique
-continuous linear map `K` on the density tests on `M × N`, the kernel of `B`, with
-`K (μ ⊗ ν) = B μ ν` for all density tests `μ` on `M` and `ν` on `N`. -/
+/-- *The Schwartz kernel theorem for densities.* Let {lean}`B` be a real bilinear map on the density
+tests on {lean}`M` and {lean}`N`, the compactly supported smooth densities with their test
+topologies, with values in a real Banach space {lean}`G`, which is continuous in each variable. Then
+there is a unique continuous linear map $`K` on the density tests on $`M \times N`, the kernel of
+{lean}`B`, with $`K (\mu \otimes \nu) = B \mu \nu` for all density tests $`\mu` on {lean}`M` and
+$`\nu` on {lean}`N`. -/
 theorem LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous
     (B : BundleTest I ℝ (DensityBundle I M) →ₗ[ℝ] BundleTest J ℝ (DensityBundle J N) →ₗ[ℝ] G)
     (h₁ : ∀ ν, Continuous fun μ ↦ B μ ν) (h₂ : ∀ μ, Continuous (B μ)) :
@@ -255,12 +270,13 @@ theorem LinearMap.existsUnique_schwartzKernel_densityProd_of_continuous
   · simp [hK]
   · simp [hK]
 
-/-- **The Schwartz kernel theorem for densities, operator form.** Every continuous linear map `A`
-from the density tests on `N` to the `G`-valued continuous linear functionals on the density tests
-on `M`, with the topology of compact convergence, has a unique kernel: a continuous linear map `K`
-on the density tests on `M × N` with `K (μ ⊗ ν) = A ν μ` for all density tests `μ` on `M` and `ν`
-on `N`. For `G = ℝ`, `A` is an operator from densities on `N` to distributions on `M`, and its
-kernel `K` is a distribution on `M × N`. -/
+/-- *The Schwartz kernel theorem for densities, operator form.* Every continuous linear map
+{lean}`A` from the density tests on {lean}`N` to the {lean}`G`-valued continuous linear functionals
+on the density tests on {lean}`M`, with the topology of compact convergence, has a unique kernel: a
+continuous linear map $`K` on the density tests on $`M \times N` with
+$`K (\mu \otimes \nu) = A \nu \mu` for all density tests $`\mu` on {lean}`M` and $`\nu` on
+{lean}`N`. For $`G = \mathbb{R}`, {lean}`A` is an operator from densities on {lean}`N` to
+distributions on {lean}`M`, and its kernel $`K` is a distribution on $`M \times N`. -/
 theorem ContinuousLinearMap.existsUnique_schwartzKernel_densityProd
     (A : BundleTest J ℝ (DensityBundle J N) →L[ℝ]
       (BundleTest I ℝ (DensityBundle I M) →L_c[ℝ] G)) :

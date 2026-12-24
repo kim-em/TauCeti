@@ -15,27 +15,30 @@ import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth unit section trivializes a real line bundle smoothly
 
-Let `E → B` be a `C^n` real vector bundle of rank one with a `C^n` fibrewise inner product, and
-`u` a `C^n` section of unit vectors. The homeomorphism
-`TauCeti.VectorBundle.unitSectionHomeomorph : B × ℝ ≃ₜ TotalSpace F E`, `(b, t) ↦ t • u b`, with
-inverse `v ↦ (b, ⟪v, u b⟫)`, is then a `C^n` diffeomorphism,
-`TauCeti.VectorBundle.unitSectionDiffeomorph`. Smoothness of the map is that of fibrewise scalar
-multiplication along a varying base point (`ContMDiff.smul_totalSpace`), and smoothness of the
-inverse is that of the inner product of two smooth maps into the bundle
-(`ContMDiff.inner_bundle`).
+Let $`E \to B` be a $`C^n` real vector bundle of rank one with a $`C^n` fibrewise inner product, and
+$`u` a $`C^n` section of unit vectors. The homeomorphism
+`TauCeti.VectorBundle.unitSectionHomeomorph : B × ℝ ≃ₜ TotalSpace F E`,
+$`(b, t) \mapsto t \cdot u b`, with inverse $`v \mapsto (b, \langle v, u(b) \rangle)`, is then a
+$`C^n` diffeomorphism, {forward}`TauCeti.VectorBundle.unitSectionDiffeomorph`. Smoothness of the map
+is that of fibrewise scalar multiplication along a varying base point
+({name}`ContMDiff.smul_totalSpace`), and smoothness of the inverse is that of the inner product of
+two smooth maps into the bundle ({name}`ContMDiff.inner_bundle`).
 
-The file also rescales sections to unit length. For a smooth section `α` and `a > 0` there is a
-smooth function `g` with `g = ‖α‖⁻¹` wherever `‖α‖² ≥ a`
-(`TauCeti.VectorBundle.exists_contMDiff_eq_inv_norm`), so `g • α` is a smooth section of unit
-length there. In particular the normalization `‖α‖⁻¹ • α` agrees with a smooth section near every
-compact set on which `α` has no zero
-(`TauCeti.VectorBundle.exists_contMDiff_eqOn_inv_norm_smul_of_isCompact`). Near any point a
+The file also rescales sections to unit length. For a smooth section $`\alpha` and $`a > 0` there is
+a smooth function $`g` with $`g = \|\alpha\|^{-1}` wherever $`\|\alpha\|^2 \ge a`
+({forward}`TauCeti.VectorBundle.exists_contMDiff_eq_inv_norm`), so $`g \cdot \alpha` is a smooth
+section of unit length there. In particular the normalization $`\|\alpha\|^{-1} \cdot \alpha` agrees
+with a smooth section near every compact set on which $`\alpha` has no zero
+({forward}`TauCeti.VectorBundle.exists_contMDiff_eqOn_inv_norm_smul_of_isCompact`). Near any point a
 smooth Riemannian bundle of positive rank has a smooth section of unit length
-(`TauCeti.VectorBundle.exists_contMDiff_section_norm_eq_one`).
+({forward}`TauCeti.VectorBundle.exists_contMDiff_section_norm_eq_one`).
 -/
 
 public section
@@ -55,10 +58,10 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [IsContMDiffRiemannianBundle IB n F E] {u : ∀ b, E b}
 
 variable (IB F E) in
-/-- **A smooth unit section trivializes a real line bundle smoothly.** For a `C^n` section `u` of
-unit vectors of a real vector bundle of rank one with a `C^n` fibrewise inner product, the map
-`(b, t) ↦ t • u b` is a `C^n` diffeomorphism `B × ℝ ≃ TotalSpace F E`, with inverse
-`v ↦ (b, ⟪v, u b⟫)`. -/
+/-- *A smooth unit section trivializes a real line bundle smoothly.* For a $`C^n` section {lean}`u`
+of unit vectors of a real vector bundle of rank one with a $`C^n` fibrewise inner product, the map
+$`(b, t) \mapsto t \cdot u b` is a $`C^n` diffeomorphism {lean}`B × ℝ ≃ TotalSpace F E`, with
+inverse $`v \mapsto (b, \langle v, u(b) \rangle)`. -/
 noncomputable def unitSectionDiffeomorph (hF : finrank ℝ F = 1)
     (hu : ContMDiff IB (IB.prod 𝓘(ℝ, F)) n fun b ↦ TotalSpace.mk' F b (u b))
     (hu1 : ∀ b, ‖u b‖ = 1) :
@@ -99,7 +102,8 @@ theorem unitSectionDiffeomorph_symm_apply (p : TotalSpace F E) :
     (F := F) (V := E)
   unitSectionHomeomorph_symm_apply hF hu.continuous hu1 p
 
-/-- The diffeomorphism `unitSectionDiffeomorph` is the homeomorphism `unitSectionHomeomorph`. -/
+/-- The diffeomorphism {name}`unitSectionDiffeomorph` is the homeomorphism
+{name}`unitSectionHomeomorph`. -/
 theorem toHomeomorph_unitSectionDiffeomorph :
     letI := IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := IB) (n := n)
       (F := F) (V := E)
@@ -109,11 +113,11 @@ theorem toHomeomorph_unitSectionDiffeomorph :
 
 end TauCeti.VectorBundle
 
-/-! ### Local unit sections -/
+/-! ## Local unit sections -/
 
 namespace TauCeti.VectorBundle
 
-/-- A smooth function equal to `1 / √t` for `t ≥ 2 a` and to `0` for `t ≤ a`. -/
+/-- A smooth function equal to $`1 / \sqrt{t}` for $`t \ge 2 a` and to $`0` for $`t \le a`. -/
 private noncomputable def unitScale (a t : ℝ) : ℝ :=
   Real.smoothTransition (t / a - 1) * (√t)⁻¹
 
@@ -144,9 +148,9 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, NormedAddCommGroup (E b)] [∀ b, InnerProductSpace ℝ (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E] [IsContMDiffRiemannianBundle IB ∞ F E]
 
-/-- **Inverting the norm of a section away from its small values.** For a smooth section `α` of a
-smooth Riemannian bundle and `a > 0`, some smooth function `g` equals `‖α‖⁻¹` wherever
-`‖α‖² ≥ a`, so `g • α` is a smooth section of unit length there. -/
+/-- *Inverting the norm of a section away from its small values.* For a smooth section {lean}`α` of
+a smooth Riemannian bundle and $`a > 0`, some smooth function $`g` equals $`\|\alpha\|^{-1}`
+wherever $`\|\alpha\|^2 \ge a`, so $`g \cdot \alpha` is a smooth section of unit length there. -/
 theorem exists_contMDiff_eq_inv_norm {α : Π b, E b} (hα : CMDiff ∞ (T% α)) {a : ℝ}
     (ha : 0 < a) : ∃ g : B → ℝ, CMDiff ∞ g ∧ ∀ b, a ≤ ‖α b‖ ^ 2 → g b = ‖α b‖⁻¹ := by
   refine ⟨fun b ↦ unitScale (a / 2) (‖α b‖ ^ 2), (contDiff_unitScale (half_pos ha)).comp_contMDiff
@@ -154,9 +158,10 @@ theorem exists_contMDiff_eq_inv_norm {α : Π b, E b} (hα : CMDiff ∞ (T% α))
   dsimp only
   rw [unitScale_of_le (half_pos ha) (by linarith), Real.sqrt_sq (norm_nonneg _)]
 
-/-- **The normalization of a section is smooth near a compact set where it does not vanish.** For
-a smooth section `σ` of a smooth Riemannian bundle with no zero on a compact set `K`, some smooth
-section `u` equals `‖σ‖⁻¹ • σ` on an open set containing `K`, on which `σ` has no zero. -/
+/-- *The normalization of a section is smooth near a compact set where it does not vanish.* For a
+smooth section {lean}`σ` of a smooth Riemannian bundle with no zero on a compact set {lean}`K`, some
+smooth section $`u` equals $`\|\sigma\|^{-1} \cdot \sigma` on an open set containing {lean}`K`, on
+which {lean}`σ` has no zero. -/
 theorem exists_contMDiff_eqOn_inv_norm_smul_of_isCompact {σ : Π b, E b} (hσ : CMDiff ∞ (T% σ))
     {K : Set B} (hK : IsCompact K) (hK0 : ∀ x ∈ K, σ x ≠ 0) :
     ∃ u : Π b, E b, CMDiff ∞ (T% u) ∧ ∃ W : Set B, IsOpen W ∧
@@ -180,9 +185,10 @@ theorem exists_contMDiff_eqOn_inv_norm_smul_of_isCompact {σ : Π b, E b} (hσ :
     linarith
   · rw [Pi.smul_apply', hgσ y (le_of_lt hy)]
 
-/-- **The normalization of a section is smooth near a point where it does not vanish.** For a
-smooth section `σ` of a smooth Riemannian bundle with `σ x ≠ 0`, some smooth section `u` equals
-`‖σ‖⁻¹ • σ` on an open neighbourhood of `x`, on which `σ` has no zero. -/
+/-- *The normalization of a section is smooth near a point where it does not vanish.* For a smooth
+section {lean}`σ` of a smooth Riemannian bundle with {lean}`σ x ≠ 0`, some smooth section $`u`
+equals $`\|\sigma\|^{-1} \cdot \sigma` on an open neighbourhood of {lean}`x`, on which {lean}`σ` has
+no zero. -/
 theorem exists_contMDiff_eqOn_inv_norm_smul {σ : Π b, E b} (hσ : CMDiff ∞ (T% σ)) {x : B}
     (hx : σ x ≠ 0) : ∃ u : Π b, E b, CMDiff ∞ (T% u) ∧ ∃ N : Set B, IsOpen N ∧
       x ∈ N ∧ ∀ y ∈ N, σ y ≠ 0 ∧ u y = ‖σ y‖⁻¹ • σ y := by
@@ -191,8 +197,8 @@ theorem exists_contMDiff_eqOn_inv_norm_smul {σ : Π b, E b} (hσ : CMDiff ∞ (
       rwa [Set.mem_singleton_iff.1 hy]
   exact ⟨u, hu, N, hN, hxN rfl, hNu⟩
 
-/-- The normalization `‖σ‖⁻¹ • σ` of a smooth section of a smooth Riemannian bundle is smooth at
-every point where `σ` does not vanish. -/
+/-- The normalization $`\|\sigma\|^{-1} \cdot \sigma` of a smooth section of a smooth Riemannian
+bundle is smooth at every point where {lean}`σ` does not vanish. -/
 theorem contMDiffAt_inv_norm_smul {σ : Π b, E b} (hσ : CMDiff ∞ (T% σ)) {x : B} (hx : σ x ≠ 0) :
     ContMDiffAt IB (IB.prod 𝓘(ℝ, F)) ∞ (T% fun y ↦ ‖σ y‖⁻¹ • σ y) x := by
   obtain ⟨u, hu, N, hN, hxN, hNu⟩ := exists_contMDiff_eqOn_inv_norm_smul hσ hx
@@ -203,7 +209,7 @@ variable [IsManifold IB ∞ B] [FiniteDimensional ℝ EB] [T2Space B] [FiniteDim
   [ContMDiffVectorBundle ∞ F E IB]
 
 variable (IB F E) in
-/-- **Local unit sections.** Near every point, a smooth Riemannian bundle of positive rank has a
+/-- *Local unit sections.* Near every point, a smooth Riemannian bundle of positive rank has a
 smooth section of unit length. -/
 theorem exists_contMDiff_section_norm_eq_one (hF : 0 < finrank ℝ F) (x : B) :
     ∃ u : Π b, E b, CMDiff ∞ (T% u) ∧ ∃ U : Set B, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ U, ‖u y‖ = 1 := by
@@ -215,9 +221,9 @@ theorem exists_contMDiff_section_norm_eq_one (hF : 0 < finrank ℝ F) (x : B) :
 
 omit [FiniteDimensional ℝ F] in
 variable (IB F) in
-/-- **Local unit sections through a unit vector.** Every unit vector `v` of a fibre `E x` of a
-smooth Riemannian bundle is the value at `x` of a smooth section which has unit length on an open
-neighbourhood of `x`. -/
+/-- *Local unit sections through a unit vector.* Every unit vector {lean}`v` of a fibre {lean}`E x`
+of a smooth Riemannian bundle is the value at {lean}`x` of a smooth section which has unit length on
+an open neighbourhood of {lean}`x`. -/
 theorem exists_contMDiff_section_eq_and_norm_eq_one {x : B} {v : E x} (hv : ‖v‖ = 1) :
     ∃ u : Π b, E b, CMDiff ∞ (T% u) ∧ u x = v ∧
       ∃ U : Set B, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ U, ‖u y‖ = 1 := by

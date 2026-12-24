@@ -17,58 +17,66 @@ import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalFrameCoeff
 import TauCeti.Geometry.Manifold.VectorBundle.Tensoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre of a vector bundle as sections modulo the vanishing ideal
 
-Let `V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff smooth
-manifold `M`, and let `I_x` be the ideal of smooth real functions vanishing at `x`. The smooth
-sections `Γ(V)` form a module over `C^∞(M)`, and its submodule `I_x Γ(V)` consists of the finite
-sums `∑ fᵢ sᵢ` with `fᵢ(x) = 0`. A smooth section lies in `I_x Γ(V)` exactly when it vanishes at
-`x`, so evaluation at `x` identifies the quotient `Γ(V) / I_x Γ(V)` with the fibre `V_x`.
+Let $`V` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff smooth
+manifold $`M`, and let $`I_x` be the ideal of smooth real functions vanishing at $`x`. The smooth
+sections $`\Gamma(V)` form a module over $`C^{\infty}(M)`, and its submodule $`I_x \Gamma(V)`
+consists of the finite sums $`\sum f_i s_i` with $`f_i(x) = 0`. A smooth section lies in
+$`I_x \Gamma(V)` exactly when it vanishes at $`x`, so evaluation at $`x` identifies the quotient
+$`\Gamma(V) / I_x \Gamma(V)` with the fibre $`V_x`.
 
-Together with `TauCeti.smoothCotangentEquiv`, which identifies `I_x / I_x²` with the cotangent
-space `T_x*M` at interior points `x`, this turns the algebraic description of differential
-operators between modules of sections into fibrewise statements: a `C^∞(M)`-linear construction
-on sections that descends to the quotients by `I_x Γ(V)` becomes a map between fibres at `x`.
+Together with {name}`TauCeti.smoothCotangentEquiv`, which identifies $`I_x / I_x^2` with the
+cotangent space $`T_x\cdot M` at interior points $`x`, this turns the algebraic description of
+differential operators between modules of sections into fibrewise statements: a
+$`C^{\infty}(M)`-linear construction on sections that descends to the quotients by $`I_x \Gamma(V)`
+becomes a map between fibres at $`x`.
 
-Finite rank enters through local frames: near `x` a section is a finite combination of frame
-sections, which is what makes `I_x Γ(V)`, a submodule of *finite* sums, large enough.
+Finite rank enters through local frames: near $`x` a section is a finite combination of frame
+sections, which is what makes $`I_x \Gamma(V)`, a submodule of _finite_ sums, large enough.
 
 ## Main results
 
-* `TauCeti.mem_smoothVanishingIdeal_smul_top_iff`: a smooth section lies in `I_x Γ(V)` if and
-  only if it vanishes at `x`.
-* `TauCeti.mem_smoothVanishingIdeal_pow_succ_smul_top_of_iteratedFDeriv_eq_zero`: at an interior
-  point `x`, a smooth section whose frame coefficients have vanishing `r`-jet at `x` lies in
-  `I_x ^ (r + 1) Γ(V)`.
-* `iteratedFDeriv_continuousLinearMapAt_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top` in the
-  namespace `OpenPartialHomeomorph`: conversely, the frame coefficients of a section in
-  `I_x ^ (m + 1) Γ(V)`, read in a chart of the maximal atlas, have vanishing derivatives of order
-  at most `m` at the image of `x`.
-* `ContMDiffSection.ker_evalLinearMap`: the kernel of evaluation at `x` is `I_x Γ(V)`.
-* `TauCeti.smoothSectionFiberEquiv`: the real-linear equivalence `Γ(V) / I_x Γ(V) ≃ V_x` sending
-  the class of `s` to `s x`, and `TauCeti.smoothSectionFiberEquiv_smul`, its compatibility with
-  multiplication by smooth functions through evaluation at `x`.
-* `TauCeti.smoothSectionFiberMap`: a `C^∞(M)`-linear map `L : Γ(V) → Γ(W)` is tensorial, and
-  induces the real-linear fibre map `V_x → W_x`, `s x ↦ (L s) x`
-  (`TauCeti.smoothSectionFiberMap_apply`); fibre maps are compatible with composition and with
-  multiplication by smooth functions, and a smooth bundle map acting on sections has its own
-  fibre maps (`TauCeti.smoothSectionFiberMap_mapFunctionLinearMap`).
-* `TauCeti.smoothSectionFiberMapEquiv`: the fibre maps of a `C^∞(M)`-linear equivalence of
-  sections of finite-rank bundles are real-linear equivalences of the fibres.
+* {forward}`TauCeti.mem_smoothVanishingIdeal_smul_top_iff`: a smooth section lies in
+  $`I_x \Gamma(V)` if and only if it vanishes at $`x`.
+* {forward}`TauCeti.mem_smoothVanishingIdeal_pow_succ_smul_top_of_iteratedFDeriv_eq_zero`: at an
+  interior point $`x`, a smooth section whose frame coefficients have vanishing $`r`-jet at $`x`
+  lies in $`I_x^{r + 1} \Gamma(V)`.
+* {forward (full := OpenPartialHomeomorph.iteratedFDeriv_continuousLinearMapAt_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top)}`iteratedFDeriv_continuousLinearMapAt_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`
+  in the namespace {name}`OpenPartialHomeomorph`: conversely, the frame coefficients of a section in
+  $`I_x^{m + 1} \Gamma(V)`, read in a chart of the maximal atlas, have vanishing derivatives of
+  order at most $`m` at the image of $`x`.
+* {forward}`ContMDiffSection.ker_evalLinearMap`: the kernel of evaluation at $`x` is
+  $`I_x \Gamma(V)`.
+* {forward}`TauCeti.smoothSectionFiberEquiv`: the real-linear equivalence
+  $`\Gamma(V) / I_x \Gamma(V) \simeq V_x` sending the class of $`s` to $`s(x)`, and
+  {forward}`TauCeti.smoothSectionFiberEquiv_smul`, its compatibility with multiplication by smooth
+  functions through evaluation at $`x`.
+* {forward}`TauCeti.smoothSectionFiberMap`: a $`C^{\infty}(M)`-linear map
+  $`L : \Gamma(V) \to \Gamma(W)` is tensorial, and induces the real-linear fibre map $`V_x \to W_x`,
+  $`s x \mapsto (L s) x` ({forward}`TauCeti.smoothSectionFiberMap_apply`); fibre maps are compatible
+  with composition and with multiplication by smooth functions, and a smooth bundle map acting on
+  sections has its own fibre maps ({forward}`TauCeti.smoothSectionFiberMap_mapFunctionLinearMap`).
+* {forward}`TauCeti.smoothSectionFiberMapEquiv`: the fibre maps of a $`C^{\infty}(M)`-linear
+  equivalence of sections of finite-rank bundles are real-linear equivalences of the fibres.
 
 ## Implementation notes
 
-A section vanishing near `x` is `(1 - χ) s` for a bump function `χ` equal to one near `x`, so it
-lies in `I_x Γ(V)`. The class of a section modulo `I_x Γ(V)` is an additive operation, and
-`f s - f(x) s = (f - f(x)) s` shows it is linear over smooth functions through evaluation at
-`x`. The tensoriality criterion `TauCeti.Manifold.eq_of_contMDiff_tensorial`, proved by a cut-off
-local frame expansion, then shows that this class depends only on the value at `x`.
+A section vanishing near $`x` is $`(1 - \chi) s` for a bump function $`\chi` equal to one near $`x`,
+so it lies in $`I_x \Gamma(V)`. The class of a section modulo $`I_x \Gamma(V)` is an additive
+operation, and $`f s - f(x) s = (f - f(x)) s` shows it is linear over smooth functions through
+evaluation at $`x`. The tensoriality criterion {name}`TauCeti.Manifold.eq_of_contMDiff_tensorial`,
+proved by a cut-off local frame expansion, then shows that this class depends only on the value at
+$`x`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer,
   1993, §§1.3–1.6 and §12.
 -/
 
@@ -89,7 +97,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- A section in `I_x Γ(V)` vanishes at `x`. -/
+/-- A section in $`I_x \Gamma(V)` vanishes at {lean}`x`. -/
 theorem apply_eq_zero_of_mem_smoothVanishingIdeal_smul_top {x : M} {s : Cₛ^∞⟮I; F, V⟯}
     (hs : s ∈ smoothVanishingIdeal I x • (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯)) :
     s x = 0 := by
@@ -101,7 +109,8 @@ theorem apply_eq_zero_of_mem_smoothVanishingIdeal_smul_top {x : M} {s : Cₛ^∞
 
 variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
 
-/-- A smooth section vanishing on a neighbourhood of `x` lies in `I_x ^ m Γ(V)` for every `m`. -/
+/-- A smooth section vanishing on a neighbourhood of {lean}`x` lies in $`I_x^m \Gamma(V)` for every
+{lean}`m`. -/
 theorem mem_smoothVanishingIdeal_pow_smul_top_of_eventuallyEq_zero {x : M} {s : Cₛ^∞⟮I; F, V⟯}
     (hs : ∀ᶠ y in 𝓝 x, s y = 0) (m : ℕ) :
     s ∈ smoothVanishingIdeal I x ^ m • (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯) := by
@@ -116,7 +125,7 @@ theorem mem_smoothVanishingIdeal_pow_smul_top_of_eventuallyEq_zero {x : M} {s : 
   rw [hfac]
   exact Submodule.smul_mem_smul (Ideal.pow_mem_pow (by simp [hχ]) m) Submodule.mem_top
 
-/-- A smooth section vanishing on a neighbourhood of `x` lies in `I_x Γ(V)`. -/
+/-- A smooth section vanishing on a neighbourhood of {lean}`x` lies in $`I_x \Gamma(V)`. -/
 theorem mem_smoothVanishingIdeal_smul_top_of_eventuallyEq_zero {x : M} {s : Cₛ^∞⟮I; F, V⟯}
     (hs : ∀ᶠ y in 𝓝 x, s y = 0) :
     s ∈ smoothVanishingIdeal I x • (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯) := by
@@ -124,8 +133,8 @@ theorem mem_smoothVanishingIdeal_smul_top_of_eventuallyEq_zero {x : M} {s : Cₛ
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
-/-- **A section vanishing at a point is a finite sum of products with functions vanishing
-there.** A smooth section of a finite-rank bundle vanishing at `x` lies in `I_x Γ(V)`. -/
+/-- *A section vanishing at a point is a finite sum of products with functions vanishing
+there.* A smooth section of a finite-rank bundle vanishing at {lean}`x` lies in $`I_x \Gamma(V)`. -/
 theorem mem_smoothVanishingIdeal_smul_top_of_apply_eq_zero {x : M} {s : Cₛ^∞⟮I; F, V⟯}
     (hs : s x = 0) :
     s ∈ smoothVanishingIdeal I x • (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯) := by
@@ -156,18 +165,20 @@ theorem mem_smoothVanishingIdeal_smul_top_of_apply_eq_zero {x : M} {s : Cₛ^∞
   exact (Submodule.Quotient.mk_eq_zero N).mp (h.trans ((Submodule.Quotient.mk_eq_zero N).mpr
     (Submodule.zero_mem N)))
 
-/-- A smooth section of a finite-rank bundle lies in `I_x Γ(V)`, the submodule of finite sums of
-products with smooth functions vanishing at `x`, if and only if it vanishes at `x`. -/
+/-- A smooth section of a finite-rank bundle lies in $`I_x \Gamma(V)`, the submodule of finite sums
+of products with smooth functions vanishing at {lean}`x`, if and only if it vanishes at {lean}`x`.
+-/
 @[simp]
 theorem mem_smoothVanishingIdeal_smul_top_iff {x : M} {s : Cₛ^∞⟮I; F, V⟯} :
     s ∈ smoothVanishingIdeal I x • (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯) ↔ s x = 0 :=
   ⟨apply_eq_zero_of_mem_smoothVanishingIdeal_smul_top,
     mem_smoothVanishingIdeal_smul_top_of_apply_eq_zero⟩
 
-/-- **Sections with vanishing `r`-jet.** At an interior point `x`, if the chart expression of the
-coefficients of a smooth section `s` in a trivialization `e` has vanishing derivatives of every
-order at most `r` at `x`, then `s` lies in `I_x ^ (r + 1) Γ(V)`: it is a finite sum of
-sections times products of `r + 1` smooth functions vanishing at `x`. -/
+/-- *Sections with vanishing {lean}`r`-jet.* At an interior point {lean}`x`, if the chart expression
+of the coefficients of a smooth section {lean}`s` in a trivialization {lean}`e` has vanishing
+derivatives of every order at most {lean}`r` at {lean}`x`, then {lean}`s` lies in
+$`I_x^{r + 1} \Gamma(V)`: it is a finite sum of sections times products of $`r + 1` smooth functions
+vanishing at {lean}`x`. -/
 theorem mem_smoothVanishingIdeal_pow_succ_smul_top_of_iteratedFDeriv_eq_zero
     (e : Trivialization F (π F V)) [MemTrivializationAtlas e] {x : M} (hx : x ∈ e.baseSet)
     (hxI : I.IsInteriorPoint x) {r : ℕ} {s : Cₛ^∞⟮I; F, V⟯}
@@ -231,10 +242,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)]
 
-/-- **Sections in a power of the vanishing ideal have vanishing jets in charts and frames.** If
-`s ∈ I_x ^ (m + 1) Γ(V)`, then the frame coefficients `tV s ∘ e⁻¹` of `s`, read in a chart `e` of
-the maximal atlas and a frame `tV` around `x`, have vanishing derivatives of order at most `m` at
-`e x`. -/
+/-- *Sections in a power of the vanishing ideal have vanishing jets in charts and frames.* If
+$`s \in I_x^{m + 1} \Gamma(V)`, then the frame coefficients $`\operatorname{tV}(s) \circ e^{-1}` of
+{lean}`s`, read in a chart {lean}`e` of the maximal atlas and a frame {lean}`tV` around {lean}`x`,
+have vanishing derivatives of order at most {lean}`m` at {lean}`e x`. -/
 theorem iteratedFDeriv_continuousLinearMapAt_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (tV : Trivialization F (π F V)) [MemTrivializationAtlas tV] {x : M} (hx : x ∈ e.source)
@@ -287,7 +298,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- The kernel of evaluation at `x` on smooth sections of a finite-rank bundle is `I_x Γ(V)`. -/
+/-- The kernel of evaluation at {lean}`x` on smooth sections of a finite-rank bundle is
+$`I_x \Gamma(V)`. -/
 theorem ker_evalLinearMap [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] (x : M) :
     LinearMap.ker (evalLinearMap I F ∞ V x) =
       (TauCeti.smoothVanishingIdeal I x •
@@ -308,9 +320,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
 variable (I F V) in
-/-- **The fibre of a vector bundle is the module of sections modulo the vanishing ideal.** For a
-smooth real vector bundle `V` of finite rank over a finite-dimensional Hausdorff manifold,
-evaluation at `x` induces a real-linear equivalence `Γ(V) / I_x Γ(V) ≃ V_x`. -/
+/-- *The fibre of a vector bundle is the module of sections modulo the vanishing ideal.* For a
+smooth real vector bundle {lean}`V` of finite rank over a finite-dimensional Hausdorff manifold,
+evaluation at {lean}`x` induces a real-linear equivalence $`\Gamma(V) / I_x \Gamma(V) \simeq V_x`.
+-/
 def smoothSectionFiberEquiv (x : M) :
     (Cₛ^∞⟮I; F, V⟯ ⧸ smoothVanishingIdeal I x • (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯)) ≃ₗ[ℝ]
       V x :=
@@ -319,20 +332,22 @@ def smoothSectionFiberEquiv (x : M) :
     (ContMDiffSection.evalLinearMap I F ∞ V x).quotKerEquivOfSurjective
       (ContMDiffSection.evalLinearMap_surjective ∞ x)
 
-/-- The equivalence `Γ(V) / I_x Γ(V) ≃ V_x` sends the class of a section to its value at `x`. -/
+/-- The equivalence $`\Gamma(V) / I_x \Gamma(V) \simeq V_x` sends the class of a section to its
+value at {lean}`x`. -/
 @[simp]
 theorem smoothSectionFiberEquiv_mk (x : M) (s : Cₛ^∞⟮I; F, V⟯) :
     smoothSectionFiberEquiv I F V x (Submodule.Quotient.mk s) = s x := by
   simp [smoothSectionFiberEquiv]
 
-/-- The inverse of `Γ(V) / I_x Γ(V) ≃ V_x` sends the value of a section at `x` to its class. -/
+/-- The inverse of $`\Gamma(V) / I_x \Gamma(V) \simeq V_x` sends the value of a section at {lean}`x`
+to its class. -/
 @[simp]
 theorem smoothSectionFiberEquiv_symm_apply (x : M) (s : Cₛ^∞⟮I; F, V⟯) :
     (smoothSectionFiberEquiv I F V x).symm (s x) = Submodule.Quotient.mk s := by
   rw [LinearEquiv.symm_apply_eq, smoothSectionFiberEquiv_mk]
 
-/-- The equivalence `Γ(V) / I_x Γ(V) ≃ V_x` turns multiplication by a smooth function into
-multiplication by its value at `x`. -/
+/-- The equivalence $`\Gamma(V) / I_x \Gamma(V) \simeq V_x` turns multiplication by a smooth
+function into multiplication by its value at {lean}`x`. -/
 @[simp]
 theorem smoothSectionFiberEquiv_smul (x : M) (f : C^∞⟮I, M; ℝ⟯)
     (q : Cₛ^∞⟮I; F, V⟯ ⧸ smoothVanishingIdeal I x • (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯)) :
@@ -348,10 +363,11 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
   [FiberBundle F' W] [VectorBundle ℝ F' W]
 
-/-- **The fibre map of a function-linear map of sections.** A `C^∞(M)`-linear map
-`L : Γ(V) → Γ(W)` is tensorial: for a smooth real vector bundle `V` of finite rank, the value
-`(L s)(x)` depends only on `s(x)`. So `L` induces a real-linear map `V_x → W_x`, sending `s(x)` to
-`(L s)(x)` (`TauCeti.smoothSectionFiberMap_apply`); it depends real-linearly on `L`. -/
+/-- *The fibre map of a function-linear map of sections.* A $`C^{\infty}(M)`-linear map
+$`L : \Gamma(V) \to \Gamma(W)` is tensorial: for a smooth real vector bundle {lean}`V` of finite
+rank, the value $`(L s)(x)` depends only on $`s(x)`. So $`L` induces a real-linear map
+$`V_x \to W_x`, sending $`s(x)` to $`(L s)(x)` ({forward}`TauCeti.smoothSectionFiberMap_apply`); it
+depends real-linearly on $`L`. -/
 def smoothSectionFiberMap (x : M) :
     (Cₛ^∞⟮I; F, V⟯ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F', W⟯) →ₗ[ℝ] (V x →ₗ[ℝ] W x) where
   -- A section vanishing at `x` lies in `I_x Γ(V)`, which `L` maps into `I_x Γ(W)`.
@@ -372,7 +388,7 @@ def smoothSectionFiberMap (x : M) :
     simp only [LinearMap.smul_apply, LinearMap.equivOfSurjective_apply]
     simp
 
-/-- The fibre map of a function-linear map `L` of sections sends `s(x)` to `(L s)(x)`. -/
+/-- The fibre map of a function-linear map {lean}`L` of sections sends $`s(x)` to $`(L s)(x)`. -/
 @[simp]
 theorem smoothSectionFiberMap_apply (x : M)
     (L : Cₛ^∞⟮I; F, V⟯ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F', W⟯) (s : Cₛ^∞⟮I; F, V⟯) :
@@ -382,8 +398,8 @@ theorem smoothSectionFiberMap_apply (x : M)
     LinearMap.equivOfSurjective_apply]
   simp
 
-/-- A real-linear map `V_x → W_x` agrees with the fibre map of `L` as soon as it sends the value
-of every smooth section `s` at `x` to `(L s)(x)`. -/
+/-- A real-linear map $`V_x \to W_x` agrees with the fibre map of {lean}`L` as soon as it sends the
+value of every smooth section $`s` at {lean}`x` to $`(L s)(x)`. -/
 theorem smoothSectionFiberMap_eq_iff (x : M)
     (L : Cₛ^∞⟮I; F, V⟯ →ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F', W⟯) (T : V x →ₗ[ℝ] W x) :
     smoothSectionFiberMap x L = T ↔ ∀ s : Cₛ^∞⟮I; F, V⟯, T (s x) = L s x := by
@@ -406,7 +422,7 @@ theorem smoothSectionFiberMap_smul (x : M) (f : C^∞⟮I, M; ℝ⟯)
   (smoothSectionFiberMap_eq_iff x _ _).2 fun s ↦ by
     simp [ContMDiffSection.smul_apply]
 
-/-- Fibre maps compose: the fibre map of `L ∘ L'` is the composition of the fibre maps. -/
+/-- Fibre maps compose: the fibre map of $`L \circ L'` is the composition of the fibre maps. -/
 @[simp]
 theorem smoothSectionFiberMap_comp [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
     {F'' : Type*} [NormedAddCommGroup F''] [NormedSpace ℝ F'']
@@ -418,8 +434,9 @@ theorem smoothSectionFiberMap_comp [FiniteDimensional ℝ F'] [ContMDiffVectorBu
     smoothSectionFiberMap x (L ∘ₗ L') = smoothSectionFiberMap x L ∘ₗ smoothSectionFiberMap x L' :=
   (smoothSectionFiberMap_eq_iff x _ _).2 fun s ↦ by simp
 
-/-- The fibre maps of a function-linear equivalence `e : Γ(V) ≃ Γ(W)` of sections of finite-rank
-bundles form a real-linear equivalence `V_x ≃ W_x`, with inverse the fibre map of `e.symm`. -/
+/-- The fibre maps of a function-linear equivalence $`e : \Gamma(V) \simeq \Gamma(W)` of sections of
+finite-rank bundles form a real-linear equivalence $`V_x \simeq W_x`, with inverse the fibre map of
+{lean}`e.symm`. -/
 def smoothSectionFiberMapEquiv [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
     (x : M) (e : Cₛ^∞⟮I; F, V⟯ ≃ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F', W⟯) : V x ≃ₗ[ℝ] W x :=
   LinearEquiv.ofLinearMap (smoothSectionFiberMap x e.toLinearMap)
@@ -427,7 +444,7 @@ def smoothSectionFiberMapEquiv [FiniteDimensional ℝ F'] [ContMDiffVectorBundle
     (by rw [← smoothSectionFiberMap_comp, e.comp_symm, smoothSectionFiberMap_id])
     (by rw [← smoothSectionFiberMap_comp, e.symm_comp, smoothSectionFiberMap_id])
 
-/-- The fibre equivalence of `e` is the fibre map of `e`. -/
+/-- The fibre equivalence of {lean}`e` is the fibre map of {lean}`e`. -/
 @[simp]
 theorem coe_smoothSectionFiberMapEquiv [FiniteDimensional ℝ F']
     [ContMDiffVectorBundle ∞ F' W I] (x : M)
@@ -435,7 +452,7 @@ theorem coe_smoothSectionFiberMapEquiv [FiniteDimensional ℝ F']
     ⇑(smoothSectionFiberMapEquiv x e) = smoothSectionFiberMap x e.toLinearMap :=
   (rfl)
 
-/-- The inverse of the fibre equivalence of `e` is the fibre map of `e.symm`. -/
+/-- The inverse of the fibre equivalence of {lean}`e` is the fibre map of {lean}`e.symm`. -/
 @[simp]
 theorem coe_smoothSectionFiberMapEquiv_symm [FiniteDimensional ℝ F']
     [ContMDiffVectorBundle ∞ F' W I] (x : M)
@@ -443,14 +460,15 @@ theorem coe_smoothSectionFiberMapEquiv_symm [FiniteDimensional ℝ F']
     ⇑(smoothSectionFiberMapEquiv x e).symm = smoothSectionFiberMap x e.symm.toLinearMap :=
   (rfl)
 
-/-- The fibre maps of a function-linear equivalence `e : Γ(V) ≃ Γ(W)` of sections of finite-rank
-bundles are bijective. -/
+/-- The fibre maps of a function-linear equivalence $`e : \Gamma(V) \simeq \Gamma(W)` of sections of
+finite-rank bundles are bijective. -/
 theorem smoothSectionFiberMap_bijective [FiniteDimensional ℝ F'] [ContMDiffVectorBundle ∞ F' W I]
     (x : M) (e : Cₛ^∞⟮I; F, V⟯ ≃ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F', W⟯) :
     Function.Bijective (smoothSectionFiberMap x e.toLinearMap) :=
   (smoothSectionFiberMapEquiv x e).bijective
 
-/-- The fibre maps of the action on sections of a smooth bundle map `ϕ` are the maps `ϕ x`. -/
+/-- The fibre maps of the action on sections of a smooth bundle map {lean}`ϕ` are the maps
+{lean}`ϕ x`. -/
 @[simp]
 theorem smoothSectionFiberMap_mapFunctionLinearMap (x : M) (ϕ : ∀ x, V x →ₗ[ℝ] W x)
     (hϕ : ContMDiff (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, F')) ∞

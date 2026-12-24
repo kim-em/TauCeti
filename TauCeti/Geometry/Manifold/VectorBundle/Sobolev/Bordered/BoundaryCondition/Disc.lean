@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary conditions on the closed unit disc
 
-This file works out the space `W^{1,p}_L` of
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition` on the closed unit
-disc `Complex.UnitClosedDisc`, a Riemann surface with boundary whose boundary is the unit circle,
-for the trivial bundle with fibre `ℂⁿ` and any finite bundle atlas, with `2 < p ≤ ∞`.
+This file works out the space $`W^{1,p}_L` of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition` on the closed
+unit disc {name}`Complex.UnitClosedDisc`, a Riemann surface with boundary whose boundary is the unit
+circle, for the trivial bundle with fibre $`\mathbb{C}^n` and any finite bundle atlas, with
+$`2 < p \le \infty`.
 
-A `C¹` map `f` from the closed disc to `ℂⁿ` is the continuous representative of an element of
-`W^{1,p}_L` exactly when `f ζ ∈ L ζ` for every `ζ` on the unit circle
-(`TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_toSection_eq_iff_of_unitClosedDisc`).
-For the totally real subspace `L = ℝⁿ` of real vectors, with `e₁` the first standard basis vector,
-this gives:
+A $`C^1` map $`f` from the closed disc to $`\mathbb{C}^n` is the continuous representative of an
+element of $`W^{1,p}_L` exactly when $`f \zeta \in L \zeta` for every $`\zeta` on the unit circle
+({forward}`TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_toSection_eq_iff_of_unitClosedDisc`).
+For the totally real subspace $`L = \mathbb{R}^n` of real vectors, with $`e_1` the first standard
+basis vector, this gives:
 
-* the constant section `e₁` lies in `W^{1,p}_{ℝⁿ}`;
-* the constant section `i e₁` does not;
-* the section `z e₁` does not, since its value `i e₁` at `z = i` is not real;
-* the section `(z + conj z) e₁ = 2 (re z) e₁` does.
+* the constant section $`e_1` lies in $`W^{1,p}_{\mathbb{R}^n}`;
+* the constant section $`i e_1` does not;
+* the section $`z e_1` does not, since its value $`i e_1` at $`z = i` is not real;
+* the section $`(z + \operatorname{conj}(z))(e_1) = 2 (re(z)) e_1` does.
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_toSection_eq_iff_of_unitClosedDisc`:
-  a `C¹` map lies in `W^{1,p}_L` exactly when its values on the unit circle lie in `L`.
-* `TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_real_toSection_eq_single_one`,
-  `TauCeti.BorderedSobolevSection.not_exists_mem_withBoundaryIn_real_toSection_eq_single_I`,
-  `TauCeti.BorderedSobolevSection.not_exists_mem_withBoundaryIn_real_toSection_eq_smul_single_one`,
-  `TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_real_toSection_eq_add_conj_smul`:
+* {forward}`TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_toSection_eq_iff_of_unitClosedDisc`:
+  a $`C^1` map lies in $`W^{1,p}_L` exactly when its values on the unit circle lie in $`L`.
+* {forward}`TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_real_toSection_eq_single_one`,
+  {forward}`TauCeti.BorderedSobolevSection.not_exists_mem_withBoundaryIn_real_toSection_eq_single_I`,
+  {forward}`TauCeti.BorderedSobolevSection.not_exists_mem_withBoundaryIn_real_toSection_eq_smul_single_one`,
+  {forward}`TauCeti.BorderedSobolevSection.exists_mem_withBoundaryIn_real_toSection_eq_add_conj_smul`:
   the four examples above.
 -/
 
@@ -53,15 +57,17 @@ variable {n : ℕ}
   {A : FiniteBundleAtlas ClosedUpperHalfPlane 𝕔𝔻 (Fin n → ℂ) (Bundle.Trivial 𝕔𝔻 (Fin n → ℂ))}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A `C¹` map from the closed disc to `ℂⁿ`, as a `C¹` section of the trivial bundle. -/
+/-- A $`C^1` map from the closed disc to $`\mathbb{C}^n`, as a $`C^1` section of the trivial bundle.
+-/
 private def trivialSection {f : 𝕔𝔻 → Fin n → ℂ}
     (hf : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ, Fin n → ℂ) 1 f) :
     Cₛ^(1 : ℕ)⟮closedUpperHalfPlaneModel; Fin n → ℂ, Bundle.Trivial 𝕔𝔻 (Fin n → ℂ)⟯ :=
   ⟨f, fun x ↦ (contMDiffAt_section_iff x).2 (by simpa using hf x)⟩
 
-/-- **Boundary conditions on the closed disc.** For `2 < p ≤ ∞`, a `C¹` map `f` from the closed
-unit disc to `ℂⁿ` is the continuous representative of an element of `W^{1,p}_L` of the trivial
-bundle exactly when its value at every point `ζ` of the unit circle lies in `L ζ`. -/
+/-- *Boundary conditions on the closed disc.* For $`2 < p \le \infty`, a $`C^1` map {lean}`f` from
+the closed unit disc to $`\mathbb{C}^n` is the continuous representative of an element of
+$`W^{1,p}_L` of the trivial bundle exactly when its value at every point $`\zeta` of the unit circle
+lies in $`L \zeta`. -/
 theorem exists_mem_withBoundaryIn_toSection_eq_iff_of_unitClosedDisc (hp : 2 < p)
     (L : 𝕔𝔻 → Submodule ℝ (Fin n → ℂ)) {f : 𝕔𝔻 → Fin n → ℂ}
     (hf : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ, Fin n → ℂ) 1 f) :
@@ -71,14 +77,16 @@ theorem exists_mem_withBoundaryIn_toSection_eq_iff_of_unitClosedDisc (hp : 2 < p
     (s := trivialSection hf)
   exact h.trans (forall_congr' fun ζ ↦ imp_congr_left UnitClosedDisc.notMem_borderedInterior_iff)
 
-/-- The real subspace `ℝⁿ` of `ℂⁿ`: the vectors all of whose coordinates are real. -/
+/-- The real subspace $`\mathbb{R}^n` of $`\mathbb{C}^n`: the vectors all of whose coordinates are
+real. -/
 private theorem mem_ker_im_iff {v : Fin n → ℂ} :
     v ∈ LinearMap.ker (LinearMap.pi fun j : Fin n ↦ imLm.comp (LinearMap.proj j)) ↔
       ∀ j, (v j).im = 0 := by
   simp [funext_iff]
 
-/-- The constant section `e₁` of the trivial bundle with fibre `ℂⁿ` over the closed disc lies in
-`W^{1,p}_{ℝⁿ}`, for the totally real boundary condition `ℝⁿ ⊆ ℂⁿ`. -/
+/-- The constant section $`e_1` of the trivial bundle with fibre $`\mathbb{C}^n` over the closed
+disc lies in $`W^{1,p}_{\mathbb{R}^n}`, for the totally real boundary condition
+$`\mathbb{R}^n \subseteq \mathbb{C}^n`. -/
 theorem exists_mem_withBoundaryIn_real_toSection_eq_single_one [NeZero n] (hp : 2 < p) :
     ∃ w ∈ withBoundaryIn A hp
       (fun _ ↦ LinearMap.ker (LinearMap.pi fun j : Fin n ↦ imLm.comp (LinearMap.proj j))),
@@ -89,8 +97,9 @@ theorem exists_mem_withBoundaryIn_real_toSection_eq_single_one [NeZero n] (hp : 
   · simp
   · simp [hj]
 
-/-- The constant section `i e₁` of the trivial bundle with fibre `ℂⁿ` over the closed disc does not
-lie in `W^{1,p}_{ℝⁿ}`, for the totally real boundary condition `ℝⁿ ⊆ ℂⁿ`. -/
+/-- The constant section $`i e_1` of the trivial bundle with fibre $`\mathbb{C}^n` over the closed
+disc does not lie in $`W^{1,p}_{\mathbb{R}^n}`, for the totally real boundary condition
+$`\mathbb{R}^n \subseteq \mathbb{C}^n`. -/
 theorem not_exists_mem_withBoundaryIn_real_toSection_eq_single_I [NeZero n] (hp : 2 < p) :
     ¬∃ w ∈ withBoundaryIn A hp
       (fun _ ↦ LinearMap.ker (LinearMap.pi fun j : Fin n ↦ imLm.comp (LinearMap.proj j))),
@@ -100,9 +109,10 @@ theorem not_exists_mem_withBoundaryIn_real_toSection_eq_single_I [NeZero n] (hp 
   have := mem_ker_im_iff.1 (h (UnitClosedDisc.mk 1 (by simp)) (by simp)) 0
   simp at this
 
-/-- The section `z e₁` of the trivial bundle with fibre `ℂⁿ` over the closed disc does not lie in
-`W^{1,p}_{ℝⁿ}`, for the totally real boundary condition `ℝⁿ ⊆ ℂⁿ`: its value at the boundary point
-`z = i` is `i e₁`, which is not real. -/
+/-- The section $`z e_1` of the trivial bundle with fibre $`\mathbb{C}^n` over the closed disc does
+not lie in $`W^{1,p}_{\mathbb{R}^n}`, for the totally real boundary condition
+$`\mathbb{R}^n \subseteq \mathbb{C}^n`: its value at the boundary point $`z = i` is $`i e_1`, which
+is not real. -/
 theorem not_exists_mem_withBoundaryIn_real_toSection_eq_smul_single_one [NeZero n] (hp : 2 < p) :
     ¬∃ w ∈ withBoundaryIn A hp
       (fun _ ↦ LinearMap.ker (LinearMap.pi fun j : Fin n ↦ imLm.comp (LinearMap.proj j))),
@@ -117,8 +127,9 @@ theorem not_exists_mem_withBoundaryIn_real_toSection_eq_smul_single_one [NeZero 
   have := mem_ker_im_iff.1 (h (UnitClosedDisc.mk I (by simp)) (by simp)) 0
   simp at this
 
-/-- The section `(z + conj z) e₁ = 2 (re z) e₁` of the trivial bundle with fibre `ℂⁿ` over the
-closed disc lies in `W^{1,p}_{ℝⁿ}`, for the totally real boundary condition `ℝⁿ ⊆ ℂⁿ`. -/
+/-- The section $`(z + \operatorname{conj}(z))(e_1) = 2 (re(z)) e_1` of the trivial bundle with
+fibre $`\mathbb{C}^n` over the closed disc lies in $`W^{1,p}_{\mathbb{R}^n}`, for the totally real
+boundary condition $`\mathbb{R}^n \subseteq \mathbb{C}^n`. -/
 theorem exists_mem_withBoundaryIn_real_toSection_eq_add_conj_smul [NeZero n] (hp : 2 < p) :
     ∃ w ∈ withBoundaryIn A hp
       (fun _ ↦ LinearMap.ker (LinearMap.pi fun j : Fin n ↦ imLm.comp (LinearMap.proj j))),

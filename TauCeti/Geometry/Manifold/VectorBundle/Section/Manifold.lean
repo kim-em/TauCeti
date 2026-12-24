@@ -26,12 +26,13 @@ an extended fiber-coordinate equation, which can have spurious zeros outside a t
 
 We choose a bundle trivialization at each zero, compose a source chart with implicit coordinates,
 and restrict the source to the neighbourhood where the implicit-function coordinate map has
-invertible derivative.
-The inverse charts are then smooth throughout their targets. Chart transitions are inverse
-charts followed by ambient source charts and linear projections of coordinate displacement,
-so no global trivialization is needed. Atlas assembly follows {name}`TauCeti.levelSetChartedSpace` and
-{name}`TauCeti.isManifold_levelSet` for ordinary maps. The inclusion into the parameter space is smooth
-for this atlas and is an immersion with complement the fiber model.
+invertible derivative. The inverse charts are then smooth throughout their targets. Chart
+transitions are inverse charts followed by ambient source charts and linear projections of
+coordinate displacement, so no global trivialization is needed. Atlas assembly follows
+{name}`TauCeti.levelSetChartedSpace` and
+{name (scope := "TauCeti.Analysis.Fredholm.LevelSet.Manifold")}`TauCeti.isManifold_levelSet` for
+ordinary maps. The inclusion into the parameter space is smooth for this atlas and is an immersion
+with complement the fiber model.
 
 Smoothness is stated in fiber coordinates and preferred source charts at zeros in the chosen
 trivializations and regular implicit-coordinate neighbourhoods. It is required only for nonzero

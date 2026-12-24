@@ -7,42 +7,51 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Clifford
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniqueness of the `Spinᶜ` connection form
+# Uniqueness of the $`\operatorname{Spin}^c` connection form
 
-Let `E → B` be a smooth Riemannian vector bundle of rank `n`, with orthonormal frame bundle
-`Fr(E)`, and let `s` be a smooth `Spinᶜ` structure on `E`: a principal `Spinᶜ(n)`-bundle `P` with
-a smooth frame map `f : P → Fr(E)`, equivariant along the rotation part `π : Spinᶜ(n) → O(n)`, and
-with determinant circle bundle `Q = P ×_det U(1)` and canonical map `ι : p ↦ [p, 1]` from `P` to
-`Q`. A connection form `A` on `Fr(E)`, such as the Levi-Civita connection form, and a connection
-form `A'` on `Q`, a unitary connection on the determinant line, give the `Spinᶜ` connection form
-`ω` on `P` (`TauCeti.SpinCStructure.connectionForm`). It is compatible with both: its rotation
-part is `f^* A = dπ ∘ ω`
-(`TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`), and its
-determinant part is `ι^* A' = d det ∘ ω`
-(`TauCeti.SpinCStructure.mpullback_fiberwiseMap_inl_eq_mapCoeff_connectionForm`).
+Let $`E \to B` be a smooth Riemannian vector bundle of rank $`n`, with orthonormal frame bundle
+$`\operatorname{Fr}(E)`, and let $`s` be a smooth $`\operatorname{Spin}^c` structure on $`E`: a
+principal $`\operatorname{Spin}^c(n)`-bundle $`P` with a smooth frame map
+$`f : P \to \operatorname{Fr}(E)`, equivariant along the rotation part
+$`\pi : \operatorname{Spin}^c(n) \to O(n)`, and with determinant circle bundle
+$`Q = P \times_{\det} U(1)` and canonical map $`\iota : p \mapsto [p, 1]` from $`P` to $`Q`. A
+connection form $`A` on $`\operatorname{Fr}(E)`, such as the Levi-Civita connection form, and a
+connection form $`A'` on $`Q`, a unitary connection on the determinant line, give the
+$`\operatorname{Spin}^c` connection form $`\omega` on $`P`
+({name}`TauCeti.SpinCStructure.connectionForm`). It is compatible with both: its rotation part is
+$`f^* A = d\pi \circ \omega`
+({name}`TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`), and
+its determinant part is $`\iota^* A' = d\det \circ \omega`
+({name}`TauCeti.SpinCStructure.mpullback_fiberwiseMap_inl_eq_mapCoeff_connectionForm`).
 
-This file proves that these two compatibilities characterize `ω` among all `spinᶜ(n)`-valued
-one-forms on `P` (`TauCeti.SpinCStructure.eq_connectionForm_iff`). The differentials `dπ` and
-`d det` at the identity are the two components of the isomorphism
-`spinᶜ(n) ≃ o(n) × u(1)` induced by `[s, z] ↦ (π(s), z²)`
-(`CliffordAlgebra.spinCGroup.groupLieAlgebraMap_realCliffordSpecialOrthogonalToOrthogonal_comp`,
-`CliffordAlgebra.spinCGroup.groupLieAlgebraMap_det`), so a one-form is determined by its rotation
-and determinant parts, and `ω` is the lift of `A` and `A'` determined by its components
-(`TauCeti.PrincipalBundle.FiberProd.eq_liftForm_iff`). So the `Spinᶜ` connection compatible with
-a given frame connection and a given unitary connection on the determinant line is unique, and
-every connection that it induces on an associated bundle, such as the spinor bundles, is
-determined by these two connections.
+This file proves that these two compatibilities characterize $`\omega` among all
+$`\mathfrak{spin}^c(n)`-valued one-forms on $`P`
+({forward}`TauCeti.SpinCStructure.eq_connectionForm_iff`). The differentials $`d\pi` and $`d\det` at
+the identity are the two components of the isomorphism
+$`\mathfrak{spin}^c(n) \simeq \mathfrak{o}(n) \times \mathfrak{u}(1)` induced by
+$`[s, z] \mapsto (\pi(s), z^2)`
+({name}`CliffordAlgebra.spinCGroup.groupLieAlgebraMap_realCliffordSpecialOrthogonalToOrthogonal_comp`,
+{name}`CliffordAlgebra.spinCGroup.groupLieAlgebraMap_det`), so a one-form is determined by its
+rotation and determinant parts, and $`\omega` is the lift of $`A` and $`A'` determined by its
+components ({name}`TauCeti.PrincipalBundle.FiberProd.eq_liftForm_iff`). So the
+$`\operatorname{Spin}^c` connection compatible with a given frame connection and a given unitary
+connection on the determinant line is unique, and every connection that it induces on an associated
+bundle, such as the spinor bundles, is determined by these two connections.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.eq_connectionForm_iff`: a one-form on `P` is the `Spinᶜ` connection form
-  of `A` and `A'` exactly when its rotation part is `f^* A` and its determinant part is `ι^* A'`.
+* {forward}`TauCeti.SpinCStructure.eq_connectionForm_iff`: a one-form on $`P` is the
+  $`\operatorname{Spin}^c` connection form of $`A` and $`A'` exactly when its rotation part is
+  $`f^* A` and its determinant part is $`\iota^* A'`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §4.1.
@@ -109,14 +118,16 @@ variable [IsManifold IB ∞ B] [NormedAddCommGroup F] [NormedSpace ℝ F] [Finit
       (QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)) s.P))
     (EuclideanSpace ℝ (Fin 1)) 1)
 
-/-- **Uniqueness of the `Spinᶜ` connection form.** A `spinᶜ(n)`-valued one-form `C` on the
-principal bundle of `s` is the `Spinᶜ` connection form `ω` of `A` and `A'` exactly when it is
-compatible with both: its rotation part, read through the differential `dπ` of the rotation part
-`π : Spinᶜ(n) → O(n)`, is the pullback of `A` along the frame map `f`, and its determinant part,
-read through the differential `d det` of the determinant character, is the pullback of `A'` along
-the canonical map `ι : p ↦ [p, 1]` to the determinant circle bundle:
+/-- *Uniqueness of the $`\operatorname{Spin}^c` connection form.* A $`\mathfrak{spin}^c(n)`-valued
+one-form {lean}`C` on the principal bundle of {lean}`s` is the $`\operatorname{Spin}^c` connection
+form $`\omega` of {lean}`A` and {lean}`A'` exactly when it is compatible with both: its rotation
+part, read through the differential $`d\pi` of the rotation part
+$`\pi : \operatorname{Spin}^c(n) \to O(n)`, is the pullback of {lean}`A` along the frame map $`f`,
+and its determinant part, read through the differential $`d\det` of the determinant character, is
+the pullback of {lean}`A'` along the canonical map $`\iota : p \mapsto [p, 1]` to the determinant
+circle bundle:
 
-`C = ω ↔ f^* A = dπ ∘ C ∧ ι^* A' = d det ∘ C`. -/
+$`C = \omega \iff f^* A = d\pi \circ C \land \iota^* A' = d\det \circ C`. -/
 theorem eq_connectionForm_iff
     {C : SmoothForm (IB.prod IC(n)) (ManifoldTotalSpace (spinCGroup (realCliffordForm n 0) hQ) s.P)
       (realSpinLieModel n × EuclideanSpace ℝ (Fin 1)) 1} :

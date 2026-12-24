@@ -11,58 +11,65 @@ import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Analysis.Sobolev.Local.SmoothCoefficients.HalfDisc
 import TauCeti.Analysis.Sobolev.Local.Wkp.HalfDisc
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev sections over a surface with boundary in every half-plane chart
 
-Let `M` be a `Cⁿ` manifold modelled on the closed upper half-plane `ClosedUpperHalfPlane`, for
-instance a surface with boundary, and let `V → M` be a `Cⁿ` real vector bundle with
-finite-dimensional model fibre `F`, for some `n ≥ 1`. The Sobolev space `W^{k,p}(V)` of
-`TauCeti.BorderedSobolevSection A p k` is built from a finite bundle atlas `A`: its elements are
-tuples of chartwise `W^{k,p}` components of sections, on the interiors in `ℂ` of the images of the
-charts of `A`. This file shows, for `1 ≤ p ≤ ∞` and every order `k ≤ n`, that a section with
-`W^{k,p}` components in the charts of `A` has `W^{k,p}` components in the charts of every other
-finite bundle atlas `B`, with bounds reaching the real axis
-(`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`). So sections transfer
-between any two finite bundle atlases
-(`TauCeti.BorderedSobolevSection.transfersTo_of_contMDiffVectorBundle`), and
-`TauCeti.BorderedSobolevSection.atlasEquiv` identifies their Sobolev spaces of sections, with
-equivalent norms (`TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`). A finite bundle
-atlas uses the preferred charts `chartAt (A.center i)`, so this is the independence of `W^{k,p}(V)`,
-up to equivalence of norms, of the choice of centres and chart domains among the preferred
-charts.
+Let $`M` be a $`C^n` manifold modelled on the closed upper half-plane
+{forward_lean (ns := TauCeti.BorderedSobolevSection)}`ClosedUpperHalfPlane`, for instance a surface
+with boundary, and let $`V \to M` be a $`C^n` real vector bundle with finite-dimensional model fibre
+$`F`, for some $`n \ge 1`. The Sobolev space $`W^{k,p}(V)` of
+{forward}`TauCeti.BorderedSobolevSection` for $`A`, $`p` and $`k` is built from a finite bundle
+atlas $`A`: its elements are tuples of chartwise $`W^{k,p}` components of sections, on the interiors
+in $`\mathbb{C}` of the images of the charts of $`A`. This file shows, for $`1 \le p \le \infty` and
+every order $`k \le n`, that a section with $`W^{k,p}` components in the charts of $`A` has
+$`W^{k,p}` components in the charts of every other finite bundle atlas $`B`, with bounds reaching
+the real axis ({forward}`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`). So
+sections transfer between any two finite bundle atlases
+({forward}`TauCeti.BorderedSobolevSection.transfersTo_of_contMDiffVectorBundle`), and
+{name}`TauCeti.BorderedSobolevSection.atlasEquiv` identifies their Sobolev spaces of sections, with
+equivalent norms ({name}`TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`). A finite
+bundle atlas uses the preferred charts $`\operatorname{chartAt}(\operatorname{center}_A(i))`, so
+this is the independence of $`W^{k,p}(V)`, up to equivalence of norms, of the choice of centres and
+chart domains among the preferred charts.
 
 ## The argument
 
-The chart expressions of the section in `A` lie in the half-disc classes
-`TauCeti.MemWkpLoc p (A.halfClosedImage i) k`, whose `Lᵖ` bounds reach the real axis
-(`TauCeti.BorderedSobolevSection.memWkpLoc_halfCoord`). Near a point of the image of chart `j`
-of `B`, read the section in a chart `i` of `A` whose domain contains the corresponding point of
-`M`. The change of chart from `j` to `i` is a map between relatively open subsets of the closed
-upper half-plane that is `Cⁿ` in both directions, so it preserves the half-disc classes
-(`TauCeti.MemWkpLoc.comp_partialEquiv_halfPlane`); the coordinate change of the bundle from `i` to
-`j` is a `Cⁿ` field of continuous linear maps up to the real axis, so applying it does too
-(`TauCeti.MemWkpLoc.contDiffOn_clm_apply_inter_setOf_im_nonneg`). So the chart expression in
-chart `j` lies in the half-disc class on the relatively open part of the target of the extended
+The chart expressions of the section in $`A` lie in the half-disc classes {name}`TauCeti.MemWkpLoc`
+for $`p` and $`k` on {name}`TauCeti.FiniteBundleAtlas.halfClosedImage` $`i` of $`A`, whose $`L^p`
+bounds reach the real axis ({name}`TauCeti.BorderedSobolevSection.memWkpLoc_halfCoord`). Near a
+point of the image of chart $`j` of $`B`, read the section in a chart $`i` of $`A` whose domain
+contains the corresponding point of $`M`. The change of chart from $`j` to $`i` is a map between
+relatively open subsets of the closed upper half-plane that is $`C^n` in both directions, so it
+preserves the half-disc classes ({name}`TauCeti.MemWkpLoc.comp_partialEquiv_halfPlane`); the
+coordinate change of the bundle from $`i` to $`j` is a $`C^n` field of continuous linear maps up to
+the real axis, so applying it does too
+({name}`TauCeti.MemWkpLoc.contDiffOn_clm_apply_inter_setOf_im_nonneg`). So the chart expression in
+chart $`j` lies in the half-disc class on the relatively open part of the target of the extended
 chart lying over the base set of the bundle chart
-(`TauCeti.FiniteBundleAtlas.memWkpLoc_halfCoord_extChartAt_target`). That set contains the
-closure of the interior `B.halfImage j` of the image of the chart, which is compact, so the chart
-expression is a `W^{k,p}` function on `B.halfImage j` (`TauCeti.MemWkpLoc.exists_wkp_upperHalf`).
+({forward}`TauCeti.FiniteBundleAtlas.memWkpLoc_halfCoord_extChartAt_target`). That set contains the
+closure of the interior {name}`TauCeti.FiniteBundleAtlas.halfImage` $`j` of $`B` of the image of
+the chart, which is compact, so the chart expression is a $`W^{k,p}` function on this interior
+({name}`TauCeti.MemWkpLoc.exists_wkp_upperHalf`).
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.memWkpLoc_halfCoord_extChartAt_target`: half-disc Sobolev regularity of
-  the chart expressions of a section in one finite bundle atlas gives it in every other, on the
-  whole chart targets over the bundle charts.
-* `TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`: a section with `W^{k,p}`
-  components in the charts of `A` has `W^{k,p}` components in the charts of `B`.
-* `TauCeti.BorderedSobolevSection.transfersTo_of_contMDiffVectorBundle`: the transfer property
-  `TauCeti.BorderedSobolevSection.TransfersTo` holds for any two finite bundle atlases.
+* {forward}`TauCeti.FiniteBundleAtlas.memWkpLoc_halfCoord_extChartAt_target`: half-disc Sobolev
+  regularity of the chart expressions of a section in one finite bundle atlas gives it in every
+  other, on the whole chart targets over the bundle charts.
+* {forward}`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`: a section with
+  $`W^{k,p}` components in the charts of $`A` has $`W^{k,p}` components in the charts of $`B`.
+* {forward}`TauCeti.BorderedSobolevSection.transfersTo_of_contMDiffVectorBundle`: the transfer
+  property {name}`TauCeti.BorderedSobolevSection.TransfersTo` holds for any two finite bundle
+  atlases.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 and Appendix C.1.
 -/
 
@@ -89,9 +96,9 @@ variable (A B : FiniteBundleAtlas ClosedUpperHalfPlane M F V)
 
 omit [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle n F V closedUpperHalfPlaneModel] in
-/-- The reading in chart `i` of `A` of a section in the half-disc class, composed with the change
-of chart from chart `j` of `B` to chart `i`, is in the local class on the points of the source of
-the change of chart that it maps into the image of chart `i`. -/
+/-- The reading in chart {lean}`i` of {lean}`A` of a section in the half-disc class, composed with
+the change of chart from chart {lean}`j` of {lean}`B` to chart {lean}`i`, is in the local class on
+the points of the source of the change of chart that it maps into the image of chart {lean}`i`. -/
 private theorem memWkpLoc_halfCoord_comp_extChartAt_trans (hn : 1 ≤ n) (hkn : k ≤ n)
     {s : ∀ x, V x} {i : Fin A.n} (hs : MemWkpLoc p (A.halfClosedImage i) k (A.halfCoord i s))
     (j : Fin B.n) :
@@ -124,11 +131,12 @@ private theorem memWkpLoc_halfCoord_comp_extChartAt_trans (hn : 1 ≤ n) (hkn : 
   exact (hs.congr_mono (fun _ _ ↦ rfl) (A.halfClosedImage_eq_inter i).ge
     |>.comp_partialEquiv_halfPlane hn hkn hΩ hΩ' hs' ht' he he' (A.halfOpen i).isOpen)
 
-/-- **Changes of half-plane chart preserve Sobolev regularity of sections.** If the chart
-expressions of a section `s` in the charts of a finite bundle atlas `A` lie in the half-disc
-classes `MemWkpLoc p (A.halfClosedImage i) k`, then for every other finite bundle atlas `B` the
-chart expression in chart `j` lies in the half-disc class on the part of the target of the extended
-chart lying over the base set of the bundle chart. -/
+/-- *Changes of half-plane chart preserve Sobolev regularity of sections.* If the chart expressions
+of a section {lean}`s` in the charts of a finite bundle atlas {lean}`A` lie in the half-disc classes
+{name}`TauCeti.MemWkpLoc` for {lean}`p` and {lean}`k` on
+{name}`TauCeti.FiniteBundleAtlas.halfClosedImage` $`i` of {lean}`A`, then for every other finite
+bundle atlas {lean}`B` the chart expression in chart {lean}`j` lies in the half-disc class on the
+part of the target of the extended chart lying over the base set of the bundle chart. -/
 theorem memWkpLoc_halfCoord_extChartAt_target (hn : 1 ≤ n) (hkn : k ≤ n) {s : ∀ x, V x}
     (hs : ∀ i, MemWkpLoc p (A.halfClosedImage i) k (A.halfCoord i s)) (j : Fin B.n) :
     MemWkpLoc p ((extChartAt closedUpperHalfPlaneModel (B.center j)).target ∩
@@ -186,10 +194,10 @@ namespace BorderedSobolevSection
 
 variable {A : FiniteBundleAtlas ClosedUpperHalfPlane M F V}
 
-/-- **Sobolev sections over a surface with boundary in every finite bundle atlas.** If the chart
-data of an element `w` of `W^{k,p}(V)` for the finite bundle atlas `A` are the readings of a
-section `s`, then for every other finite bundle atlas `B` some element of `W^{k,p}(V)` for `B` has
-chart data equal to the readings of `s` in the charts of `B`. -/
+/-- *Sobolev sections over a surface with boundary in every finite bundle atlas.* If the chart data
+of an element {lean}`w` of $`W^{k,p}(V)` for the finite bundle atlas {lean}`A` are the readings of a
+section {lean}`s`, then for every other finite bundle atlas {lean}`B` some element of $`W^{k,p}(V)`
+for {lean}`B` has chart data equal to the readings of {lean}`s` in the charts of {lean}`B`. -/
 theorem exists_chartValueL_ae_eq_halfCoord (hn : 1 ≤ n) (hkn : k ≤ n)
     (w : BorderedSobolevSection A p k) {s : ∀ x, V x}
     (hs : ∀ i, A.halfSectionChartData.chartValueL volume p k i w
@@ -218,15 +226,17 @@ theorem exists_chartValueL_ae_eq_halfCoord (hn : 1 ≤ n) (hkn : k ≤ n)
         ((B.halfSectionChartData_coord_ae_eq j s).fun_comp _).symm)⟩
   exact exists_chartValueL_ae_eq_halfCoord_of_forall_exists_wkp hcomp
 
-/-- **Transfer of Sobolev sections between atlases over a surface with boundary.** For a `Cⁿ`
-vector bundle over a `Cⁿ` manifold modelled on the closed upper half-plane, `n ≥ 1`, every order
-`k ≤ n` and `1 ≤ p ≤ ∞`, sections with `W^{k,p}` components in the charts of a finite bundle atlas
-`A` have `W^{k,p}` components in the charts of any finite bundle atlas `B`. So
-`TauCeti.BorderedSobolevSection.atlasEquiv` identifies the Sobolev spaces of sections of the two
-atlases, with equivalent norms (`TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`).
-Both atlases use preferred charts `chartAt (center i)`; they may differ in their centres and
+/-- *Transfer of Sobolev sections between atlases over a surface with boundary.* For a $`C^n` vector
+bundle over a $`C^n` manifold modelled on the closed upper half-plane, $`n \ge 1`, every order
+$`k \le n` and $`1 \le p \le \infty`, sections with $`W^{k,p}` components in the charts of a finite
+bundle atlas {lean}`A` have $`W^{k,p}` components in the charts of any finite bundle atlas
+{lean}`B`. So {name}`TauCeti.BorderedSobolevSection.atlasEquiv` identifies the Sobolev spaces of
+sections of the two atlases, with equivalent norms
+({name}`TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`). Both atlases use preferred
+charts $`\operatorname{chartAt}(\operatorname{center}(i))`; they may differ in their centres and
 chart domains. This is the counterpart of
-`TauCeti.SobolevSection.transfersTo_of_contMDiffVectorBundle` for bases with boundary. -/
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Transfer")}`TauCeti.SobolevSection.transfersTo_of_contMDiffVectorBundle`
+for bases with boundary. -/
 theorem transfersTo_of_contMDiffVectorBundle (hn : 1 ≤ n) (hkn : k ≤ n)
     (B : FiniteBundleAtlas ClosedUpperHalfPlane M F V) : TransfersTo A B p k :=
   transfersTo_iff.2 fun w _ hs ↦ exists_chartValueL_ae_eq_halfCoord hn hkn w hs B

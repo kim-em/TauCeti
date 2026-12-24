@@ -13,38 +13,41 @@ public import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongCurve.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of tangent fields along curves
 
 This file computes the derivative along a curve of the coordinate reading
-`TauCeti.Manifold.sectionCoord` of a tangent field in a fixed chart
-(`TauCeti.Manifold.derivWithin_sectionCoord_eq`). The proof differentiates the chart-change
-relation `TauCeti.Manifold.sectionCoord_coordChange`, proved for tangent fields along any map in
-`TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Tangent`: readings in the preferred
-tangent-bundle trivializations at two points differ by the tangent coordinate change between the
-two charts, wherever the curve lies in both base sets.
+{name}`TauCeti.Manifold.sectionCoord` of a tangent field in a fixed chart
+({forward}`TauCeti.Manifold.derivWithin_sectionCoord_eq`). The proof differentiates the chart-change
+relation {name}`TauCeti.Manifold.sectionCoord_coordChange`, proved for tangent fields along any map
+in {module}`TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Tangent`: readings in the
+preferred tangent-bundle trivializations at two points differ by the tangent coordinate change
+between the two charts, wherever the curve lies in both base sets.
 
 At a zero of a tangent field the derivative of its reading is intrinsic, and the differential of a
-`C¹` map carries it to the derivative of the reading of the transported field, read at the image
+$`C^1` map carries it to the derivative of the reading of the transported field, read at the image
 point.
 
-Transporting a tangent field along `γ` by the differential of a map `f` which is `C^n` at the base
-point, with `2 ≤ n`, gives a tangent field along `f ∘ γ`, and differentiability in local
-coordinates is preserved.
+Transporting a tangent field along $`\gamma` by the differential of a map $`f` which is $`C^n` at
+the base point, with $`2 \le n`, gives a tangent field along $`f \circ \gamma`, and
+differentiability in local coordinates is preserved.
 
 ## Main results
 
-* `TauCeti.Manifold.derivWithin_sectionCoord_eq`: the derivative along the curve of the chart
-  reading of a tangent field in a fixed chart, by the product rule for the coordinate change.
-* `ContMDiffAt.differentiableWithinAt_sectionCoord_mfderiv`: the differential of a map `C^n`
-  (`2 ≤ n`) at `γ t` preserves differentiability of tangent fields along curves in local
-  coordinates.
-* `ContMDiffAt.differentiableAt_sectionCoord_mfderiv`: the unrestricted form.
-* `ContMDiffAt.hasDerivWithinAt_sectionCoord_mfderiv_of_eq_zero`,
-  `ContMDiffAt.hasDerivAt_sectionCoord_mfderiv_of_eq_zero`: at a zero of the field, the derivative
-  of the reading of its transport by the differential of a `C¹` map is the differential applied to
-  the derivative of its own reading.
+* {forward}`TauCeti.Manifold.derivWithin_sectionCoord_eq`: the derivative along the curve of the
+  chart reading of a tangent field in a fixed chart, by the product rule for the coordinate change.
+* {forward}`ContMDiffAt.differentiableWithinAt_sectionCoord_mfderiv`: the differential of a map
+  $`C^n` ($`2 \le n`) at $`\gamma t` preserves differentiability of tangent fields along curves in
+  local coordinates.
+* {forward}`ContMDiffAt.differentiableAt_sectionCoord_mfderiv`: the unrestricted form.
+* {forward}`ContMDiffAt.hasDerivWithinAt_sectionCoord_mfderiv_of_eq_zero`,
+  {forward}`ContMDiffAt.hasDerivAt_sectionCoord_mfderiv_of_eq_zero`: at a zero of the field, the
+  derivative of the reading of its transport by the differential of a $`C^1` map is the differential
+  applied to the derivative of its own reading.
 -/
 
 public section
@@ -68,10 +71,11 @@ section CoordChangeDeriv
 
 variable [IsManifold I 2 M]
 
-/-- The derivative along the curve of the reading of `V` in the chart at `x`, where the base set
-of the trivialization at `x` contains `γ t`: the product rule for the reading in the chart at `γ t`
-and the tangent coordinate change, whose inhomogeneous term is the derivative of the coordinate
-change applied to the fixed vector `V t` in the chart at `γ t`. -/
+/-- The derivative along the curve of the reading of {lean}`V` in the chart at {lean}`x`, where the
+base set of the trivialization at {lean}`x` contains {lean}`γ t`: the product rule for the reading
+in the chart at {lean}`γ t` and the tangent coordinate change, whose inhomogeneous term is the
+derivative of the coordinate change applied to the fixed vector {lean}`V t` in the chart at
+{lean}`γ t`. -/
 theorem derivWithin_sectionCoord_eq {x : M} {s : Set 𝕜} {t : 𝕜}
     (hx : γ t ∈ (trivializationAt E (TangentSpace I) x).baseSet) (hu : UniqueDiffWithinAt 𝕜 s t)
     (hγ : MDifferentiableWithinAt 𝓘(𝕜, 𝕜) I γ s t)
@@ -112,9 +116,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 variable {γ V}
 
-/-- The differential of a map which is `C^n` at `γ t`, with `2 ≤ n`, carries a tangent field
-along `γ` that is differentiable in local coordinates to a tangent field along `f ∘ γ` that is
-differentiable in local coordinates. -/
+/-- The differential of a map which is $`C^n` at {lean}`γ t`, with $`2 \le n`, carries a tangent
+field along {lean}`γ` that is differentiable in local coordinates to a tangent field along
+$`f \circ \gamma` that is differentiable in local coordinates. -/
 theorem _root_.ContMDiffAt.differentiableWithinAt_sectionCoord_mfderiv {s : Set 𝕜} {t : 𝕜}
     (hf : ContMDiffAt I J n f (γ t)) (hn : 2 ≤ n)
     (hγ : MDifferentiableWithinAt 𝓘(𝕜, 𝕜) I γ s t)
@@ -143,7 +147,7 @@ theorem _root_.ContMDiffAt.differentiableWithinAt_sectionCoord_mfderiv {s : Set 
     (fun r ↦ mfderiv I J f (γ r) (V r)) (hf.mdifferentiableWithinAt_totalSpace_mfderiv hn htotal)
     (FiberBundle.mem_baseSet_trivializationAt F (TangentSpace J) (f (γ t)))
 
-/-- The unrestricted form of `ContMDiffAt.differentiableWithinAt_sectionCoord_mfderiv`. -/
+/-- The unrestricted form of {name}`ContMDiffAt.differentiableWithinAt_sectionCoord_mfderiv`. -/
 theorem _root_.ContMDiffAt.differentiableAt_sectionCoord_mfderiv {t : 𝕜}
     (hf : ContMDiffAt I J n f (γ t)) (hn : 2 ≤ n)
     (hγ : MDifferentiableAt 𝓘(𝕜, 𝕜) I γ t)
@@ -154,14 +158,15 @@ theorem _root_.ContMDiffAt.differentiableAt_sectionCoord_mfderiv {t : 𝕜}
   exact hf.differentiableWithinAt_sectionCoord_mfderiv hn hγ.mdifferentiableWithinAt
     hV.differentiableWithinAt
 
-/-- **The differential of a map applied to a tangent field at its zero.** Let `f` be `C^n` at
-`γ t`, with `1 ≤ n`, and let `V` be a tangent field along a curve `γ` continuous within `s` at `t`,
-vanishing at `t`, whose reading in the trivialization at `γ t` has derivative `w` within `s` at
-`t`. Then the reading of the field `df (V)` along `f ∘ γ` in the trivialization at `f (γ t)` has
-derivative `df_{γ t} w` within `s` at `t`: since `V t = 0`, the variation of the differentials
-`df_{γ r}` between the two trivializations does not contribute, so only continuity of `df` is
-needed. This is the manifold-target counterpart of
-`TauCeti.Manifold.hasDerivWithinAt_clm_apply_of_eq_zero`, from which it follows. -/
+/-- *The differential of a map applied to a tangent field at its zero.* Let {lean}`f` be $`C^n` at
+{lean}`γ t`, with $`1 \le n`, and let {lean}`V` be a tangent field along a curve {lean}`γ`
+continuous within {lean}`s` at {lean}`t`, vanishing at {lean}`t`, whose reading in the
+trivialization at {lean}`γ t` has derivative {lean}`w` within {lean}`s` at {lean}`t`. Then the
+reading of the field $`\operatorname{df}(V)` along $`f \circ \gamma` in the trivialization at
+{lean}`f (γ t)` has derivative $`df_{\gamma t} w` within {lean}`s` at {lean}`t`: since
+{lean}`V t = 0`, the variation of the differentials $`df_{\gamma r}` between the two trivializations
+does not contribute, so only continuity of $`df` is needed. This is the manifold-target counterpart
+of {name}`TauCeti.Manifold.hasDerivWithinAt_clm_apply_of_eq_zero`, from which it follows. -/
 theorem _root_.ContMDiffAt.hasDerivWithinAt_sectionCoord_mfderiv_of_eq_zero {s : Set 𝕜} {t : 𝕜}
     {w : E} (hf : ContMDiffAt I J n f (γ t)) (hn : 1 ≤ n) (hγ : ContinuousWithinAt γ s t)
     (hV : HasDerivWithinAt (sectionCoord 𝕜 (F := E) γ V (γ t)) w s t) (hzero : V t = 0) :
@@ -186,7 +191,8 @@ theorem _root_.ContMDiffAt.hasDerivWithinAt_sectionCoord_mfderiv_of_eq_zero {s :
   exact (ContinuousLinearMap.comp_apply _ _ _).trans
     (continuousLinearMapAt_trivializationAt_self _ _)
 
-/-- The unrestricted form of `ContMDiffAt.hasDerivWithinAt_sectionCoord_mfderiv_of_eq_zero`. -/
+/-- The unrestricted form of {name}`ContMDiffAt.hasDerivWithinAt_sectionCoord_mfderiv_of_eq_zero`.
+-/
 theorem _root_.ContMDiffAt.hasDerivAt_sectionCoord_mfderiv_of_eq_zero {t : 𝕜} {w : E}
     (hf : ContMDiffAt I J n f (γ t)) (hn : 1 ≤ n) (hγ : ContinuousAt γ t)
     (hV : HasDerivAt (sectionCoord 𝕜 (F := E) γ V (γ t)) w t) (hzero : V t = 0) :

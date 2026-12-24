@@ -12,44 +12,53 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Pairing
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's formula for Sobolev sections
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V`, realized as the
-bounded operator `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL`), and let `ν` be a positive continuous density
-measure on `M`.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V`, realized as the
+bounded operator $`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`), and let $`\nu` be a positive continuous
+density measure on $`M`.
 
-* *Green's formula extends to Sobolev sections.* If continuous covector fields `L` on `V`-valued
-  one-forms and `L'` on `V` satisfy `∫ L (D σ) dν = ∫ L' σ dν` for every smooth section `σ`, then
-  the same identity holds for the realization on every `w ∈ W^{1,p}`, `1 ≤ p < ∞`
-  (`TauCeti.IsRealCauchyRiemannOperator.integralL_sobolevL`). Both sides are continuous linear
-  functionals of `w` (`TauCeti.SobolevSection.integralL`), and smooth sections are dense.
-* *Green's formula.* For compatible metrics, a smooth metric connection, the Riemannian volume and a
-  smooth `(0,1)`-form `η`, `∫ ⟪η, D w⟫ dV = ∫ ⟪D* η, w⟫ dV` for every `w ∈ W^{1,p}`, where the
-  left side is the `L²` pairing of `(0,1)`-forms (`TauCeti.zeroOneHilbertSchmidtL`)
-  (`TauCeti.IsRealCauchyRiemannOperator.zeroOneHilbertSchmidtL_sobolevL`), extending Green's
-  formula for smooth sections
-  (`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint_of_compactSpace`). Hence
-  every `(0,1)`-form in the range of `D` is `L²`-orthogonal to every smooth `η` with `D* η = 0`
-  (`TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_le_ker_zeroOneHilbertSchmidtL`): one
+* _Green's formula extends to Sobolev sections._ If continuous covector fields $`L` on $`V`-valued
+  one-forms and $`L'` on $`V` satisfy $`\int L(D\sigma)\, d\nu = \int L'(\sigma)\, d\nu` for every
+  smooth section $`\sigma`, then the same identity holds for the realization on every
+  $`w \in W^{1,p}`, $`1 \le p < \infty`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.integralL_sobolevL`). Both sides are continuous
+  linear functionals of $`w` ({name}`TauCeti.SobolevSection.integralL`), and smooth sections are
+  dense.
+* _Green's formula._ For compatible metrics, a smooth metric connection, the Riemannian volume and a
+  smooth $`(0,1)`-form $`\eta`,
+  $`\int \langle \eta, D w \rangle\, dV = \int \langle D^* \eta, w \rangle\, dV` for every
+  $`w \in W^{1,p}`, where the left side is the $`L^2` pairing of $`(0,1)`-forms
+  ({name}`TauCeti.zeroOneHilbertSchmidtL`)
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.zeroOneHilbertSchmidtL_sobolevL`), extending
+  Green's formula for smooth sections
+  ({name}`TauCeti.IsRealCauchyRiemannOperator.integral_inner_formalAdjoint_of_compactSpace`). Hence
+  every $`(0,1)`-form in the range of $`D` is $`L^2`-orthogonal to every smooth $`\eta` with
+  $`D^* \eta = 0`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_le_ker_zeroOneHilbertSchmidtL`): one
   inclusion of McDuff–Salamon's duality (C.1.3).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.integralL_sobolevL`: Green's formula for Sobolev sections,
-  for any continuous covector fields satisfying it on smooth sections.
-* `TauCeti.IsRealCauchyRiemannOperator.zeroOneHilbertSchmidtL_sobolevL`: Green's formula
-  `∫ ⟪η, D w⟫ dV = ∫ ⟪D* η, w⟫ dV` for `w ∈ W^{1,p}`.
-* `TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_le_ker_zeroOneHilbertSchmidtL`: the range of
-  `D` is `L²`-orthogonal to the smooth `(0,1)`-forms `η` with `D* η = 0`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.integralL_sobolevL`: Green's formula for Sobolev
+  sections, for any continuous covector fields satisfying it on smooth sections.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.zeroOneHilbertSchmidtL_sobolevL`: Green's formula
+  $`\int \langle \eta, D w \rangle\, dV = \int \langle D^* \eta, w \rangle\, dV` for
+  $`w \in W^{1,p}`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.range_sobolevL_le_ker_zeroOneHilbertSchmidtL`: the
+  range of $`D` is $`L^2`-orthogonal to the smooth $`(0,1)`-forms $`\eta` with $`D^* \eta = 0`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, Lemma C.1.9 and the duality (C.1.3).
 -/
 
@@ -88,10 +97,11 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 
 namespace IsRealCauchyRiemannOperator
 
-/-- **Green's formula for Sobolev sections.** Let `L` be a continuous covector field on `V`-valued
-one-forms and `L'` one on `V`, with `∫ L x (D σ x) dν = ∫ L' x (σ x) dν` for every smooth section
-`σ`. Then for every `w ∈ W^{1,p}(M, V)`, `1 ≤ p < ∞`, the integral of `L` against the realization
-`D w` is the integral of `L'` against `w`. -/
+/-- *Green's formula for Sobolev sections.* Let {lean}`L` be a continuous covector field on
+{lean}`V`-valued one-forms and {lean}`L'` one on {lean}`V`, with
+$`\int L(x)(D\sigma(x))\, d\nu = \int L'(x)(\sigma(x))\, d\nu` for every smooth section $`\sigma`.
+Then for every $`w \in W^{1,p}(M, V)`, $`1 \le p < \infty`, the integral of {lean}`L` against the
+realization $`D w` is the integral of {lean}`L'` against {lean}`w`. -/
 theorem integralL_sobolevL (hp_top : p ≠ ⊤) (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)
     {L : ∀ x, (TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x) →L[ℝ] ℝ}
     (hL : ∀ x₀ : M, ContinuousOn (fun x ↦ L x ∘L
@@ -163,12 +173,13 @@ local instance instIsContinuousRiemannianBundleTangentCauchyRiemannPairing :
 
 namespace IsRealCauchyRiemannOperator
 
-/-- **Green's formula for Sobolev sections** (McDuff–Salamon, Lemma C.1.9, on a closed surface).
-For compatible metrics, a smooth metric connection, the Riemannian volume `dV` and a smooth
-`(0,1)`-form `η`, `∫ ⟪η, D w⟫ dV = ∫ ⟪D* η, w⟫ dV` for every `w ∈ W^{1,p}(M, V)`, `1 ≤ p < ∞`.
-The left side is the `L²` pairing of `(0,1)`-forms (`TauCeti.zeroOneHilbertSchmidtL`) and the
-right side the integral of the covector field `⟪D* η, ·⟫` against `w`
-(`TauCeti.SobolevSection.integralL`). -/
+/-- *Green's formula for Sobolev sections* (McDuff–Salamon, Lemma C.1.9, on a closed surface). For
+compatible metrics, a smooth metric connection, the Riemannian volume $`dV` and a smooth
+$`(0,1)`-form {lean}`η`,
+$`\int \langle \eta, D w \rangle\, dV = \int \langle D^* \eta, w \rangle\, dV` for every
+$`w \in W^{1,p}(M, V)`, $`1 \le p < \infty`. The left side is the $`L^2` pairing of $`(0,1)`-forms
+({name}`TauCeti.zeroOneHilbertSchmidtL`) and the right side the integral of the covector field
+$`\langle D^* \eta, \cdot \rangle` against {lean}`w` ({name}`TauCeti.SobolevSection.integralL`). -/
 theorem zeroOneHilbertSchmidtL_sobolevL (hp_top : p ≠ ⊤) (hcov : cov.IsMetricCompatible)
     (hJ : ∀ x (u v : TangentSpace 𝓘(ℝ, ℂ) x),
       ⟪ofComplexManifold ℂ M x u, ofComplexManifold ℂ M x v⟫ = ⟪u, v⟫)
@@ -192,10 +203,11 @@ theorem zeroOneHilbertSchmidtL_sobolevL (hp_top : p ≠ ⊤) (hcov : cov.IsMetri
   exact (hD.integral_inner_formalAdjoint_of_compactSpace cov hcov hDs hJ hV hη hη01
     σ.contMDiff).symm
 
-/-- **The range of `D` is orthogonal to the kernel of `D*`.** For compatible metrics, a smooth
-metric connection and the Riemannian volume, every `(0,1)`-form in the range of the realization
-`D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`, `1 ≤ p < ∞`, is `L²`-orthogonal to every smooth
-`(0,1)`-form `η` with `D* η = 0`. This is one inclusion of McDuff–Salamon's duality (C.1.3). -/
+/-- *The range of {lean}`D` is orthogonal to the kernel of $`D^*`.* For compatible metrics, a smooth
+metric connection and the Riemannian volume, every $`(0,1)`-form in the range of the realization
+$`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`, $`1 \le p < \infty`, is $`L^2`-orthogonal
+to every smooth $`(0,1)`-form {lean}`η` with $`D^* \eta = 0`. This is one inclusion of
+McDuff–Salamon's duality (C.1.3). -/
 theorem range_sobolevL_le_ker_zeroOneHilbertSchmidtL (hp_top : p ≠ ⊤)
     (hcov : cov.IsMetricCompatible)
     (hJ : ∀ x (u v : TangentSpace 𝓘(ℝ, ℂ) x),

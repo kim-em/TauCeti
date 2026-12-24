@@ -9,10 +9,12 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Trivialization
 
+set_option doc.verso true
+
 /-!
 # Tangent coordinates on a disjoint union
 
-Between charts centred in the same summand of `M ⊕ M'`, the tangent coordinate change is
+Between charts centred in the same summand of $`M \oplus M'`, the tangent coordinate change is
 that of the summand. The inverse tangent-bundle trivializations agree there as well, including
 at points outside the chart source, where both inverse trivializations vanish.
 -/
@@ -32,8 +34,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [IsManifold I 1 M] [IsManifold I 1 M']
 
 -- Simplify the summand before `tangentBundleCore_coordChange` expands the coordinates.
-/-- The tangent coordinate changes of a disjoint union `M ⊕ M'` between charts at points of `M`
-are those of `M`. -/
+/-- The tangent coordinate changes of a disjoint union $`M \oplus M'` between charts at points of
+{lean}`M` are those of {lean}`M`. -/
 @[simp↓]
 theorem tangentCoordChange_sumInl (x y z : M) :
     tangentCoordChange I (Sum.inl x : M ⊕ M') (Sum.inl y) (Sum.inl z) =
@@ -41,8 +43,8 @@ theorem tangentCoordChange_sumInl (x y z : M) :
   simp only [tangentCoordChange_def, Function.comp_def, extChartAt_symm_sumInl,
     extChartAt_inl_apply]
 
-/-- The tangent coordinate changes of a disjoint union `M ⊕ M'` between charts at points of `M'`
-are those of `M'`. -/
+/-- The tangent coordinate changes of a disjoint union $`M \oplus M'` between charts at points of
+{lean}`M'` are those of {lean}`M'`. -/
 @[simp↓]
 theorem tangentCoordChange_sumInr (x y z : M') :
     tangentCoordChange I (Sum.inr x : M ⊕ M') (Sum.inr y) (Sum.inr z) =
@@ -50,9 +52,9 @@ theorem tangentCoordChange_sumInr (x y z : M') :
   simp only [tangentCoordChange_def, Function.comp_def, extChartAt_symm_sumInr,
     extChartAt_inr_apply]
 
-/-- The inverse of the canonical tangent-bundle trivialization of `M ⊕ M'` at a point `x` of `M`
-is the inverse trivialization of `M` at `x`. Both sides vanish outside the domain of the chart
-at `x`. -/
+/-- The inverse of the canonical tangent-bundle trivialization of $`M \oplus M'` at a point
+{lean}`x` of {lean}`M` is the inverse trivialization of {lean}`M` at {lean}`x`. Both sides vanish
+outside the domain of the chart at {lean}`x`. -/
 @[simp]
 theorem symmL_trivializationAt_sumInl {x z : M} :
     (trivializationAt E (TangentSpace I : M ⊕ M' → Type _) (Sum.inl x)).symmL 𝕜 (Sum.inl z) =
@@ -62,9 +64,9 @@ theorem symmL_trivializationAt_sumInl {x z : M} :
   congr 1
   simp [ChartedSpace.sum_chartAt_inl]
 
-/-- The inverse of the canonical tangent-bundle trivialization of `M ⊕ M'` at a point `y` of `M'`
-is the inverse trivialization of `M'` at `y`. Both sides vanish outside the domain of the chart
-at `y`. -/
+/-- The inverse of the canonical tangent-bundle trivialization of $`M \oplus M'` at a point
+{lean}`y` of {lean}`M'` is the inverse trivialization of {lean}`M'` at {lean}`y`. Both sides vanish
+outside the domain of the chart at {lean}`y`. -/
 @[simp]
 theorem symmL_trivializationAt_sumInr {y z : M'} :
     (trivializationAt E (TangentSpace I : M ⊕ M' → Type _) (Sum.inr y)).symmL 𝕜 (Sum.inr z) =

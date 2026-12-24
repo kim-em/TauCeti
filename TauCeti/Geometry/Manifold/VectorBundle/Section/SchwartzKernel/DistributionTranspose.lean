@@ -7,67 +7,79 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.DensityTranspose
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.KernelOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transpose of a Schwartz kernel on vector bundles
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models, with density lines `|Λ|_M` and `|Λ|_N`, and let `V → M` and `W → N` be finite-rank smooth
-real vector bundles. A distributional section `K` of `V ⊠ Hom(W, |Λ|_N)` over `M × N`
-(`TauCeti.DensityBundle.KernelCoeff`) is the Schwartz kernel of the operator
-`A_K = TauCeti.BundleDistribution.sectionKernelOperator K` from the tests of `W` to the
-distributional sections of `V`, `⟨A_K s, φ⟩ = K (φ ⊗ s)`.
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models, with density lines $`|\Lambda|_M` and $`|\Lambda|_N`, and let $`V \to M`
+and $`W \to N` be finite-rank smooth real vector bundles. A distributional section $`K` of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N`
+({name}`TauCeti.DensityBundle.KernelCoeff`) is the Schwartz kernel of the operator
+$`A_K` = {name}`TauCeti.BundleDistribution.sectionKernelOperator` $`K` from the tests of $`W` to the
+distributional sections of $`V`, $`\langle A_K s, \varphi\rangle = K (\varphi \otimes s)`.
 
-The **transpose** of `A_K` goes the other way, from the tests of the dual densities
-`Hom(V, |Λ|_M)` to the distributional sections of `Hom(W, |Λ|_N)`: it sends a dual-density test
-`φ` of `V` to the distributional section `s ↦ ⟨A_K s, φ⟩`. Here a test `s` of `W` is read as a
-test of `Hom(Hom(W, |Λ|_N), |Λ|_N)`, the dual densities of `Hom(W, |Λ|_N)`, through fibrewise
-evaluation (`TauCeti.DualDensityTest.doubleDualEquiv`). By the Schwartz kernel theorem the
-transpose has a kernel, the **transposed kernel** `Kᵗ`
-(`TauCeti.BundleDistribution.transposeKernel`), a distributional section of
-`Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` over `N × M`. It is characterized by
+The *transpose* of $`A_K` goes the other way, from the tests of the dual densities
+$`\operatorname{Hom}(V, |\Lambda|_M)` to the distributional sections of
+$`\operatorname{Hom}(W, |\Lambda|_N)`: it sends a dual-density test $`\varphi` of $`V` to the
+distributional section $`s \mapsto \langle A_K s, \varphi\rangle`. Here a test $`s` of $`W` is read
+as a test of $`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N)`, the dual
+densities of $`\operatorname{Hom}(W, |\Lambda|_N)`, through fibrewise evaluation
+({name}`TauCeti.DualDensityTest.doubleDualEquiv`). By the Schwartz kernel theorem the transpose has
+a kernel, the *transposed kernel* $`K^t` ({forward}`TauCeti.BundleDistribution.transposeKernel`), a
+distributional section of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+over $`N \times M`. It is characterized by
 
-`Kᵗ (ψ ⊗ φ) = K (φ ⊗ ψ)`,
+$`K^t (\psi \otimes \varphi) = K (\varphi \otimes \psi)`,
 
-for a dual-density test `ψ` of `Hom(W, |Λ|_N)`, read on the right as a test of `W`
-(`TauCeti.BundleDistribution.transposeKernel_dualDensityProd`,
-`TauCeti.BundleDistribution.eq_transposeKernel_iff`). So transposing an operator swaps the two
-variables of its kernel, and exchanges the coefficient bundles `V` and `Hom(W, |Λ|_N)` for
-`Hom(W, |Λ|_N)` and `Hom(V, |Λ|_M)`: each factor is replaced by its density dual, which is what
-pairs with it. In operator form, `⟨A_{Kᵗ} φ, s⟩ = ⟨A_K s, φ⟩`
-(`TauCeti.BundleDistribution.sectionKernelOperator_transposeKernel_apply_doubleDualEquiv_symm`).
+for a dual-density test $`\psi` of $`\operatorname{Hom}(W, |\Lambda|_N)`, read on the right as a
+test of $`W` ({forward}`TauCeti.BundleDistribution.transposeKernel_dualDensityProd`,
+{forward}`TauCeti.BundleDistribution.eq_transposeKernel_iff`). So transposing an operator swaps the
+two variables of its kernel, and exchanges the coefficient bundles $`V` and
+$`\operatorname{Hom}(W, |\Lambda|_N)` for $`\operatorname{Hom}(W, |\Lambda|_N)` and
+$`\operatorname{Hom}(V, |\Lambda|_M)`: each factor is replaced by its density dual, which is what
+pairs with it. In operator form,
+$`\langle A_{K^t} \varphi, s\rangle = \langle A_K s, \varphi\rangle`
+({forward}`TauCeti.BundleDistribution.sectionKernelOperator_transposeKernel_apply_doubleDualEquiv_symm`).
 Transposition is linear and injective.
 
 Two comparisons connect the transposed kernel with the existing ones.
 
-* **Kernels of operators between tests.** If `A : Γ_c(W) → Γ_c(V)` has a density transpose
-  `B : Γ_c(Hom(V, |Λ|_M)) → Γ_c(Hom(W, |Λ|_N))`, `∫ (B φ)(t) = ∫ φ (A t)`
-  (`ContinuousLinearMap.IsDensityTranspose`), then the kernel of `B` as a distributional section
-  is the transposed kernel of that of `A`
-  (`ContinuousLinearMap.IsDensityTranspose.sectionSchwartzKernelDistribution_eq_transposeKernel`).
-* **Kernels as functionals on tests of external tensor products.** Read on the tests of
-  `Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)`
-  (`TauCeti.BundleTest.dualDensityExternalTensorEquiv`), the transposed kernel is the transposed
-  kernel `TauCeti.BundleTest.transposeKernel` of `K` read on the tests of `Hom(V, |Λ|_M) ⊠ W`,
-  after evaluation `W ≅ Hom(Hom(W, |Λ|_N), |Λ|_N)` on the first factor
-  (`TauCeti.BundleTest.doubleDualExternalTensorEquiv`)
-  (`TauCeti.BundleDistribution.transposeKernel_apply_dualDensityExternalTensorEquiv`). This
+* *Kernels of operators between tests.* If $`A : \Gamma_c(W) \to \Gamma_c(V)` has a density
+  transpose
+  $`B : \Gamma_c(\operatorname{Hom}(V, |\Lambda|_M)) \to \Gamma_c(\operatorname{Hom}(W, |\Lambda|_N))`,
+  $`\int (B \varphi)(t) = \int \varphi(A(t))` ({name}`ContinuousLinearMap.IsDensityTranspose`), then
+  the kernel of $`B` as a distributional section is the transposed kernel of that of $`A`
+  ({forward}`ContinuousLinearMap.IsDensityTranspose.sectionSchwartzKernelDistribution_eq_transposeKernel`).
+* *Kernels as functionals on tests of external tensor products.* Read on the tests of
+  $`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N) \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`
+  ({name}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`), the transposed kernel is the
+  transposed kernel {name}`TauCeti.BundleTest.transposeKernel` of $`K` read on the tests of
+  $`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W`, after evaluation
+  $`W \cong \operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N)` on the first factor
+  ({name}`TauCeti.BundleTest.doubleDualExternalTensorEquiv`)
+  ({forward}`TauCeti.BundleDistribution.transposeKernel_apply_dualDensityExternalTensorEquiv`). This
   relates the transposed kernel to the test-level transposition, whose support is the swap of the
-  support of the kernel (`TauCeti.BundleTest.dsupport_transposeKernel`).
+  support of the kernel ({name}`TauCeti.BundleTest.dsupport_transposeKernel`).
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.transposeKernel`: the transposed kernel `Kᵗ`.
-* `TauCeti.BundleDistribution.transposeKernel_dualDensityProd`,
-  `TauCeti.BundleDistribution.eq_transposeKernel_iff`: `Kᵗ (ψ ⊗ φ) = K (φ ⊗ ψ)` characterizes it.
-* `TauCeti.BundleDistribution.sectionKernelOperator_transposeKernel_apply`: its operator is the
-  transpose of the operator of `K`.
-* `ContinuousLinearMap.IsDensityTranspose.sectionSchwartzKernelDistribution_eq_transposeKernel`:
+* {forward}`TauCeti.BundleDistribution.transposeKernel`: the transposed kernel $`K^t`.
+* {forward}`TauCeti.BundleDistribution.transposeKernel_dualDensityProd`,
+  {forward}`TauCeti.BundleDistribution.eq_transposeKernel_iff`:
+  $`K^t (\psi \otimes \varphi) = K (\varphi \otimes \psi)` characterizes it.
+* {forward}`TauCeti.BundleDistribution.sectionKernelOperator_transposeKernel_apply`: its operator is
+  the transpose of the operator of $`K`.
+* {forward}`ContinuousLinearMap.IsDensityTranspose.sectionSchwartzKernelDistribution_eq_transposeKernel`:
   the kernel of a density transpose is the transposed kernel.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §5.2 (the kernel of the transpose) and §6.3 (kernels of operators between
   sections of vector bundles, with values in densities).
 -/
@@ -105,9 +117,10 @@ namespace TauCeti.BundleDistribution
 
 open BundleTest
 
-/-- The transpose of the operator with kernel `K`: it sends a dual-density test `φ` of `V` to the
-distributional section `ψ ↦ K (φ ⊗ ψ)` of `Hom(W, |Λ|_N)`, where the dual-density test `ψ` of
-`Hom(W, |Λ|_N)` is read as a test of `W`. -/
+/-- The transpose of the operator with kernel {lean}`K`: it sends a dual-density test $`\varphi` of
+{lean}`V` to the distributional section $`\psi \mapsto K (\varphi \otimes \psi)` of
+$`\operatorname{Hom}(W, |\Lambda|_N)`, where the dual-density test $`\psi` of
+$`\operatorname{Hom}(W, |\Lambda|_N)` is read as a test of {lean}`W`. -/
 private def transposeOperator
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)) :
     DualDensityTest I M F V →ₗ[ℝ] BundleDistribution J N (G →L[ℝ] ℝ) Wᵈ where
@@ -135,18 +148,21 @@ private theorem continuous_transposeOperator_apply
 variable [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [J.Boundaryless]
   [SigmaCompactSpace N] [T2Space N]
 
-/-- The **transposed kernel** `Kᵗ` of a distributional section `K` of `V ⊠ Hom(W, |Λ|_N)` over
-`M × N`: the distributional section of `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` over `N × M`
-with `Kᵗ (ψ ⊗ φ) = K (φ ⊗ ψ)` (`TauCeti.BundleDistribution.transposeKernel_dualDensityProd`),
-where the dual-density test `ψ` of `Hom(W, |Λ|_N)` is read on the right as a test of `W`
-(`TauCeti.DualDensityTest.doubleDualEquiv`). It is the Schwartz kernel of the transpose
-`φ ↦ (s ↦ ⟨A_K s, φ⟩)` of the operator `A_K` with kernel `K`
-(`TauCeti.BundleDistribution.sectionKernelOperator_transposeKernel_apply`).
+/-- The *transposed kernel* $`K^t` of a distributional section {lean}`K` of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N`: the distributional section of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+over $`N \times M` with $`K^t (\psi \otimes \varphi) = K (\varphi \otimes \psi)`
+({forward}`TauCeti.BundleDistribution.transposeKernel_dualDensityProd`), where the dual-density test
+$`\psi` of $`\operatorname{Hom}(W, |\Lambda|_N)` is read on the right as a test of {lean}`W`
+({name}`TauCeti.DualDensityTest.doubleDualEquiv`). It is the Schwartz kernel of the transpose
+$`\varphi \mapsto (s \mapsto \langle A_K s, \varphi\rangle)` of the operator $`A_K` with kernel
+{lean}`K` ({forward}`TauCeti.BundleDistribution.sectionKernelOperator_transposeKernel_apply`).
 
 Its type is left to elaboration, from the Schwartz kernel theorem
-`LinearMap.existsUnique_sectionKernelOperator_eq`: instance search does not find the bundle
-structure of the dual densities of `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` from a written
-type, which that theorem supplies. -/
+{name}`LinearMap.existsUnique_sectionKernelOperator_eq`: instance search does not find the bundle
+structure of the dual densities of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+from a written type, which that theorem supplies. -/
 def transposeKernel (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)) :=
   ((transposeOperator K).existsUnique_sectionKernelOperator_eq
     (continuous_transposeOperator_apply K)).exists.choose
@@ -157,8 +173,9 @@ private theorem sectionKernelOperator_transposeKernel
   ((transposeOperator K).existsUnique_sectionKernelOperator_eq
     (continuous_transposeOperator_apply K)).exists.choose_spec
 
-/-- The transposed kernel on products: `Kᵗ (ψ ⊗ φ) = K (φ ⊗ ψ)`, with the dual-density test `ψ`
-of `Hom(W, |Λ|_N)` read on the right as a test of `W`. -/
+/-- The transposed kernel on products: $`K^t (\psi \otimes \varphi) = K (\varphi \otimes \psi)`,
+with the dual-density test {lean}`ψ` of $`\operatorname{Hom}(W, |\Lambda|_N)` read on the right as a
+test of {lean}`W`. -/
 @[simp]
 theorem transposeKernel_dualDensityProd
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W))
@@ -168,8 +185,10 @@ theorem transposeKernel_dualDensityProd
   rw [← sectionKernelOperator_apply, sectionKernelOperator_transposeKernel,
     transposeOperator_apply]
 
-/-- A distributional section of `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` is the transposed
-kernel of `K` exactly when it takes the value `K (φ ⊗ ψ)` on every product `ψ ⊗ φ`. -/
+/-- A distributional section of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+is the transposed kernel of {lean}`K` exactly when it takes the value $`K (\varphi \otimes \psi)` on
+every product $`\psi \otimes \varphi`. -/
 theorem eq_transposeKernel_iff
     {K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} {K'} :
     K' = transposeKernel K ↔ ∀ (ψ : DualDensityTest J N (G →L[ℝ] ℝ) Wᵈ)
@@ -180,9 +199,10 @@ theorem eq_transposeKernel_iff
   intro ψ φ
   rw [h, transposeOperator_apply]
 
-/-- **The operator with the transposed kernel is the transpose.** It pairs a dual-density test
-`φ` of `V` with a dual-density test `ψ` of `Hom(W, |Λ|_N)` as the operator with kernel `K` pairs
-`ψ`, read as a test of `W`, with `φ`. -/
+/-- *The operator with the transposed kernel is the transpose.* It pairs a dual-density test
+{lean}`φ` of {lean}`V` with a dual-density test {lean}`ψ` of $`\operatorname{Hom}(W, |\Lambda|_N)`
+as the operator with kernel {lean}`K` pairs {lean}`ψ`, read as a test of {lean}`W`, with {lean}`φ`.
+-/
 theorem sectionKernelOperator_transposeKernel_apply
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W))
     (φ : DualDensityTest I M F V) (ψ : DualDensityTest J N (G →L[ℝ] ℝ) Wᵈ) :
@@ -190,8 +210,9 @@ theorem sectionKernelOperator_transposeKernel_apply
       sectionKernelOperator K (DualDensityTest.doubleDualEquiv ψ) φ := by
   rw [sectionKernelOperator_transposeKernel, transposeOperator_apply, sectionKernelOperator_apply]
 
-/-- The transpose in terms of the tests of `W`: `⟨A_{Kᵗ} φ, s⟩ = ⟨A_K s, φ⟩`, where the test `s`
-of `W` is read as a dual-density test of `Hom(W, |Λ|_N)`. -/
+/-- The transpose in terms of the tests of {lean}`W`:
+$`\langle A_{K^t} \varphi, s\rangle = \langle A_K s, \varphi\rangle`, where the test {lean}`s` of
+{lean}`W` is read as a dual-density test of $`\operatorname{Hom}(W, |\Lambda|_N)`. -/
 theorem sectionKernelOperator_transposeKernel_apply_doubleDualEquiv_symm
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W))
     (φ : DualDensityTest I M F V) (s : BundleTest J G W) :
@@ -199,12 +220,14 @@ theorem sectionKernelOperator_transposeKernel_apply_doubleDualEquiv_symm
       sectionKernelOperator K s φ := by
   simp
 
-/-- **The transposed kernel exists and is unique.** For a distributional section `K` of
-`V ⊠ Hom(W, |Λ|_N)` over `M × N` there is exactly one distributional section `L` over `N × M`
-whose operator is the transpose of the operator of `K`: `⟨A_L φ, ψ⟩ = ⟨A_K ψ, φ⟩` for every
-dual-density test `φ` of `V` and every dual-density test `ψ` of `Hom(W, |Λ|_N)`, read on the right
-as a test of `W` (`TauCeti.DualDensityTest.doubleDualEquiv`). It is
-`TauCeti.BundleDistribution.transposeKernel`. -/
+/-- *The transposed kernel exists and is unique.* For a distributional section {lean}`K` of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N` there is exactly one
+distributional section $`L` over $`N \times M` whose operator is the transpose of the operator of
+{lean}`K`: $`\langle A_L \varphi, \psi\rangle = \langle A_K \psi, \varphi\rangle` for every
+dual-density test $`\varphi` of {lean}`V` and every dual-density test $`\psi` of
+$`\operatorname{Hom}(W, |\Lambda|_N)`, read on the right as a test of {lean}`W`
+({name}`TauCeti.DualDensityTest.doubleDualEquiv`). It is
+{name}`TauCeti.BundleDistribution.transposeKernel`. -/
 theorem existsUnique_transposeKernel
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)) :
     ∃! L, ∀ (φ : DualDensityTest I M F V) (ψ : DualDensityTest J N (G →L[ℝ] ℝ) Wᵈ),
@@ -242,12 +265,14 @@ theorem transposeKernel_injective :
   -- Evaluate both transposed kernels on `s ⊗ φ`, with `s` read as a dual-density test.
   simpa using congrArg (fun T ↦ T ((DualDensityTest.doubleDualEquiv.symm s).dualDensityProd φ)) h
 
-/-- **The transposed kernel as a functional on tests of external tensor products.** Read on the
-tests of `Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)`
-(`TauCeti.BundleTest.dualDensityExternalTensorEquiv`), the transposed kernel of `K` is
-`TauCeti.BundleTest.transposeKernel` of `K` read on the tests of `Hom(V, |Λ|_M) ⊠ W`, after
-evaluation `W ≅ Hom(Hom(W, |Λ|_N), |Λ|_N)` on the first factor
-(`TauCeti.BundleTest.doubleDualExternalTensorEquiv`). -/
+/-- *The transposed kernel as a functional on tests of external tensor products.* Read on the tests
+of
+$`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N) \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`
+({name}`TauCeti.BundleTest.dualDensityExternalTensorEquiv`), the transposed kernel of {lean}`K` is
+{name}`TauCeti.BundleTest.transposeKernel` of {lean}`K` read on the tests of
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W`, after evaluation
+$`W \cong \operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N)` on the first factor
+({name}`TauCeti.BundleTest.doubleDualExternalTensorEquiv`). -/
 theorem transposeKernel_apply_dualDensityExternalTensorEquiv
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)) :
     ∀ Φ, transposeKernel K (dualDensityExternalTensorEquiv J I (G →L[ℝ] ℝ) Wᵈ (F →L[ℝ] ℝ) Vᵈ Φ) =
@@ -274,12 +299,15 @@ open TauCeti.BundleDistribution
 variable [MeasurableSpace E] [BorelSpace E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M]
   [MeasurableSpace E'] [BorelSpace E'] [J.Boundaryless] [SigmaCompactSpace N] [T2Space N]
 
-/-- **The kernel of a density transpose is the transposed kernel.** Let
-`A : Γ_c(W) → Γ_c(V)` be a continuous linear map between bundle tests over `N` and `M`, and
-`B : Γ_c(Hom(V, |Λ|_M)) → Γ_c(Hom(W, |Λ|_N))` a density transpose of it,
-`∫ (B φ) (t) = ∫ φ (A t)` (`ContinuousLinearMap.IsDensityTranspose`). Then the Schwartz kernel of
-`B`, a distributional section of `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` over `N × M`, is the
-transposed kernel of the Schwartz kernel of `A`. -/
+/-- *The kernel of a density transpose is the transposed kernel.* Let
+$`A : \Gamma_c(W) \to \Gamma_c(V)` be a continuous linear map between bundle tests over {lean}`N`
+and {lean}`M`, and
+$`B : \Gamma_c(\operatorname{Hom}(V, |\Lambda|_M)) \to \Gamma_c(\operatorname{Hom}(W, |\Lambda|_N))`
+a density transpose of it, $`\int (B \varphi)(t) = \int \varphi(A(t))`
+({name}`ContinuousLinearMap.IsDensityTranspose`). Then the Schwartz kernel of {lean}`B`, a
+distributional section of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+over $`N \times M`, is the transposed kernel of the Schwartz kernel of {lean}`A`. -/
 theorem ContinuousLinearMap.IsDensityTranspose.sectionSchwartzKernelDistribution_eq_transposeKernel
     {A : BundleTest J G W →L[ℝ] BundleTest I F V}
     {B : DualDensityTest I M F V →L[ℝ] DualDensityTest J N G W} (hAB : A.IsDensityTranspose B) :

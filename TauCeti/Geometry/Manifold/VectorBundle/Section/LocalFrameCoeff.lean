@@ -16,7 +16,8 @@ set_option doc.verso true
 
 Let $`V` be a $`C^n` vector bundle of finite rank over a manifold $`M`, over a complete nontrivially
 normed field $`\mathbb{k}`, let $`e` be a trivialization of $`V`, let $`b` be a basis of the model
-fibre and let $`\rho` be a $`C^n` function supported in {name (full := Bundle.Trivialization.baseSet)}`e.baseSet`. The $`i`-th coefficient of a
+fibre and let $`\rho` be a $`C^n` function supported in the base set
+{name (full := Bundle.Trivialization.baseSet)}`baseSet` of $`e`. The $`i`-th coefficient of a
 $`C^n` section $`s` in the local frame determined by $`e` and $`b`, multiplied by $`\rho`, is a
 globally $`C^n` function. This file bundles it as a $`C^n(M)`-linear map $`\Gamma(V) \to C^n(M)`.
 Every ideal $`J` of $`C^n(M)` is then sent into itself:

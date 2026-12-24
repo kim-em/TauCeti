@@ -11,41 +11,47 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import Mathlib.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nowhere-zero C^n sections from continuous ones
 
-Let `V` be a real `C^n` vector bundle, `n ≤ ∞`, over a Hausdorff σ-compact smooth manifold
+Let $`V` be a real $`C^n` vector bundle, $`n \le \infty`, over a Hausdorff σ-compact smooth manifold
 modelled on a finite-dimensional space, possibly with boundary or corners. A section continuous
-and nowhere zero on a closed set `D` gives a global `C^n` section nowhere zero on `D`.
+and nowhere zero on a closed set $`D` gives a global $`C^n` section nowhere zero on $`D`.
 With a continuous fibrewise inner product, the section can instead be chosen to have positive
-inner product with the original section on `D`. In a line bundle it can be chosen to be a positive
-multiple of the original section on `D`.
+inner product with the original section on $`D`. In a line bundle it can be chosen to be a positive
+multiple of the original section on $`D`.
 
 These results upgrade sections obtained topologically on closed domains, without requiring a
 manifold structure on the domain. In a smooth bundle the resulting section is smooth and nowhere
-zero on an open neighbourhood of `D`; for an oriented smooth Riemannian surface, it can be
+zero on an open neighbourhood of $`D`; for an oriented smooth Riemannian surface, it can be
 normalized and completed to a local orthonormal frame. The proofs use Mathlib's convex
-partition-of-unity gluing, `exists_contMDiffSection_forall_mem_convex_of_local`, and
-Hahn–Banach separation, `exists_dual_vector`.
+partition-of-unity gluing, {name}`exists_contMDiffSection_forall_mem_convex_of_local`, and
+Hahn–Banach separation, {name}`exists_dual_vector`.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffSection_forall_mem_inner_pos_of_continuousOn`: if `s` is continuous
-  and nowhere zero on a closed set `D`, some `C^n` section `t` has `0 < ⟪s x, t x⟫` on `D`.
-* `TauCeti.exists_contMDiffSection_forall_mem_ne_zero_of_continuousOn`: some global `C^n`
-  section is nowhere zero on `D`, without any metric assumption.
-* `TauCeti.exists_contMDiffSection_forall_mem_apply_pos_of_apply_pos`: a `C^n` section `ℓ` of the
-  dual bundle positive on some section over `D` is positive on a global `C^n` section over `D`.
-* `TauCeti.exists_contMDiffSection_forall_inner_pos_of_continuous`,
-  `TauCeti.exists_contMDiffSection_forall_ne_zero_of_continuous`: the case `D = univ`.
-* `TauCeti.exists_contMDiffSection_forall_mem_exists_pos_smul_of_continuousOn`,
-  `TauCeti.exists_contMDiffSection_forall_exists_pos_smul_of_continuous`: in a line bundle, some
-  `C^n` section is a positive multiple of `s` on `D`.
+* {forward}`TauCeti.exists_contMDiffSection_forall_mem_inner_pos_of_continuousOn`: if $`s` is
+  continuous and nowhere zero on a closed set $`D`, some $`C^n` section $`t` has
+  $`0 < \langle s(x), t(x) \rangle` on $`D`.
+* {forward}`TauCeti.exists_contMDiffSection_forall_mem_ne_zero_of_continuousOn`: some global $`C^n`
+  section is nowhere zero on $`D`, without any metric assumption.
+* {forward}`TauCeti.exists_contMDiffSection_forall_mem_apply_pos_of_apply_pos`: a $`C^n` section
+  $`\mathcal{l}` of the dual bundle positive on some section over $`D` is positive on a global
+  $`C^n` section over $`D`.
+* {forward}`TauCeti.exists_contMDiffSection_forall_inner_pos_of_continuous`,
+  {forward}`TauCeti.exists_contMDiffSection_forall_ne_zero_of_continuous`: the case
+  {forward_lean}`D = Set.univ`.
+* {forward}`TauCeti.exists_contMDiffSection_forall_mem_exists_pos_smul_of_continuousOn`,
+  {forward}`TauCeti.exists_contMDiffSection_forall_exists_pos_smul_of_continuous`: in a line bundle,
+  some $`C^n` section is a positive multiple of $`s` on $`D`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 10.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 10.
 -/
 
 public section
@@ -69,8 +75,9 @@ variable
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V I]
   [IsContinuousRiemannianBundle F V]
 
-/-- A section `s` which is continuous and nowhere zero on a closed set `D` has a global `C^n`
-section `t` with `0 < ⟪s x, t x⟫` at every point of `D`. Nothing is required off `D`. -/
+/-- A section {lean}`s` which is continuous and nowhere zero on a closed set {lean}`D` has a global
+$`C^n` section $`t` with $`0 < \langle s(x), t(x) \rangle` at every point of {lean}`D`. Nothing is
+required off {lean}`D`. -/
 theorem exists_contMDiffSection_forall_mem_inner_pos_of_continuousOn {D : Set M} (hD : IsClosed D)
     {s : Π x, V x} (hs : ContinuousOn (fun x ↦ TotalSpace.mk' F x (s x)) D)
     (hne : ∀ x ∈ D, s x ≠ 0) :
@@ -90,8 +97,8 @@ theorem exists_contMDiffSection_forall_mem_inner_pos_of_continuousOn {D : Set M}
   · exact ⟨Dᶜ, hD.isOpen_compl.mem_nhds hx₀, fun _ ↦ 0,
       (contMDiff_zeroSection ℝ V).contMDiffOn, fun _ hy hyD ↦ (hy hyD).elim⟩
 
-/-- A continuous nowhere-zero section `s` has a `C^n` section `t` with `0 < ⟪s x, t x⟫` at
-every point. -/
+/-- A continuous nowhere-zero section {lean}`s` has a $`C^n` section $`t` with
+$`0 < \langle s(x), t(x) \rangle` at every point. -/
 theorem exists_contMDiffSection_forall_inner_pos_of_continuous {s : Π x, V x}
     (hs : Continuous (fun x ↦ TotalSpace.mk' F x (s x))) (hne : ∀ x, s x ≠ 0) :
     ∃ t : Cₛ^n⟮I; F, V⟯, ∀ x, 0 < inner ℝ (s x) (t x) := by
@@ -138,8 +145,9 @@ private theorem exists_contMDiffSection_forall_mem_apply_pos_of_continuousOn
       (contMDiff_zeroSection ℝ (fun x ↦ StrongDual ℝ (V x))).contMDiffOn,
       fun _ hy hyD ↦ (hy hyD).elim⟩
 
-/-- A `C^n` section `ℓ` of the dual bundle which is positive on some section `s` over a closed set
-`D` is positive on a global `C^n` section over `D`. No continuity of `s` is required. -/
+/-- A $`C^n` section {lean}`ℓ` of the dual bundle which is positive on some section {lean}`s` over a
+closed set {lean}`D` is positive on a global $`C^n` section over {lean}`D`. No continuity of
+{lean}`s` is required. -/
 theorem exists_contMDiffSection_forall_mem_apply_pos_of_apply_pos {D : Set M} (hD : IsClosed D)
     {s : Π x, V x} {ℓ : Cₛ^n⟮I; StrongDual ℝ F, fun x ↦ StrongDual ℝ (V x)⟯}
     (hℓ : ∀ x ∈ D, 0 < ℓ x (s x)) :
@@ -162,8 +170,8 @@ theorem exists_contMDiffSection_forall_mem_apply_pos_of_apply_pos {D : Set M} (h
   · exact ⟨Dᶜ, hD.isOpen_compl.mem_nhds hx₀, fun _ ↦ 0,
       (contMDiff_zeroSection ℝ V).contMDiffOn, fun _ hy hyD ↦ (hy hyD).elim⟩
 
-/-- A section of `V` which is continuous and nowhere zero on a closed set `D` gives a global
-`C^n` section nowhere zero on `D`. No fibrewise metric is required. -/
+/-- A section of {lean}`V` which is continuous and nowhere zero on a closed set {lean}`D` gives a
+global $`C^n` section nowhere zero on {lean}`D`. No fibrewise metric is required. -/
 theorem exists_contMDiffSection_forall_mem_ne_zero_of_continuousOn {D : Set M} (hD : IsClosed D)
     {s : Π x, V x} (hs : ContinuousOn (fun x ↦ TotalSpace.mk' F x (s x)) D)
     (hne : ∀ x ∈ D, s x ≠ 0) :
@@ -173,7 +181,8 @@ theorem exists_contMDiffSection_forall_mem_ne_zero_of_continuousOn {D : Set M} (
   obtain ⟨t, ht⟩ := exists_contMDiffSection_forall_mem_apply_pos_of_apply_pos hD hℓ
   exact ⟨t, fun x hx h ↦ by simpa [h] using ht x hx⟩
 
-/-- A continuous nowhere-zero section `s` of `V` gives a global nowhere-zero `C^n` section. -/
+/-- A continuous nowhere-zero section {lean}`s` of {lean}`V` gives a global nowhere-zero $`C^n`
+section. -/
 theorem exists_contMDiffSection_forall_ne_zero_of_continuous {s : Π x, V x}
     (hs : Continuous (fun x ↦ TotalSpace.mk' F x (s x))) (hne : ∀ x, s x ≠ 0) :
     ∃ t : Cₛ^n⟮I; F, V⟯, ∀ x, t x ≠ 0 := by
@@ -181,10 +190,10 @@ theorem exists_contMDiffSection_forall_ne_zero_of_continuous {s : Π x, V x}
     (I := I) (n := n) isClosed_univ hs.continuousOn fun x _ ↦ hne x
   exact ⟨t, fun x ↦ ht x (mem_univ x)⟩
 
-/-- **A continuous nowhere-zero section of a line bundle is a positive multiple of a `C^n`
-one.** Let `V` be a `C^n` line bundle, that is, with one-dimensional model fibre `F`. A section `s`
-which is continuous and nowhere zero on a closed set `D` has a global `C^n` section `t` with `t x` a
-positive multiple of `s x` at every point of `D`. -/
+/-- *A continuous nowhere-zero section of a line bundle is a positive multiple of a $`C^n` one.* Let
+{lean}`V` be a $`C^n` line bundle, that is, with one-dimensional model fibre {lean}`F`. A section
+{lean}`s` which is continuous and nowhere zero on a closed set {lean}`D` has a global $`C^n` section
+$`t` with $`t(x)` a positive multiple of $`s(x)` at every point of {lean}`D`. -/
 theorem exists_contMDiffSection_forall_mem_exists_pos_smul_of_continuousOn
     (hF : Module.finrank ℝ F = 1) {D : Set M} (hD : IsClosed D) {s : Π x, V x}
     (hs : ContinuousOn (fun x ↦ TotalSpace.mk' F x (s x)) D) (hne : ∀ x ∈ D, s x ≠ 0) :
@@ -200,8 +209,8 @@ theorem exists_contMDiffSection_forall_mem_exists_pos_smul_of_continuousOn
   rw [← hc, map_smul, smul_eq_mul] at hpos
   exact ⟨c, pos_of_mul_pos_left hpos (hℓ x hx).le, hc.symm⟩
 
-/-- A continuous nowhere-zero section `s` of a `C^n` line bundle is, at every point, a positive
-multiple of a global `C^n` section. -/
+/-- A continuous nowhere-zero section {lean}`s` of a $`C^n` line bundle is, at every point, a
+positive multiple of a global $`C^n` section. -/
 theorem exists_contMDiffSection_forall_exists_pos_smul_of_continuous
     (hF : Module.finrank ℝ F = 1) {s : Π x, V x}
     (hs : Continuous (fun x ↦ TotalSpace.mk' F x (s x))) (hne : ∀ x, s x ≠ 0) :

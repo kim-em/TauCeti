@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.HilbertSchmidt
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
 import TauCeti.Topology.VectorBundle.Section
 
+set_option doc.verso true
+
 /-!
 # Metric pairings of native Sobolev sections
 

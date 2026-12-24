@@ -9,65 +9,77 @@ public import TauCeti.Analysis.Fredholm.Compatibility
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Integral
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²`-orthogonal complement of a finite-dimensional space of sections in `W^{k,p}(V)`
+# The $`L^2`-orthogonal complement of a finite-dimensional space of sections in $`W^{k,p}(V)`
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, `V → M` a real vector bundle with finite-dimensional model fibre and a continuous fibre metric,
-`A` a finite bundle atlas of `V` (so `M` is compact), and `ν` a positive continuous density measure
-on `M` (`TauCeti.IsPositiveDensityMeasure`), such as a Riemannian volume. Every element `w` of the
-Sobolev space `W^{k,p}(V)` (`TauCeti.SobolevSection A μ p k`), for `1 ≤ p ≤ ∞`, is represented by a
-section `s` of `V`, and pairs with every continuous section `σ` through the `L²` pairing
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, $`V \to M` a real vector bundle with finite-dimensional model fibre and a continuous fibre
+metric, $`A` a finite bundle atlas of $`V` (so $`M` is compact), and $`\nu` a positive continuous
+density measure on $`M` ({name}`TauCeti.IsPositiveDensityMeasure`), such as a Riemannian volume.
+Every element $`w` of the Sobolev space $`W^{k,p}(V)` ({name}`TauCeti.SobolevSection` of the atlas
+A, the measure μ, the exponent p and the order k), for $`1 \le p \le \infty`, is represented by a
+section $`s` of $`V`, and pairs with every continuous section $`\sigma` through the $`L^2` pairing
 
-`⟨σ, w⟩ = ∫ ⟪σ x, s x⟫ dν`,
+$`\langle \sigma, w \rangle = \int \langle\!\langle \sigma(x), s(x) \rangle\!\rangle \, d\nu`,
 
-a continuous linear functional of `w` (`TauCeti.SobolevSection.integralInnerL`, the functional
-`TauCeti.SobolevSection.integralL` of the covector field `⟪σ, ·⟫`), linear in `σ`.
+a continuous linear functional of $`w` ({forward}`TauCeti.SobolevSection.integralInnerL`, the
+functional {name}`TauCeti.SobolevSection.integralL` of the covector field
+$`\langle\!\langle \sigma, \cdot \rangle\!\rangle`), linear in $`\sigma`.
 
-Let `K` be a finite-dimensional space of `Cⁿ` sections of `V`, with `k ≤ n`, for instance the
-smooth kernel of an elliptic operator. This file shows that its image in `W^{k,p}(V)` and the
-elements of `W^{k,p}(V)` that are `L²`-orthogonal to it,
+Let $`K` be a finite-dimensional space of $`C^n` sections of $`V`, with $`k \le n`, for instance the
+smooth kernel of an elliptic operator. This file shows that its image in $`W^{k,p}(V)` and the
+elements of $`W^{k,p}(V)` that are $`L^2`-orthogonal to it,
 
-`K^⊥ = {w ∈ W^{k,p}(V) | ⟨σ, w⟩ = 0 for every σ ∈ K}`,
+$`K^\perp = \{ w \in W^{k,p}(V) \mid \langle \sigma, w \rangle = 0 \text{ for every } \sigma \in K \}`,
 
-are **topological complements**
-(`TauCeti.SobolevSection.isTopCompl_map_ofContMDiffSection_comp_ofLE`). Indeed
-`⟨σ, σ⟩ = ∫ ‖σ x‖² dν` vanishes only for `σ = 0`, since `ν` charges every nonempty open set
-(`TauCeti.SobolevSection.integralInnerL_ofContMDiffSection_ofLE_self_eq_zero_iff`), so for a basis
-`σⱼ` of `K` the functionals `⟨σⱼ, ·⟩` restrict to an isomorphism from the image of `K` onto `ℝᵈ`
-(`TauCeti.isTopCompl_map_iInf_ker`).
+are *topological complements*
+({forward}`TauCeti.SobolevSection.isTopCompl_map_ofContMDiffSection_comp_ofLE`). Indeed
+$`\langle \sigma, \sigma \rangle = \int \lVert \sigma(x) \rVert^2 \, d\nu` vanishes only for
+$`\sigma = 0`, since $`\nu` charges every nonempty open set
+({forward}`TauCeti.SobolevSection.integralInnerL_ofContMDiffSection_ofLE_self_eq_zero_iff`), so for
+a basis $`\sigma_j` of $`K` the functionals $`\langle\sigma_j, \cdot\rangle` restrict to an
+isomorphism from the image of $`K` onto $`\mathbb{R}^d` ({name}`TauCeti.isTopCompl_map_iInf_ker`).
 
-So the `L²`-orthogonal projection onto `K`, defined on the `Cⁿ` sections, extends to a continuous
-projection of `W^{k,p}(V)` onto the image of `K` along `K^⊥` (`Submodule.projectionL` of this
-complement), for every exponent `1 ≤ p ≤ ∞` and every order `k ≤ n`. On a `Cⁿ` section `u` it is
-the `L²`-orthogonal projection: it sends `u` to the `w ∈ K` with `∫ ⟪σ x, u x - w x⟫ dν = 0` for
-every `σ ∈ K` (`TauCeti.SobolevSection.projectionL_ofContMDiffSection_ofLE_eq_iff`), and such a `w`
-exists (`TauCeti.SobolevSection.exists_projectionL_ofContMDiffSection_ofLE_eq`).
+So the $`L^2`-orthogonal projection onto $`K`, defined on the $`C^n` sections, extends to a
+continuous projection of $`W^{k,p}(V)` onto the image of $`K` along $`K^\perp`
+({name}`Submodule.projectionL` of this complement), for every exponent $`1 \le p \le \infty` and
+every order $`k \le n`. On a $`C^n` section $`u` it is the $`L^2`-orthogonal projection: it sends
+$`u` to the $`w \in K` with
+$`\int \langle\!\langle \sigma(x), u(x) - w(x) \rangle\!\rangle \, d\nu = 0` for every
+$`\sigma \in K` ({forward}`TauCeti.SobolevSection.projectionL_ofContMDiffSection_ofLE_eq_iff`), and
+such a $`w` exists
+({forward}`TauCeti.SobolevSection.exists_projectionL_ofContMDiffSection_ofLE_eq`).
 
 ## Main definitions
 
-* `TauCeti.SobolevSection.integralInnerL`: the `L²` pairing `w ↦ ∫ ⟪σ x, s x⟫ dν` of `W^{k,p}(V)`
-  with a `Cⁿ` section `σ`, linear in `σ`.
+* {forward}`TauCeti.SobolevSection.integralInnerL`: the $`L^2` pairing
+  $`w \mapsto \int \langle\!\langle \sigma(x), s(x) \rangle\!\rangle \, d\nu` of $`W^{k,p}(V)` with
+  a $`C^n` section $`\sigma`, linear in $`\sigma`.
 
 ## Main results
 
-* `TauCeti.SobolevSection.integralInnerL_apply`: the pairing read on any representative of `w`.
-* `TauCeti.SobolevSection.integralInnerL_ofContMDiffSection_ofLE_self_eq_zero_iff`: the pairing of
-  a `Cⁿ` section with itself vanishes only at `0`.
-* `TauCeti.SobolevSection.isTopCompl_map_ofContMDiffSection_comp_ofLE`: a finite-dimensional space
-  of `Cⁿ` sections and its `L²`-orthogonal complement are topological complements in `W^{k,p}(V)`.
-* `TauCeti.SobolevSection.projectionL_ofContMDiffSection_ofLE_eq_iff`,
-  `TauCeti.SobolevSection.exists_projectionL_ofContMDiffSection_ofLE_eq`: on `Cⁿ` sections the
-  projection onto `K` along `K^⊥` is the `L²`-orthogonal projection onto `K`.
+* {forward}`TauCeti.SobolevSection.integralInnerL_apply`: the pairing read on any representative of
+  $`w`.
+* {forward}`TauCeti.SobolevSection.integralInnerL_ofContMDiffSection_ofLE_self_eq_zero_iff`: the
+  pairing of a $`C^n` section with itself vanishes only at $`0`.
+* {forward}`TauCeti.SobolevSection.isTopCompl_map_ofContMDiffSection_comp_ofLE`: a
+  finite-dimensional space of $`C^n` sections and its $`L^2`-orthogonal complement are topological
+  complements in $`W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.projectionL_ofContMDiffSection_ofLE_eq_iff`,
+  {forward}`TauCeti.SobolevSection.exists_projectionL_ofContMDiffSection_ofLE_eq`: on $`C^n`
+  sections the projection onto $`K` along $`K^\perp` is the $`L^2`-orthogonal projection onto $`K`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
   (the orthogonal complement of a finite-dimensional space of smooth sections on a compact
   manifold).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Appendix C.1 (the `L²` pairing of Sobolev sections).
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  Appendix C.1 (the $`L^2` pairing of Sobolev sections).
 -/
 
 public section
@@ -90,30 +102,34 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {k : ℕ} {ν : Measure M} {n : ℕ∞ω}
   (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν)
 
-/-! ### The `L²` pairing with a continuous section -/
+/-! ### The $`L^2` pairing with a continuous section -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace M]
   [BorelSpace M] in
-/-- The covector field `⟪σ, ·⟫` of a `Cⁿ` section `σ` is continuous in the preferred
-trivializations, so it can be integrated against Sobolev sections. -/
+/-- The covector field $`\langle\!\langle \sigma, \cdot \rangle\!\rangle` of a $`C^n` section
+{lean}`σ` is continuous in the preferred trivializations, so it can be integrated against Sobolev
+sections. -/
 private theorem continuousOn_innerSL_comp_symmL (σ : Cₛ^n⟮𝓘(ℝ, E); F, V⟯) (x₀ : M) :
     ContinuousOn (fun x ↦ innerSL ℝ (σ x) ∘L (trivializationAt F V x₀).symmL ℝ x)
       (trivializationAt F V x₀).baseSet :=
   (trivializationAt F V x₀).continuousOn_innerSL_comp_symmL subset_rfl
     σ.contMDiff.continuous.continuousOn
 
-/-- The functional `TauCeti.SobolevSection.integralL` of the covector field `⟪σ, ·⟫`, read on a
-section `s` representing `w`, is `∫ ⟪σ x, s x⟫ dν`. -/
+/-- The functional {name}`TauCeti.SobolevSection.integralL` of the covector field
+$`\langle\!\langle \sigma, \cdot \rangle\!\rangle`, read on a section {lean}`s` representing
+{lean}`w`, is $`\int \langle\!\langle \sigma(x), s(x) \rangle\!\rangle \, d\nu`. -/
 private theorem integralL_innerSL_apply (σ : Cₛ^n⟮𝓘(ℝ, E); F, V⟯) {w : SobolevSection A μ p k}
     {s : ∀ x, V x} (hs : w.Represents s) :
     integralL A μ p k hν (continuousOn_innerSL_comp_symmL σ) w = ∫ x, ⟪σ x, s x⟫ ∂ν :=
   integralL_apply hν _ hs
 
 variable (A μ p k) in
-/-- **The `L²` pairing of Sobolev sections with a `Cⁿ` section.** For a `Cⁿ` section `σ`, the
-continuous linear functional `w ↦ ∫ ⟪σ x, s x⟫ dν` on `W^{k,p}(V)`, where `s` is any section
-representing `w` (`TauCeti.SobolevSection.integralInnerL_apply`). It is the functional
-`TauCeti.SobolevSection.integralL` of the covector field `⟪σ, ·⟫`, and it is linear in `σ`. -/
+/-- *The $`L^2` pairing of Sobolev sections with a $`C^n` section.* For a $`C^n` section $`\sigma`,
+the continuous linear functional
+$`w \mapsto \int \langle\!\langle \sigma(x), s(x) \rangle\!\rangle \, d\nu` on $`W^{k,p}(V)`, where
+$`s` is any section representing $`w` ({forward}`TauCeti.SobolevSection.integralInnerL_apply`). It
+is the functional {name}`TauCeti.SobolevSection.integralL` of the covector field
+$`\langle\!\langle \sigma, \cdot \rangle\!\rangle`, and it is linear in $`\sigma`. -/
 def integralInnerL : Cₛ^n⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] SobolevSection A μ p k →L[ℝ] ℝ where
   toFun σ := integralL A μ p k hν (continuousOn_innerSL_comp_symmL σ)
   map_add' σ τ := by
@@ -130,22 +146,26 @@ def integralInnerL : Cₛ^n⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] SobolevSection A
     rw [smul_apply, integralL_innerSL_apply hν _ hw, integralL_innerSL_apply hν _ hw]
     simp [real_inner_smul_left, integral_const_mul]
 
-/-- **The value of the `L²` pairing.** For every section `s` representing `w ∈ W^{k,p}(V)`, the
-pairing of `w` with `σ` is `∫ ⟪σ x, s x⟫ dν`. -/
+/-- *The value of the $`L^2` pairing.* For every section {lean}`s` representing $`w \in W^{k,p}(V)`,
+the pairing of {lean}`w` with {lean}`σ` is
+$`\int \langle\!\langle \sigma(x), s(x) \rangle\!\rangle \, d\nu`. -/
 theorem integralInnerL_apply (σ : Cₛ^n⟮𝓘(ℝ, E); F, V⟯) {w : SobolevSection A μ p k}
     {s : ∀ x, V x} (hs : w.Represents s) :
     integralInnerL A μ p k hν σ w = ∫ x, ⟪σ x, s x⟫ ∂ν :=
   integralL_innerSL_apply hν σ hs
 
-/-- On `Cᵏ` sections `τ`, the `L²` pairing with `σ` is `∫ ⟪σ x, τ x⟫ dν`. -/
+/-- On $`C^k` sections {lean}`τ`, the $`L^2` pairing with {lean}`σ` is
+$`\int \langle\!\langle \sigma(x), \tau(x) \rangle\!\rangle \, d\nu`. -/
 @[simp]
 theorem integralInnerL_ofContMDiffSection [IsManifold 𝓘(ℝ, E) k M]
     [ContMDiffVectorBundle k F V 𝓘(ℝ, E)] (σ : Cₛ^n⟮𝓘(ℝ, E); F, V⟯) (τ : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) :
     integralInnerL A μ p k hν σ (ofContMDiffSection A μ p k τ) = ∫ x, ⟪σ x, τ x⟫ ∂ν :=
   integralInnerL_apply hν σ (chartValueL_ofContMDiffSection_ae A μ p k τ)
 
-/-- **Definiteness of the `L²` pairing.** For `k ≤ n`, the pairing of a `Cⁿ` section `σ`, as an
-element of `W^{k,p}(V)`, with itself is `∫ ‖σ x‖² dν`, which vanishes only for `σ = 0`. -/
+/-- *Definiteness of the $`L^2` pairing.* For $`k \le n`, the pairing of a $`C^n` section {lean}`σ`,
+as an element of $`W^{k,p}(V)`, with itself is $`\int \lVert \sigma(x) \rVert^2 \, d\nu`, which
+vanishes only for $`\sigma = 0`.
+-/
 theorem integralInnerL_ofContMDiffSection_ofLE_self_eq_zero_iff [IsManifold 𝓘(ℝ, E) k M]
     [ContMDiffVectorBundle k F V 𝓘(ℝ, E)] (hkn : (k : ℕ∞ω) ≤ n) {σ : Cₛ^n⟮𝓘(ℝ, E); F, V⟯} :
     integralInnerL A μ p k hν σ (ofContMDiffSection A μ p k (ContMDiffSection.ofLE hkn σ)) = 0 ↔
@@ -161,10 +181,11 @@ theorem integralInnerL_ofContMDiffSection_ofLE_self_eq_zero_iff [IsManifold 𝓘
 
 variable [IsManifold 𝓘(ℝ, E) k M] [ContMDiffVectorBundle k F V 𝓘(ℝ, E)] (hkn : (k : ℕ∞ω) ≤ n)
 
-/-- **A finite-dimensional space of sections and its `L²`-orthogonal complement.** Let `K` be a
-finite-dimensional space of `Cⁿ` sections of `V`, with `k ≤ n`. In `W^{k,p}(V)`, `1 ≤ p ≤ ∞`, the
-image of `K` and the elements `w` with `∫ ⟪σ x, s x⟫ dν = 0` for every `σ ∈ K`, where `s` represents
-`w`, are topological complements. -/
+/-- *A finite-dimensional space of sections and its $`L^2`-orthogonal complement.* Let {lean}`K` be
+a finite-dimensional space of $`C^n` sections of {lean}`V`, with $`k \le n`. In $`W^{k,p}(V)`,
+$`1 \le p \le \infty`, the image of {lean}`K` and the elements $`w` with
+$`\int \langle\!\langle \sigma(x), s(x) \rangle\!\rangle \, d\nu = 0` for every $`\sigma \in K`,
+where $`s` represents $`w`, are topological complements. -/
 theorem isTopCompl_map_ofContMDiffSection_comp_ofLE (K : Submodule ℝ Cₛ^n⟮𝓘(ℝ, E); F, V⟯)
     [FiniteDimensional ℝ K] :
     (K.map ((ofContMDiffSection A μ p k).comp (ContMDiffSection.ofLE hkn))).IsTopCompl
@@ -172,10 +193,12 @@ theorem isTopCompl_map_ofContMDiffSection_comp_ofLE (K : Submodule ℝ Cₛ^n⟮
   isTopCompl_map_iInf_ker (B := integralInnerL A μ p k hν) fun _ _ h ↦
     (integralInnerL_ofContMDiffSection_ofLE_self_eq_zero_iff hν hkn).1 h
 
-/-- **The projection onto a finite-dimensional space of sections is the `L²`-orthogonal
-projection.** Let `K` be a finite-dimensional space of `Cⁿ` sections of `V`, with `k ≤ n`. For
-`Cⁿ` sections `u` and `w` with `w ∈ K`, the projection of `u ∈ W^{k,p}(V)` onto `K` along its
-`L²`-orthogonal complement is `w` exactly when `∫ ⟪σ x, u x - w x⟫ dν = 0` for every `σ ∈ K`. -/
+/-- *The projection onto a finite-dimensional space of sections is the $`L^2`-orthogonal
+projection.* Let {lean}`K` be a finite-dimensional space of $`C^n` sections of {lean}`V`, with
+$`k \le n`. For $`C^n` sections {lean}`u` and {lean}`w` with $`w \in K`, the projection of
+$`u \in W^{k,p}(V)` onto {lean}`K` along its $`L^2`-orthogonal complement is {lean}`w` exactly when
+$`\int \langle\!\langle \sigma(x), u(x) - w(x) \rangle\!\rangle \, d\nu = 0` for every
+$`\sigma \in K`. -/
 theorem projectionL_ofContMDiffSection_ofLE_eq_iff (K : Submodule ℝ Cₛ^n⟮𝓘(ℝ, E); F, V⟯)
     [FiniteDimensional ℝ K] {u w : Cₛ^n⟮𝓘(ℝ, E); F, V⟯} (hw : w ∈ K) :
     (K.map ((ofContMDiffSection A μ p k).comp (ContMDiffSection.ofLE hkn))).projectionL _
@@ -206,10 +229,11 @@ theorem projectionL_ofContMDiffSection_ofLE_eq_iff (K : Submodule ℝ Cₛ^n⟮�
     rw [← sub_add_cancel (D u) (D w), map_add, Submodule.projectionL_apply_eq_zero_iff h |>.2 hu,
       Submodule.projectionL_apply_left h ⟨D w, hDw⟩, zero_add]
 
-/-- **Existence of the `L²`-orthogonal projection.** Let `K` be a finite-dimensional space of `Cⁿ`
-sections of `V`, with `k ≤ n`. For every `Cⁿ` section `u`, the projection of `u ∈ W^{k,p}(V)` onto
-`K` along its `L²`-orthogonal complement is a `w ∈ K` with `∫ ⟪σ x, u x - w x⟫ dν = 0` for every
-`σ ∈ K`. -/
+/-- *Existence of the $`L^2`-orthogonal projection.* Let {lean}`K` be a finite-dimensional space of
+$`C^n` sections of {lean}`V`, with $`k \le n`. For every $`C^n` section {lean}`u`, the projection of
+$`u \in W^{k,p}(V)` onto {lean}`K` along its $`L^2`-orthogonal complement is a $`w \in K` with
+$`\int \langle\!\langle \sigma(x), u(x) - w(x) \rangle\!\rangle \, d\nu = 0` for every
+$`\sigma \in K`. -/
 theorem exists_projectionL_ofContMDiffSection_ofLE_eq (K : Submodule ℝ Cₛ^n⟮𝓘(ℝ, E); F, V⟯)
     [FiniteDimensional ℝ K] (u : Cₛ^n⟮𝓘(ℝ, E); F, V⟯) :
     ∃ w ∈ K, (∀ σ ∈ K, ∫ x, ⟪σ x, u x - w x⟫ ∂ν = 0) ∧

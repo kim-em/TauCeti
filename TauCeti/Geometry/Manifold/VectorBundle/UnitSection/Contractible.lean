@@ -10,37 +10,41 @@ public import TauCeti.Geometry.Manifold.VectorBundle.UnitSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Nonvanishing
 import TauCeti.Topology.VectorBundle.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit sections along a map near a contractible compact set
 
-Let `V` be a smooth Riemannian vector bundle of positive rank over a manifold `M`, and `f : N → M`
-a smooth map from a finite-dimensional σ-compact Hausdorff manifold. A section of `V` along `f` is a
-family `e y ∈ V (f y)`, that is a section of the pullback bundle `f *ᵖ V`. Near a point, smooth
-unit sections of `V` exist (`TauCeti.VectorBundle.exists_contMDiff_section_norm_eq_one`), and their
-composites with `f` are unit sections along `f`. Near a large set this fails in general: a line
-bundle over a closed surface of nonzero degree has no nowhere-vanishing section.
+Let $`V` be a smooth Riemannian vector bundle of positive rank over a manifold $`M`, and
+$`f : N \to M` a smooth map from a finite-dimensional σ-compact Hausdorff manifold. A section of
+$`V` along $`f` is a family $`e(y) \in V(f(y))`, that is a section of the pullback bundle
+{forward_lean}`f *ᵖ V`. Near a point, smooth unit sections of $`V` exist
+({name}`TauCeti.VectorBundle.exists_contMDiff_section_norm_eq_one`), and their composites with $`f`
+are unit sections along $`f`. Near a large set this fails in general: a line bundle over a closed
+surface of nonzero degree has no nowhere-vanishing section.
 
-This file shows that a compact set `K ⊆ N` which is contractible, such as the closed disc
-parametrizing a disc mapped into `M`, behaves like a point: some smooth section of `V` along `f`
-has unit length on an open set containing `K`
-(`TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`).
-Over the contractible compact space `K` the bundle has a continuous frame along `f`
-(`TauCeti.exists_continuous_frame`), and applying it to a nonzero vector of the model fibre gives a
-section along `f` which is continuous and nowhere zero on `K`. Read as a section of `f *ᵖ V` it is
-replaced by a smooth section, still nowhere zero on `K`
-(`TauCeti.exists_contMDiffSection_forall_mem_ne_zero_of_continuousOn`), which is normalized near
-`K` (`TauCeti.VectorBundle.exists_contMDiff_eqOn_inv_norm_smul_of_isCompact`).
+This file shows that a compact set $`K \subseteq N` which is contractible, such as the closed disc
+parametrizing a disc mapped into $`M`, behaves like a point: some smooth section of $`V` along $`f`
+has unit length on an open set containing $`K`
+({forward}`TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`).
+Over the contractible compact space $`K` the bundle has a continuous frame along $`f`
+({name}`TauCeti.exists_continuous_frame`), and applying it to a nonzero vector of the model fibre
+gives a section along $`f` which is continuous and nowhere zero on $`K`. Read as a section of
+{forward_lean}`f *ᵖ V` it is replaced by a smooth section, still nowhere zero on $`K`
+({name}`TauCeti.exists_contMDiffSection_forall_mem_ne_zero_of_continuousOn`), which is normalized
+near $`K` ({name}`TauCeti.VectorBundle.exists_contMDiff_eqOn_inv_norm_smul_of_isCompact`).
 
-Unit sections along disc maps are the frames in which Taubes reads the framed charges of discs in
-a Hermitian line: the coordinates of a section `α / |α|` in such a frame are a loop in the circle
-whose degree is the charge.
+Unit sections along disc maps are the frames in which Taubes reads the framed charges of discs in a
+Hermitian line: the coordinates of a section $`\alpha / |\alpha|` in such a frame are a loop in the
+circle whose degree is the charge.
 
 ## Main results
 
-* `TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`:
-  a smooth section of `V` along `f` of unit length on an open set containing a contractible
-  compact `K`.
+* {forward}`TauCeti.VectorBundle.exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace`:
+  a smooth section of $`V` along $`f` of unit length on an open set containing a contractible
+  compact $`K`.
 -/
 
 public section
@@ -63,11 +67,11 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimens
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-/-- **Unit sections along a map near a contractible compact set.** Let `V` be a smooth Riemannian
-vector bundle of positive rank and `f : N → M` a smooth map from a finite-dimensional σ-compact
-Hausdorff manifold. For every compact `K ⊆ N` which is contractible, such as the closed disc
-parametrizing a disc mapped into `M`, some smooth section `e` of `V` along `f` has unit length on
-an open set containing `K`. -/
+/-- *Unit sections along a map near a contractible compact set.* Let {lean}`V` be a smooth
+Riemannian vector bundle of positive rank and $`f : N \to M` a smooth map from a finite-dimensional
+σ-compact Hausdorff manifold. For every compact $`K \subseteq N` which is contractible, such as the
+closed disc parametrizing a disc mapped into {lean}`M`, some smooth section $`e` of {lean}`V` along
+{lean}`f` has unit length on an open set containing {lean}`K`. -/
 theorem exists_contMDiff_along_norm_eq_one_of_isCompact_of_contractibleSpace
     (hF : 0 < Module.finrank ℝ F) {f : N → M} (hf : ContMDiff IN I ∞ f) {K : Set N}
     (hK : IsCompact K) [ContractibleSpace K] :

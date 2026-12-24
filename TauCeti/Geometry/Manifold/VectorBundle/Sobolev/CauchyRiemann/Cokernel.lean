@@ -14,63 +14,66 @@ import TauCeti.Analysis.Sobolev.Wkp.Local.Compactness
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.PartitionOfUnity
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.ExtendByZero
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of a smooth real Cauchy–Riemann operator on a closed surface
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V`. For `1 < p < ∞`, the
-realization `D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL`) has finite-dimensional cokernel
-(`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_quotient_range_sobolevL`). With the closed
-range and finite-dimensional kernel
-(`TauCeti.IsRealCauchyRiemannOperator.isClosed_range_sobolevL`,
-`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_ker_sobolevL`), this is the Fredholm
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V`. For
+$`1 < p < \infty`, the realization $`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`) has finite-dimensional cokernel
+({forward}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_quotient_range_sobolevL`). With the
+closed range and finite-dimensional kernel
+({name}`TauCeti.IsRealCauchyRiemannOperator.isClosed_range_sobolevL`,
+{name}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_ker_sobolevL`), this is the Fredholm
 property of McDuff–Salamon, Theorem C.1.10 (i), for smooth operators on closed surfaces.
 
 ## The argument
 
 The range is closed, so by the double-annihilator theorem it suffices that the continuous
-functionals `Λ` vanishing on the range form a finite-dimensional space
-(`Submodule.finiteDimensional_quotient_of_finiteDimensional_orthogonalBilin`), which holds once its
-closed unit ball is totally bounded.
+functionals $`\Lambda` vanishing on the range form a finite-dimensional space
+({name}`Submodule.finiteDimensional_quotient_of_finiteDimensional_orthogonalBilin`), which holds
+once its closed unit ball is totally bounded.
 
-Fix a smooth partition of unity `χ` subordinate to the chart domains, and in every chart `i` open
-sets `Q₀ ⋐ Q₁ ⋐ Q₂ ⋐ Q₃ ⋐ Aᵢ` of the chart image `Aᵢ`, with `Q₀` containing the chart image of
-the support of `χᵢ`. Over `Q₃`, an annihilator `Λ` is integration against an `L^q` covector field
-`θᵢ` solving the adjoint equation weakly, `q` the conjugate exponent
-(`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`).
+Fix a smooth partition of unity $`\chi` subordinate to the chart domains, and in every chart $`i`
+open sets $`Q_0 \Subset Q_1 \Subset Q_2 \Subset Q_3 \Subset A_i` of the chart image $`A_i`, with
+$`Q_0` containing the chart image of the support of $`\chi_i`. Over $`Q_3`, an annihilator
+$`\Lambda` is integration against an $`L^q` covector field $`\theta_i` solving the adjoint equation
+weakly, $`q` the conjugate exponent
+({name}`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`).
 
-* *Upper bound.* The `L^q(Q₂)` norm of `θᵢ` is at most a constant times `‖Λ‖`
-  (`TauCeti.exists_eLpNorm_le_of_forall_eq_setIntegral`), so by the interior estimate for weak
+* _Upper bound._ The $`L^q(Q_2)` norm of $`\theta_i` is at most a constant times $`\|\Lambda\|`
+  ({name}`TauCeti.exists_eLpNorm_le_of_forall_eq_setIntegral`), so by the interior estimate for weak
   solutions of the adjoint equation
-  (`TauCeti.exists_norm_wkp_le_of_forall_integral_apply_cauchyRiemann_eq_zero`) its values on a
-  vector are in `W^{1,q}(Q₁)` with norm at most a constant times `‖Λ‖`. By Rellich's theorem
-  (`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`) they lie, for `‖Λ‖ ≤ 1`, in a compact
-  subset of `L^q(Q₀)`.
-* *Lower bound.* Every `(0,1)`-form `w` is the sum of the `(0,1)`-projections `wᵢ` of the
-  products `χᵢ w`, and `Λ wᵢ` is the integral over `Q₀` of `θᵢ` against the chart reading of
-  `wᵢ`.
-  By Hölder's inequality, `‖Λ - Λ'‖` is at most a constant times the sum of the `L^q(Q₀)` norms
-  of the differences of the representing fields.
+  ({name}`TauCeti.exists_norm_wkp_le_of_forall_integral_apply_cauchyRiemann_eq_zero`) its values on
+  a vector are in $`W^{1,q}(Q_1)` with norm at most a constant times $`\|\Lambda\|`. By Rellich's
+  theorem ({name}`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`) they lie, for
+  $`\|\Lambda\| \le 1`, in a compact subset of $`L^q(Q_0)`.
+* _Lower bound._ Every $`(0,1)`-form $`w` is the sum of the $`(0,1)`-projections $`w_i` of the
+  products $`\chi_i w`, and $`\Lambda w_i` is the integral over $`Q_0` of $`\theta_i` against the
+  chart reading of $`w_i`. By Hölder's inequality, $`\|\Lambda - \Lambda'\|` is at most a constant
+  times the sum of the $`L^q(Q_0)` norms of the differences of the representing fields.
 
-The map sending `Λ` to the values of its representing fields in `L^q(Q₀)` is therefore a map from
-the unit ball into a compact set that shrinks distances by at most a constant factor, which makes
-the ball totally bounded (`FiniteDimensional.of_norm_sub_le_mul_dist`). The representing
+The map sending $`\Lambda` to the values of its representing fields in $`L^q(Q_0)` is therefore a
+map from the unit ball into a compact set that shrinks distances by at most a constant factor, which
+makes the ball totally bounded ({name}`FiniteDimensional.of_norm_sub_le_mul_dist`). The representing
 fields are chosen, so the map is not linear; the lower bound applies to differences because the
 difference of two representing fields represents the difference of the functionals.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_orthogonalBilin_range_sobolevL`: the
-  annihilator of the range of `D` is finite-dimensional.
-* `TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_quotient_range_sobolevL`: **the cokernel
-  of `D` is finite-dimensional.**
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_orthogonalBilin_range_sobolevL`:
+  the annihilator of the range of $`D` is finite-dimensional.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_quotient_range_sobolevL`: *the
+  cokernel of $`D` is finite-dimensional.*
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i) and its proof, Theorem C.2.3.
 -/
 
@@ -105,9 +108,10 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 
 namespace IsRealCauchyRiemannOperator
 
-/-- `θ` represents the functional `Λ` on the `Lᵖ` `(0,1)`-forms over `Q` in chart `i`:
-`Λ w = ∫_Q θ (wᵢ(1))` for every `(0,1)`-form `w` vanishing off the points read in chart `i` inside
-`Q`, where `wᵢ` is the chart-`i` reading of `w`. -/
+/-- {lean}`θ` represents the functional {lean}`Λ` on the $`L^p` $`(0,1)`-forms over {lean}`Q` in
+chart {lean}`i`: $`\Lambda w = \int_Q \theta (w_i(1))` for every $`(0,1)`-form $`w` vanishing off
+the points read in chart {lean}`i` inside {lean}`Q`, where $`w_i` is the chart-{lean}`i` reading of
+$`w`. -/
 private def Represents (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) (i : Fin A.n)
     (Q : Opens ℂ) (θ : ℂ → F →L[ℝ] ℝ) : Prop :=
   ∀ w : zeroOneSobolevSections A volume p 0,
@@ -120,10 +124,11 @@ private def Represents (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) 
 /-! ### The upper bound -/
 
 include hD hDs hpq in
-/-- **The interior bound of the representing field.** Let `Q₁ ⋐ Q₂ ⋐ Q₃ ⊆ Aᵢ`. There is a
-constant `C` such that, whenever `θ ∈ L^q(Q₃)` represents a functional `Λ` over `Q₃` and solves
-the adjoint equation of `D` weakly on `Q₃`, its value `θ(·) v` on every `v : F` is in `W^{1,q}(Q₁)`
-with norm at most `C ‖v‖ ‖Λ‖`. -/
+/-- *The interior bound of the representing field.* Let
+$`Q_1 \Subset Q_2 \Subset Q_3 \subseteq A_i`. There is a constant $`C` such that, whenever
+$`\theta \in L^q(Q_3)` represents a functional $`\Lambda` over {lean}`Q₃` and solves the adjoint
+equation of {lean}`D` weakly on {lean}`Q₃`, its value $`\theta(\cdot) v` on every $`v : F` is in
+$`W^{1,q}(Q_1)` with norm at most $`C \|v\| \|\Lambda\|`. -/
 private theorem exists_norm_wkp_le_of_represents (hp : 1 < p) (hp_top : p ≠ ⊤) (i : Fin A.n)
     {Q₁ Q₂ Q₃ : Opens ℂ} (hQ₃ : (Q₃ : Set ℂ) ⊆ A.image i) (hQ₂ : closure (Q₂ : Set ℂ) ⊆ Q₃)
     (hQ₁c : IsCompact (closure (Q₁ : Set ℂ))) (hQ₁ : closure (Q₁ : Set ℂ) ⊆ Q₂) :
@@ -166,9 +171,11 @@ private theorem exists_norm_wkp_le_of_represents (hp : 1 < p) (hp_top : p ≠ �
     _ = |C₂| * max C₁ 0 * ‖v‖ * ‖Λ‖ := by ring
 
 include hD hDs hpq in
-/-- **Compactness of the representing fields.** Let `Q₀ ⋐ Q₁ ⋐ Q₂ ⋐ Q₃ ⊆ Aᵢ` and `v : F`. The
-values `θ(·) v` on `Q₀` of the fields `θ` representing functionals `Λ` with `‖Λ‖ ≤ 1` over `Q₃` and
-solving the adjoint equation of `D` weakly on `Q₃` lie in a fixed compact subset of `L^q(Q₀)`. -/
+/-- *Compactness of the representing fields.* Let
+$`Q_0 \Subset Q_1 \Subset Q_2 \Subset Q_3 \subseteq A_i` and $`v : F`. The values $`\theta(\cdot) v`
+on {lean}`Q₀` of the fields $`\theta` representing functionals $`\Lambda` with $`\|\Lambda\| \le 1`
+over {lean}`Q₃` and solving the adjoint equation of {lean}`D` weakly on {lean}`Q₃` lie in a fixed
+compact subset of $`L^q(Q_0)`. -/
 private theorem exists_isCompact_of_represents (hp : 1 < p) (hp_top : p ≠ ⊤) (i : Fin A.n)
     {Q₀ Q₁ Q₂ Q₃ : Opens ℂ} (hQ₃ : (Q₃ : Set ℂ) ⊆ A.image i) (hQ₂ : closure (Q₂ : Set ℂ) ⊆ Q₃)
     (hQ₁c : IsCompact (closure (Q₁ : Set ℂ))) (hQ₁ : closure (Q₁ : Set ℂ) ⊆ Q₂)
@@ -203,10 +210,11 @@ private theorem exists_isCompact_of_represents (hp : 1 < p) (hp_top : p ≠ ⊤)
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] hq₁ in
 include hpq in
-/-- **The lower bound in one chart.** Let `Q₀ ⊆ Q ⊆ Aᵢ`, and let `θ` and `θ'` in `L^q(Q)` represent
-functionals `Λ` and `Λ'` over `Q`. For every `(0,1)`-form `w` vanishing off the points read in
-chart `i` inside `Q₀`, `|Λ w - Λ' w|` is at most the `L^q(Q₀)` norm of `θ - θ'` times the `Lᵖ`
-norm of the chart-`i` reading of `w`, by Hölder's inequality. -/
+/-- *The lower bound in one chart.* Let $`Q_0 \subseteq Q \subseteq A_i`, and let {lean}`θ` and
+{lean}`θ'` in $`L^q(Q)` represent functionals {lean}`Λ` and {lean}`Λ'` over {lean}`Q`. For every
+$`(0,1)`-form {lean}`w` vanishing off the points read in chart {lean}`i` inside {lean}`Q₀`,
+{lean}`|Λ w - Λ' w|` is at most the $`L^q(Q_0)` norm of $`\theta - \theta'` times the $`L^p` norm of
+the chart-{lean}`i` reading of {lean}`w`, by Hölder's inequality. -/
 private theorem norm_apply_sub_apply_le {i : Fin A.n} {Q₀ Q : Opens ℂ} (hQ₀ : Q₀ ≤ Q)
     (hQ : (Q : Set ℂ) ⊆ A.image i) {Λ Λ' : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ}
     {θ θ' : ℂ → F →L[ℝ] ℝ} (hθ : MemLp θ q (volume.restrict Q))
@@ -267,11 +275,13 @@ private theorem norm_apply_sub_apply_le {i : Fin A.n} {Q₀ Q : Opens ℂ} (hQ�
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
 include hpq in
-/-- **The lower bound.** Let `χ` be a smooth partition of unity indexed by the charts and, in every
-chart `i`, let `Q₀ᵢ ⊆ Qᵢ ⊆ Aᵢ` with the support of `χᵢ` read in chart `i` inside `Q₀ᵢ`. There is a
-constant `C` such that, whenever the fields `θᵢ` and `θ'ᵢ` in `L^q(Qᵢ)` represent functionals `Λ`
-and `Λ'` over `Qᵢ` in every chart, `‖Λ - Λ'‖` is at most `C` times the sum, over the charts `i`
-and the vectors `v` of the basis `finBasis ℝ F`, of the `L^q(Q₀ᵢ)` norms of `(θᵢ - θ'ᵢ)(·) v`. -/
+/-- *The lower bound.* Let {lean}`χ` be a smooth partition of unity indexed by the charts and, in
+every chart $`i`, let $`Q_{0i} \subseteq Q_i \subseteq A_i` with the support of $`\chi_i` read in
+chart $`i` inside $`Q_{0i}`. There is a constant $`C` such that, whenever the fields $`\theta_i` and
+$`\theta'_i` in $`L^q(Q_i)` represent functionals $`\Lambda` and $`\Lambda'` over $`Q_i` in every
+chart, $`\|\Lambda - \Lambda'\|` is at most $`C` times the sum, over the charts $`i` and the vectors
+$`v` of the basis {lean}`finBasis ℝ F`, of the $`L^q(Q_{0i})` norms of
+$`(\theta_i - \theta'_i)(\cdot) v`. -/
 private theorem exists_norm_sub_le_sum (χ : SmoothPartitionOfUnity (Fin A.n) 𝓘(ℝ, ℂ) M univ)
     {Q₀ Q : Fin A.n → Opens ℂ} (hχ : ∀ i, tsupport (χ i) ⊆ (A.chart i).symm '' Q₀ i)
     (hQ₀ : ∀ i, Q₀ i ≤ Q i) (hQ : ∀ i, (Q i : Set ℂ) ⊆ A.image i) :
@@ -332,10 +342,10 @@ private theorem exists_norm_sub_le_sum (χ : SmoothPartitionOfUnity (Fin A.n) �
 /-! ### Finite dimension of the cokernel -/
 
 include hD hDs in
-/-- **The annihilator of the range is finite-dimensional.** On a closed surface, the continuous
-functionals on the `Lᵖ` `(0,1)`-forms vanishing on the range of the realization
-`W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` of a smooth real Cauchy–Riemann operator `D`, `1 < p < ∞`,
-form a finite-dimensional space. -/
+/-- *The annihilator of the range is finite-dimensional.* On a closed surface, the continuous
+functionals on the $`L^p` $`(0,1)`-forms vanishing on the range of the realization
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator
+{lean}`D`, $`1 < p < \infty`, form a finite-dimensional space. -/
 theorem finiteDimensional_orthogonalBilin_range_sobolevL (hp : 1 < p) (hp_top : p ≠ ⊤) :
     FiniteDimensional ℝ ((hD.sobolevL A hDs volume p).range.orthogonalBilin
       (topDualPairing ℝ (zeroOneSobolevSections A volume p 0)).flip) := by
@@ -386,9 +396,10 @@ theorem finiteDimensional_orthogonalBilin_range_sobolevL (hp : 1 < p) (hp_top : 
     ring
 
 include hD hDs in
-/-- **Finite-dimensional cokernel** (McDuff–Salamon, Theorem C.1.10 (i), for smooth operators on
-closed surfaces). On a closed surface, the realization `W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` of a
-smooth real Cauchy–Riemann operator `D`, `1 < p < ∞`, has finite-dimensional cokernel. -/
+/-- *Finite-dimensional cokernel* (McDuff–Salamon, Theorem C.1.10 (i), for smooth operators on
+closed surfaces). On a closed surface, the realization
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator
+{lean}`D`, $`1 < p < \infty`, has finite-dimensional cokernel. -/
 theorem finiteDimensional_quotient_range_sobolevL (hp : 1 < p) (hp_top : p ≠ ⊤) :
     FiniteDimensional ℝ
       (zeroOneSobolevSections A volume p 0 ⧸ (hD.sobolevL A hDs volume p).range) := by

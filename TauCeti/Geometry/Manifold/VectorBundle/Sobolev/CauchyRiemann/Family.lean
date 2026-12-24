@@ -8,64 +8,68 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Fredholm
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Incidence
 import TauCeti.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous families of real Cauchy–Riemann operators
 
-Let `M` be a closed complex curve and `V → M` a complex vector bundle with a finite bundle atlas
-`A`. The determinant orientations and incidence signs of real Cauchy–Riemann operators on `V` are
-transported along families `t ↦ L t` whose realizations `W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`
-depend continuously on `t` in operator norm
-(`TauCeti.IsRealCauchyRiemannOperator.detLineOrientationTransport_canonicalDetLineOrientation`,
-`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`). This file reduces
+Let $`M` be a closed complex curve and $`V \to M` a complex vector bundle with a finite bundle atlas
+$`A`. The determinant orientations and incidence signs of real Cauchy–Riemann operators on $`V` are
+transported along families $`t \mapsto L t` whose realizations
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` depend continuously on $`t` in operator norm
+({name}`TauCeti.IsRealCauchyRiemannOperator.detLineOrientationTransport_canonicalDetLineOrientation`,
+{name}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective`). This file reduces
 that continuity to a condition on the coefficients of the operators.
 
-Two smooth real Cauchy–Riemann operators on `V` differ by a term of order zero, and the
+Two smooth real Cauchy–Riemann operators on $`V` differ by a term of order zero, and the
 realization depends Lipschitz continuously on it: in the charts of the atlas, the realizations
 differ in norm by at most a constant times the supremum of the difference of the zeroth-order
-terms (`TauCeti.FiniteBundleAtlas.chartZeroOrder`) on the chart images
-(`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`). Hence:
+terms ({name}`TauCeti.FiniteBundleAtlas.chartZeroOrder`) on the chart images
+({name}`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_sobolevL_sub_le`). Hence:
 
-* if the zeroth-order terms of `L t` converge uniformly on the chart images to those of `D` along a
-  filter, the realizations of `L t` converge to that of `D` in operator norm
-  (`TauCeti.IsRealCauchyRiemannOperator.tendsto_sobolevL_of_tendstoUniformlyOn`);
-* if the zeroth-order terms of `L t` are jointly continuous in the parameter and the chart
-  coordinate at every point `(t₀, y)` with `y` in the closure of a chart image, the realizations
-  are continuous at `t₀`
-  (`TauCeti.IsRealCauchyRiemannOperator.continuousAt_sobolevL_of_continuousAt_chartZeroOrder`). The
-  closures of the chart images are compact, so joint continuity there gives uniform convergence
-  (`IsCompact.tendstoUniformlyOn_of_continuousAt`);
-* if the zeroth-order terms of `L t` are jointly continuous on the product of a set `s` of
-  parameters with the closure of each chart image, the realizations are continuous on `s`
-  (`TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL_of_continuousOn_chartZeroOrder`), by
-  the transverse uniform continuity `IsCompact.mem_uniformity_of_prod`.
+* if the zeroth-order terms of $`L(t)` converge uniformly on the chart images to those of $`D` along
+  a filter, the realizations of $`L(t)` converge to that of $`D` in operator norm
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.tendsto_sobolevL_of_tendstoUniformlyOn`);
+* if the zeroth-order terms of $`L(t)` are jointly continuous in the parameter and the chart
+  coordinate at every point $`(t_0, y)` with $`y` in the closure of a chart image, the realizations
+  are continuous at $`t_0`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.continuousAt_sobolevL_of_continuousAt_chartZeroOrder`).
+  The closures of the chart images are compact, so joint continuity there gives uniform convergence
+  ({name}`IsCompact.tendstoUniformlyOn_of_continuousAt`);
+* if the zeroth-order terms of $`L(t)` are jointly continuous on the product of a set $`s` of
+  parameters with the closure of each chart image, the realizations are continuous on $`s`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL_of_continuousOn_chartZeroOrder`),
+  by the transverse uniform continuity {name}`IsCompact.mem_uniformity_of_prod`.
 
 Consequently the incidence sign of a family whose zeroth-order terms are jointly continuous on an
 interval of parameters is constant as long as its incidence operators at the points stay bijective
-(`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective_of_continuousOn`). For
-the normal operators of an embedded pseudoholomorphic curve along a path of almost complex
+({forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective_of_continuousOn`).
+For the normal operators of an embedded pseudoholomorphic curve along a path of almost complex
 structures, once they are read on a fixed bundle, the hypothesis is a condition on their
 coefficients in the charts of the atlas; under it the sign with which the curve is counted through
 fixed points can only change where its incidence operator degenerates.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.tendsto_sobolevL_of_tendstoUniformlyOn`: convergence of the
-  realizations from uniform convergence of the zeroth-order terms on the chart images.
-* `TauCeti.IsRealCauchyRiemannOperator.continuousAt_sobolevL_of_continuousAt_chartZeroOrder`,
-  `TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL_of_continuousOn_chartZeroOrder` and
-  `TauCeti.IsRealCauchyRiemannOperator.continuous_sobolevL_of_continuousOn_chartZeroOrder`:
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.tendsto_sobolevL_of_tendstoUniformlyOn`: convergence
+  of the realizations from uniform convergence of the zeroth-order terms on the chart images.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.continuousAt_sobolevL_of_continuousAt_chartZeroOrder`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.continuousOn_sobolevL_of_continuousOn_chartZeroOrder`
+  and
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.continuous_sobolevL_of_continuousOn_chartZeroOrder`:
   continuity of the realizations from joint continuity of the zeroth-order terms.
-* `TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective_of_continuousOn`: the
-  incidence sign is constant along families with jointly continuous zeroth-order terms whose
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.incidenceSign_eq_of_forall_bijective_of_continuousOn`:
+  the incidence sign is constant along families with jointly continuous zeroth-order terms whose
   incidence operators stay bijective.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Appendix C.2 (real Cauchy–Riemann operators and their
   realizations).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (the signs of curves along paths of almost complex structures).
 -/
 
@@ -102,11 +106,11 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   (hLs : ∀ t, ContMDiffCovariantDerivativeOn F ∞ (L t) univ)
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Convergence of the realizations from convergence of the coefficients.** Let `L t` be smooth
-real Cauchy–Riemann operators on `V`, along a filter `l`, whose zeroth-order terms in the charts of
-the atlas (`TauCeti.FiniteBundleAtlas.chartZeroOrder`) converge uniformly on the chart images to
-those of a smooth real Cauchy–Riemann operator `D`. Then their realizations `W^{1,p} → Lᵖ`,
-`1 ≤ p < ∞`, converge to that of `D` in operator norm. -/
+/-- *Convergence of the realizations from convergence of the coefficients.* Let $`L(t)` be smooth
+real Cauchy–Riemann operators on {lean}`V`, along a filter {lean}`l`, whose zeroth-order terms in
+the charts of the atlas ({name}`TauCeti.FiniteBundleAtlas.chartZeroOrder`) converge uniformly on the
+chart images to those of a smooth real Cauchy–Riemann operator {lean}`D`. Then their realizations
+$`W^{1,p} \to L^p`, $`1 \le p < \infty`, converge to that of {lean}`D` in operator norm. -/
 theorem tendsto_sobolevL_of_tendstoUniformlyOn {l : Filter ι} (hp_top : p ≠ ⊤)
     (h : ∀ i, TendstoUniformlyOn (fun t ↦ A.chartZeroOrder (L t) i) (A.chartZeroOrder D i) l
       (A.image i)) :
@@ -130,11 +134,11 @@ theorem tendsto_sobolevL_of_tendstoUniformlyOn {l : Filter ι} (hp_top : p ≠ �
       rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
       nlinarith
 
-/-- **Continuity of the realizations in a parameter.** Let `L t` be smooth real Cauchy–Riemann
-operators on `V`, indexed by a topological space, whose zeroth-order terms in the charts of the
-atlas are jointly continuous in the parameter and the chart coordinate at every point `(t₀, y)`
-with `y` in the closure of a chart image. Then their realizations `W^{1,p} → Lᵖ`, `1 ≤ p < ∞`, are
-continuous in operator norm at `t₀`. -/
+/-- *Continuity of the realizations in a parameter.* Let $`L(t)` be smooth real Cauchy–Riemann
+operators on {lean}`V`, indexed by a topological space, whose zeroth-order terms in the charts of
+the atlas are jointly continuous in the parameter and the chart coordinate at every point
+$`(t_0, y)` with $`y` in the closure of a chart image. Then their realizations $`W^{1,p} \to L^p`,
+$`1 \le p < \infty`, are continuous in operator norm at {lean}`t₀`. -/
 theorem continuousAt_sobolevL_of_continuousAt_chartZeroOrder [TopologicalSpace ι] {t₀ : ι}
     (hp_top : p ≠ ⊤)
     (h : ∀ i, ∀ y ∈ closure (A.image i : Set ℂ),
@@ -143,11 +147,11 @@ theorem continuousAt_sobolevL_of_continuousAt_chartZeroOrder [TopologicalSpace �
   tendsto_sobolevL_of_tendstoUniformlyOn A (hL t₀) (hLs t₀) μ hL hLs hp_top fun i ↦
     ((A.isCompact_closure_image i).tendstoUniformlyOn_of_continuousAt (h i)).mono subset_closure
 
-/-- **Continuity of the realizations on a set of parameters.** Let `L t` be smooth real
-Cauchy–Riemann operators on `V`, indexed by a topological space, whose zeroth-order terms in the
-charts of the atlas are jointly continuous in the parameter and the chart coordinate on `s` times
-the closure of each chart image. Then their realizations `W^{1,p} → Lᵖ`, `1 ≤ p < ∞`, are
-continuous on `s` in operator norm. -/
+/-- *Continuity of the realizations on a set of parameters.* Let $`L(t)` be smooth real
+Cauchy–Riemann operators on {lean}`V`, indexed by a topological space, whose zeroth-order terms in
+the charts of the atlas are jointly continuous in the parameter and the chart coordinate on
+{lean}`s` times the closure of each chart image. Then their realizations $`W^{1,p} \to L^p`,
+$`1 \le p < \infty`, are continuous on {lean}`s` in operator norm. -/
 theorem continuousOn_sobolevL_of_continuousOn_chartZeroOrder [TopologicalSpace ι] {s : Set ι}
     (hp_top : p ≠ ⊤)
     (h : ∀ i, ContinuousOn (fun q : ι × ℂ ↦ A.chartZeroOrder (L q.1) i q.2)
@@ -163,10 +167,10 @@ theorem continuousOn_sobolevL_of_continuousOn_chartZeroOrder [TopologicalSpace �
     filter_upwards [hv] with t ht y hy
     exact hvu t ht y (subset_closure hy)
 
-/-- **Continuity of the realizations of a family.** If the zeroth-order terms of smooth real
-Cauchy–Riemann operators `L t` in the charts of the atlas are jointly continuous in the parameter
-and the chart coordinate on the product of the parameter space with the closure of each chart
-image, their realizations `W^{1,p} → Lᵖ`, `1 ≤ p < ∞`, depend continuously on `t` in operator
+/-- *Continuity of the realizations of a family.* If the zeroth-order terms of smooth real
+Cauchy–Riemann operators $`L(t)` in the charts of the atlas are jointly continuous in the parameter
+and the chart coordinate on the product of the parameter space with the closure of each chart image,
+their realizations $`W^{1,p} \to L^p`, $`1 \le p < \infty`, depend continuously on $`t` in operator
 norm. -/
 theorem continuous_sobolevL_of_continuousOn_chartZeroOrder [TopologicalSpace ι] (hp_top : p ≠ ⊤)
     (h : ∀ i, ContinuousOn (fun q : ι × ℂ ↦ A.chartZeroOrder (L q.1) i q.2)
@@ -174,12 +178,12 @@ theorem continuous_sobolevL_of_continuousOn_chartZeroOrder [TopologicalSpace ι]
     Continuous fun t ↦ (hL t).sobolevL A (hLs t) μ p :=
   continuousOn_univ.1 (continuousOn_sobolevL_of_continuousOn_chartZeroOrder A μ hL hLs hp_top h)
 
-/-- **The incidence sign is constant along families with continuous coefficients.** Let `L t` be
-smooth real Cauchy–Riemann operators on `V` whose zeroth-order terms in the charts of the atlas
-are jointly continuous in `t` and the chart coordinate on the product of the interval between `a`
-and `b` with the closure of each chart image, and whose incidence operators at the points `x`
-are bijective for every such `t`, `1 < p < ∞`. Then `L a` and `L b` have the same incidence sign
-at `x`. -/
+/-- *The incidence sign is constant along families with continuous coefficients.* Let $`L(t)` be
+smooth real Cauchy–Riemann operators on {lean}`V` whose zeroth-order terms in the charts of the
+atlas are jointly continuous in $`t` and the chart coordinate on the product of the interval between
+{lean}`a` and {lean}`b` with the closure of each chart image, and whose incidence operators at the
+points {lean}`x` are bijective for every such $`t`, $`1 < p < \infty`. Then {lean}`L a` and
+{lean}`L b` have the same incidence sign at {lean}`x`. -/
 theorem incidenceSign_eq_of_forall_bijective_of_continuousOn [∀ x, ContinuousSMul ℂ (V x)]
     {L : ℝ → (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hL : ∀ t, IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) (L t))

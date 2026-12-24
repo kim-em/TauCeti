@@ -12,74 +12,84 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Ba
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Analysis.Sobolev.Local.Wkp
 import TauCeti.Analysis.Sobolev.Wkp.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev spaces of sections over surfaces with boundary
 
-Let `M` be a `C¹` manifold modelled on the closed upper half-plane `ClosedUpperHalfPlane`, for
-instance a surface with boundary, and let `V → M` be a real vector bundle with finite-dimensional
-model fibre `F`. This file constructs the Banach space `W^{k,p}(V)` of sections of `V` whose
-coordinates in finitely many bundle charts are Sobolev functions of order `k`, for every natural
-number `k` and `1 ≤ p ≤ ∞`. It is the analogue for bases with boundary of
-`TauCeti.SobolevSection`, which treats boundaryless bases.
+Let $`M` be a $`C^1` manifold modelled on the closed upper half-plane
+{forward_lean (ns := TauCeti.BorderedSobolevSection)}`ClosedUpperHalfPlane`, for instance a surface
+with boundary, and let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F`.
+This file constructs the Banach space $`W^{k,p}(V)` of sections of $`V` whose coordinates in
+finitely many bundle charts are Sobolev functions of order $`k`, for every natural number $`k` and
+$`1 \le p \le \infty`. It is the analogue for bases with boundary of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic")}`TauCeti.SobolevSection`,
+which treats boundaryless bases.
 
-The charts are fixed by a finite bundle atlas
-`A : TauCeti.FiniteBundleAtlas ClosedUpperHalfPlane M F V`, read in `ℂ` as in
-`TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.HalfPlane`. The image of chart `i` is a
-relatively open subset of the closed upper half-plane; in `ℂ` it is
-`A.halfClosedImage i = Ω ∩ {0 ≤ im}` for an open set `Ω`, and its interior is the open set
-`A.halfImage i = Ω ∩ {0 < im}`. In chart `i` a section `s` is read as the `F`-valued function
-`A.halfCoord i s` on `ℂ`. Recording these readings on the interiors `A.halfImage i` gives the
-chart data `A.halfSectionChartData`, and the space is the general construction of
-`TauCeti.SectionChartData.sobolevSections` for them, with respect to Lebesgue measure: an element
-is a tuple of scalar Sobolev functions `w i j ∈ W^{k,p}(A.halfImage i)`, one for each chart and
-each basis vector of `F`, that are the components of a single section. The real axis is a
-Lebesgue null set, so nothing is lost by recording the components on the interiors of the chart
-images.
+The charts are fixed by a finite bundle atlas $`A`, a {name}`TauCeti.FiniteBundleAtlas` for
+{forward_lean (ns := TauCeti.BorderedSobolevSection)}`ClosedUpperHalfPlane`, $`M`, $`F` and $`V`,
+read in $`\mathbb{C}` as in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.HalfPlane`. The image of chart
+$`i` is a relatively open subset of the closed upper half-plane; in $`\mathbb{C}` it is
+$`\operatorname{halfClosedImage}_A(i) = \Omega \cap \{0 \le \operatorname{im}\}` for an open set
+$`\Omega`, and its interior is the open set
+$`\operatorname{halfImage}_A(i) = \Omega \cap \{0 < \operatorname{im}\}`. In chart $`i` a section
+$`s` is read as the $`F`-valued function {name}`TauCeti.FiniteBundleAtlas.halfCoord` applied to
+$`A`, $`i` and $`s` on $`\mathbb{C}`. Recording these readings on the interiors
+{name}`TauCeti.FiniteBundleAtlas.halfImage` of $`A` at $`i` gives the chart data
+{forward}`TauCeti.FiniteBundleAtlas.halfSectionChartData` of $`A`, and the space is the general
+construction of {name}`TauCeti.SectionChartData.sobolevSections` for them, with respect to Lebesgue
+measure: an element is a tuple of scalar Sobolev functions
+$`w(i, j) \in W^{k,p}(\operatorname{halfImage}_A(i))`, one for each chart and each basis vector of
+$`F`, that are the components of a single section. The real axis is a Lebesgue null set, so nothing
+is lost by recording the components on the interiors of the chart images.
 
 The general construction gives the cocycle characterization, closedness and the lower-order
 inclusion once chart transitions carry null sets to null sets
-(`TauCeti.FiniteBundleAtlas.aeTransition_halfSectionChartData`). This needs that chart transitions
-carry interior points to interior points
-(`TauCeti.FiniteBundleAtlas.halfTransition_mem_halfOverlap`) and are `C¹` on the interiors of the
-overlaps (`TauCeti.FiniteBundleAtlas.differentiableOn_halfTransition`). So the space is complete
-(`TauCeti.BorderedSobolevSection.instCompleteSpace`).
+({forward}`TauCeti.FiniteBundleAtlas.aeTransition_halfSectionChartData`). This needs that chart
+transitions carry interior points to interior points
+({name}`TauCeti.FiniteBundleAtlas.halfTransition_mem_halfOverlap`) and are $`C^1` on the interiors
+of the overlaps ({name}`TauCeti.FiniteBundleAtlas.differentiableOn_halfTransition`). So the space is
+complete ({forward}`TauCeti.BorderedSobolevSection.instCompleteSpace`).
 
-A `Cᵏ` section has `Cᵏ` chart coordinates up to the real axis, so their derivatives through order
-`k` are bounded on the chart images, which are relatively compact; this gives the injective linear
-map `TauCeti.BorderedSobolevSection.ofContMDiffSection` from `Cᵏ` sections, with a norm bound.
-Conversely, the chart expression of every element lies in the local Sobolev class
-`MemWkpLoc p (A.halfClosedImage i) k`, whose `Lᵖ` bounds reach the real axis
-(`TauCeti.BorderedSobolevSection.memWkpLoc_halfCoord`).
+A $`C^k` section has $`C^k` chart coordinates up to the real axis, so their derivatives through
+order $`k` are bounded on the chart images, which are relatively compact; this gives the injective
+linear map {forward}`TauCeti.BorderedSobolevSection.ofContMDiffSection` from $`C^k` sections, with a
+norm bound. Conversely, the chart expression of every element lies in the local Sobolev class
+{name}`TauCeti.MemWkpLoc` with exponent $`p`, set {name}`TauCeti.FiniteBundleAtlas.halfClosedImage`
+of $`A` at $`i` and order $`k`, whose $`L^p` bounds reach the real axis
+({forward}`TauCeti.BorderedSobolevSection.memWkpLoc_halfCoord`).
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.halfSectionChartData`: the chart data on the interiors of the chart
-  images.
-* `TauCeti.BorderedSobolevSection A p k`: the Banach space `W^{k,p}(V)`.
-* `TauCeti.BorderedSobolevSection.ofContMDiffSection`: `Cᵏ` sections as Sobolev sections.
+* {forward}`TauCeti.FiniteBundleAtlas.halfSectionChartData`: the chart data on the interiors of the
+  chart images.
+* {forward}`TauCeti.BorderedSobolevSection` of $`A`, $`p` and $`k`: the Banach space $`W^{k,p}(V)`.
+* {forward}`TauCeti.BorderedSobolevSection.ofContMDiffSection`: $`C^k` sections as Sobolev sections.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.aeTransition_halfSectionChartData`: chart transitions preserve null
-  sets.
-* `TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_halfImage`: the interiors of the chart images
-  have finite measure.
-* `TauCeti.BorderedSobolevSection.instCompleteSpace`: completeness.
-* `TauCeti.BorderedSobolevSection.norm_ofContMDiffSection_le`,
-  `TauCeti.BorderedSobolevSection.ofContMDiffSection_injective`: the norm bound and injectivity of
-  the inclusion of `Cᵏ` sections.
-* `TauCeti.BorderedSobolevSection.memWkpLoc_halfCoord`,
-  `TauCeti.BorderedSobolevSection.exists_section_memWkpLoc`: localization to the local Sobolev
-  classes on the chart images, up to the real axis.
-* `TauCeti.BorderedSobolevSection.eq_of_ae_eq_halfCoord`: an element is determined by the section
-  whose readings its chart data are.
+* {forward}`TauCeti.FiniteBundleAtlas.aeTransition_halfSectionChartData`: chart transitions preserve
+  null sets.
+* {forward}`TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_halfImage`: the interiors of the
+  chart images have finite measure.
+* {forward}`TauCeti.BorderedSobolevSection.instCompleteSpace`: completeness.
+* {forward}`TauCeti.BorderedSobolevSection.norm_ofContMDiffSection_le`,
+  {forward}`TauCeti.BorderedSobolevSection.ofContMDiffSection_injective`: the norm bound and
+  injectivity of the inclusion of $`C^k` sections.
+* {forward}`TauCeti.BorderedSobolevSection.memWkpLoc_halfCoord`,
+  {forward}`TauCeti.BorderedSobolevSection.exists_section_memWkpLoc`: localization to the local
+  Sobolev classes on the chart images, up to the real axis.
+* {forward}`TauCeti.BorderedSobolevSection.eq_of_ae_eq_halfCoord`: an element is determined by the
+  section whose readings its chart data are.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 and Appendix C.1.
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -104,10 +114,10 @@ variable (A : FiniteBundleAtlas ClosedUpperHalfPlane M F V)
 
 open Classical in
 /-- The chart data of a finite bundle atlas over a base with boundary: a section is read in chart
-`i` as `A.halfCoord i s` on the interior `A.halfImage i` of the image of the chart in `ℂ` and on the
-images of the overlaps under the chart transitions to chart `i`, and as `0` elsewhere. At each
-point the gluing of a family of functions is read off from the function of any chart containing
-the point. -/
+$`i` as {name}`TauCeti.FiniteBundleAtlas.halfCoord` applied to $`A`, $`i` and $`s` on the interior
+$`\operatorname{halfImage}_A(i)` of the image of the chart in $`\mathbb{C}` and on the images of the
+overlaps under the chart transitions to chart $`i`, and as $`0` elsewhere. At each point the gluing
+of a family of functions is read off from the function of any chart containing the point. -/
 @[expose] def halfSectionChartData : SectionChartData ℂ F (∀ x, V x) where
   n := A.n
   image := A.halfImage
@@ -173,24 +183,24 @@ theorem halfSectionChartData_coord_of_mem {i : Fin A.n} (s : ∀ x, V x) {z : �
     (hz : z ∈ A.halfImage i) : A.halfSectionChartData.coord i s z = A.halfCoord i s z :=
   indicator_of_mem (mem_union_left _ hz) _
 
-/-- Almost everywhere on the interior of the image of chart `i`, a section is read in the chart
-data of the atlas as `A.halfCoord i s`. -/
+/-- Almost everywhere on the interior of the image of chart {lean}`i`, a section is read in the
+chart data of the atlas as {lean}`A.halfCoord i s`. -/
 theorem halfSectionChartData_coord_ae_eq (i : Fin A.n) (s : ∀ x, V x) :
     A.halfSectionChartData.coord i s =ᵐ[volume.restrict (A.halfImage i : Set ℂ)]
       A.halfCoord i s := by
   filter_upwards [ae_restrict_mem (A.halfImage i).isOpen.measurableSet] with z hz
   exact A.halfSectionChartData_coord_of_mem s hz
 
-/-- On the interior of the image of chart `i`, a function is almost everywhere the reading of a
-section in the chart data of the atlas exactly when it is almost everywhere its reading
-`A.halfCoord i s`. -/
+/-- On the interior of the image of chart {lean}`i`, a function is almost everywhere the reading of
+a section in the chart data of the atlas exactly when it is almost everywhere its reading
+{lean}`A.halfCoord i s`. -/
 theorem ae_eq_halfSectionChartData_coord_iff {i : Fin A.n} {s : ∀ x, V x} {f : ℂ → F} :
     f =ᵐ[volume.restrict (A.halfImage i : Set ℂ)] A.halfSectionChartData.coord i s ↔
       f =ᵐ[volume.restrict (A.halfImage i : Set ℂ)] A.halfCoord i s :=
   ⟨fun h ↦ h.trans (A.halfSectionChartData_coord_ae_eq i s),
     fun h ↦ h.trans (A.halfSectionChartData_coord_ae_eq i s).symm⟩
 
-/-- The interior of the image of chart `i` has finite Lebesgue measure, since it lies in the
+/-- The interior of the image of chart {lean}`i` has finite Lebesgue measure, since it lies in the
 compact image of the closure of the chart domain. -/
 instance isFiniteMeasure_restrict_halfImage (i : Fin A.n) :
     IsFiniteMeasure (volume.restrict (A.halfImage i : Set ℂ)) :=
@@ -198,8 +208,8 @@ instance isFiniteMeasure_restrict_halfImage (i : Fin A.n) :
     ((measure_mono (A.halfImage_subset_extChartAt_image_closure_dom i)).trans_lt
       (A.isCompact_extChartAt_image_closure_dom i).measure_lt_top).ne
 
-/-- The image of chart `i` in the chart data `A.halfSectionChartData` has finite Lebesgue
-measure. -/
+/-- The image of chart {lean}`i` in the chart data {lean}`A.halfSectionChartData` has finite
+Lebesgue measure. -/
 instance isFiniteMeasure_restrict_halfSectionChartData_image (i : Fin A.halfSectionChartData.n) :
     IsFiniteMeasure (volume.restrict (A.halfSectionChartData.image i : Set ℂ)) :=
   A.isFiniteMeasure_restrict_halfImage i
@@ -217,7 +227,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
 
 variable (A : FiniteBundleAtlas ClosedUpperHalfPlane M F V) (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
 
-/-- **Chart transitions preserve null sets** on the interiors of the chart images. -/
+/-- *Chart transitions preserve null sets* on the interiors of the chart images. -/
 theorem FiniteBundleAtlas.aeTransition_halfSectionChartData
     [IsManifold closedUpperHalfPlaneModel 1 M] : A.halfSectionChartData.AETransition volume := by
   refine A.halfSectionChartData.aeTransition_of_differentiableOn
@@ -231,13 +241,13 @@ theorem FiniteBundleAtlas.aeTransition_halfSectionChartData
 
 variable [FiniteDimensional ℝ F]
 
-/-- The Sobolev space `W^{k,p}(V)` of sections of `V` over a base with boundary, with respect to
-the finite bundle atlas `A`: the tuples of chartwise Sobolev components of sections on the
+/-- The Sobolev space $`W^{k,p}(V)` of sections of {lean}`V` over a base with boundary, with respect
+to the finite bundle atlas {lean}`A`: the tuples of chartwise Sobolev components of sections on the
 interiors of the chart images, with the maximum of the component norms. -/
 abbrev BorderedSobolevSection : Type :=
   A.halfSectionChartData.sobolevSections volume p k
 
-/-- **Completeness.** The Sobolev space of sections of a vector bundle over a base with boundary
+/-- *Completeness.* The Sobolev space of sections of a vector bundle over a base with boundary
 is a Banach space. -/
 instance BorderedSobolevSection.instCompleteSpace [IsManifold closedUpperHalfPlaneModel 1 M] :
     CompleteSpace (BorderedSobolevSection A p k) :=
@@ -260,17 +270,18 @@ open FiniteBundleAtlas
 variable [IsManifold closedUpperHalfPlaneModel k M]
   [ContMDiffVectorBundle k F V closedUpperHalfPlaneModel]
 
-/-- The `j`th component of the chart coordinates of a `Cᵏ` section is `Cᵏ` up to the boundary. -/
+/-- The {lean}`j`th component of the chart coordinates of a $`C^k` section is $`C^k` up to the
+boundary. -/
 private theorem contDiffOn_coord_halfCoord (s : Cₛ^k⟮closedUpperHalfPlaneModel; F, V⟯)
     (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     ContDiffOn ℝ k (fun z ↦ (finBasis ℝ F).coord j (A.halfCoord i s z)) (A.halfChartSet i) :=
   (LinearMap.toContinuousLinearMap ((finBasis ℝ F).coord j)).contDiff.comp_contDiffOn
     (A.contDiffOn_halfCoord s.contMDiff i)
 
-/-- The component of the chart coordinates of a `Cᵏ` section along the `j`th vector of the basis
-`Module.finBasis ℝ F` is a `W^{k,p}` function on the interior of the image of chart `i`: its
-classical derivatives extend continuously to the compact image of the closure of the chart domain,
-so they are bounded. -/
+/-- The component of the chart coordinates of a $`C^k` section along the {lean}`j`th vector of the
+basis {lean}`Module.finBasis ℝ F` is a $`W^{k,p}` function on the interior of the image of chart
+{lean}`i`: its classical derivatives extend continuously to the compact image of the closure of the
+chart domain, so they are bounded. -/
 private theorem exists_value_ae_eq_halfCoord (s : Cₛ^k⟮closedUpperHalfPlaneModel; F, V⟯)
     (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     ∃ w : Wkp volume (A.halfImage i) p k, (Wkp.value k w : ℂ → ℝ)
@@ -296,9 +307,10 @@ private theorem exists_value_ae_eq_halfCoord (s : Cₛ^k⟮closedUpperHalfPlaneM
       (A.halfImage_subset_halfChartSet i))).of_le (by exact_mod_cast hl))
     (A.halfImage_subset_halfChartSet i hz)
 
-/-- **`Cᵏ` sections are Sobolev sections.** The linear map sending a `Cᵏ` section `s` of `V` to the
-element of `W^{k,p}(V)` whose components in chart `i` are the components of `A.halfCoord i s` in
-the basis `Module.finBasis ℝ F`. -/
+/-- *$`C^k` sections are Sobolev sections.* The linear map sending a $`C^k` section $`s` of
+{lean}`V` to the element of $`W^{k,p}(V)` whose components in chart $`i` are the components of
+{name}`TauCeti.FiniteBundleAtlas.halfCoord` applied to $`A`, $`i` and $`s` in the basis
+{lean}`Module.finBasis ℝ F`. -/
 def ofContMDiffSection :
     Cₛ^k⟮closedUpperHalfPlaneModel; F, V⟯ →ₗ[ℝ] BorderedSobolevSection A p k :=
   A.halfSectionChartData.ofComponents volume p k
@@ -306,8 +318,9 @@ def ofContMDiffSection :
       map_smul' := ContMDiffSection.coe_smul }
     (exists_value_ae_eq_halfCoord A p k)
 
-/-- The chart data in chart `i` of the Sobolev section of a `Cᵏ` section `s` are the chart
-coordinates `A.halfCoord i s`, almost everywhere on the interior of the image of the chart. -/
+/-- The chart data in chart {lean}`i` of the Sobolev section of a $`C^k` section {lean}`s` are the
+chart coordinates {lean}`A.halfCoord i s`, almost everywhere on the interior of the image of the
+chart. -/
 theorem chartValueL_ofContMDiffSection_ae (s : Cₛ^k⟮closedUpperHalfPlaneModel; F, V⟯)
     (i : Fin A.n) :
     A.halfSectionChartData.chartValueL volume p k i (ofContMDiffSection A p k s)
@@ -315,9 +328,10 @@ theorem chartValueL_ofContMDiffSection_ae (s : Cₛ^k⟮closedUpperHalfPlaneMode
   (A.halfSectionChartData.chartValueL_ofComponents_ae volume p k _ _ s i).trans
     (A.halfSectionChartData_coord_ae_eq i s)
 
-/-- **Norm bound.** The norm of the Sobolev section of a `Cᵏ` section `s` is at most the sum, over
-all charts `i` and basis vectors `j`, of the `Lᵖ` norms on `A.halfImage i` of the classical
-derivatives of orders `0` through `k` of the components of `A.halfCoord i s`. -/
+/-- *Norm bound.* The norm of the Sobolev section of a $`C^k` section {lean}`s` is at most the sum,
+over all charts $`i` and basis vectors $`j`, of the $`L^p` norms on $`\operatorname{halfImage}_A(i)`
+of the classical derivatives of orders $`0` through {lean}`k` of the components of
+{name}`TauCeti.FiniteBundleAtlas.halfCoord` applied to $`A`, $`i` and $`s`. -/
 theorem norm_ofContMDiffSection_le (s : Cₛ^k⟮closedUpperHalfPlaneModel; F, V⟯) :
     ‖ofContMDiffSection A p k s‖ ≤ ∑ i, ∑ j, ∑ l ∈ Finset.range (k + 1),
       lpNorm (iteratedFDeriv ℝ l fun z ↦ (finBasis ℝ F).coord j (A.halfCoord i s z)) p
@@ -328,7 +342,7 @@ theorem norm_ofContMDiffSection_le (s : Cₛ^k⟮closedUpperHalfPlaneModel; F, V
       ((A.halfSectionChartData.value_ofComponents_ae volume p k _ _ s i j).trans
         ((A.halfSectionChartData_coord_ae_eq i s).fun_comp _))
 
-/-- **Injectivity.** A `Cᵏ` section whose Sobolev section vanishes is zero: its chart coordinates
+/-- *Injectivity.* A $`C^k` section whose Sobolev section vanishes is zero: its chart coordinates
 vanish almost everywhere on the interiors of the chart images, hence everywhere there by
 continuity, and hence also on the real axis, whose points are limits of interior points. -/
 theorem ofContMDiffSection_injective : Function.Injective (ofContMDiffSection A p k) := by
@@ -382,10 +396,12 @@ namespace BorderedSobolevSection
 
 open FiniteBundleAtlas
 
-/-- **Localization up to the boundary.** If the chart data of an element `w` of `W^{k,p}(V)` are
-the coordinates of the section `s`, then in every chart `i` the chart expression `A.halfCoord i s`
-lies in the local Sobolev class `MemWkpLoc p (A.halfClosedImage i) k` on the image of the chart in
-the closed upper half-plane, with `Lᵖ` bounds on compact sets reaching the real axis. -/
+/-- *Localization up to the boundary.* If the chart data of an element {lean}`w` of $`W^{k,p}(V)`
+are the coordinates of the section {lean}`s`, then in every chart {lean}`i` the chart expression
+{lean}`A.halfCoord i s` lies in the local Sobolev class {name}`TauCeti.MemWkpLoc` with exponent
+$`p`, set {name}`TauCeti.FiniteBundleAtlas.halfClosedImage` of $`A` at $`i` and order $`k` on the
+image of the chart in the closed upper half-plane, with $`L^p` bounds on compact sets reaching the
+real axis. -/
 theorem memWkpLoc_halfCoord (w : BorderedSobolevSection A p k) {s : ∀ x, V x}
     (hs : ∀ i, A.halfSectionChartData.chartValueL volume p k i w
       =ᵐ[volume.restrict (A.halfImage i : Set ℂ)] A.halfCoord i s)
@@ -398,9 +414,10 @@ theorem memWkpLoc_halfCoord (w : BorderedSobolevSection A p k) {s : ∀ x, V x}
             ((hs i).trans (A.halfSectionChartData_coord_ae_eq i s).symm) j).trans
               ((A.halfSectionChartData_coord_ae_eq i s).fun_comp _)))
 
-/-- **Localization up to the boundary.** Every element of `W^{k,p}(V)` consists of the components
-of a section whose chart expression in every chart `i` lies in the local Sobolev class
-`MemWkpLoc p (A.halfClosedImage i) k`. -/
+/-- *Localization up to the boundary.* Every element of $`W^{k,p}(V)` consists of the components of
+a section whose chart expression in every chart $`i` lies in the local Sobolev class
+{name}`TauCeti.MemWkpLoc` with exponent $`p`, set {name}`TauCeti.FiniteBundleAtlas.halfClosedImage`
+of $`A` at $`i` and order $`k`. -/
 theorem exists_section_memWkpLoc (w : BorderedSobolevSection A p k) :
     ∃ s : ∀ x, V x, (∀ i, A.halfSectionChartData.chartValueL volume p k i w
       =ᵐ[volume.restrict (A.halfImage i : Set ℂ)] A.halfCoord i s) ∧
@@ -409,8 +426,9 @@ theorem exists_section_memWkpLoc (w : BorderedSobolevSection A p k) :
   have hs' (i : Fin A.n) := (hs i).trans (A.halfSectionChartData_coord_ae_eq i s)
   exact ⟨s, hs', memWkpLoc_halfCoord w hs'⟩
 
-/-- **Uniqueness.** Two elements of `W^{k,p}(V)` whose chart data are the readings
-`A.halfCoord i s` of the same section are equal. -/
+/-- *Uniqueness.* Two elements of $`W^{k,p}(V)` whose chart data are the readings
+{name}`TauCeti.FiniteBundleAtlas.halfCoord` applied to $`A`, $`i` and $`s` of the same section are
+equal. -/
 theorem eq_of_ae_eq_halfCoord {w w' : BorderedSobolevSection A p k} {s : ∀ x, V x}
     (hw : ∀ i, A.halfSectionChartData.chartValueL volume p k i w
       =ᵐ[volume.restrict (A.halfImage i : Set ℂ)] A.halfCoord i s)
@@ -421,9 +439,10 @@ theorem eq_of_ae_eq_halfCoord {w w' : BorderedSobolevSection A p k} {s : ∀ x, 
     (fun i ↦ A.ae_eq_halfSectionChartData_coord_iff.2 (hw i))
     (fun i ↦ A.ae_eq_halfSectionChartData_coord_iff.2 (hw' i))
 
-/-- **Sections with Sobolev components are Sobolev sections.** If every component of the reading
-of a section `s` in every chart `j`, on the interior `A.halfImage j` of the chart image, is a
-`W^{k,p}` function, some element of `W^{k,p}(V)` has chart data equal to the readings of `s`. -/
+/-- *Sections with Sobolev components are Sobolev sections.* If every component of the reading of a
+section {lean}`s` in every chart $`j`, on the interior $`\operatorname{halfImage}_A(j)` of the chart
+image, is a $`W^{k,p}` function, some element of $`W^{k,p}(V)` has chart data equal to the readings
+of {lean}`s`. -/
 theorem exists_chartValueL_ae_eq_halfCoord_of_forall_exists_wkp {s : ∀ x, V x}
     (h : ∀ (j : Fin A.n) (m : Fin (finrank ℝ F)), ∃ v : Wkp volume (A.halfImage j) p k,
       (Wkp.value k v : ℂ → ℝ) =ᵐ[volume.restrict (A.halfImage j : Set ℂ)]

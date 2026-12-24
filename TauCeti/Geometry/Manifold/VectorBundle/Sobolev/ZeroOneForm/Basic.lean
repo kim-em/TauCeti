@@ -12,81 +12,91 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.FiberMap
 public import TauCeti.Topology.VectorBundle.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sobolev `(0,1)`-forms over a complex curve
+# Sobolev $`(0,1)`-forms over a complex curve
 
-Let `M` be a complex curve without boundary, a complex manifold modelled on `ℂ`, and let `V → M`
-be a complex vector bundle with finite-dimensional model fibre `F`, regarded as a real vector
-bundle. A `V`-valued one-form `η : T_x M → V x` is a `(0,1)`-form when it is complex antilinear,
-`η (i v) = -(i • η v)` (`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm` for the almost
-complex structure `TauCeti.SmoothAlmostComplexStructure.ofComplexManifold ℂ M`). This file
-constructs the target space `W^{k,p}(Σ, Λ^{0,1} ⊗_ℂ V)` of real Cauchy–Riemann operators on a
+Let $`M` be a complex curve without boundary, a complex manifold modelled on $`\mathbb{C}`, and let
+$`V \to M` be a complex vector bundle with finite-dimensional model fibre $`F`, regarded as a real
+vector bundle. A $`V`-valued one-form $`\eta : T_x M \to V x` is a $`(0,1)`-form when it is complex
+antilinear, $`\eta(i v) = -(i \cdot \eta(v))`
+({name}`TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm` for the almost complex structure
+{name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold` ℂ M). This file constructs the target
+space $`W^{k,p}(\Sigma, \Lambda^{0,1} \otimes_{\mathbb{C}} V)` of real Cauchy–Riemann operators on a
 compact boundaryless curve as a closed subspace of the Sobolev space
-`TauCeti.SobolevSection A.tangentHom μ p k` of `V`-valued one-forms, built on the charts of a
-finite bundle atlas `A` of `V`.
+$`\operatorname{SobolevSection}(\operatorname{tangentHom}(A), \mu, p, k)` of $`V`-valued one-forms,
+built on the charts of a finite bundle atlas $`A` of $`V`.
 
-In chart `i` a one-form is read through the preferred trivializations of the tangent bundle and of
-`V`, which are both complex linear: the first is the derivative of a holomorphic chart transition
-and the second comes from the complex vector bundle structure. So a one-form is a `(0,1)`-form at
-a point exactly when its chart reading `η : ℂ →L[ℝ] F` is complex antilinear, and the
-`(0,1)`-projection `η ↦ ½ (η + i • η ∘ i)` acts on chart readings by a constant linear map of the
-model fibre `ℂ →L[ℝ] F`, the complex antilinear part `ContinuousLinearMap.complexAntilinearPartL`
-(`TauCeti.FiniteBundleAtlas.isZeroOneForm_iff_coord_tangentHom`,
-`TauCeti.FiniteBundleAtlas.coord_tangentHom_zeroOnePart`, which hold for complex manifolds of any
-dimension). The space `TauCeti.zeroOneSobolevSections A μ p k` consists of the elements whose
-chart data are complex antilinear almost everywhere in every chart. It is the kernel of
-continuous linear maps, hence closed and complete. Applying the constant linear map to the
-components in every chart gives a continuous projection onto it (`TauCeti.zeroOnePartSobolevL`),
-which lifts the pointwise `(0,1)`-projection
-`TauCeti.SmoothAlmostComplexStructure.zeroOnePart`; so the subspace is complemented.
+In chart $`i` a one-form is read through the preferred trivializations of the tangent bundle and of
+$`V`, which are both complex linear: the first is the derivative of a holomorphic chart transition
+and the second comes from the complex vector bundle structure. So a one-form is a $`(0,1)`-form at a
+point exactly when its chart reading $`\eta`, a continuous real-linear map from $`\mathbb{C}` to
+$`F`, is complex antilinear, and the $`(0,1)`-projection
+$`\eta \mapsto \tfrac{1}{2}(\eta + i \cdot \eta \circ i)` acts on chart readings by a constant
+linear map of the model fibre of continuous real-linear maps from $`\mathbb{C}` to $`F`, the complex
+antilinear part {name}`ContinuousLinearMap.complexAntilinearPartL`
+({forward}`TauCeti.FiniteBundleAtlas.isZeroOneForm_iff_coord_tangentHom`,
+{forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_zeroOnePart`, which hold for complex manifolds
+of any dimension). The space {forward}`TauCeti.zeroOneSobolevSections` A μ p k consists of the
+elements whose chart data are complex antilinear almost everywhere in every chart. It is the kernel
+of continuous linear maps, hence closed and complete. Applying the constant linear map to the
+components in every chart gives a continuous projection onto it
+({forward}`TauCeti.zeroOnePartSobolevL`), which lifts the pointwise $`(0,1)`-projection
+{name}`TauCeti.SmoothAlmostComplexStructure.zeroOnePart`; so the subspace is complemented.
 
 ## Main definitions
 
-* `TauCeti.zeroOneSobolevSections A μ p k`: the `(0,1)`-forms in `W^{k,p}` of `V`-valued
+* {forward}`TauCeti.zeroOneSobolevSections` A μ p k: the $`(0,1)`-forms in $`W^{k,p}` of $`V`-valued
   one-forms.
-* `TauCeti.zeroOnePartSobolevL`: the continuous `(0,1)`-projection onto it.
-* `TauCeti.zeroOneLowerOrdersL`: the inclusion of order `k + d` into order `k`.
+* {forward}`TauCeti.zeroOnePartSobolevL`: the continuous $`(0,1)`-projection onto it.
+* {forward}`TauCeti.zeroOneLowerOrdersL`: the inclusion of order $`k + d` into order $`k`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.isZeroOneForm_iff_coord_tangentHom`,
-  `TauCeti.FiniteBundleAtlas.coord_tangentHom_zeroOnePart`: on the image of a chart, a one-form is a
-  `(0,1)`-form exactly when its reading is complex antilinear, and its `(0,1)`-part is read as the
-  complex antilinear part of its reading.
-* `TauCeti.FiniteBundleAtlas.complexAntilinearPartL_coordChangeL_comp`: taking the complex
-  antilinear part commutes with the one-form coordinate change `η ↦ g ∘ η ∘ dτ` on overlaps.
-* `TauCeti.mem_zeroOneSobolevSections_iff`: membership is complex antilinearity of the chart data
-  almost everywhere.
-* `TauCeti.mem_zeroOneSobolevSections_iff_isZeroOneForm`: an element whose chart data are the
-  readings of a one-form `θ` is a `(0,1)`-form exactly when `θ` is a `(0,1)`-form almost
-  everywhere in every chart.
-* `TauCeti.isClosed_zeroOneSobolevSections`, `TauCeti.zeroOneSobolevSections.instCompleteSpace`:
-  the subspace is closed and complete.
-* `TauCeti.zeroOneSobolevSections.instNormedAddCommGroup`,
-  `TauCeti.zeroOneSobolevSections.instNormedSpace`: the subspace is a normed space.
-* `TauCeti.zeroOnePartSobolevL_coe`, `TauCeti.closedComplemented_zeroOneSobolevSections`: the
-  projection fixes `(0,1)`-forms, and the subspace is complemented.
-* `TauCeti.chartValueL_zeroOnePartSobolevL_ae`, `TauCeti.zeroOnePartSobolevL_eq_zero_iff`: the
-  projection acts on chart data by `ContinuousLinearMap.complexAntilinearPartL`, and its kernel
-  consists of the elements whose chart data are complex linear almost everywhere.
-* `TauCeti.chartValueL_zeroOnePartSobolevL_ae_coord`: the projection lifts the pointwise
-  `(0,1)`-projection of one-forms.
-* `TauCeti.FiniteBundleAtlas.isZeroOneForm_smul_chartSection`: a one-form read in a chart as
-  antilinear maps, cut off outside the chart domain, is a `(0,1)`-form.
-* `TauCeti.ofContMDiffSection_mem_zeroOneSobolevSections`: `Cᵏ` `(0,1)`-forms are Sobolev
-  `(0,1)`-forms.
-* `TauCeti.mem_zeroOneSobolevSections_of_isZeroOneForm`: an element whose chart data are the
-  readings of a `(0,1)`-form, for instance of a smooth one, is a Sobolev `(0,1)`-form.
-* `TauCeti.zeroOneLowerOrdersL_zeroOnePartSobolevL`:
+* {forward}`TauCeti.FiniteBundleAtlas.isZeroOneForm_iff_coord_tangentHom`,
+  {forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_zeroOnePart`: on the image of a chart, a
+  one-form is a $`(0,1)`-form exactly when its reading is complex antilinear, and its $`(0,1)`-part
+  is read as the complex antilinear part of its reading.
+* {forward}`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_coordChangeL_comp`: taking the complex
+  antilinear part commutes with the one-form coordinate change
+  $`\eta \mapsto g \circ \eta \circ d\tau` on overlaps.
+* {forward}`TauCeti.mem_zeroOneSobolevSections_iff`: membership is complex antilinearity of the
+  chart data almost everywhere.
+* {forward}`TauCeti.mem_zeroOneSobolevSections_iff_isZeroOneForm`: an element whose chart data are
+  the readings of a one-form $`\theta` is a $`(0,1)`-form exactly when $`\theta` is a $`(0,1)`-form
+  almost everywhere in every chart.
+* {forward}`TauCeti.isClosed_zeroOneSobolevSections`,
+  {forward}`TauCeti.zeroOneSobolevSections.instCompleteSpace`: the subspace is closed and complete.
+* {forward}`TauCeti.zeroOneSobolevSections.instNormedAddCommGroup`,
+  {forward}`TauCeti.zeroOneSobolevSections.instNormedSpace`: the subspace is a normed space.
+* {forward}`TauCeti.zeroOnePartSobolevL_coe`,
+  {forward}`TauCeti.closedComplemented_zeroOneSobolevSections`: the projection fixes $`(0,1)`-forms,
+  and the subspace is complemented.
+* {forward}`TauCeti.chartValueL_zeroOnePartSobolevL_ae`,
+  {forward}`TauCeti.zeroOnePartSobolevL_eq_zero_iff`: the projection acts on chart data by
+  {name}`ContinuousLinearMap.complexAntilinearPartL`, and its kernel consists of the elements whose
+  chart data are complex linear almost everywhere.
+* {forward}`TauCeti.chartValueL_zeroOnePartSobolevL_ae_coord`: the projection lifts the pointwise
+  $`(0,1)`-projection of one-forms.
+* {forward}`TauCeti.FiniteBundleAtlas.isZeroOneForm_smul_chartSection`: a one-form read in a chart
+  as antilinear maps, cut off outside the chart domain, is a $`(0,1)`-form.
+* {forward}`TauCeti.ofContMDiffSection_mem_zeroOneSobolevSections`: $`C^k` $`(0,1)`-forms are
+  Sobolev $`(0,1)`-forms.
+* {forward}`TauCeti.mem_zeroOneSobolevSections_of_isZeroOneForm`: an element whose chart data are
+  the readings of a $`(0,1)`-form, for instance of a smooth one, is a Sobolev $`(0,1)`-form.
+* {forward}`TauCeti.zeroOneLowerOrdersL_zeroOnePartSobolevL`:
   the projection commutes with lowering the order.
-* `TauCeti.zeroOneLowerOrdersL_zero`, `TauCeti.zeroOneLowerOrdersL_zeroOneLowerOrdersL`,
-  `TauCeti.zeroOneLowerOrdersL_injective`: identity, transitivity and injectivity of the order
-  inclusions.
+* {forward}`TauCeti.zeroOneLowerOrdersL_zero`,
+  {forward}`TauCeti.zeroOneLowerOrdersL_zeroOneLowerOrdersL`,
+  {forward}`TauCeti.zeroOneLowerOrdersL_injective`: identity, transitivity and injectivity of the
+  order inclusions.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 and C.2.
 -/
 
@@ -104,7 +114,7 @@ universe u
 
 namespace TauCeti
 
-/-! ### Chart readings of `(0,1)`-forms -/
+/-! ### Chart readings of $`(0,1)`-forms -/
 
 namespace FiniteBundleAtlas
 
@@ -120,8 +130,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
   (A : FiniteBundleAtlas E M F V)
 
 variable [IsScalarTower ℝ ℂ F] [∀ x, IsScalarTower ℝ ℂ (V x)] [∀ x, ContinuousSMul ℂ (V x)] in
-/-- The `(0,1)`-part of a one-form is read in a chart as the complex antilinear part
-`ContinuousLinearMap.complexAntilinearPartL` of its reading. -/
+/-- The $`(0,1)`-part of a one-form is read in a chart as the complex antilinear part
+{name}`ContinuousLinearMap.complexAntilinearPartL` of its reading. -/
 theorem coord_tangentHom_zeroOnePart (i : Fin A.n)
     (θ : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) (y : E) :
     A.tangentHom.coord i (fun x ↦ (ofComplexManifold E M).zeroOnePart (θ x)) y =
@@ -137,7 +147,7 @@ theorem coord_tangentHom_zeroOnePart (i : Fin A.n)
     simp [ContinuousLinearMap.inCoordinates, Trivialization.symmL_apply_of_notMem _ hx']
 
 /-- On the image of a chart, a one-form is read as a complex antilinear map exactly when it is a
-`(0,1)`-form at the corresponding point. -/
+$`(0,1)`-form at the corresponding point. -/
 theorem isZeroOneForm_iff_coord_tangentHom (i : Fin A.n)
     (θ : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) {y : E} (hy : y ∈ A.image i) :
     (ofComplexManifold E M).IsZeroOneForm (θ ((A.chart i).symm y)) ↔
@@ -149,8 +159,8 @@ theorem isZeroOneForm_iff_coord_tangentHom (i : Fin A.n)
     (A.dom_subset_baseSet i (A.symm_mem_dom hy))
 
 variable [∀ x, IsScalarTower ℝ ℂ (V x)] in
-/-- A real multiple of the one-form that reads in chart `i` as `G`, and vanishes off the chart
-domain, is a `(0,1)`-form if `G` takes complex antilinear values on the chart image. -/
+/-- A real multiple of the one-form that reads in chart {lean}`i` as {lean}`G`, and vanishes off the
+chart domain, is a $`(0,1)`-form if {lean}`G` takes complex antilinear values on the chart image. -/
 theorem isZeroOneForm_smul_chartSection {i : Fin A.n} {G : E → E →L[ℝ] F}
     (hG : ∀ z ∈ A.image i, ∀ v, G z (Complex.I • v) = -(Complex.I • G z v)) (c : ℝ) (x : M) :
     (ofComplexManifold E M).IsZeroOneForm (c • A.tangentHom.chartSection i G x) := by
@@ -180,10 +190,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(
 variable [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [∀ x, Module ℂ (V x)]
   [∀ x, IsScalarTower ℝ ℂ (V x)] [VectorBundle ℂ F V]
 
-/-- On the overlap of charts `i` and `i'`, the complex antilinear part commutes with the
-coordinate change of one-forms: `∂bar (g ∘ L ∘ dτ) = g ∘ ∂bar L ∘ dτ`, since both the coordinate
-change `g` of the complex vector bundle `V` and the derivative of the holomorphic chart transition
-`τ` are complex linear. -/
+/-- On the overlap of charts {lean}`i` and {lean}`i'`, the complex antilinear part commutes with the
+coordinate change of one-forms:
+$`\bar\partial(g \circ L \circ d\tau) = g \circ \bar\partial L \circ d\tau`, since both the
+coordinate change $`g` of the complex vector bundle {lean}`V` and the derivative of the holomorphic
+chart transition $`\tau` are complex linear. -/
 theorem complexAntilinearPartL_coordChangeL_comp {i i' : Fin A.n} {y : ℂ}
     (hy : y ∈ A.overlap i i') (L : ℂ →L[ℝ] F) :
     complexAntilinearPartL (((A.triv i).coordChangeL ℝ (A.triv i') ((A.chart i').symm y) :
@@ -229,13 +240,15 @@ private theorem mem_image_of_mem_image_tangentHom {i : Fin A.n} {y : ℂ}
     (hy : y ∈ A.tangentHom.sectionChartData.image i) : y ∈ A.image i :=
   A.mem_image.2 (A.tangentHom.mem_image.1 hy)
 
-/-! ### The Sobolev space of `(0,1)`-forms -/
+/-! ### The Sobolev space of $`(0,1)`-forms -/
 
 variable (μ : Measure ℂ) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
 
-/-- The `(0,1)`-forms in the Sobolev space `W^{k,p}` of `V`-valued one-forms on a complex curve,
-the space `W^{k,p}(Σ, Λ^{0,1} ⊗_ℂ V)`: the elements whose chart data are complex antilinear almost
-everywhere on the image of every chart (`TauCeti.mem_zeroOneSobolevSections_iff`). -/
+/-- The $`(0,1)`-forms in the Sobolev space $`W^{k,p}` of {lean}`V`-valued one-forms on a complex
+curve, the space $`W^{k,p}(\Sigma, \Lambda^{0,1} \otimes_{\mathbb{C}} V)`: the elements whose chart
+data are complex antilinear almost everywhere on the image of every chart
+({forward}`TauCeti.mem_zeroOneSobolevSections_iff`).
+-/
 def zeroOneSobolevSections : Submodule ℝ (SobolevSection A.tangentHom μ p k) :=
   ⨅ i : Fin A.n, LinearMap.ker
     (((complexAntilinearPartL - ContinuousLinearMap.id ℝ (ℂ →L[ℝ] F)).compLpL p _).comp
@@ -244,8 +257,8 @@ def zeroOneSobolevSections : Submodule ℝ (SobolevSection A.tangentHom μ p k) 
 
 variable {A μ p k}
 
-/-- An element of `W^{k,p}` of `V`-valued one-forms is a `(0,1)`-form exactly when its chart data
-are complex antilinear almost everywhere on the image of every chart. -/
+/-- An element of $`W^{k,p}` of {lean}`V`-valued one-forms is a $`(0,1)`-form exactly when its chart
+data are complex antilinear almost everywhere on the image of every chart. -/
 theorem mem_zeroOneSobolevSections_iff {w : SobolevSection A.tangentHom μ p k} :
     w ∈ zeroOneSobolevSections A μ p k ↔
       ∀ i, ∀ᵐ y ∂μ.restrict (A.tangentHom.sectionChartData.image i), ∀ v : ℂ,
@@ -269,9 +282,9 @@ theorem mem_zeroOneSobolevSections_iff {w : SobolevSection A.tangentHom μ p k} 
     exact sub_eq_zero.trans complexAntilinearPartL_eq_self_iff
   exact ⟨fun h ↦ key.1 (hc.symm.trans h), fun h ↦ hc.trans (key.2 h)⟩
 
-/-- An element of `W^{k,p}` of `V`-valued one-forms whose chart data are the readings of a
-one-form `θ` is a `(0,1)`-form exactly when `θ` is a `(0,1)`-form almost everywhere in every
-chart. -/
+/-- An element of $`W^{k,p}` of {lean}`V`-valued one-forms whose chart data are the readings of a
+one-form {lean}`θ` is a $`(0,1)`-form exactly when {lean}`θ` is a $`(0,1)`-form almost everywhere in
+every chart. -/
 theorem mem_zeroOneSobolevSections_iff_isZeroOneForm {w : SobolevSection A.tangentHom μ p k}
     {θ : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hw : ∀ i, A.tangentHom.sectionChartData.chartValueL μ p k i w
@@ -285,8 +298,8 @@ theorem mem_zeroOneSobolevSections_iff_isZeroOneForm {w : SobolevSection A.tange
     ae_restrict_mem (A.tangentHom.sectionChartData.image i).isOpen.measurableSet] with y h hy
   rw [h, A.isZeroOneForm_iff_coord_tangentHom i θ (mem_image_of_mem_image_tangentHom hy)]
 
-/-- An element of `W^{k,p}` of `V`-valued one-forms whose chart data are the readings of a
-`(0,1)`-form is a `(0,1)`-form. -/
+/-- An element of $`W^{k,p}` of {lean}`V`-valued one-forms whose chart data are the readings of a
+$`(0,1)`-form is a $`(0,1)`-form. -/
 theorem mem_zeroOneSobolevSections_of_isZeroOneForm {w : SobolevSection A.tangentHom μ p k}
     {θ : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hw : ∀ i, A.tangentHom.sectionChartData.chartValueL μ p k i w
@@ -297,8 +310,8 @@ theorem mem_zeroOneSobolevSections_of_isZeroOneForm {w : SobolevSection A.tangen
     fun _ ↦ hθ _
 
 variable (A μ p k) in
-/-- The chart data of the Sobolev class of a `Cᵏ` one-form are its chart coordinates, almost
-everywhere on the chart image of `A`. -/
+/-- The chart data of the Sobolev class of a $`C^k` one-form are its chart coordinates, almost
+everywhere on the chart image of {lean}`A`. -/
 theorem SobolevSection.chartValueL_ofContMDiffSection_tangentHom_ae [IsManifold 𝓘(ℝ, ℂ) k M]
     [ContMDiffVectorBundle k (ℂ →L[ℝ] F) (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x) 𝓘(ℝ, ℂ)]
     (σ : Cₛ^k⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F, fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯)
@@ -309,8 +322,8 @@ theorem SobolevSection.chartValueL_ofContMDiffSection_tangentHom_ae [IsManifold 
   rw [← A.image_tangentHom i]
   exact SobolevSection.chartValueL_ofContMDiffSection_ae A.tangentHom μ p k σ i
 
-/-- **`Cᵏ` `(0,1)`-forms are Sobolev `(0,1)`-forms.** The element of `W^{k,p}` of a `Cᵏ` `V`-valued
-one-form which is a `(0,1)`-form at every point is a `(0,1)`-form. -/
+/-- *$`C^k` $`(0,1)`-forms are Sobolev $`(0,1)`-forms.* The element of $`W^{k,p}` of a $`C^k`
+{lean}`V`-valued one-form which is a $`(0,1)`-form at every point is a $`(0,1)`-form. -/
 theorem ofContMDiffSection_mem_zeroOneSobolevSections [IsManifold 𝓘(ℝ, ℂ) k M]
     [ContMDiffVectorBundle k (ℂ →L[ℝ] F) (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x) 𝓘(ℝ, ℂ)]
     {σ : Cₛ^k⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F, fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯}
@@ -320,34 +333,34 @@ theorem ofContMDiffSection_mem_zeroOneSobolevSections [IsManifold 𝓘(ℝ, ℂ)
     (SobolevSection.chartValueL_ofContMDiffSection_ae A.tangentHom μ p k σ i).filter_mono
       (ae_mono (Measure.restrict_mono (A.tangentHom.sectionChartData_image i).le le_rfl))) hσ
 
-/-- The `(0,1)`-forms form a closed subspace: it is the intersection of the kernels of continuous
+/-- The $`(0,1)`-forms form a closed subspace: it is the intersection of the kernels of continuous
 linear maps. -/
 theorem isClosed_zeroOneSobolevSections :
     IsClosed (zeroOneSobolevSections A μ p k : Set (SobolevSection A.tangentHom μ p k)) := by
   rw [zeroOneSobolevSections, Submodule.coe_iInf]
   exact isClosed_iInter fun i ↦ ContinuousLinearMap.isClosed_ker _
 
-/-- **Completeness.** The Sobolev `(0,1)`-forms form a Banach space. -/
+/-- *Completeness.* The Sobolev $`(0,1)`-forms form a Banach space. -/
 instance zeroOneSobolevSections.instCompleteSpace :
     CompleteSpace (zeroOneSobolevSections A μ p k) :=
   isClosed_zeroOneSobolevSections.completeSpace_coe
 
-/-- The Sobolev `(0,1)`-forms are a normed group, with the norm of `W^{k,p}` of one-forms. This is
-`Submodule.normedAddCommGroup`, given directly: nested instance search for it, for instance below
-the operator norm of a functional, fails to unfold `SobolevSection`. -/
+/-- The Sobolev $`(0,1)`-forms are a normed group, with the norm of $`W^{k,p}` of one-forms. This is
+{name}`Submodule.normedAddCommGroup`, given directly: nested instance search for it, for instance
+below the operator norm of a functional, fails to unfold {name}`SobolevSection`. -/
 instance zeroOneSobolevSections.instNormedAddCommGroup :
     NormedAddCommGroup (zeroOneSobolevSections A μ p k) :=
   Submodule.normedAddCommGroup _
 
-/-- The Sobolev `(0,1)`-forms are a real normed space, given directly for the same reason. -/
+/-- The Sobolev $`(0,1)`-forms are a real normed space, given directly for the same reason. -/
 instance zeroOneSobolevSections.instNormedSpace :
     NormedSpace ℝ (zeroOneSobolevSections A μ p k) :=
   Submodule.normedSpace _
 
-/-! ### The `(0,1)`-projection -/
+/-! ### The $`(0,1)`-projection -/
 
 variable (A μ p k) in
-/-- The `(0,1)`-projection on `W^{k,p}` of `V`-valued one-forms, as an endomorphism. -/
+/-- The $`(0,1)`-projection on $`W^{k,p}` of {lean}`V`-valued one-forms, as an endomorphism. -/
 private def zeroOnePartEnd :
     SobolevSection A.tangentHom μ p k →L[ℝ] SobolevSection A.tangentHom μ p k :=
   haveI : ∀ x, ContinuousSMul ℂ (V x) := VectorBundle.continuousSMul ℂ F V
@@ -380,11 +393,12 @@ private theorem zeroOnePartEnd_of_mem {w : SobolevSection A.tangentHom μ p k}
   rw [h₁, complexAntilinearPartL_eq_self_iff.2 h₂, h₃]
 
 variable (A μ p k) in
-/-- **The `(0,1)`-projection.** The continuous projection of `W^{k,p}` of `V`-valued one-forms onto
-the `(0,1)`-forms, applying `η ↦ ½ (η + i • η ∘ i)` to the chart data. It lifts the pointwise
-`(0,1)`-projection `TauCeti.SmoothAlmostComplexStructure.zeroOnePart`
-(`TauCeti.chartValueL_zeroOnePartSobolevL_ae_coord`) and fixes the `(0,1)`-forms
-(`TauCeti.zeroOnePartSobolevL_coe`). -/
+/-- *The $`(0,1)`-projection.* The continuous projection of $`W^{k,p}` of {lean}`V`-valued one-forms
+onto the $`(0,1)`-forms, applying $`\eta \mapsto \tfrac{1}{2}(\eta + i \cdot \eta \circ i)` to the
+chart data. It lifts the pointwise $`(0,1)`-projection
+{name}`TauCeti.SmoothAlmostComplexStructure.zeroOnePart`
+({forward}`TauCeti.chartValueL_zeroOnePartSobolevL_ae_coord`) and fixes the $`(0,1)`-forms
+({forward}`TauCeti.zeroOnePartSobolevL_coe`). -/
 def zeroOnePartSobolevL : SobolevSection A.tangentHom μ p k →L[ℝ] zeroOneSobolevSections A μ p k :=
   (zeroOnePartEnd A μ p k).codRestrict _ zeroOnePartEnd_mem
 
@@ -393,8 +407,9 @@ private theorem coe_zeroOnePartSobolevL (w : SobolevSection A.tangentHom μ p k)
       zeroOnePartEnd A μ p k w :=
   rfl
 
-/-- The components of the `(0,1)`-projection of `w` are those of `w` transformed by the matrix of
-the complex antilinear part `ContinuousLinearMap.complexAntilinearPartL` of the model fibre. -/
+/-- The components of the $`(0,1)`-projection of {lean}`w` are those of {lean}`w` transformed by the
+matrix of the complex antilinear part {name}`ContinuousLinearMap.complexAntilinearPartL` of the
+model fibre. -/
 @[simp]
 theorem coe_coe_zeroOnePartSobolevL (w : SobolevSection A.tangentHom μ p k) :
     ((zeroOnePartSobolevL A μ p k w : SobolevSection A.tangentHom μ p k) :
@@ -402,8 +417,8 @@ theorem coe_coe_zeroOnePartSobolevL (w : SobolevSection A.tangentHom μ p k) :
       A.tangentHom.sectionChartData.constMapData μ p k complexAntilinearPartL w :=
   SectionChartData.coe_constMapL (μ := μ) (p := p) (k := k) _ w
 
-/-- The chart data of the `(0,1)`-projection of `w` are the `(0,1)`-projections
-`η ↦ ½ (η + i • η ∘ i)` of the chart data of `w`. -/
+/-- The chart data of the $`(0,1)`-projection of {lean}`w` are the $`(0,1)`-projections
+$`\eta \mapsto \tfrac{1}{2}(\eta + i \cdot \eta \circ i)` of the chart data of {lean}`w`. -/
 theorem chartValueL_zeroOnePartSobolevL_ae (w : SobolevSection A.tangentHom μ p k)
     (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p k i (zeroOnePartSobolevL A μ p k w)
@@ -411,7 +426,7 @@ theorem chartValueL_zeroOnePartSobolevL_ae (w : SobolevSection A.tangentHom μ p
         fun y ↦ complexAntilinearPartL (A.tangentHom.sectionChartData.chartValueL μ p k i w y) :=
   chartValueL_zeroOnePartEnd_ae w i
 
-/-- The chart data of the zero `(0,1)`-form vanish almost everywhere on the chart image. -/
+/-- The chart data of the zero $`(0,1)`-form vanish almost everywhere on the chart image. -/
 theorem chartValueL_zero_zeroOneSobolevSections_ae (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p k i
         (((0 : zeroOneSobolevSections A μ p k) : SobolevSection A.tangentHom μ p k) :
@@ -421,8 +436,8 @@ theorem chartValueL_zero_zeroOneSobolevSections_ae (i : Fin A.n) :
   exact (FiniteBundleAtlas.ae_image_tangentHom_iff A μ i).1
     (Lp.coeFn_zero (ℂ →L[ℝ] F) p (μ.restrict (A.tangentHom.sectionChartData.image i : Set ℂ)))
 
-/-- The `(0,1)`-projection of `w` vanishes exactly when the chart data of `w` are complex linear
-almost everywhere on the image of every chart. -/
+/-- The $`(0,1)`-projection of {lean}`w` vanishes exactly when the chart data of {lean}`w` are
+complex linear almost everywhere on the image of every chart. -/
 theorem zeroOnePartSobolevL_eq_zero_iff {w : SobolevSection A.tangentHom μ p k} :
     zeroOnePartSobolevL A μ p k w = 0 ↔
       ∀ i, ∀ᵐ y ∂μ.restrict (A.tangentHom.sectionChartData.image i), ∀ v : ℂ,
@@ -446,9 +461,9 @@ theorem zeroOnePartSobolevL_eq_zero_iff {w : SobolevSection A.tangentHom μ p k}
     rw [h₁, Pi.zero_apply, SectionChartData.coord_zero _ _ hy]
 
 variable [∀ x, ContinuousSMul ℂ (V x)] in
-/-- **Lifting the pointwise projection.** If the chart data of `w` in chart `i` are the readings of
-a one-form `θ`, the chart data of its `(0,1)`-projection in chart `i` are the readings of the
-`(0,1)`-part of `θ`. -/
+/-- *Lifting the pointwise projection.* If the chart data of {lean}`w` in chart {lean}`i` are the
+readings of a one-form {lean}`θ`, the chart data of its $`(0,1)`-projection in chart {lean}`i` are
+the readings of the $`(0,1)`-part of {lean}`θ`. -/
 theorem chartValueL_zeroOnePartSobolevL_ae_coord {w : SobolevSection A.tangentHom μ p k}
     {θ : ∀ x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x} {i : Fin A.n}
     (hw : A.tangentHom.sectionChartData.chartValueL μ p k i w
@@ -461,32 +476,32 @@ theorem chartValueL_zeroOnePartSobolevL_ae_coord {w : SobolevSection A.tangentHo
   exact (SectionChartData.chartValueL_constMapL_ae_coord _ (hw.trans (hcoord θ).symm)).trans
     (hcoord _)
 
-/-- The `(0,1)`-projection fixes the `(0,1)`-forms. -/
+/-- The $`(0,1)`-projection fixes the $`(0,1)`-forms. -/
 @[simp]
 theorem zeroOnePartSobolevL_coe (w : zeroOneSobolevSections A μ p k) :
     zeroOnePartSobolevL A μ p k w = w :=
   Subtype.ext (zeroOnePartEnd_of_mem w.property)
 
-/-- An element of `W^{k,p}` of `V`-valued one-forms is fixed by the `(0,1)`-projection exactly when
-it is a `(0,1)`-form. -/
+/-- An element of $`W^{k,p}` of {lean}`V`-valued one-forms is fixed by the $`(0,1)`-projection
+exactly when it is a $`(0,1)`-form. -/
 theorem coe_zeroOnePartSobolevL_eq_self_iff {w : SobolevSection A.tangentHom μ p k} :
     (zeroOnePartSobolevL A μ p k w : SobolevSection A.tangentHom μ p k) = w ↔
       w ∈ zeroOneSobolevSections A μ p k :=
   ⟨fun h ↦ h ▸ (zeroOnePartSobolevL A μ p k w).property, zeroOnePartEnd_of_mem⟩
 
-/-- The `(0,1)`-projection is onto the `(0,1)`-forms. -/
+/-- The $`(0,1)`-projection is onto the $`(0,1)`-forms. -/
 theorem zeroOnePartSobolevL_surjective : Function.Surjective (zeroOnePartSobolevL A μ p k) :=
   fun w ↦ ⟨w, zeroOnePartSobolevL_coe w⟩
 
-/-- **Complemented.** The `(0,1)`-forms are a complemented subspace of `W^{k,p}` of `V`-valued
-one-forms, with the `(0,1)`-projection as a continuous projection onto it. -/
+/-- *Complemented.* The $`(0,1)`-forms are a complemented subspace of $`W^{k,p}` of {lean}`V`-valued
+one-forms, with the $`(0,1)`-projection as a continuous projection onto it. -/
 theorem closedComplemented_zeroOneSobolevSections :
     (zeroOneSobolevSections A μ p k).ClosedComplemented :=
   ⟨zeroOnePartSobolevL A μ p k, zeroOnePartSobolevL_coe⟩
 
 /-! ### Lowering the order -/
 
-/-- Forgetting derivatives preserves the native `(0,1)` condition. -/
+/-- Forgetting derivatives preserves the native $`(0,1)` condition. -/
 theorem lowerOrdersL_mem_zeroOneSobolevSections (d : ℕ)
     {w : SobolevSection A.tangentHom μ p (k + d)}
     (hw : w ∈ zeroOneSobolevSections A μ p (k + d)) :
@@ -497,7 +512,7 @@ theorem lowerOrdersL_mem_zeroOneSobolevSections (d : ℕ)
   exact hw i
 
 variable (A μ p k) in
-/-- The continuous inclusion of native `(0,1)`-forms from order `k + d` to order `k`. -/
+/-- The continuous inclusion of native $`(0,1)`-forms from order $`k + d` to order {lean}`k`. -/
 def zeroOneLowerOrdersL (d : ℕ) :
     zeroOneSobolevSections A μ p (k + d) →L[ℝ] zeroOneSobolevSections A μ p k :=
   (A.tangentHom.sectionChartData.lowerOrdersL μ p k d).restrict
@@ -535,7 +550,7 @@ theorem coe_zeroOneSobolevSections_eqRec {a b : ℕ} (h : a = b)
   subst b
   rfl
 
-/-- Native order inclusions compose, with the source order reassociated by `Nat.add_assoc`. -/
+/-- Native order inclusions compose, with the source order reassociated by {name}`Nat.add_assoc`. -/
 @[simp]
 theorem zeroOneLowerOrdersL_zeroOneLowerOrdersL (d e : ℕ)
     (w : zeroOneSobolevSections A μ p ((k + d) + e)) :
@@ -546,7 +561,7 @@ theorem zeroOneLowerOrdersL_zeroOneLowerOrdersL (d e : ℕ)
     A.tangentHom.sectionChartData.lowerOrdersL_lowerOrdersL μ p k d e
       (w : SobolevSection A.tangentHom μ p ((k + d) + e))
 
-/-- Forgetting `d + 1` derivatives first forgets the highest derivative. -/
+/-- Forgetting $`d + 1` derivatives first forgets the highest derivative. -/
 theorem zeroOneLowerOrdersL_succ (d : ℕ) :
     zeroOneLowerOrdersL A μ p k (d + 1) =
       (zeroOneLowerOrdersL A μ p k d).comp (zeroOneLowerOrdersL A μ p (k + d) 1) :=
@@ -558,7 +573,7 @@ theorem zeroOneLowerOrdersL_injective (d : ℕ) :
   Subtype.ext <| A.tangentHom.sectionChartData.lowerOrdersL_injective μ p k d <| by
     rw [← coe_zeroOneLowerOrdersL, hw, coe_zeroOneLowerOrdersL]
 
-/-- The native `(0,1)` projection commutes with forgetting derivatives. -/
+/-- The native $`(0,1)` projection commutes with forgetting derivatives. -/
 theorem zeroOneLowerOrdersL_zeroOnePartSobolevL (d : ℕ)
     (w : SobolevSection A.tangentHom μ p (k + d)) :
     zeroOneLowerOrdersL A μ p k d (zeroOnePartSobolevL A μ p (k + d) w) =

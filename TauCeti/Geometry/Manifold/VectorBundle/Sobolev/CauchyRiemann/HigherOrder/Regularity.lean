@@ -8,40 +8,47 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Basic
 import TauCeti.Analysis.Complex.Wirtinger.Regularity.ZerothOrder
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order-raising regularity for smooth real Cauchy–Riemann operators
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V` and `1 < p < ∞`. This
-file proves elliptic regularity across Sobolev orders: if `ξ ∈ W^{1,p}(Σ, V)` and
-`D ξ ∈ W^{k,p}(Σ, Λ^{0,1} ⊗ V)`, then `ξ ∈ W^{k+1,p}(Σ, V)`
-(`TauCeti.IsRealCauchyRiemannOperator.exists_chartValuesL_eq_of_chartValuesL_sobolevL_eq`). Here
-`D ξ` is the realization `TauCeti.IsRealCauchyRiemannOperator.sobolevL` from `W^{1,p}`, and
-membership in a Sobolev space of higher order means having the same chart data as an element of
-that space. The element of `W^{k+1,p}(Σ, V)` is then sent by the realization
-`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL` at order `k + 1` to the given `(0,1)`-form.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V` and
+$`1 < p < \infty`. This file proves elliptic regularity across Sobolev orders: if
+$`\xi \in W^{1,p}(\Sigma, V)` and $`D \xi \in W^{k,p}(\Sigma, \Lambda^{0,1} \otimes V)`, then
+$`\xi \in W^{k+1,p}(\Sigma, V)`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_chartValuesL_eq_of_chartValuesL_sobolevL_eq`).
+Here $`D \xi` is the realization {name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL` from
+$`W^{1,p}`, and membership in a Sobolev space of higher order means having the same chart data as an
+element of that space. The element of $`W^{k+1,p}(\Sigma, V)` is then sent by the realization
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL` at order $`k + 1` to the given
+$`(0,1)`-form.
 
 ## The argument
 
-In chart `i` the chart data `u` of `ξ` satisfy `∂bar u + Zᵢ u = g` almost everywhere, where `Zᵢ` is
-the smooth zeroth-order term of `D` and `g` are the chart data of `D ξ`, in `W^{k,p}_loc` on the
-chart image. The interior regularity of `∂bar` plus a zeroth-order term
-(`TauCeti.memWkpLoc_succ_of_complexAntilinearPartL_add_ae_eq`) puts `u` in `W^{k+1,p}_loc` on the
-chart image. The chart images cover `M`, so these local classes define an element of
-`W^{k+1,p}(Σ, V)` (`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_memWkpLoc_coord`).
+In chart $`i` the chart data $`u` of $`\xi` satisfy $`\partial\operatorname{bar}(u) + Z_i(u) = g`
+almost everywhere, where $`Z_i` is the smooth zeroth-order term of $`D` and $`g` are the chart data
+of $`D \xi`, in $`W^{k,p}_{\mathrm{loc}}` on the chart image. The interior regularity of
+$`\partial\operatorname{bar}` plus a zeroth-order term
+({name}`TauCeti.memWkpLoc_succ_of_complexAntilinearPartL_add_ae_eq`) puts $`u` in
+$`W^{k+1,p}_{\mathrm{loc}}` on the chart image. The chart images cover $`M`, so these local classes
+define an element of $`W^{k+1,p}(\Sigma, V)`
+({name}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_memWkpLoc_coord`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.memWkpLoc_coord_of_chartValuesL_sobolevL_eq`: the chart
-  expressions of `ξ` are in `W^{k+1,p}_loc` on the chart images.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_chartValuesL_eq_of_chartValuesL_sobolevL_eq`: the
-  order-raising regularity on closed surfaces.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.memWkpLoc_coord_of_chartValuesL_sobolevL_eq`: the
+  chart expressions of $`\xi` are in $`W^{k+1,p}_{\mathrm{loc}}` on the chart images.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_chartValuesL_eq_of_chartValuesL_sobolevL_eq`:
+  the order-raising regularity on closed surfaces.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (iii) and Theorem C.2.3, and Appendix B.4.
 -/
 
@@ -78,10 +85,10 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 namespace IsRealCauchyRiemannOperator
 
 include hD hDs in
-/-- **Order-raising regularity in a chart.** Let `1 < p < ∞`, let `ξ ∈ W^{1,p}(Σ, V)` have the
-chart data of the section `s`, and let the realization `D ξ` have the chart data of a `(0,1)`-form
-`η` of order `k`. Then in every chart `i` the chart expression `A.coord i s` lies in
-`W^{k+1,p}_loc` on the chart image. -/
+/-- *Order-raising regularity in a chart.* Let $`1 < p < \infty`, let $`\xi \in W^{1,p}(\Sigma, V)`
+have the chart data of the section {lean}`s`, and let the realization $`D \xi` have the chart data
+of a $`(0,1)`-form {lean}`η` of order {lean}`k`. Then in every chart {lean}`i` the chart expression
+{lean}`A.coord i s` lies in $`W^{k+1,p}_{\mathrm{loc}}` on the chart image. -/
 theorem memWkpLoc_coord_of_chartValuesL_sobolevL_eq (hp : 1 < p) (hp_top : p ≠ ⊤)
     {ξ : SobolevSection A volume p 1} {η : zeroOneSobolevSections A volume p k}
     (h : A.tangentHom.sectionChartData.chartValuesL volume p 0
@@ -107,10 +114,11 @@ theorem memWkpLoc_coord_of_chartValuesL_sobolevL_eq (hp : 1 < p) (hp_top : p ≠
   exact h₁.symm
 
 include hD hDs in
-/-- **Order-raising regularity on closed surfaces** (McDuff–Salamon, Theorem C.1.10 (iii), for
-smooth operators). Let `1 < p < ∞` and `ξ ∈ W^{1,p}(Σ, V)`. If the realization `D ξ` has the chart
-data of a `(0,1)`-form `η` of order `k`, then `ξ` has the chart data of an element `ζ` of
-`W^{k+1,p}(Σ, V)`, and the realization of `D` at order `k + 1` sends `ζ` to `η`. -/
+/-- *Order-raising regularity on closed surfaces* (McDuff–Salamon, Theorem C.1.10 (iii), for smooth
+operators). Let $`1 < p < \infty` and $`\xi \in W^{1,p}(\Sigma, V)`. If the realization $`D \xi` has
+the chart data of a $`(0,1)`-form {lean}`η` of order {lean}`k`, then {lean}`ξ` has the chart data of
+an element $`\zeta` of $`W^{k+1,p}(\Sigma, V)`, and the realization of {lean}`D` at order $`k + 1`
+sends $`\zeta` to {lean}`η`. -/
 theorem exists_chartValuesL_eq_of_chartValuesL_sobolevL_eq (hp : 1 < p) (hp_top : p ≠ ⊤)
     {ξ : SobolevSection A volume p 1} {η : zeroOneSobolevSections A volume p k}
     (h : A.tangentHom.sectionChartData.chartValuesL volume p 0

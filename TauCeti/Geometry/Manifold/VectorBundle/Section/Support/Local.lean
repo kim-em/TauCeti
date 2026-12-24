@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local maps between sections do not enlarge supports
 
-A map `P` from the `C^n` sections of one fiber bundle to those of another is *local* when
-`(P s) x = 0` whenever `s` vanishes near `x`. Such a map does not enlarge closed supports
-(`TauCeti.tsupport_apply_subset_of_local`). No linearity is needed, and the fibres need only a
-zero. Differential operators between sections, real or complex, are local, so this bounds the
+A map $`P` from the $`C^n` sections of one fiber bundle to those of another is _local_ when
+$`(P(s))(x) = 0` whenever $`s` vanishes near $`x`. Such a map does not enlarge closed supports
+({forward}`TauCeti.tsupport_apply_subset_of_local`). No linearity is needed, and the fibres need
+only a zero. Differential operators between sections, real or complex, are local, so this bounds the
 supports of their values.
 -/
 
@@ -35,8 +38,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {W : M → Type*} [TopologicalSpace (TotalSpace F' W)] [∀ x, Zero (W x)]
   [∀ x, TopologicalSpace (W x)] [FiberBundle F' W]
 
-/-- A local map does not enlarge closed supports: if `(P s) x = 0` whenever `s` vanishes near
-`x`, then the closed support of `P s` lies in that of `s`. -/
+/-- A local map does not enlarge closed supports: if $`(P(s))(x) = 0` whenever {lean}`s` vanishes
+near $`x`, then the closed support of {lean}`P s` lies in that of {lean}`s`. -/
 theorem tsupport_apply_subset_of_local {P : Cₛ^n⟮I; F, V⟯ → Cₛ^n⟮I; F', W⟯}
     (hP : ∀ (s : Cₛ^n⟮I; F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0)
     (s : Cₛ^n⟮I; F, V⟯) : (P s).tsupport ⊆ s.tsupport :=

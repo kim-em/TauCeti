@@ -9,15 +9,18 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
+set_option doc.verso true
+
 /-!
 # Sections along a curve with a prescribed interior value
 
-Let `V` be a `C^n` real vector bundle, `n ≤ ∞`, over a finite-dimensional Hausdorff smooth
-manifold, and let `γ` be a curve which is `C^n` on a parameter set `s`. For `a < c < b`, every
-vector `v` of the fibre of `V` at `γ c` is the value at `c` of a section along `γ` which is `C^n`
-on `s` and vanishes at `a` and `b`: extend `v` to a global `C^n` section with
-`FiberBundle.exists_contMDiff_section_eq`, restrict it to `γ`, and multiply by a smooth bump
-function around `c` supported in `(a, b)`. The model fibre need not be finite-dimensional.
+Let $`V` be a $`C^n` real vector bundle, $`n \le \infty`, over a finite-dimensional Hausdorff smooth
+manifold, and let $`\gamma` be a curve which is $`C^n` on a parameter set $`s`. For $`a < c < b`,
+every vector $`v` of the fibre of $`V` at $`\gamma c` is the value at $`c` of a section along
+$`\gamma` which is $`C^n` on $`s` and vanishes at $`a` and $`b`: extend $`v` to a global $`C^n`
+section with {name}`FiberBundle.exists_contMDiff_section_eq`, restrict it to $`\gamma`, and multiply
+by a smooth bump function around $`c` supported in $`(a, b)`. The model fibre need not be
+finite-dimensional.
 -/
 
 public section
@@ -36,8 +39,9 @@ variable
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- For `a < c < b`, every vector of `V` at `γ c` is the value at `c` of a section along `γ`
-which vanishes at `a` and `b` and is `C^n` on a given parameter set on which `γ` is `C^n`. -/
+/-- For $`a < c < b`, every vector of {lean}`V` at {lean}`γ c` is the value at {lean}`c` of a
+section along {lean}`γ` which vanishes at {lean}`a` and {lean}`b` and is $`C^n` on a given parameter
+set on which {lean}`γ` is $`C^n`. -/
 theorem exists_contMDiffOn_sectionAlong_eq_zero_endpoints {n : ℕ∞}
     [ContMDiffVectorBundle n F V I] {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I n γ s) {a b c : ℝ} (hac : a < c) (hcb : c < b)

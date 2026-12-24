@@ -8,27 +8,32 @@ module
 public import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.ClosedDisc
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition.Higher
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order boundary conditions on the closed unit disc
 
-This file works out the spaces `W^{1+k,p}_L` of
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition.Higher` on the closed
-unit disc `Complex.UnitClosedDisc`, for the trivial bundle with fibre `ℂⁿ`, any finite bundle atlas
-and `2 < p ≤ ∞`, as `TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition.Disc`
-does at order one. A `C^{1+k}` map `f` from the closed disc to `ℂⁿ` is the continuous representative
-of an element of `W^{1+k,p}_L` exactly when `f ζ ∈ L ζ` for every `ζ` on the unit circle
-(`BorderedSobolevSection.exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc`).
-For the totally real subspace `L = ℝⁿ`, the constant section `e₁` lies in `W^{1+k,p}_{ℝⁿ}` for every
-`k`, and the constant section `i e₁` does not.
+This file works out the spaces $`W^{1+k,p}_L` of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition.Higher` on the
+closed unit disc {name}`Complex.UnitClosedDisc`, for the trivial bundle with fibre $`\mathbb{C}^n`,
+any finite bundle atlas and $`2 < p \le \infty`, as
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.BoundaryCondition.Disc`
+does at order one. A $`C^{1+k}` map $`f` from the closed disc to $`\mathbb{C}^n` is the continuous
+representative of an element of $`W^{1+k,p}_L` exactly when $`f \zeta \in L \zeta` for every
+$`\zeta` on the unit circle
+({forward (full := TauCeti.BorderedSobolevSection.exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc)}`BorderedSobolevSection.exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc`).
+For the totally real subspace $`L = \mathbb{R}^n`, the constant section $`e_1` lies in
+$`W^{1+k,p}_{\mathbb{R}^n}` for every $`k`, and the constant section $`i e_1` does not.
 
 ## Main results
 
-* `BorderedSobolevSection.exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc`:
-  a `C^{1+k}` map lies in `W^{1+k,p}_L` exactly when its values on the unit circle lie in `L`.
-* `TauCeti.BorderedSobolevSection.exists_mem_higherWithBoundaryIn_real_toSection_eq_single_one`,
-  `TauCeti.BorderedSobolevSection.not_exists_mem_higherWithBoundaryIn_real_toSection_eq_single_I`:
-  `e₁` lies in `W^{1+k,p}_{ℝⁿ}` for every `k`, and `i e₁` does not.
+* {forward (full := TauCeti.BorderedSobolevSection.exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc)}`BorderedSobolevSection.exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc`:
+  a $`C^{1+k}` map lies in $`W^{1+k,p}_L` exactly when its values on the unit circle lie in $`L`.
+* {forward}`TauCeti.BorderedSobolevSection.exists_mem_higherWithBoundaryIn_real_toSection_eq_single_one`,
+  {forward}`TauCeti.BorderedSobolevSection.not_exists_mem_higherWithBoundaryIn_real_toSection_eq_single_I`:
+  $`e_1` lies in $`W^{1+k,p}_{\mathbb{R}^n}` for every $`k`, and $`i e_1` does not.
 -/
 
 public section
@@ -46,10 +51,10 @@ variable {n : ℕ}
   {A : FiniteBundleAtlas ClosedUpperHalfPlane 𝕔𝔻 (Fin n → ℂ) (Bundle.Trivial 𝕔𝔻 (Fin n → ℂ))}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Higher-order boundary conditions on the closed disc.** For `2 < p ≤ ∞` and every `k`, a
-`C^{1+k}` map `f` from the closed unit disc to `ℂⁿ` is the continuous representative of an
-element of `W^{1+k,p}_L` of the trivial bundle exactly when its value at every point `ζ` of the
-unit circle lies in `L ζ`. -/
+/-- *Higher-order boundary conditions on the closed disc.* For $`2 < p \le \infty` and every
+{lean}`k`, a $`C^{1+k}` map {lean}`f` from the closed unit disc to $`\mathbb{C}^n` is the continuous
+representative of an element of $`W^{1+k,p}_L` of the trivial bundle exactly when its value at every
+point $`\zeta` of the unit circle lies in $`L \zeta`. -/
 theorem exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc (hp : 2 < p)
     (L : 𝕔𝔻 → Submodule ℝ (Fin n → ℂ)) (k : ℕ) {f : 𝕔𝔻 → Fin n → ℂ}
     (hf : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ, Fin n → ℂ) (1 + k : ℕ) f) :
@@ -69,8 +74,8 @@ theorem exists_mem_higherWithBoundaryIn_toSection_eq_iff_of_unitClosedDisc (hp :
   rw [hs] at h
   exact h.trans (forall_congr' fun ζ ↦ imp_congr_left UnitClosedDisc.notMem_borderedInterior_iff)
 
-/-- The constant section `e₁` is the continuous representative of an element of
-`W^{1+k,p}_{ℝⁿ}`, for every `k`. -/
+/-- The constant section $`e_1` is the continuous representative of an element of
+$`W^{1+k,p}_{\mathbb{R}^n}`, for every {lean}`k`. -/
 theorem exists_mem_higherWithBoundaryIn_real_toSection_eq_single_one [NeZero n] (hp : 2 < p)
     (k : ℕ) :
     ∃ w ∈ higherWithBoundaryIn A hp
@@ -85,8 +90,8 @@ theorem exists_mem_higherWithBoundaryIn_real_toSection_eq_single_one [NeZero n] 
     · simp
     · simp [hj]
 
-/-- The constant section `i e₁` is the continuous representative of no element of
-`W^{1+k,p}_{ℝⁿ}`. -/
+/-- The constant section $`i e_1` is the continuous representative of no element of
+$`W^{1+k,p}_{\mathbb{R}^n}`. -/
 theorem not_exists_mem_higherWithBoundaryIn_real_toSection_eq_single_I [NeZero n] (hp : 2 < p)
     (k : ℕ) :
     ¬∃ w ∈ higherWithBoundaryIn A hp

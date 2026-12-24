@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 public import TauCeti.Topology.ContinuousMap.Polynormable
 
+set_option doc.verso true
+
 /-!
 # Extension scalars in the native section frame topology
 

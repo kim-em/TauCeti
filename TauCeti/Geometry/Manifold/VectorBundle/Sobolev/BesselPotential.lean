@@ -19,106 +19,123 @@ import TauCeti.Analysis.Distribution.TestFunction.Schwartz
 import TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Tempered
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev spaces of distributions on bundle tests
 
-Let `V → M` be a smooth real vector bundle with model fibre `F`. A real functional `T` on the
-bundle tests `TauCeti.BundleTest I F V` is read through a fixed finite family of charts and frames.
-This file builds the Sobolev spaces `H^s`, `s ∈ ℝ`, of such functionals from the Euclidean
-Bessel-potential spaces `H^s(E, ℂ)` of Mathlib. The distributional sections
-`TauCeti.BundleDistribution I M G W` of a bundle `W` with model fibre `G` are the case where `V` is
-the `W`-dual density bundle `fun x ↦ W x →L[ℝ] TauCeti.DensityBundle I M x`, whose model fibre `F`
-is `G →L[ℝ] ℝ`. For them the partition is a
-`TauCeti.SquareChartPartition ι I (G →L[ℝ] ℝ) (fun x ↦ W x →L[ℝ] TauCeti.DensityBundle I M x)`.
+Let $`V \to M` be a smooth real vector bundle with model fibre $`F`. A real functional $`T` on the
+bundle tests {name}`TauCeti.BundleTest` I F V is read through a fixed finite family of charts and
+frames. This file builds the Sobolev spaces $`H^s`, $`s \in \mathbb{R}`, of such functionals from
+the Euclidean Bessel-potential spaces $`H^s(E, \mathbb{C})` of Mathlib. The distributional sections
+{name}`TauCeti.BundleDistribution` I M G W of a bundle $`W` with model fibre $`G` are the case where
+$`V` is the $`W`-dual density bundle $`x \mapsto` the continuous real-linear maps from $`W(x)` to
+{name}`TauCeti.DensityBundle` I M x, whose model fibre $`F` is the continuous real-linear maps from
+$`G` to $`\mathbb{R}`. For them the partition is a {name}`TauCeti.SquareChartPartition` ι I F V
+with $`F = G \to_L[\mathbb{R}] \mathbb{R}` and $`V(x) = W(x) \to_L[\mathbb{R}]`
+{name}`TauCeti.DensityBundle` I M x.
 
-The functionals are read through a square chart partition (`TauCeti.SquareChartPartition`):
-finitely many charts `cᵢ` with smooth inverses, frames `tᵢ` over their sources, and smooth cutoffs
-`χᵢ` with compact supports inside the chart sources such that `∑ᵢ χᵢ² = 1`, which exists on every
-compact boundaryless manifold (`TauCeti.exists_squareChartPartition`). Write `(bⱼ)` for the fixed
-basis `Module.finBasis ℝ F` of the model fibre (chosen non-constructively).
+The functionals are read through a square chart partition ({name}`TauCeti.SquareChartPartition`):
+finitely many charts $`c_i` with smooth inverses, frames $`t_i` over their sources, and smooth
+cutoffs $`\chi_i` with compact supports inside the chart sources such that $`\sum_i \chi_i^2 = 1`,
+which exists on every compact boundaryless manifold ({name}`TauCeti.exists_squareChartPartition`).
+Write $`(b_j)` for the fixed basis {name}`Module.finBasis` ℝ F of the model fibre (chosen
+non-constructively).
 
-* The **localization** `χᵢ Tᵢⱼ` of `T` (`TauCeti.SquareChartPartition.localization`) is the
-  tempered distribution on the model space `E` obtained from the component `φ ↦ T (φ • bⱼ)` of `T`
-  in the `i`-th chart and frame (`Bundle.Trivialization.chartComponent`) by cutting it off with
-  `χᵢ` read in the chart (`Distribution.cutoffTempered`).
-* Dually, a bundle test `s` has localizations `sᵢⱼ`, the complex Schwartz functions
-  `y ↦ χᵢ (cᵢ⁻¹ y) bⱼ* (tᵢ (s (cᵢ⁻¹ y)))` (`TauCeti.SquareChartPartition.testLocalization`).
-* The **reconstruction** of tempered distributions `vᵢⱼ` is the functional `s ↦ ∑ᵢⱼ Re vᵢⱼ (sᵢⱼ)`
-  (`TauCeti.SquareChartPartition.reconstruction`). It inverts the localization
-  (`TauCeti.SquareChartPartition.reconstruction_localization`): the pairing of the localizations
-  of `T` and `s` in the `i`-th chart is `T (χᵢ² s)`, and `∑ᵢ χᵢ² = 1`. In particular a functional
-  is determined by its localizations (`TauCeti.SquareChartPartition.ext_localization`).
-  Reconstructing a single entry `w` in the slot `(i, j)` gives components `Re (bⱼ*(v) χᵢ w)` in
-  the `i`-th chart (`TauCeti.SquareChartPartition.chartComponent_reconstruction_single`) and
-  vanishes away from the support of `χᵢ`
-  (`TauCeti.SquareChartPartition.isLocallyAt_reconstruction_single_of_notMem`).
+* The *localization* $`\chi_i T_{ij}` of $`T` ({forward}`TauCeti.SquareChartPartition.localization`)
+  is the tempered distribution on the model space $`E` obtained from the component
+  $`\varphi \mapsto T (\varphi \cdot b_j)` of $`T` in the $`i`-th chart and frame
+  ({name}`Bundle.Trivialization.chartComponent`) by cutting it off with $`\chi_i` read in the chart
+  ({name}`Distribution.cutoffTempered`).
+* Dually, a bundle test $`s` has localizations $`s_{ij}`, the complex Schwartz functions
+  $`y \mapsto \chi_i(c_i^{-1}(y))\, b_j^*(t_i(s(c_i^{-1}(y))))`
+  ({forward}`TauCeti.SquareChartPartition.testLocalization`).
+* The *reconstruction* of tempered distributions $`v_{ij}` is the functional
+  $`s \mapsto \sum_{i,j} \operatorname{Re} v_{ij}(s_{ij})`
+  ({forward}`TauCeti.SquareChartPartition.reconstruction`). It inverts the localization
+  ({forward}`TauCeti.SquareChartPartition.reconstruction_localization`): the pairing of the
+  localizations of $`T` and $`s` in the $`i`-th chart is $`T(\chi_i^2 s)`, and
+  $`\sum_i \chi_i^2 = 1`. In particular a functional is determined by its localizations
+  ({forward}`TauCeti.SquareChartPartition.ext_localization`). Reconstructing a single entry $`w` in
+  the slot $`(i, j)` gives components $`\operatorname{Re}(b_j\cdot(v)(\chi_i, w))` in the $`i`-th
+  chart ({forward}`TauCeti.SquareChartPartition.chartComponent_reconstruction_single`) and vanishes
+  away from the support of $`\chi_i`
+  ({forward}`TauCeti.SquareChartPartition.isLocallyAt_reconstruction_single_of_notMem`).
 
-`T` is **`H^s` with respect to the partition** (`TauCeti.SquareChartPartition.MemSobolev`) when all
-its localizations lie in `H^s(E, ℂ)`. The **Sobolev space**
-`TauCeti.SquareChartPartition.sobolevSpace` is the image of the localization map: the real subspace
-of the tuples `(uᵢⱼ)` in the Hilbert sum `⨁ᵢⱼ H^s(E, ℂ)` (`PiLp 2`) that are reproduced by
-localizing their reconstruction. It is closed
-(`TauCeti.SquareChartPartition.isClosed_sobolevSpace`), so it is a real Hilbert space, with the real
-part of the inner product of the Hilbert sum (`TauCeti.SquareChartPartition.inner_sobolevSpace`),
-and its norm is the pinned atlas norm `‖T‖² = ∑ᵢⱼ ‖χᵢ Tᵢⱼ‖²_{H^s}`
-(`TauCeti.SquareChartPartition.norm_ofMemSobolev_sq`). It is linearly equivalent to the functionals
-that are `H^s` with respect to the partition (`TauCeti.SquareChartPartition.sobolevSpaceEquiv`),
-through the reconstruction `TauCeti.SquareChartPartition.toDistribution`.
+$`T` is *$`H^s` with respect to the partition* ({forward}`TauCeti.SquareChartPartition.MemSobolev`)
+when all its localizations lie in $`H^s(E, \mathbb{C})`. The *Sobolev space*
+{forward}`TauCeti.SquareChartPartition.sobolevSpace` is the image of the localization map: the real
+subspace of the tuples $`(u_{ij})` in the Hilbert sum $`\bigoplus_{i,j} H^s(E, \mathbb{C})`
+({lean}`PiLp 2`) that are reproduced by localizing their reconstruction. It is closed
+({forward}`TauCeti.SquareChartPartition.isClosed_sobolevSpace`), so it is a real Hilbert space, with
+the real part of the inner product of the Hilbert sum
+({forward}`TauCeti.SquareChartPartition.inner_sobolevSpace`), and its norm is the pinned atlas norm
+$`\|T\|^2 = \sum_{i,j} \|\chi_i T_{ij}\|^2_{H^s}`
+({forward}`TauCeti.SquareChartPartition.norm_ofMemSobolev_sq`). It is linearly equivalent to the
+functionals that are $`H^s` with respect to the partition
+({forward}`TauCeti.SquareChartPartition.sobolevSpaceEquiv`), through the reconstruction
+{forward}`TauCeti.SquareChartPartition.toDistribution`.
 
 It is a real, not a complex, subspace: the localizations of a real functional are the
-complexifications of real distributions, and multiplying them by `i` leaves this class.
+complexifications of real distributions, and multiplying them by $`i` leaves this class.
 
 Completeness needs no Sobolev estimate for chart changes. A limit of localizations is again a
 localization because the localization of a reconstruction, tested on a Schwartz function, only
 involves finitely many values of the tempered distributions being reconstructed, so the defining
 equations of the subspace are closed.
 
-**Independence of the partition.** `T` is `H^s` with respect to `A` exactly when it is `H^s` near
-every point of `M` (`TauCeti.SquareChartPartition.memSobolev_iff_forall_isLocallySobolevAt`), in
-the sense of `TauCeti.BundleTest.IsLocallySobolevAt`, which does not depend on charts and frames.
-Indeed, `χᵢ Tᵢⱼ ∈ H^s` makes `Tᵢⱼ` locally `H^s` wherever `χᵢ ≠ 0`, and every point has such an
-`i` since `∑ᵢ χᵢ² = 1`; conversely, if all `Tᵢⱼ` are locally `H^s` on the support of `χᵢ`, then
-`χᵢ Tᵢⱼ ∈ H^s`. This argument only uses these two cutoff properties of `H^s` and the invariance of
-local `H^s` regularity, and is stated once for all such notions
-(`TauCeti.SquareChartPartition.forall_localization_iff_forall_isLocallyAt`). So two square chart
-partitions of `V` have the same `H^s` functionals
-(`TauCeti.SquareChartPartition.memSobolev_iff_memSobolev`). Their Sobolev spaces are then
-isomorphic as Banach spaces (`TauCeti.SquareChartPartition.sobolevSpaceCongr`), so that the pinned
-norms are equivalent (`TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`): the
-identification is a linear bijection between Banach spaces whose graph is closed, because the
+*Independence of the partition.* $`T` is $`H^s` with respect to $`A` exactly when it is $`H^s` near
+every point of $`M`
+({forward}`TauCeti.SquareChartPartition.memSobolev_iff_forall_isLocallySobolevAt`), in the sense of
+{name}`TauCeti.BundleTest.IsLocallySobolevAt`, which does not depend on charts and frames. Indeed,
+$`\chi_i T_{ij} \in H^s` makes $`T_{ij}` locally $`H^s` wherever $`\chi_i \ne 0`, and every point
+has such an $`i` since $`\sum_i \chi_i^2 = 1`; conversely, if all $`T_{ij}` are locally $`H^s` on
+the support of $`\chi_i`, then $`\chi_i T_{ij} \in H^s`. This argument only uses these two cutoff
+properties of $`H^s` and the invariance of local $`H^s` regularity, and is stated once for all such
+notions ({forward}`TauCeti.SquareChartPartition.forall_localization_iff_forall_isLocallyAt`). So two
+square chart partitions of $`V` have the same $`H^s` functionals
+({forward}`TauCeti.SquareChartPartition.memSobolev_iff_memSobolev`). Their Sobolev spaces are then
+isomorphic as Banach spaces ({forward}`TauCeti.SquareChartPartition.sobolevSpaceCongr`), so that the
+pinned norms are equivalent ({forward}`TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`):
+the identification is a linear bijection between Banach spaces whose graph is closed, because the
 represented functional depends continuously on an element of either space, test by test, and the
 closed graph theorem applies. No quantitative Sobolev estimate for chart changes or cutoffs is
 needed for this comparison; such estimates would make the equivalence constants explicit.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.localization`, `TauCeti.SquareChartPartition.reconstruction` and
-  `TauCeti.SquareChartPartition.reconstruction_localization`.
-* `TauCeti.SquareChartPartition.MemSobolev`: `H^s` regularity with respect to the partition.
-* `TauCeti.SquareChartPartition.sobolevSpace`: the Sobolev space, with
-  `TauCeti.SquareChartPartition.isClosed_sobolevSpace`, its `CompleteSpace` and real
-  `InnerProductSpace` instances, and `TauCeti.SquareChartPartition.inner_sobolevSpace`.
-* `TauCeti.SquareChartPartition.toDistribution`, `TauCeti.SquareChartPartition.ofMemSobolev`,
-  `TauCeti.SquareChartPartition.range_toDistribution` and
-  `TauCeti.SquareChartPartition.sobolevSpaceEquiv`: the Sobolev space represents exactly the
-  functionals that are `H^s` with respect to the partition.
-* `TauCeti.SquareChartPartition.norm_ofMemSobolev_sq`: the pinned norm.
-* `TauCeti.SquareChartPartition.inclusion`: the norm-nonincreasing inclusion `H^s ⊆ H^r` for
-  `r ≤ s`, representing the same functionals; it is compact for `r < s`
-  (`TauCeti.SquareChartPartition.isCompactOperator_inclusion`).
-* `TauCeti.SquareChartPartition.memSobolev_iff_forall_isLocallySobolevAt` and
-  `TauCeti.SquareChartPartition.memSobolev_iff_memSobolev`: being `H^s` with respect to a partition
-  is local `H^s` regularity, and does not depend on the partition.
-* `TauCeti.SquareChartPartition.sobolevSpaceCongr` and
-  `TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`: the Sobolev spaces of two partitions
-  are isomorphic Banach spaces, and their pinned norms are equivalent.
+* {forward}`TauCeti.SquareChartPartition.localization`,
+  {forward}`TauCeti.SquareChartPartition.reconstruction` and
+  {forward}`TauCeti.SquareChartPartition.reconstruction_localization`.
+* {forward}`TauCeti.SquareChartPartition.MemSobolev`: $`H^s` regularity with respect to the
+  partition.
+* {forward}`TauCeti.SquareChartPartition.sobolevSpace`: the Sobolev space, with
+  {forward}`TauCeti.SquareChartPartition.isClosed_sobolevSpace`, its {name}`CompleteSpace` and real
+  {name}`InnerProductSpace` instances, and
+  {forward}`TauCeti.SquareChartPartition.inner_sobolevSpace`.
+* {forward}`TauCeti.SquareChartPartition.toDistribution`,
+  {forward}`TauCeti.SquareChartPartition.ofMemSobolev`,
+  {forward}`TauCeti.SquareChartPartition.range_toDistribution` and
+  {forward}`TauCeti.SquareChartPartition.sobolevSpaceEquiv`: the Sobolev space represents exactly
+  the functionals that are $`H^s` with respect to the partition.
+* {forward}`TauCeti.SquareChartPartition.norm_ofMemSobolev_sq`: the pinned norm.
+* {forward}`TauCeti.SquareChartPartition.inclusion`: the norm-nonincreasing inclusion
+  $`H^s \subseteq H^r` for $`r \le s`, representing the same functionals; it is compact for $`r < s`
+  ({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich.BesselPotential")}`TauCeti.SquareChartPartition.isCompactOperator_inclusion`).
+* {forward}`TauCeti.SquareChartPartition.memSobolev_iff_forall_isLocallySobolevAt` and
+  {forward}`TauCeti.SquareChartPartition.memSobolev_iff_memSobolev`: being $`H^s` with respect to a
+  partition is local $`H^s` regularity, and does not depend on the partition.
+* {forward}`TauCeti.SquareChartPartition.sobolevSpaceCongr` and
+  {forward}`TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`: the Sobolev spaces of two
+  partitions are isomorphic Banach spaces, and their pinned norms are equivalent.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds, defined through a partition of unity and charts).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Appendix B.1 (Sobolev spaces on manifolds).
 -/
 
@@ -152,14 +169,15 @@ private theorem tsupport_cutoff_mul_subset (i : ι) :
   rw [ContMDiffMap.coe_mul]
   exact tsupport_mul_subset_left
 
-/-! ### Localization and reconstruction -/
+/-! # Localization and reconstruction -/
 
 variable [FiniteDimensional ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I] [IsManifold I ∞ M]
 
-/-- The chart localization of bundle tests by a cutoff `ψ` supported in the support of the `i`-th
-cutoff, as a continuous linear map into the test functions supported in `A.chartSupport i`. -/
+/-- The chart localization of bundle tests by a cutoff {lean}`ψ` supported in the support of the
+{lean}`i`-th cutoff, as a continuous linear map into the test functions supported in
+{lean}`A.chartSupport i`. -/
 private def localizationCLM (i : ι) (ψ : C^∞⟮I, M; ℝ⟯) (hψ : tsupport ψ ⊆ tsupport (A.cutoff i)) :
     BundleTest I F V →L[ℝ] 𝓓_{A.chartSupport i}(E, F) :=
   (A.chartData i).trivialization.chartLocalizationCLM (A.chartData i).chart
@@ -185,8 +203,8 @@ private theorem localizationCLM_apply_of_notMem (i : ι) (ψ : C^∞⟮I, M; ℝ
   rw [localizationCLM, Bundle.Trivialization.chartLocalizationCLM_apply]
   exact (A.chartData i).trivialization.chartLocalization_apply_of_notMem _ _ _ _ _ _ _ _ hy
 
-/-- The `j`-th coordinate functional of the fixed basis `Module.finBasis ℝ F` of the model fibre
-(chosen non-constructively), with complex values. -/
+/-- The {lean}`j`-th coordinate functional of the fixed basis {lean}`Module.finBasis ℝ F` of the
+model fibre (chosen non-constructively), with complex values. -/
 private def coordCLM (j : Fin (Module.finrank ℝ F)) : F →L[ℝ] ℂ :=
   ofRealCLM ∘L LinearMap.toContinuousLinearMap ((Module.finBasis ℝ F).coord j)
 
@@ -195,10 +213,12 @@ private theorem coordCLM_apply (j : Fin (Module.finrank ℝ F)) (v : F) :
     coordCLM j v = ((Module.finBasis ℝ F).repr v j : ℂ) :=
   rfl
 
-/-- The **localization of bundle tests**: a bundle test `s` goes to the complex Schwartz function
-`y ↦ χᵢ (cᵢ⁻¹ y) bⱼ* (tᵢ (s (cᵢ⁻¹ y)))` on the model space, the `j`-th frame coordinate of `s` in
-the `i`-th chart cut off by `χᵢ`, extended by zero. Here `(bⱼ*)` is the dual basis of the fixed
-basis `Module.finBasis ℝ F` of the model fibre (chosen non-constructively). -/
+/-- The *localization of bundle tests*: a bundle test $`s` goes to the complex Schwartz function
+$`y \mapsto \chi_i(c_i^{-1}(y))\, b_j^*(t_i(s(c_i^{-1}(y))))` on the model space, the {lean}`j`-th
+frame coordinate of $`s` in the {lean}`i`-th chart cut off by $`\chi_i`, extended by zero. Here
+$`(b_j^*)` is the dual basis of the fixed basis {lean}`Module.finBasis ℝ F` of the model fibre
+(chosen non-constructively).
+-/
 def testLocalization (i : ι) (j : Fin (Module.finrank ℝ F)) :
     BundleTest I F V →L[ℝ] 𝓢(E, ℂ) :=
   ContDiffMapSupportedIn.toSchwartzMapCLM ℝ ∘L ContDiffMapSupportedIn.postcompCLM (coordCLM j) ∘L
@@ -217,7 +237,7 @@ theorem testLocalization_apply_of_notMem (i : ι) (j : Fin (Module.finrank ℝ F
   simp [testLocalization, A.localizationCLM_apply_of_notMem _ _ _ _ hy]
 
 /-- The localization of a bundle test vanishes at every point of the model space where the
-`i`-th cutoff, read in the `i`-th chart, vanishes, and off the chart target. -/
+{lean}`i`-th cutoff, read in the {lean}`i`-th chart, vanishes, and off the chart target. -/
 theorem testLocalization_apply_eq_zero (i : ι) (j : Fin (Module.finrank ℝ F))
     (s : BundleTest I F V) {y : E}
     (hy : y ∈ (A.chartData i).chart.target → A.cutoff i ((A.chartData i).chart.symm y) = 0) :
@@ -235,7 +255,7 @@ theorem conj_testLocalization_apply (i : ι) (j : Fin (Module.finrank ℝ F)) (s
   · rw [A.testLocalization_apply_of_mem i j s hy, Complex.conj_ofReal]
   · rw [A.testLocalization_apply_of_notMem i j s hy, map_zero]
 
-/-- The functional `s ↦ ∑ᵢⱼ Re vᵢⱼ (sᵢⱼ)` on bundle tests. -/
+/-- The functional $`s \mapsto \sum_{i,j} \operatorname{Re} v_{ij}(s_{ij})` on bundle tests. -/
 private def reconstructionCLM (v : ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) :
     BundleTest I F V →L_c[ℝ] ℝ where
   toFun s := ∑ k, (v k (A.testLocalization k.1 k.2 s)).re
@@ -251,10 +271,12 @@ private theorem reconstructionCLM_apply (v : ι × Fin (Module.finrank ℝ F) �
     A.reconstructionCLM v s = ∑ k, (v k (A.testLocalization k.1 k.2 s)).re :=
   (rfl)
 
-/-- The **reconstruction** of a functional on bundle tests from tempered distributions `vᵢⱼ`, one
-for each chart and each basis vector of the model fibre: `s ↦ ∑ᵢⱼ Re vᵢⱼ (sᵢⱼ)`, where `sᵢⱼ` is
-the localization of `s` (`TauCeti.SquareChartPartition.testLocalization`). It inverts the
-localization of distributions (`TauCeti.SquareChartPartition.reconstruction_localization`). -/
+/-- The *reconstruction* of a functional on bundle tests from tempered distributions $`v_{ij}`, one
+for each chart and each basis vector of the model fibre:
+$`s \mapsto \sum_{i,j} \operatorname{Re} v_{ij}(s_{ij})`, where $`s_{ij}` is the localization of
+$`s` ({name}`TauCeti.SquareChartPartition.testLocalization`). It inverts the localization of
+distributions ({forward}`TauCeti.SquareChartPartition.reconstruction_localization`).
+-/
 def reconstruction :
     (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) →ₗ[ℝ] (BundleTest I F V →L_c[ℝ] ℝ) where
   toFun := A.reconstructionCLM
@@ -270,15 +292,16 @@ theorem reconstruction_apply (v : ι × Fin (Module.finrank ℝ F) → 𝓢'(E, 
     A.reconstruction v s = ∑ k, (v k (A.testLocalization k.1 k.2 s)).re :=
   (rfl)
 
-/-- The reconstruction of a tuple with a single nonzero entry `w`, in the slot `(i, j)`, is the
-functional `s ↦ Re w (sᵢⱼ)`. -/
+/-- The reconstruction of a tuple with a single nonzero entry {lean}`w`, in the slot $`(i, j)`, is
+the functional $`s \mapsto \operatorname{Re} w (s_{ij})`. -/
 theorem reconstruction_single_apply [DecidableEq ι] (k : ι × Fin (Module.finrank ℝ F))
     (w : 𝓢'(E, ℂ)) (s : BundleTest I F V) :
     A.reconstruction (Pi.single k w) s = (w (A.testLocalization k.1 k.2 s)).re := by
   rw [reconstruction_apply, Finset.sum_eq_single k (fun l _ hl ↦ by simp [hl]) (by simp)]
   simp
 
-/-- A bundle test vanishing wherever `χᵢ` does not has zero localization in the `i`-th chart. -/
+/-- A bundle test vanishing wherever $`\chi_i` does not has zero localization in the {lean}`i`-th
+chart. -/
 theorem testLocalization_eq_zero (i : ι) (j : Fin (Module.finrank ℝ F)) {s : BundleTest I F V}
     (hs : ∀ z, A.cutoff i z ≠ 0 → s z = 0) : A.testLocalization i j s = 0 := by
   ext y
@@ -295,7 +318,7 @@ theorem testLocalization_eq_zero (i : ι) (j : Fin (Module.finrank ℝ F)) {s : 
 
 end Reconstruction
 
-/-! ### Localization of distributions -/
+/-! # Localization of distributions -/
 
 section Localization
 
@@ -311,7 +334,8 @@ variable {ι : Type*} [Fintype ι]
 variable (A : SquareChartPartition ι I F V)
 
 omit [FiniteDimensional ℝ F] in
-/-- Extending the localization by `ψ` back through the chart and the frame gives `ψ • s`. -/
+/-- Extending the localization by {lean}`ψ` back through the chart and the frame gives
+$`\psi \cdot s`. -/
 private theorem chartTestCLM_localizationCLM (i : ι) (ψ : C^∞⟮I, M; ℝ⟯)
     (hψ : tsupport ψ ⊆ tsupport (A.cutoff i)) (s : BundleTest I F V) (x : M) :
     (A.chartData i).trivialization.chartTestCLM (A.chartData i).chart
@@ -327,10 +351,11 @@ private theorem chartTestCLM_localizationCLM (i : ι) (ψ : C^∞⟮I, M; ℝ⟯
     ((BundleTest.ofCompactlySupported I F V).symm s).val) x)).trans ?_
   simp
 
-/-- The **localization of distributions**: a real functional `T` on bundle tests goes to the
-tempered distribution `χᵢ Tᵢⱼ` on the model space, where `Tᵢⱼ` is the component of `T` along the
-`j`-th basis vector `bⱼ` of the model fibre in the `i`-th chart and frame, `φ ↦ T (φ • bⱼ)`
-(`Bundle.Trivialization.chartComponent`), cut off by `χᵢ` read in the chart. -/
+/-- The *localization of distributions*: a real functional $`T` on bundle tests goes to the tempered
+distribution $`\chi_i T_{ij}` on the model space, where $`T_{ij}` is the component of $`T` along the
+{lean}`j`-th basis vector $`b_j` of the model fibre in the {lean}`i`-th chart and frame,
+$`\varphi \mapsto T (\varphi \cdot b_j)` ({name}`Bundle.Trivialization.chartComponent`), cut off by
+$`\chi_i` read in the chart. -/
 def localization (i : ι) (j : Fin (Module.finrank ℝ F)) :
     (BundleTest I F V →L_c[ℝ] ℝ) →ₗ[ℝ] 𝓢'(E, ℂ) where
   toFun T := ((A.chartData i).trivialization.chartComponent (A.chartData i).chart
@@ -357,8 +382,8 @@ theorem localization_apply (i : ι) (j : Fin (Module.finrank ℝ F)) (T : Bundle
 omit [IsManifold I ∞ M] [T2Space M] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I] in
-/-- There is a Schwartz function equal to `1` on every chart support `A.chartSupport i`: these are
-finitely many compact sets. -/
+/-- There is a Schwartz function equal to $`1` on every chart support {lean}`A.chartSupport` applied
+to $`i`: these are finitely many compact sets. -/
 theorem exists_schwartzMap_eqOn_one_chartSupport :
     ∃ φ : 𝓢(E, ℂ), ∀ i, EqOn φ 1 (A.chartSupport i) := by
   obtain ⟨φ, -, -, hφ1⟩ :=
@@ -366,9 +391,10 @@ theorem exists_schwartzMap_eqOn_one_chartSupport :
       (subset_univ _)
   exact ⟨φ, fun i y hy ↦ hφ1.self_of_nhdsSet y (mem_iUnion_of_mem i hy)⟩
 
-/-- **Localizations are fixed by cutoffs equal to one on the chart supports.** If a function `g` of
-temperate growth equals `1` on the compact set `A.chartSupport i`, then multiplication by `g` fixes
-every localization `χᵢ Tᵢⱼ` of a functional `T` on bundle tests in the `i`-th chart. -/
+/-- *Localizations are fixed by cutoffs equal to one on the chart supports.* If a function {lean}`g`
+of temperate growth equals $`1` on the compact set {lean}`A.chartSupport i`, then multiplication by
+{lean}`g` fixes every localization $`\chi_i T_{ij}` of a functional {lean}`T` on bundle tests in the
+{lean}`i`-th chart. -/
 theorem smulLeftCLM_localization_of_eqOn_one {g : E → ℂ} (hg : g.HasTemperateGrowth) {i : ι}
     (hgi : EqOn g 1 (A.chartSupport i)) (j : Fin (Module.finrank ℝ F))
     (T : BundleTest I F V →L_c[ℝ] ℝ) :
@@ -377,9 +403,9 @@ theorem smulLeftCLM_localization_of_eqOn_one {g : E → ℂ} (hg : g.HasTemperat
   exact Distribution.smulLeftCLM_cutoffTempered_of_eqOn_one _ _ hg
     (hgi.mono (A.tsupport_chartCutoff_subset i))
 
-/-- The localization, in the slot `(i, j)`, of the test `φ • v` extended through the `i`-th chart
-and frame is `bⱼ*(v) χᵢ φ`, where `χᵢ` is read in the chart and `(bⱼ*)` is the dual basis of the
-fixed basis of the model fibre. -/
+/-- The localization, in the slot $`(i, j)`, of the test $`\varphi \cdot v` extended through the
+{lean}`i`-th chart and frame is $`b_j\cdot(v)(\chi_i, \varphi)`, where $`\chi_i` is read in the
+chart and $`(b_j^*)` is the dual basis of the fixed basis of the model fibre. -/
 theorem testLocalization_chartTestCLM (i : ι) (j : Fin (Module.finrank ℝ F))
     (φ : 𝓓(⟨(A.chartData i).chart.target, (A.chartData i).chart.open_target⟩, ℝ)) (v : F) :
     A.testLocalization i j ((A.chartData i).trivialization.chartTestCLM (A.chartData i).chart
@@ -400,9 +426,9 @@ theorem testLocalization_chartTestCLM (i : ι) (j : Fin (Module.finrank ℝ F))
       mul_left_comm, mul_assoc]
   · simp [A.testLocalization_apply_of_notMem _ _ _ hy, A.chartCutoff_apply_of_notMem hy]
 
-/-- The component along `v`, in the `i`-th chart and frame, of the functional `s ↦ Re w (sᵢⱼ)`
-reconstructed from `w` in the slot `(i, j)`: the real part of the tempered distribution
-`bⱼ*(v) χᵢ w`, restricted to the chart target. -/
+/-- The component along {lean}`v`, in the {lean}`i`-th chart and frame, of the functional
+$`s \mapsto \operatorname{Re} w (s_{ij})` reconstructed from {lean}`w` in the slot $`(i, j)`: the
+real part of the tempered distribution $`b_j\cdot(v)(\chi_i, w)`, restricted to the chart target. -/
 theorem chartComponent_reconstruction_single [DecidableEq ι] (i : ι)
     (j : Fin (Module.finrank ℝ F)) (w : 𝓢'(E, ℂ)) (v : F) :
     (A.chartData i).trivialization.chartComponent (A.chartData i).chart
@@ -416,10 +442,11 @@ theorem chartComponent_reconstruction_single [DecidableEq ι] (i : ι)
     testLocalization_chartTestCLM, map_smul]
   simp
 
-/-- **Reconstructions vanish away from the cutoff.** Away from the support of `χᵢ`, the functional
-`s ↦ Re w (sᵢⱼ)` reconstructed from `w` in the slot `(i, j)` vanishes, and so do its components
-near the image of `x` in a chart of the partition at `x`. So it satisfies near `x` every predicate
-`P` which holds near the points outside the support of a distribution. -/
+/-- *Reconstructions vanish away from the cutoff.* Away from the support of $`\chi_i`, the
+functional $`s \mapsto \operatorname{Re} w (s_{ij})` reconstructed from {lean}`w` in the slot
+$`(i, j)` vanishes, and so do its components near the image of {lean}`x` in a chart of the partition
+at {lean}`x`. So it satisfies near {lean}`x` every predicate {lean}`P` which holds near the points
+outside the support of a distribution. -/
 theorem isLocallyAt_reconstruction_single_of_notMem [DecidableEq ι]
     {P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop}
     (hP : ∀ {Ω : Opens E} {T : 𝓓'(Ω, ℂ)} {y : E}, y ∈ Ω → y ∉ Distribution.dsupport T →
@@ -450,8 +477,8 @@ theorem isLocallyAt_reconstruction_single_of_notMem [DecidableEq ι]
     simp [TestFunction.postcompCLM_apply, hφz]
   · exact Bundle.Trivialization.chartTestCLM_apply_of_notMem _ _ _ _ _ hz'
 
-/-- The localization of `T`, paired with the localization of `s`, is `T` evaluated on the `j`-th
-frame component of `χᵢ² s`. -/
+/-- The localization of {lean}`T`, paired with the localization of {lean}`s`, is {lean}`T` evaluated
+on the {lean}`j`-th frame component of $`\chi_i^2 s`. -/
 private theorem localization_apply_testLocalization (T : BundleTest I F V →L_c[ℝ] ℝ) (i : ι)
     (j : Fin (Module.finrank ℝ F)) (s : BundleTest I F V) :
     A.localization i j T (A.testLocalization i j s) =
@@ -477,9 +504,10 @@ private theorem localization_apply_testLocalization (T : BundleTest I F V →L_c
   · simp [A.testLocalization_apply_of_notMem _ _ _ hy,
       A.localizationCLM_apply_of_notMem _ _ _ _ hy]
 
-/-- **Reconstruction inverts localization.** A real functional `T` on bundle tests is recovered
-from its localizations: `T s = ∑ᵢⱼ Re (χᵢ Tᵢⱼ) (sᵢⱼ)`. This is `∑ᵢ χᵢ² = 1`: the pairing of the
-localizations of `T` and `s` in the `i`-th chart is `T (χᵢ² s)`. -/
+/-- *Reconstruction inverts localization.* A real functional {lean}`T` on bundle tests is recovered
+from its localizations: $`T(s) = \sum_{i,j} \operatorname{Re}(\chi_i T_{ij})(s_{ij})`. This is
+$`\sum_i \chi_i^2 = 1`: the pairing of the localizations of {lean}`T` and $`s` in the $`i`-th chart
+is $`T(\chi_i^2 s)`. -/
 @[simp]
 theorem reconstruction_localization (T : BundleTest I F V →L_c[ℝ] ℝ) :
     A.reconstruction (fun k ↦ A.localization k.1 k.2 T) = T := by
@@ -496,23 +524,23 @@ theorem reconstruction_localization (T : BundleTest I F V →L_c[ℝ] ℝ) :
   simp only [localization_apply_testLocalization, ofReal_re, ← map_sum,
     TestFunction.sum_postcompCLM_toSpanSingleton_coord, hi]
 
-/-- The reconstruction of `i` times the localizations of a real functional vanishes: the pairing of
-a localization of `T` with the localization of a bundle test in the same slot is real. -/
+/-- The reconstruction of $`i` times the localizations of a real functional vanishes: the pairing of
+a localization of {lean}`T` with the localization of a bundle test in the same slot is real. -/
 @[simp]
 theorem reconstruction_I_smul_localization (T : BundleTest I F V →L_c[ℝ] ℝ) :
     A.reconstruction (fun k ↦ Complex.I • A.localization k.1 k.2 T) = 0 := by
   ext s
   simp [reconstruction_apply, localization_apply_testLocalization]
 
-/-- **Functionals on bundle tests are determined by their localizations.** -/
+/-- *Functionals on bundle tests are determined by their localizations.* -/
 theorem ext_localization {T T' : BundleTest I F V →L_c[ℝ] ℝ}
     (h : ∀ i j, A.localization i j T = A.localization i j T') : T = T' := by
   rw [← A.reconstruction_localization T, ← A.reconstruction_localization T']
   exact congrArg A.reconstruction (funext fun k ↦ h k.1 k.2)
 
-/-- The value of a localization on a Schwartz function `ψ` only involves the values of `T` on two
-bundle tests, which do not depend on `T`: the chart extensions of the real and imaginary parts of
-`(χᵢ ψ) bⱼ`, where `χᵢ` is read in the chart. -/
+/-- The value of a localization on a Schwartz function {lean}`ψ` only involves the values of $`T` on
+two bundle tests, which do not depend on $`T`: the chart extensions of the real and imaginary parts
+of $`(\chi_i \psi) b_j`, where $`\chi_i` is read in the chart. -/
 private theorem exists_localization_apply (i : ι) (j : Fin (Module.finrank ℝ F)) (ψ : 𝓢(E, ℂ)) :
     ∃ g g' : BundleTest I F V, ∀ T : BundleTest I F V →L_c[ℝ] ℝ,
       A.localization i j T ψ = (T g : ℂ) + Complex.I * (T g' : ℂ) :=
@@ -528,8 +556,8 @@ private theorem exists_localization_apply (i : ι) (j : Fin (Module.finrank ℝ 
 
 /-- A value of the localization of a reconstruction only involves finitely many values of the
 reconstructed tempered distributions, so it depends continuously on them: if every value
-`v x k ψ` depends continuously on `x`, then so does every value of the localizations of the
-reconstruction of `v x`. -/
+$`v x k \psi` depends continuously on $`x`, then so does every value of the localizations of the
+reconstruction of $`v(x)`. -/
 theorem continuous_localization_reconstruction_apply {X : Type*} [TopologicalSpace X]
     (v : X → ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ))
     (hv : ∀ k (ψ : 𝓢(E, ℂ)), Continuous fun x ↦ v x k ψ) (k : ι × Fin (Module.finrank ℝ F))
@@ -539,13 +567,14 @@ theorem continuous_localization_reconstruction_apply {X : Type*} [TopologicalSpa
   refine ((continuous_ofReal.comp ?_).add (continuous_const.mul (continuous_ofReal.comp ?_))) <;>
     exact continuous_finsetSum _ fun l _ ↦ continuous_re.comp (hv l _)
 
-/-- **Being a tuple of localizations is a closed condition.** Let `v x` be a tuple of tempered
-distributions depending on a parameter `x` in a topological space, such that each value
-`v x k ψ` on a Schwartz function depends continuously on `x`. Then the parameters for which
-`v x` is reproduced by localizing its reconstruction, that is, for which `v x` is the tuple of
+/-- *Being a tuple of localizations is a closed condition.* Let $`v(x)` be a tuple of tempered
+distributions depending on a parameter $`x` in a topological space, such that each value
+$`v x k \psi` on a Schwartz function depends continuously on $`x`. Then the parameters for which
+$`v(x)` is reproduced by localizing its reconstruction, that is, for which $`v(x)` is the tuple of
 localizations of a functional on bundle tests
-(`TauCeti.SquareChartPartition.mem_sobolevSpace_iff_exists_localization`), form a closed set: a
-value of the localization of a reconstruction only involves finitely many values of the `v x l`. -/
+({forward}`TauCeti.SquareChartPartition.mem_sobolevSpace_iff_exists_localization`), form a closed
+set: a value of the localization of a reconstruction only involves finitely many values of the
+$`v(x)(l)`. -/
 theorem isClosed_setOf_forall_localization_reconstruction_eq {X : Type*} [TopologicalSpace X]
     (v : X → ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ))
     (hv : ∀ k (ψ : 𝓢(E, ℂ)), Continuous fun x ↦ v x k ψ) :
@@ -559,7 +588,7 @@ theorem isClosed_setOf_forall_localization_reconstruction_eq {X : Type*} [Topolo
   exact isClosed_iInter fun k ↦ isClosed_iInter fun ψ ↦
     isClosed_eq (A.continuous_localization_reconstruction_apply v hv k ψ) (hv k ψ)
 
-/-! ### Sobolev regularity and the Sobolev spaces -/
+/-! # Sobolev regularity and the Sobolev spaces -/
 
 section Sobolev
 
@@ -567,10 +596,11 @@ open scoped BesselPotentialSpace
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- A real functional `T` on bundle tests of `V`, for instance a distributional section of a bundle
-whose dual density bundle is `V`, is **`H^s` with respect to the square chart partition `A`** when
-each of its localizations `χᵢ Tᵢⱼ` (`TauCeti.SquareChartPartition.localization`) lies in the
-Bessel-potential space `H^s(E, ℂ)`. -/
+/-- A real functional {lean}`T` on bundle tests of {lean}`V`, for instance a distributional section
+of a bundle whose dual density bundle is {lean}`V`, is *$`H^s` with respect to the square chart
+partition {lean}`A`* when each of its localizations $`\chi_i T_{ij}`
+({name}`TauCeti.SquareChartPartition.localization`) lies in the Bessel-potential space
+$`H^s(E, \mathbb{C})`. -/
 def MemSobolev (s : ℝ) (T : BundleTest I F V →L_c[ℝ] ℝ) : Prop :=
   ∀ i j, (A.localization i j T).MemSobolev s 2
 
@@ -588,10 +618,10 @@ theorem MemSobolev.mono {s r : ℝ} (h : r ≤ s) {T : BundleTest I F V →L_c[�
     (hT : A.MemSobolev s T) : A.MemSobolev r T :=
   fun i j ↦ (hT i j).mono h
 
-/-- **Finite order.** Every real functional on bundle tests of `V`, for instance every
-distributional section of a bundle whose dual density bundle is `V`, is `H^s` with respect to `A`
-for some `s`: its finitely many localizations are compactly supported distributions, each of which
-lies in some `H^s(E, ℂ)`. -/
+/-- *Finite order.* Every real functional on bundle tests of {lean}`V`, for instance every
+distributional section of a bundle whose dual density bundle is {lean}`V`, is $`H^s` with respect to
+{lean}`A` for some $`s`: its finitely many localizations are compactly supported distributions, each
+of which lies in some $`H^s(E, \mathbb{C})`. -/
 theorem exists_memSobolev (T : BundleTest I F V →L_c[ℝ] ℝ) : ∃ s, A.MemSobolev s T := by
   choose r hr using fun k : ι × Fin (Module.finrank ℝ F) ↦
     Distribution.exists_memSobolev_cutoffTempered ((A.chartData k.1).trivialization.chartComponent
@@ -606,7 +636,8 @@ theorem exists_memSobolev (T : BundleTest I F V →L_c[ℝ] ℝ) : ∃ s, A.MemS
 
 variable (s : ℝ)
 
-/-- The functionals on bundle tests that are `H^s` with respect to `A`, as a real subspace. -/
+/-- The functionals on bundle tests that are $`H^s` with respect to {lean}`A`, as a real subspace.
+-/
 def memSobolevSubmodule : Submodule ℝ (BundleTest I F V →L_c[ℝ] ℝ) where
   carrier := {T | A.MemSobolev s T}
   add_mem' {T T'} hT hT' i j := by
@@ -624,13 +655,14 @@ theorem mem_memSobolevSubmodule {T : BundleTest I F V →L_c[ℝ] ℝ} :
     T ∈ A.memSobolevSubmodule s ↔ A.MemSobolev s T :=
   Iff.rfl
 
-/-- The **Sobolev space `H^s` of functionals on bundle tests of `V`** with respect to the square
-chart partition `A`, for instance of distributional sections of a bundle whose dual density bundle
-is `V`, realized as the tuples `(uᵢⱼ)` in the Hilbert sum `⨁ᵢⱼ H^s(E, ℂ)` that are localizations
-of a functional on bundle tests: those reproduced by localizing their reconstruction. It is a closed
-subspace (`TauCeti.SquareChartPartition.isClosed_sobolevSpace`), hence complete, and its norm is
-the pinned norm `‖u‖² = ∑ᵢⱼ ‖uᵢⱼ‖²_{H^s}` of the Hilbert sum. The functional represented by `u`
-is `TauCeti.SquareChartPartition.toDistribution`. -/
+/-- The *Sobolev space $`H^s` of functionals on bundle tests of {lean}`V`* with respect to the
+square chart partition {lean}`A`, for instance of distributional sections of a bundle whose dual
+density bundle is {lean}`V`, realized as the tuples $`(u_{ij})` in the Hilbert sum
+$`\bigoplus_{i,j} H^s(E, \mathbb{C})` that are localizations of a functional on bundle tests: those
+reproduced by localizing their reconstruction. It is a closed subspace
+({forward}`TauCeti.SquareChartPartition.isClosed_sobolevSpace`), hence complete, and its norm is the
+pinned norm $`\|u\|^2 = \sum_{i,j} \|u_{ij}\|^2_{H^s}` of the Hilbert sum. The functional
+represented by $`u` is {forward}`TauCeti.SquareChartPartition.toDistribution`. -/
 def sobolevSpace :
     Submodule ℝ (PiLp 2 fun _ : ι × Fin (Module.finrank ℝ F) ↦ H^{s}(E, ℂ)) where
   carrier := {u | ∀ k, A.localization k.1 k.2 (A.reconstruction fun l ↦ (u l).toDistr) =
@@ -650,7 +682,7 @@ theorem mem_sobolevSpace {u : PiLp 2 fun _ : ι × Fin (Module.finrank ℝ F) �
       ∀ k, A.localization k.1 k.2 (A.reconstruction fun l ↦ (u l).toDistr) = (u k).toDistr :=
   Iff.rfl
 
-/-- The Sobolev space is the image of the localization map: `u` lies in it exactly when its
+/-- The Sobolev space is the image of the localization map: {lean}`u` lies in it exactly when its
 components are the localizations of some functional on bundle tests. -/
 theorem mem_sobolevSpace_iff_exists_localization
     {u : PiLp 2 fun _ : ι × Fin (Module.finrank ℝ F) ↦ H^{s}(E, ℂ)} :
@@ -662,7 +694,8 @@ theorem mem_sobolevSpace_iff_exists_localization
       fun l ↦ A.localization l.1 l.2 T := funext fun l ↦ (hT l).symm
   rw [h, reconstruction_localization, hT k]
 
-/-- The `H^s` spaces of `A` are closed in the Hilbert sum `⨁ᵢⱼ H^s(E, ℂ)`. -/
+/-- The $`H^s` spaces of {lean}`A` are closed in the Hilbert sum
+$`\bigoplus_{i,j} H^s(E, \mathbb{C})`. -/
 theorem isClosed_sobolevSpace :
     IsClosed
       (A.sobolevSpace s : Set (PiLp 2 fun _ : ι × Fin (Module.finrank ℝ F) ↦ H^{s}(E, ℂ))) :=
@@ -676,8 +709,9 @@ instance : CompleteSpace (A.sobolevSpace s) :=
   (A.isClosed_sobolevSpace s).completeSpace_coe
 
 /-- The Sobolev space is a real Hilbert space: its inner product is the real part of the complex
-inner product `∑ᵢⱼ ⟪uᵢⱼ, vᵢⱼ⟫` of the Hilbert sum `⨁ᵢⱼ H^s(E, ℂ)`
-(`TauCeti.SquareChartPartition.inner_sobolevSpace`). -/
+inner product $`\sum_{i,j} \langle u_{ij}, v_{ij} \rangle` of the Hilbert sum
+$`\bigoplus_{i,j} H^s(E, \mathbb{C})` ({forward}`TauCeti.SquareChartPartition.inner_sobolevSpace`).
+-/
 instance : InnerProductSpace ℝ (A.sobolevSpace s) :=
   letI : InnerProductSpace ℝ (PiLp 2 fun _ : ι × Fin (Module.finrank ℝ F) ↦ H^{s}(E, ℂ)) :=
     InnerProductSpace.complexToReal
@@ -690,7 +724,7 @@ theorem inner_sobolevSpace (u v : A.sobolevSpace s) :
   rw [Submodule.coe_inner, real_inner_eq_re_inner ℂ, PiLp.inner_apply, RCLike.re_to_complex]
 
 /-- The functional on bundle tests represented by an element of the Sobolev space
-`TauCeti.SquareChartPartition.sobolevSpace`: the reconstruction of its components. -/
+{name}`TauCeti.SquareChartPartition.sobolevSpace`: the reconstruction of its components. -/
 def toDistribution : A.sobolevSpace s →ₗ[ℝ] (BundleTest I F V →L_c[ℝ] ℝ) where
   toFun u := A.reconstruction fun l ↦ (u.val l).toDistr
   map_add' u u' := by
@@ -705,7 +739,7 @@ theorem toDistribution_apply (u : A.sobolevSpace s) :
     A.toDistribution s u = A.reconstruction fun l ↦ (u.val l).toDistr :=
   (rfl)
 
-/-- The localizations of the functional represented by `u` are the components of `u`. -/
+/-- The localizations of the functional represented by {lean}`u` are the components of {lean}`u`. -/
 @[simp]
 theorem localization_toDistribution (u : A.sobolevSpace s) (k : ι × Fin (Module.finrank ℝ F)) :
     A.localization k.1 k.2 (A.toDistribution s u) = (u.val k).toDistr :=
@@ -720,8 +754,8 @@ theorem toDistribution_injective : Function.Injective (A.toDistribution s) := fu
   Subtype.ext <| PiLp.ext fun k ↦ BesselPotentialSpace.ext <| by
     rw [← A.localization_toDistribution s u k, ← A.localization_toDistribution s u' k, h]
 
-/-- The element of the Sobolev space representing a functional which is `H^s` with respect to
-`A`: the tuple of its localizations. -/
+/-- The element of the Sobolev space representing a functional which is $`H^s` with respect to
+{lean}`A`: the tuple of its localizations. -/
 def ofMemSobolev {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.MemSobolev s T) : A.sobolevSpace s :=
   ⟨WithLp.toLp 2 fun k ↦ (hT k.1 k.2).toBesselPotentialSpace, fun k ↦ by
     simp only [TemperedDistribution.MemSobolev.toBesselPotentialSpace_toDistr,
@@ -744,14 +778,14 @@ theorem ofMemSobolev_toDistribution (u : A.sobolevSpace s) :
     A.ofMemSobolev s (A.memSobolev_toDistribution s u) = u :=
   A.toDistribution_injective s (A.toDistribution_ofMemSobolev s _)
 
-/-- The functionals represented by the Sobolev space are exactly those which are `H^s` with
-respect to `A`. -/
+/-- The functionals represented by the Sobolev space are exactly those which are $`H^s` with
+respect to {lean}`A`. -/
 theorem range_toDistribution : LinearMap.range (A.toDistribution s) = A.memSobolevSubmodule s :=
   Submodule.ext fun _ ↦ ⟨by rintro ⟨u, rfl⟩; exact A.memSobolev_toDistribution s u,
     fun hT ↦ ⟨_, A.toDistribution_ofMemSobolev s hT⟩⟩
 
 /-- The Sobolev space is linearly equivalent to the space of functionals on bundle tests that are
-`H^s` with respect to `A`. -/
+$`H^s` with respect to {lean}`A`. -/
 def sobolevSpaceEquiv : A.sobolevSpace s ≃ₗ[ℝ] A.memSobolevSubmodule s :=
   (LinearEquiv.ofInjective _ (A.toDistribution_injective s)).trans
     (LinearEquiv.ofEq _ _ (A.range_toDistribution s))
@@ -767,21 +801,23 @@ theorem sobolevSpaceEquiv_symm_apply (T : A.memSobolevSubmodule s) :
       A.ofMemSobolev s ((A.mem_memSobolevSubmodule s).1 T.property) :=
   (A.sobolevSpaceEquiv s).symm_apply_eq.2 <| Subtype.ext (A.toDistribution_ofMemSobolev s _).symm
 
-/-- **The pinned norm.** The squared `H^s` norm of a functional which is `H^s` with respect to `A`
-is the sum of the squared `H^s(E, ℂ)` norms of its localizations `χᵢ Tᵢⱼ`. -/
+/-- *The pinned norm.* The squared $`H^s` norm of a functional which is $`H^s` with respect to
+{lean}`A` is the sum of the squared $`H^s(E, \mathbb{C})` norms of its localizations
+$`\chi_i T_{ij}`. -/
 theorem norm_ofMemSobolev_sq {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.MemSobolev s T) :
     ‖A.ofMemSobolev s hT‖ ^ 2 = ∑ i, ∑ j, ‖(hT.localization i j).toBesselPotentialSpace‖ ^ 2 := by
   rw [← Submodule.norm_coe, PiLp.norm_sq_eq_of_L2, Fintype.sum_prod_type]
   simp only [ofMemSobolev_apply]
 
-/-! ### The inclusions between the Sobolev spaces -/
+/-! # The inclusions between the Sobolev spaces -/
 
 variable {s} {r : ℝ}
 
-/-- The **inclusion `H^s ⊆ H^r`** of the Sobolev spaces of `A`, for `r ≤ s`: the inclusion
-`H^s(E, ℂ) ⊆ H^r(E, ℂ)` (`BesselPotentialSpace.inclusion`) in every component
-(`TauCeti.SquareChartPartition.inclusion_apply`). It represents the same functional on bundle
-tests (`TauCeti.SquareChartPartition.toDistribution_inclusion`). -/
+/-- The *inclusion $`H^s \subseteq H^r`* of the Sobolev spaces of {lean}`A`, for $`r \le s`: the
+inclusion $`H^s(E, \mathbb{C}) \subseteq H^r(E, \mathbb{C})`
+({name}`BesselPotentialSpace.inclusion`) in every component
+({forward}`TauCeti.SquareChartPartition.inclusion_apply`). It represents the same functional on
+bundle tests ({forward}`TauCeti.SquareChartPartition.toDistribution_inclusion`). -/
 def inclusion (h : r ≤ s) : A.sobolevSpace s →L[ℝ] A.sobolevSpace r :=
   (((PiLp.continuousLinearEquiv 2 ℂ _).symm.toContinuousLinearMap ∘L
       ContinuousLinearMap.pi fun k : ι × Fin (Module.finrank ℝ F) ↦
@@ -795,7 +831,8 @@ theorem inclusion_apply (h : r ≤ s) (u : A.sobolevSpace s) (k : ι × Fin (Mod
     (A.inclusion h u).val k = BesselPotentialSpace.inclusion h (u.val k) :=
   (rfl)
 
-/-- The inclusion `H^s ⊆ H^r` does not change the represented functional on bundle tests. -/
+/-- The inclusion $`H^s \subseteq H^r` does not change the represented functional on bundle tests.
+-/
 @[simp]
 theorem toDistribution_inclusion (h : r ≤ s) (u : A.sobolevSpace s) :
     A.toDistribution r (A.inclusion h u) = A.toDistribution s u := by
@@ -819,7 +856,7 @@ theorem inclusion_inclusion {t : ℝ} (h₁ : r ≤ s) (h₂ : t ≤ r) (u : A.s
     A.inclusion h₂ (A.inclusion h₁ u) = A.inclusion (h₂.trans h₁) u :=
   A.toDistribution_injective t (by simp)
 
-/-- The inclusion `H^s ⊆ H^r` does not increase the norm. -/
+/-- The inclusion $`H^s \subseteq H^r` does not increase the norm. -/
 theorem norm_inclusion_apply_le (h : r ≤ s) (u : A.sobolevSpace s) : ‖A.inclusion h u‖ ≤ ‖u‖ := by
   rw [← Submodule.norm_coe, ← Submodule.norm_coe u]
   refine PiLp.norm_mono fun k ↦ ?_
@@ -832,7 +869,7 @@ theorem norm_inclusion_le (h : r ≤ s) : ‖A.inclusion h‖ ≤ 1 :=
 
 end Sobolev
 
-/-! ### Independence of the partition -/
+/-! # Independence of the partition -/
 
 section Independence
 
@@ -840,13 +877,14 @@ open scoped BesselPotentialSpace
 
 variable {κ : Type*} [Fintype κ]
 
-/-- **Regularity of all localizations is local regularity.** Let `P` be an invariant notion of
-local regularity and `Q` a property of tempered distributions, related by cutoffs: `S` satisfies
-`P` near `y` whenever `χ S` satisfies `Q` for some test function `χ` with `χ y ≠ 0`, and `χ S`
-satisfies `Q` whenever `S` satisfies `P` near every point of `tsupport χ`. Then all localizations
-`χᵢ Tᵢⱼ` of a real functional `T` on bundle tests satisfy `Q` exactly when `T` satisfies `P` near
-every point of `M`. This is the common argument behind the independence of the partition for the
-Sobolev and Besov spaces of `A`. -/
+/-- *Regularity of all localizations is local regularity.* Let {lean}`P` be an invariant notion of
+local regularity and {lean}`Q` a property of tempered distributions, related by cutoffs: $`S`
+satisfies {lean}`P` near $`y` whenever $`\chi S` satisfies {lean}`Q` for some test function $`\chi`
+with $`\chi y \ne 0`, and $`\chi S` satisfies {lean}`Q` whenever $`S` satisfies {lean}`P` near every
+point of $`\operatorname{tsupport}(\chi)`. Then all localizations $`\chi_i T_{ij}` of a real
+functional {lean}`T` on bundle tests satisfy {lean}`Q` exactly when {lean}`T` satisfies {lean}`P`
+near every point of {lean}`M`. This is the common argument behind the independence of the partition
+for the Sobolev and Besov spaces of {lean}`A`. -/
 theorem forall_localization_iff_forall_isLocallyAt {P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop}
     (hP : Distribution.IsInvariantLocalRegularity P) {Q : 𝓢'(E, ℂ) → Prop}
     (hQP : ∀ (Ω : Opens E) (S : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℂ)) (y : E), χ y ≠ 0 →
@@ -882,10 +920,11 @@ theorem forall_localization_iff_forall_isLocallyAt {P : (Ω : Opens E) → 𝓓'
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **`H^s` with respect to a partition is local `H^s` regularity.** A real functional `T` on
-bundle tests is `H^s` with respect to the square chart partition `A` exactly when it is `H^s` near
-every point of `M` (`TauCeti.BundleTest.IsLocallySobolevAt`). In particular this does not depend on
-the partition (`TauCeti.SquareChartPartition.memSobolev_iff_memSobolev`). -/
+/-- *$`H^s` with respect to a partition is local $`H^s` regularity.* A real functional {lean}`T` on
+bundle tests is $`H^s` with respect to the square chart partition {lean}`A` exactly when it is
+$`H^s` near every point of {lean}`M` ({name}`TauCeti.BundleTest.IsLocallySobolevAt`). In particular
+this does not depend on the partition
+({forward}`TauCeti.SquareChartPartition.memSobolev_iff_memSobolev`). -/
 theorem memSobolev_iff_forall_isLocallySobolevAt {s : ℝ} {T : BundleTest I F V →L_c[ℝ] ℝ} :
     A.MemSobolev s T ↔ ∀ x, BundleTest.IsLocallySobolevAt s T x :=
   A.memSobolev_iff.trans <| (A.forall_localization_iff_forall_isLocallyAt
@@ -895,13 +934,13 @@ theorem memSobolev_iff_forall_isLocallySobolevAt {s : ℝ} {T : BundleTest I F V
     fun _ _ _ ↦ Distribution.memSobolev_cutoffTempered_of_forall_isLocallySobolevAt).trans <|
     forall_congr' fun _ ↦ BundleTest.isLocallySobolevAt_def.symm
 
-/-- **Independence of the partition.** A real functional on bundle tests is `H^s` with respect to
-one square chart partition of `V` exactly when it is `H^s` with respect to any other. -/
+/-- *Independence of the partition.* A real functional on bundle tests is $`H^s` with respect to
+one square chart partition of {lean}`V` exactly when it is $`H^s` with respect to any other. -/
 theorem memSobolev_iff_memSobolev (B : SquareChartPartition κ I F V) {s : ℝ}
     {T : BundleTest I F V →L_c[ℝ] ℝ} : A.MemSobolev s T ↔ B.MemSobolev s T := by
   rw [memSobolev_iff_forall_isLocallySobolevAt, memSobolev_iff_forall_isLocallySobolevAt]
 
-/-- Two square chart partitions of `V` have the same `H^s` functionals. -/
+/-- Two square chart partitions of {lean}`V` have the same $`H^s` functionals. -/
 theorem memSobolevSubmodule_eq (B : SquareChartPartition κ I F V) (s : ℝ) :
     A.memSobolevSubmodule s = B.memSobolevSubmodule s :=
   Submodule.ext fun _ ↦ A.memSobolev_iff_memSobolev B
@@ -929,13 +968,14 @@ private theorem toDistribution_sobolevSpaceLinearEquiv (B : SquareChartPartition
     B.toDistribution s (A.sobolevSpaceLinearEquiv B s u) = A.toDistribution s u := by
   simp [sobolevSpaceLinearEquiv]
 
-/-- **Equivalence of the Sobolev spaces of two partitions.** The Sobolev spaces `H^s` of two
-square chart partitions `A` and `B` of `V` are isomorphic as Banach spaces, through the map sending
-an element of `A.sobolevSpace s` to the element of `B.sobolevSpace s` representing the same
-functional on bundle tests
-(`TauCeti.SquareChartPartition.toDistribution_sobolevSpaceCongr_apply`). So the pinned norms of
-the two partitions are equivalent (`TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`).
-Continuity comes from the closed graph theorem. -/
+/-- *Equivalence of the Sobolev spaces of two partitions.* The Sobolev spaces $`H^s` of two square
+chart partitions {lean}`A` and {lean}`B` of {lean}`V` are isomorphic as Banach spaces, through the
+map sending an element of {lean}`A.sobolevSpace s` to the element of {lean}`B.sobolevSpace s`
+representing the same functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.toDistribution_sobolevSpaceCongr_apply`). So the pinned
+norms of the two partitions are equivalent
+({forward}`TauCeti.SquareChartPartition.exists_norm_ofMemSobolev_le`). Continuity comes from the
+closed graph theorem. -/
 def sobolevSpaceCongr (B : SquareChartPartition κ I F V) (s : ℝ) :
     A.sobolevSpace s ≃L[ℝ] B.sobolevSpace s :=
   (A.sobolevSpaceLinearEquiv B s).toContinuousLinearEquivOfContinuous
@@ -953,8 +993,8 @@ theorem toDistribution_sobolevSpaceCongr_apply (B : SquareChartPartition κ I F 
     B.toDistribution s (A.sobolevSpaceCongr B s u) = A.toDistribution s u :=
   A.toDistribution_sobolevSpaceLinearEquiv B s u
 
-/-- The identification sends the tuple of localizations of `T` with respect to `A` to its tuple of
-localizations with respect to `B`. -/
+/-- The identification sends the tuple of localizations of {lean}`T` with respect to {lean}`A` to
+its tuple of localizations with respect to {lean}`B`. -/
 @[simp]
 theorem sobolevSpaceCongr_ofMemSobolev (B : SquareChartPartition κ I F V) {s : ℝ}
     {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.MemSobolev s T) :
@@ -968,24 +1008,25 @@ theorem sobolevSpaceCongr_refl (s : ℝ) :
     A.sobolevSpaceCongr A s = ContinuousLinearEquiv.refl ℝ (A.sobolevSpace s) :=
   ContinuousLinearEquiv.ext <| funext fun u ↦ A.toDistribution_injective s (by simp)
 
-/-- The inverse of the identification from `A` to `B` is the identification from `B` to `A`. -/
+/-- The inverse of the identification from {lean}`A` to {lean}`B` is the identification from
+{lean}`B` to {lean}`A`. -/
 @[simp]
 theorem sobolevSpaceCongr_symm (B : SquareChartPartition κ I F V) (s : ℝ) :
     (A.sobolevSpaceCongr B s).symm = B.sobolevSpaceCongr A s :=
   ContinuousLinearEquiv.ext <| funext fun u ↦ (A.sobolevSpaceCongr B s).symm_apply_eq.2 <|
     B.toDistribution_injective s (by simp)
 
-/-- The identifications compose: going from `A` to `B` and then to `C` is going from `A` to
-`C`. -/
+/-- The identifications compose: going from {lean}`A` to {lean}`B` and then to {lean}`C` is going
+from {lean}`A` to {lean}`C`. -/
 @[simp]
 theorem sobolevSpaceCongr_trans {ν : Type*} [Fintype ν] (B : SquareChartPartition κ I F V)
     (C : SquareChartPartition ν I F V) (s : ℝ) :
     (A.sobolevSpaceCongr B s).trans (B.sobolevSpaceCongr C s) = A.sobolevSpaceCongr C s :=
   ContinuousLinearEquiv.ext <| funext fun u ↦ C.toDistribution_injective s (by simp)
 
-/-- **Equivalence of the pinned norms.** For two square chart partitions `A` and `B` of `V`, the
-`H^s` norm of a functional with respect to `B` is bounded by a constant multiple of its `H^s` norm
-with respect to `A`. -/
+/-- *Equivalence of the pinned norms.* For two square chart partitions {lean}`A` and {lean}`B` of
+{lean}`V`, the $`H^s` norm of a functional with respect to {lean}`B` is bounded by a constant
+multiple of its $`H^s` norm with respect to {lean}`A`. -/
 theorem exists_norm_ofMemSobolev_le (B : SquareChartPartition κ I F V) (s : ℝ) :
     ∃ C, ∀ (T : BundleTest I F V →L_c[ℝ] ℝ) (hA : A.MemSobolev s T) (hB : B.MemSobolev s T),
       ‖B.ofMemSobolev s hB‖ ≤ C * ‖A.ofMemSobolev s hA‖ :=

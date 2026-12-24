@@ -6,28 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent bundles of the factors inside the tangent bundle of a product
 
-At a point `p = (x, y)` of a product manifold `M × N` the tangent space is the product of the
-tangent spaces of the factors (`TauCeti.Manifold.tangentSpaceProdEquiv`). As `p` varies, the tangent
-space `T_x M` is the fibre at `p` of the pullback `pr₁^* TM` of the tangent bundle of `M` along the
-first projection, and `T_y N` that of `pr₂^* TN`. This file shows that the factor inclusions
+At a point $`p = (x, y)` of a product manifold $`M \times N` the tangent space is the product of the
+tangent spaces of the factors ({name}`TauCeti.Manifold.tangentSpaceProdEquiv`). As $`p` varies, the
+tangent space $`T_x M` is the fibre at $`p` of the pullback $`\operatorname{pr}_1^* TM` of the
+tangent bundle of $`M` along the first projection, and $`T_y N` that of $`\operatorname{pr}_2^* TN`.
+This file shows that the factor inclusions
 
-`v ↦ (v, 0)`, `pr₁^* TM → T (M × N)`,  `w ↦ (0, w)`, `pr₂^* TN → T (M × N)`
+$`v \mapsto (v, 0)`, $`\operatorname{pr}_1^* TM \to T(M \times N)`, $`w \mapsto (0, w)`,
+$`\operatorname{pr}_2^* TN \to T(M \times N)`
 
 are continuous maps of total spaces
-(`TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_mk_zero`,
-`TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_zero_mk`): a point of the
-tangent bundle of `M × N` is the image under Mathlib's `equivTangentBundleProd` of a pair of points
-of the tangent bundles of the factors, and each inclusion pairs a pulled-back vector with the zero
-section of the other factor.
+({forward}`TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_mk_zero`,
+{forward}`TauCeti.Manifold.continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_zero_mk`): a point of
+the tangent bundle of $`M \times N` is the image under Mathlib's {name}`equivTangentBundleProd` of a
+pair of points of the tangent bundles of the factors, and each inclusion pairs a pulled-back vector
+with the zero section of the other factor.
 
-So the tangent bundle of a product `S¹ × Y` contains the pullback of the tangent bundle of `Y` as a
-subbundle complementary to the line `ℝ ∂ₛ`, the splitting along which structures on `Y` are
-stabilized to structures on `S¹ × Y`. For the product metric the inclusions are isometric
-(`TauCeti.Manifold.tangentSpaceProdInl`, `TauCeti.Manifold.tangentSpaceProdInr`).
+So the tangent bundle of a product $`S^1 \times Y` contains the pullback of the tangent bundle of
+$`Y` as a subbundle complementary to the line $`\mathbb{R} \partial_s`, the splitting along which
+structures on $`Y` are stabilized to structures on $`S^1 \times Y`. For the product metric the
+inclusions are isometric
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Basic")}`TauCeti.Manifold.tangentSpaceProdInl`,
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Basic")}`TauCeti.Manifold.tangentSpaceProdInr`).
 -/
 
 public section
@@ -45,8 +52,9 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
 
-/-- The inclusion `v ↦ (v, 0)` of the pullback `pr₁^* TM` of the tangent bundle of the first factor
-into the tangent bundle of `M × N` is continuous on total spaces. -/
+/-- The inclusion $`v \mapsto (v, 0)` of the pullback $`\operatorname{pr}_1^* TM` of the tangent
+bundle of the first factor into the tangent bundle of $`M \times N` is continuous on total spaces.
+-/
 theorem continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_mk_zero :
     Continuous fun v : TotalSpace E ((Prod.fst : M × N → M) *ᵖ (TangentSpace I)) ↦
       (⟨v.proj, (tangentSpaceProdEquiv v.proj).symm (v.snd, 0)⟩ :
@@ -62,8 +70,9 @@ theorem continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_mk_zero :
   -- Both sides are `⟨v.proj, (v.snd, 0)⟩` once the base point is split into its two coordinates.
   exact (mk_tangentSpaceProdEquiv_symm v.proj v.snd 0).symm
 
-/-- The inclusion `w ↦ (0, w)` of the pullback `pr₂^* TN` of the tangent bundle of the second
-factor into the tangent bundle of `M × N` is continuous on total spaces. -/
+/-- The inclusion $`w \mapsto (0, w)` of the pullback $`\operatorname{pr}_2^* TN` of the tangent
+bundle of the second factor into the tangent bundle of $`M \times N` is continuous on total spaces.
+-/
 theorem continuous_totalSpaceMk_tangentSpaceProdEquiv_symm_zero_mk :
     Continuous fun w : TotalSpace F ((Prod.snd : M × N → N) *ᵖ (TangentSpace J)) ↦
       (⟨w.proj, (tangentSpaceProdEquiv w.proj).symm (0, w.snd)⟩ :

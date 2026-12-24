@@ -8,37 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Integral
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` pairing of Sobolev `(0,1)`-forms
+# The $`L^2` pairing of Sobolev $`(0,1)`-forms
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, with a finite bundle atlas `A`, continuous metrics on `TM` and
-`V`, and a positive continuous density measure `ν` on `M`. For a continuous `V`-valued one-form
-`η`, the Hilbert–Schmidt covector field `⟪η x, ·⟫` is continuous in the trivializations of the
-bundle of one-forms (`Bundle.Trivialization.continuousOn_hilbertSchmidtInnerL_comp_symmL`), so
-integration against it is a continuous linear functional on the Sobolev `(0,1)`-forms
-`W^{k,p}(M, Λ^{0,1} ⊗ V)`, `w ↦ ∫ ⟪η, w⟫ dν` (`TauCeti.zeroOneHilbertSchmidtL`). This is the
-`L²` pairing of McDuff–Salamon's duality (C.1.3).
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, with a finite bundle atlas $`A`, continuous metrics on $`TM`
+and $`V`, and a positive continuous density measure $`\nu` on $`M`. For a continuous $`V`-valued
+one-form $`\eta`, the Hilbert–Schmidt covector field $`\langle \eta(x), \cdot \rangle` is continuous
+in the trivializations of the bundle of one-forms
+({name}`Bundle.Trivialization.continuousOn_hilbertSchmidtInnerL_comp_symmL`), so integration against
+it is a continuous linear functional on the Sobolev $`(0,1)`-forms
+$`W^{k,p}(M, \Lambda^{0,1} \otimes V)`, $`w \mapsto \int \langle \eta, w \rangle \, d\nu`
+({forward}`TauCeti.zeroOneHilbertSchmidtL`). This is the $`L^2` pairing of McDuff–Salamon's duality
+(C.1.3).
 
 ## Main definitions
 
-* `TauCeti.zeroOneHilbertSchmidtL`: the `L²` pairing `w ↦ ∫ ⟪η, w⟫ dν`.
+* {forward}`TauCeti.zeroOneHilbertSchmidtL`: the $`L^2` pairing
+  $`w \mapsto \int \langle \eta, w \rangle \, d\nu`.
 
 ## Main results
 
-* `TauCeti.zeroOneHilbertSchmidtL_apply_eq_integralL`: the pairing is
-  `TauCeti.SobolevSection.integralL` of the covector field `⟪η x, ·⟫`.
-* `TauCeti.zeroOneHilbertSchmidtL_apply`: its value `∫ ⟪η x, θ x⟫ dν`, for any one-form `θ` with
-  the chart data of `w`.
-* `TauCeti.zeroOneHilbertSchmidtL_ofContMDiffSection`: its value `∫ ⟪η x, σ x⟫ dν` on a
-  continuous `(0,1)`-form `σ`.
-* `TauCeti.zeroOneHilbertSchmidtL_add`, `TauCeti.zeroOneHilbertSchmidtL_smul`: the pairing is linear
-  in `η`.
+* {forward}`TauCeti.zeroOneHilbertSchmidtL_apply_eq_integralL`: the pairing is
+  {name}`TauCeti.SobolevSection.integralL` of the covector field $`\langle \eta(x), \cdot \rangle`.
+* {forward}`TauCeti.zeroOneHilbertSchmidtL_apply`: its value
+  $`\int \langle \eta(x), \theta(x) \rangle \, d\nu`, for any one-form $`\theta` with the chart data
+  of $`w`.
+* {forward}`TauCeti.zeroOneHilbertSchmidtL_ofContMDiffSection`: its value
+  $`\int \langle \eta(x), \sigma(x) \rangle \, d\nu` on a continuous $`(0,1)`-form $`\sigma`.
+* {forward}`TauCeti.zeroOneHilbertSchmidtL_add`, {forward}`TauCeti.zeroOneHilbertSchmidtL_smul`: the
+  pairing is linear in $`\eta`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1, the duality (C.1.3).
 -/
 
@@ -72,12 +79,13 @@ variable [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ) 0 F V]
   (A : FiniteBundleAtlas ℂ M F V) (μ : Measure ℂ) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)]
   (k : ℕ) {ν : Measure M}
 
-/-- **The `L²` pairing of `(0,1)`-forms.** For a positive continuous density measure `ν`, metrics
-on `TM` and `V` and a continuous `V`-valued one-form `η`, the continuous linear functional
-`w ↦ ∫ ⟪η x, θ x⟫ dν` on the Sobolev `(0,1)`-forms `W^{k,p}(M, Λ^{0,1} ⊗ V)`, where `θ` is any
-one-form with the chart data of `w` and `⟪·, ·⟫` is the Hilbert–Schmidt inner product
-(`TauCeti.zeroOneHilbertSchmidtL_apply`). It is `TauCeti.SobolevSection.integralL` for the
-covector field `⟪η x, ·⟫`, restricted to the `(0,1)`-forms. -/
+/-- *The $`L^2` pairing of $`(0,1)`-forms.* For a positive continuous density measure {lean}`ν`,
+metrics on $`TM` and {lean}`V` and a continuous {lean}`V`-valued one-form {lean}`η`, the continuous
+linear functional $`w \mapsto \int \langle \eta(x), \theta(x) \rangle \, d\nu` on the Sobolev
+$`(0,1)`-forms $`W^{k,p}(M, \Lambda^{0,1} \otimes V)`, where $`\theta` is any one-form with the
+chart data of $`w` and $`\langle \cdot, \cdot \rangle` is the Hilbert–Schmidt inner product
+({forward}`TauCeti.zeroOneHilbertSchmidtL_apply`). It is {name}`TauCeti.SobolevSection.integralL`
+for the covector field $`\langle \eta(x), \cdot \rangle`, restricted to the $`(0,1)`-forms. -/
 def zeroOneHilbertSchmidtL (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)
     (η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x)
     (hη : Continuous fun x ↦ TotalSpace.mk' (ℂ →L[ℝ] F)
@@ -91,9 +99,9 @@ def zeroOneHilbertSchmidtL (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)
 
 variable {A μ p k}
 
-/-- The pairing `TauCeti.zeroOneHilbertSchmidtL` is the integral
-`TauCeti.SobolevSection.integralL` of the Hilbert–Schmidt covector field `⟪η x, ·⟫` against the
-underlying Sobolev one-form. -/
+/-- The pairing {name}`TauCeti.zeroOneHilbertSchmidtL` is the integral
+{name}`TauCeti.SobolevSection.integralL` of the Hilbert–Schmidt covector field
+$`\langle \eta(x), \cdot \rangle` against the underlying Sobolev one-form. -/
 theorem zeroOneHilbertSchmidtL_apply_eq_integralL (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)
     {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : Continuous fun x ↦ TotalSpace.mk' (ℂ →L[ℝ] F)
@@ -106,8 +114,9 @@ theorem zeroOneHilbertSchmidtL_apply_eq_integralL (hν : IsPositiveDensityMeasur
         (w : SobolevSection A.tangentHom μ p k) := by
   rw [zeroOneHilbertSchmidtL, ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply]
 
-/-- **The value of the pairing.** For every one-form `θ` with the chart data of the `(0,1)`-form
-`w`, `TauCeti.zeroOneHilbertSchmidtL` takes the value `∫ ⟪η x, θ x⟫ dν` at `w`. -/
+/-- *The value of the pairing.* For every one-form {lean}`θ` with the chart data of the
+$`(0,1)`-form {lean}`w`, {name}`TauCeti.zeroOneHilbertSchmidtL` takes the value
+$`\int \langle \eta(x), \theta(x) \rangle \, d\nu` at {lean}`w`. -/
 theorem zeroOneHilbertSchmidtL_apply (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)
     {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : Continuous fun x ↦ TotalSpace.mk' (ℂ →L[ℝ] F)
@@ -122,8 +131,9 @@ theorem zeroOneHilbertSchmidtL_apply (hν : IsPositiveDensityMeasure 𝓘(ℝ, �
       (ae_image_tangentHom_iff A μ i).2 (hθ i)]
   simp only [ContinuousLinearMap.hilbertSchmidtInnerL_apply]
 
-/-- For a continuous one-form `η` and a one-form `θ` with the chart data of an element of
-`W^{k,p}` of one-forms, `x ↦ ⟪η x, θ x⟫` is `ν`-integrable. -/
+/-- For a continuous one-form {lean}`η` and a one-form {lean}`θ` with the chart data of an element
+of $`W^{k,p}` of one-forms, $`x \mapsto \langle \eta(x), \theta(x) \rangle` is {lean}`ν`-integrable.
+-/
 theorem integrable_hilbertSchmidtInner_of_ae_eq_coord (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)
     {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : Continuous fun x ↦ TotalSpace.mk' (ℂ →L[ℝ] F)
@@ -138,7 +148,7 @@ theorem integrable_hilbertSchmidtInner_of_ae_eq_coord (hν : IsPositiveDensityMe
         (trivializationAt _ _ x₀).open_baseSet subset_rfl hη.continuousOn)
       fun i ↦ (ae_image_tangentHom_iff A μ i).2 (hθ i)
 
-/-- The pairing `TauCeti.zeroOneHilbertSchmidtL` is additive in the form `η`. -/
+/-- The pairing {name}`TauCeti.zeroOneHilbertSchmidtL` is additive in the form {lean}`η`. -/
 theorem zeroOneHilbertSchmidtL_add (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)
     {η η' : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : Continuous fun x ↦ TotalSpace.mk' (ℂ →L[ℝ] F)
@@ -157,7 +167,7 @@ theorem zeroOneHilbertSchmidtL_add (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ
   exact integral_add (integrable_hilbertSchmidtInner_of_ae_eq_coord hν hη hθ')
     (integrable_hilbertSchmidtInner_of_ae_eq_coord hν hη' hθ')
 
-/-- The pairing `TauCeti.zeroOneHilbertSchmidtL` is homogeneous in the form `η`. -/
+/-- The pairing {name}`TauCeti.zeroOneHilbertSchmidtL` is homogeneous in the form {lean}`η`. -/
 theorem zeroOneHilbertSchmidtL_smul (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν) (c : ℝ)
     {η : Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hη : Continuous fun x ↦ TotalSpace.mk' (ℂ →L[ℝ] F)
@@ -172,8 +182,8 @@ theorem zeroOneHilbertSchmidtL_smul (hν : IsPositiveDensityMeasure 𝓘(ℝ, �
     ContinuousLinearMap.hilbertSchmidtInner_smul_left, smul_eq_mul]
   exact integral_const_mul c _
 
-/-- On the Sobolev form of a continuous `(0,1)`-form `σ`, the pairing
-`TauCeti.zeroOneHilbertSchmidtL` is `∫ ⟪η x, σ x⟫ dν`. -/
+/-- On the Sobolev form of a continuous $`(0,1)`-form {lean}`σ`, the pairing
+{name}`TauCeti.zeroOneHilbertSchmidtL` is $`\int \langle \eta(x), \sigma(x) \rangle \, d\nu`. -/
 theorem zeroOneHilbertSchmidtL_ofContMDiffSection
     [ContMDiffVectorBundle k (ℂ →L[ℝ] F) (fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x) 𝓘(ℝ, ℂ)]
     (hν : IsPositiveDensityMeasure 𝓘(ℝ, ℂ) ν)

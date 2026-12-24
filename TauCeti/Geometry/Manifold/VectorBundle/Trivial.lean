@@ -10,30 +10,35 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps into trivial bundles
 
-The trivial bundle `Bundle.Trivial B F` has the single global trivialization
-`Bundle.Trivial.trivialization B F`, so a map into its total space is smooth (or differentiable at
-a point) exactly when its base map and its fibre map into `F` are; in particular its constant
-sections are smooth, the underlying `F`-valued function of a smooth section is smooth
-(`ContMDiffSection.contMDiff_coe_trivial`), a fixed continuous linear map applied fibrewise is
-smooth on the total space (`Bundle.Trivial.contMDiff_totalSpace_map`), and a section is
-differentiable at a point exactly when its fibre map is
-(`Bundle.Trivial.mdifferentiableAt_section_iff`). `Bundle.Trivial.homeomorphProd` upgrades to a
-`C^n` diffeomorphism `Bundle.Trivial.diffeomorphProd` between
-`TotalSpace F (Bundle.Trivial B F)` and `B × F`. When the fibre `W` is instead a finite-dimensional
-Hausdorff topological module over a complete nontrivially normed field `𝕜` without a fixed norm,
-`TauCeti.TrivialModel 𝕜 W` supplies `Fin (Module.finrank 𝕜 W) → 𝕜` as a nominal coordinate model
-fibre equipping `Bundle.Trivial B W` with a `C^n` vector bundle structure without `AddCommGroup`
-diamonds on `W`.
+The trivial bundle {forward_lean}`Bundle.Trivial B F` has the single global trivialization
+{name}`Bundle.Trivial.trivialization` applied to $`B` and $`F`, so a map into its total space is
+smooth (or differentiable at a point) exactly when its base map and its fibre map into $`F` are; in
+particular its constant sections are smooth, the underlying $`F`-valued function of a smooth section
+is smooth ({forward}`ContMDiffSection.contMDiff_coe_trivial`), a fixed continuous linear map applied
+fibrewise is smooth on the total space ({forward}`Bundle.Trivial.contMDiff_totalSpace_map`), and a
+section is differentiable at a point exactly when its fibre map is
+({forward}`Bundle.Trivial.mdifferentiableAt_section_iff`). {name}`Bundle.Trivial.homeomorphProd`
+upgrades to a $`C^n` diffeomorphism {forward}`Bundle.Trivial.diffeomorphProd` between
+{forward_lean (ns := Bundle.Trivial)}`TotalSpace F (Bundle.Trivial B F)` and $`B \times F`. When the
+fibre $`W` is instead a finite-dimensional Hausdorff topological module over a complete nontrivially
+normed field $`\mathbb{k}` without a fixed norm, {forward}`TauCeti.TrivialModel` applied to $`\mathbb{k}` and $`W` supplies
+$`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{k}}(W)) \to \mathbb{k}` as a nominal coordinate
+model fibre equipping {forward_lean}`Bundle.Trivial B W` with a $`C^n` vector bundle structure
+without {name}`AddCommGroup` diamonds on $`W`.
 
-The topology, fibre bundle, vector bundle, and `C^n` vector bundle instances for
-`TauCeti.TrivialModel` directly adapt Mathlib's `Bundle.Trivial.fiberBundle`
-(`Mathlib.Topology.FiberBundle.Constructions`), `Bundle.Trivial.vectorBundle`
-(`Mathlib.Topology.VectorBundle.Constructions`), and `Bundle.Trivial.contMDiffVectorBundle`
-(`Mathlib.Geometry.Manifold.VectorBundle.Basic`) by Nicolò Cavalleri, Sébastien Gouëzel,
+The topology, fibre bundle, vector bundle, and $`C^n` vector bundle instances for
+{forward}`TauCeti.TrivialModel` directly adapt Mathlib's {name}`Bundle.Trivial.fiberBundle`
+({module}`Mathlib.Topology.FiberBundle.Constructions`), {name}`Bundle.Trivial.vectorBundle`
+({module}`Mathlib.Topology.VectorBundle.Constructions`), and
+{name}`Bundle.Trivial.contMDiffVectorBundle`
+({module}`Mathlib.Geometry.Manifold.VectorBundle.Basic`) by Nicolò Cavalleri, Sébastien Gouëzel,
 Heather Macbeth, and Floris van Doorn.
 -/
 
@@ -71,14 +76,15 @@ theorem contMDiff_mk_iff {b : M → B} {f : M → F} :
       ContMDiff J I n b ∧ ContMDiff J 𝓘(𝕜, F) n f :=
   (forall_congr' fun _ ↦ contMDiffAt_mk_iff).trans forall_and
 
-/-- The fibre coordinate `TotalSpace.snd` of the total space of the trivial bundle is smooth. -/
+/-- The fibre coordinate {name}`TotalSpace.snd` of the total space of the trivial bundle is smooth.
+-/
 theorem contMDiff_snd :
     ContMDiff (I.prod 𝓘(𝕜, F)) 𝓘(𝕜, F) n fun p : TotalSpace F (Trivial B F) ↦ p.snd :=
   ((contMDiff_mk_iff (b := fun p : TotalSpace F (Trivial B F) ↦ p.proj)
     (f := fun p ↦ p.snd)).1 contMDiff_id).2
 
 /-- A section of the trivial bundle is differentiable at a point exactly when its fibre map into
-`F` is differentiable there. -/
+{lean}`F` is differentiable there. -/
 theorem mdifferentiableAt_section_iff {σ : B → F} {x : B} :
     MDifferentiableAt I (I.prod 𝓘(𝕜, F)) (fun y ↦ TotalSpace.mk' F (E := Trivial B F) y (σ y)) x ↔
       MDifferentiableAt I 𝓘(𝕜, F) σ x := by
@@ -105,20 +111,20 @@ theorem mdifferentiableAt_mk_const (c : F) {x : B} :
   mdifferentiableAt_mk_iff.2 ⟨mdifferentiableAt_id, mdifferentiableAt_const⟩
 
 omit [TopologicalSpace B] in
-/-- On the trivial line bundle, a function times the constant section `1` is the function. -/
+/-- On the trivial line bundle, a function times the constant section $`1` is the function. -/
 protected theorem smul_one (σ : B → 𝕜) : (σ • (1 : B → 𝕜) : Π y : B, Trivial B 𝕜 y) = σ :=
   funext fun _ ↦ mul_one _
 
 variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] in
-/-- A fixed continuous linear map `L : F →L[𝕜] F'` applied fibrewise is a smooth map between the
-total spaces of the trivial bundles `B × F` and `B × F'`. -/
+/-- A fixed continuous linear map {lean}`L : F →L[𝕜] F'` applied fibrewise is a smooth map between
+the total spaces of the trivial bundles $`B \times F` and $`B \times F'`. -/
 theorem contMDiff_totalSpace_map (L : F →L[𝕜] F') :
     ContMDiff (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F')) n
       (fun p : TotalSpace F (Trivial B F) ↦
         TotalSpace.mk' F' (E := Trivial B F') p.proj (L p.snd)) :=
   contMDiff_mk_iff.2 ⟨Bundle.contMDiff_proj _, L.contMDiff.comp contMDiff_snd⟩
 
-/-- The underlying `F`-valued function of a smooth section of the trivial bundle is smooth. -/
+/-- The underlying {lean}`F`-valued function of a smooth section of the trivial bundle is smooth. -/
 theorem _root_.ContMDiffSection.contMDiff_coe_trivial (s : Cₛ^n⟮I; F, Trivial B F⟯) :
     ContMDiff I 𝓘(𝕜, F) n (fun x ↦ (s x : F)) :=
   (contMDiff_mk_iff.1 s.contMDiff).2
@@ -127,8 +133,8 @@ section Diffeomorph
 
 variable (I B F n)
 
-/-- `C^n` diffeomorphism between the total space of the trivial bundle and the Cartesian product,
-upgrading `Bundle.Trivial.homeomorphProd`. -/
+/-- $`C^n` diffeomorphism between the total space of the trivial bundle and the Cartesian product,
+upgrading {name}`Bundle.Trivial.homeomorphProd`. -/
 def diffeomorphProd :
     TotalSpace F (Trivial B F) ≃ₘ^n⟮I.prod 𝓘(𝕜, F), I.prod 𝓘(𝕜, F)⟯ B × F where
   toFun p := (p.proj, p.snd)
@@ -138,20 +144,20 @@ def diffeomorphProd :
   contMDiff_toFun := (Bundle.contMDiff_proj (Trivial B F)).prodMk Trivial.contMDiff_snd
   contMDiff_invFun := contMDiff_mk_iff.mpr ⟨contMDiff_fst, _root_.contMDiff_snd⟩
 
-/-- Forward formula for `Bundle.Trivial.diffeomorphProd`. -/
+/-- Forward formula for {name}`Bundle.Trivial.diffeomorphProd`. -/
 @[simp]
 theorem diffeomorphProd_apply (p : TotalSpace F (Trivial B F)) :
     diffeomorphProd I B F n p = (p.proj, p.snd) :=
   (rfl)
 
-/-- Inverse formula for `Bundle.Trivial.diffeomorphProd`. -/
+/-- Inverse formula for {name}`Bundle.Trivial.diffeomorphProd`. -/
 @[simp]
 theorem diffeomorphProd_symm_apply (q : B × F) :
     (diffeomorphProd I B F n).symm q = ⟨q.1, q.2⟩ :=
   (rfl)
 
-/-- The underlying homeomorphism of `Bundle.Trivial.diffeomorphProd` is
-`Bundle.Trivial.homeomorphProd`. -/
+/-- The underlying homeomorphism of {name}`Bundle.Trivial.diffeomorphProd` is
+{name}`Bundle.Trivial.homeomorphProd`. -/
 @[simp]
 theorem toHomeomorph_diffeomorphProd :
     (diffeomorphProd I B F n).toHomeomorph = homeomorphProd B F :=
@@ -162,13 +168,14 @@ end Diffeomorph
 end Bundle.Trivial
 end
 
-/-! ### Trivial bundles with finite-dimensional topological-module fibres -/
+/-! ## Trivial bundles with finite-dimensional topological-module fibres -/
 
 noncomputable section
 namespace TauCeti
 
-/-- The coordinate normed space `Fin (Module.finrank 𝕜 W) → 𝕜` used as the model fibre of
-`Bundle.Trivial B W` for a finite-dimensional topological module `W` without a fixed norm. -/
+/-- The coordinate normed space {lean}`Fin (Module.finrank 𝕜 W) → 𝕜` used as the model fibre of
+{forward_lean}`Bundle.Trivial B W` for a finite-dimensional topological module {lean}`W` without a
+fixed norm. -/
 def TrivialModel (𝕜 W : Type*) [DivisionRing 𝕜] [AddCommGroup W] [Module 𝕜 W] : Type _ :=
   Fin (Module.finrank 𝕜 W) → 𝕜
 
@@ -196,7 +203,8 @@ variable {𝕜 B W : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] 
   [ContinuousSMul 𝕜 W] [T2Space W] [FiniteDimensional 𝕜 W]
 
 variable (𝕜 W) in
-/-- Continuous linear equivalence between `W` and `TrivialModel 𝕜 W` via `Module.finBasis 𝕜 W`. -/
+/-- Continuous linear equivalence between {lean}`W` and {lean}`TrivialModel 𝕜 W` via
+{lean}`Module.finBasis 𝕜 W`. -/
 def equiv : W ≃L[𝕜] TrivialModel 𝕜 W :=
   LinearEquiv.toContinuousLinearEquiv ((Module.finBasis 𝕜 W).equivFun : W ≃ₗ[𝕜] TrivialModel 𝕜 W)
 
@@ -206,7 +214,8 @@ instance instTopologicalSpaceTotalSpace :
     TopologicalSpace.induced TotalSpace.snd ‹TopologicalSpace W›
 
 variable (𝕜 B W) in
-/-- Homeomorphism `TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W) ≃ₜ B × TrivialModel 𝕜 W`. -/
+/-- Homeomorphism
+{lean}`TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W) ≃ₜ B × TrivialModel 𝕜 W`. -/
 def homeomorphProd : TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W) ≃ₜ B × TrivialModel 𝕜 W :=
   (Equiv.mk (fun p ↦ (p.proj, p.snd)) (fun q ↦ ⟨q.1, q.2⟩) (fun _ ↦ rfl) (fun _ ↦ rfl)
     |>.toHomeomorphOfIsInducing
@@ -220,7 +229,8 @@ def homeomorphProd : TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W) ≃�
     (homeomorphProd 𝕜 B W).symm q = ⟨q.1, (equiv 𝕜 W).symm q.2⟩ := (rfl)
 
 variable (𝕜 B W) in
-/-- Global trivialization of `Bundle.Trivial B W` with model fibre `TrivialModel 𝕜 W`. -/
+/-- Global trivialization of {lean}`Bundle.Trivial B W` with model fibre {lean}`TrivialModel 𝕜 W`.
+-/
 def trivialization :
     Trivialization (TrivialModel 𝕜 W) (π (TrivialModel 𝕜 W) (Bundle.Trivial B W)) :=
   ⟨(homeomorphProd 𝕜 B W).toOpenPartialHomeomorph, univ, isOpen_univ, rfl,
@@ -290,8 +300,9 @@ variable {EB HB EM HM M : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] [
   [TopologicalSpace HM] {J : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   {n : ℕ∞ω} {b : M → B} {f : M → W}
 
-/-- A map into `TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W)` is `C^n` at a point if and only
-if its base map and its `TrivialModel.equiv 𝕜 W`-valued fibre map are `C^n` there. -/
+/-- A map into {lean}`TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W)` is $`C^n` at a point if
+and only if its base map and its {lean}`TrivialModel.equiv 𝕜 W`-valued fibre map are $`C^n` there.
+-/
 theorem contMDiffAt_mk_iff {x : M} :
     ContMDiffAt J (I.prod 𝓘(𝕜, TrivialModel 𝕜 W)) n
         (fun y ↦ TotalSpace.mk' (TrivialModel 𝕜 W) (E := Bundle.Trivial B W) (b y) (f y)) x ↔
@@ -299,8 +310,8 @@ theorem contMDiffAt_mk_iff {x : M} :
         ContMDiffAt J 𝓘(𝕜, TrivialModel 𝕜 W) n (fun y ↦ equiv 𝕜 W (f y)) x := by
   rw [Bundle.contMDiffAt_totalSpace_iff]; simp
 
-/-- A map into `TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W)` is `C^n` if and only if its
-base map and its `TrivialModel.equiv 𝕜 W`-valued fibre map are `C^n`. -/
+/-- A map into {lean}`TotalSpace (TrivialModel 𝕜 W) (Bundle.Trivial B W)` is $`C^n` if and only if
+its base map and its {lean}`TrivialModel.equiv 𝕜 W`-valued fibre map are $`C^n`. -/
 theorem contMDiff_mk_iff :
     ContMDiff J (I.prod 𝓘(𝕜, TrivialModel 𝕜 W)) n
         (fun y ↦ TotalSpace.mk' (TrivialModel 𝕜 W) (E := Bundle.Trivial B W) (b y) (f y)) ↔

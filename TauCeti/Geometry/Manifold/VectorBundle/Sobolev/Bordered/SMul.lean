@@ -7,65 +7,71 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by a smooth function on Sobolev sections over a base with boundary
 
-Let `M` be a smooth manifold modelled on the closed upper half-plane `ClosedUpperHalfPlane`, for
-instance a surface with boundary, let `V → M` be a real vector bundle with finite-dimensional
-model fibre `F`, and let `A` be a finite bundle atlas. For a smooth function `φ : M → ℝ`,
-multiplication by `φ` is a continuous linear endomorphism of the Sobolev space `W^{k,p}(V)` of
-`TauCeti.BorderedSobolevSection`, for every order `k` and every `1 ≤ p ≤ ∞`
-(`TauCeti.BorderedSobolevSection.contMDiffSMulL`). This is the analogue for bases with boundary of
-`TauCeti.SobolevSection.contMDiffSMulL`.
+Let $`M` be a smooth manifold modelled on the closed upper half-plane
+{forward_lean (ns := TauCeti.BorderedSobolevSection)}`ClosedUpperHalfPlane`, for instance a surface
+with boundary, let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F`, and
+let $`A` be a finite bundle atlas. For a smooth function $`\varphi : M \to \mathbb{R}`,
+multiplication by $`\varphi` is a continuous linear endomorphism of the Sobolev space $`W^{k,p}(V)`
+of {name}`TauCeti.BorderedSobolevSection`, for every order $`k` and every $`1 \le p \le \infty`
+({forward}`TauCeti.BorderedSobolevSection.contMDiffSMulL`). This is the analogue for bases with
+boundary of {name}`TauCeti.SobolevSection.contMDiffSMulL`.
 
-In chart `i` the function `φ` is read in `ℂ` as `z ↦ φ ((chart i).symm z)`, which is smooth up to
-the real axis on the target of the extended chart, a relatively open subset of the closed upper
-half-plane
-(`TauCeti.FiniteBundleAtlas.contDiffOn_comp_chart_symm_closedUpperHalfPlaneModel_symm`). This set
-contains the compact closure of the interior `A.halfImage i` of the chart image
-(`TauCeti.FiniteBundleAtlas.closure_halfImage_subset_extChartAt_target`) and is a set of unique
-differentiability, so each component of a tuple in chart `i` is multiplied by the chart reading of
-`φ` using `TauCeti.Wkp.contDiffOnSMulL`, as in the chartwise construction
-`TauCeti.SectionChartData.contDiffOnSMulL` shared with bases without boundary. The chart reading
-is in general not smooth on any open neighbourhood of that closure in `ℂ`, which is why that
-multiplier is stated for sets of unique differentiability rather than open sets. Since the bundle
-charts are fibrewise linear, multiplying the components of a section `s` gives the components of
-the section `x ↦ φ x • s x`
-(`TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae_halfCoord`), so the product tuple
-is again an element of `W^{k,p}(V)`.
+In chart $`i` the function $`\varphi` is read in $`\mathbb{C}` as
+$`z \mapsto \varphi(\operatorname{chart}_i^{-1}(z))`, which is smooth up to the real axis on the
+target of the extended chart, a relatively open subset of the closed upper half-plane
+({name}`TauCeti.FiniteBundleAtlas.contDiffOn_comp_chart_symm_closedUpperHalfPlaneModel_symm`). This
+set contains the compact closure of the interior $`\operatorname{halfImage}_A(i)` of the chart image
+({name}`TauCeti.FiniteBundleAtlas.closure_halfImage_subset_extChartAt_target`) and is a set of
+unique differentiability, so each component of a tuple in chart $`i` is multiplied by the chart
+reading of $`\varphi` using {name}`TauCeti.Wkp.contDiffOnSMulL`, as in the chartwise construction
+{name}`TauCeti.SectionChartData.contDiffOnSMulL` shared with bases without boundary. The chart
+reading is in general not smooth on any open neighbourhood of that closure in $`\mathbb{C}`, which
+is why that multiplier is stated for sets of unique differentiability rather than open sets. Since
+the bundle charts are fibrewise linear, multiplying the components of a section $`s` gives the
+components of the section $`x \mapsto \varphi x \cdot s x`
+({forward}`TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae_halfCoord`), so the product
+tuple is again an element of $`W^{k,p}(V)`.
 
 ## Main definitions
 
-* `TauCeti.BorderedSobolevSection.contMDiffSMulL`: multiplication by a smooth function as an
-  element of `W^{k,p}(V) →L[ℝ] W^{k,p}(V)`.
+* {forward}`TauCeti.BorderedSobolevSection.contMDiffSMulL`: multiplication by a smooth function as
+  an element of a continuous $`\mathbb{R}`-linear map from $`W^{k,p}(V)` to $`W^{k,p}(V)`.
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.contMDiffSMulL_apply`: in chart `i`, each component of `φ • w`
-  is the corresponding component of `w` multiplied by the chart reading of `φ` using
-  `TauCeti.Wkp.contDiffOnSMulL`.
-* `TauCeti.BorderedSobolevSection.value_contMDiffSMulL_ae`,
-  `TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae`: the components and the chart data
-  of `φ • w` on `A.halfImage i` are the componentwise products with the chart reading of `φ`.
-* `TauCeti.BorderedSobolevSection.eq_contMDiffSMulL_iff`: `φ • w` is characterized by its
-  components.
-* `TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae_halfCoord`: if `w` consists of
-  the components of a section `s`, then `φ • w` consists of the components of `x ↦ φ x • s x`.
-* `TauCeti.BorderedSobolevSection.contMDiffSMulL_const`,
-  `TauCeti.BorderedSobolevSection.contMDiffSMulL_add`,
-  `TauCeti.BorderedSobolevSection.contMDiffSMulL_mul`: multiplication by constants, additivity
-  and multiplicativity in the multiplier.
-* `TauCeti.BorderedSobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`: a partition of unity
-  splits every element into the products with its functions.
-* `TauCeti.BorderedSobolevSection.lowerOrderL_contMDiffSMulL`: multiplication commutes with the
-  inclusion `W^{k+1,p}(V) → W^{k,p}(V)`.
+* {forward}`TauCeti.BorderedSobolevSection.contMDiffSMulL_apply`: in chart $`i`, each component of
+  $`\varphi \cdot w` is the corresponding component of $`w` multiplied by the chart reading of
+  $`\varphi` using {name}`TauCeti.Wkp.contDiffOnSMulL`.
+* {forward}`TauCeti.BorderedSobolevSection.value_contMDiffSMulL_ae`,
+  {forward}`TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae`: the components and the
+  chart data of $`\varphi \cdot w` on {name}`TauCeti.FiniteBundleAtlas.halfImage` of $`A` at $`i`
+  are the componentwise products with the chart reading of $`\varphi`.
+* {forward}`TauCeti.BorderedSobolevSection.eq_contMDiffSMulL_iff`: $`\varphi \cdot w` is
+  characterized by its components.
+* {forward}`TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae_halfCoord`: if $`w`
+  consists of the components of a section $`s`, then $`\varphi \cdot w` consists of the components
+  of $`x \mapsto \varphi x \cdot s x`.
+* {forward}`TauCeti.BorderedSobolevSection.contMDiffSMulL_const`,
+  {forward}`TauCeti.BorderedSobolevSection.contMDiffSMulL_add`,
+  {forward}`TauCeti.BorderedSobolevSection.contMDiffSMulL_mul`: multiplication by constants,
+  additivity and multiplicativity in the multiplier.
+* {forward}`TauCeti.BorderedSobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`: a partition of
+  unity splits every element into the products with its functions.
+* {forward}`TauCeti.BorderedSobolevSection.lowerOrderL_contMDiffSMulL`: multiplication commutes with
+  the inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -90,12 +96,13 @@ open FiniteBundleAtlas
 variable [IsManifold closedUpperHalfPlaneModel ∞ M] {φ ψ : M → ℝ}
 
 variable (A p k) in
-/-- **Smooth multiplication on `W^{k,p}(V)` over a base with boundary.** For a smooth function
-`φ : M → ℝ`, multiplication by `φ` is a continuous linear endomorphism of the Sobolev space of
-sections: in chart `i` each component is multiplied by the chart reading of `φ`, which is smooth up
-to the real axis. If `w` consists of the components of a section `s`, then
-`contMDiffSMulL A p k hφ w` consists of the components of `x ↦ φ x • s x`
-(`TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae_halfCoord`). -/
+/-- *Smooth multiplication on $`W^{k,p}(V)` over a base with boundary.* For a smooth function
+$`\varphi : M \to \mathbb{R}`, multiplication by {lean}`φ` is a continuous linear endomorphism of
+the Sobolev space of sections: in chart $`i` each component is multiplied by the chart reading of
+{lean}`φ`, which is smooth up to the real axis. If $`w` consists of the components of a section
+$`s`, then {forward}`TauCeti.BorderedSobolevSection.contMDiffSMulL` applied to {lean}`A`, {lean}`p`,
+{lean}`k`, {lean}`hφ` and $`w` consists of the components of $`x \mapsto \varphi x \cdot s x`
+({forward}`TauCeti.BorderedSobolevSection.chartValueL_contMDiffSMulL_ae_halfCoord`). -/
 def contMDiffSMulL (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ) :
     BorderedSobolevSection A p k →L[ℝ] BorderedSobolevSection A p k :=
   A.halfSectionChartData.contDiffOnSMulL volume p k
@@ -106,8 +113,8 @@ def contMDiffSMulL (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ) 
       rw [A.halfSectionChartData_coord_of_mem _ hz, A.halfSectionChartData_coord_of_mem _ hz,
         A.halfCoord_fun_smul i φ s (A.mem_halfImage.1 hz).1]⟩
 
-/-- The components in chart `i` of `φ • w` are those of `w` multiplied by the chart reading of `φ`,
-using `TauCeti.Wkp.contDiffOnSMulL`. -/
+/-- The components in chart {lean}`i` of $`\varphi \cdot w` are those of {lean}`w` multiplied by the
+chart reading of {lean}`φ`, using {name}`TauCeti.Wkp.contDiffOnSMulL`. -/
 @[simp]
 theorem contMDiffSMulL_apply (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ)
     (w : BorderedSobolevSection A p k) (i : Fin A.n) (j : Fin (finrank ℝ F)) :
@@ -119,8 +126,9 @@ theorem contMDiffSMulL_apply (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ
         ((w : A.halfSectionChartData.SobolevData volume p k) i j) :=
   A.halfSectionChartData.contDiffOnSMulL_apply volume p k _ _ _ _ _ w i j
 
-/-- The components in chart `i` of `φ • w` are those of `w` multiplied by the chart reading of `φ`,
-almost everywhere on the interior `A.halfImage i` of the chart image. -/
+/-- The components in chart {lean}`i` of $`\varphi \cdot w` are those of {lean}`w` multiplied by the
+chart reading of {lean}`φ`, almost everywhere on the interior {lean}`A.halfImage i` of the chart
+image. -/
 theorem value_contMDiffSMulL_ae (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ)
     (w : BorderedSobolevSection A p k) (i : Fin A.n) (j : Fin (finrank ℝ F)) :
     (Wkp.value k
@@ -130,9 +138,10 @@ theorem value_contMDiffSMulL_ae (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(
           Wkp.value k ((w : A.halfSectionChartData.SobolevData volume p k) i j) z :=
   A.halfSectionChartData.value_contDiffOnSMulL_ae volume p k _ _ _ _ _ w i j
 
-/-- **Characterization.** An element of `W^{k,p}(V)` equals `φ • w` exactly when each of its
-components in chart `i` is the corresponding component of `w` multiplied by the chart reading of
-`φ`, almost everywhere on the interior `A.halfImage i` of the chart image. -/
+/-- *Characterization.* An element of $`W^{k,p}(V)` equals $`\varphi \cdot w` exactly when each of
+its components in chart $`i` is the corresponding component of {lean}`w` multiplied by the chart
+reading of {lean}`φ`, almost everywhere on the interior $`\operatorname{halfImage}_A(i)` of the
+chart image. -/
 theorem eq_contMDiffSMulL_iff (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ)
     {w w' : BorderedSobolevSection A p k} :
     w' = contMDiffSMulL A p k hφ w ↔ ∀ i j,
@@ -142,8 +151,9 @@ theorem eq_contMDiffSMulL_iff (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(�
             Wkp.value k ((w : A.halfSectionChartData.SobolevData volume p k) i j) z :=
   A.halfSectionChartData.eq_contDiffOnSMulL_iff volume p k _ _ _ _ _
 
-/-- The chart data in chart `i` of `φ • w` are those of `w` multiplied by the chart reading of `φ`,
-almost everywhere on the interior `A.halfImage i` of the chart image. -/
+/-- The chart data in chart {lean}`i` of $`\varphi \cdot w` are those of {lean}`w` multiplied by the
+chart reading of {lean}`φ`, almost everywhere on the interior {lean}`A.halfImage i` of the chart
+image. -/
 theorem chartValueL_contMDiffSMulL_ae (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ)
     (w : BorderedSobolevSection A p k) (i : Fin A.n) :
     A.halfSectionChartData.chartValueL volume p k i (contMDiffSMulL A p k hφ w)
@@ -152,8 +162,9 @@ theorem chartValueL_contMDiffSMulL_ae (hφ : ContMDiff closedUpperHalfPlaneModel
           A.halfSectionChartData.chartValueL volume p k i w z :=
   A.halfSectionChartData.chartValueL_contDiffOnSMulL_ae volume p k _ _ _ _ _ w i
 
-/-- **Sections.** If `w` consists of the chartwise components of a section `s`, then `φ • w`
-consists of the chartwise components of the section `x ↦ φ x • s x`. -/
+/-- *Sections.* If {lean}`w` consists of the chartwise components of a section {lean}`s`, then
+$`\varphi \cdot w` consists of the chartwise components of the section
+$`x \mapsto \varphi x \cdot s x`. -/
 theorem chartValueL_contMDiffSMulL_ae_halfCoord
     (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ) {w : BorderedSobolevSection A p k}
     {s : ∀ x, V x}
@@ -172,13 +183,15 @@ theorem contMDiffSMulL_const (c : ℝ) :
     contMDiffSMulL A p k (contMDiff_const (c := c)) = c • ContinuousLinearMap.id ℝ _ :=
   A.halfSectionChartData.contDiffOnSMulL_const volume p k _ _ _ c
 
-/-- Smooth multiplication is additive in the multiplier: `(φ + ψ) • w = φ • w + ψ • w`. -/
+/-- Smooth multiplication is additive in the multiplier:
+$`(\varphi + \psi) \cdot w = \varphi \cdot w + \psi \cdot w`. -/
 theorem contMDiffSMulL_add (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ)
     (hψ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ ψ) :
     contMDiffSMulL A p k (hφ.add hψ) = contMDiffSMulL A p k hφ + contMDiffSMulL A p k hψ :=
   A.halfSectionChartData.contDiffOnSMulL_add volume p k _ _ _ _ _ _ _
 
-/-- Smooth multiplication is multiplicative in the multiplier: `(φ ψ) • w = φ • (ψ • w)`. -/
+/-- Smooth multiplication is multiplicative in the multiplier:
+$`(\varphi \psi) \cdot w = \varphi \cdot (\psi \cdot w)`. -/
 theorem contMDiffSMulL_mul (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ)
     (hψ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ ψ) :
     contMDiffSMulL A p k (hφ.mul hψ) =
@@ -192,8 +205,8 @@ theorem contMDiffSMulL_finsetSum {ι : Type*} (s : Finset ι) {φ : ι → M →
       ∑ i ∈ s, contMDiffSMulL A p k (hφ i) :=
   A.halfSectionChartData.contDiffOnSMulL_finsetSum volume p k _ _ _ s _ _
 
-/-- **Partition of unity.** If smooth functions `φ i`, finitely many, sum to one at every point,
-then `w` is the sum of the products `φ i • w`. -/
+/-- *Partition of unity.* If smooth functions $`\varphi i`, finitely many, sum to one at every
+point, then {lean}`w` is the sum of the products $`\varphi i \cdot w`. -/
 theorem sum_contMDiffSMulL_eq_self_of_sum_eq_one {ι : Type*} [Fintype ι] {φ : ι → M → ℝ}
     (hφ : ∀ i, ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ (φ i)) (h1 : ∀ x, ∑ i, φ i x = 1)
     (w : BorderedSobolevSection A p k) :
@@ -201,7 +214,7 @@ theorem sum_contMDiffSMulL_eq_self_of_sum_eq_one {ι : Type*} [Fintype ι] {φ :
   A.halfSectionChartData.sum_contDiffOnSMulL_eq_self_of_sum_eq_one volume p k _ _ _ _ _
     (fun _ _ ↦ h1 _) w
 
-/-- Smooth multiplication commutes with the inclusion `W^{k+1,p}(V) → W^{k,p}(V)`. -/
+/-- Smooth multiplication commutes with the inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)`. -/
 theorem lowerOrderL_contMDiffSMulL (hφ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) ∞ φ)
     (w : BorderedSobolevSection A p (k + 1)) :
     A.halfSectionChartData.lowerOrderL volume p k (contMDiffSMulL A p (k + 1) hφ w) =

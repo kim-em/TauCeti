@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise operations on tangent endomorphisms
@@ -15,13 +18,13 @@ Reading an endomorphism of a tangent space in a trivialization of the tangent bu
 conjugation by a linear isomorphism of that tangent space with the model space. So a binary
 operation on endomorphisms of the model space that commutes with such conjugations, as algebraic
 expressions in endomorphisms do, can be applied in every tangent fibre, and its regularity on
-sections of `End(TM)` is read off its regularity on the model space.
+sections of $`\operatorname{End}(TM)` is read off its regularity on the model space.
 
 ## Main results
 
-* `ContMDiffAt.comp₂_hom_bundle`: a binary operation on endomorphisms that commutes with
-  conjugation, applied fibrewise to two `Cⁿ` families of tangent endomorphisms, is `Cⁿ` where the
-  operation is.
+* {forward}`ContMDiffAt.comp₂_hom_bundle`: a binary operation on endomorphisms that commutes with
+  conjugation, applied fibrewise to two $`C^n` families of tangent endomorphisms, is $`C^n` where
+  the operation is.
 -/
 
 public section
@@ -37,13 +40,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : WithTop ℕ∞} {f : P → M}
   {A B : (q : P) → TangentSpace I (f q) →L[ℝ] TangentSpace I (f q)} {q₀ : P}
 
-/-- **Regularity of fibrewise binary operations on tangent endomorphisms.** Let `g` be a binary
-operation on `E →L[ℝ] E`, applied in every tangent fibre, that commutes with conjugation by every
-identification `L` of a tangent space with `E`, as algebraic expressions in endomorphisms do. For
-two families `A` and `B` of tangent endomorphisms along a map `f`, both `Cⁿ` at `q₀` as sections of
-`End(TM)`, the family `g (A q, B q)` is `Cⁿ` at `q₀` when `g` is `Cⁿ` at every conjugate of
-`(A q₀, B q₀)` by such an `L`: reading a fibre endomorphism in a trivialization of the tangent
-bundle is such a conjugation. -/
+/-- *Regularity of fibrewise binary operations on tangent endomorphisms.* Let {lean}`g` be a binary
+operation on {lean}`E →L[ℝ] E`, applied in every tangent fibre, that commutes with conjugation by
+every identification $`L` of a tangent space with {lean}`E`, as algebraic expressions in
+endomorphisms do. For two families {lean}`A` and {lean}`B` of tangent endomorphisms along a map
+{lean}`f`, both $`C^n` at {lean}`q₀` as sections of $`\operatorname{End}(TM)`, the family
+{lean}`fun q => g (A q, B q)` is $`C^n` at {lean}`q₀` when {lean}`g` is $`C^n` at every conjugate of
+{lean}`(A q₀, B q₀)` by such an $`L`: reading a fibre endomorphism in a trivialization of the
+tangent bundle is such a conjugation. -/
 theorem ContMDiffAt.comp₂_hom_bundle {g : (E →L[ℝ] E) × (E →L[ℝ] E) → E →L[ℝ] E}
     (hg : ∀ L : TangentSpace I (f q₀) ≃L[ℝ] E,
       ContDiffAt ℝ n g (L.conjContinuousAlgEquiv (A q₀), L.conjContinuousAlgEquiv (B q₀)))

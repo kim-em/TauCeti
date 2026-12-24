@@ -12,48 +12,54 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Fredh
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a direct sum of real Cauchy–Riemann operators
 
-Let `M` be a complex curve without boundary and `V`, `V'` complex vector bundles over `M`, with a
-finite bundle atlas `A` of `V` whose chart domains have closures inside the base sets of the
-preferred trivializations of `V'` (so `M` is compact). For smooth real Cauchy–Riemann operators
-`D₁` on `V` and `D₂` on `V'`, the direct sum `D₁ ⊕ D₂` (`TauCeti.sectionProdMap`,
-`TauCeti.IsRealCauchyRiemannOperator.prod`) is a smooth real Cauchy–Riemann operator on
-`V ×ᵇ V'` (`ContMDiffCovariantDerivativeOn.sectionProdMap`). This file proves McDuff–Salamon,
-proof of Theorem C.1.10, step 1, additivity of the index under direct sums, for the realizations
-`W^{1,p} → Lᵖ` on closed surfaces:
+Let $`M` be a complex curve without boundary and $`V`, $`V'` complex vector bundles over $`M`, with
+a finite bundle atlas $`A` of $`V` whose chart domains have closures inside the base sets of the
+preferred trivializations of $`V'` (so $`M` is compact). For smooth real Cauchy–Riemann operators
+$`D_1` on $`V` and $`D_2` on $`V'`, the direct sum $`D_1 \oplus D_2`
+({name}`TauCeti.sectionProdMap`, {name}`TauCeti.IsRealCauchyRiemannOperator.prod`) is a smooth real
+Cauchy–Riemann operator on $`V \times^b V'` ({name}`ContMDiffCovariantDerivativeOn.sectionProdMap`).
+This file proves McDuff–Salamon, proof of Theorem C.1.10, step 1, additivity of the index under
+direct sums, for the realizations $`W^{1,p} \to L^p` on closed surfaces:
 
-`ind (D₁ ⊕ D₂) = ind D₁ + ind D₂`.
+$`\operatorname{ind}(D_1 \oplus D_2) = \operatorname{ind}(D_1) + \operatorname{ind}(D_2)`.
 
-Under the isomorphisms `W^{1,p}(V ×ᵇ V') ≃ W^{1,p}(V) × W^{1,p}(V')`
-(`TauCeti.SobolevSection.prodEquiv`) and
-`Lᵖ(Λ^{0,1} ⊗ (V ×ᵇ V')) ≃ Lᵖ(Λ^{0,1} ⊗ V) × Lᵖ(Λ^{0,1} ⊗ V')`
-(`TauCeti.zeroOneSobolevSectionsProdEquiv`), the realization of `D₁ ⊕ D₂` is the product of the
-realizations of `D₁` and `D₂` (`TauCeti.IsRealCauchyRiemannOperator.sobolevL_prod`). In chart
-`i` the realizations are `∂bar u + Zᵢ u`; the antilinear part `∂bar` commutes with the complex
-linear projections of `F × F'`, and the zeroth-order term of `D₁ ⊕ D₂` is the direct sum of those of
-`D₁` and `D₂` (`TauCeti.FiniteBundleAtlas.chartZeroOrder_sectionProdMap`). The index of a product
-of Fredholm operators is the sum of the indices (`ContinuousLinearMap.IsFredholm.index_prodMap`).
+Under the isomorphisms $`W^{1,p}(V \times^b V') \simeq W^{1,p}(V) \times W^{1,p}(V')`
+({name}`TauCeti.SobolevSection.prodEquiv`) and
+$`L^p(\Lambda^{0,1} \otimes (V \times^b V')) \simeq L^p(\Lambda^{0,1} \otimes V) \times L^p(\Lambda^{0,1} \otimes V')`
+({name}`TauCeti.zeroOneSobolevSectionsProdEquiv`), the realization of $`D_1 \oplus D_2` is the
+product of the realizations of $`D_1` and $`D_2`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_prod`). In chart $`i` the realizations are
+$`\partial\operatorname{bar}(u) + Z_i(u)`; the antilinear part $`\partial\operatorname{bar}`
+commutes with the complex linear projections of $`F \times F'`, and the zeroth-order term of
+$`D_1 \oplus D_2` is the direct sum of those of $`D_1` and $`D_2`
+({forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder_sectionProdMap`). The index of a product of
+Fredholm operators is the sum of the indices ({name}`ContinuousLinearMap.IsFredholm.index_prodMap`).
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.chartZeroOrder_sectionProdMap`,
-  `TauCeti.FiniteBundleAtlas.fst_comp_chartZeroOrder_sectionProdMap`,
-  `TauCeti.FiniteBundleAtlas.snd_comp_chartZeroOrder_sectionProdMap`: the zeroth-order term of a
-  direct sum in a chart and its components.
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevL_prod`: the realization of `D₁ ⊕ D₂` is the
-  product of the realizations of `D₁` and `D₂`.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_prod`: the realization of `D₁ ⊕ D₂`, which
-  is Fredholm by `TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`, has the sum of the
-  indices of the realizations of `D₁` and `D₂`.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_prod_of_atlas`: the same for realizations
-  built on arbitrary finite bundle atlases of `V`, `V'` and `V ×ᵇ V'`.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder_sectionProdMap`,
+  {forward}`TauCeti.FiniteBundleAtlas.fst_comp_chartZeroOrder_sectionProdMap`,
+  {forward}`TauCeti.FiniteBundleAtlas.snd_comp_chartZeroOrder_sectionProdMap`: the zeroth-order term
+  of a direct sum in a chart and its components.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_prod`: the realization of $`D_1 \oplus D_2`
+  is the product of the realizations of $`D_1` and $`D_2`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_prod`: the realization of
+  $`D_1 \oplus D_2`, which is Fredholm by
+  {name}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`, has the sum of the indices of the
+  realizations of $`D_1` and $`D_2`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_prod_of_atlas`: the same for
+  realizations built on arbitrary finite bundle atlases of $`V`, $`V'` and $`V \times^b V'`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 and its proof, step 1.
 -/
 
@@ -98,9 +104,9 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] [ContMDiffVectorBundle �
   (hD₂ : IsRealCauchyRiemannOperator F' (ofComplexManifold ℂ M) D₂)
 
 include hD₁ hD₂ in
-/-- **The zeroth-order term of a direct sum.** On the image of chart `i`, the zeroth-order term of
-`D₁ ⊕ D₂` in the chart of `A.prod h` is the direct sum of the zeroth-order terms of `D₁` and `D₂`
-in the charts of `A` and of `A.ofBaseSet h`. -/
+/-- *The zeroth-order term of a direct sum.* On the image of chart {lean}`i`, the zeroth-order term
+of $`D_1 \oplus D_2` in the chart of {lean}`A.prod h` is the direct sum of the zeroth-order terms of
+{lean}`D₁` and {lean}`D₂` in the charts of {lean}`A` and of {lean}`A.ofBaseSet h`. -/
 theorem FiniteBundleAtlas.chartZeroOrder_sectionProdMap {i : Fin A.n} {y : ℂ} (hy : y ∈ A.image i)
     (u : F) (u' : F') :
     (A.prod h).chartZeroOrder (sectionProdMap D₁ D₂) i y (u, u') =
@@ -132,8 +138,8 @@ theorem FiniteBundleAtlas.chartZeroOrder_sectionProdMap {i : Fin A.n} {y : ℂ} 
     ContinuousLinearMap.snd_comp_prod]
 
 include hD₁ hD₂ in
-/-- The first component of the zeroth-order term of `D₁ ⊕ D₂` in a chart is the zeroth-order
-term of `D₁`. -/
+/-- The first component of the zeroth-order term of $`D_1 \oplus D_2` in a chart is the zeroth-order
+term of {lean}`D₁`. -/
 theorem FiniteBundleAtlas.fst_comp_chartZeroOrder_sectionProdMap {i : Fin A.n} {y : ℂ}
     (hy : y ∈ A.image i) (a : F × F') :
     (ContinuousLinearMap.fst ℝ F F').comp
@@ -143,8 +149,8 @@ theorem FiniteBundleAtlas.fst_comp_chartZeroOrder_sectionProdMap {i : Fin A.n} {
     ContinuousLinearMap.fst_comp_prod]
 
 include hD₁ hD₂ in
-/-- The second component of the zeroth-order term of `D₁ ⊕ D₂` in a chart is the zeroth-order
-term of `D₂`. -/
+/-- The second component of the zeroth-order term of $`D_1 \oplus D_2` in a chart is the
+zeroth-order term of {lean}`D₂`. -/
 theorem FiniteBundleAtlas.snd_comp_chartZeroOrder_sectionProdMap {i : Fin A.n} {y : ℂ}
     (hy : y ∈ A.image i) (a : F × F') :
     (ContinuousLinearMap.snd ℝ F F').comp
@@ -161,12 +167,14 @@ variable [T2Space M] {A h}
   (μ : Measure ℂ) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
 include hD₁ hD₂ in
-/-- **One component of the realization of a direct sum.** Let `L : F × F' →L[ℂ] G` be a complex
-linear projection onto the model fibre of a complex bundle `W` read on the charts of `A`, carrying
-the zeroth-order term of `D₁ ⊕ D₂` to that of a smooth real Cauchy–Riemann operator `D` on `W`.
-If the chart data of `u ∈ W^{1,p}(W)` are `L` applied to those of `w ∈ W^{1,p}(V ×ᵇ V')`, and the
-chart data of `η` are `L` composed with those of the realization of `D₁ ⊕ D₂` at `w`, then `η` is
-the realization of `D` at `u`: in every chart, `L ∘ (∂bar wᵢ + Zᵢ wᵢ) = ∂bar (L ∘ wᵢ) + Z'ᵢ (L wᵢ)`.
+/-- *One component of the realization of a direct sum.* Let {lean}`L : F × F' →L[ℂ] G` be a complex
+linear projection onto the model fibre of a complex bundle {lean}`W` read on the charts of
+{lean}`A`, carrying the zeroth-order term of $`D_1 \oplus D_2` to that of a smooth real
+Cauchy–Riemann operator {lean}`D` on {lean}`W`. If the chart data of $`u \in W^{1,p}(W)` are
+{lean}`L` applied to those of $`w \in W^{1,p}(V \times^b V')`, and the chart data of {lean}`η` are
+{lean}`L` composed with those of the realization of $`D_1 \oplus D_2` at {lean}`w`, then {lean}`η`
+is the realization of {lean}`D` at {lean}`u`: in every chart,
+$`L \circ (\partial\operatorname{bar}(w_i) + Z_i(w_i)) = \partial\operatorname{bar}(L \circ w_i) + Z'_i(L(w_i))`.
 -/
 private theorem eq_sobolevL_of_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedSpace ℂ G] [IsScalarTower ℝ ℂ G] [FiniteDimensional ℝ G] {W : M → Type*}
@@ -211,11 +219,11 @@ private theorem eq_sobolevL_of_comp {G : Type*} [NormedAddCommGroup G] [NormedSp
     ContinuousLinearMap.complexAntilinearPartL_restrictScalars_comp, hZ i y hy]
 
 include hD₁ hD₂ in
-/-- **The realization of a direct sum is the product of the realizations.** Under the
-isomorphisms `TauCeti.SobolevSection.prodEquiv` of Sobolev sections and
-`TauCeti.zeroOneSobolevSectionsProdEquiv` of Sobolev `(0,1)`-forms, the realization of `D₁ ⊕ D₂`
-on `V ×ᵇ V'` sends a Sobolev section to the pair of the realizations of `D₁` and `D₂` on its
-components. -/
+/-- *The realization of a direct sum is the product of the realizations.* Under the isomorphisms
+{name}`TauCeti.SobolevSection.prodEquiv` of Sobolev sections and
+{name}`TauCeti.zeroOneSobolevSectionsProdEquiv` of Sobolev $`(0,1)`-forms, the realization of
+$`D_1 \oplus D_2` on {lean}`V ×ᵇ V'` sends a Sobolev section to the pair of the realizations of
+{lean}`D₁` and {lean}`D₂` on its components. -/
 theorem sobolevL_prod (w : SobolevSection (A.prod h) μ p 1) :
     zeroOneSobolevSectionsProdEquiv A h μ p 0
         ((hD₁.prod hD₂).sobolevL (A.prod h) (hD₁s.sectionProdMap hD₂s) μ p w) =
@@ -241,11 +249,11 @@ theorem sobolevL_prod (w : SobolevSection (A.prod h) μ p 1) :
             SobolevSection (A.prod h).tangentHom μ p 0) i)
 
 include hD₁ hD₂ in
-/-- **The index is additive under direct sums** (McDuff–Salamon, proof of Theorem C.1.10, step 1,
-on closed surfaces). For smooth real Cauchy–Riemann operators `D₁` on `V` and `D₂` on `V'` and
-`1 < p < ∞`, the realization of `D₁ ⊕ D₂` on `W^{1,p}(V ×ᵇ V')` has the sum of the indices of the
-realizations of `D₁` and `D₂`. It is Fredholm by
-`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`. -/
+/-- *The index is additive under direct sums* (McDuff–Salamon, proof of Theorem C.1.10, step 1, on
+closed surfaces). For smooth real Cauchy–Riemann operators {lean}`D₁` on {lean}`V` and {lean}`D₂` on
+{lean}`V'` and $`1 < p < \infty`, the realization of $`D_1 \oplus D_2` on $`W^{1,p}(V \times^b V')`
+has the sum of the indices of the realizations of {lean}`D₁` and {lean}`D₂`. It is Fredholm by
+{name}`TauCeti.IsRealCauchyRiemannOperator.isFredholm_sobolevL`. -/
 theorem index_sobolevL_prod (hp : 1 < p) (hp_top : p ≠ ⊤) :
     ((hD₁.prod hD₂).sobolevL (A.prod h) (hD₁s.sectionProdMap hD₂s) volume p).index =
       (hD₁.sobolevL A hD₁s volume p).index +
@@ -263,11 +271,12 @@ theorem index_sobolevL_prod (hp : 1 < p) (hp_top : p ≠ ⊤) :
       (isFredholm_sobolevL (A.ofBaseSet h) hD₂ hD₂s hp hp_top)]
 
 include hD₁ hD₂ in
-/-- **The index is additive under direct sums, for any atlases.** For smooth real Cauchy–Riemann
-operators `D₁` on `V` and `D₂` on `V'` and `1 < p < ∞`, the realization of `D₁ ⊕ D₂` built on any
-finite bundle atlas `B` of `V ×ᵇ V'` has the sum of the indices of the realizations of `D₁` and
-`D₂` built on any finite bundle atlases `A₁` of `V` and `A₂` of `V'`, since the index does not
-depend on the atlas (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_atlas`). -/
+/-- *The index is additive under direct sums, for any atlases.* For smooth real Cauchy–Riemann
+operators {lean}`D₁` on {lean}`V` and {lean}`D₂` on {lean}`V'` and $`1 < p < \infty`, the
+realization of $`D_1 \oplus D_2` built on any finite bundle atlas {lean}`B` of {lean}`V ×ᵇ V'` has
+the sum of the indices of the realizations of {lean}`D₁` and {lean}`D₂` built on any finite bundle
+atlases {lean}`A₁` of {lean}`V` and {lean}`A₂` of {lean}`V'`, since the index does not depend on the
+atlas ({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_atlas`). -/
 theorem index_sobolevL_prod_of_atlas (A₁ : FiniteBundleAtlas ℂ M F V)
     (A₂ : FiniteBundleAtlas ℂ M F' V') (B : FiniteBundleAtlas ℂ M (F × F') (V ×ᵇ V'))
     (hp : 1 < p) (hp_top : p ≠ ⊤) :

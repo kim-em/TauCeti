@@ -7,32 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sobolev `(0,1)`-forms with values in a product bundle
+# Sobolev $`(0,1)`-forms with values in a product bundle
 
-Let `M` be a complex curve without boundary and `V`, `V'` complex vector bundles over `M`, with a
-finite bundle atlas `A` of `V` whose chart domains have closures inside the base sets of the
-preferred trivializations of `V'`. The Sobolev space `W^{k,p}` of one-forms with values in
-`V ×ᵇ V'` is the product of those with values in `V` and in `V'`
-(`TauCeti.SobolevSection.tangentHomProdEquiv`), and a one-form with values in `V ×ᵇ V'` is a
-`(0,1)`-form exactly when both components are. This file restricts the isomorphism to the
-`(0,1)`-forms:
+Let $`M` be a complex curve without boundary and $`V`, $`V'` complex vector bundles over $`M`, with
+a finite bundle atlas $`A` of $`V` whose chart domains have closures inside the base sets of the
+preferred trivializations of $`V'`. The Sobolev space $`W^{k,p}` of one-forms with values in
+$`V \times^{b} V'` is the product of those with values in $`V` and in $`V'`
+({name}`TauCeti.SobolevSection.tangentHomProdEquiv`), and a one-form with values in
+$`V \times^{b} V'` is a $`(0,1)`-form exactly when both components are. This file restricts the
+isomorphism to the $`(0,1)`-forms:
 
-`W^{k,p}(Σ, Λ^{0,1} ⊗ (V ×ᵇ V')) ≃ W^{k,p}(Σ, Λ^{0,1} ⊗ V) × W^{k,p}(Σ, Λ^{0,1} ⊗ V')`.
+$`W^{k,p}(\Sigma, \Lambda^{0,1} \otimes (V \times^{b} V')) \simeq W^{k,p}(\Sigma, \Lambda^{0,1} \otimes V) \times W^{k,p}(\Sigma, \Lambda^{0,1} \otimes V')`.
 
 ## Main definitions
 
-* `TauCeti.zeroOneSobolevSectionsProdEquiv`: the isomorphism of Sobolev `(0,1)`-forms.
+* {forward}`TauCeti.zeroOneSobolevSectionsProdEquiv`: the isomorphism of Sobolev $`(0,1)`-forms.
 
 ## Main results
 
-* `TauCeti.mem_zeroOneSobolevSections_prod_iff`: a one-form with values in `V ×ᵇ V'` is a Sobolev
-  `(0,1)`-form exactly when both of its components are.
-* `TauCeti.coe_zeroOneSobolevSectionsProdEquiv_fst`,
-  `TauCeti.coe_zeroOneSobolevSectionsProdEquiv_snd`,
-  `TauCeti.coe_zeroOneSobolevSectionsProdEquiv_symm`: the isomorphism is the restriction of
-  `TauCeti.SobolevSection.tangentHomProdEquiv`.
+* {forward}`TauCeti.mem_zeroOneSobolevSections_prod_iff`: a one-form with values in
+  $`V \times^{b} V'` is a Sobolev $`(0,1)`-form exactly when both of its components are.
+* {forward}`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_fst`,
+  {forward}`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_snd`,
+  {forward}`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_symm`: the isomorphism is the restriction of
+  {name}`TauCeti.SobolevSection.tangentHomProdEquiv`.
 -/
 
 public section
@@ -68,7 +71,7 @@ variable {A : FiniteBundleAtlas ℂ M F V}
   {h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F' V' (A.center i)).baseSet}
   {μ : Measure ℂ} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- A one-form with values in `V ×ᵇ V'` is a Sobolev `(0,1)`-form exactly when both of its
+/-- A one-form with values in {lean}`V ×ᵇ V'` is a Sobolev $`(0,1)`-form exactly when both of its
 components are. -/
 theorem mem_zeroOneSobolevSections_prod_iff {w : SobolevSection (A.prod h).tangentHom μ p k} :
     w ∈ zeroOneSobolevSections (A.prod h) μ p k ↔
@@ -99,7 +102,7 @@ theorem mem_zeroOneSobolevSections_prod_iff {w : SobolevSection (A.prod h).tange
 
 variable (A h μ p k)
 
-/-- The first component of `TauCeti.zeroOneSobolevSectionsProdEquiv`. -/
+/-- The first component of {forward}`TauCeti.zeroOneSobolevSectionsProdEquiv`. -/
 private def zeroOneFstL :
     zeroOneSobolevSections (A.prod h) μ p k →L[ℝ] zeroOneSobolevSections A μ p k :=
   ((ContinuousLinearMap.fst ℝ _ _).comp
@@ -107,7 +110,7 @@ private def zeroOneFstL :
         (zeroOneSobolevSections (A.prod h) μ p k).subtypeL)).codRestrict _
     fun w ↦ by simpa using (mem_zeroOneSobolevSections_prod_iff.1 w.property).1
 
-/-- The second component of `TauCeti.zeroOneSobolevSectionsProdEquiv`. -/
+/-- The second component of {forward}`TauCeti.zeroOneSobolevSectionsProdEquiv`. -/
 private def zeroOneSndL :
     zeroOneSobolevSections (A.prod h) μ p k →L[ℝ] zeroOneSobolevSections (A.ofBaseSet h) μ p k :=
   ((ContinuousLinearMap.snd ℝ _ _).comp
@@ -115,7 +118,7 @@ private def zeroOneSndL :
         (zeroOneSobolevSections (A.prod h) μ p k).subtypeL)).codRestrict _
     fun w ↦ by simpa using (mem_zeroOneSobolevSections_prod_iff.1 w.property).2
 
-/-- The inverse of `TauCeti.zeroOneSobolevSectionsProdEquiv`. -/
+/-- The inverse of {forward}`TauCeti.zeroOneSobolevSectionsProdEquiv`. -/
 private def zeroOnePairL :
     zeroOneSobolevSections A μ p k × zeroOneSobolevSections (A.ofBaseSet h) μ p k →L[ℝ]
       zeroOneSobolevSections (A.prod h) μ p k :=
@@ -125,13 +128,14 @@ private def zeroOnePairL :
     fun w ↦ mem_zeroOneSobolevSections_prod_iff.2 <| by
       simp
 
-/-- **Sobolev `(0,1)`-forms with values in a product bundle.** The Sobolev `(0,1)`-forms with
-values in `V ×ᵇ V'`, on the charts of `A.prod h`, are isomorphic to the product of the Sobolev
-`(0,1)`-forms with values in `V` on the charts of `A` and with values in `V'` on the charts of
-`A.ofBaseSet h`. It is the restriction of `TauCeti.SobolevSection.tangentHomProdEquiv`
-(`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_fst`,
-`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_snd`,
-`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_symm`). -/
+/-- *Sobolev $`(0,1)`-forms with values in a product bundle.* The Sobolev $`(0,1)`-forms with values
+in {lean}`V ×ᵇ V'`, on the charts of {lean}`A.prod h`, are isomorphic to the product of the Sobolev
+$`(0,1)`-forms with values in {lean}`V` on the charts of {lean}`A` and with values in {lean}`V'` on
+the charts of {lean}`A.ofBaseSet h`. It is the restriction of
+{name}`TauCeti.SobolevSection.tangentHomProdEquiv`
+({forward}`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_fst`,
+{forward}`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_snd`,
+{forward}`TauCeti.coe_zeroOneSobolevSectionsProdEquiv_symm`). -/
 def zeroOneSobolevSectionsProdEquiv :
     zeroOneSobolevSections (A.prod h) μ p k ≃L[ℝ]
       zeroOneSobolevSections A μ p k × zeroOneSobolevSections (A.ofBaseSet h) μ p k :=
@@ -145,16 +149,16 @@ def zeroOneSobolevSectionsProdEquiv :
 
 variable {A h μ p k}
 
-/-- The first component of `TauCeti.zeroOneSobolevSectionsProdEquiv` is the first component of
-`TauCeti.SobolevSection.tangentHomProdEquiv`. -/
+/-- The first component of {name}`TauCeti.zeroOneSobolevSectionsProdEquiv` is the first component of
+{name}`TauCeti.SobolevSection.tangentHomProdEquiv`. -/
 @[simp]
 theorem coe_zeroOneSobolevSectionsProdEquiv_fst (w : zeroOneSobolevSections (A.prod h) μ p k) :
     ((zeroOneSobolevSectionsProdEquiv A h μ p k w).1 : SobolevSection A.tangentHom μ p k) =
       (SobolevSection.tangentHomProdEquiv A h μ p k w).1 := by
   simp [zeroOneSobolevSectionsProdEquiv, zeroOneFstL]
 
-/-- The second component of `TauCeti.zeroOneSobolevSectionsProdEquiv` is the second component of
-`TauCeti.SobolevSection.tangentHomProdEquiv`. -/
+/-- The second component of {name}`TauCeti.zeroOneSobolevSectionsProdEquiv` is the second component
+of {name}`TauCeti.SobolevSection.tangentHomProdEquiv`. -/
 @[simp]
 theorem coe_zeroOneSobolevSectionsProdEquiv_snd (w : zeroOneSobolevSections (A.prod h) μ p k) :
     ((zeroOneSobolevSectionsProdEquiv A h μ p k w).2 :
@@ -162,8 +166,8 @@ theorem coe_zeroOneSobolevSectionsProdEquiv_snd (w : zeroOneSobolevSections (A.p
       (SobolevSection.tangentHomProdEquiv A h μ p k w).2 := by
   simp [zeroOneSobolevSectionsProdEquiv, zeroOneSndL]
 
-/-- The inverse of `TauCeti.zeroOneSobolevSectionsProdEquiv` is the inverse of
-`TauCeti.SobolevSection.tangentHomProdEquiv`. -/
+/-- The inverse of {name}`TauCeti.zeroOneSobolevSectionsProdEquiv` is the inverse of
+{name}`TauCeti.SobolevSection.tangentHomProdEquiv`. -/
 @[simp]
 theorem coe_zeroOneSobolevSectionsProdEquiv_symm
     (w : zeroOneSobolevSections A μ p k × zeroOneSobolevSections (A.ofBaseSet h) μ p k) :

@@ -8,25 +8,29 @@ module
 public import Mathlib.Topology.VectorBundle.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps out of the fibres applied to a section along a curve
 
-Let `W` be a section of a vector bundle `V` along a curve `γ`, and let `A r : V (γ r) →L G` be a
-family of continuous linear maps from the fibres into a fixed normed space `G`, continuous as a
-section of the bundle of linear maps `V →L G` along `γ`. At a parameter `t` where `W` vanishes,
-the vector-valued map `r ↦ A r (W r)` has derivative `A t` applied to the derivative of the
-coordinate reading of `W` in the canonical trivialization at `γ t`
-(`TauCeti.Manifold.hasDerivWithinAt_clm_apply_of_eq_zero`,
-`TauCeti.Manifold.hasDerivAt_clm_apply_of_eq_zero`). In coordinates `A r (W r)` is `a r (w r)`
-for the operators `a r` read in that trivialization and the coordinates `w r` of `W r`, and the
-variation of `a` is multiplied by `w t = 0`, so only continuity of `A` is needed.
+Let $`W` be a section of a vector bundle $`V` along a curve $`\gamma`, and let $`A(r)`, a continuous
+linear map from $`V(\gamma(r))` to $`G`, be a family of continuous linear maps from the fibres into
+a fixed normed space $`G`, continuous as a section of the bundle of linear maps $`V \to L G` along
+$`\gamma`. At a parameter $`t` where $`W` vanishes, the vector-valued map $`r \mapsto A(r)(W(r))`
+has derivative $`A(t)` applied to the derivative of the coordinate reading of $`W` in the canonical
+trivialization at $`\gamma t` ({forward}`TauCeti.Manifold.hasDerivWithinAt_clm_apply_of_eq_zero`,
+{forward}`TauCeti.Manifold.hasDerivAt_clm_apply_of_eq_zero`). In coordinates $`A(r)(W(r))` is
+$`a(r)(w(r))` for the operators $`a(r)` read in that trivialization and the coordinates $`w(r)` of
+$`W(r)`, and the variation of $`a` is multiplied by $`w(t) = 0`, so only continuity of $`A` is
+needed.
 
-For the tangent bundle and `A r` the differential of a map `φ` into a vector space at `γ r`, this
-says that at a zero of a vector field along `γ` the derivative of its image under `dφ` is `dφ`
-applied to its intrinsic derivative there, the derivative of its coordinates in any chart. It
-compares an intrinsically defined linearization at a zero of a section with its reading under a
-map into a vector space.
+For the tangent bundle and $`A(r)` the differential of a map $`\varphi` into a vector space at
+$`\gamma r`, this says that at a zero of a vector field along $`\gamma` the derivative of its image
+under $`d\varphi` is $`d\varphi` applied to its intrinsic derivative there, the derivative of its
+coordinates in any chart. It compares an intrinsically defined linearization at a zero of a section
+with its reading under a map into a vector space.
 -/
 
 public section
@@ -49,11 +53,12 @@ variable
 
 variable (γ : 𝕜 → M) (W : ∀ t, V (γ t))
 
-/-- **Differentiating a linear map applied to a section at its zero.** Let `A r` be continuous
-linear maps from the fibres of `V` along `γ` into `G`, continuous within `s` at `t` as a section
-of the bundle of linear maps `V →L G`. If `W` vanishes at `t` and its coordinate reading in the
-canonical trivialization at `γ t` has derivative `w` within `s` at `t`, then `r ↦ A r (W r)` has
-derivative `A t` applied to the vector of `V (γ t)` with coordinates `w`. -/
+/-- *Differentiating a linear map applied to a section at its zero.* Let $`A(r)` be continuous
+linear maps from the fibres of {lean}`V` along {lean}`γ` into {lean}`G`, continuous within {lean}`s`
+at {lean}`t` as a section of the bundle of linear maps $`V \to L G`. If {lean}`W` vanishes at
+{lean}`t` and its coordinate reading in the canonical trivialization at {lean}`γ t` has derivative
+{lean}`w` within {lean}`s` at {lean}`t`, then $`r \mapsto A(r)(W(r))` has derivative {lean}`A t`
+applied to the vector of {lean}`V (γ t)` with coordinates {lean}`w`. -/
 theorem hasDerivWithinAt_clm_apply_of_eq_zero (A : ∀ r, V (γ r) →L[𝕜] G) {s : Set 𝕜} {t : 𝕜}
     {w : F}
     (hA : ContinuousWithinAt (fun r ↦ TotalSpace.mk' (F →L[𝕜] G)
@@ -82,11 +87,12 @@ theorem hasDerivWithinAt_clm_apply_of_eq_zero (A : ∀ r, V (γ r) →L[𝕜] G)
     one_smul, a] at hd
   exact hd.congr_of_eventuallyEq (hnear.mono hread) (hread t hbase)
 
-/-- **Differentiating a linear map applied to a section at its zero.** Let `A r` be continuous
-linear maps from the fibres of `V` along `γ` into `G`, continuous at `t` as a section of the
-bundle of linear maps `V →L G`. If `W` vanishes at `t` and its coordinate reading in the
-canonical trivialization at `γ t` has derivative `w` at `t`, then `r ↦ A r (W r)` has derivative
-`A t` applied to the vector of `V (γ t)` with coordinates `w`. -/
+/-- *Differentiating a linear map applied to a section at its zero.* Let $`A(r)` be continuous
+linear maps from the fibres of {lean}`V` along {lean}`γ` into {lean}`G`, continuous at {lean}`t` as
+a section of the bundle of linear maps $`V \to L G`. If {lean}`W` vanishes at {lean}`t` and its
+coordinate reading in the canonical trivialization at {lean}`γ t` has derivative {lean}`w` at
+{lean}`t`, then $`r \mapsto A(r)(W(r))` has derivative {lean}`A t` applied to the vector of
+{lean}`V (γ t)` with coordinates {lean}`w`. -/
 theorem hasDerivAt_clm_apply_of_eq_zero (A : ∀ r, V (γ r) →L[𝕜] G) {t : 𝕜} {w : F}
     (hA : ContinuousAt (fun r ↦ TotalSpace.mk' (F →L[𝕜] G)
       (E := fun x ↦ V x →L[𝕜] G) (γ r) (A r)) t)

@@ -14,59 +14,65 @@ import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
 import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Chart
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The higher-order elliptic estimate for smooth real Cauchy–Riemann operators
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre, smooth as a real vector bundle, with a finite bundle atlas `A` (so
-`M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V` and `1 < p < ∞`. This
-file proves the elliptic estimate at every order `k`:
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre, smooth as a real vector bundle, with a finite bundle atlas $`A` (so
+$`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V` and $`1 < p < \infty`.
+This file proves the elliptic estimate at every order $`k`:
 
-`‖ξ‖_{W^{k+1,p}} ≤ C (‖D ξ‖_{W^{k,p}} + ‖ξ‖_{Lᵖ})`
+$`\|\xi\|_{W^{k+1,p}} \le C (\|D \xi\|_{W^{k,p}} + \|\xi\|_{L^p})`
 
-for every `ξ ∈ W^{k+1,p}(Σ, V)`, where `D ξ` is the bounded realization
-`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL : W^{k+1,p}(Σ, V) → W^{k,p}(Σ, Λ^{0,1} ⊗ V)`
-and `‖ξ‖_{Lᵖ}` is the norm of `ξ` with all derivatives forgotten
-(`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm`). Its case
-`k = 0` gives `TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevL_add_norm`.
+for every $`\xi \in W^{k+1,p}(\Sigma, V)`, where $`D \xi` is the bounded realization
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL`,
+$`W^{k+1,p}(\Sigma, V) \to W^{k,p}(\Sigma, \Lambda^{0,1} \otimes V)`, and
+$`\|\xi\|_{L^p}` is the norm of $`\xi` with all derivatives forgotten
+({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm`). Its case
+$`k = 0` gives
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Estimate")}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevL_add_norm`.
 
 ## The argument
 
-The estimate one order up, `‖ξ‖_{W^{k+1,p}} ≤ C (‖D ξ‖_{W^{k,p}} + ‖ξ‖_{W^{k,p}})`
-(`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL`),
-is proved by localization. A partition of unity `χᵢ` subordinate to the chart domains splits a
-smooth section `s`, and `χᵢ s` is controlled by its chart-`i` components. In chart `i` the reading
-`u` of `s` satisfies `g = ∂bar u + Zᵢ u` for the reading `g` of `D s` and the zeroth-order term
-`Zᵢ`. The interior estimate for `∂bar`
-(`TauCeti.exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn`) bounds `u` in `W^{k+1,p}` near
-the support of the cutoff by `∂bar u` in `W^{k,p}` and `u` in `Lᵖ`.
-With the zeroth-order term this becomes a bound by `‖g‖_{W^{k,p}} + ‖u‖_{W^{k,p}}`
-(`TauCeti.exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add`,
-`TauCeti.IsRealCauchyRiemannOperator.exists_eLpNormWkp_coord_smul_le`). The Leibniz bound
-`TauCeti.eLpNormWkp_bilin_le` handles the cutoff. For smooth readings the `W^{k,p}` norms of
+The estimate one order up, $`\|\xi\|_{W^{k+1,p}} \le C (\|D \xi\|_{W^{k,p}} + \|\xi\|_{W^{k,p}})`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL`),
+is proved by localization. A partition of unity $`\chi_i` subordinate to the chart domains splits a
+smooth section $`s`, and $`\chi_i s` is controlled by its chart-$`i` components. In chart $`i` the
+reading $`u` of $`s` satisfies $`g = \partial\operatorname{bar}(u) + Z_i(u)` for the reading $`g` of
+$`D s` and the zeroth-order term $`Z_i`. The interior estimate for $`\partial\operatorname{bar}`
+({name}`TauCeti.exists_eLpNormWkp_le_of_hasWeakConjWirtingerDerivOn`) bounds $`u` in $`W^{k+1,p}`
+near the support of the cutoff by $`\partial\operatorname{bar}(u)` in $`W^{k,p}` and $`u` in $`L^p`.
+With the zeroth-order term this becomes a bound by $`\|g\|_{W^{k,p}} + \|u\|_{W^{k,p}}`
+({name}`TauCeti.exists_eLpNormWkp_le_of_eqOn_complexAntilinearPartL_add`,
+{forward}`TauCeti.IsRealCauchyRiemannOperator.exists_eLpNormWkp_coord_smul_le`). The Leibniz bound
+{name}`TauCeti.eLpNormWkp_bilin_le` handles the cutoff. For smooth readings the $`W^{k,p}` norms of
 functions and the norms of chart components are comparable
-(`TauCeti.SectionChartData.exists_eLpNormWkp_le_of_chartValueL_ae_eq`,
-`TauCeti.SectionChartData.exists_ofReal_norm_le_eLpNormWkp_of_chartValueL_ae_eq`). Smooth
+({name}`TauCeti.SectionChartData.exists_eLpNormWkp_le_of_chartValueL_ae_eq`,
+{name}`TauCeti.SectionChartData.exists_ofReal_norm_le_eLpNormWkp_of_chartValueL_ae_eq`). Smooth
 sections are dense, and both sides are continuous, so the estimate extends to all of
-`W^{k+1,p}(Σ, V)`. Induction on `k`, with the compatibility of the realizations with forgetting
-derivatives (`TauCeti.IsRealCauchyRiemannOperator.zeroOneLowerOrdersL_sobolevSuccL`), lowers the
-`W^{k,p}` norm of `ξ` on the right to its `Lᵖ` norm.
+$`W^{k+1,p}(\Sigma, V)`. Induction on $`k`, with the compatibility of the realizations with
+forgetting derivatives
+({name}`TauCeti.IsRealCauchyRiemannOperator.zeroOneLowerOrdersL_sobolevSuccL`), lowers the
+$`W^{k,p}` norm of $`\xi` on the right to its $`L^p` norm.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.exists_eLpNormWkp_coord_smul_le`: the estimate in one chart,
-  for smooth sections cut off inside the chart domain.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL`: the
-  estimate one order up.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm`: the elliptic
-  estimate on `W^{k+1,p}(Σ, V)` at every order.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_eLpNormWkp_coord_smul_le`: the estimate in
+  one chart, for smooth sections cut off inside the chart domain.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL`:
+  the estimate one order up.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm`: the
+  elliptic estimate on $`W^{k+1,p}(\Sigma, V)` at every order.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.2 (the elliptic estimate for real
-  Cauchy–Riemann operators) and Appendix B.4 (the interior estimates for `∂bar`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix C.2 (the elliptic estimate for real Cauchy–Riemann operators)
+  and Appendix B.4 (the interior estimates for $`\partial\operatorname{bar}`).
 -/
 
 public section
@@ -106,8 +112,9 @@ namespace IsRealCauchyRiemannOperator
 
 omit [T2Space M] in
 include hD in
-/-- The chart formula for `D` on a smooth section `s`: on the image of chart `i`, the reading of
-`D s` is `∂bar u + Zᵢ u` for the reading `u` of `s`. -/
+/-- The chart formula for {lean}`D` on a smooth section {lean}`s`: on the image of chart {lean}`i`,
+the reading of {lean}`D s` is $`\partial\operatorname{bar}(u) + Z_i(u)` for the reading $`u` of
+{lean}`s`. -/
 private theorem coord_tangentHom_eq (i : Fin A.n) {s : Π x, V x}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ (fun x ↦ TotalSpace.mk' F x (s x)))
     {z : ℂ} (hz : z ∈ A.image i) :
@@ -118,8 +125,9 @@ private theorem coord_tangentHom_eq (i : Fin A.n) {s : Π x, V x}
     ((hs _).mdifferentiableAt (by simp))
 
 include hD hDs in
-/-- For a smooth section `s`, the reading of `D s` in chart `i` is `Cᵏ` on the image of the chart:
-it is `∂bar u + Zᵢ u` for the smooth reading `u` of `s`. -/
+/-- For a smooth section {lean}`s`, the reading of {lean}`D s` in chart {lean}`i` is $`C^k` on the
+image of the chart: it is $`\partial\operatorname{bar}(u) + Z_i(u)` for the smooth reading $`u` of
+{lean}`s`. -/
 private theorem contDiffOn_coord_tangentHom (k : ℕ) (i : Fin A.n) {s : Π x, V x}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ (fun x ↦ TotalSpace.mk' F x (s x))) :
     ContDiffOn ℝ k (A.tangentHom.coord i (D s)) (A.image i) := by
@@ -137,10 +145,11 @@ private theorem contDiffOn_coord_tangentHom (k : ℕ) (i : Fin A.n) {s : Π x, V
     coord_tangentHom_eq A hD i hs hz
 
 include hD hDs in
-/-- **The higher-order elliptic estimate in a chart.** Let `χ` be a smooth function whose support
-has closure in the domain of chart `i`. For `1 < p < ∞` and every `k` there is a constant `C` such
-that, for every smooth section `s`, the reading of `χ s` in chart `i` satisfies
-`‖(χ s)ᵢ‖_{W^{k+1,p}} ≤ C (‖(D s)ᵢ‖_{W^{k,p}} + ‖sᵢ‖_{W^{k,p}})` on the image of the chart. -/
+/-- *The higher-order elliptic estimate in a chart.* Let {lean}`χ` be a smooth function whose
+support has closure in the domain of chart {lean}`i`. For $`1 < p < \infty` and every {lean}`k`
+there is a constant $`C` such that, for every smooth section $`s`, the reading of $`\chi s` in chart
+{lean}`i` satisfies $`\|(\chi s)_i\|_{W^{k+1,p}} \le C (\|(D s)_i\|_{W^{k,p}} + \|s_i\|_{W^{k,p}})`
+on the image of the chart. -/
 theorem exists_eLpNormWkp_coord_smul_le (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) {i : Fin A.n}
     {χ : M → ℝ} (hχ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ χ) (hχi : tsupport χ ⊆ A.dom i) :
     ∃ C : ℝ≥0, ∀ s : Π x, V x,
@@ -191,8 +200,10 @@ theorem exists_eLpNormWkp_coord_smul_le (hp : 1 < p) (hp_top : p ≠ ⊤) (k : �
   rw [(hev.iteratedFDeriv ℝ l).eq_of_nhds, iteratedFDeriv_zero, Pi.zero_apply]
 
 include hD hDs in
-/-- For a smooth section `s` with Sobolev section `w`, the `W^{k,p}` norms of the readings of `D s`
-and of `s` in chart `i` are bounded by a multiple of `‖D w‖_{W^{k,p}} + ‖w‖_{W^{k,p}}`. -/
+/-- For a smooth section $`s` with Sobolev section $`w`, the $`W^{k,p}` norms of the readings of
+$`D s` and of $`s` in chart {lean}`i` are bounded by a multiple of
+$`\|D w\|_{W^{k,p}} + \|w\|_{W^{k,p}}`.
+-/
 private theorem exists_eLpNormWkp_coord_le (k : ℕ) (i : Fin A.n) :
     ∃ c : ℝ≥0, ∀ s : Cₛ^((k + 1 : ℕ) : ℕ∞ω)⟮𝓘(ℝ, ℂ); F, V⟯,
       ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ (fun x ↦ TotalSpace.mk' F x (s x)) →
@@ -238,10 +249,10 @@ private theorem exists_eLpNormWkp_coord_le (k : ℕ) (i : Fin A.n) :
         ring
 
 include hD hDs in
-/-- **The chart estimate in Sobolev norms, for smooth sections.** For a smooth `χ` whose support
-has closure in the domain of chart `i`, the chart-`i` components of `χ w`, for the Sobolev section
-`w` of a smooth section, are bounded in `W^{k+1,p}` by a multiple of
-`‖D w‖_{W^{k,p}} + ‖w‖_{W^{k,p}}`. -/
+/-- *The chart estimate in Sobolev norms, for smooth sections.* For a smooth {lean}`χ` whose support
+has closure in the domain of chart {lean}`i`, the chart-{lean}`i` components of $`\chi w`, for the
+Sobolev section $`w` of a smooth section, are bounded in $`W^{k+1,p}` by a multiple of
+$`\|D w\|_{W^{k,p}} + \|w\|_{W^{k,p}}`. -/
 private theorem exists_norm_contMDiffSMulL_component_le (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ)
     {i : Fin A.n} {χ : M → ℝ} (hχ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ χ) (hχi : tsupport χ ⊆ A.dom i) :
     ∃ C : ℝ, ∀ s : Cₛ^((k + 1 : ℕ) : ℕ∞ω)⟮𝓘(ℝ, ℂ); F, V⟯,
@@ -280,9 +291,10 @@ private theorem exists_norm_contMDiffSMulL_component_le (hp : 1 < p) (hp_top : p
 
 omit [T2Space M] [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- One term of a partition of unity: if `ψ` is one on the support of `χ`, multiplication by `ψ` is
-bounded by `Cψ` times the chart-`i` components, and the chart-`i` components of `χ w` are bounded
-by `Cc X`, then `‖χ w‖ ≤ max Cψ 0 * max Cc 0 * X`. -/
+/-- One term of a partition of unity: if {lean}`ψ` is one on the support of {lean}`χ`,
+multiplication by {lean}`ψ` is bounded by {lean}`Cψ` times the chart-{lean}`i` components, and the
+chart-{lean}`i` components of $`\chi w` are bounded by {lean}`Cc * X`, then
+$`\|\chi w\| \le \max(C_\psi, 0) \cdot \max(C_c, 0) \cdot X`. -/
 private theorem norm_contMDiffSMulL_le_of_component_le {k : ℕ} {i : Fin A.n} {χ ψ : M → ℝ}
     (hχ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ χ) (hψ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ ψ)
     (hψχ : EqOn ψ 1 (tsupport χ)) {Cψ Cc X : ℝ} (hX : 0 ≤ X)
@@ -304,11 +316,12 @@ private theorem norm_contMDiffSMulL_le_of_component_le {k : ℕ} {i : Fin A.n} {
     _ = max Cψ 0 * max Cc 0 * X := by ring
 
 include hD hDs in
-/-- **The elliptic estimate one order up.** Let `D` be a smooth real Cauchy–Riemann operator on a
-complex vector bundle `V` over a compact boundaryless complex curve, with a finite bundle atlas `A`,
-and let `1 < p < ∞`. For every `k` there is a constant `C` such that every
-`ξ ∈ W^{k+1,p}(Σ, V)` satisfies `‖ξ‖_{W^{k+1,p}} ≤ C (‖D ξ‖_{W^{k,p}} + ‖ξ‖_{W^{k,p}})`, where `D ξ`
-is the realization `TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL`. -/
+/-- *The elliptic estimate one order up.* Let {lean}`D` be a smooth real Cauchy–Riemann operator on
+a complex vector bundle {lean}`V` over a compact boundaryless complex curve, with a finite bundle
+atlas {lean}`A`, and let $`1 < p < \infty`. For every {lean}`k` there is a constant $`C` such that
+every $`\xi \in W^{k+1,p}(\Sigma, V)` satisfies
+$`\|\xi\|_{W^{k+1,p}} \le C (\|D \xi\|_{W^{k,p}} + \|\xi\|_{W^{k,p}})`, where $`D \xi` is the
+realization {name}`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL`. -/
 theorem exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL (hp : 1 < p) (hp_top : p ≠ ⊤)
     (k : ℕ) :
     ∃ C : ℝ, ∀ w : SobolevSection A volume p (k + 1),
@@ -357,14 +370,15 @@ theorem exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL (hp : 1 < p) (hp_t
     _ = C * X := by rw [Finset.sum_mul]
 
 include hD hDs in
-/-- **The higher-order elliptic estimate for a smooth real Cauchy–Riemann operator on a closed
-surface.** Let `D` be a smooth real Cauchy–Riemann operator on a complex vector bundle `V` over a
-compact boundaryless complex curve, with a finite bundle atlas `A`, and let `1 < p < ∞`. For every
-`k` there is a constant `C` such that every `ξ ∈ W^{k+1,p}(Σ, V)` satisfies
-`‖ξ‖_{W^{k+1,p}} ≤ C (‖D ξ‖_{W^{k,p}} + ‖ξ‖_{Lᵖ})`, where `D ξ` is the realization
-`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL` and `‖ξ‖_{Lᵖ}` is the norm of `ξ` in
-`W^{0,p}(Σ, V)`, all `k + 1` derivatives forgotten
-(`TauCeti.SectionChartData.lowerToZeroL`). -/
+/-- *The higher-order elliptic estimate for a smooth real Cauchy–Riemann operator on a closed
+surface.* Let {lean}`D` be a smooth real Cauchy–Riemann operator on a complex vector bundle
+{lean}`V` over a compact boundaryless complex curve, with a finite bundle atlas {lean}`A`, and let
+$`1 < p < \infty`. For every {lean}`k` there is a constant $`C` such that every
+$`\xi \in W^{k+1,p}(\Sigma, V)` satisfies
+$`\|\xi\|_{W^{k+1,p}} \le C (\|D \xi\|_{W^{k,p}} + \|\xi\|_{L^p})`, where $`D \xi` is the
+realization {name}`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL` and $`\|\xi\|_{L^p}` is the
+norm of $`\xi` in $`W^{0,p}(\Sigma, V)`, all $`k + 1` derivatives forgotten
+({name}`TauCeti.SectionChartData.lowerToZeroL`). -/
 theorem exists_norm_le_norm_sobolevSuccL_add_norm (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     ∃ C : ℝ, ∀ w : SobolevSection A volume p (k + 1),
       ‖w‖ ≤ C * (‖hD.sobolevSuccL A hDs volume p k w‖ +

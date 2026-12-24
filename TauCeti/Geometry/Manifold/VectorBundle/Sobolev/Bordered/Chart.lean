@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Sobolev.Local.Wkp
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Chart.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev regularity of bordered chart data
@@ -18,9 +21,10 @@ order supplied by the original section.
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.memWkpLoc_chartValueL`: local regularity of the chart value.
-* `TauCeti.BorderedSobolevSection.memWkpLoc_chartDerivL_lowerOrdersL`: local regularity of the
-  first chart weak derivative after order lowering.
+* {forward}`TauCeti.BorderedSobolevSection.memWkpLoc_chartValueL`: local regularity of the chart
+  value.
+* {forward}`TauCeti.BorderedSobolevSection.memWkpLoc_chartDerivL_lowerOrdersL`: local regularity of
+  the first chart weak derivative after order lowering.
 -/
 
 public section
@@ -44,8 +48,8 @@ theorem memWkpLoc_chartValueL {k : ℕ} (w : BorderedSobolevSection A p k) (i : 
   exact (hloc i).congr_ae
     (ae_mono (Measure.restrict_mono_ae (A.halfClosedImage_ae_le_halfImage i)) (hs i).symm)
 
-/-- For a section of order `1 + d`, the first weak derivative read from its order-one lowering
-has local Sobolev order `d` up to the flat boundary of each chart. -/
+/-- For a section of order $`1 + d`, the first weak derivative read from its order-one lowering
+has local Sobolev order {lean}`d` up to the flat boundary of each chart. -/
 theorem memWkpLoc_chartDerivL_lowerOrdersL {d : ℕ} (w : BorderedSobolevSection A p (1 + d))
     (i : Fin A.n) :
     MemWkpLoc p (A.halfClosedImage i) d

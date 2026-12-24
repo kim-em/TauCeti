@@ -13,36 +13,42 @@ import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.BaseSetChart
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.LocalRep
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartCutoffs
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the evaluations of Sobolev sections as distributional sections
 
-Let `A` be a finite bundle atlas of a smooth vector bundle `V → M` over a smooth Hausdorff manifold
-without boundary modelled on a finite-dimensional real inner product space `E`, and let
-`TauCeti.SobolevSection.toBundleDistribution` send an element `w` of `W^{k,p}(V)` to the
-distributional section of a section whose chart data are those of `w`. For each test `φ` of the
-dual-density bundle `V →L |Λ|`, the evaluation `w ↦ toBundleDistribution w φ` is continuous
-(`TauCeti.SobolevSection.continuous_toBundleDistribution_apply`).
+Let $`A` be a finite bundle atlas of a smooth vector bundle $`V \to M` over a smooth Hausdorff
+manifold without boundary modelled on a finite-dimensional real inner product space $`E`, and let
+{name}`TauCeti.SobolevSection.toBundleDistribution` send an element $`w` of $`W^{k,p}(V)` to the
+distributional section of a section whose chart data are those of $`w`. For each test $`\varphi` of
+the dual-density bundle $`V \to L |\Lambda|`, the evaluation
+$`w \mapsto \operatorname{toBundleDistribution}(w, \varphi)` is continuous
+({forward}`TauCeti.SobolevSection.continuous_toBundleDistribution_apply`).
 
-A smooth partition of unity subordinate to the chart domains `A.dom i` gives chart cutoffs whose
-charts are the preferred charts at the centres `A.center i`, restricted to the base sets of the
-dual-density bundle and to `A.dom i`
-(`TauCeti.FiniteBundleAtlas.exists_chartCutoffs_dualDensityDomChart`). Every test is the sum of the
-extensions of its localizations `ψᵢ` along these cutoffs
-(`TauCeti.ChartCutoffs.sum_chartTestCLM_localize`), and the distributional section pairs each
-extension with `w` as `∫ ψᵢ (y) (s read at y)` over the chart image `A.image i`
-(`TauCeti.integralDensity_chartTestCLM`), where the reading is the chart data of `w`. Up to the
-constant relating the Haar measure of the fixed basis to `μ`, this is the pairing of the chart data
-`TauCeti.SectionChartData.chartValueL`, a continuous linear map to `Lᵖ`, with the class of `ψᵢ` in
-the conjugate `L^q` (Mathlib's `ContinuousLinearMap.lpPairing`).
+A smooth partition of unity subordinate to the chart domains {name}`TauCeti.FiniteBundleAtlas.dom`
+$`i` of $`A` gives chart cutoffs whose charts are the preferred charts at the centres
+{name}`TauCeti.FiniteBundleAtlas.center` $`i` of $`A`, restricted to the base sets of the
+dual-density bundle and to {name}`TauCeti.FiniteBundleAtlas.dom` $`i` of $`A`
+({name}`TauCeti.FiniteBundleAtlas.exists_chartCutoffs_dualDensityDomChart`). Every test is the sum
+of the extensions of its localizations $`\psi_i` along these cutoffs
+({name}`TauCeti.ChartCutoffs.sum_chartTestCLM_localize`), and the distributional section pairs each
+extension with $`w` as $`\int \psi_i(y)\,(s \text{ read at } y)` over the chart image
+{name}`TauCeti.FiniteBundleAtlas.image` $`i` of $`A` ({name}`TauCeti.integralDensity_chartTestCLM`),
+where the reading is the chart data of $`w`. Up to the constant relating the Haar measure of the
+fixed basis to $`\mu`, this is the pairing of the chart data
+{name}`TauCeti.SectionChartData.chartValueL`, a continuous linear map to $`L^p`, with the class of
+$`\psi_i` in the conjugate $`L^q` (Mathlib's {name}`ContinuousLinearMap.lpPairing`).
 
-This is the test-by-test continuity used by the closed graph theorem to identify `W^{k,2}(V)` with
+This is the test-by-test continuity used by the closed graph theorem to identify $`W^{k,2}(V)` with
 the Sobolev space of a square chart partition.
 
 ## Main results
 
-* `TauCeti.SobolevSection.continuous_toBundleDistribution_apply`: each evaluation of the
-  distributional section is continuous on `W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.continuous_toBundleDistribution_apply`: each evaluation of the
+  distributional section is continuous on $`W^{k,p}(V)`.
 -/
 
 public section
@@ -74,9 +80,10 @@ local macro "𝒯" i:term:max : term =>
     (fun x ↦ $(Lean.mkIdent `V) x →L[ℝ] DensityBundle 𝓘(ℝ, $(Lean.mkIdent `E)) $(Lean.mkIdent `M) x)
     (FiniteBundleAtlas.center $(Lean.mkIdent `A) $i))
 
-/-- The pairing of chart data with a test function on the image of chart `i`, through the
-evaluation `(F →L[ℝ] ℝ) × F → ℝ`, as a continuous linear functional of `W^{k,p}(V)`: Mathlib's
-`ContinuousLinearMap.lpPairing` with the class of the test function in the conjugate `L^q`. -/
+/-- The pairing of chart data with a test function on the image of chart {lean}`i`, through the
+evaluation {lean}`(F →L[ℝ] ℝ) × F → ℝ`, as a continuous linear functional of $`W^{k,p}(V)`:
+Mathlib's {name}`ContinuousLinearMap.lpPairing` with the class of the test function in the conjugate
+$`L^q`. -/
 private def pairingCLM (i : Fin A.sectionChartData.n) {Ω : TopologicalSpace.Opens E}
     (ψ : 𝓓(Ω, F →L[ℝ] ℝ)) : SobolevSection A μ p k →L[ℝ] ℝ :=
   haveI : Fact (1 ≤ p.conjExponent) := ⟨ENNReal.HolderConjugate.one_le _ p⟩
@@ -86,8 +93,8 @@ private def pairingCLM (i : Fin A.sectionChartData.n) {Ω : TopologicalSpace.Ope
     (A.sectionChartData.chartValueL μ p k i)).comp (Submodule.subtypeL _)
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- `pairingCLM i ψ w` is the integral of `ψ` against the chart data of `w` over the image of
-chart `i`. -/
+/-- {lean}`pairingCLM i ψ w` is the integral of {lean}`ψ` against the chart data of {lean}`w` over
+the image of chart {lean}`i`. -/
 private theorem pairingCLM_apply (i : Fin A.sectionChartData.n) {Ω : TopologicalSpace.Opens E}
     (ψ : 𝓓(Ω, F →L[ℝ] ℝ)) (w : SobolevSection A μ p k) :
     pairingCLM i ψ w =
@@ -101,10 +108,10 @@ private theorem pairingCLM_apply (i : Fin A.sectionChartData.n) {Ω : Topologica
     (ν := μ.restrict (A.sectionChartData.image i)) ψ] with y hy
   rw [hy, ContinuousLinearMap.flip_apply, ContinuousLinearMap.id_apply]
 
-/-- Paired with the extension of a test function `ψ` through a restriction `c` of the preferred
-chart at the centre of chart `i` with image `A.image i`, the distributional section of `w` is the
-integral of `ψ` against the chart data of `w`, times the constant `c₀` relating the Haar measure of
-the fixed basis to `μ`. -/
+/-- Paired with the extension of a test function {lean}`ψ` through a restriction {lean}`c` of the
+preferred chart at the centre of chart {lean}`i` with image {lean}`A.image i`, the distributional
+section of {lean}`w` is the integral of {lean}`ψ` against the chart data of {lean}`w`, times the
+constant {lean}`c₀` relating the Haar measure of the fixed basis to {lean}`μ`. -/
 private theorem toBundleDistribution_chartTestCLM [SigmaCompactSpace M] (i : Fin A.n)
     (c : OpenPartialHomeomorph M E) (hc : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ c c.source)
     (hct : c.source ⊆ (𝒯 i).baseSet)
@@ -142,8 +149,9 @@ private theorem toBundleDistribution_chartTestCLM [SigmaCompactSpace M] (i : Fin
     rw [A.localRep_center, ← hy]
   rw [hint, hmeas, hres]
 
-/-- **Continuity of the evaluations.** For every test `φ` of the dual-density bundle, the
-evaluation `w ↦ toBundleDistribution w φ` is continuous on `W^{k,p}(V)`. -/
+/-- *Continuity of the evaluations.* For every test {lean}`φ` of the dual-density bundle, the
+evaluation $`w \mapsto \operatorname{toBundleDistribution}(w, \varphi)` is continuous on
+$`W^{k,p}(V)`. -/
 theorem continuous_toBundleDistribution_apply (φ : DualDensityTest 𝓘(ℝ, E) M F V) :
     Continuous fun w : SobolevSection A μ p k ↦ toBundleDistribution A μ p k w φ := by
   have := A.compactSpace

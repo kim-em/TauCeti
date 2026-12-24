@@ -7,78 +7,90 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev spaces of sections of a vector bundle
 
-Let `M` be a `C¹` manifold without boundary modelled on a finite-dimensional real inner product
-space `E`, and let `V → M` be a real vector bundle with finite-dimensional model fibre `F`. This
-file constructs the Banach space `W^{k,p}(V)` (`TauCeti.SobolevSection A μ p k`) of sections of `V`
-whose coordinates in finitely many bundle charts are Sobolev functions of order `k`, for every
-natural number `k` and `1 ≤ p ≤ ∞`.
+Let $`M` be a $`C^1` manifold without boundary modelled on a finite-dimensional real inner product
+space $`E`, and let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F`.
+This file constructs the Banach space $`W^{k,p}(V)` ({forward}`TauCeti.SobolevSection` applied to
+$`A`, $`\mu`, $`p` and $`k`) of sections of $`V` whose coordinates in finitely many bundle charts
+are Sobolev functions of order $`k`, for every natural number $`k` and $`1 \le p \le \infty`.
 
-A finite bundle atlas `A : TauCeti.FiniteBundleAtlas E M F V` gives abstract section chart data
-`A.sectionChartData` (from `TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic`)
-on the chart images `A.image i`, whose chart transitions, being `C¹` diffeomorphisms between open
-sets, carry null sets to null sets (`TauCeti.FiniteBundleAtlas.aeTransition_sectionChartData`).
-The space `W^{k,p}(V)` is `TauCeti.SobolevSection A μ p k`, defined as
-`A.sectionChartData.sobolevSections μ p k`, which is therefore a Banach space
-(`TauCeti.SobolevSection.instCompleteSpace`). The analogue for bases with boundary is built from
-the same chart-data construction in `TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic`.
+A finite bundle atlas {name}`TauCeti.FiniteBundleAtlas` $`A` for $`E`, $`M`, $`F`, $`V` gives
+abstract section chart data {forward}`TauCeti.FiniteBundleAtlas.sectionChartData` of $`A` (from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic`) on the chart images
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, whose chart transitions, being $`C^1`
+diffeomorphisms between open sets, carry null sets to null sets
+({forward}`TauCeti.FiniteBundleAtlas.aeTransition_sectionChartData`). The space $`W^{k,p}(V)` is
+{forward}`TauCeti.SobolevSection` applied to $`A`, $`\mu`, $`p` and $`k`, defined as
+{name}`TauCeti.SectionChartData.sobolevSections` of the section chart data of $`A` at $`\mu`,
+$`p` and $`k`, which is therefore a Banach space
+({forward}`TauCeti.SobolevSection.instCompleteSpace`). The analogue for bases with boundary is
+built from the same chart-data construction in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic`.
 
-This file also records the chart-data compatibilities for derived atlases (`ofBaseSet` and
-`tangentHom` for `V`-valued one-forms), gluing of continuous chart representatives
-(`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`), and the `Represents` /
-`representative` API for elements of `TauCeti.SobolevSection`.
+This file also records the chart-data compatibilities for derived atlases
+({name (full := TauCeti.FiniteBundleAtlas.ofBaseSet)}`ofBaseSet` and
+{name (full := TauCeti.FiniteBundleAtlas.tangentHom)}`tangentHom` for $`V`-valued one-forms), gluing
+of continuous chart representatives
+({forward}`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`), and the
+{forward (full := TauCeti.SobolevSection.Represents)}`Represents` /
+{forward (full := TauCeti.SobolevSection.representative)}`representative` API for elements of
+{forward}`TauCeti.SobolevSection`.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.sectionChartData`: the chart data of a finite bundle atlas.
-* `TauCeti.SobolevSection A μ p k`: the Banach space `W^{k,p}(V)`.
-* `TauCeti.SobolevSection.Represents`: a section represents an element of `W^{k,p}(V)` when its
-  readings are the chart data almost everywhere; `TauCeti.SobolevSection.representative` is a
-  chosen such section.
+* {forward}`TauCeti.FiniteBundleAtlas.sectionChartData`: the chart data of a finite bundle atlas.
+* {forward}`TauCeti.SobolevSection` of $`A`, $`\mu`, $`p` and $`k`: the Banach space
+  $`W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.Represents`: a section represents an element of $`W^{k,p}(V)`
+  when its readings are the chart data almost everywhere;
+  {forward}`TauCeti.SobolevSection.representative` is a chosen such section.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_image`: chart images have finite measure for
-  a measure that is finite on compact sets.
-* `TauCeti.FiniteBundleAtlas.sectionChartData_image_tangentHom`,
-  `TauCeti.FiniteBundleAtlas.sectionChartData_overlap_tangentHom`,
-  `TauCeti.FiniteBundleAtlas.sectionChartData_transition_tangentHom`: one-form chart data share
-  the images, overlaps and transitions of the original atlas.
-* `TauCeti.FiniteBundleAtlas.ae_image_ofBaseSet_iff`,
-  `TauCeti.FiniteBundleAtlas.ae_image_tangentHom_iff`,
-  `TauCeti.FiniteBundleAtlas.ae_overlap_tangentHom_iff`,
-  `TauCeti.FiniteBundleAtlas.ae_image_tangentHom_ofBaseSet_iff`: the corresponding
+* {forward}`TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_image`: chart images have finite
+  measure for a measure that is finite on compact sets.
+* {forward}`TauCeti.FiniteBundleAtlas.sectionChartData_image_tangentHom`,
+  {forward}`TauCeti.FiniteBundleAtlas.sectionChartData_overlap_tangentHom`,
+  {forward}`TauCeti.FiniteBundleAtlas.sectionChartData_transition_tangentHom`: one-form chart data
+  share the images, overlaps and transitions of the original atlas.
+* {forward}`TauCeti.FiniteBundleAtlas.ae_image_ofBaseSet_iff`,
+  {forward}`TauCeti.FiniteBundleAtlas.ae_image_tangentHom_iff`,
+  {forward}`TauCeti.FiniteBundleAtlas.ae_overlap_tangentHom_iff`,
+  {forward}`TauCeti.FiniteBundleAtlas.ae_image_tangentHom_ofBaseSet_iff`: the corresponding
   almost-everywhere statements agree for an arbitrary measure on the model, also for one-forms
   with values in a second bundle read on the same charts.
-* `TauCeti.FiniteBundleAtlas.sectionChartData_coordChange_tangentHom_apply`: one-form chart
+* {forward}`TauCeti.FiniteBundleAtlas.sectionChartData_coordChange_tangentHom_apply`: one-form chart
   readings change by composition with the fibre coordinate change and chart derivative.
-* `TauCeti.FiniteBundleAtlas.aeTransition_sectionChartData`: chart transitions of a finite bundle
-  atlas preserve null sets.
-* `TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`: functions continuous on the
-  chart images that agree almost everywhere with the chart expressions of a section are the chart
-  expressions of a continuous section.
-* `TauCeti.SobolevSection.instCompleteSpace`: completeness of `W^{k,p}(V)`.
-* `TauCeti.SobolevSection.exists_ae_eq_coord`: every element of `W^{k,p}(V)` consists of the
-  coordinates of a section.
-* `TauCeti.SobolevSection.eq_of_ae_eq_coord`: an element of `W^{k,p}(V)` is determined by the
-  section whose coordinates its chart data are.
-* `TauCeti.SobolevSection.chartValueL_add_ae_coord`,
-  `TauCeti.SobolevSection.chartValueL_smul_ae_coord`: the chart data of a sum or a multiple are the
-  coordinates of the sum or the multiple of the sections.
-* `TauCeti.SobolevSection.represents_lowerOrdersL_iff`,
-  `TauCeti.SobolevSection.represents_lowerOrderL_iff`: forgetting the highest derivatives keeps
-  the representatives; `TauCeti.SobolevSection.exists_represents_of_le` lowers the order of a
-  represented section.
-* `TauCeti.SobolevSection.exists_represents_iff_forall_memLp_repr_coord`: the sections representing
-  elements of `W^{0,p}(V) = Lᵖ(V)` are those whose chart coordinates lie in `Lᵖ`.
+* {forward}`TauCeti.FiniteBundleAtlas.aeTransition_sectionChartData`: chart transitions of a finite
+  bundle atlas preserve null sets.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`: functions continuous
+  on the chart images that agree almost everywhere with the chart expressions of a section are the
+  chart expressions of a continuous section.
+* {forward}`TauCeti.SobolevSection.instCompleteSpace`: completeness of $`W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_ae_eq_coord`: every element of $`W^{k,p}(V)` consists of
+  the coordinates of a section.
+* {forward}`TauCeti.SobolevSection.eq_of_ae_eq_coord`: an element of $`W^{k,p}(V)` is determined by
+  the section whose coordinates its chart data are.
+* {forward}`TauCeti.SobolevSection.chartValueL_add_ae_coord`,
+  {forward}`TauCeti.SobolevSection.chartValueL_smul_ae_coord`: the chart data of a sum or a multiple
+  are the coordinates of the sum or the multiple of the sections.
+* {forward}`TauCeti.SobolevSection.represents_lowerOrdersL_iff`,
+  {forward}`TauCeti.SobolevSection.represents_lowerOrderL_iff`: forgetting the highest derivatives
+  keeps the representatives; {forward}`TauCeti.SobolevSection.exists_represents_of_le` lowers the
+  order of a represented section.
+* {forward}`TauCeti.SobolevSection.exists_represents_iff_forall_memLp_repr_coord`: the sections
+  representing elements of $`W^{0,p}(V) = L^p(V)` are those whose chart coordinates lie in $`L^p`.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton (1989), Chapter III, §2.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton (1989), Chapter III, §2.
 -/
 
 public section
@@ -117,9 +129,10 @@ variable {E : Type*} [TopologicalSpace E] {M : Type*} [TopologicalSpace M] [Char
   (A : FiniteBundleAtlas E M F V)
 
 open Classical in
-/-- The chart data of a finite bundle atlas: a section is read in chart `i` as `A.coord i s` on the
-image `A.image i` of the chart, and as `0` off it. At each point the gluing of a family of functions
-is read off from the function of any chart containing the point. -/
+/-- The chart data of a finite bundle atlas: a section is read in chart $`i` as
+{name}`TauCeti.FiniteBundleAtlas.coord` of $`A` at $`i` and $`s` on the image
+$`\operatorname{image}_A(i)` of the chart, and as $`0` off it. At each point the gluing of a family
+of functions is read off from the function of any chart containing the point. -/
 @[expose] def sectionChartData : SectionChartData E F (∀ x, V x) where
   n := A.n
   image := A.image
@@ -161,8 +174,8 @@ is read off from the function of any chart containing the point. -/
 theorem sectionChartData_image (i : Fin A.n) : A.sectionChartData.image i = A.image i :=
   rfl
 
-/-- The chart images of the section chart data of the atlas `A'.ofBaseSet h` of `V`, built on the
-charts of an atlas `A'` of a second fibre bundle, are those of `A'`. -/
+/-- The chart images of the section chart data of the atlas {lean}`A'.ofBaseSet h` of {lean}`V`,
+built on the charts of an atlas {lean}`A'` of a second fibre bundle, are those of {lean}`A'`. -/
 theorem sectionChartData_image_ofBaseSet {F' : Type*} [TopologicalSpace F'] {V' : M → Type*}
     [TopologicalSpace (TotalSpace F' V')] [∀ x, TopologicalSpace (V' x)] [FiberBundle F' V']
     (A' : FiniteBundleAtlas E M F' V')
@@ -190,16 +203,16 @@ theorem sectionChartData_coord_of_mem {i : Fin A.n} (s : ∀ x, V x) {y : E} (hy
     A.sectionChartData.coord i s y = A.coord i s y :=
   indicator_of_mem hy _
 
-/-- Almost everywhere on the image of chart `i`, a section is read in the chart data of the atlas
-as `A.coord i s`. -/
+/-- Almost everywhere on the image of chart {lean}`i`, a section is read in the chart data of the
+atlas as {lean}`A.coord i s`. -/
 theorem sectionChartData_coord_ae_eq [MeasurableSpace E] [OpensMeasurableSpace E] (μ : Measure E)
     (i : Fin A.n) (s : ∀ x, V x) :
     A.sectionChartData.coord i s =ᵐ[μ.restrict (A.image i)] A.coord i s := by
   filter_upwards [ae_restrict_mem (A.image i).isOpen.measurableSet] with y hy
   exact A.sectionChartData_coord_of_mem s hy
 
-/-- On the image of chart `i`, a function is almost everywhere the reading of a section in the
-chart data of the atlas exactly when it is almost everywhere its reading `A.coord i s`. -/
+/-- On the image of chart {lean}`i`, a function is almost everywhere the reading of a section in the
+chart data of the atlas exactly when it is almost everywhere its reading {lean}`A.coord i s`. -/
 theorem ae_eq_sectionChartData_coord_iff [MeasurableSpace E] [OpensMeasurableSpace E]
     (μ : Measure E) {i : Fin A.n} {s : ∀ x, V x} {f : E → F} :
     f =ᵐ[μ.restrict (A.image i)] A.sectionChartData.coord i s ↔
@@ -208,8 +221,8 @@ theorem ae_eq_sectionChartData_coord_iff [MeasurableSpace E] [OpensMeasurableSpa
     fun h ↦ h.trans (A.sectionChartData_coord_ae_eq μ i s).symm⟩
 
 omit [NormedSpace ℝ F] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
-/-- Almost everywhere on a chart image of the section chart data of a second bundle `V'` read on
-the charts of `A` is almost everywhere on the corresponding chart image of `A`. -/
+/-- Almost everywhere on a chart image of the section chart data of a second bundle {lean}`V'` read
+on the charts of {lean}`A` is almost everywhere on the corresponding chart image of {lean}`A`. -/
 theorem ae_image_ofBaseSet_iff [MeasurableSpace E] (μ : Measure E) {F' : Type*}
     [NormedAddCommGroup F'] [NormedSpace ℝ F'] {V' : M → Type*}
     [TopologicalSpace (TotalSpace F' V')] [∀ x, AddCommGroup (V' x)] [∀ x, Module ℝ (V' x)]
@@ -224,14 +237,14 @@ section FiniteMeasure
 
 variable [T2Space E] [MeasurableSpace E] (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
 
-/-- The image of chart `i` in the chart data of a finite bundle atlas has finite measure. -/
+/-- The image of chart {lean}`i` in the chart data of a finite bundle atlas has finite measure. -/
 instance isFiniteMeasure_restrict_sectionChartData_image (i : Fin A.sectionChartData.n) :
     IsFiniteMeasure (μ.restrict (A.sectionChartData.image i)) :=
   A.isFiniteMeasure_restrict_image μ i
 
-/-- The image of chart `i` in the chart data of a finite bundle atlas has finite measure, for
-`i` indexed by the charts of the atlas. Instance search does not identify `Fin A.n` with
-`Fin A.sectionChartData.n`, so this is a separate instance. -/
+/-- The image of chart {lean}`i` in the chart data of a finite bundle atlas has finite measure, for
+{lean}`i` indexed by the charts of the atlas. Instance search does not identify {lean}`Fin A.n` with
+{lean}`Fin A.sectionChartData.n`, so this is a separate instance. -/
 instance isFiniteMeasure_restrict_sectionChartData_image' (i : Fin A.n) :
     IsFiniteMeasure (μ.restrict (A.sectionChartData.image i)) :=
   A.isFiniteMeasure_restrict_image μ i
@@ -252,13 +265,15 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, ContinuousSMul ℝ (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   (A : FiniteBundleAtlas E M F V)
 
-/-- The chart images of the section chart data of `V`-valued one-forms are those of `A`. -/
+/-- The chart images of the section chart data of {lean}`V`-valued one-forms are those of {lean}`A`.
+-/
 theorem sectionChartData_image_tangentHom (i : Fin A.n) :
     (A.tangentHom.sectionChartData.image i : Set E) = A.image i :=
   congrArg SetLike.coe ((A.tangentHom.sectionChartData_image i).trans (image_tangentHom A i))
 
-/-- The chart images of the section chart data of `V`-valued one-forms on the atlas `A'.ofBaseSet h`
-of `V`, built on the charts of an atlas `A'` of a second fibre bundle, are those of `A'`. -/
+/-- The chart images of the section chart data of {lean}`V`-valued one-forms on the atlas
+{lean}`A'.ofBaseSet h` of {lean}`V`, built on the charts of an atlas {lean}`A'` of a second fibre
+bundle, are those of {lean}`A'`. -/
 theorem sectionChartData_image_tangentHom_ofBaseSet {F' : Type*} [TopologicalSpace F']
     {V' : M → Type*} [TopologicalSpace (TotalSpace F' V')] [∀ x, TopologicalSpace (V' x)]
     [FiberBundle F' V'] (A' : FiniteBundleAtlas E M F' V')
@@ -267,13 +282,14 @@ theorem sectionChartData_image_tangentHom_ofBaseSet {F' : Type*} [TopologicalSpa
   ((A'.ofBaseSet h).sectionChartData_image_tangentHom i).trans
     (congrArg SetLike.coe (image_ofBaseSet (A := A') (h := h) i))
 
-/-- The chart overlaps of the section chart data of `V`-valued one-forms are those of `A`. -/
+/-- The chart overlaps of the section chart data of {lean}`V`-valued one-forms are those of
+{lean}`A`. -/
 theorem sectionChartData_overlap_tangentHom (i i' : Fin A.n) :
     A.tangentHom.sectionChartData.overlap i i' = A.overlap i i' :=
   (A.tangentHom.sectionChartData_overlap i i').trans (overlap_tangentHom A i i')
 
-/-- On an overlap, the chart transitions of the section chart data of `V`-valued one-forms are
-those of `A`. -/
+/-- On an overlap, the chart transitions of the section chart data of {lean}`V`-valued one-forms are
+those of {lean}`A`. -/
 theorem sectionChartData_transition_tangentHom {i i' : Fin A.n} {y : E}
     (hy : y ∈ A.overlap i i') :
     A.tangentHom.sectionChartData.transition i i' y = A.transition i i' y :=
@@ -281,23 +297,23 @@ theorem sectionChartData_transition_tangentHom {i i' : Fin A.n} {y : E}
     (congrFun (transition_tangentHom A i i') y)
 
 /-- Almost everywhere on a chart image of the section chart data of one-forms is almost everywhere
-on the corresponding chart image of `A`. -/
+on the corresponding chart image of {lean}`A`. -/
 theorem ae_image_tangentHom_iff [MeasurableSpace E] (μ : Measure E) (i : Fin A.n) {P : E → Prop} :
     (∀ᵐ y ∂μ.restrict (A.tangentHom.sectionChartData.image i : Set E), P y) ↔
       ∀ᵐ y ∂μ.restrict (A.image i), P y := by
   rw [sectionChartData_image_tangentHom]
 
 /-- Almost everywhere on an overlap of the section chart data of one-forms is almost everywhere
-on the corresponding overlap of `A`. -/
+on the corresponding overlap of {lean}`A`. -/
 theorem ae_overlap_tangentHom_iff [MeasurableSpace E] (μ : Measure E) (i i' : Fin A.n)
     {P : E → Prop} :
     (∀ᵐ y ∂μ.restrict (A.tangentHom.sectionChartData.overlap i i'), P y) ↔
       ∀ᵐ y ∂μ.restrict (A.overlap i i'), P y := by
   rw [sectionChartData_overlap_tangentHom]
 
-/-- The chart images of the section chart data of `V`-valued one-forms have finite measure, for
-the indices of `A`. Instance search does not identify `Fin A.n` with `Fin A.tangentHom.n`, so this
-is a separate instance. -/
+/-- The chart images of the section chart data of {lean}`V`-valued one-forms have finite measure,
+for the indices of {lean}`A`. Instance search does not identify {lean}`Fin A.n` with
+{lean}`Fin A.tangentHom.n`, so this is a separate instance. -/
 instance isFiniteMeasure_restrict_sectionChartData_image_tangentHom [MeasurableSpace E]
     (μ : Measure E) [IsFiniteMeasureOnCompacts μ] (i : Fin A.n) :
     IsFiniteMeasure (μ.restrict (A.tangentHom.sectionChartData.image i : Set E)) := by
@@ -307,8 +323,9 @@ instance isFiniteMeasure_restrict_sectionChartData_image_tangentHom [MeasurableS
 omit [NormedSpace ℝ F] [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
 /-- Almost everywhere on a chart image of the section chart data of one-forms with values in a
-second bundle `V'`, read on the charts of `A`, is almost everywhere on the corresponding chart
-image of `A`. This covers the product atlas `A.prod h`, which is an instance of `A.ofBaseSet`. -/
+second bundle {lean}`V'`, read on the charts of {lean}`A`, is almost everywhere on the corresponding
+chart image of {lean}`A`. This covers the product atlas {name}`TauCeti.FiniteBundleAtlas.prod` of
+{lean}`A` and {lean}`h`, which is an instance of {lean}`A.ofBaseSet h`. -/
 theorem ae_image_tangentHom_ofBaseSet_iff [MeasurableSpace E] (μ : Measure E)
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] {V' : M → Type*}
     [TopologicalSpace (TotalSpace F' V')] [∀ x, AddCommGroup (V' x)] [∀ x, Module ℝ (V' x)]
@@ -321,8 +338,9 @@ theorem ae_image_tangentHom_ofBaseSet_iff [MeasurableSpace E] (μ : Measure E)
   rw [((A.ofBaseSet h).sectionChartData_image_tangentHom i).trans
     (congrArg SetLike.coe (image_ofBaseSet i))]
 
-/-- On the overlap of charts `i` and `i'`, the coordinate change of the chart data of `V`-valued
-one-forms is `η ↦ g ∘ η ∘ dτ`, for the coordinate change `g` of `V` and the chart transition `τ`. -/
+/-- On the overlap of charts {lean}`i` and {lean}`i'`, the coordinate change of the chart data of
+{lean}`V`-valued one-forms is $`\eta \mapsto g \circ \eta \circ d\tau`, for the coordinate change
+$`g` of {lean}`V` and the chart transition $`\tau`. -/
 theorem sectionChartData_coordChange_tangentHom_apply {i i' : Fin A.n} {y : E}
     (hy : y ∈ A.overlap i i') (η : E →L[ℝ] F) :
     A.tangentHom.sectionChartData.coordChange i i' y η =
@@ -355,7 +373,7 @@ variable [MeasurableSpace E] [BorelSpace E]
 variable (A : FiniteBundleAtlas E M F V) (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞)
   [Fact (1 ≤ p)] (k : ℕ)
 
-/-- The chart transitions of a finite bundle atlas, being `C¹` diffeomorphisms between open sets,
+/-- The chart transitions of a finite bundle atlas, being $`C^1` diffeomorphisms between open sets,
 carry null sets to null sets. -/
 theorem FiniteBundleAtlas.aeTransition_sectionChartData [IsManifold 𝓘(ℝ, E) 1 M] :
     A.sectionChartData.AETransition μ := by
@@ -369,9 +387,10 @@ theorem FiniteBundleAtlas.aeTransition_sectionChartData [IsManifold 𝓘(ℝ, E)
     exact A.transition_transition hy
 
 variable {A μ} in
-/-- **Continuous representatives of chart expressions glue.** If the chart expression of a section
-`s` in every chart `i` agrees almost everywhere on `A.image i` with a function `g i` continuous on
-`A.image i`, then the `g i` are the chart expressions of a continuous section. -/
+/-- *Continuous representatives of chart expressions glue.* If the chart expression of a section
+{lean}`s` in every chart $`i` agrees almost everywhere on {name}`TauCeti.FiniteBundleAtlas.image` of
+$`A` at $`i` with a function $`g(i)` continuous on {name}`TauCeti.FiniteBundleAtlas.image` of $`A`
+at $`i`, then the $`g(i)` are the chart expressions of a continuous section. -/
 theorem FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq [IsManifold 𝓘(ℝ, E) 1 M]
     {s : ∀ x, V x} {g : Fin A.n → E → F} (hg : ∀ i, ContinuousOn (g i) (A.image i))
     (hs : ∀ i, A.coord i s =ᵐ[μ.restrict (A.image i)] g i) :
@@ -391,19 +410,20 @@ theorem FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq [IsManifold 𝓘
 
 variable [FiniteDimensional ℝ F]
 
-/-- The Sobolev space `W^{k,p}(V)` of sections of `V` with respect to the finite bundle atlas `A`:
-the tuples of chartwise Sobolev components of sections, with the maximum of the component norms. -/
+/-- The Sobolev space $`W^{k,p}(V)` of sections of {lean}`V` with respect to the finite bundle atlas
+{lean}`A`: the tuples of chartwise Sobolev components of sections, with the maximum of the component
+norms. -/
 abbrev SobolevSection : Type u :=
   A.sectionChartData.sobolevSections μ p k
 
-/-- **Completeness.** The Sobolev space of sections of a vector bundle is a Banach space. -/
+/-- *Completeness.* The Sobolev space of sections of a vector bundle is a Banach space. -/
 instance SobolevSection.instCompleteSpace [IsManifold 𝓘(ℝ, E) 1 M] :
     CompleteSpace (SobolevSection A μ p k) :=
   SectionChartData.completeSpace_sobolevSections (A.aeTransition_sectionChartData μ)
 
 variable {A μ p k} in
-/-- **Uniqueness.** Two elements of `W^{k,p}(V)` whose chart data are the coordinates `A.coord i s`
-of the same section are equal. -/
+/-- *Uniqueness.* Two elements of $`W^{k,p}(V)` whose chart data are the coordinates
+$`\operatorname{coord}_A(i, s)` of the same section are equal. -/
 theorem SobolevSection.eq_of_ae_eq_coord {w w' : SobolevSection A μ p k} {s : ∀ x, V x}
     (hw : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s)
     (hw' : ∀ i, A.sectionChartData.chartValueL μ p k i w' =ᵐ[μ.restrict (A.image i)] A.coord i s) :
@@ -413,8 +433,8 @@ theorem SobolevSection.eq_of_ae_eq_coord {w w' : SobolevSection A μ p k} {s : �
     (fun i ↦ (hw' i).trans (A.sectionChartData_coord_ae_eq μ i s).symm)
 
 variable {A μ p k} in
-/-- Every element of `W^{k,p}(V)` consists of the chartwise components of a section, read in the
-charts of `A` as `A.coord i s`. -/
+/-- Every element of $`W^{k,p}(V)` consists of the chartwise components of a section, read in the
+charts of {lean}`A` as {name}`TauCeti.FiniteBundleAtlas.coord` of $`A` at $`i` and $`s`. -/
 theorem SobolevSection.exists_ae_eq_coord (w : SobolevSection A μ p k) :
     ∃ s : ∀ x, V x, ∀ i,
       A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s := by
@@ -446,8 +466,9 @@ theorem SobolevSection.chartValueL_smul_ae_coord (c : ℝ) {w : SobolevSection A
       (A.sectionChartData_coord_ae_eq μ i (c • s))
 
 variable {A μ p k} in
-/-- The section `s` represents `w ∈ W^{k,p}(V)`: in every chart of `A` the chart data of `w` agree
-almost everywhere with the reading `A.coord i s`. -/
+/-- The section {lean}`s` represents $`w \in W^{k,p}(V)`: in every chart of {lean}`A` the chart data
+of {lean}`w` agree almost everywhere with the reading {name}`TauCeti.FiniteBundleAtlas.coord` of
+$`A` at $`i` and $`s`. -/
 abbrev SobolevSection.Represents (w : SobolevSection A μ p k) (s : ∀ x, V x) : Prop :=
   ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s
 
@@ -464,8 +485,9 @@ theorem SobolevSection.Represents.smul (c : ℝ) {w : SobolevSection A μ p k} {
   fun i ↦ chartValueL_smul_ae_coord c (hs i)
 
 variable {A μ p k} in
-/-- Forgetting the `d` highest derivatives of `w ∈ W^{k+d,p}(V)` keeps its representatives: a
-section represents the image of `w` in `W^{k,p}(V)` exactly when it represents `w`. -/
+/-- Forgetting the {lean}`d` highest derivatives of $`w \in W^{k+d,p}(V)` keeps its representatives:
+a section represents the image of {lean}`w` in $`W^{k,p}(V)` exactly when it represents {lean}`w`.
+-/
 @[simp]
 theorem SobolevSection.represents_lowerOrdersL_iff (d : ℕ) {w : SobolevSection A μ p (k + d)}
     {s : ∀ x, V x} :
@@ -473,8 +495,8 @@ theorem SobolevSection.represents_lowerOrdersL_iff (d : ℕ) {w : SobolevSection
   forall_congr' fun i ↦ by rw [SectionChartData.chartValueL_lowerOrdersL]
 
 variable {A μ p k} in
-/-- Forgetting the highest derivative of `w ∈ W^{k+1,p}(V)` keeps its representatives: a section
-represents the image of `w` in `W^{k,p}(V)` exactly when it represents `w`. -/
+/-- Forgetting the highest derivative of $`w \in W^{k+1,p}(V)` keeps its representatives: a section
+represents the image of {lean}`w` in $`W^{k,p}(V)` exactly when it represents {lean}`w`. -/
 @[simp]
 theorem SobolevSection.represents_lowerOrderL_iff {w : SobolevSection A μ p (k + 1)}
     {s : ∀ x, V x} :
@@ -483,23 +505,23 @@ theorem SobolevSection.represents_lowerOrderL_iff {w : SobolevSection A μ p (k 
   exact represents_lowerOrdersL_iff 1
 
 variable {A μ p k} in
-/-- A representative of `w ∈ W^{k+d,p}(V)` represents its image in `W^{k,p}(V)`, which forgets the
-`d` highest derivatives. -/
+/-- A representative of $`w \in W^{k+d,p}(V)` represents its image in $`W^{k,p}(V)`, which forgets
+the {lean}`d` highest derivatives. -/
 theorem SobolevSection.Represents.lowerOrdersL (d : ℕ) {w : SobolevSection A μ p (k + d)}
     {s : ∀ x, V x} (hs : w.Represents s) :
     Represents (A.sectionChartData.lowerOrdersL μ p k d w) s :=
   (represents_lowerOrdersL_iff d).2 hs
 
 variable {A μ p k} in
-/-- A representative of `w ∈ W^{k+1,p}(V)` represents its image in `W^{k,p}(V)`, which forgets the
-highest derivative. -/
+/-- A representative of $`w \in W^{k+1,p}(V)` represents its image in $`W^{k,p}(V)`, which forgets
+the highest derivative. -/
 theorem SobolevSection.Represents.lowerOrderL {w : SobolevSection A μ p (k + 1)} {s : ∀ x, V x}
     (hs : w.Represents s) : Represents (A.sectionChartData.lowerOrderL μ p k w) s :=
   represents_lowerOrderL_iff.2 hs
 
 variable {A μ p} in
-/-- A section representing an element of `W^{j',p}(V)` represents an element of `W^{j,p}(V)` for
-every `j ≤ j'`: forget the highest derivatives. -/
+/-- A section representing an element of $`W^{j',p}(V)` represents an element of $`W^{j,p}(V)` for
+every $`j \le j'`: forget the highest derivatives. -/
 theorem SobolevSection.exists_represents_of_le {j j' : ℕ} (hj : j ≤ j') {s : ∀ x, V x}
     (h : ∃ w : SobolevSection A μ p j', w.Represents s) :
     ∃ w : SobolevSection A μ p j, w.Represents s := by
@@ -508,19 +530,19 @@ theorem SobolevSection.exists_represents_of_le {j j' : ℕ} (hj : j ≤ j') {s :
   exact ⟨A.sectionChartData.lowerOrdersL μ p j e w, hw.lowerOrdersL e⟩
 
 variable {A μ p k} in
-/-- A chosen section representing `w ∈ W^{k,p}(V)`. -/
+/-- A chosen section representing $`w \in W^{k,p}(V)`. -/
 def SobolevSection.representative (w : SobolevSection A μ p k) : ∀ x, V x :=
   (exists_ae_eq_coord w).choose
 
 variable {A μ p k} in
-/-- The chosen representative of `w` represents `w`. -/
+/-- The chosen representative of {lean}`w` represents {lean}`w`. -/
 theorem SobolevSection.represents_representative (w : SobolevSection A μ p k) :
     w.Represents w.representative :=
   (exists_ae_eq_coord w).choose_spec
 
 variable {A μ p} in
-/-- **`Lᵖ` sections.** A section `t` represents an element of `W^{0,p}(V) = Lᵖ(V)` exactly when, in
-every chart, the coordinates of its reading lie in `Lᵖ` of the chart image. -/
+/-- *$`L^p` sections.* A section {lean}`t` represents an element of $`W^{0,p}(V) = L^p(V)` exactly
+when, in every chart, the coordinates of its reading lie in $`L^p` of the chart image. -/
 theorem SobolevSection.exists_represents_iff_forall_memLp_repr_coord {t : ∀ x, V x} :
     (∃ w : SobolevSection A μ p 0, w.Represents t) ↔
       ∀ (j : Fin A.n) (m : Fin (Module.finrank ℝ F)),

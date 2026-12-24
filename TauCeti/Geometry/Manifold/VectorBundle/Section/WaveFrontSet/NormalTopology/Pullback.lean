@@ -7,59 +7,68 @@ module
 
 public import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.SmoothMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the pullback of scalar distributions in the normal topology
 
-Let `f : X → Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
-inner product spaces, and let `Γ` be a cone of nonzero covectors of `Y`, closed in the complement
-of the zero section, which does not meet the normal set of `f`: no `η ∈ Γ` at a point `f x` has
-`η ∘ D f(x) = 0`. Every scalar distribution `T` with wave front set in `Γ` then has a pullback
-`f^* T` (`TauCeti.BundleDistribution.pullback`), whose wave front set lies in the fixed cone
+Let $`f : X \to Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
+inner product spaces, and let $`\Gamma` be a cone of nonzero covectors of $`Y`, closed in the
+complement of the zero section, which does not meet the normal set of $`f`: no $`\eta \in \Gamma` at
+a point $`f(x)` has $`\eta \circ D f(x) = 0`. Every scalar distribution $`T` with wave front set in
+$`\Gamma` then has a pullback $`f^* T` ({name}`TauCeti.BundleDistribution.pullback`), whose wave
+front set lies in the fixed cone
 
-`f^* Γ = {(x, η ∘ D f(x)) | (f x, η) ∈ Γ}` (`ContMDiffMap.covectorPullback`, from
-`TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Pullback`).
+$`f^* \Gamma = \{(x, \eta \circ D f(x)) \mid (f(x), \eta) \in \Gamma\}`
+({name}`ContMDiffMap.covectorPullback`, from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Pullback`).
 
 This file proves that the pullback is continuous for the normal topologies of Hörmander's spaces
-on the manifolds (`TauCeti.BundleDistribution.ScalarWaveFrontSpace.pullbackCLM`):
+on the manifolds ({forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.pullbackCLM`):
 
-`f^* : 𝓓'_Γ(Y) →L[ℝ] 𝓓'_{f^* Γ}(X)`.
+$`f^*`, a continuous $`\mathbb{R}`-linear map from $`\mathcal{D}'_{\Gamma}(Y)` to
+$`\mathcal{D}'_{f^* \Gamma}(X)`.
 
-This is the manifold version of the continuity of the pullback in the normal topology (Brouder,
-Dang and Hélein, Theorem 6.3; `TauCeti.WaveFrontSpace.pullbackCLM` on open subsets of Euclidean
+This is the manifold version of the continuity of the pullback in the normal topology (Brouder, Dang
+and Hélein, Theorem 6.3; {name}`TauCeti.WaveFrontSpace.pullbackCLM` on open subsets of Euclidean
 spaces), and the continuous form of Hörmander's Theorem 8.2.4 on a manifold.
 
 ## The argument
 
-Continuity into `𝓓'_{f^* Γ}(X)` is checked near each point `z` of each preferred chart target
-`c_α(dom c_α)`
-(`TauCeti.BundleTest.ChartWaveFrontSpace.continuous_of_forall_exists_restrictCLM`).
-Let `x = c_α⁻¹ z` and `β = f x`. On a neighbourhood `B` of `z`, the reading of `f^* T` at `α` is
-the Euclidean pullback `g^* T_β` of the reading of `T` at `β` along the coordinate expression
-`g = c_β ∘ f ∘ c_α⁻¹`, up to the constant ratio of the Haar measures in which the preferred
-frames of the density lines read densities
-(`TauCeti.BundleDistribution.exists_restrictCLM_chartReading_pullback`). Indeed, near `z` the
-reading at `α` is the pullback along the chart transition `σ = c_x ∘ c_α⁻¹` of the reading at
-`x`, which near `c_x x` is the pullback `κ_x^* T_β` along `κ_x = c_β ∘ f ∘ c_x⁻¹`, and
-`σ^* κ_x^* = (κ_x ∘ σ)^* = g^*` on `B`. The map `T ↦ g^* T_β` is the composite of the reading at
-`β`, continuous by definition of the normal topology, and the Euclidean pullback along `g`,
-continuous from `𝓓'_{Γ_β}` (`TauCeti.WaveFrontSpace.pullbackCLM`). The Euclidean pullback needs
-the reading `Γ_β` of `Γ` to be a closed cone of nonzero vectors
-(`TauCeti.BundleDistribution.isOpen_diff_chartCone`) avoiding the normal set of `g`, which is the
-hypothesis on `f` read in charts, and it lands in the reading of `f^* Γ` by the chain rule
-(`TauCeti.BundleDistribution.covectorPullback_chartCone_subset_chartCone_covectorPullback`).
+Continuity into $`\mathcal{D}'_{f^* \Gamma}(X)` is checked near each point $`z` of each preferred
+chart target $`c_{\alpha}(\operatorname{dom}(c_{\alpha}))`
+({name}`TauCeti.BundleTest.ChartWaveFrontSpace.continuous_of_forall_exists_restrictCLM`). Let
+$`x = c_{\alpha}^{-1} z` and $`\beta = f x`. On a neighbourhood $`B` of $`z`, the reading of
+$`f^* T` at $`\alpha` is the Euclidean pullback $`g^* T_{\beta}` of the reading of $`T` at $`\beta`
+along the coordinate expression $`g = c_{\beta} \circ f \circ c_{\alpha}^{-1}`, up to the constant
+ratio of the Haar measures in which the preferred frames of the density lines read densities
+({name}`TauCeti.BundleDistribution.exists_restrictCLM_chartReading_pullback`). Indeed, near $`z` the
+reading at $`\alpha` is the pullback along the chart transition
+$`\sigma = c_x \circ c_{\alpha}^{-1}` of the reading at $`x`, which near $`c_x x` is the pullback
+$`\kappa_x^* T_{\beta}` along $`\kappa_x = c_{\beta} \circ f \circ c_x^{-1}`, and
+$`\sigma^* \kappa_x^* = (\kappa_x \circ \sigma)^* = g^*` on $`B`. The map $`T \mapsto g^* T_{\beta}`
+is the composite of the reading at $`\beta`, continuous by definition of the normal topology, and
+the Euclidean pullback along $`g`, continuous from $`\mathcal{D}'_{\Gamma_{\beta}}`
+({name}`TauCeti.WaveFrontSpace.pullbackCLM`). The Euclidean pullback needs the reading
+$`\Gamma_{\beta}` of $`\Gamma` to be a closed cone of nonzero vectors
+({name}`TauCeti.BundleDistribution.isOpen_diff_chartCone`) avoiding the normal set of $`g`, which is
+the hypothesis on $`f` read in charts, and it lands in the reading of $`f^* \Gamma` by the chain
+rule
+({name}`TauCeti.BundleDistribution.covectorPullback_chartCone_subset_chartCone_covectorPullback`).
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.ScalarWaveFrontSpace.pullbackCLM`: the pullback
-  `𝓓'_Γ(Y) →L[ℝ] 𝓓'_{f^* Γ}(X)`, with
-  `TauCeti.BundleDistribution.ScalarWaveFrontSpace.toFunctional_pullbackCLM`.
+* {forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.pullbackCLM`: the pullback a continuous
+  $`\mathbb{R}`-linear map from $`\mathcal{D}'_{\Gamma}(Y)` to $`\mathcal{D}'_{f^* \Gamma}(X)`, with
+  {forward}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.toFunctional_pullbackCLM`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4 (the pullback, its wave front set and its sequential continuity
-  on `𝓓'_Γ`) and §8.2 after it (the pullback on a manifold).
+  on $`\mathcal{D}'_{\Gamma}`) and §8.2 after it (the pullback on a manifold).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
   (2016), arXiv:1409.7662v2, Theorem 6.3 (continuity of the pullback in the normal topology).
@@ -90,7 +99,8 @@ variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
   (hN : ∀ p ∈ Γ, ∀ x, f x = p.proj → p.snd ∘L mfderiv I J f x ≠ 0)
 
 include hN in
-/-- The pullback of the elements of `𝓓'_Γ(Y)`, as a linear map into `𝓓'_{f^* Γ}(X)`. -/
+/-- The pullback of the elements of $`\mathcal{D}'_{\Gamma}(Y)`, as a linear map into
+$`\mathcal{D}'_{f^* \Gamma}(X)`. -/
 private def pullbackₗ :
     ScalarWaveFrontSpace Γ →ₗ[ℝ] ScalarWaveFrontSpace (f.covectorPullback Γ) where
   toFun u := BundleTest.ChartWaveFrontSpace.mk
@@ -106,10 +116,11 @@ private def pullbackₗ :
     exact pullback_smul a _)
 
 include hΓ hcone hΓ0 hN in
-/-- **Continuity of the pullback in the normal topology.** Let `Γ` be a cone of nonzero covectors
-of `Y`, closed in the complement of the zero section, which does not meet the normal set of `f`.
-Then the pullback `f^* T` (`TauCeti.BundleDistribution.pullback`) is a continuous linear map from
-`𝓓'_Γ(Y)` to `𝓓'_{f^* Γ}(X)`, for the normal topologies. -/
+/-- *Continuity of the pullback in the normal topology.* Let {lean}`Γ` be a cone of nonzero
+covectors of {lean}`Y`, closed in the complement of the zero section, which does not meet the normal
+set of {lean}`f`. Then the pullback $`f^* T` ({name}`TauCeti.BundleDistribution.pullback`) is a
+continuous linear map from $`\mathcal{D}'_{\Gamma}(Y)` to $`\mathcal{D}'_{f^* \Gamma}(X)`, for the
+normal topologies. -/
 def pullbackCLM : ScalarWaveFrontSpace Γ →L[ℝ] ScalarWaveFrontSpace (f.covectorPullback Γ) :=
   ⟨pullbackₗ hN, BundleTest.ChartWaveFrontSpace.continuous_of_forall_exists_restrictCLM
     fun α z hz ↦ by

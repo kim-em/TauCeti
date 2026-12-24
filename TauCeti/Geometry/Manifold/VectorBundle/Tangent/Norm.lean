@@ -7,25 +7,28 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import TauCeti.Topology.VectorBundle.FiberNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible continuous tangent norms
 
-A family of norms `ν x` on the tangent spaces of a `C¹` manifold `M` modelled on a real normed
-space `E` is a family of *compatible continuous tangent norms*
-(`TauCeti.IsContinuousTangentNorm I M ν`) when it is a continuous fibre norm on the tangent
-bundle (`TauCeti.IsContinuousFiberNorm`): each `ν x` is comparable with the norm of `E` in the
-tangent trivialization at `x`, and the norms read in a tangent trivialization vary continuously,
-uniformly on the unit ball of `E`. The model space may be an infinite-dimensional Banach space,
-and no smoothness of `ν` is required. The API of `TauCeti.IsContinuousFiberNorm` (independence of
-the trivialization, local and compact comparison with the model norm, continuity of the
-evaluation on the tangent bundle) applies.
+A family of norms $`\nu x` on the tangent spaces of a $`C^1` manifold $`M` modelled on a real normed
+space $`E` is a family of _compatible continuous tangent norms_
+({forward}`TauCeti.IsContinuousTangentNorm`, applied to the model $`I`, to $`M` and to $`\nu`) when
+it is a continuous fibre norm on the tangent bundle ({name}`TauCeti.IsContinuousFiberNorm`): each
+$`\nu x` is comparable with the norm of $`E` in the tangent trivialization at $`x`, and the norms
+read in a tangent trivialization vary continuously, uniformly on the unit ball of $`E`. The model
+space may be an infinite-dimensional Banach space, and no smoothness of $`\nu` is required. The API
+of {name}`TauCeti.IsContinuousFiberNorm` (independence of the trivialization, local and compact
+comparison with the model norm, continuity of the evaluation on the tangent bundle) applies.
 
 ## Main results
 
-* `TauCeti.isContinuousTangentNorm_modelSpace`: the norm of `E`, on `E` viewed as a manifold
-  modelled on itself.
-* `TauCeti.isContinuousTangentNorm_norm`: the norms of a continuous Riemannian metric.
+* {forward}`TauCeti.isContinuousTangentNorm_modelSpace`: the norm of $`E`, on $`E` viewed as a
+  manifold modelled on itself.
+* {forward}`TauCeti.isContinuousTangentNorm_norm`: the norms of a continuous Riemannian metric.
 -/
 
 @[expose] public section
@@ -39,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- A family of *compatible continuous tangent norms* on a `C¹` manifold: norms on the tangent
+/-- A family of _compatible continuous tangent norms_ on a $`C^1` manifold: norms on the tangent
 spaces forming a continuous fibre norm on the tangent bundle. -/
 abbrev IsContinuousTangentNorm (ν : ∀ x : M, Seminorm ℝ (TangentSpace I x)) : Prop :=
   IsContinuousFiberNorm E (TangentSpace I : M → Type _) ν
@@ -65,7 +68,7 @@ theorem isContinuousTangentNorm_modelSpace :
     rw [sub_self, abs_zero]
     positivity
 
-/-- The norms of a continuous Riemannian metric on a `C¹` manifold are compatible continuous
+/-- The norms of a continuous Riemannian metric on a $`C^1` manifold are compatible continuous
 tangent norms. -/
 theorem isContinuousTangentNorm_norm [RiemannianBundle fun x : M ↦ TangentSpace I x]
     [IsContinuousRiemannianBundle E fun x : M ↦ TangentSpace I x] :

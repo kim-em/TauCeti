@@ -8,31 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Manifold
 
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero manifolds of smooth sections
 
-Over `ℝ` or `ℂ`, a smooth section along a map from a Banach manifold has a smooth zero manifold
-whenever its intrinsic linearization is surjective with complemented kernel at its zeros and these
-kernels are all isomorphic to a fixed model space. The kernels may be infinite-dimensional, as
-for the universal sections of parametric transversality. When the linearization is Fredholm of
-constant index `n`, the model is `Fin n → 𝕜`.
-This file derives the fiber-coordinate hypotheses of the section-zero atlas from smoothness into
-the total space. The inclusion of the zero manifold into the parameter space is a smooth
-immersion, with tangent image equal to the kernel of the intrinsic linearization.
+Over $`\mathbb{R}` or $`\mathbb{C}`, a smooth section along a map from a Banach manifold has a
+smooth zero manifold whenever its intrinsic linearization is surjective with complemented kernel at
+its zeros and these kernels are all isomorphic to a fixed model space. The kernels may be
+infinite-dimensional, as for the universal sections of parametric transversality. When the
+linearization is Fredholm of constant index $`n`, the model is {forward_lean}`Fin n → 𝕜`. This file
+derives the fiber-coordinate hypotheses of the section-zero atlas from smoothness into the total
+space. The inclusion of the zero manifold into the parameter space is a smooth immersion, with
+tangent image equal to the kernel of the intrinsic linearization.
 
-Smoothness is needed only at zeros, not everywhere. Surjectivity, complemented kernels,
-Fredholmness and the index are stated intrinsically, so callers need not choose a trivialization
-or supply derivatives of coordinate expressions. The source is a boundaryless manifold modelled
-on a Banach space. As usual, `IsManifold` asserts smooth compatibility of charts, without imposing
-second countability.
+Smoothness is needed only at zeros, not everywhere. Surjectivity, complemented kernels, Fredholmness
+and the index are stated intrinsically, so callers need not choose a trivialization or supply
+derivatives of coordinate expressions. The source is a boundaryless manifold modelled on a Banach
+space. As usual, {name}`IsManifold` asserts smooth compatibility of charts, without imposing second
+countability.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.3, for regular zeros of Fredholm sections.
 
-The construction consumes `sectionZeroChartedSpace` and `isManifold_sectionZero`.
+The construction consumes {name (full := TauCeti.sectionZeroChartedSpace)}`sectionZeroChartedSpace`
+and {name (full := TauCeti.isManifold_sectionZero)}`isManifold_sectionZero`.
 -/
 
 public section
@@ -58,12 +62,14 @@ variable {𝕜 X M B F : Type*} {E : B → Type*}
 
 /-- Regular zeros of a smooth section along a map from a Banach manifold, at which the intrinsic
 linearization is surjective with complemented kernel, form a smooth manifold modelled on any space
-`Y` isomorphic to all these kernels. The kernels may be infinite-dimensional. The inclusion into
-the parameter space is a smooth immersion with complement `F`, and tangent image the intrinsic
-linearization's kernel. Only smoothness at zeros is required, at a nonzero differentiability order.
+{lean}`Y` isomorphic to all these kernels. The kernels may be infinite-dimensional. The inclusion
+into the parameter space is a smooth immersion with complement {lean}`F`, and tangent image the
+intrinsic linearization's kernel. Only smoothness at zeros is required, at a nonzero
+differentiability order.
 
 The charted-space structure is supplied as a witness, so it can be installed locally with
-`letI`. No chartwise derivative or smoothness hypotheses need to be supplied by the caller. -/
+{tactic}`letI`. No chartwise derivative or smoothness hypotheses need to be supplied by the caller.
+-/
 theorem exists_isManifold_sectionZero_of_contMDiff_of_closedComplemented {Y : Type*}
     [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] (hm : m ≠ 0)
     : letI := ContMDiffVectorBundle.of_le (F := F) (E := E) (IB := I)
@@ -171,12 +177,13 @@ theorem exists_isManifold_sectionZero_of_contMDiff_of_closedComplemented {Y : Ty
   exact (hasMFDerivAt_coe_sectionZero hf hS hK K hb he z).mfderiv.symm ▸ hrange
 
 /-- Regular zeros of a smooth Fredholm section along a map from a Banach manifold form a smooth
-manifold of dimension the intrinsic Fredholm index. Its inclusion into the parameter space is
-a smooth immersion with complement `F`, and tangent image the intrinsic linearization's kernel.
+manifold of dimension the intrinsic Fredholm index. Its inclusion into the parameter space is a
+smooth immersion with complement {lean}`F`, and tangent image the intrinsic linearization's kernel.
 Only smoothness at zeros is required, at a nonzero differentiability order.
 
 The charted-space structure is supplied as a witness, so it can be installed locally with
-`letI`. No chartwise derivative or smoothness hypotheses need to be supplied by the caller. -/
+{tactic}`letI`. No chartwise derivative or smoothness hypotheses need to be supplied by the caller.
+-/
 theorem exists_isManifold_sectionZero_of_contMDiff {n : ℕ} (hm : m ≠ 0)
     : letI := ContMDiffVectorBundle.of_le (F := F) (E := E) (IB := I)
         (ENat.one_le_iff_ne_zero_withTop.mpr hm)

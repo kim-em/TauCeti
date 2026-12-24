@@ -10,38 +10,43 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Complex
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Complex
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Chart.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex-linear Cauchy–Riemann operators on Sobolev spaces
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, with a finite bundle atlas `A`. Multiplication by `i` in the
-fibres of `V` is a complex structure on the Sobolev space `TauCeti.SobolevSection A μ p k` of
-sections of `V` (`TauCeti.SobolevSection.almostComplexStructure`) and on the Sobolev space
-`TauCeti.zeroOneSobolevSections A μ p k` of `(0,1)`-forms with values in `V`
-(`TauCeti.zeroOneSobolevSections.almostComplexStructure`).
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, with a finite bundle atlas $`A`. Multiplication by $`i` in the
+fibres of $`V` is a complex structure on the Sobolev space $`W^{k,p}_{\mu}(V)` of
+sections of $`V` ({name}`TauCeti.SobolevSection.almostComplexStructure`) and on the Sobolev space
+$`W^{k,p}_{\mu}(\Lambda^{0,1} \otimes V)` ({name}`TauCeti.zeroOneSobolevSections`) of
+$`(0,1)`-forms with values in $`V` ({name}`TauCeti.zeroOneSobolevSections.almostComplexStructure`).
 
-A smooth real Cauchy–Riemann operator `D` on `V` is complex linear
-(`TauCeti.IsComplexLinearOperator`) when it commutes with multiplication by `i`. Then its
+A smooth real Cauchy–Riemann operator $`D` on $`V` is complex linear
+({name}`TauCeti.IsComplexLinearOperator`) when it commutes with multiplication by $`i`. Then its
 zeroth-order term in every chart is complex linear
-(`TauCeti.FiniteBundleAtlas.chartZeroOrder_I_smul`), and so is the complex antilinear part of a
-weak derivative composed with multiplication by `i`. By the chart formula of the realization
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`), the realization
-`W^{1,p}(Σ, V) → L^p(Σ, Λ^{0,1} ⊗ V)` of `D` intertwines the two complex structures
-(`TauCeti.IsRealCauchyRiemannOperator.isComplexLinearMap_sobolevL`). Its determinant line therefore
-carries the complex orientation `TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine`. For finite
-`p`, the realizations of any two smooth real Cauchy–Riemann operators on `V` differ by a compact
-operator (`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_sobolevL_sub`), so given a
-complex-linear reference, an orientation can be transported from it.
+({name}`TauCeti.FiniteBundleAtlas.chartZeroOrder_I_smul`), and so is the complex antilinear part of
+a weak derivative composed with multiplication by $`i`. By the chart formula of the realization
+({name}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`), the realization
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)` of $`D` intertwines the two complex
+structures ({forward}`TauCeti.IsRealCauchyRiemannOperator.isComplexLinearMap_sobolevL`). Its
+determinant line therefore carries the complex orientation
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.DetLine")}`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine`.
+For finite $`p`, the realizations of any two smooth real Cauchy–Riemann operators on $`V` differ by
+a compact operator
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Fredholm")}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_sobolevL_sub`),
+so given a complex-linear reference, an orientation can be transported from it.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.isComplexLinearMap_sobolevL`: the realization of a
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isComplexLinearMap_sobolevL`: the realization of a
   complex-linear real Cauchy–Riemann operator is complex linear.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 (real Cauchy–Riemann operators) and Section A.2 (the complex orientation of the
   determinant line of a complex-linear Fredholm operator).
 -/
@@ -82,10 +87,10 @@ variable [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)]
   (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
 
 include hD in
-/-- **The realization of a complex-linear operator is complex linear.** If a smooth real
-Cauchy–Riemann operator `D` commutes with multiplication by `i`, its realization
-`W^{1,p}(Σ, V) → L^p(Σ, Λ^{0,1} ⊗ V)` intertwines multiplication by `i` on Sobolev sections and
-on Sobolev `(0,1)`-forms. -/
+/-- *The realization of a complex-linear operator is complex linear.* If a smooth real
+Cauchy–Riemann operator {lean}`D` commutes with multiplication by $`i`, its realization
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)` intertwines multiplication by $`i` on
+Sobolev sections and on Sobolev $`(0,1)`-forms. -/
 theorem isComplexLinearMap_sobolevL (hDc : IsComplexLinearOperator F D) :
     IsComplexLinearMap (SobolevSection.almostComplexStructure A μ p 1)
       (zeroOneSobolevSections.almostComplexStructure A μ p 0)

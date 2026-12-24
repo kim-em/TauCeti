@@ -7,49 +7,58 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Cauchy–Riemann operators with rough zeroth-order terms
 
-Let `M` be a closed complex curve and `V → M` a complex vector bundle with a finite bundle atlas
-`A`. A real Cauchy–Riemann operator of class `W^{0,p}` is `D = D₀ + α`, where `D₀` is a smooth real
-Cauchy–Riemann operator and `α` is a zeroth-order term of class `L^p`, `p > 2`, with values in
-`(0,1)`-forms (McDuff–Salamon, Definition C.1.5). This file realizes such operators as bounded
-operators `W^{1,q}(Σ, V) → L^q(Σ, Λ^{0,1} ⊗ V)` for every finite `1 ≤ q ≤ p`, the exponents
-`ℓ = k = 1` used in McDuff–Salamon Theorem C.1.10, and shows that `D - D₀` is compact
-(McDuff–Salamon Lemma C.2.2 at `ℓ = k = 1`).
+Let $`M` be a closed complex curve and $`V \to M` a complex vector bundle with a finite bundle atlas
+$`A`. A real Cauchy–Riemann operator of class $`W^{0,p}` is $`D = D_0 + \alpha`, where $`D_0` is a
+smooth real Cauchy–Riemann operator and $`\alpha` is a zeroth-order term of class $`L^p`, $`p > 2`,
+with values in $`(0,1)`-forms (McDuff–Salamon, Definition C.1.5). This file realizes such operators
+as bounded operators $`W^{1,q}(\Sigma, V) \to L^q(\Sigma, \Lambda^{0,1} \otimes V)` for every finite
+$`1 \le q \le p`, the exponents $`\mathcal{l} = k = 1` used in McDuff–Salamon Theorem C.1.10, and
+shows that $`D - D_0` is compact (McDuff–Salamon Lemma C.2.2 at $`\mathcal{l} = k = 1`).
 
-The coefficient `α` is an order-zero Sobolev section of the real hom bundle
-`x ↦ V x →L[ℝ] (T_x M →L[ℝ] V x)`, that is a `V`-valued one-form with coefficients in `End_ℝ V`,
-on the charts of `A`, whose atlas is `A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet`.
-Multiplication by `α` is `TauCeti.SobolevSection.homMulL`, which lands in the `L^q` one-forms
-`TauCeti.SobolevSection A.tangentHom μ q 0`; its `(0,1)`-part is taken with
-`TauCeti.zeroOnePartSobolevL`, which does not change `α ξ` when `α` takes values in
-`(0,1)`-forms (`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae_of_zeroOne`).
+The coefficient $`\alpha` is an order-zero Sobolev section of the real hom bundle $`x \mapsto` the
+continuous $`\mathbb{R}`-linear maps from $`V(x)` to the continuous $`\mathbb{R}`-linear maps from
+$`T_x M` to $`V(x)`, that is a $`V`-valued one-form with coefficients in
+$`\operatorname{End}_{\mathbb{R}} V`, on the charts of $`A`, whose atlas is the real hom atlas of
+$`A` built over its tangent hom atlas (with $`\mathbb{k} = \mathbb{R}`). Multiplication by $`\alpha`
+is {name}`TauCeti.SobolevSection.homMulL`, which lands in the $`L^q` one-forms, the order-zero
+$`L^q` Sobolev sections over the tangent hom atlas of $`A`; its $`(0,1)`-part is taken with
+{name}`TauCeti.zeroOnePartSobolevL`, which does not change $`\alpha \xi` when $`\alpha` takes values
+in $`(0,1)`-forms
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae_of_zeroOne`).
 
 ## Main definitions
 
-* `TauCeti.IsRealCauchyRiemannOperator.perturbationL`: for a fixed `L^p` coefficient `α`, the
-  bounded operator `ξ ↦ (α ξ)^{0,1}` from `W^{1,q}` sections to `L^q` `(0,1)`-forms.
-* `TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`: the realization of `D₀ + α` as a
-  bounded operator `W^{1,q}(Σ, V) → L^q(Σ, Λ^{0,1} ⊗ V)`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.perturbationL`: for a fixed $`L^p` coefficient
+  $`\alpha`, the bounded operator $`\xi \mapsto (\alpha \xi)^{0,1}` from $`W^{1,q}` sections to
+  $`L^q` $`(0,1)`-forms.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL`: the realization of
+  $`D_0 + \alpha` as a bounded operator
+  $`W^{1,q}(\Sigma, V) \to L^q(\Sigma, \Lambda^{0,1} \otimes V)`.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbationL`: for a fixed coefficient,
-  the perturbation is compact.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_perturbationL_le`: the perturbation is
-  bounded by a constant multiple of the `L^p` norm of its coefficient.
-* `TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevL_sub`: the realizations
-  of `D₀ + α` and of `D₀` differ by a compact operator.
-* `TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae`: in chart `i`, the
-  realization is `∂bar uᵢ + Zᵢ uᵢ + (αᵢ uᵢ)^{0,1}`.
-* `TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae_of_zeroOne`: in chart `i`,
-  the realization is `∂bar uᵢ + Zᵢ uᵢ + αᵢ uᵢ` for a coefficient with values in `(0,1)`-forms.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbationL`: for a fixed
+  coefficient, the perturbation is compact.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_forall_norm_perturbationL_le`: the
+  perturbation is bounded by a constant multiple of the $`L^p` norm of its coefficient.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevL_sub`: the
+  realizations of $`D_0 + \alpha` and of $`D_0` differ by a compact operator.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae`: in chart $`i`,
+  the realization is $`\partial\operatorname{bar}(u_i) + Z_i(u_i) + (\alpha_i(u_i))^{0,1}`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae_of_zeroOne`: in
+  chart $`i`, the realization is $`\partial\operatorname{bar}(u_i) + Z_i(u_i) + \alpha_i(u_i)` for a
+  coefficient with values in $`(0,1)`-forms.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Definition C.1.5, Theorem C.1.10 and Lemma C.2.2.
 -/
 
@@ -91,18 +100,21 @@ omit [Fact (1 ≤ (p : ℝ≥0∞))] in
 private theorem finrank_lt (hp : 2 < p) : (finrank ℝ ℂ : ℝ≥0) < p := by
   rwa [Complex.finrank_real_complex, Nat.cast_ofNat]
 
-/-- Multiplication by an `L^p` section of the real hom bundle from `V` to the `V`-valued one-forms,
-from `W^{1,q}` sections of `V` to `L^q` one-forms. -/
+/-- Multiplication by an $`L^p` section of the real hom bundle from {lean}`V` to the
+{lean}`V`-valued one-forms, from $`W^{1,q}` sections of {lean}`V` to $`L^q` one-forms. -/
 private def homMulTangentL (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0) :
     SobolevSection A μ q 1 →L[ℝ] SobolevSection A.tangentHom μ q 0 :=
   SobolevSection.homMulL A A.tangentHom.closure_dom_subset_baseSet μ (finrank_lt hp) hqp α
 
-/-- **The rough zeroth-order term.** For `p > 2`, `1 ≤ q ≤ p` and an `L^p` section `α` of the real
-hom bundle `x ↦ V x →L[ℝ] (T_x M →L[ℝ] V x)`, the bounded operator sending a `W^{1,q}` section `ξ`
-of `V` to the `(0,1)`-part of the one-form `α ξ`, an `L^q` `(0,1)`-form
-(`TauCeti.IsRealCauchyRiemannOperator.perturbationL_apply`). In chart `i` it is the complex
-antilinear part of `αᵢ uᵢ` (`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbationL_ae`). -/
+/-- *The rough zeroth-order term.* For $`p > 2`, $`1 \le q \le p` and an $`L^p` section {lean}`α` of
+the real hom bundle
+$`x \mapsto \mathcal{L}_{\mathbb{R}}(V_x, \mathcal{L}_{\mathbb{R}}(T_x M, V_x))`, the bounded
+operator sending a $`W^{1,q}` section $`\xi` of {lean}`V` to the $`(0,1)`-part of the one-form
+$`\alpha \xi`, an $`L^q` $`(0,1)`-form
+({forward}`TauCeti.IsRealCauchyRiemannOperator.perturbationL_apply`). In chart $`i` it
+is the complex antilinear part of $`\alpha_i u_i`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbationL_ae`). -/
 def perturbationL (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0) :
     SobolevSection A μ q 1 →L[ℝ] zeroOneSobolevSections A μ q 0 :=
@@ -117,9 +129,9 @@ theorem perturbationL_apply (hp : 2 < p) (hqp : q ≤ p)
         α ξ) :=
   (rfl)
 
-/-- **The rough zeroth-order term depends boundedly on its coefficient.** There is one constant
-`C` such that `‖ξ ↦ (α ξ)^{0,1}‖ ≤ C ‖α‖` for every `L^p` coefficient `α`, as an operator from
-`W^{1,q}` sections to `L^q` `(0,1)`-forms. -/
+/-- *The rough zeroth-order term depends boundedly on its coefficient.* There is one constant $`C`
+such that $`\|\xi \mapsto (\alpha \xi)^{0,1}\| \le C \|\alpha\|` for every $`L^p` coefficient
+$`\alpha`, as an operator from $`W^{1,q}` sections to $`L^q` $`(0,1)`-forms. -/
 theorem exists_forall_norm_perturbationL_le (hp : 2 < p) (hqp : q ≤ p) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0,
@@ -135,17 +147,18 @@ theorem exists_forall_norm_perturbationL_le (hp : 2 < p) (hqp : q ≤ p) :
     _ ≤ ‖zeroOnePartSobolevL A μ q 0‖ * (C * ‖α‖) := by gcongr
     _ = ‖zeroOnePartSobolevL A μ q 0‖ * C * ‖α‖ := by ring
 
-/-- **Compact perturbation** (McDuff–Salamon, Lemma C.2.2, at `ℓ = k = 1`). For a fixed `L^p`
-coefficient with `p > 2`, the rough zeroth-order term is compact from `W^{1,q}` to `L^q`, for every
-finite `1 ≤ q ≤ p`. -/
+/-- *Compact perturbation* (McDuff–Salamon, Lemma C.2.2, at $`\mathcal{l} = k = 1`). For a fixed
+$`L^p` coefficient with $`p > 2`, the rough zeroth-order term is compact from $`W^{1,q}` to $`L^q`,
+for every finite $`1 \le q \le p`. -/
 theorem isCompactOperator_perturbationL (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0) :
     IsCompactOperator (perturbationL A μ hp hqp α) :=
   (SobolevSection.isCompactOperator_homMulL A A.tangentHom.closure_dom_subset_baseSet μ
     (finrank_lt hp) hqp α).continuous_comp (zeroOnePartSobolevL A μ q 0).continuous
 
-/-- In chart `i`, the rough zeroth-order term is the complex antilinear part of the pointwise
-application of the chart data `αᵢ` of the coefficient to the chart data `uᵢ` of the section. -/
+/-- In chart {lean}`i`, the rough zeroth-order term is the complex antilinear part of the pointwise
+application of the chart data $`\alpha_i` of the coefficient to the chart data $`u_i` of the
+section. -/
 theorem chartValueL_perturbationL_ae (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0)
     (ξ : SobolevSection A μ q 1) (i : Fin A.n) :
@@ -165,12 +178,13 @@ theorem chartValueL_perturbationL_ae (hp : 2 < p) (hqp : q ≤ p)
   exact congrArg complexAntilinearPartL hy₂
 
 include hD in
-/-- **The realization of `D₀ + α`.** For a smooth real Cauchy–Riemann operator `D₀`, `p > 2`,
-`1 ≤ q ≤ p` and an `L^p` zeroth-order term `α`, the bounded operator
-`W^{1,q}(Σ, V) → L^q(Σ, Λ^{0,1} ⊗ V)` sending `ξ` to `D₀ ξ + (α ξ)^{0,1}`
-(`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL_apply`). For a coefficient with values in
-`(0,1)`-forms it is `D₀ + α` in every chart
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae_of_zeroOne`). -/
+/-- *The realization of $`D_0 + \alpha`.* For a smooth real Cauchy–Riemann operator $`D_0`,
+$`p > 2`, $`1 \le q \le p` and an $`L^p` zeroth-order term {lean}`α`, the bounded operator
+$`W^{1,q}(\Sigma, V) \to L^q(\Sigma, \Lambda^{0,1} \otimes V)` sending $`\xi` to
+$`D_0 \xi + (\alpha \xi)^{0,1}`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevL_apply`). For a coefficient with
+values in $`(0,1)`-forms it is $`D_0 + \alpha` in every chart
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_perturbedSobolevL_ae_of_zeroOne`). -/
 def perturbedSobolevL (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0) :
     SobolevSection A μ q 1 →L[ℝ] zeroOneSobolevSections A μ q 0 :=
@@ -187,8 +201,8 @@ theorem perturbedSobolevL_apply (hp : 2 < p) (hqp : q ≤ p)
       hD.sobolevL A hDs μ q ξ + perturbationL A μ hp hqp α ξ :=
   (rfl)
 
-/-- The realizations of `D₀ + α` and of `D₀` differ by a compact operator, the rough zeroth-order
-term. -/
+/-- The realizations of $`D_0 + \alpha` and of $`D_0` differ by a compact operator, the rough
+zeroth-order term. -/
 theorem isCompactOperator_perturbedSobolevL_sub (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0) :
     IsCompactOperator fun ξ ↦
@@ -199,9 +213,10 @@ theorem isCompactOperator_perturbedSobolevL_sub (hp : 2 < p) (hqp : q ≤ p)
   -- The `AddCommGroup` structure of the `(0,1)`-forms is only found once the type is given.
   exact add_sub_cancel_left (G := zeroOneSobolevSections A μ q 0) _ _
 
-/-- **The chart formula.** In chart `i`, the realization of `D₀ + α` sends a section with chart data
-`uᵢ` to `∂bar uᵢ + Zᵢ uᵢ + (αᵢ uᵢ)^{0,1}`, where `∂bar uᵢ` is the complex antilinear part of any
-weak derivative `Du` of `uᵢ` and `Zᵢ` is the zeroth-order term of `D₀` in chart `i`. -/
+/-- *The chart formula.* In chart {lean}`i`, the realization of $`D_0 + \alpha` sends a section with
+chart data $`u_i` to $`\partial\operatorname{bar}(u_i) + Z_i(u_i) + (\alpha_i(u_i))^{0,1}`, where
+$`\partial\operatorname{bar}(u_i)` is the complex antilinear part of any weak derivative {lean}`Du`
+of $`u_i` and $`Z_i` is the zeroth-order term of $`D_0` in chart {lean}`i`. -/
 theorem chartValueL_perturbedSobolevL_ae (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0)
     (ξ : SobolevSection A μ q 1) {i : Fin A.n} {Du : ℂ → ℂ →L[ℝ] F}
@@ -226,9 +241,10 @@ theorem chartValueL_perturbedSobolevL_ae (hp : 2 < p) (hqp : q ≤ p)
   rw [perturbedSobolevL_apply, Submodule.coe_add, Submodule.coe_add, map_add, h₃, Pi.add_apply,
     h₁, h₂]
 
-/-- **The chart formula for a `(0,1)`-valued coefficient.** If the chart data of `α` take values in
-complex antilinear maps almost everywhere, that is `α` is a zeroth-order term in
-`Λ^{0,1} ⊗ End_ℝ V`, then in chart `i` the realization of `D₀ + α` is `∂bar uᵢ + Zᵢ uᵢ + αᵢ uᵢ`. -/
+/-- *The chart formula for a $`(0,1)`-valued coefficient.* If the chart data of {lean}`α` take
+values in complex antilinear maps almost everywhere, that is {lean}`α` is a zeroth-order term in
+$`\Lambda^{0,1} \otimes \operatorname{End}_{\mathbb{R}} V`, then in chart {lean}`i` the realization
+of $`D_0 + \alpha` is $`\partial\operatorname{bar}(u_i) + Z_i(u_i) + \alpha_i(u_i)`. -/
 theorem chartValueL_perturbedSobolevL_ae_of_zeroOne (hp : 2 < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) μ p 0)
     (ξ : SobolevSection A μ q 1) {i : Fin A.n} {Du : ℂ → ℂ →L[ℝ] F}

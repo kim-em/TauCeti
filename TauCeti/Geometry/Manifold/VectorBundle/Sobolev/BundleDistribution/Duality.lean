@@ -11,85 +11,94 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSect
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.Lp
 public import Mathlib.Analysis.Normed.Module.RCLike.Extend
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.LocalRep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density duality of the bundle Bessel-potential spaces
 
-Let `V → M` be a smooth real vector bundle with model fibre `F` over a compact manifold without
-boundary modelled on `E`, and let `1 < p < ∞` and `1 / p + 1 / q = 1`. The distributional sections
-of `V` are the functionals on the tests of the dual-density bundle `V →L |Λ|`, and the functionals
-on the tests of `V` are the distributional sections of `V* ⊗ |Λ|`. A test `φ` of `V` is itself a
-distributional section of `V`, `BundleDistribution.ofSection φ`, pairing a test `ψ` of `V →L |Λ|`
-as `∫ ψ(φ)`. This file proves the **bilinear density duality**
-`H^{-s,q}(V* ⊗ |Λ|) ≃ (H^{s,p}(V))*`: the element `S` of `H^{-s,q}` goes to the continuous
-functional on `H^{s,p}` sending the distributional section of a test `φ` of `V` to `S φ`. No metric
-and no density on `M` are involved; the density factor in `V* ⊗ |Λ|` is what makes the pairing
-intrinsic.
+Let $`V \to M` be a smooth real vector bundle with model fibre $`F` over a compact manifold without
+boundary modelled on $`E`, and let $`1 < p < \infty` and $`1 / p + 1 / q = 1`. The distributional
+sections of $`V` are the functionals on the tests of the dual-density bundle $`V \to L |\Lambda|`,
+and the functionals on the tests of $`V` are the distributional sections of
+$`V^* \otimes |\Lambda|`. A test $`\varphi` of $`V` is itself a distributional section of $`V`,
+{name}`TauCeti.BundleDistribution.ofSection` φ, pairing a test $`\psi` of $`V \to L |\Lambda|` as
+$`\int \psi(\varphi)`. This file proves the *bilinear density duality*
+$`H^{-s,q}(V^* \otimes |\Lambda|) \simeq (H^{s,p}(V))^*`: the element $`S` of $`H^{-s,q}` goes to
+the continuous functional on $`H^{s,p}` sending the distributional section of a test $`\varphi` of
+$`V` to $`S \varphi`. No metric and no density on $`M` are involved; the density factor in
+$`V^* \otimes |\Lambda|` is what makes the pairing intrinsic.
 
 The Bessel-potential spaces are those of square chart partitions
-(`TauCeti.SquareChartPartition.besselPotentialSpace`), which do not depend on the partition up to
-isomorphism. A finite bundle atlas `A` of `V` and a smooth partition of unity `ρ` subordinate to its
-chart domains give partitions in the same charts and cutoffs: one of `V →L |Λ|`,
-`A.dualDensitySquareChartPartition ρ hρ`, and one of `V`, `A.squareChartPartition ρ hρ`, with the
-preferred frames at the centres of the charts. In these charts the localization of the
-distributional section of a test `φ` of `V` along the first partition is a Schwartz function, a
-fixed linear combination of the localizations of `φ` along the second partition
-(`TauCeti.FiniteBundleAtlas.localization_ofSection`), with coefficients the values `b'ⱼ(eₗ)` of the
-fixed basis of `F →L[ℝ] ℝ` on that of `F` and the factor `c` between the Haar measure of the fixed
-basis of `E` and `volume`. The pointwise formula holds on the entire model space because both sides
-vanish off the chart target (`TauCeti.FiniteBundleAtlas.ofSectionLocalization_apply`). Thus the
-distributional sections of tests are `H^{s,p}` for every `s`, and their elements of `H^{s,p}` depend
-continuously on the test
-(`TauCeti.FiniteBundleAtlas.bundleTestToBesselPotentialSpace`).
+({name}`TauCeti.SquareChartPartition.besselPotentialSpace`), which do not depend on the partition up
+to isomorphism. A finite bundle atlas $`A` of $`V` and a smooth partition of unity $`\rho`
+subordinate to its chart domains give partitions in the same charts and cutoffs: one of
+$`V \to L |\Lambda|`, {name}`TauCeti.FiniteBundleAtlas.dualDensitySquareChartPartition` of $`A`
+and $`\rho`, and one of $`V`, {name}`TauCeti.FiniteBundleAtlas.squareChartPartition` of $`A` and
+$`\rho`, with the preferred frames at the centres of the charts. In these charts the localization
+of the distributional section of a test $`\varphi` of $`V` along the first partition is a Schwartz
+function, a fixed linear combination of the localizations of $`\varphi` along the second partition
+({forward}`TauCeti.FiniteBundleAtlas.localization_ofSection`), with coefficients the values
+$`b'_j(e_l)` of the fixed basis of the continuous dual $`F^*` on that of $`F` and the
+factor $`c` between the Haar measure of the fixed basis of $`E` and
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`. The pointwise formula holds on the
+entire model space because both sides vanish off the chart target
+({forward}`TauCeti.FiniteBundleAtlas.ofSectionLocalization_apply`). Thus the distributional sections
+of tests are $`H^{s,p}` for every $`s`, and their elements of $`H^{s,p}` depend continuously on the
+test ({forward}`TauCeti.FiniteBundleAtlas.bundleTestToBesselPotentialSpace`).
 
-* **Density.** The reconstruction of a tuple of Schwartz functions in one chart is the
-  distributional section of a test supported in that chart
-  (`TauCeti.FiniteBundleAtlas.ofSection_apply_eq_sum_re_testLocalization`), so the tests are dense
-  in `H^{s,p}` (`TauCeti.FiniteBundleAtlas.denseRange_bundleTestToBesselPotentialSpace`).
-* **The pairing.** Inverting the matrix `(b'ⱼ(eₗ))` turns the localizations along the first
-  partition back into those along the second (with the dual basis of `(eₗ)`), and the Euclidean
-  density pairing of `H^{s,p}(E, ℂ)` with `H^{-s,q}(E, ℂ)` of the components gives a bounded
-  bilinear pairing `TauCeti.FiniteBundleAtlas.besselPotentialDualPairing` of `H^{s,p}` of the first
-  partition with `H^{-s,q}` of the second. Paired with the distributional section of a test `φ`,
-  an element `S` of `H^{-s,q}` gives the value `S φ` of the functional it represents
-  (`TauCeti.FiniteBundleAtlas.besselPotentialDualPairing_bundleTestToBesselPotentialSpace`), so
-  the pairing is nondegenerate in `S`.
-* **Every functional is a pairing.** A continuous functional `ℓ` on `H^{s,p}`, read through the
-  reconstruction on the entries of the product `∏ᵢⱼ H^{s,p}(E, ℂ)`, is a sum of real parts of
-  complex functionals on `H^{s,p}(E, ℂ)` (`StrongDual.extendRCLike`), which are bounded functionals
-  on Schwartz functions in the `H^{s,p}` norm and so lie in `H^{-s,q}(E, ℂ)`
-  (`TemperedDistribution.memSobolev_neg_of_norm_le`). Their reconstruction along the second
-  partition is `H^{-s,q}` and takes the value `ℓ φ` at every test `φ`; by density its pairing is
-  `ℓ`.
+* *Density.* The reconstruction of a tuple of Schwartz functions in one chart is the distributional
+  section of a test supported in that chart
+  ({name}`TauCeti.FiniteBundleAtlas.ofSection_apply_eq_sum_re_testLocalization`), so the tests are
+  dense in $`H^{s,p}`
+  ({forward}`TauCeti.FiniteBundleAtlas.denseRange_bundleTestToBesselPotentialSpace`).
+* *The pairing.* Inverting the matrix $`(b'_j(e_l))` turns the localizations along the first
+  partition back into those along the second (with the dual basis of $`(e_l)`), and the Euclidean
+  density pairing of $`H^{s,p}(E, \mathbb{C})` with $`H^{-s,q}(E, \mathbb{C})` of the components
+  gives a bounded bilinear pairing {forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualPairing`
+  of $`H^{s,p}` of the first partition with $`H^{-s,q}` of the second. Paired with the
+  distributional section of a test $`\varphi`, an element $`S` of $`H^{-s,q}` gives the value
+  $`S \varphi` of the functional it represents
+  ({forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualPairing_bundleTestToBesselPotentialSpace`),
+  so the pairing is nondegenerate in $`S`.
+* *Every functional is a pairing.* A continuous functional $`\mathcal{l}` on $`H^{s,p}`, read
+  through the reconstruction on the entries of the product $`\prod_{i,j} H^{s,p}(E, \mathbb{C})`, is
+  a sum of real parts of complex functionals on $`H^{s,p}(E, \mathbb{C})`
+  ({name}`StrongDual.extendRCLike`), which are bounded functionals on Schwartz functions in the
+  $`H^{s,p}` norm and so lie in $`H^{-s,q}(E, \mathbb{C})`
+  ({name}`TemperedDistribution.memSobolev_neg_of_norm_le`). Their reconstruction along the second
+  partition is $`H^{-s,q}` and takes the value $`\mathcal{l} \varphi` at every test $`\varphi`; by
+  density its pairing is $`\mathcal{l}`.
 
 The open mapping theorem then makes the pairing a continuous linear equivalence
-(`TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv`), and composing with the identifications of
-the spaces of two partitions gives the same duality for arbitrary square chart partitions
-(`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv`).
+({forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv`), and composing with the
+identifications of the spaces of two partitions gives the same duality for arbitrary square chart
+partitions ({forward}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv`).
 
 ## Main declarations
 
-* `TauCeti.FiniteBundleAtlas.localization_ofSection`: the localizations of the distributional
-  section of a test.
-* `TauCeti.FiniteBundleAtlas.bundleTestToBesselPotentialSpace` and
-  `TauCeti.FiniteBundleAtlas.denseRange_bundleTestToBesselPotentialSpace`: the tests of `V` as a
-  dense subspace of `H^{s,p}`.
-* `TauCeti.SquareChartPartition.exists_denseRange_bundleTestToBesselPotentialSpace`: the same
-  density for arbitrary square chart partitions.
-* `TauCeti.FiniteBundleAtlas.besselPotentialDualPairing`: the density pairing, with
-  `TauCeti.FiniteBundleAtlas.besselPotentialDualPairing_bundleTestToBesselPotentialSpace`.
-* `TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv`: the density duality
-  `H^{-s,q}(V* ⊗ |Λ|) ≃ (H^{s,p}(V))*`, with
-  `TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv_apply_bundleTestToBesselPotentialSpace`.
-* `TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv`: the density duality for arbitrary
-  square chart partitions.
+* {forward}`TauCeti.FiniteBundleAtlas.localization_ofSection`: the localizations of the
+  distributional section of a test.
+* {forward}`TauCeti.FiniteBundleAtlas.bundleTestToBesselPotentialSpace` and
+  {forward}`TauCeti.FiniteBundleAtlas.denseRange_bundleTestToBesselPotentialSpace`: the tests of
+  $`V` as a dense subspace of $`H^{s,p}`.
+* {forward}`TauCeti.SquareChartPartition.exists_denseRange_bundleTestToBesselPotentialSpace`: the
+  same density for arbitrary square chart partitions.
+* {forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualPairing`: the density pairing, with
+  {forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualPairing_bundleTestToBesselPotentialSpace`.
+* {forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv`: the density duality
+  $`H^{-s,q}(V^* \otimes |\Lambda|) \simeq (H^{s,p}(V))^*`, with
+  {forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv_apply_bundleTestToBesselPotentialSpace`.
+* {forward}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv`: the density duality for
+  arbitrary square chart partitions.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
-  (Sobolev spaces on compact manifolds and the duality of `H^s` and `H^{-s}`).
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
+  (Sobolev spaces on compact manifolds and the duality of $`H^s` and $`H^{-s}`).
 -/
 
 public section
@@ -122,29 +131,32 @@ local notation "𝒫" => A.dualDensitySquareChartPartition ρ hρ
 local notation "𝒬" => A.squareChartPartition ρ hρ
 
 variable (E) in
-/-- The factor between the Haar measure of the fixed basis of `E` and `volume`. -/
+/-- The factor between the Haar measure of the fixed basis of {lean}`E` and {name}`volume`. -/
 private abbrev haarFactor : ℝ :=
   (Measure.addHaarScalarFactor (finBasis ℝ E).addHaar (volume : Measure E) : ℝ)
 
-/-- The localization along `A.dualDensitySquareChartPartition ρ hρ`, in the slot `(i, j)`, of the
-distributional section of a test `φ` of `V`: the Schwartz function `y ↦ c χᵢ(y) b'ⱼ(φ read at y)`,
-written through the localizations of `φ` along `A.squareChartPartition ρ hρ`. Here `b'ⱼ` is the
-`j`-th vector of the fixed basis of `F →L[ℝ] ℝ` and `c` the factor between the Haar measure of the
-fixed basis of `E` and `volume`. -/
+/-- The localization along {lean}`A.dualDensitySquareChartPartition ρ hρ`, in the slot $`(i, j)`, of
+the distributional section of a test $`\varphi` of {lean}`V`: the Schwartz function
+$`y \mapsto c\, \chi_i(y)\, b'_j(\varphi \text{ read at } y)`, written through the localizations of
+$`\varphi` along {lean}`A.squareChartPartition ρ hρ`. Here $`b'_j` is the {lean}`j`-th vector of the
+fixed basis of {lean}`F →L[ℝ] ℝ` and $`c` the factor between the Haar measure of the fixed basis of
+{lean}`E` and {name}`volume`. -/
 def ofSectionLocalization (i : Fin A.n) (j : Fin (finrank ℝ (F →L[ℝ] ℝ))) :
     BundleTest 𝓘(ℝ, E) F V →L[ℝ] 𝓢(E, ℂ) :=
   ∑ l, (haarFactor E * finBasis ℝ (F →L[ℝ] ℝ) j (finBasis ℝ F l)) • (𝒬).testLocalization i l
 
-/-- Off the target of the `i`-th chart, `A.ofSectionLocalization ρ hρ i j φ` vanishes. -/
+/-- Off the target of the {lean}`i`-th chart, {lean}`A.ofSectionLocalization ρ hρ i j φ` vanishes.
+-/
 theorem ofSectionLocalization_apply_of_notMem (i : Fin A.n) (j : Fin (finrank ℝ (F →L[ℝ] ℝ)))
     (φ : BundleTest 𝓘(ℝ, E) F V) {y : E} (hy : y ∉ (A.dualDensityCenterChart i).target) :
     A.ofSectionLocalization ρ hρ i j φ y = 0 := by
   have hy' : y ∉ ((𝒬).chartData i).chart.target := by simpa using hy
   simp [ofSectionLocalization, (𝒬).testLocalization_apply_of_notMem _ _ _ hy']
 
-/-- The localization `A.ofSectionLocalization ρ hρ i j φ` is `y ↦ c χᵢ(y) b'ⱼ(φ read at y)` in the
-preferred chart and frame at the centre of chart `i` (`FirstJetBundle.localRep`). Both sides vanish
-off the target of the center chart. -/
+/-- The localization {lean}`A.ofSectionLocalization ρ hρ i j φ` is
+$`y \mapsto c\, \chi_i(y)\, b'_j(\varphi \text{ read at } y)` in the preferred chart and frame at
+the centre of chart {lean}`i` ({name}`FirstJetBundle.localRep`). Both sides vanish off the target of
+the center chart. -/
 theorem ofSectionLocalization_apply (i : Fin A.n) (j : Fin (finrank ℝ (F →L[ℝ] ℝ)))
     (φ : BundleTest 𝓘(ℝ, E) F V) (y : E) :
     A.ofSectionLocalization ρ hρ i j φ y =
@@ -177,9 +189,10 @@ theorem ofSectionLocalization_apply (i : Fin A.n) (j : Fin (finrank ℝ (F →L[
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **Localizations of the distributional section of a test.** The localization along
-`A.dualDensitySquareChartPartition ρ hρ`, in the slot `(i, j)`, of the distributional section of a
-test `φ` of `V` is the Schwartz function `A.ofSectionLocalization ρ hρ i j φ`. -/
+/-- *Localizations of the distributional section of a test.* The localization along
+{lean}`A.dualDensitySquareChartPartition ρ hρ`, in the slot $`(i, j)`, of the distributional section
+of a test {lean}`φ` of {lean}`V` is the Schwartz function
+{lean}`A.ofSectionLocalization ρ hρ i j φ`. -/
 @[simp]
 theorem localization_ofSection (i : Fin A.n) (j : Fin (finrank ℝ (F →L[ℝ] ℝ)))
     (φ : BundleTest 𝓘(ℝ, E) F V) :
@@ -229,9 +242,9 @@ theorem localization_ofSection (i : Fin A.n) (j : Fin (finrank ℝ (F →L[ℝ] 
 
 variable (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- **Tests are `H^{s,p}`.** The distributional section of a test of `V` is `H^{s,p}` with respect
-to `A.dualDensitySquareChartPartition ρ hρ`, for every `s` and `p`: its localizations are
-Schwartz functions. -/
+/-- *Tests are $`H^{s,p}`.* The distributional section of a test of {lean}`V` is $`H^{s,p}` with
+respect to {lean}`A.dualDensitySquareChartPartition ρ hρ`, for every {lean}`s` and {lean}`p`: its
+localizations are Schwartz functions. -/
 theorem memBesselPotential_ofSection (φ : BundleTest 𝓘(ℝ, E) F V) :
     (𝒫).MemBesselPotential s p (BundleDistribution.ofSection 𝓘(ℝ, E) F φ) := by
   refine SquareChartPartition.memBesselPotential_iff.2 fun i j ↦ ?_
@@ -239,10 +252,11 @@ theorem memBesselPotential_ofSection (φ : BundleTest 𝓘(ℝ, E) F V) :
   simpa using (SchwartzMap.toBesselPotentialSpaceCLM s p
     (A.ofSectionLocalization ρ hρ i j φ)).memSobolev_toDistr
 
-/-- **Tests in `H^{s,p}`.** The continuous linear map sending a test `φ` of `V` to the element of
-the Bessel-potential space `H^{s,p}` of `A.dualDensitySquareChartPartition ρ hρ` representing its
-distributional section
-(`TauCeti.FiniteBundleAtlas.besselPotentialToDistribution_bundleTestToBesselPotentialSpace`). -/
+/-- *Tests in $`H^{s,p}`.* The continuous linear map sending a test $`\varphi` of {lean}`V` to the
+element of the Bessel-potential space $`H^{s,p}` of {lean}`A.dualDensitySquareChartPartition ρ hρ`
+representing its distributional section
+({forward}`TauCeti.FiniteBundleAtlas.besselPotentialToDistribution_bundleTestToBesselPotentialSpace`).
+-/
 def bundleTestToBesselPotentialSpace :
     BundleTest 𝓘(ℝ, E) F V →L[ℝ] (𝒫).besselPotentialSpace s p :=
   (ContinuousLinearMap.pi fun k ↦ ((SchwartzMap.toBesselPotentialSpaceCLM s p).restrictScalars ℝ :
@@ -251,8 +265,8 @@ def bundleTestToBesselPotentialSpace :
       ⟨BundleDistribution.ofSection 𝓘(ℝ, E) F φ, fun k ↦ by
         simp [A.localization_ofSection ρ hρ k.1 k.2 φ]⟩
 
-/-- The components of a test of `V` sent to `H^{s,p}` are the Schwartz functions
-`A.ofSectionLocalization ρ hρ i j φ`. -/
+/-- The components of a test of {lean}`V` sent to $`H^{s,p}` are the Schwartz functions
+{lean}`fun i j => A.ofSectionLocalization ρ hρ i j φ`. -/
 @[simp]
 theorem bundleTestToBesselPotentialSpace_apply (φ : BundleTest 𝓘(ℝ, E) F V)
     (k : Fin A.n × Fin (finrank ℝ (F →L[ℝ] ℝ))) :
@@ -260,7 +274,7 @@ theorem bundleTestToBesselPotentialSpace_apply (φ : BundleTest 𝓘(ℝ, E) F V
       SchwartzMap.toBesselPotentialSpaceCLM s p (A.ofSectionLocalization ρ hρ k.1 k.2 φ) :=
   (rfl)
 
-/-- A test of `V` sent to `H^{s,p}` represents its distributional section. -/
+/-- A test of {lean}`V` sent to $`H^{s,p}` represents its distributional section. -/
 @[simp]
 theorem besselPotentialToDistribution_bundleTestToBesselPotentialSpace
     (φ : BundleTest 𝓘(ℝ, E) F V) :
@@ -273,7 +287,7 @@ theorem besselPotentialToDistribution_bundleTestToBesselPotentialSpace
 
 /-! ### Density of the tests -/
 
-/-- The real bilinear map `(z, w) ↦ (Re z Re w) • v`. -/
+/-- The real bilinear map $`(z, w) \mapsto (\operatorname{Re} z \operatorname{Re} w) \cdot v`. -/
 private def reMulSmul (v : F) : ℂ →L[ℝ] ℂ →L[ℝ] F :=
   ContinuousLinearMap.compL ℝ ℂ ℝ F (ContinuousLinearMap.toSpanSingleton ℝ v) ∘L
     (ContinuousLinearMap.mul ℝ ℝ).bilinearComp Complex.reCLM Complex.reCLM
@@ -283,10 +297,11 @@ omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [MeasurableSpace 
 private theorem reMulSmul_apply (v : F) (z w : ℂ) : reMulSmul v z w = (z.re * w.re) • v :=
   (rfl)
 
-/-- The test of `V` supported in chart `i` reading as `y ↦ χᵢ(y) c⁻¹ ∑ⱼ Re gⱼ(y) eⱼ` in the chart
-and frame of `A.squareChartPartition ρ hρ`, where `eⱼ` are the predual vectors of the fixed basis
-of `F →L[ℝ] ℝ` and `c` is the factor between the Haar measure of the fixed basis of `E` and
-`volume`. -/
+/-- The test of {lean}`V` supported in chart {lean}`i` reading as
+$`y \mapsto \chi_i(y)\, c^{-1} \sum_j \operatorname{Re} g_j(y)\, e_j` in the chart and frame of
+{lean}`A.squareChartPartition ρ hρ`, where $`e_j` are the predual vectors of the fixed basis of
+{lean}`F →L[ℝ] ℝ` and $`c` is the factor between the Haar measure of the fixed basis of {lean}`E`
+and {name}`volume`. -/
 private def chartTest (i : Fin A.n) (g : Fin (finrank ℝ (F →L[ℝ] ℝ)) → 𝓢(E, ℂ)) :
     BundleTest 𝓘(ℝ, E) F V :=
   ((𝒬).chartData i).trivialization.chartTestCLM ((𝒬).chartData i).chart
@@ -347,10 +362,10 @@ private theorem ofSection_chartTest (i : Fin A.n) (g : Fin (finrank ℝ (F →L[
   rw [A.ofSection_apply_eq_sum_re_testLocalization ρ hρ hs h0 hcoord φ']
   simp [(𝒫).reconstruction_single_apply]
 
-/-- **Tests are dense in `H^{s,p}`.** Let `1 < p < ∞`. The distributional sections of the tests of
-`V` are dense in the Bessel-potential space `H^{s,p}` of
-`A.dualDensitySquareChartPartition ρ hρ`: the reconstruction of a tuple of Schwartz functions is the
-distributional section of a test. -/
+/-- *Tests are dense in $`H^{s,p}`.* Let $`1 < p < \infty`. The distributional sections of the tests
+of {lean}`V` are dense in the Bessel-potential space $`H^{s,p}` of
+{lean}`A.dualDensitySquareChartPartition ρ hρ`: the reconstruction of a tuple of Schwartz functions
+is the distributional section of a test. -/
 theorem denseRange_bundleTestToBesselPotentialSpace (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     DenseRange (A.bundleTestToBesselPotentialSpace ρ hρ s p) := by
   refine ((𝒫).denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM s hp
@@ -370,8 +385,9 @@ theorem denseRange_bundleTestToBesselPotentialSpace (hp : 1 < p) (hp_top : p ≠
 variable {s p} {q : ℝ≥0∞} [Fact (1 ≤ q)] [p.HolderConjugate q]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- The localizations of a test `φ` along `A.squareChartPartition ρ hρ` are recovered from the
-localizations of its distributional section along `A.dualDensitySquareChartPartition ρ hρ`. -/
+/-- The localizations of a test {lean}`φ` along {lean}`A.squareChartPartition ρ hρ` are recovered
+from the localizations of its distributional section along
+{lean}`A.dualDensitySquareChartPartition ρ hρ`. -/
 private theorem sum_smul_ofSectionLocalization (i : Fin A.n) (l : Fin (finrank ℝ F))
     (φ : BundleTest 𝓘(ℝ, E) F V) :
     ∑ j, ((haarFactor E)⁻¹ * (finBasis ℝ (F →L[ℝ] ℝ)).repr
@@ -392,8 +408,8 @@ private theorem sum_smul_ofSectionLocalization (i : Fin A.n) (l : Fin (finrank �
   simp only [← Finset.sum_smul, hcoef, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
     Finset.mem_univ, ite_true]
 
-/-- The real part of the density pairing of `H^{s,p}(E, ℂ)` with `H^{-s,q}(E, ℂ)`, as a real
-bilinear map. -/
+/-- The real part of the density pairing of $`H^{s,p}(E, \mathbb{C})` with
+$`H^{-s,q}(E, \mathbb{C})`, as a real bilinear map. -/
 private def rePairing (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] :
     H^{s, p}(E, ℂ) →L[ℝ] H^{-s, q}(E, ℂ) →L[ℝ] ℝ :=
   ContinuousLinearMap.compL ℝ _ ℂ ℝ Complex.reCLM ∘L
@@ -409,8 +425,9 @@ private theorem rePairing_apply (u : H^{s, p}(E, ℂ)) (w : H^{-s, q}(E, ℂ)) :
 
 variable (s p q) in
 /-- The density pairing on the products of Euclidean Bessel-potential spaces: the pairing
-`∑ᵢⱼₗ c⁻¹ eₗ*(b'ⱼ) Re ⟨uᵢⱼ, wᵢₗ⟩`, where `eₗ*` is the `l`-th vector of the dual basis of the fixed
-basis of `F` and `(b'ⱼ)` the fixed basis of `F →L[ℝ] ℝ`. -/
+$`\sum_{i,j,l} c^{-1} e_l^*(b'_j) \operatorname{Re} \langle u_{ij}, w_{il} \rangle`, where $`e_l^*`
+is the $`l`-th vector of the dual basis of the fixed basis of {lean}`F` and $`(b'_j)` the fixed
+basis of {lean}`F →L[ℝ] ℝ`. -/
 private def productPairing :
     (Fin A.n × Fin (finrank ℝ (F →L[ℝ] ℝ)) → H^{s, p}(E, ℂ)) →L[ℝ]
       (Fin A.n × Fin (finrank ℝ F) → H^{-s, q}(E, ℂ)) →L[ℝ] ℝ :=
@@ -422,23 +439,24 @@ private def productPairing :
         (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ ↦ H^{-s, q}(E, ℂ)) (k.1, l))
 
 variable (s p q) in
-/-- **The density pairing** of the Bessel-potential space `H^{s,p}` of
-`A.dualDensitySquareChartPartition ρ hρ`, made of distributional sections of `V`, with the
-Bessel-potential space `H^{-s,q}` of `A.squareChartPartition ρ hρ`, made of functionals on the tests
-of `V`, that is of distributional sections of `V* ⊗ |Λ|`. On the distributional section of a test
-`φ` of `V` it is the value at `φ` of the functional
-(`TauCeti.FiniteBundleAtlas.besselPotentialDualPairing_bundleTestToBesselPotentialSpace`). For
-`1 < p < ∞` the tests are dense
-(`TauCeti.FiniteBundleAtlas.denseRange_bundleTestToBesselPotentialSpace`), so this characterizes
-it. -/
+/-- *The density pairing* of the Bessel-potential space $`H^{s,p}` of
+{lean}`A.dualDensitySquareChartPartition ρ hρ`, made of distributional sections of {lean}`V`, with
+the Bessel-potential space $`H^{-s,q}` of {lean}`A.squareChartPartition ρ hρ`, made of functionals
+on the tests of {lean}`V`, that is of distributional sections of $`V^* \otimes |\Lambda|`. On the
+distributional section of a test $`\varphi` of {lean}`V` it is the value at $`\varphi` of the
+functional
+({forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualPairing_bundleTestToBesselPotentialSpace`).
+For $`1 < p < \infty` the tests are dense
+({name}`TauCeti.FiniteBundleAtlas.denseRange_bundleTestToBesselPotentialSpace`), so this
+characterizes it. -/
 def besselPotentialDualPairing :
     (𝒫).besselPotentialSpace s p →L[ℝ] (𝒬).besselPotentialSpace (-s) q →L[ℝ] ℝ :=
   (A.productPairing s p q).bilinearComp ((𝒫).besselPotentialSpace s p).subtypeL
     ((𝒬).besselPotentialSpace (-s) q).subtypeL
 
-/-- **The density pairing on tests.** Paired with the distributional section of a test `φ` of `V`,
-an element `S` of the Bessel-potential space `H^{-s,q}` of `A.squareChartPartition ρ hρ` gives the
-value at `φ` of the functional it represents. -/
+/-- *The density pairing on tests.* Paired with the distributional section of a test {lean}`φ` of
+{lean}`V`, an element {lean}`S` of the Bessel-potential space $`H^{-s,q}` of
+{lean}`A.squareChartPartition ρ hρ` gives the value at {lean}`φ` of the functional it represents. -/
 @[simp]
 theorem besselPotentialDualPairing_bundleTestToBesselPotentialSpace
     (φ : BundleTest 𝓘(ℝ, E) F V) (S : (𝒬).besselPotentialSpace (-s) q) :
@@ -455,9 +473,9 @@ theorem besselPotentialDualPairing_bundleTestToBesselPotentialSpace
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_comm
 
 variable (s p q) in
-/-- **The density pairing is nondegenerate on `H^{-s,q}`.** An element of the Bessel-potential space
-`H^{-s,q}` of `A.squareChartPartition ρ hρ` pairing to zero with every element of `H^{s,p}` is zero:
-it vanishes on every test. -/
+/-- *The density pairing is nondegenerate on $`H^{-s,q}`.* An element of the Bessel-potential space
+$`H^{-s,q}` of {lean}`A.squareChartPartition ρ hρ` pairing to zero with every element of $`H^{s,p}`
+is zero: it vanishes on every test. -/
 theorem besselPotentialDualPairing_flip_injective :
     Function.Injective (A.besselPotentialDualPairing ρ hρ s p q).flip := fun S S' h ↦
   (𝒬).besselPotentialToDistribution_injective <| DFunLike.ext _ _ fun φ ↦ by
@@ -465,12 +483,12 @@ theorem besselPotentialDualPairing_flip_injective :
       congrArg (fun L ↦ L (A.bundleTestToBesselPotentialSpace ρ hρ s p φ)) h
 
 variable (s p q) in
-/-- **Every functional on `H^{s,p}` is a density pairing.** Let `1 < p < ∞`. Every continuous
-linear functional `ℓ` on the Bessel-potential space `H^{s,p}` of
-`A.dualDensitySquareChartPartition ρ hρ` is the density pairing with an element of the
-Bessel-potential space `H^{-s,q}` of `A.squareChartPartition ρ hρ`: the functional `φ ↦ ℓ φ` on
-tests is the reconstruction of `H^{-s,q}` tempered distributions given by Euclidean duality, and
-the tests are dense. -/
+/-- *Every functional on $`H^{s,p}` is a density pairing.* Let $`1 < p < \infty`. Every continuous
+linear functional $`\mathcal{l}` on the Bessel-potential space $`H^{s,p}` of
+{lean}`A.dualDensitySquareChartPartition ρ hρ` is the density pairing with an element of the
+Bessel-potential space $`H^{-s,q}` of {lean}`A.squareChartPartition ρ hρ`: the functional
+$`\varphi \mapsto \mathcal{l} \varphi` on tests is the reconstruction of $`H^{-s,q}` tempered
+distributions given by Euclidean duality, and the tests are dense. -/
 theorem besselPotentialDualPairing_flip_surjective (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     Function.Surjective (A.besselPotentialDualPairing ρ hρ s p q).flip := by
   intro ℓ
@@ -525,14 +543,15 @@ theorem besselPotentialDualPairing_flip_surjective (hp : 1 < p) (hp_top : p ≠ 
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_comm
 
 variable (s p q) in
-/-- **Density duality of the bundle Bessel-potential spaces.** Let `1 < p < ∞` and
-`1 / p + 1 / q = 1`. The density pairing identifies the Bessel-potential space `H^{-s,q}` of
-`A.squareChartPartition ρ hρ`, made of distributional sections of `V* ⊗ |Λ|`, with the continuous
-dual of the Bessel-potential space `H^{s,p}` of `A.dualDensitySquareChartPartition ρ hρ`, made of
-distributional sections of `V`: an element `S` goes to the continuous extension of the functional
-sending the distributional section of a test `φ` of `V` to the value at `φ` of the functional
-represented by `S`
-(`TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv_apply_bundleTestToBesselPotentialSpace`). -/
+/-- *Density duality of the bundle Bessel-potential spaces.* Let $`1 < p < \infty` and
+$`1 / p + 1 / q = 1`. The density pairing identifies the Bessel-potential space $`H^{-s,q}` of
+{lean}`A.squareChartPartition ρ hρ`, made of distributional sections of $`V^* \otimes |\Lambda|`,
+with the continuous dual of the Bessel-potential space $`H^{s,p}` of
+{lean}`A.dualDensitySquareChartPartition ρ hρ`, made of distributional sections of {lean}`V`: an
+element $`S` goes to the continuous extension of the functional sending the distributional section
+of a test $`\varphi` of {lean}`V` to the value at $`\varphi` of the functional represented by $`S`
+({forward}`TauCeti.FiniteBundleAtlas.besselPotentialDualEquiv_apply_bundleTestToBesselPotentialSpace`).
+-/
 def besselPotentialDualEquiv (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (𝒬).besselPotentialSpace (-s) q ≃L[ℝ] StrongDual ℝ ((𝒫).besselPotentialSpace s p) :=
   ContinuousLinearEquiv.ofBijective (σ := RingHom.id ℝ) (E := (𝒬).besselPotentialSpace (-s) q)
@@ -542,7 +561,8 @@ def besselPotentialDualEquiv (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (LinearMap.range_eq_top.2 (A.besselPotentialDualPairing_flip_surjective ρ hρ s p q hp hp_top))
 
 variable (s p q) in
-/-- `A.besselPotentialDualEquiv ρ hρ s p q hp hp_top S` is the density pairing with `S`. -/
+/-- {lean}`A.besselPotentialDualEquiv ρ hρ s p q hp hp_top S` is the density pairing with {lean}`S`.
+-/
 @[simp]
 theorem besselPotentialDualEquiv_apply (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (S : (𝒬).besselPotentialSpace (-s) q) (T : (𝒫).besselPotentialSpace s p) :
@@ -552,8 +572,8 @@ theorem besselPotentialDualEquiv_apply (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ�
     ContinuousLinearMap.flip_apply]
 
 variable (s p q) in
-/-- The functional on `H^{s,p}` given by `S` takes, on the distributional section of a test `φ` of
-`V`, the value at `φ` of the functional represented by `S`. -/
+/-- The functional on $`H^{s,p}` given by {lean}`S` takes, on the distributional section of a test
+{lean}`φ` of {lean}`V`, the value at {lean}`φ` of the functional represented by {lean}`S`. -/
 theorem besselPotentialDualEquiv_apply_bundleTestToBesselPotentialSpace (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (S : (𝒬).besselPotentialSpace (-s) q) (φ : BundleTest 𝓘(ℝ, E) F V) :
     A.besselPotentialDualEquiv ρ hρ s p q hp hp_top S
@@ -576,13 +596,14 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] {κ κ' : Type*} [Fintype κ] [Fintype κ']
   {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q]
 
-/-- **Density duality for arbitrary square chart partitions.** Let `M` be compact, `1 < p < ∞` and
-`1 / p + 1 / q = 1`. For square chart partitions `B` of the dual-density bundle `V →L |Λ|` and `C`
-of `V`, the Bessel-potential space `H^{-s,q}` of `C`, made of distributional sections of
-`V* ⊗ |Λ|`, is isomorphic to the continuous dual of the Bessel-potential space `H^{s,p}` of `B`,
-made of distributional sections of `V`, through an isomorphism under which `S` pairs with the
-element of `H^{s,p}` representing the distributional section of a test `φ` of `V` as the value at
-`φ` of the functional represented by `S`. Since tests are dense, this determines the isomorphism. -/
+/-- *Density duality for arbitrary square chart partitions.* Let {lean}`M` be compact,
+$`1 < p < \infty` and $`1 / p + 1 / q = 1`. For square chart partitions {lean}`B` of the
+dual-density bundle $`V \to L |\Lambda|` and {lean}`C` of {lean}`V`, the Bessel-potential space
+$`H^{-s,q}` of {lean}`C`, made of distributional sections of $`V^* \otimes |\Lambda|`, is isomorphic
+to the continuous dual of the Bessel-potential space $`H^{s,p}` of {lean}`B`, made of distributional
+sections of {lean}`V`, through an isomorphism under which $`S` pairs with the element of $`H^{s,p}`
+representing the distributional section of a test $`\varphi` of {lean}`V` as the value at $`\varphi`
+of the functional represented by $`S`. Since tests are dense, this determines the isomorphism. -/
 theorem exists_besselPotentialDualEquiv
     (B : SquareChartPartition κ 𝓘(ℝ, E) (F →L[ℝ] ℝ)
       (fun x ↦ V x →L[ℝ] DensityBundle 𝓘(ℝ, E) M x))
@@ -613,10 +634,11 @@ theorem exists_besselPotentialDualEquiv
     FiniteBundleAtlas.besselPotentialDualEquiv_apply_bundleTestToBesselPotentialSpace,
     besselPotentialToDistribution_besselPotentialSpaceCongr_apply]
 
-/-- **Tests are dense in `H^{s,p}` for arbitrary square chart partitions.** Let `M` be compact and
-`1 < p < ∞`. For a square chart partition `B` of the dual-density bundle `V →L |Λ|`, there is a
-continuous linear map with dense range from the tests of `V` to the Bessel-potential space `H^{s,p}`
-of `B`, sending each test to the element representing its distributional section. -/
+/-- *Tests are dense in $`H^{s,p}` for arbitrary square chart partitions.* Let {lean}`M` be compact
+and $`1 < p < \infty`. For a square chart partition {lean}`B` of the dual-density bundle
+$`V \to L |\Lambda|`, there is a continuous linear map with dense range from the tests of {lean}`V`
+to the Bessel-potential space $`H^{s,p}` of {lean}`B`, sending each test to the element representing
+its distributional section. -/
 theorem exists_denseRange_bundleTestToBesselPotentialSpace
     (B : SquareChartPartition κ 𝓘(ℝ, E) (F →L[ℝ] ℝ)
       (fun x ↦ V x →L[ℝ] DensityBundle 𝓘(ℝ, E) M x)) (s : ℝ) (hp : 1 < p)

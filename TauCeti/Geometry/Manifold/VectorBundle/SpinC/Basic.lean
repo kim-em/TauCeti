@@ -9,67 +9,77 @@ public import TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.HalfSpin
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.Determinant
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.Metric
 public import TauCeti.Topology.VectorBundle.Associated.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spinor bundles and the determinant line of a principal Spinᶜ(4)-bundle
 
-A `Spinᶜ` structure on an oriented Riemannian four-manifold `X` is a principal
-`Spinᶜ(4)`-bundle `P` lifting the oriented orthonormal frame bundle along
-`Spinᶜ(4) → SO(4)`. Its spinor bundles `W^±` and its determinant line `L` are the vector bundles
-associated with `P` through the half-spin representations `[s, z] ↦ z ρ^±(s)` and through the
-determinant character `[s, z] ↦ z²`. This file constructs them for an arbitrary principal
-`Spinᶜ(4)`-bundle `P`, as instances of the associated-bundle construction
-`TauCeti.AssociatedBundle`, and equips their fibers with the determinant structure of the model
-representations.
+A $`\operatorname{Spin}^c` structure on an oriented Riemannian four-manifold $`X` is a principal
+$`\operatorname{Spin}^c(4)`-bundle $`P` lifting the oriented orthonormal frame bundle along
+$`\operatorname{Spin}^c(4) \to \operatorname{SO}(4)`. Its spinor bundles $`W^{\pm}` and its
+determinant line $`L` are the vector bundles associated with $`P` through the half-spin
+representations $`[s, z] \mapsto z \rho^{\pm}(s)` and through the determinant character
+$`[s, z] \mapsto z^2`. This file constructs them for an arbitrary principal
+$`\operatorname{Spin}^c(4)`-bundle $`P`, as instances of the associated-bundle construction
+{name}`TauCeti.AssociatedBundle`, and equips their fibers with the determinant structure of the
+model representations.
 
 The model fibers are the representation spaces
 
-* `Orientation.SpinCHalfSpinor o hQ b ρ ε`, the `ε`-eigenspace of the chirality element on a
-  Clifford module `W`, with the smooth half-spin action `Orientation.realSpinCHalfSpinSmoothHom`;
-* `CliffordAlgebra.spinCGroup.DetFiber n hQ`, the line `ℂ` with `Spinᶜ(n)` acting through the
-  determinant character `CliffordAlgebra.spinCGroup.det`.
+* {name}`Orientation.SpinCHalfSpinor` applied to $`o`, $`hQ`, $`b`, $`\rho` and $`\varepsilon`, the
+  $`\varepsilon`-eigenspace of the chirality element on a Clifford module $`W`, with the smooth
+  half-spin action {name}`Orientation.realSpinCHalfSpinSmoothHom`;
+* {name}`CliffordAlgebra.spinCGroup.DetFiber` applied to $`n` and $`hQ`, the line $`\mathbb{C}` with
+  $`\operatorname{Spin}^c(n)` acting through the determinant character
+  {name}`CliffordAlgebra.spinCGroup.det`.
 
-The associated bundles are `Orientation.spinorBundle o hQ b ρ ε P`, the spinor bundle
-`W^ε = P ×_{Spinᶜ(4)} W^ε`, and `CliffordAlgebra.spinCGroup.detLineBundle n hQ P`, the
-determinant line `L = P ×_{Spinᶜ(n)} ℂ`. They are complex vector bundles, and `C^k` vector bundles
-when `P` is a `C^k` principal bundle.
+The associated bundles are {forward}`Orientation.spinorBundle` applied to $`o`, $`hQ`, $`b`,
+$`\rho`, $`\varepsilon` and $`P`, the spinor bundle
+$`W^{\varepsilon} = P \times_{\operatorname{Spin}^c(4)} W^{\varepsilon}`, and
+{forward}`CliffordAlgebra.spinCGroup.detLineBundle` applied to $`n`, $`hQ` and $`P`, the
+determinant line $`L = P \times_{\operatorname{Spin}^c(n)} \mathbb{C}`. They are complex vector
+bundles, and $`C^k` vector bundles when $`P` is a $`C^k` principal bundle.
 
-A point `p` of `P` over `x` identifies the model with the fiber over `x` by `v ↦ [p, v]`, and
-changing `p` acts on the model by the representation. Structure on the model that is compatible
+A point $`p` of $`P` over $`x` identifies the model with the fiber over $`x` by $`v \mapsto [p, v]`,
+and changing $`p` acts on the model by the representation. Structure on the model that is compatible
 with the representation therefore descends to the fibers:
 
-* `Spinᶜ(4)` acts on a two-dimensional `W^ε` with determinant `z²`
-  (`Orientation.det_realSpinCHalfSpinSmoothHom`), so every alternating two-form `η` on the model,
-  with values in the model of `L`, is equivariant
-  (`Orientation.SpinCHalfSpinor.alternatingMap_apply_smul`) and descends to a pairing of `W^ε_x`
-  with values in `L_x`, which reads `[p, v 0], [p, v 1] ↦ [p, η v]` in every frame
-  (`Orientation.alternatingMap_spinorBundle_mk`).
-  For `η ≠ 0` it induces, for each `x`, a linear isomorphism `det W^ε_x ≃ L_x` from the fiber of
-  the determinant line bundle `TauCeti.DetBundle` of `W^ε` (`Orientation.spinorDetEquiv`). These
-  isomorphisms form an isomorphism of topological line bundles `det W^ε ≃ L`
-  (`Orientation.spinorDetHomeomorph`), a homeomorphism of total spaces that is linear on each
-  fiber, by the descent of determinant maps to associated bundles
-  (`TauCeti.AssociatedBundle.detHomeomorph`). It is moreover a `C^k` diffeomorphism of total
-  spaces for every `k` (`Orientation.spinorDetDiffeomorph`), measured in the charts of the
-  associated bundles, which are those of `P`; when `P` is a `C^k` principal bundle these charts
-  form the `C^k` structures of `W^ε`, of its complex determinant line and of `L`. That it is
-  unitary for the descended metrics is not established here.
-* When the Clifford generators act skew-adjointly, `Spinᶜ(4)` acts isometrically on `W^ε`
-  (`Orientation.SpinCHalfSpinor.isIsometricSMul`). Given this, the fibers of the spinor bundle
-  carry the Hermitian inner product of the associated bundle
-  (`TauCeti.AssociatedBundle.instInnerProductSpace`), which is the model inner product in every
-  frame (`TauCeti.AssociatedBundle.inner_mk`) and is smooth along smooth sections
-  (`ContMDiff.inner_associatedBundle`).
+* $`\operatorname{Spin}^c(4)` acts on a two-dimensional $`W^{\varepsilon}` with determinant $`z^2`
+  ({name}`Orientation.det_realSpinCHalfSpinSmoothHom`), so every alternating two-form $`\eta` on the
+  model, with values in the model of $`L`, is equivariant
+  ({name}`Orientation.SpinCHalfSpinor.alternatingMap_apply_smul`) and descends to a pairing of
+  $`W^{\varepsilon}_x` with values in $`L_x`, which reads $`[p, v 0], [p, v 1] \mapsto [p, \eta v]`
+  in every frame ({forward}`Orientation.alternatingMap_spinorBundle_mk`). For $`\eta \ne 0` it
+  induces, for each $`x`, a linear isomorphism $`\det W^{\varepsilon}_x \simeq L_x` from the fiber
+  of the determinant line bundle {name}`TauCeti.DetBundle` of $`W^{\varepsilon}`
+  ({forward}`Orientation.spinorDetEquiv`). These isomorphisms form an isomorphism of topological
+  line bundles $`\det W^{\varepsilon} \simeq L` ({forward}`Orientation.spinorDetHomeomorph`), a
+  homeomorphism of total spaces that is linear on each fiber, by the descent of determinant maps to
+  associated bundles ({name}`TauCeti.AssociatedBundle.detHomeomorph`). It is moreover a $`C^k`
+  diffeomorphism of total spaces for every $`k` ({forward}`Orientation.spinorDetDiffeomorph`),
+  measured in the charts of the associated bundles, which are those of $`P`; when $`P` is a $`C^k`
+  principal bundle these charts form the $`C^k` structures of $`W^{\varepsilon}`, of its complex
+  determinant line and of $`L`. That it is unitary for the descended metrics is not established
+  here.
+* When the Clifford generators act skew-adjointly, $`\operatorname{Spin}^c(4)` acts isometrically on
+  $`W^{\varepsilon}` ({name}`Orientation.SpinCHalfSpinor.isIsometricSMul`). Given this, the fibers
+  of the spinor bundle carry the Hermitian inner product of the associated bundle
+  ({name}`TauCeti.AssociatedBundle.instInnerProductSpace`), which is the model inner product in
+  every frame ({name}`TauCeti.AssociatedBundle.inner_mk`) and is smooth along smooth sections
+  ({name}`ContMDiff.inner_associatedBundle`).
 
-The identification of `P ×_{Spinᶜ(4)} ℝ⁴` with the tangent bundle for a lift of the frame bundle,
-Clifford multiplication as a bundle map, and `Spinᶜ` connections are not constructed here.
+The identification of $`P \times_{\operatorname{Spin}^c(4)} \mathbb{R}^4` with the tangent bundle
+for a lift of the frame bundle, Clifford multiplication as a bundle map, and
+$`\operatorname{Spin}^c` connections are not constructed here.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1–§3.2.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.7.
 -/
 
@@ -97,12 +107,14 @@ variable (n : ℕ) (hQ : realCliffordForm n 0 ≠ 0)
   [∀ x, MulAction (spinCGroup (realCliffordForm n 0) hQ)ᵐᵒᵖ (P x)]
   [PrincipalBundle (spinCGroup (realCliffordForm n 0) hQ) P]
 
-/-- The determinant line `L = P ×_{Spinᶜ(n)} ℂ` of a principal `Spinᶜ(n)`-bundle `P`, associated
-with the determinant character `[s, z] ↦ z²`. -/
+/-- The determinant line $`L = P \times_{\operatorname{Spin}^c(n)} \mathbb{C}` of a principal
+$`\operatorname{Spin}^c(n)`-bundle {lean}`P`, associated with the determinant character
+$`[s, z] \mapsto z^2`. -/
 abbrev detLineBundle : B → Type _ :=
   AssociatedBundle (spinCGroup (realCliffordForm n 0) hQ) P (DetFiber n hQ)
 
-/-- The determinant line of a `C^k` principal `Spinᶜ(n)`-bundle is a `C^k` line bundle. -/
+/-- The determinant line of a $`C^k` principal $`\operatorname{Spin}^c(n)`-bundle is a $`C^k` line
+bundle. -/
 instance {k : ℕ∞ω} [ENat.LEInfty k] [ContMDiffFiberBundle k (spinCGroup (realCliffordForm n 0) hQ)
       P IB (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1))] :
     ContMDiffVectorBundle k (DetFiber n hQ) (detLineBundle n hQ P) IB :=
@@ -134,20 +146,23 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   (P : B → Type*) [TopologicalSpace (TotalSpace SpinC P)] [∀ x, TopologicalSpace (P x)]
   [FiberBundle SpinC P] [∀ x, MulAction SpinCᵐᵒᵖ (P x)] [PrincipalBundle SpinC P]
 
-/-- The spinor bundle `W^ε = P ×_{Spinᶜ(4)} W^ε` of a principal `Spinᶜ(4)`-bundle `P`. -/
+/-- The spinor bundle $`W^{\varepsilon} = P \times_{\operatorname{Spin}^c(4)} W^{\varepsilon}` of a
+principal $`\operatorname{Spin}^c(4)`-bundle {lean}`P`. -/
 abbrev spinorBundle : B → Type _ :=
   AssociatedBundle SpinC P (SpinCHalfSpinor o hQ b ρ ε)
 
-/-- The spinor bundle of a `C^k` principal `Spinᶜ(4)`-bundle is a `C^k` vector bundle. -/
+/-- The spinor bundle of a $`C^k` principal $`\operatorname{Spin}^c(4)`-bundle is a $`C^k` vector
+bundle. -/
 instance {k : ℕ∞ω} [ENat.LEInfty k] [ContMDiffFiberBundle k SpinC P IB I] :
     ContMDiffVectorBundle k (SpinCHalfSpinor o hQ b ρ ε) (o.spinorBundle hQ b ρ ε P) IB :=
   AssociatedBundle.contMDiffVectorBundle (𝕜 := ℝ) I
 
 /-! ### The determinant line of the spinor bundles -/
 
-/-- **The determinant pairing in a frame.** If `W^ε` has complex dimension two, an alternating
-form `η` on the model half-spinors induces a pairing of the fiber `W^ε_x` with values in `L_x`
-that, in every frame `p` of `P` over `x`, sends the classes `[p, v i]` to `[p, η v]`. -/
+/-- *The determinant pairing in a frame.* If $`W^{\varepsilon}` has complex dimension two, an
+alternating form {lean}`η` on the model half-spinors induces a pairing of the fiber
+$`W^{\varepsilon}_x` with values in $`L_x` that, in every frame {lean}`p` of {lean}`P` over
+{lean}`x`, sends the classes $`[p, v(i)]` to $`[p, \eta v]`. -/
 @[simp]
 theorem alternatingMap_spinorBundle_mk (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) {x : B} (p : P x)
@@ -156,13 +171,14 @@ theorem alternatingMap_spinorBundle_mk (h₂ : finrank ℂ (SpinCHalfSpinor o hQ
       AssociatedBundle.mk SpinC p (η v) :=
   AssociatedBundle.alternatingMap_mk (SpinCHalfSpinor.alternatingMap_apply_smul o hQ b ρ ε h₂ η) p v
 
-/-- **The determinant line of the spinor bundle.** If `W^ε` has complex dimension two, a nonzero
-alternating form `η` on the model half-spinors induces, for each `x`, a linear isomorphism from
-the fiber `det W^ε_x = ⋀² W^ε_x` of the determinant line bundle `TauCeti.DetBundle` of `W^ε` onto
-the fiber `L_x` of the determinant line bundle, sending `[p, v 0] ∧ [p, v 1]` to `[p, η v]` in
-every frame `p` (`Orientation.spinorDetEquiv_ιMulti_mk`). It is the determinant line
-isomorphism `TauCeti.AssociatedBundle.detEquiv` of `η`, given by the determinant map
-`TauCeti.AssociatedBundle.detMap` (`Orientation.spinorDetEquiv_apply`). -/
+/-- *The determinant line of the spinor bundle.* If $`W^{\varepsilon}` has complex dimension two, a
+nonzero alternating form {lean}`η` on the model half-spinors induces, for each {lean}`x`, a linear
+isomorphism from the fiber $`\det W^{\varepsilon}_x = \bigwedge^2 W^{\varepsilon}_x` of the
+determinant line bundle {name}`TauCeti.DetBundle` of $`W^{\varepsilon}` onto the fiber $`L_x` of the
+determinant line bundle, sending $`[p, v 0] \land [p, v 1]` to $`[p, \eta v]` in every frame $`p`
+({forward}`Orientation.spinorDetEquiv_ιMulti_mk`). It is the determinant line isomorphism
+{name}`TauCeti.AssociatedBundle.detEquiv` of {lean}`η`, given by the determinant map
+{name}`TauCeti.AssociatedBundle.detMap` ({forward}`Orientation.spinorDetEquiv_apply`). -/
 def spinorDetEquiv (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (hη : η ≠ 0)
     (x : B) :
@@ -170,15 +186,15 @@ def spinorDetEquiv (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
       spinCGroup.detLineBundle 4 hpos P x :=
   AssociatedBundle.detEquiv SpinC P h₂ (spinCGroup.DetFiber.finrank_eq 4 hpos) hη x
 
-/-- `spinorDetEquiv` is the determinant map of `η`. -/
+/-- {name}`spinorDetEquiv` is the determinant map of {lean}`η`. -/
 theorem spinorDetEquiv_apply (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (hη : η ≠ 0)
     (x : B) (w : DetBundle ℂ (SpinCHalfSpinor o hQ b ρ ε) (o.spinorBundle hQ b ρ ε P) x) :
     o.spinorDetEquiv hQ b ρ ε P h₂ η hη x w = AssociatedBundle.detMap SpinC P h₂ η x w :=
   AssociatedBundle.detEquiv_apply h₂ _ hη x w
 
-/-- **The determinant line isomorphism in a frame.** In every frame `p` of `P` over `x`,
-`spinorDetEquiv` sends `[p, v 0] ∧ [p, v 1]` to `[p, η v]`. -/
+/-- *The determinant line isomorphism in a frame.* In every frame {lean}`p` of {lean}`P` over
+{lean}`x`, {name}`spinorDetEquiv` sends $`[p, v 0] \land [p, v 1]` to $`[p, \eta v]`. -/
 @[simp]
 theorem spinorDetEquiv_ιMulti_mk (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (hη : η ≠ 0)
@@ -191,8 +207,9 @@ theorem spinorDetEquiv_ιMulti_mk (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ
     AssociatedBundle.detMap_ιMulti_mk h₂ (SpinCHalfSpinor.alternatingMap_apply_smul o hQ b ρ ε h₂ η)
       p v
 
-/-- **The inverse determinant line isomorphism in a frame.** In every frame `p` of `P` over `x`,
-the inverse of `spinorDetEquiv` sends `[p, η v]` to `[p, v 0] ∧ [p, v 1]`. -/
+/-- *The inverse determinant line isomorphism in a frame.* In every frame {lean}`p` of {lean}`P`
+over {lean}`x`, the inverse of {name}`spinorDetEquiv` sends $`[p, \eta v]` to
+$`[p, v 0] \land [p, v 1]`. -/
 @[simp]
 theorem spinorDetEquiv_symm_mk (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (hη : η ≠ 0)
@@ -203,12 +220,13 @@ theorem spinorDetEquiv_symm_mk (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε
   AssociatedBundle.detEquiv_symm_mk h₂ _ (SpinCHalfSpinor.alternatingMap_apply_smul o hQ b ρ ε h₂ η)
     hη p v
 
-/-- **The determinant line of the spinor bundle as a line bundle.** If `W^ε` has complex dimension
-two, a nonzero alternating form `η` on the model half-spinors induces an isomorphism of
-topological complex line bundles `det W^ε ≃ L` from the determinant line bundle
-`TauCeti.DetBundle` of the spinor bundle `W^ε` to the determinant line `L` of the principal
-`Spinᶜ(4)`-bundle `P`: a homeomorphism of total spaces over the identity of the base, given on
-each fiber by `Orientation.spinorDetEquiv` (`Orientation.spinorDetHomeomorph_apply`). -/
+/-- *The determinant line of the spinor bundle as a line bundle.* If $`W^{\varepsilon}` has complex
+dimension two, a nonzero alternating form {lean}`η` on the model half-spinors induces an isomorphism
+of topological complex line bundles $`\det W^{\varepsilon} \simeq L` from the determinant line
+bundle {name}`TauCeti.DetBundle` of the spinor bundle $`W^{\varepsilon}` to the determinant line
+$`L` of the principal $`\operatorname{Spin}^c(4)`-bundle {lean}`P`: a homeomorphism of total spaces
+over the identity of the base, given on each fiber by {name}`Orientation.spinorDetEquiv`
+({forward}`Orientation.spinorDetHomeomorph_apply`). -/
 def spinorDetHomeomorph (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (hη : η ≠ 0) :
     TotalSpace ℂ (DetBundle ℂ (SpinCHalfSpinor o hQ b ρ ε) (o.spinorBundle hQ b ρ ε P)) ≃ₜ
@@ -234,14 +252,16 @@ theorem spinorDetHomeomorph_symm_apply (h₂ : finrank ℂ (SpinCHalfSpinor o hQ
   AssociatedBundle.detHomeomorph_symm_apply _ _ _ _ z
 
 variable (k : ℕ∞ω) in
-/-- **The determinant line of the spinor bundle as a smooth line bundle.** If `W^ε` has complex
-dimension two, a nonzero alternating form `η` on the model half-spinors induces a `C^k`
-diffeomorphism `det W^ε ≃ L` from the total space of the complex determinant line of the spinor
-bundle `W^ε` to that of the determinant line `L` of the principal `Spinᶜ(4)`-bundle `P`, for every
-`k`, over the identity of the base and given on each fiber by `Orientation.spinorDetEquiv`
-(`Orientation.spinorDetDiffeomorph_apply`). Smoothness is measured in the charts of the associated
-bundles, which come from the trivializations of `P`. Its underlying homeomorphism is
-`Orientation.spinorDetHomeomorph` (`Orientation.toHomeomorph_spinorDetDiffeomorph`). -/
+/-- *The determinant line of the spinor bundle as a smooth line bundle.* If $`W^{\varepsilon}` has
+complex dimension two, a nonzero alternating form {lean}`η` on the model half-spinors induces a
+$`C^k` diffeomorphism $`\det W^{\varepsilon} \simeq L` from the total space of the complex
+determinant line of the spinor bundle $`W^{\varepsilon}` to that of the determinant line $`L` of the
+principal $`\operatorname{Spin}^c(4)`-bundle {lean}`P`, for every {lean}`k`, over the identity of
+the base and given on each fiber by {name}`Orientation.spinorDetEquiv`
+({forward}`Orientation.spinorDetDiffeomorph_apply`). Smoothness is measured in the charts of the
+associated bundles, which come from the trivializations of {lean}`P`. Its underlying homeomorphism
+is {name}`Orientation.spinorDetHomeomorph`
+({forward}`Orientation.toHomeomorph_spinorDetDiffeomorph`). -/
 def spinorDetDiffeomorph (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (hη : η ≠ 0) :
     TotalSpace ℂ (DetBundle ℂ (SpinCHalfSpinor o hQ b ρ ε) (o.spinorBundle hQ b ρ ε P))
@@ -268,8 +288,8 @@ theorem spinorDetDiffeomorph_symm_apply (h₂ : finrank ℂ (SpinCHalfSpinor o h
       ⟨z.proj, (o.spinorDetEquiv hQ b ρ ε P h₂ η hη z.proj).symm z.snd⟩ :=
   AssociatedBundle.detDiffeomorph_symm_apply _ _ _ _ z
 
-/-- The underlying homeomorphism of `Orientation.spinorDetDiffeomorph` is
-`Orientation.spinorDetHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`Orientation.spinorDetDiffeomorph` is
+{name}`Orientation.spinorDetHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_spinorDetDiffeomorph (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (hη : η ≠ 0)

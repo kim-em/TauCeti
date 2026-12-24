@@ -60,8 +60,8 @@ variable {E'' H'' Z : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [Loc
   [ContMDiffVectorBundle ∞ F V' K]
 
 /-- The *tests of {lean}`V` as tests of its pullback $`\operatorname{id}\cdot V` along the
-identity*: the fibre $`(\operatorname{id}\cdot V)(y)` is `V y`, and a test $`s` of {lean}`V` is the
-test $`y \mapsto s y` of $`\operatorname{id}\cdot V`. Both directions are the action
+identity*: the fibre $`(\operatorname{id}\cdot V)(y)` is $`V(y)`, and a test $`s` of {lean}`V` is
+the test $`y \mapsto s y` of $`\operatorname{id}\cdot V`. Both directions are the action
 {name}`TauCeti.BundleTest.mapCLM` of the identity fibre maps, smooth by
 {name}`Bundle.Pullback.idDiffeomorph`. -/
 def idTestCLE :
@@ -110,7 +110,7 @@ theorem support_idTestCLE (s : BundleTest J F V) : {y | idTestCLE s y ≠ 0} = {
   exact support_mapCLM _ _ (fun _ ↦ Function.injective_id) s
 
 /-- The *tests of $`(g \circ f)\cdot V'` as tests of the iterated pullback $`f\cdot(g\cdot V')`*,
-for smooth maps $`f : X \to Y` and $`g : Y \to Z`: both fibres over $`x` are `V' (g (f x))`, and a
+for smooth maps $`f : X \to Y` and $`g : Y \to Z`: both fibres over $`x` are $`V'(g(f(x)))`, and a
 test $`s` of $`(g \circ f)\cdot V'` is the test $`x \mapsto s x` of $`f\cdot(g\cdot V')`. Both
 directions are the action {name}`TauCeti.BundleTest.mapCLM` of the identity fibre maps, smooth by
 {name}`Bundle.Pullback.compDiffeomorph`. -/
@@ -165,8 +165,8 @@ theorem compTestCLE_symm_apply (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J,
 
 omit [LocallyCompactSpace E'] [IsManifold J ∞ Y] [LocallyCompactSpace E''] [IsManifold K ∞ Z] in
 -- Not `@[simp]`, for the same reason as `TauCeti.BundleTest.Pullback.idTestCLE_apply`.
-/-- The identification `compTestCLE g f` keeps supports: {lean}`compTestCLE g f s` vanishes exactly
-where {lean}`s` does. -/
+/-- The identification {name}`TauCeti.BundleTest.Pullback.compTestCLE` of $`g` and $`f` keeps
+supports: {lean}`compTestCLE g f s` vanishes exactly where {lean}`s` does. -/
 theorem support_compTestCLE (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J, Y⟯)
     (s : BundleTest I F ((ContinuousMap.ofClass (g.comp f)) *ᵖ V')) :
     {x | compTestCLE g f s x ≠ 0} = {x | s x ≠ 0} := by

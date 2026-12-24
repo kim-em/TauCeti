@@ -8,16 +8,20 @@ module
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Nontriviality and separating duals of tangent spaces
 
-The tangent space `TangentSpace I x` of a manifold modelled on `I : ModelWithCorners 𝕜 E H` is the
-model space `E`, so it is nontrivial when `E` is, a subsingleton when `E` is, and its points are
-separated by continuous linear forms when those of `E` are. These instances let typeclass
-inference see the cotangent space `TangentSpace I x →L[𝕜] 𝕜` without unfolding `TangentSpace`: it
-contains a nonzero covector in positive dimension over `ℝ` or `ℂ`
-(`SeparatingDual.instNontrivialContinuousLinearMapIdOfContinuousSMul`), and it is the zero space in
-dimension zero.
+The tangent space {name}`TangentSpace` $`I` $`x` of a manifold modelled on $`I`, a
+{name}`ModelWithCorners` over $`\Bbbk` with model space $`E` and model $`H` is the model space $`E`,
+so it is nontrivial when $`E` is, a subsingleton when $`E` is, and its points are separated by
+continuous linear forms when those of $`E` are. These instances let typeclass inference see the
+cotangent space of continuous $`\Bbbk`-linear maps from {name}`TangentSpace` $`I` $`x` to $`\Bbbk`
+without unfolding {name}`TangentSpace`: it contains a nonzero covector in positive dimension over
+$`\mathbb{R}` or $`\mathbb{C}`
+({name}`SeparatingDual.instNontrivialContinuousLinearMapIdOfContinuousSMul`), and it is the zero
+space in dimension zero.
 -/
 
 public section
@@ -37,8 +41,8 @@ instance [Nontrivial E] (x : M) : Nontrivial (TangentSpace I x) :=
 instance [Subsingleton E] (x : M) : Subsingleton (TangentSpace I x) :=
   inferInstanceAs (Subsingleton E)
 
-/-- Continuous linear forms separate the points of a tangent space whenever they separate the
-points of the model space, as they do over `ℝ` and `ℂ` by the Hahn–Banach theorem. -/
+/-- Continuous linear forms separate the points of a tangent space whenever they separate the points
+of the model space, as they do over $`\mathbb{R}` and $`\mathbb{C}` by the Hahn–Banach theorem. -/
 instance [SeparatingDual 𝕜 E] (x : M) : SeparatingDual 𝕜 (TangentSpace I x) :=
   inferInstanceAs (SeparatingDual 𝕜 E)
 

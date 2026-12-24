@@ -8,14 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Density.PreferredFrames
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing locally integrable sections with continuous dual densities
 
-On a `C¹` manifold with corners, a continuous dual-density section paired with a locally
+On a $`C^1` manifold with corners, a continuous dual-density section paired with a locally
 integrable section of a real vector bundle with normed model fibre gives an integrable density
 if their pairing has compact support
-(`TauCeti.LocallyIntegrableSection.integrableDensity_of_continuous`).
+({forward}`TauCeti.LocallyIntegrableSection.integrableDensity_of_continuous`).
 -/
 
 public noncomputable section

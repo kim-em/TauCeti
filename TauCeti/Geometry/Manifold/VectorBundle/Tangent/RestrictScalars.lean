@@ -10,6 +10,9 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Tangent.CoordChange
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars of tangent bundles
@@ -20,29 +23,34 @@ and reads a tangent vector in the same preferred chart coordinates on both sides
 with tangent maps of differentiable maps. In particular, realification preserves not just
 pointwise derivatives but the smooth structure of the whole tangent bundle.
 
-`restrictScalarsDiffeomorph` upgrades `restrictScalarsHomeomorph` to any regularity `n` for the
-smaller-field product model. Only `C¹` base structures are needed to form the topological tangent
-bundles: the comparison is the identity in their bundle coordinates even when the total spaces
-are not themselves `C^n` manifolds. For a smooth complex manifold, it identifies its realified
-complex tangent bundle with the tangent bundle of the underlying real manifold.
+{forward (full := TangentBundle.restrictScalarsDiffeomorph)}`restrictScalarsDiffeomorph` upgrades
+{forward (full := TangentBundle.restrictScalarsHomeomorph)}`restrictScalarsHomeomorph` to any
+regularity $`n` for the smaller-field product model. Only $`C^1` base structures are needed to form
+the topological tangent bundles: the comparison is the identity in their bundle coordinates even
+when the total spaces are not themselves $`C^n` manifolds. For a smooth complex manifold, it
+identifies its realified complex tangent bundle with the tangent bundle of the underlying real
+manifold.
 
-We work with arbitrary compatible normed field extensions and self-modelled manifolds.
-The fibrewise linear comparison uses the native self-model over the smaller field.
-The comparison uses `ModelWithCorners.tangentCoordChange_restrictScalars` on chart overlaps;
-no equality of the two tangent-bundle topologies is assumed. Both manifold instances are
-explicit so that both tangent-bundle topologies can be named. The smaller-field instance can
-always be installed locally using `IsManifold.restrictScalars`.
+We work with arbitrary compatible normed field extensions and self-modelled manifolds. The fibrewise
+linear comparison uses the native self-model over the smaller field. The comparison uses
+{name}`ModelWithCorners.tangentCoordChange_restrictScalars` on chart overlaps; no equality of the
+two tangent-bundle topologies is assumed. Both manifold instances are explicit so that both
+tangent-bundle topologies can be named. The smaller-field instance can always be installed locally
+using
+{name (scope := "TauCeti.Geometry.Manifold.IsManifold.RestrictScalars")}`IsManifold.restrictScalars`.
 
 ## Main results
 
-* `TangentSpace.complexToRealEquiv`: the fibrewise real-linear comparison for `ℝ ⊆ ℂ`.
-* `TangentBundle.restrictScalarsHomeomorph` and `TangentBundle.restrictScalarsDiffeomorph`:
-  the topological and smooth total-space comparisons.
-* `TangentBundle.restrictScalarsHomeomorph_tangentMap`: compatibility with tangent maps.
+* {forward}`TangentSpace.complexToRealEquiv`: the fibrewise real-linear comparison for
+  $`\mathbb{R} \subseteq \mathbb{C}`.
+* {forward}`TangentBundle.restrictScalarsHomeomorph` and
+  {forward}`TangentBundle.restrictScalarsDiffeomorph`: the topological and smooth total-space
+  comparisons.
+* {forward}`TangentBundle.restrictScalarsHomeomorph_tangentMap`: compatibility with tangent maps.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Chapter 1.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Chapter 1.
 -/
 
 public section
@@ -57,12 +65,13 @@ namespace TangentSpace
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M]
 
-/-- The tangent space at `x` of a complex manifold is, over `ℝ`, the tangent space at `x` of the
-underlying real manifold: a tangent vector is read in the same model coordinates on both sides.
-This is the fibre of `TangentBundle.restrictScalarsHomeomorph` for `ℝ ⊆ ℂ`. It is stated only
-for this pair of fields because Mathlib gives tangent spaces over `ℂ` their real structure through
-`Module.complexToReal`; for a general field extension there is no `𝕜`-module structure on tangent
-spaces over `𝕜'`. -/
+/-- The tangent space at {lean}`x` of a complex manifold is, over $`\mathbb{R}`, the tangent space
+at {lean}`x` of the underlying real manifold: a tangent vector is read in the same model coordinates
+on both sides. This is the fibre of {forward}`TangentBundle.restrictScalarsHomeomorph` for
+$`\mathbb{R} \subseteq \mathbb{C}`. It is stated only for this pair of fields because Mathlib gives
+tangent spaces over $`\mathbb{C}` their real structure through {name}`Module.complexToReal`; for a
+general field extension there is no $`\mathbb{k}`-module structure on tangent spaces over
+$`\mathbb{k}'`. -/
 def complexToRealEquiv (x : M) : TangentSpace 𝓘(ℂ, E) x ≃L[ℝ] TangentSpace 𝓘(ℝ, E) x :=
   ((tangentSpaceCastModel 𝓘(ℂ, E) x).restrictScalars ℝ).trans
     (tangentSpaceCastModel 𝓘(ℝ, E) x).symm
@@ -146,10 +155,10 @@ private theorem continuous_restrictScalarsEquiv_symm :
   -- The inverse carrier equivalence fixes the base by its definition.
   convert h using 1 <;> rfl
 
-/-- The tangent bundle over a normed field extension is canonically homeomorphic to the
-tangent bundle of the manifold with scalars restricted. The base point and preferred tangent
-coordinates are unchanged. For `ℝ ⊆ ℂ`, this identifies the complex tangent bundle with the
-real tangent bundle as topological bundles. -/
+/-- The tangent bundle over a normed field extension is canonically homeomorphic to the tangent
+bundle of the manifold with scalars restricted. The base point and preferred tangent coordinates are
+unchanged. For $`\mathbb{R} \subseteq \mathbb{C}`, this identifies the complex tangent bundle with
+the real tangent bundle as topological bundles. -/
 def restrictScalarsHomeomorph : TangentBundle 𝓘(𝕜', E) M ≃ₜ TangentBundle 𝓘(𝕜, E) M where
   toEquiv := restrictScalarsEquiv 𝕜 M
   continuous_toFun := continuous_restrictScalarsEquiv 𝕜 M
@@ -198,7 +207,7 @@ theorem trivializationAt_restrictScalarsHomeomorph_symm (x : M)
     (trivializationAt_restrictScalarsHomeomorph 𝕜 M x
     ((restrictScalarsHomeomorph 𝕜 (𝕜' := 𝕜') M).symm p) hp).symm
 
-/-- The canonical tangent-bundle comparison is `C^n` for the smaller-field product model. -/
+/-- The canonical tangent-bundle comparison is $`C^n` for the smaller-field product model. -/
 theorem contMDiff_restrictScalarsHomeomorph (n : ℕ∞ω) :
     ContMDiff (𝓘(𝕜, E).prod 𝓘(𝕜, E)) (𝓘(𝕜, E).prod 𝓘(𝕜, E)) n
       (restrictScalarsHomeomorph 𝕜 (𝕜' := 𝕜') (E := E) M) := by
@@ -212,7 +221,7 @@ theorem contMDiff_restrictScalarsHomeomorph (n : ℕ∞ω) :
     ((chartAt E p.proj).open_source.mem_nhds (mem_chart_source E p.proj))] with q hq
   exact congrArg Prod.snd (trivializationAt_restrictScalarsHomeomorph 𝕜 M p.proj q hq)
 
-/-- The inverse tangent-bundle comparison is `C^n` for the smaller-field product model. -/
+/-- The inverse tangent-bundle comparison is $`C^n` for the smaller-field product model. -/
 theorem contMDiff_restrictScalarsHomeomorph_symm (n : ℕ∞ω) :
     ContMDiff (𝓘(𝕜, E).prod 𝓘(𝕜, E)) (𝓘(𝕜, E).prod 𝓘(𝕜, E)) n
       (restrictScalarsHomeomorph 𝕜 (𝕜' := 𝕜') (E := E) M).symm := by
@@ -228,7 +237,7 @@ theorem contMDiff_restrictScalarsHomeomorph_symm (n : ℕ∞ω) :
 
 /-- Restriction of scalars commutes with the tangent bundle, as a diffeomorphism over the smaller
 field. The source is the original tangent bundle with its existing bundle charts, read over
-`𝕜`; the target is the tangent bundle of the scalar-restricted manifold. -/
+{lean}`𝕜`; the target is the tangent bundle of the scalar-restricted manifold. -/
 def restrictScalarsDiffeomorph (n : ℕ∞ω) :
     Diffeomorph (𝓘(𝕜, E).prod 𝓘(𝕜, E)) (𝓘(𝕜, E).prod 𝓘(𝕜, E))
       (TangentBundle 𝓘(𝕜', E) M) (TangentBundle 𝓘(𝕜, E) M) n where

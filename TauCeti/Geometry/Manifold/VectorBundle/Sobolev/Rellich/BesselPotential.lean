@@ -9,48 +9,54 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Multiplication
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BesselPotential
 import TauCeti.Analysis.Normed.Operator.Compact.Ehrling
 import TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rellich theorem for the Sobolev spaces of a square chart partition
 
-Let `A` be a square chart partition of a smooth real vector bundle `V → M`
-(`TauCeti.SquareChartPartition`), with its Sobolev spaces `H^s`, `s ∈ ℝ`, of real functionals on
-the bundle tests of `V` (`TauCeti.SquareChartPartition.sobolevSpace`); for instance `A` exists on
-every compact boundaryless manifold (`TauCeti.exists_squareChartPartition`), and the functionals
-include the distributional sections of a bundle whose dual density bundle is `V`. This file proves
-that for real orders `r < s` the inclusion `H^s ⊆ H^r`
-(`TauCeti.SquareChartPartition.inclusion`) is a **compact operator**
-(`TauCeti.SquareChartPartition.isCompactOperator_inclusion`).
+Let $`A` be a square chart partition of a smooth real vector bundle $`V \to M`
+({name}`TauCeti.SquareChartPartition`), with its Sobolev spaces $`H^s`, $`s \in \mathbb{R}`, of real
+functionals on the bundle tests of $`V` ({name}`TauCeti.SquareChartPartition.sobolevSpace`); for
+instance $`A` exists on every compact boundaryless manifold
+({name}`TauCeti.exists_squareChartPartition`), and the functionals include the distributional
+sections of a bundle whose dual density bundle is $`V`. This file proves that for real orders
+$`r < s` the inclusion $`H^s \subseteq H^r` ({name}`TauCeti.SquareChartPartition.inclusion`) is a
+*compact operator* ({forward}`TauCeti.SquareChartPartition.isCompactOperator_inclusion`).
 
-An element of `H^s` is the tuple of the localizations `χᵢ Tᵢⱼ` of a functional `T`, and the
-localization in the `i`-th chart is supported in the compact set `A.chartSupport i`. A Schwartz
-function `φ` equal to `1` on all of these finitely many compact sets therefore fixes every
-component (`TauCeti.SquareChartPartition.smulLeftCLM_apply_of_eqOn_one`), so in each component the
-inclusion is the operator `u ↦ φ u` from `H^s(E, ℂ)` to `H^r(E, ℂ)`, which is compact by the
-Rellich theorem for a common compact support
-(`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`). A map into the finite
-Hilbert sum `⨁ᵢⱼ H^r(E, ℂ)` with compact components is compact, and so is its corestriction to
-the closed subspace `H^r` (`BesselPotentialSpace.isCompactOperator_piLp_of_smulLeftCLM_eq`).
+An element of $`H^s` is the tuple of the localizations $`\chi_i T_{ij}` of a functional $`T`, and
+the localization in the $`i`-th chart is supported in the compact set
+{name}`TauCeti.SquareChartPartition.chartSupport` of $`A` at $`i`. A Schwartz function $`\varphi`
+equal to $`1` on all of these finitely many compact sets therefore fixes every component
+({forward}`TauCeti.SquareChartPartition.smulLeftCLM_apply_of_eqOn_one`), so in each component the
+inclusion is the operator $`u \mapsto \varphi u` from $`H^s(E, \mathbb{C})` to
+$`H^r(E, \mathbb{C})`, which is compact by the Rellich theorem for a common compact support
+({name}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`). A map into the finite
+Hilbert sum $`\bigoplus_{i,j} H^r(E, \mathbb{C})` with compact components is compact, and so is its
+corestriction to the closed subspace $`H^r`
+({name}`BesselPotentialSpace.isCompactOperator_piLp_of_smulLeftCLM_eq`).
 
-With Ehrling's lemma this gives **Ehrling's inequality**: for `t ≤ r < s` and every `ε > 0` there
-is `C` with `‖u‖_{H^r} ≤ ε ‖u‖_{H^s} + C ‖u‖_{H^t}` for all `u ∈ H^s`
-(`TauCeti.SquareChartPartition.exists_norm_inclusion_le_mul_norm_add_mul_norm`).
+With Ehrling's lemma this gives *Ehrling's inequality*: for $`t \le r < s` and every
+$`\varepsilon > 0` there is $`C` with $`\|u\|_{H^r} \le \varepsilon \|u\|_{H^s} + C \|u\|_{H^t}` for
+all $`u \in H^s`
+({forward}`TauCeti.SquareChartPartition.exists_norm_inclusion_le_mul_norm_add_mul_norm`).
 
-Compactness of `H^s ⊆ H^r` is what turns a parametrix of an elliptic operator on a compact
+Compactness of $`H^s \subseteq H^r` is what turns a parametrix of an elliptic operator on a compact
 manifold, inverting it modulo operators of negative order, into the Fredholm property of the
 operator between these Sobolev spaces.
 
 ## Main results
 
-* `TauCeti.SquareChartPartition.isCompactOperator_inclusion`: the Rellich theorem.
-* `TauCeti.SquareChartPartition.exists_norm_inclusion_le_mul_norm_add_mul_norm`: Ehrling's
+* {forward}`TauCeti.SquareChartPartition.isCompactOperator_inclusion`: the Rellich theorem.
+* {forward}`TauCeti.SquareChartPartition.exists_norm_inclusion_le_mul_norm_add_mul_norm`: Ehrling's
   inequality.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds and Rellich's theorem).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, (2.1)–(2.2) (the
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, (2.1)–(2.2) (the
   Sobolev and Rellich lemmas on a compact manifold, in integer order).
 -/
 
@@ -77,9 +83,10 @@ variable {ι : Type*} [Fintype ι]
 
 variable (A : SquareChartPartition ι I F V)
 
-/-- **Localizations are fixed by cutoffs equal to one on the chart supports.** If a Schwartz
-function `φ` equals `1` on the compact set `A.chartSupport i`, then multiplication by `φ` fixes
-every component, in the `i`-th chart, of an element of the Sobolev space `H^s` of `A`. -/
+/-- *Localizations are fixed by cutoffs equal to one on the chart supports.* If a Schwartz function
+{lean}`φ` equals $`1` on the compact set {lean}`A.chartSupport i`, then multiplication by {lean}`φ`
+fixes every component, in the {lean}`i`-th chart, of an element of the Sobolev space $`H^s` of
+{lean}`A`. -/
 theorem smulLeftCLM_apply_of_eqOn_one {s : ℝ} {φ : 𝓢(E, ℂ)} {i : ι}
     (hφ : EqOn φ 1 (A.chartSupport i)) (u : A.sobolevSpace s) (j : Fin (Module.finrank ℝ F)) :
     BesselPotentialSpace.smulLeftCLM s φ (u.val (i, j)) = u.val (i, j) :=
@@ -87,8 +94,8 @@ theorem smulLeftCLM_apply_of_eqOn_one {s : ℝ} {φ : 𝓢(E, ℂ)} {i : ι}
     rw [BesselPotentialSpace.toDistr_smulLeftCLM, ← A.localization_toDistribution s u (i, j)]
     exact A.smulLeftCLM_localization_of_eqOn_one φ.hasTemperateGrowth hφ j _
 
-/-- **The Rellich theorem.** For real orders `r < s`, the inclusion `H^s ⊆ H^r` of the Sobolev
-spaces of a square chart partition is a compact operator. -/
+/-- *The Rellich theorem.* For real orders $`r < s`, the inclusion $`H^s \subseteq H^r` of the
+Sobolev spaces of a square chart partition is a compact operator. -/
 theorem isCompactOperator_inclusion {r s : ℝ} (h : r < s) :
     IsCompactOperator (A.inclusion h.le) := by
   -- A Schwartz function `φ` equal to `1` on the finitely many compact chart supports.
@@ -98,9 +105,9 @@ theorem isCompactOperator_inclusion {r s : ℝ} (h : r < s) :
     (A.isClosed_sobolevSpace r).isClosedEmbedding_subtypeVal
     (fun u k ↦ A.smulLeftCLM_apply_of_eqOn_one (hφ k.1) u k.2) (A.inclusion_apply h.le)
 
-/-- **Ehrling's inequality.** For real orders `t ≤ r < s` and `ε > 0` there is `C ≥ 0` with
-`‖u‖_{H^r} ≤ ε ‖u‖_{H^s} + C ‖u‖_{H^t}` for every `u` in the Sobolev space `H^s` of a square chart
-partition. -/
+/-- *Ehrling's inequality.* For real orders $`t \le r < s` and $`\varepsilon > 0` there is
+$`C \ge 0` with $`\|u\|_{H^r} \le \varepsilon \|u\|_{H^s} + C \|u\|_{H^t}` for every $`u` in the
+Sobolev space $`H^s` of a square chart partition. -/
 theorem exists_norm_inclusion_le_mul_norm_add_mul_norm {r s t : ℝ} (htr : t ≤ r) (hrs : r < s)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ u : A.sobolevSpace s,

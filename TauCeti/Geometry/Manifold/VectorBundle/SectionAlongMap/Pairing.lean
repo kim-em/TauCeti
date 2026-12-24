@@ -7,34 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiability of pairings of sections along a map
 
-For a map `f : N → M` differentiable at `x` and two sections `V`, `W` of a vector bundle `B → M`
-along `f` whose coordinate readings are differentiable at `x`, this file shows that pairing `V`
-and `W` gives a function differentiable at `x`. Near `x`, each field is a finite combination of
-pullbacks of smooth local-frame sections around `f x`, with differentiable coefficients. So a
-pointwise continuous bilinear pairing which pairs differentiable sections to differentiable
-functions pairs `V` and `W` to a differentiable function. For the inner product of a Riemannian
-bundle this follows directly from Mathlib's `MDifferentiableAt.inner_bundle`. No covariant
-derivative is involved.
+For a map $`f : N \to M` differentiable at $`x` and two sections $`V`, $`W` of a vector bundle
+$`B \to M` along $`f` whose coordinate readings are differentiable at $`x`, this file shows that
+pairing $`V` and $`W` gives a function differentiable at $`x`. Near $`x`, each field is a finite
+combination of pullbacks of smooth local-frame sections around $`f(x)`, with differentiable
+coefficients. So a pointwise continuous bilinear pairing which pairs differentiable sections to
+differentiable functions pairs $`V` and $`W` to a differentiable function. For the inner product of
+a Riemannian bundle this follows directly from Mathlib's {name}`MDifferentiableAt.inner_bundle`. No
+covariant derivative is involved.
 
 ## Main results
 
-* `TauCeti.Manifold.mdifferentiableAt_apply_of_mdifferentiableAt_sectionCoord`: a pairing that
-  preserves differentiability of sections, applied to two fields along a differentiable map with
-  differentiable coordinate readings, is differentiable.
-* `TauCeti.Manifold.mdifferentiableAt_inner_of_mdifferentiableAt_sectionCoord`: the inner
+* {forward}`TauCeti.Manifold.mdifferentiableAt_apply_of_mdifferentiableAt_sectionCoord`: a pairing
+  that preserves differentiability of sections, applied to two fields along a differentiable map
+  with differentiable coordinate readings, is differentiable.
+* {forward}`TauCeti.Manifold.mdifferentiableAt_inner_of_mdifferentiableAt_sectionCoord`: the inner
   product of two such fields of a Riemannian bundle is differentiable.
 
 ## References
 
 * The local-frame expansion argument is adapted, via
-  `CovariantDerivative/AlongCurve/Metric.lean`, from
-  `DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean` in the Apache-2.0
-  [`frenzymath/Poincare-Conjecture`](https://github.com/frenzymath/Poincare-Conjecture)
-  repository, revision `24f32e4d600878bfaac6bc2f2f9324175571c321`.
+  {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Metric`,
+  from [DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean][MetricCompatibilityAlong] in
+  the Apache-2.0
+  [frenzymath/Poincare-Conjecture](https://github.com/frenzymath/Poincare-Conjecture) repository,
+  revision [24f32e4d600878bfaac6bc2f2f9324175571c321][PoincareConjecture-24f32e4].
+
+[MetricCompatibilityAlong]: https://github.com/frenzymath/Poincare-Conjecture/blob/24f32e4d600878bfaac6bc2f2f9324175571c321/formalized-sources/DoCarmo/DoCarmoLib/Riemannian/Connection/MetricCompatibilityAlong.lean
+[PoincareConjecture-24f32e4]: https://github.com/frenzymath/Poincare-Conjecture/tree/24f32e4d600878bfaac6bc2f2f9324175571c321
 -/
 
 public section
@@ -62,10 +69,10 @@ variable [FiniteDimensional ℝ F₀] {B : M → Type*} [TopologicalSpace (Total
   [FiberBundle F₀ B] [VectorBundle ℝ F₀ B] [ContMDiffVectorBundle 1 F₀ B I]
   {b : (z : M) → B z →L[ℝ] B z →L[ℝ] ℝ}
 
-/-- For a pointwise continuous bilinear pairing `b` of fibre vectors of `B` that pairs sections
-differentiable at `f x` to a function differentiable at `f x`, and for a map `f` differentiable at
-`x`, `b(V, W)` is differentiable at `x` for any two fields `V`, `W` along `f` whose coordinate
-readings are differentiable at `x`. -/
+/-- For a pointwise continuous bilinear pairing {lean}`b` of fibre vectors of {lean}`B` that pairs
+sections differentiable at {lean}`f x` to a function differentiable at {lean}`f x`, and for a map
+{lean}`f` differentiable at {lean}`x`, $`b(V, W)` is differentiable at {lean}`x` for any two fields
+{lean}`V`, {lean}`W` along {lean}`f` whose coordinate readings are differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_apply_of_mdifferentiableAt_sectionCoord
     (hdiff : ∀ ⦃Y Z : Π z : M, B z⦄, MDiffAt (T% Y) (f x) →
       MDiffAt (T% Z) (f x) → MDiffAt (fun z ↦ b z (Y z) (Z z)) (f x))
@@ -107,8 +114,8 @@ variable {B : M → Type*} [TopologicalSpace (TotalSpace F₀ B)]
   [FiberBundle F₀ B] [VectorBundle ℝ F₀ B] [ContMDiffVectorBundle 1 F₀ B I]
   [IsContMDiffRiemannianBundle I 1 F₀ B]
 
-/-- The inner product of two sections along a map `f` differentiable at `x`, with
-coordinate readings differentiable at `x`, is differentiable at `x`. -/
+/-- The inner product of two sections along a map {lean}`f` differentiable at {lean}`x`, with
+coordinate readings differentiable at {lean}`x`, is differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_inner_of_mdifferentiableAt_sectionCoord
     (hf : MDifferentiableAt J I f x) {V W : ∀ y, B (f y)}
     (hV : MDifferentiableAt J 𝓘(ℝ, F₀) (sectionCoord ℝ (F := F₀) f V (f x)) x)

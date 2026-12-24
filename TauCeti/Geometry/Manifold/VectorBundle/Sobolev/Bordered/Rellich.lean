@@ -10,53 +10,59 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Atlas.Equi
 import TauCeti.Analysis.Sobolev.Local.Compactness
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Atlas.Transfer
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich compactness for Sobolev sections over a surface with boundary
 
-Let `M` be a Hausdorff `Cⁿ` manifold modelled on the closed upper half-plane, for instance a
-compact surface with boundary, let `V → M` be a `Cⁿ` real vector bundle with finite-dimensional
-model fibre `F`, and let `A` be a finite bundle atlas. For `1 ≤ p ≤ ∞` and every order `k` with
-`k + 1 ≤ n`, the inclusion `W^{k+1,p}(V) → W^{k,p}(V)` of the bordered Sobolev spaces
-`TauCeti.BorderedSobolevSection` is a compact operator
-(`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrderL`).
+Let $`M` be a Hausdorff $`C^n` manifold modelled on the closed upper half-plane, for instance a
+compact surface with boundary, let $`V \to M` be a $`C^n` real vector bundle with finite-dimensional
+model fibre $`F`, and let $`A` be a finite bundle atlas. For $`1 \le p \le \infty` and every order
+$`k` with $`k + 1 \le n`, the inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)` of the bordered Sobolev
+spaces {name}`TauCeti.BorderedSobolevSection` is a compact operator
+({forward}`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrderL`).
 
 ## The argument
 
 Compactness into the Sobolev sections is componentwise
-(`TauCeti.SectionChartData.isCompactOperator_of_forall_apply`). The chart image `A.halfImage j`
-need not have its closure inside a set on which the chart data are controlled, so the data are
-read in a larger atlas instead. Enlarge the chart domains: an atlas `B` with the same centres as
-`A` and domains `U j` containing `closure (A.dom j)` (`TauCeti.FiniteBundleAtlas.enlarge`, with
-domains from `TauCeti.FiniteBundleAtlas.exists_open_between_closure_dom_and_isCompact_closure`).
-Sections transfer from `A` to `B`
-(`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`), so the change of atlas
-`TauCeti.BorderedSobolevSection.changeAtlas` is a continuous linear map, and the chart-`j`
-components of an element for `A` are the restrictions to `A.halfImage j` of the
-chart-`j` components of its image for `B`, since the two atlases read sections in the same charts.
-The closure of `A.halfImage j` is compact and lies in the image of chart `j` of `B`, up to the real
-axis, so Rellich compactness up to the real axis
-(`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf`) applies on each component.
+({name}`TauCeti.SectionChartData.isCompactOperator_of_forall_apply`). The chart image
+{name}`TauCeti.FiniteBundleAtlas.halfImage` of $`A` at $`j` need not have its closure inside a set
+on which the chart data are controlled, so the data are read in a larger atlas instead. Enlarge the
+chart domains: an atlas $`B` with the same centres as $`A` and domains $`U(j)` containing
+{name}`closure` of {name}`TauCeti.FiniteBundleAtlas.dom` of $`A` at $`j`
+({name}`TauCeti.FiniteBundleAtlas.enlarge`, with domains from
+{name}`TauCeti.FiniteBundleAtlas.exists_open_between_closure_dom_and_isCompact_closure`). Sections
+transfer from $`A` to $`B`
+({name}`TauCeti.BorderedSobolevSection.exists_chartValueL_ae_eq_halfCoord`), so the change of atlas
+{name}`TauCeti.BorderedSobolevSection.changeAtlas` is a continuous linear map, and the chart-$`j`
+components of an element for $`A` are the restrictions to the chart image
+$`\operatorname{halfImage}_A(j)` of the chart-$`j` components of its image for $`B`, since the two
+atlases read sections in the same charts. The closure of the chart image
+$`\operatorname{halfImage}_A(j)` is compact and lies in the image of chart $`j` of $`B`, up to the
+real axis, so Rellich compactness up to the real axis
+({name}`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf`) applies on each component.
 
-Composing, the inclusion `W^{k+d+1,p}(V) → W^{k,p}(V)` is compact for `k + d + 1 ≤ n`
-(`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrdersL`), and with the injectivity of the
-chart data this gives **Ehrling's inequality**
-(`TauCeti.BorderedSobolevSection.exists_norm_lowerOrdersL_le`), as for bases without boundary
-(`TauCeti.SectionChartData.exists_norm_lowerOrdersL_le`).
+Composing, the inclusion $`W^{k+d+1,p}(V) \to W^{k,p}(V)` is compact for $`k + d + 1 \le n`
+({forward}`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrdersL`), and with the injectivity
+of the chart data this gives *Ehrling's inequality*
+({forward}`TauCeti.BorderedSobolevSection.exists_norm_lowerOrdersL_le`), as for bases without
+boundary ({name}`TauCeti.SectionChartData.exists_norm_lowerOrdersL_le`).
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrderL`: **Rellich's theorem** for
+* {forward}`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrderL`: *Rellich's theorem* for
   Sobolev sections over a base with boundary.
-* `TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrdersL`: `W^{k+d+1,p}(V) → W^{k,p}(V)`
-  is compact.
-* `TauCeti.BorderedSobolevSection.exists_norm_lowerOrdersL_le`: **Ehrling's inequality**
-  `‖w‖_{W^{k,p}} ≤ ε ‖w‖_{W^{k+d+1,p}} + C_ε ‖w‖_{Lᵖ}`.
+* {forward}`TauCeti.BorderedSobolevSection.isCompactOperator_lowerOrdersL`:
+  $`W^{k+d+1,p}(V) \to W^{k,p}(V)` is compact.
+* {forward}`TauCeti.BorderedSobolevSection.exists_norm_lowerOrdersL_le`: *Ehrling's inequality*
+  $`\|w\|_{W^{k,p}} \le \varepsilon \|w\|_{W^{k+d+1,p}} + C_\varepsilon \|w\|_{L^p}`.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -82,9 +88,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M] 
   [ContMDiffVectorBundle n F V closedUpperHalfPlaneModel]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- **Rellich's theorem over a base with boundary.** For a `Cⁿ` vector bundle over a Hausdorff
-`Cⁿ` manifold modelled on the closed upper half-plane, `1 ≤ p ≤ ∞` and `k + 1 ≤ n`, the inclusion
-`W^{k+1,p}(V) → W^{k,p}(V)` of Sobolev sections is a compact operator. -/
+/-- *Rellich's theorem over a base with boundary.* For a $`C^n` vector bundle over a Hausdorff
+$`C^n` manifold modelled on the closed upper half-plane, $`1 \le p \le \infty` and $`k + 1 \le n`,
+the inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)` of Sobolev sections is a compact operator. -/
 theorem isCompactOperator_lowerOrderL (hkn : k + 1 ≤ n)
     (A : FiniteBundleAtlas ClosedUpperHalfPlane M F V) :
     IsCompactOperator (A.halfSectionChartData.lowerOrderL volume p k) := by
@@ -139,22 +145,23 @@ theorem isCompactOperator_lowerOrderL (hkn : k + 1 ≤ n)
   rw [hfun]
   exact hT
 
-/-- **Rellich's theorem over a base with boundary, for any loss of derivatives.** For
-`k + d + 1 ≤ n` and `1 ≤ p ≤ ∞`, the inclusion `W^{k+d+1,p}(V) → W^{k,p}(V)` is a compact
-operator. -/
+/-- *Rellich's theorem over a base with boundary, for any loss of derivatives.* For
+$`k + d + 1 \le n` and $`1 \le p \le \infty`, the inclusion $`W^{k+d+1,p}(V) \to W^{k,p}(V)` is a
+compact operator. -/
 theorem isCompactOperator_lowerOrdersL {d : ℕ} (hkn : k + d + 1 ≤ n)
     (A : FiniteBundleAtlas ClosedUpperHalfPlane M F V) :
     IsCompactOperator (A.halfSectionChartData.lowerOrdersL volume p k (d + 1)) :=
   SectionChartData.isCompactOperator_lowerOrdersL (isCompactOperator_lowerOrderL hkn A)
 
-/-- **Ehrling's inequality over a base with boundary.** For a `Cⁿ` vector bundle over a Hausdorff
-`Cⁿ` manifold modelled on the closed upper half-plane, given by a finite bundle atlas, `1 ≤ p ≤ ∞`,
-orders with `k + d + 1 ≤ n` and every `ε > 0`, there is `C ≥ 0` with
+/-- *Ehrling's inequality over a base with boundary.* For a $`C^n` vector bundle over a Hausdorff
+$`C^n` manifold modelled on the closed upper half-plane, given by a finite bundle atlas,
+$`1 \le p \le \infty`, orders with $`k + d + 1 \le n` and every $`\varepsilon > 0`, there is
+$`C \ge 0` with
 
-`‖w‖_{W^{k,p}} ≤ ε ‖w‖_{W^{k+d+1,p}} + C ‖w‖_{Lᵖ}`
+$`\|w\|_{W^{k,p}} \le \varepsilon \|w\|_{W^{k+d+1,p}} + C \|w\|_{L^p}`
 
-for every `w ∈ W^{k+d+1,p}(V)`, where `‖w‖_{Lᵖ}` is the norm of the chart data of `w`
-(`TauCeti.SectionChartData.chartValuesL`). -/
+for every $`w \in W^{k+d+1,p}(V)`, where $`\|w\|_{L^p}` is the norm of the chart data of $`w`
+({name}`TauCeti.SectionChartData.chartValuesL`). -/
 theorem exists_norm_lowerOrdersL_le {d : ℕ} (hkn : k + d + 1 ≤ n)
     (A : FiniteBundleAtlas ClosedUpperHalfPlane M F V) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ w : BorderedSobolevSection A p (k + (d + 1)),

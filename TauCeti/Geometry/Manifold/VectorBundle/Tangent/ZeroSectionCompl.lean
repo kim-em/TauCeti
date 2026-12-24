@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Topology.VectorBundle.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonzero tangent vectors of a σ-compact manifold
 
-On a σ-compact manifold modelled on a finite-dimensional real space, the nonzero tangent vectors
-are a countable union of compact sets
-(`TauCeti.exists_isCompact_tangentBundle_ne_zero_iff_exists_mem`). This is the tangent-bundle
-case of `TauCeti.isSigmaCompact_zeroSectionCompl`: the manifold is locally compact, and a
-σ-compact locally compact manifold is second countable.
+On a σ-compact manifold modelled on a finite-dimensional real space, the nonzero tangent vectors are
+a countable union of compact sets
+({forward}`TauCeti.exists_isCompact_tangentBundle_ne_zero_iff_exists_mem`). This is the
+tangent-bundle case of {name}`TauCeti.isSigmaCompact_zeroSectionCompl`: the manifold is locally
+compact, and a σ-compact locally compact manifold is second countable.
 -/
 
 public section
@@ -28,8 +31,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M]
 
-/-- **The nonzero tangent vectors of a σ-compact manifold form a σ-compact set.** On a σ-compact
-manifold modelled on a finite-dimensional real space, there are countably many compact sets `L n`
+/-- *The nonzero tangent vectors of a σ-compact manifold form a σ-compact set.* On a σ-compact
+manifold modelled on a finite-dimensional real space, there are countably many compact sets $`L(n)`
 of tangent vectors whose union is the set of nonzero tangent vectors. -/
 theorem exists_isCompact_tangentBundle_ne_zero_iff_exists_mem [SigmaCompactSpace M] :
     ∃ L : ℕ → Set (TangentBundle I M), (∀ n, IsCompact (L n)) ∧

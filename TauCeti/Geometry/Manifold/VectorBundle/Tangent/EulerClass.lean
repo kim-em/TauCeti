@@ -12,59 +12,66 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.EulerNumber
 public import TauCeti.Geometry.Manifold.VectorField.Chart.Linearization
 import TauCeti.Geometry.Manifold.Morse.Generic.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler number of the tangent bundle is the Euler characteristic
 
-Let `M` be a compact boundaryless smooth manifold of dimension `n + 1`, modelled on a real inner
-product space `X`, with a smooth orientation `oM`. Its tangent bundle carries the induced
-orientation (`TauCeti.Manifold.Orientation.toVectorBundleOrientation`), hence an Euler class
-`e(TM) ∈ Hⁿ⁺¹(M; ℤ)`, and `oM` determines a fundamental class `[M]`. This file proves
-`e(TM)[M] = χ(M)` (`TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`),
-where `χ(M)` is the finite-CW Euler characteristic `TauCeti.eulerChar M` for the finite CW type
-of `TauCeti.FiniteCWType.of_isManifold`.
+Let $`M` be a compact boundaryless smooth manifold of dimension $`n + 1`, modelled on a real inner
+product space $`X`, with a smooth orientation $`\mathit{oM}`. Its tangent bundle carries the induced
+orientation ({name}`TauCeti.Manifold.Orientation.toVectorBundleOrientation`), hence an Euler class
+$`e(TM) \in H^{n+1}(M; \mathbb{Z})`, and $`\mathit{oM}` determines a fundamental class $`[M]`. This
+file proves $`e(TM)[M] = \chi(M)`
+({forward}`TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`), where
+$`\chi(M)` is the finite-CW Euler characteristic {name}`TauCeti.eulerChar` of $`M` for the finite CW
+type of {name}`TauCeti.FiniteCWType.of_isManifold`.
 
 The proof evaluates the Euler class on the gradient of a Morse function.
 
-* A vector field `V` read as a section of `TM` has linearization `T_p M → T_p M`
-  (`TauCeti.sectionLinearization`) equal to its chart derivative
-  (`TauCeti.vectorFieldChartDerivative`), the derivative of its coordinate field in the chart at
-  `p` (`TauCeti.sectionLinearization_eq_vectorFieldChartDerivative`).
-* So at a zero `p` with invertible linearization the local index of `V`, the orientation sign of
+* A vector field $`V` read as a section of $`TM` has linearization $`T_p M \to T_p M`
+  ({name}`TauCeti.sectionLinearization`) equal to its chart derivative
+  ({name}`TauCeti.vectorFieldChartDerivative`), the derivative of its coordinate field in the chart
+  at $`p` ({name}`TauCeti.sectionLinearization_eq_vectorFieldChartDerivative`).
+* So at a zero $`p` with invertible linearization the local index of $`V`, the orientation sign of
   its linearization
-  (`TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_ite`), is the sign of
-  the determinant of the chart derivative, since source and target carry the same orientation
-  (`TauCeti.Manifold.Orientation.sectionIndex_eq_sign_det_vectorFieldChartDerivative`). In
-  particular it does not depend on `oM`.
-* For a `C¹` metric (`TauCeti.nonempty_contMDiffRiemannianMetric`) and a Morse function
-  (`TauCeti.exists_isMorse`), the zeros of the gradient are the finitely many critical points, each
-  nondegenerate, and the sum of the signs of the determinants is the alternating sum of the
-  rational Betti numbers (`TauCeti.IsMorse.finsum_sign_det_vectorFieldChartDerivative_mgradient`),
-  which is `eulerChar M` (`TauCeti.eulerChar_eq_sum_range_finrank_singularHomology`).
+  ({name}`TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_ite`), is the
+  sign of the determinant of the chart derivative, since source and target carry the same
+  orientation
+  ({forward}`TauCeti.Manifold.Orientation.sectionIndex_eq_sign_det_vectorFieldChartDerivative`). In
+  particular it does not depend on $`\mathit{oM}`.
+* For a $`C^1` metric ({name}`TauCeti.nonempty_contMDiffRiemannianMetric`) and a Morse function
+  ({name}`TauCeti.exists_isMorse`), the zeros of the gradient are the finitely many critical points,
+  each nondegenerate, and the sum of the signs of the determinants is the alternating sum of the
+  rational Betti numbers
+  ({name}`TauCeti.IsMorse.finsum_sign_det_vectorFieldChartDerivative_mgradient`), which is
+  $`\operatorname{eulerChar}(M)` ({name}`TauCeti.eulerChar_eq_sum_range_finrank_singularHomology`).
 
 Combined with the sum-of-local-indices formula
-(`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`) this is the
-Poincaré–Hopf theorem for the gradient of a Morse function, stated for the Euler class.
+({name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`) this
+is the Poincaré–Hopf theorem for the gradient of a Morse function, stated for the Euler class.
 
 ## Main results
 
-* `TauCeti.Manifold.Orientation.sectionIndex_eq_sign_det_vectorFieldChartDerivative`: at a
+* {forward}`TauCeti.Manifold.Orientation.sectionIndex_eq_sign_det_vectorFieldChartDerivative`: at a
   nondegenerate zero of a vector field the local index is the sign of the determinant of its chart
   derivative.
-* `TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`: `e(TM)[M] = χ(M)`.
+* {forward}`TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`:
+  $`e(TM)[M] = \chi(M)`.
 
 ## Implementation notes
 
-The statements need positive dimension `n + 1`, as do the homological orientation of a smooth
+The statements need positive dimension $`n + 1`, as do the homological orientation of a smooth
 orientation and the local index of a section. The proof goes through a Morse function, so it
 covers smooth manifolds; it does not identify the Euler class with the self-intersection of the
 diagonal.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the Poincaré–Hopf theorem and the index of a gradient field).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), Corollary 11.12 (the Euler number of the tangent bundle).
 -/
 
@@ -87,11 +94,12 @@ section Index
 
 variable [IsManifold 𝓘(ℝ, X) 1 M]
 
-/-- **The local index of a vector field at a nondegenerate zero.** Let `V` be a vector field on a
-boundaryless manifold of dimension `n + 1` oriented by `oM`, and `z` a zero of `V` at which the
-chart derivative of `V` has nonzero determinant (so `V` is differentiable at `z`). Then the local
-index of `V`, as a section of the tangent bundle oriented by `oM`, with respect to the homological
-orientation of `oM`, is the sign of that determinant. -/
+/-- *The local index of a vector field at a nondegenerate zero.* Let {lean}`V` be a vector field on
+a boundaryless manifold of dimension $`n + 1` oriented by {lean}`oM`, and {lean}`z` a zero of
+{lean}`V` at which the chart derivative of {lean}`V` has nonzero determinant (so {lean}`V` is
+differentiable at {lean}`z`). Then the local index of {lean}`V`, as a section of the tangent bundle
+oriented by {lean}`oM`, with respect to the homological orientation of {lean}`oM`, is the sign of
+that determinant. -/
 theorem sectionIndex_eq_sign_det_vectorFieldChartDerivative {V : (x : M) → TangentSpace 𝓘(ℝ, X) x}
     (hV : Continuous fun x ↦ TotalSpace.mk' X x (V x)) {z : M} (hz : V z = 0)
     (hdet : LinearMap.det (vectorFieldChartDerivative 𝓘(ℝ, X) V z) ≠ 0) :
@@ -151,10 +159,10 @@ end Index
 
 variable [CompactSpace M] [IsManifold 𝓘(ℝ, X) ∞ M]
 
-/-- **The Euler number of the tangent bundle is the Euler characteristic.** Let `M` be a compact
-boundaryless smooth manifold of dimension `n + 1` with a smooth orientation `oM`. The Euler class of
-its tangent bundle, oriented by `oM`, evaluated on the fundamental class of `oM`, is the finite-CW
-Euler characteristic of `M`: `e(TM)[M] = χ(M)`. -/
+/-- *The Euler number of the tangent bundle is the Euler characteristic.* Let {lean}`M` be a compact
+boundaryless smooth manifold of dimension $`n + 1` with a smooth orientation {lean}`oM`. The Euler
+class of its tangent bundle, oriented by {lean}`oM`, evaluated on the fundamental class of
+{lean}`oM`, is the finite-CW Euler characteristic of {lean}`M`: $`e(TM)[M] = \chi(M)`. -/
 theorem evalFundamentalClass_eulerClass_eq_eulerChar :
     haveI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, X)) M
     ((oM.toHomologicalOrientation hX).evalFundamentalClass hX (ModuleCat.of ℤ (ULift.{0} ℤ))

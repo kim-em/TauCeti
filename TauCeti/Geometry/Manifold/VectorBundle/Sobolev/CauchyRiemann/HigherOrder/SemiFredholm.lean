@@ -8,52 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Estimate
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Perturbation
 public import TauCeti.Analysis.Normed.Operator.Compact.Estimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The higher-order elliptic estimate for real Cauchy–Riemann operators with rough coefficients
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with a finite
-bundle atlas `A` (so `M` is compact). Let `D = D₀ + α` be a real Cauchy–Riemann operator of class
-`W^{k+1,p}`, `p > 2`: `D₀` is smooth and `α` is a `W^{k+1,p}` zeroth-order term. For `1 < q ≤ p`,
-this file proves the elliptic estimate for its realization
-`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL :
-W^{k+2,q}(Σ, V) → W^{k+1,q}(Σ, Λ^{0,1} ⊗ V)` at the top order of McDuff–Salamon, Theorem C.1.10:
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with a finite
+bundle atlas $`A` (so $`M` is compact). Let $`D = D_0 + \alpha` be a real Cauchy–Riemann operator of
+class $`W^{k+1,p}`, $`p > 2`: $`D_0` is smooth and $`\alpha` is a $`W^{k+1,p}` zeroth-order term.
+For $`1 < q \le p`, this file proves the elliptic estimate for its realization
+{name}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL`,
+$`W^{k+2,q}(\Sigma, V) \to W^{k+1,q}(\Sigma, \Lambda^{0,1} \otimes V)`,
+at the top order of McDuff–Salamon, Theorem C.1.10:
 
-`‖ξ‖_{W^{k+2,q}} ≤ C (‖(D₀ + α) ξ‖_{W^{k+1,q}} + ‖ξ‖_{L^q})`
+$`\|\xi\|_{W^{k+2,q}} \le C \left(\|(D_0 + \alpha) \xi\|_{W^{k+1,q}} + \|\xi\|_{L^q}\right)`
 
-(`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_perturbedSobolevSuccL_add_norm`), and
-deduces that this realization has finite-dimensional kernel and closed range. The case of order
-one, `α ∈ L^p` on `W^{1,q}`, is
-`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_perturbedSobolevL_add_norm`.
+({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_perturbedSobolevSuccL_add_norm`),
+and deduces that this realization has finite-dimensional kernel and closed range. The case of order
+one, $`\alpha \in L^p` on $`W^{1,q}`, is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.SemiFredholm")}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_perturbedSobolevL_add_norm`.
 
 ## The argument
 
-The estimate for `D₀`
-(`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm`) has the error
-term `‖ξ‖_{L^q}`, a compact operator of `ξ` by Rellich's theorem
-(`TauCeti.SobolevSection.isCompactOperator_lowerToZeroL`). The rough term `ξ ↦ (α ξ)^{0,1}` is
-compact (`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevSuccL_sub`), so
-`D₀ + α` satisfies an estimate with a compact error
-(`ContinuousLinearMap.exists_compact_estimate_of_isCompactOperator_sub`). The rough term is not
-small and cannot be absorbed. Instead, the compact error is replaced by the `L^q` norm, which is a
-norm on the kernel of `D₀ + α`
-(`ContinuousLinearMap.exists_norm_le_mul_norm_add_norm_of_compact_estimate`). Peetre's lemma
+The estimate for $`D_0`
+({name}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm`) has the
+error term $`\|\xi\|_{L^q}`, a compact operator of $`\xi` by Rellich's theorem
+({name}`TauCeti.SobolevSection.isCompactOperator_lowerToZeroL`). The rough term
+$`\xi \mapsto (\alpha \xi)^{0,1}` is compact
+({name}`TauCeti.IsRealCauchyRiemannOperator.isCompactOperator_perturbedSobolevSuccL_sub`), so
+$`D_0 + \alpha` satisfies an estimate with a compact error
+({name}`ContinuousLinearMap.exists_compact_estimate_of_isCompactOperator_sub`). The rough term is
+not small and cannot be absorbed. Instead, the compact error is replaced by the $`L^q` norm, which
+is a norm on the kernel of $`D_0 + \alpha`
+({name}`ContinuousLinearMap.exists_norm_le_mul_norm_add_norm_of_compact_estimate`). Peetre's lemma
 gives finite-dimensional kernel and closed range from the compact-error estimate.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_perturbedSobolevSuccL_add_norm`: the
-  elliptic estimate for `D₀ + α` on `W^{k+2,q}`.
-* `TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_ker_perturbedSobolevSuccL`,
-  `TauCeti.IsRealCauchyRiemannOperator.isClosed_range_perturbedSobolevSuccL`: the realization of
-  `D₀ + α` on `W^{k+2,q}` has finite-dimensional kernel and closed range.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_perturbedSobolevSuccL_add_norm`:
+  the elliptic estimate for $`D_0 + \alpha` on $`W^{k+2,q}`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finiteDimensional_ker_perturbedSobolevSuccL`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.isClosed_range_perturbedSobolevSuccL`: the
+  realization of $`D_0 + \alpha` on $`W^{k+2,q}` has finite-dimensional kernel and closed range.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Definition C.1.5, Theorem C.1.10 and its proof in
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Definition C.1.5, Theorem C.1.10 and its proof in
   Appendix C.2 (Theorem C.2.3 and Lemma C.2.2).
-* J. Peetre, *Another approach to elliptic boundary problems*, Comm. Pure Appl. Math. 14 (1961),
+* J. Peetre, _Another approach to elliptic boundary problems_, Comm. Pure Appl. Math. 14 (1961),
   711–731.
 -/
 
@@ -95,8 +100,8 @@ first.
 -/
 
 include hD hDs in
-/-- The elliptic estimate for a smooth real Cauchy–Riemann operator at order `k + 2`, with its
-`L^q` error term written as a compact operator, the Rellich inclusion `W^{k+2,q} → L^q` rescaled
+/-- The elliptic estimate for a smooth real Cauchy–Riemann operator at order $`k + 2`, with its
+$`L^q` error term written as a compact operator, the Rellich inclusion $`W^{k+2,q} \to L^q` rescaled
 by a constant. -/
 private theorem exists_compact_estimate_sobolevSuccL (hq : 1 < q) :
     ∃ (C : ℝ) (K : SobolevSection A volume q (k + 1 + 1) →L[ℝ] SobolevSection A volume q 0),
@@ -110,9 +115,9 @@ private theorem exists_compact_estimate_sobolevSuccL (hq : 1 < q) :
     (SobolevSection.isCompactOperator_lowerToZeroL A volume q (k + 1)) hC
 
 include hD hDs in
-/-- The elliptic estimate for `D₀ + α` at order `k + 2` with a compact error term: the estimate
-for `D₀`, whose compact error is the Rellich inclusion, survives the compact perturbation by the
-rough term. -/
+/-- The elliptic estimate for $`D_0 + \alpha` at order $`k + 2` with a compact error term: the
+estimate for $`D_0`, whose compact error is the Rellich inclusion, survives the compact perturbation
+by the rough term. -/
 private theorem exists_compact_estimate_perturbedSobolevSuccL (hp : 2 < p) (hq : 1 < q)
     (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
@@ -131,12 +136,15 @@ private theorem exists_compact_estimate_perturbedSobolevSuccL (hp : 2 < p) (hq :
   exact h hK hC (by simpa only [FunLike.coe_sub, Pi.sub_def] using hST)
 
 include hD hDs in
-/-- **The elliptic estimate for real Cauchy–Riemann operators of class `W^{k+1,p}`.** On a closed
-surface, let `D₀` be a smooth real Cauchy–Riemann operator, `p > 2`, `1 < q ≤ p` and `α` a
-`W^{k+1,p}` zeroth-order term. There is a constant `C` such that every `ξ ∈ W^{k+2,q}(Σ, V)`
-satisfies `‖ξ‖_{W^{k+2,q}} ≤ C (‖(D₀ + α) ξ‖_{W^{k+1,q}} + ‖ξ‖_{L^q})`, where `(D₀ + α) ξ` is the
-realization `TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL` and `‖ξ‖_{L^q}` is the norm
-of `ξ` in `W^{0,q}(Σ, V)`, all derivatives forgotten (`TauCeti.SectionChartData.lowerToZeroL`). -/
+/-- *The elliptic estimate for real Cauchy–Riemann operators of class $`W^{k+1,p}`.* On a closed
+surface, let $`D_0` be a smooth real Cauchy–Riemann operator, $`p > 2`, $`1 < q \le p` and {lean}`α`
+a $`W^{k+1,p}` zeroth-order term. There is a constant $`C` such that every
+$`\xi \in W^{k+2,q}(\Sigma, V)` satisfies
+$`\|\xi\|_{W^{k+2,q}} \le C \left(\|(D_0 + \alpha) \xi\|_{W^{k+1,q}} + \|\xi\|_{L^q}\right)`, where
+$`(D_0 + \alpha) \xi` is the realization
+{name}`TauCeti.IsRealCauchyRiemannOperator.perturbedSobolevSuccL` and $`\|\xi\|_{L^q}` is the norm
+of $`\xi` in $`W^{0,q}(\Sigma, V)`, all derivatives forgotten
+({name}`TauCeti.SectionChartData.lowerToZeroL`). -/
 theorem exists_norm_le_norm_perturbedSobolevSuccL_add_norm (hp : 2 < p) (hq : 1 < q)
     (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
@@ -156,9 +164,10 @@ theorem exists_norm_le_norm_perturbedSobolevSuccL_add_norm (hp : 2 < p) (hq : 1 
   exact ⟨C', hC'⟩
 
 include hD hDs in
-/-- **Finite-dimensional kernel.** On a closed surface, the realization
-`D₀ + α : W^{k+2,q}(Σ, V) → W^{k+1,q}(Σ, Λ^{0,1} ⊗ V)` of a real Cauchy–Riemann operator with a
-`W^{k+1,p}` zeroth-order term, `p > 2` and `1 < q ≤ p`, has finite-dimensional kernel. -/
+/-- *Finite-dimensional kernel.* On a closed surface, the realization
+$`D_0 + \alpha : W^{k+2,q}(\Sigma, V) \to W^{k+1,q}(\Sigma, \Lambda^{0,1} \otimes V)` of a real
+Cauchy–Riemann operator with a $`W^{k+1,p}` zeroth-order term, $`p > 2` and $`1 < q \le p`, has
+finite-dimensional kernel. -/
 theorem finiteDimensional_ker_perturbedSobolevSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1)) :
@@ -171,9 +180,10 @@ theorem finiteDimensional_ker_perturbedSobolevSuccL (hp : 2 < p) (hq : 1 < q) (h
   exact h hK hC
 
 include hD hDs in
-/-- **Closed range.** On a closed surface, the realization
-`D₀ + α : W^{k+2,q}(Σ, V) → W^{k+1,q}(Σ, Λ^{0,1} ⊗ V)` of a real Cauchy–Riemann operator with a
-`W^{k+1,p}` zeroth-order term, `p > 2` and `1 < q ≤ p`, has closed range. -/
+/-- *Closed range.* On a closed surface, the realization
+$`D_0 + \alpha : W^{k+2,q}(\Sigma, V) \to W^{k+1,q}(\Sigma, \Lambda^{0,1} \otimes V)` of a real
+Cauchy–Riemann operator with a $`W^{k+1,p}` zeroth-order term, $`p > 2` and $`1 < q \le p`, has
+closed range. -/
 theorem isClosed_range_perturbedSobolevSuccL (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) A.tangentHom.closure_dom_subset_baseSet) volume p
       (k + 1)) :

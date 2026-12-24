@@ -8,69 +8,86 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology.Pushforward
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the pushforward of distribution densities along a map proper on a fixed support
 
-Let `f : X → Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
-inner product spaces, and let `C ⊆ X` be a set on which `f` is proper: the part `C ∩ f⁻¹(K)` of `C`
-over every compact `K ⊆ Y` is compact. Every distribution density `T` on `X` supported in `C` then
-has a pushforward `f_* T` to `Y` (`TauCeti.BundleTest.pushforward`,
-`TauCeti.BundleTest.isProperOnSupport_of_dsupport_subset`), `(f_* T) s = T (χ (s ∘ f))` with a
-cutoff `χ` equal to one near `supp T ∩ f⁻¹(supp s)`. Let `Γ` be a cone of nonzero covectors of
-`X`, closed in the complement of the zero section, whose base points lie in `C`. If the wave front
-set of `T` lies in `Γ`, that of `f_* T` lies in the fixed cone
+Let $`f : X \to Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
+inner product spaces, and let $`C \subseteq X` be a set on which $`f` is proper: the part
+$`C \cap f^{-1}(K)` of $`C` over every compact $`K \subseteq Y` is compact. Every distribution
+density $`T` on $`X` supported in $`C` then has a pushforward $`f_* T` to $`Y`
+({name}`TauCeti.BundleTest.pushforward`,
+{name}`TauCeti.BundleTest.isProperOnSupport_of_dsupport_subset`), $`(f_* T)(s) = T(\chi(s \circ f))`
+with a cutoff $`\chi` equal to one near
+$`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. Let $`\Gamma` be a cone of nonzero
+covectors of $`X`, closed in the complement of the zero section, whose base points lie in $`C`. If
+the wave front set of $`T` lies in $`\Gamma`, that of $`f_* T` lies in the fixed cone
 
-`f_* (Γ, C) = {(f x, η) | x ∈ C, (x, η ∘ D f(x)) ∈ Γ, or η ≠ 0 and η ∘ D f(x) = 0}`
+$`f_* (\Gamma, C) = \{(f(x), \eta) \mid x \in C, (x, \eta \circ D f(x)) \in \Gamma, \text{ or } \eta \ne 0 \text{ and } \eta \circ D f(x) = 0\}`
 
-(`ContMDiffMap.covectorPushforward`,
-`TauCeti.BundleTest.waveFrontSet_pushforward_subset_covectorPushforward`), which depends on `Γ` and
-`C` but not on `T`. This file proves that the pushforward is continuous for the normal topologies
-on this carrier (`TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM`):
+({name}`ContMDiffMap.covectorPushforward`,
+{name}`TauCeti.BundleTest.waveFrontSet_pushforward_subset_covectorPushforward`), which depends on
+$`\Gamma` and $`C` but not on $`T`. This file proves that the pushforward is continuous for the
+normal topologies on this carrier
+({forward}`TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM`):
 
-`f_* : {u ∈ 𝓓'_Γ(X) | supp u ⊆ C} →L[ℝ] 𝓓'_{f_* (Γ, C)}(Y)`,
+$`f_*`, a continuous $`\mathbb{R}`-linear map from
+$`\{u \in \mathcal{D}'_{\Gamma}(X) \mid \operatorname{supp}(u) \subseteq C\}` to
+$`\mathcal{D}'_{f_* (\Gamma, C)}(Y)`,
 
-where the source is the subspace `TauCeti.BundleTest.ChartWaveFrontSpace.supportedIn` of the
-space `TauCeti.BundleTest.DensityWaveFrontSpace Γ` of distribution densities. The target cone is
-fixed in advance; it does not vary with the distribution density. Unlike the pushforward
-`f_* (χ ·)` with one fixed cutoff (`TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM`),
-the support of `u` need not be compact.
+where the source is the subspace {name}`TauCeti.BundleTest.ChartWaveFrontSpace.supportedIn` of the
+space {name}`TauCeti.BundleTest.DensityWaveFrontSpace` of distribution densities with wave front
+set in $`\Gamma`. The target cone is fixed in advance; it does not vary with the distribution
+density. Unlike the pushforward $`f_* (\chi \cdot)` with one fixed cutoff
+({name}`TauCeti.BundleTest.DensityWaveFrontSpace.cutoffPushforwardCLM`), the support of $`u` need
+not be compact.
 
-This is the manifold version of the continuity of the pushforward in the normal topology
-(Brouder, Dang and Hélein, §6; `TauCeti.WaveFrontSpace.pushforwardCLM` on open subsets of
-Euclidean spaces).
+This is the manifold version of the continuity of the pushforward in the normal topology (Brouder,
+Dang and Hélein, §6;
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.ProperPushforward")}`TauCeti.WaveFrontSpace.pushforwardCLM`
+on open subsets of Euclidean spaces).
 
 ## The argument
 
-Continuity into `𝓓'_{f_* (Γ, C)}(Y)` is continuity of the readings in the preferred charts `c_α`
-of `Y`, for the Euclidean normal topologies of the chart targets
-(`TauCeti.BundleTest.ChartWaveFrontSpace.continuous_iff`), and each of these is a family of
-estimates involving the values of the reading of `f_* u` on test functions supported in one
-compact set `K ⊆ c_α(dom c_α)`. On those test functions the reading of `f_* u` agrees with that of
-`f_* (χ u)` for any cutoff `χ` equal to one near the compact set `C ∩ f⁻¹(c_α⁻¹(K))`, and
-`f_* (χ ·)` is continuous into `𝓓'_{f_* (Γ, supp χ)}(Y)`.
+Continuity into $`\mathcal{D}'_{f_* (\Gamma, C)}(Y)` is continuity of the readings in the preferred
+charts $`c_{\alpha}` of $`Y`, for the Euclidean normal topologies of the chart targets
+({name}`TauCeti.BundleTest.ChartWaveFrontSpace.continuous_iff`), and each of these is a family of
+estimates involving the values of the reading of $`f_* u` on test functions supported in one compact
+set $`K \subseteq c_{\alpha}(\operatorname{dom}(c_{\alpha}))`. On those test functions the reading
+of $`f_* u` agrees with that of $`f_* (\chi u)` for any cutoff $`\chi` equal to one near the compact
+set $`C \cap f^{-1}(c_{\alpha}^{-1}(K))`, and $`f_* (\chi \cdot)` is continuous into
+$`\mathcal{D}'_{f_* (\Gamma, \operatorname{supp}(\chi))}(Y)`.
 
-The cone `f_* (Γ, supp χ)` may contain covectors outside `f_* (Γ, C)`: the covectors `(f x, η)`
-with `η ≠ 0` and `η ∘ D f(x) = 0` at points `x ∈ supp χ` outside `C`. So a seminorm
-`‖·‖_{φ,V,N}` of the reading of the target, whose data avoid the reading of `f_* (Γ, C)` over
-`K = supp φ`, need not be a seminorm of the reading of `𝓓'_{f_* (Γ, supp χ)}(Y)`. It is one if
-`χ` is supported in the set of points `x` with `f x ∉ c_α⁻¹(K)` or `η ∘ D f(x) ≠ 0` for every
-nonzero covector `η` at `f x` read in `V`. That set is open: near a point it is read, through a
-chart `c_β` of `X`, as the set of points `z` at which the transpose of the derivative of
-`c_α ∘ f ∘ c_β⁻¹` vanishes on no nonzero vector of the closed cone `V`. It contains
-`C ∩ f⁻¹(c_α⁻¹(K))` because the data of the seminorm avoid `f_* (Γ, C)`. The covectors of `Γ`
-itself lie over `C`, so they contribute only covectors of `f_* (Γ, C)`.
+The cone $`f_* (\Gamma, \operatorname{supp}(\chi))` may contain covectors outside
+$`f_* (\Gamma, C)`: the covectors $`(f x, \eta)` with $`\eta \ne 0` and $`\eta \circ D f(x) = 0` at
+points $`x \in \operatorname{supp}(\chi)` outside $`C`. So a seminorm $`\|\cdot\|_{\varphi,V,N}` of
+the reading of the target, whose data avoid the reading of $`f_* (\Gamma, C)` over
+$`K = \operatorname{supp}(\varphi)`, need not be a seminorm of the reading of
+$`\mathcal{D}'_{f_* (\Gamma, \operatorname{supp}(\chi))}(Y)`. It is one if $`\chi` is supported in
+the set of points $`x` with $`f x \notin c_{\alpha}^{-1}(K)` or $`\eta \circ D f(x) \ne 0` for every
+nonzero covector $`\eta` at $`f(x)` read in $`V`. That set is open: near a point it is read, through
+a chart $`c_{\beta}` of $`X`, as the set of points $`z` at which the transpose of the derivative of
+$`c_{\alpha} \circ f \circ c_{\beta}^{-1}` vanishes on no nonzero vector of the closed cone $`V`. It
+contains $`C \cap f^{-1}(c_{\alpha}^{-1}(K))` because the data of the seminorm avoid
+$`f_* (\Gamma, C)`. The covectors of $`\Gamma` itself lie over $`C`, so they contribute only
+covectors of $`f_* (\Gamma, C)`.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM`: the pushforward
-  `f_* : supportedIn (densityChartReadings I) Γ C →L[ℝ] 𝓓'_{f_* (Γ, C)}(Y)`.
-* `TauCeti.BundleTest.DensityWaveFrontSpace.toFunctional_pushforwardCLM`: it is
-  `TauCeti.BundleTest.pushforward`.
+* {forward}`TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM`: the pushforward $`f_*`, a
+  continuous $`\mathbb{R}`-linear map from
+  {name}`TauCeti.BundleTest.ChartWaveFrontSpace.supportedIn` applied to
+  {name}`TauCeti.BundleTest.densityChartReadings` of $`I`, $`\Gamma` and $`C` to
+  $`\mathcal{D}'_{f_* (\Gamma, C)}(Y)`.
+* {forward}`TauCeti.BundleTest.DensityWaveFrontSpace.toFunctional_pushforwardCLM`: it is
+  {name}`TauCeti.BundleTest.pushforward`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.13 (the wave front set of a pushforward along a map proper on the
   support) and §8.2 (the wave front set on a manifold, after Theorem 8.2.4).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -106,10 +123,11 @@ open ChartWaveFrontSpace
 variable {f : C^∞⟮I, X; J, Y⟯} {Γ : Set (CotangentBundle I X)} {C : Set X}
 
 omit [I.Boundaryless] in
-/-- **The pushforward agrees with a pushforward with a cutoff where the cutoff is one.** Let `T`
-be supported in `C` and `χ` equal to one near `C ∩ f⁻¹(c_α⁻¹(K))` for a compact set `K` of the
-target of the preferred chart `c_α` of `Y`. Then the readings in `c_α` of `f_* T` and `f_* (χ T)`
-agree on the test functions supported in `K`. -/
+/-- *The pushforward agrees with a pushforward with a cutoff where the cutoff is one.* Let {lean}`T`
+be supported in {lean}`C` and {lean}`χ` equal to one near $`C \cap f^{-1}(c_{\alpha}^{-1}(K))` for a
+compact set {lean}`K` of the target of the preferred chart $`c_{\alpha}` of {lean}`Y`. Then the
+readings in $`c_{\alpha}` of $`f_* T` and $`f_* (\chi T)` agree on the test functions supported in
+{lean}`K`. -/
 private theorem isVanishingOn_densityReading_pushforward_sub
     {T : BundleTest I ℝ (Trivial X ℝ) →L_c[ℝ] ℝ} (hT : IsProperOnSupport ⇑T f)
     (hTC : dsupport ⇑T ⊆ C) {χ : C^∞⟮I, X; ℝ⟯} (hχc : HasCompactSupport χ) (α : Y) {K : Set E'}
@@ -132,9 +150,10 @@ private theorem isVanishingOn_densityReading_pushforward_sub
   rwa [← hsub, densityReading_def]
 
 omit [T2Space X] in
-/-- Over a compact subset `K` of the domain of the preferred chart `c_α` of `Y`, the points `x` at
-which `η ∘ D f(x)` is nonzero for every nonzero covector `η` at `f x` read in a closed cone `V`
-form, together with the points off `f⁻¹(K)`, an open set. -/
+/-- Over a compact subset {lean}`K` of the domain of the preferred chart $`c_{\alpha}` of {lean}`Y`,
+the points $`x` at which $`\eta \circ D f(x)` is nonzero for every nonzero covector $`\eta` at
+$`f(x)` read in a closed cone {lean}`V` form, together with the points off $`f^{-1}(K)`, an open
+set. -/
 private theorem isOpen_setOf_comp_mfderiv_eq_zero_imp (α : Y) {K : Set Y} (hK : IsCompact K)
     (hKc : K ⊆ (scalarDensityChart J α).source) {V : Set E'} (hV : IsClosed V)
     (hVcone : ∀ t : ℝ, 0 < t → ∀ ζ ∈ V, t • ζ ∈ V) :
@@ -182,11 +201,11 @@ private theorem isOpen_setOf_comp_mfderiv_eq_zero_imp (α : Y) {K : Set Y} (hK :
         f.contMDiff.continuous.continuousAt η).2 h0))
 
 omit [I.Boundaryless] in
-/-- **A cutoff for a compact set of a chart target.** For a compact set `K` of the target of the
-preferred chart `c_α` of `Y` and an open set `W` containing `C ∩ f⁻¹(c_α⁻¹(K))`, there is a
-compactly supported smooth function `χ` supported in `W`, such that the readings in `c_α` of
-`f_* T` and `f_* (χ T)` agree on the test functions supported in `K`, for every `T` supported in
-`C`. -/
+/-- *A cutoff for a compact set of a chart target.* For a compact set {lean}`K` of the target of the
+preferred chart $`c_{\alpha}` of {lean}`Y` and an open set {lean}`W` containing
+$`C \cap f^{-1}(c_{\alpha}^{-1}(K))`, there is a compactly supported smooth function $`\chi`
+supported in {lean}`W`, such that the readings in $`c_{\alpha}` of $`f_* T` and $`f_* (\chi T)`
+agree on the test functions supported in {lean}`K`, for every $`T` supported in {lean}`C`. -/
 private theorem exists_cutoff_isVanishingOn_densityReading_pushforward_sub
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K)) (α : Y) {K : Set E'}
     (hK : IsCompact K) (hKc : K ⊆ (scalarDensityChart J α).target) {W : Set X} (hW : IsOpen W)
@@ -209,9 +228,10 @@ variable (hΓ : IsOpen (zeroSectionCompl (E →L[ℝ] ℝ) (fun x : X ↦ Tangen
   (hΓ0 : ∀ p ∈ Γ, p.snd ≠ 0)
 
 include hΓ hcone hΓ0 in
-/-- The reading in the preferred chart `c_α` of `Y` of the pushforward `f_* u` of the members of
-`𝓓'_Γ(X)` supported in `C` depends continuously on `u`, as a distribution on the chart target:
-near each point it is the reading of a pushforward `f_* (χ u)` with a cutoff. -/
+/-- The reading in the preferred chart $`c_{\alpha}` of {lean}`Y` of the pushforward $`f_* u` of the
+members of $`\mathcal{D}'_{\Gamma}(X)` supported in {lean}`C` depends continuously on $`u`, as a
+distribution on the chart target: near each point it is the reading of a pushforward $`f_* (\chi u)`
+with a cutoff. -/
 private theorem continuous_densityReading_pushforward
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K)) (α : Y) :
     Continuous fun u : ChartWaveFrontSpace.supportedIn (densityChartReadings I) Γ C ↦
@@ -245,9 +265,10 @@ private theorem continuous_densityReading_pushforward
   exact (sub_eq_zero.1 h).symm
 
 include hΓ hcone hΓ0 in
-/-- The decay estimates of the readings in the preferred chart `c_α` of `Y` of the pushforwards
-`f_* u` of the members of `𝓓'_Γ(X)` supported in `C`, for the data `(φ, V, N)` of a seminorm of the
-reading of `𝓓'_{f_* (Γ, C)}(Y)`, are bounded by a continuous function of `u`. -/
+/-- The decay estimates of the readings in the preferred chart $`c_{\alpha}` of {lean}`Y` of the
+pushforwards $`f_* u` of the members of $`\mathcal{D}'_{\Gamma}(X)` supported in {lean}`C`, for the
+data $`(\varphi, V, N)` of a seminorm of the reading of $`\mathcal{D}'_{f_* (\Gamma, C)}(Y)`, are
+bounded by a continuous function of $`u`. -/
 private theorem exists_continuous_decay_le
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K))
     (hΓC : ∀ p ∈ Γ, p.proj ∈ C) (α : Y)
@@ -313,15 +334,16 @@ private theorem exists_continuous_decay_le
   simpa [B] using TauCeti.WaveFrontSpace.le_seminorm i' (B u) hη
 
 include hΓ hcone hΓ0 in
-/-- **Continuity of the pushforward along a map proper on a fixed support.** Let `f` be proper on
-`C`: the part `C ∩ f⁻¹(K)` of `C` over every compact `K ⊆ Y` is compact. Let `Γ` be a cone of
-nonzero covectors of `X`, closed in the complement of the zero section, whose base points lie in
-`C`. Then the pushforward `T ↦ f_* T` (`TauCeti.BundleTest.pushforward`) is a continuous linear map
-from the members of `𝓓'_Γ(X)` supported in `C` to `𝓓'_{f_* (Γ, C)}(Y)`, for the normal
-topologies, where `f_* (Γ, C)` is the fixed cone `ContMDiffMap.covectorPushforward` of the
-covectors `(f x, η)`, `x ∈ C`, with `(x, η ∘ D f(x)) ∈ Γ`, or `η ≠ 0` and `η ∘ D f(x) = 0`, which
-contains the wave front set of every such pushforward by Hörmander's bound (Hörmander,
-Theorem 8.2.13). -/
+/-- *Continuity of the pushforward along a map proper on a fixed support.* Let {lean}`f` be proper
+on {lean}`C`: the part $`C \cap f^{-1}(K)` of {lean}`C` over every compact $`K \subseteq Y` is
+compact. Let {lean}`Γ` be a cone of nonzero covectors of {lean}`X`, closed in the complement of the
+zero section, whose base points lie in {lean}`C`. Then the pushforward $`T \mapsto f_* T`
+({name}`TauCeti.BundleTest.pushforward`) is a continuous linear map from the members of
+$`\mathcal{D}'_{\Gamma}(X)` supported in {lean}`C` to $`\mathcal{D}'_{f_* (\Gamma, C)}(Y)`, for the
+normal topologies, where $`f_* (\Gamma, C)` is the fixed cone
+{name}`ContMDiffMap.covectorPushforward` of the covectors $`(f x, \eta)`, $`x \in C`, with
+$`(x, \eta \circ D f(x)) \in \Gamma`, or $`\eta \ne 0` and $`\eta \circ D f(x) = 0`, which contains
+the wave front set of every such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). -/
 def pushforwardCLM (f : C^∞⟮I, X; J, Y⟯)
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K)) (hΓC : ∀ p ∈ Γ, p.proj ∈ C) :
     ChartWaveFrontSpace.supportedIn (densityChartReadings I) Γ C →L[ℝ]
@@ -351,8 +373,8 @@ def pushforwardCLM (f : C^∞⟮I, X; J, Y⟯)
           (by simpa [A] using hgi u)⟩⟩
 
 include hΓ hcone hΓ0 in
-/-- The pushforward `TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM` is
-`TauCeti.BundleTest.pushforward`. -/
+/-- The pushforward {name}`TauCeti.BundleTest.DensityWaveFrontSpace.pushforwardCLM` is
+{name}`TauCeti.BundleTest.pushforward`. -/
 @[simp]
 theorem toFunctional_pushforwardCLM (f : C^∞⟮I, X; J, Y⟯)
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K)) (hΓC : ∀ p ∈ Γ, p.proj ∈ C)

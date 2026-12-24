@@ -9,72 +9,85 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.ComplexMethod.Retract
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex interpolation of the Sobolev spaces of a vector bundle
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E → M` a smooth complex vector bundle with model fibre
-`V` and a basis `(b_k)` of `V`. Read the smooth sections of `E` through finitely many cutoffs `ψᵢ`
-in charts `eᵢ` whose readings `ψᵢ ∘ eᵢ` on `M` add up to `1`, trivializations `tᵢ` of `E`, and
-smooth functions `ρᵢ` supported in their base sets and equal to `1` on `eᵢ⁻¹(supp ψᵢ)`. The Sobolev
-space `H^s(M; E)` of these data (`TauCeti.sectionChartSobolevSpace`) is the closure of the chart
-readings `(ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹))ᵢₖ` of the smooth sections in the Hilbert sum
-`⨁ᵢₖ H^s(ℝⁿ)`. This file proves that the scale `H^s(M; E)` is stable under Calderón's complex
-interpolation: for real orders `s₀`, `s₁` and `0 ≤ θ ≤ 1`,
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E \to M` a smooth complex vector bundle
+with model fibre $`V` and a basis $`(b_k)` of $`V`. Read the smooth sections of $`E` through
+finitely many cutoffs $`\psi_i` in charts $`e_i` whose readings $`\psi_i \circ e_i` on $`M` add up
+to $`1`, trivializations $`t_i` of $`E`, and smooth functions $`\rho_i` supported in their base sets
+and equal to $`1` on $`e_i^{-1}(\operatorname{supp}(\psi_i))`. The Sobolev space $`H^s(M; E)` of
+these data ({name}`TauCeti.sectionChartSobolevSpace`) is the closure of the chart readings
+$`(\psi_i \cdot (\rho_i b_k^*(t_i u) \circ e_i^{-1}))_{ik}` of the smooth sections in the Hilbert
+sum $`\bigoplus_{ik} H^s(\mathbb{R}^n)`. This file proves that the scale $`H^s(M; E)` is stable
+under Calderón's complex interpolation: for real orders $`s_0`, $`s_1` and $`0 \le \theta \le 1`,
 
-`[H^{s₀}(M; E), H^{s₁}(M; E)]_θ = H^{s_θ}(M; E)`, `s_θ = (1 - θ) s₀ + θ s₁`,
+$`[H^{s_0}(M; E), H^{s_1}(M; E)]_{\theta} = H^{s_{\theta}}(M; E)`,
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`,
 
-with equivalent norms (`TauCeti.sectionChartSobolevComplexMethodEquiv`). Here
-`(H^{s₀}(M; E), H^{s₁}(M; E))` is the compatible couple of both spaces included in
-`H^{min s₀ s₁}(M; E)` (`TauCeti.sectionChartSobolevCouple`), and the isomorphism is compatible with
-these inclusions. In membership form, an element of `H^{s₀}(M; E) + H^{s₁}(M; E)` lies in
-`[H^{s₀}(M; E), H^{s₁}(M; E)]_θ` exactly when it lies in `H^{s_θ}(M; E)`
-(`TauCeti.exists_complexMethodSpace_toSum_eq_iff_mem_range_sectionChartSobolevInclusion`).
-Through the interpolation of operators (`TauCeti.CompatibleCouple.ComplexMethodSpace.map`), this
-passes bounds proved at two orders, for instance at the integer orders of the powers of an
+with equivalent norms ({forward}`TauCeti.sectionChartSobolevComplexMethodEquiv`). Here
+$`(H^{s_0}(M; E), H^{s_1}(M; E))` is the compatible couple of both spaces included in
+$`H^{\min(s_0, s_1)}(M; E)` ({forward}`TauCeti.sectionChartSobolevCouple`), and the isomorphism is
+compatible with these inclusions. In membership form, an element of $`H^{s_0}(M; E) + H^{s_1}(M; E)`
+lies in $`[H^{s_0}(M; E), H^{s_1}(M; E)]_{\theta}` exactly when it lies in $`H^{s_{\theta}}(M; E)`
+({forward}`TauCeti.exists_complexMethodSpace_toSum_eq_iff_mem_range_sectionChartSobolevInclusion`).
+Through the interpolation of operators ({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.map`),
+this passes bounds proved at two orders, for instance at the integer orders of the powers of an
 elliptic operator between bundles, to every intermediate real order: an operator
-`T : H^{r_θ}(M; E) → H^{c_θ}(M; E)` agreeing on smooth sections with operators `T₀` and `T₁` at the
-orders `r₀`, `r₁` and `c₀`, `c₁` satisfies `‖T‖ ≤ C ‖T₀‖ ^ (1 - θ) ‖T₁‖ ^ θ` with `C` depending only
-on the orders (`TauCeti.exists_opNorm_le_mul_rpow_mul_rpow_of_toSectionChartSobolevSpace`). It is
-the bundle form of `TauCeti.chartSobolevComplexMethodEquiv`, the case of functions.
+$`T : H^{r_{\theta}}(M; E) \to H^{c_{\theta}}(M; E)` agreeing on smooth sections with operators
+$`T_0` and $`T_1` at the orders $`r_0`, $`r_1` and $`c_0`, $`c_1` satisfies
+$`\|T\| \le C \|T_0\|^{1 - \theta} \|T_1\|^{\theta}` with $`C` depending only on the orders
+({forward}`TauCeti.exists_opNorm_le_mul_rpow_mul_rpow_of_toSectionChartSobolevSpace`). It is the
+bundle form of
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.ComplexInterpolation")}`TauCeti.chartSobolevComplexMethodEquiv`,
+the case of functions.
 
 ## The argument
 
-This is the Euclidean identity `[H^{s₀}(ℝⁿ), H^{s₁}(ℝⁿ)]_θ = H^{s_θ}(ℝⁿ)`
-(`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`) transported to `E` along
+This is the Euclidean identity
+$`[H^{s_0}(\mathbb{R}^n), H^{s_1}(\mathbb{R}^n)]_{\theta} = H^{s_{\theta}}(\mathbb{R}^n)`
+({name}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodEquiv`) transported to $`E` along
 retractions (Bergh–Löfström, Theorem 6.4.2), as in Triebel's construction of function spaces on
-manifolds. Choose cutoffs `χᵢ` in the charts `eᵢ` equal to `1` on the supports of the `ψᵢ`
-(`TestFunction.exists_forall_eq_one_of_mem_tsupport`). The **reconstruction**
-(`TauCeti.sectionChartSobolevReconstruction`)
+manifolds. Choose cutoffs $`\chi_i` in the charts $`e_i` equal to $`1` on the supports of the
+$`\psi_i` ({name}`TestFunction.exists_forall_eq_one_of_mem_tsupport`). The *reconstruction*
+({name}`TauCeti.sectionChartSobolevReconstruction`)
 
-`(wᵢₖ)ᵢₖ ↦ ∑ᵢₖ ((χᵢ wᵢₖ) ∘ eᵢ) ρᵢ tᵢ⁻¹ b_k`, `⨁ᵢₖ H^s(ℝⁿ) → H^s(M; E)`,
+$`(w_{ik})_{ik} \mapsto \sum_{ik} ((\chi_i w_{ik}) \circ e_i) \rho_i t_i^{-1} b_k`,
+$`\bigoplus_{ik} H^s(\mathbb{R}^n) \to H^s(M; E)`,
 
-is a left inverse of the inclusion `H^s(M; E) ⊆ ⨁ᵢₖ H^s(ℝⁿ)`
-(`TauCeti.sectionChartSobolevReconstruction_coe`). The same `χᵢ` serve for every order `s`, and the
-reconstructions of different orders commute with the inclusions
-(`TauCeti.sectionChartSobolevInclusion_sectionChartSobolevReconstruction`). So
-`(H^{s₀}(M; E), H^{s₁}(M; E))` is a retract of the couple `(⨁ᵢₖ H^{s₀}(ℝⁿ), ⨁ᵢₖ H^{s₁}(ℝⁿ))`,
-and the interpolation of such retracts
-(`TauCeti.CompatibleCouple.besselPotentialRangeClosureComplexMethodEquiv`) gives the isomorphism.
-The same theorem gives the case of functions.
+is a left inverse of the inclusion $`H^s(M; E) \subseteq \bigoplus_{ik} H^s(\mathbb{R}^n)`
+({name}`TauCeti.sectionChartSobolevReconstruction_coe`). The same $`\chi_i` serve for every order
+$`s`, and the reconstructions of different orders commute with the inclusions
+({name}`TauCeti.sectionChartSobolevInclusion_sectionChartSobolevReconstruction`). So
+$`(H^{s_0}(M; E), H^{s_1}(M; E))` is a retract of the couple
+$`(\bigoplus_{ik} H^{s_0}(\mathbb{R}^n), \bigoplus_{ik} H^{s_1}(\mathbb{R}^n))`, and the
+interpolation of such retracts
+({name}`TauCeti.CompatibleCouple.besselPotentialRangeClosureComplexMethodEquiv`) gives the
+isomorphism. The same theorem gives the case of functions.
 
 ## Main declarations
 
-* `TauCeti.sectionChartSobolevCouple`: the compatible couple `(H^{s₀}(M; E), H^{s₁}(M; E))`.
-* `TauCeti.sectionChartSobolevComplexMethodEquiv`: the isomorphism
-  `[H^{s₀}(M; E), H^{s₁}(M; E)]_θ ≃L[ℂ] H^{s_θ}(M; E)`.
-* `TauCeti.exists_complexMethodSpace_toSum_eq_iff_mem_range_sectionChartSobolevInclusion`:
-  membership in `[H^{s₀}(M; E), H^{s₁}(M; E)]_θ` is membership in `H^{s_θ}(M; E)`.
-* `TauCeti.exists_opNorm_le_mul_rpow_mul_rpow_of_toSectionChartSobolevSpace`: interpolation of the
-  norms of operators on the Sobolev scale.
+* {forward}`TauCeti.sectionChartSobolevCouple`: the compatible couple
+  $`(H^{s_0}(M; E), H^{s_1}(M; E))`.
+* {forward}`TauCeti.sectionChartSobolevComplexMethodEquiv`: the isomorphism
+  $`[H^{s_0}(M; E), H^{s_1}(M; E)]_{\theta} \simeq H^{s_{\theta}}(M; E)` (a continuous
+  $`\mathbb{C}`-linear equivalence).
+* {forward}`TauCeti.exists_complexMethodSpace_toSum_eq_iff_mem_range_sectionChartSobolevInclusion`:
+  membership in $`[H^{s_0}(M; E), H^{s_1}(M; E)]_{\theta}` is membership in $`H^{s_{\theta}}(M; E)`.
+* {forward}`TauCeti.exists_opNorm_le_mul_rpow_mul_rpow_of_toSectionChartSobolevSpace`: interpolation
+  of the norms of operators on the Sobolev scale.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
   1976, Theorem 6.4.2 (interpolation of retracts) and Theorem 6.4.5 (7).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts, and their interpolation).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles over compact manifolds, defined through charts,
   local frames and a partition of unity).
 -/
@@ -100,16 +113,16 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (ρ : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet)
   (b : Module.Basis κ ℂ V)
 
-/-! ### The couple `(H^{s₀}(M; E), H^{s₁}(M; E))` -/
+/-! ### The couple $`(H^{s_0}(M; E), H^{s_1}(M; E))` -/
 
 section Couple
 
 variable (s₀ s₁ : ℝ)
 
-/-- The compatible couple `(H^{s₀}(M; E), H^{s₁}(M; E))` of the Sobolev spaces of sections of `E`
-read through the cutoffs `ψᵢ` in the charts `eᵢ`, the trivializations `tᵢ` with cutoffs `ρᵢ` and
-the basis `(b_k)`, both included in `H^{min s₀ s₁}(M; E)`
-(`TauCeti.sectionChartSobolevInclusion`). -/
+/-- The compatible couple $`(H^{s_0}(M; E), H^{s_1}(M; E))` of the Sobolev spaces of sections of
+{lean}`E` read through the cutoffs $`\psi_i` in the charts $`e_i`, the trivializations $`t_i` with
+cutoffs $`\rho_i` and the basis $`(b_k)`, both included in $`H^{\min(s_0, s_1)}(M; E)`
+({name}`TauCeti.sectionChartSobolevInclusion`). -/
 def sectionChartSobolevCouple :
     CompatibleCouple ℂ (sectionChartSobolevSpace he ψ t ρ hρ b s₀)
       (sectionChartSobolevSpace he ψ t ρ hρ b s₁)
@@ -131,10 +144,10 @@ theorem sectionChartSobolevCouple_embed₁_apply (x : sectionChartSobolevSpace h
       sectionChartSobolevInclusion he ψ t ρ hρ b (min_le_right s₀ s₁) x :=
   besselPotentialRangeClosure_embed₁_apply _ _ x
 
-/-- Operators `T₀ : H^{r₀}(M; E) → H^{c₀}(M; E)` and `T₁ : H^{r₁}(M; E) → H^{c₁}(M; E)` that agree
-on smooth sections after inclusion into `H^{min c₀ c₁}(M; E)` agree on the intersection of the
-couple `(H^{r₀}(M; E), H^{r₁}(M; E))`. This is the compatibility hypothesis of the interpolated
-operator `TauCeti.CompatibleCouple.ComplexMethodSpace.map`. -/
+/-- Operators $`T_0 : H^{r_0}(M; E) \to H^{c_0}(M; E)` and $`T_1 : H^{r_1}(M; E) \to H^{c_1}(M; E)`
+that agree on smooth sections after inclusion into $`H^{\min(c_0, c_1)}(M; E)` agree on the
+intersection of the couple $`(H^{r_0}(M; E), H^{r_1}(M; E))`. This is the compatibility hypothesis
+of the interpolated operator {name}`TauCeti.CompatibleCouple.ComplexMethodSpace.map`. -/
 theorem sectionChartSobolevCouple_fstToSum_eq_sndToSum_of_toSectionChartSobolevSpace
     {r₀ r₁ c₀ c₁ : ℝ}
     {T₀ : sectionChartSobolevSpace he ψ t ρ hρ b r₀ →L[ℂ] sectionChartSobolevSpace he ψ t ρ hρ b c₀}
@@ -186,8 +199,10 @@ section ComplexMethod
 
 variable [T2Space M] {s₀ s₁ θ : ℝ}
 
-/-- The reconstruction `⨁ᵢₖ H^s(ℝⁿ) → H^s(M; E)` at chosen cutoffs `χᵢ = 1` on the supports of the
-`ψᵢ`: the retraction onto `H^s(M; E)` that the complex interpolation is transported along. -/
+/-- The reconstruction $`\bigoplus_{ik} H^s(\mathbb{R}^n) \to H^s(M; E)` at chosen cutoffs
+$`\chi_i = 1` on the supports of the $`\psi_i`: the retraction onto $`H^s(M; E)` that the complex
+interpolation is transported along.
+-/
 private abbrev sectionChartSobolevRetraction (s : ℝ) :=
   sectionChartSobolevReconstruction he ψ t ρ hρ b
     (TestFunction.exists_forall_eq_one_of_mem_tsupport ψ).choose s
@@ -208,13 +223,14 @@ private theorem sectionChartSobolevRetraction_coe
     (TestFunction.exists_forall_eq_one_of_mem_tsupport ψ).choose_spec x
 
 variable (s₀ s₁) in
-/-- **Complex interpolation of the Sobolev spaces of a vector bundle.** For sections of `E` read
-through a chart partition `ψᵢ`, trivializations `tᵢ` with cutoffs `ρᵢ = 1` on `eᵢ⁻¹(supp ψᵢ)` and
-a basis `(b_k)`, real orders `s₀`, `s₁` and `0 ≤ θ ≤ 1`, Calderón's complex interpolation space
-`[H^{s₀}(M; E), H^{s₁}(M; E)]_θ` of the couple `TauCeti.sectionChartSobolevCouple` is the Sobolev
-space `H^{s_θ}(M; E)`, `s_θ = (1 - θ) s₀ + θ s₁`, with equivalent norms. The isomorphism is
-compatible with the inclusions into `H^{min s₀ s₁}(M; E)`
-(`TauCeti.sectionChartSobolevInclusion_sectionChartSobolevComplexMethodEquiv`). -/
+/-- *Complex interpolation of the Sobolev spaces of a vector bundle.* For sections of {lean}`E` read
+through a chart partition $`\psi_i`, trivializations $`t_i` with cutoffs $`\rho_i = 1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))` and a basis $`(b_k)`, real orders {lean}`s₀`, {lean}`s₁`
+and $`0 \le \theta \le 1`, Calderón's complex interpolation space
+$`[H^{s_0}(M; E), H^{s_1}(M; E)]_{\theta}` of the couple {name}`TauCeti.sectionChartSobolevCouple`
+is the Sobolev space $`H^{s_{\theta}}(M; E)`, $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`, with
+equivalent norms. The isomorphism is compatible with the inclusions into $`H^{\min(s_0, s_1)}(M; E)`
+({forward}`TauCeti.sectionChartSobolevInclusion_sectionChartSobolevComplexMethodEquiv`). -/
 def sectionChartSobolevComplexMethodEquiv
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (hθ : θ ∈ Icc 0 1) :
@@ -226,8 +242,8 @@ def sectionChartSobolevComplexMethodEquiv
     (sectionChartSobolevInclusion_sectionChartSobolevRetraction he ψ t ρ hρ b)
     (sectionChartSobolevRetraction_coe he ψ t ρ hρ b hψ hρψ) s₀ s₁ hθ
 
-/-- The inverse of `TauCeti.sectionChartSobolevComplexMethodEquiv` lies over the inclusion
-`H^{s_θ}(M; E) ⊆ H^{min s₀ s₁}(M; E)`. -/
+/-- The inverse of {name}`TauCeti.sectionChartSobolevComplexMethodEquiv` lies over the inclusion
+$`H^{s_{\theta}}(M; E) \subseteq H^{\min(s_0, s_1)}(M; E)`. -/
 @[simp]
 theorem sumSpaceEmbed_toSum_sectionChartSobolevComplexMethodEquiv_symm_apply
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -244,8 +260,9 @@ theorem sumSpaceEmbed_toSum_sectionChartSobolevComplexMethodEquiv_symm_apply
     (sectionChartSobolevInclusion_sectionChartSobolevRetraction he ψ t ρ hρ b)
     (sectionChartSobolevRetraction_coe he ψ t ρ hρ b hψ hρψ) hθ x
 
-/-- `TauCeti.sectionChartSobolevComplexMethodEquiv` is compatible with the inclusions into
-`H^{min s₀ s₁}(M; E)`: it does not change the element of `H^{min s₀ s₁}(M; E)` represented. -/
+/-- {name}`TauCeti.sectionChartSobolevComplexMethodEquiv` is compatible with the inclusions into
+$`H^{\min(s_0, s_1)}(M; E)`: it does not change the element of $`H^{\min(s_0, s_1)}(M; E)`
+represented. -/
 @[simp]
 theorem sectionChartSobolevInclusion_sectionChartSobolevComplexMethodEquiv
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -262,11 +279,12 @@ theorem sectionChartSobolevInclusion_sectionChartSobolevComplexMethodEquiv
     (sectionChartSobolevInclusion_sectionChartSobolevRetraction he ψ t ρ hρ b)
     (sectionChartSobolevRetraction_coe he ψ t ρ hρ b hψ hρψ) hθ h u
 
-/-- **Complex interpolation of the Sobolev spaces of a vector bundle**, membership form: for
-sections read through a chart partition, trivializations with cutoffs `ρᵢ = 1` on
-`eᵢ⁻¹(supp ψᵢ)` and a basis, and for `0 ≤ θ ≤ 1`, an element `w` of
-`H^{s₀}(M; E) + H^{s₁}(M; E)` lies in `[H^{s₀}(M; E), H^{s₁}(M; E)]_θ` exactly when, as an element
-of `H^{min s₀ s₁}(M; E)`, it lies in `H^{s_θ}(M; E)`, where `s_θ = (1 - θ) s₀ + θ s₁`. -/
+/-- *Complex interpolation of the Sobolev spaces of a vector bundle*, membership form: for sections
+read through a chart partition, trivializations with cutoffs $`\rho_i = 1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))` and a basis, and for $`0 \le \theta \le 1`, an element
+{lean}`w` of $`H^{s_0}(M; E) + H^{s_1}(M; E)` lies in $`[H^{s_0}(M; E), H^{s_1}(M; E)]_{\theta}`
+exactly when, as an element of $`H^{\min(s_0, s_1)}(M; E)`, it lies in $`H^{s_{\theta}}(M; E)`,
+where $`s_{\theta} = (1 - \theta) s_0 + \theta s_1`. -/
 theorem exists_complexMethodSpace_toSum_eq_iff_mem_range_sectionChartSobolevInclusion
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (hθ : θ ∈ Icc 0 1)
@@ -282,13 +300,14 @@ theorem exists_complexMethodSpace_toSum_eq_iff_mem_range_sectionChartSobolevIncl
     (sectionChartSobolevInclusion_sectionChartSobolevRetraction he ψ t ρ hρ b)
     (sectionChartSobolevRetraction_coe he ψ t ρ hρ b hψ hρψ) hθ
 
-/-- **Interpolation of operators on the Sobolev scale of a vector bundle.** Let `r₀`, `r₁`, `c₀`,
-`c₁` be real orders, `0 ≤ θ ≤ 1`, `r = (1 - θ) r₀ + θ r₁` and `c = (1 - θ) c₀ + θ c₁`. There is a
-constant `C`, depending only on these orders and the chart data, such that
-`‖T‖ ≤ C ‖T₀‖ ^ (1 - θ) ‖T₁‖ ^ θ` for all operators `T₀ : H^{r₀}(M; E) → H^{c₀}(M; E)`,
-`T₁ : H^{r₁}(M; E) → H^{c₁}(M; E)` and `T : H^r(M; E) → H^c(M; E)` that agree on smooth sections:
-`T₀` and `T₁` after inclusion into `H^{min c₀ c₁}(M; E)`, and `T₀` and `T` after inclusion into
-`H^{min c₀ c}(M; E)`. -/
+/-- *Interpolation of operators on the Sobolev scale of a vector bundle.* Let {lean}`r₀`,
+{lean}`r₁`, {lean}`c₀`, {lean}`c₁` be real orders, $`0 \le \theta \le 1`,
+$`r = (1 - \theta) r_0 + \theta r_1` and $`c = (1 - \theta) c_0 + \theta c_1`. There is a constant
+$`C`, depending only on these orders and the chart data, such that
+$`\|T\| \le C \|T_0\|^{1 - \theta} \|T_1\|^{\theta}` for all operators
+$`T_0 : H^{r_0}(M; E) \to H^{c_0}(M; E)`, $`T_1 : H^{r_1}(M; E) \to H^{c_1}(M; E)` and
+$`T : H^r(M; E) \to H^c(M; E)` that agree on smooth sections: $`T_0` and $`T_1` after inclusion into
+$`H^{\min(c_0, c_1)}(M; E)`, and $`T_0` and $`T` after inclusion into $`H^{\min(c_0, c)}(M; E)`. -/
 theorem exists_opNorm_le_mul_rpow_mul_rpow_of_toSectionChartSobolevSpace
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) {r₀ r₁ c₀ c₁ r c : ℝ}

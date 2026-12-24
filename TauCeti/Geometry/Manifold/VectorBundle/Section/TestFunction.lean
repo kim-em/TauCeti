@@ -13,33 +13,38 @@ import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalFrameCoeff
 import TauCeti.Topology.OpenPartialHomeomorph.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Native test functions in bundle charts
 
-A smooth coordinate chart subordinate to a smooth bundle frame sends a native test function
-on its target to a compactly supported smooth section. On the chart source the section is
-obtained by applying the inverse frame to the test function's value in coordinates; elsewhere
-it is zero. Its closed support is exactly the inverse chart image of the test function's closed
-support. In particular this map is injective and sends support bounds `tsupport φ ⊆ K`
-to support bounds in `c.symm '' K`. The same extension realizes a given chart germ near a
-point by a section supported in a prescribed neighbourhood.
+A smooth coordinate chart subordinate to a smooth bundle frame sends a native test function on its
+target to a compactly supported smooth section. On the chart source the section is obtained by
+applying the inverse frame to the test function's value in coordinates; elsewhere it is zero. Its
+closed support is exactly the inverse chart image of the test function's closed support. In
+particular this map is injective and sends support bounds
+$`\operatorname{tsupport}(\varphi) \subseteq K` to support bounds in $`c^{-1}(K)`. The same
+extension realizes a given chart germ near a point by a section supported in a prescribed
+neighbourhood.
 
 These are algebraic chart extension and coefficient maps for constructing locally convex
-test-section spaces. No topology on compactly supported sections is installed here. Chart
-extension only needs forward smoothness of the chart; reading sections back into test
-functions (`Bundle.Trivialization.chartCoeff`, `Bundle.Trivialization.chartTestCoeff`) uses
-`C^n` smoothness of the inverse chart, and requires neither finite-dimensional fibres nor a
+test-section spaces. No topology on compactly supported sections is installed here. Chart extension
+only needs forward smoothness of the chart; reading sections back into test functions
+({forward}`Bundle.Trivialization.chartCoeff`, {forward}`Bundle.Trivialization.chartTestCoeff`) uses
+$`C^n` smoothness of the inverse chart, and requires neither finite-dimensional fibres nor a
 countable atlas.
 
-Conversely, a smooth function with compact support in the source of a chart with smooth inverse
-is read in the chart as a test function on the chart target
-(`OpenPartialHomeomorph.exists_testFunction_apply_eq`). Over the source of a chart `c'` of the
-target of a smooth map `f`, it is read as a test function on the domain `f.chartPreimage c c'` of
-the coordinate expression of `f` (`ContMDiffMap.exists_testFunction_eq_comp_symm`).
+Conversely, a smooth function with compact support in the source of a chart with smooth inverse is
+read in the chart as a test function on the chart target
+({forward}`OpenPartialHomeomorph.exists_testFunction_apply_eq`). Over the source of a chart $`c'` of
+the target of a smooth map $`f`, it is read as a test function on the domain
+{name}`ContMDiffMap.chartPreimage` (at $`f`, $`c` and $`c'`) of the coordinate expression of $`f`
+({forward}`ContMDiffMap.exists_testFunction_eq_comp_symm`).
 
 The exact nonzero-locus formula is adapted from Tau Ceti PR #22144
-(commit `8cab1a135d7b2826fcb4508770e82aebf9713614`).
+(commit 8cab1a135d7b2826fcb4508770e82aebf9713614).
 -/
 
 public noncomputable section
@@ -191,15 +196,15 @@ theorem tsupport_chartTestSection_subset_source (φ : 𝓓^{n}(⟨c.target, c.op
   rw [tsupport_chartTestSection]
   exact image_subset_iff.2 fun _ hy ↦ c.map_target (φ.tsupport_subset hy)
 
-/-- A support bound in an arbitrary set `K` becomes a support bound in `c.symm '' K`. -/
+/-- A support bound in an arbitrary set {lean}`K` becomes a support bound in {lean}`c.symm '' K`. -/
 theorem chartTestSection_mem_supportedIn (φ : 𝓓^{n}(⟨c.target, c.open_target⟩, F))
     {K : Set E} (hφ : tsupport φ ⊆ K) :
     (e.chartTestSection c hc hce φ).val ∈ ContMDiffSection.supportedIn I F n V (c.symm '' K) := by
   rw [ContMDiffSection.mem_supportedIn, tsupport_chartTestSection]
   exact image_mono hφ
 
-/-- A test function supported in `L ⊆ c.target` extends to a section supported in `K` whenever
-`c.symm '' L ⊆ K`. -/
+/-- A test function supported in {lean}`(L : Set E) ⊆ c.target` extends to a section supported in
+{lean}`K` whenever {lean}`c.symm '' L ⊆ K`. -/
 theorem chartTestSection_ofSupportedIn_mem_supportedIn
     {L : Compacts E} (hL : (L : Set E) ⊆ c.target)
     {K : Set M} (hLK : c.symm '' (L : Set E) ⊆ K) (φ : 𝓓^{n}_{L}(E, F)) :
@@ -212,9 +217,9 @@ theorem chartTestSection_ofSupportedIn_mem_supportedIn
         exact φ.tsupport_subset))).trans hLK)
 
 include hc in
-/-- Realize a `C^n` chart germ near `c x` as the reading in `e` of a global `C^n`
-section with compact support contained in a prescribed open neighbourhood `U` of `x`.
-The chart must be `C^n` on its source. Its inverse only needs to be continuous. -/
+/-- Realize a $`C^n` chart germ near {lean}`c x` as the reading in {lean}`e` of a global $`C^n`
+section with compact support contained in a prescribed open neighbourhood {lean}`U` of {lean}`x`.
+The chart must be $`C^n` on its source. Its inverse only needs to be continuous. -/
 theorem exists_contMDiffSection_chartReading_eventuallyEq [FiniteDimensional ℝ E]
     {x : M} (hxc : x ∈ c.source) (hxe : x ∈ e.baseSet)
     {U : Set M} (hU : IsOpen U) (hxU : x ∈ U)
@@ -328,9 +333,9 @@ private theorem contDiff_chartCoeffFun {L₀ : Compacts E} (hL₀ : (L₀ : Set 
     filter_upwards [L₀.isCompact.isClosed.isOpen_compl.mem_nhds hyL₀] with z hz
     exact chartCoeffFun_eq_zero t c s hs hz
 
-/-- Read a `C^n` section on a chart target in a bundle frame as a supported test function in `E`,
-given a compact subset `L₀` of the chart target outside which the section vanishes on the chart
-target. -/
+/-- Read a $`C^n` section on a chart target in a bundle frame as a supported test function in
+{lean}`E`, given a compact subset {lean}`L₀` of the chart target outside which the section vanishes
+on the chart target. -/
 def chartCoeff {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target) (hL₀L : (L₀ : Set E) ⊆ L)
     (s : Cₛ^n⟮I; F, V⟯) (hs : ∀ y ∈ c.target, y ∉ L₀ → s (c.symm y) = 0) :
     𝓓^{n}_{L}(E, F) :=
@@ -339,7 +344,7 @@ def chartCoeff {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target) (hL�
       by_contra hyL
       exact hy (chartCoeffFun_eq_zero t c s hs fun h ↦ hyL (hL₀L h))
 
-/-- On the chart target, `chartCoeff` evaluates the bundle frame on the section at the
+/-- On the chart target, {name}`chartCoeff` evaluates the bundle frame on the section at the
 inverse-chart point. -/
 theorem chartCoeff_apply_of_mem {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target)
     (hL₀L : (L₀ : Set E) ⊆ L) (s : Cₛ^n⟮I; F, V⟯)
@@ -348,7 +353,7 @@ theorem chartCoeff_apply_of_mem {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) �
       t.continuousLinearMapAt ℝ (c.symm y) (s (c.symm y)) :=
   chartCoeffFun_of_mem t c s hy
 
-/-- Outside the chart target, `chartCoeff` vanishes. -/
+/-- Outside the chart target, {name}`chartCoeff` vanishes. -/
 @[simp]
 theorem chartCoeff_apply_of_notMem {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target)
     (hL₀L : (L₀ : Set E) ⊆ L) (s : Cₛ^n⟮I; F, V⟯)
@@ -356,7 +361,7 @@ theorem chartCoeff_apply_of_notMem {L₀ L : Compacts E} (hL₀ : (L₀ : Set E)
     t.chartCoeff c hc_symm hct hL₀ hL₀L s hs y = 0 :=
   chartCoeffFun_of_notMem t c s hy
 
-/-- Outside `L₀`, `chartCoeff` vanishes. -/
+/-- Outside {lean}`L₀`, {name}`chartCoeff` vanishes. -/
 theorem chartCoeff_eq_zero {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target)
     (hL₀L : (L₀ : Set E) ⊆ L) (s : Cₛ^n⟮I; F, V⟯)
     (hs : ∀ y ∈ c.target, y ∉ L₀ → s (c.symm y) = 0) {y : E} (hy : y ∉ L₀) :
@@ -373,8 +378,8 @@ private theorem chartCoeffFun_smul (a : ℝ) (s : Cₛ^n⟮I; F, V⟯) (y : E) :
     chartCoeffFun t c (a • s) y = a • chartCoeffFun t c s y := by
   by_cases hy : y ∈ c.target <;> simp [chartCoeffFun, hy]
 
-/-- The unweighted chart coefficient map as an `ℝ`-linear map on sections vanishing outside `L₀`
-on the chart target. -/
+/-- The unweighted chart coefficient map as an $`\mathbb{R}`-linear map on sections vanishing
+outside {lean}`L₀` on the chart target. -/
 def chartCoeffLinearMap {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target)
     (hL₀L : (L₀ : Set E) ⊆ L) :
     zeroOffInChart I F n V c L₀ →ₗ[ℝ] 𝓓^{n}_{L}(E, F) where
@@ -386,7 +391,7 @@ def chartCoeffLinearMap {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.targ
     ext y
     exact chartCoeffFun_smul t c a s.val y
 
-/-- Evaluation of `chartCoeffLinearMap` agrees with `chartCoeff`. -/
+/-- Evaluation of {name}`chartCoeffLinearMap` agrees with {name}`chartCoeff`. -/
 @[simp]
 theorem chartCoeffLinearMap_apply {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target)
     (hL₀L : (L₀ : Set E) ⊆ L) (s : zeroOffInChart I F n V c L₀) :
@@ -411,8 +416,8 @@ theorem chartTestSection_ofSupportedIn_chartCoeff [T2Space M]
   · rw [chartTestSection_apply_of_notMem t c hc hct _ hx]
     exact (hs_compl x hx).symm
 
-/-- Read a `C^n` section supported in a compact subset `K` of a chart source as a supported test
-function in `E`, via the inverse chart and the bundle frame. -/
+/-- Read a $`C^n` section supported in a compact subset {lean}`K` of a chart source as a supported
+test function in {lean}`E`, via the inverse chart and the bundle frame. -/
 def chartTestCoeff {K : Compacts M} (hK : (K : Set M) ⊆ c.source)
     {L : Compacts E} (hKL : c '' (K : Set M) ⊆ L) :
     supportedIn I F n V K →ₗ[ℝ] 𝓓^{n}_{L}(E, F) :=
@@ -420,8 +425,8 @@ def chartTestCoeff {K : Compacts M} (hK : (K : Set M) ⊆ c.source)
     (c.coe_imageCompact hK ▸ hKL)).comp
     (Submodule.inclusion (supportedIn_le_zeroOffInChart c hK))
 
-/-- `chartTestCoeff` factors through `chartCoeffLinearMap` via the support inclusion into
-`zeroOffInChart`. -/
+/-- {name}`chartTestCoeff` factors through {name}`chartCoeffLinearMap` via the support inclusion
+into {name}`zeroOffInChart`. -/
 theorem chartTestCoeff_eq_comp {K : Compacts M} (hK : (K : Set M) ⊆ c.source)
     {L : Compacts E} (hKL : c '' (K : Set M) ⊆ L) :
     t.chartTestCoeff c hc_symm hct hK hKL =
@@ -430,7 +435,7 @@ theorem chartTestCoeff_eq_comp {K : Compacts M} (hK : (K : Set M) ⊆ c.source)
         (Submodule.inclusion (supportedIn_le_zeroOffInChart c hK)) :=
   (rfl)
 
-/-- On the chart target, `chartTestCoeff` evaluates the bundle frame on the section at the
+/-- On the chart target, {name}`chartTestCoeff` evaluates the bundle frame on the section at the
 inverse-chart point. -/
 theorem chartTestCoeff_apply_of_mem {K : Compacts M} (hK : (K : Set M) ⊆ c.source)
     {L : Compacts E} (hKL : c '' (K : Set M) ⊆ L)
@@ -441,7 +446,7 @@ theorem chartTestCoeff_apply_of_mem {K : Compacts M} (hK : (K : Set M) ⊆ c.sou
     (c.coe_imageCompact hK ▸ hKL) s.val
     (mem_zeroOffInChart.1 (supportedIn_le_zeroOffInChart c hK s.property)) hy
 
-/-- Outside the chart target, `chartTestCoeff` vanishes. -/
+/-- Outside the chart target, {name}`chartTestCoeff` vanishes. -/
 @[simp]
 theorem chartTestCoeff_apply_of_notMem {K : Compacts M} (hK : (K : Set M) ⊆ c.source)
     {L : Compacts E} (hKL : c '' (K : Set M) ⊆ L)
@@ -494,9 +499,9 @@ namespace OpenPartialHomeomorph
 variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
 
-/-- **Reading a function supported in a chart.** A smooth function `ψ` with compact support in the
-source of a chart `c` with smooth inverse is read in the chart as a test function on the chart
-target, supported in the image of the support of `ψ`. -/
+/-- *Reading a function supported in a chart.* A smooth function {lean}`ψ` with compact support in
+the source of a chart {lean}`c` with smooth inverse is read in the chart as a test function on the
+chart target, supported in the image of the support of {lean}`ψ`. -/
 theorem exists_testFunction_apply_eq {c : OpenPartialHomeomorph X E}
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target) {ψ : C^∞⟮I, X; ℝ⟯}
     (hψc : HasCompactSupport ψ) (hψ : tsupport ψ ⊆ c.source) :
@@ -528,8 +533,9 @@ variable {E H X E' H' Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- The reading `z ↦ χ (c⁻¹ z)` of a cutoff `χ` supported in the source of `c` and over the source
-of `c'` is a test function on `f.chartPreimage c c'`, supported in `c (supp χ)`. -/
+/-- The reading $`z \mapsto \chi(c^{-1}(z))` of a cutoff {lean}`χ` supported in the source of
+{lean}`c` and over the source of {lean}`c'` is a test function on {lean}`f.chartPreimage c c'`,
+supported in $`c(\operatorname{supp}(\chi))`. -/
 theorem exists_testFunction_eq_comp_symm (f : C^∞⟮I, X; J, Y⟯) {c : OpenPartialHomeomorph X E}
     {c' : OpenPartialHomeomorph Y E'} (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target)
     {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ) (hχc : tsupport χ ⊆ c.source ∩ f ⁻¹' c'.source) :

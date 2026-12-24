@@ -13,60 +13,67 @@ import TauCeti.Analysis.Normed.Module.Annihilator
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cokernel and the index of a smooth real Cauchy–Riemann operator do not depend on `p`
+# The cokernel and the index of a smooth real Cauchy–Riemann operator do not depend on $`p`
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V`, realized as
-`D_p : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` (`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). For
-`1 < p ≤ p' < ∞`, the inclusions `j : W^{1,p'} → W^{1,p}` and `ι : L^{p'} → Lᵖ` lowering the
-exponent (`TauCeti.SectionChartData.ofExponentLEL`, `TauCeti.zeroOneOfExponentLEL`) satisfy
-`D_p ∘ j = ι ∘ D_{p'}` (`TauCeti.IsRealCauchyRiemannOperator.sobolevL_ofExponentLEL`). This file
-proves the regularity property of this square: a `W^{1,p}` section `ξ` with `D ξ ∈ L^{p'}` is in
-`W^{1,p'}` (`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_sobolevL_eq`). Since
-`ι` has dense range (`TauCeti.denseRange_zeroOneOfExponentLEL`) and `D_p` is Fredholm, the general
-comparison `ContinuousLinearMap.IsFredholm.index_eq_of_regularity` and
-`LinearMap.cokerEquivOfRegularity` then show that `ι` identifies the cokernels
-(`TauCeti.IsRealCauchyRiemannOperator.cokerSobolevLEquiv`) and that the index of `D_p` does not
-depend on `p` (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent`). This is the
-cokernel half of McDuff–Salamon, Theorem C.1.10 (i) (regularity of kernel and cokernel), proved as
-Theorem C.2.3, for smooth operators on closed surfaces; the kernel half is
-`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv`.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V`, realized as
+$`D_p : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). For $`1 < p \le p' < \infty`, the inclusions
+$`j : W^{1,p'} \to W^{1,p}` and $`\iota : L^{p'} \to L^p` lowering the exponent
+({name}`TauCeti.SectionChartData.ofExponentLEL`, {name}`TauCeti.zeroOneOfExponentLEL`) satisfy
+$`D_p \circ j = \iota \circ D_{p'}`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_ofExponentLEL`). This file proves the
+regularity property of this square: a $`W^{1,p}` section $`\xi` with $`D \xi \in L^{p'}` is in
+$`W^{1,p'}` ({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_sobolevL_eq`).
+Since $`\iota` has dense range ({name}`TauCeti.denseRange_zeroOneOfExponentLEL`) and $`D_p` is
+Fredholm, the general comparison {name}`ContinuousLinearMap.IsFredholm.index_eq_of_regularity` and
+{name}`LinearMap.cokerEquivOfRegularity` then show that $`\iota` identifies the cokernels
+({forward}`TauCeti.IsRealCauchyRiemannOperator.cokerSobolevLEquiv`) and that the index of $`D_p`
+does not depend on $`p`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent`). This is the cokernel
+half of McDuff–Salamon, Theorem C.1.10 (i) (regularity of kernel and cokernel), proved as Theorem
+C.2.3, for smooth operators on closed surfaces; the kernel half is
+{name}`TauCeti.IsRealCauchyRiemannOperator.kerSobolevLEquiv`.
 
 ## The argument
 
-Let `Λ` be a continuous functional on `L^{p'}` vanishing on the range of `D_{p'}`. In every chart
-it is integration against a smooth covector field
-(`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_forall_eq_setIntegral_of_annihilator`).
-This field is bounded on compact sets. Cutting off by a partition of unity bounds `|Λ w|` by a
-constant times the `L¹` norm of `w`, in particular times its `Lᵖ` norm
-(`TauCeti.IsRealCauchyRiemannOperator.exists_norm_apply_le_of_annihilator`). By Hahn–Banach, `Λ`
-is `Λ' ∘ ι` for a continuous functional `Λ'` on `Lᵖ`, and `Λ'` vanishes on the range of `D_p`:
-it vanishes on the images of smooth sections, which are dense in `W^{1,p}`. So if `ι y` is in the
-range of `D_p`, then `Λ y = 0` for every such `Λ`, and `y` lies in the closed range of `D_{p'}`
-(`TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_of_zeroOneOfExponentLEL_mem`). Given
-`ξ ∈ W^{1,p}` with `D ξ = ι y`, write `y = D ξ'`; then `ξ - j ξ'` is in the kernel of `D_p`,
-which consists of smooth sections.
+Let $`\Lambda` be a continuous functional on $`L^{p'}` vanishing on the range of $`D_{p'}`. In every
+chart it is integration against a smooth covector field
+({name}`TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_forall_eq_setIntegral_of_annihilator`).
+This field is bounded on compact sets. Cutting off by a partition of unity bounds $`|\Lambda w|` by
+a constant times the $`L^1` norm of $`w`, in particular times its $`L^p` norm
+({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_apply_le_of_annihilator`). By
+Hahn–Banach, $`\Lambda` is $`\Lambda' \circ \iota` for a continuous functional $`\Lambda'` on
+$`L^p`, and $`\Lambda'` vanishes on the range of $`D_p`: it vanishes on the images of smooth
+sections, which are dense in $`W^{1,p}`. So if $`\iota y` is in the range of $`D_p`, then
+$`\Lambda y = 0` for every such $`\Lambda`, and $`y` lies in the closed range of $`D_{p'}`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_of_zeroOneOfExponentLEL_mem`).
+Given $`\xi \in W^{1,p}` with $`D \xi = \iota y`, write $`y = D \xi'`; then $`\xi - j \xi'` is in
+the kernel of $`D_p`, which consists of smooth sections.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevL_ofExponentLEL`: the realizations commute with
-  lowering the exponent.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_norm_apply_le_of_annihilator`: an annihilator of the
-  range at exponent `p'` is bounded in the `Lᵖ` norm for every `p ≤ p'`.
-* `TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_sobolevL_eq`: a `W^{1,p}`
-  section `ξ` with `D ξ ∈ L^{p'}` is in `W^{1,p'}`.
-* `TauCeti.IsRealCauchyRiemannOperator.cokerSobolevLEquiv`: the cokernels at `p ≤ p'` are linearly
-  equivalent through lowering the exponent.
-* `TauCeti.IsRealCauchyRiemannOperator.finrank_quotient_range_sobolevL_eq`,
-  `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent`: the dimension of the
-  cokernel and the index do not depend on `1 < p < ∞`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_ofExponentLEL`: the realizations commute
+  with lowering the exponent.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_apply_le_of_annihilator`: an annihilator
+  of the range at exponent $`p'` is bounded in the $`L^p` norm for every $`p \le p'`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_ofExponentLEL_eq_of_sobolevL_eq`: a
+  $`W^{1,p}` section $`\xi` with $`D \xi \in L^{p'}` is in $`W^{1,p'}`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.cokerSobolevLEquiv`: the cokernels at $`p \le p'`
+  are linearly equivalent through lowering the exponent.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.finrank_quotient_range_sobolevL_eq`,
+  {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_exponent`: the dimension of the
+  cokernel and the index do not depend on $`1 < p < \infty`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i) and Theorem C.2.3.
 -/
 
@@ -101,9 +108,10 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 
 namespace IsRealCauchyRiemannOperator
 
-/-- **The realizations commute with lowering the exponent.** For `p ≤ p'` and any additive Haar
-measure `μ` on the charts, the realization of `D` at exponent `p` of the `W^{1,p}` copy of a
-`W^{1,p'}` section `w` is the `Lᵖ` copy of the realization of `D` at exponent `p'` of `w`. -/
+/-- *The realizations commute with lowering the exponent.* For $`p \le p'` and any additive Haar
+measure {lean}`μ` on the charts, the realization of {lean}`D` at exponent {lean}`p` of the
+$`W^{1,p}` copy of a $`W^{1,p'}` section {lean}`w` is the $`L^p` copy of the realization of
+{lean}`D` at exponent {lean}`p'` of {lean}`w`. -/
 theorem sobolevL_ofExponentLEL (μ : Measure ℂ) [μ.IsAddHaarMeasure] (hpp' : p ≤ p')
     (w : SobolevSection A μ p' 1) :
     hD.sobolevL A hDs μ p (A.sectionChartData.ofExponentLEL μ 1 hpp' w) =
@@ -128,15 +136,16 @@ theorem sobolevL_ofExponentLEL (μ : Measure ℂ) [μ.IsAddHaarMeasure] (hpp' : 
     chartValueL_sobolevL_ae A hD hDs μ p' w hDu] with y h₁ h₂
   rw [h₁, h₂, hw]
 
-/-! ### Annihilators of the range are bounded in `L¹` -/
+/-! ### Annihilators of the range are bounded in $`L^1` -/
 
 omit [IsManifold 𝓘(ℂ) ∞ M] [T2Space M] [NormedSpace ℝ F] [NormedSpace ℂ F]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, Module ℂ (V x)] [IsScalarTower ℝ ℂ F]
   [FiniteDimensional ℝ F] [∀ x, IsScalarTower ℝ ℂ (V x)]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] [VectorBundle ℂ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- A point `z` of the image of chart `i` at which `χ` read in chart `i` does not vanish lies in
-`Q₀`, if the support of `χ` read in chart `i` lies in `Q₀ ⊆ Aᵢ`. -/
+/-- A point {lean}`z` of the image of chart {lean}`i` at which {lean}`χ` read in chart {lean}`i`
+does not vanish lies in {lean}`Q₀`, if the support of {lean}`χ` read in chart {lean}`i` lies in
+$`Q_0 \subseteq A_i`. -/
 private theorem mem_of_apply_chart_symm_ne_zero {i : Fin A.n} {Q₀ : Set ℂ}
     (hQ₀ : Q₀ ⊆ A.image i) {χ : M → ℝ} (hχ : tsupport χ ⊆ (A.chart i).symm '' Q₀) {z : ℂ}
     (hz : z ∈ A.image i) (hχz : χ ((A.chart i).symm z) ≠ 0) : z ∈ Q₀ := by
@@ -145,9 +154,9 @@ private theorem mem_of_apply_chart_symm_ne_zero {i : Fin A.n} {Q₀ : Set ℂ}
   rwa [← (A.chart i).symm.injOn (ht (hQ₀ hz₀)).1 (ht hz).1 hzz₀]
 
 omit [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- The pairing of a covector `θ` with the value on `1` of the complex antilinear part of `c • L`
-is at most `‖θ‖` times the norm of `ContinuousLinearMap.complexAntilinearPartL`, `|c|` and
-`‖L‖`. -/
+/-- The pairing of a covector {lean}`θ` with the value on $`1` of the complex antilinear part of
+$`c \cdot L` is at most $`\|\theta\|` times the norm of
+{name}`ContinuousLinearMap.complexAntilinearPartL`, $`|c|` and $`\|L\|`. -/
 private theorem norm_apply_complexAntilinearPartL_smul_le (θ : F →L[ℝ] ℝ) (c : ℝ)
     (L : ℂ →L[ℝ] F) : ‖θ (complexAntilinearPartL (c • L) 1)‖ ≤
       ‖θ‖ * (‖(complexAntilinearPartL : (ℂ →L[ℝ] F) →L[ℝ] ℂ →L[ℝ] F)‖ * (|c| * ‖L‖)) := by
@@ -157,11 +166,12 @@ private theorem norm_apply_complexAntilinearPartL_smul_le (θ : F →L[ℝ] ℝ)
   exact ContinuousLinearMap.le_opNorm _ _
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- **The bound in one chart.** Let `Q₀ ⊆ Q₁ ⊆ Aᵢ`, let `χ` be a smooth function with
-`|χ| ≤ 1` and with support read in chart `i` inside `Q₀`, and let the covector field `θ` represent
-`Λ` over `Q₁` and be bounded by `M₀` on `Q₀`. Then `Λ` of the `(0,1)`-projection of `χ w` is at
-most `M₀` times the norm of `ContinuousLinearMap.complexAntilinearPartL`, the norm of the chart-`i`
-reading at exponent `1`, and the `L¹` norm of `w`. -/
+/-- *The bound in one chart.* Let $`Q_0 \subseteq Q_1 \subseteq A_i`, let {lean}`χ` be a smooth
+function with $`|\chi| \le 1` and with support read in chart {lean}`i` inside {lean}`Q₀`, and let
+the covector field {lean}`θ` represent {lean}`Λ` over {lean}`Q₁` and be bounded by {lean}`M₀` on
+{lean}`Q₀`. Then {lean}`Λ` of the $`(0,1)`-projection of $`\chi w` is at most {lean}`M₀` times the
+norm of {name}`ContinuousLinearMap.complexAntilinearPartL`, the norm of the chart-{lean}`i` reading
+at exponent $`1`, and the $`L^1` norm of {lean}`w`. -/
 private theorem norm_apply_zeroOnePartSobolevL_le {i : Fin A.n} {Q₀ Q₁ : Opens ℂ}
     (hQ₀₁ : Q₀ ≤ Q₁) (hQ₁ : (Q₁ : Set ℂ) ⊆ A.image i) {χ : M → ℝ}
     (hχs : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ χ) (hχ : tsupport χ ⊆ (A.chart i).symm '' Q₀)
@@ -224,10 +234,10 @@ private theorem norm_apply_zeroOnePartSobolevL_le {i : Fin A.n} {Q₀ Q₁ : Ope
           exact ContinuousLinearMap.le_opNorm _ _
       _ = _ := by ring
 
-/-- **Annihilators of the range are bounded in `L¹`.** Let `1 ≤ p' < ∞` and `Λ` a continuous
-functional on the `L^{p'}` `(0,1)`-forms vanishing on the range of the realization of `D`. There
-is a constant `C` with `|Λ w| ≤ C ‖w‖_{L¹}` for every `w`. The covector fields representing `Λ` in
-the charts are smooth, hence bounded on compact sets. -/
+/-- *Annihilators of the range are bounded in $`L^1`.* Let $`1 \le p' < \infty` and {lean}`Λ` a
+continuous functional on the $`L^{p'}` $`(0,1)`-forms vanishing on the range of the realization of
+{lean}`D`. There is a constant $`C` with $`|\Lambda w| \le C \|w\|_{L^1}` for every $`w`. The
+covector fields representing {lean}`Λ` in the charts are smooth, hence bounded on compact sets. -/
 private theorem exists_norm_apply_le_norm_ofExponentLEL_one (hp'_top : p' ≠ ⊤)
     (Λ : zeroOneSobolevSections A volume p' 0 →L[ℝ] ℝ)
     (hΛ : ∀ w, Λ (hD.sobolevL A hDs volume p' w) = 0) :
@@ -261,10 +271,11 @@ private theorem exists_norm_apply_le_norm_ofExponentLEL_one (hp'_top : p' ≠ �
           (χ i).contMDiff (hχ i) (hχ1 i) (le_max_right _ _) (hrep i) (hgM i) w)
     _ = _ := (Finset.sum_mul _ _ _).symm
 
-/-- **Annihilators of the range are bounded in `Lᵖ`.** Let `1 ≤ p ≤ p' < ∞`, and let `Λ` be a
-continuous functional on the `L^{p'}` `(0,1)`-forms vanishing on the range of the realization of
-`D`. There is a constant `C` with `|Λ w| ≤ C ‖w‖_{Lᵖ}` for every `w`: the covector fields
-representing `Λ` in the charts are smooth, so `Λ` is even bounded in the `L¹` norm. -/
+/-- *Annihilators of the range are bounded in $`L^p`.* Let $`1 \le p \le p' < \infty`, and let
+{lean}`Λ` be a continuous functional on the $`L^{p'}` $`(0,1)`-forms vanishing on the range of the
+realization of {lean}`D`. There is a constant $`C` with $`|\Lambda w| \le C \|w\|_{L^p}` for every
+$`w`: the covector fields representing {lean}`Λ` in the charts are smooth, so {lean}`Λ` is even
+bounded in the $`L^1` norm. -/
 theorem exists_norm_apply_le_of_annihilator (hp'_top : p' ≠ ⊤) (hpp' : p ≤ p')
     (Λ : zeroOneSobolevSections A volume p' 0 →L[ℝ] ℝ)
     (hΛ : ∀ w, Λ (hD.sobolevL A hDs volume p' w) = 0) :
@@ -277,10 +288,11 @@ theorem exists_norm_apply_le_of_annihilator (hp'_top : p' ≠ ⊤) (hpp' : p ≤
   exact (mul_le_mul_of_nonneg_right (le_abs_self C) (norm_nonneg _)).trans
     (mul_le_mul_of_nonneg_left (ι₁.le_opNorm _) (abs_nonneg C))
 
-/-- **Annihilators extend to lower exponents.** Let `1 ≤ p ≤ p' < ∞`, and let `Λ` be a
-continuous functional on the `L^{p'}` `(0,1)`-forms vanishing on the range of the realization of
-`D`. Then `Λ = Λ' ∘ ι` for a continuous functional `Λ'` on the `Lᵖ` `(0,1)`-forms vanishing on the
-range of the realization of `D` at exponent `p`, where `ι` lowers the exponent. -/
+/-- *Annihilators extend to lower exponents.* Let $`1 \le p \le p' < \infty`, and let {lean}`Λ` be a
+continuous functional on the $`L^{p'}` $`(0,1)`-forms vanishing on the range of the realization of
+{lean}`D`. Then $`\Lambda = \Lambda' \circ \iota` for a continuous functional $`\Lambda'` on the
+$`L^p` $`(0,1)`-forms vanishing on the range of the realization of {lean}`D` at exponent {lean}`p`,
+where $`\iota` lowers the exponent. -/
 theorem exists_comp_zeroOneOfExponentLEL_eq_of_annihilator (hp'_top : p' ≠ ⊤)
     (hpp' : p ≤ p') (Λ : zeroOneSobolevSections A volume p' 0 →L[ℝ] ℝ)
     (hΛ : ∀ w, Λ (hD.sobolevL A hDs volume p' w) = 0) :
@@ -309,10 +321,11 @@ theorem exists_comp_zeroOneOfExponentLEL_eq_of_annihilator (hp'_top : p' ≠ ⊤
 
 /-! ### Regularity and the cokernels -/
 
-/-- **The range at a higher exponent.** For `1 ≤ p ≤ p' < ∞`, an `L^{p'}` `(0,1)`-form
-whose `Lᵖ` copy is in the range of the realization of `D` at exponent `p` is in the range of the
-realization at exponent `p'`. When `p < p'`, every annihilator `Λ` at `p'` is `Λ' ∘ ι` for an
-annihilator `Λ'` at `p`, and the range at `p'` is closed. -/
+/-- *The range at a higher exponent.* For $`1 \le p \le p' < \infty`, an $`L^{p'}` $`(0,1)`-form
+whose $`L^p` copy is in the range of the realization of {lean}`D` at exponent {lean}`p` is in the
+range of the realization at exponent {lean}`p'`. When $`p < p'`, every annihilator $`\Lambda` at
+{lean}`p'` is $`\Lambda' \circ \iota` for an annihilator $`\Lambda'` at {lean}`p`, and the range at
+{lean}`p'` is closed. -/
 theorem mem_range_sobolevL_of_zeroOneOfExponentLEL_mem (hp'_top : p' ≠ ⊤)
     (hpp' : p ≤ p') {y : zeroOneSobolevSections A volume p' 0}
     (hy : zeroOneOfExponentLEL A volume 0 hpp' y ∈ (hD.sobolevL A hDs volume p).range) :
@@ -329,12 +342,13 @@ theorem mem_range_sobolevL_of_zeroOneOfExponentLEL_mem (hp'_top : p' ≠ ⊤)
   rw [← hΛ', ← hξ]
   exact hΛ'D ξ
 
-/-- **Regularity for the exponent** (McDuff–Salamon, Theorem C.1.10 (i), regularity of kernel and
+/-- *Regularity for the exponent* (McDuff–Salamon, Theorem C.1.10 (i), regularity of kernel and
 cokernel, proved as Theorem C.2.3, for smooth operators on closed surfaces). For
-`1 < p ≤ p' < ∞`, a `W^{1,p}` section `ξ` with `D ξ ∈ L^{p'}` is a `W^{1,p'}` section. By
-`TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_of_zeroOneOfExponentLEL_mem`,
-`D ξ = D ξ'` for some `W^{1,p'}` section `ξ'`, and `ξ - ξ'` is in the kernel, which consists of
-smooth sections. -/
+$`1 < p \le p' < \infty`, a $`W^{1,p}` section {lean}`ξ` with $`D \xi \in L^{p'}` is a $`W^{1,p'}`
+section. By
+{name}`TauCeti.IsRealCauchyRiemannOperator.mem_range_sobolevL_of_zeroOneOfExponentLEL_mem`,
+$`D \xi = D \xi'` for some $`W^{1,p'}` section $`\xi'`, and $`\xi - \xi'` is in the kernel, which
+consists of smooth sections. -/
 theorem exists_ofExponentLEL_eq_of_sobolevL_eq (hp : 1 < p) (hp'_top : p' ≠ ⊤) (hpp' : p ≤ p')
     {ξ : SobolevSection A volume p 1} {y : zeroOneSobolevSections A volume p' 0}
     (hξ : hD.sobolevL A hDs volume p ξ = zeroOneOfExponentLEL A volume 0 hpp' y) :
@@ -351,13 +365,13 @@ theorem exists_ofExponentLEL_eq_of_sobolevL_eq (hp : 1 < p) (hp'_top : p' ≠ �
   refine ⟨ξ₀ + SobolevSection.ofContMDiffSection A volume p' 1 ⟨s, hs.of_le (by simp)⟩, ?_⟩
   rw [map_add, SobolevSection.ofExponentLEL_ofContMDiffSection, ← hξs, add_sub_cancel]
 
-/-- **The cokernel does not depend on the exponent** (McDuff–Salamon, Theorem C.1.10 (i),
-regularity of kernel and cokernel, proved as Theorem C.2.3, for smooth operators on closed
-surfaces). For `1 < p ≤ p' < ∞`, lowering the exponent induces a linear
-equivalence from the cokernel of the realization `W^{1,p'}(M, V) → L^{p'}(M, Λ^{0,1} ⊗ V)` of a
-smooth real Cauchy–Riemann operator to the cokernel of its realization
-`W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)`
-(`TauCeti.IsRealCauchyRiemannOperator.cokerSobolevLEquiv_mk`). -/
+/-- *The cokernel does not depend on the exponent* (McDuff–Salamon, Theorem C.1.10 (i), regularity
+of kernel and cokernel, proved as Theorem C.2.3, for smooth operators on closed surfaces). For
+$`1 < p \le p' < \infty`, lowering the exponent induces a linear equivalence from the cokernel of
+the realization $`W^{1,p'}(M, V) \to L^{p'}(M, \Lambda^{0,1} \otimes V)` of a smooth real
+Cauchy–Riemann operator to the cokernel of its realization
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.cokerSobolevLEquiv_mk`). -/
 def cokerSobolevLEquiv (hp : 1 < p) (hp'_top : p' ≠ ⊤) (hpp' : p ≤ p') :
     (zeroOneSobolevSections A volume p' 0 ⧸ (hD.sobolevL A hDs volume p').range) ≃ₗ[ℝ]
       zeroOneSobolevSections A volume p 0 ⧸ (hD.sobolevL A hDs volume p).range :=
@@ -367,7 +381,7 @@ def cokerSobolevLEquiv (hp : 1 < p) (hp'_top : p' ≠ ⊤) (hpp' : p ≤ p') :
     ((isFredholm_sobolevL A hD hDs hp (ne_top_of_le_ne_top hp'_top hpp')).range_sup_range_eq_top
       (denseRange_zeroOneOfExponentLEL A volume 0 hpp'))
 
-/-- The equivalence of cokernels sends the class of `w` to the class of its `Lᵖ` copy. -/
+/-- The equivalence of cokernels sends the class of {lean}`w` to the class of its $`L^p` copy. -/
 @[simp]
 theorem cokerSobolevLEquiv_mk (hp : 1 < p) (hp'_top : p' ≠ ⊤) (hpp' : p ≤ p')
     (w : zeroOneSobolevSections A volume p' 0) :
@@ -375,7 +389,7 @@ theorem cokerSobolevLEquiv_mk (hp : 1 < p) (hp'_top : p' ≠ ⊤) (hpp' : p ≤ 
       Submodule.Quotient.mk (zeroOneOfExponentLEL A volume 0 hpp' w) :=
   LinearMap.cokerEquivOfRegularity_mk _ _ _ _ w
 
-/-- **The dimension of the cokernel does not depend on the exponent.** -/
+/-- *The dimension of the cokernel does not depend on the exponent.* -/
 theorem finrank_quotient_range_sobolevL_eq (hp : 1 < p) (hp_top : p ≠ ⊤) (hp' : 1 < p')
     (hp'_top : p' ≠ ⊤) :
     finrank ℝ (zeroOneSobolevSections A volume p 0 ⧸ (hD.sobolevL A hDs volume p).range) =
@@ -384,7 +398,8 @@ theorem finrank_quotient_range_sobolevL_eq (hp : 1 < p) (hp_top : p ≠ ⊤) (hp
   · exact (cokerSobolevLEquiv A hD hDs hp hp'_top hpp').finrank_eq.symm
   · exact (cokerSobolevLEquiv A hD hDs hp' hp_top hp'p).finrank_eq
 
-/-- For `1 < p ≤ p' < ∞`, the realizations of `D` at `p` and `p'` have the same index. -/
+/-- For $`1 < p \le p' < \infty`, the realizations of {lean}`D` at {lean}`p` and {lean}`p'` have the
+same index. -/
 private theorem index_sobolevL_eq_of_le (hp : 1 < p) (hp'_top : p' ≠ ⊤) (hpp' : p ≤ p') :
     (hD.sobolevL A hDs volume p').index = (hD.sobolevL A hDs volume p).index :=
   (isFredholm_sobolevL A hD hDs hp (ne_top_of_le_ne_top hp'_top hpp')).index_eq_of_regularity
@@ -393,11 +408,11 @@ private theorem index_sobolevL_eq_of_le (hp : 1 < p) (hp'_top : p' ≠ ⊤) (hpp
     (denseRange_zeroOneOfExponentLEL A volume 0 hpp')
     (fun _ _ ↦ exists_ofExponentLEL_eq_of_sobolevL_eq A hD hDs hp hp'_top hpp')
 
-/-- **The index does not depend on the exponent** (McDuff–Salamon, Theorem C.1.10 (i),
-regularity of kernel and cokernel, proved as Theorem C.2.3, for smooth operators on closed
-surfaces). For `1 < p, p' < ∞`, the realizations
-`W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` and `W^{1,p'}(M, V) → L^{p'}(M, Λ^{0,1} ⊗ V)` of a smooth real
-Cauchy–Riemann operator have the same Fredholm index. -/
+/-- *The index does not depend on the exponent* (McDuff–Salamon, Theorem C.1.10 (i), regularity of
+kernel and cokernel, proved as Theorem C.2.3, for smooth operators on closed surfaces). For
+$`1 < p, p' < \infty`, the realizations $`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` and
+$`W^{1,p'}(M, V) \to L^{p'}(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator
+have the same Fredholm index. -/
 theorem index_sobolevL_eq_of_exponent (hp : 1 < p) (hp_top : p ≠ ⊤) (hp' : 1 < p')
     (hp'_top : p' ≠ ⊤) :
     (hD.sobolevL A hDs volume p).index = (hD.sobolevL A hDs volume p').index := by

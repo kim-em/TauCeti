@@ -12,90 +12,102 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a pushforward of distribution densities
 
-Let `f : X → Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
-inner product spaces, and let `T` be a continuous linear functional on the tests
-`TauCeti.BundleTest I G (Bundle.Trivial X G)`, the compactly supported smooth maps `X → G` for a
-finite-dimensional `G`: for `G = ℝ`, a distribution density on `X`. Such a functional is pushed
-forward along `f` with a compactly supported smooth cutoff `χ`, as
-`f_* (χ T) : s ↦ T (χ (s ∘ f))` (`TauCeti.BundleTest.cutoffPushforwardCLM`), and, when `f` is
-proper on the support of `T`, without a cutoff (`TauCeti.BundleTest.pushforward`). This file proves
-Hörmander's bound for their wave front sets (`TauCeti.BundleTest.waveFrontSet`):
+Let $`f : X \to Y` be a smooth map of manifolds without boundary modelled on finite-dimensional real
+inner product spaces, and let $`T` be a continuous linear functional on the tests
+$`\operatorname{BundleTest}(I, G, \operatorname{Trivial}(X, G))`, the compactly supported smooth
+maps $`X \to G` for a finite-dimensional $`G`: for $`G = \mathbb{R}`, a distribution density on
+$`X`. Such a functional is pushed forward along $`f` with a compactly supported smooth cutoff
+$`\chi`, as $`f_*(\chi T) : s \mapsto T(\chi (s \circ f))`
+({name}`TauCeti.BundleTest.cutoffPushforwardCLM`), and, when $`f` is proper on the support of $`T`,
+without a cutoff ({name}`TauCeti.BundleTest.pushforward`). This file proves Hörmander's bound for
+their wave front sets ({name}`TauCeti.BundleTest.waveFrontSet`):
 
-`WF(f_* (χ T)) ⊆ {(f x, η) | x ∈ supp χ ∩ supp T, η ∘ D f(x) = 0 or (x, η ∘ D f(x)) ∈ WF(T)}`.
+$`\operatorname{WF}(f_*(\chi T)) \subseteq \{(f(x), \eta) \mid x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T),\ \eta \circ D f(x) = 0 \text{ or } (x, \eta \circ D f(x)) \in \operatorname{WF}(T)\}`.
 
-Covectors are pulled back along the differential `D f(x) = mfderiv I J f x`, and the covectors
-`η ≠ 0` with `η ∘ D f(x) = 0`, which occur at the critical points of `f`, cannot be omitted: along
-a constant map the pushforward of a smooth density is a point mass, whose wave front set is all of
-the nonzero covectors at the point (`Distribution.waveFrontSet_cutoffPushforwardCLM_const`, in
-coordinates). When `D f(x)` is surjective on `supp χ ∩ supp T`, they do not occur.
+Covectors are pulled back along the differential $`D f(x) = \operatorname{mfderiv}(I, J, f, x)`, and
+the covectors $`\eta \ne 0` with $`\eta \circ D f(x) = 0`, which occur at the critical points of
+$`f`, cannot be omitted: along a constant map the pushforward of a smooth density is a point mass,
+whose wave front set is all of the nonzero covectors at the point
+({name}`Distribution.waveFrontSet_cutoffPushforwardCLM_const`, in coordinates). When $`D f(x)` is
+surjective on $`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)`, they do not occur.
 
 The same bound holds for distribution densities with values in a vector bundle. For a smooth vector
-bundle `V → Y` with finite-dimensional fibre, a functional `T` on the tests of the pullback bundle
-`f*V` over `X` is pushed forward to a functional on the tests of `V`, as
-`f_* (χ T) : s ↦ T (χ f^*s)` (`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`) and, when `f` is
-proper on the support of `T`, as `TauCeti.BundleTest.Pullback.pushforward`. For `V = B*` these are
-the distribution densities with values in `f*B` and in `B`. Their wave front sets obey the same
-bound (`TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset`,
-`TauCeti.BundleTest.Pullback.waveFrontSet_pushforward_subset`), also with the fixed cones
-`f_* (Γ, supp χ)` and `f_* (Γ, C)`.
+bundle $`V \to Y` with finite-dimensional fibre, a functional $`T` on the tests of the pullback
+bundle $`f\cdot V` over $`X` is pushed forward to a functional on the tests of $`V`, as
+$`f_*(\chi T) : s \mapsto T(\chi f^*s)` ({name}`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`)
+and, when $`f` is proper on the support of $`T`, as {name}`TauCeti.BundleTest.Pullback.pushforward`.
+For $`V = B^*` these are the distribution densities with values in $`f\cdot B` and in $`B`. Their
+wave front sets obey the same bound
+({forward}`TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset`,
+{forward}`TauCeti.BundleTest.Pullback.waveFrontSet_pushforward_subset`), also with the fixed cones
+$`f_*(\Gamma, \operatorname{supp}(\chi))` and $`f_*(\Gamma, C)`.
 
 ## The argument
 
-The statement is local in `Y`. Fix a chart `c'` at `y`. The points of `supp χ ∩ supp T` over `y`
-form a compact set, which a finite smooth partition of unity `ρ` splits among charts `c` of `X`
-whose sources `f` maps into the source of `c'`. The piece `(1 - ∑ ρ) χ` of the cutoff vanishes near
-all these points
-(`HasCompactSupport.exists_tsupport_subset_notMem_image_tsupport_one_sub_sum_mul`), so its
-pushforward vanishes near `y`
-(`TauCeti.BundleTest.dsupport_cutoffPushforwardCLM_subset`) and is microlocally smooth there
-(`TauCeti.BundleTest.isMicrolocallySmoothAt_of_notMem_dsupport`). For a piece supported in the
-source of a chart `c`, the components of `f_* (ρ χ T)` in `c'` are the Euclidean pushforwards of the
-components of `T` in `c` along `Φ = c' ∘ f ∘ c⁻¹`, with the cutoff `(ρ χ) ∘ c⁻¹`, so the Euclidean
-theorem `Distribution.IsMicrolocallySmoothAt.cutoffPushforwardCLM` applies to them. Covectors
-match: the transpose of `DΦ` takes `η` read in `c'` to `η ∘ D f(x)` read in `c`
-(`OpenPartialHomeomorph.adjoint_fderiv_toDual_symm_comp_mfderiv_symm`). The supports correspond as
-well (`Bundle.Trivialization.dsupport_chartComponent_inter_target_subset`).
+The statement is local in $`Y`. Fix a chart $`c'` at $`y`. The points of
+$`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)` over $`y` form a compact set, which a
+finite smooth partition of unity $`\rho` splits among charts $`c` of $`X` whose sources $`f` maps
+into the source of $`c'`. The piece $`(1 - \sum \rho) \chi` of the cutoff vanishes near all these
+points ({name}`HasCompactSupport.exists_tsupport_subset_notMem_image_tsupport_one_sub_sum_mul`), so
+its pushforward vanishes near $`y` ({name}`TauCeti.BundleTest.dsupport_cutoffPushforwardCLM_subset`)
+and is microlocally smooth there
+({name}`TauCeti.BundleTest.isMicrolocallySmoothAt_of_notMem_dsupport`). For a piece supported in the
+source of a chart $`c`, the components of $`f_*(\rho \chi T)` in $`c'` are the Euclidean
+pushforwards of the components of $`T` in $`c` along $`\Phi = c' \circ f \circ c^{-1}`, with the
+cutoff $`(\rho \chi) \circ c^{-1}`, so the Euclidean theorem
+{name}`Distribution.IsMicrolocallySmoothAt.cutoffPushforwardCLM` applies to them. Covectors match:
+the transpose of $`D\Phi` takes $`\eta` read in $`c'` to $`\eta \circ D f(x)` read in $`c`
+({name}`OpenPartialHomeomorph.adjoint_fderiv_toDual_symm_comp_mfderiv_symm`). The supports
+correspond as well ({name}`Bundle.Trivialization.dsupport_chartComponent_inter_target_subset`).
 
-For bundle values, the frame of `f*V` over the source of `c` is the pullback `f*t'` of a frame `t'`
-of `V` over the source of `c'`. It reads the fibre `(f*V)_x = V_(f x)` as `t'` reads `V_(f x)`
-(`Bundle.Trivialization.pullback_symmL_apply`), so the components of `f_* (ρ χ T)` in `c'` and `t'`
-are again the Euclidean pushforwards of the components of `T` in `c` and `f*t'`. The passage from
-the charts to the manifold only uses that the pushforwards `Q χ T` with cutoffs satisfy
-`Q (ψ χ) T = Q χ (ψ T)` and `supp (Q χ T) ⊆ f (supp χ ∩ supp T)`, so the two cases share it.
+For bundle values, the frame of $`f\cdot V` over the source of $`c` is the pullback $`f\cdot t'` of
+a frame $`t'` of $`V` over the source of $`c'`. It reads the fibre $`(f\cdot V)_x = V_{f x}` as
+$`t'` reads $`V_{f x}` ({name}`Bundle.Trivialization.pullback_symmL_apply`), so the components of
+$`f_*(\rho \chi T)` in $`c'` and $`t'` are again the Euclidean pushforwards of the components of
+$`T` in $`c` and $`f\cdot t'`. The passage from the charts to the manifold only uses that the
+pushforwards $`Q \chi T` with cutoffs satisfy $`Q(\psi \chi, T) = Q(\chi, \psi T)` and
+$`\operatorname{supp}(Q(\chi, T)) \subseteq f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`,
+so the two cases share it.
 
 ## Main results
 
-* `TauCeti.BundleTest.IsMicrolocallySmoothAt.cutoffPushforwardCLM`: if for every
-  `x ∈ supp χ ∩ supp T` with `f x = y` the covector `η ∘ D f(x)` is nonzero and `T` is microlocally
-  smooth at it, then `f_* (χ T)` is microlocally smooth at `(y, η)`.
-* `TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset`: the wave front bound above.
-* `ContMDiffMap.covectorPushforward`: the cone
-  `f_* (Γ, K) = {(f x, η) | x ∈ K, (x, η ∘ D f(x)) ∈ Γ, or η ≠ 0 and η ∘ D f(x) = 0}`, and
-  `TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`: the bound above
-  with the cone `f_* (Γ, supp χ)`, which does not depend on `T`, when the wave front set of `T` lies
-  in `Γ`.
-* `TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_of_surjective`: when `D f(x)` is
-  surjective on `supp χ ∩ supp T`, the bound
-  `WF(f_* (χ T)) ⊆ {(f x, η) | x ∈ supp χ ∩ supp T, (x, η ∘ D f(x)) ∈ WF(T)}`.
-* `TauCeti.BundleTest.waveFrontSet_pushforward_subset`: the same bound for the pushforward `f_* T`
-  along a map proper on the support of `T`, with `x` ranging over the support of `T`, and
-  `TauCeti.BundleTest.waveFrontSet_pushforward_subset_covectorPushforward`: the bound with the
-  cone `f_* (Γ, C)` when `T` is supported in `C` and its wave front set lies in `Γ`.
-* `TauCeti.BundleTest.Pullback.isMicrolocallySmoothAt_cutoffPushforwardCLM`,
-  `TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset`,
-  `TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset_of_surjective`,
-  `TauCeti.BundleTest.Pullback.waveFrontSet_pushforward_subset`,
-  `TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`,
-  `TauCeti.BundleTest.Pullback.waveFrontSet_pushforward_subset_covectorPushforward`: the same
-  results for the pushforward of functionals on the tests of a pullback bundle `f*V`.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.cutoffPushforwardCLM`: if for every
+  $`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y` the covector
+  $`\eta \circ D f(x)` is nonzero and $`T` is microlocally smooth at it, then $`f_*(\chi T)` is
+  microlocally smooth at $`(y, \eta)`.
+* {forward}`TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset`: the wave front bound
+  above.
+* {forward}`ContMDiffMap.covectorPushforward`: the cone
+  $`f_*(\Gamma, K) = \{(f(x), \eta) \mid x \in K,\ (x, \eta \circ D f(x)) \in \Gamma, \text{ or } \eta \ne 0 \text{ and } \eta \circ D f(x) = 0\}`,
+  and {forward}`TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`:
+  the bound above with the cone $`f_*(\Gamma, \operatorname{supp}(\chi))`, which does not depend on
+  $`T`, when the wave front set of $`T` lies in $`\Gamma`.
+* {forward}`TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_of_surjective`: when
+  $`D f(x)` is surjective on $`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)`, the bound
+  $`\operatorname{WF}(f_*(\chi T)) \subseteq \{(f(x), \eta) \mid x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T),\ (x, \eta \circ D f(x)) \in \operatorname{WF}(T)\}`.
+* {forward}`TauCeti.BundleTest.waveFrontSet_pushforward_subset`: the same bound for the pushforward
+  $`f_* T` along a map proper on the support of $`T`, with $`x` ranging over the support of $`T`,
+  and {forward}`TauCeti.BundleTest.waveFrontSet_pushforward_subset_covectorPushforward`: the bound
+  with the cone $`f_*(\Gamma, C)` when $`T` is supported in $`C` and its wave front set lies in
+  $`\Gamma`.
+* {forward}`TauCeti.BundleTest.Pullback.isMicrolocallySmoothAt_cutoffPushforwardCLM`,
+  {forward}`TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset`,
+  {forward}`TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset_of_surjective`,
+  {forward}`TauCeti.BundleTest.Pullback.waveFrontSet_pushforward_subset`,
+  {forward}`TauCeti.BundleTest.Pullback.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`,
+  {forward}`TauCeti.BundleTest.Pullback.waveFrontSet_pushforward_subset_covectorPushforward`: the
+  same results for the pushforward of functionals on the tests of a pullback bundle $`f\cdot V`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.13 (the wave front set of a pushforward) and §8.2 (the wave front set
   on a manifold, after Theorem 8.2.4).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -124,12 +136,14 @@ variable {E H X E' H' Y : Type*}
   {f : C^∞⟮I, X; J, Y⟯} {K : Set X} {Γ : Set (TauCeti.CotangentBundle I X)}
 
 variable (f K Γ) in
-/-- The **pushforward `f_* (Γ, K)` of a set `Γ` of covectors of `X` over a set `K`** along `f`: the
-covectors `η` at points `f x`, `x ∈ K`, whose pullback `η ∘ D f(x)` lies in `Γ`, together with the
-nonzero covectors `η` at such points with `η ∘ D f(x) = 0`. By Hörmander's bound it contains the
-wave front set of the pushforward `f_* (χ T)` whenever `supp χ ⊆ K` and the wave front set of `T`
-lies in `Γ` (`TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`).
-This is the manifold version of `TauCeti.covectorPushforward`. -/
+/-- The *pushforward $`f_*(\Gamma, K)` of a set {lean}`Γ` of covectors of {lean}`X` over a set
+{lean}`K`* along {lean}`f`: the covectors $`\eta` at points $`f(x)`, $`x \in K`, whose pullback
+$`\eta \circ D f(x)` lies in {lean}`Γ`, together with the nonzero covectors $`\eta` at such points
+with $`\eta \circ D f(x) = 0`. By Hörmander's bound it contains the wave front set of the
+pushforward $`f_*(\chi T)` whenever $`\operatorname{supp}(\chi) \subseteq K` and the wave front set
+of $`T` lies in {lean}`Γ`
+({forward}`TauCeti.BundleTest.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`). This
+is the manifold version of {name}`TauCeti.covectorPushforward`. -/
 def covectorPushforward : Set (TauCeti.CotangentBundle J Y) :=
   {p | ∃ x ∈ K, f x = p.proj ∧ (TotalSpace.mk x (p.snd ∘L mfderiv I J f x) ∈ Γ ∨
     (p.snd ≠ 0 ∧ p.snd ∘L mfderiv I J f x = 0))}
@@ -141,7 +155,7 @@ theorem mem_covectorPushforward {p : TauCeti.CotangentBundle J Y} :
         (p.snd ≠ 0 ∧ p.snd ∘L mfderiv I J f x = 0)) :=
   Iff.rfl
 
-/-- `f_* (Γ, K)` is monotone in `K` and in `Γ`. -/
+/-- $`f_*(\Gamma, K)` is monotone in {lean}`K` and in {lean}`Γ`. -/
 theorem covectorPushforward_mono {K' : Set X} {Γ' : Set (TauCeti.CotangentBundle I X)}
     (hK : K ⊆ K') (hΓ : Γ ⊆ Γ') : f.covectorPushforward K Γ ⊆ f.covectorPushforward K' Γ' :=
   fun _ ⟨x, hx, hxp, h⟩ ↦ ⟨x, hK hx, hxp, h.imp_left fun h ↦ hΓ h⟩
@@ -156,7 +170,7 @@ theorem smul_mem_covectorPushforward
   · exact hcone _ h t ht
   · exact (congrArg (t • ·) h.2).trans (smul_zero t)
 
-/-- If `Γ` contains no zero covector, neither does `f_* (Γ, K)`. -/
+/-- If {lean}`Γ` contains no zero covector, neither does $`f_*(\Gamma, K)`. -/
 theorem ne_zero_of_mem_covectorPushforward (hΓ0 : ∀ p ∈ Γ, p.snd ≠ 0)
     {p : TauCeti.CotangentBundle J Y} (hp : p ∈ f.covectorPushforward K Γ) : p.snd ≠ 0 := by
   obtain ⟨x, -, -, h | h⟩ := hp
@@ -188,13 +202,16 @@ variable {c : OpenPartialHomeomorph X E} {c' : OpenPartialHomeomorph Y E'}
   (f : C^∞⟮I, X; J, Y⟯)
 
 include hc hcs hc' hcs' in
-/-- **Microlocal smoothness of a pushforward, in charts.** Let `χ` be a cutoff supported in the
-source of a chart `c` of `X` and over the source of a chart `c'` of `Y`, and let `y` lie in the
-source of `c'`. Let `T` be a functional on the tests of a bundle over `X` with a frame `t`, and `S`
-one on the tests of a bundle over `Y` with a frame `t'`, whose components in `c'` are the Euclidean
-pushforwards of the components of `T` in `c` along `c' ∘ f ∘ c⁻¹`, with a cutoff supported in
-`c (supp χ)`. If for every `x ∈ supp χ ∩ supp T` with `f x = y` the pullback `η ∘ D f(x)` is
-nonzero and `T` is microlocally smooth at it, then `S` is microlocally smooth at `(y, η)`. -/
+/-- *Microlocal smoothness of a pushforward, in charts.* Let {lean}`χ` be a cutoff supported in the
+source of a chart {lean}`c` of {lean}`X` and over the source of a chart {lean}`c'` of {lean}`Y`, and
+let {lean}`y` lie in the source of {lean}`c'`. Let {lean}`T` be a functional on the tests of a
+bundle over {lean}`X` with a frame {lean}`t`, and {lean}`S` one on the tests of a bundle over
+{lean}`Y` with a frame {lean}`t'`, whose components in {lean}`c'` are the Euclidean pushforwards of
+the components of {lean}`T` in {lean}`c` along $`c' \circ f \circ c^{-1}`, with a cutoff supported
+in $`c(\operatorname{supp}(\chi))`. If for every
+$`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y` the pullback
+$`\eta \circ D f(x)` is nonzero and {lean}`T` is microlocally smooth at it, then {lean}`S` is
+microlocally smooth at $`(y, \eta)`. -/
 private theorem isMicrolocallySmoothAt_of_forall_chartComponent_eq {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {V₁ : X → Type*} [∀ x, AddCommGroup (V₁ x)] [∀ x, Module ℝ (V₁ x)]
@@ -249,9 +266,9 @@ variable {t : Trivialization G (π G (Trivial X G))} [MemTrivializationAtlas t]
   (hct : c.source ⊆ t.baseSet) (hct' : c'.source ⊆ t'.baseSet)
 
 include hcs in
-/-- For a cutoff `χ` supported in the source of `c` and over the source of `c'`, the components of
-`f_* (χ T)` in `c'` are the Euclidean pushforwards of the components of `T` in `c` along
-`c' ∘ f ∘ c⁻¹`, with the cutoff `χ ∘ c⁻¹`. -/
+/-- For a cutoff {lean}`χ` supported in the source of {lean}`c` and over the source of {lean}`c'`,
+the components of $`f_*(\chi T)` in {lean}`c'` are the Euclidean pushforwards of the components of
+{lean}`T` in {lean}`c` along $`c' \circ f \circ c^{-1}`, with the cutoff $`\chi \circ c^{-1}`. -/
 theorem chartComponent_cutoffPushforwardCLM_eq {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     (hχc : tsupport χ ⊆ c.source ∩ f ⁻¹' c'.source) {χ' : 𝓓(f.chartPreimage c c', ℝ)}
     (hχ' : ∀ z ∈ f.chartPreimage c c', χ' z = χ (c.symm z))
@@ -296,10 +313,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   (hcf : c.source ⊆ (t'.pullback (ContinuousMap.ofClass f)).baseSet)
 
 include hcs in
-/-- For a cutoff `χ` supported in the source of `c` and over the source of `c'`, the components in
-`c'` and a frame `t'` of `V` of the pushforward `f_* (χ T)` of a functional `T` on the tests of
-`f*V` are the Euclidean pushforwards along `c' ∘ f ∘ c⁻¹`, with the cutoff `χ ∘ c⁻¹`, of the
-components of `T` in `c` and the pulled-back frame `f*t'`. -/
+/-- For a cutoff {lean}`χ` supported in the source of {lean}`c` and over the source of {lean}`c'`,
+the components in {lean}`c'` and a frame {lean}`t'` of {lean}`V` of the pushforward $`f_*(\chi T)`
+of a functional {lean}`T` on the tests of $`f\cdot V` are the Euclidean pushforwards along
+$`c' \circ f \circ c^{-1}`, with the cutoff $`\chi \circ c^{-1}`, of the components of {lean}`T` in
+{lean}`c` and the pulled-back frame $`f\cdot t'`. -/
 private theorem chartComponent_pullbackCutoffPushforwardCLM_eq {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) (hχc : tsupport χ ⊆ c.source ∩ f ⁻¹' c'.source)
     {χ' : 𝓓(f.chartPreimage c c', ℝ)} (hχ' : ∀ z ∈ f.chartPreimage c c', χ' z = χ (c.symm z))
@@ -361,10 +379,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F' V'] [VectorBundle ℝ F' V'] [ContMDiffVectorBundle ∞ F' V' I]
   {f : X → Y} {T : BundleTest I F' V' →L_c[ℝ] ℝ}
 
-/-- **The wave front bound from microlocal smoothness.** If a functional `S` on the tests over `Y`
-is microlocally smooth at `(y, η)` whenever, at every `x ∈ A` over `y`, the pullback `η ∘ D f(x)`
-is nonzero and `T` is microlocally smooth at it, then every covector `(y, η)` of the wave front set
-of `S` lies over a point `x ∈ A` at which `η ∘ D f(x) = 0` or `(x, η ∘ D f(x)) ∈ WF(T)`. -/
+/-- *The wave front bound from microlocal smoothness.* If a functional {lean}`S` on the tests over
+{lean}`Y` is microlocally smooth at $`(y, \eta)` whenever, at every $`x \in A` over $`y`, the
+pullback $`\eta \circ D f(x)` is nonzero and {lean}`T` is microlocally smooth at it, then every
+covector $`(y, \eta)` of the wave front set of {lean}`S` lies over a point $`x \in A` at which
+$`\eta \circ D f(x) = 0` or $`(x, \eta \circ D f(x)) \in \operatorname{WF}(T)`. -/
 private theorem waveFrontSet_subset_of_forall_isMicrolocallySmoothAt
     {S : BundleTest J F V →L_c[ℝ] ℝ} {A : Set X}
     (hS : ∀ y (η : TangentSpace J y →L[ℝ] ℝ), (∀ x ∈ A, f x = y →
@@ -380,9 +399,9 @@ private theorem waveFrontSet_subset_of_forall_isMicrolocallySmoothAt
   · exact absurd ⟨x, hx, hxy, Or.inl h0⟩ hp'
   exact ⟨h0, by_contra fun hT ↦ hp' ⟨x, hx, hxy, Or.inr (mem_waveFrontSet_iff.2 ⟨h0, hT⟩)⟩⟩
 
-/-- The wave front bound of `waveFrontSet_subset_of_forall_isMicrolocallySmoothAt` when the
-differential of `f` is surjective at every point of `A`: the pulled-back covectors of the nonzero
-covectors are then nonzero. -/
+/-- The wave front bound of {name}`waveFrontSet_subset_of_forall_isMicrolocallySmoothAt` when the
+differential of {lean}`f` is surjective at every point of {lean}`A`: the pulled-back covectors of
+the nonzero covectors are then nonzero. -/
 private theorem waveFrontSet_subset_of_forall_isMicrolocallySmoothAt_of_surjective
     {S : BundleTest J F V →L_c[ℝ] ℝ} {A : Set X}
     (hS : ∀ y (η : TangentSpace J y →L[ℝ] ℝ), (∀ x ∈ A, f x = y →
@@ -403,17 +422,20 @@ variable [I.Boundaryless] [J.Boundaryless]
     (BundleTest I F' V' →L_c[ℝ] ℝ) →L[ℝ] BundleTest J F V →L_c[ℝ] ℝ}
 
 omit [FiniteDimensional ℝ F'] [I.Boundaryless] in
-/-- **Microlocal smoothness of a pushforward from its pieces over charts.** Let `Q χ` be
-pushforwards with cutoffs `χ` along a continuous map `f`, with `Q (ψ χ) T = Q χ (ψ T)` and
-`supp (Q χ T) ⊆ f (supp χ ∩ supp T)`, and let `O` be an open neighbourhood of `y`. Suppose that
-every point of `f⁻¹(O)` has a neighbourhood `U` such that `Q χ' T` is microlocally smooth at
-`(y, η)` for every cutoff `χ'` supported in `U ∩ f⁻¹(O)` and in the support of `χ`. Then `Q χ T`
-is microlocally smooth at `(y, η)`.
+/-- *Microlocal smoothness of a pushforward from its pieces over charts.* Let {lean}`Q χ` be
+pushforwards with cutoffs {lean}`χ` along a continuous map {lean}`f`, with
+$`Q(\psi \chi, T) = Q(\chi, \psi T)` and
+$`\operatorname{supp}(Q(\chi, T)) \subseteq f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`,
+and let {lean}`O` be an open neighbourhood of {lean}`y`. Suppose that every point of $`f^{-1}(O)`
+has a neighbourhood $`U` such that $`Q \chi' T` is microlocally smooth at $`(y, \eta)` for every
+cutoff $`\chi'` supported in $`U \cap f^{-1}(O)` and in the support of {lean}`χ`. Then $`Q \chi T`
+is microlocally smooth at $`(y, \eta)`.
 
-The cutoff `χ` is split by a finite smooth partition of unity `ρ` subordinate to these
-neighbourhoods on a compact neighbourhood of the points of `supp χ ∩ supp T` over `y`; the
-remaining piece `(1 - ∑ ρ) χ` vanishes near these points, so `Q ((1 - ∑ ρ) χ) T` vanishes near
-`y`. -/
+The cutoff {lean}`χ` is split by a finite smooth partition of unity $`\rho` subordinate to these
+neighbourhoods on a compact neighbourhood of the points of
+$`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)` over {lean}`y`; the remaining piece
+$`(1 - \sum \rho) \chi` vanishes near these points, so $`Q((1 - \sum \rho) \chi, T)` vanishes near
+{lean}`y`. -/
 private theorem isMicrolocallySmoothAt_of_forall_tsupport_subset (hf : Continuous f)
     (hQmul : ∀ (ψ χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ),
       Q (ψ * χ) hχ.mul_left T = Q χ hχ (smulLeftDualCLM ψ T))
@@ -450,10 +472,10 @@ private theorem isMicrolocallySmoothAt_of_forall_tsupport_subset (hf : Continuou
     exact ⟨x, hx.1, hxy⟩
 
 omit [I.Boundaryless] in
-/-- **The wave front bound for the pushforward along a map proper on the support**, from the
-microlocal smoothness of the pushforwards `Q χ T` with cutoffs. Over a compact neighbourhood of a
-point `y`, the pushforward `S = f_* T` is `Q χ T` for a cutoff `χ` equal to one near the part of
-the support of `T` over this neighbourhood. -/
+/-- *The wave front bound for the pushforward along a map proper on the support*, from the
+microlocal smoothness of the pushforwards $`Q \chi T` with cutoffs. Over a compact neighbourhood of
+a point $`y`, the pushforward $`S = f_* T` is $`Q \chi T` for a cutoff $`\chi` equal to one near the
+part of the support of {lean}`T` over this neighbourhood. -/
 private theorem waveFrontSet_subset_of_forall_cutoff
     {P : ∀ χ : C^∞⟮I, X; ℝ⟯, HasCompactSupport χ → BundleTest J F V →L[ℝ] BundleTest I F' V'}
     (hQ : ∀ χ hχ s, Q χ hχ T s = T (P χ hχ s)) (hT : IsProperOnSupport ⇑T f)
@@ -496,10 +518,11 @@ section Scalar
 
 variable {f : C^∞⟮I, X; J, Y⟯} {T : BundleTest I G (Trivial X G) →L_c[ℝ] ℝ}
 
-/-- **Microlocal smoothness of a pushforward along a smooth map.** Let `χ` be a compactly
-supported smooth function on `X`, `y ∈ Y` and `η` a covector at `y`. If for every
-`x ∈ supp χ ∩ supp T` with `f x = y` the pulled-back covector `η ∘ D f(x)` is nonzero and `T` is
-microlocally smooth at it, then the pushforward `f_* (χ T)` is microlocally smooth at `(y, η)`. -/
+/-- *Microlocal smoothness of a pushforward along a smooth map.* Let {lean}`χ` be a compactly
+supported smooth function on {lean}`X`, $`y \in Y` and {lean}`η` a covector at {lean}`y`. If for
+every $`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y` the
+pulled-back covector $`\eta \circ D f(x)` is nonzero and {lean}`T` is microlocally smooth at it,
+then the pushforward $`f_*(\chi T)` is microlocally smooth at $`(y, \eta)`. -/
 theorem IsMicrolocallySmoothAt.cutoffPushforwardCLM {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) {y : Y} {η : TangentSpace J y →L[ℝ] ℝ}
     (h : ∀ x ∈ tsupport χ ∩ dsupport T, f x = y →
@@ -519,10 +542,10 @@ theorem IsMicrolocallySmoothAt.cutoffPushforwardCLM {χ : C^∞⟮I, X; ℝ⟯}
     (chartComponent_cutoffPushforwardCLM_eq hc hcs hc' f hct hct' hχ' hχ'c hχ'' T) hyc'
     fun x hx hxy ↦ h x ⟨hχ'χ hx.1, hx.2⟩ hxy
 
-/-- **The wave front set of a pushforward along a smooth map** (Hörmander I, Theorem 8.2.13).
-Every covector `(y, η)` in the wave front set of the pushforward `f_* (χ T)` lies over a point
-`x ∈ supp χ ∩ supp T` with `f x = y`, at which either `η ∘ D f(x) = 0` or `(x, η ∘ D f(x))` lies
-in the wave front set of `T`. -/
+/-- *The wave front set of a pushforward along a smooth map* (Hörmander I, Theorem 8.2.13). Every
+covector $`(y, \eta)` in the wave front set of the pushforward $`f_*(\chi T)` lies over a point
+$`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y`, at which either
+$`\eta \circ D f(x) = 0` or $`(x, \eta \circ D f(x))` lies in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) (T : BundleTest I G (Trivial X G) →L_c[ℝ] ℝ) :
     waveFrontSet J (cutoffPushforwardCLM χ hχ f T) ⊆
@@ -531,9 +554,11 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset {χ : C^∞⟮I, X; ℝ⟯} (h�
   waveFrontSet_subset_of_forall_isMicrolocallySmoothAt fun _ _ ↦
     IsMicrolocallySmoothAt.cutoffPushforwardCLM hχ
 
-/-- **Pushforward along a submersion.** If the differential of `f` is surjective at every point
-of `supp χ ∩ supp T`, every covector `(y, η)` in the wave front set of `f_* (χ T)` lies over a
-point `x ∈ supp χ ∩ supp T` with `f x = y` and `(x, η ∘ D f(x))` in the wave front set of `T`. -/
+/-- *Pushforward along a submersion.* If the differential of {lean}`f` is surjective at every point
+of $`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)`, every covector $`(y, \eta)` in the wave
+front set of $`f_*(\chi T)` lies over a point
+$`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y` and
+$`(x, \eta \circ D f(x))` in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset_of_surjective {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ)
     (hf : ∀ x ∈ tsupport χ ∩ dsupport T, Surjective (mfderiv I J f x)) :
@@ -543,9 +568,10 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset_of_surjective {χ : C^∞⟮I, 
   waveFrontSet_subset_of_forall_isMicrolocallySmoothAt_of_surjective
     (fun _ _ ↦ IsMicrolocallySmoothAt.cutoffPushforwardCLM hχ) hf
 
-/-- **Hörmander's bound with a fixed cone.** If the wave front set of `T` lies in `Γ`, the wave
-front set of its pushforward `f_* (χ T)` lies in the cone `f_* (Γ, supp χ)`
-(`ContMDiffMap.covectorPushforward`), which does not depend on `T`. -/
+/-- *Hörmander's bound with a fixed cone.* If the wave front set of {lean}`T` lies in {lean}`Γ`, the
+wave front set of its pushforward $`f_*(\chi T)` lies in the cone
+$`f_*(\Gamma, \operatorname{supp}(\chi))` ({name}`ContMDiffMap.covectorPushforward`), which does not
+depend on {lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) {Γ : Set (CotangentBundle I X)} (hT : waveFrontSet I T ⊆ Γ) :
     waveFrontSet J (cutoffPushforwardCLM χ hχ f T) ⊆ f.covectorPushforward (tsupport χ) Γ := by
@@ -553,10 +579,11 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward {χ : C^∞
   obtain ⟨x, hx, hxp, h⟩ := waveFrontSet_cutoffPushforwardCLM_subset hχ f T hp
   exact ⟨x, hx.1, hxp, h.symm.imp (fun h ↦ hT h) fun h ↦ ⟨(mem_waveFrontSet_iff.1 hp).1, h⟩⟩
 
-/-- **Hörmander's wave front bound for a pushforward along a map proper on the support.**
-If `f` is proper on the support of `T`, every covector `(y, η)` in the wave front set of the
-pushforward `f_* T` lies over a point `x ∈ supp T` with `f x = y`, at which either
-`η ∘ D f(x) = 0` or `(x, η ∘ D f(x))` lies in the wave front set of `T`. -/
+/-- *Hörmander's wave front bound for a pushforward along a map proper on the support.* If {lean}`f`
+is proper on the support of {lean}`T`, every covector $`(y, \eta)` in the wave front set of the
+pushforward $`f_* T` lies over a point $`x \in \operatorname{supp}(T)` with $`f(x) = y`, at which
+either $`\eta \circ D f(x) = 0` or $`(x, \eta \circ D f(x))` lies in the wave front set of
+{lean}`T`. -/
 theorem waveFrontSet_pushforward_subset (hT : IsProperOnSupport ⇑T f) :
     waveFrontSet J (pushforward T f hT) ⊆
       {p | ∃ x ∈ dsupport T, f x = p.proj ∧ (p.snd ∘L mfderiv I J f x = 0 ∨
@@ -566,9 +593,10 @@ theorem waveFrontSet_pushforward_subset (hT : IsProperOnSupport ⇑T f) :
     (fun s _ hχc hχ ↦ pushforward_apply_eq_cutoffCompCLM hT s hχc hχ)
     fun _ hχ _ _ ↦ IsMicrolocallySmoothAt.cutoffPushforwardCLM hχ
 
-/-- **Hörmander's bound for a map proper on the support, with a fixed cone.** If `T` is supported
-in `C` and its wave front set lies in `Γ`, the wave front set of its pushforward `f_* T` lies in
-the cone `f_* (Γ, C)` (`ContMDiffMap.covectorPushforward`), which does not depend on `T`. -/
+/-- *Hörmander's bound for a map proper on the support, with a fixed cone.* If {lean}`T` is
+supported in {lean}`C` and its wave front set lies in {lean}`Γ`, the wave front set of its
+pushforward $`f_* T` lies in the cone $`f_*(\Gamma, C)` ({name}`ContMDiffMap.covectorPushforward`),
+which does not depend on {lean}`T`. -/
 theorem waveFrontSet_pushforward_subset_covectorPushforward (hT : IsProperOnSupport ⇑T f)
     {C : Set X} (hTC : dsupport T ⊆ C) {Γ : Set (CotangentBundle I X)}
     (hTΓ : waveFrontSet I T ⊆ Γ) :
@@ -589,11 +617,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V J]
   {f : C^∞⟮I, X; J, Y⟯} {T : BundleTest I F ((ContinuousMap.ofClass f) *ᵖ V) →L_c[ℝ] ℝ}
 
-/-- **Microlocal smoothness of a pushforward of bundle-valued densities.** Let `T` be a functional
-on the tests of the pullback bundle `f*V`, `χ` a compactly supported smooth function on `X`,
-`y ∈ Y` and `η` a covector at `y`. If for every `x ∈ supp χ ∩ supp T` with `f x = y` the
-pulled-back covector `η ∘ D f(x)` is nonzero and `T` is microlocally smooth at it, then the
-pushforward `f_* (χ T)` is microlocally smooth at `(y, η)`. -/
+/-- *Microlocal smoothness of a pushforward of bundle-valued densities.* Let {lean}`T` be a
+functional on the tests of the pullback bundle $`f\cdot V`, {lean}`χ` a compactly supported smooth
+function on {lean}`X`, $`y \in Y` and {lean}`η` a covector at {lean}`y`. If for every
+$`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y` the pulled-back
+covector $`\eta \circ D f(x)` is nonzero and {lean}`T` is microlocally smooth at it, then the
+pushforward $`f_*(\chi T)` is microlocally smooth at $`(y, \eta)`. -/
 theorem isMicrolocallySmoothAt_cutoffPushforwardCLM {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) {y : Y} {η : TangentSpace J y →L[ℝ] ℝ}
     (h : ∀ x ∈ tsupport χ ∩ dsupport T, f x = y →
@@ -619,11 +648,12 @@ theorem isMicrolocallySmoothAt_cutoffPushforwardCLM {χ : C^∞⟮I, X; ℝ⟯}
     hχ''L (chartComponent_pullbackCutoffPushforwardCLM_eq hc hcs hc' f hct' hcf hχ' hχ'c' hχ'' T)
     hyc' fun x hx hxy ↦ h x ⟨hχ'χ hx.1, hx.2⟩ hxy
 
-/-- **The wave front set of a pushforward of bundle-valued densities** (Hörmander I, Theorem
-8.2.13, with values in a bundle). For a functional `T` on the tests of the pullback bundle `f*V`,
-every covector `(y, η)` in the wave front set of the pushforward `f_* (χ T)` lies over a point
-`x ∈ supp χ ∩ supp T` with `f x = y`, at which either `η ∘ D f(x) = 0` or `(x, η ∘ D f(x))` lies
-in the wave front set of `T`. -/
+/-- *The wave front set of a pushforward of bundle-valued densities* (Hörmander I, Theorem 8.2.13,
+with values in a bundle). For a functional {lean}`T` on the tests of the pullback bundle
+$`f\cdot V`, every covector $`(y, \eta)` in the wave front set of the pushforward $`f_*(\chi T)`
+lies over a point $`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y`,
+at which either $`\eta \circ D f(x) = 0` or $`(x, \eta \circ D f(x))` lies in the wave front set of
+{lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) (T : BundleTest I F ((ContinuousMap.ofClass f) *ᵖ V) →L_c[ℝ] ℝ) :
     waveFrontSet J (cutoffPushforwardCLM χ hχ f T) ⊆
@@ -632,10 +662,11 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset {χ : C^∞⟮I, X; ℝ⟯} (h�
   waveFrontSet_subset_of_forall_isMicrolocallySmoothAt fun _ _ ↦
     isMicrolocallySmoothAt_cutoffPushforwardCLM hχ
 
-/-- **Pushforward of bundle-valued densities along a submersion.** If the differential of `f` is
-surjective at every point of `supp χ ∩ supp T`, every covector `(y, η)` in the wave front set of
-`f_* (χ T)` lies over a point `x ∈ supp χ ∩ supp T` with `f x = y` and `(x, η ∘ D f(x))` in the
-wave front set of `T`. -/
+/-- *Pushforward of bundle-valued densities along a submersion.* If the differential of {lean}`f` is
+surjective at every point of $`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)`, every
+covector $`(y, \eta)` in the wave front set of $`f_*(\chi T)` lies over a point
+$`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`f(x) = y` and
+$`(x, \eta \circ D f(x))` in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset_of_surjective {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ)
     (hf : ∀ x ∈ tsupport χ ∩ dsupport T, Surjective (mfderiv I J f x)) :
@@ -645,11 +676,11 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset_of_surjective {χ : C^∞⟮I, 
   waveFrontSet_subset_of_forall_isMicrolocallySmoothAt_of_surjective
     (fun _ _ ↦ isMicrolocallySmoothAt_cutoffPushforwardCLM hχ) hf
 
-/-- **Hörmander's wave front bound for a pushforward of bundle-valued densities along a map proper
-on the support.** If `f` is proper on the support of a functional `T` on the tests of `f*V`, every
-covector `(y, η)` in the wave front set of the pushforward `f_* T` lies over a point `x ∈ supp T`
-with `f x = y`, at which either `η ∘ D f(x) = 0` or `(x, η ∘ D f(x))` lies in the wave front set
-of `T`. -/
+/-- *Hörmander's wave front bound for a pushforward of bundle-valued densities along a map proper on
+the support.* If {lean}`f` is proper on the support of a functional {lean}`T` on the tests of
+$`f\cdot V`, every covector $`(y, \eta)` in the wave front set of the pushforward $`f_* T` lies over
+a point $`x \in \operatorname{supp}(T)` with $`f(x) = y`, at which either $`\eta \circ D f(x) = 0`
+or $`(x, \eta \circ D f(x))` lies in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_pushforward_subset (hT : IsProperOnSupport ⇑T f) :
     waveFrontSet J (pushforward T hT) ⊆
       {p | ∃ x ∈ dsupport T, f x = p.proj ∧ (p.snd ∘L mfderiv I J f x = 0 ∨
@@ -659,10 +690,10 @@ theorem waveFrontSet_pushforward_subset (hT : IsProperOnSupport ⇑T f) :
     (fun s _ hχc hχ ↦ pushforward_apply_eq_cutoffCompCLM hT s hχc hχ)
     fun _ hχ _ _ ↦ isMicrolocallySmoothAt_cutoffPushforwardCLM hχ
 
-/-- **Hörmander's bound for bundle-valued densities, with a fixed cone.** If the wave front set of
-a functional `T` on the tests of `f*V` lies in `Γ`, the wave front set of its pushforward
-`f_* (χ T)` lies in the cone `f_* (Γ, supp χ)` (`ContMDiffMap.covectorPushforward`), which does not
-depend on `T`. -/
+/-- *Hörmander's bound for bundle-valued densities, with a fixed cone.* If the wave front set of a
+functional {lean}`T` on the tests of $`f\cdot V` lies in {lean}`Γ`, the wave front set of its
+pushforward $`f_*(\chi T)` lies in the cone $`f_*(\Gamma, \operatorname{supp}(\chi))`
+({name}`ContMDiffMap.covectorPushforward`), which does not depend on {lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) {Γ : Set (CotangentBundle I X)} (hT : waveFrontSet I T ⊆ Γ) :
     waveFrontSet J (cutoffPushforwardCLM χ hχ f T) ⊆ f.covectorPushforward (tsupport χ) Γ := by
@@ -670,10 +701,10 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward {χ : C^∞
   obtain ⟨x, hx, hxp, h⟩ := waveFrontSet_cutoffPushforwardCLM_subset hχ f T hp
   exact ⟨x, hx.1, hxp, h.symm.imp (fun h ↦ hT h) fun h ↦ ⟨(mem_waveFrontSet_iff.1 hp).1, h⟩⟩
 
-/-- **Hörmander's bound for bundle-valued densities along a map proper on the support, with a fixed
-cone.** If a functional `T` on the tests of `f*V` is supported in `C` and its wave front set lies
-in `Γ`, the wave front set of its pushforward `f_* T` lies in the cone `f_* (Γ, C)`
-(`ContMDiffMap.covectorPushforward`), which does not depend on `T`. -/
+/-- *Hörmander's bound for bundle-valued densities along a map proper on the support, with a fixed
+cone.* If a functional {lean}`T` on the tests of $`f\cdot V` is supported in {lean}`C` and its wave
+front set lies in {lean}`Γ`, the wave front set of its pushforward $`f_* T` lies in the cone
+$`f_*(\Gamma, C)` ({name}`ContMDiffMap.covectorPushforward`), which does not depend on {lean}`T`. -/
 theorem waveFrontSet_pushforward_subset_covectorPushforward (hT : IsProperOnSupport ⇑T f)
     {C : Set X} (hTC : dsupport T ⊆ C) {Γ : Set (CotangentBundle I X)}
     (hTΓ : waveFrontSet I T ⊆ Γ) :

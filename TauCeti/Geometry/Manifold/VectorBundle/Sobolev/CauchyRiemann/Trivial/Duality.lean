@@ -16,10 +16,12 @@ import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Duality
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CompatibleMetric
 
+set_option doc.verso true
+
 /-!
 # Sobolev cokernel dimension of the scalar Cauchy–Riemann operator
 
-The antiholomorphic `(0,1)`-forms compute the Sobolev cokernel dimension of the
+The antiholomorphic $`(0,1)`-forms compute the Sobolev cokernel dimension of the
 Cauchy–Riemann operator on complex functions.
 -/
 
@@ -113,9 +115,9 @@ end CoefficientModel
 variable [T2Space X] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   (A : FiniteBundleAtlas ℂ X ℂ (Trivial X ℂ))
 
-/-- For `1 < p < ∞`, the real dimension of the Sobolev cokernel of `∂bar` on complex
+/-- For $`1 < p < \infty`, the real dimension of the Sobolev cokernel of $`\bar\partial` on complex
 functions on a closed Riemann surface is the real dimension of the antiholomorphic
-`(0,1)`-forms. -/
+$`(0,1)`-forms. -/
 theorem finrank_quotient_range_sobolevL_dbarFunction
     (hp : 1 < p) (hp_top : p ≠ ⊤) :
     finrank ℝ (zeroOneSobolevSections A volume p 0 ⧸

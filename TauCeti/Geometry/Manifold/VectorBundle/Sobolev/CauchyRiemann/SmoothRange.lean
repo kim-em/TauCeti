@@ -12,34 +12,40 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.AEEq
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Chart.Deriv
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth preimages under a real Cauchy–Riemann operator
 
 A Sobolev section whose image under a smooth real Cauchy–Riemann operator is the Sobolev
-representative of a smooth form has a smooth representative satisfying the equation everywhere.
-This applies to arbitrary finite bundle atlases and all `1 < p ≤ ∞`. The kernel case, a smooth
-form equal to zero, is `TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`.
+representative of a smooth form has a smooth representative satisfying the equation everywhere. This
+applies to arbitrary finite bundle atlases and all $`1 < p \le \infty`. The kernel case, a smooth
+form equal to zero, is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Regularity")}`TauCeti.IsRealCauchyRiemannOperator.exists_contMDiff_of_sobolevL_eq_zero`.
 
-In chart `i` the chart data `u` of the section solve the inhomogeneous equation
-`∂ₛu + i ∂ₜu + 2 Zᵢ(u)(1) = 2 ηᵢ(1)` almost everywhere, with `ηᵢ` the smooth chart reading of
-the form, so they agree almost everywhere with a smooth function; these smooth chart functions
-glue to a smooth section (`TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`).
+In chart $`i` the chart data $`u` of the section solve the inhomogeneous equation
+$`\partial_s u + i \partial_t u + 2 Z_i(u)(1) = 2 \eta_i(1)` almost everywhere, with $`\eta_i` the
+smooth chart reading of the form, so they agree almost everywhere with a smooth function; these
+smooth chart functions glue to a smooth section
+({name}`TauCeti.SobolevSection.exists_contMDiffSection_of_ae_eq_chartValueL`).
 
 ## Main results
 
-In the namespace `TauCeti.IsRealCauchyRiemannOperator`:
+In the namespace {name}`TauCeti.IsRealCauchyRiemannOperator`:
 
-* `exists_contDiffOn_ae_eq_chartValueL_of_sobolevL_eq_ofContMDiffSection`: the chart data of a
-  Sobolev preimage of a smooth form are smooth almost everywhere.
-* `apply_eq_of_sobolevL_ofContMDiffSection_eq`: for a smooth section whose Sobolev image is the
-  class of a smooth form `η`, the equation `D s = η` holds everywhere.
-* `exists_contMDiffSection_of_sobolevL_eq_ofContMDiffSection`: a Sobolev preimage of a smooth
-  form is the Sobolev class of a smooth preimage.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.exists_contDiffOn_ae_eq_chartValueL_of_sobolevL_eq_ofContMDiffSection)}`exists_contDiffOn_ae_eq_chartValueL_of_sobolevL_eq_ofContMDiffSection`:
+  the chart data of a Sobolev preimage of a smooth form are smooth almost everywhere.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.apply_eq_of_sobolevL_ofContMDiffSection_eq)}`apply_eq_of_sobolevL_ofContMDiffSection_eq`:
+  for a smooth section whose Sobolev image is the class of a smooth form $`\eta`, the equation
+  $`D s = \eta` holds everywhere.
+* {forward (full := TauCeti.IsRealCauchyRiemannOperator.exists_contMDiffSection_of_sobolevL_eq_ofContMDiffSection)}`exists_contMDiffSection_of_sobolevL_eq_ofContMDiffSection`:
+  a Sobolev preimage of a smooth form is the Sobolev class of a smooth preimage.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (i) and its proof, Theorem C.2.3.
 -/
 
@@ -74,10 +80,10 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   {w : SobolevSection A volume p 1}
 
 include hD hDs in
-/-- **The chart data of a Sobolev preimage of a smooth form are smooth.** For `1 < p ≤ ∞`, if the
-realization of `D` sends `w ∈ W^{1,p}(Σ, V)` to the Sobolev class of a smooth form `η`, then the
-chart data of `w` in chart `i` agree almost everywhere on the chart image with a smooth
-function. -/
+/-- *The chart data of a Sobolev preimage of a smooth form are smooth.* For $`1 < p \le \infty`, if
+the realization of {lean}`D` sends $`w \in W^{1,p}(\Sigma, V)` to the Sobolev class of a smooth form
+{lean}`η`, then the chart data of {lean}`w` in chart {lean}`i` agree almost everywhere on the chart
+image with a smooth function. -/
 theorem exists_contDiffOn_ae_eq_chartValueL_of_sobolevL_eq_ofContMDiffSection
     (hp : 1 < p)
     (hw : (hD.sobolevL A hDs volume p w : SobolevSection A.tangentHom volume p 0) =
@@ -109,9 +115,9 @@ theorem exists_contDiffOn_ae_eq_chartValueL_of_sobolevL_eq_ofContMDiffSection
   linear_combination (norm := module) (2 : ℝ) • hz'
 
 include hD hDs in
-/-- **The equation for smooth sections.** If the realization of `D` sends the Sobolev section of a
-smooth section `s` to the Sobolev class of a smooth form `η`, then `D s = η` everywhere: both are
-continuous and their chart readings agree almost everywhere. -/
+/-- *The equation for smooth sections.* If the realization of {lean}`D` sends the Sobolev section of
+a smooth section {lean}`s` to the Sobolev class of a smooth form {lean}`η`, then {lean}`D s = η`
+everywhere: both are continuous and their chart readings agree almost everywhere. -/
 theorem apply_eq_of_sobolevL_ofContMDiffSection_eq {s : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯}
     (hs : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ (T% (⇑s)))
     (h : (hD.sobolevL A hDs volume p (SobolevSection.ofContMDiffSection A volume p 1 s) :

@@ -7,43 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.HigherOrder.Estimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elliptic estimate for smooth real Cauchy–Riemann operators on closed surfaces
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre, smooth as a real vector bundle, with a finite bundle atlas `A` (so
-`M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V` and `1 < p < ∞`. This
-file proves the elliptic estimate
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre, smooth as a real vector bundle, with a finite bundle atlas $`A` (so
+$`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V` and $`1 < p < \infty`.
+This file proves the elliptic estimate
 
-`‖ξ‖_{W^{1,p}} ≤ C (‖D ξ‖_{Lᵖ} + ‖ξ‖_{Lᵖ})`
+$`\|\xi\|_{W^{1,p}} \le C (\|D \xi\|_{L^p} + \|\xi\|_{L^p})`
 
-for every `ξ ∈ W^{1,p}(Σ, V)`, where `D ξ` is the bounded realization
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL : W^{1,p}(Σ, V) → L^p(Σ, Λ^{0,1} ⊗ V)` and
-`‖ξ‖_{Lᵖ}` is the norm of `ξ` in `W^{0,p}(Σ, V)`
-(`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevL_add_norm`). The `Lᵖ` term
-cannot be dropped: a nonzero element of the kernel of `D`, such as a constant function for `∂bar`
-on the trivial line bundle, has `D ξ = 0`.
+for every $`\xi \in W^{1,p}(\Sigma, V)`, where $`D \xi` is the bounded realization
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`
+$`: W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)` and
+$`\|\xi\|_{L^p}` is the norm of $`\xi` in $`W^{0,p}(\Sigma, V)`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevL_add_norm`). The $`L^p`
+term cannot be dropped: a nonzero element of the kernel of $`D`, such as a constant function for
+$`\bar\partial` on the trivial line bundle, has $`D \xi = 0`.
 
 ## The argument
 
-This is the case `k = 0` of the elliptic estimate one order up,
-`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL`, since
-the realization `TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL` at order `0` is
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL_zero`).
+This is the case $`k = 0` of the elliptic estimate one order up,
+{name}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevSuccL_add_norm_lowerOrderL`,
+since the realization {name}`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL` at order $`0` is
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevSuccL_zero`).
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevL_add_norm`: the elliptic
-  estimate on `W^{1,p}(Σ, V)`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.exists_norm_le_norm_sobolevL_add_norm`: the elliptic
+  estimate on $`W^{1,p}(\Sigma, V)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.2 (the elliptic estimate for real
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.2 (the elliptic estimate for real
   Cauchy–Riemann operators on closed surfaces) and Appendix B.4 (the interior Calderón–Zygmund
-  estimate for `\bar∂`).
+  estimate for $`\bar\partial`).
 -/
 
 public section
@@ -79,13 +83,13 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 namespace IsRealCauchyRiemannOperator
 
 include hD hDs in
-/-- **The elliptic estimate for a smooth real Cauchy–Riemann operator on a closed surface.** Let
-`D` be a smooth real Cauchy–Riemann operator on a complex vector bundle `V` over a compact
-boundaryless complex curve, with a finite bundle atlas `A`, and let `1 < p < ∞`. There is a
-constant `C` such that every `ξ ∈ W^{1,p}(Σ, V)` satisfies
-`‖ξ‖_{W^{1,p}} ≤ C (‖D ξ‖_{Lᵖ} + ‖ξ‖_{Lᵖ})`, where `D ξ` is the realization
-`TauCeti.IsRealCauchyRiemannOperator.sobolevL` and `‖ξ‖_{Lᵖ}` is the norm of `ξ` in
-`W^{0,p}(Σ, V)`. -/
+/-- *The elliptic estimate for a smooth real Cauchy–Riemann operator on a closed surface.* Let
+{lean}`D` be a smooth real Cauchy–Riemann operator on a complex vector bundle {lean}`V` over a
+compact boundaryless complex curve, with a finite bundle atlas {lean}`A`, and let $`1 < p < \infty`.
+There is a constant $`C` such that every $`\xi \in W^{1,p}(\Sigma, V)` satisfies
+$`\|\xi\|_{W^{1,p}} \le C (\|D \xi\|_{L^p} + \|\xi\|_{L^p})`, where $`D \xi` is the realization
+{name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL` and $`\|\xi\|_{L^p}` is the norm of $`\xi` in
+$`W^{0,p}(\Sigma, V)`. -/
 theorem exists_norm_le_norm_sobolevL_add_norm (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ, ∀ w : SobolevSection A volume p 1,
       ‖w‖ ≤ C * (‖hD.sobolevL A hDs volume p w‖ +

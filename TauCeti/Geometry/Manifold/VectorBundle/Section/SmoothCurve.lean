@@ -12,38 +12,42 @@ import TauCeti.Analysis.Calculus.ContDiff.TimeDerivative
 import TauCeti.Analysis.Calculus.Deriv.Slope
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth curves of sections are jointly smooth families
 
-Fix a covering family of frames of a smooth vector bundle `V → M` over a boundaryless manifold
-whose model space is locally compact, and give the smooth sections the `C^∞` topology
-`ContMDiffSection.frameTopology` of compact convergence of all frame-coefficient derivatives. A
-curve `t ↦ c t` of smooth sections which is differentiable to all orders in this topology, in the
-sense that there are curves `c j` with `c 0 = c` whose difference quotients
-`(c j u - c j t) / (u - t)` converge to `c (j + 1) t`, is a jointly smooth family: the map
-`(t, x) ↦ c t x` from `ℝ × M` to the total space is smooth
-(`ContMDiffSection.contMDiff_totalSpace_of_tendsto_slope`).
+Fix a covering family of frames of a smooth vector bundle $`V \to M` over a boundaryless manifold
+whose model space is locally compact, and give the smooth sections the $`C^{\infty}` topology
+{name}`ContMDiffSection.frameTopology` of compact convergence of all frame-coefficient derivatives.
+A curve $`t \mapsto c t` of smooth sections which is differentiable to all orders in this topology,
+in the sense that there are curves $`c(j)` with $`c(0) = c` whose difference quotients
+$`(c(j)(u) - c(j)(t)) / (u - t)` converge to $`c(j + 1)(t)`, is a jointly smooth family: the map
+$`(t, x) \mapsto c t x` from $`\mathbb{R} \times M` to the total space is smooth
+({forward}`ContMDiffSection.contMDiff_totalSpace_of_tendsto_slope`).
 
-This is a converse of `ContMDiffSection.continuous_frameTopology_of_contMDiff`, which says that a
-jointly smooth family of sections is a continuous curve in the `C^∞` topology. Its use is to
-recognize as a jointly smooth family a curve of sections obtained by applying to a smooth family a
-continuous linear operator on smooth sections that is not local, such as the primitive selector
-`d* ∘ G` of Hodge theory: such an operator preserves the convergence of difference quotients, but
-not joint smoothness in any evident way.
+This is a converse of {name}`ContMDiffSection.continuous_frameTopology_of_contMDiff`, which says
+that a jointly smooth family of sections is a continuous curve in the $`C^{\infty}` topology. Its
+use is to recognize as a jointly smooth family a curve of sections obtained by applying to a smooth
+family a continuous linear operator on smooth sections that is not local, such as the primitive
+selector $`d^* \circ G` of Hodge theory: such an operator preserves the convergence of difference
+quotients, but not joint smoothness in any evident way.
 
-The proof reads the frame coefficients in the chart at a point. Continuity of the curves `c j` in
-the `C^∞` topology makes every chart derivative of the coefficients jointly continuous in the time
-and the chart point, since the chart target is locally compact, and the convergence of the
+The proof reads the frame coefficients in the chart at a point. Continuity of the curves $`c(j)` in
+the $`C^{\infty}` topology makes every chart derivative of the coefficients jointly continuous in
+the time and the chart point, since the chart target is locally compact, and the convergence of the
 difference quotients, evaluated by the continuous linear chart-jet maps, makes the time derivative
-of each chart derivative of the coefficients of `c j` the corresponding chart derivative of the
-coefficients of `c (j + 1)`. These are the hypotheses of the joint smoothness criterion
-`TauCeti.contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv`.
+of each chart derivative of the coefficients of $`c(j)` the corresponding chart derivative of the
+coefficients of $`c(j + 1)`. These are the hypotheses of the joint smoothness criterion
+{name}`TauCeti.contDiffOn_uncurry_of_hasDerivAt_iteratedFDeriv`.
 
 ## Main results
 
-* `ContMDiffSection.contMDiff_totalSpace_of_tendsto_slope`: a curve of smooth sections that is
-  differentiable to all orders in the `C^∞` topology is jointly smooth on `ℝ × M`.
+* {forward}`ContMDiffSection.contMDiff_totalSpace_of_tendsto_slope`: a curve of smooth sections that
+  is differentiable to all orders in the $`C^{\infty}` topology is jointly smooth on
+  $`\mathbb{R} \times M`.
 -/
 
 public section
@@ -66,7 +70,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactS
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
 /-- The chart derivatives of the frame coefficients of a curve of sections that is differentiable
-to all orders in the `C^∞` topology are jointly smooth in the time and the chart point. -/
+to all orders in the $`C^{\infty}` topology are jointly smooth in the time and the chart point. -/
 private theorem contDiffOn_uncurry_frameCoordinates_comp_extChartAt_symm
     {c : ℕ → ℝ → Cₛ^∞⟮I; F, V⟯}
     (hc : letI := frameTopology (I := I) (n := ∞) e U hU
@@ -113,8 +117,8 @@ private theorem contDiffOn_uncurry_frameCoordinates_comp_extChartAt_symm
     simpa only [J, Trivialization.frameJetAt_apply] using hasDerivAt_iff_tendsto_slope.2 hJ
 
 omit [LocallyCompactSpace E] [IsManifold I ∞ M] in
-/-- A family of sections whose frame coefficients, read in the chart at `x₀`, are jointly smooth
-on the product of the line with the chart target is jointly smooth at every `(t₀, x₀)`. -/
+/-- A family of sections whose frame coefficients, read in the chart at {lean}`x₀`, are jointly
+smooth on the product of the line with the chart target is jointly smooth at every $`(t_0, x_0)`. -/
 private theorem contMDiffAt_totalSpace_of_contDiffOn_frameCoordinates {s : ℝ → Cₛ^∞⟮I; F, V⟯}
     {i : ι} {x₀ : M} (hi : x₀ ∈ U i)
     (hs : ContDiffOn ℝ ∞
@@ -158,11 +162,11 @@ private theorem contMDiffAt_totalSpace_of_contDiffOn_frameCoordinates {s : ℝ �
   simp only [comp_apply, uncurry_apply_pair, Trivialization.frameCoordinates_apply]
   exact congrArg (fun y : M ↦ (e i ⟨y, s p.1 y⟩).2) hsymm.symm
 
-/-- **Smooth curves of sections are jointly smooth.** For a covering family of frames of a smooth
-vector bundle over a boundaryless manifold with locally compact model space, let `c j` be curves of
-smooth sections such that, for the `C^∞` topology of these frames, the difference quotients of
-`c j` at every time `t` converge to `c (j + 1) t`. Then `(t, x) ↦ c 0 t x` is smooth from `ℝ × M`
-to the total space. -/
+/-- *Smooth curves of sections are jointly smooth.* For a covering family of frames of a smooth
+vector bundle over a boundaryless manifold with locally compact model space, let $`c(j)` be curves
+of smooth sections such that, for the $`C^{\infty}` topology of these frames, the difference
+quotients of $`c(j)` at every time $`t` converge to $`c(j + 1)(t)`. Then $`(t, x) \mapsto c 0 t x`
+is smooth from $`\mathbb{R} \times M` to the total space. -/
 theorem contMDiff_totalSpace_of_tendsto_slope (hcover : ∀ x, ∃ i, x ∈ U i)
     {c : ℕ → ℝ → Cₛ^∞⟮I; F, V⟯}
     (hc : letI := frameTopology (I := I) (n := ∞) e U hU

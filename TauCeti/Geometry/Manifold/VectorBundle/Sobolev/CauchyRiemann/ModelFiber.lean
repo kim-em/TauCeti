@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a real Cauchy–Riemann operator does not see the model fibre
 
-The same family of complex vector spaces `U x` over a complex curve `M` can carry several vector
-bundle structures, for instance with model fibres `Fin 1 → ℂ` and `ℂ`, related by a change of the
-model fibre (`VectorBundle.ofModelFiberContinuousLinearEquiv`). A real Cauchy–Riemann operator on
-`U` is one in either structure
-(`TauCeti.IsRealCauchyRiemannOperator.ofModelFiberContinuousLinearEquiv`), but its Sobolev
-realizations are built on the charts of the structure. This file shows that the
-two realizations have the same index whenever the preferred trivializations of the two structures
-differ by a fixed linear map of model fibres
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_continuousLinearMapAt_trivializationAt`),
+The same family of complex vector spaces $`U(x)` over a complex curve $`M` can carry several vector
+bundle structures, for instance with model fibres {lean}`Fin 1 → ℂ` and $`\mathbb{C}`, related by a
+change of the model fibre
+({name (scope := "TauCeti.Topology.VectorBundle.ModelFiber")}`VectorBundle.ofModelFiberContinuousLinearEquiv`).
+A real Cauchy–Riemann operator on $`U` is one in either structure
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ModelFiber")}`TauCeti.IsRealCauchyRiemannOperator.ofModelFiberContinuousLinearEquiv`),
+but its Sobolev realizations are built on the charts of the structure. This file shows that the two
+realizations have the same index whenever the preferred trivializations of the two structures differ
+by a fixed linear map of model fibres
+({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_of_continuousLinearMapAt_trivializationAt`),
 as they do after a change of the model fibre
-(`FiberBundle.trivializationAt_ofModelFiberContinuousLinearEquiv_continuousLinearMapAt`). The
-identity of the fibres is then a smooth isomorphism between the two bundle structures, and the
+({name (scope := "TauCeti.Topology.VectorBundle.ModelFiber")}`FiberBundle.trivializationAt_ofModelFiberContinuousLinearEquiv_continuousLinearMapAt`).
+The identity of the fibres is then a smooth isomorphism between the two bundle structures, and the
 index is invariant under transport along smooth bundle isomorphisms
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport_of_atlas`).
+({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport_of_atlas`).
 
-Line subbundles are built with model fibre `Fin 1 → ℂ`, while the zero counts for line bundles are
-stated with model fibre `ℂ`; this is what lets the index results of the latter apply to the former.
+Line subbundles are built with model fibre {lean}`Fin 1 → ℂ`, while the zero counts for line bundles
+are stated with model fibre $`\mathbb{C}`; this is what lets the index results of the latter apply
+to the former.
 -/
 
 public section
@@ -68,10 +73,10 @@ variable [ContMDiffVectorBundle ∞ F U 𝓘(ℝ, ℂ)] [ContMDiffVectorBundle �
   (μ : Measure ℂ) [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 include hD hDs hD' hD's in
-/-- **The index does not see the model fibre.** Let the same family `U` carry two vector bundle
-structures, with model fibres `F` and `G`, whose preferred trivializations differ by a fixed linear
-map `L : F → G`. Then a smooth real Cauchy–Riemann operator has the same index in the two
-structures, for any atlases and finite `p ≥ 1`. -/
+/-- *The index does not see the model fibre.* Let the same family {lean}`U` carry two vector bundle
+structures, with model fibres {lean}`F` and {lean}`G`, whose preferred trivializations differ by a
+fixed linear map $`L : F \to G`. Then a smooth real Cauchy–Riemann operator has the same index in
+the two structures, for any atlases and finite $`p \ge 1`. -/
 theorem index_sobolevL_eq_of_continuousLinearMapAt_trivializationAt (L : F →L[ℝ] G)
     (hL : ∀ x₀ x, x ∈ (trivializationAt F U x₀).baseSet →
       (trivializationAt G U x₀).continuousLinearMapAt ℝ x =

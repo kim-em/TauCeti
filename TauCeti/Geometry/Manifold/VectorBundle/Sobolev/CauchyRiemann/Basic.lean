@@ -9,64 +9,71 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Chart
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.FirstOrder
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth real Cauchy–Riemann operators on Sobolev sections
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`.
-A smooth real Cauchy–Riemann operator `D` on `V` extends to a bounded operator
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas
+$`A`. A smooth real Cauchy–Riemann operator $`D` on $`V` extends to a bounded operator
 
-`W^{1,p}(Σ, V) → L^p(Σ, Λ^{0,1} ⊗ V)`
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)`
 
-from the Sobolev space `TauCeti.SobolevSection A μ p 1` of sections to the Sobolev space
-`TauCeti.zeroOneSobolevSections A μ p 0` of `(0,1)`-forms, for every `1 ≤ p ≤ ∞`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). This is McDuff–Salamon's realization of a real
-Cauchy–Riemann operator at `k = 1`, for a smooth operator on a closed surface.
+from the Sobolev space $`W^{1,p}(\Sigma, V)` of sections to the Sobolev space
+$`L^p(\Sigma, \Lambda^{0,1} \otimes V)` of $`(0,1)`-forms, for every $`1 \le p \le \infty`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). This is McDuff–Salamon's realization of a
+real Cauchy–Riemann operator at $`k = 1`, for a smooth operator on a closed surface.
 
-In chart `i`, a smooth section `s` with reading `sᵢ` is sent to `∂bar sᵢ + Zᵢ sᵢ`, where `∂bar` is
-the complex antilinear part of the derivative and `Zᵢ` is the zeroth-order term of chart `i`
-(`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`).
-The realization applies the same formula to the chart data `uᵢ` of a Sobolev section, with the weak
-derivative of `uᵢ` in place of the derivative
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`). It is the general realization of
-first-order operators with smooth zeroth-order term, `TauCeti.FiniteBundleAtlas.firstOrderSobolevL`,
-with leading part `∂bar`. Its chart data are the components of a one-form because `∂bar` commutes
-with the change of charts (`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_coordChangeL_comp`)
-and the term `∂bar g` produced by the coordinate change `g` of `V` is exactly the one by which the
-zeroth-order terms of the two charts differ
-(`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder`). The
-one-form is a `(0,1)`-form because both summands are complex antilinear in every chart. On smooth
-sections the realization agrees with `D`
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ofContMDiffSection_ae`).
+In chart $`i`, a smooth section $`s` with reading $`s_i` is sent to
+$`\partial\operatorname{bar}(s_i) + Z_i(s_i)`, where $`\partial\operatorname{bar}` is the complex
+antilinear part of the derivative and $`Z_i` is the zeroth-order term of chart $`i`
+({name}`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder`).
+The realization applies the same formula to the chart data $`u_i` of a Sobolev section, with the
+weak derivative of $`u_i` in place of the derivative
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`). It is the general
+realization of first-order operators with smooth zeroth-order term,
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`, with leading part
+$`\partial\operatorname{bar}`. Its chart data are the components of a one-form because
+$`\partial\operatorname{bar}` commutes with the change of charts
+({name}`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_coordChangeL_comp`) and the term
+$`\partial\operatorname{bar}(g)` produced by the coordinate change $`g` of $`V` is exactly the one
+by which the zeroth-order terms of the two charts differ
+({name}`TauCeti.FiniteBundleAtlas.complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder`).
+The one-form is a $`(0,1)`-form because both summands are complex antilinear in every chart. On
+smooth sections the realization agrees with $`D`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ofContMDiffSection_ae`).
 
 ## Main definitions
 
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevL`: the bounded realization of a smooth real
-  Cauchy–Riemann operator from `W^{1,p}` sections to `L^p` `(0,1)`-forms.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`: the bounded realization of a smooth real
+  Cauchy–Riemann operator from $`W^{1,p}` sections to $`L^p` $`(0,1)`-forms.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevL_congr_of_eq`: equal operators have equal
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_congr_of_eq`: equal operators have equal
   realizations.
-* `TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`: in chart `i` the realization is
-  `∂bar uᵢ + Zᵢ uᵢ`, for the weak derivative of the chart data `uᵢ`.
-* `TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ofContMDiffSection_ae`: on `C¹`
-  sections the realization is `D`.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_zero_of_finrank_eq_zero`: the index
-  vanishes in rank zero.
-* `TauCeti.IsRealCauchyRiemannOperator.coe_sobolevL_ofContMDiffSection`: if `D s` is a continuous
-  one-form `η`, the realization sends the Sobolev section of `s` to that of `η`.
-* `TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_sub_ae`: the realizations of two
-  smooth real Cauchy–Riemann operators differ by the zeroth-order term `(Zᵢ' - Zᵢ) uᵢ`.
-* `TauCeti.IsRealCauchyRiemannOperator.sobolevL_eq_add_smul_sub`: the realization is affine in the
-  operator.
-* `TauCeti.FiniteBundleAtlas.chartZeroOrder_apply_I_smul`: the zeroth-order term `Zᵢ` takes values
-  in complex antilinear maps.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`: in chart $`i` the
+  realization is $`\partial\operatorname{bar}(u_i) + Z_i(u_i)`, for the weak derivative of the chart
+  data $`u_i`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ofContMDiffSection_ae`: on
+  $`C^1` sections the realization is $`D`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_zero_of_finrank_eq_zero`: the
+  index vanishes in rank zero.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.coe_sobolevL_ofContMDiffSection`: if $`D(s)` is a
+  continuous one-form $`\eta`, the realization sends the Sobolev section of $`s` to that of $`\eta`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_sub_ae`: the realizations of
+  two smooth real Cauchy–Riemann operators differ by the zeroth-order term $`(Z_i' - Z_i) u_i`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.sobolevL_eq_add_smul_sub`: the realization is affine
+  in the operator.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder_apply_I_smul`: the zeroth-order term $`Z_i`
+  takes values in complex antilinear maps.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 and C.2.
 -/
 
@@ -109,8 +116,8 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
 
 omit [T2Space M] in
 include hD in
-/-- **The zeroth-order term is a `(0,1)`-form.** On the image of chart `i`, the zeroth-order term
-of a real Cauchy–Riemann operator takes values in complex antilinear maps. -/
+/-- *The zeroth-order term is a $`(0,1)`-form.* On the image of chart {lean}`i`, the zeroth-order
+term of a real Cauchy–Riemann operator takes values in complex antilinear maps. -/
 theorem FiniteBundleAtlas.chartZeroOrder_apply_I_smul {i : Fin A.n} {y : ℂ} (hy : y ∈ A.image i)
     (u : F) (v : ℂ) :
     A.chartZeroOrder D i y u (Complex.I • v) = -(Complex.I • A.chartZeroOrder D i y u v) := by
@@ -121,13 +128,15 @@ theorem FiniteBundleAtlas.chartZeroOrder_apply_I_smul {i : Fin A.n} {y : ℂ} (h
 namespace IsRealCauchyRiemannOperator
 
 include hD hDs in
-/-- **The realization of a smooth real Cauchy–Riemann operator** `D` as a bounded operator
-`W^{1,p}(Σ, V) → L^p(Σ, Λ^{0,1} ⊗ V)`, for `1 ≤ p ≤ ∞`: the realization
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevL` with leading part `∂bar`, whose values are
-`(0,1)`-forms. In chart `i` it sends a Sobolev section with chart data `uᵢ` to `∂bar uᵢ + Zᵢ uᵢ`,
-for the weak derivative of `uᵢ` and the zeroth-order term `Zᵢ` of `D` in chart `i`
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`); on smooth sections it is `D`
-(`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ofContMDiffSection_ae`). -/
+/-- *The realization of a smooth real Cauchy–Riemann operator* {lean}`D` as a bounded operator
+$`W^{1,p}(\Sigma, V) \to L^p(\Sigma, \Lambda^{0,1} \otimes V)`, for $`1 \le p \le \infty`: the
+realization {name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevL` with leading part
+$`\partial\operatorname{bar}`, whose values are $`(0,1)`-forms. In chart $`i` it sends a Sobolev
+section with chart data $`u_i` to $`\partial\operatorname{bar}(u_i) + Z_i(u_i)`, for the weak
+derivative of $`u_i` and the zeroth-order term $`Z_i` of {lean}`D` in chart $`i`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ae`); on smooth sections it is
+{lean}`D`
+({forward}`TauCeti.IsRealCauchyRiemannOperator.chartValueL_sobolevL_ofContMDiffSection_ae`). -/
 def sobolevL : SobolevSection A μ p 1 →L[ℝ] zeroOneSobolevSections A μ p 0 :=
   haveI : ∀ x, ContinuousSMul ℂ (V x) := VectorBundle.continuousSMul ℂ F V
   ContinuousLinearMap.codRestrict
@@ -144,8 +153,9 @@ def sobolevL : SobolevSection A μ p 1 →L[ℝ] zeroOneSobolevSections A μ p 0
         simp only [add_apply, complexAntilinearPartL_apply_I_smul,
           A.chartZeroOrder_apply_I_smul hD hy, smul_add, neg_add]
 
-/-- The realization of `D`, regarded as a Sobolev one-form, is the realization
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevL` with leading part `∂bar`. -/
+/-- The realization of {lean}`D`, regarded as a Sobolev one-form, is the realization
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevL` with leading part
+$`\partial\operatorname{bar}`. -/
 theorem coe_sobolevL (w : SobolevSection A μ p 1) :
     (hD.sobolevL A hDs μ p w : SobolevSection A.tangentHom μ p 0) =
       haveI : ∀ x, ContinuousSMul ℂ (V x) := VectorBundle.continuousSMul ℂ F V
@@ -154,8 +164,9 @@ theorem coe_sobolevL (w : SobolevSection A μ p 1) :
         (fun _ _ _ hy ↦ A.complexAntilinearPartL_fderiv_coordChangeL_add_chartZeroOrder hD hy) w :=
   (rfl)
 
-/-- A real Cauchy–Riemann operator on a rank zero bundle has index zero. Its Sobolev realization
-has zero domain and codomain for every additive Haar measure and every exponent `1 ≤ p ≤ ∞`. -/
+/-- A real Cauchy–Riemann operator on a rank zero bundle has index zero. Its Sobolev realization has
+zero domain and codomain for every additive Haar measure and every exponent $`1 \le p \le \infty`.
+-/
 theorem index_sobolevL_eq_zero_of_finrank_eq_zero (hF : finrank ℂ F = 0) :
     (hD.sobolevL A hDs μ p).index = 0 := by
   have : FiniteDimensional ℂ F := Module.Finite.of_restrictScalars_finite ℝ ℂ F
@@ -178,10 +189,11 @@ theorem sobolevL_congr_of_eq {D' : (Π x : M, V x) → Π x : M, TangentSpace �
   subst h
   rfl
 
-/-- **The chart formula of the realization.** In chart `i`, the realization of a Sobolev section
-with chart data `uᵢ` is `∂bar uᵢ + Zᵢ uᵢ` almost everywhere on the image of the chart, where
-`∂bar uᵢ` is the complex antilinear part of any weak derivative `Du` of `uᵢ` and `Zᵢ` is the
-zeroth-order term of `D` in chart `i`. -/
+/-- *The chart formula of the realization.* In chart {lean}`i`, the realization of a Sobolev section
+with chart data $`u_i` is $`\partial\operatorname{bar}(u_i) + Z_i(u_i)` almost everywhere on the
+image of the chart, where $`\partial\operatorname{bar}(u_i)` is the complex antilinear part of any
+weak derivative {lean}`Du` of $`u_i` and $`Z_i` is the zeroth-order term of {lean}`D` in chart
+{lean}`i`. -/
 theorem chartValueL_sobolevL_ae (w : SobolevSection A μ p 1) {i : Fin A.n}
     {Du : ℂ → ℂ →L[ℝ] F}
     (hDu : HasWeakFDerivOn μ (A.image i) (A.sectionChartData.chartValueL μ p 1 i w) Du) :
@@ -192,8 +204,8 @@ theorem chartValueL_sobolevL_ae (w : SobolevSection A μ p 1) {i : Fin A.n}
         A.chartZeroOrder D i y (A.sectionChartData.chartValueL μ p 1 i w y) :=
   A.chartValueL_firstOrderSobolevL_ae μ p _ _ _ _ w hDu
 
-/-- **Agreement on smooth sections.** The realization of `D` sends the Sobolev section of a `C¹`
-section `s` to the `(0,1)`-form whose chart data are the readings of `D s`. -/
+/-- *Agreement on smooth sections.* The realization of {lean}`D` sends the Sobolev section of a
+$`C^1` section {lean}`s` to the $`(0,1)`-form whose chart data are the readings of {lean}`D s`. -/
 theorem chartValueL_sobolevL_ofContMDiffSection_ae (s : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯) (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p 0 i
         ((hD.sobolevL A hDs μ p (SobolevSection.ofContMDiffSection A μ p 1 s) :
@@ -204,9 +216,9 @@ theorem chartValueL_sobolevL_ofContMDiffSection_ae (s : Cₛ^1⟮𝓘(ℝ, ℂ);
     A.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder hD hz
       ((s.contMDiff _).mdifferentiableAt one_ne_zero)) s i
 
-/-- **The realization on smooth sections.** If `D s` is a continuous one-form `η` for a `C¹`
-section `s`, then the realization of `D` sends the Sobolev section of `s` to the Sobolev section of
-`η`. -/
+/-- *The realization on smooth sections.* If {lean}`D s` is a continuous one-form {lean}`η` for a
+$`C^1` section {lean}`s`, then the realization of {lean}`D` sends the Sobolev section of {lean}`s`
+to the Sobolev section of {lean}`η`. -/
 theorem coe_sobolevL_ofContMDiffSection {s : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯}
     {η : Cₛ^((0 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F,
       fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯}
@@ -219,10 +231,10 @@ theorem coe_sobolevL_ofContMDiffSection {s : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯}
     A.coord_tangentHom_eq_complexAntilinearPartL_fderiv_add_chartZeroOrder hD hz
       ((s.contMDiff _).mdifferentiableAt one_ne_zero)) h
 
-/-- **Zeroth-order perturbations.** The realizations of two smooth real Cauchy–Riemann operators `D`
-and `D'` differ by a zeroth-order term: in chart `i`, the difference sends a Sobolev section with
-chart data `uᵢ` to `(Zᵢ' - Zᵢ) uᵢ`, where `Zᵢ` and `Zᵢ'` are the zeroth-order terms of `D` and `D'`.
-No derivative of `uᵢ` enters. -/
+/-- *Zeroth-order perturbations.* The realizations of two smooth real Cauchy–Riemann operators
+{lean}`D` and {lean}`D'` differ by a zeroth-order term: in chart {lean}`i`, the difference sends a
+Sobolev section with chart data $`u_i` to $`(Z_i' - Z_i) u_i`, where $`Z_i` and $`Z_i'` are the
+zeroth-order terms of {lean}`D` and {lean}`D'`. No derivative of $`u_i` enters. -/
 theorem chartValueL_sobolevL_sub_ae
     {D' : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hD' : IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) D')
@@ -249,11 +261,11 @@ theorem chartValueL_sobolevL_sub_ae
     add_sub_add_left_eq_sub]
 
 include hD in
-/-- **The realization is affine in the operator.** If the smooth real Cauchy–Riemann operator
-`D''` is `D + t (D' - D)`, then its realization `W^{1,p} → Lᵖ` is that of `D` plus `t` times the
-difference of the realizations of `D'` and `D`. So whenever `D + t (D' - D)` is a smooth real
-Cauchy–Riemann operator, its realization is the point at `t` of the segment between the
-realizations of `D` and `D'`. -/
+/-- *The realization is affine in the operator.* If the smooth real Cauchy–Riemann operator
+{lean}`D''` is $`D + t(D' - D)`, then its realization $`W^{1,p} \to L^p` is that of {lean}`D` plus
+{lean}`t` times the difference of the realizations of {lean}`D'` and {lean}`D`. So whenever
+$`D + t(D' - D)` is a smooth real Cauchy–Riemann operator, its realization is the point at {lean}`t`
+of the segment between the realizations of {lean}`D` and {lean}`D'`. -/
 theorem sobolevL_eq_add_smul_sub
     {D' D'' : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x}
     (hD' : IsRealCauchyRiemannOperator F (ofComplexManifold ℂ M) D')

@@ -11,6 +11,8 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 
+set_option doc.verso true
+
 /-!
 # Preferred chart readings of differentiable sections
 

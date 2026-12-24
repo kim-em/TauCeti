@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
 import TauCeti.Topology.FiberBundle.Separation
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
+set_option doc.verso true
+
 /-!
 # Relative transverse sections
 
@@ -24,8 +26,8 @@ complement the perturbation vanishes and the original section has no zeros.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 3 (relative transversality).
-* V. Guillemin, A. Pollack, *Differential Topology*, Chapter 2, §3 (the Extension Theorem).
+* M. W. Hirsch, _Differential Topology_, Chapter 3 (relative transversality).
+* V. Guillemin, A. Pollack, _Differential Topology_, Chapter 2, §3 (the Extension Theorem).
 -/
 
 public section

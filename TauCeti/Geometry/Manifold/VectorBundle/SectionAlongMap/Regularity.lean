@@ -11,26 +11,42 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of sums and differences of sections along a map
 
-Let `V` be a vector bundle over `B` and `b : X → B` a map. A family `s x ∈ V (b x)` is a section
-of `V` along `b`, and its total-space map is `x ↦ ⟨b x, s x⟩`. Fibrewise sums of `C^n` sections
-along the same map are `C^n` (`ContMDiff.add_sectionAlong`), and so are fibrewise differences
-(`ContMDiff.sub_sectionAlong`); for products with `C^n` functions, see
-`ContMDiff.smul_totalSpace`. Finite sums follow (`ContMDiff.sum_sectionAlong`); smoothness of
-the base map is assumed so that the empty sum, the zero section along `b`, is covered.
-Differences of differentiable sections along a common base map are differentiable as well
-(`MDifferentiableWithinAt.sub_sectionAlong`).
+Let $`V` be a vector bundle over $`B` and $`b : X \to B` a map. A family $`s(x) \in V(b(x))` is a
+section of $`V` along $`b`, and its total-space map is $`x \mapsto \langle b x, s x\rangle`.
+Fibrewise sums of $`C^n` sections along the same map are $`C^n`
+({forward}`ContMDiff.add_sectionAlong`), and so are fibrewise differences
+({forward}`ContMDiff.sub_sectionAlong`); for products with $`C^n` functions, see
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Scalar")}`ContMDiff.smul_totalSpace`. Finite
+sums follow ({forward}`ContMDiff.sum_sectionAlong`); smoothness of the base map is assumed so that
+the empty sum, the zero section along $`b`, is covered. Differences of differentiable sections along
+a common base map are differentiable as well ({forward}`MDifferentiableWithinAt.sub_sectionAlong`).
 
-These generalize Mathlib's results for sections of `V` itself, the case `b = id`, to sections
-along a base map: the `add_sectionAlong`, `sub_sectionAlong` and `sum_sectionAlong` families
-generalize Mathlib's `ContMDiff.add_section`, `ContMDiff.sub_section` and
-`ContMDiff.sum_section` families, and `MDifferentiable*.sub_sectionAlong` generalize
-`mdifferentiableWithinAt_sub_section` and `mdifferentiableAt_sub_section`. The general form
-also covers fibre-preserving self-maps of the total space, `p ↦ ⟨p.proj, φ p⟩` with
-`φ p ∈ V p.proj`, viewed as sections along the projection `TotalSpace.proj`.
+These generalize Mathlib's results for sections of $`V` itself, the case $`b = \operatorname{id}`,
+to sections along a base map: the {forward}`ContMDiffWithinAt.add_sectionAlong` /
+{forward}`ContMDiffAt.add_sectionAlong` / {forward}`ContMDiffOn.add_sectionAlong` /
+{forward}`ContMDiff.add_sectionAlong`, {forward}`ContMDiffWithinAt.sub_sectionAlong` /
+{forward}`ContMDiffAt.sub_sectionAlong` / {forward}`ContMDiffOn.sub_sectionAlong` /
+{forward}`ContMDiff.sub_sectionAlong` and {forward}`ContMDiffWithinAt.sum_sectionAlong` /
+{forward}`ContMDiffAt.sum_sectionAlong` / {forward}`ContMDiffOn.sum_sectionAlong` /
+{forward}`ContMDiff.sum_sectionAlong` families generalize Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection")}`ContMDiff.add_section`,
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection")}`ContMDiff.sub_section`
+and
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection")}`ContMDiff.sum_section`
+families, and {forward}`MDifferentiableWithinAt.sub_sectionAlong` and
+{forward}`MDifferentiableAt.sub_sectionAlong` generalize
+{name}`mdifferentiableWithinAt_sub_section` and {name}`mdifferentiableAt_sub_section`. The general
+form also covers fibre-preserving self-maps of the total space,
+$`p \mapsto \langle \operatorname{proj}(p), \varphi(p)\rangle` with
+$`\varphi(p) \in V(\operatorname{proj}(p))`, viewed as sections along the projection
+{name (full := Bundle.TotalSpace.proj)}`TotalSpace.proj`.
 -/
 
 public section
@@ -52,7 +68,7 @@ section AddCommMonoid
 variable [∀ x, AddCommMonoid (V x)] [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V]
   {b : X → B} {s t : ∀ x, V (b x)} {u : Set X} {x₀ : X}
 
-/-- The fibrewise sum of two `C^n` sections along the same map is `C^n` within a set at
+/-- The fibrewise sum of two $`C^n` sections along the same map is $`C^n` within a set at
 a point. -/
 theorem ContMDiffWithinAt.add_sectionAlong
     (hs : ContMDiffWithinAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)) u x₀)
@@ -66,28 +82,28 @@ theorem ContMDiffWithinAt.add_sectionAlong
       (FiberBundle.mem_baseSet_trivializationAt' (b x₀))
   exact ⟨hs.1, (hs.2.add ht.2).congr_of_eventuallyEq h h₀⟩
 
-/-- The fibrewise sum of two `C^n` sections along the same map is `C^n` at a point. -/
+/-- The fibrewise sum of two $`C^n` sections along the same map is $`C^n` at a point. -/
 theorem ContMDiffAt.add_sectionAlong
     (hs : ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)) x₀)
     (ht : ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x)) x₀) :
     ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x + t x)) x₀ :=
   contMDiffWithinAt_univ.mp (hs.contMDiffWithinAt.add_sectionAlong ht.contMDiffWithinAt)
 
-/-- The fibrewise sum of two `C^n` sections along the same map is `C^n` on a set. -/
+/-- The fibrewise sum of two $`C^n` sections along the same map is $`C^n` on a set. -/
 theorem ContMDiffOn.add_sectionAlong
     (hs : ContMDiffOn IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)) u)
     (ht : ContMDiffOn IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x)) u) :
     ContMDiffOn IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x + t x)) u :=
   fun x hx ↦ (hs x hx).add_sectionAlong (ht x hx)
 
-/-- The fibrewise sum of two `C^n` sections along the same map is `C^n`. -/
+/-- The fibrewise sum of two $`C^n` sections along the same map is $`C^n`. -/
 theorem ContMDiff.add_sectionAlong
     (hs : ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)))
     (ht : ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x))) :
     ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x + t x)) :=
   fun x ↦ (hs x).add_sectionAlong (ht x)
 
-/-- A finite sum of `C^n` sections along a `C^n` map is `C^n` within a set at a point. -/
+/-- A finite sum of $`C^n` sections along a $`C^n` map is $`C^n` within a set at a point. -/
 theorem ContMDiffWithinAt.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → ∀ x, V (b x))
     (hb : ContMDiffWithinAt IX IB n b u x₀)
     (hs : ∀ i ∈ A, ContMDiffWithinAt IX (IB.prod 𝓘(𝕜, F)) n
@@ -104,7 +120,7 @@ theorem ContMDiffWithinAt.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι 
       (hs i (Finset.mem_insert_self i A)).add_sectionAlong
         (ih fun j hj ↦ hs j (Finset.mem_insert_of_mem hj))
 
-/-- A finite sum of `C^n` sections along a `C^n` map is `C^n` at a point. -/
+/-- A finite sum of $`C^n` sections along a $`C^n` map is $`C^n` at a point. -/
 theorem ContMDiffAt.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → ∀ x, V (b x))
     (hb : ContMDiffAt IX IB n b x₀)
     (hs : ∀ i ∈ A, ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n
@@ -114,7 +130,7 @@ theorem ContMDiffAt.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → �
   contMDiffWithinAt_univ.mp <| .sum_sectionAlong A s hb.contMDiffWithinAt fun i hi ↦
     (hs i hi).contMDiffWithinAt
 
-/-- A finite sum of `C^n` sections along a `C^n` map is `C^n` on a set. -/
+/-- A finite sum of $`C^n` sections along a $`C^n` map is $`C^n` on a set. -/
 theorem ContMDiffOn.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → ∀ x, V (b x))
     (hb : ContMDiffOn IX IB n b u)
     (hs : ∀ i ∈ A, ContMDiffOn IX (IB.prod 𝓘(𝕜, F)) n
@@ -123,7 +139,7 @@ theorem ContMDiffOn.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → �
       (fun x ↦ TotalSpace.mk' F (b x) (∑ i ∈ A, s i x)) u :=
   fun x hx ↦ ContMDiffWithinAt.sum_sectionAlong A s (hb x hx) (fun i hi ↦ hs i hi x hx)
 
-/-- A finite sum of `C^n` sections along a `C^n` map is `C^n`. -/
+/-- A finite sum of $`C^n` sections along a $`C^n` map is $`C^n`. -/
 theorem ContMDiff.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → ∀ x, V (b x))
     (hb : ContMDiff IX IB n b)
     (hs : ∀ i ∈ A, ContMDiff IX (IB.prod 𝓘(𝕜, F)) n
@@ -139,7 +155,7 @@ section AddCommGroup
 variable [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V]
   {b : X → B} {s t : ∀ x, V (b x)} {u : Set X} {x₀ : X}
 
-/-- The fibrewise difference of two `C^n` sections along the same map is `C^n` within a set at
+/-- The fibrewise difference of two $`C^n` sections along the same map is $`C^n` within a set at
 a point. -/
 theorem ContMDiffWithinAt.sub_sectionAlong
     (hs : ContMDiffWithinAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)) u x₀)
@@ -153,21 +169,21 @@ theorem ContMDiffWithinAt.sub_sectionAlong
       (FiberBundle.mem_baseSet_trivializationAt' (b x₀))
   exact ⟨hs.1, (hs.2.sub ht.2).congr_of_eventuallyEq h h₀⟩
 
-/-- The fibrewise difference of two `C^n` sections along the same map is `C^n` at a point. -/
+/-- The fibrewise difference of two $`C^n` sections along the same map is $`C^n` at a point. -/
 theorem ContMDiffAt.sub_sectionAlong
     (hs : ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)) x₀)
     (ht : ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x)) x₀) :
     ContMDiffAt IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x - t x)) x₀ :=
   contMDiffWithinAt_univ.mp (hs.contMDiffWithinAt.sub_sectionAlong ht.contMDiffWithinAt)
 
-/-- The fibrewise difference of two `C^n` sections along the same map is `C^n` on a set. -/
+/-- The fibrewise difference of two $`C^n` sections along the same map is $`C^n` on a set. -/
 theorem ContMDiffOn.sub_sectionAlong
     (hs : ContMDiffOn IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)) u)
     (ht : ContMDiffOn IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x)) u) :
     ContMDiffOn IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x - t x)) u :=
   fun x hx ↦ (hs x hx).sub_sectionAlong (ht x hx)
 
-/-- The fibrewise difference of two `C^n` sections along the same map is `C^n`. -/
+/-- The fibrewise difference of two $`C^n` sections along the same map is $`C^n`. -/
 theorem ContMDiff.sub_sectionAlong
     (hs : ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (s x)))
     (ht : ContMDiff IX (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F (b x) (t x))) :

@@ -9,92 +9,106 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.OrderInterpolation
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.Lp
 import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex interpolation of the Bessel-potential spaces of a vector bundle
 
-Let `A` be a square chart partition of a smooth real vector bundle `V → M`
-(`TauCeti.SquareChartPartition`): finitely many charts `cᵢ` with frames `tᵢ` over their sources and
-cutoffs `χᵢ` with `∑ᵢ χᵢ² = 1`. A real functional `T` on the bundle tests of `V`, for instance a
-distributional section of a bundle whose dual density bundle is `V`, has localizations `χᵢ Tᵢⱼ`
-(`TauCeti.SquareChartPartition.localization`), tempered distributions on the model space `E`, and
-the Bessel-potential space `H^{s,p}` of `A` (`TauCeti.SquareChartPartition.besselPotentialSpace`)
-is the real Banach space of the tuples of localizations lying in `H^{s,p}(E, ℂ)`.
+Let $`A` be a square chart partition of a smooth real vector bundle $`V \to M`
+({name}`TauCeti.SquareChartPartition`): finitely many charts $`c_i` with frames $`t_i` over their
+sources and cutoffs $`\chi_i` with $`\sum_i \chi_i^2 = 1`. A real functional $`T` on the bundle
+tests of $`V`, for instance a distributional section of a bundle whose dual density bundle is $`V`,
+has localizations $`\chi_i T_{ij}` ({name}`TauCeti.SquareChartPartition.localization`), tempered
+distributions on the model space $`E`, and the Bessel-potential space $`H^{s,p}` of $`A`
+({name}`TauCeti.SquareChartPartition.besselPotentialSpace`) is the real Banach space of the tuples
+of localizations lying in $`H^{s,p}(E, \mathbb{C})`.
 
-Calderón's complex method interpolates complex Banach spaces, so it applies to the
-complexifications of these spaces. A *complex* functional `T₁ + i T₂` on the bundle tests, given by
-two real functionals, has the localizations `χᵢ T₁ᵢⱼ + i χᵢ T₂ᵢⱼ`, and the **complex
-Bessel-potential space** `H^{s,p}_ℂ` of `A`
-(`TauCeti.SquareChartPartition.complexBesselPotentialSpace`) is the complex subspace of the tuples
-in `∏ᵢⱼ H^{s,p}(E, ℂ)` of this form
-(`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_localization`). For
-`1 < p < ∞` it is the complexification `H^{s,p} + i H^{s,p}` of `H^{s,p}`
-(`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_besselPotentialSpace`).
+Calderón's complex method interpolates complex Banach spaces, so it applies to the complexifications
+of these spaces. A _complex_ functional $`T_1 + i T_2` on the bundle tests, given by two real
+functionals, has the localizations $`\chi_i T_{1ij} + i \chi_i T_{2ij}`, and the *complex
+Bessel-potential space* $`H^{s,p}_{\mathbb{C}}` of $`A`
+({forward}`TauCeti.SquareChartPartition.complexBesselPotentialSpace`) is the complex subspace of the
+tuples in $`\prod_{ij} H^{s,p}(E, \mathbb{C})` of this form
+({forward}`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_localization`).
+For $`1 < p < \infty` it is the complexification $`H^{s,p} + i H^{s,p}` of $`H^{s,p}`
+({forward}`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_besselPotentialSpace`).
 
-This file proves that these spaces form a scale for the complex method: for real orders `s₀`,
-`s₁`, exponents `1 < p₀, p₁ < ∞` and `0 < θ < 1`,
+This file proves that these spaces form a scale for the complex method: for real orders $`s_0`,
+$`s_1`, exponents $`1 < p_0, p_1 < \infty` and $`0 < \theta < 1`,
 
-`[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ = H^{s_θ,p_θ}_ℂ`, `s_θ = (1 - θ) s₀ + θ s₁`,
-`1 / p_θ = (1 - θ) / p₀ + θ / p₁`,
+$`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta} = H^{s_{\theta},p_{\theta}}_{\mathbb{C}}`,
+$`s_{\theta} = (1 - \theta) s_0 + \theta s_1`,
+$`1 / p_{\theta} = (1 - \theta) / p_0 + \theta / p_1`,
 
 with equivalent norms
-(`TauCeti.SquareChartPartition.complexBesselPotentialCoupleComplexMethodEquiv`). Here
-`(H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ)` is the compatible couple of both spaces embedded in the tuples of
-tempered distributions on `E` (`TauCeti.SquareChartPartition.complexBesselPotentialCouple`), and the
-isomorphism keeps the tuple of tempered distributions. In membership form: an element of
-`H^{s₀,p₀}_ℂ + H^{s₁,p₁}_ℂ` lies in `[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ` exactly when its localizations
-lie in `H^{s_θ,p_θ}(E, ℂ)`
-(`TauCeti.SquareChartPartition.exists_complexMethodSpace_toSum_eq_iff_memSobolev`). Through the
-interpolation of operators (`TauCeti.CompatibleCouple.ComplexMethodSpace.map`), bounds for an
-operator at two pairs `(s, p)` pass to every intermediate pair.
+({forward}`TauCeti.SquareChartPartition.complexBesselPotentialCoupleComplexMethodEquiv`). Here
+$`(H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}})` is the compatible couple of both spaces
+embedded in the tuples of tempered distributions on $`E`
+({forward}`TauCeti.SquareChartPartition.complexBesselPotentialCouple`), and the isomorphism keeps
+the tuple of tempered distributions. In membership form: an element of
+$`H^{s_0,p_0}_{\mathbb{C}} + H^{s_1,p_1}_{\mathbb{C}}` lies in
+$`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}` exactly when its localizations lie
+in $`H^{s_{\theta},p_{\theta}}(E, \mathbb{C})`
+({forward}`TauCeti.SquareChartPartition.exists_complexMethodSpace_toSum_eq_iff_memSobolev`). Through
+the interpolation of operators ({name}`TauCeti.CompatibleCouple.ComplexMethodSpace.map`), bounds for
+an operator at two pairs $`(s, p)` pass to every intermediate pair.
 
 ## The argument
 
-This is the Euclidean identity `[H^{s₀,p₀}(E, ℂ), H^{s₁,p₁}(E, ℂ)]_θ = H^{s_θ,p_θ}(E, ℂ)`
-(`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`, Bergh–Löfström,
-Theorem 6.4.5 (7)) transported along the localizations and reconstructions, as in Triebel's
-construction of function spaces on manifolds (Bergh–Löfström, Theorem 6.4.2, for retracts).
+This is the Euclidean identity
+$`[H^{s_0,p_0}(E, \mathbb{C}), H^{s_1,p_1}(E, \mathbb{C})]_{\theta} = H^{s_{\theta},p_{\theta}}(E, \mathbb{C})`
+({name}`TauCeti.CompatibleCouple.besselPotentialSpaceComplexMethodContinuousLinearEquiv`,
+Bergh–Löfström, Theorem 6.4.5 (7)) transported along the localizations and reconstructions, as in
+Triebel's construction of function spaces on manifolds (Bergh–Löfström, Theorem 6.4.2, for
+retracts).
 
-* The complex functional `T₁ + i T₂` is recovered from its localizations `v` as
-  `T₁ = Re ∑ᵢⱼ vᵢⱼ(sᵢⱼ)` and `T₂ = Im ∑ᵢⱼ vᵢⱼ(sᵢⱼ)`, that is, as the reconstructions of `v` and of
-  `-i v` (`TauCeti.SquareChartPartition.reconstruction`), because the pairing of a localization of
-  a real functional with the localization of a bundle test is real
-  (`TauCeti.SquareChartPartition.reconstruction_I_smul_localization`). Localizing these two
+* The complex functional $`T_1 + i T_2` is recovered from its localizations $`v` as
+  $`T_1 = \operatorname{Re} \sum_{ij} v_{ij}(s_{ij})` and
+  $`T_2 = \operatorname{Im} \sum_{ij} v_{ij}(s_{ij})`, that is, as the reconstructions of $`v` and
+  of $`-i v` ({name}`TauCeti.SquareChartPartition.reconstruction`), because the pairing of a
+  localization of a real functional with the localization of a bundle test is real
+  ({name}`TauCeti.SquareChartPartition.reconstruction_I_smul_localization`). Localizing these two
   reconstructions again is a complex-linear projection of the tuples of tempered distributions
-  (`TauCeti.SquareChartPartition.complexProjection`) whose fixed points are the localizations of
-  complex functionals.
-* For `1 < p < ∞` the real reconstruction maps `∏ᵢⱼ H^{s,p}(E, ℂ)` boundedly into `H^{s,p}`
-  (`TauCeti.SquareChartPartition.besselPotentialReconstruction`), so this projection is a bounded
-  retraction `∏ᵢⱼ H^{s,p}(E, ℂ) → H^{s,p}_ℂ`
-  (`TauCeti.SquareChartPartition.complexBesselPotentialReconstruction`). It is given by one map
-  of tempered distributions for all `(s, p)`, so it is compatible with every couple.
-* Taking the `k`-th component is a morphism from the couple of `A` to the Euclidean couple, and
-  reconstructing from the `k`-th slot alone a morphism back. An element `u` of
-  `[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ` goes to the tuple of the Euclidean interpolations of its
-  components, an element of `H^{s_θ,p_θ}_ℂ`; conversely the reconstructions from the single slots
-  of a tuple of `H^{s_θ,p_θ}_ℂ` add up to an element of the interpolation space. Both maps keep the
-  tuple of tempered distributions, so they are inverse to each other.
+  ({forward}`TauCeti.SquareChartPartition.complexProjection`) whose fixed points are the
+  localizations of complex functionals.
+* For $`1 < p < \infty` the real reconstruction maps $`\prod_{ij} H^{s,p}(E, \mathbb{C})` boundedly
+  into $`H^{s,p}` ({name}`TauCeti.SquareChartPartition.besselPotentialReconstruction`), so this
+  projection is a bounded retraction $`\prod_{ij} H^{s,p}(E, \mathbb{C}) \to H^{s,p}_{\mathbb{C}}`
+  ({forward}`TauCeti.SquareChartPartition.complexBesselPotentialReconstruction`). It is given by one
+  map of tempered distributions for all $`(s, p)`, so it is compatible with every couple.
+* Taking the $`k`-th component is a morphism from the couple of $`A` to the Euclidean couple, and
+  reconstructing from the $`k`-th slot alone a morphism back. An element $`u` of
+  $`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}` goes to the tuple of the
+  Euclidean interpolations of its components, an element of
+  $`H^{s_{\theta},p_{\theta}}_{\mathbb{C}}`; conversely the reconstructions from the single slots of
+  a tuple of $`H^{s_{\theta},p_{\theta}}_{\mathbb{C}}` add up to an element of the interpolation
+  space. Both maps keep the tuple of tempered distributions, so they are inverse to each other.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.complexProjection`: the projection of the tuples of tempered
-  distributions onto the tuples of localizations of complex functionals on bundle tests.
-* `TauCeti.SquareChartPartition.complexBesselPotentialSpace`: the complex Bessel-potential space
-  `H^{s,p}_ℂ` of `A`, a closed complex subspace of `∏ᵢⱼ H^{s,p}(E, ℂ)`.
-* `TauCeti.SquareChartPartition.complexBesselPotentialReconstruction`: the bounded retraction
-  `∏ᵢⱼ H^{s,p}(E, ℂ) → H^{s,p}_ℂ`, for `1 < p < ∞`.
-* `TauCeti.SquareChartPartition.complexBesselPotentialCouple`: the couple
-  `(H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ)`.
-* `TauCeti.SquareChartPartition.complexBesselPotentialCoupleComplexMethodEquiv`: the isomorphism
-  `[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ ≃L[ℂ] H^{s_θ,p_θ}_ℂ`.
-* `TauCeti.SquareChartPartition.exists_complexMethodSpace_toSum_eq_iff_memSobolev`: membership in
-  `[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ` is `H^{s_θ,p_θ}` regularity of the localizations.
+* {forward}`TauCeti.SquareChartPartition.complexProjection`: the projection of the tuples of
+  tempered distributions onto the tuples of localizations of complex functionals on bundle tests.
+* {forward}`TauCeti.SquareChartPartition.complexBesselPotentialSpace`: the complex Bessel-potential
+  space $`H^{s,p}_{\mathbb{C}}` of $`A`, a closed complex subspace of
+  $`\prod_{ij} H^{s,p}(E, \mathbb{C})`.
+* {forward}`TauCeti.SquareChartPartition.complexBesselPotentialReconstruction`: the bounded
+  retraction $`\prod_{ij} H^{s,p}(E, \mathbb{C}) \to H^{s,p}_{\mathbb{C}}`, for $`1 < p < \infty`.
+* {forward}`TauCeti.SquareChartPartition.complexBesselPotentialCouple`: the couple
+  $`(H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}})`.
+* {forward}`TauCeti.SquareChartPartition.complexBesselPotentialCoupleComplexMethodEquiv`: the
+  isomorphism from $`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}` to
+  $`H^{s_{\theta},p_{\theta}}_{\mathbb{C}}`, a continuous $`\mathbb{C}`-linear equivalence,.
+* {forward}`TauCeti.SquareChartPartition.exists_complexMethodSpace_toSum_eq_iff_memSobolev`:
+  membership in $`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}` is
+  $`H^{s_{\theta},p_{\theta}}` regularity of the localizations.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
   1976, Theorem 6.4.2 (interpolation of retracts) and Theorem 6.4.5 (7).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts, and their interpolation).
 -/
 
@@ -130,9 +144,10 @@ variable (A : SquareChartPartition ι I F V)
 
 section Projection
 
-/-- The localizations of the complex functional reconstructed from a tuple `v` of tempered
-distributions: the localizations of the real reconstructions of `v` and of `-i v`, combined as
-`χᵢ T₁ᵢⱼ + i χᵢ T₂ᵢⱼ`. Before it is shown complex-linear, this is a real-linear map. -/
+/-- The localizations of the complex functional reconstructed from a tuple $`v` of tempered
+distributions: the localizations of the real reconstructions of $`v` and of $`-i v`, combined as
+$`\chi_i T_{1ij} + i \chi_i T_{2ij}`. Before it is shown complex-linear, this is a real-linear map.
+-/
 private def complexProjectionAux :
     (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) →ₗ[ℝ] (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ))
     where
@@ -161,13 +176,13 @@ private theorem complexProjectionAux_I_smul (v : ι × Fin (Module.finrank ℝ F
     I_mul_I, neg_neg, one_smul, smul_neg, neg_smul]
   abel
 
-/-- The **projection onto the localizations of complex functionals**: a tuple `v` of tempered
+/-- The *projection onto the localizations of complex functionals*: a tuple $`v` of tempered
 distributions, one for each chart and each basis vector of the model fibre, goes to the tuple of
-localizations `χᵢ T₁ᵢⱼ + i χᵢ T₂ᵢⱼ` of the complex functional `T₁ + i T₂` on bundle tests, where
-`T₁` and `T₂` are the reconstructions of `v` and of `-i v`
-(`TauCeti.SquareChartPartition.complexProjection_apply`). It fixes exactly the tuples of
+localizations $`\chi_i T_{1ij} + i \chi_i T_{2ij}` of the complex functional $`T_1 + i T_2` on
+bundle tests, where $`T_1` and $`T_2` are the reconstructions of $`v` and of $`-i v`
+({forward}`TauCeti.SquareChartPartition.complexProjection_apply`). It fixes exactly the tuples of
 localizations of complex functionals
-(`TauCeti.SquareChartPartition.complexProjection_eq_self_iff`). -/
+({forward}`TauCeti.SquareChartPartition.complexProjection_eq_self_iff`). -/
 def complexProjection :
     (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) →ₗ[ℂ] (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) :=
   A.complexProjectionAux.complexOfMapISmul A.complexProjectionAux_I_smul
@@ -178,8 +193,9 @@ theorem complexProjection_apply (v : ι × Fin (Module.finrank ℝ F) → 𝓢'(
       Complex.I • A.localization k.1 k.2 (A.reconstruction (-Complex.I • v)) := by
   rw [complexProjection, LinearMap.coe_complexOfMapISmul, complexProjectionAux_apply]
 
-/-- The projection fixes the localizations `χᵢ T₁ᵢⱼ + i χᵢ T₂ᵢⱼ` of a complex functional
-`T₁ + i T₂`: the reconstructions of this tuple and of `-i` times it are `T₁` and `T₂`. -/
+/-- The projection fixes the localizations $`\chi_i T_{1ij} + i \chi_i T_{2ij}` of a complex
+functional $`T_1 + i T_2`: the reconstructions of this tuple and of $`-i` times it are {lean}`T₁`
+and {lean}`T₂`. -/
 @[simp]
 theorem complexProjection_localization (T₁ T₂ : BundleTest I F V →L_c[ℝ] ℝ) :
     A.complexProjection (fun k : ι × Fin (Module.finrank ℝ F) ↦
@@ -212,8 +228,8 @@ theorem complexProjection_complexProjection (v : ι × Fin (Module.finrank ℝ F
     funext (A.complexProjection_apply v)
   rw [h, complexProjection_localization]
 
-/-- The projection fixes exactly the tuples of localizations `χᵢ T₁ᵢⱼ + i χᵢ T₂ᵢⱼ` of complex
-functionals `T₁ + i T₂` on bundle tests. -/
+/-- The projection fixes exactly the tuples of localizations $`\chi_i T_{1ij} + i \chi_i T_{2ij}` of
+complex functionals $`T_1 + i T_2` on bundle tests. -/
 theorem complexProjection_eq_self_iff {v : ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)} :
     A.complexProjection v = v ↔ ∃ T₁ T₂ : BundleTest I F V →L_c[ℝ] ℝ,
       v = fun k ↦ A.localization k.1 k.2 T₁ + Complex.I • A.localization k.1 k.2 T₂ := by
@@ -221,9 +237,9 @@ theorem complexProjection_eq_self_iff {v : ι × Fin (Module.finrank ℝ F) → 
   rintro ⟨T₁, T₂, rfl⟩
   exact A.complexProjection_localization T₁ T₂
 
-/-- Let `v x` be a tuple of tempered distributions depending on a parameter `x` in a topological
-space, such that each value `v x k ψ` on a Schwartz function depends continuously on `x`. Then each
-value of the projection of `v x` on a Schwartz function depends continuously on `x`. -/
+/-- Let $`v(x)` be a tuple of tempered distributions depending on a parameter $`x` in a topological
+space, such that each value $`v x k \psi` on a Schwartz function depends continuously on $`x`. Then
+each value of the projection of $`v(x)` on a Schwartz function depends continuously on $`x`. -/
 theorem continuous_complexProjection_apply {X : Type*} [TopologicalSpace X]
     (v : X → ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ))
     (hv : ∀ k (ψ : 𝓢(E, ℂ)), Continuous fun x ↦ v x k ψ) (k : ι × Fin (Module.finrank ℝ F))
@@ -246,15 +262,17 @@ section ComplexBesselPotentialSpace
 
 variable (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **complex Bessel-potential space `H^{s,p}_ℂ`** of the square chart partition `A`: the
-complex subspace of the tuples `(uᵢⱼ)` in the product of copies of `H^{s,p}(E, ℂ)` fixed by the
-projection `TauCeti.SquareChartPartition.complexProjection`, that is, the tuples of localizations
-`χᵢ T₁ᵢⱼ + i χᵢ T₂ᵢⱼ` of complex functionals `T₁ + i T₂` on bundle tests
-(`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_localization`). For
-`1 < p < ∞` it is the complexification `H^{s,p} + i H^{s,p}` of the Bessel-potential space of `A`
-(`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_besselPotentialSpace`).
-It is closed (`TauCeti.SquareChartPartition.isClosed_complexBesselPotentialSpace`), hence complete,
-with the norm `maxᵢⱼ ‖uᵢⱼ‖_{H^{s,p}}` of the product. -/
+/-- The *complex Bessel-potential space $`H^{s,p}_{\mathbb{C}}`* of the square chart partition
+{lean}`A`: the complex subspace of the tuples $`(u_{ij})` in the product of copies of
+$`H^{s,p}(E, \mathbb{C})` fixed by the projection
+{name}`TauCeti.SquareChartPartition.complexProjection`, that is, the tuples of localizations
+$`\chi_i T_{1ij} + i \chi_i T_{2ij}` of complex functionals $`T_1 + i T_2` on bundle tests
+({forward}`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_localization`).
+For $`1 < p < \infty` it is the complexification $`H^{s,p} + i H^{s,p}` of the Bessel-potential
+space of {lean}`A`
+({forward}`TauCeti.SquareChartPartition.mem_complexBesselPotentialSpace_iff_exists_besselPotentialSpace`).
+It is closed ({forward}`TauCeti.SquareChartPartition.isClosed_complexBesselPotentialSpace`), hence
+complete, with the norm $`\max_{ij} \|u_{ij}\|_{H^{s,p}}` of the product. -/
 def complexBesselPotentialSpace : Submodule ℂ (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) :=
   LinearMap.eqLocus
     (A.complexProjection ∘ₗ (toDistrPiCLM (J := ι × Fin (Module.finrank ℝ F)) E ℂ s p).toLinearMap)
@@ -269,7 +287,7 @@ theorem mem_complexBesselPotentialSpace {u : ι × Fin (Module.finrank ℝ F) �
     ContinuousLinearMap.coe_coe, toDistrPiCLM_apply]
 
 /-- The complex Bessel-potential space consists of the tuples of localizations
-`χᵢ T₁ᵢⱼ + i χᵢ T₂ᵢⱼ` of complex functionals `T₁ + i T₂` on bundle tests. -/
+$`\chi_i T_{1ij} + i \chi_i T_{2ij}` of complex functionals $`T_1 + i T_2` on bundle tests. -/
 theorem mem_complexBesselPotentialSpace_iff_exists_localization
     {u : ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)} :
     u ∈ A.complexBesselPotentialSpace s p ↔ ∃ T₁ T₂ : BundleTest I F V →L_c[ℝ] ℝ,
@@ -279,8 +297,8 @@ theorem mem_complexBesselPotentialSpace_iff_exists_localization
 
 variable (s p)
 
-/-- The complex Bessel-potential spaces of `A` are closed in the product of copies of
-`H^{s,p}(E, ℂ)`. -/
+/-- The complex Bessel-potential spaces of {lean}`A` are closed in the product of copies of
+$`H^{s,p}(E, \mathbb{C})`. -/
 theorem isClosed_complexBesselPotentialSpace :
     IsClosed (A.complexBesselPotentialSpace s p :
       Set (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ))) := by
@@ -312,8 +330,8 @@ section Reconstruction
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
 
-/-- The real reconstruction `∏ᵢⱼ H^{s,p}(E, ℂ) → H^{s,p}`, followed by the inclusion of `H^{s,p}`
-in the product. -/
+/-- The real reconstruction $`\prod_{ij} H^{s,p}(E, \mathbb{C}) \to H^{s,p}`, followed by the
+inclusion of $`H^{s,p}` in the product. -/
 private abbrev realReconstruction :
     (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) →L[ℝ]
       (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) :=
@@ -329,7 +347,8 @@ private theorem toDistrPiCLM_realReconstruction
   rw [← localization_besselPotentialToDistribution,
     besselPotentialToDistribution_besselPotentialReconstruction]
 
-/-- The tuple `w + i w'` built from the real reconstructions `w` and `w'` of `u` and of `-i u`. -/
+/-- The tuple $`w + i w'` built from the real reconstructions $`w` and $`w'` of {lean}`u` and of
+$`-i u`. -/
 private def complexReconstructionAux (u : ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) :
     ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ) :=
   A.realReconstruction s hp hp_top u + Complex.I • A.realReconstruction s hp hp_top (-Complex.I • u)
@@ -343,12 +362,14 @@ private theorem toDistrPiCLM_complexReconstructionAux
     toDistrPiCLM_realReconstruction, toDistrPiCLM_realReconstruction, map_smul,
     complexProjection_apply]
 
-/-- The **complex reconstruction**, for `1 < p < ∞`: the bounded operator
-`∏ᵢⱼ H^{s,p}(E, ℂ) → H^{s,p}_ℂ` sending a tuple `u` to the localizations of the complex functional
-reconstructed from it, `T₁ + i T₂` with `T₁` and `T₂` the reconstructions of `u` and of `-i u`
-(`TauCeti.SquareChartPartition.toDistr_complexBesselPotentialReconstruction_apply`). It fixes the
-elements of `H^{s,p}_ℂ` (`TauCeti.SquareChartPartition.complexBesselPotentialReconstruction_coe`),
-so it is a bounded projection of the product onto `H^{s,p}_ℂ`. -/
+/-- The *complex reconstruction*, for $`1 < p < \infty`: the bounded operator
+$`\prod_{ij} H^{s,p}(E, \mathbb{C}) \to H^{s,p}_{\mathbb{C}}` sending a tuple $`u` to the
+localizations of the complex functional reconstructed from it, $`T_1 + i T_2` with $`T_1` and $`T_2`
+the reconstructions of $`u` and of $`-i u`
+({forward}`TauCeti.SquareChartPartition.toDistr_complexBesselPotentialReconstruction_apply`). It
+fixes the elements of $`H^{s,p}_{\mathbb{C}}`
+({forward}`TauCeti.SquareChartPartition.complexBesselPotentialReconstruction_coe`), so it is a
+bounded projection of the product onto $`H^{s,p}_{\mathbb{C}}`. -/
 def complexBesselPotentialReconstruction :
     (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) →L[ℂ] A.complexBesselPotentialSpace s p where
   toFun u := ⟨A.complexReconstructionAux s hp hp_top u, by
@@ -366,8 +387,8 @@ def complexBesselPotentialReconstruction :
       (((A.realReconstruction s hp hp_top).continuous.comp
         (continuous_const_smul (-Complex.I))).const_smul Complex.I)
 
-/-- The complex reconstruction of `u` is the tuple of localizations of the complex functional
-reconstructed from `u`. -/
+/-- The complex reconstruction of {lean}`u` is the tuple of localizations of the complex functional
+reconstructed from {lean}`u`. -/
 @[simp]
 theorem toDistr_complexBesselPotentialReconstruction_apply
     (u : ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) (k : ι × Fin (Module.finrank ℝ F)) :
@@ -385,9 +406,9 @@ theorem complexBesselPotentialReconstruction_coe (u : A.complexBesselPotentialSp
       (A.mem_complexBesselPotentialSpace).1 u.property]
 
 include hp hp_top in
-/-- **`H^{s,p}_ℂ` is the complexification of `H^{s,p}`.** For `1 < p < ∞`, a tuple lies in the
-complex Bessel-potential space of `A` exactly when it is `a + i b` for elements `a`, `b` of the
-Bessel-potential space of `A`. -/
+/-- *$`H^{s,p}_{\mathbb{C}}` is the complexification of $`H^{s,p}`.* For $`1 < p < \infty`, a tuple
+lies in the complex Bessel-potential space of {lean}`A` exactly when it is $`a + i b` for elements
+$`a`, $`b` of the Bessel-potential space of {lean}`A`. -/
 theorem mem_complexBesselPotentialSpace_iff_exists_besselPotentialSpace
     {u : ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)} :
     u ∈ A.complexBesselPotentialSpace s p ↔
@@ -407,22 +428,22 @@ theorem mem_complexBesselPotentialSpace_iff_exists_besselPotentialSpace
 
 end Reconstruction
 
-/-! ### The couple `(H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ)` -/
+/-! ### The couple $`(H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}})` -/
 
 section Couple
 
 variable (s₀ s₁ : ℝ) (p₀ p₁ : ℝ≥0∞) [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)]
 
-/-- The embedding of the complex Bessel-potential space `H^{s,p}_ℂ` of `A` in the tuples of
-tempered distributions on the model space. -/
+/-- The embedding of the complex Bessel-potential space $`H^{s,p}_{\mathbb{C}}` of {lean}`A` in the
+tuples of tempered distributions on the model space. -/
 private def complexBesselPotentialEmbed (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     A.complexBesselPotentialSpace s p →L[ℂ] (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) :=
   toDistrPiCLM E ℂ s p ∘L (A.complexBesselPotentialSpace s p).subtypeL
 
-/-- The **compatible couple `(H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ)`** of the complex Bessel-potential spaces of
-the square chart partition `A`, both embedded in the tuples of tempered distributions on the model
-space: an element is sent to the tempered distributions of its components
-(`TauCeti.SquareChartPartition.complexBesselPotentialCouple_embed₀_apply`). -/
+/-- The *compatible couple $`(H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}})`* of the complex
+Bessel-potential spaces of the square chart partition {lean}`A`, both embedded in the tuples of
+tempered distributions on the model space: an element is sent to the tempered distributions of its
+components ({forward}`TauCeti.SquareChartPartition.complexBesselPotentialCouple_embed₀_apply`). -/
 def complexBesselPotentialCouple :
     CompatibleCouple ℂ (A.complexBesselPotentialSpace s₀ p₀) (A.complexBesselPotentialSpace s₁ p₁)
       (ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)) where
@@ -445,8 +466,9 @@ theorem complexBesselPotentialCouple_embed₁_apply (u : A.complexBesselPotentia
     (A.complexBesselPotentialCouple s₀ s₁ p₀ p₁).embed₁ u k = (u.val k).toDistr :=
   congrFun (toDistrPiCLM_apply u.val) k
 
-/-- The elements of the sum space `H^{s₀,p₀}_ℂ + H^{s₁,p₁}_ℂ` of `A` are tuples of localizations of
-complex functionals: they are fixed by the projection onto these tuples. -/
+/-- The elements of the sum space $`H^{s_0,p_0}_{\mathbb{C}} + H^{s_1,p_1}_{\mathbb{C}}` of
+{lean}`A` are tuples of localizations of complex functionals: they are fixed by the projection onto
+these tuples. -/
 @[simp]
 theorem complexProjection_sumSpaceEmbed_complexBesselPotentialCouple
     (u : (A.complexBesselPotentialCouple s₀ s₁ p₀ p₁).SumSpace) :
@@ -474,7 +496,7 @@ variable {s₀ s₁ : ℝ} {p₀ p₁ : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1
 local notation "𝓒" => A.complexBesselPotentialCouple s₀ s₁ p₀ p₁
 local notation "𝓗" => CompatibleCouple.besselPotentialSpace E ℂ s₀ p₀ s₁ p₁
 
-/-- The `k`-th component of an element of `H^{s,p}_ℂ`. -/
+/-- The {lean}`k`-th component of an element of $`H^{s,p}_{\mathbb{C}}`. -/
 private def component (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ι × Fin (Module.finrank ℝ F)) :
     A.complexBesselPotentialSpace s p →L[ℂ] H^{s, p}(E, ℂ) :=
   ContinuousLinearMap.proj k ∘L (A.complexBesselPotentialSpace s p).subtypeL
@@ -489,7 +511,7 @@ private theorem component_compatible (k : ι × Fin (Module.finrank ℝ F)) (x :
       (𝓗).sndToSum (A.component s₁ p₁ k ((𝓒).interSnd x)) :=
   (𝓗).sumSpace_ext <| by simpa [component_apply] using congrFun ((𝓒).embed₀_interFst x) k
 
-/-- Taking the `k`-th component of an element of the sum space of `A` keeps its tempered
+/-- Taking the {lean}`k`-th component of an element of the sum space of {lean}`A` keeps its tempered
 distribution. -/
 private theorem sumSpaceEmbed_sumLift_component (k : ι × Fin (Module.finrank ℝ F))
     (u : (𝓒).SumSpace) :
@@ -501,8 +523,8 @@ private theorem sumSpaceEmbed_sumLift_component (k : ι × Fin (Module.finrank �
     (𝓒).sumLift_sndToSum _ _ (A.component_compatible k)]
   simp [component_apply]
 
-/-- The element of `H^{s,p}_ℂ` reconstructed from a single entry `x ∈ H^{s,p}(E, ℂ)` in the slot
-`k`. -/
+/-- The element of $`H^{s,p}_{\mathbb{C}}` reconstructed from a single entry
+$`x \in H^{s,p}(E, \mathbb{C})` in the slot {lean}`k`. -/
 private def single [DecidableEq ι] (s : ℝ) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (k : ι × Fin (Module.finrank ℝ F)) :
     H^{s, p}(E, ℂ) →L[ℂ] A.complexBesselPotentialSpace s p :=
@@ -531,8 +553,9 @@ private theorem single_compatible [DecidableEq ι] (k : ι × Fin (Module.finran
   rw [complexBesselPotentialCouple_embed₀_apply, complexBesselPotentialCouple_embed₁_apply,
     toDistr_single_apply, toDistr_single_apply, hy]
 
-/-- Reconstructing from the slot `k` an element of the Euclidean sum space gives, in the tuples of
-tempered distributions, the projection of its distribution placed in the slot `k`. -/
+/-- Reconstructing from the slot {lean}`k` an element of the Euclidean sum space gives, in the
+tuples of tempered distributions, the projection of its distribution placed in the slot {lean}`k`.
+-/
 private theorem sumSpaceEmbed_sumLift_single [DecidableEq ι] (k : ι × Fin (Module.finrank ℝ F))
     (z : (𝓗).SumSpace) :
     (𝓒).sumSpaceEmbed ((𝓗).sumLift ((𝓒).fstToSum ∘L A.single s₀ hp₀ hp₀_top k)
@@ -561,7 +584,8 @@ local notation "𝓔" => besselPotentialSpaceComplexMethodContinuousLinearEquiv 
   hp₀_top hp₁ hp₁_top hθ hp
 
 /-- The tuple of the Euclidean interpolations of the components of an element of
-`[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ`, in `∏ᵢⱼ H^{s_θ,p_θ}(E, ℂ)`. -/
+$`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}`, in
+$`\prod_{ij} H^{s_{\theta},p_{\theta}}(E, \mathbb{C})`. -/
 private def toTuple :
     (𝓒).ComplexMethodSpace θ →L[ℂ]
       (ι × Fin (Module.finrank ℝ F) → H^{(1 - θ) * s₀ + θ * s₁, p}(E, ℂ)) :=
@@ -584,9 +608,10 @@ private theorem toTuple_mem (u : (𝓒).ComplexMethodSpace θ) :
   rw [mem_complexBesselPotentialSpace, ← toDistrPiCLM_apply, toDistrPiCLM_toTuple,
     complexProjection_sumSpaceEmbed_complexBesselPotentialCouple]
 
-/-- The sum over the slots `k` of the reconstructions from the slot `k` of the Euclidean
-interpolations of the components of a tuple in `∏ᵢⱼ H^{s_θ,p_θ}(E, ℂ)`, in
-`[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ`. -/
+/-- The sum over the slots $`k` of the reconstructions from the slot $`k` of the Euclidean
+interpolations of the components of a tuple in
+$`\prod_{ij} H^{s_{\theta},p_{\theta}}(E, \mathbb{C})`, in
+$`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}`. -/
 private def ofTuple [DecidableEq ι] :
     (ι × Fin (Module.finrank ℝ F) → H^{(1 - θ) * s₀ + θ * s₁, p}(E, ℂ)) →L[ℂ]
       (𝓒).ComplexMethodSpace θ :=
@@ -606,12 +631,14 @@ private theorem sumSpaceEmbed_toSum_ofTuple [DecidableEq ι]
     ContinuousLinearMap.proj_apply]
   rw [← map_sum, toDistrPiCLM_apply, ← Finset.univ_sum_single fun k ↦ (w k).toDistr]
 
-/-- **Complex interpolation of the Bessel-potential spaces of a vector bundle.** Let
-`1 < p₀, p₁ < ∞`, `0 < θ < 1`, `s_θ = (1 - θ) s₀ + θ s₁` and
-`1 / p_θ = (1 - θ) / p₀ + θ / p₁`. The complex interpolation space of the couple
-`(H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ)` of complex Bessel-potential spaces of the square chart partition `A`
-is isomorphic to `H^{s_θ,p_θ}_ℂ`, by an isomorphism keeping the tuple of tempered distributions
-(`TauCeti.SquareChartPartition.toDistr_complexBesselPotentialCoupleComplexMethodEquiv_apply`). -/
+/-- *Complex interpolation of the Bessel-potential spaces of a vector bundle.* Let
+$`1 < p_0, p_1 < \infty`, $`0 < \theta < 1`, $`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and
+$`1 / p_{\theta} = (1 - \theta) / p_0 + \theta / p_1`. The complex interpolation space of the couple
+$`(H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}})` of complex Bessel-potential spaces of the
+square chart partition {lean}`A` is isomorphic to $`H^{s_{\theta},p_{\theta}}_{\mathbb{C}}`, by an
+isomorphism keeping the tuple of tempered distributions
+({forward}`TauCeti.SquareChartPartition.toDistr_complexBesselPotentialCoupleComplexMethodEquiv_apply`).
+-/
 def complexBesselPotentialCoupleComplexMethodEquiv :
     (𝓒).ComplexMethodSpace θ ≃L[ℂ] A.complexBesselPotentialSpace ((1 - θ) * s₀ + θ * s₁) p :=
   haveI := Classical.decEq ι
@@ -632,8 +659,9 @@ def complexBesselPotentialCoupleComplexMethodEquiv :
         complexProjection_sumSpaceEmbed_complexBesselPotentialCouple,
         ContinuousLinearMap.id_apply])
 
-/-- The isomorphism `[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ ≃L[ℂ] H^{s_θ,p_θ}_ℂ` keeps the tuple of tempered
-distributions. -/
+/-- The isomorphism from $`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}` to
+$`H^{s_{\theta},p_{\theta}}_{\mathbb{C}}`, a continuous $`\mathbb{C}`-linear equivalence, keeps the
+tuple of tempered distributions. -/
 @[simp]
 theorem toDistr_complexBesselPotentialCoupleComplexMethodEquiv_apply
     (u : (𝓒).ComplexMethodSpace θ) (k : ι × Fin (Module.finrank ℝ F)) :
@@ -643,8 +671,11 @@ theorem toDistr_complexBesselPotentialCoupleComplexMethodEquiv_apply
     complexBesselPotentialCoupleComplexMethodEquiv, ContinuousLinearEquiv.coe_ofContinuousLinearMap,
     ContinuousLinearMap.coe_codRestrict_apply]
 
-/-- The inverse of the isomorphism `[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ ≃L[ℂ] H^{s_θ,p_θ}_ℂ` sends `v` to
-the element of the interpolation space with the tempered distributions of the components of `v`.
+/-- The inverse of the isomorphism from
+$`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}` to
+$`H^{s_{\theta},p_{\theta}}_{\mathbb{C}}`, a continuous $`\mathbb{C}`-linear equivalence, sends
+{lean}`v` to the element of the interpolation space with the tempered distributions of the
+components of {lean}`v`.
 -/
 @[simp]
 theorem sumSpaceEmbed_toSum_complexBesselPotentialCoupleComplexMethodEquiv_symm_apply
@@ -657,11 +688,12 @@ theorem sumSpaceEmbed_toSum_complexBesselPotentialCoupleComplexMethodEquiv_symm_
     hp, ContinuousLinearEquiv.apply_symm_apply]
 
 include hp₀ hp₀_top hp₁ hp₁_top hθ hp in
-/-- **Complex interpolation of the Bessel-potential spaces of a vector bundle**, membership form.
-Let `1 < p₀, p₁ < ∞`, `0 < θ < 1`, `s_θ = (1 - θ) s₀ + θ s₁` and
-`1 / p_θ = (1 - θ) / p₀ + θ / p₁`. An element `u` of the sum space `H^{s₀,p₀}_ℂ + H^{s₁,p₁}_ℂ` of
-the square chart partition `A` lies in the complex interpolation space
-`[H^{s₀,p₀}_ℂ, H^{s₁,p₁}_ℂ]_θ` exactly when its localizations lie in `H^{s_θ,p_θ}(E, ℂ)`. -/
+/-- *Complex interpolation of the Bessel-potential spaces of a vector bundle*, membership form. Let
+$`1 < p_0, p_1 < \infty`, $`0 < \theta < 1`, $`s_{\theta} = (1 - \theta) s_0 + \theta s_1` and
+$`1 / p_{\theta} = (1 - \theta) / p_0 + \theta / p_1`. An element {lean}`u` of the sum space
+$`H^{s_0,p_0}_{\mathbb{C}} + H^{s_1,p_1}_{\mathbb{C}}` of the square chart partition {lean}`A` lies
+in the complex interpolation space $`[H^{s_0,p_0}_{\mathbb{C}}, H^{s_1,p_1}_{\mathbb{C}}]_{\theta}`
+exactly when its localizations lie in $`H^{s_{\theta},p_{\theta}}(E, \mathbb{C})`. -/
 theorem exists_complexMethodSpace_toSum_eq_iff_memSobolev (u : (𝓒).SumSpace) :
     (∃ v : (𝓒).ComplexMethodSpace θ, ComplexMethodSpace.toSum v = u) ↔
       ∀ k, ((𝓒).sumSpaceEmbed u k).MemSobolev ((1 - θ) * s₀ + θ * s₁) p := by

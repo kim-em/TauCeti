@@ -8,54 +8,63 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative.Equivariant
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Form
 public import TauCeti.Topology.VectorBundle.SpinStructure.Spinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Spinᶜ` connections are compatible with the connection on the determinant line
+# $`\operatorname{Spin}^c` connections are compatible with the connection on the determinant line
 
-Let `E → B` be a smooth Riemannian vector bundle of rank `n`, with orthonormal frame bundle
-`Fr(E)`, and let `s` be a smooth `Spinᶜ` structure on `E`: a principal `Spinᶜ(n)`-bundle `P` with
-a smooth frame map `f : P → Fr(E)`, equivariant along the rotation part `π : Spinᶜ(n) → O(n)`. Its
-determinant circle bundle is `Q = P ×_det U(1)` (`TauCeti.PrincipalBundle.spinCDetCircleBundle`),
-the extension of `P` along the determinant character `det [s, z] = z²`, and `ι : p ↦ [p, 1]` is
-the canonical map `P → Q`, equivariant along `det`. A connection form `A` on `Fr(E)` and a
-connection form `A'` on `Q` give the `Spinᶜ` connection form `ω` on `P`
-(`TauCeti.SpinCStructure.connectionForm`).
+Let $`E \to B` be a smooth Riemannian vector bundle of rank $`n`, with orthonormal frame bundle
+$`\operatorname{Fr}(E)`, and let $`s` be a smooth $`\operatorname{Spin}^c` structure on $`E`: a
+principal $`\operatorname{Spin}^c(n)`-bundle $`P` with a smooth frame map
+$`f : P \to \operatorname{Fr}(E)`, equivariant along the rotation part
+$`\pi : \operatorname{Spin}^c(n) \to O(n)`. Its determinant circle bundle is
+$`Q = P \times_{\det} U(1)` ({name}`TauCeti.PrincipalBundle.spinCDetCircleBundle`), the extension of
+$`P` along the determinant character $`\det [s, z] = z^2`, and $`\iota : p \mapsto [p, 1]` is the
+canonical map $`P \to Q`, equivariant along $`\det`. A connection form $`A` on
+$`\operatorname{Fr}(E)` and a connection form $`A'` on $`Q` give the $`\operatorname{Spin}^c`
+connection form $`\omega` on $`P` ({name}`TauCeti.SpinCStructure.connectionForm`).
 
-**The determinant part of `ω`.** Reading `ω` through the differential `d det` of the determinant
-gives the pullback of `A'` along `ι`:
+*The determinant part of $`\omega`.* Reading $`\omega` through the differential $`d\det` of the
+determinant gives the pullback of $`A'` along $`\iota`:
 
-`ι^* A' = d det ∘ ω`
+$`\iota^* A' = d\det \circ \omega`
 
-(`TauCeti.SpinCStructure.mpullback_fiberwiseMap_inl_eq_mapCoeff_connectionForm`). This is the
-determinant counterpart of the rotation part `f^* A = dπ ∘ ω`
-(`TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`).
+({forward}`TauCeti.SpinCStructure.mpullback_fiberwiseMap_inl_eq_mapCoeff_connectionForm`). This is
+the determinant counterpart of the rotation part $`f^* A = d\pi \circ \omega`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Clifford")}`TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`).
 
-**The determinant line.** For every representation `W` of `U(1)` on which `Spinᶜ(n)` acts through
-`det`, the map `ι` identifies `P ×_{Spinᶜ(n)} W` with `Q ×_{U(1)} W`, `[p, w] ↦ [[p, 1], w]`
-(`TauCeti.AssociatedBundle.equivOfEquivariant`), and the covariant derivatives induced by `ω` and
-by `A'` agree under this identification
-(`TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_inl_connectionForm`). The
-determinant line `L = P ×_det ℂ` of `s` (`TauCeti.SpinCStructure.determinantLine`) is such a
-bundle: its model `ℂ` is the standard line of `U(1)`, on which `Spinᶜ(n)` acts through `det`
-(`TauCeti.SpinCStructure.DeterminantModel.smul_eq_det_smul`). So the connection that the
-`Spinᶜ` connection induces on `L` is the connection of `A'` on the line `Q ×_{U(1)} ℂ`
-associated with `Q` by the standard character
-(`TauCeti.SpinCStructure.covariantDerivative_determinantLine_connectionForm`): the `Spinᶜ`
-connection is compatible with the unitary connection on the determinant line.
+*The determinant line.* For every representation $`W` of $`U(1)` on which
+$`\operatorname{Spin}^c(n)` acts through $`\det`, the map $`\iota` identifies
+$`P \times_{\operatorname{Spin}^c(n)} W` with $`Q \times_{U(1)} W`, $`[p, w] \mapsto [[p, 1], w]`
+({name}`TauCeti.AssociatedBundle.equivOfEquivariant`), and the covariant derivatives induced by
+$`\omega` and by $`A'` agree under this identification
+({forward}`TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_inl_connectionForm`). The
+determinant line $`L = P \times_{\det} \mathbb{C}` of $`s`
+({name}`TauCeti.SpinCStructure.determinantLine`) is such a bundle: its model $`\mathbb{C}` is the
+standard line of $`U(1)`, on which $`\operatorname{Spin}^c(n)` acts through $`\det`
+({name}`TauCeti.SpinCStructure.DeterminantModel.smul_eq_det_smul`). So the connection that the
+$`\operatorname{Spin}^c` connection induces on $`L` is the connection of $`A'` on the line
+$`Q \times_{U(1)} \mathbb{C}` associated with $`Q` by the standard character
+({forward}`TauCeti.SpinCStructure.covariantDerivative_determinantLine_connectionForm`): the
+$`\operatorname{Spin}^c` connection is compatible with the unitary connection on the determinant
+line.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.mpullback_fiberwiseMap_inl_eq_mapCoeff_connectionForm`: the determinant
-  part of the `Spinᶜ` connection form is the pullback of the circle connection.
-* `TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_inl_connectionForm`: the `Spinᶜ`
-  connection and the circle connection induce the same covariant derivative on representations
-  of `U(1)`.
-* `TauCeti.SpinCStructure.covariantDerivative_determinantLine_connectionForm`: the `Spinᶜ`
-  connection induces the circle connection on the determinant line.
+* {forward}`TauCeti.SpinCStructure.mpullback_fiberwiseMap_inl_eq_mapCoeff_connectionForm`: the
+  determinant part of the $`\operatorname{Spin}^c` connection form is the pullback of the circle
+  connection.
+* {forward}`TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_inl_connectionForm`: the
+  $`\operatorname{Spin}^c` connection and the circle connection induce the same covariant derivative
+  on representations of $`U(1)`.
+* {forward}`TauCeti.SpinCStructure.covariantDerivative_determinantLine_connectionForm`: the
+  $`\operatorname{Spin}^c` connection induces the circle connection on the determinant line.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §4.1.
@@ -125,15 +134,16 @@ variable [IsManifold IB ∞ B] [NormedAddCommGroup F] [NormedSpace ℝ F] [Finit
       (QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)) s.P))
     (EuclideanSpace ℝ (Fin 1)) 1)
 
-/-- **The determinant part of the `Spinᶜ` connection form is the circle connection.** The
-`Spinᶜ` connection form `ω` of `A` and `A'`, read through the differential `d det` of the
-determinant character `det : Spinᶜ(n) → U(1)`, is the pullback of `A'` along the canonical map
-`ι : p ↦ [p, 1]` from `P` to the determinant circle bundle:
+/-- *The determinant part of the $`\operatorname{Spin}^c` connection form is the circle connection.*
+The $`\operatorname{Spin}^c` connection form $`\omega` of {lean}`A` and {lean}`A'`, read through the
+differential $`d\det` of the determinant character $`\det : \operatorname{Spin}^c(n) \to U(1)`, is
+the pullback of {lean}`A'` along the canonical map $`\iota : p \mapsto [p, 1]` from $`P` to the
+determinant circle bundle:
 
-`ι^* A' = d det ∘ ω`.
+$`\iota^* A' = d\det \circ \omega`.
 
-So `ω` and `A'` are related by `ι` in the sense of
-`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`. -/
+So $`\omega` and {lean}`A'` are related by {name}`ι` in the sense of
+{name}`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`. -/
 theorem mpullback_fiberwiseMap_inl_eq_mapCoeff_connectionForm :
     SmoothForm.mpullback _ (contMDiff_fiberwiseMap_inl_spinCDetCircleBundle (R := s.P) n hQ) A' =
       SmoothForm.mapCoeff (F := realSpinLieModel n × EuclideanSpace ℝ (Fin 1))
@@ -177,14 +187,16 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimension
   [DistribMulAction Circle W] [SMulCommClass Circle ℝ W] [ContinuousSMul Circle W]
   [ContMDiffSMul (𝓡 1) 𝓘(ℝ, W) 1 Circle W]
 
-/-- **The `Spinᶜ` connection induces the circle connection.** Let `W` be a representation of
-`U(1)` on which `Spinᶜ(n)` acts through its determinant `det`. The canonical map
-`ι : p ↦ [p, 1]` identifies `P ×_{Spinᶜ(n)} W` with `Q ×_{U(1)} W`, `[p, w] ↦ [[p, 1], w]`
-(`TauCeti.AssociatedBundle.equivOfEquivariant`), where `Q` is the determinant circle bundle. For
-connection forms `A` on `Fr(E)` and `A'` on `Q`, with `Spinᶜ` connection form `ω`, and a section
-`σ` of `P ×_{Spinᶜ(n)} W` differentiable at `x`,
+/-- *The $`\operatorname{Spin}^c` connection induces the circle connection.* Let {lean}`W` be a
+representation of $`U(1)` on which $`\operatorname{Spin}^c(n)` acts through its determinant
+{name}`det`. The canonical map $`\iota : p \mapsto [p, 1]` identifies
+$`P \times_{\operatorname{Spin}^c(n)} W` with $`Q \times_{U(1)} W`, $`[p, w] \mapsto [[p, 1], w]`
+({name}`TauCeti.AssociatedBundle.equivOfEquivariant`), where $`Q` is the determinant circle bundle.
+For connection forms {lean}`A` on $`\operatorname{Fr}(E)` and {lean}`A'` on $`Q`, with
+$`\operatorname{Spin}^c` connection form $`\omega`, and a section {lean}`σ` of
+$`P \times_{\operatorname{Spin}^c(n)} W` differentiable at {lean}`x`,
 
-`∇^{A'}_X (ι_* σ) = ι_* (∇^ω_X σ)`. -/
+$`\nabla^{A'}_X (\iota_* \sigma) = \iota_* (\nabla^\omega_X \sigma)`. -/
 theorem covariantDerivative_equivOfEquivariant_inl_connectionForm
     (hW : ∀ (g : spinCGroup (realCliffordForm n 0) hQ) (w : W), g • w = det _ hQ g • w)
     (hA : IsConnectionForm A) (hA' : IsConnectionForm A')
@@ -206,15 +218,18 @@ theorem covariantDerivative_equivOfEquivariant_inl_connectionForm
 
 end Representation
 
-/-- **The `Spinᶜ` connection induces the circle connection on the determinant line.** The
-canonical map `ι : p ↦ [p, 1]` identifies the determinant line `L = P ×_det ℂ` of `s` with the line
-`Q ×_{U(1)} ℂ` associated with the determinant circle bundle `Q` by the standard character,
-`[p, w] ↦ [[p, 1], w]`. For connection forms `A` on `Fr(E)` and `A'` on `Q`, with `Spinᶜ`
-connection form `ω`, and a section `σ` of `L` differentiable at `x`,
+/-- *The $`\operatorname{Spin}^c` connection induces the circle connection on the determinant line.*
+The canonical map $`\iota : p \mapsto [p, 1]` identifies the determinant line
+$`L = P \times_{\det} \mathbb{C}` of {lean}`s` with the line $`Q \times_{U(1)} \mathbb{C}`
+associated with the determinant circle bundle $`Q` by the standard character,
+$`[p, w] \mapsto [[p, 1], w]`. For connection forms {lean}`A` on $`\operatorname{Fr}(E)` and
+{lean}`A'` on $`Q`, with $`\operatorname{Spin}^c` connection form $`\omega`, and a section {lean}`σ`
+of $`L` differentiable at {lean}`x`,
 
-`∇^{A'}_X (ι_* σ) = ι_* (∇^ω_X σ)`:
+$`\nabla^{A'}_X (\iota_* \sigma) = \iota_* (\nabla^\omega_X \sigma)`:
 
-the connection that the `Spinᶜ` connection induces on its determinant line is `A'`. -/
+the connection that the $`\operatorname{Spin}^c` connection induces on its determinant line is
+{lean}`A'`. -/
 theorem covariantDerivative_determinantLine_connectionForm
     (hA : IsConnectionForm A) (hA' : IsConnectionForm A') {σ : ∀ y, s.determinantLine y} {x : B}
     (hσ : MDifferentiableAt IB (IB.prod 𝓘(ℝ, DeterminantModel n))

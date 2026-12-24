@@ -13,76 +13,81 @@ import TauCeti.Analysis.Sobolev.Wkp.Unbounded
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbounded sections in the critical Sobolev spaces of a vector bundle
 
-Let `M` be a manifold without boundary modelled on a real inner product space `E` of finite
-dimension `n ≥ 1`, let `V → M` be a real vector bundle with nonzero finite-dimensional model fibre
-`F`, and let `A` be a finite bundle atlas, so that `M` is compact. In the critical case `p = n` of
-the Sobolev embedding, `W^{1,n}(V)` embeds compactly into `L^q(V)` for every finite `q`, by the
-Rellich–Kondrachov theorem (`TauCeti.SobolevSection.exists_isCompactOperator_of_inv_lt_inv_add`,
-since `1 / n < 1 / q + 1 / n`). This file shows that this fails for `q = ∞`: if `n ≥ 2`, for every
-`1 ≤ p ≤ n` some element of `W^{1,p}(V)` is not essentially bounded, already in an arbitrarily
-small open set read in one chart
-(`TauCeti.SobolevSection.exists_not_memLp_top_chartValueL_of_hasExtensionByZero`). So no element of
-`W^{0,∞}(V) = L^∞(V)` has the same chart data
-(`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_hasExtensionByZero`): unlike
-the case `p = 1`, `k = n` of `TauCeti.SobolevSection.exists_continuousLinearMap_top_of_finrank_le`,
-the critical Sobolev space `W^{1,n}(V)` does not embed into `L^∞(V)`.
+Let $`M` be a manifold without boundary modelled on a real inner product space $`E` of finite
+dimension $`n \ge 1`, let $`V \to M` be a real vector bundle with nonzero finite-dimensional model
+fibre $`F`, and let $`A` be a finite bundle atlas, so that $`M` is compact. In the critical case
+$`p = n` of the Sobolev embedding, $`W^{1,n}(V)` embeds compactly into $`L^q(V)` for every finite
+$`q`, by the Rellich–Kondrachov theorem
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich")}`TauCeti.SobolevSection.exists_isCompactOperator_of_inv_lt_inv_add`,
+since $`1 / n < 1 / q + 1 / n`). This file shows that this fails for $`q = \infty`: if $`n \ge 2`,
+for every $`1 \le p \le n` some element of $`W^{1,p}(V)` is not essentially bounded, already in an
+arbitrarily small open set read in one chart
+({forward}`TauCeti.SobolevSection.exists_not_memLp_top_chartValueL_of_hasExtensionByZero`). So no
+element of $`W^{0,\infty}(V) = L^{\infty}(V)` has the same chart data
+({forward}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_hasExtensionByZero`):
+unlike the case $`p = 1`, $`k = n` of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CriticalEmbedding.Infinity")}`TauCeti.SobolevSection.exists_continuousLinearMap_top_of_finrank_le`,
+the critical Sobolev space $`W^{1,n}(V)` does not embed into $`L^{\infty}(V)`.
 
-The example is the Euclidean function `log log (4 / ‖x‖)`, dilated and translated into a small
+The example is the Euclidean function $`\log \log (4 / \|x\|)`, dilated and translated into a small
 ball inside a chart image and cut off there
-(`TauCeti.exists_w1p_value_eq_zero_not_memLp_top`). Read in chart `i` and multiplied by a unit
-vector of the model fibre, it is the chart reading of an element of `W^{1,p}(V)`
-(`TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq_value`).
+({name}`TauCeti.exists_w1p_value_eq_zero_not_memLp_top`). Read in chart $`i` and multiplied by a
+unit vector of the model fibre, it is the chart reading of an element of $`W^{1,p}(V)`
+({name}`TauCeti.SobolevSection.exists_forall_norm_le_and_chartValueL_ae_eq_value`).
 
-These statements assume that extension by zero from one chart is available at order `1`
-(`TauCeti.SobolevSection.HasExtensionByZero`). For smooth bundles over compact Hausdorff smooth
-manifolds it is (`TauCeti.SobolevSection.hasExtensionByZero`), which gives the unconditional
-statements `TauCeti.SobolevSection.exists_not_memLp_top_chartValueL` and
-`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq`.
+These statements assume that extension by zero from one chart is available at order $`1`
+({name}`TauCeti.SobolevSection.HasExtensionByZero`). For smooth bundles over compact Hausdorff
+smooth manifolds it is ({name}`TauCeti.SobolevSection.hasExtensionByZero`), which gives the
+unconditional statements {forward}`TauCeti.SobolevSection.exists_not_memLp_top_chartValueL` and
+{forward}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq`.
 
-More generally, let `k > l ≥ 0` be integers and `1 < p < ∞` with `(k - l) p = n`. In this
-critical case `W^{k,p}(V)` does not embed into `W^{l,∞}(V)`: no bounded operator
-`W^{k,p}(V) → W^{l,∞}(V)` keeps the chart data
-(`TauCeti.SobolevSection.not_exists_continuousLinearMap_top_of_hasExtensionByZero`). Since an
-inclusion of Sobolev sections is automatically bounded, by the closed graph theorem
-(`TauCeti.SectionChartData.exists_continuousLinearMap_chartValueL_ae_eq_of_forall_exists`), some
-element of `W^{k,p}(V)` has the chart data of no element of `W^{l,∞}(V)`
-(`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_one_lt_of_hasExtensionByZero`).
+More generally, let $`k > l \ge 0` be integers and $`1 < p < \infty` with $`(k - l) p = n`. In this
+critical case $`W^{k,p}(V)` does not embed into $`W^{l,\infty}(V)`: no bounded operator
+$`W^{k,p}(V) \to W^{l,\infty}(V)` keeps the chart data
+({forward}`TauCeti.SobolevSection.not_exists_continuousLinearMap_top_of_hasExtensionByZero`). Since
+an inclusion of Sobolev sections is automatically bounded, by the closed graph theorem
+({name}`TauCeti.SectionChartData.exists_continuousLinearMap_chartValueL_ae_eq_of_forall_exists`),
+some element of $`W^{k,p}(V)` has the chart data of no element of $`W^{l,\infty}(V)`
+({forward}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_one_lt_of_hasExtensionByZero`).
 The example is the Euclidean one of
-`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv`: test functions
-supported in a small closed ball inside a chart image, bounded in `W^{k,p}`, whose `l`-th
-derivatives at the centre tend to infinity. Extended by zero from the chart and multiplied by a
-unit vector of the model fibre, they stay bounded in `W^{k,p}(V)`, while the `W^{l,∞}(V)` norm
-bounds the `l`-th derivative of a smooth chart reading at every point of the chart image
-(`TauCeti.SectionChartData.norm_iteratedFDeriv_le_of_chartValueL_ae_eq`). Extension by zero at
-order `k` again gives the unconditional statements for smooth bundles over compact Hausdorff smooth
-manifolds.
+{name}`TauCeti.Wkp.exists_seq_norm_ofTestFunctionₗ_le_and_tendsto_norm_iteratedFDeriv`: test
+functions supported in a small closed ball inside a chart image, bounded in $`W^{k,p}`, whose
+$`l`-th derivatives at the centre tend to infinity. Extended by zero from the chart and multiplied
+by a unit vector of the model fibre, they stay bounded in $`W^{k,p}(V)`, while the
+$`W^{l,\infty}(V)` norm bounds the $`l`-th derivative of a smooth chart reading at every point of
+the chart image ({name}`TauCeti.SectionChartData.norm_iteratedFDeriv_le_of_chartValueL_ae_eq`).
+Extension by zero at order $`k` again gives the unconditional statements for smooth bundles over
+compact Hausdorff smooth manifolds.
 
 ## Main results
 
-* `TauCeti.SobolevSection.exists_not_memLp_top_chartValueL_of_hasExtensionByZero`,
-  `TauCeti.SobolevSection.exists_not_memLp_top_chartValueL`: for `p ≤ n`, an element of
-  `W^{1,p}(V)` whose reading in a chart is not essentially bounded on a given open set.
-* `TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_hasExtensionByZero`,
-  `TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq`: for `p ≤ n`, `W^{1,p}(V)` is
-  not contained in `L^∞(V)`.
-* `TauCeti.SobolevSection.not_exists_continuousLinearMap_top_of_hasExtensionByZero`,
-  `TauCeti.SobolevSection.not_exists_continuousLinearMap_top`: for `1 < p` and `(k - l) p = n`, no
-  bounded operator `W^{k,p}(V) → W^{l,∞}(V)` keeps the chart data.
-* `TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_one_lt_of_hasExtensionByZero`,
-  `TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_one_lt`: for `1 < p` and
-  `(k - l) p = n`, `W^{k,p}(V)` is not contained in `W^{l,∞}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_not_memLp_top_chartValueL_of_hasExtensionByZero`,
+  {forward}`TauCeti.SobolevSection.exists_not_memLp_top_chartValueL`: for $`p \le n`, an element of
+  $`W^{1,p}(V)` whose reading in a chart is not essentially bounded on a given open set.
+* {forward}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_hasExtensionByZero`,
+  {forward}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq`: for $`p \le n`,
+  $`W^{1,p}(V)` is not contained in $`L^{\infty}(V)`.
+* {forward}`TauCeti.SobolevSection.not_exists_continuousLinearMap_top_of_hasExtensionByZero`,
+  {forward}`TauCeti.SobolevSection.not_exists_continuousLinearMap_top`: for $`1 < p` and
+  $`(k - l) p = n`, no bounded operator $`W^{k,p}(V) \to W^{l,\infty}(V)` keeps the chart data.
+* {forward}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_one_lt_of_hasExtensionByZero`,
+  {forward}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq_of_one_lt`: for $`1 < p`
+  and $`(k - l) p = n`, $`W^{k,p}(V)` is not contained in $`W^{l,\infty}(V)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.6.3 (the example `log log (1 / |x|)` of an
-  unbounded `W^{1,n}` function).
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003),
-  Theorem 4.12, Part I (in the critical case `mp = n`, the embedding into `L^q` for every finite
-  `q`, and the failure of the embedding into `L^∞` for `p > 1`).
+* L. C. Evans, _Partial Differential Equations_, §5.6.3 (the example $`\log \log (1 / |x|)` of an
+  unbounded $`W^{1,n}` function).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003),
+  Theorem 4.12, Part I (in the critical case $`mp = n`, the embedding into $`L^q` for every finite
+  $`q`, and the failure of the embedding into $`L^{\infty}` for $`p > 1`).
 -/
 
 public section
@@ -107,10 +112,11 @@ section ExtensionByZero
 
 variable [IsManifold 𝓘(ℝ, E) 1 M]
 
-/-- **An element of `W^{1,p}(V)` unbounded in a chart, for `p ≤ n`.** Let `M` have dimension
-`n ≥ 2` and `V` a nonzero model fibre, let `1 ≤ p ≤ n`, and assume extension by zero from one chart
-at order `1`. For every nonempty open set `U` inside the image of a chart `i`, some element of
-`W^{1,p}(V)` has a chart-`i` reading that is not essentially bounded on `U`. -/
+/-- *An element of $`W^{1,p}(V)` unbounded in a chart, for $`p \le n`.* Let {lean}`M` have dimension
+$`n \ge 2` and {lean}`V` a nonzero model fibre, let $`1 \le p \le n`, and assume extension by zero
+from one chart at order $`1`. For every nonempty open set {lean}`U` inside the image of a chart
+{lean}`i`, some element of $`W^{1,p}(V)` has a chart-{lean}`i` reading that is not essentially
+bounded on {lean}`U`. -/
 theorem exists_not_memLp_top_chartValueL_of_hasExtensionByZero (hd : 2 ≤ finrank ℝ E)
     (hp : p ≤ finrank ℝ E) (h : HasExtensionByZero A μ p 1) {i : Fin A.n} {U : Set E}
     (hU : IsOpen U) (hUi : U ⊆ A.image i) (hUne : U.Nonempty) :
@@ -143,10 +149,10 @@ theorem exists_not_memLp_top_chartValueL_of_hasExtensionByZero (hd : 2 ≤ finra
     (Lp.aestronglyMeasurable (W1p.value u)).mono_measure (Measure.restrict_mono (by simp) le_rfl)
   exact hmem.of_le hmeas hle
 
-/-- **`W^{1,p}(V)` is not contained in `L^∞(V)` for `p ≤ n`.** Let `M` be nonempty of dimension
-`n ≥ 2` and `V` a nonzero model fibre, let `1 ≤ p ≤ n`, and assume extension by zero from one chart
-at order `1`. Then some element of `W^{1,p}(V)` has the chart data of no element of
-`W^{0,∞}(V) = L^∞(V)`. -/
+/-- *$`W^{1,p}(V)` is not contained in $`L^{\infty}(V)` for $`p \le n`.* Let {lean}`M` be nonempty
+of dimension $`n \ge 2` and {lean}`V` a nonzero model fibre, let $`1 \le p \le n`, and assume
+extension by zero from one chart at order $`1`. Then some element of $`W^{1,p}(V)` has the chart
+data of no element of $`W^{0,\infty}(V) = L^{\infty}(V)`. -/
 theorem not_forall_exists_chartValueL_top_ae_eq_of_hasExtensionByZero [Nonempty M]
     (hd : 2 ≤ finrank ℝ E) (hp : p ≤ finrank ℝ E) (h : HasExtensionByZero A μ p 1) :
     ¬ ∀ w : SobolevSection A μ p 1, ∃ v : SobolevSection A μ ∞ 0, ∀ i,
@@ -160,10 +166,10 @@ theorem not_forall_exists_chartValueL_top_ae_eq_of_hasExtensionByZero [Nonempty 
   obtain ⟨v, hvw⟩ := hv w
   exact hw ((Lp.memLp _).ae_eq (hvw i))
 
-/-- **No `W^{l,∞}` bound in the critical case.** Let `M` be nonempty of dimension `n ≥ 1` and `V`
-a nonzero model fibre, let `1 < p` and `k, l` with `(k - l) p = n`, and assume extension by zero
-from one chart at order `k`. Then no bounded operator `W^{k,p}(V) → W^{l,∞}(V)` keeps the chart
-data. -/
+/-- *No $`W^{l,\infty}` bound in the critical case.* Let {lean}`M` be nonempty of dimension
+$`n \ge 1` and {lean}`V` a nonzero model fibre, let $`1 < p` and $`k, l` with $`(k - l) p = n`, and
+assume extension by zero from one chart at order {lean}`k`. Then no bounded operator
+$`W^{k,p}(V) \to W^{l,\infty}(V)` keeps the chart data. -/
 theorem not_exists_continuousLinearMap_top_of_hasExtensionByZero [Nonempty M] [Nontrivial E]
     (hp : 1 < p) {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E)
     (h : HasExtensionByZero A μ p k) :
@@ -199,10 +205,10 @@ theorem not_exists_continuousLinearMap_top_of_hasExtensionByZero [Nonempty M] [N
   have hD : 0 ≤ D := Finset.sum_nonneg fun j _ ↦ norm_nonneg _
   linarith [mul_le_mul_of_nonneg_left hTw hD]
 
-/-- **`W^{k,p}(V)` is not contained in `W^{l,∞}(V)` in the critical case.** Let `M` be nonempty of
-dimension `n ≥ 1` and `V` a nonzero model fibre, let `1 < p` and `k, l` with `(k - l) p = n`, and
-assume extension by zero from one chart at order `k`. Then some element of `W^{k,p}(V)` has the
-chart data of no element of `W^{l,∞}(V)`. -/
+/-- *$`W^{k,p}(V)` is not contained in $`W^{l,\infty}(V)` in the critical case.* Let {lean}`M` be
+nonempty of dimension $`n \ge 1` and {lean}`V` a nonzero model fibre, let $`1 < p` and $`k, l` with
+$`(k - l) p = n`, and assume extension by zero from one chart at order {lean}`k`. Then some element
+of $`W^{k,p}(V)` has the chart data of no element of $`W^{l,\infty}(V)`. -/
 theorem not_forall_exists_chartValueL_top_ae_eq_of_one_lt_of_hasExtensionByZero [Nonempty M]
     [Nontrivial E] (hp : 1 < p) {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E)
     (h : HasExtensionByZero A μ p k) :
@@ -218,21 +224,21 @@ section Smooth
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] [T2Space M]
 
-/-- **An element of `W^{1,p}(V)` unbounded in a chart, for `p ≤ n`.** On a compact manifold
-without boundary of dimension `n ≥ 2`, given by a finite bundle atlas of a Hausdorff smooth
-manifold, for a smooth bundle with nonzero model fibre and `1 ≤ p ≤ n`: for every nonempty open set
-`U` inside the image of a chart `i`, some element of `W^{1,p}(V)` has a chart-`i` reading that is
-not essentially bounded on `U`. -/
+/-- *An element of $`W^{1,p}(V)` unbounded in a chart, for $`p \le n`.* On a compact manifold
+without boundary of dimension $`n \ge 2`, given by a finite bundle atlas of a Hausdorff smooth
+manifold, for a smooth bundle with nonzero model fibre and $`1 \le p \le n`: for every nonempty open
+set {lean}`U` inside the image of a chart {lean}`i`, some element of $`W^{1,p}(V)` has a
+chart-{lean}`i` reading that is not essentially bounded on {lean}`U`. -/
 theorem exists_not_memLp_top_chartValueL (hd : 2 ≤ finrank ℝ E) (hp : p ≤ finrank ℝ E)
     {i : Fin A.n} {U : Set E} (hU : IsOpen U) (hUi : U ⊆ A.image i) (hUne : U.Nonempty) :
     ∃ w : SobolevSection A μ p 1,
       ¬ MemLp (A.sectionChartData.chartValueL μ p 1 i w) ∞ (μ.restrict U) :=
   exists_not_memLp_top_chartValueL_of_hasExtensionByZero hd hp hasExtensionByZero hU hUi hUne
 
-/-- **`W^{1,p}(V)` is not contained in `L^∞(V)` for `p ≤ n`.** On a nonempty compact manifold
-without boundary of dimension `n ≥ 2`, given by a finite bundle atlas of a Hausdorff smooth
-manifold, for a smooth bundle with nonzero model fibre and `1 ≤ p ≤ n`, some element of
-`W^{1,p}(V)` has the chart data of no element of `W^{0,∞}(V) = L^∞(V)`. -/
+/-- *$`W^{1,p}(V)` is not contained in $`L^{\infty}(V)` for $`p \le n`.* On a nonempty compact
+manifold without boundary of dimension $`n \ge 2`, given by a finite bundle atlas of a Hausdorff
+smooth manifold, for a smooth bundle with nonzero model fibre and $`1 \le p \le n`, some element of
+$`W^{1,p}(V)` has the chart data of no element of $`W^{0,\infty}(V) = L^{\infty}(V)`. -/
 theorem not_forall_exists_chartValueL_top_ae_eq [Nonempty M] (hd : 2 ≤ finrank ℝ E)
     (hp : p ≤ finrank ℝ E) :
     ¬ ∀ w : SobolevSection A μ p 1, ∃ v : SobolevSection A μ ∞ 0, ∀ i,
@@ -240,10 +246,10 @@ theorem not_forall_exists_chartValueL_top_ae_eq [Nonempty M] (hd : 2 ≤ finrank
         A.sectionChartData.chartValueL μ p 1 i w :=
   not_forall_exists_chartValueL_top_ae_eq_of_hasExtensionByZero hd hp hasExtensionByZero
 
-/-- **No `W^{l,∞}` bound in the critical case.** On a nonempty compact manifold without boundary of
-dimension `n ≥ 1`, given by a finite bundle atlas of a Hausdorff smooth manifold, for a smooth
-bundle with nonzero model fibre, `1 < p` and `(k - l) p = n`, no bounded operator
-`W^{k,p}(V) → W^{l,∞}(V)` keeps the chart data. -/
+/-- *No $`W^{l,\infty}` bound in the critical case.* On a nonempty compact manifold without boundary
+of dimension $`n \ge 1`, given by a finite bundle atlas of a Hausdorff smooth manifold, for a smooth
+bundle with nonzero model fibre, $`1 < p` and $`(k - l) p = n`, no bounded operator
+$`W^{k,p}(V) \to W^{l,\infty}(V)` keeps the chart data. -/
 theorem not_exists_continuousLinearMap_top [Nonempty M] [Nontrivial E] (hp : 1 < p) {k l : ℕ}
     (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) :
     ¬ ∃ T : SobolevSection A μ p k →L[ℝ] SobolevSection A μ ∞ l, ∀ w i,
@@ -251,10 +257,11 @@ theorem not_exists_continuousLinearMap_top [Nonempty M] [Nontrivial E] (hp : 1 <
         A.sectionChartData.chartValueL μ p k i w :=
   not_exists_continuousLinearMap_top_of_hasExtensionByZero hp hkl hasExtensionByZero
 
-/-- **`W^{k,p}(V)` is not contained in `W^{l,∞}(V)` in the critical case.** On a nonempty compact
-manifold without boundary of dimension `n ≥ 1`, given by a finite bundle atlas of a Hausdorff smooth
-manifold, for a smooth bundle with nonzero model fibre, `1 < p` and `(k - l) p = n`, some element
-of `W^{k,p}(V)` has the chart data of no element of `W^{l,∞}(V)`. -/
+/-- *$`W^{k,p}(V)` is not contained in $`W^{l,\infty}(V)` in the critical case.* On a nonempty
+compact manifold without boundary of dimension $`n \ge 1`, given by a finite bundle atlas of a
+Hausdorff smooth manifold, for a smooth bundle with nonzero model fibre, $`1 < p` and
+$`(k - l) p = n`, some element of $`W^{k,p}(V)` has the chart data of no element of
+$`W^{l,\infty}(V)`. -/
 theorem not_forall_exists_chartValueL_top_ae_eq_of_one_lt [Nonempty M] [Nontrivial E] (hp : 1 < p)
     {k l : ℕ} (hkl : ((k : ℝ) - l) * p.toReal = finrank ℝ E) :
     ¬ ∀ w : SobolevSection A μ p k, ∃ v : SobolevSection A μ ∞ l, ∀ i,

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent trivializations of product manifolds
@@ -16,14 +19,15 @@ and the trivialization itself act componentwise.
 
 ## Main results
 
-* `TauCeti.Manifold.tangentCoordChange_prod`: the tangent coordinate change of a product is the
-  product of the tangent coordinate changes of the factors.
-* `TauCeti.Manifold.tangentSpaceProdEquiv_symmL_trivializationAt`: the inverse tangent-bundle
-  trivialization of a product is the product of those of the factors, and
-  `TauCeti.Manifold.symmL_trivializationAt_prod_model_space` shows that on `M × G` with `G` a
-  model space with corners it depends on neither `G`-coordinate. (That the inverse of an extended
-  product chart differentiates componentwise is `TauCeti.mfderivWithin_extChartAt_symm_prod_apply`.)
-* `TauCeti.Manifold.continuousLinearMapAt_trivializationAt_prod`: the forward tangent
+* {forward}`TauCeti.Manifold.tangentCoordChange_prod`: the tangent coordinate change of a product is
+  the product of the tangent coordinate changes of the factors.
+* {forward}`TauCeti.Manifold.tangentSpaceProdEquiv_symmL_trivializationAt`: the inverse
+  tangent-bundle trivialization of a product is the product of those of the factors, and
+  {forward}`TauCeti.Manifold.symmL_trivializationAt_prod_model_space` shows that on $`M \times G`
+  with $`G` a model space with corners it depends on neither $`G`-coordinate. (That the inverse of
+  an extended product chart differentiates componentwise is
+  {name (scope := "TauCeti.Geometry.Manifold.MFDeriv.Prod")}`TauCeti.mfderivWithin_extChartAt_symm_prod_apply`.)
+* {forward}`TauCeti.Manifold.continuousLinearMapAt_trivializationAt_prod`: the forward tangent
   trivialization also acts factor by factor.
 
 ## References
@@ -77,9 +81,9 @@ theorem tangentCoordChange_prod [IsManifold I 1 M] [IsManifold J 1 N] {p q z : M
   exact h.fderivWithin ((I.uniqueDiffOn.prod J.uniqueDiffOn) _
     ⟨mem_range_self _, mem_range_self _⟩)
 
-/-- Over the domain of the chart at `p`, the inverse of the canonical tangent-bundle
-trivialization of a product manifold at `p` is the product of the inverse trivializations of the
-factors. -/
+/-- Over the domain of the chart at {lean}`p`, the inverse of the canonical tangent-bundle
+trivialization of a product manifold at {lean}`p` is the product of the inverse trivializations of
+the factors. -/
 theorem tangentSpaceProdEquiv_symmL_trivializationAt [IsManifold I 1 M] [IsManifold J 1 N]
     {p q : M × N} (hq : q ∈ (chartAt (ModelProd H G) p).source) (v : E × F) :
     tangentSpaceProdEquiv q
@@ -95,7 +99,8 @@ theorem tangentSpaceProdEquiv_symmL_trivializationAt [IsManifold I 1 M] [IsManif
     ⟨by simpa [extChartAt_source] using hq, by simp⟩
   exact congrArg (fun L : E × F →L[𝕜] E × F ↦ L v) h
 
-/-- On the product chart at `p`, the coordinates of a tangent vector are the factor coordinates. -/
+/-- On the product chart at {lean}`p`, the coordinates of a tangent vector are the factor
+coordinates. -/
 theorem continuousLinearMapAt_trivializationAt_prod [IsManifold I 1 M] [IsManifold J 1 N]
     {p q : M × N}
     (hq : q ∈ (chartAt (ModelProd H G) p).source) (v : TangentSpace (I.prod J) q) :
@@ -114,9 +119,9 @@ theorem continuousLinearMapAt_trivializationAt_prod [IsManifold I 1 M] [IsManifo
   · rw [congrArg Prod.fst h, Trivialization.continuousLinearMapAt_symmL _ hq₁]
   · rw [congrArg Prod.snd h, Trivialization.continuousLinearMapAt_symmL _ hq₂]
 
-/-- On a product `M × G` with a model space with corners `G`, the inverse tangent trivialization
-depends only on the first coordinates of the chart centre and evaluation point. Both sides vanish
-when the evaluation point lies outside the chart source. -/
+/-- On a product $`M \times G` with a model space with corners {lean}`G`, the inverse tangent
+trivialization depends only on the first coordinates of the chart centre and evaluation point. Both
+sides vanish when the evaluation point lies outside the chart source. -/
 theorem symmL_trivializationAt_prod_model_space [IsManifold I 1 M] {p q : M × G}
     (s s' : G) (v : E × F) :
     (trivializationAt (E × F) (TangentSpace (I.prod J)) p).symmL 𝕜 q v =

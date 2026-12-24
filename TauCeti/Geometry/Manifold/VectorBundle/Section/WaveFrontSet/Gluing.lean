@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Gluing
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal smoothness of glued functionals
 
-Let the open sets `U i` cover a manifold `M`, and let `TauCeti.BundleTest.glue` glue real
-functionals `T i` on bundle tests that agree on the tests supported in every overlap. Microlocal
-smoothness is local: at a point `x ∈ U i`, the glued functional is microlocally smooth at a
-covector exactly when `T i` is (`TauCeti.BundleTest.isMicrolocallySmoothAt_glue_iff`). Near `x`
-both agree after multiplication by a smooth cutoff at `x` supported in `U i`
-(`TauCeti.BundleTest.smulLeftDualCLM_glue`), and such a multiplication does not change microlocal
-smoothness at `x` (`TauCeti.BundleTest.isMicrolocallySmoothAt_smulLeftDualCLM_iff`).
+Let the open sets $`U(i)` cover a manifold $`M`, and let {name}`TauCeti.BundleTest.glue` glue real
+functionals $`T(i)` on bundle tests that agree on the tests supported in every overlap. Microlocal
+smoothness is local: at a point $`x \in U i`, the glued functional is microlocally smooth at a
+covector exactly when $`T(i)` is ({forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_glue_iff`).
+Near $`x` both agree after multiplication by a smooth cutoff at $`x` supported in $`U(i)`
+({name}`TauCeti.BundleTest.smulLeftDualCLM_glue`), and such a multiplication does not change
+microlocal smoothness at $`x`
+({name}`TauCeti.BundleTest.isMicrolocallySmoothAt_smulLeftDualCLM_iff`).
 -/
 
 public section
@@ -37,8 +41,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   [ContMDiffVectorBundle ∞ F V I] [IsManifold I ∞ M]
   {ι : Type*} {U : ι → Opens M} {T : ι → BundleTest I F V →L_c[ℝ] ℝ}
 
-/-- **Microlocal smoothness of a glued functional is local.** At a point `x ∈ U i`, the functional
-glued from the `T j` is microlocally smooth at a covector `ξ` exactly when `T i` is. -/
+/-- *Microlocal smoothness of a glued functional is local.* At a point {lean}`x ∈ U i`, the
+functional glued from the $`T(j)` is microlocally smooth at a covector {lean}`ξ` exactly when
+{lean}`T i` is. -/
 theorem isMicrolocallySmoothAt_glue_iff (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s)
     {i : ι} {x : M} (hx : x ∈ U i) {ξ : TangentSpace I x →L[ℝ] ℝ} :

@@ -9,48 +9,53 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Transport
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of the Cauchy–Riemann index to line bundles
 
-Let `M` be a complex curve without boundary with a finite bundle atlas `A` of a complex vector
-bundle `V` (so `M` is compact). This file reduces the index of a smooth real Cauchy–Riemann
-operator on `V` to that of an operator on a line bundle, as in the reduction to line bundles in
+Let $`M` be a complex curve without boundary with a finite bundle atlas $`A` of a complex vector
+bundle $`V` (so $`M` is compact). This file reduces the index of a smooth real Cauchy–Riemann
+operator on $`V` to that of an operator on a line bundle, as in the reduction to line bundles in
 the proof of the Riemann–Roch theorem for real Cauchy–Riemann operators (McDuff–Salamon,
 Theorem C.1.10 (ii), p. 583):
 
-* if `V` is isomorphic to a direct sum `V₁ ×ᵇ V₂`, then the realization `W^{1,p} → Lᵖ` of a smooth
-  real Cauchy–Riemann operator on `V` has the sum of the indices of the realizations of any smooth
-  real Cauchy–Riemann operators on `V₁` and `V₂`
-  (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_add_of_bundleEquiv`);
-* on the trivial bundle with fibre `ℂᵐ`, the index is `m` times the index of `∂bar` on functions
-  (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_trivial_pi`);
-* hence if `V ≅ ℂᵐ ⊕ L`, the index on `V` is the index of any smooth real Cauchy–Riemann operator
-  on `L` plus `m` times the index of `∂bar` on functions
-  (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_mul_add_of_bundleEquiv_trivialProd`).
+* if $`V` is isomorphic to a direct sum $`V_1 \times^{b} V_2`, then the realization
+  $`W^{1,p} \to L^p` of a smooth real Cauchy–Riemann operator on $`V` has the sum of the indices of
+  the realizations of any smooth real Cauchy–Riemann operators on $`V_1` and $`V_2`
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_add_of_bundleEquiv`);
+* on the trivial bundle with fibre $`\mathbb{C}^m`, the index is $`m` times the index of
+  $`\bar\partial` on functions
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_trivial_pi`);
+* hence if $`V \cong \mathbb{C}^m \oplus L`, the index on $`V` is the index of any smooth real
+  Cauchy–Riemann operator on $`L` plus $`m` times the index of $`\bar\partial` on functions
+  ({forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_mul_add_of_bundleEquiv_trivialProd`).
 
 The proofs combine invariance of the index under the choice of operator
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`), under bundle isomorphisms
-(`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport`) and additivity under direct
-sums (`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_prod`). All Sobolev spaces are built on
-the charts of `A` (`TauCeti.FiniteBundleAtlas.ofBaseSet`), which for the trivial bundle needs no
-condition on the chart domains (`TauCeti.FiniteBundleAtlas.closure_dom_subset_baseSet_trivial`).
+({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq`), under bundle isomorphisms
+({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_sectionTransport`) and additivity under
+direct sums ({name}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_prod`). All Sobolev spaces
+are built on the charts of $`A` ({name}`TauCeti.FiniteBundleAtlas.ofBaseSet`), which for the trivial
+bundle needs no condition on the chart domains
+({name}`TauCeti.FiniteBundleAtlas.closure_dom_subset_baseSet_trivial`).
 
-With a splitting `V ≅ ℂⁿ⁻¹ ⊕ L`, this reduces the Riemann–Roch index formula on `V` to the line
-bundle `L` and to `∂bar` on functions.
+With a splitting $`V \cong \mathbb{C}^{n-1} \oplus L`, this reduces the Riemann–Roch index formula
+on $`V` to the line bundle $`L` and to $`\bar\partial` on functions.
 
 ## Main results
 
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_add_of_bundleEquiv`: the index on a
-  bundle isomorphic to a direct sum is the sum of the indices on the summands.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_trivial_pi`: the index on the trivial bundle
-  with fibre `ℂᵐ` is `m` times the index of `∂bar` on functions.
-* `TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_mul_add_of_bundleEquiv_trivialProd`: the
-  index on a bundle isomorphic to `ℂᵐ ⊕ L`.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_add_of_bundleEquiv`: the index on
+  a bundle isomorphic to a direct sum is the sum of the indices on the summands.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_trivial_pi`: the index on the trivial
+  bundle with fibre $`\mathbb{C}^m` is $`m` times the index of $`\bar\partial` on functions.
+* {forward}`TauCeti.IsRealCauchyRiemannOperator.index_sobolevL_eq_mul_add_of_bundleEquiv_trivialProd`:
+  the index on a bundle isomorphic to $`\mathbb{C}^m \oplus L`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10 (ii), p. 583, and its proof.
 -/
 
@@ -100,11 +105,12 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] [ContMDiffVectorBundle �
 
 namespace IsRealCauchyRiemannOperator
 
-/-- **The index on a bundle isomorphic to a direct sum** (used in the proof of McDuff–Salamon,
-Theorem C.1.10 (ii), p. 583). Let `Φ : V ≃ V₁ ×ᵇ V₂` be a smooth isomorphism of complex vector
-bundles over a closed surface. Then for `1 < p < ∞` the realization `W^{1,p} → Lᵖ` of a smooth real
-Cauchy–Riemann operator on `V` has the sum of the indices of the realizations of any smooth real
-Cauchy–Riemann operators on `V₁` and `V₂`, all on the charts of the same atlas `A`. -/
+/-- *The index on a bundle isomorphic to a direct sum* (used in the proof of McDuff–Salamon, Theorem
+C.1.10 (ii), p. 583). Let $`\Phi : V \simeq V_1 \times^{b} V_2` be a smooth isomorphism of complex
+vector bundles over a closed surface. Then for $`1 < p < \infty` the realization $`W^{1,p} \to L^p`
+of a smooth real Cauchy–Riemann operator on {lean}`V` has the sum of the indices of the realizations
+of any smooth real Cauchy–Riemann operators on {lean}`V₁` and {lean}`V₂`, all on the charts of the
+same atlas {lean}`A`. -/
 theorem index_sobolevL_eq_add_of_bundleEquiv (A : FiniteBundleAtlas ℂ M F V)
     (h₁ : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₁ V₁ (A.center i)).baseSet)
     (h₂ : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet)
@@ -138,9 +144,10 @@ theorem index_sobolevL_eq_add_of_bundleEquiv (A : FiniteBundleAtlas ℂ M F V)
 
 section Trivial
 
-/-- **The index on the trivial bundle of rank `m + 1`.** On a closed surface, the realization of
-a smooth real Cauchy–Riemann operator on the trivial bundle with fibre `ℂᵐ⁺¹` has the index of
-`∂bar` on complex functions plus the index of `∂bar` on functions with values in `ℂᵐ`. -/
+/-- *The index on the trivial bundle of rank $`m + 1`.* On a closed surface, the realization of a
+smooth real Cauchy–Riemann operator on the trivial bundle with fibre $`\mathbb{C}^{m+1}` has the
+index of $`\bar\partial` on complex functions plus the index of $`\bar\partial` on functions with
+values in $`\mathbb{C}^m`. -/
 private theorem index_sobolevL_trivial_succ {m : ℕ}
     (B : FiniteBundleAtlas ℂ M (Fin (m + 1) → ℂ) (Trivial M (Fin (m + 1) → ℂ)))
     {D : (Π x : M, Trivial M (Fin (m + 1) → ℂ) x) →
@@ -170,11 +177,11 @@ private theorem index_sobolevL_trivial_succ {m : ℕ}
     ((ofComplexManifold ℂ M).contMDiffCovariantDerivativeOn_dbarFunction le_rfl) hp hp_top
   exact this
 
-/-- **The index on a trivial bundle** (used in the proof of McDuff–Salamon, Theorem C.1.10 (ii),
-p. 583). On a closed surface, the realization `W^{1,p} → Lᵖ`, `1 < p < ∞`, of a smooth real
-Cauchy–Riemann operator on the trivial bundle with fibre `ℂᵐ` has `m` times the index of the
-realization of `∂bar` on complex functions, on the charts of the same atlas (`hB` defaults to
-`TauCeti.FiniteBundleAtlas.closure_dom_subset_baseSet_trivial`). -/
+/-- *The index on a trivial bundle* (used in the proof of McDuff–Salamon, Theorem C.1.10 (ii), p.
+583). On a closed surface, the realization $`W^{1,p} \to L^p`, $`1 < p < \infty`, of a smooth real
+Cauchy–Riemann operator on the trivial bundle with fibre $`\mathbb{C}^m` has {lean}`m` times the
+index of the realization of $`\bar\partial` on complex functions, on the charts of the same atlas
+({lean}`hB` defaults to {name}`TauCeti.FiniteBundleAtlas.closure_dom_subset_baseSet_trivial`). -/
 theorem index_sobolevL_trivial_pi (m : ℕ)
     (B : FiniteBundleAtlas ℂ M (Fin m → ℂ) (Trivial M (Fin m → ℂ)))
     {D : (Π x : M, Trivial M (Fin m → ℂ) x) →
@@ -202,12 +209,13 @@ theorem index_sobolevL_trivial_pi (m : ℕ)
 
 end Trivial
 
-/-- **Reduction of the index to a line bundle** (the reduction in the proof of McDuff–Salamon,
-Theorem C.1.10 (ii), p. 583). Let `Φ : V ≃ ℂᵐ ⊕ L` be a smooth isomorphism of complex vector bundles
-over a closed surface. Then for `1 < p < ∞` the realization `W^{1,p} → Lᵖ` of a smooth real
-Cauchy–Riemann operator on `V` has the index of the realization of any smooth real Cauchy–Riemann
-operator on `L` plus `m` times the index of the realization of `∂bar` on complex functions, all on
-the charts of the same atlas `A`. -/
+/-- *Reduction of the index to a line bundle* (the reduction in the proof of McDuff–Salamon, Theorem
+C.1.10 (ii), p. 583). Let $`\Phi : V \simeq \mathbb{C}^m \oplus L` be a smooth isomorphism of
+complex vector bundles over a closed surface. Then for $`1 < p < \infty` the realization
+$`W^{1,p} \to L^p` of a smooth real Cauchy–Riemann operator on {lean}`V` has the index of the
+realization of any smooth real Cauchy–Riemann operator on $`L` plus {lean}`m` times the index of the
+realization of $`\bar\partial` on complex functions, all on the charts of the same atlas {lean}`A`.
+-/
 theorem index_sobolevL_eq_mul_add_of_bundleEquiv_trivialProd {m : ℕ}
     (A : FiniteBundleAtlas ℂ M F V)
     (h₂ : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet)

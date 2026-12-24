@@ -10,64 +10,73 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LowerExponent
 import TauCeti.Analysis.Normed.Operator.Compact.Ehrling
 import TauCeti.Analysis.Normed.Operator.Compact.Pi
 import TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Rellich–Kondrachov theorem for the spaces `H^{s,p}` of a square chart partition
+# The Rellich–Kondrachov theorem for the spaces $`H^{s,p}` of a square chart partition
 
-Let `A` be a square chart partition of a smooth real vector bundle `V → M`
-(`TauCeti.SquareChartPartition`), which exists on every compact boundaryless manifold
-(`TauCeti.exists_squareChartPartition`), with its Bessel-potential spaces `H^{s,p}` of real
-functionals on the bundle tests of `V` (`TauCeti.SquareChartPartition.besselPotentialSpace`). Let
-`n` be the dimension of the model space `E`.
+Let $`A` be a square chart partition of a smooth real vector bundle $`V \to M`
+({name}`TauCeti.SquareChartPartition`), which exists on every compact boundaryless manifold
+({name}`TauCeti.exists_squareChartPartition`), with its Bessel-potential spaces $`H^{s,p}` of real
+functionals on the bundle tests of $`V` ({name}`TauCeti.SquareChartPartition.besselPotentialSpace`).
+Let $`n` be the dimension of the model space $`E`.
 
 This file proves compactness statements for the inclusions between these spaces.
 
-* **Rellich.** For `1 < p < ∞` and real orders `r < s`, the inclusion `H^{s,p} ⊆ H^{r,p}` is
-  compact (`TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion`).
-* **Ehrling's inequality.** For `1 < p < ∞`, `t ≤ r < s` and every `ε > 0` there is `C` with
-  `‖u‖_{H^{r,p}} ≤ ε ‖u‖_{H^{s,p}} + C ‖u‖_{H^{t,p}}` for all `u ∈ H^{s,p}`
-  (`TauCeti.SquareChartPartition.exists_norm_besselPotentialInclusion_le_mul_norm_add_mul_norm`).
-* **Rellich–Kondrachov.** Let `1 < p`, `δ > 0` with `1 / q = 1 / p - δ / n`, and `r < s`. Then
-  the Sobolev embedding `H^{s + δ, p} ⊆ H^{s, q}`
-  (`TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding`) followed by the inclusion
-  `H^{s, q} ⊆ H^{r, q}` is compact
-  (`isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEmbedding`).
-  In other words, for `p ≤ q` the inclusion of `H^{s + δ, p}` into `H^{r, q}` is compact as soon
-  as the loss of order `s + δ - r` exceeds `n (1 / p - 1 / q)`.
-* **Lower exponents.** For `1 < q ≤ p < ∞` and `r < s`, the inclusion `H^{s,p} ⊆ H^{s,q}`
-  (`TauCeti.SquareChartPartition.besselPotentialExponentInclusion`) followed by the inclusion
-  `H^{s,q} ⊆ H^{r,q}` is compact
-  (`isCompactOperator_besselPotentialInclusion_comp_besselPotentialExponentInclusion`). So for
-  `q ≤ p` every loss of order `s - r > 0` gives a compact inclusion of `H^{s,p}` into `H^{r,q}`.
+* *Rellich.* For $`1 < p < \infty` and real orders $`r < s`, the inclusion
+  $`H^{s,p} \subseteq H^{r,p}` is compact
+  ({forward}`TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion`).
+* *Ehrling's inequality.* For $`1 < p < \infty`, $`t \le r < s` and every $`\varepsilon > 0` there
+  is $`C` with $`\|u\|_{H^{r,p}} \le \varepsilon \|u\|_{H^{s,p}} + C \|u\|_{H^{t,p}}` for all
+  $`u \in H^{s,p}`
+  ({forward}`TauCeti.SquareChartPartition.exists_norm_besselPotentialInclusion_le_mul_norm_add_mul_norm`).
+* *Rellich–Kondrachov.* Let $`1 < p`, $`\delta > 0` with $`1 / q = 1 / p - \delta / n`, and
+  $`r < s`. Then the Sobolev embedding $`H^{s + \delta, p} \subseteq H^{s, q}`
+  ({name}`TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding`) followed by the inclusion
+  $`H^{s, q} \subseteq H^{r, q}` is compact
+  ({forward (full := TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEmbedding)}`isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEmbedding`).
+  In other words, for $`p \le q` the inclusion of $`H^{s + \delta, p}` into $`H^{r, q}` is compact
+  as soon as the loss of order $`s + \delta - r` exceeds $`n(1 / p - 1 / q)`.
+* *Lower exponents.* For $`1 < q \le p < \infty` and $`r < s`, the inclusion
+  $`H^{s,p} \subseteq H^{s,q}`
+  ({name}`TauCeti.SquareChartPartition.besselPotentialExponentInclusion`) followed by the inclusion
+  $`H^{s,q} \subseteq H^{r,q}` is compact
+  ({forward (full := TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion_comp_besselPotentialExponentInclusion)}`isCompactOperator_besselPotentialInclusion_comp_besselPotentialExponentInclusion`).
+  So for $`q \le p` every loss of order $`s - r > 0` gives a compact inclusion of $`H^{s,p}` into
+  $`H^{r,q}`.
 
-An element of `H^{s,p}` is the tuple of the localizations `χᵢ Tᵢⱼ` of a functional `T`, and the
-localization in the `i`-th chart is supported in the compact set `A.chartSupport i`. A Schwartz
-function `φ` equal to `1` on all of these finitely many compact sets therefore fixes every
-component (`TauCeti.SquareChartPartition.smulLeftCLMOfOneLt_apply_of_eqOn_one`), so in each
-component the inclusion is the operator `u ↦ φ u` from `H^{s,p}(E, ℂ)` to `H^{r,p}(E, ℂ)`,
-which is compact by the Euclidean Rellich theorem for a common compact support
-(`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLMOfOneLt`). A map into the finite
-product of copies of `H^{r,p}(E, ℂ)` with compact components is compact, and so is its
-corestriction to the closed subspace `H^{r,p}`. The Rellich–Kondrachov theorem follows by applying
-this at the exponent `q`, after the Sobolev embedding, and the compactness for lower exponents by
-applying it at the exponent `q`, after the inclusion `H^{s,p} ⊆ H^{s,q}`.
+An element of $`H^{s,p}` is the tuple of the localizations $`\chi_i T_{ij}` of a functional $`T`,
+and the localization in the $`i`-th chart is supported in the compact set
+{name}`TauCeti.SquareChartPartition.chartSupport` of $`A` at $`i`. A Schwartz function $`\varphi`
+equal to $`1` on all of these finitely many compact sets therefore fixes every component
+({forward}`TauCeti.SquareChartPartition.smulLeftCLMOfOneLt_apply_of_eqOn_one`), so in each component
+the inclusion is the operator $`u \mapsto \varphi u` from $`H^{s,p}(E, \mathbb{C})` to
+$`H^{r,p}(E, \mathbb{C})`, which is compact by the Euclidean Rellich theorem for a common compact
+support ({name}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLMOfOneLt`). A map
+into the finite product of copies of $`H^{r,p}(E, \mathbb{C})` with compact components is compact,
+and so is its corestriction to the closed subspace $`H^{r,p}`. The Rellich–Kondrachov theorem
+follows by applying this at the exponent $`q`, after the Sobolev embedding, and the compactness for
+lower exponents by applying it at the exponent $`q`, after the inclusion
+$`H^{s,p} \subseteq H^{s,q}`.
 
 ## Main results
 
-* `TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion`: the Rellich theorem
-  `H^{s,p} ⊆ H^{r,p}` for `1 < p < ∞` and `r < s`.
-* `TauCeti.SquareChartPartition.exists_norm_besselPotentialInclusion_le_mul_norm_add_mul_norm`:
+* {forward}`TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion`: the Rellich
+  theorem $`H^{s,p} \subseteq H^{r,p}` for $`1 < p < \infty` and $`r < s`.
+* {forward}`TauCeti.SquareChartPartition.exists_norm_besselPotentialInclusion_le_mul_norm_add_mul_norm`:
   Ehrling's inequality.
-* `isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEmbedding`: the
-  Rellich–Kondrachov theorem `H^{s + δ, p} ⊆ H^{r, q}` for `1 < p` and `r < s`.
-* `isCompactOperator_besselPotentialInclusion_comp_besselPotentialExponentInclusion`: the compact
-  inclusion `H^{s,p} ⊆ H^{r,q}` for `1 < q ≤ p < ∞` and `r < s`.
+* {forward (full := TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEmbedding)}`isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEmbedding`:
+  the Rellich–Kondrachov theorem $`H^{s + \delta, p} \subseteq H^{r, q}` for $`1 < p` and $`r < s`.
+* {forward (full := TauCeti.SquareChartPartition.isCompactOperator_besselPotentialInclusion_comp_besselPotentialExponentInclusion)}`isCompactOperator_besselPotentialInclusion_comp_besselPotentialExponentInclusion`:
+  the compact inclusion $`H^{s,p} \subseteq H^{r,q}` for $`1 < q \le p < \infty` and $`r < s`.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press, 2003,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press, 2003,
   Theorem 6.3 (the Rellich–Kondrachov theorem).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
 -/
 
@@ -94,10 +103,10 @@ variable {ι : Type*} [Fintype ι]
 
 variable (A : SquareChartPartition ι I F V)
 
-/-- **Localizations are fixed by cutoffs equal to one on the chart supports.** For `1 < p < ∞`, if
-a Schwartz function `φ` equals `1` on the compact set `A.chartSupport i`, then multiplication by
-`φ` fixes every component, in the `i`-th chart, of an element of the Bessel-potential space
-`H^{s,p}` of `A`. -/
+/-- *Localizations are fixed by cutoffs equal to one on the chart supports.* For $`1 < p < \infty`,
+if a Schwartz function {lean}`φ` equals $`1` on the compact set {lean}`A.chartSupport i`, then
+multiplication by {lean}`φ` fixes every component, in the {lean}`i`-th chart, of an element of the
+Bessel-potential space $`H^{s,p}` of {lean}`A`. -/
 theorem smulLeftCLMOfOneLt_apply_of_eqOn_one {s : ℝ} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {φ : 𝓢(E, ℂ)} {i : ι}
     (hφ : EqOn φ 1 (A.chartSupport i)) (u : A.besselPotentialSpace s p)
@@ -108,8 +117,8 @@ theorem smulLeftCLMOfOneLt_apply_of_eqOn_one {s : ℝ} {p : ℝ≥0∞}
       ← A.localization_besselPotentialToDistribution u (i, j)]
     exact A.smulLeftCLM_localization_of_eqOn_one φ.hasTemperateGrowth hφ j _
 
-/-- **The Rellich theorem.** For `1 < p < ∞` and real orders `r < s`, the inclusion
-`H^{s,p} ⊆ H^{r,p}` of the Bessel-potential spaces of a square chart partition is a compact
+/-- *The Rellich theorem.* For $`1 < p < \infty` and real orders $`r < s`, the inclusion
+$`H^{s,p} \subseteq H^{r,p}` of the Bessel-potential spaces of a square chart partition is a compact
 operator. -/
 theorem isCompactOperator_besselPotentialInclusion {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {r s : ℝ} (h : r < s) :
@@ -137,9 +146,9 @@ theorem isCompactOperator_besselPotentialInclusion {p : ℝ≥0∞} [Fact (1 ≤
   convert hcod using 1
   exact funext fun u ↦ Subtype.ext (heq u).symm
 
-/-- **Ehrling's inequality.** For `1 < p < ∞`, real orders `t ≤ r < s` and `ε > 0` there is
-`C ≥ 0` with `‖u‖_{H^{r,p}} ≤ ε ‖u‖_{H^{s,p}} + C ‖u‖_{H^{t,p}}` for every `u` in the
-Bessel-potential space `H^{s,p}` of a square chart partition. -/
+/-- *Ehrling's inequality.* For $`1 < p < \infty`, real orders $`t \le r < s` and $`\varepsilon > 0`
+there is $`C \ge 0` with $`\|u\|_{H^{r,p}} \le \varepsilon \|u\|_{H^{s,p}} + C \|u\|_{H^{t,p}}` for
+every $`u` in the Bessel-potential space $`H^{s,p}` of a square chart partition. -/
 theorem exists_norm_besselPotentialInclusion_le_mul_norm_add_mul_norm {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {r s t : ℝ} (htr : t ≤ r) (hrs : r < s) {ε : ℝ}
     (hε : 0 < ε) :
@@ -152,10 +161,10 @@ theorem exists_norm_besselPotentialInclusion_le_mul_norm_add_mul_norm {p : ℝ�
       (A.besselPotentialInclusion_injective htr) hε
   exact ⟨C, hC, fun u ↦ by simpa using hCu u⟩
 
-/-- **The Rellich–Kondrachov theorem.** Let `1 < p`, `δ > 0` with `1 / q = 1 / p - δ / n`, where
-`n` is the dimension of `E`, and let `r < s`. Then the Sobolev embedding `H^{s + δ, p} ⊆ H^{s, q}`
-of the Bessel-potential spaces of a square chart partition, followed by the inclusion
-`H^{s, q} ⊆ H^{r, q}`, is a compact operator. -/
+/-- *The Rellich–Kondrachov theorem.* Let $`1 < p`, $`\delta > 0` with
+$`1 / q = 1 / p - \delta / n`, where $`n` is the dimension of {lean}`E`, and let $`r < s`. Then the
+Sobolev embedding $`H^{s + \delta, p} \subseteq H^{s, q}` of the Bessel-potential spaces of a square
+chart partition, followed by the inclusion $`H^{s, q} \subseteq H^{r, q}`, is a compact operator. -/
 theorem isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEmbedding
     {δ r s : ℝ} {p q : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] [Fact (1 ≤ (q : ℝ≥0∞))] (hδ : 0 < δ)
     (hp : 1 < p) (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) (h : r < s) :
@@ -170,9 +179,9 @@ theorem isCompactOperator_besselPotentialInclusion_comp_besselPotentialSobolevEm
     exact_mod_cast hp'.trans_le this
   exact (A.isCompactOperator_besselPotentialInclusion hq ENNReal.coe_ne_top h).comp_clm _
 
-/-- **Compactness for lower exponents.** For `1 < q ≤ p < ∞` and real orders `r < s`, the
-inclusion `H^{s,p} ⊆ H^{s,q}` of the Bessel-potential spaces of a square chart partition, followed
-by the inclusion `H^{s,q} ⊆ H^{r,q}`, is a compact operator. -/
+/-- *Compactness for lower exponents.* For $`1 < q \le p < \infty` and real orders $`r < s`, the
+inclusion $`H^{s,p} \subseteq H^{s,q}` of the Bessel-potential spaces of a square chart partition,
+followed by the inclusion $`H^{s,q} \subseteq H^{r,q}`, is a compact operator. -/
 theorem isCompactOperator_besselPotentialInclusion_comp_besselPotentialExponentInclusion
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hqp : q ≤ p) {r s : ℝ} (h : r < s) :

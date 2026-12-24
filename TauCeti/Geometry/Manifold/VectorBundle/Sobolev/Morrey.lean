@@ -17,124 +17,143 @@ import TauCeti.Analysis.Sobolev.Local.SobolevEmbedding
 import TauCeti.Analysis.Sobolev.W1p.PreciseRepresentative
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morrey's embedding for Sobolev sections
 
-Let `M` be a `C¹` manifold without boundary modelled on a finite-dimensional real inner product
-space `E` of dimension `n`, let `V → M` be a real vector bundle with finite-dimensional model fibre
-`F`, let `A` be a finite bundle atlas and let `μ` be an additive Haar measure on `E`. This file
-proves Morrey's embedding for the Sobolev spaces `W^{k,p}(V)` of `TauCeti.SobolevSection A μ p k`.
+Let $`M` be a $`C^1` manifold without boundary modelled on a finite-dimensional real inner product
+space $`E` of dimension $`n`, let $`V \to M` be a real vector bundle with finite-dimensional model
+fibre $`F`, let $`A` be a finite bundle atlas and let $`\mu` be an additive Haar measure on $`E`.
+This file proves Morrey's embedding for the Sobolev spaces $`W^{k,p}(V)` of
+{name}`TauCeti.SobolevSection` applied to $`A`, μ, $`p` and $`k`.
 
-A continuous representative of an element `w` of `W^{k,p}(V)` is a continuous section `s` of `V`
-whose coordinates in every chart `i` of `A` agree almost everywhere on `A.image i` with the chart
-data of `w`. There is at most one, and `TauCeti.SobolevSection.toSection w` is it whenever it
-exists. The proposition `TauCeti.SobolevSection.HasContinuousRepresentatives A μ p k` says that
-every element of `W^{k,p}(V)` has one; under it `toSection` is linear and injective, and it is
+A continuous representative of an element $`w` of $`W^{k,p}(V)` is a continuous section $`s` of $`V`
+whose coordinates in every chart $`i` of $`A` agree almost everywhere on
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i` with the chart data of $`w`. There is at
+most one, and {forward}`TauCeti.SobolevSection.toSection` of $`w` is it whenever it exists. The
+proposition {forward}`TauCeti.SobolevSection.HasContinuousRepresentatives` applied to $`A`, μ, $`p`
+and $`k` says that every element of $`W^{k,p}(V)` has one; under it
+{forward (full := TauCeti.SobolevSection.toSection)}`toSection` is linear and injective, and it is
 continuous: its chart expressions are bounded on compact subsets of the chart images by a multiple
-of the Sobolev norm (`TauCeti.SobolevSection.exists_norm_coord_toSection_le`), point evaluation is
-a continuous linear map (`TauCeti.SobolevSection.evalL`), and so is
-`TauCeti.SobolevSection.toSectionL`. The representative does not change when the order or the
-exponent is lowered, nor along any map between Sobolev spaces keeping the chart data, such as a
+of the Sobolev norm ({forward}`TauCeti.SobolevSection.exists_norm_coord_toSection_le`), point
+evaluation is a continuous linear map ({forward}`TauCeti.SobolevSection.evalL`), and so is
+{forward}`TauCeti.SobolevSection.toSectionL`. The representative does not change when the order or
+the exponent is lowered, nor along any map between Sobolev spaces keeping the chart data, such as a
 Sobolev embedding; continuous representatives transfer back along such maps
-(`TauCeti.SobolevSection.HasContinuousRepresentatives.of_chartValueL_ae_eq`). Hölder bounds
-`C ‖w‖` on the chart expressions over a compact subset `K` of a chart image give a continuous
-linear map into the Hölder space `C^{0,α}(K; F)` (`TauCeti.SobolevSection.coordHolderL`). Continuous
-representatives exist in two regimes treated here; every order in every dimension, for `k p > n`
-and `1 < p`, is `TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt_mul`.
+({forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_chartValueL_ae_eq`). Hölder bounds
+$`C \|w\|` on the chart expressions over a compact subset $`K` of a chart image give a continuous
+linear map into the Hölder space $`C^{0,\alpha}(K; F)`
+({forward}`TauCeti.SobolevSection.coordHolderL`). Continuous representatives exist in two regimes
+treated here; every order in every dimension, for $`k p > n` and $`1 < p`, is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HolderEmbedding")}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt_mul`.
 
-* **Order one in every dimension.** For `n < p ≤ ∞` every element of `W^{1,p}(V)` has a continuous
-  representative (`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`), with
-  exponent `α = 1 - n / p`. On every compact subset `K` of a chart image the chart expression of
-  the continuous representative is `α`-Hölder with constant `C ‖w‖`, where `C` depends on `K` but
-  not on `w`. Restriction to `K` is therefore a continuous linear map
-  `TauCeti.SobolevSection.morreyEmbedding` from `W^{1,p}(V)` to the Banach space `C^{0,α}(K; F)`
-  of `TauCeti.HolderSpace`. At `p = ∞` the exponent is `1` and the chart expressions are
-  Lipschitz. The embedding is compact into every `C^{0,β}(K; F)` with `β < α`
-  (`TauCeti.SobolevSection.isCompactOperator_inclusionL_comp_morreyEmbedding`), by the
-  Arzelà–Ascoli compactness of the Hölder inclusion `C^{0,α} → C^{0,β}`.
-* **Every order over surfaces.** For `E = ℂ`, Lebesgue measure, `1 ≤ p ≤ ∞` and `2 < k p`, every
-  element of `W^{k,p}(V)` has a continuous representative
-  (`TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`), and for `p > 2` its chart
-  expressions are `(1 - 2 / p)`-Hölder on compact subsets of the chart images
-  (`TauCeti.SobolevSection.exists_holderOnWith_coord_toSection`). For `k ≥ 2` this covers
-  exponents `p ≤ 2`, where `W^{1,p}` functions need not be continuous.
+* *Order one in every dimension.* For $`n < p \le \infty` every element of $`W^{1,p}(V)` has a
+  continuous representative
+  ({forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`), with exponent
+  $`\alpha = 1 - n / p`. On every compact subset $`K` of a chart image the chart expression of the
+  continuous representative is $`\alpha`-Hölder with constant $`C \|w\|`, where $`C` depends on $`K`
+  but not on $`w`. Restriction to $`K` is therefore a continuous linear map
+  {forward}`TauCeti.SobolevSection.morreyEmbedding` from $`W^{1,p}(V)` to the Banach space
+  $`C^{0,\alpha}(K; F)` of {name}`TauCeti.HolderSpace`. At $`p = \infty` the exponent is $`1` and
+  the chart expressions are Lipschitz. The embedding is compact into every $`C^{0,\beta}(K; F)` with
+  $`\beta < \alpha`
+  ({forward}`TauCeti.SobolevSection.isCompactOperator_inclusionL_comp_morreyEmbedding`), by the
+  Arzelà–Ascoli compactness of the Hölder inclusion $`C^{0,\alpha} \to C^{0,\beta}`.
+* *Every order over surfaces.* For $`E = \mathbb{C}`, Lebesgue measure, $`1 \le p \le \infty` and
+  $`2 < k p`, every element of $`W^{k,p}(V)` has a continuous representative
+  ({forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`), and for $`p > 2`
+  its chart expressions are $`(1 - 2 / p)`-Hölder on compact subsets of the chart images
+  ({forward}`TauCeti.SobolevSection.exists_holderOnWith_coord_toSection`). For $`k \ge 2` this
+  covers exponents $`p \le 2`, where $`W^{1,p}` functions need not be continuous.
 
-The proofs are local. In chart `i` the chart data of `w` have, in either regime, precise
-representatives `gᵢ` continuous on `A.image i` that agree with the chart data there almost
-everywhere: at order one the components of `w` in the basis `Module.finBasis ℝ F` are scalar
-Sobolev functions `w i j ∈ W^{1,p}(A.image i)`, whose precise representatives are continuous by the
-interior Morrey embedding (`TauCeti.W1p.continuousOn_preciseRepresentative`); over surfaces the
-chart expressions lie in `MemWkpLoc p (A.image i) k` and the planar Morrey embedding for `kp > 2`
-applies (`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative_of_two_lt_mul`). The coordinates of
-a section with chart data `w` in two charts are related by the coordinate change of the bundle at
-every point of the overlap; since chart transitions preserve null sets, the functions `gᵢ` satisfy
+The proofs are local. In chart $`i` the chart data of $`w` have, in either regime, precise
+representatives $`g_i` continuous on {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i` that
+agree with the chart data there almost everywhere: at order one the components of $`w` in the basis
+{name}`Module.finBasis` of ℝ F are scalar Sobolev functions
+$`w(i, j) \in W^{1,p}`({name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`), whose precise
+representatives are continuous by the interior Morrey embedding
+({name}`TauCeti.W1p.continuousOn_preciseRepresentative`); over surfaces the chart expressions
+satisfy {name}`TauCeti.MemWkpLoc` with exponent $`p` and order $`k` on
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, and the planar Morrey embedding for
+$`kp > 2` applies
+({name}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative_of_two_lt_mul`). The coordinates of a
+section with chart data $`w` in two charts are related by the coordinate change of the bundle at
+every point of the overlap; since chart transitions preserve null sets, the functions $`g_i` satisfy
 the same relation almost everywhere, and hence everywhere, both sides being continuous on the open
 overlap and the Haar measure charging every nonempty open set. Therefore they glue to a continuous
-section with chart expression `gᵢ` on `A.image i` for every chart `i`
-(`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`). Uniqueness holds because two
-continuous sections whose chart expressions agree almost everywhere agree everywhere
-(`TauCeti.FiniteBundleAtlas.eq_of_continuous_of_coord_ae_eq`). The sup bound is the closed graph
-theorem for the map to continuous functions on a compact neighbourhood of the compact set. The
-uniform Hölder bounds at order one come from the uniform interior bounds for the scalar
-components, `TauCeti.W1p.exists_forall_holderOnWith_preciseRepresentative_of_isCompact`, since
-every component of `w` has norm at most `‖w‖` (`TauCeti.SectionChartData.norm_component_le`).
+section with chart expression $`g_i` on {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i` for
+every chart $`i` ({name}`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn_of_ae_eq`).
+Uniqueness holds because two continuous sections whose chart expressions agree almost everywhere
+agree everywhere ({name}`TauCeti.FiniteBundleAtlas.eq_of_continuous_of_coord_ae_eq`). The sup bound
+is the closed graph theorem for the map to continuous functions on a compact neighbourhood of the
+compact set. The uniform Hölder bounds at order one come from the uniform interior bounds for the
+scalar components,
+{name}`TauCeti.W1p.exists_forall_holderOnWith_preciseRepresentative_of_isCompact`, since every
+component of $`w` has norm at most $`\|w\|` ({name}`TauCeti.SectionChartData.norm_component_le`).
 
-For `n ≥ 2` the hypothesis `n < p` cannot be weakened to `p = n`: `W^{1,n}` contains unbounded
-functions, such as `log (log (e / ‖x‖))` near the origin. Likewise `2 < k p` cannot be dropped
+For $`n \ge 2` the hypothesis $`n < p` cannot be weakened to $`p = n`: $`W^{1,n}` contains unbounded
+functions, such as $`\log (\log (e / \|x\|))` near the origin. Likewise $`2 < k p` cannot be dropped
 over surfaces.
 
 ## Main results
 
-* `TauCeti.SobolevSection.toSection`: the continuous representative, and
-  `TauCeti.SobolevSection.HasContinuousRepresentatives`: every element has one.
-* `TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord`: the continuous representative is
-  unique.
-* `TauCeti.SobolevSection.toSection_injective`: distinct elements have distinct continuous
-  representatives, and `TauCeti.SobolevSection.toSection_ofContMDiffSection`: a `Cᵏ` section is
-  its own continuous representative.
-* `TauCeti.SobolevSection.toSection_lowerOrderL`, `TauCeti.SobolevSection.toSection_ofExponentLEL`:
-  the continuous representative does not change when the order or the exponent is lowered, and
-  `TauCeti.SobolevSection.toSection_eq_of_chartValueL_ae_eq`: nor between any two Sobolev
+* {forward}`TauCeti.SobolevSection.toSection`: the continuous representative, and
+  {forward}`TauCeti.SobolevSection.HasContinuousRepresentatives`: every element has one.
+* {forward}`TauCeti.SobolevSection.existsUnique_continuous_ae_eq_coord`: the continuous
+  representative is unique.
+* {forward}`TauCeti.SobolevSection.toSection_injective`: distinct elements have distinct continuous
+  representatives, and {forward}`TauCeti.SobolevSection.toSection_ofContMDiffSection`: a $`C^k`
+  section is its own continuous representative.
+* {forward}`TauCeti.SobolevSection.toSection_lowerOrderL`,
+  {forward}`TauCeti.SobolevSection.toSection_ofExponentLEL`: the continuous representative does not
+  change when the order or the exponent is lowered, and
+  {forward}`TauCeti.SobolevSection.toSection_eq_of_chartValueL_ae_eq`: nor between any two Sobolev
   sections with the same chart data.
-* `TauCeti.SobolevSection.HasContinuousRepresentatives.of_chartValueL_ae_eq`: continuous
+* {forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_chartValueL_ae_eq`: continuous
   representatives transfer back along maps keeping the chart data, and
-  `TauCeti.SobolevSection.HasContinuousRepresentatives.mono`: to higher orders and exponents.
-* `TauCeti.SobolevSection.exists_forall_holderOnWith_coord_toSection_of_chartValueL_ae_eq`: Hölder
-  bounds in a chart transfer back along bounded linear maps keeping the chart data.
-* `TauCeti.SobolevSection.coordHolderL`: Hölder bounds in a chart give a bounded operator into
-  `C^{0,α}(K; F)`, and `TauCeti.SobolevSection.isCompactOperator_inclusionL_comp_coordHolderL`:
-  it is compact into `C^{0,β}(K; F)` for `β < α`.
-* `TauCeti.SobolevSection.exists_norm_coord_toSection_le`: the sup bound of the chart expressions
-  on compact subsets of the chart images, `TauCeti.SobolevSection.evalL`: evaluation of the
-  continuous representative at a point is a continuous linear map to the fibre, and
-  `TauCeti.SobolevSection.toSectionL`: the continuous representative as a continuous linear map to
-  sections with the topology of pointwise convergence.
-* `TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`: continuous representatives
-  in `W^{1,p}(V)` for `p` above the dimension.
-* `TauCeti.SobolevSection.repr_coord_toSection`: at order one, in chart `i`, the components of the
-  continuous representative are the precise representatives of the chart-`i` components of `w`.
-* `TauCeti.SobolevSection.exists_forall_holderOnWith_coord_toSection` and
-  `TauCeti.SobolevSection.exists_forall_lipschitzOnWith_coord_toSection`: at order one the chart
-  expressions are `α`-Hölder, Lipschitz at `p = ∞`, on compact subsets of the chart images, with
-  constants `C ‖w‖`.
-* `TauCeti.SobolevSection.morreyEmbedding`: the bounded operator `W^{1,p}(V) → C^{0,α}(K; F)`,
-  the case of `TauCeti.SobolevSection.coordHolderL` at order one.
-* `TauCeti.SobolevSection.isCompactOperator_inclusionL_comp_morreyEmbedding`: it is compact into
-  `C^{0,β}(K; F)` for `β < α`.
-* `TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`: continuous representatives
-  in `W^{k,p}(V)` over surfaces for `2 < k p`, and
-  `TauCeti.SobolevSection.exists_holderOnWith_coord_toSection`: their chart expressions are
-  `(1 - 2 / p)`-Hölder for `p > 2`.
+  {forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.mono`: to higher orders and
+  exponents.
+* {forward}`TauCeti.SobolevSection.exists_forall_holderOnWith_coord_toSection_of_chartValueL_ae_eq`:
+  Hölder bounds in a chart transfer back along bounded linear maps keeping the chart data.
+* {forward}`TauCeti.SobolevSection.coordHolderL`: Hölder bounds in a chart give a bounded operator
+  into $`C^{0,\alpha}(K; F)`, and
+  {forward}`TauCeti.SobolevSection.isCompactOperator_inclusionL_comp_coordHolderL`: it is compact
+  into $`C^{0,\beta}(K; F)` for $`\beta < \alpha`.
+* {forward}`TauCeti.SobolevSection.exists_norm_coord_toSection_le`: the sup bound of the chart
+  expressions on compact subsets of the chart images, {forward}`TauCeti.SobolevSection.evalL`:
+  evaluation of the continuous representative at a point is a continuous linear map to the fibre,
+  and {forward}`TauCeti.SobolevSection.toSectionL`: the continuous representative as a continuous
+  linear map to sections with the topology of pointwise convergence.
+* {forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`: continuous
+  representatives in $`W^{1,p}(V)` for $`p` above the dimension.
+* {forward}`TauCeti.SobolevSection.repr_coord_toSection`: at order one, in chart $`i`, the
+  components of the continuous representative are the precise representatives of the chart-$`i`
+  components of $`w`.
+* {forward}`TauCeti.SobolevSection.exists_forall_holderOnWith_coord_toSection` and
+  {forward}`TauCeti.SobolevSection.exists_forall_lipschitzOnWith_coord_toSection`: at order one the
+  chart expressions are $`\alpha`-Hölder, Lipschitz at $`p = \infty`, on compact subsets of the
+  chart images, with constants $`C \|w\|`.
+* {forward}`TauCeti.SobolevSection.morreyEmbedding`: the bounded operator
+  $`W^{1,p}(V) \to C^{0,\alpha}(K; F)`, the case of {forward}`TauCeti.SobolevSection.coordHolderL`
+  at order one.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_inclusionL_comp_morreyEmbedding`: it is compact
+  into $`C^{0,\beta}(K; F)` for $`\beta < \alpha`.
+* {forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`: continuous
+  representatives in $`W^{k,p}(V)` over surfaces for $`2 < k p`, and
+  {forward}`TauCeti.SobolevSection.exists_holderOnWith_coord_toSection`: their chart expressions are
+  $`(1 - 2 / p)`-Hölder for $`p > 2`.
 
 ## References
 
-* C. B. Morrey, *Multiple Integrals in the Calculus of Variations*, Theorem 3.5.2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* C. B. Morrey, _Multiple Integrals in the Calculus of Variations_, Theorem 3.5.2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 7.17.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Sobolev spaces of sections and the Sobolev embedding theorem).
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -160,14 +179,16 @@ namespace SobolevSection
 
 open FiniteBundleAtlas
 
-/-- **Continuous representatives.** Every element `w` of `W^{k,p}(V)` has a continuous
-representative: a continuous section `s` of `V` whose chart expression `A.coord i s` agrees, for
-every chart `i`, almost everywhere on `A.image i` with the chart data of `w`. It holds at order one
-for `p` above the dimension
-(`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`), over surfaces for
-`2 < k p` (`TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`), and on compact
-smooth manifolds for `1 < p` and `n < k p`
-(`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt_mul`). -/
+/-- *Continuous representatives.* Every element $`w` of $`W^{k,p}(V)` has a continuous
+representative: a continuous section $`s` of {lean}`V` whose chart expression
+{name}`TauCeti.FiniteBundleAtlas.coord` of $`A` in chart $`i` applied to $`s` agrees, for every
+chart $`i`, almost everywhere on {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i` with the
+chart data of $`w`. It holds at order one for {lean}`p` above the dimension
+({forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`), over surfaces for
+$`2 < k p` ({forward}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_two_lt_mul`), and on
+compact smooth manifolds for $`1 < p` and $`n < k p`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HolderEmbedding")}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt_mul`).
+-/
 def HasContinuousRepresentatives (A : FiniteBundleAtlas E M F V) (μ : Measure E)
     [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ) : Prop :=
   ∀ w : SobolevSection A μ p k, ∃ s : ∀ x, V x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) ∧
@@ -179,14 +200,15 @@ theorem hasContinuousRepresentatives_iff : HasContinuousRepresentatives A μ p k
         ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s :=
   Iff.rfl
 
-/-- The continuous representative of an element of `W^{k,p}(V)`: a continuous section whose chart
+/-- The continuous representative of an element of $`W^{k,p}(V)`: a continuous section whose chart
 expressions agree almost everywhere with the chart data, whenever there is one. It is then unique
-(`TauCeti.SobolevSection.eq_toSection`). -/
+({forward}`TauCeti.SobolevSection.eq_toSection`). -/
 def toSection (w : SobolevSection A μ p k) : ∀ x, V x :=
   Classical.epsilon fun s : ∀ x, V x ↦ Continuous (fun x ↦ TotalSpace.mk' F x (s x)) ∧
     ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s
 
-/-- If `w` has a continuous representative, then `TauCeti.SobolevSection.toSection w` is one. -/
+/-- If {lean}`w` has a continuous representative, then {lean}`TauCeti.SobolevSection.toSection w` is
+one. -/
 private theorem toSection_spec {w : SobolevSection A μ p k}
     (hw : ∃ s : ∀ x, V x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) ∧
       ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s) :
@@ -200,7 +222,7 @@ theorem continuous_toSection (h : HasContinuousRepresentatives A μ p k)
     (w : SobolevSection A μ p k) : Continuous fun x ↦ TotalSpace.mk' F x (toSection w x) :=
   (toSection_spec (h w)).1
 
-/-- The chart data of an element of `W^{k,p}(V)` are the chart expressions of its continuous
+/-- The chart data of an element of $`W^{k,p}(V)` are the chart expressions of its continuous
 representative, almost everywhere. -/
 theorem chartValueL_ae_eq_coord_toSection (h : HasContinuousRepresentatives A μ p k)
     (w : SobolevSection A μ p k) (i : Fin A.n) :
@@ -208,9 +230,9 @@ theorem chartValueL_ae_eq_coord_toSection (h : HasContinuousRepresentatives A μ
       =ᵐ[μ.restrict (A.image i)] A.coord i (toSection w) :=
   (toSection_spec (h w)).2 i
 
-/-- **Uniqueness of the continuous representative.** A continuous section whose chart
-expressions agree almost everywhere with the chart data of `w` is the continuous representative
-of `w`. -/
+/-- *Uniqueness of the continuous representative.* A continuous section whose chart expressions
+agree almost everywhere with the chart data of {lean}`w` is the continuous representative of
+{lean}`w`. -/
 theorem eq_toSection {w : SobolevSection A μ p k} {s : ∀ x, V x}
     (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x))
     (hw : ∀ i, A.sectionChartData.chartValueL μ p k i w
@@ -219,10 +241,11 @@ theorem eq_toSection {w : SobolevSection A μ p k} {s : ∀ x, V x}
   have h := toSection_spec ⟨s, hs, hw⟩
   A.eq_of_continuous_of_coord_ae_eq (μ := μ) hs h.1 fun i ↦ (hw i).symm.trans (h.2 i)
 
-/-- **Morrey's embedding for Sobolev sections: continuous representatives.** When every element of
-`W^{k,p}(V)` has a continuous representative, it is unique: there is exactly one continuous section
-`s` of `V` whose chart expression `A.coord i s` agrees, for every chart `i`, almost everywhere on
-`A.image i` with the chart data of `w`. -/
+/-- *Morrey's embedding for Sobolev sections: continuous representatives.* When every element of
+$`W^{k,p}(V)` has a continuous representative, it is unique: there is exactly one continuous section
+$`s` of {lean}`V` whose chart expression {name}`TauCeti.FiniteBundleAtlas.coord` of $`A` in chart
+$`i` applied to $`s` agrees, for every chart $`i`, almost everywhere on
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i` with the chart data of {lean}`w`. -/
 theorem existsUnique_continuous_ae_eq_coord (h : HasContinuousRepresentatives A μ p k)
     (w : SobolevSection A μ p k) :
     ∃! s : ∀ x, V x, Continuous (fun x ↦ TotalSpace.mk' F x (s x)) ∧
@@ -230,7 +253,7 @@ theorem existsUnique_continuous_ae_eq_coord (h : HasContinuousRepresentatives A 
         =ᵐ[μ.restrict (A.image i)] A.coord i s :=
   ⟨toSection w, toSection_spec (h w), fun _ hs ↦ eq_toSection hs.1 hs.2⟩
 
-/-- **Injectivity.** Distinct elements of `W^{k,p}(V)` have distinct continuous
+/-- *Injectivity.* Distinct elements of $`W^{k,p}(V)` have distinct continuous
 representatives. -/
 theorem toSection_injective (h : HasContinuousRepresentatives A μ p k) :
     Function.Injective (toSection : SobolevSection A μ p k → ∀ x, V x) :=
@@ -275,9 +298,9 @@ theorem toSection_ofExponentLEL {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q
     toSection (A.sectionChartData.ofExponentLEL μ k hpq w) = toSection w :=
   (toSection_eq_of_chartValueL_ae_eq h fun i ↦ (chartValueL_ofExponentLEL_ae_eq hpq w i).symm).symm
 
-/-- **Transfer of continuous representatives.** If a map `T` from `W^{k,p}(V)` to `W^{l,q}(V)` keeps
-the chart data and every element of `W^{l,q}(V)` has a continuous representative, then so does every
-element of `W^{k,p}(V)`. Typical maps `T` are Sobolev embeddings. -/
+/-- *Transfer of continuous representatives.* If a map {lean}`T` from $`W^{k,p}(V)` to $`W^{l,q}(V)`
+keeps the chart data and every element of $`W^{l,q}(V)` has a continuous representative, then so
+does every element of $`W^{k,p}(V)`. Typical maps {lean}`T` are Sobolev embeddings. -/
 theorem HasContinuousRepresentatives.of_chartValueL_ae_eq {q : ℝ≥0∞} [Fact (1 ≤ q)] {l : ℕ}
     (h : HasContinuousRepresentatives A μ q l)
     (T : SobolevSection A μ p k → SobolevSection A μ q l)
@@ -287,10 +310,10 @@ theorem HasContinuousRepresentatives.of_chartValueL_ae_eq {q : ℝ≥0∞} [Fact
   ⟨toSection (T w), continuous_toSection h (T w),
     fun i ↦ (hT w i).symm.trans (chartValueL_ae_eq_coord_toSection h (T w) i)⟩
 
-/-- **Transfer of Hölder bounds.** If a bounded linear map `T` from `W^{k,p}(V)` to `W^{l,q}(V)`
-keeps the chart data and the chart expressions of the continuous representatives of `W^{l,q}(V)`
-are `α`-Hölder on `K` with constant `C ‖v‖`, then those of `W^{k,p}(V)` are `α`-Hölder on `K` with
-constant `C ‖T‖ ‖w‖`. -/
+/-- *Transfer of Hölder bounds.* If a bounded linear map {lean}`T` from $`W^{k,p}(V)` to
+$`W^{l,q}(V)` keeps the chart data and the chart expressions of the continuous representatives of
+$`W^{l,q}(V)` are {lean}`α`-Hölder on {lean}`K` with constant $`C \|v\|`, then those of
+$`W^{k,p}(V)` are {lean}`α`-Hölder on {lean}`K` with constant $`C \|T\| \|w\|`. -/
 theorem exists_forall_holderOnWith_coord_toSection_of_chartValueL_ae_eq {q : ℝ≥0∞} [Fact (1 ≤ q)]
     {l : ℕ} (h : HasContinuousRepresentatives A μ q l)
     (T : SobolevSection A μ p k →L[ℝ] SobolevSection A μ q l)
@@ -309,8 +332,8 @@ theorem exists_forall_holderOnWith_coord_toSection_of_chartValueL_ae_eq {q : ℝ
   gcongr
   exact T.le_opNNNorm w
 
-/-- **Monotonicity of continuous representatives.** If the elements of `W^{k,p}(V)` have continuous
-representatives, so do those of `W^{l,q}(V)` for `k ≤ l` and `p ≤ q`. -/
+/-- *Monotonicity of continuous representatives.* If the elements of $`W^{k,p}(V)` have continuous
+representatives, so do those of $`W^{l,q}(V)` for $`k \le l` and $`p \le q`. -/
 theorem HasContinuousRepresentatives.mono {q : ℝ≥0∞} [Fact (1 ≤ q)] {l : ℕ}
     (h : HasContinuousRepresentatives A μ p k) (hpq : p ≤ q) (hkl : k ≤ l) :
     HasContinuousRepresentatives A μ q l := by
@@ -321,7 +344,7 @@ theorem HasContinuousRepresentatives.mono {q : ℝ≥0∞} [Fact (1 ≤ q)] {l :
       exact ih.of_chartValueL_ae_eq _ chartValueL_lowerOrderL_ae_eq
   exact hp.of_chartValueL_ae_eq _ (chartValueL_ofExponentLEL_ae_eq hpq)
 
-/-- The continuous representative of a `Cᵏ` section, viewed as an element of `W^{k,p}(V)`, is the
+/-- The continuous representative of a $`C^k` section, viewed as an element of $`W^{k,p}(V)`, is the
 section itself. -/
 @[simp]
 theorem toSection_ofContMDiffSection [IsManifold 𝓘(ℝ, E) k M]
@@ -350,18 +373,20 @@ theorem toSection_smul (h : HasContinuousRepresentatives A μ p k) (c : ℝ)
   · exact chartValueL_smul_ae_coord c (chartValueL_ae_eq_coord_toSection h w i)
 
 /-- The combination of the basis vectors of the model fibre with the precise representatives of the
-chart-`i` components of an element of `W^{1,p}(V)`. -/
+chart-{lean}`i` components of an element of $`W^{1,p}(V)`. -/
 private def chartRep (w : SobolevSection A μ p 1) (i : Fin A.n) (y : E) : F :=
   ∑ j, preciseRepresentative μ
     (W1p.value ((w : A.sectionChartData.SobolevData μ p 1) i j)) y • finBasis ℝ F j
 
-/-- For `p` above the dimension, `chartRep w i` is continuous on the image of chart `i`. -/
+/-- For {lean}`p` above the dimension, {lean}`chartRep w i` is continuous on the image of chart
+{lean}`i`. -/
 private theorem continuousOn_chartRep (hp : (finrank ℝ E : ℝ≥0∞) < p)
     (w : SobolevSection A μ p 1) (i : Fin A.n) : ContinuousOn (chartRep w i) (A.image i) :=
   continuousOn_finsetSum _ fun _ _ ↦
     (W1p.continuousOn_preciseRepresentative hp _).smul continuousOn_const
 
-/-- The chart data of `w` agree with `chartRep w i` almost everywhere on the image of chart `i`. -/
+/-- The chart data of {lean}`w` agree with {lean}`chartRep w i` almost everywhere on the image of
+chart {lean}`i`. -/
 private theorem chartValueL_ae_eq_chartRep (w : SobolevSection A μ p 1) (i : Fin A.n) :
     A.sectionChartData.chartValueL μ p 1 i w =ᵐ[μ.restrict (A.image i)] chartRep w i := by
   filter_upwards [A.sectionChartData.chartValueL_apply_ae μ p 1 i w,
@@ -370,8 +395,8 @@ private theorem chartValueL_ae_eq_chartRep (w : SobolevSection A μ p 1) (i : Fi
   rw [hy]
   exact Finset.sum_congr rfl fun j _ ↦ by rw [Wkp.value_one, hj j]
 
-/-- The chart expression in chart `i` of the continuous representative, restricted to a subset
-`L` of the chart image, as a linear map into the continuous functions on `L`. -/
+/-- The chart expression in chart {lean}`i` of the continuous representative, restricted to a subset
+{lean}`L` of the chart image, as a linear map into the continuous functions on {lean}`L`. -/
 private def coordRestrictₗ (h : HasContinuousRepresentatives A μ p k) (i : Fin A.n) {L : Set E}
     (hLi : L ⊆ A.image i) : SobolevSection A μ p k →ₗ[ℝ] C(L, F) where
   toFun w := ⟨fun y ↦ A.coord i (toSection w) y,
@@ -394,8 +419,8 @@ variable [IsManifold 𝓘(ℝ, E) 1 M]
 
 /-- On the closure of an open set with compact closure inside the chart image, the chart
 expression of the continuous representative depends continuously on the element of
-`W^{k,p}(V)`, by the closed graph theorem: limits in `W^{k,p}(V)` give limits of the chart data in
-`Lᵖ`, hence almost everywhere along a subsequence. -/
+$`W^{k,p}(V)`, by the closed graph theorem: limits in $`W^{k,p}(V)` give limits of the chart data in
+$`L^p`, hence almost everywhere along a subsequence. -/
 private theorem continuous_coordRestrictₗ (h : HasContinuousRepresentatives A μ p k) (i : Fin A.n)
     {U : Opens E} (hUi : closure (U : Set E) ⊆ A.image i) (hUc : IsCompact (closure (U : Set E))) :
     Continuous (coordRestrictₗ h i hUi) := by
@@ -422,10 +447,10 @@ private theorem continuous_coordRestrictₗ (h : HasContinuousRepresentatives A 
   exact tendsto_nhds_unique (((continuous_eval_const (⟨y, subset_closure hyU⟩ : L)).tendsto g).comp
     (hg.comp hns_mono.tendsto_atTop)) (hy (hUi (subset_closure hyU)))
 
-/-- **Morrey's embedding for Sobolev sections: the sup bound.** When every element of
-`W^{k,p}(V)` has a continuous representative, the chart expression of the continuous
-representative is bounded on every compact subset `K` of the chart image by a constant multiple
-of the Sobolev norm, the constant depending on `K` but not on the element. -/
+/-- *Morrey's embedding for Sobolev sections: the sup bound.* When every element of $`W^{k,p}(V)`
+has a continuous representative, the chart expression of the continuous representative is bounded on
+every compact subset {lean}`K` of the chart image by a constant multiple of the Sobolev norm, the
+constant depending on {lean}`K` but not on the element. -/
 theorem exists_norm_coord_toSection_le (h : HasContinuousRepresentatives A μ p k) (i : Fin A.n)
     {K : Set E} (hK : IsCompact K) (hKi : K ⊆ A.image i) :
     ∃ C : ℝ≥0, ∀ w : SobolevSection A μ p k, ∀ y ∈ K,
@@ -441,9 +466,9 @@ theorem exists_norm_coord_toSection_le (h : HasContinuousRepresentatives A μ p 
     _ ≤ ‖Ψ w‖ := (Ψ w).norm_coe_le_norm _
     _ ≤ ‖Ψ‖ * ‖w‖ := Ψ.le_opNorm w
 
-/-- **Morrey's embedding for Sobolev sections: point evaluation.** When every element of
-`W^{k,p}(V)` has a continuous representative, evaluating the continuous representative at a point
-`x` is a continuous real-linear map from `W^{k,p}(V)` to the fibre `V x`. -/
+/-- *Morrey's embedding for Sobolev sections: point evaluation.* When every element of
+$`W^{k,p}(V)` has a continuous representative, evaluating the continuous representative at a point
+{lean}`x` is a continuous real-linear map from $`W^{k,p}(V)` to the fibre {lean}`V x`. -/
 def evalL (h : HasContinuousRepresentatives A μ p k) (x : M) :
     SobolevSection A μ p k →L[ℝ] V x where
   toFun w := toSection w x
@@ -466,7 +491,7 @@ theorem evalL_apply (h : HasContinuousRepresentatives A μ p k) (x : M)
     (w : SobolevSection A μ p k) : evalL h x w = toSection w x :=
   (rfl)
 
-/-- Taking continuous representatives, as a continuous real-linear map from `W^{k,p}(V)` to
+/-- Taking continuous representatives, as a continuous real-linear map from $`W^{k,p}(V)` to
 sections, with the topology of pointwise convergence. -/
 def toSectionL (h : HasContinuousRepresentatives A μ p k) :
     SobolevSection A μ p k →L[ℝ] ∀ x, V x :=
@@ -477,13 +502,13 @@ theorem toSectionL_apply (h : HasContinuousRepresentatives A μ p k)
     (w : SobolevSection A μ p k) : toSectionL h w = toSection w :=
   (rfl)
 
-/-- The continuous representative of `0` is the zero section. -/
+/-- The continuous representative of $`0` is the zero section. -/
 @[simp]
 theorem toSection_zero (h : HasContinuousRepresentatives A μ p k) :
     toSection (0 : SobolevSection A μ p k) = 0 :=
   map_zero (toSectionL h)
 
-/-- An element of `W^{k,p}(V)` with continuous representatives is zero exactly when its continuous
+/-- An element of $`W^{k,p}(V)` with continuous representatives is zero exactly when its continuous
 representative is the zero section. -/
 @[simp]
 theorem toSection_eq_zero_iff (h : HasContinuousRepresentatives A μ p k)
@@ -503,9 +528,9 @@ theorem toSection_sub (h : HasContinuousRepresentatives A μ p k)
     (w v : SobolevSection A μ p k) : toSection (w - v) = toSection w - toSection v :=
   map_sub (toSectionL h) w v
 
-/-- The restriction to a compact subset `K` of the image of chart `i` of the chart expression of the
-continuous representative, as an element of the Hölder space `C^{0,α}(K; F)`, given a Hölder bound
-with constant `C ‖w‖`. -/
+/-- The restriction to a compact subset {lean}`K` of the image of chart {lean}`i` of the chart
+expression of the continuous representative, as an element of the Hölder space
+$`C^{0,\alpha}(K; F)`, given a Hölder bound with constant $`C \|w\|`. -/
 private def coordHolder (h : HasContinuousRepresentatives A μ p k) (i : Fin A.n) (K : Set E)
     (hKi : K ⊆ A.image i) [CompactSpace K] {α : ℝ≥0}
     (hα : ∃ C : ℝ≥0, ∀ w : SobolevSection A μ p k,
@@ -527,11 +552,12 @@ private theorem coe_coordHolder (h : HasContinuousRepresentatives A μ p k) (i :
   ext y
   simp [coordHolder, HolderSpace.ofBoundedContinuousFunction_apply]
 
-/-- **Sobolev sections in a Hölder space.** When every element `w` of `W^{k,p}(V)` has a continuous
-representative whose chart expression in chart `i` is `α`-Hölder on a compact subset `K` of the
-chart image with constant `C ‖w‖`, restricting that chart expression to `K` is a continuous linear
-map from `W^{k,p}(V)` to the Banach space `C^{0,α}(K; F)` of `TauCeti.HolderSpace`. At order one
-for `p` above the dimension this is `TauCeti.SobolevSection.morreyEmbedding`. -/
+/-- *Sobolev sections in a Hölder space.* When every element $`w` of $`W^{k,p}(V)` has a continuous
+representative whose chart expression in chart {lean}`i` is {lean}`α`-Hölder on a compact subset
+{lean}`K` of the chart image with constant $`C \|w\|`, restricting that chart expression to
+{lean}`K` is a continuous linear map from $`W^{k,p}(V)` to the Banach space $`C^{0,\alpha}(K; F)` of
+{name}`TauCeti.HolderSpace`. At order one for {lean}`p` above the dimension this is
+{forward}`TauCeti.SobolevSection.morreyEmbedding`. -/
 def coordHolderL (h : HasContinuousRepresentatives A μ p k) (i : Fin A.n) (K : Set E)
     [CompactSpace K] (hKi : K ⊆ A.image i) {α : ℝ≥0}
     (hα : ∃ C : ℝ≥0, ∀ w : SobolevSection A μ p k,
@@ -570,10 +596,10 @@ theorem coordHolderL_apply_apply (h : HasContinuousRepresentatives A μ p k) (i 
     coordHolderL h i K hKi hα w y = A.coord i (toSection w) y := by
   simp [coordHolderL, coe_coordHolder]
 
-/-- **Compactness into Hölder spaces of smaller exponent.** For `β < α`, the map
-`TauCeti.SobolevSection.coordHolderL` into `C^{0,α}(K; F)` followed by the inclusion into
-`C^{0,β}(K; F)` is a compact operator, by the compactness of that inclusion
-(`TauCeti.HolderSpace.isCompactOperator_inclusionL`). -/
+/-- *Compactness into Hölder spaces of smaller exponent.* For $`\beta < \alpha`, the map
+{name}`TauCeti.SobolevSection.coordHolderL` into $`C^{0,\alpha}(K; F)` followed by the inclusion
+into $`C^{0,\beta}(K; F)` is a compact operator, by the compactness of that inclusion
+({name}`TauCeti.HolderSpace.isCompactOperator_inclusionL`). -/
 theorem isCompactOperator_inclusionL_comp_coordHolderL (h : HasContinuousRepresentatives A μ p k)
     (i : Fin A.n) (K : Set E) [CompactSpace K] (hKi : K ⊆ A.image i) {α β : ℝ≥0}
     (hα : ∃ C : ℝ≥0, ∀ w : SobolevSection A μ p k,
@@ -584,10 +610,12 @@ theorem isCompactOperator_inclusionL_comp_coordHolderL (h : HasContinuousReprese
 
 /-! ### Order one in every dimension -/
 
-/-- **Morrey's embedding for Sobolev sections: continuous representatives at order one.** For `p`
-above the dimension `n` of the model space, `n < p ≤ ∞`, every element `w` of `W^{1,p}(V)` has a
-continuous representative: a continuous section `s` of `V` whose chart expression `A.coord i s`
-agrees, for every chart `i`, almost everywhere on `A.image i` with the chart data of `w`. -/
+/-- *Morrey's embedding for Sobolev sections: continuous representatives at order one.* For
+{lean}`p` above the dimension {name}`n` of the model space, $`n < p \le \infty`, every element
+{lean}`w` of $`W^{1,p}(V)` has a continuous representative: a continuous section $`s` of {lean}`V`
+whose chart expression {name}`TauCeti.FiniteBundleAtlas.coord` of $`A` in chart $`i` applied to $`s`
+agrees, for every chart $`i`, almost everywhere on {name}`TauCeti.FiniteBundleAtlas.image` of $`A`
+at $`i` with the chart data of {lean}`w`. -/
 theorem HasContinuousRepresentatives.of_finrank_lt (hp : (finrank ℝ E : ℝ≥0∞) < p) :
     HasContinuousRepresentatives A μ p 1 := by
   intro w
@@ -600,8 +628,8 @@ theorem HasContinuousRepresentatives.of_finrank_lt (hp : (finrank ℝ E : ℝ≥
     ae_restrict_mem (A.image i).isOpen.measurableSet] with y hy hyU
   rw [hy, hts i hyU]
 
-/-- On the image of chart `i`, the chart expression of the continuous representative is
-`chartRep w i`. -/
+/-- On the image of chart {lean}`i`, the chart expression of the continuous representative is
+{lean}`chartRep w i`. -/
 private theorem eqOn_coord_toSection_chartRep (hp : (finrank ℝ E : ℝ≥0∞) < p)
     (w : SobolevSection A μ p 1) (i : Fin A.n) :
     EqOn (A.coord i (toSection w)) (chartRep w i) (A.image i) :=
@@ -612,20 +640,22 @@ private theorem eqOn_coord_toSection_chartRep (hp : (finrank ℝ E : ℝ≥0∞)
     (A.continuousOn_coord (continuous_toSection (.of_finrank_lt hp) w) i)
     (continuousOn_chartRep hp w i)
 
-/-- **The chart components of the continuous representative.** On the image of chart `i`, the
-`j`th component in the basis `Module.finBasis ℝ F` of the chart expression of the continuous
-representative of `w ∈ W^{1,p}(V)`, for `p` above the dimension, is the precise representative of
-the chart-`i` component `w i j`, a scalar Sobolev function on the chart image. -/
+/-- *The chart components of the continuous representative.* On the image of chart {lean}`i`, the
+{lean}`j`th component in the basis {lean}`Module.finBasis ℝ F` of the chart expression of the
+continuous representative of $`w \in W^{1,p}(V)`, for {lean}`p` above the dimension, is the precise
+representative of the chart-{lean}`i` component $`w(i, j)`, a scalar Sobolev function on the chart
+image. -/
 theorem repr_coord_toSection (hp : (finrank ℝ E : ℝ≥0∞) < p) (w : SobolevSection A μ p 1)
     {i : Fin A.n} {y : E} (hy : y ∈ A.image i) (j : Fin (finrank ℝ F)) :
     (finBasis ℝ F).repr (A.coord i (toSection w) y) j =
       preciseRepresentative μ (W1p.value ((w : A.sectionChartData.SobolevData μ p 1) i j)) y := by
   rw [eqOn_coord_toSection_chartRep hp w i hy, chartRep, (finBasis ℝ F).repr_sum_self]
 
-/-- **Morrey's embedding for Sobolev sections: Hölder continuity in charts.** For `n < p ≤ ∞`,
-where `n` is the dimension, on every compact subset `K` of the image of chart `i` the chart
-expression of the continuous representative of `w ∈ W^{1,p}(V)` is Hölder continuous with exponent
-`1 - n / p` and constant `C ‖w‖`, where `C` depends on `K` but not on `w`. -/
+/-- *Morrey's embedding for Sobolev sections: Hölder continuity in charts.* For $`n < p \le \infty`,
+where {name}`n` is the dimension, on every compact subset {lean}`K` of the image of chart {lean}`i`
+the chart expression of the continuous representative of $`w \in W^{1,p}(V)` is Hölder continuous
+with exponent $`1 - n / p` and constant $`C \|w\|`, where $`C` depends on {lean}`K` but not on $`w`.
+-/
 theorem exists_forall_holderOnWith_coord_toSection (hp : (finrank ℝ E : ℝ≥0∞) < p)
     (i : Fin A.n) {K : Set E} (hK : IsCompact K) (hKi : K ⊆ A.image i) :
     ∃ C : ℝ≥0, ∀ w : SobolevSection A μ p 1, HolderOnWith (C * ‖w‖₊)
@@ -654,10 +684,10 @@ theorem exists_forall_holderOnWith_coord_toSection (hp : (finrank ℝ E : ℝ≥
         simp only [NNReal.coe_mul, NNReal.coe_sum, coe_nnNorm, Finset.mul_sum, Finset.sum_mul]
         exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **`W^{1,∞}` sections are Lipschitz in charts.** At the endpoint `p = ∞` the Morrey exponent
-`1 - n / p` is `1`: on every compact subset `K` of the image of chart `i` the chart expression of
-the continuous representative of `w ∈ W^{1,∞}(V)` is Lipschitz with constant `C ‖w‖`, where `C`
-depends on `K` but not on `w`. -/
+/-- *$`W^{1,\infty}` sections are Lipschitz in charts.* At the endpoint $`p = \infty` the Morrey
+exponent $`1 - n / p` is $`1`: on every compact subset {lean}`K` of the image of chart {lean}`i` the
+chart expression of the continuous representative of $`w \in W^{1,\infty}(V)` is Lipschitz with
+constant $`C \|w\|`, where $`C` depends on {lean}`K` but not on $`w`. -/
 theorem exists_forall_lipschitzOnWith_coord_toSection (i : Fin A.n) {K : Set E}
     (hK : IsCompact K) (hKi : K ⊆ A.image i) :
     ∃ C : ℝ≥0, ∀ w : SobolevSection A μ ∞ 1,
@@ -667,11 +697,12 @@ theorem exists_forall_lipschitzOnWith_coord_toSection (i : Fin A.n) {K : Set E}
   refine ⟨C, fun w ↦ holderOnWith_one.1 ?_⟩
   simpa only [ENNReal.div_top, tsub_zero, ENNReal.toNNReal_one] using hC w
 
-/-- **Morrey's embedding for Sobolev sections, as a bounded operator into a Hölder space.** For
-`n < p ≤ ∞`, where `n` is the dimension, and a compact subset `K` of the image of chart `i`,
-restricting to `K` the chart expression of the continuous representative is a continuous linear map
-from `W^{1,p}(V)` to the Banach space `C^{0,α}(K; F)` of `α`-Hölder functions, `α = 1 - n / p`,
-with its supremum-plus-Hölder norm (`TauCeti.HolderSpace`). -/
+/-- *Morrey's embedding for Sobolev sections, as a bounded operator into a Hölder space.* For
+$`n < p \le \infty`, where {name}`n` is the dimension, and a compact subset {lean}`K` of the image
+of chart {lean}`i`, restricting to {lean}`K` the chart expression of the continuous representative
+is a continuous linear map from $`W^{1,p}(V)` to the Banach space $`C^{0,\alpha}(K; F)` of
+$`\alpha`-Hölder functions, $`\alpha = 1 - n / p`, with its supremum-plus-Hölder norm
+({name}`TauCeti.HolderSpace`). -/
 def morreyEmbedding (hp : (finrank ℝ E : ℝ≥0∞) < p) (i : Fin A.n) (K : Set E) [CompactSpace K]
     (hKi : K ⊆ A.image i) :
     SobolevSection A μ p 1 →L[ℝ] HolderSpace ((1 : ℝ≥0∞) - finrank ℝ E / p).toNNReal K F :=
@@ -684,11 +715,12 @@ theorem morreyEmbedding_apply_apply (hp : (finrank ℝ E : ℝ≥0∞) < p) (i :
     morreyEmbedding hp i K hKi w y = A.coord i (toSection w) y :=
   coordHolderL_apply_apply _ i K hKi _ w y
 
-/-- **Compactness of Morrey's embedding.** For `n < p ≤ ∞`, where `n` is the dimension, and every
-exponent `β < 1 - n / p`, the embedding of `W^{1,p}(V)` into the Hölder space `C^{0,β}(K; F)` on a
-compact subset `K` of the image of chart `i` is a compact operator: it is
-`TauCeti.SobolevSection.morreyEmbedding` followed by the compact inclusion
-`C^{0,α}(K; F) → C^{0,β}(K; F)` of `TauCeti.HolderSpace.isCompactOperator_inclusionL`. -/
+/-- *Compactness of Morrey's embedding.* For $`n < p \le \infty`, where {name}`n` is the dimension,
+and every exponent $`\beta < 1 - n / p`, the embedding of $`W^{1,p}(V)` into the Hölder space
+$`C^{0,\beta}(K; F)` on a compact subset {lean}`K` of the image of chart {lean}`i` is a compact
+operator: it is {name}`TauCeti.SobolevSection.morreyEmbedding` followed by the compact inclusion
+$`C^{0,\alpha}(K; F) \to C^{0,\beta}(K; F)` of
+{name}`TauCeti.HolderSpace.isCompactOperator_inclusionL`. -/
 theorem isCompactOperator_inclusionL_comp_morreyEmbedding (hp : (finrank ℝ E : ℝ≥0∞) < p)
     (i : Fin A.n) (K : Set E) [CompactSpace K] (hKi : K ⊆ A.image i) {β : ℝ≥0}
     (hβ : β < ((1 : ℝ≥0∞) - finrank ℝ E / p).toNNReal) :
@@ -714,10 +746,12 @@ namespace SobolevSection
 
 open FiniteBundleAtlas
 
-/-- **Morrey's embedding for Sobolev sections over surfaces: continuous representatives.** For
-`1 ≤ p ≤ ∞` and `2 < k p`, every element `w` of `W^{k,p}(V)` has a continuous representative: a
-continuous section `s` of `V` whose chart expression `A.coord i s` agrees, for every chart `i`,
-almost everywhere on `A.image i` with the chart data of `w`. -/
+/-- *Morrey's embedding for Sobolev sections over surfaces: continuous representatives.* For
+$`1 \le p \le \infty` and $`2 < k p`, every element {lean}`w` of $`W^{k,p}(V)` has a continuous
+representative: a continuous section $`s` of {lean}`V` whose chart expression
+{name}`TauCeti.FiniteBundleAtlas.coord` of $`A` in chart $`i` applied to $`s` agrees, for every
+chart $`i`, almost everywhere on {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i` with the
+chart data of {lean}`w`. -/
 theorem HasContinuousRepresentatives.of_two_lt_mul (hkp : 2 < (k : ℝ≥0∞) * p) :
     HasContinuousRepresentatives A volume p k := by
   intro w
@@ -747,10 +781,10 @@ theorem eqOn_coord_toSection (hkp : 2 < (k : ℝ≥0∞) * p) {w : SobolevSectio
     (A.continuousOn_coord (continuous_toSection (.of_two_lt_mul hkp) w) i)).symm
   exact (hs i).symm.trans (chartValueL_ae_eq_coord_toSection (.of_two_lt_mul hkp) w i)
 
-/-- **Morrey's embedding for Sobolev sections over surfaces: Hölder continuity in charts.** For
-`2 < p ≤ ∞` and `2 < k p`, the chart expression of the continuous representative of an element of
-`W^{k,p}(V)` is Hölder continuous with exponent `1 - 2 / p` on every compact subset of the chart
-image. -/
+/-- *Morrey's embedding for Sobolev sections over surfaces: Hölder continuity in charts.* For
+$`2 < p \le \infty` and $`2 < k p`, the chart expression of the continuous representative of an
+element of $`W^{k,p}(V)` is Hölder continuous with exponent $`1 - 2 / p` on every compact subset of
+the chart image. -/
 theorem exists_holderOnWith_coord_toSection (hkp : 2 < (k : ℝ≥0∞) * p) (hp : 2 < p)
     (w : SobolevSection A volume p k) (i : Fin A.n) {K : Set ℂ} (hK : IsCompact K)
     (hKi : K ⊆ A.image i) :
@@ -763,7 +797,7 @@ theorem exists_holderOnWith_coord_toSection (hkp : 2 < (k : ℝ≥0∞) * p) (hp
   rw [eqOn_coord_toSection hkp hs i (hKi hx), eqOn_coord_toSection hkp hs i (hKi hy)]
   exact hC x hx y hy
 
-/-- **Check.** `W^{2,3/2}(V)` lies below the exponent `2` of `W^{1,p}`, but `2 · 3/2 = 3 > 2`, so
+/-- *Check.* `W^{2,3/2}(V)` lies below the exponent `2` of `W^{1,p}`, but `2 · 3/2 = 3 > 2`, so
 its elements have continuous representatives. -/
 example [Fact (1 ≤ (3 / 2 : ℝ≥0∞))] (w : SobolevSection A volume (3 / 2) 2) :
     Continuous fun x ↦ TotalSpace.mk' F x (toSection w x) :=

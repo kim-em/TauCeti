@@ -15,94 +15,108 @@ import TauCeti.Analysis.Normed.Operator.Compact.Interpolation
 import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich–Kondrachov compactness and Ehrling's inequality for Sobolev sections of a vector bundle
 
-Let `M` be a smooth Hausdorff manifold without boundary modelled on a finite-dimensional real inner
-product space `E`, let `V → M` be a smooth real vector bundle with finite-dimensional model fibre
-`F`, and let `A` be a finite bundle atlas, so that `M` is compact. For `1 ≤ p ≤ ∞` and every order
-`k`, the inclusion `W^{k+1,p}(V) → W^{k,p}(V)` of `TauCeti.SectionChartData.lowerOrderL` is a
-compact operator (`TauCeti.SobolevSection.isCompactOperator_lowerOrderL`). The endpoint `p = ∞`
-is included: smooth sections are not dense in `W^{k+1,∞}(V)`, but neither ingredient below needs
-that density. Composing these, the inclusion `W^{k+d+1,p}(V) → W^{k,p}(V)` is compact as well.
+Let $`M` be a smooth Hausdorff manifold without boundary modelled on a finite-dimensional real inner
+product space $`E`, let $`V \to M` be a smooth real vector bundle with finite-dimensional model
+fibre $`F`, and let $`A` be a finite bundle atlas, so that $`M` is compact. For
+$`1 \le p \le \infty` and every order $`k`, the inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)` of
+{name}`TauCeti.SectionChartData.lowerOrderL` is a compact operator
+({forward}`TauCeti.SobolevSection.isCompactOperator_lowerOrderL`). The endpoint $`p = \infty` is
+included: smooth sections are not dense in $`W^{k+1,\infty}(V)`, but neither ingredient below needs
+that density. Composing these, the inclusion $`W^{k+d+1,p}(V) \to W^{k,p}(V)` is compact as well.
 
-Together with the injectivity of the chart data (`TauCeti.SectionChartData.chartValuesL`), which
-forget all derivatives, compactness gives **Ehrling's inequality**: the `W^{k,p}` norm of a section
-is bounded by an arbitrarily small multiple of its `W^{k+d+1,p}` norm plus a multiple of its `Lᵖ`
-norm (`TauCeti.SobolevSection.exists_norm_lowerOrdersL_le`). This is how the intermediate norm in an
-a priori estimate on a compact base is replaced by the `Lᵖ` norm.
+Together with the injectivity of the chart data ({name}`TauCeti.SectionChartData.chartValuesL`),
+which forget all derivatives, compactness gives *Ehrling's inequality*: the $`W^{k,p}` norm of a
+section is bounded by an arbitrarily small multiple of its $`W^{k+d+1,p}` norm plus a multiple of
+its $`L^p` norm ({forward}`TauCeti.SobolevSection.exists_norm_lowerOrdersL_le`). This is how the
+intermediate norm in an a priori estimate on a compact base is replaced by the $`L^p` norm.
 
 The local input is Rellich compactness on relatively compact subdomains,
-`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`, which holds for every `1 ≤ p ≤ ∞`. It does
-not apply directly to the chart images `A.image j`, whose closures need not lie inside an open set
-on which the chart data are controlled. Instead the chart data in chart `j` are transferred from
-the other charts with `TauCeti.FiniteBundleAtlas.transferL`
-(`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`), a change of variables in `W^{k,p}` that is
-also available for every `1 ≤ p ≤ ∞` (`TauCeti.Wkp.compL`).
+{name}`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`, which holds for every
+$`1 \le p \le \infty`. It does not apply directly to the chart images
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`j`, whose closures need not lie inside an open
+set on which the chart data are controlled. Instead the chart data in chart $`j` are transferred
+from the other charts with {name}`TauCeti.FiniteBundleAtlas.transferL`
+({name}`TauCeti.FiniteBundleAtlas.restrictL_eq_transferL`), a change of variables in $`W^{k,p}` that
+is also available for every $`1 \le p \le \infty` ({name}`TauCeti.Wkp.compL`).
 
-Shrink the chart domains to open sets `D i` with `closure (D i) ⊆ A.dom i` that still cover `M`.
-The chart image `A.image j` is covered by the finitely many pieces `A.chart j '' (A.dom j ∩ D i)`
-(`TauCeti.FiniteBundleAtlas.exists_transfer_cover`). On each piece the chart-`j` data are
-transferred from the chart-`i` data restricted to `A.chart i '' D i`, which has compact closure
-inside `A.image i`, so the piece data depend compactly on the section from order `k + 1` to order
-`k`. The finite-cover norm estimate and domination by these compact restrictions give compactness
-on `A.image j` (`IsCompactOperator.of_norm_le_mul_sum`), and compactness of every chart component
-gives compactness into the Sobolev sections, which are closed in the product of the chartwise
-Sobolev spaces (`TauCeti.SectionChartData.isCompactOperator_of_forall_apply`).
+Shrink the chart domains to open sets $`D(i)` with
+$`\operatorname{closure}(D(i)) \subseteq \operatorname{dom}_A(i)` that still cover $`M`. The chart
+image {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`j` is covered by the finitely many pieces
+$`\operatorname{chart}_A(j)(\operatorname{dom}_A(j) \cap D(i))`
+({name}`TauCeti.FiniteBundleAtlas.exists_transfer_cover`). On each piece the chart-$`j` data are
+transferred from the chart-$`i` data restricted to $`\operatorname{chart}_A(i)(D(i))`, which has
+compact closure inside {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, so the piece data
+depend compactly on the section from order $`k + 1` to order $`k`. The finite-cover norm estimate
+and domination by these compact restrictions give compactness on
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`j`
+({name}`IsCompactOperator.of_norm_le_mul_sum`), and compactness of every chart component gives
+compactness into the Sobolev sections, which are closed in the product of the chartwise Sobolev
+spaces ({forward}`TauCeti.SectionChartData.isCompactOperator_of_forall_apply`).
 
-Changing the exponent gives the Rellich–Kondrachov theorem. Let `n ≥ 2` be the dimension, `r ≥ 1`
-and `1 ≤ q < ∞` with `1/p < 1/q + r/n`. Then `W^{k+r,p}(V) → W^{k,q}(V)` is compact
-(`TauCeti.SobolevSection.exists_isCompactOperator_of_inv_lt_inv_add`): for `rp < n` this is every
-`q` strictly below the Sobolev exponent `np/(n - rp)`, and for `rp ≥ n` every finite `q`. For
-`r = 1` and `p < q`, first lower `p` if necessary, so that its Sobolev exponent `s`,
-`1/s = 1/p - 1/n`, is finite and still satisfies `q < s`. The embedding into `W^{k,s}(V)`
-(`TauCeti.SobolevSection.exists_sobolevEmbeddingL`) is bounded, and lowered to `W^{k,p}(V)` it is
-the compact Rellich inclusion. Since `1/q = (1 - θ)/p + θ/s` with `0 < θ < 1`, the `W^{k,q}` norm is
-at most the `W^{k,p}` norm to the power `1 - θ` times the `W^{k,s}` norm to the power `θ`
-(`TauCeti.SectionChartData.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow`), so compactness passes
-to `W^{k,q}(V)` (`IsCompactOperator.of_norm_le_mul_rpow_mul_rpow`). For `q ≤ p` the Rellich
-inclusion at the exponent `q` suffices (`TauCeti.SobolevSection.exists_isCompactOperator_of_le`).
-Each further order `r` first applies one Sobolev embedding and then the case `r - 1`. In dimension
-one every loss `r ≥ 1` is at least critical, and compactness into every finite `q` comes instead
-from the critical embedding into `W^{k,∞}(V)`
-(`TauCeti.SobolevSection.exists_isCompactOperator_of_finrank_le_of_ne_zero`).
+Changing the exponent gives the Rellich–Kondrachov theorem. Let $`n \ge 2` be the dimension,
+$`r \ge 1` and $`1 \le q < \infty` with $`1/p < 1/q + r/n`. Then $`W^{k+r,p}(V) \to W^{k,q}(V)` is
+compact ({forward}`TauCeti.SobolevSection.exists_isCompactOperator_of_inv_lt_inv_add`): for
+$`rp < n` this is every $`q` strictly below the Sobolev exponent $`np/(n - rp)`, and for $`rp \ge n`
+every finite $`q`. For $`r = 1` and $`p < q`, first lower $`p` if necessary, so that its Sobolev
+exponent $`s`, $`1/s = 1/p - 1/n`, is finite and still satisfies $`q < s`. The embedding into
+$`W^{k,s}(V)` ({name}`TauCeti.SobolevSection.exists_sobolevEmbeddingL`) is bounded, and lowered to
+$`W^{k,p}(V)` it is the compact Rellich inclusion. Since $`1/q = (1 - \theta)/p + \theta/s` with
+$`0 < \theta < 1`, the $`W^{k,q}` norm is at most the $`W^{k,p}` norm to the power $`1 - \theta`
+times the $`W^{k,s}` norm to the power $`\theta`
+({name}`TauCeti.SectionChartData.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow`), so compactness
+passes to $`W^{k,q}(V)` ({name}`IsCompactOperator.of_norm_le_mul_rpow_mul_rpow`). For $`q \le p` the
+Rellich inclusion at the exponent $`q` suffices
+({forward}`TauCeti.SobolevSection.exists_isCompactOperator_of_le`). Each further order $`r` first
+applies one Sobolev embedding and then the case $`r - 1`. In dimension one every loss $`r \ge 1` is
+at least critical, and compactness into every finite $`q` comes instead from the critical embedding
+into $`W^{k,\infty}(V)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CriticalEmbedding.Compact")}`TauCeti.SobolevSection.exists_isCompactOperator_of_finrank_le_of_ne_zero`).
 
 ## Main results
 
-* `TauCeti.SobolevSection.isCompactOperator_lowerOrdersL_comp_ofExponentLEL`:
-  `W^{k+d+1,q}(V) → W^{k,p}(V)` is compact for `1 ≤ p ≤ q ≤ ∞`.
-* `TauCeti.SectionChartData.isCompactOperator_of_forall_apply`: a map into the Sobolev sections is
-  a compact operator as soon as all its chart components are.
-* `TauCeti.SectionChartData.isCompactOperator_lowerOrdersL`,
-  `TauCeti.SectionChartData.exists_norm_lowerOrdersL_le`: for general chart data, Rellich for any
-  loss of derivatives and Ehrling's inequality follow from one-step compactness; they serve bases
-  with and without boundary.
-* `TauCeti.SobolevSection.isCompactOperator_lowerOrderL`: **Rellich's theorem** for Sobolev
-  sections, `W^{k+1,p}(V) → W^{k,p}(V)` is compact.
-* `TauCeti.SobolevSection.isCompactOperator_lowerOrdersL`: `W^{k+d+1,p}(V) → W^{k,p}(V)` is compact.
-* `TauCeti.SobolevSection.isCompactOperator_lowerToZeroL`: `W^{k+1,p}(V) → W^{0,p}(V)` is compact.
-* `TauCeti.SobolevSection.exists_norm_lowerOrdersL_le`: **Ehrling's inequality**
-  `‖w‖_{W^{k,p}} ≤ ε ‖w‖_{W^{k+d+1,p}} + C_ε ‖w‖_{Lᵖ}`.
-* `TauCeti.SobolevSection.isCompactOperator_ofExponentLEL_comp_of_lt`: compactness into
-  `W^{k,p}(V)` and boundedness into `W^{k,s}(V)` give compactness into `W^{k,q}(V)`, `p ≤ q < s`.
-* `TauCeti.SobolevSection.exists_isCompactOperator_of_le`: `W^{k+1,p}(V) → W^{k,q}(V)` is compact
-  for `q ≤ p`, including infinite exponents.
-* `TauCeti.SobolevSection.exists_isCompactOperator_of_inv_lt_inv_add`: **the Rellich–Kondrachov
-  theorem** for Sobolev sections, `W^{k+r,p}(V) → W^{k,q}(V)` is compact for `1/p < 1/q + r/n`,
-  `q < ∞`, in dimension `n ≥ 2`.
-* `TauCeti.SobolevSection.exists_isCompactOperator_of_finrank_le`: `W^{k+1,p}(V) → W^{k,q}(V)` is
-  compact for `p ≥ n` and every finite `q`.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_lowerOrdersL_comp_ofExponentLEL`:
+  $`W^{k+d+1,q}(V) \to W^{k,p}(V)` is compact for $`1 \le p \le q \le \infty`.
+* {forward}`TauCeti.SectionChartData.isCompactOperator_of_forall_apply`: a map into the Sobolev
+  sections is a compact operator as soon as all its chart components are.
+* {forward}`TauCeti.SectionChartData.isCompactOperator_lowerOrdersL`,
+  {forward}`TauCeti.SectionChartData.exists_norm_lowerOrdersL_le`: for general chart data, Rellich
+  for any loss of derivatives and Ehrling's inequality follow from one-step compactness; they serve
+  bases with and without boundary.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_lowerOrderL`: *Rellich's theorem* for Sobolev
+  sections, $`W^{k+1,p}(V) \to W^{k,p}(V)` is compact.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_lowerOrdersL`: $`W^{k+d+1,p}(V) \to W^{k,p}(V)`
+  is compact.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_lowerToZeroL`: $`W^{k+1,p}(V) \to W^{0,p}(V)`
+  is compact.
+* {forward}`TauCeti.SobolevSection.exists_norm_lowerOrdersL_le`: *Ehrling's inequality*
+  $`\|w\|_{W^{k,p}} \le \varepsilon \|w\|_{W^{k+d+1,p}} + C_\varepsilon \|w\|_{L^p}`.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_ofExponentLEL_comp_of_lt`: compactness into
+  $`W^{k,p}(V)` and boundedness into $`W^{k,s}(V)` give compactness into $`W^{k,q}(V)`,
+  $`p \le q < s`.
+* {forward}`TauCeti.SobolevSection.exists_isCompactOperator_of_le`: $`W^{k+1,p}(V) \to W^{k,q}(V)`
+  is compact for $`q \le p`, including infinite exponents.
+* {forward}`TauCeti.SobolevSection.exists_isCompactOperator_of_inv_lt_inv_add`: *the
+  Rellich–Kondrachov theorem* for Sobolev sections, $`W^{k+r,p}(V) \to W^{k,q}(V)` is compact for
+  $`1/p < 1/q + r/n`, $`q < \infty`, in dimension $`n \ge 2`.
+* {forward}`TauCeti.SobolevSection.exists_isCompactOperator_of_finrank_le`:
+  $`W^{k+1,p}(V) \to W^{k,q}(V)` is compact for $`p \ge n` and every finite $`q`.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton (1989), Chapter III, Theorem 2.6.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003), Theorem 6.3
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton (1989), Chapter III, Theorem 2.6.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003), Theorem 6.3
   (the Rellich–Kondrachov theorem, with the interpolation argument for the intermediate
   exponents).
-* G. Ehrling, *On a type of eigenvalue problem for certain elliptic differential operators*,
-  Math. Scand. **2** (1954), 267–285.
+* G. Ehrling, _On a type of eigenvalue problem for certain elliptic differential operators_,
+  Math. Scand. *2* (1954), 267–285.
 -/
 
 public section
@@ -123,7 +137,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   [FiniteDimensional ℝ F] {S : Type*} [AddCommGroup S] [Module ℝ S] {C : SectionChartData E F S}
   {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- **Compactness into Sobolev sections is componentwise.** If the chart transitions carry null
+/-- *Compactness into Sobolev sections is componentwise.* If the chart transitions carry null
 sets to null sets, a map into the Sobolev sections is a compact operator as soon as all its chart
 components are. -/
 theorem SectionChartData.isCompactOperator_of_forall_apply (hC : C.AETransition μ) {X : Type*}
@@ -133,21 +147,21 @@ theorem SectionChartData.isCompactOperator_of_forall_apply (hC : C.AETransition 
   (IsCompactOperator.pi fun i ↦ IsCompactOperator.pi fun m ↦ hf i m).codRestrict
     (fun x ↦ (f x).property) (isClosed_sobolevSections hC)
 
-/-- **Rellich for any loss of derivatives.** If the inclusion of order `k + d + 1` into order
-`k + d` is compact, so is the inclusion of order `k + d + 1` into order `k`. -/
+/-- *Rellich for any loss of derivatives.* If the inclusion of order $`k + d + 1` into order
+$`k + d` is compact, so is the inclusion of order $`k + d + 1` into order {lean}`k`. -/
 theorem SectionChartData.isCompactOperator_lowerOrdersL {d : ℕ}
     (h : IsCompactOperator (C.lowerOrderL μ p (k + d))) :
     IsCompactOperator (C.lowerOrdersL μ p k (d + 1)) := by
   rw [lowerOrdersL_succ]
   exact h.clm_comp _
 
-/-- **Ehrling's inequality for Sobolev sections.** If the inclusion `W^{k+d+1,p} → W^{k,p}` of the
-Sobolev sections of `C` is compact, then for every `ε > 0` there is `K ≥ 0` with
+/-- *Ehrling's inequality for Sobolev sections.* If the inclusion $`W^{k+d+1,p} \to W^{k,p}` of the
+Sobolev sections of {lean}`C` is compact, then for every $`\varepsilon > 0` there is $`K \ge 0` with
 
-`‖w‖_{W^{k,p}} ≤ ε ‖w‖_{W^{k+d+1,p}} + K ‖w‖_{Lᵖ}`
+$`\|w\|_{W^{k,p}} \le \varepsilon \|w\|_{W^{k+d+1,p}} + K \|w\|_{L^p}`
 
-for every `w ∈ W^{k+d+1,p}`, where `‖w‖_{Lᵖ}` is the norm of the chart data of `w`
-(`TauCeti.SectionChartData.chartValuesL`), which determine it. -/
+for every $`w \in W^{k+d+1,p}`, where $`\|w\|_{L^p}` is the norm of the chart data of $`w`
+({name}`TauCeti.SectionChartData.chartValuesL`), which determine it. -/
 theorem SectionChartData.exists_norm_lowerOrdersL_le {d : ℕ}
     (h : IsCompactOperator (C.lowerOrdersL μ p k (d + 1))) {ε : ℝ} (hε : 0 < ε) :
     ∃ K, 0 ≤ K ∧ ∀ w : C.sobolevSections μ p (k + (d + 1)),
@@ -176,9 +190,9 @@ variable (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)
 
 namespace SobolevSection
 
-/-- **Rellich's theorem for Sobolev sections.** On a compact manifold without boundary, given by a
-finite bundle atlas of a Hausdorff manifold, the inclusion `W^{k+1,p}(V) → W^{k,p}(V)` is a compact
-operator for every order `k` and every `1 ≤ p ≤ ∞`. -/
+/-- *Rellich's theorem for Sobolev sections.* On a compact manifold without boundary, given by a
+finite bundle atlas of a Hausdorff manifold, the inclusion $`W^{k+1,p}(V) \to W^{k,p}(V)` is a
+compact operator for every order {lean}`k` and every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_lowerOrderL [T2Space M] :
     IsCompactOperator (A.sectionChartData.lowerOrderL μ p k) := by
   obtain ⟨P, Q, hP, hPc, hPD, hQc, hQ, hPQ, hcov⟩ := A.exists_transfer_cover
@@ -219,36 +233,36 @@ theorem isCompactOperator_lowerOrderL [T2Space M] :
       Function.comp_apply] using
       Wkp.norm_le_sum_norm_restrictL (fun i ↦ hPj i j) (hcov j) k (T w)
 
-/-- **Rellich's theorem for Sobolev sections**, for any loss of derivatives: the inclusion
-`W^{k+d+1,p}(V) → W^{k,p}(V)` is a compact operator for `1 ≤ p ≤ ∞`. -/
+/-- *Rellich's theorem for Sobolev sections*, for any loss of derivatives: the inclusion
+$`W^{k+d+1,p}(V) \to W^{k,p}(V)` is a compact operator for $`1 \le p \le \infty`. -/
 theorem isCompactOperator_lowerOrdersL [T2Space M] (d : ℕ) :
     IsCompactOperator (A.sectionChartData.lowerOrdersL μ p k (d + 1)) :=
   SectionChartData.isCompactOperator_lowerOrdersL (isCompactOperator_lowerOrderL A μ p (k + d))
 
-/-- **Rellich's theorem for Sobolev sections**, forgetting all derivatives: the inclusion
-`W^{k+1,p}(V) → W^{0,p}(V)` is a compact operator for `1 ≤ p ≤ ∞`. -/
+/-- *Rellich's theorem for Sobolev sections*, forgetting all derivatives: the inclusion
+$`W^{k+1,p}(V) \to W^{0,p}(V)` is a compact operator for $`1 \le p \le \infty`. -/
 theorem isCompactOperator_lowerToZeroL [T2Space M] :
     IsCompactOperator (A.sectionChartData.lowerToZeroL μ p (k + 1)) := by
   have h := (isCompactOperator_lowerOrderL A μ p k).clm_comp
     (A.sectionChartData.lowerToZeroL μ p k)
   simpa only [Function.comp_def, SectionChartData.lowerToZeroL_lowerOrderL] using h
 
-/-- **Rellich with exponent change.** The inclusion `W^{k+d+1,q} → W^{k,p}` is compact
-for `1 ≤ p ≤ q`; both exponents may be infinite. -/
+/-- *Rellich with exponent change.* The inclusion $`W^{k+d+1,q} \to W^{k,p}` is compact
+for $`1 \le p \le q`; both exponents may be infinite. -/
 theorem isCompactOperator_lowerOrdersL_comp_ofExponentLEL [T2Space M]
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) (d : ℕ) :
     IsCompactOperator ((A.sectionChartData.lowerOrdersL μ p k (d + 1)).comp
       (A.sectionChartData.ofExponentLEL μ (k + (d + 1)) hpq)) :=
   (isCompactOperator_lowerOrdersL A μ p k d).comp_clm _
 
-/-- **Ehrling's inequality for Sobolev sections.** On a compact manifold without boundary, given by
-a finite bundle atlas of a Hausdorff manifold, for `1 ≤ p ≤ ∞`, orders `k < k + d + 1` and every
-`ε > 0` there is `C ≥ 0` with
+/-- *Ehrling's inequality for Sobolev sections.* On a compact manifold without boundary, given by a
+finite bundle atlas of a Hausdorff manifold, for $`1 \le p \le \infty`, orders $`k < k + d + 1` and
+every $`\varepsilon > 0` there is $`C \ge 0` with
 
-`‖w‖_{W^{k,p}} ≤ ε ‖w‖_{W^{k+d+1,p}} + C ‖w‖_{Lᵖ}`
+$`\|w\|_{W^{k,p}} \le \varepsilon \|w\|_{W^{k+d+1,p}} + C \|w\|_{L^p}`
 
-for every `w ∈ W^{k+d+1,p}(V)`, where `‖w‖_{Lᵖ}` is the norm of the chart data of `w`
-(`TauCeti.SectionChartData.chartValuesL`). -/
+for every $`w \in W^{k+d+1,p}(V)`, where $`\|w\|_{L^p}` is the norm of the chart data of $`w`
+({name}`TauCeti.SectionChartData.chartValuesL`). -/
 theorem exists_norm_lowerOrdersL_le [T2Space M] (d : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ w : SobolevSection A μ p (k + (d + 1)),
       ‖A.sectionChartData.lowerOrdersL μ p k (d + 1) w‖ ≤
@@ -260,9 +274,10 @@ theorem exists_norm_lowerOrdersL_le [T2Space M] (d : ℕ) {ε : ℝ} (hε : 0 < 
 variable {p} {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- **Lowering the source exponent.** For `1 ≤ p' ≤ p`, a compact operator
-`W^{j,p'}(V) → W^{k,q}(V)` with prescribed chart data gives a compact operator
-`W^{j,p}(V) → W^{k,q}(V)` with the same chart data, by first lowering the exponent of the source. -/
+/-- *Lowering the source exponent.* For $`1 \le p' \le p`, a compact operator
+$`W^{j,p'}(V) \to W^{k,q}(V)` with prescribed chart data gives a compact operator
+$`W^{j,p}(V) \to W^{k,q}(V)` with the same chart data, by first lowering the exponent of the source.
+-/
 theorem exists_isCompactOperator_of_le_of_exists {p' : ℝ≥0∞} [Fact (1 ≤ p')]
     {j : ℕ} (hp' : p' ≤ p)
     (h : ∃ T : SobolevSection A μ p' j →L[ℝ] SobolevSection A μ q k, IsCompactOperator T ∧
@@ -278,10 +293,11 @@ theorem exists_isCompactOperator_of_le_of_exists {p' : ℝ≥0∞} [Fact (1 ≤ 
   rw [SectionChartData.coeFn_chartValueL_ofExponentLEL]
 
 omit [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- **Compactness by interpolation of exponents.** Let `1 ≤ p ≤ q < s ≤ ∞` and let `S` be a bounded
-operator into `W^{k,s}(V)`. If `S` followed by lowering the exponent to `p` is compact, then so is
-`S` followed by lowering the exponent to `q`: the `W^{k,q}` norm is at most the `W^{k,p}` norm to
-the power `1 - θ` times the `W^{k,s}` norm to the power `θ`, where `1/q = (1 - θ)/p + θ/s`. -/
+/-- *Compactness by interpolation of exponents.* Let $`1 \le p \le q < s \le \infty` and let
+{lean}`S` be a bounded operator into $`W^{k,s}(V)`. If {lean}`S` followed by lowering the exponent
+to {lean}`p` is compact, then so is {lean}`S` followed by lowering the exponent to {lean}`q`: the
+$`W^{k,q}` norm is at most the $`W^{k,p}` norm to the power $`1 - \theta` times the $`W^{k,s}` norm
+to the power $`\theta`, where $`1/q = (1 - \theta)/p + \theta/s`. -/
 theorem isCompactOperator_ofExponentLEL_comp_of_lt {s : ℝ≥0∞} [Fact (1 ≤ s)] {X : Type*}
     [SeminormedAddCommGroup X] [NormedSpace ℝ X] (S : X →L[ℝ] SobolevSection A μ s k)
     (hpq : p ≤ q) (hqs : q < s)
@@ -295,10 +311,10 @@ theorem isCompactOperator_ofExponentLEL_comp_of_lt {s : ℝ≥0∞} [Fact (1 ≤
   exact SectionChartData.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow _ hqs.le
     (Set.Ioo_subset_Icc_self hθ) hθq (S w)
 
-/-- **Rellich compactness at a lower exponent.** On a compact manifold without boundary, given by a
-finite bundle atlas of a Hausdorff manifold, let `1 ≤ q ≤ p ≤ ∞`. Then for every order `k` there
-is a compact operator `W^{k+1,p}(V) → W^{k,q}(V)` keeping the underlying section. The exponents may
-be infinite. -/
+/-- *Rellich compactness at a lower exponent.* On a compact manifold without boundary, given by a
+finite bundle atlas of a Hausdorff manifold, let $`1 \le q \le p \le \infty`. Then for every order
+{lean}`k` there is a compact operator $`W^{k+1,p}(V) \to W^{k,q}(V)` keeping the underlying section.
+The exponents may be infinite. -/
 theorem exists_isCompactOperator_of_le [T2Space M] (hqp : q ≤ p) :
     ∃ T : SobolevSection A μ p (k + 1) →L[ℝ] SobolevSection A μ q k, IsCompactOperator T ∧
       ∀ w i, A.sectionChartData.chartValueL μ q k i (T w) =ᵐ[μ.restrict (A.image i)]
@@ -307,10 +323,10 @@ theorem exists_isCompactOperator_of_le [T2Space M] (hqp : q ≤ p) :
     ⟨A.sectionChartData.lowerOrderL μ q k, isCompactOperator_lowerOrderL A μ q k,
       fun w i ↦ .of_eq (by rw [SectionChartData.chartValueL_coe_lowerOrderL])⟩
 
-/-- **Rellich–Kondrachov compactness by interpolation.** If `p < q` and `W^{k+1,p}(V)` embeds into
-`W^{k,s}(V)` for a finite exponent `s > q` with `s⁻¹ + 1/n = p⁻¹`, then the embedding
-`W^{k+1,p}(V) → W^{k,q}(V)` is compact: it is compact into `W^{k,p}(V)` by Rellich's theorem and
-bounded into `W^{k,s}(V)`, and the `W^{k,q}` norm is controlled by these two norms. -/
+/-- *Rellich–Kondrachov compactness by interpolation.* If $`p < q` and $`W^{k+1,p}(V)` embeds into
+$`W^{k,s}(V)` for a finite exponent $`s > q` with $`s^{-1} + 1/n = p^{-1}`, then the embedding
+$`W^{k+1,p}(V) \to W^{k,q}(V)` is compact: it is compact into $`W^{k,p}(V)` by Rellich's theorem and
+bounded into $`W^{k,s}(V)`, and the $`W^{k,q}` norm is controlled by these two norms. -/
 private theorem exists_isCompactOperator_of_inv_add_eq_of_lt [T2Space M] {s : ℝ≥0∞} (hs : s ≠ ⊤)
     (hexp : s⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (hpq : p < q) (hqs : q < s) :
     ∃ T : SobolevSection A μ p (k + 1) →L[ℝ] SobolevSection A μ q k, IsCompactOperator T ∧
@@ -331,13 +347,15 @@ private theorem exists_isCompactOperator_of_inv_add_eq_of_lt [T2Space M] {s : �
   rw [ContinuousLinearMap.comp_apply, SectionChartData.coeFn_chartValueL_ofExponentLEL]
   exact hS w i
 
-/-- **The Rellich–Kondrachov theorem for Sobolev sections.** On a compact manifold without boundary
-of dimension `n ≥ 2`, given by a finite bundle atlas of a Hausdorff manifold, let `1 ≤ p ≤ ∞`,
-`1 ≤ q < ∞` and `r ≥ 1` with `1/p < 1/q + r/n`. Then for every order `k` there is a compact operator
-`W^{k+r,p}(V) → W^{k,q}(V)` keeping the underlying section.
+/-- *The Rellich–Kondrachov theorem for Sobolev sections.* On a compact manifold without boundary of
+dimension $`n \ge 2`, given by a finite bundle atlas of a Hausdorff manifold, let
+$`1 \le p \le \infty`, $`1 \le q < \infty` and $`r \ge 1` with $`1/p < 1/q + r/n`. Then for every
+order {lean}`k` there is a compact operator $`W^{k+r,p}(V) \to W^{k,q}(V)` keeping the underlying
+section.
 
-For `rp < n` this is compactness for every `q` strictly below the Sobolev exponent `np/(n - rp)`
-of `exists_sobolevEmbeddingL_of_inv_add_eq`; for `rp ≥ n` it is compactness for every finite `q`.
+For $`rp < n` this is compactness for every {lean}`q` strictly below the Sobolev exponent
+$`np/(n - rp)` of {name}`exists_sobolevEmbeddingL_of_inv_add_eq`; for $`rp \ge n` it is compactness
+for every finite {lean}`q`.
 -/
 theorem exists_isCompactOperator_of_inv_lt_inv_add [T2Space M] (hn : 1 < finrank ℝ E) {r : ℕ}
     (hr : r ≠ 0) (hq : q ≠ ⊤) (hpq : p⁻¹ < q⁻¹ + r * (finrank ℝ E : ℝ≥0∞)⁻¹) :
@@ -379,11 +397,11 @@ theorem exists_isCompactOperator_of_inv_lt_inv_add [T2Space M] (hn : 1 < finrank
     refine exists_isCompactOperator_of_le_of_exists A μ k (ENNReal.inv_le_iff_inv_le.1 hpt)
       ⟨T.comp S, hT.comp_clm S, fun w i ↦ (hTc (S w) i).trans (hS w i)⟩
 
-/-- **Rellich–Kondrachov compactness above the dimension.** On a compact manifold without boundary
-of dimension `n ≥ 2`, given by a finite bundle atlas of a Hausdorff manifold, let `n ≤ p ≤ ∞`. Then
-for every order `k` and every finite `q ≥ 1` there is a compact operator `W^{k+1,p}(V) → W^{k,q}(V)`
-keeping the underlying section: `1/p ≤ 1/n < 1/q + 1/n`. On a surface this puts `W^{1,p}`, `p ≥ 2`,
-in every `L^q`, `q < ∞`. -/
+/-- *Rellich–Kondrachov compactness above the dimension.* On a compact manifold without boundary of
+dimension $`n \ge 2`, given by a finite bundle atlas of a Hausdorff manifold, let
+$`n \le p \le \infty`. Then for every order {lean}`k` and every finite $`q \ge 1` there is a compact
+operator $`W^{k+1,p}(V) \to W^{k,q}(V)` keeping the underlying section: $`1/p \le 1/n < 1/q + 1/n`.
+On a surface this puts $`W^{1,p}`, $`p \ge 2`, in every $`L^q`, $`q < \infty`. -/
 theorem exists_isCompactOperator_of_finrank_le [T2Space M] (hn : 1 < finrank ℝ E)
     (hp : (finrank ℝ E : ℝ≥0∞) ≤ p) (hq : q ≠ ⊤) :
     ∃ T : SobolevSection A μ p (k + 1) →L[ℝ] SobolevSection A μ q k, IsCompactOperator T ∧

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization
 public import TauCeti.Analysis.Fredholm.LevelSet.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local charts for regular zeros of bundle sections
@@ -17,22 +20,25 @@ not on the globally extended coordinate equation: outside a bundle trivializatio
 that equation can have spurious zeros. We restrict the implicit-function chart to the interior
 of the preimage of the base set before taking its zero slice.
 
-`sectionZeroChart` provides this local homeomorphism, with its source, target, coordinate
-formula and normalization. Its inverse, included into the parameter space, is smooth at the
-origin and has derivative the inclusion of the kernel. For a surjective Fredholm derivative,
-`exists_sectionZeroChartModel` gives a chart modelled on `Fin n → 𝕜`, where `n` is the index,
-and identifies its tangent image with the kernel of the intrinsic section linearization.
+{forward (full := TauCeti.sectionZeroChart)}`sectionZeroChart` provides this local homeomorphism,
+with its source, target, coordinate formula and normalization. Its inverse, included into the
+parameter space, is smooth at the origin and has derivative the inclusion of the kernel. For a
+surjective Fredholm derivative,
+{forward (full := TauCeti.exists_sectionZeroChartModel)}`exists_sectionZeroChartModel` gives a chart
+modelled on {forward_lean}`Fin n → 𝕜`, where $`n` is the index, and identifies its tangent image
+with the kernel of the intrinsic section linearization.
 
-The atlas on regular zero sets over Banach manifolds is constructed in `Section.Chart`;
-smooth compatibility is proved in `Section.Manifold`.
+The atlas on regular zero sets over Banach manifolds is constructed in the module
+TauCeti.Geometry.Manifold.VectorBundle.Section.Chart; smooth compatibility is proved in the module
+TauCeti.Geometry.Manifold.VectorBundle.Section.Manifold.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.3, for regular zeros of Fredholm sections.
 
 The construction uses Mathlib's complemented-kernel implicit function theorem and
-`OpenPartialHomeomorph.subtypeCoord`, as in `TauCeti.levelSetChart`.
+{name}`OpenPartialHomeomorph.subtypeCoord`, as in {name}`TauCeti.levelSetChart`.
 -/
 
 public section

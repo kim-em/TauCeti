@@ -7,66 +7,73 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.PositiveDensity
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating Sobolev sections against continuous covector fields
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, let `V → M` be a real vector bundle with finite-dimensional model fibre `F` and a finite
-bundle atlas `A` (so `M` is compact), and let `ν` be a positive continuous density measure on `M`
-(`TauCeti.IsPositiveDensityMeasure`), for instance the Riemannian volume of a metric. A
-*continuous covector field* is a family `L x : V x →L[ℝ] ℝ` that is continuous in the
-trivializations of `V`: `x ↦ L x ∘L e.symmL ℝ x` is continuous on the base set of every preferred
-trivialization `e`. The pairing `x ↦ ⟪η x, ·⟫` with a continuous section `η` of a bundle with a
-continuous fibre metric is an example (`Bundle.Trivialization.continuousOn_innerSL_comp_symmL`).
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F` and a finite
+bundle atlas $`A` (so $`M` is compact), and let $`\nu` be a positive continuous density measure on
+$`M` ({name}`TauCeti.IsPositiveDensityMeasure`), for instance the Riemannian volume of a metric. A
+_continuous covector field_ is a family $`L(x)`, a continuous $`\mathbb{R}`-linear map from $`V(x)`
+to $`\mathbb{R}` that is continuous in the trivializations of $`V`: $`x \mapsto L(x) \circ e_x^{-1}`
+is continuous on the base set of every preferred trivialization $`e`. The pairing
+$`x \mapsto \langle \eta(x), \cdot \rangle` with a continuous section $`\eta` of a bundle with a
+continuous fibre metric is an example
+({name (scope := "TauCeti.Topology.VectorBundle.Riemannian.Basic")}`Bundle.Trivialization.continuousOn_innerSL_comp_symmL`).
 
-Every element `w` of the Sobolev space `W^{k,p}(V)` (`TauCeti.SobolevSection A μ p k`), for
-`1 ≤ p ≤ ∞`, consists of the chart data of a section `s` of `V`
-(`TauCeti.SobolevSection.exists_ae_eq_coord`). This file shows that `x ↦ L x (s x)` is
-`ν`-integrable (`TauCeti.SobolevSection.integrable_apply`), and that its integral
+Every element $`w` of the Sobolev space $`W^{k,p}(V)` ({name}`TauCeti.SobolevSection` applied to A,
+μ, p, k), for $`1 \le p \le \infty`, consists of the chart data of a section $`s` of $`V`
+({name}`TauCeti.SobolevSection.exists_ae_eq_coord`). This file shows that $`x \mapsto L(x)(s(x))` is
+$`\nu`-integrable ({forward}`TauCeti.SobolevSection.integrable_apply`), and that its integral
 
-`w ↦ ∫ L x (s x) dν`
+$`w \mapsto \int L(x)(s(x))\, d\nu`
 
-does not depend on the choice of `s` and is a continuous linear functional on `W^{k,p}(V)`
-(`TauCeti.SobolevSection.integralL`, `TauCeti.SobolevSection.integralL_apply`). This is the
-`L²` pairing of sections of McDuff–Salamon, Appendix C.1, extended from smooth sections to Sobolev
-sections: for a continuous section `η` of a bundle with a fibre metric, the functional for
-`L x = ⟪η x, ·⟫` is `w ↦ ∫ ⟪η, s⟫ dν`. On `Cᵏ` sections `σ` it is `∫ L x (σ x) dν`
-(`TauCeti.SobolevSection.integralL_ofContMDiffSection`).
+does not depend on the choice of $`s` and is a continuous linear functional on $`W^{k,p}(V)`
+({forward}`TauCeti.SobolevSection.integralL`, {forward}`TauCeti.SobolevSection.integralL_apply`).
+This is the $`L^2` pairing of sections of McDuff–Salamon, Appendix C.1, extended from smooth
+sections to Sobolev sections: for a continuous section $`\eta` of a bundle with a fibre metric, the
+functional for $`L(x) = \langle \eta(x), \cdot \rangle` is
+$`w \mapsto \int \langle \eta, s \rangle\, d\nu`. On $`C^k` sections $`\sigma` it is
+$`\int L(x)(\sigma(x))\, d\nu` ({forward}`TauCeti.SobolevSection.integralL_ofContMDiffSection`).
 
 ## The argument
 
-The sections `s` and `t` representing the same `w` have almost everywhere equal readings in
-every chart, so they agree `ν`-almost everywhere
-(`TauCeti.SobolevSection.ae_eq_of_ae_eq_coord`): a positive continuous density measure has the
-null sets of the charts (`TauCeti.FiniteBundleAtlas.ae_of_forall_ae_restrict_image`).
+The sections $`s` and $`t` representing the same $`w` have almost everywhere equal readings in every
+chart, so they agree $`\nu`-almost everywhere
+({forward}`TauCeti.SobolevSection.ae_eq_of_ae_eq_coord`): a positive continuous density measure has
+the null sets of the charts ({name}`TauCeti.FiniteBundleAtlas.ae_of_forall_ae_restrict_image`).
 
-In chart `i`, at a point `y` of the chart image, `L x (s x)` is `Lᵢ y` applied to the reading
-`A.coord i s y`, where `x` is the point read at `y` and `Lᵢ y = L x ∘L (A.triv i).symmL ℝ x`. The
-field `Lᵢ` is continuous on the compact chart image of the closure of the chart domain, so it is
-bounded on the chart image. The reading of `s` is the chart data of `w`, which are in `Lᵖ` and
-hence in `L¹` on the chart image, of finite measure. Lower integrals against `ν` are controlled by
-the lower integrals of the readings over the chart images
-(`TauCeti.FiniteBundleAtlas.exists_lintegral_le`), which bounds `∫ |L x (s x)| dν` by a constant
-times the norm of `w`.
+In chart $`i`, at a point $`y` of the chart image, $`L(x)(s(x))` is $`L_i y` applied to the reading
+{name}`TauCeti.FiniteBundleAtlas.coord` of $`A` at $`i`, $`s`, $`y`, where $`x` is the point read at
+$`y` and $`L_i(y) = L(x) \circ \operatorname{triv}_i^{-1}(x)`. The field $`L_i` is continuous on the
+compact chart image of the closure of the chart domain, so it is bounded on the chart image. The
+reading of $`s` is the chart data of $`w`, which are in $`L^p` and hence in $`L^1` on the chart
+image, of finite measure. Lower integrals against $`\nu` are controlled by the lower integrals of
+the readings over the chart images ({name}`TauCeti.FiniteBundleAtlas.exists_lintegral_le`), which
+bounds $`\int |L(x)(s(x))|\, d\nu` by a constant times the norm of $`w`.
 
 ## Main definitions
 
-* `TauCeti.SobolevSection.integralL`: the functional `w ↦ ∫ L x (s x) dν` on `W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.integralL`: the functional $`w \mapsto \int L(x)(s(x))\, d\nu` on
+  $`W^{k,p}(V)`.
 
 ## Main results
 
-* `TauCeti.SobolevSection.ae_eq_of_ae_eq_coord`: sections with the chart data of one element of
-  `W^{k,p}(V)` agree `ν`-almost everywhere.
-* `TauCeti.SobolevSection.integrable_apply`: `x ↦ L x (s x)` is `ν`-integrable.
-* `TauCeti.SobolevSection.integralL_apply`: the value of the functional at `w` is
-  `∫ L x (s x) dν` for every section `s` with the chart data of `w`.
-* `TauCeti.SobolevSection.integralL_ofContMDiffSection`: its value on a `Cᵏ` section.
+* {forward}`TauCeti.SobolevSection.ae_eq_of_ae_eq_coord`: sections with the chart data of one
+  element of $`W^{k,p}(V)` agree $`\nu`-almost everywhere.
+* {forward}`TauCeti.SobolevSection.integrable_apply`: $`x \mapsto L(x)(s(x))` is $`\nu`-integrable.
+* {forward}`TauCeti.SobolevSection.integralL_apply`: the value of the functional at $`w` is
+  $`\int L(x)(s(x))\, d\nu` for every section $`s` with the chart data of $`w`.
+* {forward}`TauCeti.SobolevSection.integralL_ofContMDiffSection`: its value on a $`C^k` section.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Appendix C.1 (the `L²` pairing of sections and the duality (C.1.3)).
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  Appendix C.1 (the $`L^2` pairing of sections and the duality (C.1.3)).
 -/
 
 public section
@@ -90,8 +97,8 @@ variable {E : Type*} [TopologicalSpace E] {M : Type*} [TopologicalSpace M] [Char
   [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   {A : FiniteBundleAtlas E M F V} {L : ∀ x, V x →L[ℝ] ℝ}
 
-/-- A continuous covector field is bounded in chart `i` on the chart image: it is continuous on
-the base set of the trivialization of the chart, which contains the compact closure of the chart
+/-- A continuous covector field is bounded in chart {lean}`i` on the chart image: it is continuous
+on the base set of the trivialization of the chart, which contains the compact closure of the chart
 domain. -/
 private theorem exists_norm_comp_symmL_le
     (hL : ∀ x₀ : M, ContinuousOn (fun x ↦ L x ∘L (trivializationAt F V x₀).symmL ℝ x)
@@ -102,8 +109,9 @@ private theorem exists_norm_comp_symmL_le
     ((hL (A.center i)).mono (A.closure_dom_subset_baseSet i))
   exact ⟨K, fun y hy ↦ hK _ (subset_closure (A.symm_mem_dom hy))⟩
 
-/-- In chart `i`, `L x (s x)` is the covector `L x ∘L (A.triv i).symmL ℝ x` applied to the reading
-of `s`. -/
+/-- In chart {lean}`i`, $`L(x)(s(x))` is the covector $`L(x)` composed with
+{name}`Bundle.Trivialization.symmL` of {lean}`A.triv i` at $`x` applied to the reading of {lean}`s`.
+-/
 private theorem apply_eq_comp_symmL_apply_coord {i : Fin A.n} {y : E} (hy : y ∈ A.image i)
     (s : ∀ x, V x) :
     L ((A.chart i).symm y) (s ((A.chart i).symm y)) =
@@ -121,9 +129,9 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {A : FiniteBundleAtlas E M F V} {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {k : ℕ} {ν : Measure M}
 
-/-- **Uniqueness of the section almost everywhere.** Two sections of `V` whose readings in every
-chart agree almost everywhere with the chart data of the same element of `W^{k,p}(V)` agree
-`ν`-almost everywhere. -/
+/-- *Uniqueness of the section almost everywhere.* Two sections of {lean}`V` whose readings in every
+chart agree almost everywhere with the chart data of the same element of $`W^{k,p}(V)` agree
+{lean}`ν`-almost everywhere. -/
 theorem ae_eq_of_ae_eq_coord (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν)
     {w : SobolevSection A μ p k} {s t : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s)
@@ -142,8 +150,8 @@ variable (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν)
     (trivializationAt F V x₀).baseSet)
 include hν hL
 
-/-- `x ↦ L x (s x)` is almost everywhere strongly measurable for `ν` when `s` has the chart data
-of an element of `W^{k,p}(V)`. -/
+/-- $`x \mapsto L(x)(s(x))` is almost everywhere strongly measurable for {lean}`ν` when {lean}`s`
+has the chart data of an element of $`W^{k,p}(V)`. -/
 private theorem aestronglyMeasurable_apply {w : SobolevSection A μ p k} {s : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s) :
     AEStronglyMeasurable (fun x ↦ L x (s x)) ν := by
@@ -163,8 +171,8 @@ private theorem aestronglyMeasurable_apply {w : SobolevSection A μ p k} {s : �
   rw [hy, apply_eq_comp_symmL_apply_coord hyi, ContinuousLinearMap.apply_apply]
 
 omit hν [MeasurableSpace M] [BorelSpace M] in
-/-- In chart `i`, the integral over the chart image of the reading of `x ↦ |L x (s x)|` is at most a
-constant times the norm of `w`. -/
+/-- In chart {lean}`i`, the integral over the chart image of the reading of
+$`x \mapsto |L(x)(s(x))|` is at most a constant times the norm of $`w`. -/
 private theorem exists_setLIntegral_image_le (i : Fin A.n) :
     ∃ c : ℝ≥0∞, c ≠ ⊤ ∧ ∀ (w : SobolevSection A μ p k) (s : ∀ x, V x),
       A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s →
@@ -207,8 +215,9 @@ private theorem exists_setLIntegral_image_le (i : Fin A.n) :
         exact ENNReal.ofReal_le_ofReal ((T.le_opNorm _).trans_eq (by rw [Submodule.norm_coe]))
     _ = _ := by ring
 
-/-- **The `L¹` bound.** There is a finite constant `C` such that `∫ |L x (s x)| dν ≤ C ‖w‖` for
-every element `w` of `W^{k,p}(V)` and every section `s` with the chart data of `w`. -/
+/-- *The $`L^1` bound.* There is a finite constant $`C` such that
+$`\int |L(x)(s(x))|\, d\nu \le C \|w\|` for every element $`w` of $`W^{k,p}(V)` and every section
+$`s` with the chart data of $`w`. -/
 private theorem exists_lintegral_le :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ (w : SobolevSection A μ p k) (s : ∀ x, V x),
       (∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s) →
@@ -222,8 +231,8 @@ private theorem exists_lintegral_le :
   gcongr with i
   exact hc i w s (hs i)
 
-/-- **Integrability.** For every section `s` with the chart data of an element of `W^{k,p}(V)`,
-`x ↦ L x (s x)` is `ν`-integrable. -/
+/-- *Integrability.* For every section {lean}`s` with the chart data of an element of $`W^{k,p}(V)`,
+$`x \mapsto L(x)(s(x))` is {lean}`ν`-integrable. -/
 theorem integrable_apply {w : SobolevSection A μ p k} {s : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s) :
     Integrable (fun x ↦ L x (s x)) ν := by
@@ -232,8 +241,8 @@ theorem integrable_apply {w : SobolevSection A μ p k} {s : ∀ x, V x}
     (hle w s hs).trans_lt (ENNReal.mul_lt_top hC.lt_top eNorm_lt_top)⟩
 
 omit hL in
-/-- The integral of `x ↦ L x (s x)` is the same for all sections `s` with the chart data of
-`w`. -/
+/-- The integral of $`x \mapsto L(x)(s(x))` is the same for all sections {lean}`s` with the chart
+data of {lean}`w`. -/
 private theorem integral_eq_of_ae_eq_coord {w : SobolevSection A μ p k} {s t : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s)
     (ht : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i t) :
@@ -243,9 +252,9 @@ private theorem integral_eq_of_ae_eq_coord {w : SobolevSection A μ p k} {s t : 
     rw [hx]
 
 variable (A μ p k) in
-/-- **The integral of a continuous covector field against Sobolev sections.** The continuous linear
-functional `w ↦ ∫ L x (s x) dν` on `W^{k,p}(V)`, where `s` is any section with the chart data of
-`w` (`TauCeti.SobolevSection.integralL_apply`). -/
+/-- *The integral of a continuous covector field against Sobolev sections.* The continuous linear
+functional $`w \mapsto \int L(x)(s(x))\, d\nu` on $`W^{k,p}(V)`, where $`s` is any section with the
+chart data of $`w` ({forward}`TauCeti.SobolevSection.integralL_apply`). -/
 def integralL : SobolevSection A μ p k →L[ℝ] ℝ :=
   LinearMap.mkContinuousOfExistsBound
     { toFun := fun w ↦ ∫ x, L x ((exists_ae_eq_coord w).choose x) ∂ν
@@ -271,15 +280,16 @@ def integralL : SobolevSection A μ p k →L[ℝ] ℝ :=
       refine (ENNReal.toReal_mono (ENNReal.mul_ne_top hC eNorm_ne_top) (hle w _ hs)).trans_eq ?_
       rw [ENNReal.toReal_mul, toReal_eNorm])
 
-/-- **The value of the integral functional.** For every section `s` with the chart data of
-`w ∈ W^{k,p}(V)`, `TauCeti.SobolevSection.integralL` takes the value `∫ L x (s x) dν` at `w`. -/
+/-- *The value of the integral functional.* For every section {lean}`s` with the chart data of
+$`w \in W^{k,p}(V)`, {name}`TauCeti.SobolevSection.integralL` takes the value
+$`\int L(x)(s(x))\, d\nu` at {lean}`w`. -/
 theorem integralL_apply {w : SobolevSection A μ p k} {s : ∀ x, V x}
     (hs : ∀ i, A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s) :
     integralL A μ p k hν hL w = ∫ x, L x (s x) ∂ν :=
   integral_eq_of_ae_eq_coord hν (exists_ae_eq_coord w).choose_spec hs
 
-/-- On `Cᵏ` sections, `TauCeti.SobolevSection.integralL` is the integral of `L` against the
-section. -/
+/-- On $`C^k` sections, {name}`TauCeti.SobolevSection.integralL` is the integral of {lean}`L`
+against the section. -/
 @[simp]
 theorem integralL_ofContMDiffSection [IsManifold 𝓘(ℝ, E) k M]
     [ContMDiffVectorBundle k F V 𝓘(ℝ, E)] (σ : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) :

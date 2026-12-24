@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Morrey
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous representatives under smooth bundle maps
 
-Let `Φ x : V x →L[ℝ] W x` be a smooth morphism of smooth real vector bundles over a manifold `M`,
-acting on Sobolev sections by `TauCeti.SobolevSection.bundleMapL`, from the space `W^{k,p}(V)` of a
-finite bundle atlas `A` of `V` to the space `W^{k,p}(W)` of the atlas `A.ofBaseSet h` of `W`. When
-the elements of `W^{k,p}(V)` have continuous representatives
-(`TauCeti.SobolevSection.HasContinuousRepresentatives`), the image of `w` has the continuous
-representative `x ↦ Φ x (w x)`: applying `Φ` commutes with taking continuous representatives
-(`TauCeti.SobolevSection.toSection_bundleMapL`), hence, through
-`TauCeti.SobolevSection.evalL_apply`, with evaluation at points.
+Let $`\Phi(x)`, a continuous $`\mathbb{R}`-linear map from $`V(x)` to $`W(x)`, be a smooth morphism
+of smooth real vector bundles over a manifold $`M`, acting on Sobolev sections by
+{name}`TauCeti.SobolevSection.bundleMapL`, from the space $`W^{k,p}(V)` of a finite bundle atlas
+$`A` of $`V` to the space $`W^{k,p}(W)` of the atlas obtained from $`A` and $`h` by changing the
+base sets of $`W`. When the elements of $`W^{k,p}(V)` have continuous representatives
+({name}`TauCeti.SobolevSection.HasContinuousRepresentatives`), the image of $`w` has the continuous
+representative $`x \mapsto \Phi(x)(w(x))`: applying $`\Phi` commutes with taking continuous
+representatives ({forward}`TauCeti.SobolevSection.toSection_bundleMapL`), hence, through
+{name}`TauCeti.SobolevSection.evalL_apply`, with evaluation at points.
 
 This is what makes quantities defined by evaluating Sobolev sections at points, such as the
 incidence sign of a real Cauchy–Riemann operator, invariant under bundle isomorphisms.
@@ -58,9 +62,9 @@ variable {Φ : ∀ x, V x →L[ℝ] W x}
     fun x ↦ TotalSpace.mk' (F →L[ℝ] G) (E := fun x ↦ V x →L[ℝ] W x) x (Φ x))
 
 include hΦ in
-/-- **Bundle maps commute with continuous representatives.** When the elements of `W^{k,p}(V)`
-have continuous representatives, the image of `w` under the smooth bundle morphism `Φ` has the
-continuous representative `x ↦ Φ x (w x)`. -/
+/-- *Bundle maps commute with continuous representatives.* When the elements of $`W^{k,p}(V)` have
+continuous representatives, the image of {lean}`w` under the smooth bundle morphism {lean}`Φ` has
+the continuous representative $`x \mapsto \Phi(x)(w(x))`. -/
 @[simp]
 theorem toSection_bundleMapL (hc : HasContinuousRepresentatives A μ p k)
     (w : SobolevSection A μ p k) :

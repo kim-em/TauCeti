@@ -8,62 +8,70 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleDistribution.MetricDuality
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap.ComplexStructure
 import TauCeti.Geometry.Symplectic.Complex.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian duality of the Bessel-potential spaces of a complex vector bundle
 
-Let `V → M` be a smooth complex vector bundle over a compact manifold without boundary modelled on
-`E`, let `1 < p < ∞` and `1 / p + 1 / q = 1`, and let `μ` be a smooth density on `M` without zeros.
-A smooth Hermitian metric on `V` is a smooth real fibre metric `g` invariant under multiplication
-by `i`, `g(i v, i w) = g(v, w)`; its Hermitian form is `⟪v, w⟫ = g(v, w) + i g(i v, w)`
-(`Bundle.ContMDiffRiemannianMetric.complexInnerProductSpace_inner`), conjugate linear in `v` and
-complex linear in `w`. The real metric duality
-`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_contMDiffRiemannianMetric`
-identifies `H^{-s,q}(V)` with the real continuous dual of `H^{s,p}(V)`, extending
-`(ψ, φ) ↦ ∫ g(φ, ψ) μ`. This file gives its Hermitian (Riesz) form.
+Let $`V \to M` be a smooth complex vector bundle over a compact manifold without boundary modelled
+on $`E`, let $`1 < p < \infty` and $`1 / p + 1 / q = 1`, and let $`\mu` be a smooth density on $`M`
+without zeros. A smooth Hermitian metric on $`V` is a smooth real fibre metric $`g` invariant under
+multiplication by $`i`, $`g(i v, i w) = g(v, w)`; its Hermitian form is
+$`\langle\!\langle v, w \rangle\!\rangle = g(v, w) + i\, g(i v, w)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian")}`Bundle.ContMDiffRiemannianMetric.complexInnerProductSpace_inner`),
+conjugate linear in $`v` and complex linear in $`w`. The real metric duality
+{name}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_contMDiffRiemannianMetric`
+identifies $`H^{-s,q}(V)` with the real continuous dual of $`H^{s,p}(V)`, extending
+$`(\psi, \varphi) \mapsto \int g(\varphi, \psi)\, \mu`. This file gives its Hermitian (Riesz) form.
 
-Multiplication by `i` is an almost complex structure `J` on both spaces
-(`TauCeti.SquareChartPartition.besselPotentialComplexStructureL`), and the complex-linear
-continuous functionals on `H^{s,p}(V)` are the continuous real-linear maps `f : H^{s,p}(V) → ℂ`
-with `f (J T) = i f T`. The theorem
-`TauCeti.SquareChartPartition.exists_besselPotentialHermitianPairing_of_contMDiffRiemannianMetric`
-gives a continuous real-bilinear pairing `h : H^{-s,q}(V) × H^{s,p}(V) → ℂ` such that
+Multiplication by $`i` is an almost complex structure $`J` on both spaces
+({name}`TauCeti.SquareChartPartition.besselPotentialComplexStructureL`), and the complex-linear
+continuous functionals on $`H^{s,p}(V)` are the continuous real-linear maps
+$`f : H^{s,p}(V) \to \mathbb{C}` with $`f(J(T)) = i\, f(T)`. The theorem
+{forward}`TauCeti.SquareChartPartition.exists_besselPotentialHermitianPairing_of_contMDiffRiemannianMetric`
+gives a continuous real-bilinear pairing $`h : H^{-s,q}(V) \times H^{s,p}(V) \to \mathbb{C}` such
+that
 
-* `h` is complex linear in its second argument and conjugate linear in its first:
-  `h S (J T) = i h S T` and `h (J S) T = -i h S T`;
-* every complex-linear continuous functional on `H^{s,p}(V)` is `h S` for exactly one `S`, so
-  `S ↦ h S` is a conjugate-linear bijection of `H^{-s,q}(V)` onto the complex dual of
-  `H^{s,p}(V)`;
-* `h` extends the `L²` pairing of sections `(ψ, φ) ↦ ∫ ⟪ψ, φ⟫ μ`: if `S` represents the
-  distributional section of a locally integrable section `ψ` and `T` that of a test `φ`, then
-  `h S T = ∫ g(ψ, φ) μ + i ∫ g(i ψ, φ) μ`.
+* $`h` is complex linear in its second argument and conjugate linear in its first:
+  $`h(S, J(T)) = i\, h(S, T)` and $`h(J(S), T) = -i\, h(S, T)`;
+* every complex-linear continuous functional on $`H^{s,p}(V)` is $`h(S)` for exactly one $`S`, so
+  $`S \mapsto h S` is a conjugate-linear bijection of $`H^{-s,q}(V)` onto the complex dual of
+  $`H^{s,p}(V)`;
+* $`h` extends the $`L^2` pairing of sections
+  $`(\psi, \varphi) \mapsto \int \langle\!\langle \psi, \varphi \rangle\!\rangle\, \mu`: if $`S`
+  represents the distributional section of a locally integrable section $`\psi` and $`T` that of a
+  test $`\varphi`, then $`h(S, T) = \int g(\psi, \varphi)\, \mu + i \int g(i \psi, \varphi)\, \mu`.
 
 This is the comparison of the density duality with the Hermitian metric, consistent with the
 convention of Mathlib's inner products, which are conjugate linear in the first argument.
 
 ## The argument
 
-Let `e` be the real metric duality. The structure `J` is skew for `e`:
-`e (J S) T = -e S (J T)`. On a test `φ` this is the pointwise identity `g(φ, i w) = -g(i φ, w)`,
-which follows from the invariance of `g`
-(`TauCeti.AlmostComplexStructure.bilinForm_apply_left_eq_neg_apply_right`), and tests are dense
-in `H^{s,p}(V)`
-(`TauCeti.SquareChartPartition.exists_denseRange_bundleTestToBesselPotentialSpace`). The pairing
-is `h S T = e S T + i e (J S) T`. Its real part is `e S T`, so `S` is determined by `h S`, and a
-complex-linear functional `f` is `h S` for the `S` with `e S = re ∘ f`, since
-`e (J S) T = -re f (J T) = -re (i f T) = im f T`.
+Let $`e` be the real metric duality. The structure $`J` is skew for $`e`:
+$`e(J(S), T) = -e(S, J(T))`. On a test $`\varphi` this is the pointwise identity
+$`g(\varphi, i w) = -g(i \varphi, w)`, which follows from the invariance of $`g`
+({name}`TauCeti.AlmostComplexStructure.bilinForm_apply_left_eq_neg_apply_right`), and tests are
+dense in $`H^{s,p}(V)`
+({name}`TauCeti.SquareChartPartition.exists_denseRange_bundleTestToBesselPotentialSpace`). The
+pairing is $`h(S, T) = e(S, T) + i\, e(J(S), T)`. Its real part is $`e(S, T)`, so $`S` is determined
+by $`h(S)`, and a complex-linear functional $`f` is $`h(S)` for the $`S` with $`e S = re \circ f`,
+since
+$`e(J(S), T) = -\operatorname{re} f(J(T)) = -\operatorname{re}(i\, f(T)) = \operatorname{im} f(T)`.
 
 ## Main results
 
-* `exists_besselPotentialHermitianPairing_of_contMDiffRiemannianMetric` in the namespace
-  `TauCeti.SquareChartPartition`: the Hermitian duality of `H^{-s,q}(V)` and `H^{s,p}(V)`.
+* {forward (full := TauCeti.SquareChartPartition.exists_besselPotentialHermitianPairing_of_contMDiffRiemannianMetric)}`exists_besselPotentialHermitianPairing_of_contMDiffRiemannianMetric`
+  in the namespace {name}`TauCeti.SquareChartPartition`: the Hermitian duality of $`H^{-s,q}(V)` and
+  $`H^{s,p}(V)`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
-  (Sobolev spaces on compact manifolds and the duality of `H^s` and `H^{-s}` through the `L²`
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
+  (Sobolev spaces on compact manifolds and the duality of $`H^s` and $`H^{-s}` through the $`L^2`
   pairing of a fibre metric and a smooth positive density).
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, §1.2 (Hermitian structures
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, §1.2 (Hermitian structures
   and their real parts).
 -/
 
@@ -93,7 +101,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q]
   {μ : Cₛ^∞⟮𝓘(ℝ, E); ℝ, DensityBundle 𝓘(ℝ, E) M⟯}
 
-/-- Multiplication by `i` on the tests of the complex vector bundle `V`. -/
+/-- Multiplication by $`i` on the tests of the complex vector bundle {lean}`V`. -/
 private def smulITest : BundleTest 𝓘(ℝ, E) F V →L[ℝ] BundleTest 𝓘(ℝ, E) F V :=
   BundleTest.mapCLM (fun x ↦ (Complex.smulIEquiv (V x)).toLinearMap)
     ((smulIDiffeomorph 𝓘(ℝ, E) F ∞ V).contMDiff.congr fun v ↦ by simp)
@@ -104,8 +112,8 @@ private theorem smulITest_apply (φ : BundleTest 𝓘(ℝ, E) F V) (x : M) :
     smulITest φ x = Complex.I • φ x := by
   simp [smulITest, BundleTest.mapCLM_apply]
 
-/-- If `T ∈ H^{s,p}` represents the distributional section of a test `φ`, then `J T` represents
-that of the test `i φ`. -/
+/-- If $`T \in H^{s,p}` represents the distributional section of a test {lean}`φ`, then $`J(T)`
+represents that of the test $`i \varphi`. -/
 private theorem besselPotentialToDistribution_besselPotentialComplexStructureL_eq_smulITest
     (B : SquareChartPartition κ 𝓘(ℝ, E) (F →L[ℝ] ℝ)
       (fun x ↦ V x →L[ℝ] DensityBundle 𝓘(ℝ, E) M x))
@@ -121,10 +129,10 @@ private theorem besselPotentialToDistribution_besselPotentialComplexStructureL_e
   rw [smulITest_apply]
 
 omit [p.HolderConjugate q] in
-/-- **Multiplication by `i` is skew for the metric duality.** Let multiplication by `i` be skew for
-the metric `g`. If `e` pairs `H^{-s,q}` with `H^{s,p}` as the metric duality does on tests, then
-`e (J S) T = -e S (J T)`: on a test `φ` this is the pointwise identity `g(φ, i w) = -g(i φ, w)`,
-and tests are dense. -/
+/-- *Multiplication by $`i` is skew for the metric duality.* Let multiplication by $`i` be skew for
+the metric {lean}`g`. If {lean}`e` pairs $`H^{-s,q}` with $`H^{s,p}` as the metric duality does on
+tests, then $`e(J(S), T) = -e(S, J(T))`: on a test $`\varphi` this is the pointwise identity
+$`g(\varphi, i w) = -g(i \varphi, w)`, and tests are dense. -/
 private theorem besselPotentialComplexStructureL_skew
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, E) ∞ F V)
     (hJ : ∀ x (v w : V x), g.inner x (Complex.I • v) w = -g.inner x v (Complex.I • w))
@@ -163,8 +171,8 @@ private theorem besselPotentialComplexStructureL_skew
 omit [CompactSpace M] [NormedSpace ℂ F] [∀ x, Module ℂ (V x)] [∀ x, IsScalarTower ℝ ℂ (V x)]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [∀ x, ContinuousConstSMul ℂ (V x)] [VectorBundle ℂ F V] [p.HolderConjugate q] in
-/-- The continuous real-bilinear pairing `(S, T) ↦ e S T + i e (J S) T` built from a real duality
-`e` and an endomorphism `J` of `H^{-s,q}`. -/
+/-- The continuous real-bilinear pairing $`(S, T) \mapsto e(S, T) + i\, e(J(S), T)` built from a
+real duality {lean}`e` and an endomorphism {lean}`J` of $`H^{-s,q}`. -/
 private theorem exists_besselPotentialPairing_eq_add_I_mul
     (B : SquareChartPartition κ 𝓘(ℝ, E) (F →L[ℝ] ℝ)
       (fun x ↦ V x →L[ℝ] DensityBundle 𝓘(ℝ, E) M x))
@@ -183,25 +191,28 @@ private theorem exists_besselPotentialPairing_eq_add_I_mul
       (ContinuousLinearMap.lsmul ℝ ℂ Complex.I ∘L Complex.ofRealCLM) ∘L
         e.toContinuousLinearMap ∘L J, fun S T ↦ by simp⟩
 
-/-- **Hermitian duality of the bundle Bessel-potential spaces.** Let `M` be compact, `1 < p < ∞`
-and `1 / p + 1 / q = 1`, let `g` be a smooth fibre metric on the complex vector bundle `V`
-invariant under multiplication by `i`, the real part of a smooth Hermitian metric, and `μ` a
-smooth density on `M` without zeros. For square chart partitions `B` and `C` of the
-dual-density bundle `V →L |Λ|`, with the complex structures `J` of multiplication by `i`
-(`TauCeti.SquareChartPartition.besselPotentialComplexStructureL`), there is a continuous
-real-bilinear pairing `h` between the Bessel-potential spaces `H^{-s,q}` of `C` and `H^{s,p}` of
-`B`, both made of distributional sections of `V`, such that:
+/-- *Hermitian duality of the bundle Bessel-potential spaces.* Let {lean}`M` be compact,
+$`1 < p < \infty` and $`1 / p + 1 / q = 1`, let {lean}`g` be a smooth fibre metric on the complex
+vector bundle {lean}`V` invariant under multiplication by $`i`, the real part of a smooth Hermitian
+metric, and {lean}`μ` a smooth density on {lean}`M` without zeros. For square chart partitions
+{lean}`B` and {lean}`C` of the dual-density bundle $`V \to L |\Lambda|`, with the complex structures
+$`J` of multiplication by $`i`
+({name}`TauCeti.SquareChartPartition.besselPotentialComplexStructureL`), there is a continuous
+real-bilinear pairing $`h` between the Bessel-potential spaces $`H^{-s,q}` of {lean}`C` and
+$`H^{s,p}` of {lean}`B`, both made of distributional sections of {lean}`V`, such that:
 
-* `h` is complex linear in `T ∈ H^{s,p}`: `h S (J T) = i h S T`;
-* `h` is conjugate linear in `S ∈ H^{-s,q}`: `h (J S) T = -(i h S T)`;
-* every continuous real-linear `f : H^{s,p} → ℂ` which is complex linear, `f (J T) = i f T`, is
-  `h S` for exactly one `S`;
-* if `T` represents the distributional section of a test `φ` of `V`, then `h S T` is
-  `S (g(φ, ·) μ) + i (J S) (g(φ, ·) μ)`, the values at the dual-density test `x ↦ g(φ x, ·) μ x`
-  of the distributional sections represented by `S` and `J S`;
-* in particular, if `S` moreover represents the distributional section of a locally integrable
-  section `ψ`, then `h S T = ∫ g(ψ, φ) μ + i ∫ g(i ψ, φ) μ`, the integral of the Hermitian form
-  `⟪ψ, φ⟫` against `μ`. -/
+* $`h` is complex linear in $`T \in H^{s,p}`: $`h(S, J(T)) = i\, h(S, T)`;
+* $`h` is conjugate linear in $`S \in H^{-s,q}`: $`h(J(S), T) = -(i\, h(S, T))`;
+* every continuous real-linear $`f : H^{s,p} \to \mathbb{C}` which is complex linear,
+  $`f(J(T)) = i\, f(T)`, is $`h(S)` for exactly one $`S`;
+* if $`T` represents the distributional section of a test $`\varphi` of {lean}`V`, then $`h(S, T)`
+  is $`S(g(\varphi, \cdot)\, \mu) + i\, (J(S))(g(\varphi, \cdot)\, \mu)`, the values at the
+  dual-density test $`x \mapsto g(\varphi x, \cdot) \mu x` of the distributional sections
+  represented by $`S` and $`J(S)`;
+* in particular, if $`S` moreover represents the distributional section of a locally integrable
+  section $`\psi`, then $`h(S, T) = \int g(\psi, \varphi)\, \mu + i \int g(i \psi, \varphi)\, \mu`,
+  the integral of the Hermitian form $`\langle\!\langle \psi, \varphi \rangle\!\rangle` against
+  {lean}`μ`. -/
 theorem exists_besselPotentialHermitianPairing_of_contMDiffRiemannianMetric
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, E) ∞ F V)
     (hI : ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w)

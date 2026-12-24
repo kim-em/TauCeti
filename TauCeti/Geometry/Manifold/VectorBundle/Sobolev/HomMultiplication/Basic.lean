@@ -12,56 +12,64 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bilinear
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Multilinear.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Sobolev sections of real hom and multilinear bundles with sections
 
-Let `A` be a finite bundle atlas of a real vector bundle `V₁` over a manifold modelled on a real
-inner product space `E`, and `V₂` a real vector bundle such that the closures of the chart domains
-of `A` lie in the base sets of the preferred trivializations of `V₂`. This file collects the steps
-shared by every construction of the action `x ↦ α x (ξ x)` of Sobolev sections `α` of the hom
-bundle `x ↦ V₁ x →L[ℝ] V₂ x` on Sobolev sections `ξ` of `V₁` as a bilinear map
-`TauCeti.SectionChartData.bilinOfAeEq`: whichever exponents and orders the factors have, the
-analytic input is only that `x ↦ φ x (s x)` represents a Sobolev section of `V₂` whenever `φ` and
-`s` represent the factors.
+Let $`A` be a finite bundle atlas of a real vector bundle $`V_1` over a manifold modelled on a real
+inner product space $`E`, and $`V_2` a real vector bundle such that the closures of the chart
+domains of $`A` lie in the base sets of the preferred trivializations of $`V_2`. This file collects
+the steps shared by every construction of the action $`x \mapsto \alpha(x)(\xi(x))` of Sobolev
+sections $`\alpha` of the hom bundle with fibre at $`x` the continuous $`\mathbb{R}`-linear maps
+from $`V_1(x)` to $`V_2(x)` on Sobolev sections $`\xi` of $`V_1` as a bilinear map
+{name}`TauCeti.SectionChartData.bilinOfAeEq`: whichever exponents and orders the factors have, the
+analytic input is only that $`x \mapsto \varphi(x)(s(x))` represents a Sobolev section of $`V_2`
+whenever $`\varphi` and $`s` represent the factors.
 
-It also contains the chartwise coordinate expansion for the action `x ↦ α x (fun l ↦ ξ l x)` of
-sections `α` of the bundle `x ↦ ContinuousMultilinearMap ℝ (fun _ : ι ↦ V₁ x) (V₂ x)` of
-continuous multilinear maps on families of sections `ξ l` of `V₁`, read in the charts of
-`TauCeti.FiniteBundleAtlas.continuousMultilinearMap`: the coordinates of the reading of the
-product are constant-coefficient combinations of products of one coordinate of the reading of `α`
-with one coordinate of the reading of each `ξ l`.
+It also contains the chartwise coordinate expansion for the action
+$`x \mapsto \alpha(x)(l \mapsto \xi(l)(x))` of sections $`\alpha` of the bundle with fibre at $`x`
+the continuous $`\mathbb{R}`-multilinear maps from the $`\iota`-indexed families in $`V_1(x)` to
+$`V_2(x)` of continuous multilinear maps on families of sections $`\xi l` of $`V_1`, read in the
+charts of {name}`TauCeti.FiniteBundleAtlas.continuousMultilinearMap`: the coordinates of the reading
+of the product are constant-coefficient combinations of products of one coordinate of the reading of
+$`\alpha` with one coordinate of the reading of each $`\xi l`.
 
 ## Main results
 
-* `TauCeti.SobolevSection.chartProduct_hom`: the chart product of the hom action is the
+* {forward}`TauCeti.SobolevSection.chartProduct_hom`: the chart product of the hom action is the
   application of the chart data.
-* `TauCeti.SobolevSection.chartProduct_hom_ae_eq_coord`: the chart product of represented sections
-  is the reading of the pointwise application of their representatives.
-* `TauCeti.SobolevSection.hasAeProducts_hom_of_represents`: products exist once the pointwise
-  products of representatives represent Sobolev sections.
-* `TauCeti.SobolevSection.exists_value_ae_eq_repr_coord_hom_apply_of_forall_mul`: in a chart, the
-  coordinates of the reading of `x ↦ φ x (s x)` lie in `W^{k,p}` once the products of the
-  coordinates of the readings of `φ` and `s` do;
-  `TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_hom_apply_and_norm_le` bounds
-  their norms by a constant multiple of the sum of the norms of those products.
-* `TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_multilinear_apply_and_norm_le`:
-  the same bound for the reading of `x ↦ φ x (fun l ↦ s l x)` when `φ` is a section of the bundle
-  of continuous multilinear maps, in terms of the products of one coordinate of the reading of `φ`
-  with one coordinate of the reading of each `s l`.
-* `TauCeti.SobolevSection.chartValueL_bilinOfAeEq_hom_ae`,
-  `TauCeti.SobolevSection.chartValueL_bilinOfAeEq_hom_ae_coord`: in every chart the product is
-  the pointwise application of the chart data, and of section representatives.
-* `TauCeti.SobolevSection.lowerOrderL_bilinOfAeEq_hom`: the products at consecutive orders
+* {forward}`TauCeti.SobolevSection.chartProduct_hom_ae_eq_coord`: the chart product of represented
+  sections is the reading of the pointwise application of their representatives.
+* {forward}`TauCeti.SobolevSection.hasAeProducts_hom_of_represents`: products exist once the
+  pointwise products of representatives represent Sobolev sections.
+* {forward}`TauCeti.SobolevSection.exists_value_ae_eq_repr_coord_hom_apply_of_forall_mul`: in a
+  chart, the coordinates of the reading of $`x \mapsto \varphi(x)(s(x))` lie in $`W^{k,p}` once the
+  products of the coordinates of the readings of $`\varphi` and $`s` do;
+  {forward}`TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_hom_apply_and_norm_le`
+  bounds their norms by a constant multiple of the sum of the norms of those products.
+* {forward}`TauCeti.SobolevSection.exists_forall_value_ae_eq_repr_coord_multilinear_apply_and_norm_le`:
+  the same bound for the reading of $`x \mapsto \varphi(x)(l \mapsto s(l)(x))` when $`\varphi` is a
+  section of the bundle of continuous multilinear maps, in terms of the products of one coordinate
+  of the reading of $`\varphi` with one coordinate of the reading of each $`s(l)`.
+* {forward}`TauCeti.SobolevSection.chartValueL_bilinOfAeEq_hom_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_bilinOfAeEq_hom_ae_coord`: in every chart the product
+  is the pointwise application of the chart data, and of section representatives.
+* {forward}`TauCeti.SobolevSection.lowerOrderL_bilinOfAeEq_hom`: the products at consecutive orders
   commute with forgetting the highest weak derivative.
 
-The surface case with `p > 2` is `TauCeti.SobolevSection.homMulSuccL`, the case `k p > n` in every
-dimension is `TauCeti.SobolevSection.homMulOfFinrankLtL`, and the action of `W^{k,∞}` coefficients
-on `W^{k,p}` sections is `TauCeti.SobolevSection.homMulTopL`. For essentially bounded factors in
-`W^{k,p}` the Moser product estimate is
-`TauCeti.SobolevSection.exists_represents_apply_and_norm_le_of_ae_bound`, and its form for
-multilinear coefficient maps is
-`TauCeti.SobolevSection.exists_represents_multilinear_apply_and_norm_le_of_ae_bound`.
+The surface case with $`p > 2` is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Higher")}`TauCeti.SobolevSection.homMulSuccL`,
+the case $`k p > n` in every dimension is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Algebra")}`TauCeti.SobolevSection.homMulOfFinrankLtL`,
+and the action of $`W^{k,\infty}` coefficients on $`W^{k,p}` sections is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Infinity")}`TauCeti.SobolevSection.homMulTopL`.
+For essentially bounded factors in $`W^{k,p}` the Moser product estimate is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Bounded")}`TauCeti.SobolevSection.exists_represents_apply_and_norm_le_of_ae_bound`,
+and its form for multilinear coefficient maps is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Bounded")}`TauCeti.SobolevSection.exists_represents_multilinear_apply_and_norm_le_of_ae_bound`.
 -/
 
 public section
@@ -113,8 +121,9 @@ theorem chartProduct_hom (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p₁ k�
   rw [ContinuousLinearMap.id_apply]
 
 variable {A h} in
-/-- **Chart products of representatives.** If `φ` and `s` represent `α` and `ξ`, then in every
-chart the chart product of `α` and `ξ` is almost everywhere the reading of `x ↦ φ x (s x)`. -/
+/-- *Chart products of representatives.* If {lean}`φ` and {lean}`s` represent {lean}`α` and
+{lean}`ξ`, then in every chart the chart product of {lean}`α` and {lean}`ξ` is almost everywhere the
+reading of $`x \mapsto \varphi(x)(s(x))`. -/
 theorem chartProduct_hom_ae_eq_coord {α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p₁ k₁}
     {ξ : SobolevSection A μ p₂ k₂} {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x}
     (hφ : α.Represents φ) (hs : ξ.Represents s) (i : Fin A.n) :
@@ -127,10 +136,11 @@ theorem chartProduct_hom_ae_eq_coord {α : SobolevSection (A.hom (𝕜 := ℝ) h
       (ae_restrict_mem (A.image i).isOpen.measurableSet)] with z hφz hsz hz
   rw [chartProduct_hom A h α ξ i z, hφz, hsz, A.coord_hom_apply h i φ s hz]
 
-/-- **Products from representatives.** Suppose that whenever `φ` represents a `W^{k₁,p₁}` section
-of the hom bundle and `s` a `W^{k₂,p₂}` section of `V₁`, the section `x ↦ φ x (s x)` represents a
-`W^{k₃,p₃}` section of `V₂`. Then the products of the chart data of hom sections and sections are
-the chart data of `W^{k₃,p₃}` sections of `V₂`. -/
+/-- *Products from representatives.* Suppose that whenever $`\varphi` represents a $`W^{k_1,p_1}`
+section of the hom bundle and $`s` a $`W^{k_2,p_2}` section of {lean}`V₁`, the section
+$`x \mapsto \varphi(x)(s(x))` represents a $`W^{k_3,p_3}` section of {lean}`V₂`. Then the products
+of the chart data of hom sections and sections are the chart data of $`W^{k_3,p_3}` sections of
+{lean}`V₂`. -/
 theorem hasAeProducts_hom_of_represents
     (H : ∀ (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p₁ k₁) (ξ : SobolevSection A μ p₂ k₂)
       (φ : ∀ x, V₁ x →L[ℝ] V₂ x) (s : ∀ x, V₁ x), α.Represents φ → ξ.Represents s →
@@ -146,10 +156,11 @@ theorem hasAeProducts_hom_of_represents
 
 variable (μ) in
 open TopologicalSpace in
-/-- **Constant-coefficient combinations.** If `w al ∈ W^{k,p}(U)` has values `f al` almost
-everywhere on `U` and on `U` the functions `g m` are the combinations `∑ al, c m al * f al` with
-constant coefficients, then each `g m` is almost everywhere on `U` the value of an element of
-`W^{k,p}(U)` of norm at most `(∑ m, ∑ al, ‖c m al‖) ∑ al, ‖w al‖`. -/
+/-- *Constant-coefficient combinations.* If $`w al \in W^{k,p}(U)` has values $`f(al)` almost
+everywhere on {lean}`U` and on {lean}`U` the functions {lean}`g m` are the combinations
+$`\sum_{al} c(m, al) \, f(al)` with constant coefficients, then each {lean}`g m` is almost
+everywhere on {lean}`U` the value of an element of $`W^{k,p}(U)` of norm at most
+$`\left(\sum_m \sum_{al} \|c(m, al)\|\right) \sum_{al} \|w(al)\|`. -/
 private theorem exists_value_ae_eq_of_eq_sum_mul_and_norm_le {ι κ : Type*} [Fintype ι]
     [Fintype κ] {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ} {U : Opens E} (c : ι → κ → ℝ)
     {f : κ → E → ℝ} {g : ι → E → ℝ} (w : κ → Wkp μ U p k)
@@ -178,13 +189,13 @@ private theorem exists_value_ae_eq_of_eq_sum_mul_and_norm_le {ι κ : Type*} [Fi
 
 variable (μ) in
 open Module TopologicalSpace in
-/-- **Coordinates of the product reading, with a norm bound.** There is a constant `K`, depending
-only on the model fibres, with the following property. In chart `j`, on an open set `U` inside the
-chart image, suppose that the products of the coordinates of the reading of `φ` with those of the
-reading of `s` are almost everywhere on `U` the values of `w al ∈ W^{k,p}(U)`. Then every
-coordinate of the reading of `x ↦ φ x (s x)` is the value of an element of `W^{k,p}(U)` of norm
-at most `K ∑ al, ‖w al‖`: these coordinates are combinations of those products with constant
-coefficients. -/
+/-- *Coordinates of the product reading, with a norm bound.* There is a constant $`K`, depending
+only on the model fibres, with the following property. In chart $`j`, on an open set $`U` inside the
+chart image, suppose that the products of the coordinates of the reading of $`\varphi` with those of
+the reading of $`s` are almost everywhere on $`U` the values of $`w al \in W^{k,p}(U)`. Then every
+coordinate of the reading of $`x \mapsto \varphi(x)(s(x))` is the value of an element of
+$`W^{k,p}(U)` of norm at most $`K \sum_{al} \|w(al)\|`: these coordinates are combinations of those
+products with constant coefficients. -/
 theorem exists_forall_value_ae_eq_repr_coord_hom_apply_and_norm_le (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (k : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} {j : Fin A.n} {U : Opens E},
@@ -214,13 +225,14 @@ theorem exists_forall_value_ae_eq_repr_coord_hom_apply_and_norm_le (p : ℝ≥0�
 
 variable (μ) in
 open Module TopologicalSpace in
-/-- **Coordinates of the multilinear product reading, with a norm bound.** There is a constant
-`K`, depending only on the model fibres, with the following property. In chart `j`, on an open set
-`U` inside the chart image, suppose that the products of a coordinate of the reading of `φ` with
-one coordinate of the reading of each `s l` are almost everywhere on `U` the values of
-`w al ∈ W^{k,p}(U)`. Then every coordinate of the reading of `x ↦ φ x (fun l ↦ s l x)` is the
-value of an element of `W^{k,p}(U)` of norm at most `K ∑ al, ‖w al‖`: these coordinates are
-combinations of those products with constant coefficients. -/
+/-- *Coordinates of the multilinear product reading, with a norm bound.* There is a constant $`K`,
+depending only on the model fibres, with the following property. In chart $`j`, on an open set $`U`
+inside the chart image, suppose that the products of a coordinate of the reading of $`\varphi` with
+one coordinate of the reading of each $`s(l)` are almost everywhere on $`U` the values of
+$`w al \in W^{k,p}(U)`. Then every coordinate of the reading of
+$`x \mapsto \varphi(x)(l \mapsto s(l)(x))` is the value of an element of $`W^{k,p}(U)` of norm at
+most $`K \sum_{al} \|w(al)\|`: these coordinates are combinations of those products with constant
+coefficients. -/
 theorem exists_forall_value_ae_eq_repr_coord_multilinear_apply_and_norm_le {ι : Type*}
     [Fintype ι] [DecidableEq ι] (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {φ : ∀ x, ContinuousMultilinearMap ℝ (fun _ : ι ↦ V₁ x) (V₂ x)}
@@ -266,11 +278,11 @@ theorem exists_forall_value_ae_eq_repr_coord_multilinear_apply_and_norm_le {ι :
   exact hrepr _ _ m
 
 open Module TopologicalSpace in
-/-- **Coordinates of the product reading.** In chart `j`, on an open set `U` inside the chart
-image, if every product of a coordinate of the reading of `φ` with a coordinate of the reading of
-`s` is almost everywhere on `U` the value of an element of `W^{k,p}(U)`, then so is every
-coordinate of the reading of `x ↦ φ x (s x)`: these coordinates are combinations of those
-products with constant coefficients. -/
+/-- *Coordinates of the product reading.* In chart {lean}`j`, on an open set {lean}`U` inside the
+chart image, if every product of a coordinate of the reading of {lean}`φ` with a coordinate of the
+reading of {lean}`s` is almost everywhere on {lean}`U` the value of an element of $`W^{k,p}(U)`,
+then so is every coordinate of the reading of $`x \mapsto \varphi(x)(s(x))`: these coordinates are
+combinations of those products with constant coefficients. -/
 theorem exists_value_ae_eq_repr_coord_hom_apply_of_forall_mul {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
     {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} {j : Fin A.n} {U : Opens E}
     (hU : (U : Set E) ⊆ A.image j)
@@ -305,8 +317,8 @@ theorem chartValueL_bilinOfAeEq_hom_ae (α : SobolevSection (A.hom (𝕜 := ℝ)
       (image_ofBaseSet_subset A h) H α ξ j).trans
         (Eventually.of_forall fun z ↦ chartProduct_hom A h α ξ j z))
 
-/-- **Sections.** If the chart data of `α` and `ξ` are the readings of sections `φ` and `s`, those
-of their product are the readings of `x ↦ φ x (s x)`. -/
+/-- *Sections.* If the chart data of {lean}`α` and {lean}`ξ` are the readings of sections {lean}`φ`
+and {lean}`s`, those of their product are the readings of $`x \mapsto \varphi(x)(s(x))`. -/
 theorem chartValueL_bilinOfAeEq_hom_ae_coord
     {α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p₁ k₁} {ξ : SobolevSection A μ p₂ k₂}
     {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} {j : Fin A.n}
@@ -321,9 +333,9 @@ theorem chartValueL_bilinOfAeEq_hom_ae_coord
     ae_restrict_mem (A.image j).isOpen.measurableSet] with z hz hφz hsz hzj
   rw [hz, hφz, hsz, A.coord_hom_apply h j φ s hzj]
 
-/-- **Compatibility with the order.** Forgetting the highest weak derivative of the product of a
-hom section of order `k₁ + 1` and a section of order `k₂ + 1` gives the product at orders `k₁` and
-`k₂` of the factors regarded as one order rougher. -/
+/-- *Compatibility with the order.* Forgetting the highest weak derivative of the product of a hom
+section of order $`k_1 + 1` and a section of order $`k_2 + 1` gives the product at orders {lean}`k₁`
+and {lean}`k₂` of the factors regarded as one order rougher. -/
 theorem lowerOrderL_bilinOfAeEq_hom
     (H₁ : (A.ofBaseSet h).sectionChartData.HasAeProducts (A.hom (𝕜 := ℝ) h).sectionChartData
       A.sectionChartData (ContinuousLinearMap.id ℝ (F₁ →L[ℝ] F₂)) (fun i ↦ i) (fun i ↦ i)

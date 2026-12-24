@@ -8,35 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Rellich
 public import TauCeti.Analysis.Sobolev.W1p.CompactMultiplication.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact multiplication by rough sections of a real hom bundle
 
-For finite-dimensional real bundles over a compact boundaryless manifold of positive dimension
-`n`, an order-zero Sobolev section of the real hom bundle with exponent `p > n` acts boundedly on
-`W^{1,q}` sections with values in `W^{0,q}`, for every finite `1 ≤ q ≤ p`. For each fixed
-coefficient the operator is compact. On a closed surface this includes every finite `1 < q ≤ p`,
-including `q = p`, `q = 2` and `q < 2`, as well as the natural endpoint `q = 1`. The surface case
-supplies the boundaryless case `ℓ = k = 1` of McDuff--Salamon, Lemma C.2.2. Bordered surfaces
-and higher-order cases are not covered here.
+For finite-dimensional real bundles over a compact boundaryless manifold of positive dimension $`n`,
+an order-zero Sobolev section of the real hom bundle with exponent $`p > n` acts boundedly on
+$`W^{1,q}` sections with values in $`W^{0,q}`, for every finite $`1 \le q \le p`. For each fixed
+coefficient the operator is compact. On a closed surface this includes every finite $`1 < q \le p`,
+including $`q = p`, $`q = 2` and $`q < 2`, as well as the natural endpoint $`q = 1`. The surface
+case supplies the boundaryless case $`\mathcal{l} = k = 1` of McDuff--Salamon, Lemma C.2.2. Bordered
+surfaces and higher-order cases are not covered here.
 
 The construction uses the native finite-atlas Sobolev spaces. Interior mixed multiplication and
-Rellich compactness are transferred between charts and glued over a finite cover. The hom bundle
-is over `ℝ`, so the coefficient need not be complex linear; no nonzero-rank assumption is made.
+Rellich compactness are transferred between charts and glued over a finite cover. The hom bundle is
+over $`\mathbb{R}`, so the coefficient need not be complex linear; no nonzero-rank assumption is
+made.
 
 ## Main declarations
 
-* `TauCeti.SobolevSection.homMulL`: the bounded real bilinear multiplication operator; it is
-  linear and continuous in the coefficient as an operator on the section space.
-* `TauCeti.SobolevSection.chartValueL_homMulL_ae`,
-  `TauCeti.SobolevSection.chartValueL_homMulL_ae_coord`: agreement with chart readings and
+* {forward}`TauCeti.SobolevSection.homMulL`: the bounded real bilinear multiplication operator; it
+  is linear and continuous in the coefficient as an operator on the section space.
+* {forward}`TauCeti.SobolevSection.chartValueL_homMulL_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_homMulL_ae_coord`: agreement with chart readings and
   with actual section representatives.
-* `TauCeti.SobolevSection.exists_norm_homMulL_apply_le`: a uniform bilinear norm estimate.
-* `TauCeti.SobolevSection.isCompactOperator_homMulL`: compactness with each coefficient fixed.
+* {forward}`TauCeti.SobolevSection.exists_norm_homMulL_apply_le`: a uniform bilinear norm estimate.
+* {forward}`TauCeti.SobolevSection.isCompactOperator_homMulL`: compactness with each coefficient
+  fixed.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Lemma C.2.2.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Lemma C.2.2.
 -/
 
 public section
@@ -377,10 +382,10 @@ private theorem exists_homMulComponents (hp : (finrank ℝ E : ℝ≥0) < p) (hq
     (fun i ↦ hPj i j) (hcov j) (f j m) _ (hf j m)
   exact ⟨Φ, fun α ξ j m ↦ hΦ j m α ξ⟩
 
-/-- **Bounded multiplication by rough hom sections.** On a positive-dimensional base with
-`dim E < p < ∞` and `1 ≤ q ≤ p`, there is a bounded real bilinear action of order-zero `Lᵖ` hom
-sections on `W^{1,q}` sections, valued in the native `W^{0,q}` space of the target bundle.
-Its chart readings are pointwise application of coefficient readings to input readings. -/
+/-- *Bounded multiplication by rough hom sections.* On a positive-dimensional base with
+$`\dim E < p < \infty` and $`1 \le q \le p`, there is a bounded real bilinear action of order-zero
+$`L^p` hom sections on $`W^{1,q}` sections, valued in the native $`W^{0,q}` space of the target
+bundle. Its chart readings are pointwise application of coefficient readings to input readings. -/
 theorem exists_homMulL (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p) :
     ∃ T : SobolevSection (A.hom (𝕜 := ℝ) h) μ p 0 →L[ℝ]
       SobolevSection A μ q 1 →L[ℝ] SobolevSection (A.ofBaseSet h) μ q 0,
@@ -427,7 +432,7 @@ def homMulL (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p) :
       SobolevSection A μ q 1 →L[ℝ] SobolevSection (A.ofBaseSet h) μ q 0 :=
   (exists_homMulL A h μ hp hqp).choose
 
-/-- The chart readings of hom multiplication are pointwise application over `ℝ`. -/
+/-- The chart readings of hom multiplication are pointwise application over $`\mathbb{R}`. -/
 theorem chartValueL_homMulL_ae (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p 0) (ξ : SobolevSection A μ q 1)
     (j : Fin A.n) :
@@ -484,8 +489,10 @@ theorem value_homMulL_component_ae (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q
   have hv := congrArg (fun v ↦ (finBasis ℝ F₂).repr v m) (hy.symm.trans hz)
   simpa only [(finBasis ℝ F₂).repr_sum_self] using hv
 
-/-- There is one nonnegative constant `C`, independent of the coefficient `α` and section `ξ`,
-such that `‖homMulL A h μ hp hqp α ξ‖ ≤ C * ‖α‖ * ‖ξ‖` for every pair of native sections. -/
+/-- There is one nonnegative constant $`C`, independent of the coefficient $`\alpha` and section
+$`\xi`, such that
+{lean}`fun (C : ℝ) (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p 0) (ξ : SobolevSection A μ q 1) => ‖homMulL A h μ hp hqp α ξ‖ ≤ C * ‖α‖ * ‖ξ‖`
+for every pair of native sections. -/
 theorem exists_norm_homMulL_apply_le (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p 0)
       (ξ : SobolevSection A μ q 1), ‖homMulL A h μ hp hqp α ξ‖ ≤ C * ‖α‖ * ‖ξ‖ := by
@@ -502,9 +509,9 @@ theorem exists_norm_homMulL_apply_le (hp : (finrank ℝ E : ℝ≥0) < p) (hqp :
     SobolevSection (A.ofBaseSet h) μ q 0) := inferInstance
   exact ⟨‖homMulL A h μ hp hqp‖, norm_nonneg _, (homMulL A h μ hp hqp).le_opNorm₂⟩
 
-/-- **Compact multiplication by a rough real hom section.** For every fixed order-zero
-coefficient of exponent `p > dim E`, its action `W^{1,q}(V₁) → W^{0,q}(V₂)` is compact for every
-finite `1 ≤ q ≤ p`. Compactness is asserted in the section variable with the coefficient fixed. -/
+/-- *Compact multiplication by a rough real hom section.* For every fixed order-zero coefficient of
+exponent $`p > \dim E`, its action $`W^{1,q}(V_1) \to W^{0,q}(V_2)` is compact for every finite
+$`1 \le q \le p`. Compactness is asserted in the section variable with the coefficient fixed. -/
 theorem isCompactOperator_homMulL (hp : (finrank ℝ E : ℝ≥0) < p) (hqp : q ≤ p)
     (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ p 0) :
     IsCompactOperator (homMulL A h μ hp hqp α) := by

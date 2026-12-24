@@ -12,21 +12,26 @@ public import TauCeti.Topology.VectorBundle.Pullback
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local subbundle frames for the image of an injective differential
 
-For a `C^n` map `f : M → N` (`m + 1 ≤ n`) whose differential `mfderiv I J f x` is injective at
-every `x : M`, pushing forward local frames of `TangentSpace I` along `mfderiv I J f` yields `C^m`
-local subbundle frames of `x ↦ (mfderiv I J f x).toLinearMap.range` inside `f *ᵖ TangentSpace J`
-(`ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv_of_basis`,
-`ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv`). In particular, every `C^n` immersion
-(`n ≠ 0`) of a finite-dimensional manifold admits `C^m` local subbundle frames for its differential
-image (`Manifold.IsImmersion.hasLocalContMDiffSubbundleFrames_range_mfderiv`).
+For a $`C^n` map $`f : M \to N` ($`m + 1 \le n`) whose differential
+$`\operatorname{mfderiv}(I, J, f, x)` is injective at every $`x : M`, pushing forward local frames
+of {name}`TangentSpace` $`I` along $`\operatorname{mfderiv}(I, J, f)` yields $`C^m` local subbundle
+frames of $`x \mapsto \operatorname{range}(\operatorname{mfderiv}(I, J, f, x))` inside the pullback
+{name}`Bundle.Pullback` of {name}`TangentSpace` $`J` along $`f`
+({forward}`ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv_of_basis`,
+{forward}`ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv`). In particular, every $`C^n`
+immersion ($`n \ne 0`) of a finite-dimensional manifold admits $`C^m` local subbundle frames for its
+differential image ({forward}`Manifold.IsImmersion.hasLocalContMDiffSubbundleFrames_range_mfderiv`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Proposition 10.34.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Proposition 10.34.
 -/
 
 public noncomputable section
@@ -41,10 +46,11 @@ variable {𝕜 E V H G M N K : Type*} [NontriviallyNormedField 𝕜]
   [FunLike K M N] [ContinuousMapClass K M N] {f : K} {n m : ℕ∞ω}
   [IsManifold J 1 N] [IsManifold I (m + 1) M]
 
-/-- **Local subbundle frames for the image of an injective differential.** If `f : M → N` is `C^n`
-with `m + 1 ≤ n` and `mfderiv I J f x` is injective at every `x : M`, then pushing forward local
-frames of `TangentSpace I` associated with any basis `b : Module.Basis ι 𝕜 E` gives `C^m` local
-subbundle frames of `(mfderiv I J f x).toLinearMap.range` inside `f *ᵖ TangentSpace J`. -/
+/-- *Local subbundle frames for the image of an injective differential.* If $`f : M \to N` is $`C^n`
+with $`m + 1 \le n` and {lean}`mfderiv I J f x` is injective at every $`x : M`, then pushing forward
+local frames of {name}`TangentSpace` $`I` associated with any basis {lean}`b : Module.Basis ι 𝕜 E`
+gives $`C^m` local subbundle frames of {lean}`(mfderiv I J f x).toLinearMap.range` inside the
+pullback {name}`Bundle.Pullback` of {name}`TangentSpace` $`J` along $`f`. -/
 theorem ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv_of_basis {ι : Type*}
     (b : Module.Basis ι 𝕜 E) (hf : ContMDiff I J n f) (hm : m + 1 ≤ n)
     (hinj : ∀ x, Injective (mfderiv I J (f : M → N) x)) :
@@ -72,7 +78,8 @@ theorem ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv_of_basis {ι : 
   exact (hframe ▸ (e.basisAt b hx).linearIndependent).map' (A x) (LinearMap.ker_eq_bot.2 (hinj x))
 
 /-- Finite-dimensional specialization of
-`ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv_of_basis` using `Module.finBasis 𝕜 E`. -/
+{name}`ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv_of_basis` using
+{lean}`Module.finBasis 𝕜 E`. -/
 theorem ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv [FiniteDimensional 𝕜 E]
     (hf : ContMDiff I J n f) (hm : m + 1 ≤ n)
     (hinj : ∀ x, Injective (mfderiv I J (f : M → N) x)) :
@@ -80,8 +87,9 @@ theorem ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv [FiniteDimensio
       (Fin (Module.finrank 𝕜 E)) (fun x ↦ (mfderiv I J (f : M → N) x).toLinearMap.range) :=
   ContMDiff.hasLocalContMDiffSubbundleFrames_range_mfderiv_of_basis (Module.finBasis 𝕜 E) hf hm hinj
 
-/-- A `C^n` immersion (`n ≠ 0`, `m + 1 ≤ n`) of a finite-dimensional manifold `M` has `C^m` local
-subbundle frames for `(mfderiv I J f x).toLinearMap.range` inside `f *ᵖ TangentSpace J`. -/
+/-- A $`C^n` immersion ($`n \ne 0`, $`m + 1 \le n`) of a finite-dimensional manifold {lean}`M` has
+$`C^m` local subbundle frames for {lean}`(mfderiv I J f x).toLinearMap.range` inside
+the pullback {name}`Bundle.Pullback` of {name}`TangentSpace` $`J` along $`f`. -/
 theorem Manifold.IsImmersion.hasLocalContMDiffSubbundleFrames_range_mfderiv
     [FiniteDimensional 𝕜 E] (hf : Manifold.IsImmersion I J n f) (hn : n ≠ 0) (hm : m + 1 ≤ n) :
     TauCeti.HasLocalContMDiffSubbundleFrames (E := (f : M → N) *ᵖ (TangentSpace J)) I m V

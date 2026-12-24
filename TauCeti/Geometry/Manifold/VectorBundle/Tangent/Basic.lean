@@ -14,150 +14,165 @@ public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tangent-bundle trivializations, coordinate changes on `T(TM)`, and open submanifolds
+# Tangent-bundle trivializations, coordinate changes on $`T(TM)`, and open submanifolds
 
-The canonical tangent-bundle trivialization at a point `x` is built from the chart at `x`, so on
-the fibre over `x` itself it is the identity.  This file records that fact in both directions, and
+The canonical tangent-bundle trivialization at a point $`x` is built from the chart at $`x`, so on
+the fibre over $`x` itself it is the identity. This file records that fact in both directions, and
 notes that reading a tangent vector through the preferred trivializations of two charts is the
-tangent coordinate change between them, which is `C^n` in the base point. Consequently the
-differential of the preferred chart at `x` undoes the extension `FiberBundle.extend` of a tangent
-vector at `x`, so differentiating a function along that extension near `x` is differentiating its
-coordinate expression.
+tangent coordinate change between them, which is $`C^n` in the base point. Consequently the
+differential of the preferred chart at $`x` undoes the extension {name}`FiberBundle.extend` of a
+tangent vector at $`x`, so differentiating a function along that extension near $`x` is
+differentiating its coordinate expression.
 
 It then computes the coordinate changes of the tangent bundle of the tangent bundle: a tangent
-vector `(u, w)` to `TM` at a point with `x`-coordinates `u`, read in the tangent-bundle chart
-centred at the zero vector over `x₀`, has base component the tangent coordinate change of `u`, and
-fibre component the product-rule sum of the derivative of that coordinate change in the base point
-and the coordinate change applied to `w`.  This is the transformation law obeyed by a second-order
-vector field on `TM`, such as a geodesic spray, when it is carried between tangent-bundle charts.
-On a boundaryless manifold the change of charts of `TM` itself is `(q, u) ↦ (φ q, Dφ_q u)`, for
-the change of base charts `φ`.
+vector $`(u, w)` to $`TM` at a point with $`x`-coordinates $`u`, read in the tangent-bundle chart
+centred at the zero vector over $`x_0`, has base component the tangent coordinate change of $`u`,
+and fibre component the product-rule sum of the derivative of that coordinate change in the base
+point and the coordinate change applied to $`w`. This is the transformation law obeyed by a
+second-order vector field on $`TM`, such as a geodesic spray, when it is carried between
+tangent-bundle charts. On a boundaryless manifold the change of charts of $`TM` itself is
+$`(q, u) \mapsto (\varphi(q), D\varphi_q(u))`, for the change of base charts $`\varphi`.
 
 It then identifies the tangent spaces of an open submanifold with those of its ambient manifold
 and shows that, near each point, the inverse tangent-bundle trivializations agree under that
 identification.
 
-It then identifies the tangent space of a product manifold with the product of the tangent
-spaces of the factors and shows that differentials of product maps act componentwise.
-`TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic` treats product tangent coordinate
-changes and trivializations. For disjoint unions see
-`TauCeti.Geometry.Manifold.VectorBundle.Tangent.Sum`.
+It then identifies the tangent space of a product manifold with the product of the tangent spaces of
+the factors and shows that differentials of product maps act componentwise.
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic` treats product tangent
+coordinate changes and trivializations. For disjoint unions see
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Tangent.Sum`.
 
 ## Main results
 
-* `TangentBundle.mem_trivializationAt_baseSet_of_mem_extChartAt_source` and
-  `TangentBundle.extChartAt_symm_mem_trivializationAt_baseSet`: the source of the extended chart
-  at `x`, and the image of its target under the inverse chart, lie in the base set of the
-  canonical trivialization at `x`.
-* `TangentBundle.chartFrame`: the canonical tangent trivialization of the intrinsic chart source
-  at its centre, which covers the whole source
-  (`TangentBundle.trivializationAt_chartSource_baseSet`).
-* `TangentBundle.extChartAt_symm_eq_tangentMap`: at interior coordinates the inverse
+* {forward}`TangentBundle.mem_trivializationAt_baseSet_of_mem_extChartAt_source` and
+  {forward}`TangentBundle.extChartAt_symm_mem_trivializationAt_baseSet`: the source of the extended
+  chart at $`x`, and the image of its target under the inverse chart, lie in the base set of the
+  canonical trivialization at $`x`.
+* {forward}`TangentBundle.chartFrame`: the canonical tangent trivialization of the intrinsic chart
+  source at its centre, which covers the whole source
+  ({forward}`TangentBundle.trivializationAt_chartSource_baseSet`).
+* {forward}`TangentBundle.extChartAt_symm_eq_tangentMap`: at interior coordinates the inverse
   tangent chart is the tangent map of the inverse base chart.
-* `TangentBundle.trivializationAt_snd_eq_tangentCoordChange`: the fibre coordinate at `x` of a
-  vector at `y` is the tangent coordinate change from the chart at `y` to the chart at `x`, applied
-  to that vector, and `TangentBundle.coe_chartAt_snd` is the same statement for the chart of the
-  tangent bundle at a vector.
-* `TangentBundle.mdifferentiableAt_trivializationAt_symm_apply` and
-  `TangentBundle.trivializationAt_symm_apply_self`: a vector field with constant coordinates in
-  the canonical trivialization at `x` is differentiable at `x` and takes the value `u` there.
-* `TauCeti.Manifold.mfderiv_atlas_eq_continuousLinearMapAt`: the derivative of an atlas chart
-  is the actual continuous linear map of its tangent-core trivialization.
-* `TauCeti.Manifold.continuousLinearMapAt_trivializationAt_self` and
-  `TauCeti.Manifold.symmL_trivializationAt_self`: the canonical trivialization at `x` and its
-  inverse act as the identity on the fibre over `x`.
-* `TauCeti.Manifold.extChartAt_tangent_self_snd`: in the tangent-bundle chart at `v`, the fibre
-  coordinate of `v` is `v` itself.
-* `TangentBundle.extChartAt_modelSpace_apply` and `TangentBundle.extChartAt_modelSpace_symm_apply`:
-  the charts of the tangent bundle of a model space `E` identify `w ∈ T_q E` with `(q, w)`.
-* `TauCeti.Manifold.extChartAt_tangent_symm_mem_baseSet_and_snd`: a point with coordinates `y` in
-  the tangent-bundle chart at `v` lies over the base set of the trivialization at `v.proj`, with
-  fibre coordinate `y.2` there.
-* `TauCeti.Manifold.extend_eq_trivializationAt_symm`: the extension of a tangent vector `w` at `x`
-  is the vector field with constant coordinates `w` in the canonical trivialization at `x`.
-* `TauCeti.Manifold.inTangentCoordinates_eq_self_of_eq`: a field of linear maps read in the tangent
-  coordinates of a point with the same base points is unchanged, and
-  `TauCeti.Manifold.inCoordinates_tangentSpace_self` is the same statement for a single map;
-  consequently a family of endomorphisms `L u q` continuous in tangent coordinates is continuous
-  in `u` for each fixed `q` (`TauCeti.Manifold.continuous_of_continuousAt_inTangentCoordinates`);
-  `TauCeti.Manifold.inCoordinates_tangentSpace_congr` replaces the target base points by equal
-  points.
-* `TauCeti.Manifold.localFrame_trivializationAt_self`: consequently its local frame at `x` is the
-  chosen basis of the model space.
-* `TauCeti.Manifold.inverse_mfderiv_extChartAt`: the inverse of the differential of an extended
-  chart is the inverse of the canonical tangent-bundle trivialization at its centre.
-* `TauCeti.Manifold.mfderiv_extChartAt_extend`: the differential of the preferred chart at `x`
-  sends the extension `FiberBundle.extend E w` of a tangent vector at `x` back to `w`.
-* `TauCeti.Manifold.mvfderiv_extend_eventuallyEq`: consequently, near `x`, differentiating a
-  function along that extension is differentiating its coordinate expression along `w`.
-* `TauCeti.Manifold.contDiffOn_tangentCoordChange`: the tangent coordinate change between the
-  charts at two points is `C^n` on the overlap of their sources, read in the chart at the first
+* {forward}`TangentBundle.trivializationAt_snd_eq_tangentCoordChange`: the fibre coordinate at $`x`
+  of a vector at $`y` is the tangent coordinate change from the chart at $`y` to the chart at $`x`,
+  applied to that vector, and {forward}`TangentBundle.coe_chartAt_snd` is the same statement for the
+  chart of the tangent bundle at a vector.
+* {forward}`TangentBundle.mdifferentiableAt_trivializationAt_symm_apply` and
+  {forward}`TangentBundle.trivializationAt_symm_apply_self`: a vector field with constant
+  coordinates in the canonical trivialization at $`x` is differentiable at $`x` and takes the value
+  $`u` there.
+* {forward}`TauCeti.Manifold.mfderiv_atlas_eq_continuousLinearMapAt`: the derivative of an atlas
+  chart is the actual continuous linear map of its tangent-core trivialization.
+* {forward}`TauCeti.Manifold.continuousLinearMapAt_trivializationAt_self` and
+  {forward}`TauCeti.Manifold.symmL_trivializationAt_self`: the canonical trivialization at $`x` and
+  its inverse act as the identity on the fibre over $`x`.
+* {forward}`TauCeti.Manifold.extChartAt_tangent_self_snd`: in the tangent-bundle chart at $`v`, the
+  fibre coordinate of $`v` is $`v` itself.
+* {forward}`TangentBundle.extChartAt_modelSpace_apply` and
+  {forward}`TangentBundle.extChartAt_modelSpace_symm_apply`: the charts of the tangent bundle of a
+  model space $`E` identify $`w \in T_q E` with $`(q, w)`.
+* {forward}`TauCeti.Manifold.extChartAt_tangent_symm_mem_baseSet_and_snd`: a point with coordinates
+  $`y` in the tangent-bundle chart at $`v` lies over the base set of the trivialization at
+  {name}`Bundle.TotalSpace.proj` of $`v`, with fibre coordinate $`y_2` there.
+* {forward}`TauCeti.Manifold.extend_eq_trivializationAt_symm`: the extension of a tangent vector
+  $`w` at $`x` is the vector field with constant coordinates $`w` in the canonical trivialization at
+  $`x`.
+* {forward}`TauCeti.Manifold.inTangentCoordinates_eq_self_of_eq`: a field of linear maps read in the
+  tangent coordinates of a point with the same base points is unchanged, and
+  {forward}`TauCeti.Manifold.inCoordinates_tangentSpace_self` is the same statement for a single
+  map; consequently a family of endomorphisms $`L(u, q)` continuous in tangent coordinates is
+  continuous in $`u` for each fixed $`q`
+  ({forward}`TauCeti.Manifold.continuous_of_continuousAt_inTangentCoordinates`);
+  {forward}`TauCeti.Manifold.inCoordinates_tangentSpace_congr` replaces the target base points by
+  equal points.
+* {forward}`TauCeti.Manifold.localFrame_trivializationAt_self`: consequently its local frame at $`x`
+  is the chosen basis of the model space.
+* {forward}`TauCeti.Manifold.inverse_mfderiv_extChartAt`: the inverse of the differential of an
+  extended chart is the inverse of the canonical tangent-bundle trivialization at its centre.
+* {forward}`TauCeti.Manifold.mfderiv_extChartAt_extend`: the differential of the preferred chart at
+  $`x` sends the extension {name}`FiberBundle.extend` applied to $`E` and $`w` of a tangent vector
+  at $`x` back to $`w`.
+* {forward}`TauCeti.Manifold.mvfderiv_extend_eventuallyEq`: consequently, near $`x`, differentiating
+  a function along that extension is differentiating its coordinate expression along $`w`.
+* {forward}`TauCeti.Manifold.contDiffOn_tangentCoordChange`: the tangent coordinate change between
+  the charts at two points is $`C^n` on the overlap of their sources, read in the chart at the first
   point.
-* `TauCeti.Manifold.contDiffOn_trivializationAt_extChartAt_symm`: the coordinate expression, in the
-  preferred trivialization at `a` and through the inverse extended chart, of a `C^n` tangent
-  vector field is `C^n`.
-* `TauCeti.Manifold.contMDiffAt_tangentCoordChange`: that coordinate change is `C^n` at the base
-  point of its first chart, as a map of manifolds into the linear endomorphisms of the model
-  space.
-* `TauCeti.Manifold.extChartAt_tangent_eq_fderiv` and
-  `TauCeti.Manifold.extChartAt_tangent_symm_eventuallyEq`: on a boundaryless manifold, the change
-  of tangent-bundle charts is `(q, u) ↦ (φ q, Dφ_q u)` for the change of base charts `φ`.
-* `TauCeti.Manifold.tangentCoordChange_tangent_apply`: the coordinate-change formula on the
+* {forward}`TauCeti.Manifold.contDiffOn_trivializationAt_extChartAt_symm`: the coordinate
+  expression, in the preferred trivialization at $`a` and through the inverse extended chart, of a
+  $`C^n` tangent vector field is $`C^n`.
+* {forward}`TauCeti.Manifold.contMDiffAt_tangentCoordChange`: that coordinate change is $`C^n` at
+  the base point of its first chart, as a map of manifolds into the linear endomorphisms of the
+  model space.
+* {forward}`TauCeti.Manifold.extChartAt_tangent_eq_fderiv` and
+  {forward}`TauCeti.Manifold.extChartAt_tangent_symm_eventuallyEq`: on a boundaryless manifold, the
+  change of tangent-bundle charts is $`(q, u) \mapsto (\varphi(q), D\varphi_q(u))` for the change of
+  base charts $`\varphi`.
+* {forward}`TauCeti.Manifold.tangentCoordChange_tangent_apply`: the coordinate-change formula on the
   tangent bundle of the tangent bundle.
-* `TauCeti.Manifold.continuousLinearMapAt_symmL_coordChange`: reading a tangent vector through the
-  preferred trivializations of two charts is the tangent coordinate change between them.
-* `TauCeti.Manifold.tangentCoordChange_toMatrix`: in a finite basis, this coordinate change is the
-  change-of-basis matrix between the corresponding chart-local frames.
-* `TauCeti.Manifold.tangentSpaceOpenEquiv`: the canonical continuous linear equivalence between
-  the tangent space of an open submanifold and the ambient tangent space.
-* `TauCeti.Manifold.mfderiv_subtype_val`: the differential of the inclusion is the canonical
-  tangent-space equivalence, it is injective (`TauCeti.Manifold.mfderiv_subtype_val_injective`)
-  and invertible (`TauCeti.Manifold.isInvertible_mfderiv_subtype_val`), and the inclusion of
-  nested open submanifolds has the identity of the model space as its differential
-  (`TauCeti.Manifold.mfderiv_inclusion_apply`, and
-  `TauCeti.Manifold.tangentSpaceOpenEquiv_mfderiv_inclusion_apply` under `tangentSpaceOpenEquiv`).
-* `TauCeti.Manifold.tangentMap_subtype_val`: the tangent map of the inclusion under this
+* {forward}`TauCeti.Manifold.continuousLinearMapAt_symmL_coordChange`: reading a tangent vector
+  through the preferred trivializations of two charts is the tangent coordinate change between them.
+* {forward}`TauCeti.Manifold.tangentCoordChange_toMatrix`: in a finite basis, this coordinate change
+  is the change-of-basis matrix between the corresponding chart-local frames.
+* {forward}`TauCeti.Manifold.tangentSpaceOpenEquiv`: the canonical continuous linear equivalence
+  between the tangent space of an open submanifold and the ambient tangent space.
+* {forward}`TauCeti.Manifold.mfderiv_subtype_val`: the differential of the inclusion is the
+  canonical tangent-space equivalence, it is injective
+  ({forward}`TauCeti.Manifold.mfderiv_subtype_val_injective`) and invertible
+  ({forward}`TauCeti.Manifold.isInvertible_mfderiv_subtype_val`), and the inclusion of nested open
+  submanifolds has the identity of the model space as its differential
+  ({forward}`TauCeti.Manifold.mfderiv_inclusion_apply`, and
+  {forward}`TauCeti.Manifold.tangentSpaceOpenEquiv_mfderiv_inclusion_apply` under
+  {forward (full := TauCeti.Manifold.tangentSpaceOpenEquiv)}`tangentSpaceOpenEquiv`).
+* {forward}`TauCeti.Manifold.tangentMap_subtype_val`: the tangent map of the inclusion under this
   equivalence.
-* `TauCeti.Manifold.mvfderiv_subtype_val_apply` and
-  `TauCeti.Manifold.injective_mvfderiv_subtype_val`: for an open subset of a normed space, the
-  derivative of the inclusion, read in the normed space, fixes each tangent vector.
-* `TauCeti.Manifold.mfderiv_apply_of_subtype_val_comp_eq`: the differential of a map between open
-  submanifolds is that of any ambient map it restricts; in particular one is the identity exactly
-  when the other is (`TauCeti.Manifold.mfderiv_eq_id_iff_of_comp_subtype_val`).
-* `TauCeti.Manifold.instT2SpaceTangentBundleModelSpace`: a model space has a Hausdorff tangent
-  bundle. It is an instance in the `TauCeti` scope, for model spaces `H` whose Hausdorffness is
-  not already an instance; over a Hausdorff manifold the tangent bundle is Hausdorff by the general
-  instance `TauCeti.FiberBundle.t2Space_totalSpace`.
-* `TauCeti.Manifold.eventually_tangentSpaceOpenEquiv_symmL_trivializationAt_eq`: near a point, the
-  inverse tangent-bundle trivializations agree through this equivalence.
-* `TauCeti.Manifold.restrictOpenTangentSpaceBilinear`: restriction of a field of bilinear maps on
-  the tangent spaces to an open submanifold, and
-  `TauCeti.Manifold.contMDiffAt_restrictOpenTangentSpaceBilinear`: restriction preserves `C^n`
-  regularity.
-* `TauCeti.Manifold.tangentSpaceProdEquiv`: the canonical continuous linear equivalence between
-  the tangent space of a product and the product of the tangent spaces, and
-  `TauCeti.Manifold.mk_tangentSpaceProdEquiv_symm`: a point of the tangent bundle of a product is
-  the image of the pair of its components under Mathlib's `equivTangentBundleProd`.
-* `TauCeti.Manifold.mfderiv_prodMap_apply`: differentials of product maps act componentwise
+* {forward}`TauCeti.Manifold.mvfderiv_subtype_val_apply` and
+  {forward}`TauCeti.Manifold.injective_mvfderiv_subtype_val`: for an open subset of a normed space,
+  the derivative of the inclusion, read in the normed space, fixes each tangent vector.
+* {forward}`TauCeti.Manifold.mfderiv_apply_of_subtype_val_comp_eq`: the differential of a map
+  between open submanifolds is that of any ambient map it restricts; in particular one is the
+  identity exactly when the other is
+  ({forward}`TauCeti.Manifold.mfderiv_eq_id_iff_of_comp_subtype_val`).
+* {forward}`TauCeti.Manifold.instT2SpaceTangentBundleModelSpace`: a model space has a Hausdorff
+  tangent bundle. It is an instance in the TauCeti scope, for model spaces $`H` whose Hausdorffness
+  is not already an instance; over a Hausdorff manifold the tangent bundle is Hausdorff by the
+  general instance
+  {name (scope := "TauCeti.Topology.FiberBundle.Separation")}`TauCeti.FiberBundle.t2Space_totalSpace`.
+* {forward}`TauCeti.Manifold.eventually_tangentSpaceOpenEquiv_symmL_trivializationAt_eq`: near a
+  point, the inverse tangent-bundle trivializations agree through this equivalence.
+* {forward}`TauCeti.Manifold.restrictOpenTangentSpaceBilinear`: restriction of a field of bilinear
+  maps on the tangent spaces to an open submanifold, and
+  {forward}`TauCeti.Manifold.contMDiffAt_restrictOpenTangentSpaceBilinear`: restriction preserves
+  $`C^n` regularity.
+* {forward}`TauCeti.Manifold.tangentSpaceProdEquiv`: the canonical continuous linear equivalence
+  between the tangent space of a product and the product of the tangent spaces, and
+  {forward}`TauCeti.Manifold.mk_tangentSpaceProdEquiv_symm`: a point of the tangent bundle of a
+  product is the image of the pair of its components under Mathlib's {name}`equivTangentBundleProd`.
+* {forward}`TauCeti.Manifold.mfderiv_prodMap_apply`: differentials of product maps act componentwise
   under this equivalence.
-* `TauCeti.Manifold.isInvertible_mfderiv_prodMap`: the differential of a product map is invertible
-  where the differentials of both factors are, and
-  `TauCeti.Manifold.isInvertible_mfderiv_prodMap_id_right` is the case `(x, y) ↦ (f x, y)`.
-* `TauCeti.Manifold.contMDiff_prod_right_comm` and
-  `TauCeti.Manifold.isInvertible_mfderiv_prod_right_comm`: the map `((x, y), z) ↦ ((x, z), y)`
-  exchanging the last two factors of a triple product is smooth with invertible differential;
-  `TauCeti.Manifold.hasMFDerivAt_prod_right_comm` and
-  `TauCeti.Manifold.mfderiv_prod_right_comm_apply` compute that differential as the same exchange
-  of the components of a tangent vector.
-* `TauCeti.Manifold.hasMFDerivAt_prodAssoc`, `TauCeti.Manifold.mfderiv_prodAssoc`: the differential
-  of `Equiv.prodAssoc` is the reassociation of the model space.
-* `TauCeti.Manifold.tangentSpaceProdEquiv_mfderiv_prodMap_id` and
-  `TauCeti.Manifold.isInvertible_mfderiv_prodMap_id_left`: the differential of `(x, t) ↦ (x, φ t)`
-  on `M × 𝕜` multiplies the `𝕜`-component by `φ' t`, so it is invertible where `φ' t ≠ 0`.
-* `TauCeti.Manifold.tangentEndomorphismOfModel`: a `Cⁿ` field of continuous linear maps on a
-  normed space is a `Cⁿ` section of the tangent endomorphism bundle of the model manifold.
+* {forward}`TauCeti.Manifold.isInvertible_mfderiv_prodMap`: the differential of a product map is
+  invertible where the differentials of both factors are, and
+  {forward}`TauCeti.Manifold.isInvertible_mfderiv_prodMap_id_right` is the case
+  $`(x, y) \mapsto (f x, y)`.
+* {forward}`TauCeti.Manifold.contMDiff_prod_right_comm` and
+  {forward}`TauCeti.Manifold.isInvertible_mfderiv_prod_right_comm`: the map
+  $`((x, y), z) \mapsto ((x, z), y)` exchanging the last two factors of a triple product is smooth
+  with invertible differential; {forward}`TauCeti.Manifold.hasMFDerivAt_prod_right_comm` and
+  {forward}`TauCeti.Manifold.mfderiv_prod_right_comm_apply` compute that differential as the same
+  exchange of the components of a tangent vector.
+* {forward}`TauCeti.Manifold.hasMFDerivAt_prodAssoc`, {forward}`TauCeti.Manifold.mfderiv_prodAssoc`:
+  the differential of {name}`Equiv.prodAssoc` is the reassociation of the model space.
+* {forward}`TauCeti.Manifold.tangentSpaceProdEquiv_mfderiv_prodMap_id` and
+  {forward}`TauCeti.Manifold.isInvertible_mfderiv_prodMap_id_left`: the differential of
+  $`(x, t) \mapsto (x, \varphi t)` on $`M \times \mathbb{k}` multiplies the $`\mathbb{k}`-component
+  by $`\varphi' t`, so it is invertible where $`\varphi' t \ne 0`.
+* {forward}`TauCeti.Manifold.tangentEndomorphismOfModel`: a $`C^n` field of continuous linear maps
+  on a normed space is a $`C^n` section of the tangent endomorphism bundle of the model manifold.
 -/
 
 public section
@@ -175,9 +190,9 @@ variable
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The fibre coordinate at `x` of a vector `v` at `y`, read in the canonical tangent-bundle
-trivialization at `x`, is the tangent coordinate change from the chart at `y` to the chart at `x`,
-evaluated at `y` and applied to `v`. -/
+/-- The fibre coordinate at {lean}`x` of a vector {lean}`v` at {lean}`y`, read in the canonical
+tangent-bundle trivialization at {lean}`x`, is the tangent coordinate change from the chart at
+{lean}`y` to the chart at {lean}`x`, evaluated at {lean}`y` and applied to {lean}`v`. -/
 theorem trivializationAt_snd_eq_tangentCoordChange [IsManifold I 1 M] {x y : M}
     (v : TangentSpace I y) :
     (trivializationAt E (TangentSpace I) x ⟨y, v⟩).2 =
@@ -185,15 +200,15 @@ theorem trivializationAt_snd_eq_tangentCoordChange [IsManifold I 1 M] {x y : M}
   rw [TangentBundle.trivializationAt_apply, tangentCoordChange_def]
   rfl
 
-/-- A point of the source of the extended chart at `x` lies in the base set of the canonical
-tangent-bundle trivialization at `x`. -/
+/-- A point of the source of the extended chart at {lean}`x` lies in the base set of the canonical
+tangent-bundle trivialization at {lean}`x`. -/
 theorem mem_trivializationAt_baseSet_of_mem_extChartAt_source [IsManifold I 1 M] {x y : M}
     (hy : y ∈ (extChartAt I x).source) :
     y ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
   rwa [TangentBundle.trivializationAt_baseSet, ← extChartAt_source I]
 
-/-- The inverse of the extended chart at `x` sends its target into the base set of the canonical
-tangent-bundle trivialization at `x`. -/
+/-- The inverse of the extended chart at {lean}`x` sends its target into the base set of the
+canonical tangent-bundle trivialization at {lean}`x`. -/
 theorem extChartAt_symm_mem_trivializationAt_baseSet [IsManifold I 1 M] {x : M} {z : E}
     (hz : z ∈ (extChartAt I x).target) :
     (extChartAt I x).symm z ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
@@ -227,7 +242,7 @@ theorem trivializationAt_chartSource_baseSet [IsManifold I 1 M] (x : M) :
   exact y.property
 
 /-- The tangent frame of the intrinsic chart source at its centre; it covers the whole source
-(`TangentBundle.trivializationAt_chartSource_baseSet`). -/
+({name}`TangentBundle.trivializationAt_chartSource_baseSet`). -/
 abbrev chartFrame [IsManifold I 1 M] (x : M) :=
   trivializationAt E (TangentSpace I : TauCeti.chartSource (H := H) x → Type _)
     (⟨x, mem_chart_source H x⟩ : TauCeti.chartSource (H := H) x)
@@ -237,10 +252,10 @@ theorem mem_chartFrame_baseSet [IsManifold I 1 M] (x : M) (y : TauCeti.chartSour
     y ∈ (chartFrame (I := I) x).baseSet :=
   (trivializationAt_chartSource_baseSet (I := I) x).symm ▸ Set.mem_univ _
 
-/-- The second component of the chart of a tangent bundle at `q`, read at any point `p`: it is the
-tangent coordinate change from the chart at the base point of `p` to the chart at the base point
-of `q`, applied to the fibre component of `p`.  Together with `TangentBundle.coe_chartAt_fst`
-this describes the tangent-bundle charts completely. -/
+/-- The second component of the chart of a tangent bundle at {lean}`q`, read at any point {lean}`p`:
+it is the tangent coordinate change from the chart at the base point of {lean}`p` to the chart at
+the base point of {lean}`q`, applied to the fibre component of {lean}`p`. Together with
+{name}`TangentBundle.coe_chartAt_fst` this describes the tangent-bundle charts completely. -/
 @[simp, mfld_simps]
 theorem coe_chartAt_snd [IsManifold I 1 M] {p q : TangentBundle I M} :
     (chartAt (ModelProd H E) q p).2 =
@@ -279,17 +294,17 @@ theorem mfderiv_atlas_eq_continuousLinearMapAt (e : atlas H M) {x : M}
   simp only [ContinuousLinearMap.comp_apply, tangentSpaceCastModel]
   rfl
 
-/-- Read in the canonical trivialization at `x`, a tangent vector at `x` itself is its own
-coordinate vector: the trivialization is built from the chart at `x`, whose transition function
-with itself has derivative the identity. -/
+/-- Read in the canonical trivialization at {lean}`x`, a tangent vector at {lean}`x` itself is its
+own coordinate vector: the trivialization is built from the chart at {lean}`x`, whose transition
+function with itself has derivative the identity. -/
 @[simp]
 theorem continuousLinearMapAt_trivializationAt_self (x : M) (v : TangentSpace I x) :
     (trivializationAt E (TangentSpace I) x).continuousLinearMapAt 𝕜 x v = v := by
   rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (mem_chart_source H x)]
   exact (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v
 
-/-- In its own preferred chart, a tangent vector `z` has coordinates the chart image of its base
-point and its own fibre coordinate. -/
+/-- In its own preferred chart, a tangent vector {lean}`z` has coordinates the chart image of its
+base point and its own fibre coordinate. -/
 theorem _root_.TangentBundle.extChartAt_self (z : TangentBundle I M) :
     extChartAt I.tangent z z = (extChartAt I z.proj z.proj, (z.snd : E)) := by
   simp only [FiberBundle.extChartAt, PartialEquiv.coe_trans, Function.comp_apply,
@@ -301,25 +316,25 @@ theorem _root_.TangentBundle.extChartAt_self (z : TangentBundle I M) :
     (FiberBundle.mem_baseSet_trivializationAt' z.proj) z.snd).symm.trans
     (continuousLinearMapAt_trivializationAt_self z.proj z.snd)
 
-/-- The inverse form of `TauCeti.Manifold.continuousLinearMapAt_trivializationAt_self`: over its
-own base point, the inverse of the canonical trivialization is the identity. -/
+/-- The inverse form of {name}`TauCeti.Manifold.continuousLinearMapAt_trivializationAt_self`: over
+its own base point, the inverse of the canonical trivialization is the identity. -/
 @[simp]
 theorem symmL_trivializationAt_self (x : M) (v : E) :
     (trivializationAt E (TangentSpace I) x).symmL 𝕜 x v = v := by
   rw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H x)]
   exact (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v
 
-/-- In the tangent-bundle chart at `v`, the fibre coordinate of `v` itself is `v`: the chart reads
-fibres through the tangent coordinate change from the chart at `v.proj` to itself, which is the
-identity at `v.proj`. -/
+/-- In the tangent-bundle chart at {lean}`v`, the fibre coordinate of {lean}`v` itself is {lean}`v`:
+the chart reads fibres through the tangent coordinate change from the chart at {lean}`v.proj` to
+itself, which is the identity at {lean}`v.proj`. -/
 theorem extChartAt_tangent_self_snd (v : TangentBundle I M) :
     (extChartAt I.tangent v v).2 = v.snd := by
   simp only [extChartAt_coe, Function.comp_apply, modelWithCorners_prod_coe, Prod.map_snd,
     modelWithCornersSelf_coe, id_eq, TangentBundle.coe_chartAt_snd]
   exact tangentCoordChange_self (mem_extChartAt_source v.proj)
 
-/-- Every chart of the tangent bundle of the model space `E` reads a tangent vector `w ∈ T_q E` as
-the pair `(q, w)`. -/
+/-- Every chart of the tangent bundle of the model space {lean}`E` reads a tangent vector
+$`w \in T_q E` as the pair $`(q, w)`. -/
 theorem _root_.TangentBundle.extChartAt_modelSpace_apply (v w : TangentBundle 𝓘(𝕜, E) E) :
     extChartAt 𝓘(𝕜, E).tangent v w = ((w.proj, w.snd) : E × E) := by
   rw [extChartAt_coe, tangentBundle_model_space_coe_chartAt, modelWithCorners_prod_coe,
@@ -327,8 +342,8 @@ theorem _root_.TangentBundle.extChartAt_modelSpace_apply (v w : TangentBundle �
   -- The left side is `(id ∘ TotalSpace.toProd E E) w`, definitionally `TotalSpace.toProd E E w`.
   exact TotalSpace.toProd_apply E E w
 
-/-- The inverse of every chart of the tangent bundle of the model space `E` sends the pair
-`(q, w)` to the tangent vector `w ∈ T_q E`. -/
+/-- The inverse of every chart of the tangent bundle of the model space {lean}`E` sends the pair
+$`(q, w)` to the tangent vector $`w \in T_q E`. -/
 theorem _root_.TangentBundle.extChartAt_modelSpace_symm_apply (v : TangentBundle 𝓘(𝕜, E) E)
     (y : E × E) :
     (extChartAt 𝓘(𝕜, E).tangent v).symm y = (⟨y.1, y.2⟩ : TangentBundle 𝓘(𝕜, E) E) := by
@@ -337,8 +352,8 @@ theorem _root_.TangentBundle.extChartAt_modelSpace_symm_apply (v : TangentBundle
   exact TotalSpace.ext (TotalSpace.toProd_symm_apply_proj E E y)
     (heq_of_eq (TotalSpace.toProd_symm_apply_snd E E y))
 
-/-- A point with coordinates `y` in the tangent-bundle chart at `v` lies over the base set of the
-trivialization at `v.proj`, and its fibre coordinate there is `y.2`. -/
+/-- A point with coordinates {lean}`y` in the tangent-bundle chart at {lean}`v` lies over the base
+set of the trivialization at {lean}`v.proj`, and its fibre coordinate there is {lean}`y.2`. -/
 theorem extChartAt_tangent_symm_mem_baseSet_and_snd (v : TangentBundle I M) {y : E × E}
     (hy : y ∈ (extChartAt I.tangent v).target) :
     ((extChartAt I.tangent v).symm y).proj ∈ (trivializationAt E (TangentSpace I) v.proj).baseSet ∧
@@ -350,8 +365,8 @@ theorem extChartAt_tangent_symm_mem_baseSet_and_snd (v : TangentBundle I M) {y :
   refine ⟨hb, ?_⟩
   rw [← (extChartAt I.tangent v).right_inv hy, Bundle.extChartAt_apply_of_mem_baseSet v hb]
 
-/-- The vector field with constant coordinates `u` in the trivialization of the tangent bundle at
-`x` takes the value `u` at `x`. -/
+/-- The vector field with constant coordinates {lean}`u` in the trivialization of the tangent bundle
+at {lean}`x` takes the value {lean}`u` at {lean}`x`. -/
 @[simp]
 theorem _root_.TangentBundle.trivializationAt_symm_apply_self (x : M) (u : E) :
     (trivializationAt E (TangentSpace I) x).symm x u = u := by
@@ -359,8 +374,9 @@ theorem _root_.TangentBundle.trivializationAt_symm_apply_self (x : M) (u : E) :
     (FiberBundle.mem_baseSet_trivializationAt' x) u]
   exact symmL_trivializationAt_self x u
 
-/-- The extension `FiberBundle.extend E w` of a tangent vector `w` at `x` is the vector field with
-constant coordinates `w` in the canonical trivialization of the tangent bundle at `x`. -/
+/-- The extension {lean}`FiberBundle.extend E w` of a tangent vector {lean}`w` at {lean}`x` is the
+vector field with constant coordinates {lean}`w` in the canonical trivialization of the tangent
+bundle at {lean}`x`. -/
 theorem extend_eq_trivializationAt_symm {x : M} (w : TangentSpace I x) :
     FiberBundle.extend E w = fun y ↦ (trivializationAt E (TangentSpace I) x).symm y w := by
   have hw : (trivializationAt E (TangentSpace I) x ⟨x, w⟩).2 = w := by
@@ -370,8 +386,8 @@ theorem extend_eq_trivializationAt_symm {x : M} (w : TangentSpace I x) :
   funext y
   simp only [FiberBundle.extend, hw]
 
-/-- The vector field with constant coordinates `u` in the trivialization of the tangent bundle at
-`x` is differentiable at `x`. -/
+/-- The vector field with constant coordinates {lean}`u` in the trivialization of the tangent bundle
+at {lean}`x` is differentiable at {lean}`x`. -/
 theorem _root_.TangentBundle.mdifferentiableAt_trivializationAt_symm_apply (x : M) (u : E) :
     MDiffAt (T% (fun y ↦ (trivializationAt E (TangentSpace I) x).symm y u :
       Π y : M, TangentSpace I y)) x := by
@@ -404,8 +420,9 @@ theorem inCoordinates_tangentSpace_congr {E' H' M' : Type*} [NormedAddCommGroup 
   subst hy hy₀
   rfl
 
-/-- At a point `x` whose base points `f x` and `g x` agree with those of `x₀`, reading `ϕ x` in the
-tangent coordinates of `x₀` changes nothing: both coordinate changes are from a chart to itself. -/
+/-- At a point {lean}`x` whose base points {lean}`f x` and {lean}`g x` agree with those of
+{lean}`x₀`, reading {lean}`ϕ x` in the tangent coordinates of {lean}`x₀` changes nothing: both
+coordinate changes are from a chart to itself. -/
 theorem inTangentCoordinates_eq_self_of_eq {E' H' M' N : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] [IsManifold I' 1 M'] (f : N → M) (g : N → M')
@@ -414,10 +431,10 @@ theorem inTangentCoordinates_eq_self_of_eq {E' H' M' N : Type*} [NormedAddCommGr
     inTangentCoordinates I I' f g ϕ x₀ x = ϕ x := by
   rw [inTangentCoordinates, ← hf, ← hg, inCoordinates_tangentSpace_self]
 
-/-- **A family of endomorphisms continuous in tangent coordinates is continuous in time.** If the
-endomorphisms `L u q` of `T_{i q} M` are jointly continuous in `(u, q)` in tangent coordinates,
-then `u ↦ L u q` is continuous for each `q`: at points with the same `q`, reading in the tangent
-coordinates of `(u₀, q)` changes nothing. -/
+/-- *A family of endomorphisms continuous in tangent coordinates is continuous in time.* If the
+endomorphisms $`L(u, q)` of $`T_{i q} M` are jointly continuous in $`(u, q)` in tangent coordinates,
+then $`u \mapsto L u q` is continuous for each {lean}`q`: at points with the same {lean}`q`, reading
+in the tangent coordinates of $`(u_0, q)` changes nothing. -/
 theorem continuous_of_continuousAt_inTangentCoordinates {T Q : Type*} [TopologicalSpace T]
     [TopologicalSpace Q] {i : Q → M}
     {L : T → (q : Q) → TangentSpace I (i q) →L[𝕜] TangentSpace I (i q)}
@@ -429,9 +446,9 @@ theorem continuous_of_continuousAt_inTangentCoordinates {T Q : Type*} [Topologic
     (continuous_id.prodMk continuous_const).continuousAt).congr
     (Eventually.of_forall fun _ ↦ inTangentCoordinates_eq_self_of_eq _ _ _ rfl rfl)
 
-/-- The differential of the extended chart at `x₀`, at a point `x` of its source, is inverted by
-the inverse of the canonical tangent-bundle trivialization at `x₀`.  This is the inverse form of
-`TangentBundle.symmL_trivializationAt`. -/
+/-- The differential of the extended chart at {lean}`x₀`, at a point {lean}`x` of its source, is
+inverted by the inverse of the canonical tangent-bundle trivialization at {lean}`x₀`. This is the
+inverse form of {name}`TangentBundle.symmL_trivializationAt`. -/
 theorem inverse_mfderiv_extChartAt (x₀ : M) {x : M} (hx : x ∈ (extChartAt I x₀).source) :
     (mfderiv% (extChartAt I x₀) x).inverse =
       (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 x := by
@@ -446,8 +463,9 @@ section Extend
 
 variable [IsManifold I 1 M] {x : M}
 
-/-- On the source of the preferred chart at `x`, the derivative of `extChartAt I x` sends the
-extension `FiberBundle.extend E w` of a tangent vector `w` at `x` back to `w`. -/
+/-- On the source of the preferred chart at {lean}`x`, the derivative of {lean}`extChartAt I x`
+sends the extension {lean}`FiberBundle.extend E w` of a tangent vector {lean}`w` at {lean}`x` back
+to {lean}`w`. -/
 theorem mfderiv_extChartAt_extend {y : M} (w : TangentSpace I x)
     (hy : y ∈ (chartAt H x).source) :
     mfderiv I 𝓘(𝕜, E) (extChartAt I x) y (FiberBundle.extend E w y) = w := by
@@ -458,10 +476,10 @@ theorem mfderiv_extChartAt_extend {y : M} (w : TangentSpace I x)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Near an interior point `x`, the derivative of a function `f` along the extension of a tangent
-vector `w` at `x` is the derivative of the coordinate expression of `f` along `w`, read through the
-preferred chart. Where `f` is not differentiable both sides are `0`, so no regularity of `f` is
-needed. -/
+/-- Near an interior point {lean}`x`, the derivative of a function {lean}`f` along the extension of
+a tangent vector {lean}`w` at {lean}`x` is the derivative of the coordinate expression of {lean}`f`
+along {lean}`w`, read through the preferred chart. Where {lean}`f` is not differentiable both sides
+are $`0`, so no regularity of {lean}`f` is needed. -/
 theorem mvfderiv_extend_eventuallyEq (f : M → F) (hx : I.IsInteriorPoint x)
     (w : TangentSpace I x) :
     (fun y ↦ mvfderiv I f y (FiberBundle.extend E w y)) =ᶠ[𝓝 x]
@@ -487,9 +505,9 @@ end Extend
 
 section TrivializationCoordinates
 
-/-- If a tangent vector field is `C^n` on `V`, then its coordinate expression in the preferred
-trivialization of the tangent bundle at `a`, read through the inverse extended chart, is `C^n` on
-the points of the chart target which lie over `V`. -/
+/-- If a tangent vector field is $`C^n` on {lean}`V`, then its coordinate expression in the
+preferred trivialization of the tangent bundle at {lean}`a`, read through the inverse extended
+chart, is $`C^n` on the points of the chart target which lie over {lean}`V`. -/
 theorem contDiffOn_trivializationAt_extChartAt_symm {n : ℕ∞ω} [IsManifold I (n + 1) M]
     (v : (x : M) → TangentSpace I x) (a : M) {V : Set M} :
     haveI : IsManifold I 1 M := IsManifold.of_le (n := n + 1) le_add_self
@@ -525,9 +543,9 @@ end TrivializationCoordinates
 
 section TangentChart
 
-/-- The tangent coordinate change between the charts at `x` and `y` is `C^n` on the overlap of
-the two chart sources, read in the chart at `x`.  This is Mathlib's
-`contDiffOn_fderiv_coord_change` for the preferred charts at two points. -/
+/-- The tangent coordinate change between the charts at {lean}`x` and {lean}`y` is $`C^n` on the
+overlap of the two chart sources, read in the chart at {lean}`x`. This is Mathlib's
+{name}`contDiffOn_fderiv_coord_change` for the preferred charts at two points. -/
 theorem contDiffOn_tangentCoordChange {n : ℕ∞ω} [IsManifold I (n + 1) M] (x y : M) :
     haveI : IsManifold I 1 M := IsManifold.of_le (n := n + 1) le_add_self
     ContDiffOn 𝕜 n (fun a : E => tangentCoordChange I x y ((extChartAt I x).symm a))
@@ -541,8 +559,8 @@ theorem contDiffOn_tangentCoordChange {n : ℕ∞ω} [IsManifold I (n + 1) M] (x
   rw [tangentCoordChange_def, (extChartAt I x).right_inv ha2]
   rfl
 
-/-- The tangent coordinate change between the charts at `x` and `y` is `C^n` at `x`, as a map of
-manifolds into the continuous linear endomorphisms of the model space. -/
+/-- The tangent coordinate change between the charts at {lean}`x` and {lean}`y` is $`C^n` at
+{lean}`x`, as a map of manifolds into the continuous linear endomorphisms of the model space. -/
 theorem contMDiffAt_tangentCoordChange {n : ℕ∞ω} [IsManifold I (n + 1) M] {x y : M}
     (hy : x ∈ (extChartAt I y).source) :
     haveI : IsManifold I 1 M := IsManifold.of_le (n := n + 1) le_add_self
@@ -554,9 +572,9 @@ theorem contMDiffAt_tangentCoordChange {n : ℕ∞ω} [IsManifold I (n + 1) M] {
 
 /-! ### Coordinate changes on the tangent of the tangent bundle -/
 
-/-- A point of `TM` in the common domain of the tangent charts at `z` and `q` is sent by the
-change from the chart at `z` to the chart at `q` to the pair consisting of the base coordinate
-change and the fibre coordinate change. -/
+/-- A point of $`TM` in the common domain of the tangent charts at {lean}`z` and {lean}`q` is sent
+by the change from the chart at {lean}`z` to the chart at {lean}`q` to the pair consisting of the
+base coordinate change and the fibre coordinate change. -/
 private theorem extChartAt_tangent_symm_trans_eq [IsManifold I 1 M] (z q : TangentBundle I M)
     {a : E × E}
     (ha : a ∈ ((extChartAt I.tangent z).symm ≫ extChartAt I.tangent q).source) :
@@ -608,10 +626,11 @@ private theorem extChartAt_tangent_symm_trans_eq [IsManifold I 1 M] (z q : Tange
       tangentCoordChange I z.proj q.proj ((extChartAt I z.proj).symm a.1) a.2
     simpa only [hy] using hsecond
 
-/-- **Transition maps of the tangent bundle.** For a boundaryless model, a tangent vector `w` in
-the sources of the tangent charts at `w₀` and `w₁` has coordinates `(φ q, Dφ_q u)` in the chart at
-`w₁`, where `(q, u)` are its coordinates in the chart at `w₀` and `φ` is the change of base charts
-from `w₀.proj` to `w₁.proj`. -/
+/-- *Transition maps of the tangent bundle.* For a boundaryless model, a tangent vector {lean}`w` in
+the sources of the tangent charts at {lean}`w₀` and {lean}`w₁` has coordinates
+$`(\varphi(q), D\varphi_q(u))` in the chart at {lean}`w₁`, where $`(q, u)` are its coordinates in
+the chart at {lean}`w₀` and $`\varphi` is the change of base charts from {lean}`w₀.proj` to
+{lean}`w₁.proj`. -/
 theorem extChartAt_tangent_eq_fderiv [IsManifold I 1 M] [I.Boundaryless]
     {w₀ w₁ w : TangentBundle I M} (h₀ : w ∈ (extChartAt I.tangent w₀).source)
     (h₁ : w ∈ (extChartAt I.tangent w₁).source) :
@@ -636,10 +655,11 @@ theorem extChartAt_tangent_eq_fderiv [IsManifold I 1 M] [I.Boundaryless]
   -- The fibre coordinate change is the derivative applied to `a.2`, read in `E`.
   rfl
 
-/-- **Changes of tangent-bundle charts, near a point.** For a boundaryless model, near the
-coordinates in the chart at `w₀` of a tangent vector `w` in the sources of the tangent charts at
-`w₀` and `w₁`, the inverse of the chart at `w₀` is the inverse of the chart at `w₁` precomposed with
-`(q, u) ↦ (φ q, Dφ_q u)`, where `φ` is the change of base charts from `w₀.proj` to `w₁.proj`. -/
+/-- *Changes of tangent-bundle charts, near a point.* For a boundaryless model, near the coordinates
+in the chart at {lean}`w₀` of a tangent vector {lean}`w` in the sources of the tangent charts at
+{lean}`w₀` and {lean}`w₁`, the inverse of the chart at {lean}`w₀` is the inverse of the chart at
+{lean}`w₁` precomposed with $`(q, u) \mapsto (\varphi(q), D\varphi_q(u))`, where $`\varphi` is the
+change of base charts from {lean}`w₀.proj` to {lean}`w₁.proj`. -/
 theorem extChartAt_tangent_symm_eventuallyEq [IsManifold I 1 M] [I.Boundaryless]
     {w₀ w₁ w : TangentBundle I M} (h₀ : w ∈ (extChartAt I.tangent w₀).source)
     (h₁ : w ∈ (extChartAt I.tangent w₁).source) :
@@ -749,10 +769,10 @@ private theorem fderivWithin_tangentCoordChange_tangent_model [IsManifold I 2 M]
     simpa [fderivWithin_const_apply] using hCuDerivApp
   rw [hMv]
 
-/-- The tangent coordinate change on `TM` sends the tangent vector `(v, w)` at `u ∈ TₓM` to the
-derivative of the base coordinate change together with the product-rule expression for the fibre
-coordinate, where `v` is the coordinate of `u` in the preferred trivialization at `x`. The target
-chart is centred at the zero vector over `x₀`. -/
+/-- The tangent coordinate change on $`TM` sends the tangent vector $`(v, w)` at $`u \in T_xM` to
+the derivative of the base coordinate change together with the product-rule expression for the fibre
+coordinate, where $`v` is the coordinate of {lean}`u` in the preferred trivialization at {lean}`x`.
+The target chart is centred at the zero vector over {lean}`x₀`. -/
 theorem tangentCoordChange_tangent_apply [IsManifold I 2 M] {x x₀ : M}
     (hx₀ : x ∈ (extChartAt I x₀).source) (u : TangentSpace I x) (w : E) :
     let v := (trivializationAt E (TangentSpace I) x).continuousLinearMapAt 𝕜 x u
@@ -809,8 +829,8 @@ section TangentReading
 
 variable [IsManifold I 1 M]
 
-/-- The reading map of the preferred trivialization centred at `x₀` sends the tangent vector at
-`y` whose `x`-coordinates are `u` to its `x₀`-coordinates. -/
+/-- The reading map of the preferred trivialization centred at {lean}`x₀` sends the tangent vector
+at {lean}`y` whose {lean}`x`-coordinates are {lean}`u` to its {lean}`x₀`-coordinates. -/
 theorem continuousLinearMapAt_symmL_coordChange {x x₀ y : M}
     (hyx : y ∈ (chartAt H x).source) (hyx₀ : y ∈ (chartAt H x₀).source) (u : E) :
     (trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt 𝕜 y
@@ -851,8 +871,8 @@ section BasePoint
 
 variable [IsManifold I 1 M]
 
-/-- Over its own base point, the local frame attached to the canonical trivialization at `x` is
-the given basis of the model space. -/
+/-- Over its own base point, the local frame attached to the canonical trivialization at {lean}`x`
+is the given basis of the model space. -/
 @[simp]
 theorem localFrame_trivializationAt_self {ι : Type*} (b : Basis ι 𝕜 E) (x : M) (i : ι) :
     (trivializationAt E (TangentSpace I) x).localFrame b i x = b i := by
@@ -864,10 +884,10 @@ end BasePoint
 /-- The canonical identification between the tangent space of an open submanifold and the ambient
 tangent space. Both are Mathlib's type synonym for the common model vector space.
 
-This is deliberately a named equivalence rather than `ContinuousLinearEquiv.refl 𝕜 E`: because
-`TangentSpace` is not reducible, a statement phrased with `refl` is type-correct only after
-unfolding it, so `rw` and `simp` fail on such statements. Mathlib introduces
-`NormedSpace.fromTangentSpace` for the analogous identification for the same reason. -/
+This is deliberately a named equivalence rather than {lean}`ContinuousLinearEquiv.refl 𝕜 E`: because
+{name}`TangentSpace` is not reducible, a statement phrased with {name}`refl` is type-correct only
+after unfolding it, so {tactic}`rw` and {tactic}`simp` fail on such statements. Mathlib introduces
+{name}`NormedSpace.fromTangentSpace` for the analogous identification for the same reason. -/
 def tangentSpaceOpenEquiv {U : Opens M} (x : U) :
     TangentSpace I x ≃L[𝕜] TangentSpace I (x : M) where
   toFun v := v
@@ -893,7 +913,7 @@ theorem tangentSpaceOpenEquiv_symm_apply {U : Opens M} (x : U)
   exact (rfl)
 
 /-- A continuous linear map on the tangent space of an open submanifold factors through the
-canonical identification `tangentSpaceOpenEquiv` with the ambient tangent space. -/
+canonical identification {name}`tangentSpaceOpenEquiv` with the ambient tangent space. -/
 theorem comp_tangentSpaceOpenEquiv_symm_comp {U : Opens M} (x : U) {G : Type*} [AddCommMonoid G]
     [Module 𝕜 G] [TopologicalSpace G] (ξ : TangentSpace I x →L[𝕜] G) :
     (ξ.comp ((tangentSpaceOpenEquiv (I := I) x).symm : TangentSpace I (x : M) →L[𝕜] _)).comp
@@ -996,7 +1016,7 @@ theorem isInvertible_mfderiv_subtype_val {U : Opens M} (x : U) :
   ⟨tangentSpaceOpenEquiv (I := I) x, (mfderiv_subtype_val x).symm⟩
 
 /-- The tangent map of an open submanifold's inclusion identifies its tangent vectors with
-ambient tangent vectors through `tangentSpaceOpenEquiv`. -/
+ambient tangent vectors through {name}`tangentSpaceOpenEquiv`. -/
 @[simp]
 theorem tangentMap_subtype_val {U : Opens M}
     (p : TangentBundle I U) :
@@ -1050,9 +1070,10 @@ theorem mfderiv_subtype_val_comp_apply {U : Opens M} {f : N → U} {x : N}
 
 end RestrictOpen
 
-/-- If a map `f` between open submanifolds is the restriction of a map `A` of the ambient
-manifolds, then the differential of `f` at `x` is the differential of `A` at `x`, on the common
-model space of the tangent spaces (both are `0` when `f` is not differentiable at `x`). -/
+/-- If a map {lean}`f` between open submanifolds is the restriction of a map {lean}`A` of the
+ambient manifolds, then the differential of {lean}`f` at {lean}`x` is the differential of {lean}`A`
+at {lean}`x`, on the common model space of the tangent spaces (both are $`0` when {lean}`f` is not
+differentiable at {lean}`x`). -/
 theorem mfderiv_apply_of_subtype_val_comp_eq
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
@@ -1062,8 +1083,9 @@ theorem mfderiv_apply_of_subtype_val_comp_eq
     mfderiv I I' f x v = mfderiv I I' A x v := by
   rw [← mfderiv_subtype_val_comp_apply, hcomp, mfderiv_comp_subtype_val_apply]
 
-/-- If a map `f` between open submanifolds is the restriction of a self-map `A` of the ambient
-manifold, then `f` has identity differential at `x` exactly when `A` does. -/
+/-- If a map {lean}`f` between open submanifolds is the restriction of a self-map {lean}`A` of the
+ambient manifold, then {lean}`f` has identity differential at {lean}`x` exactly when {lean}`A` does.
+-/
 theorem mfderiv_eq_id_iff_of_comp_subtype_val {U V : Opens M} {f : U → V} {A : M → M} {x : U}
     (hcomp : Subtype.val ∘ f = A ∘ Subtype.val) :
     mfderiv I I f x = ContinuousLinearMap.id 𝕜 (TangentSpace I x) ↔
@@ -1150,8 +1172,8 @@ section RestrictOpenBilin
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Restrict a field of continuous bilinear maps on the tangent spaces of `M` to an open
-submanifold `U`, through the canonical tangent-space identification. -/
+/-- Restrict a field of continuous bilinear maps on the tangent spaces of {lean}`M` to an open
+submanifold {lean}`U`, through the canonical tangent-space identification. -/
 def restrictOpenTangentSpaceBilinear
     (b : Π x : M, TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] F) (U : Opens M) (x : U) :
     TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] F :=
@@ -1168,7 +1190,7 @@ theorem restrictOpenTangentSpaceBilinear_apply
       b x (tangentSpaceOpenEquiv (I := I) x v) (tangentSpaceOpenEquiv (I := I) x w) :=
   (rfl)
 
-/-- Restricting a bilinear field on the tangent bundle to an open submanifold preserves `C^n`
+/-- Restricting a bilinear field on the tangent bundle to an open submanifold preserves $`C^n`
 regularity at a point. -/
 theorem contMDiffAt_restrictOpenTangentSpaceBilinear [IsManifold I 1 M] {n : ℕ∞ω}
     {b : Π x : M, TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] F} {U : Opens M} {x : U}
@@ -1225,8 +1247,8 @@ variable
 
 /-- The canonical identification of the tangent space of a product manifold with the product of
 the tangent spaces of the factors. Both are Mathlib's type synonym for the product of the model
-vector spaces; as for `tangentSpaceOpenEquiv`, the identification is named so that statements
-using it are type-correct without unfolding `TangentSpace`. -/
+vector spaces; as for {name}`tangentSpaceOpenEquiv`, the identification is named so that statements
+using it are type-correct without unfolding {name}`TangentSpace`. -/
 def tangentSpaceProdEquiv (p : M × N) :
     TangentSpace (I.prod J) p ≃L[𝕜] TangentSpace I p.1 × TangentSpace J p.2 where
   toFun v := v
@@ -1251,9 +1273,10 @@ theorem tangentSpaceProdEquiv_symm_apply (p : M × N)
     (tangentSpaceProdEquiv (I := I) (J := J) p).symm v = v := by
   exact (rfl)
 
-/-- The point of the tangent bundle of a product with base point `p` and vector `(a, b)` is the
-image under Mathlib's `equivTangentBundleProd` of the pair `(⟨p.1, a⟩, ⟨p.2, b⟩)` of points of
-the tangent bundles of the factors. -/
+/-- The point of the tangent bundle of a product with base point {lean}`p` and vector $`(a, b)` is
+the image under Mathlib's {name}`equivTangentBundleProd` of the pair
+{lean}`((⟨p.1, a⟩, ⟨p.2, b⟩) : TangentBundle I M × TangentBundle J N)` of points of the tangent
+bundles of the factors. -/
 theorem mk_tangentSpaceProdEquiv_symm (p : M × N) (a : TangentSpace I p.1)
     (b : TangentSpace J p.2) :
     (⟨p, (tangentSpaceProdEquiv p).symm (a, b)⟩ : TangentBundle (I.prod J) (M × N)) =
@@ -1300,8 +1323,8 @@ theorem isInvertible_mfderiv_prodMap
   rw [mfderiv_prodMap hf hg, ← he₁, ← he₂]
   exact ⟨e₁.prodCongr e₂, rfl⟩
 
-/-- The differential of `(x, y) ↦ (f x, y)` is invertible at a point where the differential of `f`
-is invertible. -/
+/-- The differential of $`(x, y) \mapsto (f x, y)` is invertible at a point where the differential
+of {lean}`f` is invertible. -/
 theorem isInvertible_mfderiv_prodMap_id_right
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
@@ -1318,15 +1341,15 @@ variable
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
 
-/-- The map `((x, y), z) ↦ ((x, z), y)`, which exchanges the last two factors of a triple product,
-is smooth. -/
+/-- The map $`((x, y), z) \mapsto ((x, z), y)`, which exchanges the last two factors of a triple
+product, is smooth. -/
 theorem contMDiff_prod_right_comm {n : WithTop ℕ∞} :
     ContMDiff ((I.prod J).prod I') ((I.prod I').prod J) n
       fun q : (M × N) × M' ↦ ((q.1.1, q.2), q.1.2) :=
   (contMDiff_fst.fst.prodMk contMDiff_snd).prodMk contMDiff_fst.snd
 
-/-- The differential of `((x, y), z) ↦ ((x, z), y)` is the same exchange of the last two factors
-of the model space, assembled from Mathlib's product equivalences. -/
+/-- The differential of $`((x, y), z) \mapsto ((x, z), y)` is the same exchange of the last two
+factors of the model space, assembled from Mathlib's product equivalences. -/
 theorem hasMFDerivAt_prod_right_comm (q : (M × N) × M') :
     HasMFDerivAt ((I.prod J).prod I') ((I.prod I').prod J)
       (fun q : (M × N) × M' ↦ ((q.1.1, q.2), q.1.2)) q
@@ -1337,15 +1360,15 @@ theorem hasMFDerivAt_prod_right_comm (q : (M × N) × M') :
   (((hasMFDerivAt_fst q.1).comp q (hasMFDerivAt_fst q)).prodMk (hasMFDerivAt_snd q)).prodMk
     ((hasMFDerivAt_snd q.1).comp q (hasMFDerivAt_fst q))
 
-/-- The differential of `((x, y), z) ↦ ((x, z), y)` is invertible. -/
+/-- The differential of $`((x, y), z) \mapsto ((x, z), y)` is invertible. -/
 theorem isInvertible_mfderiv_prod_right_comm (q : (M × N) × M') :
     (mfderiv ((I.prod J).prod I') ((I.prod I').prod J)
       (fun q : (M × N) × M' ↦ ((q.1.1, q.2), q.1.2)) q).IsInvertible := by
   rw [(hasMFDerivAt_prod_right_comm q).mfderiv]
   exact ⟨_, rfl⟩
 
-/-- The differential of `((x, y), z) ↦ ((x, z), y)` moves the components of a tangent vector as
-the map moves the coordinates. -/
+/-- The differential of $`((x, y), z) \mapsto ((x, z), y)` moves the components of a tangent vector
+as the map moves the coordinates. -/
 theorem mfderiv_prod_right_comm_apply (q : (M × N) × M')
     (v : TangentSpace ((I.prod J).prod I') q) :
     mfderiv ((I.prod J).prod I') ((I.prod I').prod J)
@@ -1356,15 +1379,15 @@ theorem mfderiv_prod_right_comm_apply (q : (M × N) × M')
   -- `hasMFDerivAt_prod_right_comm` act by definition as `((a, b), c) ↦ ((a, c), b)`.
   rfl
 
-/-- The differential of the reassociation `Equiv.prodAssoc : (M × N) × M' → M × (N × M')` is the
-reassociation `ContinuousLinearEquiv.prodAssoc` of the model space. -/
+/-- The differential of the reassociation {lean}`Equiv.prodAssoc : (M × N) × M' → M × (N × M')` is
+the reassociation {name}`ContinuousLinearEquiv.prodAssoc` of the model space. -/
 theorem hasMFDerivAt_prodAssoc (q : (M × N) × M') :
     HasMFDerivAt ((I.prod J).prod I') (I.prod (J.prod I')) (Equiv.prodAssoc M N M') q
       (ContinuousLinearEquiv.prodAssoc 𝕜 E F E' : (E × F) × E' →L[𝕜] E × (F × E')) :=
   ((hasMFDerivAt_fst q.1).comp q (hasMFDerivAt_fst q)).prodMk
     (((hasMFDerivAt_snd q.1).comp q (hasMFDerivAt_fst q)).prodMk (hasMFDerivAt_snd q))
 
-/-- The differential of `Equiv.prodAssoc` is `ContinuousLinearEquiv.prodAssoc`. -/
+/-- The differential of {name}`Equiv.prodAssoc` is {name}`ContinuousLinearEquiv.prodAssoc`. -/
 theorem mfderiv_prodAssoc (q : (M × N) × M') :
     mfderiv ((I.prod J).prod I') (I.prod (J.prod I')) (Equiv.prodAssoc M N M') q =
       (ContinuousLinearEquiv.prodAssoc 𝕜 E F E' : (E × F) × E' →L[𝕜] E × (F × E')) :=
@@ -1372,8 +1395,8 @@ theorem mfderiv_prodAssoc (q : (M × N) × M') :
 
 end RightComm
 
-/-- The differential of `(x, t) ↦ (x, φ t)` on `M × 𝕜` fixes the `M`-component and multiplies the
-`𝕜`-component by `φ' t`. -/
+/-- The differential of $`(x, t) \mapsto (x, \varphi t)` on $`M \times \mathbb{k}` fixes the
+{lean}`M`-component and multiplies the {lean}`𝕜`-component by $`\varphi' t`. -/
 theorem tangentSpaceProdEquiv_mfderiv_prodMap_id {φ : 𝕜 → 𝕜} {p : M × 𝕜}
     (hφ : DifferentiableAt 𝕜 φ p.2) (v : TangentSpace (I.prod 𝓘(𝕜)) p) :
     tangentSpaceProdEquiv (p.1, φ p.2)
@@ -1388,8 +1411,8 @@ theorem tangentSpaceProdEquiv_mfderiv_prodMap_id {φ : 𝕜 → 𝕜} {p : M × 
     (congrArg (NormedSpace.fromTangentSpace (φ p.2)).symm
       ((fderiv_eq_smul_deriv _).trans (mul_comm _ _))))
 
-/-- If `φ' t ≠ 0`, the differential of `(x, t) ↦ (x, φ t)` on `M × 𝕜` at `(x, t)` is
-invertible. -/
+/-- If $`\varphi' t \ne 0`, the differential of $`(x, t) \mapsto (x, \varphi t)` on
+$`M \times \mathbb{k}` at $`(x, t)` is invertible. -/
 theorem isInvertible_mfderiv_prodMap_id_left {φ : 𝕜 → 𝕜} {p : M × 𝕜}
     (hφ' : deriv φ p.2 ≠ 0) :
     (mfderiv (I.prod 𝓘(𝕜)) (I.prod 𝓘(𝕜)) (Prod.map id φ) p).IsInvertible :=
@@ -1404,7 +1427,7 @@ section ModelSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V] {n : WithTop ℕ∞}
 
-/-- A `Cⁿ` field of continuous linear maps on a normed space, as a `Cⁿ` section of the tangent
+/-- A $`C^n` field of continuous linear maps on a normed space, as a $`C^n` section of the tangent
 endomorphism bundle of the model manifold. -/
 def tangentEndomorphismOfModel (A : V → V →L[𝕜] V) (hA : ContDiff 𝕜 n A) :
     ContMDiffSection 𝓘(𝕜, V) (V →L[𝕜] V) n

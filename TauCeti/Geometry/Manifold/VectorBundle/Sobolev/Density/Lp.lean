@@ -9,87 +9,98 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Lp.Basic
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Sobolev.BesselPotential.Local
 import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstruction and density in the Bessel-potential spaces of a square chart partition
 
-Let `A` be a square chart partition of a smooth real vector bundle `V → M`
-(`TauCeti.SquareChartPartition`): finitely many charts `cᵢ` with frames `tᵢ` over their sources and
-cutoffs `χᵢ` with `∑ᵢ χᵢ² = 1`. For `1 ≤ p ≤ ∞` and real `s`, the Bessel-potential space `H^{s,p}`
-of `A` (`TauCeti.SquareChartPartition.besselPotentialSpace`) is the closed subspace of the product
-`∏ᵢⱼ H^{s,p}(E, ℂ)`, with the maximum norm, made of the tuples of localizations `χᵢ Tᵢⱼ` of the real
-functionals `T` on the bundle tests of `V` that are `H^{s,p}` with respect to `A`.
+Let $`A` be a square chart partition of a smooth real vector bundle $`V \to M`
+({name}`TauCeti.SquareChartPartition`): finitely many charts $`c_i` with frames $`t_i` over their
+sources and cutoffs $`\chi_i` with $`\sum_i \chi_i^2 = 1`. For $`1 \le p \le \infty` and real $`s`,
+the Bessel-potential space $`H^{s,p}` of $`A`
+({name}`TauCeti.SquareChartPartition.besselPotentialSpace`) is the closed subspace of the product
+$`\prod_{ij} H^{s,p}(E, \mathbb{C})`, with the maximum norm, made of the tuples of localizations
+$`\chi_i T_{ij}` of the real functionals $`T` on the bundle tests of $`V` that are $`H^{s,p}` with
+respect to $`A`.
 
-Let `1 < p < ∞`. This file shows that the **reconstruction**
-`(uᵢⱼ) ↦ (s ↦ ∑ᵢⱼ Re uᵢⱼ (sᵢⱼ))` (`TauCeti.SquareChartPartition.reconstruction`) of an arbitrary
-tuple in `∏ᵢⱼ H^{s,p}(E, ℂ)` is `H^{s,p}` with respect to `A`
-(`TauCeti.SquareChartPartition.memBesselPotential_reconstruction`), although its localizations need
-not be the `uᵢⱼ`. So localizing the reconstruction is a bounded projection of
-`∏ᵢⱼ H^{s,p}(E, ℂ)` onto `H^{s,p}` (`TauCeti.SquareChartPartition.besselPotentialReconstruction`,
-which fixes the elements of `H^{s,p}`,
-`TauCeti.SquareChartPartition.besselPotentialReconstruction_coe`): the localization, that is the
-inclusion of `H^{s,p}` into the product, and the reconstruction make `H^{s,p}` a retract of a
-finite product of Euclidean Bessel-potential spaces.
+Let $`1 < p < \infty`. This file shows that the *reconstruction*
+$`(u_{ij}) \mapsto (s \mapsto \sum_{ij} \operatorname{Re} u_{ij}(s_{ij}))`
+({name}`TauCeti.SquareChartPartition.reconstruction`) of an arbitrary tuple in
+$`\prod_{ij} H^{s,p}(E, \mathbb{C})` is $`H^{s,p}` with respect to $`A`
+({forward}`TauCeti.SquareChartPartition.memBesselPotential_reconstruction`), although its
+localizations need not be the $`u_{ij}`. So localizing the reconstruction is a bounded projection of
+$`\prod_{ij} H^{s,p}(E, \mathbb{C})` onto $`H^{s,p}`
+({forward}`TauCeti.SquareChartPartition.besselPotentialReconstruction`, which fixes the elements of
+$`H^{s,p}`, {forward}`TauCeti.SquareChartPartition.besselPotentialReconstruction_coe`): the
+localization, that is the inclusion of $`H^{s,p}` into the product, and the reconstruction make
+$`H^{s,p}` a retract of a finite product of Euclidean Bessel-potential spaces.
 
-Since Schwartz functions are dense in `H^{s,p}(E, ℂ)` for `p < ∞`, the functionals
-`s ↦ ∑ᵢⱼ Re ∫ fᵢⱼ sᵢⱼ` reconstructed from tuples of Schwartz functions `fᵢⱼ` are dense in
-`H^{s,p}`
-(`TauCeti.SquareChartPartition.denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM`).
-They are `H^{t,p}` with respect to `A` for every `t`
-(`TauCeti.SquareChartPartition.memBesselPotential_reconstruction_schwartzMap`). Consequently, for
-`r ≤ s`, the inclusion `H^{s,p} ⊆ H^{r,p}` has dense range
-(`TauCeti.SquareChartPartition.denseRange_besselPotentialInclusion`). For `p = 2` these statements
-give the corresponding ones for the Sobolev spaces `H^s` of `A`, through the isomorphism
-`H^{s,2} ≃ H^s` (`TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace`): see
-`TauCeti.SquareChartPartition.memSobolev_reconstruction`,
-`TauCeti.SquareChartPartition.sobolevReconstruction` and
-`TauCeti.SquareChartPartition.denseRange_inclusion`.
+Since Schwartz functions are dense in $`H^{s,p}(E, \mathbb{C})` for $`p < \infty`, the functionals
+$`s \mapsto \sum_{ij} \operatorname{Re} \int f_{ij} s_{ij}` reconstructed from tuples of Schwartz
+functions $`f_{ij}` are dense in $`H^{s,p}`
+({forward}`TauCeti.SquareChartPartition.denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM`).
+They are $`H^{t,p}` with respect to $`A` for every $`t`
+({forward}`TauCeti.SquareChartPartition.memBesselPotential_reconstruction_schwartzMap`).
+Consequently, for $`r \le s`, the inclusion $`H^{s,p} \subseteq H^{r,p}` has dense range
+({forward}`TauCeti.SquareChartPartition.denseRange_besselPotentialInclusion`). For $`p = 2` these
+statements give the corresponding ones for the Sobolev spaces $`H^s` of $`A`, through the
+isomorphism $`H^{s,2} \simeq H^s`
+({name}`TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace`): see
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.BesselPotential")}`TauCeti.SquareChartPartition.memSobolev_reconstruction`,
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.BesselPotential")}`TauCeti.SquareChartPartition.sobolevReconstruction`
+and
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density.BesselPotential")}`TauCeti.SquareChartPartition.denseRange_inclusion`.
 
 ## The argument
 
-Write the reconstruction as the sum over `(i, j)` of the reconstructions of single entries. The
-functional `R w : s ↦ Re w (sᵢⱼ)` reconstructed from `w ∈ H^{s,p}(E, ℂ)` in the slot `(i, j)` is
-`H^{s,p}` near every point `x` of `M`, which makes it `H^{s,p}` with respect to `A`
-(`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`).
+Write the reconstruction as the sum over $`(i, j)` of the reconstructions of single entries. The
+functional $`R w : s \mapsto \operatorname{Re} w (s_{ij})` reconstructed from
+$`w \in H^{s,p}(E, \mathbb{C})` in the slot $`(i, j)` is $`H^{s,p}` near every point $`x` of $`M`,
+which makes it $`H^{s,p}` with respect to $`A`
+({name}`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`).
 
-* If `x` lies in the support of `χᵢ`, read `R w` in the `i`-th chart and frame. The test `φ • v`
-  extended through them has localization `bⱼ*(v) χᵢ φ` in the slot `(i, j)`
-  (`TauCeti.SquareChartPartition.testLocalization_chartTestCLM`), so the component of `R w` along
-  `v` is the real part of `bⱼ*(v) χᵢ w`
-  (`TauCeti.SquareChartPartition.chartComponent_reconstruction_single`). The tempered
-  distribution `χᵢ w` is in `H^{s,p}`, and so is its complex conjugate
-  (`TemperedDistribution.MemSobolev.conjPostcompCLM`), hence the real part is `H^{s,p}` near every
-  point (`TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_re_toDistribution`).
-* Otherwise `χᵢ` vanishes near `x`, and so does `R w`: its components in a chart at `x` vanish near
-  the image of `x` (`TauCeti.SquareChartPartition.isLocallyAt_reconstruction_single_of_notMem`,
-  with `Distribution.IsInvariantLocalRegularity.of_notMem_dsupport`).
+* If $`x` lies in the support of $`\chi_i`, read $`R(w)` in the $`i`-th chart and frame. The test
+  $`\varphi \cdot v` extended through them has localization $`b_j\cdot(v)(\chi_i, \varphi)` in the
+  slot $`(i, j)` ({name}`TauCeti.SquareChartPartition.testLocalization_chartTestCLM`), so the
+  component of $`R(w)` along $`v` is the real part of $`b_j\cdot(v)(\chi_i, w)`
+  ({name}`TauCeti.SquareChartPartition.chartComponent_reconstruction_single`). The tempered
+  distribution $`\chi_i w` is in $`H^{s,p}`, and so is its complex conjugate
+  ({name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Conjugation")}`TemperedDistribution.MemSobolev.conjPostcompCLM`),
+  hence the real part is $`H^{s,p}` near every point
+  ({name}`TemperedDistribution.MemSobolev.isLocallyMemSobolevAt_re_toDistribution`).
+* Otherwise $`\chi_i` vanishes near $`x`, and so does $`R(w)`: its components in a chart at $`x`
+  vanish near the image of $`x`
+  ({name}`TauCeti.SquareChartPartition.isLocallyAt_reconstruction_single_of_notMem`, with
+  {name}`Distribution.IsInvariantLocalRegularity.of_notMem_dsupport`).
 
-The reconstruction then defines a linear map from `∏ᵢⱼ H^{s,p}(E, ℂ)` to the Banach space
-`H^{s,p}`, which is continuous by the closed graph theorem: the functional represented by an
+The reconstruction then defines a linear map from $`\prod_{ij} H^{s,p}(E, \mathbb{C})` to the Banach
+space $`H^{s,p}`, which is continuous by the closed graph theorem: the functional represented by an
 element of either space depends continuously on it, test by test. No estimate for changes of chart
 is needed.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.isLocallyMemSobolevAt_reconstruction_single` and
-  `TauCeti.SquareChartPartition.memBesselPotential_reconstruction`: the reconstruction of a tuple of
-  `H^{s,p}` tempered distributions is `H^{s,p}` with respect to `A`.
-* `TauCeti.SquareChartPartition.besselPotentialReconstruction`: the reconstruction as a bounded
-  operator from `∏ᵢⱼ H^{s,p}(E, ℂ)` onto `H^{s,p}`, and
-  `TauCeti.SquareChartPartition.besselPotentialReconstruction_coe`: it fixes the elements of
-  `H^{s,p}`.
-* `TauCeti.SquareChartPartition.memBesselPotential_reconstruction_schwartzMap`: reconstructions of
-  tuples of Schwartz functions are `H^{t,p}` for every `t`.
-* `TauCeti.SquareChartPartition.denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM`:
-  they are dense in `H^{s,p}`.
-* `TauCeti.SquareChartPartition.denseRange_besselPotentialInclusion`: the inclusion
-  `H^{s,p} ⊆ H^{r,p}` has dense range.
+* {forward}`TauCeti.SquareChartPartition.isLocallyMemSobolevAt_reconstruction_single` and
+  {forward}`TauCeti.SquareChartPartition.memBesselPotential_reconstruction`: the reconstruction of a
+  tuple of $`H^{s,p}` tempered distributions is $`H^{s,p}` with respect to $`A`.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialReconstruction`: the reconstruction as a
+  bounded operator from $`\prod_{ij} H^{s,p}(E, \mathbb{C})` onto $`H^{s,p}`, and
+  {forward}`TauCeti.SquareChartPartition.besselPotentialReconstruction_coe`: it fixes the elements
+  of $`H^{s,p}`.
+* {forward}`TauCeti.SquareChartPartition.memBesselPotential_reconstruction_schwartzMap`:
+  reconstructions of tuples of Schwartz functions are $`H^{t,p}` for every $`t`.
+* {forward}`TauCeti.SquareChartPartition.denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM`:
+  they are dense in $`H^{s,p}`.
+* {forward}`TauCeti.SquareChartPartition.denseRange_besselPotentialInclusion`: the inclusion
+  $`H^{s,p} \subseteq H^{r,p}` has dense range.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds, defined through a partition of unity and charts).
 -/
 
@@ -122,9 +133,10 @@ variable (A : SquareChartPartition ι I F V)
 
 variable [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Near a point of the support of `χᵢ`, the functional `s ↦ Re w (sᵢⱼ)` reconstructed from
-`w ∈ H^{s,p}(E, ℂ)` is `H^{s,p}`: in the `i`-th chart its components are real parts of the
-`H^{s,p}` tempered distributions `bⱼ*(v) χᵢ w`. -/
+/-- Near a point of the support of $`\chi_i`, the functional
+$`s \mapsto \operatorname{Re} w (s_{ij})` reconstructed from $`w \in H^{s,p}(E, \mathbb{C})` is
+$`H^{s,p}`: in the {lean}`i`-th chart its components are real parts of the $`H^{s,p}` tempered
+distributions $`b_j\cdot(v)(\chi_i, w)`. -/
 private theorem isLocallyMemSobolevAt_reconstruction_single_of_mem [DecidableEq ι] (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {s : ℝ} (i : ι) (j : Fin (Module.finrank ℝ F)) {w : 𝓢'(E, ℂ)}
     (hw : TemperedDistribution.MemSobolev s p w) {x : M} (hx : x ∈ tsupport (A.cutoff i)) :
@@ -137,8 +149,9 @@ private theorem isLocallyMemSobolevAt_reconstruction_single_of_mem [DecidableEq 
     ((hw.smulLeftCLM_testFunction hp hp_top (A.chartCutoff i)).smul _)
     ((A.chartData i).chart.map_source hxs)
 
-/-- Let `1 < p < ∞`. The functional `s ↦ Re w (sᵢⱼ)` reconstructed from `w ∈ H^{s,p}(E, ℂ)` in the
-slot `(i, j)` is `H^{s,p}` near every point of `M`. -/
+/-- Let $`1 < p < \infty`. The functional $`s \mapsto \operatorname{Re} w (s_{ij})` reconstructed
+from $`w \in H^{s,p}(E, \mathbb{C})` in the slot $`(i, j)` is $`H^{s,p}` near every point of
+{lean}`M`. -/
 theorem isLocallyMemSobolevAt_reconstruction_single [DecidableEq ι] (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {s : ℝ} (k : ι × Fin (Module.finrank ℝ F)) {w : 𝓢'(E, ℂ)}
     (hw : TemperedDistribution.MemSobolev s p w) (x : M) :
@@ -152,10 +165,11 @@ theorem isLocallyMemSobolevAt_reconstruction_single [DecidableEq ι] (hp : 1 < p
 
 /-! ### The reconstruction as a bounded projection -/
 
-/-- **Reconstructions of `H^{s,p}` tuples are `H^{s,p}`.** Let `1 < p < ∞`. For tempered
-distributions `vᵢⱼ` in `H^{s,p}(E, ℂ)`, one for each chart and each basis vector of the model fibre,
-the reconstructed functional `s ↦ ∑ᵢⱼ Re vᵢⱼ (sᵢⱼ)` is `H^{s,p}` with respect to `A`, although its
-localizations need not be the `vᵢⱼ`. -/
+/-- *Reconstructions of $`H^{s,p}` tuples are $`H^{s,p}`.* Let $`1 < p < \infty`. For tempered
+distributions $`v_{ij}` in $`H^{s,p}(E, \mathbb{C})`, one for each chart and each basis vector of
+the model fibre, the reconstructed functional
+$`s \mapsto \sum_{ij} \operatorname{Re} v_{ij}(s_{ij})` is $`H^{s,p}` with respect to {lean}`A`,
+although its localizations need not be the $`v_{ij}`. -/
 theorem memBesselPotential_reconstruction (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s : ℝ}
     {v : ι × Fin (Module.finrank ℝ F) → 𝓢'(E, ℂ)}
     (hv : ∀ k, TemperedDistribution.MemSobolev s p (v k)) :
@@ -169,8 +183,8 @@ theorem memBesselPotential_reconstruction (hp : 1 < p) (hp_top : p ≠ (∞ : �
 
 variable (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
 
-/-- The reconstruction of a tuple in `∏ᵢⱼ H^{s,p}(E, ℂ)`, as an element of the Bessel-potential
-space. -/
+/-- The reconstruction of a tuple in $`\prod_{ij} H^{s,p}(E, \mathbb{C})`, as an element of the
+Bessel-potential space. -/
 private def besselPotentialReconstructionLinearMap :
     (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) →ₗ[ℝ] A.besselPotentialSpace s p where
   toFun u := A.ofMemBesselPotential
@@ -182,13 +196,14 @@ private def besselPotentialReconstructionLinearMap :
     ext φ
     simp [reconstruction_apply, Finset.mul_sum, BesselPotentialSpace.toDistr_real_smul]
 
-/-- The **reconstruction** of a tuple `u` in the product `∏ᵢⱼ H^{s,p}(E, ℂ)`, for `1 < p < ∞`, as a
-bounded operator into the Bessel-potential space `H^{s,p}` of `A`: the element of `H^{s,p}`
-representing the functional `s ↦ ∑ᵢⱼ Re uᵢⱼ (sᵢⱼ)`
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialReconstruction`). It
-fixes the elements of `H^{s,p}`
-(`TauCeti.SquareChartPartition.besselPotentialReconstruction_coe`), so it is a bounded projection
-of the product onto `H^{s,p}`. -/
+/-- The *reconstruction* of a tuple $`u` in the product $`\prod_{ij} H^{s,p}(E, \mathbb{C})`, for
+$`1 < p < \infty`, as a bounded operator into the Bessel-potential space $`H^{s,p}` of {lean}`A`:
+the element of $`H^{s,p}` representing the functional
+$`s \mapsto \sum_{ij} \operatorname{Re} u_{ij}(s_{ij})`
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialReconstruction`).
+It fixes the elements of $`H^{s,p}`
+({forward}`TauCeti.SquareChartPartition.besselPotentialReconstruction_coe`), so it is a bounded
+projection of the product onto $`H^{s,p}`. -/
 def besselPotentialReconstruction :
     (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) →L[ℝ] A.besselPotentialSpace s p :=
   ⟨A.besselPotentialReconstructionLinearMap s hp hp_top,
@@ -203,7 +218,8 @@ def besselPotentialReconstruction :
       (DFunLike.coe_injective.comp A.besselPotentialToDistribution_injective)
       fun u ↦ congrArg DFunLike.coe (A.besselPotentialToDistribution_ofMemBesselPotential _)⟩
 
-/-- The reconstruction represents the functional `s ↦ ∑ᵢⱼ Re uᵢⱼ (sᵢⱼ)`. -/
+/-- The reconstruction represents the functional
+$`s \mapsto \sum_{ij} \operatorname{Re} u_{ij}(s_{ij})`. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialReconstruction
     (u : ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) :
@@ -211,7 +227,7 @@ theorem besselPotentialToDistribution_besselPotentialReconstruction
       A.reconstruction fun k ↦ (u k).toDistr :=
   A.besselPotentialToDistribution_ofMemBesselPotential _
 
-/-- The reconstruction fixes the elements of the Bessel-potential space: an element of `H^{s,p}`
+/-- The reconstruction fixes the elements of the Bessel-potential space: an element of $`H^{s,p}`
 is the tuple of localizations of the functional it represents. -/
 @[simp]
 theorem besselPotentialReconstruction_coe (u : A.besselPotentialSpace s p) :
@@ -220,8 +236,8 @@ theorem besselPotentialReconstruction_coe (u : A.besselPotentialSpace s p) :
     rw [besselPotentialToDistribution_besselPotentialReconstruction,
       besselPotentialToDistribution_apply])
 
-/-- The reconstruction maps the product `∏ᵢⱼ H^{s,p}(E, ℂ)` onto the Bessel-potential space
-`H^{s,p}`. -/
+/-- The reconstruction maps the product $`\prod_{ij} H^{s,p}(E, \mathbb{C})` onto the
+Bessel-potential space $`H^{s,p}`. -/
 theorem besselPotentialReconstruction_surjective :
     Function.Surjective (A.besselPotentialReconstruction s hp hp_top) :=
   fun u ↦ ⟨u, A.besselPotentialReconstruction_coe s hp hp_top u⟩
@@ -229,9 +245,9 @@ theorem besselPotentialReconstruction_surjective :
 /-! ### Density -/
 
 include hp hp_top in
-/-- **Reconstructions of Schwartz tuples lie in every `H^{t,p}`.** Let `1 < p < ∞`. The functional
-`s ↦ ∑ᵢⱼ Re ∫ fᵢⱼ sᵢⱼ` reconstructed from Schwartz functions `fᵢⱼ` is `H^{t,p}` with respect to
-`A` for every `t`. -/
+/-- *Reconstructions of Schwartz tuples lie in every $`H^{t,p}`.* Let $`1 < p < \infty`. The
+functional $`s \mapsto \sum_{ij} \operatorname{Re} \int f_{ij} s_{ij}` reconstructed from Schwartz
+functions $`f_{ij}` is $`H^{t,p}` with respect to {lean}`A` for every {lean}`t`. -/
 theorem memBesselPotential_reconstruction_schwartzMap (t : ℝ)
     (f : ι × Fin (Module.finrank ℝ F) → 𝓢(E, ℂ)) :
     A.MemBesselPotential t p (A.reconstruction fun k ↦ (f k : 𝓢'(E, ℂ))) :=
@@ -239,7 +255,7 @@ theorem memBesselPotential_reconstruction_schwartzMap (t : ℝ)
     simpa using
       (SchwartzMap.toBesselPotentialSpaceCLM (E := E) (F := ℂ) t p (f k)).memSobolev_toDistr
 
-/-- The element of `H^{s,p}` representing the reconstruction of a tuple of Schwartz functions. -/
+/-- The element of $`H^{s,p}` representing the reconstruction of a tuple of Schwartz functions. -/
 theorem besselPotentialReconstruction_toBesselPotentialSpaceCLM
     (f : ι × Fin (Module.finrank ℝ F) → 𝓢(E, ℂ)) :
     A.besselPotentialReconstruction s hp hp_top
@@ -247,9 +263,9 @@ theorem besselPotentialReconstruction_toBesselPotentialSpaceCLM
       A.ofMemBesselPotential (A.memBesselPotential_reconstruction_schwartzMap hp hp_top s f) :=
   A.besselPotentialToDistribution_injective (by simp)
 
-/-- **Density of reconstructions of Schwartz tuples.** Let `1 < p < ∞`. The functionals
-reconstructed from tuples of Schwartz functions are dense in the Bessel-potential space `H^{s,p}`
-of `A`. -/
+/-- *Density of reconstructions of Schwartz tuples.* Let $`1 < p < \infty`. The functionals
+reconstructed from tuples of Schwartz functions are dense in the Bessel-potential space $`H^{s,p}`
+of {lean}`A`. -/
 theorem denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM :
     DenseRange fun f : ι × Fin (Module.finrank ℝ F) → 𝓢(E, ℂ) ↦
       A.besselPotentialReconstruction s hp hp_top
@@ -259,9 +275,9 @@ theorem denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM :
     (A.besselPotentialReconstruction s hp hp_top).continuous
 
 include hp hp_top in
-/-- **Density of the smaller Bessel-potential spaces.** Let `1 < p < ∞`. For `r ≤ s`, the
-inclusion `H^{s,p} ⊆ H^{r,p}` of the Bessel-potential spaces of `A` has dense range: the
-reconstructions of Schwartz tuples lie in its range. -/
+/-- *Density of the smaller Bessel-potential spaces.* Let $`1 < p < \infty`. For $`r \le s`, the
+inclusion $`H^{s,p} \subseteq H^{r,p}` of the Bessel-potential spaces of {lean}`A` has dense range:
+the reconstructions of Schwartz tuples lie in its range. -/
 theorem denseRange_besselPotentialInclusion {r : ℝ} (h : r ≤ s) :
     DenseRange (A.besselPotentialInclusion (p := p) h) :=
   (A.denseRange_besselPotentialReconstruction_toBesselPotentialSpaceCLM r hp hp_top).mono <| by

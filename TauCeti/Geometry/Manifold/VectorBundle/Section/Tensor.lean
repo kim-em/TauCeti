@@ -8,24 +8,29 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SmulLeft
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of scalar tests
 
-The *scalar tests* on a manifold `M` are the bundle tests of the trivial line `Bundle.Trivial M ℝ`,
-the compactly supported smooth real functions on `M`. The tensor product of a scalar test `φ` on `M`
-and a scalar test `ψ` on `N` is the scalar test
+The _scalar tests_ on a manifold $`M` are the bundle tests of the trivial line
+{forward_lean}`Bundle.Trivial M ℝ`, the compactly supported smooth real functions on $`M`. The
+tensor product of a scalar test $`\varphi` on $`M` and a scalar test $`\psi` on $`N` is the scalar
+test
 
-`(φ ⊗ ψ)(x, y) = φ x * ψ y`
+$`(\varphi \otimes \psi)(x, y) = \varphi(x) \cdot \psi(y)`
 
-on `M × N` (`TauCeti.BundleTest.tensor`). It is bilinear, supported in the product of the supports
-(`TauCeti.BundleTest.tsupport_tensor_subset`), and multiplying it by `(x, y) ↦ f x * g y` multiplies
-the factors by `f` and `g` (`TauCeti.BundleTest.smulLeftCLM_mulProd_tensor`).
+on $`M \times N` ({forward}`TauCeti.BundleTest.tensor`). It is bilinear, supported in the product of
+the supports ({forward}`TauCeti.BundleTest.tsupport_tensor_subset`), and multiplying it by
+$`(x, y) \mapsto f(x) \cdot g(y)` multiplies the factors by $`f` and $`g`
+({forward}`TauCeti.BundleTest.smulLeftCLM_mulProd_tensor`).
 
 ## Main declarations
 
-* `TauCeti.BundleTest.tensor`: the tensor product `φ ⊗ ψ` of scalar tests.
-* `TauCeti.BundleTest.tensor_apply`: its values `φ x * ψ y`.
+* {forward}`TauCeti.BundleTest.tensor`: the tensor product $`\varphi \otimes \psi` of scalar tests.
+* {forward}`TauCeti.BundleTest.tensor_apply`: its values $`\varphi(x) \cdot \psi(y)`.
 -/
 
 public noncomputable section
@@ -40,7 +45,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- The section `(x, y) ↦ φ x * ψ y` of the trivial line over `M × N`. -/
+/-- The section {lean}`fun (x, y) => φ x * ψ y` of the trivial line over $`M \times N`. -/
 private def tensorSection (φ : BundleTest I ℝ (Bundle.Trivial M ℝ))
     (ψ : BundleTest J ℝ (Bundle.Trivial N ℝ)) : Cₛ^∞⟮I.prod J; ℝ, Bundle.Trivial (M × N) ℝ⟯ :=
   trivialEquiv.symm ((trivialEquiv ((ofCompactlySupported I ℝ _).symm φ).val).mulProd
@@ -61,15 +66,16 @@ private theorem tsupport_tensorSection_subset (φ : BundleTest I ℝ (Bundle.Tri
   rw [tsupport_def, tensorSection, coe_trivialEquiv_symm]
   exact h
 
-/-- The **tensor product** `(φ ⊗ ψ)(x, y) = φ x * ψ y` of a scalar test `φ` on `M` and a scalar
-test `ψ` on `N`, a scalar test on `M × N`. -/
+/-- The *tensor product* $`(\varphi \otimes \psi)(x, y) = \varphi(x) \cdot \psi(y)` of a scalar test
+{lean}`φ` on {lean}`M` and a scalar test {lean}`ψ` on {lean}`N`, a scalar test on $`M \times N`. -/
 def tensor (φ : BundleTest I ℝ (Bundle.Trivial M ℝ)) (ψ : BundleTest J ℝ (Bundle.Trivial N ℝ)) :
     BundleTest (I.prod J) ℝ (Bundle.Trivial (M × N) ℝ) :=
   ofCompactlySupported _ _ _ ⟨tensorSection φ ψ, mem_compactlySupported.2 <|
     (φ.isCompact_tsupport.prod ψ.isCompact_tsupport).of_isClosed_subset
       (ContMDiffSection.isClosed_tsupport _) (tsupport_tensorSection_subset φ ψ)⟩
 
-/-- The tensor product of scalar tests is `(φ ⊗ ψ)(x, y) = φ x * ψ y`. -/
+/-- The tensor product of scalar tests is
+$`(\varphi \otimes \psi)(x, y) = \varphi(x) \cdot \psi(y)`. -/
 @[simp]
 theorem tensor_apply (φ : BundleTest I ℝ (Bundle.Trivial M ℝ))
     (ψ : BundleTest J ℝ (Bundle.Trivial N ℝ)) (z : M × N) :
@@ -77,7 +83,8 @@ theorem tensor_apply (φ : BundleTest I ℝ (Bundle.Trivial M ℝ))
   rw [tensor, coe_ofCompactlySupported]
   exact tensorSection_apply φ ψ z
 
-/-- The closed support of `φ ⊗ ψ` lies in the product of the closed supports of `φ` and `ψ`. -/
+/-- The closed support of $`\varphi \otimes \psi` lies in the product of the closed supports of
+{lean}`φ` and {lean}`ψ`. -/
 theorem tsupport_tensor_subset (φ : BundleTest I ℝ (Bundle.Trivial M ℝ))
     (ψ : BundleTest J ℝ (Bundle.Trivial N ℝ)) :
     closure {z | φ.tensor ψ z ≠ 0} ⊆ closure {x | φ x ≠ 0} ×ˢ closure {y | ψ y ≠ 0} := by
@@ -118,8 +125,8 @@ theorem tensor_smul (a : ℝ) (φ : BundleTest I ℝ (Bundle.Trivial M ℝ))
 
 variable [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- Multiplying `φ ⊗ ψ` by the smooth function `(x, y) ↦ f x * g y` multiplies `φ` by `f` and `ψ`
-by `g`. -/
+/-- Multiplying $`\varphi \otimes \psi` by the smooth function $`(x, y) \mapsto f(x) \cdot g(y)`
+multiplies {lean}`φ` by {lean}`f` and {lean}`ψ` by {lean}`g`. -/
 theorem smulLeftCLM_mulProd_tensor (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯)
     (φ : BundleTest I ℝ (Bundle.Trivial M ℝ)) (ψ : BundleTest J ℝ (Bundle.Trivial N ℝ)) :
     smulLeftCLM (f.mulProd g) (φ.tensor ψ) = (smulLeftCLM f φ).tensor (smulLeftCLM g ψ) := by

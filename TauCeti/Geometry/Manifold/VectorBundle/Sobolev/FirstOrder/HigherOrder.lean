@@ -8,57 +8,63 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.FirstOrder
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.FiberMap
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order operators with smooth zeroth-order term on higher-order Sobolev sections
 
-Let `V → M` be a smooth real vector bundle with finite-dimensional model fibre `F` and a finite
-bundle atlas `A`, over a manifold modelled on a finite-dimensional real inner product space `E`.
-Let `D` be an operator from sections of `V` to `V`-valued one-forms with leading part
-`L : (E →L[ℝ] F) →L[ℝ] E →L[ℝ] F` and zeroth-order terms `Zᵢ = A.chartZeroOrder D i`, smooth near
-the chart images and compatible with the change of charts, as in
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`. The formula `L (d uᵢ) + Zᵢ uᵢ` then realizes `D` as
-a bounded operator
+Let $`V \to M` be a smooth real vector bundle with finite-dimensional model fibre $`F` and a finite
+bundle atlas $`A`, over a manifold modelled on a finite-dimensional real inner product space $`E`.
+Let $`D` be an operator from sections of $`V` to $`V`-valued one-forms with leading part $`L` of
+type continuous $`\mathbb{R}`-linear maps from the continuous $`\mathbb{R}`-linear maps from $`E` to
+$`F` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`F` and zeroth-order terms $`Z_i`
+given by {name}`TauCeti.FiniteBundleAtlas.chartZeroOrder` of $`A` at $`D` and $`i`, smooth near the
+chart images and compatible with the change of charts, as in
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`. The formula $`L(d u_i) + Z_i u_i` then
+realizes $`D` as a bounded operator
 
-`W^{k+1,p}(V) → W^{k,p}(T*M ⊗ V)`
+$`W^{k+1,p}(V) \to W^{k,p}(T\cdot M \otimes V)`
 
-for every natural number `k` and every `1 ≤ p ≤ ∞`
-(`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL`). The case `k = 0` is the realization
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`
-(`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL_zero`).
+for every natural number $`k` and every $`1 \le p \le \infty`
+({forward}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL`). The case $`k = 0` is the realization
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`
+({forward}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL_zero`).
 
-The components of the weak derivative of the chart data `uᵢ` of a section of order `k + 1` are
-Sobolev functions of order `k` (`TauCeti.SectionChartData.chartDerivDataL`), on which `L` acts by a
-constant matrix (`TauCeti.SectionChartData.fiberMap`). Multiplication by the smooth zeroth-order
-term is bounded on order-`k` Sobolev functions (`TauCeti.FiniteBundleAtlas.zeroOrderL`). The chart
-data obtained in this way are, almost everywhere, those of the order-one realization of the same
-section, so they are the chart data of a one-form.
+The components of the weak derivative of the chart data $`u_i` of a section of order $`k + 1` are
+Sobolev functions of order $`k` ({name}`TauCeti.SectionChartData.chartDerivDataL`), on which $`L`
+acts by a constant matrix ({name}`TauCeti.SectionChartData.fiberMap`). Multiplication by the smooth
+zeroth-order term is bounded on order-$`k` Sobolev functions
+({name}`TauCeti.FiniteBundleAtlas.zeroOrderL`). The chart data obtained in this way are, almost
+everywhere, those of the order-one realization of the same section, so they are the chart data of a
+one-form.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL`: the bounded realization of
-  `L (d uᵢ) + Zᵢ uᵢ` from `W^{k+1,p}` sections to `W^{k,p}` one-forms.
+* {forward}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL`: the bounded realization of
+  $`L(d u_i) + Z_i u_i` from $`W^{k+1,p}` sections to $`W^{k,p}` one-forms.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.chartValueL_firstOrderSobolevSuccL_ae`: in chart `i` the realization
-  is `L (Duᵢ) + Zᵢ uᵢ`, for any weak derivative `Duᵢ` of the chart data `uᵢ`.
-* `TauCeti.FiniteBundleAtlas.restrictL_firstOrderSobolevSuccL_apply`: its order-`k` components in
-  chart `i` are those of `L` applied to the components of the weak derivative of `uᵢ`, plus those of
-  the zeroth-order term.
-* `TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL_zero`: at `k = 0` it is
-  `TauCeti.FiniteBundleAtlas.firstOrderSobolevL`.
-* `TauCeti.FiniteBundleAtlas.lowerOrdersL_firstOrderSobolevSuccL_add`,
-  `TauCeti.FiniteBundleAtlas.lowerOrderL_firstOrderSobolevSuccL`: the realizations at different
-  orders commute with forgetting weak derivatives.
-* `TauCeti.FiniteBundleAtlas.chartValueL_firstOrderSobolevSuccL_ofContMDiffSection_ae`,
-  `TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL_ofContMDiffSection`: on `C^{k+1}` sections the
-  realization is `D`.
+* {forward}`TauCeti.FiniteBundleAtlas.chartValueL_firstOrderSobolevSuccL_ae`: in chart $`i` the
+  realization is $`L(D u_i) + Z_i u_i`, for any weak derivative $`D u_i` of the chart data $`u_i`.
+* {forward}`TauCeti.FiniteBundleAtlas.restrictL_firstOrderSobolevSuccL_apply`: its order-$`k`
+  components in chart $`i` are those of $`L` applied to the components of the weak derivative of
+  $`u_i`, plus those of the zeroth-order term.
+* {forward}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL_zero`: at $`k = 0` it is
+  {name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`.
+* {forward}`TauCeti.FiniteBundleAtlas.lowerOrdersL_firstOrderSobolevSuccL_add`,
+  {forward}`TauCeti.FiniteBundleAtlas.lowerOrderL_firstOrderSobolevSuccL`: the realizations at
+  different orders commute with forgetting weak derivatives.
+* {forward}`TauCeti.FiniteBundleAtlas.chartValueL_firstOrderSobolevSuccL_ofContMDiffSection_ae`,
+  {forward}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL_ofContMDiffSection`: on $`C^{k+1}`
+  sections the realization is $`D`.
 
 ## References
 
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
-  Notes **5**, AMS, 1999, Chapter 2 (Sobolev spaces of sections of a compact manifold described in
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
+  Notes *5*, AMS, 1999, Chapter 2 (Sobolev spaces of sections of a compact manifold described in
   charts).
 -/
 
@@ -99,9 +105,9 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
       ((A.chartZeroOrder D i (A.transition i i' y) v).comp (fderiv ℝ (A.transition i i') y)))
   (k : ℕ)
 
-/-- The `c`th component in chart `i` of the realization, on the image of chart `i`: the `c`th
-component of `L` applied to the components of the weak derivative of `uᵢ`, plus that of the
-zeroth-order term applied to `uᵢ`. -/
+/-- The {lean}`c`th component in chart {lean}`i` of the realization, on the image of chart
+{lean}`i`: the {lean}`c`th component of {lean}`L` applied to the components of the weak derivative
+of $`u_i`, plus that of the zeroth-order term applied to $`u_i`. -/
 private def chartSuccL (i : Fin A.n) (c : Fin (finrank ℝ (E →L[ℝ] F))) :
     A.sectionChartData.SobolevData μ p (k + 1) →L[ℝ] Wkp μ (A.sectionChartData.image i) p k :=
   (ContinuousLinearMap.proj c).comp
@@ -131,15 +137,15 @@ private theorem dataSuccL_apply (w : A.sectionChartData.SobolevData μ p (k + 1)
         (chartSuccL A μ p L hZ k i c w) :=
   rfl
 
-/-- The weak derivative of the chart data in chart `i`, assembled from its components. -/
+/-- The weak derivative of the chart data in chart {lean}`i`, assembled from its components. -/
 private def chartDeriv (i : Fin A.n) (w : A.sectionChartData.SobolevData μ p (k + 1)) (y : E) :
     E →L[ℝ] F :=
   ∑ a, Wkp.value k (A.sectionChartData.chartDerivDataL μ p k i w a) y •
     finBasis ℝ (E →L[ℝ] F) a
 
-/-- In chart `i`, the chart data of the realization of a tuple `w` of order `k + 1` are
-`L (Duᵢ) + Zᵢ uᵢ` almost everywhere, where `uᵢ` are the chart data of `w` and `Duᵢ` is their weak
-derivative assembled from its components. -/
+/-- In chart {lean}`i`, the chart data of the realization of a tuple {lean}`w` of order $`k + 1` are
+$`L(D u_i) + Z_i u_i` almost everywhere, where $`u_i` are the chart data of {lean}`w` and $`D u_i`
+is their weak derivative assembled from its components. -/
 private theorem chartValueL_dataSuccL_ae (w : A.sectionChartData.SobolevData μ p (k + 1))
     (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p k i (dataSuccL A μ p L hZ k w)
@@ -171,7 +177,7 @@ private theorem chartValueL_dataSuccL_ae (w : A.sectionChartData.SobolevData μ 
   simp_rw [hc, add_smul, Finset.sum_add_distrib, Basis.sum_repr,
     LinearMap.sum_toMatrix_mulVec_smul, ContinuousLinearMap.coe_coe, chartDeriv]
 
-/-- The order-one Sobolev section underlying a Sobolev section of order `k + 1`. -/
+/-- The order-one Sobolev section underlying a Sobolev section of order $`k + 1`. -/
 private def toOrderOne (w : SobolevSection A μ p (k + 1)) : SobolevSection A μ p 1 :=
   A.sectionChartData.lowerOrdersL μ p 1 k ((Nat.add_comm k 1) ▸ w)
 
@@ -185,8 +191,8 @@ private theorem chartValueL_toOrderOne (w : SobolevSection A μ p (k + 1)) (i : 
 
 variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)]
 
-/-- The chart data of the realization of `w` are, almost everywhere, those of the order-one
-realization of `w`. -/
+/-- The chart data of the realization of {lean}`w` are, almost everywhere, those of the order-one
+realization of {lean}`w`. -/
 private theorem chartValueL_dataSuccL_ae_firstOrderSobolevL (w : SobolevSection A μ p (k + 1))
     (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p k i (dataSuccL A μ p L hZ k w)
@@ -204,8 +210,8 @@ private theorem chartValueL_dataSuccL_ae_firstOrderSobolevL (w : SobolevSection 
   rw [h₁, h₂, chartValueL_toOrderOne]
 
 include hL hZ' in
-/-- The components of the realization of a Sobolev section of order `k + 1` are those of a
-`V`-valued one-form of order `k`. -/
+/-- The components of the realization of a Sobolev section of order $`k + 1` are those of a
+{lean}`V`-valued one-form of order {lean}`k`. -/
 private theorem dataSuccL_mem (w : SobolevSection A μ p (k + 1)) :
     dataSuccL A μ p L hZ k w ∈ A.tangentHom.sectionChartData.sobolevSections μ p k := by
   obtain ⟨s, hs⟩ := A.tangentHom.sectionChartData.exists_section μ p 0
@@ -214,12 +220,12 @@ private theorem dataSuccL_mem (w : SobolevSection A μ p (k + 1)) :
     ⟨s, fun i ↦ Filter.EventuallyEq.trans ((ae_image_tangentHom_iff A μ i).2
       (chartValueL_dataSuccL_ae_firstOrderSobolevL A μ p L hZ hL hZ' k w i)) (hs i)⟩
 
-/-- **The realization of a first-order operator at order `k + 1`** with leading part `L` and
-smooth zeroth-order terms `Zᵢ`, as a bounded operator `W^{k+1,p}(V) → W^{k,p}(T*M ⊗ V)`, for
-`1 ≤ p ≤ ∞`. In chart `i` it sends a Sobolev section with chart data `uᵢ` to `L (Duᵢ) + Zᵢ uᵢ`, for
-the weak derivative `Duᵢ` of `uᵢ`
-(`TauCeti.FiniteBundleAtlas.chartValueL_firstOrderSobolevSuccL_ae`). The hypotheses `hL` and `hZ'`
-make this formula compatible with the change of charts. -/
+/-- *The realization of a first-order operator at order $`k + 1`* with leading part {lean}`L` and
+smooth zeroth-order terms $`Z_i`, as a bounded operator
+$`W^{k+1,p}(V) \to W^{k,p}(T\cdot M \otimes V)`, for $`1 \le p \le \infty`. In chart $`i` it sends a
+Sobolev section with chart data $`u_i` to $`L(D u_i) + Z_i u_i`, for the weak derivative $`D u_i` of
+$`u_i` ({forward}`TauCeti.FiniteBundleAtlas.chartValueL_firstOrderSobolevSuccL_ae`). The hypotheses
+{lean}`hL` and {lean}`hZ'` make this formula compatible with the change of charts. -/
 def firstOrderSobolevSuccL : SobolevSection A μ p (k + 1) →L[ℝ] SobolevSection A.tangentHom μ p k :=
   ((dataSuccL A μ p L hZ k).comp
     (A.sectionChartData.sobolevSections μ p (k + 1)).subtypeL).codRestrict
@@ -230,10 +236,11 @@ private theorem coe_firstOrderSobolevSuccL (w : SobolevSection A μ p (k + 1)) :
       A.tangentHom.sectionChartData.SobolevData μ p k) = dataSuccL A μ p L hZ k w :=
   rfl
 
-/-- **The components of the realization.** In chart `i`, the order-`k` components of the
-realization of a Sobolev section `w` of order `k + 1`, read on the image of chart `i` of `A`, are
-those of `L` applied to the components `TauCeti.SectionChartData.chartDerivDataL` of the weak
-derivative of the chart data of `w`, plus those of the zeroth-order term. -/
+/-- *The components of the realization.* In chart {lean}`i`, the order-{lean}`k` components of the
+realization of a Sobolev section {lean}`w` of order $`k + 1`, read on the image of chart {lean}`i`
+of {lean}`A`, are those of {lean}`L` applied to the components
+{name}`TauCeti.SectionChartData.chartDerivDataL` of the weak derivative of the chart data of
+{lean}`w`, plus those of the zeroth-order term. -/
 theorem restrictL_firstOrderSobolevSuccL_apply (w : SobolevSection A μ p (k + 1)) (i : Fin A.n)
     (c : Fin (finrank ℝ (E →L[ℝ] F))) :
     Wkp.restrictL (U := A.sectionChartData.image i) (sectionChartData_image_tangentHom A i).ge k
@@ -244,9 +251,9 @@ theorem restrictL_firstOrderSobolevSuccL_apply (w : SobolevSection A μ p (k + 1
   rw [coe_firstOrderSobolevSuccL, dataSuccL_apply, ← chartSuccL_apply]
   exact (Wkp.restrictL_restrictL _ _ k _).trans (Wkp.restrictL_self k _)
 
-/-- **The chart formula of the realization.** In chart `i`, the realization of a Sobolev section
-of order `k + 1` with chart data `uᵢ` is `L (Duᵢ) + Zᵢ uᵢ` almost everywhere on the image of the
-chart, where `Duᵢ` is any weak derivative of `uᵢ`. -/
+/-- *The chart formula of the realization.* In chart {lean}`i`, the realization of a Sobolev section
+of order $`k + 1` with chart data $`u_i` is $`L(D u_i) + Z_i u_i` almost everywhere on the image of
+the chart, where $`D u_i` is any weak derivative of $`u_i`. -/
 theorem chartValueL_firstOrderSobolevSuccL_ae (w : SobolevSection A μ p (k + 1)) {i : Fin A.n}
     {Du : E → E →L[ℝ] F}
     (hDu : HasWeakFDerivOn μ (A.image i) (A.sectionChartData.chartValueL μ p (k + 1) i w) Du) :
@@ -262,8 +269,8 @@ theorem chartValueL_firstOrderSobolevSuccL_ae (w : SobolevSection A μ p (k + 1)
   rw [← hy]
   exact h
 
-/-- **Agreement at order one.** The realization from `W^{1,p}` (the case `k = 0`) is
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`. -/
+/-- *Agreement at order one.* The realization from $`W^{1,p}` (the case $`k = 0`) is
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevL`. -/
 @[simp]
 theorem firstOrderSobolevSuccL_zero :
     A.firstOrderSobolevSuccL μ p L hZ hL hZ' 0 = A.firstOrderSobolevL μ p L hZ hL hZ' := by
@@ -274,9 +281,9 @@ theorem firstOrderSobolevSuccL_zero :
     A.chartValueL_firstOrderSobolevL_ae μ p L hZ hL hZ' w hDu] with y h₁ h₂
   rw [h₁, h₂]
 
-/-- **Compatibility with the order.** Forgetting the `d` highest weak derivatives of the
-realization of a Sobolev section of order `k + d + 1` gives the realization of the section regarded
-as one of order `k + 1`. -/
+/-- *Compatibility with the order.* Forgetting the {lean}`d` highest weak derivatives of the
+realization of a Sobolev section of order $`k + d + 1` gives the realization of the section regarded
+as one of order $`k + 1`. -/
 theorem lowerOrdersL_firstOrderSobolevSuccL_add (d : ℕ) (w : SobolevSection A μ p (k + d + 1)) :
     A.tangentHom.sectionChartData.lowerOrdersL μ p k d
         (A.firstOrderSobolevSuccL μ p L hZ hL hZ' (k + d) w) =
@@ -297,9 +304,9 @@ theorem lowerOrdersL_firstOrderSobolevSuccL_add (d : ℕ) (w : SobolevSection A 
     A.chartValueL_firstOrderSobolevSuccL_ae μ p L hZ hL hZ' k _ hDu'] with y h₁ h₂
   rw [h₁, h₂, hlow]
 
-/-- **Compatibility with the order.** Forgetting the highest weak derivative of the realization of
-a Sobolev section of order `k + 2` gives the realization of the section regarded as one of order
-`k + 1`. -/
+/-- *Compatibility with the order.* Forgetting the highest weak derivative of the realization of
+a Sobolev section of order $`k + 2` gives the realization of the section regarded as one of order
+$`k + 1`. -/
 @[simp]
 theorem lowerOrderL_firstOrderSobolevSuccL (w : SobolevSection A μ p (k + 1 + 1)) :
     A.tangentHom.sectionChartData.lowerOrderL μ p k
@@ -311,9 +318,9 @@ theorem lowerOrderL_firstOrderSobolevSuccL (w : SobolevSection A μ p (k + 1 + 1
 
 variable {A μ p L hZ hL hZ'}
 
-/-- **Agreement on smooth sections.** If `D` reads in every chart as `L (d sᵢ) + Zᵢ sᵢ` on `C¹`
-sections `s`, the realization at order `k + 1` sends the Sobolev section of a `C^{k+1}` section `s`
-to the one-form whose chart data are the readings of `D s`. -/
+/-- *Agreement on smooth sections.* If {lean}`D` reads in every chart as $`L(d s_i) + Z_i s_i` on
+$`C^1` sections {lean}`s`, the realization at order $`k + 1` sends the Sobolev section of a
+$`C^{k+1}` section {lean}`s` to the one-form whose chart data are the readings of {lean}`D s`. -/
 theorem chartValueL_firstOrderSobolevSuccL_ofContMDiffSection_ae
     (hD : ∀ (s : Cₛ^1⟮𝓘(ℝ, E); F, V⟯) (i : Fin A.n) {z : E}, z ∈ A.image i →
       A.tangentHom.coord i (D s) z =
@@ -334,9 +341,10 @@ theorem chartValueL_firstOrderSobolevSuccL_ofContMDiffSection_ae
   rw [h, hc']
   exact (hD ⟨s, s.contMDiff.of_le (by exact_mod_cast Nat.le_add_left 1 k)⟩ i hy).symm
 
-/-- **The realization on smooth sections.** If `D` reads in every chart as `L (d sᵢ) + Zᵢ sᵢ` on
-`C¹` sections `s`, and `D s` is a `Cᵏ` one-form `η` for a `C^{k+1}` section `s`, then the
-realization at order `k + 1` sends the Sobolev section of `s` to the Sobolev section of `η`. -/
+/-- *The realization on smooth sections.* If {lean}`D` reads in every chart as $`L(d s_i) + Z_i s_i`
+on $`C^1` sections {lean}`s`, and {lean}`D s` is a $`C^k` one-form {lean}`η` for a $`C^{k+1}`
+section {lean}`s`, then the realization at order $`k + 1` sends the Sobolev section of {lean}`s` to
+the Sobolev section of {lean}`η`. -/
 theorem firstOrderSobolevSuccL_ofContMDiffSection
     (hD : ∀ (s : Cₛ^1⟮𝓘(ℝ, E); F, V⟯) (i : Fin A.n) {z : E}, z ∈ A.image i →
       A.tangentHom.coord i (D s) z =

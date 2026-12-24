@@ -19,63 +19,69 @@ import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.ExtendByZero
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
 import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilators of the range of a smooth real Cauchy–Riemann operator
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`
-(so `M` is compact). Let `D` be a smooth real Cauchy–Riemann operator on `V` and
-`D : W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` its realization
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL`), for `1 < p < ∞`. The cokernel of `D` is
-described by the continuous functionals `Λ` on the `Lᵖ` `(0,1)`-forms that vanish on the range of
-`D`.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas $`A`
+(so $`M` is compact). Let $`D` be a smooth real Cauchy–Riemann operator on $`V` and
+$`D : W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` its realization
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`), for $`1 < p < \infty`. The cokernel of $`D`
+is described by the continuous functionals $`\Lambda` on the $`L^p` $`(0,1)`-forms that vanish on
+the range of $`D`.
 
-Every continuous functional `Λ` on the `Lᵖ` `(0,1)`-forms is, over every open `Q` with closure in
-the image of chart `i`, integration against an `L^q` covector field `θ`, `q` the conjugate
-exponent: `Λ w = ∫_Q θ (wᵢ(1))` for every `w` vanishing off the points of `Q`, where `wᵢ` is the
-chart-`i` reading of `w` (`TauCeti.exists_memLp_forall_eq_setIntegral_of_mem_aeZeroOff`). A
-`(0,1)`-form is complex antilinear, so it is determined by its value on `1`, and `θ` pairs with
-that value. If `Λ` vanishes on the range of `D`, then `θ` is a weak solution of the adjoint
-equation: `∫ θ ((∂bar φ + Zᵢ φ)(1)) = 0` for every test function `φ` on `Q`, where `Zᵢ` is the
-zeroth-order term of `D` in chart `i`
-(`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`).
-This is the hypothesis of the planar regularity theorem for annihilators of real Cauchy–Riemann
-operators (`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`, for `J = i`
-and `S = 2 Zᵢ(·)(1)`), which puts `θ` in `W^{k+1,r}_loc(Q)` for every `k` and every finite
-`r`.
+Every continuous functional $`\Lambda` on the $`L^p` $`(0,1)`-forms is, over every open $`Q` with
+closure in the image of chart $`i`, integration against an $`L^q` covector field $`\theta`, $`q` the
+conjugate exponent: $`\Lambda w = \int_Q \theta (w_i(1))` for every $`w` vanishing off the points of
+$`Q`, where $`w_i` is the chart-$`i` reading of $`w`
+({forward}`TauCeti.exists_memLp_forall_eq_setIntegral_of_mem_aeZeroOff`). A $`(0,1)`-form is complex
+antilinear, so it is determined by its value on $`1`, and $`\theta` pairs with that value. If
+$`\Lambda` vanishes on the range of $`D`, then $`\theta` is a weak solution of the adjoint equation:
+$`\int \theta((\bar\partial \varphi + Z_i \varphi)(1)) = 0` for every test function $`\varphi` on
+$`Q`, where $`Z_i` is the zeroth-order term of $`D` in chart $`i`
+({forward}`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`). This is the hypothesis of
+the planar regularity theorem for annihilators of real Cauchy–Riemann operators
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Annihilator.Basic")}`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`,
+for $`J = i` and $`S = 2 Z_i(\cdot)(1)`), which puts $`\theta` in $`W^{k+1,r}_{\mathrm{loc}}(Q)` for
+every $`k` and every finite $`r`.
 
-The proof extends `Λ` by Hahn–Banach to all chart data of one-forms
-(`TauCeti.exists_extension_zeroOneSobolevSections`). Over `Q`, that extension is integration of the
-chart-`i` components against `L^q` coefficients
-(`TauCeti.SobolevSection.exists_memLp_forall_apply_eq_sum_setIntegral`, for any finite bundle
-atlas), and the coefficients are assembled into `θ` through the complex antilinear map with a given
-value on `1` (`ContinuousLinearMap.antilinearOfOneL`). A test function `φ` on `Q` is the reading
-of a smooth section `ξ` (`TauCeti.FiniteBundleAtlas.exists_contMDiff_eqOn_coord`), and
-`Λ (D ξ) = 0` is the weak equation.
+The proof extends $`\Lambda` by Hahn–Banach to all chart data of one-forms
+({forward}`TauCeti.exists_extension_zeroOneSobolevSections`). Over $`Q`, that extension is
+integration of the chart-$`i` components against $`L^q` coefficients
+({name}`TauCeti.SobolevSection.exists_memLp_forall_apply_eq_sum_setIntegral`, for any finite bundle
+atlas), and the coefficients are assembled into $`\theta` through the complex antilinear map with a
+given value on $`1` ({name}`ContinuousLinearMap.antilinearOfOneL`). A test function $`\varphi` on
+$`Q` is the reading of a smooth section $`\xi`
+({name}`TauCeti.FiniteBundleAtlas.exists_contMDiff_eqOn_coord`), and $`\Lambda(D(\xi)) = 0` is the
+weak equation.
 
-The representing field is bounded by `Λ`: over `Q'` with closure in `Q`, the `L^q(Q')` norm of `θ`
-is at most `C ‖Λ‖`, for a constant `C` independent of `Λ`
-(`TauCeti.exists_eLpNorm_le_of_forall_eq_setIntegral`). For `v : F` and `g ∈ Lᵖ(Q')`, the
-`(0,1)`-form with chart-`i` reading `g • (w ↦ conj w • v)`, extended by zero from chart `i`
-(`TauCeti.zeroOneExtendByZeroL`), pairs with `Λ` to `∫_{Q'} g θ(·) v`. So the `L^q(Q')` norm of
-`θ(·) v` is at most the norm of that extension times `‖Λ‖`, by the duality of `L^q` and `Lᵖ`.
+The representing field is bounded by $`\Lambda`: over $`Q'` with closure in $`Q`, the $`L^q(Q')`
+norm of $`\theta` is at most $`C \|\Lambda\|`, for a constant $`C` independent of $`\Lambda`
+({forward}`TauCeti.exists_eLpNorm_le_of_forall_eq_setIntegral`). For $`v : F` and $`g \in L^p(Q')`,
+the $`(0,1)`-form with chart-$`i` reading $`g \cdot (w \mapsto \overline{w} \cdot v)`, extended by
+zero from chart $`i` ({name}`TauCeti.zeroOneExtendByZeroL`), pairs with $`\Lambda` to
+$`\int_{Q'} g \theta(\cdot) v`. So the $`L^q(Q')` norm of $`\theta(\cdot) v` is at most the norm of
+that extension times $`\|\Lambda\|`, by the duality of $`L^q` and $`L^p`.
 
 ## Main results
 
-* `TauCeti.exists_extension_zeroOneSobolevSections`: functionals on `Lᵖ` `(0,1)`-forms extend to
-  all chart data of one-forms.
-* `TauCeti.exists_memLp_forall_eq_setIntegral_of_mem_aeZeroOff`: a continuous functional on the
-  `Lᵖ` `(0,1)`-forms is, over a relatively compact open set of a chart image, integration against
-  an `L^q` covector field.
-* `TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`: for an annihilator of the range
-  of `D`, that covector field is a weak solution of the adjoint equation.
-* `TauCeti.exists_eLpNorm_le_of_forall_eq_setIntegral`: on a smaller set, the `L^q` norm of that
-  covector field is at most a constant times the norm of the functional.
+* {forward}`TauCeti.exists_extension_zeroOneSobolevSections`: functionals on $`L^p` $`(0,1)`-forms
+  extend to all chart data of one-forms.
+* {forward}`TauCeti.exists_memLp_forall_eq_setIntegral_of_mem_aeZeroOff`: a continuous functional on
+  the $`L^p` $`(0,1)`-forms is, over a relatively compact open set of a chart image, integration
+  against an $`L^q` covector field.
+* {forward}`TauCeti.exists_memLp_forall_integral_eq_zero_of_annihilator`: for an annihilator of the
+  range of $`D`, that covector field is a weak solution of the adjoint equation.
+* {forward}`TauCeti.exists_eLpNorm_le_of_forall_eq_setIntegral`: on a smaller set, the $`L^q` norm
+  of that covector field is at most a constant times the norm of the functional.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.2.3 (the cokernel step).
 -/
 
@@ -108,8 +114,9 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas �
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- **Extending functionals on Sobolev `(0,1)`-forms.** A continuous functional on the `Lᵖ`
-`(0,1)`-forms extends, by Hahn–Banach, to the space of all chart data of `V`-valued one-forms. -/
+/-- *Extending functionals on Sobolev $`(0,1)`-forms.* A continuous functional on the $`L^p`
+$`(0,1)`-forms extends, by Hahn–Banach, to the space of all chart data of {lean}`V`-valued
+one-forms. -/
 theorem exists_extension_zeroOneSobolevSections
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) :
     ∃ Λ' : A.tangentHom.sectionChartData.SobolevData volume p 0 →L[ℝ] ℝ,
@@ -124,11 +131,12 @@ theorem exists_extension_zeroOneSobolevSections
 variable {q : ℝ≥0∞} [hq₁ : Fact (1 ≤ q)] [hpq : p.HolderConjugate q]
 
 include hq₁ hpq in
-/-- **Local representation of functionals on `(0,1)`-forms.** Let `1 ≤ p < ∞`, `q` the conjugate
-exponent, and `Λ` a continuous functional on the `Lᵖ` `(0,1)`-forms. For every open `Q` with
-closure in the image of chart `i`, there is an `L^q` covector field `θ` on `Q` with
-`Λ w = ∫_Q θ (wᵢ(1))` for every `(0,1)`-form `w` vanishing almost everywhere off the points of `M`
-read in chart `i` inside `Q`, where `wᵢ` is the chart-`i` reading of `w`. -/
+/-- *Local representation of functionals on $`(0,1)`-forms.* Let $`1 \le p < \infty`, {lean}`q` the
+conjugate exponent, and {lean}`Λ` a continuous functional on the $`L^p` $`(0,1)`-forms. For every
+open {lean}`Q` with closure in the image of chart {lean}`i`, there is an $`L^q` covector field
+$`\theta` on {lean}`Q` with $`\Lambda w = \int_Q \theta (w_i(1))` for every $`(0,1)`-form $`w`
+vanishing almost everywhere off the points of {lean}`M` read in chart {lean}`i` inside {lean}`Q`,
+where $`w_i` is the chart-{lean}`i` reading of $`w`. -/
 theorem exists_memLp_forall_eq_setIntegral_of_mem_aeZeroOff (hp_top : p ≠ ⊤)
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) (i : Fin A.n) {Q : Opens ℂ}
     (hQi : closure (Q : Set ℂ) ⊆ A.image i) :
@@ -180,8 +188,8 @@ variable {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, ℂ) x →L[�
   (hDs : ContMDiffCovariantDerivativeOn F ∞ D univ)
 
 include hD hDs in
-/-- The chart data of the realization of a smooth section `ξ` are, in chart `j`, the reading of
-`D ξ`. -/
+/-- The chart data of the realization of a smooth section {lean}`ξ` are, in chart {lean}`j`, the
+reading of {lean}`D ξ`. -/
 private theorem chartValueL_sobolevL_ae (ξ : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯) (j : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL volume p 0 j
       ((hD.sobolevL A hDs volume p (SobolevSection.ofContMDiffSection A volume p 1 ξ) :
@@ -194,8 +202,8 @@ private theorem chartValueL_sobolevL_ae (ξ : Cₛ^1⟮𝓘(ℝ, ℂ); F, V⟯) 
 
 include hD in
 omit [T2Space M] in
-/-- On the image of chart `i`, the reading of `D ξ` for a section `ξ` read as `φ` in chart `i` is
-`∂bar φ + Zᵢ φ`. -/
+/-- On the image of chart {lean}`i`, the reading of {lean}`D ξ` for a section {lean}`ξ` read as
+{lean}`φ` in chart {lean}`i` is $`\partial\operatorname{bar}(\varphi) + Z_i(\varphi)`. -/
 private theorem coord_tangentHom_eq_of_eqOn {i : Fin A.n} {ξ : Π x, V x}
     (hξ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, F)) ∞ (T% ξ)) {φ : ℂ → F}
     (hξi : EqOn (A.coord i ξ) φ (A.image i)) {z : ℂ} (hz : z ∈ A.image i) :
@@ -209,14 +217,16 @@ private theorem coord_tangentHom_eq_of_eqOn {i : Fin A.n} {ξ : Π x, V x}
   rw [hev.fderiv_eq, hξi hz]
 
 include hD hDs hq₁ hpq in
-/-- **Annihilators of the range are weak solutions of the adjoint equation, in a chart.** Let
-`1 ≤ p < ∞`, `q` the conjugate exponent, and `Λ` a continuous functional on the `Lᵖ` `(0,1)`-forms
-vanishing on the range of the realization `W^{1,p}(M, V) → Lᵖ(M, Λ^{0,1} ⊗ V)` of a smooth real
-Cauchy–Riemann operator `D`. Let `Q` be open with closure in the image of chart `i`. Then the
-`L^q` covector field `θ` on `Q` representing `Λ` over `Q`, `Λ w = ∫_Q θ (wᵢ(1))` for every
-`(0,1)`-form `w` vanishing off the points read in chart `i` inside `Q`, satisfies
-`∫ θ ((∂bar φ + Zᵢ φ)(1)) = 0` for every test function `φ` on `Q`, where `Zᵢ` is the zeroth-order
-term of `D` in chart `i`. -/
+/-- *Annihilators of the range are weak solutions of the adjoint equation, in a chart.* Let
+$`1 \le p < \infty`, {lean}`q` the conjugate exponent, and {lean}`Λ` a continuous functional on the
+$`L^p` $`(0,1)`-forms vanishing on the range of the realization
+$`W^{1,p}(M, V) \to L^p(M, \Lambda^{0,1} \otimes V)` of a smooth real Cauchy–Riemann operator
+{lean}`D`. Let {lean}`Q` be open with closure in the image of chart {lean}`i`. Then the $`L^q`
+covector field $`\theta` on {lean}`Q` representing {lean}`Λ` over {lean}`Q`,
+$`\Lambda w = \int_Q \theta (w_i(1))` for every $`(0,1)`-form $`w` vanishing off the points read in
+chart {lean}`i` inside {lean}`Q`, satisfies
+$`\int \theta((\bar\partial \varphi + Z_i \varphi)(1)) = 0` for every test function $`\varphi` on
+{lean}`Q`, where $`Z_i` is the zeroth-order term of {lean}`D` in chart {lean}`i`. -/
 theorem exists_memLp_forall_integral_eq_zero_of_annihilator (hp_top : p ≠ ⊤)
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ)
     (hΛ : ∀ w, Λ (hD.sobolevL A hDs volume p w) = 0) (i : Fin A.n) {Q : Opens ℂ}
@@ -262,16 +272,16 @@ theorem exists_memLp_forall_integral_eq_zero_of_annihilator (hp_top : p ≠ ⊤)
     ae_restrict_mem Q.isOpen.measurableSet] with z hz hzQ
   rw [hz, coord_tangentHom_eq_of_eqOn A hD (ξ := ξ₁) hξ hξi (hQimg hzQ)]
 
-/-! ### The `L^q` bound of the representing field -/
+/-! ### The $`L^q` bound of the representing field -/
 
 section Bound
 
 variable {i : Fin A.n} {Q' : Opens ℂ}
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- Chart-`i` data of one-forms built from `g ∈ Lᵖ(Q')` and `v : F`: the components, in
-`Module.finBasis ℝ (ℂ →L[ℝ] F)`, of `g₀ • antilinearOfOneL v`, where `g₀` is `g` extended by zero to
-the chart image. -/
+/-- Chart-{lean}`i` data of one-forms built from $`g \in L^p(Q')` and $`v : F`: the components, in
+{lean}`Module.finBasis ℝ (ℂ →L[ℝ] F)`, of $`g_0 \cdot \operatorname{antilinearOfOneL}(v)`, where
+$`g_0` is $`g` extended by zero to the chart image. -/
 private def antilinearChartDataL (hQ' : (Q' : Set ℂ) ⊆ A.tangentHom.image i) (v : F) :
     Lp ℝ p (volume.restrict (Q' : Set ℂ)) →L[ℝ]
       (Fin (finrank ℝ (ℂ →L[ℝ] F)) → Wkp volume (A.tangentHom.image i) p 0) :=
@@ -282,8 +292,8 @@ private def antilinearChartDataL (hQ' : (Q' : Set ℂ) ⊆ A.tangentHom.image i)
         hQ').toContinuousLinearMap
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- The components of `antilinearChartDataL` are the coefficients times the extension of `g` by
-zero, almost everywhere on the chart image. -/
+/-- The components of {name}`antilinearChartDataL` are the coefficients times the extension of
+{lean}`g` by zero, almost everywhere on the chart image. -/
 private theorem value_antilinearChartDataL_ae (hQ' : (Q' : Set ℂ) ⊆ A.tangentHom.image i) (v : F)
     (g : Lp ℝ p (volume.restrict (Q' : Set ℂ))) (c : Fin (finrank ℝ (ℂ →L[ℝ] F))) :
     (Wkp.value 0 (antilinearChartDataL A hQ' v g c) : ℂ → ℝ)
@@ -294,7 +304,8 @@ private theorem value_antilinearChartDataL_ae (hQ' : (Q' : Set ℂ) ⊆ A.tangen
   exact Lp.coeFn_smul _ _
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] in
-/-- The data `antilinearChartDataL` vanish off the points read in chart `i` inside `closure Q'`. -/
+/-- The data {name}`antilinearChartDataL` vanish off the points read in chart {lean}`i` inside
+$`\operatorname{closure}(Q')`. -/
 private theorem antilinearChartDataL_mem (hQ' : (Q' : Set ℂ) ⊆ A.tangentHom.image i) (v : F)
     (g : Lp ℝ p (volume.restrict (Q' : Set ℂ))) :
     antilinearChartDataL A hQ' v g ∈ SobolevSection.chartAeZeroOff A.tangentHom volume p 0 i
@@ -304,9 +315,10 @@ private theorem antilinearChartDataL_mem (hQ' : (Q' : Set ℂ) ⊆ A.tangentHom.
       ℝ Q'.isOpen.measurableSet.nullMeasurableSet hQ' g] with y h₁ h₂ hL
     rw [h₁, h₂ fun hy ↦ hL ⟨y, subset_closure hy, rfl⟩, mul_zero]
 
-/-- The `(0,1)`-forms built from `g ∈ Lᵖ(Q')` and `v : F`: the extension by zero of
-`antilinearChartDataL`, a `(0,1)`-form vanishing off the points read in chart `i` inside
-`closure Q'` whose chart-`i` reading is `g₀ • antilinearOfOneL v`. -/
+/-- The $`(0,1)`-forms built from $`g \in L^p(Q')` and $`v : F`: the extension by zero of
+{name}`antilinearChartDataL`, a $`(0,1)`-form vanishing off the points read in chart {lean}`i`
+inside $`\operatorname{closure}(Q')` whose chart-{lean}`i` reading is
+$`g_0 \cdot \operatorname{antilinearOfOneL}(v)`. -/
 private def antilinearExtL (hQ' : closure (Q' : Set ℂ) ⊆ A.tangentHom.image i) (v : F) :
     Lp ℝ p (volume.restrict (Q' : Set ℂ)) →L[ℝ] zeroOneSobolevSections A volume p 0 :=
   zeroOneExtendByZeroL (SobolevSection.hasExtensionByZero_of_le_one zero_le_one)
@@ -317,8 +329,8 @@ private def antilinearExtL (hQ' : closure (Q' : Set ℂ) ⊆ A.tangentHom.image 
     ((antilinearChartDataL A (subset_closure.trans hQ') v).codRestrict _
       (antilinearChartDataL_mem A (subset_closure.trans hQ') v))
 
-/-- On the chart image, the chart-`i` reading of `antilinearExtL v g`, evaluated on `1`, is
-`g₀ • v`, where `g₀` is `g` extended by zero. -/
+/-- On the chart image, the chart-{lean}`i` reading of {lean}`antilinearExtL A hQ' v g`, evaluated
+on $`1`, is $`g_0 \cdot v`, where $`g_0` is {lean}`g` extended by zero. -/
 private theorem chartValueL_antilinearExtL_ae (hQ' : closure (Q' : Set ℂ) ⊆ A.tangentHom.image i)
     (v : F) (g : Lp ℝ p (volume.restrict (Q' : Set ℂ))) :
     ∀ᵐ y ∂volume.restrict (A.tangentHom.sectionChartData.image i : Set ℂ),
@@ -349,8 +361,10 @@ private theorem chartValueL_antilinearExtL_ae (hQ' : closure (Q' : Set ℂ) ⊆ 
     (ContinuousLinearMap.antilinearOfOneL_apply_I_smul v), smul_apply,
     ContinuousLinearMap.antilinearOfOneL_apply_apply_one]
 
-/-- **Pairing with `antilinearExtL`.** If `Λ` is represented over `Q` by `θ`, then on
-`antilinearExtL v g` it is the pairing of `g` with `θ(·) v` over `Q'`. -/
+/-- *Pairing with {name}`antilinearExtL`.* If {lean}`Λ` is represented over {lean}`Q` by {lean}`θ`,
+then on {name}`antilinearExtL` applied to $`v` and $`g` it is the pairing of {lean}`g` with
+$`\theta(\cdot) v` over {lean}`Q'`.
+-/
 private theorem apply_antilinearExtL_eq {Q : Opens ℂ} (hQi : (Q : Set ℂ) ⊆ A.image i)
     (hQ' : closure (Q' : Set ℂ) ⊆ Q)
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) {θ : ℂ → F →L[ℝ] ℝ}
@@ -385,9 +399,10 @@ private theorem apply_antilinearExtL_eq {Q : Opens ℂ} (hQi : (Q : Set ℂ) ⊆
 
 omit hq₁ in
 include hpq in
-/-- **The `L^q` bound of the representing field, in one direction.** For `v : F`, the `L^q(Q')`
-norm of `θ(·) v` is at most `‖antilinearExtL v‖ ‖Λ‖`: by the duality of `L^q` and `Lᵖ`, it is
-the norm of `g ↦ ∫_{Q'} g θ(·) v = Λ (antilinearExtL v g)`. -/
+/-- *The $`L^q` bound of the representing field, in one direction.* For $`v : F`, the $`L^q(Q')`
+norm of $`\theta(\cdot) v` is at most $`\|\operatorname{antilinearExtL}(v)\| \, \|\Lambda\|`: by the
+duality of $`L^q` and $`L^p`, it is the norm of
+$`g \mapsto \int_{Q'} g \, \theta(\cdot) \, v = \Lambda(\operatorname{antilinearExtL}(v, g))`. -/
 private theorem eLpNorm_apply_le {Q : Opens ℂ} (hQi : (Q : Set ℂ) ⊆ A.image i)
     (hQ' : closure (Q' : Set ℂ) ⊆ Q)
     (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) {θ : ℂ → F →L[ℝ] ℝ}
@@ -422,11 +437,12 @@ private theorem eLpNorm_apply_le {Q : Opens ℂ} (hQi : (Q : Set ℂ) ⊆ A.imag
 
 omit hq₁ in
 include hpq in
-/-- **The `L^q` bound of the field representing a functional.** Let `Q` be an open subset of the
-image of chart `i`, and `Q'` open with closure in `Q`. There is a constant `C` such that, whenever
-`θ ∈ L^q(Q')` represents a continuous functional `Λ` on the `Lᵖ` `(0,1)`-forms over `Q`,
-`Λ w = ∫_Q θ (wᵢ(1))` for every `(0,1)`-form `w` vanishing off the points read in chart `i` inside
-`Q`, the `L^q(Q')` norm of `θ` is at most `C ‖Λ‖`. -/
+/-- *The $`L^q` bound of the field representing a functional.* Let {lean}`Q` be an open subset of
+the image of chart {lean}`i`, and {lean}`Q'` open with closure in {lean}`Q`. There is a constant
+$`C` such that, whenever $`\theta \in L^q(Q')` represents a continuous functional $`\Lambda` on the
+$`L^p` $`(0,1)`-forms over {lean}`Q`, $`\Lambda w = \int_Q \theta (w_i(1))` for every $`(0,1)`-form
+$`w` vanishing off the points read in chart {lean}`i` inside {lean}`Q`, the $`L^q(Q')` norm of
+$`\theta` is at most $`C \|\Lambda\|`. -/
 theorem exists_eLpNorm_le_of_forall_eq_setIntegral (i : Fin A.n) {Q Q' : Opens ℂ}
     (hQi : (Q : Set ℂ) ⊆ A.image i) (hQ' : closure (Q' : Set ℂ) ⊆ Q) :
     ∃ C : ℝ, ∀ (Λ : zeroOneSobolevSections A volume p 0 →L[ℝ] ℝ) (θ : ℂ → F →L[ℝ] ℝ),

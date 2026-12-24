@@ -10,40 +10,47 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.Basic
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection of a fibre bundle is a submersion
 
-For a fibre bundle `V` with model fibre `F` over a manifold `B` modelled on `IB`, the total space
-carries the charts `(trivializationAt F V b) ≫ (chartAt HB b × id)`, modelled on
-`IB.prod 𝓘(𝕜, F)`. In such a chart and the chart `chartAt HB b` of the base, the bundle
-projection is the first projection `(u, v) ↦ u`. Hence the projection is a submersion in the
-sense of `Manifold.IsSubmersion`, with the model fibre `F` as a complement. Smoothness of the
-projection, Mathlib's `Bundle.contMDiff_proj`, is recovered from this by
-`Manifold.IsSubmersion.contMDiff`.
+For a fibre bundle $`V` with model fibre $`F` over a manifold $`B` modelled on $`\mathit{IB}`, the
+total space carries the charts
+$`\operatorname{trivializationAt}(F, V, b) \gg (\operatorname{chartAt}(HB, b) \times \operatorname{id})`,
+modelled on the product model $`\mathit{IB} \times \mathcal{I}(\Bbbk, F)`. In such a chart and the
+chart $`\operatorname{chartAt}(HB, b)` of the base, the bundle projection is the first projection
+$`(u, v) \mapsto u`. Hence the projection is a submersion in the sense of
+{name}`Manifold.IsSubmersion`, with the model fibre $`F` as a complement. Smoothness of the
+projection, Mathlib's {name}`Bundle.contMDiff_proj`, is recovered from this by
+{name}`Manifold.IsSubmersion.contMDiff`.
 
-The preferred charts are computed explicitly over the base set of the trivialization at their
-base point (`Bundle.mem_extChartAt_source_iff`, `Bundle.extChartAt_apply_of_mem_baseSet`,
-`Bundle.extChartAt_symm_apply_of_mem_baseSet` and
-`Bundle.extChartAt_symm_apply_extChartAt_of_mem_baseSet`). For a vector bundle, the preferred
-chart at a zero vector sends the zero vectors over that base set to the zero fibre coordinate
-(`Bundle.extChartAt_zeroSection_of_mem_baseSet`, `Bundle.extChartAt_zeroSection_self`).
+The preferred charts are computed explicitly over the base set of the trivialization at their base
+point ({forward}`Bundle.mem_extChartAt_source_iff`,
+{forward}`Bundle.extChartAt_apply_of_mem_baseSet`,
+{forward}`Bundle.extChartAt_symm_apply_of_mem_baseSet` and
+{forward}`Bundle.extChartAt_symm_apply_extChartAt_of_mem_baseSet`). For a vector bundle, the
+preferred chart at a zero vector sends the zero vectors over that base set to the zero fibre
+coordinate ({forward}`Bundle.extChartAt_zeroSection_of_mem_baseSet`,
+{forward}`Bundle.extChartAt_zeroSection_self`).
 
-The same chart computation identifies the derivative of the projection: composed with the
-derivative of the inverse of a preferred chart of the total space, it is the derivative of the
-inverse base chart applied to the first coordinate
-(`Bundle.mfderiv_proj_comp_mfderivWithin_extChartAt_symm`). This is how forms built from the
-derivative of the projection, such as the Liouville form of a cotangent bundle, are computed in
+The same chart computation identifies the derivative of the projection: composed with the derivative
+of the inverse of a preferred chart of the total space, it is the derivative of the inverse base
+chart applied to the first coordinate
+({forward}`Bundle.mfderiv_proj_comp_mfderivWithin_extChartAt_symm`). This is how forms built from
+the derivative of the projection, such as the Liouville form of a cotangent bundle, are computed in
 charts. In the preferred charts the derivative of the projection keeps the base coordinate
-(`Bundle.mfderiv_proj`, `Bundle.mfderiv_proj_apply`), so it is surjective at every point
-(`Bundle.mfderiv_proj_surjective`). A self-map of the total space covering the identity of the
-base commutes with the derivative of the projection
-(`Bundle.mfderiv_proj_comp_mfderiv_of_proj_eq`), and the derivative of a section is a right
+({forward}`Bundle.mfderiv_proj`, {forward}`Bundle.mfderiv_proj_apply`), so it is surjective at every
+point ({forward}`Bundle.mfderiv_proj_surjective`). A self-map of the total space covering the
+identity of the base commutes with the derivative of the projection
+({forward}`Bundle.mfderiv_proj_comp_mfderiv_of_proj_eq`), and the derivative of a section is a right
 inverse of the derivative of the projection, hence injective
-(`Bundle.mfderiv_injective_of_proj_comp_eq_id`).
+({forward}`Bundle.mfderiv_injective_of_proj_comp_eq_id`).
 
 Apart from the zero-section computations, no linear structure on the fibres is used, and the
-regularity order `n` is arbitrary.
+regularity order $`n` is arbitrary.
 -/
 
 public section
@@ -87,9 +94,9 @@ theorem proj_extChartAt_symm (p : TotalSpace F V) {y : EB × F}
   rw [OpenPartialHomeomorph.coe_toPartialEquiv_symm,
     (trivializationAt F V p.proj).proj_symm_apply' hy.1.2]
 
-/-- A point of the total space lies in the source of the preferred chart at `p` exactly when its
-base point lies in the base set of the trivialization at `p.proj` and in the source of the chart of
-the base at `p.proj`. -/
+/-- A point of the total space lies in the source of the preferred chart at {lean}`p` exactly when
+its base point lies in the base set of the trivialization at {lean}`p.proj` and in the source of the
+chart of the base at {lean}`p.proj`. -/
 theorem mem_extChartAt_source_iff (p x : TotalSpace F V) :
     x ∈ (extChartAt (IB.prod 𝓘(𝕜, F)) p).source ↔
       x.proj ∈ (trivializationAt F V p.proj).baseSet ∧ x.proj ∈ (extChartAt IB p.proj).source := by
@@ -99,9 +106,9 @@ theorem mem_extChartAt_source_iff (p x : TotalSpace F V) :
   refine and_congr_right fun h ↦ ?_
   simp [Trivialization.coe_fst' _ h]
 
-/-- In the preferred chart at `p`, a point over the base set of the trivialization at `p.proj` has
-coordinates its base point in the chart of the base and its fibre coordinate in that
-trivialization. -/
+/-- In the preferred chart at {lean}`p`, a point over the base set of the trivialization at
+{lean}`p.proj` has coordinates its base point in the chart of the base and its fibre coordinate in
+that trivialization. -/
 theorem extChartAt_apply_of_mem_baseSet (p : TotalSpace F V) {x : TotalSpace F V}
     (hx : x.proj ∈ (trivializationAt F V p.proj).baseSet) :
     extChartAt (IB.prod 𝓘(𝕜, F)) p x =
@@ -109,9 +116,9 @@ theorem extChartAt_apply_of_mem_baseSet (p : TotalSpace F V) {x : TotalSpace F V
   rw [FiberBundle.extChartAt]
   simp [Trivialization.coe_fst' _ hx]
 
-/-- The inverse of the preferred chart at `p` sends `(y, w)`, with `y` over the base set of the
-trivialization at `p.proj`, to the vector over `(extChartAt IB p.proj).symm y` with fibre
-coordinate `w` in that trivialization. -/
+/-- The inverse of the preferred chart at {lean}`p` sends $`(y, w)`, with {lean}`y` over the base
+set of the trivialization at {lean}`p.proj`, to the vector over
+{lean}`(extChartAt IB p.proj).symm y` with fibre coordinate {lean}`w` in that trivialization. -/
 theorem extChartAt_symm_apply_of_mem_baseSet [∀ x, Zero (V x)] (p : TotalSpace F V) {y : EB}
     (hy : (extChartAt IB p.proj).symm y ∈ (trivializationAt F V p.proj).baseSet) (w : F) :
     (extChartAt (IB.prod 𝓘(𝕜, F)) p).symm (y, w) =
@@ -123,9 +130,10 @@ theorem extChartAt_symm_apply_of_mem_baseSet [∀ x, Zero (V x)] (p : TotalSpace
     PartialEquiv.refl_coe, id_eq]
   rw [OpenPartialHomeomorph.coe_toPartialEquiv_symm, Trivialization.mk_symm _ hy w]
 
-/-- The inverse of the preferred chart at `p` sends `(y, w)`, with `y` the coordinate of a base
-point `b` in the base set of the trivialization at `p.proj` and in the source of the chart of the
-base at `p.proj`, to the vector over `b` with fibre coordinate `w` in that trivialization. -/
+/-- The inverse of the preferred chart at {lean}`p` sends $`(y, w)`, with $`y` the coordinate of a
+base point {lean}`b` in the base set of the trivialization at {lean}`p.proj` and in the source of
+the chart of the base at {lean}`p.proj`, to the vector over {lean}`b` with fibre coordinate
+{lean}`w` in that trivialization. -/
 theorem extChartAt_symm_apply_extChartAt_of_mem_baseSet [∀ x, Zero (V x)] (p : TotalSpace F V)
     {b : B} (hb : b ∈ (trivializationAt F V p.proj).baseSet)
     (hb' : b ∈ (extChartAt IB p.proj).source) (w : F) :
@@ -138,8 +146,9 @@ section ZeroSection
 
 variable [∀ x, AddCommMonoid (V x)] [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V]
 
-/-- In the preferred chart of a vector bundle at the zero vector `0_a`, a zero vector `0_b` over the
-base set of the trivialization at `a` has coordinates `b` in the chart of the base and `0`. -/
+/-- In the preferred chart of a vector bundle at the zero vector $`0_a`, a zero vector $`0_b` over
+the base set of the trivialization at {lean}`a` has coordinates {lean}`b` in the chart of the base
+and $`0`. -/
 theorem extChartAt_zeroSection_of_mem_baseSet (a : B) {b : B}
     (hb : b ∈ (trivializationAt F V a).baseSet) :
     extChartAt (IB.prod 𝓘(𝕜, F)) (zeroSection F V a) (zeroSection F V b) =
@@ -147,8 +156,8 @@ theorem extChartAt_zeroSection_of_mem_baseSet (a : B) {b : B}
   rw [extChartAt_apply_of_mem_baseSet _ hb, zeroSection_proj, zeroSection_proj,
     (trivializationAt F V a).zeroSection 𝕜 hb]
 
-/-- The preferred chart of a vector bundle at the zero vector `0_a` sends `0_a` to the coordinate
-of `a` in the chart of the base and `0`. -/
+/-- The preferred chart of a vector bundle at the zero vector $`0_a` sends $`0_a` to the coordinate
+of {lean}`a` in the chart of the base and $`0`. -/
 theorem extChartAt_zeroSection_self (a : B) :
     extChartAt (IB.prod 𝓘(𝕜, F)) (zeroSection F V a) (zeroSection F V a) =
       (extChartAt IB a a, 0) :=
@@ -174,7 +183,7 @@ theorem isSubmersionOfComplement_proj :
 theorem isSubmersion_proj : Manifold.IsSubmersion (IB.prod 𝓘(𝕜, F)) IB n (π F V) :=
   isSubmersionOfComplement_proj.isSubmersion
 
-/-- **The derivative of the bundle projection in a preferred chart.** Composed with the derivative
+/-- *The derivative of the bundle projection in a preferred chart.* Composed with the derivative
 of the inverse of a preferred chart of the total space, the derivative of the projection is the
 derivative of the inverse base chart applied to the first coordinate. -/
 theorem mfderiv_proj_comp_mfderivWithin_extChartAt_symm [IsManifold IB 1 B]
@@ -205,10 +214,10 @@ theorem mfderiv_proj_comp_mfderivWithin_extChartAt_symm [IsManifold IB 1 B]
     rw [ModelWithCorners.range_prod] at hy'
     exact hy'.1
 
-/-- **The derivative of the bundle projection is the first projection.** Tangent vectors at a
-point `p` of the total space are read in the preferred chart at `p`, as pairs of a base and a fibre
-coordinate, and tangent vectors of the base in the chart at `p.proj`; in these coordinates the
-derivative of the projection keeps the base coordinate. -/
+/-- *The derivative of the bundle projection is the first projection.* Tangent vectors at a point
+{lean}`p` of the total space are read in the preferred chart at {lean}`p`, as pairs of a base and a
+fibre coordinate, and tangent vectors of the base in the chart at {lean}`p.proj`; in these
+coordinates the derivative of the projection keeps the base coordinate. -/
 theorem mfderiv_proj (p : TotalSpace F V) :
     mfderiv (IB.prod 𝓘(𝕜, F)) IB (π F V) p = ContinuousLinearMap.fst 𝕜 EB F := by
   refine HasMFDerivAt.mfderiv ⟨(FiberBundle.continuous_proj F V).continuousAt, ?_⟩
@@ -237,8 +246,8 @@ theorem mfderiv_proj_surjective (p : TotalSpace F V) :
   rw [mfderiv_proj]
   exact fun v ↦ ⟨(v, 0), rfl⟩
 
-/-- A self-map `g` of the total space covering the identity of the base commutes with the
-derivative of the projection: `dπ_{g z} ∘ dg_z = dπ_z`. -/
+/-- A self-map {lean}`g` of the total space covering the identity of the base commutes with the
+derivative of the projection: $`d\pi_{g(z)} \circ dg_z = d\pi_z`. -/
 theorem mfderiv_proj_comp_mfderiv_of_proj_eq {g : TotalSpace F V → TotalSpace F V}
     {z : TotalSpace F V} (hg : MDifferentiableAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) g z)
     (hproj : ∀ p, (g p).proj = p.proj) :
@@ -247,8 +256,8 @@ theorem mfderiv_proj_comp_mfderiv_of_proj_eq {g : TotalSpace F V → TotalSpace 
   have hπg : π F V ∘ g = π F V := funext hproj
   rw [← mfderiv_comp z ((contMDiff_proj V (g z)).mdifferentiableAt one_ne_zero) hg, hπg]
 
-/-- The derivative of a section `s` of the bundle (`π ∘ s = id`) is a right inverse of the
-derivative of the projection: `dπ_{s b} ∘ ds_b = id`. -/
+/-- The derivative of a section {lean}`s` of the bundle ($`\pi \circ s = id`) is a right inverse of
+the derivative of the projection: $`d\pi_{s(b)} \circ ds_b = \operatorname{id}`. -/
 theorem mfderiv_proj_comp_mfderiv_of_proj_comp_eq_id {s : B → TotalSpace F V} {b : B}
     (hs : MDifferentiableAt IB (IB.prod 𝓘(𝕜, F)) s b) (hπs : π F V ∘ s = id) :
     mfderiv (IB.prod 𝓘(𝕜, F)) IB (π F V) (s b) ∘L mfderiv IB (IB.prod 𝓘(𝕜, F)) s b =
@@ -256,8 +265,8 @@ theorem mfderiv_proj_comp_mfderiv_of_proj_comp_eq_id {s : B → TotalSpace F V} 
   rw [← mfderiv_comp b ((contMDiff_proj V (s b)).mdifferentiableAt one_ne_zero) hs, hπs,
     mfderiv_id]
 
-/-- A section `s` of the bundle (`π ∘ s = id`) has injective derivative at every point where it is
-differentiable. -/
+/-- A section {lean}`s` of the bundle ($`\pi \circ s = id`) has injective derivative at every point
+where it is differentiable. -/
 theorem mfderiv_injective_of_proj_comp_eq_id {s : B → TotalSpace F V} {b : B}
     (hs : MDifferentiableAt IB (IB.prod 𝓘(𝕜, F)) s b) (hπs : π F V ∘ s = id) :
     Function.Injective (mfderiv IB (IB.prod 𝓘(𝕜, F)) s b) :=

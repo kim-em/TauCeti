@@ -8,125 +8,151 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Pushforward
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Support
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes and supports of Schwartz kernels on manifolds
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models. By the Schwartz kernel theorem
-(`LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`) a separately continuous bilinear map
-`B` on the scalar tests on `M` and `N` has a unique kernel, a continuous linear map `K` on the
-scalar tests on `M × N` with `K (φ ⊗ ψ) = B φ ψ`. This file expresses the kernel of the transpose
-of `B`, and the supports of the functionals `φ ↦ B φ ψ`, through `K`. The support statements also
-hold with coefficients in vector bundles, for the kernels on the bundle tests of an external tensor
-product `V ⊠ W` given by `LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`.
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models. By the Schwartz kernel theorem
+({name}`LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`) a separately continuous
+bilinear map $`B` on the scalar tests on $`M` and $`N` has a unique kernel, a continuous linear map
+$`K` on the scalar tests on $`M \times N` with $`K (\varphi \otimes \psi) = B \varphi \psi`. This
+file expresses the kernel of the transpose of $`B`, and the supports of the functionals
+$`\varphi \mapsto B \varphi \psi`, through $`K`. The support statements also hold with coefficients
+in vector bundles, for the kernels on the bundle tests of an external tensor product
+$`V \boxtimes W` given by
+{name}`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`.
 
 ## Transpose
 
-Composition with the swap `(x, y) ↦ (y, x)`, the diffeomorphism `Diffeomorph.prodComm`, sends the
-scalar tests on `N × M` to those on `M × N` (`TauCeti.BundleTest.swapCLM`, in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Pushforward`), and it swaps the
-factors of a tensor product of tests: `(ψ ⊗ φ) ∘ swap = φ ⊗ ψ`
-(`TauCeti.BundleTest.swapCLM_tensor`). So the kernel of the
-transpose `B.flip`, a map on the scalar tests on `N × M`, is the kernel of `B` composed with the
-swap (`TauCeti.BundleTest.eq_comp_swapCLM_of_tensor`): transposing an operator swaps the
-two variables of its kernel. In operator form, if `A` sends scalar tests on `N` to functionals on
-the scalar tests on `M`, with kernel `K`, and `Aᵗ φ ψ = A ψ φ` defines its transpose, then the
-kernel of `Aᵗ` is `K ∘ swap`.
+Composition with the swap $`(x, y) \mapsto (y, x)`, the diffeomorphism {name}`Diffeomorph.prodComm`,
+sends the scalar tests on $`N \times M` to those on $`M \times N`
+({name}`TauCeti.BundleTest.swapCLM`, in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Pushforward`), and it swaps the
+factors of a tensor product of tests:
+$`(\psi \otimes \varphi) \circ \operatorname{swap} = \varphi \otimes \psi`
+({forward}`TauCeti.BundleTest.swapCLM_tensor`). So the kernel of the transpose
+{name}`LinearMap.flip` of $`B`, a map on the scalar tests on $`N \times M`, is the kernel of $`B`
+composed with the swap ({forward}`TauCeti.BundleTest.eq_comp_swapCLM_of_tensor`): transposing an
+operator swaps the two variables of its kernel. In operator form, if $`A` sends scalar tests on $`N`
+to functionals on the scalar tests on $`M`, with kernel $`K`, and
+$`A^t \varphi \psi = A \psi \varphi` defines its transpose, then the kernel of $`A^t` is
+$`K \circ \operatorname{swap}`.
 
-With coefficients in vector bundles `V → M` and `W → N`, a kernel is a continuous linear map `K`
-on the bundle tests of the external tensor product `V ⊠ W` over `M × N`, and its transpose lives on
-the bundle tests of `W ⊠ V` over `N × M`. The external tensor product of bundle tests is continuous
-in each factor (`TauCeti.BundleTest.externalTensorRightCLM`,
-`TauCeti.BundleTest.externalTensorLeftCLM`), so `(t, s) ↦ K (s ⊠ t)` is a separately continuous
-bilinear map, and the Schwartz kernel theorem with coefficients in vector bundles gives its kernel,
-the **transposed kernel** `Kᵗ` (`TauCeti.BundleTest.transposeKernel`): the unique continuous
-linear map with `Kᵗ (t ⊠ s) = K (s ⊠ t)` (`TauCeti.BundleTest.existsUnique_transposeKernel`). If
-`K` is the kernel of an operator `A` from the tests of `W` to functionals on the tests of `V`,
-`K (s ⊠ t) = A t s`, then `Kᵗ` is the kernel of its transpose `s ↦ (t ↦ A t s)`. Transposing is
-linear and involutive (`TauCeti.BundleTest.transposeKernel_transposeKernel`), and it swaps the two
-variables of the support: `supp Kᵗ = {(y, x) | (x, y) ∈ supp K}`
-(`TauCeti.BundleTest.dsupport_transposeKernel`). For the support, `K` vanishing on a product
-`U₁ × U₂` means that `K` composed with multiplication by `(x, y) ↦ f x * g y` vanishes for cutoffs
-`f` supported in `U₁` and `g` in `U₂`, and transposing this composite multiplies the tests of `Kᵗ`
-by `(y, x) ↦ g y * f x` (`TauCeti.BundleTest.transposeKernel_comp_smulLeftCLM_mulProd`).
+With coefficients in vector bundles $`V \to M` and $`W \to N`, a kernel is a continuous linear map
+$`K` on the bundle tests of the external tensor product $`V \boxtimes W` over $`M \times N`, and its
+transpose lives on the bundle tests of $`W \boxtimes V` over $`N \times M`. The external tensor
+product of bundle tests is continuous in each factor
+({name}`TauCeti.BundleTest.externalTensorRightCLM`,
+{name}`TauCeti.BundleTest.externalTensorLeftCLM`), so $`(t, s) \mapsto K (s \boxtimes t)` is a
+separately continuous bilinear map, and the Schwartz kernel theorem with coefficients in vector
+bundles gives its kernel, the *transposed kernel* $`K^t`
+({forward}`TauCeti.BundleTest.transposeKernel`): the unique continuous linear map with
+$`K^t (t \boxtimes s) = K (s \boxtimes t)`
+({forward}`TauCeti.BundleTest.existsUnique_transposeKernel`). If $`K` is the kernel of an operator
+$`A` from the tests of $`W` to functionals on the tests of $`V`, $`K (s \boxtimes t) = A t s`, then
+$`K^t` is the kernel of its transpose $`s \mapsto (t \mapsto A t s)`. Transposing is linear and
+involutive ({forward}`TauCeti.BundleTest.transposeKernel_transposeKernel`), and it swaps the two
+variables of the support:
+$`\operatorname{supp} K^t = \{(y, x) \mid (x, y) \in \operatorname{supp} K\}`
+({forward}`TauCeti.BundleTest.dsupport_transposeKernel`). For the support, $`K` vanishing on a
+product $`U_1 \times U_2` means that $`K` composed with multiplication by
+$`(x, y) \mapsto f(x) g(y)` vanishes for cutoffs $`f` supported in $`U_1` and $`g` in $`U_2`, and
+transposing this composite multiplies the tests of $`K^t` by $`(y, x) \mapsto g(y) f(x)`
+({forward}`TauCeti.BundleTest.transposeKernel_comp_smulLeftCLM_mulProd`).
 
 ## Supports
 
-The operator `ψ ↦ (φ ↦ K (φ ⊗ ψ))` defined by a kernel `K` spreads the support of a test `ψ` along
-the support of `K`: the support of `φ ↦ K (φ ⊗ ψ)` lies in the set of points `x` such that
-`(x, y) ∈ supp K` for some `y ∈ supp ψ`
-(`TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_tensor`). Indeed, by the tube lemma, a
-point `x` outside that set has a neighbourhood `U` with `U × supp ψ` disjoint from `supp K`, and for
-`φ` supported in `U` the test `φ ⊗ ψ` is supported in `U × supp ψ`. The argument uses nothing about
-`φ ⊗ ψ` beyond this support bound, so it is stated for every map `τ` from the bundle tests of a
-bundle over `M` to those of a bundle over `M × N` with `supp (τ s) ⊆ supp s × C` for a compact
-`C ⊆ N` (`TauCeti.BundleTest.dsupport_subset_image_fst_of_tsupport_subset`), and symmetrically in
-the second variable (`TauCeti.BundleTest.dsupport_subset_image_snd_of_tsupport_subset`). In
-particular, if the support of `K` meets every `M × L`, for `L ⊆ N` compact, in a compact set, then
+The operator $`\psi \mapsto (\varphi \mapsto K (\varphi \otimes \psi))` defined by a kernel $`K`
+spreads the support of a test $`\psi` along the support of $`K`: the support of
+$`\varphi \mapsto K (\varphi \otimes \psi)` lies in the set of points $`x` such that
+$`(x, y) \in \operatorname{supp}(K)` for some $`y \in \operatorname{supp}(\psi)`
+({forward}`TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_tensor`). Indeed, by the tube
+lemma, a point $`x` outside that set has a neighbourhood $`U` with
+$`U \times \operatorname{supp}(\psi)` disjoint from $`\operatorname{supp}(K)`, and for $`\varphi`
+supported in $`U` the test $`\varphi \otimes \psi` is supported in
+$`U \times \operatorname{supp}(\psi)`. The argument uses nothing about $`\varphi \otimes \psi`
+beyond this support bound, so it is stated for every map $`\tau` from the bundle tests of a bundle
+over $`M` to those of a bundle over $`M \times N` with
+$`\operatorname{supp}(\tau(s)) \subseteq \operatorname{supp}(s) \times C` for a compact
+$`C \subseteq N` ({forward}`TauCeti.BundleTest.dsupport_subset_image_fst_of_tsupport_subset`), and
+symmetrically in the second variable
+({forward}`TauCeti.BundleTest.dsupport_subset_image_snd_of_tsupport_subset`). In particular, if the
+support of $`K` meets every $`M \times L`, for $`L \subseteq N` compact, in a compact set, then
 every test is sent to a functional with compact support
-(`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_left`), and if it meets every `L × N`
-in a compact set, then `ψ ↦ K (φ ⊗ ψ)` has compact support
-(`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_right`). Together these are the two
-halves of the proper-support condition on a kernel.
+({forward}`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_left`), and if it meets every
+$`L \times N` in a compact set, then $`\psi \mapsto K (\varphi \otimes \psi)` has compact support
+({forward}`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_right`). Together these are the
+two halves of the proper-support condition on a kernel.
 
-With coefficients in vector bundles `V → M` and `W → N`, the external tensor product `s ⊠ t` of
-bundle tests is supported in `supp s × supp t`
-(`TauCeti.BundleTest.tsupport_externalTensor_subset`), so the same bounds hold for the maps
-`s ↦ K (s ⊠ t)` and `t ↦ K (s ⊠ t)` defined by a map `K` on the bundle tests of `V ⊠ W`
-(`TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_externalTensor`,
-`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_externalTensor_left` and their second-variable
-forms). So an operator between bundle tests and bundle distributions whose kernel has proper
-support takes compactly supported values, and so does its transpose. When `M = N` and `K` is
-supported on the diagonal, as the kernel of a differential operator is, the support of `K ∘ τ` lies
-in `C` for every `τ` as above
-(`TauCeti.BundleTest.dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left`). So the
-support of `φ ↦ K (φ ⊗ ψ)` lies in the support of `ψ`, and that of `s ↦ K (s ⊠ t)` in the support
-of `t`: such an operator does not enlarge supports. The corresponding lemmas are
-`TauCeti.BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor_left`
+With coefficients in vector bundles $`V \to M` and $`W \to N`, the external tensor product
+$`s \boxtimes t` of bundle tests is supported in
+$`\operatorname{supp}(s) \times \operatorname{supp}(t)`
+({name}`TauCeti.BundleTest.tsupport_externalTensor_subset`), so the same bounds hold for the maps
+$`s \mapsto K (s \boxtimes t)` and $`t \mapsto K (s \boxtimes t)` defined by a map $`K` on the
+bundle tests of $`V \boxtimes W`
+({forward}`TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_externalTensor`,
+{forward}`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_externalTensor_left` and their
+second-variable forms). So an operator between bundle tests and bundle distributions whose kernel
+has proper support takes compactly supported values, and so does its transpose. When $`M = N` and
+$`K` is supported on the diagonal, as the kernel of a differential operator is, the support of
+$`K \circ \tau` lies in $`C` for every $`\tau` as above
+({forward}`TauCeti.BundleTest.dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left`).
+So the support of $`\varphi \mapsto K (\varphi \otimes \psi)` lies in the support of $`\psi`, and
+that of $`s \mapsto K (s \boxtimes t)` in the support of $`t`: such an operator does not enlarge
+supports. The corresponding lemmas are
+{forward}`TauCeti.BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor_left`
 and
-`BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_left`.
+{forward (full := TauCeti.BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_left)}`BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_left`.
 
 These are the manifold forms of the Euclidean statements for the kernel operators
-`Distribution.kernelOperator`: `Distribution.kernelOperator_transportCLM_prodComm` (the transposed
-kernel) and `Distribution.dsupport_kernelOperator_subset` (the support of an output).
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzKernel.Basic")}`Distribution.kernelOperator`:
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzKernel.Operations")}`Distribution.kernelOperator_transportCLM_prodComm`
+(the transposed kernel) and
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzKernel.Operations")}`Distribution.dsupport_kernelOperator_subset`
+(the support of an output).
 
 ## Main declarations
 
-* `TauCeti.BundleTest.swapCLM_tensor`: `(ψ ⊗ φ) ∘ swap = φ ⊗ ψ`.
-* `TauCeti.BundleTest.eq_comp_swapCLM_of_tensor`: the kernel of the transpose is the
+* {forward}`TauCeti.BundleTest.swapCLM_tensor`:
+  $`(\psi \otimes \varphi) \circ \operatorname{swap} = \varphi \otimes \psi`.
+* {forward}`TauCeti.BundleTest.eq_comp_swapCLM_of_tensor`: the kernel of the transpose is the
   kernel composed with the swap.
-* `TauCeti.BundleTest.transposeKernel`: the transposed kernel `Kᵗ (t ⊠ s) = K (s ⊠ t)` of a kernel
-  with coefficients in vector bundles, with `TauCeti.BundleTest.eq_transposeKernel_iff`,
-  `TauCeti.BundleTest.transposeKernel_transposeKernel` and its support
-  `TauCeti.BundleTest.dsupport_transposeKernel`.
-* `TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_tensor`,
-  `TauCeti.BundleTest.dsupport_subset_image_snd_of_forall_eq_tensor`: the support of the image of
-  a test lies in the image of the support of the kernel over the support of the test.
-* `TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_left`,
-  `TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_right`: a kernel whose support meets
-  each `M × L` (each `L × N`) with `L` compact in a compact set sends tests to compactly supported
-  maps.
-* `TauCeti.BundleTest.dsupport_subset_image_fst_of_tsupport_subset`,
-  `TauCeti.BundleTest.dsupport_subset_image_snd_of_tsupport_subset`: the same support bound for
-  every map of tests whose images are supported in a product with a fixed compact set.
-* `TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_externalTensor`,
-  `TauCeti.BundleTest.dsupport_subset_image_snd_of_forall_eq_externalTensor`,
-  `TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_externalTensor_left`,
-  `TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_externalTensor_right`: the support bounds and
-  the proper-support criterion for kernels with coefficients in vector bundles.
-* `TauCeti.BundleTest.dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left`,
-  `TauCeti.BundleTest.dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_right`, and
-  their forms for scalar and bundle kernels
-  `BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor_left`,
-  `BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_left`
+* {forward}`TauCeti.BundleTest.transposeKernel`: the transposed kernel
+  $`K^t (t \boxtimes s) = K (s \boxtimes t)` of a kernel with coefficients in vector bundles, with
+  {forward}`TauCeti.BundleTest.eq_transposeKernel_iff`,
+  {forward}`TauCeti.BundleTest.transposeKernel_transposeKernel` and its support
+  {forward}`TauCeti.BundleTest.dsupport_transposeKernel`.
+* {forward}`TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_tensor`,
+  {forward}`TauCeti.BundleTest.dsupport_subset_image_snd_of_forall_eq_tensor`: the support of the
+  image of a test lies in the image of the support of the kernel over the support of the test.
+* {forward}`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_left`,
+  {forward}`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_tensor_right`: a kernel whose support
+  meets each $`M \times L` (each $`L \times N`) with $`L` compact in a compact set sends tests to
+  compactly supported maps.
+* {forward}`TauCeti.BundleTest.dsupport_subset_image_fst_of_tsupport_subset`,
+  {forward}`TauCeti.BundleTest.dsupport_subset_image_snd_of_tsupport_subset`: the same support bound
+  for every map of tests whose images are supported in a product with a fixed compact set.
+* {forward}`TauCeti.BundleTest.dsupport_subset_image_fst_of_forall_eq_externalTensor`,
+  {forward}`TauCeti.BundleTest.dsupport_subset_image_snd_of_forall_eq_externalTensor`,
+  {forward}`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_externalTensor_left`,
+  {forward}`TauCeti.BundleTest.isCompact_dsupport_of_forall_eq_externalTensor_right`: the support
+  bounds and the proper-support criterion for kernels with coefficients in vector bundles.
+* {forward}`TauCeti.BundleTest.dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left`,
+  {forward}`TauCeti.BundleTest.dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_right`,
+  and their forms for scalar and bundle kernels
+  {forward (full := TauCeti.BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor_left)}`BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor_left`,
+  {forward (full := TauCeti.BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_left)}`BundleTest.dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_left`
   and their second-variable forms: kernels supported on the diagonal do not enlarge supports.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §5.2 (the Schwartz kernel theorem, the kernel of the transpose, the support of
-  `K u` in `supp K ∘ supp u`, and properly supported kernels).
+  $`K u` in $`\operatorname{supp}(K) \circ \operatorname{supp}(u)`, and properly supported kernels).
 -/
 
 public noncomputable section
@@ -145,18 +171,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The transpose of a kernel -/
 
-/-- Swapping a tensor product of scalar tests on `N × M` swaps its factors:
-`(ψ ⊗ φ) ∘ swap = φ ⊗ ψ`. -/
+/-- Swapping a tensor product of scalar tests on $`N \times M` swaps its factors:
+$`(\psi \otimes \varphi) \circ \operatorname{swap} = \varphi \otimes \psi`. -/
 @[simp]
 theorem swapCLM_tensor (ψ : BundleTest J ℝ (Bundle.Trivial N ℝ))
     (φ : BundleTest I ℝ (Bundle.Trivial M ℝ)) :
     swapCLM (ψ.tensor φ) = φ.tensor ψ :=
   BundleTest.ext fun z ↦ by simp [mul_comm]
 
-/-- **The kernel of the transpose.** If `K` is the kernel of a bilinear map `B` on the scalar tests
-on `M` and `N`, `K (φ ⊗ ψ) = B φ ψ`, and `K'` is the kernel of its transpose `B.flip`,
-`K' (ψ ⊗ φ) = B φ ψ`, then `K'` is `K` composed with the swap `(y, x) ↦ (x, y)`:
-`K' Φ = K (Φ ∘ swap)`. -/
+/-- *The kernel of the transpose.* If {lean}`K` is the kernel of a bilinear map {lean}`B` on the
+scalar tests on {lean}`M` and {lean}`N`, $`K (\varphi \otimes \psi) = B \varphi \psi`, and
+{lean}`K'` is the kernel of its transpose {name}`LinearMap.flip` of $`B`,
+$`K' (\psi \otimes \varphi) = B \varphi \psi`, then {lean}`K'` is {lean}`K` composed with the swap
+$`(y, x) \mapsto (x, y)`: $`K'(\Phi) = K(\Phi \circ \operatorname{swap})`.
+-/
 theorem eq_comp_swapCLM_of_tensor [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [J.Boundaryless] [T2Space N] [SigmaCompactSpace N] {W : Type*} [AddCommGroup W] [Module ℝ W]
     [TopologicalSpace W] [T2Space W]
@@ -186,12 +214,13 @@ variable [T2Space M] [T2Space N]
   {G : Type*} [AddCommMonoid G] {𝓕 : Type*} [FunLike 𝓕 (BundleTest (I.prod J) FZ Z) G]
   [AddMonoidHomClass 𝓕 (BundleTest (I.prod J) FZ Z) G] {K : 𝓕}
 
-/-- **The support of the image of a test, for tests of a product shape.** Let `K` be a map on the
-bundle tests of `Z` over `M × N` vanishing outside its support (for instance a continuous linear
-functional), `C ⊆ N` compact, and `τ` a map from the bundle tests of `V` over `M` to those of `Z`
-such that `τ s` is supported in `supp s × C` for every `s`, as `s ↦ s ⊠ t` is for a test `t`
-supported in `C`. Then the support of `T = K ∘ τ` lies in the set of points `x` such that
-`(x, y) ∈ supp K` for some `y ∈ C`. -/
+/-- *The support of the image of a test, for tests of a product shape.* Let {lean}`K` be a map on
+the bundle tests of {lean}`Z` over $`M \times N` vanishing outside its support (for instance a
+continuous linear functional), $`C \subseteq N` compact, and {lean}`τ` a map from the bundle tests
+of {lean}`V` over {lean}`M` to those of {lean}`Z` such that $`\tau s` is supported in
+$`\operatorname{supp}(s) \times C` for every $`s`, as $`s \mapsto s \boxtimes t` is for a test $`t`
+supported in {lean}`C`. Then the support of $`T = K \circ \tau` lies in the set of points $`x` such
+that $`(x, y) \in \operatorname{supp}(K)` for some $`y \in C`. -/
 theorem dsupport_subset_image_fst_of_tsupport_subset {C : Set N} (hC : IsCompact C)
     {τ : BundleTest I F V → BundleTest (I.prod J) FZ Z} {T : BundleTest I F V → G}
     (hτ : ∀ s, closure {z | τ s z ≠ 0} ⊆ closure {x | s x ≠ 0} ×ˢ C) (hT : ∀ s, T s = K (τ s)) :
@@ -208,11 +237,13 @@ theorem dsupport_subset_image_fst_of_tsupport_subset {C : Set N} (hC : IsCompact
   exact map_eq_zero_of_disjoint_dsupport K (disjoint_compl_left.mono_left
     ((hτ s).trans ((prod_mono hsU hCU').trans hUU')))
 
-/-- **The support of the image of a test, for tests of a product shape, second variable.** Let `K`
-be a map on the bundle tests of `Z` over `M × N` vanishing outside its support, `C ⊆ M` compact,
-and `τ` a map from the bundle tests of `W` over `N` to those of `Z` such that `τ t` is supported in
-`C × supp t` for every `t`, as `t ↦ s ⊠ t` is for a test `s` supported in `C`. Then the support
-of `T = K ∘ τ` lies in the set of points `y` such that `(x, y) ∈ supp K` for some `x ∈ C`. -/
+/-- *The support of the image of a test, for tests of a product shape, second variable.* Let
+{lean}`K` be a map on the bundle tests of {lean}`Z` over $`M \times N` vanishing outside its
+support, $`C \subseteq M` compact, and {lean}`τ` a map from the bundle tests of {lean}`W` over
+{lean}`N` to those of {lean}`Z` such that $`\tau t` is supported in
+$`C \times \operatorname{supp}(t)` for every $`t`, as $`t \mapsto s \boxtimes t` is for a test $`s`
+supported in {lean}`C`. Then the support of $`T = K \circ \tau` lies in the set of points $`y` such
+that $`(x, y) \in \operatorname{supp}(K)` for some $`x \in C`. -/
 theorem dsupport_subset_image_snd_of_tsupport_subset {C : Set M} (hC : IsCompact C)
     {τ : BundleTest J F' W → BundleTest (I.prod J) FZ Z} {T : BundleTest J F' W → G}
     (hτ : ∀ t, closure {z | τ t z ≠ 0} ⊆ C ×ˢ closure {y | t y ≠ 0}) (hT : ∀ t, T t = K (τ t)) :
@@ -231,11 +262,13 @@ theorem dsupport_subset_image_snd_of_tsupport_subset {C : Set M} (hC : IsCompact
 
 end Support
 
-/-- **The support of the image of a test.** Let `K` be a map on the scalar tests on `M × N`
-vanishing outside its support (for instance a continuous linear functional), `ψ` a scalar test on
-`N`, and `T` the map `φ ↦ K (φ ⊗ ψ)` on the scalar tests on `M`. Then every point of the support of
-`T` is the first coordinate of a point of the support of `K` over the support of `ψ`:
-`supp T ⊆ {x | ∃ y ∈ supp ψ, (x, y) ∈ supp K}`. -/
+/-- *The support of the image of a test.* Let {lean}`K` be a map on the scalar tests on
+$`M \times N` vanishing outside its support (for instance a continuous linear functional), {lean}`ψ`
+a scalar test on {lean}`N`, and {lean}`T` the map $`\varphi \mapsto K (\varphi \otimes \psi)` on the
+scalar tests on {lean}`M`. Then every point of the support of {lean}`T` is the first coordinate of a
+point of the support of {lean}`K` over the support of {lean}`ψ`:
+$`\operatorname{supp} T \subseteq \{x \mid \exists y \in \operatorname{supp} \psi, (x, y) \in \operatorname{supp} K\}`.
+-/
 theorem dsupport_subset_image_fst_of_forall_eq_tensor [T2Space M] [T2Space N] {W : Type*}
     [AddCommMonoid W] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest (I.prod J) ℝ (Bundle.Trivial (M × N) ℝ)) W]
@@ -246,9 +279,10 @@ theorem dsupport_subset_image_fst_of_forall_eq_tensor [T2Space M] [T2Space N] {W
   dsupport_subset_image_fst_of_tsupport_subset ψ.isCompact_tsupport
     (fun φ ↦ tsupport_tensor_subset φ ψ) hT
 
-/-- **Kernels with proper support over `N` send tests to compactly supported maps.** If the
-support of `K` meets `M × L` in a compact set for every compact `L ⊆ N`, then for every scalar test
-`ψ` on `N` the map `φ ↦ K (φ ⊗ ψ)` on the scalar tests on `M` has compact support. -/
+/-- *Kernels with proper support over {lean}`N` send tests to compactly supported maps.* If the
+support of {lean}`K` meets $`M \times L` in a compact set for every compact $`L \subseteq N`, then
+for every scalar test {lean}`ψ` on {lean}`N` the map $`\varphi \mapsto K (\varphi \otimes \psi)` on
+the scalar tests on {lean}`M` has compact support. -/
 theorem isCompact_dsupport_of_forall_eq_tensor_left [T2Space M] [T2Space N] {W : Type*}
     [AddCommMonoid W] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest (I.prod J) ℝ (Bundle.Trivial (M × N) ℝ)) W]
@@ -259,11 +293,13 @@ theorem isCompact_dsupport_of_forall_eq_tensor_left [T2Space M] [T2Space N] {W :
   ((hK _ ψ.isCompact_tsupport).image continuous_fst).of_isClosed_subset (isClosed_dsupport T)
     (dsupport_subset_image_fst_of_forall_eq_tensor hT)
 
-/-- **The support of the image of a test, second variable.** Let `K` be a map on the scalar tests
-on `M × N` vanishing outside its support, `φ` a scalar test on `M`, and `T` the map
-`ψ ↦ K (φ ⊗ ψ)` on the scalar tests on `N`. Then every point of the support of `T` is the second
-coordinate of a point of the support of `K` over the support of `φ`:
-`supp T ⊆ {y | ∃ x ∈ supp φ, (x, y) ∈ supp K}`. -/
+/-- *The support of the image of a test, second variable.* Let {lean}`K` be a map on the scalar
+tests on $`M \times N` vanishing outside its support, {lean}`φ` a scalar test on {lean}`M`, and
+{lean}`T` the map $`\psi \mapsto K (\varphi \otimes \psi)` on the scalar tests on {lean}`N`. Then
+every point of the support of {lean}`T` is the second coordinate of a point of the support of
+{lean}`K` over the support of {lean}`φ`:
+$`\operatorname{supp} T \subseteq \{y \mid \exists x \in \operatorname{supp} \varphi, (x, y) \in \operatorname{supp} K\}`.
+-/
 theorem dsupport_subset_image_snd_of_forall_eq_tensor [T2Space M] [T2Space N] {W : Type*}
     [AddCommMonoid W] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest (I.prod J) ℝ (Bundle.Trivial (M × N) ℝ)) W]
@@ -274,9 +310,10 @@ theorem dsupport_subset_image_snd_of_forall_eq_tensor [T2Space M] [T2Space N] {W
   dsupport_subset_image_snd_of_tsupport_subset φ.isCompact_tsupport
     (fun ψ ↦ tsupport_tensor_subset φ ψ) hT
 
-/-- **Kernels with proper support over `M` send tests to compactly supported maps.** If the
-support of `K` meets `L × N` in a compact set for every compact `L ⊆ M`, then for every scalar test
-`φ` on `M` the map `ψ ↦ K (φ ⊗ ψ)` on the scalar tests on `N` has compact support. -/
+/-- *Kernels with proper support over {lean}`M` send tests to compactly supported maps.* If the
+support of {lean}`K` meets $`L \times N` in a compact set for every compact $`L \subseteq M`, then
+for every scalar test {lean}`φ` on {lean}`M` the map $`\psi \mapsto K (\varphi \otimes \psi)` on the
+scalar tests on {lean}`N` has compact support. -/
 theorem isCompact_dsupport_of_forall_eq_tensor_right [T2Space M] [T2Space N] {W : Type*}
     [AddCommMonoid W] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest (I.prod J) ℝ (Bundle.Trivial (M × N) ℝ)) W]
@@ -307,24 +344,27 @@ variable [T2Space M] [T2Space N]
   [AddMonoidHomClass 𝓕 (BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W)) G]
   {K : 𝓕}
 
-/-- **The support of the image of a test, with coefficients in vector bundles.** Let `K` be a map
-on the bundle tests of `V ⊠ W` over `M × N` vanishing outside its support (for instance the kernel
-of an operator, `LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`), `t` a
-bundle test of `W`, and `T` the map `s ↦ K (s ⊠ t)` on the bundle tests of `V`. Then every point
-of the support of `T` is the first coordinate of a point of the support of `K` over the support of
-`t`: `supp T ⊆ {x | ∃ y ∈ supp t, (x, y) ∈ supp K}`. -/
+/-- *The support of the image of a test, with coefficients in vector bundles.* Let {lean}`K` be a
+map on the bundle tests of $`V \boxtimes W` over $`M \times N` vanishing outside its support (for
+instance the kernel of an operator,
+{name}`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`), {lean}`t` a bundle test
+of {lean}`W`, and {lean}`T` the map $`s \mapsto K (s \boxtimes t)` on the bundle tests of {lean}`V`.
+Then every point of the support of {lean}`T` is the first coordinate of a point of the support of
+{lean}`K` over the support of {lean}`t`:
+$`\operatorname{supp} T \subseteq \{x \mid \exists y \in \operatorname{supp} t, (x, y) \in \operatorname{supp} K\}`.
+-/
 theorem dsupport_subset_image_fst_of_forall_eq_externalTensor {t : BundleTest J F' W}
     {T : BundleTest I F V → G} (hT : ∀ s, T s = K (s.externalTensor t)) :
     dsupport T ⊆ Prod.fst '' (dsupport K ∩ univ ×ˢ closure {y | t y ≠ 0}) :=
   dsupport_subset_image_fst_of_tsupport_subset t.isCompact_tsupport
     (fun s ↦ tsupport_externalTensor_subset s t) hT
 
-/-- **Kernels with proper support over `N` send bundle tests to compactly supported maps.** If the
-support of a map `K` on the bundle tests of `V ⊠ W` meets `M × L` in a compact set for every
-compact `L ⊆ N`, then for every bundle test `t` of `W` the map `s ↦ K (s ⊠ t)` on the bundle tests
-of `V` has compact support. In operator form, an operator from the tests of `W` to the functionals
-on the tests of `V` whose kernel has this property takes values in the compactly supported
-functionals. -/
+/-- *Kernels with proper support over {lean}`N` send bundle tests to compactly supported maps.* If
+the support of a map {lean}`K` on the bundle tests of $`V \boxtimes W` meets $`M \times L` in a
+compact set for every compact $`L \subseteq N`, then for every bundle test {lean}`t` of {lean}`W`
+the map $`s \mapsto K (s \boxtimes t)` on the bundle tests of {lean}`V` has compact support. In
+operator form, an operator from the tests of {lean}`W` to the functionals on the tests of {lean}`V`
+whose kernel has this property takes values in the compactly supported functionals. -/
 theorem isCompact_dsupport_of_forall_eq_externalTensor_left
     (hK : ∀ L : Set N, IsCompact L → IsCompact (dsupport K ∩ univ ×ˢ L))
     {t : BundleTest J F' W} {T : BundleTest I F V → G} (hT : ∀ s, T s = K (s.externalTensor t)) :
@@ -332,21 +372,23 @@ theorem isCompact_dsupport_of_forall_eq_externalTensor_left
   ((hK _ t.isCompact_tsupport).image continuous_fst).of_isClosed_subset (isClosed_dsupport T)
     (dsupport_subset_image_fst_of_forall_eq_externalTensor hT)
 
-/-- **The support of the image of a test, with coefficients in vector bundles, second variable.**
-Let `K` be a map on the bundle tests of `V ⊠ W` over `M × N` vanishing outside its support, `s` a
-bundle test of `V`, and `T` the map `t ↦ K (s ⊠ t)` on the bundle tests of `W`. Then every point
-of the support of `T` is the second coordinate of a point of the support of `K` over the support of
-`s`: `supp T ⊆ {y | ∃ x ∈ supp s, (x, y) ∈ supp K}`. -/
+/-- *The support of the image of a test, with coefficients in vector bundles, second variable.* Let
+{lean}`K` be a map on the bundle tests of $`V \boxtimes W` over $`M \times N` vanishing outside its
+support, {lean}`s` a bundle test of {lean}`V`, and {lean}`T` the map $`t \mapsto K (s \boxtimes t)`
+on the bundle tests of {lean}`W`. Then every point of the support of {lean}`T` is the second
+coordinate of a point of the support of {lean}`K` over the support of {lean}`s`:
+$`\operatorname{supp} T \subseteq \{y \mid \exists x \in \operatorname{supp} s, (x, y) \in \operatorname{supp} K\}`.
+-/
 theorem dsupport_subset_image_snd_of_forall_eq_externalTensor {s : BundleTest I F V}
     {T : BundleTest J F' W → G} (hT : ∀ t, T t = K (s.externalTensor t)) :
     dsupport T ⊆ Prod.snd '' (dsupport K ∩ closure {x | s x ≠ 0} ×ˢ univ) :=
   dsupport_subset_image_snd_of_tsupport_subset s.isCompact_tsupport
     (fun t ↦ tsupport_externalTensor_subset s t) hT
 
-/-- **Kernels with proper support over `M` send bundle tests to compactly supported maps.** If the
-support of a map `K` on the bundle tests of `V ⊠ W` meets `L × N` in a compact set for every
-compact `L ⊆ M`, then for every bundle test `s` of `V` the map `t ↦ K (s ⊠ t)` on the bundle tests
-of `W` has compact support. -/
+/-- *Kernels with proper support over {lean}`M` send bundle tests to compactly supported maps.* If
+the support of a map {lean}`K` on the bundle tests of $`V \boxtimes W` meets $`L \times N` in a
+compact set for every compact $`L \subseteq M`, then for every bundle test {lean}`s` of {lean}`V`
+the map $`t \mapsto K (s \boxtimes t)` on the bundle tests of {lean}`W` has compact support. -/
 theorem isCompact_dsupport_of_forall_eq_externalTensor_right
     (hK : ∀ L : Set M, IsCompact L → IsCompact (dsupport K ∩ L ×ˢ univ))
     {s : BundleTest I F V} {T : BundleTest J F' W → G} (hT : ∀ t, T t = K (s.externalTensor t)) :
@@ -369,11 +411,12 @@ variable [T2Space M]
   {G : Type*} [AddCommMonoid G] {𝓕 : Type*} [FunLike 𝓕 (BundleTest (I.prod I) FZ Z) G]
   [AddMonoidHomClass 𝓕 (BundleTest (I.prod I) FZ Z) G] {K : 𝓕}
 
-/-- **Kernels supported on the diagonal do not enlarge supports, for tests of a product shape.**
-Let `K` be a map on the bundle tests of `Z` over `M × M` vanishing outside its support and
-supported on the diagonal, `C ⊆ M` compact, and `τ` a map from the bundle tests of `V` over `M` to
-those of `Z` such that `τ s` is supported in `supp s × C` for every `s`. Then the support of
-`T = K ∘ τ` lies in `C`. -/
+/-- *Kernels supported on the diagonal do not enlarge supports, for tests of a product shape.* Let
+{lean}`K` be a map on the bundle tests of {lean}`Z` over $`M \times M` vanishing outside its support
+and supported on the diagonal, $`C \subseteq M` compact, and {lean}`τ` a map from the bundle tests
+of {lean}`V` over {lean}`M` to those of {lean}`Z` such that $`\tau s` is supported in
+$`\operatorname{supp}(s) \times C` for every $`s`. Then the support of $`T = K \circ \tau` lies in
+{lean}`C`. -/
 theorem dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left
     (hK : dsupport K ⊆ diagonal M) {C : Set M} (hC : IsCompact C)
     {τ : BundleTest I F V → BundleTest (I.prod I) FZ Z} {T : BundleTest I F V → G}
@@ -383,11 +426,12 @@ theorem dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left
   rintro _ ⟨z, ⟨hzK, -, hz⟩, rfl⟩
   rwa [mem_diagonal_iff.1 (hK hzK)]
 
-/-- **Kernels supported on the diagonal do not enlarge supports, for tests of a product shape,
-second variable.** Let `K` be a map on the bundle tests of `Z` over `M × M` vanishing outside its
-support and supported on the diagonal, `C ⊆ M` compact, and `τ` a map from the bundle tests of `V`
-over `M` to those of `Z` such that `τ t` is supported in `C × supp t` for every `t`. Then the
-support of `T = K ∘ τ` lies in `C`. -/
+/-- *Kernels supported on the diagonal do not enlarge supports, for tests of a product shape, second
+variable.* Let {lean}`K` be a map on the bundle tests of {lean}`Z` over $`M \times M` vanishing
+outside its support and supported on the diagonal, $`C \subseteq M` compact, and {lean}`τ` a map
+from the bundle tests of {lean}`V` over {lean}`M` to those of {lean}`Z` such that $`\tau t` is
+supported in $`C \times \operatorname{supp}(t)` for every $`t`. Then the support of
+$`T = K \circ \tau` lies in {lean}`C`. -/
 theorem dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_right
     (hK : dsupport K ⊆ diagonal M) {C : Set M} (hC : IsCompact C)
     {τ : BundleTest I F V → BundleTest (I.prod I) FZ Z} {T : BundleTest I F V → G}
@@ -399,9 +443,10 @@ theorem dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_right
 
 end DiagonalOfTsupport
 
-/-- **Kernels supported on the diagonal do not enlarge supports.** If a map `K` on the scalar tests
-on `M × M` is supported on the diagonal, then for every scalar test `ψ` on `M` the map
-`φ ↦ K (φ ⊗ ψ)` is supported in the support of `ψ`. -/
+/-- *Kernels supported on the diagonal do not enlarge supports.* If a map {lean}`K` on the scalar
+tests on $`M \times M` is supported on the diagonal, then for every scalar test {lean}`ψ` on
+{lean}`M` the map $`\varphi \mapsto K (\varphi \otimes \psi)` is supported in the support of
+{lean}`ψ`. -/
 theorem dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor_left [T2Space M]
     {G : Type*} [AddCommMonoid G] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest (I.prod I) ℝ (Bundle.Trivial (M × M) ℝ)) G]
@@ -412,9 +457,10 @@ theorem dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor
   dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left hK ψ.isCompact_tsupport
     (fun φ ↦ tsupport_tensor_subset φ ψ) hT
 
-/-- **Kernels supported on the diagonal do not enlarge supports, second variable.** If a map `K`
-on the scalar tests on `M × M` is supported on the diagonal, then for every scalar test `φ` on `M`
-the map `ψ ↦ K (φ ⊗ ψ)` is supported in the support of `φ`. -/
+/-- *Kernels supported on the diagonal do not enlarge supports, second variable.* If a map {lean}`K`
+on the scalar tests on $`M \times M` is supported on the diagonal, then for every scalar test
+{lean}`φ` on {lean}`M` the map $`\psi \mapsto K (\varphi \otimes \psi)` is supported in the support
+of {lean}`φ`. -/
 theorem dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_tensor_right [T2Space M]
     {G : Type*} [AddCommMonoid G] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest (I.prod I) ℝ (Bundle.Trivial (M × M) ℝ)) G]
@@ -443,20 +489,22 @@ variable [T2Space M]
   [AddMonoidHomClass 𝓕 (BundleTest (I.prod I) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W)) G]
   {K : 𝓕}
 
-/-- **Kernels supported on the diagonal do not enlarge supports, with coefficients in vector
-bundles.** If a map `K` on the bundle tests of `V ⊠ W` over `M × M` is supported on the diagonal,
-as the kernel of a differential operator is, then for every bundle test `t` of `W` the map
-`s ↦ K (s ⊠ t)` on the bundle tests of `V` is supported in the support of `t`. -/
+/-- *Kernels supported on the diagonal do not enlarge supports, with coefficients in vector
+bundles.* If a map {lean}`K` on the bundle tests of $`V \boxtimes W` over $`M \times M` is supported
+on the diagonal, as the kernel of a differential operator is, then for every bundle test {lean}`t`
+of {lean}`W` the map $`s \mapsto K (s \boxtimes t)` on the bundle tests of {lean}`V` is supported in
+the support of {lean}`t`. -/
 theorem dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_left
     (hK : dsupport K ⊆ diagonal M) {t : BundleTest I F' W} {T : BundleTest I F V → G}
     (hT : ∀ s, T s = K (s.externalTensor t)) : dsupport T ⊆ closure {x | t x ≠ 0} :=
   dsupport_subset_of_tsupport_subset_of_dsupport_subset_diagonal_left hK t.isCompact_tsupport
     (fun s ↦ tsupport_externalTensor_subset s t) hT
 
-/-- **Kernels supported on the diagonal do not enlarge supports, with coefficients in vector
-bundles, second variable.** If a map `K` on the bundle tests of `V ⊠ W` over `M × M` is supported
-on the diagonal, then for every bundle test `s` of `V` the map `t ↦ K (s ⊠ t)` on the bundle tests
-of `W` is supported in the support of `s`. -/
+/-- *Kernels supported on the diagonal do not enlarge supports, with coefficients in vector bundles,
+second variable.* If a map {lean}`K` on the bundle tests of $`V \boxtimes W` over $`M \times M` is
+supported on the diagonal, then for every bundle test {lean}`s` of {lean}`V` the map
+$`t \mapsto K (s \boxtimes t)` on the bundle tests of {lean}`W` is supported in the support of
+{lean}`s`. -/
 theorem dsupport_subset_tsupport_of_dsupport_subset_diagonal_of_forall_eq_externalTensor_right
     (hK : dsupport K ⊆ diagonal M) {s : BundleTest I F V} {T : BundleTest I F' W → G}
     (hT : ∀ t, T t = K (s.externalTensor t)) : dsupport T ⊆ closure {x | s x ≠ 0} :=
@@ -485,10 +533,11 @@ variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [J.Boundaryless] [T2
   [ContMDiffVectorBundle ∞ F' W J]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **The transposed kernel exists and is unique.** For a continuous linear map `K` on the bundle
-tests of `V ⊠ W` over `M × N`, there is exactly one continuous linear map `K'` on the bundle tests
-of `W ⊠ V` over `N × M` with `K' (t ⊠ s) = K (s ⊠ t)`: the kernel of the bilinear map
-`(t, s) ↦ K (s ⊠ t)`, which is continuous in each variable. -/
+/-- *The transposed kernel exists and is unique.* For a continuous linear map {lean}`K` on the
+bundle tests of $`V \boxtimes W` over $`M \times N`, there is exactly one continuous linear map
+$`K'` on the bundle tests of $`W \boxtimes V` over $`N \times M` with
+$`K' (t \boxtimes s) = K (s \boxtimes t)`: the kernel of the bilinear map
+$`(t, s) \mapsto K (s \boxtimes t)`, which is continuous in each variable. -/
 theorem existsUnique_transposeKernel
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G) :
     ∃! K' : BundleTest (J.prod I) (ProjectiveTensor ℝ F' F) (ExternalTensor ℝ W V) →L[ℝ] G,
@@ -499,18 +548,20 @@ theorem existsUnique_transposeKernel
     (fun s ↦ (K.comp (externalTensorLeftCLM s)).continuous.congr fun t ↦ by simp)
     (fun t ↦ (K.comp (externalTensorRightCLM t)).continuous.congr fun s ↦ by simp)
 
-/-- The **transposed kernel** of a continuous linear map `K` on the bundle tests of `V ⊠ W` over
-`M × N`: the continuous linear map on the bundle tests of `W ⊠ V` over `N × M` with
-`K' (t ⊠ s) = K (s ⊠ t)` (`TauCeti.BundleTest.transposeKernel_externalTensor`). If `K` is the
-kernel of an operator `A` from the tests of `W` to functionals on the tests of `V`,
-`K (s ⊠ t) = A t s`, then the transposed kernel is the kernel of the transpose `s ↦ (t ↦ A t s)`:
-transposing an operator swaps the two variables of its kernel. -/
+/-- The *transposed kernel* of a continuous linear map {lean}`K` on the bundle tests of
+$`V \boxtimes W` over $`M \times N`: the continuous linear map on the bundle tests of
+$`W \boxtimes V` over $`N \times M` with $`K' (t \boxtimes s) = K (s \boxtimes t)`
+({forward}`TauCeti.BundleTest.transposeKernel_externalTensor`). If {lean}`K` is the kernel of an
+operator $`A` from the tests of {lean}`W` to functionals on the tests of {lean}`V`,
+$`K (s \boxtimes t) = A t s`, then the transposed kernel is the kernel of the transpose
+$`s \mapsto (t \mapsto A t s)`: transposing an operator swaps the two variables of its kernel. -/
 def transposeKernel
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G) :
     BundleTest (J.prod I) (ProjectiveTensor ℝ F' F) (ExternalTensor ℝ W V) →L[ℝ] G :=
   (existsUnique_transposeKernel K).exists.choose
 
-/-- The transposed kernel on external tensor products: `Kᵗ (t ⊠ s) = K (s ⊠ t)`. -/
+/-- The transposed kernel on external tensor products: $`K^t (t \boxtimes s) = K (s \boxtimes t)`.
+-/
 @[simp]
 theorem transposeKernel_externalTensor
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G)
@@ -518,8 +569,8 @@ theorem transposeKernel_externalTensor
     transposeKernel K (t.externalTensor s) = K (s.externalTensor t) :=
   (existsUnique_transposeKernel K).exists.choose_spec t s
 
-/-- A continuous linear map on the bundle tests of `W ⊠ V` is the transposed kernel of `K` exactly
-when it takes the value `K (s ⊠ t)` on every `t ⊠ s`. -/
+/-- A continuous linear map on the bundle tests of $`W \boxtimes V` is the transposed kernel of
+{lean}`K` exactly when it takes the value $`K (s \boxtimes t)` on every $`t \boxtimes s`. -/
 theorem eq_transposeKernel_iff
     {K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G}
     {K' : BundleTest (J.prod I) (ProjectiveTensor ℝ F' F) (ExternalTensor ℝ W V) →L[ℝ] G} :
@@ -556,8 +607,8 @@ theorem transposeKernel_zero :
       (0 : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G) = 0 :=
   (eq_transposeKernel_iff.2 fun t s ↦ by simp).symm
 
-/-- Multiplying the tests of the transposed kernel by `(y, x) ↦ g y * f x` transposes the
-multiplication of the tests of `K` by `(x, y) ↦ f x * g y`. -/
+/-- Multiplying the tests of the transposed kernel by $`(y, x) \mapsto g(y) f(x)` transposes the
+multiplication of the tests of {lean}`K` by $`(x, y) \mapsto f(x) g(y)`. -/
 theorem transposeKernel_comp_smulLeftCLM_mulProd
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G)
     (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯) :
@@ -565,7 +616,7 @@ theorem transposeKernel_comp_smulLeftCLM_mulProd
       transposeKernel (K.comp (smulLeftCLM (f.mulProd g))) :=
   eq_transposeKernel_iff.2 fun t s ↦ by simp [smulLeftCLM_mulProd_externalTensor]
 
-/-- The support of the transposed kernel lies in the swap of the support of `K`. -/
+/-- The support of the transposed kernel lies in the swap of the support of {lean}`K`. -/
 theorem dsupport_transposeKernel_subset
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G) :
     dsupport (transposeKernel K) ⊆ Prod.swap ⁻¹' dsupport K := by
@@ -600,8 +651,8 @@ theorem dsupport_transposeKernel_subset
   rw [← hΦ', ← ContinuousLinearMap.comp_apply, transposeKernel_comp_smulLeftCLM_mulProd, h0,
     transposeKernel_zero, _root_.zero_apply]
 
-/-- **The support of the transposed kernel** is the swap of the support of `K`:
-`(y, x) ∈ supp Kᵗ` exactly when `(x, y) ∈ supp K`. -/
+/-- *The support of the transposed kernel* is the swap of the support of {lean}`K`:
+$`(y, x) \in \operatorname{supp}(K^t)` exactly when $`(x, y) \in \operatorname{supp}(K)`. -/
 theorem dsupport_transposeKernel
     (K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ] G) :
     dsupport (transposeKernel K) = Prod.swap ⁻¹' dsupport K := by

@@ -9,66 +9,78 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Associated.Principal
 public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivative.Equivariant
 public import TauCeti.Geometry.Manifold.VectorBundle.OrthonormalFrame.Connection.Associated
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Connection.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Spinᶜ` connections are compatible with the frame connection and Clifford multiplication
+# $`\operatorname{Spin}^c` connections are compatible with the frame connection and Clifford
+multiplication
 
-Let `E → B` be a smooth Riemannian vector bundle of rank `n`, with orthonormal frame bundle
-`Fr(E)` and structure group `O(n)`, and let `s` be a smooth `Spinᶜ` structure on `E`, a principal
-`Spinᶜ(n)`-bundle `P` with a smooth frame map `P → Fr(E)` equivariant along the rotation part
-`π : Spinᶜ(n) → SO(n) ⊆ O(n)`. A connection form `A` on `Fr(E)` and a connection form `A'` on the
-determinant circle bundle give the `Spinᶜ` connection form `ω` on `P`
-(`TauCeti.SpinCStructure.connectionForm`).
+Let $`E \to B` be a smooth Riemannian vector bundle of rank $`n`, with orthonormal frame bundle
+$`\operatorname{Fr}(E)` and structure group $`O(n)`, and let $`s` be a smooth
+$`\operatorname{Spin}^c` structure on $`E`, a principal $`\operatorname{Spin}^c(n)`-bundle $`P` with
+a smooth frame map $`P \to \operatorname{Fr}(E)` equivariant along the rotation part
+$`\pi : \operatorname{Spin}^c(n) \to SO(n) \subseteq O(n)`. A connection form $`A` on
+$`\operatorname{Fr}(E)` and a connection form $`A'` on the determinant circle bundle give the
+$`\operatorname{Spin}^c` connection form $`\omega` on $`P`
+({name}`TauCeti.SpinCStructure.connectionForm`).
 
-**The rotation part of `ω`.** Reading `ω` through the differential `dπ` of the rotation part
-gives the pullback of `A` along the frame map
-(`TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`): `ω` and
-`A` are related by the frame map, whatever `A'` is.
+*The rotation part of $`\omega`.* Reading $`\omega` through the differential $`d\pi` of the rotation
+part gives the pullback of $`A` along the frame map
+({forward}`TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`):
+$`\omega` and $`A` are related by the frame map, whatever $`A'` is.
 
-**Vectors.** Consequently, for every representation `W` of `O(n)`, on which `Spinᶜ(n)` acts
-through `π`, the frame map identifies `P ×_{Spinᶜ(n)} W` with `Fr(E) ×_{O(n)} W`, and the covariant
-derivatives induced by `ω` and by `A` agree under this identification
-(`TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_connectionForm`). For the defining
-representation `W = ℝⁿ`, `Fr(E) ×_{O(n)} ℝⁿ` is `E` itself, and when `A` is the connection form of
-a metric connection `∇` on `E`, for instance the Levi-Civita connection of a Riemannian manifold
-with `E = TB`, the connection induced by `A` is `∇`. So, writing `Ψ_x : E x ≃ P ×_{Spinᶜ(n)} ℝⁿ`
-for the composite identification, the connection that `ω` induces on vectors is `∇`:
+*Vectors.* Consequently, for every representation $`W` of $`O(n)`, on which
+$`\operatorname{Spin}^c(n)` acts through $`\pi`, the frame map identifies
+$`P \times_{\operatorname{Spin}^c(n)} W` with $`\operatorname{Fr}(E) \times_{O(n)} W`, and the
+covariant derivatives induced by $`\omega` and by $`A` agree under this identification
+({forward}`TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_connectionForm`). For the
+defining representation $`W = \mathbb{R}^n`, $`\operatorname{Fr}(E) \times_{O(n)} \mathbb{R}^n` is
+$`E` itself, and when $`A` is the connection form of a metric connection $`\nabla` on $`E`, for
+instance the Levi-Civita connection of a Riemannian manifold with $`E = TB`, the connection induced
+by $`A` is $`\nabla`. So, writing
+$`\Psi_x : E(x) \simeq P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n` for the composite
+identification, the connection that $`\omega` induces on vectors is $`\nabla`:
 
-`∇^ω_X (Ψ Y) = Ψ (∇_X Y)`
+$`\nabla^\omega_X (\Psi Y) = \Psi (\nabla_X Y)`
 
-(`TauCeti.SpinCStructure.covariantDerivative_connectionForm_orthonormalFrameConnectionForm`).
-The identification `Ψ` is smooth as a map of total spaces, since the frame map is
-(`TauCeti.SpinCStructure.contMDiff_totalSpace_equivOfEquivariant_symm`).
+({forward}`TauCeti.SpinCStructure.covariantDerivative_connectionForm_orthonormalFrameConnectionForm`).
+The identification $`\Psi` is smooth as a map of total spaces, since the frame map is
+({forward}`TauCeti.SpinCStructure.contMDiff_totalSpace_equivOfEquivariant_symm`).
 
-**Clifford compatibility.** Let `β : ℝⁿ × S → S` be a `Spinᶜ(n)`-equivariant bilinear map, such as
-Clifford multiplication of vectors on spinors, and `c(Y) ψ = β(Ψ Y, ψ)` the Clifford multiplication
-it induces on `P ×_{Spinᶜ(n)} S`. Then the `Spinᶜ` connection on `P ×_{Spinᶜ(n)} S` satisfies the
-Leibniz rule
+*Clifford compatibility.* Let $`\beta : \mathbb{R}^n \times S \to S` be a
+$`\operatorname{Spin}^c(n)`-equivariant bilinear map, such as Clifford multiplication of vectors on
+spinors, and $`c(Y) \psi = \beta(\Psi Y, \psi)` the Clifford multiplication it induces on
+$`P \times_{\operatorname{Spin}^c(n)} S`. Then the $`\operatorname{Spin}^c` connection on
+$`P \times_{\operatorname{Spin}^c(n)} S` satisfies the Leibniz rule
 
-`∇^ω_X (c(Y) ψ) = c(∇_X Y) ψ + c(Y) ∇^ω_X ψ`
+$`\nabla^\omega_X (c(Y) \psi) = c(\nabla_X Y) \psi + c(Y) \nabla^\omega_X \psi`
 
-(`TauCeti.SpinCStructure.covariantDerivative_bilinearMap_connectionForm`): the `Spinᶜ` connection is
-compatible with Clifford multiplication and with the Levi-Civita connection. This holds for every
-connection `A'` on the determinant line: the central circle of `Spinᶜ(n)`, through which `A'`
-enters, acts trivially on vectors.
+({forward}`TauCeti.SpinCStructure.covariantDerivative_bilinearMap_connectionForm`): the
+$`\operatorname{Spin}^c` connection is compatible with Clifford multiplication and with the
+Levi-Civita connection. This holds for every connection $`A'` on the determinant line: the central
+circle of $`\operatorname{Spin}^c(n)`, through which $`A'` enters, acts trivially on vectors.
 
 ## Main results
 
-* `TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`: the
-  rotation part of the `Spinᶜ` connection form is the pullback of the frame connection.
-* `TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_connectionForm`: the `Spinᶜ`
-  connection and the frame connection induce the same covariant derivative on representations of
-  `O(n)`.
-* `TauCeti.SpinCStructure.contMDiff_totalSpace_equivOfEquivariant_symm`: the identification of
-  `E` with `P ×_{Spinᶜ(n)} ℝⁿ` is smooth.
-* `TauCeti.SpinCStructure.covariantDerivative_connectionForm_orthonormalFrameConnectionForm`: for
-  the connection form of a metric connection `∇`, the `Spinᶜ` connection induces `∇` on vectors.
-* `TauCeti.SpinCStructure.covariantDerivative_bilinearMap_connectionForm`: the `Spinᶜ` connection
-  is compatible with Clifford multiplication.
+* {forward}`TauCeti.SpinCStructure.mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm`:
+  the rotation part of the $`\operatorname{Spin}^c` connection form is the pullback of the frame
+  connection.
+* {forward}`TauCeti.SpinCStructure.covariantDerivative_equivOfEquivariant_connectionForm`: the
+  $`\operatorname{Spin}^c` connection and the frame connection induce the same covariant derivative
+  on representations of $`O(n)`.
+* {forward}`TauCeti.SpinCStructure.contMDiff_totalSpace_equivOfEquivariant_symm`: the identification
+  of $`E` with $`P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n` is smooth.
+* {forward}`TauCeti.SpinCStructure.covariantDerivative_connectionForm_orthonormalFrameConnectionForm`:
+  for the connection form of a metric connection $`\nabla`, the $`\operatorname{Spin}^c` connection
+  induces $`\nabla` on vectors.
+* {forward}`TauCeti.SpinCStructure.covariantDerivative_bilinearMap_connectionForm`: the
+  $`\operatorname{Spin}^c` connection is compatible with Clifford multiplication.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, Theorem 4.14 and Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §4.1.
@@ -135,14 +147,15 @@ variable [IsManifold IB ∞ B] [NormedAddCommGroup F] [NormedSpace ℝ F] [Finit
       (QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)) s.P))
     (EuclideanSpace ℝ (Fin 1)) 1)
 
-/-- **The rotation part of the `Spinᶜ` connection form is the frame connection.** The `Spinᶜ`
-connection form `ω` of `A` and `A'`, read through the differential `dπ` of the rotation part
-`π : Spinᶜ(n) → O(n)`, is the pullback of `A` along the frame map `f` of `s`:
+/-- *The rotation part of the $`\operatorname{Spin}^c` connection form is the frame connection.* The
+$`\operatorname{Spin}^c` connection form $`\omega` of {lean}`A` and {lean}`A'`, read through the
+differential $`d\pi` of the rotation part $`\pi : \operatorname{Spin}^c(n) \to O(n)`, is the
+pullback of {lean}`A` along the frame map $`f` of {lean}`s`:
 
-`f^* A = dπ ∘ ω`.
+$`f^* A = d\pi \circ \omega`.
 
-So `ω` and `A` are related by `f` in the sense of
-`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`. -/
+So $`\omega` and {lean}`A` are related by $`f` in the sense of
+{name}`TauCeti.AssociatedBundle.covariantDerivative_equivOfEquivariant`. -/
 theorem mpullback_fiberwiseMap_frameFiber_eq_mapCoeff_connectionForm :
     SmoothForm.mpullback _ hs A =
       SmoothForm.mapCoeff (F := realSpinLieModel n × EuclideanSpace ℝ (Fin 1))
@@ -188,14 +201,16 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimension
   [DistribMulAction EuclideanOrthogonal(n) W] [SMulCommClass EuclideanOrthogonal(n) ℝ W]
   [ContinuousSMul EuclideanOrthogonal(n) W] [ContMDiffSMul IO(n) 𝓘(ℝ, W) 1 EuclideanOrthogonal(n) W]
 
-/-- **The `Spinᶜ` connection induces the frame connection.** Let `W` be a representation of `O(n)`
-on which `Spinᶜ(n)` acts through its rotation part `π`. The frame map `f` of `s` identifies
-`P ×_{Spinᶜ(n)} W` with `Fr(E) ×_{O(n)} W`, `[p, w] ↦ [f p, w]`
-(`TauCeti.AssociatedBundle.equivOfEquivariant`). For connection forms `A` on `Fr(E)` and `A'` on
-the determinant circle bundle, with `Spinᶜ` connection form `ω`, and a section `σ` of
-`P ×_{Spinᶜ(n)} W` differentiable at `x`,
+/-- *The $`\operatorname{Spin}^c` connection induces the frame connection.* Let {lean}`W` be a
+representation of $`O(n)` on which $`\operatorname{Spin}^c(n)` acts through its rotation part
+$`\pi`. The frame map $`f` of {lean}`s` identifies $`P \times_{\operatorname{Spin}^c(n)} W` with
+$`\operatorname{Fr}(E) \times_{O(n)} W`, $`[p, w] \mapsto [f p, w]`
+({name}`TauCeti.AssociatedBundle.equivOfEquivariant`). For connection forms {lean}`A` on
+$`\operatorname{Fr}(E)` and {lean}`A'` on the determinant circle bundle, with
+$`\operatorname{Spin}^c` connection form $`\omega`, and a section {lean}`σ` of
+$`P \times_{\operatorname{Spin}^c(n)} W` differentiable at {lean}`x`,
 
-`∇^A_X (f_* σ) = f_* (∇^ω_X σ)`. -/
+$`\nabla^A_X (f_* \sigma) = f_* (\nabla^\omega_X \sigma)`. -/
 theorem covariantDerivative_equivOfEquivariant_connectionForm
     (hW : ∀ (g : spinCGroup (realCliffordForm n 0) hQ) (w : W), g • w = rot(n) g • w)
     (hA : IsConnectionForm A) (hA' : IsConnectionForm A')
@@ -246,9 +261,10 @@ omit [IsManifold IB ∞ B] [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactS
     (QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)))
     (EuclideanSpace ℝ (Fin n))] in
 include hs in
-/-- **The vectors as a smooth bundle map.** The identification `Ψ_y : E y ≃ P ×_{Spinᶜ(n)} ℝⁿ`,
-through `Fr(E) ×_{O(n)} ℝⁿ` and the frame map, is smooth as a map of total spaces
-`v ↦ Ψ_{π v} v`. -/
+/-- *The vectors as a smooth bundle map.* The identification
+$`\Psi_y : E(y) \simeq P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n`, through
+$`\operatorname{Fr}(E) \times_{O(n)} \mathbb{R}^n` and the frame map, is smooth as a map of total
+spaces $`v \mapsto \Psi_{\pi v} v`. -/
 theorem contMDiff_totalSpace_equivOfEquivariant_symm :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞
       (fun v : TotalSpace F E ↦ TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) v.proj
@@ -288,9 +304,10 @@ omit [IsManifold IB ∞ B] [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactS
     (QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0)))
     (EuclideanSpace ℝ (Fin n))] in
 include hs in
-/-- A section `Y` of `E` differentiable at `x` gives the section `Ψ Y` of `P ×_{Spinᶜ(n)} ℝⁿ`
-differentiable at `x`, where `Ψ` identifies `E` with `Fr(E) ×_{O(n)} ℝⁿ` and then with
-`P ×_{Spinᶜ(n)} ℝⁿ` through the frame map. -/
+/-- A section {lean}`Y` of {lean}`E` differentiable at {lean}`x` gives the section $`\Psi Y` of
+$`P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n` differentiable at {lean}`x`, where $`\Psi`
+identifies {lean}`E` with $`\operatorname{Fr}(E) \times_{O(n)} \mathbb{R}^n` and then with
+$`P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n` through the frame map. -/
 private theorem mdifferentiableAt_equivOfEquivariant_symm {Y : ∀ y, E y} {x : B}
     (hY : MDiffAt (T% Y) x) :
     MDifferentiableAt IB (IB.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
@@ -301,14 +318,18 @@ private theorem mdifferentiableAt_equivOfEquivariant_symm {Y : ∀ y, E y} {x : 
 
 variable (cov : CovariantDerivative IB F E) [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
-/-- **The `Spinᶜ` connection induces the metric connection on vectors.** Let `∇` be a metric
-connection on `E` with connection form `A` on `Fr(E)`, such as the Levi-Civita connection of a
-Riemannian manifold with `E = TB`, and let `ω` be the `Spinᶜ` connection form of `A` and of a
-connection form `A'` on the determinant circle bundle. Let `Ψ_y : E y ≃ P ×_{Spinᶜ(n)} ℝⁿ`
-identify `E` with `Fr(E) ×_{O(n)} ℝⁿ`, `φ v ↤ [φ, v]`, and then with `P ×_{Spinᶜ(n)} ℝⁿ` through the
-frame map. For a section `Y` of `E` differentiable at `x`,
+/-- *The $`\operatorname{Spin}^c` connection induces the metric connection on vectors.* Let
+$`\nabla` be a metric connection on {lean}`E` with connection form $`A` on $`\operatorname{Fr}(E)`,
+such as the Levi-Civita connection of a Riemannian manifold with $`E = TB`, and let $`\omega` be the
+$`\operatorname{Spin}^c` connection form of $`A` and of a connection form {lean}`A'` on the
+determinant circle bundle. Let
+$`\Psi_y : E(y) \simeq P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n` identify {lean}`E` with
+$`\operatorname{Fr}(E) \times_{O(n)} \mathbb{R}^n`,
+$`\varphi(v) \leftarrow\!\shortmid [\varphi, v]`, and then with
+$`P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n` through the frame map. For a section {lean}`Y`
+of {lean}`E` differentiable at {lean}`x`,
 
-`∇^ω_X (Ψ Y) = Ψ (∇_X Y)`. -/
+$`\nabla^\omega_X (\Psi Y) = \Psi (\nabla_X Y)`. -/
 theorem covariantDerivative_connectionForm_orthonormalFrameConnectionForm
     (hcov : cov.IsMetricCompatible) (hA' : IsConnectionForm A') {Y : ∀ y, E y} {x : B}
     (hY : MDiffAt (T% Y) x) (X : TangentSpace IB x) :
@@ -347,17 +368,19 @@ variable {S₁ S₂ : Type*}
   [ContMDiffSMul IC(n) 𝓘(ℝ, S₂) 1 (spinCGroup (realCliffordForm n 0)
     (QuadraticMap.Nondegenerate.ne_zero (nondegenerate_realCliffordForm n 0))) S₂]
 
-/-- **The `Spinᶜ` connection is compatible with Clifford multiplication.** Let
-`β : ℝⁿ × S₁ → S₂` be a continuous bilinear map, equivariant for `Spinᶜ(n)`, such as Clifford
-multiplication of vectors on spinors, and let `c(Y) ψ = β(Ψ Y, ψ)` be the multiplication it
-induces from sections `Y` of `E` and `ψ` of `P ×_{Spinᶜ(n)} S₁` to sections of
-`P ×_{Spinᶜ(n)} S₂`, where `Ψ` identifies `E` with `P ×_{Spinᶜ(n)} ℝⁿ`. For a metric connection
-`∇` on `E` with connection form `A`, such as the Levi-Civita connection, and the `Spinᶜ` connection
-form `ω` of `A` and `A'`, the Leibniz rule
+/-- *The $`\operatorname{Spin}^c` connection is compatible with Clifford multiplication.* Let
+$`\beta : \mathbb{R}^n \times S_1 \to S_2` be a continuous bilinear map, equivariant for
+$`\operatorname{Spin}^c(n)`, such as Clifford multiplication of vectors on spinors, and let
+$`c(Y) \psi = \beta(\Psi Y, \psi)` be the multiplication it induces from sections {lean}`Y` of
+{lean}`E` and {lean}`ψ` of $`P \times_{\operatorname{Spin}^c(n)} S_1` to sections of
+$`P \times_{\operatorname{Spin}^c(n)} S_2`, where $`\Psi` identifies {lean}`E` with
+$`P \times_{\operatorname{Spin}^c(n)} \mathbb{R}^n`. For a metric connection $`\nabla` on {lean}`E`
+with connection form $`A`, such as the Levi-Civita connection, and the $`\operatorname{Spin}^c`
+connection form $`\omega` of $`A` and {lean}`A'`, the Leibniz rule
 
-`∇^ω_X (c(Y) ψ) = c(∇_X Y) ψ + c(Y) ∇^ω_X ψ`
+$`\nabla^\omega_X (c(Y) \psi) = c(\nabla_X Y) \psi + c(Y) \nabla^\omega_X \psi`
 
-holds for sections `Y` and `ψ` differentiable at `x`. -/
+holds for sections {lean}`Y` and {lean}`ψ` differentiable at {lean}`x`. -/
 theorem covariantDerivative_bilinearMap_connectionForm (hcov : cov.IsMetricCompatible)
     (hA' : IsConnectionForm A') (β : EuclideanSpace ℝ (Fin n) →L[ℝ] S₁ →L[ℝ] S₂)
     (hβ : ∀ (g : spinCGroup (realCliffordForm n 0) hQ) v w, β (g • v) (g • w) = g • β v w)

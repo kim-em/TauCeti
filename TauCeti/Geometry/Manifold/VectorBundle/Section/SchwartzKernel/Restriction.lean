@@ -6,44 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.ProperSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting operators and their Schwartz kernels to open sets
 
-Let `A : Γ_c(W) → Γ_c(V)` be a continuous linear map between the bundle tests of vector bundles
-`W → N` and `V → M`, and `K_A` its Schwartz kernel (`ContinuousLinearMap.sectionSchwartzKernel`), a
-functional on the bundle tests over `M × N`. For open sets `O₁ ⊆ M` and `O₂ ⊆ N`, the restriction
-of `A` to `O₂ → O₁` is the map sending a test `t` supported in `O₂` to the restriction of `A t` to
-`O₁`, and the restriction of `K_A` to `O₁ × O₂` is its action on the tests supported in `O₁ × O₂`.
-This file proves that each determines the other (Hörmander I, §5.2):
+Let $`A : \Gamma_c(W) \to \Gamma_c(V)` be a continuous linear map between the bundle tests of vector
+bundles $`W \to N` and $`V \to M`, and $`K_A` its Schwartz kernel
+({name}`ContinuousLinearMap.sectionSchwartzKernel`), a functional on the bundle tests over
+$`M \times N`. For open sets $`O_1 \subseteq M` and $`O_2 \subseteq N`, the restriction of $`A` to
+$`O_2 \to O_1` is the map sending a test $`t` supported in $`O_2` to the restriction of $`A(t)` to
+$`O_1`, and the restriction of $`K_A` to $`O_1 \times O_2` is its action on the tests supported in
+$`O_1 \times O_2`. This file proves that each determines the other (Hörmander I, §5.2):
 
-* `ContinuousLinearMap.disjoint_prod_dsupport_sectionSchwartzKernel_iff`: the kernel vanishes on
-  `O₁ × O₂` exactly when `A t` vanishes on `O₁` for every test `t` supported in `O₂`;
-* `ContinuousLinearMap.forall_sectionSchwartzKernel_eq_iff`: the kernels of two operators `A` and
-  `B` agree on the tests supported in `O₁ × O₂` exactly when `A t` and `B t` agree on `O₁` for every
-  test `t` supported in `O₂`.
+* {forward}`ContinuousLinearMap.disjoint_prod_dsupport_sectionSchwartzKernel_iff`: the kernel
+  vanishes on $`O_1 \times O_2` exactly when $`A(t)` vanishes on $`O_1` for every test $`t`
+  supported in $`O_2`;
+* {forward}`ContinuousLinearMap.forall_sectionSchwartzKernel_eq_iff`: the kernels of two operators
+  $`A` and $`B` agree on the tests supported in $`O_1 \times O_2` exactly when $`A(t)` and $`B(t)`
+  agree on $`O_1` for every test $`t` supported in $`O_2`.
 
-Consequently the support of the kernel is described by the operator: a pair `(x, y)` lies outside
-the support of `K_A` exactly when there are neighbourhoods `O₁` of `x` and `O₂` of `y` such that
-`A t` vanishes on `O₁` for every test `t` supported in `O₂`
-(`ContinuousLinearMap.notMem_dsupport_sectionSchwartzKernel_iff`).
+Consequently the support of the kernel is described by the operator: a pair $`(x, y)` lies outside
+the support of $`K_A` exactly when there are neighbourhoods $`O_1` of $`x` and $`O_2` of $`y` such
+that $`A(t)` vanishes on $`O_1` for every test $`t` supported in $`O_2`
+({forward}`ContinuousLinearMap.notMem_dsupport_sectionSchwartzKernel_iff`).
 
 ## The argument
 
 From the operator to the kernel this is
-`ContinuousLinearMap.disjoint_prod_dsupport_sectionSchwartzKernel`. Conversely, the support of
-`A t` lies in the set of points `x` with `(x, y)` in the support of `K_A` for some `y` in the
-support of `t`
-(`ContinuousLinearMap.tsupport_apply_subset_image_fst_dsupport_sectionSchwartzKernel`), so if
-the kernel vanishes on `O₁ × O₂` and `t` is supported in `O₂`, the support of `A t` misses `O₁`.
-This direction uses a model with an inner product, as `ℝⁿ` has. The comparison of two operators
-is the vanishing statement for `A - B`, whose kernel is `K_A - K_B`
-(`ContinuousLinearMap.sectionSchwartzKernel_sub`).
+{name}`ContinuousLinearMap.disjoint_prod_dsupport_sectionSchwartzKernel`. Conversely, the support of
+$`A(t)` lies in the set of points $`x` with $`(x, y)` in the support of $`K_A` for some $`y` in the
+support of $`t`
+({name}`ContinuousLinearMap.tsupport_apply_subset_image_fst_dsupport_sectionSchwartzKernel`), so if
+the kernel vanishes on $`O_1 \times O_2` and $`t` is supported in $`O_2`, the support of $`A(t)`
+misses $`O_1`. This direction uses a model with an inner product, as $`\mathbb{R}^n` has. The
+comparison of two operators is the vanishing statement for $`A - B`, whose kernel is $`K_A - K_B`
+({name}`ContinuousLinearMap.sectionSchwartzKernel_sub`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, §5.2 (the restriction of a kernel to an open set and the support of `K u`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
+  Springer, 1990, §5.2 (the restriction of a kernel to an open set and the support of $`K(u)`).
 -/
 
 public section
@@ -76,8 +81,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [ContMDiffVectorBundle ∞ F' W J]
   (A B : BundleTest J F' W →L[ℝ] BundleTest I F V)
 
-/-- **The operator vanishes where the kernel does.** If the support of the Schwartz kernel of `A`
-misses `O₁ × O₂`, then `A t` vanishes on `O₁` for every test `t` supported in `O₂`. -/
+/-- *The operator vanishes where the kernel does.* If the support of the Schwartz kernel of
+{lean}`A` misses $`O_1 \times O_2`, then {lean}`A t` vanishes on {lean}`O₁` for every test {lean}`t`
+supported in {lean}`O₂`. -/
 theorem apply_eq_zero_of_disjoint_prod_dsupport_sectionSchwartzKernel {O₁ : Set M} {O₂ : Set N}
     (hA : Disjoint (O₁ ×ˢ O₂) (dsupport A.sectionSchwartzKernel))
     {t : BundleTest J F' W} (ht : closure {y | t y ≠ 0} ⊆ O₂) {x : M} (hx : x ∈ O₁) :
@@ -88,9 +94,10 @@ theorem apply_eq_zero_of_disjoint_prod_dsupport_sectionSchwartzKernel {O₁ : Se
   -- The point `(x, y)` lies in `O₁ × O₂` and in the support of the kernel.
   exact disjoint_left.1 hA ⟨hpx ▸ hx, ht hpt⟩ hpK
 
-/-- **The kernel vanishes on `O₁ × O₂` exactly when the restriction of the operator does.** For
-open sets `O₁ ⊆ M` and `O₂ ⊆ N`, the support of the Schwartz kernel of `A` misses `O₁ × O₂` exactly
-when `A t` vanishes on `O₁` for every test `t` supported in `O₂`. -/
+/-- *The kernel vanishes on $`O_1 \times O_2` exactly when the restriction of the operator does.*
+For open sets $`O_1 \subseteq M` and $`O_2 \subseteq N`, the support of the Schwartz kernel of
+{lean}`A` misses $`O_1 \times O_2` exactly when $`A(t)` vanishes on {lean}`O₁` for every test $`t`
+supported in {lean}`O₂`. -/
 theorem disjoint_prod_dsupport_sectionSchwartzKernel_iff {O₁ : Set M} {O₂ : Set N}
     (hO₁ : IsOpen O₁) (hO₂ : IsOpen O₂) :
     Disjoint (O₁ ×ˢ O₂) (dsupport A.sectionSchwartzKernel) ↔
@@ -98,9 +105,9 @@ theorem disjoint_prod_dsupport_sectionSchwartzKernel_iff {O₁ : Set M} {O₂ : 
   ⟨fun hA _ ht _ hx ↦ A.apply_eq_zero_of_disjoint_prod_dsupport_sectionSchwartzKernel hA ht hx,
     A.disjoint_prod_dsupport_sectionSchwartzKernel hO₁ hO₂⟩
 
-/-- **The support of the kernel.** A pair `(x, y)` lies outside the support of the Schwartz kernel
-of `A` exactly when there are neighbourhoods `O₁` of `x` and `O₂` of `y` such that `A t` vanishes
-on `O₁` for every test `t` supported in `O₂`. -/
+/-- *The support of the kernel.* A pair $`(x, y)` lies outside the support of the Schwartz kernel of
+{lean}`A` exactly when there are neighbourhoods $`O_1` of {lean}`x` and $`O_2` of {lean}`y` such
+that $`A(t)` vanishes on $`O_1` for every test $`t` supported in $`O_2`. -/
 theorem notMem_dsupport_sectionSchwartzKernel_iff {x : M} {y : N} :
     (x, y) ∉ dsupport A.sectionSchwartzKernel ↔ ∃ O₁ ∈ 𝓝 x, ∃ O₂ ∈ 𝓝 y,
       ∀ t : BundleTest J F' W, closure {y | t y ≠ 0} ⊆ O₂ → ∀ z ∈ O₁, A t z = 0 := by
@@ -116,10 +123,10 @@ theorem notMem_dsupport_sectionSchwartzKernel_iff {x : M} {y : N} :
       isOpen_interior fun t ht z hz ↦ hA t (ht.trans interior_subset) z (interior_subset hz))
       ⟨mem_interior_iff_mem_nhds.2 hO₁, mem_interior_iff_mem_nhds.2 hO₂⟩
 
-/-- **The restriction of the kernel to `O₁ × O₂` is determined by the restriction of the
-operator, and conversely.** For open sets `O₁ ⊆ M` and `O₂ ⊆ N`, the Schwartz kernels of `A` and
-`B` agree on the tests supported in `O₁ × O₂` exactly when `A t` and `B t` agree on `O₁` for every
-test `t` supported in `O₂`. -/
+/-- *The restriction of the kernel to $`O_1 \times O_2` is determined by the restriction of the
+operator, and conversely.* For open sets $`O_1 \subseteq M` and $`O_2 \subseteq N`, the Schwartz
+kernels of {lean}`A` and {lean}`B` agree on the tests supported in $`O_1 \times O_2` exactly when
+$`A(t)` and $`B(t)` agree on {lean}`O₁` for every test $`t` supported in {lean}`O₂`. -/
 theorem forall_sectionSchwartzKernel_eq_iff {O₁ : Set M} {O₂ : Set N} (hO₁ : IsOpen O₁)
     (hO₂ : IsOpen O₂) :
     (∀ Φ : BundleTest (I.prod J) (ProjectiveTensor ℝ (F →L[ℝ] ℝ) F')

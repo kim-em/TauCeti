@@ -7,68 +7,75 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CovariantDerivative
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.FirstOrder.HigherOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant derivatives on higher-order Sobolev sections and the connection norm
 
-Let `M` be a smooth manifold without boundary modelled on a finite-dimensional real inner product
-space `E`, and `V → M` a smooth real vector bundle with finite-dimensional model fibre `F` and a
-finite bundle atlas `A` (so `M` is compact). A smooth covariant derivative `∇` on `V` extends to a
-bounded operator
+Let $`M` be a smooth manifold without boundary modelled on a finite-dimensional real inner product
+space $`E`, and $`V \to M` a smooth real vector bundle with finite-dimensional model fibre $`F` and
+a finite bundle atlas $`A` (so $`M` is compact). A smooth covariant derivative $`\nabla` on $`V`
+extends to a bounded operator
 
-`∇ : W^{k+1,p}(V) → W^{k,p}(T*M ⊗ V)`
+$`\nabla : W^{k+1,p}(V) \to W^{k,p}(T\cdot M \otimes V)`
 
-for every natural number `k` and every `1 ≤ p ≤ ∞` (`IsCovariantDerivativeOn.sobolevSuccL`). In
-chart `i` it sends a Sobolev section with chart data `uᵢ` to `Duᵢ + Zᵢ uᵢ`, for the weak derivative
-`Duᵢ` of `uᵢ` and the connection form `Zᵢ` of `∇` in the frame of chart `i`
-(`IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ae`). It is the realization
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL` with the identity as leading part, and at
-`k = 0` it is the realization `IsCovariantDerivativeOn.sobolevL` from `W^{1,p}`
-(`IsCovariantDerivativeOn.sobolevSuccL_zero`).
+for every natural number $`k` and every $`1 \le p \le \infty`
+({forward}`IsCovariantDerivativeOn.sobolevSuccL`). In chart $`i` it sends a Sobolev section with
+chart data $`u_i` to $`Du_i + Z_i u_i`, for the weak derivative $`Du_i` of $`u_i` and the connection
+form $`Z_i` of $`\nabla` in the frame of chart $`i`
+({forward}`IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ae`). It is the realization
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL` with the identity as leading part, and at
+$`k = 0` it is the realization {name}`IsCovariantDerivativeOn.sobolevL` from $`W^{1,p}`
+({forward}`IsCovariantDerivativeOn.sobolevSuccL_zero`).
 
-**The connection norm.** Measuring the highest derivatives of a section through `∇` gives a norm
-equivalent to the finite-chart norm of `W^{k+1,p}(V)`: there is `C` with
+*The connection norm.* Measuring the highest derivatives of a section through $`\nabla` gives a norm
+equivalent to the finite-chart norm of $`W^{k+1,p}(V)`: there is $`C` with
 
-`‖u‖_{W^{k+1,p}} ≤ C (‖u‖_{W^{k,p}} + ‖∇u‖_{W^{k,p}})`
+$`\|u\|_{W^{k+1,p}} \le C (\|u\|_{W^{k,p}} + \|\nabla u\|_{W^{k,p}})`
 
-for every `u ∈ W^{k+1,p}(V)`
-(`IsCovariantDerivativeOn.exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL`), and
-conversely `‖u‖_{W^{k,p}} + ‖∇u‖_{W^{k,p}} ≤ C' ‖u‖_{W^{k+1,p}}`
-(`IsCovariantDerivativeOn.exists_norm_lowerOrderL_add_norm_sobolevSuccL_le`). Here `‖u‖_{W^{k,p}}`
-is the norm of `u` with its highest weak derivative forgotten and `‖∇u‖_{W^{k,p}}` that of `∇u` in
-`W^{k,p}(T*M ⊗ V)`, both measured in the charts of `A`; at `k = 0` they are the `Lᵖ` norms of `u`
-and of `∇u`. Indeed, in chart `i` the components of the weak derivative of `uᵢ` are those of
-`(∇u)ᵢ - Zᵢ uᵢ`, multiplication by the smooth connection form `Zᵢ` only sees the order-`k` norm of
-`uᵢ`, and the order-`k + 1` norm of a chart component is controlled by its order-`k` norm and the
-order-`k` norms of its derivative components
-(`TauCeti.SectionChartData.exists_norm_le_norm_lowerOrder_add_sum_norm_chartDerivDataL`).
+for every $`u \in W^{k+1,p}(V)`
+({forward}`IsCovariantDerivativeOn.exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL`), and
+conversely $`\|u\|_{W^{k,p}} + \|\nabla u\|_{W^{k,p}} \le C' \|u\|_{W^{k+1,p}}`
+({forward}`IsCovariantDerivativeOn.exists_norm_lowerOrderL_add_norm_sobolevSuccL_le`). Here
+$`\|u\|_{W^{k,p}}` is the norm of $`u` with its highest weak derivative forgotten and
+$`\|\nabla u\|_{W^{k,p}}` that of $`\nabla u` in $`W^{k,p}(T\cdot M \otimes V)`, both measured in
+the charts of $`A`; at $`k = 0` they are the $`L^p` norms of $`u` and of $`\nabla u`. Indeed, in
+chart $`i` the components of the weak derivative of $`u_i` are those of $`(\nabla u)_i - Z_i u_i`,
+multiplication by the smooth connection form $`Z_i` only sees the order-$`k` norm of $`u_i`, and the
+order-$`k + 1` norm of a chart component is controlled by its order-$`k` norm and the order-$`k`
+norms of its derivative components
+({name}`TauCeti.SectionChartData.exists_norm_le_norm_lowerOrder_add_sum_norm_chartDerivDataL`).
 
 ## Main definitions
 
-* `IsCovariantDerivativeOn.sobolevSuccL`: the bounded realization of a smooth covariant derivative
-  from `W^{k+1,p}` sections to `W^{k,p}` one-forms.
+* {forward}`IsCovariantDerivativeOn.sobolevSuccL`: the bounded realization of a smooth covariant
+  derivative from $`W^{k+1,p}` sections to $`W^{k,p}` one-forms.
 
 ## Main results
 
-* `IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ae`: in chart `i` the realization is
-  `Duᵢ + Zᵢ uᵢ`, for any weak derivative `Duᵢ` of the chart data `uᵢ`.
-* `IsCovariantDerivativeOn.restrictL_sobolevSuccL_apply`: its order-`k` components in chart `i` are
-  those of the weak derivative of `uᵢ` plus those of `Zᵢ uᵢ`.
-* `IsCovariantDerivativeOn.sobolevSuccL_zero`: at `k = 0` it is `IsCovariantDerivativeOn.sobolevL`.
-* `IsCovariantDerivativeOn.lowerOrdersL_sobolevSuccL_add`,
-  `IsCovariantDerivativeOn.lowerOrderL_sobolevSuccL`: the realizations at different orders commute
-  with forgetting weak derivatives.
-* `IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ofContMDiffSection_ae`,
-  `IsCovariantDerivativeOn.coe_sobolevSuccL_ofContMDiffSection`: on `C^{k+1}` sections the
-  realization is `∇`.
-* `IsCovariantDerivativeOn.exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL`,
-  `IsCovariantDerivativeOn.exists_norm_lowerOrderL_add_norm_sobolevSuccL_le`: the finite-chart norm
-  of `W^{k+1,p}(V)` and the connection norm `‖u‖_{W^{k,p}} + ‖∇u‖_{W^{k,p}}` are equivalent.
+* {forward}`IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ae`: in chart $`i` the realization is
+  $`Du_i + Z_i u_i`, for any weak derivative $`Du_i` of the chart data $`u_i`.
+* {forward}`IsCovariantDerivativeOn.restrictL_sobolevSuccL_apply`: its order-$`k` components in
+  chart $`i` are those of the weak derivative of $`u_i` plus those of $`Z_i u_i`.
+* {forward}`IsCovariantDerivativeOn.sobolevSuccL_zero`: at $`k = 0` it is
+  {name}`IsCovariantDerivativeOn.sobolevL`.
+* {forward}`IsCovariantDerivativeOn.lowerOrdersL_sobolevSuccL_add`,
+  {forward}`IsCovariantDerivativeOn.lowerOrderL_sobolevSuccL`: the realizations at different orders
+  commute with forgetting weak derivatives.
+* {forward}`IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ofContMDiffSection_ae`,
+  {forward}`IsCovariantDerivativeOn.coe_sobolevSuccL_ofContMDiffSection`: on $`C^{k+1}` sections the
+  realization is $`\nabla`.
+* {forward}`IsCovariantDerivativeOn.exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL`,
+  {forward}`IsCovariantDerivativeOn.exists_norm_lowerOrderL_add_norm_sobolevSuccL_le`: the
+  finite-chart norm of $`W^{k+1,p}(V)` and the connection norm
+  $`\|u\|_{W^{k,p}} + \|\nabla u\|_{W^{k,p}}` are equivalent.
 
 ## References
 
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
-  Notes **5**, AMS, 1999, Chapter 2 (Sobolev spaces of a compact manifold defined by covariant
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
+  Notes *5*, AMS, 1999, Chapter 2 (Sobolev spaces of a compact manifold defined by covariant
   derivatives, and their description in charts).
 -/
 
@@ -99,19 +106,19 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 /-! ### The realization -/
 
 include hcov hs in
-/-- **The realization of a smooth covariant derivative at order `k + 1`** `∇` as a bounded
-operator `W^{k+1,p}(V) → W^{k,p}(T*M ⊗ V)`, for `1 ≤ p ≤ ∞`: the realization
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL` with leading part the identity. In chart `i` it
-sends a Sobolev section with chart data `uᵢ` to `Duᵢ + Zᵢ uᵢ`, for the weak derivative `Duᵢ` of
-`uᵢ` and the connection form `Zᵢ` of `∇` in chart `i`
-(`IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ae`). -/
+/-- *The realization of a smooth covariant derivative at order $`k + 1`* $`\nabla` as a bounded
+operator $`W^{k+1,p}(V) \to W^{k,p}(T\cdot M \otimes V)`, for $`1 \le p \le \infty`: the realization
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL` with leading part the identity. In chart
+$`i` it sends a Sobolev section with chart data $`u_i` to $`Du_i + Z_i u_i`, for the weak derivative
+$`Du_i` of $`u_i` and the connection form $`Z_i` of $`\nabla` in chart $`i`
+({forward}`IsCovariantDerivativeOn.chartValueL_sobolevSuccL_ae`). -/
 def sobolevSuccL : SobolevSection A μ p (k + 1) →L[ℝ] SobolevSection A.tangentHom μ p k :=
   A.firstOrderSobolevSuccL μ p (ContinuousLinearMap.id ℝ (E →L[ℝ] F))
     (fun _ ↦ (hcov.mono (subset_univ _)).contDiffOn_chartZeroOrder hs) (fun _ _ _ _ _ ↦ rfl)
     (fun _ _ _ hy v ↦ (hcov.mono (subset_univ _)).fderiv_coordChangeL_add_chartZeroOrder hy v) k
 
-/-- The realization of `∇` at order `k + 1` is the realization
-`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL` with the identity as leading part. -/
+/-- The realization of $`\nabla` at order $`k + 1` is the realization
+{name}`TauCeti.FiniteBundleAtlas.firstOrderSobolevSuccL` with the identity as leading part. -/
 theorem sobolevSuccL_eq_firstOrderSobolevSuccL :
     hcov.sobolevSuccL hs A μ p k =
       A.firstOrderSobolevSuccL μ p (ContinuousLinearMap.id ℝ (E →L[ℝ] F))
@@ -120,10 +127,10 @@ theorem sobolevSuccL_eq_firstOrderSobolevSuccL :
         k :=
   (rfl)
 
-/-- **The chart formula of the realization.** In chart `i`, the realization of a Sobolev section
-of order `k + 1` with chart data `uᵢ` is `Duᵢ + Zᵢ uᵢ` almost everywhere on the image of the
-chart, where `Duᵢ` is any weak derivative of `uᵢ` and `Zᵢ` is the connection form of `∇` in
-chart `i`. -/
+/-- *The chart formula of the realization.* In chart {lean}`i`, the realization of a Sobolev section
+of order $`k + 1` with chart data $`u_i` is $`Du_i + Z_i u_i` almost everywhere on the image of the
+chart, where $`Du_i` is any weak derivative of $`u_i` and $`Z_i` is the connection form of $`\nabla`
+in chart {lean}`i`. -/
 theorem chartValueL_sobolevSuccL_ae (w : SobolevSection A μ p (k + 1)) {i : Fin A.n}
     {Du : E → E →L[ℝ] F}
     (hDu : HasWeakFDerivOn μ (A.image i) (A.sectionChartData.chartValueL μ p (k + 1) i w) Du) :
@@ -134,10 +141,11 @@ theorem chartValueL_sobolevSuccL_ae (w : SobolevSection A μ p (k + 1)) {i : Fin
   rw [sobolevSuccL_eq_firstOrderSobolevSuccL]
   exact A.chartValueL_firstOrderSobolevSuccL_ae μ p _ _ _ _ k w hDu
 
-/-- **The components of the realization.** In chart `i`, the order-`k` components of the
-realization of a Sobolev section `w` of order `k + 1`, read on the image of chart `i` of `A`, are
-the components `TauCeti.SectionChartData.chartDerivDataL` of the weak derivative of the chart data
-of `w`, plus those of the connection form applied to the chart data. -/
+/-- *The components of the realization.* In chart {lean}`i`, the order-{lean}`k` components of the
+realization of a Sobolev section {lean}`w` of order $`k + 1`, read on the image of chart {lean}`i`
+of {lean}`A`, are the components {name}`TauCeti.SectionChartData.chartDerivDataL` of the weak
+derivative of the chart data of {lean}`w`, plus those of the connection form applied to the chart
+data. -/
 theorem restrictL_sobolevSuccL_apply (w : SobolevSection A μ p (k + 1)) (i : Fin A.n)
     (c : Fin (finrank ℝ (E →L[ℝ] F))) :
     Wkp.restrictL (U := A.sectionChartData.image i) (sectionChartData_image_tangentHom A i).ge k
@@ -150,16 +158,16 @@ theorem restrictL_sobolevSuccL_apply (w : SobolevSection A μ p (k + 1)) (i : Fi
   -- the identity acts on the components by restriction, here to the same open set
   exact congrArg (· + _) (Wkp.restrictL_self k _)
 
-/-- **Agreement at order one.** The realization from `W^{1,p}` (the case `k = 0`) is
-`IsCovariantDerivativeOn.sobolevL`. -/
+/-- *Agreement at order one.* The realization from $`W^{1,p}` (the case $`k = 0`) is
+{name}`IsCovariantDerivativeOn.sobolevL`. -/
 @[simp]
 theorem sobolevSuccL_zero : hcov.sobolevSuccL hs A μ p 0 = hcov.sobolevL hs A μ p := by
   rw [sobolevSuccL_eq_firstOrderSobolevSuccL, sobolevL_eq_firstOrderSobolevL]
   exact A.firstOrderSobolevSuccL_zero μ p _ _ _ _
 
-/-- **Compatibility with the order.** Forgetting the highest weak derivative of the realization of
-a Sobolev section of order `k + 2` gives the realization of the section regarded as one of order
-`k + 1`. -/
+/-- *Compatibility with the order.* Forgetting the highest weak derivative of the realization of
+a Sobolev section of order $`k + 2` gives the realization of the section regarded as one of order
+$`k + 1`. -/
 @[simp]
 theorem lowerOrderL_sobolevSuccL (w : SobolevSection A μ p (k + 1 + 1)) :
     A.tangentHom.sectionChartData.lowerOrderL μ p k (hcov.sobolevSuccL hs A μ p (k + 1) w) =
@@ -167,9 +175,9 @@ theorem lowerOrderL_sobolevSuccL (w : SobolevSection A μ p (k + 1 + 1)) :
   simp only [sobolevSuccL_eq_firstOrderSobolevSuccL]
   exact A.lowerOrderL_firstOrderSobolevSuccL μ p _ _ _ _ k w
 
-/-- **Compatibility with the order.** Forgetting the `d` highest weak derivatives of the
-realization of a Sobolev section of order `k + d + 1` gives the realization of the section regarded
-as one of order `k + 1`. -/
+/-- *Compatibility with the order.* Forgetting the {lean}`d` highest weak derivatives of the
+realization of a Sobolev section of order $`k + d + 1` gives the realization of the section regarded
+as one of order $`k + 1`. -/
 theorem lowerOrdersL_sobolevSuccL_add (d : ℕ) (w : SobolevSection A μ p (k + d + 1)) :
     A.tangentHom.sectionChartData.lowerOrdersL μ p k d (hcov.sobolevSuccL hs A μ p (k + d) w) =
       hcov.sobolevSuccL hs A μ p k
@@ -177,8 +185,8 @@ theorem lowerOrdersL_sobolevSuccL_add (d : ℕ) (w : SobolevSection A μ p (k + 
   simp only [sobolevSuccL_eq_firstOrderSobolevSuccL]
   exact A.lowerOrdersL_firstOrderSobolevSuccL_add μ p _ _ _ _ k d w
 
-/-- **Agreement on smooth sections.** The realization of `∇` sends the Sobolev section of a
-`C^{k+1}` section `s` to the one-form whose chart data are the readings of `∇ s`. -/
+/-- *Agreement on smooth sections.* The realization of $`\nabla` sends the Sobolev section of a
+$`C^{k+1}` section {lean}`s` to the one-form whose chart data are the readings of $`\nabla s`. -/
 theorem chartValueL_sobolevSuccL_ofContMDiffSection_ae
     (s : Cₛ^((k + 1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, E); F, V⟯) (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p k i
@@ -190,9 +198,9 @@ theorem chartValueL_sobolevSuccL_ofContMDiffSection_ae
     (hcov.mono (subset_univ _)).coord_tangentHom_eq_fderiv_add_chartZeroOrder hz
       ((s.contMDiff _).mdifferentiableAt one_ne_zero)) s i
 
-/-- **The realization on smooth sections.** If `∇ s` is a `Cᵏ` one-form `η` for a `C^{k+1}`
-section `s`, then the realization of `∇` at order `k + 1` sends the Sobolev section of `s` to the
-Sobolev section of `η`. -/
+/-- *The realization on smooth sections.* If $`\nabla s` is a $`C^k` one-form {lean}`η` for a
+$`C^{k+1}` section {lean}`s`, then the realization of $`\nabla` at order $`k + 1` sends the Sobolev
+section of {lean}`s` to the Sobolev section of {lean}`η`. -/
 theorem coe_sobolevSuccL_ofContMDiffSection {s : Cₛ^((k + 1 : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, E); F, V⟯}
     {η : Cₛ^((k : ℕ) : WithTop ℕ∞)⟮𝓘(ℝ, E); E →L[ℝ] F,
       fun x : M ↦ TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x⟯}
@@ -206,9 +214,9 @@ theorem coe_sobolevSuccL_ofContMDiffSection {s : Cₛ^((k + 1 : ℕ) : WithTop �
 
 /-! ### The connection norm -/
 
-/-- In chart `i`, the components of the weak derivative of the chart data of a Sobolev section of
-order `k + 1` are controlled by the realization of `∇` and by the section with its highest weak
-derivative forgotten: they are the components of `(∇u)ᵢ - Zᵢ uᵢ`. -/
+/-- In chart {lean}`i`, the components of the weak derivative of the chart data of a Sobolev section
+of order $`k + 1` are controlled by the realization of $`\nabla` and by the section with its highest
+weak derivative forgotten: they are the components of $`(\nabla u)_i - Z_i u_i`. -/
 private theorem exists_norm_chartDerivDataL_le (i : Fin A.n) :
     ∃ C, 0 ≤ C ∧ ∀ (w : SobolevSection A μ p (k + 1)) (a : Fin (finrank ℝ (E →L[ℝ] F))),
       ‖A.sectionChartData.chartDerivDataL μ p k i w a‖ ≤
@@ -233,11 +241,12 @@ private theorem exists_norm_chartDerivDataL_le (i : Fin A.n) :
           exact mul_le_mul_of_nonneg_right (le_max_left C 0) (norm_nonneg _)
 
 include hcov hs in
-/-- **The finite-chart norm is bounded by the connection norm.** For a smooth covariant derivative
-`∇` on a vector bundle with a finite bundle atlas, there is `C` with
-`‖u‖_{W^{k+1,p}} ≤ C (‖u‖_{W^{k,p}} + ‖∇u‖_{W^{k,p}})` for every `u ∈ W^{k+1,p}(V)`, where
-`‖u‖_{W^{k,p}}` is the norm of `u` with its highest weak derivative forgotten and
-`‖∇u‖_{W^{k,p}}` that of its covariant derivative in `W^{k,p}(T*M ⊗ V)`. -/
+/-- *The finite-chart norm is bounded by the connection norm.* For a smooth covariant derivative
+$`\nabla` on a vector bundle with a finite bundle atlas, there is $`C` with
+$`\|u\|_{W^{k+1,p}} \le C (\|u\|_{W^{k,p}} + \|\nabla u\|_{W^{k,p}})` for every
+$`u \in W^{k+1,p}(V)`, where $`\|u\|_{W^{k,p}}` is the norm of $`u` with its highest weak derivative
+forgotten and $`\|\nabla u\|_{W^{k,p}}` that of its covariant derivative in
+$`W^{k,p}(T\cdot M \otimes V)`. -/
 theorem exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL :
     ∃ C, ∀ w : SobolevSection A μ p (k + 1),
       ‖w‖ ≤ C * (‖A.sectionChartData.lowerOrderL μ p k w‖ + ‖hcov.sobolevSuccL hs A μ p k w‖) := by
@@ -281,11 +290,12 @@ theorem exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL :
     _ = _ := by simp only [Finset.sum_mul]
 
 include hcov hs in
-/-- **The connection norm is bounded by the finite-chart norm.** For a smooth covariant derivative
-`∇` on a vector bundle with a finite bundle atlas, there is `C` with
-`‖u‖_{W^{k,p}} + ‖∇u‖_{W^{k,p}} ≤ C ‖u‖_{W^{k+1,p}}` for every `u ∈ W^{k+1,p}(V)`. Together with
-`IsCovariantDerivativeOn.exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL`, the
-finite-chart and connection norms of `W^{k+1,p}(V)` are equivalent. -/
+/-- *The connection norm is bounded by the finite-chart norm.* For a smooth covariant derivative
+$`\nabla` on a vector bundle with a finite bundle atlas, there is $`C` with
+$`\|u\|_{W^{k,p}} + \|\nabla u\|_{W^{k,p}} \le C \|u\|_{W^{k+1,p}}` for every $`u \in W^{k+1,p}(V)`.
+Together with
+{name}`IsCovariantDerivativeOn.exists_norm_le_mul_norm_lowerOrderL_add_norm_sobolevSuccL`, the
+finite-chart and connection norms of $`W^{k+1,p}(V)` are equivalent. -/
 theorem exists_norm_lowerOrderL_add_norm_sobolevSuccL_le :
     ∃ C, ∀ w : SobolevSection A μ p (k + 1),
       ‖A.sectionChartData.lowerOrderL μ p k w‖ + ‖hcov.sobolevSuccL hs A μ p k w‖ ≤ C * ‖w‖ :=

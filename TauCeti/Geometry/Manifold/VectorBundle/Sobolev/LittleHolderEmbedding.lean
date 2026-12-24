@@ -8,56 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Holder.Little.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HolderEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morrey's embedding into the little Hölder spaces of sections
 
-Let `M` be a compact smooth manifold without boundary, given by a finite bundle atlas `A` of a
-Hausdorff manifold modelled on a finite-dimensional real inner product space `E`, let `V → M` be a
-smooth real vector bundle with finite-dimensional model fibre `F`, and let `B` be another finite
-bundle atlas. When the continuous representative of every element of `W^{k,p}(V)` lies in the
-Hölder space `C^{m,α}(V)` of sections, Morrey's embedding is the bounded operator
-`T : W^{k,p}(V) → C^{m,α}(V)` of `TauCeti.SobolevSection.toHolderSectionL`. For instance this is
-the case for `W^{k+m,p}(V)` with the Morrey exponent `α = k - n/p` when `(k - 1) p < n < k p`
-(`TauCeti.SobolevSection.memHolderSection_toSection_of_mul_lt_of_lt_mul`).
+Let $`M` be a compact smooth manifold without boundary, given by a finite bundle atlas $`A` of a
+Hausdorff manifold modelled on a finite-dimensional real inner product space $`E`, let $`V \to M` be
+a smooth real vector bundle with finite-dimensional model fibre $`F`, and let $`B` be another finite
+bundle atlas. When the continuous representative of every element of $`W^{k,p}(V)` lies in the
+Hölder space $`C^{m,\alpha}(V)` of sections, Morrey's embedding is the bounded operator
+$`T : W^{k,p}(V) \to C^{m,\alpha}(V)` of {name}`TauCeti.SobolevSection.toHolderSectionL`. For
+instance this is the case for $`W^{k+m,p}(V)` with the Morrey exponent $`\alpha = k - n/p` when
+$`(k - 1) p < n < k p`
+({name}`TauCeti.SobolevSection.memHolderSection_toSection_of_mul_lt_of_lt_mul`).
 
-For a finite exponent `p`, this file shows that `T` takes its values in the little Hölder space
-`h^{m,α}(V)` (`TauCeti.HolderSection.littleHolder`), the closure of the smooth sections in
-`C^{m,α}(V)`, and that its range is dense there:
+For a finite exponent $`p`, this file shows that $`T` takes its values in the little Hölder space
+$`h^{m,\alpha}(V)` ({name}`TauCeti.HolderSection.littleHolder`), the closure of the smooth sections
+in $`C^{m,\alpha}(V)`, and that its range is dense there:
 
-* `T` maps `W^{k,p}(V)` into `h^{m,α}(V)`
-  (`TauCeti.SobolevSection.toHolderSectionL_mem_littleHolder`). Indeed `T` sends a smooth section
-  to itself, the smooth sections are dense in `W^{k,p}(V)` for `p < ∞`
-  (`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`), and `h^{m,α}(V)` is closed.
-* Every smooth element of `C^{m,α}(V)` is the image of a smooth Sobolev section, whatever `p`
-  (`TauCeti.SobolevSection.smoothSections_le_range_toHolderSectionL`), so the closure of the range
-  of `T` is exactly `h^{m,α}(V)`
-  (`TauCeti.SobolevSection.topologicalClosure_range_toHolderSectionL`).
-* Hence `T` restricts to a bounded operator `W^{k,p}(V) → h^{m,α}(V)`
-  (`TauCeti.SobolevSection.toLittleHolderSectionL`) with dense range
-  (`TauCeti.SobolevSection.denseRange_toLittleHolderSectionL`): the Banach space `h^{m,α}(V)` is
-  the completion of the image of `W^{k,p}(V)` in the `C^{m,α}` norm.
+* $`T` maps $`W^{k,p}(V)` into $`h^{m,\alpha}(V)`
+  ({forward}`TauCeti.SobolevSection.toHolderSectionL_mem_littleHolder`). Indeed $`T` sends a smooth
+  section to itself, the smooth sections are dense in $`W^{k,p}(V)` for $`p < \infty`
+  ({name}`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`), and $`h^{m,\alpha}(V)` is
+  closed.
+* Every smooth element of $`C^{m,\alpha}(V)` is the image of a smooth Sobolev section, whatever $`p`
+  ({forward}`TauCeti.SobolevSection.smoothSections_le_range_toHolderSectionL`), so the closure of
+  the range of $`T` is exactly $`h^{m,\alpha}(V)`
+  ({forward}`TauCeti.SobolevSection.topologicalClosure_range_toHolderSectionL`).
+* Hence $`T` restricts to a bounded operator $`W^{k,p}(V) \to h^{m,\alpha}(V)`
+  ({forward}`TauCeti.SobolevSection.toLittleHolderSectionL`) with dense range
+  ({forward}`TauCeti.SobolevSection.denseRange_toLittleHolderSectionL`): the Banach space
+  $`h^{m,\alpha}(V)` is the completion of the image of $`W^{k,p}(V)` in the $`C^{m,\alpha}` norm.
 
-For instance, in dimension `3`, `W^{2,2}(V)` maps continuously, with dense range, into
-`h^{0,1/2}(V)`.
+For instance, in dimension $`3`, $`W^{2,2}(V)` maps continuously, with dense range, into
+$`h^{0,1/2}(V)`.
 
 The exponent must be finite: the argument rests on the density of the smooth sections in
-`W^{k,p}(V)`, which fails for `p = ∞`.
+$`W^{k,p}(V)`, which fails for $`p = \infty`.
 
 ## Main declarations
 
-* `TauCeti.SobolevSection.toHolderSectionL_mem_littleHolder`: for `p < ∞` the operator
-  `W^{k,p}(V) → C^{m,α}(V)` takes values in `h^{m,α}(V)`.
-* `TauCeti.SobolevSection.topologicalClosure_range_toHolderSectionL`: for `p < ∞` the closure of
-  its range is `h^{m,α}(V)`.
-* `TauCeti.SobolevSection.toLittleHolderSectionL`: the bounded operator `W^{k,p}(V) → h^{m,α}(V)`,
-  and `TauCeti.SobolevSection.denseRange_toLittleHolderSectionL`: its range is dense.
+* {forward}`TauCeti.SobolevSection.toHolderSectionL_mem_littleHolder`: for $`p < \infty` the
+  operator $`W^{k,p}(V) \to C^{m,\alpha}(V)` takes values in $`h^{m,\alpha}(V)`.
+* {forward}`TauCeti.SobolevSection.topologicalClosure_range_toHolderSectionL`: for $`p < \infty` the
+  closure of its range is $`h^{m,\alpha}(V)`.
+* {forward}`TauCeti.SobolevSection.toLittleHolderSectionL`: the bounded operator
+  $`W^{k,p}(V) \to h^{m,\alpha}(V)`, and
+  {forward}`TauCeti.SobolevSection.denseRange_toLittleHolderSectionL`: its range is dense.
 
 ## References
 
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser
   (1995), Chapter 0, for little Hölder spaces as closures of smooth functions.
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13.
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13.
 -/
 
 public section
@@ -83,9 +89,9 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 namespace SobolevSection
 
-/-- **Smooth Hölder sections come from Sobolev sections.** Every smooth element of the Hölder space
-`C^{m,α}(V)` is the image under `TauCeti.SobolevSection.toHolderSectionL` of the Sobolev section of
-its underlying smooth section. -/
+/-- *Smooth Hölder sections come from Sobolev sections.* Every smooth element of the Hölder space
+$`C^{m,\alpha}(V)` is the image under {name}`TauCeti.SobolevSection.toHolderSectionL` of the Sobolev
+section of its underlying smooth section. -/
 theorem smoothSections_le_range_toHolderSectionL (h : HasContinuousRepresentatives A μ p k)
     (hs : ∀ w : SobolevSection A μ p k, B.MemHolderSection m α (toSection w)) :
     HolderSection.smoothSections B m α ≤ LinearMap.range (toHolderSectionL B h hs).toLinearMap := by
@@ -98,9 +104,10 @@ theorem smoothSections_le_range_toHolderSectionL (h : HasContinuousRepresentativ
 
 variable [T2Space M]
 
-/-- **Morrey's embedding takes values in the little Hölder space.** For `1 ≤ p < ∞`, if the
-continuous representative of every element of `W^{k,p}(V)` lies in `C^{m,α}(V)`, then it even lies
-in the little Hölder space `h^{m,α}(V)`, the closure of the smooth sections in `C^{m,α}(V)`. -/
+/-- *Morrey's embedding takes values in the little Hölder space.* For $`1 \le p < \infty`, if the
+continuous representative of every element of $`W^{k,p}(V)` lies in $`C^{m,\alpha}(V)`, then it even
+lies in the little Hölder space $`h^{m,\alpha}(V)`, the closure of the smooth sections in
+$`C^{m,\alpha}(V)`. -/
 theorem toHolderSectionL_mem_littleHolder (hp : p ≠ ⊤) (h : HasContinuousRepresentatives A μ p k)
     (hs : ∀ w : SobolevSection A μ p k, B.MemHolderSection m α (toSection w))
     (w : SobolevSection A μ p k) :
@@ -112,10 +119,10 @@ theorem toHolderSectionL_mem_littleHolder (hp : p ≠ ⊤) (h : HasContinuousRep
   rwa [HolderSection.mem_smoothSections_iff, toSection_toHolderSectionL,
     toSection_ofContMDiffSection]
 
-/-- **The closure of the range of Morrey's embedding is the little Hölder space.** For
-`1 ≤ p < ∞`, if the continuous representative of every element of `W^{k,p}(V)` lies in
-`C^{m,α}(V)`, then the closure in `C^{m,α}(V)` of the range of
-`TauCeti.SobolevSection.toHolderSectionL` is `h^{m,α}(V)`. -/
+/-- *The closure of the range of Morrey's embedding is the little Hölder space.* For
+$`1 \le p < \infty`, if the continuous representative of every element of $`W^{k,p}(V)` lies in
+$`C^{m,\alpha}(V)`, then the closure in $`C^{m,\alpha}(V)` of the range of
+{name}`TauCeti.SobolevSection.toHolderSectionL` is $`h^{m,\alpha}(V)`. -/
 theorem topologicalClosure_range_toHolderSectionL (hp : p ≠ ⊤)
     (h : HasContinuousRepresentatives A μ p k)
     (hs : ∀ w : SobolevSection A μ p k, B.MemHolderSection m α (toSection w)) :
@@ -128,18 +135,18 @@ theorem topologicalClosure_range_toHolderSectionL (hp : p ≠ ⊤)
   · rw [HolderSection.littleHolder_def]
     exact Submodule.topologicalClosure_mono (smoothSections_le_range_toHolderSectionL B h hs)
 
-/-- **Morrey's embedding into the little Hölder space.** For `1 ≤ p < ∞`, if the continuous
-representative of every element of `W^{k,p}(V)` lies in `C^{m,α}(V)`, then sending an element to
-its continuous representative is a bounded operator `W^{k,p}(V) → h^{m,α}(V)` into the little
-Hölder space. Its range is dense
-(`TauCeti.SobolevSection.denseRange_toLittleHolderSectionL`). -/
+/-- *Morrey's embedding into the little Hölder space.* For $`1 \le p < \infty`, if the continuous
+representative of every element of $`W^{k,p}(V)` lies in $`C^{m,\alpha}(V)`, then sending an element
+to its continuous representative is a bounded operator $`W^{k,p}(V) \to h^{m,\alpha}(V)` into the
+little Hölder space. Its range is dense
+({forward}`TauCeti.SobolevSection.denseRange_toLittleHolderSectionL`). -/
 def toLittleHolderSectionL (hp : p ≠ ⊤) (h : HasContinuousRepresentatives A μ p k)
     (hs : ∀ w : SobolevSection A μ p k, B.MemHolderSection m α (toSection w)) :
     SobolevSection A μ p k →L[ℝ] HolderSection.littleHolder B m α :=
   (toHolderSectionL B h hs).codRestrict _ (toHolderSectionL_mem_littleHolder B hp h hs)
 
-/-- The operator `TauCeti.SobolevSection.toLittleHolderSectionL` is
-`TauCeti.SobolevSection.toHolderSectionL` with values in the little Hölder space. -/
+/-- The operator {name}`TauCeti.SobolevSection.toLittleHolderSectionL` is
+{name}`TauCeti.SobolevSection.toHolderSectionL` with values in the little Hölder space. -/
 @[simp]
 theorem coe_toLittleHolderSectionL_apply (hp : p ≠ ⊤) (h : HasContinuousRepresentatives A μ p k)
     (hs : ∀ w : SobolevSection A μ p k, B.MemHolderSection m α (toSection w))
@@ -147,9 +154,9 @@ theorem coe_toLittleHolderSectionL_apply (hp : p ≠ ⊤) (h : HasContinuousRepr
     (toLittleHolderSectionL B hp h hs w : HolderSection B m α) = toHolderSectionL B h hs w :=
   (toHolderSectionL B h hs).coe_codRestrict_apply _ _ w
 
-/-- **Dense range.** For `1 ≤ p < ∞`, the operator `W^{k,p}(V) → h^{m,α}(V)` of
-`TauCeti.SobolevSection.toLittleHolderSectionL` has dense range: the little Hölder space is the
-completion of the image of `W^{k,p}(V)` in the `C^{m,α}` norm. -/
+/-- *Dense range.* For $`1 \le p < \infty`, the operator $`W^{k,p}(V) \to h^{m,\alpha}(V)` of
+{name}`TauCeti.SobolevSection.toLittleHolderSectionL` has dense range: the little Hölder space is
+the completion of the image of $`W^{k,p}(V)` in the $`C^{m,\alpha}` norm. -/
 theorem denseRange_toLittleHolderSectionL (hp : p ≠ ⊤) (h : HasContinuousRepresentatives A μ p k)
     (hs : ∀ w : SobolevSection A μ p k, B.MemHolderSection m α (toSection w)) :
     DenseRange (toLittleHolderSectionL B hp h hs) := by
@@ -163,7 +170,7 @@ theorem denseRange_toLittleHolderSectionL (hp : p ≠ ⊤) (h : HasContinuousRep
   rintro _ ⟨v, rfl⟩
   exact ⟨_, mem_range_self v, coe_toLittleHolderSectionL_apply B hp h hs v⟩
 
-/-- **Check.** In dimension `3`, `W^{2,2}(V)` maps continuously, with dense range, into the little
+/-- *Check.* In dimension `3`, `W^{2,2}(V)` maps continuously, with dense range, into the little
 Hölder space `h^{0,1/2}(V)` of sections, for every finite bundle atlas `B`: the Morrey exponent is
 `2 - 3/2 = 1/2`. -/
 example [Fact (1 ≤ (2 : ℝ≥0∞))] (hE : finrank ℝ E = 3) :

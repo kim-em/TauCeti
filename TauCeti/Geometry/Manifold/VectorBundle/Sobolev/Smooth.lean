@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion
 public import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff
 
+set_option doc.verso true
+
 /-!
 # Smooth sections as the intersection of the bundle Sobolev spaces
 
@@ -18,8 +20,9 @@ evaluation of each basis-coordinate row is continuous. The rows reconstruct a se
 sum in the cut-off frames. Density shows that the reconstructed section has the original chart
 readings. All-order lifts make each row smooth by the Euclidean Sobolev embedding theorem.
 
-This adapts the scalar argument in `TauCeti.Geometry.Manifold.Sobolev.Smooth`
-(`TauCeti.mem_range_toChartSobolevSpace_iff`) to bundle-frame coordinates.
+This adapts the scalar argument in {module -checked}`TauCeti.Geometry.Manifold.Sobolev.Smooth`
+({name (scope := "TauCeti.Geometry.Manifold.Sobolev.Smooth")}`TauCeti.mem_range_toChartSobolevSpace_iff`)
+to bundle-frame coordinates.
 -/
 
 public section

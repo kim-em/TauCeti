@@ -14,51 +14,56 @@ import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Topology.VectorBundle.Complex.SmulI
 import TauCeti.Topology.VectorBundle.RealForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard trivializations of totally real subbundles
 
-Let `V` be a `C^n` complex vector bundle over a real manifold `B` (real-smooth, with complex-linear
-fibres) and `L` a family of real subspaces of its fibres with a `C^n` real local frame `σ` on an
-open set `U`. Where the fibres of `L` are maximal totally real, so that `V x = L x ⊕ i L x`, the
-frame `σ` is a complex basis of `V x` (`TauCeti.IsSubbundleFrameOn.complexBasis`). Together with
-its multiples `i σ`, it is a real `C^n` local frame of `V`, the doubled frame
-`TauCeti.complexDoubledFrame σ`. Given a complex basis `b` of the model fibre `F`, the
-trivialization of this real frame sending `σ i x` to `b i` and `i σ i x` to `i b i` is
-complex-linear on fibres, lies in the maximal atlas of `C^n` trivializations of `V`, and sends
-`L x` onto the real span of `b`. With `F = ℂ^ι` and the standard basis, it identifies `(V, L)`
-over a neighbourhood `W` of a point with `(W × ℂ^ι, W × ℝ^ι)`.
+Let $`V` be a $`C^n` complex vector bundle over a real manifold $`B` (real-smooth, with
+complex-linear fibres) and $`L` a family of real subspaces of its fibres with a $`C^n` real local
+frame $`\sigma` on an open set $`U`. Where the fibres of $`L` are maximal totally real, so that
+$`V x = L x \oplus i L x`, the frame $`\sigma` is a complex basis of $`V x`
+({name}`TauCeti.IsSubbundleFrameOn.complexBasis`). Together with its multiples $`i \sigma`, it is a
+real $`C^n` local frame of $`V`, the doubled frame `TauCeti.complexDoubledFrame σ`. Given a complex
+basis $`b` of the model fibre $`F`, the trivialization of this real frame sending $`\sigma i x` to
+$`b i` and $`i \sigma i x` to $`i b i` is complex-linear on fibres, lies in the maximal atlas of
+$`C^n` trivializations of $`V`, and sends $`L x` onto the real span of $`b`. With
+$`F = \mathbb{C}^{\iota}` and the standard basis, it identifies $`(V, L)` over a neighbourhood $`W`
+of a point with $`(W \times \mathbb{C}^{\iota}, W \times \mathbb{R}^{\iota})`.
 
 Maximal total reality is an open condition along a frame
-(`TauCeti.eventually_isMaximalTotallyReal`), so it suffices to assume it at a single point, and
-the frame only needs to be defined near that point. So every smooth totally real boundary
-condition on a complex vector bundle is locally the constant condition `ℝ^ι ⊆ ℂ^ι` in suitable
-smooth complex trivializations.
+({name}`TauCeti.eventually_isMaximalTotallyReal`), so it suffices to assume it at a single point,
+and the frame only needs to be defined near that point. So every smooth totally real boundary
+condition on a complex vector bundle is locally the constant condition
+$`\mathbb{R}^{\iota} \subseteq \mathbb{C}^{\iota}` in suitable smooth complex trivializations.
 
 ## Main definitions
 
-* `TauCeti.complexDoubledFrame`: the family `(σ i, i σ i)`, indexed by `Fin 2 × ι`.
+* {forward}`TauCeti.complexDoubledFrame`: the family $`(\sigma i, i \sigma i)`, indexed by
+  {forward_lean}`Fin 2 × ι`.
 
 ## Main results
 
-* `TauCeti.IsSubbundleFrameOn.isLocalFrameOn_complexDoubledFrame`: the doubled frame of a `C^n`
-  real frame of a maximal totally real subbundle is a real `C^n` local frame of `V`.
-* `IsLocalFrameOn.isLinear_complex_trivialization_complexDoubledFrame`: its trivialization is
-  complex-linear on fibres.
-* `IsLocalFrameOn.mem_iff_trivialization_complexDoubledFrame_mem_span`: it sends the real span
-  of the frame onto the real span of the basis of the model fibre.
-* `TauCeti.IsSubbundleFrameOn.exists_trivialization_totallyReal`: near a point where its fibre is
-  maximal totally real, a family of real subspaces with a `C^n` local frame is the real span of a
-  basis in a complex-linear trivialization of the maximal atlas.
-* `TauCeti.IsSubbundleFrameOn.exists_trivialization_totallyReal_pi`: the same with model fibre
-  `ι → ℂ`, where the real span of the standard basis is `ℝ^ι`.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.exists_trivialization_totallyReal` and
-  `TauCeti.HasLocalContMDiffSubbundleFrames.exists_trivialization_totallyReal_pi`: the same for a
-  real subbundle with `C^n` local frames.
+* {forward}`TauCeti.IsSubbundleFrameOn.isLocalFrameOn_complexDoubledFrame`: the doubled frame of a
+  $`C^n` real frame of a maximal totally real subbundle is a real $`C^n` local frame of $`V`.
+* {forward}`IsLocalFrameOn.isLinear_complex_trivialization_complexDoubledFrame`: its trivialization
+  is complex-linear on fibres.
+* {forward}`IsLocalFrameOn.mem_iff_trivialization_complexDoubledFrame_mem_span`: it sends the real
+  span of the frame onto the real span of the basis of the model fibre.
+* {forward}`TauCeti.IsSubbundleFrameOn.exists_trivialization_totallyReal`: near a point where its
+  fibre is maximal totally real, a family of real subspaces with a $`C^n` local frame is the real
+  span of a basis in a complex-linear trivialization of the maximal atlas.
+* {forward}`TauCeti.IsSubbundleFrameOn.exists_trivialization_totallyReal_pi`: the same with model
+  fibre $`\iota \to \mathbb{C}`, where the real span of the standard basis is $`\mathbb{R}^{\iota}`.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_trivialization_totallyReal` and
+  {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_trivialization_totallyReal_pi`: the same
+  for a real subbundle with $`C^n` local frames.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   AMS (2012), Section C.1 and Section C.4.
 -/
 
@@ -75,8 +80,9 @@ section Frame
 
 variable {B : Type*} {V : B → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] {ι : Type*}
 
-/-- The doubled frame of a family of sections `σ` of a complex vector bundle: the real family
-`(σ i, i σ i)`, indexed by `Fin 2 × ι`, whose member `(k, i)` is `Complex.basisOneI k • σ i`. -/
+/-- The doubled frame of a family of sections {lean}`σ` of a complex vector bundle: the real family
+$`(\sigma i, i \sigma i)`, indexed by {lean}`Fin 2 × ι`, whose member $`(k, i)` is
+the scalar {name}`Complex.basisOneI` $`k` times $`\sigma i`. -/
 def complexDoubledFrame (σ : ι → Π x, V x) : Fin 2 × ι → Π x, V x :=
   fun p x ↦ Complex.basisOneI p.1 • σ p.2 x
 
@@ -119,7 +125,7 @@ variable [Module ℂ F] [IsScalarTower ℝ ℂ F] [VectorBundle ℝ F V] [Finite
   (hs : IsLocalFrameOn IB F n (complexDoubledFrame σ) U) (hU : IsOpen U) (b : Basis ι ℂ F)
 
 omit [∀ x, IsScalarTower ℝ ℂ (V x)] in
-/-- The trivialization of a doubled frame sends `σ i x` to `b i`. -/
+/-- The trivialization of a doubled frame sends {lean}`σ i x` to {lean}`b i`. -/
 @[simp]
 theorem trivialization_complexDoubledFrame_apply_frame {x : B} (hx : x ∈ U) (i : ι) :
     hs.trivialization hU (Complex.basisOneI.smulTower b) ⟨x, σ i x⟩ = (x, b i) := by
@@ -127,7 +133,7 @@ theorem trivialization_complexDoubledFrame_apply_frame {x : B} (hx : x ∈ U) (i
     (Complex.basisOneI.smulTower b) hx (0, i)
 
 omit [∀ x, IsScalarTower ℝ ℂ (V x)] in
-/-- The trivialization of a doubled frame sends `i σ i x` to `i b i`. -/
+/-- The trivialization of a doubled frame sends $`i \sigma i x` to $`i b i`. -/
 @[simp]
 theorem trivialization_complexDoubledFrame_apply_I_smul_frame {x : B} (hx : x ∈ U) (i : ι) :
     hs.trivialization hU (Complex.basisOneI.smulTower b) ⟨x, Complex.I • σ i x⟩ =
@@ -135,9 +141,9 @@ theorem trivialization_complexDoubledFrame_apply_I_smul_frame {x : B} (hx : x �
   simpa [Basis.smulTower_apply] using hs.trivialization_apply_frame hU
     (Complex.basisOneI.smulTower b) hx (1, i)
 
-/-- **The trivialization of a doubled frame is complex-linear.** On each fibre over `U` the
-trivialization sending `σ i x` to `b i` and `i σ i x` to `i b i` commutes with multiplication
-by `i`, hence is complex-linear. -/
+/-- *The trivialization of a doubled frame is complex-linear.* On each fibre over {lean}`U` the
+trivialization sending $`\sigma i x` to $`b i` and $`i \sigma i x` to $`i b i` commutes with
+multiplication by $`i`, hence is complex-linear. -/
 instance isLinear_complex_trivialization_complexDoubledFrame :
     (hs.trivialization hU (Complex.basisOneI.smulTower b)).IsLinear ℂ :=
   Trivialization.isLinear_complex_of_map_I_smul _ fun x hxe v ↦ by
@@ -159,9 +165,9 @@ instance isLinear_complex_trivialization_complexDoubledFrame :
 
 omit [∀ x, IsScalarTower ℝ ℂ (V x)] in
 include hs in
-/-- **A doubled totally real frame straightens `L`.** If `σ` spans a real subspace `L` of `V x`
-at a point `x ∈ U`, the trivialization of the doubled frame sends `L` onto the real span of the
-basis `b` of the model fibre. -/
+/-- *A doubled totally real frame straightens {lean}`L`.* If {lean}`σ` spans a real subspace
+{lean}`L` of {lean}`V x` at a point $`x \in U`, the trivialization of the doubled frame sends
+{lean}`L` onto the real span of the basis {lean}`b` of the model fibre. -/
 theorem mem_iff_trivialization_complexDoubledFrame_mem_span {x : B} (hx : x ∈ U)
     {L : Submodule ℝ (V x)} (hσL : Submodule.span ℝ (range (σ · x)) = L) (v : V x) :
     v ∈ L ↔ (hs.trivialization hU (Complex.basisOneI.smulTower b) ⟨x, v⟩).2 ∈
@@ -190,9 +196,9 @@ namespace TauCeti
 
 namespace IsSubbundleFrameOn
 
-/-- **The doubled frame of a totally real frame.** On a set `U` where the fibres of `L` are
-maximal totally real, a `C^n` real local frame `σ` of `L` gives the real `C^n` local frame
-`(σ i, i σ i)` of `V`. -/
+/-- *The doubled frame of a totally real frame.* On a set {lean}`U` where the fibres of {lean}`L`
+are maximal totally real, a $`C^n` real local frame {lean}`σ` of {lean}`L` gives the real $`C^n`
+local frame $`(\sigma i, i \sigma i)` of {lean}`V`. -/
 theorem isLocalFrameOn_complexDoubledFrame (hX : IsSubbundleFrameOn F L σ U)
     (hL : ∀ x ∈ U,
       IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x) Complex.I).restrictScalars ℝ) (L x))
@@ -207,12 +213,12 @@ theorem isLocalFrameOn_complexDoubledFrame (hX : IsSubbundleFrameOn F L σ U)
 
 variable [Finite ι] [ContMDiffVectorBundle n F V IB]
 
-/-- **Standard form of a totally real subbundle along a frame.** Let `σ` be a `C^n` real local
-frame on a neighbourhood `U` of `x₀` of a family `L` of real subspaces of the fibres of a `C^n`
-complex vector bundle, and let the fibre of `L` at `x₀` be maximal totally real. Then within any
-neighbourhood `s` of `x₀` there is a trivialization of the maximal atlas of `C^n` trivializations
-around `x₀`, complex-linear on fibres, sending each fibre of `L` onto the real span of a given
-complex basis `b` of the model fibre. -/
+/-- *Standard form of a totally real subbundle along a frame.* Let {lean}`σ` be a $`C^n` real local
+frame on a neighbourhood {lean}`U` of {lean}`x₀` of a family {lean}`L` of real subspaces of the
+fibres of a $`C^n` complex vector bundle, and let the fibre of {lean}`L` at {lean}`x₀` be maximal
+totally real. Then within any neighbourhood {lean}`s` of {lean}`x₀` there is a trivialization of the
+maximal atlas of $`C^n` trivializations around {lean}`x₀`, complex-linear on fibres, sending each
+fibre of {lean}`L` onto the real span of a given complex basis {lean}`b` of the model fibre. -/
 theorem exists_trivialization_totallyReal (hX : IsSubbundleFrameOn F L σ U)
     (hσ : ∀ i, CMDiff[U] n (T% (σ i))) {x₀ : B} (hU : U ∈ 𝓝 x₀)
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x₀) Complex.I).restrictScalars ℝ) (L x₀))
@@ -244,11 +250,11 @@ namespace HasLocalContMDiffSubbundleFrames
 
 variable [Finite ι] [ContMDiffVectorBundle n F V IB]
 
-/-- **Standard form of a totally real subbundle.** Let `L` be a real subbundle of a `C^n` complex
-vector bundle with `C^n` local frames, whose fibre at `x₀` is maximal totally real. Within any
-neighbourhood `s` of `x₀` there is a trivialization of the maximal atlas of `C^n` trivializations
-around `x₀`, complex-linear on fibres, sending each fibre of `L` onto the real span of a given
-complex basis `b` of the model fibre. -/
+/-- *Standard form of a totally real subbundle.* Let {lean}`L` be a real subbundle of a $`C^n`
+complex vector bundle with $`C^n` local frames, whose fibre at {lean}`x₀` is maximal totally real.
+Within any neighbourhood {lean}`s` of {lean}`x₀` there is a trivialization of the maximal atlas of
+$`C^n` trivializations around {lean}`x₀`, complex-linear on fibres, sending each fibre of {lean}`L`
+onto the real span of a given complex basis {lean}`b` of the model fibre. -/
 theorem exists_trivialization_totallyReal (hLs : HasLocalContMDiffSubbundleFrames IB n F ι L)
     {x₀ : B}
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x₀) Complex.I).restrictScalars ℝ) (L x₀))
@@ -282,13 +288,14 @@ namespace TauCeti
 
 namespace IsSubbundleFrameOn
 
-/-- **Standard form of a totally real subbundle along a frame, model fibre `ℂ^ι`.** For a `C^n`
-complex vector bundle with model fibre `ι → ℂ`, let `σ` be a `C^n` real local frame on a
-neighbourhood `U` of `x₀` of a family `L` of real subspaces of the fibres, maximal totally real at
-`x₀`. Within
-any neighbourhood `s` of `x₀`, a complex-linear trivialization `e` of the maximal atlas around `x₀`
-identifies `(V, L)` over its base set `W ⊆ s` with `(W × ℂ^ι, W × ℝ^ι)`: a vector lies in `L`
-exactly when its coordinates are real. -/
+/-- *Standard form of a totally real subbundle along a frame, model fibre $`\mathbb{C}^{\iota}`.*
+For a $`C^n` complex vector bundle with model fibre $`\iota \to \mathbb{C}`, let {lean}`σ` be a
+$`C^n` real local frame on a neighbourhood {lean}`U` of {lean}`x₀` of a family {lean}`L` of real
+subspaces of the fibres, maximal totally real at {lean}`x₀`. Within any neighbourhood {lean}`s` of
+{lean}`x₀`, a complex-linear trivialization $`e` of the maximal atlas around {lean}`x₀` identifies
+$`(V, L)` over its base set $`W \subseteq s` with
+$`(W \times \mathbb{C}^{\iota}, W \times \mathbb{R}^{\iota})`: a vector lies in {lean}`L` exactly
+when its coordinates are real. -/
 theorem exists_trivialization_totallyReal_pi
     (hX : IsSubbundleFrameOn (ι → ℂ) L σ U)
     (hσ : ∀ i, ContMDiffOn IB (IB.prod 𝓘(ℝ, ι → ℂ)) n (fun x ↦ TotalSpace.mk' (ι → ℂ) x (σ i x)) U)
@@ -309,11 +316,13 @@ end IsSubbundleFrameOn
 
 namespace HasLocalContMDiffSubbundleFrames
 
-/-- **Standard form of a totally real subbundle, model fibre `ℂ^ι`.** For a `C^n` complex vector
-bundle with model fibre `ι → ℂ` and a real subbundle `L` with `C^n` local frames whose fibre at
-`x₀` is maximal totally real, within any neighbourhood `s` of `x₀` a complex-linear
-trivialization `e` of the maximal atlas around `x₀` identifies `(V, L)` over its base set
-`W ⊆ s` with `(W × ℂ^ι, W × ℝ^ι)`: a vector lies in `L` exactly when its coordinates are real. -/
+/-- *Standard form of a totally real subbundle, model fibre $`\mathbb{C}^{\iota}`.* For a $`C^n`
+complex vector bundle with model fibre $`\iota \to \mathbb{C}` and a real subbundle {lean}`L` with
+$`C^n` local frames whose fibre at {lean}`x₀` is maximal totally real, within any neighbourhood
+{lean}`s` of {lean}`x₀` a complex-linear trivialization $`e` of the maximal atlas around {lean}`x₀`
+identifies $`(V, L)` over its base set $`W \subseteq s` with
+$`(W \times \mathbb{C}^{\iota}, W \times \mathbb{R}^{\iota})`: a vector lies in {lean}`L` exactly
+when its coordinates are real. -/
 theorem exists_trivialization_totallyReal_pi
     (hLs : HasLocalContMDiffSubbundleFrames IB n (ι → ℂ) ι L) {x₀ : B}
     (hL : IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x₀) Complex.I).restrictScalars ℝ) (L x₀))

@@ -11,56 +11,63 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.LinearEquiv
 import TauCeti.Analysis.Distribution.SchwartzSpace.TensorDensity
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of external tensor products in the Sobolev spaces of a product
 
-Let `V → M` and `W → N` be smooth complex vector bundles over compact manifolds modelled on `ℝⁿ`
-and `ℝᵐ`, and chart `M × N` on `ℝⁿ⁺ᵐ` by products of charts (`TauCeti.prodEuclideanChartedSpace`).
-This file shows that the smooth sections of the external tensor product `V ⊠ W` with pure tensor
-values `(x, y) ↦ u x ⊗ v y` span a dense subspace of the Sobolev space `H^s(M × N; V ⊠ W)` of any
-chart and frame data, for every real `s`
-(`TauCeti.dense_span_toSectionChartSobolevSpace_setOf_forall_eq_tmul`). So a continuous linear map
-on `H^s(M × N; V ⊠ W)` is determined by its values on these sections
-(`TauCeti.ext_toSectionChartSobolevSpace_of_forall_eq_tmul`).
+Let $`V \to M` and $`W \to N` be smooth complex vector bundles over compact manifolds modelled on
+$`\mathbb{R}^n` and $`\mathbb{R}^m`, and chart $`M \times N` on $`\mathbb{R}^{n+m}` by products of
+charts ({name}`TauCeti.prodEuclideanChartedSpace`). This file shows that the smooth sections of the
+external tensor product $`V \boxtimes W` with pure tensor values $`(x, y) \mapsto u x \otimes v y`
+span a dense subspace of the Sobolev space $`H^s(M \times N; V \boxtimes W)` of any chart and frame
+data, for every real $`s`
+({forward}`TauCeti.dense_span_toSectionChartSobolevSpace_setOf_forall_eq_tmul`). So a continuous
+linear map on $`H^s(M \times N; V \boxtimes W)` is determined by its values on these sections
+({forward}`TauCeti.ext_toSectionChartSobolevSpace_of_forall_eq_tmul`).
 
-This is how statements about operators on `M × N` that are first proved on pure tensors `u ⊠ v`
-reach all of `H^s(M × N; V ⊠ W)`. For instance the amplifications `P ⊗ 1` and `1 ⊗ Q` of operators
-on the factors act on pure tensors factor by factor, and the norm of `H¹(M × N)` is computed on
-finite sums of pure tensors from the norms of `H¹` and `L²` of the factors.
+This is how statements about operators on $`M \times N` that are first proved on pure tensors
+$`u \boxtimes v` reach all of $`H^s(M \times N; V \boxtimes W)`. For instance the amplifications
+$`P \otimes 1` and $`1 \otimes Q` of operators on the factors act on pure tensors factor by factor,
+and the norm of $`H^1(M \times N)` is computed on finite sums of pure tensors from the norms of
+$`H^1` and $`L^2` of the factors.
 
 ## The argument
 
-Smooth sections are dense in `H^s(M × N; V ⊠ W)`, so it suffices to approximate the class of one
-smooth section `w`. Take chart and frame data of `V` and `W` whose chart cutoffs `ψᵢ` and `φⱼ` add
-up to `1` on `M` and on `N`, and the product data of `V ⊠ W` built from them, whose product
-cutoffs again add up to `1`
-(`OpenPartialHomeomorph.sum_cutoffPullback_prodEuclideanCutoff_one_apply`,
-`ContMDiffMap.prodEuclideanMul_prodEuclidean_symm_eq_one`). For these data `w` is the sum of its
-pieces `((χ fₐ) ∘ c) σₐ`, where `c` runs through the product charts, `χ = 1` on the support of the
-product cutoff, `fₐ` is a frame coefficient of `w` read in `c` and `σₐ` is a cut-off frame section
-of the product frame. The reading of the pieces in the
-given data is continuous in the Schwartz function `fₐ` (`TauCeti.sectionChartSobolevPullback`),
-and tensor products `g ⊗ h` of Schwartz functions span a dense subspace of the Schwartz space of
-`ℝⁿ⁺ᵐ = ℝⁿ × ℝᵐ` (`SchwartzMap.dense_span_prodSMul`). For `fₐ = g ⊗ h` and a product cutoff `χ` the
-piece is a pure tensor: the pullback is the product of the pullbacks of `g` and `h` to `M` and `N`
-(`OpenPartialHomeomorph.complexCutoffPullback_prodEuclideanCutoff_apply`), and the cut-off frame
-section of a product frame at a pure tensor `v ⊗ w` of model vectors is the tensor product of the
-cut-off frame sections of the factors
-(`Bundle.Trivialization.cutoffFrameSection_externalTensor_apply`).
+Smooth sections are dense in $`H^s(M \times N; V \boxtimes W)`, so it suffices to approximate the
+class of one smooth section $`w`. Take chart and frame data of $`V` and $`W` whose chart cutoffs
+$`\psi_i` and $`\varphi_j` add up to $`1` on $`M` and on $`N`, and the product data of
+$`V \boxtimes W` built from them, whose product cutoffs again add up to $`1`
+({name}`OpenPartialHomeomorph.sum_cutoffPullback_prodEuclideanCutoff_one_apply`,
+{name}`ContMDiffMap.prodEuclideanMul_prodEuclidean_symm_eq_one`). For these data $`w` is the sum of
+its pieces $`((\chi f_a) \circ c) \sigma_a`, where $`c` runs through the product charts, $`\chi = 1`
+on the support of the product cutoff, $`f_a` is a frame coefficient of $`w` read in $`c` and
+$`\sigma_a` is a cut-off frame section of the product frame. The reading of the pieces in the given
+data is continuous in the Schwartz function $`f_a` ({name}`TauCeti.sectionChartSobolevPullback`),
+and tensor products $`g \otimes h` of Schwartz functions span a dense subspace of the Schwartz space
+of $`\mathbb{R}^{n+m} = \mathbb{R}^n \times \mathbb{R}^m` ({name}`SchwartzMap.dense_span_prodSMul`).
+For $`f_a = g \otimes h` and a product cutoff $`\chi` the piece is a pure tensor: the pullback is
+the product of the pullbacks of $`g` and $`h` to $`M` and $`N`
+({name}`OpenPartialHomeomorph.complexCutoffPullback_prodEuclideanCutoff_apply`), and the cut-off
+frame section of a product frame at a pure tensor $`v \otimes w` of model vectors is the tensor
+product of the cut-off frame sections of the factors
+({name}`Bundle.Trivialization.cutoffFrameSection_externalTensor_apply`).
 
 ## Main results
 
-* `TauCeti.dense_span_toSectionChartSobolevSpace_setOf_forall_eq_tmul`: the smooth sections with
-  pure tensor values span a dense subspace of `H^s(M × N; V ⊠ W)`.
-* `TauCeti.ext_toSectionChartSobolevSpace_of_forall_eq_tmul`: continuous linear maps on
-  `H^s(M × N; V ⊠ W)` that agree on these sections are equal.
+* {forward}`TauCeti.dense_span_toSectionChartSobolevSpace_setOf_forall_eq_tmul`: the smooth sections
+  with pure tensor values span a dense subspace of $`H^s(M \times N; V \boxtimes W)`.
+* {forward}`TauCeti.ext_toSectionChartSobolevSpace_of_forall_eq_tmul`: continuous linear maps on
+  $`H^s(M \times N; V \boxtimes W)` that agree on these sections are equal.
 
 ## References
 
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Chapter 51
-  (`𝓢(ℝⁿ) ⊗̂ 𝓢(ℝᵐ) = 𝓢(ℝⁿ⁺ᵐ)`, so tensor products are dense in `𝓢(ℝⁿ⁺ᵐ)`).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Chapter 51
+  ($`\mathcal{S}(\mathbb{R}^n) \hat{\otimes} \mathcal{S}(\mathbb{R}^m) = \mathcal{S}(\mathbb{R}^{n+m})`,
+  so tensor products are dense in $`\mathcal{S}(\mathbb{R}^{n+m})`).
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles over compact manifolds, defined through charts,
   local frames and a partition of unity).
 -/
@@ -102,11 +109,11 @@ variable [VectorBundle ℝ (ProjectiveTensor ℂ F G) (ExternalTensor ℂ V W)]
   (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet) (b : Module.Basis κ ℂ (ProjectiveTensor ℂ F G))
 
 omit [CompactSpace M] [CompactSpace N] in
-/-- A piece `((χ₁ ⊠ χ₂) f ∘ c) σ` of a section, for a product chart `c`, a product cutoff, a
-Schwartz function `f` on `ℝⁿ⁺ᵐ` and a cut-off frame section `σ` of a product frame at a pure tensor
-of model vectors, lies in the closed span of the sections with pure tensor values. For `f` a tensor
-product of Schwartz functions the piece has pure tensor values, and these `f` span a dense subspace
-of the Schwartz space. -/
+/-- A piece $`((\chi_1 \boxtimes \chi_2) f \circ c) \sigma` of a section, for a product chart $`c`,
+a product cutoff, a Schwartz function {lean}`f` on $`\mathbb{R}^{n+m}` and a cut-off frame section
+$`\sigma` of a product frame at a pure tensor of model vectors, lies in the closed span of the
+sections with pure tensor values. For {lean}`f` a tensor product of Schwartz functions the piece has
+pure tensor values, and these {lean}`f` span a dense subspace of the Schwartz space. -/
 private theorem sectionChartSobolevPullback_mem_topologicalClosure_span
     {e₁ : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -147,10 +154,11 @@ private theorem sectionChartSobolevPullback_mem_topologicalClosure_span
     fun z ↦ by simp [SchwartzMap.prodSMul_apply],
     Trivialization.cutoffFrameSection_externalTensor_apply hρ₁ hρ₂]
 
-/-- **External tensor products are dense in the Sobolev spaces of a product.** On compact `M` and
-`N`, the smooth sections `σ` of `V ⊠ W` with pure tensor values `σ (x, y) = u x ⊗ v y`, for smooth
-sections `u` of `V` and `v` of `W`, span a dense subspace of the Sobolev space `H^s(M × N; V ⊠ W)`
-of any chart and frame data, for every real `s`. -/
+/-- *External tensor products are dense in the Sobolev spaces of a product.* On compact {lean}`M`
+and {lean}`N`, the smooth sections $`\sigma` of $`V \boxtimes W` with pure tensor values
+$`\sigma (x, y) = u x \otimes v y`, for smooth sections $`u` of {lean}`V` and $`v` of {lean}`W`,
+span a dense subspace of the Sobolev space $`H^s(M \times N; V \boxtimes W)` of any chart and frame
+data, for every real {lean}`s`. -/
 theorem dense_span_toSectionChartSobolevSpace_setOf_forall_eq_tmul (s : ℝ) :
     Dense (Submodule.span ℂ (toSectionChartSobolevSpace he ψ t ρ hρ b s ''
       {σ | ∃ (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, V⟯) (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace m); G, W⟯),
@@ -201,10 +209,10 @@ theorem dense_span_toSectionChartSobolevSpace_setOf_forall_eq_tmul (s : ℝ) :
   exact sectionChartSobolevPullback_mem_topologicalClosure_span he ψ t ρ hρ b (he₁ ik.1.1)
     (he₂ ik.1.2) _ _ _ _ (hρ₁ ik.1.1) (hρ₂ ik.1.2) _ _ s _
 
-/-- **Continuous linear maps on `H^s(M × N; V ⊠ W)` are determined on external tensor products.**
-On compact `M` and `N`, two continuous linear maps from the Sobolev space `H^s(M × N; V ⊠ W)` into
-a Hausdorff space that agree on the smooth sections `σ` with pure tensor values
-`σ (x, y) = u x ⊗ v y` are equal. -/
+/-- *Continuous linear maps on $`H^s(M \times N; V \boxtimes W)` are determined on external tensor
+products.* On compact {lean}`M` and {lean}`N`, two continuous linear maps from the Sobolev space
+$`H^s(M \times N; V \boxtimes W)` into a Hausdorff space that agree on the smooth sections $`\sigma`
+with pure tensor values $`\sigma (x, y) = u x \otimes v y` are equal. -/
 theorem ext_toSectionChartSobolevSpace_of_forall_eq_tmul {s : ℝ} {X : Type*} [AddCommMonoid X]
     [Module ℂ X] [TopologicalSpace X] [T2Space X]
     {f g : sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℂ] X}

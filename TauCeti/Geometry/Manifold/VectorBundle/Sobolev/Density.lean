@@ -19,77 +19,82 @@ import TauCeti.Analysis.Sobolev.Local.Wkp
 import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth sections are dense in `W^{k,p}(V)`, and extension by zero
+# Smooth sections are dense in $`W^{k,p}(V)`, and extension by zero
 
-Let `M` be a Hausdorff smooth manifold without boundary modelled on a finite-dimensional real inner
-product space `E`, let `V → M` be a smooth real vector bundle with finite-dimensional model fibre
-`F`, and let `A` be a finite bundle atlas (so `M` is compact). This file shows that for
-`1 ≤ p < ∞` and every order `k` the `C^∞` sections of `V` are dense in the Sobolev space
-`W^{k,p}(V)` of `TauCeti.SobolevSection A μ p k`
-(`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`,
-`TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`), and hence so are the `Cᵏ`
-sections (`TauCeti.SobolevSection.denseRange_ofContMDiffSection`). The exponent must be finite:
-smooth functions are not dense in `W^{1,∞}`, as `|x|` on an interval shows.
+Let $`M` be a Hausdorff smooth manifold without boundary modelled on a finite-dimensional real inner
+product space $`E`, let $`V \to M` be a smooth real vector bundle with finite-dimensional model
+fibre $`F`, and let $`A` be a finite bundle atlas (so $`M` is compact). This file shows that for
+$`1 \le p < \infty` and every order $`k` the $`C^{\infty}` sections of $`V` are dense in the Sobolev
+space $`W^{k,p}(V)` ({name}`TauCeti.SobolevSection` for $`A`, the measure $`\mu`, $`p` and $`k`)
+({forward}`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`,
+{forward}`TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`), and hence so are the
+$`C^k` sections ({forward}`TauCeti.SobolevSection.denseRange_ofContMDiffSection`). The exponent must
+be finite: smooth functions are not dense in $`W^{1,\infty}`, as $`|x|` on an interval shows.
 
-The argument localizes with a smooth partition of unity `χ` subordinate to the chart domains of
-`A`: every `w` is the finite sum of the products `χ i • w`
-(`TauCeti.SobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`), and it suffices to approximate
-an element supported in the domain of one chart `i`. Its chart-`i` components are approximated by
-functions smooth on the chart image (Meyers–Serrin), and these, multiplied by a smooth cutoff `ψ`
-supported in the chart domain, are the chart readings of `C^∞` sections
-(`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection`). What remains is to control the error in
-all charts at once by its chart-`i` components.
+The argument localizes with a smooth partition of unity $`\chi` subordinate to the chart domains of
+$`A`: every $`w` is the finite sum of the products $`\chi i \cdot w`
+({name}`TauCeti.SobolevSection.sum_contMDiffSMulL_eq_self_of_sum_eq_one`), and it suffices to
+approximate an element supported in the domain of one chart $`i`. Its chart-$`i` components are
+approximated by functions smooth on the chart image (Meyers–Serrin), and these, multiplied by a
+smooth cutoff $`\psi` supported in the chart domain, are the chart readings of $`C^{\infty}`
+sections ({name}`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection`). What remains is to control
+the error in all charts at once by its chart-$`i` components.
 
-This is the estimate `TauCeti.SobolevSection.exists_norm_contMDiffSMulL_le`: for a smooth `χ`
-whose support has closure in the domain of chart `i`, the norm of `χ • w` in `W^{k,p}(V)` is at
-most a constant times the norm of the chart-`i` components of `w`. In chart `j`, the image of
-chart `j` is covered by a piece on which the chart-`j` data of `χ • w` are transferred from chart
-`i` by the continuous map `TauCeti.FiniteBundleAtlas.transferL`, and an open set on which they
-vanish (`TauCeti.FiniteBundleAtlas.exists_transfer_piece`); the norm on chart `j` is bounded by the
-norms on the two pieces (`TauCeti.Wkp.norm_le_norm_restrictL_add_norm_restrictL`).
+This is the estimate {forward}`TauCeti.SobolevSection.exists_norm_contMDiffSMulL_le`: for a smooth
+$`\chi` whose support has closure in the domain of chart $`i`, the norm of $`\chi \cdot w` in
+$`W^{k,p}(V)` is at most a constant times the norm of the chart-$`i` components of $`w`. In chart
+$`j`, the image of chart $`j` is covered by a piece on which the chart-$`j` data of $`\chi \cdot w`
+are transferred from chart $`i` by the continuous map {name}`TauCeti.FiniteBundleAtlas.transferL`,
+and an open set on which they vanish ({name}`TauCeti.FiniteBundleAtlas.exists_transfer_piece`); the
+norm on chart $`j` is bounded by the norms on the two pieces
+({name}`TauCeti.Wkp.norm_le_norm_restrictL_add_norm_restrictL`).
 
-The file also proves that `W^{k,p}(V)` admits extension by zero from a single chart
-(`TauCeti.SobolevSection.HasExtensionByZero`). For smooth bundles over the compact Hausdorff
-manifold `M`, with an additive Haar measure `μ`, it holds in every dimension, at every order `k`
-and for every `1 ≤ p ≤ ∞` (`TauCeti.SobolevSection.hasExtensionByZero`), because a section
-vanishing off a closed subset of the domain of one chart, whose reading in that chart has Sobolev
-components, defines an element of `W^{k,p}(V)`
-(`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_notMem_eq_zero`).
-Over surfaces (`E = ℂ`, with Lebesgue measure) extension by zero also holds for `Cⁿ` bundles at
-every order `k ≤ n` (`TauCeti.SobolevSection.hasExtensionByZero_of_le`), by the invariance of the
-local Sobolev classes under changes of chart and trivialization
-(`TauCeti.SobolevSection.exists_ae_eq_coord_of_memWkpLoc_trivialization_comp_chart_symm`).
+The file also proves that $`W^{k,p}(V)` admits extension by zero from a single chart
+({name}`TauCeti.SobolevSection.HasExtensionByZero`). For smooth bundles over the compact Hausdorff
+manifold $`M`, with an additive Haar measure $`\mu`, it holds in every dimension, at every order
+$`k` and for every $`1 \le p \le \infty` ({forward}`TauCeti.SobolevSection.hasExtensionByZero`),
+because a section vanishing off a closed subset of the domain of one chart, whose reading in that
+chart has Sobolev components, defines an element of $`W^{k,p}(V)`
+({name}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_notMem_eq_zero`). Over surfaces
+($`E = \mathbb{C}`, with Lebesgue measure) extension by zero also holds for $`C^n` bundles at every
+order $`k \le n` ({forward}`TauCeti.SobolevSection.hasExtensionByZero_of_le`), by the invariance of
+the local Sobolev classes under changes of chart and trivialization
+({name}`TauCeti.SobolevSection.exists_ae_eq_coord_of_memWkpLoc_trivialization_comp_chart_symm`).
 
 ## Main results
 
-* `TauCeti.SobolevSection.mem_range_ofContMDiffSection_comp_ofLE_iff`: the elements of
-  `W^{k,p}(V)` given by `C^∞` sections are those whose chart data are the coordinates of a `C^∞`
-  section.
-* `TauCeti.SobolevSection.ofContMDiffSection_comp_ofLE_injective`: distinct `C^∞` sections give
-  distinct elements of `W^{k,p}(V)`.
-* `TauCeti.SobolevSection.exists_norm_contMDiffSMulL_le`: sections cut off inside one chart are
-  controlled in `W^{k,p}(V)` by their components in that chart.
-* `TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`,
-  `TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`: the `C^∞` sections are dense in
-  `W^{k,p}(V)` for every `k` and `1 ≤ p < ∞`.
-* `TauCeti.SobolevSection.denseRange_ofContMDiffSection`: the `Cᵏ` sections are dense.
-* `TauCeti.SobolevSection.denseRange_ofExponentLEL`: lowering the exponent has dense range.
-* `TauCeti.SobolevSection.denseRange_lowerOrdersL`: lowering the order has dense range.
-* `TauCeti.SobolevSection.hasExtensionByZero`: extension by zero from one chart holds for smooth
-  bundles over compact Hausdorff manifolds, with an additive Haar measure, at every order and every
-  `1 ≤ p ≤ ∞`.
-* `TauCeti.SobolevSection.hasExtensionByZero_of_le`: over surfaces, extension by zero holds for
-  `Cⁿ` bundles at orders `k ≤ n`; `hasExtensionByZero_of_le_one` is the case `k ≤ 1` for `C¹`
-  bundles.
+* {forward}`TauCeti.SobolevSection.mem_range_ofContMDiffSection_comp_ofLE_iff`: the elements of
+  $`W^{k,p}(V)` given by $`C^{\infty}` sections are those whose chart data are the coordinates of a
+  $`C^{\infty}` section.
+* {forward}`TauCeti.SobolevSection.ofContMDiffSection_comp_ofLE_injective`: distinct $`C^{\infty}`
+  sections give distinct elements of $`W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_norm_contMDiffSMulL_le`: sections cut off inside one chart
+  are controlled in $`W^{k,p}(V)` by their components in that chart.
+* {forward}`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`,
+  {forward}`TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`: the $`C^{\infty}`
+  sections are dense in $`W^{k,p}(V)` for every $`k` and $`1 \le p < \infty`.
+* {forward}`TauCeti.SobolevSection.denseRange_ofContMDiffSection`: the $`C^k` sections are dense.
+* {forward}`TauCeti.SobolevSection.denseRange_ofExponentLEL`: lowering the exponent has dense range.
+* {forward}`TauCeti.SobolevSection.denseRange_lowerOrdersL`: lowering the order has dense range.
+* {forward}`TauCeti.SobolevSection.hasExtensionByZero`: extension by zero from one chart holds for
+  smooth bundles over compact Hausdorff manifolds, with an additive Haar measure, at every order and
+  every $`1 \le p \le \infty`.
+* {forward}`TauCeti.SobolevSection.hasExtensionByZero_of_le`: over surfaces, extension by zero holds
+  for $`C^n` bundles at orders $`k \le n`;
+  {forward (full := TauCeti.SobolevSection.hasExtensionByZero_of_le_one)}`hasExtensionByZero_of_le_one`
+  is the case $`k \le 1` for $`C^1` bundles.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Sobolev spaces of sections).
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
-* N. G. Meyers and J. Serrin, *H = W*, Proc. Nat. Acad. Sci. USA **51** (1964), 1055–1056.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
+* N. G. Meyers and J. Serrin, _H = W_, Proc. Nat. Acad. Sci. USA *51* (1964), 1055–1056.
 -/
 
 public section
@@ -117,8 +122,8 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {A : FiniteBundleAtlas E M F V} {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {k : ℕ} [IsManifold 𝓘(ℝ, E) ∞ M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)]
 
-/-- The elements of `W^{k,p}(V)` given by `C^∞` sections are those whose chart data are the
-coordinates of a `C^∞` section. -/
+/-- The elements of $`W^{k,p}(V)` given by $`C^{\infty}` sections are those whose chart data are the
+coordinates of a $`C^{\infty}` section. -/
 theorem mem_range_ofContMDiffSection_comp_ofLE_iff {w : SobolevSection A μ p k} :
     w ∈ LinearMap.range ((ofContMDiffSection A μ p k).comp
       (ContMDiffSection.ofLE (I := 𝓘(ℝ, E)) (F := F) (V := V) ENat.LEInfty.out)) ↔
@@ -132,9 +137,9 @@ theorem mem_range_ofContMDiffSection_comp_ofLE_iff {w : SobolevSection A μ p k}
   exact ⟨s, h s⟩
 
 variable (A μ p k) in
-/-- Distinct `C^∞` sections give distinct elements of `W^{k,p}(V)`: the inclusion of `C^∞`
-sections as `Cᵏ` sections is injective (`ContMDiffSection.ofLE_injective`), and so is
-`TauCeti.SobolevSection.ofContMDiffSection`. -/
+/-- Distinct $`C^{\infty}` sections give distinct elements of $`W^{k,p}(V)`: the inclusion of
+$`C^{\infty}` sections as $`C^k` sections is injective ({name}`ContMDiffSection.ofLE_injective`),
+and so is {name}`TauCeti.SobolevSection.ofContMDiffSection`. -/
 theorem ofContMDiffSection_comp_ofLE_injective :
     Function.Injective ((ofContMDiffSection A μ p k).comp
       (ContMDiffSection.ofLE (I := 𝓘(ℝ, E)) (F := F) (V := V) ENat.LEInfty.out)) :=
@@ -154,10 +159,10 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable [T2Space M]
 
-/-- **Sections supported in one chart are controlled by that chart.** Let `1 ≤ p ≤ ∞` and let `χ`
-be a smooth function whose support has closure inside the domain of chart `i`. Then the norm of
-`χ • w` in `W^{k,p}(V)` is bounded by a constant multiple of the norm of the chart-`i` components
-of `w`, the constant depending on `χ` but not on `w`. -/
+/-- *Sections supported in one chart are controlled by that chart.* Let $`1 \le p \le \infty` and
+let {lean}`χ` be a smooth function whose support has closure inside the domain of chart {lean}`i`.
+Then the norm of $`\chi \cdot w` in $`W^{k,p}(V)` is bounded by a constant multiple of the norm of
+the chart-{lean}`i` components of $`w`, the constant depending on {lean}`χ` but not on $`w`. -/
 theorem exists_norm_contMDiffSMulL_le {i : Fin A.n} {χ : M → ℝ}
     (hχ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ χ) (hχi : tsupport χ ⊆ A.dom i) :
     ∃ C, ∀ w : SobolevSection A μ p k,
@@ -210,7 +215,7 @@ theorem exists_norm_contMDiffSMulL_le {i : Fin A.n} {χ : M → ℝ}
     _ = _ := (mul_assoc _ _ _).symm
 
 variable (A μ p k) in
-/-- The Sobolev sections of the `C^∞` sections of `V`. -/
+/-- The Sobolev sections of the $`C^{\infty}` sections of {lean}`V`. -/
 private def smoothSubmodule : Submodule ℝ (SobolevSection A μ p k) where
   carrier := {w | ∃ s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯,
     ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) ∞ (fun x ↦ TotalSpace.mk' F x (s x)) ∧
@@ -224,7 +229,7 @@ private def smoothSubmodule : Submodule ℝ (SobolevSection A μ p k) where
     exact ⟨c • s, hs.const_smul_section, map_smul _ c s⟩
 
 omit [T2Space M] in
-/-- A multiplier equal to `1` wherever the `Cᵏ` section `s` is nonzero fixes its Sobolev
+/-- A multiplier equal to $`1` wherever the $`C^k` section {lean}`s` is nonzero fixes its Sobolev
 section. -/
 private theorem contMDiffSMulL_ofContMDiffSection_of_smul_eq {χ : M → ℝ}
     (hχ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ χ) {s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯} (h : ∀ x, χ x • s x = s x) :
@@ -234,10 +239,10 @@ private theorem contMDiffSMulL_ofContMDiffSection_of_smul_eq {χ : M → ℝ}
   exact funext h
 
 omit [T2Space M] in
-/-- The chart-`i` components of the Sobolev section of the section
-`x ↦ ψ x • A.chartSection i f x` are the products by `ψ` of any
-`u l ∈ W^{k,p}(A.image i)` whose values are the components of `f` in the basis
-`Module.finBasis ℝ F`. -/
+/-- The chart-{lean}`i` components of the Sobolev section of the section
+{lean}`fun x ↦ ψ x • A.chartSection i f x` are the products by {lean}`ψ` of any {lean}`u l`, an
+element of $`W^{k,p}` on {lean}`A.image i`, whose values are the components of {lean}`f` in the
+basis {lean}`Module.finBasis ℝ F`. -/
 private theorem coe_ofContMDiffSection_smul_chartSection {i : Fin A.n} {ψ : M → ℝ}
     (hψ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ψ) {f : E → F} {u : Fin (finrank ℝ F) → Wkp μ (A.image i) p k}
     (hu : ∀ l, (Wkp.value k (u l) : E → ℝ) =ᵐ[μ.restrict (A.image i)]
@@ -258,9 +263,10 @@ private theorem coe_ofContMDiffSection_smul_chartSection {i : Fin A.n} {ψ : M �
     smul_eq_mul]
 
 omit [T2Space M] in
-/-- If `ψ • z = z`, the chart-`i` components of the difference between `z` and the Sobolev section
-of `x ↦ ψ x • A.chartSection i f x` are bounded by the errors between the
-chart-`i` components of `z` and any `u l` whose values are the components of `f`. -/
+/-- If $`\psi \cdot z = z`, the chart-{lean}`i` components of the difference between {lean}`z` and
+the Sobolev section of {lean}`fun x ↦ ψ x • A.chartSection i f x` are bounded by the errors between
+the chart-{lean}`i` components of {lean}`z` and any {lean}`u l` whose values are the components of
+{lean}`f`. -/
 private theorem norm_coe_ofContMDiffSection_sub_le {i : Fin A.n} {ψ : M → ℝ}
     (hψ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ψ) {f : E → F} {u : Fin (finrank ℝ F) → Wkp μ (A.image i) p k}
     (hu : ∀ l, (Wkp.value k (u l) : E → ℝ) =ᵐ[μ.restrict (A.image i)]
@@ -280,11 +286,12 @@ private theorem norm_coe_ofContMDiffSection_sub_le {i : Fin A.n} {ψ : M → ℝ
   exact (congrArg norm (ContinuousLinearMap.map_sub _ _ _).symm).trans_le
     ((ContinuousLinearMap.le_opNorm _ _).trans_eq (congrArg (_ * ·) (dist_eq_norm' _ _).symm))
 
-/-- **Local approximation.** Let `ψ` and `χ` be smooth cutoffs with `χ = 1` on the support of `ψ`
-and the support of `χ` having closure in the domain of chart `i`. Every `z ∈ W^{k,p}(V)` with
-`ψ • z = z` is a limit of Sobolev sections of `C^∞` sections: approximate its chart-`i` components
-by functions smooth on the chart image (Meyers–Serrin), cut them off by `ψ`, and control the error
-by its chart-`i` components (`TauCeti.SobolevSection.exists_norm_contMDiffSMulL_le`). -/
+/-- *Local approximation.* Let {lean}`ψ` and {lean}`χ` be smooth cutoffs with $`\chi = 1` on the
+support of {lean}`ψ` and the support of {lean}`χ` having closure in the domain of chart {lean}`i`.
+Every $`z \in W^{k,p}(V)` with $`\psi \cdot z = z` is a limit of Sobolev sections of $`C^{\infty}`
+sections: approximate its chart-{lean}`i` components by functions smooth on the chart image
+(Meyers–Serrin), cut them off by {lean}`ψ`, and control the error by its chart-{lean}`i` components
+({name}`TauCeti.SobolevSection.exists_norm_contMDiffSMulL_le`). -/
 private theorem mem_closure_smoothSubmodule_of_contMDiffSMulL_eq (hp : p ≠ ⊤) {i : Fin A.n}
     {ψ χ : M → ℝ} (hψ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ψ) (hχ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ χ)
     (hχi : tsupport χ ⊆ A.dom i) (hψχ : EqOn χ 1 (tsupport ψ)) {z : SobolevSection A μ p k}
@@ -342,10 +349,10 @@ private theorem mem_closure_smoothSubmodule_of_contMDiffSMulL_eq (hp : p ≠ ⊤
     _ = ε := mul_div_cancel₀ _ (by positivity)
 
 variable (A μ p k) in
-/-- **Smooth sections are dense in `W^{k,p}(V)`** for `1 ≤ p < ∞`. On a compact manifold without
-boundary, given by a finite bundle atlas of a Hausdorff manifold, the Sobolev sections of the
-`C^∞` sections of `V` are dense in the Sobolev space `W^{k,p}(V)` of sections, for every order
-`k`. -/
+/-- *Smooth sections are dense in $`W^{k,p}(V)`* for $`1 \le p < \infty`. On a compact manifold
+without boundary, given by a finite bundle atlas of a Hausdorff manifold, the Sobolev sections of
+the $`C^{\infty}` sections of {lean}`V` are dense in the Sobolev space $`W^{k,p}(V)` of sections,
+for every order {lean}`k`. -/
 theorem dense_ofContMDiffSection_contMDiff (hp : p ≠ ⊤) :
     Dense {w : SobolevSection A μ p k | ∃ s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯,
       ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) ∞ (fun x ↦ TotalSpace.mk' F x (s x)) ∧
@@ -373,8 +380,9 @@ theorem dense_ofContMDiffSection_contMDiff (hp : p ≠ ⊤) :
     (contMDiffSMulL_contMDiffSMulL_of_eqOn _ hψ (fun x hx ↦ (hψ1 x).1 hx) w)
 
 variable (A μ p k) in
-/-- **`C^∞` sections are dense in `W^{k,p}(V)`** for every order `k` and `1 ≤ p < ∞`, stated for
-the inclusion of `C^∞` sections; see `TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`. -/
+/-- *$`C^{\infty}` sections are dense in $`W^{k,p}(V)`* for every order {lean}`k` and
+$`1 \le p < \infty`, stated for the inclusion of $`C^{\infty}` sections; see
+{name}`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff`. -/
 theorem denseRange_ofContMDiffSection_comp_ofLE (hp : p ≠ ⊤) :
     DenseRange ((ofContMDiffSection A μ p k).comp
       (ContMDiffSection.ofLE (I := 𝓘(ℝ, E)) (F := F) (V := V) ENat.LEInfty.out)) :=
@@ -385,15 +393,17 @@ theorem denseRange_ofContMDiffSection_comp_ofLE (hp : p ≠ ⊤) :
     exact congrArg _ (ContMDiffSection.ext fun x ↦ congrFun (ContMDiffSection.coe_ofLE _ ⟨s, hs⟩) x)
 
 variable (A μ p k) in
-/-- **`Cᵏ` sections are dense in `W^{k,p}(V)`** for `1 ≤ p < ∞`; see
-`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff` for density of `C^∞` sections. -/
+/-- *$`C^k` sections are dense in $`W^{k,p}(V)`* for $`1 \le p < \infty`; see
+{name}`TauCeti.SobolevSection.dense_ofContMDiffSection_contMDiff` for density of $`C^{\infty}`
+sections. -/
 theorem denseRange_ofContMDiffSection (hp : p ≠ ⊤) : DenseRange (ofContMDiffSection A μ p k) :=
   (dense_ofContMDiffSection_contMDiff A μ p k hp).mono (by rintro _ ⟨s, -, rfl⟩; exact ⟨s, rfl⟩)
 
 variable (A μ k) in
-/-- **Lowering the exponent has dense range.** For `1 ≤ p ≤ q`, the inclusion
-`W^{k,q}(V) → W^{k,p}(V)` (`TauCeti.SectionChartData.ofExponentLEL`) has dense range. For `p < ∞`
-its range contains the `Cᵏ` sections, which are dense; for `p = ∞` it is the identity. -/
+/-- *Lowering the exponent has dense range.* For $`1 \le p \le q`, the inclusion
+$`W^{k,q}(V) \to W^{k,p}(V)` ({name}`TauCeti.SectionChartData.ofExponentLEL`) has dense range. For
+$`p < \infty` its range contains the $`C^k` sections, which are dense; for $`p = \infty` it is the
+identity. -/
 theorem denseRange_ofExponentLEL {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) :
     DenseRange (A.sectionChartData.ofExponentLEL μ k hpq) := by
   rcases eq_or_ne p ⊤ with rfl | hp
@@ -404,9 +414,9 @@ theorem denseRange_ofExponentLEL {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ 
   exact ⟨ofContMDiffSection A μ q k s, ofExponentLEL_ofContMDiffSection hpq s⟩
 
 variable (A μ p k) in
-/-- **Lowering the order has dense range.** For `1 ≤ p < ∞`, the inclusion
-`W^{k+d,p}(V) → W^{k,p}(V)` (`TauCeti.SectionChartData.lowerOrdersL`) has dense range: its range
-contains the `C^∞` sections. -/
+/-- *Lowering the order has dense range.* For $`1 \le p < \infty`, the inclusion
+$`W^{k+d,p}(V) \to W^{k,p}(V)` ({name}`TauCeti.SectionChartData.lowerOrdersL`) has dense range: its
+range contains the $`C^{\infty}` sections. -/
 theorem denseRange_lowerOrdersL (hp : p ≠ ⊤) (d : ℕ) :
     DenseRange (A.sectionChartData.lowerOrdersL μ p k d) := by
   refine (denseRange_ofContMDiffSection_comp_ofLE A μ p k hp).mono ?_
@@ -416,11 +426,11 @@ theorem denseRange_lowerOrdersL (hp : p ≠ ⊤) (d : ℕ) :
   rw [LinearMap.comp_apply]
   exact congrArg _ (ContMDiffSection.ext fun _ ↦ by simp)
 
-/-- **Extension by zero.** For a smooth bundle over a compact Hausdorff smooth manifold, given by a
-finite bundle atlas, and an additive Haar measure `μ`, `W^{k,p}(V)` admits extension by zero from a
-single chart, for every order `k` and every `1 ≤ p ≤ ∞`: every tuple of chart-`i` Sobolev functions
-vanishing off a closed subset of the domain of chart `i` consists of the chart-`i` components of an
-element of `W^{k,p}(V)`. -/
+/-- *Extension by zero.* For a smooth bundle over a compact Hausdorff smooth manifold, given by a
+finite bundle atlas, and an additive Haar measure {lean}`μ`, $`W^{k,p}(V)` admits extension by zero
+from a single chart, for every order {lean}`k` and every $`1 \le p \le \infty`: every tuple of
+chart-{lean}`i` Sobolev functions vanishing off a closed subset of the domain of chart {lean}`i`
+consists of the chart-{lean}`i` components of an element of $`W^{k,p}(V)`. -/
 theorem hasExtensionByZero : HasExtensionByZero A μ p k :=
   hasExtensionByZero_of_forall_exists_ae_eq_coord fun _ _ hL hLi _ hs u hu ↦
     exists_ae_eq_coord_of_forall_notMem_eq_zero hL hLi hs u hu
@@ -435,11 +445,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M]
   [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   {A : FiniteBundleAtlas ℂ M F V} {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ}
 
-/-- **Extension by zero over surfaces.** For a `Cⁿ` bundle over a `Cⁿ` surface, `n ≠ 0`, and an
-order `k ≤ n`, `W^{k,p}(V)` with Lebesgue measure admits extension by zero from a single chart:
-every tuple of chart-`i` Sobolev functions vanishing off a closed subset of the domain of chart `i`
-consists of the chart-`i` components of an element of `W^{k,p}(V)`. For smooth bundles this holds
-in every dimension (`TauCeti.SobolevSection.hasExtensionByZero`). -/
+/-- *Extension by zero over surfaces.* For a $`C^n` bundle over a $`C^n` surface, $`n \ne 0`, and an
+order $`k \le n`, $`W^{k,p}(V)` with Lebesgue measure admits extension by zero from a single chart:
+every tuple of chart-{lean}`i` Sobolev functions vanishing off a closed subset of the domain of
+chart {lean}`i` consists of the chart-{lean}`i` components of an element of $`W^{k,p}(V)`. For
+smooth bundles this holds in every dimension ({name}`TauCeti.SobolevSection.hasExtensionByZero`). -/
 theorem hasExtensionByZero_of_le {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, ℂ) n M]
     [ContMDiffVectorBundle n F V 𝓘(ℝ, ℂ)] (hn : n ≠ 0)
     (hkn : (k : WithTop ℕ∞) ≤ n) : HasExtensionByZero A volume p k := by
@@ -482,8 +492,8 @@ theorem hasExtensionByZero_of_le {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, ℂ)
       ⟨i', A.dom_subset_chart_source i' hi', A.dom_subset_baseSet i' hi', hi'U⟩)
     (fun i' ↦ by simpa only [funext (A.coord_def i' _)] using hmem i') hn hkn
 
-/-- **Extension by zero over surfaces at orders `k ≤ 1`**, for a `C¹` bundle over a `C¹` surface
-and every `1 ≤ p ≤ ∞`. -/
+/-- *Extension by zero over surfaces at orders $`k \le 1`*, for a $`C^1` bundle over a $`C^1`
+surface and every $`1 \le p \le \infty`. -/
 theorem hasExtensionByZero_of_le_one [IsManifold 𝓘(ℝ, ℂ) 1 M]
     [ContMDiffVectorBundle 1 F V 𝓘(ℝ, ℂ)] (hk : k ≤ 1) : HasExtensionByZero A volume p k :=
   hasExtensionByZero_of_le one_ne_zero (by exact_mod_cast hk)

@@ -9,47 +9,53 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import TauCeti.Analysis.Normed.Operator.Restrict
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded bilinear maps of Sobolev sections from pointwise products
 
-Let `C₁`, `C₂` and `C₃` be chart data (`TauCeti.SectionChartData`) over the same space `E`, with
-model fibres `F₁`, `F₂` and `F₃`, and let `b : F₁ →L[ℝ] F₂ →L[ℝ] F₃` be continuous bilinear. Suppose
-that for all Sobolev sections `x` of `C₁` and `y` of `C₂` some Sobolev section of `C₃` has, in every
-chart, chart data equal almost everywhere to the pointwise product `b (x t) (y t)` of the chart data
-of `x` and `y`. Then this product is a bounded bilinear map
-(`TauCeti.SectionChartData.bilinOfAeEq`).
+Let $`C_1`, $`C_2` and $`C_3` be chart data ({name}`TauCeti.SectionChartData`) over the same space
+$`E`, with model fibres $`F_1`, $`F_2` and $`F_3`, and let $`b`, a continuous linear map from $`F_1`
+to the continuous linear maps from $`F_2` to $`F_3`, be continuous bilinear. Suppose that for all
+Sobolev sections $`x` of $`C_1` and $`y` of $`C_2` some Sobolev section of $`C_3` has, in every
+chart, chart data equal almost everywhere to the pointwise product $`b(x(t), y(t))` of the chart
+data of $`x` and $`y`. Then this product is a bounded bilinear map
+({forward}`TauCeti.SectionChartData.bilinOfAeEq`).
 
 No norm estimate is needed: when the Sobolev spaces are complete, continuity in each variable
 follows from the closed graph theorem, because convergence of Sobolev sections gives almost
 everywhere convergence of their chart data along a subsequence
-(`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`). So the analytic content of a
+({forward}`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`). So the analytic content of a
 multiplication theorem for Sobolev sections is only that the products lie in the target space.
 
-The charts of `C₃` are matched with those of `C₁` and `C₂` by maps of indices `e₁` and `e₂`, with
-the image of each chart of `C₃` inside the images of the matching charts.
+The charts of $`C_3` are matched with those of $`C_1` and $`C_2` by maps of indices $`e_1` and
+$`e_2`, with the image of each chart of $`C_3` inside the images of the matching charts.
 
-More generally the factors and the product may lie in Banach spaces `X`, `Y` and `Z` mapped
-continuously into the Sobolev sections, the map from `Z` being injective, as smaller Sobolev
-spaces embed in larger ones (`TauCeti.SectionChartData.bilinOfAeEqOfInjective`). The
-construction follows its Lᵖ version `ContinuousLinearMap.bilinOfAeEq`, with chart data in place of
-the functions themselves.
+More generally the factors and the product may lie in Banach spaces $`X`, $`Y` and $`Z` mapped
+continuously into the Sobolev sections, the map from $`Z` being injective, as smaller Sobolev spaces
+embed in larger ones ({forward}`TauCeti.SectionChartData.bilinOfAeEqOfInjective`). The construction
+follows its Lᵖ version
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.BilinOfAeEq")}`ContinuousLinearMap.bilinOfAeEq`,
+with chart data in place of the functions themselves.
 
 ## Main definitions
 
-* `TauCeti.SectionChartData.bilinOfAeEqOfInjective`: the product of factors embedded in the
+* {forward}`TauCeti.SectionChartData.bilinOfAeEqOfInjective`: the product of factors embedded in the
   Sobolev sections, as a continuous bilinear map.
-* `TauCeti.SectionChartData.bilinOfAeEq`: the product of Sobolev sections, as a continuous bilinear
-  map.
+* {forward}`TauCeti.SectionChartData.bilinOfAeEq`: the product of Sobolev sections, as a continuous
+  bilinear map.
 
 ## Main results
 
-* `TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`: chart data of limits are limits of chart
-  data, almost everywhere.
-* `TauCeti.SectionChartData.chartValueL_bilinOfAeEqOfInjective_ae`,
-  `TauCeti.SectionChartData.eq_bilinOfAeEqOfInjective_iff`,
-  `TauCeti.SectionChartData.chartValueL_bilinOfAeEq_ae`,
-  `TauCeti.SectionChartData.eq_bilinOfAeEq_iff`: the chart data of the product, which determine it.
+* {forward}`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`: chart data of limits are limits
+  of chart data, almost everywhere.
+* {forward}`TauCeti.SectionChartData.chartValueL_bilinOfAeEqOfInjective_ae`,
+  {forward}`TauCeti.SectionChartData.eq_bilinOfAeEqOfInjective_iff`,
+  {forward}`TauCeti.SectionChartData.chartValueL_bilinOfAeEq_ae`,
+  {forward}`TauCeti.SectionChartData.eq_bilinOfAeEq_iff`: the chart data of the product, which
+  determine it.
 -/
 
 public section
@@ -74,10 +80,11 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {p' p₁ p₂ p₃ : ℝ≥0∞} [Fact (1 ≤ p')] [Fact (1 ≤ p₁)] [Fact (1 ≤ p₂)] [Fact (1 ≤ p₃)]
   {k' k₁ k₂ k₃ : ℕ}
 
-/-- **Chart data of limits.** Let `x n → x₀` be Sobolev sections of `C'` and `z n → z₀` Sobolev
-sections of `C`, such that in chart `i` the chart data of `z n` are those of `x n` in chart `i'`
-followed by pointwise continuous linear maps `Φ t`. Then the same holds for the limits `z₀` and
-`x₀`, almost everywhere on the image of chart `i`. -/
+/-- *Chart data of limits.* Let $`x n \to x_0` be Sobolev sections of {lean}`C'` and $`z n \to z_0`
+Sobolev sections of {lean}`C`, such that in chart {lean}`i` the chart data of $`z(n)` are those of
+$`x(n)` in chart {lean}`i'` followed by pointwise continuous linear maps $`\Phi t`. Then the same
+holds for the limits {lean}`z₀` and {lean}`x₀`, almost everywhere on the image of chart {lean}`i`.
+-/
 theorem chartValueL_ae_eq_of_tendsto {C : SectionChartData E F₃ S₃} {C' : SectionChartData E F' S'}
     {i : Fin C.n} {i' : Fin C'.n} (hi : (C.image i : Set E) ⊆ C'.image i')
     (Φ : E → F' →L[ℝ] F₃) {x : ℕ → C'.sobolevSections μ p' k'} {x₀ : C'.sobolevSections μ p' k'}
@@ -105,14 +112,15 @@ variable (C₃ : SectionChartData E F₃ S₃) (C₁ : SectionChartData E F₁ S
   (C₂ : SectionChartData E F₂ S₂) (b : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
   (e₁ : Fin C₃.n → Fin C₁.n) (e₂ : Fin C₃.n → Fin C₂.n)
 
-/-- The pointwise product of the chart data of Sobolev sections of `C₁` and `C₂`, read in chart
-`i` of `C₃` through the matching charts `e₁ i` and `e₂ i`. -/
+/-- The pointwise product of the chart data of Sobolev sections of {lean}`C₁` and {lean}`C₂`, read
+in chart {lean}`i` of {lean}`C₃` through the matching charts {lean}`e₁ i` and {lean}`e₂ i`. -/
 def chartProduct (x : C₁.sobolevSections μ p₁ k₁) (y : C₂.sobolevSections μ p₂ k₂)
     (i : Fin C₃.n) (t : E) : F₃ :=
   b (C₁.chartValueL μ p₁ k₁ (e₁ i) x t) (C₂.chartValueL μ p₂ k₂ (e₂ i) y t)
 
-/-- Products of Sobolev sections of `C₁` and `C₂` exist in the Sobolev sections of `C₃`: some
-Sobolev section of `C₃` has chart data equal almost everywhere to the pointwise product. -/
+/-- Products of Sobolev sections of {lean}`C₁` and {lean}`C₂` exist in the Sobolev sections of
+{lean}`C₃`: some Sobolev section of {lean}`C₃` has chart data equal almost everywhere to the
+pointwise product. -/
 def HasAeProducts (μ : Measure E) [μ.IsAddHaarMeasure] (p₁ p₂ p₃ : ℝ≥0∞) [Fact (1 ≤ p₁)]
     [Fact (1 ≤ p₂)] [Fact (1 ≤ p₃)] (k₁ k₂ k₃ : ℕ) : Prop :=
   ∀ (x : C₁.sobolevSections μ p₁ k₁) (y : C₂.sobolevSections μ p₂ k₂),
@@ -193,7 +201,7 @@ variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCo
   (hm : ∀ x y, ∃ z, ∀ i, C₃.chartValueL μ p₃ k₃ i (iZ z)
     =ᵐ[μ.restrict (C₃.image i)] C₃.chartProduct C₁ C₂ b e₁ e₂ (iX x) (iY y) i)
 
-/-- The product chosen by the existence hypothesis `hm`. -/
+/-- The product chosen by the existence hypothesis {lean}`hm`. -/
 private def mulAux (x : X) (y : Y) : Z :=
   (hm x y).choose
 
@@ -203,8 +211,8 @@ private theorem chartValueL_mulAux (x : X) (y : Y) (i : Fin C₃.n) :
   (hm x y).choose_spec i
 
 include hiZ in
-/-- The chosen product is the only `z` whose image under `iZ` has chart data the pointwise
-product. -/
+/-- The chosen product is the only {lean}`z` whose image under {lean}`iZ` has chart data the
+pointwise product. -/
 private theorem eq_mulAux_iff {x : X} {y : Y} {z : Z} :
     z = mulAux hm x y ↔ ∀ i, C₃.chartValueL μ p₃ k₃ i (iZ z)
       =ᵐ[μ.restrict (C₃.image i)] C₃.chartProduct C₁ C₂ b e₁ e₂ (iX x) (iY y) i :=
@@ -212,9 +220,9 @@ private theorem eq_mulAux_iff {x : X} {y : Y} {z : Z} :
     (hz i).trans (chartValueL_mulAux hm x y i).symm⟩
 
 include hiZ in
-/-- **Linearity of the chosen product.** If the chart products of `x` and `y` are the combination
-`c • (x₁ ⬝ y₁) + d • (x₂ ⬝ y₂)` of two chart products, the chosen products combine in the same
-way. -/
+/-- *Linearity of the chosen product.* If the chart products of {lean}`x` and {lean}`y` are the
+combination $`c \cdot (x_1 \cdot y_1) + d \cdot (x_2 \cdot y_2)` of two chart products, the chosen
+products combine in the same way. -/
 private theorem mulAux_eq_smul_add_smul {x x₁ x₂ : X} {y y₁ y₂ : Y} (c d : ℝ)
     (h : ∀ i, C₃.chartProduct C₁ C₂ b e₁ e₂ (iX x) (iY y) i =ᵐ[μ.restrict (C₃.image i)]
       c • C₃.chartProduct C₁ C₂ b e₁ e₂ (iX x₁) (iY y₁) i +
@@ -232,8 +240,8 @@ private theorem mulAux_eq_smul_add_smul {x x₁ x₂ : X} {y y₁ y₂ : Y} (c d
 
 include h₁ h₂
 
-/-- The chosen product, as a bilinear map: each linearity law is `mulAux_eq_smul_add_smul` applied
-to the corresponding law of the chart products. -/
+/-- The chosen product, as a bilinear map: each linearity law is {name}`mulAux_eq_smul_add_smul`
+applied to the corresponding law of the chart products. -/
 private def mulₗ : X →ₗ[ℝ] Y →ₗ[ℝ] Z :=
   LinearMap.mk₂ ℝ (mulAux hm)
     (fun x x' y ↦ by
@@ -261,7 +269,7 @@ private theorem mulₗ_apply (x : X) (y : Y) : mulₗ h₁ h₂ hiZ hm x y = mul
 
 variable [CompleteSpace Y] [CompleteSpace Z]
 
-/-- For fixed `x`, the product is continuous in `y`, by the closed graph theorem. -/
+/-- For fixed {lean}`x`, the product is continuous in $`y`, by the closed graph theorem. -/
 private def mulRightL (x : X) : Y →L[ℝ] Z :=
   ContinuousLinearMap.ofSeqClosedGraph (g := mulₗ h₁ h₂ hiZ hm x) fun u y z hu hz ↦
     (eq_mulAux_iff hiZ hm).2 fun i ↦
@@ -274,7 +282,7 @@ private theorem mulRightL_apply (x : X) (y : Y) :
   (congrFun (ContinuousLinearMap.coeFn_ofSeqClosedGraph (g := mulₗ h₁ h₂ hiZ hm x) _) y).trans
     (mulₗ_apply h₁ h₂ hiZ hm x y)
 
-/-- `x ↦ mulRightL x`, as a linear map into the continuous linear maps. -/
+/-- {lean}`fun x ↦ mulRightL h₁ h₂ hiZ hm x`, as a linear map into the continuous linear maps. -/
 private def mulRightₗ : X →ₗ[ℝ] Y →L[ℝ] Z where
   toFun := mulRightL h₁ h₂ hiZ hm
   map_add' x x' := ContinuousLinearMap.ext fun y ↦ by
@@ -286,14 +294,17 @@ private def mulRightₗ : X →ₗ[ℝ] Y →L[ℝ] Z where
 
 variable [CompleteSpace X]
 
-/-- **Products of embedded Sobolev sections as a bounded bilinear map.** Let `iX`, `iY` and an
-injective `iZ` be continuous linear maps of Banach spaces `X`, `Y`, `Z` into the Sobolev sections
-of `C₁`, `C₂` and `C₃`, and suppose that for all `x` and `y` some `z` has, under `iZ`, chart data
-equal almost everywhere to the pointwise products `b (iX x t) (iY y t)` of the chart data of
-`iX x` and `iY y` (`hm`). This `z` is unique, and `x, y ↦ z` is a continuous bilinear map.
-Continuity in each variable is the closed graph theorem: a limit of products is the product of
-the limits, by `TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`. This follows the Lᵖ
-construction `ContinuousLinearMap.bilinOfAeEq`. -/
+/-- *Products of embedded Sobolev sections as a bounded bilinear map.* Let {lean}`iX`, {lean}`iY`
+and an injective {lean}`iZ` be continuous linear maps of Banach spaces {lean}`X`, {lean}`Y`,
+{lean}`Z` into the Sobolev sections of {lean}`C₁`, {lean}`C₂` and {lean}`C₃`, and suppose that for
+all $`x` and $`y` some $`z` has, under {lean}`iZ`, chart data equal almost everywhere to the
+pointwise products $`b(\operatorname{iX}(x, t), \operatorname{iY}(y, t))` of the chart data of
+$`\operatorname{iX}(x)` and $`\operatorname{iY}(y)` ({lean}`hm`). This $`z` is unique, and
+$`x, y \mapsto z` is a continuous bilinear map. Continuity in each variable is the closed graph
+theorem: a limit of products is the product of the limits, by
+{name}`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`. This follows the Lᵖ construction
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.BilinOfAeEq")}`ContinuousLinearMap.bilinOfAeEq`.
+-/
 def bilinOfAeEqOfInjective : X →L[ℝ] Y →L[ℝ] Z :=
   ContinuousLinearMap.ofSeqClosedGraph (g := mulRightₗ h₁ h₂ hiZ hm) fun u x T hu hT ↦
     ContinuousLinearMap.ext fun y ↦ by
@@ -315,15 +326,15 @@ private theorem bilinOfAeEqOfInjective_apply (x : X) (y : Y) :
   rw [bilinOfAeEqOfInjective, ContinuousLinearMap.coeFn_ofSeqClosedGraph]
   exact mulRightL_apply h₁ h₂ hiZ hm x y
 
-/-- The chart data of the image under `iZ` of the product are the pointwise products of the chart
-data. -/
+/-- The chart data of the image under {lean}`iZ` of the product are the pointwise products of the
+chart data. -/
 theorem chartValueL_bilinOfAeEqOfInjective_ae (x : X) (y : Y) (i : Fin C₃.n) :
     C₃.chartValueL μ p₃ k₃ i (iZ (bilinOfAeEqOfInjective h₁ h₂ hiZ hm x y))
       =ᵐ[μ.restrict (C₃.image i)] C₃.chartProduct C₁ C₂ b e₁ e₂ (iX x) (iY y) i := by
   rw [bilinOfAeEqOfInjective_apply]
   exact chartValueL_mulAux hm x y i
 
-/-- **Uniqueness.** The product is the only `z` whose image under `iZ` has chart data the
+/-- *Uniqueness.* The product is the only {lean}`z` whose image under {lean}`iZ` has chart data the
 pointwise products of the chart data. -/
 theorem eq_bilinOfAeEqOfInjective_iff {x : X} {y : Y} {z : Z} :
     z = bilinOfAeEqOfInjective h₁ h₂ hiZ hm x y ↔ ∀ i, C₃.chartValueL μ p₃ k₃ i (iZ z)
@@ -338,7 +349,7 @@ end Embedded
 variable (hb : C₃.HasAeProducts C₁ C₂ b e₁ e₂ μ p₁ p₂ p₃ k₁ k₂ k₃)
 
 include hb in
-/-- `TauCeti.SectionChartData.HasAeProducts`, for the identity embeddings. -/
+/-- {name}`TauCeti.SectionChartData.HasAeProducts`, for the identity embeddings. -/
 private theorem hasAeProducts_id : ∀ (x : C₁.sobolevSections μ p₁ k₁)
     (y : C₂.sobolevSections μ p₂ k₂), ∃ z : C₃.sobolevSections μ p₃ k₃, ∀ i,
       C₃.chartValueL μ p₃ k₃ i (ContinuousLinearMap.id ℝ (C₃.sobolevSections μ p₃ k₃) z)
@@ -352,11 +363,11 @@ variable [CompleteSpace (C₁.sobolevSections μ p₁ k₁)] [CompleteSpace (C�
 
 include h₁ h₂ hb
 
-/-- **Products of Sobolev sections as a bounded bilinear map.** Under
-`TauCeti.SectionChartData.HasAeProducts`, the product of Sobolev sections of `C₁` and `C₂`, whose
-chart data are the pointwise products `b (x t) (y t)` of their chart data, is a continuous bilinear
-map into the Sobolev sections of `C₃`. This is
-`TauCeti.SectionChartData.bilinOfAeEqOfInjective` with the identity embeddings. -/
+/-- *Products of Sobolev sections as a bounded bilinear map.* Under
+{name}`TauCeti.SectionChartData.HasAeProducts`, the product of Sobolev sections of {lean}`C₁` and
+{lean}`C₂`, whose chart data are the pointwise products $`b(x(t), y(t))` of their chart data, is a
+continuous bilinear map into the Sobolev sections of {lean}`C₃`. This is
+{name}`TauCeti.SectionChartData.bilinOfAeEqOfInjective` with the identity embeddings. -/
 def bilinOfAeEq : C₁.sobolevSections μ p₁ k₁ →L[ℝ] C₂.sobolevSections μ p₂ k₂ →L[ℝ]
     C₃.sobolevSections μ p₃ k₃ :=
   bilinOfAeEqOfInjective h₁ h₂ Function.injective_id (hasAeProducts_id hb)
@@ -370,7 +381,7 @@ theorem chartValueL_bilinOfAeEq_ae (x : C₁.sobolevSections μ p₁ k₁)
   rw [bilinOfAeEq]
   exact chartValueL_bilinOfAeEqOfInjective_ae h₁ h₂ Function.injective_id hm x y i
 
-/-- **Uniqueness.** The product is the only Sobolev section of `C₃` whose chart data are the
+/-- *Uniqueness.* The product is the only Sobolev section of {lean}`C₃` whose chart data are the
 pointwise products of the chart data. -/
 theorem eq_bilinOfAeEq_iff {x : C₁.sobolevSections μ p₁ k₁} {y : C₂.sobolevSections μ p₂ k₂}
     {z : C₃.sobolevSections μ p₃ k₃} :

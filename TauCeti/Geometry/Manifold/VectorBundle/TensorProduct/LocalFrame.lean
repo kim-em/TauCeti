@@ -8,16 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local frames of a tensor product trivialization
 
-Let `e₁`, `e₂` be trivializations of finite-rank vector bundles `E₁`, `E₂` with local frames
-`(eᵢ)`, `(fⱼ)` for bases `b₁`, `b₂` of the model fibres. Over the intersection of their base sets,
-the local frame of the tensor product trivialization for the tensor product basis consists of the
-pure tensors `eᵢ ⊗ fⱼ` (`Bundle.Trivialization.localFrame_tensorProduct`), and the coefficient of a
-pure tensor `v ⊗ w` on `eᵢ ⊗ fⱼ` is the product of the coefficient of `v` on `eᵢ` and that of `w`
-on `fⱼ` (`Bundle.Trivialization.localFrameCoeff_tensorProduct_tmul`).
+Let $`e_1`, $`e_2` be trivializations of finite-rank vector bundles $`E_1`, $`E_2` with local frames
+$`(e_i)`, $`(f_j)` for bases $`b_1`, $`b_2` of the model fibres. Over the intersection of their base
+sets, the local frame of the tensor product trivialization for the tensor product basis consists of
+the pure tensors $`e_i \otimes f_j` ({forward}`Bundle.Trivialization.localFrame_tensorProduct`), and
+the coefficient of a pure tensor $`v \otimes w` on $`e_i \otimes f_j` is the product of the
+coefficient of $`v` on $`e_i` and that of $`w` on $`f_j`
+({forward}`Bundle.Trivialization.localFrameCoeff_tensorProduct_tmul`).
 -/
 
 public section
@@ -57,9 +61,9 @@ theorem localFrame_tensorProduct (hx : x ∈ e₁.baseSet ∩ e₂.baseSet) (i :
     TauCeti.ProjectiveTensor.basis_apply]
   exact tensorProduct_symm_apply_tmul hx _ _
 
-/-- Over the common base set, the coefficient of a pure tensor `v ⊗ w` on the frame vector
-`eᵢ ⊗ fⱼ` of the tensor product trivialization is the product of the coefficient of `v` on `eᵢ`
-and that of `w` on `fⱼ`. -/
+/-- Over the common base set, the coefficient of a pure tensor $`v \otimes w` on the frame vector
+$`e_i \otimes f_j` of the tensor product trivialization is the product of the coefficient of
+{lean}`v` on $`e_i` and that of {lean}`w` on $`f_j`. -/
 theorem localFrameCoeff_tensorProduct_tmul [Finite ι] [Finite κ]
     (hx : x ∈ e₁.baseSet ∩ e₂.baseSet) (i : ι) (j : κ) (v : E₁ x) (w : E₂ x) :
     (e₁.tensorProduct 𝕜 e₂).localFrameCoeff I (TauCeti.ProjectiveTensor.basis b₁ b₂) (i, j) x

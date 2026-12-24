@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Analysis.Sobolev.Wkp.Exponent
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowering the integrability exponent of Sobolev sections
 
-Let `C` be chart data for the sections of a vector bundle with model fibre `F`, read on open
-subsets of a finite-dimensional real inner product space `E` with Haar measure `μ`, and suppose that
-every chart image `C.image i` has finite measure. The scalar inclusions `TauCeti.Wkp.ofExponentLEL`
-then apply to every component of an element of the Sobolev sections of exponent `q`. Applied
-componentwise they give the continuous linear inclusion `W^{k,q} → W^{k,p}` of Sobolev sections for
-`1 ≤ p ≤ q ≤ ∞`. Its chart data are the `Lᵖ` copies of the original chart data, so it keeps the
-underlying section, is injective, commutes with forgetting the highest derivative, and sends the
-Sobolev section of exponent `q` with given components to the one of exponent `p`.
+Let $`C` be chart data for the sections of a vector bundle with model fibre $`F`, read on open
+subsets of a finite-dimensional real inner product space $`E` with Haar measure $`\mu`, and suppose
+that every chart image $`C.\operatorname{image}(i)` has finite measure. The scalar inclusions
+{name}`TauCeti.Wkp.ofExponentLEL` then apply to every component of an element of the Sobolev
+sections of exponent $`q`. Applied componentwise they give the continuous linear inclusion
+$`W^{k,q} \to W^{k,p}` of Sobolev sections for $`1 \le p \le q \le \infty`. Its chart data are the
+$`L^p` copies of the original chart data, so it keeps the underlying section, is injective, commutes
+with forgetting the highest derivative, and sends the Sobolev section of exponent $`q` with given
+components to the one of exponent $`p`.
 
-For a finite bundle atlas `A`, every chart image has compact closure, so it has finite measure
-(`TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_image`), and the inclusion applies to
-`W^{k,q}(V) = TauCeti.SobolevSection A μ q k`. Over a base with boundary, the instances
-`TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_halfSectionChartData_image` let it apply to
-`TauCeti.BorderedSobolevSection A q k` as well.
+For a finite bundle atlas $`A`, every chart image has compact closure, so it has finite measure
+({name}`TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_image`), and the inclusion applies to
+$`W^{k,q}(V)`, that is {name}`TauCeti.SobolevSection` of $`A`, $`\mu`, $`q`, $`k`. Over a base with
+boundary, the instances
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic")}`TauCeti.FiniteBundleAtlas.isFiniteMeasure_restrict_halfSectionChartData_image`
+let it apply to $`\operatorname{BorderedSobolevSection}(A, q, k)` as well.
 
 ## Main definitions
 
-* `TauCeti.SectionChartData.ofExponentLEL`: the continuous inclusion `W^{k,q} → W^{k,p}` of Sobolev
-  sections.
+* {forward}`TauCeti.SectionChartData.ofExponentLEL`: the continuous inclusion $`W^{k,q} \to W^{k,p}`
+  of Sobolev sections.
 
 ## Main results
 
-* `TauCeti.SectionChartData.lowerOrdersL_ofExponentLEL`: order and exponent inclusions commute,
-  including an infinite source exponent; the loss-one case uses the explicit
-  `TauCeti.SectionChartData.lowerOrdersL_one` rewrite.
-* `TauCeti.SectionChartData.chartValueL_ofExponentLEL`,
-  `TauCeti.SectionChartData.coeFn_chartValueL_ofExponentLEL`: the chart data are their `Lᵖ` copies,
-  the same functions.
-* `TauCeti.SectionChartData.ofExponentLEL_injective`: the inclusion is injective.
-* `TauCeti.SectionChartData.ofExponentLEL_self`,
-  `TauCeti.SectionChartData.ofExponentLEL_ofExponentLEL`: the identity at `p = q` and
+* {forward}`TauCeti.SectionChartData.lowerOrdersL_ofExponentLEL`: order and exponent inclusions
+  commute, including an infinite source exponent; the loss-one case uses the explicit
+  {name}`TauCeti.SectionChartData.lowerOrdersL_one` rewrite.
+* {forward}`TauCeti.SectionChartData.chartValueL_ofExponentLEL`,
+  {forward}`TauCeti.SectionChartData.coeFn_chartValueL_ofExponentLEL`: the chart data are their
+  $`L^p` copies, the same functions.
+* {forward}`TauCeti.SectionChartData.ofExponentLEL_injective`: the inclusion is injective.
+* {forward}`TauCeti.SectionChartData.ofExponentLEL_self`,
+  {forward}`TauCeti.SectionChartData.ofExponentLEL_ofExponentLEL`: the identity at $`p = q` and
   transitivity.
-* `TauCeti.SectionChartData.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow`: the norms are
-  logarithmically convex in `1 / p`, as for the scalar Sobolev spaces.
-* `TauCeti.SectionChartData.ofExponentLEL_ofComponents`,
-  `TauCeti.SobolevSection.ofExponentLEL_ofContMDiffSection`: compatibility with the Sobolev sections
-  with given components, in particular those of `Cᵏ` sections.
+* {forward}`TauCeti.SectionChartData.norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow`: the norms are
+  logarithmically convex in $`1 / p`, as for the scalar Sobolev spaces.
+* {forward}`TauCeti.SectionChartData.ofExponentLEL_ofComponents`,
+  {forward}`TauCeti.SobolevSection.ofExponentLEL_ofContMDiffSection`: compatibility with the Sobolev
+  sections with given components, in particular those of $`C^k` sections.
 -/
 
 public section
@@ -73,7 +78,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 variable {C μ k} in
 /-- Lowering the exponent of every component of a tuple of Sobolev functions replaces its chart data
-by their `Lᵖ` copies. -/
+by their $`L^p` copies. -/
 theorem chartValueL_mapL_ofExponentLEL (hpq : p ≤ q) (w : C.SobolevData μ q k) (i : Fin C.n) :
     C.chartValueL μ p k i (SobolevData.mapL (fun _ ↦ Wkp.ofExponentLEL hpq k) w) =
       Lp.ofExponentLEL ℝ F hpq (C.chartValueL μ q k i w) :=
@@ -86,9 +91,9 @@ theorem chartValueL_mapL_ofExponentLEL (hpq : p ≤ q) (w : C.SobolevData μ q k
     rw [hp, hq]
     exact Finset.sum_congr rfl fun j _ ↦ by rw [SobolevData.mapL_apply, hj j]
 
-/-- **Lowering the exponent.** For `p ≤ q`, the continuous inclusion of the Sobolev sections of
-exponent `q` into those of exponent `p`, applying `TauCeti.Wkp.ofExponentLEL` to every chartwise
-component. -/
+/-- *Lowering the exponent.* For $`p \le q`, the continuous inclusion of the Sobolev sections of
+exponent {lean}`q` into those of exponent {lean}`p`, applying {name}`TauCeti.Wkp.ofExponentLEL` to
+every chartwise component. -/
 def ofExponentLEL (hpq : p ≤ q) : C.sobolevSections μ q k →L[ℝ] C.sobolevSections μ p k :=
   ((SobolevData.mapL fun _ ↦ Wkp.ofExponentLEL hpq k).comp
     (C.sobolevSections μ q k).subtypeL).codRestrict (C.sobolevSections μ p k) fun w ↦ by
@@ -100,14 +105,14 @@ def ofExponentLEL (hpq : p ≤ q) : C.sobolevSections μ q k →L[ℝ] C.sobolev
 
 variable {C μ k}
 
-/-- The underlying tuple of `C.ofExponentLEL μ k hpq w` applies `TauCeti.Wkp.ofExponentLEL` to
-every component of `w`. -/
+/-- The underlying tuple of {lean}`C.ofExponentLEL μ k hpq w` applies
+{name}`TauCeti.Wkp.ofExponentLEL` to every component of {lean}`w`. -/
 theorem coe_ofExponentLEL (hpq : p ≤ q) (w : C.sobolevSections μ q k) :
     (C.ofExponentLEL μ k hpq w : C.SobolevData μ p k) =
       SobolevData.mapL (fun _ ↦ Wkp.ofExponentLEL hpq k) (w : C.SobolevData μ q k) :=
   (rfl)
 
-/-- The components of `C.ofExponentLEL μ k hpq w` are the components of `w` with lowered
+/-- The components of {lean}`C.ofExponentLEL μ k hpq w` are the components of {lean}`w` with lowered
 exponent. -/
 @[simp]
 theorem ofExponentLEL_apply (hpq : p ≤ q) (w : C.sobolevSections μ q k) (i : Fin C.n)
@@ -116,15 +121,17 @@ theorem ofExponentLEL_apply (hpq : p ≤ q) (w : C.sobolevSections μ q k) (i : 
       Wkp.ofExponentLEL hpq k ((w : C.SobolevData μ q k) i j) := by
   rw [coe_ofExponentLEL, SobolevData.mapL_apply]
 
-/-- The chart data of `C.ofExponentLEL μ k hpq w` are the `Lᵖ` copies of those of `w`. -/
+/-- The chart data of {lean}`C.ofExponentLEL μ k hpq w` are the $`L^p` copies of those of {lean}`w`.
+-/
 @[simp]
 theorem chartValueL_ofExponentLEL (hpq : p ≤ q) (w : C.sobolevSections μ q k) (i : Fin C.n) :
     C.chartValueL μ p k i (C.ofExponentLEL μ k hpq w) =
       Lp.ofExponentLEL ℝ F hpq (C.chartValueL μ q k i w) := by
   rw [coe_ofExponentLEL, chartValueL_mapL_ofExponentLEL]
 
-/-- The chart data of `C.ofExponentLEL μ k hpq w` are those of `w`, as functions. Not `@[simp]`:
-`simp` proves it from `chartValueL_ofExponentLEL` and `Lp.coeFn_ofExponentLEL`. -/
+/-- The chart data of {lean}`C.ofExponentLEL μ k hpq w` are those of {lean}`w`, as functions. Not
+{attr}`@[simp]`: {tactic}`simp` proves it from {name}`chartValueL_ofExponentLEL` and
+{name}`Lp.coeFn_ofExponentLEL`. -/
 theorem coeFn_chartValueL_ofExponentLEL (hpq : p ≤ q) (w : C.sobolevSections μ q k)
     (i : Fin C.n) :
     ⇑(C.chartValueL μ p k i (C.ofExponentLEL μ k hpq w)) = C.chartValueL μ q k i w := by
@@ -137,7 +144,7 @@ theorem ofExponentLEL_injective (hpq : p ≤ q) :
     Wkp.ofExponentLEL_injective hpq k <| by
       rw [← ofExponentLEL_apply, ← ofExponentLEL_apply, h]
 
-/-- Lowering the exponent from `p` to itself is the identity. -/
+/-- Lowering the exponent from {lean}`p` to itself is the identity. -/
 @[simp]
 theorem ofExponentLEL_self (w : C.sobolevSections μ p k) : C.ofExponentLEL μ k le_rfl w = w :=
   Subtype.ext <| funext fun i ↦ funext fun j ↦ by rw [ofExponentLEL_apply, Wkp.ofExponentLEL_self]
@@ -160,10 +167,10 @@ theorem lowerOrdersL_ofExponentLEL (d : ℕ) (hpq : p ≤ q)
   funext i
   simp only [chartValuesL_apply, chartValueL_lowerOrdersL, chartValueL_ofExponentLEL]
 
-/-- **Logarithmic convexity of the norms of Sobolev sections.** If `p, q ≤ r` and
-`1 / q = (1 - θ) / p + θ / r` with `0 ≤ θ ≤ 1`, then the `W^{k,q}` norm of a Sobolev section of
-exponent `r` is at most its `W^{k,p}` norm to the power `1 - θ` times its `W^{k,r}` norm to the
-power `θ`. -/
+/-- *Logarithmic convexity of the norms of Sobolev sections.* If $`p, q \le r` and
+$`1 / q = (1 - \theta) / p + \theta / r` with $`0 \le \theta \le 1`, then the $`W^{k,q}` norm of a
+Sobolev section of exponent {lean}`r` is at most its $`W^{k,p}` norm to the power $`1 - \theta`
+times its $`W^{k,r}` norm to the power {lean}`θ`. -/
 theorem norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow (hpr : p ≤ r) (hqr : q ≤ r) {θ : ℝ}
     (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
     (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * p⁻¹ + ENNReal.ofReal θ * r⁻¹)
@@ -186,8 +193,8 @@ theorem norm_ofExponentLEL_le_norm_rpow_mul_norm_rpow (hpr : p ≤ r) (hqr : q �
 
 variable {T : Type*} [AddCommGroup T] [Module ℝ T] (ι : T →ₗ[ℝ] S)
 
-/-- Lowering the exponent sends the Sobolev section of exponent `q` with the components of the
-readings of `ι t` to the Sobolev section of exponent `p` with these components. -/
+/-- Lowering the exponent sends the Sobolev section of exponent {lean}`q` with the components of the
+readings of {lean}`ι t` to the Sobolev section of exponent {lean}`p` with these components. -/
 theorem ofExponentLEL_ofComponents
     (hq : ∀ t i j, ∃ w : Wkp μ (C.image i) q k, (Wkp.value k w : E → ℝ)
       =ᵐ[μ.restrict (C.image i)] fun y ↦ (finBasis ℝ F).coord j (C.coord i (ι t) y))
@@ -214,8 +221,8 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {k : ℕ}
   [IsManifold 𝓘(ℝ, E) k M] [ContMDiffVectorBundle k F V 𝓘(ℝ, E)]
 
-/-- Lowering the exponent sends the Sobolev section of exponent `q` of a `Cᵏ` section to its
-Sobolev section of exponent `p`. -/
+/-- Lowering the exponent sends the Sobolev section of exponent {lean}`q` of a $`C^k` section to its
+Sobolev section of exponent {lean}`p`. -/
 @[simp]
 theorem ofExponentLEL_ofContMDiffSection (hpq : p ≤ q) (s : Cₛ^k⟮𝓘(ℝ, E); F, V⟯) :
     A.sectionChartData.ofExponentLEL μ k hpq (ofContMDiffSection A μ q k s) =

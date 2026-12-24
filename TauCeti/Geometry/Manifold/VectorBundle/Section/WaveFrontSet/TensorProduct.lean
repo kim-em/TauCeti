@@ -12,77 +12,88 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
 import TauCeti.Topology.FiberBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of an external tensor product on manifolds
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds modelled on
-finite-dimensional real inner product spaces `E` and `E'`, and let `S` and `T` be real distribution
-densities on `M` and `N`: continuous linear functionals on their scalar tests. Their external
-tensor product `S ⊠ T` (`TauCeti.BundleTest.tensorProduct`) is a distribution density on `M × N`.
-This file proves Hörmander's bound for its wave front set (Hörmander I, Theorem 8.2.9, on
-manifolds):
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds modelled on
+finite-dimensional real inner product spaces $`E` and $`E'`, and let $`S` and $`T` be real
+distribution densities on $`M` and $`N`: continuous linear functionals on their scalar tests. Their
+external tensor product $`S \boxtimes T` ({name}`TauCeti.BundleTest.tensorProduct`) is a
+distribution density on $`M \times N`. This file proves Hörmander's bound for its wave front set
+(Hörmander I, Theorem 8.2.9, on manifolds):
 
-`WF(S ⊠ T) ⊆ (WF(S) × WF(T)) ∪ ((supp S × {0}) × WF(T)) ∪ (WF(S) × (supp T × {0}))`,
+$`\operatorname{WF}(S \boxtimes T) \subseteq (\operatorname{WF}(S) \times \operatorname{WF}(T)) \cup ((\operatorname{supp}(S) \times \{0\}) \times \operatorname{WF}(T)) \cup (\operatorname{WF}(S) \times (\operatorname{supp}(T) \times \{0\}))`,
 
-where a covector `ζ` at `(x, y)` is split into its restrictions `ξ` to `T_x M` and `η` to
-`T_y N`. The terms with a zero covector in one factor cannot be omitted, and they are exact: a
-covector with `η = 0` lies in `WF(S ⊠ T)` exactly when `(x, ξ) ∈ WF(S)` and `y ∈ supp T`, and
-symmetrically. So if `T` has no wave front set, for instance if it is a smooth density, then
-`WF(S ⊠ T)` consists of the covectors `(ξ, 0)` at `(x, y)` with `(x, ξ) ∈ WF(S)` and
-`y ∈ supp T`. The product of two distributions on a manifold is the pullback of their tensor product
-along the diagonal, and this bound is what decides when that pullback exists.
+where a covector $`\zeta` at $`(x, y)` is split into its restrictions $`\xi` to $`T_x M` and $`\eta`
+to $`T_y N`. The terms with a zero covector in one factor cannot be omitted, and they are exact: a
+covector with $`\eta = 0` lies in $`\operatorname{WF}(S \boxtimes T)` exactly when
+$`(x, \xi) \in \operatorname{WF}(S)` and $`y \in \operatorname{supp}(T)`, and symmetrically. So if
+$`T` has no wave front set, for instance if it is a smooth density, then
+$`\operatorname{WF}(S \boxtimes T)` consists of the covectors $`(\xi, 0)` at $`(x, y)` with
+$`(x, \xi) \in \operatorname{WF}(S)` and $`y \in \operatorname{supp}(T)`. The product of two
+distributions on a manifold is the pullback of their tensor product along the diagonal, and this
+bound is what decides when that pullback exists.
 
 ## The Euclidean product model
 
-The wave front set of a functional on the tests of a manifold (`TauCeti.BundleTest.waveFrontSet`)
-reads covectors through the inner product of the model space. The product model `I.prod J` of
-`M × N` lives on `E × E'`, which carries the sup norm and no inner product. So `M × N` is also given
-the Euclidean product model `I.prodWithLp J` (`ModelWithCorners.prodWithLp`) on
-`WithLp 2 (E × E')`, with the same charts followed by the identification
-`E × E' ≃ WithLp 2 (E × E')`. The identity of `M × N` is a diffeomorphism from the first model to
-the second (`ContinuousLinearEquiv.toTransContinuousLinearEquiv`), and pushing `S ⊠ T` forward
+The wave front set of a functional on the tests of a manifold
+({name}`TauCeti.BundleTest.waveFrontSet`) reads covectors through the inner product of the model
+space. The product model of $`I` and $`J` ({name}`ModelWithCorners.prod`) on $`M \times N` lives
+on $`E \times E'`, which carries the sup norm and no inner product. So
+$`M \times N` is also given the Euclidean product model of $`I` and
+$`J` ({name}`ModelWithCorners.prodWithLp`) on {forward_lean}`WithLp 2 (E × E')`, with the same
+charts followed by the identification {forward_lean}`E × E' ≃ WithLp 2 (E × E')`. The identity of
+$`M \times N` is a diffeomorphism from the first model to the second
+({name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv`), and pushing $`S \boxtimes T` forward
 along it gives a functional on the tests of the second model
-(`TauCeti.BundleTest.tensorProductWithLp`), whose wave front set is described here. A covector `ζ`
-at `(x, y)` is then a linear form on `WithLp 2 (E × E')`, and its restrictions to the two factors
-are `ζ ∘ ι₁` and `ζ ∘ ι₂`, for the inclusions `ι₁ = WithLp.inlL2 ℝ E E'` and
-`ι₂ = WithLp.inrL2 ℝ E E'`.
+({forward}`TauCeti.BundleTest.tensorProductWithLp`), whose wave front set is described here. A
+covector $`\zeta` at $`(x, y)` is then a linear form on {forward_lean}`WithLp 2 (E × E')`, and its
+restrictions to the two factors are $`\zeta \circ \iota_1` and $`\zeta \circ \iota_2`, for the
+inclusions $`\iota_1 = \operatorname{inlL2}(\mathbb{R}, E, E')` and
+$`\iota_2 = \operatorname{inrL2}(\mathbb{R}, E, E')`.
 
 ## The argument
 
-Charts `c` of `M` and `d` of `N` give the chart `(x, y) ↦ (c x, d y)` of `M × N` with values in
-the Euclidean product (`OpenPartialHomeomorph.prodWithLp`). In it, the components of `S ⊠ T` are
-the Euclidean tensor products of the components of `S` in `c` and of `T` in `d`
-(`TauCeti.BundleTest.chartComponent_tensorProductWithLp`), since both sides take the value
-`S φ * T ψ` on the product test functions `φ ⊗ ψ`, which determine a distribution on a product
-(`Distribution.tensorProduct_eq`). A covector `ζ` at `(x, y)` is read in this chart as the pair of
-the readings of `ζ ∘ ι₁` in `c` and of `ζ ∘ ι₂` in `d`
-(`OpenPartialHomeomorph.toDual_symm_comp_mfderiv_prodWithLp_symm`), so microlocal smoothness of
-`S ⊠ T` is microlocal smoothness of these Euclidean tensor products
-(`TauCeti.BundleTest.isMicrolocallySmoothAt_tensorProductWithLp_iff`). Thus the Euclidean bound
-`Distribution.waveFrontSet_transportCLM_tensorProduct_subset` and its converse for zero covectors
-`Distribution.IsMicrolocallySmoothAt.of_transportCLM_tensorProduct_left` transfer to the manifold.
+Charts $`c` of $`M` and $`d` of $`N` give the chart $`(x, y) \mapsto (c x, d y)` of $`M \times N`
+with values in the Euclidean product ({name}`OpenPartialHomeomorph.prodWithLp`). In it, the
+components of $`S \boxtimes T` are the Euclidean tensor products of the components of $`S` in $`c`
+and of $`T` in $`d` ({forward}`TauCeti.BundleTest.chartComponent_tensorProductWithLp`), since both
+sides take the value $`S(\varphi) \cdot T(\psi)` on the product test functions
+$`\varphi \otimes \psi`, which determine a distribution on a product
+({name}`Distribution.tensorProduct_eq`). A covector $`\zeta` at $`(x, y)` is read in this chart as
+the pair of the readings of $`\zeta \circ \iota_1` in $`c` and of $`\zeta \circ \iota_2` in $`d`
+({name}`OpenPartialHomeomorph.toDual_symm_comp_mfderiv_prodWithLp_symm`), so microlocal smoothness
+of $`S \boxtimes T` is microlocal smoothness of these Euclidean tensor products
+({forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_tensorProductWithLp_iff`). Thus the Euclidean
+bound {name}`Distribution.waveFrontSet_transportCLM_tensorProduct_subset` and its converse for zero
+covectors {name}`Distribution.IsMicrolocallySmoothAt.of_transportCLM_tensorProduct_left` transfer to
+the manifold.
 
 ## Main results
 
-* `TauCeti.BundleTest.tensorProductWithLp`: the tensor product `S ⊠ T`, read with the Euclidean
-  product model.
-* `TauCeti.BundleTest.chartComponent_tensorProductWithLp`: the components of `S ⊠ T` in a product
-  chart are the Euclidean tensor products of the components of `S` and `T`.
-* `TauCeti.BundleTest.isMicrolocallySmoothAt_tensorProductWithLp_iff`: microlocal smoothness of
-  `S ⊠ T`, read in a product chart.
-* `TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_subset`: the wave front set bound for
-  `S ⊠ T`.
-* `TauCeti.BundleTest.mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inrL2_eq_zero`,
-  `TauCeti.BundleTest.mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inlL2_eq_zero`: the exact
-  description of the covectors of `WF(S ⊠ T)` vanishing on one factor.
-* `TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_of_waveFrontSet_right_eq_empty`,
-  `TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_of_waveFrontSet_left_eq_empty`: the wave
-  front set of a tensor product with a factor that has none.
+* {forward}`TauCeti.BundleTest.tensorProductWithLp`: the tensor product $`S \boxtimes T`, read with
+  the Euclidean product model.
+* {forward}`TauCeti.BundleTest.chartComponent_tensorProductWithLp`: the components of
+  $`S \boxtimes T` in a product chart are the Euclidean tensor products of the components of $`S`
+  and $`T`.
+* {forward}`TauCeti.BundleTest.isMicrolocallySmoothAt_tensorProductWithLp_iff`: microlocal
+  smoothness of $`S \boxtimes T`, read in a product chart.
+* {forward}`TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_subset`: the wave front set bound
+  for $`S \boxtimes T`.
+* {forward}`TauCeti.BundleTest.mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inrL2_eq_zero`,
+  {forward}`TauCeti.BundleTest.mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inlL2_eq_zero`: the
+  exact description of the covectors of $`\operatorname{WF}(S \boxtimes T)` vanishing on one factor.
+* {forward}`TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_of_waveFrontSet_right_eq_empty`,
+  {forward}`TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_of_waveFrontSet_left_eq_empty`: the
+  wave front set of a tensor product with a factor that has none.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.9 (the wave front set of a tensor product) and §8.2 (the wave front
   set on a manifold, after Theorem 8.2.4).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -108,18 +119,18 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [SigmaCompactSpace N]
   {c : OpenPartialHomeomorph M E} {d : OpenPartialHomeomorph N E'}
 
-/-- The external tensor product `S ⊠ T` (`TauCeti.BundleTest.tensorProduct`) of real distribution
-densities, read with the Euclidean product model `I.prodWithLp J`: its pushforward along the
-identity of `M × N`, a diffeomorphism from the model `I.prod J` to `I.prodWithLp J`
-(`ContinuousLinearEquiv.toTransContinuousLinearEquiv`). -/
+/-- The external tensor product $`S \boxtimes T` ({name}`TauCeti.BundleTest.tensorProduct`) of real
+distribution densities, read with the Euclidean product model {lean}`I.prodWithLp J`: its
+pushforward along the identity of $`M \times N`, a diffeomorphism from the model {lean}`I.prod J` to
+{lean}`I.prodWithLp J` ({name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv`). -/
 def tensorProductWithLp (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ) :
     BundleTest (I.prodWithLp J) ℝ (Trivial (M × N) ℝ) →L_c[ℝ] ℝ :=
   pushforwardCLM ((prodContinuousLinearEquiv 2 ℝ E E').symm.toTransContinuousLinearEquiv
     (I.prod J) (M × N)).toContMDiffMap isProperMap_id (tensorProduct S T)
 
-/-- `S ⊠ T`, read with the Euclidean product model, pairs with a test `φ` as `S ⊠ T` does with `φ`
-read with the product model. -/
+/-- $`S \boxtimes T`, read with the Euclidean product model, pairs with a test {lean}`φ` as
+$`S \boxtimes T` does with {lean}`φ` read with the product model. -/
 @[simp]
 theorem tensorProductWithLp_apply (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ)
@@ -130,10 +141,10 @@ theorem tensorProductWithLp_apply (S : BundleTest I ℝ (Trivial M ℝ) →L_c[�
           (I.prod J) (M × N)).toContMDiffMap isProperMap_id φ) :=
   pushforwardCLM_apply _ _ _ _
 
-/-- **The components of a tensor product in a product chart.** The component along `v` of
-`S ⊠ T`, read with the Euclidean product model, in the product chart `c.prodWithLp d` is the
-Euclidean tensor product of the component of `S` along `v` in `c` and the component of `T` along
-`1` in `d`, moved to the Euclidean product. -/
+/-- *The components of a tensor product in a product chart.* The component along {lean}`v` of
+$`S \boxtimes T`, read with the Euclidean product model, in the product chart {lean}`c.prodWithLp d`
+is the Euclidean tensor product of the component of {lean}`S` along {lean}`v` in {lean}`c` and the
+component of {lean}`T` along $`1` in {lean}`d`, moved to the Euclidean product. -/
 theorem chartComponent_tensorProductWithLp (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
     (hd : ContMDiffOn J 𝓘(ℝ, E') ∞ d d.source)
     {t : Trivialization ℝ (π ℝ (Trivial (M × N) ℝ))} [MemTrivializationAtlas t]
@@ -188,11 +199,12 @@ theorem chartComponent_tensorProductWithLp (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ 
     · rw [Trivialization.chartTestCLM_apply_of_notMem _ _ _ _ _ hq', zero_mul]
     · rw [Trivialization.chartTestCLM_apply_of_notMem _ _ _ _ _ hq', mul_zero]
 
-/-- **Microlocal smoothness of a tensor product, read in a product chart.** `S ⊠ T`, read with the
-Euclidean product model, is microlocally smooth at a covector `ζ` at `(x, y)` exactly when, for
-every `v`, the Euclidean tensor product of the components of `S` along `v` in `c` and of `T` along
-`1` in `d` is microlocally smooth at `(c x, d y)` in the direction of the pair of the readings of
-`ζ ∘ ι₁` in `c` and of `ζ ∘ ι₂` in `d`. -/
+/-- *Microlocal smoothness of a tensor product, read in a product chart.* $`S \boxtimes T`, read
+with the Euclidean product model, is microlocally smooth at a covector {lean}`ζ` at $`(x, y)`
+exactly when, for every $`v`, the Euclidean tensor product of the components of {lean}`S` along $`v`
+in {lean}`c` and of {lean}`T` along $`1` in {lean}`d` is microlocally smooth at {lean}`(c x, d y)`
+in the direction of the pair of the readings of $`\zeta \circ \iota_1` in {lean}`c` and of
+$`\zeta \circ \iota_2` in {lean}`d`. -/
 theorem isMicrolocallySmoothAt_tensorProductWithLp_iff (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target) (hd : ContMDiffOn J 𝓘(ℝ, E') ∞ d d.source)
     (hds : ContMDiffOn 𝓘(ℝ, E') J ∞ d.symm d.target)
@@ -220,12 +232,14 @@ theorem isMicrolocallySmoothAt_tensorProductWithLp_iff (hc : ContMDiffOn I 𝓘(
   rw [chartComponent_tensorProductWithLp hc hd hPt hct₁ hct₂ S T v,
     toDual_symm_comp_mfderiv_prodWithLp_symm hcs hds hq ζ, prodWithLp_apply]
 
-/-- **The wave front set of a tensor product on manifolds** (Hörmander I, Theorem 8.2.9). Read with
-the Euclidean product model, a covector `ζ` at `(x, y)` in the wave front set of `S ⊠ T` has its
-restriction `ξ = ζ ∘ ι₁` to `T_x M` in `WF(S)`, or `ξ = 0` with `x ∈ supp S`, and its restriction
-`η = ζ ∘ ι₂` to `T_y N` in `WF(T)`, or `η = 0` with `y ∈ supp T`. Since wave front covectors are
-nonzero, this is the bound
-`WF(S ⊠ T) ⊆ (WF(S) × WF(T)) ∪ ((supp S × {0}) × WF(T)) ∪ (WF(S) × (supp T × {0}))`. -/
+/-- *The wave front set of a tensor product on manifolds* (Hörmander I, Theorem 8.2.9). Read with
+the Euclidean product model, a covector $`\zeta` at $`(x, y)` in the wave front set of
+$`S \boxtimes T` has its restriction $`\xi = \zeta \circ \iota_1` to $`T_x M` in
+$`\operatorname{WF}(S)`, or $`\xi = 0` with $`x \in \operatorname{supp}(S)`, and its restriction
+$`\eta = \zeta \circ \iota_2` to $`T_y N` in $`\operatorname{WF}(T)`, or $`\eta = 0` with
+$`y \in \operatorname{supp}(T)`. Since wave front covectors are nonzero, this is the bound
+$`\operatorname{WF}(S \boxtimes T) \subseteq (\operatorname{WF}(S) \times \operatorname{WF}(T)) \cup ((\operatorname{supp}(S) \times \{0\}) \times \operatorname{WF}(T)) \cup (\operatorname{WF}(S) \times (\operatorname{supp}(T) \times \{0\}))`.
+-/
 theorem waveFrontSet_tensorProductWithLp_subset
     (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ) (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ) :
     waveFrontSet (I.prodWithLp J) (tensorProductWithLp S T) ⊆
@@ -252,8 +266,9 @@ theorem waveFrontSet_tensorProductWithLp_subset
   exact ⟨mem_waveFrontSet_or_of_mem_chartComponent hc hcs hct hxc hmem.1,
     mem_waveFrontSet_or_of_mem_chartComponent hd hds hdt hyd hmem.2⟩
 
-/-- A covector at `(x, y)` vanishing on `T_y N` whose restriction to `T_x M` lies in `WF(S)`, over
-a point `y ∈ supp T`, lies in `WF(S ⊠ T)`. -/
+/-- A covector at $`(x, y)` vanishing on $`T_y N` whose restriction to $`T_x M` lies in
+$`\operatorname{WF}(S)`, over a point $`y \in \operatorname{supp}(T)`, lies in
+$`\operatorname{WF}(S \boxtimes T)`. -/
 private theorem mem_waveFrontSet_tensorProductWithLp_of_comp_inrL2_eq_zero
     {S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ} {T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ}
     {p : CotangentBundle (I.prodWithLp J) (M × N)} (hη : p.snd ∘L inrL2 ℝ E E' = 0)
@@ -282,8 +297,9 @@ private theorem mem_waveFrontSet_tensorProductWithLp_of_comp_inrL2_eq_zero
   rw [Trivialization.chartComponent_eq_smul_chartComponent_one]
   exact h.smul _
 
-/-- A covector at `(x, y)` vanishing on `T_x M` whose restriction to `T_y N` lies in `WF(T)`, over
-a point `x ∈ supp S`, lies in `WF(S ⊠ T)`. -/
+/-- A covector at $`(x, y)` vanishing on $`T_x M` whose restriction to $`T_y N` lies in
+$`\operatorname{WF}(T)`, over a point $`x \in \operatorname{supp}(S)`, lies in
+$`\operatorname{WF}(S \boxtimes T)`. -/
 private theorem mem_waveFrontSet_tensorProductWithLp_of_comp_inlL2_eq_zero
     {S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ} {T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ}
     {p : CotangentBundle (I.prodWithLp J) (M × N)} (hξ : p.snd ∘L inlL2 ℝ E E' = 0)
@@ -312,9 +328,10 @@ private theorem mem_waveFrontSet_tensorProductWithLp_of_comp_inlL2_eq_zero
   rw [Trivialization.chartComponent_eq_smul_chartComponent_one]
   exact h.smul _
 
-/-- **The wave front set of a tensor product over covectors vanishing on the second factor.** A
-covector `ζ` at `(x, y)` with `ζ ∘ ι₂ = 0` lies in `WF(S ⊠ T)` exactly when `(x, ζ ∘ ι₁)` lies in
-`WF(S)` and `y ∈ supp T`. -/
+/-- *The wave front set of a tensor product over covectors vanishing on the second factor.* A
+covector $`\zeta` at $`(x, y)` with $`\zeta \circ \iota_2 = 0` lies in
+$`\operatorname{WF}(S \boxtimes T)` exactly when $`(x, \zeta \circ \iota_1)` lies in
+$`\operatorname{WF}(S)` and $`y \in \operatorname{supp}(T)`. -/
 theorem mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inrL2_eq_zero
     (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ) (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ)
     {p : CotangentBundle (I.prodWithLp J) (M × N)} (hη : p.snd ∘L inrL2 ℝ E E' = 0) :
@@ -329,9 +346,10 @@ theorem mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inrL2_eq_zero
       (hη.trans (ContinuousLinearMap.zero_comp _).symm)), hT.elim (fun h ↦ ?_) (·.2)⟩
   exact absurd hη (mem_waveFrontSet_iff.1 h).1
 
-/-- **The wave front set of a tensor product over covectors vanishing on the first factor.** A
-covector `ζ` at `(x, y)` with `ζ ∘ ι₁ = 0` lies in `WF(S ⊠ T)` exactly when `x ∈ supp S` and
-`(y, ζ ∘ ι₂)` lies in `WF(T)`. -/
+/-- *The wave front set of a tensor product over covectors vanishing on the first factor.* A
+covector $`\zeta` at $`(x, y)` with $`\zeta \circ \iota_1 = 0` lies in
+$`\operatorname{WF}(S \boxtimes T)` exactly when $`x \in \operatorname{supp}(S)` and
+$`(y, \zeta \circ \iota_2)` lies in $`\operatorname{WF}(T)`. -/
 theorem mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inlL2_eq_zero
     (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ) (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ)
     {p : CotangentBundle (I.prodWithLp J) (M × N)} (hξ : p.snd ∘L inlL2 ℝ E E' = 0) :
@@ -346,9 +364,11 @@ theorem mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inlL2_eq_zero
       (h.1.trans (ContinuousLinearMap.zero_comp _).symm))⟩
   exact absurd hξ (mem_waveFrontSet_iff.1 h).1
 
-/-- **Tensoring with a distribution density without wave front set.** If `WF(T) = ∅`, for instance
-if `T` is a smooth density, then `WF(S ⊠ T)` consists of the covectors `ζ` at `(x, y)` vanishing on
-`T_y N` with `(x, ζ ∘ ι₁) ∈ WF(S)` and `y ∈ supp T`. -/
+/-- *Tensoring with a distribution density without wave front set.* If
+$`\operatorname{WF}(T) = \emptyset`, for instance if {lean}`T` is a smooth density, then
+$`\operatorname{WF}(S \boxtimes T)` consists of the covectors $`\zeta` at $`(x, y)` vanishing on
+$`T_y N` with $`(x, \zeta \circ \iota_1) \in \operatorname{WF}(S)` and
+$`y \in \operatorname{supp}(T)`. -/
 theorem waveFrontSet_tensorProductWithLp_of_waveFrontSet_right_eq_empty
     (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ) {T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ}
     (hT : waveFrontSet J T = ∅) :
@@ -362,9 +382,10 @@ theorem waveFrontSet_tensorProductWithLp_of_waveFrontSet_right_eq_empty
   have hη := ((waveFrontSet_tensorProductWithLp_subset S T hp).2.resolve_left (by simp [hT])).1
   exact ⟨hη, (mem_waveFrontSet_tensorProductWithLp_iff_of_comp_inrL2_eq_zero S T hη).1 hp⟩
 
-/-- **Tensoring with a distribution density without wave front set, on the left.** If
-`WF(S) = ∅`, then `WF(S ⊠ T)` consists of the covectors `ζ` at `(x, y)` vanishing on `T_x M` with
-`x ∈ supp S` and `(y, ζ ∘ ι₂) ∈ WF(T)`. -/
+/-- *Tensoring with a distribution density without wave front set, on the left.* If
+$`\operatorname{WF}(S) = \emptyset`, then $`\operatorname{WF}(S \boxtimes T)` consists of the
+covectors $`\zeta` at $`(x, y)` vanishing on $`T_x M` with $`x \in \operatorname{supp}(S)` and
+$`(y, \zeta \circ \iota_2) \in \operatorname{WF}(T)`. -/
 theorem waveFrontSet_tensorProductWithLp_of_waveFrontSet_left_eq_empty
     {S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ} (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] ℝ)
     (hS : waveFrontSet I S = ∅) :

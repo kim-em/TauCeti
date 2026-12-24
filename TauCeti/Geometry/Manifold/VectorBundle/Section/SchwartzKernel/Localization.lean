@@ -7,56 +7,66 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.KernelOperator
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and proper support of operators with a Schwartz kernel on vector bundles
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models and `V → M`, `W → N` finite-rank smooth real vector bundles. A distributional section `K` of
-`V ⊠ Hom(W, |Λ|_N)` over `M × N` is the Schwartz kernel of the operator
-`A_K = TauCeti.BundleDistribution.sectionKernelOperator K` from the tests of `W` to the
-distributional sections of `V`, with `⟨A_K s, φ⟩ = K (φ ⊗ s)`. This file shows that the support of
-`K` is read off from `A_K`, and with it the restrictions of `K` to open products and the two halves
-of proper support (Hörmander I, §5.2; Hörmander III, Definition 18.1.21):
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models and $`V \to M`, $`W \to N` finite-rank smooth real vector bundles. A
+distributional section $`K` of $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N`
+is the Schwartz kernel of the operator $`A_K = \operatorname{sectionKernelOperator}(K)`
+({name}`TauCeti.BundleDistribution.sectionKernelOperator`) from the tests of $`W` to the
+distributional sections of $`V`, with $`\langle A_K s, \varphi\rangle = K (\varphi \otimes s)`. This
+file shows that the support of $`K` is read off from $`A_K`, and with it the restrictions of $`K` to
+open products and the two halves of proper support (Hörmander I, §5.2; Hörmander III, Definition
+18.1.21):
 
-* **Cut-offs.** Multiplying `K` by `(x, y) ↦ f x * g y` cuts off the operator to
-  `s ↦ f · A_K (g s)`
-  (`TauCeti.BundleDistribution.sectionKernelOperator_smulLeftDualCLM_mulProd_apply`), since
-  `(f ⊗ g) (φ ⊗ s) = (f φ) ⊗ (g s)` (`TauCeti.BundleTest.smulLeftCLM_mulProd_dualDensityProd`).
-* **Restriction.** For open `O₁ ⊆ M` and `O₂ ⊆ N`, `K` vanishes on `O₁ × O₂` exactly when `A_K s`
-  vanishes on `O₁` for every test `s` supported in `O₂`
-  (`TauCeti.BundleDistribution.isVanishingOn_prod_iff_isVanishingOn_sectionKernelOperator`,
-  `TauCeti.BundleDistribution.disjoint_prod_dsupport_iff_isVanishingOn_sectionKernelOperator`).
-  So two kernels agree on the tests supported in `O₁ × O₂` exactly when their operators agree
-  there (`TauCeti.BundleDistribution.forall_eq_iff_forall_sectionKernelOperator_apply_eq`), and a
-  pair `(x, y)` lies outside the support of `K` exactly when the operator vanishes near `x` on the
-  tests supported near `y`
-  (`TauCeti.BundleDistribution.notMem_dsupport_iff_isVanishingOn_sectionKernelOperator`).
-* **Proper support.** The support of `K` meets every `M × L`, `L ⊆ N` compact, in a compact set
-  exactly when the outputs of the tests supported in each compact `L` lie in a fixed compact set
-  (`forall_isCompact_dsupport_inter_univ_prod_iff_dsupport_sectionKernelOperator_subset`), and
-  it meets every `K₀ × N`, `K₀ ⊆ M` compact, in a compact set exactly when the outputs vanish on
-  each compact `K₀` for the tests vanishing near a fixed compact set
-  (`forall_isCompact_dsupport_inter_prod_univ_iff_disjoint_dsupport_sectionKernelOperator`), both
-  in `TauCeti.BundleDistribution`.
+* *Cut-offs.* Multiplying $`K` by $`(x, y) \mapsto f(x) g(y)` cuts off the operator to
+  $`s \mapsto f \cdot A_K(g s)`
+  ({forward}`TauCeti.BundleDistribution.sectionKernelOperator_smulLeftDualCLM_mulProd_apply`), since
+  $`(f \otimes g) (\varphi \otimes s) = (f \varphi) \otimes (g s)`
+  ({name}`TauCeti.BundleTest.smulLeftCLM_mulProd_dualDensityProd`).
+* *Restriction.* For open $`O_1 \subseteq M` and $`O_2 \subseteq N`, $`K` vanishes on
+  $`O_1 \times O_2` exactly when $`A_K s` vanishes on $`O_1` for every test $`s` supported in $`O_2`
+  ({forward}`TauCeti.BundleDistribution.isVanishingOn_prod_iff_isVanishingOn_sectionKernelOperator`,
+  {forward}`TauCeti.BundleDistribution.disjoint_prod_dsupport_iff_isVanishingOn_sectionKernelOperator`).
+  So two kernels agree on the tests supported in $`O_1 \times O_2` exactly when their operators
+  agree there
+  ({forward}`TauCeti.BundleDistribution.forall_eq_iff_forall_sectionKernelOperator_apply_eq`), and a
+  pair $`(x, y)` lies outside the support of $`K` exactly when the operator vanishes near $`x` on
+  the tests supported near $`y`
+  ({forward}`TauCeti.BundleDistribution.notMem_dsupport_iff_isVanishingOn_sectionKernelOperator`).
+* *Proper support.* The support of $`K` meets every $`M \times L`, $`L \subseteq N` compact, in a
+  compact set exactly when the outputs of the tests supported in each compact $`L` lie in a fixed
+  compact set
+  ({forward (full := TauCeti.BundleDistribution.forall_isCompact_dsupport_inter_univ_prod_iff_dsupport_sectionKernelOperator_subset)}`forall_isCompact_dsupport_inter_univ_prod_iff_dsupport_sectionKernelOperator_subset`),
+  and it meets every $`K_0 \times N`, $`K_0 \subseteq M` compact, in a compact set exactly when the
+  outputs vanish on each compact $`K_0` for the tests vanishing near a fixed compact set
+  ({forward (full := TauCeti.BundleDistribution.forall_isCompact_dsupport_inter_prod_univ_iff_disjoint_dsupport_sectionKernelOperator)}`forall_isCompact_dsupport_inter_prod_univ_iff_disjoint_dsupport_sectionKernelOperator`),
+  both in {name}`TauCeti.BundleDistribution`.
 
 ## The argument
 
 From the kernel to the operator these follow from the support bound
-`TauCeti.BundleDistribution.dsupport_sectionKernelOperator_subset`. From the operator to the kernel,
-take cutoffs `f` equal to `1` near `x` and supported in `O₁`, and `g` equal to `1` near `y` and
-supported in `O₂`. The kernel `(f ⊗ g) K` vanishes on every product `φ ⊗ s`, because
-`⟨A_K (g s), f φ⟩ = 0`, so it is zero (`TauCeti.BundleTest.ext_dualDensityProd`), and `K` agrees
-with it near `(x, y)`. These are the statements of `SchwartzKernel/Restriction.lean` and
-`SchwartzKernel/ProperSupport.lean` for operators between bundle tests, for operators with values in
-distributional sections.
+{name}`TauCeti.BundleDistribution.dsupport_sectionKernelOperator_subset`. From the operator to the
+kernel, take cutoffs $`f` equal to $`1` near $`x` and supported in $`O_1`, and $`g` equal to $`1`
+near $`y` and supported in $`O_2`. The kernel $`(f \otimes g) K` vanishes on every product
+$`\varphi \otimes s`, because $`\langle A_K(g s), f \varphi\rangle = 0`, so it is zero
+({name}`TauCeti.BundleTest.ext_dualDensityProd`), and $`K` agrees with it near $`(x, y)`. These are
+the statements of
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.Restriction` and
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.ProperSupport` for
+operators between bundle tests, for operators with values in distributional sections.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, §5.2 (the restriction of a kernel to an open set, the support of `K u` and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
+  Springer, 1990, §5.2 (the restriction of a kernel to an open set, the support of $`K u` and
   properly supported kernels).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Definition 18.1.21 (properly supported operators).
 -/
 
@@ -91,8 +101,9 @@ namespace TauCeti.BundleDistribution
 
 open BundleTest
 
-/-- **The kernel of a cut-off operator.** Multiplying the Schwartz kernel `K` by
-`(x, y) ↦ f x * g y` cuts off the operator with kernel `K` to `s ↦ f · A_K (g s)`. -/
+/-- *The kernel of a cut-off operator.* Multiplying the Schwartz kernel {lean}`K` by
+$`(x, y) \mapsto f(x) g(y)` cuts off the operator with kernel {lean}`K` to
+$`s \mapsto f \cdot A_K(g s)`. -/
 theorem sectionKernelOperator_smulLeftDualCLM_mulProd_apply
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)) (f : C^∞⟮I, M; ℝ⟯)
     (g : C^∞⟮J, N; ℝ⟯) (s : BundleTest J G W) :
@@ -106,9 +117,10 @@ theorem sectionKernelOperator_smulLeftDualCLM_mulProd_apply
 variable [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [J.Boundaryless]
   [SigmaCompactSpace N] [T2Space N]
 
-/-- **The kernel vanishes where the operator does.** If, for open sets `O₁ ⊆ M` and `O₂ ⊆ N`, the
-operator with Schwartz kernel `K` sends every test supported in `O₂` to a distributional section
-vanishing on `O₁`, then the support of `K` misses `O₁ × O₂`. -/
+/-- *The kernel vanishes where the operator does.* If, for open sets $`O_1 \subseteq M` and
+$`O_2 \subseteq N`, the operator with Schwartz kernel {lean}`K` sends every test supported in
+{lean}`O₂` to a distributional section vanishing on {lean}`O₁`, then the support of {lean}`K` misses
+$`O_1 \times O_2`. -/
 theorem disjoint_prod_dsupport_of_isVanishingOn_sectionKernelOperator
     {K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} {O₁ : Set M} {O₂ : Set N}
     (hO₁ : IsOpen O₁) (hO₂ : IsOpen O₂)
@@ -146,9 +158,10 @@ theorem disjoint_prod_dsupport_of_isVanishingOn_sectionKernelOperator
       simp [ContMDiffMap.mulProd_apply, h₁, h₂]
   rw [← hΦ', ← smulLeftDualCLM_apply, hfgK, _root_.zero_apply]
 
-/-- **Restriction of a Schwartz kernel to an open product.** For open sets `O₁ ⊆ M` and
-`O₂ ⊆ N`, the kernel `K` vanishes on `O₁ × O₂` exactly when the operator with kernel `K` sends every
-test supported in `O₂` to a distributional section vanishing on `O₁`. -/
+/-- *Restriction of a Schwartz kernel to an open product.* For open sets $`O_1 \subseteq M` and
+$`O_2 \subseteq N`, the kernel {lean}`K` vanishes on $`O_1 \times O_2` exactly when the operator
+with kernel {lean}`K` sends every test supported in {lean}`O₂` to a distributional section vanishing
+on {lean}`O₁`. -/
 theorem isVanishingOn_prod_iff_isVanishingOn_sectionKernelOperator
     {K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} {O₁ : Set M} {O₂ : Set N}
     (hO₁ : IsOpen O₁) (hO₂ : IsOpen O₂) :
@@ -160,9 +173,10 @@ theorem isVanishingOn_prod_iff_isVanishingOn_sectionKernelOperator
   rw [sectionKernelOperator_apply]
   exact isVanishingOn_iff.1 hK _ ((tsupport_dualDensityProd_subset φ s).trans (prod_mono hφ hs))
 
-/-- **The support of a Schwartz kernel on an open product.** For open sets `O₁ ⊆ M` and `O₂ ⊆ N`,
-the support of the kernel `K` misses `O₁ × O₂` exactly when the operator with kernel `K` sends every
-test supported in `O₂` to a distributional section vanishing on `O₁`. -/
+/-- *The support of a Schwartz kernel on an open product.* For open sets $`O_1 \subseteq M` and
+$`O_2 \subseteq N`, the support of the kernel {lean}`K` misses $`O_1 \times O_2` exactly when the
+operator with kernel {lean}`K` sends every test supported in {lean}`O₂` to a distributional section
+vanishing on {lean}`O₁`. -/
 theorem disjoint_prod_dsupport_iff_isVanishingOn_sectionKernelOperator
     {K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} {O₁ : Set M} {O₂ : Set N}
     (hO₁ : IsOpen O₁) (hO₂ : IsOpen O₂) :
@@ -171,9 +185,10 @@ theorem disjoint_prod_dsupport_iff_isVanishingOn_sectionKernelOperator
   (isVanishingOn_iff_disjoint_dsupport K (hO₁.prod hO₂)).symm.trans
     (isVanishingOn_prod_iff_isVanishingOn_sectionKernelOperator hO₁ hO₂)
 
-/-- **The support of a Schwartz kernel.** A pair `(x, y)` lies outside the support of the kernel `K`
-exactly when there are neighbourhoods `O₁` of `x` and `O₂` of `y` such that the operator with
-kernel `K` sends every test supported in `O₂` to a distributional section vanishing on `O₁`. -/
+/-- *The support of a Schwartz kernel.* A pair $`(x, y)` lies outside the support of the kernel
+{lean}`K` exactly when there are neighbourhoods $`O_1` of {lean}`x` and $`O_2` of {lean}`y` such
+that the operator with kernel {lean}`K` sends every test supported in $`O_2` to a distributional
+section vanishing on $`O_1`. -/
 theorem notMem_dsupport_iff_isVanishingOn_sectionKernelOperator
     {K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} {x : M} {y : N} :
     (x, y) ∉ dsupport K ↔ ∃ O₁ ∈ 𝓝 x, ∃ O₂ ∈ 𝓝 y, ∀ s : BundleTest J G W,
@@ -191,10 +206,11 @@ theorem notMem_dsupport_iff_isVanishingOn_sectionKernelOperator
         interior_subset)
       ⟨mem_interior_iff_mem_nhds.2 hO₁, mem_interior_iff_mem_nhds.2 hO₂⟩
 
-/-- **The restriction of a Schwartz kernel to an open product is determined by the restriction of
-its operator, and conversely.** For open sets `O₁ ⊆ M` and `O₂ ⊆ N`, the kernels `K` and `K'` agree
-on the tests supported in `O₁ × O₂` exactly when `⟨A_K s, φ⟩ = ⟨A_K' s, φ⟩` for all tests `s`
-supported in `O₂` and dual-density tests `φ` supported in `O₁`. -/
+/-- *The restriction of a Schwartz kernel to an open product is determined by the restriction of its
+operator, and conversely.* For open sets $`O_1 \subseteq M` and $`O_2 \subseteq N`, the kernels
+{lean}`K` and {lean}`K'` agree on the tests supported in $`O_1 \times O_2` exactly when
+$`\langle A_K s, \varphi\rangle = \langle A_K' s, \varphi\rangle` for all tests $`s` supported in
+{lean}`O₂` and dual-density tests $`\varphi` supported in {lean}`O₁`. -/
 theorem forall_eq_iff_forall_sectionKernelOperator_apply_eq
     {K K' : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} {O₁ : Set M}
     {O₂ : Set N} (hO₁ : IsOpen O₁) (hO₂ : IsOpen O₂) :
@@ -210,10 +226,10 @@ theorem forall_eq_iff_forall_sectionKernelOperator_apply_eq
 
 /-! ### Proper support -/
 
-/-- **Proper support over `N`.** The support of the Schwartz kernel `K` meets every `M × L`, for
-`L ⊆ N` compact, in a compact set exactly when for every compact `L ⊆ N` there is a compact
-`L' ⊆ M` containing the supports of the images under the operator with kernel `K` of all tests
-supported in `L`. -/
+/-- *Proper support over {lean}`N`.* The support of the Schwartz kernel {lean}`K` meets every
+$`M \times L`, for $`L \subseteq N` compact, in a compact set exactly when for every compact
+$`L \subseteq N` there is a compact $`L' \subseteq M` containing the supports of the images under
+the operator with kernel {lean}`K` of all tests supported in $`L`. -/
 theorem forall_isCompact_dsupport_inter_univ_prod_iff_dsupport_sectionKernelOperator_subset
     {K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} :
     (∀ L : Set N, IsCompact L → IsCompact (dsupport K ∩ univ ×ˢ L)) ↔
@@ -236,10 +252,10 @@ theorem forall_isCompact_dsupport_inter_univ_prod_iff_dsupport_sectionKernelOper
   by_contra hpL'
   exact disjoint_left.1 hdisj ⟨hpL', hLL₁ hp.2.2⟩ hp.1
 
-/-- **Proper support over `M`.** The support of the Schwartz kernel `K` meets every `K₀ × N`, for
-`K₀ ⊆ M` compact, in a compact set exactly when for every compact `K₀ ⊆ M` there is a compact
-`K' ⊆ N` such that the operator with kernel `K` sends every test vanishing near `K'` to a
-distributional section whose support misses `K₀`. -/
+/-- *Proper support over {lean}`M`.* The support of the Schwartz kernel {lean}`K` meets every
+$`K_0 \times N`, for $`K_0 \subseteq M` compact, in a compact set exactly when for every compact
+$`K_0 \subseteq M` there is a compact $`K' \subseteq N` such that the operator with kernel {lean}`K`
+sends every test vanishing near $`K'` to a distributional section whose support misses $`K_0`. -/
 theorem forall_isCompact_dsupport_inter_prod_univ_iff_disjoint_dsupport_sectionKernelOperator
     {K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)} :
     (∀ K₀ : Set M, IsCompact K₀ → IsCompact (dsupport K ∩ K₀ ×ˢ univ)) ↔

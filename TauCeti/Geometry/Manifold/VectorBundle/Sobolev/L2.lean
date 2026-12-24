@@ -10,77 +10,88 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
 import TauCeti.Geometry.Manifold.Sobolev.L2
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev space `H⁰(M; E)` of a compact manifold is `L²(M; E)`
+# The Sobolev space $`H^0(M; E)` of a compact manifold is $`L^2(M; E)`
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `E → M` a smooth complex vector bundle with
-finite-dimensional model fibre `V`, whose fibres carry Hermitian inner products with continuous
-norms (`TauCeti.ContinuousFiberNorm`). The Sobolev space `H^s(M; E)`
-(`TauCeti.sectionChartSobolevSpace`) of charts `eᵢ` with cutoffs `ψᵢ`, trivializations `tᵢ`,
-functions `ρᵢ` supported in their base sets and a basis `(b_k)` of `V` is the completion of the
-smooth sections in the norm `(∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖²_{H^s})^{1/2}`. Let `μ` be a
-finite measure on `M` with a smooth positive density (`TauCeti.HasSmoothPositiveDensity`), such as
-a Riemannian volume. This file shows that at order `s = 0` the chart norm and the norm of
-`L²(E, μ)` (`TauCeti.LpSection`), `‖u‖² = ∫ ‖u x‖² dμ`, are equivalent on smooth sections:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`E \to M` a smooth complex vector
+bundle with finite-dimensional model fibre $`V`, whose fibres carry Hermitian inner products with
+continuous norms ({name}`TauCeti.ContinuousFiberNorm`). The Sobolev space $`H^s(M; E)`
+({name}`TauCeti.sectionChartSobolevSpace`) of charts $`e_i` with cutoffs $`\psi_i`, trivializations
+$`t_i`, functions $`\rho_i` supported in their base sets and a basis $`(b_k)` of $`V` is the
+completion of the smooth sections in the norm
+$`\left(\sum_i \sum_k \|\psi_i \cdot (\rho_i \, b_k^*(t_i(u)) \circ e_i^{-1})\|^2_{H^s}\right)^{1/2}`.
+Let $`\mu` be a finite measure on $`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume. This file shows that at
+order $`s = 0` the chart norm and the norm of $`L^2(E, \mu)` ({name}`TauCeti.LpSection`),
+$`\|u\|^2 = \int \|u(x)\|^2 \, d\mu`, are equivalent on smooth sections:
 
-`c ‖u‖_{L²(E, μ)} ≤ (∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖²_{L²})^{1/2} ≤ C ‖u‖_{L²(E, μ)}`
+$`c \|u\|_{L^2(E, \mu)} \le \left(\sum_i \sum_k \|\psi_i \cdot (\rho_i \, b_k^*(t_i(u)) \circ e_i^{-1})\|^2_{L^2}\right)^{1/2} \le C \|u\|_{L^2(E, \mu)}`
 
-(`TauCeti.exists_norm_sectionChartReading_zero_le_norm_toLp` and
-`TauCeti.exists_norm_toLp_le_norm_sectionChartReading_zero`), the lower bound for chart data whose
-cutoffs read on `M` add up to `1` and with `ρᵢ = 1` on `eᵢ⁻¹(supp ψᵢ)`. Since the smooth sections
-are dense in both spaces (`ContMDiffSection.denseRange_toLp`), the identity of smooth sections
-extends to an isomorphism of Banach spaces `H⁰(M; E) ≃ L²(E, μ)`
-(`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection`). It is not an isometry: the chart norm
-depends on the chart data, while the `L²` norm depends on `μ` and on the fibre metric. This is the
-bundle version of `TauCeti.chartSobolevSpaceZeroEquivLp`, for functions.
+({forward}`TauCeti.exists_norm_sectionChartReading_zero_le_norm_toLp` and
+{forward}`TauCeti.exists_norm_toLp_le_norm_sectionChartReading_zero`), the lower bound for chart
+data whose cutoffs read on $`M` add up to $`1` and with $`\rho_i = 1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))`. Since the smooth sections are dense in both spaces
+({name}`ContMDiffSection.denseRange_toLp`), the identity of smooth sections extends to an
+isomorphism of Banach spaces $`H^0(M; E) \simeq L^2(E, \mu)`
+({forward}`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection`). It is not an isometry: the chart
+norm depends on the chart data, while the $`L^2` norm depends on $`\mu` and on the fibre metric.
+This is the bundle version of {name}`TauCeti.chartSobolevSpaceZeroEquivLp`, for functions.
 
-The `L²` inner product `∫ ⟪u x, v x⟫ dμ` is the one in which formal adjoints of operators between
-sections are taken, so this isomorphism lets pseudodifferential operators between bundles, which
-act on the spaces `H^s(M; E)` (`TauCeti.sectionChartSobolevExtension`), be read as operators in
-`L²(E, μ)`. For `s ≥ 0` the space `H^s(M; E)` is a subspace of `L²(E, μ)`
-(`TauCeti.sectionChartSobolevToLpSection`, injective by
-`TauCeti.sectionChartSobolevToLpSection_injective`), and the smooth sections are exactly the
-elements of `L²(E, μ)` lying in all of them
-(`TauCeti.exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection`). If `Q` is a
-formal adjoint of `P` for `μ` and the fibre metrics, then any extensions of `P` and `Q` to the
-Sobolev scale are adjoint for the `L²` inner product
-(`TauCeti.inner_sectionChartSobolevToLpSection_eq_of_forall_integral_inner_eq`).
+The $`L^2` inner product $`\int \langle u(x), v(x) \rangle \, d\mu` is the one in which formal
+adjoints of operators between sections are taken, so this isomorphism lets pseudodifferential
+operators between bundles, which act on the spaces $`H^s(M; E)`
+({name}`TauCeti.sectionChartSobolevExtension`), be read as operators in $`L^2(E, \mu)`. For
+$`s \ge 0` the space $`H^s(M; E)` is a subspace of $`L^2(E, \mu)`
+({forward}`TauCeti.sectionChartSobolevToLpSection`, injective by
+{forward}`TauCeti.sectionChartSobolevToLpSection_injective`), and the smooth sections are exactly
+the elements of $`L^2(E, \mu)` lying in all of them
+({forward}`TauCeti.exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection`). If $`Q` is
+a formal adjoint of $`P` for $`\mu` and the fibre metrics, then any extensions of $`P` and $`Q` to
+the Sobolev scale are adjoint for the $`L^2` inner product
+({forward}`TauCeti.inner_sectionChartSobolevToLpSection_eq_of_forall_integral_inner_eq`).
 
 ## The argument
 
-The bounds reduce to the scalar chart estimates of `TauCeti.chartSobolevSpaceZeroEquivLp`, applied
-to the frame coefficients `fᵢₖ = ρᵢ b_k*(tᵢ u)`, which are smooth functions on `M`. Over the
-compact support of `ρᵢ`, inside the base set of `tᵢ`, the fibre norms and the norm of `V` are
-uniformly comparable (`Bundle.Trivialization.exists_norm_symm_le_and_norm_le_of_isCompact`).
-For the upper bound, `|fᵢₖ(x)| ≤ D ‖u x‖`, so the `L²(μ)` norm of `fᵢₖ`, which controls that of its
-reading `ψᵢ · (fᵢₖ ∘ eᵢ⁻¹)` (`TauCeti.exists_eLpNorm_cutoffPushforwardSchwartz_le`), is at most
-`D ‖u‖_{L²(E, μ)}`. For the lower bound, `u = ∑ᵢ Ψᵢ u` with `Ψᵢ = ψᵢ ∘ eᵢ`. Where `Ψᵢ ≠ 0`,
-`ρᵢ = 1` and `u x = tᵢ⁻¹ (∑ₖ b_k*(tᵢ u x) b_k)`, so `‖Ψᵢ(x) u x‖ ≤ D ∑ₖ |Ψᵢ(x) fᵢₖ(x)|`, and the
-`L²(μ)` norm of `Ψᵢ fᵢₖ` is controlled by that of the reading of `fᵢₖ`
-(`TauCeti.exists_eLpNorm_mulLeft_ofReal_cutoffPullback_le`).
+The bounds reduce to the scalar chart estimates of {name}`TauCeti.chartSobolevSpaceZeroEquivLp`,
+applied to the frame coefficients $`f_{ik} = \rho_i(b_k)\cdot(t_i(u))`, which are smooth functions
+on $`M`. Over the compact support of $`\rho_i`, inside the base set of $`t_i`, the fibre norms and
+the norm of $`V` are uniformly comparable
+({name}`Bundle.Trivialization.exists_norm_symm_le_and_norm_le_of_isCompact`). For the upper bound,
+$`|f_{ik}(x)| \le D \|u x\|`, so the $`L^2(\mu)` norm of $`f_{ik}`, which controls that of its
+reading $`\psi_i \cdot (f_{ik} \circ e_i^{-1})`
+({name}`TauCeti.exists_eLpNorm_cutoffPushforwardSchwartz_le`), is at most $`D \|u\|_{L^2(E, \mu)}`.
+For the lower bound, $`u = \sum_i \Psi_i u` with $`\Psi_i = \psi_i \circ e_i`. Where
+$`\Psi_i \ne 0`, $`\rho_i = 1` and $`u(x) = t_i^{-1}\left(\sum_k b_k^*(t_i(u(x))) \, b_k\right)`, so
+$`\|\Psi_i(x) u(x)\| \le D \sum_k |\Psi_i(x) f_{ik}(x)|`, and the $`L^2(\mu)` norm of
+$`\Psi_i f_{ik}` is controlled by that of the reading of $`f_{ik}`
+({name}`TauCeti.exists_eLpNorm_mulLeft_ofReal_cutoffPullback_le`).
 
 ## Main results
 
-* `TauCeti.exists_norm_sectionChartReading_zero_le_norm_toLp`: the chart norm of order `0` is
-  bounded by the `L²(E, μ)` norm.
-* `TauCeti.exists_norm_toLp_le_norm_sectionChartReading_zero`: for a chart partition, the
-  `L²(E, μ)` norm is bounded by the chart norm of order `0`.
-* `TauCeti.sectionChartSobolevSpaceZeroEquivLpSection`: the isomorphism `H⁰(M; E) ≃ L²(E, μ)`
-  extending the identity of smooth sections
-  (`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace`).
-* `TauCeti.sectionChartSobolevToLpSection`: the injection `H^s(M; E) → L²(E, μ)` for `s ≥ 0`.
-* `TauCeti.exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection`: the sections of
-  `L²` lying in every `H^s(M; E)` are the smooth ones.
-* `TauCeti.isCompactOperator_sectionChartSobolevToLpSection`: for `s > 0` it is compact.
-* `TauCeti.inner_sectionChartSobolevToLpSection_eq_of_forall_integral_inner_eq`: extensions of
-  formally adjoint operators between bundles are adjoint in `L²`.
+* {forward}`TauCeti.exists_norm_sectionChartReading_zero_le_norm_toLp`: the chart norm of order $`0`
+  is bounded by the $`L^2(E, \mu)` norm.
+* {forward}`TauCeti.exists_norm_toLp_le_norm_sectionChartReading_zero`: for a chart partition, the
+  $`L^2(E, \mu)` norm is bounded by the chart norm of order $`0`.
+* {forward}`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection`: the isomorphism
+  $`H^0(M; E) \simeq L^2(E, \mu)` extending the identity of smooth sections
+  ({forward}`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace`).
+* {forward}`TauCeti.sectionChartSobolevToLpSection`: the injection $`H^s(M; E) \to L^2(E, \mu)` for
+  $`s \ge 0`.
+* {forward}`TauCeti.exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection`: the
+  sections of $`L^2` lying in every $`H^s(M; E)` are the smooth ones.
+* {forward}`TauCeti.isCompactOperator_sectionChartSobolevToLpSection`: for $`s > 0` it is compact.
+* {forward}`TauCeti.inner_sectionChartSobolevToLpSection_eq_of_forall_integral_inner_eq`: extensions
+  of formally adjoint operators between bundles are adjoint in $`L^2`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles over compact manifolds, defined through charts,
-  local frames and a partition of unity; `H⁰` is `L²`).
+  local frames and a partition of unity; $`H^0` is $`L^2`).
 -/
 
 public section
@@ -102,10 +113,11 @@ variable {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, NormedAdd
   [∀ x, NormedSpace ℂ (E x)] [FiberBundle V E] [VectorBundle ℝ V E] [VectorBundle ℂ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [ContinuousFiberNorm V E]
 
-/-- Where a smooth function `Ψ` does not vanish, let `ρ = 1`. Then `Ψ u`, for a section `u`, is
-bounded by a constant times the sum of the norms of `Ψ` times the cut-off frame coefficients
-`ρ b_k*(t u)` in a basis `(b_k)`, since `Ψ u = ∑ₖ Ψ ρ b_k*(t u) · ρ t⁻¹ b_k`
-(`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`). -/
+/-- Where a smooth function {lean}`Ψ` does not vanish, let $`\rho = 1`. Then $`\Psi u`, for a
+section $`u`, is bounded by a constant times the sum of the norms of {lean}`Ψ` times the cut-off
+frame coefficients $`\rho(b_k)\cdot(t(u))` in a basis $`(b_k)`, since
+$`\Psi u = \sum_k \Psi \rho \, b_k^*(t(u)) \cdot \rho \, t^{-1} b_k`
+({name}`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`). -/
 private theorem exists_norm_smul_apply_le_sum (t : Trivialization V (π V E))
     [MemTrivializationAtlas t] (ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
     (hρ : tsupport ρ ⊆ t.baseSet) (hρc : HasCompactSupport ρ) {κ : Type*} [Fintype κ]
@@ -145,12 +157,13 @@ variable [T2Space M] [CompactSpace M] [SecondCountableTopology M] [MeasurableSpa
   (ρ : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : ∀ i, tsupport (ρ i) ⊆ (t i).baseSet)
   (b : Module.Basis κ ℂ V)
 
-/-- **The chart norm of order `0` is bounded by the `L²(E, μ)` norm.** For a measure `μ` with a
-smooth positive density, charts `eᵢ` with cutoffs `ψᵢ`, trivializations `tᵢ` and a basis
-`(b_k)` of the model fibre, there is a constant `C` such that every smooth section `u` of `E`
-satisfies
+/-- *The chart norm of order $`0` is bounded by the $`L^2(E, \mu)` norm.* For a measure {lean}`μ`
+with a smooth positive density, charts $`e_i` with cutoffs $`\psi_i`, trivializations $`t_i` and a
+basis $`(b_k)` of the model fibre, there is a constant $`C` such that every smooth section $`u` of
+{lean}`E` satisfies
 
-`(∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖²_{L²})^{1/2} ≤ C ‖u‖_{L²(E, μ)}`. -/
+$`\left(\sum_i \sum_k \|\psi_i \cdot (\rho_i \, b_k^*(t_i(u)) \circ e_i^{-1})\|^2_{L^2}\right)^{1/2} \le C \|u\|_{L^2(E, \mu)}`.
+-/
 theorem exists_norm_sectionChartReading_zero_le_norm_toLp
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ) :
     ∃ C, ∀ u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
@@ -171,12 +184,14 @@ theorem exists_norm_sectionChartReading_zero_le_norm_toLp
           ((hC ik.1 f).trans (by rw [mul_assoc]; gcongr; exact hD ik u))
     _ = _ := by simp only [ENNReal.toReal_mul, ENNReal.coe_toReal]
 
-/-- **The `L²(E, μ)` norm is bounded by the chart norm of order `0`.** For a measure `μ` with a
-smooth positive density, cutoffs `ψᵢ` in charts `eᵢ` whose readings on `M` add up to `1`,
-trivializations `tᵢ` and functions `ρᵢ` equal to `1` on `eᵢ⁻¹(supp ψᵢ)`, and a basis `(b_k)` of
-the model fibre, there is a constant `C` such that every smooth section `u` of `E` satisfies
+/-- *The $`L^2(E, \mu)` norm is bounded by the chart norm of order $`0`.* For a measure {lean}`μ`
+with a smooth positive density, cutoffs $`\psi_i` in charts $`e_i` whose readings on {lean}`M` add
+up to $`1`, trivializations $`t_i` and functions $`\rho_i` equal to $`1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))`, and a basis $`(b_k)` of the model fibre, there is a
+constant $`C` such that every smooth section $`u` of {lean}`E` satisfies
 
-`‖u‖_{L²(E, μ)} ≤ C (∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖²_{L²})^{1/2}`. -/
+$`\|u\|_{L^2(E, \mu)} \le C \left(\sum_i \sum_k \|\psi_i \cdot (\rho_i \, b_k^*(t_i(u)) \circ e_i^{-1})\|^2_{L^2}\right)^{1/2}`.
+-/
 theorem exists_norm_toLp_le_norm_sectionChartReading_zero
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -236,7 +251,7 @@ theorem exists_norm_toLp_le_norm_sectionChartReading_zero
 
 end Normed
 
-/-! ### The isomorphism `H⁰(M; E) ≃ L²(M; E)` -/
+/-! ### The isomorphism $`H^0(M; E) \simeq L^2(M; E)` -/
 
 variable {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, NormedAddCommGroup (E x)]
   [∀ x, InnerProductSpace ℂ (E x)] [FiberBundle V E] [VectorBundle ℝ V E] [VectorBundle ℂ V E]
@@ -254,14 +269,15 @@ variable {E : M → Type*} [TopologicalSpace (TotalSpace V E)] [∀ x, NormedAdd
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
 variable (μ) in
-/-- **`H⁰(M; E)` is `L²(M; E)`.** For a chart partition of a compact manifold, whose cutoffs read
-on `M` add up to `1`, functions `ρᵢ` equal to `1` on `eᵢ⁻¹(supp ψᵢ)`, a finite measure `μ` with
-a smooth positive density and Hermitian fibres with continuous norms, the Sobolev space
-`H⁰(M; E)` of these data is isomorphic as a Banach space to `L²(E, μ)`, through the isomorphism
-that sends the chart readings of a smooth section to its class in `L²(E, μ)`
-(`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace`). It is not an
-isometry: the chart norm depends on the charts, frames and basis, while the `L²` norm depends on
-`μ` and on the fibre metric. -/
+/-- *$`H^0(M; E)` is $`L^2(M; E)`.* For a chart partition of a compact manifold, whose cutoffs read
+on {lean}`M` add up to $`1`, functions $`\rho_i` equal to $`1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))`, a finite measure {lean}`μ` with a smooth positive density
+and Hermitian fibres with continuous norms, the Sobolev space $`H^0(M; E)` of these data is
+isomorphic as a Banach space to $`L^2(E, \mu)`, through the isomorphism that sends the chart
+readings of a smooth section to its class in $`L^2(E, \mu)`
+({forward}`TauCeti.sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace`). It is
+not an isometry: the chart norm depends on the charts, frames and basis, while the $`L^2` norm
+depends on {lean}`μ` and on the fibre metric. -/
 def sectionChartSobolevSpaceZeroEquivLpSection :
     sectionChartSobolevSpace he ψ t ρ hρ b 0 ≃L[ℂ] LpSection ℂ V E 2 μ :=
   (LinearEquiv.refl ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯).extend
@@ -288,13 +304,14 @@ theorem sectionChartSobolevSpaceZeroEquivLpSection_symm_toLp
   rw [← sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace he ψ t ρ hρ b hμ hψ
     hρψ u, ContinuousLinearEquiv.symm_apply_apply]
 
-/-! ### The Sobolev spaces of nonnegative order in `L²(M; E)` -/
+/-! ### The Sobolev spaces of nonnegative order in $`L^2(M; E)` -/
 
 variable (μ) in
-/-- For `s ≥ 0`, the Sobolev space `H^s(M; E)` as a subspace of `L²(E, μ)`: the inclusion
-`H^s(M; E) ⊆ H⁰(M; E)` followed by the isomorphism `H⁰(M; E) ≃ L²(E, μ)`. It is injective
-(`TauCeti.sectionChartSobolevToLpSection_injective`) and sends the chart readings of a smooth
-section to its class in `L²` (`TauCeti.sectionChartSobolevToLpSection_toSectionChartSobolevSpace`).
+/-- For $`s \ge 0`, the Sobolev space $`H^s(M; E)` as a subspace of $`L^2(E, \mu)`: the inclusion
+$`H^s(M; E) \subseteq H^0(M; E)` followed by the isomorphism $`H^0(M; E) \simeq L^2(E, \mu)`. It is
+injective ({forward}`TauCeti.sectionChartSobolevToLpSection_injective`) and sends the chart readings
+of a smooth section to its class in $`L^2`
+({forward}`TauCeti.sectionChartSobolevToLpSection_toSectionChartSobolevSpace`).
 -/
 def sectionChartSobolevToLpSection {s : ℝ} (hs : 0 ≤ s) :
     sectionChartSobolevSpace he ψ t ρ hρ b s →L[ℂ] LpSection ℂ V E 2 μ :=
@@ -302,8 +319,8 @@ def sectionChartSobolevToLpSection {s : ℝ} (hs : 0 ≤ s) :
       sectionChartSobolevSpace he ψ t ρ hρ b 0 →L[ℂ] LpSection ℂ V E 2 μ) ∘L
     sectionChartSobolevInclusion he ψ t ρ hρ b hs
 
-/-- `TauCeti.sectionChartSobolevToLpSection` is the inclusion `H^s(M; E) ⊆ H⁰(M; E)` followed by
-`H⁰(M; E) ≃ L²(E, μ)`. -/
+/-- {name}`TauCeti.sectionChartSobolevToLpSection` is the inclusion $`H^s(M; E) \subseteq H^0(M; E)`
+followed by $`H^0(M; E) \simeq L^2(E, \mu)`. -/
 theorem sectionChartSobolevToLpSection_apply {s : ℝ} (hs : 0 ≤ s)
     (x : sectionChartSobolevSpace he ψ t ρ hρ b s) :
     sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ hs x =
@@ -311,8 +328,8 @@ theorem sectionChartSobolevToLpSection_apply {s : ℝ} (hs : 0 ≤ s)
         (sectionChartSobolevInclusion he ψ t ρ hρ b hs x) :=
   (rfl)
 
-/-- `TauCeti.sectionChartSobolevToLpSection` sends the chart readings of a smooth section to its
-class in `L²`. -/
+/-- {name}`TauCeti.sectionChartSobolevToLpSection` sends the chart readings of a smooth section to
+its class in $`L^2`. -/
 @[simp]
 theorem sectionChartSobolevToLpSection_toSectionChartSobolevSpace {s : ℝ} (hs : 0 ≤ s)
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -321,8 +338,8 @@ theorem sectionChartSobolevToLpSection_toSectionChartSobolevSpace {s : ℝ} (hs 
       ContMDiffSection.toLp 2 μ u := by
   simp [sectionChartSobolevToLpSection]
 
-/-- On `H⁰(M; E)`, `TauCeti.sectionChartSobolevToLpSection` is the isomorphism
-`H⁰(M; E) ≃ L²(E, μ)`. -/
+/-- On $`H^0(M; E)`, {name}`TauCeti.sectionChartSobolevToLpSection` is the isomorphism
+$`H^0(M; E) \simeq L^2(E, \mu)`. -/
 @[simp]
 theorem sectionChartSobolevToLpSection_zero :
     sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ (le_refl (0 : ℝ)) =
@@ -331,8 +348,9 @@ theorem sectionChartSobolevToLpSection_zero :
   rw [sectionChartSobolevToLpSection, sectionChartSobolevInclusion_self,
     ContinuousLinearMap.one_def, ContinuousLinearMap.comp_id]
 
-/-- `TauCeti.sectionChartSobolevToLpSection` is compatible with the inclusions: for `0 ≤ r ≤ s`,
-the image in `L²(E, μ)` of the inclusion in `H^r(M; E)` of `x ∈ H^s(M; E)` is the image of `x`. -/
+/-- {name}`TauCeti.sectionChartSobolevToLpSection` is compatible with the inclusions: for
+$`0 \le r \le s`, the image in $`L^2(E, \mu)` of the inclusion in $`H^r(M; E)` of $`x \in H^s(M; E)`
+is the image of {lean}`x`. -/
 @[simp]
 theorem sectionChartSobolevToLpSection_sectionChartSobolevInclusion {r s : ℝ} (hr : 0 ≤ r)
     (h : r ≤ s) (x : sectionChartSobolevSpace he ψ t ρ hρ b s) :
@@ -343,14 +361,14 @@ theorem sectionChartSobolevToLpSection_sectionChartSobolevInclusion {r s : ℝ} 
     ← ContinuousLinearMap.comp_apply,
     sectionChartSobolevInclusion_comp_sectionChartSobolevInclusion]
 
-/-- For `s ≥ 0`, an element of `H^s(M; E)` is determined by its image in `L²(E, μ)`. -/
+/-- For $`s \ge 0`, an element of $`H^s(M; E)` is determined by its image in $`L^2(E, \mu)`. -/
 theorem sectionChartSobolevToLpSection_injective {s : ℝ} (hs : 0 ≤ s) :
     Function.Injective (sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ hs) :=
   (sectionChartSobolevSpaceZeroEquivLpSection μ he ψ t ρ hρ b hμ hψ hρψ).injective.comp
     (sectionChartSobolevInclusion_injective he ψ t ρ hρ b hs)
 
-/-- **The Sobolev spaces are nested in `L²`.** For `0 ≤ s ≤ u`, the image of `H^u(M; E)` in
-`L²(E, μ)` is contained in that of `H^s(M; E)`. -/
+/-- *The Sobolev spaces are nested in $`L^2`.* For $`0 \le s \le u`, the image of $`H^u(M; E)` in
+$`L^2(E, \mu)` is contained in that of $`H^s(M; E)`. -/
 theorem range_sectionChartSobolevToLpSection_subset {s u : ℝ} (hs : 0 ≤ s) (hsu : s ≤ u) :
     range (sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ (hs.trans hsu)) ⊆
       range (sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ hs) := by
@@ -358,8 +376,8 @@ theorem range_sectionChartSobolevToLpSection_subset {s u : ℝ} (hs : 0 ≤ s) (
   exact ⟨sectionChartSobolevInclusion he ψ t ρ hρ b hsu x,
     sectionChartSobolevToLpSection_sectionChartSobolevInclusion ..⟩
 
-/-- Equal Sobolev orders have equal images in `L²(E, μ)`, for orders that are equal but not
-definitionally so, such as `u + 0 * m` and `u`. -/
+/-- Equal Sobolev orders have equal images in $`L^2(E, \mu)`, for orders that are equal but not
+definitionally so, such as $`u + 0 \cdot m` and $`u`. -/
 theorem range_sectionChartSobolevToLpSection_congr {s s' : ℝ} (h : s = s') (hs : 0 ≤ s)
     (hs' : 0 ≤ s') :
     range (sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ hs) =
@@ -367,9 +385,10 @@ theorem range_sectionChartSobolevToLpSection_congr {s s' : ℝ} (h : s = s') (hs
   subst h
   rfl
 
-/-- **Smooth sections are the elements of every Sobolev space.** An element of `L²(E, μ)` is the
-class of a smooth section of `E` exactly when it lies in the image of `H^s(M; E)` for every
-`s ≥ 0`. This is the bundle form of `TauCeti.exists_toLp_eq_iff_forall_mem_range_chartSobolevToLp`.
+/-- *Smooth sections are the elements of every Sobolev space.* An element of $`L^2(E, \mu)` is the
+class of a smooth section of {lean}`E` exactly when it lies in the image of $`H^s(M; E)` for every
+$`s \ge 0`. This is the bundle form of
+{name}`TauCeti.exists_toLp_eq_iff_forall_mem_range_chartSobolevToLp`.
 -/
 theorem exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection
     (f : LpSection ℂ V E 2 μ) :
@@ -387,8 +406,8 @@ theorem exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection
   rw [← sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace he ψ t ρ hρ b hμ hψ
     hρψ u, hu, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The Rellich theorem in `L²`.** For `s > 0`, the inclusion `H^s(M; E) ⊆ L²(E, μ)` is a compact
-operator. -/
+/-- *The Rellich theorem in $`L^2`.* For $`s > 0`, the inclusion $`H^s(M; E) \subseteq L^2(E, \mu)`
+is a compact operator. -/
 theorem isCompactOperator_sectionChartSobolevToLpSection {s : ℝ} (hs : 0 < s) :
     IsCompactOperator (sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ hs.le) :=
   (isCompactOperator_sectionChartSobolevInclusion he ψ t ρ hρ b hs).clm_comp _
@@ -406,14 +425,16 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
   (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
   (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1)
 
-/-- **Formal adjoints are adjoint in `L²`.** Let `Q : Γ(F) → Γ(E)` be a formal adjoint of
-`P : Γ(E) → Γ(F)` for `μ` and the Hermitian fibre metrics:
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ` for all smooth sections `u` and `v`. If
-`A : H^s(M; E) → H^r(M; F)` and `B : H^{s'}(M; F) → H^{r'}(M; E)` are continuous extensions of
-`P` and `Q`, all four orders being nonnegative, then `⟪A x, y⟫ = ⟪x, B y⟫` in `L²` for all
-`x ∈ H^s(M; E)` and `y ∈ H^{s'}(M; F)`. For an operator `P` of order `m ≥ 0` with formal adjoint
-`Q`, extended to `H^m(M; E) → H⁰(M; F)` and `H^m(M; F) → H⁰(M; E)`, this says that the
-realizations of `P` and `Q` in `L²` with domains `H^m` are formally adjoint. -/
+/-- *Formal adjoints are adjoint in $`L^2`.* Let $`Q : \Gamma(F) \to \Gamma(E)` be a formal adjoint
+of $`P : \Gamma(E) \to \Gamma(F)` for {lean}`μ` and the Hermitian fibre metrics:
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu` for all smooth sections
+$`u` and $`v`. If $`A : H^s(M; E) \to H^r(M; F)` and $`B : H^{s'}(M; F) \to H^{r'}(M; E)` are
+continuous extensions of {lean}`P` and {lean}`Q`, all four orders being nonnegative, then
+$`\langle A x, y \rangle = \langle x, B y \rangle` in $`L^2` for all $`x \in H^s(M; E)` and
+$`y \in H^{s'}(M; F)`. For an operator {lean}`P` of order $`m \ge 0` with formal adjoint {lean}`Q`,
+extended to $`H^m(M; E) \to H^0(M; F)` and $`H^m(M; F) \to H^0(M; E)`, this says that the
+realizations of {lean}`P` and {lean}`Q` in $`L^2` with domains $`H^m` are formally adjoint.
+-/
 theorem inner_sectionChartSobolevToLpSection_eq_of_forall_integral_inner_eq
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}

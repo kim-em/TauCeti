@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Integral
 public import Mathlib.MeasureTheory.Function.Holder
 
+set_option doc.verso true
+
 /-!
 # Bilinear pairings of Sobolev sections
 

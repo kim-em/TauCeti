@@ -16,88 +16,107 @@ public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundleMap.CutoffFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Gluing
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.ReproducingFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of distributional sections of vector bundles
 
-Let `M` and `N` be manifolds without boundary modelled on finite-dimensional real inner product
-spaces `E` and `E'`, with `M × N` given the Euclidean product model `I.prodWithLp J`, and let `V`
-over `M` and `W` over `N` be smooth real vector bundles of finite rank. For distributional sections
-`S` of `V` and `T` of `W` (`TauCeti.BundleDistribution`), this file constructs their **external
-tensor product** `S ⊠ T` (`TauCeti.BundleDistribution.externalTensorProduct`), a distributional
-section of the external tensor product bundle `V ⊠ W` (`TauCeti.ExternalTensor`), whose fibre at
-`(x, y)` is `V x ⊗ W y`. This is the tensor product of distributions (Hörmander I, Theorem 5.1.1
-and §6.3) for distributional sections of vector bundles; the scalar case is
-`TauCeti.BundleDistribution.tensorProduct`.
+Let $`M` and $`N` be manifolds without boundary modelled on finite-dimensional real inner product
+spaces $`E` and $`E'`, with $`M \times N` given the Euclidean product model
+$`\operatorname{prodWithLp}(I, J)`, and let $`V` over $`M` and $`W` over $`N` be smooth real vector
+bundles of finite rank. For distributional sections $`S` of $`V` and $`T` of $`W`
+({name}`TauCeti.BundleDistribution`), this file constructs their *external tensor product*
+$`S \boxtimes T` ({forward}`TauCeti.BundleDistribution.externalTensorProduct`), a distributional
+section of the external tensor product bundle $`V \boxtimes W` ({name}`TauCeti.ExternalTensor`),
+whose fibre at $`(x, y)` is $`V x \otimes W y`. This is the tensor product of distributions
+(Hörmander I, Theorem 5.1.1 and §6.3) for distributional sections of vector bundles; the scalar case
+is {name}`TauCeti.BundleDistribution.tensorProduct`.
 
 The external tensor product is characterized by contraction with external tensor products of
-covector fields. Smooth sections `α` of `V* = Hom(V, ℝ)` and `β` of `W*` give the covector field
-`α ⊠ β` of `V ⊠ W`, `v ⊗ w ↦ α v * β w` (`TauCeti.externalTensorCovector`, smooth by
-`TauCeti.contMDiff_externalTensorCovector`, in
-`TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Covector`). Then
+covector fields. Smooth sections $`\alpha` of $`V^* = \operatorname{Hom}(V, \mathbb{R})` and
+$`\beta` of $`W^*` give the covector field $`\alpha \boxtimes \beta` of $`V \boxtimes W`,
+$`v \otimes w \mapsto \alpha(v) \cdot \beta(w)` ({name}`TauCeti.externalTensorCovector`, smooth by
+{name}`TauCeti.contMDiff_externalTensorCovector`, in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Covector`). Then
 
-`⟨S ⊠ T, α ⊠ β⟩ = ⟨S, α⟩ ⊗ ⟨T, β⟩`
+$`\langle S \boxtimes T, \alpha \boxtimes \beta\rangle = \langle S, \alpha\rangle \otimes \langle T, \beta\rangle`
 
-for all such `α` and `β`
-(`TauCeti.BundleDistribution.mapCLM_externalTensorCovector_externalTensorProduct`), and this
-determines `S ⊠ T` (`TauCeti.BundleDistribution.eq_externalTensorProduct_iff`). The external tensor
-product is bilinear. Its wave front set obeys Hörmander's bound (Hörmander I, Theorem 8.2.9)
+for all such $`\alpha` and $`\beta`
+({forward}`TauCeti.BundleDistribution.mapCLM_externalTensorCovector_externalTensorProduct`), and
+this determines $`S \boxtimes T`
+({forward}`TauCeti.BundleDistribution.eq_externalTensorProduct_iff`). The external tensor product is
+bilinear. Its wave front set obeys Hörmander's bound (Hörmander I, Theorem 8.2.9)
 
-`WF(S ⊠ T) ⊆ WF(S) ⊠ WF(T)`,
+$`\operatorname{WF}(S \boxtimes T) \subseteq \operatorname{WF}(S) \boxtimes \operatorname{WF}(T)`,
 
-for the tensor cone `Γ₁ ⊠ Γ₂` (`TauCeti.BundleDistribution.tensorCone`) of the nonzero covectors
-`ζ` at `(x, y)` whose restrictions to `T_x M` and `T_y N` are each `0` or a covector of `Γ₁` or
-`Γ₂` (`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset`). The cone depends only
-on `Γ₁` and `Γ₂`, so `WF(S) ⊆ Γ₁` and `WF(T) ⊆ Γ₂` give `WF(S ⊠ T) ⊆ Γ₁ ⊠ Γ₂`
-(`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset_tensorCone`), the fixed
-target cone of the external tensor product on Hörmander's spaces `𝓓'_Γ`.
+for the tensor cone $`\Gamma_1 \boxtimes \Gamma_2` ({name}`TauCeti.BundleDistribution.tensorCone`)
+of the nonzero covectors $`\zeta` at $`(x, y)` whose restrictions to $`T_x M` and $`T_y N` are each
+$`0` or a covector of $`\Gamma_1` or $`\Gamma_2`
+({forward}`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset`). The cone depends
+only on $`\Gamma_1` and $`\Gamma_2`, so $`\operatorname{WF}(S) \subseteq \Gamma_1` and
+$`\operatorname{WF}(T) \subseteq \Gamma_2` give
+$`\operatorname{WF}(S \boxtimes T) \subseteq \Gamma_1 \boxtimes \Gamma_2`
+({forward}`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset_tensorCone`), the
+fixed target cone of the external tensor product on Hörmander's spaces $`\mathcal{D}'_{\Gamma}`.
 
 ## The construction
 
-The construction follows that of the bundle product `TauCeti.BundleDistribution.bundleProduct`
-(`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.BundleProduct`), with its frame
-expansion, gluing and wave front argument adapted from frames over `M` to pairs of frames over
-`M × N`.
+The construction follows that of the bundle product
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.BundleProduct")}`TauCeti.BundleDistribution.bundleProduct`
+({module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.BundleProduct`), with
+its frame expansion, gluing and wave front argument adapted from frames over $`M` to pairs of frames
+over $`M \times N`.
 
-Take cut-off frames `eᵢ = ψ t⁻¹ bᵢ` of `V` near a point `x` and `fⱼ = ψ' t'⁻¹ cⱼ` of `W` near `y`,
-with cut-off dual frames `εⁱ` and `φʲ` (`TauCeti.FrameCutoff`). The external tensor products
-`eᵢ ⊠ fⱼ` and `εⁱ ⊠ φʲ` satisfy `∑ᵢⱼ (εⁱ ⊠ φʲ)(u) eᵢ ⊠ fⱼ = ψ(x')² ψ'(y')² u` for
-`u ∈ V x' ⊗ W y'`. Over the open set where `ψ ∘ pr₁ = ψ' ∘ pr₂ = 1` the external tensor product is
+Take cut-off frames $`e_i = \psi t^{-1} b_i` of $`V` near a point $`x` and
+$`f_j = \psi' t'^{-1} c_j` of $`W` near $`y`, with cut-off dual frames $`\varepsilon^i` and
+$`\varphi^j` ({name}`TauCeti.FrameCutoff`). The external tensor products $`e_i \boxtimes f_j` and
+$`\varepsilon^i \boxtimes \varphi^j` satisfy
+$`\sum_{i,j} (\varepsilon^i \boxtimes \varphi^j)(u)\, e_i \boxtimes f_j = \psi(x')^2 \psi'(y')^2 u`
+for $`u \in V x' \otimes W y'`. Over the open set where $`\psi \circ pr_1 = \psi' \circ pr_2 = 1`
+the external tensor product is
 
-`∑ᵢⱼ (⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩) eᵢ ⊠ fⱼ`,
+$`\sum_{i,j} (\langle S, \varepsilon^i\rangle \otimes \langle T, \varphi^j\rangle)\, e_i \boxtimes f_j`,
 
-the scalar tensor products of the contractions spread along the frame `eᵢ ⊠ fⱼ` of `V ⊠ W`.
-Contracted with `α ⊠ β`, this is `∑ᵢⱼ (α(eᵢ) ⟨S, εⁱ⟩) ⊗ (β(fⱼ) ⟨T, φʲ⟩)`, since multiplying a
-scalar tensor product by `(x, y) ↦ f x g y` multiplies its factors by `f` and `g`
-(`TauCeti.BundleDistribution.smulLeftDualCLM_tensorProduct`), and the scalar tensor product is
-bilinear. As `∑ᵢ α(eᵢ) ⟨S, εⁱ⟩ = ψ² ⟨S, α⟩`
-(`TauCeti.FrameCutoff.sum_smulLeftDualCLM_mapCLM_dualFrame`), it is
-`(ψ² ⊠ ψ'²) (⟨S, α⟩ ⊗ ⟨T, β⟩)`, which is `⟨S, α⟩ ⊗ ⟨T, β⟩` where both cutoffs are `1`.
-Expanding a test in the frame of a second pair of cutoffs then shows that the local products of two
-pairs agree on their overlap, so they glue (`TauCeti.BundleTest.glue`) to `S ⊠ T`. Near each point
-the wave front set of `S ⊠ T` is that of a finite sum of scalar tensor products
-`⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩` spread along smooth sections, so the scalar bound
-`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone` applies, since
-contractions do not enlarge wave front sets.
+the scalar tensor products of the contractions spread along the frame $`e_i \boxtimes f_j` of
+$`V \boxtimes W`. Contracted with $`\alpha \boxtimes \beta`, this is
+$`\sum_{i,j} (\alpha(e_i) \langle S, \varepsilon^i\rangle) \otimes (\beta(f_j) \langle T, \varphi^j\rangle)`,
+since multiplying a scalar tensor product by $`(x, y) \mapsto f x g y` multiplies its factors by
+$`f` and $`g` ({name}`TauCeti.BundleDistribution.smulLeftDualCLM_tensorProduct`), and the scalar
+tensor product is bilinear. As
+$`\sum_i \alpha(e_i) \langle S, \varepsilon^i\rangle = \psi^2 \langle S, \alpha\rangle`
+({name}`TauCeti.FrameCutoff.sum_smulLeftDualCLM_mapCLM_dualFrame`), it is
+$`(\psi^2 \boxtimes \psi'^2) (\langle S, \alpha\rangle \otimes \langle T, \beta\rangle)`, which is
+$`\langle S, \alpha\rangle \otimes \langle T, \beta\rangle` where both cutoffs are $`1`. Expanding a
+test in the frame of a second pair of cutoffs then shows that the local products of two pairs agree
+on their overlap, so they glue ({name}`TauCeti.BundleTest.glue`) to $`S \boxtimes T`. Near each
+point the wave front set of $`S \boxtimes T` is that of a finite sum of scalar tensor products
+$`\langle S, \varepsilon^i\rangle \otimes \langle T, \varphi^j\rangle` spread along smooth sections,
+so the scalar bound {name}`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`
+applies, since contractions do not enlarge wave front sets.
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.externalTensorProduct`: the external tensor product `S ⊠ T`, a
-  distributional section of `V ⊠ W`.
-* `TauCeti.BundleDistribution.mapCLM_externalTensorCovector_externalTensorProduct`,
-  `TauCeti.BundleDistribution.eq_externalTensorProduct_iff`:
-  `⟨S ⊠ T, α ⊠ β⟩ = ⟨S, α⟩ ⊗ ⟨T, β⟩`, and this characterizes `S ⊠ T`.
-* `TauCeti.BundleDistribution.smulLeftDualCLM_mapCLM_externalTensorProduct`: near a point, the
-  contraction of `S ⊠ T` with any smooth covector field `γ` of `V ⊠ W` is
-  `∑ᵢⱼ γ(eᵢ ⊠ fⱼ) (⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩)`, for the external tensor products `eᵢ ⊠ fⱼ` of cut-off
-  frames (`TauCeti.FrameCutoff.externalTensorFrame`).
-* `TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset`,
-  `TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset_tensorCone`: Hörmander's
-  bound for the wave front set of `S ⊠ T`.
+* {forward}`TauCeti.BundleDistribution.externalTensorProduct`: the external tensor product
+  $`S \boxtimes T`, a distributional section of $`V \boxtimes W`.
+* {forward}`TauCeti.BundleDistribution.mapCLM_externalTensorCovector_externalTensorProduct`,
+  {forward}`TauCeti.BundleDistribution.eq_externalTensorProduct_iff`:
+  $`\langle S \boxtimes T, \alpha \boxtimes \beta\rangle = \langle S, \alpha\rangle \otimes \langle T, \beta\rangle`,
+  and this characterizes $`S \boxtimes T`.
+* {forward}`TauCeti.BundleDistribution.smulLeftDualCLM_mapCLM_externalTensorProduct`: near a point,
+  the contraction of $`S \boxtimes T` with any smooth covector field $`\gamma` of $`V \boxtimes W`
+  is
+  $`\sum_{i,j} \gamma(e_i \boxtimes f_j) (\langle S, \varepsilon^i\rangle \otimes \langle T, \varphi^j\rangle)`,
+  for the external tensor products $`e_i \boxtimes f_j` of cut-off frames
+  ({forward}`TauCeti.FrameCutoff.externalTensorFrame`).
+* {forward}`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset`,
+  {forward}`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset_tensorCone`:
+  Hörmander's bound for the wave front set of $`S \boxtimes T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.1.1 (the tensor product of distributions), §6.3 (distributions on
   manifolds, with values in vector bundles) and Theorem 8.2.9 (the wave front set of a tensor
   product).
@@ -135,8 +154,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 
 namespace FrameCutoff
 
-/-- The external tensor product `eᵢ ⊠ fⱼ` of the cut-off frames of a pair of frame cutoffs of `V`
-and `W`, a smooth section of `V ⊠ W` for the Euclidean product model of `M × N`. -/
+/-- The external tensor product $`e_i \boxtimes f_j` of the cut-off frames of a pair of frame
+cutoffs of {lean}`V` and {lean}`W`, a smooth section of $`V \boxtimes W` for the Euclidean product
+model of $`M \times N`. -/
 def externalTensorFrame (d : FrameCutoff I F V × FrameCutoff J F' W)
     (i : Fin (Module.finrank ℝ F)) (j : Fin (Module.finrank ℝ F')) :
     Cₛ^∞⟮I.prodWithLp J; ProjectiveTensor ℝ F F', ExternalTensor ℝ V W⟯ :=
@@ -154,9 +174,9 @@ theorem externalTensorFrame_apply (d : FrameCutoff I F V × FrameCutoff J F' W)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] [FiniteDimensional ℝ E'] [T2Space N]
   [IsManifold J ∞ N] in
-/-- **Expansion in a pair of cut-off frames.** The frames `eᵢ ⊠ fⱼ` and the dual frames
-`εⁱ ⊠ φʲ` of a pair of cutoffs `ψ`, `ψ'` reproduce a vector of `V ⊠ W` at `p` up to the factor
-`ψ(p.1)² ψ'(p.2)²`. -/
+/-- *Expansion in a pair of cut-off frames.* The frames $`e_i \boxtimes f_j` and the dual frames
+$`\varepsilon^i \boxtimes \varphi^j` of a pair of cutoffs $`\psi`, $`\psi'` reproduce a vector of
+$`V \boxtimes W` at {lean}`p` up to the factor $`\psi(p_1)^2 \psi'(p_2)^2`. -/
 private theorem sum_sum_externalTensorCovector_smul_externalTensorFrame
     (d : FrameCutoff I F V × FrameCutoff J F' W) (p : M × N) (u : ExternalTensor ℝ V W p) :
     ∑ i, ∑ j, externalTensorCovector (d.1.dualFrame i) (d.2.dualFrame j) p u •
@@ -200,17 +220,19 @@ variable [I.Boundaryless] [J.Boundaryless] [SigmaCompactSpace M] [SigmaCompactSp
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
   (S : BundleDistribution I M F V) (T : BundleDistribution J N F' W)
 
-/-- The external tensor product over the domain of a pair `d` of cut-off frames of `V` and `W`:
-`∑ᵢⱼ (⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩) eᵢ ⊠ fⱼ`, for the cut-off frames `eᵢ`, `fⱼ` and dual frames `εⁱ`,
-`φʲ`. -/
+/-- The external tensor product over the domain of a pair {lean}`d` of cut-off frames of {lean}`V`
+and {lean}`W`:
+$`\sum_{i,j} (\langle S, \varepsilon^i\rangle \otimes \langle T, \varphi^j\rangle)\, e_i \boxtimes f_j`,
+for the cut-off frames $`e_i`, $`f_j` and dual frames $`\varepsilon^i`, $`\varphi^j`. -/
 private def localTensor (d : FrameCutoff I F V × FrameCutoff J F' W) :
     BundleDistribution (I.prodWithLp J) (M × N) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) :=
   ∑ i, ∑ j, mapCLM (contMDiff_toSpanSingletonSection (externalTensorFrame d i j))
     ((mapCLM (d.1.contMDiff_dualFrame i) S).tensorProduct (mapCLM (d.2.contMDiff_dualFrame j) T))
 
-/-- **The local external tensor product on contracted tests.** Over the set where the cutoffs of a
-pair of cut-off frames are both `1`, the local external tensor product contracted with `α ⊠ β` is
-the tensor product of the contractions of `S` with `α` and of `T` with `β`. -/
+/-- *The local external tensor product on contracted tests.* Over the set where the cutoffs of a
+pair of cut-off frames are both $`1`, the local external tensor product contracted with
+$`\alpha \boxtimes \beta` is the tensor product of the contractions of {lean}`S` with {lean}`α` and
+of {lean}`T` with {lean}`β`. -/
 private theorem localTensor_precompCLM (d : FrameCutoff I F V × FrameCutoff J F' W)
     {α : ∀ x, V x →L[ℝ] Trivial M ℝ x} {β : ∀ y, W y →L[ℝ] Trivial N ℝ y}
     (hα : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞
@@ -263,9 +285,9 @@ private theorem localTensor_precompCLM (d : FrameCutoff I F V × FrameCutoff J F
 
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E'] [I.Boundaryless]
   [J.Boundaryless] [SigmaCompactSpace M] [SigmaCompactSpace N] in
-/-- **Expansion in a pair of cut-off frames.** Where the cutoffs of a pair of cut-off frames are
-both `1`, a dual-density test of `V ⊠ W` is the sum over the frames of its contractions with
-`eᵢ ⊠ fⱼ`, spread back along `εⁱ ⊠ φʲ`. -/
+/-- *Expansion in a pair of cut-off frames.* Where the cutoffs of a pair of cut-off frames are both
+$`1`, a dual-density test of $`V \boxtimes W` is the sum over the frames of its contractions with
+$`e_i \boxtimes f_j`, spread back along $`\varepsilon^i \boxtimes \varphi^j`. -/
 private theorem sum_sum_precompCLM_externalTensorCovector
     (d : FrameCutoff I F V × FrameCutoff J F' W)
     (τ : DualDensityTest (I.prodWithLp J) (M × N) (ProjectiveTensor ℝ F F')
@@ -287,10 +309,12 @@ private theorem sum_sum_precompCLM_externalTensorCovector
         · rw [hp, _root_.zero_apply, _root_.zero_apply]
         · rw [(hτ p hp).1, (hτ p hp).2, one_pow, one_mul, one_smul]
 
-/-- **Agreement with the local external tensor product.** Let `τ` be a test supported where the
-cutoffs of a pair `d` of cut-off frames are both `1`. A distributional section `R` of `V ⊠ W` whose
-contractions with `εⁱ ⊠ φʲ`, on the tests vanishing where `τ` does, are the tensor products
-`⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩`, agrees with the local external tensor product of `d` on `τ`. -/
+/-- *Agreement with the local external tensor product.* Let {lean}`τ` be a test supported where the
+cutoffs of a pair {lean}`d` of cut-off frames are both $`1`. A distributional section {lean}`R` of
+$`V \boxtimes W` whose contractions with $`\varepsilon^i \boxtimes \varphi^j`, on the tests
+vanishing where {lean}`τ` does, are the tensor products
+$`\langle S, \varepsilon^i\rangle \otimes \langle T, \varphi^j\rangle`, agrees with the local
+external tensor product of {lean}`d` on {lean}`τ`. -/
 private theorem apply_eq_localTensor (d : FrameCutoff I F V × FrameCutoff J F' W)
     {R : BundleDistribution (I.prodWithLp J) (M × N) (ProjectiveTensor ℝ F F')
       (ExternalTensor ℝ V W)}
@@ -313,8 +337,8 @@ private theorem apply_eq_localTensor (d : FrameCutoff I F V × FrameCutoff J F' 
   -- A contraction of `τ` vanishes where `τ` does.
   rw [hR i j _ fun p hp h0 ↦ hp (precompCLM_apply_eq_zero _ h0), mapCLM_apply]
 
-/-- **Compatibility of local external tensor products.** On the tests supported where the cutoffs
-of two pairs of cut-off frames are all `1`, their local external tensor products agree. -/
+/-- *Compatibility of local external tensor products.* On the tests supported where the cutoffs
+of two pairs of cut-off frames are all $`1`, their local external tensor products agree. -/
 private theorem localTensor_eq_localTensor (d d' : FrameCutoff I F V × FrameCutoff J F' W)
     (τ : DualDensityTest (I.prodWithLp J) (M × N) (ProjectiveTensor ℝ F F')
       (ExternalTensor ℝ V W))
@@ -326,7 +350,7 @@ private theorem localTensor_eq_localTensor (d d' : FrameCutoff I F V × FrameCut
 
 omit [MeasurableSpace E] [BorelSpace E]
   [MeasurableSpace E'] [BorelSpace E'] [I.Boundaryless] [J.Boundaryless] in
-/-- The open set of `M × N` where the cutoffs of a pair of cut-off frames are both `1`. -/
+/-- The open set of $`M \times N` where the cutoffs of a pair of cut-off frames are both $`1`. -/
 private def frameSet (d : FrameCutoff I F V × FrameCutoff J F' W) : Opens (M × N) :=
   ⟨interior {x | d.1.cutoff x = 1} ×ˢ interior {y | d.2.cutoff y = 1},
     isOpen_interior.prod isOpen_interior⟩
@@ -340,7 +364,7 @@ omit [MeasurableSpace E] [BorelSpace E]
   [SigmaCompactSpace M] [SigmaCompactSpace N] [∀ x, Module ℝ (V x)] [∀ y, Module ℝ (W y)]
   [∀ x, AddCommGroup (V x)] [∀ y, AddCommGroup (W y)] in
 variable (I J F V F' W) in
-/-- The sets of the pairs of cut-off frames cover `M × N`. -/
+/-- The sets of the pairs of cut-off frames cover $`M \times N`. -/
 private theorem iSup_frameSet :
     ⨆ d : FrameCutoff I F V × FrameCutoff J F' W, frameSet d = ⊤ := by
   refine top_le_iff.1 fun p _ ↦ ?_
@@ -358,7 +382,7 @@ omit [MeasurableSpace E] [BorelSpace E]
   [∀ y, ContinuousSMul ℝ (W y)] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W J]
   [SigmaCompactSpace M] [SigmaCompactSpace N] [∀ x, Module ℝ (V x)] [∀ y, Module ℝ (W y)]
   [∀ x, AddCommGroup (V x)] [∀ y, AddCommGroup (W y)] in
-/-- A test supported in the set of a pair of cut-off frames sits where both cutoffs are `1`. -/
+/-- A test supported in the set of a pair of cut-off frames sits where both cutoffs are $`1`. -/
 private theorem eq_one_of_tsupport_subset {d : FrameCutoff I F V × FrameCutoff J F' W}
     {U : M × N → Type*} [∀ p, Zero (U p)] {τ : (p : M × N) → U p}
     (hτ : closure {p | τ p ≠ 0} ⊆ frameSet d) {p : M × N} (hp : τ p ≠ 0) :
@@ -378,24 +402,28 @@ private theorem localTensor_compatible (d d' : FrameCutoff I F V × FrameCutoff 
 
 /-! ### The external tensor product -/
 
-/-- **The external tensor product of distributional sections** (Hörmander I, Theorem 5.1.1 and
-§6.3, for distributional sections of vector bundles). For distributional sections `S` of `V` over
-`M` and `T` of `W` over `N`, `S ⊠ T` is the distributional section of `V ⊠ W` over `M × N`, with
-the Euclidean product model, whose contraction with the external tensor product `α ⊠ β` of smooth
-covector fields of `V` and `W` is the tensor product `⟨S, α⟩ ⊗ ⟨T, β⟩` of the scalar contractions
-(`TauCeti.BundleDistribution.mapCLM_externalTensorCovector_externalTensorProduct`,
-`TauCeti.BundleDistribution.eq_externalTensorProduct_iff`). Near each point it is
-`∑ᵢⱼ (⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩) eᵢ ⊠ fⱼ` for local frames `eᵢ` of `V` and `fⱼ` of `W` with dual frames
-`εⁱ` and `φʲ`. -/
+/-- *The external tensor product of distributional sections* (Hörmander I, Theorem 5.1.1 and §6.3,
+for distributional sections of vector bundles). For distributional sections {lean}`S` of {lean}`V`
+over {lean}`M` and {lean}`T` of {lean}`W` over {lean}`N`, $`S \boxtimes T` is the distributional
+section of $`V \boxtimes W` over $`M \times N`, with the Euclidean product model, whose contraction
+with the external tensor product $`\alpha \boxtimes \beta` of smooth covector fields of {lean}`V`
+and {lean}`W` is the tensor product $`\langle S, \alpha\rangle \otimes \langle T, \beta\rangle` of
+the scalar contractions
+({forward}`TauCeti.BundleDistribution.mapCLM_externalTensorCovector_externalTensorProduct`,
+{forward}`TauCeti.BundleDistribution.eq_externalTensorProduct_iff`). Near each point it is
+$`\sum_{i,j} (\langle S, \varepsilon^i\rangle \otimes \langle T, \varphi^j\rangle)\, e_i \boxtimes f_j`
+for local frames $`e_i` of {lean}`V` and $`f_j` of {lean}`W` with dual frames $`\varepsilon^i` and
+$`\varphi^j`. -/
 def externalTensorProduct :
     BundleDistribution (I.prodWithLp J) (M × N) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) :=
   BundleTest.glue (iSup_frameSet I J F V F' W) (localTensor_compatible S T)
 
 variable {S T}
 
-/-- **The external tensor product contracted with an external tensor product of covector
-fields.** For smooth covector fields `α` of `V` and `β` of `W`, the contraction of `S ⊠ T` with
-`α ⊠ β` is the tensor product of the contractions `⟨S, α⟩` and `⟨T, β⟩`. -/
+/-- *The external tensor product contracted with an external tensor product of covector fields.* For
+smooth covector fields {lean}`α` of {lean}`V` and {lean}`β` of {lean}`W`, the contraction of
+$`S \boxtimes T` with $`\alpha \boxtimes \beta` is the tensor product of the contractions
+$`\langle S, \alpha\rangle` and $`\langle T, \beta\rangle`. -/
 @[simp]
 theorem mapCLM_externalTensorCovector_externalTensorProduct {α : ∀ x, V x →L[ℝ] Trivial M ℝ x}
     {β : ∀ y, W y →L[ℝ] Trivial N ℝ y}
@@ -412,9 +440,10 @@ theorem mapCLM_externalTensorCovector_externalTensorProduct {α : ∀ x, V x →
   -- A contraction of `φ` vanishes where `φ` does.
   exact fun h0 ↦ hp (precompCLM_apply_eq_zero _ h0)
 
-/-- **Characterization of the external tensor product.** A distributional section `R` of `V ⊠ W`
-is `S ⊠ T` exactly when, for all smooth covector fields `α` of `V` and `β` of `W`, its contraction
-with `α ⊠ β` is the tensor product of the contractions `⟨S, α⟩` and `⟨T, β⟩`. -/
+/-- *Characterization of the external tensor product.* A distributional section {lean}`R` of
+$`V \boxtimes W` is $`S \boxtimes T` exactly when, for all smooth covector fields $`\alpha` of
+{lean}`V` and $`\beta` of {lean}`W`, its contraction with $`\alpha \boxtimes \beta` is the tensor
+product of the contractions $`\langle S, \alpha\rangle` and $`\langle T, \beta\rangle`. -/
 theorem eq_externalTensorProduct_iff {R : BundleDistribution (I.prodWithLp J) (M × N)
       (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W)} :
     R = S.externalTensorProduct T ↔ ∀ (α : ∀ x, V x →L[ℝ] Trivial M ℝ x)
@@ -432,14 +461,16 @@ theorem eq_externalTensorProduct_iff {R : BundleDistribution (I.prodWithLp J) (M
   exact apply_eq_localTensor S T d (fun p hp ↦ eq_one_of_tsupport_subset hτ hp)
     fun _ _ φ _ ↦ by rw [← mapCLM_apply, hR]
 
-/-! ### Contraction with a covector field of `V ⊠ W` -/
+/-! ### Contraction with a covector field of $`V \boxtimes W` -/
 
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E'] [I.Boundaryless]
   [J.Boundaryless] [SigmaCompactSpace M] [SigmaCompactSpace N] [FiniteDimensional ℝ E] [T2Space M]
   [IsManifold I ∞ M] [FiniteDimensional ℝ E'] [T2Space N] [IsManifold J ∞ N] in
-/-- **A covector field of `V ⊠ W` in a pair of cut-off frames.** Where the cutoffs of a pair of
-cut-off frames `eᵢ` of `V` and `fⱼ` of `W` are both `1`, a covector field `γ` of `V ⊠ W` is
-`∑ᵢⱼ γ(eᵢ ⊠ fⱼ) εⁱ ⊠ φʲ`, for the dual frames `εⁱ` and `φʲ`. -/
+/-- *A covector field of $`V \boxtimes W` in a pair of cut-off frames.* Where the cutoffs of a pair
+of cut-off frames $`e_i` of {lean}`V` and $`f_j` of {lean}`W` are both $`1`, a covector field
+{lean}`γ` of $`V \boxtimes W` is
+$`\sum_{i,j} \gamma(e_i \boxtimes f_j)\, \varepsilon^i \boxtimes \varphi^j`, for the dual frames
+$`\varepsilon^i` and $`\varphi^j`. -/
 private theorem sum_contractSection_smul_externalTensorCovector
     (d : FrameCutoff I F V × FrameCutoff J F' W)
     {γ : ∀ p : M × N, ExternalTensor ℝ V W p →L[ℝ] Trivial (M × N) ℝ p}
@@ -460,10 +491,12 @@ private theorem sum_contractSection_smul_externalTensorCovector
   rw [Fintype.sum_prod_type, sum_sum_externalTensorCovector_smul_externalTensorFrame d p u, hp.1,
     hp.2, one_pow, one_mul, one_smul]
 
-/-- **The contraction of an external tensor product in a pair of cut-off frames.** Let `eᵢ` and
-`fⱼ` be cut-off frames of `V` and `W`, with dual frames `εⁱ` and `φʲ`, and `ρ` a smooth function on
-`M × N` supported where both cutoffs are `1`. For every smooth section `γ` of `(V ⊠ W)*`,
-`ρ ⟨S ⊠ T, γ⟩ = ∑ᵢⱼ ρ γ(eᵢ ⊠ fⱼ) (⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩)`. -/
+/-- *The contraction of an external tensor product in a pair of cut-off frames.* Let $`e_i` and
+$`f_j` be cut-off frames of {lean}`V` and {lean}`W`, with dual frames $`\varepsilon^i` and
+$`\varphi^j`, and {lean}`ρ` a smooth function on $`M \times N` supported where both cutoffs are
+$`1`. For every smooth section {lean}`γ` of $`(V \boxtimes W)^*`,
+$`\rho \langle S \boxtimes T, \gamma\rangle = \sum_{i,j} \rho\, \gamma(e_i \boxtimes f_j) (\langle S, \varepsilon^i\rangle \otimes \langle T, \varphi^j\rangle)`.
+-/
 theorem smulLeftDualCLM_mapCLM_externalTensorProduct (d : FrameCutoff I F V × FrameCutoff J F' W)
     {ρ : C^∞⟮I.prodWithLp J, M × N; ℝ⟯}
     (hρ : ∀ p, ρ p ≠ 0 → d.1.cutoff p.1 = 1 ∧ d.2.cutoff p.2 = 1)
@@ -540,10 +573,12 @@ theorem externalTensorProduct_zero :
 
 /-! ### The wave front set of the external tensor product -/
 
-/-- **The wave front set of an external tensor product** (Hörmander I, Theorem 8.2.9, for
-distributional sections of vector bundles). Every covector `ζ` at `(x, y)` of the wave front set of
-`S ⊠ T` lies in the tensor cone `WF(S) ⊠ WF(T)`: its restriction to `T_x M` is `0` or a covector
-of `WF(S)` at `x`, and its restriction to `T_y N` is `0` or a covector of `WF(T)` at `y`. -/
+/-- *The wave front set of an external tensor product* (Hörmander I, Theorem 8.2.9, for
+distributional sections of vector bundles). Every covector $`\zeta` at $`(x, y)` of the wave front
+set of $`S \boxtimes T` lies in the tensor cone
+$`\operatorname{WF}(S) \boxtimes \operatorname{WF}(T)`: its restriction to $`T_x M` is $`0` or a
+covector of $`\operatorname{WF}(S)` at $`x`, and its restriction to $`T_y N` is $`0` or a covector
+of $`\operatorname{WF}(T)` at $`y`. -/
 theorem waveFrontSet_externalTensorProduct_subset :
     BundleTest.waveFrontSet (I.prodWithLp J) (S.externalTensorProduct T) ⊆
       tensorCone (BundleTest.waveFrontSet I S) (BundleTest.waveFrontSet J T) := by
@@ -568,9 +603,10 @@ theorem waveFrontSet_externalTensorProduct_subset :
 
 variable {S T}
 
-/-- **The wave front set of an external tensor product in a fixed cone.** If `WF(S) ⊆ Γ₁` and
-`WF(T) ⊆ Γ₂`, then the wave front set of `S ⊠ T` lies in the cone `Γ₁ ⊠ Γ₂`, which does not depend
-on `S` and `T`. -/
+/-- *The wave front set of an external tensor product in a fixed cone.* If
+$`\operatorname{WF}(S) \subseteq \Gamma_1` and $`\operatorname{WF}(T) \subseteq \Gamma_2`, then the
+wave front set of $`S \boxtimes T` lies in the cone $`\Gamma_1 \boxtimes \Gamma_2`, which does not
+depend on {lean}`S` and {lean}`T`. -/
 theorem waveFrontSet_externalTensorProduct_subset_tensorCone {Γ₁ : Set (CotangentBundle I M)}
     {Γ₂ : Set (CotangentBundle J N)} (hS : BundleTest.waveFrontSet I S ⊆ Γ₁)
     (hT : BundleTest.waveFrontSet J T ⊆ Γ₂) :

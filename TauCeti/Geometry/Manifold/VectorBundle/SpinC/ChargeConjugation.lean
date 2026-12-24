@@ -7,72 +7,85 @@ module
 
 public import TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.ChargeConjugation
 public import TauCeti.Geometry.Manifold.VectorBundle.SpinC.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Charge conjugation of `Spinᶜ` connections
+# Charge conjugation of $`\mathrm{Spin}^c` connections
 
-Let `P` be a smooth principal `Spinᶜ(4)`-bundle over `B`, with spinor bundle
-`W^ε = P ×_{Spinᶜ(4)} W^ε` (`Orientation.spinorBundle`). The charge conjugate of `P` is its
-extension along charge conjugation `χ : [s, z] ↦ [s, z⁻¹]` of `Spinᶜ(4)`, whose associated bundles
-are those of `P` itself through representations composed with `χ`. Here the spinor bundle of the
-charge conjugate is taken in that form, as the bundle `P ×_{Spinᶜ(4)} W'^ε'` associated with `P`
-through the half-spin representation composed with `χ` (`Orientation.chargeConjSpinorBundle`, with
-model fibre `Orientation.SpinCConjHalfSpinor`). A connection form `A` on `P` induces covariant
-derivatives on both bundles (`TauCeti.AssociatedBundle.covariantDerivative`). The central circle
-acts on the charge-conjugate spinors with weight `-1` instead of `1`, so on them `A` induces the
-conjugate connection `Ā`: translating `A` by the central lift of `a` changes it by `-i a / 2`
-instead of `i a / 2`. This file shows that charge conjugation of spinors
-`(A, ψ, u) ↦ (Ā, j ψ, ū)` is compatible with the connections and the gauge actions.
+Let $`P` be a smooth principal $`\mathrm{Spin}^c(4)`-bundle over $`B`, with spinor bundle
+$`W^{\varepsilon} = P \times_{\mathrm{Spin}^c(4)} W^{\varepsilon}`
+({name}`Orientation.spinorBundle`). The charge conjugate of $`P` is its extension along charge
+conjugation $`\chi : [s, z] \mapsto [s, z^{-1}]` of $`\mathrm{Spin}^c(4)`, whose associated bundles
+are those of $`P` itself through representations composed with $`\chi`. Here the spinor bundle of
+the charge conjugate is taken in that form, as the bundle
+$`P \times_{\mathrm{Spin}^c(4)} {W'}^{\varepsilon'}` associated with $`P` through the half-spin
+representation composed with $`\chi` ({forward}`Orientation.chargeConjSpinorBundle`, with model
+fibre {name}`Orientation.SpinCConjHalfSpinor`). A connection form $`A` on $`P` induces covariant
+derivatives on both bundles ({name}`TauCeti.AssociatedBundle.covariantDerivative`). The central
+circle acts on the charge-conjugate spinors with weight $`-1` instead of $`1`, so on them $`A`
+induces the conjugate connection {forward_lean}`Ā`: translating $`A` by the central lift of $`a`
+changes it by $`-i a / 2` instead of $`i a / 2`. This file shows that charge conjugation of spinors
+$`(A, \psi, u) \mapsto (\bar{A}, j \psi, \bar{u})` is compatible with the connections and the gauge
+actions.
 
-Let `j : W → W'` be a conjugate-linear map of Clifford modules commuting with Clifford
-multiplication, such as the quaternionic structure of the spinors, and `ε' = conj ε`.
+Let $`j : W \to W'` be a conjugate-linear map of Clifford modules commuting with Clifford
+multiplication, such as the quaternionic structure of the spinors, and
+$`\varepsilon' = \operatorname{conj}(\varepsilon)`.
 
-* **Spinors.** Since `j` intertwines the half-spin representation with its charge conjugate
-  (`Orientation.SpinCHalfSpinor.chargeConjCLM_smul`), `[p, ψ] ↦ [p, j ψ]` is a well-defined
-  real-linear map `Θ : W^ε_x → W'^ε'_x` of the fibres (`Orientation.spinorBundleChargeConj`,
-  `Orientation.spinorBundleChargeConj_mk`). It is conjugate-linear,
-  `Θ (c ψ) = conj c Θ ψ` (`Orientation.spinorBundleChargeConj_smul_complex`).
-* **Connections.** Induced connections commute with descended equivariant real-linear maps
-  (`TauCeti.AssociatedBundle.covariantDerivative_continuousLinearMap`), so
-  `∇^A_v (Θ ψ) = Θ (∇^A_v ψ)` for every connection form `A`
-  (`Orientation.covariantDerivative_spinorBundleChargeConj`): charge conjugation carries the
-  `Spinᶜ` connection of `A` on `W^ε` to the conjugate connection on the charge-conjugate spinors.
-* **Changing the determinant connection.** Translating `A` by the central lift `ã` of a real
-  one-form `a`, which changes the connection on the determinant line of `P` by `i a` and the
-  connection on `W^ε` by `i a / 2`
-  (`TauCeti.AssociatedBundle.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`), changes
-  the connection on the charge-conjugate spinors, of central weight `-1`, by `-i a / 2`
-  (`Orientation.SpinCConjHalfSpinor.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`),
+* *Spinors.* Since $`j` intertwines the half-spin representation with its charge conjugate
+  ({name}`Orientation.SpinCHalfSpinor.chargeConjCLM_smul`), $`[p, \psi] \mapsto [p, j \psi]` is a
+  well-defined real-linear map $`\Theta : W^{\varepsilon}_x \to {W'}^{\varepsilon'}_x` of the fibres
+  ({forward}`Orientation.spinorBundleChargeConj`, {forward}`Orientation.spinorBundleChargeConj_mk`).
+  It is conjugate-linear, $`\Theta(c(\psi)) = \operatorname{conj}(c, \Theta, \psi)`
+  ({forward}`Orientation.spinorBundleChargeConj_smul_complex`).
+* *Connections.* Induced connections commute with descended equivariant real-linear maps
+  ({name}`TauCeti.AssociatedBundle.covariantDerivative_continuousLinearMap`), so
+  $`\nabla^A_v (\Theta \psi) = \Theta (\nabla^A_v \psi)` for every connection form $`A`
+  ({forward}`Orientation.covariantDerivative_spinorBundleChargeConj`): charge conjugation carries
+  the $`\mathrm{Spin}^c` connection of $`A` on $`W^{\varepsilon}` to the conjugate connection on the
+  charge-conjugate spinors.
+* *Changing the determinant connection.* Translating $`A` by the central lift {forward_lean}`ã` of a
+  real one-form $`a`, which changes the connection on the determinant line of $`P` by $`i a` and the
+  connection on $`W^{\varepsilon}` by $`i a / 2`
+  ({name}`TauCeti.AssociatedBundle.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`),
+  changes the connection on the charge-conjugate spinors, of central weight $`-1`, by $`-i a / 2`
+  ({forward}`Orientation.SpinCConjHalfSpinor.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`),
   as the conjugate of a connection must.
-* **Gauge transformations.** The central gauge transformation of a smooth `u : B → U(1)` acts on
-  the charge-conjugate spinors by `ū = u⁻¹`
-  (`Orientation.SpinCConjHalfSpinor.gaugeAction_centralGauge`), and `Θ` intertwines the gauge
-  actions (`Orientation.spinorBundleChargeConj_gaugeAction_centralGauge`):
-  `Θ (u ψ) = ū Θ ψ`. Translating `A` by the central lift of `-2 λ_u`, `u⁻¹ du = i λ_u`, which is
-  the gauge transform `A - 2 u⁻¹ du` of `A` on the determinant line, intertwines multiplication by
-  `ū` on the charge-conjugate spinors
-  (`Orientation.SpinCConjHalfSpinor.`
-  `covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_inv_smul`).
+* *Gauge transformations.* The central gauge transformation of a smooth $`u : B \to U(1)` acts on
+  the charge-conjugate spinors by $`\bar{u} = u^{-1}`
+  ({forward}`Orientation.SpinCConjHalfSpinor.gaugeAction_centralGauge`), and $`\Theta` intertwines
+  the gauge actions ({forward}`Orientation.spinorBundleChargeConj_gaugeAction_centralGauge`):
+  $`\Theta (u \psi) = \bar{u} \Theta \psi`. Translating $`A` by the central lift of $`-2 \lambda_u`,
+  $`u^{-1} du = i \lambda_u`, which is the gauge transform $`A - 2 u^{-1} du` of $`A` on the
+  determinant line, intertwines multiplication by {forward_lean}`ū` on the charge-conjugate spinors
+  ({name}`Orientation.SpinCConjHalfSpinor`.
+  {forward (full := Orientation.SpinCConjHalfSpinor.covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_inv_smul)}`covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_inv_smul`).
 
 ## Main definitions
 
-* `Orientation.chargeConjSpinorBundle`: the spinor bundle of the charge conjugate, associated with
-  `P` through the charge-conjugate half-spin representation.
-* `Orientation.spinorBundleChargeConj`: charge conjugation of spinors `[p, ψ] ↦ [p, j ψ]`.
+* {forward}`Orientation.chargeConjSpinorBundle`: the spinor bundle of the charge conjugate,
+  associated with $`P` through the charge-conjugate half-spin representation.
+* {forward}`Orientation.spinorBundleChargeConj`: charge conjugation of spinors
+  $`[p, \psi] \mapsto [p, j \psi]`.
 
 ## Main results
 
-* `Orientation.covariantDerivative_spinorBundleChargeConj`: `∇^A (Θ ψ) = Θ (∇^A ψ)`.
-* `Orientation.SpinCConjHalfSpinor.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`:
-  the central translate by `ã` changes the connection on charge-conjugate spinors by `-i a / 2`.
-* `Orientation.spinorBundleChargeConj_gaugeAction_centralGauge`: `Θ (u ψ) = ū Θ ψ`.
+* {forward}`Orientation.covariantDerivative_spinorBundleChargeConj`:
+  $`\nabla^A (\Theta \psi) = \Theta (\nabla^A \psi)`.
+* {forward}`Orientation.SpinCConjHalfSpinor.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`:
+  the central translate by {forward_lean}`ã` changes the connection on charge-conjugate spinors by
+  $`-i a / 2`.
+* {forward}`Orientation.spinorBundleChargeConj_gaugeAction_centralGauge`:
+  $`\Theta (u \psi) = \bar{u} \Theta \psi`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §6.8 (charge
-  conjugation `(A, ψ) ↦ (Ā, j ψ)` of Seiberg–Witten configurations).
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+  conjugation $`(A, \psi) \mapsto (\bar{A}, j \psi)` of Seiberg–Witten configurations).
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -101,14 +114,16 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (P : B → Type*) [TopologicalSpace (TotalSpace SpinC P)] [∀ x, TopologicalSpace (P x)]
   [FiberBundle SpinC P] [∀ x, MulAction SpinCᵐᵒᵖ (P x)] [PrincipalBundle SpinC P]
 
-/-- The spinor bundle `W^ε` of the charge conjugate of a principal `Spinᶜ(4)`-bundle `P`, read on
-`P` itself: the bundle `P ×_{Spinᶜ(4)} W^ε` associated with `P` through the half-spin
-representation composed with charge conjugation `χ [s, z] = [s, z⁻¹]`. -/
+/-- The spinor bundle $`W^{\varepsilon}` of the charge conjugate of a principal
+$`\mathrm{Spin}^c(4)`-bundle {lean}`P`, read on {lean}`P` itself: the bundle
+$`P \times_{\mathrm{Spin}^c(4)} W^{\varepsilon}` associated with {lean}`P` through the half-spin
+representation composed with charge conjugation $`\chi [s, z] = [s, z^{-1}]`.
+-/
 abbrev chargeConjSpinorBundle : B → Type _ :=
   AssociatedBundle SpinC P (SpinCConjHalfSpinor o hQ b ρ ε)
 
-/-- The spinor bundle of the charge conjugate of a `C^k` principal `Spinᶜ(4)`-bundle is a `C^k`
-vector bundle. -/
+/-- The spinor bundle of the charge conjugate of a $`C^k` principal $`\mathrm{Spin}^c(4)`-bundle is
+a $`C^k` vector bundle. -/
 instance {k : ℕ∞ω} [ENat.LEInfty k] [ContMDiffFiberBundle k SpinC P IB I] :
     ContMDiffVectorBundle k (SpinCConjHalfSpinor o hQ b ρ ε) (o.chargeConjSpinorBundle hQ b ρ ε P)
       IB :=
@@ -121,17 +136,18 @@ variable {W' : Type*} [NormedAddCommGroup W'] [NormedSpace ℂ W'] [FiniteDimens
 
 /-! ### Charge conjugation of spinors -/
 
-/-- **Charge conjugation of spinors** `Θ : W^ε_x → W'^ε'_x`, `[p, ψ] ↦ [p, j ψ]`, from the spinor
-bundle of `P` to the spinor bundle of its charge conjugate, for a conjugate-linear map `j` of
-Clifford modules commuting with Clifford multiplication. It is well defined because `j`
-intertwines the half-spin representation with its charge conjugate. -/
+/-- *Charge conjugation of spinors* $`\Theta : W^{\varepsilon}_x \to {W'}^{\varepsilon'}_x`,
+$`[p, \psi] \mapsto [p, j \psi]`, from the spinor bundle of {lean}`P` to the spinor bundle of its
+charge conjugate, for a conjugate-linear map {lean}`j` of Clifford modules commuting with Clifford
+multiplication. It is well defined because {lean}`j` intertwines the half-spin representation with
+its charge conjugate. -/
 def spinorBundleChargeConj (x : B) :
     o.spinorBundle hQ b ρ ε P x →L[ℝ] o.chargeConjSpinorBundle hQ b ρ' ε' P x :=
   AssociatedBundle.continuousLinearMap (SpinCHalfSpinor.chargeConjCLM j hj hε)
     (SpinCHalfSpinor.chargeConjCLM_smul j hj hε) x
 
-/-- Charge conjugation of spinors is the map of associated bundles descended from charge
-conjugation of half-spinors, so the general API of `TauCeti.AssociatedBundle.continuousLinearMap`
+/-- Charge conjugation of spinors is the map of associated bundles descended from charge conjugation
+of half-spinors, so the general API of {name}`TauCeti.AssociatedBundle.continuousLinearMap`
 (smoothness on sections, chart formulas) applies to it. -/
 theorem spinorBundleChargeConj_def (x : B) :
     spinorBundleChargeConj (o := o) (hQ := hQ) (b := b) (P := P) j hj hε x =
@@ -139,14 +155,15 @@ theorem spinorBundleChargeConj_def (x : B) :
         (SpinCHalfSpinor.chargeConjCLM_smul j hj hε) x :=
   (rfl)
 
-/-- Charge conjugation of spinors in a frame: `[p, ψ] ↦ [p, j ψ]`. -/
+/-- Charge conjugation of spinors in a frame: $`[p, \psi] \mapsto [p, j \psi]`. -/
 @[simp]
 theorem spinorBundleChargeConj_mk {x : B} (p : P x) (ψ : SpinCHalfSpinor o hQ b ρ ε) :
     spinorBundleChargeConj j hj hε x (AssociatedBundle.mk SpinC p ψ) =
       AssociatedBundle.mk SpinC p (SpinCHalfSpinor.chargeConjCLM j hj hε ψ) :=
   AssociatedBundle.continuousLinearMap_mk _ _ p ψ
 
-/-- **Charge conjugation of spinors is conjugate-linear**: `Θ (c ψ) = conj c Θ ψ`. -/
+/-- *Charge conjugation of spinors is conjugate-linear*:
+$`\Theta(c(\psi)) = \operatorname{conj}(c, \Theta, \psi)`. -/
 @[simp]
 theorem spinorBundleChargeConj_smul_complex {x : B} (c : ℂ) (ψ : o.spinorBundle hQ b ρ ε P x) :
     spinorBundleChargeConj j hj hε x (c • ψ) =
@@ -159,12 +176,14 @@ theorem spinorBundleChargeConj_smul_complex {x : B} (c : ℂ) (ψ : o.spinorBund
 
 variable [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ SpinC P IB I]
 
-/-- **Charge conjugation of `Spinᶜ` connections.** For a connection form `A` on `P`, charge
-conjugation of spinors carries the covariant derivative that `A` induces on the spinor bundle
-`W^ε` to the covariant derivative that `A` induces on the spinor bundle of the charge conjugate:
-`∇^A_v (Θ ψ) = Θ (∇^A_v ψ)` for a section `ψ` differentiable at `x`. The latter connection is the
-conjugate connection `Ā`, which changes by `-i a / 2` where the former changes by `i a / 2`
-(`Orientation.SpinCConjHalfSpinor.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`). -/
+/-- *Charge conjugation of $`\mathrm{Spin}^c` connections.* For a connection form {lean}`A` on
+{lean}`P`, charge conjugation of spinors carries the covariant derivative that {lean}`A` induces on
+the spinor bundle $`W^{\varepsilon}` to the covariant derivative that {lean}`A` induces on the
+spinor bundle of the charge conjugate: $`\nabla^A_v (\Theta \psi) = \Theta (\nabla^A_v \psi)` for a
+section {lean}`ψ` differentiable at {lean}`x`. The latter connection is the conjugate connection
+{forward_lean}`Ā`, which changes by $`-i a / 2` where the former changes by $`i a / 2`
+({forward}`Orientation.SpinCConjHalfSpinor.covariantDerivative_add_mpullback_proj_realDetLiftForm_apply`).
+-/
 theorem covariantDerivative_spinorBundleChargeConj
     (A : SmoothForm (IB.prod I) (ManifoldTotalSpace SpinC P)
       (realSpinLieModel 4 × EuclideanSpace ℝ (Fin 1)) 1)
@@ -178,11 +197,11 @@ theorem covariantDerivative_spinorBundleChargeConj
 
 namespace SpinCConjHalfSpinor
 
-/-- **The conjugate connection changes by `-i a / 2`.** Translating a connection form `A` on a
-principal `Spinᶜ(4)`-bundle by the central lift of a real one-form `a`, which changes the
-connection on the determinant line by `i a` and the `Spinᶜ` connection on spinors by `i a / 2`,
-translates the covariant derivative induced on the charge-conjugate spinors by `-i a / 2`:
-`∇^(A + π^* ã)_v ψ = ∇^A_v ψ - (i a(v) / 2) ψ(x)`. -/
+/-- *The conjugate connection changes by $`-i a / 2`.* Translating a connection form {lean}`A` on a
+principal $`\mathrm{Spin}^c(4)`-bundle by the central lift of a real one-form {lean}`a`, which
+changes the connection on the determinant line by $`i a` and the $`\mathrm{Spin}^c` connection on
+spinors by $`i a / 2`, translates the covariant derivative induced on the charge-conjugate spinors
+by $`-i a / 2`: $`\nabla^{A + \pi^* \tilde{a}}_v \psi = \nabla^A_v \psi - (i a(v) / 2) \psi(x)`. -/
 theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_apply
     (A : SmoothForm (IB.prod I) (ManifoldTotalSpace SpinC P)
       (realSpinLieModel 4 × EuclideanSpace ℝ (Fin 1)) 1)
@@ -202,9 +221,9 @@ theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_apply
 /-! ### Gauge transformations -/
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ SpinC P IB I] in
-/-- **The central gauge transformations act on charge-conjugate spinors by `ū`.** The central
-gauge transformation of a smooth `u : B → U(1)` acts on the fibre of the charge-conjugate spinor
-bundle over `x` by multiplication by `u(x)⁻¹ = conj u(x)`. -/
+/-- *The central gauge transformations act on charge-conjugate spinors by {forward_lean}`ū`.* The
+central gauge transformation of a smooth $`u : B \to U(1)` acts on the fibre of the charge-conjugate
+spinor bundle over {lean}`x` by multiplication by $`u(x)^{-1} = \operatorname{conj}(u(x))`. -/
 @[simp]
 theorem gaugeAction_centralGauge (u : C^∞⟮IB, B; 𝓡 1, Circle⟯) {x : B}
     (ψ : o.chargeConjSpinorBundle hQ b ρ ε P x) :
@@ -213,11 +232,13 @@ theorem gaugeAction_centralGauge (u : C^∞⟮IB, B; 𝓡 1, Circle⟯) {x : B}
   rw [spinCGroup.gaugeAction_centralGauge (-1) (fun z ψ ↦ by rw [ofCircle_smul, zpow_neg_one]) u ψ,
     zpow_neg_one]
 
-/-- **Gauge covariance of the conjugate connection.** For a smooth map `u : B → U(1)`, with
-`u⁻¹ du = i λ_u`, translating a connection form `A` on a principal `Spinᶜ(4)`-bundle by the central
-lift of `-2 λ_u`, which changes the connection on the determinant line by `-2 u⁻¹ du`, intertwines
-multiplication by `ū = u⁻¹` on sections of the charge-conjugate spinor bundle:
-`∇^(A + π^* ã)_v (u⁻¹ ψ) = u(x)⁻¹ ∇^A_v ψ` for a section `ψ` differentiable at `x`. -/
+/-- *Gauge covariance of the conjugate connection.* For a smooth map $`u : B \to U(1)`, with
+$`u^{-1} du = i \lambda_u`, translating a connection form {lean}`A` on a principal
+$`\mathrm{Spin}^c(4)`-bundle by the central lift of $`-2 \lambda_u`, which changes the connection on
+the determinant line by $`-2 u^{-1} du`, intertwines multiplication by $`\bar{u} = u^{-1}` on
+sections of the charge-conjugate spinor bundle:
+$`\nabla^{A + \pi^* \tilde{a}}_v (u^{-1} \psi) = u(x)^{-1} \nabla^A_v \psi` for a section {lean}`ψ`
+differentiable at {lean}`x`. -/
 theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_inv_smul
     {A : SmoothForm (IB.prod I) (ManifoldTotalSpace SpinC P)
       (realSpinLieModel 4 × EuclideanSpace ℝ (Fin 1)) 1}
@@ -238,9 +259,9 @@ theorem covariantDerivative_add_mpullback_proj_realDetLiftForm_circleLogDeriv_in
 end SpinCConjHalfSpinor
 
 omit [IsManifold IB ∞ B] [ContMDiffFiberBundle ∞ SpinC P IB I] in
-/-- **Charge conjugation intertwines the gauge actions**: the central gauge transformation of a
-smooth `u : B → U(1)` acts on spinors by `u` and on charge-conjugate spinors by `ū`, and
-`Θ (u ψ) = ū Θ ψ`. -/
+/-- *Charge conjugation intertwines the gauge actions*: the central gauge transformation of a smooth
+$`u : B \to U(1)` acts on spinors by {lean}`u` and on charge-conjugate spinors by {forward_lean}`ū`,
+and $`\Theta (u \psi) = \bar{u} \Theta \psi`. -/
 theorem spinorBundleChargeConj_gaugeAction_centralGauge (u : C^∞⟮IB, B; 𝓡 1, Circle⟯) {x : B}
     (ψ : o.spinorBundle hQ b ρ ε P x) :
     spinorBundleChargeConj j hj hε x (AssociatedBundle.gaugeAction ℝ (SpinCHalfSpinor o hQ b ρ ε) x

@@ -12,82 +12,89 @@ import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LowerExponent
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.LocalRep
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra property of Sobolev spaces of sections
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E` of dimension `n`, and let `Q : W × W' → W₂` be a smooth fibrewise bilinear map of vector
-bundles over `M`, a smooth section of `Hom(W, Hom(W', W₂))`. On a compact manifold the Sobolev
-spaces `H^s` and the Bessel-potential spaces `H^{s,p}` of distributional sections are those of
-square chart partitions of the dual-density bundles
-(`TauCeti.SquareChartPartition.MemSobolev`, `TauCeti.SquareChartPartition.MemBesselPotential`).
-This file proves that `Q` maps these spaces into themselves above the critical order, for locally
-integrable sections `u` of `W` and `v` of `W'`:
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E` of dimension $`n`, and let $`Q : W \times W' \to W_2` be a smooth fibrewise bilinear map of
+vector bundles over $`M`, a smooth section of $`\operatorname{Hom}(W, \operatorname{Hom}(W', W_2))`.
+On a compact manifold the Sobolev spaces $`H^s` and the Bessel-potential spaces $`H^{s,p}` of
+distributional sections are those of square chart partitions of the dual-density bundles
+({name}`TauCeti.SquareChartPartition.MemSobolev`,
+{name}`TauCeti.SquareChartPartition.MemBesselPotential`). This file proves that $`Q` maps these
+spaces into themselves above the critical order, for locally integrable sections $`u` of $`W` and
+$`v` of $`W'`:
 
-* if `n < 2 s` and the distributional sections of `u` and `v` are `H^s`, then so is the
-  distributional section of `y ↦ Q y (u y) (v y)`
-  (`TauCeti.SquareChartPartition.memSobolev_ofSection_bilin_of_finrank_lt_two_mul`);
-* if `1 < p < ∞`, `s` is a real order with `s p > n` and the distributional sections of `u` and
-  `v` are `H^{s,p}`, then so is that of `y ↦ Q y (u y) (v y)`
-  (`TauCeti.SquareChartPartition.memBesselPotential_ofSection_bilin_of_finrank_lt_mul`).
+* if $`n < 2 s` and the distributional sections of $`u` and $`v` are $`H^s`, then so is the
+  distributional section of $`y \mapsto Q(y, u(y), v(y))`
+  ({forward}`TauCeti.SquareChartPartition.memSobolev_ofSection_bilin_of_finrank_lt_two_mul`);
+* if $`1 < p < \infty`, $`s` is a real order with $`s p > n` and the distributional sections of $`u`
+  and $`v` are $`H^{s,p}`, then so is that of $`y \mapsto Q(y, u(y), v(y))`
+  ({forward}`TauCeti.SquareChartPartition.memBesselPotential_ofSection_bilin_of_finrank_lt_mul`).
 
 Membership in these spaces with respect to a square chart partition is local regularity at every
-point (`TauCeti.SquareChartPartition.memSobolev_iff_forall_isLocallySobolevAt`,
-`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`), and so the
-two statements are the pointwise product rules
-`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_two_mul` and
-`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_mul`. They do not
-depend on the partitions: the three bundles may carry different ones.
+point ({name}`TauCeti.SquareChartPartition.memSobolev_iff_forall_isLocallySobolevAt`,
+{name}`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`), and so
+the two statements are the pointwise product rules
+{name}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_two_mul` and
+{name}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_mul`. They do
+not depend on the partitions: the three bundles may carry different ones.
 
-On a compact manifold the multiplication is moreover continuous in the `H^s` norms, in the form in
-which coefficients act on sections: for `n < 2 s`, applying sections of the hom bundle
-`Hom(V₁, V₂)` to sections of `V₁` pointwise is a continuous bilinear map
-`H^s(Hom(V₁, V₂)) × H^s(V₁) → H^s(V₂)` between the Hilbert spaces of square chart partitions
-(`TauCeti.SquareChartPartition.sobolevHomMulOfFinrankLtTwoMulL`), so that
-`‖α ξ‖_{H^s} ≤ C ‖α‖_{H^s} ‖ξ‖_{H^s}`. It is characterized by its distributional sections
-(`TauCeti.SquareChartPartition.toDistribution_sobolevHomMulOfFinrankLtTwoMulL`).
-
-No norm estimate beyond the membership statement is needed: continuity in each variable follows
-from the closed graph theorem. As `s ≥ 0`, the `H^s` spaces embed continuously and injectively in
-the square-integrable sections `W^{0,2}` of a finite bundle atlas whose charts serve all three
-bundles (`TauCeti.SobolevSection.toBesselPotentialSpaceEquiv`), and the product is the closed
-graph construction `TauCeti.SectionChartData.bilinOfAeEqOfInjective` for these embeddings, which
-uses that the chart data of a limit of products are the products of the chart data of the limits,
-almost everywhere (`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`). A section
-representing the product is recovered from its distributional section
-(`TauCeti.SobolevSection.represents_of_toBundleDistribution_eq`), which needs the product of two
-square-integrable sections to be locally integrable (Hölder's inequality).
-
-In the same way, for `1 < p < ∞` and a real order `s` with `s p > n`, the multiplication is a
-continuous bilinear map `H^{s,p}(Hom(V₁, V₂)) × H^{s,p}(V₁) → H^{s,p}(V₂)`
-(`TauCeti.SquareChartPartition.besselPotentialHomMulOfFinrankLtL`), characterized by its
+On a compact manifold the multiplication is moreover continuous in the $`H^s` norms, in the form in
+which coefficients act on sections: for $`n < 2 s`, applying sections of the hom bundle
+$`\operatorname{Hom}(V_1, V_2)` to sections of $`V_1` pointwise is a continuous bilinear map
+$`H^s(\operatorname{Hom}(V_1, V_2)) \times H^s(V_1) \to H^s(V_2)` between the Hilbert spaces of
+square chart partitions ({forward}`TauCeti.SquareChartPartition.sobolevHomMulOfFinrankLtTwoMulL`),
+so that $`\|\alpha \xi\|_{H^s} \le C \|\alpha\|_{H^s} \|\xi\|_{H^s}`. It is characterized by its
 distributional sections
-(`besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL`). Here the spaces
-embed in the `Lᵖ` sections `W^{0,p}`. The product of two `Lᵖ` sections need not be locally
-integrable when `p < 2`, but the factors are square-integrable by the Sobolev embedding
-`H^{s,p} ⊆ H^{s - δ,q} ⊆ H^{0,2}` for an exponent `q ≥ 2`, `δ = n (1 / p - 1 / q) < s`, in
-positive dimension (`TauCeti.SquareChartPartition.MemBesselPotential.of_add_of_inv_eq`), while in
-dimension zero every section is locally integrable.
+({forward}`TauCeti.SquareChartPartition.toDistribution_sobolevHomMulOfFinrankLtTwoMulL`).
+
+No norm estimate beyond the membership statement is needed: continuity in each variable follows from
+the closed graph theorem. As $`s \ge 0`, the $`H^s` spaces embed continuously and injectively in the
+square-integrable sections $`W^{0,2}` of a finite bundle atlas whose charts serve all three bundles
+({name}`TauCeti.SobolevSection.toBesselPotentialSpaceEquiv`), and the product is the closed graph
+construction {name}`TauCeti.SectionChartData.bilinOfAeEqOfInjective` for these embeddings, which
+uses that the chart data of a limit of products are the products of the chart data of the limits,
+almost everywhere ({name}`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`). A section
+representing the product is recovered from its distributional section
+({name}`TauCeti.SobolevSection.represents_of_toBundleDistribution_eq`), which needs the product of
+two square-integrable sections to be locally integrable (Hölder's inequality).
+
+In the same way, for $`1 < p < \infty` and a real order $`s` with $`s p > n`, the multiplication is
+a continuous bilinear map
+$`H^{s,p}(\operatorname{Hom}(V_1, V_2)) \times H^{s,p}(V_1) \to H^{s,p}(V_2)`
+({forward}`TauCeti.SquareChartPartition.besselPotentialHomMulOfFinrankLtL`), characterized by its
+distributional sections
+({forward (full := TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL)}`besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL`).
+Here the spaces embed in the $`L^p` sections $`W^{0,p}`. The product of two $`L^p` sections need not
+be locally integrable when $`p < 2`, but the factors are square-integrable by the Sobolev embedding
+$`H^{s,p} \subseteq H^{s - \delta,q} \subseteq H^{0,2}` for an exponent $`q \ge 2`,
+$`\delta = n (1 / p - 1 / q) < s`, in positive dimension
+({name}`TauCeti.SquareChartPartition.MemBesselPotential.of_add_of_inv_eq`), while in dimension zero
+every section is locally integrable.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.memSobolev_ofSection_bilin_of_finrank_lt_two_mul` and
-  `TauCeti.SquareChartPartition.memBesselPotential_ofSection_bilin_of_finrank_lt_mul`: the
+* {forward}`TauCeti.SquareChartPartition.memSobolev_ofSection_bilin_of_finrank_lt_two_mul` and
+  {forward}`TauCeti.SquareChartPartition.memBesselPotential_ofSection_bilin_of_finrank_lt_mul`: the
   algebra properties.
-* `TauCeti.SquareChartPartition.sobolevHomMulOfFinrankLtTwoMulL`: continuous multiplication of
-  `H^s` sections for `n < 2 s`, with
-  `TauCeti.SquareChartPartition.toDistribution_sobolevHomMulOfFinrankLtTwoMulL`.
-* `TauCeti.SquareChartPartition.besselPotentialHomMulOfFinrankLtL`: continuous multiplication of
-  `H^{s,p}` sections for `s p > n`, with
-  `besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL`.
+* {forward}`TauCeti.SquareChartPartition.sobolevHomMulOfFinrankLtTwoMulL`: continuous multiplication
+  of $`H^s` sections for $`n < 2 s`, with
+  {forward}`TauCeti.SquareChartPartition.toDistribution_sobolevHomMulOfFinrankLtTwoMulL`.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialHomMulOfFinrankLtL`: continuous
+  multiplication of $`H^{s,p}` sections for $`s p > n`, with
+  {forward (full := TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL)}`besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
-  Mathematical Sciences 117, Springer, 2011, Chapter 13, Proposition 3.7 (the algebra `H^s(ℝⁿ)`,
-  `s > n / 2`).
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
+  Mathematical Sciences 117, Springer, 2011, Chapter 13, Proposition 3.7 (the algebra
+  $`H^s(\mathbb{R}^n)`, $`s > n / 2`).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.39 (products).
 -/
 
@@ -126,11 +133,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   (Q : Cₛ^∞⟮I; G →L[ℝ] G' →L[ℝ] G₂, fun x ↦ W x →L[ℝ] W' x →L[ℝ] W₂ x⟯)
   {u : (x : M) → W x} {v : (x : M) → W' x}
 
-/-- **`H^s` sections form an algebra above half the dimension.** Let `Q : W × W' → W₂` be a smooth
-fibrewise bilinear map and `n < 2 s`, where `n` is the dimension of `M`, for a real order `s`. If
-the distributional sections of the locally integrable sections `u` of `W` and `v` of `W'` are
-`H^s` with respect to square chart partitions `A` and `A'`, then the distributional section of
-`y ↦ Q y (u y) (v y)` is `H^s` with respect to every square chart partition `A₂`. -/
+/-- *$`H^s` sections form an algebra above half the dimension.* Let $`Q : W \times W' \to W_2` be a
+smooth fibrewise bilinear map and $`n < 2 s`, where $`n` is the dimension of {lean}`M`, for a real
+order {lean}`s`. If the distributional sections of the locally integrable sections {lean}`u` of
+{lean}`W` and {lean}`v` of {lean}`W'` are $`H^s` with respect to square chart partitions {lean}`A`
+and {lean}`A'`, then the distributional section of $`y \mapsto Q(y, u(y), v(y))` is $`H^s` with
+respect to every square chart partition {lean}`A₂`. -/
 theorem memSobolev_ofSection_bilin_of_finrank_lt_two_mul {s : ℝ} (hs : finrank ℝ E < 2 * s)
     (hu : LocallyIntegrableSection I G u) (hv : LocallyIntegrableSection I G' v)
     (huA : A.MemSobolev s (ofSection I G u)) (hvA : A'.MemSobolev s (ofSection I G' v)) :
@@ -143,12 +151,13 @@ theorem memSobolev_ofSection_bilin_of_finrank_lt_two_mul {s : ℝ} (hs : finrank
       (BundleTest.isLocallyMemSobolevAt_two_iff.2 (huA x))
       (BundleTest.isLocallyMemSobolevAt_two_iff.2 (hvA x))
 
-/-- **`H^{s,p}` sections of real order form an algebra above the critical exponent.** Let
-`Q : W × W' → W₂` be a smooth fibrewise bilinear map, `1 < p < ∞` and `s` a real order with
-`s p > n`, where `n` is the dimension of `M`. If the distributional sections of the locally
-integrable sections `u` of `W` and `v` of `W'` are `H^{s,p}` with respect to square chart
-partitions `A` and `A'`, then the distributional section of `y ↦ Q y (u y) (v y)` is `H^{s,p}`
-with respect to every square chart partition `A₂`. -/
+/-- *$`H^{s,p}` sections of real order form an algebra above the critical exponent.* Let
+$`Q : W \times W' \to W_2` be a smooth fibrewise bilinear map, $`1 < p < \infty` and {lean}`s` a
+real order with $`s p > n`, where $`n` is the dimension of {lean}`M`. If the distributional sections
+of the locally integrable sections {lean}`u` of {lean}`W` and {lean}`v` of {lean}`W'` are $`H^{s,p}`
+with respect to square chart partitions {lean}`A` and {lean}`A'`, then the distributional section of
+$`y \mapsto Q(y, u(y), v(y))` is $`H^{s,p}` with respect to every square chart partition {lean}`A₂`.
+-/
 theorem memBesselPotential_ofSection_bilin_of_finrank_lt_mul {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     (hp : 1 < p) {s : ℝ} (hsp : (finrank ℝ E : ℝ) < s * p)
     (hu : LocallyIntegrableSection I G u) (hv : LocallyIntegrableSection I G' v)
@@ -186,8 +195,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   (P : SquareChartPartition κ 𝓘(ℝ, E) (F →L[ℝ] ℝ) fun x ↦ V x →L[ℝ] DensityBundle 𝓘(ℝ, E) M x)
   (A : FiniteBundleAtlas E M F V) {s : ℝ} (hs : 0 ≤ s)
 
-/-- The inclusion of `H^s(V)`, `s ≥ 0`, in the square-integrable sections `W^{0,2}(V)` of a finite
-bundle atlas, preserving the distributional section. -/
+/-- The inclusion of $`H^s(V)`, $`s \ge 0`, in the square-integrable sections $`W^{0,2}(V)` of a
+finite bundle atlas, preserving the distributional section. -/
 private def sobolevToL2 : P.sobolevSpace s →L[ℝ] SobolevSection A volume 2 0 :=
   ((toBesselPotentialSpaceEquiv (A := A) (k := 0) P ENNReal.one_lt_two ENNReal.ofNat_ne_top).symm :
       P.besselPotentialSpace ((0 : ℕ) : ℝ) 2 →L[ℝ] SobolevSection A volume 2 0) ∘L
@@ -203,8 +212,8 @@ private theorem toBundleDistribution_sobolevToL2 (u : P.sobolevSpace s) :
 
 variable {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p)
 
-/-- The inclusion of `H^{s,p}(V)`, `s ≥ 0`, `1 < p < ∞`, in the `Lᵖ` sections `W^{0,p}(V)` of a
-finite bundle atlas, preserving the distributional section. -/
+/-- The inclusion of $`H^{s,p}(V)`, $`s \ge 0`, $`1 < p < \infty`, in the $`L^p` sections
+$`W^{0,p}(V)` of a finite bundle atlas, preserving the distributional section. -/
 private def besselPotentialToLp : P.besselPotentialSpace s p →L[ℝ] SobolevSection A volume p 0 :=
   ((toBesselPotentialSpaceEquiv (A := A) (k := 0) P (by exact_mod_cast hp)
       ENNReal.coe_ne_top).symm :
@@ -217,9 +226,9 @@ private theorem toBundleDistribution_besselPotentialToLp (u : P.besselPotentialS
   simp [besselPotentialToLp, toBundleDistribution_toBesselPotentialSpaceEquiv_symm]
 
 include hp in
-/-- In positive dimension `n`, a locally integrable section whose distributional section is
-`H^{s,p}` with `1 < p` and `s p > n` is square-integrable: it is represented by an element of
-`W^{0,2}(V)`. -/
+/-- In positive dimension {name}`n`, a locally integrable section whose distributional section is
+$`H^{s,p}` with $`1 < p` and $`s p > n` is square-integrable: it is represented by an element of
+$`W^{0,2}(V)`. -/
 private theorem exists_represents_of_memBesselPotential [SigmaCompactSpace M]
     (hn : 0 < finrank ℝ E) (hsp : (finrank ℝ E : ℝ) < s * p) {t : ∀ x, V x}
     (ht : LocallyIntegrableSection 𝓘(ℝ, E) F t)
@@ -319,9 +328,9 @@ variable (A h)
 
 section Embedding
 
-/-! The closed graph construction for any Banach spaces `X₁`, `X₂`, `X₃` embedded continuously
-in the `Lᵠ` sections of `Hom(V₁, V₂)`, `V₁` and `V₂`, the last injectively through its
-distributional sections `T₃`, in which products of factors lie. -/
+/-! The closed graph construction for any Banach spaces $`X_1`, $`X_2`, $`X_3` embedded continuously
+in the $`L^q` sections of $`\operatorname{Hom}(V_1, V_2)`, $`V_1` and $`V_2`, the last injectively
+through its distributional sections $`T_3`, in which products of factors lie. -/
 
 variable {A h} [SigmaCompactSpace M] {q : ℝ≥0∞} [Fact (1 ≤ q)] {X₁ X₂ X₃ : Type*}
   [NormedAddCommGroup X₁] [NormedSpace ℝ X₁] [NormedAddCommGroup X₂] [NormedSpace ℝ X₂]
@@ -340,9 +349,10 @@ omit [ContMDiffVectorBundle ∞ F₁ V₁ 𝓘(ℝ, E)]
 
 include he₃ hm
 
-/-- Products exist: for `α ∈ X₁` and `ξ ∈ X₂`, some `z ∈ X₃` has, under `e₃`, chart data the
-pointwise application of those of `e₁ α` to those of `e₂ ξ`. It is the element whose
-distributional section is that of the product of representatives (`hm`). -/
+/-- Products exist: for $`\alpha \in X_1` and $`\xi \in X_2`, some $`z \in X_3` has, under
+{lean}`e₃`, chart data the pointwise application of those of {lean}`e₁ α` to those of {lean}`e₂ ξ`.
+It is the element whose distributional section is that of the product of representatives
+({lean}`hm`). -/
 private theorem exists_homProduct (α : X₁) (ξ : X₂) :
     ∃ z, ∀ i, (A.ofBaseSet h).sectionChartData.chartValueL volume q 0 i (e₃ z)
       =ᵐ[volume.restrict ((A.ofBaseSet h).sectionChartData.image i)]
@@ -358,15 +368,15 @@ private theorem exists_homProduct (α : X₁) (ξ : X₂) :
 variable [CompleteSpace X₁] [CompleteSpace X₂] [CompleteSpace X₃]
 
 /-- The product as a continuous bilinear map: the closed graph construction
-`TauCeti.SectionChartData.bilinOfAeEqOfInjective` for the embeddings `e₁`, `e₂`, `e₃`, of which
-`e₃` is injective since `T₃` is. -/
+{name}`TauCeti.SectionChartData.bilinOfAeEqOfInjective` for the embeddings {lean}`e₁`, {lean}`e₂`,
+{lean}`e₃`, of which {lean}`e₃` is injective since {lean}`T₃` is. -/
 private def homMulOfEmbedding (hT₃ : Function.Injective T₃) : X₁ →L[ℝ] X₂ →L[ℝ] X₃ :=
   SectionChartData.bilinOfAeEqOfInjective (image_ofBaseSet_subset_image_hom A h)
     (image_ofBaseSet_subset A h) (fun u v huv ↦ hT₃ (by rw [← he₃, huv, he₃]))
     (exists_homProduct he₃ hm)
 
-/-- The distributional section of the product of elements whose images represent sections `φ`
-and `σ` is that of `x ↦ φ x (σ x)`. -/
+/-- The distributional section of the product of elements whose images represent sections {lean}`φ`
+and {lean}`σ` is that of $`x \mapsto \varphi(x, \sigma(x))`. -/
 private theorem distribution_homMulOfEmbedding (hT₃ : Function.Injective T₃) {α : X₁} {ξ : X₂}
     {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {σ : ∀ x, V₁ x} (hφ : (e₁ α).Represents φ)
     (hσ : (e₂ ξ).Represents σ) :
@@ -379,9 +389,9 @@ private theorem distribution_homMulOfEmbedding (hT₃ : Function.Injective T₃)
 
 end Embedding
 
-/-- Products of `H^s` sections for `n < 2 s` are `H^s`, and the product of two square-integrable
+/-- Products of $`H^s` sections for $`n < 2 s` are $`H^s`, and the product of two square-integrable
 sections is locally integrable: the hypothesis of the closed graph construction for the
-embeddings of the `H^s` spaces in the square-integrable sections. -/
+embeddings of the $`H^s` spaces in the square-integrable sections. -/
 private theorem homProduct_sobolevToL2 [SigmaCompactSpace M] (hs : finrank ℝ E < 2 * s)
     (α : P₁.sobolevSpace s) (ξ : P₂.sobolevSpace s) {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {σ : ∀ x, V₁ x}
     (hφ : (sobolevToL2 P₁ (A.hom (𝕜 := ℝ) h) (nonneg_of_finrank_lt_two_mul hs) α).Represents φ)
@@ -405,8 +415,8 @@ private theorem homProduct_sobolevToL2 [SigmaCompactSpace M] (hs : finrank ℝ E
 variable (hs : finrank ℝ E < 2 * s)
 
 /-- The product as a continuous bilinear map: the closed graph construction
-`TauCeti.SectionChartData.bilinOfAeEqOfInjective` for the embeddings of the `H^s` spaces in the
-square-integrable sections. -/
+{name}`TauCeti.SectionChartData.bilinOfAeEqOfInjective` for the embeddings of the $`H^s` spaces in
+the square-integrable sections. -/
 private def homMulL [SigmaCompactSpace M] :
     P₁.sobolevSpace s →L[ℝ] P₂.sobolevSpace s →L[ℝ] P₃.sobolevSpace s :=
   homMulOfEmbedding
@@ -434,7 +444,7 @@ section BesselPotential
 variable {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
 /-- The pointwise application of a locally integrable hom section to a locally integrable section,
-whose distributional sections are `H^{s,p}` with `1 < p` and `s p > n`, is locally integrable. -/
+whose distributional sections are $`H^{s,p}` with $`1 < p` and $`s p > n`, is locally integrable. -/
 private theorem locallyIntegrableSection_apply_of_memBesselPotential [CompactSpace M] (hp : 1 < p)
     (hsp : (finrank ℝ E : ℝ) < s * p) {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {σ : ∀ x, V₁ x}
     (hφ : LocallyIntegrableSection 𝓘(ℝ, E) (F₁ →L[ℝ] F₂) φ)
@@ -461,9 +471,9 @@ private theorem locallyIntegrableSection_apply_of_memBesselPotential [CompactSpa
 
 variable (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p)
 
-/-- Products of `H^{s,p}` sections for `1 < p` and `s p > n` are `H^{s,p}`, and locally
-integrable: the hypothesis of the closed graph construction for the embeddings of the `H^{s,p}`
-spaces in the `Lᵖ` sections. -/
+/-- Products of $`H^{s,p}` sections for $`1 < p` and $`s p > n` are $`H^{s,p}`, and locally
+integrable: the hypothesis of the closed graph construction for the embeddings of the $`H^{s,p}`
+spaces in the $`L^p` sections. -/
 private theorem homProduct_besselPotentialToLp [SigmaCompactSpace M]
     (α : P₁.besselPotentialSpace s p) (ξ : P₂.besselPotentialSpace s p)
     {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {σ : ∀ x, V₁ x}
@@ -492,8 +502,8 @@ private theorem homProduct_besselPotentialToLp [SigmaCompactSpace M]
       ContinuousLinearMap.id_apply]⟩
 
 /-- The product as a continuous bilinear map: the closed graph construction
-`TauCeti.SectionChartData.bilinOfAeEqOfInjective` for the embeddings of the `H^{s,p}` spaces in
-the `Lᵖ` sections. -/
+{name}`TauCeti.SectionChartData.bilinOfAeEqOfInjective` for the embeddings of the $`H^{s,p}` spaces
+in the $`L^p` sections. -/
 private def besselPotentialHomMulL [SigmaCompactSpace M] :
     P₁.besselPotentialSpace s p →L[ℝ] P₂.besselPotentialSpace s p →L[ℝ]
       P₃.besselPotentialSpace s p :=
@@ -530,21 +540,24 @@ end Atlas
 
 variable [CompactSpace M]
 
-/-- **Continuous multiplication of `H^s` sections above half the dimension.** On a compact
-manifold of dimension `n`, let `n < 2 s`. Applying sections of the hom bundle `Hom(V₁, V₂)` to
-sections of `V₁` pointwise is a continuous bilinear map `H^s(Hom(V₁, V₂)) × H^s(V₁) → H^s(V₂)`,
-for any square chart partitions `P₁`, `P₂`, `P₃` of the three dual-density bundles defining the
-Sobolev spaces. It is characterized by its distributional sections
-(`TauCeti.SquareChartPartition.toDistribution_sobolevHomMulOfFinrankLtTwoMulL`): the product of
-elements given by locally integrable sections `φ` and `σ` is given by `x ↦ φ x (σ x)`. -/
+/-- *Continuous multiplication of $`H^s` sections above half the dimension.* On a compact manifold
+of dimension {name}`n`, let $`n < 2 s`. Applying sections of the hom bundle
+$`\operatorname{Hom}(V_1, V_2)` to sections of {lean}`V₁` pointwise is a continuous bilinear map
+$`H^s(\operatorname{Hom}(V_1, V_2)) \times H^s(V_1) \to H^s(V_2)`, for any square chart partitions
+{lean}`P₁`, {lean}`P₂`, {lean}`P₃` of the three dual-density bundles defining the Sobolev spaces. It
+is characterized by its distributional sections
+({forward}`TauCeti.SquareChartPartition.toDistribution_sobolevHomMulOfFinrankLtTwoMulL`): the
+product of elements given by locally integrable sections $`\varphi` and $`\sigma` is given by
+$`x \mapsto \varphi(x, \sigma(x))`. -/
 def sobolevHomMulOfFinrankLtTwoMulL (hs : finrank ℝ E < 2 * s) :
     P₁.sobolevSpace s →L[ℝ] P₂.sobolevSpace s →L[ℝ] P₃.sobolevSpace s :=
   homMulL P₁ P₂ P₃ (exists_closure_dom_subset_baseSet F₂ V₂).choose
     (exists_closure_dom_subset_baseSet F₂ V₂).choose_spec hs
 
-/-- The product `TauCeti.SquareChartPartition.sobolevHomMulOfFinrankLtTwoMulL` of elements of
-`H^s(Hom(V₁, V₂))` and `H^s(V₁)` whose distributional sections are those of locally integrable
-sections `φ` and `σ` has the distributional section of `x ↦ φ x (σ x)`. -/
+/-- The product {name}`TauCeti.SquareChartPartition.sobolevHomMulOfFinrankLtTwoMulL` of elements of
+$`H^s(\operatorname{Hom}(V_1, V_2))` and $`H^s(V_1)` whose distributional sections are those of
+locally integrable sections {lean}`φ` and {lean}`σ` has the distributional section of
+$`x \mapsto \varphi(x, \sigma(x))`. -/
 theorem toDistribution_sobolevHomMulOfFinrankLtTwoMulL (hs : finrank ℝ E < 2 * s)
     {α : P₁.sobolevSpace s} {ξ : P₂.sobolevSpace s} {φ : ∀ x, V₁ x →L[ℝ] V₂ x}
     {σ : ∀ x, V₁ x} (hφ : LocallyIntegrableSection 𝓘(ℝ, E) (F₁ →L[ℝ] F₂) φ)
@@ -557,23 +570,29 @@ theorem toDistribution_sobolevHomMulOfFinrankLtTwoMulL (hs : finrank ℝ E < 2 *
 
 variable {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
 
-/-- **Continuous multiplication of `H^{s,p}` sections of real order above the critical
-exponent.** On a compact manifold of dimension `n`, let `1 < p < ∞` and let `s` be a real order
-with `s p > n`. Applying sections of the hom bundle `Hom(V₁, V₂)` to sections of `V₁` pointwise is
-a continuous bilinear map `H^{s,p}(Hom(V₁, V₂)) × H^{s,p}(V₁) → H^{s,p}(V₂)`, for any square chart
-partitions `P₁`, `P₂`, `P₃` of the three dual-density bundles defining the Bessel-potential spaces.
-So `‖α ξ‖_{H^{s,p}} ≤ C ‖α‖_{H^{s,p}} ‖ξ‖_{H^{s,p}}`. It is characterized by its distributional
-sections (`besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL`): the product of
-elements given by locally integrable sections `φ` and `σ` is given by `x ↦ φ x (σ x)`. -/
+/-- *Continuous multiplication of $`H^{s,p}` sections of real order above the critical exponent.* On
+a compact manifold of dimension {name}`n`, let $`1 < p < \infty` and let {lean}`s` be a real order
+with $`s p > n`. Applying sections of the hom bundle $`\operatorname{Hom}(V_1, V_2)` to sections of
+{lean}`V₁` pointwise is a continuous bilinear map
+$`H^{s,p}(\operatorname{Hom}(V_1, V_2)) \times H^{s,p}(V_1) \to H^{s,p}(V_2)`, for any square chart
+partitions {lean}`P₁`, {lean}`P₂`, {lean}`P₃` of the three dual-density bundles defining the
+Bessel-potential spaces. So
+$`\|\alpha \xi\|_{H^{s,p}} \le C \|\alpha\|_{H^{s,p}} \|\xi\|_{H^{s,p}}`. It is characterized by its
+distributional sections
+({forward}`besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL`): the product of
+elements given by locally integrable sections $`\varphi` and $`\sigma` is given by
+$`x \mapsto \varphi(x, \sigma(x))`.
+-/
 def besselPotentialHomMulOfFinrankLtL (hp : 1 < p) (hsp : (finrank ℝ E : ℝ) < s * p) :
     P₁.besselPotentialSpace s p →L[ℝ] P₂.besselPotentialSpace s p →L[ℝ]
       P₃.besselPotentialSpace s p :=
   besselPotentialHomMulL P₁ P₂ P₃ (exists_closure_dom_subset_baseSet F₂ V₂).choose
     (exists_closure_dom_subset_baseSet F₂ V₂).choose_spec hp hsp
 
-/-- The product `TauCeti.SquareChartPartition.besselPotentialHomMulOfFinrankLtL` of elements
-of `H^{s,p}(Hom(V₁, V₂))` and `H^{s,p}(V₁)` whose distributional sections are those of locally
-integrable sections `φ` and `σ` has the distributional section of `x ↦ φ x (σ x)`. -/
+/-- The product {name}`TauCeti.SquareChartPartition.besselPotentialHomMulOfFinrankLtL` of elements
+of $`H^{s,p}(\operatorname{Hom}(V_1, V_2))` and $`H^{s,p}(V_1)` whose distributional sections are
+those of locally integrable sections {lean}`φ` and {lean}`σ` has the distributional section of
+$`x \mapsto \varphi(x, \sigma(x))`. -/
 theorem besselPotentialToDistribution_besselPotentialHomMulOfFinrankLtL (hp : 1 < p)
     (hsp : (finrank ℝ E : ℝ) < s * p) {α : P₁.besselPotentialSpace s p}
     {ξ : P₂.besselPotentialSpace s p} {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {σ : ∀ x, V₁ x}

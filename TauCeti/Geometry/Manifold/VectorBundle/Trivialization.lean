@@ -13,77 +13,84 @@ import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
 import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre coordinate and partial diffeomorphism of a bundle trivialization
 
-Near a point `v₀` of the total space of a fibre bundle, every point can be read in the preferred
-trivialization at the base point `v₀.proj`. For a `C^n` model of the total space, the fibre
-coordinate of such a point in that trivialization is `C^n` at `v₀`, and in the preferred chart at
-`v₀` its derivative is the second projection. That points near `v₀` lie over the base set of the
-trivialization is the topological fact
-`Bundle.TotalSpace.eventually_proj_mem_baseSet_trivializationAt`.
+Near a point $`v_0` of the total space of a fibre bundle, every point can be read in the preferred
+trivialization at the base point
+{forward_lean (ns := Bundle.TotalSpace)}`(v₀ : TotalSpace F E).proj`. For a $`C^n` model of the
+total space, the fibre coordinate of such a point in that trivialization is $`C^n` at $`v_0`, and in
+the preferred chart at $`v_0` its derivative is the second projection. That points near $`v_0` lie
+over the base set of the trivialization is the topological fact
+{name (scope := "TauCeti.Topology.FiberBundle.Trivialization")}`Bundle.TotalSpace.eventually_proj_mem_baseSet_trivializationAt`.
 
-For a vector bundle, the same reading applies to a `C^n` map from a normed space into the total
+For a vector bundle, the same reading applies to a $`C^n` map from a normed space into the total
 space: its fibre part, read through the linear map of the trivialization at the image of the base
-point, is a `C^n` map between normed spaces there. Read in the same way, the inclusion of a fibre
-into the total space is a continuous linear isomorphism onto the model fibre; hence it is `C^n`
-and has injective derivative, whose image is the kernel of the derivative of the projection.
-Moreover, every atlas trivialization of a `C^n` vector bundle is a `C^n` partial diffeomorphism
-between its source in `TotalSpace F E` and its target `e.baseSet ×ˢ univ` in `B × F`, and hence a
-`C^n` local diffeomorphism in both directions. A trivialization over the whole base which is
-`C^n` with `C^n` partial inverse is a `C^n` diffeomorphism of the total space onto `B × F`.
-Read back through such a trivialization, a `C^n` family of vectors of the model fibre is a `C^n`
-section. The matrix of a fibre map in two trivializations is that map conjugated by the frames of
-the trivializations.
+point, is a $`C^n` map between normed spaces there. Read in the same way, the inclusion of a fibre
+into the total space is a continuous linear isomorphism onto the model fibre; hence it is $`C^n` and
+has injective derivative, whose image is the kernel of the derivative of the projection. Moreover,
+every atlas trivialization of a $`C^n` vector bundle is a $`C^n` partial diffeomorphism between its
+source in {forward_lean (ns := Bundle.TotalSpace)}`TotalSpace F E` and its target
+$`\operatorname{baseSet}(e) \times \operatorname{univ}` in $`B \times F`, and hence a $`C^n` local
+diffeomorphism in both directions. A trivialization over the whole base which is $`C^n` with $`C^n`
+partial inverse is a $`C^n` diffeomorphism of the total space onto $`B \times F`. Read back through
+such a trivialization, a $`C^n` family of vectors of the model fibre is a $`C^n` section. The matrix
+of a fibre map in two trivializations is that map conjugated by the frames of the trivializations.
 
 ## Main results
 
-* `Bundle.Trivialization.contMDiffOn_scalarCoordChange`: scalar transitions between two
-  maximal-atlas linear frames are `C^n` on their common base.
+* {forward}`Bundle.Trivialization.contMDiffOn_scalarCoordChange`: scalar transitions between two
+  maximal-atlas linear frames are $`C^n` on their common base.
 
-* `Bundle.TotalSpace.contMDiffAt_trivializationAt_snd`: the fibre coordinate in the
-  trivialization at `v₀.proj` is `C^n` at `v₀`.
-* `Bundle.TotalSpace.mfderiv_trivializationAt_snd`: in the preferred chart at `v₀`, the derivative
-  of that fibre coordinate is the second projection.
-* `ContMDiffAt.contDiffAt_continuousLinearMapAt_trivializationAt`: a `C^n` map from a normed space
-  into the total space of a vector bundle has `C^n` fibre coordinates in the trivialization at the
-  base point of its value.
-* `TauCeti.Manifold.contMDiff_totalSpaceMk`, `TauCeti.Manifold.injective_mfderiv_totalSpaceMk`:
-  the inclusion of a fibre into the total space of a vector bundle is `C^n` and has injective
-  derivative.
-* `TauCeti.Manifold.ker_mfderiv_proj_eq_range_mfderiv_totalSpaceMk`: the vertical tangent
+* {forward}`Bundle.TotalSpace.contMDiffAt_trivializationAt_snd`: the fibre coordinate in the
+  trivialization at {forward_lean (ns := Bundle.TotalSpace)}`(v₀ : TotalSpace F E).proj` is $`C^n`
+  at $`v_0`.
+* {forward}`Bundle.TotalSpace.mfderiv_trivializationAt_snd`: in the preferred chart at $`v_0`, the
+  derivative of that fibre coordinate is the second projection.
+* {forward}`ContMDiffAt.contDiffAt_continuousLinearMapAt_trivializationAt`: a $`C^n` map from a
+  normed space into the total space of a vector bundle has $`C^n` fibre coordinates in the
+  trivialization at the base point of its value.
+* {forward}`TauCeti.Manifold.contMDiff_totalSpaceMk`,
+  {forward}`TauCeti.Manifold.injective_mfderiv_totalSpaceMk`: the inclusion of a fibre into the
+  total space of a vector bundle is $`C^n` and has injective derivative.
+* {forward}`TauCeti.Manifold.ker_mfderiv_proj_eq_range_mfderiv_totalSpaceMk`: the vertical tangent
   vectors, those killed by the derivative of the projection, are the derivatives of the inclusion
   of the fibre.
-* `Bundle.Trivialization.toPartialDiffeomorph`, `Bundle.Trivialization.isLocalDiffeomorphAt`,
-  `Bundle.Trivialization.isLocalDiffeomorphAt_symm`: an atlas trivialization of a `C^n` vector
-  bundle as a `C^n` partial diffeomorphism and local diffeomorphism.
-* `Bundle.Trivialization.toDiffeomorphOfBaseSetEqUniv`: a `C^n` trivialization over the whole
-  base, with `C^n` partial inverse, as a `C^n` diffeomorphism `TotalSpace F E ≃ B × F`.
-* `Bundle.Trivialization.contMDiffOn_section_symm`: a `C^n` family of vectors of the model fibre,
-  read through an atlas trivialization, is a `C^n` section over its base set;
-  `TauCeti.Manifold.contMDiffOn_symm_baseSet` and
-  `TauCeti.Manifold.mdifferentiableAt_symm_of_mem_baseSet` are the special cases for a constant
-  model vector, and `Bundle.Trivialization.contMDiff_section_symmL` extends a family supported in
-  the base set by zero to a global `C^n` section.
-* `Bundle.Trivialization.contDiffOn_coordChangeL_comp_symm`: the bundle transition operator
-  composed with an inverse extended chart is `C^n` on subsets of the chart target whose
+* {forward}`Bundle.Trivialization.toPartialDiffeomorph`,
+  {forward}`Bundle.Trivialization.isLocalDiffeomorphAt`,
+  {forward}`Bundle.Trivialization.isLocalDiffeomorphAt_symm`: an atlas trivialization of a $`C^n`
+  vector bundle as a $`C^n` partial diffeomorphism and local diffeomorphism.
+* {forward}`Bundle.Trivialization.toDiffeomorphOfBaseSetEqUniv`: a $`C^n` trivialization over the
+  whole base, with $`C^n` partial inverse, as a $`C^n` diffeomorphism
+  {forward_lean (ns := Bundle.TotalSpace)}`TotalSpace F E ≃ B × F`.
+* {forward}`Bundle.Trivialization.contMDiffOn_section_symm`: a $`C^n` family of vectors of the model
+  fibre, read through an atlas trivialization, is a $`C^n` section over its base set;
+  {forward}`TauCeti.Manifold.contMDiffOn_symm_baseSet` and
+  {forward}`TauCeti.Manifold.mdifferentiableAt_symm_of_mem_baseSet` are the special cases for a
+  constant model vector, and {forward}`Bundle.Trivialization.contMDiff_section_symmL` extends a
+  family supported in the base set by zero to a global $`C^n` section.
+* {forward}`Bundle.Trivialization.contDiffOn_coordChangeL_comp_symm`: the bundle transition operator
+  composed with an inverse extended chart is $`C^n` on subsets of the chart target whose
   inverse-chart images lie in both trivialization base sets.
-* `Bundle.Trivialization.isOpen_interior_extChartAt_target_inter_symm_preimage_baseSet`: the
-  interior of an extended chart target intersected with the inverse-chart preimage of a
+* {forward}`Bundle.Trivialization.isOpen_interior_extChartAt_target_inter_symm_preimage_baseSet`:
+  the interior of an extended chart target intersected with the inverse-chart preimage of a
   trivialization's base set is open.
-* `TauCeti.contDiffOn_trivialization_comp_chart_symm_of_contMDiff`: the expression of a `C^n`
-  section in a chart of the maximal atlas and an atlas trivialization is `C^n`.
-* `TauCeti.Manifold.contDiffOn_trivializationAt_extChartAt_symm_prod`: the coordinates, in the
-  trivialization at `α` and along the chart at `α`, of a section depending jointly on a parameter
-  in a normed space are `C^n` in the parameter and the chart coordinate.
-* `TauCeti.continuousAt_comp_symmL_of_contMDiffOn`: covectors `ℓ y` on the fibres along a
-  continuous map that are `C^n` in the frames are continuous in the frames.
-* `TauCeti.exists_mem_maximalAtlas_source_subset_baseSet`: a chart of the maximal atlas at a
-  point over which two fibre bundles are trivial.
-* `Bundle.Trivialization.arrowCongr_eq_comp_continuousLinearEquivAt_trans`: the matrix of a fibre
-  map in two trivializations, read through identifications of the model fibres, is the map
-  conjugated by the frames `L ∘ tₓ` and `L' ∘ t'ₓ`.
+* {forward}`TauCeti.contDiffOn_trivialization_comp_chart_symm_of_contMDiff`: the expression of a
+  $`C^n` section in a chart of the maximal atlas and an atlas trivialization is $`C^n`.
+* {forward}`TauCeti.Manifold.contDiffOn_trivializationAt_extChartAt_symm_prod`: the coordinates, in
+  the trivialization at $`\alpha` and along the chart at $`\alpha`, of a section depending jointly
+  on a parameter in a normed space are $`C^n` in the parameter and the chart coordinate.
+* {forward}`TauCeti.continuousAt_comp_symmL_of_contMDiffOn`: covectors $`\mathcal{l} y` on the
+  fibres along a continuous map that are $`C^n` in the frames are continuous in the frames.
+* {forward}`TauCeti.exists_mem_maximalAtlas_source_subset_baseSet`: a chart of the maximal atlas at
+  a point over which two fibre bundles are trivial.
+* {forward}`Bundle.Trivialization.arrowCongr_eq_comp_continuousLinearEquivAt_trans`: the matrix of a
+  fibre map in two trivializations, read through identifications of the model fibres, is the map
+  conjugated by the frames $`L \circ t_x` and $`L' \circ t'_x`.
 -/
 
 public noncomputable section
@@ -99,16 +106,16 @@ variable {n : WithTop ℕ∞} {𝕜 B F : Type*} {E : B → Type*} [Nontrivially
   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
   [ChartedSpace HB B] [FiberBundle F E]
 
-/-- The fibre coordinate in the trivialization at `v₀.proj` is `C^n` at `v₀`. -/
+/-- The fibre coordinate in the trivialization at {lean}`v₀.proj` is $`C^n` at {lean}`v₀`. -/
 theorem contMDiffAt_trivializationAt_snd (v₀ : TotalSpace F E) :
     ContMDiffAt (IB.prod 𝓘(𝕜, F)) 𝓘(𝕜, F) n
       (fun v ↦ (trivializationAt F E v₀.proj v).2) v₀ :=
   (contMDiffAt_totalSpace_iff.1 contMDiffAt_id).2
 
-/-- **The derivative of the fibre coordinate is the second projection.** Tangent vectors at `v₀`
-are read in the preferred chart at `v₀`, as pairs of a base and a fibre coordinate; in these
-coordinates the derivative of the fibre coordinate in the trivialization at `v₀.proj` keeps the
-fibre coordinate. -/
+/-- *The derivative of the fibre coordinate is the second projection.* Tangent vectors at {lean}`v₀`
+are read in the preferred chart at {lean}`v₀`, as pairs of a base and a fibre coordinate; in these
+coordinates the derivative of the fibre coordinate in the trivialization at {lean}`v₀.proj` keeps
+the fibre coordinate. -/
 theorem mfderiv_trivializationAt_snd (v₀ : TotalSpace F E) :
     mfderiv (IB.prod 𝓘(𝕜, F)) 𝓘(𝕜, F) (fun v ↦ (trivializationAt F E v₀.proj v).2) v₀ =
       ContinuousLinearMap.snd 𝕜 EB F := by
@@ -138,8 +145,8 @@ variable {n : WithTop ℕ∞} {𝕜 B F : Type*} {E : B → Type*} [Nontrivially
   [ChartedSpace HB B] [FiberBundle F E] [VectorBundle 𝕜 F E]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {b : G → B} {s : ∀ z, E (b z)} {z₀ : G}
 
-/-- A `C^n` map `z ↦ (b z, s z)` from a normed space into the total space of a vector bundle has
-`C^n` fibre coordinates in the trivialization at `b z₀`, read through its linear map. -/
+/-- A $`C^n` map $`z \mapsto (b z, s z)` from a normed space into the total space of a vector bundle
+has $`C^n` fibre coordinates in the trivialization at {lean}`b z₀`, read through its linear map. -/
 theorem contDiffAt_continuousLinearMapAt_trivializationAt
     (h : ContMDiffAt 𝓘(𝕜, G) (IB.prod 𝓘(𝕜, F)) n (fun z ↦ TotalSpace.mk' F (b z) (s z)) z₀) :
     ContDiffAt 𝕜 n (fun z ↦ (trivializationAt F E (b z₀)).continuousLinearMapAt 𝕜 (b z) (s z))
@@ -162,7 +169,7 @@ variable {n : WithTop ℕ∞} {𝕜 B F : Type*} {E : B → Type*} [Nontrivially
   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
   [ChartedSpace HB B] [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-/-- The inclusion of a fibre into the total space of a vector bundle is `C^n`: read in the
+/-- The inclusion of a fibre into the total space of a vector bundle is $`C^n`: read in the
 trivialization at the base point, it is a continuous linear map into the model fibre. -/
 theorem contMDiff_totalSpaceMk (b : B) :
     ContMDiff 𝓘(𝕜, E b) (IB.prod 𝓘(𝕜, F)) n (TotalSpace.mk b : E b → TotalSpace F E) := by
@@ -200,9 +207,9 @@ theorem injective_mfderiv_totalSpaceMk (b : B) (y : E b) :
   exact (e.symmL_continuousLinearMapAt (R := 𝕜) hb w₁).symm.trans
     ((congrArg (e.symmL 𝕜 b) h).trans (e.symmL_continuousLinearMapAt (R := 𝕜) hb w₂))
 
-/-- **The vertical tangent space of a vector bundle.** At a point `⟨b, y⟩` of the total space,
-the kernel of the derivative of the projection is the image of the derivative of the inclusion of
-the fibre over `b`. -/
+/-- *The vertical tangent space of a vector bundle.* At a point $`\langle b, y\rangle` of the total
+space, the kernel of the derivative of the projection is the image of the derivative of the
+inclusion of the fibre over {lean}`b`. -/
 theorem ker_mfderiv_proj_eq_range_mfderiv_totalSpaceMk (b : B) (y : E b) :
     (mfderiv (IB.prod 𝓘(𝕜, F)) IB (π F E) ⟨b, y⟩).ker =
       (mfderiv 𝓘(𝕜, E b) (IB.prod 𝓘(𝕜, F)) (TotalSpace.mk b : E b → TotalSpace F E) y).range := by
@@ -258,8 +265,9 @@ variable {𝕜 B F : Type*} {E : B → Type*} [NontriviallyNormedField 𝕜]
   [ContMDiffVectorBundle n F E IB]
   (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
 
-/-- An atlas trivialization of a `C^n` vector bundle as a `C^n` partial diffeomorphism between
-its open source in `TotalSpace F E` and its open target `e.baseSet ×ˢ univ` in `B × F`. -/
+/-- An atlas trivialization of a $`C^n` vector bundle as a $`C^n` partial diffeomorphism between its
+open source in {lean}`TotalSpace F E` and its open target {lean}`e.baseSet ×ˢ (Set.univ : Set F)` in
+$`B \times F`. -/
 def toPartialDiffeomorph :
     PartialDiffeomorph (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) (TotalSpace F E) (B × F) n where
   toPartialEquiv := e.toPartialEquiv
@@ -268,35 +276,36 @@ def toPartialDiffeomorph :
   contMDiffOn_toFun := e.contMDiffOn
   contMDiffOn_invFun := e.contMDiffOn_symm
 
-/-- The underlying `PartialEquiv` of `e.toPartialDiffeomorph` is `e.toPartialEquiv`. -/
+/-- The underlying {name}`PartialEquiv` of {lean}`e.toPartialDiffeomorph IB n` is
+{lean}`e.toPartialEquiv`. -/
 @[simp]
 theorem toPartialDiffeomorph_toPartialEquiv :
     (e.toPartialDiffeomorph IB n).toPartialEquiv = e.toPartialEquiv := (rfl)
 
-/-- The source of `e.toPartialDiffeomorph` is `e.source`. -/
+/-- The source of {lean}`e.toPartialDiffeomorph IB n` is {lean}`e.source`. -/
 theorem toPartialDiffeomorph_source : (e.toPartialDiffeomorph IB n).source = e.source := (rfl)
 
-/-- The target of `e.toPartialDiffeomorph` is `e.target`. -/
+/-- The target of {lean}`e.toPartialDiffeomorph IB n` is {lean}`e.target`. -/
 theorem toPartialDiffeomorph_target : (e.toPartialDiffeomorph IB n).target = e.target := (rfl)
 
-/-- Coercing `e.toPartialDiffeomorph` to a function recovers `e`. -/
+/-- Coercing {lean}`e.toPartialDiffeomorph IB n` to a function recovers {lean}`e`. -/
 theorem coe_toPartialDiffeomorph : ⇑(e.toPartialDiffeomorph IB n) = e := e.coe_coe.symm
 
-/-- Applying the partial inverse of `e.toPartialDiffeomorph` agrees with
-`e.toOpenPartialHomeomorph.symm`. -/
+/-- Applying the partial inverse of {lean}`e.toPartialDiffeomorph IB n` agrees with
+{lean}`e.toOpenPartialHomeomorph.symm`. -/
 theorem toPartialDiffeomorph_symm_apply (q : B × F) :
     (e.toPartialDiffeomorph IB n).toPartialEquiv.symm q = e.toOpenPartialHomeomorph.symm q := (rfl)
 
 variable {IB n e}
 
-/-- An atlas trivialization of a `C^n` vector bundle is a `C^n` local diffeomorphism at every
+/-- An atlas trivialization of a $`C^n` vector bundle is a $`C^n` local diffeomorphism at every
 point of its source. -/
 theorem isLocalDiffeomorphAt {p : TotalSpace F E} (hp : p ∈ e.source) :
     IsLocalDiffeomorphAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n e p :=
   TauCeti.isLocalDiffeomorphAt_of_eqOn (Φ := e.toPartialDiffeomorph IB n) hp
     fun _ _ ↦ (congrFun e.coe_coe _).symm
 
-/-- The partial inverse of an atlas trivialization of a `C^n` vector bundle is a `C^n` local
+/-- The partial inverse of an atlas trivialization of a $`C^n` vector bundle is a $`C^n` local
 diffeomorphism at every point of its target. -/
 theorem isLocalDiffeomorphAt_symm {q : B × F} (hq : q ∈ e.target) :
     IsLocalDiffeomorphAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n e.toOpenPartialHomeomorph.symm q :=
@@ -315,8 +324,8 @@ variable {𝕜 B F : Type*} {E : B → Type*} [NontriviallyNormedField 𝕜]
   {HT : Type*} [TopologicalSpace HT] {IT : ModelWithCorners 𝕜 ET HT}
   [ChartedSpace HT (TotalSpace F E)] {n : WithTop ℕ∞} (e : Trivialization F (π F E))
 
-/-- A trivialization over the whole base which is `C^n` with `C^n` partial inverse is a `C^n`
-diffeomorphism of the total space onto `B × F`. -/
+/-- A trivialization over the whole base which is $`C^n` with $`C^n` partial inverse is a $`C^n`
+diffeomorphism of the total space onto $`B \times F`. -/
 def toDiffeomorphOfBaseSetEqUniv (he : e.baseSet = Set.univ)
     (h : ContMDiff IT (IB.prod 𝓘(𝕜, F)) n e)
     (h' : ContMDiff (IB.prod 𝓘(𝕜, F)) IT n e.toOpenPartialHomeomorph.symm) :
@@ -381,9 +390,10 @@ theorem frameTransitionMap_apply (x : U) :
       (e.coordChangeL 𝕜 e' x : F →L[𝕜] F) := by
   rfl
 
-/-- Composing the bundle transition operator `e.coordChangeL 𝕜 e'` with the inverse of an extended
-chart at `x` gives a `C^n` map on any subset `S` of `(extChartAt I x).target` whose inverse-chart
-images lie in both trivialization base sets (boundary and corner charts included). -/
+/-- Composing the bundle transition operator {lean}`e.coordChangeL 𝕜 e'` with the inverse of an
+extended chart at {lean}`x` gives a $`C^n` map on any subset {lean}`S` of `(extChartAt I x).target`
+whose inverse-chart images lie in both trivialization base sets (boundary and corner charts
+included). -/
 theorem contDiffOn_coordChangeL_comp_symm [IsManifold I n M] (x : M) {S : Set E}
     (hS : S ⊆ (extChartAt I x).target)
     (hbase : ∀ z ∈ S, (extChartAt I x).symm z ∈ e.baseSet ∩ e'.baseSet) :
@@ -406,27 +416,27 @@ variable {𝕜 B F : Type*} {E : B → Type*} [NontriviallyNormedField 𝕜]
   [ContMDiffVectorBundle n F E IB]
   (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
 
-/-- **A `C^n` family of vectors of the model fibre, read through a trivialization, is a `C^n`
-section.** Over any subset `U` of the base set of an atlas trivialization `e`, the section
-`x ↦ e.symm x (u x)` is `C^n` when `u` is. -/
+/-- *A $`C^n` family of vectors of the model fibre, read through a trivialization, is a $`C^n`
+section.* Over any subset {lean}`U` of the base set of an atlas trivialization {lean}`e`, the
+section {lean}`fun x ↦ e.symm x (u x)` is $`C^n` when {lean}`u` is. -/
 theorem contMDiffOn_section_symm {U : Set B} (hUe : U ⊆ e.baseSet) {u : B → F}
     (hu : ContMDiffOn IB 𝓘(𝕜, F) n u U) :
     ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (e.symm x (u x))) U :=
   (e.contMDiffOn_iff (fun _ hx ↦ e.mem_source.mpr (hUe hx))).mpr
     ⟨contMDiffOn_id, hu.congr fun x hx ↦ by rw [e.apply_mk_symm (hUe hx)]⟩
 
-/-- A `C^n` family of model-fibre vectors, read through the linear inverse of an atlas
-trivialization, is a `C^n` section on any subset of its base set. -/
+/-- A $`C^n` family of model-fibre vectors, read through the linear inverse of an atlas
+trivialization, is a $`C^n` section on any subset of its base set. -/
 theorem contMDiffOn_section_symmL {U : Set B} (hUe : U ⊆ e.baseSet)
     {u : B → F} (hu : ContMDiffOn IB 𝓘(𝕜, F) n u U) :
     ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (e.symmL 𝕜 x (u x))) U :=
   (e.contMDiffOn_section_symm hUe hu).congr fun x hx ↦ by
     rw [e.symmL_apply (hUe hx)]
 
-/-- **A `C^n` family of vectors of the model fibre supported in the base set of a trivialization is
-a global `C^n` section.** If the topological support of `u` lies in the base set of an atlas
-trivialization `e`, the section `x ↦ e.symmL 𝕜 x (u x)`, which vanishes off the base set, is
-`C^n` on all of `B`. -/
+/-- *A $`C^n` family of vectors of the model fibre supported in the base set of a trivialization is
+a global $`C^n` section.* If the topological support of {lean}`u` lies in the base set of an atlas
+trivialization {lean}`e`, the section {lean}`fun x ↦ e.symmL 𝕜 x (u x)`, which vanishes off the base
+set, is $`C^n` on all of {lean}`B`. -/
 theorem contMDiff_section_symmL {u : B → F} (hu : ContMDiff IB 𝓘(𝕜, F) n u)
     (hue : tsupport u ⊆ e.baseSet) :
     ContMDiff IB (IB.prod 𝓘(𝕜, F)) n fun x ↦ TotalSpace.mk' F x (e.symmL 𝕜 x (u x)) := by
@@ -453,14 +463,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
   {e : Trivialization F (π F V)} [MemTrivializationAtlas e]
 
-/-- The section with constant coordinates `v` in a trivialization `e` is `C^n` on the base set of
-`e`. -/
+/-- The section with constant coordinates {lean}`v` in a trivialization {lean}`e` is $`C^n` on the
+base set of {lean}`e`. -/
 theorem contMDiffOn_symm_baseSet {n : WithTop ℕ∞} [ContMDiffVectorBundle n F V I] (v : F) :
     ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (fun y ↦ TotalSpace.mk' F y (e.symm y v)) e.baseSet :=
   e.contMDiffOn_section_symm subset_rfl contMDiffOn_const
 
-/-- The section with constant coordinates `v` in a trivialization `e` is differentiable at each
-point of the base set of `e`. -/
+/-- The section with constant coordinates {lean}`v` in a trivialization {lean}`e` is differentiable
+at each point of the base set of {lean}`e`. -/
 theorem mdifferentiableAt_symm_of_mem_baseSet [ContMDiffVectorBundle 1 F V I] (v : F) {x : M}
     (hx : x ∈ e.baseSet) :
     MDifferentiableAt I (I.prod 𝓘(𝕜, F)) (fun y ↦ TotalSpace.mk' F y (e.symm y v)) x :=
@@ -497,10 +507,11 @@ variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] 
   [∀ x, AddCommMonoid (V x)] [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle 𝕜 F V] {n : WithTop ℕ∞} [ContMDiffVectorBundle n F V 𝓘(𝕜, E)]
 
-/-- **The expression of a `C^n` section in a chart and a trivialization is `C^n`.** For a chart `φ`
-of the maximal `C^n` atlas of `M` and a trivialization `e` of the bundle's trivialization atlas, the
-expression `y ↦ (e ⟨φ.symm y, s (φ.symm y)⟩).2` of a `C^n` section `s` is `C^n` on the open set of
-points of `φ.target` lying over `e.baseSet`. -/
+/-- *The expression of a $`C^n` section in a chart and a trivialization is $`C^n`.* For a chart
+{lean}`φ` of the maximal $`C^n` atlas of {lean}`M` and a trivialization {lean}`e` of the bundle's
+trivialization atlas, the expression
+{lean}`fun y ↦ (e (⟨φ.symm y, s (φ.symm y)⟩ : TotalSpace F V)).2` of a $`C^n` section {lean}`s` is
+$`C^n` on the open set of points of {lean}`φ.target` lying over {lean}`e.baseSet`. -/
 theorem contDiffOn_trivialization_comp_chart_symm_of_contMDiff {s : ∀ x, V x}
     (hs : ContMDiff 𝓘(𝕜, E) (𝓘(𝕜, E).prod 𝓘(𝕜, F)) n fun x ↦ TotalSpace.mk' F x (s x))
     {φ : OpenPartialHomeomorph M E} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
@@ -520,10 +531,10 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   (F₂ : Type*) [TopologicalSpace F₂] (E₂ : M → Type*) [TopologicalSpace (TotalSpace F₂ E₂)]
   [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
 
-/-- **A chart over which two bundles are trivial.** At every point `x` of `M` there is a chart of
-the maximal `C^n` atlas whose source contains `x` and lies in the base sets of the preferred
-trivializations at `x` of two fibre bundles over `M`: restrict the preferred chart at `x` to the
-intersection of these base sets. -/
+/-- *A chart over which two bundles are trivial.* At every point {lean}`x` of {lean}`M` there is a
+chart of the maximal $`C^n` atlas whose source contains {lean}`x` and lies in the base sets of the
+preferred trivializations at {lean}`x` of two fibre bundles over {lean}`M`: restrict the preferred
+chart at {lean}`x` to the intersection of these base sets. -/
 theorem exists_mem_maximalAtlas_source_subset_baseSet (x : M) :
     ∃ e ∈ IsManifold.maximalAtlas I n M, x ∈ e.source ∧
       e.source ⊆ (trivializationAt F₁ E₁ x).baseSet ∧
@@ -546,13 +557,15 @@ variable {𝕜 Q F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup Q
   [FiberBundle F V] [VectorBundle 𝕜 F V] {n : WithTop ℕ∞} [IsManifold I n M]
   [ContMDiffVectorBundle n F V I]
 
-/-- **The chart coordinates of a parametrized `C^n` section are `C^n`.** The coordinates, in the
-trivialization at `α`, of a section `(q, x) ↦ σ q x` of a vector bundle `V` over `M` depending on a
-point `q` of a normed space `Q`, read along the chart at `α`, are `C^n` on
-`U × (extChartAt I α).target` when the section is jointly `C^n` at every point of `U × M` and the
-chart target lies over the base set of the trivialization. Unlike
-`TauCeti.Manifold.contDiffOn_trivializationAt_extChartAt_symm`, which treats a single tangent vector
-field, the section here is of any vector bundle and depends jointly on the parameter `q`. -/
+/-- *The chart coordinates of a parametrized $`C^n` section are $`C^n`.* The coordinates, in the
+trivialization at {lean}`α`, of a section $`(q, x) \mapsto \sigma q x` of a vector bundle {lean}`V`
+over {lean}`M` depending on a point $`q` of a normed space {lean}`Q`, read along the chart at
+{lean}`α`, are $`C^n` on {lean}`U × (extChartAt I α).target` when the section is jointly $`C^n` at
+every point of $`U \times M` and the chart target lies over the base set of the trivialization.
+Unlike
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic")}`TauCeti.Manifold.contDiffOn_trivializationAt_extChartAt_symm`,
+which treats a single tangent vector field, the section here is of any vector bundle and depends
+jointly on the parameter $`q`. -/
 theorem contDiffOn_trivializationAt_extChartAt_symm_prod {U : Set Q} {σ : Q → (x : M) → V x}
     {α : M}
     (hbase : ∀ w ∈ (extChartAt I α).target,
@@ -619,10 +632,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {B : Type*} [TopologicalS
   {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAddCommGroup (E x)]
   [∀ x, NormedSpace 𝕜 (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-/-- **A fibre map read in two frames.** At a point `x` of the base sets of trivializations `t` of
-`E` and `t'` of `E'`, let `A v = t'ₓ (a (tₓ⁻¹ v))` be the matrix of a map `a : E_x → E'_x`. Read
-through identifications `L`, `L'` of the model fibres, it is `a` conjugated by the frames
-`T = L ∘ tₓ` and `T' = L' ∘ t'ₓ`: `L' A L⁻¹ = T' a T⁻¹`. -/
+/-- *A fibre map read in two frames.* At a point {lean}`x` of the base sets of trivializations
+{lean}`t` of {lean}`E` and {lean}`t'` of {lean}`E'`, let $`A v = t'_x(a(t_x^{-1} v))` be the matrix
+of a map $`a : E_x \to E'_x`. Read through identifications {lean}`L`, {lean}`L'` of the model
+fibres, it is {lean}`a` conjugated by the frames $`T = L \circ t_x` and $`T' = L' \circ t'_x`:
+$`L' A L^{-1} = T' a T^{-1}`. -/
 theorem arrowCongr_eq_comp_continuousLinearEquivAt_trans (t : Trivialization F (π F E))
     [MemTrivializationAtlas t] {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
     {E' : B → Type*} [TopologicalSpace (TotalSpace F' E')] [∀ x, NormedAddCommGroup (E' x)]
@@ -641,9 +655,10 @@ end Bundle.Trivialization
 
 namespace TauCeti
 
-/-- Covectors `ℓ y` on the fibres `V (ι y)` that are `C^n` in `y` in the frames along a continuous
-map `ι` are continuous in the frames: near `y₀` the map `y ↦ ℓ y ∘ t⁻¹` is `C^n` on the open set
-`ι⁻¹ t.baseSet`, which contains `y₀`. -/
+/-- Covectors $`\mathcal{l} y` on the fibres $`V(\iota(y))` that are $`C^n` in $`y` in the frames
+along a continuous map {lean}`ι` are continuous in the frames: near {lean}`y₀` the map
+$`y \mapsto \mathcal{l} y \circ t^{-1}` is $`C^n` on the open set
+$`\iota^{-1}(\operatorname{baseSet}(t))`, which contains {lean}`y₀`. -/
 theorem continuousAt_comp_symmL_of_contMDiffOn {M F : Type*} [TopologicalSpace M]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]

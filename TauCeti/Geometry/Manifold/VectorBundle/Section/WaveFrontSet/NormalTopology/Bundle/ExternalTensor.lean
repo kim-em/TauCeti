@@ -9,73 +9,84 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Extern
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology.Bundle.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology.TensorProduct
 import TauCeti.Geometry.Manifold.BumpFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the external tensor product of distributional sections in the normal topology
 
-Let `M` and `N` be σ-compact manifolds without boundary modelled on finite-dimensional real inner
-product spaces `E` and `E'`, with `M × N` given the Euclidean product model `I.prodWithLp J`, let
-`V` over `M` and `W` over `N` be smooth real vector bundles of finite rank, and let `Γ₁` and `Γ₂` be
-cones of nonzero covectors of `M` and `N`, closed in the complements of the zero sections. Any
-`S ∈ 𝓓'_{Γ₁}(M; V)` and `T ∈ 𝓓'_{Γ₂}(N; W)` have an external tensor product `S ⊠ T`
-(`TauCeti.BundleDistribution.externalTensorProduct`), a distributional section of `V ⊠ W` whose
-wave front set lies in the fixed cone `Γ₁ ⊠ Γ₂` (`TauCeti.BundleDistribution.tensorCone`,
-`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset_tensorCone`). This file
+Let $`M` and $`N` be σ-compact manifolds without boundary modelled on finite-dimensional real inner
+product spaces $`E` and $`E'`, with $`M \times N` given the Euclidean product model
+{name}`ModelWithCorners.prodWithLp` of $`I` and $`J`, let $`V` over $`M` and $`W` over $`N` be
+smooth real vector bundles of finite rank, and let $`\Gamma_1` and $`\Gamma_2` be cones of nonzero
+covectors of $`M` and $`N`, closed in the complements of the zero sections. Any
+$`S \in \mathcal{D}'_{\Gamma_1}(M; V)` and $`T \in \mathcal{D}'_{\Gamma_2}(N; W)` have an external
+tensor product $`S \boxtimes T` ({name}`TauCeti.BundleDistribution.externalTensorProduct`), a
+distributional section of $`V \boxtimes W` whose wave front set lies in the fixed cone
+$`\Gamma_1 \boxtimes \Gamma_2` ({name}`TauCeti.BundleDistribution.tensorCone`,
+{name}`TauCeti.BundleDistribution.waveFrontSet_externalTensorProduct_subset_tensorCone`). This file
 proves that the external tensor product is separately continuous for the normal topologies of
-Hörmander's spaces of distributional sections: for fixed `T`, and for fixed `S`,
+Hörmander's spaces of distributional sections: for fixed $`T`, and for fixed $`S`,
 
-`· ⊠ T : 𝓓'_{Γ₁}(M; V) →L[ℝ] 𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)`
-(`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`),
-`S ⊠ · : 𝓓'_{Γ₂}(N; W) →L[ℝ] 𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)`
-(`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductLeftCLM`),
+$`\cdot \boxtimes T`, a continuous $`\mathbb{R}`-linear map from $`\mathcal{D}'_{\Gamma_1}(M; V)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)`
+({forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`),
+$`S \boxtimes \cdot`, a continuous $`\mathbb{R}`-linear map from $`\mathcal{D}'_{\Gamma_2}(N; W)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)`
+({forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductLeftCLM`),
 
-and that it is **hypocontinuous**: the maps `T ↦ (S ↦ S ⊠ T)`
-(`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductRightCLM`) and
-`S ↦ (T ↦ S ⊠ T)`
-(`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductLeftCLM`) are
-continuous into the spaces of continuous linear maps with the topology of uniform convergence on
+and that it is *hypocontinuous*: the maps $`T \mapsto (S \mapsto S \boxtimes T)`
+({forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductRightCLM`)
+and $`S \mapsto (T \mapsto S \boxtimes T)`
+({forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductLeftCLM`)
+are continuous into the spaces of continuous linear maps with the topology of uniform convergence on
 bounded sets. This is the finite-rank bundle version of the scalar statements
-`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_tensorProductRightCLM` and
-`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_tensorProductLeftCLM`.
+{name}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_tensorProductRightCLM` and
+{name}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.continuous_tensorProductLeftCLM`.
 
 ## The argument
 
 The argument is that of the product of distributional sections over one manifold
-(`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_bundleProductRightCLM`), with the
-scalar tensor product in place of the scalar product. The normal topology of
-`𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)` is induced by the contractions with the smooth sections `γ` of
-`(V ⊠ W)*` (`TauCeti.BundleDistribution.BundleWaveFrontSpace.isInducing_contractCLM`), and that of
-the scalar space `𝓓'_{Γ₁ ⊠ Γ₂}(M × N)` is local on `M × N`
-(`TauCeti.BundleDistribution.ScalarWaveFrontSpace.isInducing_smulLeftCLM`), both for the
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology.Bundle.Product")}`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_bundleProductRightCLM`),
+with the scalar tensor product in place of the scalar product. The normal topology of
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)` is induced by the
+contractions with the smooth sections $`\gamma` of $`(V \boxtimes W)^*`
+({name}`TauCeti.BundleDistribution.BundleWaveFrontSpace.isInducing_contractCLM`), and that of the
+scalar space $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N)` is local on $`M \times N`
+({name}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.isInducing_smulLeftCLM`), both for the
 topologies themselves and for the topologies of bounded convergence of continuous linear maps into
-them. Near a point `(x₀, y₀)`, take cut-off frames `eᵢ` of `V` near `x₀` and `fⱼ` of `W` near `y₀`
-with dual frames `εⁱ` and `φʲ`, and a smooth function `ρ` on `M × N`, equal to `1` near
-`(x₀, y₀)`, supported where both cutoffs are `1`. Then
-(`TauCeti.BundleDistribution.smulLeftDualCLM_mapCLM_externalTensorProduct`)
+them. Near a point $`(x_0, y_0)`, take cut-off frames $`e_i` of $`V` near $`x_0` and $`f_j` of $`W`
+near $`y_0` with dual frames $`\varepsilon^i` and $`\varphi^j`, and a smooth function $`\rho` on
+$`M \times N`, equal to $`1` near $`(x_0, y_0)`, supported where both cutoffs are $`1`. Then
+({name}`TauCeti.BundleDistribution.smulLeftDualCLM_mapCLM_externalTensorProduct`)
 
-`ρ ⟨S ⊠ T, γ⟩ = ∑ᵢⱼ ρ γ(eᵢ ⊠ fⱼ) (⟨S, εⁱ⟩ ⊗ ⟨T, φʲ⟩)`.
+$`\rho \langle S \boxtimes T, \gamma \rangle = \sum_{i,j} \rho\, \gamma(e_i \boxtimes f_j) (\langle S, \varepsilon^i \rangle \otimes \langle T, \varphi^j \rangle)`.
 
 Each term is a contraction, continuous by definition of the normal topology, followed by the
 scalar tensor product with a contraction of the other factor, separately continuous and
 hypocontinuous by the scalar statements, and multiplication by a smooth function, continuous by
-`TauCeti.BundleDistribution.ScalarWaveFrontSpace.smulLeftCLM`.
+{name}`TauCeti.BundleDistribution.ScalarWaveFrontSpace.smulLeftCLM`.
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`,
-  `TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductLeftCLM`: the external
-  tensor product as a continuous linear map in each factor, with
-  `toBundleDistribution_externalTensorProductRightCLM`,
-  `toBundleDistribution_externalTensorProductLeftCLM` and `externalTensorProductLeftCLM_apply`.
-* `TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductRightCLM`,
-  `TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductLeftCLM`:
+* {forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`,
+  {forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductLeftCLM`: the
+  external tensor product as a continuous linear map in each factor, with
+  {forward (full := TauCeti.BundleDistribution.BundleWaveFrontSpace.toBundleDistribution_externalTensorProductRightCLM)}`toBundleDistribution_externalTensorProductRightCLM`,
+  {forward (full := TauCeti.BundleDistribution.BundleWaveFrontSpace.toBundleDistribution_externalTensorProductLeftCLM)}`toBundleDistribution_externalTensorProductLeftCLM`
+  and
+  {forward (full := TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductLeftCLM_apply)}`externalTensorProductLeftCLM_apply`.
+* {forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductRightCLM`,
+  {forward}`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductLeftCLM`:
   hypocontinuity of the external tensor product.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, Theorem 8.2.9 (the wave front set of a tensor product) and §8.2 (the space
-  `𝓓'_Γ` on a manifold and for vector bundles, through local coordinates and trivializations).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition, Springer,
+  1990, Theorem 8.2.9 (the wave front set of a tensor product) and §8.2 (the space
+  $`\mathcal{D}'_{\Gamma}` on a manifold and for vector bundles, through local coordinates and
+  trivializations).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
   (2016), arXiv:1409.7662v2, §4, Theorem 4.6 (the tensor product in the normal topology, and its
@@ -117,8 +128,9 @@ omit [I.Boundaryless] [J.Boundaryless] [SigmaCompactSpace M] [SigmaCompactSpace 
   [∀ y, ContinuousSMul ℝ (W y)] [VectorBundle ℝ F' W] [ContMDiffVectorBundle ∞ F' W J]
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E'] [∀ x, Module ℝ (V x)]
   [∀ y, Module ℝ (W y)] [∀ x, AddCommGroup (V x)] [∀ y, AddCommGroup (W y)] in
-/-- Near every point of `M × N` there are cut-off frames of `V` and `W` and a smooth function on
-`M × N`, equal to `1` near the point, supported where both cutoffs are `1`. -/
+/-- Near every point of $`M \times N` there are cut-off frames of {lean}`V` and {lean}`W` and a
+smooth function on $`M \times N`, equal to $`1` near the point, supported where both cutoffs are
+$`1`. -/
 private theorem exists_frameCutoff_prod_eventuallyEq_one (p₀ : M × N) :
     ∃ (d : FrameCutoff I F V × FrameCutoff J F' W) (ρ : C^∞⟮I.prodWithLp J, M × N; ℝ⟯),
       ρ =ᶠ[𝓝 p₀] 1 ∧ ∀ p, ρ p ≠ 0 → d.1.cutoff p.1 = 1 ∧ d.2.cutoff p.2 = 1 := by
@@ -131,8 +143,9 @@ private theorem exists_frameCutoff_prod_eventuallyEq_one (p₀ : M × N) :
 
 namespace BundleWaveFrontSpace
 
-/-- The external tensor product of an element of `𝓓'_{Γ₁}(M; V)` and an element of
-`𝓓'_{Γ₂}(N; W)`, as an element of `𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)`. -/
+/-- The external tensor product of an element of $`\mathcal{D}'_{\Gamma_1}(M; V)` and an element of
+$`\mathcal{D}'_{\Gamma_2}(N; W)`, as an element of
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)`. -/
 private def externalTensorProductMk (u : BundleWaveFrontSpace F V Γ₁)
     (v : BundleWaveFrontSpace F' W Γ₂) :
     BundleWaveFrontSpace (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) (tensorCone Γ₁ Γ₂) :=
@@ -149,10 +162,12 @@ variable
   (hΓ₂0 : ∀ p ∈ Γ₂, p.snd ≠ 0)
 
 include hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 in
-/-- **The external tensor product in a pair of cut-off frames**, on Hörmander's spaces: near every
-point `p₀` of `M × N` there are cut-off frames `eᵢ`, `fⱼ` and a smooth function `ρ`, equal to `1`
-near `p₀`, such that the contraction of `u ⊠ v` with `γ`, multiplied by `ρ`, is
-`∑ᵢⱼ ρ γ(eᵢ ⊠ fⱼ) (⟨u, εⁱ⟩ ⊗ ⟨v, φʲ⟩)`. -/
+/-- *The external tensor product in a pair of cut-off frames*, on Hörmander's spaces: near every
+point {lean}`p₀` of $`M \times N` there are cut-off frames $`e_i`, $`f_j` and a smooth function
+$`\rho`, equal to $`1` near {lean}`p₀`, such that the contraction of $`u \boxtimes v` with
+{lean}`γ`, multiplied by $`\rho`, is
+$`\sum_{i,j} \rho\, \gamma(e_i \boxtimes f_j) (\langle u, \varepsilon^i \rangle \otimes \langle v, \varphi^j \rangle)`.
+-/
 private theorem exists_smulLeftCLM_contractCLM_externalTensorProduct
     {γ : ∀ p : M × N, ExternalTensor ℝ V W p →L[ℝ] Trivial (M × N) ℝ p}
     (hγ : ContMDiff (I.prodWithLp J)
@@ -179,14 +194,17 @@ private theorem exists_smulLeftCLM_contractCLM_externalTensorProduct
   exact smulLeftDualCLM_mapCLM_externalTensorProduct d hρ hγ
 
 include hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 in
-/-- **Continuity of the external tensor product of distributional sections in the normal
-topology.** Let `Γ₁` and `Γ₂` be cones of nonzero covectors of `M` and `N`, closed in the
-complements of the zero sections. For a fixed `v ∈ 𝓓'_{Γ₂}(N; W)`, the external tensor product
-`u ↦ u ⊠ v` (`TauCeti.BundleDistribution.externalTensorProduct`) is a continuous linear map from
-`𝓓'_{Γ₁}(M; V)` to `𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)`, where `Γ₁ ⊠ Γ₂`
-(`TauCeti.BundleDistribution.tensorCone`) consists of the nonzero covectors `ζ` at points `(x, y)`
-with `ζ ∘ ι₁` either `0` or a covector of `Γ₁` at `x`, and `ζ ∘ ι₂` either `0` or a covector of
-`Γ₂` at `y`. -/
+/-- *Continuity of the external tensor product of distributional sections in the normal topology.*
+Let {lean}`Γ₁` and {lean}`Γ₂` be cones of nonzero covectors of {lean}`M` and {lean}`N`, closed in
+the complements of the zero sections. For a fixed $`v \in \mathcal{D}'_{\Gamma_2}(N; W)`, the
+external tensor product $`u \mapsto u \boxtimes v`
+({name}`TauCeti.BundleDistribution.externalTensorProduct`) is a continuous linear map from
+$`\mathcal{D}'_{\Gamma_1}(M; V)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)`, where
+$`\Gamma_1 \boxtimes \Gamma_2` ({name}`TauCeti.BundleDistribution.tensorCone`) consists of the
+nonzero covectors $`\zeta` at points $`(x, y)` with $`\zeta \circ \iota_1` either $`0` or a covector
+of {lean}`Γ₁` at $`x`, and $`\zeta \circ \iota_2` either $`0` or a covector of {lean}`Γ₂` at $`y`.
+-/
 def externalTensorProductRightCLM (v : BundleWaveFrontSpace F' W Γ₂) :
     BundleWaveFrontSpace F V Γ₁ →L[ℝ]
       BundleWaveFrontSpace (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) (tensorCone Γ₁ Γ₂) where
@@ -219,12 +237,13 @@ theorem toBundleDistribution_externalTensorProductRightCLM (v : BundleWaveFrontS
   toBundleDistribution_mk _ _
 
 include hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 in
-/-- **Continuity of the external tensor product of distributional sections in the second
-factor.** Under the hypotheses of
-`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`, for a fixed
-`u ∈ 𝓓'_{Γ₁}(M; V)` the external tensor product `v ↦ u ⊠ v`
-(`TauCeti.BundleDistribution.externalTensorProduct`) is a continuous linear map from
-`𝓓'_{Γ₂}(N; W)` to `𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)`. -/
+/-- *Continuity of the external tensor product of distributional sections in the second factor.*
+Under the hypotheses of
+{name}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`, for a fixed
+$`u \in \mathcal{D}'_{\Gamma_1}(M; V)` the external tensor product $`v \mapsto u \boxtimes v`
+({name}`TauCeti.BundleDistribution.externalTensorProduct`) is a continuous linear map from
+$`\mathcal{D}'_{\Gamma_2}(N; W)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)`. -/
 def externalTensorProductLeftCLM (u : BundleWaveFrontSpace F V Γ₁) :
     BundleWaveFrontSpace F' W Γ₂ →L[ℝ]
       BundleWaveFrontSpace (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) (tensorCone Γ₁ Γ₂) where
@@ -260,7 +279,9 @@ theorem toBundleDistribution_externalTensorProductLeftCLM (u : BundleWaveFrontSp
 
 include hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 in
 /-- The two partial maps of the external tensor product agree:
-`externalTensorProductLeftCLM u v = externalTensorProductRightCLM v u`, both being `u ⊠ v`. -/
+{lean}`externalTensorProductLeftCLM hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 u v = externalTensorProductRightCLM hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 v u`,
+both being $`u \boxtimes v`.
+-/
 theorem externalTensorProductLeftCLM_apply (u : BundleWaveFrontSpace F V Γ₁)
     (v : BundleWaveFrontSpace F' W Γ₂) :
     externalTensorProductLeftCLM hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 u v =
@@ -270,13 +291,14 @@ theorem externalTensorProductLeftCLM_apply (u : BundleWaveFrontSpace F V Γ₁)
 /-! ### Hypocontinuity -/
 
 include hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 in
-/-- **Hypocontinuity of the external tensor product of distributional sections, second factor.**
-Under the hypotheses of
-`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`, the map
-`v ↦ (u ↦ u ⊠ v)` is continuous from `𝓓'_{Γ₂}(N; W)` to the continuous linear maps
-`𝓓'_{Γ₁}(M; V) →L[ℝ] 𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)` with the topology of uniform convergence on
-bounded sets: as `v` tends to `0`, `u ⊠ v` tends to `0` uniformly for `u` in a bounded set of
-`𝓓'_{Γ₁}(M; V)`. -/
+/-- *Hypocontinuity of the external tensor product of distributional sections, second factor.* Under
+the hypotheses of
+{name}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`, the map
+$`v \mapsto (u \mapsto u \boxtimes v)` is continuous from $`\mathcal{D}'_{\Gamma_2}(N; W)` to the
+continuous linear maps from $`\mathcal{D}'_{\Gamma_1}(M; V)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)` with the topology of
+uniform convergence on bounded sets: as $`v` tends to $`0`, $`u \boxtimes v` tends to $`0` uniformly
+for $`u` in a bounded set of $`\mathcal{D}'_{\Gamma_1}(M; V)`. -/
 theorem continuous_externalTensorProductRightCLM :
     Continuous (externalTensorProductRightCLM (F := F) (V := V) (F' := F') (W := W)
       hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0) := by
@@ -303,16 +325,18 @@ theorem continuous_externalTensorProductRightCLM :
   exact (hρ u v).symm
 
 include hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 in
-/-- **Hypocontinuity of the external tensor product of distributional sections, first factor.**
-Under the hypotheses of
-`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`, the map
-`u ↦ (v ↦ u ⊠ v)` (`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductLeftCLM`)
-is continuous from `𝓓'_{Γ₁}(M; V)` to the continuous linear maps
-`𝓓'_{Γ₂}(N; W) →L[ℝ] 𝓓'_{Γ₁ ⊠ Γ₂}(M × N; V ⊠ W)` with the topology of uniform convergence on
-bounded sets: as `u` tends to `0`, `u ⊠ v` tends to `0` uniformly for `v` in a bounded set of
-`𝓓'_{Γ₂}(N; W)`. Together with
-`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductRightCLM`, the
-external tensor product is hypocontinuous (Brouder, Dang and Hélein, Theorem 4.6, for
+/-- *Hypocontinuity of the external tensor product of distributional sections, first factor.* Under
+the hypotheses of
+{name}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductRightCLM`, the map
+$`u \mapsto (v \mapsto u \boxtimes v)`
+({name}`TauCeti.BundleDistribution.BundleWaveFrontSpace.externalTensorProductLeftCLM`) is continuous
+from $`\mathcal{D}'_{\Gamma_1}(M; V)` to the continuous linear maps from
+$`\mathcal{D}'_{\Gamma_2}(N; W)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N; V \boxtimes W)` with the topology of
+uniform convergence on bounded sets: as $`u` tends to $`0`, $`u \boxtimes v` tends to $`0` uniformly
+for $`v` in a bounded set of $`\mathcal{D}'_{\Gamma_2}(N; W)`. Together with
+{name}`TauCeti.BundleDistribution.BundleWaveFrontSpace.continuous_externalTensorProductRightCLM`,
+the external tensor product is hypocontinuous (Brouder, Dang and Hélein, Theorem 4.6, for
 distributional sections of vector bundles). -/
 theorem continuous_externalTensorProductLeftCLM :
     Continuous (externalTensorProductLeftCLM (F := F) (V := V) (F' := F') (W := W)

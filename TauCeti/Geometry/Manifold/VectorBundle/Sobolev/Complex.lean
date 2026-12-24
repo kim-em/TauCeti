@@ -11,38 +11,43 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Morrey
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.FiberMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex structure of Sobolev sections of a complex vector bundle
 
-Let `M` be a complex curve and `V → M` a complex vector bundle with finite-dimensional model fibre
-`F`, with a finite bundle atlas `A`. The Sobolev space `TauCeti.SobolevSection A μ p k` of sections
-of `V` is a real Banach space. Multiplication by `i` in the fibres of `V` makes it a complex vector
-space, and this file constructs this complex structure as an almost complex structure
-`TauCeti.SobolevSection.almostComplexStructure A μ p k` (`TauCeti.AlmostComplexStructure`).
+Let $`M` be a complex curve and $`V \to M` a complex vector bundle with finite-dimensional model
+fibre $`F`, with a finite bundle atlas $`A`. The Sobolev space {name}`TauCeti.SobolevSection` of
+sections of $`V` (for the atlas $`A`, a measure $`\mu`, an exponent $`p` and an order $`k`) is a
+real Banach space. Multiplication by $`i` in the fibres of $`V` makes it a complex vector space, and
+this file constructs this complex structure as an almost complex structure
+{forward}`TauCeti.SobolevSection.almostComplexStructure` ({name}`TauCeti.AlmostComplexStructure`).
 
 The trivializations of a complex vector bundle are complex linear, so in every chart it acts on the
-chart data by multiplication by `i` in the model fibre `F`
-(`TauCeti.SobolevSection.chartValueL_complexStructureL_ae`): it is the constant fibre map
-`TauCeti.SectionChartData.constMapL` of the reading `TauCeti.FiniteBundleAtlas.coord_smul`.
-It is continuous, but not an isometry for the norm of the Sobolev space, which is built from real
-components in a basis of `F`. When the elements of the Sobolev space have continuous
-representatives, it multiplies the continuous representative by `i`
-(`TauCeti.SobolevSection.toSection_complexStructureL`), so evaluation at a point turns it into
-multiplication by `i` in the fibre. It commutes with lowering the exponent
-(`TauCeti.SobolevSection.ofExponentLEL_complexStructureL`), so the inclusions between Sobolev
-spaces of different exponents are complex linear. It does not depend on the atlas: the change of
-atlas `TauCeti.SobolevSection.changeAtlas`, the identity on the underlying sections, commutes with
-it (`TauCeti.SobolevSection.changeAtlas_almostComplexStructure`).
+chart data by multiplication by $`i` in the model fibre $`F`
+({forward}`TauCeti.SobolevSection.chartValueL_complexStructureL_ae`): it is the constant fibre map
+{name}`TauCeti.SectionChartData.constMapL` of the reading
+{name}`TauCeti.FiniteBundleAtlas.coord_smul`. It is continuous, but not an isometry for the norm of
+the Sobolev space, which is built from real components in a basis of $`F`. When the elements of the
+Sobolev space have continuous representatives, it multiplies the continuous representative by $`i`
+({forward}`TauCeti.SobolevSection.toSection_complexStructureL`), so evaluation at a point turns it
+into multiplication by $`i` in the fibre. It commutes with lowering the exponent
+({forward}`TauCeti.SobolevSection.ofExponentLEL_complexStructureL`), so the inclusions between
+Sobolev spaces of different exponents are complex linear. It does not depend on the atlas: the
+change of atlas {name}`TauCeti.SobolevSection.changeAtlas`, the identity on the underlying sections,
+commutes with it ({forward}`TauCeti.SobolevSection.changeAtlas_almostComplexStructure`).
 
 ## Main definitions
 
-* `TauCeti.SobolevSection.almostComplexStructure`: multiplication by `i` on Sobolev sections.
+* {forward}`TauCeti.SobolevSection.almostComplexStructure`: multiplication by $`i` on Sobolev
+  sections.
 
 ## Main results
 
-* `TauCeti.SobolevSection.changeAtlas_almostComplexStructure`: the change of atlas is complex
-  linear.
+* {forward}`TauCeti.SobolevSection.changeAtlas_almostComplexStructure`: the change of atlas is
+  complex linear.
 -/
 
 public section
@@ -69,8 +74,9 @@ variable (A : FiniteBundleAtlas ℂ M F V)
 
 namespace SobolevSection
 
-/-- Multiplication by `i` on the Sobolev sections of the complex vector bundle `V`: in every chart
-it multiplies the chart data by `i` (`TauCeti.SobolevSection.chartValueL_complexStructureL_ae`). -/
+/-- Multiplication by $`i` on the Sobolev sections of the complex vector bundle {lean}`V`: in every
+chart it multiplies the chart data by $`i`
+({forward}`TauCeti.SobolevSection.chartValueL_complexStructureL_ae`). -/
 def complexStructureL : SobolevSection A μ p k →L[ℝ] SobolevSection A μ p k :=
   SectionChartData.constMapL μ p k (Complex.I • ContinuousLinearMap.id ℝ F)
     (fun s x ↦ Complex.I • s x) fun i s y hy ↦ by
@@ -79,15 +85,16 @@ def complexStructureL : SobolevSection A μ p k →L[ℝ] SobolevSection A μ p 
 
 variable {A μ p k}
 
-/-- In every chart, the chart data of `i • w` are `i` times the chart data of `w`. -/
+/-- In every chart, the chart data of $`i \cdot w` are {lean}`i` times the chart data of {lean}`w`.
+-/
 theorem chartValueL_complexStructureL_ae (w : SobolevSection A μ p k) (i : Fin A.n) :
     A.sectionChartData.chartValueL μ p k i (complexStructureL A μ p k w)
       =ᵐ[μ.restrict (A.image i)] fun y ↦
         Complex.I • A.sectionChartData.chartValueL μ p k i w y :=
   SectionChartData.chartValueL_constMapL_ae μ p k _ w i
 
-/-- If the chart data of `w` are the readings of a section `s`, the chart data of `i • w` are the
-readings of `i • s`. -/
+/-- If the chart data of {lean}`w` are the readings of a section {lean}`s`, the chart data of
+$`i \cdot w` are the readings of $`i \cdot s`. -/
 theorem chartValueL_complexStructureL_ae_coord {w : SobolevSection A μ p k} {i : Fin A.n}
     {s : ∀ x, V x}
     (hw : A.sectionChartData.chartValueL μ p k i w =ᵐ[μ.restrict (A.image i)] A.coord i s) :
@@ -97,7 +104,7 @@ theorem chartValueL_complexStructureL_ae_coord {w : SobolevSection A μ p k} {i 
     (hw.trans (A.sectionChartData_coord_ae_eq μ i s).symm)).trans
     (A.sectionChartData_coord_ae_eq μ i _)
 
-/-- Multiplying a Sobolev section twice by `i` negates it. -/
+/-- Multiplying a Sobolev section twice by $`i` negates it. -/
 @[simp]
 theorem complexStructureL_complexStructureL (w : SobolevSection A μ p k) :
     complexStructureL A μ p k (complexStructureL A μ p k w) = -w := by
@@ -109,8 +116,9 @@ theorem complexStructureL_complexStructureL (w : SobolevSection A μ p k) :
     neg_one_smul]
 
 variable (A μ p k) in
-/-- **The complex structure of Sobolev sections.** Multiplication by `i` in the fibres of the
-complex vector bundle `V` is an almost complex structure on the Sobolev space `W^{k,p}(Σ, V)`. -/
+/-- *The complex structure of Sobolev sections.* Multiplication by $`i` in the fibres of the complex
+vector bundle {lean}`V` is an almost complex structure on the Sobolev space $`W^{k,p}(\Sigma, V)`.
+-/
 def almostComplexStructure : AlmostComplexStructure (SobolevSection A μ p k) where
   toLinearMap := complexStructureL A μ p k
   square_neg := LinearMap.ext fun w ↦ complexStructureL_complexStructureL w
@@ -124,8 +132,8 @@ theorem almostComplexStructure_apply (w : SobolevSection A μ p k) :
 theorem continuous_almostComplexStructure : Continuous (almostComplexStructure A μ p k) :=
   (complexStructureL A μ p k).continuous
 
-/-- **Lowering the exponent commutes with multiplication by `i`.** For `p ≤ q`, the `W^{k,p}`
-copy of `i • w` is `i` times the `W^{k,p}` copy of `w`. -/
+/-- *Lowering the exponent commutes with multiplication by $`i`.* For $`p \le q`, the $`W^{k,p}`
+copy of $`i \cdot w` is $`i` times the $`W^{k,p}` copy of {lean}`w`. -/
 theorem ofExponentLEL_complexStructureL {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q)
     (w : SobolevSection A μ q k) :
     A.sectionChartData.ofExponentLEL μ k hpq (complexStructureL A μ q k w) =
@@ -136,8 +144,8 @@ theorem ofExponentLEL_complexStructureL {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq :
   rw [SectionChartData.coeFn_chartValueL_ofExponentLEL, h₁, h₂,
     SectionChartData.coeFn_chartValueL_ofExponentLEL]
 
-/-- **The change of atlas is complex linear.** Changing the finite bundle atlas of a Sobolev
-section (`TauCeti.SobolevSection.changeAtlas`) commutes with multiplication by `i`. -/
+/-- *The change of atlas is complex linear.* Changing the finite bundle atlas of a Sobolev
+section ({name}`TauCeti.SobolevSection.changeAtlas`) commutes with multiplication by $`i`. -/
 theorem changeAtlas_almostComplexStructure [IsManifold 𝓘(ℝ, ℂ) 1 M]
     {A' : FiniteBundleAtlas ℂ M F V} (h : TransfersTo A A' μ p k) (w : SobolevSection A μ p k) :
     changeAtlas h (almostComplexStructure A μ p k w) =
@@ -147,10 +155,10 @@ theorem changeAtlas_almostComplexStructure [IsManifold 𝓘(ℝ, ℂ) 1 M]
   exact changeAtlas_eq_of_ae_eq_coord h (fun i ↦ chartValueL_complexStructureL_ae_coord (hs i))
     fun i' ↦ chartValueL_complexStructureL_ae_coord (chartValueL_changeAtlas_ae h hs i')
 
-/-- **Multiplication by `i` on continuous representatives.** When the elements of `W^{k,p}(V)`
-have continuous representatives (`TauCeti.SobolevSection.toSection`), the continuous
-representative of `i • w` is `i` times that of `w`. So evaluation at a point turns the complex
-structure of Sobolev sections into multiplication by `i` in the fibre. -/
+/-- *Multiplication by $`i` on continuous representatives.* When the elements of $`W^{k,p}(V)` have
+continuous representatives ({name}`TauCeti.SobolevSection.toSection`), the continuous representative
+of $`i \cdot w` is $`i` times that of {lean}`w`. So evaluation at a point turns the complex
+structure of Sobolev sections into multiplication by $`i` in the fibre. -/
 theorem toSection_complexStructureL (h : HasContinuousRepresentatives A μ p k)
     (w : SobolevSection A μ p k) :
     toSection (complexStructureL A μ p k w) = fun x ↦ Complex.I • toSection w x := by

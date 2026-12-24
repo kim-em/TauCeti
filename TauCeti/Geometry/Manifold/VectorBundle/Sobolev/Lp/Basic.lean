@@ -11,103 +11,115 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BesselPotential
 import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bessel-potential spaces `H^{s,p}` of distributions on bundle tests
+# Bessel-potential spaces $`H^{s,p}` of distributions on bundle tests
 
-Let `V → M` be a smooth real vector bundle with model fibre `F`, and let `A` be a square chart
-partition of `V` (`TauCeti.SquareChartPartition`): finitely many charts `cᵢ` with frames `tᵢ` over
-their sources and cutoffs `χᵢ` with `∑ᵢ χᵢ² = 1`. A real functional `T` on the bundle tests
-`TauCeti.BundleTest I F V`, for instance a distributional section `TauCeti.BundleDistribution`
-of a bundle whose dual density bundle is `V`, has finitely many **localizations** `χᵢ Tᵢⱼ`
-(`TauCeti.SquareChartPartition.localization`): compactly supported tempered distributions on the
-model space `E`, one for each chart and each vector of the fixed basis of `F`. They determine `T`
-through the reconstruction (`TauCeti.SquareChartPartition.reconstruction_localization`).
+Let $`V \to M` be a smooth real vector bundle with model fibre $`F`, and let $`A` be a square chart
+partition of $`V` ({name}`TauCeti.SquareChartPartition`): finitely many charts $`c_i` with frames
+$`t_i` over their sources and cutoffs $`\chi_i` with $`\sum_i \chi_i^2 = 1`. A real functional $`T`
+on the bundle tests {name}`TauCeti.BundleTest` of $`I`, $`F` and $`V`, for instance a distributional
+section {name}`TauCeti.BundleDistribution` of a bundle whose dual density bundle is $`V`, has
+finitely many *localizations* $`\chi_i T_{ij}` ({name}`TauCeti.SquareChartPartition.localization`):
+compactly supported tempered distributions on the model space $`E`, one for each chart and each
+vector of the fixed basis of $`F`. They determine $`T` through the reconstruction
+({name}`TauCeti.SquareChartPartition.reconstruction_localization`).
 
-This file builds the **Bessel-potential spaces `H^{s,p}`** of such functionals, for real `s` and
-`1 ≤ p ≤ ∞`, from Mathlib's Euclidean Bessel-potential spaces `H^{s,p}(E, ℂ)`, in the same way as
-the Sobolev spaces `TauCeti.SquareChartPartition.sobolevSpace` (the case `p = 2`, with a Hilbert
-norm) and the Besov spaces `TauCeti.SquareChartPartition.besovSpace` are built.
+This file builds the *Bessel-potential spaces $`H^{s,p}`* of such functionals, for real $`s` and
+$`1 \le p \le \infty`, from Mathlib's Euclidean Bessel-potential spaces $`H^{s,p}(E, \mathbb{C})`,
+in the same way as the Sobolev spaces {name}`TauCeti.SquareChartPartition.sobolevSpace` (the case
+$`p = 2`, with a Hilbert norm) and the Besov spaces
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Besov")}`TauCeti.SquareChartPartition.besovSpace`
+are built.
 
-* `T` is **`H^{s,p}` with respect to `A`** (`TauCeti.SquareChartPartition.MemBesselPotential`)
-  when all its localizations lie in `H^{s,p}(E, ℂ)`. For `p = 2` this is being `H^s` with respect
-  to `A` (`TauCeti.SquareChartPartition.memBesselPotential_two_iff_memSobolev`), and for
-  `1 < p < ∞` every functional is `H^{s,p}` for some `s`
-  (`TauCeti.SquareChartPartition.exists_memBesselPotential`).
-* The **Bessel-potential space** `TauCeti.SquareChartPartition.besselPotentialSpace` is the real
-  subspace of the tuples `(uᵢⱼ)` of elements of `H^{s,p}(E, ℂ)` that are reproduced by localizing
-  their reconstruction, that is, the tuples of localizations of a functional on bundle tests. It is
-  closed in the product (`TauCeti.SquareChartPartition.isClosed_besselPotentialSpace`), so it is a
-  Banach space, with the norm `‖T‖ = maxᵢⱼ ‖χᵢ Tᵢⱼ‖_{H^{s,p}}` of the product
-  (`TauCeti.SquareChartPartition.norm_ofMemBesselPotential_le_iff`). It is linearly equivalent to
-  the functionals that are `H^{s,p}` with respect to `A`
-  (`TauCeti.SquareChartPartition.besselPotentialSpaceEquiv`), through the reconstruction
-  `TauCeti.SquareChartPartition.besselPotentialToDistribution`. For `p = 2` it is isomorphic to the
-  Sobolev space `H^s` of the same partition, whose norm is the `ℓ²` and not the maximum norm of the
-  components (`TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace`).
+* $`T` is *$`H^{s,p}` with respect to $`A`*
+  ({forward}`TauCeti.SquareChartPartition.MemBesselPotential`) when all its localizations lie in
+  $`H^{s,p}(E, \mathbb{C})`. For $`p = 2` this is being $`H^s` with respect to $`A`
+  ({forward}`TauCeti.SquareChartPartition.memBesselPotential_two_iff_memSobolev`), and for
+  $`1 < p < \infty` every functional is $`H^{s,p}` for some $`s`
+  ({forward}`TauCeti.SquareChartPartition.exists_memBesselPotential`).
+* The *Bessel-potential space* {forward}`TauCeti.SquareChartPartition.besselPotentialSpace` is the
+  real subspace of the tuples $`(u_{ij})` of elements of $`H^{s,p}(E, \mathbb{C})` that are
+  reproduced by localizing their reconstruction, that is, the tuples of localizations of a
+  functional on bundle tests. It is closed in the product
+  ({forward}`TauCeti.SquareChartPartition.isClosed_besselPotentialSpace`), so it is a Banach space,
+  with the norm $`\|T\| = \max_{ij} \|\chi_i T_{ij}\|_{H^{s,p}}` of the product
+  ({forward}`TauCeti.SquareChartPartition.norm_ofMemBesselPotential_le_iff`). It is linearly
+  equivalent to the functionals that are $`H^{s,p}` with respect to $`A`
+  ({forward}`TauCeti.SquareChartPartition.besselPotentialSpaceEquiv`), through the reconstruction
+  {forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution`. For $`p = 2` it is
+  isomorphic to the Sobolev space $`H^s` of the same partition, whose norm is the $`\mathcal{l}^2`
+  and not the maximum norm of the components
+  ({forward}`TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace`).
 
-**Independence of the partition.** Let `1 < p < ∞`. Then `T` is `H^{s,p}` with respect to `A`
-exactly when it is `H^{s,p}` near every point of `M`
-(`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`), in the sense
-of `TauCeti.BundleTest.IsLocallyMemSobolevAt`, which does not depend on charts and frames. Indeed,
-`χᵢ Tᵢⱼ ∈ H^{s,p}` makes `Tᵢⱼ` locally `H^{s,p}` wherever `χᵢ ≠ 0`
-(`Distribution.isLocallyMemSobolevAt_iff_exists_memSobolev_cutoffTempered`), and every point has
-such an `i` since `∑ᵢ χᵢ² = 1`; conversely, if all `Tᵢⱼ` are locally `H^{s,p}` on the support of
-`χᵢ`, then `χᵢ Tᵢⱼ ∈ H^{s,p}`
-(`Distribution.memSobolev_cutoffTempered_of_forall_isLocallyMemSobolevAt`). So two square chart
-partitions of `V` have the same `H^{s,p}` functionals
-(`TauCeti.SquareChartPartition.memBesselPotential_iff_memBesselPotential`). Their
+*Independence of the partition.* Let $`1 < p < \infty`. Then $`T` is $`H^{s,p}` with respect to $`A`
+exactly when it is $`H^{s,p}` near every point of $`M`
+({forward}`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`), in
+the sense of {name}`TauCeti.BundleTest.IsLocallyMemSobolevAt`, which does not depend on charts and
+frames. Indeed, $`\chi_i T_{ij} \in H^{s,p}` makes $`T_{ij}` locally $`H^{s,p}` wherever
+$`\chi_i \ne 0` ({name}`Distribution.isLocallyMemSobolevAt_iff_exists_memSobolev_cutoffTempered`),
+and every point has such an $`i` since $`\sum_i \chi_i^2 = 1`; conversely, if all $`T_{ij}` are
+locally $`H^{s,p}` on the support of $`\chi_i`, then $`\chi_i T_{ij} \in H^{s,p}`
+({name}`Distribution.memSobolev_cutoffTempered_of_forall_isLocallyMemSobolevAt`). So two square
+chart partitions of $`V` have the same $`H^{s,p}` functionals
+({forward}`TauCeti.SquareChartPartition.memBesselPotential_iff_memBesselPotential`). Their
 Bessel-potential spaces are then isomorphic as Banach spaces
-(`TauCeti.SquareChartPartition.besselPotentialSpaceCongr`), so that their norms are equivalent
-(`TauCeti.SquareChartPartition.exists_norm_ofMemBesselPotential_le`): the identification is a
-linear bijection between Banach spaces whose graph is closed, because the represented functional
-depends continuously on an element of either space, test by test, and the closed graph theorem
-applies. The invariance of local `H^{s,p}` regularity under changes of variables, which needs
-`1 < p < ∞`, is the only analytic input.
+({forward}`TauCeti.SquareChartPartition.besselPotentialSpaceCongr`), so that their norms are
+equivalent ({forward}`TauCeti.SquareChartPartition.exists_norm_ofMemBesselPotential_le`): the
+identification is a linear bijection between Banach spaces whose graph is closed, because the
+represented functional depends continuously on an element of either space, test by test, and the
+closed graph theorem applies. The invariance of local $`H^{s,p}` regularity under changes of
+variables, which needs $`1 < p < \infty`, is the only analytic input.
 
-**The Sobolev embedding.** Let `n` be the dimension of `E`, `δ > 0`, `1 < p` and
-`1 / q = 1 / p - δ / n`. Every component of an element of `H^{s + δ, p}` lies in `H^{s, q}(E, ℂ)`
-by the Euclidean Sobolev embedding (`BesselPotentialSpace.sobolevEmbedding`), so a functional which
-is `H^{s + δ, p}` with respect to `A` is `H^{s, q}` with respect to `A`
-(`TauCeti.SquareChartPartition.MemBesselPotential.of_add_of_inv_eq`), and the Euclidean embedding
-in every component is a bounded operator `H^{s + δ, p} → H^{s, q}`
-(`TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding`).
+*The Sobolev embedding.* Let $`n` be the dimension of $`E`, $`\delta > 0`, $`1 < p` and
+$`1 / q = 1 / p - \delta / n`. Every component of an element of $`H^{s + \delta, p}` lies in
+$`H^{s, q}(E, \mathbb{C})` by the Euclidean Sobolev embedding
+({name}`BesselPotentialSpace.sobolevEmbedding`), so a functional which is $`H^{s + \delta, p}` with
+respect to $`A` is $`H^{s, q}` with respect to $`A`
+({forward}`TauCeti.SquareChartPartition.MemBesselPotential.of_add_of_inv_eq`), and the Euclidean
+embedding in every component is a bounded operator $`H^{s + \delta, p} \to H^{s, q}`
+({forward}`TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding`).
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.MemBesselPotential`: `H^{s,p}` regularity with respect to the
-  partition, with `TauCeti.SquareChartPartition.exists_memBesselPotential` (finite order) and
-  `TauCeti.SquareChartPartition.memBesselPotential_two_iff_memSobolev`.
-* `TauCeti.SquareChartPartition.besselPotentialSpace`: the Bessel-potential space, with
-  `TauCeti.SquareChartPartition.isClosed_besselPotentialSpace` and its `CompleteSpace` instance.
-* `TauCeti.SquareChartPartition.besselPotentialToDistribution`,
-  `TauCeti.SquareChartPartition.ofMemBesselPotential`,
-  `TauCeti.SquareChartPartition.range_besselPotentialToDistribution` and
-  `TauCeti.SquareChartPartition.besselPotentialSpaceEquiv`: the Bessel-potential space represents
-  exactly the functionals that are `H^{s,p}` with respect to the partition.
-* `TauCeti.SquareChartPartition.besselPotentialInclusion`: the inclusion `H^{s,p} ⊆ H^{r,p}` for
-  `r ≤ s`, and `TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace`, the
-  comparison with the Sobolev space for `p = 2`.
-* `TauCeti.SquareChartPartition.MemBesselPotential.of_add_of_inv_eq` and
-  `TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding`: the Sobolev embedding
-  `H^{s + δ, p} ⊆ H^{s, q}` for `1 / q = 1 / p - δ / n`.
-* `TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt` and
-  `TauCeti.SquareChartPartition.memBesselPotential_iff_memBesselPotential`: for `1 < p < ∞`, being
-  `H^{s,p}` with respect to a partition is local `H^{s,p}` regularity, and does not depend on the
-  partition.
-* `TauCeti.SquareChartPartition.besselPotentialSpaceCongr` and
-  `TauCeti.SquareChartPartition.exists_norm_ofMemBesselPotential_le`: for `1 < p < ∞`, the
-  Bessel-potential spaces of two partitions are isomorphic Banach spaces, and their norms are
-  equivalent.
-* `TauCeti.SquareChartPartition.besselPotentialPairing`: on a compact manifold, the pairing of
-  `H^{s,p}` with smooth sections, which are bundle tests there.
+* {forward}`TauCeti.SquareChartPartition.MemBesselPotential`: $`H^{s,p}` regularity with respect to
+  the partition, with {forward}`TauCeti.SquareChartPartition.exists_memBesselPotential` (finite
+  order) and {forward}`TauCeti.SquareChartPartition.memBesselPotential_two_iff_memSobolev`.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialSpace`: the Bessel-potential space, with
+  {forward}`TauCeti.SquareChartPartition.isClosed_besselPotentialSpace` and its
+  {name}`CompleteSpace` instance.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution`,
+  {forward}`TauCeti.SquareChartPartition.ofMemBesselPotential`,
+  {forward}`TauCeti.SquareChartPartition.range_besselPotentialToDistribution` and
+  {forward}`TauCeti.SquareChartPartition.besselPotentialSpaceEquiv`: the Bessel-potential space
+  represents exactly the functionals that are $`H^{s,p}` with respect to the partition.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialInclusion`: the inclusion
+  $`H^{s,p} \subseteq H^{r,p}` for $`r \le s`, and
+  {forward}`TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace`, the comparison
+  with the Sobolev space for $`p = 2`.
+* {forward}`TauCeti.SquareChartPartition.MemBesselPotential.of_add_of_inv_eq` and
+  {forward}`TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding`: the Sobolev embedding
+  $`H^{s + \delta, p} \subseteq H^{s, q}` for $`1 / q = 1 / p - \delta / n`.
+* {forward}`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt` and
+  {forward}`TauCeti.SquareChartPartition.memBesselPotential_iff_memBesselPotential`: for
+  $`1 < p < \infty`, being $`H^{s,p}` with respect to a partition is local $`H^{s,p}` regularity,
+  and does not depend on the partition.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialSpaceCongr` and
+  {forward}`TauCeti.SquareChartPartition.exists_norm_ofMemBesselPotential_le`: for
+  $`1 < p < \infty`, the Bessel-potential spaces of two partitions are isomorphic Banach spaces, and
+  their norms are equivalent.
+* {forward}`TauCeti.SquareChartPartition.besselPotentialPairing`: on a compact manifold, the pairing
+  of $`H^{s,p}` with smooth sections, which are bundle tests there.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
-  Lecture II (the spaces `H^{s,p}`).
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
+  Lecture II (the spaces $`H^{s,p}`).
 -/
 
 public section
@@ -136,16 +148,17 @@ variable {ι : Type*} [Fintype ι]
 
 variable (A : SquareChartPartition ι I F V)
 
-/-! ### `H^{s,p}` regularity -/
+/-! ### $`H^{s,p}` regularity -/
 
 section MemBesselPotential
 
 variable (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- A real functional `T` on bundle tests of `V`, for instance a distributional section of a bundle
-whose dual density bundle is `V`, is **`H^{s,p}` with respect to the square chart partition `A`**
-when each of its localizations `χᵢ Tᵢⱼ` (`TauCeti.SquareChartPartition.localization`) lies in the
-Bessel-potential space `H^{s,p}(E, ℂ)`. -/
+/-- A real functional {lean}`T` on bundle tests of {lean}`V`, for instance a distributional section
+of a bundle whose dual density bundle is {lean}`V`, is *$`H^{s,p}` with respect to the square chart
+partition {lean}`A`* when each of its localizations $`\chi_i T_{ij}`
+({name}`TauCeti.SquareChartPartition.localization`) lies in the Bessel-potential space
+$`H^{s,p}(E, \mathbb{C})`. -/
 def MemBesselPotential (T : BundleTest I F V →L_c[ℝ] ℝ) : Prop :=
   ∀ i j, (A.localization i j T).MemSobolev s p
 
@@ -159,7 +172,7 @@ theorem MemBesselPotential.localization (hT : A.MemBesselPotential s p T) (i : �
     (j : Fin (Module.finrank ℝ F)) : (A.localization i j T).MemSobolev s p :=
   hT i j
 
-/-- `H^{s,p} ⊆ H^{r,p}` for `r ≤ s`. -/
+/-- $`H^{s,p} \subseteq H^{r,p}` for $`r \le s`. -/
 theorem MemBesselPotential.of_le {r : ℝ} (hT : A.MemBesselPotential s p T) (h : r ≤ s) :
     A.MemBesselPotential r p T :=
   fun i j ↦ (hT.localization i j).of_le h
@@ -178,16 +191,17 @@ theorem MemBesselPotential.smul (hT : A.MemBesselPotential s p T) (a : ℝ) :
   rw [map_smul]
   exact (hT.localization i j).smul_of_tower a
 
-/-- For `p = 2`, being `H^{s,2}` with respect to `A` is being `H^s` with respect to `A`. -/
+/-- For $`p = 2`, being $`H^{s,2}` with respect to {lean}`A` is being $`H^s` with respect to
+{lean}`A`. -/
 theorem memBesselPotential_two_iff_memSobolev :
     A.MemBesselPotential s 2 T ↔ A.MemSobolev s T := by
   rw [memBesselPotential_iff, memSobolev_iff]
 
 variable (A p) in
-/-- **Finite order.** Let `1 < p < ∞`. Every real functional on bundle tests of `V`, for instance
-every distributional section of a bundle whose dual density bundle is `V`, is `H^{s,p}` with
-respect to `A` for some real `s`: its finitely many localizations are compactly supported
-distributions, each of which lies in some `H^{s,p}(E, ℂ)`. -/
+/-- *Finite order.* Let $`1 < p < \infty`. Every real functional on bundle tests of {lean}`V`, for
+instance every distributional section of a bundle whose dual density bundle is {lean}`V`, is
+$`H^{s,p}` with respect to {lean}`A` for some real $`s`: its finitely many localizations are
+compactly supported distributions, each of which lies in some $`H^{s,p}(E, \mathbb{C})`. -/
 theorem exists_memBesselPotential (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (T : BundleTest I F V →L_c[ℝ] ℝ) : ∃ s, A.MemBesselPotential s p T := by
   choose r hr using fun k : ι × Fin (Module.finrank ℝ F) ↦
@@ -203,7 +217,7 @@ theorem exists_memBesselPotential (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞
 
 variable (A s p)
 
-/-- The functionals on bundle tests that are `H^{s,p}` with respect to `A`, as a real
+/-- The functionals on bundle tests that are $`H^{s,p}` with respect to {lean}`A`, as a real
 subspace. -/
 def memBesselPotentialSubmodule : Submodule ℝ (BundleTest I F V →L_c[ℝ] ℝ) where
   carrier := {T | A.MemBesselPotential s p T}
@@ -224,14 +238,14 @@ section BesselPotentialSpace
 
 variable (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **Bessel-potential space `H^{s,p}` of functionals on bundle tests of `V`** with respect to
-the square chart partition `A`, for instance of distributional sections of a bundle whose dual
-density bundle is `V`, realized as the tuples `(uᵢⱼ)` in the product of copies of `H^{s,p}(E, ℂ)`
-that are localizations of a functional on bundle tests: those reproduced by localizing their
-reconstruction. It is a closed subspace
-(`TauCeti.SquareChartPartition.isClosed_besselPotentialSpace`), hence complete, and its norm is the
-norm `‖u‖ = maxᵢⱼ ‖uᵢⱼ‖_{H^{s,p}}` of the product. The functional represented by `u` is
-`TauCeti.SquareChartPartition.besselPotentialToDistribution`. -/
+/-- The *Bessel-potential space $`H^{s,p}` of functionals on bundle tests of {lean}`V`* with respect
+to the square chart partition {lean}`A`, for instance of distributional sections of a bundle whose
+dual density bundle is {lean}`V`, realized as the tuples $`(u_{ij})` in the product of copies of
+$`H^{s,p}(E, \mathbb{C})` that are localizations of a functional on bundle tests: those reproduced
+by localizing their reconstruction. It is a closed subspace
+({forward}`TauCeti.SquareChartPartition.isClosed_besselPotentialSpace`), hence complete, and its
+norm is the norm $`\|u\| = \max_{ij} \|u_{ij}\|_{H^{s,p}}` of the product. The functional
+represented by $`u` is {forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution`. -/
 def besselPotentialSpace :
     Submodule ℝ (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)) where
   carrier := {u | ∀ k, A.localization k.1 k.2 (A.reconstruction fun l ↦ (u l).toDistr) =
@@ -253,8 +267,8 @@ theorem mem_besselPotentialSpace {u : ι × Fin (Module.finrank ℝ F) → H^{s,
   Iff.rfl
 
 variable {s p} in
-/-- The Bessel-potential space is the image of the localization map: `u` lies in it exactly when
-its components are the localizations of some functional on bundle tests. -/
+/-- The Bessel-potential space is the image of the localization map: {lean}`u` lies in it exactly
+when its components are the localizations of some functional on bundle tests. -/
 theorem mem_besselPotentialSpace_iff_exists_localization
     {u : ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ)} :
     u ∈ A.besselPotentialSpace s p ↔
@@ -265,7 +279,8 @@ theorem mem_besselPotentialSpace_iff_exists_localization
       fun l ↦ A.localization l.1 l.2 T := funext fun l ↦ (hT l).symm
   rw [h, reconstruction_localization, hT k]
 
-/-- The `H^{s,p}` spaces of `A` are closed in the product of copies of `H^{s,p}(E, ℂ)`. -/
+/-- The $`H^{s,p}` spaces of {lean}`A` are closed in the product of copies of
+$`H^{s,p}(E, \mathbb{C})`. -/
 theorem isClosed_besselPotentialSpace :
     IsClosed (A.besselPotentialSpace s p :
       Set (ι × Fin (Module.finrank ℝ F) → H^{s, p}(E, ℂ))) :=
@@ -278,7 +293,7 @@ instance : CompleteSpace (A.besselPotentialSpace s p) :=
   (A.isClosed_besselPotentialSpace s p).completeSpace_coe
 
 /-- The functional on bundle tests represented by an element of the Bessel-potential space
-`TauCeti.SquareChartPartition.besselPotentialSpace`: the reconstruction of its components. -/
+{name}`TauCeti.SquareChartPartition.besselPotentialSpace`: the reconstruction of its components. -/
 def besselPotentialToDistribution :
     A.besselPotentialSpace s p →ₗ[ℝ] (BundleTest I F V →L_c[ℝ] ℝ) where
   toFun u := A.reconstruction fun l ↦ (u.val l).toDistr
@@ -296,7 +311,7 @@ theorem besselPotentialToDistribution_apply (u : A.besselPotentialSpace s p) :
     A.besselPotentialToDistribution s p u = A.reconstruction fun l ↦ (u.val l).toDistr :=
   (rfl)
 
-/-- The localizations of the functional represented by `u` are the components of `u`. -/
+/-- The localizations of the functional represented by {lean}`u` are the components of {lean}`u`. -/
 @[simp]
 theorem localization_besselPotentialToDistribution (u : A.besselPotentialSpace s p)
     (k : ι × Fin (Module.finrank ℝ F)) :
@@ -314,8 +329,8 @@ theorem besselPotentialToDistribution_injective :
     rw [← A.localization_besselPotentialToDistribution u k,
       ← A.localization_besselPotentialToDistribution u' k, h]
 
-/-- The element of the Bessel-potential space representing a functional which is `H^{s,p}` with
-respect to `A`: the tuple of its localizations. -/
+/-- The element of the Bessel-potential space representing a functional which is $`H^{s,p}` with
+respect to {lean}`A`: the tuple of its localizations. -/
 def ofMemBesselPotential {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.MemBesselPotential s p T) :
     A.besselPotentialSpace s p :=
   ⟨fun k ↦ (hT.localization k.1 k.2).toBesselPotentialSpace, fun k ↦ by
@@ -342,7 +357,7 @@ theorem ofMemBesselPotential_besselPotentialToDistribution (u : A.besselPotentia
 
 variable (s p) in
 /-- The functionals represented by the Bessel-potential space are exactly those which are
-`H^{s,p}` with respect to `A`. -/
+$`H^{s,p}` with respect to {lean}`A`. -/
 theorem range_besselPotentialToDistribution :
     LinearMap.range (A.besselPotentialToDistribution s p) = A.memBesselPotentialSubmodule s p :=
   Submodule.ext fun _ ↦
@@ -351,7 +366,7 @@ theorem range_besselPotentialToDistribution :
 
 variable (s p) in
 /-- The Bessel-potential space is linearly equivalent to the space of functionals on bundle tests
-that are `H^{s,p}` with respect to `A`. -/
+that are $`H^{s,p}` with respect to {lean}`A`. -/
 def besselPotentialSpaceEquiv :
     A.besselPotentialSpace s p ≃ₗ[ℝ] A.memBesselPotentialSubmodule s p :=
   (LinearEquiv.ofInjective _ A.besselPotentialToDistribution_injective).trans
@@ -384,8 +399,8 @@ theorem norm_besselPotentialSpace_le_iff {u : A.besselPotentialSpace s p} {C : �
   rw [← Submodule.norm_coe]
   exact pi_norm_le_iff_of_nonneg hC
 
-/-- **The pinned norm.** The `H^{s,p}` norm of a functional which is `H^{s,p}` with respect to `A`
-is the largest `H^{s,p}(E, ℂ)` norm of its localizations `χᵢ Tᵢⱼ`. -/
+/-- *The pinned norm.* The $`H^{s,p}` norm of a functional which is $`H^{s,p}` with respect to
+{lean}`A` is the largest $`H^{s,p}(E, \mathbb{C})` norm of its localizations $`\chi_i T_{ij}`. -/
 theorem norm_ofMemBesselPotential_le_iff {T : BundleTest I F V →L_c[ℝ] ℝ}
     (hT : A.MemBesselPotential s p T) {C : ℝ} (hC : 0 ≤ C) :
     ‖A.ofMemBesselPotential hT‖ ≤ C ↔
@@ -395,13 +410,14 @@ theorem norm_ofMemBesselPotential_le_iff {T : BundleTest I F V →L_c[ℝ] ℝ}
 
 /-! ### Componentwise maps -/
 
-/-- The componentwise application of a continuous linear map `f` between Euclidean
+/-- The componentwise application of a continuous linear map {lean}`f` between Euclidean
 Bessel-potential spaces which does not change the components of elements of the Bessel-potential
-space of `A` as tempered distributions, as a continuous linear map between the Bessel-potential
-spaces of `A`. It applies `f` in every component
-(`TauCeti.SquareChartPartition.besselPotentialMapOfToDistrEq_apply`) and represents the same
-functional on bundle tests
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapOfToDistrEq`). -/
+space of {lean}`A` as tempered distributions, as a continuous linear map between the
+Bessel-potential spaces of {lean}`A`. It applies {lean}`f` in every component
+({forward}`TauCeti.SquareChartPartition.besselPotentialMapOfToDistrEq_apply`) and represents the
+same functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialMapOfToDistrEq`).
+-/
 def besselPotentialMapOfToDistrEq {s' : ℝ} {p' : ℝ≥0∞} [Fact (1 ≤ p')]
     (f : H^{s, p}(E, ℂ) →L[ℂ] H^{s', p'}(E, ℂ))
     (hf : ∀ (u : A.besselPotentialSpace s p) k, (f (u.val k)).toDistr = (u.val k).toDistr) :
@@ -411,7 +427,7 @@ def besselPotentialMapOfToDistrEq {s' : ℝ} {p' : ℝ≥0∞} [Fact (1 ≤ p')]
       ℝ) ∘L (A.besselPotentialSpace s p).subtypeL).codRestrict (A.besselPotentialSpace s' p')
     fun u ↦ (A.mem_besselPotentialSpace).2 fun k ↦ by simpa [hf u] using u.property k
 
-/-- The componentwise map applies `f` in every component. -/
+/-- The componentwise map applies {lean}`f` in every component. -/
 theorem besselPotentialMapOfToDistrEq_apply {s' : ℝ} {p' : ℝ≥0∞} [Fact (1 ≤ p')]
     (f : H^{s, p}(E, ℂ) →L[ℂ] H^{s', p'}(E, ℂ))
     (hf : ∀ (u : A.besselPotentialSpace s p) k, (f (u.val k)).toDistr = (u.val k).toDistr)
@@ -443,11 +459,12 @@ theorem besselPotentialMapOfToDistrEq_injective {s' : ℝ} {p' : ℝ≥0∞} [Fa
 
 variable {r : ℝ}
 
-/-- The **inclusion `H^{s,p} ⊆ H^{r,p}`** of the Bessel-potential spaces of `A`, for `r ≤ s`: the
-inclusion `H^{s,p}(E, ℂ) ⊆ H^{r,p}(E, ℂ)` (`BesselPotentialSpace.inclusion`) in every component
-(`TauCeti.SquareChartPartition.besselPotentialInclusion_apply`). It represents the same functional
-on bundle tests
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialInclusion`). -/
+/-- The *inclusion $`H^{s,p} \subseteq H^{r,p}`* of the Bessel-potential spaces of {lean}`A`, for
+$`r \le s`: the inclusion $`H^{s,p}(E, \mathbb{C}) \subseteq H^{r,p}(E, \mathbb{C})`
+({name}`BesselPotentialSpace.inclusion`) in every component
+({forward}`TauCeti.SquareChartPartition.besselPotentialInclusion_apply`). It represents the same
+functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialInclusion`). -/
 def besselPotentialInclusion (h : r ≤ s) :
     A.besselPotentialSpace s p →L[ℝ] A.besselPotentialSpace r p :=
   A.besselPotentialMapOfToDistrEq (BesselPotentialSpace.inclusion h)
@@ -459,7 +476,7 @@ theorem besselPotentialInclusion_apply (h : r ≤ s) (u : A.besselPotentialSpace
     (A.besselPotentialInclusion h u).val k = BesselPotentialSpace.inclusion h (u.val k) :=
   (rfl)
 
-/-- The inclusion `H^{s,p} ⊆ H^{r,p}` does not change the represented functional on bundle
+/-- The inclusion $`H^{s,p} \subseteq H^{r,p}` does not change the represented functional on bundle
 tests. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialInclusion (h : r ≤ s)
@@ -494,12 +511,13 @@ theorem besselPotentialInclusion_injective (h : r ≤ s) :
 /-! ### Comparison with the Sobolev spaces -/
 
 variable (s) in
-/-- **`H^{s,2} = H^s` with equivalent norms.** The Bessel-potential space `H^{s,2}` of `A`, with
-the maximum norm of the components, is isomorphic as a Banach space to the Sobolev space `H^s` of
-`A`, with the `ℓ²` norm of the components, through the identity on components
-(`TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace_apply`). It does not change
-the represented functional on bundle tests
-(`TauCeti.SquareChartPartition.toDistribution_besselPotentialSpaceTwoEquivSobolevSpace`). -/
+/-- *$`H^{s,2} = H^s` with equivalent norms.* The Bessel-potential space $`H^{s,2}` of {lean}`A`,
+with the maximum norm of the components, is isomorphic as a Banach space to the Sobolev space $`H^s`
+of {lean}`A`, with the $`\mathcal{l}^2` norm of the components, through the identity on components
+({forward}`TauCeti.SquareChartPartition.besselPotentialSpaceTwoEquivSobolevSpace_apply`). It does
+not change the represented functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.toDistribution_besselPotentialSpaceTwoEquivSobolevSpace`).
+-/
 def besselPotentialSpaceTwoEquivSobolevSpace :
     A.besselPotentialSpace s 2 ≃L[ℝ] A.sobolevSpace s :=
   ContinuousLinearEquiv.ofContinuousLinearMap
@@ -526,7 +544,7 @@ theorem besselPotentialSpaceTwoEquivSobolevSpace_symm_apply (v : A.sobolevSpace 
     ((A.besselPotentialSpaceTwoEquivSobolevSpace s).symm v).val k = v.val k :=
   (rfl)
 
-/-- The isomorphism `H^{s,2} ≃ H^s` does not change the represented functional. -/
+/-- The isomorphism $`H^{s,2} \simeq H^s` does not change the represented functional. -/
 @[simp]
 theorem toDistribution_besselPotentialSpaceTwoEquivSobolevSpace (u : A.besselPotentialSpace s 2) :
     A.toDistribution s (A.besselPotentialSpaceTwoEquivSobolevSpace s u) =
@@ -540,7 +558,7 @@ theorem besselPotentialSpaceTwoEquivSobolevSpace_ofMemBesselPotential
       A.ofMemSobolev s (A.memBesselPotential_two_iff_memSobolev.1 hT) :=
   A.toDistribution_injective s (by simp)
 
-/-- The inverse isomorphism `H^s ≃ H^{s,2}` does not change the represented functional. -/
+/-- The inverse isomorphism $`H^s \simeq H^{s,2}` does not change the represented functional. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialSpaceTwoEquivSobolevSpace_symm
     (v : A.sobolevSpace s) :
@@ -565,21 +583,24 @@ section SobolevEmbedding
 variable {δ s : ℝ} {p q : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] [Fact (1 ≤ (q : ℝ≥0∞))]
 
 variable {A} in
-/-- **The Sobolev embedding for `H^{s,p}` regularity.** For `δ > 0`, `1 < p` and
-`1 / q = 1 / p - δ / n`, where `n` is the dimension of `E`, a functional on bundle tests which is
-`H^{s + δ, p}` with respect to `A` is `H^{s, q}` with respect to `A`. -/
+/-- *The Sobolev embedding for $`H^{s,p}` regularity.* For $`\delta > 0`, $`1 < p` and
+$`1 / q = 1 / p - \delta / n`, where $`n` is the dimension of {lean}`E`, a functional on bundle
+tests which is $`H^{s + \delta, p}` with respect to {lean}`A` is $`H^{s, q}` with respect to
+{lean}`A`. -/
 theorem MemBesselPotential.of_add_of_inv_eq (hδ : 0 < δ) (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) {T : BundleTest I F V →L_c[ℝ] ℝ}
     (hT : A.MemBesselPotential (s + δ) p T) : A.MemBesselPotential s q T :=
   fun i j ↦ (hT i j).of_add_of_inv_eq hδ hp hpq
 
 variable (s) in
-/-- **The Sobolev embedding** `H^{s + δ, p} ⊆ H^{s, q}` of the Bessel-potential spaces of `A`, for
-`δ > 0`, `1 < p` and `1 / q = 1 / p - δ / n`, where `n` is the dimension of `E`: the Euclidean
-Sobolev embedding `BesselPotentialSpace.sobolevEmbedding` in every component
-(`TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding_apply`). It represents the same
-functional on bundle tests
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialSobolevEmbedding`). -/
+/-- *The Sobolev embedding* $`H^{s + \delta, p} \subseteq H^{s, q}` of the Bessel-potential spaces
+of {lean}`A`, for $`\delta > 0`, $`1 < p` and $`1 / q = 1 / p - \delta / n`, where $`n` is the
+dimension of {lean}`E`: the Euclidean Sobolev embedding
+{name}`BesselPotentialSpace.sobolevEmbedding` in every component
+({forward}`TauCeti.SquareChartPartition.besselPotentialSobolevEmbedding_apply`). It represents the
+same functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialSobolevEmbedding`).
+-/
 def besselPotentialSobolevEmbedding (hδ : 0 < δ) (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) :
     A.besselPotentialSpace (s + δ) p →L[ℝ] A.besselPotentialSpace s q :=
@@ -594,8 +615,8 @@ theorem besselPotentialSobolevEmbedding_apply (hδ : 0 < δ) (hp : 1 < p)
       BesselPotentialSpace.sobolevEmbedding E ℂ s hδ hp hpq (u.val k) :=
   (rfl)
 
-/-- The Sobolev embedding `H^{s + δ, p} ⊆ H^{s, q}` does not change the represented functional on
-bundle tests. -/
+/-- The Sobolev embedding $`H^{s + \delta, p} \subseteq H^{s, q}` does not change the represented
+functional on bundle tests. -/
 @[simp]
 theorem besselPotentialToDistribution_besselPotentialSobolevEmbedding (hδ : 0 < δ) (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / Module.finrank ℝ E) (u : A.besselPotentialSpace (s + δ) p) :
@@ -624,11 +645,11 @@ section Independence
 
 variable {κ : Type*} [Fintype κ] {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **`H^{s,p}` with respect to a partition is local `H^{s,p}` regularity.** Let `1 < p < ∞`. A
-real functional `T` on bundle tests is `H^{s,p}` with respect to the square chart partition `A`
-exactly when it is `H^{s,p}` near every point of `M`
-(`TauCeti.BundleTest.IsLocallyMemSobolevAt`). In particular this does not depend on the partition
-(`TauCeti.SquareChartPartition.memBesselPotential_iff_memBesselPotential`). -/
+/-- *$`H^{s,p}` with respect to a partition is local $`H^{s,p}` regularity.* Let $`1 < p < \infty`.
+A real functional {lean}`T` on bundle tests is $`H^{s,p}` with respect to the square chart partition
+{lean}`A` exactly when it is $`H^{s,p}` near every point of {lean}`M`
+({name}`TauCeti.BundleTest.IsLocallyMemSobolevAt`). In particular this does not depend on the
+partition ({forward}`TauCeti.SquareChartPartition.memBesselPotential_iff_memBesselPotential`). -/
 theorem memBesselPotential_iff_forall_isLocallyMemSobolevAt (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     {T : BundleTest I F V →L_c[ℝ] ℝ} :
     A.MemBesselPotential s p T ↔ ∀ x, BundleTest.IsLocallyMemSobolevAt s p T x := by
@@ -662,16 +683,17 @@ theorem memBesselPotential_iff_forall_isLocallyMemSobolevAt (hp : 1 < p) (hp_top
       (A.contMDiffOn_chart_symm i) (A.chartData i).source_subset
       (A.tsupport_cutoff_subset i hx)).1 (hT x) _
 
-/-- **Independence of the partition.** Let `1 < p < ∞`. A real functional on bundle tests is
-`H^{s,p}` with respect to one square chart partition of `V` exactly when it is `H^{s,p}` with
-respect to any other. -/
+/-- *Independence of the partition.* Let $`1 < p < \infty`. A real functional on bundle tests is
+$`H^{s,p}` with respect to one square chart partition of {lean}`V` exactly when it is $`H^{s,p}`
+with respect to any other. -/
 theorem memBesselPotential_iff_memBesselPotential (B : SquareChartPartition κ I F V) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {T : BundleTest I F V →L_c[ℝ] ℝ} :
     A.MemBesselPotential s p T ↔ B.MemBesselPotential s p T := by
   rw [A.memBesselPotential_iff_forall_isLocallyMemSobolevAt hp hp_top,
     B.memBesselPotential_iff_forall_isLocallyMemSobolevAt hp hp_top]
 
-/-- Let `1 < p < ∞`. Two square chart partitions of `V` have the same `H^{s,p}` functionals. -/
+/-- Let $`1 < p < \infty`. Two square chart partitions of {lean}`V` have the same $`H^{s,p}`
+functionals. -/
 theorem memBesselPotentialSubmodule_eq (B : SquareChartPartition κ I F V) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     A.memBesselPotentialSubmodule s p = B.memBesselPotentialSubmodule s p :=
@@ -693,10 +715,10 @@ section Pairing
 variable [CompactSpace M]
 
 variable (s p) in
-/-- **The pairing of `H^{s,p}` with smooth sections.** On a compact manifold every smooth section
-`v` of `V` is a bundle test (`TauCeti.BundleTest.ofCompactSpace`), and evaluating the functional
-represented by an element of `H^{s,p}(A)` at `v` is a continuous linear functional on
-`H^{s,p}(A)`. -/
+/-- *The pairing of $`H^{s,p}` with smooth sections.* On a compact manifold every smooth section
+{lean}`v` of {lean}`V` is a bundle test ({name}`TauCeti.BundleTest.ofCompactSpace`), and evaluating
+the functional represented by an element of $`H^{s,p}(A)` at {lean}`v` is a continuous linear
+functional on $`H^{s,p}(A)`. -/
 def besselPotentialPairing (v : Cₛ^∞⟮I; F, V⟯) : A.besselPotentialSpace s p →L[ℝ] ℝ where
   toFun u := A.besselPotentialToDistribution s p u (BundleTest.ofCompactSpace I F V v)
   map_add' u u' := by simp
@@ -728,14 +750,15 @@ private theorem besselPotentialToDistribution_besselPotentialSpaceLinearEquiv
       A.besselPotentialToDistribution s p u := by
   simp [besselPotentialSpaceLinearEquiv]
 
-/-- **Equivalence of the Bessel-potential spaces of two partitions.** Let `1 < p < ∞`. The
-Bessel-potential spaces `H^{s,p}` of two square chart partitions `A` and `B` of `V` are isomorphic
-as Banach spaces, through the map sending an element of `A.besselPotentialSpace s p` to the element
-of `B.besselPotentialSpace s p` representing the same functional on bundle tests
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialSpaceCongr_apply`). So
-the norms of the two partitions are equivalent
-(`TauCeti.SquareChartPartition.exists_norm_ofMemBesselPotential_le`). Continuity comes from the
-closed graph theorem. -/
+/-- *Equivalence of the Bessel-potential spaces of two partitions.* Let $`1 < p < \infty`. The
+Bessel-potential spaces $`H^{s,p}` of two square chart partitions {lean}`A` and {lean}`B` of
+{lean}`V` are isomorphic as Banach spaces, through the map sending an element of
+{lean}`A.besselPotentialSpace s p` to the element of {lean}`B.besselPotentialSpace s p` representing
+the same functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besselPotentialSpaceCongr_apply`).
+So the norms of the two partitions are equivalent
+({forward}`TauCeti.SquareChartPartition.exists_norm_ofMemBesselPotential_le`). Continuity comes from
+the closed graph theorem. -/
 def besselPotentialSpaceCongr (B : SquareChartPartition κ I F V) (s : ℝ) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     A.besselPotentialSpace s p ≃L[ℝ] B.besselPotentialSpace s p :=
@@ -757,8 +780,8 @@ theorem besselPotentialToDistribution_besselPotentialSpaceCongr_apply
       A.besselPotentialToDistribution s p u :=
   A.besselPotentialToDistribution_besselPotentialSpaceLinearEquiv B s hp hp_top u
 
-/-- The identification sends the tuple of localizations of `T` with respect to `A` to its tuple of
-localizations with respect to `B`. -/
+/-- The identification sends the tuple of localizations of {lean}`T` with respect to {lean}`A` to
+its tuple of localizations with respect to {lean}`B`. -/
 @[simp]
 theorem besselPotentialSpaceCongr_ofMemBesselPotential (B : SquareChartPartition κ I F V)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {T : BundleTest I F V →L_c[ℝ] ℝ}
@@ -775,7 +798,8 @@ theorem besselPotentialSpaceCongr_refl (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ�
       ContinuousLinearEquiv.refl ℝ (A.besselPotentialSpace s p) :=
   ContinuousLinearEquiv.ext <| funext fun _ ↦ A.besselPotentialToDistribution_injective (by simp)
 
-/-- The inverse of the identification from `A` to `B` is the identification from `B` to `A`. -/
+/-- The inverse of the identification from {lean}`A` to {lean}`B` is the identification from
+{lean}`B` to {lean}`A`. -/
 @[simp]
 theorem besselPotentialSpaceCongr_symm (B : SquareChartPartition κ I F V) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -785,8 +809,8 @@ theorem besselPotentialSpaceCongr_symm (B : SquareChartPartition κ I F V) (hp :
     (A.besselPotentialSpaceCongr B s hp hp_top).symm_apply_eq.2 <|
       B.besselPotentialToDistribution_injective (by simp)
 
-/-- The identifications compose: going from `A` to `B` and then to `C` is going from `A` to
-`C`. -/
+/-- The identifications compose: going from {lean}`A` to {lean}`B` and then to {lean}`C` is going
+from {lean}`A` to {lean}`C`. -/
 @[simp]
 theorem besselPotentialSpaceCongr_trans {ν : Type*} [Fintype ν] (B : SquareChartPartition κ I F V)
     (C : SquareChartPartition ν I F V) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -795,9 +819,9 @@ theorem besselPotentialSpaceCongr_trans {ν : Type*} [Fintype ν] (B : SquareCha
       A.besselPotentialSpaceCongr C s hp hp_top :=
   ContinuousLinearEquiv.ext <| funext fun _ ↦ C.besselPotentialToDistribution_injective (by simp)
 
-/-- **Equivalence of the norms.** Let `1 < p < ∞`. For two square chart partitions `A` and `B` of
-`V`, the `H^{s,p}` norm of a functional with respect to `B` is bounded by a constant multiple of
-its `H^{s,p}` norm with respect to `A`. -/
+/-- *Equivalence of the norms.* Let $`1 < p < \infty`. For two square chart partitions {lean}`A` and
+{lean}`B` of {lean}`V`, the $`H^{s,p}` norm of a functional with respect to {lean}`B` is bounded by
+a constant multiple of its $`H^{s,p}` norm with respect to {lean}`A`. -/
 theorem exists_norm_ofMemBesselPotential_le (B : SquareChartPartition κ I F V) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C, ∀ (T : BundleTest I F V →L_c[ℝ] ℝ) (hA : A.MemBesselPotential s p T)

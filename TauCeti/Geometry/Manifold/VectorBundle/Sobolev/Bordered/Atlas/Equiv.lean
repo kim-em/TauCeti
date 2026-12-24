@@ -8,58 +8,66 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.ChartData
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the Sobolev space of sections over a surface with boundary from the atlas
 
-Let `M` be a `C¹` manifold modelled on the closed upper half-plane `ClosedUpperHalfPlane`, for
-instance a surface with boundary, let `V → M` be a real vector bundle with finite-dimensional
-model fibre `F`, and let `A`, `A'` be two finite bundle atlases. The Sobolev spaces `W^{k,p}(V)` of
-`TauCeti.BorderedSobolevSection A p k` and `TauCeti.BorderedSobolevSection A' p k` consist of
-tuples of chartwise components of sections, on the interiors in `ℂ` of the images of the charts of
-`A` and of `A'`. This file shows that, whenever every section with `W^{k,p}` components in the
-charts of `A` also has `W^{k,p}` components in the charts of `A'`
-(`TauCeti.BorderedSobolevSection.TransfersTo A A' p k`), sending an element to the element of the
-other atlas with the same section is a continuous linear map
-(`TauCeti.BorderedSobolevSection.changeAtlas`). When the property holds in both directions the
-two spaces are isomorphic Banach spaces (`TauCeti.BorderedSobolevSection.atlasEquiv`), so their
-norms are equivalent (`TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`).
+Let $`M` be a $`C^1` manifold modelled on the closed upper half-plane
+{forward_lean (ns := TauCeti.BorderedSobolevSection.TransfersTo)}`ClosedUpperHalfPlane`, for
+instance a surface with boundary, let $`V \to M` be a real vector bundle with finite-dimensional
+model fibre $`F`, and let $`A`, $`A'` be two finite bundle atlases. The Sobolev spaces $`W^{k,p}(V)`
+of {name}`TauCeti.BorderedSobolevSection` for $`A`, $`p`, $`k` and for $`A'`, $`p`, $`k` consist of
+tuples of chartwise components of sections, on the interiors in $`\mathbb{C}` of the images of the
+charts of $`A` and of $`A'`. This file shows that, whenever every section with $`W^{k,p}` components
+in the charts of $`A` also has $`W^{k,p}` components in the charts of $`A'`
+({name}`TauCeti.BorderedSobolevSection.TransfersTo` for $`A`, $`A'`, $`p` and $`k`), sending an
+element to the element of the other atlas with the same section is a continuous linear map
+({forward}`TauCeti.BorderedSobolevSection.changeAtlas`). When the property holds in both directions
+the two spaces are isomorphic Banach spaces ({forward}`TauCeti.BorderedSobolevSection.atlasEquiv`),
+so their norms are equivalent
+({forward}`TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`).
 
-The construction is the change of chart data `TauCeti.SectionChartData.changeAtlas` of
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.ChartData`; the boundaryless
-`TauCeti.SobolevSection.changeAtlas` of `TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv`
-is another instance of it. What it needs here is that the chart data of `A'` are read off
-from those of `A` (`TauCeti.FiniteBundleAtlas.halfSectionChartData_determines`): on the part of the
-interior of the image of a chart of `A'` lying over the domain of a chart of `A`, the reading of a
-section is the coordinate change of the bundle applied to its reading in the chart of `A`
-(`TauCeti.FiniteBundleAtlas.halfCoord_eq_coordChangeL_halfCoord`), at the chart transition, which
-keeps interior points interior and carries null sets to null sets
-(`TauCeti.FiniteBundleAtlas.ae_restrict_halfImage_chart_symm`).
+The construction is the change of chart data {name}`TauCeti.SectionChartData.changeAtlas` of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.ChartData`; the boundaryless
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv")}`TauCeti.SobolevSection.changeAtlas`
+of {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv` is another instance
+of it. What it needs here is that the chart data of $`A'` are read off from those of $`A`
+({forward}`TauCeti.FiniteBundleAtlas.halfSectionChartData_determines`): on the part of the interior
+of the image of a chart of $`A'` lying over the domain of a chart of $`A`, the reading of a section
+is the coordinate change of the bundle applied to its reading in the chart of $`A`
+({name}`TauCeti.FiniteBundleAtlas.halfCoord_eq_coordChangeL_halfCoord`), at the chart transition,
+which keeps interior points interior and carries null sets to null sets
+({name}`TauCeti.FiniteBundleAtlas.ae_restrict_halfImage_chart_symm`).
 
 ## Main definitions
 
-* `TauCeti.BorderedSobolevSection.TransfersTo A A' p k`: every section with `W^{k,p}` components
-  in the charts of `A` has `W^{k,p}` components in the charts of `A'`.
-* `TauCeti.BorderedSobolevSection.changeAtlas`: the continuous linear map between the Sobolev
-  spaces of two atlases sending an element to the element with the same section.
-* `TauCeti.BorderedSobolevSection.atlasEquiv`: the isomorphism of Banach spaces between them.
+* {name}`TauCeti.BorderedSobolevSection.TransfersTo` for $`A`, $`A'`, $`p` and $`k`: every section
+  with $`W^{k,p}` components in the charts of $`A` has $`W^{k,p}` components in the charts of $`A'`.
+* {forward}`TauCeti.BorderedSobolevSection.changeAtlas`: the continuous linear map between the
+  Sobolev spaces of two atlases sending an element to the element with the same section.
+* {forward}`TauCeti.BorderedSobolevSection.atlasEquiv`: the isomorphism of Banach spaces between
+  them.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.halfSectionChartData_determines`: the chart data of one atlas are
-  read off from those of any other.
-* `TauCeti.BorderedSobolevSection.chartValueL_changeAtlas_ae`: the chart data of
-  `changeAtlas h w` are the readings in `A'` of any section of `w`.
-* `TauCeti.BorderedSobolevSection.component_eq_restrictL_changeAtlas`: when a chart of `A'` reads
-  sections as a chart of `A` and its image is larger, the components for `A` are restrictions of
-  those for `A'`.
-* `TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`: when sections transfer in both
-  directions the norms of the two atlases are equivalent.
+* {forward}`TauCeti.FiniteBundleAtlas.halfSectionChartData_determines`: the chart data of one atlas
+  are read off from those of any other.
+* {forward}`TauCeti.BorderedSobolevSection.chartValueL_changeAtlas_ae`: the chart data of
+  {forward}`TauCeti.BorderedSobolevSection.changeAtlas` applied to $`h` and $`w` are the readings in
+  $`A'` of any section of $`w`.
+* {forward}`TauCeti.BorderedSobolevSection.component_eq_restrictL_changeAtlas`: when a chart of
+  $`A'` reads sections as a chart of $`A` and its image is larger, the components for $`A` are
+  restrictions of those for $`A'`.
+* {forward}`TauCeti.BorderedSobolevSection.exists_norm_changeAtlas_le`: when sections transfer in
+  both directions the norms of the two atlases are equivalent.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 and Appendix C.1.
 -/
 
@@ -81,10 +89,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ClosedUpperHalfPlane M]
   (A A' : FiniteBundleAtlas ClosedUpperHalfPlane M F V)
 
 omit [FiniteDimensional ℝ F] in
-/-- The chart data of a finite bundle atlas over a base with boundary are read off from those of
-any other: on the part of the interior of the image of chart `i'` of `A'` lying over the domain of
-chart `i` of `A`, the reading in chart `i'` is the coordinate change of the bundle applied to the
-reading in chart `i` at the chart transition, which carries null sets to null sets. -/
+/-- The chart data of a finite bundle atlas over a base with boundary are read off from those of any
+other: on the part of the interior of the image of chart $`i'` of {lean}`A'` lying over the domain
+of chart $`i` of {lean}`A`, the reading in chart $`i'` is the coordinate change of the bundle
+applied to the reading in chart $`i` at the chart transition, which carries null sets to null sets.
+-/
 theorem FiniteBundleAtlas.halfSectionChartData_determines
     [IsManifold closedUpperHalfPlaneModel 1 M] :
     A.halfSectionChartData.Determines A'.halfSectionChartData volume :=
@@ -105,17 +114,18 @@ namespace BorderedSobolevSection
 
 variable (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
 
-/-- **Transfer of Sobolev sections between atlases.** Every section whose chart data in the charts
-of `A` are those of an element of `W^{k,p}(V)` for `A` also has chart data in the charts of `A'`
-that are those of an element of `W^{k,p}(V)` for `A'`
-(`TauCeti.BorderedSobolevSection.transfersTo_iff`). -/
+/-- *Transfer of Sobolev sections between atlases.* Every section whose chart data in the charts of
+{lean}`A` are those of an element of $`W^{k,p}(V)` for {lean}`A` also has chart data in the charts
+of {lean}`A'` that are those of an element of $`W^{k,p}(V)` for {lean}`A'`
+({forward}`TauCeti.BorderedSobolevSection.transfersTo_iff`). -/
 abbrev TransfersTo : Prop :=
   A.halfSectionChartData.TransfersTo A'.halfSectionChartData volume p k
 
 variable {A A' p k}
 
-/-- Unfolding `TauCeti.BorderedSobolevSection.TransfersTo` in terms of the readings
-`A.halfCoord i s`, for establishing and using the transfer property outside this file. -/
+/-- Unfolding {name}`TauCeti.BorderedSobolevSection.TransfersTo` in terms of the readings
+{lean}`A.halfCoord` applied to $`i` and $`s`, for establishing and using the transfer property
+outside this file. -/
 theorem transfersTo_iff : TransfersTo A A' p k ↔
     ∀ (w : BorderedSobolevSection A p k) (s : ∀ x, V x),
       (∀ i, A.halfSectionChartData.chartValueL volume p k i w
@@ -136,17 +146,17 @@ theorem TransfersTo.trans {A'' : FiniteBundleAtlas ClosedUpperHalfPlane M F V}
 
 variable [IsManifold closedUpperHalfPlaneModel 1 M]
 
-/-- **Change of atlas.** Given the transfer property `h` from `A` to `A'`, the continuous linear map
-from `W^{k,p}(V)` for `A` to `W^{k,p}(V)` for `A'` sending an element to the element whose chart
-data are the readings of the same section
-(`TauCeti.BorderedSobolevSection.chartValueL_changeAtlas_ae`).
-It is `TauCeti.SectionChartData.changeAtlas` for the chart data of the two atlases. -/
+/-- *Change of atlas.* Given the transfer property {lean}`h` from {lean}`A` to {lean}`A'`, the
+continuous linear map from $`W^{k,p}(V)` for {lean}`A` to $`W^{k,p}(V)` for {lean}`A'` sending an
+element to the element whose chart data are the readings of the same section
+({forward}`TauCeti.BorderedSobolevSection.chartValueL_changeAtlas_ae`). It is
+{name}`TauCeti.SectionChartData.changeAtlas` for the chart data of the two atlases. -/
 def changeAtlas (h : TransfersTo A A' p k) :
     BorderedSobolevSection A p k →L[ℝ] BorderedSobolevSection A' p k :=
   SectionChartData.changeAtlas (A.halfSectionChartData_determines A') h
 
-/-- The chart data of `changeAtlas h w` are the readings in the charts of `A'` of any section whose
-readings in the charts of `A` are the chart data of `w`. -/
+/-- The chart data of {lean}`changeAtlas h w` are the readings in the charts of {lean}`A'` of any
+section whose readings in the charts of {lean}`A` are the chart data of {lean}`w`. -/
 theorem chartValueL_changeAtlas_ae (h : TransfersTo A A' p k) {w : BorderedSobolevSection A p k}
     {s : ∀ x, V x}
     (hs : ∀ i, A.halfSectionChartData.chartValueL volume p k i w
@@ -157,8 +167,8 @@ theorem chartValueL_changeAtlas_ae (h : TransfersTo A A' p k) {w : BorderedSobol
   A'.ae_eq_halfSectionChartData_coord_iff.1 <| SectionChartData.chartValueL_changeAtlas_ae _ h
     (fun i ↦ A.ae_eq_halfSectionChartData_coord_iff.2 (hs i)) i'
 
-/-- **Identification of the change of atlas.** An element `w'` for `A'` whose chart data are the
-readings in the charts of `A'` of a section of `w` is the image of `w`. -/
+/-- *Identification of the change of atlas.* An element {lean}`w'` for {lean}`A'` whose chart data
+are the readings in the charts of {lean}`A'` of a section of {lean}`w` is the image of {lean}`w`. -/
 theorem changeAtlas_eq_of_ae_eq_halfCoord (h : TransfersTo A A' p k)
     {w : BorderedSobolevSection A p k} {w' : BorderedSobolevSection A' p k} {s : ∀ x, V x}
     (hs : ∀ i, A.halfSectionChartData.chartValueL volume p k i w
@@ -168,9 +178,10 @@ theorem changeAtlas_eq_of_ae_eq_halfCoord (h : TransfersTo A A' p k)
     changeAtlas h w = w' :=
   eq_of_ae_eq_halfCoord (chartValueL_changeAtlas_ae h hs) hs'
 
-/-- **Components under a change of atlas.** If chart `i'` of `A'` reads sections as chart `i` of `A`
-does and the interior of the image of chart `i` lies in that of chart `i'`, the chart-`i` components
-of an element for `A` are the restrictions of the chart-`i'` components of its image for `A'`. -/
+/-- *Components under a change of atlas.* If chart {lean}`i'` of {lean}`A'` reads sections as chart
+{lean}`i` of {lean}`A` does and the interior of the image of chart {lean}`i` lies in that of chart
+{lean}`i'`, the chart-{lean}`i` components of an element for {lean}`A` are the restrictions of the
+chart-{lean}`i'` components of its image for {lean}`A'`. -/
 theorem component_eq_restrictL_changeAtlas (h : TransfersTo A A' p k) {i : Fin A.n}
     {i' : Fin A'.n} (hcoord : ∀ s : ∀ x, V x, A'.halfCoord i' s = A.halfCoord i s)
     (hle : A.halfImage i ≤ A'.halfImage i') (w : BorderedSobolevSection A p k)
@@ -217,7 +228,7 @@ theorem changeAtlas_comp {A'' : FiniteBundleAtlas ClosedUpperHalfPlane M F V}
   SectionChartData.changeAtlas_comp _ _ _ h h'
 
 /-- The change of atlas is injective: two sections with the same readings almost everywhere in the
-charts of `A'` have the same readings almost everywhere in the charts of `A`. -/
+charts of {lean}`A'` have the same readings almost everywhere in the charts of {lean}`A`. -/
 theorem changeAtlas_injective (h : TransfersTo A A' p k) :
     Function.Injective (changeAtlas h) :=
   SectionChartData.changeAtlas_injective _ (A'.halfSectionChartData_determines A) h
@@ -229,8 +240,8 @@ theorem lowerOrderL_changeAtlas (h : TransfersTo A A' p (k + 1)) (h₀ : Transfe
       changeAtlas h₀ (A.halfSectionChartData.lowerOrderL volume p k w) :=
   SectionChartData.lowerOrderL_changeAtlas _ h h₀ w
 
-/-- The change of atlas sends the Sobolev section of a `Cᵏ` section for `A` to the Sobolev section
-of the same `Cᵏ` section for `A'`. -/
+/-- The change of atlas sends the Sobolev section of a $`C^k` section for {lean}`A` to the Sobolev
+section of the same $`C^k` section for {lean}`A'`. -/
 @[simp]
 theorem changeAtlas_ofContMDiffSection [IsManifold closedUpperHalfPlaneModel k M]
     [ContMDiffVectorBundle k F V closedUpperHalfPlaneModel] (h : TransfersTo A A' p k)
@@ -239,10 +250,11 @@ theorem changeAtlas_ofContMDiffSection [IsManifold closedUpperHalfPlaneModel k M
   changeAtlas_eq_of_ae_eq_halfCoord h (chartValueL_ofContMDiffSection_ae A p k s)
     (chartValueL_ofContMDiffSection_ae A' p k s)
 
-/-- **Independence of the atlas.** If sections transfer between `A` and `A'` in both directions,
-the Sobolev spaces of sections for the two atlases are isomorphic Banach spaces, an element
-corresponding to the element with the same section. In particular their norms are equivalent.
-It is `TauCeti.SectionChartData.atlasEquiv` for the chart data of the two atlases. -/
+/-- *Independence of the atlas.* If sections transfer between {lean}`A` and {lean}`A'` in both
+directions, the Sobolev spaces of sections for the two atlases are isomorphic Banach spaces, an
+element corresponding to the element with the same section. In particular their norms are
+equivalent. It is {name}`TauCeti.SectionChartData.atlasEquiv` for the chart data of the two atlases.
+-/
 def atlasEquiv (h : TransfersTo A A' p k) (h' : TransfersTo A' A p k) :
     BorderedSobolevSection A p k ≃L[ℝ] BorderedSobolevSection A' p k :=
   SectionChartData.atlasEquiv (A.halfSectionChartData_determines A')
@@ -282,10 +294,10 @@ theorem atlasEquiv_trans {A'' : FiniteBundleAtlas ClosedUpperHalfPlane M F V}
     (atlasEquiv h₁ h₁').trans (atlasEquiv h₂ h₂') = atlasEquiv (h₁.trans h₂) (h₂'.trans h₁') :=
   SectionChartData.atlasEquiv_trans _ _ _ _ _ _ h₁ h₁' h₂ h₂'
 
-/-- **Equivalence of norms.** If sections transfer between `A` and `A'` in both directions, the
-norms of the Sobolev spaces of sections for the two atlases are equivalent: there is a positive
-constant `C` bounding the norm of each element by `C` times the norm of the element of the other
-atlas with the same section. -/
+/-- *Equivalence of norms.* If sections transfer between {lean}`A` and {lean}`A'` in both
+directions, the norms of the Sobolev spaces of sections for the two atlases are equivalent: there is
+a positive constant $`C` bounding the norm of each element by $`C` times the norm of the element of
+the other atlas with the same section. -/
 theorem exists_norm_changeAtlas_le (h : TransfersTo A A' p k) (h' : TransfersTo A' A p k) :
     ∃ C : ℝ, 0 < C ∧ ∀ w : BorderedSobolevSection A p k,
       ‖changeAtlas h w‖ ≤ C * ‖w‖ ∧ ‖w‖ ≤ C * ‖changeAtlas h w‖ :=

@@ -14,43 +14,48 @@ public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Warped sums of tangent bilinear forms on a product manifold
 
-Given fields `b₁` and `b₂` of continuous bilinear forms on the tangent spaces of manifolds `M`
-and `N` and a function `f : M → ℝ`, their *warped sum* is the field of continuous bilinear forms
-on the tangent spaces of `M × N` which pairs `(v₁, v₂)` and `(w₁, w₂)` at `(x, y)` as
+Given fields $`b_1` and $`b_2` of continuous bilinear forms on the tangent spaces of manifolds $`M`
+and $`N` and a function $`f : M \to \mathbb{R}`, their _warped sum_ is the field of continuous
+bilinear forms on the tangent spaces of $`M \times N` which pairs $`(v_1, v_2)` and $`(w_1, w_2)` at
+$`(x, y)` as
 
-`b₁ x v₁ w₁ + f(x)² b₂ y v₂ w₂`.
+$`b_1 x v_1 w_1 + f(x)^2 b_2 y v_2 w_2`.
 
-It is the pairing of a warped product metric, of any signature, and with `f = 1` that of the
-orthogonal product metric. This file proves that the warped sum is a `C^n` section when `b₁`,
-`b₂` and `f` are `C^n`, including when the second field depends jointly on both base points.
-Where `f` does not vanish, it is
+It is the pairing of a warped product metric, of any signature, and with $`f = 1` that of the
+orthogonal product metric. This file proves that the warped sum is a $`C^n` section when $`b_1`,
+$`b_2` and $`f` are $`C^n`, including when the second field depends jointly on both base points.
+Where $`f` does not vanish, it is
 symmetric, nondegenerate or invertible as a map into the continuous dual when both factors are,
 and in finite dimensions its inertia indices are the sums of those of the factors.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.warpedProdTangentSpaceBilinear`: the warped sum of two fields of tangent
-  bilinear forms.
-* `TauCeti.Manifold.contMDiff_warpedProdTangentSpaceBilinear`: the warped sum of `C^n` fields with
-  a `C^n` warping function is a `C^n` section.
-* `TauCeti.Manifold.contMDiff_warpedProdTangentSpaceBilinear_of_family`: the same regularity holds
-  for a jointly `C^n` second field that also depends on the first base point.
-* `TauCeti.Manifold.toBilinForm_warpedProdTangentSpaceBilinear`: at a point, the warped sum is the
-  product form `LinearMap.BilinForm.prod` of the first factor and the rescaled second factor.
-* `TauCeti.Manifold.nondegenerate_warpedProdTangentSpaceBilinear`,
-  `TauCeti.Manifold.isInvertible_warpedProdTangentSpaceBilinear`: nondegeneracy and invertibility
-  are inherited from the factors where `f` does not vanish.
-* `TauCeti.Manifold.sigPos_warpedProdTangentSpaceBilinear`,
-  `TauCeti.Manifold.sigNeg_warpedProdTangentSpaceBilinear`: where `f` does not vanish, the inertia
-  indices of the warped sum are the sums of those of the factors.
+* {forward}`TauCeti.Manifold.warpedProdTangentSpaceBilinear`: the warped sum of two fields of
+  tangent bilinear forms.
+* {forward}`TauCeti.Manifold.contMDiff_warpedProdTangentSpaceBilinear`: the warped sum of $`C^n`
+  fields with a $`C^n` warping function is a $`C^n` section.
+* {forward}`TauCeti.Manifold.contMDiff_warpedProdTangentSpaceBilinear_of_family`: the same
+  regularity holds for a jointly $`C^n` second field that also depends on the first base point.
+* {forward}`TauCeti.Manifold.toBilinForm_warpedProdTangentSpaceBilinear`: at a point, the warped sum
+  is the product form {name}`LinearMap.BilinForm.prod` of the first factor and the rescaled second
+  factor.
+* {forward}`TauCeti.Manifold.nondegenerate_warpedProdTangentSpaceBilinear`,
+  {forward}`TauCeti.Manifold.isInvertible_warpedProdTangentSpaceBilinear`: nondegeneracy and
+  invertibility are inherited from the factors where $`f` does not vanish.
+* {forward}`TauCeti.Manifold.sigPos_warpedProdTangentSpaceBilinear`,
+  {forward}`TauCeti.Manifold.sigNeg_warpedProdTangentSpaceBilinear`: where $`f` does not vanish, the
+  inertia indices of the warped sum are the sums of those of the factors.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press (1983),
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press (1983),
   Chapter 7, Definition 33.
 -/
 
@@ -71,10 +76,11 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- The warped sum of a field `b₁` of continuous bilinear forms on the tangent spaces of `M` and a
-field `b₂` on those of `N`, with warping function `f : M → ℝ`: the field of continuous bilinear
-forms on the tangent spaces of `M × N` pairing `(v₁, v₂)` and `(w₁, w₂)` at `(x, y)` as
-`b₁ x v₁ w₁ + f(x)² b₂ y v₂ w₂`. -/
+/-- The warped sum of a field {lean}`b₁` of continuous bilinear forms on the tangent spaces of
+{lean}`M` and a field {lean}`b₂` on those of {lean}`N`, with warping function
+$`f : M \to \mathbb{R}`: the field of continuous bilinear forms on the tangent spaces of
+$`M \times N` pairing $`(v_1, v_2)` and $`(w_1, w_2)` at $`(x, y)` as
+$`b_1 x v_1 w_1 + f(x)^2 b_2 y v_2 w_2`. -/
 def warpedProdTangentSpaceBilinear (b₁ : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (f : M → ℝ) (b₂ : Π y : N, TangentSpace J y →L[ℝ] TangentSpace J y →L[ℝ] ℝ) (p : M × N) :
     TangentSpace (I.prod J) p →L[ℝ] TangentSpace (I.prod J) p →L[ℝ] ℝ :=
@@ -95,7 +101,7 @@ theorem warpedProdTangentSpaceBilinear_apply (p : M × N) (v w : TangentSpace (I
         f p.1 ^ 2 * b₂ p.2 (tangentSpaceProdEquiv p v).2 (tangentSpaceProdEquiv p w).2 :=
   (rfl)
 
-/-- The warped sum is jointly `C^n` when the second field of bilinear forms depends smoothly
+/-- The warped sum is jointly $`C^n` when the second field of bilinear forms depends smoothly
 on the first factor as a parameter. -/
 theorem contMDiff_warpedProdTangentSpaceBilinear_of_family
     [IsManifold I 1 M] [IsManifold J 1 N] {n : ℕ∞ω}
@@ -147,9 +153,9 @@ theorem contMDiff_warpedProdTangentSpaceBilinear_of_family
     rw [tangentSpaceProdEquiv_symmL_trivializationAt hq',
       tangentSpaceProdEquiv_symmL_trivializationAt hq']
 
-/-- The warped sum of `C^n` fields of tangent bilinear forms with a `C^n` warping function is a
-`C^n` section of the bundle of tangent bilinear forms of `M × N`. No nonvanishing hypothesis on
-the warping function is needed. -/
+/-- The warped sum of $`C^n` fields of tangent bilinear forms with a $`C^n` warping function is a
+$`C^n` section of the bundle of tangent bilinear forms of $`M \times N`. No nonvanishing hypothesis
+on the warping function is needed. -/
 theorem contMDiff_warpedProdTangentSpaceBilinear [IsManifold I 1 M] [IsManifold J 1 N] {n : ℕ∞ω}
     (hb₁ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
       fun x ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) x (b₁ x))
@@ -171,7 +177,7 @@ theorem contMDiff_warpedProdTangentSpaceBilinear [IsManifold I 1 M] [IsManifold 
 
 /-- At a point, the warped sum is the product of the first form and the second form rescaled by
 the square of the warping function, read through the identification of the tangent space of
-`M × N` with the product of the tangent spaces. -/
+$`M \times N` with the product of the tangent spaces. -/
 theorem toBilinForm_warpedProdTangentSpaceBilinear (p : M × N) :
     (warpedProdTangentSpaceBilinear b₁ f b₂ p).toBilinForm =
       LinearMap.BilinForm.congr (tangentSpaceProdEquiv (I := I) (J := J) p).symm.toLinearEquiv

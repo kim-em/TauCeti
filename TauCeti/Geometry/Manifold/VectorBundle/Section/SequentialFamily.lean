@@ -11,51 +11,55 @@ public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.Calculus.SmoothSeries
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Differential
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convergent sequences of sections lie on `C¹` one-parameter families
+# Convergent sequences of sections lie on $`C^1` one-parameter families
 
-Let `V` be a smooth vector bundle with Banach (complete) model fibre `F` over a σ-compact
-boundaryless manifold `M` modelled on a finite-dimensional real space, and give its `C^k`
-sections, `k ≥ 1`, the compact derivative topology `ContMDiffSection.frameTopology` of a covering
-frame system. This topology is not normable when `M` is not compact, so results proved for
-families of sections indexed by a Banach manifold, such as those obtained from the implicit
-function theorem, do not directly say anything about it. This file supplies the comparison.
+Let $`V` be a smooth vector bundle with Banach (complete) model fibre $`F` over a σ-compact
+boundaryless manifold $`M` modelled on a finite-dimensional real space, and give its $`C^k`
+sections, $`k \ge 1`, the compact derivative topology {name}`ContMDiffSection.frameTopology` of a
+covering frame system. This topology is not normable when $`M` is not compact, so results proved for
+families of sections indexed by a Banach manifold, such as those obtained from the implicit function
+theorem, do not directly say anything about it. This file supplies the comparison.
 
-If `Yₙ → X₀` in this topology, then a subsequence `Y_{φ j}` lies on a single family
-`s ↦ v s` of sections indexed by the real line, jointly `C¹` on `ℝ × M` as a map into the total
-space, with `v 0 = X₀` and `v (cⱼ) = Y_{φ j}` for parameters `cⱼ → 0`
-(`ContMDiffSection.exists_contMDiff_family_of_tendsto_frameTopology`). The family is
+If $`Y_n \to X_0` in this topology, then a subsequence $`Y_{\varphi j}` lies on a single family
+$`s \mapsto v s` of sections indexed by the real line, jointly $`C^1` on $`\mathbb{R} \times M` as a
+map into the total space, with $`v 0 = X_0` and $`v (c_j) = Y_{\varphi j}` for parameters
+$`c_j \to 0` ({forward}`ContMDiffSection.exists_contMDiff_family_of_tendsto_frameTopology`). The
+family is
 
-`v s = X₀ + ∑ⱼ ψⱼ(s) • (Y_{φ j} - X₀)`,
+$`v(s) = X_0 + \sum_j \psi_j(s) \cdot (Y_{\varphi(j)} - X_0)`,
 
-for bump functions `ψⱼ` of the parameter with disjoint supports, `ψⱼ(cⱼ) = 1` and `ψⱼ(0) = 0`.
-This is the construction of the special curve lemma of Kriegl and Michor, which places a fast
-converging sequence on a single smooth curve through its limit.
-Read in a chart and a frame, its terms are `C¹` with derivatives bounded by the `C¹` norms of the
-coefficients of `Y_{φ j} - X₀` on a compact coordinate set, weighted by the size of `ψⱼ'`. Choosing
-the subsequence so that these weighted norms are summable on countably many coordinate sets
-covering `M`, the series is `C¹` (`TauCeti.contDiffOn_one_tsum_of_isPreconnected`).
+for bump functions $`\psi_j` of the parameter with disjoint supports, $`\psi_j(c_j) = 1` and
+$`\psi_j(0) = 0`. This is the construction of the special curve lemma of Kriegl and Michor, which
+places a fast converging sequence on a single smooth curve through its limit. Read in a chart and a
+frame, its terms are $`C^1` with derivatives bounded by the $`C^1` norms of the coefficients of
+$`Y_{\varphi j} - X_0` on a compact coordinate set, weighted by the size of $`\psi_j'`. Choosing the
+subsequence so that these weighted norms are summable on countably many coordinate sets covering
+$`M`, the series is $`C^1` ({name}`TauCeti.contDiffOn_one_tsum_of_isPreconnected`).
 
-Consequently a condition on sections that is open in every jointly `C¹` one-parameter family is
+Consequently a condition on sections that is open in every jointly $`C^1` one-parameter family is
 open in the compact derivative topology
-(`ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`): the topology is metrizable, so it is
-enough to test convergent sequences, as in Kriegl and Michor's comparison of the topology of a
+({forward}`ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`): the topology is metrizable, so
+it is enough to test convergent sequences, as in Kriegl and Michor's comparison of the topology of a
 metrizable space with the final topology for smooth curves.
 
 ## Main results
 
-* `ContMDiffSection.exists_contMDiff_family_of_tendsto_frameTopology`: a subsequence of a
-  convergent sequence of sections lies on a jointly `C¹` one-parameter family through the limit.
-* `ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`: a condition that is open along every
-  jointly `C¹` one-parameter family of sections is open in the compact derivative topology.
+* {forward}`ContMDiffSection.exists_contMDiff_family_of_tendsto_frameTopology`: a subsequence of a
+  convergent sequence of sections lies on a jointly $`C^1` one-parameter family through the limit.
+* {forward}`ContMDiffSection.isOpen_frameTopology_of_forall_isOpen`: a condition that is open along
+  every jointly $`C^1` one-parameter family of sections is open in the compact derivative topology.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1 (the compact-open `C^k` topology).
-* A. Kriegl, P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys and
-  Monographs 53, AMS, 1997, §2 (the special curve lemma 2.8) and §4 (the `c^∞`-topology, which
-  for metrizable spaces is the given topology).
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1 (the compact-open $`C^k` topology).
+* A. Kriegl, P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys and
+  Monographs 53, AMS, 1997, §2 (the special curve lemma 2.8) and §4 (the $`c^{\infty}`-topology,
+  which for metrizable spaces is the given topology).
 -/
 
 public section
@@ -69,8 +73,8 @@ namespace ContMDiffSection
 
 /-! ### Bump functions of the parameter -/
 
-/-- The `j`-th bump function of the parameter, centred at `4⁻ʲ`, supported in
-`(4⁻ʲ / 2, 3 • 4⁻ʲ / 2)` and equal to `1` near its centre. -/
+/-- The {lean}`j`-th bump function of the parameter, centred at $`4^{-j}`, supported in
+$`(4^{-j} / 2, 3 \cdot 4^{-j} / 2)` and equal to $`1` near its centre. -/
 private def paramBump (j : ℕ) : ContDiffBump ((4 : ℝ)⁻¹ ^ j) :=
   ⟨4⁻¹ ^ j / 4, 4⁻¹ ^ j / 2, by positivity, by
     have : (0 : ℝ) < 4⁻¹ ^ j := by positivity
@@ -81,7 +85,7 @@ private theorem paramBump_rOut (j : ℕ) : (paramBump j).rOut = 4⁻¹ ^ j / 2 :
 private theorem paramBump_self (j : ℕ) : paramBump j ((4 : ℝ)⁻¹ ^ j) = 1 :=
   (paramBump j).one_of_mem_closedBall (Metric.mem_closedBall_self (paramBump j).rIn_pos.le)
 
-/-- The `j`-th bump function is nonzero exactly on `(4⁻ʲ / 2, 3 • 4⁻ʲ / 2)`. -/
+/-- The {lean}`j`-th bump function is nonzero exactly on $`(4^{-j} / 2, 3 \cdot 4^{-j} / 2)`. -/
 private theorem paramBump_ne_zero_iff {j : ℕ} {s : ℝ} :
     paramBump j s ≠ 0 ↔ (4 : ℝ)⁻¹ ^ j / 2 < s ∧ s < 3 * 4⁻¹ ^ j / 2 := by
   rw [← mem_support, (paramBump j).support_eq, Metric.mem_ball, Real.dist_eq, abs_lt,
@@ -120,7 +124,7 @@ private theorem paramBump_apply_center {i j : ℕ} (hij : i ≠ j) :
     paramBump i ((4 : ℝ)⁻¹ ^ j) = 0 :=
   by_contra fun h ↦ hij (eq_of_paramBump_ne_zero h (by rw [paramBump_self]; exact one_ne_zero))
 
-/-- A bound for the derivative of the `j`-th bump function. -/
+/-- A bound for the derivative of the {lean}`j`-th bump function. -/
 private theorem exists_norm_fderiv_paramBump_le (j : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ s, ‖fderiv ℝ (paramBump j) s‖ ≤ C := by
   obtain ⟨C, hC⟩ := HasCompactSupport.exists_bound_of_continuous
@@ -128,7 +132,7 @@ private theorem exists_norm_fderiv_paramBump_le (j : ℕ) :
     (((paramBump j).contDiff (n := 1)).continuous_fderiv one_ne_zero)
   exact ⟨C, (norm_nonneg _).trans (hC 0), hC⟩
 
-/-- The derivative bound of the `j`-th bump function. -/
+/-- The derivative bound of the {lean}`j`-th bump function. -/
 private def paramBumpBound (j : ℕ) : ℝ := (exists_norm_fderiv_paramBump_le j).choose
 
 private theorem paramBumpBound_nonneg (j : ℕ) : 0 ≤ paramBumpBound j :=
@@ -145,8 +149,9 @@ section Chart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The derivative of `(s, y) ↦ ψⱼ(s) • h(y)` at `(s, y)` is bounded by `Cⱼ ‖h y‖ + ‖h' y‖`,
-where `Cⱼ` bounds the derivative of `ψⱼ` and `ψⱼ` takes values in `[0, 1]`. -/
+/-- The derivative of $`(s, y) \mapsto \psi_j(s) \cdot h(y)` at $`(s, y)` is bounded by
+$`C_j \|h y\| + \|h' y\|`, where $`C_j` bounds the derivative of $`\psi_j` and $`\psi_j` takes
+values in $`[0, 1]`. -/
 private theorem norm_paramBump_smul_fderiv_le (j : ℕ) {h : E → F} {y : E} {a b : ℝ}
     (ha : ‖h y‖ ≤ a) (hb : ‖fderiv ℝ h y‖ ≤ b) (s : ℝ) :
     ‖paramBump j s • (fderiv ℝ h y).comp (ContinuousLinearMap.snd ℝ ℝ E) +
@@ -170,9 +175,10 @@ private theorem norm_paramBump_smul_fderiv_le (j : ℕ) {h : E → F} {y : E} {a
   linarith [norm_add_le (paramBump j s • (fderiv ℝ h y).comp (ContinuousLinearMap.snd ℝ ℝ E))
     (((fderiv ℝ (paramBump j) s).comp (ContinuousLinearMap.fst ℝ ℝ E)).smulRight (h y))]
 
-/-- In a chart, the series `∑ⱼ ψⱼ(s) • hⱼ(y)` of a sequence of `C¹` coefficients `hⱼ` is `C¹` on
-`ℝ × B` for an open convex set `B`, as soon as the bounds on `B` of `hⱼ` and of its derivative,
-weighted by the derivative bound of `ψⱼ`, are summable. -/
+/-- In a chart, the series $`\sum_j \psi_j(s) \cdot h_j(y)` of a sequence of $`C^1` coefficients
+$`h_j` is $`C^1` on $`\mathbb{R} \times B` for an open convex set {lean}`B`, as soon as the bounds
+on {lean}`B` of $`h_j` and of its derivative, weighted by the derivative bound of $`\psi_j`, are
+summable. -/
 private theorem contDiffOn_tsum_paramBump_smul [CompleteSpace F] {B : Set E} (hB : IsOpen B)
     (hBc : Convex ℝ B) (hBne : B.Nonempty) {h : ℕ → E → F} (hh : ∀ j, ContDiffOn ℝ 1 (h j) B)
     {a b : ℕ → ℝ}
@@ -220,12 +226,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V]
 
 variable (F V) in
-/-- The base set of the trivialization of the atlas at `x`, as an open set. -/
+/-- The base set of the trivialization of the atlas at {lean}`x`, as an open set. -/
 private def atlasDomain (x : M) : Opens M :=
   ⟨(trivializationAt F V x).baseSet, (trivializationAt F V x).open_baseSet⟩
 
 variable (F V) in
-/-- The point `x` of the base set of the trivialization at `x`. -/
+/-- The point {lean}`x` of the base set of the trivialization at {lean}`x`. -/
 private def atlasPoint (x : M) : atlasDomain F V x :=
   ⟨x, mem_baseSet_trivializationAt F V x⟩
 
@@ -236,7 +242,8 @@ private theorem extChartAt_atlasPoint_apply (x : M) (y : atlasDomain F V x) :
 variable [I.Boundaryless]
 
 variable (I F V) in
-/-- A closed coordinate ball around `x` inside the chart target of the atlas domain at `x`. -/
+/-- A closed coordinate ball around {lean}`x` inside the chart target of the atlas domain at
+{lean}`x`. -/
 private theorem exists_closedBall_subset_target (x : M) : ∃ r > 0,
     Metric.closedBall (extChartAt I x x) r ⊆ (extChartAt I (atlasPoint F V x)).target := by
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1
@@ -246,7 +253,7 @@ private theorem exists_closedBall_subset_target (x : M) : ∃ r > 0,
   rwa [extChartAt_atlasPoint_apply] at hball
 
 variable (I F V) in
-/-- The radius of the coordinate ball at `x`. -/
+/-- The radius of the coordinate ball at {lean}`x`. -/
 private def pieceRadius (x : M) : ℝ := (exists_closedBall_subset_target I F V x).choose
 
 private theorem pieceRadius_pos (x : M) : 0 < pieceRadius I F V x :=
@@ -258,7 +265,8 @@ private theorem closedBall_pieceRadius_subset (x : M) :
   (exists_closedBall_subset_target I F V x).choose_spec.2
 
 variable (I F V) in
-/-- The points of `M` whose coordinates in the chart at `x` lie in the open coordinate ball. -/
+/-- The points of {lean}`M` whose coordinates in the chart at {lean}`x` lie in the open coordinate
+ball. -/
 private def chartNbhd (x : M) : Set M :=
   (extChartAt I x).source ∩ extChartAt I x ⁻¹' Metric.ball (extChartAt I x x) (pieceRadius I F V x)
 
@@ -276,7 +284,8 @@ private theorem mem_baseSet_of_mem_chartNbhd {x z : M} (hz : z ∈ chartNbhd I F
 variable [FiniteDimensional ℝ E]
 
 variable (I F V) in
-/-- The coordinate ball at `x`, as a compact subset of the chart target of the atlas domain. -/
+/-- The coordinate ball at {lean}`x`, as a compact subset of the chart target of the atlas domain.
+-/
 private def chartPiece (x : M) : Compacts (extChartAt I (atlasPoint F V x)).target :=
   ⟨Subtype.val ⁻¹' Metric.closedBall (extChartAt I x x) (pieceRadius I F V x), by
     rw [Subtype.isCompact_iff, Subtype.image_preimage_coe,
@@ -287,13 +296,15 @@ variable [NormedSpace ℝ F] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x
   {k : ℕ} [ContMDiffVectorBundle k F V I] [IsManifold I k M]
 
 variable (I) in
-/-- The `C^m` seminorm of a section on the coordinate ball at `x`, in the trivialization at `x`. -/
+/-- The $`C^m` seminorm of a section on the coordinate ball at {lean}`x`, in the trivialization at
+{lean}`x`. -/
 private def pieceSeminorm (x : M) (m : ℕ) (hm : (m : ℕ∞ω) ≤ k) : Seminorm ℝ Cₛ^k⟮I; F, V⟯ :=
   (trivializationAt F V x).chartDerivativeSeminorm (U := atlasDomain F V x) subset_rfl
     (atlasPoint F V x) (chartPiece I F V x) m hm
 
 omit [I.Boundaryless] [FiniteDimensional ℝ E] in
-/-- The coefficients of a section in the trivialization at `x`, read in the chart at `x`. -/
+/-- The coefficients of a section in the trivialization at {lean}`x`, read in the chart at
+{lean}`x`. -/
 private abbrev chartCoeff (x : M) (W : Cₛ^k⟮I; F, V⟯) : E → F :=
   writtenInExtChartAt I 𝓘(ℝ, F) (atlasPoint F V x)
     ((trivializationAt F V x).frameCoordinates (U := atlasDomain F V x) subset_rfl W)
@@ -305,7 +316,7 @@ private theorem contDiffOn_chartCoeff (x : M) (W : Cₛ^k⟮I; F, V⟯) :
     ).comp_contMDiffOn (contMDiffOn_extChartAt_symm _)).contDiffOn
 
 /-- On the coordinate ball, the values and the derivative of the chart coefficients are bounded by
-the `C⁰` and `C¹` seminorms of the section. -/
+the $`C^0` and $`C^1` seminorms of the section. -/
 private theorem norm_chartCoeff_le (x : M) (W : Cₛ^k⟮I; F, V⟯) (h0 : ((0 : ℕ) : ℕ∞ω) ≤ k)
     (h1 : ((1 : ℕ) : ℕ∞ω) ≤ k) {y : E}
     (hy : y ∈ Metric.closedBall (extChartAt I x x) (pieceRadius I F V x)) :
@@ -329,8 +340,8 @@ private theorem norm_chartCoeff_le (x : M) (W : Cₛ^k⟮I; F, V⟯) (h0 : ((0 :
     exact h.trans_eq (Bundle.Trivialization.chartDerivativeSeminorm_apply _ _ _ _ _ _ W).symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I k M] in
-/-- In the chart at `x`, the coefficients of a section at a point `z` of the coordinate
-neighbourhood are those of the section at `z` in the trivialization at `x`. -/
+/-- In the chart at {lean}`x`, the coefficients of a section at a point {lean}`z` of the coordinate
+neighbourhood are those of the section at {lean}`z` in the trivialization at {lean}`x`. -/
 private theorem chartCoeff_extChartAt (x : M) (W : Cₛ^k⟮I; F, V⟯) {z : M}
     (hz : z ∈ chartNbhd I F V x) :
     chartCoeff x W (extChartAt I x z) = (trivializationAt F V x ⟨z, W z⟩).2 := by
@@ -345,8 +356,8 @@ private theorem chartCoeff_extChartAt (x : M) (W : Cₛ^k⟮I; F, V⟯) {z : M}
 
 omit [FiniteDimensional ℝ E] [IsManifold I k M] [ContMDiffVectorBundle k F V I]
   [VectorBundle ℝ F V] in
-/-- The coordinates of `w₀ + ∑ⱼ ψⱼ(s) • wⱼ` in a linear trivialization are
-`e w₀ + ∑ⱼ ψⱼ(s) • e wⱼ`: at most one term of the series is nonzero. -/
+/-- The coordinates of $`w_0 + \sum_j \psi_j(s) \cdot w_j` in a linear trivialization are
+$`e(w_0) + \sum_j \psi_j(s) \cdot e(w_j)`: at most one term of the series is nonzero. -/
 private theorem trivialization_add_tsum_paramBump_smul (e : Trivialization F (π F V))
     [e.IsLinear ℝ] {b : M} (hb : b ∈ e.baseSet) (w₀ : V b) (w : ℕ → V b) (s : ℝ) :
     (e ⟨b, w₀ + ∑' j, paramBump j s • w j⟩).2 =
@@ -356,10 +367,11 @@ private theorem trivialization_add_tsum_paramBump_smul (e : Trivialization F (π
     tsum_eq_single j₀ fun j hj ↦ by rw [hj₀ j hj, zero_smul]]
   simp only [← e.continuousLinearMapAt_apply_of_mem ℝ hb, map_add, map_smul]
 
-/-- **The family is `C¹` over a coordinate neighbourhood.** If the `C⁰` and `C¹` seminorms of the
-sections `Zⱼ` on the coordinate ball at `x` are eventually at most `2⁻ʲ / (Cⱼ + 1)`, where `Cⱼ`
-bounds the derivative of `ψⱼ`, then `(s, z) ↦ X₀ z + ∑ⱼ ψⱼ(s) • Zⱼ z` is `C¹` at every point of
-`ℝ` times the coordinate neighbourhood of `x`. -/
+/-- *The family is $`C^1` over a coordinate neighbourhood.* If the $`C^0` and $`C^1` seminorms of
+the sections $`Z_j` on the coordinate ball at {lean}`x` are eventually at most
+$`2^{-j} / (C_j + 1)`, where $`C_j` bounds the derivative of $`\psi_j`, then
+$`(s, z) \mapsto X_0(z) + \sum_j \psi_j(s) \cdot Z_j(z)` is $`C^1` at every point of $`\mathbb{R}`
+times the coordinate neighbourhood of {lean}`x`. -/
 private theorem contMDiffAt_add_tsum_paramBump_smul [CompleteSpace F] (h0 : ((0 : ℕ) : ℕ∞ω) ≤ k)
     (h1 : ((1 : ℕ) : ℕ∞ω) ≤ k) (X₀ : Cₛ^k⟮I; F, V⟯) (Z : ℕ → Cₛ^k⟮I; F, V⟯) (x : M) (l : ℕ)
     (hZ : ∀ j ≥ l, pieceSeminorm I x 0 h0 (Z j) ≤ 2⁻¹ ^ j / (paramBumpBound j + 1) ∧
@@ -414,13 +426,13 @@ private theorem contMDiffAt_add_tsum_paramBump_smul [CompleteSpace F] (h0 : ((0 
 
 /-! ### Sequences and families -/
 
-/-- **A convergent sequence of sections has a subsequence on a `C¹` one-parameter family.** Let
-`V` be a smooth vector bundle with Banach (complete) model fibre `F` over a σ-compact boundaryless
-manifold `M` modelled on a finite-dimensional real space, and give the `C^k` sections of `V`,
-`k ≥ 1`, the compact derivative topology of a covering frame system. If `Yₙ → X₀`, then there
-are a subsequence `Y_{φ j}`, parameters `cⱼ → 0` and a family `v` of sections indexed by `ℝ`,
-jointly `C¹` on `ℝ × M` as a map into the total space of `V`, with `v 0 = X₀` and
-`v cⱼ = Y_{φ j}`.
+/-- *A convergent sequence of sections has a subsequence on a $`C^1` one-parameter family.* Let
+{lean}`V` be a smooth vector bundle with Banach (complete) model fibre {lean}`F` over a σ-compact
+boundaryless manifold {lean}`M` modelled on a finite-dimensional real space, and give the $`C^k`
+sections of {lean}`V`, $`k \ge 1`, the compact derivative topology of a covering frame system. If
+$`Y_n \to X_0`, then there are a subsequence $`Y_{\varphi j}`, parameters $`c_j \to 0` and a family
+$`v` of sections indexed by $`\mathbb{R}`, jointly $`C^1` on $`\mathbb{R} \times M` as a map into
+the total space of {lean}`V`, with $`v 0 = X_0` and $`v c_j = Y_{\varphi j}`.
 
 The family is built as in the special curve lemma of Kriegl and Michor (*The Convenient Setting of
 Global Analysis*, 2.8). -/
@@ -474,15 +486,15 @@ theorem exists_contMDiff_family_of_tendsto_frameTopology [CompleteSpace F] [Sigm
     exact contMDiffAt_add_tsum_paramBump_smul h0 h1 X₀ (fun j ↦ Y (φ j) - X₀) (p l) l
       (fun j hj ↦ hφδ j l hj) s₀ hl
 
-/-- **Conditions open along `C¹` families are open.** Let `V` be a smooth vector bundle with
-Banach (complete) model fibre `F` over a σ-compact boundaryless manifold `M` modelled on a
-finite-dimensional real space, and give the `C^k` sections of `V`, `k ≥ 1`, the compact
-derivative topology of a covering frame system. Let `P` be a condition on sections such that,
-for every family `v` of sections indexed by `ℝ` that is jointly `C¹` on `ℝ × M` as a map into
-the total space, the parameters `s` with `P (v s)` form an open set. Then the sections satisfying
-`P` form an open set.
+/-- *Conditions open along $`C^1` families are open.* Let {lean}`V` be a smooth vector bundle with
+Banach (complete) model fibre {lean}`F` over a σ-compact boundaryless manifold {lean}`M` modelled on
+a finite-dimensional real space, and give the $`C^k` sections of {lean}`V`, $`k \ge 1`, the compact
+derivative topology of a covering frame system. Let {lean}`P` be a condition on sections such that,
+for every family $`v` of sections indexed by $`\mathbb{R}` that is jointly $`C^1` on
+$`\mathbb{R} \times M` as a map into the total space, the parameters $`s` with $`P(v(s))` form an
+open set. Then the sections satisfying {lean}`P` form an open set.
 
-As in Kriegl and Michor (*The Convenient Setting of Global Analysis*, §4), metrizability reduces
+As in Kriegl and Michor (_The Convenient Setting of Global Analysis_, §4), metrizability reduces
 openness to convergent sequences, which lie on such families by the special curve lemma. -/
 theorem isOpen_frameTopology_of_forall_isOpen [CompleteSpace F] [SigmaCompactSpace M] (hk : 1 ≤ k)
     {ι : Type*} (e : ι → Trivialization F (π F V)) [∀ i, MemTrivializationAtlas (e i)]

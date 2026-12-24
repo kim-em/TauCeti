@@ -9,60 +9,77 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.TensorProduct
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.ScalarTensorProduct
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.NormalTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a tensor product of scalar distributions on manifolds in a fixed cone
 
-Let `M` and `N` be manifolds without boundary modelled on finite-dimensional real inner product
-spaces `E` and `E'`, with `M × N` given the Euclidean product model `I.prodWithLp J` on
-`WithLp 2 (E × E')`, and let `Γ₁` and `Γ₂` be sets of covectors of `M` and `N`. A covector `ζ` at
-`(x, y)` restricts to the covectors `ζ ∘ ι₁` at `x` and `ζ ∘ ι₂` at `y`, for the inclusions
-`ι₁ = WithLp.inlL2 ℝ E E'` and `ι₂ = WithLp.inrL2 ℝ E E'`. The tensor cone
+Let $`M` and $`N` be manifolds without boundary modelled on finite-dimensional real inner product
+spaces $`E` and $`E'`, with $`M \times N` given the Euclidean product model
+{name}`ModelWithCorners.prodWithLp` of $`I` and $`J` on {forward_lean}`WithLp 2 (E × E')`, and let
+$`\Gamma_1` and $`\Gamma_2` be sets of covectors of $`M` and $`N`. A covector $`\zeta` at $`(x, y)`
+restricts to the covectors $`\zeta \circ \iota_1` at $`x` and $`\zeta \circ \iota_2` at $`y`, for
+the inclusions $`\iota_1 = \operatorname{inlL2}(\mathbb{R}, E, E')` and
+$`\iota_2 = \operatorname{inrL2}(\mathbb{R}, E, E')`. The tensor cone
 
-`Γ₁ ⊠ Γ₂ = {((x, y), ζ) | ζ ≠ 0, ζ ∘ ι₁ = 0 or (x, ζ ∘ ι₁) ∈ Γ₁, ζ ∘ ι₂ = 0 or (y, ζ ∘ ι₂) ∈ Γ₂}`
-(`TauCeti.BundleDistribution.tensorCone`)
+$`\Gamma_1 \boxtimes \Gamma_2 = \{((x, y), \zeta) \mid \zeta \neq 0,\ \zeta \circ \iota_1 = 0 \text{ or } (x, \zeta \circ \iota_1) \in \Gamma_1,\ \zeta \circ \iota_2 = 0 \text{ or } (y, \zeta \circ \iota_2) \in \Gamma_2\}`
+({forward}`TauCeti.BundleDistribution.tensorCone`)
 
-contains the wave front set of the tensor product `S ⊗ T` of scalar distributions
-(`TauCeti.BundleDistribution.tensorProduct`) whenever `WF(S) ⊆ Γ₁` and `WF(T) ⊆ Γ₂`
-(`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`, Hörmander I,
-Theorem 8.2.9). Unlike the bound `TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_subset` for
-distribution densities, it does not involve the supports of `S` and `T`: it depends only on `Γ₁`
-and `Γ₂`, so it is the fixed target cone of the tensor product on Hörmander's spaces `𝓓'_Γ`.
+contains the wave front set of the tensor product $`S \otimes T` of scalar distributions
+({name}`TauCeti.BundleDistribution.tensorProduct`) whenever
+$`\operatorname{WF}(S) \subseteq \Gamma_1` and $`\operatorname{WF}(T) \subseteq \Gamma_2`
+({forward}`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`, Hörmander I,
+Theorem 8.2.9). Unlike the bound
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.TensorProduct")}`TauCeti.BundleTest.waveFrontSet_tensorProductWithLp_subset`
+for distribution densities, it does not involve the supports of $`S` and $`T`: it depends only on
+$`\Gamma_1` and $`\Gamma_2`, so it is the fixed target cone of the tensor product on Hörmander's
+spaces $`\mathcal{D}'_{\Gamma}`.
 
-The preferred chart of `M × N` at `α` agrees on its source with the product of the preferred
-charts at `α.1` and `α.2` (`TauCeti.scalarDensityChart_prodWithLp_eqOnSource`), so it reads a
-covector `ζ` as the pair of the readings of `ζ ∘ ι₁` and `ζ ∘ ι₂`
-(`TauCeti.BundleDistribution.readCovector_prodWithLp`). Hence the reading of `Γ₁ ⊠ Γ₂` in that
-chart is the part over the chart target of the Euclidean tensor cone (`TauCeti.tensorCone`) of the
-readings of `Γ₁` and `Γ₂` (`TauCeti.BundleDistribution.chartCone_tensorCone`). The reading of
-`S ⊗ T` is a nonzero multiple of the Euclidean tensor product of the readings of `S` and `T`
-(`TauCeti.BundleDistribution.chartReading_tensorProduct`), so the wave front set bound is the
-Euclidean bound `Distribution.waveFrontSet_transportCLM_tensorProduct_subset_tensorCone` read in
-charts.
+The preferred chart of $`M \times N` at $`\alpha` agrees on its source with the product of the
+preferred charts at the first component of $`\alpha` and the second component of $`\alpha`
+({name}`TauCeti.scalarDensityChart_prodWithLp_eqOnSource`), so it reads a covector $`\zeta` as the
+pair of the readings of $`\zeta \circ \iota_1` and $`\zeta \circ \iota_2`
+({forward}`TauCeti.BundleDistribution.readCovector_prodWithLp`). Hence the reading of
+$`\Gamma_1 \boxtimes \Gamma_2` in that chart is the part over the chart target of the Euclidean
+tensor cone ({name}`TauCeti.tensorCone`) of the readings of $`\Gamma_1` and $`\Gamma_2`
+({forward}`TauCeti.BundleDistribution.chartCone_tensorCone`). The reading of $`S \otimes T` is a
+nonzero multiple of the Euclidean tensor product of the readings of $`S` and $`T`
+({name}`TauCeti.BundleDistribution.chartReading_tensorProduct`), so the wave front set bound is the
+Euclidean bound {name}`Distribution.waveFrontSet_transportCLM_tensorProduct_subset_tensorCone` read
+in charts.
 
-If `Γ₁` and `Γ₂` are closed in the complements of the zero sections, so is `Γ₁ ⊠ Γ₂`
-(`TauCeti.BundleDistribution.isOpen_diff_tensorCone`), read in a chart from the Euclidean statement
-`TauCeti.isOpen_diff_tensorCone`. So the space `𝓓'_{Γ₁ ⊠ Γ₂}(M × N)` is of the same kind as
-`𝓓'_{Γ₁}(M)` and `𝓓'_{Γ₂}(N)`.
+If $`\Gamma_1` and $`\Gamma_2` are closed in the complements of the zero sections, so is
+$`\Gamma_1 \boxtimes \Gamma_2` ({forward}`TauCeti.BundleDistribution.isOpen_diff_tensorCone`), read
+in a chart from the Euclidean statement {name}`TauCeti.isOpen_diff_tensorCone`. So the space
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(M \times N)` is of the same kind as
+$`\mathcal{D}'_{\Gamma_1}(M)` and $`\mathcal{D}'_{\Gamma_2}(N)`.
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.tensorCone`: the cone `Γ₁ ⊠ Γ₂`, with `mem_tensorCone`,
-  `tensorCone_mono`, and the cone properties `ne_zero_of_mem_tensorCone` and
-  `smul_mem_tensorCone`.
-* `TauCeti.BundleDistribution.comp_mfderiv_diagonalWithLp_ne_zero_of_mem_tensorCone`: the tensor
-  cone of two sets of covectors with no opposite covectors misses the normal set of the diagonal.
-* `TauCeti.BundleDistribution.readCovector_prodWithLp`: covectors read in a preferred chart of
-  `M × N`.
-* `TauCeti.BundleDistribution.chartCone_tensorCone`: the reading of `Γ₁ ⊠ Γ₂` in a chart is the
-  Euclidean tensor cone of the readings.
-* `TauCeti.BundleDistribution.isOpen_diff_tensorCone`: closedness of `Γ₁ ⊠ Γ₂`.
-* `TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`: Hörmander's bound for
-  the wave front set of the tensor product, with the fixed cone `Γ₁ ⊠ Γ₂`.
+* {forward}`TauCeti.BundleDistribution.tensorCone`: the cone $`\Gamma_1 \boxtimes \Gamma_2`, with
+  {forward (full := TauCeti.BundleDistribution.mem_tensorCone)}`mem_tensorCone`,
+  {forward (full := TauCeti.BundleDistribution.tensorCone_mono)}`tensorCone_mono`, and the cone
+  properties
+  {forward (full := TauCeti.BundleDistribution.ne_zero_of_mem_tensorCone)}`ne_zero_of_mem_tensorCone`
+  and {forward (full := TauCeti.BundleDistribution.smul_mem_tensorCone)}`smul_mem_tensorCone`.
+* {forward}`TauCeti.BundleDistribution.comp_mfderiv_diagonalWithLp_ne_zero_of_mem_tensorCone`: the
+  tensor cone of two sets of covectors with no opposite covectors misses the normal set of the
+  diagonal.
+* {forward}`TauCeti.BundleDistribution.readCovector_prodWithLp`: covectors read in a preferred chart
+  of $`M \times N`.
+* {forward}`TauCeti.BundleDistribution.chartCone_tensorCone`: the reading of
+  $`\Gamma_1 \boxtimes \Gamma_2` in a chart is the Euclidean tensor cone of the readings.
+* {forward}`TauCeti.BundleDistribution.isOpen_diff_tensorCone`: closedness of
+  $`\Gamma_1 \boxtimes \Gamma_2`.
+* {forward}`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`: Hörmander's
+  bound for the wave front set of the tensor product, with the fixed cone
+  $`\Gamma_1 \boxtimes \Gamma_2`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.9 (the wave front set of a tensor product) and §8.2 after
   Theorem 8.2.4 (wave front sets on a manifold).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -88,12 +105,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- The cone `Γ₁ ⊠ Γ₂` of the nonzero covectors `ζ` at points `(x, y)` of `M × N`, for the
-Euclidean product model, whose restriction `ζ ∘ ι₁` to `T_x M` is `0` or a covector of `Γ₁` at `x`,
-and whose restriction `ζ ∘ ι₂` to `T_y N` is `0` or a covector of `Γ₂` at `y`. When `Γ₁` and `Γ₂`
-contain the wave front sets of `S` and `T`, it contains that of the tensor product `S ⊗ T`
-(`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`), and it depends only on
-`Γ₁` and `Γ₂`. This is the manifold version of `TauCeti.tensorCone`. -/
+/-- The cone $`\Gamma_1 \boxtimes \Gamma_2` of the nonzero covectors $`\zeta` at points $`(x, y)` of
+$`M \times N`, for the Euclidean product model, whose restriction $`\zeta \circ \iota_1` to $`T_x M`
+is $`0` or a covector of {lean}`Γ₁` at $`x`, and whose restriction $`\zeta \circ \iota_2` to
+$`T_y N` is $`0` or a covector of {lean}`Γ₂` at $`y`. When {lean}`Γ₁` and {lean}`Γ₂` contain the
+wave front sets of $`S` and $`T`, it contains that of the tensor product $`S \otimes T`
+({forward}`TauCeti.BundleDistribution.waveFrontSet_tensorProduct_subset_tensorCone`), and it depends
+only on {lean}`Γ₁` and {lean}`Γ₂`. This is the manifold version of {name}`TauCeti.tensorCone`. -/
 def tensorCone (Γ₁ : Set (CotangentBundle I M)) (Γ₂ : Set (CotangentBundle J N)) :
     Set (CotangentBundle (I.prodWithLp J) (M × N)) :=
   {p | p.snd ≠ 0 ∧
@@ -109,17 +127,17 @@ theorem mem_tensorCone {p : CotangentBundle (I.prodWithLp J) (M × N)} :
       (p.snd ∘L inrL2 ℝ E E' = 0 ∨ TotalSpace.mk p.proj.2 (p.snd ∘L inrL2 ℝ E E') ∈ Γ₂) :=
   Iff.rfl
 
-/-- `tensorCone Γ₁ Γ₂` is monotone in `Γ₁` and in `Γ₂`. -/
+/-- {lean}`tensorCone Γ₁ Γ₂` is monotone in {lean}`Γ₁` and in {lean}`Γ₂`. -/
 theorem tensorCone_mono {Γ₁' : Set (CotangentBundle I M)} {Γ₂' : Set (CotangentBundle J N)}
     (h₁ : Γ₁ ⊆ Γ₁') (h₂ : Γ₂ ⊆ Γ₂') : tensorCone Γ₁ Γ₂ ⊆ tensorCone Γ₁' Γ₂' :=
   fun _ ⟨h0, hξ, hη⟩ ↦ ⟨h0, hξ.imp_right (@h₁ _), hη.imp_right (@h₂ _)⟩
 
-/-- The covectors of `tensorCone Γ₁ Γ₂` are nonzero. -/
+/-- The covectors of {lean}`tensorCone Γ₁ Γ₂` are nonzero. -/
 theorem ne_zero_of_mem_tensorCone {p : CotangentBundle (I.prodWithLp J) (M × N)}
     (hp : p ∈ tensorCone Γ₁ Γ₂) : p.snd ≠ 0 :=
   hp.1
 
-/-- `tensorCone Γ₁ Γ₂` is a cone when `Γ₁` and `Γ₂` are. -/
+/-- {lean}`tensorCone Γ₁ Γ₂` is a cone when {lean}`Γ₁` and {lean}`Γ₂` are. -/
 theorem smul_mem_tensorCone
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → TotalSpace.mk p.proj (t • p.snd) ∈ Γ₁)
     (hcone₂ : ∀ p ∈ Γ₂, ∀ t : ℝ, 0 < t → TotalSpace.mk p.proj (t • p.snd) ∈ Γ₂)
@@ -144,12 +162,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {Γ₁ Γ₂ : Set (CotangentBundle I M)}
 
-/-- **The tensor cone meets the normal set of the diagonal only at opposite covectors.** Let
-`Γ₁` and `Γ₂` be sets of covectors of `M` with no opposite covectors: if `(x, ξ) ∈ Γ₁` then
-`(x, -ξ) ∉ Γ₂`. Then no covector `ζ` of the tensor cone `Γ₁ ⊠ Γ₂` at a point `(x, x)` of the
-diagonal satisfies `ζ ∘ D Δ(x) = 0`. Indeed `ζ ∘ D Δ(x)` is the sum `ζ ∘ ι₁ + ζ ∘ ι₂` of the
-restrictions of `ζ` to the two factors, so it vanishes only if `ζ ∘ ι₂ = -(ζ ∘ ι₁)`, and then both
-restrictions are nonzero since `ζ` is. -/
+/-- *The tensor cone meets the normal set of the diagonal only at opposite covectors.* Let
+{lean}`Γ₁` and {lean}`Γ₂` be sets of covectors of {lean}`M` with no opposite covectors: if
+$`(x, \xi) \in \Gamma_1` then $`(x, -\xi) \notin \Gamma_2`. Then no covector $`\zeta` of the tensor
+cone $`\Gamma_1 \boxtimes \Gamma_2` at a point $`(x, x)` of the diagonal satisfies
+$`\zeta \circ D \Delta(x) = 0`. Indeed $`\zeta \circ D \Delta(x)` is the sum
+$`\zeta \circ \iota_1 + \zeta \circ \iota_2` of the restrictions of $`\zeta` to the two factors, so
+it vanishes only if $`\zeta \circ \iota_2 = -(\zeta \circ \iota_1)`, and then both restrictions are
+nonzero since $`\zeta` is. -/
 theorem comp_mfderiv_diagonalWithLp_ne_zero_of_mem_tensorCone
     (h : ∀ x (ξ : TangentSpace I x →L[ℝ] ℝ), TotalSpace.mk x ξ ∈ Γ₁ →
       TotalSpace.mk x (-ξ) ∉ Γ₂) :
@@ -191,9 +211,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 section Chart
 
-/-- **Covectors read in a preferred chart of a product.** In the preferred chart of `M × N` at
-`α`, a covector `ζ` at `q` is read as the pair of the readings, in the preferred charts at `α.1`
-and `α.2`, of its restrictions `ζ ∘ ι₁` to `T_{q.1} M` and `ζ ∘ ι₂` to `T_{q.2} N`. -/
+/-- *Covectors read in a preferred chart of a product.* In the preferred chart of $`M \times N` at
+{lean}`α`, a covector {lean}`ζ` at {lean}`q` is read as the pair of the readings, in the preferred
+charts at {lean}`α.1` and {lean}`α.2`, of its restrictions $`\zeta \circ \iota_1` to $`T_{q_1} M`
+and $`\zeta \circ \iota_2` to $`T_{q_2} N`. -/
 theorem readCovector_prodWithLp {α q : M × N}
     (hq : q ∈ (scalarDensityChart (I.prodWithLp J) α).source)
     (ζ : TangentSpace (I.prodWithLp J) q →L[ℝ] ℝ) :
@@ -220,9 +241,9 @@ theorem readCovector_prodWithLp {α q : M × N}
   -- `rw` does not perform.
   rfl
 
-/-- **The tensor cone in charts.** The reading of `Γ₁ ⊠ Γ₂` in the preferred chart of `M × N` at
-`α` is the part over the chart target of the Euclidean tensor cone of the readings of `Γ₁` at
-`α.1` and of `Γ₂` at `α.2`. -/
+/-- *The tensor cone in charts.* The reading of $`\Gamma_1 \boxtimes \Gamma_2` in the preferred
+chart of $`M \times N` at {lean}`α` is the part over the chart target of the Euclidean tensor cone
+of the readings of {lean}`Γ₁` at {lean}`α.1` and of {lean}`Γ₂` at {lean}`α.2`. -/
 @[simp]
 theorem chartCone_tensorCone (α : M × N) :
     chartCone (I.prodWithLp J) (tensorCone Γ₁ Γ₂) α =
@@ -256,9 +277,9 @@ theorem chartCone_tensorCone (α : M × N) :
       rfl⟩
     rwa [readCovector_prodWithLp hq]
 
-/-- **The tensor cone is closed.** If `Γ₁` and `Γ₂` are closed in the complements of the zero
-sections of `M` and `N`, then `tensorCone Γ₁ Γ₂` is closed in the complement of the zero section
-of `M × N`. -/
+/-- *The tensor cone is closed.* If {lean}`Γ₁` and {lean}`Γ₂` are closed in the complements of the
+zero sections of {lean}`M` and {lean}`N`, then {lean}`tensorCone Γ₁ Γ₂` is closed in the complement
+of the zero section of $`M \times N`. -/
 theorem isOpen_diff_tensorCone
     (hΓ₁ : IsOpen (zeroSectionCompl (E →L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) \ Γ₁))
     (hΓ₂ : IsOpen (zeroSectionCompl (E' →L[ℝ] ℝ) (fun y : N ↦ TangentSpace J y →L[ℝ] ℝ) \ Γ₂)) :
@@ -284,9 +305,10 @@ end Chart
 variable [T2Space M] [T2Space N] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E']
   [BorelSpace E']
 
-/-- **The wave front set of a tensor product in a fixed cone** (Hörmander I, Theorem 8.2.9). If
-`WF(S) ⊆ Γ₁` and `WF(T) ⊆ Γ₂`, then the wave front set of the tensor product `S ⊗ T` of scalar
-distributions lies in the cone `tensorCone Γ₁ Γ₂`, which does not depend on `S` and `T`. -/
+/-- *The wave front set of a tensor product in a fixed cone* (Hörmander I, Theorem 8.2.9). If
+$`\operatorname{WF}(S) \subseteq \Gamma_1` and $`\operatorname{WF}(T) \subseteq \Gamma_2`, then the
+wave front set of the tensor product $`S \otimes T` of scalar distributions lies in the cone
+{lean}`tensorCone Γ₁ Γ₂`, which does not depend on {lean}`S` and {lean}`T`. -/
 theorem waveFrontSet_tensorProduct_subset_tensorCone {S : BundleDistribution I M ℝ (Trivial M ℝ)}
     {T : BundleDistribution J N ℝ (Trivial N ℝ)} (hS : BundleTest.waveFrontSet I S ⊆ Γ₁)
     (hT : BundleTest.waveFrontSet J T ⊆ Γ₂) :

@@ -15,15 +15,17 @@ set_option doc.verso true
 # Bundle tests under a linear change of model
 
 Let $`I` be a model with corners on a normed space $`E` over a nontrivially normed field
-$`\mathbb{k}` and `e : E ≃L[𝕜] E'` a continuous linear equivalence. The model
-`I.transContinuousLinearEquiv e` reads the same charts of a manifold $`M` in $`E'` instead of $`E`,
-so the identity of $`M` is a diffeomorphism between the two models
-({name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv`). This is how a product $`M \times N` of
-manifolds modelled on inner product spaces is given a model on the Euclidean product
-{forward_lean}`WithLp 2 (E × E')` (`ModelWithCorners.prodWithLp`), whose cotangent vectors are read
-through an inner product.
+$`\mathbb{k}` and $`e` from $`E` to $`E'` a continuous linear equivalence. The model
+{name}`ModelWithCorners.transContinuousLinearEquiv` of $`I` and $`e` reads the same charts of a
+manifold $`M` in $`E'` instead of $`E`, so the identity of $`M` is a diffeomorphism between the two
+models ({name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv`). This is how a product
+$`M \times N` of manifolds modelled on inner product spaces is given a model on the Euclidean
+product {forward_lean}`WithLp 2 (E × E')`
+({name (scope := "TauCeti.Geometry.Manifold.ModelWithCorners.ProdWithLp")}`ModelWithCorners.prodWithLp`),
+whose cotangent vectors are read through an inner product.
 
-A $`C^n` vector bundle for $`I` is a $`C^n` vector bundle for `I.transContinuousLinearEquiv e`
+A $`C^n` vector bundle for $`I` is a $`C^n` vector bundle for
+{name}`ModelWithCorners.transContinuousLinearEquiv` of $`I` and $`e`
 ({name}`ContMDiffVectorBundle.transContinuousLinearEquiv`, in
 {module}`TauCeti.Geometry.Manifold.VectorBundle.ModelChange`). This file transports sections and
 tests along this change of model:

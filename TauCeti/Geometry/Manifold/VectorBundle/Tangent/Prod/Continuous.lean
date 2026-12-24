@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous vector fields on a product manifold
 
-A tangent vector of `M × N` at `p` is a pair of tangent vectors of the factors at `p.1` and `p.2`
-(`TauCeti.Manifold.tangentSpaceProdEquiv`). This file shows that this identification preserves
+A tangent vector of $`M \times N` at $`p` is a pair of tangent vectors of the factors at
+{name}`Prod.fst` of $`p` and {name}`Prod.snd` of $`p`
+({name}`TauCeti.Manifold.tangentSpaceProdEquiv`). This file shows that this identification preserves
 continuity on total spaces: vector fields along the two factors assemble to a continuous vector
-field along `M × N`.
+field along $`M \times N`.
 
 ## Main results
 
-* `TauCeti.Manifold.continuous_mk_tangentSpaceProdEquiv_symm`: a pair of continuous vector fields
-  along the two factors gives a continuous vector field along `M × N`.
+* {forward}`TauCeti.Manifold.continuous_mk_tangentSpaceProdEquiv_symm`: a pair of continuous vector
+  fields along the two factors gives a continuous vector field along $`M \times N`.
 -/
 
 public section
@@ -37,9 +41,10 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
 
-/-- **Vector fields along the two factors give a vector field along the product.** If
-`z ↦ (x z, a z)` and `z ↦ (y z, b z)` are continuous maps into the tangent bundles of `M` and `N`,
-then `z ↦ ((x z, y z), (a z, b z))` is continuous into the tangent bundle of `M × N`. -/
+/-- *Vector fields along the two factors give a vector field along the product.* If
+$`z \mapsto (x z, a z)` and $`z \mapsto (y z, b z)` are continuous maps into the tangent bundles of
+{lean}`M` and {lean}`N`, then $`z \mapsto ((x z, y z), (a z, b z))` is continuous into the tangent
+bundle of $`M \times N`. -/
 theorem continuous_mk_tangentSpaceProdEquiv_symm
     {Z : Type*} [TopologicalSpace Z] {f : Z → M × N} {a : ∀ z, TangentSpace I (f z).1}
     {b : ∀ z, TangentSpace J (f z).2}

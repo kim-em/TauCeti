@@ -11,52 +11,55 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import TauCeti.Analysis.Calculus.FDeriv.Rescale
 public import TauCeti.Geometry.Manifold.VectorBundle.Submersion
 public import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling a map of a vector bundle to its linearization along the zero section
 
-Let `V → B` be a real vector bundle over a manifold with boundaryless model, and let `T` be a map
-of its total space which fixes the zero section and is `C¹` at each of its points. Its **vertical
-linearization** at `b` (`TauCeti.verticalLinearization T b`) is the derivative at `0` of the
-restriction of `T` to the fibre `V b`, read in the trivialization at `b`, as an endomorphism of
-`V b`. It is the limit of the fibre rescalings `t⁻¹ • T (t • v)` as `t → 0`, as soon as `T`
-fixes `0_b` and is differentiable there (`TauCeti.tendsto_verticalRescale`), so it does not
-depend on the trivialization: the map `(t, v) ↦ t⁻¹ • T (t • v)`, extended at `t = 0` by the
-vertical linearization (`TauCeti.verticalRescale`), deforms `T` (at `t = 1`) into a map which
-is linear on each fibre (at `t = 0`). Near the zero section this deformation is jointly
-continuous in `t ∈ [0, 1]` and `v`, and it stays in any prescribed neighbourhood of the zero
-section (`TauCeti.exists_isOpen_continuousOn_verticalRescale`).
+Let $`V \to B` be a real vector bundle over a manifold with boundaryless model, and let $`T` be a
+map of its total space which fixes the zero section and is $`C^1` at each of its points. Its
+*vertical linearization* at $`b` (`TauCeti.verticalLinearization T b`) is the derivative at $`0` of
+the restriction of $`T` to the fibre `V b`, read in the trivialization at $`b`, as an endomorphism
+of `V b`. It is the limit of the fibre rescalings $`t^{-1} \cdot T (t \cdot v)` as $`t \to 0`, as
+soon as $`T` fixes $`0_b` and is differentiable there ({forward}`TauCeti.tendsto_verticalRescale`),
+so it does not depend on the trivialization: the map $`(t, v) \mapsto t^{-1} \cdot T (t \cdot v)`,
+extended at $`t = 0` by the vertical linearization ({forward}`TauCeti.verticalRescale`), deforms
+$`T` (at $`t = 1`) into a map which is linear on each fibre (at $`t = 0`). Near the zero section
+this deformation is jointly continuous in $`t \in [0, 1]` and $`v`, and it stays in any prescribed
+neighbourhood of the zero section ({forward}`TauCeti.exists_isOpen_continuousOn_verticalRescale`).
 
-When `T` is the transition between two local coordinate systems near the zero section, such as
+When $`T` is the transition between two local coordinate systems near the zero section, such as
 two Morse–Bott normal forms of the same critical submanifold, this is the rescaling step of
 Milnor's comparison of the cells attached by two Morse charts, carried out over the whole zero
-section at once. In the trivialization at a point, `T` is a family of maps of the model fibre
+section at once. In the trivialization at a point, $`T` is a family of maps of the model fibre
 parametrized by the base, and its rescalings are the family rescalings
-`TauCeti.derivativeRescale` of `TauCeti.continuousOn_derivativeRescale_family`.
+{name}`TauCeti.derivativeRescale` of {name}`TauCeti.continuousOn_derivativeRescale_family`.
 
 ## Main definitions
 
-* `TauCeti.verticalLinearization T b`: the derivative of `T` along the fibre over `b` at `0_b`.
-* `TauCeti.verticalRescale T t v`: the rescaling `t⁻¹ • T (t • v)`, and the vertical linearization
-  of `T` at `t = 0`.
+* `TauCeti.verticalLinearization T b`: the derivative of $`T` along the fibre over $`b` at $`0_b`.
+* `TauCeti.verticalRescale T t v`: the rescaling $`t^{-1} \cdot T (t \cdot v)`, and the vertical
+  linearization of $`T` at $`t = 0`.
 
 ## Main results
 
-* `TauCeti.tendsto_verticalRescale`: the rescalings tend to the vertical linearization.
-* `TauCeti.exists_isOpen_continuousOn_verticalRescale`: on a neighbourhood of the zero section
-  which is star-shaped in each fibre, the rescalings are jointly continuous in `t ∈ [0, 1]` and
-  the vector, and they stay in a prescribed neighbourhood of the zero section.
-* `TauCeti.verticalLinearization_eq_of_mem_baseSet`: the vertical linearization is the fibre
-  derivative read in any linear trivialization.
-* `TauCeti.continuous_verticalLinearization`: the vertical linearization is a continuous bundle
-  endomorphism.
-* `TauCeti.continuous_verticalLinearization_symm_comp`: in particular so is the vertical
-  linearization of the transition `Θ₀⁻¹ ∘ Θ₁` between two partial diffeomorphisms which agree on
-  the zero section.
+* {forward}`TauCeti.tendsto_verticalRescale`: the rescalings tend to the vertical linearization.
+* {forward}`TauCeti.exists_isOpen_continuousOn_verticalRescale`: on a neighbourhood of the zero
+  section which is star-shaped in each fibre, the rescalings are jointly continuous in
+  $`t \in [0, 1]` and the vector, and they stay in a prescribed neighbourhood of the zero section.
+* {forward}`TauCeti.verticalLinearization_eq_of_mem_baseSet`: the vertical linearization is the
+  fibre derivative read in any linear trivialization.
+* {forward}`TauCeti.continuous_verticalLinearization`: the vertical linearization is a continuous
+  bundle endomorphism.
+* {forward}`TauCeti.continuous_verticalLinearization_symm_comp`: in particular so is the vertical
+  linearization of the transition $`\Theta_0^{-1} \circ \Theta_1` between two partial
+  diffeomorphisms which agree on the zero section.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
 -/
 
@@ -75,20 +78,22 @@ variable {EB HB B F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topol
   [∀ b, Module ℝ (V b)] [∀ b, TopologicalSpace (V b)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- The **vertical linearization** of a map `T` of the total space of a vector bundle at the point
-`0_b` of the zero section: the derivative at `0` of the restriction of `T` to the fibre over `b`,
-read in the trivialization at `b`, as an endomorphism of the fibre `V b`. When `T` fixes the zero
-vector `0_b` and is differentiable there, it is the limit of the rescalings `t⁻¹ • T (t • v)` as
-`t → 0` (`TauCeti.tendsto_verticalRescale`). -/
+/-- The *vertical linearization* of a map {lean}`T` of the total space of a vector bundle at the
+point $`0_b` of the zero section: the derivative at $`0` of the restriction of {lean}`T` to the
+fibre over {lean}`b`, read in the trivialization at {lean}`b`, as an endomorphism of the fibre
+{lean}`V b`. When {lean}`T` fixes the zero vector $`0_b` and is differentiable there, it is the
+limit of the rescalings $`t^{-1} \cdot T (t \cdot v)` as $`t \to 0`
+({forward}`TauCeti.tendsto_verticalRescale`). -/
 def verticalLinearization (T : TotalSpace F V → TotalSpace F V) (b : B) : V b →L[ℝ] V b :=
   ((trivializationAt F V b).symmL ℝ b).comp
     ((fderiv ℝ (fun y : F ↦ (trivializationAt F V b (T ⟨b, (trivializationAt F V b).symm b y⟩)).2)
       0).comp ((trivializationAt F V b).continuousLinearMapAt ℝ b))
 
-/-- The **vertical rescaling** of a map `T` of the total space of a vector bundle: for `t ≠ 0` the
-vector `t⁻¹ • T (t • v)`, where `t • v` is scaled in the fibre of `v` and `t⁻¹` acts in the fibre of
-`T (t • v)`, and at `t = 0` the vertical linearization of `T` applied to `v`. At `t = 1` it is `T`
-(`TauCeti.verticalRescale_one`). -/
+/-- The *vertical rescaling* of a map {lean}`T` of the total space of a vector bundle: for
+$`t \ne 0` the vector $`t^{-1} \cdot T (t \cdot v)`, where $`t \cdot v` is scaled in the fibre of
+{lean}`v` and $`t^{-1}` acts in the fibre of $`T (t \cdot v)`, and at $`t = 0` the vertical
+linearization of {lean}`T` applied to {lean}`v`. At $`t = 1` it is {lean}`T`
+({forward}`TauCeti.verticalRescale_one`). -/
 def verticalRescale (T : TotalSpace F V → TotalSpace F V) (t : ℝ) (v : TotalSpace F V) :
     TotalSpace F V := by
   classical
@@ -97,25 +102,25 @@ def verticalRescale (T : TotalSpace F V → TotalSpace F V) (t : ℝ) (v : Total
 
 variable {T : TotalSpace F V → TotalSpace F V}
 
-/-- At `t = 0` the vertical rescaling is the vertical linearization. -/
+/-- At $`t = 0` the vertical rescaling is the vertical linearization. -/
 @[simp]
 theorem verticalRescale_zero (T : TotalSpace F V → TotalSpace F V) (v : TotalSpace F V) :
     verticalRescale T 0 v = ⟨v.proj, verticalLinearization T v.proj v.snd⟩ := by
   simp [verticalRescale]
 
-/-- At `t ≠ 0` the vertical rescaling is `t⁻¹ • T (t • v)`. -/
+/-- At $`t \ne 0` the vertical rescaling is $`t^{-1} \cdot T (t \cdot v)`. -/
 theorem verticalRescale_of_ne_zero (T : TotalSpace F V → TotalSpace F V) {t : ℝ} (ht : t ≠ 0)
     (v : TotalSpace F V) :
     verticalRescale T t v = ⟨(T ⟨v.proj, t • v.snd⟩).proj, t⁻¹ • (T ⟨v.proj, t • v.snd⟩).snd⟩ := by
   simp [verticalRescale, ht]
 
-/-- At `t = 1` the vertical rescaling is the map itself. -/
+/-- At $`t = 1` the vertical rescaling is the map itself. -/
 @[simp]
 theorem verticalRescale_one (T : TotalSpace F V → TotalSpace F V) (v : TotalSpace F V) :
     verticalRescale T 1 v = T v := by
   rw [verticalRescale_of_ne_zero T one_ne_zero, one_smul, inv_one, one_smul]
 
-/-- A map fixing the zero vector `0_b` has every vertical rescaling fixing it. -/
+/-- A map fixing the zero vector $`0_b` has every vertical rescaling fixing it. -/
 theorem verticalRescale_zeroSection {b : B} (hT0 : T (zeroSection F V b) = zeroSection F V b)
     (t : ℝ) : verticalRescale T t (zeroSection F V b) = zeroSection F V b := by
   simp only [zeroSection] at hT0 ⊢
@@ -125,9 +130,10 @@ theorem verticalRescale_zeroSection {b : B} (hT0 : T (zeroSection F V b) = zeroS
     dsimp only
     rw [smul_zero, hT0, smul_zero]
 
-/-- For `t ≠ 0`, the vertical rescaling of the vector of coordinate `y` over `x` in a linear
-trivialization `e` has fibre coordinate the rescaling `TauCeti.derivativeRescale` of the fibre
-coordinate of `T` in `e`, as long as `T` fixes `0_x` and `T (t • v)` lies in the source of `e`. -/
+/-- For $`t \ne 0`, the vertical rescaling of the vector of coordinate {lean}`y` over {lean}`x` in a
+linear trivialization {lean}`e` has fibre coordinate the rescaling {name}`TauCeti.derivativeRescale`
+of the fibre coordinate of {lean}`T` in {lean}`e`, as long as {lean}`T` fixes $`0_x` and
+$`T (t \cdot v)` lies in the source of {lean}`e`. -/
 private theorem verticalRescale_mk_symm (e : Trivialization F (π F V)) [e.IsLinear ℝ] {x : B}
     (hxe : x ∈ e.baseSet) (hT0 : T (zeroSection F V x) = zeroSection F V x) (D : F →L[ℝ] F)
     {t : ℝ} (ht : t ≠ 0) {y : F} (hq : T ⟨x, e.symm x (t • y)⟩ ∈ e.source) :
@@ -140,9 +146,10 @@ private theorem verticalRescale_mk_symm (e : Trivialization F (π F V)) [e.IsLin
     ← e.symm_apply_smul hxe t y, hq0, sub_zero, e.symm_apply_smul (e.mem_source.1 hq),
     e.symm_apply_apply_mk (e.mem_source.1 hq)]
 
-/-- The vertical rescalings of the vector of coordinate `y` over `x` in a linear trivialization `e`
-tend to the vector of coordinate `D y`, if `T` fixes `0_x` and is continuous there and the fibre
-coordinate of `T` over `x` has derivative `D` at `0`. -/
+/-- The vertical rescalings of the vector of coordinate {lean}`y` over {lean}`x` in a linear
+trivialization {lean}`e` tend to the vector of coordinate {lean}`D y`, if {lean}`T` fixes $`0_x` and
+is continuous there and the fibre coordinate of {lean}`T` over {lean}`x` has derivative {lean}`D` at
+$`0`. -/
 private theorem tendsto_verticalRescale_mk_symm (e : Trivialization F (π F V)) [e.IsLinear ℝ]
     {x : B} (hxe : x ∈ e.baseSet) (hT : ContinuousAt T (zeroSection F V x))
     (hT0 : T (zeroSection F V x) = zeroSection F V x) {D : F →L[ℝ] F}
@@ -172,8 +179,8 @@ private theorem tendsto_verticalRescale_mk_symm (e : Trivialization F (π F V)) 
     with t ht hq
   exact (verticalRescale_mk_symm e hxe hT0 D ht hq).symm
 
-/-- A map `T` of the total space which fixes `0_b` and is differentiable there has a fibre
-coordinate over `b`, in the trivialization at `b`, which is differentiable at `0`. -/
+/-- A map {lean}`T` of the total space which fixes $`0_b` and is differentiable there has a fibre
+coordinate over {lean}`b`, in the trivialization at {lean}`b`, which is differentiable at $`0`. -/
 private theorem differentiableAt_snd_trivializationAt {b : B}
     (hT : MDifferentiableAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) T (zeroSection F V b))
     (hT0 : T (zeroSection F V b) = zeroSection F V b) :
@@ -192,10 +199,11 @@ private theorem differentiableAt_snd_trivializationAt {b : B}
   rw [comp_apply, e.mk_symm_zero ℝ hb, hT0, zeroSection_proj] at h
   exact h.differentiableAt
 
-/-- **The vertical rescalings tend to the vertical linearization.** Let `T` be a map of the total
-space of a vector bundle, and let `v` be a vector over `b` such that `T` fixes the zero vector `0_b`
-and is differentiable there. Then the rescalings `t⁻¹ • T (t • v)` tend to the vertical
-linearization `⟨b, verticalLinearization T b v.snd⟩` as `t → 0`. -/
+/-- *The vertical rescalings tend to the vertical linearization.* Let {lean}`T` be a map of the
+total space of a vector bundle, and let {lean}`v` be a vector over $`b` such that {lean}`T` fixes
+the zero vector $`0_b` and is differentiable there. Then the rescalings
+$`t^{-1} \cdot T (t \cdot v)` tend to the vertical linearization
+`⟨b, verticalLinearization T b v.snd⟩` as $`t \to 0`. -/
 theorem tendsto_verticalRescale (v : TotalSpace F V)
     (hT : MDifferentiableAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) T (zeroSection F V v.proj))
     (hT0 : T (zeroSection F V v.proj) = zeroSection F V v.proj) :
@@ -209,11 +217,11 @@ theorem tendsto_verticalRescale (v : TotalSpace F V)
     ContinuousLinearMap.comp_apply, e.symmL_apply hb, e.continuousLinearMapAt_apply_of_mem ℝ hb]
   exact h
 
-/-- **The vertical linearization in any linear trivialization.** Let `T` be a map of the total
-space of a vector bundle which fixes the zero vector `0_x` and is differentiable there, and let `e`
-be a linear trivialization over `x`. If the fibre coordinate of `T` over `x`, read in `e`, has
-derivative `D` at `0`, then the vertical linearization of `T` at `x` is `D` read in `e`: the two are
-limits of the same rescalings. -/
+/-- *The vertical linearization in any linear trivialization.* Let {lean}`T` be a map of the total
+space of a vector bundle which fixes the zero vector $`0_x` and is differentiable there, and let
+{lean}`e` be a linear trivialization over {lean}`x`. If the fibre coordinate of {lean}`T` over
+{lean}`x`, read in {lean}`e`, has derivative {lean}`D` at $`0`, then the vertical linearization of
+{lean}`T` at {lean}`x` is {lean}`D` read in {lean}`e`: the two are limits of the same rescalings. -/
 theorem verticalLinearization_eq_of_mem_baseSet
     (e : Trivialization F (π F V)) [e.IsLinear ℝ] {x : B} (hx : x ∈ e.baseSet)
     (hT : MDifferentiableAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) T (zeroSection F V x))
@@ -240,12 +248,12 @@ section Chart
 variable [IB.Boundaryless]
 
 variable (T) in
-/-- The data read off a map `T` of the total space in the trivialization `e` at `b₀`, on a
-neighbourhood `N × ball 0 r` of `(b₀, 0)`: there `T` is continuous, stays in the source of `e`,
-and its fibre coordinate is differentiable in the fibre variable `y`, with derivative `D x y`
-jointly continuous in `(x, y)`. -/
+/-- The data read off a map {lean}`T` of the total space in the trivialization $`e` at {lean}`b₀`,
+on a neighbourhood {forward_lean}`N × ball 0 r` of $`(b_0, 0)`: there {lean}`T` is continuous, stays
+in the source of $`e`, and its fibre coordinate is differentiable in the fibre variable $`y`, with
+derivative `D x y` jointly continuous in $`(x, y)`. -/
 private structure LocalChart (b₀ : B) where
-  /-- The neighbourhood of `b₀` in the base. -/
+  /-- The neighbourhood of {lean}`b₀` in the base. -/
   N : Set B
   /-- The radius in the model fibre. -/
   r : ℝ
@@ -265,16 +273,17 @@ private structure LocalChart (b₀ : B) where
 
 omit [NormedSpace ℝ F] [∀ b, Module ℝ (V b)] [∀ b, TopologicalSpace (V b)] [FiberBundle F V]
   [VectorBundle ℝ F V] [IB.Boundaryless] in
-/-- A vector read in a trivialization over the base point of `q` only depends on that base point. -/
+/-- A vector read in a trivialization over the base point of {lean}`q` only depends on that base
+point. -/
 private theorem mk_symm_proj_of_eq (e : Trivialization F (π F V)) {q : TotalSpace F V} {x : B}
     (h : q.proj = x) (w : F) :
     (⟨q.proj, e.symm q.proj w⟩ : TotalSpace F V) = ⟨x, e.symm x w⟩ := by
   subst h
   rfl
 
-/-- A map `T` of the total space which fixes `0_{b₀}` and is `C¹` there is `C¹` on a ball about
-`(φ b₀, 0)` when read in the chart of the total space at `0_{b₀}`, where `φ` is the extended chart
-of the base at `b₀`. -/
+/-- A map {lean}`T` of the total space which fixes $`0_{b_0}` and is $`C^1` there is $`C^1` on a
+ball about $`(\varphi b_0, 0)` when read in the chart of the total space at $`0_{b_0}`, where
+$`\varphi` is the extended chart of the base at {lean}`b₀`. -/
 private theorem exists_contDiffOn_ball {b₀ : B}
     (hT : ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b₀))
     (hT0 : T (zeroSection F V b₀) = zeroSection F V b₀) :
@@ -289,10 +298,11 @@ private theorem exists_contDiffOn_ball {b₀ : B}
   exact ⟨ρ, hρ, hψu.mono hρu⟩
 
 omit [IB.Boundaryless] in
-/-- A map `T` of the total space which fixes `0_{b₀}` and is continuous there maps the vectors of
-coordinates `(x, y)` near `(b₀, 0)` in the trivialization `e` at `b₀` into the chart of the total
-space at `0_{b₀}`, and then `(φ x, y)` lies in the ball of radius `ρ` about `(φ b₀, 0)`, where `φ`
-is the extended chart of the base at `b₀`. -/
+/-- A map {lean}`T` of the total space which fixes $`0_{b_0}` and is continuous there maps the
+vectors of coordinates $`(x, y)` near $`(b_0, 0)` in the trivialization $`e` at {lean}`b₀` into the
+chart of the total space at $`0_{b_0}`, and then $`(\varphi x, y)` lies in the ball of radius
+{lean}`ρ` about $`(\varphi b_0, 0)`, where $`\varphi` is the extended chart of the base at
+{lean}`b₀`. -/
 private theorem exists_nhds_mem_extChartAt_source {b₀ : B}
     (hT : ContinuousAt T (zeroSection F V b₀)) (hT0 : T (zeroSection F V b₀) = zeroSection F V b₀)
     {ρ : ℝ} (hρ : 0 < ρ) :
@@ -322,9 +332,9 @@ private theorem exists_nhds_mem_extChartAt_source {b₀ : B}
   rw [← ball_prod_same]
   exact ⟨ball_subset_ball (half_le_self hρ.le) hφx, ball_subset_ball (half_le_self hρ.le) hy'⟩
 
-/-- A map `T` of the total space which fixes `0_{b₀}` and is `C¹` there has a local chart at `b₀`:
-its expression `ψ` in the chart of the total space at `0_{b₀}` is `C¹` on a ball, and its fibre
-coordinate is read off `ψ`. -/
+/-- A map {lean}`T` of the total space which fixes $`0_{b_0}` and is $`C^1` there has a local chart
+at {lean}`b₀`: its expression $`\psi` in the chart of the total space at $`0_{b_0}` is $`C^1` on a
+ball, and its fibre coordinate is read off $`\psi`. -/
 private theorem nonempty_localChart {b₀ : B}
     (hT : ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b₀))
     (hT0 : T (zeroSection F V b₀) = zeroSection F V b₀) : Nonempty (LocalChart T b₀) := by
@@ -375,15 +385,15 @@ private theorem nonempty_localChart {b₀ : B}
 
 namespace LocalChart
 
-/-- The vertical rescaling read in the trivialization at `b₀`: the base point of
-`T ⟨x, e.symm x (t • y)⟩`, with the coordinate rescaled by `TauCeti.derivativeRescale`. -/
+/-- The vertical rescaling read in the trivialization at {lean}`b₀`: the base point of
+`T ⟨x, e.symm x (t • y)⟩`, with the coordinate rescaled by {name}`TauCeti.derivativeRescale`. -/
 private def formula {b₀ : B} (c : LocalChart T b₀) (t : ℝ) (z : B × F) : TotalSpace F V :=
   ⟨(T ⟨z.1, (trivializationAt F V b₀).symm z.1 (t • z.2)⟩).proj,
     (trivializationAt F V b₀).symm (T ⟨z.1, (trivializationAt F V b₀).symm z.1 (t • z.2)⟩).proj
       (derivativeRescale (fun y ↦ (trivializationAt F V b₀
         (T ⟨z.1, (trivializationAt F V b₀).symm z.1 y⟩)).2) (c.D z.1 0) t z.2)⟩
 
-/-- At `t = 0` the formula is the derivative `D x 0` read back in the trivialization. -/
+/-- At $`t = 0` the formula is the derivative `D x 0` read back in the trivialization. -/
 private theorem formula_zero {b₀ : B} (c : LocalChart T b₀) {x : B}
     (hT0 : T (zeroSection F V x) = zeroSection F V x)
     (hx : x ∈ c.N) (y : F) :
@@ -395,8 +405,8 @@ private theorem formula_zero {b₀ : B} (c : LocalChart T b₀) {x : B}
   exact mk_symm_proj_of_eq _ h0 _
 
 omit [IB.Boundaryless] in
-/-- Over every point of `N`, the derivative `D x 0` read in the trivialization at `b₀` is the
-vertical linearization. -/
+/-- Over every point of {name}`N`, the derivative `D x 0` read in the trivialization at {lean}`b₀`
+is the vertical linearization. -/
 private theorem verticalLinearization_eq {b₀ : B} (c : LocalChart T b₀)
     (hT : ∀ b, ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b))
     (hT0 : ∀ b, T (zeroSection F V b) = zeroSection F V b) {x : B} (hx : x ∈ c.N) :
@@ -406,7 +416,8 @@ private theorem verticalLinearization_eq {b₀ : B} (c : LocalChart T b₀)
     ((hT x).mdifferentiableAt one_ne_zero) (hT0 x) (c.hasFDerivAt x hx 0 (mem_ball_self c.pos))
 
 omit [∀ b, Module ℝ (V b)] [VectorBundle ℝ F V] in
-/-- The formula is jointly continuous in `t ∈ [0, 1]` and `(x, y) ∈ N × ball 0 r`. -/
+/-- The formula is jointly continuous in $`t \in [0, 1]` and
+$`(x, y) \in N \times \operatorname{ball}(0, r)`. -/
 private theorem continuousOn_formula {b₀ : B} (c : LocalChart T b₀) :
     ContinuousOn (fun q : ℝ × B × F ↦ c.formula q.1 q.2) (Icc 0 1 ×ˢ (c.N ×ˢ ball 0 c.r)) := by
   set e := trivializationAt F V b₀
@@ -435,8 +446,9 @@ private theorem continuousOn_formula {b₀ : B} (c : LocalChart T b₀) :
     ⟨e.mem_source.1 (c.mem_source _ (hball hq).1 _ (hball hq).2), mem_univ _⟩
 
 omit [IB.Boundaryless] in
-/-- On the vectors whose coordinates in the trivialization at `b₀` lie in `N × ball 0 r`, the
-vertical rescaling is jointly continuous in `t ∈ [0, 1]` and the vector. -/
+/-- On the vectors whose coordinates in the trivialization at {lean}`b₀` lie in
+$`N \times \operatorname{ball}(0, r)`, the vertical rescaling is jointly continuous in
+$`t \in [0, 1]` and the vector. -/
 private theorem continuousOn_verticalRescale {b₀ : B} (c : LocalChart T b₀)
     (hT : ∀ b, ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b))
     (hT0 : ∀ b, T (zeroSection F V b) = zeroSection F V b) :
@@ -471,8 +483,9 @@ private theorem continuousOn_verticalRescale {b₀ : B} (c : LocalChart T b₀)
 end LocalChart
 
 omit [IB.Boundaryless] in
-/-- By the tube lemma, a neighbourhood `Y` of `0_{b₀}` whose vectors in the local chart at `b₀` have
-all their rescalings for `t ∈ [0, 1]` in a given open neighbourhood `O` of `0_{b₀}`. -/
+/-- By the tube lemma, a neighbourhood $`Y` of $`0_{b_0}` whose vectors in the local chart at
+{lean}`b₀` have all their rescalings for $`t \in [0, 1]` in a given open neighbourhood {lean}`O` of
+$`0_{b_0}`. -/
 private theorem exists_nhds_mapsTo {b₀ : B} (c : LocalChart T b₀)
     (hT : ∀ b, ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b))
     (hT0 : ∀ b, T (zeroSection F V b) = zeroSection F V b) {O : Set (TotalSpace F V)}
@@ -505,9 +518,9 @@ private theorem exists_nhds_mapsTo {b₀ : B} (c : LocalChart T b₀)
   rw [← hnO] at hq
   exact hq.1
 
-/-- Near each point `0_{b₀}` of the zero section, a neighbourhood of `0_{b₀}`, star-shaped in each
-fibre and contained in `O`, on which the vertical rescalings are jointly continuous for
-`t ∈ [0, 1]` and stay in `O`. -/
+/-- Near each point $`0_{b_0}` of the zero section, a neighbourhood of $`0_{b_0}`, star-shaped in
+each fibre and contained in {lean}`O`, on which the vertical rescalings are jointly continuous for
+$`t \in [0, 1]` and stay in {lean}`O`. -/
 private theorem exists_nhds_continuousOn_verticalRescale
     (hT : ∀ b, ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b))
     (hT0 : ∀ b, T (zeroSection F V b) = zeroSection F V b) {O : Set (TotalSpace F V)}
@@ -547,13 +560,13 @@ private theorem exists_nhds_continuousOn_verticalRescale
     rw [mem_preimage, mem_prod, e.coe_fst' (x := ⟨v.proj, t • v.snd⟩) hve, e.snd_apply_mk_smul hve]
     exact ⟨hv2.1, (convex_ball 0 _).smul_mem_of_zero_mem (mem_ball_self (lt_min hr c.pos)) hv2.2 ht⟩
 
-/-- **The vertical rescalings are continuous near the zero section.** Let `T` be a map of the
-total space of a vector bundle over a manifold with boundaryless model which fixes the
-zero section and is `C¹` at each of its points, and let `O` be an open neighbourhood of the zero
-section. Then there is an open neighbourhood `W ⊆ O` of the zero section, star-shaped in each fibre,
-on which the vertical rescalings `(t, v) ↦ t⁻¹ • T (t • v)`, extended at `t = 0` by the vertical
-linearization, are jointly continuous for `t ∈ [0, 1]` and take values in `O`. So `T` and its
-vertical linearization are homotopic through maps `W → O`. -/
+/-- *The vertical rescalings are continuous near the zero section.* Let {lean}`T` be a map of the
+total space of a vector bundle over a manifold with boundaryless model which fixes the zero section
+and is $`C^1` at each of its points, and let {lean}`O` be an open neighbourhood of the zero section.
+Then there is an open neighbourhood $`W \subseteq O` of the zero section, star-shaped in each fibre,
+on which the vertical rescalings $`(t, v) \mapsto t^{-1} \cdot T (t \cdot v)`, extended at $`t = 0`
+by the vertical linearization, are jointly continuous for $`t \in [0, 1]` and take values in
+{lean}`O`. So {lean}`T` and its vertical linearization are homotopic through maps $`W \to O`. -/
 theorem exists_isOpen_continuousOn_verticalRescale
     (hT : ∀ b, ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b))
     (hT0 : ∀ b, T (zeroSection F V b) = zeroSection F V b) {O : Set (TotalSpace F V)}
@@ -576,9 +589,9 @@ theorem exists_isOpen_continuousOn_verticalRescale
     obtain ⟨b, hb⟩ := mem_iUnion.1 hv
     exact hWm b ⟨ht, hb⟩
 
-/-- **The vertical linearization is a continuous bundle endomorphism.** Let `T` be a map of the
+/-- *The vertical linearization is a continuous bundle endomorphism.* Let {lean}`T` be a map of the
 total space of a vector bundle over a manifold with boundaryless model,
-which fixes the zero section and is `C¹` at each of its points. Then
+which fixes the zero section and is $`C^1` at each of its points. Then
 `v ↦ verticalLinearization T v.proj v.snd` is continuous on the whole total space. -/
 theorem continuous_verticalLinearization
     (hT : ∀ b, ContMDiffAt (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) 1 T (zeroSection F V b))
@@ -614,11 +627,11 @@ theorem continuous_verticalLinearization
     ContinuousLinearMap.comp_apply, e.symmL_apply (c.subset_baseSet hwN),
     e.continuousLinearMapAt_apply_of_mem ℝ (c.subset_baseSet hwN)]
 
-/-- **The vertical linearization of a transition is a continuous bundle endomorphism.** Let `Θ₀`
-and `Θ₁` be `C^k` partial diffeomorphisms (`k ≥ 1`) from the total space of a vector bundle over a
-manifold with boundaryless model to a manifold `M`, both defined on the zero section and agreeing
-there. Then the vertical linearization of the transition `Θ₀⁻¹ ∘ Θ₁` is continuous on the whole
-total space. -/
+/-- *The vertical linearization of a transition is a continuous bundle endomorphism.* Let {lean}`Θ₀`
+and {lean}`Θ₁` be $`C^k` partial diffeomorphisms ($`k \ge 1`) from the total space of a vector
+bundle over a manifold with boundaryless model to a manifold {lean}`M`, both defined on the zero
+section and agreeing there. Then the vertical linearization of the transition
+$`\Theta_0^{-1} \circ \Theta_1` is continuous on the whole total space. -/
 theorem continuous_verticalLinearization_symm_comp {EM HM M : Type*} [NormedAddCommGroup EM]
     [NormedSpace ℝ EM] [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
     [ChartedSpace HM M] {k : ℕ∞ω} (hk : 1 ≤ k)

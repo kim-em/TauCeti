@@ -14,12 +14,15 @@ import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Kernel
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Trivial.Duality
 
+set_option doc.verso true
+
 /-!
 # Index of the Cauchy–Riemann operator on complex functions
 
-On a closed connected Riemann surface, the kernel of `∂bar` on complex functions has the real
-dimension `2` of the constants, and its cokernel has the real dimension of the antiholomorphic
-`(0,1)`-forms. The analytic genus equals the topological genus, so the real index is `2 - 2g = χ`.
+On a closed connected Riemann surface, the kernel of $`\bar\partial` on complex functions has the
+real dimension $`2` of the constants, and its cokernel has the real dimension of the antiholomorphic
+$`(0,1)`-forms. The analytic genus equals the topological genus, so the real index is
+$`2 - 2g = \chi`.
 -/
 
 public noncomputable section
@@ -39,8 +42,8 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℝ F]
   (A : FiniteBundleAtlas ℂ X F (Trivial X F))
 
-/-- The kernel of the Sobolev realization of `∂bar` on `F`-valued functions on a closed connected
-Riemann surface has real dimension `finrank ℝ F`. -/
+/-- The kernel of the Sobolev realization of $`\bar\partial` on {lean}`F`-valued functions on a
+closed connected Riemann surface has real dimension {lean}`finrank ℝ F`. -/
 theorem finrank_ker_sobolevL_dbarFunction (hp : 1 < p) :
     finrank ℝ (((ofComplexManifold ℂ X).isRealCauchyRiemannOperator_dbarFunction.sobolevL A
       ((ofComplexManifold ℂ X).contMDiffCovariantDerivativeOn_dbarFunction le_rfl) volume p).ker) =
@@ -83,9 +86,9 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(�
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
   (A : FiniteBundleAtlas ℂ X ℂ (Trivial X ℂ))
 
-/-- On a closed connected Riemann surface, the index of the realization of `∂bar` on complex
-functions, from `W^{1,p}` to the `L^p`-space of `(0,1)`-forms for `1 < p < ∞`, equals the Euler
-characteristic. -/
+/-- On a closed connected Riemann surface, the index of the realization of $`\bar\partial` on
+complex functions, from $`W^{1,p}` to the $`L^p`-space of $`(0,1)`-forms for $`1 < p < \infty`,
+equals the Euler characteristic. -/
 theorem index_sobolevL_dbarFunction_eq_eulerChar (hp : 1 < p) (hp_top : p ≠ ⊤) :
     letI := A.compactSpace
     ((ofComplexManifold ℂ X).isRealCauchyRiemannOperator_dbarFunction.sobolevL A

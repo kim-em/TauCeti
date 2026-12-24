@@ -9,29 +9,35 @@ public import TauCeti.Geometry.Manifold.PiecewisePath
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise smooth sections along an interval
 
-A continuous piecewise `C^n` field along a curve has a finite partition on whose closed pieces
-its total-space lift is `C^n`. Different fields need not use the same partition: pairing their
+A continuous piecewise $`C^n` field along a curve has a finite partition on whose closed pieces
+its total-space lift is $`C^n`. Different fields need not use the same partition: pairing their
 lifts supplies a common refinement, so addition preserves this regularity.
 
-`TauCeti.Manifold.piecewiseContMDiffSectionAlong` is the real submodule of fields defined only
-on the closed parameter interval. Membership is witnessed by a piecewise smooth extension;
-neither that extension nor its partition is part of a field's identity. Thus pointwise equality
-on the interval is extensional, and no values outside the interval are retained. Evaluation,
-at one parameter or at a family of nodes (`PiecewiseContMDiffSectionAlong.nodeValues`), and
-restriction are linear, and `PiecewiseContMDiffSectionAlong.endpointZero` is the kernel of
-the two endpoint evaluations. This gives the ambient field space and its fixed-endpoint
-subspace for index forms; other endpoint conditions can be imposed on the same ambient space.
+{forward}`TauCeti.Manifold.piecewiseContMDiffSectionAlong` is the real submodule of fields defined
+only on the closed parameter interval. Membership is witnessed by a piecewise smooth extension;
+neither that extension nor its partition is part of a field's identity. Thus pointwise equality on
+the interval is extensional, and no values outside the interval are retained. Evaluation, at one
+parameter or at a family of nodes
+({forward (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.nodeValues)}`PiecewiseContMDiffSectionAlong.nodeValues`),
+and restriction are linear, and
+{forward (full := TauCeti.Manifold.PiecewiseContMDiffSectionAlong.endpointZero)}`PiecewiseContMDiffSectionAlong.endpointZero`
+is the kernel of the two endpoint evaluations. This gives the ambient field space and its
+fixed-endpoint subspace for index forms; other endpoint conditions can be imposed on the same
+ambient space.
 
 The construction works for arbitrary real vector bundles and piecewise smooth base curves,
 without a metric or connection. In particular it applies to tangent fields along geodesics.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press
   (1963), §13: continuous piecewise smooth fields and endpoint constraints.
 -/
 
@@ -54,7 +60,7 @@ variable
   [FiberBundle F V] [VectorBundle ℝ F V]
   {γ : ℝ → M} {n : ℕ∞ω} {a b : ℝ}
 
-/-- Addition of piecewise `C^n` fields along the same curve preserves piecewise regularity,
+/-- Addition of piecewise $`C^n` fields along the same curve preserves piecewise regularity,
 even when their witnessing partitions are different. -/
 theorem IsPiecewiseContMDiffOn.add_sectionAlong {U W : ∀ t, V (γ t)}
     (hU : IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n
@@ -68,7 +74,7 @@ theorem IsPiecewiseContMDiffOn.add_sectionAlong {U W : ∀ t, V (γ t)}
     (contMDiff_fst.comp_contMDiffOn (hpair i)).add_sectionAlong
       (contMDiff_snd.comp_contMDiffOn (hpair i))
 
-/-- Multiplication of a piecewise `C^n` field by a piecewise `C^n` real function preserves
+/-- Multiplication of a piecewise $`C^n` field by a piecewise $`C^n` real function preserves
 piecewise regularity. -/
 theorem IsPiecewiseContMDiffOn.smul_sectionAlong {U : ∀ t, V (γ t)} {f : ℝ → ℝ}
     (hU : IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n
@@ -81,21 +87,21 @@ theorem IsPiecewiseContMDiffOn.smul_sectionAlong {U : ∀ t, V (γ t)} {f : ℝ 
     (contMDiff_fst.comp_contMDiffOn (hpair i)).smul_totalSpace
       (contMDiff_snd.comp_contMDiffOn (hpair i))
 
-/-- Negation of a piecewise `C^n` field along a curve preserves piecewise regularity. -/
+/-- Negation of a piecewise $`C^n` field along a curve preserves piecewise regularity. -/
 theorem IsPiecewiseContMDiffOn.neg_sectionAlong {U : ∀ t, V (γ t)}
     (hU : IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n (fun t ↦ TotalSpace.mk' F (γ t) (U t)) a b) :
     IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n (fun t ↦ TotalSpace.mk' F (γ t) (-U t)) a b := by
   simpa only [neg_one_smul] using
     hU.smul_sectionAlong (.of_contMDiffOn hU.lt (contMDiffOn_const (c := (-1 : ℝ))))
 
-/-- Subtraction of piecewise `C^n` fields along a curve preserves piecewise regularity. -/
+/-- Subtraction of piecewise $`C^n` fields along a curve preserves piecewise regularity. -/
 theorem IsPiecewiseContMDiffOn.sub_sectionAlong {U W : ∀ t, V (γ t)}
     (hU : IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n (fun t ↦ TotalSpace.mk' F (γ t) (U t)) a b)
     (hW : IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n (fun t ↦ TotalSpace.mk' F (γ t) (W t)) a b) :
     IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n (fun t ↦ TotalSpace.mk' F (γ t) (U t - W t)) a b := by
   simpa only [sub_eq_add_neg] using hU.add_sectionAlong hW.neg_sectionAlong
 
-/-- A finite sum of piecewise `C^n` fields along a piecewise `C^n` curve is piecewise `C^n`. -/
+/-- A finite sum of piecewise $`C^n` fields along a piecewise $`C^n` curve is piecewise $`C^n`. -/
 theorem IsPiecewiseContMDiffOn.sum_sectionAlong {ι : Type*} (A : Finset ι) (s : ι → ∀ t, V (γ t))
     (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (hs : ∀ i ∈ A, IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n
@@ -114,9 +120,9 @@ theorem IsPiecewiseContMDiffOn.sum_sectionAlong {ι : Type*} (A : Finset ι) (s 
       (hs i (Finset.mem_insert_self i A)).add_sectionAlong
         (ih fun j hj ↦ hs j (Finset.mem_insert_of_mem hj))
 
-/-- The real submodule of continuous piecewise `C^n` sections along `γ` on `[a,b]`.
+/-- The real submodule of continuous piecewise $`C^n` sections along {lean}`γ` on $`[a,b]`.
 Only interval values are carried; the extension and partition witnessing membership are
-existential. The base curve is assumed piecewise `C^n` so that the zero field belongs. -/
+existential. The base curve is assumed piecewise $`C^n` so that the zero field belongs. -/
 def piecewiseContMDiffSectionAlong (hγ : IsPiecewiseContMDiffOn I n γ a b) :
     Submodule ℝ (∀ t : Icc a b, V (γ t)) where
   carrier := {W | ∃ U : ∀ t, V (γ t),
@@ -135,7 +141,7 @@ def piecewiseContMDiffSectionAlong (hγ : IsPiecewiseContMDiffOn I n γ a b) :
     exact hU.smul_sectionAlong (.of_contMDiffOn hγ.lt contMDiffOn_const)
 
 /-- Membership in the interval section submodule is exactly the existence of a piecewise
-`C^n` total-space lift extending the given interval values. -/
+$`C^n` total-space lift extending the given interval values. -/
 @[simp]
 theorem mem_piecewiseContMDiffSectionAlong_iff (hγ : IsPiecewiseContMDiffOn I n γ a b)
     (W : ∀ t : Icc a b, V (γ t)) :
@@ -144,7 +150,7 @@ theorem mem_piecewiseContMDiffSectionAlong_iff (hγ : IsPiecewiseContMDiffOn I n
         (fun t ↦ TotalSpace.mk' F (γ t) (U t)) a b ∧ ∀ t : Icc a b, U t = W t :=
   (Iff.rfl)
 
-/-- Continuous piecewise `C^n` sections of a real vector bundle along a compact interval. -/
+/-- Continuous piecewise $`C^n` sections of a real vector bundle along a compact interval. -/
 abbrev PiecewiseContMDiffSectionAlong (hγ : IsPiecewiseContMDiffOn I n γ a b) :=
   ↥(piecewiseContMDiffSectionAlong (F := F) (V := V) hγ)
 
@@ -152,15 +158,17 @@ namespace PiecewiseContMDiffSectionAlong
 
 variable {hγ : IsPiecewiseContMDiffOn I n γ a b}
 
-/-- Direct additive-monoid instance on `PiecewiseContMDiffSectionAlong` for submodules. -/
+/-- Direct additive-monoid instance on {name}`PiecewiseContMDiffSectionAlong` for submodules. -/
 instance instAddCommMonoid : AddCommMonoid (PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) :=
   Submodule.addCommMonoid _
 
-/-- Direct additive-group instance on `PiecewiseContMDiffSectionAlong` for downstream submodules. -/
+/-- Direct additive-group instance on {name}`PiecewiseContMDiffSectionAlong` for downstream
+submodules. -/
 instance instAddCommGroup : AddCommGroup (PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) :=
   Submodule.addCommGroup _
 
-/-- Direct real-module instance on `PiecewiseContMDiffSectionAlong` for downstream submodules. -/
+/-- Direct real-module instance on {name}`PiecewiseContMDiffSectionAlong` for downstream submodules.
+-/
 instance instModule : Module ℝ (PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) :=
   Submodule.module _
 
@@ -224,15 +232,16 @@ theorem endpointValues_apply (W : PiecewiseContMDiffSectionAlong (F := F) (V := 
 def endpointZero : Submodule ℝ (PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) :=
   LinearMap.ker endpointValues
 
-/-- Direct additive-monoid instance on `endpointZero` for downstream submodules and kernels. -/
+/-- Direct additive-monoid instance on {name}`endpointZero` for downstream submodules and kernels.
+-/
 instance instAddCommMonoidEndpointZero :
     AddCommMonoid (endpointZero (F := F) (V := V) (hγ := hγ)) := Submodule.addCommMonoid _
 
-/-- Direct additive-group instance on `endpointZero` for downstream submodules and kernels. -/
+/-- Direct additive-group instance on {name}`endpointZero` for downstream submodules and kernels. -/
 instance instAddCommGroupEndpointZero :
     AddCommGroup (endpointZero (F := F) (V := V) (hγ := hγ)) := Submodule.addCommGroup _
 
-/-- Direct real-module instance on `endpointZero` for downstream submodules and kernels. -/
+/-- Direct real-module instance on {name}`endpointZero` for downstream submodules and kernels. -/
 instance instModuleEndpointZero :
     Module ℝ (endpointZero (F := F) (V := V) (hγ := hγ)) := Submodule.module _
 
@@ -257,7 +266,7 @@ theorem nodeValues_apply {ι : Type*} (τ : ι → ℝ) (hτ : ∀ i, τ i ∈ I
   (rfl)
 
 /-- A field lies in the fixed-endpoint subspace exactly when its values vanish at two nodes
-placed at `a` and at `b`. -/
+placed at {lean}`a` and at {lean}`b`. -/
 theorem mem_endpointZero_iff_nodeValues {ι : Type*} (τ : ι → ℝ) (hτ : ∀ i, τ i ∈ Icc a b)
     {i₀ i₁ : ι} (h₀ : τ i₀ = a) (h₁ : τ i₁ = b)
     (W : PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) :
@@ -292,34 +301,36 @@ theorem restrict_self :
   ext W t
   rfl
 
-/-- Restrict a `C^n` field on `[a, b]` to a bundled piecewise `C^n` interval field. -/
+/-- Restrict a $`C^n` field on $`[a, b]` to a bundled piecewise $`C^n` interval field. -/
 def ofContMDiffOn (U : ∀ t, V (γ t))
     (hU : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F)) n (fun t ↦ TotalSpace.mk' F (γ t) (U t)) (Icc a b)) :
     PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ :=
   ofPiecewise U (.of_contMDiffOn hγ.lt hU)
 
-/-- The bundled field built from a `C^n` section on `[a, b]` has that section's interval values. -/
+/-- The bundled field built from a $`C^n` section on $`[a, b]` has that section's interval values.
+-/
 @[simp] theorem ofContMDiffOn_apply (U : ∀ t, V (γ t))
     (hU : ContMDiffOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F)) n
       (fun t ↦ TotalSpace.mk' F (γ t) (U t)) (Icc a b)) (t : Icc a b) :
     (ofContMDiffOn (hγ := hγ) U hU).val t = U t := (rfl)
 
-/-- Extend an interval field by zero outside `[a, b]`, as a real linear map. -/
+/-- Extend an interval field by zero outside $`[a, b]`, as a real linear map. -/
 def extendByZero : PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ →ₗ[ℝ] ∀ t, V (γ t) where
   toFun W t := open Classical in if ht : t ∈ Icc a b then W.val ⟨t, ht⟩ else 0
   map_add' _ _ := by ext; dsimp only [Pi.add_apply]; split_ifs <;> simp
   map_smul' _ _ := by ext; dsimp only [Pi.smul_apply, RingHom.id_apply]; split_ifs <;> simp
 
-/-- On the parameter interval, `extendByZero` agrees with the bundled interval field. -/
+/-- On the parameter interval, {name}`extendByZero` agrees with the bundled interval field. -/
 @[simp] theorem extendByZero_apply_of_mem (W : PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ)
     {t : ℝ} (ht : t ∈ Icc a b) : W.extendByZero t = W.val ⟨t, ht⟩ := dite_eq_left ht
 
-/-- Outside the parameter interval, `extendByZero` vanishes. -/
+/-- Outside the parameter interval, {name}`extendByZero` vanishes. -/
 @[simp] theorem extendByZero_apply_of_notMem
     (W : PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) {t : ℝ} (ht : t ∉ Icc a b) :
     W.extendByZero t = 0 := dite_eq_right ht
 
-/-- Evaluating `extendByZero` at a bundled interval parameter returns the field's value there. -/
+/-- Evaluating {name}`extendByZero` at a bundled interval parameter returns the field's value there.
+-/
 theorem extendByZero_coe (W : PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) (t : Icc a b) :
     W.extendByZero t = W.val t := W.extendByZero_apply_of_mem t.property
 
@@ -329,7 +340,7 @@ theorem extendByZero_apply_eq_zero_of_nodeValues_eq_zero {ι : Type*} {τ : ι �
     (hW : nodeValues τ hτ W = 0) (i : ι) : W.extendByZero (τ i) = 0 := by
   rw [W.extendByZero_apply_of_mem (hτ i), ← nodeValues_apply τ hτ W i, hW, Pi.zero_apply]
 
-/-- The canonical zero extension of a bundled interval field is piecewise `C^n` on `[a, b]`. -/
+/-- The canonical zero extension of a bundled interval field is piecewise $`C^n` on $`[a, b]`. -/
 theorem isPiecewiseContMDiffOn_extendByZero
     (W : PiecewiseContMDiffSectionAlong (F := F) (V := V) hγ) :
     IsPiecewiseContMDiffOn (I.prod 𝓘(ℝ, F)) n
@@ -360,11 +371,11 @@ def ofLE {m : ℕ∞ω} (hnm : n ≤ m) {hγm : IsPiecewiseContMDiffOn I m γ a 
     (W : PiecewiseContMDiffSectionAlong (F := F) (V := V) hγm) (t : Icc a b) :
     (ofLE hnm W).val t = W.val t := (rfl)
 
-/-- Lowering the differentiability order along `le_rfl` is the identity linear map. -/
+/-- Lowering the differentiability order along {name}`le_rfl` is the identity linear map. -/
 @[simp] theorem ofLE_refl : ofLE (hγm := hγ) (F := F) (V := V) (le_rfl : n ≤ n) = LinearMap.id :=
   LinearMap.ext fun _ ↦ ext fun _ ↦ rfl
 
-/-- Composing order-lowering maps along `n ≤ m ≤ k` equals direct order lowering. -/
+/-- Composing order-lowering maps along $`n \le m \le k` equals direct order lowering. -/
 @[simp] theorem ofLE_comp {m k : ℕ∞ω} (hnm : n ≤ m) (hmk : m ≤ k)
     {hγk : IsPiecewiseContMDiffOn I k γ a b} :
     (ofLE (F := F) (V := V) (hγm := hγk.of_le hmk) hnm).comp (ofLE (hγm := hγk) hmk) =
@@ -394,24 +405,26 @@ def endpointZeroOfLE {m : ℕ∞ω} (hnm : n ≤ m) {hγm : IsPiecewiseContMDiff
   ((ofLE (F := F) (V := V) (hγm := hγm) hnm).comp (endpointZero (hγ := hγm)).subtype)
     |>.codRestrict _ fun W ↦ (ofLE_mem_endpointZero_iff hnm W.val).2 W.property
 
-/-- Underlying interval field of `endpointZeroOfLE`. -/
+/-- Underlying interval field of {name}`endpointZeroOfLE`. -/
 @[simp] theorem coe_endpointZeroOfLE {m : ℕ∞ω} (hnm : n ≤ m)
     {hγm : IsPiecewiseContMDiffOn I m γ a b} (W : endpointZero (F := F) (V := V) (hγ := hγm)) :
     (endpointZeroOfLE hnm W).val = ofLE hnm W.val := (rfl)
 
-/-- Lowering the differentiability order on `endpointZero` along `le_rfl` is the identity. -/
+/-- Lowering the differentiability order on {name}`endpointZero` along {name}`le_rfl` is the
+identity. -/
 @[simp] theorem endpointZeroOfLE_refl :
     endpointZeroOfLE (hγm := hγ) (F := F) (V := V) (le_rfl : n ≤ n) = LinearMap.id :=
   LinearMap.ext fun _ ↦ Subtype.ext (ext fun _ ↦ rfl)
 
-/-- Composing order-lowering maps on `endpointZero` along `n ≤ m ≤ k` equals direct lowering. -/
+/-- Composing order-lowering maps on {name}`endpointZero` along $`n \le m \le k` equals direct
+lowering. -/
 @[simp] theorem endpointZeroOfLE_comp {m k : ℕ∞ω} (hnm : n ≤ m) (hmk : m ≤ k)
     {hγk : IsPiecewiseContMDiffOn I k γ a b} :
     (endpointZeroOfLE (F := F) (V := V) (hγm := hγk.of_le hmk) hnm).comp
         (endpointZeroOfLE (hγm := hγk) hmk) = endpointZeroOfLE (hγm := hγk) (hnm.trans hmk) :=
   LinearMap.ext fun _ ↦ Subtype.ext (ext fun _ ↦ rfl)
 
-/-- Lowering the differentiability order on `endpointZero` is injective. -/
+/-- Lowering the differentiability order on {name}`endpointZero` is injective. -/
 theorem endpointZeroOfLE_injective {m : ℕ∞ω} (hnm : n ≤ m)
     {hγm : IsPiecewiseContMDiffOn I m γ a b} :
     Function.Injective (endpointZeroOfLE (F := F) (V := V) (hγm := hγm) hnm) :=

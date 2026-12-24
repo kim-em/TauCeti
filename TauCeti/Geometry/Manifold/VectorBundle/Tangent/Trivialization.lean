@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
+set_option doc.verso true
+
 /-!
 # The inverse tangent trivialization
 
@@ -27,7 +29,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
 open Classical in
-/-- The inverse tangent trivialization at `x`, read in the model space over `z`, is the
+/-- The inverse tangent trivialization at {lean}`x`, read in the model space over {lean}`z`, is the
 tangent coordinate change on the chart source and the zero map outside it. -/
 theorem symmL_trivializationAt_eq_ite {x z : M} :
     (trivializationAt E (TangentSpace I) x).symmL 𝕜 z =

@@ -13,107 +13,117 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Lp.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalBesov
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Local
 import TauCeti.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Besov spaces of distributions on bundle tests
 
-Let `V → M` be a smooth real vector bundle with model fibre `F`, and let `A` be a square chart
-partition of `V` (`TauCeti.SquareChartPartition`): finitely many charts `cᵢ` with frames `tᵢ` over
-their sources and cutoffs `χᵢ` with `∑ᵢ χᵢ² = 1`. A real functional `T` on the bundle tests
-`TauCeti.BundleTest I F V`, for instance a distributional section `TauCeti.BundleDistribution`
-of a bundle whose dual density bundle is `V`, has finitely many **localizations** `χᵢ Tᵢⱼ`
-(`TauCeti.SquareChartPartition.localization`): compactly supported tempered distributions on the
-model space `E`, one for each chart and each vector of the fixed basis of `F`. They determine `T`
-through the reconstruction (`TauCeti.SquareChartPartition.reconstruction_localization`).
+Let $`V \to M` be a smooth real vector bundle with model fibre $`F`, and let $`A` be a square chart
+partition of $`V` ({name}`TauCeti.SquareChartPartition`): finitely many charts $`c_i` with frames
+$`t_i` over their sources and cutoffs $`\chi_i` with $`\sum_i \chi_i^2 = 1`. A real functional $`T`
+on the bundle tests {name}`TauCeti.BundleTest` $`I\ F\ V`, for instance a distributional section
+{name}`TauCeti.BundleDistribution` of a bundle whose dual density bundle is $`V`, has finitely many
+*localizations* $`\chi_i T_{ij}` ({name}`TauCeti.SquareChartPartition.localization`): compactly
+supported tempered distributions on the model space $`E`, one for each chart and each vector of the
+fixed basis of $`F`. They determine $`T` through the reconstruction
+({name}`TauCeti.SquareChartPartition.reconstruction_localization`).
 
-This file builds the inhomogeneous **Besov spaces** `B^s_{p,q}` of such functionals, for real `s`
-and `1 ≤ p, q ≤ ∞`, from the Euclidean Besov spaces `TauCeti.BesovSpace` built from the
-Littlewood–Paley partition of a bump function `φ`, in the same way as the Sobolev spaces
-`TauCeti.SquareChartPartition.sobolevSpace` are built from the Bessel-potential spaces `H^s`. For
-`p = q = ∞` they are the Hölder–Zygmund spaces `𝒞^s = B^s_{∞,∞}` of such functionals.
+This file builds the inhomogeneous *Besov spaces* $`B^s_{p,q}` of such functionals, for real $`s`
+and $`1 \le p, q \le \infty`, from the Euclidean Besov spaces {name}`TauCeti.BesovSpace` built from
+the Littlewood–Paley partition of a bump function $`\varphi`, in the same way as the Sobolev spaces
+{name}`TauCeti.SquareChartPartition.sobolevSpace` are built from the Bessel-potential spaces $`H^s`.
+For $`p = q = \infty` they are the Hölder–Zygmund spaces $`\mathcal{C}^s = B^s_{\infty,\infty}` of
+such functionals.
 
-* `T` is **`B^s_{p,q}` with respect to `A`** (`TauCeti.SquareChartPartition.MemBesov`) when all
-  its localizations lie in `B^s_{p,q}(E, ℂ)`. This does not depend on the bump function
-  (`TauCeti.SquareChartPartition.MemBesov.of_bump`), it follows the inclusions of the Euclidean
-  scale, and every functional lies in some `B^s_{p,q}` for `1 < p` and `q ≠ 0`
-  (`TauCeti.SquareChartPartition.exists_memBesov`). It is compared with the Bessel-potential
-  scale `TauCeti.SquareChartPartition.MemBesselPotential` for every `1 ≤ p ≤ ∞`:
-  `H^{s,p} ⊆ B^s_{p,∞}` and `B^s_{p,1} ⊆ H^{s,p}`
-  (`TauCeti.SquareChartPartition.MemBesselPotential.memBesov`,
-  `TauCeti.SquareChartPartition.MemBesov.memBesselPotential`). For `p = 2` the comparison with the
-  Sobolev scale closes up: `B^s_{2,2} = H^s`
-  (`TauCeti.SquareChartPartition.memBesov_two_two_iff_memSobolev`).
-* The **Besov space** `TauCeti.SquareChartPartition.besovSpace` is the real subspace of the tuples
-  `(uᵢⱼ)` of elements of `B^s_{p,q}(E, ℂ)` that are reproduced by localizing their reconstruction,
-  that is, the tuples of localizations of a functional on bundle tests. It is closed in the
-  product (`TauCeti.SquareChartPartition.isClosed_besovSpace`), so it is a Banach space, with the
-  norm `‖T‖ = maxᵢⱼ ‖χᵢ Tᵢⱼ‖_{B^s_{p,q}}` of the product
-  (`TauCeti.SquareChartPartition.norm_ofMemBesov_le_iff`). It is linearly equivalent to the
-  functionals that are `B^s_{p,q}` with respect to `A`
-  (`TauCeti.SquareChartPartition.besovSpaceEquiv`), through the reconstruction
-  `TauCeti.SquareChartPartition.besovToDistribution`.
+* $`T` is *$`B^s_{p,q}` with respect to $`A`* ({forward}`TauCeti.SquareChartPartition.MemBesov`)
+  when all its localizations lie in $`B^s_{p,q}(E, \mathbb{C})`. This does not depend on the bump
+  function ({forward}`TauCeti.SquareChartPartition.MemBesov.of_bump`), it follows the inclusions of
+  the Euclidean scale, and every functional lies in some $`B^s_{p,q}` for $`1 < p` and $`q \ne 0`
+  ({forward}`TauCeti.SquareChartPartition.exists_memBesov`). It is compared with the
+  Bessel-potential scale {name}`TauCeti.SquareChartPartition.MemBesselPotential` for every
+  $`1 \le p \le \infty`: $`H^{s,p} \subseteq B^s_{p,\infty}` and $`B^s_{p,1} \subseteq H^{s,p}`
+  ({forward}`TauCeti.SquareChartPartition.MemBesselPotential.memBesov`,
+  {forward}`TauCeti.SquareChartPartition.MemBesov.memBesselPotential`). For $`p = 2` the comparison
+  with the Sobolev scale closes up: $`B^s_{2,2} = H^s`
+  ({forward}`TauCeti.SquareChartPartition.memBesov_two_two_iff_memSobolev`).
+* The *Besov space* {forward}`TauCeti.SquareChartPartition.besovSpace` is the real subspace of the
+  tuples $`(u_{ij})` of elements of $`B^s_{p,q}(E, \mathbb{C})` that are reproduced by localizing
+  their reconstruction, that is, the tuples of localizations of a functional on bundle tests. It is
+  closed in the product ({forward}`TauCeti.SquareChartPartition.isClosed_besovSpace`), so it is a
+  Banach space, with the norm $`\|T\| = \max_{ij} \|\chi_i T_{ij}\|_{B^s_{p,q}}` of the product
+  ({forward}`TauCeti.SquareChartPartition.norm_ofMemBesov_le_iff`). It is linearly equivalent to the
+  functionals that are $`B^s_{p,q}` with respect to $`A`
+  ({forward}`TauCeti.SquareChartPartition.besovSpaceEquiv`), through the reconstruction
+  {forward}`TauCeti.SquareChartPartition.besovToDistribution`.
 
-The Euclidean comparisons pass to these spaces componentwise, as continuous linear maps which do
-not change the represented functional: the inclusions `B^s_{p,q} ⊆ B^{s'}_{p,q'}` for `s' ≤ s`,
-`q ≤ q'` and for `s' < s` (`TauCeti.SquareChartPartition.besovInclusion`,
-`TauCeti.SquareChartPartition.besovInclusionOfLT`), the change of bump function
-(`TauCeti.SquareChartPartition.besovBumpEquiv`), the inclusions `H^{s,p} ⊆ B^s_{p,∞}` and
-`B^s_{p,1} ⊆ H^{s,p}` with the Bessel-potential spaces of the same partition
-(`TauCeti.SquareChartPartition.besselPotentialSpaceToBesovSpace`,
-`TauCeti.SquareChartPartition.besovSpaceToBesselPotentialSpace`), and the isomorphism
-`B^s_{2,2} ≃ H^s` with its Sobolev space
-(`TauCeti.SquareChartPartition.besovSpaceEquivSobolevSpace`).
+The Euclidean comparisons pass to these spaces componentwise, as continuous linear maps which do not
+change the represented functional: the inclusions $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` for
+$`s' \le s`, $`q \le q'` and for $`s' < s` ({forward}`TauCeti.SquareChartPartition.besovInclusion`,
+{forward}`TauCeti.SquareChartPartition.besovInclusionOfLT`), the change of bump function
+({forward}`TauCeti.SquareChartPartition.besovBumpEquiv`), the inclusions
+$`H^{s,p} \subseteq B^s_{p,\infty}` and $`B^s_{p,1} \subseteq H^{s,p}` with the Bessel-potential
+spaces of the same partition
+({forward}`TauCeti.SquareChartPartition.besselPotentialSpaceToBesovSpace`,
+{forward}`TauCeti.SquareChartPartition.besovSpaceToBesselPotentialSpace`), and the isomorphism
+$`B^s_{2,2} \simeq H^s` with its Sobolev space
+({forward}`TauCeti.SquareChartPartition.besovSpaceEquivSobolevSpace`).
 
-**Independence of the partition.** For `1 ≤ q`, `T` is `B^s_{p,q}` with respect to `A` exactly
-when it is `B^s_{p,q}` near every point of `M`
-(`TauCeti.SquareChartPartition.memBesov_iff_forall_isLocallyMemBesovAt`), in the sense of
-`TauCeti.BundleTest.IsLocallyMemBesovAt`, which does not depend on charts and frames. Indeed,
-`χᵢ Tᵢⱼ ∈ B^s_{p,q}` makes `Tᵢⱼ` locally `B^s_{p,q}` wherever `χᵢ ≠ 0`
-(`Distribution.isLocallyMemBesovAt_iff_exists_ne_zero_memBesov_cutoffTempered`), and every point
-has such an `i` since `∑ᵢ χᵢ² = 1`; conversely, if all `Tᵢⱼ` are locally `B^s_{p,q}` on the
-support of `χᵢ`, then `χᵢ Tᵢⱼ ∈ B^s_{p,q}`. So two square chart partitions of `V` have the same
-`B^s_{p,q}` functionals (`TauCeti.SquareChartPartition.memBesov_iff_memBesov`), and their Besov
-spaces are isomorphic Banach spaces (`TauCeti.SquareChartPartition.besovSpaceCongr`), so that the
-pinned norms are equivalent (`TauCeti.SquareChartPartition.exists_norm_ofMemBesov_le`). As for the
-Sobolev spaces (`TauCeti.SquareChartPartition.sobolevSpaceCongr`), the identification is a linear
-bijection between Banach spaces whose graph is closed, because the represented functional depends
-continuously on an element of either space, test by test, and the closed graph theorem applies.
-This comparison gives no explicit equivalence constants.
+*Independence of the partition.* For $`1 \le q`, $`T` is $`B^s_{p,q}` with respect to $`A` exactly
+when it is $`B^s_{p,q}` near every point of $`M`
+({forward}`TauCeti.SquareChartPartition.memBesov_iff_forall_isLocallyMemBesovAt`), in the sense of
+{name}`TauCeti.BundleTest.IsLocallyMemBesovAt`, which does not depend on charts and frames. Indeed,
+$`\chi_i T_{ij} \in B^s_{p,q}` makes $`T_{ij}` locally $`B^s_{p,q}` wherever $`\chi_i \ne 0`
+({name}`Distribution.isLocallyMemBesovAt_iff_exists_ne_zero_memBesov_cutoffTempered`), and every
+point has such an $`i` since $`\sum_i \chi_i^2 = 1`; conversely, if all $`T_{ij}` are locally
+$`B^s_{p,q}` on the support of $`\chi_i`, then $`\chi_i T_{ij} \in B^s_{p,q}`. So two square chart
+partitions of $`V` have the same $`B^s_{p,q}` functionals
+({forward}`TauCeti.SquareChartPartition.memBesov_iff_memBesov`), and their Besov spaces are
+isomorphic Banach spaces ({forward}`TauCeti.SquareChartPartition.besovSpaceCongr`), so that the
+pinned norms are equivalent ({forward}`TauCeti.SquareChartPartition.exists_norm_ofMemBesov_le`). As
+for the Sobolev spaces ({name}`TauCeti.SquareChartPartition.sobolevSpaceCongr`), the identification
+is a linear bijection between Banach spaces whose graph is closed, because the represented
+functional depends continuously on an element of either space, test by test, and the closed graph
+theorem applies. This comparison gives no explicit equivalence constants.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition.MemBesov`: `B^s_{p,q}` regularity with respect to the partition,
-  with `TauCeti.SquareChartPartition.exists_memBesov` (finite order), the Bessel-potential
-  comparisons `TauCeti.SquareChartPartition.MemBesselPotential.memBesov` and
-  `TauCeti.SquareChartPartition.MemBesov.memBesselPotential`, and the Sobolev comparisons
-  `TauCeti.SquareChartPartition.MemSobolev.memBesov`,
-  `TauCeti.SquareChartPartition.MemBesov.memSobolev` and
-  `TauCeti.SquareChartPartition.memBesov_two_two_iff_memSobolev`.
-* `TauCeti.SquareChartPartition.besovSpace`: the Besov space, with
-  `TauCeti.SquareChartPartition.isClosed_besovSpace` and its `CompleteSpace` instance.
-* `TauCeti.SquareChartPartition.besovToDistribution`, `TauCeti.SquareChartPartition.ofMemBesov`,
-  `TauCeti.SquareChartPartition.range_besovToDistribution` and
-  `TauCeti.SquareChartPartition.besovSpaceEquiv`: the Besov space represents exactly the
-  functionals that are `B^s_{p,q}` with respect to the partition.
-* `TauCeti.SquareChartPartition.besovInclusion`, `TauCeti.SquareChartPartition.besovInclusionOfLT`,
-  `TauCeti.SquareChartPartition.besovBumpEquiv`,
-  `TauCeti.SquareChartPartition.besselPotentialSpaceToBesovSpace`,
-  `TauCeti.SquareChartPartition.besovSpaceToBesselPotentialSpace` and
-  `TauCeti.SquareChartPartition.besovSpaceEquivSobolevSpace`.
-* `TauCeti.SquareChartPartition.memBesov_iff_forall_isLocallyMemBesovAt`,
-  `TauCeti.SquareChartPartition.memBesov_iff_memBesov`: `B^s_{p,q}` with respect to a partition is
-  local `B^s_{p,q}` regularity, so it does not depend on the partition.
-* `TauCeti.SquareChartPartition.besovSpaceCongr` and
-  `TauCeti.SquareChartPartition.exists_norm_ofMemBesov_le`: the Besov spaces of two partitions are
-  isomorphic Banach spaces, with equivalent pinned norms.
+* {forward}`TauCeti.SquareChartPartition.MemBesov`: $`B^s_{p,q}` regularity with respect to the
+  partition, with {forward}`TauCeti.SquareChartPartition.exists_memBesov` (finite order), the
+  Bessel-potential comparisons {forward}`TauCeti.SquareChartPartition.MemBesselPotential.memBesov`
+  and {forward}`TauCeti.SquareChartPartition.MemBesov.memBesselPotential`, and the Sobolev
+  comparisons {forward}`TauCeti.SquareChartPartition.MemSobolev.memBesov`,
+  {forward}`TauCeti.SquareChartPartition.MemBesov.memSobolev` and
+  {forward}`TauCeti.SquareChartPartition.memBesov_two_two_iff_memSobolev`.
+* {forward}`TauCeti.SquareChartPartition.besovSpace`: the Besov space, with
+  {forward}`TauCeti.SquareChartPartition.isClosed_besovSpace` and its {name}`CompleteSpace`
+  instance.
+* {forward}`TauCeti.SquareChartPartition.besovToDistribution`,
+  {forward}`TauCeti.SquareChartPartition.ofMemBesov`,
+  {forward}`TauCeti.SquareChartPartition.range_besovToDistribution` and
+  {forward}`TauCeti.SquareChartPartition.besovSpaceEquiv`: the Besov space represents exactly the
+  functionals that are $`B^s_{p,q}` with respect to the partition.
+* {forward}`TauCeti.SquareChartPartition.besovInclusion`,
+  {forward}`TauCeti.SquareChartPartition.besovInclusionOfLT`,
+  {forward}`TauCeti.SquareChartPartition.besovBumpEquiv`,
+  {forward}`TauCeti.SquareChartPartition.besselPotentialSpaceToBesovSpace`,
+  {forward}`TauCeti.SquareChartPartition.besovSpaceToBesselPotentialSpace` and
+  {forward}`TauCeti.SquareChartPartition.besovSpaceEquivSobolevSpace`.
+* {forward}`TauCeti.SquareChartPartition.memBesov_iff_forall_isLocallyMemBesovAt`,
+  {forward}`TauCeti.SquareChartPartition.memBesov_iff_memBesov`: $`B^s_{p,q}` with respect to a
+  partition is local $`B^s_{p,q}` regularity, so it does not depend on the partition.
+* {forward}`TauCeti.SquareChartPartition.besovSpaceCongr` and
+  {forward}`TauCeti.SquareChartPartition.exists_norm_ofMemBesov_le`: the Besov spaces of two
+  partitions are isomorphic Banach spaces, with equivalent pinned norms.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §3.2.2 (Besov spaces on manifolds
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §3.2.2 (Besov spaces on manifolds
   and their independence of the charts and the partition of unity).
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Springer, 1976, §6.2 (the
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Springer, 1976, §6.2 (the
   Euclidean Besov spaces).
 -/
 
@@ -149,11 +159,12 @@ section MemBesov
 
 variable (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- A real functional `T` on bundle tests of `V`, for instance a distributional section of a bundle
-whose dual density bundle is `V`, is **`B^s_{p,q}` with respect to the square chart partition `A`**
-when each of its localizations `χᵢ Tᵢⱼ` (`TauCeti.SquareChartPartition.localization`) lies in the
-Besov space `B^s_{p,q}(E, ℂ)` built from the Littlewood–Paley partition of `φ`. For `p = q = ∞`
-this is membership in the Hölder–Zygmund space `𝒞^s`. -/
+/-- A real functional {lean}`T` on bundle tests of {lean}`V`, for instance a distributional section
+of a bundle whose dual density bundle is {lean}`V`, is *$`B^s_{p,q}` with respect to the square
+chart partition {lean}`A`* when each of its localizations $`\chi_i T_{ij}`
+({name}`TauCeti.SquareChartPartition.localization`) lies in the Besov space
+$`B^s_{p,q}(E, \mathbb{C})` built from the Littlewood–Paley partition of {lean}`φ`. For
+$`p = q = \infty` this is membership in the Hölder–Zygmund space $`\mathcal{C}^s`. -/
 def MemBesov (T : BundleTest I F V →L_c[ℝ] ℝ) : Prop :=
   ∀ i j, (A.localization i j T).MemBesov φ s p q
 
@@ -167,26 +178,27 @@ theorem MemBesov.localization (hT : A.MemBesov φ s p q T) (i : ι)
     (j : Fin (Module.finrank ℝ F)) : (A.localization i j T).MemBesov φ s p q :=
   hT i j
 
-/-- **Monotonicity of the Besov scale.** `B^s_{p,q} ⊆ B^{s'}_{p,q'}` for `s' ≤ s` and `q ≤ q'`. -/
+/-- *Monotonicity of the Besov scale.* $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` for $`s' \le s` and
+$`q \le q'`. -/
 theorem MemBesov.mono {s' : ℝ} {q' : ℝ≥0∞} (hT : A.MemBesov φ s p q T) (hs : s' ≤ s)
     (hq : q ≤ q') : A.MemBesov φ s' p q' T :=
   fun i j ↦ (hT i j).mono hs hq
 
-/-- **Strict monotonicity of the Besov scale.** `B^s_{p,q} ⊆ B^{s'}_{p,q'}` for `s' < s`, every
-`q` and every `q' ≠ 0`. -/
+/-- *Strict monotonicity of the Besov scale.* $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` for $`s' < s`,
+every {lean}`q` and every $`q' \ne 0`. -/
 theorem MemBesov.of_lt {s' : ℝ} {q' : ℝ≥0∞} (hT : A.MemBesov φ s p q T) (hs : s' < s)
     (hq' : q' ≠ 0) : A.MemBesov φ s' p q' T :=
   fun i j ↦ (hT i j).of_lt hs hq'
 
-/-- **The Bernstein embedding.** For `p ≤ r`, `B^s_{p,q} ⊆ B^{s - n (1/p - 1/r)}_{r,q}`, where `n`
-is the dimension of the model space `E` and `1/∞ = 0`. -/
+/-- *The Bernstein embedding.* For $`p \le r`, $`B^s_{p,q} \subseteq B^{s - n (1/p - 1/r)}_{r,q}`,
+where $`n` is the dimension of the model space {lean}`E` and $`1/\infty = 0`. -/
 theorem MemBesov.mono_exponent {r : ℝ≥0∞} [Fact (1 ≤ r)] (hT : A.MemBesov φ s p q T)
     (hpr : p ≤ r) :
     A.MemBesov φ (s - Module.finrank ℝ E * (p.toReal⁻¹ - r.toReal⁻¹)) r q T :=
   fun i j ↦ (hT i j).mono_exponent hpr
 
-/-- **Independence of the bump function.** Being `B^s_{p,q}` with respect to `A` does not depend on
-the bump function of the Littlewood–Paley partition. -/
+/-- *Independence of the bump function.* Being $`B^s_{p,q}` with respect to {lean}`A` does not
+depend on the bump function of the Littlewood–Paley partition. -/
 theorem MemBesov.of_bump (hT : A.MemBesov φ s p q T) (φ' : ContDiffBump (0 : E)) :
     A.MemBesov φ' s p q T :=
   fun i j ↦ (hT i j).of_bump φ'
@@ -205,40 +217,41 @@ theorem MemBesov.smul (hT : A.MemBesov φ s p q T) (a : ℝ) : A.MemBesov φ s p
     rw [map_smul]
     exact (hT i j).smul_of_tower a
 
-/-- **`H^s ⊆ B^s_{2,∞}`.** A functional which is `H^s` with respect to `A` is `B^s_{2,∞}` with
-respect to `A`. -/
+/-- *$`H^s \subseteq B^s_{2,\infty}`.* A functional which is $`H^s` with respect to {lean}`A` is
+$`B^s_{2,\infty}` with respect to {lean}`A`. -/
 theorem MemSobolev.memBesov (hT : A.MemSobolev s T) (φ : ContDiffBump (0 : E)) :
     A.MemBesov φ s 2 ∞ T :=
   fun i j ↦ (hT.localization i j).memBesov φ
 
-/-- **`B^s_{2,1} ⊆ H^s`.** A functional which is `B^s_{2,1}` with respect to `A` is `H^s` with
-respect to `A`. -/
+/-- *$`B^s_{2,1} \subseteq H^s`.* A functional which is $`B^s_{2,1}` with respect to {lean}`A` is
+$`H^s` with respect to {lean}`A`. -/
 theorem MemBesov.memSobolev (hT : A.MemBesov φ s 2 1 T) : A.MemSobolev s T :=
   A.memSobolev_iff.2 fun i j ↦ (hT i j).memSobolev
 
 variable (φ) in
-/-- **`B^s_{2,2} = H^s`.** A functional is `B^s_{2,2}` with respect to `A` exactly when it is `H^s`
-with respect to `A`. -/
+/-- *$`B^s_{2,2} = H^s`.* A functional is $`B^s_{2,2}` with respect to {lean}`A` exactly when it is
+$`H^s` with respect to {lean}`A`. -/
 theorem memBesov_two_two_iff_memSobolev : A.MemBesov φ s 2 2 T ↔ A.MemSobolev s T := by
   rw [memSobolev_iff]
   exact forall₂_congr fun _ _ ↦ TemperedDistribution.memBesov_two_two_iff_memSobolev φ
 
-/-- **`H^{s,p} ⊆ B^s_{p,∞}`.** A functional which is `H^{s,p}` with respect to `A` is `B^s_{p,∞}`
-with respect to `A`, for every `1 ≤ p ≤ ∞`. -/
+/-- *$`H^{s,p} \subseteq B^s_{p,\infty}`.* A functional which is $`H^{s,p}` with respect to
+{lean}`A` is $`B^s_{p,\infty}` with respect to {lean}`A`, for every $`1 \le p \le \infty`. -/
 theorem MemBesselPotential.memBesov (hT : A.MemBesselPotential s p T)
     (φ : ContDiffBump (0 : E)) : A.MemBesov φ s p ∞ T :=
   fun i j ↦ (hT.localization i j).memBesov φ
 
-/-- **`B^s_{p,1} ⊆ H^{s,p}`.** A functional which is `B^s_{p,1}` with respect to `A` is `H^{s,p}`
-with respect to `A`, for every `1 ≤ p ≤ ∞`. -/
+/-- *$`B^s_{p,1} \subseteq H^{s,p}`.* A functional which is $`B^s_{p,1}` with respect to {lean}`A`
+is $`H^{s,p}` with respect to {lean}`A`, for every $`1 \le p \le \infty`. -/
 theorem MemBesov.memBesselPotential (hT : A.MemBesov φ s p 1 T) : A.MemBesselPotential s p T :=
   A.memBesselPotential_iff.2 fun i j ↦ (hT i j).memSobolev
 
 variable (A φ p q) in
-/-- **Finite order.** Let `1 < p ≤ ∞` and `q ≠ 0`. Every real functional on bundle tests of `V`,
-for instance every distributional section of a bundle whose dual density bundle is `V`, is
-`B^s_{p,q}` with respect to `A` for some real `s`: its finitely many localizations are compactly
-supported distributions, each of which lies in some `B^s_{p,q}(E, ℂ)`. -/
+/-- *Finite order.* Let $`1 < p \le \infty` and $`q \ne 0`. Every real functional on bundle tests of
+{lean}`V`, for instance every distributional section of a bundle whose dual density bundle is
+{lean}`V`, is $`B^s_{p,q}` with respect to {lean}`A` for some real $`s`: its finitely many
+localizations are compactly supported distributions, each of which lies in some
+$`B^s_{p,q}(E, \mathbb{C})`. -/
 theorem exists_memBesov (hp : 1 < p) (hq : q ≠ 0) (T : BundleTest I F V →L_c[ℝ] ℝ) :
     ∃ s, A.MemBesov φ s p q T := by
   choose r hr using fun k : ι × Fin (Module.finrank ℝ F) ↦
@@ -254,7 +267,7 @@ theorem exists_memBesov (hp : 1 < p) (hq : q ≠ 0) (T : BundleTest I F V →L_c
 
 variable (A φ s p q)
 
-/-- The functionals on bundle tests that are `B^s_{p,q}` with respect to `A`, as a real
+/-- The functionals on bundle tests that are $`B^s_{p,q}` with respect to {lean}`A`, as a real
 subspace. -/
 def memBesovSubmodule : Submodule ℝ (BundleTest I F V →L_c[ℝ] ℝ) where
   carrier := {T | A.MemBesov φ s p q T}
@@ -274,13 +287,14 @@ section BesovSpace
 
 variable (s : ℝ) (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The **Besov space `B^s_{p,q}` of functionals on bundle tests of `V`** with respect to the
-square chart partition `A`, for instance of distributional sections of a bundle whose dual density
-bundle is `V`, realized as the tuples `(uᵢⱼ)` in the product of copies of `B^s_{p,q}(E, ℂ)` that
-are localizations of a functional on bundle tests: those reproduced by localizing their
-reconstruction. It is a closed subspace (`TauCeti.SquareChartPartition.isClosed_besovSpace`),
-hence complete, and its norm is the norm `‖u‖ = maxᵢⱼ ‖uᵢⱼ‖_{B^s_{p,q}}` of the product. The
-functional represented by `u` is `TauCeti.SquareChartPartition.besovToDistribution`. -/
+/-- The *Besov space $`B^s_{p,q}` of functionals on bundle tests of {lean}`V`* with respect to the
+square chart partition {lean}`A`, for instance of distributional sections of a bundle whose dual
+density bundle is {lean}`V`, realized as the tuples $`(u_{ij})` in the product of copies of
+$`B^s_{p,q}(E, \mathbb{C})` that are localizations of a functional on bundle tests: those reproduced
+by localizing their reconstruction. It is a closed subspace
+({forward}`TauCeti.SquareChartPartition.isClosed_besovSpace`), hence complete, and its norm is the
+norm $`\|u\| = \max_{ij} \|u_{ij}\|_{B^s_{p,q}}` of the product. The functional represented by $`u`
+is {forward}`TauCeti.SquareChartPartition.besovToDistribution`. -/
 def besovSpace :
     Submodule ℝ (ι × Fin (Module.finrank ℝ F) → BesovSpace ℂ φ s p q) where
   carrier := {u | ∀ k, A.localization k.1 k.2 (A.reconstruction fun l ↦ (u l).toDistr) =
@@ -302,7 +316,7 @@ theorem mem_besovSpace {u : ι × Fin (Module.finrank ℝ F) → BesovSpace ℂ 
   Iff.rfl
 
 variable {s p q} in
-/-- The Besov space is the image of the localization map: `u` lies in it exactly when its
+/-- The Besov space is the image of the localization map: {lean}`u` lies in it exactly when its
 components are the localizations of some functional on bundle tests. -/
 theorem mem_besovSpace_iff_exists_localization
     {u : ι × Fin (Module.finrank ℝ F) → BesovSpace ℂ φ s p q} :
@@ -314,7 +328,8 @@ theorem mem_besovSpace_iff_exists_localization
       fun l ↦ A.localization l.1 l.2 T := funext fun l ↦ (hT l).symm
   rw [h, reconstruction_localization, hT k]
 
-/-- The `B^s_{p,q}` spaces of `A` are closed in the product of copies of `B^s_{p,q}(E, ℂ)`. -/
+/-- The $`B^s_{p,q}` spaces of {lean}`A` are closed in the product of copies of
+$`B^s_{p,q}(E, \mathbb{C})`. -/
 theorem isClosed_besovSpace :
     IsClosed (A.besovSpace φ s p q :
       Set (ι × Fin (Module.finrank ℝ F) → BesovSpace ℂ φ s p q)) :=
@@ -327,7 +342,7 @@ instance : CompleteSpace (A.besovSpace φ s p q) :=
   (A.isClosed_besovSpace φ s p q).completeSpace_coe
 
 /-- The functional on bundle tests represented by an element of the Besov space
-`TauCeti.SquareChartPartition.besovSpace`: the reconstruction of its components. -/
+{name}`TauCeti.SquareChartPartition.besovSpace`: the reconstruction of its components. -/
 def besovToDistribution : A.besovSpace φ s p q →ₗ[ℝ] (BundleTest I F V →L_c[ℝ] ℝ) where
   toFun u := A.reconstruction fun l ↦ (u.val l).toDistr
   map_add' u u' := by
@@ -343,7 +358,7 @@ theorem besovToDistribution_apply (u : A.besovSpace φ s p q) :
     A.besovToDistribution φ s p q u = A.reconstruction fun l ↦ (u.val l).toDistr :=
   (rfl)
 
-/-- The localizations of the functional represented by `u` are the components of `u`. -/
+/-- The localizations of the functional represented by {lean}`u` are the components of {lean}`u`. -/
 @[simp]
 theorem localization_besovToDistribution (u : A.besovSpace φ s p q)
     (k : ι × Fin (Module.finrank ℝ F)) :
@@ -359,8 +374,8 @@ theorem besovToDistribution_injective : Function.Injective (A.besovToDistributio
   fun u u' h ↦ Subtype.ext <| funext fun k ↦ BesovSpace.ext <| by
     rw [← A.localization_besovToDistribution φ u k, ← A.localization_besovToDistribution φ u' k, h]
 
-/-- The element of the Besov space representing a functional which is `B^s_{p,q}` with respect to
-`A`: the tuple of its localizations. -/
+/-- The element of the Besov space representing a functional which is $`B^s_{p,q}` with respect to
+{lean}`A`: the tuple of its localizations. -/
 def ofMemBesov {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.MemBesov φ s p q T) :
     A.besovSpace φ s p q :=
   ⟨fun k ↦ (hT.localization k.1 k.2).toBesovSpace, fun k ↦ by
@@ -384,8 +399,8 @@ theorem ofMemBesov_besovToDistribution (u : A.besovSpace φ s p q) :
   A.besovToDistribution_injective φ (A.besovToDistribution_ofMemBesov φ _)
 
 variable (s p q) in
-/-- The functionals represented by the Besov space are exactly those which are `B^s_{p,q}` with
-respect to `A`. -/
+/-- The functionals represented by the Besov space are exactly those which are $`B^s_{p,q}` with
+respect to {lean}`A`. -/
 theorem range_besovToDistribution :
     LinearMap.range (A.besovToDistribution φ s p q) = A.memBesovSubmodule φ s p q :=
   Submodule.ext fun _ ↦ ⟨by rintro ⟨u, rfl⟩; exact A.memBesov_besovToDistribution φ u,
@@ -393,7 +408,7 @@ theorem range_besovToDistribution :
 
 variable (s p q) in
 /-- The Besov space is linearly equivalent to the space of functionals on bundle tests that are
-`B^s_{p,q}` with respect to `A`. -/
+$`B^s_{p,q}` with respect to {lean}`A`. -/
 def besovSpaceEquiv : A.besovSpace φ s p q ≃ₗ[ℝ] A.memBesovSubmodule φ s p q :=
   (LinearEquiv.ofInjective _ (A.besovToDistribution_injective φ)).trans
     (LinearEquiv.ofEq _ _ (A.range_besovToDistribution φ s p q))
@@ -423,8 +438,8 @@ theorem norm_besovSpace_le_iff {u : A.besovSpace φ s p q} {C : ℝ} (hC : 0 ≤
   rw [← Submodule.norm_coe]
   exact pi_norm_le_iff_of_nonneg hC
 
-/-- **The pinned norm.** The `B^s_{p,q}` norm of a functional which is `B^s_{p,q}` with respect to
-`A` is the largest `B^s_{p,q}(E, ℂ)` norm of its localizations `χᵢ Tᵢⱼ`. -/
+/-- *The pinned norm.* The $`B^s_{p,q}` norm of a functional which is $`B^s_{p,q}` with respect to
+{lean}`A` is the largest $`B^s_{p,q}(E, \mathbb{C})` norm of its localizations $`\chi_i T_{ij}`. -/
 theorem norm_ofMemBesov_le_iff {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.MemBesov φ s p q T)
     {C : ℝ} (hC : 0 ≤ C) :
     ‖A.ofMemBesov φ hT‖ ≤ C ↔ ∀ i j, ‖(hT.localization i j).toBesovSpace‖ ≤ C := by
@@ -433,9 +448,9 @@ theorem norm_ofMemBesov_le_iff {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.Me
 
 /-! ### Componentwise maps -/
 
-/-- The componentwise application of a continuous linear map `f` between Euclidean Besov spaces
-which does not change the underlying tempered distribution, as a continuous linear map between the
-Besov spaces of `A`. -/
+/-- The componentwise application of a continuous linear map {lean}`f` between Euclidean Besov
+spaces which does not change the underlying tempered distribution, as a continuous linear map
+between the Besov spaces of {lean}`A`. -/
 private def mapOfToDistrEq {φ' : ContDiffBump (0 : E)} {s' : ℝ} {p' q' : ℝ≥0∞} [Fact (1 ≤ p')]
     [Fact (1 ≤ q')] (f : BesovSpace ℂ φ s p q →L[ℂ] BesovSpace ℂ φ' s' p' q')
     (hf : ∀ u, (f u).toDistr = u.toDistr) :
@@ -460,7 +475,7 @@ private theorem besovToDistribution_mapOfToDistrEq {φ' : ContDiffBump (0 : E)} 
       A.besovToDistribution φ s p q u := by
   simp only [besovToDistribution_apply, mapOfToDistrEq_apply, hf]
 
-/-- A componentwise map whose components are bounded by `C` is bounded by `C`. -/
+/-- A componentwise map whose components are bounded by {lean}`C` is bounded by {lean}`C`. -/
 private theorem norm_mapOfToDistrEq_apply_le {φ' : ContDiffBump (0 : E)} {s' : ℝ} {p' q' : ℝ≥0∞}
     [Fact (1 ≤ p')] [Fact (1 ≤ q')] (f : BesovSpace ℂ φ s p q →L[ℂ] BesovSpace ℂ φ' s' p' q')
     (hf : ∀ u, (f u).toDistr = u.toDistr) {C : ℝ} (hC : 0 ≤ C) (hfC : ∀ u, ‖f u‖ ≤ C * ‖u‖)
@@ -491,11 +506,13 @@ private theorem mapOfToDistrEq_comp_mapOfToDistrEq {φ' : ContDiffBump (0 : E)} 
 variable {s' : ℝ} {q' : ℝ≥0∞} [Fact (1 ≤ q')]
 
 variable (p) in
-/-- The **inclusion `B^s_{p,q} ⊆ B^{s'}_{p,q'}`** of the Besov spaces of `A`, for `s' ≤ s` and
-`q ≤ q'`: the inclusion `B^s_{p,q}(E, ℂ) ⊆ B^{s'}_{p,q'}(E, ℂ)` (`TauCeti.BesovSpace.inclusion`)
-in every component (`TauCeti.SquareChartPartition.besovInclusion_apply`). It represents the same
-functional on bundle tests (`TauCeti.SquareChartPartition.besovToDistribution_besovInclusion`)
-and does not increase the norm (`TauCeti.SquareChartPartition.norm_besovInclusion_le`). -/
+/-- The *inclusion $`B^s_{p,q} \subseteq B^{s'}_{p,q'}`* of the Besov spaces of {lean}`A`, for
+$`s' \le s` and $`q \le q'`: the inclusion
+$`B^s_{p,q}(E, \mathbb{C}) \subseteq B^{s'}_{p,q'}(E, \mathbb{C})`
+({name}`TauCeti.BesovSpace.inclusion`) in every component
+({forward}`TauCeti.SquareChartPartition.besovInclusion_apply`). It represents the same functional on
+bundle tests ({forward}`TauCeti.SquareChartPartition.besovToDistribution_besovInclusion`) and does
+not increase the norm ({forward}`TauCeti.SquareChartPartition.norm_besovInclusion_le`). -/
 def besovInclusion (hs : s' ≤ s) (hq : q ≤ q') :
     A.besovSpace φ s p q →L[ℝ] A.besovSpace φ s' p q' :=
   A.mapOfToDistrEq φ (BesovSpace.inclusion ℂ φ p hs hq) (BesovSpace.toDistr_inclusion hs hq)
@@ -506,7 +523,8 @@ theorem besovInclusion_apply (hs : s' ≤ s) (hq : q ≤ q') (u : A.besovSpace �
     (A.besovInclusion φ p hs hq u).val k = BesovSpace.inclusion ℂ φ p hs hq (u.val k) :=
   (rfl)
 
-/-- The inclusion `B^s_{p,q} ⊆ B^{s'}_{p,q'}` does not change the represented functional. -/
+/-- The inclusion $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` does not change the represented functional.
+-/
 @[simp]
 theorem besovToDistribution_besovInclusion (hs : s' ≤ s) (hq : q ≤ q')
     (u : A.besovSpace φ s p q) :
@@ -536,17 +554,18 @@ theorem besovInclusion_besovInclusion {s'' : ℝ} {q'' : ℝ≥0∞} [Fact (1 �
       A.besovInclusion φ p (hs'.trans hs) (hq.trans hq') u :=
   A.besovToDistribution_injective φ (by simp)
 
-/-- The inclusion `B^s_{p,q} ⊆ B^{s'}_{p,q'}` does not increase the norm. -/
+/-- The inclusion $`B^s_{p,q} \subseteq B^{s'}_{p,q'}` does not increase the norm. -/
 theorem norm_besovInclusion_le (hs : s' ≤ s) (hq : q ≤ q') : ‖A.besovInclusion φ p hs hq‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one <|
     A.norm_mapOfToDistrEq_apply_le φ _ _ zero_le_one fun u ↦
       (BesovSpace.norm_inclusion_le hs hq u).trans_eq (one_mul _).symm
 
 variable (p q q') in
-/-- The **inclusion `B^s_{p,q} ⊆ B^{s'}_{p,q'}`** of the Besov spaces of `A`, for `s' < s` and
-arbitrary fine indices `q, q'`: the inclusion `TauCeti.BesovSpace.inclusionOfLT` in every
-component. It represents the same functional on bundle tests and has norm at most
-`(1 - 2^{s' - s})⁻¹` (`TauCeti.SquareChartPartition.norm_besovInclusionOfLT_le`). -/
+/-- The *inclusion $`B^s_{p,q} \subseteq B^{s'}_{p,q'}`* of the Besov spaces of {lean}`A`, for
+$`s' < s` and arbitrary fine indices $`q, q'`: the inclusion
+{name}`TauCeti.BesovSpace.inclusionOfLT` in every component. It represents the same functional on
+bundle tests and has norm at most $`(1 - 2^{s' - s})^{-1}`
+({forward}`TauCeti.SquareChartPartition.norm_besovInclusionOfLT_le`). -/
 def besovInclusionOfLT (hs : s' < s) : A.besovSpace φ s p q →L[ℝ] A.besovSpace φ s' p q' :=
   A.mapOfToDistrEq φ (BesovSpace.inclusionOfLT ℂ φ p q q' hs) (BesovSpace.toDistr_inclusionOfLT hs)
 
@@ -557,7 +576,7 @@ theorem besovInclusionOfLT_apply (hs : s' < s) (u : A.besovSpace φ s p q)
       BesovSpace.inclusionOfLT ℂ φ p q q' hs (u.val k) :=
   (rfl)
 
-/-- The inclusion `B^s_{p,q} ⊆ B^{s'}_{p,q'}`, `s' < s`, does not change the represented
+/-- The inclusion $`B^s_{p,q} \subseteq B^{s'}_{p,q'}`, $`s' < s`, does not change the represented
 functional. -/
 @[simp]
 theorem besovToDistribution_besovInclusionOfLT (hs : s' < s) (u : A.besovSpace φ s p q) :
@@ -576,7 +595,8 @@ theorem besovInclusionOfLT_injective (hs : s' < s) :
     Function.Injective (A.besovInclusionOfLT φ p q q' hs) :=
   A.mapOfToDistrEq_injective φ _ _
 
-/-- The inclusion `B^s_{p,q} ⊆ B^{s'}_{p,q'}`, `s' < s`, has norm at most `(1 - 2^{s' - s})⁻¹`. -/
+/-- The inclusion $`B^s_{p,q} \subseteq B^{s'}_{p,q'}`, $`s' < s`, has norm at most
+$`(1 - 2^{s' - s})^{-1}`. -/
 theorem norm_besovInclusionOfLT_le (hs : s' < s) :
     ‖A.besovInclusionOfLT φ p q q' hs‖ ≤ (1 - 2 ^ (s' - s))⁻¹ := by
   have hC : (0 : ℝ) ≤ (1 - 2 ^ (s' - s))⁻¹ :=
@@ -588,11 +608,11 @@ theorem norm_besovInclusionOfLT_le (hs : s' < s) :
 /-! ### Change of bump function -/
 
 variable (s p q) in
-/-- **Independence of the bump function.** The Besov spaces of `A` built from two bump functions
-`φ` and `φ'` represent the same functionals on bundle tests, with equivalent norms: the
-componentwise isomorphism `TauCeti.BesovSpace.bumpEquiv` is an isomorphism of Banach spaces
+/-- *Independence of the bump function.* The Besov spaces of {lean}`A` built from two bump functions
+{lean}`φ` and {lean}`φ'` represent the same functionals on bundle tests, with equivalent norms: the
+componentwise isomorphism {name}`TauCeti.BesovSpace.bumpEquiv` is an isomorphism of Banach spaces
 between them which does not change the represented functional
-(`TauCeti.SquareChartPartition.besovToDistribution_besovBumpEquiv`). -/
+({forward}`TauCeti.SquareChartPartition.besovToDistribution_besovBumpEquiv`). -/
 def besovBumpEquiv (φ' : ContDiffBump (0 : E)) :
     A.besovSpace φ s p q ≃L[ℝ] A.besovSpace φ' s p q :=
   ContinuousLinearEquiv.ofContinuousLinearMap
@@ -641,11 +661,12 @@ theorem besovBumpEquiv_symm (φ' : ContDiffBump (0 : E)) :
 /-! ### Comparison with the Sobolev spaces -/
 
 variable (s) in
-/-- **`B^s_{2,2} = H^s` with equivalent norms.** The componentwise isomorphism
-`TauCeti.BesovSpace.besselPotentialSpaceEquiv` between `B^s_{2,2}(E, ℂ)` and `H^s(E, ℂ)` is an
-isomorphism of Banach spaces between the Besov space `B^s_{2,2}` and the Sobolev space `H^s` of
-the same partition `A`, which does not change the represented functional on bundle tests
-(`TauCeti.SquareChartPartition.toDistribution_besovSpaceEquivSobolevSpace`). -/
+/-- *$`B^s_{2,2} = H^s` with equivalent norms.* The componentwise isomorphism
+{name}`TauCeti.BesovSpace.besselPotentialSpaceEquiv` between $`B^s_{2,2}(E, \mathbb{C})` and
+$`H^s(E, \mathbb{C})` is an isomorphism of Banach spaces between the Besov space $`B^s_{2,2}` and
+the Sobolev space $`H^s` of the same partition {lean}`A`, which does not change the represented
+functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.toDistribution_besovSpaceEquivSobolevSpace`). -/
 def besovSpaceEquivSobolevSpace : A.besovSpace φ s 2 2 ≃L[ℝ] A.sobolevSpace s :=
   ContinuousLinearEquiv.ofContinuousLinearMap
     ((((PiLp.continuousLinearEquiv 2 ℂ _).symm.toContinuousLinearMap ∘L
@@ -678,7 +699,7 @@ theorem besovSpaceEquivSobolevSpace_symm_apply (v : A.sobolevSpace s)
       (BesovSpace.besselPotentialSpaceEquiv ℂ φ s).symm (v.val k) :=
   (rfl)
 
-/-- The isomorphism `B^s_{2,2} ≃ H^s` does not change the represented functional. -/
+/-- The isomorphism $`B^s_{2,2} \simeq H^s` does not change the represented functional. -/
 @[simp]
 theorem toDistribution_besovSpaceEquivSobolevSpace (u : A.besovSpace φ s 2 2) :
     A.toDistribution s (A.besovSpaceEquivSobolevSpace φ s u) =
@@ -692,7 +713,7 @@ theorem besovSpaceEquivSobolevSpace_ofMemBesov {T : BundleTest I F V →L_c[ℝ]
       A.ofMemSobolev s ((A.memBesov_two_two_iff_memSobolev φ).1 hT) :=
   A.toDistribution_injective s (by simp)
 
-/-- The inverse isomorphism `H^s ≃ B^s_{2,2}` does not change the represented functional. -/
+/-- The inverse isomorphism $`H^s \simeq B^s_{2,2}` does not change the represented functional. -/
 @[simp]
 theorem besovToDistribution_besovSpaceEquivSobolevSpace_symm (v : A.sobolevSpace s) :
     A.besovToDistribution φ s 2 2 ((A.besovSpaceEquivSobolevSpace φ s).symm v) =
@@ -706,13 +727,14 @@ theorem besovSpaceEquivSobolevSpace_symm_ofMemSobolev {T : BundleTest I F V →L
       A.ofMemBesov φ ((A.memBesov_two_two_iff_memSobolev φ).2 hT) :=
   A.besovToDistribution_injective φ (by simp)
 
-/-! ### Comparison with the Bessel-potential spaces `H^{s,p}` -/
+/-! ### Comparison with the Bessel-potential spaces $`H^{s,p}` -/
 
 variable (s p) in
-/-- **The inclusion `H^{s,p} ⊆ B^s_{p,∞}`** of the spaces of `A`, for every `1 ≤ p ≤ ∞`: the
-inclusion `BesselPotentialSpace.toBesovSpace` of `H^{s,p}(E, ℂ)` in `B^s_{p,∞}(E, ℂ)` in every
-component. It represents the same functional on bundle tests
-(`TauCeti.SquareChartPartition.besovToDistribution_besselPotentialSpaceToBesovSpace`). -/
+/-- *The inclusion $`H^{s,p} \subseteq B^s_{p,\infty}`* of the spaces of {lean}`A`, for every
+$`1 \le p \le \infty`: the inclusion {name}`BesselPotentialSpace.toBesovSpace` of
+$`H^{s,p}(E, \mathbb{C})` in $`B^s_{p,\infty}(E, \mathbb{C})` in every component. It represents the
+same functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.besovToDistribution_besselPotentialSpaceToBesovSpace`). -/
 def besselPotentialSpaceToBesovSpace : A.besselPotentialSpace s p →L[ℝ] A.besovSpace φ s p ∞ :=
   (((ContinuousLinearMap.pi fun k : ι × Fin (Module.finrank ℝ F) ↦
       BesselPotentialSpace.toBesovSpace φ ∘L
@@ -727,7 +749,7 @@ theorem besselPotentialSpaceToBesovSpace_apply (u : A.besselPotentialSpace s p)
       BesselPotentialSpace.toBesovSpace φ (u.val k) :=
   (rfl)
 
-/-- The inclusion `H^{s,p} ⊆ B^s_{p,∞}` does not change the represented functional. -/
+/-- The inclusion $`H^{s,p} \subseteq B^s_{p,\infty}` does not change the represented functional. -/
 @[simp]
 theorem besovToDistribution_besselPotentialSpaceToBesovSpace (u : A.besselPotentialSpace s p) :
     A.besovToDistribution φ s p ∞ (A.besselPotentialSpaceToBesovSpace φ s p u) =
@@ -748,10 +770,11 @@ theorem besselPotentialSpaceToBesovSpace_injective :
       ← A.besovToDistribution_besselPotentialSpaceToBesovSpace φ u', huu']
 
 variable (s p) in
-/-- **The inclusion `B^s_{p,1} ⊆ H^{s,p}`** of the spaces of `A`, for every `1 ≤ p ≤ ∞`: the
-inclusion `TauCeti.BesovSpace.toBesselPotentialSpace` of `B^s_{p,1}(E, ℂ)` in `H^{s,p}(E, ℂ)` in
-every component. It represents the same functional on bundle tests
-(`TauCeti.SquareChartPartition.besselPotentialToDistribution_besovSpaceToBesselPotentialSpace`).
+/-- *The inclusion $`B^s_{p,1} \subseteq H^{s,p}`* of the spaces of {lean}`A`, for every
+$`1 \le p \le \infty`: the inclusion {name}`TauCeti.BesovSpace.toBesselPotentialSpace` of
+$`B^s_{p,1}(E, \mathbb{C})` in $`H^{s,p}(E, \mathbb{C})` in every component. It represents the same
+functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.besselPotentialToDistribution_besovSpaceToBesselPotentialSpace`).
 -/
 def besovSpaceToBesselPotentialSpace : A.besovSpace φ s p 1 →L[ℝ] A.besselPotentialSpace s p :=
   (((ContinuousLinearMap.pi fun k : ι × Fin (Module.finrank ℝ F) ↦
@@ -767,7 +790,7 @@ theorem besovSpaceToBesselPotentialSpace_apply (u : A.besovSpace φ s p 1)
       BesovSpace.toBesselPotentialSpace (u.val k) :=
   (rfl)
 
-/-- The inclusion `B^s_{p,1} ⊆ H^{s,p}` does not change the represented functional. -/
+/-- The inclusion $`B^s_{p,1} \subseteq H^{s,p}` does not change the represented functional. -/
 @[simp]
 theorem besselPotentialToDistribution_besovSpaceToBesselPotentialSpace (u : A.besovSpace φ s p 1) :
     A.besselPotentialToDistribution s p (A.besovSpaceToBesselPotentialSpace φ s p u) =
@@ -795,10 +818,11 @@ section Independence
 
 variable {κ : Type*} [Fintype κ] {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **`B^s_{p,q}` with respect to a partition is local `B^s_{p,q}` regularity.** A real functional
-`T` on bundle tests is `B^s_{p,q}` with respect to the square chart partition `A` exactly when it is
-`B^s_{p,q}` near every point of `M` (`TauCeti.BundleTest.IsLocallyMemBesovAt`). In particular this
-does not depend on the partition (`TauCeti.SquareChartPartition.memBesov_iff_memBesov`). -/
+/-- *$`B^s_{p,q}` with respect to a partition is local $`B^s_{p,q}` regularity.* A real functional
+{lean}`T` on bundle tests is $`B^s_{p,q}` with respect to the square chart partition {lean}`A`
+exactly when it is $`B^s_{p,q}` near every point of {lean}`M`
+({name}`TauCeti.BundleTest.IsLocallyMemBesovAt`). In particular this does not depend on the
+partition ({forward}`TauCeti.SquareChartPartition.memBesov_iff_memBesov`). -/
 theorem memBesov_iff_forall_isLocallyMemBesovAt {T : BundleTest I F V →L_c[ℝ] ℝ} :
     A.MemBesov φ s p q T ↔ ∀ x, BundleTest.IsLocallyMemBesovAt φ s p q T x :=
   memBesov_iff.trans <| (A.forall_localization_iff_forall_isLocallyAt
@@ -808,16 +832,16 @@ theorem memBesov_iff_forall_isLocallyMemBesovAt {T : BundleTest I F V →L_c[ℝ
     fun _ _ _ ↦ Distribution.memBesov_cutoffTempered_of_forall_isLocallyMemBesovAt).trans <|
     forall_congr' fun _ ↦ BundleTest.isLocallyMemBesovAt_def.symm
 
-/-- **Smooth functionals are Besov of every order.** On a manifold without boundary, a real
-functional on bundle tests with empty singular support is `B^s_{p,q}` with respect to `A` for
-every real `s` and all `1 ≤ p, q ≤ ∞`. -/
+/-- *Smooth functionals are Besov of every order.* On a manifold without boundary, a real
+functional on bundle tests with empty singular support is $`B^s_{p,q}` with respect to {lean}`A` for
+every real {lean}`s` and all $`1 \le p, q \le \infty`. -/
 theorem memBesov_of_singularSupport_eq_empty [I.Boundaryless] {T : BundleTest I F V →L_c[ℝ] ℝ}
     (hT : BundleTest.singularSupport I T = ∅) : A.MemBesov φ s p q T :=
   (A.memBesov_iff_forall_isLocallyMemBesovAt φ).2 fun _ ↦
     BundleTest.isLocallyMemBesovAt_of_notMem_singularSupport <| by simp [hT]
 
-/-- **Independence of the partition.** A real functional on bundle tests is `B^s_{p,q}` with
-respect to one square chart partition of `V` exactly when it is `B^s_{p,q}` with respect to any
+/-- *Independence of the partition.* A real functional on bundle tests is $`B^s_{p,q}` with respect
+to one square chart partition of {lean}`V` exactly when it is $`B^s_{p,q}` with respect to any
 other. -/
 theorem memBesov_iff_memBesov (B : SquareChartPartition κ I F V)
     {T : BundleTest I F V →L_c[ℝ] ℝ} : A.MemBesov φ s p q T ↔ B.MemBesov φ s p q T := by
@@ -825,7 +849,7 @@ theorem memBesov_iff_memBesov (B : SquareChartPartition κ I F V)
 
 variable (s p q)
 
-/-- Two square chart partitions of `V` have the same `B^s_{p,q}` functionals. -/
+/-- Two square chart partitions of {lean}`V` have the same $`B^s_{p,q}` functionals. -/
 theorem memBesovSubmodule_eq (B : SquareChartPartition κ I F V) :
     A.memBesovSubmodule φ s p q = B.memBesovSubmodule φ s p q :=
   Submodule.ext fun _ ↦ A.memBesov_iff_memBesov φ B
@@ -854,13 +878,14 @@ private theorem besovToDistribution_besovSpaceLinearEquiv (B : SquareChartPartit
       A.besovToDistribution φ s p q u := by
   simp [besovSpaceLinearEquiv]
 
-/-- **Equivalence of the Besov spaces of two partitions.** The Besov spaces `B^s_{p,q}` of two
-square chart partitions `A` and `B` of `V` are isomorphic as Banach spaces, through the map sending
-an element of `A.besovSpace φ s p q` to the element of `B.besovSpace φ s p q` representing the
-same functional on bundle tests
-(`TauCeti.SquareChartPartition.besovToDistribution_besovSpaceCongr_apply`). So the pinned norms of
-the two partitions are equivalent (`TauCeti.SquareChartPartition.exists_norm_ofMemBesov_le`).
-Continuity comes from the closed graph theorem. -/
+/-- *Equivalence of the Besov spaces of two partitions.* The Besov spaces $`B^s_{p,q}` of two square
+chart partitions {lean}`A` and {lean}`B` of {lean}`V` are isomorphic as Banach spaces, through the
+map sending an element of {lean}`A.besovSpace φ s p q` to the element of
+{lean}`B.besovSpace φ s p q` representing the same functional on bundle tests
+({forward}`TauCeti.SquareChartPartition.besovToDistribution_besovSpaceCongr_apply`). So the pinned
+norms of the two partitions are equivalent
+({forward}`TauCeti.SquareChartPartition.exists_norm_ofMemBesov_le`). Continuity comes from the
+closed graph theorem. -/
 def besovSpaceCongr (B : SquareChartPartition κ I F V) :
     A.besovSpace φ s p q ≃L[ℝ] B.besovSpace φ s p q :=
   (A.besovSpaceLinearEquiv φ s p q B).toContinuousLinearEquivOfContinuous
@@ -881,8 +906,8 @@ theorem besovToDistribution_besovSpaceCongr_apply (B : SquareChartPartition κ I
       A.besovToDistribution φ s p q u :=
   A.besovToDistribution_besovSpaceLinearEquiv φ s p q B u
 
-/-- The identification sends the tuple of localizations of `T` with respect to `A` to its tuple of
-localizations with respect to `B`. -/
+/-- The identification sends the tuple of localizations of {lean}`T` with respect to {lean}`A` to
+its tuple of localizations with respect to {lean}`B`. -/
 @[simp]
 theorem besovSpaceCongr_ofMemBesov (B : SquareChartPartition κ I F V)
     {T : BundleTest I F V →L_c[ℝ] ℝ} (hT : A.MemBesov φ s p q T) :
@@ -898,15 +923,16 @@ theorem besovSpaceCongr_refl :
     A.besovSpaceCongr φ s p q A = ContinuousLinearEquiv.refl ℝ (A.besovSpace φ s p q) :=
   ContinuousLinearEquiv.ext <| funext fun _ ↦ A.besovToDistribution_injective φ (by simp)
 
-/-- The inverse of the identification from `A` to `B` is the identification from `B` to `A`. -/
+/-- The inverse of the identification from {lean}`A` to {lean}`B` is the identification from
+{lean}`B` to {lean}`A`. -/
 @[simp]
 theorem besovSpaceCongr_symm (B : SquareChartPartition κ I F V) :
     (A.besovSpaceCongr φ s p q B).symm = B.besovSpaceCongr φ s p q A :=
   ContinuousLinearEquiv.ext <| funext fun _ ↦ (A.besovSpaceCongr φ s p q B).symm_apply_eq.2 <|
     B.besovToDistribution_injective φ (by simp)
 
-/-- The identifications compose: going from `A` to `B` and then to `C` is going from `A` to
-`C`. -/
+/-- The identifications compose: going from {lean}`A` to {lean}`B` and then to {lean}`C` is going
+from {lean}`A` to {lean}`C`. -/
 @[simp]
 theorem besovSpaceCongr_trans {ν : Type*} [Fintype ν] (B : SquareChartPartition κ I F V)
     (C : SquareChartPartition ν I F V) :
@@ -914,9 +940,9 @@ theorem besovSpaceCongr_trans {ν : Type*} [Fintype ν] (B : SquareChartPartitio
       A.besovSpaceCongr φ s p q C :=
   ContinuousLinearEquiv.ext <| funext fun _ ↦ C.besovToDistribution_injective φ (by simp)
 
-/-- **Equivalence of the pinned norms.** For two square chart partitions `A` and `B` of `V`, the
-`B^s_{p,q}` norm of a functional with respect to `B` is bounded by a constant multiple of its
-`B^s_{p,q}` norm with respect to `A`. -/
+/-- *Equivalence of the pinned norms.* For two square chart partitions {lean}`A` and {lean}`B` of
+{lean}`V`, the $`B^s_{p,q}` norm of a functional with respect to {lean}`B` is bounded by a constant
+multiple of its $`B^s_{p,q}` norm with respect to {lean}`A`. -/
 theorem exists_norm_ofMemBesov_le (B : SquareChartPartition κ I F V) :
     ∃ C, ∀ (T : BundleTest I F V →L_c[ℝ] ℝ) (hA : A.MemBesov φ s p q T)
       (hB : B.MemBesov φ s p q T), ‖B.ofMemBesov φ hB‖ ≤ C * ‖A.ofMemBesov φ hA‖ :=

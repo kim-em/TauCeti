@@ -7,19 +7,25 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Geometry.Manifold.VectorBundle.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of fibre coordinates along vertical vectors
 
-Let `Φ` be a map from the total space of a vector bundle into a manifold `M`, and `ν : M → G` a
-function into a normed space such that `ν ∘ Φ` is linear, `w ↦ Λ w`, on the fibre over `b`. Then
-the derivative of `ν` at `Φ 0_b` sends the image under `dΦ` of the vertical vector `w` at `0_b`
-to `Λ w` (`TauCeti.Bundle.mvfderiv_mfderiv_zeroSectionTangentEquiv_symm`). The vertical vector is
-the velocity of the scalar line `t ↦ t • w` (`TauCeti.Bundle.zeroSectionTangentEquiv_symm_inr`),
-along which `ν ∘ Φ` is `t ↦ t • Λ w`.
+Let $`\Phi` be a map from the total space of a vector bundle into a manifold $`M`, and
+$`\nu : M \to G` a function into a normed space such that $`\nu \circ \Phi` is linear,
+$`w \mapsto \Lambda w`, on the fibre over $`b`. Then the derivative of $`\nu` at $`\Phi 0_b` sends
+the image under $`d\Phi` of the vertical vector $`w` at $`0_b` to $`\Lambda w`
+({forward}`TauCeti.Bundle.mvfderiv_mfderiv_zeroSectionTangentEquiv_symm`). The vertical vector is
+the velocity of the scalar line $`t \mapsto t \cdot w`
+({name}`TauCeti.Bundle.zeroSectionTangentEquiv_symm_inr`), along which $`\nu \circ \Phi` is
+$`t \mapsto t \cdot \Lambda w`.
 
 This reads off the derivative of a fibre coordinate of a tubular neighbourhood, such as
-`σ⁻¹ ∘ pr₂ ∘ e ∘ Φ⁻¹` for a trivialization `e` of the bundle, on the image of the fibres.
+$`\sigma^{-1} \circ pr_2 \circ e \circ \Phi^{-1}` for a trivialization $`e` of the bundle, on the
+image of the fibres.
 -/
 
 public section
@@ -40,10 +46,11 @@ variable {𝕜 B E H F EM HM M G : Type*} [NontriviallyNormedField 𝕜]
   {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **The derivative of a fibre coordinate along vertical vectors.** Let `Φ` be a map from the
-total space of a vector bundle into `M` and `ν : M → G` a function such that `ν ∘ Φ` restricts to
-a linear map `Λ` on the fibre over `b`. Then `dν` sends the image under `dΦ` of the vertical vector
-`w` at the zero vector over `b` to `Λ w`. -/
+/-- *The derivative of a fibre coordinate along vertical vectors.* Let {lean}`Φ` be a map from the
+total space of a vector bundle into {lean}`M` and $`\nu : M \to G` a function such that
+$`\nu \circ \Phi` restricts to a linear map {lean}`Λ` on the fibre over {lean}`b`. Then $`d\nu`
+sends the image under $`d\Phi` of the vertical vector {lean}`w` at the zero vector over {lean}`b` to
+{lean}`Λ w`. -/
 theorem mvfderiv_mfderiv_zeroSectionTangentEquiv_symm {Φ : TotalSpace F V → M} {ν : M → G}
     {b : B} (hΦ : MDifferentiableAt (I.prod 𝓘(𝕜, F)) IM Φ (zeroSection F V b))
     (hν : MDifferentiableAt IM 𝓘(𝕜, G) ν (Φ (zeroSection F V b)))

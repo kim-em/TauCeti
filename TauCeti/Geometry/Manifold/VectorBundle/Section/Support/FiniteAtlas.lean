@@ -9,56 +9,61 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.FiniteAtlas
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Complete
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Evaluation
 import TauCeti.Geometry.Manifold.VectorBundle.Section.FixedLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Banach space of `C^k` sections supported in a closed set
+# The Banach space of $`C^k` sections supported in a closed set
 
-Let `V` be a smooth vector bundle over a manifold `M`, which need not be compact, and let `C` be a
-closed subset of `M`, typically compact. A finite chart-frame atlas whose compact pieces have
-relative interiors covering `C` defines a finite-atlas `C^k` seminorm
-(`ContMDiffSection.finiteAtlasSeminorm`). On the `C^k` sections supported in `C`
-(`ContMDiffSection.supportedIn`) it is a norm, and every compact chart-frame `C^k` seminorm is
-bounded by a multiple of it
-(`ContMDiffSection.exists_chartCkSeminorm_le_finiteAtlasSeminorm_of_mem_supportedIn`), since
-these sections vanish off `C`. So the finite-atlas norm generates on them the topology induced by
-`ContMDiffSection.frameTopology`, of the atlas or of any covering frame system
-(`ContMDiffSection.withSeminorms_finiteAtlasSeminorm_supportedIn`,
-`ContMDiffSection.topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup_eq_induced`).
+Let $`V` be a smooth vector bundle over a manifold $`M`, which need not be compact, and let $`C` be
+a closed subset of $`M`, typically compact. A finite chart-frame atlas whose compact pieces have
+relative interiors covering $`C` defines a finite-atlas $`C^k` seminorm
+({name}`ContMDiffSection.finiteAtlasSeminorm`). On the $`C^k` sections supported in $`C`
+({name}`ContMDiffSection.supportedIn`) it is a norm, and every compact chart-frame $`C^k` seminorm
+is bounded by a multiple of it
+({name}`ContMDiffSection.exists_chartCkSeminorm_le_finiteAtlasSeminorm_of_mem_supportedIn`), since
+these sections vanish off $`C`. So the finite-atlas norm generates on them the topology induced by
+{name}`ContMDiffSection.frameTopology`, of the atlas or of any covering frame system
+({forward}`ContMDiffSection.withSeminorms_finiteAtlasSeminorm_supportedIn`,
+{forward}`ContMDiffSection.topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup_eq_induced`).
 
-This gives the sections supported in `C` the structure of a normed space
-(`ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup`,
-`ContMDiffSection.supportedInFiniteAtlasNormedSpace`). It is a Banach space over `ℝ` or `ℂ` when the
-model fibre is complete (`ContMDiffSection.completeSpace_supportedInFiniteAtlas`): the sections
-supported in `C` are closed in the complete space of all `C^k` sections. Evaluation
-`(s, x) ↦ s x` is `C^k` on the product of this Banach space with `M`
-(`ContMDiffSection.contMDiff_totalSpace_eval_supportedInFiniteAtlas`).
+This gives the sections supported in $`C` the structure of a normed space
+({forward}`ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup`,
+{forward}`ContMDiffSection.supportedInFiniteAtlasNormedSpace`). It is a Banach space over
+$`\mathbb{R}` or $`\mathbb{C}` when the model fibre is complete
+({forward}`ContMDiffSection.completeSpace_supportedInFiniteAtlas`): the sections supported in $`C`
+are closed in the complete space of all $`C^k` sections. Evaluation $`(s, x) \mapsto s x` is $`C^k`
+on the product of this Banach space with $`M`
+({forward}`ContMDiffSection.contMDiff_totalSpace_eval_supportedInFiniteAtlas`).
 
-On a compact manifold all `C^k` sections form a Banach space for a finite-atlas norm
-(`ContMDiffSection.finiteAtlasNormedAddCommGroup`). On a noncompact manifold the space of all
-`C^k` sections is only a Fréchet space, and the sections supported in a compact set are the Banach
+On a compact manifold all $`C^k` sections form a Banach space for a finite-atlas norm
+({name}`ContMDiffSection.finiteAtlasNormedAddCommGroup`). On a noncompact manifold the space of all
+$`C^k` sections is only a Fréchet space, and the sections supported in a compact set are the Banach
 spaces of perturbations to which parametric results for families of sections indexed by Banach
-manifolds apply. For instance, a perturbation `X₀ + s` of a vector field `X₀` by a field `s`
-supported in a compact set is a jointly `C^k` family indexed by this space.
+manifolds apply. For instance, a perturbation $`X_0 + s` of a vector field $`X_0` by a field $`s`
+supported in a compact set is a jointly $`C^k` family indexed by this space.
 
 ## Main definitions
 
-* `ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup` and
-  `ContMDiffSection.supportedInFiniteAtlasNormedSpace`: the normed space of `C^k` sections
-  supported in a closed set `C`, for a finite chart-frame atlas covering `C`.
+* {forward}`ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup` and
+  {forward}`ContMDiffSection.supportedInFiniteAtlasNormedSpace`: the normed space of $`C^k` sections
+  supported in a closed set $`C`, for a finite chart-frame atlas covering $`C`.
 
 ## Main results
 
-* `ContMDiffSection.withSeminorms_finiteAtlasSeminorm_supportedIn`,
-  `ContMDiffSection.topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup` and
-  `ContMDiffSection.topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup_eq_induced`: the norm
-  generates the frame topology induced on the sections supported in `C`.
-* `ContMDiffSection.completeSpace_supportedInFiniteAtlas`: completeness.
-* `ContMDiffSection.contMDiff_totalSpace_eval_supportedInFiniteAtlas`: evaluation is `C^k`.
+* {forward}`ContMDiffSection.withSeminorms_finiteAtlasSeminorm_supportedIn`,
+  {forward}`ContMDiffSection.topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup` and
+  {forward}`ContMDiffSection.topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup_eq_induced`:
+  the norm generates the frame topology induced on the sections supported in $`C`.
+* {forward}`ContMDiffSection.completeSpace_supportedInFiniteAtlas`: completeness.
+* {forward}`ContMDiffSection.contMDiff_totalSpace_eval_supportedInFiniteAtlas`: evaluation is
+  $`C^k`.
 
 ## References
 
-* R. Abraham and J. Robbin, *Transversal mappings and flows*, W. A. Benjamin, 1967, Chapter II
-  (Banach spaces of `C^k` sections and their evaluation maps).
+* R. Abraham and J. Robbin, _Transversal mappings and flows_, W. A. Benjamin, 1967, Chapter II
+  (Banach spaces of $`C^k` sections and their evaluation maps).
 -/
 
 public noncomputable section
@@ -89,12 +94,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 include hC hKC
 
-/-- **The finite-atlas `C^k` norm generates the frame topology on the sections supported in
-`C`.** Let the relative interiors of the compact pieces of a finite chart-frame atlas cover the
-closed set `C`. For every frame system `(e', U')` whose frame topology is finer than that of the
-atlas, for instance the atlas itself or any covering frame system, the topology induced by
-`ContMDiffSection.frameTopology e' U' hU'` on the `C^k` sections supported in `C` is generated by
-the finite-atlas `C^k` seminorm. -/
+/-- *The finite-atlas $`C^k` norm generates the frame topology on the sections supported in
+{lean}`C`.* Let the relative interiors of the compact pieces of a finite chart-frame atlas cover the
+closed set {lean}`C`. For every frame system $`(e', U')` whose frame topology is finer than that of
+the atlas, for instance the atlas itself or any covering frame system, the topology induced by
+{lean}`ContMDiffSection.frameTopology (I := I) (n := k) e' U' hU'` on the $`C^k` sections supported
+in {lean}`C` is generated by the finite-atlas $`C^k` seminorm. -/
 theorem withSeminorms_finiteAtlasSeminorm_supportedIn {κ : Type*}
     (e' : κ → Trivialization F (π F V)) [∀ j, MemTrivializationAtlas (e' j)]
     (U' : κ → Opens M) (hU' : ∀ j, (U' j : Set M) ⊆ (e' j).baseSet)
@@ -135,10 +140,11 @@ theorem withSeminorms_finiteAtlasSeminorm_supportedIn {κ : Type*}
       ((e' i).chartDerivativeSeminorm_le_chartCkSeminorm (hU' i) x L (Nat.cast_le.mp hm) le_rfl
         (s : Cₛ^k⟮I; F, V⟯)).trans (hD s s.property)
 
-/-- The normed group of `C^k` sections supported in a closed set `C`, with the `C^k` norm of a
-finite chart-frame atlas whose compact pieces have relative interiors covering `C`. Its topology is
-definitionally the topology induced by `ContMDiffSection.frameTopology e U hU`, and its additive
-group is that of the submodule `ContMDiffSection.supportedIn I F k V C`. -/
+/-- The normed group of $`C^k` sections supported in a closed set {lean}`C`, with the $`C^k` norm of
+a finite chart-frame atlas whose compact pieces have relative interiors covering {lean}`C`. Its
+topology is definitionally the topology induced by
+{lean}`ContMDiffSection.frameTopology (I := I) (n := k) e U hU`, and its additive group is that of
+the submodule {lean}`ContMDiffSection.supportedIn I F k V C`. -/
 @[expose, instance_reducible]
 def supportedInFiniteAtlasNormedAddCommGroup : NormedAddCommGroup (supportedIn I F k V C) :=
   letI : TopologicalSpace (supportedIn I F k V C) :=
@@ -158,8 +164,8 @@ def supportedInFiniteAtlasNormedAddCommGroup : NormedAddCommGroup (supportedIn I
     ((withSeminorms_finiteAtlasSeminorm_supportedIn k e U hU hC hKC e U hU le_rfl
       ).topologicalSpace_eq_iInf.trans ciInf_unique)
 
-/-- The normed space structure on the `C^k` sections supported in a closed set `C`, for a finite
-chart-frame atlas covering `C`. -/
+/-- The normed space structure on the $`C^k` sections supported in a closed set {lean}`C`, for a
+finite chart-frame atlas covering {lean}`C`. -/
 @[expose, instance_reducible]
 def supportedInFiniteAtlasNormedSpace :
     letI := supportedInFiniteAtlasNormedAddCommGroup (𝕜 := 𝕜) k e U hU hC hKC
@@ -168,15 +174,15 @@ def supportedInFiniteAtlasNormedSpace :
   { norm_smul_le a s :=
       (map_smul_eq_mul (finiteAtlasSeminorm e U hU c K k le_rfl) a (s : Cₛ^k⟮I; F, V⟯)).le }
 
-/-- The norm in `ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup` is the finite-atlas
-`C^k` seminorm. -/
+/-- The norm in {name}`ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup` is the
+finite-atlas $`C^k` seminorm. -/
 theorem norm_supportedInFiniteAtlas (s : supportedIn I F k V C) :
     letI := supportedInFiniteAtlasNormedAddCommGroup (𝕜 := 𝕜) k e U hU hC hKC
     ‖s‖ = finiteAtlasSeminorm e U hU c K k le_rfl (s : Cₛ^k⟮I; F, V⟯) :=
   (rfl)
 
-/-- The topology underlying `ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup` is induced
-by `ContMDiffSection.frameTopology e U hU`. -/
+/-- The topology underlying {name}`ContMDiffSection.supportedInFiniteAtlasNormedAddCommGroup` is
+induced by {lean}`ContMDiffSection.frameTopology (I := I) (n := k) e U hU`. -/
 @[simp]
 theorem topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup :
     (supportedInFiniteAtlasNormedAddCommGroup (𝕜 := 𝕜) k e U hU hC hKC
@@ -184,8 +190,8 @@ theorem topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup :
       = .induced Subtype.val (frameTopology (I := I) (n := k) e U hU) :=
   (rfl)
 
-/-- **The topology of the finite-atlas norm on the sections supported in `C` is induced by the
-frame topology** of any covering frame system. -/
+/-- *The topology of the finite-atlas norm on the sections supported in {lean}`C` is induced by the
+frame topology* of any covering frame system. -/
 theorem topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup_eq_induced
     [LocallyCompactSpace E] {κ : Type*}
     (e' : κ → Trivialization F (π F V)) [∀ j, MemTrivializationAtlas (e' j)]
@@ -201,10 +207,10 @@ theorem topologicalSpace_supportedInFiniteAtlasNormedAddCommGroup_eq_induced
       (frameTopology_le_of_cover e' U' hU' hcover' e U hU)).topologicalSpace_eq_iInf
         (t := .induced Subtype.val (frameTopology (I := I) (n := k) e' U' hU'))).symm
 
-/-- **Completeness of the sections supported in a closed set.** Over `ℝ` or `ℂ`, on a manifold
-modelled on a locally compact space, the `C^k` sections supported in a closed set `C` of a bundle
-with complete model fibre form a Banach space for the norm of any finite chart-frame atlas covering
-`C`. -/
+/-- *Completeness of the sections supported in a closed set.* Over $`\mathbb{R}` or $`\mathbb{C}`,
+on a manifold modelled on a locally compact space, the $`C^k` sections supported in a closed set
+{lean}`C` of a bundle with complete model fibre form a Banach space for the norm of any finite
+chart-frame atlas covering {lean}`C`. -/
 theorem completeSpace_supportedInFiniteAtlas [IsRCLikeNormedField 𝕜] [LocallyCompactSpace E]
     [CompleteSpace F] :
     letI := supportedInFiniteAtlasNormedAddCommGroup (𝕜 := 𝕜) k e U hU hC hKC
@@ -233,11 +239,12 @@ theorem completeSpace_supportedInFiniteAtlas [IsRCLikeNormedField 𝕜] [Locally
   rw [hunif]
   exact hclosed.completeSpace_coe
 
-/-- **Evaluation is `C^k` on the sections supported in `C`.** Let `V` be a smooth vector bundle
-over a boundaryless manifold `M` modelled on a locally compact space over `ℝ` or `ℂ`, and give the
-`C^k` sections supported in a closed set `C` the norm of a finite chart-frame atlas covering `C`.
-Then the evaluation map `(s, x) ↦ s x`, with values in the total space of `V`, is `C^k` on the
-product of this normed space with `M`. -/
+/-- *Evaluation is $`C^k` on the sections supported in {lean}`C`.* Let {lean}`V` be a smooth vector
+bundle over a boundaryless manifold {lean}`M` modelled on a locally compact space over $`\mathbb{R}`
+or $`\mathbb{C}`, and give the $`C^k` sections supported in a closed set {lean}`C` the norm of a
+finite chart-frame atlas covering {lean}`C`. Then the evaluation map $`(s, x) \mapsto s x`, with
+values in the total space of {lean}`V`, is $`C^k` on the product of this normed space with
+{lean}`M`. -/
 theorem contMDiff_totalSpace_eval_supportedInFiniteAtlas [IsRCLikeNormedField 𝕜] [I.Boundaryless]
     [LocallyCompactSpace E] :
     letI := supportedInFiniteAtlasNormedAddCommGroup (𝕜 := 𝕜) k e U hU hC hKC

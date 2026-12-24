@@ -11,27 +11,32 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density in the Sobolev `(0,1)`-forms
+# Density in the Sobolev $`(0,1)`-forms
 
-Let `M` be a complex curve without boundary and `V → M` a complex vector bundle with
-finite-dimensional model fibre `F`, smooth as a real vector bundle, with a finite bundle atlas `A`,
-and `1 ≤ p < ∞`.
+Let $`M` be a complex curve without boundary and $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F`, smooth as a real vector bundle, with a finite bundle atlas
+$`A`, and $`1 \le p < \infty`.
 
-* The inclusion `W^{k+d,p}(Σ, Λ^{0,1} ⊗ V) → W^{k,p}(Σ, Λ^{0,1} ⊗ V)` forgetting `d` weak
-  derivatives (`TauCeti.zeroOneLowerOrdersL`) has dense range
-  (`TauCeti.denseRange_zeroOneLowerOrdersL`): the `(0,1)`-projection is onto and commutes with
-  lowering the order, and lowering the order of one-forms has dense range
-  (`TauCeti.SobolevSection.denseRange_lowerOrdersL`).
-* The Sobolev forms of `C^∞` `(0,1)`-forms are dense in `W^{k,p}(Σ, Λ^{0,1} ⊗ V)`
-  (`TauCeti.dense_ofContMDiffSection_zeroOneSobolevSections`): the `(0,1)`-projection of the
-  Sobolev form of a smooth one-form `σ` is the Sobolev form of its pointwise `(0,1)`-part
-  `x ↦ (σ x)^{0,1}` (`TauCeti.zeroOnePartSobolevL_ofContMDiffSection`), a `Cᵏ` section by
-  `ContMDiffSection.map` since the projection is smooth on the total space
-  (`TauCeti.SmoothAlmostComplexStructure.contMDiff_totalSpace_zeroOnePart`, `k ≤ ∞`), and smooth
-  one-forms are dense. With `Continuous.ext_on`, continuous maps out of the Sobolev
-  `(0,1)`-forms are determined by their values on smooth `(0,1)`-forms, as used for extending
+* The inclusion
+  $`W^{k+d,p}(\Sigma, \Lambda^{0,1} \otimes V) \to W^{k,p}(\Sigma, \Lambda^{0,1} \otimes V)`
+  forgetting $`d` weak derivatives ({name}`TauCeti.zeroOneLowerOrdersL`) has dense range
+  ({forward}`TauCeti.denseRange_zeroOneLowerOrdersL`): the $`(0,1)`-projection is onto and commutes
+  with lowering the order, and lowering the order of one-forms has dense range
+  ({name}`TauCeti.SobolevSection.denseRange_lowerOrdersL`).
+* The Sobolev forms of $`C^{\infty}` $`(0,1)`-forms are dense in
+  $`W^{k,p}(\Sigma, \Lambda^{0,1} \otimes V)`
+  ({forward}`TauCeti.dense_ofContMDiffSection_zeroOneSobolevSections`): the $`(0,1)`-projection of
+  the Sobolev form of a smooth one-form $`\sigma` is the Sobolev form of its pointwise $`(0,1)`-part
+  $`x \mapsto (\sigma x)^{0,1}` ({forward}`TauCeti.zeroOnePartSobolevL_ofContMDiffSection`), a
+  $`C^k` section by {name}`ContMDiffSection.map` since the projection is smooth on the total space
+  ({name}`TauCeti.SmoothAlmostComplexStructure.contMDiff_totalSpace_zeroOnePart`, $`k \le \infty`),
+  and smooth one-forms are dense. With {name}`Continuous.ext_on`, continuous maps out of the Sobolev
+  $`(0,1)`-forms are determined by their values on smooth $`(0,1)`-forms, as used for extending
   identities such as Green's formula from smooth forms.
 -/
 
@@ -59,8 +64,8 @@ local instance instVectorBundleRealZeroOneDensity : VectorBundle ℝ F V :=
 variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℂ)] (A : FiniteBundleAtlas ℂ M F V) (μ : Measure ℂ)
   [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)] (k : ℕ)
 
-/-- **Lowering the order of `(0,1)`-forms has dense range.** For `1 ≤ p < ∞`, the `W^{k+d,p}`
-`(0,1)`-forms are dense in the `W^{k,p}` `(0,1)`-forms. -/
+/-- *Lowering the order of $`(0,1)`-forms has dense range.* For $`1 \le p < \infty`, the
+$`W^{k+d,p}` $`(0,1)`-forms are dense in the $`W^{k,p}` $`(0,1)`-forms. -/
 theorem denseRange_zeroOneLowerOrdersL (hp : p ≠ ⊤) (d : ℕ) :
     DenseRange (zeroOneLowerOrdersL A μ p k d) := by
   have h := (zeroOnePartSobolevL_surjective (A := A) (μ := μ) (p := p) (k := k)).denseRange.comp
@@ -70,15 +75,15 @@ theorem denseRange_zeroOneLowerOrdersL (hp : p ≠ ⊤) (d : ℕ) :
   rintro _ ⟨w, rfl⟩
   exact ⟨_, zeroOneLowerOrdersL_zeroOnePartSobolevL d w⟩
 
-/-! ### Smooth `(0,1)`-forms are dense -/
+/-! ## Smooth $`(0,1)`-forms are dense -/
 
 open SmoothAlmostComplexStructure
 
 variable [∀ x, ContinuousSMul ℂ (V x)]
 
 omit [T2Space M] in
-/-- **The `(0,1)`-projection of a `Cᵏ` one-form** is the Sobolev form of its pointwise
-`(0,1)`-part. -/
+/-- *The $`(0,1)`-projection of a $`C^k` one-form* is the Sobolev form of its pointwise
+$`(0,1)`-part. -/
 theorem zeroOnePartSobolevL_ofContMDiffSection
     (σ : Cₛ^k⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F, fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯) :
     (zeroOnePartSobolevL A μ p k (SobolevSection.ofContMDiffSection A.tangentHom μ p k σ) :
@@ -101,8 +106,9 @@ theorem zeroOnePartSobolevL_ofContMDiffSection
     funext (ContMDiffSection.map_apply _ _ σ)] at h
   exact (chartValueL_zeroOnePartSobolevL_ae_coord (hσ σ)).trans h.symm
 
-/-- **Smooth `(0,1)`-forms are dense in the Sobolev `(0,1)`-forms.** For `1 ≤ p < ∞` and every
-order `k`, the Sobolev forms of `C^∞` `(0,1)`-forms are dense in `W^{k,p}(Σ, Λ^{0,1} ⊗ V)`. -/
+/-- *Smooth $`(0,1)`-forms are dense in the Sobolev $`(0,1)`-forms.* For $`1 \le p < \infty` and
+every order {lean}`k`, the Sobolev forms of $`C^{\infty}` $`(0,1)`-forms are dense in
+$`W^{k,p}(\Sigma, \Lambda^{0,1} \otimes V)`. -/
 theorem dense_ofContMDiffSection_zeroOneSobolevSections (hp : p ≠ ⊤) :
     Dense {w : zeroOneSobolevSections A μ p k |
       ∃ σ : Cₛ^∞⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F, fun x : M ↦ TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] V x⟯,

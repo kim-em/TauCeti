@@ -11,32 +11,35 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Existen
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Cokernel
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of a real Cauchy–Riemann operator on a line bundle of large degree
 
-Let `L` be a smooth complex line bundle over a compact connected Riemann surface `M` and `D` a
-smooth real Cauchy–Riemann operator on `L`, realized as
-`D : W^{1,p}(M, L) → Lᵖ(M, Λ^{0,1} ⊗ L)`, `1 < p < ∞`
-(`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). If `c₁(L)[M] + χ(M) > 0`, then `D` is onto
-(`TauCeti.IsRealCauchyRiemannOperator.`
-`sobolevL_surjective_of_evalFundamentalClass_add_eulerChar_pos`).
+Let $`L` be a smooth complex line bundle over a compact connected Riemann surface $`M` and $`D` a
+smooth real Cauchy–Riemann operator on $`L`, realized as
+$`D : W^{1,p}(M, L) \to L^p(M, \Lambda^{0,1} \otimes L)`, $`1 < p < \infty`
+({name}`TauCeti.IsRealCauchyRiemannOperator.sobolevL`). If $`c_1(L)[M] + \chi(M) > 0`, then $`D` is
+onto ({name}`TauCeti.IsRealCauchyRiemannOperator`.
+{forward (full := TauCeti.IsRealCauchyRiemannOperator.sobolevL_surjective_of_evalFundamentalClass_add_eulerChar_pos)}`sobolevL_surjective_of_evalFundamentalClass_add_eulerChar_pos`).
 
-This is the surjectivity half of the vanishing theorem for line bundles, McDuff–Salamon,
-Theorem C.1.10 (iii), whose injectivity half is
-`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`: in
-terms of the Maslov index `μ = 2 c₁(L)[M]`, `D` is onto when `μ + 2χ(M) > 0`. The realization
-involves no metric. Choosing a metric on `M` for which its complex structure is an isometry, a
-Hermitian metric on `L` and a smooth metric connection on `L`, the cokernel of `D` has the dimension
-of the kernel of the formal adjoint `D*` on smooth `(0,1)`-forms
-(`TauCeti.IsRealCauchyRiemannOperator.finrank_quotient_range_sobolevL_eq_finrank_kerFormalAdjoint`),
-and that kernel is zero when `c₁(L)[M] + χ(M) > 0`, by the zero count for its elements
-(`TauCeti.IsRealCauchyRiemannOperator.`
-`eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero`).
+This is the surjectivity half of the vanishing theorem for line bundles, McDuff–Salamon, Theorem
+C.1.10 (iii), whose injectivity half is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.ZeroCount")}`TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_complexEulerClass_neg`:
+in terms of the Maslov index $`\mu = 2 c_1(L)[M]`, $`D` is onto when $`\mu + 2\chi(M) > 0`. The
+realization involves no metric. Choosing a metric on $`M` for which its complex structure is an
+isometry, a Hermitian metric on $`L` and a smooth metric connection on $`L`, the cokernel of $`D`
+has the dimension of the kernel of the formal adjoint $`D^*` on smooth $`(0,1)`-forms
+({name}`TauCeti.IsRealCauchyRiemannOperator.finrank_quotient_range_sobolevL_eq_finrank_kerFormalAdjoint`),
+and that kernel is zero when $`c_1(L)[M] + \chi(M) > 0`, by the zero count for its elements
+({name}`TauCeti.IsRealCauchyRiemannOperator`.
+{name (full := TauCeti.IsRealCauchyRiemannOperator.eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero)}`eq_zero_of_evalFundamentalClass_add_eulerChar_pos_of_formalAdjoint_eq_zero`).
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52 (2012), Theorem C.1.10 (iii) and its proof (p. 603).
 -/
 
@@ -77,8 +80,8 @@ variable [RiemannianBundle L] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘
   [_root_.CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
 
 include hD hDs in
-/-- The vanishing theorem for compatible metrics on `M` and `L` and a smooth metric connection on
-`L`, through which the formal adjoint `D*` computes the cokernel. -/
+/-- The vanishing theorem for compatible metrics on {lean}`M` and {lean}`L` and a smooth metric
+connection on {lean}`L`, through which the formal adjoint $`D^*` computes the cokernel. -/
 private theorem sobolevL_surjective_of_isMetricCompatible [CompactSpace M] [ConnectedSpace M]
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hcov : cov.IsMetricCompatible)
     (hJ : ∀ x (u v : TangentSpace 𝓘(ℝ, ℂ) x),
@@ -103,10 +106,11 @@ private theorem sobolevL_surjective_of_isMetricCompatible [CompactSpace M] [Conn
 end Metric
 
 include hD hDs in
-/-- **The vanishing theorem for line bundles, surjectivity half** (McDuff–Salamon, Theorem
-C.1.10 (iii), on a closed surface). On a compact connected Riemann surface `M`, for `1 < p < ∞`, a
-smooth real Cauchy–Riemann operator `D : W^{1,p}(M, L) → Lᵖ(M, Λ^{0,1} ⊗ L)` on a complex line
-bundle `L` with `c₁(L)[M] + χ(M) > 0` is onto. -/
+/-- *The vanishing theorem for line bundles, surjectivity half* (McDuff–Salamon, Theorem C.1.10
+(iii), on a closed surface). On a compact connected Riemann surface {lean}`M`, for
+$`1 < p < \infty`, a smooth real Cauchy–Riemann operator
+$`D : W^{1,p}(M, L) \to L^p(M, \Lambda^{0,1} \otimes L)` on a complex line bundle {lean}`L` with
+$`c_1(L)[M] + \chi(M) > 0` is onto. -/
 theorem sobolevL_surjective_of_evalFundamentalClass_add_eulerChar_pos [CompactSpace M]
     [ConnectedSpace M] (hp : 1 < p) (hp_top : p ≠ ⊤)
     (hpos : 0 < ((complexHomologicalOrientation M).evalFundamentalClass Complex.finrank_real_complex

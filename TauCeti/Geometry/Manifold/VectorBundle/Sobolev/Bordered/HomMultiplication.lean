@@ -15,60 +15,65 @@ import TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Supercritical
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Density
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Rellich
 import TauCeti.Analysis.Sobolev.Local.Wkp.HalfDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by Sobolev coefficients over a surface with boundary
 
-Let `M` be a `Cⁿ` manifold modelled on the closed upper half-plane, for instance a compact surface
-with boundary, let `V₁` and `V₂` be `Cⁿ` real vector bundles over `M` with finite-dimensional model
-fibres, and let `A` be a finite bundle atlas of `V₁` whose chart domains have closures in the base
-sets of the preferred trivializations of `V₂`. For `1 < p < ∞` and orders `k ≤ n` with `kp > 2`, a
-section `α` of the bundle `x ↦ V₁ x →L[ℝ] V₂ x` in `W^{k,p}` acts on sections `ξ` of `V₁` in
-`W^{k,p}` by `x ↦ α x (ξ x)`, giving a section of `V₂` in `W^{k,p}`, and this is a bounded bilinear
-map (`TauCeti.BorderedSobolevSection.homMulL`). This is multiplication by `W^{k,p}` coefficients
-for `kp > 2`, up to the boundary.
+Let $`M` be a $`C^n` manifold modelled on the closed upper half-plane, for instance a compact
+surface with boundary, let $`V_1` and $`V_2` be $`C^n` real vector bundles over $`M` with
+finite-dimensional model fibres, and let $`A` be a finite bundle atlas of $`V_1` whose chart domains
+have closures in the base sets of the preferred trivializations of $`V_2`. For $`1 < p < \infty` and
+orders $`k \le n` with $`kp > 2`, a section $`\alpha` of the bundle $`x \mapsto` the space of
+continuous $`\mathbb{R}`-linear maps from $`V_1(x)` to $`V_2(x)` in $`W^{k,p}` acts on sections
+$`\xi` of $`V_1` in $`W^{k,p}` by $`x \mapsto \alpha(x)(\xi(x))`, giving a section of $`V_2` in
+$`W^{k,p}`, and this is a bounded bilinear map ({forward}`TauCeti.BorderedSobolevSection.homMulL`).
+This is multiplication by $`W^{k,p}` coefficients for $`kp > 2`, up to the boundary.
 
-For `2 < p < ∞` and `1 < q ≤ p`, a `W^{k,p}` hom section acts on `W^{k+1,q}` with values in
-`W^{k,q}` (`TauCeti.BorderedSobolevSection.mixedHomMulL`). At order zero the resulting operator
-from `W^{1,q}` to `L^q` is compact on a smooth Hausdorff bordered surface. For continuous
-coefficients it factors through the bordered Rellich inclusion. For rough coefficients it is
-an operator-norm limit of these compact operators.
+For $`2 < p < \infty` and $`1 < q \le p`, a $`W^{k,p}` hom section acts on $`W^{k+1,q}` with values
+in $`W^{k,q}` ({forward}`TauCeti.BorderedSobolevSection.mixedHomMulL`). At order zero the resulting
+operator from $`W^{1,q}` to $`L^q` is compact on a smooth Hausdorff bordered surface. For continuous
+coefficients it factors through the bordered Rellich inclusion. For rough coefficients it is an
+operator-norm limit of these compact operators.
 
 ## The argument
 
-The product lies in `W^{k,p}(V₂)` (`TauCeti.BorderedSobolevSection.hasAeProducts_hom`): in chart `j`
-both factors lie in the local Sobolev classes up to the real axis on the part of the target of the
-extended chart lying over the base sets of the bundle charts
-(`TauCeti.FiniteBundleAtlas.memWkpLoc_halfCoord_extChartAt_target`), so their product does
-(`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane`), and the closure of the chart image is a
-compact subset of that part. Boundedness needs no further estimate: the product of Sobolev
+The product lies in $`W^{k,p}(V_2)` ({forward}`TauCeti.BorderedSobolevSection.hasAeProducts_hom`):
+in chart $`j` both factors lie in the local Sobolev classes up to the real axis on the part of the
+target of the extended chart lying over the base sets of the bundle charts
+({name}`TauCeti.FiniteBundleAtlas.memWkpLoc_halfCoord_extChartAt_target`), so their product does
+({name}`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane`), and the closure of the chart image is
+a compact subset of that part. Boundedness needs no further estimate: the product of Sobolev
 sections with these chart data is bounded by the closed graph theorem
-(`TauCeti.SectionChartData.bilinOfAeEq`).
+({name}`TauCeti.SectionChartData.bilinOfAeEq`).
 
 ## Main definitions
 
-* `TauCeti.BorderedSobolevSection.homMulL`: the action of `W^{k,p}` hom sections on `W^{k,p}`
-  sections, as a continuous bilinear map.
-* `TauCeti.BorderedSobolevSection.mixedHomMulL`: the bounded action of a `W^{k,p}` coefficient
-  on `W^{k+1,q}` sections.
-* `TauCeti.BorderedSobolevSection.boundedHomMulL`: the bounded action on order-zero spaces
+* {forward}`TauCeti.BorderedSobolevSection.homMulL`: the action of $`W^{k,p}` hom sections on
+  $`W^{k,p}` sections, as a continuous bilinear map.
+* {forward}`TauCeti.BorderedSobolevSection.mixedHomMulL`: the bounded action of a $`W^{k,p}`
+  coefficient on $`W^{k+1,q}` sections.
+* {forward}`TauCeti.BorderedSobolevSection.boundedHomMulL`: the bounded action on order-zero spaces
   at any Hölder triple of exponents.
 
 ## Main results
 
-* `TauCeti.BorderedSobolevSection.hasAeProducts_hom_of_halfPlane`: a local product rule on
+* {forward}`TauCeti.BorderedSobolevSection.hasAeProducts_hom_of_halfPlane`: a local product rule on
   half-plane patches, for any exponents and orders, gives products of sections.
-* `TauCeti.BorderedSobolevSection.hasAeProducts_hom`: the products lie in `W^{k,p}(V₂)`.
-* `TauCeti.BorderedSobolevSection.chartValueL_homMulL_ae`,
-  `TauCeti.BorderedSobolevSection.chartValueL_homMulL_ae_halfCoord`: in every chart the product is
-  the pointwise application of the chart data, and of section representatives.
-* `TauCeti.BorderedSobolevSection.exists_norm_homMulL_apply_le`: `‖α ξ‖ ≤ C ‖α‖ ‖ξ‖`.
-* `TauCeti.BorderedSobolevSection.isCompactOperator_mixedHomMulL`: the compact action of a
-  fixed rough coefficient from `W^{1,q}` to `L^q`.
+* {forward}`TauCeti.BorderedSobolevSection.hasAeProducts_hom`: the products lie in $`W^{k,p}(V_2)`.
+* {forward}`TauCeti.BorderedSobolevSection.chartValueL_homMulL_ae`,
+  {forward}`TauCeti.BorderedSobolevSection.chartValueL_homMulL_ae_halfCoord`: in every chart the
+  product is the pointwise application of the chart data, and of section representatives.
+* {forward}`TauCeti.BorderedSobolevSection.exists_norm_homMulL_apply_le`:
+  $`\|\alpha \xi\| \le C \|\alpha\| \|\xi\|`.
+* {forward}`TauCeti.BorderedSobolevSection.isCompactOperator_mixedHomMulL`: the compact action of a
+  fixed rough coefficient from $`W^{1,q}` to $`L^q`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition B.1.19 and Appendix C.1.
 -/
 
@@ -172,12 +177,13 @@ theorem chartProduct_hom (α : BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p�
     α ξ i z).trans ?_
   rw [ContinuousLinearMap.id_apply]
 
-/-- **Products from a local product rule.** Let `1 ≤ n`, `a ≤ n` and `b ≤ n`. Suppose that on
-every half-plane patch `Ω ∩ {0 ≤ im}`, applying a `W^{a,p₁}_loc` field of linear maps to a
-`W^{b,p₂}_loc` map gives a `W^{c,p₃}_loc` map. Then for a `W^{a,p₁}` section `α` of the hom
-bundle and a `W^{b,p₂}` section `ξ` of `V₁`, some `W^{c,p₃}` section of `V₂` has, in every
-chart, chart data equal almost everywhere to the pointwise application of the chart data of `α`
-to those of `ξ`. -/
+/-- *Products from a local product rule.* Let $`1 \le n`, $`a \le n` and $`b \le n`. Suppose that on
+every half-plane patch $`\Omega \cap \{0 \le \operatorname{im}\}`, applying a
+$`W^{a,p_1}_{\mathrm{loc}}` field of linear maps to a $`W^{b,p_2}_{\mathrm{loc}}` map gives a
+$`W^{c,p_3}_{\mathrm{loc}}` map. Then for a $`W^{a,p_1}` section $`\alpha` of the hom bundle and a
+$`W^{b,p_2}` section $`\xi` of {lean}`V₁`, some $`W^{c,p_3}` section of {lean}`V₂` has, in every
+chart, chart data equal almost everywhere to the pointwise application of the chart data of
+$`\alpha` to those of $`\xi`. -/
 theorem hasAeProducts_hom_of_halfPlane (hn : 1 ≤ n) (ha : a ≤ n) (hb : b ≤ n)
     (hprod : ∀ {Ω : Opens ℂ} {f : ℂ → F₁ →L[ℝ] F₂} {g : ℂ → F₁},
       MemWkpLoc p₁ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) a f →
@@ -262,14 +268,14 @@ variable {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] {k : ℕ}
 omit [FiniteDimensional ℝ F₁] [FiniteDimensional ℝ F₂] [IsManifold closedUpperHalfPlaneModel n M]
   [ContMDiffVectorBundle n F₁ V₁ closedUpperHalfPlaneModel]
   [ContMDiffVectorBundle n F₂ V₂ closedUpperHalfPlaneModel] [Fact (1 ≤ (p : ℝ≥0∞))] in
-/-- `kp > 2` forces `k ≥ 1`, so `k ≤ n` gives `1 ≤ n`. -/
+/-- $`kp > 2` forces $`k \ge 1`, so $`k \le n` gives $`1 \le n`. -/
 private theorem one_le_of_two_lt_mul (hkn : k ≤ n) (hkp : 2 < (k : ℝ≥0) * p) : 1 ≤ n :=
   (Nat.one_le_iff_ne_zero.2 fun hk ↦ by simp [hk] at hkp).trans hkn
 
-/-- **Products lie in `W^{k,p}`.** For `1 < p`, orders `k ≤ n` with `kp > 2`, a `W^{k,p}`
-section `α` of the hom bundle and a `W^{k,p}` section `ξ` of `V₁`, some `W^{k,p}` section of `V₂`
-has, in every chart, chart data equal almost everywhere to the pointwise application of the chart
-data of `α` to those of `ξ`. -/
+/-- *Products lie in $`W^{k,p}`.* For $`1 < p`, orders $`k \le n` with $`kp > 2`, a $`W^{k,p}`
+section $`\alpha` of the hom bundle and a $`W^{k,p}` section $`\xi` of {lean}`V₁`, some $`W^{k,p}`
+section of {lean}`V₂` has, in every chart, chart data equal almost everywhere to the pointwise
+application of the chart data of $`\alpha` to those of $`\xi`. -/
 theorem hasAeProducts_hom (hkn : k ≤ n) (hp : 1 < p) (hkp : 2 < (k : ℝ≥0) * p) :
     (A.ofBaseSet h).halfSectionChartData.HasAeProducts (A.hom (𝕜 := ℝ) h).halfSectionChartData
       A.halfSectionChartData (ContinuousLinearMap.id ℝ (F₁ →L[ℝ] F₂)) (fun i ↦ i) (fun i ↦ i)
@@ -277,9 +283,9 @@ theorem hasAeProducts_hom (hkn : k ≤ n) (hp : 1 < p) (hkp : 2 < (k : ℝ≥0) 
   hasAeProducts_hom_of_halfPlane A h (one_le_of_two_lt_mul hkn hkp) hkn hkn
     fun hα hξ ↦ hα.clm_apply_of_two_lt_mul_halfPlane hp hkp hξ
 
-/-- **Multiplication by `W^{k,p}` coefficients.** For `1 < p`, orders `k ≤ n` with `kp > 2`,
-applying `W^{k,p}` sections of the bundle `x ↦ V₁ x →L[ℝ] V₂ x` to `W^{k,p}` sections of `V₁`
-pointwise is a continuous bilinear map into the `W^{k,p}` sections of `V₂`. -/
+/-- *Multiplication by $`W^{k,p}` coefficients.* For $`1 < p`, orders $`k \le n` with $`kp > 2`,
+applying $`W^{k,p}` sections of the bundle {lean}`fun x ↦ V₁ x →L[ℝ] V₂ x` to $`W^{k,p}` sections of
+{lean}`V₁` pointwise is a continuous bilinear map into the $`W^{k,p}` sections of {lean}`V₂`. -/
 def homMulL (hkn : k ≤ n) (hp : 1 < p) (hkp : 2 < (k : ℝ≥0) * p) :
     BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p k →L[ℝ] BorderedSobolevSection A p k →L[ℝ]
       BorderedSobolevSection (A.ofBaseSet h) p k :=
@@ -288,8 +294,8 @@ def homMulL (hkn : k ≤ n) (hp : 1 < p) (hkp : 2 < (k : ℝ≥0) * p) :
     A.halfImage_ofBaseSet_subset
     (hasAeProducts_hom A h hkn hp hkp)
 
-/-- The chart data of `homMulL α ξ` are the pointwise application of the chart data of `α` to
-those of `ξ`. -/
+/-- The chart data of {lean}`homMulL A h hkn hp hkp α ξ` are the pointwise application of the chart
+data of {lean}`α` to those of {lean}`ξ`. -/
 theorem chartValueL_homMulL_ae (hkn : k ≤ n) (hp : 1 < p)
     (hkp : 2 < (k : ℝ≥0) * p) (α : BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p k)
     (ξ : BorderedSobolevSection A p k) (j : Fin A.n) :
@@ -300,8 +306,9 @@ theorem chartValueL_homMulL_ae (hkn : k ≤ n) (hp : 1 < p)
   letI := isManifold_one (M := M) (one_le_of_two_lt_mul hkn hkp)
   chartValueL_bilinOfAeEq_hom_ae A h (hasAeProducts_hom A h hkn hp hkp) α ξ j
 
-/-- **Sections.** If the chart data of `α` and `ξ` are the readings of sections `φ` and `s`, those
-of `homMulL α ξ` are the readings of `x ↦ φ x (s x)`. -/
+/-- *Sections.* If the chart data of {lean}`α` and {lean}`ξ` are the readings of sections {lean}`φ`
+and {lean}`s`, those of {lean}`homMulL A h hkn hp hkp α ξ` are the readings of
+{lean}`fun x ↦ φ x (s x)`. -/
 theorem chartValueL_homMulL_ae_halfCoord (hkn : k ≤ n) (hp : 1 < p)
     (hkp : 2 < (k : ℝ≥0) * p) {α : BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p k}
     {ξ : BorderedSobolevSection A p k} {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} {j : Fin A.n}
@@ -314,7 +321,8 @@ theorem chartValueL_homMulL_ae_halfCoord (hkn : k ≤ n) (hp : 1 < p)
         (fun x ↦ φ x (s x)) :=
   chartValueL_hom_ae_halfCoord_of_apply A h (chartValueL_homMulL_ae A h hkn hp hkp α ξ j) hφ hs
 
-/-- **Bound.** There is a constant `C` with `‖homMulL α ξ‖ ≤ C ‖α‖ ‖ξ‖`. -/
+/-- *Bound.* There is a constant $`C` with
+$`\|\operatorname{homMulL}(\alpha, \xi)\| \le C \|\alpha\| \|\xi\|`. -/
 theorem exists_norm_homMulL_apply_le (hkn : k ≤ n) (hp : 1 < p)
     (hkp : 2 < (k : ℝ≥0) * p) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (α : BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p k)
@@ -346,7 +354,7 @@ private theorem hasAeProducts_boundedHom (hn : 1 ≤ n) :
   hasAeProducts_hom_of_halfPlane A h hn (Nat.zero_le n) (Nat.zero_le n) fun hα hξ ↦
     memWkpLoc_zero_iff.2 (hα.memLpLoc.clm_apply hξ.memLpLoc)
 
-/-- A hom section in `Lᵖ` acts on `L^q` sections with values in `L^r`, for a Hölder triple
+/-- A hom section in $`L^p` acts on $`L^q` sections with values in $`L^r`, for a Hölder triple
 of exponents. -/
 def boundedHomMulL (hn : 1 ≤ n) :
     BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p 0 →L[ℝ] BorderedSobolevSection A q 0 →L[ℝ]
@@ -368,7 +376,8 @@ theorem chartValueL_boundedHomMulL_ae (hn : 1 ≤ n)
   letI := isManifold_one (M := M) hn
   chartValueL_bilinOfAeEq_hom_ae A h (hasAeProducts_boundedHom (r := r) A h hn) α ξ j
 
-/-- The order-zero Hölder product reads as `x ↦ φ x (s x)` when its inputs read as `φ` and `s`. -/
+/-- The order-zero Hölder product reads as {lean}`fun x ↦ φ x (s x)` when its inputs read as
+{lean}`φ` and {lean}`s`. -/
 theorem chartValueL_boundedHomMulL_ae_halfCoord (hn : 1 ≤ n)
     {α : BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p 0} {ξ : BorderedSobolevSection A q 0}
     {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} {j : Fin A.n}
@@ -397,8 +406,8 @@ private theorem hasAeProducts_mixedHom (hkn : k + 1 ≤ n) (hp : 2 < p) (hq : 1 
   hasAeProducts_hom_of_halfPlane A h (by omega) (by omega) hkn fun hα hξ ↦
     hα.bilin_of_memWkpLoc_succ_halfPlane (ContinuousLinearMap.id ℝ (F₁ →L[ℝ] F₂)) hp hq hqp hξ
 
-/-- A `W^{k,p}` coefficient acts continuously on `W^{k+1,q}` sections with values in `W^{k,q}`,
-for `2 < p < ∞` and `1 < q ≤ p`, including at the boundary. -/
+/-- A $`W^{k,p}` coefficient acts continuously on $`W^{k+1,q}` sections with values in $`W^{k,q}`,
+for $`2 < p < \infty` and $`1 < q \le p`, including at the boundary. -/
 def mixedHomMulL (hkn : k + 1 ≤ n) (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p) :
     BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p k →L[ℝ]
       BorderedSobolevSection A q (k + 1) →L[ℝ] BorderedSobolevSection (A.ofBaseSet h) q k :=
@@ -419,7 +428,8 @@ theorem chartValueL_mixedHomMulL_ae (hkn : k + 1 ≤ n) (hp : 2 < p) (hq : 1 < q
   letI := isManifold_one (M := M) (Nat.le_trans (Nat.succ_le_succ (Nat.zero_le k)) hkn)
   chartValueL_bilinOfAeEq_hom_ae A h (hasAeProducts_mixedHom A h hkn hp hq hqp) α ξ j
 
-/-- The mixed-order product reads as `x ↦ φ x (s x)` when its inputs read as `φ` and `s`. -/
+/-- The mixed-order product reads as {lean}`fun x ↦ φ x (s x)` when its inputs read as {lean}`φ` and
+{lean}`s`. -/
 theorem chartValueL_mixedHomMulL_ae_halfCoord (hkn : k + 1 ≤ n) (hp : 2 < p) (hq : 1 < q)
     (hqp : q ≤ p) {α : BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p k}
     {ξ : BorderedSobolevSection A q (k + 1)} {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x}
@@ -474,8 +484,8 @@ theorem mixedHomMulL_ofContMDiffSection_eq_boundedHomMulL_comp (hn : 1 ≤ n)
   simp only [SectionChartData.chartValuesL_apply, ContinuousLinearMap.comp_apply]
   exact Lp.ext (hvalues j)
 
-/-- A fixed `Lᵖ` hom coefficient gives a compact operator from `W^{1,q}` to `L^q` on a bordered
-surface for `2 < p < ∞` and `1 < q ≤ p`. -/
+/-- A fixed $`L^p` hom coefficient gives a compact operator from $`W^{1,q}` to $`L^q` on a bordered
+surface for $`2 < p < \infty` and $`1 < q \le p`. -/
 theorem isCompactOperator_mixedHomMulL [T2Space M] (hn : 1 ≤ n)
     (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (α : BorderedSobolevSection (A.hom (𝕜 := ℝ) h) p 0) :

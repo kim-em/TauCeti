@@ -13,26 +13,30 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives along the fibres of the tangent bundle, read in charts
 
-The chart of the tangent bundle `TM` at a point `w₀` reads a tangent vector `w ∈ T_x M`, over a
-point `x` of the source of the extended chart `ψ` at `w₀.proj`, as the pair `(ψ x, Φ_x w)`, where
-`Φ_x` is the tangent coordinate change from the chart at `x` to the chart at `w₀.proj`, a linear
-map (`TangentBundle.coe_chartAt_snd`). So the fibre `T_x M` is carried linearly onto the slice
-`{ψ x} × E` of the chart target, and a function `f` on `TM` restricted to that fibre reads as
-`u ↦ f(Φ⁻¹(ψ x, u))`. This file shows that the derivative of this coordinate expression at the
-coordinates of `v`, in the direction of the coordinates of `V`, is the derivative at `0` of `f`
-along the fibre line `r ↦ v + r V`
-(`TauCeti.Manifold.fderiv_comp_extChartAt_tangent_symm_eq_deriv`). In particular it does not
-depend on the chart. Along a family `F` of curves, with `v` the velocity of `F 0` at `t` and `V`
-the variation field, the chart coordinates of `v` and `V` are the partial derivatives of the chart
-family `ψ ∘ F` (`TauCeti.Manifold.fderiv_comp_extChartAt_tangent_symm_eq_deriv_variationField`).
+The chart of the tangent bundle $`TM` at a point $`w_0` reads a tangent vector $`w \in T_x M`, over
+a point $`x` of the source of the extended chart $`\psi` at $`w_0` 's base point, as the pair
+$`(\psi x, \Phi_x w)`, where $`\Phi_x` is the tangent coordinate change from the chart at $`x` to
+the chart at $`w_0` 's base point, a linear map ({name}`TangentBundle.coe_chartAt_snd`). So the
+fibre $`T_x M` is carried linearly onto the slice $`\{\psi x\} \times E` of the chart target, and a
+function $`f` on $`TM` restricted to that fibre reads as $`u \mapsto f(\Phi^{-1}(\psi x, u))`. This
+file shows that the derivative of this coordinate expression at the coordinates of $`v`, in the
+direction of the coordinates of $`V`, is the derivative at $`0` of $`f` along the fibre line
+$`r \mapsto v + r V` ({forward}`TauCeti.Manifold.fderiv_comp_extChartAt_tangent_symm_eq_deriv`). In
+particular it does not depend on the chart. Along a family $`F` of curves, with $`v` the velocity of
+$`F(0)` at $`t` and $`V` the variation field, the chart coordinates of $`v` and $`V` are the partial
+derivatives of the chart family $`\psi \circ F`
+({forward}`TauCeti.Manifold.fderiv_comp_extChartAt_tangent_symm_eq_deriv_variationField`).
 
-For a Lagrangian `f = L t`, this is the pairing `∂_v L(γ'(t))(V)` of the fibre derivative of `L`
-at a velocity with a tangent vector, which appears as the endpoint term of the first variation of
-the action, so that the endpoint terms computed in two overlapping charts agree.
+For a Lagrangian $`f = L(t)`, this is the pairing $`\partial_v L(\gamma'(t))(V)` of the fibre
+derivative of $`L` at a velocity with a tangent vector, which appears as the endpoint term of the
+first variation of the action, so that the endpoint terms computed in two overlapping charts agree.
 -/
 
 public section
@@ -46,12 +50,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The fibre derivative read in a tangent-bundle chart.** Let `Φ` be the chart of `TM` at
-`w₀`. It reads a tangent vector `w ∈ T_x M`, over a point `x` of the source of the extended chart
-`ψ` at `w₀.proj`, as `(ψ x, Φ_x w)` with `Φ_x` linear. For a function `f` on `TM`, the derivative
-of `u ↦ f(Φ⁻¹(ψ x, u))` at the coordinates of `v ∈ T_x M`, in the direction of the coordinates of
-`V ∈ T_x M`, is the derivative at `0` of `f` along the line `r ↦ v + r V` of the fibre `T_x M`.
-In particular it is the same in every chart whose source contains `x`. -/
+/-- *The fibre derivative read in a tangent-bundle chart.* Let $`\Phi` be the chart of $`TM` at
+{lean}`w₀`. It reads a tangent vector $`w \in T_x M`, over a point {lean}`x` of the source of the
+extended chart $`\psi` at {lean}`w₀.proj`, as $`(\psi x, \Phi_x w)` with $`\Phi_x` linear. For a
+function {lean}`f` on $`TM`, the derivative of $`u \mapsto f(\Phi^{-1}(\psi x, u))` at the
+coordinates of $`v \in T_x M`, in the direction of the coordinates of $`V \in T_x M`, is the
+derivative at $`0` of {lean}`f` along the line $`r \mapsto v + r V` of the fibre $`T_x M`. In
+particular it is the same in every chart whose source contains {lean}`x`. -/
 theorem fderiv_comp_extChartAt_tangent_symm_eq_deriv [IsManifold I 1 M] {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] (f : TangentBundle I M → G) (w₀ : TangentBundle I M)
     {x : M} (hx : x ∈ (extChartAt I w₀.proj).source) (v V : E)
@@ -85,12 +90,13 @@ theorem fderiv_comp_extChartAt_tangent_symm_eq_deriv [IsManifold I 1 M] {G : Typ
   rw [hline]
   exact (hf.hasFDerivAt.comp_hasDerivAt_of_eq 0 hd (by simp)).deriv.symm
 
-/-- **The fibre derivative along a variation.** Let `F` be a family of curves, jointly `C¹` at
-`(0, t)`, with `F 0 t` in the source of the extended chart `ψ` at `w₀.proj`, and let `f` be a
-function on `TM` whose chart expression `u ↦ f(Φ⁻¹(ψ (F 0 t), u))`, for the tangent-bundle chart `Φ`
-at `w₀`, is differentiable at the chart velocity `(ψ ∘ F 0)'(t)`. Then its derivative there, in the
-direction of the chart image `∂_s (ψ ∘ F)(0, t)` of the variation field `V(t)`, is the derivative
-of `f` at `(F 0)'(t)` along the fibre line in the direction `V(t)`. -/
+/-- *The fibre derivative along a variation.* Let {lean}`F` be a family of curves, jointly $`C^1` at
+$`(0, t)`, with {lean}`F 0 t` in the source of the extended chart $`\psi` at {lean}`w₀.proj`, and
+let {lean}`f` be a function on $`TM` whose chart expression
+$`u \mapsto f(\Phi^{-1}(\psi (F 0 t), u))`, for the tangent-bundle chart $`\Phi` at {lean}`w₀`, is
+differentiable at the chart velocity $`(\psi \circ F 0)'(t)`. Then its derivative there, in the
+direction of the chart image $`\partial_s (\psi \circ F)(0, t)` of the variation field $`V(t)`, is
+the derivative of {lean}`f` at $`(F 0)'(t)` along the fibre line in the direction $`V(t)`. -/
 theorem fderiv_comp_extChartAt_tangent_symm_eq_deriv_variationField [IsManifold I 1 M]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] (f : TangentBundle I M → G)
     {F : ℝ → ℝ → M} {t : ℝ}

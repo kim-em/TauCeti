@@ -8,50 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Transfer
 import TauCeti.Analysis.Sobolev.Wkp.Gluing
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev sections from interior regularity in the charts
 
-Let `M` be a compact smooth manifold without boundary, given by a finite bundle atlas `A` of a
-Hausdorff manifold modelled on a finite-dimensional real inner product space `E`, and let `V → M`
-be a smooth real vector bundle with finite-dimensional model fibre `F`. An element of the Sobolev
-space `W^{k,p}(V)` of `TauCeti.SobolevSection` is read in each chart `i` on the whole chart image
-`A.image i`, whose boundary is not controlled. This file shows that it is enough to know the
-regularity of a section away from these boundaries: if, for every chart `i` and every open set `Q`
-with compact closure inside `A.image i`, the coordinates of the chart expression `A.coord i s` are
-the values of elements of `W^{k,p}(Q)`, then `s` defines an element of `W^{k,p}(V)`
-(`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_isCompact_closure`).
+Let $`M` be a compact smooth manifold without boundary, given by a finite bundle atlas $`A` of a
+Hausdorff manifold modelled on a finite-dimensional real inner product space $`E`, and let
+$`V \to M` be a smooth real vector bundle with finite-dimensional model fibre $`F`. An element of
+the Sobolev space $`W^{k,p}(V)` of {name}`TauCeti.SobolevSection` is read in each chart $`i` on the
+whole chart image {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, whose boundary is not
+controlled. This file shows that it is enough to know the regularity of a section away from these
+boundaries: if, for every chart $`i` and every open set $`Q` with compact closure inside
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, the coordinates of the chart expression
+{name}`TauCeti.FiniteBundleAtlas.coord` of $`A` at $`i` applied to $`s` are the values of elements
+of $`W^{k,p}(Q)`, then $`s` defines an element of $`W^{k,p}(V)`
+({forward}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_isCompact_closure`).
 
-Interior regularity in chart `i` controls the section on a set `Q i` with compact closure in
-`A.image i`, and the chart image `A.image j` is covered by finitely many pieces `P i j` read in
-chart `i` inside `Q i` (`TauCeti.FiniteBundleAtlas.exists_transfer_cover`). On each piece the
-coordinates in chart `j` are the transfer of those in chart `i`
-(`TauCeti.FiniteBundleAtlas.value_transferL_ae_of_coord`), and these glue over the finite cover
-(`TauCeti.Wkp.exists_glue`). The pieces depend only on the atlas, and transfer and gluing are
-bounded, so a bound on the interior norms gives a bound on the norm in `W^{k,p}(V)`
-(`TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`).
+Interior regularity in chart $`i` controls the section on a set $`Q(i)` with compact closure in
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, and the chart image
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`j` is covered by finitely many pieces
+$`P(i, j)` read in chart $`i` inside $`Q(i)`
+({name}`TauCeti.FiniteBundleAtlas.exists_transfer_cover`). On each piece the coordinates in chart
+$`j` are the transfer of those in chart $`i`
+({name}`TauCeti.FiniteBundleAtlas.value_transferL_ae_of_coord`), and these glue over the finite
+cover ({name}`TauCeti.Wkp.exists_glue`). The pieces depend only on the atlas, and transfer and
+gluing are bounded, so a bound on the interior norms gives a bound on the norm in $`W^{k,p}(V)`
+({forward}`TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`).
 
 Nonlinear operations on Sobolev sections, such as products, are local, and their interior
 regularity in a chart is a Euclidean statement; this result turns such statements into
-statements about `W^{k,p}(V)`.
+statements about $`W^{k,p}(V)`.
 
-In particular, a section `s` vanishing off a closed subset `L` of the domain of chart `i`, whose
-chart-`i` reading has Sobolev components, defines an element of `W^{k,p}(V)`
-(`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_notMem_eq_zero`). In chart `j` its reading is
-the transfer of its chart-`i` reading on the piece of
-`TauCeti.FiniteBundleAtlas.exists_transfer_piece` and zero on the open set lying over the
-complement of `L`; the two glue (`TauCeti.Wkp.exists_glue`).
+In particular, a section $`s` vanishing off a closed subset $`L` of the domain of chart $`i`, whose
+chart-$`i` reading has Sobolev components, defines an element of $`W^{k,p}(V)`
+({forward}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_notMem_eq_zero`). In chart $`j` its
+reading is the transfer of its chart-$`i` reading on the piece of
+{name}`TauCeti.FiniteBundleAtlas.exists_transfer_piece` and zero on the open set lying over the
+complement of $`L`; the two glue ({name}`TauCeti.Wkp.exists_glue`).
 
 ## Main results
 
-* `TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`: quantitative interior
-  regularity on fixed open sets `Q i` with compact closure in the chart images gives an element of
-  `W^{k,p}(V)`, with a norm bound by a constant multiple of the chartwise bound.
-* `TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_isCompact_closure`: interior regularity in
-  every chart gives an element of `W^{k,p}(V)`.
-* `TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_notMem_eq_zero`: a section vanishing off a
-  closed subset of the domain of one chart, with Sobolev reading in that chart, gives an element of
-  `W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_forall_exists_represents_and_norm_le`: quantitative
+  interior regularity on fixed open sets $`Q(i)` with compact closure in the chart images gives an
+  element of $`W^{k,p}(V)`, with a norm bound by a constant multiple of the chartwise bound.
+* {forward}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_isCompact_closure`: interior
+  regularity in every chart gives an element of $`W^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_ae_eq_coord_of_forall_notMem_eq_zero`: a section vanishing
+  off a closed subset of the domain of one chart, with Sobolev reading in that chart, gives an
+  element of $`W^{k,p}(V)`.
 -/
 
 public section
@@ -81,12 +88,13 @@ variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] 
   {k : ℕ}
 
 variable (A μ p k) in
-/-- **Sobolev sections from interior regularity, with a norm bound.** On a compact manifold
-without boundary, given by a finite bundle atlas of a Hausdorff manifold, there are open sets `Q i`
-with compact closure inside the chart images `A.image i`, and a constant `C`, with the following
-property. If the coordinates of the chart expression `A.coord i s` of a section `s` on `Q i` are,
-for every chart `i`, the values of elements of `W^{k,p}(Q i)` of norm at most `B`, then `s`
-represents an element of `W^{k,p}(V)` of norm at most `C B`. -/
+/-- *Sobolev sections from interior regularity, with a norm bound.* On a compact manifold without
+boundary, given by a finite bundle atlas of a Hausdorff manifold, there are open sets $`Q(i)` with
+compact closure inside the chart images {name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, and
+a constant $`C`, with the following property. If the coordinates of the chart expression
+$`A.\operatorname{coord}_i(s)` ({name}`TauCeti.FiniteBundleAtlas.coord`) of a section $`s` on
+$`Q(i)` are, for every chart $`i`, the values of elements of $`W^{k,p}(Q i)` of norm at most
+$`B`, then $`s` represents an element of $`W^{k,p}(V)` of norm at most $`C B`. -/
 theorem exists_forall_exists_represents_and_norm_le [T2Space M] :
     ∃ Q : Fin A.n → Opens E, (∀ i, IsCompact (closure (Q i : Set E))) ∧
       (∀ i, closure (Q i : Set E) ⊆ A.image i) ∧ ∃ C : ℝ, 0 ≤ C ∧
@@ -130,12 +138,14 @@ theorem exists_forall_exists_represents_and_norm_le [T2Space M] :
         A.sectionChartData.norm_le_sum_of_norm_le μ p k fun j m ↦ hvn j m
     _ = _ := by simp only [Finset.sum_mul]
 
-/-- **Sobolev sections from interior regularity.** On a compact manifold without boundary, given
-by a finite bundle atlas of a Hausdorff manifold, let `s` be a section of `V` such that for every
-chart `i` and every open set `Q` with compact closure inside the chart image `A.image i`, the
-coordinates of the chart expression `A.coord i s` on `Q` are the values of elements of
-`W^{k,p}(Q)`. Then `s` defines an element of `W^{k,p}(V)`: there is an element whose chart data are
-the coordinates of `s`. It is unique by `TauCeti.SobolevSection.eq_of_ae_eq_coord`. -/
+/-- *Sobolev sections from interior regularity.* On a compact manifold without boundary, given by a
+finite bundle atlas of a Hausdorff manifold, let {lean}`s` be a section of {lean}`V` such that for
+every chart $`i` and every open set $`Q` with compact closure inside the chart image
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at $`i`, the coordinates of the chart expression
+{name}`TauCeti.FiniteBundleAtlas.coord` of $`A` at $`i` applied to $`s` on $`Q` are the values of
+elements of $`W^{k,p}(Q)`. Then {lean}`s` defines an element of $`W^{k,p}(V)`: there is an element
+whose chart data are the coordinates of {lean}`s`. It is unique by
+{name}`TauCeti.SobolevSection.eq_of_ae_eq_coord`. -/
 theorem exists_ae_eq_coord_of_forall_isCompact_closure [T2Space M] {s : ∀ x, V x}
     (hs : ∀ (i : Fin A.n) (Q : Opens E), IsCompact (closure (Q : Set E)) →
       closure (Q : Set E) ⊆ A.image i → ∀ m : Fin (finrank ℝ F), ∃ u : Wkp μ Q p k,
@@ -151,11 +161,12 @@ theorem exists_ae_eq_coord_of_forall_isCompact_closure [T2Space M] {s : ∀ x, V
         (Finset.mem_univ i))⟩
   exact ⟨w, hw⟩
 
-/-- **Sections supported in one chart are Sobolev sections.** On a compact Hausdorff manifold
-given by a finite bundle atlas, with an additive Haar measure `μ`, let `L` be a closed subset of the
-domain of chart `i`, and `s` a section vanishing off `L` whose chart-`i` reading has components
-`u l ∈ W^{k,p}(A.image i)` in the basis `Module.finBasis ℝ F`. Then `s` defines an element of
-`W^{k,p}(V)`: there is an element whose chart data are the readings of `s` in every chart. -/
+/-- *Sections supported in one chart are Sobolev sections.* On a compact Hausdorff manifold given by
+a finite bundle atlas, with an additive Haar measure {lean}`μ`, let {lean}`L` be a closed subset of
+the domain of chart {lean}`i`, and {lean}`s` a section vanishing off {lean}`L` whose chart-{lean}`i`
+reading has components {lean}`u`, elements of $`W^{k,p}` on {lean}`A.image i`, in the basis
+{lean}`Module.finBasis ℝ F`. Then {lean}`s` defines an element of $`W^{k,p}(V)`: there is an
+element whose chart data are the readings of {lean}`s` in every chart. -/
 theorem exists_ae_eq_coord_of_forall_notMem_eq_zero [T2Space M] {i : Fin A.n} {L : Set M}
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) {s : ∀ x, V x} (hs : ∀ x ∉ L, s x = 0)
     (u : Fin (finrank ℝ F) → Wkp μ (A.image i) p k)

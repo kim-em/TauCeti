@@ -8,26 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inclusions between Sobolev sections are bounded
 
-Let `C : TauCeti.SectionChartData E F S` be chart data whose Sobolev sections
-`C.sobolevSections μ p k` are Banach spaces, as they are when the chart transitions preserve null
-sets (`TauCeti.SectionChartData.completeSpace_sobolevSections`). This file proves the closed graph
-form of a Sobolev inclusion: if every element of `C.sobolevSections μ p k` has the chart data of an
-element of `C.sobolevSections μ q k'`, then the inclusion is a bounded operator
-(`TauCeti.SectionChartData.exists_continuousLinearMap_chartValueL_ae_eq_of_forall_exists`).
+Let $`C` of type {name}`TauCeti.SectionChartData` (for $`E`, $`F`, $`S`) be chart data whose Sobolev
+sections $`\operatorname{sobolevSections}(C, \mu, p, k)` are Banach spaces, as they are when the
+chart transitions preserve null sets
+({name}`TauCeti.SectionChartData.completeSpace_sobolevSections`). This file proves the closed graph
+form of a Sobolev inclusion: if every element of $`\operatorname{sobolevSections}(C, \mu, p, k)` has
+the chart data of an element of $`\operatorname{sobolevSections}(C, \mu, q, k')`, then the inclusion
+is a bounded operator
+({forward}`TauCeti.SectionChartData.exists_continuousLinearMap_chartValueL_ae_eq_of_forall_exists`).
 
-So a set-theoretic inclusion between two Sobolev spaces of sections already comes with a norm
-bound. Contrapositively, to show that `W^{k,p}` sections are not all in `W^{k',q}`, it suffices to
-show that no bounded operator `W^{k,p} → W^{k',q}` keeps the chart data, which is a statement about
+So a set-theoretic inclusion between two Sobolev spaces of sections already comes with a norm bound.
+Contrapositively, to show that $`W^{k,p}` sections are not all in $`W^{k',q}`, it suffices to show
+that no bounded operator $`W^{k,p} \to W^{k',q}` keeps the chart data, which is a statement about
 norms.
 
 The chart data of a limit of Sobolev sections are almost everywhere limits of chart data
-(`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`). So for a sequence converging in both
-spaces the two limits have the same chart data, which is the closed graph condition of
-`LinearMap.continuous_of_seq_closed_graph`.
+({name}`TauCeti.SectionChartData.chartValueL_ae_eq_of_tendsto`). So for a sequence converging in
+both spaces the two limits have the same chart data, which is the closed graph condition of
+{name}`LinearMap.continuous_of_seq_closed_graph`.
 -/
 
 public section
@@ -49,10 +54,10 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {S : Type*} [AddCommGroup S] [Module ℝ S] {C : SectionChartData E F S}
   {μ : Measure E} [μ.IsAddHaarMeasure] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {k k' : ℕ}
 
-/-- **Inclusions between Sobolev sections are bounded.** For chart data whose Sobolev sections of
-order `k` and exponent `p` and of order `k'` and exponent `q` are complete, if every element of the
-former has the chart data of an element of the latter, then there is a bounded operator between
-them keeping the chart data. -/
+/-- *Inclusions between Sobolev sections are bounded.* For chart data whose Sobolev sections of
+order {lean}`k` and exponent {lean}`p` and of order {lean}`k'` and exponent {lean}`q` are complete,
+if every element of the former has the chart data of an element of the latter, then there is a
+bounded operator between them keeping the chart data. -/
 theorem exists_continuousLinearMap_chartValueL_ae_eq_of_forall_exists
     [CompleteSpace (C.sobolevSections μ p k)] [CompleteSpace (C.sobolevSections μ q k')]
     (h : ∀ w : C.sobolevSections μ p k, ∃ v : C.sobolevSections μ q k', ∀ i,

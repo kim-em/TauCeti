@@ -6,44 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.DistributionTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of the transposed kernel with values in densities
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models, with density lines `|Λ|_M` and `|Λ|_N`, and let `V → M` and `W → N` be finite-rank smooth
-real vector bundles. The transposed kernel `Kᵗ` (`TauCeti.BundleDistribution.transposeKernel`) of
-a distributional section `K` of `V ⊠ Hom(W, |Λ|_N)` over `M × N` is a distributional section of
-`Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` over `N × M`. This file shows that `(y, x)` lies in
-the support of `Kᵗ` exactly when `(x, y)` lies in that of `K`
-(`TauCeti.BundleDistribution.dsupport_transposeKernel`).
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models, with density lines $`|\Lambda|_M` and $`|\Lambda|_N`, and let $`V \to M`
+and $`W \to N` be finite-rank smooth real vector bundles. The transposed kernel $`K^t`
+({name}`TauCeti.BundleDistribution.transposeKernel`) of a distributional section $`K` of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N` is a distributional section of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+over $`N \times M`. This file shows that $`(y, x)` lies in the support of $`K^t` exactly when
+$`(x, y)` lies in that of $`K` ({forward}`TauCeti.BundleDistribution.dsupport_transposeKernel`).
 
 ## Implementation notes
 
 Instance search runs out of budget on the bundle structures of the external tensor products of
-double dual-density bundles that occur here, `Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)` and
-`Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)`. Their topologies and fibre, vector and smooth
-vector bundle structures are therefore registered as instances scoped to the namespace
-`TauCeti.BundleDistribution`, given by the tensor-product constructions
-`Bundle.TensorProduct.topologicalSpaceTotalSpace`, `Bundle.TensorProduct.fiberBundle`,
-`Bundle.TensorProduct.vectorBundle` and `ContMDiffVectorBundle.tensorProduct` that instance search
-finds for external tensor products of bundles in general. For the transposed coefficient bundle
-`TauCeti.DensityBundle.KernelCoeff I DW DV` these are
-`TauCeti.BundleDistribution.topologicalSpaceTransposeKernelCoeff`,
-`TauCeti.BundleDistribution.fiberBundleTransposeKernelCoeff`,
-`TauCeti.BundleDistribution.vectorBundleTransposeKernelCoeff` and
-`TauCeti.BundleDistribution.contMDiffVectorBundleTransposeKernelCoeff`; for
-`Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)` they are
-`TauCeti.BundleDistribution.topologicalSpaceDoubleDualExternalTensor`,
-`TauCeti.BundleDistribution.fiberBundleDoubleDualExternalTensor`,
-`TauCeti.BundleDistribution.vectorBundleDoubleDualExternalTensor` and
-`TauCeti.BundleDistribution.contMDiffVectorBundleDoubleDualExternalTensor`. Statements about the
-support of the transposed kernel outside this namespace need
-`open scoped TauCeti.BundleDistribution`.
+double dual-density bundles that occur here,
+$`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N) \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`
+and
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`.
+Their topologies and fibre, vector and smooth vector bundle structures are therefore registered as
+instances scoped to the namespace {name}`TauCeti.BundleDistribution`, given by the tensor-product
+constructions {name}`Bundle.TensorProduct.topologicalSpaceTotalSpace`,
+{name}`Bundle.TensorProduct.fiberBundle`, {name}`Bundle.TensorProduct.vectorBundle` and
+{name}`ContMDiffVectorBundle.tensorProduct` that instance search finds for external tensor products
+of bundles in general. For the transposed coefficient bundle
+{name}`TauCeti.DensityBundle.KernelCoeff` applied to $`I`, $`DW` and $`DV` these are
+{forward}`TauCeti.BundleDistribution.topologicalSpaceTransposeKernelCoeff`,
+{forward}`TauCeti.BundleDistribution.fiberBundleTransposeKernelCoeff`,
+{forward}`TauCeti.BundleDistribution.vectorBundleTransposeKernelCoeff` and
+{forward}`TauCeti.BundleDistribution.contMDiffVectorBundleTransposeKernelCoeff`; for
+$`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N) \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`
+they are {forward}`TauCeti.BundleDistribution.topologicalSpaceDoubleDualExternalTensor`,
+{forward}`TauCeti.BundleDistribution.fiberBundleDoubleDualExternalTensor`,
+{forward}`TauCeti.BundleDistribution.vectorBundleDoubleDualExternalTensor` and
+{forward}`TauCeti.BundleDistribution.contMDiffVectorBundleDoubleDualExternalTensor`. Statements
+about the support of the transposed kernel outside this namespace need
+{lit}`open scoped TauCeti.BundleDistribution`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §5.2 (the kernel of the transpose and the support of the kernel) and §6.3
   (kernels of operators between sections of vector bundles, with values in densities).
 -/
@@ -85,54 +92,70 @@ namespace TauCeti.BundleDistribution
 
 /-! ### Bundle structures of the transposed coefficient bundles -/
 
-/-- The total-space topology of `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` over `N × M`. -/
+/-- The total-space topology of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+over $`N \times M`. -/
 scoped instance topologicalSpaceTransposeKernelCoeff :
     TopologicalSpace (TotalSpace PKᵗ (KernelCoeff I DW DV)) :=
   Bundle.TensorProduct.topologicalSpaceTotalSpace ℝ (G →L[ℝ] ℝ)
     ((ContinuousMap.fst : C(N × M, N)) *ᵖ DW) ((F →L[ℝ] ℝ) →L[ℝ] ℝ)
     ((ContinuousMap.snd : C(N × M, M)) *ᵖ DDV)
 
-/-- The fibre bundle structure of `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` over `N × M`. -/
+/-- The fibre bundle structure of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+over $`N \times M`. -/
 scoped instance fiberBundleTransposeKernelCoeff : FiberBundle PKᵗ (KernelCoeff I DW DV) :=
   Bundle.TensorProduct.fiberBundle ℝ (G →L[ℝ] ℝ)
     ((ContinuousMap.fst : C(N × M, N)) *ᵖ DW) ((F →L[ℝ] ℝ) →L[ℝ] ℝ)
     ((ContinuousMap.snd : C(N × M, M)) *ᵖ DDV)
 
-/-- The vector bundle structure of `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` over `N × M`. -/
+/-- The vector bundle structure of
+$`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`
+over $`N \times M`. -/
 scoped instance vectorBundleTransposeKernelCoeff : VectorBundle ℝ PKᵗ (KernelCoeff I DW DV) :=
   Bundle.TensorProduct.vectorBundle ℝ (G →L[ℝ] ℝ)
     ((ContinuousMap.fst : C(N × M, N)) *ᵖ DW) ((F →L[ℝ] ℝ) →L[ℝ] ℝ)
     ((ContinuousMap.snd : C(N × M, M)) *ᵖ DDV)
 
-/-- `Hom(W, |Λ|_N) ⊠ Hom(Hom(V, |Λ|_M), |Λ|_M)` is a smooth vector bundle over `N × M`. -/
+/-- $`\operatorname{Hom}(W, |\Lambda|_N) \boxtimes E`, where
+$`E = \operatorname{Hom}(\operatorname{Hom}(V, |\Lambda|_M), |\Lambda|_M)`, is a smooth
+vector bundle over $`N \times M`. -/
 scoped instance contMDiffVectorBundleTransposeKernelCoeff :
     ContMDiffVectorBundle ∞ PKᵗ (KernelCoeff I DW DV) (J.prod I) :=
   ContMDiffVectorBundle.tensorProduct (𝕜 := ℝ) (F₁ := G →L[ℝ] ℝ)
     (E₁ := (ContinuousMap.fst : C(N × M, N)) *ᵖ DW) (F₂ := (F →L[ℝ] ℝ) →L[ℝ] ℝ)
     (E₂ := (ContinuousMap.snd : C(N × M, M)) *ᵖ DDV)
 
-/-- The total-space topology of `Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)` over `N × M`. -/
+/-- The total-space topology of
+$`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N) \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`
+over $`N \times M`. -/
 scoped instance topologicalSpaceDoubleDualExternalTensor :
     TopologicalSpace (TotalSpace PSᵗ (ExternalTensor ℝ DDW DV)) :=
   Bundle.TensorProduct.topologicalSpaceTotalSpace ℝ ((G →L[ℝ] ℝ) →L[ℝ] ℝ)
     ((ContinuousMap.fst : C(N × M, N)) *ᵖ DDW) (F →L[ℝ] ℝ)
     ((ContinuousMap.snd : C(N × M, M)) *ᵖ DV)
 
-/-- The fibre bundle structure of `Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)` over `N × M`. -/
+/-- The fibre bundle structure of
+$`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N) \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`
+over $`N \times M`. -/
 scoped instance fiberBundleDoubleDualExternalTensor :
     FiberBundle PSᵗ (ExternalTensor ℝ DDW DV) :=
   Bundle.TensorProduct.fiberBundle ℝ ((G →L[ℝ] ℝ) →L[ℝ] ℝ)
     ((ContinuousMap.fst : C(N × M, N)) *ᵖ DDW) (F →L[ℝ] ℝ)
     ((ContinuousMap.snd : C(N × M, M)) *ᵖ DV)
 
-/-- The vector bundle structure of `Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)` over `N × M`. -/
+/-- The vector bundle structure of
+$`\operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N) \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`
+over $`N \times M`. -/
 scoped instance vectorBundleDoubleDualExternalTensor :
     VectorBundle ℝ PSᵗ (ExternalTensor ℝ DDW DV) :=
   Bundle.TensorProduct.vectorBundle ℝ ((G →L[ℝ] ℝ) →L[ℝ] ℝ)
     ((ContinuousMap.fst : C(N × M, N)) *ᵖ DDW) (F →L[ℝ] ℝ)
     ((ContinuousMap.snd : C(N × M, M)) *ᵖ DV)
 
-/-- `Hom(Hom(W, |Λ|_N), |Λ|_N) ⊠ Hom(V, |Λ|_M)` is a smooth vector bundle over `N × M`. -/
+/-- $`E \boxtimes \operatorname{Hom}(V, |\Lambda|_M)`, where
+$`E = \operatorname{Hom}(\operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_N)`, is a smooth
+vector bundle over $`N \times M`. -/
 scoped instance contMDiffVectorBundleDoubleDualExternalTensor :
     ContMDiffVectorBundle ∞ PSᵗ (ExternalTensor ℝ DDW DV) (J.prod I) :=
   ContMDiffVectorBundle.tensorProduct (𝕜 := ℝ) (F₁ := (G →L[ℝ] ℝ) →L[ℝ] ℝ)
@@ -141,8 +164,8 @@ scoped instance contMDiffVectorBundleDoubleDualExternalTensor :
 
 /-! ### The support of the transposed kernel -/
 
-/-- **The support of the transposed kernel** is the swap of the support of the kernel: `(y, x)`
-lies in the support of `Kᵗ` exactly when `(x, y)` lies in the support of `K`. -/
+/-- *The support of the transposed kernel* is the swap of the support of the kernel: $`(y, x)`
+lies in the support of $`K^t` exactly when $`(x, y)` lies in the support of {lean}`K`. -/
 theorem dsupport_transposeKernel
     (K : BundleDistribution (I.prod J) (M × N) PK (KernelCoeff J V W)) :
     dsupport (transposeKernel K) = Prod.swap ⁻¹' dsupport K := by

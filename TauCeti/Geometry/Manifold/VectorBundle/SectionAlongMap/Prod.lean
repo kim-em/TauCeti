@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Coordinates of tangent sections along product maps
 
@@ -46,8 +48,8 @@ theorem sectionCoord_prod_apply {r : X}
   simp only [sectionCoord_apply]
   rw [continuousLinearMapAt_trivializationAt_prod hr, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- For base maps continuous within `s` at `t`, the product coordinate reading agrees with
-the factor readings near `t` within `s`. -/
+/-- For base maps continuous within {lean}`s` at {lean}`t`, the product coordinate reading agrees
+with the factor readings near {lean}`t` within {lean}`s`. -/
 theorem sectionCoord_prod_eventuallyEq [TopologicalSpace X] {s : Set X}
     (hγ : ContinuousWithinAt γ s t) (hδ : ContinuousWithinAt δ s t) :
     sectionCoord 𝕜 (F := E × F) (fun r ↦ (γ r, δ r))

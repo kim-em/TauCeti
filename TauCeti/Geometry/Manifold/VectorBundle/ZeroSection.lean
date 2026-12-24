@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent spaces along the zero section
@@ -22,18 +25,19 @@ these are the two parts of the differential of the normal exponential in the tub
 neighbourhood theorem.
 
 The horizontal computation generalizes Mathlib's
-`TangentBundle.tangentMap_tangentBundle_pure`, by Sébastien Gouëzel and Floris van Doorn,
-from tangent bundles to vector bundles. The vertical computation uses the scalar-curve case
-`Bundle.TotalSpace.hasMFDerivAt_smul_curve` of the total-space curve criterion.
+{name (scope := "Mathlib.Geometry.Manifold.ContMDiffMFDeriv")}`TangentBundle.tangentMap_tangentBundle_pure`,
+by Sébastien Gouëzel and Floris van Doorn, from tangent bundles to vector bundles. The vertical
+computation uses the scalar-curve case {name}`Bundle.TotalSpace.hasMFDerivAt_smul_curve` of the
+total-space curve criterion.
 
-For a map of total spaces which preserves the zero section and is linear, `v ↦ L v`, on the fibre
-over `b`, such as the map of a family of linear maps over the identity of the base, the two
-computations give its differential at `0_b` in these splittings: `(u, v) ↦ (u, L v)`
-(`TauCeti.Bundle.zeroSectionTangentEquiv_mfderiv_zeroSectionTangentEquiv_symm`).
+For a map of total spaces which preserves the zero section and is linear, $`v \mapsto L v`, on the
+fibre over $`b`, such as the map of a family of linear maps over the identity of the base, the two
+computations give its differential at $`0_b` in these splittings: $`(u, v) \mapsto (u, L v)`
+({forward}`TauCeti.Bundle.zeroSectionTangentEquiv_mfderiv_zeroSectionTangentEquiv_symm`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public noncomputable section
@@ -51,9 +55,9 @@ variable {𝕜 B E H F : Type*} [NontriviallyNormedField 𝕜]
   [∀ b, TopologicalSpace (V b)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- The tangent space at a zero vector, identified with the base tangent space times the fibre.
-The intrinsic characterization is given by `zeroSectionTangentEquiv_mfderiv_zeroSection` and
-`zeroSectionTangentEquiv_symm_inr`. -/
+/-- The tangent space at a zero vector, identified with the base tangent space times the fibre. The
+intrinsic characterization is given by {forward}`zeroSectionTangentEquiv_mfderiv_zeroSection` and
+{forward}`zeroSectionTangentEquiv_symm_inr`. -/
 def zeroSectionTangentEquiv (b : B) :
     TangentSpace (I.prod 𝓘(𝕜, F)) (zeroSection F V b) ≃L[𝕜] TangentSpace I b × V b :=
   -- Tangent spaces use the model spaces in the preferred charts. The first factor is thus
@@ -130,7 +134,8 @@ theorem mfderiv_zeroSection (b : B) :
     nhdsWithin_le_nhds ((continuousAt_extChartAt_symm b).eventually
       ((trivializationAt F V b).open_baseSet.mem_nhds hb))] with y hy hs using key y hy hs
 
-/-- In the preferred chart at `0_b`, the tangent space of the zero section is the axis `E × 0`. -/
+/-- In the preferred chart at $`0_b`, the tangent space of the zero section is the axis
+$`E \times 0`. -/
 theorem range_mfderiv_zeroSection (b : B) :
     LinearMap.range (mfderiv I (I.prod 𝓘(𝕜, F)) (zeroSection F V) b).toLinearMap =
       LinearMap.range (LinearMap.inl 𝕜 (TangentSpace I b) F) := by
@@ -165,13 +170,13 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
   [∀ b, TopologicalSpace (W b)] [TopologicalSpace (TotalSpace F' W)]
   [FiberBundle F' W] [VectorBundle 𝕜 F' W]
 
-/-- **The differential of a fibrewise linear map along the zero section.** Let `f` be a map of
-total spaces which sends the zero section to the zero section, and the fibre over `b` to the fibre
-over `b` by a linear map `L : V b →ₗ W b`, and let `f` be differentiable at the zero vector over
-`b`. In the canonical splittings of the tangent spaces along the zero sections, the differential
-of `f` at `0_b` keeps the base component and applies `L` to the fibre component:
-`(u, v) ↦ (u, L v)`. This applies to the map of total spaces of a family of linear maps over the
-identity of the base. -/
+/-- *The differential of a fibrewise linear map along the zero section.* Let {lean}`f` be a map of
+total spaces which sends the zero section to the zero section, and the fibre over {lean}`b` to the
+fibre over {lean}`b` by a linear map {lean}`(L : V b →ₗ[𝕜] W b)`, and let {lean}`f` be
+differentiable at the zero vector over {lean}`b`. In the canonical splittings of the tangent spaces
+along the zero sections, the differential of {lean}`f` at $`0_b` keeps the base component and
+applies {lean}`L` to the fibre component: $`(u, v) \mapsto (u, L v)`. This applies to the map of
+total spaces of a family of linear maps over the identity of the base. -/
 theorem zeroSectionTangentEquiv_mfderiv_zeroSectionTangentEquiv_symm
     {f : TotalSpace F V → TotalSpace F' W} (h0 : ∀ b', f (zeroSection F V b') = zeroSection F' W b')
     {b : B} {L : V b →ₗ[𝕜] W b} (hfL : ∀ v : V b, f ⟨b, v⟩ = ⟨b, L v⟩)
@@ -222,9 +227,9 @@ open scoped ContDiff
 
 variable [IsManifold I ∞ B] [ContMDiffVectorBundle ∞ F V I]
 
-/-- In the chart of the total space at a zero vector over `b₀`, the vertical vector at the zero
-vector over `b` given by a fibre vector `v` has coordinates `(0, ξ)`, where `ξ` is the fibre
-coordinate of `v` in the trivialization at `b₀`. -/
+/-- In the chart of the total space at a zero vector over {lean}`b₀`, the vertical vector at the
+zero vector over $`b` given by a fibre vector $`v` has coordinates $`(0, \xi)`, where $`\xi` is the
+fibre coordinate of $`v` in the trivialization at {lean}`b₀`. -/
 theorem trivializationAt_zeroSectionTangentEquiv_symm_inr {b₀ : B} (w : TotalSpace F V)
     (hw : w.proj ∈ (trivializationAt F V b₀).baseSet ∩ (chartAt H b₀).source) :
     (trivializationAt (E × F) (TangentSpace (I.prod 𝓘(𝕜, F))) (zeroSection F V b₀)
@@ -273,9 +278,9 @@ theorem trivializationAt_zeroSectionTangentEquiv_symm_inr {b₀ : B} (w : TotalS
   rw [hline, (hasMFDerivAt_iff_hasFDerivAt.2 hd).mfderiv]
   exact Prod.ext rfl (one_smul 𝕜 _)
 
-/-- **The vertical lift along the zero section is smooth.** Sending a vector `v` over `b` to the
-vertical tangent vector at the zero vector over `b` that it defines, the velocity of `t ↦ t • v`
-at `0`, is a smooth map from the total space to its tangent bundle. -/
+/-- *The vertical lift along the zero section is smooth.* Sending a vector $`v` over $`b` to the
+vertical tangent vector at the zero vector over $`b` that it defines, the velocity of
+$`t \mapsto t \cdot v` at $`0`, is a smooth map from the total space to its tangent bundle. -/
 theorem contMDiff_zeroSectionTangentEquiv_symm_inr :
     ContMDiff (I.prod 𝓘(𝕜, F)) ((I.prod 𝓘(𝕜, F)).prod 𝓘(𝕜, E × F)) ∞
       (fun w : TotalSpace F V ↦ (⟨zeroSection F V w.proj,

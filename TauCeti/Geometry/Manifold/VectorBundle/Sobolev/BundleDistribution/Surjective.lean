@@ -15,76 +15,84 @@ import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.LocalRep
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection.Atlas
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev.OfSection
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H^{k,p}` distributional sections are `W^{k,p}` sections
+# $`H^{k,p}` distributional sections are $`W^{k,p}` sections
 
-Let `M` be a smooth Hausdorff manifold without boundary modelled on a finite-dimensional real inner
-product space `E`, let `V → M` be a smooth real vector bundle with finite-dimensional model fibre
-`F`, and let `A` be a finite bundle atlas, so that `M` is compact. Let `1 < p < ∞` and let `k` be a
-natural number. The distributional section of an element of the Sobolev space `W^{k,p}(V)` of
-`TauCeti.SobolevSection` is `H^{k,p}` with respect to every square chart partition `B` of the
-dual-density bundle `V →L |Λ|` (`TauCeti.SobolevSection.memBesselPotential_toBundleDistribution`).
-This file proves the converse: every distributional section that is `H^{k,p}` with respect to `B`
-is the distributional section of an element of `W^{k,p}(V)`
-(`TauCeti.SobolevSection.exists_toBundleDistribution_eq`). So the two scales agree at integer
-orders: the embedding `W^{k,p}(V) → H^{k,p}(V)` of `TauCeti.SobolevSection.toBesselPotentialSpace`
-is an isomorphism of Banach spaces (`TauCeti.SobolevSection.toBesselPotentialSpaceEquiv`), and the
-`W^{k,p}` norm of a section is bounded by a constant multiple of its `H^{k,p}` norm
-(`TauCeti.SobolevSection.exists_norm_le_mul_norm_ofMemBesselPotential`). For `p = 2` the
-distributional sections that are `H^k` are exactly those of `W^{k,2}(V)`
-(`TauCeti.SobolevSection.memSobolev_iff_exists_toBundleDistribution_eq`).
+Let $`M` be a smooth Hausdorff manifold without boundary modelled on a finite-dimensional real inner
+product space $`E`, let $`V \to M` be a smooth real vector bundle with finite-dimensional model
+fibre $`F`, and let $`A` be a finite bundle atlas, so that $`M` is compact. Let $`1 < p < \infty`
+and let $`k` be a natural number. The distributional section of an element of the Sobolev space
+$`W^{k,p}(V)` of {name}`TauCeti.SobolevSection` is $`H^{k,p}` with respect to every square chart
+partition $`B` of the dual-density bundle $`V \to L |\Lambda|`
+({name}`TauCeti.SobolevSection.memBesselPotential_toBundleDistribution`). This file proves the
+converse: every distributional section that is $`H^{k,p}` with respect to $`B` is the distributional
+section of an element of $`W^{k,p}(V)`
+({forward}`TauCeti.SobolevSection.exists_toBundleDistribution_eq`). So the two scales agree at
+integer orders: the embedding $`W^{k,p}(V) \to H^{k,p}(V)` of
+{name}`TauCeti.SobolevSection.toBesselPotentialSpace` is an isomorphism of Banach spaces
+({forward}`TauCeti.SobolevSection.toBesselPotentialSpaceEquiv`), and the $`W^{k,p}` norm of a
+section is bounded by a constant multiple of its $`H^{k,p}` norm
+({forward}`TauCeti.SobolevSection.exists_norm_le_mul_norm_ofMemBesselPotential`). For $`p = 2` the
+distributional sections that are $`H^k` are exactly those of $`W^{k,2}(V)`
+({forward}`TauCeti.SobolevSection.memSobolev_iff_exists_toBundleDistribution_eq`).
 
 ## The argument
 
-**A section.** A distributional section `T` that is `H^{0,p}` comes from a locally integrable
-section (`TauCeti.FiniteBundleAtlas.exists_ofSection_eq_of_memBesselPotential`). Take the square
-chart partition built from `A` and a partition of unity `ρ`
-(`TauCeti.FiniteBundleAtlas.dualDensitySquareChartPartition`), with cutoffs `χᵢ`. The
-localizations `χᵢ Tᵢⱼ` of `T` lie in `H^{0,p}(E, ℂ) = Lᵖ`, so they are `Lᵖ` functions `gᵢⱼ`. The
-section supported in chart `i` that reads as `χᵢ c⁻¹ ∑ⱼ Re gᵢⱼ eⱼ` there, where `eⱼ` is the
-predual basis of the model fibre and `c` the factor between the Haar measure of the fixed basis of
-`E` and `volume`, is locally integrable: its reading in chart `i` is an `Lᵖ` function, and it
-vanishes off the support of the cutoff, a closed subset of the domain of chart `i`. It pairs a test
-as the sum of the real parts of the `gᵢⱼ` at the localizations of the test
-(`TauCeti.FiniteBundleAtlas.ofSection_apply_eq_sum_re_testLocalization`), so the sum of these
-sections over the charts reconstructs `T`.
+*A section.* A distributional section $`T` that is $`H^{0,p}` comes from a locally integrable
+section ({forward}`TauCeti.FiniteBundleAtlas.exists_ofSection_eq_of_memBesselPotential`). Take the
+square chart partition built from $`A` and a partition of unity $`\rho`
+({name}`TauCeti.FiniteBundleAtlas.dualDensitySquareChartPartition`), with cutoffs $`\chi_i`. The
+localizations $`\chi_i T_{ij}` of $`T` lie in $`H^{0,p}(E, \mathbb{C}) = L^p`, so they are $`L^p`
+functions $`g_{ij}`. The section supported in chart $`i` that reads as
+$`\chi_i c^{-1} \sum_j \operatorname{Re}(g_{ij}) e_j` there, where $`e_j` is the predual basis of
+the model fibre and $`c` the factor between the Haar measure of the fixed basis of $`E` and
+{name}`MeasureTheory.MeasureSpace.volume`, is locally integrable: its reading in chart $`i` is an
+$`L^p` function, and it vanishes off the support of the cutoff, a closed subset of the domain of
+chart $`i`. It pairs a test as the sum of the real parts of the $`g_{ij}` at the localizations of
+the test ({name}`TauCeti.FiniteBundleAtlas.ofSection_apply_eq_sum_re_testLocalization`), so the sum
+of these sections over the charts reconstructs $`T`.
 
-**Its readings are `W^{k,p}`.** If `T = ofSection s` is moreover `H^{k,p}`, it is `H^{k,p}` near
-every point of `M`
-(`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`).
-Read in the chart at the centre of chart `i` of `A`, which is defined on the closure of the domain
-of chart `i`, every real component of the reading of `s` is then `H^{k,p}` near every point of the
+*Its readings are $`W^{k,p}`.* If $`T = \operatorname{ofSection}(s)` is moreover $`H^{k,p}`, it is
+$`H^{k,p}` near every point of $`M`
+({name}`TauCeti.SquareChartPartition.memBesselPotential_iff_forall_isLocallyMemSobolevAt`). Read in
+the chart at the centre of chart $`i` of $`A`, which is defined on the closure of the domain of
+chart $`i`, every real component of the reading of $`s` is then $`H^{k,p}` near every point of the
 compact closure of the chart image
-(`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_iff`). By the local form of Calderón's
-theorem, glued over that compact set
-(`Distribution.forall_isLocallyMemSobolevAt_ofFun_iff_exists_wkp`), the component agrees on a
-neighbourhood of the closure with an element of `W^{k,p}`, whose restriction to the chart image is
-the chart datum of an element of `W^{k,p}(V)` with distributional section `T`.
+({name}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_iff`). By the local form of
+Calderón's theorem, glued over that compact set
+({name}`Distribution.forall_isLocallyMemSobolevAt_ofFun_iff_exists_wkp`), the component agrees on a
+neighbourhood of the closure with an element of $`W^{k,p}`, whose restriction to the chart image is
+the chart datum of an element of $`W^{k,p}(V)` with distributional section $`T`.
 
 The isomorphism then follows from the open mapping theorem.
 
 ## Main results
 
-* `TauCeti.SobolevSection.toBundleDistribution_apply_of_mem_aeZeroOff`: chart evaluation
+* {forward}`TauCeti.SobolevSection.toBundleDistribution_apply_of_mem_aeZeroOff`: chart evaluation
   of a Sobolev section whose support lies inside one chart.
-* `TauCeti.FiniteBundleAtlas.exists_ofSection_eq_of_memBesselPotential`: an `H^{0,p}`
+* {forward}`TauCeti.FiniteBundleAtlas.exists_ofSection_eq_of_memBesselPotential`: an $`H^{0,p}`
   distributional section is the distributional section of a locally integrable section.
-* `TauCeti.SobolevSection.exists_toBundleDistribution_eq`: an `H^{k,p}` distributional section is
-  the distributional section of an element of `W^{k,p}(V)`, and
-  `TauCeti.SobolevSection.memBesselPotential_iff_exists_toBundleDistribution_eq` the resulting
-  characterization; `TauCeti.SobolevSection.memSobolev_iff_exists_toBundleDistribution_eq` is its
-  case `p = 2`.
-* `TauCeti.SobolevSection.toBesselPotentialSpaceEquiv`: the isomorphism `W^{k,p}(V) ≃ H^{k,p}(V)`.
-* `TauCeti.SobolevSection.exists_norm_le_mul_norm_ofMemBesselPotential`: the norm estimate
-  `‖w‖_{W^{k,p}} ≤ C ‖w‖_{H^{k,p}}`.
+* {forward}`TauCeti.SobolevSection.exists_toBundleDistribution_eq`: an $`H^{k,p}` distributional
+  section is the distributional section of an element of $`W^{k,p}(V)`, and
+  {forward}`TauCeti.SobolevSection.memBesselPotential_iff_exists_toBundleDistribution_eq` the
+  resulting characterization;
+  {forward}`TauCeti.SobolevSection.memSobolev_iff_exists_toBundleDistribution_eq` is its case
+  $`p = 2`.
+* {forward}`TauCeti.SobolevSection.toBesselPotentialSpaceEquiv`: the isomorphism
+  $`W^{k,p}(V) \simeq H^{k,p}(V)`.
+* {forward}`TauCeti.SobolevSection.exists_norm_le_mul_norm_ofMemBesselPotential`: the norm estimate
+  $`\|w\|_{W^{k,p}} \le C \|w\|_{H^{k,p}}`.
 
 ## References
 
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, Chapter 7 (function spaces on
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, Chapter 7 (function spaces on
   manifolds, defined through localization in charts).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
-  Lecture II (the spaces `H^{s,p}` and their identification with `W^{k,p}` at integer orders).
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
+  Lecture II (the spaces $`H^{s,p}` and their identification with $`W^{k,p}` at integer orders).
 -/
 
 public section
@@ -107,10 +115,10 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)]
   (A : FiniteBundleAtlas E M F V)
 
-/-- For a Sobolev section vanishing almost everywhere off a subset of the domain of chart `i`,
-its distributional evaluation at `φ` is the integral over the chart image, for the Haar measure of
-the fixed basis of `E`, of the reading of `φ` in the preferred trivialization at the centre applied
-to the chart data of `w`. -/
+/-- For a Sobolev section vanishing almost everywhere off a subset of the domain of chart {lean}`i`,
+its distributional evaluation at {lean}`φ` is the integral over the chart image, for the Haar
+measure of the fixed basis of {lean}`E`, of the reading of {lean}`φ` in the preferred trivialization
+at the centre applied to the chart data of {lean}`w`. -/
 theorem toBundleDistribution_apply_of_mem_aeZeroOff
     {μ : Measure E} [μ.IsAddHaarMeasure]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ} {L : Set M} {i : Fin A.n}
@@ -132,7 +140,7 @@ theorem toBundleDistribution_apply_of_mem_aeZeroOff
 
 end TauCeti.SobolevSection
 
-/-! ### `H^{0,p}` distributional sections come from sections -/
+/-! ### $`H^{0,p}` distributional sections come from sections -/
 
 namespace TauCeti.FiniteBundleAtlas
 
@@ -151,7 +159,7 @@ variable (ρ : SmoothPartitionOfUnity (Fin A.n) 𝓘(ℝ, E) M univ) (hρ : ρ.I
 
 local notation "𝒫" => A.dualDensitySquareChartPartition ρ hρ
 
-/-- The section supported in chart `i` that reads as `ρᵢ^{1/2} • G` there. -/
+/-- The section supported in chart {lean}`i` that reads as $`\rho_i^{1/2} \cdot G` there. -/
 private def chartPiece (i : Fin A.n) (G : E → F) : ∀ x, V x :=
   fun x ↦ ρ.sqrtNormalized i x • A.chartSection i G x
 
@@ -162,9 +170,9 @@ private theorem chartPiece_eq_zero {i : Fin A.n} (G : E → F) {x : M}
   rw [chartPiece, image_eq_zero_of_notMem_tsupport hx, zero_smul]
 
 omit [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- The section `chartPiece` is locally integrable when its reading `χᵢ • G` is locally integrable
-on the image of chart `i`: it vanishes off the support of `ρᵢ`, a closed subset of the domain of
-chart `i`. -/
+/-- The section {name}`chartPiece` is locally integrable when its reading $`\chi_i \cdot G` is
+locally integrable on the image of chart {lean}`i`: it vanishes off the support of $`\rho_i`, a
+closed subset of the domain of chart {lean}`i`. -/
 private theorem locallyIntegrableSection_chartPiece (i : Fin A.n) {G : E → F}
     (hG : LocallyIntegrableOn (fun y ↦ ((𝒫).chartCutoff i y).re • G y) (A.image i) volume) :
     LocallyIntegrableSection 𝓘(ℝ, E) F (chartPiece A ρ i G) := by
@@ -214,7 +222,8 @@ private theorem locallyIntegrableSection_chartPiece (i : Fin A.n) {G : E → F}
         (ae_of_all _ fun y hy ↦ (hzero y hy).symm))
 
 omit [T2Space M] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- For `Lᵖ` functions `gⱼ`, the function `χᵢ • c • ∑ⱼ Re gⱼ • eⱼ` is `Lᵖ`. -/
+/-- For $`L^p` functions $`g_j`, the function
+$`\chi_i \cdot c \cdot \sum_j \operatorname{Re}(g_j) \cdot e_j` is $`L^p`. -/
 private theorem memLp_chartCutoff_smul_sumReSmulPredualVector {p : ℝ≥0∞}
     (i : Fin A.n) (c : ℝ) (g : Fin (finrank ℝ (F →L[ℝ] ℝ)) → Lp ℂ p (volume : Measure E)) :
     MemLp (fun y ↦ ((𝒫).chartCutoff i y).re •
@@ -238,9 +247,9 @@ private theorem memLp_chartCutoff_smul_sumReSmulPredualVector {p : ℝ≥0∞}
 end Reconstruction
 
 include A in
-/-- **`H^{0,p}` distributional sections come from sections.** Let `1 < p < ∞`. A distributional
-section of `V` that is `H^{0,p}` with respect to a square chart partition `B` of the dual-density
-bundle is the distributional section of a locally integrable section. -/
+/-- *$`H^{0,p}` distributional sections come from sections.* Let $`1 < p < \infty`. A distributional
+section of {lean}`V` that is $`H^{0,p}` with respect to a square chart partition {lean}`B` of the
+dual-density bundle is the distributional section of a locally integrable section. -/
 theorem exists_ofSection_eq_of_memBesselPotential [SigmaCompactSpace M] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {κ : Type*} [Fintype κ]
     (B : SquareChartPartition κ 𝓘(ℝ, E) (F →L[ℝ] ℝ)
@@ -279,7 +288,7 @@ theorem exists_ofSection_eq_of_memBesselPotential [SigmaCompactSpace M] {p : ℝ
 
 end TauCeti.FiniteBundleAtlas
 
-/-! ### `H^{k,p}` distributional sections are `W^{k,p}` sections -/
+/-! ### $`H^{k,p}` distributional sections are $`W^{k,p}` sections -/
 
 namespace TauCeti.SobolevSection
 
@@ -297,9 +306,10 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
 
 include hp hp_top in
-/-- **`H^{k,p}` distributional sections are `W^{k,p}` sections.** Let `1 < p < ∞`. A distributional
-section of `V` that is `H^{k,p}` with respect to a square chart partition `B` of the dual-density
-bundle is the distributional section of an element of `W^{k,p}(V)`. -/
+/-- *$`H^{k,p}` distributional sections are $`W^{k,p}` sections.* Let $`1 < p < \infty`. A
+distributional section of {lean}`V` that is $`H^{k,p}` with respect to a square chart partition
+{lean}`B` of the dual-density bundle is the distributional section of an element of $`W^{k,p}(V)`.
+-/
 theorem exists_toBundleDistribution_eq {T : BundleDistribution 𝓘(ℝ, E) M F V}
     (hT : B.MemBesselPotential k p T) :
     ∃ w : SobolevSection A volume p k, toBundleDistribution A volume p k w = T := by
@@ -344,10 +354,10 @@ theorem exists_toBundleDistribution_eq {T : BundleDistribution 𝓘(ℝ, E) M F 
       (hrep i).trans (A.sectionChartData_coord_ae_eq volume i s)⟩
 
 include hp hp_top in
-/-- **The `H^{k,p}` distributional sections are the `W^{k,p}` sections.** Let `1 < p < ∞`. A
-distributional section of `V` is `H^{k,p}` with respect to a square chart partition `B` of the
-dual-density bundle exactly when it is the distributional section of an element of
-`W^{k,p}(V)`. -/
+/-- *The $`H^{k,p}` distributional sections are the $`W^{k,p}` sections.* Let $`1 < p < \infty`. A
+distributional section of {lean}`V` is $`H^{k,p}` with respect to a square chart partition {lean}`B`
+of the dual-density bundle exactly when it is the distributional section of an element of
+$`W^{k,p}(V)`. -/
 theorem memBesselPotential_iff_exists_toBundleDistribution_eq
     (T : BundleDistribution 𝓘(ℝ, E) M F V) :
     B.MemBesselPotential k p T ↔
@@ -356,10 +366,10 @@ theorem memBesselPotential_iff_exists_toBundleDistribution_eq
     rintro ⟨w, rfl⟩
     exact memBesselPotential_toBundleDistribution hp hp_top B w⟩
 
-/-- **The `H^k` distributional sections are the `W^{k,2}` sections.** A distributional section of
-`V` is `H^k` with respect to a square chart partition `B` of the dual-density bundle exactly when it
-is the distributional section of an element of `W^{k,2}(V)`. This is the case `p = 2` of
-`TauCeti.SobolevSection.memBesselPotential_iff_exists_toBundleDistribution_eq`. -/
+/-- *The $`H^k` distributional sections are the $`W^{k,2}` sections.* A distributional section of
+{lean}`V` is $`H^k` with respect to a square chart partition {lean}`B` of the dual-density bundle
+exactly when it is the distributional section of an element of $`W^{k,2}(V)`. This is the case
+$`p = 2` of {name}`TauCeti.SobolevSection.memBesselPotential_iff_exists_toBundleDistribution_eq`. -/
 theorem memSobolev_iff_exists_toBundleDistribution_eq (T : BundleDistribution 𝓘(ℝ, E) M F V) :
     B.MemSobolev k T ↔
       ∃ w : SobolevSection A volume 2 k, toBundleDistribution A volume 2 k w = T := by
@@ -367,9 +377,9 @@ theorem memSobolev_iff_exists_toBundleDistribution_eq (T : BundleDistribution �
   exact memBesselPotential_iff_exists_toBundleDistribution_eq B ENNReal.one_lt_two
     ENNReal.ofNat_ne_top T
 
-/-! ### The isomorphism `W^{k,p}(V) ≃ H^{k,p}(V)` -/
+/-! ### The isomorphism $`W^{k,p}(V) \simeq H^{k,p}(V)` -/
 
-/-- The embedding `W^{k,p}(V) → H^{k,p}(V)` is onto. -/
+/-- The embedding $`W^{k,p}(V) \to H^{k,p}(V)` is onto. -/
 theorem toBesselPotentialSpace_surjective :
     Function.Surjective (toBesselPotentialSpace B hp hp_top : SobolevSection A volume p k → _) :=
   fun v ↦ by
@@ -378,25 +388,25 @@ theorem toBesselPotentialSpace_surjective :
     exact ⟨w, B.besselPotentialToDistribution_injective (by
       rw [besselPotentialToDistribution_toBesselPotentialSpace, hw])⟩
 
-/-- **The isomorphism `W^{k,p}(V) ≃ H^{k,p}(V)`.** Let `1 < p < ∞`. The embedding
-`TauCeti.SobolevSection.toBesselPotentialSpace` of the Sobolev sections `W^{k,p}(V)` in the
-Bessel-potential space of a square chart partition `B` of the dual-density bundle is an
+/-- *The isomorphism $`W^{k,p}(V) \simeq H^{k,p}(V)`.* Let $`1 < p < \infty`. The embedding
+{name}`TauCeti.SobolevSection.toBesselPotentialSpace` of the Sobolev sections $`W^{k,p}(V)` in the
+Bessel-potential space of a square chart partition {lean}`B` of the dual-density bundle is an
 isomorphism of Banach spaces, by the open mapping theorem. -/
 def toBesselPotentialSpaceEquiv : SobolevSection A volume p k ≃L[ℝ] B.besselPotentialSpace k p :=
   ContinuousLinearEquiv.ofBijective (toBesselPotentialSpace B hp hp_top)
     (LinearMap.ker_eq_bot.2 (toBesselPotentialSpace_injective B hp hp_top))
     (LinearMap.range_eq_top.2 (toBesselPotentialSpace_surjective B hp hp_top))
 
-/-- The isomorphism `W^{k,p}(V) ≃ H^{k,p}(V)` is the embedding
-`TauCeti.SobolevSection.toBesselPotentialSpace`. -/
+/-- The isomorphism $`W^{k,p}(V) \simeq H^{k,p}(V)` is the embedding
+{name}`TauCeti.SobolevSection.toBesselPotentialSpace`. -/
 @[simp]
 theorem coe_toBesselPotentialSpaceEquiv :
     ⇑(toBesselPotentialSpaceEquiv B hp hp_top : SobolevSection A volume p k ≃L[ℝ] _) =
       toBesselPotentialSpace B hp hp_top := by
   rw [toBesselPotentialSpaceEquiv, ContinuousLinearEquiv.coeFn_ofBijective]
 
-/-- The inverse of the isomorphism `W^{k,p}(V) ≃ H^{k,p}(V)` sends an element of the
-Bessel-potential space to the element of `W^{k,p}(V)` with the same distributional section. -/
+/-- The inverse of the isomorphism $`W^{k,p}(V) \simeq H^{k,p}(V)` sends an element of the
+Bessel-potential space to the element of $`W^{k,p}(V)` with the same distributional section. -/
 @[simp]
 theorem toBundleDistribution_toBesselPotentialSpaceEquiv_symm (v : B.besselPotentialSpace k p) :
     toBundleDistribution A volume p k ((toBesselPotentialSpaceEquiv B hp hp_top).symm v) =
@@ -405,11 +415,11 @@ theorem toBundleDistribution_toBesselPotentialSpaceEquiv_symm (v : B.besselPoten
     ← coe_toBesselPotentialSpaceEquiv B hp hp_top, ContinuousLinearEquiv.apply_symm_apply]
 
 include hp hp_top in
-/-- **The `W^{k,p}` norm is bounded by the `H^{k,p}` norm.** Let `1 < p < ∞`. There is a constant
-`C` such that every `w ∈ W^{k,p}(V)` has norm at most `C` times the `H^{k,p}` norm, with respect to
-the square chart partition `B`, of its distributional section. Together with
-`TauCeti.SobolevSection.exists_norm_ofMemBesselPotential_toBundleDistribution_le`, the two norms
-are equivalent. -/
+/-- *The $`W^{k,p}` norm is bounded by the $`H^{k,p}` norm.* Let $`1 < p < \infty`. There is a
+constant $`C` such that every $`w \in W^{k,p}(V)` has norm at most $`C` times the $`H^{k,p}` norm,
+with respect to the square chart partition {lean}`B`, of its distributional section. Together with
+{name}`TauCeti.SobolevSection.exists_norm_ofMemBesselPotential_toBundleDistribution_le`, the two
+norms are equivalent. -/
 theorem exists_norm_le_mul_norm_ofMemBesselPotential :
     ∃ C, ∀ (w : SobolevSection A volume p k)
       (hw : B.MemBesselPotential k p (toBundleDistribution A volume p k w)),

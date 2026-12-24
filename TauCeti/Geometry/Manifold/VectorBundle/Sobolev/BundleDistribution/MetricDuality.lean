@@ -8,48 +8,56 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.DualDensity
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleDistribution.Duality
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BundleMap.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric duality of the bundle Bessel-potential spaces
 
-Let `V → M` be a smooth real vector bundle with model fibre `F` over a compact manifold without
-boundary modelled on `E`, and let `1 < p < ∞` and `1 / p + 1 / q = 1`. The density duality
-`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv` identifies `H^{-s,q}(V* ⊗ |Λ|)`,
-made of functionals on the tests of `V`, with the continuous dual of `H^{s,p}(V)`. This file
-transports it along an identification of `V` with the dual-density bundle of another bundle.
+Let $`V \to M` be a smooth real vector bundle with model fibre $`F` over a compact manifold without
+boundary modelled on $`E`, and let $`1 < p < \infty` and $`1 / p + 1 / q = 1`. The density duality
+{name}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv` identifies
+$`H^{-s,q}(V^* \otimes |\Lambda|)`, made of functionals on the tests of $`V`, with the continuous
+dual of $`H^{s,p}(V)`. This file transports it along an identification of $`V` with the dual-density
+bundle of another bundle.
 
-* **Along a bundle isomorphism.** Let `W` be a second smooth real vector bundle and
-  `ϕ : V ≃ Hom(W, |Λ|)` a smooth family of fibrewise isomorphisms. Transposing by `ϕ`
-  (`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`) identifies `H^{-s,q}(W)` with
-  `H^{-s,q}(V* ⊗ |Λ|)`, so `H^{-s,q}(W)` is isomorphic to the continuous dual of `H^{s,p}(V)`,
-  through an isomorphism under which `S` pairs with the distributional section of a test `φ` of
-  `V` as the value of `S` at the dual-density test `ϕ ∘ φ`
-  (`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_bundleEquiv`).
-* **The metric duality.** A smooth fibre metric `g` on `V` and a smooth density `μ` without zeros
-  identify `V` with its own dual-density bundle, `v ↦ g(v, ·) μ` (`TauCeti.dualDensityEquiv`). So
-  `H^{-s,q}(V)` is isomorphic to the continuous dual of `H^{s,p}(V)`
-  (`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_contMDiffRiemannianMetric`).
-  The pairing extends the `L²` pairing of sections: if `T` is the distributional section of a test
-  `φ` and `S` that of a continuous section `ψ`, then `S` pairs with `T` as `∫ g(φ, ψ) μ`, the
-  integral of the density `x ↦ g(φ x, ψ x) μ x`. This is the Riesz form of the density duality, in
-  which `H^{-s,q}` and `H^{s,p}` are spaces of distributional sections of the same bundle; for the
-  Riemannian density `μ` of a metric on `M`, the pairing of smooth sections is
-  `∫ g(φ, ψ) dV` against the Riemannian volume
-  (`TauCeti.integralDensity_dualDensitySectionEquiv_riemannianDensitySection`).
+* *Along a bundle isomorphism.* Let $`W` be a second smooth real vector bundle and
+  $`\phi : V \simeq \operatorname{Hom}(W, |\Lambda|)` a smooth family of fibrewise isomorphisms.
+  Transposing by $`\phi` ({name}`TauCeti.SquareChartPartition.besselPotentialMapDualEquiv`)
+  identifies $`H^{-s,q}(W)` with $`H^{-s,q}(V^* \otimes |\Lambda|)`, so $`H^{-s,q}(W)` is isomorphic
+  to the continuous dual of $`H^{s,p}(V)`, through an isomorphism under which $`S` pairs with the
+  distributional section of a test $`\varphi` of $`V` as the value of $`S` at the dual-density test
+  $`\phi \circ \varphi`
+  ({forward}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_bundleEquiv`).
+* *The metric duality.* A smooth fibre metric $`g` on $`V` and a smooth density $`\mu` without zeros
+  identify $`V` with its own dual-density bundle, $`v \mapsto g(v, \cdot) \mu`
+  ({name}`TauCeti.dualDensityEquiv`). So $`H^{-s,q}(V)` is isomorphic to the continuous dual of
+  $`H^{s,p}(V)`
+  ({forward}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_contMDiffRiemannianMetric`).
+  The pairing extends the $`L^2` pairing of sections: if $`T` is the distributional section of a
+  test $`\varphi` and $`S` that of a continuous section $`\psi`, then $`S` pairs with $`T` as
+  $`\int g(\varphi, \psi) \mu`, the integral of the density $`x \mapsto g(\varphi x, \psi x) \mu x`.
+  This is the Riesz form of the density duality, in which $`H^{-s,q}` and $`H^{s,p}` are spaces of
+  distributional sections of the same bundle; for the Riemannian density $`\mu` of a metric on $`M`,
+  the pairing of smooth sections is $`\int g(\varphi, \psi) \, dV` against the Riemannian volume
+  ({name}`TauCeti.integralDensity_dualDensitySectionEquiv_riemannianDensitySection`).
 
 ## Main results
 
-* `TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_bundleEquiv`: the duality
-  `H^{-s,q}(W) ≃ (H^{s,p}(V))*` given by a smooth isomorphism `V ≃ Hom(W, |Λ|)`.
-* `TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_contMDiffRiemannianMetric`: the
-  metric duality `H^{-s,q}(V) ≃ (H^{s,p}(V))*`, extending `(ψ, φ) ↦ ∫ g(φ, ψ) μ`.
+* {forward}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_bundleEquiv`: the
+  duality $`H^{-s,q}(W) \simeq (H^{s,p}(V))^*` given by a smooth isomorphism
+  $`V \simeq \operatorname{Hom}(W, |\Lambda|)`.
+* {forward}`TauCeti.SquareChartPartition.exists_besselPotentialDualEquiv_of_contMDiffRiemannianMetric`:
+  the metric duality $`H^{-s,q}(V) \simeq (H^{s,p}(V))^*`, extending
+  $`(\psi, \varphi) \mapsto \int g(\varphi, \psi) \mu`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
-  (Sobolev spaces on compact manifolds and the duality of `H^s` and `H^{-s}` through the `L²`
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
+  (Sobolev spaces on compact manifolds and the duality of $`H^s` and $`H^{-s}` through the $`L^2`
   pairing of a fibre metric and a smooth positive density).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distribution densities on manifolds).
 -/
 
@@ -84,18 +92,21 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimension
     fun p : TotalSpace F V ↦ TotalSpace.mk' (G →L[ℝ] ℝ)
       (E := fun x ↦ W x →L[ℝ] DensityBundle 𝓘(ℝ, E) M x) p.proj (ϕ p.proj p.snd))
 
-/-- **Duality along an identification with a dual-density bundle.** Let `M` be compact,
-`1 < p < ∞` and `1 / p + 1 / q = 1`, and let `ϕ : V ≃ Hom(W, |Λ|)` be a smooth family of fibrewise
-isomorphisms from `V` to the dual-density bundle of `W`. For square chart partitions `B` of
-`V →L |Λ|` and `C` of `W →L |Λ|`, the Bessel-potential space `H^{-s,q}` of `C`, made of
-distributional sections of `W`, is isomorphic to the continuous dual of the Bessel-potential space
-`H^{s,p}` of `B`, made of distributional sections of `V`, through an isomorphism under which:
+/-- *Duality along an identification with a dual-density bundle.* Let {lean}`M` be compact,
+$`1 < p < \infty` and $`1 / p + 1 / q = 1`, and let
+$`\phi : V \simeq \operatorname{Hom}(W, |\Lambda|)` be a smooth family of fibrewise isomorphisms
+from {lean}`V` to the dual-density bundle of {lean}`W`. For square chart partitions {lean}`B` of
+$`V \to L |\Lambda|` and {lean}`C` of $`W \to L |\Lambda|`, the Bessel-potential space $`H^{-s,q}`
+of {lean}`C`, made of distributional sections of {lean}`W`, is isomorphic to the continuous dual of
+the Bessel-potential space $`H^{s,p}` of {lean}`B`, made of distributional sections of {lean}`V`,
+through an isomorphism under which:
 
-* `S` pairs with the element of `H^{s,p}` representing the distributional section of a test `φ`
-  of `V` as the value of the distributional section represented by `S` at the dual-density test
-  `x ↦ ϕ x (φ x)`;
-* in particular, if `S` represents the distributional section of a locally integrable section `ψ`
-  of `W`, this value is the integral of the density `x ↦ ϕ x (φ x) (ψ x)`.
+* $`S` pairs with the element of $`H^{s,p}` representing the distributional section of a test
+  $`\varphi` of {lean}`V` as the value of the distributional section represented by $`S` at the
+  dual-density test $`x \mapsto \phi(x)(\varphi(x))`;
+* in particular, if $`S` represents the distributional section of a locally integrable section
+  $`\psi` of {lean}`W`, this value is the integral of the density
+  $`x \mapsto \phi(x)(\varphi(x))(\psi(x))`.
 
 Since tests are dense, this determines the isomorphism. -/
 theorem exists_besselPotentialDualEquiv_of_bundleEquiv
@@ -143,18 +154,20 @@ section Metric
 variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   {μ : Cₛ^∞⟮𝓘(ℝ, E); ℝ, DensityBundle 𝓘(ℝ, E) M⟯}
 
-/-- **Metric duality of the bundle Bessel-potential spaces.** Let `M` be compact, `1 < p < ∞` and
-`1 / p + 1 / q = 1`, and let `g` be a smooth fibre metric on `V` and `μ` a smooth density on `M`
-without zeros. For square chart partitions `B` and `C` of the dual-density bundle `V →L |Λ|`, the
-Bessel-potential space `H^{-s,q}` of `C` is isomorphic to the continuous dual of the
-Bessel-potential space `H^{s,p}` of `B`, both made of distributional sections of `V`, through an
-isomorphism extending the `L²` pairing `(ψ, φ) ↦ ∫ g(φ, ψ) μ`:
+/-- *Metric duality of the bundle Bessel-potential spaces.* Let {lean}`M` be compact,
+$`1 < p < \infty` and $`1 / p + 1 / q = 1`, and let {lean}`g` be a smooth fibre metric on {lean}`V`
+and {lean}`μ` a smooth density on {lean}`M` without zeros. For square chart partitions {lean}`B` and
+{lean}`C` of the dual-density bundle $`V \to L |\Lambda|`, the Bessel-potential space $`H^{-s,q}` of
+{lean}`C` is isomorphic to the continuous dual of the Bessel-potential space $`H^{s,p}` of
+{lean}`B`, both made of distributional sections of {lean}`V`, through an isomorphism extending the
+$`L^2` pairing $`(\psi, \varphi) \mapsto \int g(\varphi, \psi) \mu`:
 
-* `S` pairs with the element of `H^{s,p}` representing the distributional section of a test `φ`
-  of `V` as the value of the distributional section represented by `S` at the dual-density test
-  `x ↦ g(φ x, ·) μ x`;
-* in particular, if `S` represents the distributional section of a locally integrable section `ψ`
-  of `V`, this value is the integral of the density `x ↦ g(φ x, ψ x) μ x`.
+* $`S` pairs with the element of $`H^{s,p}` representing the distributional section of a test
+  $`\varphi` of {lean}`V` as the value of the distributional section represented by $`S` at the
+  dual-density test $`x \mapsto g(\varphi x, \cdot) \mu x`;
+* in particular, if $`S` represents the distributional section of a locally integrable section
+  $`\psi` of {lean}`V`, this value is the integral of the density
+  $`x \mapsto g(\varphi x, \psi x) \mu x`.
 
 Since tests are dense, this determines the isomorphism. -/
 theorem exists_besselPotentialDualEquiv_of_contMDiffRiemannianMetric

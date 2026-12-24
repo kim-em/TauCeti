@@ -10,23 +10,26 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth fibrewise translation of vector bundles
 
-A `C^n` section `s` of a vector bundle `V` over `B` translates the fibres by a `C^n`
-diffeomorphism `p ↦ p + s (π p)` of the total space, with inverse the translation by `-s`
-(`TauCeti.vectorBundleTranslateDiffeomorph`). Its smoothness is the sum of the identity and
-`s ∘ π`, both sections of `V` along the projection (`ContMDiff.add_sectionAlong`). Like the
-fibrewise rescaling `TauCeti.vectorBundleScalarDiffeomorph`, it preserves the projection and
-needs no global trivialization. For the cotangent bundle, translation by a one-form is the basic
-example of a fibre-preserving map whose effect on the canonical forms is computed by the
-one-form.
+A $`C^n` section $`s` of a vector bundle $`V` over $`B` translates the fibres by a $`C^n`
+diffeomorphism $`p \mapsto p + s(\pi(p))` of the total space, with inverse the translation by $`-s`
+({forward}`TauCeti.vectorBundleTranslateDiffeomorph`). Its smoothness is the sum of the identity and
+$`s \circ \pi`, both sections of $`V` along the projection ({name}`ContMDiff.add_sectionAlong`).
+Like the fibrewise rescaling {name}`TauCeti.vectorBundleScalarDiffeomorph`, it preserves the
+projection and needs no global trivialization. For the cotangent bundle, translation by a one-form
+is the basic example of a fibre-preserving map whose effect on the canonical forms is computed by
+the one-form.
 
-Rescaling the fibres by a nowhere-zero scalar function `a` conjugates the translation by `σ` into
-the translation by `a • σ`, since `a (p + σ) = a p + a σ`
-(`TauCeti.vectorBundleTranslateDiffeomorph_trans_vectorBundleScalarDiffeomorph`). For the
-cotangent bundle and `a = -1` this compares the fibre translations of two sign conventions for the
+Rescaling the fibres by a nowhere-zero scalar function $`a` conjugates the translation by $`\sigma`
+into the translation by $`a \cdot \sigma`, since $`a (p + \sigma) = a p + a \sigma`
+({forward}`TauCeti.vectorBundleTranslateDiffeomorph_trans_vectorBundleScalarDiffeomorph`). For the
+cotangent bundle and $`a = -1` this compares the fibre translations of two sign conventions for the
 canonical symplectic form.
 -/
 
@@ -45,7 +48,7 @@ variable {𝕜 B F EB HB : Type*} [NontriviallyNormedField 𝕜]
 
 namespace TauCeti
 
-/-- Translation by a `C^n` section `σ` is `C^n` on the total space. -/
+/-- Translation by a $`C^n` section {lean}`σ` is $`C^n` on the total space. -/
 private theorem contMDiff_translate {σ : ∀ y, V y}
     (hσ : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n fun y ↦ TotalSpace.mk' F y (σ y)) :
     ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
@@ -57,8 +60,8 @@ private theorem contMDiff_translate {σ : ∀ y, V y}
     contMDiff_id
   exact hid.add_sectionAlong (hσ.comp (contMDiff_proj V))
 
-/-- A `C^n` section `σ` of a vector bundle translates the fibres by a `C^n` diffeomorphism
-`p ↦ p + σ (π p)` of the total space. Its inverse is the translation by `-σ`. -/
+/-- A $`C^n` section {lean}`σ` of a vector bundle translates the fibres by a $`C^n` diffeomorphism
+$`p \mapsto p + \sigma(\pi(p))` of the total space. Its inverse is the translation by $`-\sigma`. -/
 def vectorBundleTranslateDiffeomorph (σ : ∀ y, V y)
     (hσ : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n fun y ↦ TotalSpace.mk' F y (σ y)) :
     TotalSpace F V ≃ₘ^n⟮IB.prod 𝓘(𝕜, F), IB.prod 𝓘(𝕜, F)⟯ TotalSpace F V where
@@ -69,14 +72,14 @@ def vectorBundleTranslateDiffeomorph (σ : ∀ y, V y)
   contMDiff_toFun := contMDiff_translate hσ
   contMDiff_invFun := contMDiff_translate hσ.neg_section
 
-/-- Fibrewise translation by `σ` adds the value of `σ` at the base point. -/
+/-- Fibrewise translation by {lean}`σ` adds the value of {lean}`σ` at the base point. -/
 @[simp]
 theorem vectorBundleTranslateDiffeomorph_apply (σ : ∀ y, V y)
     (hσ : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n fun y ↦ TotalSpace.mk' F y (σ y)) (p : TotalSpace F V) :
     vectorBundleTranslateDiffeomorph σ hσ p = ⟨p.proj, p.snd + σ p.proj⟩ :=
   (rfl)
 
-/-- The inverse of the translation by `σ` is the translation by `-σ`. -/
+/-- The inverse of the translation by {lean}`σ` is the translation by $`-\sigma`. -/
 @[simp]
 theorem vectorBundleTranslateDiffeomorph_symm (σ : ∀ y, V y)
     (hσ : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n fun y ↦ TotalSpace.mk' F y (σ y)) :
@@ -103,9 +106,9 @@ theorem vectorBundleTranslateDiffeomorph_trans (σ τ : ∀ y, V y)
       vectorBundleTranslateDiffeomorph (σ + τ) (hσ.add_section hτ) :=
   Diffeomorph.ext fun p ↦ by simp [add_assoc]
 
-/-- **Rescaling the fibres conjugates fibre translations.** Translating the fibres by `σ` and then
-rescaling them by a nowhere-zero scalar function `a` is rescaling them and then translating by
-`a • σ`: `a (p + σ) = a p + a σ`. -/
+/-- *Rescaling the fibres conjugates fibre translations.* Translating the fibres by {lean}`σ` and
+then rescaling them by a nowhere-zero scalar function {lean}`a` is rescaling them and then
+translating by $`a \cdot \sigma`: $`a (p + \sigma) = a p + a \sigma`. -/
 theorem vectorBundleTranslateDiffeomorph_trans_vectorBundleScalarDiffeomorph (σ : ∀ y, V y)
     (hσ : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n fun y ↦ TotalSpace.mk' F y (σ y)) {a : B → 𝕜}
     (ha : ContMDiff IB 𝓘(𝕜, 𝕜) n a) (ha0 : ∀ y, a y ≠ 0) :

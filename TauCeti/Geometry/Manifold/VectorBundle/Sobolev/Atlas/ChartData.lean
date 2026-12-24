@@ -9,72 +9,81 @@ public import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of chart data for Sobolev spaces of sections
 
-Let `C`, `C'` be two section chart data (`TauCeti.SectionChartData`) on the same type `S` of
-sections, for instance those of two finite bundle atlases of a vector bundle, over a base with or
-without boundary. Their Sobolev spaces `C.sobolevSections μ p k` and `C'.sobolevSections μ p k`
-consist of tuples of chartwise Sobolev components of sections. Assume that both spaces are complete
-(this is taken as instance arguments here; it holds for `TauCeti.SobolevSection` and for the Sobolev
-sections over bases with boundary of
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic`, for `C¹` manifolds), and that the
-readings in the charts of `C'` are read off from those of `C`
-(`TauCeti.SectionChartData.Determines`, explained below). This file shows that, whenever every
-section with `W^{k,p}` components for `C` also has `W^{k,p}` components for `C'`
-(`TauCeti.SectionChartData.TransfersTo C C' μ p k`), sending an element to the element for `C'` with
-the same section is a continuous linear map (`TauCeti.SectionChartData.changeAtlas`). When
-`Determines` and the transfer property hold in both directions the two spaces are isomorphic Banach
-spaces (`TauCeti.SectionChartData.atlasEquiv`), so their norms are equivalent
-(`TauCeti.SectionChartData.exists_norm_changeAtlas_le`).
+Let $`C`, $`C'` be two section chart data ({name}`TauCeti.SectionChartData`) on the same type $`S`
+of sections, for instance those of two finite bundle atlases of a vector bundle, over a base with or
+without boundary. Their Sobolev spaces $`\operatorname{sobolevSections}(C, \mu, p, k)` and
+$`\operatorname{sobolevSections}(C', \mu, p, k)` consist of tuples of chartwise Sobolev components
+of sections. Assume that both spaces are complete (this is taken as instance arguments here; it
+holds for
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic")}`TauCeti.SobolevSection` and
+for the Sobolev sections over bases with boundary of
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Basic`, for $`C^1`
+manifolds), and that the readings in the charts of $`C'` are read off from those of $`C`
+({forward}`TauCeti.SectionChartData.Determines`, explained below). This file shows that, whenever
+every section with $`W^{k,p}` components for $`C` also has $`W^{k,p}` components for $`C'`
+($`\operatorname{TransfersTo}(C, C', \mu, p, k)`), sending an element to the element for $`C'` with
+the same section is a continuous linear map ({forward}`TauCeti.SectionChartData.changeAtlas`). When
+{forward (full := TauCeti.SectionChartData.Determines)}`Determines` and the transfer property hold
+in both directions the two spaces are isomorphic Banach spaces
+({forward}`TauCeti.SectionChartData.atlasEquiv`), so their norms are equivalent
+({forward}`TauCeti.SectionChartData.exists_norm_changeAtlas_le`).
 
-The construction needs that the readings in the charts of `C'` are read off from those of `C`
-(`TauCeti.SectionChartData.Determines`): almost everywhere on the image of a chart of `C'`, the
-reading of a section is a continuous linear map applied to its reading in some chart of `C`, at a
-point given by a map carrying null sets to null sets. Then two sections whose readings agree almost
-everywhere in the charts of `C` agree almost everywhere in the charts of `C'`
-(`TauCeti.SectionChartData.Determines.coord_ae_eq`), so the map is well defined. Continuity follows
-from the closed graph theorem, using the assumed completeness: if `w m → w` and
-`changeAtlas w m → v`, then along a subsequence the chart data converge almost everywhere, and the
-readings in `C'` are continuous linear images of those in `C`, so the chart data of `v` are the
-readings in `C'` of the section of `w`.
+The construction needs that the readings in the charts of $`C'` are read off from those of $`C`
+({forward}`TauCeti.SectionChartData.Determines`): almost everywhere on the image of a chart of
+$`C'`, the reading of a section is a continuous linear map applied to its reading in some chart of
+$`C`, at a point given by a map carrying null sets to null sets. Then two sections whose readings
+agree almost everywhere in the charts of $`C` agree almost everywhere in the charts of $`C'`
+({forward}`TauCeti.SectionChartData.Determines.coord_ae_eq`), so the map is well defined. Continuity
+follows from the closed graph theorem, using the assumed completeness: if $`w m \to w` and
+$`\operatorname{changeAtlas}(w(m)) \to v`, then along a subsequence the chart data converge almost
+everywhere, and the readings in $`C'` are continuous linear images of those in $`C`, so the chart
+data of $`v` are the readings in $`C'` of the section of $`w`.
 
 For two finite bundle atlases the linear maps are the coordinate changes of the bundle and the maps
 carrying null sets to null sets are the chart transitions; the instances are in
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv` (bases without boundary) and
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Atlas.Equiv` (bases with boundary).
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv` (bases without
+boundary) and {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Bordered.Atlas.Equiv`
+(bases with boundary).
 
 Chart data can also be compared through changes of variables between their chart images: if each
-chart image of `D` is carried into a chart image of `C` by a change of variables
-(`TauCeti.Wkp.IsChangeOfVariables`), precomposing chartwise gives a continuous linear map from the
-tuples of Sobolev functions for `C` to those for `D` (`TauCeti.SectionChartData.compChartData`).
-For instance, the chart images of a finite bundle atlas and of its image under a local
-diffeomorphism are related in this way
-(`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LocalDiffeomorph`).
+chart image of $`D` is carried into a chart image of $`C` by a change of variables
+({name}`TauCeti.Wkp.IsChangeOfVariables`), precomposing chartwise gives a continuous linear map from
+the tuples of Sobolev functions for $`C` to those for $`D`
+({forward}`TauCeti.SectionChartData.compChartData`). For instance, the chart images of a finite
+bundle atlas and of its image under a local diffeomorphism are related in this way
+({module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LocalDiffeomorph`).
 
 ## Main definitions
 
-* `TauCeti.SectionChartData.Determines C C' μ`: the readings in the charts of `C` determine those
-  of `C'`, which are read off from them.
-* `TauCeti.SectionChartData.TransfersTo C C' μ p k`: every section with `W^{k,p}` components for
-  `C` has `W^{k,p}` components for `C'`.
-* `TauCeti.SectionChartData.changeAtlas`: the continuous linear map sending an element to the
-  element with the same section.
-* `TauCeti.SectionChartData.atlasEquiv`: the isomorphism of Banach spaces.
-* `TauCeti.SectionChartData.compChartData`: chartwise precomposition with changes of variables.
+* $`\operatorname{Determines}(C, C', \mu)`: the readings in the charts of $`C` determine those
+  of $`C'`, which are read off from them.
+* $`\operatorname{TransfersTo}(C, C', \mu, p, k)`: every section with $`W^{k,p}` components for
+  $`C` has $`W^{k,p}` components for $`C'`.
+* {forward}`TauCeti.SectionChartData.changeAtlas`: the continuous linear map sending an element to
+  the element with the same section.
+* {forward}`TauCeti.SectionChartData.atlasEquiv`: the isomorphism of Banach spaces.
+* {forward}`TauCeti.SectionChartData.compChartData`: chartwise precomposition with changes of
+  variables.
 
 ## Main results
 
-* `TauCeti.SectionChartData.chartValueL_changeAtlas_ae`: the chart data of `changeAtlas hC h w` are
-  the readings for `C'` of any section of `w`.
-* `TauCeti.SectionChartData.exists_norm_changeAtlas_le`: the norms are equivalent.
-* `TauCeti.SectionChartData.chartValueL_compChartData_ae`: the chart data of a chartwise
+* {forward}`TauCeti.SectionChartData.chartValueL_changeAtlas_ae`: the chart data of
+  {forward}`TauCeti.SectionChartData.changeAtlas` applied to $`hC`, $`h` and $`w` are the readings
+  for $`C'` of any section of $`w`.
+* {forward}`TauCeti.SectionChartData.exists_norm_changeAtlas_le`: the norms are equivalent.
+* {forward}`TauCeti.SectionChartData.chartValueL_compChartData_ae`: the chart data of a chartwise
   precomposition are those of the original tuple composed with the changes of variables.
 
 ## References
 
-* R. S. Palais, *Foundations of Global Non-linear Analysis*, Benjamin (1968), §9.
+* R. S. Palais, _Foundations of Global Non-linear Analysis_, Benjamin (1968), §9.
 -/
 
 public section
@@ -96,16 +105,17 @@ variable {E : Type*} [TopologicalSpace E] [MeasurableSpace E] {F : Type*} [Norme
   [NormedSpace ℝ F] {S : Type*} [AddCommGroup S] [Module ℝ S]
   (C C' : SectionChartData E F S) (μ : Measure E)
 
-/-- **The readings of `C` determine those of `C'`.** The name is source-first, like
-`TauCeti.SectionChartData.TransfersTo`: `C.Determines C' μ` says that the readings of `C'` are read
-off from those of `C`. For each pair of charts `i` of `C` and `i'` of `C'` there are a set `D i i'`,
-a map `τ i i'` and a field of continuous linear maps `L i i'` such that almost every point of the
-image of chart `i'` lies in some `D i i'`; a property holding almost everywhere on the image of
-chart `i` holds at `τ i i' y` for almost every `y` of the image of chart `i'` lying in `D i i'`; and
-at such `y` the reading of every section in chart `i'` is `L i i' y` applied to its reading in chart
-`i` at `τ i i' y`. For two finite bundle atlases of the same bundle, `D i i'` is the part of the
-image of chart `i'` lying over the domain of chart `i`, `τ i i'` the chart transition and `L i i'`
-the coordinate change of the bundle. -/
+/-- *The readings of {lean}`C` determine those of {lean}`C'`.* The name is source-first, like
+{forward}`TauCeti.SectionChartData.TransfersTo`: {lean}`C.Determines C' μ` says that the readings of
+{lean}`C'` are read off from those of {lean}`C`. For each pair of charts $`i` of {lean}`C` and $`i'`
+of {lean}`C'` there are a set $`D i i'`, a map $`\tau i i'` and a field of continuous linear maps
+$`L i i'` such that almost every point of the image of chart $`i'` lies in some $`D i i'`; a
+property holding almost everywhere on the image of chart $`i` holds at $`\tau i i' y` for almost
+every $`y` of the image of chart $`i'` lying in $`D i i'`; and at such $`y` the reading of every
+section in chart $`i'` is $`L i i' y` applied to its reading in chart $`i` at $`\tau i i' y`. For
+two finite bundle atlases of the same bundle, $`D i i'` is the part of the image of chart $`i'`
+lying over the domain of chart $`i`, $`\tau i i'` the chart transition and $`L i i'` the coordinate
+change of the bundle. -/
 def Determines : Prop :=
   ∃ (D : Fin C.n → Fin C'.n → Set E) (τ : Fin C.n → Fin C'.n → E → E)
     (L : Fin C.n → Fin C'.n → E → F →L[ℝ] F),
@@ -115,7 +125,7 @@ def Determines : Prop :=
     ∀ i i' (s : S), ∀ᵐ y ∂μ.restrict (C'.image i'), y ∈ D i i' →
       C'.coord i' s y = L i i' y (C.coord i s (τ i i' y))
 
-/-- Unfolding `TauCeti.SectionChartData.Determines`. -/
+/-- Unfolding {name}`TauCeti.SectionChartData.Determines`. -/
 theorem determines_iff : C.Determines C' μ ↔
     ∃ (D : Fin C.n → Fin C'.n → Set E) (τ : Fin C.n → Fin C'.n → E → E)
       (L : Fin C.n → Fin C'.n → E → F →L[ℝ] F),
@@ -127,8 +137,8 @@ theorem determines_iff : C.Determines C' μ ↔
   Iff.rfl
 
 variable {C C' μ} in
-/-- **Establishing `TauCeti.SectionChartData.Determines`** from the sets `D i i'`, the maps
-`τ i i'` and the linear maps `L i i'`. -/
+/-- *Establishing {name}`TauCeti.SectionChartData.Determines`* from the sets $`D i i'`, the maps
+$`\tau i i'` and the linear maps $`L i i'`. -/
 theorem Determines.intro (D : Fin C.n → Fin C'.n → Set E) (τ : Fin C.n → Fin C'.n → E → E)
     (L : Fin C.n → Fin C'.n → E → F →L[ℝ] F)
     (hcov : ∀ i', ∀ᵐ y ∂μ.restrict (C'.image i'), ∃ i, y ∈ D i i')
@@ -153,8 +163,8 @@ theorem determines_refl : C.Determines C μ :=
 
 variable {C C' μ}
 
-/-- Sections whose readings agree almost everywhere in every chart of `C` agree almost everywhere
-in every chart of chart data `C'` read off from `C`. -/
+/-- Sections whose readings agree almost everywhere in every chart of {lean}`C` agree almost
+everywhere in every chart of chart data {lean}`C'` read off from {lean}`C`. -/
 theorem Determines.coord_ae_eq (hC : C.Determines C' μ) {s t : S}
     (h : ∀ i, C.coord i s =ᵐ[μ.restrict (C.image i)] C.coord i t) (i' : Fin C'.n) :
     C'.coord i' s =ᵐ[μ.restrict (C'.image i')] C'.coord i' t := by
@@ -174,10 +184,11 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
   {Φ : Fin D.n → E → E} {L c : Fin D.n → ℝ}
 
-/-- **Chartwise precomposition with changes of variables.** If each `Φ i` is a change of variables
-of order `k` from the image of chart `i` of `D` into the image of chart `σ i` of `C`, precomposing
-the chart-`σ i` components of a tuple of Sobolev functions for `C` with `Φ i`
-(`TauCeti.Wkp.compL`) gives a tuple of Sobolev functions for `D`. -/
+/-- *Chartwise precomposition with changes of variables.* If each $`\Phi i` is a change of variables
+of order {lean}`k` from the image of chart $`i` of {lean}`D` into the image of chart $`\sigma i` of
+{lean}`C`, precomposing the chart-$`\sigma i` components of a tuple of Sobolev functions for
+{lean}`C` with $`\Phi i` ({name}`TauCeti.Wkp.compL`) gives a tuple of Sobolev functions for
+{lean}`D`. -/
 def compChartData
     (h : ∀ i, Wkp.IsChangeOfVariables k (D.image i) (C.image (σ i)) (Φ i) (L i) (c i)) :
     C.SobolevData μ p k →L[ℝ] D.SobolevData μ p k :=
@@ -193,8 +204,9 @@ theorem compChartData_apply
     C.compChartData D σ μ p k h w i j = Wkp.compL (h i) (w (σ i) j) :=
   (rfl)
 
-/-- Almost everywhere on the image of chart `i` of `D`, the chart data of the chartwise
-precomposition of `w` are the chart data of `w` in chart `σ i` of `C` composed with `Φ i`. -/
+/-- Almost everywhere on the image of chart {lean}`i` of {lean}`D`, the chart data of the chartwise
+precomposition of {lean}`w` are the chart data of {lean}`w` in chart {lean}`σ i` of {lean}`C`
+composed with {lean}`Φ i`. -/
 theorem chartValueL_compChartData_ae [FiniteDimensional ℝ F]
     (h : ∀ i, Wkp.IsChangeOfVariables k (D.image i) (C.image (σ i)) (Φ i) (L i) (c i))
     (w : C.SobolevData μ p k) (i : Fin D.n) :
@@ -215,9 +227,9 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (C C' : SectionChartData E F S) (μ : Measure E) [μ.IsAddHaarMeasure]
   (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ)
 
-/-- **Transfer of Sobolev sections between chart data.** Every section whose readings in the
-charts of `C` are the chart data of an element of `W^{k,p}` for `C` also has readings in the
-charts of `C'` that are the chart data of an element of `W^{k,p}` for `C'`. -/
+/-- *Transfer of Sobolev sections between chart data.* Every section whose readings in the charts of
+{lean}`C` are the chart data of an element of $`W^{k,p}` for {lean}`C` also has readings in the
+charts of {lean}`C'` that are the chart data of an element of $`W^{k,p}` for {lean}`C'`. -/
 def TransfersTo : Prop :=
   ∀ (w : C.sobolevSections μ p k) (s : S),
     (∀ i, C.chartValueL μ p k i w =ᵐ[μ.restrict (C.image i)] C.coord i s) →
@@ -226,7 +238,7 @@ def TransfersTo : Prop :=
 
 variable {C C' μ p k}
 
-/-- Unfolding `TauCeti.SectionChartData.TransfersTo`. -/
+/-- Unfolding {name}`TauCeti.SectionChartData.TransfersTo`. -/
 theorem transfersTo_iff : C.TransfersTo C' μ p k ↔
     ∀ (w : C.sobolevSections μ p k) (s : S),
       (∀ i, C.chartValueL μ p k i w =ᵐ[μ.restrict (C.image i)] C.coord i s) →
@@ -242,8 +254,8 @@ theorem TransfersTo.trans {C'' : SectionChartData E F S} (h : C.TransfersTo C' �
   let ⟨w', hw'⟩ := h w s hs
   h' w' s hw'
 
-/-- The element of `W^{k,p}` for `C'` with the same section as `w`, before continuity is
-established. -/
+/-- The element of $`W^{k,p}` for {lean}`C'` with the same section as {lean}`w`, before continuity
+is established. -/
 private def changeAtlasAux (h : C.TransfersTo C' μ p k) (w : C.sobolevSections μ p k) :
     C'.sobolevSections μ p k :=
   (h w _ (C.exists_section μ p k w).choose_spec).choose
@@ -255,7 +267,7 @@ private theorem chartValueL_changeAtlasAux_ae (hC : C.Determines C' μ) (h : C.T
   ((h w _ (C.exists_section μ p k w).choose_spec).choose_spec i').trans <|
     hC.coord_ae_eq (fun i ↦ ((C.exists_section μ p k w).choose_spec i).symm.trans (hs i)) i'
 
-/-- The element of `W^{k,p}` for `C'` with the same section, as a linear map. -/
+/-- The element of $`W^{k,p}` for {lean}`C'` with the same section, as a linear map. -/
 private def changeAtlasₗ (hC : C.Determines C' μ) (h : C.TransfersTo C' μ p k) :
     C.sobolevSections μ p k →ₗ[ℝ] C'.sobolevSections μ p k where
   toFun := changeAtlasAux h
@@ -272,10 +284,10 @@ private def changeAtlasₗ (hC : C.Determines C' μ) (h : C.TransfersTo C' μ p 
       (chartValueL_changeAtlasAux_ae hC h fun i ↦ chartValueL_smul_ae_coord c (hs i))
       fun i' ↦ chartValueL_smul_ae_coord c (chartValueL_changeAtlasAux_ae hC h hs i')
 
-/-- **The graph of the change of chart data is closed.** If `w m → w` in `W^{k,p}` for `C` and the
-corresponding elements for `C'` converge to `v`, then in each chart `i'` of `C'` the chart data of
-`v` are the readings of the section of `w`, almost everywhere on the part `D i i'` read off from
-chart `i` of `C`. -/
+/-- *The graph of the change of chart data is closed.* If $`w m \to w` in $`W^{k,p}` for {lean}`C`
+and the corresponding elements for {lean}`C'` converge to {lean}`v`, then in each chart {lean}`i'`
+of {lean}`C'` the chart data of {lean}`v` are the readings of the section of {lean}`w`, almost
+everywhere on the part {lean}`D i i'` read off from chart {lean}`i` of {lean}`C`. -/
 private theorem chartValueL_ae_of_tendsto {D : Fin C.n → Fin C'.n → Set E}
     {τ : Fin C.n → Fin C'.n → E → E} {L : Fin C.n → Fin C'.n → E → F →L[ℝ] F}
     (hnull : ∀ i i' ⦃P : E → Prop⦄, (∀ᵐ z ∂μ.restrict (C.image i), P z) →
@@ -318,11 +330,11 @@ private theorem chartValueL_ae_of_tendsto {D : Fin C.n → Fin C'.n → Set E}
   simp only [Function.comp_apply]
   rw [himg, hyA, hyt _ hD]
 
-/-- **Change of chart data.** For chart data `C'` read off from `C` and the transfer property `h`
-from `C` to `C'`, the continuous linear map from `W^{k,p}` for `C` to `W^{k,p}` for `C'` sending an
-element to the element whose chart data are the readings of the same section
-(`TauCeti.SectionChartData.chartValueL_changeAtlas_ae`). Continuity is the closed graph
-theorem. -/
+/-- *Change of chart data.* For chart data {lean}`C'` read off from {lean}`C` and the transfer
+property {lean}`h` from {lean}`C` to {lean}`C'`, the continuous linear map from $`W^{k,p}` for
+{lean}`C` to $`W^{k,p}` for {lean}`C'` sending an element to the element whose chart data are the
+readings of the same section ({forward}`TauCeti.SectionChartData.chartValueL_changeAtlas_ae`).
+Continuity is the closed graph theorem. -/
 def changeAtlas [CompleteSpace (C.sobolevSections μ p k)] [CompleteSpace (C'.sobolevSections μ p k)]
     (hC : C.Determines C' μ) (h : C.TransfersTo C' μ p k) :
     C.sobolevSections μ p k →L[ℝ] C'.sobolevSections μ p k :=
@@ -336,16 +348,17 @@ def changeAtlas [CompleteSpace (C.sobolevSections μ p k)] [CompleteSpace (C'.so
 
 variable [CompleteSpace (C.sobolevSections μ p k)] [CompleteSpace (C'.sobolevSections μ p k)]
 
-/-- The chart data of `changeAtlas hC h w` are the readings in the charts of `C'` of any section
-whose readings in the charts of `C` are the chart data of `w`. -/
+/-- The chart data of {lean}`changeAtlas hC h w` are the readings in the charts of {lean}`C'` of any
+section whose readings in the charts of {lean}`C` are the chart data of {lean}`w`. -/
 theorem chartValueL_changeAtlas_ae (hC : C.Determines C' μ) (h : C.TransfersTo C' μ p k)
     {w : C.sobolevSections μ p k} {s : S}
     (hs : ∀ i, C.chartValueL μ p k i w =ᵐ[μ.restrict (C.image i)] C.coord i s) (i' : Fin C'.n) :
     C'.chartValueL μ p k i' (changeAtlas hC h w) =ᵐ[μ.restrict (C'.image i')] C'.coord i' s :=
   chartValueL_changeAtlasAux_ae hC h hs i'
 
-/-- **Identification of the change of chart data.** An element `w'` for `C'` whose chart data are
-the readings in the charts of `C'` of a section of `w` is the image of `w`. -/
+/-- *Identification of the change of chart data.* An element {lean}`w'` for {lean}`C'` whose chart
+data are the readings in the charts of {lean}`C'` of a section of {lean}`w` is the image of
+{lean}`w`. -/
 theorem changeAtlas_eq_of_ae_eq_coord (hC : C.Determines C' μ) (h : C.TransfersTo C' μ p k)
     {w : C.sobolevSections μ p k} {w' : C'.sobolevSections μ p k} {s : S}
     (hs : ∀ i, C.chartValueL μ p k i w =ᵐ[μ.restrict (C.image i)] C.coord i s)
@@ -380,7 +393,7 @@ theorem changeAtlas_comp {C'' : SectionChartData E F S} [CompleteSpace (C''.sobo
     (changeAtlas hC' h').comp (changeAtlas hC h) = changeAtlas hC'' (h.trans h') :=
   ContinuousLinearMap.ext (changeAtlas_changeAtlas hC hC' hC'' h h')
 
-/-- **Independence of the chart data.** If chart data are read off from each other and sections
+/-- *Independence of the chart data.* If chart data are read off from each other and sections
 transfer between them in both directions, their Sobolev spaces of sections are isomorphic Banach
 spaces, an element corresponding to the element with the same section. -/
 def atlasEquiv (hC : C.Determines C' μ) (hC' : C'.Determines C μ) (h : C.TransfersTo C' μ p k)
@@ -434,9 +447,9 @@ theorem atlasEquiv_trans {C'' : SectionChartData E F S}
       atlasEquiv hC hC' (h₁.trans h₂) (h₂'.trans h₁') :=
   ContinuousLinearEquiv.ext (funext (changeAtlas_changeAtlas hC₁ hC₂ hC h₁ h₂))
 
-/-- The change of chart data is injective when `C` is also read off from `C'`: two sections with
-the same readings almost everywhere in the charts of `C'` have the same readings almost everywhere
-in the charts of `C`. -/
+/-- The change of chart data is injective when {lean}`C` is also read off from {lean}`C'`: two
+sections with the same readings almost everywhere in the charts of {lean}`C'` have the same readings
+almost everywhere in the charts of {lean}`C`. -/
 theorem changeAtlas_injective (hC : C.Determines C' μ) (hC' : C'.Determines C μ)
     (h : C.TransfersTo C' μ p k) : Function.Injective (changeAtlas hC h) := by
   intro w v hwv
@@ -459,9 +472,9 @@ theorem lowerOrderL_changeAtlas [CompleteSpace (C.sobolevSections μ p (k + 1))]
   · rw [chartValueL_coe_lowerOrderL]
     exact hs i
 
-/-- **Equivalence of norms.** If chart data are read off from each other and sections transfer
-between them in both directions, there is a positive constant `C₀` bounding the norm of each
-element by `C₀` times the norm of the element for the other chart data with the same section. -/
+/-- *Equivalence of norms.* If chart data are read off from each other and sections transfer
+between them in both directions, there is a positive constant $`C_0` bounding the norm of each
+element by $`C_0` times the norm of the element for the other chart data with the same section. -/
 theorem exists_norm_changeAtlas_le (hC : C.Determines C' μ) (hC' : C'.Determines C μ)
     (h : C.TransfersTo C' μ p k) (h' : C'.TransfersTo C μ p k) :
     ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ w : C.sobolevSections μ p k,

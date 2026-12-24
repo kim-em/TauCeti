@@ -9,53 +9,59 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution
 public import TauCeti.Analysis.Distribution.SmulLeft
 public import TauCeti.Analysis.Distribution.Restriction
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of bundle tests and their functionals by smooth functions
 
-Let `V → M` be a smooth real vector bundle and `f` a smooth real function on `M`. Multiplying a
-bundle test `s` by `f` gives the bundle test `x ↦ f x • s x`, and this is a continuous linear map
-for the test topology (`TauCeti.BundleTest.smulLeftCLM`). Its transpose sends a continuous linear
-functional `T` on bundle tests to the functional `f T : s ↦ T (f s)`
-(`TauCeti.BundleTest.smulLeftDualCLM`). For a distributional section `u` of a bundle
-(`TauCeti.BundleDistribution`) this is the product `f u`: on a section `u` the pairing with a test
-is the integral of the density `x ↦ s x (u x)`, and moving `f` from `s` to `u` does not change
-it. Multiplication by cutoff functions is how distributions on manifolds are localized.
+Let $`V \to M` be a smooth real vector bundle and $`f` a smooth real function on $`M`. Multiplying a
+bundle test $`s` by $`f` gives the bundle test $`x \mapsto f x \cdot s x`, and this is a continuous
+linear map for the test topology ({forward}`TauCeti.BundleTest.smulLeftCLM`). Its transpose sends a
+continuous linear functional $`T` on bundle tests to the functional $`f T \colon s \mapsto T(f s)`
+({forward}`TauCeti.BundleTest.smulLeftDualCLM`). For a distributional section $`u` of a bundle
+({name}`TauCeti.BundleDistribution`) this is the product $`f u`: on a section $`u` the pairing with
+a test is the integral of the density $`x \mapsto s(x)(u(x))`, and moving $`f` from $`s` to $`u`
+does not change it. Multiplication by cutoff functions is how distributions on manifolds are
+localized.
 
-In a smooth chart `c` with a frame `t` over its source, multiplication by `f` is multiplication by
-`f ∘ c⁻¹` in coordinates. Since `f ∘ c⁻¹` is only defined on the chart target, the statements use
-a smooth function `g` on the model space agreeing with it where it matters: the chart extension of
-a test function `φ` multiplied by `f` is the chart extension of `g φ` when `g = f ∘ c⁻¹` on the
-support of `φ` (`Bundle.Trivialization.smulLeftCLM_chartTestCLM`), and over an open set `B` on
-which `g = f ∘ c⁻¹`, the local representative of `f T` is `g` times the local representative of
-`T` (`Bundle.Trivialization.restrictCLM_chartDistributionCLM_smulLeftDualCLM`). Near every point
-of the chart target such a `g` exists
-(`Bundle.Trivialization.exists_forall_restrictCLM_chartDistributionCLM_smulLeftDualCLM`). This is
-how regularity properties of `f T` are read off from those of `T` chart by chart.
+In a smooth chart $`c` with a frame $`t` over its source, multiplication by $`f` is multiplication
+by $`f \circ c^{-1}` in coordinates. Since $`f \circ c^{-1}` is only defined on the chart target,
+the statements use a smooth function $`g` on the model space agreeing with it where it matters: the
+chart extension of a test function $`\varphi` multiplied by $`f` is the chart extension of
+$`g \varphi` when $`g = f \circ c^{-1}` on the support of $`\varphi`
+({forward}`Bundle.Trivialization.smulLeftCLM_chartTestCLM`), and over an open set $`B` on which
+$`g = f \circ c^{-1}`, the local representative of $`f T` is $`g` times the local representative of
+$`T` ({forward}`Bundle.Trivialization.restrictCLM_chartDistributionCLM_smulLeftDualCLM`). Near every
+point of the chart target such a $`g` exists
+({forward}`Bundle.Trivialization.exists_forall_restrictCLM_chartDistributionCLM_smulLeftDualCLM`).
+This is how regularity properties of $`f T` are read off from those of $`T` chart by chart.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.smulLeftCLM`: multiplication of bundle tests by a smooth function, and
-  `TauCeti.BundleTest.sum_smulLeftCLM_eq_self`: a test is the sum of its products with finitely
-  many functions whose sum is one on its support, and
-  `TauCeti.BundleTest.smulLeftCLM_eq_self_of_forall_ne_zero`: a function equal to one wherever a
-  test does not vanish fixes it, and
-  `TauCeti.BundleTest.smulLeftCLM_comp_comp_smulLeftCLM_eq_zero`: an operator cut off by functions
-  supported where it vanishes is zero, and
-  `TauCeti.BundleTest.smulLeftCLM_comp_comp_smulLeftCLM_eq_zero_of_disjoint`: a local operator cut
-  off by functions with disjoint supports is zero.
-* `TauCeti.BundleTest.smulLeftDualCLM`: the product `f T` of a functional on bundle tests with a
-  smooth function, and `TauCeti.BundleTest.smulLeftDualCLM_delta`: `f δ_x ℓ = f(x) δ_x ℓ`.
-* `Bundle.Trivialization.smulLeftCLM_chartTestCLM`,
-  `Bundle.Trivialization.smulLeftCLM_chartTestCLM_congr`: multiplication of chart extensions of
-  test functions.
-* `Bundle.Trivialization.restrictCLM_chartDistributionCLM_smulLeftDualCLM`,
-  `Bundle.Trivialization.exists_forall_restrictCLM_chartDistributionCLM_smulLeftDualCLM`: the local
-  representative of `f T`.
+* {forward}`TauCeti.BundleTest.smulLeftCLM`: multiplication of bundle tests by a smooth function,
+  and {forward}`TauCeti.BundleTest.sum_smulLeftCLM_eq_self`: a test is the sum of its products with
+  finitely many functions whose sum is one on its support, and
+  {forward}`TauCeti.BundleTest.smulLeftCLM_eq_self_of_forall_ne_zero`: a function equal to one
+  wherever a test does not vanish fixes it, and
+  {forward}`TauCeti.BundleTest.smulLeftCLM_comp_comp_smulLeftCLM_eq_zero`: an operator cut off by
+  functions supported where it vanishes is zero, and
+  {forward}`TauCeti.BundleTest.smulLeftCLM_comp_comp_smulLeftCLM_eq_zero_of_disjoint`: a local
+  operator cut off by functions with disjoint supports is zero.
+* {forward}`TauCeti.BundleTest.smulLeftDualCLM`: the product $`f T` of a functional on bundle tests
+  with a smooth function, and {forward}`TauCeti.BundleTest.smulLeftDualCLM_delta`:
+  $`f \delta_x \mathcal{l} = f(x) \delta_x \mathcal{l}`.
+* {forward}`Bundle.Trivialization.smulLeftCLM_chartTestCLM`,
+  {forward}`Bundle.Trivialization.smulLeftCLM_chartTestCLM_congr`: multiplication of chart
+  extensions of test functions.
+* {forward}`Bundle.Trivialization.restrictCLM_chartDistributionCLM_smulLeftDualCLM`,
+  {forward}`Bundle.Trivialization.exists_forall_restrictCLM_chartDistributionCLM_smulLeftDualCLM`:
+  the local representative of $`f T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §2.1 (multiplication of distributions by smooth functions) and §6.3
   (distributions on manifolds).
 -/
@@ -78,8 +84,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Multiplication of tests -/
 
-/-- Multiplication of bundle tests by a smooth real function `f`, sending a test `s` to the test
-`x ↦ f x • s x`, as a continuous linear map for the test topology. -/
+/-- Multiplication of bundle tests by a smooth real function {lean}`f`, sending a test $`s` to the
+test $`x \mapsto f x \cdot s x`, as a continuous linear map for the test topology. -/
 def smulLeftCLM (f : C^∞⟮I, M; ℝ⟯) : BundleTest I F V →L[ℝ] BundleTest I F V where
   toLinearMap := (ofCompactlySupported I F V).toLinearMap ∘ₗ
     (smulLinearMap f).restrict (fun _ hs ↦ smul_function_mem_compactlySupported f hs) ∘ₗ
@@ -100,28 +106,28 @@ theorem smulLeftCLM_apply (f : C^∞⟮I, M; ℝ⟯) (s : BundleTest I F V) (x :
     smulLeftCLM f s x = f x • s x := by
   simp [smulLeftCLM, LinearMap.restrict_apply]
 
-/-- Multiplying a bundle test by a smooth function `f` gives a test supported in the supports of
-`f` and of the test. -/
+/-- Multiplying a bundle test by a smooth function {lean}`f` gives a test supported in the supports
+of {lean}`f` and of the test. -/
 theorem tsupport_smulLeftCLM_subset (f : C^∞⟮I, M; ℝ⟯) (s : BundleTest I F V) :
     closure {x | smulLeftCLM f s x ≠ 0} ⊆ tsupport f ∩ closure {x | s x ≠ 0} := by
   simpa [ContMDiffSection.tsupport_def, ContMDiffSection.smul_apply] using
     tsupport_smul_function_subset f ((ofCompactlySupported I F V).symm s).val
 
-/-- Multiplying by the constant function `1` does nothing. -/
+/-- Multiplying by the constant function $`1` does nothing. -/
 @[simp]
 theorem smulLeftCLM_one :
     smulLeftCLM (1 : C^∞⟮I, M; ℝ⟯) = ContinuousLinearMap.id ℝ (BundleTest I F V) := by
   ext s x
   simp
 
-/-- Multiplying by `g` and then by `f` is multiplying by `f g`. -/
+/-- Multiplying by {lean}`g` and then by {lean}`f` is multiplying by {lean}`f * g`. -/
 @[simp]
 theorem smulLeftCLM_smulLeftCLM (f g : C^∞⟮I, M; ℝ⟯) (s : BundleTest I F V) :
     smulLeftCLM f (smulLeftCLM g s) = smulLeftCLM (f * g) s := by
   ext x
   simp [smul_smul]
 
-/-- Multiplying a bundle test by a function equal to `1` wherever the test does not vanish does
+/-- Multiplying a bundle test by a function equal to $`1` wherever the test does not vanish does
 nothing. -/
 theorem smulLeftCLM_eq_self_of_forall_ne_zero {f : C^∞⟮I, M; ℝ⟯} {s : BundleTest I F V}
     (hs : ∀ x, s x ≠ 0 → f x = 1) : smulLeftCLM f s = s := by
@@ -157,8 +163,9 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [∀ y, TopologicalSpace (U y)] [TopologicalSpace (TotalSpace G U)]
   [FiberBundle G U] [VectorBundle ℝ G U] [ContMDiffVectorBundle ∞ G U J]
 
-/-- **An operator cut off to where it vanishes is zero.** If `A s` vanishes on `O₁` for every test
-`s` supported in `O₂`, and `f` and `g` are supported in `O₁` and `O₂`, then `f A g = 0`. -/
+/-- *An operator cut off to where it vanishes is zero.* If $`A s` vanishes on {lean}`O₁` for every
+test $`s` supported in {lean}`O₂`, and {lean}`f` and {lean}`g` are supported in {lean}`O₁` and
+{lean}`O₂`, then $`f A g = 0`. -/
 theorem smulLeftCLM_comp_comp_smulLeftCLM_eq_zero
     {A : BundleTest J G U →L[ℝ] BundleTest I F V} {O₁ : Set M} {O₂ : Set N}
     (hA : ∀ s : BundleTest J G U, closure {y | s y ≠ 0} ⊆ O₂ → ∀ x ∈ O₁, A s x = 0)
@@ -182,9 +189,9 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   [FiberBundle G U] [VectorBundle ℝ G U] [ContMDiffVectorBundle ∞ G U I]
 
 open Filter Topology in
-/-- **A local operator cut off to disjoint supports is zero.** If `A` is local, as differential
-operators are, so that `A s` vanishes at every point near which `s` vanishes, and `f` and `g` have
-disjoint supports, then `f A g = 0`. -/
+/-- *A local operator cut off to disjoint supports is zero.* If {lean}`A` is local, as differential
+operators are, so that $`A s` vanishes at every point near which $`s` vanishes, and {lean}`f` and
+{lean}`g` have disjoint supports, then $`f A g = 0`. -/
 theorem smulLeftCLM_comp_comp_smulLeftCLM_eq_zero_of_disjoint
     {A : BundleTest I G U →L[ℝ] BundleTest I F V}
     (hloc : ∀ (s : BundleTest I G U) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → A s x = 0)
@@ -204,11 +211,12 @@ section Dual
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W] [IsTopologicalAddGroup W]
   [ContinuousConstSMul ℝ W]
 
-/-- The product `f T` of a continuous linear functional `T` on bundle tests with a smooth real
-function `f`, defined by `(f T) s = T (f s)`: the transpose of multiplication of tests by `f`
-(`TauCeti.BundleTest.smulLeftCLM`), as a continuous linear map for the topology of uniform
-convergence on compact sets of tests. On the distributional sections of a bundle
-(`TauCeti.BundleDistribution`) it extends the pointwise product of a section with `f`. -/
+/-- The product $`f T` of a continuous linear functional $`T` on bundle tests with a smooth real
+function {lean}`f`, defined by $`(f T)(s) = T(f s)`: the transpose of multiplication of tests by
+{lean}`f` ({name}`TauCeti.BundleTest.smulLeftCLM`), as a continuous linear map for the topology of
+uniform convergence on compact sets of tests. On the distributional sections of a bundle
+({name}`TauCeti.BundleDistribution`) it extends the pointwise product of a section with {lean}`f`.
+-/
 def smulLeftDualCLM (f : C^∞⟮I, M; ℝ⟯) :
     (BundleTest I F V →L_c[ℝ] W) →L[ℝ] BundleTest I F V →L_c[ℝ] W :=
   (smulLeftCLM f).precompCompactConvergenceCLM W
@@ -218,14 +226,15 @@ theorem smulLeftDualCLM_apply (f : C^∞⟮I, M; ℝ⟯) (T : BundleTest I F V �
     (s : BundleTest I F V) : smulLeftDualCLM f T s = T (smulLeftCLM f s) :=
   (rfl)
 
-/-- Multiplying a functional by the constant function `1` does nothing. -/
+/-- Multiplying a functional by the constant function $`1` does nothing. -/
 @[simp]
 theorem smulLeftDualCLM_one (T : BundleTest I F V →L_c[ℝ] W) :
     smulLeftDualCLM (1 : C^∞⟮I, M; ℝ⟯) T = T := by
   ext s
   simp
 
-/-- Multiplying a functional by `g` and then by `f` is multiplying it by `f g`. -/
+/-- Multiplying a functional by {lean}`g` and then by {lean}`f` is multiplying it by {lean}`f * g`.
+-/
 @[simp]
 theorem smulLeftDualCLM_smulLeftDualCLM (f g : C^∞⟮I, M; ℝ⟯) (T : BundleTest I F V →L_c[ℝ] W) :
     smulLeftDualCLM f (smulLeftDualCLM g T) = smulLeftDualCLM (f * g) T := by
@@ -246,7 +255,8 @@ theorem smulLeftDualCLM_sum {ι : Type*} (s : Finset ι) (f : ι → C^∞⟮I, 
   map_sum (AddMonoidHom.mk' (fun g : C^∞⟮I, M; ℝ⟯ ↦
     (smulLeftDualCLM g : (BundleTest I F V →L_c[ℝ] W) →L[ℝ] _)) smulLeftDualCLM_add) f s
 
-/-- A smooth multiple of a point mass is a point mass: `f δ_x ℓ = f(x) δ_x ℓ`. -/
+/-- A smooth multiple of a point mass is a point mass:
+$`f \delta_x \mathcal{l} = f(x) \delta_x \mathcal{l}`. -/
 @[simp]
 theorem smulLeftDualCLM_delta (f : C^∞⟮I, M; ℝ⟯) (x : M) (ℓ : V x →L[ℝ] W) :
     smulLeftDualCLM f (delta x ℓ) = f x • delta (I := I) (F := F) x ℓ := by
@@ -276,9 +286,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCo
   (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
   {g : E → ℝ}
 
-/-- Multiplying the chart extension of a test function `φ` on the chart target by a smooth
-function `f` gives the chart extension of `g φ`, for any smooth `g` equal to `f ∘ c⁻¹` where `φ`
-does not vanish. -/
+/-- Multiplying the chart extension of a test function {lean}`φ` on the chart target by a smooth
+function {lean}`f` gives the chart extension of $`g \varphi`, for any smooth {lean}`g` equal to
+$`f \circ c^{-1}` where {lean}`φ` does not vanish. -/
 theorem smulLeftCLM_chartTestCLM (f : C^∞⟮I, M; ℝ⟯) (φ : 𝓓(⟨c.target, c.open_target⟩, F))
     (hg : ContDiff ℝ ∞ g) (hgφ : EqOn g (f ∘ c.symm) (support φ)) :
     smulLeftCLM f (t.chartTestCLM c hc hct φ) =
@@ -292,8 +302,8 @@ theorem smulLeftCLM_chartTestCLM (f : C^∞⟮I, M; ℝ⟯) (φ : 𝓓(⟨c.targ
     · rw [hgφ hφ, comp_apply, c.left_inv hx]
   · simp [chartTestCLM_apply_of_notMem _ _ _ _ _ hx]
 
-/-- Multiplied by a smooth function `f`, the chart extensions of two test functions on the chart
-target agree if the test functions agree on the image of the support of `f`. -/
+/-- Multiplied by a smooth function {lean}`f`, the chart extensions of two test functions on the
+chart target agree if the test functions agree on the image of the support of {lean}`f`. -/
 theorem smulLeftCLM_chartTestCLM_congr (f : C^∞⟮I, M; ℝ⟯)
     {φ₁ φ₂ : 𝓓(⟨c.target, c.open_target⟩, F)} (h : ∀ x ∈ support f, φ₁ (c x) = φ₂ (c x)) :
     smulLeftCLM f (t.chartTestCLM c hc hct φ₁) = smulLeftCLM f (t.chartTestCLM c hc hct φ₂) := by
@@ -307,9 +317,10 @@ theorem smulLeftCLM_chartTestCLM_congr (f : C^∞⟮I, M; ℝ⟯)
 
 variable [FiniteDimensional ℝ F] {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- **The local representative of a smooth multiple.** Over an open set `B` of the model space on
-which the smooth function `g` equals `f ∘ c⁻¹`, the local representative of `f T` in the chart `c`
-and the frame `t` is `g` times the local representative of `T`. -/
+/-- *The local representative of a smooth multiple.* Over an open set {lean}`B` of the model space
+on which the smooth function {lean}`g` equals $`f \circ c^{-1}`, the local representative of $`f T`
+in the chart {lean}`c` and the frame {lean}`t` is {lean}`g` times the local representative of
+{lean}`T`. -/
 theorem restrictCLM_chartDistributionCLM_smulLeftDualCLM (f : C^∞⟮I, M; ℝ⟯)
     (T : BundleTest I F V →L_c[ℝ] W) {B : Opens E} (hg : ContDiff ℝ ∞ g)
     (hgB : EqOn g (f ∘ c.symm) B) :
@@ -330,10 +341,11 @@ theorem restrictCLM_chartDistributionCLM_smulLeftDualCLM (f : C^∞⟮I, M; ℝ�
     refine hgB (φ.tsupport_subset (subset_tsupport _ fun hφ ↦ hy ?_))
     by_cases hB : B ≤ ⟨c.target, c.open_target⟩ <;> simp [hB, hφ]
 
-/-- **Smooth multiples near a point of a chart.** Near every point `y` of the target of a smooth
-chart `c` with smooth inverse there are an open neighbourhood `B` of `y` in the chart target and a
-smooth function `g` on the model space with `g y = f (c⁻¹ y)`, such that over `B` the local
-representative of `f T` is `g` times the local representative of `T`, for every functional `T`. -/
+/-- *Smooth multiples near a point of a chart.* Near every point {lean}`y` of the target of a smooth
+chart {lean}`c` with smooth inverse there are an open neighbourhood $`B` of {lean}`y` in the chart
+target and a smooth function $`g` on the model space with $`g(y) = f(c^{-1}(y))`, such that over
+$`B` the local representative of $`f T` is $`g` times the local representative of $`T`, for every
+functional $`T`. -/
 theorem exists_forall_restrictCLM_chartDistributionCLM_smulLeftDualCLM [FiniteDimensional ℝ E]
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target) (f : C^∞⟮I, M; ℝ⟯) {y : E}
     (hy : y ∈ c.target) :

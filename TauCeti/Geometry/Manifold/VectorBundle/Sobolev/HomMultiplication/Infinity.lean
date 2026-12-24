@@ -9,59 +9,66 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.B
 import TauCeti.Analysis.Sobolev.Wkp.InfinityMultiplication
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.AEZeroOff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by `W^{k,∞}` sections
+# Multiplication by $`W^{k,\infty}` sections
 
-Let `A` be a finite bundle atlas of a real vector bundle `V₁` over a manifold modelled on a real
-inner product space `E`, and `V₂` a real vector bundle such that the closures of the chart domains
-of `A` lie in the base sets of the preferred trivializations of `V₂`. For every order `k` and every
-exponent `1 ≤ p ≤ ∞`, a section `α` of the bundle `x ↦ V₁ x →L[ℝ] V₂ x` in `W^{k,∞}` acts on
-sections `ξ` of `V₁` in `W^{k,p}` by `x ↦ α x (ξ x)`, giving a section of `V₂` in `W^{k,p}`, and
-this is a bounded bilinear map (`TauCeti.SobolevSection.homMulTopL`).
+Let $`A` be a finite bundle atlas of a real vector bundle $`V_1` over a manifold modelled on a real
+inner product space $`E`, and $`V_2` a real vector bundle such that the closures of the chart
+domains of $`A` lie in the base sets of the preferred trivializations of $`V_2`. For every order
+$`k` and every exponent $`1 \le p \le \infty`, a section $`\alpha` of the bundle
+$`x \mapsto (V_1(x) \to_{L[\mathbb{R}]} V_2(x))` in $`W^{k,\infty}` acts on sections $`\xi` of
+$`V_1` in $`W^{k,p}` by $`x \mapsto \alpha(x)(\xi(x))`, giving a section of $`V_2` in $`W^{k,p}`,
+and this is a bounded bilinear map ({forward}`TauCeti.SobolevSection.homMulTopL`).
 
-At `p = ∞` this is the algebra property of `W^{k,∞}` on compact manifolds, in the form in which
-coefficients act on sections: the endpoint `p = ∞` of the algebra property of `W^{k,p}` for
-`k p > n`. It holds at every order, including `k = 0`, where it is `L^∞ · L^p ⊆ L^p`. For trivial
-line bundles, identifying `ℝ →L[ℝ] ℝ` with `ℝ`, it is multiplication of functions. For `p < ∞` it
-says that coefficients with `k` bounded weak derivatives act on `W^{k,p}` sections, in every
-dimension and without the condition `k p > n` on the section
-(`TauCeti.SobolevSection.homMulOfFinrankLtL` needs it for coefficients in `W^{k,p}`).
+At $`p = \infty` this is the algebra property of $`W^{k,\infty}` on compact manifolds, in the form
+in which coefficients act on sections: the endpoint $`p = \infty` of the algebra property of
+$`W^{k,p}` for $`k p > n`. It holds at every order, including $`k = 0`, where it is
+$`L^{\infty} \cdot L^p \subseteq L^p`. For trivial line bundles, identifying {lean}`ℝ →L[ℝ] ℝ` with
+$`\mathbb{R}`, it is multiplication of functions. For $`p < \infty` it says that coefficients with
+$`k` bounded weak derivatives act on $`W^{k,p}` sections, in every dimension and without the
+condition $`k p > n` on the section
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Algebra")}`TauCeti.SobolevSection.homMulOfFinrankLtL`
+needs it for coefficients in $`W^{k,p}`).
 
 ## The argument
 
-The analytic input is Euclidean: for every open set `Ω`, multiplication by an element of
-`W^{k,∞}(Ω)` preserves `W^{k,p}(Ω)` (`TauCeti.Wkp.exists_value_ae_eq_mul_top`). Since this needs
-no compactness or boundary regularity of `Ω`, it applies on the whole chart images. In a chart the
-reading of `x ↦ α x (ξ x)` is the pointwise application of the readings of `α` and `ξ`
-(`TauCeti.FiniteBundleAtlas.coord_hom_apply`), whose coordinates are finite sums of products of
-the coordinates of the two readings with constant coefficients
-(`TauCeti.SobolevSection.exists_value_ae_eq_repr_coord_hom_apply_of_forall_mul`). So the
-coordinates of the reading of the product lie in `W^{k,p}` of every chart image, and together they
-are the chart data of an element of `W^{k,p}(V₂)`. Boundedness needs no further estimate: it
-follows from the closed graph theorem (`TauCeti.SectionChartData.bilinOfAeEq`).
+The analytic input is Euclidean: for every open set $`\Omega`, multiplication by an element of
+$`W^{k,\infty}(\Omega)` preserves $`W^{k,p}(\Omega)`
+({name}`TauCeti.Wkp.exists_value_ae_eq_mul_top`). Since this needs no compactness or boundary
+regularity of $`\Omega`, it applies on the whole chart images. In a chart the reading of
+$`x \mapsto \alpha(x)(\xi(x))` is the pointwise application of the readings of $`\alpha` and $`\xi`
+({name}`TauCeti.FiniteBundleAtlas.coord_hom_apply`), whose coordinates are finite sums of products
+of the coordinates of the two readings with constant coefficients
+({name}`TauCeti.SobolevSection.exists_value_ae_eq_repr_coord_hom_apply_of_forall_mul`). So the
+coordinates of the reading of the product lie in $`W^{k,p}` of every chart image, and together they
+are the chart data of an element of $`W^{k,p}(V_2)`. Boundedness needs no further estimate: it
+follows from the closed graph theorem ({name}`TauCeti.SectionChartData.bilinOfAeEq`).
 
 ## Main definitions
 
-* `TauCeti.SobolevSection.homMulTopL`: the action of `W^{k,∞}` hom sections on `W^{k,p}`
-  sections, as a continuous bilinear map.
+* {forward}`TauCeti.SobolevSection.homMulTopL`: the action of $`W^{k,\infty}` hom sections on
+  $`W^{k,p}` sections, as a continuous bilinear map.
 
 ## Main results
 
-* `TauCeti.SobolevSection.hasAeProducts_hom_top`: the products lie in `W^{k,p}(V₂)`.
-* `TauCeti.SobolevSection.chartValueL_homMulTopL_ae`,
-  `TauCeti.SobolevSection.chartValueL_homMulTopL_ae_coord`: in every chart the product is the
-  pointwise application of the chart data, and of section representatives.
-* `TauCeti.SobolevSection.lowerOrderL_homMulTopL`: the products at consecutive orders commute
-  with forgetting the highest weak derivative.
+* {forward}`TauCeti.SobolevSection.hasAeProducts_hom_top`: the products lie in $`W^{k,p}(V_2)`.
+* {forward}`TauCeti.SobolevSection.chartValueL_homMulTopL_ae`,
+  {forward}`TauCeti.SobolevSection.chartValueL_homMulTopL_ae_coord`: in every chart the product is
+  the pointwise application of the chart data, and of section representatives.
+* {forward}`TauCeti.SobolevSection.lowerOrderL_homMulTopL`: the products at consecutive orders
+  commute with forgetting the highest weak derivative.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003),
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003),
   Theorem 4.39.
 * The chart argument is adapted from Tau Ceti contribution
   [#9522](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls/9522)
-  (`HomMultiplication/Algebra.lean`).
+  ({module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Algebra`).
 -/
 
 public section
@@ -94,9 +101,9 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (A : FiniteBundleAtlas E M F₁ V₁)
   (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet)
 
-/-- In chart `j`, the coordinates of the reading of `x ↦ φ x (s x)` are, on the chart image, the
-values of elements of `W^{k,p}`, when `φ` represents a `W^{k,∞}` section of the hom bundle and `s`
-a `W^{k,p}` section of `V₁`. -/
+/-- In chart {lean}`j`, the coordinates of the reading of {lean}`fun x ↦ φ x (s x)` are, on the
+chart image, the values of elements of $`W^{k,p}`, when {lean}`φ` represents a $`W^{k,\infty}`
+section of the hom bundle and {lean}`s` a $`W^{k,p}` section of {lean}`V₁`. -/
 private theorem exists_value_ae_eq_repr_coord_hom_apply_top
     {α : SobolevSection (A.hom (𝕜 := ℝ) h) μ ∞ k} {ξ : SobolevSection A μ p k}
     {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} (hφ : α.Represents φ) (hs : ξ.Represents s)
@@ -130,9 +137,10 @@ private theorem exists_value_ae_eq_repr_coord_hom_apply_top
   filter_upwards [ha al.1, hb al.2] with y h₁ h₂
   rw [h₁, h₂, mul_comm]
 
-/-- **Products lie in `W^{k,p}`.** For `1 ≤ p ≤ ∞`, a `W^{k,∞}` section `α` of the hom bundle and
-a `W^{k,p}` section `ξ` of `V₁`, some `W^{k,p}` section of `V₂` has, in every chart, chart data
-equal almost everywhere to the pointwise application of the chart data of `α` to those of `ξ`. -/
+/-- *Products lie in $`W^{k,p}`.* For $`1 \le p \le \infty`, a $`W^{k,\infty}` section $`\alpha` of
+the hom bundle and a $`W^{k,p}` section $`\xi` of {lean}`V₁`, some $`W^{k,p}` section of {lean}`V₂`
+has, in every chart, chart data equal almost everywhere to the pointwise application of the chart
+data of $`\alpha` to those of $`\xi`. -/
 theorem hasAeProducts_hom_top :
     (A.ofBaseSet h).sectionChartData.HasAeProducts (A.hom (𝕜 := ℝ) h).sectionChartData
       A.sectionChartData (ContinuousLinearMap.id ℝ (F₁ →L[ℝ] F₂)) (fun i ↦ i) (fun i ↦ i)
@@ -154,18 +162,19 @@ theorem hasAeProducts_hom_top :
 
 variable [IsManifold 𝓘(ℝ, E) 1 M]
 
-/-- **Multiplication by `W^{k,∞}` coefficients.** For every order `k` and every `1 ≤ p ≤ ∞`,
-applying `W^{k,∞}` sections of the bundle `x ↦ V₁ x →L[ℝ] V₂ x` to `W^{k,p}` sections of `V₁`
-pointwise is a continuous bilinear map into the `W^{k,p}` sections of `V₂`. At `p = ∞` this is
-the algebra property of `W^{k,∞}`. -/
+/-- *Multiplication by $`W^{k,\infty}` coefficients.* For every order {lean}`k` and every
+$`1 \le p \le \infty`, applying $`W^{k,\infty}` sections of the bundle
+{lean}`fun x ↦ V₁ x →L[ℝ] V₂ x` to $`W^{k,p}` sections of {lean}`V₁` pointwise is a continuous
+bilinear map into the $`W^{k,p}` sections of {lean}`V₂`. At $`p = \infty` this is the algebra
+property of $`W^{k,\infty}`. -/
 def homMulTopL :
     SobolevSection (A.hom (𝕜 := ℝ) h) μ ∞ k →L[ℝ]
       SobolevSection A μ p k →L[ℝ] SobolevSection (A.ofBaseSet h) μ p k :=
   SectionChartData.bilinOfAeEq (image_ofBaseSet_subset_image_hom A h) (image_ofBaseSet_subset A h)
     (hasAeProducts_hom_top A h)
 
-/-- The chart data of `homMulTopL α ξ` are the pointwise application of the chart data of `α` to
-those of `ξ`. -/
+/-- The chart data of {lean}`homMulTopL A h α ξ` are the pointwise application of the chart data of
+{lean}`α` to those of {lean}`ξ`. -/
 theorem chartValueL_homMulTopL_ae (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ ∞ k)
     (ξ : SobolevSection A μ p k) (j : Fin A.n) :
     (A.ofBaseSet h).sectionChartData.chartValueL μ p k j (homMulTopL A h α ξ)
@@ -174,8 +183,10 @@ theorem chartValueL_homMulTopL_ae (α : SobolevSection (A.hom (𝕜 := ℝ) h) �
           (A.sectionChartData.chartValueL μ p k j ξ z) :=
   chartValueL_bilinOfAeEq_hom_ae (hasAeProducts_hom_top A h) α ξ j
 
-/-- **Sections.** If, in chart `j`, the chart data of `α` and `ξ` are the readings of sections `φ`
-and `s`, those of `homMulTopL α ξ` are the readings of `x ↦ φ x (s x)`. -/
+/-- *Sections.* If, in chart {lean}`j`, the chart data of {lean}`α` and {lean}`ξ` are the readings
+of sections {lean}`φ` and {lean}`s`, those of {lean}`homMulTopL A h α ξ` are the readings of
+{lean}`fun x ↦ φ x (s x)`.
+-/
 theorem chartValueL_homMulTopL_ae_coord {α : SobolevSection (A.hom (𝕜 := ℝ) h) μ ∞ k}
     {ξ : SobolevSection A μ p k} {φ : ∀ x, V₁ x →L[ℝ] V₂ x} {s : ∀ x, V₁ x} {j : Fin A.n}
     (hφ : (A.hom (𝕜 := ℝ) h).sectionChartData.chartValueL μ ∞ k j α
@@ -185,8 +196,8 @@ theorem chartValueL_homMulTopL_ae_coord {α : SobolevSection (A.hom (𝕜 := ℝ
       =ᵐ[μ.restrict (A.image j)] (A.ofBaseSet h).coord j (fun x ↦ φ x (s x)) :=
   chartValueL_bilinOfAeEq_hom_ae_coord (hasAeProducts_hom_top A h) hφ hs
 
-/-- **Compatibility with the order.** Forgetting the highest weak derivative of the product of a
-`W^{k+1,∞}` coefficient and a `W^{k+1,p}` section gives the product at order `k` of the
+/-- *Compatibility with the order.* Forgetting the highest weak derivative of the product of a
+$`W^{k+1,\infty}` coefficient and a $`W^{k+1,p}` section gives the product at order {lean}`k` of the
 coefficient and the section regarded as one order rougher. -/
 theorem lowerOrderL_homMulTopL (α : SobolevSection (A.hom (𝕜 := ℝ) h) μ ∞ (k + 1))
     (ξ : SobolevSection A μ p (k + 1)) :

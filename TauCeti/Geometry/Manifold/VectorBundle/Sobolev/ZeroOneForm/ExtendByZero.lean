@@ -7,50 +7,56 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.AEZeroOff
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ZeroOneForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extension by zero of `(0,1)`-forms from one chart
+# Extension by zero of $`(0,1)`-forms from one chart
 
-Let `M` be a complex curve without boundary, `V → M` a complex vector bundle with
-finite-dimensional model fibre `F` and finite bundle atlas `A`, and `L` a closed subset of the
-domain of chart `i`. Under `TauCeti.SobolevSection.HasExtensionByZero` for the one-forms
-`A.tangentHom`, a tuple `g` of chart-`i` Sobolev functions vanishing off `L` extends by zero to a
-`V`-valued one-form (`TauCeti.SobolevSection.extendByZeroL`). Its `(0,1)`-projection
-(`TauCeti.zeroOnePartSobolevL`) is a `(0,1)`-form that still vanishes off `L`
-(`TauCeti.zeroOnePartSobolevL_mem_aeZeroOff`). This gives a continuous linear extension by zero
-into the `(0,1)`-forms (`TauCeti.zeroOneExtendByZeroL`). Its chart-`i` data are the complex
-antilinear part of the chart-`i` data defined by `g`, so they are those data when these are
-complex antilinear almost everywhere (`TauCeti.value_zeroOneExtendByZeroL_ae`).
+Let $`M` be a complex curve without boundary, $`V \to M` a complex vector bundle with
+finite-dimensional model fibre $`F` and finite bundle atlas $`A`, and $`L` a closed subset of the
+domain of chart $`i`. Under {name}`TauCeti.SobolevSection.HasExtensionByZero` for the one-forms
+{name}`TauCeti.FiniteBundleAtlas.tangentHom` of $`A`, a tuple $`g` of chart-$`i` Sobolev functions
+vanishing off $`L` extends by zero to a $`V`-valued one-form
+({name}`TauCeti.SobolevSection.extendByZeroL`). Its $`(0,1)`-projection
+({name}`TauCeti.zeroOnePartSobolevL`) is a $`(0,1)`-form that still vanishes off $`L`
+({forward}`TauCeti.zeroOnePartSobolevL_mem_aeZeroOff`). This gives a continuous linear extension by
+zero into the $`(0,1)`-forms ({forward}`TauCeti.zeroOneExtendByZeroL`). Its chart-$`i` data are the
+complex antilinear part of the chart-$`i` data defined by $`g`, so they are those data when these
+are complex antilinear almost everywhere ({forward}`TauCeti.value_zeroOneExtendByZeroL_ae`).
 
-Over a `C¹` bundle the one-forms have extension by zero at orders `k ≤ 1`, with respect to
-Lebesgue measure (`TauCeti.SobolevSection.hasExtensionByZero_of_le_one` for `A.tangentHom`), so
-the hypothesis can be discharged for the `Lᵖ` and `W^{1,p}` `(0,1)`-forms.
+Over a $`C^1` bundle the one-forms have extension by zero at orders $`k \le 1`, with respect to
+Lebesgue measure
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density")}`TauCeti.SobolevSection.hasExtensionByZero_of_le_one`
+for {name}`TauCeti.FiniteBundleAtlas.tangentHom` of $`A`), so the hypothesis can be discharged for
+the $`L^p` and $`W^{1,p}` $`(0,1)`-forms.
 
-This is how a functional on the `Lᵖ` `(0,1)`-forms is tested against chart data over one chart,
+This is how a functional on the $`L^p` $`(0,1)`-forms is tested against chart data over one chart,
 for instance to bound the covector field representing it in that chart.
 
 ## Main definitions
 
-* `TauCeti.zeroOneExtendByZeroL`: the extension by zero of chart-`i` data vanishing off `L` to a
-  `(0,1)`-form.
+* {forward}`TauCeti.zeroOneExtendByZeroL`: the extension by zero of chart-$`i` data vanishing off
+  $`L` to a $`(0,1)`-form.
 
 ## Main results
 
-* `TauCeti.chartValueL_zeroOnePartSobolevL_contMDiffSMulL_ae`: a smooth cutoff followed by
+* {forward}`TauCeti.chartValueL_zeroOnePartSobolevL_contMDiffSMulL_ae`: a smooth cutoff followed by
   projection acts pointwise on chart values.
-* `TauCeti.sum_zeroOnePartSobolevL_contMDiffSMulL_eq_self`: a `(0,1)`-form is the sum of the
-  `(0,1)`-projections of its products with a partition of unity.
-* `TauCeti.zeroOnePartSobolevL_mem_aeZeroOff`: the `(0,1)`-projection preserves vanishing off a
-  set.
-* `TauCeti.zeroOneExtendByZeroL_mem_aeZeroOff`: the extension vanishes off `L`.
-* `TauCeti.chartValueL_zeroOneExtendByZeroL_ae`: its chart-`i` data are the complex antilinear
-  part of the data defined by `g`.
-* `TauCeti.value_zeroOneExtendByZeroL_ae`: for complex antilinear data, its chart-`i` components
-  have the values of `g`.
+* {forward}`TauCeti.sum_zeroOnePartSobolevL_contMDiffSMulL_eq_self`: a $`(0,1)`-form is the sum of
+  the $`(0,1)`-projections of its products with a partition of unity.
+* {forward}`TauCeti.zeroOnePartSobolevL_mem_aeZeroOff`: the $`(0,1)`-projection preserves vanishing
+  off a set.
+* {forward}`TauCeti.zeroOneExtendByZeroL_mem_aeZeroOff`: the extension vanishes off $`L`.
+* {forward}`TauCeti.chartValueL_zeroOneExtendByZeroL_ae`: its chart-$`i` data are the complex
+  antilinear part of the data defined by $`g`.
+* {forward}`TauCeti.value_zeroOneExtendByZeroL_ae`: for complex antilinear data, its chart-$`i`
+  components have the values of $`g`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.2.3 (the cokernel step, which tests functionals on forms supported in one chart).
 -/
 
@@ -80,7 +86,7 @@ local instance instVectorBundleRealZeroOneExtension : VectorBundle ℝ F V :=
 variable {A : FiniteBundleAtlas ℂ M F V} {μ : Measure ℂ} [μ.IsAddHaarMeasure] {p : ℝ≥0∞}
   [Fact (1 ≤ p)] {k : ℕ}
 
-/-- The `(0,1)`-projection of a one-form vanishing off `L` vanishes off `L`. -/
+/-- The $`(0,1)`-projection of a one-form vanishing off {lean}`L` vanishes off {lean}`L`. -/
 theorem zeroOnePartSobolevL_mem_aeZeroOff {L : Set M} {w : SobolevSection A.tangentHom μ p k}
     (hw : w ∈ aeZeroOff A.tangentHom μ p k L) :
     (zeroOnePartSobolevL A μ p k w : SobolevSection A.tangentHom μ p k) ∈
@@ -88,8 +94,9 @@ theorem zeroOnePartSobolevL_mem_aeZeroOff {L : Set M} {w : SobolevSection A.tang
   filter_upwards [mem_aeZeroOff.1 hw i, chartValueL_zeroOnePartSobolevL_ae w i] with y hy hz hL
   rw [hz, hy hL, map_zero]
 
-/-- The chart values of the `(0,1)`-projection of a smooth multiple `χ • w` are obtained by
-multiplying the chart values of `w` by the chart reading of `χ` and projecting pointwise. -/
+/-- The chart values of the $`(0,1)`-projection of a smooth multiple $`\chi \cdot w` are obtained by
+multiplying the chart values of {lean}`w` by the chart reading of {lean}`χ` and projecting
+pointwise. -/
 theorem chartValueL_zeroOnePartSobolevL_contMDiffSMulL_ae {χ : M → ℝ}
     (hχ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ χ) (w : SobolevSection A.tangentHom μ p k) (i : Fin A.n) :
     A.tangentHom.sectionChartData.chartValueL μ p k i
@@ -102,8 +109,8 @@ theorem chartValueL_zeroOnePartSobolevL_contMDiffSMulL_ae {χ : M → ℝ}
   filter_upwards [(A.image_tangentHom i).symm ▸ chartValueL_contMDiffSMulL_ae hχ w i] with y hy
   rw [hy, FiniteBundleAtlas.chart_tangentHom]
 
-/-- **Localizing `(0,1)`-forms.** If the smooth functions `χᵢ` sum to `1`, every `(0,1)`-form `w` is
-the sum of the `(0,1)`-projections of the one-forms `χᵢ w`. -/
+/-- *Localizing $`(0,1)`-forms.* If the smooth functions $`\chi_i` sum to $`1`, every $`(0,1)`-form
+{lean}`w` is the sum of the $`(0,1)`-projections of the one-forms $`\chi_i w`. -/
 theorem sum_zeroOnePartSobolevL_contMDiffSMulL_eq_self {ι : Type*} [Fintype ι] {χ : ι → M → ℝ}
     (hχ : ∀ i, ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) ∞ (χ i)) (h1 : ∀ x, ∑ i, χ i x = 1)
     (w : zeroOneSobolevSections A μ p k) :
@@ -113,11 +120,11 @@ theorem sum_zeroOnePartSobolevL_contMDiffSMulL_eq_self {ι : Type*} [Fintype ι]
 variable (h : HasExtensionByZero A.tangentHom μ p k) {i : Fin A.n} {L : Set M}
   (hL : IsClosed L) (hLi : L ⊆ A.dom i)
 
-/-- **Extension by zero of `(0,1)`-forms.** Chart-`i` Sobolev data of one-forms vanishing off a
-closed subset `L` of the domain of chart `i` extend by zero to a `V`-valued one-form, whose
-`(0,1)`-projection is a `(0,1)`-form vanishing off `L`
-(`TauCeti.zeroOneExtendByZeroL_mem_aeZeroOff`) with chart-`i` data the complex antilinear part of
-the given data (`TauCeti.chartValueL_zeroOneExtendByZeroL_ae`). -/
+/-- *Extension by zero of $`(0,1)`-forms.* Chart-{lean}`i` Sobolev data of one-forms vanishing off a
+closed subset {lean}`L` of the domain of chart {lean}`i` extend by zero to a {lean}`V`-valued
+one-form, whose $`(0,1)`-projection is a $`(0,1)`-form vanishing off {lean}`L`
+({forward}`TauCeti.zeroOneExtendByZeroL_mem_aeZeroOff`) with chart-{lean}`i` data the complex
+antilinear part of the given data ({forward}`TauCeti.chartValueL_zeroOneExtendByZeroL_ae`). -/
 def zeroOneExtendByZeroL :
     chartAeZeroOff A.tangentHom μ p k i L →L[ℝ] zeroOneSobolevSections A μ p k :=
   (zeroOnePartSobolevL A μ p k).comp (extendByZeroL h hL hLi)
@@ -126,14 +133,15 @@ theorem zeroOneExtendByZeroL_apply (g : chartAeZeroOff A.tangentHom μ p k i L) 
     zeroOneExtendByZeroL h hL hLi g = zeroOnePartSobolevL A μ p k (extendByZeroL h hL hLi g) :=
   (rfl)
 
-/-- The extension by zero of `(0,1)`-forms vanishes off `L`. -/
+/-- The extension by zero of $`(0,1)`-forms vanishes off {lean}`L`. -/
 theorem zeroOneExtendByZeroL_mem_aeZeroOff (g : chartAeZeroOff A.tangentHom μ p k i L) :
     (zeroOneExtendByZeroL h hL hLi g : SobolevSection A.tangentHom μ p k) ∈
       aeZeroOff A.tangentHom μ p k L :=
   zeroOnePartSobolevL_mem_aeZeroOff (extendByZeroL_mem_aeZeroOff h hL hLi g)
 
-/-- The chart-`i` data of the extension by zero of `(0,1)`-forms are the complex antilinear part
-of the data `∑ⱼ gⱼ • eⱼ` defined by the components `g` in the basis `Module.finBasis ℝ (ℂ →L[ℝ] F)`.
+/-- The chart-{lean}`i` data of the extension by zero of $`(0,1)`-forms are the complex antilinear
+part of the data $`\sum_j g_j \cdot e_j` defined by the components {lean}`g` in the basis
+{lean}`Module.finBasis ℝ (ℂ →L[ℝ] F)`.
 -/
 theorem chartValueL_zeroOneExtendByZeroL_ae (g : chartAeZeroOff A.tangentHom μ p k i L) :
     A.tangentHom.sectionChartData.chartValueL μ p k i (zeroOneExtendByZeroL h hL hLi g)
@@ -150,9 +158,9 @@ theorem chartValueL_zeroOneExtendByZeroL_ae (g : chartAeZeroOff A.tangentHom μ 
   exact congrArg (fun d ↦ complexAntilinearPartL (∑ j, Wkp.value k (d j) y •
     finBasis ℝ (ℂ →L[ℝ] F) j)) (extendByZeroL_apply_self h hL hLi g)
 
-/-- **Antilinear data are preserved.** If the data defined by `g` are complex antilinear almost
-everywhere, the chart-`i` components of the extension by zero of `(0,1)`-forms have the values of
-`g`. -/
+/-- *Antilinear data are preserved.* If the data defined by {lean}`g` are complex antilinear almost
+everywhere, the chart-{lean}`i` components of the extension by zero of $`(0,1)`-forms have the
+values of {lean}`g`. -/
 theorem value_zeroOneExtendByZeroL_ae (g : chartAeZeroOff A.tangentHom μ p k i L)
     (hg : ∀ᵐ y ∂μ.restrict (A.tangentHom.sectionChartData.image i), ∀ v : ℂ,
       (∑ j, Wkp.value k

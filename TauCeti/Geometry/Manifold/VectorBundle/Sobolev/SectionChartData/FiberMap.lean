@@ -8,45 +8,55 @@ module
 public import TauCeti.Analysis.Sobolev.Wkp.Restriction
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.SectionChartData.Basic
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant fibre maps on Sobolev section chart data
 
 This file constructs the action of constant continuous linear maps between model fibres on tuples
-of chartwise scalar Sobolev functions (`TauCeti.SectionChartData.SobolevData`) and on Sobolev
-sections (`TauCeti.SectionChartData.sobolevSections`).
+of chartwise scalar Sobolev functions ({name}`TauCeti.SectionChartData.SobolevData`) and on Sobolev
+sections ({name}`TauCeti.SectionChartData.sobolevSections`).
 
-Given chart data `C : TauCeti.SectionChartData E F S` and a fibrewise map `Ψ : S → S` of sections
-read in every chart as a constant continuous linear map `L : F →L[ℝ] F` of the model fibre,
-applying the matrix of `L` in the standard basis `Module.finBasis ℝ F` to the chartwise components
-gives continuous linear maps `TauCeti.SectionChartData.constMapData` on `C.SobolevData μ p k` and
-`TauCeti.SectionChartData.constMapL` on `C.sobolevSections μ p k` lifting `Ψ` on chart readings.
+Given chart data $`C` of type {name}`TauCeti.SectionChartData` over $`E`, $`F`, $`S` and a fibrewise
+map $`\Psi : S \to S` of sections read in every chart as a constant continuous linear map $`L` from
+$`F` to $`F` over $`\mathbb{R}` of the model fibre, applying the matrix of $`L` in the standard
+basis {name}`Module.finBasis` of $`F` over $`\mathbb{R}` to the chartwise components gives
+continuous linear maps
+{forward}`TauCeti.SectionChartData.constMapData` on $`C`'s
+{name}`TauCeti.SectionChartData.SobolevData` for $`\mu`, $`p`, $`k` and
+{forward}`TauCeti.SectionChartData.constMapL` on $`C`'s
+{name}`TauCeti.SectionChartData.sobolevSections` for $`\mu`, $`p`, $`k` lifting $`\Psi` on chart
+readings.
 
-More generally, for a constant continuous linear map `L : G₁ →L[ℝ] G₂` between finite-dimensional
-model fibres and open subsets `U' ≤ U` of `E`, `TauCeti.SectionChartData.fiberMap` applies the
-matrix of `L` in the bases `Module.finBasis ℝ G₁` and `Module.finBasis ℝ G₂` to a tuple of scalar
-Sobolev functions on `U` and restricts to `U'`, and `TauCeti.SectionChartData.fiberMapData` applies
-it in every chart.
+More generally, for a constant continuous linear map $`L` from $`G_1` to $`G_2` over $`\mathbb{R}`
+between finite-dimensional model fibres and open subsets $`U' \le U` of $`E`,
+{forward}`TauCeti.SectionChartData.fiberMap` applies the matrix of $`L` in the bases
+{name}`Module.finBasis` of $`G_1` and of $`G_2` over $`\mathbb{R}` to a tuple of scalar Sobolev
+functions on $`U` and restricts to $`U'`, and {forward}`TauCeti.SectionChartData.fiberMapData`
+applies it in every chart.
 
 ## Main definitions
 
-* `TauCeti.SectionChartData.constMapData`, `TauCeti.SectionChartData.constMapL`: a fibrewise map of
-  sections read in every chart as a constant linear map `L` of the model fibre, applied to Sobolev
-  tuples and Sobolev sections by the matrix of `L`.
-* `TauCeti.SectionChartData.fiberMap`, `TauCeti.SectionChartData.fiberMapData`: a constant linear
-  map between model fibres acting on the components of a tuple of scalar Sobolev functions,
-  followed by restriction to smaller open subsets.
+* {forward}`TauCeti.SectionChartData.constMapData`, {forward}`TauCeti.SectionChartData.constMapL`: a
+  fibrewise map of sections read in every chart as a constant linear map $`L` of the model fibre,
+  applied to Sobolev tuples and Sobolev sections by the matrix of $`L`.
+* {forward}`TauCeti.SectionChartData.fiberMap`, {forward}`TauCeti.SectionChartData.fiberMapData`: a
+  constant linear map between model fibres acting on the components of a tuple of scalar Sobolev
+  functions, followed by restriction to smaller open subsets.
 
 ## Main results
 
-* `TauCeti.SectionChartData.chartValueL_constMapL_ae`,
-  `TauCeti.SectionChartData.chartValueL_constMapL_ae_coord`: `constMapL` composes chart data with
-  `L` and lifts the fibre map on section readings.
-* `TauCeti.SectionChartData.lowerOrdersL_constMapL`: order inclusions commute with constant fibre
-  maps.
-* `TauCeti.SectionChartData.value_fiberMap_ae`,
-  `TauCeti.SectionChartData.chartValueL_ae_of_eq_fiberMap`: components related by a constant fibre
-  map `L` have values related by the matrix of `L` and chart data related by `L`.
+* {forward}`TauCeti.SectionChartData.chartValueL_constMapL_ae`,
+  {forward}`TauCeti.SectionChartData.chartValueL_constMapL_ae_coord`:
+  {forward (full := TauCeti.SectionChartData.constMapL)}`constMapL` composes chart data with $`L`
+  and lifts the fibre map on section readings.
+* {forward}`TauCeti.SectionChartData.lowerOrdersL_constMapL`: order inclusions commute with constant
+  fibre maps.
+* {forward}`TauCeti.SectionChartData.value_fiberMap_ae`,
+  {forward}`TauCeti.SectionChartData.chartValueL_ae_of_eq_fiberMap`: components related by a
+  constant fibre map $`L` have values related by the matrix of $`L` and chart data related by $`L`.
 -/
 
 public section
@@ -72,8 +82,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   (C : SectionChartData E F S) (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞)
   [Fact (1 ≤ p)] (k : ℕ)
 
-/-- Applies the constant matrix of a linear map `L` of the model fibre, in the basis
-`Module.finBasis ℝ F`, to the components of a tuple in every chart. -/
+/-- Applies the constant matrix of a linear map {lean}`L` of the model fibre, in the basis
+{lean}`Module.finBasis ℝ F`, to the components of a tuple in every chart. -/
 def constMapData (L : F →L[ℝ] F) : C.SobolevData μ p k →L[ℝ] C.SobolevData μ p k :=
   ContinuousLinearMap.pi fun i ↦ ContinuousLinearMap.pi fun j ↦
     ∑ j', (finBasis ℝ F).repr (L (finBasis ℝ F j')) j •
@@ -82,15 +92,16 @@ def constMapData (L : F →L[ℝ] F) : C.SobolevData μ p k →L[ℝ] C.SobolevD
         (ContinuousLinearMap.proj (R := ℝ)
           (φ := fun i : Fin C.n ↦ ∀ _ : Fin (finrank ℝ F), Wkp μ (C.image i) p k) i))
 
-/-- The components of `constMapData L w` in chart `i` are those of `w` combined by the matrix of
-`L`. -/
+/-- The components of {lean}`constMapData C μ p k L w` in chart {lean}`i` are those of {lean}`w`
+combined by the matrix of {lean}`L`. -/
 @[simp]
 theorem constMapData_apply (L : F →L[ℝ] F) (w : C.SobolevData μ p k) (i : Fin C.n)
     (j : Fin (finrank ℝ F)) :
     constMapData C μ p k L w i j = ∑ j', (finBasis ℝ F).repr (L (finBasis ℝ F j')) j • w i j' := by
   simp [constMapData]
 
-/-- The chart data of `constMapData L w` are those of `w` composed with `L`. -/
+/-- The chart data of {lean}`constMapData C μ p k L w` are those of {lean}`w` composed with
+{lean}`L`. -/
 theorem chartValueL_constMapData_ae (L : F →L[ℝ] F) (w : C.SobolevData μ p k)
     (i : Fin C.n) :
     C.chartValueL μ p k i (constMapData C μ p k L w) =ᵐ[μ.restrict (C.image i)]
@@ -119,9 +130,10 @@ theorem chartValueL_constMapData_ae (L : F →L[ℝ] F) (w : C.SobolevData μ p 
   exact Finset.sum_congr rfl fun j _ ↦ smul_comm _ _ _
 
 variable {C μ p k} in
-/-- If the chart data of `w` in chart `i` are the readings of a section `s`, and the reading of a
-section `s'` in chart `i` is that of `s` followed by the linear map `L` of the model fibre, then the
-chart data of `constMapData L w` in chart `i` are the readings of `s'`. -/
+/-- If the chart data of {lean}`w` in chart {lean}`i` are the readings of a section {lean}`s`, and
+the reading of a section {lean}`s'` in chart {lean}`i` is that of {lean}`s` followed by the linear
+map {lean}`L` of the model fibre, then the chart data of {lean}`constMapData C μ p k L w` in chart
+{lean}`i` are the readings of {lean}`s'`. -/
 theorem chartValueL_constMapData_ae_coord {L : F →L[ℝ] F} {w : C.SobolevData μ p k}
     {i : Fin C.n} {s s' : S} (hs' : ∀ y ∈ C.image i, C.coord i s' y = L (C.coord i s y))
     (hw : C.chartValueL μ p k i w =ᵐ[μ.restrict (C.image i)] C.coord i s) :
@@ -132,9 +144,9 @@ theorem chartValueL_constMapData_ae_coord {L : F →L[ℝ] F} {w : C.SobolevData
   rw [h, hsy, hs' y hy]
 
 variable {C} in
-/-- A fibrewise map `Ψ` of sections whose chart readings are a constant linear map `L` of the model
-fibre, applied to the Sobolev sections: the components in every chart are transformed by the
-matrix of `L`. -/
+/-- A fibrewise map {lean}`Ψ` of sections whose chart readings are a constant linear map {lean}`L`
+of the model fibre, applied to the Sobolev sections: the components in every chart are transformed
+by the matrix of {lean}`L`. -/
 def constMapL (L : F →L[ℝ] F) (Ψ : S → S)
     (hΨ : ∀ i s, ∀ y ∈ C.image i, C.coord i (Ψ s) y = L (C.coord i s y)) :
     C.sobolevSections μ p k →L[ℝ] C.sobolevSections μ p k :=
@@ -144,7 +156,8 @@ def constMapL (L : F →L[ℝ] F) (Ψ : S → S)
       ⟨Ψ s, fun i ↦ chartValueL_constMapData_ae_coord (hΨ i s) (hs i)⟩
 
 variable {C} in
-/-- The components of `constMapL μ p k L Ψ hΨ w` are those of `constMapData C μ p k L w`. -/
+/-- The components of {lean}`constMapL μ p k L Ψ hΨ w` are those of
+{lean}`constMapData C μ p k L w`. -/
 @[simp]
 theorem coe_constMapL {L : F →L[ℝ] F} {Ψ : S → S}
     (hΨ : ∀ i s, ∀ y ∈ C.image i, C.coord i (Ψ s) y = L (C.coord i s y))
@@ -153,7 +166,8 @@ theorem coe_constMapL {L : F →L[ℝ] F} {Ψ : S → S}
   (rfl)
 
 variable {C} in
-/-- The chart data of `constMapL μ p k L Ψ hΨ w` are those of `w` composed with `L`. -/
+/-- The chart data of {lean}`constMapL μ p k L Ψ hΨ w` are those of {lean}`w` composed with
+{lean}`L`. -/
 theorem chartValueL_constMapL_ae {L : F →L[ℝ] F} {Ψ : S → S}
     (hΨ : ∀ i s, ∀ y ∈ C.image i, C.coord i (Ψ s) y = L (C.coord i s y))
     (w : C.sobolevSections μ p k) (i : Fin C.n) :
@@ -162,8 +176,9 @@ theorem chartValueL_constMapL_ae {L : F →L[ℝ] F} {Ψ : S → S}
   chartValueL_constMapData_ae C μ p k L w i
 
 variable {C μ p k} in
-/-- **Lifting the fibre map.** If the chart data of `w` in chart `i` are the readings of a section
-`s`, the chart data of `constMapL μ p k L Ψ hΨ w` are the readings of `Ψ s`. -/
+/-- *Lifting the fibre map.* If the chart data of {lean}`w` in chart {lean}`i` are the readings of a
+section {lean}`s`, the chart data of {lean}`constMapL μ p k L Ψ hΨ w` are the readings of
+{lean}`Ψ s`. -/
 theorem chartValueL_constMapL_ae_coord {L : F →L[ℝ] F} {Ψ : S → S}
     (hΨ : ∀ i s, ∀ y ∈ C.image i, C.coord i (Ψ s) y = L (C.coord i s y))
     {w : C.sobolevSections μ p k} {i : Fin C.n} {s : S}
@@ -194,16 +209,16 @@ variable (μ : Measure E) [μ.IsAddHaarMeasure] (p : ℝ≥0∞) [Fact (1 ≤ p)
   {G₁ : Type*} [NormedAddCommGroup G₁] [NormedSpace ℝ G₁] [FiniteDimensional ℝ G₁]
   {G₂ : Type*} [NormedAddCommGroup G₂] [NormedSpace ℝ G₂] [FiniteDimensional ℝ G₂]
 
-/-- The constant fibre map `L : G₁ →L[ℝ] G₂` on the components of a tuple of scalar Sobolev
+/-- The constant fibre map {lean}`L : G₁ →L[ℝ] G₂` on the components of a tuple of scalar Sobolev
 functions, followed by restriction to an open subset. -/
 def fiberMap (L : G₁ →L[ℝ] G₂) {U U' : Opens E} (hU : U' ≤ U) :
     (Fin (finrank ℝ G₁) → Wkp μ U p k) →L[ℝ] (Fin (finrank ℝ G₂) → Wkp μ U' p k) :=
   ContinuousLinearMap.pi fun c ↦ ∑ a, LinearMap.toMatrix (finBasis ℝ G₁) (finBasis ℝ G₂)
     L.toLinearMap c a • (Wkp.restrictL hU k).comp (ContinuousLinearMap.proj a)
 
-/-- Component `c` of the image of `w` under the constant fibre map `L` is the combination of the
-restricted components of `w` with the coefficients of row `c` of the matrix of `L` in the bases
-`Module.finBasis ℝ G₁` and `Module.finBasis ℝ G₂`. -/
+/-- Component {lean}`c` of the image of {lean}`w` under the constant fibre map {lean}`L` is the
+combination of the restricted components of {lean}`w` with the coefficients of row {lean}`c` of the
+matrix of {lean}`L` in the bases {lean}`Module.finBasis ℝ G₁` and {lean}`Module.finBasis ℝ G₂`. -/
 @[simp]
 theorem fiberMap_apply (L : G₁ →L[ℝ] G₂) {U U' : Opens E} (hU : U' ≤ U)
     (w : Fin (finrank ℝ G₁) → Wkp μ U p k) (c : Fin (finrank ℝ G₂)) :
@@ -220,8 +235,9 @@ theorem fiberMap_id {U U' : Opens E} (hU : U' ≤ U) :
   funext c
   simp [Matrix.one_apply]
 
-/-- Almost everywhere on `U'`, the values of the components of the image of `w` under the constant
-fibre map `L` are the matrix of `L` applied to the values of the components of `w`. -/
+/-- Almost everywhere on {lean}`U'`, the values of the components of the image of {lean}`w` under
+the constant fibre map {lean}`L` are the matrix of {lean}`L` applied to the values of the components
+of {lean}`w`. -/
 theorem value_fiberMap_ae (L : G₁ →L[ℝ] G₂) {U U' : Opens E} (hU : U' ≤ U)
     (w : Fin (finrank ℝ G₁) → Wkp μ U p k) :
     ∀ᵐ y ∂μ.restrict U', ∀ c, Wkp.value k (fiberMap μ p k L hU w c) y =
@@ -240,14 +256,15 @@ theorem value_fiberMap_ae (L : G₁ →L[ℝ] G₂) {U U' : Opens E} (hU : U' �
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   rw [Wkp.value_smul, hs a, Pi.smul_apply, hr a, smul_eq_mul]
 
-/-- The constant fibre map `L` on the components of a tuple, in every chart. -/
+/-- The constant fibre map {lean}`L` on the components of a tuple, in every chart. -/
 def fiberMapData (L : G₁ →L[ℝ] G₂) {n : ℕ} {U U' : Fin n → Opens E}
     (hU : ∀ i, U' i ≤ U i) :
     (∀ (i : Fin n) (_ : Fin (finrank ℝ G₁)), Wkp μ (U i) p k) →L[ℝ]
       (∀ (i : Fin n) (_ : Fin (finrank ℝ G₂)), Wkp μ (U' i) p k) :=
   ContinuousLinearMap.piMap fun i ↦ fiberMap μ p k L (hU i)
 
-/-- In chart `i`, the constant fibre map on tuples acts as `fiberMap` on the chart-`i` components.
+/-- In chart {lean}`i`, the constant fibre map on tuples acts as {name}`fiberMap` on the
+chart-{lean}`i` components.
 -/
 @[simp]
 theorem fiberMapData_apply (L : G₁ →L[ℝ] G₂) {n : ℕ} {U U' : Fin n → Opens E}
@@ -258,8 +275,9 @@ theorem fiberMapData_apply (L : G₁ →L[ℝ] G₂) {n : ℕ} {U U' : Fin n →
 variable {S₁ : Type*} [AddCommGroup S₁] [Module ℝ S₁] {S₂ : Type*} [AddCommGroup S₂]
   [Module ℝ S₂]
 
-/-- If the chart-`i₂` components of `w₂` are obtained from the chart-`i₁` components of `w₁` by
-the constant fibre map `L`, then the chart data of `w₂` are `L` applied to those of `w₁`. -/
+/-- If the chart-{lean}`i₂` components of {lean}`w₂` are obtained from the chart-{lean}`i₁`
+components of {lean}`w₁` by the constant fibre map {lean}`L`, then the chart data of {lean}`w₂` are
+{lean}`L` applied to those of {lean}`w₁`. -/
 theorem chartValueL_ae_of_eq_fiberMap {C₁ : SectionChartData E G₁ S₁}
     {C₂ : SectionChartData E G₂ S₂} (L : G₁ →L[ℝ] G₂) {i₁ : Fin C₁.n} {i₂ : Fin C₂.n}
     (hU : C₂.image i₂ ≤ C₁.image i₁) {w₁ : C₁.SobolevData μ p k} {w₂ : C₂.SobolevData μ p k}

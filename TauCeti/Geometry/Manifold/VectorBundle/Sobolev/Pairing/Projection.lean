@@ -10,51 +10,60 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion.BesselPo
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Pairing
 import TauCeti.Analysis.Fredholm.Compatibility
 import TauCeti.Analysis.Normed.Module.FiniteDimension.EquivalentNorms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` projection onto a finite-dimensional space of smooth sections on the Sobolev scale
+# The $`L^2` projection onto a finite-dimensional space of smooth sections on the Sobolev scale
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), and `E` a smooth complex vector bundle with
-finite-dimensional model fibre whose fibres carry real inner products forming a smooth Riemannian
-metric, preserved by multiplication by `i`, so that `⟪v, u⟫_ℂ = ⟪v, u⟫ - i ⟪v, i u⟫`
-(`ContMDiffSection.complexInnerSection`) is a Hermitian metric. Every smooth section `v` pairs with
-the `L²` Sobolev space `H^s(M; E)` of the chart and frame readings through the continuous extension
-`⟨v, x⟩` of the `L²` pairing `∫ ⟪v, u⟫_ℂ dμ` (`TauCeti.sectionChartSobolevPairing`), also when `s`
-is negative.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), and $`E` a smooth complex vector
+bundle with finite-dimensional model fibre whose fibres carry real inner products forming a smooth
+Riemannian metric, preserved by multiplication by $`i`, so that
+$`\langle v, u\rangle_{\mathbb{C}} = \langle v, u\rangle - i \langle v, i u\rangle`
+({name}`ContMDiffSection.complexInnerSection`) is a Hermitian metric. Every smooth section $`v`
+pairs with the $`L^2` Sobolev space $`H^s(M; E)` of the chart and frame readings through the
+continuous extension $`\langle v, x\rangle` of the $`L^2` pairing
+$`\int \langle v, u\rangle_{\mathbb{C}} \, d\mu` ({name}`TauCeti.sectionChartSobolevPairing`), also
+when $`s` is negative.
 
-Let `K` be a finite-dimensional space of smooth sections of `E`. For every real `s`, the image of
-`K` in `H^s(M; E)` and the elements `x` of `H^s(M; E)` with `⟨v, x⟩ = 0` for every `v ∈ K` are
-topological complements (`TauCeti.isTopCompl_map_toSectionChartSobolevSpace`). Indeed, for a basis
-`bⱼ` of `K` the pairings `x ↦ ⟨bⱼ, x⟩` restrict to an isomorphism of the image of `K` onto `ℂᵈ`,
-since a smooth section `u` with `∫ ⟪u, u⟫_ℂ dμ = 0` vanishes
-(`TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace_self_eq_zero_iff`); so the image of
-`K` and the common kernel of these pairings are topological complements
-(`TauCeti.isTopCompl_map_iInf_ker`).
+Let $`K` be a finite-dimensional space of smooth sections of $`E`. For every real $`s`, the image of
+$`K` in $`H^s(M; E)` and the elements $`x` of $`H^s(M; E)` with $`\langle v, x\rangle = 0` for every
+$`v \in K` are topological complements
+({forward}`TauCeti.isTopCompl_map_toSectionChartSobolevSpace`). Indeed, for a basis $`b_j` of $`K`
+the pairings $`x \mapsto \langle b_j, x\rangle` restrict to an isomorphism of the image of $`K` onto
+$`\mathbb{C}^d`, since a smooth section $`u` with
+$`\int \langle u, u\rangle_{\mathbb{C}} \, d\mu = 0` vanishes
+({name}`TauCeti.sectionChartSobolevPairing_toSectionChartSobolevSpace_self_eq_zero_iff`); so the
+image of $`K` and the common kernel of these pairings are topological complements
+({name}`TauCeti.isTopCompl_map_iInf_ker`).
 
-On smooth sections, the projection onto `K` along the elements orthogonal to `K` is the
-`L²(μ)`-orthogonal projection onto `K`: it sends `u` to the `w ∈ K` with `∫ ⟪v, u - w⟫_ℂ dμ = 0`
-for every `v ∈ K` (`TauCeti.exists_projectionL_toSectionChartSobolevSpace_eq_of_le`). This
-projection is bounded in every `H^{σ,p}` norm of the chart and frame readings, for `1 < p < ∞`
-(`TauCeti.exists_projection_sum_norm_toBesselPotentialSpaceCLM_le`): it is bounded on
-`H^{σ - n}(M; E)`, whose norm is controlled by the `H^{σ,p}` norm
-(`TauCeti.exists_norm_toSectionChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`), and on
-`K` all norms are equivalent (`LinearMap.exists_norm_le_mul_norm_of_inf_ker_le`), so the
-`H^{σ,p}` norm of the projection is bounded by its `H^{σ - n}` norm.
+On smooth sections, the projection onto $`K` along the elements orthogonal to $`K` is the
+$`L^2(\mu)`-orthogonal projection onto $`K`: it sends $`u` to the $`w \in K` with
+$`\int \langle v, u - w\rangle_{\mathbb{C}} \, d\mu = 0` for every $`v \in K`
+({forward}`TauCeti.exists_projectionL_toSectionChartSobolevSpace_eq_of_le`). This projection is
+bounded in every $`H^{\sigma,p}` norm of the chart and frame readings, for $`1 < p < \infty`
+({forward}`TauCeti.exists_projection_sum_norm_toBesselPotentialSpaceCLM_le`): it is bounded on
+$`H^{\sigma - n}(M; E)`, whose norm is controlled by the $`H^{\sigma,p}` norm
+({name}`TauCeti.exists_norm_toSectionChartSobolevSpace_le_sum_norm_toBesselPotentialSpaceCLM`), and
+on $`K` all norms are equivalent ({name}`LinearMap.exists_norm_le_mul_norm_of_inf_ker_le`), so the
+$`H^{\sigma,p}` norm of the projection is bounded by its $`H^{\sigma - n}` norm.
 
 ## Main results
 
-* `TauCeti.isTopCompl_map_toSectionChartSobolevSpace`: a finite-dimensional space `K` of smooth
-  sections and the elements of `H^s(M; E)` orthogonal to it are topological complements.
-* `TauCeti.exists_projectionL_toSectionChartSobolevSpace_eq_of_le`: on smooth sections a projection
-  onto `K` along the elements orthogonal to `K` is the `L²`-orthogonal projection onto `K`.
-* `TauCeti.exists_projection_sum_norm_toBesselPotentialSpaceCLM_le`: the `L²(μ)`-orthogonal
-  projection onto a finite-dimensional space of smooth sections is bounded in every `H^{σ,p}`
-  norm.
+* {forward}`TauCeti.isTopCompl_map_toSectionChartSobolevSpace`: a finite-dimensional space $`K` of
+  smooth sections and the elements of $`H^s(M; E)` orthogonal to it are topological complements.
+* {forward}`TauCeti.exists_projectionL_toSectionChartSobolevSpace_eq_of_le`: on smooth sections a
+  projection onto $`K` along the elements orthogonal to $`K` is the $`L^2`-orthogonal projection
+  onto $`K`.
+* {forward}`TauCeti.exists_projection_sum_norm_toBesselPotentialSpaceCLM_le`: the
+  $`L^2(\mu)`-orthogonal projection onto a finite-dimensional space of smooth sections is bounded in
+  every $`H^{\sigma,p}` norm.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
   (the orthogonal complement of a finite-dimensional space of smooth sections on a compact
   manifold).
 -/
@@ -94,11 +103,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
 include hμ hE hψ hρψ in
-/-- **A finite-dimensional space of smooth sections and its orthogonal complement.** On a compact
-manifold with a finite measure `μ` having a smooth positive density, let `E` carry a Hermitian
-metric whose real part is smooth, and `K` a finite-dimensional space of smooth sections of `E`. For
-every real `s`, the image of `K` in `H^s(M; E)` and the elements `x` of `H^s(M; E)` with
-`⟨v, x⟩ = 0` for every `v ∈ K` are topological complements in `H^s(M; E)`. -/
+/-- *A finite-dimensional space of smooth sections and its orthogonal complement.* On a compact
+manifold with a finite measure {lean}`μ` having a smooth positive density, let {lean}`E` carry a
+Hermitian metric whose real part is smooth, and {lean}`K` a finite-dimensional space of smooth
+sections of {lean}`E`. For every real {lean}`s`, the image of {lean}`K` in $`H^s(M; E)` and the
+elements $`x` of $`H^s(M; E)` with $`\langle v, x\rangle = 0` for every $`v \in K` are topological
+complements in $`H^s(M; E)`. -/
 theorem isTopCompl_map_toSectionChartSobolevSpace
     (K : Submodule ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) [FiniteDimensional ℂ K] (s : ℝ) :
     (K.map (toSectionChartSobolevSpace he ψ t ρ hρ b s)).IsTopCompl
@@ -111,12 +121,13 @@ theorem isTopCompl_map_toSectionChartSobolevSpace
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
 include hμ hψ hρψ in
-/-- **Projections onto finite-dimensional spaces of smooth sections are `L²`-orthogonal
-projections.** On a compact manifold with a finite measure `μ` having a smooth positive density,
-let `K` be a space of smooth sections of `E`, `s` real, and `S` a subspace of `H^s(M; E)` contained
-in the image of `K` and topologically complementary to the elements `x` with `⟨v, x⟩ = 0` for every
-`v ∈ K`. For every smooth section `u`, the projection of `u ∈ H^s(M; E)` onto `S` along these
-elements is a `w ∈ K` with `∫ ⟪v, u - w⟫_ℂ dμ = 0` for every `v ∈ K`. -/
+/-- *Projections onto finite-dimensional spaces of smooth sections are $`L^2`-orthogonal
+projections.* On a compact manifold with a finite measure {lean}`μ` having a smooth positive
+density, let {lean}`K` be a space of smooth sections of {lean}`E`, {lean}`s` real, and {lean}`S` a
+subspace of $`H^s(M; E)` contained in the image of {lean}`K` and topologically complementary to the
+elements $`x` with $`\langle v, x\rangle = 0` for every $`v \in K`. For every smooth section
+{lean}`u`, the projection of $`u \in H^s(M; E)` onto {lean}`S` along these elements is a $`w \in K`
+with $`\int \langle v, u - w\rangle_{\mathbb{C}} \, d\mu = 0` for every $`v \in K`. -/
 theorem exists_projectionL_toSectionChartSobolevSpace_eq_of_le
     (K : Submodule ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) {s : ℝ}
     {S : Submodule ℂ (sectionChartSobolevSpace he ψ t ρ hρ b s)}
@@ -140,18 +151,20 @@ theorem exists_projectionL_toSectionChartSobolevSpace_eq_of_le
   exact h
 
 include hμ hE hψ hρψ in
-/-- **The `L²` projection onto a finite-dimensional space of smooth sections is bounded on
-`H^{σ,p}`.** On a compact manifold with a finite measure `μ` having a smooth positive density, let
-`E` carry a Hermitian metric whose real part is smooth, and `K` a finite-dimensional space of smooth
-sections of `E`. Read sections through cutoffs `ψᵢ` in charts `eᵢ` whose readings on `M` add up to
-`1`, trivializations `tᵢ` with cutoffs `ρᵢ` equal to `1` near the supports of the `ψᵢ`, and a basis
-`(b_k)` of the model fibre. For finitely many readings `φⱼ · (χⱼ ℓₗ(t''ⱼ u) ∘ e''ⱼ⁻¹)`, `1 < p < ∞`
-and real `σ` there is a constant `C` such that the `L²(μ)`-orthogonal projection `w` of every
-smooth section `u` onto `K`, the `w ∈ K` with `∫ ⟪v, u - w⟫_ℂ dμ = 0` for every `v ∈ K`, satisfies
+/-- *The $`L^2` projection onto a finite-dimensional space of smooth sections is bounded on
+$`H^{\sigma,p}`.* On a compact manifold with a finite measure {lean}`μ` having a smooth positive
+density, let {lean}`E` carry a Hermitian metric whose real part is smooth, and {lean}`K` a
+finite-dimensional space of smooth sections of {lean}`E`. Read sections through cutoffs $`\psi_i` in
+charts $`e_i` whose readings on {lean}`M` add up to $`1`, trivializations $`t_i` with cutoffs
+$`\rho_i` equal to $`1` near the supports of the $`\psi_i`, and a basis $`(b_k)` of the model fibre.
+For finitely many readings $`\varphi_j \cdot (\chi_j \ell_l(t''_j u) \circ e''^{-1}_j)`,
+$`1 < p < \infty` and real {lean}`σ` there is a constant $`C` such that the $`L^2(\mu)`-orthogonal
+projection $`w` of every smooth section $`u` onto {lean}`K`, the $`w \in K` with
+$`\int \langle v, u - w\rangle_{\mathbb{C}} \, d\mu = 0` for every $`v \in K`, satisfies
 
-`∑ⱼ ∑ₗ ‖φⱼ · (χⱼ ℓₗ(t''ⱼ w) ∘ e''ⱼ⁻¹)‖_{H^{σ,p}} ≤ C ∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ eᵢ⁻¹)‖_{H^{σ,p}}`.
+$`\sum_j \sum_l \|\varphi_j \cdot (\chi_j \ell_l(t''_j w) \circ e''^{-1}_j)\|_{H^{\sigma,p}} \le C \sum_i \sum_k \|\psi_i \cdot (\rho_i b_k^*(t_i u) \circ e_i^{-1})\|_{H^{\sigma,p}}`.
 
-The projection `w` is unique: the difference of two such is an element of `K` orthogonal to
+The projection $`w` is unique: the difference of two such is an element of {lean}`K` orthogonal to
 itself. -/
 theorem exists_projection_sum_norm_toBesselPotentialSpaceCLM_le
     (K : Submodule ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) [FiniteDimensional ℂ K]

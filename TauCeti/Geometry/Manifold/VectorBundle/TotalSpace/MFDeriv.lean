@@ -12,20 +12,23 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating a map into the total space of a fibre bundle
 
-A map `f` from a manifold into the total space of a fibre bundle is read, near a point `x`, in the
-chart of the total space centred at `f x`.  By `FiberBundle.extChartAt` that chart is the
-trivialization at the base point `(f x).proj` followed by the base chart there, so the reading of
-`f` is the pair of its base map read in the base chart and of its fibre coordinate read in that
-trivialization.  This file turns that observation into a criterion: `f` has the manifold
-derivative `L` within a set exactly when its base map has the manifold derivative `L` followed by
-the first projection and its fibre coordinate has the derivative `L` followed by the second
-projection.  This is the derivative form of `mdifferentiableWithinAt_totalSpace_iff`.
+A map $`f` from a manifold into the total space of a fibre bundle is read, near a point $`x`, in the
+chart of the total space centred at $`f(x)`. By {name}`FiberBundle.extChartAt` that chart is the
+trivialization at the base point $`\operatorname{proj}(f(x))` followed by the base chart there, so
+the reading of $`f` is the pair of its base map read in the base chart and of its fibre coordinate
+read in that trivialization. This file turns that observation into a criterion: $`f` has the
+manifold derivative $`L` within a set exactly when its base map has the manifold derivative $`L`
+followed by the first projection and its fibre coordinate has the derivative $`L` followed by the
+second projection. This is the derivative form of {name}`mdifferentiableWithinAt_totalSpace_iff`.
 
-For a curve `z` the criterion is restated with ordinary derivatives: the curve has a manifold
+For a curve $`z` the criterion is restated with ordinary derivatives: the curve has a manifold
 derivative within a parameter set exactly when it is continuous there and its base curve read in
 the base chart and its fibre coordinate have derivatives.  This is the form in which a curve into a
 vector bundle is compared with a pair of ordinary derivatives, and in particular the form in which
@@ -34,31 +37,31 @@ curve and one on its velocity.
 
 ## Main results
 
-* `TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_iff`: the manifold derivative of a map into a
-  total space, within a set, read through its two components: the manifold derivative of its base
-  map and the derivative of its fibre coordinate in the trivialization at the base point of the
+* {forward}`TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_iff`: the manifold derivative of a map
+  into a total space, within a set, read through its two components: the manifold derivative of its
+  base map and the derivative of its fibre coordinate in the trivialization at the base point of the
   image.
-* `TauCeti.Manifold.hasMFDerivAt_totalSpace_iff`: its unrestricted case.
-* `TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_curve_iff`: the case of a curve, read as the
-  pair of the derivative of its base curve in the base chart and of the derivative of its fibre
+* {forward}`TauCeti.Manifold.hasMFDerivAt_totalSpace_iff`: its unrestricted case.
+* {forward}`TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_curve_iff`: the case of a curve, read as
+  the pair of the derivative of its base curve in the base chart and of the derivative of its fibre
   coordinate in the trivialization, both taken at the current point of the curve.
-* `TauCeti.Manifold.hasMFDerivAt_totalSpace_curve_iff`: its unrestricted case.
-* `TauCeti.Manifold.extChartAt_totalSpace_apply_snd`: the fibre coordinate of a point in a chart
-  of the total space is its fibre coordinate in the trivialization at the centre of the chart.
-* `TauCeti.Manifold.mvfderiv_extChartAt_proj_apply`: the derivative of the base point read in a
-  chart of the base is the tangent coordinate change applied to the base component.
-* `Bundle.TotalSpace.hasMFDerivAt_smul_curve`: in a vector bundle, the velocity of a scalar
-  curve `r ↦ f r • z` through the fibre of `z`.
-* `TauCeti.Manifold.hasMFDerivAt_totalSpaceMk_add_smul`: in a vector bundle, the velocity of a
-  straight line `r ↦ a + r • b` in the fibre over `x`.
-* `TauCeti.Manifold.mfderiv_totalSpaceMk_add_smul_apply_one`: the same velocity, as the value of
-  `mfderiv` at `1`.
-* `TauCeti.Manifold.mfderiv_totalSpaceMk`: the derivative of a section is the pair of the identity
-  and the derivative of its fibre coordinate; `TauCeti.Manifold.range_mfderiv_totalSpaceMk`: its
-  range is the graph of the latter.
-* `TauCeti.Manifold.apply_eq_apply_zeroSection_of_mvfderiv_eq_zero`: over `ℝ` or `ℂ`, a
-  differentiable function on a vector bundle whose derivative vanishes on vertical vectors is
-  constant on each fibre, equal there to its value on the zero section.
+* {forward}`TauCeti.Manifold.hasMFDerivAt_totalSpace_curve_iff`: its unrestricted case.
+* {forward}`TauCeti.Manifold.extChartAt_totalSpace_apply_snd`: the fibre coordinate of a point in a
+  chart of the total space is its fibre coordinate in the trivialization at the centre of the chart.
+* {forward}`TauCeti.Manifold.mvfderiv_extChartAt_proj_apply`: the derivative of the base point read
+  in a chart of the base is the tangent coordinate change applied to the base component.
+* {forward}`Bundle.TotalSpace.hasMFDerivAt_smul_curve`: in a vector bundle, the velocity of a scalar
+  curve $`r \mapsto f r \cdot z` through the fibre of $`z`.
+* {forward}`TauCeti.Manifold.hasMFDerivAt_totalSpaceMk_add_smul`: in a vector bundle, the velocity
+  of a straight line $`r \mapsto a + r \cdot b` in the fibre over $`x`.
+* {forward}`TauCeti.Manifold.mfderiv_totalSpaceMk_add_smul_apply_one`: the same velocity, as the
+  value of {name}`mfderiv` at $`1`.
+* {forward}`TauCeti.Manifold.mfderiv_totalSpaceMk`: the derivative of a section is the pair of the
+  identity and the derivative of its fibre coordinate;
+  {forward}`TauCeti.Manifold.range_mfderiv_totalSpaceMk`: its range is the graph of the latter.
+* {forward}`TauCeti.Manifold.apply_eq_apply_zeroSection_of_mvfderiv_eq_zero`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, a differentiable function on a vector bundle whose derivative vanishes on vertical
+  vectors is constant on each fibre, equal there to its value on the zero section.
 
 -/
 
@@ -80,18 +83,20 @@ variable
 
 namespace TauCeti.Manifold
 
-/-- The fibre coordinate of a point `y` in the chart of the total space at `x` is its fibre
-coordinate in the trivialization at `x.proj`: by `FiberBundle.extChartAt` that chart is the
-trivialization followed by a chart of the base, which leaves the fibre coordinate unchanged. -/
+/-- The fibre coordinate of a point {lean}`y` in the chart of the total space at {lean}`x` is its
+fibre coordinate in the trivialization at {lean}`x.proj`: by {name}`FiberBundle.extChartAt` that
+chart is the trivialization followed by a chart of the base, which leaves the fibre coordinate
+unchanged. -/
 theorem extChartAt_totalSpace_apply_snd (x y : TotalSpace F V) :
     (extChartAt (IB.prod 𝓘(𝕜, F)) x y).2 = (trivializationAt F V x.proj y).2 := by
   rw [FiberBundle.extChartAt]
   -- The second factor of `(extChartAt IB x.proj).prod (PartialEquiv.refl F)` is the identity.
   rfl
 
-/-- The derivative of the base point of `z`, read in the chart of the base at `b₀`, at a point `x`
-of the total space over the chart domain at `b₀`, is the tangent coordinate change from the chart
-at `x.proj` to the chart at `b₀` applied to the base component of the tangent vector. -/
+/-- The derivative of the base point of $`z`, read in the chart of the base at {lean}`b₀`, at a
+point {lean}`x` of the total space over the chart domain at {lean}`b₀`, is the tangent coordinate
+change from the chart at {lean}`x.proj` to the chart at {lean}`b₀` applied to the base component of
+the tangent vector. -/
 theorem mvfderiv_extChartAt_proj_apply [IsManifold IB 1 B] {b₀ : B} {x : TotalSpace F V}
     (hx : x.proj ∈ (chartAt HB b₀).source) (v : TangentSpace (IB.prod 𝓘(𝕜, F)) x) :
     mvfderiv (IB.prod 𝓘(𝕜, F)) (fun z ↦ extChartAt IB b₀ z.proj) x v =
@@ -113,11 +118,12 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type*}
   [ChartedSpace HM M] {f : M → TotalSpace F V} {u : Set M} {x : M}
   {L : TangentSpace IM x →L[𝕜] TangentSpace (IB.prod 𝓘(𝕜, F)) (f x)}
 
-/-- **The manifold derivative of a map into a total space.**  A map `f` into the total space of a
-fibre bundle has the manifold derivative `L` within `u` at `x` exactly when its base map has the
-manifold derivative `L` followed by the first projection there and its fibre coordinate, read in
-the trivialization at `(f x).proj`, has the derivative `L` followed by the second projection.
-This is the derivative form of `mdifferentiableWithinAt_totalSpace_iff`. -/
+/-- *The manifold derivative of a map into a total space.* A map {lean}`f` into the total space of a
+fibre bundle has the manifold derivative {lean}`L` within {lean}`u` at {lean}`x` exactly when its
+base map has the manifold derivative {lean}`L` followed by the first projection there and its fibre
+coordinate, read in the trivialization at {lean}`(f x).proj`, has the derivative {lean}`L` followed
+by the second projection. This is the derivative form of
+{name}`mdifferentiableWithinAt_totalSpace_iff`. -/
 theorem hasMFDerivWithinAt_totalSpace_iff :
     HasMFDerivWithinAt IM (IB.prod 𝓘(𝕜, F)) f u x L ↔
       HasMFDerivWithinAt IM IB (fun y ↦ (f y).proj) u x
@@ -152,7 +158,7 @@ theorem hasMFDerivWithinAt_totalSpace_iff :
   -- A continuous linear map into a product is the pair of its two components.
   ext v <;> rfl
 
-/-- The unrestricted case of `TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_iff`. -/
+/-- The unrestricted case of {name}`TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_iff`. -/
 theorem hasMFDerivAt_totalSpace_iff :
     HasMFDerivAt IM (IB.prod 𝓘(𝕜, F)) f x L ↔
       HasMFDerivAt IM IB (fun y ↦ (f y).proj) x
@@ -164,12 +170,12 @@ theorem hasMFDerivAt_totalSpace_iff :
 
 end General
 
-/-- **The manifold derivative of a curve into a total space.**  A curve into the total space of a
-fibre bundle has the manifold derivative determined by `(a, b)` within the parameter set `s` at
-`t` exactly when it is continuous there, its base curve read in the base chart at the current base
-point has derivative `a`, and its fibre coordinate read in the trivialization at that point has
-derivative `b`.  This is the case of `TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_iff` for a
-curve. -/
+/-- *The manifold derivative of a curve into a total space.* A curve into the total space of a fibre
+bundle has the manifold derivative determined by $`(a, b)` within the parameter set {lean}`s` at
+{lean}`t` exactly when it is continuous there, its base curve read in the base chart at the current
+base point has derivative {lean}`a`, and its fibre coordinate read in the trivialization at that
+point has derivative {lean}`b`. This is the case of
+{name}`TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_iff` for a curve. -/
 theorem hasMFDerivWithinAt_totalSpace_curve_iff :
     HasMFDerivWithinAt 𝓘(𝕜, 𝕜) (IB.prod 𝓘(𝕜, F)) z s t ((1 : 𝕜 →L[𝕜] 𝕜).smulRight (a, b)) ↔
       ContinuousWithinAt z s t ∧
@@ -203,7 +209,7 @@ theorem hasMFDerivWithinAt_totalSpace_curve_iff :
   exact ⟨fun ⟨⟨h₁, h₂⟩, h₃⟩ ↦ ⟨⟨h₁, h₃.continuousWithinAt⟩, h₂, h₃⟩,
     fun ⟨⟨h₁, _⟩, h₂, h₃⟩ ↦ ⟨⟨h₁, h₂⟩, h₃⟩⟩
 
-/-- The unrestricted case of `TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_curve_iff`. -/
+/-- The unrestricted case of {name}`TauCeti.Manifold.hasMFDerivWithinAt_totalSpace_curve_iff`. -/
 theorem hasMFDerivAt_totalSpace_curve_iff :
     HasMFDerivAt 𝓘(𝕜, 𝕜) (IB.prod 𝓘(𝕜, F)) z t ((1 : 𝕜 →L[𝕜] 𝕜).smulRight (a, b)) ↔
       ContinuousAt z t ∧
@@ -221,17 +227,17 @@ section VectorBundle
 
 variable [∀ x, AddCommMonoid (V x)] [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V]
 
-/-- The fibre coordinate of `c • y` is `c` times that of `y`, by linearity of the trivialization
-at the base point of `y`. -/
+/-- The fibre coordinate of $`c \cdot y` is {lean}`c` times that of {lean}`y`, by linearity of the
+trivialization at the base point of {lean}`y`. -/
 theorem trivializationAt_smul_snd (y : TotalSpace F V) (c : 𝕜) :
     (trivializationAt F V y.proj (⟨y.proj, c • y.snd⟩ : TotalSpace F V)).2 =
       c • (trivializationAt F V y.proj y).2 :=
   ((trivializationAt F V y.proj).linear 𝕜
     (FiberBundle.mem_baseSet_trivializationAt F V y.proj)).map_smul c y.snd
 
-/-- If `f` has derivative `f'` at `t`, then the curve `r ↦ f r • y` in the fibre of `y` has
-velocity `(0, f' • ξ)` at `t`, read in the chart at `y`, where `ξ` is the fibre coordinate of
-`y`. -/
+/-- If {lean}`f` has derivative {lean}`f'` at {lean}`t`, then the curve $`r \mapsto f r \cdot y` in
+the fibre of {lean}`y` has velocity $`(0, f' \cdot \xi)` at {lean}`t`, read in the chart at
+{lean}`y`, where $`\xi` is the fibre coordinate of {lean}`y`. -/
 theorem hasMFDerivAt_smul_curve (y : TotalSpace F V) {f : 𝕜 → 𝕜} {f' : 𝕜}
     (hf : HasDerivAt f f' t) :
     HasMFDerivAt 𝓘(𝕜) (IB.prod 𝓘(𝕜, F)) (fun r : 𝕜 ↦ (⟨y.proj, f r • y.snd⟩ : TotalSpace F V)) t
@@ -252,9 +258,9 @@ namespace TauCeti.Manifold
 
 variable [∀ x, AddCommMonoid (V x)] [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V]
 
-/-- **The velocity of a line in a fibre.** In the fibre of a vector bundle over `x`, the line
-`r ↦ a + r • b` has velocity `(0, ξ)` at `r = 0`, read in the chart at `a`, where `ξ` is the fibre
-coordinate of `b` in the trivialization at `x`. -/
+/-- *The velocity of a line in a fibre.* In the fibre of a vector bundle over {lean}`x`, the line
+$`r \mapsto a + r \cdot b` has velocity $`(0, \xi)` at $`r = 0`, read in the chart at {lean}`a`,
+where $`\xi` is the fibre coordinate of {lean}`b` in the trivialization at {lean}`x`. -/
 theorem hasMFDerivAt_totalSpaceMk_add_smul (x : B) (a b : V x) :
     HasMFDerivAt 𝓘(𝕜) (IB.prod 𝓘(𝕜, F)) (fun r : 𝕜 ↦ TotalSpace.mk' F x (a + r • b)) 0
       ((1 : 𝕜 →L[𝕜] 𝕜).smulRight
@@ -278,9 +284,9 @@ theorem hasMFDerivAt_totalSpaceMk_add_smul (x : B) (a b : V x) :
       (e.continuousLinearMapAt 𝕜 x a)
     rwa [one_smul] at h
 
-/-- In the fibre of a vector bundle over `x`, the velocity of the line `r ↦ a + r • b` at `r = 0`,
-read in the chart at `a`, is `(0, ξ)`, where `ξ` is the fibre coordinate of `b` in the
-trivialization at `x`. -/
+/-- In the fibre of a vector bundle over {lean}`x`, the velocity of the line
+$`r \mapsto a + r \cdot b` at $`r = 0`, read in the chart at {lean}`a`, is $`(0, \xi)`, where $`\xi`
+is the fibre coordinate of {lean}`b` in the trivialization at {lean}`x`. -/
 theorem mfderiv_totalSpaceMk_add_smul_apply_one (x : B) (a b : V x) :
     mfderiv 𝓘(𝕜) (IB.prod 𝓘(𝕜, F)) (fun r : 𝕜 ↦ TotalSpace.mk' F x (a + r • b)) 0 (1 : 𝕜) =
       ((0 : EB), (trivializationAt F V x).continuousLinearMapAt 𝕜 x b) := by
@@ -292,10 +298,10 @@ section Fibre
 
 variable [IsRCLikeNormedField 𝕜] {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- **Functions with vanishing vertical derivative are constant on the fibres.** If a
-differentiable function `s` on the total space of a vector bundle has derivative zero on every
-vertical tangent vector, then its value at a point `z` is its value at the zero of the fibre
-through `z`: along every line in that fibre, `s` has derivative zero. -/
+/-- *Functions with vanishing vertical derivative are constant on the fibres.* If a
+differentiable function {lean}`s` on the total space of a vector bundle has derivative zero on every
+vertical tangent vector, then its value at a point {lean}`z` is its value at the zero of the fibre
+through {lean}`z`: along every line in that fibre, {lean}`s` has derivative zero. -/
 theorem apply_eq_apply_zeroSection_of_mvfderiv_eq_zero {s : TotalSpace F V → F'}
     (hs : MDifferentiable (IB.prod 𝓘(𝕜, F)) 𝓘(𝕜, F') s)
     (h : ∀ z, ∀ v ∈ (mfderiv (IB.prod 𝓘(𝕜, F)) IB (π F V) z).ker,
@@ -335,10 +341,10 @@ end TauCeti.Manifold
 
 namespace TauCeti.Manifold
 
-/-- **The manifold derivative of a section.** A section `s` of a fibre bundle, differentiable at
-`b` as a map into the total space, has derivative `u ↦ (u, c' u)` at `b`, read in the preferred
-charts at `b` and at `s b`, where `c'` is the derivative at `b` of the fibre coordinate of `s` in
-the preferred trivialization at `b`. -/
+/-- *The manifold derivative of a section.* A section {lean}`s` of a fibre bundle, differentiable at
+{lean}`b` as a map into the total space, has derivative $`u \mapsto (u, c' u)` at {lean}`b`, read in
+the preferred charts at {lean}`b` and at {lean}`s b`, where $`c'` is the derivative at {lean}`b` of
+the fibre coordinate of {lean}`s` in the preferred trivialization at {lean}`b`. -/
 theorem mfderiv_totalSpaceMk {s : ∀ x, V x} {b : B}
     (hs : MDifferentiableAt IB (IB.prod 𝓘(𝕜, F)) (fun y ↦ TotalSpace.mk' F y (s y)) b) :
     (mfderiv IB (IB.prod 𝓘(𝕜, F)) (fun y ↦ TotalSpace.mk' F y (s y)) b : EB →L[𝕜] EB × F) =
@@ -355,9 +361,9 @@ theorem mfderiv_totalSpaceMk {s : ∀ x, V x} {b : B}
           (NormedSpace.fromTangentSpace_apply _ _)).symm
     exact ((mdifferentiableAt_totalSpace_iff _ _).1 hs).2.hasMFDerivAt.congr_mfderiv key
 
-/-- In the preferred charts at `b` and at `s b`, the tangent space of the graph of a section `s`,
-differentiable at `b`, is the graph of the derivative at `b` of its fibre coordinate in the
-preferred trivialization at `b`. -/
+/-- In the preferred charts at {lean}`b` and at {lean}`s b`, the tangent space of the graph of a
+section {lean}`s`, differentiable at {lean}`b`, is the graph of the derivative at {lean}`b` of its
+fibre coordinate in the preferred trivialization at {lean}`b`. -/
 theorem range_mfderiv_totalSpaceMk {s : ∀ x, V x} {b : B}
     (hs : MDifferentiableAt IB (IB.prod 𝓘(𝕜, F)) (fun y ↦ TotalSpace.mk' F y (s y)) b) :
     LinearMap.range
